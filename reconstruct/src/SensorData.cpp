@@ -317,7 +317,7 @@ Vec2 * SensorData::getPresumedLocation()
   local_1c = local_18;
   local_18 = (float)(dVar3 * (double)local_14);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-  cocos2d::Vec2::operator+((Vec2 *)&local_24,in_stack_00000004);
+  ((Vec2 *)&local_24)->operator+(in_stack_00000004);
   // [seh] ExceptionList = local_10;
   return in_stack_00000004;
 }

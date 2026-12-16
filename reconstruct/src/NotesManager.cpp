@@ -121,10 +121,9 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
         *(undefined4 *)(pFVar4 + 0x14) = 0;
         ghidra::Singleton<void>::instance = pFVar4;
       }
-      bVar2 = Requirement::checkReq
-                        (*(Requirement **)
+      bVar2 = (*(Requirement **)
                           (*(int *)(*(int *)(local_214 + *(int *)(pFVar4 + 0xc)) + 0x30) +
-                          uVar13 * 4),*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+                          uVar13 * 4))->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                          *(BankAccount **)(g_gameData + 0x124));
       pFVar4 = ghidra::Singleton<void>::instance;
       if (!bVar2) break;
@@ -270,8 +269,7 @@ LAB_0043bcd1:
       local_54 = (void *)((uint)local_54 & 0xffffff00);
       local_14._0_1_ = 7;
       local_14._1_3_ = 0;
-      pwVar8 = (word *)Contract::describeThreeLines
-                                 (*(Contract **)(*(int *)pGVar10 + local_210 * 4),SUB41(local_84,0),
+      pwVar8 = (word *)(*(Contract **)(*(int *)pGVar10 + local_210 * 4))->describeThreeLines(SUB41(local_84,0),
                                   SUB41(pGVar10,0));
       if ((word *)&local_54 != pwVar8) {
         // [mislabelled-dtor] word::~word((word *)&local_54);
@@ -341,8 +339,7 @@ LAB_0043bcd1:
       local_6c = (void *)((uint)local_6c & 0xffffff00);
       local_14._0_1_ = 10;
       local_14._1_3_ = 0;
-      pwVar8 = (word *)Bounty::describeThreeLines
-                                 (*(Bounty **)(*(int *)pGVar10 + (int)local_214 * 4));
+      pwVar8 = (word *)(*(Bounty **)(*(int *)pGVar10 + (int)local_214 * 4))->describeThreeLines();
       if ((word *)&local_6c != pwVar8) {
         // [mislabelled-dtor] word::~word((word *)&local_6c);
         local_6c = *(void **)pwVar8;
@@ -662,8 +659,7 @@ void NotesManager::getSelectedNotesText()
         local_1c = 0;
         local_18 = 0xf;
         local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-        iVar8 = CargoHold::amountCanHold
-                          (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+        iVar8 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountCanHold(
                            *(GoodContainmentOption *)(pGVar7 + 0x5c));
         if (iVar8 < *(int *)(*(int *)(this_00 + 0x58) + 0x18)) {
           uVar11 = 5;

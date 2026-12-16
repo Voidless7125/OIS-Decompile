@@ -68,9 +68,8 @@ LAB_00404470:
       else {
         uVar9 = 0;
         do {
-          bVar3 = Requirement::checkReq
-                            (*(Requirement **)
-                              (*(int *)(*(int *)(iVar7 + uVar2 * 4) + 8) + uVar9 * 4),
+          bVar3 = (*(Requirement **)
+                              (*(int *)(*(int *)(iVar7 + uVar2 * 4) + 8) + uVar9 * 4))->checkReq(
                              *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
           uVar9 = uVar9 + 1;

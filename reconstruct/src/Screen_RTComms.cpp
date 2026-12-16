@@ -58,7 +58,7 @@ void Screen_RTComms::configure()
   (**(code **)(**(int **)((char *)this + 0x1c) + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   (**(code **)(**(int **)((char *)this + 0x1c) + 0x48))();
-  cocos2d::Ref::retain(*(Ref **)((char *)this + 0x1c));
+  (*(Ref **)((char *)this + 0x1c))->retain();
   iVar7 = *(int *)((char *)this + 0xc);
   local_1b8 = *(AnimationFrames **)((char *)this + 0x1c);
   ppAVar1 = *(AnimationFrames ***)(iVar7 + 0x194);

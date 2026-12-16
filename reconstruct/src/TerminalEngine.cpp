@@ -218,8 +218,7 @@ LAB_0042b78d:
          (PresentationInterface *)new ((void *)(local_34)) PresentationInterface();
     // [seh] local_8 = 0xffffffff;
   }
-  cVar2 = PresentationInterface::keycodeToChar
-                    (ghidra::Singleton<void>::instance,param_1,(bool)((char *)this)[0xc],(bool)((char *)this)[0xd]);
+  cVar2 = (ghidra::Singleton<void>::instance)->keycodeToChar(param_1,(bool)((char *)this)[0xc],(bool)((char *)this)[0xd]);
   if (cVar2 == '\0') {
     if (local_2d == '\0') goto LAB_0042b8a3;
   }

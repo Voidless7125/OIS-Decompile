@@ -160,7 +160,7 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   }
   pSVar7 = (Size *)cocos2d::Size::Size(local_40,(float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
-  cocos2d::Node::setContentSize((Node *)this,pSVar7);
+  ((Node *)this)->setContentSize(pSVar7);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((int)((uint)local_18 ^ (uint)&stack0xfffffffc));
   return;
@@ -248,7 +248,7 @@ UI_DMenu::~UI_DMenu()
     pRVar9 = *(Rect **)((char *)this + 0x458);
     if (this_01 != pRVar9) {
       do {
-        cocos2d::Rect::~Rect(this_01);
+        (this_01)->~Rect();
         this_01 = this_01 + 0x10;
       } while (this_01 != pRVar9);
       this_01 = *(Rect **)((char *)this + 0x454);
@@ -299,7 +299,7 @@ LAB_00568307:
   }
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -402,7 +402,7 @@ void UI_DMenu::render()
   pRVar10 = *(Rect **)((char *)this + 0x454);
   if (pRVar10 != pRVar1) {
     do {
-      cocos2d::Rect::~Rect(pRVar10);
+      (pRVar10)->~Rect();
       pRVar10 = pRVar10 + 0x10;
     } while (pRVar10 != pRVar1);
     pRVar10 = *(Rect **)((char *)this + 0x454);
@@ -504,7 +504,7 @@ LAB_005688e2:
         *(undefined4 *)(p_Var4 + 8) = 0x812f;
         *(undefined4 *)(p_Var4 + 0xc) = 0x812f;
       }
-      cocos2d::Texture2D::setTexParameters(local_6c,p_Var4);
+      (local_6c)->setTexParameters(p_Var4);
       iVar11 = *(int *)pSVar3;
       cocos2d::Size::Size(local_84,(float)*(int *)((char *)this + 0x440),(float)*(int *)((char *)this + 0x444));
       (**(code **)(iVar11 + 0xac))();
@@ -567,7 +567,7 @@ LAB_005688e2:
         *(int *)((char *)this + 0x458) = *(int *)((char *)this + 0x458) + 0x10;
       }
       // [seh] local_8 = 0xffffffff;
-      cocos2d::Rect::~Rect(local_94);
+      (local_94)->~Rect();
       iVar11 = *(int *)((char *)this + 0x460);
       local_68 = local_68 + 0x60;
       local_64 = local_64 + 1;

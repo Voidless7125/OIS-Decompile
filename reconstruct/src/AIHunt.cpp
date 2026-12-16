@@ -163,7 +163,7 @@ LAB_004fd190:
     local_18 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
     // [seh] local_8 = 0;
     _local_34 = (double)CONCAT44((Vec2 *)(pNVar4 + 8),0x4fd1ff);
-    fVar6 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_1c,(Vec2 *)(pNVar4 + 8));
+    fVar6 = ((Vec2 *)&local_1c)->getDistanceSq((Vec2 *)(pNVar4 + 8));
     local_14 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
     fVar6 = (1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14 * fVar6;
   }
@@ -184,7 +184,7 @@ LAB_004fd190:
       local_18 = (float)*(double *)(iVar1 + 0x30);
       // [seh] local_8 = 1;
       _local_34 = (double)CONCAT44((Vec2 *)(pNVar4 + 8),0x4fd0cd);
-      fVar6 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_1c,(Vec2 *)(pNVar4 + 8));
+      fVar6 = ((Vec2 *)&local_1c)->getDistanceSq((Vec2 *)(pNVar4 + 8));
       local_14 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
       fVar6 = (1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14 * fVar6;
       uVar3 = 0x71;
@@ -270,7 +270,7 @@ void AIHunt::runTravelLogic(float param_1)
     local_18 = 0.0;
     local_14 = 0.0;
     // [seh] local_8 = 0;
-    local_14 = cocos2d::Vec2::getDistance((Vec2 *)(iVar4 + 0x118),(Vec2 *)&local_18);
+    local_14 = ((Vec2 *)(iVar4 + 0x118))->getDistance((Vec2 *)&local_18);
     // [seh] local_8 = 0xffffffff;
     if ((0.0 < local_14) && (*(int *)(*(Ship **)((char *)this + 0x24) + 0xd4) != 1)) {
       (*(Ship **)((char *)this + 0x24))->allStop();
@@ -282,7 +282,7 @@ void AIHunt::runTravelLogic(float param_1)
     local_18 = (float)*(double *)(iVar4 + 0x28);
     local_14 = (float)*(double *)(iVar4 + 0x30);
     // [seh] local_8 = 1;
-    fVar6 = cocos2d::Vec2::getDistanceSq((Vec2 *)(iVar2 + 8),(Vec2 *)&local_18);
+    fVar6 = ((Vec2 *)(iVar2 + 8))->getDistanceSq((Vec2 *)&local_18);
     local_14 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
     fVar5 = (1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14;
     // [seh] local_8 = 0xffffffff;
@@ -291,7 +291,7 @@ void AIHunt::runTravelLogic(float param_1)
       iVar2 = *(int *)(iVar4 + 0x1c4);
       iVar4 = *(int *)(iVar4 + 0x1c8) - iVar2 >> 5;
       if (((iVar4 != 0) && (iVar4 = iVar4 * 0x20, iVar2 + -0x20 + iVar4 != 0)) &&
-         (bVar3 = cocos2d::Vec2::equals((Vec2 *)(iVar4 + iVar2 + -0x18),(Vec2 *)((char *)this + 0x48)),
+         (bVar3 = ((Vec2 *)(iVar4 + iVar2 + -0x18))->equals((Vec2 *)((char *)this + 0x48)),
          bVar3)) {
         // [seh] ExceptionList = local_10;
         return;
@@ -372,7 +372,7 @@ void AIHunt::runLurkLogic(float param_1)
     local_18 = 0;
     // [seh] local_8 = 0;
     local_2c = 0x4fd69e;
-    local_14 = cocos2d::Vec2::getDistance((Vec2 *)(*(int *)((char *)this + 0x24) + 0x118),(Vec2 *)&local_1c)
+    local_14 = ((Vec2 *)(*(int *)((char *)this + 0x24) + 0x118))->getDistance((Vec2 *)&local_1c)
     ;
     // [seh] local_8 = 0xffffffff;
     if ((0.0 < local_14) && (*(int *)(*(Ship **)((char *)this + 0x24) + 0xd4) != 1)) {

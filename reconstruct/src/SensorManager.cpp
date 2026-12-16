@@ -19,8 +19,7 @@ void SensorManager::down(Ship * param_1)
       ghidra::Singleton<void>::instance = operator_new(1);
       this_ = (SensorManager *)extraout_ECX;
     }
-    NetworkData::sendShipCommand
-              ((NetworkData *)this_,0x70,(double)((ulonglong)in_stack_ffffffc0 << 0x20),
+    ((NetworkData *)this_)->sendShipCommand(0x70,(double)((ulonglong)in_stack_ffffffc0 << 0x20),
                in_stack_ffffffc4,in_stack_ffffffcc);
     return;
   }
@@ -44,8 +43,7 @@ void SensorManager::up(Ship * param_1)
       ghidra::Singleton<void>::instance = operator_new(1);
       this_ = (SensorManager *)extraout_ECX;
     }
-    NetworkData::sendShipCommand
-              ((NetworkData *)this_,0x71,(double)((ulonglong)in_stack_ffffffc0 << 0x20),
+    ((NetworkData *)this_)->sendShipCommand(0x71,(double)((ulonglong)in_stack_ffffffc0 << 0x20),
                in_stack_ffffffc4,in_stack_ffffffcc);
     return;
   }
@@ -70,8 +68,7 @@ void SensorManager::left(Ship * param_1)
       ghidra::Singleton<void>::instance = operator_new(1);
       this_ = (SensorManager *)extraout_ECX;
     }
-    NetworkData::sendShipCommand
-              ((NetworkData *)this_,0x73,(double)((ulonglong)unaff_EBP << 0x20),
+    ((NetworkData *)this_)->sendShipCommand(0x73,(double)((ulonglong)unaff_EBP << 0x20),
                (double)CONCAT44(param_1,unaff_retaddr),in_stack_00000008);
     return;
   }
@@ -100,8 +97,7 @@ void SensorManager::right(Ship * param_1)
       ghidra::Singleton<void>::instance = operator_new(1);
       this_ = (SensorManager *)extraout_ECX;
     }
-    NetworkData::sendShipCommand
-              ((NetworkData *)this_,0x72,(double)((ulonglong)unaff_EBP << 0x20),
+    ((NetworkData *)this_)->sendShipCommand(0x72,(double)((ulonglong)unaff_EBP << 0x20),
                (double)CONCAT44(param_1,unaff_retaddr),in_stack_00000008);
     return;
   }
@@ -131,8 +127,7 @@ bool SensorManager::keyPressed(KeyCode param_1)
         ghidra::Singleton<void>::instance = operator_new(1);
         this_00 = (Ship *)extraout_ECX;
       }
-      NetworkData::sendShipCommand
-                ((NetworkData *)this_00,0x71,(double)((ulonglong)in_stack_ffffffc0 << 0x20),
+      ((NetworkData *)this_00)->sendShipCommand(0x71,(double)((ulonglong)in_stack_ffffffc0 << 0x20),
                  in_stack_ffffffc4,in_stack_ffffffcc);
       return true;
     }

@@ -308,8 +308,7 @@ void EmailManager::sendEmail(CommsData * param_1, Email * param_2)
       if (0xf < *(uint *)(pAVar4 + 0x7c)) {
         pAVar6 = *(AnimationFrames **)pAVar6;
       }
-      LogSystem::addLogLine
-                (this_00,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001,
+      (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001,
                  "Email sent to %s",pAVar6);
       if (0xf < *(uint *)(pAVar4 + 0x30)) {
         this_02 = *(std::string **)this_02;
@@ -602,9 +601,8 @@ void EmailManager::runLogic(CommsData * param_1, float param_2, bool param_3)
               local_2d = 1;
               if (*(int *)(iVar4 + 0x84) - *(int *)(iVar4 + 0x80) >> 2 != 0) {
                 do {
-                  bVar1 = Requirement::checkReq
-                                    (*(Requirement **)
-                                      (*(int *)(*(int *)(iVar6 + uVar8 * 4) + 0x80) + uVar7 * 4),
+                  bVar1 = (*(Requirement **)
+                                      (*(int *)(*(int *)(iVar6 + uVar8 * 4) + 0x80) + uVar7 * 4))->checkReq(
                                      *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                      *(BankAccount **)(g_gameData + 0x124));
                   iVar6 = *(int *)((char *)this + 8);
@@ -798,8 +796,7 @@ int EmailManager::getDraftCount()
         iVar6 = *(int *)(iVar7 + 0x48);
         if (*(int *)(iVar7 + 0x4c) - iVar6 >> 2 != 0) {
           do {
-            bVar2 = Requirement::checkReq
-                              (*(Requirement **)(iVar6 + uVar8 * 4),
+            bVar2 = (*(Requirement **)(iVar6 + uVar8 * 4))->checkReq(
                                *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                *(BankAccount **)(g_gameData + 0x124));
             if (!bVar2) goto LAB_0043aa88;
@@ -816,9 +813,8 @@ int EmailManager::getDraftCount()
             bVar2 = true;
             if (*(int *)(iVar10 + 0x68) - *(int *)(iVar10 + 100) >> 2 != 0) {
               do {
-                bVar3 = Requirement::checkReq
-                                  (*(Requirement **)
-                                    (*(int *)(*(int *)(iVar6 + uVar8 * 4) + 100) + uVar9 * 4),
+                bVar3 = (*(Requirement **)
+                                    (*(int *)(*(int *)(iVar6 + uVar8 * 4) + 100) + uVar9 * 4))->checkReq(
                                    *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                    *(BankAccount **)(g_gameData + 0x124));
                 if (!bVar3) {
@@ -953,8 +949,7 @@ void EmailManager::syncEmails(CommsData * param_1)
       if ((int)local_34 < 2) goto LAB_0043ac4d;
       pcVar8 = "%d emails received";
     }
-    LogSystem::addLogLine
-              (this_01,*(LogPriority *)(*(int *)(pGVar3 + 0xd0) + 0x224),&DAT_00000001,pcVar8,
+    (this_01)->addLogLine(*(LogPriority *)(*(int *)(pGVar3 + 0xd0) + 0x224),&DAT_00000001,pcVar8,
                local_34,uVar4);
   }
 LAB_0043ac4d:

@@ -77,7 +77,7 @@ LAB_00534788:
   }
                     // WARNING: Could not recover jumptable at 0x00534782. Too many branches
                     // WARNING: Treating indirect jump as call
-  cocos2d::Layer::~Layer((Layer *)this);
+  ((Layer *)this)->~Layer();
   return;
 }
 
@@ -169,7 +169,7 @@ void ServerPresentationInterface::renderOutlines()
   local_24 = 0x2600;
   local_1c = 0x812f;
   local_18 = (AnimationFrames *)0x812f;
-  cocos2d::Texture2D::setTexParameters(pTVar4,(_TexParams *)&local_24);
+  (pTVar4)->setTexParameters((_TexParams *)&local_24);
   (**(code **)(*(int *)pSVar3 + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   ppAVar2 = *(AnimationFrames ***)(this_00 + 4);
@@ -218,7 +218,7 @@ void ServerPresentationInterface::renderOutlines()
   local_24 = 0x2600;
   local_1c = 0x812f;
   local_18 = (AnimationFrames *)0x812f;
-  cocos2d::Texture2D::setTexParameters(pTVar4,(_TexParams *)&local_24);
+  (pTVar4)->setTexParameters((_TexParams *)&local_24);
   (**(code **)(*(int *)pSVar3 + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   ppAVar2 = *(AnimationFrames ***)(this_00 + 4);
@@ -1049,7 +1049,7 @@ void ServerPresentationInterface::quit(int param_1)
   this_00 = ghidra::any_singleton();
   (this_00)->shutdown();
   this_01 = cocos2d::Director::getInstance();
-  cocos2d::Director::end(this_01);
+  (this_01)->end();
   // [seh] ExceptionList = local_10;
   return;
 }

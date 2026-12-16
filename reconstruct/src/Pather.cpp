@@ -681,10 +681,9 @@ switchD_00591d95_caseD_3:
                 pPVar19 = local_18;
                 iVar10 = *(int *)(g_gameData + 0xd8);
                 *(MetaGameAction **)(pPVar11 + 8) = local_24;
-                local_30 = cocos2d::Vec2::getDistanceSq
-                                     ((Vec2 *)(*(int *)(*(int *)(iVar10 + 0xa8) +
+                local_30 = ((Vec2 *)(*(int *)(*(int *)(iVar10 + 0xa8) +
                                                        *(int *)(*(int *)local_18 + local_1c * 4) * 4
-                                                       ) + 8),
+                                                       ) + 8))->getDistanceSq(
                                       (Vec2 *)(*(int *)(*(int *)(iVar10 + 0xa8) +
                                                        *(int *)(param_1 + 4) * 4) + 8));
                 local_24 = (MetaGameAction *)(0x5f3759df - ((uint)local_30 >> 1));
@@ -706,9 +705,8 @@ switchD_00591d95_caseD_3:
           pGVar6 = g_gameData;
           iVar10 = *(int *)pPVar19;
           *(MetaGameAction **)(pPVar11 + 8) = local_24;
-          fVar20 = cocos2d::Vec2::getDistanceSq
-                             ((Vec2 *)(*(int *)(*(int *)(*(int *)(pGVar6 + 0xd8) + 0xa8) +
-                                               *(int *)(iVar10 + uVar16 * 4) * 4) + 8),
+          fVar20 = ((Vec2 *)(*(int *)(*(int *)(*(int *)(pGVar6 + 0xd8) + 0xa8) +
+                                               *(int *)(iVar10 + uVar16 * 4) * 4) + 8))->getDistanceSq(
                               (Vec2 *)(*(int *)(*(int *)(*(int *)(pGVar6 + 0xd8) + 0xa8) +
                                                *(int *)(param_1 + 4) * 4) + 8));
           local_24 = (MetaGameAction *)(0x5f3759df - ((uint)fVar20 >> 1));

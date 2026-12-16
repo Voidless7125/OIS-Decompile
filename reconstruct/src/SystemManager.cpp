@@ -33,8 +33,7 @@ void SystemManager::generatePower(float param_1)
         fVar6 = 0.0;
       }
       else {
-        iVar4 = ComponentInterfaceInstance::getEfficiencyPercent
-                          ((ComponentInterfaceInstance *)piVar2[3]);
+        iVar4 = ((ComponentInterfaceInstance *)piVar2[3])->getEfficiencyPercent();
         fVar6 = *(float *)(piVar2[2] + 0xc4) * ((float)iVar4 / 100.0);
       }
       fVar1 = (float)piVar2[0x17];
@@ -945,8 +944,7 @@ void SystemManager::resetHardware(int param_1)
                 fVar7 = 0.0;
               }
               else {
-                iVar4 = ComponentInterfaceInstance::getEfficiencyPercent
-                                  ((ComponentInterfaceInstance *)piVar1[3]);
+                iVar4 = ((ComponentInterfaceInstance *)piVar1[3])->getEfficiencyPercent();
                 fVar7 = *(float *)(piVar1[2] + 0xc4) * ((float)iVar4 / 100.0);
               }
               *(float *)(*(int *)(*(int *)((char *)this + 0x3c) + uVar6 * 4) + 0x5c) = fVar7 / 3.0;
@@ -1448,16 +1446,14 @@ LAB_00524dde:
       debugPrint("GAME",
                  "%s: damaging module \'%s\' for %d points of %s damage at impact point %dx%d",
                  puVar13,puVar12,local_24,(&PTR_s_Nominal_005e19c8)[(int)param_2],local_3c,uVar19);
-      ComponentInterfaceInstance::damageAtLocation
-                ((ComponentInterfaceInstance *)piVar4[3],local_24,(DamageType)param_2,(int)pMVar17,
+      ((ComponentInterfaceInstance *)piVar4[3])->damageAtLocation(local_24,(DamageType)param_2,(int)pMVar17,
                  uVar19);
       if ((*(char *)((int)piVar4 + 99) == '\0') ||
          (cVar3 = (**(code **)(*piVar4 + 0x14))(), cVar3 != '\0')) {
         fVar23 = 0.0;
       }
       else {
-        iVar5 = ComponentInterfaceInstance::getEfficiencyPercent
-                          ((ComponentInterfaceInstance *)piVar4[3]);
+        iVar5 = ((ComponentInterfaceInstance *)piVar4[3])->getEfficiencyPercent();
         fVar23 = *(float *)(piVar4[2] + 0xc4) * ((float)iVar5 / 100.0);
       }
       this_01 = local_18;
@@ -1485,15 +1481,13 @@ LAB_00524dde:
             }
             debugPrint("GAME","%s: damaging module \'%s\' for %d points of %s damage",puVar13,
                        puVar12,local_24,(&PTR_s_Nominal_005e19c8)[(int)param_2]);
-            ComponentInterfaceInstance::damage
-                      ((ComponentInterfaceInstance *)piVar4[3],local_24,(DamageType)param_2);
+            ((ComponentInterfaceInstance *)piVar4[3])->damage(local_24,(DamageType)param_2);
             if ((*(char *)((int)piVar4 + 99) == '\0') ||
                (cVar3 = (**(code **)(*piVar4 + 0x14))(), cVar3 != '\0')) {
               fVar23 = 0.0;
             }
             else {
-              iVar5 = ComponentInterfaceInstance::getEfficiencyPercent
-                                ((ComponentInterfaceInstance *)piVar4[3]);
+              iVar5 = ((ComponentInterfaceInstance *)piVar4[3])->getEfficiencyPercent();
               fVar23 = *(float *)(piVar4[2] + 0xc4) * ((float)iVar5 / 100.0);
             }
             if (fVar23 < (float)piVar4[0x17]) {
@@ -1560,16 +1554,14 @@ LAB_00524dde:
             local_3c = local_3c + 1;
             debugPrint("GAME","%s: (module %d) damaging module \'%s\' for %d points of %s damage",
                        puVar13,local_3c,puVar12,local_24,(&PTR_s_Nominal_005e19c8)[(int)param_2]);
-            ComponentInterfaceInstance::damage
-                      ((ComponentInterfaceInstance *)piVar4[3],iVar14,(DamageType)param_2);
+            ((ComponentInterfaceInstance *)piVar4[3])->damage(iVar14,(DamageType)param_2);
             this_ = local_18;
             if ((*(char *)((int)piVar4 + 99) == '\0') ||
                (cVar3 = (**(code **)(*piVar4 + 0x14))(), cVar3 != '\0')) {
               fVar23 = 0.0;
             }
             else {
-              iVar14 = ComponentInterfaceInstance::getEfficiencyPercent
-                                 ((ComponentInterfaceInstance *)piVar4[3]);
+              iVar14 = ((ComponentInterfaceInstance *)piVar4[3])->getEfficiencyPercent();
               fVar23 = *(float *)(piVar4[2] + 0xc4) * ((float)iVar14 / 100.0);
             }
             if (fVar23 < (float)piVar4[0x17]) {

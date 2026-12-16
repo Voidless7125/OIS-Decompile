@@ -118,9 +118,8 @@ void UI_ComponentStorage::dragOnto(undefined4 param_1_00, int param_1, int param
         if (g_gameLogic[0x71] != (byte)0x0) {
           // [seh] ExceptionList = &stack0xfffffff0;
           ghidra::any_singleton();
-          NetworkData::sendShipCommand
-                    (this,0x80,(double)((ulonglong)uVar4 << 0x20),(double)CONCAT44(pvVar7,unaff_ESI)
-                     ,(double)CONCAT44(uVar9,puVar8));
+          (this)->sendShipCommand(0x80,(double)((ulonglong)uVar4 << 0x20),(double)CONCAT44(pvVar7,unaff_ESI)
+,(double)CONCAT44(uVar9,puVar8));
           // [seh] ExceptionList = pvVar7;
           return;
         }
@@ -136,8 +135,7 @@ void UI_ComponentStorage::dragOnto(undefined4 param_1_00, int param_1, int param
       else {
         // [seh] ExceptionList = &stack0xfffffff0;
         ghidra::any_singleton();
-        NetworkData::sendShipCommand
-                  (this_00,0x80,(double)((ulonglong)uVar4 << 0x20),
+        (this_00)->sendShipCommand(0x80,(double)((ulonglong)uVar4 << 0x20),
                    (double)CONCAT44(pvVar7,unaff_ESI),(double)CONCAT44(uVar9,puVar8));
       }
       pcVar6 = "Component dragged.";
@@ -457,8 +455,7 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
           ghidra::Singleton<void>::instance = operator_new(1);
           pNVar5 = extraout_ECX;
         }
-        NetworkData::sendShipCommand
-                  (pNVar5,0x7d,(double)((ulonglong)uVar3 << 0x20),
+        (pNVar5)->sendShipCommand(0x7d,(double)((ulonglong)uVar3 << 0x20),
                    (double)CONCAT44(unaff_ESI,unaff_EDI),(double)CONCAT44(pUVar8,unaff_EBX));
       }
       debugPrint("DETAIL","selection error");
@@ -491,8 +488,7 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
   }
   iVar7 = 0x7d;
 LAB_00567323:
-  NetworkData::sendShipCommand
-            (pNVar5,iVar7,(double)((ulonglong)uVar3 << 0x20),(double)CONCAT44(unaff_ESI,unaff_EDI),
+  (pNVar5)->sendShipCommand(iVar7,(double)((ulonglong)uVar3 << 0x20),(double)CONCAT44(unaff_ESI,unaff_EDI),
              (double)CONCAT44(pUVar8,unaff_EBX));
   // [seh] ExceptionList = local_10;
   return;

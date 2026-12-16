@@ -88,7 +88,7 @@ LAB_0056921a:
   }
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -304,8 +304,7 @@ void UI_EngPanel::render()
       piVar13 = (int *)0x0;
 LAB_005694e4:
       local_84 = pAVar14;
-      HVar6 = Ship::getDamageStateForHullSection
-                        (*(Ship **)(g_gameData + 0xd0),*(HullLocation *)(pAVar14 + 0xc));
+      HVar6 = (*(Ship **)(g_gameData + 0xd0))->getDamageStateForHullSection(*(HullLocation *)(pAVar14 + 0xc));
       if (HVar6 != 5) {
         local_7c = (AnimationFrames *)0x0;
         local_34 = 0xf00000000;
@@ -546,7 +545,7 @@ LAB_00569c52:
           *(undefined4 *)(p_Var9 + 8) = 0x812f;
           *(undefined4 *)(p_Var9 + 0xc) = 0x812f;
         }
-        cocos2d::Texture2D::setTexParameters((Texture2D *)local_94,p_Var9);
+        ((Texture2D *)local_94)->setTexParameters(p_Var9);
         iVar1 = *(int *)pAVar14;
         cocos2d::Size::Size((Size *)&local_a8,160.0,27.0);
         (**(code **)(iVar1 + 0xac))();
@@ -685,8 +684,7 @@ void UI_EngPanel::mouseUp(float param_2, float param_3)
         ghidra::Singleton<void>::instance = operator_new(1);
         this_00 = extraout_ECX_00;
       }
-      NetworkData::sendShipCommand
-                (this_00,0x7c,(double)((ulonglong)uVar1 << 0x20),
+      (this_00)->sendShipCommand(0x7c,(double)((ulonglong)uVar1 << 0x20),
                  (double)CONCAT44(unaff_ESI,unaff_EDI),(double)CONCAT44(puVar9,pvVar8));
     }
     (**(code **)(*(int *)this + 0x294))();
@@ -749,8 +747,7 @@ void UI_EngPanel::mouseHoverUpdate(float param_2, float param_3)
        (param_3 <= (float)(int)(&moduleSlotHeightLookup)[iVar1] + (float)puVar8[5])) break;
     puVar8 = puVar8 + 6;
   }
-  pSVar6 = SystemManager::getModule
-                     (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40),puVar8[2]);
+  pSVar6 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(puVar8[2]);
   if (pSVar6 == (ShipModule *)0x0) {
     puVar9 = (undefined *)*puVar8;
     piVar7 = (int *)(&PTR_s_Computer_005e2cb8)[iVar1];
@@ -830,8 +827,7 @@ std::string * UI_EngPanel::getDragLook(std::string * param_2, float param_3, flo
           param_3 <= (float)(int)(&moduleSlotWidthLookup)[iVar1] + *(float *)(iVar4 + 0x10))) &&
          ((*(float *)(iVar4 + 0x14) <= param_4 &&
           (param_4 <= (float)(int)(&moduleSlotHeightLookup)[iVar1] + *(float *)(iVar4 + 0x14))))) {
-        pSVar3 = SystemManager::getModule
-                           (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40),
+        pSVar3 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(
                             *(int *)(iVar4 + 8));
         if (pSVar3 != (ShipModule *)0x0) {
           strUsingArgs((char *)param_2,"EngModule_%s.png",(&PTR_s_comp_005e2cc8)[iVar1]);
@@ -960,8 +956,7 @@ void UI_EngPanel::dragOnto(int param_1, int param_2, float param_4, float param_
                     ghidra::Singleton<void>::instance = operator_new(1);
                     this_01 = extraout_ECX;
                   }
-                  NetworkData::sendShipCommand
-                            (this_01,0xce,(double)((ulonglong)uVar2 << 0x20),
+                  (this_01)->sendShipCommand(0xce,(double)((ulonglong)uVar2 << 0x20),
                              (double)CONCAT44(unaff_ESI,unaff_EDI),
                              (double)CONCAT44(pvVar7,unaff_EBX));
                   (**(code **)(*(int *)this + 0x294))();

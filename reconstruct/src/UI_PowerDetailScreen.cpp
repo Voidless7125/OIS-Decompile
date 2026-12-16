@@ -268,8 +268,7 @@ LAB_0057fb22:
   if (*(int *)(iVar11 + 4) == 0xd) {
     iVar11 = *(int *)(g_gameData + 0xd0);
     fVar20 = (float)*(double *)(iVar11 + 0x30);
-    Sector::getSolarRadiationAt
-              (*(Sector **)(iVar11 + 0x24),(float)*(double *)(iVar11 + 0x28),fVar20);
+    (*(Sector **)(iVar11 + 0x24))->getSolarRadiationAt((float)*(double *)(iVar11 + 0x28),fVar20);
     if (fVar20 <= 0.8) {
       if (fVar20 <= 0.5) {
         uVar9 = 0x38;

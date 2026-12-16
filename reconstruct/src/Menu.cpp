@@ -270,7 +270,7 @@ LAB_0052bd41:
   *(undefined4 *)((char *)this + 0x290) = 0;
   *(undefined4 *)((char *)this + 0x294) = 0xf;
   ((char *)this)[0x280] = (byte)0x0;
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }

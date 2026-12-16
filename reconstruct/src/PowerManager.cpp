@@ -225,8 +225,7 @@ LAB_004ac173:
            ) {
           cVar6 = (**(code **)(*(int *)this_00 + 0x14))();
           if (cVar6 == '\0') {
-            iVar10 = ComponentInterfaceInstance::getEfficiencyPercent
-                               (*(ComponentInterfaceInstance **)(this_00 + 0xc));
+            iVar10 = (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getEfficiencyPercent();
             local_3c = *(float *)(*(int *)(this_00 + 8) + 0xc4) * ((float)iVar10 / 100.0);
           }
           else {
@@ -256,16 +255,14 @@ LAB_004ac65f:
             if (this_00[0x62] == (byte)0x0) {
               puVar20 = *(undefined1 **)(iVar10 + 0xc0);
               local_b0 = puVar20;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(this_00 + 0xc));
+              (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
               fVar21 = (float)puVar20 * (float)local_b0 + (float)local_b0;
             }
             else {
               local_b0 = (undefined1 *)((float)*(int *)(this_00 + 100) / 100.0);
               pcVar12 = *(char **)(iVar10 + 0xbc);
               local_b4 = pcVar12;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(this_00 + 0xc));
+              (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
               fVar21 = ((float)pcVar12 * (float)local_b4 + (float)local_b4) * (float)local_b0;
             }
           }
@@ -294,16 +291,14 @@ LAB_004ac65f:
           if (this_00[99] != (byte)0x0) {
             if (this_00[0x62] == (byte)0x0) {
               local_b0 = puVar20;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(this_00 + 0xc));
+              (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
               fVar21 = in_XMM0._0_4_ * (float)local_b0 + (float)local_b0;
             }
             else {
               local_b4 = (char *)((float)*(int *)(this_00 + 100) / 100.0);
               puVar20 = *(undefined1 **)(iVar10 + 0xbc);
               local_b0 = puVar20;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(this_00 + 0xc));
+              (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
               fVar21 = ((float)puVar20 * (float)local_b0 + (float)local_b0) * (float)local_b4;
             }
           }
@@ -1212,8 +1207,7 @@ void PowerManager::getDetailInformation()
               // [mislabelled-dtor] word::~word((word *)local_2c);
               fVar19 = (float)*(int *)(*(int *)(pSVar2 + 8) + 0xd4);
               fVar18 = fVar19;
-              ComponentInterfaceInstance::getEmissionsModifier
-                        (*(ComponentInterfaceInstance **)(pSVar2 + 0xc));
+              (*(ComponentInterfaceInstance **)(pSVar2 + 0xc))->getEmissionsModifier();
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Actual     : `$%.2fdBw\n",
                                             (double)(fVar18 * fVar19 + fVar19));
               // [seh] local_8 = 0x1c;
@@ -1247,8 +1241,7 @@ void PowerManager::getDetailInformation()
               // [mislabelled-dtor] word::~word((word *)local_2c);
               fVar19 = (float)*(int *)(*(int *)(pSVar2 + 8) + 0xcc);
               fVar18 = fVar19;
-              ComponentInterfaceInstance::getEmissionsModifier
-                        (*(ComponentInterfaceInstance **)(pSVar2 + 0xc));
+              (*(ComponentInterfaceInstance **)(pSVar2 + 0xc))->getEmissionsModifier();
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Actual     : `$%.2fdBw\n",
                                             (double)(fVar18 * fVar19 + fVar19));
               // [seh] local_8 = 0x1f;
@@ -1283,8 +1276,7 @@ void PowerManager::getDetailInformation()
               // [mislabelled-dtor] word::~word((word *)local_2c);
               fVar18 = *(float *)(*(int *)(pSVar2 + 8) + 0xc0);
               fVar19 = fVar18;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(pSVar2 + 0xc));
+              (*(ComponentInterfaceInstance **)(pSVar2 + 0xc))->getPowerModifier();
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Actual     : `$%.2fkW/s\n",
                                             (double)(fVar19 * fVar18 + fVar18));
               // [seh] local_8 = 0x22;
@@ -1319,8 +1311,7 @@ void PowerManager::getDetailInformation()
               // [mislabelled-dtor] word::~word((word *)local_2c);
               fVar18 = *(float *)(*(int *)(pSVar2 + 8) + 0xbc);
               fVar19 = fVar18;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(pSVar2 + 0xc));
+              (*(ComponentInterfaceInstance **)(pSVar2 + 0xc))->getPowerModifier();
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Actual     : `$%.2fkW/s\n",
                                             (double)(fVar19 * fVar18 + fVar18));
               // [seh] local_8 = 0x25;

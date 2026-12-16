@@ -73,8 +73,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
     }
     if (this_00 != (Ship *)0x0) {
       do {
-        HVar3 = Ship::getDamageStateForHullSection
-                          (this_00,(HullLocation)(pUVar6 + (-0x4dc - (int)this)));
+        HVar3 = (this_00)->getDamageStateForHullSection((HullLocation)(pUVar6 + (-0x4dc - (int)this)));
         if ((HVar3 == 0) || (HVar3 == 5)) {
           *(int *)pUVar4 = 0xff;
         }
@@ -451,7 +450,7 @@ bool UI_ShipHullState::checkState(float param_1)
         (**(code **)(**(int **)(local_3c + -0x9c) + 0x23c))();
       }
       pCVar1 = (Color3B *)((int)&hullDamageColour + HVar4 * 3);
-      cocos2d::Color3B::operator!=(local_34,pCVar1);
+      (local_34)->operator!=(pCVar1);
       *(undefined2 *)local_34 = *(undefined2 *)pCVar1;
       local_34[2] = *(Color3B *)((int)&hullDamageColour + HVar4 * 3 + 2);
       if (this_01 != (UI_ShipHullState *)local_2c) {

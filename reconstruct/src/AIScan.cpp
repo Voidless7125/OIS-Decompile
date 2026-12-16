@@ -221,7 +221,7 @@ void AIScan::runLogic(float param_1)
   local_58 = (float)*(double *)(iVar3 + 0x28);
   local_54 = (Stats *)(float)*(double *)(iVar3 + 0x30);
   // [seh] local_8 = 1;
-  fVar13 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_58,(Vec2 *)&local_60);
+  fVar13 = ((Vec2 *)&local_58)->getDistanceSq((Vec2 *)&local_60);
   local_4c = (Faction *)(0x5f3759df - ((uint)fVar13 >> 1));
   // [seh] local_8 = 0xffffffff;
   if ((25.0 <= (1.5 - fVar13 * 0.5 * (float)local_4c * (float)local_4c) * (float)local_4c * fVar13)
@@ -237,8 +237,7 @@ void AIScan::runLogic(float param_1)
       this_00 = *(Requirement **)
                  (*(int *)(uVar12 * 4 + *(int *)(*(int *)(iVar3 + 0x24) + 0x10c)) + 0x18);
       if ((this_00 == (Requirement *)0x0) ||
-         (bVar1 = Requirement::checkReq
-                            (this_00,*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+         (bVar1 = (this_00)->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124)), bVar1)) {
         ghidra::str::ctor
                   (local_88,*(std::string **)
@@ -247,8 +246,7 @@ void AIScan::runLogic(float param_1)
         local_64 = GameData::getGoodWithShortName();
         if ((local_64 != (Good *)0x0) &&
            ((*(CargoHold **)(*(int *)((char *)this + 0x34) + 0x1f8) != (CargoHold *)0x0 &&
-            (iVar3 = CargoHold::amountHeld
-                               (*(CargoHold **)(*(int *)((char *)this + 0x34) + 0x1f8),*(int *)local_64),
+            (iVar3 = (*(CargoHold **)(*(int *)((char *)this + 0x34) + 0x1f8))->amountHeld(*(int *)local_64),
             0 < iVar3)))) {
           local_45 = '\x01';
           break;

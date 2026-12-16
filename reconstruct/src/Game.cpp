@@ -29,7 +29,7 @@ bool Game::init()
   // [seh] puStack_c = &DAT_005b12d2;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  bVar1 = cocos2d::Layer::init((Layer *)this);
+  bVar1 = ((Layer *)this)->init();
   if (!bVar1) {
     // [seh] ExceptionList = local_10;
     return false;
@@ -105,7 +105,7 @@ LAB_00402d57:
     *(undefined4 *)(this_01 + 0x1c) = 1;
     (this_01)->startSyncingServerInfoState();
   }
-  cocos2d::Node::scheduleUpdate((Node *)this);
+  ((Node *)this)->scheduleUpdate();
   // [seh] ExceptionList = local_10;
   return true;
 }
@@ -182,8 +182,7 @@ void Game::update(float param_1)
         if (0xf < uVar7) {
           ppppuVar5 = ppppuVar6;
         }
-        LogSystem::addLogLine
-                  (this_03,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004,"%s",
+        (this_03)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004,"%s",
                    ppppuVar5);
         this_01 = ghidra::any_singleton();
         ppppuVar6 = (undefined4 ****)local_2c[0];

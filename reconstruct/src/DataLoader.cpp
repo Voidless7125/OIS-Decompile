@@ -16007,7 +16007,7 @@ LAB_004501cc:
       pEVar10 = (EngineeringSlotLocation *)
                 new ((void *)(local_8c)) EngineeringSlotLocation();
       ghidra::lib::vector__push_back((ghidra::vector *)((char *)this_ + 0x13c),pEVar10);
-      cocos2d::Vec2::~Vec2(local_7c);
+      (local_7c)->~Vec2();
       // [seh] local_8 = 0xffffffff;
       ghidra::lib::vector___Tidy((ghidra::vector *)local_38);
     }
@@ -16061,7 +16061,7 @@ LAB_004501cc:
         pEVar10 = (EngineeringSlotLocation *)
                   new ((void *)(local_8c)) EngineeringSlotLocation();
         ghidra::lib::vector__push_back((ghidra::vector *)((char *)this_ + 0x13c),pEVar10);
-        cocos2d::Vec2::~Vec2(local_7c);
+        (local_7c)->~Vec2();
         // [seh] local_8 = 0xffffffff;
         ghidra::lib::vector___Tidy((ghidra::vector *)local_38);
         puVar18 = local_60 + 1;
@@ -27555,7 +27555,7 @@ LAB_0045fda4:
       local_44 = pAVar16;
       local_3c = iVar10;
       cocos2d::Vec2::Vec2((Vec2 *)&local_34,local_7c);
-      cocos2d::Vec2::~Vec2(local_7c);
+      (local_7c)->~Vec2();
       pEVar3 = *(EngineeringSlotLocation **)((char *)this_ + 0x140);
       if (*(EngineeringSlotLocation **)((char *)this_ + 0x144) == pEVar3) {
         uStack_b4 = 0x460e50;
@@ -27570,7 +27570,7 @@ LAB_0045fda4:
         cocos2d::Vec2::Vec2((Vec2 *)(pEVar3 + 0x10),(Vec2 *)&local_34);
         *(int *)((char *)this_ + 0x140) = *(int *)((char *)this_ + 0x140) + 0x18;
       }
-      cocos2d::Vec2::~Vec2((Vec2 *)&local_34);
+      ((Vec2 *)&local_34)->~Vec2();
       ghidra::lib::vector___Tidy((ghidra::vector *)local_88);
     }
   }
@@ -27659,7 +27659,7 @@ LAB_0045fda4:
       local_44 = (AnimationFrames *)local_68;
       local_3c = iVar10;
       cocos2d::Vec2::Vec2((Vec2 *)&local_34,local_7c);
-      cocos2d::Vec2::~Vec2(local_7c);
+      (local_7c)->~Vec2();
       pEVar3 = *(EngineeringSlotLocation **)((char *)this_ + 0x140);
       if (*(EngineeringSlotLocation **)((char *)this_ + 0x144) == pEVar3) {
         uStack_b4 = 0x460be2;
@@ -27674,7 +27674,7 @@ LAB_0045fda4:
         cocos2d::Vec2::Vec2((Vec2 *)(pEVar3 + 0x10),(Vec2 *)&local_34);
         *(int *)((char *)this_ + 0x140) = *(int *)((char *)this_ + 0x140) + 0x18;
       }
-      cocos2d::Vec2::~Vec2((Vec2 *)&local_34);
+      ((Vec2 *)&local_34)->~Vec2();
       // [seh] local_8._0_1_ = 9;
       ghidra::lib::vector___Tidy((ghidra::vector *)local_88);
       uVar12 = uVar12 + 1;
@@ -32384,7 +32384,7 @@ LAB_004669f7:
         local_4c = 0;
         local_48 = 0xf;
         local_5c[0] = (void *)((uint)local_5c[0] & 0xffffff00);
-        cocos2d::Rect::~Rect((Rect *)&local_6c);
+        ((Rect *)&local_6c)->~Rect();
         // [seh] local_8._0_1_ = 0xff;
         // [seh] local_8._1_3_ = 0xffffff;
         ghidra::lib::vector___Tidy((ghidra::vector *)&local_38);
@@ -35029,7 +35029,7 @@ void DataLoader::createShip()
             pVVar14 = (Vec2 *)cocos2d::Vec2::Vec2((Vec2 *)local_4c,(float)iVar9,fVar33);
             // [seh] local_8._0_1_ = 0x40;
             ghidra::lib::vector__push_back((ghidra::vector *)(local_c0 + 0x4c),pVVar14);
-            cocos2d::Vec2::~Vec2((Vec2 *)local_4c);
+            ((Vec2 *)local_4c)->~Vec2();
           }
           else {
             pSVar16 = (g_gameData)->getSectorWithID(*(int *)(local_c0 + 0xe0));
@@ -35076,7 +35076,7 @@ void DataLoader::createShip()
       pVVar14 = (Vec2 *)cocos2d::Vec2::Vec2((Vec2 *)local_4c,(float)iVar9,fVar33);
       // [seh] local_8._0_1_ = 0x3b;
       ghidra::lib::vector__push_back((ghidra::vector *)(local_c0 + 0x4c),pVVar14);
-      cocos2d::Vec2::~Vec2((Vec2 *)local_4c);
+      ((Vec2 *)local_4c)->~Vec2();
     }
     else {
       pbVar13 = ghidra::lib::vector__operator_x5b_x5d(local_68,0);
@@ -35146,7 +35146,7 @@ void DataLoader::createShip()
     }
     ghidra::lib::vector__push_back((ghidra::vector *)(local_c0 + 0x4c),(Vec2 *)&local_d0);
     // [seh] local_8._0_1_ = 1;
-    cocos2d::Vec2::~Vec2((Vec2 *)&local_d0);
+    ((Vec2 *)&local_d0)->~Vec2();
   }
   ghidra::str::ctor(local_2c,"destination");
   // [seh] local_8._0_1_ = 0x46;
@@ -35383,7 +35383,7 @@ void DataLoader::createShip()
             cocos2d::Vec2::Vec2((Vec2 *)local_64,(float)iVar9,fVar33);
             // [seh] local_8 = CONCAT31(local_8._1_3_,0x69);
             ghidra::lib::vector__push_back((ghidra::vector *)(local_c0 + 0x70),(Vec2 *)local_64);
-            cocos2d::Vec2::~Vec2((Vec2 *)local_64);
+            ((Vec2 *)local_64)->~Vec2();
           }
           // [seh] local_8._0_1_ = 1;
           ghidra::lib::vector___x7evector(local_50);
@@ -35419,7 +35419,7 @@ void DataLoader::createShip()
       this_00 = (ghidra::vector *)(local_c0 + 0x70);
 LAB_0046c5cd:
       ghidra::lib::vector__push_back(this_00,(Vec2 *)local_64);
-      cocos2d::Vec2::~Vec2((Vec2 *)local_64);
+      ((Vec2 *)local_64)->~Vec2();
     }
     else {
       uVar6 = ghidra::lib::vector__size(local_50);
@@ -45423,7 +45423,7 @@ LAB_00479db8:
     // [seh] local_8._0_1_ = 5;
     *(float *)(pRVar6 + 0x314) = (float)dVar25;
     // [mislabelled-dtor] word::~word((word *)local_9c);
-    bVar3 = cocos2d::Quaternion::isZero((Quaternion *)(pRVar6 + 0x308));
+    bVar3 = ((Quaternion *)(pRVar6 + 0x308))->isZero();
     if (!bVar3) {
       pRVar6[0x318] = (byte)0x1;
     }

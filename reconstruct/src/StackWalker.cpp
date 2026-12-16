@@ -234,8 +234,7 @@ LAB_00595f58:
     if (iVar2 != 0) {
       pcVar7 = (code *)0x0;
       do {
-        StackWalkerInternal::LoadModule
-                  (local_648,local_64c,acStack_518,acStack_618,
+        (local_648)->LoadModule(local_64c,acStack_518,acStack_618,
                    CONCAT44(uStack_620,iStack_624 >> 0x1f),unaff_EDI);
         pcVar7 = pcVar7 + 1;
         iVar2 = (*pcVar6)();

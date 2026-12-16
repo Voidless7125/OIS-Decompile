@@ -73,7 +73,7 @@ void RoomEditor::describeCurrentState()
                         local_68 / OSInterface::renderScale);
     local_70 = local_84;
     local_68 = local_7c;
-    cocos2d::Vec3::~Vec3((Vec3 *)&local_84);
+    ((Vec3 *)&local_84)->~Vec3();
     local_34 = 0;
     local_30 = 0xf;
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
@@ -127,10 +127,10 @@ void RoomEditor::describeCurrentState()
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-    cocos2d::Quaternion::~Quaternion(local_88);
-    cocos2d::Quaternion::~Quaternion(local_98);
-    cocos2d::Quaternion::~Quaternion(local_a8);
-    cocos2d::Quaternion::~Quaternion(local_54);
+    (local_88)->~Quaternion();
+    (local_98)->~Quaternion();
+    (local_a8)->~Quaternion();
+    (local_54)->~Quaternion();
     // [seh] local_8._0_1_ = 0;
     if (0xf < local_30) {
       pnVar12 = (nothrow_t *)(local_30 + 1);
@@ -264,7 +264,7 @@ void RoomEditor::describeCurrentState()
         operator_delete(pvVar11,pnVar12);
       }
     }
-    cocos2d::Vec3::~Vec3((Vec3 *)&local_70);
+    ((Vec3 *)&local_70)->~Vec3();
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);

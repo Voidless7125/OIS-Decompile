@@ -1937,7 +1937,7 @@ LAB_004abec8:
     local_20 = (NavPoint *)(float)*(double *)(*(int *)(iVar8 + 0x6c) + 0x30);
     // [seh] local_8 = 1;
     local_28 = (NavPoint *)&DAT_00000001;
-    fVar17 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_24,(Vec2 *)(*(int *)(iVar8 + 0x34) + 8));
+    fVar17 = ((Vec2 *)&local_24)->getDistanceSq((Vec2 *)(*(int *)(iVar8 + 0x34) + 8));
     fVar9 = (float)(0x5f3759df - ((uint)fVar17 >> 1));
     if (0.1 < (1.5 - fVar17 * 0.5 * fVar9 * fVar9) * fVar9 * fVar17) goto LAB_004abec8;
     bVar4 = true;

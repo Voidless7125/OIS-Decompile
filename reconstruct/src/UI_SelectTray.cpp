@@ -79,7 +79,7 @@ UI_SelectTray::~UI_SelectTray()
   }
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }

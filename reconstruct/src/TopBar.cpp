@@ -79,7 +79,7 @@ TopBar::TopBar(bool param_1, bool param_2)
     local_14 = this;
     this_00 = cocos2d::Node::create();
     *(Node **)((char *)this + 0x2c) = this_00;
-    cocos2d::Ref::retain((Ref *)this_00);
+    ((Ref *)this_00)->retain();
     local_1c = 0x3f000000;
     local_18 = 0x3f000000;
     // [seh] local_8 = 5;
@@ -117,7 +117,7 @@ TopBar::~TopBar()
   ghidra::lib::_Destroy_range___x28_x29(extraout_ECX,pSVar3,unaff_EDI);
   *(undefined4 *)((char *)this + 0x6c) = *(undefined4 *)((char *)this + 0x68);
   if (*(Ref **)((char *)this + 0x2c) != (Ref *)0x0) {
-    cocos2d::Ref::autorelease(*(Ref **)((char *)this + 0x2c));
+    (*(Ref **)((char *)this + 0x2c))->autorelease();
     *(undefined4 *)((char *)this + 0x2c) = 0;
   }
   if (*(ScreenTab **)((char *)this + 0x68) != (ScreenTab *)0x0) {
@@ -878,7 +878,7 @@ LAB_00562b84:
       strWithMaxLength();
       pUVar7 = UIText::create();
       *(UIText **)((char *)this + 100) = pUVar7;
-      cocos2d::Ref::retain((Ref *)pUVar7);
+      ((Ref *)pUVar7)->retain();
       local_110 = 0x3f000000;
       local_10c = 0;
       // [seh] local_8._0_1_ = 0xe;
@@ -929,7 +929,7 @@ LAB_005635ea:
     strWithMaxLength();
     pUVar7 = UIText::create();
     *(UIText **)((char *)this + 100) = pUVar7;
-    cocos2d::Ref::retain((Ref *)pUVar7);
+    ((Ref *)pUVar7)->retain();
     local_128 = 0x3f000000;
     local_124 = 0;
     // [seh] local_8._0_1_ = 0x12;

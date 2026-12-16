@@ -506,8 +506,7 @@ LAB_00508a9e:
       do {
         this_01 = *(Requirement **)(*(int *)(uVar23 * 4 + *piVar17) + 0x18);
         if ((this_01 == (Requirement *)0x0) ||
-           (bVar7 = Requirement::checkReq
-                              (this_01,*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+           (bVar7 = (this_01)->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                *(BankAccount **)(g_gameData + 0x124)), bVar7)) {
           uStack_c4 = 0x508b0f;
           ghidra::str::ctor

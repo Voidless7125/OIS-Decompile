@@ -221,8 +221,7 @@ LAB_00430d0f:
             uVar7 = 0;
             iVar10 = piVar11[0x18];
           }
-          bVar3 = ConversationOption::checkReq
-                            (*(ConversationOption **)(iVar10 + uVar7 * 4),
+          bVar3 = (*(ConversationOption **)(iVar10 + uVar7 * 4))->checkReq(
                              *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
           if (bVar3) break;
@@ -263,8 +262,7 @@ LAB_00430dde:
             iVar10 = (piVar11[0x19] - piVar11[0x18] >> 2) + -1;
             *(int *)((char *)this + 0x94) = iVar10;
           }
-          bVar3 = ConversationOption::checkReq
-                            (*(ConversationOption **)(piVar11[0x18] + iVar10 * 4),
+          bVar3 = (*(ConversationOption **)(piVar11[0x18] + iVar10 * 4))->checkReq(
                              *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
           if (bVar3) break;
@@ -310,8 +308,7 @@ LAB_00430ee3:
   iVar3 = piVar5[0x18];
   if (piVar5[0x19] - iVar3 >> 2 != 0) {
     do {
-      bVar1 = ConversationOption::checkReq
-                        (*(ConversationOption **)(iVar3 + uVar2 * 4),
+      bVar1 = (*(ConversationOption **)(iVar3 + uVar2 * 4))->checkReq(
                          *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                          *(BankAccount **)(g_gameData + 0x124));
       if (bVar1) {
@@ -358,8 +355,7 @@ LAB_00430f76:
     debugPrint("WARNING","Invalid conversation option selected in pComms");
     return;
   }
-  bVar1 = ConversationOption::checkReq
-                    (this_00,*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+  bVar1 = (this_00)->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                      *(BankAccount **)(g_gameData + 0x124));
   if (bVar1) {
     ghidra::any_singleton();
@@ -411,8 +407,7 @@ LAB_00430f76:
     pSVar3 = ghidra::any_singleton();
     (pSVar3)->playSound(pSVar7, SVar8, iVar9);
     if ((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
-      LogSystem::addLogLine
-                ((LogSystem *)g_gameData,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),
+      ((LogSystem *)g_gameData)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),
                  &DAT_00000002,"You must complete a task before proceeding.");
       return;
     }
@@ -933,8 +928,7 @@ LAB_004319fc:
             local_3c = true;
             if (cVar2 == '\0') goto LAB_004319fc;
           }
-          pCVar5 = Ship::getForcedConversation
-                             (*(Ship **)(*(int *)(iVar17 + 0xcc) + local_40 * 4),local_3c);
+          pCVar5 = (*(Ship **)(*(int *)(iVar17 + 0xcc) + local_40 * 4))->getForcedConversation(local_3c);
           if (pCVar5 != (Conversation *)0x0) {
             iVar1 = *(int *)(*(int *)(iVar17 + 0xcc) + local_40 * 4);
             if (iVar1 != *(int *)(g_gameData + 0xd0)) {
@@ -990,12 +984,10 @@ LAB_00431a93:
         // [seh] local_8 = 0;
         ghidra::lib::transform___x28_x29();
         if (*(char *)(*(int *)((char *)this + 0x8c) + 0x1d) == '\0') {
-          LogSystem::addLogLine
-                    (this_00,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)0x3);
+          (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)0x3);
         }
         else {
-          LogSystem::addLogLine
-                    (this_00,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)0x3);
+          (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)0x3);
         }
         debugPrint("DETAIL","HAILING PLAYER");
         if (0xf < local_18) {
@@ -1085,8 +1077,7 @@ LAB_00431e04:
     SVar16 = 0x26;
     pSVar8 = ghidra::any_singleton();
     (pSVar8)->playSound(SVar16, iVar17);
-    LogSystem::addLogLine
-              (this_01,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
+    (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
   }
   if (*(float *)((char *)this + 0x18) != -1.0) {
     if (*(int *)((char *)this + 0x6c) == 1) {
@@ -2392,8 +2383,7 @@ LAB_00433488:
   // [cookie] __security_check_cookie(local_c ^ (uint)auStack_2c);
   return;
 LAB_00433570:
-  local_29 = ConversationOption::checkReq
-                       (*(ConversationOption **)(iVar13 + uVar6 * 4),
+  local_29 = (*(ConversationOption **)(iVar13 + uVar6 * 4))->checkReq(
                         *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                         *(BankAccount **)(g_gameData + 0x124));
   if (((bool)local_29) || ((char)piVar1[2] == '\0')) {
@@ -2465,8 +2455,7 @@ bool PrivateCommsManager::hasValidOptionInCurrentElement()
             return false;
           }
           do {
-            bVar2 = ConversationOption::checkReq
-                              (*(ConversationOption **)(iVar5 + uVar3 * 4),
+            bVar2 = (*(ConversationOption **)(iVar5 + uVar3 * 4))->checkReq(
                                *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                *(BankAccount **)(g_gameData + 0x124));
             if (bVar2) {
@@ -2721,8 +2710,7 @@ LAB_00433ae1:
           bVar4 = ghidra::lib::_Traits_equal___x28_x29("Unknown",7,pcVar6,unaff_EDI);
           if (bVar4) {
             puVar9 = (undefined4 *)
-                     SensorData::describe
-                               (*(SensorData **)(local_78 * 4 + *(int *)(iVar1 + 0x214)),
+                     (*(SensorData **)(local_78 * 4 + *(int *)(iVar1 + 0x214)))->describe(
                                 SUB41(local_44,0),'\0');
             // [seh] local_8 = 0;
             if (0xf < (uint)puVar9[5]) {

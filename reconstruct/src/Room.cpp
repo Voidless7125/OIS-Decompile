@@ -86,8 +86,8 @@ void Room::render(float param_1, Node * param_2)
   local_1c = this;
   if (this_01 != pVVar2) {
     do {
-      cocos2d::Vec3::~Vec3(this_01 + 0xc);
-      cocos2d::Vec3::~Vec3(this_01);
+      (this_01 + 0xc)->~Vec3();
+      (this_01)->~Vec3();
       this_01 = this_01 + 0x1c;
     } while (this_01 != pVVar2);
     this_01 = *(Vec3 **)(local_1c + 0xa4);
@@ -128,8 +128,8 @@ void Room::render(float param_1, Node * param_2)
         }
         pcVar8 = ~Vec3_exref;
         // [seh] local_8 = 0xffffffff;
-        cocos2d::Vec3::~Vec3(local_58);
-        cocos2d::Vec3::~Vec3(local_64);
+        (local_58)->~Vec3();
+        (local_64)->~Vec3();
         iVar7 = *(int *)(pRVar10 + 0x90);
       }
       if (*(int *)(*(RoomObject **)(iVar9 + iVar7) + 0x3c) == 4) {
@@ -152,7 +152,7 @@ void Room::render(float param_1, Node * param_2)
     pAVar5 = cocos2d::AmbientLight::create((Color3B *)WHITE_exref);
     *(AmbientLight **)(pRVar10 + 0x9c) = pAVar5;
     *(undefined4 *)(pAVar5 + 0x27c) = 2;
-    cocos2d::BaseLight::setIntensity(*(BaseLight **)(pRVar10 + 0x9c),*(float *)(pRVar10 + 0x40));
+    (*(BaseLight **)(pRVar10 + 0x9c))->setIntensity(*(float *)(pRVar10 + 0x40));
     (**(code **)(**(int **)(pRVar10 + 0x9c) + 0x25c))(pRVar10 + 0x8c);
     (**(code **)(*(int *)param_1 + 0x10c))(*(undefined4 *)(pRVar10 + 0x9c));
     iVar9 = *(int *)(pRVar10 + 0x94);
@@ -538,22 +538,22 @@ RoomObject * Room::getObjectClickedOn(float param_2, float param_3)
   pVVar11 = local_50;
   pSVar10 = local_20;
   pCVar3 = cocos2d::Camera::getDefaultCamera();
-  cocos2d::Camera::unproject(pCVar3,pSVar10,pVVar11,pVVar4);
+  (pCVar3)->unproject(pSVar10,pVVar11,pVVar4);
   pVVar4 = local_2c;
   pVVar11 = local_44;
   pSVar10 = local_20;
   pCVar3 = cocos2d::Camera::getDefaultCamera();
-  cocos2d::Camera::unproject(pCVar3,pSVar10,pVVar11,pVVar4);
+  (pCVar3)->unproject(pSVar10,pVVar11,pVVar4);
   this_00 = operator_new(0x18);
   // [seh] local_8._0_1_ = 5;
   local_18 = this_00;
-  pVVar4 = (Vec3 *)cocos2d::Vec3::operator-(local_2c,local_5c);
+  pVVar4 = (Vec3 *)(local_2c)->operator-(local_5c);
   // [seh] local_8 = CONCAT31(local_8._1_3_,6);
   local_14 = (Ray *)0x1;
   pPVar5 = ghidra::any_singleton();
   local_14 = (Ray *)cocos2d::Ray::Ray(this_00,(Vec3 *)(pPVar5 + 0x2fc),pVVar4);
   // [seh] local_8 = 4;
-  cocos2d::Vec3::~Vec3(local_5c);
+  (local_5c)->~Vec3();
   uVar8 = 0;
   iVar7 = *(int *)((char *)this + 0x90);
   if (*(int *)((char *)this + 0x94) - iVar7 >> 2 != 0) {
@@ -566,8 +566,8 @@ RoomObject * Room::getObjectClickedOn(float param_2, float param_3)
           this_01 = *(Sprite3D **)(iVar7 + 0x3dc);
         }
         pfVar12 = (float *)0x0;
-        pAVar6 = cocos2d::Sprite3D::getAABB(this_01);
-        bVar2 = cocos2d::Ray::intersects(local_14,pAVar6,pfVar12);
+        pAVar6 = (this_01)->getAABB();
+        bVar2 = (local_14)->intersects(pAVar6,pfVar12);
         if (bVar2) {
           pRVar9 = *(RoomObject **)(*(int *)((char *)this + 0x90) + uVar8 * 4);
           goto LAB_00537220;
@@ -579,10 +579,10 @@ RoomObject * Room::getObjectClickedOn(float param_2, float param_3)
   }
   pRVar9 = (RoomObject *)0x0;
 LAB_00537220:
-  cocos2d::Vec3::~Vec3(local_2c);
-  cocos2d::Vec3::~Vec3(local_44);
-  cocos2d::Vec3::~Vec3(local_38);
-  cocos2d::Vec3::~Vec3(local_50);
+  (local_2c)->~Vec3();
+  (local_44)->~Vec3();
+  (local_38)->~Vec3();
+  (local_50)->~Vec3();
   // [seh] ExceptionList = local_10;
   return pRVar9;
 }
@@ -650,23 +650,23 @@ std::string * Room::getObjectTooltipText(undefined4 param_1, std::string * param
     pVVar13 = local_54;
     pSVar12 = local_24;
     pCVar3 = cocos2d::Camera::getDefaultCamera();
-    cocos2d::Camera::unproject(pCVar3,pSVar12,pVVar13,pVVar4);
+    (pCVar3)->unproject(pSVar12,pVVar13,pVVar4);
     pVVar4 = local_30;
     pVVar13 = local_48;
     pSVar12 = local_24;
     pCVar3 = cocos2d::Camera::getDefaultCamera();
-    cocos2d::Camera::unproject(pCVar3,pSVar12,pVVar13,pVVar4);
+    (pCVar3)->unproject(pSVar12,pVVar13,pVVar4);
     this_ = operator_new(0x18);
     // [seh] local_8._0_1_ = 5;
     local_18 = this_;
-    pVVar4 = (Vec3 *)cocos2d::Vec3::operator-(local_30,local_60);
+    pVVar4 = (Vec3 *)(local_30).operator-(local_60);
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
     local_1c = 2;
     pPVar5 = ghidra::any_singleton();
     local_18 = (Ray *)cocos2d::Ray::Ray(this_,(Vec3 *)(pPVar5 + 0x2fc),pVVar4);
     pcVar11 = ~Vec3_exref;
     // [seh] local_8 = 4;
-    cocos2d::Vec3::~Vec3(local_60);
+    (local_60)->~Vec3();
     uVar8 = 0;
     iVar7 = *(int *)(local_14 + 0x90);
     if (*(int *)(local_14 + 0x94) - iVar7 >> 2 != 0) {
@@ -676,8 +676,8 @@ std::string * Room::getObjectTooltipText(undefined4 param_1, std::string * param
         if (*(int *)(iVar9 + 0x3c) == 6) {
           if (*(Sprite3D **)(iVar9 + 0x3dc) != (Sprite3D *)0x0) {
             pfVar14 = (float *)0x0;
-            pAVar6 = cocos2d::Sprite3D::getAABB(*(Sprite3D **)(iVar9 + 0x3dc));
-            bVar1 = cocos2d::Ray::intersects(local_18,pAVar6,pfVar14);
+            pAVar6 = (*(Sprite3D **)(iVar9 + 0x3dc))->getAABB();
+            bVar1 = (local_18)->intersects(pAVar6,pfVar14);
             if (bVar1) {
               iVar9 = *(int *)(*(int *)(local_14 + 0x90) + uVar8 * 4);
               piVar10 = (int *)(*(int *)(local_14 + 0x90) + uVar8 * 4);
@@ -685,10 +685,10 @@ std::string * Room::getObjectTooltipText(undefined4 param_1, std::string * param
                 ghidra::str::ctor
                           (param_2,(std::string *)
                                    (*(int *)(*(int *)(iVar9 + 0x100) + 0x1c) + 0xc));
-                cocos2d::Vec3::~Vec3(local_30);
-                cocos2d::Vec3::~Vec3(local_48);
-                cocos2d::Vec3::~Vec3(local_3c);
-                cocos2d::Vec3::~Vec3(local_54);
+                (local_30).~Vec3();
+                (local_48)->~Vec3();
+                (local_3c).~Vec3();
+                (local_54)->~Vec3();
                 // [seh] ExceptionList = local_10;
                 return param_2;
               }
@@ -708,16 +708,16 @@ LAB_00537431:
               iVar7 = *(int *)(*piVar10 + 0x44c);
             }
             pfVar14 = (float *)0x0;
-            pAVar6 = cocos2d::Sprite3D::getAABB(*(Sprite3D **)(iVar7 + 0x3dc));
-            bVar1 = cocos2d::Ray::intersects(local_18,pAVar6,pfVar14);
+            pAVar6 = (*(Sprite3D **)(iVar7 + 0x3dc))->getAABB();
+            bVar1 = (local_18)->intersects(pAVar6,pfVar14);
             if (bVar1) {
               ghidra::str::ctor
                         (param_2,(std::string *)
                                  (*(int *)(*(int *)(local_14 + 0x90) + uVar8 * 4) + 0x24));
-              cocos2d::Vec3::~Vec3(local_30);
-              cocos2d::Vec3::~Vec3(local_48);
-              cocos2d::Vec3::~Vec3(local_3c);
-              cocos2d::Vec3::~Vec3(local_54);
+              (local_30).~Vec3();
+              (local_48)->~Vec3();
+              (local_3c).~Vec3();
+              (local_54)->~Vec3();
               // [seh] ExceptionList = local_10;
               return param_2;
             }

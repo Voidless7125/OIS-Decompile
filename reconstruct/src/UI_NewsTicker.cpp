@@ -88,7 +88,7 @@ LAB_0057f3ba:
   }
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -174,8 +174,7 @@ void UI_NewsTicker::render()
   // [seh] local_8 = 0;
   bVar2 = false;
   local_30 = this_;
-  ComputerSystem::getMostRecentArticles
-            (*(ComputerSystem **)(g_gameLogic + 0xc),(int)&local_44,in_stack_ffffffa4);
+  (*(ComputerSystem **)(g_gameLogic + 0xc))->getMostRecentArticles((int)&local_44,in_stack_ffffffa4);
   // [seh] local_8._0_1_ = 1;
   uVar7 = 0;
   iVar8 = local_40 - local_44 >> 0x1f;

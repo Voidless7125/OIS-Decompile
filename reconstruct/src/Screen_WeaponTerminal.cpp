@@ -67,7 +67,7 @@ void Screen_WeaponTerminal::configure()
   pCVar6 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
   pCVar7 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
   (**(code **)(**(int **)((char *)this + 0x1c) + 0x48))();
-  cocos2d::Ref::retain(*(Ref **)((char *)this + 0x1c));
+  (*(Ref **)((char *)this + 0x1c))->retain();
   iVar3 = (**(code **)(**(int **)((char *)this + 0x1c) + 0xb0))();
   local_1e0 = *(TextField **)(iVar3 + 4);
   (**(code **)(**(int **)((char *)this + 0x1c) + 0xb0))();
@@ -649,8 +649,7 @@ void Screen_WeaponTerminal::cmd_List(char param_1)
         pWVar5 = *(WeaponClass **)pWVar5;
       }
       local_58 = (double)*(float *)(pWVar3 + 0x108);
-      TextEngine::addLinef
-                (local_5c,*(char **)((char *)this + 0x20)," `3%s: %s`7, %.02fgm/s, yield %.0f `7- `$%dc",
+      (local_5c)->addLinef(*(char **)((char *)this + 0x20)," `3%s: %s`7, %.02fgm/s, yield %.0f `7- `$%dc",
                  pWVar5);
       // [seh] local_8 = local_8 & 0xffffff00;
       if (0xf < local_18) {
@@ -724,8 +723,7 @@ void Screen_WeaponTerminal::cmd_Inventory()
     if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 8) != 0) {
       (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
       local_3c = 0x5544c0;
-      TextEngine::addLinef
-                (*(TextEngine **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 8),
+      (*(TextEngine **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 8))->addLinef(
                  *(char **)((char *)this + 0x20));
     }
   }
@@ -794,8 +792,7 @@ LAB_005545fd:
             *(int *)(iVar2 + 0x68) = *(int *)(iVar2 + 0x68) + 1;
             local_40[0] = (std::string)0x0;
             ghidra::str::assign(local_40,"CM",2);
-            BankAccount::addTransaction
-                      (*(BankAccount **)(g_gameData + 0x124),extraout_ECX,0xffffffce);
+            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX,0xffffffce);
             (this_00)->addLinef(*(char **)((char *)this + 0x20));
             goto LAB_005546a4;
           }
@@ -847,8 +844,7 @@ LAB_005546a4:
             if (((float)iVar7 < *(float *)(*(int *)(iVar2 + 8) + 0x104)) && (*piVar6 == 0)) {
               (*(Ship **)(g_gameData + 0xd0))->addWeapon(_param_1, -1);
               ghidra::str::ctor(local_40,(std::string *)_param_1);
-              BankAccount::addTransaction
-                        (*(BankAccount **)(g_gameData + 0x124),extraout_ECX_00,
+              (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_00,
                          -*(int *)(_param_1 + 0x1a0));
               uStack_3c = 0x55483a;
               (this_01)->addLinef(*(char **)((char *)this + 0x20));

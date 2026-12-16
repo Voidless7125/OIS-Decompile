@@ -83,7 +83,7 @@ UI_PowerScreen::~UI_PowerScreen()
   }
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -619,8 +619,7 @@ LAB_0058164a:
           goto LAB_00581640;
         }
       }
-      bVar3 = cocos2d::Color3B::operator!=
-                        ((Color3B *)(*(int *)(*(int *)((char *)this + 0x430) + iVar14) + 0x288),
+      bVar3 = ((Color3B *)(*(int *)(*(int *)((char *)this + 0x430) + iVar14) + 0x288))->operator!=(
                          (Color3B *)&local_30);
       if (bVar3) {
         (*(UIRectangle **)(*(int *)((char *)this + 0x430) + iVar14))->setColour();
@@ -706,16 +705,14 @@ LAB_005818e8:
           if (this_00[0x62] == (byte)0x0) {
             local_3c = *(float *)(*(int *)(this_00 + 8) + 0xc0);
             auVar16 = ZEXT416((uint)local_3c);
-            ComponentInterfaceInstance::getPowerModifier
-                      (*(ComponentInterfaceInstance **)(this_00 + 0xc));
+            (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
             fVar17 = auVar16._0_4_ * local_3c + local_3c;
           }
           else {
             local_34 = (char *)((float)*(int *)(this_00 + 100) / 100.0);
             local_3c = *(float *)(*(int *)(this_00 + 8) + 0xbc);
             auVar16 = ZEXT416((uint)local_3c);
-            ComponentInterfaceInstance::getPowerModifier
-                      (*(ComponentInterfaceInstance **)(this_00 + 0xc));
+            (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
             fVar17 = (auVar16._0_4_ * local_3c + local_3c) * (float)local_34;
           }
           goto LAB_00581960;
@@ -843,8 +840,7 @@ LAB_00581c90:
   }
   if (param_2[0x62] == (byte)0x0) {
     iVar2 = *(int *)(*(int *)(param_2 + 8) + 0xd4);
-    ComponentInterfaceInstance::getEmissionsModifier
-              (*(ComponentInterfaceInstance **)(param_2 + 0xc));
+    (*(ComponentInterfaceInstance **)(param_2 + 0xc))->getEmissionsModifier();
     fVar8 = (float)iVar2;
     param_1 = (Sprite *)(in_XMM0_Da * fVar8 + fVar8);
   }
@@ -888,7 +884,7 @@ LAB_00581c90:
 LAB_00581c44:
   pCVar12 = (Color3B *)&param_2;
   this_00 = (Color3B *)(**(code **)(*(int *)pSVar3 + 0x254))();
-  bVar4 = cocos2d::Color3B::operator!=(this_00,pCVar12);
+  bVar4 = (this_00)->operator!=(pCVar12);
   if ((!bVar4) && (cVar5 = (**(code **)(*(int *)pSVar3 + 0xb8))(), cVar5 != '\0')) {
     return false;
   }
@@ -954,9 +950,8 @@ void UI_PowerScreen::mouseUp(float param_2, float param_3)
       ghidra::Singleton<void>::instance = operator_new(1);
       this_00 = extraout_ECX_00;
     }
-    NetworkData::sendShipCommand
-              (this_00,0x7b,(double)((ulonglong)uVar2 << 0x20),(double)CONCAT44(unaff_ESI,unaff_EDI)
-               ,(double)CONCAT44(puVar5,pvVar4));
+    (this_00)->sendShipCommand(0x7b,(double)((ulonglong)uVar2 << 0x20),(double)CONCAT44(unaff_ESI,unaff_EDI)
+,(double)CONCAT44(puVar5,pvVar4));
     updateRender(this);
     // [seh] ExceptionList = pvVar4;
     return;

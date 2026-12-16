@@ -2812,11 +2812,9 @@ void TradeLocation::addRandomModules()
         pSVar7 = (ShipModule *)new ((void *)(pSVar7)) ShipModule(pSVar1);
         // [seh] local_8 = 0xffffffff;
         local_1c = (GameData *)
-                   ShipModuleClass::getRandomConfigurationOfType
-                             (*(ShipModuleClass **)(pSVar7 + 8),extraout_ECX);
+                   (*(ShipModuleClass **)(pSVar7 + 8))->getRandomConfigurationOfType(extraout_ECX);
         if (local_1c != (GameData *)0x0) {
-          ComponentInterfaceInstance::applyConfiguration
-                    (*(ComponentInterfaceInstance **)(pSVar7 + 0xc),(ModuleConfiguration *)local_1c)
+          (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->applyConfiguration((ModuleConfiguration *)local_1c)
           ;
           iVar15 = (pSVar7)->getValue();
           iVar8 = rand();
@@ -2834,8 +2832,7 @@ void TradeLocation::addRandomModules()
             puVar14 = (undefined4 *)*puVar14;
           }
           local_14 = pAVar9;
-          iVar15 = ComponentInterfaceInstance::getComponentCount
-                             (*(ComponentInterfaceInstance **)(pSVar7 + 0xc));
+          iVar15 = (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->getComponentCount();
           debugPrint("DETAIL","Populating module %s with config %s: value %d, with %d components.",
                      puVar14,(&PTR_s___Brand_New_005dfb70)[*(int *)local_1c],local_24,iVar15);
           ppAVar2 = *(AnimationFrames ***)(local_20 + 0x5c);
@@ -2861,11 +2858,9 @@ void TradeLocation::addRandomModules()
           local_24 = (AnimationFrames *)pSVar7;
           iVar8 = rand();
           if (iVar8 % 6 == 0) {
-            pMVar10 = ShipModuleClass::getRandomConfigurationOfType
-                                (*(ShipModuleClass **)(pSVar7 + 8),6);
+            pMVar10 = (*(ShipModuleClass **)(pSVar7 + 8))->getRandomConfigurationOfType(6);
             if (pMVar10 != (ModuleConfiguration *)0x0) {
-              ComponentInterfaceInstance::applyConfiguration
-                        (*(ComponentInterfaceInstance **)(pSVar7 + 0xc),pMVar10);
+              (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->applyConfiguration(pMVar10);
               iVar8 = 0;
               do {
                 if (*(int *)(iVar8 + 4 + *(int *)(pSVar7 + 0xc)) != 0) {
@@ -2950,8 +2945,7 @@ LAB_0049f1fb:
               }
               pAVar9 = local_14;
               if (pMVar10 != (ModuleConfiguration *)0x0) {
-                ComponentInterfaceInstance::applyConfiguration
-                          (*(ComponentInterfaceInstance **)(pSVar7 + 0xc),pMVar10);
+                (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->applyConfiguration(pMVar10);
                 local_1c = (GameData *)(pSVar7)->getValue();
                 if (*(int *)pMVar10 == 1) {
                   iVar8 = rand();
@@ -2964,8 +2958,7 @@ LAB_0049f1fb:
                   if (0xf < *(uint *)(*(int *)(pSVar7 + 8) + 0x1c)) {
                     local_24 = *(AnimationFrames **)local_24;
                   }
-                  iVar8 = ComponentInterfaceInstance::getComponentCount
-                                    (*(ComponentInterfaceInstance **)(pSVar7 + 0xc));
+                  iVar8 = (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->getComponentCount();
                   debugPrint("DETAIL",
                              "Populating module %s with config %s: value %d, with %d components.",
                              local_24,(&PTR_s___Brand_New_005dfb70)[*(int *)pMVar10],local_1c,iVar8)
@@ -3655,15 +3648,13 @@ LAB_0049fce2:
             }
             if (bVar6) {
               iVar25 = rand();
-              ComponentInterfaceInstance::damage
-                        ((ComponentInterfaceInstance *)piVar17[3],iVar25 % 6 + 1,3);
+              ((ComponentInterfaceInstance *)piVar17[3])->damage(iVar25 % 6 + 1,3);
               if ((*(char *)((int)piVar17 + 99) == '\0') ||
                  (cVar7 = (**(code **)(*piVar17 + 0x14))(), cVar7 != '\0')) {
                 fVar27 = 0.0;
               }
               else {
-                iVar25 = ComponentInterfaceInstance::getEfficiencyPercent
-                                   ((ComponentInterfaceInstance *)piVar17[3]);
+                iVar25 = ((ComponentInterfaceInstance *)piVar17[3])->getEfficiencyPercent();
                 fVar27 = *(float *)(piVar17[2] + 0xc4) * ((float)iVar25 / 100.0);
               }
               if (fVar27 < (float)piVar17[0x17]) {

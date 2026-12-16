@@ -43,7 +43,7 @@ float Ship::getSpeed()
   local_18 = 0;
   local_14 = 0;
   // [seh] local_8 = 0;
-  cocos2d::Vec2::getDistance((Vec2 *)((char *)this + 0x118),(Vec2 *)&local_18);
+  ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_18);
   // [seh] ExceptionList = local_10;
   return (float)extraout_ST1;
 }
@@ -376,8 +376,7 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   *(undefined4 **)((char *)this + 0x40) = puVar7;
   puVar7[0x12] = this;
   setDefaultEMCONSettings(this);
-  CargoHold::configureSlots
-            (*(CargoHold **)((char *)this + 0x1f8),*(int *)(*(int *)((char *)this + 0x254) + 0xe8),
+  (*(CargoHold **)((char *)this + 0x1f8))->configureSlots(*(int *)(*(int *)((char *)this + 0x254) + 0xe8),
              *(int *)(*(int *)((char *)this + 0x254) + 0xe4));
   puVar7 = operator_new(0x60);
   *puVar7 = this;
@@ -1152,7 +1151,7 @@ SensorData * Ship::getMostDangerousSensorObject()
         local_28 = (float)*(double *)((char *)this + 0x28);
         local_24 = (float)*(double *)((char *)this + 0x30);
         // [seh] local_8 = 1;
-        fVar4 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_28,(Vec2 *)&local_20);
+        fVar4 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_20);
         local_18 = (float)(0x5f3759df - ((uint)fVar4 >> 1));
         fVar4 = (1.5 - fVar4 * 0.5 * local_18 * local_18) * local_18 * fVar4;
         if (((pSVar3 == (SensorData *)0x0) || (*(int *)(pSVar3 + 0xe0) == 0)) || (fVar4 < local_14))
@@ -1168,7 +1167,7 @@ LAB_0050bdd0:
         local_38 = (float)*(double *)((char *)this + 0x28);
         local_34 = (float)*(double *)((char *)this + 0x30);
         // [seh] local_8 = 3;
-        fVar4 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_38,(Vec2 *)&local_30);
+        fVar4 = ((Vec2 *)&local_38)->getDistanceSq((Vec2 *)&local_30);
         local_18 = (float)(0x5f3759df - ((uint)fVar4 >> 1));
         fVar4 = (1.5 - fVar4 * 0.5 * local_18 * local_18) * local_18 * fVar4;
         if (((pSVar3 == (SensorData *)0x0) || (fVar4 < local_14)) || (*(int *)(pSVar3 + 0xe0) != 0))
@@ -1736,8 +1735,7 @@ int Ship::getHullDamagePercent()
     if (iVar3 != iVar2) {
       do {
         if (*pHVar5 == HVar4) {
-          iVar2 = ShipClass::hullStrengthForSection
-                            (*(ShipClass **)(local_c + 0x254),(HullLocation)local_1c);
+          iVar2 = (*(ShipClass **)(local_c + 0x254))->hullStrengthForSection((HullLocation)local_1c);
           local_8 = (float)*(int *)(iVar2 + 8) + local_8;
           break;
         }
@@ -2123,7 +2121,7 @@ SensorData * Ship::getSensorDataNear()
       // [seh] local_8 = 0;
       pVVar1 = (Vec2 *)(*(SensorData **)(iVar3 + uVar4 * 4))->getPresumedLocation();
       // [seh] local_8 = 1;
-      fVar5 = cocos2d::Vec2::getDistanceSq((Vec2 *)&stack0x00000004,pVVar1);
+      fVar5 = ((Vec2 *)&stack0x00000004)->getDistanceSq(pVVar1);
       fVar2 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
       if ((1.5 - fVar5 * 0.5 * fVar2 * fVar2) * fVar2 * fVar5 < in_XMM2_Da) {
         // [seh] ExceptionList = local_10;
@@ -2544,7 +2542,7 @@ void Ship::runPassiveSensorLogic(float param_1)
         local_5c = local_48;
         local_58 = (float)(dVar8 * (double)local_4c);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-        cocos2d::Vec2::operator+((Vec2 *)&local_64,(Vec2 *)&local_6c);
+        ((Vec2 *)&local_64)->operator+((Vec2 *)&local_6c);
         // [seh] local_8 = 0xffffffff;
         *(double *)(*(int *)(*(int *)((char *)this_ + 0x214) + uVar5 * 4) + 0x10) = (double)local_6c;
         *(double *)(*(int *)(*(int *)((char *)this_ + 0x214) + uVar5 * 4) + 0x18) = (double)local_68;
@@ -2688,8 +2686,7 @@ float Ship::getWaveform(float param_1)
           iVar4 = *(int *)(iVar1 + 0xcc);
         }
         if (0.0 < (float)iVar4 * in_XMM2_Da) {
-          WaveformData::addPeak
-                    ((WaveformData *)param_1,(float)(int)((float)iVar4 * in_XMM2_Da),uVar3);
+          ((WaveformData *)param_1)->addPeak((float)(int)((float)iVar4 * in_XMM2_Da),uVar3);
         }
       }
       iVar4 = *(int *)((char *)this + 0x40);
@@ -2898,14 +2895,12 @@ Ship * Ship::performSensorScan(float param_1)
               local_bc = (float)*(double *)((char *)this_ + 0x28);
               local_b8 = (float)*(double *)((char *)this_ + 0x30);
               // [seh] local_8 = 1;
-              local_68 = cocos2d::Vec2::getDistance((Vec2 *)&local_bc,(Vec2 *)&local_a4);
+              local_68 = ((Vec2 *)&local_bc)->getDistance((Vec2 *)&local_a4);
               // [seh] local_8 = 0xffffffff;
-              iVar6 = ComponentInterfaceInstance::getEfficiencyPercent
-                                (*(ComponentInterfaceInstance **)(**(int **)((char *)this_ + 0x40) + 0xc));
+              iVar6 = (*(ComponentInterfaceInstance **)(**(int **)((char *)this_ + 0x40) + 0xc))->getEfficiencyPercent();
               local_68 = ((float)iVar6 / 100.0) * local_68;
               local_3c = *(float *)(pSVar16 + 0xe0);
-              iVar6 = ComponentInterfaceInstance::getEfficiencyPercent
-                                (*(ComponentInterfaceInstance **)(**(int **)((char *)this_ + 0x40) + 0xc));
+              iVar6 = (*(ComponentInterfaceInstance **)(**(int **)((char *)this_ + 0x40) + 0xc))->getEfficiencyPercent();
               local_3c = *(float *)(*(int *)(**(int **)((char *)this_ + 0x40) + 8) + 0xe4) *
                          ((float)iVar6 / 100.0) * local_3c;
               if ((*(int *)(g_gameData + 0xcc) == 0) ||
@@ -3161,8 +3156,7 @@ LAB_0050e433:
                 local_c4 = 0;
                 local_c0 = 0;
                 // [seh] local_8 = 0xc;
-                local_40 = (Ship *)cocos2d::Vec2::getDistance
-                                             ((Vec2 *)(*(int *)(local_30 + 0x130) + 0x118),
+                local_40 = (Ship *)((Vec2 *)(*(int *)(local_30 + 0x130) + 0x118))->getDistance(
                                               (Vec2 *)&local_c4);
                 // [seh] local_8 = 0xffffffff;
                 auVar28 = ZEXT416(local_40);
@@ -3282,8 +3276,7 @@ LAB_0050e573:
                   local_e4 = 0;
                   local_e0 = 0;
                   // [seh] local_8 = 0x10;
-                  local_40 = (Ship *)cocos2d::Vec2::getDistance
-                                               ((Vec2 *)(pSVar16 + 0x118),(Vec2 *)&local_e4);
+                  local_40 = (Ship *)((Vec2 *)(pSVar16 + 0x118))->getDistance((Vec2 *)&local_e4);
                   *(Ship **)(local_30 + 0x34) = local_40;
                 }
                 puVar18 = local_38;
@@ -3353,8 +3346,7 @@ LAB_0050e994:
                 *(undefined1 **)(local_30 + 0x38) = &DAT_bf800000;
                 *(undefined1 **)(local_30 + 0x3c) = &DAT_bf800000;
                 // [seh] local_8 = 0xf;
-                local_40 = (Ship *)cocos2d::Vec2::getDistance
-                                             ((Vec2 *)(pSVar16 + 0x118),(Vec2 *)&local_dc);
+                local_40 = (Ship *)((Vec2 *)(pSVar16 + 0x118))->getDistance((Vec2 *)&local_dc);
                 // [seh] local_8 = 0xffffffff;
                 *(Ship **)(local_30 + 0x34) = local_40;
               }
@@ -3371,8 +3363,7 @@ LAB_0050e994:
                 local_8c = 0.0;
                 local_88 = 0.0;
                 // [seh] local_8 = 0x15;
-                pSVar17 = (Ship *)cocos2d::Vec2::getDistance
-                                            ((Vec2 *)(pSVar16 + 0x118),(Vec2 *)&local_8c);
+                pSVar17 = (Ship *)((Vec2 *)(pSVar16 + 0x118))->getDistance((Vec2 *)&local_8c);
                 // [seh] local_8 = 0xffffffff;
                 local_40 = pSVar17;
                 if (0.0 < (float)pSVar17) {
@@ -3497,8 +3488,7 @@ LAB_0050ec75:
             local_4c = (Ship *)0x43000000;
           }
           local_50 = pSVar17;
-          iVar6 = ComponentInterfaceInstance::getEfficiencyPercent
-                            (*(ComponentInterfaceInstance **)(**(int **)((char *)this_ + 0x40) + 0xc));
+          iVar6 = (*(ComponentInterfaceInstance **)(**(int **)((char *)this_ + 0x40) + 0xc))->getEfficiencyPercent();
           auVar27._4_8_ = 0;
           auVar27._0_4_ = ((float)iVar6 / 100.0) * (float)local_4c;
           if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1) {
@@ -3612,8 +3602,7 @@ LAB_0050ec75:
               ghidra::lib::vector__push_back((ghidra::vector *)((char *)this_ + 0x214),&local_30);
             }
             else {
-              pSVar13 = Sector::getSyntheticObjectWithID
-                                  (*(Sector **)((char *)this_ + 0x24),*(int *)(local_30 + 4));
+              pSVar13 = (*(Sector **)((char *)this_ + 0x24))->getSyntheticObjectWithID(*(int *)(local_30 + 4));
               if (pSVar13 == (SyntheticObject *)0x0) {
                 *(float *)(local_30 + 0x128) = *(float *)(local_30 + 0x128) - local_64 * 4.0;
                 if (*(float *)(local_30 + 0x128) <= 0.0 && *(float *)(local_30 + 0x128) != 0.0) {
@@ -3717,8 +3706,7 @@ LAB_0050ec75:
                           debugPrint("DETAIL",
                                      "Set flag as required for this_ synthetic object as the solution is at full"
                                     );
-                          LogSystem::addLogLine
-                                    (this_00,*(LogPriority *)((char *)this_ + 0x224),&DAT_00000002);
+                          (this_00)->addLogLine(*(LogPriority *)((char *)this_ + 0x224),&DAT_00000002);
                         }
                       }
                       // [seh] local_8 = 0xffffffff;
@@ -3735,8 +3723,7 @@ LAB_0050ec75:
                      ((iVar6 = *(int *)(iVar6 + 0x124), iVar6 == 0 ||
                       (*(char *)(iVar6 + 0x160) == '\0')))) {
                     pbVar12 = (std::string *)
-                              CargoHold::describeCargo
-                                        (*(CargoHold **)(pSVar13 + 0xe8),SUB41(local_2c,0));
+                              (*(CargoHold **)(pSVar13 + 0xe8))->describeCargo(SUB41(local_2c,0));
                     ghidra::lib::basic_string__operator_x3d((std::string *)(local_30 + 0xc0),pbVar12);
                     // [mislabelled-dtor] word::~word((word *)local_2c);
                   }
@@ -3797,9 +3784,9 @@ LAB_0050ec75:
           local_40 = auVar28._0_4_;
           (*(ShipModule **)(*(int *)((char *)this_ + 0x40) + 4))->getCurrentLADARRange();
           bVar20 = (float)local_40 <= auVar28._0_4_;
-          cocos2d::Vec2::~Vec2((Vec2 *)&local_8c);
+          ((Vec2 *)&local_8c)->~Vec2();
           // [seh] local_8 = 0xffffffff;
-          cocos2d::Vec2::~Vec2((Vec2 *)&local_84);
+          ((Vec2 *)&local_84)->~Vec2();
           if (bVar20) {
             ((GameObject *)local_6c)->getLocation();
             relativeAngleToLocation(this_);
@@ -4363,8 +4350,7 @@ void Ship::fireWeapon(int param_1)
         pSVar11 = local_34;
       }
     }
-    ComponentInterfaceInstance::getEfficiencyPercent
-              (*(ComponentInterfaceInstance **)(*(int *)(*(int *)((char *)this + 0x40) + 0x20) + 0xc));
+    (*(ComponentInterfaceInstance **)(*(int *)(*(int *)((char *)this + 0x40) + 0x20) + 0xc))->getEfficiencyPercent();
     (*(SystemManager **)(pSVar11 + 0x40))->totalPossiblePower();
     (*(SystemManager **)(pSVar11 + 0x40))->generatePower(fVar3);
     pSVar11[0x3bc] = (byte)0x1;
@@ -4372,7 +4358,7 @@ void Ship::fireWeapon(int param_1)
     local_48 = (double)CONCAT44((float)*(double *)(pSVar11 + 0x30),
                                 (float)*(double *)(pSVar11 + 0x28));
     // [seh] local_8 = 3;
-    local_3c = (undefined1 *)cocos2d::Vec2::getDistanceSq((Vec2 *)&local_48,(Vec2 *)(pSVar11 + 300))
+    local_3c = (undefined1 *)((Vec2 *)&local_48)->getDistanceSq((Vec2 *)(pSVar11 + 300))
     ;
     local_34 = (Ship *)(0x5f3759df - ((uint)local_3c >> 1));
     // [seh] local_8 = 0xffffffff;
@@ -5169,8 +5155,7 @@ LAB_00511b4a:
         if (0xf < local_18) {
           pLVar16 = local_2c[0];
         }
-        LogSystem::addLogLine
-                  (pLVar16,*(LogPriority *)
+        (pLVar16)->addLogLine(*(LogPriority *)
                             (*(int *)(uVar27 * 4 + *(int *)(*(int *)(g_gameData + 0xd8) + 0xcc)) +
                             0x224),(char *)0x3);
         // [seh] local_8 = 0xffffffff;
@@ -5468,7 +5453,7 @@ void Ship::damageConsole()
             (**(code **)(**(int **)(*(int *)(iVar1 + *(int *)(*(int *)(pMVar3 + 0x2d4) + 0x90)) +
                                    0x3dc) + 0xc4))();
             // [seh] local_8._0_1_ = 1;
-            cocos2d::Vec3::~Vec3(local_44);
+            (local_44)->~Vec3();
             iVar8 = *(int *)(pMVar3 + 0x2d4);
           }
           piVar7 = (int *)(iVar8 + 0x90);
@@ -5773,7 +5758,7 @@ void Ship::setDocked(Ship * param_1, bool param_2, bool param_3)
     if ((iVar14 != 0) && (ShipData::currentlyBoardedShip != (Ship *)0x0)) {
       *(undefined2 *)(pPVar4 + 0x3cc) = *(undefined2 *)(iVar14 + 0x8c);
       pPVar4[0x3ce] = *(PresentationInterface *)(iVar14 + 0x8e);
-      bVar3 = cocos2d::Color3B::operator==((Color3B *)(pPVar4 + 0x3cf),(Color3B *)(pPVar4 + 0x3cc));
+      bVar3 = ((Color3B *)(pPVar4 + 0x3cf))->operator==((Color3B *)(pPVar4 + 0x3cc));
       if (!bVar3) {
         *(undefined4 *)(pPVar4 + 0x3c4) = 0;
         *(undefined4 *)(pPVar4 + 0x3c8) = 0x40000000;
@@ -5988,8 +5973,7 @@ void Ship::dockWith(Ship * param_1, bool param_2)
     if (0xf < *(uint *)(param_1 + 0x1c)) {
       pSVar2 = *(Ship **)pSVar2;
     }
-    LogSystem::addLogLine
-              (this_00,*(LogPriority *)((char *)this + 0x224),&DAT_00000001,"Docking with %s",pSVar2);
+    (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000001,"Docking with %s",pSVar2);
     pPVar3 = extraout_ECX_02;
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
       pPVar3 = operator_new(0x418);
@@ -6293,8 +6277,7 @@ void Ship::runDockLogic(float param_1)
         if (0xf < *(uint *)(*(int *)((char *)this + 0x178) + 0x1c)) {
           puVar1 = (undefined4 *)*puVar1;
         }
-        LogSystem::addLogLine
-                  (this_01,*(LogPriority *)((char *)this + 0x224),&DAT_00000001,"Fully docked with %s",
+        (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000001,"Fully docked with %s",
                    puVar1);
       }
       setDocked(this,*(Ship **)((char *)this + 0x178),false,false);
@@ -6392,8 +6375,7 @@ void Ship::runOrbitLogic(float param_1)
           if (0xf < (uint)piVar3[5]) {
             piVar3 = (int *)*piVar3;
           }
-          LogSystem::addLogLine
-                    (this_01,*(LogPriority *)((char *)this + 0x224),&DAT_00000001,"Left orbit of %s",piVar3)
+          (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000001,"Left orbit of %s",piVar3)
           ;
         }
         *(undefined4 *)((char *)this + 0xe8) = 0;
@@ -6429,8 +6411,7 @@ void Ship::runOrbitLogic(float param_1)
           if (0xf < (uint)piVar3[5]) {
             piVar3 = (int *)*piVar3;
           }
-          LogSystem::addLogLine
-                    (this_00,*(LogPriority *)((char *)this + 0x224),&DAT_00000001,
+          (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000001,
                      "Moved into %s orbit of %s",(&PTR_s_standard_005e1780)[(int)this_00],piVar3);
           *(undefined4 *)((char *)this + 0xf4) = 0;
           return;
@@ -6754,11 +6735,11 @@ LAB_0051399c:
     __libm_sse2_cos_precise();
     local_24 = (double)CONCAT44((float)(dVar19 * local_24),local_14);
     // [seh] local_8 = 2;
-    cocos2d::Vec2::operator+((Vec2 *)&local_34,(Vec2 *)&local_18);
+    ((Vec2 *)&local_34)->operator+((Vec2 *)&local_18);
     // [seh] local_8 = 0;
     local_2c = local_18;
     local_28 = (float)local_14;
-    fVar17 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_2c,(Vec2 *)((char *)this + 0x48));
+    fVar17 = ((Vec2 *)&local_2c)->getDistanceSq((Vec2 *)((char *)this + 0x48));
     local_14 = (undefined1 *)(0x5f3759df - ((uint)fVar17 >> 1));
     local_80 = this + 8;
     if (0xf < *(uint *)((char *)this + 0x1c)) {
@@ -6896,7 +6877,7 @@ LAB_00513c72:
     pCVar1 = (Color3B *)(ghidra::Singleton<void>::instance + 0x3cc);
     *(undefined2 *)pCVar1 = *(undefined2 *)(*(int *)pPVar10 + 0x8c);
     pPVar4[0x3ce] = *(PresentationInterface *)(*(int *)pPVar10 + 0x8e);
-    bVar16 = cocos2d::Color3B::operator==((Color3B *)(pPVar4 + 0x3cf),pCVar1);
+    bVar16 = ((Color3B *)(pPVar4 + 0x3cf))->operator==(pCVar1);
     if (!bVar16) {
       *(undefined4 *)(pPVar4 + 0x3c4) = 0;
       *(undefined4 *)(pPVar4 + 0x3c8) = 0x40000000;
@@ -7069,8 +7050,7 @@ LAB_005141c8:
       if (!bVar22) {
         ghidra::lib::map__operator_x5b_x5d(local_40,pbVar2);
         // [seh] puStack_80 = (undefined1 *)0x5142d2;
-        LogSystem::addLogLine
-                  (this_00,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004);
+        (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004);
         local_34 = &stack0xffffff78;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff78,(std::string *)local_2c);
@@ -7180,7 +7160,7 @@ LAB_005144b3:
       ((char *)this_)[0x322] = (byte)0x0;
     }
     if (((char *)this_)[0x323] == (byte)0x0) {
-      local_40 = (ghidra::lib::map_t *)cocos2d::Vec2::getLength((Vec2 *)((char *)this_ + 0x118));
+      local_40 = (ghidra::lib::map_t *)((Vec2 *)((char *)this_ + 0x118))->getLength();
       if ((float)local_40 == 0.0) {
         local_34 = &stack0xffffff78;
         uStack_94 = 0x5146dc;
@@ -7193,7 +7173,7 @@ LAB_005144b3:
       }
     }
     else {
-      local_40 = (ghidra::lib::map_t *)cocos2d::Vec2::getLength((Vec2 *)((char *)this_ + 0x118));
+      local_40 = (ghidra::lib::map_t *)((Vec2 *)((char *)this_ + 0x118))->getLength();
       if (0.0 < (float)local_40) {
         local_34 = &stack0xffffff78;
         uStack_94 = 0x514678;
@@ -7281,7 +7261,7 @@ LAB_0051492f:
           local_4c = (float)*(double *)(iVar16 + 0x28);
           local_48 = (FogInstance *)(float)*(double *)(iVar16 + 0x30);
           // [seh] local_8 = 0x11;
-          local_30 = (Ship *)cocos2d::Vec2::getDistanceSq((Vec2 *)&local_4c,(Vec2 *)&local_38);
+          local_30 = (Ship *)((Vec2 *)&local_4c)->getDistanceSq((Vec2 *)&local_38);
           local_3c = (float)(0x5f3759df - ((uint)local_30 >> 1));
           iVar16 = *(int *)(iVar20 + *(int *)(*(int *)((char *)this_ + 0x24) + 0x9c));
           // [seh] local_8 = 0xffffffff;
@@ -7545,7 +7525,7 @@ LAB_00514e85:
     local_4c = 0.0;
     local_48 = (FogInstance *)0x0;
     // [seh] local_8 = 0x1b;
-    fVar25 = cocos2d::Vec2::getDistance((Vec2 *)((char *)this_ + 0x118),(Vec2 *)&local_4c);
+    fVar25 = ((Vec2 *)((char *)this_ + 0x118))->getDistance((Vec2 *)&local_4c);
     *(float *)((char *)this_ + 0x310) = fVar25;
     *(undefined4 *)((char *)this_ + 0x124) = *(undefined4 *)((char *)this_ + 0x120);
   }
@@ -7992,8 +7972,7 @@ LAB_00515bd7:
                       uVar26 = 0xffffffff00000001;
                       pSVar25 = this;
                       this_01 = ghidra::any_singleton();
-                      SoundEngine::playSound
-                                (this_01,pSVar25,(Sound)uVar26,(int)((ulonglong)uVar26 >> 0x20));
+                      (this_01)->playSound(pSVar25,(Sound)uVar26,(int)((ulonglong)uVar26 >> 0x20));
                       pMVar15 = local_34;
                       pMVar16 = local_40;
                       pMVar20 = local_3c;
@@ -8260,8 +8239,7 @@ void Ship::takeHazardDamage()
     debugPrint("DETAIL","%s: taking damage at %f, %f in hazard %s");
     if (((char *)this)[0x234] != (byte)0x0) {
       local_44 = (Ship *)0x516389;
-      LogSystem::addLogLine
-                (*(LogSystem **)((char *)this + 0x184),*(LogPriority *)((char *)this + 0x224),&DAT_00000004);
+      (*(LogSystem **)((char *)this + 0x184))->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000004);
       local_44 = (Ship *)(extraout_ECX & 0xffffff00);
       ghidra::str::assign((std::string *)&local_44,"hazard_damage",0xd);
       // [seh] local_8 = 0;
@@ -8367,8 +8345,7 @@ void Ship::runCommsLogic(float param_1)
 LAB_005166c4:
           debugPrint("DETAIL",pcVar7,pSVar4);
           iVar6 = *(int *)(*(int *)((char *)this + 0x40) + 0x1c);
-          iVar5 = ComponentInterfaceInstance::getEfficiencyPercent
-                            (*(ComponentInterfaceInstance **)(iVar6 + 0xc));
+          iVar5 = (*(ComponentInterfaceInstance **)(iVar6 + 0xc))->getEfficiencyPercent();
           *(float *)((char *)this + 0x160) =
                (((float)iVar5 / 100.0 - 1.0) * -1.0 + 1.0) * 0.5 *
                *(float *)(*(int *)(iVar6 + 8) + 0x104);
@@ -8379,8 +8356,7 @@ LAB_005166c4:
         pGVar2 = g_gameLogic;
         if (fVar1 - fStack_10 <= 0.0) {
           *(undefined1 **)((char *)this + 0x160) = &DAT_bf800000;
-          ComputerSystem::syncArticles
-                    (*(ComputerSystem **)(pGVar2 + 0xc),*(undefined4 *)(g_gameData + 300),
+          (*(ComputerSystem **)(pGVar2 + 0xc))->syncArticles(*(undefined4 *)(g_gameData + 300),
                      *(undefined4 *)((char *)this + 0x20),(float)*(double *)((char *)this + 0x28),
                      (float)*(double *)((char *)this + 0x30));
           pCVar8 = *(CommsData **)(g_gameData + 300);
@@ -8452,7 +8428,7 @@ void Ship::runHeatLogic(float param_1)
           local_24 = (float)*(double *)(iVar6 + 0x20);
           local_20 = (float)*(double *)(iVar6 + 0x28);
           // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-          fVar10 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_2c,(Vec2 *)&local_24);
+          fVar10 = ((Vec2 *)&local_2c)->getDistanceSq((Vec2 *)&local_24);
           local_14 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
           fVar10 = (1.5 - fVar10 * 0.5 * local_14 * local_14) * local_14 * fVar10;
           if (fVar10 <= 22.0) {
@@ -8460,8 +8436,7 @@ void Ship::runHeatLogic(float param_1)
             // [seh] local_8 = 0xffffffff;
             if (0.0 < local_14) {
               fVar10 = (float)*(double *)((char *)this + 0x28);
-              Sector::getAngleToNearestStar
-                        (*(Sector **)((char *)this + 0x24),fVar10,(float)*(double *)((char *)this + 0x30));
+              (*(Sector **)((char *)this + 0x24))->getAngleToNearestStar(fVar10,(float)*(double *)((char *)this + 0x30));
               *(float *)((char *)this + 0x30c) = fVar10;
               fVar10 = local_14 * 120.0 * local_18 + *(float *)((char *)this + 500);
               *(float *)((char *)this + 500) = fVar10;
@@ -8493,11 +8468,9 @@ LAB_005168d2:
         fVar9 = (float)((int)pLVar2 / 3);
         if ((fVar10 <= fVar9) || (fVar9 < fVar1)) {
           if (((float)(int)pLVar2 < fVar10) && (fVar1 <= (float)(int)pLVar2)) {
-            LogSystem::addLogLine
-                      (pLVar2,*(LogPriority *)((char *)this + 0x224),(char *)0x3,
+            (pLVar2)->addLogLine(*(LogPriority *)((char *)this + 0x224),(char *)0x3,
                        "WARNING: Hull temperature passing %d degrees.",pLVar2,uVar3);
-            LogSystem::addLogLine
-                      (this_00,*(LogPriority *)((char *)this + 0x224),&DAT_00000004,
+            (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000004,
                        "Serious hull damage imminent.");
             uVar13 = 0xffffffff00000025;
             pSVar11 = this;
@@ -8508,15 +8481,13 @@ LAB_005168d2:
         else if (*(int *)(*(int *)((char *)this + 0x254) + 0x158) == 4) {
           pLVar2 = *(LogSystem **)((char *)this + 0x39c);
           if ((pLVar2 != (LogSystem *)0x0) && (((char *)this)[0x3fc] != (byte)0x0)) {
-            LogSystem::addLogLine
-                      (pLVar2,*(LogPriority *)(pLVar2 + 0x224),&DAT_00000002,
+            (pLVar2)->addLogLine(*(LogPriority *)(pLVar2 + 0x224),&DAT_00000002,
                        "WARNING: Weapon from tube %d reporting high heat levels.",
                        *(int *)((char *)this + 0x3c8) + 1,uVar3);
           }
         }
         else {
-          LogSystem::addLogLine
-                    (pLVar2,*(LogPriority *)((char *)this + 0x224),&DAT_00000004,
+          (pLVar2)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000004,
                      "WARNING: Hull temperature passing %d degrees.",(int)pLVar2 / 3,uVar3);
         }
       }
@@ -8734,7 +8705,7 @@ void Ship::resetBurnVector()
     local_14 = (float)dVar5;
     local_1c = 0.0;
     // [seh] local_8 = 0;
-    fVar6 = cocos2d::Vec2::getDistance((Vec2 *)((char *)this + 0x118),(Vec2 *)&local_1c);
+    fVar6 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_1c);
     local_1c = (double)CONCAT44(fVar6,(undefined4)local_1c);
     // [seh] local_8 = 0xffffffff;
     if (fVar6 == 0.0) {
@@ -8747,7 +8718,7 @@ void Ship::resetBurnVector()
       positionDelta(fVar2,unaff_EDI);
       positionDelta(fVar2,unaff_EDI);
       uStack_50 = (double)CONCAT44(0x517088,(undefined4)uStack_50);
-      cocos2d::Vec2::operator-(local_34,(Vec2 *)&local_24);
+      (local_34)->operator-((Vec2 *)&local_24);
       uStack_50 = 0.0;
       uStack_58 = (double)CONCAT44(0x5170b7,(undefined4)uStack_58);
       uVar4 = local_24._4_4_;
@@ -8923,14 +8894,14 @@ void Ship::runMotionLogic(float param_1)
   local_28 = (float)*(double *)((char *)this + 0x28);
   local_24 = (float)*(double *)((char *)this + 0x30);
   // [seh] local_8 = 0;
-  local_20 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_28,(Vec2 *)(iVar8 + 8));
+  local_20 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)(iVar8 + 8));
   fVar7 = (float)(0x5f3759df - ((uint)local_20 >> 1));
   local_28 = 0.0;
   local_24 = 0.0;
   local_20 = (1.5 - local_20 * 0.5 * fVar7 * fVar7) * fVar7 * local_20;
   // [seh] local_8 = 1;
   local_18 = fVar7;
-  local_18 = cocos2d::Vec2::getDistance((Vec2 *)((char *)this + 0x118),(Vec2 *)&local_28);
+  local_18 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_28);
   // [seh] local_8 = 0xffffffff;
   distanceToDecelerateFromFull(this);
   uStack_6c = 0x517564;
@@ -9166,7 +9137,7 @@ void Ship::performAllStopLogic(float param_1)
   local_18 = 0;
   local_14 = 0.0;
   // [seh] local_8 = 0;
-  local_14 = cocos2d::Vec2::getDistance((Vec2 *)((char *)this + 0x118),(Vec2 *)&local_18);
+  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_18);
   // [seh] local_8 = 0xffffffff;
   fVar4 = 0.1;
   if (local_14 <= 0.1) {
@@ -9235,7 +9206,7 @@ void Ship::setMotionAngle(float param_1)
   local_14 = 0.0;
   // [seh] local_8 = 0;
   local_1c = in_XMM1_Da;
-  local_14 = cocos2d::Vec2::getDistance((Vec2 *)((char *)this + 0x118),(Vec2 *)&local_18);
+  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_18);
   local_2c = 0;
   local_28 = 0;
   // [seh] local_8 = 1;
@@ -9247,7 +9218,7 @@ void Ship::setMotionAngle(float param_1)
   local_20 = local_1c;
   local_1c = (float)(dVar3 * (double)local_14);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  cocos2d::Vec2::operator+((Vec2 *)&local_2c,(Vec2 *)&local_18);
+  ((Vec2 *)&local_2c)->operator+((Vec2 *)&local_18);
   *(undefined4 *)((char *)this + 0x118) = local_18;
   *(float *)((char *)this + 0x11c) = local_14;
   // [seh] ExceptionList = local_10;
@@ -9294,8 +9265,7 @@ float Ship::distanceToDecelerateFromFull()
   if (*(int *)(*(int *)((char *)this + 0x40) + 0x10) == 0) {
     return (float)in_ST0;
   }
-  ComponentInterfaceInstance::getEfficiencyPercent
-            (*(ComponentInterfaceInstance **)(*(int *)(*(int *)((char *)this + 0x40) + 0x10) + 0xc));
+  (*(ComponentInterfaceInstance **)(*(int *)(*(int *)((char *)this + 0x40) + 0x10) + 0xc))->getEfficiencyPercent();
   return (float)extraout_ST0;
 }
 
@@ -9708,8 +9678,7 @@ void Ship::mapCourseTo(undefined4 param_2, undefined4 param_3)
   *(undefined4 *)((char *)this + 0x2f4) = param_2;
   *(undefined4 *)((char *)this + 0x2f8) = param_3;
   *(undefined4 *)((char *)this + 0x2f0) = 0;
-  iVar3 = Sector::getNavMeshIDClosestTo
-                    (*(Sector **)((char *)this + 0x24),(float)*(double *)((char *)this + 0x28),
+  iVar3 = (*(Sector **)((char *)this + 0x24))->getNavMeshIDClosestTo((float)*(double *)((char *)this + 0x28),
                      (float)*(double *)((char *)this + 0x30),1);
   iVar4 = (*(Sector **)((char *)this + 0x24))->getNavMeshIDClosestTo(param_2, param_3, 0);
   if ((iVar3 == -1) || (iVar4 == -1)) {
@@ -9743,11 +9712,9 @@ void Ship::mapCourseTo(NavPoint * param_1)
   undefined4 *puVar4;
   Ship *pSVar5;
   
-  iVar2 = Sector::getNavMeshIDClosestTo
-                    (*(Sector **)((char *)this + 0x24),(float)*(double *)((char *)this + 0x28),
+  iVar2 = (*(Sector **)((char *)this + 0x24))->getNavMeshIDClosestTo((float)*(double *)((char *)this + 0x28),
                      (float)*(double *)((char *)this + 0x30),1);
-  iVar3 = Sector::getNavMeshIDClosestTo
-                    (*(Sector **)((char *)this + 0x24),*(undefined4 *)(param_1 + 8),
+  iVar3 = (*(Sector **)((char *)this + 0x24))->getNavMeshIDClosestTo(*(undefined4 *)(param_1 + 8),
                      *(undefined4 *)(param_1 + 0xc),0);
   *(undefined4 *)((char *)this + 0x2f0) = 0;
   *(undefined4 *)((char *)this + 0x2f4) = *(undefined4 *)(param_1 + 8);
@@ -9787,11 +9754,9 @@ void Ship::mapCourseTo(Ship * param_1)
   dVar1 = *(double *)(param_1 + 0x30);
   *(float *)((char *)this + 0x2f4) = (float)*(double *)(param_1 + 0x28);
   *(float *)((char *)this + 0x2f8) = (float)dVar1;
-  iVar3 = Sector::getNavMeshIDClosestTo
-                    (*(Sector **)((char *)this + 0x24),(float)*(double *)((char *)this + 0x28),
+  iVar3 = (*(Sector **)((char *)this + 0x24))->getNavMeshIDClosestTo((float)*(double *)((char *)this + 0x28),
                      (float)*(double *)((char *)this + 0x30),1);
-  iVar4 = Sector::getNavMeshIDClosestTo
-                    (*(Sector **)((char *)this + 0x24),(float)*(double *)(param_1 + 0x28),
+  iVar4 = (*(Sector **)((char *)this + 0x24))->getNavMeshIDClosestTo((float)*(double *)(param_1 + 0x28),
                      (float)*(double *)(param_1 + 0x30),0);
   if ((iVar3 == -1) || (iVar4 == -1)) {
     puVar6 = (undefined4 *)(*(int *)((char *)this + 0x24) + 0x1c);
@@ -9841,8 +9806,7 @@ void Ship::executeCourse(int param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar4 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  fVar12 = cocos2d::Vec2::getDistanceSq
-                     ((Vec2 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0xa8) + param_1 * 4) + 8),
+  fVar12 = ((Vec2 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0xa8) + param_1 * 4) + 8))->getDistanceSq(
                       (Vec2 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0xa8) + param_2 * 4) + 8));
   pPVar10 = Singleton<Pather>::instance;
   fVar5 = (float)(0x5f3759df - ((uint)fVar12 >> 1));
@@ -10063,7 +10027,7 @@ void Ship::pathComplete(PathNode * param_1)
         local_90 = local_58;
         local_8c = (float)(dVar13 * 0.0);
         local_14._0_1_ = 4;
-        cocos2d::Vec2::operator+((Vec2 *)&local_98,local_74);
+        ((Vec2 *)&local_98)->operator+(local_74);
         local_14 = CONCAT31(local_14._1_3_,5);
         addWaypoint(this);
         pwVar6 = (word *)strUsingArgs((char *)local_54);
@@ -10234,7 +10198,7 @@ void Ship::setSpeed(float param_1)
   local_14 = 0;
   // [seh] local_8 = 0;
   // [seh] ExceptionList = &local_10;
-  fVar1 = cocos2d::Vec2::getDistance((Vec2 *)((char *)this + 0x118),(Vec2 *)&local_18);
+  fVar1 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_18);
   *(float *)((char *)this + 0x118) = (*(float *)((char *)this + 0x118) / fVar1) * in_XMM1_Da;
   *(float *)((char *)this + 0x11c) = (*(float *)((char *)this + 0x11c) / fVar1) * in_XMM1_Da;
   // [seh] ExceptionList = local_10;
@@ -10268,13 +10232,13 @@ void Ship::accelerate(double param_1)
   local_1c = (float)*(double *)((char *)this + 0x28);
   local_18 = (float)*(double *)((char *)this + 0x30);
   // [seh] local_8 = 0;
-  cocos2d::Vec2::operator+((Vec2 *)((char *)this + 0x118),(Vec2 *)&local_24);
+  ((Vec2 *)((char *)this + 0x118))->operator+((Vec2 *)&local_24);
   dVar2 = (double)(ulonglong)local_24._4_4_;
   trueAngleToPosition(this,(undefined4)local_24,local_24._4_4_);
   if ((float)dVar2 == *(float *)((char *)this + 0x120)) {
     local_24 = 0.0;
     // [seh] local_8 = 1;
-    local_14 = cocos2d::Vec2::getDistance((Vec2 *)((char *)this + 0x118),(Vec2 *)&local_24);
+    local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_24);
     // [seh] local_8 = 0xffffffff;
     if (local_14 == *(float *)(*(int *)((char *)this + 0x254) + 0x108)) {
       // [seh] ExceptionList = local_10;
@@ -10292,7 +10256,7 @@ void Ship::accelerate(double param_1)
   *(float *)((char *)this + 0x118) = (float)dVar2 + *(float *)((char *)this + 0x118);
   *(float *)((char *)this + 0x11c) = local_14 + *(float *)((char *)this + 0x11c);
   // [seh] local_8 = 2;
-  local_14 = cocos2d::Vec2::getDistance((Vec2 *)((char *)this + 0x118),(Vec2 *)&local_2c);
+  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_2c);
   // [seh] local_8 = 0xffffffff;
   if (*(float *)(*(int *)((char *)this + 0x254) + 0x108) < local_14) {
     setSpeed(this,fVar1);
@@ -10393,7 +10357,7 @@ LAB_0051970d:
             local_28 = (float)*(double *)((char *)this_ + 0x28);
             local_24 = (float)*(double *)((char *)this_ + 0x30);
             // [seh] local_8 = 1;
-            fVar7 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_28,(Vec2 *)&local_20);
+            fVar7 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_20);
             iVar4 = *(int *)((char *)this_ + 0x368);
             local_14 = (float)(0x5f3759df - ((uint)fVar7 >> 1));
             fVar7 = (1.5 - fVar7 * 0.5 * local_14 * local_14) * local_14 * fVar7;
@@ -10413,10 +10377,9 @@ LAB_00519705:
           if (*(int *)(iVar2 + 0x98) - *(int *)(iVar2 + 0x94) >> 2 != 0) {
             do {
               fVar7 = local_14;
-              bVar3 = Requirement::checkReq
-                                (*(Requirement **)
+              bVar3 = (*(Requirement **)
                                   (*(int *)(*(int *)(iVar4 + uVar6 * 4) + 0x94) + (int)local_14 * 4)
-                                 ,*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+)->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                  *(BankAccount **)(g_gameData + 0x124));
               local_14 = (float)((int)fVar7 + 1);
               bVar5 = bVar5 & -bVar3;
@@ -10430,10 +10393,9 @@ LAB_00519705:
           if (*(int *)(iVar2 + 0x98) - *(int *)(iVar2 + 0x94) >> 2 != 0) {
             do {
               fVar7 = local_14;
-              bVar3 = Requirement::checkReq
-                                (*(Requirement **)
+              bVar3 = (*(Requirement **)
                                   (*(int *)(*(int *)(iVar4 + uVar6 * 4) + 0x94) + (int)local_14 * 4)
-                                 ,*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+)->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                  *(BankAccount **)(g_gameData + 0x124));
               if (bVar3) {
                 bVar5 = 1;
@@ -10483,9 +10445,8 @@ Conversation * Ship::getConversation(bool param_1, bool param_2)
         if (*(char *)(iVar1 + 0x90) == '\0') {
           if (iVar3 != 0) {
             do {
-              bVar2 = Requirement::checkReq
-                                (*(Requirement **)
-                                  (*(int *)(*(int *)(iVar4 + uVar6 * 4) + 0x94) + local_8 * 4),
+              bVar2 = (*(Requirement **)
+                                  (*(int *)(*(int *)(iVar4 + uVar6 * 4) + 0x94) + local_8 * 4))->checkReq(
                                  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                  *(BankAccount **)(g_gameData + 0x124));
               local_8 = local_8 + 1;
@@ -10499,9 +10460,8 @@ Conversation * Ship::getConversation(bool param_1, bool param_2)
           bVar5 = 0;
           if (iVar3 != 0) {
             do {
-              bVar2 = Requirement::checkReq
-                                (*(Requirement **)
-                                  (*(int *)(*(int *)(iVar4 + uVar6 * 4) + 0x94) + local_8 * 4),
+              bVar2 = (*(Requirement **)
+                                  (*(int *)(*(int *)(iVar4 + uVar6 * 4) + 0x94) + local_8 * 4))->checkReq(
                                  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                  *(BankAccount **)(g_gameData + 0x124));
               if (bVar2) {

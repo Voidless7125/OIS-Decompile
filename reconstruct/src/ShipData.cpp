@@ -11288,8 +11288,7 @@ bool ShipData::checkCommerceTermCannotDeliverContract(int param_1, undefined4 pa
           bVar3 = 0 < *(int *)(*(int *)(iVar2 + 0x58) + 0x1c);
         }
         else {
-          iVar6 = CargoHold::amountHeld
-                            (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)pGVar5);
+          iVar6 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar5);
           bVar3 = iVar6 < *(int *)(*(int *)(iVar2 + 0x58) + 0x1c);
         }
       }
@@ -12651,8 +12650,7 @@ bool ShipData::checkMechanicCannotBuyModule(int param_1, undefined4 param_2, voi
         puVar1 = *(undefined4 **)
                   (*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398) + 0x58)
                   + *(int *)(ghidra::Singleton<void>::instance + 0x118) * 4);
-        bVar2 = SystemManager::canAddModule
-                          (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40),
+        bVar2 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->canAddModule(
                            (ShipModule *)*puVar1);
         if (bVar2) {
           bVar2 = *(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < (int)puVar1[1];
@@ -13725,8 +13723,7 @@ bool ShipData::checkCanGrappleFromMoored(Ship * param_1, undefined4 param_2, voi
           if (!bVar2) goto LAB_004d7ff8;
         }
         if (*(CargoHold **)(*(int *)(param_1 + 0x174) + 0xe8) != (CargoHold *)0x0) {
-          bVar2 = CargoHold::podExists
-                            (*(CargoHold **)(*(int *)(param_1 + 0x174) + 0xe8),
+          bVar2 = (*(CargoHold **)(*(int *)(param_1 + 0x174) + 0xe8))->podExists(
                              *(int *)(param_1 + 0x1f0));
           if (bVar2) {
             bVar2 = (param_1)->hasEmptyPodSlot();
@@ -14845,8 +14842,7 @@ bool ShipData::checkCanBeginDock(Ship * param_1, undefined4 param_2, void * para
   if ((param_1 != (Ship *)0x0) && (*(int *)(param_1 + 0xd4) != 3)) {
     (param_1)->getSpeed();
     if (in_XMM0_Da <= 0.4) {
-      pSVar2 = Sector::getSpaceStationClosestTo
-                         (*(Sector **)(param_1 + 0x24),(float)*(double *)(param_1 + 0x28),
+      pSVar2 = (*(Sector **)(param_1 + 0x24))->getSpaceStationClosestTo((float)*(double *)(param_1 + 0x28),
                           (float)*(double *)(param_1 + 0x30));
       if (pSVar2 != (Ship *)0x0) {
         fVar6 = (float)*(double *)(pSVar2 + 0x30);
@@ -14912,8 +14908,7 @@ bool ShipData::checkCannotBeginDock(Ship * param_1, undefined4 param_2, void * p
       bVar5 = true;
       goto LAB_004d9396;
     }
-    pSVar2 = Sector::getSpaceStationClosestTo
-                       (*(Sector **)(param_1 + 0x24),(float)*(double *)(param_1 + 0x28),
+    pSVar2 = (*(Sector **)(param_1 + 0x24))->getSpaceStationClosestTo((float)*(double *)(param_1 + 0x28),
                         (float)*(double *)(param_1 + 0x30));
     if (pSVar2 == (Ship *)0x0) {
       bVar5 = true;

@@ -33,6 +33,6 @@ MouseCursor::~MouseCursor()
   ((char *)this)[0x10] = (byte)0x0;
                     // WARNING: Could not recover jumptable at 0x00467c98. Too many branches
                     // WARNING: Treating indirect jump as call
-  cocos2d::Rect::~Rect((Rect *)this);
+  ((Rect *)this)->~Rect();
   return;
 }

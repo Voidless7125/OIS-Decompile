@@ -218,8 +218,7 @@ void NetworkServer::sendLog(LogLine * param_2, char * param_3)
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(1);
         }
-        NetworkData::sendLog
-                  ((NetworkData *)&stack0xffffffb0,**(RakNetGUID **)(local_28 * 4 + iVar5),param_2);
+        ((NetworkData *)&stack0xffffffb0)->sendLog(**(RakNetGUID **)(local_28 * 4 + iVar5),param_2);
       }
       local_28 = local_28 + 1;
       iVar5 = *(int *)((char *)this + 0x3c);
@@ -368,8 +367,7 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
       RVar5.g._0_4_ = param_1;
       RVar5._8_4_ = param_4;
       RVar5._12_4_ = param_5;
-      NetworkData::sendSetModuleBasicSettings
-                (pNVar12,RVar5,*(int *)(*(int *)(pSVar2 + 8) + 4),*(int *)(pSVar2 + 0x10),pSVar2);
+      (pNVar12)->sendSetModuleBasicSettings(RVar5,*(int *)(*(int *)(pSVar2 + 8) + 4),*(int *)(pSVar2 + 0x10),pSVar2);
       local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)(pSVar9 + 0x40) + 0x3c) + iVar19);
       pNVar12 = extraout_ECX_01;
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
@@ -381,8 +379,7 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
       RVar6.g._0_4_ = param_1;
       RVar6._8_4_ = param_4;
       RVar6._12_4_ = param_5;
-      NetworkData::sendSetModuleDetails
-                (pNVar12,RVar6,*(int *)(*(int *)(pSVar2 + 8) + 4),*(int *)(pSVar2 + 0x10),pSVar2);
+      (pNVar12)->sendSetModuleDetails(RVar6,*(int *)(*(int *)(pSVar2 + 8) + 4),*(int *)(pSVar2 + 0x10),pSVar2);
       if (OISConfiguration::multiDebug != false) {
         debugPrint("NETWORK","Sent module: %s, slot %d");
       }
@@ -3010,8 +3007,7 @@ LAB_00426f9b:
         uVar9._0_2_ = DAT_0065e55c[1].debugPort;
         uVar9._2_2_ = DAT_0065e55c[1].systemIndex;
         // [seh] local_8 = 0xffffffff;
-        NetworkData::sendServerInfoBasic
-                  ((NetworkData *)DAT_0065e55c,*(undefined4 *)&DAT_0065e55c[1].field_0x4,
+        ((NetworkData *)DAT_0065e55c)->sendServerInfoBasic(*(undefined4 *)&DAT_0065e55c[1].field_0x4,
                    *(undefined4 *)&DAT_0065e55c[1].field_0x8,
                    *(undefined4 *)&DAT_0065e55c[1].field_0xc,uVar9);
         ghidra::str::ctor
@@ -3027,8 +3023,7 @@ LAB_00426f9b:
         uVar1._0_2_ = DAT_0065e55c[1].debugPort;
         uVar1._2_2_ = DAT_0065e55c[1].systemIndex;
         // [seh] local_8 = 0xffffffff;
-        NetworkData::sendServerInfoAdvanced
-                  ((NetworkData *)DAT_0065e55c,*(undefined4 *)&DAT_0065e55c[1].field_0x4,
+        ((NetworkData *)DAT_0065e55c)->sendServerInfoAdvanced(*(undefined4 *)&DAT_0065e55c[1].field_0x4,
                    *(undefined4 *)&DAT_0065e55c[1].field_0x8,
                    *(undefined4 *)&DAT_0065e55c[1].field_0xc,uVar1);
         break;
@@ -3140,8 +3135,7 @@ LAB_004272e4:
         RVar3._12_2_ = DAT_0065e55c[1].debugPort;
         RVar3._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x4273f3;
-        NetworkData::unpackDataRequest
-                  (this_01,RVar3,*(Packet_DataRequest **)&DAT_0065e55c[2].field_0x8);
+        (this_01)->unpackDataRequest(RVar3,*(Packet_DataRequest **)&DAT_0065e55c[2].field_0x8);
         break;
       case 0x87:
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
@@ -3154,8 +3148,7 @@ LAB_004272e4:
         RVar5._12_2_ = DAT_0065e55c[1].debugPort;
         RVar5._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x427461;
-        NetworkData::unpackSetClientInfo
-                  (this_01,RVar5,*(Packet_SetClientInfo **)&DAT_0065e55c[2].field_0x8);
+        (this_01)->unpackSetClientInfo(RVar5,*(Packet_SetClientInfo **)&DAT_0065e55c[2].field_0x8);
         break;
       case 0x88:
         break;
@@ -3177,8 +3170,7 @@ LAB_004272e4:
         RVar8._12_2_ = DAT_0065e55c[1].debugPort;
         RVar8._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x42758f;
-        NetworkData::unpackRunCommand
-                  (this_01,RVar8,*(Packet_RunCommand **)&DAT_0065e55c[2].field_0x8);
+        (this_01)->unpackRunCommand(RVar8,*(Packet_RunCommand **)&DAT_0065e55c[2].field_0x8);
         break;
       case 0xa3:
         if (cVar17 != '\0') {
@@ -3199,8 +3191,7 @@ LAB_004272e4:
         RVar6._12_2_ = DAT_0065e55c[1].debugPort;
         RVar6._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x4274dc;
-        NetworkData::unpackReceiveMessageFromClient
-                  (this_01,RVar6,*(Packet_SendMessage **)&DAT_0065e55c[2].field_0x8);
+        (this_01)->unpackReceiveMessageFromClient(RVar6,*(Packet_SendMessage **)&DAT_0065e55c[2].field_0x8);
         break;
       case 0xa4:
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
@@ -3213,8 +3204,7 @@ LAB_004272e4:
         RVar4._12_2_ = DAT_0065e55c[1].debugPort;
         RVar4._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x42742a;
-        NetworkData::unpackServerAdmin
-                  (this_01,RVar4,*(Packet_ServerAdmin **)&DAT_0065e55c[2].field_0x8);
+        (this_01)->unpackServerAdmin(RVar4,*(Packet_ServerAdmin **)&DAT_0065e55c[2].field_0x8);
         break;
       case 0xa6:
         debugPrint("MULTI","ID_SET_GO_LIVE received");
@@ -3227,8 +3217,7 @@ LAB_004272e4:
         RVar7._12_2_ = DAT_0065e55c[1].debugPort;
         RVar7._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x42753c;
-        NetworkData::unpackSetGoLiveState
-                  ((NetworkData *)DAT_0065e55c,RVar7,
+        ((NetworkData *)DAT_0065e55c)->unpackSetGoLiveState(RVar7,
                    *(Packet_SetGoLiveState **)&DAT_0065e55c[2].field_0x8);
       }
       (**(code **)(**(int **)((char *)this_ + 0x90) + 0x60))();
@@ -3884,8 +3873,7 @@ LAB_00427e39:
                         pRVar26 = *(RakNetGUID **)((int)local_230 + (int)local_214 * 4);
                       }
                       puVar10 = *(undefined4 **)local_210;
-                      NetworkData::sendSetModuleBasicSettings
-                                ((NetworkData *)pRVar26,*pRVar26,puVar10[1],puVar10[2],
+                      ((NetworkData *)pRVar26)->sendSetModuleBasicSettings(*pRVar26,puVar10[1],puVar10[2],
                                  (ShipModule *)*puVar10);
                       pNVar16 = local_208;
                     }
@@ -3897,8 +3885,7 @@ LAB_00427e39:
                         ghidra::Singleton<void>::instance = operator_new(1);
                       }
                       puVar10 = *(undefined4 **)local_224;
-                      NetworkData::sendSetModuleDetails
-                                ((NetworkData *)&stack0xfffffd3c,**(RakNetGUID **)local_210,
+                      ((NetworkData *)&stack0xfffffd3c)->sendSetModuleDetails(**(RakNetGUID **)local_210,
                                  puVar10[1],puVar10[2],(ShipModule *)*puVar10);
                     }
                     if ((local_231 != '\0') || (pNVar16 = local_208, param_1._0_1_ != '\0')) {
@@ -4019,8 +4006,7 @@ LAB_00428733:
                           pNVar16 = *(NetworkData **)(local_208 + (int)local_210);
                           pRVar26 = *(RakNetGUID **)((int)local_224 + uVar18 * 4);
                         }
-                        NetworkData::sendSetComponent
-                                  (pNVar16,*pRVar26,*(ShipModule **)pNVar16,
+                        (pNVar16)->sendSetComponent(*pRVar26,*(ShipModule **)pNVar16,
                                    *(int *)(*(int *)local_220 + 8));
                       }
                       local_224 = *(NetworkData **)((char *)this_ + 0x3c);
@@ -4076,8 +4062,7 @@ LAB_004288b3:
                           pNVar16 = *(NetworkData **)(local_208 + (int)local_210);
                           pRVar26 = *(RakNetGUID **)((int)local_224 + uVar18 * 4);
                         }
-                        NetworkData::sendSetAddon
-                                  (pNVar16,*pRVar26,*(ShipModule **)pNVar16,
+                        (pNVar16)->sendSetAddon(*pRVar26,*(ShipModule **)pNVar16,
                                    *(int *)(*(int *)local_220 + 8));
                       }
                       local_224 = *(NetworkData **)((char *)this_ + 0x3c);
@@ -4416,15 +4401,13 @@ LAB_00429147:
                 if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                   ghidra::Singleton<void>::instance = operator_new(1);
                 }
-                NetworkData::sendUpdateSensorDataAdvanced
-                          ((NetworkData *)&stack0xfffffd44,**(RakNetGUID **)local_21c,
+                ((NetworkData *)&stack0xfffffd44)->sendUpdateSensorDataAdvanced(**(RakNetGUID **)local_21c,
                            (SensorData *)local_218);
                 local_21c = (RakNetGUID *)(*(int *)((char *)this_ + 0x3c) + (int)local_208 * 4);
                 if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                   ghidra::Singleton<void>::instance = operator_new(1);
                 }
-                NetworkData::sendUpdateSensorWaveform
-                          ((NetworkData *)&stack0xfffffd44,**(RakNetGUID **)local_21c,
+                ((NetworkData *)&stack0xfffffd44)->sendUpdateSensorWaveform(**(RakNetGUID **)local_21c,
                            (SensorData *)local_218);
               }
               local_21c = *(RakNetGUID **)((char *)this_ + 0x3c);
@@ -4518,14 +4501,12 @@ LAB_00429147:
                       piVar20[0x4f] = (int)*(float *)(iVar14 + 0x128);
                       local_201 = true;
                     }
-                    local_231 = SensorDataStates::checkAdvancedDetails
-                                          (*(SensorDataStates **)
+                    local_231 = (*(SensorDataStates **)
                                             (*(int *)(*(int *)(*(int *)(local_23c + 0x48) + iVar29)
-                                                     + 0x34) + (int)local_208 * 4));
-                    local_209 = SensorDataStates::checkWaveform
-                                          (*(SensorDataStates **)
+                                                     + 0x34) + (int)local_208 * 4))->checkAdvancedDetails();
+                    local_209 = (*(SensorDataStates **)
                                             (*(int *)(*(int *)(*(int *)(pNVar15 + 0x48) + iVar29) +
-                                                     0x34) + (int)local_208 * 4));
+                                                     0x34) + (int)local_208 * 4))->checkWaveform();
                     if ((((local_201 != false) || (local_231 != '\0')) || ((bool)local_209)) ||
                        (param_1._0_1_ != '\0')) {
                       local_228 = *(RakNetGUID **)(pNVar15 + 0x3c);
@@ -4546,8 +4527,7 @@ LAB_00429147:
                                 ghidra::Singleton<void>::instance = operator_new(1);
                                 pRVar26 = *(RakNetGUID **)((int)&local_228->g + (int)local_214 * 4);
                               }
-                              NetworkData::sendUpdateSensorDataBasic
-                                        ((NetworkData *)pRVar26,*pRVar26,
+                              ((NetworkData *)pRVar26)->sendUpdateSensorDataBasic(*pRVar26,
                                          (SensorData *)**(undefined4 **)local_220);
                               pNVar15 = pNVar19;
                             }
@@ -4561,8 +4541,7 @@ LAB_00429147:
                               if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                                 ghidra::Singleton<void>::instance = operator_new(1);
                               }
-                              NetworkData::sendUpdateSensorDataAdvanced
-                                        ((NetworkData *)&stack0xfffffd44,**(RakNetGUID **)local_228,
+                              ((NetworkData *)&stack0xfffffd44)->sendUpdateSensorDataAdvanced(**(RakNetGUID **)local_228,
                                          (SensorData *)**(undefined4 **)local_220);
                               pNVar15 = pNVar19;
                             }
@@ -4576,8 +4555,7 @@ LAB_00429147:
                               if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                                 ghidra::Singleton<void>::instance = operator_new(1);
                               }
-                              NetworkData::sendUpdateSensorWaveform
-                                        ((NetworkData *)&stack0xfffffd44,**(RakNetGUID **)local_228,
+                              ((NetworkData *)&stack0xfffffd44)->sendUpdateSensorWaveform(**(RakNetGUID **)local_228,
                                          (SensorData *)**(undefined4 **)local_220);
                               pNVar15 = pNVar19;
                             }
@@ -4762,9 +4740,8 @@ LAB_00429c39:
       if (*(int *)(*(int *)(iVar29 + iVar14) + 0x44) - *(int *)(*(int *)(iVar29 + iVar14) + 0x40) >>
           2 != 0) {
         do {
-          bVar12 = WeaponState::checkState
-                             (*(WeaponState **)
-                               (*(int *)(*(int *)(iVar29 + iVar14) + 0x40) + (int)local_214 * 4));
+          bVar12 = (*(WeaponState **)
+                               (*(int *)(*(int *)(iVar29 + iVar14) + 0x40) + (int)local_214 * 4))->checkState();
           if ((bVar12) || (param_1._0_1_ != '\0')) {
             iVar14 = *(int *)((char *)this_ + 0x3c);
             local_218 = (NetworkData *)0x0;
@@ -4830,7 +4807,7 @@ LAB_00429c39:
                   uStack_2e0 = 3;
                   uStack_2e4 = 1;
                   (**(code **)(*piVar20 + 0x50))();
-                  cocos2d::Vec2::~Vec2((Vec2 *)&local_b7);
+                  ((Vec2 *)&local_b7)->~Vec2();
                   iVar29 = local_238;
                 }
                 local_218 = (NetworkData *)((int)local_218 + 1);

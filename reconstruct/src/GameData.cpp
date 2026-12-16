@@ -223,7 +223,7 @@ LAB_004a6d65:
         local_20 = (float)*(double *)(iVar3 + 0x28);
         local_1c = (float)*(double *)(iVar3 + 0x30);
         // [seh] local_8 = 1;
-        fVar6 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_20,(Vec2 *)&stack0x00000010);
+        fVar6 = ((Vec2 *)&local_20)->getDistanceSq((Vec2 *)&stack0x00000010);
         fVar1 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
         if ((1.5 - fVar6 * 0.5 * fVar1 * fVar1) * fVar1 * fVar6 <= local_18) {
           // [seh] ExceptionList = local_10;
@@ -1244,8 +1244,7 @@ LAB_004a7d0b:
         if (*(int *)(iVar10 + 0x34) - iVar13 >> 2 != 0) {
           do {
             uStack_50 = 0x4a7d6a;
-            bVar6 = Requirement::checkReq
-                              (*(Requirement **)(iVar13 + uVar17 * 4),
+            bVar6 = (*(Requirement **)(iVar13 + uVar17 * 4))->checkReq(
                                *(CargoHold **)(*(int *)(pGVar15 + 0xd0) + 0x1f8),
                                *(BankAccount **)(pGVar15 + 0x124));
             pGVar15 = g_gameData;
@@ -1348,11 +1347,10 @@ CharacterLocation * GameData::getCharacterLocationAtSpawnPoint(undefined4 param_
               pCVar9 = *(CharacterLocation **)(*(int *)(iVar1 + 0xec) + local_14 * 4);
               if (*(int *)(pCVar9 + 0x34) - *(int *)(pCVar9 + 0x30) >> 2 != 0) {
                 do {
-                  bVar3 = Requirement::checkReq
-                                    (*(Requirement **)
+                  bVar3 = (*(Requirement **)
                                       (*(int *)(*(int *)(*(int *)(*(int *)(iVar6 + local_18 * 4) +
                                                                  0xec) + local_14 * 4) + 0x30) +
-                                      uVar8 * 4),*(CargoHold **)(*(int *)(pGVar10 + 0xd0) + 0x1f8),
+                                      uVar8 * 4))->checkReq(*(CargoHold **)(*(int *)(pGVar10 + 0xd0) + 0x1f8),
                                      *(BankAccount **)(pGVar10 + 0x124));
                   pGVar10 = g_gameData;
                   if (!bVar3) goto LAB_004a8065;
@@ -1803,7 +1801,7 @@ StellarObject * GameData::getStellarObjectWithinDistance(undefined4 param_1_00, 
         local_1c = (float)*(double *)(iVar3 + 0x20);
         local_18 = (float)*(double *)(iVar3 + 0x28);
         // [seh] local_8 = 1;
-        fVar5 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_1c,(Vec2 *)&param_3);
+        fVar5 = ((Vec2 *)&local_1c)->getDistanceSq((Vec2 *)&param_3);
         param_5 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
         if ((1.5 - fVar5 * 0.5 * param_5 * param_5) * param_5 * fVar5 <= local_14) {
           // [seh] ExceptionList = local_10;

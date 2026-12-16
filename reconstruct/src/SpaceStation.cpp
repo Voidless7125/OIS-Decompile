@@ -705,8 +705,7 @@ void SpaceStation::dockShip(Ship * param_1)
   if ((*(char *)(*(int *)(param_1 + 0x40) + 0x34) == '\0') &&
      (this_00 = *(LogSystem **)((char *)this + 0x3e4), 0 < (int)this_00)) {
     if (param_1[0x234] != (byte)0x0) {
-      LogSystem::addLogLine
-                (this_00,*(LogPriority *)(param_1 + 0x224),(char *)0x3,
+      (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224),(char *)0x3,
                  "`^WARNING`7: Docked without an active iFF signal; `$%dc`7 fine.",this_00);
       this_00 = *(LogSystem **)((char *)this + 0x3e4);
     }

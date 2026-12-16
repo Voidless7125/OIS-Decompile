@@ -105,7 +105,7 @@ LAB_0056f6ea:
   updateButtonSelected(this);
   pSVar5 = (Size *)cocos2d::Size::Size(local_20,(float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
-  cocos2d::Node::setContentSize((Node *)this,pSVar5);
+  ((Node *)this)->setContentSize(pSVar5);
   specialDataCheckFunction(this,0.0);
   // [seh] ExceptionList = local_10;
   return;
@@ -258,7 +258,7 @@ LAB_0056fac9:
   }
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -458,8 +458,7 @@ void UI_Menu::render()
     }
     if (pAVar7 != (AnimationFrames *)0x0) {
       do {
-        ButtonElement::render
-                  ((ButtonElement *)*puVar6,(int)((char *)this + 0x438),(ghidra::vector *)((char *)this + 0x438),
+        ((ButtonElement *)*puVar6)->render((int)((char *)this + 0x438),(ghidra::vector *)((char *)this + 0x438),
                    (ghidra::vector *)((char *)this + 0x444),(Node *)this);
         puVar6 = puVar6 + 1;
         local_18 = local_18 + 1;
@@ -829,7 +828,7 @@ void UI_Menu::runTrigger(void * param_2)
     pSVar5 = ghidra::any_singleton();
     (pSVar5)->shutdown();
     this_00 = cocos2d::Director::getInstance();
-    cocos2d::Director::end(this_00);
+    (this_00)->end();
     goto LAB_00570bd0;
   }
   bVar3 = ghidra::lib::_Traits_equal___x28_x29("menu",4,(char *)pSVar4,unaff_EDI);
@@ -1268,7 +1267,7 @@ void UI_Menu::changedMenu()
         uStack_88 = 0x570fe0;
         local_60 = pAVar8;
         pSVar9 = (Size *)cocos2d::Size::Size(local_68,128.0,15.0);
-        cocos2d::Size::operator=((Size *)(pAVar8 + 0x2c),pSVar9);
+        ((Size *)(pAVar8 + 0x2c))->operator=(pSVar9);
         pAVar8[8] = (AnimationFrames)0x1;
         if (*(int *)(*(int *)((char *)this + 0x474) + 0x374) != 0) {
           piVar2 = *(int **)(*(int *)((char *)this + 0x474) + 0x374);
@@ -1315,7 +1314,7 @@ void UI_Menu::changedMenu()
     uStack_88 = 0x57110a;
     local_4c = pAVar14;
     pSVar9 = (Size *)cocos2d::Size::Size(local_68,15.0,15.0);
-    cocos2d::Size::operator=((Size *)(pAVar14 + 0x2c),pSVar9);
+    ((Size *)(pAVar14 + 0x2c))->operator=(pSVar9);
     ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
     if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
       uStack_88 = 0x571139;
@@ -1347,7 +1346,7 @@ void UI_Menu::changedMenu()
     uStack_88 = 0x5711f7;
     local_4c = pAVar14;
     pSVar9 = (Size *)cocos2d::Size::Size(local_68,15.0,15.0);
-    cocos2d::Size::operator=((Size *)(pAVar14 + 0x2c),pSVar9);
+    ((Size *)(pAVar14 + 0x2c))->operator=(pSVar9);
     ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
     if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
       uStack_88 = 0x57121d;
@@ -1395,7 +1394,7 @@ void UI_Menu::changedMenu()
     uStack_88 = 0x57131c;
     local_48 = pAVar14;
     pSVar9 = (Size *)cocos2d::Size::Size(local_68,(float)((iVar15 + 1) * 0x40),15.0);
-    cocos2d::Size::operator=((Size *)(pAVar14 + 0x2c),pSVar9);
+    ((Size *)(pAVar14 + 0x2c))->operator=(pSVar9);
     ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
     if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
       uStack_88 = 0x571349;
@@ -1724,8 +1723,8 @@ bool UI_Menu::containsPoint(undefined4 param_2, undefined4 param_3)
   this_00 = (Rect *)(**(code **)(*(int *)this + 0x1b4))
                               // [cookie] (local_28,___security_cookie ^ (uint)&stack0xfffffffc);
   _local_8 = CONCAT31(uStack_7,2);
-  bVar1 = cocos2d::Rect::containsPoint(this_00,(Vec2 *)&local_18);
-  cocos2d::Rect::~Rect(local_28);
+  bVar1 = (this_00)->containsPoint((Vec2 *)&local_18);
+  (local_28)->~Rect();
   // [seh] ExceptionList = local_10;
   return bVar1;
 }

@@ -67,7 +67,7 @@ void Screen_ContractTerminal::configure()
   pCVar6 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
   pCVar7 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
   (**(code **)(**(int **)((char *)this + 0x1c) + 0x48))();
-  cocos2d::Ref::retain(*(Ref **)((char *)this + 0x1c));
+  (*(Ref **)((char *)this + 0x1c))->retain();
   iVar3 = (**(code **)(**(int **)((char *)this + 0x1c) + 0xb0))();
   local_1e0 = *(TextField **)(iVar3 + 4);
   (**(code **)(**(int **)((char *)this + 0x1c) + 0xb0))();
@@ -1039,8 +1039,7 @@ void Screen_ContractTerminal::cmd_Drop(char param_1)
       }
       pGVar1 = g_gameData;
       *(undefined4 *)(g_gameData + 0x140) = *(undefined4 *)(g_gameData + 0x13c);
-      TradeLocation::restockWithContracts
-                (*(TradeLocation **)(*(int *)(*(int *)(pGVar1 + 0xd0) + 0x178) + 0x398));
+      (*(TradeLocation **)(*(int *)(*(int *)(pGVar1 + 0xd0) + 0x178) + 0x398))->restockWithContracts();
       uVar3 = 0x17;
       pcVar2 = "`0 Contract terminated.";
     }
@@ -1214,8 +1213,7 @@ void Screen_ContractTerminal::cmd_License(char param_1, int param_3, int param_4
             else {
               local_40[0] = (std::string)0x0;
               ghidra::str::assign(local_40,"License",7);
-              BankAccount::addTransaction
-                        (*(BankAccount **)(g_gameData + 0x124),extraout_ECX_01,
+              (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_01,
                          -*(int *)(*(int *)(*(int *)(this_00 + 0x4c) + uVar6 * 4) + 0xcc));
               (*(Faction **)(*(int *)(this_00 + 0x4c) + uVar6 * 4))->getAccess();
               (this_03)->addLinef(*(char **)((char *)this + 0x20));
@@ -1354,8 +1352,7 @@ void Screen_ContractTerminal::cmd_Take(MetaGameAction * param_1, char * param_3,
           ghidra::str::assign
                     (local_40,"`! Go to trade terminal to buy goods at agreed price",0x34);
           (*(TextEngine **)((char *)this + 0x20))->addLine();
-          TradeLocation::restockWithContracts
-                    (*(TradeLocation **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398));
+          (*(TradeLocation **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398))->restockWithContracts();
           goto LAB_00540d3c;
         }
         uVar10 = 0x1a;

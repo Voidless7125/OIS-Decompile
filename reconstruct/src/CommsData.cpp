@@ -130,8 +130,7 @@ int CommsData::getDraftCount()
       iVar6 = *(int *)(iVar2 + 0x48);
       if (*(int *)(iVar2 + 0x4c) - iVar6 >> 2 != 0) {
         do {
-          bVar3 = Requirement::checkReq
-                            (*(Requirement **)(iVar6 + uVar9 * 4),
+          bVar3 = (*(Requirement **)(iVar6 + uVar9 * 4))->checkReq(
                              *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
           pEVar4 = ghidra::Singleton<void>::instance;
@@ -150,8 +149,7 @@ int CommsData::getDraftCount()
           iVar7 = *(int *)(iVar6 + 100);
           if (*(int *)(iVar6 + 0x68) - iVar7 >> 2 != 0) {
             do {
-              bVar3 = Requirement::checkReq
-                                (*(Requirement **)(iVar7 + uVar10 * 4),
+              bVar3 = (*(Requirement **)(iVar7 + uVar10 * 4))->checkReq(
                                  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                  *(BankAccount **)(g_gameData + 0x124));
               if (!bVar3) goto LAB_004b3d7d;

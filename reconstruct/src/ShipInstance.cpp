@@ -158,8 +158,7 @@ bool ShipInstance::readyToSpawn()
   if (*(int *)((char *)this + 0x274) - iVar6 >> 2 != 0) {
     do {
       uStack_38 = 0x4ca53f;
-      bVar3 = Requirement::checkReq
-                        (*(Requirement **)(iVar6 + uVar8 * 4),pCVar7,
+      bVar3 = (*(Requirement **)(iVar6 + uVar8 * 4))->checkReq(pCVar7,
                          *(BankAccount **)(g_gameData + 0x124));
       if (!bVar3) {
         return false;

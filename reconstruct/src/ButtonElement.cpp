@@ -125,7 +125,7 @@ void ButtonElement::render(int param_1, ghidra::vector * param_2, ghidra::vector
     *(undefined4 *)(p_Var5 + 8) = 0x812f;
     *(undefined4 *)(p_Var5 + 0xc) = 0x812f;
   }
-  cocos2d::Texture2D::setTexParameters(this_01,p_Var5);
+  (this_01)->setTexParameters(p_Var5);
   iVar1 = *(int *)pAVar4;
   cocos2d::Size::Size((Size *)&local_3c,*(float *)((char *)this + 0x2c),*(float *)((char *)this + 0x30));
   (**(code **)(iVar1 + 0xac))();

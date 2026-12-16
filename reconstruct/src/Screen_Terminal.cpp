@@ -67,7 +67,7 @@ void Screen_Terminal::configure()
   pCVar6 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
   pCVar7 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
   (**(code **)(**(int **)((char *)this + 0x20) + 0x48))();
-  cocos2d::Ref::retain(*(Ref **)((char *)this + 0x20));
+  (*(Ref **)((char *)this + 0x20))->retain();
   iVar3 = (**(code **)(**(int **)((char *)this + 0x20) + 0xb0))();
   local_1e0 = *(AnimationFrames **)(iVar3 + 4);
   (**(code **)(**(int **)((char *)this + 0x20) + 0xb0))();
@@ -667,29 +667,25 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
             if (*(char *)(iVar2 + 0x62) == '\0') {
               fVar10 = *(float *)(*(int *)(iVar2 + 8) + 0xc0);
               fVar9 = fVar10;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(iVar2 + 0xc));
+              (*(ComponentInterfaceInstance **)(iVar2 + 0xc))->getPowerModifier();
               fVar10 = fVar9 * fVar10 + fVar10;
             }
             else {
               iVar3 = *(int *)(iVar2 + 100);
               fVar10 = *(float *)(*(int *)(iVar2 + 8) + 0xbc);
               fVar9 = fVar10;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(iVar2 + 0xc));
+              (*(ComponentInterfaceInstance **)(iVar2 + 0xc))->getPowerModifier();
               fVar10 = (fVar9 * fVar10 + fVar10) * ((float)iVar3 / 100.0);
             }
             if (0.0 < fVar10) {
               pTVar7 = *(TextEngine **)(*(int *)(*(int *)(iVar1 + 0x40) + 0x3c) + uVar8 * 4);
               if (pTVar7[99] != (byte)0x0) {
                 if (pTVar7[0x62] == (byte)0x0) {
-                  ComponentInterfaceInstance::getPowerModifier
-                            (*(ComponentInterfaceInstance **)(pTVar7 + 0xc));
+                  (*(ComponentInterfaceInstance **)(pTVar7 + 0xc))->getPowerModifier();
                   pTVar7 = extraout_ECX_00;
                 }
                 else {
-                  ComponentInterfaceInstance::getPowerModifier
-                            (*(ComponentInterfaceInstance **)(pTVar7 + 0xc));
+                  (*(ComponentInterfaceInstance **)(pTVar7 + 0xc))->getPowerModifier();
                   pTVar7 = extraout_ECX;
                 }
               }
@@ -954,8 +950,7 @@ void Screen_Terminal::cmd_Modules(char param_1)
         iVar1 = local_60 * 4;
         local_60 = local_60 + 1;
         local_90 = 0x54bbe1;
-        TextEngine::addLinef
-                  (*(TextEngine **)(*(int *)(*(int *)(*(int *)(iVar3 + 0x40) + 0x3c) + iVar1) + 8),
+        (*(TextEngine **)(*(int *)(*(int *)(*(int *)(iVar3 + 0x40) + 0x3c) + iVar1) + 8))->addLinef(
                    *(char **)((char *)this + 0x24));
         local_34 = 0;
         local_30 = 0xf;
@@ -970,8 +965,7 @@ void Screen_Terminal::cmd_Modules(char param_1)
           }
           else {
             _local_8 = CONCAT31(uStack_7,2);
-            iVar3 = ComponentInterfaceInstance::damagePercent
-                              (*(ComponentInterfaceInstance **)(iVar3 + 0xc));
+            iVar3 = (*(ComponentInterfaceInstance **)(iVar3 + 0xc))->damagePercent();
             local_1c = 0;
             local_18 = 0xf;
             local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
@@ -1031,10 +1025,9 @@ LAB_0054bcb5:
               }
               operator_delete(pvVar5,pnVar6);
             }
-            ComponentInterfaceInstance::getEfficiencyPercent
-                      (*(ComponentInterfaceInstance **)
+            (*(ComponentInterfaceInstance **)
                         (*(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x14) + 0x40) + 0x3c) + iVar1) +
-                        0xc));
+                        0xc))->getEfficiencyPercent();
             pcVar4 = (char *)strUsingArgs((char *)local_5c);
             // [seh] local_8 = 4;
             pcVar7 = pcVar4;

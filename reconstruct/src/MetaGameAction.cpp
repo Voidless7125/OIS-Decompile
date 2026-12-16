@@ -512,8 +512,7 @@ LAB_004a457c:
       return;
     }
     if (iVar12 == 5) {
-      CargoHold::removeFromHold
-                (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)((char *)this + 0x1c),
+      (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->removeFromHold(*(int *)((char *)this + 0x1c),
                  *(int *)((char *)this + 0x20),(int)this);
       debugPrint("GAME","Removed %dx cargo of type \'%d\' from player hold");
       // [seh] ExceptionList = local_10;

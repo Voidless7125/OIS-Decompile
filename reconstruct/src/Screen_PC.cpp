@@ -262,7 +262,7 @@ void Screen_PC::configure()
   (**(code **)(**(int **)((char *)this + 0x28) + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   (**(code **)(**(int **)((char *)this + 0x28) + 0x48))();
-  cocos2d::Ref::retain(*(Ref **)((char *)this + 0x28));
+  (*(Ref **)((char *)this + 0x28))->retain();
   iVar3 = *(int *)((char *)this + 0xc);
   local_1ac = *(TextField **)((char *)this + 0x28);
   ppAVar1 = *(AnimationFrames ***)(iVar3 + 0x194);
@@ -938,8 +938,7 @@ void Screen_PC::cmd_DIR()
       if (!bVar8) {
         uVar3 = 0x21;
       }
-      TextEngine::addLinef
-                ((TextEngine *)0x21,*(char **)((char *)this + 0x2c)," `%c%s.%s",uVar3,piVar2,pcVar4,uVar1);
+      ((TextEngine *)0x21)->addLinef(*(char **)((char *)this + 0x2c)," `%c%s.%s",uVar3,piVar2,pcVar4,uVar1);
       iVar7 = *(int *)((char *)this + 0x48);
       iVar6 = *(int *)((char *)this + 0x44);
       local_14 = local_14 + 1;

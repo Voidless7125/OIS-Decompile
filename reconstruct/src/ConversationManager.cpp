@@ -377,8 +377,7 @@ void ConversationManager::addConversationOptionReq(void * param_2)
       do {
         if (*(int *)*puVar9 == in_stack_00000020) {
           if (((ConversationElement *)puVar1[uVar7] != (ConversationElement *)0x0) &&
-             (pCVar5 = ConversationElement::getOption
-                                 ((ConversationElement *)puVar1[uVar7],(int)local_14),
+             (pCVar5 = ((ConversationElement *)puVar1[uVar7])->getOption((int)local_14),
              pCVar5 != (ConversationOption *)0x0)) {
             pRVar6 = operator_new(0x40);
             // [seh] local_8._0_1_ = 2;
@@ -715,9 +714,8 @@ Conversation * ConversationManager::getConversation(int param_2, char param_3, c
             if (iVar5 != 0) {
               do {
                 if (param_3 == '\0') {
-                  bVar2 = Requirement::checkReq
-                                    (*(Requirement **)
-                                      (*(int *)(*(int *)(iVar7 + local_18 * 4) + 0x94) + uVar9 * 4),
+                  bVar2 = (*(Requirement **)
+                                      (*(int *)(*(int *)(iVar7 + local_18 * 4) + 0x94) + uVar9 * 4))->checkReq(
                                      *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                      *(BankAccount **)(g_gameData + 0x124));
                   local_11 = local_11 & -bVar2;
@@ -733,10 +731,9 @@ Conversation * ConversationManager::getConversation(int param_2, char param_3, c
             if (iVar5 != 0) {
               do {
                 if ((param_3 != '\0') ||
-                   (bVar2 = Requirement::checkReq
-                                      (*(Requirement **)
+                   (bVar2 = (*(Requirement **)
                                         (*(int *)(*(int *)(iVar7 + local_18 * 4) + 0x94) + uVar9 * 4
-                                        ),*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+                                        ))->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                        *(BankAccount **)(g_gameData + 0x124)), bVar2)) {
                   local_11 = 1;
                 }
@@ -820,9 +817,8 @@ int ConversationManager::hasConversationToForce(char * param_2)
             if (iVar4 != 0) {
               uVar9 = 0;
               do {
-                bVar2 = Requirement::checkReq
-                                  (*(Requirement **)
-                                    (*(int *)(*(int *)(iVar8 + local_14 * 4) + 0x94) + uVar9 * 4),
+                bVar2 = (*(Requirement **)
+                                    (*(int *)(*(int *)(iVar8 + local_14 * 4) + 0x94) + uVar9 * 4))->checkReq(
                                    *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                    *(BankAccount **)(g_gameData + 0x124));
                 uVar9 = uVar9 + 1;
@@ -837,9 +833,8 @@ int ConversationManager::hasConversationToForce(char * param_2)
             if (iVar4 != 0) {
               uVar9 = 0;
               do {
-                bVar2 = Requirement::checkReq
-                                  (*(Requirement **)
-                                    (*(int *)(*(int *)(iVar8 + local_14 * 4) + 0x94) + uVar9 * 4),
+                bVar2 = (*(Requirement **)
+                                    (*(int *)(*(int *)(iVar8 + local_14 * 4) + 0x94) + uVar9 * 4))->checkReq(
                                    *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                    *(BankAccount **)(g_gameData + 0x124));
                 if (bVar2) {

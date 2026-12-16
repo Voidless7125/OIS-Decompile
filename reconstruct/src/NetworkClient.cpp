@@ -456,8 +456,7 @@ LAB_0041c326:
           debugPrint("NETWORK","Received: ID_ADD_SHIP");
         }
         ghidra::any_singleton();
-        NetworkData::unpackAddShip
-                  (DAT_0065e554,*(RakNetGUID *)(DAT_0065e554 + 0x18),
+        (DAT_0065e554)->unpackAddShip(*(RakNetGUID *)(DAT_0065e554 + 0x18),
                    *(Packet_AddShip **)(DAT_0065e554 + 0x30));
         break;
       case 0x89:
@@ -491,8 +490,7 @@ LAB_0041c326:
           debugPrint("NETWORK","Received: ID_SET_SCENARIOSTATE");
         }
         ghidra::any_singleton();
-        NetworkData::unpackSetScenarioState
-                  (this_04,*(Packet_SetScenarioState **)(DAT_0065e554 + 0x30));
+        (this_04)->unpackSetScenarioState(*(Packet_SetScenarioState **)(DAT_0065e554 + 0x30));
         break;
       case 0x8d:
         ghidra::str::assign((std::string *)&stack0xffffff80,"Beginning game...",0x11);
@@ -506,8 +504,7 @@ LAB_0041c326:
         break;
       case 0x8e:
         ghidra::any_singleton();
-        NetworkData::unpackSyncNumerical
-                  (this_02,*(Packet_SyncValueNumerical **)(DAT_0065e554 + 0x30));
+        (this_02)->unpackSyncNumerical(*(Packet_SyncValueNumerical **)(DAT_0065e554 + 0x30));
         break;
       case 0x8f:
         ghidra::any_singleton();
@@ -546,8 +543,7 @@ LAB_0041c326:
           if (uVar18 != 0) {
             do {
               if (*(int *)(*piVar15 + 0x10) == *(int *)(iVar21 + 5)) {
-                SystemManager::removeModule
-                          (local_1c,*(ShipModule **)(*(int *)(local_1c + 0x3c) + uVar12 * 4));
+                (local_1c)->removeModule(*(ShipModule **)(*(int *)(local_1c + 0x3c) + uVar12 * 4));
                 this_ = local_18;
                 break;
               }
@@ -562,16 +558,14 @@ LAB_0041c326:
           debugPrint("NETWORK","Received: ID_SET_MODULE_BASIC");
         }
         ghidra::any_singleton();
-        NetworkData::unpackSetModuleBasicSettings
-                  (this_05,*(Packet_SetModuleBasicSettings **)(DAT_0065e554 + 0x30));
+        (this_05)->unpackSetModuleBasicSettings(*(Packet_SetModuleBasicSettings **)(DAT_0065e554 + 0x30));
         break;
       case 0x93:
         if (OISConfiguration::multiDebug != false) {
           debugPrint("NETWORK","Received: ID_SET_MODULE_DETAILS");
         }
         ghidra::any_singleton();
-        NetworkData::unpackSetModuleDetails
-                  (this_06,*(Packet_SetModuleDetails **)(DAT_0065e554 + 0x30));
+        (this_06)->unpackSetModuleDetails(*(Packet_SetModuleDetails **)(DAT_0065e554 + 0x30));
         break;
       case 0x94:
         if (OISConfiguration::multiDebug != false) {
@@ -646,16 +640,14 @@ LAB_0041b97e:
           debugPrint("NETWORK","Received: ID_SENSORDATA_UPDATEADVANCED");
         }
         ghidra::any_singleton();
-        NetworkData::unpackUpdateSensorDataAdvanced
-                  (this_07,*(Packet_UpdateSensorDataAdvanced **)(DAT_0065e554 + 0x30));
+        (this_07)->unpackUpdateSensorDataAdvanced(*(Packet_UpdateSensorDataAdvanced **)(DAT_0065e554 + 0x30));
         break;
       case 0x96:
         if (OISConfiguration::multiDebug != false) {
           debugPrint("NETWORK","Received: ID_SENSORDATA_WAVEFORM");
         }
         ghidra::any_singleton();
-        NetworkData::unpackUpdateSensorWaveform
-                  (this_08,*(Packet_UpdateSensorWaveform **)(DAT_0065e554 + 0x30));
+        (this_08)->unpackUpdateSensorWaveform(*(Packet_UpdateSensorWaveform **)(DAT_0065e554 + 0x30));
         break;
       case 0x97:
         if (OISConfiguration::multiDebug != false) {
@@ -671,8 +663,7 @@ LAB_0041b97e:
           if (uVar18 != 0) {
             do {
               if (*(int *)*puVar16 == *(int *)(iVar21 + 1)) {
-                Ship::removeSensorData
-                          ((Ship *)local_1c,
+                ((Ship *)local_1c)->removeSensorData(
                            *(SensorData **)(*(int *)(local_1c + 0x214) + uVar12 * 4));
                 this_ = local_18;
                 goto LAB_0041c333;
@@ -935,16 +926,14 @@ LAB_0041beac:
           debugPrint("NETWORK","Received: ID_SET_SERVER_INFO_ADVANCED");
         }
         ghidra::any_singleton();
-        NetworkData::unpackServerInfoAdvanced
-                  (this_14,*(Packet_ServerInfoAdvanced **)(DAT_0065e554 + 0x30));
+        (this_14)->unpackServerInfoAdvanced(*(Packet_ServerInfoAdvanced **)(DAT_0065e554 + 0x30));
         break;
       case 0xa3:
         if (OISConfiguration::multiDebug != false) {
           debugPrint("NETWORK","Received: ID_SEND_MESSAGE");
         }
         ghidra::any_singleton();
-        NetworkData::unpackReceiveMessageFromServer
-                  (this_15,*(Packet_SendMessage **)(DAT_0065e554 + 0x30));
+        (this_15)->unpackReceiveMessageFromServer(*(Packet_SendMessage **)(DAT_0065e554 + 0x30));
         break;
       case 0xa7:
         if (OISConfiguration::multiDebug != false) {

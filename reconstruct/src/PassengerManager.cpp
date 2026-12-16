@@ -50,8 +50,7 @@ ghidra::vector * PassengerManager::getValidPassengersForLocation(ghidra::vector 
             != 0) {
           iVar5 = *(int *)(*(int *)(iVar1 + iVar7) + 0x40);
           do {
-            Requirement::checkReq
-                      (*(Requirement **)(iVar5 + uVar8 * 4),
+            (*(Requirement **)(iVar5 + uVar8 * 4))->checkReq(
                        *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                        *(BankAccount **)(g_gameData + 0x124));
             uVar8 = uVar8 + 1;

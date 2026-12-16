@@ -240,7 +240,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0xffffffff;
         (**(code **)(*(int *)pRVar4 + 0x2c))(&DAT_bf800000);
         (**(code **)(*(int *)pRVar4 + 0x294))();
-        cocos2d::Ref::retain(pRVar4);
+        (pRVar4)->retain();
         pRVar4[0x419] = (Ref)0x1;
         pdVar6 = *(double **)((char *)this + 0x24);
         if (*(double **)((char *)this + 0x28) == pdVar6) {
@@ -304,7 +304,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0xffffffff;
         (**(code **)(*(int *)pRVar4 + 0x2c))(&DAT_bf800000);
         (**(code **)(*(int *)pRVar4 + 0x294))();
-        cocos2d::Ref::retain(pRVar4);
+        (pRVar4)->retain();
         pdVar6 = *(double **)((char *)this + 0x24);
         if (*(double **)((char *)this + 0x28) == pdVar6) {
           std::vector<>::_Emplace_reallocate<double>
@@ -345,7 +345,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0xffffffff;
         (**(code **)(*(int *)pRVar4 + 0x2c))(&DAT_bf800000);
         (**(code **)(*(int *)pRVar4 + 0x294))();
-        cocos2d::Ref::retain(pRVar4);
+        (pRVar4)->retain();
         pdVar6 = *(double **)((char *)this + 0x24);
         if (*(double **)((char *)this + 0x28) == pdVar6) {
           std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar6,&local_24);
@@ -367,7 +367,7 @@ void Screen_Custom::configureElements()
         local_c8 = 0;
         local_c4 = 0;
         // [seh] local_8 = 0xd;
-        cocos2d::Node::setAnchorPoint((Node *)pRVar4,(Vec2 *)&local_c8);
+        ((Node *)pRVar4)->setAnchorPoint((Vec2 *)&local_c8);
         local_54 = (float)*(int *)(pRVar4 + 0x298);
         if (((char *)this)[0x14] == (byte)0x0) {
           iVar5 = *(int *)(pRVar4 + 0x2a4) + *(int *)(pRVar4 + 0x29c);
@@ -397,7 +397,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0x1c;
         (**(code **)(*(int *)pRVar4 + 0xa0))(uVar8);
         // [seh] local_8 = 0xffffffff;
-        cocos2d::Vec2::~Vec2(local_120);
+        (local_120)->~Vec2();
         if (((char *)this)[0x14] == (byte)0x0) {
           iVar5 = *(int *)(pRVar4 + 0x2a4) + *(int *)(pRVar4 + 0x29c);
         }
@@ -435,7 +435,7 @@ void Screen_Custom::configureElements()
         local_e8 = 0;
         local_e4 = 0;
         // [seh] local_8 = 0x19;
-        cocos2d::Node::setAnchorPoint((Node *)pRVar4,(Vec2 *)&local_e8);
+        ((Node *)pRVar4)->setAnchorPoint((Vec2 *)&local_e8);
         local_7c = (float)*(int *)(pRVar4 + 0x298);
         if (((char *)this)[0x14] == (byte)0x0) {
           iVar5 = *(int *)(pRVar4 + 0x2a4) + *(int *)(pRVar4 + 0x29c);
@@ -449,7 +449,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0xffffffff;
         (**(code **)(*(int *)pRVar4 + 0x2c))(&DAT_bf800000);
         (**(code **)(*(int *)pRVar4 + 0x294))();
-        cocos2d::Ref::retain(pRVar4);
+        (pRVar4)->retain();
         pdVar6 = *(double **)((char *)this + 0x24);
         local_24 = 0.0;
         if (*(double **)((char *)this + 0x28) == pdVar6) goto LAB_00542bb0;
@@ -508,7 +508,7 @@ void Screen_Custom::configureElements()
         local_b8 = 0;
         local_b4 = 0;
         // [seh] local_8 = 7;
-        cocos2d::Node::setAnchorPoint((Node *)pRVar4,(Vec2 *)&local_b8);
+        ((Node *)pRVar4)->setAnchorPoint((Vec2 *)&local_b8);
         local_3c = (float)*(int *)(pRVar4 + 0x298);
         if (((char *)this)[0x14] == (byte)0x0) {
           iVar5 = *(int *)(pRVar4 + 0x2a4) + *(int *)(pRVar4 + 0x29c);
@@ -534,7 +534,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0x1f;
         (**(code **)(*(int *)pRVar4 + 0xa0))(uVar8);
         // [seh] local_8 = 0xffffffff;
-        cocos2d::Vec2::~Vec2(local_128);
+        (local_128)->~Vec2();
         if (((char *)this)[0x14] == (byte)0x0) {
           iVar5 = *(int *)(pRVar4 + 0x2a4) + *(int *)(pRVar4 + 0x29c);
         }
@@ -577,7 +577,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0x28;
         (**(code **)(*(int *)pRVar4 + 0xa0))(uVar8);
         // [seh] local_8 = 0xffffffff;
-        cocos2d::Vec2::~Vec2(local_150);
+        (local_150)->~Vec2();
         (**(code **)(*(int *)pRVar4 + 0x2c))(&DAT_bf800000);
         (**(code **)(*(int *)pRVar4 + 0x294))();
         if (((char *)this)[0x14] == (byte)0x0) {
@@ -590,7 +590,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0x29;
         (**(code **)(*(int *)pRVar4 + 0x4c))(local_a0);
         // [seh] local_8 = 0xffffffff;
-        cocos2d::Vec2::~Vec2(local_a0);
+        (local_a0)->~Vec2();
         goto LAB_00542cc9;
       case 0x20:
         ((char *)this)[4] = (byte)0x1;
@@ -610,7 +610,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0x22;
         (**(code **)(*(int *)local_1c._4_4_ + 0xa0))(uVar8);
         // [seh] local_8 = 0xffffffff;
-        cocos2d::Vec2::~Vec2(local_130);
+        (local_130)->~Vec2();
         cocos2d::Vec2::Vec2((Vec2 *)&local_30);
         // [seh] local_8 = 0x23;
         if (((char *)this)[0x14] == (byte)0x0) {
@@ -629,12 +629,12 @@ void Screen_Custom::configureElements()
           pVVar12 = local_138;
         }
         local_2c = puVar7[1];
-        cocos2d::Vec2::~Vec2(pVVar12);
+        (pVVar12)->~Vec2();
         pRVar4 = local_1c._4_4_;
         (**(code **)(*(int *)local_1c._4_4_ + 0x4c))(&local_30);
         (**(code **)(*(int *)pRVar4 + 0x2c))(&DAT_bf800000);
         (**(code **)(*(int *)pRVar4 + 0x294))();
-        cocos2d::Ref::retain(pRVar4);
+        (pRVar4)->retain();
         pdVar6 = *(double **)((char *)this + 0x24);
         local_24 = 0.0;
         if (*(double **)((char *)this + 0x28) == pdVar6) {
@@ -656,7 +656,7 @@ void Screen_Custom::configureElements()
           *(int *)(iVar5 + 0x194) = *(int *)(iVar5 + 0x194) + 4;
         }
         // [seh] local_8 = 0xffffffff;
-        cocos2d::Vec2::~Vec2((Vec2 *)&local_30);
+        ((Vec2 *)&local_30)->~Vec2();
         break;
       case 0x22:
         ((char *)this)[4] = (byte)0x1;
@@ -669,7 +669,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0x25;
         (**(code **)(*(int *)pRVar4 + 0xa0))(uVar8);
         // [seh] local_8 = 0xffffffff;
-        cocos2d::Vec2::~Vec2(local_148);
+        (local_148)->~Vec2();
         if (((char *)this)[0x14] == (byte)0x0) {
           iVar5 = *(int *)(pRVar4 + 0x2a4) + *(int *)(pRVar4 + 0x29c);
         }
@@ -682,11 +682,11 @@ void Screen_Custom::configureElements()
         pVVar12 = local_98;
 LAB_00542ca3:
         // [seh] local_8 = 0xffffffff;
-        cocos2d::Vec2::~Vec2(pVVar12);
+        (pVVar12)->~Vec2();
         (**(code **)(*(int *)pRVar4 + 0x2c))(&DAT_bf800000);
         (**(code **)(*(int *)pRVar4 + 0x294))();
 LAB_00542cc9:
-        cocos2d::Ref::retain(pRVar4);
+        (pRVar4)->retain();
         pdVar6 = *(double **)((char *)this + 0x24);
         local_24 = 0.0;
         if (*(double **)((char *)this + 0x28) == pdVar6) {
@@ -727,7 +727,7 @@ LAB_00542215:
         // [seh] local_8 = 0xffffffff;
         (**(code **)(*(int *)pRVar4 + 0x2c))(&DAT_bf800000);
         (**(code **)(*(int *)pRVar4 + 0x294))();
-        cocos2d::Ref::retain(pRVar4);
+        (pRVar4)->retain();
         pdVar6 = *(double **)((char *)this + 0x24);
         local_1c = 0.0;
         if (*(double **)((char *)this + 0x28) == pdVar6) {
@@ -857,7 +857,7 @@ ScreenElement * Screen_Custom::renderPercentileBar(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain(this_00);
+  (this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   if (*(double **)((char *)this + 0x28) == pdVar1) {
     std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
@@ -945,7 +945,7 @@ ScreenElement * Screen_Custom::renderBDBar(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain(this_00);
+  (this_00)->retain();
   pdVar2 = *(double **)((char *)this + 0x24);
   if (*(double **)((char *)this + 0x28) == pdVar2) {
     std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar2,(double *)&local_20)
@@ -1058,7 +1058,7 @@ ScreenElement * Screen_Custom::renderButton(Widget * param_1, bool param_2)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar3 = *(double **)(pSVar6 + 0x24);
   local_1c = 0.0;
   if (*(double **)(pSVar6 + 0x28) == pdVar3) {
@@ -1138,7 +1138,7 @@ ScreenElement * Screen_Custom::renderEngPanel(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -1235,7 +1235,7 @@ ScreenElement * Screen_Custom::renderComponentStorage(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))();
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -1310,7 +1310,7 @@ ScreenElement * Screen_Custom::renderWeaponTubes(Widget * param_1)
   }
   pSVar4 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
-  cocos2d::Node::setContentSize((Node *)this_00,pSVar4);
+  ((Node *)this_00)->setContentSize(pSVar4);
   local_20 = 0.0;
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
@@ -1326,7 +1326,7 @@ ScreenElement * Screen_Custom::renderWeaponTubes(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -1413,7 +1413,7 @@ ScreenElement * Screen_Custom::renderImage(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))();
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain(this_00);
+  (this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -1493,7 +1493,7 @@ ScreenElement * Screen_Custom::renderIntroSequence(Widget * param_1)
   ((UI_IntroSequence *)this_00)->specialDataCheckFunction(0.0);
   pSVar4 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
-  cocos2d::Node::setContentSize((Node *)this_00,pSVar4);
+  ((Node *)this_00)->setContentSize(pSVar4);
   local_20 = 0.0;
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
@@ -1509,7 +1509,7 @@ ScreenElement * Screen_Custom::renderIntroSequence(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -1572,7 +1572,7 @@ ScreenElement * Screen_Custom::renderAdShell(Widget * param_1)
   ((UI_AdShell *)this_00)->specialDataCheckFunction(0.0);
   pSVar3 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
-  cocos2d::Node::setContentSize((Node *)this_00,pSVar3);
+  ((Node *)this_00)->setContentSize(pSVar3);
   local_20 = 0.0;
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
@@ -1588,7 +1588,7 @@ ScreenElement * Screen_Custom::renderAdShell(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -1667,7 +1667,7 @@ ScreenElement * Screen_Custom::renderNewsTicker(Widget * param_1)
   }
   pSVar5 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
-  cocos2d::Node::setContentSize((Node *)this_00,pSVar5);
+  ((Node *)this_00)->setContentSize(pSVar5);
   local_20 = 0.0;
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
@@ -1683,7 +1683,7 @@ ScreenElement * Screen_Custom::renderNewsTicker(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -1759,7 +1759,7 @@ ScreenElement * Screen_Custom::renderShipHullState(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain(this_00);
+  (this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -1844,7 +1844,7 @@ ScreenElement * Screen_Custom::renderSensorWaveform(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -1922,7 +1922,7 @@ ScreenElement * Screen_Custom::renderSensorDisplay(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -2002,7 +2002,7 @@ ScreenElement * Screen_Custom::renderSelectedObjectSummary(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -2174,7 +2174,7 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   if (*(int *)(param_1 + 0xac) == 0) {
     local_28 = 0.0;
   }
@@ -2298,7 +2298,7 @@ ScreenElement * Screen_Custom::renderHelmControl(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar2 = *(double **)((char *)this + 0x24);
   if (*(double **)((char *)this + 0x28) == pdVar2) {
     std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar2,&local_28);
@@ -2397,7 +2397,7 @@ LAB_005455b6:
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar2 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar2) {
@@ -2498,7 +2498,7 @@ ScreenElement * Screen_Custom::renderTextBox(Widget * param_1)
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0x4c))();
   // [seh] local_8 = 0xffffffff;
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar2 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar2) {
@@ -2594,7 +2594,7 @@ ScreenElement * Screen_Custom::renderCheckbox(Widget * param_1)
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar2 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar2) {
@@ -2655,7 +2655,7 @@ ScreenElement * Screen_Custom::renderSystemBar(Widget * param_1)
   *(undefined4 *)(this_00 + 0x42c) = 0;
   pSVar4 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
-  cocos2d::Node::setContentSize((Node *)this_00,pSVar4);
+  ((Node *)this_00)->setContentSize(pSVar4);
   local_20 = 0.0;
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20,uVar3);
@@ -2672,7 +2672,7 @@ ScreenElement * Screen_Custom::renderSystemBar(Widget * param_1)
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -2767,7 +2767,7 @@ ScreenElement * Screen_Custom::renderSelector(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -2859,7 +2859,7 @@ ScreenElement * Screen_Custom::renderSelectTray(Widget * param_1)
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
@@ -2923,8 +2923,7 @@ void Screen_Custom::clickOnObject(int param_1)
           ghidra::Singleton<void>::instance = operator_new(1);
           this_ = (Screen_Custom *)extraout_ECX;
         }
-        NetworkData::sendShipCommand
-                  ((NetworkData *)this_,*(int *)(iVar5 + 0x128 + iVar1),
+        ((NetworkData *)this_)->sendShipCommand(*(int *)(iVar5 + 0x128 + iVar1),
                    (double)((ulonglong)uVar2 << 0x20),(double)CONCAT44(unaff_ESI,unaff_EDI),
                    in_stack_ffffffd8);
         // [seh] ExceptionList = local_10;

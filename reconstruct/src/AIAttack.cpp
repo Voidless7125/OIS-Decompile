@@ -86,8 +86,7 @@ void AIAttack::runLogic(float param_1)
     // [seh] ExceptionList = local_10;
     return;
   }
-  local_28 = Ship::getSensorDataForShipID
-                       (pSVar2,*(int *)(*(int *)(*(int *)(pSVar2 + 0x44) + 0x40) + 0x250));
+  local_28 = (pSVar2)->getSensorDataForShipID(*(int *)(*(int *)(*(int *)(pSVar2 + 0x44) + 0x40) + 0x250));
   if (local_28 == (SensorData *)0x0) {
     uStack_54 = 0x4fc15e;
     debugPrint("ERROR","Error: somehow enemy vessel has no sensor data.");
@@ -102,8 +101,7 @@ void AIAttack::runLogic(float param_1)
   fastDistance(pVVar6,unaff_EDI);
   // [seh] local_8 = 0xffffffff;
   local_1c = (undefined4 *)fVar10;
-  bVar5 = ShipModule::validHousedWeaponInSlot
-                    (*(ShipModule **)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x20),
+  bVar5 = (*(ShipModule **)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x20))->validHousedWeaponInSlot(
                      *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x5c));
   if (!bVar5) {
     iVar7 = (this_01)->getNextTubeWithValidWeapon();
@@ -150,7 +148,7 @@ LAB_004fc27d:
             // [seh] local_8 = 2;
             pVVar6 = (Vec2 *)(this_00)->getPresumedLocation();
             // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-            fVar10 = cocos2d::Vec2::getDistanceSq(pVVar6,(Vec2 *)&local_30);
+            fVar10 = (pVVar6)->getDistanceSq((Vec2 *)&local_30);
             local_18 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
             // [seh] local_8 = 0xffffffff;
             puVar12 = (undefined1 *)((1.5 - fVar10 * 0.5 * local_18 * local_18) * local_18 * fVar10)
@@ -240,8 +238,7 @@ void AIAttack::enterState()
       }
     }
     else {
-      this_00 = Ship::getSensorDataForShipID
-                          (*(Ship **)((char *)this + 0x24),*(int *)(*(int *)(iVar2 + 0x40) + 0x250));
+      this_00 = (*(Ship **)((char *)this + 0x24))->getSensorDataForShipID(*(int *)(*(int *)(iVar2 + 0x40) + 0x250));
       if (this_00 == (SensorData *)0x0) {
         local_44 = 7.32605e-39;
         debugPrint("ERROR","Error: somehow enemy vessel has no sensor data.");

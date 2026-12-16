@@ -11,7 +11,7 @@ void UI_TextField::cleanup()
   (**(code **)(*(int *)this + 0x290))();
                     // WARNING: Could not recover jumptable at 0x0056454e. Too many branches
                     // WARNING: Treating indirect jump as call
-  cocos2d::Node::cleanup((Node *)this);
+  ((Node *)this)->cleanup();
   return;
 }
 
@@ -87,7 +87,7 @@ UI_TextField::UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * p
   ((char *)this)[0x286] = (byte)0x1;
   pSVar3 = (Size *)cocos2d::Size::Size(local_40,(float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
-  cocos2d::Node::setContentSize((Node *)this,pSVar3);
+  ((Node *)this)->setContentSize(pSVar3);
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     local_34 = *(undefined4 *)((char *)this + 1000);
     local_38 = *(undefined4 *)(g_gameData + 0xd0);
@@ -214,7 +214,7 @@ LAB_0058ec1e:
   ((char *)this)[0x43c] = (byte)0x0;
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }

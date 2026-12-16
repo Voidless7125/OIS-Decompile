@@ -78,7 +78,7 @@ void Screen_TradeTerminal::configure()
   pCVar6 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
   pCVar7 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
   (**(code **)(**(int **)((char *)this + 0x1c) + 0x48))();
-  cocos2d::Ref::retain(*(Ref **)((char *)this + 0x1c));
+  (*(Ref **)((char *)this + 0x1c))->retain();
   iVar3 = (**(code **)(**(int **)((char *)this + 0x1c) + 0xb0))();
   local_1e0 = *(TextField **)(iVar3 + 4);
   (**(code **)(**(int **)((char *)this + 0x1c) + 0xb0))();
@@ -804,8 +804,7 @@ void Screen_TradeTerminal::cmd_List(char param_1, int param_3, int param_4)
           }
           piVar15 = (int *)0x0;
 LAB_0054da35:
-          iVar4 = TradeLocation::singleGoodCost
-                            (this_00,*(int *)(*(int *)(*(int *)(this_00 + 0x70) + local_60 * 4) +
+          iVar4 = (this_00)->singleGoodCost(*(int *)(*(int *)(*(int *)(this_00 + 0x70) + local_60 * 4) +
                                              0x14),true);
           iVar6 = *(int *)(*(int *)(*(int *)(this_00 + 0x70) + local_60 * 4) + 0x14);
           (this_00)->singleGoodCost(iVar6, true);
@@ -876,8 +875,7 @@ LAB_0054da35:
             ghidra::str::ctor
                       ((std::string *)local_2c,*(std::string **)(pGVar5 + 0x1c));
             // [seh] local_8._0_1_ = 2;
-            TextEngine::addLinef
-                      (*(TextEngine **)(*(int *)(*(int *)(this_00 + 0x70) + local_70 * 4) + 0x10),
+            (*(TextEngine **)(*(int *)(*(int *)(this_00 + 0x70) + local_70 * 4) + 0x10))->addLinef(
                        *(char **)((char *)this + 0x20),"  `7[`8%s`7] %s x`%c%d `7@ `%c%dc");
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
             if (0xf < local_18) {

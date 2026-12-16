@@ -406,7 +406,7 @@ LAB_00582dea:
       local_d4 = (float)piVar22[0x20];
       local_d8 = (float)piVar22[0x1f];
       // [seh] local_8._0_1_ = 6;
-      fVar24 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_d8,(Vec2 *)&local_cc);
+      fVar24 = ((Vec2 *)&local_d8)->getDistanceSq((Vec2 *)&local_cc);
       fVar9 = (float)(0x5f3759df - ((uint)fVar24 >> 1));
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       piVar22 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x14);
@@ -549,7 +549,7 @@ LAB_00583192:
       cocos2d::Vec2::Vec2((Vec2 *)&local_d8,(float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28),
                           (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30));
       // [seh] local_8._0_1_ = 0x3f;
-      cocos2d::Vec2::getDistance((Vec2 *)&local_d8,(Vec2 *)&local_cc);
+      ((Vec2 *)&local_d8)->getDistance((Vec2 *)&local_cc);
       pcVar5 = (char *)strUsingArgs((char *)local_8c);
       // [seh] local_8._0_1_ = 0x40;
       pcVar11 = pcVar5;
@@ -558,9 +558,9 @@ LAB_00583192:
       }
       ghidra::str::append((std::string *)local_2c,pcVar11,*(uint *)(pcVar5 + 0x10));
       // [mislabelled-dtor] word::~word((word *)local_8c);
-      cocos2d::Vec2::~Vec2((Vec2 *)&local_d8);
+      ((Vec2 *)&local_d8)->~Vec2();
       // [seh] local_8._0_1_ = 0;
-      cocos2d::Vec2::~Vec2((Vec2 *)&local_cc);
+      ((Vec2 *)&local_cc)->~Vec2();
     }
     else {
       ghidra::str::append((std::string *)local_2c,"`2Sns.: ",8);

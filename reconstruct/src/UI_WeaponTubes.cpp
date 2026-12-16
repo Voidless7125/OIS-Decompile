@@ -88,7 +88,7 @@ LAB_0058fbea:
   }
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -367,10 +367,8 @@ LAB_005902ef:
         pUVar10 = local_28;
         if (pSVar5 != (Sprite *)0x0) {
           iVar8 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20);
-          iVar7 = ComponentInterfaceInstance::getEfficiencyPercent
-                            (*(ComponentInterfaceInstance **)(iVar8 + 0xc));
-          iVar8 = Weapon::getCurrentCalculatedPowerPercantage
-                            ((Weapon *)local_38,
+          iVar7 = (*(ComponentInterfaceInstance **)(iVar8 + 0xc))->getEfficiencyPercent();
+          iVar8 = ((Weapon *)local_38)->getCurrentCalculatedPowerPercantage(
                              (int)(((float)iVar7 / 100.0) * 0.5 *
                                   *(float *)(*(int *)(*(int *)(*(int *)(iVar8 + 4) + 0x20) + 8) +
                                             0x108)));
@@ -593,8 +591,7 @@ void UI_WeaponTubes::mouseUp(undefined4 param_1, float param_2)
                   0x104))) {
       if (g_gameLogic[0x71] != (byte)0x0) {
         ghidra::any_singleton();
-        NetworkData::sendShipCommand
-                  (this,0x19,(double)((ulonglong)uVar5 << 0x20),(double)CONCAT44(unaff_ESI,uVar3),
+        (this)->sendShipCommand(0x19,(double)((ulonglong)uVar5 << 0x20),(double)CONCAT44(unaff_ESI,uVar3),
                    (double)CONCAT44(puVar7,pvVar6));
         // [seh] ExceptionList = pvVar6;
         return;

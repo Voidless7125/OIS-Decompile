@@ -313,10 +313,9 @@ void ComponentInterfaceInstance::damageAtLocation(int param_1, DamageType param_
             local_38 = (float)param_3;
             local_34 = (float)param_4;
             // [seh] local_8._0_1_ = 1;
-            fVar16 = cocos2d::Vec2::getDistanceSq
-                               ((Vec2 *)(*(int *)(local_28 +
+            fVar16 = ((Vec2 *)(*(int *)(local_28 +
                                                  *(int *)(*(int *)local_18 + 0x50) + local_2c) + 0xc
-                                        ),(Vec2 *)&local_38);
+                                        ))->getDistanceSq((Vec2 *)&local_38);
             param_2 = 0x5f3759df - ((uint)fVar16 >> 1);
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
             fVar16 = (1.5 - fVar16 * 0.5 * (float)param_2 * (float)param_2) * (float)param_2 *

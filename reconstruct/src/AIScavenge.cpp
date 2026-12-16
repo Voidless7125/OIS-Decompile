@@ -70,10 +70,10 @@ LAB_005012b3:
           bVar3 = true;
           bVar2 = true;
           local_18 = 0xf;
-          local_1c = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_30,(Vec2 *)&local_28);
+          local_1c = ((Vec2 *)&local_30)->getDistanceSq((Vec2 *)&local_28);
           local_20 = local_1c * 0.5;
           local_14 = (float)(0x5f3759df - ((uint)local_1c >> 1));
-          fVar13 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_40,(Vec2 *)&local_38);
+          fVar13 = ((Vec2 *)&local_40)->getDistanceSq((Vec2 *)&local_38);
           fVar7 = (float)(0x5f3759df - ((uint)fVar13 >> 1));
           if ((1.5 - fVar13 * 0.5 * fVar7 * fVar7) * fVar7 * fVar13 <
               (1.5 - local_20 * local_14 * local_14) * local_14 * local_1c) goto LAB_005012b3;
@@ -285,12 +285,10 @@ void AIScavenge::runLogic(float param_1)
     bVar1 = ghidra::lib::_Traits_equal___x28_x29(pcVar3,*(uint *)(iVar13 + 0x248),(char *)pVVar2,(uint)unaff_EDI);
     if (bVar1) {
       uStack_7c = 0x501664;
-      LogSystem::addLogLine
-                (this_01,*(LogPriority *)(*(int *)(pGVar14 + 0xd0) + 0x224),&DAT_00000004);
+      (this_01)->addLogLine(*(LogPriority *)(*(int *)(pGVar14 + 0xd0) + 0x224),&DAT_00000004);
       pGVar14 = g_gameData;
     }
-    ShipBehaviour::forgetPiracyTarget
-              (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44),*(Ship **)(pGVar14 + 0xd0));
+    (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44))->forgetPiracyTarget(*(Ship **)(pGVar14 + 0xd0));
     // [seh] local_8._0_1_ = 0xff;
     // [seh] local_8._1_3_ = 0xffffff;
     if (0xf < local_18) {
@@ -310,7 +308,7 @@ void AIScavenge::runLogic(float param_1)
   local_4c = (float)*(double *)(iVar13 + 0x28);
   local_48 = (float)*(double *)(iVar13 + 0x30);
   // [seh] local_8 = 5;
-  fVar17 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_4c,(Vec2 *)&local_54);
+  fVar17 = ((Vec2 *)&local_4c)->getDistanceSq((Vec2 *)&local_54);
   local_48 = (float)(0x5f3759df - ((uint)fVar17 >> 1));
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -393,8 +391,7 @@ LAB_005018d9:
   // [seh] local_8 = 6;
   ghidra::str::ctor(local_84,(std::string *)local_44);
   pSVar7 = GameData::getShipWithRego();
-  Sector::removeSyntheticObject
-            (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24),*(SyntheticObject **)((char *)this + 0x38));
+  (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->removeSyntheticObject(*(SyntheticObject **)((char *)this + 0x38));
   *(undefined4 *)((char *)this + 0x38) = 0;
   if (((pSVar7 == (Ship *)0x0) ||
       (bVar1 = (*(Ship **)((char *)this + 0x24))->canCurrentlyDetect(pSVar7), !bVar1)) ||

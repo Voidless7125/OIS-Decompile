@@ -893,15 +893,13 @@ LAB_005039e9:
   if (((char *)this)[0x50] == (byte)0x0) {
     if (*(int *)((char *)this + 0x4c) == -1) {
       iVar8 = *(int *)((char *)this + 0x74);
-      iVar7 = SystemManager::getCurrentPowerPercentage
-                        (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40));
+      iVar7 = (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40))->getCurrentPowerPercentage();
       if (iVar7 < (int)(&batteryFlatLevel)[iVar8]) {
         *(int **)((char *)this + 0x4c) = (&batteryChargedLevel)[iVar8];
       }
     }
     else {
-      iVar8 = SystemManager::getCurrentPowerPercentage
-                        (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40));
+      iVar8 = (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40))->getCurrentPowerPercentage();
       if (*(int *)((char *)this + 0x4c) <= iVar8) {
         *(undefined4 *)((char *)this + 0x4c) = 0xffffffff;
       }
@@ -910,15 +908,13 @@ LAB_005039e9:
   if (((char *)this)[0x58] != (byte)0x0) {
     if (*(int *)((char *)this + 0x54) == -1) {
       iVar8 = *(int *)((char *)this + 0x74);
-      iVar7 = SystemManager::getCurrentPowerPercentage
-                        (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40));
+      iVar7 = (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40))->getCurrentPowerPercentage();
       if (iVar7 < (int)(&batteryFlatLevel)[iVar8]) {
         *(int **)((char *)this + 0x54) = (&batteryChargedLevel)[iVar8];
       }
     }
     else {
-      iVar8 = SystemManager::getCurrentPowerPercentage
-                        (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40));
+      iVar8 = (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40))->getCurrentPowerPercentage();
       if (*(int *)((char *)this + 0x54) <= iVar8) {
         *(undefined4 *)((char *)this + 0x54) = 0xffffffff;
       }
@@ -928,8 +924,7 @@ LAB_005039e9:
     if ((*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40) == (SystemManager *)0x0) ||
        (pSVar9 = (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40))->getModule(1, true),
        pSVar9 == (ShipModule *)0x0)) goto LAB_00503bb2;
-    SystemManager::disconnectModulesOfType
-              (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40),extraout_ECX);
+    (*(SystemManager **)(*(int *)((char *)this + 0x6c) + 0x40))->disconnectModulesOfType(extraout_ECX);
     pcVar16 = "%s: Turning my reactors off.";
   }
   else {
@@ -1004,8 +999,7 @@ LAB_00503bb2:
           pbVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0x118),(std::string *)pbVar1);
           *pbVar11 = true;
           uStack_3c = 0x503d86;
-          LogSystem::addLogLine
-                    (this_00,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004);
+          (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004);
         }
       }
       ghidra::lib::_Tree_unchecked_const_iterator__operator_x2b_x2b
@@ -1192,7 +1186,7 @@ void ShipBehaviour::updateSurroundingData()
           local_38 = (float)((double)*(float *)(pAVar8 + 0x108) + *(double *)(pAVar8 + 0x18));
           // [seh] local_8 = 1;
           local_18 = pAVar8;
-          local_24 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_3c,(Vec2 *)&local_34);
+          local_24 = ((Vec2 *)&local_3c)->getDistanceSq((Vec2 *)&local_34);
           local_14 = (GameLogic *)(0x5f3759df - ((uint)local_24 >> 1));
           // [seh] local_8 = 0xffffffff;
           iVar6 = *(int *)(pAVar8 + 0x130);
@@ -1201,8 +1195,7 @@ void ShipBehaviour::updateSurroundingData()
           if (iVar6 == 0) {
 LAB_005042df:
             if ((((*(int *)(pAVar8 + 0xe0) == 6) &&
-                 (pSVar4 = Sector::getSyntheticObjectWithID
-                                     (*(Sector **)(*(int *)((char *)this + 0x6c) + 0x24),
+                 (pSVar4 = (*(Sector **)(*(int *)((char *)this + 0x6c) + 0x24))->getSyntheticObjectWithID(
                                       *(int *)(pAVar8 + 4)), pSVar4 != (SyntheticObject *)0x0)) &&
                 (bVar9 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pVVar3,(uint)unaff_EDI), bVar9)) &&
                ((bVar9 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pVVar3,(uint)unaff_EDI), bVar9 &&
@@ -1300,8 +1293,7 @@ LAB_005043ae:
             if (*(int *)(*(int *)(iVar6 + 0x24) + 0x138) - *(int *)(*(int *)(iVar6 + 0x24) + 0x134)
                 >> 2 != 0) {
               do {
-                bVar9 = GameLogic::zoneActive
-                                  (local_14,*(Zone **)(*(int *)(*(int *)(iVar6 + 0x24) + 0x134) +
+                bVar9 = (local_14)->zoneActive(*(Zone **)(*(int *)(*(int *)(iVar6 + 0x24) + 0x134) +
                                                       (int)local_14 * 4));
                 if ((bVar9) &&
                    (bVar9 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pVVar3,(uint)unaff_EDI), !bVar9)) {
@@ -1394,7 +1386,7 @@ void ShipBehaviour::giveTravelTask(GameObject * param_1, bool param_2)
     local_20 = (float)*(double *)(iVar1 + 0x28);
     // [seh] local_8 = 1;
     local_14 = 4.2039e-45;
-    fVar5 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_24,(Vec2 *)&local_1c);
+    fVar5 = ((Vec2 *)&local_24)->getDistanceSq((Vec2 *)&local_1c);
     local_14 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
     if ((1.5 - fVar5 * 0.5 * local_14 * local_14) * local_14 * fVar5 <= 0.1) {
       bVar2 = true;
@@ -1475,7 +1467,7 @@ void ShipBehaviour::merchant_runLogic(float param_1)
     local_24 = (float)*(double *)(iVar1 + 0x20);
     local_20 = (float)*(double *)(iVar1 + 0x28);
     // [seh] local_8 = 1;
-    fVar10 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_24,(Vec2 *)&local_18);
+    fVar10 = ((Vec2 *)&local_24)->getDistanceSq((Vec2 *)&local_18);
     local_14 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
     // [seh] local_8 = 0xffffffff;
     if (0.05 < (1.5 - fVar10 * 0.5 * local_14 * local_14) * local_14 * fVar10) {
@@ -1506,7 +1498,7 @@ void ShipBehaviour::merchant_runLogic(float param_1)
     local_18 = (float)*(double *)(iVar2 + 0x20);
     local_14 = (float)*(double *)(iVar2 + 0x28);
     // [seh] local_8 = 3;
-    fVar10 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_18,(Vec2 *)&local_24);
+    fVar10 = ((Vec2 *)&local_18)->getDistanceSq((Vec2 *)&local_24);
     local_14 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
     // [seh] local_8 = 0xffffffff;
     if (0.05 < (1.5 - fVar10 * 0.5 * local_14 * local_14) * local_14 * fVar10) {
@@ -1541,7 +1533,7 @@ void ShipBehaviour::merchant_runLogic(float param_1)
     local_18 = (float)*(double *)(iVar1 + 0x28);
     local_14 = (float)*(double *)(iVar1 + 0x30);
     // [seh] local_8 = 5;
-    fVar11 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_18,(Vec2 *)&local_24);
+    fVar11 = ((Vec2 *)&local_18)->getDistanceSq((Vec2 *)&local_24);
     fVar10 = (float)(0x5f3759df - ((uint)fVar11 >> 1));
     piVar4[5] = (int)((1.5 - fVar11 * 0.5 * fVar10 * fVar10) * fVar10 * fVar11);
   }
@@ -1624,7 +1616,7 @@ bool ShipBehaviour::respondToPirateDemand(Ship * param_1)
   local_28 = (float)*(double *)(*(int *)((char *)this + 0x6c) + 0x28);
   local_24 = (float)*(double *)(*(int *)((char *)this + 0x6c) + 0x30);
   // [seh] local_8 = 1;
-  local_1c = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_28,(Vec2 *)&local_30);
+  local_1c = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_30);
   fVar3 = (float)(0x5f3759df - ((uint)local_1c >> 1));
   local_18 = (&dropCargoChance)[*(int *)((char *)this + 0x74)];
   fVar3 = (1.5 - local_1c * 0.5 * fVar3 * fVar3) * fVar3 * local_1c;
@@ -1669,7 +1661,7 @@ LAB_00504d87:
         uVar8 = 3;
         bVar2 = true;
         local_1c = 4.2039e-45;
-        fVar3 = cocos2d::Vec2::getDistanceSq(this_01,(Vec2 *)&local_3c);
+        fVar3 = (this_01)->getDistanceSq((Vec2 *)&local_3c);
         local_1c = (float)(0x5f3759df - ((uint)fVar3 >> 1));
         if (100.0 <= (1.5 - fVar3 * 0.5 * local_1c * local_1c) * local_1c * fVar3)
         goto LAB_00504d87;
@@ -1974,8 +1966,7 @@ LAB_005051a1:
               // [seh] local_8 = 0xffffffff;
               (*(ShipChatter **)((char *)this_ + 0x3c))->addMessage(3);
               uStack_80 = 0x50552e;
-              LogSystem::addLogLine
-                        (this_01,*(LogPriority *)(*(int *)((char *)this_ + 0x40) + 0x224),&DAT_00000004);
+              (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)this_ + 0x40) + 0x224),&DAT_00000004);
             }
           }
         }
@@ -2005,8 +1996,7 @@ LAB_00505531:
                 // [seh] local_8 = 0xffffffff;
                 (*(ShipChatter **)((char *)this_ + 0x3c))->addMessage(3);
                 uStack_80 = 0x50566d;
-                LogSystem::addLogLine
-                          (this_02,*(LogPriority *)(*(int *)((char *)this_ + 0x40) + 0x224),&DAT_00000004);
+                (this_02)->addLogLine(*(LogPriority *)(*(int *)((char *)this_ + 0x40) + 0x224),&DAT_00000004);
               }
               iVar6 = *(int *)((char *)this_ + 0x6c);
               if (*(int *)(*(int *)(iVar6 + 0x40) + 0x20) != 0) {
@@ -2569,7 +2559,7 @@ LAB_00506172:
   *(undefined1 *)(*(int *)((char *)this_ + 0x6c) + 0x168) = 0;
   // [seh] local_8 = 0xc;
   local_64 = (Destination *)
-             cocos2d::Vec2::getDistance((Vec2 *)(*(int *)((char *)this_ + 0x6c) + 0x118),(Vec2 *)&local_40);
+             ((Vec2 *)(*(int *)((char *)this_ + 0x6c) + 0x118))->getDistance((Vec2 *)&local_40);
   // [seh] local_8 = 0xffffffff;
   if ((float)local_64 == 0.0) {
     local_8c = (double)CONCAT44(0x506237,(undefined4)local_8c);
@@ -2628,7 +2618,7 @@ LAB_005062a8:
             }
             // [seh] local_8 = 0x11;
             local_4c = (Destination *)(uVar16 & 0xffffffbf | 0x20);
-            bVar7 = cocos2d::Vec2::equals((Vec2 *)&local_68,(Vec2 *)&local_60);
+            bVar7 = ((Vec2 *)&local_68)->equals((Vec2 *)&local_60);
             if (bVar7) goto LAB_00506537;
           }
           // [seh] local_8 = 0xffffffff;
@@ -2747,7 +2737,7 @@ void ShipBehaviour::correctWaypointsToFlyWith(Ship * param_1, FollowMode param_2
                                   (float)*(double *)(param_1 + 0x28));
       // [seh] local_8 = 5;
       // [seh] ExceptionList = &local_10;
-      fVar8 = cocos2d::Vec2::getDistanceSq((Vec2 *)(*(int *)((char *)this + 0x6c) + 200),(Vec2 *)&local_28);
+      fVar8 = ((Vec2 *)(*(int *)((char *)this + 0x6c) + 200))->getDistanceSq((Vec2 *)&local_28);
       fVar3 = (float)(0x5f3759df - ((uint)fVar8 >> 1));
       // [seh] local_8 = 0xffffffff;
       this_01 = *(Ship **)((char *)this + 0x6c);
@@ -2848,7 +2838,7 @@ LAB_005066fd:
     // [seh] local_8 = 1;
     local_14 = 4.2039e-45;
     // [seh] ExceptionList = &local_10;
-    fVar8 = cocos2d::Vec2::getDistanceSq((Vec2 *)(iVar5 + 200),(Vec2 *)&local_20);
+    fVar8 = ((Vec2 *)(iVar5 + 200))->getDistanceSq((Vec2 *)&local_20);
     fVar3 = (float)(0x5f3759df - ((uint)fVar8 >> 1));
     if (20.0 < (1.5 - fVar8 * 0.5 * fVar3 * fVar3) * fVar3 * fVar8) goto LAB_005066fd;
     bVar2 = false;
@@ -2874,7 +2864,7 @@ LAB_005066fd:
     local_1c = (float)(dVar7 * 4.0);
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
     local_20 = (float)(dVar6 * 4.0);
-    cocos2d::Vec2::operator+((Vec2 *)&local_18,(Vec2 *)&local_28);
+    ((Vec2 *)&local_18)->operator+((Vec2 *)&local_28);
     iVar5 = *(int *)((char *)this + 0x6c);
     *(undefined4 *)(iVar5 + 200) = (undefined4)local_28;
     *(undefined4 *)(iVar5 + 0xcc) = local_28._4_4_;
@@ -2896,7 +2886,7 @@ LAB_005066fd:
   this_00 = (Vec2 *)(this_01)->getFinalWaypointLocation();
   // [seh] local_8 = 4;
 LAB_00506d30:
-  bVar2 = cocos2d::Vec2::equals(this_00,(Vec2 *)(this_01 + 200));
+  bVar2 = (this_00)->equals((Vec2 *)(this_01 + 200));
   // [seh] local_8 = 0xffffffff;
   if (!bVar2) {
     iVar5 = *(int *)((char *)this + 0x6c);

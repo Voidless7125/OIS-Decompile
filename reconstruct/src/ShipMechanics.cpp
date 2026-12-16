@@ -122,10 +122,8 @@ void ShipMechanics::itemiseHullRepairCost(Ship * param_1, TextEngine * param_2)
     local_8 = 0;
     do {
       iVar1 = *(int *)(*(int *)(iVar2 + 0x118) + 8 + local_8);
-      iVar2 = Ship::getDamageAmountForHullSection
-                        (param_1,*(HullLocation *)(*(int *)(iVar2 + 0x118) + local_8));
-      iVar3 = Ship::getDamageAmountForHullSection
-                        (param_1,*(HullLocation *)
+      iVar2 = (param_1)->getDamageAmountForHullSection(*(HullLocation *)(*(int *)(iVar2 + 0x118) + local_8));
+      iVar3 = (param_1)->getDamageAmountForHullSection(*(HullLocation *)
                                   (*(int *)(*(int *)(param_1 + 0x254) + 0x118) + local_8));
       iVar4 = iVar4 + iVar3;
       if (iVar1 == iVar2) {

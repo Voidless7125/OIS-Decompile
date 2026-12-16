@@ -26,27 +26,27 @@ ScreenInterface::~ScreenInterface()
   cleanupScreen(this);
   if (*(int **)((char *)this + 0x120) != (int *)0x0) {
     (**(code **)(**(int **)((char *)this + 0x120) + 0x138))(1,uVar2);
-    cocos2d::Ref::autorelease(*(Ref **)((char *)this + 0x120));
+    (*(Ref **)((char *)this + 0x120))->autorelease();
     *(undefined4 *)((char *)this + 0x120) = 0;
   }
   if (*(int **)((char *)this + 0xe8) != (int *)0x0) {
     (**(code **)(**(int **)((char *)this + 0xe8) + 0x138))(1);
-    cocos2d::Ref::autorelease(*(Ref **)((char *)this + 0xe8));
+    (*(Ref **)((char *)this + 0xe8))->autorelease();
     *(undefined4 *)((char *)this + 0xe8) = 0;
   }
   if (*(int **)((char *)this + 0xf4) != (int *)0x0) {
     (**(code **)(**(int **)((char *)this + 0xf4) + 0x138))(1);
-    cocos2d::Ref::autorelease(*(Ref **)((char *)this + 0xf4));
+    (*(Ref **)((char *)this + 0xf4))->autorelease();
     *(undefined4 *)((char *)this + 0xf4) = 0;
   }
   if (*(int **)((char *)this + 0x154) != (int *)0x0) {
     (**(code **)(**(int **)((char *)this + 0x154) + 0x138))(1);
-    cocos2d::Ref::autorelease(*(Ref **)((char *)this + 0x154));
+    (*(Ref **)((char *)this + 0x154))->autorelease();
     *(undefined4 *)((char *)this + 0x154) = 0;
   }
   if (*(int **)((char *)this + 0x158) != (int *)0x0) {
     (**(code **)(**(int **)((char *)this + 0x158) + 0x138))(1);
-    cocos2d::Ref::autorelease(*(Ref **)((char *)this + 0x158));
+    (*(Ref **)((char *)this + 0x158))->autorelease();
     *(undefined4 *)((char *)this + 0x158) = 0;
   }
   if (*(int **)((char *)this + 300) != (int *)0x0) {

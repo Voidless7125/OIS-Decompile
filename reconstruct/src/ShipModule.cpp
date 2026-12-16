@@ -204,8 +204,7 @@ float ShipModule::getCurrentPowerDrain()
     return (float)in_ST0;
   }
   if (((char *)this)[0x62] != (byte)0x0) {
-    fVar1 = ComponentInterfaceInstance::getPowerModifier
-                      (*(ComponentInterfaceInstance **)((char *)this + 0xc));
+    fVar1 = (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getPowerModifier();
     return fVar1;
   }
   fVar1 = (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getPowerModifier()
@@ -226,17 +225,14 @@ void ShipModule::generatePower(float param_1)
     local_10 = 1.0;
     if (*(int *)(*(int *)((char *)this + 8) + 4) == 0xd) {
       local_10 = (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x28);
-      Sector::getSolarRadiationAt
-                (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24),local_10,
+      (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt(local_10,
                  (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x30));
       local_10 = *(float *)(*(int *)((char *)this + 8) + 0x104) * local_10;
     }
-    iVar1 = ComponentInterfaceInstance::getEfficiencyPercent
-                      (*(ComponentInterfaceInstance **)((char *)this + 0xc));
+    iVar1 = (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent();
     if (0.0 < *(float *)(*(int *)((char *)this + 8) + 200) * ((float)iVar1 / 100.0) * local_10) {
       if (*(int *)(*(int *)((char *)this + 8) + 4) == 0xd) {
-        Sector::getSolarRadiationAt
-                  (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24),
+        (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt(
                    (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x28),
                    (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x30));
       }
@@ -257,8 +253,7 @@ bool ShipModule::isDestroyed()
   
   iVar1 = (*(ComponentInterfaceInstance **)((char *)this + 0xc))->damagePercent();
   if (*(int *)(*(int *)((char *)this + 8) + 0xe0) <= iVar1) {
-    iVar1 = ComponentInterfaceInstance::getEfficiencyPercent
-                      (*(ComponentInterfaceInstance **)((char *)this + 0xc));
+    iVar1 = (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent();
     if (iVar1 != 0) {
       return false;
     }
@@ -450,8 +445,7 @@ float ShipModule::getCurrentGenerationRate()
   
   if (*(int *)(*(int *)((char *)this + 8) + 4) == 0xd) {
     iVar1 = *(int *)(*(int *)((char *)this + 4) + 0x48);
-    Sector::getSolarRadiationAt
-              (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24),
+    (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt(
                (float)*(double *)(iVar1 + 0x28),(float)*(double *)(iVar1 + 0x30));
   }
   (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent();
@@ -476,8 +470,7 @@ float ShipModule::getCurrentJumpRange()
 {
   float10 extraout_ST0;
   
-  ComponentInterfaceInstance::getEfficiencyPercent
-            (*(ComponentInterfaceInstance **)(*(int *)(*(int *)((char *)this + 4) + 0x14) + 0xc));
+  (*(ComponentInterfaceInstance **)(*(int *)(*(int *)((char *)this + 4) + 0x14) + 0xc))->getEfficiencyPercent();
   return (float)extraout_ST0;
 }
 
@@ -494,8 +487,7 @@ void ShipModule::damageModule(int param_1, int param_2)
   if (((char *)this)[99] != (byte)0x0) {
     cVar1 = (**(code **)(*(int *)this + 0x14))();
     if (cVar1 == '\0') {
-      iVar2 = ComponentInterfaceInstance::getEfficiencyPercent
-                        (*(ComponentInterfaceInstance **)((char *)this + 0xc));
+      iVar2 = (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent();
       fVar3 = *(float *)(*(int *)((char *)this + 8) + 0xc4) * ((float)iVar2 / 100.0);
       goto LAB_004ae893;
     }
@@ -519,8 +511,7 @@ bool ShipModule::isFunctional(bool param_1)
   if ((param_1) || (((char *)this)[99] != (byte)0x0)) {
     cVar1 = (**(code **)(*(int *)this + 0x14))();
     if (cVar1 == '\0') {
-      iVar2 = ComponentInterfaceInstance::getEfficiencyPercent
-                        (*(ComponentInterfaceInstance **)((char *)this + 0xc));
+      iVar2 = (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent();
       if (iVar2 != 0) {
         return true;
       }
@@ -996,8 +987,7 @@ LAB_004af02d:
     fVar29 = 0.0;
   }
   else {
-    iVar9 = ComponentInterfaceInstance::getEfficiencyPercent
-                      (*(ComponentInterfaceInstance **)((char *)this_ + 0xc));
+    iVar9 = (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
     fVar29 = *(float *)(*(int *)((char *)this_ + 8) + 0xc4) * ((float)iVar9 / 100.0);
   }
   if (fVar29 < *(float *)((char *)this_ + 0x5c)) {
@@ -1094,22 +1084,19 @@ joined_r0x004af501:
     else {
       iVar9 = *(int *)(iVar9 + 4);
       if (iVar9 == 0xb) {
-        ComponentInterfaceInstance::getEfficiencyPercent
-                  (*(ComponentInterfaceInstance **)((char *)this_ + 0xc));
+        (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
         ((Ship *)param_1)->accelerate((double)CONCAT44(unaff_EDI,pVVar7));
       }
       else if (iVar9 == 9) {
         if (*(int *)((char *)this_ + 0x34) == 1) {
-          iVar9 = ComponentInterfaceInstance::getEfficiencyPercent
-                            (*(ComponentInterfaceInstance **)((char *)this_ + 0xc));
+          iVar9 = (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
           fVar29 = *(float *)(*(int *)((char *)this_ + 8) + 0x104) * ((float)iVar9 / 100.0) * local_50 +
                    *(float *)((int)param_1 + 0x120);
 LAB_004af344:
           *(float *)((int)param_1 + 0x120) = fVar29;
         }
         else if (*(int *)((char *)this_ + 0x34) == 2) {
-          iVar9 = ComponentInterfaceInstance::getEfficiencyPercent
-                            (*(ComponentInterfaceInstance **)((char *)this_ + 0xc));
+          iVar9 = (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
           fVar29 = *(float *)((int)param_1 + 0x120) -
                    *(float *)(*(int *)((char *)this_ + 8) + 0x104) * ((float)iVar9 / 100.0) * local_50;
           goto LAB_004af344;
@@ -1161,8 +1148,7 @@ LAB_004af344:
                 goto LAB_004af5c3;
               }
             }
-            iVar12 = ComponentInterfaceInstance::getEfficiencyPercent
-                               (*(ComponentInterfaceInstance **)(iVar9 + 0xc));
+            iVar12 = (*(ComponentInterfaceInstance **)(iVar9 + 0xc))->getEfficiencyPercent();
             iVar18 = *(int *)(*(int *)(*(int *)((char *)this_ + 4) + 0x20) + 0x30);
             if (iVar18 == -1) {
               iVar18 = 0;
@@ -1268,8 +1254,7 @@ LAB_004af5c3:
       pSVar30 = (Ship *)param_1;
       pSVar16 = ghidra::any_singleton();
       (pSVar16)->playSound(pSVar30, SVar31, iVar9);
-      iVar9 = ComponentInterfaceInstance::getEfficiencyPercent
-                        (*(ComponentInterfaceInstance **)((char *)this_ + 0xc));
+      iVar9 = (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
       *(float *)((char *)this_ + 0x6c) =
            *(float *)(*(int *)((char *)this_ + 8) + 0x108) * (((float)iVar9 / 100.0 - 1.0) * -1.0 + 1.0);
     }
@@ -1323,8 +1308,7 @@ LAB_004af5c3:
           Singleton<HackEngine>::instance = operator_new(1);
           pHVar22 = extraout_ECX_00;
         }
-        HackEngine::performHack
-                  (pHVar22,(Ship *)param_1,*(CommsData **)(g_gameData + 300),
+        (pHVar22)->performHack((Ship *)param_1,*(CommsData **)(g_gameData + 300),
                    *(BankAccount **)(g_gameData + 0x124));
         if (*(char *)(*(int *)(*(int *)((char *)this_ + 4) + 0x48) + 0x234) != '\0') {
           local_18 = &stack0xffffff7c;
@@ -1447,8 +1431,7 @@ LAB_004af5c3:
             if (iVar9 != -1) {
 LAB_004b016d:
               pbVar17 = local_5c;
-              bVar6 = CargoHold::podExists
-                                (*(CargoHold **)(*(int *)((int)param_1 + 0x174) + 0xe8),iVar9);
+              bVar6 = (*(CargoHold **)(*(int *)((int)param_1 + 0x174) + 0xe8))->podExists(iVar9);
               if (!bVar6) {
                 local_18 = &stack0xffffff7c;
                 ghidra::str::ctor((std::string *)&stack0xffffff7c,pbVar17);

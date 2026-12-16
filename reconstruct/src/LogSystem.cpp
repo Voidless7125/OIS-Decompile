@@ -209,7 +209,7 @@ void LogSystem::renderWarning()
       *(UIText **)((char *)this + 0x34) = pUVar2;
       uStack_6c = 0x528f40;
       debugPrint("RENDER","RENDERING: %s");
-      cocos2d::Ref::retain(*(Ref **)((char *)this + 0x34));
+      (*(Ref **)((char *)this + 0x34))->retain();
       // [seh] local_8._0_1_ = 1;
       (**(code **)(**(int **)((char *)this + 0x34) + 0xa0))();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;

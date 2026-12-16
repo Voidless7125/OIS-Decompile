@@ -32,7 +32,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   // [vtable] *(undefined ***)this = vftable;
   cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0x288));
   pSVar1 = (Size *)cocos2d::Size::Size((Size *)&local_20,(float)param_1,(float)param_2);
-  cocos2d::Node::setContentSize((Node *)this,pSVar1);
+  ((Node *)this)->setContentSize(pSVar1);
   local_48 = (float)((uint)local_48 & 0xffffff00);
   ghidra::str::assign((std::string *)&local_48,"white.png",9);
   pSVar2 = loadSprite();
@@ -45,7 +45,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   (**(code **)(**(int **)((char *)this + 0x278) + 0x48))();
   (**(code **)(**(int **)((char *)this + 0x278) + 0x2c))();
   local_48 = 7.921053e-39;
-  cocos2d::Node::addChild((Node *)this,*(Node **)((char *)this + 0x278));
+  ((Node *)this)->addChild(*(Node **)((char *)this + 0x278));
   local_48 = 0.0;
   uStack_58 = uStack_58 & 0xffffff00;
   ghidra::str::assign((std::string *)&uStack_58,"white.png",9);
@@ -62,7 +62,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   this_00 = local_18;
   (**(code **)(**(int **)(local_18 + 0x27c) + 0x24))();
   uStack_58 = 0x564151;
-  cocos2d::Node::addChild((Node *)this_00,*(Node **)(this_00 + 0x27c));
+  ((Node *)this_00)->addChild(*(Node **)(this_00 + 0x27c));
   uStack_58 = 0;
   uStack_68 = uStack_68 & 0xffffff00;
   ghidra::str::assign((std::string *)&uStack_68,"white.png",9);
@@ -78,7 +78,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   (**(code **)(**(int **)(this_00 + 0x280) + 0x48))();
   (**(code **)(**(int **)(this_00 + 0x280) + 0x2c))();
   uStack_68 = 0x5641ed;
-  cocos2d::Node::addChild((Node *)this_00,*(Node **)(this_00 + 0x280));
+  ((Node *)this_00)->addChild(*(Node **)(this_00 + 0x280));
   uStack_68 = 0;
   uStack_78 = uStack_78 & 0xffffff00;
   ghidra::str::assign((std::string *)&uStack_78,"white.png",9);
@@ -94,7 +94,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   (**(code **)(**(int **)(this_00 + 0x284) + 0x48))();
   (**(code **)(**(int **)(this_00 + 0x284) + 0x24))();
   uStack_78 = 0x564281;
-  cocos2d::Node::addChild((Node *)this_00,*(Node **)(this_00 + 0x284));
+  ((Node *)this_00)->addChild(*(Node **)(this_00 + 0x284));
   uStack_78 = 0x564298;
   setColour(this_00);
   // [seh] ExceptionList = local_10;

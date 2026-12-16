@@ -112,7 +112,7 @@ int ShipChatter::getCurrentTransmissionQuality()
   local_20 = (float)*(double *)(*(int *)this + 0x28);
   local_1c = (float)*(double *)(*(int *)this + 0x30);
   // [seh] local_8 = 1;
-  fVar2 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_20,(Vec2 *)&local_18);
+  fVar2 = ((Vec2 *)&local_20)->getDistanceSq((Vec2 *)&local_18);
   fVar1 = (float)(0x5f3759df - ((uint)fVar2 >> 1));
   // [seh] ExceptionList = local_10;
   return (uint)((1.5 - fVar2 * 0.5 * fVar1 * fVar1) * fVar1 * fVar2 < 300.0) * 4 + 0x60;

@@ -900,13 +900,11 @@ bool TabletOmega::keyPressed(KeyCode param_1)
       }
       ghidra::any_singleton();
       if (SVar2 == (byte)0x0) {
-        NetworkData::sendShipCommand
-                  (this_00,0x6e,(double)((ulonglong)unaff_EDI << 0x20),
+        (this_00)->sendShipCommand(0x6e,(double)((ulonglong)unaff_EDI << 0x20),
                    (double)CONCAT44(unaff_EBX,unaff_ESI),in_stack_ffffff8c);
         return true;
       }
-      NetworkData::sendShipCommand
-                (this_00,0x6d,(double)((ulonglong)unaff_EDI << 0x20),
+      (this_00)->sendShipCommand(0x6d,(double)((ulonglong)unaff_EDI << 0x20),
                  (double)CONCAT44(unaff_EBX,unaff_ESI),in_stack_ffffff8c);
       return true;
     }

@@ -340,8 +340,7 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
       iVar14 = *(int *)((int)param_1 + 0x3c);
       if (*(int *)((int)param_1 + 0x40) - iVar14 >> 2 != 0) {
         do {
-          bVar6 = Requirement::checkReq
-                            (*(Requirement **)(iVar14 + uVar13 * 4),
+          bVar6 = (*(Requirement **)(iVar14 + uVar13 * 4))->checkReq(
                              *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
           uVar1 = local_44;

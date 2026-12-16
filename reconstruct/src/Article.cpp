@@ -26,8 +26,7 @@ bool Article::readyToPublish(bool param_1)
       iVar2 = *(int *)((char *)this + 0xd4);
       if (*(int *)((char *)this + 0xd8) - iVar2 >> 2 != 0) {
         do {
-          bVar1 = Requirement::checkReq
-                            (*(Requirement **)(iVar2 + uVar3 * 4),
+          bVar1 = (*(Requirement **)(iVar2 + uVar3 * 4))->checkReq(
                              *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
           if (!bVar1) {

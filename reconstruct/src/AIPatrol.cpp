@@ -89,11 +89,11 @@ void AIPatrol::doneAtLocation()
       do {
         iVar3 = *(int *)(iVar3 + uVar4 * 4);
         if ((*(int *)(iVar3 + 4) == 0) && (*(int *)(iVar3 + 0x38) != 3)) {
-          local_18 = cocos2d::Vec2::getDistanceSq((Vec2 *)(iVar3 + 8),(Vec2 *)&local_24);
+          local_18 = ((Vec2 *)(iVar3 + 8))->getDistanceSq((Vec2 *)&local_24);
           local_14 = (float)(0x5f3759df - ((uint)local_18 >> 1));
           local_18 = (1.5 - local_18 * 0.5 * local_14 * local_14) * local_14 * local_18;
           if (pNVar5 != (NavPoint *)0x0) {
-            fVar6 = cocos2d::Vec2::getDistanceSq((Vec2 *)(pNVar5 + 8),(Vec2 *)&local_24);
+            fVar6 = ((Vec2 *)(pNVar5 + 8))->getDistanceSq((Vec2 *)&local_24);
             local_14 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
             if ((1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14 * fVar6 <= local_18)
             goto LAB_004fd909;
@@ -217,7 +217,7 @@ void AIPatrol::runLogic(float param_1)
             local_30 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
             local_2c = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
             // [seh] local_8 = 0;
-            local_20 = cocos2d::Vec2::getDistanceSq((Vec2 *)(local_18 + 0xe8),(Vec2 *)&local_30);
+            local_20 = ((Vec2 *)(local_18 + 0xe8))->getDistanceSq((Vec2 *)&local_30);
             this_00 = (GameLogic *)((uint)local_20 >> 1);
             local_18 = (Zone *)(0x5f3759df - (int)this_00);
             // [seh] local_8 = 0xffffffff;
@@ -261,7 +261,7 @@ void AIPatrol::runLogic(float param_1)
     local_30 = 0.0;
     local_2c = 0.0;
     // [seh] local_8 = 1;
-    local_24 = (undefined4 *)cocos2d::Vec2::getDistance((Vec2 *)(iVar7 + 0x118),(Vec2 *)&local_30);
+    local_24 = (undefined4 *)((Vec2 *)(iVar7 + 0x118))->getDistance((Vec2 *)&local_30);
     // [seh] local_8 = 0xffffffff;
     if ((0.0 < (float)local_24) && (*(int *)(*(Ship **)((char *)this + 0x24) + 0xd4) != 1)) {
       (*(Ship **)((char *)this + 0x24))->allStop();
@@ -273,7 +273,7 @@ void AIPatrol::runLogic(float param_1)
     local_30 = (float)*(double *)(iVar7 + 0x28);
     local_2c = (float)*(double *)(iVar7 + 0x30);
     // [seh] local_8 = 2;
-    local_24 = (undefined4 *)cocos2d::Vec2::getDistanceSq((Vec2 *)(iVar1 + 8),(Vec2 *)&local_30);
+    local_24 = (undefined4 *)((Vec2 *)(iVar1 + 8))->getDistanceSq((Vec2 *)&local_30);
     local_18 = (Zone *)(0x5f3759df - ((uint)local_24 >> 1));
     // [seh] local_8 = 0xffffffff;
     iVar7 = *(int *)((char *)this + 0x24);
@@ -283,7 +283,7 @@ void AIPatrol::runLogic(float param_1)
       iVar1 = *(int *)(iVar7 + 0x1c4);
       iVar7 = *(int *)(iVar7 + 0x1c8) - iVar1 >> 5;
       if (((iVar7 != 0) && (iVar7 = iVar7 * 0x20, iVar1 + -0x20 + iVar7 != 0)) &&
-         (bVar4 = cocos2d::Vec2::equals((Vec2 *)(iVar7 + iVar1 + -0x18),(Vec2 *)((char *)this + 0x48)),
+         (bVar4 = ((Vec2 *)(iVar7 + iVar1 + -0x18))->equals((Vec2 *)((char *)this + 0x48)),
          bVar4)) {
         // [seh] ExceptionList = local_10;
         return;
@@ -401,8 +401,7 @@ void AIPatrol::runZoneBreachLogic(float param_1)
   // [cookie] pcVar2 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   if (*(int *)(*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44) + 0x5c) == -1) {
-    iVar3 = ShipBehaviour::getNextTubeWithValidWeapon
-                      (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44));
+    iVar3 = (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44))->getNextTubeWithValidWeapon();
     *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x5c) = iVar3;
   }
   if (*(float *)(*(int *)((char *)this + 0x34) + 0x38) + 60.0 < *(float *)((char *)this + 0x38)) goto LAB_004fe2d8;
@@ -415,8 +414,7 @@ void AIPatrol::runZoneBreachLogic(float param_1)
     this_02 = extraout_ECX_00;
 LAB_004fe1b1:
     uStack_5c = 0x4fe1c7;
-    LogSystem::addLogLine
-              (this_02,*(LogPriority *)(*(int *)(*(int *)((char *)this + 0x3c) + 0x130) + 0x224),
+    (this_02)->addLogLine(*(LogPriority *)(*(int *)(*(int *)((char *)this + 0x3c) + 0x130) + 0x224),
                &DAT_00000004);
   }
   else {
@@ -492,7 +490,7 @@ LAB_004fe2d8:
       local_24 = (float)((double)*(float *)(iVar3 + 0x104) + *(double *)(iVar3 + 0x10));
       local_20 = (float)((double)*(float *)(iVar3 + 0x108) + *(double *)(iVar3 + 0x18));
       // [seh] local_8 = 3;
-      fVar7 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_24,(Vec2 *)&local_1c);
+      fVar7 = ((Vec2 *)&local_24)->getDistanceSq((Vec2 *)&local_1c);
       local_14 = (undefined1 *)(0x5f3759df - ((uint)fVar7 >> 1));
       // [seh] local_8 = 0xffffffff;
       if ((1.5 - fVar7 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 * fVar7 <= 100.0

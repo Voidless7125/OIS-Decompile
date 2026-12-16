@@ -166,7 +166,7 @@ UI_ModuleRepair::~UI_ModuleRepair()
     pRVar4 = *(Rect **)((char *)this + 0x558);
     if (this_00 != pRVar4) {
       do {
-        cocos2d::Rect::~Rect(this_00);
+        (this_00)->~Rect();
         this_00 = this_00 + 0x14;
       } while (this_00 != pRVar4);
       this_00 = *(Rect **)((char *)this + 0x554);
@@ -231,7 +231,7 @@ LAB_00571e52:
   }
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -286,7 +286,7 @@ void UI_ModuleRepair::cleanupRender()
     do {
       this_00 = (Ref *)*puVar3;
       (**(code **)(*(int *)this_00 + 0x138))(1);
-      cocos2d::Ref::autorelease(this_00);
+      (this_00)->autorelease();
       uVar2 = uVar2 + 1;
       puVar3 = puVar3 + 1;
     } while (uVar2 != uVar1);
@@ -666,7 +666,7 @@ LAB_005727d6:
     *(int *)(this_00 + 0x10) = local_68;
     *(int *)((char *)this_ + 0x558) = *(int *)((char *)this_ + 0x558) + 0x14;
   }
-  cocos2d::Rect::~Rect((Rect *)&local_78);
+  ((Rect *)&local_78)->~Rect();
   if (0xf < local_18) {
     pnVar17 = (nothrow_t *)(local_18 + 1);
     pvVar15 = local_2c[0];
@@ -795,7 +795,7 @@ void UI_ModuleRepair::render()
   this_00 = *(Rect **)((char *)this + 0x554);
   if (this_00 != pRVar2) {
     do {
-      cocos2d::Rect::~Rect(this_00);
+      (this_00)->~Rect();
       this_00 = this_00 + 0x14;
     } while (this_00 != pRVar2);
     this_00 = *(Rect **)((char *)this + 0x554);
@@ -820,8 +820,7 @@ void UI_ModuleRepair::render()
   if (*(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x60) -
       *(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x5c) >> 2 != 0) {
     do {
-      ComponentInterfaceInstance::setActive
-                (*(ComponentInterfaceInstance **)(*(int *)((char *)this + 0x428) + 0xc),
+      (*(ComponentInterfaceInstance **)(*(int *)((char *)this + 0x428) + 0xc))->setActive(
                  *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x428) + 8) + 0xd8) +
                                            0x5c) + local_14 * 4) + 0x10));
       puVar3 = *(undefined4 **)
@@ -842,8 +841,7 @@ void UI_ModuleRepair::render()
       0) {
     do {
       if ((pSVar6[99] == (byte)0x0) ||
-         (bVar4 = ComponentInterfaceInstance::setActive
-                            (*(ComponentInterfaceInstance **)(pSVar6 + 0xc),
+         (bVar4 = (*(ComponentInterfaceInstance **)(pSVar6 + 0xc))->setActive(
                              *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x50
                                                        ) + uVar7 * 4) + 4)), !bVar4)) {
         bVar4 = false;
@@ -1552,9 +1550,9 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
   uStack_44 = 0x573bd0;
   this_00 = (Rect *)cocos2d::Rect::Rect(local_28,pVVar7,pSVar6);
   // [seh] local_8._0_1_ = 1;
-  bVar3 = cocos2d::Rect::containsPoint(this_00,(Vec2 *)&param_2);
+  bVar3 = (this_00)->containsPoint((Vec2 *)&param_2);
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  cocos2d::Rect::~Rect(local_28);
+  (local_28)->~Rect();
   if (bVar3) {
     bVar3 = anyScrews(this_01);
     if (!bVar3) {
@@ -1575,8 +1573,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
         // [seh] ExceptionList = local_10;
         return;
       }
-      pSVar8 = SystemManager::getModule
-                         (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40),
+      pSVar8 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(
                           *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8));
       local_18 = (char *)(iVar5 * 4);
       pfVar1 = *(float **)(*(int *)(pSVar8 + 0xc) + 4 + (int)local_18);
@@ -1708,17 +1705,16 @@ LAB_00573fd4:
     pVVar6 = (Vec2 *)(**(code **)(*piVar1 + 0x5c))();
     this_00 = (Rect *)cocos2d::Rect::Rect((Rect *)&stack0xffffffd8,pVVar6,pSVar5);
     // [seh] local_8._0_1_ = 1;
-    bVar2 = cocos2d::Rect::containsPoint(this_00,(Vec2 *)&param_2);
+    bVar2 = (this_00)->containsPoint((Vec2 *)&param_2);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    cocos2d::Rect::~Rect((Rect *)&stack0xffffffd8);
+    ((Rect *)&stack0xffffffd8)->~Rect();
     if (!bVar2) {
       if (this_02[0x1c] != (byte)0x0) {
         iVar4 = getComponentSlot(this,param_2,param_3);
         if (iVar4 == -1) {
           if (g_gameLogic[0x71] != (byte)0x0) {
             ghidra::any_singleton();
-            NetworkData::sendShipCommand
-                      (this_07,0x7d,(double)((ulonglong)uVar3 << 0x20),
+            (this_07)->sendShipCommand(0x7d,(double)((ulonglong)uVar3 << 0x20),
                        (double)CONCAT44(unaff_ESI,unaff_EDI),
                        (double)CONCAT44(in_stack_ffffffd8,unaff_EBX));
             // [seh] ExceptionList = local_10;
@@ -1732,8 +1728,7 @@ LAB_00573fd4:
           }
           if (g_gameLogic[0x71] != (byte)0x0) {
             ghidra::any_singleton();
-            NetworkData::sendShipCommand
-                      (this_06,0x7d,(double)((ulonglong)uVar3 << 0x20),
+            (this_06)->sendShipCommand(0x7d,(double)((ulonglong)uVar3 << 0x20),
                        (double)CONCAT44(unaff_ESI,unaff_EDI),
                        (double)CONCAT44(in_stack_ffffffd8,unaff_EBX));
             // [seh] ExceptionList = local_10;
@@ -1745,8 +1740,7 @@ LAB_00573fd4:
         return;
       }
       debugPrint("DETAIL","shield not open");
-      LogSystem::addLogLine
-                (this_05,*(LogPriority *)(ShipData::currentlyBoardedShip + 0x224),(char *)0x3,
+      (this_05)->addLogLine(*(LogPriority *)(ShipData::currentlyBoardedShip + 0x224),(char *)0x3,
                  "Close shield first.");
       goto LAB_005740ea;
     }
@@ -1762,10 +1756,9 @@ LAB_00573fd4:
         ghidra::Singleton<void>::instance = operator_new(1);
         this_04 = (LogSystem *)extraout_ECX_01;
       }
-      NetworkData::sendShipCommand
-                ((NetworkData *)this_04,0x82,(double)((ulonglong)uVar3 << 0x20),
+      ((NetworkData *)this_04)->sendShipCommand(0x82,(double)((ulonglong)uVar3 << 0x20),
                  (double)CONCAT44(unaff_ESI,unaff_EDI),(double)CONCAT44(in_stack_ffffffd8,unaff_EBX)
-                );
+);
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -1791,8 +1784,7 @@ LAB_00573f22:
             ghidra::Singleton<void>::instance = operator_new(1);
             this_02 = extraout_ECX;
           }
-          NetworkData::sendShipCommand
-                    (this_02,0x81,(double)((ulonglong)uVar3 << 0x20),
+          (this_02)->sendShipCommand(0x81,(double)((ulonglong)uVar3 << 0x20),
                      (double)CONCAT44(unaff_ESI,unaff_EDI),
                      (double)CONCAT44(in_stack_ffffffd8,unaff_EBX));
           (**(code **)(*(int *)this + 0x294))();
@@ -1807,8 +1799,7 @@ LAB_00573f22:
       pcVar12 = "Disconnect module from power before unscrewing.";
     }
   }
-  LogSystem::addLogLine
-            ((LogSystem *)this_02,*(LogPriority *)(ShipData::currentlyBoardedShip + 0x224),
+  ((LogSystem *)this_02)->addLogLine(*(LogPriority *)(ShipData::currentlyBoardedShip + 0x224),
              (char *)0x3,pcVar12);
 LAB_005740ea:
   iVar4 = -1;
@@ -1844,7 +1835,7 @@ int UI_ModuleRepair::getComponentSlot()
   if ((*(int *)((char *)this + 0x558) - iVar4) / 0x14 + iVar3 != iVar3) {
     iVar3 = 0;
     do {
-      bVar1 = cocos2d::Rect::containsPoint((Rect *)(iVar3 + iVar4),(Vec2 *)&stack0x00000004);
+      bVar1 = ((Rect *)(iVar3 + iVar4))->containsPoint((Vec2 *)&stack0x00000004);
       if (bVar1) {
         // [seh] ExceptionList = local_10;
         return *(int *)(*(int *)((char *)this + 0x554) + 0x10 + uVar2 * 0x14);
@@ -1926,8 +1917,7 @@ LAB_00574336:
     if (param_1 == 0x65) {
       if (g_gameLogic[0x71] != (byte)0x0) {
         ghidra::any_singleton();
-        NetworkData::sendShipCommand
-                  (this_00,0x7f,(double)((ulonglong)uVar1 << 0x20),
+        (this_00)->sendShipCommand(0x7f,(double)((ulonglong)uVar1 << 0x20),
                    (double)CONCAT44(unaff_ESI,unaff_EDI),(double)CONCAT44(pUVar9,unaff_EBX));
         // [seh] ExceptionList = local_10;
         return;
@@ -1940,8 +1930,7 @@ LAB_00574336:
       }
       if (g_gameLogic[0x71] != (byte)0x0) {
         ghidra::any_singleton();
-        NetworkData::sendShipCommand
-                  (this_01,0x7e,(double)((ulonglong)uVar1 << 0x20),
+        (this_01)->sendShipCommand(0x7e,(double)((ulonglong)uVar1 << 0x20),
                    (double)CONCAT44(unaff_ESI,unaff_EDI),(double)CONCAT44(pUVar9,unaff_EBX));
         // [seh] ExceptionList = local_10;
         return;
@@ -1993,8 +1982,7 @@ LAB_00574545:
     iVar1 = getComponentSlot(this,param_3,*(float *)(iVar1 + 4) - param_4);
     debugPrint("DETAIL","ELEMENT: %d",iVar1);
     if (iVar1 != -1) {
-      pSVar2 = SystemManager::getModule
-                         (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40),
+      pSVar2 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(
                           *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4));
       if (iVar1 < 100) {
         iVar1 = *(int *)(*(int *)(pSVar2 + 0xc) + 4 + iVar1 * 4);

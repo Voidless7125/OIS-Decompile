@@ -554,8 +554,8 @@ void OSInterface::getCorrectedWorldPosition()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  cocos2d::Vec3::operator*((Vec3 *)&stack0x00000004,in_ECX);
-  cocos2d::Vec3::~Vec3((Vec3 *)&stack0x00000004);
+  ((Vec3 *)&stack0x00000004)->operator*(in_ECX);
+  ((Vec3 *)&stack0x00000004)->~Vec3();
   // [seh] ExceptionList = local_10;
   return;
 }

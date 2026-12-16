@@ -92,7 +92,7 @@ LAB_0056df88:
   ((char *)this)[0x438] = (byte)0x0;
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -155,7 +155,7 @@ void UI_Image::render()
     }
     if (uVar4 != 0) {
       do {
-        cocos2d::Ref::autorelease((Ref *)*puVar8);
+        ((Ref *)*puVar8)->autorelease();
         uVar6 = uVar6 + 1;
         *puVar8 = 0;
         puVar8 = puVar8 + 1;
@@ -266,7 +266,7 @@ LAB_0056e45d:
         (**(code **)(*(int *)pSVar6 + 0xb0))();
         (**(code **)(*(int *)pSVar6 + 0x40))();
       }
-      cocos2d::Ref::retain((Ref *)pSVar6);
+      ((Ref *)pSVar6)->retain();
       ppAVar1 = *(AnimationFrames ***)((char *)this + 0x490);
       if (*(AnimationFrames ***)((char *)this + 0x494) == ppAVar1) {
         uStack_6c = 0x56e520;
@@ -329,7 +329,7 @@ LAB_0056e45d:
             (**(code **)(*(int *)pSVar6 + 0xb0))();
             (**(code **)(*(int *)pSVar6 + 0x40))();
           }
-          cocos2d::Ref::retain((Ref *)pSVar6);
+          ((Ref *)pSVar6)->retain();
           ppAVar1 = *(AnimationFrames ***)((char *)this + 0x490);
           if (*(AnimationFrames ***)((char *)this + 0x494) == ppAVar1) {
             uStack_6c = 0x56e3bf;

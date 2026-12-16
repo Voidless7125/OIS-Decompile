@@ -318,7 +318,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
 LAB_0056b694:
   pSVar13 = (Size *)cocos2d::Size::Size(local_48,(float)*(int *)((char *)this_ + 0x2a0),
                                         (float)*(int *)((char *)this_ + 0x2a4));
-  cocos2d::Node::setContentSize((Node *)this_,pSVar13);
+  ((Node *)this_)->setContentSize(pSVar13);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((int)((uint)local_18 ^ (uint)&stack0xfffffffc));
   return;
@@ -414,7 +414,7 @@ LAB_0056b920:
   }
   *(undefined ***)this = ScreenElement::vftable;
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -669,7 +669,7 @@ void UI_IconTray::render()
             *(undefined4 *)(p_Var8 + 8) = 0x812f;
             *(undefined4 *)(p_Var8 + 0xc) = 0x812f;
           }
-          cocos2d::Texture2D::setTexParameters((Texture2D *)local_38,p_Var8);
+          ((Texture2D *)local_38)->setTexParameters(p_Var8);
           iVar17 = *(int *)pSVar13;
           cocos2d::Size::Size(local_b4,(float)*(int *)(pUVar22 + 0x444),
                               (float)*(int *)(pUVar22 + 0x448));

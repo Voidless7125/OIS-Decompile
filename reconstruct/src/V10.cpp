@@ -303,8 +303,7 @@ LAB_004c866f:
       uStack_98 = 0x4c859c;
       fread(&local_59,1,1,local_60);
       if (local_59 != '\0') {
-        SpaceStation::requestUndockingClearance
-                  ((SpaceStation *)this_00,*(Ship **)(g_gameData + 0xd0),true);
+        ((SpaceStation *)this_00)->requestUndockingClearance(*(Ship **)(g_gameData + 0xd0),true);
       }
       local_14 = 0xffffffff;
       if (0xf < uStack_28) {

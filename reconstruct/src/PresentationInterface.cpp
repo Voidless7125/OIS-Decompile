@@ -159,7 +159,7 @@ PresentationInterface::PresentationInterface()
   *(undefined4 *)((char *)this + 0x408) = 0;
   *(undefined4 *)((char *)this + 0x40c) = 0;
   *(undefined4 *)((char *)this + 0x410) = 0;
-  cocos2d::Node::scheduleUpdate((Node *)this);
+  ((Node *)this)->scheduleUpdate();
   pEVar7 = cocos2d::EventListenerKeyboard::create();
   *(EventListenerKeyboard **)((char *)this + 0x2d8) = pEVar7;
   local_34 = _vcall__776__flat______;
@@ -172,8 +172,7 @@ PresentationInterface::PresentationInterface()
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x2d8) + 0x98),(ghidra::lib::_Binder_t *)&local_34)
   ;
   pDVar8 = cocos2d::Director::getInstance();
-  cocos2d::EventDispatcher::addEventListenerWithFixedPriority
-            (*(EventDispatcher **)(pDVar8 + 0x58),*(EventListener **)(local_1c + 0x2d8),1000);
+  (*(EventDispatcher **)(pDVar8 + 0x58))->addEventListenerWithFixedPriority(*(EventListener **)(local_1c + 0x2d8),1000);
   pEVar9 = cocos2d::EventListenerMouse::create();
   local_2c = (double)CONCAT44(local_1c,(undefined4)local_2c);
   local_34 = onMouseDown;
@@ -196,8 +195,7 @@ PresentationInterface::PresentationInterface()
   ghidra::lib::function__operator_x3d_x3c_x3e
             ((ghidra::lib::function_t *)(*(int *)(local_1c + 0x2dc) + 0xe8),(ghidra::lib::_Binder_t *)&local_34);
   pDVar8 = cocos2d::Director::getInstance();
-  cocos2d::EventDispatcher::addEventListenerWithFixedPriority
-            (*(EventDispatcher **)(pDVar8 + 0x58),*(EventListener **)(local_1c + 0x2dc),1000);
+  (*(EventDispatcher **)(pDVar8 + 0x58))->addEventListenerWithFixedPriority(*(EventListener **)(local_1c + 0x2dc),1000);
   local_5c = (float)((uint)local_5c & 0xffffff00);
   ghidra::str::assign((std::string *)&local_5c,"NDMouseCursor_Invalid.png",0x19);
   pSVar10 = loadSprite();
@@ -209,7 +207,7 @@ PresentationInterface::PresentationInterface()
   (**(code **)(*(int *)pSVar10 + 0xa0))();
   // [seh] local_8._0_1_ = 0x10;
   fStack_54 = 7.608123e-39;
-  cocos2d::Node::addChild((Node *)pPVar1,*(Node **)(pPVar1 + 0x364),1000);
+  ((Node *)pPVar1)->addChild(*(Node **)(pPVar1 + 0x364),1000);
   ghidra::str::assign((std::string *)&stack0xffffffa0,"white.png",9);
   pSVar10 = loadSprite();
   *(Sprite **)(pPVar1 + 0x2b0) = pSVar10;
@@ -236,7 +234,7 @@ PresentationInterface::PresentationInterface()
   pPVar1 = local_1c;
   (**(code **)(iVar4 + 0x25c))();
   (**(code **)(**(int **)(pPVar1 + 0x2b0) + 0x244))(0);
-  cocos2d::Node::addChild((Node *)pPVar1,*(Node **)(pPVar1 + 0x2b0),2000);
+  ((Node *)pPVar1)->addChild(*(Node **)(pPVar1 + 0x2b0),2000);
   *(Node *)(pPVar1 + 0x39c) = (Node)0x0;
   pmVar3 = (ghidra::lib::map_t *)(pPVar1 + 0x2e8);
   local_14 = (PresentationInterface *)0x3b;
@@ -385,7 +383,7 @@ PresentationInterface::PresentationInterface()
   pcVar13 = ghidra::lib::map__operator_x5b_x5d(pmVar3,&local_14);
   *pcVar13 = '+';
   ShowCursor(0);
-  cocos2d::Node::addChild((Node *)pPVar1,*(Node **)(pPVar1 + 0x3a8));
+  ((Node *)pPVar1)->addChild(*(Node **)(pPVar1 + 0x3a8));
   // [seh] ExceptionList = local_10;
   return (Node *)pPVar1;
 }
@@ -412,10 +410,10 @@ PresentationInterface::~PresentationInterface()
   // [seh] puStack_c = &DAT_005c5f40;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  cocos2d::Vec3::~Vec3((Vec3 *)((char *)this + 0x3f4));
-  cocos2d::Vec3::~Vec3((Vec3 *)((char *)this + 1000));
-  cocos2d::Vec3::~Vec3((Vec3 *)((char *)this + 0x3dc));
-  cocos2d::Vec3::~Vec3((Vec3 *)((char *)this + 0x3b4));
+  ((Vec3 *)((char *)this + 0x3f4))->~Vec3();
+  ((Vec3 *)((char *)this + 1000))->~Vec3();
+  ((Vec3 *)((char *)this + 0x3dc))->~Vec3();
+  ((Vec3 *)((char *)this + 0x3b4))->~Vec3();
   uVar1 = *(uint *)((char *)this + 900);
   if (0xf < uVar1) {
     pvVar2 = *(void **)((char *)this + 0x370);
@@ -434,12 +432,12 @@ PresentationInterface::~PresentationInterface()
   *(undefined4 *)((char *)this + 0x380) = 0;
   *(undefined4 *)((char *)this + 900) = 0xf;
   ((char *)this)[0x370] = (byte)0x0;
-  cocos2d::Vec3::~Vec3((Vec3 *)((char *)this + 0x338));
-  cocos2d::Vec3::~Vec3((Vec3 *)((char *)this + 0x32c));
-  cocos2d::Vec3::~Vec3((Vec3 *)((char *)this + 800));
-  cocos2d::Vec3::~Vec3((Vec3 *)((char *)this + 0x314));
-  cocos2d::Vec3::~Vec3((Vec3 *)((char *)this + 0x308));
-  cocos2d::Vec3::~Vec3((Vec3 *)((char *)this + 0x2fc));
+  ((Vec3 *)((char *)this + 0x338))->~Vec3();
+  ((Vec3 *)((char *)this + 0x32c))->~Vec3();
+  ((Vec3 *)((char *)this + 800))->~Vec3();
+  ((Vec3 *)((char *)this + 0x314))->~Vec3();
+  ((Vec3 *)((char *)this + 0x308))->~Vec3();
+  ((Vec3 *)((char *)this + 0x2fc))->~Vec3();
   iVar3 = *(int *)((char *)this + 0x2f0);
   p_Var8 = (ghidra::lib::_Tree_t *)((char *)this + 0x2f0);
   // [seh] local_8 = 0;
@@ -478,7 +476,7 @@ PresentationInterface::~PresentationInterface()
   *(int *)(*(int *)p_Var8 + 8) = iVar3;
   *(undefined4 *)((char *)this + 0x2ec) = 0;
   operator_delete(*(void **)p_Var8,(nothrow_t *)0x18);
-  cocos2d::Layer::~Layer((Layer *)this);
+  ((Layer *)this)->~Layer();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -1056,8 +1054,7 @@ LAB_0052ece2:
       uVar19 = 0;
       if (*(int *)(pHVar14 + 0xc) - *(int *)(pHVar14 + 8) >> 2 != 0) {
         do {
-          HardwareInterface::runLogic
-                    (*(HardwareInterface **)(*(int *)(pHVar14 + 8) + uVar19 * 4),fVar9);
+          (*(HardwareInterface **)(*(int *)(pHVar14 + 8) + uVar19 * 4))->runLogic(fVar9);
           uVar19 = uVar19 + 1;
         } while (uVar19 < (uint)(*(int *)(pHVar14 + 0xc) - *(int *)(pHVar14 + 8) >> 2));
       }
@@ -1099,8 +1096,7 @@ LAB_0052ef27:
       bVar8 = true;
     }
     if ((bVar8) && (iVar18 = *(int *)((char *)this + 0x3a0), *(int *)(iVar18 + 0x3c) == 4)) {
-      ScreenInterface::update
-                (*(ScreenInterface **)(iVar18 + 0x624 + *(int *)(iVar18 + 0x388) * 4),
+      (*(ScreenInterface **)(iVar18 + 0x624 + *(int *)(iVar18 + 0x388) * 4))->update(
                  extraout_ECX_01,SUB41(fVar9,0));
     }
   }
@@ -1128,20 +1124,19 @@ LAB_0052ef27:
             }
             if (bVar8) {
               if (*(BaseLight **)(iVar1 + 0x3d8) != (BaseLight *)0x0) {
-                cocos2d::BaseLight::setIntensity
-                          (*(BaseLight **)(iVar1 + 0x3d8),*(float *)(iVar1 + 0x3ac) * fVar20);
+                (*(BaseLight **)(iVar1 + 0x3d8))->setIntensity(*(float *)(iVar1 + 0x3ac) * fVar20);
                 iVar18 = *(int *)((char *)this + 0x2d4);
               }
               iVar1 = *(int *)(*(int *)(iVar18 + 0x90) + uVar19 * 4);
               pBVar3 = *(BaseLight **)(iVar1 + 0x3d4);
               if (pBVar3 != (BaseLight *)0x0) {
-                cocos2d::BaseLight::setIntensity(pBVar3,*(float *)(iVar1 + 0x3ac) * fVar20);
+                (pBVar3)->setIntensity(*(float *)(iVar1 + 0x3ac) * fVar20);
                 iVar18 = *(int *)((char *)this + 0x2d4);
               }
               iVar1 = *(int *)(*(int *)(iVar18 + 0x90) + uVar19 * 4);
               pBVar3 = *(BaseLight **)(iVar1 + 0x3d0);
               if (pBVar3 != (BaseLight *)0x0) {
-                cocos2d::BaseLight::setIntensity(pBVar3,*(float *)(iVar1 + 0x3ac) * fVar20);
+                (pBVar3)->setIntensity(*(float *)(iVar1 + 0x3ac) * fVar20);
                 iVar18 = *(int *)((char *)this + 0x2d4);
               }
             }
@@ -1149,8 +1144,7 @@ LAB_0052ef27:
           } while (uVar19 < (uint)(*(int *)(iVar18 + 0x94) - *(int *)(iVar18 + 0x90) >> 2));
         }
         if (*(BaseLight **)(iVar18 + 0x9c) != (BaseLight *)0x0) {
-          cocos2d::BaseLight::setIntensity
-                    (*(BaseLight **)(iVar18 + 0x9c),*(float *)(iVar18 + 0x40) * fVar20);
+          (*(BaseLight **)(iVar18 + 0x9c))->setIntensity(*(float *)(iVar18 + 0x40) * fVar20);
         }
         ghidra::any_singleton();
       }
@@ -1675,12 +1669,12 @@ void PresentationInterface::showRoom(int param_1)
   (*(Room **)((char *)this_ + 0x2d4))->render((float)this_, pNVar8);
   cocos2d::Vec3::Vec3(local_3c,(Vec3 *)(*(int *)((char *)this_ + 0x2d4) + 0x74));
   // [seh] local_8 = 0;
-  cocos2d::Vec3::operator*(local_3c,(float)&local_28);
+  (local_3c)->operator*((float)&local_28);
   // [seh] local_8 = 0xffffffff;
-  cocos2d::Vec3::~Vec3(local_3c);
+  (local_3c)->~Vec3();
   *(undefined8 *)((char *)this_ + 0x2fc) = local_28;
   *(undefined4 *)((char *)this_ + 0x304) = local_20;
-  cocos2d::Vec3::~Vec3((Vec3 *)&local_28);
+  ((Vec3 *)&local_28)->~Vec3();
   pSVar5 = ShipData::currentlyBoardedShip;
   pRVar10 = *(Room **)((char *)this_ + 0x2d4);
   *(undefined8 *)((char *)this_ + 0x308) = *(undefined8 *)(pRVar10 + 0x80);
@@ -1747,8 +1741,7 @@ void PresentationInterface::showRoom(int param_1)
     (*(RoomObject **)((char *)this_ + 0x3a0))->render(*(Node **)((char *)this_ + 0x404));
     iVar15 = *(int *)((char *)this_ + 0x3a0);
     if (*(int *)(iVar15 + 0x3c) == 4) {
-      ScreenInterface::update
-                (*(ScreenInterface **)(iVar15 + 0x624 + *(int *)(iVar15 + 0x388) * 4),extraout_ECX,
+      (*(ScreenInterface **)(iVar15 + 0x624 + *(int *)(iVar15 + 0x388) * 4))->update(extraout_ECX,
                  (bool)uVar19);
     }
   }
@@ -1775,8 +1768,7 @@ void PresentationInterface::showRoom(int param_1)
           cVar1 = *(char *)((int)piVar18 + 0x280);
 LAB_0052ff6a:
           *(bool *)(iVar15 + 0x34c) = cVar1 == '\0';
-          RoomObject::resetPosition
-                    (*(RoomObject **)(*(int *)(*(int *)(pPVar14 + 0x2d4) + 0x90) + uVar17 * 4));
+          (*(RoomObject **)(*(int *)(*(int *)(pPVar14 + 0x2d4) + 0x90) + uVar17 * 4))->resetPosition();
         }
         else if (iVar3 == 2) {
           cVar1 = *(char *)((int)piVar18 + 0x281);
@@ -2172,10 +2164,9 @@ LAB_00530896:
               }
               else {
                 ghidra::any_singleton();
-                NetworkData::sendShipCommand
-                          (this_06,*(int *)(iVar10 + 0x24),(double)(ZEXT48(pSVar5) << 0x20),
+                (this_06)->sendShipCommand(*(int *)(iVar10 + 0x24),(double)(ZEXT48(pSVar5) << 0x20),
                            (double)CONCAT44(unaff_ESI,unaff_EDI),(double)CONCAT44(piVar14,unaff_EBX)
-                          );
+);
               }
             }
             piVar12 = piVar12 + 1;
@@ -3152,15 +3143,14 @@ void PresentationInterface::onMouseUp(Event * param_1)
           cocos2d::EaseInOut::create((ActionInterval *)pRVar5,fVar6);
           (**(code **)(iVar8 + 0x1d0))();
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
-          cocos2d::Vec3::~Vec3((Vec3 *)&stack0xffffffc8);
+          ((Vec3 *)&stack0xffffffc8)->~Vec3();
           moveToCameraPos(this,*(int *)(this_00 + 900),fVar2);
         }
         else if (*(int *)(this_00 + 900) == -1) {
           if (*(int *)(this_00 + 0x61c) != 0) {
             if ((this_00[0x5ec] == (byte)0x0) && (g_gameLogic[0x71] != (byte)0x0)) {
               ghidra::any_singleton();
-              NetworkData::sendShipCommand
-                        (this_02,*(int *)(this_00 + 0x5f0),(double)((ulonglong)(uint)fVar2 << 0x20),
+              (this_02)->sendShipCommand(*(int *)(this_00 + 0x5f0),(double)((ulonglong)(uint)fVar2 << 0x20),
                          (double)CONCAT44(unaff_ESI,unaff_EDI),
                          (double)CONCAT44(in_stack_ffffffc8,unaff_EBX));
             }
@@ -3430,12 +3420,12 @@ void PresentationInterface::moveToCameraPos(int param_1, float param_2)
   cocos2d::Vec3::Vec3(local_40,(Vec3 *)(*(int *)((char *)this + 0x2d4) + 0x74));
   // [seh] local_8 = 0;
   _uStack_ac = (double)CONCAT44(&local_54,0x5324ea);
-  cocos2d::Vec3::operator*(local_40,(float)&local_54);
+  (local_40)->operator*((float)&local_54);
   // [seh] local_8 = 0xffffffff;
-  cocos2d::Vec3::~Vec3(local_40);
+  (local_40)->~Vec3();
   *(ulonglong *)((char *)this + 0x32c) = CONCAT44(uStack_50,local_54);
   *(undefined4 *)((char *)this + 0x334) = local_4c;
-  cocos2d::Vec3::~Vec3((Vec3 *)&local_54);
+  ((Vec3 *)&local_54)->~Vec3();
   PresentationData::m_talkMode = false;
   *(undefined8 *)((char *)this + 0x338) = *(undefined8 *)(*(int *)((char *)this + 0x2d4) + 0x80);
   *(undefined4 *)((char *)this + 0x340) = *(undefined4 *)(*(int *)((char *)this + 0x2d4) + 0x88);
@@ -3635,12 +3625,12 @@ LAB_00532767:
     cocos2d::Vec3::Vec3(local_28,(Vec3 *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0xa4) + iVar8));
     // [seh] local_8 = 5;
     _uStack_ac = (double)CONCAT44(&local_6c,0x53291f);
-    cocos2d::Vec3::operator*(local_28,(float)&local_6c);
+    (local_28)->operator*((float)&local_6c);
     // [seh] local_8 = 0xffffffff;
-    cocos2d::Vec3::~Vec3(local_28);
+    (local_28)->~Vec3();
     *(ulonglong *)((char *)this + 0x32c) = CONCAT44(uStack_68,local_6c);
     *(undefined4 *)((char *)this + 0x334) = local_64;
-    cocos2d::Vec3::~Vec3((Vec3 *)&local_6c);
+    ((Vec3 *)&local_6c)->~Vec3();
     iVar2 = *(int *)(*(Room **)((char *)this + 0x2d4) + 0xa4);
     *(undefined8 *)((char *)this + 0x338) = *(undefined8 *)(iVar2 + 0xc + iVar8);
     *(undefined4 *)((char *)this + 0x340) = *(undefined4 *)(iVar2 + 0x14 + iVar8);
@@ -3843,8 +3833,7 @@ void PresentationInterface::addShake(char * param_2)
             ghidra::Singleton<void>::instance = operator_new(1);
             this_00 = *(RakNetGUID **)(iVar9 + uVar7 * 4);
           }
-          NetworkData::sendPresentationCommand
-                    ((NetworkData *)this_00,*this_00,0,local_2c,(float)pcVar3);
+          ((NetworkData *)this_00)->sendPresentationCommand(*this_00,0,local_2c,(float)pcVar3);
         }
         uVar7 = uVar7 + 1;
         iVar9 = *(int *)(local_24 + 0x3c);
@@ -3935,7 +3924,7 @@ void PresentationInterface::switchJumpMode(bool param_1)
   }
   *(undefined2 *)((char *)this + 0x3cc) = *puVar2;
   ((char *)this)[0x3ce] = *(PresentationInterface *)(puVar2 + 1);
-  bVar1 = cocos2d::Color3B::operator==((Color3B *)((char *)this + 0x3cf),(Color3B *)((char *)this + 0x3cc));
+  bVar1 = ((Color3B *)((char *)this + 0x3cf))->operator==((Color3B *)((char *)this + 0x3cc));
   if (!bVar1) {
     *(undefined4 *)((char *)this + 0x3c4) = 0;
     *(undefined4 *)((char *)this + 0x3c8) = 0x40000000;
@@ -3961,7 +3950,7 @@ void PresentationInterface::switchEmconMode(bool param_1)
     }
     *(undefined2 *)((char *)this + 0x3cc) = *puVar2;
     ((char *)this)[0x3ce] = *(PresentationInterface *)(puVar2 + 1);
-    bVar1 = cocos2d::Color3B::operator==((Color3B *)((char *)this + 0x3cf),(Color3B *)((char *)this + 0x3cc));
+    bVar1 = ((Color3B *)((char *)this + 0x3cf))->operator==((Color3B *)((char *)this + 0x3cc));
     if (!bVar1) {
       *(undefined4 *)((char *)this + 0x3c4) = 0;
       *(undefined4 *)((char *)this + 0x3c8) = 0x40000000;
@@ -4167,14 +4156,14 @@ LAB_005334b7:
                                  local_1c * local_20 + *(float *)((char *)this + 0x31c));
     *(undefined8 *)((char *)this + 0x2fc) = *puVar6;
     *(undefined4 *)((char *)this + 0x304) = *(undefined4 *)(puVar6 + 1);
-    cocos2d::Vec3::~Vec3(local_4c);
+    (local_4c)->~Vec3();
     puVar6 = (undefined8 *)
              cocos2d::Vec3::Vec3(local_4c,local_1c * (float)local_34 + *(float *)((char *)this + 800),
                                  local_1c * local_30 + *(float *)((char *)this + 0x324),
                                  local_1c * local_2c + *(float *)((char *)this + 0x328));
     *(undefined8 *)((char *)this + 0x308) = *puVar6;
     *(undefined4 *)((char *)this + 0x310) = *(undefined4 *)(puVar6 + 1);
-    cocos2d::Vec3::~Vec3(local_4c);
+    (local_4c)->~Vec3();
     if (local_1c == 1.0) {
       debugPrint("RENDER","Moved to %f, %f, %f",(double)*(float *)((char *)this + 0x3b4),
                  (double)*(float *)((char *)this + 0x3b8),(double)*(float *)((char *)this + 0x3bc));
@@ -4184,30 +4173,30 @@ LAB_005334b7:
   local_34 = (float *)(**(code **)(*(int *)pCVar7 + 0x7c))();
   // [seh] local_8 = 0;
   this_00 = (Vec3 *)((char *)this + 0x2fc);
-  pfVar8 = (float *)cocos2d::Vec3::operator+(this_00,local_4c);
+  pfVar8 = (float *)(this_00)->operator+(local_4c);
   if (((*pfVar8 != *local_34) || (pfVar8[1] != local_34[1])) ||
      (local_11 = '\0', pfVar8[2] != local_34[2])) {
     local_11 = '\x01';
   }
-  cocos2d::Vec3::~Vec3(local_4c);
+  (local_4c)->~Vec3();
   // [seh] local_8 = 0xffffffff;
-  cocos2d::Vec3::~Vec3(local_58);
+  (local_58)->~Vec3();
   if (local_11 != '\0') {
     pCVar7 = cocos2d::Camera::getDefaultCamera();
-    uVar9 = cocos2d::Vec3::operator+(this_00,local_58);
+    uVar9 = (this_00)->operator+(local_58);
     // [seh] local_8 = 1;
     (**(code **)(*(int *)pCVar7 + 0x78))(uVar9);
     pcVar12 = ~Vec3_exref;
     // [seh] local_8 = 0xffffffff;
-    cocos2d::Vec3::~Vec3(local_58);
+    (local_58)->~Vec3();
   }
   pCVar7 = cocos2d::Camera::getDefaultCamera();
   pVVar16 = local_64;
   local_34 = (float *)(**(code **)(*(int *)pCVar7 + 200))();
   // [seh] local_8 = 2;
-  pVVar10 = (Vec3 *)cocos2d::Vec3::operator+((Vec3 *)((char *)this + 0x308),local_4c);
+  pVVar10 = (Vec3 *)((Vec3 *)((char *)this + 0x308))->operator+(local_4c);
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-  pfVar8 = (float *)cocos2d::Vec3::operator+(pVVar10,local_58);
+  pfVar8 = (float *)(pVVar10)->operator+(local_58);
   if (((*pfVar8 != *local_34) || (pfVar8[1] != local_34[1])) ||
      (local_11 = '\0', pfVar8[2] != local_34[2])) {
     local_11 = '\x01';
@@ -4218,14 +4207,14 @@ LAB_005334b7:
   (*pcVar12)();
   if (local_11 != '\0') {
     pCVar7 = cocos2d::Camera::getDefaultCamera();
-    pVVar10 = (Vec3 *)cocos2d::Vec3::operator+((Vec3 *)((char *)this + 0x308),local_58);
+    pVVar10 = (Vec3 *)((Vec3 *)((char *)this + 0x308))->operator+(local_58);
     // [seh] local_8 = 4;
-    cocos2d::Vec3::operator+(pVVar10,local_64);
+    (pVVar10)->operator+(local_64);
     // [seh] local_8 = CONCAT31(local_8._1_3_,5);
     (**(code **)(*(int *)pCVar7 + 0xc4))();
-    cocos2d::Vec3::~Vec3(local_64);
+    (local_64)->~Vec3();
     // [seh] local_8 = 0xffffffff;
-    cocos2d::Vec3::~Vec3(local_58);
+    (local_58)->~Vec3();
   }
   iVar11 = *(int *)((char *)this + 0x2d4);
   uVar4 = 0;
@@ -4249,7 +4238,7 @@ LAB_005334b7:
     iVar11 = *(int *)((char *)this + 0x3a0);
     *(undefined8 *)(iVar11 + 0x41c) = local_40;
     *(undefined4 *)(iVar11 + 0x424) = local_38;
-    cocos2d::Vec3::~Vec3((Vec3 *)&local_40);
+    ((Vec3 *)&local_40)->~Vec3();
   }
   if (*(float *)((char *)this + 0x2c8) <= -1.0) {
     runLightLogic(this,(float)pVVar16);
@@ -4341,7 +4330,7 @@ LAB_005334b7:
             fVar14 = *(float *)(iVar11 + 0x3ac);
             this_01 = *(BaseLight **)(iVar11 + 0x3d4);
           }
-          cocos2d::BaseLight::setIntensity(this_01,fVar14 * local_18);
+          (this_01)->setIntensity(fVar14 * local_18);
         }
 LAB_00533baf:
         iVar11 = *(int *)((char *)this + 0x2d4);
@@ -4706,8 +4695,7 @@ bool PresentationInterface::talkToCharacter(undefined4 param_2, char * param_3)
         *(undefined4 *)(this_00 + 4) = 0;
         *(undefined1 **)(this_00 + 8) = &DAT_bf800000;
         ghidra::any_singleton();
-        pCVar4 = Conversation::getElement
-                           (*(Conversation **)(this_00 + 0x20),*(int *)(this_00 + 0x1c));
+        pCVar4 = (*(Conversation **)(this_00 + 0x20))->getElement(*(int *)(this_00 + 0x1c));
         (this_01)->performElementActions(pCVar4);
         // [seh] local_8 = 0;
         if (0xf < local_1c) {
@@ -4793,7 +4781,7 @@ void PresentationInterface::exitGame()
   this_00 = ghidra::any_singleton();
   (this_00)->shutdown();
   this_01 = cocos2d::Director::getInstance();
-  cocos2d::Director::end(this_01);
+  (this_01)->end();
   return;
 }
 

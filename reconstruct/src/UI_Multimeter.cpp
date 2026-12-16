@@ -188,8 +188,7 @@ void UI_Multimeter::specialDataCheckFunction(float param_1)
   if (pSVar1 == (ShipModule *)0x0) {
     return;
   }
-  iVar2 = ComponentInterfaceInstance::getEfficiencyPercent
-                    (*(ComponentInterfaceInstance **)(pSVar1 + 0xc));
+  iVar2 = (*(ComponentInterfaceInstance **)(pSVar1 + 0xc))->getEfficiencyPercent();
   iVar2 = iVar2 / 2;
   if (100 < iVar2) {
     iVar2 = 100;

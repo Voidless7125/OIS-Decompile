@@ -12,8 +12,7 @@ void SectorEditor::disable()
   
   ((char *)this)[0x285] = (byte)0x0;
   pDVar1 = cocos2d::Director::getInstance();
-  cocos2d::EventDispatcher::removeEventListener
-            (*(EventDispatcher **)(pDVar1 + 0x58),*(EventListener **)((char *)this + 0x294));
+  (*(EventDispatcher **)(pDVar1 + 0x58))->removeEventListener(*(EventListener **)((char *)this + 0x294));
   *(undefined4 *)((char *)this + 0x294) = 0;
   describeCurrentState(this);
   return;
@@ -47,8 +46,7 @@ void SectorEditor::linkNavPoint(undefined4 param_2, undefined4 param_3)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  this_01 = Sector::getNavPointNear
-                      (*(Sector **)(*(int *)(g_gameData + 0xd0) + 0x24),param_2,param_3);
+  this_01 = (*(Sector **)(*(int *)(g_gameData + 0xd0) + 0x24))->getNavPointNear(param_2,param_3);
   pGVar6 = g_gameData;
   if (this_01 != (NavPoint *)0x0) {
     this_00 = *(NavPoint **)(*(int *)(g_gameData + 0xd0) + 0x2b0);

@@ -64,27 +64,27 @@ void ParticleEngine::runlogic(float param_1)
       local_20 = (int *)iVar7;
       pVVar2 = (Vec3 *)cocos2d::Vec3::Vec3(local_5c,0.0,-800.0,0.0);
       // [seh] local_8._0_1_ = 1;
-      cocos2d::Vec3::operator*(pVVar2,(float)local_50);
+      (pVVar2)->operator*((float)local_50);
       // [seh] local_8._0_1_ = 2;
-      puVar3 = (undefined8 *)cocos2d::Vec3::operator+((Vec3 *)(iVar7 + 0x278),local_44);
+      puVar3 = (undefined8 *)((Vec3 *)(iVar7 + 0x278))->operator+(local_44);
       *(undefined8 *)(iVar7 + 0x278) = *puVar3;
       *(undefined4 *)(iVar7 + 0x280) = *(undefined4 *)(puVar3 + 1);
-      cocos2d::Vec3::~Vec3(local_44);
-      cocos2d::Vec3::~Vec3(local_50);
+      (local_44)->~Vec3();
+      (local_50)->~Vec3();
       // [seh] local_8._0_1_ = 0;
-      cocos2d::Vec3::~Vec3(local_5c);
+      (local_5c)->~Vec3();
       if (*(float *)(iVar7 + 0x27c) <= -400.0 && *(float *)(iVar7 + 0x27c) != -400.0) {
         *(undefined4 *)(iVar7 + 0x27c) = 0xc3c80000;
       }
-      cocos2d::Vec3::operator*((Vec3 *)(iVar7 + 0x278),(float)local_74);
+      ((Vec3 *)(iVar7 + 0x278))->operator*((float)local_74);
       // [seh] local_8._0_1_ = 3;
       pVVar2 = (Vec3 *)(iVar7 + 0x290);
-      puVar3 = (undefined8 *)cocos2d::Vec3::operator+(pVVar2,local_68);
+      puVar3 = (undefined8 *)(pVVar2)->operator+(local_68);
       *(undefined8 *)pVVar2 = *puVar3;
       *(undefined4 *)(iVar7 + 0x298) = *(undefined4 *)(puVar3 + 1);
-      cocos2d::Vec3::~Vec3(local_68);
+      (local_68)->~Vec3();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      cocos2d::Vec3::~Vec3(local_74);
+      (local_74)->~Vec3();
       (**(code **)(**(int **)((int)local_20 + 0x29c) + 0x78))(pVVar2);
       if (*(float *)((int)local_20 + 0x294) <= 0.0 && *(float *)((int)local_20 + 0x294) != 0.0) {
         debugPrint("RENDER","Particle journey complete.");

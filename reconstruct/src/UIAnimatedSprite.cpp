@@ -44,7 +44,7 @@ void UIAnimatedSprite::render()
       strUsingArgs(acStack_48,"%s_%02d.png",pUVar4,iVar6);
       this_01 = loadSprite();
       local_14 = this_01;
-      cocos2d::Ref::retain((Ref *)this_01);
+      ((Ref *)this_01)->retain();
       ppAVar1 = *(AnimationFrames ***)((char *)this + 0x2ac);
       if (*(AnimationFrames ***)((char *)this + 0x2b0) == ppAVar1) {
         fStack_3c = 7.920342e-39;

@@ -1021,8 +1021,7 @@ LAB_0055b9a4:
     iVar18 = *(int *)(iVar11 + 0x60);
     if (*(int *)(iVar11 + 100) - iVar18 >> 2 != 0) {
       do {
-        bVar6 = ConversationOption::checkReq
-                          (*(ConversationOption **)(uVar16 * 4 + iVar18),
+        bVar6 = (*(ConversationOption **)(uVar16 * 4 + iVar18))->checkReq(
                            *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                            *(BankAccount **)(g_gameData + 0x124));
         if (bVar6) {
@@ -1677,8 +1676,7 @@ LAB_0055cad9:
         }
         if (iVar10 == 5) {
           // [seh] ExceptionList = &local_10;
-          CargoHold::removeFromHold
-                    (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)(param_1 + 0x1c),
+          (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->removeFromHold(*(int *)(param_1 + 0x1c),
                      *(int *)(param_1 + 0x20),(int)this);
           debugPrint("GAME","Removed %dx cargo of type \'%d\' from player hold");
           // [seh] ExceptionList = local_10;

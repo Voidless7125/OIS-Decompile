@@ -355,8 +355,7 @@ void Scenario::messageScenarioState()
             if ((bVar2) &&
                (pLVar1 = *(LogSystem **)(uVar10 * 4 + *(int *)(*(int *)(g_gameData + 0xd8) + 0xcc)),
                *(int *)(pLVar1 + 100) == local_48)) {
-              LogSystem::addLogLine
-                        (pLVar1,*(LogPriority *)(pLVar1 + 0x224),(char *)(local_4c * 2 + 1));
+              (pLVar1)->addLogLine(*(LogPriority *)(pLVar1 + 0x224),(char *)(local_4c * 2 + 1));
               uStack_78 = 0x4cb1d7;
               debugPrint("DETAIL","Adding message for %s: \'%s\'");
             }

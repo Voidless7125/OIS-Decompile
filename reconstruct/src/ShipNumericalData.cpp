@@ -528,7 +528,7 @@ double ShipNumericalData::getCurrentDistanceToNavObject(Ship * param_1, int para
       local_14 = (float)*(double *)(iVar1 + 0x28);
       // [seh] local_8 = 1;
       // [seh] ExceptionList = &local_10;
-      fVar3 = cocos2d::Vec2::getDistanceSq((Vec2 *)&stack0xffffffe0,(Vec2 *)&local_18);
+      fVar3 = ((Vec2 *)&stack0xffffffe0)->getDistanceSq((Vec2 *)&local_18);
       fVar2 = (float)(0x5f3759df - ((uint)fVar3 >> 1));
       // [seh] ExceptionList = local_10;
       return (double)((1.5 - fVar3 * 0.5 * fVar2 * fVar2) * fVar2 * fVar3);
@@ -572,24 +572,21 @@ double ShipNumericalData::getCurrentBearingToNavObject(Ship * param_1, int param
     iVar1 = *(int *)(param_1 + 0x1a4);
     if (iVar1 != 0) {
       dVar3 = (double)(ulonglong)(uint)(float)*(double *)(iVar1 + 0x20);
-      Ship::trueAngleToPosition
-                (param_1,(float)*(double *)(iVar1 + 0x20),(float)*(double *)(iVar1 + 0x28));
+      (param_1)->trueAngleToPosition((float)*(double *)(iVar1 + 0x20),(float)*(double *)(iVar1 + 0x28));
       return dVar3;
     }
     iVar1 = *(int *)(param_1 + 0x19c);
     if (iVar1 != 0) {
       fVar2 = (float)((double)*(float *)(iVar1 + 0x104) + *(double *)(iVar1 + 0x10));
       dVar3 = (double)(ulonglong)(uint)fVar2;
-      Ship::trueAngleToPosition
-                (param_1,fVar2,
+      (param_1)->trueAngleToPosition(fVar2,
                  (float)((double)*(float *)(iVar1 + 0x108) + *(double *)(iVar1 + 0x18)));
       return dVar3;
     }
     if ((*(float *)(param_1 + 0x1b8) != -9999.0) ||
        (in_XMM0_Qa = (double)(ulonglong)(uint)*(float *)(param_1 + 0x1bc),
        *(float *)(param_1 + 0x1bc) != -9999.0)) {
-      Ship::trueAngleToPosition
-                (param_1,*(float *)(param_1 + 0x1b8),*(undefined4 *)(param_1 + 0x1bc));
+      (param_1)->trueAngleToPosition(*(float *)(param_1 + 0x1b8),*(undefined4 *)(param_1 + 0x1bc));
       return in_XMM0_Qa;
     }
   }
@@ -695,11 +692,9 @@ double ShipNumericalData::getTubeSpinUpPercent(Ship * param_1, int param_2)
       if (*(char *)(iVar2 + 0x3bc) != '\0') {
         return 100.0;
       }
-      iVar2 = ComponentInterfaceInstance::getEfficiencyPercent
-                        (*(ComponentInterfaceInstance **)(iVar3 + 0xc));
-      iVar3 = Weapon::getSpinUpPercent
-                        (*(Weapon **)
-                          (*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + param_2 * 4),
+      iVar2 = (*(ComponentInterfaceInstance **)(iVar3 + 0xc))->getEfficiencyPercent();
+      iVar3 = (*(Weapon **)
+                          (*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + param_2 * 4))->getSpinUpPercent(
                          (int)(((float)iVar2 / 100.0) * 0.5 *
                               *(float *)(*(int *)(*(int *)(*(int *)(iVar3 + 4) + 0x20) + 8) + 0x108)
                               ));

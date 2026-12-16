@@ -274,8 +274,7 @@ void ComputerSystem::renderArticle(CommsData * param_1, int param_2)
       }
     }
     else {
-      TextEngine::addLinef
-                ((TextEngine *)(*(int *)(param_1 + 0x18) - *(int *)(param_1 + 0x14)),
+      ((TextEngine *)(*(int *)(param_1 + 0x18) - *(int *)(param_1 + 0x14)))->addLinef(
                  *(char **)((char *)this + 100));
     }
   }
@@ -329,8 +328,7 @@ void ComputerSystem::sendCurrentDraft()
   uVar10 = 0;
   if (*(int *)(iVar7 + 0x68) - *(int *)(iVar7 + 100) >> 2 != 0) {
     do {
-      bVar4 = Requirement::checkReq
-                        (*(Requirement **)(*(int *)(iVar7 + 100) + uVar10 * 4),
+      bVar4 = (*(Requirement **)(*(int *)(iVar7 + 100) + uVar10 * 4))->checkReq(
                          *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                          *(BankAccount **)(g_gameData + 0x124));
       if (!bVar4) {
@@ -348,8 +346,7 @@ void ComputerSystem::sendCurrentDraft()
   uVar10 = 0;
   if (*(int *)(*(int *)((char *)this + 0x5c) + 0x74) - *(int *)(*(int *)((char *)this + 0x5c) + 0x70) >> 2 != 0) {
     do {
-      MetaGameAction::perform
-                (*(MetaGameAction **)(*(int *)(*(int *)((char *)this + 0x5c) + 0x70) + uVar10 * 4));
+      (*(MetaGameAction **)(*(int *)(*(int *)((char *)this + 0x5c) + 0x70) + uVar10 * 4))->perform();
       uVar10 = uVar10 + 1;
     } while (uVar10 < (uint)(*(int *)(*(int *)((char *)this + 0x5c) + 0x74) -
                              *(int *)(*(int *)((char *)this + 0x5c) + 0x70) >> 2));
@@ -1524,8 +1521,7 @@ void ComputerSystem::renderDraft(CommsData * param_1, int param_2)
         iVar9 = *(int *)(iVar2 + 0x48);
         if (*(int *)(iVar2 + 0x4c) - iVar9 >> 2 != 0) {
           do {
-            bVar4 = Requirement::checkReq
-                              (*(Requirement **)(iVar9 + uVar14 * 4),
+            bVar4 = (*(Requirement **)(iVar9 + uVar14 * 4))->checkReq(
                                *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                *(BankAccount **)(g_gameData + 0x124));
             if (!bVar4) goto LAB_004b5cdd;
@@ -1541,9 +1537,8 @@ void ComputerSystem::renderDraft(CommsData * param_1, int param_2)
             uVar15 = 0;
             if (*(int *)(iVar3 + 0x68) - *(int *)(iVar3 + 100) >> 2 != 0) {
               do {
-                bVar4 = Requirement::checkReq
-                                  (*(Requirement **)
-                                    (*(int *)(*(int *)(iVar9 + uVar14 * 4) + 100) + uVar15 * 4),
+                bVar4 = (*(Requirement **)
+                                    (*(int *)(*(int *)(iVar9 + uVar14 * 4) + 100) + uVar15 * 4))->checkReq(
                                    *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                    *(BankAccount **)(g_gameData + 0x124));
                 if (!bVar4) goto LAB_004b5ccd;
@@ -1873,8 +1868,7 @@ LAB_004b646a:
       local_3c = pEVar1;
       if (*(int *)(pEVar1 + 0x4c) - iVar12 >> 2 != 0) {
         do {
-          bVar6 = Requirement::checkReq
-                            (*(Requirement **)(iVar12 + (int)local_34 * 4),
+          bVar6 = (*(Requirement **)(iVar12 + (int)local_34 * 4))->checkReq(
                              *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
           pEVar9 = ghidra::Singleton<void>::instance;
@@ -1894,8 +1888,7 @@ LAB_004b646a:
           cVar7 = local_2d;
           if (*(int *)(*piVar14 + 0x68) - *(int *)(*piVar14 + 100) >> 2 != 0) {
             do {
-              bVar6 = Requirement::checkReq
-                                (*(Requirement **)(*(int *)(*piVar14 + 100) + uVar16 * 4),
+              bVar6 = (*(Requirement **)(*(int *)(*piVar14 + 100) + uVar16 * 4))->checkReq(
                                  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                  *(BankAccount **)(g_gameData + 0x124));
               if (!bVar6) {
@@ -2173,8 +2166,7 @@ void ComputerSystem::renderFiles(int param_1)
         if (0xf < local_1c) {
           pTVar4 = local_30[0];
         }
-        TextEngine::addLinef
-                  (pTVar4,*(char **)((char *)this + 100)," `2%s.%s",pTVar4,
+        (pTVar4)->addLinef(*(char **)((char *)this + 100)," `2%s.%s",pTVar4,
                    (&PTR_s_TXT_005e0174)[**(int **)(local_34 * 4 + *(int *)((char *)this + 0x74))],uVar1);
         // [seh] local_8 = 0xffffffff;
         if (0xf < local_1c) {
@@ -2196,8 +2188,7 @@ void ComputerSystem::renderFiles(int param_1)
       pTVar4 = *(TextEngine **)((char *)this + 100);
     }
     (pTVar4)->addBlankLine();
-    TextEngine::addLinef
-              (this_00,*(char **)((char *)this + 100),"`2File count: %d",
+    (this_00)->addLinef(*(char **)((char *)this + 100),"`2File count: %d",
                (*(int *)((char *)this + 0x78) - *(int *)((char *)this + 0x74) >> 2) + param_1);
   }
   // [seh] ExceptionList = local_10;

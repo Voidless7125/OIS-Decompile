@@ -51,9 +51,8 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
         local_11 = '\x01';
         if (*(int *)(iVar4 + 0x14) - *(int *)(iVar4 + 0x10) >> 2 != 0) {
           do {
-            bVar3 = Requirement::checkReq
-                              (*(Requirement **)
-                                (*(int *)(*(int *)(iVar8 + uVar6 * 4) + 0x10) + uVar10 * 4),
+            bVar3 = (*(Requirement **)
+                                (*(int *)(*(int *)(iVar8 + uVar6 * 4) + 0x10) + uVar10 * 4))->checkReq(
                                *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                *(BankAccount **)(g_gameData + 0x124));
             iVar8 = *(int *)local_18;
@@ -211,8 +210,7 @@ LAB_004a917b:
       iVar14 = piVar16[4];
       if (piVar16[5] - iVar14 >> 2 != 0) {
         do {
-          bVar3 = Requirement::checkReq
-                            (*(Requirement **)(iVar14 + uVar12 * 4),
+          bVar3 = (*(Requirement **)(iVar14 + uVar12 * 4))->checkReq(
                              *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
           if (!bVar3) {
@@ -285,7 +283,7 @@ LAB_004a9215:
                     iVar14 = iVar17;
                   } while (*(int *)(pVVar13 + 0xc) < iVar5);
                   local_40 = (AnimationFrames *)
-                             cocos2d::Vec2::getDistanceSq((Vec2 *)&local_70,pVVar13);
+                             ((Vec2 *)&local_70)->getDistanceSq(pVVar13);
                   local_2c = (SyntheticObject *)(0x5f3759df - ((uint)local_40 >> 1));
                 } while ((1.5 - (float)local_40 * 0.5 * (float)local_2c * (float)local_2c) *
                          (float)local_2c * (float)local_40 < 100.0);

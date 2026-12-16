@@ -90,7 +90,7 @@ bool AppDelegate::applicationDidFinishLaunching()
   (this_01)->initialise();
   pbVar12 = &this_006578b8;
   pFVar3 = cocos2d::FileUtils::getInstance();
-  cocos2d::FileUtils::setDefaultResourceRootPath(pFVar3,pbVar12);
+  (pFVar3)->setDefaultResourceRootPath(pbVar12);
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
@@ -98,7 +98,7 @@ bool AppDelegate::applicationDidFinishLaunching()
   // [seh] local_8 = 0;
   uVar11 = ZEXT48(local_2c);
   pFVar3 = cocos2d::FileUtils::getInstance();
-  cocos2d::FileUtils::addSearchPath(pFVar3,(std::string *)uVar11,SUB81(uVar11 >> 0x20,0));
+  (pFVar3)->addSearchPath((std::string *)uVar11,SUB81(uVar11 >> 0x20,0));
   // [seh] local_8 = 0xffffffff;
   if (0xf < local_18) {
     pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -225,13 +225,13 @@ bool AppDelegate::applicationDidFinishLaunching()
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-      cocos2d::GLViewImpl::setFullscreen(this_03);
+      (this_03)->setFullscreen();
       pSVar6 = (Size *)(**(code **)(*(int *)this_03 + 0x20))();
-      cocos2d::Size::operator=(&OSInterface::screenSize,pSVar6);
+      (&OSInterface::screenSize)->operator=(pSVar6);
     }
     DAT_0065db64 = 720.0;
     _designSize = 1280.0;
-    cocos2d::Director::setOpenGLView(this_00,(GLView *)this_03);
+    (this_00)->setOpenGLView((GLView *)this_03);
     pcVar5 = (char *)glGetString();
     ghidra::str::ctor((std::string *)local_5c,pcVar5);
     // [seh] local_8._0_1_ = 5;
@@ -250,7 +250,7 @@ bool AppDelegate::applicationDidFinishLaunching()
     debugPrint("GAME","Render scale = %f (%f / %f)",(double)OSInterface::renderScale,(double)*pfVar7
               );
     this_00[0x91] = (Director)0x0;
-    cocos2d::Director::setAnimationInterval(this_00,0.016666668);
+    (this_00)->setAnimationInterval(0.016666668);
     (this_05)->createWorld();
     pSVar8 = cocos2d::Scene::create();
     this_04 = operator_new(0x298,&std::nothrow);
@@ -271,7 +271,7 @@ bool AppDelegate::applicationDidFinishLaunching()
         (*(code *)**(undefined4 **)this_04)();
       }
       else {
-        cocos2d::Ref::autorelease((Ref *)this_04);
+        ((Ref *)this_04)->autorelease();
       }
     }
     (**(code **)(*(int *)pSVar8 + 0x10c))();
@@ -281,7 +281,7 @@ bool AppDelegate::applicationDidFinishLaunching()
       (**(code **)(**(int **)(s_gameScene + 0x284) + 0x78))();
       (**(code **)(**(int **)(s_gameScene + 0x284) + 0xc4))();
     }
-    cocos2d::Director::runWithScene(this_00,s_gameScene);
+    (this_00)->runWithScene(s_gameScene);
     if (0xf < local_48) {
       pnVar10 = (nothrow_t *)(local_48 + 1);
       pvVar9 = local_5c[0];

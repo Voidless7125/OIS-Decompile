@@ -80,7 +80,7 @@ UIText::UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5)
     pbVar10 = (std::string *)local_30;
     // [seh] local_8._0_1_ = 7;
     this_00 = cocos2d::SpriteFrameCache::getInstance();
-    cocos2d::SpriteFrameCache::addSpriteFramesWithFile(this_00,pbVar10);
+    (this_00)->addSpriteFramesWithFile(pbVar10);
     // [seh] local_8._0_1_ = 6;
     if (0xf < local_1c) {
       pnVar8 = (nothrow_t *)(local_1c + 1);
@@ -163,7 +163,7 @@ LAB_0055e44c:
     iVar5 = *(int *)((char *)this + 0x298);
   }
   pSVar6 = (Size *)cocos2d::Size::Size(local_3c,(float)iVar4,(float)iVar5);
-  cocos2d::Node::setContentSize((Node *)this,pSVar6);
+  ((Node *)this)->setContentSize(pSVar6);
   if (0xf < in_stack_00000024) {
     pnVar8 = (nothrow_t *)(in_stack_00000024 + 1);
     pvVar7 = param_5;
@@ -220,7 +220,7 @@ UIText * UIText::create(undefined1 param_1, void * param_2)
     this_ = (Ref *)0x0;
   }
   else {
-    cocos2d::Ref::autorelease(this_);
+    (this_)->autorelease();
   }
   if (0xf < in_stack_0000001c) {
     pnVar3 = (nothrow_t *)(in_stack_0000001c + 1);
@@ -277,7 +277,7 @@ UIText * UIText::create(void * param_1)
     this_ = (Ref *)0x0;
   }
   else {
-    cocos2d::Ref::autorelease(this_);
+    (this_)->autorelease();
   }
   if (0xf < in_stack_00000018) {
     pnVar3 = (nothrow_t *)(in_stack_00000018 + 1);
@@ -365,7 +365,7 @@ LAB_0055ea34:
   *(undefined4 *)((char *)this + 0x2b8) = 0;
   *(undefined4 *)((char *)this + 700) = 0xf;
   ((char *)this)[0x2a8] = (byte)0x0;
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -559,7 +559,7 @@ void UIText::cleanup()
   cleanupRender(this);
                     // WARNING: Could not recover jumptable at 0x0055edab. Too many branches
                     // WARNING: Treating indirect jump as call
-  cocos2d::Node::cleanup((Node *)this);
+  ((Node *)this)->cleanup();
   return;
 }
 
@@ -579,7 +579,7 @@ void UIText::cleanupRender()
         *(undefined4 *)(iVar1 + 0x40) = 0;
       }
       else {
-        cocos2d::Ref::autorelease(*(Ref **)(iVar1 + uVar2 * 4));
+        (*(Ref **)(iVar1 + uVar2 * 4))->autorelease();
         (**(code **)(**(int **)(*(int *)((char *)this + 0x2e4) + uVar2 * 4) + 0x138))(1);
         *(undefined4 *)(*(int *)((char *)this + 0x2e4) + uVar2 * 4) = 0;
       }
@@ -1460,7 +1460,7 @@ void UIText::update()
       // [seh] local_8._0_1_ = 2;
       *(undefined ***)pSVar6 = DummyObject::vftable_for_cocos2d__Node_;
       *(undefined ***)(pSVar6 + 0x278) = DummyObject::vftable_for_cocos2d__TextureProtocol_;
-      cocos2d::Sprite::initWithFile(pSVar6,(std::string *)local_2c);
+      (pSVar6).initWithFile((std::string *)local_2c);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       if (0xf < local_18) {
         pnVar17 = (nothrow_t *)(local_18 + 1);
@@ -1481,7 +1481,7 @@ LAB_0055ff9a:
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
       DAT_0065e440 = (AnimationFrames *)pSVar6;
-      cocos2d::Ref::retain((Ref *)pSVar6);
+      ((Ref *)pSVar6)->retain();
     }
     cleanupRender(this_);
     cocos2d::Color3B::Color3B((Color3B *)&local_38);
@@ -1694,7 +1694,7 @@ LAB_0055ff9a:
                 }
                 p_Var21 = s_texParams;
                 this_01 = (Texture2D *)(**(code **)(*(int *)(this_00 + 0x278) + 0xc))();
-                cocos2d::Texture2D::setTexParameters(this_01,p_Var21);
+                (this_01)->setTexParameters(p_Var21);
                 // [seh] local_8 = 5;
                 (**(code **)(*(int *)this_00 + 0xa0))();
                 pUVar19 = local_34;
@@ -1704,7 +1704,7 @@ LAB_0055ff9a:
                 // [seh] local_8 = 6;
                 (**(code **)(*(int *)this_00 + 0x4c))();
                 // [seh] local_8 = 0xffffffff;
-                cocos2d::Ref::retain(this_00);
+                (this_00)->retain();
                 ppAVar16 = *(AnimationFrames ***)(pUVar19 + 0x2e8);
                 this_02 = (ghidra::vector *)(pUVar19 + 0x2e4);
                 if ((int)ppAVar16 - *(int *)this_02 >> 2 == 0x10) {

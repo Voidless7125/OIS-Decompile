@@ -679,8 +679,7 @@ CargoHold * V11::readCargo(_iobuf * param_1)
   *(undefined4 *)(local_10 + 0x34) = 0;
   *(undefined4 *)(local_10 + 0x38) = 0;
   *(undefined8 *)(local_10 + 0x3c) = 0;
-  CargoHold::configureSlots
-            (local_10,*(int *)(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x254) + 0xe8),
+  (local_10)->configureSlots(*(int *)(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x254) + 0xe8),
              *(int *)(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x254) + 0xe4));
   fread(pCVar6,4,1,in_ECX);
   _File = local_18;
@@ -1656,8 +1655,7 @@ LAB_004c9b7d:
       debugPrint("SAVEHANDLER","...loaded %d ships for sale for platform");
       fread(&local_c9,1,1,in_ECX);
       if (local_c9 != '\0') {
-        SpaceStation::requestUndockingClearance
-                  ((SpaceStation *)pSVar8,*(Ship **)(g_gameData + 0xd0),true);
+        ((SpaceStation *)pSVar8)->requestUndockingClearance(*(Ship **)(g_gameData + 0xd0),true);
       }
       local_14 = 0xff;
       uStack_13 = 0xffffff;

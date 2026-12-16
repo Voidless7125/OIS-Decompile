@@ -161,7 +161,7 @@ void RoomCharacter::renderHeadOverlays(RoomObject * param_1)
       local_88 = 0;
       do {
         this_00 = cocos2d::RenderTexture::create(0x100,0x100);
-        cocos2d::Ref::retain((Ref *)this_00);
+        ((Ref *)this_00)->retain();
         local_20 = 0;
         local_1c = 0xf;
         local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
@@ -199,7 +199,7 @@ void RoomCharacter::renderHeadOverlays(RoomObject * param_1)
         // [seh] puStack_d8 = &DAT_bf800000;
         uStack_dc = 0x537ea5;
         (**(code **)(*(int *)pSVar6 + 0x2c))();
-        cocos2d::Node::visit((Node *)pSVar6);
+        ((Node *)pSVar6)->visit();
         iVar9 = *(int *)((char *)this + 0x18);
         local_84 = 0;
         if (*(int *)(iVar9 + 0x20) - *(int *)(iVar9 + 0x1c) >> 2 != 0) {
@@ -388,7 +388,7 @@ LAB_0053823a:
               }
               // [seh] puStack_d8 = (undefined1 *)0x5384af;
               (**(code **)(*(int *)pSVar6 + 0x2c))();
-              cocos2d::Node::visit((Node *)pSVar6);
+              ((Node *)pSVar6)->visit();
               // [seh] local_8._0_1_ = 0;
               uVar3 = (undefined1)local_8;
               // [seh] local_8._0_1_ = 0;
@@ -559,7 +559,7 @@ void RoomCharacter::renderOverlay(RoomObject * param_1, int param_2)
   ghidra::str::assign((std::string *)local_5c,pcVar9,(int)pcVar7 - (int)(pcVar9 + 1));
   // [seh] local_8 = 0;
   this_00 = cocos2d::RenderTexture::create(0x100,0x100);
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8._0_1_ = 1;
   uStack_dc = 0x53874a;
@@ -593,7 +593,7 @@ LAB_00538779:
   // [seh] local_8._0_1_ = 0;
   (**(code **)(*(int *)this_00 + 0x290))();
   (**(code **)(*(int *)pSVar5 + 0x2c))();
-  cocos2d::Node::visit((Node *)pSVar5);
+  ((Node *)pSVar5)->visit();
   iVar8 = *(int *)((char *)this + 0x18);
   local_78 = 0;
   if (*(int *)(iVar8 + 0x20) - *(int *)(iVar8 + 0x1c) >> 2 != 0) {
@@ -679,7 +679,7 @@ LAB_00538779:
               (**(code **)(*(int *)pSVar5 + 0x25c))();
             }
             (**(code **)(*(int *)pSVar5 + 0x2c))();
-            cocos2d::Node::visit((Node *)pSVar5);
+            ((Node *)pSVar5)->visit();
             // [seh] local_8._0_1_ = 4;
             if (0xf < local_18) {
               pnVar11 = (nothrow_t *)(local_18 + 1);
@@ -734,7 +734,7 @@ LAB_00538779:
             (**(code **)(*(int *)pSVar5 + 0x25c))();
           }
           (**(code **)(*(int *)pSVar5 + 0x2c))();
-          cocos2d::Node::visit((Node *)pSVar5);
+          ((Node *)pSVar5)->visit();
         }
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_30) {

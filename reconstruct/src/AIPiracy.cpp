@@ -35,8 +35,7 @@ int AIPiracy::shipWeight(SensorData * param_1)
   local_14 = 0;
   local_18 = this;
   if (((*(char *)(*(int *)(g_gameData + 0xcc) + 0xb8) != '\0') ||
-      (bVar1 = GameLogic::playerHostilePiratesInSector
-                         ((GameLogic *)this,*(int *)(*(int *)((char *)this + 0x24) + 0x20)), bVar1)) &&
+      (bVar1 = ((GameLogic *)this)->playerHostilePiratesInSector(*(int *)(*(int *)((char *)this + 0x24) + 0x20)), bVar1)) &&
      (*(char *)(*(int *)(param_1 + 0x130) + 0x234) != '\0')) {
     // [seh] ExceptionList = local_10;
     return 0xf;
@@ -49,7 +48,7 @@ int AIPiracy::shipWeight(SensorData * param_1)
     local_24 = (float)((double)*(float *)(param_1 + 0x108) + *(double *)(param_1 + 0x18));
     // [seh] local_8 = 1;
     local_14 = 3;
-    fVar7 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_28,(Vec2 *)&local_20);
+    fVar7 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_20);
     fVar3 = (float)(0x5f3759df - ((uint)fVar7 >> 1));
     iVar5 = *(int *)((char *)this + 0x24);
     fVar7 = (1.5 - fVar7 * 0.5 * fVar3 * fVar3) * fVar3 * fVar7;
@@ -105,8 +104,7 @@ LAB_004fe80f:
     local_28 = 0.0;
     local_24 = 0.0;
     // [seh] local_8 = 2;
-    fVar3 = cocos2d::Vec2::getDistance
-                      ((Vec2 *)(*(int *)(local_18 + 0x24) + 0x118),(Vec2 *)&local_28);
+    fVar3 = ((Vec2 *)(*(int *)(local_18 + 0x24) + 0x118))->getDistance((Vec2 *)&local_28);
     if (fVar3 == 0.0) {
       iVar5 = uVar4 + 0xc;
     }
@@ -225,7 +223,7 @@ void AIPiracy::recalculateLogic()
             local_48 = (float)((double)*(float *)(pSVar2 + 0x104) + *(double *)(pSVar2 + 0x10));
             local_44 = (float)((double)*(float *)(pSVar2 + 0x108) + *(double *)(pSVar2 + 0x18));
             // [seh] local_8._0_1_ = 2;
-            fVar8 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_48,(Vec2 *)&local_40);
+            fVar8 = ((Vec2 *)&local_48)->getDistanceSq((Vec2 *)&local_40);
             local_30 = (float)(0x5f3759df - ((uint)fVar8 >> 1));
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
             if ((((&minEngagementDistance)[*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x78)]
@@ -306,7 +304,7 @@ void AIPiracy::runLogic(float param_1)
     local_20 = (float)((double)*(float *)(iVar1 + 0x104) + *(double *)(iVar1 + 0x10));
     local_1c = (float)((double)*(float *)(iVar1 + 0x108) + *(double *)(iVar1 + 0x18));
     // [seh] local_8 = 1;
-    fVar5 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_20,(Vec2 *)&local_18);
+    fVar5 = ((Vec2 *)&local_20)->getDistanceSq((Vec2 *)&local_18);
     fVar2 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
     // [seh] local_8 = 0xffffffff;
     fVar5 = (1.5 - fVar5 * 0.5 * fVar2 * fVar2) * fVar2 * fVar5;
@@ -367,14 +365,13 @@ void AIPiracy::enterState()
   local_48[0] = (std::string)0x0;
   ghidra::str::assign(local_48,"Entering piracy mode.",0x15);
   Ship::log();
-  iVar4 = ShipBehaviour::getNextTubeWithValidWeapon
-                    (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44));
+  iVar4 = (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44))->getNextTubeWithValidWeapon();
   *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x5c) = iVar4;
   if (*(char *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x15d) != '\0') {
     local_18 = 0;
     local_14 = 0.0;
     // [seh] local_8 = 0;
-    local_14 = cocos2d::Vec2::getDistance((Vec2 *)(*(int *)((char *)this + 0x24) + 0x118),(Vec2 *)&local_18)
+    local_14 = ((Vec2 *)(*(int *)((char *)this + 0x24) + 0x118))->getDistance((Vec2 *)&local_18)
     ;
     // [seh] local_8 = 0xffffffff;
     if ((local_14 == 0.0) && (*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74) != 3)) {
@@ -401,13 +398,12 @@ LAB_004ff0a6:
   local_28 = (float)((double)*(float *)(iVar4 + 0x104) + *(double *)(iVar4 + 0x10));
   local_24 = (float)((double)*(float *)(iVar4 + 0x108) + *(double *)(iVar4 + 0x18));
   // [seh] local_8 = 2;
-  fVar5 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_28,(Vec2 *)&local_20);
+  fVar5 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_20);
   pGVar1 = g_gameData;
   local_14 = (float)(0x5f3759df - (int)((uint)fVar5 >> 1));
   *(float *)((char *)this + 0x40) = (1.5 - fVar5 * 0.5 * local_14 * local_14) * local_14 * fVar5;
   if ((*(char *)(*(int *)(pGVar1 + 0xcc) + 0xb8) != '\0') ||
-     (bVar2 = GameLogic::playerHostilePiratesInSector
-                        ((GameLogic *)((uint)fVar5 >> 1),*(int *)(*(int *)((char *)this + 0x24) + 0x20)),
+     (bVar2 = ((GameLogic *)((uint)fVar5 >> 1))->playerHostilePiratesInSector(*(int *)(*(int *)((char *)this + 0x24) + 0x20)),
      AVar3 = (byte)0x0, bVar2)) {
     AVar3 = (byte)0x1;
   }
@@ -608,8 +604,7 @@ LAB_004ff41a:
                 abStack_ac[0] = (std::string)0x0;
                 ghidra::str::assign(abStack_ac,"XX-XXX",6);
                 // [seh] local_8 = 0xffffffff;
-                ShipChatter::addMessage
-                          (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c),3);
+                (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3);
                 *(undefined4 *)((char *)this + 0x48) = 0;
                 goto LAB_004ffd58;
               }
@@ -801,8 +796,7 @@ LAB_004ff8c8:
         if ((((float)(&piracyDistance)[*(int *)(*(int *)(iVar9 + 0x44) + 0x74)] == -1.0) ||
             (fVar17 <= (float)(&piracyDistance)[*(int *)(*(int *)(iVar9 + 0x44) + 0x74)])) &&
            (bVar16)) {
-          bVar16 = ShipModule::validHousedWeaponInSlot
-                             (*(ShipModule **)(*(int *)(iVar9 + 0x40) + 0x20),
+          bVar16 = (*(ShipModule **)(*(int *)(iVar9 + 0x40) + 0x20))->validHousedWeaponInSlot(
                               *(int *)(*(int *)(iVar9 + 0x44) + 0x5c));
           if (bVar16) {
             ((char *)this)[0x3e] = (byte)0x1;

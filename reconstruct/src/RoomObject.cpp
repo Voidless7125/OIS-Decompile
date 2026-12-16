@@ -287,7 +287,7 @@ void RoomObject::cleanupObject()
   iVar2 = *(int *)((char *)this + 0x65c);
   if (*(int *)((char *)this + 0x660) - iVar2 >> 2 != 0) {
     do {
-      cocos2d::Ref::autorelease(*(Ref **)(*(int *)(*(int *)((char *)this + 0x65c) + uVar3 * 4) + 0x18));
+      (*(Ref **)(*(int *)(*(int *)((char *)this + 0x65c) + uVar3 * 4) + 0x18))->autorelease();
       uVar3 = uVar3 + 1;
       iVar2 = *(int *)((char *)this + 0x65c);
     } while (uVar3 < (uint)(*(int *)((char *)this + 0x660) - iVar2 >> 2));
@@ -561,49 +561,49 @@ void RoomObject::updateRotationForCamera()
       cocos2d::Vec3::Vec3(local_24);
       // [seh] local_8 = 0;
       puVar3 = (undefined8 *)
-               cocos2d::Vec3::operator-((Vec3 *)(*(int *)((char *)this + 0x3f0) + 0x74),local_34);
+               ((Vec3 *)(*(int *)((char *)this + 0x3f0) + 0x74))->operator-(local_34);
       *(undefined8 *)((char *)this + 0x41c) = *puVar3;
       *(undefined4 *)((char *)this + 0x424) = *(undefined4 *)(puVar3 + 1);
-      cocos2d::Vec3::~Vec3(local_34);
+      (local_34)->~Vec3();
       debugPrint("DETAIL","relative object pos = %f, %f, %f",(double)*(float *)((char *)this + 0x41c),
                  (double)*(float *)((char *)this + 0x420),(double)*(float *)((char *)this + 0x424),uVar2);
       // [seh] local_8 = 0xffffffff;
-      cocos2d::Vec3::~Vec3(local_24);
+      (local_24).~Vec3();
     }
   }
   if (*(int *)((char *)this + 0x3dc) != 0) {
     if (((char *)this)[0x34c] == (byte)0x0) {
-      cocos2d::Vec3::operator+((Vec3 *)((char *)this + 0x2f0),local_34);
+      ((Vec3 *)((char *)this + 0x2f0))->operator+(local_34);
       // [seh] local_8 = 4;
-      cocos2d::Vec3::operator*(local_34,(float)local_24);
-      cocos2d::Vec3::~Vec3(local_34);
+      (local_34)->operator*((float)local_24);
+      (local_34)->~Vec3();
       // [seh] local_8 = 5;
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
       pVVar4 = local_24;
     }
     else {
-      pVVar4 = (Vec3 *)cocos2d::Vec3::operator+((Vec3 *)((char *)this + 0x2f0),local_40);
+      pVVar4 = (Vec3 *)((Vec3 *)((char *)this + 0x2f0))->operator+(local_40);
       // [seh] local_8 = 1;
-      cocos2d::Vec3::operator+(pVVar4,local_24);
+      (pVVar4)->operator+(local_24);
       // [seh] local_8._0_1_ = 2;
-      cocos2d::Vec3::operator*(local_24,(float)local_34);
-      cocos2d::Vec3::~Vec3(local_24);
+      (local_24)->operator*((float)local_34);
+      (local_24)->~Vec3();
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
-      cocos2d::Vec3::~Vec3(local_34);
+      (local_34)->~Vec3();
       pVVar4 = local_40;
     }
     // [seh] local_8 = 0xffffffff;
-    cocos2d::Vec3::~Vec3(pVVar4);
+    (pVVar4)->~Vec3();
     if (((char *)this)[0x318] != (byte)0x0) {
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0xcc))((char *)this + 0x308);
       // [seh] ExceptionList = local_10;
       return;
     }
-    uVar5 = cocos2d::Vec3::operator+((Vec3 *)((char *)this + 0x2fc),local_4c);
+    uVar5 = ((Vec3 *)((char *)this + 0x2fc))->operator+(local_4c);
     // [seh] local_8 = 6;
     (**(code **)(**(int **)((char *)this + 0x3dc) + 0xc4))(uVar5);
-    cocos2d::Vec3::~Vec3(local_4c);
+    (local_4c)->~Vec3();
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -967,7 +967,7 @@ LAB_0053b700:
             }
             local_aa = ((char *)this)[0x440];
             pMVar16 = cocos2d::Sprite3D::getMesh(local_b0);
-            pTVar19 = cocos2d::Mesh::getTexture(pMVar16);
+            pTVar19 = (pMVar16)->getTexture();
             local_3c = 0x2600;
             local_40 = 0x2600;
             if (local_aa == (byte)0x0) {
@@ -978,21 +978,21 @@ LAB_0053b700:
               local_38 = 0x2901;
               local_34 = 0x2901;
             }
-            cocos2d::Texture2D::setTexParameters(pTVar19,(_TexParams *)&local_40);
+            (pTVar19)->setTexParameters((_TexParams *)&local_40);
           }
           iVar28 = iVar28 + 1;
           iVar27 = (**(code **)(**(int **)((char *)this + 0x3dc) + 0x124))();
         } while (iVar28 < iVar27);
       }
     }
-    lVar15 = cocos2d::Sprite3D::getMeshCount(*(Sprite3D **)((char *)this + 0x3dc));
+    lVar15 = (*(Sprite3D **)((char *)this + 0x3dc))->getMeshCount();
     if (0 < lVar15) {
-      pMVar16 = cocos2d::Sprite3D::getMesh(*(Sprite3D **)((char *)this + 0x3dc));
-      pTVar19 = cocos2d::Mesh::getTexture(pMVar16);
+      pMVar16 = (*(Sprite3D **)((char *)this + 0x3dc))->getMesh();
+      pTVar19 = (pMVar16)->getTexture();
       if (pTVar19 != (Texture2D *)0x0) {
         local_aa = ((char *)this)[0x440];
-        pMVar16 = cocos2d::Sprite3D::getMesh(*(Sprite3D **)((char *)this + 0x3dc));
-        pTVar19 = cocos2d::Mesh::getTexture(pMVar16);
+        pMVar16 = (*(Sprite3D **)((char *)this + 0x3dc))->getMesh();
+        pTVar19 = (pMVar16)->getTexture();
         local_3c = 0x2600;
         local_40 = 0x2600;
         if (local_aa == (byte)0x0) {
@@ -1003,35 +1003,35 @@ LAB_0053b700:
           local_38 = 0x2901;
           local_34 = 0x2901;
         }
-        cocos2d::Texture2D::setTexParameters(pTVar19,(_TexParams *)&local_40);
+        (pTVar19)->setTexParameters((_TexParams *)&local_40);
       }
     }
     (**(code **)(**(int **)((char *)this + 0x3dc) + 0xb4))();
     if (((char *)this)[0x34c] == (byte)0x0) {
-      cocos2d::Vec3::operator+((Vec3 *)((char *)this + 0x2f0),local_58);
+      ((Vec3 *)((char *)this + 0x2f0))->operator+(local_58);
       local_14 = 0x10;
-      cocos2d::Vec3::operator*(local_58,(float)local_6c);
+      (local_58)->operator*((float)local_6c);
       pcVar26 = ~Vec3_exref;
-      cocos2d::Vec3::~Vec3(local_58);
+      (local_58)->~Vec3();
       local_14 = 0x11;
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
     }
     else {
-      pVVar11 = (Vec3 *)cocos2d::Vec3::operator+((Vec3 *)((char *)this + 0x2f0),(Vec3 *)&local_3c);
+      pVVar11 = (Vec3 *)((Vec3 *)((char *)this + 0x2f0))->operator+((Vec3 *)&local_3c);
       local_14 = 0xd;
-      cocos2d::Vec3::operator+(pVVar11,local_70);
+      (pVVar11)->operator+(local_70);
       local_14._0_1_ = 0xe;
-      cocos2d::Vec3::operator*(local_70,(float)&local_54);
+      (local_70)->operator*((float)&local_54);
       pcVar26 = ~Vec3_exref;
-      cocos2d::Vec3::~Vec3(local_70);
+      (local_70)->~Vec3();
       local_14 = CONCAT31(local_14._1_3_,0xf);
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
-      cocos2d::Vec3::~Vec3((Vec3 *)&local_54);
+      ((Vec3 *)&local_54)->~Vec3();
     }
     local_14 = 0xffffffff;
     (*pcVar26)();
     if (((char *)this)[0x318] == (byte)0x0) {
-      pRVar8 = (RoomObject *)cocos2d::Vec3::operator+((Vec3 *)((char *)this + 0x2fc),(Vec3 *)&local_3c);
+      pRVar8 = (RoomObject *)((Vec3 *)((char *)this + 0x2fc))->operator+((Vec3 *)&local_3c);
       local_14 = 0x12;
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0xc4))();
       local_14 = 0xffffffff;
@@ -1173,18 +1173,18 @@ LAB_0053b700:
     }
     pcVar26 = ~Vec3_exref;
     local_14 = 0xffffffff;
-    cocos2d::Vec3::~Vec3(local_c0);
+    (local_c0)->~Vec3();
   }
   else if (iVar27 == 1) {
     pCVar25 = (Color3B *)((char *)this + 0x37c);
     pCVar9 = (Color3B *)cocos2d::Color3B::Color3B((Color3B *)((int)&local_b0 + 1),'\0','\0','\0');
-    bVar6 = cocos2d::Color3B::operator==(pCVar25,pCVar9);
+    bVar6 = (pCVar25)->operator==(pCVar9);
     if (bVar6) {
       pCVar25 = (Color3B *)(*(int *)((char *)this + 0x3f0) + 0x8c);
     }
     this_00 = cocos2d::DirectionLight::create((Vec3 *)((char *)this + 0x2f0),pCVar25);
     *(DirectionLight **)((char *)this + 0x3d0) = this_00;
-    cocos2d::BaseLight::setIntensity((BaseLight *)this_00,*(float *)((char *)this + 0x3ac));
+    ((BaseLight *)this_00)->setIntensity(*(float *)((char *)this + 0x3ac));
     if (((char *)this)[0x381] == (byte)0x0) {
       *(undefined4 *)(*(int *)((char *)this + 0x3d0) + 0x27c) = 2;
     }
@@ -1199,7 +1199,7 @@ LAB_0053b700:
   else if (iVar27 == 2) {
     pCVar25 = (Color3B *)((char *)this + 0x37c);
     pCVar9 = (Color3B *)cocos2d::Color3B::Color3B((Color3B *)((int)&local_b0 + 1),'\0','\0','\0');
-    bVar6 = cocos2d::Color3B::operator==(pCVar25,pCVar9);
+    bVar6 = (pCVar25)->operator==(pCVar9);
     if (bVar6) {
       pCVar25 = (Color3B *)(*(int *)((char *)this + 0x3f0) + 0x8c);
     }
@@ -1211,8 +1211,8 @@ LAB_0053b700:
     pcVar26 = ~Vec3_exref;
     local_14 = 0xffffffff;
     *(PointLight **)((char *)this + 0x3d4) = pPVar12;
-    cocos2d::Vec3::~Vec3((Vec3 *)&local_54);
-    cocos2d::BaseLight::setIntensity(*(BaseLight **)((char *)this + 0x3d4),*(float *)((char *)this + 0x3ac));
+    ((Vec3 *)&local_54)->~Vec3();
+    (*(BaseLight **)((char *)this + 0x3d4))->setIntensity(*(float *)((char *)this + 0x3ac));
     if (((char *)this)[0x318] == (byte)0x0) {
       (**(code **)(**(int **)((char *)this + 0x3d4) + 0xc4))();
     }
@@ -1232,7 +1232,7 @@ LAB_0053b700:
   else if (iVar27 == 3) {
     pCVar25 = (Color3B *)((char *)this + 0x37c);
     pCVar9 = (Color3B *)cocos2d::Color3B::Color3B((Color3B *)((int)&local_b0 + 1),'\0','\0','\0');
-    bVar6 = cocos2d::Color3B::operator==(pCVar25,pCVar9);
+    bVar6 = (pCVar25)->operator==(pCVar9);
     if (bVar6) {
       pCVar25 = (Color3B *)(*(int *)((char *)this + 0x3f0) + 0x8c);
     }
@@ -1248,8 +1248,8 @@ LAB_0053b700:
     pcVar26 = ~Vec3_exref;
     local_14 = 0xffffffff;
     *(SpotLight **)((char *)this + 0x3d8) = pSVar13;
-    cocos2d::Vec3::~Vec3((Vec3 *)&local_54);
-    cocos2d::BaseLight::setIntensity(*(BaseLight **)((char *)this + 0x3d8),*(float *)((char *)this + 0x3ac));
+    ((Vec3 *)&local_54)->~Vec3();
+    (*(BaseLight **)((char *)this + 0x3d8))->setIntensity(*(float *)((char *)this + 0x3ac));
     if (((char *)this)[0x318] == (byte)0x0) {
       (**(code **)(**(int **)((char *)this + 0x3d8) + 0xc4))();
     }
@@ -1293,21 +1293,21 @@ LAB_0053af21:
     }
     (**(code **)(**(int **)((char *)this + 0x3dc) + 0xb4))();
     if (((char *)this)[0x34c] == (byte)0x0) {
-      cocos2d::Vec3::operator-((Vec3 *)((char *)this + 0x2f0),(Vec3 *)&stack0xffffff10);
+      ((Vec3 *)((char *)this + 0x2f0))->operator-((Vec3 *)&stack0xffffff10);
       OSInterface::getCorrectedWorldPosition();
       local_14._0_1_ = 0x20;
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
       pcVar26 = ~Vec3_exref;
     }
     else {
-      pVVar11 = (Vec3 *)cocos2d::Vec3::operator+((Vec3 *)((char *)this + 0x2f0),local_d0);
+      pVVar11 = (Vec3 *)((Vec3 *)((char *)this + 0x2f0))->operator+(local_d0);
       local_14._0_1_ = 0x1e;
-      cocos2d::Vec3::operator-(pVVar11,(Vec3 *)&stack0xffffff10);
+      (pVVar11)->operator-((Vec3 *)&stack0xffffff10);
       OSInterface::getCorrectedWorldPosition();
       local_14._0_1_ = 0x1f;
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
       pcVar26 = ~Vec3_exref;
-      cocos2d::Vec3::~Vec3(local_84);
+      (local_84)->~Vec3();
     }
     local_14 = CONCAT31(local_14._1_3_,0x1c);
     (*pcVar26)();
@@ -1342,14 +1342,14 @@ LAB_0053af21:
       pSVar14 = *(Sprite3D **)((char *)this + 0x3dc);
     }
     iVar27 = 0;
-    lVar15 = cocos2d::Sprite3D::getMeshCount(pSVar14);
+    lVar15 = (pSVar14)->getMeshCount();
     if (0 < lVar15) {
       do {
         bVar6 = false;
-        pMVar16 = cocos2d::Sprite3D::getMeshByIndex(*(Sprite3D **)((char *)this + 0x3dc),iVar27);
-        cocos2d::Mesh::setVisible(pMVar16,bVar6);
+        pMVar16 = (*(Sprite3D **)((char *)this + 0x3dc))->getMeshByIndex(iVar27);
+        (pMVar16)->setVisible(bVar6);
         iVar27 = iVar27 + 1;
-        lVar15 = cocos2d::Sprite3D::getMeshCount(*(Sprite3D **)((char *)this + 0x3dc));
+        lVar15 = (*(Sprite3D **)((char *)this + 0x3dc))->getMeshCount();
       } while (iVar27 < lVar15);
     }
     if (*(RoomCharacter **)((char *)this + 0x100) != (RoomCharacter *)0x0) {
@@ -1431,9 +1431,9 @@ LAB_0053b364:
     local_14 = 0x23;
     (**(code **)(**(int **)((char *)this + 1000) + 0xa0))();
     local_14 = 0xffffffff;
-    cocos2d::Vec3::operator-((Vec3 *)((char *)this + 0x2f0),local_d0);
+    ((Vec3 *)((char *)this + 0x2f0))->operator-(local_d0);
     local_14 = 0x24;
-    cocos2d::Vec3::operator*(local_d0,(float)local_84);
+    (local_d0)->operator*((float)local_84);
     (*pcVar26)();
     local_14 = 0x25;
     (**(code **)(**(int **)((char *)this + 1000) + 0x78))();
@@ -1497,39 +1497,39 @@ void RoomObject::setMesh(bool param_2, Texture2D * param_3, char * param_4)
   }
   else {
     iVar6 = 0;
-    lVar3 = cocos2d::Sprite3D::getMeshCount(*(Sprite3D **)((char *)this + 0x3dc));
+    lVar3 = (*(Sprite3D **)((char *)this + 0x3dc))->getMeshCount();
     if (0 < lVar3) {
       do {
-        cocos2d::Sprite3D::getMeshByIndex(*(Sprite3D **)((char *)this + 0x3dc),iVar6);
+        (*(Sprite3D **)((char *)this + 0x3dc))->getMeshByIndex(iVar6);
         pcVar4 = (char *)&param_4;
         if (0xf < in_stack_00000020) {
           pcVar4 = param_4;
         }
         bVar1 = ghidra::lib::_Traits_equal___x28_x29(pcVar4,in_stack_0000001c,pcVar2,unaff_EDI);
         if (bVar1) {
-          this_00 = cocos2d::Sprite3D::getMeshByIndex(*(Sprite3D **)((char *)this + 0x3dc),iVar6);
+          this_00 = (*(Sprite3D **)((char *)this + 0x3dc))->getMeshByIndex(iVar6);
           if (this_00 != (Mesh *)0x0) {
-            bVar1 = cocos2d::Mesh::isVisible(this_00);
+            bVar1 = (this_00)->isVisible();
             if (bVar1 != param_2) {
-              cocos2d::Mesh::setVisible(this_00,param_2);
+              (this_00)->setVisible(param_2);
             }
             if (param_2 != false) {
               if (param_3 != (Texture2D *)0x0) {
-                cocos2d::Mesh::setTexture(this_00,param_3);
+                (this_00)->setTexture(param_3);
               }
-              this_01 = cocos2d::Mesh::getTexture(this_00);
+              this_01 = (this_00)->getTexture();
               local_20 = 0x2600;
               local_24 = 0x2600;
               local_1c = 0x812f;
               local_18 = 0x812f;
-              cocos2d::Texture2D::setTexParameters(this_01,(_TexParams *)&local_24);
+              (this_01)->setTexParameters((_TexParams *)&local_24);
             }
             goto LAB_0053c076;
           }
           break;
         }
         iVar6 = iVar6 + 1;
-        lVar3 = cocos2d::Sprite3D::getMeshCount(*(Sprite3D **)((char *)this + 0x3dc));
+        lVar3 = (*(Sprite3D **)((char *)this + 0x3dc))->getMeshCount();
       } while (iVar6 < lVar3);
     }
     pcVar2 = "unknown mesh";
@@ -1591,27 +1591,26 @@ void RoomObject::setMesh(bool param_2, void * param_3)
     debugPrint("ERROR","unknown model");
   }
   else {
-    this_00 = cocos2d::Sprite3D::getMeshByName
-                        (*(Sprite3D **)((char *)this + 0x3dc),(std::string *)&param_3);
+    this_00 = (*(Sprite3D **)((char *)this + 0x3dc))->getMeshByName((std::string *)&param_3);
     if (this_00 == (Mesh *)0x0) {
       debugPrint("ERROR","unknown mesh");
     }
     else {
-      bVar1 = cocos2d::Mesh::isVisible(this_00);
+      bVar1 = (this_00)->isVisible();
       if (bVar1 != param_2) {
-        cocos2d::Mesh::setVisible(this_00,param_2);
+        (this_00)->setVisible(param_2);
       }
       if (param_2 != false) {
         bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_ESI);
         if (!bVar1) {
-          cocos2d::Mesh::setTexture(this_00,(std::string *)&stack0x00000020);
+          (this_00)->setTexture((std::string *)&stack0x00000020);
         }
-        this_01 = cocos2d::Mesh::getTexture(this_00);
+        this_01 = (this_00)->getTexture();
         local_24 = 0x2600;
         local_28 = 0x2600;
         local_20 = 0x812f;
         local_1c = 0x812f;
-        cocos2d::Texture2D::setTexParameters(this_01,(_TexParams *)&local_28);
+        (this_01)->setTexParameters((_TexParams *)&local_28);
       }
     }
   }
@@ -1708,11 +1707,11 @@ void RoomObject::runAnimation()
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar3;
-  cocos2d::Node::stopAllActions(*(Node **)((char *)this + 0x3dc));
+  (*(Node **)((char *)this + 0x3dc))->stopAllActions();
   uVar12 = 0;
   if (*(int *)((char *)this + 0x654) - *(int *)((char *)this + 0x650) >> 2 != 0) {
     do {
-      cocos2d::Node::stopAllActions(*(Node **)(*(int *)((char *)this + 0x650) + uVar12 * 4));
+      (*(Node **)(*(int *)((char *)this + 0x650) + uVar12 * 4))->stopAllActions();
       uVar12 = uVar12 + 1;
     } while (uVar12 < (uint)(*(int *)((char *)this + 0x654) - *(int *)((char *)this + 0x650) >> 2));
   }
@@ -2724,35 +2723,35 @@ void RoomObject::updatePosition()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (((char *)this)[0x34c] != (byte)0x0) {
-    cocos2d::Vec3::operator*((Vec3 *)((char *)this + 0x340),(float)local_58);
+    ((Vec3 *)((char *)this + 0x340))->operator*((float)local_58);
     // [seh] local_8 = 0;
-    pVVar1 = (Vec3 *)cocos2d::Vec3::operator+((Vec3 *)((char *)this + 800),local_4c);
+    pVVar1 = (Vec3 *)((Vec3 *)((char *)this + 800))->operator+(local_4c);
     // [seh] local_8._0_1_ = 1;
-    cocos2d::Vec3::operator+(pVVar1,local_1c);
+    (pVVar1)->operator+(local_1c);
     // [seh] local_8._0_1_ = 2;
-    cocos2d::Vec3::operator*(local_1c,(float)local_28);
-    cocos2d::Vec3::~Vec3(local_1c);
+    (local_1c)->operator*((float)local_28);
+    (local_1c)->~Vec3();
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
     (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))(local_28);
-    cocos2d::Vec3::~Vec3(local_28);
-    cocos2d::Vec3::~Vec3(local_4c);
-    cocos2d::Vec3::~Vec3(local_58);
+    (local_28)->~Vec3();
+    (local_4c)->~Vec3();
+    (local_58)->~Vec3();
     // [seh] ExceptionList = local_10;
     return;
   }
-  cocos2d::Vec3::operator*((Vec3 *)((char *)this + 0x340),(float)local_70);
+  ((Vec3 *)((char *)this + 0x340))->operator*((float)local_70);
   // [seh] local_8 = 4;
-  pVVar1 = (Vec3 *)cocos2d::Vec3::operator+((Vec3 *)((char *)this + 800),local_64);
+  pVVar1 = (Vec3 *)((Vec3 *)((char *)this + 800))->operator+(local_64);
   // [seh] local_8._0_1_ = 5;
-  cocos2d::Vec3::operator+(pVVar1,local_34);
+  (pVVar1)->operator+(local_34);
   // [seh] local_8._0_1_ = 6;
-  cocos2d::Vec3::operator*(local_34,(float)local_40);
-  cocos2d::Vec3::~Vec3(local_34);
+  (local_34)->operator*((float)local_40);
+  (local_34)->~Vec3();
   // [seh] local_8 = CONCAT31(local_8._1_3_,7);
   (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))(local_40);
-  cocos2d::Vec3::~Vec3(local_40);
-  cocos2d::Vec3::~Vec3(local_64);
-  cocos2d::Vec3::~Vec3(local_70);
+  (local_40)->~Vec3();
+  (local_64)->~Vec3();
+  (local_70)->~Vec3();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -3017,22 +3016,22 @@ LAB_0053df5a:
           fVar16 = *(float *)((char *)this + 0x438);
         }
         *(float *)((char *)this + 0x400) = fVar16;
-        puVar13 = (undefined8 *)cocos2d::Vec3::operator-(pVVar14,local_3c);
+        puVar13 = (undefined8 *)(pVVar14)->operator-(local_3c);
         *(undefined8 *)((char *)this + 0x410) = *puVar13;
         *(undefined4 *)((char *)this + 0x418) = *(undefined4 *)(puVar13 + 1);
-        cocos2d::Vec3::~Vec3(local_3c);
+        (local_3c)->~Vec3();
       }
-      pVVar14 = (Vec3 *)cocos2d::Vec3::operator+((Vec3 *)((char *)this + 800),local_48);
+      pVVar14 = (Vec3 *)((Vec3 *)((char *)this + 800))->operator+(local_48);
       // [seh] local_8 = 4;
-      cocos2d::Vec3::operator+(pVVar14,local_24);
+      (pVVar14)->operator+(local_24);
       // [seh] local_8._0_1_ = 5;
-      cocos2d::Vec3::operator*(local_24,(float)local_30);
-      cocos2d::Vec3::~Vec3(local_24);
+      (local_24)->operator*((float)local_30);
+      (local_24)->~Vec3();
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
-      cocos2d::Vec3::~Vec3(local_30);
+      (local_30)->~Vec3();
       // [seh] local_8 = 0xffffffff;
-      cocos2d::Vec3::~Vec3(local_48);
+      (local_48)->~Vec3();
     }
   }
   else {
@@ -3137,7 +3136,7 @@ void RoomObject::clearTextureElements()
   iVar1 = *(int *)((char *)this + 0x65c);
   if (*(int *)((char *)this + 0x660) - iVar1 >> 2 != 0) {
     do {
-      cocos2d::Ref::autorelease(*(Ref **)(*(int *)(*(int *)((char *)this + 0x65c) + uVar2 * 4) + 0x18));
+      (*(Ref **)(*(int *)(*(int *)((char *)this + 0x65c) + uVar2 * 4) + 0x18))->autorelease();
       uVar2 = uVar2 + 1;
       iVar1 = *(int *)((char *)this + 0x65c);
     } while (uVar2 < (uint)(*(int *)((char *)this + 0x660) - iVar1 >> 2));

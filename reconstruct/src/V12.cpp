@@ -1107,9 +1107,8 @@ void V12::loadPlayerContracts(_iobuf * param_1)
           pGVar6 = GameData::getGoodWithShortName();
           pGVar2 = g_gameData;
           if ((pGVar6 != (Good *)0x0) &&
-             (iVar7 = CargoHold::amountHeld
-                                (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)pGVar6
-                                ), *(int *)(*(int *)(pCVar5 + 0x58) + 0x18) <= iVar7)) {
+             (iVar7 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar6
+), *(int *)(*(int *)(pCVar5 + 0x58) + 0x18) <= iVar7)) {
             ppMVar1 = *(MetaGameAction ***)(pGVar2 + 0x140);
             if (*(MetaGameAction ***)(pGVar2 + 0x144) == ppMVar1) {
               ghidra::lib::vector___Emplace_reallocate
@@ -1905,8 +1904,7 @@ LAB_004bdd46:
       pFStack_b0 = (FILE *)0x4bde1b;
       fread(&local_69,1,1,in_ECX);
       if (local_69 != '\0') {
-        SpaceStation::requestUndockingClearance
-                  ((SpaceStation *)pSVar7,*(Ship **)(g_gameData + 0xd0),true);
+        ((SpaceStation *)pSVar7)->requestUndockingClearance(*(Ship **)(g_gameData + 0xd0),true);
       }
       local_14 = -1;
       if (0xf < uStack_28) {
@@ -2123,8 +2121,7 @@ CargoHold * V12::readCargo(_iobuf * param_1)
   *(undefined4 *)(pCVar2 + 0x38) = 0;
   *(undefined8 *)(pCVar2 + 0x3c) = 0;
   local_48 = pCVar2;
-  CargoHold::configureSlots
-            (pCVar2,*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0xe8),
+  (pCVar2)->configureSlots(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0xe8),
              *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0xe4));
   fread(pCVar2 + 4,4,1,local_44);
   _File = local_44;
@@ -2635,8 +2632,7 @@ LAB_004bf481:
     do {
       pSVar12 = readShipModule(p_Var7);
       local_bd = pSVar12[99];
-      SystemManager::addModule
-                (*(SystemManager **)(local_c8 + 0x40),pSVar12,*(int *)(pSVar12 + 0x10));
+      (*(SystemManager **)(local_c8 + 0x40))->addModule(pSVar12,*(int *)(pSVar12 + 0x10));
       pSVar12[99] = local_bd;
       local_b8 = local_b8 + 1;
     } while ((int)local_b8 < local_e0);

@@ -852,8 +852,7 @@ void Contract::performContractCompletion()
     ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Bonus",0xe);
     (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
     local_60 = *(int *)((char *)this + 0x50);
-    LogSystem::addLogLine
-              (this_01,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
+    (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
     iVar8 = *(int *)((char *)this + 0x54);
   }
   local_58 = (Faction *)0x0;
@@ -894,8 +893,7 @@ void Contract::performContractCompletion()
       local_60 = local_60 + iVar5;
       ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Time Bonus",0x13);
       (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
-      LogSystem::addLogLine
-                (this_02,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
+      (this_02)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
     }
   }
   ghidra::str::ctor

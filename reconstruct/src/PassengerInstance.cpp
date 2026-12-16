@@ -323,10 +323,9 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
       iVar2 = *(int *)(*(int *)(iVar10 + 0x4c) + local_48 * 4);
       if (*(int *)(iVar2 + 0x1c) - *(int *)(iVar2 + 0x18) >> 2 != 0) {
         do {
-          bVar7 = Requirement::checkReq
-                            (*(Requirement **)
+          bVar7 = (*(Requirement **)
                               (*(int *)(*(int *)(*(int *)(iVar10 + 0x4c) + local_48 * 4) + 0x18) +
-                              uVar15 * 4),*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+                              uVar15 * 4))->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
           iVar10 = *(int *)((char *)this + 0xc);
           if (!bVar7) {
@@ -460,8 +459,7 @@ void PassengerInstance::leaveAngry()
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   uStack_58 = 0x485687;
-  LogSystem::addLogLine
-            ((LogSystem *)this,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
+  ((LogSystem *)this)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
   uStack_58 = 0x4856c1;
   debugPrint("WORLD","Passenger \'%s\' disembarked at %s due to excess time taken.");
   local_5c[0] = (std::string)0x0;

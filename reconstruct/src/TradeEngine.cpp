@@ -661,8 +661,7 @@ LAB_00486b60:
   local_14e = *(undefined1 *)(puVar4 + 1);
 LAB_00486c00:
   uStack_1b8 = 0x486c3d;
-  CargoHold::describePod
-            (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),(int)local_2c,SUB41(local_164,0));
+  (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->describePod((int)local_2c,SUB41(local_164,0));
   // [seh] local_8 = 2;
   local_15c = local_1c0;
   uStack_1d0 = 0x486c65;
@@ -796,7 +795,7 @@ LAB_00486fc0:
         (*(int *)(iVar12 + 0x1c + iVar15) == -1)) &&
        (bVar2 = ghidra::lib::_Traits_equal___x28_x29("No Pod",6,(char *)pbVar4,(uint)unaff_EDI), bVar2)) {
       pCVar5 = (Color3B *)cocos2d::Color3B::Color3B(local_7f,'\0','\0','\0');
-      bVar2 = cocos2d::Color3B::operator!=((Color3B *)(iVar15 + 0x58 + iVar12),pCVar5);
+      bVar2 = ((Color3B *)(iVar15 + 0x58 + iVar12))->operator!=(pCVar5);
       if ((!bVar2) && (iVar12 = *(int *)local_70, *(int *)(iVar12 + 0x50 + iVar15) == -999)) {
         bVar2 = *(char *)(iVar12 + 0x5e + iVar15) == '\0';
 LAB_00487480:
@@ -881,7 +880,7 @@ LAB_004872f4:
           *(int *)(iVar12 + 0x1c) ==
           *(int *)(*(int *)(local_68 + *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8)) + 8))) &&
          ((bVar2 = std::operator!=<>(pbVar4,unaff_EDI), !bVar2 &&
-          (bVar2 = cocos2d::Color3B::operator!=((Color3B *)(iVar12 + 0x58),(Color3B *)&local_6c),
+          (bVar2 = ((Color3B *)(iVar12 + 0x58))->operator!=((Color3B *)&local_6c),
           !bVar2)))) {
         iVar12 = *(int *)local_70;
         if (*(int *)(iVar12 + 0x50 + local_78) == iVar9) {
@@ -936,8 +935,7 @@ LAB_00487130:
   if (((iVar9 != 0) || (bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar4,(uint)unaff_EDI), !bVar2))
      || (((uint *)(iVar12 + iVar15))[7] != 0xffffffff)) goto LAB_0048729b;
   puVar7 = (undefined4 *)
-           CargoHold::describePod
-                     (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),(int)local_5c,
+           (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->describePod((int)local_5c,
                       SUB41(local_74,0));
   // [seh] local_8 = 0;
   if (0xf < (uint)puVar7[5]) {
@@ -974,8 +972,7 @@ LAB_004874b0:
     operator_delete(pvVar13,pnVar14);
   }
   if (((local_5d != '\0') ||
-      (bVar2 = cocos2d::Color3B::operator!=
-                         ((Color3B *)(*(int *)pvVar1 + 0x58 + iVar15),(Color3B *)&local_64), bVar2))
+      (bVar2 = ((Color3B *)(*(int *)pvVar1 + 0x58 + iVar15))->operator!=((Color3B *)&local_64), bVar2))
      || ((iVar12 = *(int *)pvVar1, *(int *)(iVar12 + 0x50 + iVar15) != -999 ||
          ((bool)*(char *)(iVar12 + 0x5e + iVar15) == param_2)))) goto LAB_0048729b;
 LAB_00487486:
@@ -1207,8 +1204,7 @@ LAB_004877f0:
         }
         bVar6 = ghidra::lib::_Traits_equal___x28_x29(local_34,*(uint *)(iVar4 + 0x48),unaff_EDI,unaff_ESI);
         if ((((!bVar6) ||
-             (bVar6 = cocos2d::Color3B::operator!=
-                                ((Color3B *)(iVar13 + 0x58 + iVar14),(Color3B *)&local_2c), bVar6))
+             (bVar6 = ((Color3B *)(iVar13 + 0x58 + iVar14))->operator!=((Color3B *)&local_2c), bVar6))
             || (*(int *)(*(int *)local_38 + 0x50 + iVar14) != local_3c)) ||
            (*(char *)(*(int *)local_38 + 0x5e + iVar14) != '\0')) goto LAB_00487957;
         uVar15 = uVar15 + 1;
@@ -1568,7 +1564,7 @@ LAB_00488394:
               goto LAB_00488394;
               uStack_68 = 0x488116;
               pCVar8 = (Color3B *)cocos2d::Color3B::Color3B(local_47,'@','@','\0');
-              bVar21 = cocos2d::Color3B::operator!=((Color3B *)(iVar4 + 0x58),pCVar8);
+              bVar21 = ((Color3B *)(iVar4 + 0x58))->operator!=(pCVar8);
               if (((bVar21) || (iVar4 = *(int *)pvVar1, *(int *)(iVar4 + 0x50) != iVar3)) ||
                  (*(char *)(iVar4 + 0x5e) != (char)-(char)(iVar3 >> 0x1f))) goto LAB_00488394;
             }
@@ -1658,8 +1654,7 @@ LAB_004881e8:
             }
             bVar21 = ghidra::lib::_Traits_equal___x28_x29((char *)piVar10,piVar17[5],unaff_EDI,unaff_ESI);
             if ((((!bVar21) ||
-                 (bVar21 = cocos2d::Color3B::operator!=
-                                     ((Color3B *)(iVar3 + 0x58),(Color3B *)&local_38), bVar21)) ||
+                 (bVar21 = ((Color3B *)(iVar3 + 0x58))->operator!=((Color3B *)&local_38), bVar21)) ||
                 (*(int *)(local_34 + 0x50 + *(int *)local_3c) != iVar4)) ||
                (*(char *)(local_34 + 0x5e + *(int *)local_3c) != (char)-(char)(iVar4 >> 0x1f)))
             goto LAB_00488394;
@@ -1973,8 +1968,7 @@ LAB_00488824:
             }
             bVar16 = ghidra::lib::_Traits_equal___x28_x29((char *)piVar4,piVar15[5],unaff_EDI,unaff_ESI);
             if ((((!bVar16) ||
-                 (bVar16 = cocos2d::Color3B::operator!=
-                                     ((Color3B *)(iVar13 + 0x58),(Color3B *)&local_2c), bVar16)) ||
+                 (bVar16 = ((Color3B *)(iVar13 + 0x58))->operator!=((Color3B *)&local_2c), bVar16)) ||
                 (*(int *)(local_38 + 0x50 + *(int *)local_34) != iVar11)) ||
                (*(char *)(local_38 + 0x5e + *(int *)local_34) != (char)-(char)(iVar11 >> 0x1f)))
             goto LAB_004889c4;
@@ -2347,7 +2341,7 @@ bool TradeEngine::checkWireCargoItems(ghidra::vector * param_1)
              (bVar15 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar3,(uint)unaff_EDI), !bVar15)) break;
           pCVar4 = (Color3B *)(*pcVar12)(0,0,0);
 LAB_004892b4:
-          bVar15 = cocos2d::Color3B::operator!=((Color3B *)(piVar13 + 0x16),pCVar4);
+          bVar15 = ((Color3B *)(piVar13 + 0x16))->operator!=(pCVar4);
           if (((bVar15) || (*(int *)(iVar14 + 0x50 + *(int *)param_1) != -999)) ||
              (*(char *)(iVar14 + 0x5e + *(int *)param_1) != '\x01')) break;
         }
@@ -2355,9 +2349,8 @@ LAB_004892b4:
           iVar7 = *(int *)(*(int *)(local_5c + *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8)) + 4);
           if (iVar7 == -1) {
             (*pcVar12)(0x40,0x40,0x40);
-            bVar15 = CargoPod::hasAllOptions
-                               (*(CargoPod **)
-                                 (local_5c + *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8)));
+            bVar15 = (*(CargoPod **)
+                                 (local_5c + *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8)))->hasAllOptions();
             if (bVar15) {
               uVar18 = 0x40;
               uVar17 = 0x80;
@@ -2484,8 +2477,7 @@ LAB_00489566:
                *(int *)(iVar1 + 0x1c + iVar14) !=
                *(int *)(*(int *)(local_5c + *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8)) + 8))) ||
               ((bVar15 = std::operator!=<>(pbVar3,unaff_EDI), bVar15 ||
-               ((bVar15 = cocos2d::Color3B::operator!=
-                                    ((Color3B *)(iVar1 + 0x58 + iVar14),(Color3B *)&local_54),
+               ((bVar15 = ((Color3B *)(iVar1 + 0x58 + iVar14))->operator!=((Color3B *)&local_54),
                 bVar15 || (*(int *)(iVar14 + 0x50 + *(int *)param_1) != iVar7)))))) ||
              ((bool)*(char *)(iVar14 + *(int *)param_1 + 0x5e) != iVar7 < 1)) goto LAB_00489540;
           // [seh] local_8 = 0xffffffff;
@@ -2839,7 +2831,7 @@ LAB_004899d6:
                     pCVar8 = (Color3B *)
                              cocos2d::Color3B::Color3B
                                        ((Color3B *)((int)&local_6c + 1),'\0',0x80,'\0');
-                    bVar15 = cocos2d::Color3B::operator!=((Color3B *)(pTVar13 + 0x58),pCVar8);
+                    bVar15 = ((Color3B *)(pTVar13 + 0x58))->operator!=(pCVar8);
                     if (((!bVar15) &&
                         (*(int *)(local_5c + *(int *)param_1 + 0x50) ==
                          *(int *)(*(int *)(local_64 + *(int *)(local_68 + 100)) + 4))) &&
@@ -3229,8 +3221,7 @@ bool TradeEngine::currentCommodityPurchaseValid(TextEngine * param_1)
           }
           goto LAB_0048a40f;
         }
-        iVar7 = CargoHold::amountCanHold
-                          (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),pGVar4);
+        iVar7 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountCanHold(pGVar4);
         if (iVar7 < iVar9) {
           if (*(int *)(pGVar4 + 0x5c) == 0) {
             ghidra::str::assign
@@ -3905,8 +3896,7 @@ bool TradeEngine::currentCommoditySaleValid(TextEngine * param_1)
         pGVar1 = (Good *)*piVar6;
         if (*(int *)pGVar1 == *(int *)(iVar18 + 0x18)) {
           if (pGVar1 != (Good *)0x0) {
-            iVar7 = CargoHold::amountHeld
-                              (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)pGVar1);
+            iVar7 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar1);
             if (iVar7 < *(int *)(iVar18 + 0x1c)) {
               ghidra::str::assign
                         ((std::string *)((char *)this + 0x3c),
@@ -4373,8 +4363,7 @@ int TradeEngine::maxCanAffordForCurrentTrade(Shop param_1)
     if (((iVar4 == 2) && (iVar3 = *(int *)(iVar3 + 0x18), iVar3 != -1)) &&
        (ExceptionList = &local_10, pGVar1 = ((GameData *)&DAT_00000002)->getGood(iVar3),
        pGVar1 != (Good *)0x0)) {
-      iVar3 = CargoHold::amountHeld
-                        (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)pGVar1);
+      iVar3 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar1);
       // [seh] ExceptionList = local_10;
       return iVar3;
     }
@@ -4536,8 +4525,7 @@ int TradeEngine::maxForCurrentTrade(Shop param_1)
     pGVar2 = ((GameData *)&DAT_00000002)->getGood(*(int *)(iVar3 + 0x18));
     if (pGVar2 != (Good *)0x0) {
       uStack_14 = 0x48bd05;
-      iVar3 = CargoHold::amountHeld
-                        (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)pGVar2);
+      iVar3 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar2);
       return iVar3;
     }
   }
@@ -5652,8 +5640,7 @@ void TradeEngine::performCommodityTrade(TextEngine * param_1)
     ghidra::str::ctor(abStack_ac,(std::string *)pTVar2);
     local_14 = 0xffffffff;
     GameLogic::trackGoodsBought();
-    bVar7 = CargoHold::addToHold
-                      (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),iVar12,
+    bVar7 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->addToHold(iVar12,
                        *(int *)(iVar1 + 0x1c),extraout_ECX);
     if (bVar7) {
       (pTVar2)->removeGoods(iVar12, *(int *)(iVar1 + 0x1c));
@@ -5751,8 +5738,7 @@ void TradeEngine::performCommodityTrade(TextEngine * param_1)
     }
     pGVar15 = (Good *)0x0;
 LAB_0048d944:
-    CargoHold::removeFromHold
-              (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),pGVar15,*(int *)(iVar1 + 0x1c),
+    (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->removeFromHold(pGVar15,*(int *)(iVar1 + 0x1c),
                (int)pGVar15);
     ghidra::str::ctor((std::string *)&local_94,(std::string *)(pGVar11 + 4))
     ;
@@ -5907,8 +5893,7 @@ void TradeEngine::performBlackMarketTrade(TextEngine * param_1)
         }
         goto LAB_0048e1b5;
       }
-      bVar8 = CargoHold::addToHold
-                        (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)pGVar9,
+      bVar8 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->addToHold(*(int *)pGVar9,
                          *(int *)(iVar2 + 0xa4),iVar16);
       pGVar7 = g_gameData;
       if (!bVar8) {
@@ -5940,8 +5925,7 @@ void TradeEngine::performBlackMarketTrade(TextEngine * param_1)
       if (0 < *(int *)(iVar2 + 200)) {
         ghidra::str::ctor
                   ((std::string *)&local_60,(std::string *)(pGVar9 + 4));
-        BankAccount::addTransaction
-                  (*(BankAccount **)(g_gameData + 0x124),extraout_ECX,-*(int *)(iVar2 + 200));
+        (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX,-*(int *)(iVar2 + 200));
         pTVar18 = extraout_ECX_00;
       }
       if (param_1 != (TextEngine *)0x0) {
@@ -5957,8 +5941,7 @@ void TradeEngine::performBlackMarketTrade(TextEngine * param_1)
     iVar16 = *(int *)(iVar2 + 0xa4);
     iVar10 = (pTVar3)->goodCostWire(iVar13, iVar16, true);
     *(int *)(iVar2 + 200) = iVar10;
-    bVar8 = CargoHold::addToHold
-                      (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),iVar13,iVar16,
+    bVar8 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->addToHold(iVar13,iVar16,
                        extraout_ECX_01);
     if (bVar8) {
       if (-1 < *(int *)(iVar2 + 0xa4)) {
@@ -5985,8 +5968,7 @@ void TradeEngine::performBlackMarketTrade(TextEngine * param_1)
       }
       ghidra::str::ctor
                 ((std::string *)&local_60,(std::string *)(pGVar9 + 4));
-      BankAccount::addTransaction
-                (*(BankAccount **)(g_gameData + 0x124),extraout_ECX_02,-*(int *)(iVar2 + 200));
+      (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_02,-*(int *)(iVar2 + 200));
       local_60 = 0x48df39;
       pbVar12 = (std::string *)strUsingArgs((char *)local_24);
       ghidra::lib::basic_string__operator_x3d((std::string *)((char *)this + 0xc),pbVar12);
@@ -6043,13 +6025,11 @@ void TradeEngine::performBlackMarketTrade(TextEngine * param_1)
     }
     pGVar17 = (Good *)0x0;
 LAB_0048e069:
-    CargoHold::removeFromHold
-              (*(CargoHold **)(*(int *)(pGVar7 + 0xd0) + 0x1f8),pGVar17,*(int *)(iVar2 + 0xa4),
+    (*(CargoHold **)(*(int *)(pGVar7 + 0xd0) + 0x1f8))->removeFromHold(pGVar17,*(int *)(iVar2 + 0xa4),
                (int)pGVar17);
     (pTVar3)->soldGood(*(int *)pGVar9, *(int *)(iVar2 + 0xa4));
     ghidra::str::ctor((std::string *)&local_60,(std::string *)(pGVar9 + 4));
-    BankAccount::addTransaction
-              (*(BankAccount **)(g_gameData + 0x124),extraout_ECX_05,*(undefined4 *)(iVar2 + 200));
+    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_05,*(undefined4 *)(iVar2 + 200));
     local_60 = 0x48e0d7;
     pwVar15 = (word *)strUsingArgs((char *)local_24);
     pTVar18 = (TextEngine *)((char *)this + 0x24);
@@ -6392,10 +6372,9 @@ LAB_0048eb48:
                       (*(int *)(**(int **)(*(int *)(iVar14 + 100) + *(int *)(iVar1 + 0x5c) * 4) + 4)
                       + 0x38));
   (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
-  CargoHold::addComponent
-            (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+  (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->addComponent(
              (ShipComponent *)**(undefined4 **)(*(int *)(iVar14 + 100) + *(int *)(iVar1 + 0x5c) * 4)
-            );
+);
   if (param_1 != (TextEngine *)0x0) {
     iVar2 = *(int *)(**(int **)(*(int *)(iVar14 + 100) + *(int *)(iVar1 + 0x5c) * 4) + 4);
     this_01 = (TextEngine *)(iVar2 + 0x38);
@@ -7565,8 +7544,7 @@ LAB_00490056:
     (this_00)->populateContracts();
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30,"License",7);
-    BankAccount::addTransaction
-              (*(BankAccount **)(g_gameData + 0x124),extraout_ECX,-*(int *)(this_03 + 0xcc));
+    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX,-*(int *)(this_03 + 0xcc));
     bVar6 = true;
     uStack_28 = 0x4900dc;
     debugPrint("WORLD","Player was given a license for %s");
@@ -7686,8 +7664,7 @@ void TradeEngine::populateContracts(ghidra::vector * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      pwVar4 = (word *)Contract::describeThreeLines
-                                 (*(Contract **)(*(int *)pGVar6 + local_d4 * 4),SUB41(local_6c,0),
+      pwVar4 = (word *)(*(Contract **)(*(int *)pGVar6 + local_d4 * 4))->describeThreeLines(SUB41(local_6c,0),
                                   SUB41(pGVar6,0));
       if ((word *)&local_3c != pwVar4) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
@@ -7762,8 +7739,7 @@ void TradeEngine::populateContracts(ghidra::vector * param_1)
       uStack_40 = 0xf;
       local_54 = (void *)((uint)local_54 & 0xffffff00);
       local_14 = 3;
-      pwVar4 = (word *)Contract::describeThreeLines
-                                 (*(Contract **)(iVar7 + local_d4 * 4),SUB41(local_6c,0),
+      pwVar4 = (word *)(*(Contract **)(iVar7 + local_d4 * 4))->describeThreeLines(SUB41(local_6c,0),
                                   SUB41(iVar7,0));
       if ((word *)&local_54 != pwVar4) {
         // [mislabelled-dtor] word::~word((word *)&local_54);
@@ -7973,8 +7949,7 @@ LAB_00490857:
                 ((std::string *)&uStack_7c,*(std::string **)(iVar12 + 0x58));
       pGVar4 = GameData::getGoodWithShortName();
       if ((pGVar4 == (Good *)0x0) ||
-         (iVar5 = CargoHold::amountCanHold
-                            (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+         (iVar5 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountCanHold(
                              *(GoodContainmentOption *)(pGVar4 + 0x5c)),
          iVar5 < *(int *)(*(int *)(iVar12 + 0x58) + 0x1c))) goto LAB_00490857;
     }
@@ -8306,8 +8281,7 @@ bool TradeEngine::canDeliverContract()
       iVar5 = 0;
       if (pGVar4 != (Good *)0x0) {
         uStack_14 = 0x49102b;
-        iVar5 = CargoHold::amountHeld
-                          (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)pGVar4);
+        iVar5 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar4);
       }
       if (*(int *)(*(int *)(iVar2 + 0x58) + 0x1c) <= iVar5) {
         return true;
@@ -8358,8 +8332,7 @@ bool TradeEngine::deliverContract()
     pGVar4 = GameData::getGoodWithShortName();
     iVar5 = 0;
     if (pGVar4 != (Good *)0x0) {
-      iVar5 = CargoHold::amountHeld
-                        (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)pGVar4);
+      iVar5 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar4);
     }
     if (*(int *)((std::string *)*piVar1 + 0x18) <= iVar5) {
       ghidra::str::ctor(local_40,(std::string *)*piVar1);
@@ -8367,15 +8340,13 @@ bool TradeEngine::deliverContract()
       iVar5 = *(int *)(*piVar1 + 0x20);
       iVar6 = 0;
       if (pGVar4 != (Good *)0x0) {
-        iVar6 = CargoHold::amountHeld
-                          (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)pGVar4);
+        iVar6 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar4);
       }
       if (iVar5 <= iVar6) {
         iVar6 = iVar5;
       }
       uStack_38 = 0x491172;
-      CargoHold::removeFromHold
-                (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),pGVar4,iVar6,iVar5);
+      (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->removeFromHold(pGVar4,iVar6,iVar5);
       local_40[0] = (std::string)0x0;
       ghidra::str::assign(local_40,"Contract Bonus",0xe);
       (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX);
@@ -8500,8 +8471,7 @@ bool TradeEngine::takeContract()
   ((char *)this)[0xe8] = (byte)0x1;
   ghidra::str::ctor(abStack_50,*(std::string **)(pMVar2 + 0x58));
   pGVar10 = GameData::getGoodWithShortName();
-  CargoHold::addToHold
-            (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)pGVar10,
+  (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->addToHold(*(int *)pGVar10,
              *(int *)(*(int *)(pMVar2 + 0x58) + 0x1c),extraout_ECX);
   *(undefined4 *)(*(int *)(pMVar2 + 0x58) + 0x18) = 0;
   (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000001)
@@ -8950,8 +8920,7 @@ LAB_00491d41:
       }
       bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)ppppcVar9,(uint)local_2c,pcVar3,unaff_EDI);
       if (((bVar1) &&
-          (bVar1 = cocos2d::Color3B::operator!=
-                             ((Color3B *)(iVar7 + 0x58 + iVar14),(Color3B *)&local_5c), !bVar1)) &&
+          (bVar1 = ((Color3B *)(iVar7 + 0x58 + iVar14))->operator!=((Color3B *)&local_5c), !bVar1)) &&
          ((*(int *)(iVar14 + 0x50 + *(int *)local_68) == -999 &&
           (*(char *)(iVar14 + 0x5e + *(int *)local_68) == '\0')))) {
         local_14 = -1;
@@ -9489,8 +9458,7 @@ bool TradeEngine::mechanicCanBuyModule()
       debugPrint("DETAIL","ERROR: invalid module sale instance selected for some reason.");
     }
     else {
-      bVar2 = SystemManager::canAddModule
-                        (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40),
+      bVar2 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->canAddModule(
                          (ShipModule *)*puVar1);
       if ((bVar2) && ((int)puVar1[1] <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))) {
         return true;
@@ -10012,9 +9980,8 @@ void TradeEngine::getPodStatus()
       else {
         ghidra::str::append(in_stack_00000004,"`%yes\n",6);
       }
-      iVar4 = CargoHold::getPodSellCost
-                        (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),*(int *)((char *)this + 0x114)
-                        );
+      iVar4 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->getPodSellCost(*(int *)((char *)this + 0x114)
+);
       pcVar3 = (char *)strUsingArgs((char *)local_2c,"`7Sell Value    : `$%dc\n",iVar4);
       // [seh] local_8 = 4;
       pcVar9 = pcVar3;
@@ -11033,8 +11000,7 @@ LAB_00494689:
     // [seh] local_8 = local_8 & 0xffffff00;
     // [mislabelled-dtor] word::~word((word *)local_2c);
     ghidra::str::append(in_stack_00000004,"\n",1);
-    bVar3 = SystemManager::canAddModule
-                      (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40),this_01);
+    bVar3 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->canAddModule(this_01);
     if (!bVar3) {
       pbVar8 = (std::string *)
                strUsingArgs((char *)local_2c,"`$No free `^%s`$ slot for module.\n\n");
@@ -11135,8 +11101,7 @@ void TradeEngine::getHullSectionStatus()
         pSVar9 = extraout_ECX;
       }
       iVar4 = (pSVar9)->hullRepairCost(*(Ship **)(g_gameData + 0xd0), HVar3);
-      iVar5 = Ship::getDamageAmountForHullSection
-                        (*(Ship **)(g_gameData + 0xd0),*(HullLocation *)((char *)this + 0x110));
+      iVar5 = (*(Ship **)(g_gameData + 0xd0))->getDamageAmountForHullSection(*(HullLocation *)((char *)this + 0x110));
       pcVar6 = (char *)strUsingArgs((char *)local_2c,"`7Segment: `%%%s\n",
                                     (&PTR_s_Bow_005dfaa4)[*(int *)((char *)this + 0x110)],uVar2);
       // [seh] local_8 = 1;
@@ -11162,8 +11127,7 @@ void TradeEngine::getHullSectionStatus()
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-      iVar7 = Ship::getDamageAmountForHullSection
-                        (*(Ship **)(g_gameData + 0xd0),*(HullLocation *)((char *)this + 0x110));
+      iVar7 = (*(Ship **)(g_gameData + 0xd0))->getDamageAmountForHullSection(*(HullLocation *)((char *)this + 0x110));
       if (iVar7 < 100) {
         HVar3 = *(HullLocation *)((char *)this + 0x110);
         this_00 = *(Ship **)(g_gameData + 0xd0);
@@ -11322,8 +11286,7 @@ bool TradeEngine::performSellArmament()
              *(int *)((char *)this + 0xf4) * 4);
   ghidra::str::ctor
             ((std::string *)&uStack_30,*(std::string **)(this_00 + 0x388));
-  BankAccount::addTransaction
-            (*(BankAccount **)(g_gameData + 0x124),extraout_ECX,
+  (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX,
              *(int *)(*(int *)(this_00 + 0x388) + 0x1a0) / 2);
   (*(Ship **)(g_gameData + 0xd0))->removeWeapon(this_00);
   (this_00)->~Weapon();
@@ -11600,13 +11563,11 @@ bool TradeEngine::performRepair()
         if (ghidra::Singleton<void>::instance == (ShipMechanics *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(1);
         }
-        ShipMechanics::performHullRepairAll
-                  ((ShipMechanics *)g_gameData,*(Ship **)(g_gameData + 0xd0));
+        ((ShipMechanics *)g_gameData)->performHullRepairAll(*(Ship **)(g_gameData + 0xd0));
         (*(Ship **)(g_gameData + 0xd0))->repairConsoleDamage();
         local_30[0] = (std::string)0x0;
         ghidra::str::assign(local_30,"Repair",6);
-        BankAccount::addTransaction
-                  (*(BankAccount **)(g_gameData + 0x124),extraout_ECX_00,iVar3 * -5);
+        (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_00,iVar3 * -5);
         return true;
       }
     }
@@ -11617,8 +11578,7 @@ bool TradeEngine::performRepair()
         this_ = (TradeEngine *)extraout_ECX_01;
       }
       uStack_24 = 0x49573d;
-      iVar3 = ShipMechanics::hullRepairCost
-                        ((ShipMechanics *)this_,*(Ship **)(g_gameData + 0xd0),HVar4);
+      iVar3 = ((ShipMechanics *)this_)->hullRepairCost(*(Ship **)(g_gameData + 0xd0),HVar4);
       if ((iVar3 != 0) && (iVar3 <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))) {
         local_30[0] = (std::string)0x0;
         ghidra::str::assign(local_30,"Repair",6);
@@ -11723,8 +11683,7 @@ bool TradeEngine::performModuleTransaction()
         piVar3 = *(int **)(*(int *)(iVar10 + 0x58) + *(int *)((char *)this + 0x118) * 4);
         local_40 = (AnimationFrames **)0x495ad8;
         local_1c = piVar3;
-        SystemManager::addModule
-                  (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40),(ShipModule *)*piVar3,-1)
+        (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->addModule((ShipModule *)*piVar3,-1)
         ;
         ghidra::str::ctor(local_4c,(std::string *)(*(int *)(*piVar3 + 8) + 8));
         (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
@@ -11793,8 +11752,7 @@ bool TradeEngine::performModuleTransaction()
       this_02 = local_14;
       pMVar1 = *(ModuleConfiguration **)
                 (*(int *)(*(int *)(this_01 + 8) + 0x120) + (iVar6 % (iVar10 - iVar7 >> 2)) * 4);
-      ComponentInterfaceInstance::applyConfiguration
-                (*(ComponentInterfaceInstance **)(local_14 + 0xc),pMVar1);
+      (*(ComponentInterfaceInstance **)(local_14 + 0xc))->applyConfiguration(pMVar1);
       iVar10 = (this_02)->getValue();
       iVar7 = rand();
       local_20 = operator_new(0xc);
@@ -11857,8 +11815,7 @@ bool TradeEngine::performUpgradePod(int param_1)
     pcVar6 = pcVar6 + 1;
   } while (cVar1 != '\0');
   ghidra::str::assign(local_30,pcVar2,(int)pcVar6 - (int)(pcVar2 + 1));
-  BankAccount::addTransaction
-            (*(BankAccount **)(g_gameData + 0x124),extraout_ECX,
+  (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX,
              -(int)(&goodContainmentOptionCost)[param_1]);
   iVar3 = *(int *)((char *)this + 0x114);
   this_00 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
@@ -12324,7 +12281,7 @@ LAB_00496747:
       }
       bVar3 = ghidra::lib::_Traits_equal___x28_x29((char *)ppppcVar8,local_20,pcVar5,unaff_EDI);
       if (((!bVar3) ||
-          (bVar3 = cocos2d::Color3B::operator!=((Color3B *)(pHVar13 + 0x16),(Color3B *)&local_4c),
+          (bVar3 = ((Color3B *)(pHVar13 + 0x16))->operator!=((Color3B *)&local_4c),
           iVar2 = local_54, ppppcVar11 = (char ****)local_30[0], bVar3)) ||
          ((*(int *)(*(int *)local_50 + 0x50 + local_54) != -999 ||
           (*(char *)(*(int *)local_50 + 0x5e + local_54) != '\0')))) goto LAB_00496722;
@@ -12736,7 +12693,7 @@ LAB_00496df2:
     }
     bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)ppppcVar7,local_20,pcVar4,unaff_EDI);
     if (((bVar2) &&
-        (bVar2 = cocos2d::Color3B::operator!=((Color3B *)(piVar12 + 0x16),(Color3B *)&local_4c),
+        (bVar2 = ((Color3B *)(piVar12 + 0x16))->operator!=((Color3B *)&local_4c),
         iVar13 = local_50, uVar15 = local_1c, ppppcVar10 = (char ****)local_30[0], !bVar2)) &&
        ((*(int *)(*(int *)local_54 + 0x50 + local_50) == -999 &&
         (*(char *)(*(int *)local_54 + 0x5e + local_50) == '\0')))) {
@@ -13163,7 +13120,7 @@ LAB_00497ad0:
         bVar4 = ghidra::lib::_Traits_equal___x28_x29((char *)ppppcVar10,local_20,pcVar6,unaff_EDI);
         if (!bVar4) goto LAB_00497ad0;
         pCVar11 = (Color3B *)cocos2d::Color3B::Color3B((Color3B *)((int)&local_60 + 1),'@','@','@');
-        bVar4 = cocos2d::Color3B::operator!=((Color3B *)(puVar20 + 0x16),pCVar11);
+        bVar4 = ((Color3B *)(puVar20 + 0x16))->operator!=(pCVar11);
         uVar18 = local_4c;
         ppppcVar15 = (char ****)local_30[0];
         if (((bVar4) || (*(int *)(local_4c + 0x50 + *(int *)local_58) != -999)) ||
@@ -13280,8 +13237,7 @@ LAB_00497ad0:
             }
             bVar4 = ghidra::lib::_Traits_equal___x28_x29((char *)ppppcVar10,local_20,pcVar6,unaff_EDI);
             if (((bVar4) &&
-                (bVar4 = cocos2d::Color3B::operator!=
-                                   ((Color3B *)(puVar20 + 0x16),(Color3B *)&local_50),
+                (bVar4 = ((Color3B *)(puVar20 + 0x16))->operator!=((Color3B *)&local_50),
                 piVar12 = local_54, uVar18 = local_1c, ppppcVar15 = (char ****)local_30[0], !bVar4))
                && ((*(int *)((int)local_54 + *(int *)local_58 + 0x50) == -999 &&
                    (*(char *)((int)local_54 + *(int *)local_58 + 0x5e) == '\0')))) {
@@ -14752,7 +14708,7 @@ LAB_00499b7c:
           }
           uStack_78 = 0x499ad7;
           pCVar6 = (Color3B *)cocos2d::Color3B::Color3B(local_57,'@','@',0x80);
-          bVar1 = cocos2d::Color3B::operator!=((Color3B *)(puVar12 + 0x16),pCVar6);
+          bVar1 = ((Color3B *)(puVar12 + 0x16))->operator!=(pCVar6);
           if (((bVar1) || (*(int *)(iVar7 + 0x50 + *(int *)local_50) != -999)) ||
              (*(char *)(iVar7 + 0x5e + *(int *)local_50) != '\0')) goto LAB_00499b56;
           // [seh] local_8._0_1_ = 0xff;
@@ -15383,8 +15339,7 @@ void TradeEngine::getCargoViewText()
     }
     else {
       puVar2 = (undefined4 *)
-               CargoHold::describePod
-                         (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),(int)local_2c,
+               (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->describePod((int)local_2c,
                           SUB41(*(undefined4 *)((char *)this + 0xf0),0));
       // [seh] local_8 = 9;
       if (0xf < (uint)puVar2[5]) {
@@ -15907,7 +15862,7 @@ LAB_0049b24c:
       bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)ppppppcVar7,local_20,pcVar4,unaff_EDI);
       if (!bVar2) goto LAB_0049b22c;
       pCVar8 = (Color3B *)cocos2d::Color3B::Color3B(local_5b,'@','@',' ');
-      bVar2 = cocos2d::Color3B::operator!=((Color3B *)(puVar17 + 0x16),pCVar8);
+      bVar2 = ((Color3B *)(puVar17 + 0x16))->operator!=(pCVar8);
       iVar18 = local_4c;
       uVar14 = local_1c;
       ppppppcVar11 = (char ******)local_30[0];
