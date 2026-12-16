@@ -269,7 +269,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
     local_88[0] = (std::string)0x0;
     ghidra::str::assign(local_88,"draghook",8);
     (pWVar1)->getOption(local_70);
-    SVar10 = getShipCommandType();
+    SVar10 = getShipCommandType(*(std::string *)(local_88));
     *(ShipCommand *)((char *)this_ + 0x45c) = SVar10;
   }
   local_70[0] = (std::string)0x0;

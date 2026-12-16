@@ -1257,7 +1257,7 @@ LAB_00551ac3:
             operator_delete(ppppuVar8,pnVar13);
           }
           ghidra::str::ctor(local_5c,(std::string *)param_3);
-          pSVar11 = (ShipMechanics *)getHullLocationForString();
+          pSVar11 = (ShipMechanics *)getHullLocationForString(*(std::string *)(local_5c));
           ghidra::any_singleton();
           local_50 = (ShipMechanics *)0x551a34;
           iVar7 = ((ShipMechanics *)g_gameData)->hullRepairCost(*(Ship **)(g_gameData + 0xd0),
@@ -1531,7 +1531,7 @@ void Screen_UpgradeTerminal::cmd_Pods(char param_1, int param_3, int param_4)
             }
             ghidra::str::ctor
                       ((std::string *)&local_58,(std::string *)(param_3 + 0x18));
-            GVar7 = getContainmentOption();
+            GVar7 = getContainmentOption(*(std::string *)(&local_58));
             pcVar5 = (char *)(param_3 + 0x30);
             if (0xf < *(uint *)(param_3 + 0x44)) {
               pcVar5 = *(char **)pcVar5;

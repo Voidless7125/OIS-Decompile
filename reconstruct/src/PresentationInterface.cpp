@@ -571,7 +571,7 @@ void PresentationInterface::configureSoundForShip()
     }
     ghidra::str::ctor
               ((std::string *)&stack0xffffffc8,(std::string *)(iVar1 + 0xa8));
-    SVar3 = getSound();
+    SVar3 = getSound(*(std::string *)(&stack0xffffffc8));
     (*(SoundEngine **)((char *)this + 0x2e0))->addSound(4, SVar3, -1, true, true, 1.0);
   }
   return;

@@ -320,7 +320,7 @@ LAB_004a21d2:
           *(undefined4 *)this = 5;
 LAB_004a2210:
           ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
-          CVar10 = comparisonFromString();
+          CVar10 = comparisonFromString(*(std::string *)(abStack_b4));
           *(ComparisonCheckType *)((char *)this + 4) = CVar10;
           goto LAB_004a23a5;
         }
@@ -340,7 +340,7 @@ LAB_004a2210:
         if (bVar2) {
           *(undefined4 *)this = 3;
           ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
-          CVar10 = comparisonFromString();
+          CVar10 = comparisonFromString(*(std::string *)(abStack_b4));
           *(ComparisonCheckType *)((char *)this + 4) = CVar10;
           pbVar13 = (std::string *)local_44;
           if (0xf < local_30) {
@@ -353,7 +353,7 @@ LAB_004a2210:
           if (bVar2) {
             *(undefined4 *)this = 7;
             ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
-            CVar10 = comparisonFromString();
+            CVar10 = comparisonFromString(*(std::string *)(abStack_b4));
             *(ComparisonCheckType *)((char *)this + 4) = CVar10;
             ghidra::lib::basic_string__operator_x3d(pbVar13,(std::string *)local_44);
             goto LAB_004a21d2;
@@ -379,14 +379,14 @@ LAB_004a2210:
           if (bVar2) {
             *(undefined4 *)this = 10;
             ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
-            CVar10 = comparisonFromString();
+            CVar10 = comparisonFromString(*(std::string *)(abStack_b4));
             *(ComparisonCheckType *)((char *)this + 4) = CVar10;
             ghidra::lib::basic_string__operator_x3d(pbVar13,(std::string *)local_2c);
           }
           else {
             *(undefined4 *)this = 4;
             ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
-            CVar10 = comparisonFromString();
+            CVar10 = comparisonFromString(*(std::string *)(abStack_b4));
             ppppuVar7 = local_2c;
             if (0xf < local_18) {
               ppppuVar7 = (undefined4 ****)local_2c[0];

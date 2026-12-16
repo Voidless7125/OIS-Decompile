@@ -3365,14 +3365,14 @@ void RoomObject::setCharacter(int param_2, void * param_3)
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
     if (!bVar2) {
       ghidra::str::ctor(abStack_48,(std::string *)(pCVar7 + 0x74));
-      CVar8 = getCharacterEyeState();
+      CVar8 = getCharacterEyeState(*(std::string *)(abStack_48));
       *(CharacterEyeState *)(*(int *)(*(int *)((char *)this + 0x100) + 0x1c) + 0x58) = CVar8;
     }
     uStack_3c = 0x53e82f;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
     if (!bVar2) {
       ghidra::str::ctor(abStack_48,(std::string *)(pCVar7 + 0x5c));
-      CVar9 = getCharacterMouthState();
+      CVar9 = getCharacterMouthState(*(std::string *)(abStack_48));
       *(CharacterMouthState *)(*(int *)(*(int *)((char *)this + 0x100) + 0x1c) + 0x54) = CVar9;
     }
   }

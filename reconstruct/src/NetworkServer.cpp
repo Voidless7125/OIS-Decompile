@@ -5147,7 +5147,7 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
   local_14 = pcVar2;
   ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)&param_3)
   ;
-  firstWordSeparated();
+  firstWordSeparated(*(std::string *)(&stack0xffffff6c));
   // [seh] local_8._0_1_ = 1;
   local_1c = 0;
   local_18 = 0xf;

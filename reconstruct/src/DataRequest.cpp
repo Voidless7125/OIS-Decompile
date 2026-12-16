@@ -43,7 +43,7 @@ DataRequest::DataRequest(undefined4 param_2, int param_3, void * param_4)
   if (param_3 == 0) {
     puVar9 = puVar2;
     ghidra::str::ctor(abStack_6c,(std::string *)&param_4);
-    getShipCheckDataType();
+    getShipCheckDataType(*(std::string *)(abStack_6c));
     pfVar3 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)puVar9);
     // [seh] local_8 = 3;
     ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 8),pfVar3);
@@ -73,7 +73,7 @@ DataRequest::DataRequest(undefined4 param_2, int param_3, void * param_4)
     }
     puVar9 = puVar2;
     ghidra::str::ctor(abStack_6c,(std::string *)&param_4);
-    getShipDataType();
+    getShipDataType(*(std::string *)(abStack_6c));
     pfVar3 = (ghidra::lib::function_t *)ShipNumericalData::getDataFunction((ShipDataType)puVar9);
     // [seh] local_8 = 5;
     ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 0x30),pfVar3);

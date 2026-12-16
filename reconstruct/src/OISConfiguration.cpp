@@ -776,7 +776,7 @@ LAB_004b1800:
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("difficulty",10,(char *)ppvVar20,(uint)pcVar21);
         if (bVar4) {
           ghidra::str::ctor(abStack_20f0,(std::string *)(iVar15 + 0x18));
-          difficulty = getDifficulty();
+          difficulty = getDifficulty(*(std::string *)(abStack_20f0));
           debugPrint("GAME","Configuration::difficulty = \'%s\'");
           uVar10 = currentResolution;
           goto LAB_004b2907;
@@ -979,7 +979,7 @@ LAB_004b23c2:
                             local_201c = 0;
                             ghidra::str::ctor
                                       ((std::string *)&stack0xffffdf0c,local_207c);
-                            SVar9 = getShipCommandType();
+                            SVar9 = getShipCommandType(*(std::string *)(&stack0xffffdf0c));
                             pIVar11 = ghidra::any_singleton();
                             (pIVar11)->setOption(SVar9, KVar18);
                             uStack_20ec = 0x4b242d;

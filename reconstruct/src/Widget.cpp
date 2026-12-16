@@ -513,7 +513,7 @@ void Widget::unpackExistFunction(std::string hg_pdb_p0)
   iVar3 = (local_48 - (int)local_4c) / 0x18;
   if (iVar3 == 1) {
     ghidra::str::ctor(abStack_70,local_4c);
-    getShipCheckDataType();
+    getShipCheckDataType(*(std::string *)(abStack_70));
     pfVar2 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)puVar1);
     // [seh] local_8._0_1_ = 2;
     ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 0xd0),pfVar2);
@@ -524,7 +524,7 @@ void Widget::unpackExistFunction(std::string hg_pdb_p0)
   }
   else if (iVar3 == 2) {
     ghidra::str::ctor(abStack_70,local_4c);
-    getShipCheckDataType();
+    getShipCheckDataType(*(std::string *)(abStack_70));
     pfVar2 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)puVar1);
     // [seh] local_8._0_1_ = 4;
     ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 0xd0),pfVar2);

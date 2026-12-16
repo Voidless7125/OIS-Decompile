@@ -1213,7 +1213,7 @@ void TabletManager::selectElement()
         bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,unaff_EDI,unaff_ESI);
         if (!bVar2) {
           ghidra::str::ctor(abStack_38,(std::string *)(iVar13 + 0x24));
-          CVar5 = getCharacterEyeState();
+          CVar5 = getCharacterEyeState(*(std::string *)(abStack_38));
           *(CharacterEyeState *)(*(int *)((char *)this + 0x10) + 0x58) = CVar5;
           local_c = *(int *)((char *)this + 0x24);
           local_10 = *(TabletManager **)((char *)this + 0x28);
@@ -1222,7 +1222,7 @@ void TabletManager::selectElement()
         if (!bVar2) {
           ghidra::str::ctor
                     (abStack_38,(std::string *)(*(int *)(local_10 + local_c * 4) + 0xc));
-          CVar6 = getCharacterMouthState();
+          CVar6 = getCharacterMouthState(*(std::string *)(abStack_38));
           *(CharacterMouthState *)(*(int *)((char *)this + 0x10) + 0x54) = CVar6;
           local_c = *(int *)((char *)this + 0x24);
           local_10 = *(TabletManager **)((char *)this + 0x28);
@@ -1841,14 +1841,14 @@ void TabletManager::setElement(int param_1)
           if (!bVar2) {
             ghidra::str::ctor
                       ((std::string *)&uStack_80,(std::string *)(piVar1 + 9));
-            CVar5 = getCharacterEyeState();
+            CVar5 = getCharacterEyeState(*(std::string *)(&uStack_80));
             *(CharacterEyeState *)(*(int *)((char *)this + 0x10) + 0x58) = CVar5;
           }
           bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar3,(uint)unaff_EDI);
           if (!bVar2) {
             ghidra::str::ctor
                       ((std::string *)&uStack_80,(std::string *)(piVar1 + 3));
-            CVar6 = getCharacterMouthState();
+            CVar6 = getCharacterMouthState(*(std::string *)(&uStack_80));
             *(CharacterMouthState *)(*(int *)((char *)this + 0x10) + 0x54) = CVar6;
           }
           local_20 = 0;

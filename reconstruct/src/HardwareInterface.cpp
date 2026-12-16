@@ -297,7 +297,7 @@ void HardwareInterface::runSyncLogic(float param_1)
           bVar4 = ghidra::lib::_Traits_equal___x28_x29("CMD",3,(char *)pfVar5,(uint)unaff_EDI);
           if (bVar4) {
             ghidra::str::ctor((std::string *)&uStack_124,local_8c[0]);
-            getShipCommandType();
+            getShipCommandType(*(std::string *)(&uStack_124));
             ShipInterface::getShipCommandFunction((ShipCommand)pfVar5);
             local_50 = (ghidra::lib::_Func_impl_no_alloc_t *)0x0;
             // [seh] local_8._0_1_ = 4;
