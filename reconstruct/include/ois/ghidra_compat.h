@@ -265,6 +265,21 @@ using ghidra::Singleton;
 // Ghidra's type for "some function": any arguments, any result.
 typedef ghidra::any_value code(...);
 
+// Ghidra prints the address of a non-static member function as its bare name
+// (`local_34 = onMouseDown;`) where the binary stored the code address in a
+// `code *` slot.  A C-style cast from a member-function pointer to `code *` is
+// ill-formed, so bridge it: on the MSVC 32-bit ABI such a pointer is just the
+// code address (single inheritance), and under the Itanium ABI used by this
+// check its first word is that address.
+namespace ghidra {
+template <class F>
+inline code *member_code(F f) {
+    union { F mf; code *fp; } u;
+    u.mf = f;
+    return u.fp;
+}
+}  // namespace ghidra
+
 // ---- Ghidra p-code piece accesses on scalar locals -------------------------
 // When the original code took a scalar apart with p-code PIECE ops, Ghidra keeps
 // the local's storage but renders every access as a "piece" member:

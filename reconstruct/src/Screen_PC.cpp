@@ -70,7 +70,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   uStack_f4 = 0x546ee9;
   ghidra::str::assign(local_e8,"Tribalt Precision",0x11);
   local_114 = std::_Func_impl_no_alloc<>::vftable;
-  local_110 = cmd_Email;
+  local_110 = ghidra::member_code(&Screen_PC::cmd_Email);
   // [seh] local_8 = 5;
   local_11c = 0;
   local_118 = 0xf;
@@ -99,7 +99,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   uStack_f4 = 0x546fdb;
   ghidra::str::assign(local_e8,"Tribalt Precision",0x11);
   local_114 = std::_Func_impl_no_alloc<>::vftable;
-  local_110 = cmd_News;
+  local_110 = ghidra::member_code(&Screen_PC::cmd_News);
   // [seh] local_8 = 9;
   local_11c = 0;
   local_118 = 0xf;
@@ -128,7 +128,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   uStack_f4 = 0x5470cd;
   ghidra::str::assign(local_e8,"Ventarii",8);
   local_114 = std::_Func_impl_no_alloc<>::vftable;
-  local_110 = cmd_DEL;
+  local_110 = ghidra::member_code(&Screen_PC::cmd_DEL);
   // [seh] local_8 = 0xd;
   local_11c = 0;
   local_118 = 0xf;
@@ -157,7 +157,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   uStack_f4 = 0x5471bf;
   ghidra::str::assign(local_e8,"Ventarii",8);
   local_114 = std::_Func_impl_no_alloc<>::vftable;
-  local_110 = (code *)cmd_DIR;
+  local_110 = ghidra::member_code(&Screen_PC::cmd_DIR);
   // [seh] local_8 = 0x11;
   local_11c = 0;
   local_118 = 0xf;
@@ -186,7 +186,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   uStack_f4 = 0x5472b1;
   ghidra::str::assign(local_e8,"Ventarii",8);
   local_114 = std::_Func_impl_no_alloc<>::vftable;
-  local_110 = cmd_VIEW;
+  local_110 = ghidra::member_code(&Screen_PC::cmd_VIEW);
   // [seh] local_8 = 0x15;
   local_11c = 0;
   local_118 = 0xf;
@@ -280,14 +280,14 @@ void Screen_PC::configure()
     iVar3 = (int)(new ((void *)(local_1a0)) TerminalEngine());
     *(int *)((char *)this + 0x30) = iVar3;
   }
-  local_1a8 = executeCommand;
+  local_1a8 = ghidra::member_code(&Screen_PC::executeCommand);
   local_1a0 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(iVar3 + 0x18),(ghidra::lib::_Binder_t *)&local_1a8);
-  local_1a4 = (code *)updateScreenCall;
+  local_1a4 = ghidra::member_code(&Screen_PC::updateScreenCall);
   local_1a0 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x30) + 0x68),(ghidra::lib::_Binder_t *)&local_1a4)
   ;
-  local_1a8 = addString;
+  local_1a8 = ghidra::member_code(&Screen_PC::addString);
   local_1a0 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x30) + 0x40),(ghidra::lib::_Binder_t *)&local_1a8)
   ;
@@ -304,7 +304,7 @@ void Screen_PC::configure()
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     *(int *)((char *)this + 0x2c) = iVar3;
   }
-  local_1a4 = (code *)renderBottomLine;
+  local_1a4 = ghidra::member_code(&Screen_PC::renderBottomLine);
   *(int *)(*(int *)((char *)this + 0x40) + 100) = iVar3;
   local_1a0 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e

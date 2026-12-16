@@ -87,10 +87,10 @@ void Screen_WeaponTerminal::configure()
   local_1e4 = (TerminalEngine *)operator_new(0xa8);
   iVar3 = (int)(new ((void *)(local_1e4)) TerminalEngine());
   *(int *)((char *)this + 0x24) = iVar3;
-  local_1ec = executeCommand;
+  local_1ec = ghidra::member_code(&Screen_WeaponTerminal::executeCommand);
   local_1e4 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(iVar3 + 0x18),(ghidra::lib::_Binder_t *)&local_1ec);
-  local_1e8 = (code *)updateScreenCall;
+  local_1e8 = ghidra::member_code(&Screen_WeaponTerminal::updateScreenCall);
   local_1e4 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x24) + 0x68),(ghidra::lib::_Binder_t *)&local_1e8)
   ;
@@ -105,7 +105,7 @@ void Screen_WeaponTerminal::configure()
   renderBottomLine();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
   ppuStack_234 = std::_Func_impl_no_alloc<>::vftable;
-  pcStack_230 = cmd_List;
+  pcStack_230 = ghidra::member_code(&Screen_WeaponTerminal::cmd_List);
   uStack_22c._0_2_ = SUB42(local_1e8,0);
   // [seh] local_8._0_1_ = 4;
   uStack_23c = 0;
@@ -127,7 +127,7 @@ void Screen_WeaponTerminal::configure()
   ((Command *)local_54)->~Command();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
   ppuStack_234 = std::_Func_impl_no_alloc<>::vftable;
-  pcStack_230 = cmd_Info;
+  pcStack_230 = ghidra::member_code(&Screen_WeaponTerminal::cmd_Info);
   uStack_22c._0_2_ = SUB42(local_1e8,0);
   // [seh] local_8._0_1_ = 6;
   uStack_23c = 0;
@@ -149,7 +149,7 @@ void Screen_WeaponTerminal::configure()
   ((Command *)local_54)->~Command();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
   ppuStack_234 = std::_Func_impl_no_alloc<>::vftable;
-  pcStack_230 = (code *)cmd_Inventory;
+  pcStack_230 = ghidra::member_code(&Screen_WeaponTerminal::cmd_Inventory);
   uStack_22c._0_2_ = SUB42(local_1e8,0);
   // [seh] local_8._0_1_ = 8;
   uStack_23c = 0;
@@ -171,7 +171,7 @@ void Screen_WeaponTerminal::configure()
   ((Command *)local_54)->~Command();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
   ppuStack_234 = std::_Func_impl_no_alloc<>::vftable;
-  pcStack_230 = cmd_Buy;
+  pcStack_230 = ghidra::member_code(&Screen_WeaponTerminal::cmd_Buy);
   uStack_22c._0_2_ = SUB42(local_1e8,0);
   // [seh] local_8._0_1_ = 10;
   uStack_23c = 0;

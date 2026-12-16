@@ -675,7 +675,7 @@ void ServerPresentationInterface::configureMenus()
   local_28 = (ServerMenu *)local_ac;
   local_88 = (undefined1 *)local_ac;
   local_ac[0] = std::_Func_impl_no_alloc<>::vftable;
-  local_a4 = forceStart;
+  local_a4 = ghidra::member_code(&ServerPresentationInterface::forceStart);
   local_a0 = 0;
   local_98 = local_14;
   // [seh] local_8._0_1_ = 9;
@@ -701,7 +701,7 @@ void ServerPresentationInterface::configureMenus()
   local_28 = (ServerMenu *)local_ac;
   local_88 = (undefined1 *)local_ac;
   local_ac[0] = std::_Func_impl_no_alloc<>::vftable;
-  local_a4 = quit;
+  local_a4 = ghidra::member_code(&ServerPresentationInterface::quit);
   local_a0 = 0;
   local_98 = local_14;
   // [seh] local_8._0_1_ = 0xc;
@@ -755,7 +755,7 @@ void ServerPresentationInterface::configureMenus()
         local_28 = (ServerMenu *)local_ac;
         local_88 = (undefined1 *)local_ac;
         local_ac[0] = std::_Func_impl_no_alloc<>::vftable;
-        local_a4 = setScenario;
+        local_a4 = ghidra::member_code(&ServerPresentationInterface::setScenario);
         local_a0 = 0;
         local_98 = pSVar3;
         // [seh] local_8._0_1_ = 0x10;
@@ -834,7 +834,7 @@ void ServerPresentationInterface::configureMenus()
     local_6c = pSVar3;
     local_88 = (undefined1 *)local_ac;
     local_ac[0] = std::_Func_impl_no_alloc<>::vftable;
-    local_a4 = setDifficulty;
+    local_a4 = ghidra::member_code(&ServerPresentationInterface::setDifficulty);
     local_a0 = 0;
     local_98 = pSVar3;
     // [seh] local_8._0_1_ = 0x17;

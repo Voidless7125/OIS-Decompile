@@ -175,21 +175,21 @@ PresentationInterface::PresentationInterface()
   (*(EventDispatcher **)(pDVar8 + 0x58))->addEventListenerWithFixedPriority(*(EventListener **)(local_1c + 0x2d8),1000);
   pEVar9 = cocos2d::EventListenerMouse::create();
   local_2c = (double)CONCAT44(local_1c,(undefined4)local_2c);
-  local_34 = onMouseDown;
+  local_34 = ghidra::member_code(&PresentationInterface::onMouseDown);
   local_30 = 0;
   *(EventListenerMouse **)(local_1c + 0x2dc) = pEVar9;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(pEVar9 + 0x70),(ghidra::lib::_Binder_t *)&local_34);
-  local_34 = onMouseUp;
+  local_34 = ghidra::member_code(&PresentationInterface::onMouseUp);
   local_30 = 0;
   local_2c = (double)CONCAT44(local_1c,(undefined4)local_2c);
   ghidra::lib::function__operator_x3d_x3c_x3e
             ((ghidra::lib::function_t *)(*(int *)(local_1c + 0x2dc) + 0x98),(ghidra::lib::_Binder_t *)&local_34);
-  local_34 = onMouseMove;
+  local_34 = ghidra::member_code(&PresentationInterface::onMouseMove);
   local_30 = 0;
   local_2c = (double)CONCAT44(local_1c,(undefined4)local_2c);
   ghidra::lib::function__operator_x3d_x3c_x3e
             ((ghidra::lib::function_t *)(*(int *)(local_1c + 0x2dc) + 0xc0),(ghidra::lib::_Binder_t *)&local_34);
-  local_34 = onMouseScroll;
+  local_34 = ghidra::member_code(&PresentationInterface::onMouseScroll);
   local_30 = 0;
   local_2c = (double)CONCAT44(local_1c,(undefined4)local_2c);
   ghidra::lib::function__operator_x3d_x3c_x3e

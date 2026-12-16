@@ -37,14 +37,14 @@ Stats::Stats()
   *(undefined4 *)((char *)this + 8) = 0;
   *(undefined ***)this = CCallback<>::vftable;
   *(Stats **)((char *)this + 0xc) = this;
-  *(code **)((char *)this + 0x10) = onUserStatsReceived;
+  *(code **)((char *)this + 0x10) = ghidra::member_code(&Stats::onUserStatsReceived);
   SteamAPI_RegisterCallback(this,0x44d,local_14);
   // [seh] local_8 = 0;
   ((char *)this)[0x18] = (byte)0x0;
   *(undefined4 *)((char *)this + 0x1c) = 0;
   *(undefined ***)((char *)this + 0x14) = CCallback<>::vftable;
   *(Stats **)((char *)this + 0x20) = this;
-  *(code **)((char *)this + 0x24) = onUserStatsStored;
+  *(code **)((char *)this + 0x24) = ghidra::member_code(&Stats::onUserStatsStored);
   SteamAPI_RegisterCallback(this + 0x14,0x44e);
   // [seh] local_8._0_1_ = 1;
   *(undefined4 *)((char *)this + 0x28) = 0;

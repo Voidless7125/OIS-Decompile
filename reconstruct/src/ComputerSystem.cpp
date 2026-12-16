@@ -1257,7 +1257,7 @@ void ComputerSystem::renderArticles(CommsData * param_1)
     pCVar5 = local_4c;
     local_48 = (MetaGameAction *)&local_ac;
     local_ac = std::_Func_impl_no_alloc<>::vftable;
-    local_a8 = selectedArticle;
+    local_a8 = ghidra::member_code(&ComputerSystem::selectedArticle);
     local_a4 = local_4d;
     local_a0 = local_4c;
     local_4c = local_c4;
@@ -1419,7 +1419,7 @@ void ComputerSystem::renderEmails(CommsData * param_1)
       pCVar5 = local_40;
       local_38 = (MetaGameAction *)&local_98;
       local_98 = std::_Func_impl_no_alloc<>::vftable;
-      local_94 = selectedEmail;
+      local_94 = ghidra::member_code(&ComputerSystem::selectedEmail);
       local_90 = local_2d;
       local_8c = local_40;
       local_40 = local_b0;
@@ -1636,7 +1636,7 @@ void ComputerSystem::renderDraft(CommsData * param_1, int param_2)
                 (this_00)->addLinef(*(char **)((char *)this + 100));
                 (*(TextEngine **)((char *)this + 100))->addBlankLine();
                 local_74 = std::_Func_impl_no_alloc<>::vftable;
-                local_70 = (code *)doneWithDraft;
+                local_70 = ghidra::member_code(&ComputerSystem::doneWithDraft);
                 // [seh] local_8 = 3;
                 local_7c = 0;
                 local_78 = 0xf;
@@ -1771,7 +1771,7 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
           ghidra::str::assign((std::string *)local_70,"** no options **",0x10);
           local_3c = (EmailManager *)&local_98;
           local_98 = std::_Func_impl_no_alloc<>::vftable;
-          local_94 = selectedDraft;
+          local_94 = ghidra::member_code(&ComputerSystem::selectedDraft);
           local_90 = ((ghidra_u4 *)&local_48)->_0_1_;
           local_8c = pCVar5;
           local_34 = local_b0;
@@ -1792,7 +1792,7 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
           ghidra::str::assign((std::string *)local_70,"** no options **",0x10);
           local_3c = (EmailManager *)&local_98;
           local_98 = std::_Func_impl_no_alloc<>::vftable;
-          local_94 = selectedDraft;
+          local_94 = ghidra::member_code(&ComputerSystem::selectedDraft);
           local_90 = ((ghidra_u4 *)&local_48)->_0_1_;
           local_8c = pCVar5;
           local_34 = local_b0;
