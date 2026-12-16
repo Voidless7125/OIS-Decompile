@@ -387,7 +387,7 @@ void UI_ComponentStorage::render()
     } while ((int)uVar8 < (int)(*(int *)((char *)this + 0x43c) * iVar5 + uVar9));
   }
   iVar5 = *(int *)this;
-  cocos2d::Size::Size(local_24,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  new (local_24) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar5 + 0xac))();
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;

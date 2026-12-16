@@ -540,7 +540,7 @@ void Screen_PC::renderBottomLine()
   
   if (((char *)this)[0x14] != (byte)0x0) {
     uStack_20 = 0x547d24;
-    cocos2d::Color3B::Color3B(local_7,0x80,0x80,'\0');
+    new (local_7) cocos2d::Color3B(0x80,0x80,'\0');
     local_2c[0] = (std::string)0x0;
     ghidra::str::assign(local_2c,"`%Press `$D`%EL again to delete email",0x25);
     (*(TextEngine **)((char *)this + 0x2c))->setBottomText();
@@ -548,7 +548,7 @@ void Screen_PC::renderBottomLine()
   }
   if (*(int *)(*(int *)((char *)this + 0x2c) + 100) == 0) {
     uStack_20 = 0x547d7d;
-    cocos2d::Color3B::Color3B(local_7,'\0','\0',0xff);
+    new (local_7) cocos2d::Color3B('\0','\0',0xff);
     puVar1 = (undefined4 *)(*(int *)((char *)this + 0x30) + 0x90);
     if (0xf < *(uint *)(*(int *)((char *)this + 0x30) + 0xa4)) {
       puVar1 = (undefined4 *)*puVar1;

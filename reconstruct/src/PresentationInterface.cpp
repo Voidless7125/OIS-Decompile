@@ -44,7 +44,7 @@ PresentationInterface::PresentationInterface()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   local_1c = this;
-  cocos2d::Layer::Layer((Layer *)this);
+  new ((Layer *)this) cocos2d::Layer();
   // [seh] local_8 = 0;
   // [vtable] *(undefined ***)this = vftable;
   *(undefined1 **)((char *)this + 0x294) = &DAT_bf800000;
@@ -89,14 +89,14 @@ PresentationInterface::PresentationInterface()
   fStack_54 = 7.606579e-39;
   new ((Vec3 *)((char *)this + 0x308)) cocos2d::Vec3(-9999.0,-9999.0,-9999.0);
   // [seh] local_8._0_1_ = 4;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x314));
+  new ((Vec3 *)((char *)this + 0x314)) cocos2d::Vec3();
   // [seh] local_8._0_1_ = 5;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 800));
+  new ((Vec3 *)((char *)this + 800)) cocos2d::Vec3();
   // [seh] local_8._0_1_ = 6;
   fStack_54 = 7.606674e-39;
   new ((Vec3 *)((char *)this + 0x32c)) cocos2d::Vec3(0.0,0.0,0.0);
   // [seh] local_8._0_1_ = 7;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x338));
+  new ((Vec3 *)((char *)this + 0x338)) cocos2d::Vec3();
   ((char *)this)[0x344] = (byte)0x0;
   *(undefined4 *)((char *)this + 0x34c) = 0;
   *(undefined4 *)((char *)this + 0x350) = 0;
@@ -122,7 +122,7 @@ PresentationInterface::PresentationInterface()
     this_00 = (ParticleEngine *)operator_new(0x288);
     // [seh] local_8._0_1_ = 0xc;
     local_14 = (PresentationInterface *)this_00;
-    cocos2d::Node::Node((Node *)this_00);
+    new ((Node *)this_00) cocos2d::Node();
     *(undefined ***)this_00 = ParticleEngine::vftable;
     *(undefined4 *)(this_00 + 0x278) = 0;
     *(undefined4 *)(this_00 + 0x27c) = 0;
@@ -1667,7 +1667,7 @@ void PresentationInterface::showRoom(int param_1)
   }
   debugPrint("GAME","Displaying room %s",pRVar10);
   (*(Room **)((char *)this_ + 0x2d4))->render((float)this_, pNVar8);
-  cocos2d::Vec3::Vec3(local_3c,(Vec3 *)(*(int *)((char *)this_ + 0x2d4) + 0x74));
+  new (local_3c) cocos2d::Vec3((Vec3 *)(*(int *)((char *)this_ + 0x2d4) + 0x74));
   // [seh] local_8 = 0;
   (local_3c)->operator*((float)&local_28);
   // [seh] local_8 = 0xffffffff;
@@ -3416,7 +3416,7 @@ void PresentationInterface::moveToCameraPos(int param_1, float param_2)
   *(undefined4 *)((char *)this + 0x328) = *(undefined4 *)((char *)this + 0x310);
   *(int *)((char *)this + 0x3b0) = param_1;
   uStack_ac = (double)CONCAT44(0x5324c8,uStack_ac);
-  cocos2d::Vec3::Vec3(local_40,(Vec3 *)(*(int *)((char *)this + 0x2d4) + 0x74));
+  new (local_40) cocos2d::Vec3((Vec3 *)(*(int *)((char *)this + 0x2d4) + 0x74));
   // [seh] local_8 = 0;
   uStack_ac = (double)CONCAT44(&local_54,0x5324ea);
   (local_40)->operator*((float)&local_54);
@@ -3621,7 +3621,7 @@ LAB_00532767:
       // [seh] local_8 = 0xffffffff;
     }
     uStack_ac = (double)CONCAT44(0x5328fd,uStack_ac);
-    cocos2d::Vec3::Vec3(local_28,(Vec3 *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0xa4) + iVar8));
+    new (local_28) cocos2d::Vec3((Vec3 *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0xa4) + iVar8));
     // [seh] local_8 = 5;
     uStack_ac = (double)CONCAT44(&local_6c,0x53291f);
     (local_28)->operator*((float)&local_6c);
@@ -4150,14 +4150,14 @@ LAB_005334b7:
       local_1c = 1.0;
     }
     puVar6 = (undefined8 *)
-             cocos2d::Vec3::Vec3(local_4c,local_1c * local_28 + *(float *)((char *)this + 0x314),
+             new (local_4c) cocos2d::Vec3(local_1c * local_28 + *(float *)((char *)this + 0x314),
                                  local_1c * local_24 + *(float *)((char *)this + 0x318),
                                  local_1c * local_20 + *(float *)((char *)this + 0x31c));
     *(undefined8 *)((char *)this + 0x2fc) = *puVar6;
     *(undefined4 *)((char *)this + 0x304) = *(undefined4 *)(puVar6 + 1);
     (local_4c)->~Vec3();
     puVar6 = (undefined8 *)
-             cocos2d::Vec3::Vec3(local_4c,local_1c * (float)local_34 + *(float *)((char *)this + 800),
+             new (local_4c) cocos2d::Vec3(local_1c * (float)local_34 + *(float *)((char *)this + 800),
                                  local_1c * local_30 + *(float *)((char *)this + 0x324),
                                  local_1c * local_2c + *(float *)((char *)this + 0x328));
     *(undefined8 *)((char *)this + 0x308) = *puVar6;
@@ -4378,7 +4378,7 @@ void PresentationInterface::runLightLogic(float param_1)
           iVar2 = *(int *)(iVar1 + 0x3c);
           if ((((iVar2 == 3) || (iVar2 == 1)) || (iVar2 == 2)) && (*(char *)(iVar1 + 0x380) == '\0')
              ) {
-            cocos2d::Color3B::Color3B((Color3B *)&local_8);
+            new ((Color3B *)&local_8) cocos2d::Color3B();
             iVar5 = *(int *)((char *)this + 0x2d4);
             piVar3 = *(int **)(*(int *)(*(int *)(iVar5 + 0x90) + uVar6 * 4) + 0x3d0);
             if (piVar3 != (int *)0x0) {
@@ -4428,7 +4428,7 @@ void PresentationInterface::runLightLogic(float param_1)
         } while (uVar6 < (uint)(*(int *)(iVar5 + 0x94) - *(int *)(iVar5 + 0x90) >> 2));
       }
       if (*(int *)((char *)this + 0x3a4) != 0) {
-        cocos2d::Color3B::Color3B((Color3B *)&local_8);
+        new ((Color3B *)&local_8) cocos2d::Color3B();
         iVar5 = *(int *)((char *)this + 0x3a4);
         if (*(int **)(iVar5 + 0x3d0) != (int *)0x0) {
           puVar4 = (undefined2 *)(**(code **)(**(int **)(iVar5 + 0x3d0) + 0x254))();

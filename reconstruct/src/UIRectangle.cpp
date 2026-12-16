@@ -27,10 +27,10 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   local_18 = this;
-  cocos2d::Node::Node((Node *)this);
+  new ((Node *)this) cocos2d::Node();
   // [seh] local_8 = 0;
   // [vtable] *(undefined ***)this = vftable;
-  cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0x288));
+  new ((Color3B *)((char *)this + 0x288)) cocos2d::Color3B();
   pSVar1 = (Size *)new ((Size *)&local_20) cocos2d::Size((float)param_1,(float)param_2);
   ((Node *)this)->setContentSize(*pSVar1);
   local_48 = (float)((uint)local_48 & 0xffffff00);

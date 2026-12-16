@@ -173,7 +173,7 @@ void UI_PowerScreen::render()
   }
   **(undefined1 **)((char *)this + 0x288) = 1;
   iVar2 = *(int *)this;
-  uVar1 = cocos2d::Size::Size(aSStack_10,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4)
+  uVar1 = new (aSStack_10) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4)
                              );
   (**(code **)(iVar2 + 0xac))(uVar1);
   return;

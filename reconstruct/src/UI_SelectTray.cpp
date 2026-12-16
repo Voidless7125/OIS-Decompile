@@ -396,7 +396,7 @@ LAB_00585757:
   (**(code **)(iVar12 + 0x48))();
   (**(code **)(*(int *)this + 0x108))();
   iVar12 = *(int *)this;
-  cocos2d::Size::Size(local_48,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  new (local_48) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar12 + 0xac))();
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;

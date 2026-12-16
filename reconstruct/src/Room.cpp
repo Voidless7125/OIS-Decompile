@@ -102,13 +102,13 @@ void Room::render(float param_1, Node * param_2)
       iVar9 = local_18 * 4;
       local_20 = *(Vec3 **)(*(int *)(iVar9 + iVar7) + 900);
       if (-1 < (int)local_20) {
-        cocos2d::Vec3::Vec3(local_48,(Vec3 *)(*(int *)(iVar9 + iVar7) + 0x3c4));
+        new (local_48) cocos2d::Vec3((Vec3 *)(*(int *)(iVar9 + iVar7) + 0x3c4));
         // [seh] local_8 = 0;
-        cocos2d::Vec3::Vec3(local_38,(Vec3 *)(*(int *)(*(int *)(pRVar10 + 0x90) + iVar9) + 0x3b8));
+        new (local_38) cocos2d::Vec3((Vec3 *)(*(int *)(*(int *)(pRVar10 + 0x90) + iVar9) + 0x3b8));
         // [seh] local_8 = 2;
-        cocos2d::Vec3::Vec3(local_64,local_38);
+        new (local_64) cocos2d::Vec3(local_38);
         // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-        cocos2d::Vec3::Vec3(local_58,local_48);
+        new (local_58) cocos2d::Vec3(local_48);
         local_4c = local_20;
         (*pcVar8)();
         (*pcVar8)();
@@ -122,7 +122,7 @@ void Room::render(float param_1, Node * param_2)
           local_20 = pVVar2;
           new (pVVar2) cocos2d::Vec3(local_64);
           // [seh] local_8 = CONCAT31(local_8._1_3_,5);
-          cocos2d::Vec3::Vec3(pVVar2 + 0xc,local_58);
+          new (pVVar2 + 0xc) cocos2d::Vec3(local_58);
           *(Vec3 **)(pVVar2 + 0x18) = local_4c;
           *(int *)(pRVar10 + 0xa8) = *(int *)(pRVar10 + 0xa8) + 0x1c;
         }
@@ -525,15 +525,15 @@ RoomObject * Room::getObjectClickedOn(float param_2, float param_3)
     // [seh] ExceptionList = local_10;
     return (RoomObject *)0x0;
   }
-  cocos2d::Vec3::Vec3(local_50,param_2,param_3,-1.0);
+  new (local_50) cocos2d::Vec3(param_2,param_3,-1.0);
   // [seh] local_8._0_1_ = 1;
-  cocos2d::Vec3::Vec3(local_38);
+  new (local_38) cocos2d::Vec3();
   // [seh] local_8._0_1_ = 2;
-  cocos2d::Vec3::Vec3(local_44,param_2,param_3,1.0);
+  new (local_44) cocos2d::Vec3(param_2,param_3,1.0);
   // [seh] local_8._0_1_ = 3;
-  cocos2d::Vec3::Vec3(local_2c);
+  new (local_2c) cocos2d::Vec3();
   // [seh] local_8._0_1_ = 4;
-  cocos2d::Size::Size(local_20,&OSInterface::designSize);
+  new (local_20) cocos2d::Size(&OSInterface::designSize);
   pVVar4 = local_38;
   pVVar11 = local_50;
   pSVar10 = local_20;
@@ -636,15 +636,15 @@ std::string * Room::getObjectTooltipText(undefined4 param_1, std::string * param
     ghidra::str::assign(param_2,"",0);
   }
   else {
-    cocos2d::Vec3::Vec3(local_54,param_3,param_4,-1.0);
+    new (local_54) cocos2d::Vec3(param_3,param_4,-1.0);
     // [seh] local_8._0_1_ = 1;
-    cocos2d::Vec3::Vec3(local_3c);
+    new (local_3c) cocos2d::Vec3();
     // [seh] local_8._0_1_ = 2;
-    cocos2d::Vec3::Vec3(local_48,param_3,param_4,1.0);
+    new (local_48) cocos2d::Vec3(param_3,param_4,1.0);
     // [seh] local_8._0_1_ = 3;
-    cocos2d::Vec3::Vec3(local_30);
+    new (local_30) cocos2d::Vec3();
     // [seh] local_8._0_1_ = 4;
-    cocos2d::Size::Size(local_24,&OSInterface::designSize);
+    new (local_24) cocos2d::Size(&OSInterface::designSize);
     pVVar4 = local_3c;
     pVVar13 = local_54;
     pSVar12 = local_24;

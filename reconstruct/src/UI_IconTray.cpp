@@ -316,7 +316,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
   populateListData((ShipDataInputType)puVar7,unaff_EDI);
   (**(code **)(*(int *)this_ + 0x294))();
 LAB_0056b694:
-  pSVar13 = (Size *)cocos2d::Size::Size(local_48,(float)*(int *)((char *)this_ + 0x2a0),
+  pSVar13 = (Size *)new (local_48) cocos2d::Size((float)*(int *)((char *)this_ + 0x2a0),
                                         (float)*(int *)((char *)this_ + 0x2a4));
   ((Node *)this_)->setContentSize(*pSVar13);
   // [seh] ExceptionList = local_10;
@@ -614,7 +614,7 @@ void UI_IconTray::render()
         (**(code **)(iVar17 + 0x3c))();
         pAVar9 = local_30;
         iVar17 = *(int *)local_30;
-        cocos2d::Color3B::Color3B(local_b7,' ',' ',' ');
+        new (local_b7) cocos2d::Color3B(' ',' ',' ');
         (**(code **)(iVar17 + 0x25c))();
         (**(code **)(*(int *)pAVar9 + 0x48))();
         pUVar22 = local_3c;
@@ -671,7 +671,7 @@ void UI_IconTray::render()
           }
           ((Texture2D *)local_38)->setTexParameters(p_Var8);
           iVar17 = *(int *)pSVar13;
-          cocos2d::Size::Size(local_b4,(float)*(int *)(pUVar22 + 0x444),
+          new (local_b4) cocos2d::Size((float)*(int *)(pUVar22 + 0x444),
                               (float)*(int *)(pUVar22 + 0x448));
           (**(code **)(iVar17 + 0xac))();
           pAVar9 = local_34;
@@ -682,7 +682,7 @@ void UI_IconTray::render()
           // [seh] local_8 = 0xffffffff;
           (**(code **)(*(int *)pAVar9 + 0x48))();
           iVar17 = *(int *)pAVar9;
-          cocos2d::Color3B::Color3B(local_bd,'\0',0xff,0xbf);
+          new (local_bd) cocos2d::Color3B('\0',0xff,0xbf);
           (**(code **)(iVar17 + 0x25c))();
           pAVar9 = local_34;
           (**(code **)(*(int *)pUVar22 + 0x108))();
@@ -929,7 +929,7 @@ LAB_0056c771:
           ghidra::str::assign((std::string *)&stack0xffffff00,"white.png",9);
           local_30 = (AnimationFrames *)loadSprite();
           iVar17 = *(int *)local_30;
-          cocos2d::Color3B::Color3B(local_c0,'\0','\0','\0');
+          new (local_c0) cocos2d::Color3B('\0','\0','\0');
           (**(code **)(iVar17 + 0x25c))();
           iVar17 = *(int *)local_30;
           iVar7 = (**(code **)(iVar17 + 0xb0))();
@@ -983,7 +983,7 @@ LAB_0056c771:
         pSVar4 = loadSprite();
         iVar17 = *(int *)pSVar4;
         local_30 = (AnimationFrames *)pSVar4;
-        cocos2d::Color3B::Color3B(local_ba,'\0','\0','\0');
+        new (local_ba) cocos2d::Color3B('\0','\0','\0');
         (**(code **)(iVar17 + 0x25c))();
         iVar17 = *(int *)pSVar4;
         iVar7 = (**(code **)(iVar17 + 0xb0))();
@@ -1042,7 +1042,7 @@ LAB_0056cc59:
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)pSVar13 + 0x48))();
   iVar17 = *(int *)pSVar13;
-  cocos2d::Size::Size(local_b4,12.0,12.0);
+  new (local_b4) cocos2d::Size(12.0,12.0);
   (**(code **)(iVar17 + 0xac))();
   pAVar9 = local_30;
   (**(code **)(*(int *)pUVar22 + 0x10c))();
@@ -1159,7 +1159,7 @@ LAB_0056d0b3:
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)pAVar9 + 0x48))();
   iVar17 = *(int *)pAVar9;
-  cocos2d::Size::Size(local_b4,12.0,12.0);
+  new (local_b4) cocos2d::Size(12.0,12.0);
   (**(code **)(iVar17 + 0xac))();
   (**(code **)(*(int *)pUVar22 + 0x10c))();
   ppAVar11 = *(AnimationFrames ***)(pUVar22 + 0x484);

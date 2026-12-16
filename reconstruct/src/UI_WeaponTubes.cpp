@@ -413,7 +413,7 @@ LAB_005902ef:
               pCVar9 = local_13;
             }
             iVar8 = *(int *)pSVar5;
-            cocos2d::Color3B::Color3B(pCVar9,(uchar)bVar12,uVar13,uVar14);
+            new (pCVar9) cocos2d::Color3B((uchar)bVar12,uVar13,uVar14);
             (**(code **)(iVar8 + 0x25c))();
           }
           ghidra::str::assign((std::string *)&stack0xffffff7c,"white.png",9);
@@ -445,7 +445,7 @@ LAB_005902ef:
             pCVar9 = local_1c;
           }
           iVar8 = *(int *)pSVar5;
-          cocos2d::Color3B::Color3B(pCVar9,uVar13,(uchar)bVar12,uVar14);
+          new (pCVar9) cocos2d::Color3B(uVar13,(uchar)bVar12,uVar14);
           (**(code **)(iVar8 + 0x25c))();
           (**(code **)(*(int *)local_28 + 0x10c))();
           ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);

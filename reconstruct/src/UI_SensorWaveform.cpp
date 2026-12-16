@@ -166,7 +166,7 @@ void UI_SensorWaveform::render()
       **(undefined1 **)((char *)this + 0x288) = 1;
       iVar1 = *(int *)this;
       fStack_88 = 8.134654e-39;
-      cocos2d::Size::Size(local_34,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+      new (local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
       (**(code **)(iVar1 + 0xac))();
     }
   }
@@ -430,7 +430,7 @@ LAB_00589921:
           this_00 = local_21d;
         }
       }
-      cocos2d::Color3B::Color3B(this_00,uVar13,(uchar)bVar14,uVar15);
+      new (this_00) cocos2d::Color3B(uVar13,(uchar)bVar14,uVar15);
       (**(code **)(iVar11 + 0x25c))();
       pUVar3 = local_204;
       (**(code **)(*(int *)local_204 + 0x108))(pSVar7);

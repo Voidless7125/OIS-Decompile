@@ -103,7 +103,7 @@ LAB_0056f6ea:
   changedMenu();
   *(undefined4 *)((char *)this + 0x430) = 0;
   updateButtonSelected();
-  pSVar5 = (Size *)cocos2d::Size::Size(local_20,(float)*(int *)((char *)this + 0x2a0),
+  pSVar5 = (Size *)new (local_20) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
   ((Node *)this)->setContentSize(*pSVar5);
   specialDataCheckFunction(0.0);
@@ -1266,7 +1266,7 @@ void UI_Menu::changedMenu()
         *(float *)(pAVar8 + 0x28) = (float)((*(int *)((char *)this + 0x2a4) - (int)local_4c) - local_58);
         uStack_88 = 0x570fe0;
         local_60 = pAVar8;
-        pSVar9 = (Size *)cocos2d::Size::Size(local_68,128.0,15.0);
+        pSVar9 = (Size *)new (local_68) cocos2d::Size(128.0,15.0);
         ((Size *)(pAVar8 + 0x2c))->operator=(pSVar9);
         pAVar8[8] = (AnimationFrames)0x1;
         if (*(int *)(*(int *)((char *)this + 0x474) + 0x374) != 0) {
@@ -1313,7 +1313,7 @@ void UI_Menu::changedMenu()
     pAVar14[7] = AVar4;
     uStack_88 = 0x57110a;
     local_4c = pAVar14;
-    pSVar9 = (Size *)cocos2d::Size::Size(local_68,15.0,15.0);
+    pSVar9 = (Size *)new (local_68) cocos2d::Size(15.0,15.0);
     ((Size *)(pAVar14 + 0x2c))->operator=(pSVar9);
     ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
     if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
@@ -1345,7 +1345,7 @@ void UI_Menu::changedMenu()
     pAVar14[7] = AVar4;
     uStack_88 = 0x5711f7;
     local_4c = pAVar14;
-    pSVar9 = (Size *)cocos2d::Size::Size(local_68,15.0,15.0);
+    pSVar9 = (Size *)new (local_68) cocos2d::Size(15.0,15.0);
     ((Size *)(pAVar14 + 0x2c))->operator=(pSVar9);
     ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
     if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
@@ -1393,7 +1393,7 @@ void UI_Menu::changedMenu()
     *(undefined4 *)(pAVar14 + 0x28) = 0x41980000;
     uStack_88 = 0x57131c;
     local_48 = pAVar14;
-    pSVar9 = (Size *)cocos2d::Size::Size(local_68,(float)((iVar15 + 1) * 0x40),15.0);
+    pSVar9 = (Size *)new (local_68) cocos2d::Size((float)((iVar15 + 1) * 0x40),15.0);
     ((Size *)(pAVar14 + 0x2c))->operator=(pSVar9);
     ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
     if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {

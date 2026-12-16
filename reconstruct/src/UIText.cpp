@@ -45,7 +45,7 @@ UIText::UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5)
   local_38 = this;
   local_34 = in_XMM3_Da;
   local_18 = pcVar2;
-  cocos2d::Node::Node((Node *)this);
+  new ((Node *)this) cocos2d::Node();
   ((char *)this)[0x27c] = param_4;
   // [vtable] *(undefined ***)this = vftable;
   *(undefined4 *)((char *)this + 0x278) = 0;
@@ -162,7 +162,7 @@ LAB_0055e44c:
   else {
     iVar5 = *(int *)((char *)this + 0x298);
   }
-  pSVar6 = (Size *)cocos2d::Size::Size(local_3c,(float)iVar4,(float)iVar5);
+  pSVar6 = (Size *)new (local_3c) cocos2d::Size((float)iVar4,(float)iVar5);
   ((Node *)this)->setContentSize(*pSVar6);
   if (0xf < in_stack_00000024) {
     pnVar8 = (nothrow_t *)(in_stack_00000024 + 1);
@@ -527,7 +527,7 @@ void UIText::setText(char param_2, char param_3, std::string * param_4)
   }
   iVar1 = *(int *)this;
   uStack_58 = 0x55ed36;
-  cocos2d::Size::Size(local_38,(float)iVar3,(float)iVar4);
+  new (local_38) cocos2d::Size((float)iVar3,(float)iVar4);
   (**(code **)(iVar1 + 0xac))();
   if (0xf < in_stack_00000020) {
     pnVar7 = (nothrow_t *)(in_stack_00000020 + 1);
@@ -1453,7 +1453,7 @@ void UIText::update()
       local_3c = pSVar6;
       ghidra::str::assign((std::string *)local_2c,"white.png",9);
       // [seh] local_8._0_1_ = 1;
-      cocos2d::Sprite::Sprite(pSVar6);
+      new (pSVar6) cocos2d::Sprite();
       // [seh] local_8._0_1_ = 2;
       *(undefined ***)pSVar6 = DummyObject::vftable_for_cocos2d__Node_;
       *(undefined ***)(pSVar6 + 0x278) = DummyObject::vftable_for_cocos2d__TextureProtocol_;
@@ -1481,7 +1481,7 @@ LAB_0055ff9a:
       ((Ref *)pSVar6)->retain();
     }
     cleanupRender(this_);
-    cocos2d::Color3B::Color3B((Color3B *)&local_38);
+    new ((Color3B *)&local_38) cocos2d::Color3B();
     local_38 = DAT_0065d9ed;
     local_36 = DAT_0065d9ef;
     fStack_9c = 7.897858e-39;

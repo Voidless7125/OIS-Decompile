@@ -632,11 +632,11 @@ void UI_Sheet::render()
         iVar15 = *(int *)pSVar6;
         local_60 = (AnimationFrames *)pSVar6;
         if (local_61 == '\0') {
-          cocos2d::Color3B::Color3B(local_b2,'\0',0xbf,0xff);
+          new (local_b2) cocos2d::Color3B('\0',0xbf,0xff);
           (**(code **)(iVar15 + 0x25c))();
         }
         else {
-          cocos2d::Color3B::Color3B(local_af,0xff,0xff,0xff);
+          new (local_af) cocos2d::Color3B(0xff,0xff,0xff);
           (**(code **)(iVar15 + 0x25c))();
         }
         (**(code **)(*(int *)pSVar6 + 0x244))();
@@ -646,7 +646,7 @@ void UI_Sheet::render()
         local_78 = *(float *)(iVar7 + 4);
         iVar7 = *(int *)(local_8c + 0x434);
         pfVar8 = (float *)(**(code **)(*(int *)local_60 + 0xb0))();
-        cocos2d::Size::Size(local_bc,(float)iVar7 / *pfVar8,(float)iVar20 / local_78);
+        new (local_bc) cocos2d::Size((float)iVar7 / *pfVar8,(float)iVar20 / local_78);
         pAVar5 = local_60;
         (**(code **)(iVar15 + 0xac))();
         local_9c = 0;
@@ -698,7 +698,7 @@ void UI_Sheet::render()
           iVar15 = *(int *)(*(int *)((char *)this_ + 0x474) + (int)fVar3 * 4);
           local_60 = local_60 + iVar15;
           iVar20 = *(int *)pSVar9;
-          cocos2d::Size::Size(local_ac,(float)(int)((uint)((int)local_78 <
+          new (local_ac) cocos2d::Size((float)(int)((uint)((int)local_78 <
                                                           *(int *)((char *)this_ + 0x43c) + -1) + iVar15),
                               12.0);
           (**(code **)(iVar20 + 0xac))();
@@ -901,7 +901,7 @@ void UI_Sheet::render()
     // [seh] local_8 = 0xffffffff;
     (**(code **)(*(int *)pSVar9 + 0x48))();
     iVar15 = *(int *)pSVar9;
-    cocos2d::Size::Size(local_ac,12.0,12.0);
+    new (local_ac) cocos2d::Size(12.0,12.0);
     (**(code **)(iVar15 + 0xac))();
     (**(code **)(*(int *)this_ + 0x10c))();
     ppAVar1 = *(AnimationFrames ***)((char *)this_ + 0x4a8);
@@ -995,7 +995,7 @@ LAB_0058b468:
     // [seh] local_8 = 0xffffffff;
     (**(code **)(*(int *)pSVar9 + 0x48))();
     iVar15 = *(int *)pSVar9;
-    cocos2d::Size::Size(local_ac,12.0,12.0);
+    new (local_ac) cocos2d::Size(12.0,12.0);
     (**(code **)(iVar15 + 0xac))();
     (**(code **)(*(int *)this_ + 0x10c))();
     ppAVar1 = *(AnimationFrames ***)((char *)this_ + 0x4a8);

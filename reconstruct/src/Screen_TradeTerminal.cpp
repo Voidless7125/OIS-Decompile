@@ -688,7 +688,7 @@ void Screen_TradeTerminal::renderBottomLine()
     ppppcVar1 = (char ****)local_2c[0];
   }
   ghidra::str::append((std::string *)local_44,(char *)ppppcVar1,local_1c);
-  cocos2d::Color3B::Color3B(local_47,'\0','\0',0xff);
+  new (local_47) cocos2d::Color3B('\0','\0',0xff);
   ghidra::str::ctor((std::string *)&stack0xffffff8c,(std::string *)local_44)
   ;
   (*(TextEngine **)((char *)this + 0x20))->setBottomText();

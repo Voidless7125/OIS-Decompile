@@ -696,7 +696,7 @@ LAB_00562b84:
   }
   (**(code **)(**(int **)((char *)this + 0x2c) + 0x48))();
   iVar15 = **(int **)((char *)this + 0x2c);
-  cocos2d::Size::Size(local_130,(float)*(int *)((char *)this + 0x54),(float)*(int *)((char *)this + 0x58));
+  new (local_130) cocos2d::Size((float)*(int *)((char *)this + 0x54),(float)*(int *)((char *)this + 0x58));
   (**(code **)(iVar15 + 0xac))();
   *(undefined4 *)((char *)this + 0xc) = 0;
   if (*(char *)(*(int *)((char *)this + 0x60) + 0x3a4) == '\0') {

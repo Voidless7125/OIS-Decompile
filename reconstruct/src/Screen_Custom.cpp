@@ -387,7 +387,7 @@ void Screen_Custom::configureElements()
                                    (Widget *)(iVar5 + iVar14),
                                    (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         // [seh] local_8 = 0xffffffff;
-        uVar8 = cocos2d::Vec2::Vec2(local_120,0.0,0.0);
+        uVar8 = new (local_120) cocos2d::Vec2(0.0,0.0);
         // [seh] local_8 = 0x1c;
         (**(code **)(*(int *)pRVar4 + 0xa0))(uVar8);
         // [seh] local_8 = 0xffffffff;
@@ -398,7 +398,7 @@ void Screen_Custom::configureElements()
         else {
           iVar5 = *(int *)(pRVar4 + 0x29c) + *(int *)(pRVar4 + 0x2a4) + 0xc;
         }
-        cocos2d::Vec2::Vec2(local_88,(float)*(int *)(pRVar4 + 0x298),(float)iVar5);
+        new (local_88) cocos2d::Vec2((float)*(int *)(pRVar4 + 0x298),(float)iVar5);
         // [seh] local_8 = 0x1d;
         (**(code **)(*(int *)pRVar4 + 0x4c))(local_88);
         pVVar12 = local_88;
@@ -520,7 +520,7 @@ void Screen_Custom::configureElements()
                                    (Widget *)(iVar5 + iVar14),
                                    (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         // [seh] local_8 = 0xffffffff;
-        uVar8 = cocos2d::Vec2::Vec2(local_128,0.0,0.0);
+        uVar8 = new (local_128) cocos2d::Vec2(0.0,0.0);
         // [seh] local_8 = 0x1f;
         (**(code **)(*(int *)pRVar4 + 0xa0))(uVar8);
         // [seh] local_8 = 0xffffffff;
@@ -531,7 +531,7 @@ void Screen_Custom::configureElements()
         else {
           iVar5 = *(int *)(pRVar4 + 0x29c) + *(int *)(pRVar4 + 0x2a4) + 0xc;
         }
-        cocos2d::Vec2::Vec2(local_90,(float)*(int *)(pRVar4 + 0x298),(float)iVar5);
+        new (local_90) cocos2d::Vec2((float)*(int *)(pRVar4 + 0x298),(float)iVar5);
         // [seh] local_8 = 0x20;
         (**(code **)(*(int *)pRVar4 + 0x4c))(local_90);
         pVVar12 = local_90;
@@ -563,7 +563,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0x27;
         pRVar4 = (Ref *)new ((void *)(local_104)) UI_Menu(*(ScreenInterface **)((char *)this + 0xc), (Widget *)(iVar5 + iVar14), (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         // [seh] local_8 = 0xffffffff;
-        uVar8 = cocos2d::Vec2::Vec2(local_150,0.0,0.0);
+        uVar8 = new (local_150) cocos2d::Vec2(0.0,0.0);
         // [seh] local_8 = 0x28;
         (**(code **)(*(int *)pRVar4 + 0xa0))(uVar8);
         // [seh] local_8 = 0xffffffff;
@@ -576,7 +576,7 @@ void Screen_Custom::configureElements()
         else {
           iVar5 = *(int *)(pRVar4 + 0x29c) + *(int *)(pRVar4 + 0x2a4) + 0xc;
         }
-        cocos2d::Vec2::Vec2(local_a0,(float)*(int *)(pRVar4 + 0x298),(float)iVar5);
+        new (local_a0) cocos2d::Vec2((float)*(int *)(pRVar4 + 0x298),(float)iVar5);
         // [seh] local_8 = 0x29;
         (**(code **)(*(int *)pRVar4 + 0x4c))(local_a0);
         // [seh] local_8 = 0xffffffff;
@@ -595,23 +595,23 @@ void Screen_Custom::configureElements()
                                    (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         // [seh] local_8 = 0xffffffff;
         local_1c._4_4_ = pRVar4;
-        uVar8 = cocos2d::Vec2::Vec2(local_130,0.0,0.0);
+        uVar8 = new (local_130) cocos2d::Vec2(0.0,0.0);
         // [seh] local_8 = 0x22;
         (**(code **)(*(int *)local_1c._4_4_ + 0xa0))(uVar8);
         // [seh] local_8 = 0xffffffff;
         (local_130)->~Vec2();
-        cocos2d::Vec2::Vec2((Vec2 *)&local_30);
+        new ((Vec2 *)&local_30) cocos2d::Vec2();
         // [seh] local_8 = 0x23;
         if (((char *)this)[0x14] == (byte)0x0) {
           puVar7 = (undefined4 *)
-                   cocos2d::Vec2::Vec2(local_140,(float)*(int *)(pWVar9 + 8),
+                   new (local_140) cocos2d::Vec2((float)*(int *)(pWVar9 + 8),
                                        (float)(*(int *)(pWVar9 + 0x14) + *(int *)(pWVar9 + 0xc)));
           local_30 = *puVar7;
           pVVar12 = local_140;
         }
         else {
           puVar7 = (undefined4 *)
-                   cocos2d::Vec2::Vec2(local_138,(float)*(int *)(pWVar9 + 8),
+                   new (local_138) cocos2d::Vec2((float)*(int *)(pWVar9 + 8),
                                        (float)(*(int *)(pWVar9 + 0xc) +
                                               *(int *)(pWVar9 + 0x14) + 0xc));
           local_30 = *puVar7;
@@ -654,7 +654,7 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0x24;
         pRVar4 = (Ref *)new ((void *)(local_100)) UI_DMenu(*(ScreenInterface **)((char *)this + 0xc), (Widget *)(iVar5 + iVar14), (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         // [seh] local_8 = 0xffffffff;
-        uVar8 = cocos2d::Vec2::Vec2(local_148,0.0,0.0);
+        uVar8 = new (local_148) cocos2d::Vec2(0.0,0.0);
         // [seh] local_8 = 0x25;
         (**(code **)(*(int *)pRVar4 + 0xa0))(uVar8);
         // [seh] local_8 = 0xffffffff;
@@ -665,7 +665,7 @@ void Screen_Custom::configureElements()
         else {
           iVar5 = *(int *)(pRVar4 + 0x29c) + *(int *)(pRVar4 + 0x2a4) + 0xc;
         }
-        cocos2d::Vec2::Vec2(local_98,(float)*(int *)(pRVar4 + 0x298),(float)iVar5);
+        new (local_98) cocos2d::Vec2((float)*(int *)(pRVar4 + 0x298),(float)iVar5);
         // [seh] local_8 = 0x26;
         (**(code **)(*(int *)pRVar4 + 0x4c))(local_98);
         pVVar12 = local_98;
@@ -996,8 +996,7 @@ ScreenElement * Screen_Custom::renderButton(Widget * param_1, bool param_2)
   ;
   this_00 = local_1c._4_4_;
   // [seh] local_8._0_1_ = 1;
-  ScreenElement::ScreenElement
-            (local_1c._4_4_,*(ScreenInterface **)(local_14 + 0xc),param_1,
+  new ((void *)(local_1c._4_4_)) ScreenElement(*(ScreenInterface **)(local_14 + 0xc),param_1,
              (bool *)(*(ScreenInterface **)(local_14 + 0xc) + 0x70));
   // [seh] local_8._0_1_ = 2;
   *(undefined4 *)(this_00 + 0x42c) = uVar1;
@@ -1293,7 +1292,7 @@ ScreenElement * Screen_Custom::renderWeaponTubes(Widget * param_1)
   if (bVar6) {
     (**(code **)(*(int *)this_00 + 0x294))(uVar3);
   }
-  pSVar4 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
+  pSVar4 = (Size *)new (local_28) cocos2d::Size((float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
   ((Node *)this_00)->setContentSize(*pSVar4);
   local_20 = 0.0;
@@ -1475,7 +1474,7 @@ ScreenElement * Screen_Custom::renderIntroSequence(Widget * param_1)
     *(undefined1 **)(this_00 + 0x444) = &DAT_bf800000;
   }
   ((UI_IntroSequence *)this_00)->specialDataCheckFunction(0.0);
-  pSVar4 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
+  pSVar4 = (Size *)new (local_28) cocos2d::Size((float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
   ((Node *)this_00)->setContentSize(*pSVar4);
   local_20 = 0.0;
@@ -1553,7 +1552,7 @@ ScreenElement * Screen_Custom::renderAdShell(Widget * param_1)
   *(undefined4 *)(this_00 + 0x440) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   ((UI_AdShell *)this_00)->specialDataCheckFunction(0.0);
-  pSVar3 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
+  pSVar3 = (Size *)new (local_28) cocos2d::Size((float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
   ((Node *)this_00)->setContentSize(*pSVar3);
   local_20 = 0.0;
@@ -1647,7 +1646,7 @@ ScreenElement * Screen_Custom::renderNewsTicker(Widget * param_1)
     (**(code **)(*(int *)**(undefined4 **)(this_00 + 0x42c) + 0x68))((float)(int)fVar7);
     **(undefined1 **)(this_00 + 0x288) = 1;
   }
-  pSVar5 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
+  pSVar5 = (Size *)new (local_28) cocos2d::Size((float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
   ((Node *)this_00)->setContentSize(*pSVar5);
   local_20 = 0.0;
@@ -2624,7 +2623,7 @@ ScreenElement * Screen_Custom::renderSystemBar(Widget * param_1)
   *(undefined ***)this_00 = UI_SystemBar::vftable;
   *(undefined4 *)(this_00 + 0x428) = 0;
   *(undefined4 *)(this_00 + 0x42c) = 0;
-  pSVar4 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
+  pSVar4 = (Size *)new (local_28) cocos2d::Size((float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
   ((Node *)this_00)->setContentSize(*pSVar4);
   local_20 = 0.0;

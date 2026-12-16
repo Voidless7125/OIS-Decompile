@@ -83,7 +83,7 @@ void UI_Checkbox::render()
   (**(code **)(iVar1 + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   iVar1 = *(int *)this;
-  cocos2d::Size::Size(local_20,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  new (local_20) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar1 + 0xac))();
   ((char *)this)[0x431] = ((char *)this)[0x27c];
   ((char *)this)[0x430] = **(UI_Checkbox **)((char *)this + 0x434);

@@ -579,8 +579,7 @@ LAB_0041b989:
           local_28 = (SensorData *)operator_new(0x138);
           // [seh] local_8 = 2;
           local_1c = (SystemManager *)
-                     SensorData::SensorData
-                               (local_28,*(int *)(pSVar20 + 5),*(int *)(pSVar20 + 1),(float)pcVar9);
+                     new (local_28) SensorData(*(int *)(pSVar20 + 5),*(int *)(pSVar20 + 1),(float)pcVar9);
           // [seh] local_8 = 0xffffffff;
           iVar21 = *(int *)(g_gameData + 0xd0);
           ppAVar3 = *(AnimationFrames ***)(iVar21 + 0x218);

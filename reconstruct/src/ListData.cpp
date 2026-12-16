@@ -42,7 +42,7 @@ ListData::ListData(undefined4 param_1, void * param_3)
   *(undefined2 *)((char *)this + 0x58) = uStack0000003c;
   *(undefined1 **)((char *)this + 0x54) = &DAT_bf800000;
   ((char *)this)[0x5a] = LStack0000003e;
-  cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0x5b));
+  new ((Color3B *)((char *)this + 0x5b)) cocos2d::Color3B();
   ((char *)this)[0x5e] = in_stack_00000044;
   if (0xf < in_stack_0000001c) {
     pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);

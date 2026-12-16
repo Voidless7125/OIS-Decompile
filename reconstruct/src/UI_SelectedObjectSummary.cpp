@@ -155,7 +155,7 @@ void UI_SelectedObjectSummary::render()
   (**(code **)(**(int **)((char *)this + 0x450) + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   iVar1 = *(int *)this;
-  cocos2d::Size::Size(local_20,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  new (local_20) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar1 + 0xac))();
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;

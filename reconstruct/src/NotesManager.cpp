@@ -136,7 +136,7 @@ LAB_0043ba76:
     }
     else {
       local_254 = 0x43baa2;
-      cocos2d::Color3B::Color3B(local_223,0x80,'@',0x80);
+      new (local_223) cocos2d::Color3B(0x80,'@',0x80);
       if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
         *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
@@ -223,7 +223,7 @@ LAB_0043bcd1:
       }
     }
     local_254 = 0x43bcfd;
-    cocos2d::Color3B::Color3B(local_226,'@','@',0x80);
+    new (local_226) cocos2d::Color3B('@','@',0x80);
     local_214 = (undefined1 *)&uStack_260;
     ghidra::str::ctor((std::string *)&uStack_260,(std::string *)local_3c);
     local_14._0_1_ = 5;
@@ -294,7 +294,7 @@ LAB_0043bcd1:
         operator_delete(pvVar11,pnVar12);
       }
       local_254 = 0x43beac;
-      cocos2d::Color3B::Color3B(local_21b,'@',0x80,'D');
+      new (local_21b) cocos2d::Color3B('@',0x80,'D');
       local_214 = (undefined1 *)&uStack_260;
       ghidra::str::ctor((std::string *)&uStack_260,(std::string *)&local_54)
       ;

@@ -37,7 +37,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
   pUVar4 = this + 0x4b8;
   iVar5 = 5;
   do {
-    cocos2d::Color3B::Color3B((Color3B *)pUVar4);
+    new ((Color3B *)pUVar4) cocos2d::Color3B();
     pUVar4 = pUVar4 + 3;
     iVar5 = iVar5 + -1;
   } while (iVar5 != 0);

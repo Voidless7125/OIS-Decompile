@@ -85,7 +85,7 @@ ScreenElement::ScreenElement(ScreenInterface * param_1, Widget * param_2, bool *
   // [seh] puStack_c = &DAT_005c8eb9;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  cocos2d::Node::Node((Node *)this);
+  new ((Node *)this) cocos2d::Node();
   // [seh] local_8 = 0;
   *(ScreenInterface **)((char *)this + 0x278) = param_1;
   // [vtable] *(undefined ***)this = vftable;

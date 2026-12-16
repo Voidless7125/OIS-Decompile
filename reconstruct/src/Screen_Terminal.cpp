@@ -540,7 +540,7 @@ void Screen_Terminal::updateScreenCall()
   Color3B local_7 [3];
   
   uStack_20 = 0x54b1cb;
-  cocos2d::Color3B::Color3B(local_7,'\0','\0',0xff);
+  new (local_7) cocos2d::Color3B('\0','\0',0xff);
   puVar1 = (undefined4 *)(*(int *)((char *)this + 0x28) + 0x90);
   if (0xf < *(uint *)(*(int *)((char *)this + 0x28) + 0xa4)) {
     puVar1 = (undefined4 *)*puVar1;

@@ -4771,7 +4771,7 @@ LAB_00429c39:
                   pMStack_280 = (MetaGameAction *)piVar20[1];
                   pMStack_27c = (MetaGameAction *)piVar20[2];
                   pMStack_278 = (MetaGameAction *)piVar20[3];
-                  cocos2d::Vec2::Vec2((Vec2 *)&local_b7);
+                  new ((Vec2 *)&local_b7) cocos2d::Vec2();
                   local_bb = *(undefined4 *)(iVar14 + 8);
                   local_b7 = *(undefined4 *)(iVar14 + 0x24);
                   local_b3 = *(undefined4 *)(iVar14 + 0x28);

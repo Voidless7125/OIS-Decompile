@@ -40,7 +40,7 @@ RoomObject::RoomObject()
   // [seh] local_8 = 1;
   uStack_7 = 0;
   *(undefined4 *)((char *)this + 0x3c) = 0;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x40));
+  new ((Vec3 *)((char *)this + 0x40)) cocos2d::Vec3();
   ((char *)this)[0x4c] = (byte)0x1;
   *(undefined4 *)((char *)this + 0x50) = 0xffffffff;
   *(undefined4 *)((char *)this + 0x54) = 0xffffffff;
@@ -142,7 +142,7 @@ RoomObject::RoomObject()
   // [seh] local_8 = 0x15;
   new ((Vec3 *)((char *)this + 0x404)) cocos2d::Vec3(0.0,0.0,0.0);
   // [seh] local_8 = 0x16;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x410));
+  new ((Vec3 *)((char *)this + 0x410)) cocos2d::Vec3();
   // [seh] local_8 = 0x17;
   new ((Vec3 *)((char *)this + 0x41c)) cocos2d::Vec3(0.0,0.0,0.0);
   // [seh] local_8 = 0x18;
@@ -558,7 +558,7 @@ void RoomObject::updateRotationForCamera()
       *(undefined4 *)((char *)this + 0x424) = *(undefined4 *)(iVar1 + 0x7c);
     }
     else {
-      cocos2d::Vec3::Vec3(local_24);
+      new (local_24) cocos2d::Vec3();
       // [seh] local_8 = 0;
       puVar3 = (undefined8 *)
                ((Vec3 *)(*(int *)((char *)this + 0x3f0) + 0x74))->operator-(local_34);

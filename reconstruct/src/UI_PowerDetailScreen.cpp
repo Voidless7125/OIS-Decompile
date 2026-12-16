@@ -51,7 +51,7 @@ void UI_PowerDetailScreen::render()
   pUVar3 = (UIRectangle *)operator_new(0x290);
   // [seh] local_8 = 0;
   local_18 = pUVar3;
-  puVar4 = (undefined3 *)cocos2d::Color3B::Color3B(local_13,'X',0xa1,'^');
+  puVar4 = (undefined3 *)new (local_13) cocos2d::Color3B('X',0xa1,'^');
   piVar5 = (int *)new (pUVar3) UIRectangle(*(undefined4 *)((char *)this + 0x2a0),*(undefined4 *)((char *)this + 0x2a4),
                              CONCAT13(extraout_var,*puVar4));
   *(int **)((char *)this + 0x444) = piVar5;
@@ -65,7 +65,7 @@ void UI_PowerDetailScreen::render()
   updateRender();
   **(undefined1 **)((char *)this + 0x288) = 1;
   iVar1 = *(int *)this;
-  uVar6 = cocos2d::Size::Size(local_24,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  uVar6 = new (local_24) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar1 + 0xac))(uVar6);
   // [seh] ExceptionList = local_10;
   return;

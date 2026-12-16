@@ -209,7 +209,7 @@ void UI_TextBox::render()
   (**(code **)(iVar2 + 0xac))(uVar7);
   (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x430));
   iVar2 = *(int *)this;
-  uVar7 = cocos2d::Size::Size(local_6c,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  uVar7 = new (local_6c) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar2 + 0xac))(uVar7);
   **(undefined1 **)((char *)this + 0x288) = 1;
   if (0xf < local_34._4_4_) {

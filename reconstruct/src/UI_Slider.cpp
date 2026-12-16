@@ -167,7 +167,7 @@ void UI_Slider::render()
   }
   iVar3 = *(int *)this;
   iStack_7c = 0x58d0e7;
-  cocos2d::Size::Size(local_3c,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  new (local_3c) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar3 + 0xac))();
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;

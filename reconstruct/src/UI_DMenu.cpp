@@ -158,7 +158,7 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
     populateListData((ShipDataInputType)puVar4,unaff_EDI);
     (**(code **)(*(int *)this + 0x294))();
   }
-  pSVar7 = (Size *)cocos2d::Size::Size(local_40,(float)*(int *)((char *)this + 0x2a0),
+  pSVar7 = (Size *)new (local_40) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
   ((Node *)this)->setContentSize(*pSVar7);
   // [seh] ExceptionList = local_10;
@@ -506,7 +506,7 @@ LAB_005688e2:
       }
       (local_6c)->setTexParameters(p_Var4);
       iVar11 = *(int *)pSVar3;
-      cocos2d::Size::Size(local_84,(float)*(int *)((char *)this + 0x440),(float)*(int *)((char *)this + 0x444));
+      new (local_84) cocos2d::Size((float)*(int *)((char *)this + 0x440),(float)*(int *)((char *)this + 0x444));
       (**(code **)(iVar11 + 0xac))();
       pSVar3 = local_60;
       local_74 = 0;
@@ -553,7 +553,7 @@ LAB_005688e2:
         *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
       }
       pSStack_b8 = (Scale9Sprite *)0x568847;
-      pRVar10 = (Rect *)cocos2d::Rect::Rect(local_94,0.0,
+      pRVar10 = (Rect *)new (local_94) cocos2d::Rect(0.0,
                                             (float)((*(int *)((char *)this + 0x2a4) - *(int *)((char *)this + 0x444)
                                                     ) - iVar9),(float)*(int *)((char *)this + 0x440),
                                             (float)*(int *)((char *)this + 0x444));

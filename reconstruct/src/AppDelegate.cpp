@@ -261,7 +261,7 @@ bool AppDelegate::applicationDidFinishLaunching()
     }
     else {
       memset(this_04,0,0x298);
-      cocos2d::Layer::Layer(this_04);
+      new (this_04) cocos2d::Layer();
       *(undefined ***)this_04 = Game::vftable;
     }
     // [seh] local_8 = CONCAT31(local_8._1_3_,5);

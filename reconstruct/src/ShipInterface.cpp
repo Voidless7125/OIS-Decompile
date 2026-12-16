@@ -3039,7 +3039,7 @@ bool ShipInterface::doTutorialJump(Ship * param_1, int param_2, int param_3, int
   }
   pPVar4 = (PresentationInterface *)ghidra::Singleton<void>::instance;
   uStack_38 = 0x4e2424;
-  puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_13,0x80,'\0',0x80);
+  puVar5 = (undefined2 *)new (local_13) cocos2d::Color3B(0x80,'\0',0x80);
   *(undefined2 *)(pPVar4 + 0x3cc) = *puVar5;
   pPVar4[0x3ce] = *(PresentationInterface *)(puVar5 + 1);
   bVar1 = ((Color3B *)(pPVar4 + 0x3cf))->operator==((Color3B *)(pPVar4 + 0x3cc));

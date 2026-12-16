@@ -770,7 +770,7 @@ void TextEngine::renderDocumentFooter()
     }
     ghidra::str::append((std::string *)&local_54," `%[`$up`%/`$down`%] [`$ent`%]",0x1e);
   }
-  cocos2d::Color3B::Color3B(local_57,'\0','\0',0x80);
+  new (local_57) cocos2d::Color3B('\0','\0',0x80);
   ghidra::str::ctor(abStack_88,(std::string *)&local_54);
   setBottomText(this);
   if (0xf < local_44._4_4_) {

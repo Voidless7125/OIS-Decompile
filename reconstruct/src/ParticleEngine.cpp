@@ -62,7 +62,7 @@ void ParticleEngine::runlogic(float param_1)
       iVar7 = *(int *)(iVar7 + local_24 * 4);
       local_28 = local_24 * 4;
       local_20 = (int *)iVar7;
-      pVVar2 = (Vec3 *)cocos2d::Vec3::Vec3(local_5c,0.0,-800.0,0.0);
+      pVVar2 = (Vec3 *)new (local_5c) cocos2d::Vec3(0.0,-800.0,0.0);
       // [seh] local_8._0_1_ = 1;
       (pVVar2)->operator*((float)local_50);
       // [seh] local_8._0_1_ = 2;

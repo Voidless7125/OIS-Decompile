@@ -608,12 +608,12 @@ LAB_00486da6:
       }
       iVar5 = iVar5 + 1;
     } while (iVar5 < 3);
-    puVar4 = (undefined2 *)cocos2d::Color3B::Color3B(local_172,'@',0x80,'@');
+    puVar4 = (undefined2 *)new (local_172) cocos2d::Color3B('@',0x80,'@');
     local_150 = *puVar4;
     local_14e = *(undefined1 *)(puVar4 + 1);
     goto LAB_00486c00;
   }
-  cocos2d::Color3B::Color3B(local_16f,'\0','\0','\0');
+  new (local_16f) cocos2d::Color3B('\0','\0','\0');
   local_15c = local_1c0;
   local_1c0[0] = (std::string)0x0;
   ghidra::str::assign(local_1c0,"No Pod",6);
@@ -643,20 +643,20 @@ LAB_00486b60:
     if (*(char *)(iVar5 + *(int *)((int)local_15c + iVar1)) != '\0') {
       if (*(char *)(*(int *)((int)local_15c + iVar1) + 1) == '\0') {
         if (*(char *)(*(int *)((int)local_15c + iVar1) + 2) != '\0') {
-          puVar4 = (undefined2 *)cocos2d::Color3B::Color3B(local_17b,0x80,'@',0x80);
+          puVar4 = (undefined2 *)new (local_17b) cocos2d::Color3B(0x80,'@',0x80);
           local_150 = *puVar4;
           local_14e = *(undefined1 *)(puVar4 + 1);
         }
       }
       else {
-        puVar4 = (undefined2 *)cocos2d::Color3B::Color3B(local_178,0x80,'@','@');
+        puVar4 = (undefined2 *)new (local_178) cocos2d::Color3B(0x80,'@','@');
         local_150 = *puVar4;
         local_14e = *(undefined1 *)(puVar4 + 1);
       }
       goto LAB_00486c00;
     }
   }
-  puVar4 = (undefined2 *)cocos2d::Color3B::Color3B(local_175,'@','@','@');
+  puVar4 = (undefined2 *)new (local_175) cocos2d::Color3B('@','@','@');
   local_150 = *puVar4;
   local_14e = *(undefined1 *)(puVar4 + 1);
 LAB_00486c00:
@@ -794,7 +794,7 @@ LAB_00486fc0:
          (bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar4,(uint)unaff_EDI), bVar2)) &&
         (*(int *)(iVar12 + 0x1c + iVar15) == -1)) &&
        (bVar2 = ghidra::lib::_Traits_equal___x28_x29("No Pod",6,(char *)pbVar4,(uint)unaff_EDI), bVar2)) {
-      pCVar5 = (Color3B *)cocos2d::Color3B::Color3B(local_7f,'\0','\0','\0');
+      pCVar5 = (Color3B *)new (local_7f) cocos2d::Color3B('\0','\0','\0');
       bVar2 = ((Color3B *)(iVar15 + 0x58 + iVar12))->operator!=(pCVar5);
       if ((!bVar2) && (iVar12 = *(int *)local_70, *(int *)(iVar12 + 0x50 + iVar15) == -999)) {
         bVar2 = *(char *)(iVar12 + 0x5e + iVar15) == '\0';
@@ -1051,14 +1051,14 @@ void TradeEngine::populateCargoComponentItems(ghidra::vector * param_1)
       if ((float)*(int *)((int)fVar4 + 0x10) <= fVar1) {
         if (fVar1 < (float)*(int *)((int)fVar4 + 0x14)) {
           uStack_b0 = 0x4875fe;
-          puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_86,0x80,0x80,'\0');
+          puVar6 = (undefined2 *)new (local_86) cocos2d::Color3B(0x80,0x80,'\0');
           local_7c = *puVar6;
           local_7a = *(undefined1 *)(puVar6 + 1);
         }
       }
       else {
         uStack_b0 = 0x4875c9;
-        puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_83,0x80,'\0','\0');
+        puVar6 = (undefined2 *)new (local_83) cocos2d::Color3B(0x80,'\0','\0');
         local_7c = *puVar6;
         local_7a = *(undefined1 *)(puVar6 + 1);
       }
@@ -1305,7 +1305,7 @@ void TradeEngine::populateShopItems(ghidra::vector * param_1)
             if (0 < *(int *)(*(int *)(*(int *)(local_f0 + *(int *)(g_gameData + 0x13c)) + 0x58) +
                             0x18)) {
               uStack_128 = 0x487ad3;
-              cocos2d::Color3B::Color3B(local_fb,'@','@','\0');
+              new (local_fb) cocos2d::Color3B('@','@','\0');
               local_e0 = local_134;
               local_134[0] = (std::string)0x0;
               uStack_140 = 0x487b0a;
@@ -1563,7 +1563,7 @@ LAB_00488394:
                           ))) || (bVar21 = ghidra::lib::_Traits_equal___x28_x29("",0,unaff_EDI,unaff_ESI), !bVar21))
               goto LAB_00488394;
               uStack_68 = 0x488116;
-              pCVar8 = (Color3B *)cocos2d::Color3B::Color3B(local_47,'@','@','\0');
+              pCVar8 = (Color3B *)new (local_47) cocos2d::Color3B('@','@','\0');
               bVar21 = ((Color3B *)(iVar4 + 0x58))->operator!=(pCVar8);
               if (((bVar21) || (iVar4 = *(int *)pvVar1, *(int *)(iVar4 + 0x50) != iVar3)) ||
                  (*(char *)(iVar4 + 0x5e) != (char)-(char)(iVar3 >> 0x1f))) goto LAB_00488394;
@@ -1746,13 +1746,13 @@ void TradeEngine::populateWireItems(ghidra::vector * param_1)
             new ((Color3B *)&local_80) cocos2d::Color3B('@','@','@');
             if (*(int *)(pGVar4 + 0x5c) == 1) {
               uStack_c8 = 0x4884c2;
-              puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_9b,0x80,'@','@');
+              puVar5 = (undefined2 *)new (local_9b) cocos2d::Color3B(0x80,'@','@');
               local_80 = *puVar5;
               local_7e = *(undefined1 *)(puVar5 + 1);
             }
             else if (*(int *)(pGVar4 + 0x5c) == 2) {
               uStack_c8 = 0x4884ea;
-              puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_9e,0x80,'@',0x80);
+              puVar5 = (undefined2 *)new (local_9e) cocos2d::Color3B(0x80,'@',0x80);
               local_80 = *puVar5;
               local_7e = *(undefined1 *)(puVar5 + 1);
             }
@@ -2071,7 +2071,7 @@ void TradeEngine::populateWireCargoItems(ghidra::vector * param_1)
       do {
         if (*(int *)(local_18c + *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8)) == 0) {
           uStack_1d4 = 0x488ac0;
-          cocos2d::Color3B::Color3B(local_19b,'\0','\0','\0');
+          new (local_19b) cocos2d::Color3B('\0','\0','\0');
           local_190 = (undefined1 *)&local_1e0;
           local_1e0 = local_1e0 & 0xffffff00;
           local_1ec = 0x488af7;
@@ -2106,19 +2106,19 @@ void TradeEngine::populateWireCargoItems(ghidra::vector * param_1)
               if (*(char *)(*(int *)(local_180 + (int)local_18c) + iVar4) == '\0') {
                 bVar11 = (*(CargoPod **)(local_180 + (int)local_18c))->hasNoOptions();
                 if (bVar11) {
-                  puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_1a1,'@','@','@');
+                  puVar5 = (undefined2 *)new (local_1a1) cocos2d::Color3B('@','@','@');
                   local_17c = *puVar5;
                   local_17a = *(undefined1 *)(puVar5 + 1);
                 }
                 else if (*(char *)(extraout_ECX + 1) == '\0') {
                   if (*(char *)(extraout_ECX + 2) != '\0') {
-                    puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_1a7,0x80,'@',0x80);
+                    puVar5 = (undefined2 *)new (local_1a7) cocos2d::Color3B(0x80,'@',0x80);
                     local_17c = *puVar5;
                     local_17a = *(undefined1 *)(puVar5 + 1);
                   }
                 }
                 else {
-                  puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_1a4,0x80,'@','@');
+                  puVar5 = (undefined2 *)new (local_1a4) cocos2d::Color3B(0x80,'@','@');
                   local_17c = *puVar5;
                   local_17a = *(undefined1 *)(puVar5 + 1);
                 }
@@ -2126,7 +2126,7 @@ void TradeEngine::populateWireCargoItems(ghidra::vector * param_1)
               }
               iVar4 = iVar4 + 1;
             } while (iVar4 < 3);
-            puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_19e,'@',0x80,'@');
+            puVar5 = (undefined2 *)new (local_19e) cocos2d::Color3B('@',0x80,'@');
             local_17c = *puVar5;
             local_17a = *(undefined1 *)(puVar5 + 1);
 LAB_00488cb6:
@@ -2608,7 +2608,7 @@ void TradeEngine::populateShopComponentItems(ghidra::vector * param_1)
           }
         }
         uStack_fc = 0x48978a;
-        cocos2d::Color3B::Color3B(local_cf,'\0',0x80,'\0');
+        new (local_cf) cocos2d::Color3B('\0',0x80,'\0');
         local_c4 = aTStack_108;
         uStack_110 = 0x4897c6;
         ghidra::str::ctor
@@ -6776,7 +6776,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
   local_e0 = param_1;
   uStack_118 = 0x48efe7;
   local_18 = pLVar4;
-  cocos2d::Color3B::Color3B(local_e7,'\0','\0','\0');
+  new (local_e7) cocos2d::Color3B('\0','\0','\0');
   uVar10 = 0;
   local_dc = 0;
   pbVar2 = *(std::string **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398);
@@ -6827,7 +6827,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
         // [seh] local_8 = 0xffffffff;
         (local_78)->~ListData();
         uStack_118 = 0x48f251;
-        cocos2d::Color3B::Color3B(local_e7,'\0','\0','\0');
+        new (local_e7) cocos2d::Color3B('\0','\0','\0');
         uVar10 = 0;
         local_dc = 0;
         pFVar6 = (FictionData *)ghidra::Singleton<void>::instance;
@@ -6898,7 +6898,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
         // [seh] local_8 = 0xffffffff;
         (local_78)->~ListData();
         uStack_118 = 0x48f42c;
-        cocos2d::Color3B::Color3B(local_e7,'\0','\0','\0');
+        new (local_e7) cocos2d::Color3B('\0','\0','\0');
         uVar10 = 0;
         iVar9 = 0;
         iVar7 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398);
@@ -6940,7 +6940,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
         // [seh] local_8 = 0xffffffff;
         (local_78)->~ListData();
         uStack_118 = 0x48f542;
-        cocos2d::Color3B::Color3B(local_e7,'\0','\0','\0');
+        new (local_e7) cocos2d::Color3B('\0','\0','\0');
         pcVar11 = "`!Passengers";
         if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x40c) -
             *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x408) >> 2 < 1) {
@@ -7689,7 +7689,7 @@ void TradeEngine::populateContracts(ghidra::vector * param_1)
       }
       ghidra::str::append((std::string *)&local_3c," `![Taken]",10);
       uStack_10c = 0x4902d8;
-      cocos2d::Color3B::Color3B(local_db,' ','@',' ');
+      new (local_db) cocos2d::Color3B(' ','@',' ');
       local_120 = 0x4902fb;
       ghidra::str::ctor(abStack_118,(std::string *)&local_3c);
       local_14._0_1_ = 1;
@@ -7767,7 +7767,7 @@ LAB_00490533:
         operator_delete(pvVar8,pnVar9);
       }
       uStack_10c = 0x4904b7;
-      cocos2d::Color3B::Color3B(local_db,'@','@',' ');
+      new (local_db) cocos2d::Color3B('@','@',' ');
       local_120 = 0x4904da;
       ghidra::str::ctor(abStack_118,(std::string *)&local_54);
       local_14._0_1_ = 4;
@@ -8625,7 +8625,7 @@ void TradeEngine::populateBanks(ghidra::vector * param_1)
         }
         iVar7 = (this_00)->amountCanBorrow();
         if (0 < iVar7) {
-          puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_ce,' ','@',' ');
+          puVar6 = (undefined2 *)new (local_ce) cocos2d::Color3B(' ','@',' ');
           local_bc = *puVar6;
           local_ba = *(undefined1 *)(puVar6 + 1);
         }
@@ -8650,7 +8650,7 @@ void TradeEngine::populateBanks(ghidra::vector * param_1)
           }
           operator_delete(pvVar10,pnVar11);
         }
-        puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_cb,' ',' ','@');
+        puVar6 = (undefined2 *)new (local_cb) cocos2d::Color3B(' ',' ','@');
         local_bc = *puVar6;
         local_ba = *(undefined1 *)(puVar6 + 1);
       }
@@ -11865,7 +11865,7 @@ void TradeEngine::populateMechanicMenu(ghidra::vector * param_1)
   // [seh] ExceptionList = &local_10;
   uStack_110 = 0x495d7b;
   local_18 = pLVar1;
-  cocos2d::Color3B::Color3B(local_db,'\0','\0','\0');
+  new (local_db) cocos2d::Color3B('\0','\0','\0');
   local_e0 = local_11c;
   local_11c[0] = (std::string)0x0;
   local_128 = 0x495db2;
@@ -11888,7 +11888,7 @@ void TradeEngine::populateMechanicMenu(ghidra::vector * param_1)
   // [seh] local_8 = 0xffffffff;
   (local_78)->~ListData();
   uStack_110 = 0x495e38;
-  cocos2d::Color3B::Color3B(local_db,'\0','\0','\0');
+  new (local_db) cocos2d::Color3B('\0','\0','\0');
   local_e4 = local_11c;
   local_11c[0] = (std::string)0x0;
   local_128 = 0x495e6f;
@@ -11911,7 +11911,7 @@ void TradeEngine::populateMechanicMenu(ghidra::vector * param_1)
   // [seh] local_8 = 0xffffffff;
   (local_78)->~ListData();
   uStack_110 = 0x495ef5;
-  cocos2d::Color3B::Color3B(local_db,'\0','\0','\0');
+  new (local_db) cocos2d::Color3B('\0','\0','\0');
   local_e4 = local_11c;
   local_11c[0] = (std::string)0x0;
   local_128 = 0x495f2c;
@@ -11934,7 +11934,7 @@ void TradeEngine::populateMechanicMenu(ghidra::vector * param_1)
   // [seh] local_8 = 0xffffffff;
   (local_78)->~ListData();
   uStack_110 = 0x495fb2;
-  cocos2d::Color3B::Color3B(local_e7,'\0','\0','\0');
+  new (local_e7) cocos2d::Color3B('\0','\0','\0');
   local_e4 = local_11c;
   local_11c[0] = (std::string)0x0;
   local_128 = 0x495fe9;
@@ -12043,13 +12043,13 @@ void TradeEngine::populateMechanicHullParts(ghidra::vector * param_1)
            iVar5 < 1)) {
           pcVar12 = (code *)PTR_Color3B_005cf468;
           uStack_e0 = 0x496265;
-          puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_b9,' ','@',' ');
+          puVar6 = (undefined2 *)new (local_b9) cocos2d::Color3B(' ','@',' ');
           uVar14 = 0xc;
           pcVar13 = "`0undamaged\n";
           goto LAB_0049626c;
         }
         uStack_e0 = 0x4961c6;
-        puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_b6,'@','@',' ');
+        puVar6 = (undefined2 *)new (local_b6) cocos2d::Color3B('@','@',' ');
         local_ac = *puVar6;
         local_aa = *(undefined1 *)(puVar6 + 1);
         (*(Ship **)(g_gameData + 0xd0))->getDamageAmountForHullSection(HVar11);
@@ -12214,12 +12214,12 @@ bool TradeEngine::checkMechanicHullParts(ghidra::vector * param_1)
         iVar9 = (this_00)->getDamageAmountForHullSection(HVar14);
         if ((99 < iVar9) || (iVar9 = (this_00)->getDamageAmountForHullSection(HVar14), iVar9 < 1)
            ) {
-          puVar7 = (undefined2 *)cocos2d::Color3B::Color3B(local_61,' ','@',' ');
+          puVar7 = (undefined2 *)new (local_61) cocos2d::Color3B(' ','@',' ');
           uVar16 = 0xc;
           pcVar15 = "`0undamaged\n";
           goto LAB_004965bc;
         }
-        puVar7 = (undefined2 *)cocos2d::Color3B::Color3B(local_5e,'@','@',' ');
+        puVar7 = (undefined2 *)new (local_5e) cocos2d::Color3B('@','@',' ');
         local_4c = *puVar7;
         local_4a = *(undefined1 *)(puVar7 + 1);
         iVar9 = (*(Ship **)(g_gameData + 0xd0))->getDamageAmountForHullSection(HVar14);
@@ -12243,7 +12243,7 @@ bool TradeEngine::checkMechanicHullParts(ghidra::vector * param_1)
         }
       }
       else {
-        puVar7 = (undefined2 *)cocos2d::Color3B::Color3B(local_5b,'@',' ',' ');
+        puVar7 = (undefined2 *)new (local_5b) cocos2d::Color3B('@',' ',' ');
         uVar16 = 0x12;
         pcVar15 = "`@-- destroyed --\n";
 LAB_004965bc:
@@ -12409,7 +12409,7 @@ LAB_004967c0:
       }
       iVar8 = iVar8 + 1;
     } while (iVar8 < 3);
-    puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_11e,'@',0x80,'@');
+    puVar5 = (undefined2 *)new (local_11e) cocos2d::Color3B('@',0x80,'@');
     uVar12 = 0xe;
     pcVar11 = "fully upgraded";
     goto LAB_00496a4e;
@@ -12436,7 +12436,7 @@ LAB_004967c0:
     operator_delete(pvVar7,pnVar9);
   }
   uStack_150 = 0x49686e;
-  cocos2d::Color3B::Color3B(local_11b,'\0','\0','\0');
+  new (local_11b) cocos2d::Color3B('\0','\0','\0');
   local_110 = abStack_15c;
   local_164 = 0x496891;
   ghidra::str::ctor(abStack_15c,(std::string *)local_30);
@@ -12464,19 +12464,19 @@ LAB_004969e0:
     if (*(char *)(*(int *)(local_110 + iVar10 * 4 + 0xc) + iVar8) != '\0') {
       if (*(char *)(*(int *)(local_110 + iVar10 * 4 + 0xc) + 1) == '\0') {
         if (*(char *)(*(int *)(local_110 + iVar10 * 4 + 0xc) + 2) == '\0') goto LAB_00496a69;
-        puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_127,0x80,'@',0x80);
+        puVar5 = (undefined2 *)new (local_127) cocos2d::Color3B(0x80,'@',0x80);
         uVar12 = 0x12;
         pcVar11 = "radiation shielded";
       }
       else {
-        puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_124,0x80,'@','@');
+        puVar5 = (undefined2 *)new (local_124) cocos2d::Color3B(0x80,'@','@');
         uVar12 = 0x16;
         pcVar11 = "temperature controlled";
       }
       goto LAB_00496a4e;
     }
   }
-  puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_121,'@','@','@');
+  puVar5 = (undefined2 *)new (local_121) cocos2d::Color3B('@','@','@');
   uVar12 = 0xb;
   pcVar11 = "no upgrades";
 LAB_00496a4e:
@@ -12627,7 +12627,7 @@ LAB_00496c03:
       }
       iVar9 = iVar9 + 1;
     } while (iVar9 < 3);
-    puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_5e,'@',0x80,'@');
+    puVar6 = (undefined2 *)new (local_5e) cocos2d::Color3B('@',0x80,'@');
     uVar15 = 0xe;
     pcVar14 = "fully upgraded";
     goto LAB_00496ddd;
@@ -12650,7 +12650,7 @@ LAB_00496c03:
     }
     operator_delete(pvVar8,pnVar11);
   }
-  puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_5b,'\0','\0','\0');
+  puVar6 = (undefined2 *)new (local_5b) cocos2d::Color3B('\0','\0','\0');
   local_4c = *puVar6;
   local_4a = *(undefined1 *)(puVar6 + 1);
   goto LAB_00496df2;
@@ -12659,19 +12659,19 @@ LAB_00496d80:
     if (*(char *)(iVar1 + iVar9) != '\0') {
       if (*(char *)(iVar1 + 1) == '\0') {
         if (*(char *)(iVar1 + 2) == '\0') goto LAB_00496df2;
-        puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_67,0x80,'@',0x80);
+        puVar6 = (undefined2 *)new (local_67) cocos2d::Color3B(0x80,'@',0x80);
         uVar15 = 0x12;
         pcVar14 = "radiation shielded";
       }
       else {
-        puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_64,0x80,'@','@');
+        puVar6 = (undefined2 *)new (local_64) cocos2d::Color3B(0x80,'@','@');
         uVar15 = 0x16;
         pcVar14 = "temperature controlled";
       }
       goto LAB_00496ddd;
     }
   }
-  puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_61,'@','@','@');
+  puVar6 = (undefined2 *)new (local_61) cocos2d::Color3B('@','@','@');
   uVar15 = 0xb;
   pcVar14 = "no upgrades";
 LAB_00496ddd:
@@ -12847,7 +12847,7 @@ void TradeEngine::populateMechanicModules(ghidra::vector * param_1)
             ghidra::str::append
                       ((std::string *)local_30,"ERROR: invalid module rating",0x1c);
           }
-          cocos2d::Color3B::Color3B(local_b7,'@','@','@');
+          new (local_b7) cocos2d::Color3B('@','@','@');
           local_fc = 0x497430;
           ghidra::str::ctor(abStack_f4,(std::string *)local_30);
           // [seh] local_8._0_1_ = 7;
@@ -13219,7 +13219,7 @@ LAB_00497ad0:
           }
           else {
             ghidra::str::append((std::string *)local_30,"`@- non-functional -",0x14);
-            puVar9 = (undefined2 *)cocos2d::Color3B::Color3B(local_63,'@',' ',' ');
+            puVar9 = (undefined2 *)new (local_63) cocos2d::Color3B('@',' ',' ');
             local_50 = *puVar9;
             local_4e = *(undefined1 *)(puVar9 + 1);
           }
@@ -13329,7 +13329,7 @@ void TradeEngine::populateMechanicArmaments(ghidra::vector * param_1)
   local_18 = pLVar3;
   if (piVar1 == (int *)0x0) {
     uStack_178 = 0x497b73;
-    cocos2d::Color3B::Color3B(local_13f,'@','@',' ');
+    new (local_13f) cocos2d::Color3B('@','@',' ');
     local_13c = local_184;
     local_184[0] = (std::string)0x0;
     ghidra::str::assign(local_184,"`$no weapon system",0x12);
@@ -13351,7 +13351,7 @@ void TradeEngine::populateMechanicArmaments(ghidra::vector * param_1)
         do {
           if (*(int *)(local_13c + iVar5) == 0) {
             uStack_178 = 0x497d33;
-            cocos2d::Color3B::Color3B(local_13f,'\0','\0','\0');
+            new (local_13f) cocos2d::Color3B('\0','\0','\0');
             local_148 = local_184;
             strUsingArgs((char *)local_184);
             // [seh] local_8 = 4;
@@ -13375,7 +13375,7 @@ void TradeEngine::populateMechanicArmaments(ghidra::vector * param_1)
                                              *(int *)(*(int *)(*(int *)pGVar6 + 0x40) + 0x20)) +
                                     0x388) + 0x1b4) == 4) {
             uStack_178 = 0x497e02;
-            cocos2d::Color3B::Color3B(local_143,'@','@',0x80);
+            new (local_143) cocos2d::Color3B('@','@',0x80);
             local_14c = local_184;
             uStack_19c = 0x497e5c;
             strUsingArgs((char *)local_184);
@@ -13398,7 +13398,7 @@ void TradeEngine::populateMechanicArmaments(ghidra::vector * param_1)
           }
           else {
             uStack_178 = 0x497ee8;
-            cocos2d::Color3B::Color3B(local_14f,'@',0x80,'@');
+            new (local_14f) cocos2d::Color3B('@',0x80,'@');
             local_14c = local_184;
             uStack_19c = 0x497f42;
             strUsingArgs((char *)local_184);
@@ -13429,7 +13429,7 @@ void TradeEngine::populateMechanicArmaments(ghidra::vector * param_1)
       goto LAB_00497ffb;
     }
     uStack_178 = 0x497c4e;
-    cocos2d::Color3B::Color3B(local_13f,'@',' ',' ');
+    new (local_13f) cocos2d::Color3B('@',' ',' ');
     local_13c = local_184;
     local_184[0] = (std::string)0x0;
     ghidra::str::assign(local_184,"`@weapon system non-functional",0x1e);
@@ -13512,7 +13512,7 @@ void TradeEngine::populateShips(ghidra::vector * param_1)
   local_18 = pLVar5;
   if (*(int *)(iVar1 + 0x40) - *(int *)(iVar1 + 0x3c) >> 2 != 0) {
     do {
-      cocos2d::Color3B::Color3B((Color3B *)&local_ac);
+      new ((Color3B *)&local_ac) cocos2d::Color3B();
       if (*(int *)(*(int *)(uVar12 * 4 + *(int *)(iVar1 + 0x3c)) + 0x328) != 0) {
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("secondhand",10,(char *)pLVar5,(uint)unaff_EDI);
         if (bVar4) {
@@ -14477,7 +14477,7 @@ void TradeEngine::populatePassengers(ghidra::vector * param_1)
             operator_delete(pvVar9,pnVar11);
           }
           local_140 = 0x499625;
-          cocos2d::Color3B::Color3B(local_113,'@','@',0x80);
+          new (local_113) cocos2d::Color3B('@','@',0x80);
           local_10c = (SpaceStation *)&local_14c;
           ghidra::str::ctor
                     ((std::string *)&local_14c,(std::string *)local_30);
@@ -14705,7 +14705,7 @@ LAB_00499b7c:
             break;
           }
           uStack_78 = 0x499ad7;
-          pCVar6 = (Color3B *)cocos2d::Color3B::Color3B(local_57,'@','@',0x80);
+          pCVar6 = (Color3B *)new (local_57) cocos2d::Color3B('@','@',0x80);
           bVar1 = ((Color3B *)(puVar12 + 0x16))->operator!=(pCVar6);
           if (((bVar1) || (*(int *)(iVar7 + 0x50 + *(int *)local_50) != -999)) ||
              (*(char *)(iVar7 + 0x5e + *(int *)local_50) != '\0')) goto LAB_00499b56;
@@ -15641,7 +15641,7 @@ void TradeEngine::populateBountyItems(ghidra::vector * param_1)
           operator_delete(pvVar9,pnVar10);
         }
         uStack_140 = 0x49add7;
-        cocos2d::Color3B::Color3B(local_117,'@','@',' ');
+        new (local_117) cocos2d::Color3B('@','@',' ');
         local_114 = local_14c;
         ghidra::str::ctor(local_14c,(std::string *)local_30);
         // [seh] local_8._0_1_ = 6;
@@ -15859,7 +15859,7 @@ LAB_0049b24c:
       }
       bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)ppppppcVar7,local_20,pcVar4,unaff_EDI);
       if (!bVar2) goto LAB_0049b22c;
-      pCVar8 = (Color3B *)cocos2d::Color3B::Color3B(local_5b,'@','@',' ');
+      pCVar8 = (Color3B *)new (local_5b) cocos2d::Color3B('@','@',' ');
       bVar2 = ((Color3B *)(puVar17 + 0x16))->operator!=(pCVar8);
       iVar18 = local_4c;
       uVar14 = local_1c;

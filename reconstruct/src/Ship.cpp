@@ -2991,8 +2991,7 @@ LAB_0050de85:
                 iVar6 = *(int *)((char *)this_ + 0x220);
                 *(int *)((char *)this_ + 0x220) = iVar6 + 1;
                 local_30 = (UIText *)
-                           SensorData::SensorData
-                                     (local_70,*(int *)(pSVar16 + 0x250),iVar6,(float)pDVar5);
+                           new (local_70) SensorData(*(int *)(pSVar16 + 0x250),iVar6,(float)pDVar5);
                 // [seh] local_8 = 0xffffffff;
                 *(undefined4 *)(local_30 + 300) = *(undefined4 *)((char *)this_ + 0x20);
                 *(Ship **)(local_30 + 0x130) = pSVar16;
@@ -3803,8 +3802,7 @@ LAB_0050ec75:
                 local_74 = pSVar15;
                 iVar6 = getNextSensorID(this_);
                 local_30 = (UIText *)
-                           SensorData::SensorData
-                                     (pSVar15,*(int *)(pSVar17 + 0x250),iVar6,(float)pDVar5);
+                           new (pSVar15) SensorData(*(int *)(pSVar17 + 0x250),iVar6,(float)pDVar5);
                 // [seh] local_8 = 0xffffffff;
                 *(undefined4 *)(local_30 + 300) = *(undefined4 *)((char *)this_ + 0x20);
                 *(Ship **)(local_30 + 0x130) = pSVar17;
@@ -5446,7 +5444,7 @@ void Ship::damageConsole()
             local_30 = (PresentationInterface *)getConsoleDamage(ShipData::currentlyBoardedShip);
             pMVar3 = local_34;
             if (local_30 == (PresentationInterface *)0x0) break;
-            cocos2d::Vec3::Vec3(local_44,(Vec3 *)(*(int *)(*(int *)(*(int *)(local_34 + 0x2d4) +
+            new (local_44) cocos2d::Vec3((Vec3 *)(*(int *)(*(int *)(*(int *)(local_34 + 0x2d4) +
                                                                    0x90) + iVar1) + 0x2fc));
             // [seh] local_8._0_1_ = 4;
             local_3c = (float)*(int *)(local_30 + 0x24) + local_3c;

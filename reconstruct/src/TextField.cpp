@@ -343,7 +343,7 @@ void TextField::update()
             iVar7 = local_34;
           }
         }
-        pCVar14 = (Color3B *)cocos2d::Color3B::Color3B(local_73,'\0','\0','\0');
+        pCVar14 = (Color3B *)new (local_73) cocos2d::Color3B('\0','\0','\0');
         bVar4 = ((Color3B *)(pTVar20 + 4))->operator==(pCVar14);
         if (bVar4) {
           if (*(int **)(this + (local_30 + iVar7) * 4 + -16000) != (int *)0x0) {

@@ -68,7 +68,7 @@ void RoomEditor::describeCurrentState()
     pPVar2 = ghidra::any_singleton();
     (**(code **)(*(int *)pPVar2 + 0x7c))();
     // [seh] local_8 = 0;
-    cocos2d::Vec3::Vec3((Vec3 *)&local_84,(float)local_70 / OSInterface::renderScale,
+    new ((Vec3 *)&local_84) cocos2d::Vec3((float)local_70 / OSInterface::renderScale,
                         local_70._4_4_ / OSInterface::renderScale,
                         local_68 / OSInterface::renderScale);
     local_70 = local_84;

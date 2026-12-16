@@ -507,7 +507,7 @@ LAB_005722e7:
     local_58 = *(AnimationFrames **)(local_58 + 0x34);
     ghidra::str::ctor((std::string *)local_9c,(std::string *)local_44);
     // [seh] local_8._0_1_ = 4;
-    cocos2d::Node::Node(this_01);
+    new (this_01) cocos2d::Node();
     // [seh] local_8._0_1_ = 5;
     *(undefined ***)this_01 = UIAnimatedSprite::vftable;
     ghidra::str::ctor
@@ -601,7 +601,7 @@ LAB_00572447:
     operator_delete(pvVar15,pnVar17);
   }
 LAB_005727d6:
-  cocos2d::Rect::Rect((Rect *)&local_78);
+  new ((Rect *)&local_78) cocos2d::Rect();
   // [seh] local_8 = CONCAT31(local_8._1_3_,9);
   iVar12 = *(int *)(iVar1 + *(int *)(*(int *)(*(int *)(param_2 + 8) + 0xd8) + 0x50));
   local_78 = *(float *)(iVar12 + 0xc) - (float)local_7c * 0.5;
@@ -1548,7 +1548,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
   pSVar6 = (Size *)(**(code **)(**(int **)((char *)this + 0x52c) + 0xb0))();
   pVVar7 = (Vec2 *)(**(code **)(*piVar10 + 0x5c))();
   uStack_44 = 0x573bd0;
-  this_00 = (Rect *)cocos2d::Rect::Rect(local_28,pVVar7,pSVar6);
+  this_00 = (Rect *)new (local_28) cocos2d::Rect(pVVar7,pSVar6);
   // [seh] local_8._0_1_ = 1;
   bVar3 = (this_00)->containsPoint(*(Vec2 *)&param_2);
   // [seh] local_8 = (uint)local_8._1_3_ << 8;

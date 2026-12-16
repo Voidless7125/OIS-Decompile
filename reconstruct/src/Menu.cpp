@@ -28,7 +28,7 @@ Menu::Menu(undefined4 param_1, void * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 2;
-  cocos2d::Node::Node((Node *)this);
+  new ((Node *)this) cocos2d::Node();
   *(undefined4 *)((char *)this + 0x278) = param_1;
   // [vtable] *(undefined ***)this = vftable;
   *(undefined4 *)((char *)this + 0x27c) = in_stack_00000020;
