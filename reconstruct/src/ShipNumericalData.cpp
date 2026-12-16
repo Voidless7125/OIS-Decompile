@@ -793,17 +793,17 @@ double ShipNumericalData::getGrappleArmPercentage(Ship * param_1, int param_2)
 
 {
   float fVar1;
-  ShipModule *this;
+  ShipModule *this_loc;
   char cVar2;
   float fVar3;
   
   if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x2c) != (int *)0x0)) {
     cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x2c) + 0x10))(0);
     if ((cVar2 != '\0') &&
-       (this = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x2c), *(int *)((char *)this + 0x34) != 0)) {
-      fVar1 = *(float *)((char *)this + 0x6c);
+       (this_loc = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x2c), *(int *)((char *)this_loc + 0x34) != 0)) {
+      fVar1 = *(float *)((char *)this_loc + 0x6c);
       fVar3 = fVar1;
-      (this)->getInvertedEfficiencyFloat();
+      (this_loc)->getInvertedEfficiencyFloat();
       return (double)(int)(100.0 - (fVar1 / (fVar3 * *(float *)(*(int *)(*(int *)(*(int *)(param_1 +
                                                                                           0x40) +
                                                                                  0x2c) + 8) + 0x104)
@@ -906,13 +906,13 @@ double ShipNumericalData::getUnreadEmails(Ship * param_1, int param_2)
 
 {
   int iVar1;
-  EmailManager *this;
+  EmailManager *this_loc;
   
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
   ghidra::any_singleton();
-  iVar1 = (this)->getUnreadEmailCount();
+  iVar1 = (this_loc)->getUnreadEmailCount();
   return (double)iVar1;
 }
 

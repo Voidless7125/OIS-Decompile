@@ -3089,16 +3089,16 @@ bool ShipData::checkHasDockingPermission(Ship * param_1, undefined4 param_2, voi
   int iVar1;
   bool bVar2;
   void *pvVar3;
-  SpaceStation *this;
+  SpaceStation *this_loc;
   nothrow_t *pnVar4;
   uint in_stack_00000020;
   
   if (((param_1 != (Ship *)0x0) &&
-      ((this = *(SpaceStation **)(param_1 + 0x17c), this != (SpaceStation *)0x0 ||
-       (this = *(SpaceStation **)(param_1 + 0x178), this != (SpaceStation *)0x0)))) &&
-     ((iVar1 = *(int *)(*(int *)((char *)this + 0x254) + 0x158), iVar1 == 1 ||
+      ((this_loc = *(SpaceStation **)(param_1 + 0x17c), this_loc != (SpaceStation *)0x0 ||
+       (this_loc = *(SpaceStation **)(param_1 + 0x178), this_loc != (SpaceStation *)0x0)))) &&
+     ((iVar1 = *(int *)(*(int *)((char *)this_loc + 0x254) + 0x158), iVar1 == 1 ||
       ((iVar1 == 2 || (iVar1 == 3)))))) {
-    bVar2 = (this)->shipHasDockingClearance(param_1);
+    bVar2 = (this_loc)->shipHasDockingClearance(param_1);
     if (bVar2) {
       bVar2 = true;
       goto LAB_004ce21c;
@@ -3186,7 +3186,7 @@ LAB_004ce2dd:
 bool ShipData::checkHasUndockingPermission(Ship * param_1, undefined4 param_2, void * param_3)
 
 {
-  SpaceStation *this;
+  SpaceStation *this_loc;
   int iVar1;
   bool bVar2;
   FlagManager *pFVar3;
@@ -3216,10 +3216,10 @@ bool ShipData::checkHasUndockingPermission(Ship * param_1, undefined4 param_2, v
     if (((((((byte *)g_gameLogic)[0x11d] != (byte)0x0) ||
           (*(char *)(*(int *)(param_1 + 0x254) + 0xe0) == '\0')) ||
          (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) &&
-        ((this = *(SpaceStation **)(param_1 + 0x178), this != (SpaceStation *)0x0 &&
-         (((iVar1 = *(int *)(*(int *)((char *)this + 0x254) + 0x158), iVar1 == 1 || (iVar1 == 2)) ||
+        ((this_loc = *(SpaceStation **)(param_1 + 0x178), this_loc != (SpaceStation *)0x0 &&
+         (((iVar1 = *(int *)(*(int *)((char *)this_loc + 0x254) + 0x158), iVar1 == 1 || (iVar1 == 2)) ||
           (iVar1 == 3)))))) &&
-       (bVar2 = (this)->shipHasUndockingClearance(param_1), bVar2)) {
+       (bVar2 = (this_loc)->shipHasUndockingClearance(param_1), bVar2)) {
       bVar2 = true;
       goto LAB_004ce40e;
     }
@@ -3250,7 +3250,7 @@ LAB_004ce40e:
 bool ShipData::checkNeedsUndockingPermission(Ship * param_1, undefined4 param_2, void * param_3)
 
 {
-  SpaceStation *this;
+  SpaceStation *this_loc;
   int iVar1;
   bool bVar2;
   void *pvVar3;
@@ -3261,10 +3261,10 @@ bool ShipData::checkNeedsUndockingPermission(Ship * param_1, undefined4 param_2,
       (((((byte *)g_gameLogic)[0x11d] != (byte)0x0 ||
         (*(char *)(*(int *)(param_1 + 0x254) + 0xe0) == '\0')) ||
        (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)))) &&
-     ((this = *(SpaceStation **)(param_1 + 0x178), this != (SpaceStation *)0x0 &&
-      (((iVar1 = *(int *)(*(int *)((char *)this + 0x254) + 0x158), iVar1 == 1 || (iVar1 == 2)) ||
+     ((this_loc = *(SpaceStation **)(param_1 + 0x178), this_loc != (SpaceStation *)0x0 &&
+      (((iVar1 = *(int *)(*(int *)((char *)this_loc + 0x254) + 0x158), iVar1 == 1 || (iVar1 == 2)) ||
        (iVar1 == 3)))))) {
-    bVar2 = (this)->shipHasUndockingClearance(param_1);
+    bVar2 = (this_loc)->shipHasUndockingClearance(param_1);
     if (!bVar2) {
       bVar2 = true;
       goto LAB_004ce4ce;
@@ -3293,7 +3293,7 @@ LAB_004ce4ce:
 bool ShipData::checkCanGetUndockingPermission(int param_1, undefined4 param_2, void * param_3)
 
 {
-  SpaceStation *this;
+  SpaceStation *this_loc;
   bool bVar1;
   int iVar2;
   void *pvVar3;
@@ -3313,13 +3313,13 @@ bool ShipData::checkCanGetUndockingPermission(int param_1, undefined4 param_2, v
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
     bVar1 = checkNeedsUndockingPermission(param_1,0);
-    if ((bVar1) && (this = *(SpaceStation **)(param_1 + 0x178), this != (SpaceStation *)0x0)) {
+    if ((bVar1) && (this_loc = *(SpaceStation **)(param_1 + 0x178), this_loc != (SpaceStation *)0x0)) {
       bVar1 = false;
-      if (*(int *)((char *)this + 0x254) != 0) {
-        bVar1 = *(int *)(*(int *)((char *)this + 0x254) + 0x158) == 1;
+      if (*(int *)((char *)this_loc + 0x254) != 0) {
+        bVar1 = *(int *)(*(int *)((char *)this_loc + 0x254) + 0x158) == 1;
       }
       if (bVar1) {
-        iVar2 = (this)->getCurrentAmountOwed();
+        iVar2 = (this_loc)->getCurrentAmountOwed();
         if (iVar2 == 0) {
           bVar1 = true;
           goto LAB_004ce5a6;
@@ -3487,7 +3487,7 @@ bool ShipData::checkCanUndock(Ship * param_1, undefined4 param_2, void * param_3
   bool bVar1;
   FlagManager *pFVar2;
   void *pvVar3;
-  SpaceStation *this;
+  SpaceStation *this_loc;
   nothrow_t *pnVar4;
   uint in_stack_00000020;
   std::string local_38 [12];
@@ -3515,7 +3515,7 @@ bool ShipData::checkCanUndock(Ship * param_1, undefined4 param_2, void * param_3
        ((((byte *)param_1)[0x281] != (byte)0x0 && (*(int *)(param_1 + 0x178) != 0)))) {
       bVar1 = (*(ShipClass **)(*(int *)(param_1 + 0x178) + 0x254))->canBeDockedWith();
       if (bVar1) {
-        bVar1 = (this)->shipHasUndockingClearance(param_1);
+        bVar1 = (this_loc)->shipHasUndockingClearance(param_1);
         if (bVar1) {
           bVar1 = true;
           goto LAB_004ce888;
@@ -3716,18 +3716,18 @@ bool ShipData::checkOwesMoneyToDockedStation(int param_1, undefined4 param_2, vo
 bool ShipData::checkOwesMoneyToDockedStationAndCanPay(int param_1, undefined4 param_2, void * param_3)
 
 {
-  SpaceStation *this;
+  SpaceStation *this_loc;
   int iVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
   bool bVar4;
   uint in_stack_00000020;
   
-  if ((((param_1 != 0) && (this = *(SpaceStation **)(param_1 + 0x178), this != (SpaceStation *)0x0))
-      && ((iVar1 = *(int *)(*(int *)((char *)this + 0x254) + 0x158), iVar1 == 1 ||
+  if ((((param_1 != 0) && (this_loc = *(SpaceStation **)(param_1 + 0x178), this_loc != (SpaceStation *)0x0))
+      && ((iVar1 = *(int *)(*(int *)((char *)this_loc + 0x254) + 0x158), iVar1 == 1 ||
           ((iVar1 == 2 || (iVar1 == 3)))))) &&
-     ((*(int *)((char *)this + 0x390) != 0 && (0 < (int)*(float *)(*(int *)((char *)this + 0x390) + 0xd0))))) {
-    iVar1 = (this)->getCurrentAmountOwed();
+     ((*(int *)((char *)this_loc + 0x390) != 0 && (0 < (int)*(float *)(*(int *)((char *)this_loc + 0x390) + 0xd0))))) {
+    iVar1 = (this_loc)->getCurrentAmountOwed();
     if (iVar1 <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c)) {
       bVar4 = true;
       goto LAB_004cebf2;
@@ -3756,18 +3756,18 @@ LAB_004cebf2:
 bool ShipData::checkOwesMoneyToDockedStationAndCannotPay(int param_1, undefined4 param_2, void * param_3)
 
 {
-  SpaceStation *this;
+  SpaceStation *this_loc;
   int iVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
   bool bVar4;
   uint in_stack_00000020;
   
-  if ((((param_1 != 0) && (this = *(SpaceStation **)(param_1 + 0x178), this != (SpaceStation *)0x0))
-      && ((iVar1 = *(int *)(*(int *)((char *)this + 0x254) + 0x158), iVar1 == 1 ||
+  if ((((param_1 != 0) && (this_loc = *(SpaceStation **)(param_1 + 0x178), this_loc != (SpaceStation *)0x0))
+      && ((iVar1 = *(int *)(*(int *)((char *)this_loc + 0x254) + 0x158), iVar1 == 1 ||
           ((iVar1 == 2 || (iVar1 == 3)))))) &&
-     ((*(int *)((char *)this + 0x390) != 0 && (0 < (int)*(float *)(*(int *)((char *)this + 0x390) + 0xd0))))) {
-    iVar1 = (this)->getCurrentAmountOwed();
+     ((*(int *)((char *)this_loc + 0x390) != 0 && (0 < (int)*(float *)(*(int *)((char *)this_loc + 0x390) + 0xd0))))) {
+    iVar1 = (this_loc)->getCurrentAmountOwed();
     if (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < iVar1) {
       bVar4 = true;
       goto LAB_004cec92;
@@ -4847,7 +4847,7 @@ bool ShipData::checkTubeCanBePoweredDown(int param_1, undefined4 param_2, void *
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   int iVar2;
-  Weapon *this;
+  Weapon *this_loc;
   char cVar3;
   bool bVar4;
   void *pvVar5;
@@ -4868,10 +4868,10 @@ bool ShipData::checkTubeCanBePoweredDown(int param_1, undefined4 param_2, void *
       cVar3 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x1c))();
       if ((((cVar3 != '\0') && (*(int *)(param_1 + 0x1b4) != -1)) &&
           (iVar2 = *(int *)(*(int *)(param_1 + 0x40) + 0x20), iVar2 != 0)) &&
-         ((this = *(Weapon **)(iVar2 + 0x38 + *(int *)(param_1 + 0x1b4) * 4), this != (Weapon *)0x0
-          && (((char *)this)[0x3c4] == (byte)0x0)))) {
-        if (((char *)this)[0x3bc] == (byte)0x0) {
-          bVar4 = (this)->isSpinningUp();
+         ((this_loc = *(Weapon **)(iVar2 + 0x38 + *(int *)(param_1 + 0x1b4) * 4), this_loc != (Weapon *)0x0
+          && (((char *)this_loc)[0x3c4] == (byte)0x0)))) {
+        if (((char *)this_loc)[0x3bc] == (byte)0x0) {
+          bVar4 = (this_loc)->isSpinningUp();
           if (!bVar4) goto LAB_004cfd36;
         }
         bVar4 = true;
@@ -5403,7 +5403,7 @@ bool ShipData::checkTubeCanFire(int param_1, undefined4 param_2, void * param_3)
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   int iVar2;
-  Weapon *this;
+  Weapon *this_loc;
   char cVar3;
   bool bVar4;
   int extraout_ECX;
@@ -5425,9 +5425,9 @@ bool ShipData::checkTubeCanFire(int param_1, undefined4 param_2, void * param_3)
       cVar3 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x1c))();
       if ((((cVar3 != '\0') && (*(int *)(param_1 + 0x1b4) != -1)) &&
           (iVar2 = *(int *)(*(int *)(param_1 + 0x40) + 0x20), iVar2 != 0)) &&
-         (this = *(Weapon **)(iVar2 + 0x38 + *(int *)(param_1 + 0x1b4) * 4), this != (Weapon *)0x0))
+         (this_loc = *(Weapon **)(iVar2 + 0x38 + *(int *)(param_1 + 0x1b4) * 4), this_loc != (Weapon *)0x0))
       {
-        bVar4 = (this)->canFire();
+        bVar4 = (this_loc)->canFire();
         if ((bVar4) && (*(char *)(extraout_ECX + 0x3c4) == '\0')) {
           bVar4 = true;
           goto LAB_004d061f;
@@ -8677,7 +8677,7 @@ bool ShipData::checkPwrLowPowerWarning(int param_1, undefined4 param_2, void * p
 bool ShipData::checkPwrIsDraining(int param_1, undefined4 param_2, void * param_3)
 
 {
-  SystemManager *this;
+  SystemManager *this_loc;
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -8692,14 +8692,14 @@ bool ShipData::checkPwrIsDraining(int param_1, undefined4 param_2, void * param_
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((param_1 == 0) || (this = *(SystemManager **)(param_1 + 0x40), this == (SystemManager *)0x0))
+  if ((param_1 == 0) || (this_loc = *(SystemManager **)(param_1 + 0x40), this_loc == (SystemManager *)0x0))
   {
     bVar3 = false;
   }
   else {
-    (this)->totalPowerDrain();
+    (this_loc)->totalPowerDrain();
     fVar4 = in_XMM0_Da;
-    (this)->totalPowerGeneration();
+    (this_loc)->totalPowerGeneration();
     bVar3 = fVar4 <= in_XMM0_Da;
   }
   if (0xf < in_stack_00000020) {
@@ -8724,7 +8724,7 @@ bool ShipData::checkPwrIsDraining(int param_1, undefined4 param_2, void * param_
 bool ShipData::checkPwrIsGenerating(int param_1, undefined4 param_2, void * param_3)
 
 {
-  SystemManager *this;
+  SystemManager *this_loc;
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -8739,14 +8739,14 @@ bool ShipData::checkPwrIsGenerating(int param_1, undefined4 param_2, void * para
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((param_1 == 0) || (this = *(SystemManager **)(param_1 + 0x40), this == (SystemManager *)0x0))
+  if ((param_1 == 0) || (this_loc = *(SystemManager **)(param_1 + 0x40), this_loc == (SystemManager *)0x0))
   {
     bVar3 = false;
   }
   else {
-    (this)->totalPowerDrain();
+    (this_loc)->totalPowerDrain();
     fVar4 = in_XMM0_Da;
-    (this)->totalPowerGeneration();
+    (this_loc)->totalPowerGeneration();
     bVar3 = in_XMM0_Da < fVar4;
   }
   if (0xf < in_stack_00000020) {
@@ -14968,7 +14968,7 @@ bool ShipData::checkMenuCanBeginGame(undefined4 param_1, undefined4 param_2, voi
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   FlagManager *pFVar2;
-  SaveHandler *this;
+  SaveHandler *this_loc;
   void *pvVar3;
   nothrow_t *pnVar4;
   uint unaff_EBX;
@@ -14998,7 +14998,7 @@ bool ShipData::checkMenuCanBeginGame(undefined4 param_1, undefined4 param_2, voi
     if (bVar1) {
       if (*(int *)(g_gameLogic + 0x74) != -1) {
         ghidra::any_singleton();
-        bVar1 = (this)->saveExists(*(int *)(g_gameLogic + 0x74));
+        bVar1 = (this_loc)->saveExists(*(int *)(g_gameLogic + 0x74));
         if (!bVar1) {
           bVar1 = true;
           goto LAB_004d9639;
@@ -15046,7 +15046,7 @@ bool ShipData::checkMenuCanBeginStory(undefined4 param_1, undefined4 param_2, vo
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   FlagManager *pFVar2;
-  SaveHandler *this;
+  SaveHandler *this_loc;
   void *pvVar3;
   nothrow_t *pnVar4;
   uint unaff_EBX;
@@ -15073,7 +15073,7 @@ bool ShipData::checkMenuCanBeginStory(undefined4 param_1, undefined4 param_2, vo
     bVar1 = (pFVar2)->flagSet();
     if ((bVar1) && (*(int *)(g_gameLogic + 0x74) != -1)) {
       ghidra::any_singleton();
-      bVar1 = (this)->saveExists(*(int *)(g_gameLogic + 0x74));
+      bVar1 = (this_loc)->saveExists(*(int *)(g_gameLogic + 0x74));
       if (!bVar1) {
         bVar1 = true;
         goto LAB_004d9760;
@@ -15108,7 +15108,7 @@ bool ShipData::checkMenuCanDeleteSave(undefined4 param_1, undefined4 param_2, vo
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   FlagManager *pFVar2;
-  SaveHandler *this;
+  SaveHandler *this_loc;
   void *pvVar3;
   nothrow_t *pnVar4;
   uint unaff_EBX;
@@ -15128,7 +15128,7 @@ bool ShipData::checkMenuCanDeleteSave(undefined4 param_1, undefined4 param_2, vo
   ;
   if ((!bVar1) && (*(int *)(g_gameLogic + 0x74) != -1)) {
     ghidra::any_singleton();
-    bVar1 = (this)->saveExists(*(int *)(g_gameLogic + 0x74));
+    bVar1 = (this_loc)->saveExists(*(int *)(g_gameLogic + 0x74));
     if ((bVar1) && (((byte *)g_gameLogic)[0x1c4] == (byte)0x0)) {
       local_34[0] = (std::string)0x0;
       ghidra::str::assign(local_34,"starting_new_game",0x11);
@@ -15169,7 +15169,7 @@ bool ShipData::checkMenuCanConfirmDelete(undefined4 param_1, undefined4 param_2,
 {
   bool bVar1;
   FlagManager *pFVar2;
-  SaveHandler *this;
+  SaveHandler *this_loc;
   void *pvVar3;
   nothrow_t *pnVar4;
   uint in_stack_00000020;
@@ -15185,7 +15185,7 @@ bool ShipData::checkMenuCanConfirmDelete(undefined4 param_1, undefined4 param_2,
   // [seh] local_8 = 0;
   if (*(int *)(g_gameLogic + 0x74) != -1) {
     ghidra::any_singleton();
-    bVar1 = (this)->saveExists(*(int *)(g_gameLogic + 0x74));
+    bVar1 = (this_loc)->saveExists(*(int *)(g_gameLogic + 0x74));
     if ((bVar1) && (((byte *)g_gameLogic)[0x1c4] != (byte)0x0)) {
       local_34[0] = (std::string)0x0;
       ghidra::str::assign(local_34,"starting_new_game",0x11);
@@ -15760,7 +15760,7 @@ bool ShipData::checkCanTakeShip(undefined4 param_1, undefined4 param_2, void * p
 {
   bool bVar1;
   FlagManager *pFVar2;
-  GameLogic *this;
+  GameLogic *this_loc;
   void *pvVar3;
   nothrow_t *pnVar4;
   uint in_stack_00000020;
@@ -15781,7 +15781,7 @@ bool ShipData::checkCanTakeShip(undefined4 param_1, undefined4 param_2, void * p
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   bVar1 = (pFVar2)->flagSet();
   if (bVar1) {
-    bVar1 = (this)->canTakeShip();
+    bVar1 = (this_loc)->canTakeShip();
     if (bVar1) {
       bVar1 = true;
       goto LAB_004da277;
@@ -15814,7 +15814,7 @@ bool ShipData::checkCannotTakeShip(undefined4 param_1, undefined4 param_2, void 
 {
   bool bVar1;
   FlagManager *pFVar2;
-  GameLogic *this;
+  GameLogic *this_loc;
   void *pvVar3;
   nothrow_t *pnVar4;
   uint in_stack_00000020;
@@ -15835,7 +15835,7 @@ bool ShipData::checkCannotTakeShip(undefined4 param_1, undefined4 param_2, void 
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   bVar1 = (pFVar2)->flagSet();
   if (bVar1) {
-    bVar1 = (this)->canTakeShip();
+    bVar1 = (this_loc)->canTakeShip();
     if (!bVar1) {
       bVar1 = true;
       goto LAB_004da337;

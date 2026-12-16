@@ -15,7 +15,7 @@ void V7::loadFlags(_iobuf * param_1)
   ghidra::lib::_Tree_node_t *p_Var3;
   FILE *in_ECX;
   void *pvVar4;
-  ghidra::lib::_Tree_comp_alloc_t *this;
+  ghidra::lib::_Tree_comp_alloc_t *this_loc;
   nothrow_t *pnVar5;
   std::string *pbVar6;
   std::string *pbVar7;
@@ -95,7 +95,7 @@ void V7::loadFlags(_iobuf * param_1)
       // [seh] local_8._0_1_ = 4;
       *(undefined4 *)(pFVar2 + 0xc) = 0;
       *(undefined4 *)(pFVar2 + 0x10) = 0;
-      p_Var3 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this);
+      p_Var3 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_loc);
       *(ghidra::lib::_Tree_node_t **)(pFVar2 + 0xc) = p_Var3;
       *(undefined4 *)(pFVar2 + 0x24) = 0;
       *(undefined4 *)(pFVar2 + 0x28) = 0xf;

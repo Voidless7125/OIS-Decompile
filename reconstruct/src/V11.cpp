@@ -785,7 +785,7 @@ void V11::loadShips(_iobuf * param_1)
   WeaponClass *pWVar12;
   FILE *in_ECX;
   int *piVar13;
-  ghidra::lib::_Tree_comp_alloc_t *this;
+  ghidra::lib::_Tree_comp_alloc_t *this_loc;
   void *pvVar14;
   nothrow_t *pnVar15;
   int iVar16;
@@ -1021,7 +1021,7 @@ LAB_004c8839:
         *(undefined4 *)pvVar7 = 0;
         *(undefined4 *)(local_78 + 0x10) = 0;
         local_7c = pvVar7;
-        p_Var11 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this);
+        p_Var11 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_loc);
         *(ghidra::lib::_Tree_node_t **)pvVar7 = p_Var11;
         ghidra::Singleton<void>::instance = (FlagManager *)local_78;
         *(undefined4 *)(local_78 + 0x24) = 0;

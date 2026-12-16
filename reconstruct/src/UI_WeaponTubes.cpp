@@ -570,7 +570,7 @@ void UI_WeaponTubes::mouseUp(undefined4 param_1, float param_2)
   int *piVar1;
   char cVar2;
   uint uVar3;
-  NetworkData *this;
+  NetworkData *this_loc;
   undefined4 unaff_ESI;
   int iVar4;
   uint uVar5;
@@ -591,7 +591,7 @@ void UI_WeaponTubes::mouseUp(undefined4 param_1, float param_2)
                   0x104))) {
       if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
         ghidra::any_singleton();
-        (this)->sendShipCommand(0x19,(double)((ulonglong)uVar5 << 0x20),(double)CONCAT44(unaff_ESI,uVar3),
+        (this_loc)->sendShipCommand(0x19,(double)((ulonglong)uVar5 << 0x20),(double)CONCAT44(unaff_ESI,uVar3),
                    (double)CONCAT44(puVar7,pvVar6));
         // [seh] ExceptionList = pvVar6;
         return;

@@ -2441,7 +2441,7 @@ Ship * V12::loadShip(_iobuf * param_1)
   ghidra::lib::_Tree_node_t *p_Var20;
   FILE *in_ECX;
   int *piVar21;
-  ghidra::lib::_Tree_comp_alloc_t *this;
+  ghidra::lib::_Tree_comp_alloc_t *this_loc;
   nothrow_t *pnVar22;
   std::string *pbVar23;
   int iVar24;
@@ -2877,7 +2877,7 @@ LAB_004bfa4a:
         *(undefined4 *)(pwVar19 + 0x10) = 0;
         local_bc = pwVar19;
         local_b8 = pwVar15;
-        p_Var20 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this);
+        p_Var20 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_loc);
         *(ghidra::lib::_Tree_node_t **)pwVar15 = p_Var20;
         *(undefined4 *)(pwVar19 + 0x24) = 0;
         *(undefined4 *)(pwVar19 + 0x28) = 0xf;

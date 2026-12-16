@@ -97,7 +97,7 @@ void UI_ComponentStorage::dragOnto(undefined4 param_1_00, int param_1, int param
   int iVar2;
   undefined1 *puVar3;
   uint uVar4;
-  NetworkData *this;
+  NetworkData *this_loc;
   NetworkData *this_00;
   undefined4 unaff_ESI;
   char *pcVar5;
@@ -118,7 +118,7 @@ void UI_ComponentStorage::dragOnto(undefined4 param_1_00, int param_1, int param
         if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
           // [seh] ExceptionList = &stack0xfffffff0;
           ghidra::any_singleton();
-          (this)->sendShipCommand(0x80,(double)((ulonglong)uVar4 << 0x20),(double)CONCAT44(pvVar7,unaff_ESI)
+          (this_loc)->sendShipCommand(0x80,(double)((ulonglong)uVar4 << 0x20),(double)CONCAT44(pvVar7,unaff_ESI)
 ,(double)CONCAT44(uVar9,puVar8));
           // [seh] ExceptionList = pvVar7;
           return;

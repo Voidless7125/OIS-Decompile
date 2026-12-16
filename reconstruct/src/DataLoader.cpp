@@ -5549,7 +5549,7 @@ void DataLoader::createPassengerQuirk()
   Requirement *pRVar12;
   uint uVar13;
   ghidra::vector *pvVar14;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   ghidra::lib::_Tree_t *this_02;
@@ -5748,7 +5748,7 @@ LAB_004452f2:
   uStack_98 = 0x4454c5;
   ghidra::str::assign((std::string *)local_2c,"email",5);
   if (iVar21 == 0) {
-    uVar13 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar13 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar16 = (nothrow_t *)(local_18 + 1);
       pvVar15 = local_2c[0];
@@ -6655,7 +6655,7 @@ void DataLoader::createPassengers()
   std::string *pbVar3;
   uint uVar4;
   ghidra::vector *pvVar5;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   void *pvVar6;
@@ -6717,7 +6717,7 @@ LAB_00446714:
   uStack_6c = 0x446745;
   ghidra::str::assign((std::string *)local_2c,"passenger",9);
   if (iVar8 == 0) {
-    uVar4 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar4 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar7 = (nothrow_t *)(local_18 + 1);
       pvVar6 = local_2c[0];
@@ -6836,7 +6836,7 @@ void DataLoader::createJunk()
   uint uVar16;
   ghidra::vector *pvVar17;
   nothrow_t *pnVar18;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   ghidra::lib::_Tree_t *this_02;
@@ -7157,7 +7157,7 @@ LAB_00446ae8:
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
     uStack_a4 = 0x44704d;
     ghidra::str::assign((std::string *)local_2c,"content",7);
-    uVar16 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar16 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar18 = (nothrow_t *)(local_18 + 1);
       pvVar19 = local_2c[0];
@@ -8090,7 +8090,7 @@ void DataLoader::createZone()
   ghidra::vector *pvVar10;
   int iVar11;
   undefined4 *puVar12;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::_Tree_t *this_01;
   ghidra::lib::map_t *this_02;
@@ -8526,7 +8526,7 @@ LAB_00448231:
   pAStack_ac = (AnimationFrames *)0x4488dc;
   ghidra::str::assign((std::string *)local_2c,"entryflag",9);
   if (iVar17 == 0) {
-    uVar9 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar9 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar14 = (nothrow_t *)(local_18 + 1);
       pvVar13 = local_2c[0];
@@ -10524,7 +10524,7 @@ void DataLoader::createModule()
   ComponentInterface *pCVar10;
   Sound SVar11;
   undefined8 *puVar12;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::_Tree_t *this_00;
   ghidra::lib::map_t *this_01;
   ghidra::lib::map_t *this_02;
@@ -10896,7 +10896,7 @@ LAB_0044aef3:
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"configuration",0xd);
   if (iVar16 == 0) {
-    uVar7 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar7 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar15 = (nothrow_t *)(local_18 + 1);
       pvVar14 = local_2c[0];
@@ -18551,7 +18551,7 @@ void DataLoader::createAds()
   AnimationFrames *pAVar5;
   uint uVar6;
   ghidra::vector *pvVar7;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   void *pvVar8;
@@ -18617,7 +18617,7 @@ LAB_00455874:
   uStack_80 = 0x4558a5;
   ghidra::str::assign((std::string *)local_2c,"ad",2);
   if (iVar11 == 0) {
-    uVar6 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar6 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar9 = (nothrow_t *)(local_18 + 1);
       pvVar8 = local_2c[0];
@@ -18796,7 +18796,7 @@ void DataLoader::createEmotes()
   uint uVar4;
   ghidra::vector *pvVar5;
   int iVar6;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   void *pvVar7;
@@ -18863,7 +18863,7 @@ LAB_00455c84:
   pbStack_70 = (std::string *)0x455cb5;
   ghidra::str::assign((std::string *)local_2c,"emote",5);
   if (iVar10 == 0) {
-    uVar4 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar4 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar8 = (nothrow_t *)(local_18 + 1);
       pvVar7 = local_2c[0];
@@ -19031,7 +19031,7 @@ void DataLoader::createAnimationFrames()
   CharacterAnimationManager *pCVar5;
   uint uVar6;
   ghidra::vector *pvVar7;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   void *pvVar8;
@@ -19096,7 +19096,7 @@ LAB_00456084:
   uStack_80 = 0x4560b5;
   ghidra::str::assign((std::string *)local_2c,"animationframes",0xf);
   if (iVar10 == 0) {
-    uVar6 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar6 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar9 = (nothrow_t *)(local_18 + 1);
       pvVar8 = local_2c[0];
@@ -19299,7 +19299,7 @@ void DataLoader::createCharacterClass()
   uint uVar9;
   ghidra::vector *pvVar10;
   std::string *pbVar11;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   ghidra::lib::_Tree_t *this_02;
@@ -19446,7 +19446,7 @@ LAB_00456517:
   uStack_8c = 0x45665a;
   ghidra::str::assign((std::string *)local_2c,"overlay",7);
   if (iVar7 == 0) {
-    uVar9 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar9 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar13 = (nothrow_t *)(local_18 + 1);
       pvVar12 = local_2c[0];
@@ -19832,7 +19832,7 @@ void DataLoader::createCharacter()
   CharacterLocation *pCVar13;
   std::string *pbVar14;
   ghidra::vector *pvVar15;
-  ghidra::lib::_Tree_comp_alloc_t *this;
+  ghidra::lib::_Tree_comp_alloc_t *this_loc;
   ghidra::lib::_Tree_t *this_00;
   ghidra::lib::map_t *this_01;
   ghidra::lib::map_t *this_02;
@@ -19923,7 +19923,7 @@ void DataLoader::createCharacter()
   *(undefined4 *)pAVar22 = 0;
   *(undefined4 *)(pAVar7 + 0x70) = 0;
   local_94 = pAVar22;
-  p_Var8 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this);
+  p_Var8 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_loc);
   *(ghidra::lib::_Tree_node_t **)pAVar22 = p_Var8;
   // [seh] local_8 = CONCAT31(local_8._1_3_,5);
   local_c0 = 0x456f12;
@@ -21114,7 +21114,7 @@ void DataLoader::createConversation()
   uint uVar10;
   ghidra::vector *pvVar11;
   std::string *pbVar12;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   void *pvVar13;
@@ -21712,7 +21712,7 @@ LAB_00458a18:
   uStack_7c = 0x4594a8;
   ghidra::str::assign((std::string *)local_2c,"req",3);
   if (iVar15 == 0) {
-    uVar10 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar10 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar14 = (nothrow_t *)(local_18 + 1);
       pvVar13 = local_2c[0];
@@ -21847,7 +21847,7 @@ void DataLoader::createConversationElement()
   uint uVar11;
   ghidra::vector *pvVar12;
   std::string *pbVar13;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   ghidra::lib::_Tree_t *this_02;
@@ -22129,7 +22129,7 @@ LAB_004597a5:
   uStack_88 = 0x459b99;
   ghidra::str::assign((std::string *)local_2c,"givelicense",0xb);
   if (iVar16 == 0) {
-    uVar11 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar11 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar15 = (nothrow_t *)(local_18 + 1);
       pvVar14 = local_2c[0];
@@ -23613,7 +23613,7 @@ void DataLoader::createConversationOption()
   ConversationOption *pCVar9;
   uint uVar10;
   ghidra::vector *pvVar11;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   std::string *pbVar12;
@@ -23864,7 +23864,7 @@ LAB_0045bbf4:
   uStack_88 = 0x45beb7;
   ghidra::str::assign((std::string *)local_2c,"req",3);
   if (iVar15 == 0) {
-    uVar10 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar10 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar14 = (nothrow_t *)(local_18 + 1);
       pvVar13 = local_2c[0];
@@ -25547,7 +25547,7 @@ void DataLoader::createContract()
   undefined4 uVar19;
   TradeEngine *pTVar20;
   TradeLocation *pTVar21;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   ghidra::lib::_Tree_t *this_02;
@@ -25842,7 +25842,7 @@ LAB_0045e591:
     local_2c = (void *)((uint)local_2c & 0xffffff00);
     ghidra::str::assign((std::string *)&local_2c,"to",2);
     if (iVar25 == 0) {
-      uVar17 = ghidra::lib::_Tree__count(this,(std::string *)&local_2c);
+      uVar17 = ghidra::lib::_Tree__count(this_loc,(std::string *)&local_2c);
       if (0xf < uStack_18) {
         pnVar23 = (nothrow_t *)(uStack_18 + 1);
         pvVar22 = local_2c;
@@ -28167,7 +28167,7 @@ void DataLoader::createSpaceStation()
   FictionData *pFVar19;
   Faction *pFVar20;
   std::string *pbVar21;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   void *pvVar22;
@@ -28790,7 +28790,7 @@ LAB_00462157:
   uStack_108 = 0x4623ab;
   ghidra::str::assign((std::string *)local_2c,"existflag",9);
   if (iVar9 == 0) {
-    uVar16 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar16 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar23 = (nothrow_t *)(local_18 + 1);
       pvVar22 = local_2c[0];
@@ -30028,7 +30028,7 @@ void DataLoader::configureLocations(LocationManager * param_1)
   uint uVar5;
   ghidra::vector *pvVar6;
   int in_ECX;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   void *pvVar7;
@@ -30249,7 +30249,7 @@ LAB_00463db8:
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
     uStack_94 = 0x46413c;
     ghidra::str::assign((std::string *)local_2c,"location",8);
-    uVar5 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar5 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar8 = (nothrow_t *)(local_18 + 1);
       pvVar7 = local_2c[0];
@@ -31618,7 +31618,7 @@ void DataLoader::checkAndCreateWidget(void * param_1)
   ghidra::vector *pvVar3;
   std::string *pbVar4;
   ghidra::lib::_Tree_t *in_ECX;
-  ghidra::lib::map_t *this;
+  ghidra::lib::map_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   void *pvVar5;
@@ -31643,7 +31643,7 @@ void DataLoader::checkAndCreateWidget(void * param_1)
   uVar2 = ghidra::lib::_Tree__count(in_ECX,(std::string *)&param_1);
   if (uVar2 != 0) {
     uVar2 = 0;
-    pvVar3 = ghidra::lib::map__operator_x5b_x5d(this,(std::string *)&param_1);
+    pvVar3 = ghidra::lib::map__operator_x5b_x5d(this_loc,(std::string *)&param_1);
     this_00 = (ghidra::lib::map_t *)(*(int *)(pvVar3 + 4) - *(int *)pvVar3);
     if ((int)this_00 / 0x18 + ((int)this_00 >> 0x1f) != (int)this_00 >> 0x1f) {
       iVar7 = 0;
@@ -35998,7 +35998,7 @@ void DataLoader::createCharacterAnimationSet()
   CharacterAnimationManager *pCVar5;
   uint uVar6;
   ghidra::vector *pvVar7;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   void *pvVar8;
@@ -36092,7 +36092,7 @@ LAB_0046d9c4:
   uStack_84 = 0x46da95;
   ghidra::str::assign((std::string *)local_2c,"animation",9);
   if (iVar10 == 0) {
-    uVar6 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar6 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar9 = (nothrow_t *)(local_18 + 1);
       pvVar8 = local_2c[0];
@@ -36226,7 +36226,7 @@ void DataLoader::createStats()
   ghidra::vector *pvVar3;
   int iVar4;
   void *pvVar5;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   undefined4 ****ppppuVar6;
@@ -36299,7 +36299,7 @@ LAB_0046dda4:
     local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
     pppuStack_8c = (undefined4 ****)0x46df33;
     ghidra::str::assign((std::string *)local_2c,"stat",4);
-    uVar2 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar2 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar7 = (nothrow_t *)(local_18 + 1);
       ppppuVar6 = (undefined4 ****)local_2c[0];
@@ -37600,7 +37600,7 @@ void DataLoader::createEmail()
   Requirement *pRVar15;
   ghidra::vector *pvVar16;
   void *pvVar17;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   ghidra::lib::_Tree_t *this_02;
@@ -38182,7 +38182,7 @@ LAB_0046f849:
     local_18 = 0xf;
     local_2c[0] = (undefined1 *)((uint)local_2c[0] & 0xffffff00);
     ghidra::str::assign((std::string *)local_2c,"givelicense",0xb);
-    uVar14 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar14 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     // [mislabelled-dtor] word::~word((word *)local_2c);
     if (uVar14 != 0) {
       local_b0 = (undefined1 *)0x0;
@@ -40966,7 +40966,7 @@ void DataLoader::createSynthetic()
   Scenario *pSVar18;
   std::string *pbVar19;
   std::string *pbVar20;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   ghidra::lib::_Tree_t *this_02;
@@ -41561,7 +41561,7 @@ LAB_00474648:
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"pod",3);
   if (iVar10 == 0) {
-    uVar16 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar16 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     // [mislabelled-dtor] word::~word((word *)local_2c);
     if (uVar16 != 0) {
       uVar16 = 0;
@@ -43214,7 +43214,7 @@ void DataLoader::createStoryNote()
   std::string *pbVar11;
   Requirement *pRVar12;
   ghidra::vector *pvVar13;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   void *pvVar14;
@@ -43412,7 +43412,7 @@ LAB_00476ea2:
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
     ghidra::str::assign((std::string *)local_2c,"req",3);
-    uVar16 = ghidra::lib::_Tree__count(this,(std::string *)local_2c);
+    uVar16 = ghidra::lib::_Tree__count(this_loc,(std::string *)local_2c);
     if (0xf < local_18) {
       pnVar15 = (nothrow_t *)(local_18 + 1);
       pvVar14 = local_2c[0];
@@ -46469,7 +46469,7 @@ void DataLoader::parseGeneric(uchar * param_1)
   std::string *pbVar10;
   std::string *pbVar11;
   void *pvVar12;
-  ghidra::lib::_Tree_t *this;
+  ghidra::lib::_Tree_t *this_loc;
   ghidra::lib::map_t *this_00;
   ghidra::lib::map_t *this_01;
   ghidra::lib::map_t *this_02;
@@ -46923,7 +46923,7 @@ void DataLoader::parseGeneric(uchar * param_1)
     // [seh] ExceptionList = local_10;
     return;
   }
-  uVar8 = ghidra::lib::_Tree__count(this,pbVar7);
+  uVar8 = ghidra::lib::_Tree__count(this_loc,pbVar7);
   if (uVar8 == 0) {
     uVar8 = ghidra::lib::_Tree__count((ghidra::lib::_Tree_t *)&data,pbVar7);
     if (uVar8 == 0) {
