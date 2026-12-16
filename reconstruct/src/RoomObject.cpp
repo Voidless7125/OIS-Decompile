@@ -2870,7 +2870,7 @@ void RoomObject::runLogic(float param_1)
            (PresentationInterface *)new ((void *)(local_14)) PresentationInterface();
     }
     // [seh] local_8 = 0xffffffff;
-    if (*(int *)(ghidra::Singleton<void>::instance + 0x3b0) != -1) goto LAB_0053deda;
+    if (*(int *)((char *)ghidra::Singleton<void>::instance + 0x3b0) != -1) goto LAB_0053deda;
     bVar3 = isInteractAble(this);
     if (!bVar3) goto LAB_0053df5a;
     local_14 = aPStack_70;
@@ -2934,8 +2934,8 @@ LAB_0053deda:
            (PresentationInterface *)new ((void *)(local_18)) PresentationInterface();
     }
     // [seh] local_8 = 0xffffffff;
-    if (((*(RoomObject **)(ghidra::Singleton<void>::instance + 0x408) != (RoomObject *)0x0) &&
-        (*(RoomObject **)(ghidra::Singleton<void>::instance + 0x408) == this)) &&
+    if (((*(RoomObject **)((char *)ghidra::Singleton<void>::instance + 0x408) != (RoomObject *)0x0) &&
+        (*(RoomObject **)((char *)ghidra::Singleton<void>::instance + 0x408) == this)) &&
        (pPVar11 = ghidra::any_singleton(), *(int *)(pPVar11 + 0x3b0) == -1)) goto LAB_0053df5a;
     uVar4 = 0xff;
     iVar10 = **(int **)((char *)this + 0x3dc);

@@ -139,14 +139,14 @@ LAB_0043ba76:
       cocos2d::Color3B::Color3B(local_223,0x80,'@',0x80);
       if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       uVar13 = local_210;
       local_214 = (undefined1 *)&uStack_260;

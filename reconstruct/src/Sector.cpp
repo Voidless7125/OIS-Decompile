@@ -1179,14 +1179,14 @@ void Sector::setNewBounties()
       *(int *)local_30 = iVar19;
       if (bVar23) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       pcVar6 = local_40;
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);

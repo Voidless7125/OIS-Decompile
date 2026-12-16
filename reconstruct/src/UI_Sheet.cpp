@@ -1230,8 +1230,8 @@ bool UI_Sheet::keyUp(KeyCode param_1)
   // [seh] local_8 = 0xffffffff;
   if (param_1 != 0) {
     uVar4 = 0;
-    puVar3 = *(undefined4 **)(ghidra::Singleton<void>::instance + 0x18);
-    uVar5 = *(int *)(ghidra::Singleton<void>::instance + 0x1c) - (int)puVar3 >> 2;
+    puVar3 = *(undefined4 **)((char *)ghidra::Singleton<void>::instance + 0x18);
+    uVar5 = *(int *)((char *)ghidra::Singleton<void>::instance + 0x1c) - (int)puVar3 >> 2;
     if (uVar5 != 0) {
       do {
         if (*(KeyCode *)*puVar3 == param_1) {

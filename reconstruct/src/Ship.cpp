@@ -5431,7 +5431,7 @@ void Ship::damageConsole()
              (PresentationInterface *)new ((void *)(local_30)) PresentationInterface();
         // [seh] local_8._0_1_ = 1;
       }
-      iVar8 = *(int *)(ghidra::Singleton<void>::instance + 0x2d4);
+      iVar8 = *(int *)((char *)ghidra::Singleton<void>::instance + 0x2d4);
       uVar11 = 0;
       piVar7 = (int *)(iVar8 + 0x90);
       local_34 = (MetaGameAction *)ghidra::Singleton<void>::instance;
@@ -6873,8 +6873,8 @@ LAB_00513c72:
       // [seh] local_8 = 0;
     }
     pPVar4 = ghidra::Singleton<void>::instance;
-    pPVar10 = ghidra::Singleton<void>::instance + 0x2d4;
-    pCVar1 = (Color3B *)(ghidra::Singleton<void>::instance + 0x3cc);
+    pPVar10 = (char *)ghidra::Singleton<void>::instance + 0x2d4;
+    pCVar1 = (Color3B *)((char *)ghidra::Singleton<void>::instance + 0x3cc);
     *(undefined2 *)pCVar1 = *(undefined2 *)(*(int *)pPVar10 + 0x8c);
     pPVar4[0x3ce] = *(PresentationInterface *)(*(int *)pPVar10 + 0x8e);
     bVar16 = ((Color3B *)(pPVar4 + 0x3cf))->operator==(pCVar1);

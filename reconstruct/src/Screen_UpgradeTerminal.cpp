@@ -1784,7 +1784,7 @@ LAB_00552710:
           // [seh] local_8 = 0;
         }
         pTVar6 = ghidra::Singleton<void>::instance;
-        iVar7 = *(int *)(ghidra::Singleton<void>::instance + 0x11c);
+        iVar7 = *(int *)((char *)ghidra::Singleton<void>::instance + 0x11c);
         *(int *)(iVar7 + 0x5c) = iVar5;
         *(undefined4 *)(iVar7 + 0x60) = 1;
         *(undefined4 *)(iVar7 + 0x48) = 1;

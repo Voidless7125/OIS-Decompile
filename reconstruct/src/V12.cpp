@@ -848,101 +848,101 @@ void V12::saveFactionStates(_iobuf * param_1)
   while( true ) {
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
-    if ((uint)(*(int *)(ghidra::Singleton<void>::instance + 4) - *(int *)ghidra::Singleton<void>::instance >> 2) <= uVar4)
+    if ((uint)(*(int *)((char *)ghidra::Singleton<void>::instance + 4) - *(int *)ghidra::Singleton<void>::instance >> 2) <= uVar4)
     break;
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
-    fwrite(*(void **)(*(int *)ghidra::Singleton<void>::instance + uVar4 * 4),4,1,in_ECX);
+    fwrite(*(void **)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar4 * 4),4,1,in_ECX);
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
-    fwrite((void *)(*(int *)(*(int *)ghidra::Singleton<void>::instance + uVar4 * 4) + 0xe0),1,1,in_ECX);
+    fwrite((void *)(*(int *)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar4 * 4) + 0xe0),1,1,in_ECX);
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
-    fwrite((void *)(*(int *)(*(int *)ghidra::Singleton<void>::instance + uVar4 * 4) + 0xd8),4,1,in_ECX);
+    fwrite((void *)(*(int *)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar4 * 4) + 0xd8),4,1,in_ECX);
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
-    fwrite((void *)(*(int *)(*(int *)ghidra::Singleton<void>::instance + uVar4 * 4) + 0xd4),4,1,in_ECX);
+    fwrite((void *)(*(int *)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar4 * 4) + 0xd4),4,1,in_ECX);
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
-    fwrite((void *)(*(int *)(*(int *)ghidra::Singleton<void>::instance + uVar4 * 4) + 0xd0),4,1,in_ECX);
+    fwrite((void *)(*(int *)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar4 * 4) + 0xd0),4,1,in_ECX);
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
-    fwrite((void *)(*(int *)(*(int *)ghidra::Singleton<void>::instance + uVar4 * 4) + 0xdc),4,1,in_ECX);
+    fwrite((void *)(*(int *)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar4 * 4) + 0xdc),4,1,in_ECX);
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
-    iVar1 = *(int *)(*(int *)ghidra::Singleton<void>::instance + uVar4 * 4);
+    iVar1 = *(int *)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar4 * 4);
     puVar3 = (undefined4 *)(iVar1 + 8);
     if (0xf < *(uint *)(iVar1 + 0x1c)) {
       puVar3 = (undefined4 *)*puVar3;

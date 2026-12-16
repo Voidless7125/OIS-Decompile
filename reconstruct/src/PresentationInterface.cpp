@@ -3321,8 +3321,8 @@ bool PresentationInterface::doToggleRoomObject(Ship * param_1, double param_2, d
     // [seh] local_8 = 0xffffffff;
   }
   uVar3 = 0;
-  piVar1 = *(int **)(*(int *)(ghidra::Singleton<void>::instance + 0x2d4) + 0x90);
-  uVar5 = *(int *)(*(int *)(ghidra::Singleton<void>::instance + 0x2d4) + 0x94) - (int)piVar1 >> 2;
+  piVar1 = *(int **)(*(int *)((char *)ghidra::Singleton<void>::instance + 0x2d4) + 0x90);
+  uVar5 = *(int *)(*(int *)((char *)ghidra::Singleton<void>::instance + 0x2d4) + 0x94) - (int)piVar1 >> 2;
   piVar4 = piVar1;
   if (uVar5 != 0) {
     while (*(int *)(*piVar4 + 0x50) != (int)(double)CONCAT44(param_2._0_4_,in_stack_00000008)) {

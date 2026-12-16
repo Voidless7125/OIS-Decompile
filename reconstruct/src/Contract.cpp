@@ -862,14 +862,14 @@ void Contract::performContractCompletion()
     local_14 = 1;
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
     local_14 = 0xffffffff;
     local_58 = (ghidra::Singleton<void>::instance)->getFactionForID();
@@ -1081,14 +1081,14 @@ void Contract::performContractFailure()
     // [seh] local_8 = 1;
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
     // [seh] local_8 = 0xffffffff;
     this_02 = (ghidra::Singleton<void>::instance)->getFactionForID();

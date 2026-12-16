@@ -6785,17 +6785,17 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
     while( true ) {
       if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       this_01 = local_e0;
-      if ((uint)(*(int *)(ghidra::Singleton<void>::instance + 4) - *(int *)ghidra::Singleton<void>::instance >> 2) <= uVar10
+      if ((uint)(*(int *)((char *)ghidra::Singleton<void>::instance + 4) - *(int *)ghidra::Singleton<void>::instance >> 2) <= uVar10
          ) {
         pcVar11 = "`!Licenses";
         if (local_dc < 1) {
@@ -7014,33 +7014,33 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
       // [seh] local_8 = 0;
       if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       // [seh] local_8 = 0xffffffff;
-      bVar3 = (*(Faction **)(*(int *)ghidra::Singleton<void>::instance + uVar10 * 4))->officeAtLocation();
+      bVar3 = (*(Faction **)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar10 * 4))->officeAtLocation();
       if (bVar3) break;
 LAB_0048f179:
       uVar10 = uVar10 + 1;
     }
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
-    if (*(char *)(*(int *)(*(int *)ghidra::Singleton<void>::instance + uVar10 * 4) + 0xe0) != '\0')
+    if (*(char *)(*(int *)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar10 * 4) + 0xe0) != '\0')
     goto LAB_0048f179;
     local_dc = local_dc + 1;
     uVar10 = uVar10 + 1;
@@ -7114,16 +7114,16 @@ void TradeEngine::populateCompanies(ghidra::vector * param_1)
     local_d8 = uVar8;
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
-    if ((uint)(*(int *)(ghidra::Singleton<void>::instance + 4) - *(int *)ghidra::Singleton<void>::instance >> 2) <= uVar8) {
+    if ((uint)(*(int *)((char *)ghidra::Singleton<void>::instance + 4) - *(int *)ghidra::Singleton<void>::instance >> 2) <= uVar8) {
       // [seh] ExceptionList = local_1c;
       // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
       return;
@@ -7135,17 +7135,17 @@ void TradeEngine::populateCompanies(ghidra::vector * param_1)
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       uStack_11c = 0x48f84b;
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
     local_14 = 0xffffffff;
-    bVar2 = (*(Faction **)(*(int *)ghidra::Singleton<void>::instance + uVar8 * 4))->officeAtLocation();
+    bVar2 = (*(Faction **)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar8 * 4))->officeAtLocation();
     if (bVar2) {
       local_2c = 0;
       uStack_28 = 0xf;
@@ -7153,16 +7153,16 @@ void TradeEngine::populateCompanies(ghidra::vector * param_1)
       local_14 = 1;
       if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
-      if (*(char *)(*(int *)(*(int *)ghidra::Singleton<void>::instance + uVar8 * 4) + 0xe0) == '\0') {
+      if (*(char *)(*(int *)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar8 * 4) + 0xe0) == '\0') {
         uStack_110 = 0x48f9e0;
         pwVar4 = (word *)strUsingArgs((char *)local_6c);
         if ((word *)&local_3c != pwVar4) {
@@ -7226,16 +7226,16 @@ LAB_0048fc79:
       }
       if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
-      if (*(char *)(*(int *)(*(int *)ghidra::Singleton<void>::instance + uVar8 * 4) + 0xe0) == '\0') {
+      if (*(char *)(*(int *)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar8 * 4) + 0xe0) == '\0') {
         uVar10 = ' ';
         uVar9 = '@';
         this_00 = local_ea;
@@ -7248,14 +7248,14 @@ LAB_0048fc79:
       cocos2d::Color3B::Color3B(this_00,'@',uVar9,uVar10);
       if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       local_e4 = abStack_120;
       local_128 = 0x48fb65;
@@ -7268,19 +7268,19 @@ LAB_0048fc79:
       local_14._0_1_ = 3;
       if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       local_14._0_1_ = 1;
       paVar5 = (allocator<ListData> *)
                new ((void *)(local_d0)) ListData(**(undefined4 **)
-                                             (*(int *)ghidra::Singleton<void>::instance + uVar8 * 4));
+                                             (*(int *)(char *)ghidra::Singleton<void>::instance + uVar8 * 4));
       pvVar1 = local_e0;
       local_14 = CONCAT31(local_14._1_3_,4);
       if (*(ListData **)(local_e0 + 8) == *(ListData **)(local_e0 + 4)) {
@@ -7961,16 +7961,16 @@ LAB_00490857:
       while( true ) {
         if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(0x18);
-          *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-          *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+          *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+          *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
           *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-          *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-          *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-          *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-          *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-          *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+          *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+          *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+          *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+          *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+          *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         }
-        if ((uint)(*(int *)(ghidra::Singleton<void>::instance + 4) - *(int *)ghidra::Singleton<void>::instance >> 2) <=
+        if ((uint)(*(int *)((char *)ghidra::Singleton<void>::instance + 4) - *(int *)ghidra::Singleton<void>::instance >> 2) <=
             uVar13) break;
         ghidra::str::ctor((std::string *)&uStack_7c,pbVar9);
         // [seh] local_8._0_1_ = 0xd;

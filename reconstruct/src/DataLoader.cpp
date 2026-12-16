@@ -6451,21 +6451,21 @@ LAB_004452f2:
   }
   if (ghidra::Singleton<void>::instance == (PassengerManager *)0x0) {
     ghidra::Singleton<void>::instance = operator_new(0x18);
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
   }
   pPVar4 = ghidra::Singleton<void>::instance;
-  ppAVar3 = *(AnimationFrames ***)(ghidra::Singleton<void>::instance + 0x10);
-  if (*(AnimationFrames ***)(ghidra::Singleton<void>::instance + 0x14) == ppAVar3) {
+  ppAVar3 = *(AnimationFrames ***)((char *)ghidra::Singleton<void>::instance + 0x10);
+  if (*(AnimationFrames ***)((char *)ghidra::Singleton<void>::instance + 0x14) == ppAVar3) {
     uStack_98 = 0x4462b4;
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(ghidra::Singleton<void>::instance + 0xc),ppAVar3,(AnimationFrames **)&local_7c);
+              ((ghidra::vector *)((char *)ghidra::Singleton<void>::instance + 0xc),ppAVar3,(AnimationFrames **)&local_7c);
   }
   else {
     *ppAVar3 = local_6c;
@@ -6611,18 +6611,18 @@ void DataLoader::createPassenger(void * param_1)
       }
       if (ghidra::Singleton<void>::instance == (PassengerManager *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       pPVar3 = ghidra::Singleton<void>::instance;
-      ppAVar2 = *(AnimationFrames ***)(ghidra::Singleton<void>::instance + 4);
-      if (*(AnimationFrames ***)(ghidra::Singleton<void>::instance + 8) == ppAVar2) {
+      ppAVar2 = *(AnimationFrames ***)((char *)ghidra::Singleton<void>::instance + 4);
+      if (*(AnimationFrames ***)((char *)ghidra::Singleton<void>::instance + 8) == ppAVar2) {
         ghidra::lib::vector___Emplace_reallocate
                   ((ghidra::vector *)ghidra::Singleton<void>::instance,ppAVar2,(AnimationFrames **)&local_3c);
       }
@@ -7671,18 +7671,18 @@ LAB_00446ae8:
   }
   if (ghidra::Singleton<void>::instance == (JunkManager *)0x0) {
     ghidra::Singleton<void>::instance = operator_new(0x18);
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
   }
   pJVar6 = ghidra::Singleton<void>::instance;
-  ppAVar3 = *(AnimationFrames ***)(ghidra::Singleton<void>::instance + 4);
-  if (*(AnimationFrames ***)(ghidra::Singleton<void>::instance + 8) == ppAVar3) {
+  ppAVar3 = *(AnimationFrames ***)((char *)ghidra::Singleton<void>::instance + 4);
+  if (*(AnimationFrames ***)((char *)ghidra::Singleton<void>::instance + 8) == ppAVar3) {
     uStack_a4 = 0x447967;
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)ghidra::Singleton<void>::instance,ppAVar3,&local_88);
   }
@@ -12943,14 +12943,14 @@ LAB_0044de71:
       // [seh] local_8._0_1_ = 0xe;
       if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       // [seh] local_8._0_1_ = 0xd;
       pFVar9 = (ghidra::Singleton<void>::instance)->getFactionForID();
@@ -43565,20 +43565,20 @@ LAB_00476ea2:
   debugPrint("DETAIL","Added story note (\'%s\')");
   if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
     ghidra::Singleton<void>::instance = operator_new(0x18);
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-    *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+    *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
   }
   pFVar8 = ghidra::Singleton<void>::instance;
-  ppAVar2 = *(AnimationFrames ***)(ghidra::Singleton<void>::instance + 0x10);
-  if (*(AnimationFrames ***)(ghidra::Singleton<void>::instance + 0x14) == ppAVar2) {
+  ppAVar2 = *(AnimationFrames ***)((char *)ghidra::Singleton<void>::instance + 0x10);
+  if (*(AnimationFrames ***)((char *)ghidra::Singleton<void>::instance + 0x14) == ppAVar2) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(ghidra::Singleton<void>::instance + 0xc),ppAVar2,(AnimationFrames **)&local_7c);
+              ((ghidra::vector *)((char *)ghidra::Singleton<void>::instance + 0xc),ppAVar2,(AnimationFrames **)&local_7c);
   }
   else {
     *ppAVar2 = (AnimationFrames *)local_68;

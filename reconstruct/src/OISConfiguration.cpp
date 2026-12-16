@@ -1334,9 +1334,9 @@ LAB_004b2c55:
       ghidra::Singleton<void>::instance = (InputConfiguration *)new ((void *)(pIVar11)) InputConfiguration();
       // [seh] local_8._0_1_ = 0;
     }
-    piVar3 = *(int **)(ghidra::Singleton<void>::instance + 0x10);
+    piVar3 = *(int **)((char *)ghidra::Singleton<void>::instance + 0x10);
     pIVar11 = ghidra::Singleton<void>::instance;
-    for (piVar18 = *(int **)(ghidra::Singleton<void>::instance + 0xc); piVar18 != piVar3; piVar18 = piVar18 + 1)
+    for (piVar18 = *(int **)((char *)ghidra::Singleton<void>::instance + 0xc); piVar18 != piVar3; piVar18 = piVar18 + 1)
     {
       iVar4 = *piVar18;
       if ((*(char *)(iVar4 + 0x18) != '\0') || (*(int *)(iVar4 + 0x1c) != *(int *)(iVar4 + 0x20))) {

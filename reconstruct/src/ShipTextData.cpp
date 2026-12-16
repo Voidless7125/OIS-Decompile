@@ -10058,16 +10058,16 @@ Ship * ShipTextData::getTradeStrBottom(Ship * param_1, int param_2)
     }
     // [seh] local_8 = (TradeEngine *)0xffffffff;
     if (in_stack_0000000c != 1) {
-      iVar1 = *(int *)(*(int *)(ghidra::Singleton<void>::instance + 0x11c) + 4 + in_stack_0000000c * 0x44);
+      iVar1 = *(int *)(*(int *)((char *)ghidra::Singleton<void>::instance + 0x11c) + 4 + in_stack_0000000c * 0x44);
       if (iVar1 == 1) {
         ghidra::str::ctor
-                  ((std::string *)param_1,(std::string *)(ghidra::Singleton<void>::instance + 0x54));
+                  ((std::string *)param_1,(std::string *)((char *)ghidra::Singleton<void>::instance + 0x54));
         // [seh] ExceptionList = local_10;
         return param_1;
       }
       if (iVar1 == 2) {
         ghidra::str::ctor
-                  ((std::string *)param_1,(std::string *)(ghidra::Singleton<void>::instance + 0x3c));
+                  ((std::string *)param_1,(std::string *)((char *)ghidra::Singleton<void>::instance + 0x3c));
         // [seh] ExceptionList = local_10;
         return param_1;
       }
@@ -10140,7 +10140,7 @@ Ship * ShipTextData::getTradeStrFull(Ship * param_1, int param_2)
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
-    if (*(int *)(*(int *)(ghidra::Singleton<void>::instance + 0x11c) + 4 + in_stack_0000000c * 0x44) == 0) {
+    if (*(int *)(*(int *)((char *)ghidra::Singleton<void>::instance + 0x11c) + 4 + in_stack_0000000c * 0x44) == 0) {
       uVar2 = 0x6f;
       pcVar1 = 
       "Welcome to one of many `0Omega Automated Trading Screens`7.\n\nYour items are on the left, ours are on the right."
@@ -10563,10 +10563,10 @@ Ship * ShipTextData::getSelectedPodIcon(Ship * param_1, int param_2)
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
-    if ((*(int *)(ghidra::Singleton<void>::instance + 0x10c) == 2) &&
-       (*(int *)(ghidra::Singleton<void>::instance + 0x114) != -1)) {
+    if ((*(int *)((char *)ghidra::Singleton<void>::instance + 0x10c) == 2) &&
+       (*(int *)((char *)ghidra::Singleton<void>::instance + 0x114) != -1)) {
       iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0xc +
-                      *(int *)(ghidra::Singleton<void>::instance + 0x114) * 4);
+                      *(int *)((char *)ghidra::Singleton<void>::instance + 0x114) * 4);
       if (iVar2 == 0) {
         uVar5 = 0x11;
         pcVar4 = "cargopod_none.png";

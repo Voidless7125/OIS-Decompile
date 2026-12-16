@@ -2673,23 +2673,23 @@ LAB_004084d0:
       debugPrint("WORLD","Removing synthetic object %s",puVar5);
       if (ghidra::Singleton<void>::instance == (JunkManager *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       pJVar3 = ghidra::Singleton<void>::instance;
       this_00 = (GameLogic *)0x0;
-      puVar5 = *(undefined4 **)(ghidra::Singleton<void>::instance + 0xc);
-      pGVar10 = (GameLogic *)(*(int *)(ghidra::Singleton<void>::instance + 0x10) - (int)puVar5 >> 2);
+      puVar5 = *(undefined4 **)((char *)ghidra::Singleton<void>::instance + 0xc);
+      pGVar10 = (GameLogic *)(*(int *)((char *)ghidra::Singleton<void>::instance + 0x10) - (int)puVar5 >> 2);
       if (pGVar10 != (GameLogic *)0x0) {
         do {
           if (*(int *)*puVar5 == *piVar2) {
-            puVar5 = *(undefined4 **)(*(int *)(ghidra::Singleton<void>::instance + 0xc) + (int)this_00 * 4);
+            puVar5 = *(undefined4 **)(*(int *)((char *)ghidra::Singleton<void>::instance + 0xc) + (int)this_00 * 4);
             local_18 = puVar5;
             if (puVar5 != (undefined4 *)0x0) {
               ((Sector *)puVar5[1])->removeSyntheticObject((SyntheticObject *)*puVar5);
@@ -8921,9 +8921,9 @@ void GameLogic::skipIntroSequence()
     // [seh] local_8 = 0xffffffff;
   }
   pPVar6 = ghidra::Singleton<void>::instance;
-  iVar7 = *(int *)(ghidra::Singleton<void>::instance + 0x2d4);
+  iVar7 = *(int *)((char *)ghidra::Singleton<void>::instance + 0x2d4);
   uVar8 = 0;
-  *(undefined1 **)(ghidra::Singleton<void>::instance + 0x294) = &DAT_bf800000;
+  *(undefined1 **)((char *)ghidra::Singleton<void>::instance + 0x294) = &DAT_bf800000;
   if (*(int *)(iVar7 + 0x94) - *(int *)(iVar7 + 0x90) >> 2 != 0) {
     do {
       iVar1 = *(int *)(*(int *)(iVar7 + 0x90) + uVar8 * 4);
