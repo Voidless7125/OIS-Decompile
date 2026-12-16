@@ -465,7 +465,7 @@ void EmailManager::getEmailStateText()
         operator_delete(pvVar11,pnVar12);
         pEVar10 = extraout_ECX_00;
       }
-      iVar5 = getUnreadEmailCount(pEVar10);
+      iVar5 = (pEVar10)->getUnreadEmailCount();
       pcVar7 = (char *)strUsingArgs((char *)local_2c,"`3Inbox : `%c%d\n",
                                     (uint)(iVar5 < 1) * 8 + 0x30,iVar5);
       // [seh] local_8 = 4;
@@ -489,8 +489,8 @@ void EmailManager::getEmailStateText()
         operator_delete(pvVar11,pnVar12);
         pEVar10 = extraout_ECX_02;
       }
-      iVar5 = getUnreadNewsArticleCount(pEVar10);
-      iVar9 = getUnreadNewsArticleCount(this_00);
+      iVar5 = (pEVar10)->getUnreadNewsArticleCount();
+      iVar9 = (this_00)->getUnreadNewsArticleCount();
       pcVar7 = (char *)strUsingArgs((char *)local_2c,"`3News  : `%c%d\n",
                                     (uint)(iVar9 < 1) * 8 + 0x30,iVar5);
       // [seh] local_8 = 5;
@@ -893,7 +893,7 @@ void EmailManager::syncEmails(CommsData * param_1)
         iVar1 = *(int *)(this_00 + uVar7 * 4);
         if ((*(char *)(iVar1 + 0x65) == '\0') && (*(char *)(iVar1 + 100) != '\0')) {
           *(undefined1 *)(iVar1 + 100) = 0;
-          sendEmail(this_00,param_1,*(Email **)(*(int *)((char *)this + 8) + uVar7 * 4));
+          (this_00)->sendEmail(param_1,*(Email **)(*(int *)((char *)this + 8) + uVar7 * 4));
           local_34 = (undefined4 ***)((int)local_34 + 1);
           iVar1 = *(int *)(*(int *)((char *)this + 8) + uVar7 * 4);
           ppppuVar5 = (undefined4 ****)(iVar1 + 4);

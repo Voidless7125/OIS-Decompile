@@ -14913,8 +14913,7 @@ bool ShipData::checkCanBeginDock(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg
   if ((param_1 != (Ship *)0x0) && (*(int *)(param_1 + 0xd4) != 3)) {
     (param_1)->getSpeed();
     if (in_XMM0_Da <= 0.4) {
-      pSVar2 = (*(Sector **)(param_1 + 0x24))->getSpaceStationClosestTo((float)*(double *)(param_1 + 0x28),
-                          (float)*(double *)(param_1 + 0x30));
+      pSVar2 = (*(Sector **)(param_1 + 0x24))->getSpaceStationClosestTo();
       if (pSVar2 != (Ship *)0x0) {
         fVar6 = (float)*(double *)(pSVar2 + 0x30);
         // [seh] local_8 = CONCAT31(local_8._1_3_,2);
@@ -14979,8 +14978,7 @@ bool ShipData::checkCannotBeginDock(Ship * param_1, undefined4 param_2, void * p
       bVar5 = true;
       goto LAB_004d9396;
     }
-    pSVar2 = (*(Sector **)(param_1 + 0x24))->getSpaceStationClosestTo((float)*(double *)(param_1 + 0x28),
-                        (float)*(double *)(param_1 + 0x30));
+    pSVar2 = (*(Sector **)(param_1 + 0x24))->getSpaceStationClosestTo();
     if (pSVar2 == (Ship *)0x0) {
       bVar5 = true;
       goto LAB_004d9396;

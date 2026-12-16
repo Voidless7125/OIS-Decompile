@@ -115,7 +115,7 @@ void NPCShipManager::generateNewFreighter(int param_1)
   (*(SystemManager **)(this_00 + 0x40))->addModule(pSVar4, -1);
   (*(ShipBehaviour **)(this_00 + 0x44))->configureShipDesires();
   debugPrint("GAME","Generating freighter: %s");
-  pSVar6 = getRandomSpaceStation(this_02,*(int *)(this_00 + 0x20),*(Ship **)((char *)this + 4));
+  pSVar6 = (this_02)->getRandomSpaceStation(*(int *)(this_00 + 0x20),*(Ship **)((char *)this + 4));
   *(SpaceStation **)((char *)this + 4) = pSVar6;
   pSVar7 = pSVar6 + 8;
   if ((std::string *)(*(int *)(this_00 + 0x44) + 0x7c) != (std::string *)pSVar7) {
@@ -140,8 +140,8 @@ void NPCShipManager::generateNewFreighter(int param_1)
   ghidra::str::ctor
             ((std::string *)&local_a0,(std::string *)(*(int *)(this_00 + 0x44) + 0x94));
   pSVar7 = GameData::getSpaceStation(*(std::string *)(&local_a0));
-  pSVar7 = getRandomSpaceStation(this_03,*(int *)(this_00 + 0x20),(Ship *)pSVar7);
-  setFreighterDestination(this,this_00,pSVar7);
+  pSVar7 = (this_03)->getRandomSpaceStation(*(int *)(this_00 + 0x20),(Ship *)pSVar7);
+  setFreighterDestination(this_00,pSVar7);
   ghidra::any_singleton();
   (this_04)->generateShipComms(this_00);
   iVar3 = rand();
@@ -1606,7 +1606,7 @@ void NPCShipManager::runSectorLogic(int param_1)
       local_4c = *(NPCShipManager **)((char *)this + 8);
     }
     if (iVar19 < (int)(&SM_PoliceCount)[*(int *)(pNVar5 + 8)]) {
-      generateNewPoliceVessel(local_4c,*(int *)pNVar5);
+      (local_4c)->generateNewPoliceVessel(*(int *)pNVar5);
       local_4c = *(NPCShipManager **)((char *)this + 8);
     }
     local_48 = *(int **)(*(int *)(g_gameData + 0xcc) + 0xb4);
@@ -1633,7 +1633,7 @@ void NPCShipManager::runSectorLogic(int param_1)
       } while (uVar17 != uVar16);
     }
     if (iVar19 < (int)local_48) {
-      generateNewPirateVessel(pNVar5,*(int *)(local_4c + iVar11));
+      (pNVar5)->generateNewPirateVessel(*(int *)(local_4c + iVar11));
     }
     piVar7 = *(int **)(g_gameData + 0x9c);
     iVar19 = *(int *)(g_gameData + 0xa0) - (int)piVar7 >> 2;
@@ -1672,8 +1672,7 @@ void NPCShipManager::runSectorLogic(int param_1)
       } while (uVar17 != uVar16);
     }
     if (iVar18 < (int)piVar7) {
-      generateNewMilitaryVessel
-                (*(NPCShipManager **)((char *)this + 8),*(int *)(*(NPCShipManager **)((char *)this + 8) + iVar11));
+      (*(NPCShipManager **)((char *)this + 8))->generateNewMilitaryVessel(*(int *)(*(NPCShipManager **)((char *)this + 8) + iVar11));
     }
     uVar16 = 0;
     pGVar15 = g_gameData;
@@ -1687,8 +1686,7 @@ void NPCShipManager::runSectorLogic(int param_1)
           pGVar15 = g_gameData;
           if (pSVar6 == (Ship *)0x0) {
             debugPrint("WORLD","Spawning a bounty here.");
-            generateVesselFromBounty
-                      (this_00,*(Bounty **)(*(int *)(g_gameData + 0x130) + uVar16 * 4));
+            (this_00)->generateVesselFromBounty(*(Bounty **)(*(int *)(g_gameData + 0x130) + uVar16 * 4));
             pGVar15 = g_gameData;
           }
         }
@@ -1742,7 +1740,7 @@ void NPCShipManager::runSectorLogic(int param_1)
                 pNVar5 = (NPCShipManager *)(iVar19 + -8);
               }
             }
-            pSVar8 = getRandomSpaceStation(pNVar5,*(int *)(pSVar6 + 0x20),(Ship *)pNVar5);
+            pSVar8 = (pNVar5)->getRandomSpaceStation(*(int *)(pSVar6 + 0x20),(Ship *)pNVar5);
             pSVar1 = pSVar8 + 8;
             pSVar13 = pSVar1;
             if (0xf < *(uint *)(pSVar8 + 0x1c)) {
@@ -1759,7 +1757,7 @@ void NPCShipManager::runSectorLogic(int param_1)
           }
         }
         else if (*(int *)(pNVar5 + 0x70) == 7) {
-          runPoliceVesselLogic(pNVar5,pSVar6);
+          (pNVar5)->runPoliceVesselLogic(pSVar6);
         }
       }
     }

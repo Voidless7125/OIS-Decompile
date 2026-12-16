@@ -1284,7 +1284,7 @@ void ComputerSystem::selectedArticle(int param_1)
 
 {
   *(int *)this = param_1;
-  renderArticle(this,*(CommsData **)(g_gameData + 300),*(int *)(*(int *)((char *)this + 0x34) + param_1 * 4)
+  renderArticle(*(CommsData **)(g_gameData + 300),*(int *)(*(int *)((char *)this + 0x34) + param_1 * 4)
                );
   return;
 }
@@ -1964,7 +1964,7 @@ void ComputerSystem::selectedEmail(int param_1)
     return;
   }
   *(int *)this = param_1;
-  renderEmail(this,*(CommsData **)(g_gameData + 300),*(int *)(*(int *)((char *)this + 0xc) + param_1 * 4));
+  renderEmail(*(CommsData **)(g_gameData + 300),*(int *)(*(int *)((char *)this + 0xc) + param_1 * 4));
   return;
 }
 
@@ -1983,7 +1983,7 @@ void ComputerSystem::selectedDraft(int param_1)
     return;
   }
   uStack_1c = 0x4b654e;
-  renderDraft(this,*(CommsData **)(g_gameData + 300),param_1);
+  renderDraft(*(CommsData **)(g_gameData + 300),param_1);
   return;
 }
 

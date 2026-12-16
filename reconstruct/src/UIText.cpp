@@ -1487,7 +1487,7 @@ LAB_0055ff9a:
       DAT_0065e440 = (AnimationFrames *)pSVar6;
       ((Ref *)pSVar6)->retain();
     }
-    cleanupRender(this_);
+    (this_)->cleanupRender();
     new ((Color3B *)&local_38) cocos2d::Color3B();
     local_38 = DAT_0065d9ed;
     local_36 = DAT_0065d9ef;

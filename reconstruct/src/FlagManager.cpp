@@ -556,7 +556,7 @@ void FlagManager::runLogic(float param_1)
   }
   if (uVar2 != 0) {
     do {
-      runFlagLogic(this,*pfVar3,unaff_EDI);
+      runFlagLogic(*pfVar3,unaff_EDI);
       pfVar3 = pfVar3 + 1;
       uVar4 = uVar4 + 1;
     } while (uVar4 != uVar2);
@@ -571,7 +571,7 @@ void FlagManager::runLogic(float param_1)
     }
     if (uVar2 != 0) {
       do {
-        runFlagLogic(this,*pfVar3,unaff_EDI);
+        runFlagLogic(*pfVar3,unaff_EDI);
         pfVar3 = pfVar3 + 1;
         uVar4 = uVar4 + 1;
       } while (uVar4 != uVar2);

@@ -225,16 +225,13 @@ void ShipModule::generatePower(float param_1)
     local_10 = 1.0;
     if (*(int *)(*(int *)((char *)this + 8) + 4) == 0xd) {
       local_10 = (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x28);
-      (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt(local_10,
-                 (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x30));
+      (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt();
       local_10 = *(float *)(*(int *)((char *)this + 8) + 0x104) * local_10;
     }
     iVar1 = (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent();
     if (0.0 < *(float *)(*(int *)((char *)this + 8) + 200) * ((float)iVar1 / 100.0) * local_10) {
       if (*(int *)(*(int *)((char *)this + 8) + 4) == 0xd) {
-        (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt(
-                   (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x28),
-                   (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x30));
+        (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt();
       }
       (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent()
       ;
@@ -445,8 +442,7 @@ float ShipModule::getCurrentGenerationRate()
   
   if (*(int *)(*(int *)((char *)this + 8) + 4) == 0xd) {
     iVar1 = *(int *)(*(int *)((char *)this + 4) + 0x48);
-    (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt(
-               (float)*(double *)(iVar1 + 0x28),(float)*(double *)(iVar1 + 0x30));
+    (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt();
   }
   (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent();
   return (float)extraout_ST0;
@@ -969,11 +965,11 @@ LAB_004af02d:
       *(int *)((char *)this_ + 0x28) = (int)(((local_50 + fVar29) / fVar28) * 100.0);
       fVar29 = (float)*(int *)(iVar9 + 0x8c);
       if (*(int *)(iVar9 + 4) == 3) {
-        getInvertedEfficiencyFloat(this_);
+        (this_)->getInvertedEfficiencyFloat();
         fVar29 = fVar28 * (float)*(int *)(*(int *)((char *)this_ + 8) + 0x8c);
       }
       else if (*(int *)(iVar9 + 4) == 7) {
-        getInvertedEfficiencyFloat(this_);
+        (this_)->getInvertedEfficiencyFloat();
         fVar29 = (float)*(int *)(*(int *)((char *)this_ + 8) + 0x8c) * fVar28 * 0.5;
       }
       if (*(float *)((char *)this_ + 0x24) < fVar29) goto LAB_004b0369;

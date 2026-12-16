@@ -850,7 +850,7 @@ void UI_ModuleRepair::render()
         bVar4 = true;
       }
       fStack_48 = 8.006047e-39;
-      renderComponent(this,uVar7,pSVar6,bVar4);
+      renderComponent(uVar7,pSVar6,bVar4);
       pSVar6 = *(ShipModule **)((char *)this + 0x428);
       uVar7 = uVar7 + 1;
     } while (uVar7 < (uint)(*(int *)(**(int **)(pSVar6 + 0xc) + 0x54) -
@@ -1370,7 +1370,7 @@ LAB_005737df:
   }
   else {
     ((char *)this)[0x518] = (byte)0x1;
-    bVar3 = anyScrews(this_00);
+    bVar3 = (this_00)->anyScrews();
     if (bVar3) {
       *(undefined1 **)((char *)this + 0x51c) = &DAT_bf800000;
       puVar10 = &DAT_bf800000;
@@ -1554,7 +1554,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   (local_28)->~Rect();
   if (bVar3) {
-    bVar3 = anyScrews(this_01);
+    bVar3 = (this_01)->anyScrews();
     if (!bVar3) {
       uStack_44 = 0;
       abStack_54[0] = (std::string)0x0;
@@ -1710,7 +1710,7 @@ LAB_00573fd4:
     ((Rect *)&stack0xffffffd8)->~Rect();
     if (!bVar2) {
       if (((byte *)this_02)[0x1c] != (byte)0x0) {
-        iVar4 = getComponentSlot(this,param_2,param_3);
+        iVar4 = getComponentSlot();
         if (iVar4 == -1) {
           if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
             ghidra::any_singleton();
@@ -1744,7 +1744,7 @@ LAB_00573fd4:
                  "Close shield first.");
       goto LAB_005740ea;
     }
-    bVar2 = anyScrews(this_03);
+    bVar2 = (this_03)->anyScrews();
     if (!bVar2) {
       if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         ShipInterface::doEngToggleShield(*(Ship **)(g_gameData + 0xd0),0,0,0);
@@ -1912,7 +1912,7 @@ LAB_00574336:
   }
   pUVar9 = this;
   iVar2 = (**(code **)(*(int *)this + 0xb0))();
-  iVar2 = getComponentSlot(this,param_4,*(float *)(iVar2 + 4) - param_5);
+  iVar2 = getComponentSlot();
   if (iVar2 != -1) {
     if (param_1 == 0x65) {
       if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
@@ -1979,7 +1979,7 @@ std::string * UI_ModuleRepair::getDragLook(std::string * param_2, undefined4 par
 LAB_00574545:
   if (*(char *)(iVar1 + 0x1c) != '\0') {
     // [cookie] iVar1 = (**(code **)(*(int *)this + 0xb0))(___security_cookie ^ (uint)&stack0xfffffffc);
-    iVar1 = getComponentSlot(this,param_3,*(float *)(iVar1 + 4) - param_4);
+    iVar1 = getComponentSlot();
     debugPrint("DETAIL","ELEMENT: %d",iVar1);
     if (iVar1 != -1) {
       pSVar2 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(
@@ -2057,7 +2057,7 @@ LAB_005746c5:
   }
   // [seh] ExceptionList = &local_10;
   // [cookie] iVar1 = (**(code **)(*(int *)this + 0xb0))(___security_cookie ^ (uint)&stack0xfffffffc);
-  iVar1 = getComponentSlot(this,param_2,*(float *)(iVar1 + 4) - param_3);
+  iVar1 = getComponentSlot();
   debugPrint("DETAIL","ELEMENT: %d",iVar1);
   // [seh] ExceptionList = local_10;
   return iVar1;

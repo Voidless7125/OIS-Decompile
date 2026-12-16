@@ -6138,7 +6138,7 @@ void TradeEngine::performComponentTrade(TextEngine * param_1)
   if (*(int *)(iVar1 + 0x48) != 1) {
     puVar8 = (undefined1 *)&stack0xfffffffc;
     if ((*(int *)(iVar1 + 0x48) != 2) ||
-       (bVar9 = currentSaleValid(this,1,(TextEngine *)0x0), puVar8 = puStack_20, !bVar9))
+       (bVar9 = currentSaleValid(1,(TextEngine *)0x0), puVar8 = puStack_20, !bVar9))
     goto LAB_0048eea8;
     ghidra::str::ctor
               (local_94,(std::string *)
@@ -6365,7 +6365,7 @@ LAB_0048eb48:
   }
   iVar14 = *(int *)(ShipData::currentlyBoardedShip + 0x398);
   // [seh] puStack_20 = &stack0xfffffffc;
-  bVar9 = currentPurchaseValid(this,1,(TextEngine *)0x0);
+  bVar9 = currentPurchaseValid(1,(TextEngine *)0x0);
   puVar8 = puStack_20;
   if (!bVar9) goto LAB_0048eea8;
   ghidra::str::ctor

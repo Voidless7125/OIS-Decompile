@@ -266,7 +266,7 @@ LAB_00591700:
         return;
       }
     }
-    pPVar5 = calculatePath(this,(PathContext *)((char *)this + 0x50),1000 - *(int *)((char *)this + 0x48),
+    pPVar5 = calculatePath((PathContext *)((char *)this + 0x50),1000 - *(int *)((char *)this + 0x48),
                            (bool)uVar7);
     if (pPVar5 == (PathNode *)0x0) {
       pPVar2 = extraout_ECX;

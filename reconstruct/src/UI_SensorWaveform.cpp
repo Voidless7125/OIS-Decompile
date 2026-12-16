@@ -582,7 +582,7 @@ void UI_SensorWaveform::renderAnalog()
           puVar4 = (undefined3 *)
                    new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
           iVar9 = local_20;
-          renderPeak(local_18,&local_34,CONCAT13(extraout_var_02,*puVar4),0xfffffffd,0x40);
+          (local_18)->renderPeak((float *)&local_34,CONCAT13(extraout_var_02,*puVar4),0xfffffffd,0x40);
           local_20 = iVar9 + 8;
           local_1c = local_1c - 1;
         } while (local_1c != 0);
@@ -592,7 +592,7 @@ void UI_SensorWaveform::renderAnalog()
       iVar9 = local_40;
       puVar4 = (undefined3 *)
                new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
-      renderPeak(local_18,&local_34,CONCAT13(extraout_var_03,*puVar4),0xfffffffd,0x40);
+      (local_18)->renderPeak((float *)&local_34,CONCAT13(extraout_var_03,*puVar4),0xfffffffd,0x40);
       local_24 = 0;
       local_20 = 0x41200000;
       local_34 = 0;
@@ -610,7 +610,7 @@ void UI_SensorWaveform::renderAnalog()
           puVar4 = (undefined3 *)
                    new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
           iVar9 = local_20;
-          renderPeak(local_18,&local_34,CONCAT13(extraout_var_04,*puVar4),0xfffffffe,0x80);
+          (local_18)->renderPeak((float *)&local_34,CONCAT13(extraout_var_04,*puVar4),0xfffffffe,0x80);
           local_20 = iVar9 + 8;
           local_1c = local_1c - 1;
         } while (local_1c != 0);
@@ -620,7 +620,7 @@ void UI_SensorWaveform::renderAnalog()
       puVar4 = (undefined3 *)
                new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
       pUVar7 = local_18;
-      renderPeak(local_18,&local_34,CONCAT13(extraout_var_05,*puVar4),0xfffffffe,0x80);
+      (local_18)->renderPeak((float *)&local_34,CONCAT13(extraout_var_05,*puVar4),0xfffffffe,0x80);
       local_2c = 0;
       uVar2 = 0;
       local_28 = 0x41200000;
@@ -630,7 +630,7 @@ void UI_SensorWaveform::renderAnalog()
         do {
           puVar4 = (undefined3 *)
                    new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
-          renderPeak(pUVar7,&local_34,CONCAT13(extraout_var_06,*puVar4),0,0xff);
+          (pUVar7)->renderPeak((float *)&local_34,CONCAT13(extraout_var_06,*puVar4),0,0xff);
           uVar2 = uVar2 + 1;
         } while (uVar2 < uVar1);
       }
@@ -645,7 +645,7 @@ void UI_SensorWaveform::renderAnalog()
         do {
           puVar4 = (undefined3 *)
                    new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
-          renderPeak(pUVar7,&local_34,CONCAT13(extraout_var_01,*puVar4),0,0xff);
+          (pUVar7)->renderPeak((float *)&local_34,CONCAT13(extraout_var_01,*puVar4),0,0xff);
           uVar2 = uVar2 + 1;
         } while (uVar2 < uVar1);
       }
@@ -653,7 +653,7 @@ void UI_SensorWaveform::renderAnalog()
                new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
       uVar11 = CONCAT22(extraout_var,*puVar5);
     }
-    renderPeak(pUVar7,&local_34,
+    (pUVar7)->renderPeak((float *)&local_34,
                CONCAT13((char)((uint)uVar11 >> 0x18),
                         CONCAT12(*(undefined1 *)(puVar5 + 1),(short)uVar11)),0,0xff);
     ghidra::lib::vector___x7evector((ghidra::vector *)&local_40);

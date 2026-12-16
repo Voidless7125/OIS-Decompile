@@ -670,7 +670,7 @@ void UI_TextField::mouseDown(undefined4 param_2, undefined4 param_3)
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  updatePressedStates(this,param_2,param_3);
+  updatePressedStates(param_2,param_3);
   (**(code **)(*extraout_ECX + 0x294))(uVar1,this);
   // [seh] ExceptionList = local_10;
   return;
@@ -697,7 +697,7 @@ void UI_TextField::mouseUp(undefined4 param_2, undefined4 param_3)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  updatePressedStates(this,param_2,param_3);
+  updatePressedStates(param_2,param_3);
   if (((char *)this)[0x48e] != (byte)0x0) {
     iVar6 = -1;
     SVar5 = 9;

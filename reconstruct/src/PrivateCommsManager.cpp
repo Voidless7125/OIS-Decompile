@@ -67,7 +67,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
       iVar13 = (this_00)->getNextValidElement();
       *(int *)(this_00 + 0x24) = iVar13;
       (*(PrivateComm **)((char *)this + 0x70))->render((std::string *)((char *)this + 0x38), (std::string *)((char *)this + 0x50));
-      render(this,true,true);
+      render(true,true);
     }
     else if (param_1 == 0x1c) {
       if (*(PrivateComm **)((char *)this + 0x70) == (PrivateComm *)0x0) {
@@ -75,7 +75,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
       }
       (*(PrivateComm **)((char *)this + 0x70))->changeElement(-1);
       (*(PrivateComm **)((char *)this + 0x70))->render((std::string *)((char *)this + 0x38), (std::string *)((char *)this + 0x50));
-      render(this,true,true);
+      render(true,true);
     }
     else {
       if (((param_1 != 0x3b) && (param_1 != 0xa4)) && (param_1 != 0x23)) {
@@ -85,18 +85,17 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
       if (iVar13 != -2) {
         if (iVar13 == -1) {
           goBackToList();
-          render(this,false,true);
+          render(false,true);
           goto LAB_00430e77;
         }
-        generateSpaceStationComms
-                  (this_01,*(PrivateComm **)((char *)this + 0x70),
+        (this_01)->generateSpaceStationComms(*(PrivateComm **)((char *)this + 0x70),
                    *(SpaceStation **)(*(PrivateComm **)((char *)this + 0x70) + 8));
         *(int *)(*(int *)((char *)this + 0x70) + 0x28) = iVar13;
         *(undefined4 *)(*(int *)((char *)this + 0x70) + 0x24) = 0;
         iVar13 = (*(PrivateComm **)((char *)this + 0x70))->getValidatedElement();
         *(int *)(*(int *)((char *)this + 0x70) + 0x24) = iVar13;
       }
-      render(this,false,true);
+      render(false,true);
     }
     goto LAB_00430e77;
   }
@@ -106,7 +105,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
     }
     if (*(int *)((char *)this + 0x8c) == 0) {
       goBackToList();
-      render(this,false,true);
+      render(false,true);
       return true;
     }
     if (*(char *)(*(int *)((char *)this + 0x8c) + 0x1d) != '\0') {
@@ -123,7 +122,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
     ghidra::any_singleton();
     pCVar6 = (*(Conversation **)((char *)this + 0x8c))->getElement(*(int *)((char *)this + 0x88));
     (this_02)->performElementActions(pCVar6);
-    render(this,false,true);
+    render(false,true);
     bVar3 = hasValidOptionInCurrentElement();
     ((char *)this)[4] = (PrivateCommsManager)!bVar3;
     goto LAB_00430e77;
@@ -133,7 +132,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
       *(int *)((char *)this + 0xc) = *(int *)((char *)this + 0xc) + 1;
       if ((uint)(*(int *)((char *)this + 0x78) - *(int *)((char *)this + 0x74) >> 2) <= *(uint *)((char *)this + 0xc)) {
         *(undefined4 *)((char *)this + 0xc) = 0;
-        render(this,true,true);
+        render(true,true);
         goto LAB_00430e77;
       }
     }
@@ -152,7 +151,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
           }
           ShipInterface::soundHigh(unaff_EDI);
           switchTo(*(int *)((char *)this + 0xc));
-          render(this,false,true);
+          render(false,true);
           goto LAB_00430e77;
         }
         bVar3 = param_1 == 7;
@@ -166,7 +165,7 @@ LAB_00430bd7:
       *(int *)pPVar1 = *(int *)pPVar1 + -1;
       if (*(int *)pPVar1 < 0) {
         *(int *)((char *)this + 0xc) = (*(int *)((char *)this + 0x78) - *(int *)((char *)this + 0x74) >> 2) + -1;
-        render(this,true,true);
+        render(true,true);
         goto LAB_00430e77;
       }
     }
@@ -207,7 +206,7 @@ LAB_00430d0f:
         *(int *)((char *)this + 0x94) = *(int *)((char *)this + 0x94) + 1;
         if ((uint)(piVar11[0x19] - piVar11[0x18] >> 2) <= *(uint *)((char *)this + 0x94)) {
           *(undefined4 *)((char *)this + 0x94) = 0;
-          render(this,true,true);
+          render(true,true);
           goto LAB_00430e77;
         }
       }
@@ -270,7 +269,7 @@ LAB_00430dde:
       }
     }
   }
-  render(this,true,true);
+  render(true,true);
 LAB_00430e77:
   pSVar8 = ShipData::currentlyBoardedShip;
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
@@ -395,7 +394,7 @@ LAB_00430f76:
       (this_01)->performElementActions(pCVar4);
       bVar1 = false;
     }
-    render(this,true,bVar1);
+    render(true,bVar1);
     bVar1 = hasValidOptionInCurrentElement();
     ((char *)this)[4] = (PrivateCommsManager)!bVar1;
   }
@@ -445,7 +444,7 @@ void PrivateCommsManager::switchTo(int param_1)
       iVar3 = (*(PrivateComm **)((char *)this + 0x70))->getValidatedElement();
       *(int *)(*(int *)((char *)this + 0x70) + 0x24) = iVar3;
       *(undefined4 *)((char *)this + 0x90) = *(undefined4 *)(*(int *)((char *)this + 0x70) + 8);
-      render(this,false,true);
+      render(false,true);
       return;
     }
     if ((iVar1 == 0) || (iVar1 == 3)) {
@@ -481,7 +480,7 @@ void PrivateCommsManager::switchTo(int param_1)
       }
     }
   }
-  render(this,false,true);
+  render(false,true);
   return;
 }
 
@@ -497,7 +496,7 @@ void PrivateCommsManager::cancelCurrentHail()
   *(undefined4 *)((char *)this + 0x8c) = 0;
   *(undefined4 *)((char *)this + 0x90) = 0;
   *(undefined4 *)((char *)this + 0xc) = 0;
-  render(this,true,true);
+  render(true,true);
   return;
 }
 
@@ -512,7 +511,7 @@ void PrivateCommsManager::goBackToList()
   *(undefined4 *)((char *)this + 0x8c) = 0;
   *(undefined4 *)((char *)this + 0x90) = 0;
   *(undefined4 *)((char *)this + 0xc) = 0;
-  render(this,true,true);
+  render(true,true);
   return;
 }
 
@@ -1032,7 +1031,7 @@ LAB_00431a93:
   if (iVar17 == 0) {
     regenerateList();
 LAB_00431dbc:
-    render(this,true,true);
+    render(true,true);
   }
   else {
     if (iVar17 == 2) {
@@ -2598,7 +2597,7 @@ bool PrivateCommsManager::regenerateList()
         *(undefined4 *)(pPVar7 + 0x48) = 0;
         *(undefined4 *)(pPVar7 + 0x4c) = 0;
         local_80 = (AnimationFrames *)pPVar7;
-        generateSpaceStationComms(this_00,pPVar7,pSVar2);
+        (this_00)->generateSpaceStationComms(pPVar7,pSVar2);
         pbVar14 = (std::string *)(pSVar2 + 8);
         if (pbVar8 != pbVar14) {
           if (0xf < *(uint *)(pSVar2 + 0x1c)) {

@@ -18,7 +18,7 @@ PathContext::~PathContext()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   local_14 = this;
-  reset(this);
+  reset();
   operator_delete__(*(void **)((char *)this + 0x20));
   ghidra::lib::_Tree__erase((ghidra::lib::_Tree_t *)((char *)this + 0x14),&local_14,**(undefined4 **)((char *)this + 0x14),
                       *(undefined4 **)((char *)this + 0x14));

@@ -546,7 +546,7 @@ void UI_Menu::mouseMove(undefined4 param_2, float param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if (((byte *)g_gameLogic)[5] == (byte)0x0) {
-    bVar1 = recheckButtonPressed(this,param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
+    bVar1 = recheckButtonPressed(param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
     if (bVar1) {
       (**(code **)(*(int *)this + 0x294))(uVar2);
     }
@@ -576,7 +576,7 @@ void UI_Menu::mouseUp(undefined4 param_2, float param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if (((byte *)g_gameLogic)[5] == (byte)0x0) {
-    recheckButtonPressed(this,param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
+    recheckButtonPressed(param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
     for (puVar2 = *(undefined4 **)((char *)this + 0x468); puVar2 != *(undefined4 **)((char *)this + 0x46c);
         puVar2 = puVar2 + 1) {
       if (((ButtonElement *)*puVar2)[4] != (byte)0x0) {
@@ -723,7 +723,7 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
     else if (iVar13 == -7) {
       bVar2 = canNext();
       if (bVar2) {
-        performNext(this_01);
+        (this_01)->performNext();
         ShipInterface::soundHigh(pSVar4);
       }
     }
@@ -1611,7 +1611,7 @@ bool UI_Menu::keyUp(KeyCode param_1)
           *(uint *)((char *)this + 0x430) = uVar6;
         }
         else {
-          performNext(this_01);
+          (this_01)->performNext();
         }
       }
       else {

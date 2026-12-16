@@ -491,7 +491,7 @@ Ship::~Ship()
   local_18 = this_;
   debugPrint("WORLD","%s: deleting object.",pSVar3,uVar2);
   if ((*(int *)((char *)this_ + 0x44) != 0) && (*(int *)(*(int *)((char *)this_ + 0x44) + 0x70) == 0)) {
-    removeAllFog(this_);
+    (this_)->removeAllFog();
   }
   pvVar8 = *(void **)((char *)this_ + 0x224);
   if (pvVar8 != (void *)0x0) {
@@ -1729,7 +1729,7 @@ int Ship::getHullDamagePercent()
   local_10 = 0.0;
   local_c = this_;
   do {
-    iVar2 = getDamageAmountForHullSection(this_,HVar4);
+    iVar2 = (this_)->getDamageAmountForHullSection(HVar4);
     pSVar1 = local_c;
     uVar6 = 0;
     pHVar5 = *(HullLocation **)(*(int *)((char *)this_ + 0x254) + 0x118);
@@ -2226,7 +2226,7 @@ bool Ship::getLinkedProbeDetectionOf(Ship * param_1)
         this_00 = (Ship *)*puVar3;
         if ((((this_00 != (Ship *)0x0) && (((byte *)this_00)[0x3c4] != (byte)0x0)) &&
             (((byte *)this_00)[0x3fc] != (byte)0x0)) && (*(int *)(*(int *)(this_00 + 0x388) + 0x1b4) == 4)) {
-          bVar1 = canCurrentlyDetect(this_00,param_1);
+          bVar1 = (this_00)->canCurrentlyDetect(param_1);
           if (bVar1) {
             return true;
           }
@@ -2870,8 +2870,7 @@ Ship * Ship::performSensorScan(float param_1)
         local_40 = pSVar17;
         if (pSVar16 != this_) {
           local_44 = (undefined1 *)0x5;
-          relativeAngleToObject
-                    (this_,(GameObject *)(-(uint)(pSVar16 != (Ship *)0x0) & (uint)(pSVar16 + 8)));
+          (this_)->relativeAngleToObject((GameObject *)(-(uint)(pSVar16 != (Ship *)0x0) & (uint)(pSVar16 + 8)));
           dVar25 = auVar28._0_8_;
           if (((((byte *)g_gameLogic)[0x140] == (byte)0x0) || (((char *)this_)[0x234] != (byte)0x0)) ||
              (pSVar17 = local_54,
@@ -2964,12 +2963,12 @@ Ship * Ship::performSensorScan(float param_1)
               local_3c = 50.0;
               local_31 = '\x01';
             }
-            local_30 = (UIText *)getSensorDataForShipID(this_,*(int *)(pSVar16 + 0x250));
+            local_30 = (UIText *)(this_)->getSensorDataForShipID(*(int *)(pSVar16 + 0x250));
             if (((byte *)pSVar16)[0x168] != (byte)0x0) {
               if (local_30 != (UIText *)0x0) {
                 debugPrint("DETAIL","%s: Sensor shadow removed.");
-                pSVar15 = getSensorDataForShipID(this_,*(int *)(pSVar16 + 0x250));
-                removeSensorData(this_,pSVar15);
+                pSVar15 = (this_)->getSensorDataForShipID(*(int *)(pSVar16 + 0x250));
+                (this_)->removeSensorData(pSVar15);
                 iVar6 = *(int *)((char *)this_ + 0x24);
                 break;
               }
@@ -2978,7 +2977,7 @@ Ship * Ship::performSensorScan(float param_1)
             if (*(int *)(pSVar16 + 0xd4) == 3) {
               local_3c = 0.0;
             }
-            bVar20 = getLinkedProbeDetectionOf(this_,pSVar16);
+            bVar20 = (this_)->getLinkedProbeDetectionOf(pSVar16);
             if (bVar20) {
               auVar28._0_12_ = ZEXT812(0x42480000);
               auVar28._12_4_ = 0;
@@ -3089,7 +3088,7 @@ LAB_0050de85:
                 if (local_6c != (Ship *)0x0) {
                   local_54 = local_40;
                 }
-                trueAngleToObject(this_,(GameObject *)(pSVar16 + 8));
+                (this_)->trueAngleToObject((GameObject *)(pSVar16 + 8));
                 *(int *)(local_30 + 0x30) = (int)dVar25;
                 if ((*(int *)(local_30 + 0x130) != 0) &&
                    (*(int *)(*(int *)(*(int *)(local_30 + 0x130) + 0x254) + 0x158) == 0)) {
@@ -3104,7 +3103,7 @@ LAB_0050de85:
                   ghidra::str::assign((std::string *)(local_30 + 0x78),"Unknown",7);
                   *(undefined4 *)(local_30 + 0x34) = 0;
                 }
-                relativeAngleToObject(this_,(GameObject *)(pSVar16 + 8));
+                (this_)->relativeAngleToObject((GameObject *)(pSVar16 + 8));
                 *(int *)(local_30 + 0x30) = (int)auVar28._0_8_;
                 *(undefined4 *)(local_30 + 0x40) = 0;
                 if (((((char *)this_)[0x234] != (byte)0x0) && (*(int *)(local_30 + 0x130) != 0)) &&
@@ -3136,7 +3135,7 @@ LAB_0050de85:
               uVar2 = *(undefined4 *)(pSVar16 + 0x34);
               *(undefined4 *)(local_30 + 0x18) = uVar22;
               *(undefined4 *)(local_30 + 0x1c) = uVar2;
-              getMotionAngle(pSVar16);
+              (pSVar16)->getMotionAngle();
               *(undefined4 *)(local_30 + 0x38) = uVar22;
               pSVar17 = (Ship *)0x41f00000;
               if ((30.0 < local_68) && (local_68 < 120.0)) {
@@ -3167,9 +3166,9 @@ LAB_0050e433:
                 // [seh] local_8 = 0xffffffff;
                 auVar28 = ZEXT416(local_40);
                 if (0.1 < (float)local_40) {
-                  trueAngleToObject(*(Ship **)(local_30 + 0x130),(GameObject *)((char *)this_ + 8));
+                  (*(Ship **)(local_30 + 0x130))->trueAngleToObject((GameObject *)((char *)this_ + 8));
                   dVar25 = auVar28._0_8_;
-                  getMotionAngle(*(Ship **)(local_30 + 0x130));
+                  (*(Ship **)(local_30 + 0x130))->getMotionAngle();
                   iVar19 = (int)((float)(int)dVar25 - auVar28._0_4_);
                   iVar6 = iVar19 + 0x168;
                   if (-1 < iVar19) {
@@ -3373,7 +3372,7 @@ LAB_0050e994:
                 // [seh] local_8 = 0xffffffff;
                 local_40 = pSVar17;
                 if (0.0 < (float)pSVar17) {
-                  getMotionAngle(pSVar16);
+                  (pSVar16)->getMotionAngle();
                   *(Ship **)(local_30 + 0x38) = pSVar17;
                 }
               }
@@ -3504,8 +3503,7 @@ LAB_0050ec75:
           auVar28._0_12_ = auVar27;
           if ((float)local_50 <= auVar27._0_4_) {
             local_30 = (UIText *)
-                       getSensorDataForSyntheticObjectID
-                                 (this_,*(int *)(*(int *)(*(int *)(*(int *)((char *)this_ + 0x24) + 0x9c) +
+                       (this_)->getSensorDataForSyntheticObjectID(*(int *)(*(int *)(*(int *)(*(int *)((char *)this_ + 0x24) + 0x9c) +
                                                         (int)fVar23 * 4) + 0x44));
             if (local_30 == (UIText *)0x0) {
               debugPrint("GAME","%s: detected synthetic object \'%s\' for the first time");
@@ -3802,12 +3800,12 @@ LAB_0050ec75:
             if (((float)(int)dVar25 <= fVar23) ||
                (fVar23 = 360.0 - fVar23, auVar28 = ZEXT416((uint)fVar23),
                fVar23 <= (float)(int)dVar25)) {
-              local_30 = (UIText *)getSensorDataForShipID(this_,*(int *)(local_50 + 0x250));
+              local_30 = (UIText *)(this_)->getSensorDataForShipID(*(int *)(local_50 + 0x250));
               if (local_30 == (UIText *)0x0) {
                 pSVar15 = (SensorData *)operator_new(0x138);
                 // [seh] local_8 = 0x2f;
                 local_74 = pSVar15;
-                iVar6 = getNextSensorID(this_);
+                iVar6 = (this_)->getNextSensorID();
                 local_30 = (UIText *)
                            new (pSVar15) SensorData(*(int *)(pSVar17 + 0x250),iVar6,(float)pDVar5);
                 // [seh] local_8 = 0xffffffff;
@@ -3823,7 +3821,7 @@ LAB_0050ec75:
                 if (local_54 == (Ship *)0x0) {
                   local_54 = pSVar17;
                 }
-                trueAngleToObject(this_,(GameObject *)(pSVar17 + 8));
+                (this_)->trueAngleToObject((GameObject *)(pSVar17 + 8));
                 *(int *)(local_30 + 0x30) = (int)auVar28._0_8_;
                 iVar6 = *(int *)(local_30 + 0x130);
                 if ((iVar6 != 0) && (*(int *)(*(int *)(iVar6 + 0x254) + 0x158) == 0)) {
@@ -3852,16 +3850,16 @@ LAB_0050ec75:
                         ((std::string *)(local_30 + 0x60),*(std::string **)(pSVar17 + 0x254));
               ghidra::lib::basic_string__operator_x3d
                         ((std::string *)(local_30 + 0x90),(std::string *)(pSVar17 + 0x238));
-              getSpeed(pSVar17);
+              (pSVar17)->getSpeed();
               *(int *)(local_30 + 0x34) = auVar28._0_4_;
               *(undefined8 *)(local_30 + 0x10) = *(undefined8 *)(pSVar17 + 0x28);
               auVar28._8_8_ = 0;
               auVar28._0_8_ = (double)*(ulonglong *)(pSVar17 + 0x30);
               *(ulonglong *)(local_30 + 0x18) = *(ulonglong *)(pSVar17 + 0x30);
               *(byte *)(local_30 + 0x122) = 1;
-              getSpeed(pSVar17);
+              (pSVar17)->getSpeed();
               if (0.0 < auVar28._0_4_) {
-                getMotionAngle(pSVar17);
+                (pSVar17)->getMotionAngle();
                 *(int *)(local_30 + 0x38) = auVar28._0_4_;
               }
             }
@@ -4187,7 +4185,7 @@ int Ship::addWeapon(WeaponClass * param_1, int param_2)
   // [seh] local_8 = 0;
   this_02 = (Ship *)new ((void *)(pWVar3)) Weapon(this, param_1);
   // [seh] local_8 = 0xffffffff;
-  initialiseBehaviour(this_02,*(CraftPurpose *)(param_1 + 0x1b4),4,3);
+  (this_02)->initialiseBehaviour(*(CraftPurpose *)(param_1 + 0x1b4),4,3);
   local_3c = local_3c & 0xffffff00;
   ghidra::str::assign((std::string *)&local_3c,"stock",5);
   addModulesWithConfig(*(std::string *)(&local_3c));
@@ -4311,7 +4309,7 @@ void Ship::fireWeapon(int param_1)
       (pFVar4)->setFlag(*(std::string *)(local_74), false);
     }
     ((byte *)(pSVar11))[800] = 0;
-    setSector(pSVar11,*(int *)((char *)this + 0x20));
+    (pSVar11)->setSector(*(int *)((char *)this + 0x20));
     ((byte *)(pSVar11))[0x3c4] = 1;
     *(undefined8 *)(pSVar11 + 0x28) = *(undefined8 *)((char *)this + 0x28);
     *(undefined8 *)(pSVar11 + 0x30) = *(undefined8 *)((char *)this + 0x30);
@@ -4422,7 +4420,7 @@ void Ship::fireWeapon(int param_1)
           bVar12 = *(int *)(*(int *)(*piVar5 + 0x254) + 0x158) == 0;
         }
         if (bVar12) {
-          detectsWeaponLaunchFiredAtIt((Ship *)*piVar5,this);
+          ((Ship *)*piVar5)->detectsWeaponLaunchFiredAtIt(this);
           puVar8 = local_3c;
         }
         uVar7 = uVar7 + 1;
@@ -6287,7 +6285,7 @@ void Ship::runDockLogic(float param_1)
         (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224),(char *)&DAT_00000001,"Fully docked with %s",
                    puVar1);
       }
-      setDocked(this,*(Ship **)((char *)this + 0x178),false,false);
+      setDocked(*(Ship **)((char *)this + 0x178),false,false);
     }
     else if (*(int *)((char *)this + 0xf8) == 3) {
       *(undefined4 *)((char *)this + 0xf8) = 0;
@@ -9704,7 +9702,7 @@ void Ship::mapCourseTo(undefined4 param_2, undefined4 param_3)
       cocos2d::log("Assert failed: %s","ERROR");
     }
   }
-  executeCourse(this,iVar3,iVar4);
+  executeCourse(iVar3,iVar4);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -9742,7 +9740,7 @@ void Ship::mapCourseTo(NavPoint * param_1)
       cocos2d::log("Assert failed: %s","ERROR");
     }
   }
-  executeCourse(this,iVar2,iVar3);
+  executeCourse(iVar2,iVar3);
   return;
 }
 
@@ -9781,7 +9779,7 @@ void Ship::mapCourseTo(Ship * param_1)
       cocos2d::log("Assert failed: %s","ERROR");
     }
   }
-  executeCourse(this,iVar3,iVar4);
+  executeCourse(iVar3,iVar4);
   return;
 }
 

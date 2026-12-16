@@ -258,7 +258,7 @@ void ComponentInterfaceInstance::damageAtLocation(int param_1, DamageType param_
   local_3c = (MetaGameAction *)0x0;
   // [seh] local_8 = 0;
   local_18 = this_;
-  iVar6 = getComponentCount(this_);
+  iVar6 = (this_)->getComponentCount();
   if (iVar6 == 0) {
     debugPrint("DETAIL","Unable to damage this_ module.");
   }

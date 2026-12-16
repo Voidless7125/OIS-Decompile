@@ -429,7 +429,7 @@ void Screen_Terminal::executeCommand(char * param_2)
   if (bVar5) {
     iVar2 = in_stack_00000020 - (int)in_stack_0000001c >> 0x1f;
     if ((in_stack_00000020 - (int)in_stack_0000001c) / 0x18 + iVar2 == iVar2) {
-      showCommandList(pSVar4);
+      (pSVar4)->showCommandList();
       pTVar9 = *(TextEngine **)(local_34 + 0x24);
     }
     else {

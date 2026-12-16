@@ -42,7 +42,7 @@ std::string * UI_ComponentStorage::getDragLook(std::string * param_2, undefined4
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar2 = getElement(this,param_3,param_4);
+  iVar2 = getElement(param_3,param_4);
   debugPrint("DETAIL","ELEMENT: %d",iVar2,uVar1);
   if (iVar2 == -1) {
     *(undefined4 *)(param_2 + 0x10) = 0;
@@ -80,7 +80,7 @@ int UI_ComponentStorage::getDragValue(undefined4 param_2, undefined4 param_3)
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar2 = getElement(this,param_2,param_3);
+  iVar2 = getElement(param_2,param_3);
   debugPrint("DETAIL","ELEMENT: %d",iVar2,uVar1);
   // [seh] ExceptionList = local_10;
   return iVar2;

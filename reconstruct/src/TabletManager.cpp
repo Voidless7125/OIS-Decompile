@@ -1173,8 +1173,7 @@ void TabletManager::selectElement()
       {
         do {
           uStack_30 = 0x55bf47;
-          performMetaGameAction
-                    (local_10,*(MetaGameAction **)(*(int *)(iVar13 + 0x58) + uVar9 * 4),
+          (local_10)->performMetaGameAction(*(MetaGameAction **)(*(int *)(iVar13 + 0x58) + uVar9 * 4),
                      (CargoHold *)local_10,*(BankAccount **)(g_gameData + 0x124));
           uVar9 = uVar9 + 1;
           local_10 = extraout_ECX;

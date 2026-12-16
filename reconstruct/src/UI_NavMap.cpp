@@ -1671,7 +1671,7 @@ void UI_NavMap::mouseUp(undefined4 param_2, undefined4 param_3)
     if (PresentationData::m_mapZoomLevel != 0) {
       pSVar8 = ghidra::any_singleton();
       if (((byte *)pSVar8)[0x285] != (byte)0x0) {
-        editorModeClick(this,param_2,param_3);
+        editorModeClick();
         goto LAB_00578503;
       }
       worldPositionForPosition(Vec2());
@@ -1744,7 +1744,7 @@ LAB_005784af:
     }
   }
   else if (PresentationData::m_tabletMapZoomLevel != 0) goto LAB_00578503;
-  sectorModeClick(this,param_2,param_3);
+  sectorModeClick(param_2,param_3);
 LAB_00578503:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -2939,7 +2939,7 @@ LAB_00579e7a:
   }
   if (bVar4) {
 LAB_0057a631:
-    renderDetectionCone(local_4c,this_00,(NM_MapObject *)pbVar9,fVar5);
+    (local_4c)->renderDetectionCone(this_00,(NM_MapObject *)pbVar9,fVar5);
   }
   else {
     if ((*(int *)(this_00 + 0xd8) == 0) && (*(float *)(this_00 + 0x3c) != -1.0)) {
@@ -3465,7 +3465,7 @@ LAB_0057aee3:
           ghidra::lib::_String_val___String_val((ghidra::lib::_String_val_t *)local_54);
           ghidra::lib::basic_string___Tidy_init((std::string *)local_54);
           // [seh] local_8 = 9;
-          pbVar16 = (std::string *)getStellarObjectLook(this_,local_3c);
+          pbVar16 = (std::string *)(this_)->getStellarObjectLook(local_3c);
           ghidra::lib::basic_string__operator_x3d((std::string *)local_54,pbVar16);
           // [seh] local_8._0_1_ = 10;
           // [mislabelled-dtor] word::~word((word *)local_3c);
@@ -4134,7 +4134,7 @@ LAB_0057b953:
     // [seh] local_8 = 0xffffffff;
     ((Vec2 *)local_90)->~Vec2();
     iVar21 = **(int **)((char *)this_ + 0x478);
-    getIconScale(this_);
+    (this_)->getIconScale();
     (**(code **)(iVar21 + 0x40))();
     iVar21 = **(int **)((char *)this_ + 0x478);
     (*pcVar31)();
@@ -4149,7 +4149,7 @@ LAB_0057b953:
     // [seh] local_8 = 0xffffffff;
     ((Vec2 *)local_90)->~Vec2();
     iVar21 = **(int **)((char *)this_ + 0x478);
-    getIconScale(this_);
+    (this_)->getIconScale();
     (**(code **)(iVar21 + 0x40))();
     iVar21 = **(int **)((char *)this_ + 0x478);
     (*pcVar31)();
@@ -4164,7 +4164,7 @@ LAB_0057b953:
     // [seh] local_8 = 0xffffffff;
     ((Vec2 *)local_90)->~Vec2();
     iVar21 = **(int **)((char *)this_ + 0x478);
-    getIconScale(this_);
+    (this_)->getIconScale();
     (**(code **)(iVar21 + 0x40))();
     iVar21 = **(int **)((char *)this_ + 0x478);
     (*pcVar31)();
@@ -4180,7 +4180,7 @@ LAB_0057b953:
     // [seh] local_8 = 0xffffffff;
     ((Vec2 *)local_90)->~Vec2();
     iVar21 = **(int **)((char *)this_ + 0x478);
-    getIconScale(this_);
+    (this_)->getIconScale();
     (**(code **)(iVar21 + 0x40))();
     iVar21 = **(int **)((char *)this_ + 0x478);
     (*pcVar31)();
@@ -4203,7 +4203,7 @@ LAB_0057b953:
     pUVar34 = local_7c;
     iVar21 = **(int **)((char *)this_ + 0x474);
     iVar3 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x2b4) + 0x10);
-    getIconScale(local_7c);
+    (local_7c)->getIconScale();
     local_5c = (ghidra::vector *)((float)in_XMM0_Da * (float)iVar3);
     pfVar12 = (float *)(**(code **)(**(int **)(pUVar34 + 0x474) + 0xb0))();
     in_XMM0_Da = (UIText *)((float)local_5c / *pfVar12);
@@ -4342,7 +4342,7 @@ LAB_0057b953:
       pUVar20 = (UIText *)ghidra::lib::vector__size((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4));
     } while (pUVar15 < pUVar20);
   }
-  getIconScale(pUVar34);
+  (pUVar34)->getIconScale();
   pSVar13 = local_88;
   local_64 = (UIText *)&DAT_3f800000;
   if ((float)in_XMM0_Da <= 1.0) {
@@ -4489,12 +4489,12 @@ LAB_0057d61e:
     } while ((uint)local_70 < uVar18);
   }
   if (((byte *)g_gameLogic)[0x72] != (byte)0x0) {
-    centreOfMap(pUVar34);
+    (pUVar34)->centreOfMap();
     // [seh] local_8 = 0x4d;
     local_70 = (ghidra::vector *)FogInstance::getChunk((float)pVVar8);
     // [seh] local_8 = 0xffffffff;
     ((Vec2 *)local_90)->~Vec2();
-    centreOfMap(pUVar34);
+    (pUVar34)->centreOfMap();
     // [seh] local_8 = 0x4e;
     pSVar27 = (Sector *)FogInstance::getChunk((float)pVVar8);
     // [seh] local_8 = 0xffffffff;
@@ -4565,7 +4565,7 @@ LAB_0057d61e:
               // [seh] local_8 = 0xffffffff;
               ((Vec2 *)&local_dc)->~Vec2();
               iVar21 = *(int *)local_60;
-              getStellarScale(pUVar34);
+              (pUVar34)->getStellarScale();
               (**(code **)(iVar21 + 0x40))();
               (**(code **)(*(int *)pUVar34 + 0x108))();
               ghidra::lib::vector__push_back((ghidra::vector *)(pUVar34 + 0x48c),&local_60);
@@ -5149,8 +5149,7 @@ LAB_0057eae3:
     goto switchD_0057e793_caseD_8;
   case 0x8b:
     if ((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)) {
-      worldPositionForPosition
-                (this,&stack0xffffffcc,*(undefined4 *)((char *)this + 0x4d4),*(undefined4 *)((char *)this + 0x4d8));
+      worldPositionForPosition(Vec2());
       // [seh] local_8 = 0;
       pbVar3 = (std::string *)
                strUsingArgs((char *)&stack0xffffffd4,"Loc: %f, %f",SUB84((double)in_stack_ffffffcc,0),

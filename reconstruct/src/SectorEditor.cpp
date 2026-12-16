@@ -48,7 +48,7 @@ void SectorEditor::linkNavPoint(Vec2 hg_pdb_p0)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  this_01 = (*(Sector **)(*(int *)(g_gameData + 0xd0) + 0x24))->getNavPointNear(param_2,param_3);
+  this_01 = (*(Sector **)(*(int *)(g_gameData + 0xd0) + 0x24))->getNavPointNear();
   pGVar6 = g_gameData;
   if (this_01 != (NavPoint *)0x0) {
     this_00 = *(NavPoint **)(*(int *)(g_gameData + 0xd0) + 0x2b0);
@@ -216,7 +216,7 @@ void SectorEditor::addAsteroid()
              *(undefined4 *)(pSVar7 + 0xb0),puVar9,(double)*(float *)(this_01 + 0x288),
              (double)*(float *)(this_01 + 0x28c));
   *(StellarObject **)(*(int *)(g_gameData + 0xd0) + 0x1a4) = pSVar7;
-  describeCurrentState(this_01);
+  (this_01)->describeCurrentState();
   // [cookie] __security_check_cookie(local_44 ^ (uint)auStack_74);
   return;
 }

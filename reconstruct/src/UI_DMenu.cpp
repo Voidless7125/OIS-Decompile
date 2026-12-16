@@ -656,7 +656,7 @@ void UI_DMenu::mouseMove(undefined4 param_2, undefined4 param_3)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  bVar1 = updatePressedButton(this,param_2,param_3);
+  bVar1 = updatePressedButton(param_2,param_3);
   if (bVar1) {
     (**(code **)(*extraout_ECX + 0x294))(uVar2,this);
   }
@@ -684,7 +684,7 @@ void UI_DMenu::mouseUp(undefined4 param_2, undefined4 param_3)
   // [cookie] SVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  updatePressedButton(this,param_2,param_3);
+  updatePressedButton(param_2,param_3);
   if (-1 < *(int *)((char *)this + 0x450)) {
     debugPrint("GAME","pressed button %d",*(int *)((char *)this + 0x450));
     **(undefined4 **)((char *)this + 0x44c) =

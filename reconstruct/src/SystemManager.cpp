@@ -173,7 +173,7 @@ ShipModule * SystemManager::addEmptyModule(int hg_pdb_p0, std::string hg_pdb_p1)
     do {
       if (*(int *)(*piVar6 + 0x10) == param_1) {
         if ((ShipModule *)piVar1[uVar4] != (ShipModule *)0x0) {
-          removeModule(local_14,(ShipModule *)piVar1[uVar4]);
+          (local_14)->removeModule((ShipModule *)piVar1[uVar4]);
         }
         break;
       }
@@ -189,7 +189,7 @@ ShipModule * SystemManager::addEmptyModule(int hg_pdb_p0, std::string hg_pdb_p1)
   // [seh] local_8._0_1_ = 2;
   pSVar3 = (ShipModule *)new ((void *)((ShipModule *)local_14)) ShipModule(pSVar2);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-  addModule(this_00,pSVar3,param_1);
+  (this_00)->addModule(pSVar3,param_1);
   if (0xf < local_18) {
     pnVar7 = (nothrow_t *)(local_18 + 1);
     pvVar5 = local_2c[0];
@@ -1625,7 +1625,7 @@ LAB_005252f4:
   uVar19 = (int)local_28 - (int)local_2c >> 2;
   if (uVar19 != 0) {
     do {
-      removeModule(this_01,*(ShipModule **)((int)local_2c + uVar20 * 4));
+      (this_01)->removeModule(*(ShipModule **)((int)local_2c + uVar20 * 4));
       uVar20 = uVar20 + 1;
     } while (uVar20 < uVar19);
   }
@@ -1666,6 +1666,6 @@ void SystemManager::damage(HullLocation param_1, float param_2, DamageType param
 {
   DamageType in_stack_fffffff8;
   
-  newDamage(this,param_1,param_2,in_stack_fffffff8);
+  newDamage(param_1,param_2,in_stack_fffffff8);
   return;
 }

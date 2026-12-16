@@ -262,7 +262,7 @@ LAB_004a9215:
               return;
             }
             local_5c = local_5c + 1;
-            local_18 = getRandomJunkForSector(local_3c,param_1);
+            local_18 = (local_3c)->getRandomJunkForSector(param_1);
             if (local_18 != (Junk *)0x0) {
               iVar5 = *(int *)(local_18 + 0x28);
               local_70 = param_3;

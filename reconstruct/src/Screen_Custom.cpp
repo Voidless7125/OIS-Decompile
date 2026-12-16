@@ -172,11 +172,11 @@ void Screen_Custom::configureElements()
         break;
       case 5:
         ((char *)this)[4] = (byte)0x1;
-        renderButton(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14),false);
+        renderButton((Widget *)(*(int *)(iVar5 + 100) + iVar14),false);
         break;
       case 6:
         ((char *)this)[4] = (byte)0x1;
-        renderButton(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14),true);
+        renderButton((Widget *)(*(int *)(iVar5 + 100) + iVar14),true);
         break;
       case 7:
         renderImage((Widget *)(iVar14 + iVar10));
@@ -752,7 +752,7 @@ LAB_0054226c:
       iVar5 = *(int *)((char *)this + 0x10);
       pWVar9 = (Widget *)(*(int *)(iVar5 + 100) + iVar14);
       if ((*(int *)(pWVar9 + 0x7c) != 0) || (*(int *)(pWVar9 + 0xf4) != 0)) {
-        updateExistence(this,pWVar9,local_28);
+        updateExistence(pWVar9,local_28);
         iVar5 = *(int *)((char *)this + 0x10);
       }
       local_28 = uVar2 + 1;
@@ -3117,7 +3117,7 @@ void Screen_Custom::update(float param_1)
     do {
       pWVar3 = (Widget *)(*(int *)(iVar7 + 100) + iVar4);
       if ((*(int *)(pWVar3 + 0xf4) != 0) || (*(int *)(pWVar3 + 0x7c) != 0)) {
-        updateExistence(this,pWVar3,uVar6);
+        updateExistence(pWVar3,uVar6);
         iVar7 = *(int *)((char *)this + 0x10);
       }
       if (*(char *)(*(int *)(iVar7 + 100) + 0xb0 + iVar4) == '\0') {

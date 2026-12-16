@@ -208,16 +208,16 @@ int StackWalkerInternal::GetModuleListPSAPI(void * param_1)
       _Memory = local_8;
       if ((((local_c != (void *)0x0) && (local_8 != (char *)0x0)) &&
           ((local_10 != (char *)0x0 &&
-           ((iVar2 = (*local_14)(param_1,local_c,0x1fa0,&local_24), pcVar1 = local_8, iVar2 != 0 &&
+           ((iVar2 = ((int (*)(...))local_14)(param_1,local_c,0x1fa0,&local_24), pcVar1 = local_8, iVar2 != 0 &&
             (local_24 < 0x1fa1)))))) && (uVar4 = 0, _Memory = local_8, (local_24 & 0xfffffffc) != 0)
          ) {
         do {
-          (*local_28)(param_1,*(undefined4 *)((int)local_c + uVar4 * 4),&local_38,0xc);
+          ((int (*)(...))local_28)(param_1,*(undefined4 *)((int)local_c + uVar4 * 4),&local_38,0xc);
           *pcVar1 = '\0';
-          (*local_18)(param_1,*(undefined4 *)((int)local_c + uVar4 * 4),pcVar1,0x1fa0);
+          ((int (*)(...))local_18)(param_1,*(undefined4 *)((int)local_c + uVar4 * 4),pcVar1,0x1fa0);
           *local_10 = '\0';
-          (*local_1c)(param_1,*(undefined4 *)((int)local_c + uVar4 * 4),local_10,0x1fa0);
-          uVar3 = LoadModule(local_20,param_1,pcVar1,local_10,CONCAT44(local_34,local_38 >> 0x1f),
+          ((int (*)(...))local_1c)(param_1,*(undefined4 *)((int)local_c + uVar4 * 4),local_10,0x1fa0);
+          uVar3 = (local_20)->LoadModule(param_1,pcVar1,local_10,CONCAT44(local_34,local_38 >> 0x1f),
                              unaff_EDI);
           if (uVar3 != 0) {
             (**(code **)(**(int **)local_20 + 0x10))("LoadModule",uVar3,0,0);

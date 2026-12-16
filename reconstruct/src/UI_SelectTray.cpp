@@ -421,7 +421,7 @@ void UI_SelectTray::mouseMove(undefined4 param_2, undefined4 param_3)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  bVar1 = checkButtonStates(this,param_2,param_3);
+  bVar1 = checkButtonStates(param_2,param_3);
   if (bVar1) {
     (**(code **)(*(int *)this + 0x294))(uVar2);
   }
@@ -458,7 +458,7 @@ void UI_SelectTray::mouseUp(float param_2, float param_3)
   // [cookie] pcVar6 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  checkButtonStates(this,param_2,param_3);
+  checkButtonStates(param_2,param_3);
   bVar4 = shipDataCanPrev((ShipDataInputType)pcVar6);
   bVar5 = shipDataCanNext((ShipDataInputType)pcVar6);
   if ((((char *)this)[0x468] == (byte)0x0) || (!bVar4)) {

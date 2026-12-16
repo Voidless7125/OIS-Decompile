@@ -1691,7 +1691,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   iVar13 = *(int *)(*(int *)(pNVar9 + 0x40) + 0x3c);
   if (*(int *)(*(int *)(pNVar9 + 0x40) + 0x40) - iVar13 >> 2 != 0) {
     do {
-      startSyncingModuleState(pNVar9,(ShipSyncNode *)pbVar3,*(ShipModule **)(iVar13 + uVar11 * 4));
+      (pNVar9)->startSyncingModuleState((ShipSyncNode *)pbVar3,*(ShipModule **)(iVar13 + uVar11 * 4));
       pNVar9 = *(NetworkServer **)(pbVar3 + 0x18);
       uVar11 = uVar11 + 1;
       iVar13 = *(int *)(*(int *)(pNVar9 + 0x40) + 0x3c);
@@ -1701,8 +1701,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   iVar13 = *(int *)(pNVar9 + 0x214);
   if (*(int *)(pNVar9 + 0x218) - iVar13 >> 2 != 0) {
     do {
-      startSyncingSensorDataState
-                (pNVar9,(ShipSyncNode *)pbVar3,*(SensorData **)(iVar13 + uVar11 * 4));
+      (pNVar9)->startSyncingSensorDataState((ShipSyncNode *)pbVar3,*(SensorData **)(iVar13 + uVar11 * 4));
       pNVar9 = *(NetworkServer **)(pbVar3 + 0x18);
       uVar11 = uVar11 + 1;
       iVar13 = *(int *)(pNVar9 + 0x214);
@@ -1714,14 +1713,14 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   if (uVar11 != 0) {
     do {
       pHVar6 = ghidra::lib::vector__operator_x5b_x5d(pvVar8,uVar12);
-      startSyncingHullState(this_00,(ShipSyncNode *)pbVar3,*(int *)pHVar6);
+      (this_00)->startSyncingHullState((ShipSyncNode *)pbVar3,*(int *)pHVar6);
       uVar12 = uVar12 + 1;
       uVar11 = ghidra::lib::vector__size((ghidra::vector *)(*(int *)(*(int *)(pbVar3 + 0x18) + 0x254) + 0x118));
       pvVar8 = extraout_ECX_00;
     } while (uVar12 < uVar11);
   }
-  startSyncingCargoState((NetworkServer *)pvVar8,(ShipSyncNode *)pbVar3);
-  startSyncingWaypoints(this_01,(ShipSyncNode *)pbVar3);
+  ((NetworkServer *)pvVar8)->startSyncingCargoState((ShipSyncNode *)pbVar3);
+  (this_01)->startSyncingWaypoints((ShipSyncNode *)pbVar3);
   iVar10 = 0;
   iVar13 = 0x3c;
   pNVar9 = extraout_ECX_01;
@@ -1733,7 +1732,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     else {
       pWVar7 = *(Weapon **)(iVar13 + iVar2);
     }
-    startSyncingWeapon(pNVar9,(ShipSyncNode *)pbVar3,iVar10,pWVar7);
+    (pNVar9)->startSyncingWeapon((ShipSyncNode *)pbVar3,iVar10,pWVar7);
     iVar13 = iVar13 + 4;
     iVar10 = iVar10 + 1;
     pNVar9 = extraout_ECX_02;
@@ -3105,7 +3104,7 @@ LAB_004272e4:
         RVar2._10_2_ = *(undefined2 *)&DAT_0065e55c[1].field_0xe;
         RVar2._12_2_ = DAT_0065e55c[1].debugPort;
         RVar2._14_2_ = DAT_0065e55c[1].systemIndex;
-        removeClientInfo(this_,RVar2);
+        (this_)->removeClientInfo(RVar2);
         uStack_a8._0_2_ = 0x7321;
         uStack_a8._2_2_ = 0x42;
         strUsingArgs((char *)&uStack_98);
@@ -3240,7 +3239,7 @@ LAB_004272e4:
     *(float *)((char *)this_ + 0x20) = fVar26;
     if (0.083333336 <= fVar26) {
       *(float *)((char *)this_ + 0x20) = fVar26 - 0.083333336;
-      runSyncCheck(this_,0.0,SUB41(uVar12,0));
+      (this_)->runSyncCheck(0.0,SUB41(uVar12,0));
     }
   }
   (**(code **)(**(int **)((char *)this_ + 0x90) + 0x60))();
@@ -3328,8 +3327,8 @@ LAB_004278a7:
                                 ((AddressOrGUID *)&stack0xffffff4c,(RakNetGUID *)(local_40 + 4));
                       (**(code **)(*piVar21 + 0x50))(&local_5d,1,1);
                       *(undefined1 *)(iVar15 + 0x40) = 1;
-                      recheckShipsToSync(this_00);
-                      runSyncCheck(this_00,1.4013e-45,(bool)uVar27);
+                      (this_00)->recheckShipsToSync();
+                      (this_00)->runSyncCheck(1.4013e-45,(bool)uVar27);
                       goto LAB_00427804;
                     }
                     break;
@@ -4394,8 +4393,7 @@ LAB_00429066:
           }
           local_218 = (NetworkData *)0x0;
 LAB_00429147:
-          startSyncingSensorDataState
-                    ((NetworkServer *)pRVar26,(ShipSyncNode *)local_208,(SensorData *)local_218);
+          ((NetworkServer *)pRVar26)->startSyncingSensorDataState((ShipSyncNode *)local_208,(SensorData *)local_218);
           local_21c = *(RakNetGUID **)((char *)this_ + 0x3c);
           local_208 = (NetworkData *)0x0;
           if (*(int *)((char *)this_ + 0x40) - (int)local_21c >> 2 != 0) {

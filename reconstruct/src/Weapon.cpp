@@ -870,7 +870,7 @@ LAB_0051ddc7:
       }
       if (bVar21) goto LAB_0051ddc7;
     }
-    detonateWarhead(pWVar20);
+    (pWVar20)->detonateWarhead();
   }
   if (local_5c != (CounterMeasure *)0x0) {
     local_64 = (float)*(double *)(pWVar20 + 0x28);
@@ -892,7 +892,7 @@ LAB_0051df68:
   // [seh] local_8 = 0xffffffff;
   if (bVar21) {
     debugPrint("AI","%s: Triggering explosive due to proximity to CM %d");
-    detonateWarhead(pWVar20);
+    (pWVar20)->detonateWarhead();
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
@@ -949,8 +949,7 @@ void Weapon::detonateWarhead()
       return;
     }
     if (*(int *)((char *)this + 0x420) != 0) {
-      pSVar2 = (*(Sector **)((char *)this + 0x24))->getStellarObjectNear((float)*(double *)((char *)this + 0x28),
-                          (float)*(double *)((char *)this + 0x30));
+      pSVar2 = (*(Sector **)((char *)this + 0x24))->getStellarObjectNear();
       if (pSVar2 == (StellarObject *)0x0) {
         debugPrint("WARNING","Probe was supposed to enter orbit around object, but didn\'t.");
         (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)this + 0x39c) + 0x224),(char *)&DAT_00000002,

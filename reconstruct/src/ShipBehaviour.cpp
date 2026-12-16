@@ -1839,7 +1839,7 @@ void ShipBehaviour::general_runLogic(float param_1)
   // [seh] ExceptionList = &local_10;
   local_44 = this_;
   local_14 = pcVar5;
-  updateSurroundingData(this_);
+  (this_)->updateSurroundingData();
   if ((*(int *)((char *)this_ + 0x124) == 0) || (*(char *)(*(int *)((char *)this_ + 0x124) + 0x160) == '\0')) {
     if (((char *)this_)[0x160] == (byte)0x0) goto LAB_005051a1;
     if (*(char *)(*(int *)(*(int *)((char *)this_ + 0x6c) + 0x40) + 0x34) != '\0') {
@@ -2139,7 +2139,7 @@ LAB_00505951:
     if (*(int *)(pSVar11 + 0xd4) != 1) goto LAB_0050598d;
     FVar19 = 0;
   }
-  correctWaypointsToFlyWith(this_,pSVar11,FVar19);
+  (this_)->correctWaypointsToFlyWith(pSVar11,FVar19);
 LAB_0050598d:
   (*(ShipChatter **)((char *)this_ + 0x3c))->runLogic((float)pcVar5);
   // [seh] ExceptionList = local_10;

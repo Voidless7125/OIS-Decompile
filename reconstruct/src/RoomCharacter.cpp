@@ -811,7 +811,7 @@ void RoomCharacter::renderCharacterOverlays(RoomObject * param_1)
       renderHeadOverlays(param_1);
     }
     else {
-      renderOverlay(this,param_1,iVar1);
+      renderOverlay(param_1,iVar1);
     }
     iVar1 = iVar1 + 1;
   } while (iVar1 < 3);

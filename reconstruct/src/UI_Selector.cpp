@@ -273,7 +273,7 @@ void UI_Selector::mouseMove(undefined4 param_2, undefined4 param_3)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  bVar1 = checkButtonStates(this,param_2,param_3);
+  bVar1 = checkButtonStates(param_2);
   if (bVar1) {
     (**(code **)(*(int *)this + 0x294))(uVar2);
   }
@@ -303,7 +303,7 @@ void UI_Selector::mouseUp(undefined4 param_2, undefined4 param_3)
   // [cookie] SVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  checkButtonStates(this,param_2,param_3);
+  checkButtonStates(param_2);
   bVar1 = shipDataCanPrev(SVar3);
   bVar2 = shipDataCanNext(SVar3);
   if ((((char *)this)[0x448] == (byte)0x0) || (!bVar1)) {

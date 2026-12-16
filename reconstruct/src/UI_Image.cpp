@@ -167,7 +167,7 @@ void UI_Image::render()
   }
   iVar5 = *(int *)((char *)this_ + 0x490);
   if ((uint)(iVar5 - *(int *)((char *)this_ + 0x48c)) < 4) {
-    cacheFrames(this_);
+    (this_)->cacheFrames();
     iVar5 = *(int *)((char *)this_ + 0x490);
   }
   if (3 < (uint)(iVar5 - *(int *)((char *)this_ + 0x48c))) {

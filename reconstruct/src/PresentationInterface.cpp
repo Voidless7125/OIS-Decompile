@@ -741,20 +741,20 @@ LAB_0052eae3:
           pSVar17 = *(Ship **)(g_gameData + 0xd0);
           g_gameData[0xd4] = *(GameData *)(*(int *)(pSVar17 + 0x254) + 0xd0);
           pPVar8 = ghidra::any_singleton();
-          leaveDockedVessel(pPVar8,pSVar17);
+          (pPVar8)->leaveDockedVessel(pSVar17);
           *(undefined4 *)((char *)this + 0x2a4) = 0;
         }
         else if (iVar12 == 4) {
           pSVar17 = *(Ship **)(g_gameData + 0xd0);
           g_gameData[0xd4] = *(GameData *)(*(int *)(*(int *)(pSVar17 + 0x178) + 0x254) + 0xd0);
           pPVar8 = ghidra::any_singleton();
-          boardDockedVessel(pPVar8,pSVar17);
+          (pPVar8)->boardDockedVessel(pSVar17);
           *(undefined4 *)((char *)this + 0x2a4) = 0;
         }
         else if (iVar12 == 5) {
           pSVar17 = *(Ship **)(g_gameData + 0xd0);
           pPVar8 = ghidra::any_singleton();
-          boardMooredStructure(pPVar8,pSVar17);
+          (pPVar8)->boardMooredStructure(pSVar17);
           ((byte *)(g_gameData))[0xd4] = 67;
           *(undefined4 *)((char *)this + 0x2a4) = 0;
         }
@@ -772,8 +772,8 @@ LAB_0052eae3:
             ghidra::Singleton<void>::instance = (PresentationInterface *)PresentationInterface(this_04);
             // [seh] local_8 = 0xffffffff;
           }
-          configureSoundForShip(ghidra::Singleton<void>::instance);
-          showRoom(pPVar8,*(int *)(pSVar17 + 0x2ac));
+          (ghidra::Singleton<void>::instance)->configureSoundForShip();
+          (pPVar8)->showRoom(*(int *)(pSVar17 + 0x2ac));
           g_gameData[0xd4] = *(GameData *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0xd0);
           *(undefined4 *)((char *)this + 0x2a4) = 0;
         }
@@ -797,7 +797,7 @@ LAB_0052eae3:
               *(undefined4 *)(pPVar8 + 0x2d0) = 0x3fcccccd;
               PresentationData::m_talkMode = false;
               ghidra::str::assign(&PresentationData::m_talkingTo,"",0);
-              hideTablet(pPVar8,true);
+              (pPVar8)->hideTablet(true);
               moveToCameraPos(pPVar8,-1,(float)pVVar6);
               (*(RoomObject **)(pPVar8 + 0x3a0))->recheckTabs();
               (*(RoomObject **)(pPVar8 + 0x3a0))->resetTopBars(extraout_CL);
@@ -860,9 +860,9 @@ LAB_0052eae3:
               *(undefined4 *)(g_gameData + 0x154) = 9;
             }
             pPVar8 = ghidra::any_singleton();
-            hideTabletInstantly(pPVar8);
+            (pPVar8)->hideTabletInstantly();
             pPVar8 = ghidra::any_singleton();
-            quitToMenu(pPVar8);
+            (pPVar8)->quitToMenu();
           }
 LAB_0052e9bc:
           *(undefined4 *)((char *)this + 0x2a4) = 0;
@@ -1218,7 +1218,7 @@ LAB_0052f250:
                         ((std::string *)
                          (*(int *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0x90) + uVar19 * 4) + 200),"",0
                         );
-              moveToCameraPos(this,*(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0x90) +
+              moveToCameraPos(*(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0x90) +
                                                     uVar19 * 4) + 900),fVar9);
             }
           }
@@ -1463,7 +1463,7 @@ void PresentationInterface::leaveDockedVessel(Ship * param_1)
     ghidra::Singleton<void>::instance = (PresentationInterface *)PresentationInterface(this_00);
     // [seh] local_8._0_1_ = 0;
   }
-  configureSoundForShip(ghidra::Singleton<void>::instance);
+  (ghidra::Singleton<void>::instance)->configureSoundForShip();
   showRoom(*(int *)(param_1 + 0x2ac));
   if (0xf < local_1c._4_4_) {
     pnVar8 = (nothrow_t *)(local_1c._4_4_ + 1);
@@ -1658,7 +1658,7 @@ void PresentationInterface::showRoom(int param_1)
   // [cookie] pNVar8 = (Node *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_18 = this_;
-  cleanupCurrentRoom(this_);
+  (this_)->cleanupCurrentRoom();
   pRVar9 = (_DstBuf_0065d520)->getRoom(param_1);
   *(Room **)((char *)this_ + 0x2d4) = pRVar9;
   pRVar10 = pRVar9 + 0x44;
@@ -1722,7 +1722,7 @@ void PresentationInterface::showRoom(int param_1)
   if ((*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x224) + 0x58) == 0) &&
      (*(int *)(pRVar10 + 0x3c) != -1)) {
     pRVar13 = (pRVar10)->getObjectForScreenID(*(int *)(pRVar10 + 0x3c));
-    setMessageFocus(this_,pRVar13);
+    (this_)->setMessageFocus(pRVar13);
     pLVar2 = *(LogSystem **)(*(int *)(pGVar6 + 0xd0) + 0x224);
     *(undefined4 *)(pLVar2 + 0x58) = *(undefined4 *)((char *)this_ + 0x354);
     if (*(int *)(pLVar2 + 0x10) != 0) {
@@ -1732,7 +1732,7 @@ void PresentationInterface::showRoom(int param_1)
   }
   else {
     pRVar13 = (pRVar10)->getObjectForScreenID(*(int *)((char *)this_ + 0x348));
-    setMessageFocus(this_,pRVar13);
+    (this_)->setMessageFocus(pRVar13);
   }
   (*(SoundEngine **)((char *)this_ + 0x2e0))->setSoundSpace(*(SoundSpace **)((char *)this_ + 0x2d4));
   iVar15 = *(int *)((char *)this_ + 0x3a0);
@@ -1980,7 +1980,7 @@ void PresentationInterface::quitToMenu()
     ghidra::Singleton<void>::instance = (PresentationInterface *)PresentationInterface(this_01);
     // [seh] local_8 = 0xffffffff;
   }
-  cleanupCurrentRoom(ghidra::Singleton<void>::instance);
+  (ghidra::Singleton<void>::instance)->cleanupCurrentRoom();
   *(undefined4 *)((char *)this + 0x2b4) = 0x3f000000;
   *(undefined4 *)((char *)this + 0x29c) = 0;
   debugPrint("GAME","Quitting to menu after a pause...");
@@ -2096,7 +2096,7 @@ void PresentationInterface::onKeyReleased(KeyCode param_1, Event * param_2)
             (this_00)->resetScreen(extraout_CL_00);
             bVar3 = tabletActive();
             if (bVar3) {
-              setTabletScreen(this_04,*(int *)(this_00 + 0x388));
+              (this_04)->setTabletScreen(*(int *)(this_00 + 0x388));
             }
             else {
               switchToConsoleID(*(int *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0xa4) + 0x18 +
@@ -2211,7 +2211,7 @@ LAB_00530654:
     this_03 = this_02;
     if (!bVar3) {
       if (*(int *)((char *)this + 0x3b0) == -1) {
-        showTablet(this_02,-1);
+        (this_02)->showTablet(-1);
         uVar11 = 0;
         local_40 = *(Event **)(*(int *)((char *)this + 0x3a0) + 0x394);
         iVar9 = *(int *)(*(int *)((char *)this + 0x3a0) + 0x398) - (int)local_40;
@@ -2234,7 +2234,7 @@ LAB_00530654:
       goto LAB_00530a76;
     }
   }
-  hideTablet(this_03,false);
+  (this_03)->hideTablet(false);
 LAB_00530a76:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
@@ -3114,7 +3114,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
           (pFVar4)->setFlag(*(std::string *)(&stack0xffffff9c), false);
         }
-        moveToCameraPos(this,-1,fVar2);
+        moveToCameraPos(-1,fVar2);
       }
     }
     else if (((*(int *)((char *)this + 0x354) == 0) || (*(int *)((char *)this + 0x350) == 0)) ||
@@ -3144,7 +3144,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
           (**(code **)(iVar8 + 0x1d0))();
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
           ((Vec3 *)&stack0xffffffc8)->~Vec3();
-          moveToCameraPos(this,*(int *)(this_00 + 900),fVar2);
+          moveToCameraPos(*(int *)(this_00 + 900),fVar2);
         }
         else if (*(int *)(this_00 + 900) == -1) {
           if (*(int *)(this_00 + 0x61c) != 0) {
@@ -3170,7 +3170,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
           }
         }
         else {
-          moveToCameraPos(this,*(int *)(this_00 + 900),fVar2);
+          moveToCameraPos(*(int *)(this_00 + 900),fVar2);
         }
       }
     }
@@ -3271,7 +3271,7 @@ void PresentationInterface::onMouseScroll(Event * param_1)
       if (!bVar2 && !bVar1) goto LAB_00532266;
       iVar5 = -1;
     }
-    moveToCameraPos(this,iVar5,fVar3);
+    moveToCameraPos(iVar5,fVar3);
   }
 LAB_00532266:
   if ((*(int *)((char *)this + 0x350) != 0) && (*(char *)(*(int *)((char *)this + 0x350) + 4) != '\0')) {

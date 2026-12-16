@@ -740,7 +740,7 @@ SaveMetaData * SaveHandler::metadataForSave(int param_1)
       operator_delete(pSVar6,(nothrow_t *)0x108);
       this_00 = extraout_ECX_00;
     }
-    pSVar6 = unpackMetaData(this_00,(_iobuf *)_File);
+    pSVar6 = (this_00)->unpackMetaData((_iobuf *)_File);
     *(SaveMetaData **)pSVar1 = pSVar6;
     if ((std::string *)(pSVar6 + 0xac) != (std::string *)local_30) {
       pbVar5 = (std::string *)local_30;
@@ -896,7 +896,7 @@ void SaveHandler::loadGame()
       this_00 = extraout_ECX_00;
     }
     pGVar2 = g_gameLogic;
-    pSVar5 = unpackMetaData(this_00,(_iobuf *)_File);
+    pSVar5 = (this_00)->unpackMetaData((_iobuf *)_File);
     *(SaveMetaData **)(this + *(int *)(pGVar2 + 0x74) * 4) = pSVar5;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff40,
@@ -905,22 +905,22 @@ void SaveHandler::loadGame()
     debugPrint("SAVEHANDLER","Save game version %d (OiS Version %s) located in file %s...");
     switch(local_90._Placeholder) {
     case (void *)0x6:
-      loadGameV6(this_01,(_iobuf *)_File);
+      (this_01)->loadGameV6((_iobuf *)_File);
       break;
     case (void *)0x7:
-      loadGameV7(this_01,(_iobuf *)_File);
+      (this_01)->loadGameV7((_iobuf *)_File);
       break;
     case (void *)0x8:
-      loadGameV8(this_01,(_iobuf *)_File);
+      (this_01)->loadGameV8((_iobuf *)_File);
       break;
     case (void *)0x9:
-      loadGameV9(this_01,(_iobuf *)_File);
+      (this_01)->loadGameV9((_iobuf *)_File);
       break;
     case (void *)0xa:
-      loadGameV10(this_01,(_iobuf *)_File);
+      (this_01)->loadGameV10((_iobuf *)_File);
       break;
     case (void *)0xb:
-      loadGameV11(this_01,(_iobuf *)_File);
+      (this_01)->loadGameV11((_iobuf *)_File);
       break;
     case (void *)0xc:
       loadGameV12((_iobuf *)_File);
@@ -1148,9 +1148,9 @@ void SaveHandler::saveGame()
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff74,*(std::string **)(g_gameData + 0xcc));
       writeLengthString(nullptr, *(std::string *)(&stack0xffffff74));
-      packMetaData(this_01,(_iobuf *)_File);
+      (this_01)->packMetaData((_iobuf *)_File);
       if (local_60 == 0xc) {
-        saveGameV12(this_02,(_iobuf *)_File);
+        (this_02)->saveGameV12((_iobuf *)_File);
       }
       else {
         debugPrint("SAVEHANDLER","Unknown save version. Cancelling load.");

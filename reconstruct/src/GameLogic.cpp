@@ -267,7 +267,7 @@ GameLogic::GameLogic()
   ghidra::str::assign(local_74,"Selector_HapNode",0x10);
   // [seh] local_8._0_1_ = 0xb;
   addComponentFilterData(this,0);
-  addComponentFilter(this,0,0);
+  addComponentFilter(0,0);
   local_1c = local_5c;
   local_5c[0] = (std::string)0x0;
   uStack_68 = 0x404c1b;
@@ -277,7 +277,7 @@ GameLogic::GameLogic()
   ghidra::str::assign(local_74,"Selector_ClusterM",0x11);
   // [seh] local_8._0_1_ = 0xb;
   addComponentFilterData(this,1);
-  addComponentFilter(this,1,1);
+  addComponentFilter(1,1);
   local_1c = local_5c;
   local_5c[0] = (std::string)0x0;
   uStack_68 = 0x404c7e;
@@ -287,7 +287,7 @@ GameLogic::GameLogic()
   ghidra::str::assign(local_74,"Selector_RoAut",0xe);
   // [seh] local_8._0_1_ = 0xb;
   addComponentFilterData(this,2);
-  addComponentFilter(this,2,2);
+  addComponentFilter(2,2);
   local_1c = local_5c;
   local_5c[0] = (std::string)0x0;
   uStack_68 = 0x404ce1;
@@ -297,7 +297,7 @@ GameLogic::GameLogic()
   ghidra::str::assign(local_74,"Selector_Shp1",0xd);
   // [seh] local_8._0_1_ = 0xb;
   addComponentFilterData(this,3);
-  addComponentFilter(this,3,3);
+  addComponentFilter(3,3);
   local_1c = local_5c;
   local_5c[0] = (std::string)0x0;
   uStack_68 = 0x404d44;
@@ -307,7 +307,7 @@ GameLogic::GameLogic()
   ghidra::str::assign(local_74,"Selector_TasConverter",0x15);
   // [seh] local_8._0_1_ = 0xb;
   addComponentFilterData(this,4);
-  addComponentFilter(this,4,4);
+  addComponentFilter(4,4);
   local_1c = local_5c;
   local_5c[0] = (std::string)0x0;
   uStack_68 = 0x404da7;
@@ -317,9 +317,9 @@ GameLogic::GameLogic()
   ghidra::str::assign(local_74,"Selector_Buffer",0xf);
   // [seh] local_8._0_1_ = 0xb;
   addComponentFilterData(this,5);
-  addComponentFilter(this,5,5);
-  addComponentFilter(this,5,10);
-  addComponentFilter(this,5,0xb);
+  addComponentFilter(5,5);
+  addComponentFilter(5,10);
+  addComponentFilter(5,0xb);
   local_1c = local_5c;
   local_5c[0] = (std::string)0x0;
   uStack_68 = 0x404e20;
@@ -329,10 +329,10 @@ GameLogic::GameLogic()
   ghidra::str::assign(local_74,"Selector_Misc",0xd);
   // [seh] local_8 = CONCAT31(local_8._1_3_,0xb);
   addComponentFilterData(this,6);
-  addComponentFilter(this,6,6);
-  addComponentFilter(this,6,7);
-  addComponentFilter(this,6,8);
-  addComponentFilter(this,6,9);
+  addComponentFilter(6,6);
+  addComponentFilter(6,7);
+  addComponentFilter(6,8);
+  addComponentFilter(6,9);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -1268,7 +1268,7 @@ void GameLogic::initialiseScenario()
     *(undefined4 *)(iVar25 + 0xd8) = 0;
     *(undefined4 *)(iVar25 + 0xdc) = 0xffffffff;
   }
-  clearPlayerContracts((GameLogic *)this_04);
+  ((GameLogic *)this_04)->clearPlayerContracts();
   if (((byte *)g_gameLogic)[0x72] != (byte)0x0) {
     *(undefined4 *)(g_gameData + 0xd0) = 0;
   }
@@ -1499,15 +1499,15 @@ LAB_004068f3:
         pGVar15 = (GameLogic *)(*(int *)(*(int *)(g_gameData + 0xcc) + 0x3ec) - *piVar18);
       } while (local_1c < (uint)((int)pGVar15 / 0x18));
     }
-    runStateCheckLogic(pGVar15);
+    (pGVar15)->runStateCheckLogic();
     pGVar15 = local_14;
-    resetSyntheticInstances(local_14);
+    (local_14)->resetSyntheticInstances();
     if (((byte *)g_gameLogic)[0x1c5] == (byte)0x0) {
-      resetShipsInScenario(pGVar15,true);
-      addSyntheticInstances(pGVar15);
+      (pGVar15)->resetShipsInScenario(true);
+      (pGVar15)->addSyntheticInstances();
     }
     else {
-      clearShipsInScenario(this_09,true);
+      (this_09)->clearShipsInScenario(true);
     }
     pGVar16 = g_gameData;
     pGVar15 = g_gameLogic;
@@ -1853,7 +1853,7 @@ void GameLogic::completeSingleplayerScenario(bool param_1)
   *(undefined4 *)(pGVar11 + 0x178) = *(undefined4 *)(*(int *)(pGVar11 + 0xd0) + 0x20);
   *(undefined1 *)(*(int *)(pGVar11 + 0xcc) + 0x164) = 1;
   *(bool *)(pGVar11 + 0x170) = param_1;
-  writeObituary((GameLogic *)pGVar11);
+  ((GameLogic *)pGVar11)->writeObituary();
   pGVar11 = g_gameData;
   if (!param_1) {
     *(int *)(*(int *)(g_gameData + 0xcc) + 0x3d0) =
@@ -2713,7 +2713,7 @@ LAB_00408640:
   pvVar4 = local_14;
   ppAVar7 = local_20;
   local_3c = (AnimationFrames **)local_14;
-  addSyntheticInstances(local_34);
+  (local_34)->addSyntheticInstances();
   if (pvVar4 != (void *)0x0) {
     pnVar8 = (nothrow_t *)((int)ppAVar7 - (int)pvVar4 & 0xfffffffc);
     pvVar12 = pvVar4;
@@ -2761,7 +2761,7 @@ LAB_00408601:
   debugPrint("WORLD","Cleared up reference to spawned synthetic instances using junk manager.");
   this_00 = extraout_ECX;
 LAB_0040861d:
-  removeSyntheticObject(this_00,(SyntheticObject *)*local_2c);
+  (this_00)->removeSyntheticObject((SyntheticObject *)*local_2c);
   local_1c = local_1c + 1;
   pGVar14 = g_gameData;
   if (local_30 <= local_1c) goto LAB_00408640;
@@ -2847,7 +2847,7 @@ void GameLogic::clearShipsInScenario(bool param_1)
       if (uVar7 != 0) {
         uVar11 = 0;
         do {
-          removeSensorDataFor(this_00,*(Ship **)((int)pvVar4 + uVar11 * 4));
+          (this_00)->removeSensorDataFor(*(Ship **)((int)pvVar4 + uVar11 * 4));
           (*(Sector **)(*(int *)(g_gameData + 0x3c) + local_14 * 4))->removeShip(*(Ship **)((int)pvVar4 + uVar11 * 4));
           uVar11 = uVar11 + 1;
           this_00 = extraout_ECX;
@@ -2964,7 +2964,7 @@ void GameLogic::removeNonPlayedShips()
       local_1c = *(Ship **)pAVar7;
       uStack_4c = 0x4089b4;
       debugPrint("WORLD","Removing \'%s\'");
-      entirelyRemoveShip(this_00,local_1c,false);
+      (this_00)->entirelyRemoveShip(local_1c,false);
       pSVar6 = pSVar6 + 1;
       pAVar7 = pAVar7 + 4;
     } while (pSVar6 != pSVar4);
@@ -3346,7 +3346,7 @@ void GameLogic::resetShipsInScenario(bool param_1)
               debugPrint("WORLD","Spawning single instance of \'%s\'");
               pSVar25 = (ShipInstance *)puVar7[local_6c];
             }
-            spawnShip(local_74,pSVar25);
+            (local_74)->spawnShip(pSVar25);
             // [seh] local_8._0_1_ = 4;
             if (puVar7 != (undefined4 *)0x0) {
               pnVar15 = (nothrow_t *)(((int)local_34 - (int)puVar7 >> 2) * 4);
@@ -3503,7 +3503,7 @@ LAB_0040948d:
             }
             debugPrint("GAME","Including ship with rego \'%s\'");
           }
-          spawnShip(local_74,*(ShipInstance **)
+          (local_74)->spawnShip(*(ShipInstance **)
                               (iVar20 + *(int *)(*(int *)(g_gameData + 0xcc) + 0x78)));
         }
         else {
@@ -5536,8 +5536,8 @@ void GameLogic::runServerLogic(float param_1)
       ghidra::any_singleton();
       this_01 = ghidra::any_singleton();
       (this_01)->runLogic(unaff_EDI);
-      recheckStoryShips(pGVar24);
-      addSyntheticInstances(pGVar24);
+      (pGVar24)->recheckStoryShips();
+      (pGVar24)->addSyntheticInstances();
     }
   }
   if (Singleton<Pather>::instance == (Pather *)0x0) {
@@ -5656,10 +5656,10 @@ LAB_0040c675:
         } while ((GameLogic *)pGVar22 < (GameLogic *)(*(int *)(pJVar14 + 4) - iVar26 >> 2));
       }
     }
-    runStateCheckLogic((GameLogic *)pGVar22);
+    ((GameLogic *)pGVar22)->runStateCheckLogic();
     *(float *)(pGVar24 + 0x68) = *(float *)(pGVar24 + 0x68) + local_18;
   }
-  runTimeLogic(pGVar24,unaff_EDI);
+  (pGVar24)->runTimeLogic(unaff_EDI);
   if ((((byte *)pGVar24)[0x62] != (byte)0x0) && (((byte *)g_gameLogic)[0x72] != (byte)0x0)) {
     if (ghidra::Singleton<void>::instance == (ContractManager *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(1);
@@ -5843,7 +5843,7 @@ LAB_0040c675:
   local_38 = local_24;
   if (uVar30 != 0) {
     do {
-      removeSyntheticObject(pGVar24,*(SyntheticObject **)((int)local_24 + uVar32 * 4));
+      (pGVar24)->removeSyntheticObject(*(SyntheticObject **)((int)local_24 + uVar32 * 4));
       uVar32 = uVar32 + 1;
       pGVar24 = extraout_ECX_00;
     } while (uVar32 < uVar30);
@@ -5867,7 +5867,7 @@ LAB_0040c675:
           (*(SystemManager **)(pSVar29 + 0x40))->runAttritionLogic(unaff_EDI);
           pGVar24 = extraout_ECX_02;
 LAB_0040cd4c:
-          runShipLogic(pGVar24,pSVar29,local_20,SUB41(unaff_EDI,0));
+          (pGVar24)->runShipLogic(pSVar29,local_20,SUB41(unaff_EDI,0));
           if (*(ShipBehaviour **)(pSVar29 + 0x44) != (ShipBehaviour *)0x0) {
             (*(ShipBehaviour **)(pSVar29 + 0x44))->runLogic(unaff_EDI);
           }
@@ -5914,7 +5914,7 @@ LAB_0040cd4c:
           if (pGVar24 != (GameLogic *)0x0) {
             bVar35 = *(int *)(pGVar24 + 0x158) == 0;
           }
-          entirelyRemoveShip(pGVar24,pSVar7,bVar35);
+          (pGVar24)->entirelyRemoveShip(pSVar7,bVar35);
           pSVar29 = pSVar29 + 1;
           puVar34 = puVar34 + 1;
         } while (pSVar29 != local_2c);
@@ -6353,7 +6353,7 @@ void GameLogic::entirelyRemoveShip(Ship * param_1, bool param_2)
     pSVar10 = *(Ship **)(param_1 + 8);
   }
   debugPrint("GAME","REMOVING %s from sector %s",pSVar10,puVar4);
-  removeSensorDataFor(this_01,param_1);
+  (this_01)->removeSensorDataFor(param_1);
   this_00 = *(Sector **)(param_1 + 0x24);
   puVar4 = *(undefined4 **)(this_00 + 0xd0);
   puVar8 = *(undefined4 **)(this_00 + 0xcc);
@@ -6385,7 +6385,7 @@ joined_r0x0040d81a:
       this_02 = extraout_ECX_00;
     }
     if (param_2) {
-      dropDebrisFromShip(this_02,param_1);
+      (this_02)->dropDebrisFromShip(param_1);
     }
     if (param_1 == ShipData::currentlyBoardedShip) {
       ShipData::currentlyBoardedShip = (Ship *)0x0;
@@ -7066,7 +7066,7 @@ void GameLogic::switchPlayerShipTo(Ship * param_1)
   }
   debugPrint("WORLD","Changing player\'s ship from %s to %s",puVar6,pSVar8,
              // [cookie] ___security_cookie ^ (uint)&stack0xfffffffc);
-  entirelyRemoveShip(this_00,*(Ship **)(g_gameData + 0xd0),false);
+  (this_00)->entirelyRemoveShip(*(Ship **)(g_gameData + 0xd0),false);
   *(Ship **)(g_gameData + 0xd0) = param_1;
   *(double *)(param_1 + 0x28) = (double)(float)dVar1;
   *(double *)(param_1 + 0x30) = (double)(float)dVar2;

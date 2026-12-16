@@ -159,7 +159,7 @@ void UI_PowerScreen::render()
   iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
   if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2 != 0) {
     do {
-      renderModule(this,*(ShipModule **)(iVar2 + uVar3 * 4),iVar4,iVar5);
+      renderModule(*(ShipModule **)(iVar2 + uVar3 * 4),iVar4,iVar5);
       iVar4 = iVar4 + 1;
       if (iVar4 == 6) {
         iVar5 = iVar5 + 1;
@@ -386,7 +386,7 @@ LAB_00580dd3:
   (**(code **)(*(int *)pUVar15 + 0x48))();
   pUVar21 = local_204;
   (**(code **)(*(int *)local_204 + 0x10c))();
-  updateEmissionState(this_00,pSVar14,param_1);
+  (this_00)->updateEmissionState(pSVar14,param_1);
   new ((void *)(local_200)) Widget();
   local_14._0_1_ = 6;
   uVar3 = (undefined1)local_14;
@@ -729,7 +729,7 @@ LAB_00581960:
       in_XMM0._0_8_ = (double)fVar17;
       in_XMM0._8_8_ = 0;
       (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 0x24 + iVar14) + 0x298))();
-      bVar3 = updateEmissionState(this_02,*(Sprite **)(*(int *)((char *)this + 0x430) + 0x2c + iVar14),
+      bVar3 = (this_02)->updateEmissionState(*(Sprite **)(*(int *)((char *)this + 0x430) + 0x2c + iVar14),
                                   this_00);
       if (bVar3) {
         **(undefined1 **)((char *)this + 0x288) = 1;

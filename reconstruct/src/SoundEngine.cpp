@@ -124,7 +124,7 @@ void SoundEngine::playSound(Sound param_1, int param_2)
 
 {
   if (*this != (byte)0x0) {
-    addSound(this,6,param_1,param_2,false,true,1.0);
+    addSound(6,param_1,param_2,false,true,1.0);
   }
   return;
 }
@@ -156,7 +156,7 @@ void SoundEngine::playSound(Ship * param_1, Sound param_2, int param_3)
       return;
     }
     if (param_1 == *(Ship **)((char *)this + 0x24)) {
-      addSound(this,6,param_2,param_3,false,true,1.0);
+      addSound(6,param_2,param_3,false,true,1.0);
     }
   }
   // [seh] ExceptionList = local_10;
@@ -747,7 +747,7 @@ void SoundEngine::playRandomKeyPress(Ship * param_1)
     iVar1 = rand();
     iVar1 = iVar1 % 3 + 1;
     if (param_1 == (Ship *)0x0) {
-      addSound(this,0,0xd,iVar1,false,true,1.0);
+      addSound(0,0xd,iVar1,false,true,1.0);
       return;
     }
     playSound(this,param_1,0xd,iVar1);

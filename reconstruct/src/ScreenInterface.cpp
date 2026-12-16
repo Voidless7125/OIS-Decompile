@@ -23,7 +23,7 @@ ScreenInterface::~ScreenInterface()
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  cleanupScreen(this);
+  cleanupScreen();
   if (*(int **)((char *)this + 0x120) != (int *)0x0) {
     (**(code **)(**(int **)((char *)this + 0x120) + 0x138))(1,uVar2);
     (*(Ref **)((char *)this + 0x120))->autorelease();
