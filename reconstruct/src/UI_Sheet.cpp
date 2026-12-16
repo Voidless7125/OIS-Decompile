@@ -468,7 +468,7 @@ LAB_0058aa7b:
   *(undefined4 *)((char *)this + 0x468) = 0;
   *(undefined4 *)((char *)this + 0x46c) = 0xf;
   ((char *)this)[0x458] = (byte)0x0;
-  *(undefined ***)this = ScreenElement::vftable;
+  *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
   ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;

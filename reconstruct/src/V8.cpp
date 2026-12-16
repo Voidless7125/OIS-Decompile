@@ -257,7 +257,7 @@ Bounty * V8::readBounty(_iobuf * param_1)
   fread(_DstBuf,4,1,in_ECX);
   this_00 = (BountyClass *)operator_new(0x6c);
   local_14 = 0;
-  uVar7 = new ((void *)(this_00)) BountyClass();
+  uVar7 = (undefined4)(new ((void *)(this_00)) BountyClass());
   local_14 = 0xffffffff;
   *(undefined4 *)((int)_DstBuf + 0x4c) = uVar7;
   pwVar6 = (word *)SaveHandler::readLengthString(p_Var12);
@@ -1411,7 +1411,7 @@ LAB_004c5da8:
         // [seh] local_8._0_1_ = 7;
         local_78 = (Weapon *)pCVar5;
         SaveHandler::readLengthString(p_Var20);
-        iVar6 = new ((void *)(pCVar5)) ConsoleDamage();
+        iVar6 = (int)(new ((void *)(pCVar5)) ConsoleDamage());
         // [seh] local_8._0_1_ = 2;
         fread((void *)(iVar6 + 0x20),4,1,in_ECX);
         p_Var20 = (_iobuf *)&DAT_00000001;
@@ -1691,7 +1691,7 @@ ShipModule * V8::readShipModule(_iobuf * param_1)
   else {
     local_38 = (ShipModule *)operator_new(0x88);
     // [seh] local_8._0_1_ = 1;
-    local_3c = new ((void *)(local_38)) ShipModule(pSVar3);
+    local_3c = (int)(new ((void *)(local_38)) ShipModule(pSVar3));
     iVar12 = 0;
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     do {

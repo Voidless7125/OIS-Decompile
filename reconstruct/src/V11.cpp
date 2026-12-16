@@ -446,7 +446,7 @@ void V11::loadPassenger(_iobuf * param_1)
     }
     local_5c = (Passenger *)operator_new(0x94);
     local_14 = 0;
-    uVar5 = new ((void *)((PassengerInstance *)local_5c)) PassengerInstance((Passenger *)this_00)
+    uVar5 = (undefined4)(new ((void *)((PassengerInstance *)local_5c)) PassengerInstance((Passenger *)this_00))
     ;
     local_14 = 0xffffffff;
     *(undefined4 *)(g_gameData + 0x128) = uVar5;

@@ -50,7 +50,7 @@ void Screen_Terminal::configure()
   local_1c8 = *(undefined4 *)((char *)this + 0x1c);
   pTVar2 = (TextField *)operator_new(0x15c00);
   // [seh] local_8._0_1_ = 1;
-  local_1e0 = (AnimationFrames *)pTVar2;
+  local_1e0 = (undefined4)((AnimationFrames *)pTVar2);
   ghidra::str::assign((std::string *)&stack0xfffffdec,"",0);
   pSStack_228 = *(Screen_Terminal **)((char *)this + 0xc);
   uStack_22c = 0x54a6a4;
@@ -69,23 +69,23 @@ void Screen_Terminal::configure()
   (**(code **)(**(int **)((char *)this + 0x20) + 0x48))();
   (*(Ref **)((char *)this + 0x20))->retain();
   iVar3 = (**(code **)(**(int **)((char *)this + 0x20) + 0xb0))();
-  local_1e0 = *(AnimationFrames **)(iVar3 + 4);
+  local_1e0 = (undefined4)(*(AnimationFrames **)(iVar3 + 4));
   (**(code **)(**(int **)((char *)this + 0x20) + 0xb0))();
   pSStack_228 = (Screen_Terminal *)0x54a785;
   debugPrint("DETAIL","Text field = %f, %f");
   iVar3 = *(int *)((char *)this + 0xc);
-  local_1e0 = *(AnimationFrames **)((char *)this + 0x20);
+  local_1e0 = (undefined4)(*(AnimationFrames **)((char *)this + 0x20));
   ppAVar1 = *(AnimationFrames ***)(iVar3 + 0x194);
   if (*(AnimationFrames ***)(iVar3 + 0x198) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
               ((ghidra::vector *)(iVar3 + 400),ppAVar1,(AnimationFrames **)&local_1e0);
   }
   else {
-    *ppAVar1 = local_1e0;
+    *ppAVar1 = (AnimationFrames *)(local_1e0);
     *(int *)(iVar3 + 0x194) = *(int *)(iVar3 + 0x194) + 4;
   }
   local_1e4 = (TerminalEngine *)operator_new(0xa8);
-  iVar3 = new ((void *)(local_1e4)) TerminalEngine();
+  iVar3 = (int)(new ((void *)(local_1e4)) TerminalEngine());
   *(int *)((char *)this + 0x28) = iVar3;
   local_1ec = executeCommand;
   local_1e4 = (TerminalEngine *)this;
@@ -97,8 +97,8 @@ void Screen_Terminal::configure()
   *(undefined1 *)(*(int *)((char *)this + 0x28) + 0xd) = 1;
   local_1e4 = (TerminalEngine *)operator_new(0x150);
   // [seh] local_8._0_1_ = 3;
-  uVar4 = new ((TextEngine *)local_1e4) TextEngine(*(TextField **)((char *)this + 0x20),(int)((char *)this + 0x38),
-                     *(int *)((char *)this + 0x18),*(int *)((char *)this + 0x1c),(ghidra::vector *)((char *)this + 0x38));
+  uVar4 = (undefined4)(new ((TextEngine *)local_1e4) TextEngine(*(TextField **)((char *)this + 0x20),(int)((char *)this + 0x38),
+                     *(int *)((char *)this + 0x18),*(int *)((char *)this + 0x1c),(ghidra::vector *)((char *)this + 0x38)));
   // [seh] local_8._0_1_ = 0;
   *(undefined4 *)((char *)this + 0x24) = uVar4;
   new ((Color3B *)((int)&local_1e0 + 1)) cocos2d::Color3B('\0','\0',0xff);

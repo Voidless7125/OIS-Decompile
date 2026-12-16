@@ -80,7 +80,7 @@ HardwareInterface::~HardwareInterface()
   *(undefined4 *)((char *)this + 0x28) = 0;
   *(undefined4 *)((char *)this + 0x2c) = 0xf;
   ((char *)this)[0x18] = (byte)0x0;
-  *(undefined ***)this = Interface::vftable;
+  *(undefined ***)this = (undefined **)(Interface::vftable);
   pvVar1 = *(void **)((char *)this + 0xc);
   if (pvVar1 != (void *)0x0) {
     pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x14) - (int)pvVar1 & 0xfffffffc);

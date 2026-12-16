@@ -53,7 +53,7 @@ TabletOmega::TabletOmega()
   *(undefined4 *)(pMVar2 + 0x34) = 0;
   *(undefined4 *)(pMVar2 + 0x38) = 0xf;
   ((byte *)(pMVar2))[0x24] = 0;
-  *(undefined ***)pMVar2 = CargoManager::vftable;
+  *(undefined ***)pMVar2 = (undefined **)(CargoManager::vftable);
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
   *(MetaGameAction **)((char *)this + 0x48) = pMVar2;
   local_14 = (MetaGameAction *)operator_new(4);
@@ -72,7 +72,7 @@ TabletOmega::TabletOmega()
   *(undefined4 *)(pMVar2 + 0x34) = 0;
   *(undefined4 *)(pMVar2 + 0x38) = 0xf;
   ((byte *)(pMVar2))[0x24] = 0;
-  *(undefined ***)pMVar2 = TabletInterface::vftable;
+  *(undefined ***)pMVar2 = (undefined **)(TabletInterface::vftable);
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
   *(MetaGameAction **)((char *)this + 0x50) = pMVar2;
   pMVar2 = (MetaGameAction *)operator_new(0x3c);
@@ -88,7 +88,7 @@ TabletOmega::TabletOmega()
   *(undefined4 *)(pMVar2 + 0x34) = 0;
   *(undefined4 *)(pMVar2 + 0x38) = 0xf;
   ((byte *)(pMVar2))[0x24] = 0;
-  *(undefined ***)pMVar2 = MultiplayerTabletManager::vftable;
+  *(undefined ***)pMVar2 = (undefined **)(MultiplayerTabletManager::vftable);
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
   *(MetaGameAction **)((char *)this + 0x54) = pMVar2;
   pCVar3 = ghidra::any_singleton();

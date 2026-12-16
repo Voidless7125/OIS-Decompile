@@ -86,7 +86,7 @@ LAB_0056921a:
     *(undefined4 *)((char *)this + 0x430) = 0;
     *(undefined4 *)((char *)this + 0x434) = 0;
   }
-  *(undefined ***)this = ScreenElement::vftable;
+  *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
   ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
@@ -208,7 +208,7 @@ void UI_EngPanel::render()
   // [seh] ExceptionList = &local_10;
   local_8c = this;
   (**(code **)(*(int *)this + 0x290))();
-  local_84 = *(AnimationFrames **)(*(int *)(g_gameData + 0xd0) + 0x254);
+  local_84 = (undefined4)(*(AnimationFrames **)(*(int *)(g_gameData + 0xd0) + 0x254));
   local_a0 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40);
   strUsingArgs((char *)local_74);
   // [seh] local_8 = 0;
@@ -281,7 +281,7 @@ void UI_EngPanel::render()
   } while ((int)local_78 < 5);
   pAVar14 = *(AnimationFrames **)(local_84 + 0x13c);
   local_94 = *(AnimationFrames **)(local_84 + 0x140);
-  local_84 = pAVar14;
+  local_84 = (undefined4)(pAVar14);
   if (pAVar14 != local_94) {
     do {
       uVar11 = 0;
@@ -303,7 +303,7 @@ void UI_EngPanel::render()
       }
       piVar13 = (int *)0x0;
 LAB_005694e4:
-      local_84 = pAVar14;
+      local_84 = (undefined4)(pAVar14);
       HVar6 = (*(Ship **)(g_gameData + 0xd0))->getDamageStateForHullSection(*(HullLocation *)(pAVar14 + 0xc));
       if (HVar6 != 5) {
         local_7c = (AnimationFrames *)0x0;
@@ -473,8 +473,8 @@ LAB_005697df:
         local_34 = 0xf00000000;
         local_44 = (void *)((uint)local_44 & 0xffffff00);
       }
-      pAVar14 = local_84 + 0x18;
-      local_84 = pAVar14;
+      pAVar14 = (AnimationFrames *)(local_84 + 0x18);
+      local_84 = (undefined4)(pAVar14);
     } while (pAVar14 != local_94);
   }
   iVar1 = *(int *)(g_gameData + 0xd0);

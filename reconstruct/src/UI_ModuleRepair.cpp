@@ -229,7 +229,7 @@ LAB_00571e52:
     *(undefined4 *)((char *)this + 0x534) = 0;
     *(undefined4 *)((char *)this + 0x538) = 0;
   }
-  *(undefined ***)this = ScreenElement::vftable;
+  *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
   ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
@@ -509,7 +509,7 @@ LAB_005722e7:
     // [seh] local_8._0_1_ = 4;
     new (this_01) cocos2d::Node();
     // [seh] local_8._0_1_ = 5;
-    *(undefined ***)this_01 = UIAnimatedSprite::vftable;
+    *(undefined ***)this_01 = (undefined **)(UIAnimatedSprite::vftable);
     ghidra::str::ctor
               ((std::string *)(this_01 + 0x278),(std::string *)local_9c);
     *(undefined4 *)(this_01 + 0x290) = uVar5;

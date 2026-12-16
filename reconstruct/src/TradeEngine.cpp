@@ -13143,14 +13143,14 @@ LAB_00497ad0:
   else {
     uVar16 = 0;
     iVar19 = 0;
-    local_60 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
+    local_60 = (undefined4)(*(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c));
     local_54 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40);
     uVar18 = (uint)((int)local_54 + (3 - (int)local_60)) >> 2;
     if (local_54 < local_60) {
       uVar18 = 0;
     }
     if (uVar18 != 0) {
-      piVar12 = local_60;
+      piVar12 = (int *)(local_60);
       do {
         if ((*(int *)(local_5c + 0xe0) == -1) ||
            (*(int *)(*(int *)(*piVar12 + 8) + 4) ==
@@ -14396,7 +14396,7 @@ void TradeEngine::populatePassengers(ghidra::vector * param_1)
   iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x178);
   local_18 = pLVar4;
   if (3 < (uint)(*(int *)(iVar1 + 0x40c) - *(int *)(iVar1 + 0x408))) {
-    local_10c = (SpaceStation *)&local_140;
+    local_10c = (undefined4)((SpaceStation *)&local_140);
     local_140 = local_140 & 0xffffff00;
     local_14c = 0x49941f;
     ghidra::str::assign((std::string *)&local_140,"no_procgen_passengers",0x15);
@@ -14478,7 +14478,7 @@ void TradeEngine::populatePassengers(ghidra::vector * param_1)
           }
           local_140 = 0x499625;
           new (local_113) cocos2d::Color3B('@','@',0x80);
-          local_10c = (SpaceStation *)&local_14c;
+          local_10c = (undefined4)((SpaceStation *)&local_14c);
           ghidra::str::ctor
                     ((std::string *)&local_14c,(std::string *)local_30);
           // [seh] local_8._0_1_ = 7;

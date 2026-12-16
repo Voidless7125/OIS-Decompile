@@ -55,8 +55,8 @@ void UI_Border::render()
   (**(code **)(**(int **)((char *)this + 0x428) + 0xa0))(&local_34);
   // [seh] local_8 = 0xffffffff;
   iVar1 = **(int **)((char *)this + 0x428);
-  uVar4 = new ((Size *)&local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
-                              (float)*(int *)((char *)this + 0x2a4));
+  uVar4 = (undefined4)(new ((Size *)&local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
+                              (float)*(int *)((char *)this + 0x2a4)));
   (**(code **)(iVar1 + 0xac))(uVar4);
   (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x428));
   **(undefined1 **)((char *)this + 0x288) = 1;

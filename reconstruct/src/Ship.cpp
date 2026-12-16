@@ -370,16 +370,16 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
       }
     }
     else {
-      puVar7[0xe] = &DAT_bf800000;
+      puVar7[0xe] = (undefined4)(&DAT_bf800000);
     }
   }
   *(undefined4 **)((char *)this + 0x40) = puVar7;
-  puVar7[0x12] = this;
+  puVar7[0x12] = (undefined4)(this);
   setDefaultEMCONSettings();
   (*(CargoHold **)((char *)this + 0x1f8))->configureSlots(*(int *)(*(int *)((char *)this + 0x254) + 0xe8),
              *(int *)(*(int *)((char *)this + 0x254) + 0xe4));
   puVar7 = (undefined4 *)operator_new(0x60);
-  *puVar7 = this;
+  *puVar7 = (undefined4)(this);
   puVar7[1] = 0;
   puVar7[2] = 0;
   puVar7[3] = 0;
@@ -388,13 +388,13 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   puVar7[10] = 0;
   puVar7[0xb] = 0xf;
   *(undefined1 *)(puVar7 + 6) = 0;
-  puVar7[0xc] = &DAT_bf800000;
+  puVar7[0xc] = (undefined4)(&DAT_bf800000);
   puVar7[0xd] = 0;
   puVar7[0xe] = 0;
   puVar7[0xf] = 0;
   puVar7[0x10] = 0;
-  puVar7[0x11] = &DAT_bf000000;
-  puVar7[0x12] = &DAT_bf800000;
+  puVar7[0x11] = (undefined4)(&DAT_bf000000);
+  puVar7[0x12] = (undefined4)(&DAT_bf800000);
   puVar7[0x13] = 0;
   puVar7[0x14] = 0;
   puVar7[0x15] = 0;
@@ -805,14 +805,14 @@ void Ship::initialiseBehaviour(CraftPurpose param_1, int param_2, int param_3)
   this_00 = (ShipBehaviour *)operator_new(0x164);
   if (param_2 < 4) {
     // [seh] local_8 = 1;
-    iVar4 = new ((void *)(this_00)) ShipBehaviour(this, param_1);
+    iVar4 = (int)(new ((void *)(this_00)) ShipBehaviour(this, param_1));
     // [seh] local_8 = 0xffffffff;
     *(int *)((char *)this + 0x44) = iVar4;
     *(int *)(iVar4 + 0x74) = param_2;
   }
   else {
     // [seh] local_8 = 0;
-    uVar2 = new ((void *)(this_00)) ShipBehaviour(this, param_1);
+    uVar2 = (undefined4)(new ((void *)(this_00)) ShipBehaviour(this, param_1));
     // [seh] local_8 = 0xffffffff;
     *(undefined4 *)((char *)this + 0x44) = uVar2;
     uVar3 = rand();

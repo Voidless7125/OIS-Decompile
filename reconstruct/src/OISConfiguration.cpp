@@ -163,7 +163,7 @@ void OISConfiguration::setRes()
                         *(undefined4 *)((Resolution *)&validResolutions + 4 + currentResolution * 8));
   if (pbVar1 != &currentResolutionStr) {
     // [mislabelled-dtor] word::~word((word *)&currentResolutionStr);
-    *(std::string **)&currentResolutionStr = *(undefined4 *)pbVar1;
+    *(std::string **)&currentResolutionStr = (std::string *)(*(undefined4 *)pbVar1);
     uRam006577cc = *(undefined4 *)(pbVar1 + 4);
     uRam006577d0 = *(undefined4 *)(pbVar1 + 8);
     uRam006577d4 = *(undefined4 *)(pbVar1 + 0xc);

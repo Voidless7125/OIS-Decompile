@@ -394,7 +394,7 @@ LAB_0053a430:
         pRVar10 = (RoomCharacter *)operator_new(0x7c);
         // [seh] local_8 = 2;
         ghidra::str::ctor(local_6c,(std::string *)(pGVar8 + 0xf8));
-        uVar11 = new ((void *)(pRVar10)) RoomCharacter();
+        uVar11 = (undefined4)(new ((void *)(pRVar10)) RoomCharacter());
         // [seh] local_8 = 0xffffffff;
         this_00 = (std::string *)((char *)this + 0x98);
         *(undefined4 *)((char *)this + 0x100) = uVar11;
@@ -744,7 +744,7 @@ void RoomObject::render(Node * param_1)
     uVar17 = ghidra::lib::_Traits_find___x28_x29((char *)0x0,0x6226d8,4,pcVar7,unaff_EDI);
     if (uVar17 == 0xffffffff) {
       local_a9 = '\x01';
-      local_b0 = (Sprite3D *)(this + *(int *)((char *)this + 0x78) * 0x18 + 500);
+      local_b0 = (undefined4)((Sprite3D *)(this + *(int *)((char *)this + 0x78) * 0x18 + 500));
       local_64 = *(uint *)(local_b0 + 0x14);
       bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
       if (bVar6) {
@@ -941,13 +941,13 @@ LAB_0053b700:
       iVar27 = (**(code **)(**(int **)((char *)this + 0x3dc) + 0x124))();
       if (0 < iVar27) {
         do {
-          local_b0 = (Sprite3D *)(**(code **)(**(int **)((char *)this + 0x3dc) + 0x120))();
+          local_b0 = (undefined4)((Sprite3D *)(**(code **)(**(int **)((char *)this + 0x3dc) + 0x120))());
           if (((iVar28 < 0) || (*(int *)((int)local_b0 + 4) - *(int *)local_b0 >> 2 <= iVar28)) &&
              (bVar6 = cc_assert_script_compatible("index out of range in getObjectAtIndex()"),
              !bVar6)) {
             cocos2d::log("Assert failed: %s");
           }
-          local_b0 = *(Sprite3D **)(*(int *)local_b0 + iVar28 * 4);
+          local_b0 = (undefined4)(*(Sprite3D **)(*(int *)local_b0 + iVar28 * 4));
           lVar15 = cocos2d::Sprite3D::getMeshCount(local_b0);
           if (lVar15 != 0) {
             pbVar18 = (std::string *)strUsingArgs((char *)local_a8);
@@ -2204,19 +2204,19 @@ void RoomObject::generateScreen(int param_1)
     pSVar3 = (ScreenInterface *)operator_new(0x1a0);
     // [seh] local_8 = 0;
     iVar1 = *(int *)((char *)this + 0x394);
-    iVar4 = new (pSVar3) ScreenInterface(this,*(ScreenType *)(iVar1 + iVar4),(bool)((char *)this)[8],
+    iVar4 = (int)(new (pSVar3) ScreenInterface(this,*(ScreenType *)(iVar1 + iVar4),(bool)((char *)this)[8],
                        *(Sprite3D **)((char *)this + 0x3e4),
                        *(int *)(iVar1 + 8 + *(int *)((char *)this + 0x388) * 0x50),
-                       *(int *)(iVar1 + 0xc + iVar4),pSVar2);
+                       *(int *)(iVar1 + 0xc + iVar4),pSVar2));
     *(int *)(this + param_1 * 4 + 0x624) = iVar4;
   }
   else {
     pSVar3 = (ScreenInterface *)operator_new(0x1a0);
     // [seh] local_8 = 1;
     iVar1 = *(int *)((char *)this + 0x394);
-    iVar4 = new (pSVar3) ScreenInterface(this,*(ScreenType *)(iVar4 + iVar1),(bool)((char *)this)[8],
+    iVar4 = (int)(new (pSVar3) ScreenInterface(this,*(ScreenType *)(iVar4 + iVar1),(bool)((char *)this)[8],
                        *(Sprite3D **)((char *)this + 0x3e4),*(int *)(iVar4 + 8 + iVar1),
-                       *(int *)(iVar4 + 0xc + iVar1),(ScreenLayout *)0x0);
+                       *(int *)(iVar4 + 0xc + iVar1),(ScreenLayout *)0x0));
     *(int *)(this + param_1 * 4 + 0x624) = iVar4;
   }
   *(RoomObject **)(iVar4 + 0x54) = this;
@@ -2862,7 +2862,7 @@ void RoomObject::runLogic(float param_1)
   // [seh] ExceptionList = &local_10;
   if (*(int *)((char *)this + 0x3c) == 6) {
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-      local_14 = operator_new(0x418);
+      local_14 = (undefined4)(operator_new(0x418));
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance =
            (PresentationInterface *)new ((void *)(local_14)) PresentationInterface();
@@ -3349,7 +3349,7 @@ void RoomObject::setCharacter(int param_2, void * param_3)
   pRVar4 = (RoomCharacter *)operator_new(0x7c);
   // [seh] local_8._0_1_ = 1;
   ghidra::str::ctor(abStack_48,(std::string *)&param_3);
-  uVar5 = new ((void *)(pRVar4)) RoomCharacter();
+  uVar5 = (undefined4)(new ((void *)(pRVar4)) RoomCharacter());
   // [seh] local_8._0_1_ = 0;
   *(undefined4 *)((char *)this + 0x100) = uVar5;
   ghidra::str::ctor(abStack_48,(std::string *)&param_3);

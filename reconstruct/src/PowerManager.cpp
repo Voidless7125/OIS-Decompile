@@ -103,12 +103,12 @@ void PowerManager::populateListData(ghidra::vector * param_1)
   local_c0 = 1.0;
   local_bc = 1.0;
   piVar3 = *(int **)(*(int *)(*(int *)pGVar17 + 0x40) + 0x40);
-  local_b8 = *(int **)(*(int *)(*(int *)pGVar17 + 0x40) + 0x3c);
+  local_b8 = (undefined4)(*(int **)(*(int *)(*(int *)pGVar17 + 0x40) + 0x3c));
   uVar18 = (uint)((int)piVar3 + (3 - (int)local_b8)) >> 2;
   if (piVar3 < local_b8) {
     uVar18 = 0;
   }
-  piVar15 = local_b8;
+  piVar15 = (int *)(local_b8);
   if (uVar18 != 0) {
     do {
       fVar1 = *(float *)(*(int *)(*piVar15 + 8) + 0xc0);

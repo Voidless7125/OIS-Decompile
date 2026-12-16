@@ -561,7 +561,7 @@ void Stats::onUserStatsReceived(UserStatsReceived_t * param_1)
         do {
           strUsingArgs((char *)local_30);
           // [seh] local_8 = 1;
-          iVar4 = SteamInternal_ContextInit();
+          iVar4 = (int)(SteamInternal_ContextInit());
           cVar3 = (**(code **)(**(int **)(iVar4 + 0x14) + 8))();
           if (cVar3 != '\0') {
             ghidra::str::ctor
@@ -622,7 +622,7 @@ LAB_00520088:
               if (bVar14) {
                 strUsingArgs((char *)local_48);
                 // [seh] local_8 = 3;
-                iVar4 = SteamInternal_ContextInit();
+                iVar4 = (int)(SteamInternal_ContextInit());
                 cVar3 = (**(code **)(**(int **)(iVar4 + 0x14) + 8))();
                 if (cVar3 != '\0') {
                   ghidra::str::ctor
