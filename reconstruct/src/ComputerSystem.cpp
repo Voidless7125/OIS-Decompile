@@ -1635,7 +1635,7 @@ void ComputerSystem::renderDraft(CommsData * param_1, int param_2)
                 (this_00)->addLinef(*(char **)((char *)this + 100));
                 (*(TextEngine **)((char *)this + 100))->addBlankLine();
                 local_74 = std::_Func_impl_no_alloc<>::vftable;
-                local_70 = doneWithDraft;
+                local_70 = (code *)doneWithDraft;
                 // [seh] local_8 = 3;
                 local_7c = 0;
                 local_78 = 0xf;

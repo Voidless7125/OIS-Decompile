@@ -1867,7 +1867,7 @@ LAB_0053c477:
           *(undefined4 *)PTR__transTime_005cf560 = 0x3f800000;
           local_60 = &local_84;
           local_84 = std::_Func_impl_no_alloc<>::vftable;
-          local_80 = animationDoneCallback;
+          local_80 = (code *)animationDoneCallback;
           // [seh] local_8._0_1_ = 6;
           iVar15 = **(int **)((char *)this + 0x3dc);
           local_7c = this;

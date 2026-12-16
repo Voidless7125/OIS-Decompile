@@ -15899,461 +15899,461 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
   
   switch(in_EDX) {
   case 0:
-    local_8 = checkNothing;
+    local_8 = (code *)checkNothing;
     break;
   case 1:
-    local_8 = checkFlagSet;
+    local_8 = (code *)checkFlagSet;
     break;
   case 2:
-    local_8 = checkFlagNotSet;
+    local_8 = (code *)checkFlagNotSet;
     break;
   case 3:
-    local_8 = PresentationData::checkRoomObjectState;
+    local_8 = (code *)PresentationData::checkRoomObjectState;
     break;
   case 4:
-    local_8 = checkNavTargetSelected;
+    local_8 = (code *)checkNavTargetSelected;
     break;
   case 5:
-    local_8 = checkIsMoving;
+    local_8 = (code *)checkIsMoving;
     break;
   case 6:
-    local_8 = checkMainEngineBurning;
+    local_8 = (code *)checkMainEngineBurning;
     break;
   case 7:
   case 0xd:
-    local_8 = PresentationData::checkHasSelectedDirection;
+    local_8 = (code *)PresentationData::checkHasSelectedDirection;
     break;
   case 8:
-    local_8 = checkHasCoursePlotted;
+    local_8 = (code *)checkHasCoursePlotted;
     break;
   case 9:
-    local_8 = checkAutoPilotEngaged;
+    local_8 = (code *)checkAutoPilotEngaged;
     break;
   case 10:
-    local_8 = checkAutoPilotNotEngaged;
+    local_8 = (code *)checkAutoPilotNotEngaged;
     break;
   case 0xb:
-    local_8 = checkCoursePlottedNotEngaged;
+    local_8 = (code *)checkCoursePlottedNotEngaged;
     break;
   case 0xc:
-    local_8 = checkDockedWithJumpgate;
+    local_8 = (code *)checkDockedWithJumpgate;
     break;
   case 0xe:
-    local_8 = PresentationData::checkNavMapLockedToShip;
+    local_8 = (code *)PresentationData::checkNavMapLockedToShip;
     break;
   case 0xf:
-    local_8 = checkNavMapInSectorMode;
+    local_8 = (code *)checkNavMapInSectorMode;
     break;
   case 0x10:
-    local_8 = checkPwrHasModuleSelected;
+    local_8 = (code *)checkPwrHasModuleSelected;
     break;
   case 0x11:
-    local_8 = checkPwrCurrentModuleOn;
+    local_8 = (code *)checkPwrCurrentModuleOn;
     break;
   case 0x12:
-    local_8 = checkPwrCurrentModuleOff;
+    local_8 = (code *)checkPwrCurrentModuleOff;
     break;
   case 0x13:
-    local_8 = checkPwrCurrentModuleEmconOn;
+    local_8 = (code *)checkPwrCurrentModuleEmconOn;
     break;
   case 0x14:
-    local_8 = checkPwrCurrentModuleEmconOff;
+    local_8 = (code *)checkPwrCurrentModuleEmconOff;
     break;
   case 0x15:
-    local_8 = checkPwrReactorOn;
+    local_8 = (code *)checkPwrReactorOn;
     break;
   case 0x16:
-    local_8 = checkPwrReactorOff;
+    local_8 = (code *)checkPwrReactorOff;
     break;
   case 0x17:
-    local_8 = checkPwrCanRaisePriority;
+    local_8 = (code *)checkPwrCanRaisePriority;
     break;
   case 0x18:
-    local_8 = checkPwrCanLowerPriority;
+    local_8 = (code *)checkPwrCanLowerPriority;
     break;
   case 0x19:
-    local_8 = checkIsStationary;
+    local_8 = (code *)checkIsStationary;
     break;
   case 0x1a:
-    local_8 = checkCanComeToFullStop;
+    local_8 = (code *)checkCanComeToFullStop;
     break;
   case 0x1b:
-    local_8 = checkRCSBurning;
+    local_8 = (code *)checkRCSBurning;
     break;
   case 0x1c:
-    local_8 = checkRCSBurningCW;
+    local_8 = (code *)checkRCSBurningCW;
     break;
   case 0x1d:
-    local_8 = checkRCSBurningCCW;
+    local_8 = (code *)checkRCSBurningCCW;
     break;
   case 0x1e:
-    local_8 = checkIsEMCONMode;
+    local_8 = (code *)checkIsEMCONMode;
     break;
   case 0x1f:
-    local_8 = checkHasSelectedDestination;
+    local_8 = (code *)checkHasSelectedDestination;
     break;
   case 0x20:
-    local_8 = checkWarning;
+    local_8 = (code *)checkWarning;
     break;
   case 0x21:
-    local_8 = checkInDanger;
+    local_8 = (code *)checkInDanger;
     break;
   case 0x22:
-    local_8 = checkNominal;
+    local_8 = (code *)checkNominal;
     break;
   case 0x23:
-    local_8 = checkInAsteroidField;
+    local_8 = (code *)checkInAsteroidField;
     break;
   case 0x24:
-    local_8 = checkInNebula;
+    local_8 = (code *)checkInNebula;
     break;
   case 0x25:
-    local_8 = checkTubeHasTorpedo;
+    local_8 = (code *)checkTubeHasTorpedo;
     break;
   case 0x26:
-    local_8 = checkTubeHasMine;
+    local_8 = (code *)checkTubeHasMine;
     break;
   case 0x27:
-    local_8 = checkTubeHasProbe;
+    local_8 = (code *)checkTubeHasProbe;
     break;
   case 0x28:
-    local_8 = checkTubeCanSpinUp;
+    local_8 = (code *)checkTubeCanSpinUp;
     break;
   case 0x29:
-    local_8 = checkTubeCanFire;
+    local_8 = (code *)checkTubeCanFire;
     break;
   case 0x2a:
-    local_8 = checkTubeCanLaunch;
+    local_8 = (code *)checkTubeCanLaunch;
     break;
   case 0x2b:
-    local_8 = checkTubeLaunched;
+    local_8 = (code *)checkTubeLaunched;
     break;
   case 0x2c:
-    local_8 = checkTubeEmpty;
+    local_8 = (code *)checkTubeEmpty;
     break;
   case 0x2d:
-    local_8 = checkTubeSpinningUp;
+    local_8 = (code *)checkTubeSpinningUp;
     break;
   case 0x2e:
-    local_8 = checkTubeLinked;
+    local_8 = (code *)checkTubeLinked;
     break;
   case 0x2f:
-    local_8 = checkTubeHasExp;
+    local_8 = (code *)checkTubeHasExp;
     break;
   case 0x30:
-    local_8 = checkTubeHasEmp;
+    local_8 = (code *)checkTubeHasEmp;
     break;
   case 0x31:
-    local_8 = checkTubeCanBeArmed;
+    local_8 = (code *)checkTubeCanBeArmed;
     break;
   case 0x32:
-    local_8 = checkTubeCanBePoweredDown;
+    local_8 = (code *)checkTubeCanBePoweredDown;
     break;
   case 0x33:
-    local_8 = checkTubeCanBeDisabled;
+    local_8 = (code *)checkTubeCanBeDisabled;
     break;
   case 0x34:
-    local_8 = checkCanSetTarget;
+    local_8 = (code *)checkCanSetTarget;
     break;
   case 0x35:
-    local_8 = checkCanChangeTarget;
+    local_8 = (code *)checkCanChangeTarget;
     break;
   case 0x36:
-    local_8 = checkCannotSetOrChangeTarget;
+    local_8 = (code *)checkCannotSetOrChangeTarget;
     break;
   case 0x37:
-    local_8 = checkCanRotate;
+    local_8 = (code *)checkCanRotate;
     break;
   case 0x38:
-    local_8 = checkPCEAlarm;
+    local_8 = (code *)checkPCEAlarm;
     break;
   case 0x39:
-    local_8 = checkClusterMode;
+    local_8 = (code *)checkClusterMode;
     break;
   case 0x3a:
-    local_8 = checkIsInOrbit;
+    local_8 = (code *)checkIsInOrbit;
     break;
   case 0x3b:
-    local_8 = checkIsInStandardOrbit;
+    local_8 = (code *)checkIsInStandardOrbit;
     break;
   case 0x3c:
-    local_8 = checkIsInHighOrbit;
+    local_8 = (code *)checkIsInHighOrbit;
     break;
   case 0x3d:
-    local_8 = checkIsInPolarOrbit;
+    local_8 = (code *)checkIsInPolarOrbit;
     break;
   case 0x3e:
-    local_8 = checkNotInStandardOrbit;
+    local_8 = (code *)checkNotInStandardOrbit;
     break;
   case 0x3f:
-    local_8 = checkNotInHighOrbit;
+    local_8 = (code *)checkNotInHighOrbit;
     break;
   case 0x40:
-    local_8 = checkNotInPolarOrbit;
+    local_8 = (code *)checkNotInPolarOrbit;
     break;
   case 0x41:
-    local_8 = checkIsInFreeSpace;
+    local_8 = (code *)checkIsInFreeSpace;
     break;
   case 0x42:
-    local_8 = checkIsChangingOrbit;
+    local_8 = (code *)checkIsChangingOrbit;
     break;
   case 0x43:
-    local_8 = checkIsLeavingOrbit;
+    local_8 = (code *)checkIsLeavingOrbit;
     break;
   case 0x44:
-    local_8 = checkIsEnteringOrbit;
+    local_8 = (code *)checkIsEnteringOrbit;
     break;
   case 0x45:
-    local_8 = checkIsCorrectingOrbit;
+    local_8 = (code *)checkIsCorrectingOrbit;
     break;
   case 0x46:
-    local_8 = checkIsInStableOrbit;
+    local_8 = (code *)checkIsInStableOrbit;
     break;
   case 0x47:
-    local_8 = checkNotDocked;
+    local_8 = (code *)checkNotDocked;
     break;
   case 0x48:
-    local_8 = checkNotDockedOrMultiplayer;
+    local_8 = (code *)checkNotDockedOrMultiplayer;
     break;
   case 0x49:
-    local_8 = checkNotDockedOrMultiplayerOrTutorial;
+    local_8 = (code *)checkNotDockedOrMultiplayerOrTutorial;
     break;
   case 0x4a:
-    local_8 = checkIsDockedOrDocking;
+    local_8 = (code *)checkIsDockedOrDocking;
     break;
   case 0x4b:
-    local_8 = checkIsDockedOrDocking;
+    local_8 = (code *)checkIsDockedOrDocking;
     break;
   case 0x4c:
-    local_8 = checkIsDocking;
+    local_8 = (code *)checkIsDocking;
     break;
   case 0x4d:
-    local_8 = checkIsFullyDocked;
+    local_8 = (code *)checkIsFullyDocked;
     break;
   case 0x4e:
-    local_8 = checkIsUndocking;
+    local_8 = (code *)checkIsUndocking;
     break;
   case 0x4f:
-    local_8 = checkNotDocking;
+    local_8 = (code *)checkNotDocking;
     break;
   case 0x50:
-    local_8 = checkNotUndocking;
+    local_8 = (code *)checkNotUndocking;
     break;
   case 0x51:
-    local_8 = checkCanOpenAirlock;
+    local_8 = (code *)checkCanOpenAirlock;
     break;
   case 0x52:
-    local_8 = checkHasDockingPermission;
+    local_8 = (code *)checkHasDockingPermission;
     break;
   case 0x53:
-    local_8 = checkNeedsDockingPermission;
+    local_8 = (code *)checkNeedsDockingPermission;
     break;
   case 0x54:
-    local_8 = checkHasUndockingPermission;
+    local_8 = (code *)checkHasUndockingPermission;
     break;
   case 0x55:
-    local_8 = checkNeedsUndockingPermission;
+    local_8 = (code *)checkNeedsUndockingPermission;
     break;
   case 0x56:
-    local_8 = checkCanGetUndockingPermission;
+    local_8 = (code *)checkCanGetUndockingPermission;
     break;
   case 0x57:
-    local_8 = checkCannotGetUndockingPermission;
+    local_8 = (code *)checkCannotGetUndockingPermission;
     break;
   case 0x58:
-    local_8 = checkAnyAirlockOpen;
+    local_8 = (code *)checkAnyAirlockOpen;
     break;
   case 0x59:
-    local_8 = checkAllAirlocksSealed;
+    local_8 = (code *)checkAllAirlocksSealed;
     break;
   case 0x5a:
-    local_8 = checkAirlocksClosedButNeedsUndockPermission;
+    local_8 = (code *)checkAirlocksClosedButNeedsUndockPermission;
     break;
   case 0x5b:
-    local_8 = checkCanUndock;
+    local_8 = (code *)checkCanUndock;
     break;
   case 0x5c:
-    local_8 = checkDockedButCannotUndock;
+    local_8 = (code *)checkDockedButCannotUndock;
     break;
   case 0x5d:
-    local_8 = checkIFFActive;
+    local_8 = (code *)checkIFFActive;
     break;
   case 0x5e:
-    local_8 = checkSelectedNavObjectCanCommunicate;
+    local_8 = (code *)checkSelectedNavObjectCanCommunicate;
     break;
   case 0x5f:
-    local_8 = checkOwesMoneyToDockedStation;
+    local_8 = (code *)checkOwesMoneyToDockedStation;
     break;
   case 0x60:
-    local_8 = checkOwesMoneyToDockedStationAndCannotPay;
+    local_8 = (code *)checkOwesMoneyToDockedStationAndCannotPay;
     break;
   case 0x61:
-    local_8 = checkOwesMoneyToDockedStationAndCanPay;
+    local_8 = (code *)checkOwesMoneyToDockedStationAndCanPay;
     break;
   case 0x62:
-    local_8 = checkIsDockedWithStation;
+    local_8 = (code *)checkIsDockedWithStation;
     break;
   case 99:
-    local_8 = checkIsDockedWithDepot;
+    local_8 = (code *)checkIsDockedWithDepot;
     break;
   case 100:
-    local_8 = checkIsDockedWithJumpgate;
+    local_8 = (code *)checkIsDockedWithJumpgate;
     break;
   case 0x65:
-    local_8 = checkNeedToPayForJumpgate;
+    local_8 = (code *)checkNeedToPayForJumpgate;
     break;
   case 0x66:
-    local_8 = checkCanActivateJumpgate;
+    local_8 = (code *)checkCanActivateJumpgate;
     break;
   case 0x67:
-    local_8 = checkNotDockedWithStation;
+    local_8 = (code *)checkNotDockedWithStation;
     break;
   case 0x68:
-    local_8 = checkModuleReactorUndamaged;
+    local_8 = (code *)checkModuleReactorUndamaged;
     break;
   case 0x69:
-    local_8 = checkModuleReactorDamaged;
+    local_8 = (code *)checkModuleReactorDamaged;
     break;
   case 0x6a:
-    local_8 = checkModuleReactorDestroyed;
+    local_8 = (code *)checkModuleReactorDestroyed;
     break;
   case 0x6b:
-    local_8 = checkModuleReactorConnected;
+    local_8 = (code *)checkModuleReactorConnected;
     break;
   case 0x6c:
-    local_8 = checkModuleReactorFunctioning;
+    local_8 = (code *)checkModuleReactorFunctioning;
     break;
   case 0x6d:
-    local_8 = checkModuleMainDriveUndamaged;
+    local_8 = (code *)checkModuleMainDriveUndamaged;
     break;
   case 0x6e:
-    local_8 = checkModuleMainDriveDamaged;
+    local_8 = (code *)checkModuleMainDriveDamaged;
     break;
   case 0x6f:
-    local_8 = checkModuleMainDriveDestroyed;
+    local_8 = (code *)checkModuleMainDriveDestroyed;
     break;
   case 0x70:
-    local_8 = checkModuleMainDriveConnected;
+    local_8 = (code *)checkModuleMainDriveConnected;
     break;
   case 0x71:
-    local_8 = checkModuleRCSUndamaged;
+    local_8 = (code *)checkModuleRCSUndamaged;
     break;
   case 0x72:
-    local_8 = checkModuleRCSDamaged;
+    local_8 = (code *)checkModuleRCSDamaged;
     break;
   case 0x73:
-    local_8 = checkModuleRCSDestroyed;
+    local_8 = (code *)checkModuleRCSDestroyed;
     break;
   case 0x74:
-    local_8 = checkModuleRCSConnected;
+    local_8 = (code *)checkModuleRCSConnected;
     break;
   case 0x75:
-    local_8 = checkModuleCommsUndamaged;
+    local_8 = (code *)checkModuleCommsUndamaged;
     break;
   case 0x76:
-    local_8 = checkModuleCommsDamaged;
+    local_8 = (code *)checkModuleCommsDamaged;
     break;
   case 0x77:
-    local_8 = checkModuleCommsDestroyed;
+    local_8 = (code *)checkModuleCommsDestroyed;
     break;
   case 0x78:
-    local_8 = checkModuleCommsConnected;
+    local_8 = (code *)checkModuleCommsConnected;
     break;
   case 0x79:
-    local_8 = checkModuleBatt1Undamaged;
+    local_8 = (code *)checkModuleBatt1Undamaged;
     break;
   case 0x7a:
-    local_8 = checkModuleBatt1Damaged;
+    local_8 = (code *)checkModuleBatt1Damaged;
     break;
   case 0x7b:
-    local_8 = checkModuleBatt1Destroyed;
+    local_8 = (code *)checkModuleBatt1Destroyed;
     break;
   case 0x7c:
-    local_8 = checkModuleBatt1Connected;
+    local_8 = (code *)checkModuleBatt1Connected;
     break;
   case 0x7d:
-    local_8 = checkModuleBatt2Undamaged;
+    local_8 = (code *)checkModuleBatt2Undamaged;
     break;
   case 0x7e:
-    local_8 = checkModuleBatt1Damaged;
+    local_8 = (code *)checkModuleBatt1Damaged;
     break;
   case 0x7f:
-    local_8 = checkModuleBatt1Destroyed;
+    local_8 = (code *)checkModuleBatt1Destroyed;
     break;
   case 0x80:
-    local_8 = checkModuleBatt1Connected;
+    local_8 = (code *)checkModuleBatt1Connected;
     break;
   case 0x81:
-    local_8 = checkModuleBatt3Undamaged;
+    local_8 = (code *)checkModuleBatt3Undamaged;
     break;
   case 0x82:
-    local_8 = checkModuleBatt3Damaged;
+    local_8 = (code *)checkModuleBatt3Damaged;
     break;
   case 0x83:
-    local_8 = checkModuleBatt3Destroyed;
+    local_8 = (code *)checkModuleBatt3Destroyed;
     break;
   case 0x84:
-    local_8 = checkModuleBatt3Connected;
+    local_8 = (code *)checkModuleBatt3Connected;
     break;
   case 0x85:
-    local_8 = checkModuleHelmUndamaged;
+    local_8 = (code *)checkModuleHelmUndamaged;
     break;
   case 0x86:
-    local_8 = checkModuleHelmDamaged;
+    local_8 = (code *)checkModuleHelmDamaged;
     break;
   case 0x87:
-    local_8 = checkModuleHelmDestroyed;
+    local_8 = (code *)checkModuleHelmDestroyed;
     break;
   case 0x88:
-    local_8 = checkModuleHelmConnected;
+    local_8 = (code *)checkModuleHelmConnected;
     break;
   case 0x89:
-    local_8 = checkModuleSensorsUndamaged;
+    local_8 = (code *)checkModuleSensorsUndamaged;
     break;
   case 0x8a:
-    local_8 = checkModuleSensorsDamaged;
+    local_8 = (code *)checkModuleSensorsDamaged;
     break;
   case 0x8b:
-    local_8 = checkModuleSensorsDestroyed;
+    local_8 = (code *)checkModuleSensorsDestroyed;
     break;
   case 0x8c:
-    local_8 = checkModuleSensorsConnected;
+    local_8 = (code *)checkModuleSensorsConnected;
     break;
   case 0x8d:
-    local_8 = checkModuleNavComUndamaged;
+    local_8 = (code *)checkModuleNavComUndamaged;
     break;
   case 0x8e:
-    local_8 = checkModuleNavComDamaged;
+    local_8 = (code *)checkModuleNavComDamaged;
     break;
   case 0x8f:
-    local_8 = checkModuleNavComDestroyed;
+    local_8 = (code *)checkModuleNavComDestroyed;
     break;
   case 0x90:
-    local_8 = checkModuleNavComConnected;
+    local_8 = (code *)checkModuleNavComConnected;
     break;
   case 0x91:
-    local_8 = checkModuleWeaponUndamaged;
+    local_8 = (code *)checkModuleWeaponUndamaged;
     break;
   case 0x92:
-    local_8 = checkModuleWeaponDamaged;
+    local_8 = (code *)checkModuleWeaponDamaged;
     break;
   case 0x93:
-    local_8 = checkModuleWeaponDestroyed;
+    local_8 = (code *)checkModuleWeaponDestroyed;
     break;
   case 0x94:
-    local_8 = checkModuleWeaponConnected;
+    local_8 = (code *)checkModuleWeaponConnected;
     break;
   case 0x95:
-    local_8 = checkModuleJumpDriveUndamaged;
+    local_8 = (code *)checkModuleJumpDriveUndamaged;
     break;
   case 0x96:
-    local_8 = checkModuleJumpDriveDamaged;
+    local_8 = (code *)checkModuleJumpDriveDamaged;
     break;
   case 0x97:
-    local_8 = checkModuleJumpDriveDestroyed;
+    local_8 = (code *)checkModuleJumpDriveDestroyed;
     break;
   case 0x98:
-    local_8 = checkModuleJumpDriveConnected;
+    local_8 = (code *)checkModuleJumpDriveConnected;
     break;
   case 0x99:
     ghidra::lib::function_t(in_ECX,checkModuleBooting);
@@ -16362,160 +16362,160 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
     ghidra::lib::function_t(in_ECX,checkModuleDisconnected);
     return;
   case 0x9b:
-    local_8 = checkShowSpaceDisc;
+    local_8 = (code *)checkShowSpaceDisc;
     break;
   case 0x9c:
-    local_8 = checkDontShowSpaceDisc;
+    local_8 = (code *)checkDontShowSpaceDisc;
     break;
   case 0x9d:
-    local_8 = checkTube1Selected;
+    local_8 = (code *)checkTube1Selected;
     break;
   case 0x9e:
-    local_8 = checkTube2Selected;
+    local_8 = (code *)checkTube2Selected;
     break;
   case 0x9f:
-    local_8 = checkTube3Selected;
+    local_8 = (code *)checkTube3Selected;
     break;
   case 0xa0:
-    local_8 = checkTube4Selected;
+    local_8 = (code *)checkTube4Selected;
     break;
   case 0xa1:
-    local_8 = checkTube5Selected;
+    local_8 = (code *)checkTube5Selected;
     break;
   case 0xa2:
-    local_8 = checkTube6Selected;
+    local_8 = (code *)checkTube6Selected;
     break;
   case 0xa3:
-    local_8 = checkTube7Selected;
+    local_8 = (code *)checkTube7Selected;
     break;
   case 0xa4:
-    local_8 = checkTube8Selected;
+    local_8 = (code *)checkTube8Selected;
     break;
   case 0xa5:
-    local_8 = checkEngCurrentModuleOn;
+    local_8 = (code *)checkEngCurrentModuleOn;
     break;
   case 0xa6:
-    local_8 = checkEngCurrentModuleOff;
+    local_8 = (code *)checkEngCurrentModuleOff;
     break;
   case 0xa7:
-    local_8 = checkEngCurrentModuleCanOpen;
+    local_8 = (code *)checkEngCurrentModuleCanOpen;
     break;
   case 0xa8:
-    local_8 = checkModuleOpen;
+    local_8 = (code *)checkModuleOpen;
     break;
   case 0xa9:
-    local_8 = checkNoModuleOpen;
+    local_8 = (code *)checkNoModuleOpen;
     break;
   case 0xaa:
-    local_8 = checkEngCurrentModuleCanOpen;
+    local_8 = (code *)checkEngCurrentModuleCanOpen;
     break;
   case 0xab:
-    local_8 = checkEngModuleCanBeConnected;
+    local_8 = (code *)checkEngModuleCanBeConnected;
     break;
   case 0xac:
-    local_8 = checkEngNoTrayItemSelected;
+    local_8 = (code *)checkEngNoTrayItemSelected;
     break;
   case 0xad:
-    local_8 = checkCanTeleport;
+    local_8 = (code *)checkCanTeleport;
     break;
   case 0xae:
-    local_8 = checkEngIsRepairing;
+    local_8 = (code *)checkEngIsRepairing;
     break;
   case 0xaf:
-    local_8 = checkCanSetJumpDestination;
+    local_8 = (code *)checkCanSetJumpDestination;
     break;
   case 0xb0:
-    local_8 = checkCanNotSetJumpDestination;
+    local_8 = (code *)checkCanNotSetJumpDestination;
     break;
   case 0xb1:
-    local_8 = checkCanSpinUpJumpDrive;
+    local_8 = (code *)checkCanSpinUpJumpDrive;
     break;
   case 0xb2:
-    local_8 = checkCanNotSpinUpJumpDrive;
+    local_8 = (code *)checkCanNotSpinUpJumpDrive;
     break;
   case 0xb3:
-    local_8 = checkCanCalculateJump;
+    local_8 = (code *)checkCanCalculateJump;
     break;
   case 0xb4:
-    local_8 = checkCanNotCalculateJump;
+    local_8 = (code *)checkCanNotCalculateJump;
     break;
   case 0xb5:
-    local_8 = checkCanJump;
+    local_8 = (code *)checkCanJump;
     break;
   case 0xb6:
-    local_8 = checkCanNotJump;
+    local_8 = (code *)checkCanNotJump;
     break;
   case 0xb7:
-    local_8 = checkCanDischargeJumpDrive;
+    local_8 = (code *)checkCanDischargeJumpDrive;
     break;
   case 0xb8:
-    local_8 = checkCanNotDischargeJumpDrive;
+    local_8 = (code *)checkCanNotDischargeJumpDrive;
     break;
   case 0xb9:
-    local_8 = checkHasJumpDrive;
+    local_8 = (code *)checkHasJumpDrive;
     break;
   case 0xba:
-    local_8 = checkHasNoJumpDrive;
+    local_8 = (code *)checkHasNoJumpDrive;
     break;
   case 0xbb:
-    local_8 = checkJumpDriveSpinningUp;
+    local_8 = (code *)checkJumpDriveSpinningUp;
     break;
   case 0xbc:
-    local_8 = checkJumpDriveCalculating;
+    local_8 = (code *)checkJumpDriveCalculating;
     break;
   case 0xbd:
-    local_8 = checkJumpDriveSpunUp;
+    local_8 = (code *)checkJumpDriveSpunUp;
     break;
   case 0xbe:
-    local_8 = checkJumpDriveCalculated;
+    local_8 = (code *)checkJumpDriveCalculated;
     break;
   case 0xbf:
-    local_8 = checkPwrLowPowerWarning;
+    local_8 = (code *)checkPwrLowPowerWarning;
     break;
   case 0xc0:
-    local_8 = checkPwrIsDraining;
+    local_8 = (code *)checkPwrIsDraining;
     break;
   case 0xc1:
-    local_8 = checkPwrIsGenerating;
+    local_8 = (code *)checkPwrIsGenerating;
     break;
   case 0xc2:
-    local_8 = checkIsTurnedOn;
+    local_8 = (code *)checkIsTurnedOn;
     break;
   case 0xc3:
-    local_8 = checkIsTurnedOff;
+    local_8 = (code *)checkIsTurnedOff;
     break;
   case 0xc4:
-    local_8 = checkCanTeleport;
+    local_8 = (code *)checkCanTeleport;
     break;
   case 0xc5:
-    local_8 = checkSensorsNavLinked;
+    local_8 = (code *)checkSensorsNavLinked;
     break;
   case 0xc6:
-    local_8 = checkSensorsHistoryLocked;
+    local_8 = (code *)checkSensorsHistoryLocked;
     break;
   case 199:
-    local_8 = checkSensorsAuto;
+    local_8 = (code *)checkSensorsAuto;
     break;
   case 200:
-    local_8 = checkLADARActive;
+    local_8 = (code *)checkLADARActive;
     break;
   case 0xc9:
-    local_8 = checkLADARFunctional;
+    local_8 = (code *)checkLADARFunctional;
     break;
   case 0xca:
-    local_8 = checkLADARInActive;
+    local_8 = (code *)checkLADARInActive;
     break;
   case 0xcb:
-    local_8 = checkMainDriveFunctional;
+    local_8 = (code *)checkMainDriveFunctional;
     break;
   case 0xcc:
-    local_8 = checkCounterMeasureExists;
+    local_8 = (code *)checkCounterMeasureExists;
     break;
   case 0xcd:
-    local_8 = checkCounterMeasureCanLaunch;
+    local_8 = (code *)checkCounterMeasureCanLaunch;
     break;
   case 0xce:
-    local_8 = checkCounterMeasureCannotLaunch;
+    local_8 = (code *)checkCounterMeasureCannotLaunch;
     ghidra::lib::_Func_class___Set((ghidra::func_class *)in_ECX,(ghidra::lib::_Func_base_t *)0x0);
     pbVar1 = ghidra::lib::move___x28_x29(unaff_ESI);
     ghidra::lib::_Func_class___Reset((ghidra::func_class *)in_ECX,pbVar1);
@@ -16533,10 +16533,10 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
     ghidra::lib::function_t(in_ECX,checkCommsAutosyncOn);
     return;
   case 0xd3:
-    local_8 = checkValidTravelTargetSelected;
+    local_8 = (code *)checkValidTravelTargetSelected;
     break;
   case 0xd4:
-    local_8 = checkCanAddWaypoint;
+    local_8 = (code *)checkCanAddWaypoint;
     break;
   case 0xd5:
     ghidra::lib::function_t(in_ECX,checkIsMoored);
@@ -16584,28 +16584,28 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
     ghidra::lib::function_t(in_ECX,checkShouldShowCargoScreen);
     return;
   case 0xe4:
-    local_8 = checkCanRepairHullAtDepot;
+    local_8 = (code *)checkCanRepairHullAtDepot;
     break;
   case 0xe5:
-    local_8 = checkCannotRepairHullAtDepot;
+    local_8 = (code *)checkCannotRepairHullAtDepot;
     break;
   case 0xe6:
-    local_8 = checkCanRepairModulesAtDepot;
+    local_8 = (code *)checkCanRepairModulesAtDepot;
     break;
   case 0xe7:
-    local_8 = checkCannotRepairModulesAtDepot;
+    local_8 = (code *)checkCannotRepairModulesAtDepot;
     break;
   case 0xe8:
-    local_8 = checkCanRearmAtDepot;
+    local_8 = (code *)checkCanRearmAtDepot;
     break;
   case 0xe9:
-    local_8 = checkCannotRearmAtDepot;
+    local_8 = (code *)checkCannotRearmAtDepot;
     break;
   case 0xea:
-    local_8 = checkCanBuyCMAtDepot;
+    local_8 = (code *)checkCanBuyCMAtDepot;
     break;
   case 0xeb:
-    local_8 = checkCannotBuyCMAtDepot;
+    local_8 = (code *)checkCannotBuyCMAtDepot;
     break;
   case 0xec:
     ghidra::lib::function_t(in_ECX,checkCanJumpInTutorial);
@@ -16845,16 +16845,16 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
     ghidra::lib::function_t(in_ECX,checkResolutionChanged);
     return;
   case 0x13b:
-    local_8 = checkCanBeginDock;
+    local_8 = (code *)checkCanBeginDock;
     break;
   case 0x13c:
-    local_8 = checkCannotBeginDock;
+    local_8 = (code *)checkCannotBeginDock;
     break;
   case 0x13d:
-    local_8 = checkDockedWithEarthgate;
+    local_8 = (code *)checkDockedWithEarthgate;
     break;
   case 0x13e:
-    local_8 = checkCanChangeDetails;
+    local_8 = (code *)checkCanChangeDetails;
     break;
   case 0x13f:
     ghidra::lib::function_t(in_ECX,checkMenuCanBeginGame);

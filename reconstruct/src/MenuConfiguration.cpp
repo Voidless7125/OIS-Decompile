@@ -374,7 +374,7 @@ LAB_00529723:
   pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(1);
   local_50 = std::_Func_impl_no_alloc<>::vftable;
   p_Stack_2c = (ghidra::func_class *)&local_50;
-  local_4c = updateWithSaveSlots;
+  local_4c = (code *)updateWithSaveSlots;
   local_58 = (MetaGameAction *)pAVar15;
   ghidra::lib::_Func_class___Swap(p_Stack_2c,(ghidra::func_class *)(pAVar15 + 0x328));
   local_14 = 0x1f;
@@ -383,7 +383,7 @@ LAB_00529723:
   }
   local_50 = std::_Func_impl_no_alloc<>::vftable;
   p_Stack_2c = (ghidra::func_class *)&local_50;
-  local_4c = saveSlotIsSelected;
+  local_4c = (code *)saveSlotIsSelected;
   ghidra::lib::_Func_class___Swap(p_Stack_2c,(ghidra::func_class *)(pAVar15 + 0x350));
   local_14 = 0x20;
   if (p_Stack_2c != (ghidra::func_class *)0x0) {
@@ -509,7 +509,7 @@ LAB_00529723:
   }
   local_50 = std::_Func_impl_no_alloc<>::vftable;
   p_Stack_2c = (ghidra::func_class *)&local_50;
-  local_4c = updateWithSinglePlayerScenarioCategories;
+  local_4c = (code *)updateWithSinglePlayerScenarioCategories;
   ghidra::lib::_Func_class___Swap(p_Stack_2c,(ghidra::func_class *)(pMVar12 + 0x328));
   local_14 = 0x26;
   if (p_Stack_2c != (ghidra::func_class *)0x0) {
@@ -611,7 +611,7 @@ LAB_00529723:
       }
       local_50 = std::_Func_impl_no_alloc<>::vftable;
       p_Stack_2c = (ghidra::func_class *)&local_50;
-      local_4c = scenarioIsSelected;
+      local_4c = (code *)scenarioIsSelected;
       ghidra::lib::_Func_class___Swap(p_Stack_2c,(ghidra::func_class *)(pMVar12 + 0x350));
       local_14 = 0x2b;
       if (p_Stack_2c != (ghidra::func_class *)0x0) {

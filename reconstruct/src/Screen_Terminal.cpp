@@ -90,7 +90,7 @@ void Screen_Terminal::configure()
   local_1ec = executeCommand;
   local_1e4 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(iVar3 + 0x18),(ghidra::lib::_Binder_t *)&local_1ec);
-  local_1e8 = updateScreenCall;
+  local_1e8 = (code *)updateScreenCall;
   local_1e4 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x28) + 0x68),(ghidra::lib::_Binder_t *)&local_1e8)
   ;

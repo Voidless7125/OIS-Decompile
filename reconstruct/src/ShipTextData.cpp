@@ -20,491 +20,491 @@ ghidra::func_class * ShipTextData::getTextDataFunction(ShipTextDataType param_1)
     return extraout_ECX_00;
   case 1:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = returnNoString;
+    *(code **)(in_ECX + 4) = (code *)returnNoString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 2:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getShipName;
+    *(code **)(in_ECX + 4) = (code *)getShipName;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 3:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getOwnshipCorpLogo;
+    *(code **)(in_ECX + 4) = (code *)getOwnshipCorpLogo;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 4:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngineeringSummary;
+    *(code **)(in_ECX + 4) = (code *)getEngineeringSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 5:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSensorSummary;
+    *(code **)(in_ECX + 4) = (code *)getSensorSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 6:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSensorAdditional;
+    *(code **)(in_ECX + 4) = (code *)getSensorAdditional;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 7:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTubeSummary;
+    *(code **)(in_ECX + 4) = (code *)getTubeSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 8:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTubeAdvancedSummary;
+    *(code **)(in_ECX + 4) = (code *)getTubeAdvancedSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 9:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getStealthRating;
+    *(code **)(in_ECX + 4) = (code *)getStealthRating;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 10:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getOrbit;
+    *(code **)(in_ECX + 4) = (code *)getOrbit;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0xb:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getDesiredOrbit;
+    *(code **)(in_ECX + 4) = (code *)getDesiredOrbit;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0xc:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getDockingProcessString;
+    *(code **)(in_ECX + 4) = (code *)getDockingProcessString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0xd:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getUndockingProcessString;
+    *(code **)(in_ECX + 4) = (code *)getUndockingProcessString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0xe:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSSDockingBayString;
+    *(code **)(in_ECX + 4) = (code *)getSSDockingBayString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0xf:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSSDockingPermit;
+    *(code **)(in_ECX + 4) = (code *)getSSDockingPermit;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x10:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSSName;
+    *(code **)(in_ECX + 4) = (code *)getSSName;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x11:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSSChangeDetails;
+    *(code **)(in_ECX + 4) = (code *)getSSChangeDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x12:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSSRegistration;
+    *(code **)(in_ECX + 4) = (code *)getSSRegistration;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x13:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getRTCommsScreen;
+    *(code **)(in_ECX + 4) = (code *)getRTCommsScreen;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x14:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getPrivateCommsScreen;
+    *(code **)(in_ECX + 4) = (code *)getPrivateCommsScreen;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x15:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getOmegaTabletHeader;
+    *(code **)(in_ECX + 4) = (code *)getOmegaTabletHeader;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x16:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getOmegaTabletScreen;
+    *(code **)(in_ECX + 4) = (code *)getOmegaTabletScreen;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x17:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getOmegaTabletFooter;
+    *(code **)(in_ECX + 4) = (code *)getOmegaTabletFooter;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x18:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getJumpgateState;
+    *(code **)(in_ECX + 4) = (code *)getJumpgateState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x19:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getDepotState;
+    *(code **)(in_ECX + 4) = (code *)getDepotState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSpaceReadings;
+    *(code **)(in_ECX + 4) = (code *)getSpaceReadings;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngModuleData;
+    *(code **)(in_ECX + 4) = (code *)getEngModuleData;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngModuleStats;
+    *(code **)(in_ECX + 4) = (code *)getEngModuleStats;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngModuleName;
+    *(code **)(in_ECX + 4) = (code *)getEngModuleName;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngComponentFilename;
+    *(code **)(in_ECX + 4) = (code *)getEngComponentFilename;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngComponentData;
+    *(code **)(in_ECX + 4) = (code *)getEngComponentData;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x20:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngAddonFilename;
+    *(code **)(in_ECX + 4) = (code *)getEngAddonFilename;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x21:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngAddonData;
+    *(code **)(in_ECX + 4) = (code *)getEngAddonData;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x22:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngComponentRepair;
+    *(code **)(in_ECX + 4) = (code *)getEngComponentRepair;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x23:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngModuleRepair;
+    *(code **)(in_ECX + 4) = (code *)getEngModuleRepair;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x24:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getComponentInfo;
+    *(code **)(in_ECX + 4) = (code *)getComponentInfo;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x25:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getJmpDestination;
+    *(code **)(in_ECX + 4) = (code *)getJmpDestination;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x26:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getJmpSpinState;
+    *(code **)(in_ECX + 4) = (code *)getJmpSpinState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x27:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getJmpSolState;
+    *(code **)(in_ECX + 4) = (code *)getJmpSolState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x28:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getHullCondition;
+    *(code **)(in_ECX + 4) = (code *)getHullCondition;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x29:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSensorWaveformSummary;
+    *(code **)(in_ECX + 4) = (code *)getSensorWaveformSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSensorFilterState;
+    *(code **)(in_ECX + 4) = (code *)getSensorFilterState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getPDSState;
+    *(code **)(in_ECX + 4) = (code *)getPDSState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCMState;
+    *(code **)(in_ECX + 4) = (code *)getCMState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCommsSyncData;
+    *(code **)(in_ECX + 4) = (code *)getCommsSyncData;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCommsSyncState;
+    *(code **)(in_ECX + 4) = (code *)getCommsSyncState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCommsDamageState;
+    *(code **)(in_ECX + 4) = (code *)getCommsDamageState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x30:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCommsModel;
+    *(code **)(in_ECX + 4) = (code *)getCommsModel;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x31:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCommsEmailState;
+    *(code **)(in_ECX + 4) = (code *)getCommsEmailState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x32:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMooringState;
+    *(code **)(in_ECX + 4) = (code *)getMooringState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x33:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMooredCargoState;
+    *(code **)(in_ECX + 4) = (code *)getMooredCargoState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x34:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMooredObjectState;
+    *(code **)(in_ECX + 4) = (code *)getMooredObjectState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x35:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getShipCargoState;
+    *(code **)(in_ECX + 4) = (code *)getShipCargoState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x36:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getShipCargoDetails;
+    *(code **)(in_ECX + 4) = (code *)getShipCargoDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x37:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMooredCargoDetails;
+    *(code **)(in_ECX + 4) = (code *)getMooredCargoDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x38:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCassandraDetails;
+    *(code **)(in_ECX + 4) = (code *)getCassandraDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x39:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCassandraDockingBay;
+    *(code **)(in_ECX + 4) = (code *)getCassandraDockingBay;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getRemoraDockDetails;
+    *(code **)(in_ECX + 4) = (code *)getRemoraDockDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getInfopediaArticleDetails;
+    *(code **)(in_ECX + 4) = (code *)getInfopediaArticleDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getShopStr;
+    *(code **)(in_ECX + 4) = (code *)getShopStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTradeStrTop;
+    *(code **)(in_ECX + 4) = (code *)getTradeStrTop;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTradeStrBottom;
+    *(code **)(in_ECX + 4) = (code *)getTradeStrBottom;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTradeStrFull;
+    *(code **)(in_ECX + 4) = (code *)getTradeStrFull;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x40:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTradeCommodityIcon;
+    *(code **)(in_ECX + 4) = (code *)getTradeCommodityIcon;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x41:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCompanyStr;
+    *(code **)(in_ECX + 4) = (code *)getCompanyStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x42:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getLoanStr;
+    *(code **)(in_ECX + 4) = (code *)getLoanStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x43:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getContractStr;
+    *(code **)(in_ECX + 4) = (code *)getContractStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x44:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getBountyStr;
+    *(code **)(in_ECX + 4) = (code *)getBountyStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x45:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMechanicStatusStr;
+    *(code **)(in_ECX + 4) = (code *)getMechanicStatusStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x46:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMechanicPodStatusStr;
+    *(code **)(in_ECX + 4) = (code *)getMechanicPodStatusStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x47:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMechanicModuleStatusStr;
+    *(code **)(in_ECX + 4) = (code *)getMechanicModuleStatusStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x48:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMechanicHullSectionStatusStr;
+    *(code **)(in_ECX + 4) = (code *)getMechanicHullSectionStatusStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x49:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMechanicArmamentStatusStr;
+    *(code **)(in_ECX + 4) = (code *)getMechanicArmamentStatusStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSelectedPodIcon;
+    *(code **)(in_ECX + 4) = (code *)getSelectedPodIcon;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getShipSelectedText;
+    *(code **)(in_ECX + 4) = (code *)getShipSelectedText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getWreckStatusText;
+    *(code **)(in_ECX + 4) = (code *)getWreckStatusText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getPassengerInfo;
+    *(code **)(in_ECX + 4) = (code *)getPassengerInfo;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTabletSummary;
+    *(code **)(in_ECX + 4) = (code *)getTabletSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTabletTranslate;
+    *(code **)(in_ECX + 4) = (code *)getTabletTranslate;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x50:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTabletNotes;
+    *(code **)(in_ECX + 4) = (code *)getTabletNotes;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x51:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCargoViewText;
+    *(code **)(in_ECX + 4) = (code *)getCargoViewText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x52:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEmailStateText;
+    *(code **)(in_ECX + 4) = (code *)getEmailStateText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x53:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getPlayerNote;
+    *(code **)(in_ECX + 4) = (code *)getPlayerNote;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x54:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMusicPlayer;
+    *(code **)(in_ECX + 4) = (code *)getMusicPlayer;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x55:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getVersionNotes;
+    *(code **)(in_ECX + 4) = (code *)getVersionNotes;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x56:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCredits;
+    *(code **)(in_ECX + 4) = (code *)getCredits;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x57:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getGameOverText;
+    *(code **)(in_ECX + 4) = (code *)getGameOverText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x58:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getLogStr;
+    *(code **)(in_ECX + 4) = (code *)getLogStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x59:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCopyrightText;
+    *(code **)(in_ECX + 4) = (code *)getCopyrightText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSelectedScenarioStr;
+    *(code **)(in_ECX + 4) = (code *)getSelectedScenarioStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getPowerRoomDetail;
+    *(code **)(in_ECX + 4) = (code *)getPowerRoomDetail;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMultiplayerChat;
+    *(code **)(in_ECX + 4) = (code *)getMultiplayerChat;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = returnNoString;
+    *(code **)(in_ECX + 4) = (code *)returnNoString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = returnNoString;
+    *(code **)(in_ECX + 4) = (code *)returnNoString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getNavCurrentState;
+    *(code **)(in_ECX + 4) = (code *)getNavCurrentState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x60:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getWaypointETA;
+    *(code **)(in_ECX + 4) = (code *)getWaypointETA;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x61:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getLocalServerStr;
+    *(code **)(in_ECX + 4) = (code *)getLocalServerStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x62:
-    local_8 = getCurrentServerDetails;
+    local_8 = (code *)getCurrentServerDetails;
     *(undefined4 *)(in_ECX + 0x24) = 0;
     ghidra::lib::_Func_class___Reset
               (in_ECX,(ghidra::lib::class_std__basic_string_t____cdecl_____Ship__int_ *)&local_8);

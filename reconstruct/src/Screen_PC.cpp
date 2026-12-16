@@ -157,7 +157,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   uStack_f4 = 0x5471bf;
   ghidra::str::assign(local_e8,"Ventarii",8);
   local_114 = std::_Func_impl_no_alloc<>::vftable;
-  local_110 = cmd_DIR;
+  local_110 = (code *)cmd_DIR;
   // [seh] local_8 = 0x11;
   local_11c = 0;
   local_118 = 0xf;
@@ -283,7 +283,7 @@ void Screen_PC::configure()
   local_1a8 = executeCommand;
   local_1a0 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(iVar3 + 0x18),(ghidra::lib::_Binder_t *)&local_1a8);
-  local_1a4 = updateScreenCall;
+  local_1a4 = (code *)updateScreenCall;
   local_1a0 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x30) + 0x68),(ghidra::lib::_Binder_t *)&local_1a4)
   ;
@@ -304,7 +304,7 @@ void Screen_PC::configure()
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     *(int *)((char *)this + 0x2c) = iVar3;
   }
-  local_1a4 = renderBottomLine;
+  local_1a4 = (code *)renderBottomLine;
   *(int *)(*(int *)((char *)this + 0x40) + 100) = iVar3;
   local_1a0 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e
