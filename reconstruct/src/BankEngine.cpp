@@ -33,7 +33,7 @@ BankAccount * BankEngine::openAccount(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   local_14 = this_;
-  local_18 = operator_new(0x2c);
+  local_18 = (BankAccount *)operator_new(0x2c);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   ghidra::str::ctor((std::string *)local_34,(std::string *)&param_2);
 LAB_00481de6:
