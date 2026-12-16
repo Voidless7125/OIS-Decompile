@@ -578,7 +578,7 @@ void UI_Sheet::render()
   Scale9Sprite *local_80;
   uint local_7c;
   float local_78;
-  uint local_74;
+  ghidra_u4 local_74;
   undefined4 local_70;
   undefined4 local_6c;
   UI_Sheet *local_68;

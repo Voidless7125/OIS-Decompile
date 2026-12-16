@@ -1106,7 +1106,7 @@ void Screen_Terminal::cmd_Module(char param_1, char * param_3, int param_4)
   TextEngine *pTVar8;
   bool bVar9;
   char *pcVar10;
-  uint local_3c;
+  ghidra_u4 local_3c;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;

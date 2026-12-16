@@ -14383,7 +14383,7 @@ void DataLoader::createShipClass()
   ShipClass *local_70;
   undefined1 *local_6c;
   undefined1 *local_68;
-  int local_64;
+  ghidra_u4 local_64;
   ghidra_u4 local_60;
   std::string local_5c [24];
   std::string local_44 [12];

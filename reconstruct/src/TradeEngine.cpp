@@ -5856,7 +5856,7 @@ void TradeEngine::performBlackMarketTrade(TextEngine * param_1)
   TextEngine *this_03;
   uint uVar20;
   nothrow_t *pnVar21;
-  uint local_60;
+  ghidra_u4 local_60;
   void *local_24 [5];
   uint local_10;
   uint local_c;
@@ -8530,7 +8530,7 @@ void TradeEngine::populateBanks(ghidra::vector * param_1)
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = -1;
@@ -8742,7 +8742,7 @@ bool TradeEngine::checkBanks(ghidra::vector * param_1)
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = -1;

@@ -3119,7 +3119,7 @@ void TradeLocation::regenerateShipsForSale()
   TradeLocation *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  int local_8;
+  ghidra_u4 local_8;
   
   // [seh] local_8 = -1;
   // [seh] puStack_c = &DAT_005bcee0;

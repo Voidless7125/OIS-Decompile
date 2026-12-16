@@ -2825,7 +2825,7 @@ void NetworkServer::runLogic(float param_1)
   undefined1 local_40 [8];
   int iStack_38;
   int iStack_34;
-  int iStack_30;
+  ghidra_u4 iStack_30;
   undefined1 local_2c [4];
   RakNetGUID local_28;
   uint local_14;

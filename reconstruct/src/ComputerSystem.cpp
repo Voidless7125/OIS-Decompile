@@ -1163,7 +1163,7 @@ void ComputerSystem::renderArticles(CommsData * param_1)
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] local_1c = ExceptionList;
   // [seh] puStack_20 = &stack0xfffffffc;

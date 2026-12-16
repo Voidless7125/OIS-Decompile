@@ -7497,7 +7497,7 @@ void GameLogic::addExplosionSensorData(undefined4 param_1_00, undefined4 param_1
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   // [seh] puStack_18 = &DAT_005b20fe;
@@ -9668,7 +9668,7 @@ void GameLogic::getCurrentPlayersAndShips()
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   // [seh] puStack_18 = &DAT_005b24d8;

@@ -77,7 +77,7 @@ bool ServerInfoState::checkAdvancedDetails()
   AnimationFrames *pAVar30;
   undefined4 uStack_a4;
   std::string *local_74;
-  uint local_70;
+  ghidra_u4 local_70;
   AnimationFrames *local_6c;
   AnimationFrames *local_68;
   AnimationFrames *local_64;

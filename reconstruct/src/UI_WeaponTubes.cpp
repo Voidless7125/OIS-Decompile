@@ -154,7 +154,7 @@ void UI_WeaponTubes::render()
   Color3B *pCVar9;
   UI_WeaponTubes *pUVar10;
   float10 fVar11;
-  uint uStack_b4;
+  ghidra_u4 uStack_b4;
   AnimationFrames *pAStack_a8;
   AnimationFrames *pAStack_9c;
   std::string bVar12;
