@@ -74,7 +74,7 @@ void Room::render(float param_1, Node * param_2)
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
-  pcVar8 = ~Vec3_exref;
+  pcVar8 = (code *)(~Vec3_exref);
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005c6925;
   // [seh] local_10 = ExceptionList;
@@ -126,7 +126,7 @@ void Room::render(float param_1, Node * param_2)
           *(Vec3 **)(pVVar2 + 0x18) = local_4c;
           *(int *)(pRVar10 + 0xa8) = *(int *)(pRVar10 + 0xa8) + 0x1c;
         }
-        pcVar8 = ~Vec3_exref;
+        pcVar8 = (code *)(~Vec3_exref);
         // [seh] local_8 = 0xffffffff;
         (local_58)->~Vec3();
         (local_64)->~Vec3();
@@ -668,7 +668,7 @@ std::string * Room::getObjectTooltipText(Vec2 hg_pdb_p0)
     local_1c = 2;
     pPVar5 = ghidra::any_singleton();
     local_18 = (Ray *)new (this_) cocos2d::Ray((Vec3 *)(pPVar5 + 0x2fc),pVVar4);
-    pcVar11 = ~Vec3_exref;
+    pcVar11 = (code *)(~Vec3_exref);
     // [seh] local_8 = 4;
     (local_60)->~Vec3();
     uVar8 = 0;
@@ -729,7 +729,7 @@ LAB_00537431:
         }
         uVar8 = uVar8 + 1;
         iVar7 = *(int *)(local_14 + 0x90);
-        pcVar11 = ~Vec3_exref;
+        pcVar11 = (code *)(~Vec3_exref);
       } while (uVar8 < (uint)(*(int *)(local_14 + 0x94) - iVar7 >> 2));
     }
     *(undefined4 *)(param_2 + 0x10) = 0;

@@ -220,14 +220,14 @@ PresentationInterface::PresentationInterface()
   iVar4 = **(int **)(pPVar1 + 0x2b0);
   iVar11 = (**(code **)(iVar4 + 0xb0))();
   local_14 = (undefined4)(*(PresentationInterface **)(iVar11 + 4));
-  local_2c = (double)_screenSize;
+  local_2c = (double)OSInterface::screenSize.width;
   pfVar12 = (float *)(**(code **)(**(int **)(local_1c + 0x2b0) + 0xb0))();
   fStack_54 = (float)((local_2c * 1.5) / (double)*pfVar12);
   fStack_58 = 7.60846e-39;
   (**(code **)(iVar4 + 0x3c))();
   pPVar1 = local_1c;
   fStack_58 = 0.0 - DAT_0065db5c * 0.25;
-  local_5c = 0.0 - _screenSize * 0.25;
+  local_5c = 0.0 - OSInterface::screenSize.width * 0.25;
   (**(code **)(**(int **)(local_1c + 0x2b0) + 0x48))();
   iVar4 = **(int **)(pPVar1 + 0x2b0);
   new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0','\0','\0');
@@ -2797,8 +2797,8 @@ void PresentationInterface::eventLocationToLocation(EventMouse * param_1)
   }
   local_18 = DAT_0065db64 - local_14;
   if (0.0 <= fVar2) {
-    fVar1 = _designSize;
-    if (_designSize < fVar2) goto LAB_00531614;
+    fVar1 = OSInterface::designSize.width;
+    if (OSInterface::designSize.width < fVar2) goto LAB_00531614;
   }
   else {
     fVar1 = 0.0;
@@ -2815,7 +2815,7 @@ LAB_00531630:
     local_18 = fVar1;
   }
   // [seh] local_8 = 1;
-  local_24 = (float)(int)(OSInterface::renderScale * _designSize) * (fVar2 / _designSize);
+  local_24 = (float)(int)(OSInterface::renderScale * OSInterface::designSize.width) * (fVar2 / OSInterface::designSize.width);
   local_20 = (float)(int)(OSInterface::renderScale * DAT_0065db64) -
              (float)(int)(OSInterface::renderScale * DAT_0065db64) * (local_18 / DAT_0065db64);
   local_1c = fVar2;
@@ -2879,7 +2879,7 @@ void PresentationInterface::onMouseMove(Event * param_1)
   // [seh] local_8 = 0;
   if (((*(int *)((char *)this + 0x354) != 0) && (*(int *)((char *)this + 0x350) != 0)) &&
      (*(char *)(*(int *)((char *)this + 0x350) + 4) != '\0')) {
-    local_58 = local_58 / _designSize;
+    local_58 = local_58 / OSInterface::designSize.width;
     local_54 = local_54 / DAT_0065db64;
     (**(code **)(**(int **)((char *)this + 0x354) + 8))();
   }
@@ -3175,7 +3175,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
       }
     }
     else {
-      local_1c = local_1c / _designSize;
+      local_1c = local_1c / OSInterface::designSize.width;
       local_18 = local_18 / DAT_0065db64;
       (**(code **)(**(int **)((char *)this + 0x354) + 4))();
     }
@@ -3215,7 +3215,7 @@ void PresentationInterface::onMouseDown(Event * param_1)
   // [seh] local_8 = 0;
   if (((*(int *)((char *)this + 0x354) != 0) && (*(int *)((char *)this + 0x350) != 0)) &&
      (*(char *)(*(int *)((char *)this + 0x350) + 4) != '\0')) {
-    local_18 = local_18 / _designSize;
+    local_18 = local_18 / OSInterface::designSize.width;
     local_14 = local_14 / DAT_0065db64;
     if (*(int *)(param_1 + 0x28) != 1) {
       (**(code **)**(undefined4 **)((char *)this + 0x354))(local_18,local_14,uVar1);
@@ -3275,7 +3275,7 @@ void PresentationInterface::onMouseScroll(Event * param_1)
   }
 LAB_00532266:
   if ((*(int *)((char *)this + 0x350) != 0) && (*(char *)(*(int *)((char *)this + 0x350) + 4) != '\0')) {
-    local_18 = local_18 / _designSize;
+    local_18 = local_18 / OSInterface::designSize.width;
     local_14 = local_14 / DAT_0065db64;
   }
   *(float *)((char *)this + 0x394) = local_18;
@@ -4070,7 +4070,7 @@ void PresentationInterface::runCameraLogic(float param_1)
     }
   }
   if (*(int *)((char *)this + 0x3b0) == -1) {
-    *(float *)((char *)this + 0x3ec) = (*(float *)((char *)this + 0x394) / _designSize - 1.0) * -1.0 * 1.6 - 0.8;
+    *(float *)((char *)this + 0x3ec) = (*(float *)((char *)this + 0x394) / OSInterface::designSize.width - 1.0) * -1.0 * 1.6 - 0.8;
     *(float *)((char *)this + 1000) = (*(float *)((char *)this + 0x398) / DAT_0065db64 - 1.0) * -1.0 * 1.6 - 0.8;
   }
   else {
@@ -4132,7 +4132,7 @@ LAB_0053345b:
     *(float *)((char *)this + 0x3e4) = fVar1;
   }
 LAB_005334b7:
-  pcVar12 = ~Vec3_exref;
+  pcVar12 = (code *)(~Vec3_exref);
   if (((char *)this)[0x344] != (byte)0x0) {
     fVar14 = *(float *)((char *)this + 0x410);
     local_28 = *(float *)((char *)this + 0x32c) - *(float *)((char *)this + 0x314);
@@ -4186,7 +4186,7 @@ LAB_005334b7:
     uVar9 = (this_00)->operator+(local_58);
     // [seh] local_8 = 1;
     (**(code **)(*(int *)pCVar7 + 0x78))(uVar9);
-    pcVar12 = ~Vec3_exref;
+    pcVar12 = (code *)(~Vec3_exref);
     // [seh] local_8 = 0xffffffff;
     (local_58)->~Vec3();
   }

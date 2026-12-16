@@ -327,6 +327,7 @@ Vec2 * SensorData::getPresumedLocation()
 void SensorData::describeDetail(bool param_1)
 
 {
+  char *_param_1 = (char *)0x0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   float fVar1;
   int iVar2;
@@ -548,6 +549,7 @@ LAB_00509b41:
 void SensorData::describe(bool param_1, char param_2)
 
 {
+  char *_param_1 = (char *)0x0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   undefined4 ***pppuVar2;

@@ -266,6 +266,7 @@ LAB_0051b980:
 bool SpaceStation::requestUndockingClearance(Ship * param_1, bool param_2)
 
 {
+  MetaGameAction *_param_2 = (MetaGameAction *)0x0;
   MetaGameAction **ppMVar1;
   int iVar2;
   uint uVar3;
@@ -300,7 +301,7 @@ bool SpaceStation::requestUndockingClearance(Ship * param_1, bool param_2)
       } while (uVar3 < uVar5);
     }
   }
-  _param_2 = operator_new(0xc);
+  _param_2 = (MetaGameAction *)operator_new(0xc);
   *(Ship **)_param_2 = param_1;
   *(undefined4 *)(_param_2 + 4) = 0;
   *(undefined4 *)(_param_2 + 8) = 2;

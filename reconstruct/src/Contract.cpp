@@ -22,6 +22,8 @@ int Contract::hoursLeft()
 void Contract::describeThreeLines(bool param_1, bool param_2)
 
 {
+  std::string _param_1_storage;
+  std::string *_param_1 = &_param_1_storage;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;

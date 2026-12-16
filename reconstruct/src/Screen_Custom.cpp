@@ -963,6 +963,7 @@ ScreenElement * Screen_Custom::renderBDBar(Widget * param_1)
 ScreenElement * Screen_Custom::renderButton(Widget * param_1, bool param_2)
 
 {
+  AnimationFrames *_param_2 = (AnimationFrames *)0x0;
   undefined4 uVar1;
   undefined4 uVar2;
   double *pdVar3;

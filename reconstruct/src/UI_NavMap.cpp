@@ -2010,6 +2010,7 @@ switchD_00578921_caseD_0:
 SensorData * UI_NavMap::getShipLook(SensorData * param_1, bool param_2)
 
 {
+  SensorData *_param_2 = (SensorData *)0x0;
   int iVar1;
   bool bVar2;
   undefined4 *puVar3;
@@ -2166,6 +2167,7 @@ SensorData * UI_NavMap::getShipLook(SensorData * param_1, bool param_2)
 Ship * UI_NavMap::getShipLook(Ship * param_1, bool param_2)
 
 {
+  int _param_2 = 0;
   int iVar1;
   undefined4 *puVar2;
   int *piVar3;

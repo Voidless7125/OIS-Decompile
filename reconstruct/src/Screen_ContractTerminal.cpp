@@ -1387,6 +1387,7 @@ LAB_00540d3c:
 void Screen_ContractTerminal::cmd_Current(char param_1)
 
 {
+  int _param_1 = 0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   float fVar1;
@@ -1553,6 +1554,7 @@ void Screen_ContractTerminal::cmd_Current(char param_1)
 void Screen_ContractTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char *_param_1 = (char *)0x0;
   char param_1 = {};  // [pdb-shim] old param
   char * param_3 = {};  // [pdb-shim] old param
   int param_4 = {};  // [pdb-shim] old param

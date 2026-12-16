@@ -122,7 +122,7 @@ void ScreenElement::setActive(bool param_1)
   undefined3 in_stack_00000005;
   
   ((char *)this)[0x27c] = (ScreenElement)param_1;
-  (**(code **)(*(int *)this + 0xb4))(_param_1);
+  (**(code **)(*(int *)this + 0xb4))(param_1);
   **(undefined1 **)((char *)this + 0x288) = 1;
   return;
 }

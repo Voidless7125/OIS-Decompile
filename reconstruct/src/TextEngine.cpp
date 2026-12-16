@@ -881,6 +881,7 @@ void TextEngine::renderList()
 void TextEngine::finishShowingList(bool param_1)
 
 {
+  undefined4 _param_1 = 0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *pvVar1;
   undefined4 *puVar2;

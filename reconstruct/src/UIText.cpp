@@ -2017,7 +2017,7 @@ void UIText::setOpacity(uchar param_1)
   uVar1 = 0;
   if (*(int *)((char *)this + 0x2e8) - *(int *)((char *)this + 0x2e4) >> 2 != 0) {
     do {
-      (**(code **)(**(int **)(*(int *)((char *)this + 0x2e4) + uVar1 * 4) + 0x244))(_param_1);
+      (**(code **)(**(int **)(*(int *)((char *)this + 0x2e4) + uVar1 * 4) + 0x244))(param_1);
       uVar1 = uVar1 + 1;
     } while (uVar1 < (uint)(*(int *)((char *)this + 0x2e8) - *(int *)((char *)this + 0x2e4) >> 2));
   }

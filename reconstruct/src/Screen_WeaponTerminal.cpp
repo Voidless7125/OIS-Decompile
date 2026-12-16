@@ -737,6 +737,7 @@ void Screen_WeaponTerminal::cmd_Inventory()
 void Screen_WeaponTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  WeaponClass *_param_1 = (WeaponClass *)0x0;
   char param_1 = {};  // [pdb-shim] old param
   int param_3 = {};  // [pdb-shim] old param
   int param_4 = {};  // [pdb-shim] old param

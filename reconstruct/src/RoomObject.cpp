@@ -1011,7 +1011,7 @@ LAB_0053b700:
       ((Vec3 *)((char *)this + 0x2f0))->operator+(local_58);
       local_14 = 0x10;
       (local_58)->operator*((float)local_6c);
-      pcVar26 = ~Vec3_exref;
+      pcVar26 = (code *)(~Vec3_exref);
       (local_58)->~Vec3();
       local_14 = 0x11;
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
@@ -1022,7 +1022,7 @@ LAB_0053b700:
       (pVVar11)->operator+(local_70);
       local_14._0_1_ = 0xe;
       (local_70)->operator*((float)&local_54);
-      pcVar26 = ~Vec3_exref;
+      pcVar26 = (code *)(~Vec3_exref);
       (local_70)->~Vec3();
       local_14 = CONCAT31(local_14._1_3_,0xf);
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
@@ -1171,7 +1171,7 @@ LAB_0053b700:
       (**(code **)(**(int **)((char *)this + 0x3e4) + 0xb4))();
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x10c))();
     }
-    pcVar26 = ~Vec3_exref;
+    pcVar26 = (code *)(~Vec3_exref);
     local_14 = 0xffffffff;
     (local_c0)->~Vec3();
   }
@@ -1194,7 +1194,7 @@ LAB_0053b700:
     *(RoomObject *)(*(int *)((char *)this + 0x3d0) + 0x280) = ((char *)this)[0x4c];
     (**(code **)(*(int *)local_b4 + 0x10c))();
     *(undefined4 *)((char *)this + 0x3ec) = *(undefined4 *)((char *)this + 0x3d0);
-    pcVar26 = ~Vec3_exref;
+    pcVar26 = (code *)(~Vec3_exref);
   }
   else if (iVar27 == 2) {
     pCVar25 = (Color3B *)((char *)this + 0x37c);
@@ -1208,7 +1208,7 @@ LAB_0053b700:
     pVVar11 = (Vec3 *)OSInterface::getCorrectedWorldPosition();
     local_14 = 0x1a;
     pPVar12 = cocos2d::PointLight::create(*pVVar11,*pCVar25,fVar30);
-    pcVar26 = ~Vec3_exref;
+    pcVar26 = (code *)(~Vec3_exref);
     local_14 = 0xffffffff;
     *(PointLight **)((char *)this + 0x3d4) = pPVar12;
     ((Vec3 *)&local_54)->~Vec3();
@@ -1245,7 +1245,7 @@ LAB_0053b700:
     local_14 = 0x1b;
     pSVar13 = cocos2d::SpotLight::create
                         (*(Vec3 *)((char *)this + 0x2fc),*pVVar11,*pCVar25,fVar29,fVar30,fVar31);
-    pcVar26 = ~Vec3_exref;
+    pcVar26 = (code *)(~Vec3_exref);
     local_14 = 0xffffffff;
     *(SpotLight **)((char *)this + 0x3d8) = pSVar13;
     ((Vec3 *)&local_54)->~Vec3();
@@ -1266,7 +1266,7 @@ LAB_0053b700:
     (**(code **)(*(int *)local_b4 + 0x10c))();
     *(undefined4 *)((char *)this + 0x3ec) = *(undefined4 *)((char *)this + 0x3d8);
   }
-  else if ((iVar27 == 5) || (pcVar26 = ~Vec3_exref, iVar27 == 6)) {
+  else if ((iVar27 == 5) || (pcVar26 = (code *)(~Vec3_exref), iVar27 == 6)) {
     strUsingArgs((char *)local_60);
     local_14 = 0x1c;
     local_38 = 0;
@@ -1297,7 +1297,7 @@ LAB_0053af21:
       OSInterface::getCorrectedWorldPosition();
       local_14._0_1_ = 0x20;
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
-      pcVar26 = ~Vec3_exref;
+      pcVar26 = (code *)(~Vec3_exref);
     }
     else {
       pVVar11 = (Vec3 *)((Vec3 *)((char *)this + 0x2f0))->operator+(local_d0);
@@ -1306,7 +1306,7 @@ LAB_0053af21:
       OSInterface::getCorrectedWorldPosition();
       local_14._0_1_ = 0x1f;
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
-      pcVar26 = ~Vec3_exref;
+      pcVar26 = (code *)(~Vec3_exref);
       (local_84)->~Vec3();
     }
     local_14 = CONCAT31(local_14._1_3_,0x1c);
@@ -1381,7 +1381,7 @@ LAB_0053af21:
       operator_delete(pbVar18,pnVar24);
     }
     local_14 = 0xffffffff;
-    pcVar26 = ~Vec3_exref;
+    pcVar26 = (code *)(~Vec3_exref);
     if (0xf < local_4c) {
       pnVar24 = (nothrow_t *)(local_4c + 1);
       pvVar23 = local_60[0];
@@ -1394,7 +1394,7 @@ LAB_0053af21:
         }
       }
       operator_delete(pvVar23,pnVar24);
-      pcVar26 = ~Vec3_exref;
+      pcVar26 = (code *)(~Vec3_exref);
     }
   }
   if ((((char *)this)[0x449] != (byte)0x0) && (*(int **)((char *)this + 0x3dc) != (int *)0x0)) {

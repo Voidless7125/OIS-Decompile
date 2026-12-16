@@ -2276,6 +2276,7 @@ void Screen_UpgradeTerminal::cmd_Components(char param_1)
 void Screen_UpgradeTerminal::cmd_Modules(char param_1)
 
 {
+  int _param_1 = 0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   ShipModule *this_00;

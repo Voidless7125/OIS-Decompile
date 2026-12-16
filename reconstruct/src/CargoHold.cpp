@@ -36,7 +36,7 @@ void CargoHold::describePod(int param_1, bool param_2)
   *(undefined1 *)param_1 = 0;
   // [seh] local_8 = 0;
   if (in_stack_0000000c == '\0') {
-    iVar4 = *(int *)(this + _param_2 * 4 + 0xc);
+    iVar4 = *(int *)(this + param_2 * 4 + 0xc);
     iVar3 = 1;
     do {
       if (*(char *)(iVar4 + iVar3) != '\0') {
@@ -59,11 +59,11 @@ LAB_00507164:
   goto LAB_00507205;
   while (iVar4 = iVar4 + 1, iVar4 < 3) {
 LAB_00507250:
-    if (*(char *)(*(int *)(this + _param_2 * 4 + 0xc) + iVar4) == '\0') {
+    if (*(char *)(*(int *)(this + param_2 * 4 + 0xc) + iVar4) == '\0') {
       bVar2 = true;
       iVar4 = 1;
       do {
-        if (*(char *)(iVar4 + *(int *)(this + (_param_2 + 3) * 4)) != '\0') {
+        if (*(char *)(iVar4 + *(int *)(this + (param_2 + 3) * 4)) != '\0') {
           if (!bVar2) {
             ghidra::str::append((std::string *)param_1,"+",1);
           }
@@ -115,11 +115,11 @@ LAB_00507188:
     }
   }
 LAB_00507205:
-  if (_param_2 < 0xe) {
-    if (*(int *)(this + (_param_2 + 3) * 4) == 0) goto LAB_005072cc;
+  if (param_2 < 0xe) {
+    if (*(int *)(this + (param_2 + 3) * 4) == 0) goto LAB_005072cc;
     iVar4 = 1;
     do {
-      if (*(char *)(*(int *)(this + _param_2 * 4 + 0xc) + iVar4) != '\0') {
+      if (*(char *)(*(int *)(this + param_2 * 4 + 0xc) + iVar4) != '\0') {
         iVar4 = 1;
         goto LAB_00507250;
       }
@@ -197,6 +197,8 @@ int CargoHold::totalUnitsFree()
 std::string * CargoHold::describeCargo(bool param_1)
 
 {
+  std::string _param_1_storage;
+  std::string *_param_1 = &_param_1_storage;
   char cVar1;
   int iVar2;
   int iVar3;

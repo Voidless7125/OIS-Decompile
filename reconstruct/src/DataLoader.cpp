@@ -9,6 +9,7 @@ bool DataLoader::loadNewsArticle(std::string hg_pdb_p0)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
+  undefined4 *param_1 = (undefined4 *)&hg_pdb_p0;
   AnimationFrames *pAVar1;
   std::string *pbVar2;
   uchar uVar3;
@@ -653,6 +654,7 @@ bool DataLoader::loadInfoArticle(std::string hg_pdb_p0)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
+  undefined4 *param_1 = (undefined4 *)&hg_pdb_p0;
   std::string *this_;
   std::string *this_00;
   uint *puVar1;

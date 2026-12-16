@@ -2535,3 +2535,4 @@ extern code * _vcall__780__flat______;
 // (`pcVar12 = ~Vec3_exref;`), which no declaration can satisfy -- that one needs
 // the src-side cast.
 extern int Vec2_exref;
+extern int Vec3_exref;

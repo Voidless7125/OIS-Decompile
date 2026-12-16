@@ -308,6 +308,7 @@ LAB_0049c2cf:
 void TradeLocation::addTradeItemInstance(TradeItemInstance * param_1, bool param_2)
 
 {
+  TradeItemInstance *_param_2 = (TradeItemInstance *)0x0;
   int iVar1;
   TradeLocation *pTVar2;
   TradeLocation *pTVar3;
@@ -1201,6 +1202,7 @@ LAB_0049d300:
 int TradeLocation::goodCost(int param_1, int param_2, bool param_3)
 
 {
+  int _param_3 = 0;
   int *piVar1;
   int iVar2;
   int *piVar3;
