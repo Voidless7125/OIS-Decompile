@@ -6,6 +6,86 @@
 
 class UI_NavMap {
 public:
+// M2 rollout #9: real member layout, recovered from Decompile C/ois.exe/game/UI_NavMap.c
+// (26 definitions, 990 receiver-relative accesses incl. UI_NavMap* local aliases -> 66 distinct
+// offsets, 57 of them own offsets >= 0x428) and the allocation in Screen_Custom.c:254
+// (`operator_new(0x510)` + UI_NavMap::UI_NavMap) and the deleting dtor at UI_NavMap.c:142
+// (`operator_delete(this,(nothrow_t *)0x510)`).
+//
+// sizeof(UI_NavMap) == 0x510 (1296) -- 32-bit MSVC: pointers 4 bytes, std::string is 0x18
+// (size +0x10, cap +0x14), double is 8.
+//
+// The class derives from ScreenElement (`ScreenElement::ScreenElement((ScreenElement *)this,...)`
+// at UI_NavMap.c:29, vtable stored at +0x000 at :30; ScreenElement.c:96-107 ctor: cocos2d::Node
+// at +0x000, Widget at +0x290, own fields to +0x424, :122 `operator_delete(this,0x428)`).  The
+// first own member is +0x428, so 0x000..0x428 is the 0x428-byte ScreenElement base sub-object,
+// kept as one pad (flat-header convention: no C++ base class, offsetof works, sizeof is 0x510).
+//
+// Every offset below comes from a `this + 0xNN` access in UI_NavMap.c (or a
+// `UI_NavMap *local` alias: local_4c/pUVar2, local_40/pUVar14, pUVar34/local_7c, local_50/pUVar6,
+// local_18, this_) or from the ctor.  .agent/check_ui_navmap_layout.cpp asserts each one with
+// offsetof/sizeof; .agent/ui_navmap_offsets.md has the full map (measured read/write counts +
+// evidence).  Types are claimed only where the dump proves them (Sprite*/UIText* factory
+// returns, the std::string at +0x4e4, the ZOOM_LEVELS float* at +0x4fc, the ctor doubles at
+// +0x500/+0x508).  std::vector members are three `void *` fields (begin/end/cap), as in Ship /
+// ShipBehaviour, because their element types are Ghidra placeholder classes.  Unknown
+// ctor-only dwords keep undefined4; pads cover bytes no access reaches.
+    char pad_0x000[1064];                      // +0x000  ScreenElement base sub-object (0x428 bytes: cocos2d::Node +0x000, Widget +0x290); ScreenElement ctor runs first and the UI_NavMap vtable sits at +0x000
+    void * sensorSpritesBegin;                 // +0x428  std::vector begin: per-frame sensor/craft entries (stride 4); pushed in renderSensorObject/renderCraft, every element's vtable slot +0x28/+0x2c is zeroed in cleanupRender, storage freed in the dtor  [UI_NavMap.c:31]
+    void * sensorSpritesEnd;                   // +0x42c  std::vector end pointer for +0x428  [UI_NavMap.c:32]
+    void * sensorSpritesCap;                   // +0x430  std::vector capacity pointer for +0x428 (freed from the begin pointer; - begin & ~3)  [UI_NavMap.c:33]
+    void * markerSpritesBegin;                 // +0x434  std::vector begin: cluster map-marker entries (stride 4); renderCluster advances the end pointer by 4 and writes a pointer; cleanupRender zeroes each element's +0/+4  [UI_NavMap.c:34]
+    void * markerSpritesEnd;                   // +0x438  std::vector end pointer for +0x434  [UI_NavMap.c:35]
+    void * markerSpritesCap;                   // +0x43c  std::vector capacity pointer for +0x434  [UI_NavMap.c:36]
+    void * routesBegin;                        // +0x440  std::vector<JumpGateRoute> begin: elements are 0x14 bytes (dtor frees count*0x14, cleanupRender divides by 0x14); renderCluster pushes a 0x14-byte value at +0x10  [UI_NavMap.c:37]
+    void * routesEnd;                          // +0x444  std::vector end pointer for +0x440 (0x14-byte stride)  [UI_NavMap.c:38]
+    void * routesCap;                          // +0x448  std::vector capacity pointer for +0x440  [UI_NavMap.c:39]
+    float panInputX;                           // +0x44c  pan direction x: keyDown sets -1.0f or 1.0f (keys 0x1a/0x27, 0x1b/0x29), keyUp/cancelAllKeys clear it; while non-zero the map centre moves by 2x (or 8x with the fast modifier) per pan tick  [UI_NavMap.c:40]
+    float panInputY;                           // +0x450  pan direction y: keyDown sets +/-1.0f (keys 0x1c/0x25, 0x1d/0x2b), keyUp/cancelAllKeys clear it; same pan step as panInputX  [UI_NavMap.c:41]
+    float panHoldTimer;                        // +0x454  accumulated pan time while a pan key is held (adds dt, never read)  [UI_NavMap.c:42]
+    float panRepeatTimer;                      // +0x458  0.01 s pan repeat timer: accumulates dt while a pan key is held and applies one pan step every 0.01 s  [UI_NavMap.c:43]
+    bool fastPanModifier;                      // +0x45c  byte set by keyDown on key 0xc/0xd and cleared on keyUp/cancelAllKeys; selects the 8x pan step (vs 2x) and blocks the map click in mouseUp; cleared together with +0x45d by the ctor's undefined2 store  [UI_NavMap.c:44]
+    bool tabletMode;                           // +0x45d  high byte of the ctor's 2-byte clear: tablet/HUD map mode, set from the 'viewmode' Widget option in the ctor; selects TABLET_ZOOM_LEVELS, renderMiniMap and the tablet branches throughout render/renderSector  [UI_NavMap.c:80]
+    char pad_0x45e[2];                         // +0x45e  alignment filler
+    Sprite * quadrantLabel1;                   // +0x460  first of four text sprites created in render via strUsingArgs + loadSprite (quadrant label), scaled, getQuadrant text, added at vtable +0x108; destroyed in cleanupRender  [UI_NavMap.c:86]
+    Sprite * quadrantLabel2;                   // +0x464  second quadrant label sprite (render :697)  [UI_NavMap.c:87]
+    Sprite * quadrantLabel3;                   // +0x468  third quadrant label sprite (render :711)  [UI_NavMap.c:88]
+    Sprite * quadrantLabel4;                   // +0x46c  fourth quadrant label sprite (render :725)  [UI_NavMap.c:89]
+    Sprite * field_0x470;                      // +0x470  sprite slot zeroed in the ctor and destroyed in cleanupRender; never assigned anywhere in this dump  [UI_NavMap.c:45]
+    Sprite * sectorMarkerSprite;               // +0x474  sprite for the sector marker/ship icon: assigned in renderSector and renderCluster, vtable +0x4c/+0xa0/+0xb0/+0xb4/+0x244 used, destroyed in cleanupRender  [UI_NavMap.c:46]
+    Sprite * sectorLabelSprite;                // +0x478  sector/entity label sprite: recreated each render (:777-784), shown/hidden via +0xb4/+0x4c in renderSector, renderSensorObject and renderCluster, destroyed in cleanupRender  [UI_NavMap.c:47]
+    Sprite * clusterSprite;                    // +0x47c  sprite of the cluster/nebula boundary drawn in renderSector (+0x278 texture lookup, +0x244/+0x4c/+0xa0); destroyed in cleanupRender  [UI_NavMap.c:48]
+    void * labelSpritesBegin;                  // +0x480  std::vector begin: label/UIText pointers kept for the frame (pushed in render :862 with the docked UIText and in renderSector :3996/:4493); elements zeroed in cleanupRender, freed in the dtor  [UI_NavMap.c:49]
+    void * labelSpritesEnd;                    // +0x484  std::vector end pointer for +0x480  [UI_NavMap.c:50]
+    void * labelSpritesCap;                    // +0x488  std::vector capacity pointer for +0x480  [UI_NavMap.c:51]
+    void * clusterSpritesBegin;                // +0x48c  std::vector begin: cluster-sector sprite entries (stride 4; pushed in renderSector :4583); elements zeroed in cleanupRender, freed in the dtor  [UI_NavMap.c:52]
+    void * clusterSpritesEnd;                  // +0x490  std::vector end pointer for +0x48c  [UI_NavMap.c:53]
+    void * clusterSpritesCap;                  // +0x494  std::vector capacity pointer for +0x48c  [UI_NavMap.c:54]
+    void * sectorSpritesBegin;                 // +0x498  std::vector begin: sector sprite entries (stride 4; push_back of local_58 in renderSector :3808/:3863/:3897/:3975/:4063/:4094/:4132); elements zeroed in cleanupRender, freed in the dtor  [UI_NavMap.c:55]
+    void * sectorSpritesEnd;                   // +0x49c  std::vector end pointer for +0x498  [UI_NavMap.c:56]
+    void * sectorSpritesCap;                   // +0x4a0  std::vector capacity pointer for +0x498  [UI_NavMap.c:57]
+    void * renderSpritesBegin;                 // +0x4a4  std::vector begin: per-frame render sprite entries (stride 4; render :793-805 zeroes each element); freed in the dtor  [UI_NavMap.c:58]
+    void * renderSpritesEnd;                   // +0x4a8  std::vector end pointer for +0x4a4; render truncates it back to the begin pointer  [UI_NavMap.c:59]
+    void * renderSpritesCap;                   // +0x4ac  std::vector capacity pointer for +0x4a4  [UI_NavMap.c:60]
+    Sprite * dockedOverlaySprite;              // +0x4b0  white.png overlay sprite shown when docked (render :821-837: size from +0x2a0, colour from Color3B, +0x3c/+0x244); destroyed in cleanupRender  [UI_NavMap.c:61]
+    void * minimapCornerSpritesBegin;          // +0x4b4  std::vector begin: the four UI_MiniMap_TopLeft/TopRight/BottomLeft/BottomRight sprites created in renderMiniMap; the vector must hold >3 elements for specialDataCheckFunction; freed in the dtor  [UI_NavMap.c:62]
+    void * minimapCornerSpritesEnd;            // +0x4b8  std::vector end pointer for +0x4b4 (advanced by 4 in renderMiniMap; count >3 checked)  [UI_NavMap.c:63]
+    void * minimapCornerSpritesCap;            // +0x4bc  std::vector capacity pointer for +0x4b4  [UI_NavMap.c:64]
+    Sprite * minimapSprite;                    // +0x4c0  white.png minimap icon sprite created in renderMiniMap, tinted white (blink) or 0x404040 by +0x4d0; presence gates the minimap animation in specialDataCheckFunction; destroyed in cleanupRender  [UI_NavMap.c:65]
+    float zoomPulse;                           // +0x4c4  zoom animation distance (40.0..200.0), moved by 212.5/s toward the limit and reset to 40/200 at the ends; the ping-pong direction is +0x4cc  [UI_NavMap.c:66]
+    int minimapCornerIndex;                    // +0x4c8  selected minimap corner (0..3, -1 = none) copied from the ship's gameData +0x60 field; renderMiniMap picks the matching corner sprite colour  [UI_NavMap.c:67]
+    bool zoomPulseGrowing;                     // +0x4cc  direction flag of the zoom pulse: 1 grows zoomPulse to 200, 0 shrinks to 40, toggled at each limit  [UI_NavMap.c:68]
+    char pad_0x4cd[3];                         // +0x4cd  alignment filler
+    float minimapBlinkTimer;                   // +0x4d0  minimap blink timer: accumulates dt and wraps by -2.0 above 1.0; negative value tints the minimap sprite 0x404040, non-negative white  [UI_NavMap.c:69]
+    float hoverX;                              // +0x4d4  last mouse-hover x stored by mouseHoverUpdate(param_2) and passed to worldPositionForPosition in keyUp  [UI_NavMap.c:70]
+    float hoverY;                              // +0x4d8  last mouse-hover y stored by mouseHoverUpdate(param_3) and passed to worldPositionForPosition in keyUp  [UI_NavMap.c:71]
+    undefined4 field_0x4dc;                    // +0x4dc  zero-initialised in the ctor; never accessed anywhere in this dump  [UI_NavMap.c:72]
+    UIText * infoText;                         // +0x4e0  UIText label created in render (Quadrant/cluster name, '** docked **' or the stored plot text when the SectorEditor is active); hidden with vtable +0x48; destroyed in cleanupRender  [UI_NavMap.c:73]
+    std::string plotText;                      // +0x4e4  std::string (size +0x4f4, cap +0x4f8, buffer words at +0x4e4..+0x4f3): last 'Loc: %f, %f' plot text; assigned in mouseUp (:1654-1663/:1707) and keyUp (:5171), read back in render (:763) as the infoText string  [UI_NavMap.c:74]
+    float * zoomLevels;                        // +0x4fc  pointer to the current zoom step array element: ZOOM_LEVELS[m_mapZoomLevel] normally, TABLET_ZOOM_LEVELS[m_tabletMapZoomLevel] in tablet mode; its float value scales every map position/click  [UI_NavMap.c:129]
+    double field_0x500;                        // +0x500  double written in the ctor (angle/location derived from the player ship); never read anywhere in this dump  [UI_NavMap.c:118]
+    double field_0x508;                        // +0x508  double written in the ctor from the player ship's +0x120 float; never read anywhere in this dump  [UI_NavMap.c:122]
+
     UI_NavMap(ScreenInterface * param_1, Widget * param_2, bool * param_3);
     ~UI_NavMap();
     void cleanupRender();
@@ -35,3 +115,9 @@ public:
     UI_NavMap() {}
 
 };
+
+// sizeof(UI_NavMap) == 0x510 -- Screen_Custom.c:254 operator_new(0x510) + ctor; UI_NavMap.c:142 dtor.
+// Offsets, widths and per-access evidence: .agent/ui_navmap_offsets.md; every member is asserted
+// in .agent/check_ui_navmap_layout.cpp (offsetof/sizeof).
+static_assert(sizeof(UI_NavMap) == 0x510,
+              "UI_NavMap layout - see .agent/ui_navmap_offsets.md");
