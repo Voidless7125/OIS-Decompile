@@ -3080,7 +3080,7 @@ bool ShipInterface::doTradeToMax(Ship * param_1, int param_2, int param_3, int p
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -3120,7 +3120,7 @@ bool ShipInterface::doPerformTrade(Ship * param_1, int param_2, int param_3, int
   pSVar1 = ghidra::any_singleton();
   (pSVar1)->playSound(param_1, SVar3, iVar4);
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     // [seh] local_8 = 0xffffffff;
@@ -3146,7 +3146,7 @@ bool ShipInterface::doCancelTrade(Ship * param_1, int param_2, int param_3, int 
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -3208,7 +3208,7 @@ bool ShipInterface::doCommerceGetLicense(Ship * param_1, int param_2, int param_
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -3303,7 +3303,7 @@ bool ShipInterface::doCommerceRepayLoan(Ship * param_1, int param_2, int param_3
   uStack_2c = 0x4e28da;
   (pSVar2)->playSound(param_1, SVar3, iVar4);
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     // [seh] local_8 = 0xffffffff;
@@ -3373,7 +3373,7 @@ bool ShipInterface::doCommerceTakeContract(Ship * param_1, int param_2, int para
       ghidra::str::assign(local_38,"contracts_taken",0xf);
       // [seh] local_8 = 2;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        this_ = operator_new(0x58);
+        this_ = (Stats *)operator_new(0x58);
         // [seh] local_8 = CONCAT31(local_8._1_3_,3);
         Singleton<Stats>::instance = (Stats *)new ((void *)(this_)) Stats();
       }
@@ -3623,7 +3623,7 @@ bool ShipInterface::doCommerceTakeBounty(Ship * param_1, int param_2, int param_
       ghidra::str::assign(local_38,"bounties_taken",0xe);
       // [seh] local_8 = 2;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        this_ = operator_new(0x58);
+        this_ = (Stats *)operator_new(0x58);
         // [seh] local_8 = CONCAT31(local_8._1_3_,3);
         Singleton<Stats>::instance = (Stats *)new ((void *)(this_)) Stats();
       }
@@ -3681,7 +3681,7 @@ bool ShipInterface::doViewWire(Ship * param_1, int param_2, int param_3, int par
   pSVar1 = ghidra::any_singleton();
   (pSVar1)->playSound(param_1, SVar3, iVar4);
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -3739,7 +3739,7 @@ bool ShipInterface::doDock(Ship * param_1, int param_2, int param_3, int param_4
   ghidra::str::ctor(local_3c,(std::string *)(param_1 + 0x238));
   // [seh] local_8 = 0;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    this_ = operator_new(0x418);
+    this_ = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(this_)) PresentationInterface();
@@ -5405,7 +5405,7 @@ bool ShipInterface::doSetViewShip(Ship * param_1, int param_2, int param_3, int 
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -8585,7 +8585,7 @@ bool ShipInterface::doMechanicToMenu(Ship * param_1, int param_2, int param_3, i
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -8620,7 +8620,7 @@ bool ShipInterface::doMechanicRepair(Ship * param_1, int param_2, int param_3, i
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -8676,7 +8676,7 @@ bool ShipInterface::doMechanicBuyPod(Ship * param_1, int param_2, int param_3, i
   bVar1 = ShipData::checkMechanicCanBuyPod(param_1, 0, *(std::string *)(local_38));
   if (bVar1) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = 0xffffffff;
@@ -8753,7 +8753,7 @@ bool ShipInterface::doMechanicSellPod(Ship * param_1, int param_2, int param_3, 
   bVar1 = ShipData::checkMechanicCanSellPod(param_1, 0, *(std::string *)(local_34));
   if (bVar1) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = 0xffffffff;
@@ -8820,7 +8820,7 @@ bool ShipInterface::doMechanicUpgradePod(Ship * param_1, int param_2, int param_
   bVar1 = ShipData::checkMechanicCanUpgradePod(param_1, param_2, *(std::string *)(local_34));
   if (bVar1) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = 0xffffffff;
@@ -8878,7 +8878,7 @@ bool ShipInterface::doMechanicCancelModule(Ship * param_1, int param_2, int para
   bVar1 = ShipData::checkMechanicCanUpgradePod(param_1, param_2, *(std::string *)(local_30));
   if (bVar1) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = 0xffffffff;
@@ -8934,7 +8934,7 @@ bool ShipInterface::doMechanicModuleTransaction(Ship * param_1, int param_2, int
     }
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     // [seh] local_8 = 0xffffffff;
@@ -9086,7 +9086,7 @@ bool ShipInterface::doMechanicSellArmament(Ship * param_1, int param_2, int para
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = pTVar4;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -9146,7 +9146,7 @@ bool ShipInterface::doBuyShip(Ship * param_1, int param_2, int param_3, int para
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -9317,7 +9317,7 @@ bool ShipInterface::doQuitToOS(Ship * param_1, int param_2, int param_3, int par
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    this_ = operator_new(0x418);
+    this_ = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(this_)) PresentationInterface();

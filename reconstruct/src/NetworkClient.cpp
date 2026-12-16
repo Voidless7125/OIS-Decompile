@@ -21,7 +21,7 @@ void NetworkClient::initialise()
   // [seh] ExceptionList = &local_10;
   if (*(int *)((char *)this + 0x30) == 0) {
     // [cookie] debugPrint("MULTI","NetworkClient() initialising.",___security_cookie ^ (uint)&stack0xfffffffc);
-    this_00 = operator_new(0x5e0);
+    this_00 = (RakPeer *)operator_new(0x5e0);
     // [seh] local_8 = 0;
     memset(this_00,0,0x5e0);
     uVar1 = RakNet::RakPeer::RakPeer(this_00);

@@ -1670,7 +1670,7 @@ void DataLoader::createSector()
   // [cookie] p_Var5 = (_func_void_uchar_ptr *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = p_Var5;
-  this_ = operator_new(0x140);
+  this_ = (AnimationFrames *)operator_new(0x140);
   pbVar7 = (std::string *)((char *)this_ + 0x1c);
   pbVar10 = (std::string *)((char *)this_ + 0x34);
   local_1c = 0;
@@ -2938,7 +2938,7 @@ void DataLoader::createGameState()
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar3;
-  this_ = operator_new(0xd8);
+  this_ = (std::string *)operator_new(0xd8);
   pbVar7 = this_ + 0xa8;
   local_1c = 0;
   *(undefined4 *)((char *)this_ + 0x10) = 0;
@@ -13697,7 +13697,7 @@ LAB_0044ef40:
                             ((std::string *)aSStack_144,(std::string *)pbVar6);
                   splitStringBy(*(std::string *)(aSStack_144), 0);
                   // [seh] local_8 = CONCAT31(local_8._1_3_,0x2e);
-                  this_ = operator_new(0x30);
+                  this_ = (ShipSale *)operator_new(0x30);
                   memset(this_,0,0x30);
                   pbVar6 = (std::string *)new ((void *)(this_)) ShipSale();
                   local_cc = (ShipSaleSet *)pbVar6;
@@ -16477,7 +16477,7 @@ void DataLoader::createComponentInterface()
   // [cookie] pcVar5 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar5;
-  this_ = operator_new(0x68);
+  this_ = (std::string *)operator_new(0x68);
   local_34 = 0;
   pbVar7 = this_ + 0x18;
   local_30 = 0xf;
@@ -18116,7 +18116,7 @@ void DataLoader::addCharacterComponent(RoomCharacterClass * hg_pdb_p0, std::stri
   ghidra::str::ctor(abStack_64,(std::string *)&param_1);
   splitStringBy(*(std::string *)(abStack_64), 0);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-  this_ = operator_new(0x28);
+  this_ = (std::string *)operator_new(0x28);
   *(undefined4 *)((char *)this_ + 0x10) = 0;
   *(undefined4 *)((char *)this_ + 0x14) = 0xf;
   *this_ = (std::string)0x0;
@@ -26963,7 +26963,7 @@ LAB_0045fda4:
     uStack_b4 = 0x45ff8b;
     operator_delete(pvVar17,pnVar18);
   }
-  this_ = operator_new(0x1b8);
+  this_ = (std::string *)operator_new(0x1b8);
   // [seh] local_8 = 4;
   local_8c = (ShipClass *)this_;
   local_68 = (ShipClass *)this_;
@@ -31796,7 +31796,7 @@ void DataLoader::createScreen()
   // [seh] ExceptionList = &local_10;
   local_c0 = (Rect *)0x0;
   local_14 = pcVar6;
-  this_ = operator_new(0x94);
+  this_ = (std::string *)operator_new(0x94);
   *(undefined4 *)((char *)this_ + 0x10) = 0;
   *(undefined4 *)((char *)this_ + 0x14) = 0xf;
   *this_ = (std::string)0x0;
@@ -32835,7 +32835,7 @@ void DataLoader::createScenario()
   // [seh] ExceptionList = &local_10;
   local_a0 = (std::string *)0x0;
   local_14 = pbVar6;
-  this_ = operator_new(0x404);
+  this_ = (Scenario *)operator_new(0x404);
   local_4c = CONCAT44(this_,(int)local_4c);
   // [seh] local_8 = 0;
   local_94 = (std::string *)new ((void *)(this_)) Scenario();

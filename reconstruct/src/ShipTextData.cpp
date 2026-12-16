@@ -9869,7 +9869,7 @@ Ship * ShipTextData::getCargoViewText(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -9912,9 +9912,9 @@ Ship * ShipTextData::getPlayerNote(Ship * param_1, int param_2)
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
-  this_ = ghidra::Singleton<void>::instance;
+  this_ = (NotesManager *)ghidra::Singleton<void>::instance;
   if (ghidra::Singleton<void>::instance == (NotesManager *)0x0) {
-    this_ = operator_new(4);
+    this_ = (NotesManager *)operator_new(4);
     ghidra::Singleton<void>::instance = this_;
     *(undefined4 *)this_ = 0xffffffff;
   }
@@ -10000,7 +10000,7 @@ Ship * ShipTextData::getShopStr(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     in_ECX = extraout_ECX;
@@ -10031,7 +10031,7 @@ Ship * ShipTextData::getTradeStrBottom(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   if (param_2 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = pTVar2;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -10084,7 +10084,7 @@ Ship * ShipTextData::getTradeStrTop(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10113,7 +10113,7 @@ Ship * ShipTextData::getTradeStrFull(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   if (param_2 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -10160,7 +10160,7 @@ Ship * ShipTextData::getTradeCommodityIcon(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10193,7 +10193,7 @@ Ship * ShipTextData::getCompanyStr(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10226,7 +10226,7 @@ Ship * ShipTextData::getLoanStr(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10259,7 +10259,7 @@ Ship * ShipTextData::getContractStr(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10292,7 +10292,7 @@ Ship * ShipTextData::getBountyStr(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10325,7 +10325,7 @@ Ship * ShipTextData::getPassengerInfo(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10360,7 +10360,7 @@ Ship * ShipTextData::getMechanicStatusStr(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     in_ECX = extraout_ECX;
@@ -10394,7 +10394,7 @@ Ship * ShipTextData::getMechanicPodStatusStr(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10427,7 +10427,7 @@ Ship * ShipTextData::getMechanicModuleStatusStr(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10460,7 +10460,7 @@ Ship * ShipTextData::getMechanicHullSectionStatusStr(Ship * param_1, int param_2
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10493,7 +10493,7 @@ Ship * ShipTextData::getMechanicArmamentStatusStr(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -10524,7 +10524,7 @@ Ship * ShipTextData::getSelectedPodIcon(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   if (param_2 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -10603,7 +10603,7 @@ Ship * ShipTextData::getShipSelectedText(Ship * param_1, int param_2)
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }

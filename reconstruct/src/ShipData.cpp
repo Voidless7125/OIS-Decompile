@@ -10492,7 +10492,7 @@ bool ShipData::checkHasPurchase(int param_1, int param_2, void * param_3)
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -10538,7 +10538,7 @@ bool ShipData::checkValidPurchase(int param_1, Shop param_2, void * param_3)
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -10645,7 +10645,7 @@ bool ShipData::checkHasSale(int param_1, int param_2, void * param_3)
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -10691,7 +10691,7 @@ bool ShipData::checkValidSale(int param_1, Shop param_2, void * param_3)
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -10859,7 +10859,7 @@ bool ShipData::checkCommerceAtMenu(int param_1, undefined4 param_2, void * param
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -10905,7 +10905,7 @@ bool ShipData::checkCommerceNotAtMenu(int param_1, undefined4 param_2, void * pa
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -10951,7 +10951,7 @@ bool ShipData::checkCommerceMenuIs(int param_1, int param_2, void * param_3)
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -10997,7 +10997,7 @@ bool ShipData::checkCommerceTermCanPurchaseLicense(int param_1, undefined4 param
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -11047,7 +11047,7 @@ bool ShipData::checkCommerceTermCannotPurchaseLicense(int param_1, undefined4 pa
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -11117,7 +11117,7 @@ bool ShipData::checkCommerceTermLoanGiverSelected(int param_1, undefined4 param_
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -11166,7 +11166,7 @@ bool ShipData::checkCommerceTermLoanGiverNotSelected(int param_1, undefined4 par
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -11218,7 +11218,7 @@ bool ShipData::checkCommerceTermRepayingLoan(int param_1, undefined4 param_2, vo
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -11264,7 +11264,7 @@ bool ShipData::checkCommerceTermCanDeliverContract(int param_1, undefined4 param
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -11318,7 +11318,7 @@ bool ShipData::checkCommerceTermCannotDeliverContract(int param_1, undefined4 pa
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -11389,7 +11389,7 @@ bool ShipData::checkCommerceTermCanTakeContract(int param_1, undefined4 param_2,
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -11508,7 +11508,7 @@ bool ShipData::checkCommerceTermCanTakePassenger(int param_1, undefined4 param_2
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -11572,7 +11572,7 @@ bool ShipData::checkCommerceTermCannotTakePassenger(int param_1, undefined4 para
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -11633,7 +11633,7 @@ bool ShipData::checkCommerceTermCanTakeBounty(int param_1, undefined4 param_2, v
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -11684,7 +11684,7 @@ bool ShipData::checkCommerceTermCannotTakeBounty(int param_1, undefined4 param_2
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -11735,7 +11735,7 @@ bool ShipData::checkCommerceTermLoanValid(int param_1, undefined4 param_2, void 
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -11881,7 +11881,7 @@ bool ShipData::checkCommerceTermRepaymentValid(Ship * hg_pdb_p0, int hg_pdb_p1, 
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -12009,7 +12009,7 @@ bool ShipData::checkWireVisible(int param_1, undefined4 param_2, void * param_3)
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -12055,7 +12055,7 @@ bool ShipData::checkMechanicAtMenu(int param_1, undefined4 param_2, void * param
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -12101,7 +12101,7 @@ bool ShipData::checkMechanicAt(int param_1, int param_2, void * param_3)
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -12301,7 +12301,7 @@ bool ShipData::checkMechanicCanBuyPod(Ship * hg_pdb_p0, int hg_pdb_p1, std::stri
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -12353,7 +12353,7 @@ bool ShipData::checkMechanicCannotBuyPod(int param_1, undefined4 param_2, void *
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -12411,7 +12411,7 @@ bool ShipData::checkMechanicCanSellPod(Ship * hg_pdb_p0, int hg_pdb_p1, std::str
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -12462,7 +12462,7 @@ bool ShipData::checkMechanicCannotSellPod(int param_1, undefined4 param_2, void 
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -12518,7 +12518,7 @@ bool ShipData::checkMechanicCanUpgradePod(Ship * hg_pdb_p0, int hg_pdb_p1, std::
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -12635,7 +12635,7 @@ bool ShipData::checkMechanicCanBuyModule(Ship * hg_pdb_p0, int hg_pdb_p1, std::s
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -12683,7 +12683,7 @@ bool ShipData::checkMechanicCannotBuyModule(int param_1, undefined4 param_2, voi
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -12756,7 +12756,7 @@ bool ShipData::checkMechanicCanSellModule(Ship * hg_pdb_p0, int hg_pdb_p1, std::
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -12807,7 +12807,7 @@ bool ShipData::checkMechanicCannotSellModule(int param_1, undefined4 param_2, vo
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if ((param_1 != 0) && (ghidra::Singleton<void>::instance == (TradeEngine *)0x0)) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
@@ -12848,7 +12848,7 @@ bool ShipData::checkBuyingModules(int param_1, undefined4 param_2, void * param_
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -12899,7 +12899,7 @@ bool ShipData::checkShipCanBuy(int param_1, undefined4 param_2, void * param_3)
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -13006,7 +13006,7 @@ bool ShipData::checkMechanicCanBuyArmament(Ship * param_1, int param_2, void * p
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -13152,7 +13152,7 @@ bool ShipData::checkMechanicCanSellArmament(Ship * param_1, undefined4 param_2, 
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -14275,7 +14275,7 @@ bool ShipData::checkCanBoardBrokerShip(int param_1, undefined4 param_2, void * p
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -14327,7 +14327,7 @@ bool ShipData::checkCannotBoardBrokerShip(int param_1, undefined4 param_2, void 
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -14376,7 +14376,7 @@ bool ShipData::checkIsViewingSelectedShip(int param_1, undefined4 param_2, void 
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
@@ -14425,7 +14425,7 @@ bool ShipData::checkIsNotViewingSelectedShip(int param_1, undefined4 param_2, vo
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
