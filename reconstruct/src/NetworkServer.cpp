@@ -88,7 +88,7 @@ void NetworkServer::sendSound(undefined4 param_2, undefined4 param_3, char * par
   undefined4 local_2f;
   undefined4 local_2b;
   char *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -2238,7 +2238,7 @@ void NetworkServer::startSyncingServerInfoState()
   undefined4 local_2c;
   uint local_28;
   uint local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -5257,7 +5257,7 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
           else {
             pbVar7 = &OISConfiguration::rconPassword;
             if (0xf < DAT_00657794) {
-              pbVar7 = _rconPassword;
+              pbVar7 = (char *)&rconPassword;
             }
             bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar7,DAT_00657790,pcVar2,unaff_EDI);
             if (bVar1) {

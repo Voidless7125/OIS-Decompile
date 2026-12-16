@@ -1212,7 +1212,7 @@ void TextEngine::addLineWithWrap(uint param_2, undefined4 * param_3)
   std::string *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b3e30;

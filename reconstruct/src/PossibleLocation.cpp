@@ -23,7 +23,7 @@ PossibleLocation::PossibleLocation(void * param_2)
   MetaGameAction *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b1613;
@@ -40,7 +40,7 @@ PossibleLocation::PossibleLocation(void * param_2)
   ghidra::str::ctor((std::string *)&stack0xffffffa8,(std::string *)&param_2)
   ;
   splitStringBy();
-  _local_8 = CONCAT31(uStack_7,3);
+  local_8 = CONCAT31(uStack_7,3);
   if (1 < (uint)((local_20 - (int)local_24) / 0x18)) {
     pcVar2 = local_24;
     if (0xf < *(uint *)(local_24 + 0x14)) {
@@ -63,7 +63,7 @@ PossibleLocation::PossibleLocation(void * param_2)
         ghidra::str::ctor
                   ((std::string *)&stack0xffffffa8,(std::string *)(local_24 + iVar6));
         local_14 = (MetaGameAction *)new ((void *)(pRVar3)) Requirement();
-        _local_8 = CONCAT31(uStack_7,3);
+        local_8 = CONCAT31(uStack_7,3);
         ppMVar1 = *(MetaGameAction ***)((char *)this + 0xc);
         if (*(MetaGameAction ***)((char *)this + 0x10) == ppMVar1) {
           ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 8),ppMVar1,&local_14);

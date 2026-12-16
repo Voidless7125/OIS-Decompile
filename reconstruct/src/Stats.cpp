@@ -532,7 +532,7 @@ void Stats::onUserStatsReceived(UserStatsReceived_t * param_1)
      ) {
     if (*(int *)(param_1 + 8) == 1) {
       ppuVar11 = &PTR_s_torps_fired_005e18c8;
-      pcVar10 = SteamInternal_ContextInit_exref;
+      pcVar10 = (code *)PTR_SteamInternal_ContextInit_005cf97c;
       do {
         iVar4 = (*pcVar10)();
         (**(code **)(**(int **)(iVar4 + 0x14) + 8))();
@@ -551,7 +551,7 @@ void Stats::onUserStatsReceived(UserStatsReceived_t * param_1)
           setStat(local_4c);
           uStack_94 = 0x51fd64;
           debugPrint("DETAIL","Set stat for id %s to: %d");
-          pcVar10 = SteamInternal_ContextInit_exref;
+          pcVar10 = (code *)PTR_SteamInternal_ContextInit_005cf97c;
         }
         this_00 = local_58;
         ppuVar11 = ppuVar11 + 1;

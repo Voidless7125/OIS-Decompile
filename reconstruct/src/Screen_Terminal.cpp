@@ -931,7 +931,7 @@ void Screen_Terminal::cmd_Modules(char param_1)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005c8a49;
@@ -963,7 +963,7 @@ void Screen_Terminal::cmd_Modules(char param_1)
             ghidra::str::append((std::string *)local_44," `2(`7disconnected`2)",0x15);
           }
           else {
-            _local_8 = CONCAT31(uStack_7,2);
+            local_8 = CONCAT31(uStack_7,2);
             iVar3 = (*(ComponentInterfaceInstance **)(iVar3 + 0xc))->damagePercent();
             local_1c = 0;
             local_18 = 0xf;

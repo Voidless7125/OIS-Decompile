@@ -19,7 +19,7 @@ TopBar::TopBar(bool param_1, bool param_2)
   TopBar *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005c9e00;
@@ -84,7 +84,7 @@ TopBar::TopBar(bool param_1, bool param_2)
     local_18 = 0x3f000000;
     // [seh] local_8 = 5;
     (**(code **)(**(int **)((char *)this + 0x2c) + 0xa0))(&local_1c,uVar3);
-    _local_8 = CONCAT31(uStack_7,4);
+    local_8 = CONCAT31(uStack_7,4);
     (**(code **)(**(int **)((char *)this + 0x2c) + 0x2c))(&DAT_bf800000);
   }
   // [seh] ExceptionList = local_10;

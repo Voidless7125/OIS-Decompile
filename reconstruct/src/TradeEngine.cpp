@@ -389,7 +389,7 @@ LAB_00486848:
                    strUsingArgs((char *)local_2c,"`!%s\n`!Component Trading Terminal\n",piVar4,
                                 local_14);
           // [seh] local_8._0_1_ = 2;
-          ghidra::str::append((std::string *)&local_44,pbVar5);
+          ghidra::str::append((std::string *)&local_44,*pbVar5);
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
           if (0xf < local_18) {
             pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -521,7 +521,7 @@ void TradeEngine::populateCargoItems(ghidra::vector * param_1, bool param_2)
   // [cookie] pLVar2 = (ListData *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_151 = param_2;
-  _local_16c = CONCAT31(uStack_16b,param_2);
+  local_16c = param_2;  // Ghidra: CONCAT31(uStack_16b,param_2) -> low byte (_local_16c slot)
   local_14 = pLVar2;
   if (*(int *)(g_gameData + 0xd0) == 0) {
 LAB_00486ef8:
@@ -2041,7 +2041,7 @@ void TradeEngine::populateWireCargoItems(ghidra::vector * param_1)
   undefined4 local_2c;
   uint local_28;
   ListData *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -2331,7 +2331,7 @@ bool TradeEngine::checkWireCargoItems(ghidra::vector * param_1)
       iVar14 = 0;
       local_60 = 0;
       local_5c = (GameData *)0xc;
-      pcVar12 = Color3B_exref;
+      pcVar12 = (code *)PTR_Color3B_005cf468;
       do {
         if (*(int *)(local_5c + *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8)) == 0) {
           piVar13 = (int *)(*(int *)param_1 + iVar14);
@@ -2481,7 +2481,7 @@ LAB_00489566:
                 bVar15 || (*(int *)(iVar14 + 0x50 + *(int *)param_1) != iVar7)))))) ||
              ((bool)*(char *)(iVar14 + *(int *)param_1 + 0x5e) != iVar7 < 1)) goto LAB_00489540;
           // [seh] local_8 = 0xffffffff;
-          pcVar12 = Color3B_exref;
+          pcVar12 = (code *)PTR_Color3B_005cf468;
           if (0xf < local_34) {
             pnVar11 = (nothrow_t *)(local_34 + 1);
             pvVar10 = local_48[0];
@@ -2491,7 +2491,7 @@ LAB_00489566:
               if (0x1f < (uint)((int)local_48[0] + (-4 - (int)pvVar10))) goto LAB_00489566;
             }
             operator_delete(pvVar10,pnVar11);
-            pcVar12 = Color3B_exref;
+            pcVar12 = (code *)PTR_Color3B_005cf468;
           }
         }
         iVar14 = iVar14 + 0x60;
@@ -2544,7 +2544,7 @@ void TradeEngine::populateShopComponentItems(ghidra::vector * param_1)
   undefined4 local_2c;
   uint uStack_28;
   ListData *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -2699,7 +2699,7 @@ bool TradeEngine::checkShopComponentItems(ghidra::vector * param_1)
   uint local_2c;
   uint uStack_28;
   char *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -4348,7 +4348,7 @@ int TradeEngine::maxCanAffordForCurrentTrade(Shop param_1)
   undefined4 uStack_38;
   int local_1c;
   int local_18;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
@@ -4758,7 +4758,7 @@ void TradeEngine::getCurrentTopStr(Shop param_1)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005bb9d8;
@@ -5603,7 +5603,7 @@ void TradeEngine::performCommodityTrade(TextEngine * param_1)
   undefined4 local_2c;
   uint local_28;
   uint local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -6121,7 +6121,7 @@ void TradeEngine::performComponentTrade(TextEngine * param_1)
   void *local_3c [5];
   uint local_28;
   uint local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -7107,7 +7107,7 @@ void TradeEngine::populateCompanies(ghidra::vector * param_1)
   uVar8 = 0;
   local_e0 = param_1;
   local_dc = *(std::string **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398);
-  local_d4 = Color3B_exref;
+  local_d4 = (code *)PTR_Color3B_005cf468;
   local_24 = pLVar3;
   do {
     local_d8 = uVar8;
@@ -7641,7 +7641,7 @@ void TradeEngine::populateContracts(ghidra::vector * param_1)
   undefined4 local_2c;
   uint uStack_28;
   ListData *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -8540,7 +8540,7 @@ void TradeEngine::populateBanks(ghidra::vector * param_1)
   // [seh] ExceptionList = &local_1c;
   uVar12 = 0;
   local_c8 = param_1;
-  local_c4 = Color3B_exref;
+  local_c4 = (code *)PTR_Color3B_005cf468;
   pFVar3 = (FictionData *)ghidra::Singleton<void>::instance;
   local_24 = pLVar2;
   do {
@@ -8791,7 +8791,7 @@ bool TradeEngine::checkBanks(ghidra::vector * param_1)
   }
   if ((Faction *)((*(int *)(local_68 + 4) - *(int *)local_68) / 0x60) == pFVar13) {
     local_58 = 0;
-    local_64 = Color3B_exref;
+    local_64 = (code *)PTR_Color3B_005cf468;
     iVar14 = 0;
     local_6c = operator!=_exref;
     while( true ) {
@@ -11238,7 +11238,7 @@ bool TradeEngine::canBuyArmament(Ship * param_1, int param_2)
       if ((cVar3 != '\0') &&
          (*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x3c + *(int *)((char *)this + 0xf4) * 4) ==
           0)) {
-        ghidra::str::ctor(abStack_2c,(&PTR_s_m10_005dfacc)[param_2]);
+        ghidra::str::ctor(abStack_2c,(char *)(&PTR_s_m10_005dfacc)[param_2]);
         pWVar4 = GameData::getWeaponClassWithIdentifier();
         if ((pWVar4 != (WeaponClass *)0x0) &&
            (*(int *)(pWVar4 + 0x1a0) <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))) {
@@ -12001,7 +12001,7 @@ void TradeEngine::populateMechanicHullParts(ghidra::vector * param_1)
   ListData *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] local_8 = 0xff;
@@ -12014,7 +12014,7 @@ void TradeEngine::populateMechanicHullParts(ghidra::vector * param_1)
   iVar8 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0x11c) -
           *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0x118);
   iVar5 = iVar8 >> 0x1f;
-  pcVar12 = Color3B_exref;
+  pcVar12 = (code *)PTR_Color3B_005cf468;
   local_18 = pLVar3;
   if (iVar8 / 0xc + iVar5 != iVar5) {
     do {
@@ -12039,9 +12039,9 @@ void TradeEngine::populateMechanicHullParts(ghidra::vector * param_1)
         this_00 = *(Ship **)(g_gameData + 0xd0);
         iVar5 = (this_00)->getDamageAmountForHullSection(HVar11);
         if ((99 < iVar5) ||
-           (iVar5 = (this_00)->getDamageAmountForHullSection(HVar11), pcVar12 = Color3B_exref,
+           (iVar5 = (this_00)->getDamageAmountForHullSection(HVar11), pcVar12 = (code *)PTR_Color3B_005cf468,
            iVar5 < 1)) {
-          pcVar12 = Color3B_exref;
+          pcVar12 = (code *)PTR_Color3B_005cf468;
           uStack_e0 = 0x496265;
           puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_b9,' ','@',' ');
           uVar14 = 0xc;
@@ -12095,7 +12095,7 @@ LAB_0049626c:
       ghidra::str::assign(local_110,"",0);
       // [seh] local_8 = 0;
       paVar7 = (allocator<ListData> *)new ((void *)(local_a8)) ListData(HVar11);
-      _local_8 = CONCAT31(uStack_7,3);
+      local_8 = CONCAT31(uStack_7,3);
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
         std::vector<>::_Emplace_reallocate<ListData>
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar7);
@@ -12353,7 +12353,7 @@ void TradeEngine::populateMechanicPods(ghidra::vector * param_1)
   ListData *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -12770,7 +12770,7 @@ void TradeEngine::populateMechanicModules(ghidra::vector * param_1)
   ListData *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -13498,7 +13498,7 @@ void TradeEngine::populateShips(ghidra::vector * param_1)
   ListData *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -14385,7 +14385,7 @@ void TradeEngine::populatePassengers(ghidra::vector * param_1)
   ListData *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -14585,7 +14585,7 @@ bool TradeEngine::checkPassengers(ghidra::vector * param_1)
   std::string *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -15528,7 +15528,7 @@ void TradeEngine::populateBountyItems(ghidra::vector * param_1)
   ListData *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -15726,7 +15726,7 @@ bool TradeEngine::checkBountyItems(ghidra::vector * param_1)
   char *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;

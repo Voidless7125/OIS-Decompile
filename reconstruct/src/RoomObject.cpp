@@ -23,7 +23,7 @@ RoomObject::RoomObject()
   std::string *pbVar2;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005c6f74;
@@ -194,7 +194,7 @@ RoomObject::RoomObject()
   *(undefined4 *)((char *)this + 0x660) = 0;
   *(undefined4 *)((char *)this + 0x664) = 0;
   pbVar2 = (std::string *)((char *)this + 0x80);
-  _local_8 = CONCAT31(uStack_7,0x29);
+  local_8 = CONCAT31(uStack_7,0x29);
   *(undefined4 *)((char *)this + 0x69c) = 0;
   if ((std::string *)((char *)this + 0x98) != pbVar2) {
     if (0xf < *(uint *)((char *)this + 0x94)) {
@@ -1699,7 +1699,7 @@ void RoomObject::runAnimation()
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005c7291;
@@ -1864,7 +1864,7 @@ LAB_0053c477:
           local_34 = 0;
           local_30 = 0xf;
           local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
-          *(undefined4 *)_transTime_exref = 0x3f800000;
+          *(undefined4 *)PTR__transTime_005cf560 = 0x3f800000;
           local_60 = &local_84;
           local_84 = std::_Func_impl_no_alloc<>::vftable;
           local_80 = animationDoneCallback;
@@ -1937,7 +1937,7 @@ LAB_0053c990:
     }
     local_34 = 0;
     local_30 = 0xf;
-    *(undefined4 *)_transTime_exref = 0x3f800000;
+    *(undefined4 *)PTR__transTime_005cf560 = 0x3f800000;
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
     iVar15 = **(int **)(*(int *)((char *)this + 0x650) + (int)pCVar5 * 4);
     cocos2d::CallFunc::create((ghidra::lib::function_t *)&local_84);
@@ -2042,7 +2042,7 @@ void RoomObject::recheckValidScreens()
   ghidra::func_class local_3c [36];
   int local_18;
   uint local_14;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   

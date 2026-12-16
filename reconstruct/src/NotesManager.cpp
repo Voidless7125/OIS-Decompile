@@ -71,7 +71,7 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
   // [cookie] pLVar3 = (ListData *)(___security_cookie ^ (uint)&stack0xfffffff0);
   // [seh] ExceptionList = &local_1c;
   uVar13 = 0;
-  local_218 = Color3B_exref;
+  local_218 = (code *)PTR_Color3B_005cf468;
   pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
   local_24 = pLVar3;
   while( true ) {

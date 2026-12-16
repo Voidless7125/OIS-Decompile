@@ -1749,7 +1749,7 @@ void PresentationInterface::showRoom(int param_1)
     (*(RoomObject **)((char *)this_ + 0x3a0))->updateRotationForCamera();
   }
   if (*(int *)((char *)this_ + 0x3a4) == 0) {
-    _DAT_000003f0 = *(undefined4 *)((char *)this_ + 0x2d4);
+    DAT_000003f0 = *(undefined4 *)((char *)this_ + 0x2d4);
     (*(RoomObject **)((char *)this_ + 0x3a4))->render((Node *)this_);
   }
   iVar15 = *(int *)(g_gameData + 0xd0);
@@ -3416,10 +3416,10 @@ void PresentationInterface::moveToCameraPos(int param_1, float param_2)
   *(undefined8 *)((char *)this + 800) = *(undefined8 *)((char *)this + 0x308);
   *(undefined4 *)((char *)this + 0x328) = *(undefined4 *)((char *)this + 0x310);
   *(int *)((char *)this + 0x3b0) = param_1;
-  _uStack_ac = (double)CONCAT44(0x5324c8,uStack_ac);
+  uStack_ac = (double)CONCAT44(0x5324c8,uStack_ac);
   cocos2d::Vec3::Vec3(local_40,(Vec3 *)(*(int *)((char *)this + 0x2d4) + 0x74));
   // [seh] local_8 = 0;
-  _uStack_ac = (double)CONCAT44(&local_54,0x5324ea);
+  uStack_ac = (double)CONCAT44(&local_54,0x5324ea);
   (local_40)->operator*((float)&local_54);
   // [seh] local_8 = 0xffffffff;
   (local_40)->~Vec3();
@@ -3429,7 +3429,7 @@ void PresentationInterface::moveToCameraPos(int param_1, float param_2)
   PresentationData::m_talkMode = false;
   *(undefined8 *)((char *)this + 0x338) = *(undefined8 *)(*(int *)((char *)this + 0x2d4) + 0x80);
   *(undefined4 *)((char *)this + 0x340) = *(undefined4 *)(*(int *)((char *)this + 0x2d4) + 0x88);
-  _uStack_ac = 6.4534203941776116e-307;
+  uStack_ac = 6.4534203941776116e-307;
   ghidra::str::assign(&PresentationData::m_talkingTo,"",0);
   *(float *)((char *)this + 0x40c) = in_XMM2_Da;
   *(undefined4 *)((char *)this + 0x410) = 0;
@@ -3437,14 +3437,14 @@ void PresentationInterface::moveToCameraPos(int param_1, float param_2)
 LAB_005329f6:
     pRVar1 = *(Room **)((char *)this + 0x2d4);
     if (*(int *)(pRVar1 + 0x38) != -1) {
-      _uStack_ac = (double)CONCAT44(0x532a10,uStack_ac);
+      uStack_ac = (double)CONCAT44(0x532a10,uStack_ac);
       pRVar10 = (pRVar1)->getObjectForScreenID(*(int *)(pRVar1 + 0x38));
       *(RoomObject **)((char *)this + 0x34c) = pRVar10;
       *(undefined4 *)((char *)this + 0x348) = *(undefined4 *)(pRVar1 + 0x38);
-      _uStack_ac = (double)CONCAT44(0x532a29,uStack_ac);
+      uStack_ac = (double)CONCAT44(0x532a29,uStack_ac);
       pSVar9 = (pRVar1)->getConsole(*(int *)(pRVar1 + 0x38));
       *(Screen_Renderer **)((char *)this + 0x350) = pSVar9;
-      _uStack_ac = (double)CONCAT44(0x532a39,uStack_ac);
+      uStack_ac = (double)CONCAT44(0x532a39,uStack_ac);
       pSVar12 = (pRVar1)->getConsoleInterface(*(int *)(pRVar1 + 0x38));
       pGVar14 = g_gameData;
       *(ScreenInterface **)((char *)this + 0x354) = pSVar12;
@@ -3465,7 +3465,7 @@ LAB_005329f6:
     *(undefined4 *)((char *)this + 0x350) = 0;
     *(undefined4 *)((char *)this + 0x34c) = 0;
     *(undefined4 *)((char *)this + 0x348) = 0xffffffff;
-    _uStack_ac = (double)CONCAT44(0x532ae6,uStack_ac);
+    uStack_ac = (double)CONCAT44(0x532ae6,uStack_ac);
     (**(code **)(**(int **)((char *)this + 0x364) + 0xb4))();
     if (*(int *)(g_gameData + 0xd0) != 0) {
       pLVar4 = *(LogSystem **)(*(int *)(g_gameData + 0xd0) + 0x224);
@@ -3474,12 +3474,12 @@ LAB_005329f6:
         *(undefined4 *)(pLVar4 + 0x58) = 0;
       }
       else {
-        _uStack_ac = (double)CONCAT44(iVar2,0x532b0f);
+        uStack_ac = (double)CONCAT44(iVar2,0x532b0f);
         pSVar12 = (*(Room **)((char *)this + 0x2d4))->getConsoleInterface(iVar2);
         *(ScreenInterface **)(pLVar4 + 0x58) = pSVar12;
       }
       if (*(int *)(pLVar4 + 0x10) != 0) {
-        _uStack_ac = (double)CONCAT44(0x532b28,uStack_ac);
+        uStack_ac = (double)CONCAT44(0x532b28,uStack_ac);
         (pLVar4)->renderWarning();
       }
       *(undefined4 *)(pLVar4 + 0x58) = 0;
@@ -3492,22 +3492,22 @@ LAB_005329f6:
     iVar8 = param_1 * 0x1c;
     iVar2 = *(int *)(iVar8 + 0x18 + *(int *)(pRVar1 + 0xa4));
     *(int *)((char *)this + 0x348) = iVar2;
-    _uStack_ac = (double)CONCAT44(0x5325cc,uStack_ac);
+    uStack_ac = (double)CONCAT44(0x5325cc,uStack_ac);
     pSVar9 = (pRVar1)->getConsole(iVar2);
     *(Screen_Renderer **)((char *)this + 0x350) = pSVar9;
-    _uStack_ac = (double)CONCAT44(0x5325da,uStack_ac);
+    uStack_ac = (double)CONCAT44(0x5325da,uStack_ac);
     pRVar10 = (pRVar1)->getObjectForScreenID(iVar2);
     *(RoomObject **)((char *)this + 0x34c) = pRVar10;
-    _uStack_ac = (double)CONCAT44(0x5325e8,uStack_ac);
+    uStack_ac = (double)CONCAT44(0x5325e8,uStack_ac);
     pRVar10 = (pRVar1)->getObjectForScreenID(iVar2);
-    _uStack_ac = (double)CONCAT44(0x5325f0,uStack_ac);
+    uStack_ac = (double)CONCAT44(0x5325f0,uStack_ac);
     setMessageFocus(this,pRVar10);
     if ((((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
         && (*(int *)((char *)this + 0x350) != 0)) && (*(int *)(*(int *)((char *)this + 0x350) + 0x10) != 0)) {
-      _uStack_ac = 8.054702188700713e-307;
+      uStack_ac = 8.054702188700713e-307;
       bVar5 = ghidra::lib::_Traits_equal___x28_x29("c_nav",5,pcVar7,unaff_EDI);
       if (bVar5) {
-        _uStack_ac = 3.18299368644791e-313;
+        uStack_ac = 3.18299368644791e-313;
         dStack_bc = (double)((ulonglong)dStack_bc & 0xffffffffffffff00);
         ghidra::str::assign((std::string *)&stack0xffffff44,"has_viewed_nav_screen",0x15)
         ;
@@ -3530,7 +3530,7 @@ LAB_005329af:
         *(undefined4 *)((char *)this + 0x34c) = 0;
         *(undefined4 *)((char *)this + 0x348) = 0xffffffff;
         *(undefined4 *)((char *)this + 0x3b0) = 0xffffffff;
-        _uStack_ac = (double)CONCAT44(0x5329f1,uStack_ac);
+        uStack_ac = (double)CONCAT44(0x5329f1,uStack_ac);
         (**(code **)(**(int **)((char *)this + 0x364) + 0xb4))();
         goto LAB_00532c32;
       }
@@ -3539,25 +3539,25 @@ LAB_005329af:
       local_60 = 0;
       // [seh] local_8._0_1_ = 3;
       // [seh] local_8._1_3_ = 0;
-      _uStack_ac = (double)CONCAT44(0x5326e6,uStack_ac);
+      uStack_ac = (double)CONCAT44(0x5326e6,uStack_ac);
       ghidra::str::ctor
                 ((std::string *)local_48,(std::string *)(iVar2 + 0xf8));
       // [seh] local_8 = CONCAT31(local_8._1_3_,4);
       bVar5 = false;
-      _uStack_ac = 8.054919481070062e-307;
+      uStack_ac = 8.054919481070062e-307;
       bVar6 = ghidra::lib::_Traits_equal___x28_x29("femalepassenger",0xf,pcVar7,unaff_EDI);
       if (bVar6) {
 LAB_00532767:
         bVar6 = true;
       }
       else {
-        _uStack_ac = (double)CONCAT44(0x532735,uStack_ac);
+        uStack_ac = (double)CONCAT44(0x532735,uStack_ac);
         ghidra::str::ctor
                   ((std::string *)local_30,
                    (std::string *)
                    (*(int *)(*(int *)(*(int *)((char *)this + 0x34c) + 0x100) + 0x1c) + 0xf8));
         bVar5 = true;
-        _uStack_ac = 8.053697211494579e-307;
+        uStack_ac = 8.053697211494579e-307;
         bVar6 = ghidra::lib::_Traits_equal___x28_x29("malepassenger",0xd,pcVar7,unaff_EDI);
         if (bVar6) goto LAB_00532767;
         bVar6 = false;
@@ -3573,7 +3573,7 @@ LAB_00532767:
             _invalid_parameter_noinfo_noreturn();
           }
         }
-        _uStack_ac = (double)CONCAT44(pvVar15,0x5327a3);
+        uStack_ac = (double)CONCAT44(pvVar15,0x5327a3);
         operator_delete(pvVar15,pnVar13);
       }
       // [seh] local_8 = 3;
@@ -3588,14 +3588,14 @@ LAB_00532767:
             _invalid_parameter_noinfo_noreturn();
           }
         }
-        _uStack_ac = (double)CONCAT44(pvVar15,0x5327df);
+        uStack_ac = (double)CONCAT44(pvVar15,0x5327df);
         operator_delete(pvVar15,pnVar13);
       }
       if (bVar6) {
         piVar3 = *(int **)(g_gameData + 0x128);
         if ((((piVar3 == (int *)0x0) || (*piVar3 == 0)) || (*(int *)(*piVar3 + 0x5c) < 0)) ||
            ((char)piVar3[0x24] != '\0')) goto LAB_005329af;
-        _uStack_ac = (double)((ulonglong)_uStack_ac & 0xffffffff);
+        uStack_ac = (double)((ulonglong)uStack_ac & 0xffffffff);
         dStack_bc = (double)CONCAT35(abStack_b8._1_3_,9);
         ghidra::str::assign(abStack_b8,"passenger",9);
         dStack_bc = (double)CONCAT44(abStack_b8,
@@ -3611,20 +3611,20 @@ LAB_00532767:
         dStack_bc = (double)CONCAT44(abStack_b8,0xffffffff);
         bVar5 = talkToCharacter(this);
         if (!bVar5) goto LAB_005329af;
-        _uStack_ac = 6.4534203941783e-307;
+        uStack_ac = 6.4534203941783e-307;
         ghidra::str::assign((std::string *)(*(int *)((char *)this + 0x34c) + 200),"",0);
       }
       (*(RoomObject **)((char *)this + 0x3a0))->recheckTabs();
-      _uStack_ac = (double)CONCAT44(0x5328cf,uStack_ac);
+      uStack_ac = (double)CONCAT44(0x5328cf,uStack_ac);
       (*(RoomObject **)((char *)this + 0x3a0))->resetTopBars(extraout_CL);
-      _uStack_ac = (double)CONCAT44(0x5328d8,uStack_ac);
+      uStack_ac = (double)CONCAT44(0x5328d8,uStack_ac);
       showTablet(this,4);
       // [seh] local_8 = 0xffffffff;
     }
-    _uStack_ac = (double)CONCAT44(0x5328fd,uStack_ac);
+    uStack_ac = (double)CONCAT44(0x5328fd,uStack_ac);
     cocos2d::Vec3::Vec3(local_28,(Vec3 *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0xa4) + iVar8));
     // [seh] local_8 = 5;
-    _uStack_ac = (double)CONCAT44(&local_6c,0x53291f);
+    uStack_ac = (double)CONCAT44(&local_6c,0x53291f);
     (local_28)->operator*((float)&local_6c);
     // [seh] local_8 = 0xffffffff;
     (local_28)->~Vec3();
@@ -3634,7 +3634,7 @@ LAB_00532767:
     iVar2 = *(int *)(*(Room **)((char *)this + 0x2d4) + 0xa4);
     *(undefined8 *)((char *)this + 0x338) = *(undefined8 *)(iVar2 + 0xc + iVar8);
     *(undefined4 *)((char *)this + 0x340) = *(undefined4 *)(iVar2 + 0x14 + iVar8);
-    _uStack_ac = (double)CONCAT44(0x53297b,uStack_ac);
+    uStack_ac = (double)CONCAT44(0x53297b,uStack_ac);
     pSVar12 = (*(Room **)((char *)this + 0x2d4))->getConsoleInterface(*(int *)((char *)this + 0x348));
     pGVar14 = g_gameData;
     *(ScreenInterface **)((char *)this + 0x354) = pSVar12;
@@ -3645,7 +3645,7 @@ LAB_00532767:
     }
     *(undefined4 *)(pLVar4 + 0x58) = 0;
 LAB_00532a7f:
-    _uStack_ac = (double)CONCAT44(0x532a8f,uStack_ac);
+    uStack_ac = (double)CONCAT44(0x532a8f,uStack_ac);
     (**(code **)(**(int **)((char *)this + 0x364) + 0xb4))();
   }
   if (in_XMM2_Da == 0.0) {
@@ -3658,7 +3658,7 @@ LAB_00532a7f:
   else {
     ((char *)this)[0x344] = (byte)0x1;
   }
-  _uStack_ac = (double)in_XMM2_Da;
+  uStack_ac = (double)in_XMM2_Da;
   dStack_b4 = (double)*(float *)((char *)this + 0x334);
   dStack_bc = (double)*(float *)((char *)this + 0x330);
   debugPrint("RENDER","Moving camera from %f, %f, %f -> %f, %f, %f, taking %f seconds",
@@ -3666,13 +3666,13 @@ LAB_00532a7f:
              (double)*(float *)((char *)this + 0x31c),(double)*(float *)((char *)this + 0x32c));
   if (((param_1 == -1) && (*(int *)((char *)this + 0x3a0) != 0)) &&
      (((char *)this)[0x39d] != (byte)0x0)) {
-    _uStack_ac = 2.69305401048276e-317;
+    uStack_ac = 2.69305401048276e-317;
     hideTablet(this,false);
   }
 LAB_00532c32:
-  _uStack_ac = (double)CONCAT44(*(int *)((char *)this + 0x348),0x532c43);
+  uStack_ac = (double)CONCAT44(*(int *)((char *)this + 0x348),0x532c43);
   pRVar10 = (*(Room **)((char *)this + 0x2d4))->getObjectForScreenID(*(int *)((char *)this + 0x348));
-  _uStack_ac = (double)CONCAT44(pRVar10,0x532c4b);
+  uStack_ac = (double)CONCAT44(pRVar10,0x532c4b);
   setMessageFocus(this,pRVar10);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_18 ^ (uint)&stack0xfffffffc);
@@ -3794,7 +3794,7 @@ void PresentationInterface::addShake(char * param_2)
   float local_2c;
   RakNetGUID *local_28;
   PresentationInterface *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;

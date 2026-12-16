@@ -313,7 +313,7 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   *(undefined4 *)((char *)this + 0x368) = 0;
   *(undefined4 *)((char *)this + 0x36c) = 0;
   *(undefined4 *)((char *)this + 0x370) = 0;
-  _local_14 = CONCAT31(uStack_13,0x1a);
+  local_14 = CONCAT31(uStack_13,0x1a);
   *(undefined4 *)((char *)this + 0x374) = 0;
   *(undefined4 *)((char *)this + 0x378) = 1;
   *(undefined4 *)((char *)this + 0x37c) = 0;
@@ -6127,7 +6127,7 @@ void Ship::detectsWeaponLaunchFiredAtIt(Ship * param_1)
   undefined4 uStack_30;
   undefined8 local_2c;
   uint local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   int local_14;
@@ -6796,7 +6796,7 @@ LAB_00513c72:
     fVar6 = (float)*(double *)((char *)this + 0x28);
     PresentationData::m_lockToShip = true;
     DAT_0065e060 = (float)*(double *)((char *)this + 0x30);
-    _m_mapCenterPoint = fVar6;
+    PresentationData::m_mapCenterPoint.x = fVar6;
     *(undefined4 *)((char *)this + 0x1d0) = 0xffffffff;
     if (PresentationData::m_mapZoomLevel == 0) {
       PresentationData::m_mapZoomLevel = 1;
@@ -7602,7 +7602,7 @@ void Ship::runSensorLogic(float param_1)
   Dice *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -7628,7 +7628,7 @@ void Ship::runSensorLogic(float param_1)
       *(float *)((char *)this + 0x114) = fVar19 - local_48;
       if (fVar19 - local_48 <= 0.0) {
         iVar5 = diceRoll(pDVar4);
-        pcVar17 = rand_exref;
+        pcVar17 = (code *)PTR_rand_005cf2d4;
         *(float *)((char *)this + 0x114) = (float)iVar5;
         uVar6 = rand();
         uVar6 = uVar6 & 0x80000001;
@@ -7646,7 +7646,7 @@ void Ship::runSensorLogic(float param_1)
 LAB_0051562d:
           // [seh] local_8._0_1_ = 0;
           // [seh] local_8._1_3_ = 0;
-          pcVar17 = rand_exref;
+          pcVar17 = (code *)PTR_rand_005cf2d4;
           goto LAB_00515633;
         }
         do {
@@ -7702,7 +7702,7 @@ LAB_005154fa:
         uVar23 = 0;
         puVar12 = local_4c;
         trueAngleToPosition(this);
-        pcVar17 = rand_exref;
+        pcVar17 = (code *)PTR_rand_005cf2d4;
         iVar5 = rand();
         pMVar15 = (MetaGameAction *)
                   (int)((double)(iVar5 % 0x14 + -10) + (double)CONCAT44(uVar23,puVar12));
@@ -8564,7 +8564,7 @@ void Ship::runHazardLogic(float param_1)
   char *pcVar9;
   Sound SVar10;
   int iVar11;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   

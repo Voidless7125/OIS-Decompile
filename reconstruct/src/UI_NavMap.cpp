@@ -160,8 +160,8 @@ UI_NavMap::~UI_NavMap()
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
   piVar2 = DAT_0065dab8;
-  piVar10 = _s_navMaps;
-  if (_s_navMaps != DAT_0065dab8) {
+  piVar10 = (UI_NavMap **)&s_navMaps;
+  if ((UI_NavMap **)&s_navMaps != DAT_0065dab8) {
     do {
       if ((UI_NavMap *)*piVar10 == this) break;
       piVar10 = piVar10 + 1;
@@ -598,15 +598,15 @@ void UI_NavMap::render()
   float fStack_d4;
   float fStack_d0;
   float fStack_b8;
-  // [seh] undefined4 *puStack_a4;
+  undefined4 *puStack_a4;  // restored: was [seh]
   undefined4 uStack_a0;
-  // [seh] undefined4 *puStack_90;
+  undefined4 *puStack_90;  // restored: was [seh]
   undefined4 uStack_8c;
-  // [seh] undefined4 *puStack_7c;
+  undefined4 *puStack_7c;  // restored: was [seh]
   undefined4 uStack_78;
-  // [seh] undefined4 *puStack_68;
+  undefined4 *puStack_68;  // restored: was [seh]
   undefined4 uStack_64;
-  // [seh] undefined4 *puStack_54;
+  undefined4 *puStack_54;  // restored: was [seh]
   undefined4 uStack_50;
   undefined4 uStack_4c;
   undefined4 uStack_48;
@@ -1245,7 +1245,7 @@ LAB_00577548:
   else {
     PresentationData::m_tabletMapSelectedSector = *piVar3;
     PresentationData::m_tabletMapZoomLevel = 3;
-    _m_tabletMapCenterPoint = 0;
+    PresentationData::m_tabletMapCenterPoint.x = 0;
     DAT_0065e058 = 0;
   }
   // [seh] local_8 = 1;
@@ -1805,7 +1805,7 @@ void UI_NavMap::specialDataCheckFunction(float param_1)
           if (((char *)this)[0x45d] == (byte)0x0) {
             if (PresentationData::m_lockToShip != false) {
               PresentationData::m_lockToShip = false;
-              _m_mapCenterPoint = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
+              PresentationData::m_mapCenterPoint.x = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
               DAT_0065e060 = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x30);
               fVar3 = *(float *)((char *)this + 0x44c);
             }
@@ -1815,12 +1815,12 @@ void UI_NavMap::specialDataCheckFunction(float param_1)
             else {
               fVar4 = 8.0;
             }
-            _m_mapCenterPoint = fVar4 * fVar3 + _m_mapCenterPoint;
+            PresentationData::m_mapCenterPoint.x = fVar4 * fVar3 + PresentationData::m_mapCenterPoint.x;
           }
           else {
             if (PresentationData::m_tabletLockToShip != false) {
               PresentationData::m_tabletLockToShip = false;
-              _m_tabletMapCenterPoint = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
+              PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
               DAT_0065e058 = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x30);
               fVar3 = *(float *)((char *)this + 0x44c);
             }
@@ -1830,7 +1830,7 @@ void UI_NavMap::specialDataCheckFunction(float param_1)
             else {
               fVar4 = 8.0;
             }
-            _m_tabletMapCenterPoint = fVar4 * fVar3 + _m_tabletMapCenterPoint;
+            PresentationData::m_tabletMapCenterPoint.x = fVar4 * fVar3 + PresentationData::m_tabletMapCenterPoint.x;
           }
           **(undefined1 **)((char *)this + 0x288) = 1;
         }
@@ -1839,7 +1839,7 @@ void UI_NavMap::specialDataCheckFunction(float param_1)
           if (((char *)this)[0x45d] == (byte)0x0) {
             if (PresentationData::m_lockToShip != false) {
               PresentationData::m_lockToShip = false;
-              _m_mapCenterPoint = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
+              PresentationData::m_mapCenterPoint.x = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
               DAT_0065e060 = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x30);
               fVar3 = *(float *)((char *)this + 0x450);
             }
@@ -1851,7 +1851,7 @@ void UI_NavMap::specialDataCheckFunction(float param_1)
           else {
             if (PresentationData::m_tabletLockToShip != false) {
               PresentationData::m_tabletLockToShip = false;
-              _m_tabletMapCenterPoint = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
+              PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
               DAT_0065e058 = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x30);
               fVar3 = *(float *)((char *)this + 0x450);
             }
@@ -2286,7 +2286,7 @@ void UI_NavMap::centreOfMap()
       operator_delete(pvVar3,pnVar4);
     }
 LAB_005792aa:
-    *in_stack_00000004 = _m_mapCenterPoint;
+    *in_stack_00000004 = PresentationData::m_mapCenterPoint.x;
     in_stack_00000004[1] = DAT_0065e060;
     return;
   }
@@ -2571,7 +2571,7 @@ void UI_NavMap::renderDetectionCone(SensorData * param_1, NM_MapObject * param_2
   else {
     if (param_1[0x45] == (byte)0x0) {
 switchD_0057999c_caseD_1:
-      pcVar13 = YELLOW_exref;
+      pcVar13 = (code *)PTR_YELLOW_005cf704;
 LAB_00579a28:
       (**(code **)(**(int **)(pNVar3 + 0x28) + 0x25c))(pcVar13);
       goto switchD_0057999c_default;
@@ -2580,9 +2580,9 @@ LAB_00579a28:
     case 0:
       iVar2 = *(int *)(param_1 + 0xdc);
       if (iVar2 != 0) {
-        pcVar13 = GREEN_exref;
-        if (((iVar2 != 1) && (pcVar13 = RED_exref, iVar2 != 2)) &&
-           (pcVar13 = YELLOW_exref, iVar2 != 3)) goto switchD_0057999c_default;
+        pcVar13 = (code *)PTR_GREEN_005cf6f4;
+        if (((iVar2 != 1) && (pcVar13 = (code *)PTR_RED_005cf6f8, iVar2 != 2)) &&
+           (pcVar13 = (code *)PTR_YELLOW_005cf704, iVar2 != 3)) goto switchD_0057999c_default;
         goto LAB_00579a28;
       }
       uVar12 = 0xd0;
@@ -2594,7 +2594,7 @@ LAB_00579a28:
     case 2:
       goto switchD_0057999c_caseD_1;
     case 3:
-      pcVar13 = ORANGE_exref;
+      pcVar13 = (code *)PTR_ORANGE_005cf700;
       goto LAB_00579a28;
     case 4:
     case 5:
@@ -3369,7 +3369,7 @@ void UI_NavMap::renderSector()
   Vec2 *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005cb6c4;
@@ -3702,7 +3702,7 @@ LAB_0057b953:
     } while (local_64 < (UIText *)(*(int *)(pSVar13 + 0x88) - iVar21 >> 2));
   }
   pSVar9 = ghidra::any_singleton();
-  pcVar31 = Color3B_exref;
+  pcVar31 = (code *)PTR_Color3B_005cf468;
   if (pSVar9[0x285] != (byte)0x0) {
     iVar21 = *(int *)(pSVar13 + 0xa8);
     local_68 = pSVar13 + 0xa8;
@@ -4051,7 +4051,7 @@ LAB_0057b953:
     local_60 = (UIText *)(pSVar13 + 0xb4);
     local_64 = (UIText *)0x0;
     uVar18 = ghidra::lib::vector__size((ghidra::vector *)local_60);
-    pcVar31 = Color3B_exref;
+    pcVar31 = (code *)PTR_Color3B_005cf468;
     if (uVar18 != 0) {
       do {
         ghidra::str::ctor

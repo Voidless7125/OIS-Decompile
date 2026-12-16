@@ -48,7 +48,7 @@ void V9::loadFogOfWarState(_iobuf * param_1)
   // [seh] ExceptionList = &local_10;
   local_14 = in_ECX;
   (*(Ship **)(g_gameData + 0xd0))->removeAllFog();
-  pcVar11 = fread_exref;
+  pcVar11 = (code *)PTR_fread_005cf288;
   local_18 = 0;
   fread(&local_18,4,1,in_ECX);
   debugPrint("SAVEHANDLER","Loading in %d sectors worth of fog",local_18);
@@ -88,7 +88,7 @@ void V9::loadFogOfWarState(_iobuf * param_1)
               fread(local_40,4,1,local_14);
               fread(pAVar1,4,1,local_14);
               _File = local_14;
-              pcVar11 = fread_exref;
+              pcVar11 = (code *)PTR_fread_005cf288;
               fread(_DstBuf,4,1,local_14);
               fread(_DstBuf_00,4,1,_File);
               pAVar1 = local_38;
@@ -857,7 +857,7 @@ void V9::loadPlayerContracts(_iobuf * param_1)
   pFVar5 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
   (pFVar5)->setFlag();
-  pcVar11 = fread_exref;
+  pcVar11 = (code *)PTR_fread_005cf288;
   local_4c = 0;
   fread(&local_45,1,1,in_ECX);
   do {
@@ -875,7 +875,7 @@ void V9::loadPlayerContracts(_iobuf * param_1)
     ghidra::str::ctor((std::string *)&uStack_84,(std::string *)local_44);
     local_50 = GameData::getSpaceStation();
     if ((local_50 == (SpaceStation *)0x0) ||
-       (iVar10 = *(int *)(local_50 + 0x398), pcVar11 = fread_exref, iVar10 == 0)) {
+       (iVar10 = *(int *)(local_50 + 0x398), pcVar11 = (code *)PTR_fread_005cf288, iVar10 == 0)) {
       debugPrint("SAVEHANDLER","Error: invalid tradelocation \'%s\' for contract loaded.");
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
       if (0xf < local_18) {
@@ -939,7 +939,7 @@ void V9::loadPlayerContracts(_iobuf * param_1)
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (char ***)((uint)local_2c[0] & 0xffffff00);
-      pcVar11 = fread_exref;
+      pcVar11 = (code *)PTR_fread_005cf288;
       if (0xf < local_30) {
         pnVar7 = (nothrow_t *)(local_30 + 1);
         pvVar8 = local_44[0];
@@ -953,7 +953,7 @@ LAB_004c702b:
           }
         }
         operator_delete(pvVar8,pnVar7);
-        pcVar11 = fread_exref;
+        pcVar11 = (code *)PTR_fread_005cf288;
       }
     }
     (*pcVar11)();
@@ -1253,7 +1253,7 @@ void V9::loadShips(_iobuf * param_1)
   SaveHandler::readLengthString(p_Var3);
   // [seh] local_8._0_1_ = 1;
   SaveHandler::readLengthString(p_Var3);
-  pcVar19 = fread_exref;
+  pcVar19 = (code *)PTR_fread_005cf288;
   // [seh] local_8._0_1_ = 2;
   fread(&local_b4,8,1,in_ECX);
   uVar21 = 0;
@@ -1349,7 +1349,7 @@ LAB_004c75f9:
         debugPrint("SAVEHANDLER","  Console damage loaded for: %s");
         local_7c = local_7c + 1;
         this_00 = local_80;
-        pcVar19 = fread_exref;
+        pcVar19 = (code *)PTR_fread_005cf288;
       } while ((int)local_7c < local_94);
     }
     (*pcVar19)();
@@ -1458,7 +1458,7 @@ LAB_004c79a7:
         local_1c = 0;
         local_18 = 0xf;
         local_2c[0] = (ghidra::vector *)((uint)local_2c[0] & 0xffffff00);
-        pcVar19 = fread_exref;
+        pcVar19 = (code *)PTR_fread_005cf288;
       }
     }
     pGVar2 = g_gameData;

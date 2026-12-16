@@ -152,7 +152,7 @@ void UI_SelectTray::render()
   int iVar12;
   int iVar13;
   undefined4 uVar14;
-  // [seh] undefined4 *puStack_84;
+  undefined4 *puStack_84;  // restored: was [seh]
   char *pcVar15;
   Size local_48 [4];
   char *local_44;

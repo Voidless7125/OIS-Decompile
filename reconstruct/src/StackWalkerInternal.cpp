@@ -125,7 +125,7 @@ int StackWalkerInternal::Init(char * param_1)
          ))) && ((*(int *)((char *)this + 0x38) != 0 &&
                  ((*(int *)((char *)this + 0x3c) != 0 && (*(int *)((char *)this + 0x30) != 0)))))) {
       if (param_1 != (char *)0x0) {
-        pcVar4 = _strdup(param_1);
+        pcVar4 = strdup(param_1);  // _strdup -> strdup
         *(char **)((char *)this + 0xc) = pcVar4;
         pcVar5 = *(code **)((char *)this + 0x2c);
       }

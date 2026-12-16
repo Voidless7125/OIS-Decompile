@@ -198,7 +198,7 @@ LAB_00595e5d:
   local_65c = (code *)0x0;
   local_658 = (code *)0x0;
   local_640[2] = (wchar_t *)0x224;
-  pcVar6 = GetProcAddress_exref;
+  pcVar6 = (code *)PTR_GetProcAddress_005cf084;
   do {
     hLibModule = LoadLibraryW(local_640[uVar9]);
     local_654 = hLibModule;
@@ -210,7 +210,7 @@ LAB_00595e5d:
       break;
       FreeLibrary(hLibModule);
       local_654 = (HMODULE)0x0;
-      pcVar6 = GetProcAddress_exref;
+      pcVar6 = (code *)PTR_GetProcAddress_005cf084;
     }
     uVar9 = uVar9 + 1;
     hLibModule = local_654;

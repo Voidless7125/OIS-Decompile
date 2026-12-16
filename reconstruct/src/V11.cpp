@@ -844,7 +844,7 @@ void V11::loadShips(_iobuf * param_1)
   SaveHandler::readLengthString(p_Var4);
   // [seh] local_8._0_1_ = 1;
   SaveHandler::readLengthString(p_Var4);
-  pcVar17 = fread_exref;
+  pcVar17 = (code *)PTR_fread_005cf288;
   // [seh] local_8._0_1_ = 2;
   fread(&local_b4,8,1,in_ECX);
   uVar22 = 0;
@@ -940,7 +940,7 @@ LAB_004c8839:
       debugPrint("SAVEHANDLER","  Console damage loaded for: %s");
       local_7c = local_7c + 1;
       this_00 = local_80;
-      pcVar17 = fread_exref;
+      pcVar17 = (code *)PTR_fread_005cf288;
     } while ((int)local_7c < local_94);
   }
   (*pcVar17)();
@@ -1540,7 +1540,7 @@ LAB_004c9b7d:
           local_14 = 6;
           uStack_148 = 0x4c9d06;
           local_c4 = (AnimationFrames *)new ((void *)(pSVar8)) Ship();
-          _local_14 = CONCAT31(uStack_13,5);
+          local_14 = CONCAT31(uStack_13,5);
           local_bc = (Contract *)local_c4;
           pNVar14 = ghidra::any_singleton();
           pbVar15 = *(std::string **)(pNVar14 + 0x88);
@@ -1558,7 +1558,7 @@ LAB_004c9b7d:
                     ((std::string *)&stack0xfffffedc,(std::string *)local_84);
           local_14 = 9;
           pNVar14 = ghidra::any_singleton();
-          _local_14 = CONCAT31(uStack_13,5);
+          local_14 = CONCAT31(uStack_13,5);
           (pNVar14)->addRego();
           ghidra::str::ctor
                     ((std::string *)&stack0xfffffedc,(std::string *)local_9c);

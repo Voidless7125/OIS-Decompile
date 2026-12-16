@@ -360,7 +360,7 @@ void SpaceStation::regenerateExtras()
   undefined4 local_2c;
   uint local_28;
   ExtraSpawned *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -1066,7 +1066,7 @@ void SpaceStation::populatePassengers()
   }
   else {
     pPVar11 = (PassengerInstance *)0x0;
-    pcVar14 = rand_exref;
+    pcVar14 = (code *)PTR_rand_005cf2d4;
     if (uVar5 < 4) {
       debugPrint("WORLD","Not enough valid passengers, or just enough. Spawning all %d.");
       pSVar3 = local_14;
@@ -1139,11 +1139,11 @@ void SpaceStation::populatePassengers()
           uStack_60 = 0x51ca39;
           local_1c = pAVar6;
           debugPrint("WORLD","Passenger \'%s\' is waiting at %s.");
-          pcVar14 = rand_exref;
+          pcVar14 = (code *)PTR_rand_005cf2d4;
           ppAVar1 = *(AnimationFrames ***)(pSVar3 + 0x40c);
           if (*(AnimationFrames ***)(pSVar3 + 0x410) == ppAVar1) {
             ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pSVar3 + 0x408),ppAVar1,&local_28);
-            pcVar14 = rand_exref;
+            pcVar14 = (code *)PTR_rand_005cf2d4;
           }
           else {
             *ppAVar1 = local_18;

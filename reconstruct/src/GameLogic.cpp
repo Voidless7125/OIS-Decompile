@@ -245,7 +245,7 @@ GameLogic::GameLogic()
   *(undefined4 *)((char *)this + 0xfc) = 1;
   ghidra::str::assign((std::string *)((char *)this + 0x100),"Leo",3);
   debugPrint("","");
-  _Var8 = _time64((__time64_t *)0x0);
+  _Var8 = time((time_t *)0x0);  // _time64 -> time
   uStack_58 = 0x404b4d;
   srand((uint)_Var8);
   local_14 = (GameLogic *)local_5c;
@@ -1303,7 +1303,7 @@ void GameLogic::initialiseScenario()
   if ((bVar6) && (pbVar24 != &OISConfiguration::scenario)) {
     pbVar8 = &OISConfiguration::scenario;
     if (0xf < DAT_006577ac) {
-      pbVar8 = _scenario;
+      pbVar8 = (char *)&scenario;
     }
     ghidra::str::assign(pbVar24,(char *)pbVar8,DAT_006577a8);
   }
@@ -2222,7 +2222,7 @@ void GameLogic::addSyntheticInstances()
   undefined4 local_2c;
   uint local_28;
   char *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -3995,10 +3995,10 @@ LAB_00409c2e:
     pCVar1 = (CargoHold *)(&startLocationMap + *(int *)(local_64 + 0xfc));
     local_40 = (double)CONCAT44(pCVar1,(uint)local_40);
     this_03 = (ghidra::lib::_Tree_comp_alloc_t *)local_64;
-    if ((*(CargoHold **)(_startStationsPersector + 4))[0xd] == (byte)0x0) {
+    if ((*(CargoHold **)((int *)&startStationsPersector + 4))[0xd] == (byte)0x0) {
       this_03 = *(ghidra::lib::_Tree_comp_alloc_t **)pCVar1;
-      pCVar14 = *(CargoHold **)(_startStationsPersector + 4);
-      pCVar36 = _startStationsPersector;
+      pCVar14 = *(CargoHold **)((int *)&startStationsPersector + 4);
+      pCVar36 = (int *)&startStationsPersector;
       do {
         if (*(int *)(pCVar14 + 0x10) < (int)this_03) {
           pCVar15 = *(CargoHold **)(pCVar14 + 8);
@@ -4009,7 +4009,7 @@ LAB_00409c2e:
         }
         pCVar14 = pCVar15;
       } while (pCVar15[0xd] == (byte)0x0);
-      if ((pCVar36 == _startStationsPersector) || ((int)this_03 < *(int *)(pCVar36 + 0x10)))
+      if ((pCVar36 == (int *)&startStationsPersector) || ((int)this_03 < *(int *)(pCVar36 + 0x10)))
       goto LAB_0040a0b2;
     }
     else {
@@ -5200,7 +5200,7 @@ void GameLogic::runStateCheckLogic()
   std::string abStack_48 [4];
   undefined4 uStack_44;
   uint local_18;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
@@ -6732,7 +6732,7 @@ LAB_0040dda5:
         uVar14 = (int)ppAVar13 - (int)local_4c;
         local_28._4_4_ = (int)uVar14 >> 2;
         debugPrint("GAME","Possible entry points: %d");
-        pcVar16 = rand_exref;
+        pcVar16 = (code *)PTR_rand_005cf2d4;
         if (uVar14 < 4) {
           debugPrint("ERROR","ERROR: No jump point found for quadrant %s");
           iVar7 = piVar15[0x2e];
@@ -6740,7 +6740,7 @@ LAB_0040dda5:
           iVar5 = rand();
           iVar5 = iVar5 % ((iVar7 - iVar3 >> 2) + -1);
           pvVar6 = (void *)piVar15[0x2d];
-          pcVar16 = rand_exref;
+          pcVar16 = (code *)PTR_rand_005cf2d4;
         }
         else {
           iVar5 = rand();
@@ -7496,7 +7496,7 @@ void GameLogic::addExplosionSensorData(undefined4 param_1_00, undefined4 param_1
   void *local_3c [5];
   uint local_28;
   float local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   int local_14;
@@ -8393,7 +8393,7 @@ void GameLogic::writeObituary()
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   pGVar1 = g_gameLogic;
@@ -9668,7 +9668,7 @@ void GameLogic::getCurrentPlayersAndShips()
   undefined4 local_2c;
   uint local_28;
   char *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   int local_14;
@@ -9903,7 +9903,7 @@ bool GameLogic::canTakeShip()
         iVar1 = *piVar10;
         pbVar6 = &OISConfiguration::username;
         if (0xf < DAT_006577c4) {
-          pbVar6 = _username;
+          pbVar6 = (char *)&username;
         }
         uStack_68 = 0x41246e;
         bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar6,DAT_006577c0,pcVar4,unaff_EDI);

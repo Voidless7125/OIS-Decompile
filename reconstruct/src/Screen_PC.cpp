@@ -27,7 +27,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   CommsCommand *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005c8553;
@@ -79,7 +79,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   ghidra::str::assign(local_12c,"MAIL",4);
   // [seh] local_8 = 2;
   paVar2 = (ghidra::lib::allocator_t *)new ((void *)(local_90)) CommsCommand();
-  _local_8 = CONCAT31(uStack_7,6);
+  local_8 = CONCAT31(uStack_7,6);
   if (*(CommsCommand **)((char *)this + 0x4c) == *(CommsCommand **)((char *)this + 0x48)) {
     uStack_c4 = 0x546f78;
     ghidra::lib::vector___Emplace_reallocate
@@ -108,7 +108,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   ghidra::str::assign(local_12c,"NEWS",4);
   // [seh] local_8 = 2;
   paVar2 = (ghidra::lib::allocator_t *)new ((void *)(local_90)) CommsCommand();
-  _local_8 = CONCAT31(uStack_7,10);
+  local_8 = CONCAT31(uStack_7,10);
   if (*(CommsCommand **)((char *)this + 0x4c) == *(CommsCommand **)((char *)this + 0x48)) {
     uStack_c4 = 0x54706a;
     ghidra::lib::vector___Emplace_reallocate
@@ -137,7 +137,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   ghidra::str::assign(local_12c,"DEL",3);
   // [seh] local_8 = 2;
   paVar2 = (ghidra::lib::allocator_t *)new ((void *)(local_90)) CommsCommand();
-  _local_8 = CONCAT31(uStack_7,0xe);
+  local_8 = CONCAT31(uStack_7,0xe);
   if (*(CommsCommand **)((char *)this + 0x4c) == *(CommsCommand **)((char *)this + 0x48)) {
     uStack_c4 = 0x54715c;
     ghidra::lib::vector___Emplace_reallocate
@@ -166,7 +166,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   ghidra::str::assign(local_12c,"DIR",3);
   // [seh] local_8 = 2;
   paVar2 = (ghidra::lib::allocator_t *)new ((void *)(local_90)) CommsCommand();
-  _local_8 = CONCAT31(uStack_7,0x12);
+  local_8 = CONCAT31(uStack_7,0x12);
   if (*(CommsCommand **)((char *)this + 0x4c) == *(CommsCommand **)((char *)this + 0x48)) {
     uStack_c4 = 0x54724e;
     ghidra::lib::vector___Emplace_reallocate
@@ -195,7 +195,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   ghidra::str::assign(local_12c,"VIEW",4);
   // [seh] local_8 = 2;
   paVar2 = (ghidra::lib::allocator_t *)new ((void *)(local_90)) CommsCommand();
-  _local_8 = CONCAT31(uStack_7,0x16);
+  local_8 = CONCAT31(uStack_7,0x16);
   if (*(CommsCommand **)((char *)this + 0x4c) == *(CommsCommand **)((char *)this + 0x48)) {
     uStack_c4 = 0x547340;
     ghidra::lib::vector___Emplace_reallocate
@@ -599,7 +599,7 @@ void Screen_PC::executeCommand(char * param_2)
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] puStack_c = &DAT_005c8660;
   // [seh] local_10 = ExceptionList;

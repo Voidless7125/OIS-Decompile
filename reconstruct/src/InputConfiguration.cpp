@@ -1655,7 +1655,7 @@ void InputConfiguration::populateInputConfig(ghidra::vector * param_1)
   *(ListData **)(param_1 + 4) = this_00;
   iVar4 = *(int *)(local_7c + 0xc);
   local_80 = 0;
-  pcVar9 = Color3B_exref;
+  pcVar9 = (code *)PTR_Color3B_005cf468;
   if (*(int *)(local_7c + 0x10) - iVar4 >> 2 != 0) {
     do {
       local_9c = local_80 * 4;
@@ -1675,7 +1675,7 @@ void InputConfiguration::populateInputConfig(ghidra::vector * param_1)
             if (*(int *)*piVar3 == iVar4) {
               ghidra::str::ctor
                         ((std::string *)local_98,(std::string *)((int *)*piVar3 + 1));
-              pcVar9 = Color3B_exref;
+              pcVar9 = (code *)PTR_Color3B_005cf468;
               goto LAB_00528a02;
             }
             uVar5 = uVar5 + 1;
@@ -1686,7 +1686,7 @@ void InputConfiguration::populateInputConfig(ghidra::vector * param_1)
         local_84 = 0xf;
         local_98[0] = (void *)((uint)local_98[0]._1_3_ << 8);
         ghidra::str::assign((std::string *)local_98,"ERROR",5);
-        pcVar9 = Color3B_exref;
+        pcVar9 = (code *)PTR_Color3B_005cf468;
       }
 LAB_00528a02:
       // [seh] local_8 = 0;

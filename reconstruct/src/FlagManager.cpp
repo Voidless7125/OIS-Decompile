@@ -272,7 +272,7 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
   int local_2c;
   uint local_28;
   uint local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   int local_14;

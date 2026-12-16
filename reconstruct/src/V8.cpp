@@ -1343,7 +1343,7 @@ void V8::loadShips(_iobuf * param_1)
   SaveHandler::readLengthString(p_Var3);
   // [seh] local_8._0_1_ = 1;
   SaveHandler::readLengthString(p_Var3);
-  pcVar18 = fread_exref;
+  pcVar18 = (code *)PTR_fread_005cf288;
   // [seh] local_8._0_1_ = 2;
   fread(&local_b4,8,1,in_ECX);
   uVar19 = 0;
@@ -1427,7 +1427,7 @@ LAB_004c5da8:
         debugPrint("SAVEHANDLER","  Console damage loaded for: %s");
         iVar17 = iVar17 + 1;
         this_ = local_80;
-        pcVar18 = fread_exref;
+        pcVar18 = (code *)PTR_fread_005cf288;
       } while (iVar17 < local_94);
     }
     (*pcVar18)();
@@ -1531,7 +1531,7 @@ LAB_004c611d:
         local_1c = 0;
         local_18 = 0xf;
         local_2c[0] = (undefined4 ****)((uint)local_2c[0] & 0xffffff00);
-        pcVar18 = fread_exref;
+        pcVar18 = (code *)PTR_fread_005cf288;
       }
     }
     pGVar2 = g_gameData;
@@ -1679,7 +1679,7 @@ ShipModule * V8::readShipModule(_iobuf * param_1)
   // [cookie] local_14 = (_iobuf *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   SaveHandler::readLengthString(local_14);
-  pcVar11 = fread_exref;
+  pcVar11 = (code *)PTR_fread_005cf288;
   // [seh] local_8 = 0;
   fread(&local_2d,1,1,in_ECX);
   fread(local_4c,4,1,in_ECX);
@@ -1707,7 +1707,7 @@ ShipModule * V8::readShipModule(_iobuf * param_1)
         pGVar1 = g_gameData;
         uVar6 = 0;
         *local_44 = 0x42c80000;
-        pcVar11 = fread_exref;
+        pcVar11 = (code *)PTR_fread_005cf288;
         uVar10 = *(int *)(pGVar1 + 4) - *(int *)pGVar1 >> 2;
         if (uVar10 != 0) {
           local_40 = *(undefined4 **)pGVar1;
@@ -1738,7 +1738,7 @@ LAB_004c651a:
         pGVar1 = g_gameData;
         uVar6 = 0;
         *local_44 = 0x42c80000;
-        pcVar11 = fread_exref;
+        pcVar11 = (code *)PTR_fread_005cf288;
         uVar10 = *(int *)(pGVar1 + 4) - *(int *)pGVar1 >> 2;
         if (uVar10 != 0) {
           local_38 = *(ShipModule **)pGVar1;

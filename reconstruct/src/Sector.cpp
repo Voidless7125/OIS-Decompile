@@ -310,7 +310,7 @@ StellarObject * Sector::getStellarObjectNear()
   float local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005c489c;
@@ -341,7 +341,7 @@ LAB_0052121c:
         if (pSVar5 != (StellarObject *)0x0) {
           local_30 = (float)*(double *)(pSVar5 + 0x20);
           local_2c = (float)*(double *)(pSVar5 + 0x28);
-          _local_8 = CONCAT31(uStack_7,2);
+          local_8 = CONCAT31(uStack_7,2);
           bVar1 = true;
           local_14 = 1.4013e-45;
           fVar6 = ((Vec2 *)&local_30)->getDistanceSq(*(Vec2 *)&stack0x00000004);
@@ -638,7 +638,7 @@ Ship * Sector::getShipClosestTo(int param_2)
   undefined4 local_20;
   float local_1c;
   Ship *local_18;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
@@ -727,7 +727,7 @@ Ship * Sector::getSpaceStationClosestTo()
   undefined4 local_1c;
   float local_18;
   Ship *local_14;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
@@ -1126,7 +1126,7 @@ void Sector::setNewBounties()
   local_4c = 0;
   local_5c = local_3c;
   if (0 < local_50) {
-    local_40 = rand_exref;
+    local_40 = (code *)PTR_rand_005cf2d4;
     do {
       iVar19 = (int)ppAVar21 - (int)local_3c >> 2;
       if (iVar19 == 0) break;

@@ -24,7 +24,7 @@ Destination::Destination(undefined4 param_2, undefined4 param_3, void * param_4)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005c41c5;
@@ -38,7 +38,7 @@ Destination::Destination(undefined4 param_2, undefined4 param_3, void * param_4)
   this_00 = (std::string *)((char *)this + 8);
   local_14 = uVar5;
   ghidra::str::ctor(this_00,(std::string *)&param_4);
-  _local_8 = CONCAT31(uStack_7,3);
+  local_8 = CONCAT31(uStack_7,3);
   ((char *)this)[0x20] = (byte)0x0;
   if ((*(float *)this == -9999.0) && (*(float *)((char *)this + 4) == -9999.0)) {
     bVar4 = cc_assert_script_compatible("Invalid destination for ship.");

@@ -18,7 +18,7 @@ GameData::GameData()
   undefined4 local_38;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005bd775;
@@ -165,12 +165,12 @@ GameData::GameData()
   *(undefined4 *)((char *)this + 0x26c) = 0;
   *(undefined4 *)((char *)this + 0x270) = 0xf;
   ((char *)this)[0x25c] = (byte)0x0;
-  _local_8 = CONCAT31(uStack_7,0x1d);
+  local_8 = CONCAT31(uStack_7,0x1d);
   *(undefined4 *)((char *)this + 0x274) = 0;
   if ((std::string *)((char *)this + 0xb4) != &OISConfiguration::scenario) {
     pbVar5 = &OISConfiguration::scenario;
     if (0xf < DAT_006577ac) {
-      pbVar5 = _scenario;
+      pbVar5 = (char *)&scenario;
     }
     local_38 = 0x4a6aec;
     ghidra::str::assign((std::string *)((char *)this + 0xb4),(char *)pbVar5,DAT_006577a8);
@@ -1168,7 +1168,7 @@ GameCharacter * GameData::getCharacterAtSpawnPoint(undefined4 param_1, char * pa
   std::string abStack_5c [12];
   undefined4 uStack_50;
   GameCharacter *local_14;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
