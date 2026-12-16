@@ -1137,7 +1137,7 @@ bool ShipInterface::doDeactivateEMCONMode(Ship * param_1, int param_2, int param
     (pSVar1)->playSound(pSVar4, SVar5, iVar7);
     iVar7 = *(int *)(param_1 + 0x40);
     uVar3 = 0;
-    param_1[0xe4] = (byte)0x0;
+    ((byte *)(param_1))[0xe4] = 0;
     if (*(int *)(iVar7 + 0x40) - *(int *)(iVar7 + 0x3c) >> 2 != 0) {
       do {
         (*(ShipModule **)(*(int *)(iVar7 + 0x3c) + uVar3 * 4))->connect(param_1);
@@ -3082,7 +3082,7 @@ bool ShipInterface::doTutorialJump(Ship * param_1, int param_2, int param_3, int
   if (!bVar1) {
     *(undefined4 *)(pPVar4 + 0x3c4) = 0;
     *(undefined4 *)(pPVar4 + 0x3c8) = 0x40000000;
-    pPVar4[0x3c0] = (byte)0x1;
+    ((byte *)(pPVar4))[0x3c0] = 1;
   }
   ghidra::str::ctor(local_40,(std::string *)(param_1 + 0x238));
   // [seh] local_8 = 4;
@@ -3867,11 +3867,11 @@ bool ShipInterface::doUndock(Ship * param_1, int param_2, int param_3, int param
               if (*(char *)(*(int *)(*(int *)(this_ + *(int *)((char *)this_ + 0x388) * 4 + 0x624) + 0x180) +
                            0x59) == '\0') {
                 if (g_gameLogic[0x73] != (byte)0x0) {
-                  g_gameLogic[0x73] = (byte)0x0;
+                  ((byte *)(g_gameLogic))[0x73] = 0;
                 }
               }
               else if (g_gameLogic[0x73] == (byte)0x0) {
-                g_gameLogic[0x73] = (byte)0x1;
+                ((byte *)(g_gameLogic))[0x73] = 1;
               }
             }
             break;
@@ -5364,7 +5364,7 @@ bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int pa
     ghidra::str::assign((std::string *)&stack0xffffff9c,"",0);
     local_14 = local_7c;
     // [seh] local_8 = 2;
-    local_7c[0] = (byte)0x0;
+    *(byte *)&(local_7c[0]) = 0;
     uStack_88 = 0x4e53ed;
     ghidra::str::assign((std::string *)local_7c,"sos_sent",8);
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
@@ -5374,7 +5374,7 @@ bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int pa
     Analytics::logEvent();
     this_00 = extraout_ECX_00;
   }
-  param_1[0x318] = (byte)0x1;
+  ((byte *)(param_1))[0x318] = 1;
   local_18 = (this_00)->getNearestTowLocation();
   if (local_18 == (SpaceStation *)0x0) {
     iVar2 = -1;
@@ -5446,7 +5446,7 @@ bool ShipInterface::doTurnOffSOS(Ship * param_1, int param_2, int param_3, int p
   pSVar1 = param_1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(pSVar1, SVar2, iVar3);
-  param_1[0x318] = (byte)0x0;
+  ((byte *)(param_1))[0x318] = 0;
   return false;
 }
 
@@ -5728,7 +5728,7 @@ bool ShipInterface::doCommsTurnOnAuto(Ship * param_1, int param_2, int param_3, 
   if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x1c) != (int *)0x0)) {
     cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x1c) + 0x10))(0);
     if (cVar1 != '\0') {
-      param_1[0x15c] = (byte)0x1;
+      ((byte *)(param_1))[0x15c] = 1;
       if (*(float *)(param_1 + 0x160) == -1.0) {
         *(undefined4 *)(param_1 + 0x164) = 0x43340000;
       }
@@ -5758,7 +5758,7 @@ bool ShipInterface::doCommsTurnOffAuto(Ship * param_1, int param_2, int param_3,
     if (cVar1 != '\0') {
       iVar3 = -1;
       SVar2 = 9;
-      param_1[0x15c] = (byte)0x0;
+      ((byte *)(param_1))[0x15c] = 0;
       *(undefined1 **)(param_1 + 0x164) = &DAT_bf800000;
       this_ = ghidra::any_singleton();
       (this_)->playSound(param_1, SVar2, iVar3);
@@ -6300,7 +6300,7 @@ LAB_004e645f:
     ghidra::str::assign((std::string *)&stack0xffffff7c,"",0);
     local_38 = local_9c;
     // [seh] local_8 = 5;
-    local_9c[0] = (byte)0x0;
+    *(byte *)&(local_9c[0]) = 0;
     uStack_a8 = 0x4e677b;
     ghidra::str::assign((std::string *)local_9c,"cargo_jettisons",0xf);
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
@@ -8213,7 +8213,7 @@ bool ShipInterface::doTurnOnShip(Ship * param_1, int param_2, int param_3, int p
   int iVar4;
   
   if ((param_1 != (Ship *)0x0) && (param_1[0xd0] == (byte)0x0)) {
-    param_1[0xd0] = (byte)0x1;
+    ((byte *)(param_1))[0xd0] = 1;
     (*(SystemManager **)(param_1 + 0x40))->resetHardware(100);
     iVar4 = -1;
     SVar3 = 8;
@@ -8244,7 +8244,7 @@ bool ShipInterface::doTurnOffShip(Ship * param_1, int param_2, int param_3, int 
   }
   iVar2 = -1;
   SVar1 = 9;
-  param_1[0xd0] = (byte)0x0;
+  ((byte *)(param_1))[0xd0] = 0;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
   return true;
@@ -8382,7 +8382,7 @@ bool ShipInterface::doSensorSetNavAndSensorLinked(Ship * param_1, int param_2, i
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("DETAIL","%s: set nav and sensor linked.",pSVar1);
-  param_1[0x1b0] = (byte)0x1;
+  ((byte *)(param_1))[0x1b0] = 1;
   iVar3 = -1;
   SVar2 = 8;
   this_ = ghidra::any_singleton();
@@ -8406,7 +8406,7 @@ bool ShipInterface::doSensorUnsetNavAndSensorLinked(Ship * param_1, int param_2,
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("DETAIL","%s: set nav and sensor unlinked.",pSVar1);
-  param_1[0x1b0] = (byte)0x0;
+  ((byte *)(param_1))[0x1b0] = 0;
   iVar3 = -1;
   SVar2 = 9;
   this_ = ghidra::any_singleton();
@@ -8426,7 +8426,7 @@ bool ShipInterface::doSensorSetHistoryLocked(Ship * param_1, int param_2, int pa
   
   iVar2 = -1;
   SVar1 = 8;
-  param_1[0x1b1] = (byte)0x1;
+  ((byte *)(param_1))[0x1b1] = 1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
   return true;
@@ -8444,7 +8444,7 @@ bool ShipInterface::doSensorUnsetHistoryLocked(Ship * param_1, int param_2, int 
   
   iVar2 = -1;
   SVar1 = 9;
-  param_1[0x1b1] = (byte)0x0;
+  ((byte *)(param_1))[0x1b1] = 0;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
   return true;
@@ -8466,9 +8466,9 @@ bool ShipInterface::doSensorSetAuto(Ship * param_1, int param_2, int param_3, in
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("DETAIL","%s: sensors set to auto.",pSVar1);
-  param_1[0x1b2] = (byte)0x1;
+  ((byte *)(param_1))[0x1b2] = 1;
   if (param_1[0x1b0] != (byte)0x0) {
-    param_1[0x1b0] = (byte)0x0;
+    ((byte *)(param_1))[0x1b0] = 0;
   }
   iVar3 = -1;
   SVar2 = 8;
@@ -8493,7 +8493,7 @@ bool ShipInterface::doSensorUnsetAuto(Ship * param_1, int param_2, int param_3, 
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("DETAIL","%s: sensors turned off auto.",pSVar1);
-  param_1[0x1b2] = (byte)0x0;
+  ((byte *)(param_1))[0x1b2] = 0;
   iVar3 = -1;
   SVar2 = 9;
   this_ = ghidra::any_singleton();
@@ -9363,7 +9363,7 @@ bool ShipInterface::doPauseTrack(Ship * param_1, int param_2, int param_3, int p
   int iVar3;
   
   pSVar1 = ghidra::any_singleton();
-  pSVar1[0x44] = (byte)0x0;
+  ((byte *)(pSVar1))[0x44] = 0;
   if (*(int *)(pSVar1 + 100) != 0) {
     FMOD::ChannelControl::setPaused(SUB41(*(int *)(pSVar1 + 100),0));
   }
@@ -9643,11 +9643,11 @@ LAB_004e9f18:
     }
   }
   pGVar4 = g_gameLogic;
-  g_gameLogic[0x1c5] = (byte)0x0;
+  ((byte *)(g_gameLogic))[0x1c5] = 0;
 LAB_004e9efa:
   *(undefined2 *)(pGVar4 + 0x71) = 0x100;
-  pGVar4[0x70] = (byte)0x0;
-  pGVar4[0x1c6] = (byte)0x1;
+  ((byte *)(pGVar4))[0x70] = 0;
+  ((byte *)(pGVar4))[0x1c6] = 1;
   return true;
 }
 
@@ -9692,7 +9692,7 @@ bool ShipInterface::doDeleteSave(Ship * param_1, int param_2, int param_3, int p
     SVar11 = 8;
     pSVar7 = ghidra::any_singleton();
     (pSVar7)->playSound(param_1, SVar11, iVar12);
-    g_gameLogic[0x1c4] = (byte)0x1;
+    ((byte *)(g_gameLogic))[0x1c4] = 1;
   }
   else {
     ghidra::any_singleton();
@@ -9757,8 +9757,8 @@ bool ShipInterface::doDeleteSave(Ship * param_1, int param_2, int param_3, int p
     pGVar1 = g_gameLogic;
     iVar12 = -1;
     SVar11 = 8;
-    g_gameLogic[0x60] = (byte)0x1;
-    pGVar1[0x1c4] = (byte)0x0;
+    ((byte *)(g_gameLogic))[0x60] = 1;
+    ((byte *)(pGVar1))[0x1c4] = 0;
     pSVar7 = ghidra::any_singleton();
     (pSVar7)->playSound(param_1, SVar11, iVar12);
   }
@@ -9886,7 +9886,7 @@ bool ShipInterface::doSendChatMessage(Ship * param_1, int param_2, int param_3, 
         if (0xf < *(uint *)pGVar1) {
           pGVar4 = *(GameData **)pGVar4;
         }
-        *pGVar4 = (byte)0x0;
+        *(byte *)(pGVar4) = 0;
       }
       iVar6 = -1;
       SVar5 = 0x2c;

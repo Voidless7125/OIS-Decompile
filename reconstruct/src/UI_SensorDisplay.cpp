@@ -143,7 +143,7 @@ void UI_SensorDisplay::specialDataCheckFunction(float param_1)
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar2;
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
-    getText(this);
+    getText();
     pbVar5 = local_2c[0];
     pbVar6 = (std::string *)((char *)this + 0x448);
     // [seh] local_8 = 0;

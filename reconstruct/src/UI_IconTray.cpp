@@ -343,7 +343,7 @@ UI_IconTray::~UI_IconTray()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  cleanupRender(this);
+  cleanupRender();
   pvVar1 = *(void **)((char *)this + 0x48c);
   if (pvVar1 != (void *)0x0) {
     pnVar3 = (nothrow_t *)(*(int *)((char *)this + 0x494) - (int)pvVar1 & 0xfffffffc);
@@ -1352,18 +1352,18 @@ void UI_IconTray::mouseMove(float param_2, float param_3)
   // [cookie] uVar6 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  UVar7 = (byte)0x0;
+  *(byte *)&UVar7 = 0;
   UVar1 = ((char *)this)[0x431];
   UVar2 = ((char *)this)[0x432];
   if ((((((uint)(*(int *)((char *)this + 0x440) * *(int *)((char *)this + 0x43c)) <
           (uint)((*(int *)((char *)this + 0x46c) - *(int *)((char *)this + 0x468)) / 0x60)) &&
         (0 < *(int *)((char *)this + 0x42c))) && ((float)(*(int *)((char *)this + 0x2a0) + -0xc) <= param_2)) &&
       ((param_2 < (float)*(int *)((char *)this + 0x2a0) && (param_3 < 12.0)))) &&
-     (UVar7 = (byte)0x0, 0.0 <= param_3)) {
-    UVar7 = (byte)0x1;
+     *(byte *)&UVar7 = 0, 0.0 <= param_3)) {
+    *(byte *)&UVar7 = 1;
   }
-  bVar3 = canNext(this);
-  UVar4 = (byte)0x0;
+  bVar3 = canNext();
+  *(byte *)&UVar4 = 0;
   if (((bVar3) && ((float)(*(int *)((char *)this + 0x2a0) + -0xc) <= param_2)) &&
      ((param_2 < (float)*(int *)((char *)this + 0x2a0) && (param_3 < (float)*(int *)((char *)this + 0x2a4))))) {
     UVar4 = (UI_IconTray)((float)(*(int *)((char *)this + 0x2a4) + -0xc) <= param_3);
@@ -1438,7 +1438,7 @@ void UI_IconTray::mouseUp(float param_2, float param_3)
   }
   if (((char *)this)[0x431] == (byte)0x0) {
     if (((char *)this)[0x432] == (byte)0x0) goto LAB_0056d6f5;
-    bVar1 = canNext(this);
+    bVar1 = canNext();
     if (!bVar1) goto LAB_0056d6f5;
     *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 1;
   }

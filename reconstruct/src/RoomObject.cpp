@@ -390,7 +390,7 @@ LAB_0053a430:
         }
       }
       else {
-        unsetCharacter(this);
+        unsetCharacter();
         pRVar10 = (RoomCharacter *)operator_new(0x7c);
         // [seh] local_8 = 2;
         ghidra::str::ctor(local_6c,(std::string *)(pGVar8 + 0xf8));
@@ -515,7 +515,7 @@ LAB_0053a413:
       }
     }
     if (*(int *)((char *)this + 0x100) != 0) {
-      unsetCharacter(this);
+      unsetCharacter();
     }
   }
 LAB_0053a602:
@@ -701,9 +701,9 @@ void RoomObject::render(Node * param_1)
   // [seh] ExceptionList = &local_1c;
   local_b4 = param_1;
   local_2c = pcVar7;
-  spawnPointCheck(this);
+  spawnPointCheck();
   if ((*(int *)((char *)this + 0x3c) == 6) && (*(int *)((char *)this + 0x100) == 0)) {
-    cleanupObject(this);
+    cleanupObject();
     FUN_0053bf8e();
     return;
   }
@@ -730,8 +730,8 @@ void RoomObject::render(Node * param_1)
       *(undefined4 *)((char *)this + 0x2ec) = *(undefined4 *)(pRVar8 + 0x2ec);
     }
   }
-  updateRotationForCamera(this);
-  cleanupObject(this);
+  updateRotationForCamera();
+  cleanupObject();
   iVar27 = *(int *)((char *)this + 0x3c);
   if ((iVar27 == 0) || (iVar27 == 4)) {
     local_a9 = '\0';
@@ -1365,7 +1365,7 @@ LAB_0053af21:
       }
       ghidra::str::assign(pbVar18,(char *)pbVar21,local_38);
     }
-    runAnimation(this);
+    runAnimation();
     local_14 = CONCAT31(local_14._1_3_,0x1c);
     if (0xf < local_34) {
       pnVar24 = (nothrow_t *)(local_34 + 1);
@@ -1454,7 +1454,7 @@ LAB_0053b364:
   if ((((char *)this)[0x448] != (byte)0x0) && (*(int **)((char *)this + 0x3dc) != (int *)0x0)) {
     (**(code **)(**(int **)((char *)this + 0x3dc) + 0xb4))();
   }
-  renderAllScreens(this);
+  renderAllScreens();
   resetTopBar(this,extraout_CL);
   FUN_0053bf8e();
   return;
@@ -1777,7 +1777,7 @@ LAB_0053c477:
     if (0xf < *(uint *)((char *)this + 0xdc)) {
       pRVar13 = *(RoomObject **)pRVar13;
     }
-    *pRVar13 = (byte)0x0;
+    *(byte *)(pRVar13) = 0;
   }
   bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
   if (bVar2) {
@@ -1996,7 +1996,7 @@ LAB_0053c903:
 void RoomObject::animationDoneCallback()
 
 {
-  runAnimation(this);
+  runAnimation();
   return;
 }
 
@@ -2011,11 +2011,11 @@ void RoomObject::switchToScreen(int param_1)
     if (*(char *)(*(int *)(*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) + 0x180) + 0x59) ==
         '\0') {
       if (g_gameLogic[0x73] != (byte)0x0) {
-        g_gameLogic[0x73] = (byte)0x0;
+        ((byte *)(g_gameLogic))[0x73] = 0;
       }
     }
     else if (g_gameLogic[0x73] == (byte)0x0) {
-      g_gameLogic[0x73] = (byte)0x1;
+      ((byte *)(g_gameLogic))[0x73] = 1;
       return;
     }
   }
@@ -2481,7 +2481,7 @@ void RoomObject::resetTopBars(bool param_1)
           *(undefined4 *)(pTVar1 + 0x78) = 0;
           *(undefined4 *)(pTVar1 + 0x74) = 3;
         }
-        recheckTabs(this);
+        recheckTabs();
         (*(TopBar **)(*(int *)pRVar3 + 0x17c))->resetTabs(*(int *)((char *)this + 0x388));
         (*(TopBar **)(*(int *)pRVar3 + 0x17c))->render();
       }
@@ -2506,7 +2506,7 @@ void RoomObject::resetTopBar(bool param_1)
   
   iVar3 = *(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624);
   if (((iVar3 != 0) && (*(char *)(iVar3 + 0x51) != '\0')) && (*(int *)(iVar3 + 0x17c) != 0)) {
-    recheckTabs(this);
+    recheckTabs();
     iVar3 = *(int *)(*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) + 0x17c);
     *(undefined4 *)(iVar3 + 0x78) = 0;
     *(undefined4 *)(iVar3 + 0x74) = 2;
@@ -2604,7 +2604,7 @@ void RoomObject::resetPosition()
     *(undefined8 *)((char *)this + 0x340) = *(undefined8 *)((char *)this + 0x350);
     *(undefined4 *)((char *)this + 0x348) = *(undefined4 *)((char *)this + 0x358);
     *(undefined4 *)((char *)this + 0x334) = 0;
-    updatePosition(this);
+    updatePosition();
     return;
   }
   return;
@@ -2643,7 +2643,7 @@ void RoomObject::movePosition()
       pSVar2 = ghidra::any_singleton();
       (pSVar2)->playSound(pSVar3, SVar8, iVar9);
     }
-    RVar6 = (byte)0x1;
+    *(byte *)&RVar6 = 1;
   }
   else {
     SVar8 = *(Sound *)((char *)this + 0x330);
@@ -2656,7 +2656,7 @@ void RoomObject::movePosition()
       pSVar2 = ghidra::any_singleton();
       (pSVar2)->playSound(pSVar3, SVar8, iVar9);
     }
-    RVar6 = (byte)0x0;
+    *(byte *)&RVar6 = 0;
   }
   *(undefined8 *)((char *)this + 800) = *(undefined8 *)((char *)this + 0x2f0);
   *(undefined4 *)((char *)this + 0x328) = *(undefined4 *)((char *)this + 0x2f8);
@@ -2791,18 +2791,18 @@ void RoomObject::recheckTabs()
       } while (local_8 < (uint)((*(int *)((char *)this + 0x398) - iVar4) / 0x50));
     }
     if (*(char *)(iVar4 + 4 + *(int *)((char *)this + 0x388) * 0x50) == '\0') {
-      nextValidScreen(this);
+      nextValidScreen();
       local_24 = 0x53dc63;
       resetScreen(this,false);
       if (((*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) == 0) ||
           (iVar4 = *(int *)(*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) + 0x180), iVar4 == 0
           )) || (*(char *)(iVar4 + 0x59) == '\0')) {
         if (g_gameLogic[0x73] != (byte)0x0) {
-          g_gameLogic[0x73] = (byte)0x0;
+          ((byte *)(g_gameLogic))[0x73] = 0;
         }
       }
       else if (g_gameLogic[0x73] == (byte)0x0) {
-        g_gameLogic[0x73] = (byte)0x1;
+        ((byte *)(g_gameLogic))[0x73] = 1;
       }
       pPVar2 = ghidra::any_singleton();
       iVar4 = *(int *)(pPVar2 + 0x34c);
@@ -2869,7 +2869,7 @@ void RoomObject::runLogic(float param_1)
     }
     // [seh] local_8 = 0xffffffff;
     if (*(int *)((char *)ghidra::Singleton<void>::instance + 0x3b0) != -1) goto LAB_0053deda;
-    bVar3 = isInteractAble(this);
+    bVar3 = isInteractAble();
     if (!bVar3) goto LAB_0053df5a;
     local_14 = aPStack_70;
     local_18 = aPStack_70;
@@ -2942,7 +2942,7 @@ LAB_0053deda:
   new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B(uVar4,0xff,0xff);
   (**(code **)(iVar10 + 0x25c))();
 LAB_0053df5a:
-  recheckTabs(this);
+  recheckTabs();
   if (*(float *)((char *)this + 0x334) <= 0.0) {
     if (*(float *)((char *)this + 0x438) != 0.0) {
       pVVar14 = (Vec3 *)((char *)this + 0x3f8);
@@ -3038,7 +3038,7 @@ LAB_0053df5a:
     if (fVar16 <= 0.0) {
       *(undefined4 *)((char *)this + 0x334) = 0;
     }
-    updatePosition(this);
+    updatePosition();
   }
   if (0.0 < *(float *)((char *)this + 0x444)) {
     fVar15 = (float10)(**(code **)(**(int **)((char *)this + 0x3dc) + 0xc0))();
@@ -3345,7 +3345,7 @@ void RoomObject::setCharacter(int param_2, void * param_3)
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  unsetCharacter(this);
+  unsetCharacter();
   pRVar4 = (RoomCharacter *)operator_new(0x7c);
   // [seh] local_8._0_1_ = 1;
   ghidra::str::ctor(abStack_48,(std::string *)&param_3);

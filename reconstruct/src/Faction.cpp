@@ -505,7 +505,7 @@ LAB_004a082b:
           uVar11 = local_4c;
         } while (uVar7 < uVar8);
       }
-      if ((uVar11 == 0) && (uVar11 = getCurrentTier(this), uVar10 != uVar11)) {
+      if ((uVar11 == 0) && (uVar11 = getCurrentTier(), uVar10 != uVar11)) {
         *(undefined4 *)((char *)this + 0xd8) = 0;
         *(undefined4 *)((char *)this + 0xdc) = 5;
         uStack_94 = 0x4a0a08;

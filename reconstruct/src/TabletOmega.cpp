@@ -46,13 +46,13 @@ TabletOmega::TabletOmega()
   *(undefined4 *)(pMVar2 + 8) = 0x20;
   *(undefined4 *)(pMVar2 + 4) = 0x50;
   *(undefined4 *)(pMVar2 + 0x10) = 0;
-  pMVar2[0x14] = (byte)0x0;
+  ((byte *)(pMVar2))[0x14] = 0;
   *(undefined4 *)(pMVar2 + 0x18) = 0;
   *(undefined4 *)(pMVar2 + 0x1c) = 0;
   *(undefined4 *)(pMVar2 + 0x20) = 0;
   *(undefined4 *)(pMVar2 + 0x34) = 0;
   *(undefined4 *)(pMVar2 + 0x38) = 0xf;
-  pMVar2[0x24] = (byte)0x0;
+  ((byte *)(pMVar2))[0x24] = 0;
   *(undefined ***)pMVar2 = CargoManager::vftable;
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
   *(MetaGameAction **)((char *)this + 0x48) = pMVar2;
@@ -65,13 +65,13 @@ TabletOmega::TabletOmega()
   *(undefined4 *)(pMVar2 + 8) = 0x20;
   *(undefined4 *)(pMVar2 + 4) = 0x50;
   *(undefined4 *)(pMVar2 + 0x10) = 0;
-  pMVar2[0x14] = (byte)0x0;
+  ((byte *)(pMVar2))[0x14] = 0;
   *(undefined4 *)(pMVar2 + 0x18) = 0;
   *(undefined4 *)(pMVar2 + 0x1c) = 0;
   *(undefined4 *)(pMVar2 + 0x20) = 0;
   *(undefined4 *)(pMVar2 + 0x34) = 0;
   *(undefined4 *)(pMVar2 + 0x38) = 0xf;
-  pMVar2[0x24] = (byte)0x0;
+  ((byte *)(pMVar2))[0x24] = 0;
   *(undefined ***)pMVar2 = TabletInterface::vftable;
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
   *(MetaGameAction **)((char *)this + 0x50) = pMVar2;
@@ -81,13 +81,13 @@ TabletOmega::TabletOmega()
   *(undefined4 *)(pMVar2 + 4) = 0x50;
   *(undefined4 *)(pMVar2 + 8) = 0x20;
   *(undefined4 *)(pMVar2 + 0x10) = 0;
-  pMVar2[0x14] = (byte)0x0;
+  ((byte *)(pMVar2))[0x14] = 0;
   *(undefined4 *)(pMVar2 + 0x18) = 0;
   *(undefined4 *)(pMVar2 + 0x1c) = 0;
   *(undefined4 *)(pMVar2 + 0x20) = 0;
   *(undefined4 *)(pMVar2 + 0x34) = 0;
   *(undefined4 *)(pMVar2 + 0x38) = 0xf;
-  pMVar2[0x24] = (byte)0x0;
+  ((byte *)(pMVar2))[0x24] = 0;
   *(undefined ***)pMVar2 = MultiplayerTabletManager::vftable;
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
   *(MetaGameAction **)((char *)this + 0x54) = pMVar2;
@@ -541,15 +541,15 @@ void TabletOmega::render(bool param_1)
   int iVar9;
   char *pcVar10;
   
-  renderHeader(this);
-  renderFooter(this);
+  renderHeader();
+  renderFooter();
   if (*(int *)((char *)this + 0x28) != 0) {
     pTVar4 = this + 0xc;
     *(undefined4 *)((char *)this + 0x1c) = 0;
     if (0xf < *(uint *)((char *)this + 0x20)) {
       pTVar4 = *(TabletOmega **)((char *)this + 0xc);
     }
-    *pTVar4 = (byte)0x0;
+    *(byte *)(pTVar4) = 0;
     ghidra::str::append((std::string *)((char *)this + 0xc),"\n",1);
     uVar6 = 0;
     iVar7 = *(int *)((char *)this + 0x3c);

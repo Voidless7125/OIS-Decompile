@@ -84,7 +84,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
       iVar13 = (*(PrivateComm **)((char *)this + 0x70))->selectElement();
       if (iVar13 != -2) {
         if (iVar13 == -1) {
-          goBackToList(this);
+          goBackToList();
           render(this,false,true);
           goto LAB_00430e77;
         }
@@ -105,7 +105,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
       return false;
     }
     if (*(int *)((char *)this + 0x8c) == 0) {
-      goBackToList(this);
+      goBackToList();
       render(this,false,true);
       return true;
     }
@@ -124,7 +124,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
     pCVar6 = (*(Conversation **)((char *)this + 0x8c))->getElement(*(int *)((char *)this + 0x88));
     (this_02)->performElementActions(pCVar6);
     render(this,false,true);
-    bVar3 = hasValidOptionInCurrentElement(this);
+    bVar3 = hasValidOptionInCurrentElement();
     ((char *)this)[4] = (PrivateCommsManager)!bVar3;
     goto LAB_00430e77;
   }
@@ -181,14 +181,14 @@ LAB_00430bd7:
         goto LAB_00430bd7;
       }
 LAB_00430bdd:
-      goBackToList(this);
+      goBackToList();
       ShipInterface::soundLow(unaff_EDI);
       goto LAB_00430e77;
     }
     iVar13 = *(int *)((char *)this + 0x8c);
     if (iVar13 == 0) {
       ShipInterface::soundLow(unaff_EDI);
-      goBackToList(this);
+      goBackToList();
       goto LAB_00430e77;
     }
     if (param_1 == 0x1d) {
@@ -233,7 +233,7 @@ LAB_00430d0f:
         if (((param_1 != 0x3b) && (param_1 != 0xa4)) && (param_1 != 0x23)) {
           return false;
         }
-        activateCurrentConversationElement(this);
+        activateCurrentConversationElement();
         goto LAB_00430e77;
       }
       uVar7 = 0;
@@ -368,8 +368,8 @@ LAB_00430f76:
     }
     if (*(int *)(this_00 + 8) < 0) {
       if (*(char *)(*(int *)((char *)this + 0x8c) + 0x1d) != '\0') {
-        goBackToList(this);
-        bVar1 = hasValidOptionInCurrentElement(this);
+        goBackToList();
+        bVar1 = hasValidOptionInCurrentElement();
         ((char *)this)[4] = (PrivateCommsManager)!bVar1;
         return;
       }
@@ -381,7 +381,7 @@ LAB_00430f76:
     }
     else {
       *(int *)((char *)this + 0x88) = *(int *)(this_00 + 8);
-      iVar9 = firstValidConversationOption(this);
+      iVar9 = firstValidConversationOption();
       *(int *)((char *)this + 0x94) = iVar9;
       debugPrint("DETAIL","Selected option %d",*(undefined4 *)(this_00 + 8));
       iVar9 = -1;
@@ -396,7 +396,7 @@ LAB_00430f76:
       bVar1 = false;
     }
     render(this,true,bVar1);
-    bVar1 = hasValidOptionInCurrentElement(this);
+    bVar1 = hasValidOptionInCurrentElement();
     ((char *)this)[4] = (PrivateCommsManager)!bVar1;
   }
   else {
@@ -472,7 +472,7 @@ void PrivateCommsManager::switchTo(int param_1)
       *(undefined4 *)((char *)this + 0x70) = *(undefined4 *)(iVar3 + *(int *)((char *)this + 0x74));
       ((char *)this)[0x80] = (byte)0x0;
       *(undefined4 *)((char *)this + 0x88) = 0;
-      iVar3 = firstValidConversationOption(this);
+      iVar3 = firstValidConversationOption();
       *(int *)((char *)this + 0x94) = iVar3;
       if (*(int *)((char *)this + 0x8c) != 0) {
         ghidra::any_singleton();
@@ -908,7 +908,7 @@ void PrivateCommsManager::runLogic(float param_1)
       (*(undefined1 **)((char *)this + 0x84) = &DAT_bf800000, *(int *)((char *)this + 0x6c) == 3)) &&
      ((*(int *)((char *)this + 0x8c) != 0 && (((char *)this)[0x80] != (byte)0x0)))) {
     debugPrint("DETAIL","Auto-closing comms.");
-    goBackToList(this);
+    goBackToList();
   }
   if ((*(int *)((char *)this + 0x6c) == 0) || (*(int *)((char *)this + 0x6c) == 1)) {
     if (*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) != 3) {
@@ -1030,7 +1030,7 @@ LAB_00431a93:
   }
   iVar17 = *(int *)((char *)this + 0x6c);
   if (iVar17 == 0) {
-    regenerateList(this);
+    regenerateList();
 LAB_00431dbc:
     render(this,true,true);
   }
@@ -1051,7 +1051,7 @@ LAB_00431dbc:
           // [seh] local_8 = 0xffffffff;
           (pFVar9)->setFlag();
         }
-        cancelCurrentHail(this);
+        cancelCurrentHail();
       }
       goto LAB_00431dbc;
     }
@@ -1070,7 +1070,7 @@ LAB_00431dbc:
 LAB_00431e04:
   if ((((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
       && (((char *)this)[4] != (byte)0x0)) &&
-     (bVar3 = hasValidOptionInCurrentElement(this), bVar3)) {
+     (bVar3 = hasValidOptionInCurrentElement(), bVar3)) {
     ((char *)this)[4] = (byte)0x0;
     debugPrint("DETAIL","Just got a valid option in a private comms conversation");
     iVar17 = -1;
@@ -1597,7 +1597,7 @@ void PrivateCommsManager::render(bool param_1, bool param_2)
     pPVar11 = *(PrivateCommsManager **)((char *)this + 0x38);
   }
   pbVar3 = (std::string *)((char *)this + 0x50);
-  *pPVar11 = (byte)0x0;
+  *(byte *)(pPVar11) = 0;
   *(undefined4 *)((char *)this + 0x60) = 0;
   pbVar4 = pbVar3;
   if (0xf < *(uint *)((char *)this + 100)) {
@@ -1871,7 +1871,7 @@ LAB_004330f7:
         }
       }
       else {
-        renderList(this);
+        renderList();
       }
       if (!param_1) goto LAB_004330f7;
       goto LAB_004330fd;
@@ -2076,7 +2076,7 @@ LAB_00432c82:
     }
     if (((char *)this)[0x80] == (byte)0x0) {
       if (*(int *)((char *)this + 0x8c) != 0) {
-        renderCurrentConversationElement(this);
+        renderCurrentConversationElement();
       }
     }
     else {
@@ -2593,7 +2593,7 @@ bool PrivateCommsManager::regenerateList()
         *(undefined4 *)(pPVar7 + 0x28) = 0;
         *(undefined4 *)(pPVar7 + 0x3c) = 0;
         *(undefined4 *)(pPVar7 + 0x40) = 0xf;
-        pPVar7[0x2c] = (byte)0x0;
+        ((byte *)(pPVar7))[0x2c] = 0;
         *(undefined4 *)(pPVar7 + 0x44) = 0;
         *(undefined4 *)(pPVar7 + 0x48) = 0;
         *(undefined4 *)(pPVar7 + 0x4c) = 0;
@@ -2608,7 +2608,7 @@ bool PrivateCommsManager::regenerateList()
         }
         *(undefined4 *)(pPVar7 + 4) = *(undefined4 *)(pSVar2 + 0x250);
         *(SpaceStation **)(pPVar7 + 8) = pSVar2;
-        pPVar7[1] = (byte)0x1;
+        ((byte *)(pPVar7))[1] = 1;
         ghidra::str::assign((std::string *)(pPVar7 + 0x2c),"%7",2);
         ppAVar3 = *(AnimationFrames ***)(local_7c + 4);
         if (*(AnimationFrames ***)(local_7c + 8) == ppAVar3) {

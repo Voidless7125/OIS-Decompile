@@ -37,7 +37,7 @@ void ShipChatter::runLogic(float param_1)
      fVar1 - in_XMM1_Da <= 0.0)) {
     iVar3 = rand();
     *(float *)((char *)this + 0x24) = (float)(iVar3 % 6 + 5);
-    getCurrentTransmissionQuality(this);
+    getCurrentTransmissionQuality();
     this_00 = (LiveMessage *)**(undefined4 **)((char *)this + 0x28);
     uStack_54 = 0x51a2d9;
     ghidra::str::ctor(abStack_4c,(std::string *)(this_00 + 0x38));
@@ -154,7 +154,7 @@ void ShipChatter::addMessage(undefined4 param_1, std::string * param_3)
   *pbVar3 = (std::string)0x0;
   *(undefined4 *)(this_01 + 0x2c) = 0;
   *(undefined4 *)(this_01 + 0x30) = 0xf;
-  this_01[0x1c] = (byte)0x0;
+  ((byte *)(this_01))[0x1c] = 0;
   *(undefined4 *)(this_01 + 0x48) = 0;
   *(undefined4 *)(this_01 + 0x4c) = 0xf;
   *this_00 = (std::string)0x0;
@@ -174,7 +174,7 @@ void ShipChatter::addMessage(undefined4 param_1, std::string * param_3)
     }
     ghidra::str::assign(this_00,(char *)pbVar3,in_stack_00000030);
   }
-  iVar4 = getCurrentTransmissionQuality(this);
+  iVar4 = getCurrentTransmissionQuality();
   *(int *)(this_01 + 0x34) = iVar4;
   (this_01)->generateRealMessage();
   ppAVar1 = *(AnimationFrames ***)((char *)this + 0x2c);

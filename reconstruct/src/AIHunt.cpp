@@ -109,7 +109,7 @@ void AIHunt::hitTravelLocation()
     return;
   }
   local_88 = (double)CONCAT44(0x4fd01c,(undefined4)local_88);
-  doneAtLocation(this);
+  doneAtLocation();
   return;
 }
 
@@ -262,7 +262,7 @@ void AIHunt::runTravelLogic(float param_1)
   if ((*(int *)(iVar4 + 0xd4) != 1) && (*(char *)(iVar4 + 0x2ec) == '\0')) {
     uStack_34 = 0x4fd32f;
     debugPrint("WORLD","%s reached navpoint, selecting new one");
-    hitTravelLocation(this);
+    hitTravelLocation();
     iVar4 = *(int *)((char *)this + 0x24);
   }
   if ((*(int *)(*(int *)(iVar4 + 0x44) + 0x34) == 0) &&
@@ -302,7 +302,7 @@ void AIHunt::runTravelLogic(float param_1)
         local_3c[0] = (std::string)0x0;
         ghidra::str::assign(local_3c,"Arrived at destination.",0x17);
         Ship::log();
-        doneAtLocation(this);
+        doneAtLocation();
         // [seh] ExceptionList = local_10;
         return;
       }
@@ -408,7 +408,7 @@ void AIHunt::runLurkLogic(float param_1)
   ghidra::str::assign(local_3c,"No targets here. Moving on.",0x1b);
   Ship::log();
   *(undefined4 *)((char *)this + 0x30) = 0;
-  doneAtLocation(this);
+  doneAtLocation();
   // [seh] ExceptionList = local_10;
   return;
 }

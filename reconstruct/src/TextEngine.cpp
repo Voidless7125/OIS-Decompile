@@ -411,7 +411,7 @@ LAB_0042c250:
       *(undefined1 *)ppppuVar8 = 0;
     }
   }
-  renderDocument(this);
+  renderDocument();
   // [seh] local_8._0_1_ = 4;
   if (0xf < local_30) {
     pnVar13 = (nothrow_t *)(local_30 + 1);
@@ -538,7 +538,7 @@ void TextEngine::finishShowingDocument()
   puVar2 = *(undefined4 **)((char *)this + 8);
   ghidra::lib::_Destroy_range___x28_x29(extraout_ECX,pbVar4,unaff_EDI);
   puVar2[1] = *puVar2;
-  render(this);
+  render();
   pvVar5 = *(ghidra::vector **)((char *)this + 8);
   pvVar1 = (ghidra::vector *)((char *)this + 0xc);
   if (pvVar5 != pvVar1) {
@@ -550,7 +550,7 @@ void TextEngine::finishShowingDocument()
   if (*(int **)((char *)this + 0x14c) != (int *)0x0) {
     (**(code **)(**(int **)((char *)this + 0x14c) + 8))();
   }
-  render(this);
+  render();
   if (*(int **)((char *)this + 0x94) != (int *)0x0) {
     (**(code **)(**(int **)((char *)this + 0x94) + 8))();
   }
@@ -596,7 +596,7 @@ void TextEngine::renderDocument()
             // [cookie] ((std::string *)this,(std::string *)(___security_cookie ^ (uint)&stack0xfffffffc),
              unaff_EDI);
   puVar1[1] = *puVar1;
-  render(this);
+  render();
   iVar5 = *(int *)((char *)this + 0x68);
   iVar4 = *(int *)((char *)this + 0x24) + -1;
   local_1c = (*(int *)((char *)this + 0xb4) - *(int *)((char *)this + 0xb0)) / 0x18;
@@ -635,12 +635,12 @@ void TextEngine::renderDocument()
   }
   if ((local_14 < iVar4) && (iVar4 = iVar4 - local_14, 0 < iVar4)) {
     do {
-      addBlankLine(this);
+      addBlankLine();
       iVar4 = iVar4 + -1;
     } while (iVar4 != 0);
   }
-  renderDocumentFooter(this);
-  render(this);
+  renderDocumentFooter();
+  render();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -832,7 +832,7 @@ void TextEngine::renderList()
     }
   }
   iVar6 = uVar5 + uVar7;
-  TVar2 = (byte)0x0;
+  *(byte *)&TVar2 = 0;
   local_30 = iVar6;
   if (((char *)this)[0xc0] != (byte)0x0) {
     addLinef(this_00,(char *)this);
@@ -845,7 +845,7 @@ void TextEngine::renderList()
         addLinef((TextEngine *)" ",(char *)this);
       }
       else {
-        addBlankLine(this);
+        addBlankLine();
       }
       uVar7 = uVar7 + 1;
     } while ((int)uVar7 < (int)(local_30 - (uint)(((char *)this)[0xc0] != (byte)0x0)));
@@ -869,7 +869,7 @@ void TextEngine::renderList()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  render(this);
+  render();
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;
@@ -904,7 +904,7 @@ void TextEngine::finishShowingList(bool param_1)
   puVar2 = *(undefined4 **)((char *)this + 8);
   ghidra::lib::_Destroy_range___x28_x29((std::string *)pTVar5,pbVar3,unaff_EDI);
   puVar2[1] = *puVar2;
-  render(this);
+  render();
   pvVar4 = *(ghidra::vector **)((char *)this + 8);
   pvVar1 = (ghidra::vector *)((char *)this + 0xc);
   if (pvVar4 != pvVar1) {
@@ -938,7 +938,7 @@ void TextEngine::finishShowingList(bool param_1)
   if (*(int **)((char *)this + 0x14c) != (int *)0x0) {
     (**(code **)(**(int **)((char *)this + 0x14c) + 8))();
   }
-  render(this);
+  render();
   // [seh] ExceptionList = local_10;
   return;
 }

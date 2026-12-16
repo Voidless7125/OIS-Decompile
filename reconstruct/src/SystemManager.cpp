@@ -82,7 +82,7 @@ bool SystemManager::drawPower(float param_1)
   // [cookie] uVar5 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar5;
-  totalCurrentPower(this);
+  totalCurrentPower();
   if (in_XMM1_Da <= in_XMM0_Da) {
     uVar8 = 0;
     iVar2 = *(int *)((char *)this + 0x3c);
@@ -311,10 +311,10 @@ LAB_005238ff:
     } while (piVar5 != piVar4);
     if (piVar5 == piVar4) goto LAB_005238ff;
   }
-  this_00[99] = (byte)0x0;
+  ((byte *)(this_00))[99] = 0;
   (this_00)->connect(*(Ship **)((char *)this + 0x48));
   *(undefined1 **)(this_00 + 0x24) = &DAT_bf800000;
-  this_00[0x2c] = (byte)0x1;
+  ((byte *)(this_00))[0x2c] = 1;
   *(undefined4 *)(this_00 + 0x28) = 100;
   *(SystemManager **)(this_00 + 4) = this;
   (this_00)->resetDefaultEMCONState();
@@ -323,14 +323,14 @@ LAB_005238ff:
     if ((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1))
     goto switchD_0052396a_caseD_9;
     param_1 = local_40;
-    local_40[0] = (byte)0x0;
+    *(byte *)&(local_40[0]) = 0;
     ghidra::str::assign((std::string *)local_40,"helm_connected",0xe);
     // [seh] local_8 = 1;
     break;
   case 8:
     if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
     param_1 = local_40;
-    local_40[0] = (byte)0x0;
+    *(byte *)&(local_40[0]) = 0;
     ghidra::str::assign((std::string *)local_40,"has_weapon_launcher",0x13);
     // [seh] local_8 = 2;
     break;
@@ -339,21 +339,21 @@ LAB_005238ff:
   case 10:
     if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
     param_1 = local_40;
-    local_40[0] = (byte)0x0;
+    *(byte *)&(local_40[0]) = 0;
     ghidra::str::assign((std::string *)local_40,"has_jump_drive",0xe);
     // [seh] local_8 = 0;
     break;
   case 0x10:
     if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
     param_1 = local_40;
-    local_40[0] = (byte)0x0;
+    *(byte *)&(local_40[0]) = 0;
     ghidra::str::assign((std::string *)local_40,"has_hacking_module",0x12);
     // [seh] local_8 = 3;
     break;
   case 0x11:
     if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
     param_1 = local_40;
-    local_40[0] = (byte)0x0;
+    *(byte *)&(local_40[0]) = 0;
     ghidra::str::assign((std::string *)local_40,"has_grappler",0xc);
     // [seh] local_8 = 4;
   }
@@ -826,9 +826,9 @@ int SystemManager::getCurrentPowerPercentage()
       bVar2 = *(int *)(iVar1 + 0x158) == 2;
     }
     if (!bVar2) {
-      totalCurrentPower(this);
+      totalCurrentPower();
       fVar3 = in_XMM0_Da;
-      totalPossiblePower(this);
+      totalPossiblePower();
       return (int)((in_XMM0_Da / fVar3) * 100.0);
     }
   }

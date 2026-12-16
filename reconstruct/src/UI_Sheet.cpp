@@ -369,7 +369,7 @@ UI_Sheet::~UI_Sheet()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  cleanupRender(this);
+  cleanupRender();
   pvVar1 = *(void **)((char *)this + 0x4b0);
   if (pvVar1 != (void *)0x0) {
     pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x4b8) - (int)pvVar1 & 0xfffffffc);
@@ -1092,10 +1092,10 @@ void UI_Sheet::mouseMove(float param_2, float param_3)
   // [cookie] uVar6 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  UVar7 = (byte)0x0;
+  *(byte *)&UVar7 = 0;
   UVar1 = ((char *)this)[0x431];
   UVar2 = ((char *)this)[0x432];
-  UVar3 = (byte)0x0;
+  *(byte *)&UVar3 = 0;
   uVar4 = (*(int *)((char *)this + 0x490) - *(int *)((char *)this + 0x48c)) / 0x60;
   if (*(uint *)((char *)this + 0x440) < uVar4) {
     if ((((0 < *(int *)((char *)this + 0x42c)) && ((float)(*(int *)((char *)this + 0x2a0) + -0xc) <= param_2)) &&
@@ -1107,7 +1107,7 @@ void UI_Sheet::mouseMove(float param_2, float param_3)
        ((param_2 < (float)*(int *)((char *)this + 0x2a0) &&
         ((param_3 < (float)*(int *)((char *)this + 0x2a4) &&
          ((float)(*(int *)((char *)this + 0x2a4) + -0xc) <= param_3)))))) {
-      UVar7 = (byte)0x1;
+      *(byte *)&UVar7 = 1;
     }
   }
   if ((UVar3 != UVar1) || (UVar8 = UVar2, UVar5 = UVar1, UVar7 != UVar2)) {

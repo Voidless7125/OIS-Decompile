@@ -878,7 +878,7 @@ void V8::loadEmails(_iobuf * param_1)
         *(undefined8 *)(_DstBuf + 0x14) = *(undefined8 *)(local_60 + 0x10);
         *(undefined4 *)(local_60 + 0x10) = 0;
         *(undefined4 *)(local_60 + 0x14) = 0xf;
-        *local_60 = (byte)0x0;
+        *(byte *)(local_60) = 0;
       }
       if (0xf < local_28) {
         pnVar13 = (nothrow_t *)(local_28 + 1);
@@ -903,7 +903,7 @@ void V8::loadEmails(_iobuf * param_1)
         *(undefined8 *)(_DstBuf + 0x78) = *(undefined8 *)(local_60 + 0x10);
         *(undefined4 *)(local_60 + 0x10) = 0;
         *(undefined4 *)(local_60 + 0x14) = 0xf;
-        *local_60 = (byte)0x0;
+        *(byte *)(local_60) = 0;
       }
       if (0xf < local_28) {
         pnVar13 = (nothrow_t *)(local_28 + 1);
@@ -929,7 +929,7 @@ void V8::loadEmails(_iobuf * param_1)
         *(undefined8 *)(_DstBuf + 0x2c) = *(undefined8 *)(local_60 + 0x10);
         *(undefined4 *)(local_60 + 0x10) = 0;
         *(undefined4 *)(local_60 + 0x14) = 0xf;
-        *local_60 = (byte)0x0;
+        *(byte *)(local_60) = 0;
       }
       if (0xf < local_28) {
         pnVar13 = (nothrow_t *)(local_28 + 1);
@@ -962,7 +962,7 @@ void V8::loadEmails(_iobuf * param_1)
         *(undefined8 *)(_DstBuf + 0x44) = *(undefined8 *)(local_60 + 0x10);
         *(undefined4 *)(local_60 + 0x10) = 0;
         *(undefined4 *)(local_60 + 0x14) = 0xf;
-        *local_60 = (byte)0x0;
+        *(byte *)(local_60) = 0;
       }
       if (0xf < local_28) {
         pnVar13 = (nothrow_t *)(local_28 + 1);
@@ -987,7 +987,7 @@ void V8::loadEmails(_iobuf * param_1)
         *(undefined8 *)(_DstBuf + 0x90) = *(undefined8 *)(local_60 + 0x10);
         *(undefined4 *)(local_60 + 0x10) = 0;
         *(undefined4 *)(local_60 + 0x14) = 0xf;
-        *local_60 = (byte)0x0;
+        *(byte *)(local_60) = 0;
       }
       if (0xf < local_28) {
         pnVar13 = (nothrow_t *)(local_28 + 1);
@@ -1020,7 +1020,7 @@ void V8::loadEmails(_iobuf * param_1)
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar7 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar7;
-        *pEVar7 = (byte)0x0;
+        *(byte *)(pEVar7) = 0;
         *(undefined4 *)(pEVar7 + 4) = 0;
         *(undefined4 *)(pEVar7 + 8) = 0;
         *(undefined4 *)(pEVar7 + 0xc) = 0;
@@ -1508,7 +1508,7 @@ LAB_004c5da8:
           ghidra::Singleton<void>::instance = (FlagManager *)local_78;
           *(undefined4 *)(local_78 + 0x24) = 0;
           *(undefined4 *)(local_78 + 0x28) = 0xf;
-          local_78[0x14] = (byte)0x0;
+          ((byte *)(local_78))[0x14] = 0;
         }
         // [seh] local_8._0_1_ = 8;
         FlagManager::setFlag();

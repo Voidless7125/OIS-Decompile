@@ -244,7 +244,7 @@ void EmailManager::sendEmail(CommsData * param_1, Email * param_2)
   EmailManager *local_8;
   
   if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) == '\0') {
-    param_2[0x65] = (byte)0x1;
+    ((byte *)(param_2))[0x65] = 1;
     local_8 = this;
     local_8 = (EmailManager *)operator_new(0xa0);
     pAVar4 = (AnimationFrames *)new ((void *)((EmailInstance *)local_8)) EmailInstance();
@@ -392,12 +392,12 @@ void EmailManager::getEmailStateText()
     }
     else {
       ghidra::str::append((std::string *)&local_44,"`%*MESSAGES*\n",0xd);
-      iVar5 = getUnsentEmailCount(this);
+      iVar5 = getUnsentEmailCount();
       if (iVar5 < 1) {
         ghidra::str::append((std::string *)&local_44,"`3New   : `80\n",0xe);
       }
       else {
-        iVar5 = getUnsentEmailCount(this);
+        iVar5 = getUnsentEmailCount();
         uVar6 = 0x33;
         if (*this != (byte)0x0) {
           uVar6 = 0x30;
@@ -424,17 +424,17 @@ void EmailManager::getEmailStateText()
           operator_delete(pvVar11,pnVar12);
         }
       }
-      iVar5 = getDraftCount(this);
+      iVar5 = getDraftCount();
       if (iVar5 < 1) {
-        iVar5 = getDraftCount(this);
-        iVar9 = getDraftCount(this);
+        iVar5 = getDraftCount();
+        iVar9 = getDraftCount();
         pcVar8 = (char *)strUsingArgs((char *)local_2c,"`3Drafts: `%c%d\n",
                                       (uint)(iVar9 < 1) * 8 + 0x30,iVar5);
         // [seh] local_8 = 3;
         uVar2 = *(uint *)(pcVar8 + 0x14);
       }
       else {
-        iVar5 = getDraftCount(this);
+        iVar5 = getDraftCount();
         uVar6 = 0x33;
         if (*this != (byte)0x0) {
           uVar6 = 0x30;
@@ -641,7 +641,7 @@ LAB_0043a6bc:
         }
         iVar4 = DAT_0065830c;
         if (((g_gameLogic[0x72] != (byte)0x0) &&
-            (iVar4 = getUnsentEmailCount(this), DAT_0065830c != -1)) &&
+            (iVar4 = getUnsentEmailCount(), DAT_0065830c != -1)) &&
            ((DAT_0065830c < iVar4 &&
             (((DAT_0065830c != 0 && (iVar4 != 0)) &&
              (this_00 = ghidra::any_singleton(), *this_00 != (byte)0x0)))))) {

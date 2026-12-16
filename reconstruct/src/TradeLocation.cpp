@@ -2359,9 +2359,9 @@ void TradeLocation::resetAndRepopulate()
       local_8 = local_8 + 1;
     } while (local_8 < (uint)(*(int *)((char *)this + 0x8c) - iVar2 >> 2));
   }
-  clearContracts(this);
-  populateContracts(this);
-  restockWithContracts(this);
+  clearContracts();
+  populateContracts();
+  restockWithContracts();
   return;
 }
 
@@ -2370,9 +2370,9 @@ void TradeLocation::resetAndRepopulate()
 void TradeLocation::resetContracts()
 
 {
-  clearContracts(this);
-  populateContracts(this);
-  restockWithContracts(this);
+  clearContracts();
+  populateContracts();
+  restockWithContracts();
   return;
 }
 

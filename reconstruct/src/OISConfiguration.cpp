@@ -611,7 +611,7 @@ void OISConfiguration::load()
           if (IVar1 == (byte)0xa) {
             local_2045 = '\x01';
             if (0x1fff < uVar10) goto LAB_004b2a50;
-            local_2014[uVar10] = (byte)0x0;
+            *(byte *)&(local_2014[uVar10]) = 0;
             pIVar11 = local_2014;
             local_201c = 0;
             uStack_2018 = 0xf;
@@ -655,7 +655,7 @@ LAB_004b2a50:
       }
     }
     pbVar6 = local_206c;
-    local_2014[uVar10] = (byte)0x0;
+    *(byte *)&(local_2014[uVar10]) = 0;
     pIVar11 = local_2014;
     local_201c = 0;
     uStack_2018 = 0xf;

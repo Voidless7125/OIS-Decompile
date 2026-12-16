@@ -47,7 +47,7 @@ void TabletInterface::render(TabletScreenType param_1)
   if (0xf < *(uint *)((char *)this + 0x38)) {
     pTVar4 = *(TabletInterface **)((char *)this + 0x24);
   }
-  *pTVar4 = (byte)0x0;
+  *(byte *)(pTVar4) = 0;
   *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
   local_14 = uVar3;
   ghidra::str::append((std::string *)((char *)this + 0x24),"\n",1);

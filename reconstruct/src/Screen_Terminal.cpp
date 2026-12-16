@@ -260,7 +260,7 @@ void Screen_Terminal::configure()
   }
   // [seh] local_8 = local_8 & 0xffffff00;
   ((Command *)local_54)->~Command();
-  updateScreenCall(this);
+  updateScreenCall();
   (local_1dc)->~Widget();
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);

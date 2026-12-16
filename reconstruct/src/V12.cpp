@@ -252,7 +252,7 @@ void V12::saveEmails(_iobuf * param_1)
   if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
     pEVar2 = (EmailManager *)operator_new(0x2c);
     ghidra::Singleton<void>::instance = pEVar2;
-    *pEVar2 = (byte)0x0;
+    *(byte *)(pEVar2) = 0;
     *(undefined4 *)(pEVar2 + 4) = 0;
     *(undefined4 *)(pEVar2 + 8) = 0;
     *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -275,7 +275,7 @@ void V12::saveEmails(_iobuf * param_1)
     if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
       pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
-      *pEVar2 = (byte)0x0;
+      *(byte *)(pEVar2) = 0;
       *(undefined4 *)(pEVar2 + 4) = 0;
       *(undefined4 *)(pEVar2 + 8) = 0;
       *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -292,7 +292,7 @@ void V12::saveEmails(_iobuf * param_1)
     if (pEVar2 == (EmailManager *)0x0) {
       pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
-      *pEVar2 = (byte)0x0;
+      *(byte *)(pEVar2) = 0;
       *(undefined4 *)(pEVar2 + 4) = 0;
       *(undefined4 *)(pEVar2 + 8) = 0;
       *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -422,7 +422,7 @@ void V12::saveEmails(_iobuf * param_1)
     if (pEVar2 == (EmailManager *)0x0) {
       pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
-      *pEVar2 = (byte)0x0;
+      *(byte *)(pEVar2) = 0;
       *(undefined4 *)(pEVar2 + 4) = 0;
       *(undefined4 *)(pEVar2 + 8) = 0;
       *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -440,7 +440,7 @@ void V12::saveEmails(_iobuf * param_1)
     if (pEVar2 == (EmailManager *)0x0) {
       pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
-      *pEVar2 = (byte)0x0;
+      *(byte *)(pEVar2) = 0;
       *(undefined4 *)(pEVar2 + 4) = 0;
       *(undefined4 *)(pEVar2 + 8) = 0;
       *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -461,7 +461,7 @@ LAB_004ba7bb:
       if (pEVar2 == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
-        *pEVar2 = (byte)0x0;
+        *(byte *)(pEVar2) = 0;
         *(undefined4 *)(pEVar2 + 4) = 0;
         *(undefined4 *)(pEVar2 + 8) = 0;
         *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -512,7 +512,7 @@ LAB_004ba7bb:
     if (pEVar2 == (EmailManager *)0x0) {
       pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
-      *pEVar2 = (byte)0x0;
+      *(byte *)(pEVar2) = 0;
       *(undefined4 *)(pEVar2 + 4) = 0;
       *(undefined4 *)(pEVar2 + 8) = 0;
       *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -537,7 +537,7 @@ LAB_004ba7bb:
     if (pEVar2 == (EmailManager *)0x0) {
       pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
-      *pEVar2 = (byte)0x0;
+      *(byte *)(pEVar2) = 0;
       *(undefined4 *)(pEVar2 + 4) = 0;
       *(undefined4 *)(pEVar2 + 8) = 0;
       *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -555,7 +555,7 @@ LAB_004ba7bb:
       if (pEVar2 == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
-        *pEVar2 = (byte)0x0;
+        *(byte *)(pEVar2) = 0;
         *(undefined4 *)(pEVar2 + 4) = 0;
         *(undefined4 *)(pEVar2 + 8) = 0;
         *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -572,7 +572,7 @@ LAB_004ba7bb:
       if (pEVar2 == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
-        *pEVar2 = (byte)0x0;
+        *(byte *)(pEVar2) = 0;
         *(undefined4 *)(pEVar2 + 4) = 0;
         *(undefined4 *)(pEVar2 + 8) = 0;
         *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -595,7 +595,7 @@ LAB_004baa21:
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
-        *pEVar2 = (byte)0x0;
+        *(byte *)(pEVar2) = 0;
         *(undefined4 *)(pEVar2 + 4) = 0;
         *(undefined4 *)(pEVar2 + 8) = 0;
         *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -616,7 +616,7 @@ LAB_004baa21:
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
-        *pEVar2 = (byte)0x0;
+        *(byte *)(pEVar2) = 0;
         *(undefined4 *)(pEVar2 + 4) = 0;
         *(undefined4 *)(pEVar2 + 8) = 0;
         *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -634,7 +634,7 @@ LAB_004baa21:
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
-        *pEVar2 = (byte)0x0;
+        *(byte *)(pEVar2) = 0;
         *(undefined4 *)(pEVar2 + 4) = 0;
         *(undefined4 *)(pEVar2 + 8) = 0;
         *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -652,7 +652,7 @@ LAB_004baa21:
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
-        *pEVar2 = (byte)0x0;
+        *(byte *)(pEVar2) = 0;
         *(undefined4 *)(pEVar2 + 4) = 0;
         *(undefined4 *)(pEVar2 + 8) = 0;
         *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -670,7 +670,7 @@ LAB_004baa21:
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
-        *pEVar2 = (byte)0x0;
+        *(byte *)(pEVar2) = 0;
         *(undefined4 *)(pEVar2 + 4) = 0;
         *(undefined4 *)(pEVar2 + 8) = 0;
         *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -687,7 +687,7 @@ LAB_004baa21:
       if (pEVar2 == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
-        *pEVar2 = (byte)0x0;
+        *(byte *)(pEVar2) = 0;
         *(undefined4 *)(pEVar2 + 4) = 0;
         *(undefined4 *)(pEVar2 + 8) = 0;
         *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -703,7 +703,7 @@ LAB_004baa21:
       if (pEVar2 == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
-        *pEVar2 = (byte)0x0;
+        *(byte *)(pEVar2) = 0;
         *(undefined4 *)(pEVar2 + 4) = 0;
         *(undefined4 *)(pEVar2 + 8) = 0;
         *(undefined4 *)(pEVar2 + 0xc) = 0;
@@ -719,7 +719,7 @@ LAB_004baa21:
       if (pEVar2 == (EmailManager *)0x0) {
         local_2c = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = local_2c;
-        *local_2c = (byte)0x0;
+        *(byte *)(local_2c) = 0;
         *(undefined4 *)(local_2c + 4) = 0;
         *(undefined4 *)(local_2c + 8) = 0;
         *(undefined4 *)(local_2c + 0xc) = 0;

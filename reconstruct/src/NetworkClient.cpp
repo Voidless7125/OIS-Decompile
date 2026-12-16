@@ -100,7 +100,7 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
   uint uVar4;
   
   if (*(int *)((char *)this + 0x30) == 0) {
-    initialise(this);
+    initialise();
   }
   ghidra::str::assign((std::string *)(g_gameData + 0x25c),"",0);
   *(undefined4 *)(g_gameData + 0x274) = 0xffffffff;
@@ -499,7 +499,7 @@ LAB_0041c326:
           debugPrint("NETWORK","Received ID_START_GAME. Initialising client.");
         }
         pGVar6 = g_gameLogic;
-        g_gameLogic[0x1c6] = (byte)0x1;
+        ((byte *)(g_gameLogic))[0x1c6] = 1;
         *(undefined4 *)pGVar6 = 1;
         break;
       case 0x8e:
@@ -626,7 +626,7 @@ LAB_0041b97e:
         *(undefined4 *)(pSVar17 + 0x104) = *(undefined4 *)(pSVar20 + 0x39);
         *(undefined4 *)(pSVar17 + 0x108) = *(undefined4 *)(pSVar20 + 0x3d);
         *(undefined4 *)(pSVar17 + 0x128) = *(undefined4 *)(pSVar20 + 0x31);
-        pSVar17[8] = (byte)0x1;
+        ((byte *)(pSVar17))[8] = 1;
         this_ = local_18;
         if ((bVar22) &&
            (debugPrint("NETWORK","Unpacked Basic: %d/ %s"), this_ = local_18,

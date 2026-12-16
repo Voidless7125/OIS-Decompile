@@ -700,7 +700,7 @@ void SpaceStation::dockShip(Ship * param_1)
   LogSystem *this_00;
   
   if (param_1[0x234] != (byte)0x0) {
-    regenerateExtras(this);
+    regenerateExtras();
   }
   if ((*(char *)(*(int *)(param_1 + 0x40) + 0x34) == '\0') &&
      (this_00 = *(LogSystem **)((char *)this + 0x3e4), 0 < (int)this_00)) {
@@ -787,7 +787,7 @@ void SpaceStation::runLogic(float param_1)
 
 {
   ((Ship *)this)->runLogic(param_1);
-  checkExistState(this);
+  checkExistState();
   return;
 }
 

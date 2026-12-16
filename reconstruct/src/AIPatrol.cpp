@@ -253,7 +253,7 @@ void AIPatrol::runLogic(float param_1)
   if ((*(int *)(iVar7 + 0xd4) != 1) && (*(char *)(iVar7 + 0x2ec) == '\0')) {
     uStack_50 = 0x4fdd27;
     debugPrint("WORLD","%s reached navpoint, selecting new one");
-    doneAtLocation(this);
+    doneAtLocation();
     iVar7 = *(int *)((char *)this + 0x24);
   }
   if ((*(int *)(*(int *)(iVar7 + 0x44) + 0x34) == 0) &&
@@ -317,7 +317,7 @@ void AIPatrol::runLogic(float param_1)
         local_58[0] = (std::string)0x0;
         ghidra::str::assign(local_58,"Arrived at destination.",0x17);
         Ship::log();
-        doneAtLocation(this);
+        doneAtLocation();
       }
     }
   }

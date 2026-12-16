@@ -184,12 +184,12 @@ bool TerminalEngine::keyReleased(KeyCode param_1)
   local_2d = '\0';
   if (*(int *)this != 0) {
     if ((((param_1 == 0xa4) || (param_1 == 0x23)) || (param_1 == 10)) || (param_1 == 0x3b)) {
-      renderNextChunkOfFile(this);
+      renderNextChunkOfFile();
     }
     goto LAB_0042b8a3;
   }
   if (((param_1 == 0xa4) || (param_1 == 0x23)) || (param_1 == 10)) {
-    executeCurrentCommand(this);
+    executeCurrentCommand();
     ghidra::str::assign((std::string *)((char *)this + 0x90),"",0);
 LAB_0042b78d:
     local_2d = '\x01';

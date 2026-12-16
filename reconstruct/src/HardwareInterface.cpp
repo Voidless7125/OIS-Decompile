@@ -112,7 +112,7 @@ void HardwareInterface::sendElementData(char param_1, int param_2)
   if (HardwareOutput::m_instance == (HardwareOutput *)0x0) {
     pHVar1 = (HardwareOutput *)operator_new(0x14);
     HardwareOutput::m_instance = pHVar1;
-    *pHVar1 = (byte)0x0;
+    *(byte *)(pHVar1) = 0;
     *(undefined4 *)(pHVar1 + 4) = 0;
     *(undefined4 *)(pHVar1 + 8) = 0;
     *(undefined4 *)(pHVar1 + 0xc) = 0;
@@ -250,7 +250,7 @@ void HardwareInterface::runSyncLogic(float param_1)
           if (bVar4) {
             *(undefined4 *)((char *)this + 100) = 3;
             debugPrint("HARDWARE","Port %d: entered ACTIVE state");
-            forceUpdateDataRequests(this);
+            forceUpdateDataRequests();
             ghidra::lib::vector___Tidy((ghidra::vector *)&local_a0);
             goto LAB_00416d0f;
           }
@@ -847,7 +847,7 @@ void HardwareInterface::runLogic(float param_1)
                     // WARNING: Subroutine does not return
             ___report_rangecheckfailure();
           }
-          *(HardwareInterface *)((int)&lpBuffer_0065e450 + (int)local_14) = (byte)0x0;
+          *(byte *)((int)&lpBuffer_0065e450 + (int)local_14) = 0;
           debugPrint("HARDWARE","getInput(): got %d chars from port %d (\'%s\')",local_14,
                      *(undefined4 *)((char *)this + 0x74),&lpBuffer_0065e450);
           local_10 = 0;

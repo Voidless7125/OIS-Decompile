@@ -309,7 +309,7 @@ void Screen_PC::configure()
   local_1a0 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e
             ((ghidra::lib::function_t *)(*(int *)((char *)this + 0x2c) + 0x128),(ghidra::lib::_Binder_t *)&local_1a4);
-  renderBottomLine(this);
+  renderBottomLine();
   pWStack_1e4 = (Widget *)((uint)pWStack_1e4 & 0xffffff00);
   ghidra::str::assign((std::string *)&pWStack_1e4,"",0);
   (*(TextEngine **)((char *)this + 0x2c))->addLine();
@@ -318,7 +318,7 @@ void Screen_PC::configure()
   (*(TextEngine **)((char *)this + 0x2c))->addLine();
   (this_00)->addLinef(*(char **)((char *)this + 0x2c));
   (*(TextEngine **)((char *)this + 0x2c))->render();
-  renderBottomLine(this);
+  renderBottomLine();
   (*(TextEngine **)((char *)this + 0x2c))->render();
   (local_19c)->~Widget();
   // [seh] ExceptionList = local_10;
@@ -377,7 +377,7 @@ LAB_005479b0:
       }
       if (((param_1 == 0xa4) || (param_1 == 10)) || (param_1 == 0x23)) {
         (this_00)->finishShowingDocument();
-        renderBottomLine(this);
+        renderBottomLine();
         goto LAB_005479b0;
       }
     }
@@ -402,7 +402,7 @@ LAB_005479b0:
       pSVar3 = ghidra::any_singleton();
       (pSVar3)->playRandomKeyPress(pSVar7);
       (*(TextEngine **)((char *)this + 0x2c))->finishShowingDocument();
-      renderBottomLine(this);
+      renderBottomLine();
       // [seh] ExceptionList = local_10;
       return true;
     }
@@ -444,14 +444,14 @@ LAB_005479b0:
         (*(ComputerSystem **)((char *)this + 0x40))->showEmails();
         // [seh] local_8 = 0xffffffff;
         ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);
-        renderBottomLine(this);
+        renderBottomLine();
         (*(TextEngine **)((char *)this + 0x2c))->render();
         // [seh] ExceptionList = local_10;
         return true;
       }
       if (((param_1 == 0x17) || (param_1 == 0x2e)) || (param_1 == 0x7f)) {
         ((char *)this)[0x14] = (byte)0x1;
-        renderBottomLine(this);
+        renderBottomLine();
         (*(TextEngine **)((char *)this + 0x2c))->render();
         // [seh] ExceptionList = local_10;
         return true;
@@ -461,7 +461,7 @@ LAB_005479b0:
       (this_00)->finishShowingList(false);
       *(undefined4 *)((char *)this + 0x18) = 0;
 LAB_00547c54:
-      renderBottomLine(this);
+      renderBottomLine();
 LAB_00547c5b:
       pSVar7 = *(Ship **)((char *)this + 0x1c);
       pSVar3 = ghidra::any_singleton();
@@ -849,7 +849,7 @@ LAB_00548255:
 void Screen_PC::updateScreenCall()
 
 {
-  renderBottomLine(this);
+  renderBottomLine();
   (*(TextEngine **)((char *)this + 0x2c))->render();
   return;
 }

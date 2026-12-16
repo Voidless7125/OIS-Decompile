@@ -375,7 +375,7 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   }
   *(undefined4 **)((char *)this + 0x40) = puVar7;
   puVar7[0x12] = this;
-  setDefaultEMCONSettings(this);
+  setDefaultEMCONSettings();
   (*(CargoHold **)((char *)this + 0x1f8))->configureSlots(*(int *)(*(int *)((char *)this + 0x254) + 0xe8),
              *(int *)(*(int *)((char *)this + 0x254) + 0xe4));
   puVar7 = (undefined4 *)operator_new(0x60);
@@ -412,10 +412,10 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   }
   if (param_3 == 0) {
     if (g_gameLogic[0x11a] == (byte)0x0) {
-      setFullFog(this);
+      setFullFog();
     }
     else {
-      setNoFog(this);
+      setNoFog();
     }
   }
   if (0xf < in_stack_00000020) {
@@ -2430,7 +2430,7 @@ void Ship::clearSensorData()
   undefined4 *puVar3;
   
   if (((char *)this)[0x234] != (byte)0x0) {
-    clearWaypointFlags(this);
+    clearWaypointFlags();
     *(undefined4 *)((char *)this + 0x1c8) = *(undefined4 *)((char *)this + 0x1c4);
     *(undefined4 *)((char *)this + 0x194) = 0;
     *(undefined4 *)((char *)this + 400) = 0xffffffff;
@@ -2998,8 +2998,8 @@ LAB_0050de85:
                 *(Ship **)(local_30 + 0x130) = pSVar16;
                 *(undefined4 *)(local_30 + 0xd8) =
                      *(undefined4 *)(*(int *)(pSVar16 + 0x254) + 0x158);
-                *(SensorData *)(local_30 + 8) = (byte)0x1;
-                *(SensorData *)(local_30 + 9) = (byte)0x1;
+                *(byte *)(local_30 + 8) = 1;
+                *(byte *)(local_30 + 9) = 1;
                 *(undefined4 *)(local_30 + 0x11c) = 0;
                 *(float *)(local_30 + 0x128) = (float)(int)puVar18;
                 bVar20 = false;
@@ -3073,10 +3073,10 @@ LAB_0050de85:
                   this_ = local_60;
                 }
                 if (local_45 == '\0') {
-                  *(SensorData *)(local_30 + 0x121) = (byte)0x1;
+                  *(byte *)(local_30 + 0x121) = 1;
                 }
                 else {
-                  *(SensorData *)(local_30 + 0x120) = (byte)0x1;
+                  *(byte *)(local_30 + 0x120) = 1;
                 }
                 ghidra::lib::vector__push_back((ghidra::vector *)((char *)this_ + 0x214),&local_30);
                 local_54 = pSVar16;
@@ -3124,7 +3124,7 @@ LAB_0050de85:
                   this_ = local_60;
                 }
               }
-              *(SensorData *)(local_30 + 0x44) = (byte)0x1;
+              *(byte *)(local_30 + 0x44) = 1;
               *(undefined8 *)(local_30 + 0x10) = *(undefined8 *)(pSVar16 + 0x28);
               uVar22 = *(undefined4 *)(pSVar16 + 0x30);
               uVar2 = *(undefined4 *)(pSVar16 + 0x34);
@@ -3217,7 +3217,7 @@ LAB_0050e573:
               }
               *(SensorData *)(local_30 + 0x10c) = *(SensorData *)(*(int *)(pSVar16 + 0x40) + 0x34);
               if (*(SystemManager **)(pSVar16 + 0x40) == (SystemManager *)0x0) {
-                SVar21 = (byte)0x0;
+                *(byte *)&SVar21 = 0;
               }
               else {
                 pSVar10 = (*(SystemManager **)(pSVar16 + 0x40))->getModule(1, true);
@@ -3228,41 +3228,41 @@ LAB_0050e573:
                   (cVar4 = (**(code **)(**(int **)(*(int *)(pSVar16 + 0x40) + 0x10) + 0x10))(),
                   cVar4 == '\0')) ||
                  (*(char *)(*(int *)(*(int *)(pSVar16 + 0x40) + 0x10) + 0x62) == '\0')) {
-                SVar21 = (byte)0x0;
+                *(byte *)&SVar21 = 0;
               }
               else {
-                SVar21 = (byte)0x1;
+                *(byte *)&SVar21 = 1;
               }
               *(SensorData *)(local_30 + 0x10e) = SVar21;
               if (((*(int **)(*(int *)(pSVar16 + 0x40) + 0x18) == (int *)0x0) ||
                   (cVar4 = (**(code **)(**(int **)(*(int *)(pSVar16 + 0x40) + 0x18) + 0x10))(),
                   cVar4 == '\0')) ||
                  (*(char *)(*(int *)(*(int *)(pSVar16 + 0x40) + 0x18) + 0x62) == '\0')) {
-                SVar21 = (byte)0x0;
+                *(byte *)&SVar21 = 0;
               }
               else {
-                SVar21 = (byte)0x1;
+                *(byte *)&SVar21 = 1;
               }
               *(SensorData *)(local_30 + 0x10d) = SVar21;
               if (((*(int **)(*(int *)(pSVar16 + 0x40) + 0x14) == (int *)0x0) ||
                   (cVar4 = (**(code **)(**(int **)(*(int *)(pSVar16 + 0x40) + 0x14) + 0x10))(),
                   cVar4 == '\0')) ||
                  (*(char *)(*(int *)(*(int *)(pSVar16 + 0x40) + 0x14) + 0x62) == '\0')) {
-                SVar21 = (byte)0x0;
+                *(byte *)&SVar21 = 0;
               }
               else {
-                SVar21 = (byte)0x1;
+                *(byte *)&SVar21 = 1;
               }
               *(SensorData *)(local_30 + 0x110) = SVar21;
-              *(SensorData *)(local_30 + 0x111) = (byte)0x0;
+              *(byte *)(local_30 + 0x111) = 0;
               if (((*(int **)(*(int *)(pSVar16 + 0x40) + 0x20) == (int *)0x0) ||
                   (cVar4 = (**(code **)(**(int **)(*(int *)(pSVar16 + 0x40) + 0x20) + 0x10))(),
                   cVar4 == '\0')) ||
                  (*(char *)(*(int *)(*(int *)(pSVar16 + 0x40) + 0x20) + 0x62) == '\0')) {
-                SVar21 = (byte)0x0;
+                *(byte *)&SVar21 = 0;
               }
               else {
-                SVar21 = (byte)0x1;
+                *(byte *)&SVar21 = 1;
               }
               *(SensorData *)(local_30 + 0x112) = SVar21;
               if (*(char *)(*(int *)(pSVar16 + 0x40) + 0x34) == '\0') {
@@ -3430,7 +3430,7 @@ LAB_0050ec75:
                  (((auVar28 = ZEXT416((uint)*(float *)(local_30 + 0x118)),
                    *(float *)(local_30 + 0x118) == 0.0 &&
                    (*(SensorData *)(local_30 + 0x45) == (byte)0x0)) || (cVar4 != '\0')))) {
-                *(SensorData *)(local_30 + 0x45) = (byte)0x1;
+                *(byte *)(local_30 + 0x45) = 1;
               }
             }
             else {
@@ -3457,7 +3457,7 @@ LAB_0050ec75:
                         ((std::string *)(local_30 + 0x48),(std::string *)(pSVar16 + 8));
               ghidra::lib::basic_string__operator_x3d
                         ((std::string *)(local_30 + 0x90),(std::string *)(pSVar16 + 0x238));
-              *(SensorData *)(local_30 + 0x45) = (byte)0x1;
+              *(byte *)(local_30 + 0x45) = 1;
               pSVar17 = local_54;
             }
           }
@@ -3560,8 +3560,8 @@ LAB_0050ec75:
               iVar6 = (int)local_3c * 4;
               *(int *)(local_30 + 0xe8) = iVar19 + 0xf;
               *(undefined4 *)(local_30 + 0x114) = 0xc0000000;
-              *(SensorData *)(local_30 + 0x121) = (byte)0x1;
-              *(SensorData *)(local_30 + 0x10c) = (byte)0x1;
+              *(byte *)(local_30 + 0x121) = 1;
+              *(byte *)(local_30 + 0x10c) = 1;
               *(undefined4 *)(local_30 + 4) =
                    *(undefined4 *)
                     (*(int *)(*(int *)(*(int *)(local_60 + 0x24) + 0x9c) + iVar6) + 0x44);
@@ -3588,8 +3588,8 @@ LAB_0050ec75:
               // [seh] local_8 = 0x1d;
               // [mislabelled-dtor] word::~word((word *)local_2c);
               // [seh] local_8 = 0xffffffff;
-              *(SensorData *)(local_30 + 8) = (byte)0x1;
-              *(SensorData *)(local_30 + 9) = (byte)0x1;
+              *(byte *)(local_30 + 8) = 1;
+              *(byte *)(local_30 + 9) = 1;
               *(undefined4 *)(local_30 + 0x11c) = 0;
               ghidra::str::assign((std::string *)(local_30 + 0xc0),"`$unknown",9);
               bVar20 = ghidra::lib::basic_string___Equal
@@ -3755,7 +3755,7 @@ LAB_0050ec75:
             auVar28 = ZEXT416((uint)*(float *)(pUVar3 + 0x128));
             if (((float)(iVar6 + 0xf) < *(float *)(pUVar3 + 0x128)) &&
                (*(SensorData *)(local_30 + 0x45) == (byte)0x0)) {
-              *(SensorData *)(local_30 + 0x45) = (byte)0x1;
+              *(byte *)(local_30 + 0x45) = 1;
             }
           }
         }
@@ -3810,8 +3810,8 @@ LAB_0050ec75:
                 *(Ship **)(local_30 + 0x130) = pSVar17;
                 *(undefined4 *)(local_30 + 0xd8) =
                      *(undefined4 *)(*(int *)(pSVar17 + 0x254) + 0x158);
-                *(SensorData *)(local_30 + 8) = (byte)0x1;
-                *(SensorData *)(local_30 + 9) = (byte)0x1;
+                *(byte *)(local_30 + 8) = 1;
+                *(byte *)(local_30 + 9) = 1;
                 *(undefined4 *)(local_30 + 0x11c) = 0;
                 *(undefined4 *)(local_30 + 0x128) = 0;
                 ghidra::lib::vector__push_back((ghidra::vector *)((char *)this_ + 0x214),&local_30);
@@ -3841,7 +3841,7 @@ LAB_0050ec75:
                 auVar28._0_8_ = (double)*(ulonglong *)(pSVar17 + 0x30);
                 *(ulonglong *)(local_30 + 0x18) = *(ulonglong *)(pSVar17 + 0x30);
               }
-              *(SensorData *)(local_30 + 0x44) = (byte)0x1;
+              *(byte *)(local_30 + 0x44) = 1;
               *(undefined4 *)(local_30 + 0x40) = 0;
               ghidra::lib::basic_string__operator_x3d
                         ((std::string *)(local_30 + 0x60),*(std::string **)(pSVar17 + 0x254));
@@ -3853,7 +3853,7 @@ LAB_0050ec75:
               auVar28._8_8_ = 0;
               auVar28._0_8_ = (double)*(ulonglong *)(pSVar17 + 0x30);
               *(ulonglong *)(local_30 + 0x18) = *(ulonglong *)(pSVar17 + 0x30);
-              *(SensorData *)(local_30 + 0x122) = (byte)0x1;
+              *(byte *)(local_30 + 0x122) = 1;
               getSpeed(pSVar17);
               if (0.0 < auVar28._0_4_) {
                 getMotionAngle(pSVar17);
@@ -4219,7 +4219,7 @@ LAB_0051009e:
       }
       *(undefined4 *)(*(int *)(iVar2 + 0x20) + 0x3c + param_2 * 4) = 0;
     }
-    this_02[800] = (byte)0x1;
+    ((byte *)(this_02))[800] = 1;
     *(int *)(this_02 + 0x3c8) = param_2;
     *(Ship **)(*(int *)(*(int *)((char *)this + 0x40) + 0x20) + 0x3c + param_2 * 4) = this_02;
     local_3c = 0x510147;
@@ -4304,9 +4304,9 @@ void Ship::fireWeapon(int param_1)
       // [seh] local_8 = 0xffffffff;
       (pFVar4)->setFlag();
     }
-    pSVar11[800] = (byte)0x0;
+    ((byte *)(pSVar11))[800] = 0;
     setSector(pSVar11,*(int *)((char *)this + 0x20));
-    pSVar11[0x3c4] = (byte)0x1;
+    ((byte *)(pSVar11))[0x3c4] = 1;
     *(undefined8 *)(pSVar11 + 0x28) = *(undefined8 *)((char *)this + 0x28);
     *(undefined8 *)(pSVar11 + 0x30) = *(undefined8 *)((char *)this + 0x30);
     *(undefined4 *)(pSVar11 + 100) = *(undefined4 *)((char *)this + 100);
@@ -4319,7 +4319,7 @@ void Ship::fireWeapon(int param_1)
     dVar14 = local_48;
     __libm_sse2_sin_precise();
     *(Ship **)(pSVar11 + 0x39c) = this;
-    pSVar11[0x3fc] = (byte)0x1;
+    ((byte *)(pSVar11))[0x3fc] = 1;
     *(double *)(pSVar11 + 0x28) = (double)(float)(dVar14 * 0.25) + *(double *)(pSVar11 + 0x28);
     *(double *)(pSVar11 + 0x30) = (double)(float)local_38 + *(double *)(pSVar11 + 0x30);
     if (((((char *)this)[0x234] != (byte)0x0) && (*(int *)(pSVar11 + 0x38c) != 0)) &&
@@ -4353,7 +4353,7 @@ void Ship::fireWeapon(int param_1)
     (*(ComponentInterfaceInstance **)(*(int *)(*(int *)((char *)this + 0x40) + 0x20) + 0xc))->getEfficiencyPercent();
     (*(SystemManager **)(pSVar11 + 0x40))->totalPossiblePower();
     (*(SystemManager **)(pSVar11 + 0x40))->generatePower(fVar3);
-    pSVar11[0x3bc] = (byte)0x1;
+    ((byte *)(pSVar11))[0x3bc] = 1;
     *(undefined4 *)(pSVar11 + 0x3d0) = 1;
     local_48 = (double)CONCAT44((float)*(double *)(pSVar11 + 0x30),
                                 (float)*(double *)(pSVar11 + 0x28));
@@ -4599,10 +4599,10 @@ bool Ship::damage(int param_1, float param_2, DamageType param_3, Ship * param_4
   debugPrint("GAME","%s: TAKING %f damage of type %s");
   if (((char *)this)[0x234] != (byte)0x0) {
     if (param_3 == 1) {
-      g_gameData[0x172] = (byte)0x1;
+      ((byte *)(g_gameData))[0x172] = 1;
     }
     else if (param_3 == 0) {
-      g_gameData[0x171] = (byte)0x1;
+      ((byte *)(g_gameData))[0x171] = 1;
     }
   }
   local_58 = (MetaGameAction *)
@@ -4791,7 +4791,7 @@ LAB_00510cd8:
       ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
       local_4c = local_a0;
       // [seh] local_8 = 2;
-      local_a0[0] = (byte)0x0;
+      *(byte *)&(local_a0[0]) = 0;
       uStack_ac = 0x510e7c;
       ghidra::str::assign((std::string *)local_a0,"ships_disabled",0xe);
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
@@ -4904,7 +4904,7 @@ LAB_00510cd8:
       ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
       local_54 = local_a0;
       // [seh] local_8._0_1_ = 10;
-      local_a0[0] = (byte)0x0;
+      *(byte *)&(local_a0[0]) = 0;
       uStack_ac = 0x511299;
       ghidra::str::assign((std::string *)local_a0,"ships_destroyed",0xf);
       // [seh] local_8._0_1_ = 0xb;
@@ -4990,7 +4990,7 @@ LAB_00511441:
 LAB_00511415:
     if (((param_3 != 2) && (param_3 != 4)) && (param_3 != 0)) goto LAB_00511441;
     if (80.0 <= (float)local_58) {
-      damageConsole(this);
+      damageConsole();
     }
   }
   cVar4 = (**(code **)(*(int *)this + 0x20))();
@@ -5227,7 +5227,7 @@ LAB_005116ba:
   bVar3 = (this_03)->hasPassenger();
   pGVar18 = g_gameData;
   if (bVar3) {
-    g_gameData[0x1c7] = (byte)0x1;
+    ((byte *)(g_gameData))[0x1c7] = 1;
   }
   if ((g_gameLogic[0x72] != (byte)0x0) && (((char *)this)[0x234] != (byte)0x0)) {
     *(undefined4 *)g_gameLogic = 2;
@@ -5264,7 +5264,7 @@ LAB_005116ba:
   *(undefined4 *)(pGVar18 + 0x178) = *(undefined4 *)((char *)this + 0x20);
   if (((pSVar22 != (Ship *)0x0) && (iVar9 = *(int *)(pSVar22 + 0x44), iVar9 != 0)) &&
      ((iVar9 = *(int *)(iVar9 + 0x70), iVar9 == 7 || (iVar9 == 8)))) {
-    *(GameLogic *)(pGVar18 + 0x1c8) = (byte)0x1;
+    *(byte *)(pGVar18 + 0x1c8) = 1;
   }
   ((GameLogic *)pGVar18)->writeObituary();
   if (((*(int *)((char *)this + 0x44) != 0) && (iVar9 = *(int *)(*(int *)((char *)this + 0x44) + 0x124), iVar9 != 0)
@@ -5553,7 +5553,7 @@ int Ship::getValue()
   float fVar8;
   
   iVar6 = *(int *)(*(int *)((char *)this + 0x254) + 0xd8);
-  iVar1 = getHullDamagePercent(this);
+  iVar1 = getHullDamagePercent();
   fVar8 = (100.0 - (float)iVar1) / 100.0;
   if (fVar8 < 1.0) {
     iVar6 = (int)((float)(iVar6 / 5) * fVar8 + (float)(iVar6 - iVar6 / 5));
@@ -5728,7 +5728,7 @@ void Ship::setDocked(Ship * param_1, bool param_2, bool param_3)
     *(undefined4 *)(*(int *)(pGVar2 + 0xd0) + 0x374) = 0;
     (this_01)->render(true, true);
   }
-  clearSensorData(this);
+  clearSensorData();
   piVar8 = extraout_ECX;
   if (!param_3) {
     uVar11 = 0;
@@ -5762,7 +5762,7 @@ void Ship::setDocked(Ship * param_1, bool param_2, bool param_3)
       if (!bVar3) {
         *(undefined4 *)(pPVar4 + 0x3c4) = 0;
         *(undefined4 *)(pPVar4 + 0x3c8) = 0x40000000;
-        pPVar4[0x3c0] = (byte)0x1;
+        ((byte *)(pPVar4))[0x3c0] = 1;
       }
     }
   }
@@ -5860,7 +5860,7 @@ void Ship::setDocked(Ship * param_1, bool param_2, bool param_3)
     (this_05)->resetSpaceStationScreens();
     (*(Sector **)((char *)this + 0x24))->removeAllWeapons();
     pNVar6 = ghidra::any_singleton();
-    *pNVar6 = (byte)0x1;
+    *(byte *)(pNVar6) = 1;
     piStack_50 = (int *)0x512635;
     debugPrint("GAME","Removing all ships on next NPCShipManager cycle.");
     pPVar7 = Singleton<Pather>::instance;
@@ -5925,7 +5925,7 @@ void Ship::dockWith(Ship * param_1, bool param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  clearSensorData(this);
+  clearSensorData();
   *(undefined4 *)((char *)this + 0x274) = *(undefined4 *)((char *)this + 0x270);
   *(Ship **)((char *)this + 0x178) = param_1;
   (*(code *)**(undefined4 **)param_1)(param_1,uVar1);
@@ -5967,7 +5967,7 @@ void Ship::dockWith(Ship * param_1, bool param_2)
     }
     this_00 = *(LogSystem **)(*(int *)((char *)this + 0x40) + 0xc);
     if ((this_00 != (LogSystem *)0x0) && (this_00[0x62] != (byte)0x0)) {
-      this_00[0x62] = (byte)0x0;
+      ((byte *)(this_00))[0x62] = 0;
     }
     pSVar2 = param_1 + 8;
     if (0xf < *(uint *)(param_1 + 0x1c)) {
@@ -6519,9 +6519,9 @@ void Ship::performSectorChange(int param_1)
   // [cookie] pbVar3 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   pNVar4 = ghidra::any_singleton();
-  *pNVar4 = (byte)0x1;
+  *(byte *)(pNVar4) = 1;
   debugPrint("GAME","Removing all ships on next NPCShipManager cycle.");
-  clearSensorData(this);
+  clearSensorData();
   setSector(this,param_1);
   (*(Sector **)((char *)this + 0x24))->repopulateTradeLocations();
   *(undefined4 *)((char *)this + 0xd4) = 0;
@@ -6774,7 +6774,7 @@ LAB_0051399c:
     local_28 = *(float *)((char *)this + 0x4c);
   }
 LAB_00513c72:
-  g_gameLogic[0x11e] = (byte)0x1;
+  ((byte *)(g_gameLogic))[0x11e] = 1;
   performSectorChange(this,*(int *)((char *)this + 0x50));
   *(undefined1 **)((char *)this + 0x128) = &DAT_bf800000;
   *(double *)((char *)this + 0x28) = (double)local_2c;
@@ -6881,7 +6881,7 @@ LAB_00513c72:
     if (!bVar16) {
       *(undefined4 *)(pPVar4 + 0x3c4) = 0;
       *(undefined4 *)(pPVar4 + 0x3c8) = 0x40000000;
-      pPVar4[0x3c0] = (byte)0x1;
+      ((byte *)(pPVar4))[0x3c0] = 1;
     }
     (*(Sector **)((char *)this + 0x24))->removeAllWeapons();
     (g_gameLogic)->resetSyntheticInstances();
@@ -7841,7 +7841,7 @@ LAB_00515979:
                     ghidra::str::assign((std::string *)&stack0xffffff54,"",0);
                     local_30 = aMStack_c4;
                     // [seh] local_8._0_1_ = 7;
-                    aMStack_c4[0] = (byte)0x0;
+                    *(byte *)&(aMStack_c4[0]) = 0;
                     uStack_d0 = 0x51593c;
                     ghidra::str::assign
                               ((std::string *)aMStack_c4,"beacons_detected",0x10);
@@ -8034,7 +8034,7 @@ LAB_00515eb9:
     if (((((char *)this)[0x1b2] != (byte)0x0) &&
         (fVar19 = *(float *)((char *)this + 0x110), *(float *)((char *)this + 0x110) = fVar19 - local_48,
         fVar19 - local_48 <= 0.0)) &&
-       (pSVar14 = getMostDangerousSensorObject(this), *(SensorData **)((char *)this + 0x194) != pSVar14)) {
+       (pSVar14 = getMostDangerousSensorObject(), *(SensorData **)((char *)this + 0x194) != pSVar14)) {
       *(SensorData **)((char *)this + 0x194) = pSVar14;
       if (pSVar14 == (SensorData *)0x0) {
         *(undefined4 *)((char *)this + 400) = 0xffffffff;
@@ -8264,13 +8264,13 @@ void Ship::takeHazardDamage()
       if (((char *)this)[0x234] != (byte)0x0) {
         iVar1 = *(int *)(*(int *)((char *)this + 0x184) + 0x30);
         if (iVar1 == 2) {
-          g_gameData[0x1c4] = (byte)0x1;
+          ((byte *)(g_gameData))[0x1c4] = 1;
         }
         else if (iVar1 == 3) {
-          g_gameData[0x1c5] = (byte)0x1;
+          ((byte *)(g_gameData))[0x1c5] = 1;
         }
         else if (iVar1 == 4) {
-          g_gameData[0x1c6] = (byte)0x1;
+          ((byte *)(g_gameData))[0x1c6] = 1;
         }
       }
     }
@@ -8644,7 +8644,7 @@ void Ship::runHazardLogic(float param_1)
            *(undefined4 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x40) + 0xc) + 8) + 0x108);
       if (2 >= iVar4) goto LAB_00516e8f;
     }
-    takeHazardDamage(this);
+    takeHazardDamage();
   }
 LAB_00516e8f:
   if ((((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
@@ -8768,7 +8768,7 @@ void Ship::switchTravelState(TravelState param_1)
       return;
     }
     uStack_1c = 0x517193;
-    resetBurnVector(this);
+    resetBurnVector();
   }
   iVar1 = *(int *)((char *)this + 0x1c4);
   if (*(int *)((char *)this + 0x1c8) - iVar1 >> 5 != 0) {
@@ -8794,7 +8794,7 @@ void Ship::switchTravelState(TravelState param_1)
     ghidra::str::assign(abStack_30,"Resetting angle to target / burn vector.",0x28);
     log();
     uStack_1c = 0x517286;
-    resetBurnVector(this);
+    resetBurnVector();
   }
   return;
 }
@@ -8903,7 +8903,7 @@ void Ship::runMotionLogic(float param_1)
   local_18 = fVar7;
   local_18 = ((Vec2 *)((char *)this + 0x118))->getDistance(*(Vec2 *)&local_28);
   // [seh] local_8 = 0xffffffff;
-  distanceToDecelerateFromFull(this);
+  distanceToDecelerateFromFull();
   uStack_6c = 0x517564;
   local_24 = fVar7;
   angleInDegreesFrom();
@@ -8916,7 +8916,7 @@ void Ship::runMotionLogic(float param_1)
   }
   fVar9 = local_24 * 1.4;
   local_1c = fVar7;
-  if (((float)puVar12 * 1.4 + fVar9 <= local_20) || (getSpeed(this), fVar9 <= 0.0)) {
+  if (((float)puVar12 * 1.4 + fVar9 <= local_20) || (getSpeed(), fVar9 <= 0.0)) {
     if (0.2 <= local_18) {
       TVar13 = 2;
     }
@@ -8950,7 +8950,7 @@ void Ship::runMotionLogic(float param_1)
       else {
         if (local_14 != local_1c) {
           setMotionAngle(this,(float)pVVar6);
-          getMotionAngle(this);
+          getMotionAngle();
           local_1c = fVar9;
         }
         if (((local_14 != *(float *)((char *)this + 0x120)) &&
@@ -9042,7 +9042,7 @@ void Ship::runMotionLogic(float param_1)
         local_24 = (float)*(double *)((char *)this + 0x30);
         *pfVar3 = local_28;
         pfVar3[1] = local_24;
-        resetBurnVector(this);
+        resetBurnVector();
         local_28 = (float)*(double *)((char *)this + 0x28);
         fVar7 = (float)*(double *)((char *)this + 0x30);
         // [seh] local_8 = 2;
@@ -9063,7 +9063,7 @@ void Ship::runMotionLogic(float param_1)
         // [seh] ExceptionList = local_10;
         return;
       }
-      bVar5 = isStopping(this);
+      bVar5 = isStopping();
       if (!bVar5) {
         ghidra::lib::vector__insert(pvVar1);
       }
@@ -9147,7 +9147,7 @@ void Ship::performAllStopLogic(float param_1)
     if (*(int *)((char *)this + 0x1c8) - iVar1 >> 5 != 0) {
       ghidra::lib::vector__erase((ghidra::vector *)((char *)this + 0x1c4),&local_14,iVar1);
     }
-    resetBurnVector(this);
+    resetBurnVector();
     pSVar3 = this + 8;
     if (0xf < *(uint *)((char *)this + 0x1c)) {
       pSVar3 = *(Ship **)pSVar3;
@@ -9347,7 +9347,7 @@ void Ship::addWaypoint(undefined4 param_2, undefined4 param_3)
     *(undefined4 *)(pWVar1 + 0x1c) = local_14;
     *(int *)((char *)this + 0x1c8) = *(int *)((char *)this + 0x1c8) + 0x20;
   }
-  setWaypointFlags(this);
+  setWaypointFlags();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -9385,12 +9385,12 @@ void Ship::addWaypoint(GameObject * param_1)
     pWVar1[0x18] = (Waypoint)0x0;
     *(undefined4 *)(pWVar1 + 0x1c) = local_c;
     *(int *)((char *)this + 0x1c8) = *(int *)((char *)this + 0x1c8) + 0x20;
-    setWaypointFlags(this);
+    setWaypointFlags();
     return;
   }
   std::vector<>::_Emplace_reallocate<Waypoint>
             ((ghidra::vector *)((char *)this + 0x1c4),pWVar1,(Waypoint *)&local_28);
-  setWaypointFlags(this);
+  setWaypointFlags();
   return;
 }
 
@@ -9633,7 +9633,7 @@ void Ship::travelTo(NavPoint * param_1)
 
 {
   if (param_1 != (NavPoint *)0x0) {
-    clearWaypointFlags(this);
+    clearWaypointFlags();
     *(undefined4 *)((char *)this + 0x1c8) = *(undefined4 *)((char *)this + 0x1c4);
     *(NavPoint **)(*(int *)((char *)this + 0x44) + 0x34) = param_1;
     mapCourseTo(this,param_1);
@@ -9646,7 +9646,7 @@ void Ship::travelTo(NavPoint * param_1)
 void Ship::cancelTravel()
 
 {
-  clearWaypointFlags(this);
+  clearWaypointFlags();
   *(undefined4 *)((char *)this + 0x1c8) = *(undefined4 *)((char *)this + 0x1c4);
   *(undefined4 *)((char *)this + 0xd4) = 0;
   *(undefined4 *)((char *)this + 0x2c0) = 0;
@@ -9962,7 +9962,7 @@ void Ship::pathComplete(PathNode * param_1)
   // [seh] ExceptionList = &local_1c;
   debugPrint("GAME","%s: path successful. Executing.");
   ((char *)this)[0x2ec] = (byte)0x0;
-  clearWaypointFlags(this);
+  clearWaypointFlags();
   pAVar9 = (AnimationFrames *)0x0;
   *(undefined4 *)((char *)this + 0x1c8) = *(undefined4 *)((char *)this + 0x1c4);
   local_64 = (AnimationFrames *)0x0;
@@ -10280,7 +10280,7 @@ void Ship::allStop()
   undefined1 local_c;
   undefined4 local_8;
   
-  clearWaypointFlags(this);
+  clearWaypointFlags();
   pWVar1 = *(Waypoint **)((char *)this + 0x1c4);
   *(Waypoint **)((char *)this + 0x1c8) = pWVar1;
   local_24 = 0;

@@ -510,7 +510,7 @@ void ComputerSystem::sendCurrentDraft()
 void ComputerSystem::doneWithDraft()
 
 {
-  showDrafts(this);
+  showDrafts();
   debugPrint("DETAIL","doneWithDraft()");
   *(undefined4 *)((char *)this + 0x5c) = 0;
   return;
@@ -540,7 +540,7 @@ void ComputerSystem::showDrafts()
 void ComputerSystem::doneWithEmail()
 
 {
-  showEmails(this);
+  showEmails();
   *(undefined4 *)((char *)this + 8) = 0;
   debugPrint("DETAIL","doneWithEmail()");
   *(undefined4 *)((char *)this + 0x18) = 0;
@@ -562,7 +562,7 @@ void ComputerSystem::showEmails()
 void ComputerSystem::doneWithArticle()
 
 {
-  showArticles(this);
+  showArticles();
   *(undefined4 *)((char *)this + 8) = 0;
   return;
 }
@@ -1263,7 +1263,7 @@ void ComputerSystem::renderArticles(CommsData * param_1)
     local_14._0_1_ = 3;
     local_b4 = 0;
     local_b0 = 0xf;
-    local_c4[0] = (byte)0x0;
+    *(byte *)&(local_c4[0]) = 0;
     uStack_d0 = 0x4b581f;
     ghidra::str::assign((std::string *)local_c4,"`7Articles [`$Q`7uit]",0x15);
     local_14._0_1_ = 4;
@@ -1425,7 +1425,7 @@ void ComputerSystem::renderEmails(CommsData * param_1)
       // [seh] local_8._0_1_ = 3;
       local_a0 = 0;
       local_9c = 0xf;
-      local_b0[0] = (byte)0x0;
+      *(byte *)&(local_b0[0]) = 0;
       uStack_bc = 0x4b5ace;
       ghidra::str::assign
                 ((std::string *)local_b0,
@@ -1496,7 +1496,7 @@ void ComputerSystem::renderDraft(CommsData * param_1, int param_2)
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar6 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar6;
-        *pEVar6 = (byte)0x0;
+        *(byte *)(pEVar6) = 0;
         *(undefined4 *)(pEVar6 + 4) = 0;
         *(undefined4 *)(pEVar6 + 8) = 0;
         *(undefined4 *)(pEVar6 + 0xc) = 0;
@@ -1746,7 +1746,7 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
     if (pEVar9 == (EmailManager *)0x0) {
       pEVar9 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar9;
-      *pEVar9 = (byte)0x0;
+      *(byte *)(pEVar9) = 0;
       *(undefined4 *)(pEVar9 + 4) = 0;
       *(undefined4 *)(pEVar9 + 8) = 0;
       *(undefined4 *)(pEVar9 + 0xc) = 0;
@@ -1765,7 +1765,7 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
         iVar12 = (int)pbVar17 - local_4c >> 0x1f;
         if (((int)pbVar17 - local_4c) / 0x18 + iVar12 == iVar12) {
           local_40 = local_70;
-          local_70[0] = (byte)0x0;
+          *(byte *)&(local_70[0]) = 0;
           uStack_7c = 0x4b63d2;
           ghidra::str::assign((std::string *)local_70,"** no options **",0x10);
           local_3c = (EmailManager *)&local_98;
@@ -1777,7 +1777,7 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
           // [seh] local_8._0_1_ = 7;
           local_a0 = 0;
           local_9c = 0xf;
-          local_b0[0] = (byte)0x0;
+          *(byte *)&(local_b0[0]) = 0;
           uStack_bc = 0x4b641c;
           ghidra::str::assign
                     ((std::string *)local_b0,"Messages `7- `%Drafts `7- [`$I`7nbox] [`$Q`7uit]",
@@ -1786,7 +1786,7 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
         }
         else {
           local_40 = local_70;
-          local_70[0] = (byte)0x0;
+          *(byte *)&(local_70[0]) = 0;
           uStack_7c = 0x4b635d;
           ghidra::str::assign((std::string *)local_70,"** no options **",0x10);
           local_3c = (EmailManager *)&local_98;
@@ -1798,7 +1798,7 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
           // [seh] local_8._0_1_ = 4;
           local_a0 = 0;
           local_9c = 0xf;
-          local_b0[0] = (byte)0x0;
+          *(byte *)&(local_b0[0]) = 0;
           uStack_bc = 0x4b63a7;
           ghidra::str::assign
                     ((std::string *)local_b0,"Messages `7- `%Drafts `7- [`$I`7nbox] [`$Q`7uit]",
@@ -1832,7 +1832,7 @@ LAB_004b646a:
     if (pEVar9 == (EmailManager *)0x0) {
       pEVar9 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar9;
-      *pEVar9 = (byte)0x0;
+      *(byte *)(pEVar9) = 0;
       *(undefined4 *)(pEVar9 + 4) = 0;
       *(undefined4 *)(pEVar9 + 8) = 0;
       *(undefined4 *)(pEVar9 + 0xc) = 0;

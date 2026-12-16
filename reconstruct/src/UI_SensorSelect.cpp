@@ -503,7 +503,7 @@ void UI_SensorSelect::specialDataCheckFunction(float param_1)
   bool bVar1;
   
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
-    bVar1 = renderDesiredText(this);
+    bVar1 = renderDesiredText();
     if (bVar1) {
       (**(code **)(*(int *)this + 0x294))();
     }

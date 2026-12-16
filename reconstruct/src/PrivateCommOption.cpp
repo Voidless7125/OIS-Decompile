@@ -331,7 +331,7 @@ PrivateCommOption::PrivateCommOption(PrivateCommOption * param_1)
   *(undefined8 *)((char *)this + 0x18) = *(undefined8 *)(param_1 + 0x18);
   *(undefined4 *)(param_1 + 0x18) = 0;
   *(undefined4 *)(param_1 + 0x1c) = 0xf;
-  param_1[8] = (byte)0x0;
+  ((byte *)(param_1))[8] = 0;
   *(undefined4 *)((char *)this + 0x30) = 0;
   *(undefined4 *)((char *)this + 0x34) = 0;
   uVar6 = *(undefined4 *)(param_1 + 0x24);
@@ -344,7 +344,7 @@ PrivateCommOption::PrivateCommOption(PrivateCommOption * param_1)
   *(undefined8 *)((char *)this + 0x30) = *(undefined8 *)(param_1 + 0x30);
   *(undefined4 *)(param_1 + 0x30) = 0;
   *(undefined4 *)(param_1 + 0x34) = 0xf;
-  param_1[0x20] = (byte)0x0;
+  ((byte *)(param_1))[0x20] = 0;
   *(undefined4 *)((char *)this + 0x38) = *(undefined4 *)(param_1 + 0x38);
   *(undefined4 *)((char *)this + 100) = 0;
   uStack_7 = 0;
@@ -384,7 +384,7 @@ PrivateCommOption::PrivateCommOption(PrivateCommOption * param_1)
   *(undefined8 *)((char *)this + 0x78) = *(undefined8 *)(param_1 + 0x78);
   *(undefined4 *)(param_1 + 0x78) = 0;
   *(undefined4 *)(param_1 + 0x7c) = 0xf;
-  param_1[0x68] = (byte)0x0;
+  ((byte *)(param_1))[0x68] = 0;
   *(undefined4 *)((char *)this + 0xa4) = 0;
   // [seh] local_8 = 6;
   pPVar1 = *(PrivateCommOption **)(param_1 + 0xa4);

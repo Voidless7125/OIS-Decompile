@@ -404,8 +404,8 @@ LAB_004ff0a6:
   *(float *)((char *)this + 0x40) = (1.5 - fVar5 * 0.5 * local_14 * local_14) * local_14 * fVar5;
   if ((*(char *)(*(int *)(pGVar1 + 0xcc) + 0xb8) != '\0') ||
      (bVar2 = ((GameLogic *)((uint)fVar5 >> 1))->playerHostilePiratesInSector(*(int *)(*(int *)((char *)this + 0x24) + 0x20)),
-     AVar3 = (byte)0x0, bVar2)) {
-    AVar3 = (byte)0x1;
+     *(byte *)&AVar3 = 0, bVar2)) {
+    *(byte *)&AVar3 = 1;
   }
   ((char *)this)[0x3d] = AVar3;
   *(undefined1 **)((char *)this + 0x38) = &DAT_bf800000;

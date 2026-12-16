@@ -126,7 +126,7 @@ LAB_00571b9a:
   iVar3 = 0;
   do {
     if (*(int *)((char *)this + 0x428) == 0) {
-      this[iVar3 + 0x431] = (byte)0x1;
+      ((byte *)(this))[iVar3 + 0x431] = 1;
     }
     else {
       this[iVar3 + 0x431] = *(UI_ModuleRepair *)(*(int *)((char *)this + 0x428) + 0x1e + iVar3);
@@ -136,7 +136,7 @@ LAB_00571b9a:
   *(undefined4 *)((char *)this + 0x41c) = 0x65;
   ((char *)this)[0x286] = (byte)0x1;
   ((char *)this)[0x284] = (byte)0x1;
-  syncAddonAndComponentStates(this);
+  syncAddonAndComponentStates();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -160,7 +160,7 @@ UI_ModuleRepair::~UI_ModuleRepair()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  cleanupRender(this);
+  cleanupRender();
   this_00 = *(Rect **)((char *)this + 0x554);
   if (this_00 != (Rect *)0x0) {
     pRVar4 = *(Rect **)((char *)this + 0x558);
@@ -861,7 +861,7 @@ void UI_ModuleRepair::render()
   pSVar5 = loadSprite();
   *(Sprite **)((char *)this + 0x528) = pSVar5;
   (**(code **)(*(int *)this + 0x108))();
-  renderButton(this);
+  renderButton();
   fVar1 = *(float *)((char *)this + 0x4e0);
   if (*(char *)(*(int *)((char *)this + 0x428) + 0x1c) == '\0') {
     if (fVar1 != -2.0) goto LAB_00572e48;
@@ -880,7 +880,7 @@ LAB_00572e48:
             ((std::string *)&stack0xffffffa8,"ComponentBackground_Glass.png",0x1d);
   pSVar5 = loadSprite();
   *(Sprite **)((char *)this + 0x528) = pSVar5;
-  setCoverState(this);
+  setCoverState();
   fStack_48 = *(float *)((char *)this + 0x528);
   pSStack_4c = (Sprite *)0x572e9a;
   (**(code **)(*(int *)this + 0x108))();
@@ -924,7 +924,7 @@ LAB_00572f7e:
     (**(code **)(*(int *)this + 0x108))();
     iVar8 = iVar8 + 1;
     if (3 < iVar8) {
-      setScrewState(this);
+      setScrewState();
       **(undefined1 **)((char *)this + 0x288) = 1;
       iVar8 = *(int *)this;
       (**(code **)(**(int **)((char *)this + 0x520) + 0xb0))();
@@ -984,7 +984,7 @@ LAB_0057304c:
   if (local_10 != iVar9) {
     *(int *)((char *)this + 0x428) = local_10;
     if (local_10 == 0) {
-      UVar13 = (byte)0x0;
+      *(byte *)&UVar13 = 0;
     }
     else {
       UVar13 = *(UI_ModuleRepair *)(local_10 + 99);
@@ -1028,7 +1028,7 @@ LAB_0057304c:
     }
     *(float *)((char *)this + 0x4f4) = fVar14;
     if (local_10 == 0) {
-      UVar13 = (byte)0x1;
+      *(byte *)&UVar13 = 1;
     }
     else {
       UVar13 = (UI_ModuleRepair)(*(char *)(local_10 + 0x1c) == '\0');
@@ -1129,7 +1129,7 @@ LAB_005733bb:
         if (((pfVar3 != (float *)0x0) && (*piVar2 == *(int *)pfVar3[1])) &&
            ((float)piVar2[1] == *pfVar3)) goto LAB_00573426;
 LAB_005733ff:
-        syncAddonAndComponentStates(this);
+        syncAddonAndComponentStates();
         goto LAB_00573466;
       }
       if (pfVar3 != (float *)0x0) goto LAB_005733ff;
@@ -1397,7 +1397,7 @@ LAB_00573898:
   }
   if ((UVar1 != ((char *)this)[0x518]) || (UVar2 != ((char *)this)[0x519])) {
     local_5 = true;
-    renderButton(this);
+    renderButton();
   }
   if (*(float *)((char *)this + 0x4e0) < 0.0) goto LAB_00573a14;
   *(float *)((char *)this + 0x4e0) = in_XMM1_Da * 600.0 + *(float *)((char *)this + 0x4e0);
@@ -1427,7 +1427,7 @@ LAB_005739e2:
     uVar12 = 1;
   }
   (**(code **)(*piVar8 + 0xb4))(uVar12);
-  setCoverState(this);
+  setCoverState();
   local_5 = true;
 LAB_00573a14:
   fVar11 = *(float *)((char *)this + 0x4e4) + in_XMM1_Da;
@@ -1468,7 +1468,7 @@ LAB_00573acd:
       iVar6 = iVar6 + 1;
       pUVar5 = pUVar5 + 4;
     } while (iVar6 < 4);
-    setScrewState(this);
+    setScrewState();
   }
   return local_5;
 }
@@ -1566,7 +1566,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
   }
   else {
     uStack_44 = 0x573c75;
-    iVar5 = getComponentSlot(this);
+    iVar5 = getComponentSlot();
     if (iVar5 != -1) {
       if (99 < iVar5) {
         (*(ScreenInterface **)((char *)this + 0x278))->clearToolTip();

@@ -71,7 +71,7 @@ void CommsManager::addLiveMessage(undefined4 param_1, std::string * param_3)
   *pbVar4 = (std::string)0x0;
   *(undefined4 *)(this_00 + 0x2c) = 0;
   *(undefined4 *)(this_00 + 0x30) = 0xf;
-  this_00[0x1c] = (byte)0x0;
+  ((byte *)(this_00))[0x1c] = 0;
   *(undefined4 *)(this_00 + 0x48) = 0;
   *(undefined4 *)(this_00 + 0x4c) = 0xf;
   *pbVar3 = (std::string)0x0;

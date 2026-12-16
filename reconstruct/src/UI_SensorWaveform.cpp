@@ -116,10 +116,10 @@ void UI_SensorWaveform::render()
       (**(code **)(iVar1 + 0xac))();
       (**(code **)(*(int *)this + 0x108))();
       if (*(int *)(*(int *)(**(int **)(*(int *)(g_gameData + 0xd0) + 0x40) + 8) + 0xb0) == 1) {
-        renderAnalog(this);
+        renderAnalog();
       }
       else {
-        renderDigital(this);
+        renderDigital();
       }
       local_30 = 0.0;
       do {

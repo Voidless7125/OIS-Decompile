@@ -237,7 +237,7 @@ void PrivateComm::changeElement(int param_1)
   
   if (0 < param_1) {
     local_14 = 0x42fed4;
-    iVar2 = getNextValidElement(this);
+    iVar2 = getNextValidElement();
     *(int *)((char *)this + 0x24) = iVar2;
     return;
   }
@@ -331,7 +331,7 @@ int PrivateComm::getValidatedElement()
                        ),*(undefined4 *)(g_gameData + 0xd0),0);
     if (!bVar1) {
       local_18 = 0x43010c;
-      iVar2 = getNextValidElement(this);
+      iVar2 = getNextValidElement();
       return iVar2;
     }
   }

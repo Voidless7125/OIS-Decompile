@@ -178,7 +178,7 @@ Weapon::Weapon(Ship * param_1, WeaponClass * param_2)
   *(undefined4 *)((char *)this + 0x420) = 0;
   *(undefined1 *)(*(int *)((char *)this + 0x40) + 0x34) = 0;
   ((char *)this)[0x235] = (byte)0x0;
-  updateTarget(this);
+  updateTarget();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -314,7 +314,7 @@ bool Weapon::canFire()
     if ((WVar1 == (byte)0x0) && (*(float *)((char *)this + 0x3c0) == -1.0)) {
       return false;
     }
-    WVar1 = (byte)0x1;
+    *(byte *)&WVar1 = 1;
   }
   return (bool)WVar1;
 }
@@ -352,7 +352,7 @@ void Weapon::destroy()
   }
   debugPrint("DETAIL","%s: I am destroyed.",pWVar1);
   if ((((char *)this)[0x3cc] == (byte)0x0) && (((char *)this)[0x3c5] != (byte)0x0)) {
-    detonateWarhead(this);
+    detonateWarhead();
   }
   ((char *)this)[0x3cc] = (byte)0x1;
   return;
@@ -677,7 +677,7 @@ LAB_0051d8ec:
         if (*(Ship *)(pWVar20 + 0x3dc) == (byte)0x0) {
           debugPrint("AI","%s: regained contact with my target, %s");
           iVar12 = *(int *)(pWVar20 + 0x38c);
-          *(Ship *)(pWVar20 + 0x3dc) = (byte)0x1;
+          *(byte *)(pWVar20 + 0x3dc) = 1;
         }
         puVar4 = (undefined4 *)(iVar12 + 0xf8);
         if (iVar12 == 0) {
@@ -725,7 +725,7 @@ LAB_0051d8ec:
       }
       else if (*(Ship *)(pWVar20 + 0x3dc) != (byte)0x0) {
         debugPrint("AI","%s: Lost contact with my target, %s");
-        *(Ship *)(pWVar20 + 0x3dc) = (byte)0x0;
+        *(byte *)(pWVar20 + 0x3dc) = 0;
       }
     }
     // [seh] local_8 = 0xffffffff;
@@ -773,7 +773,7 @@ LAB_0051d8ec:
       ghidra::str::assign((std::string *)&stack0xffffff48,"",0);
       local_68 = local_d0;
       // [seh] local_8 = 10;
-      local_d0[0] = (byte)0x0;
+      *(byte *)&(local_d0[0]) = 0;
       uStack_dc = 0x51dcca;
       ghidra::str::assign((std::string *)local_d0,"hit_by_torp",0xb);
       // [seh] local_8 = CONCAT31(local_8._1_3_,0xb);
@@ -1051,7 +1051,7 @@ void Weapon::runLogic(float param_1)
     *(float *)((char *)this + 0x41c) =
          (1.5 - fVar6 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 * fVar6;
   }
-  updateTarget(this);
+  updateTarget();
   iVar1 = *(int *)((char *)this + 0x38c);
   if (iVar1 != 0) {
     if (*(int *)(iVar1 + 0x30) == 1) {
@@ -1427,7 +1427,7 @@ LAB_0051ec11:
     }
     // [seh] local_8 = 0xffffffff;
     if (bVar10) {
-      goActive(this);
+      goActive();
     }
     iVar7 = *(int *)(*(int *)((char *)this + 0x40) + 4);
     bVar10 = *(char *)(iVar7 + 0x62) == '\0';

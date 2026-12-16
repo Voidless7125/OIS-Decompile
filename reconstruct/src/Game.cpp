@@ -37,14 +37,14 @@ bool Game::init()
   if (HardwareOutput::m_instance == (HardwareOutput *)0x0) {
     pHVar2 = (HardwareOutput *)operator_new(0x14);
     HardwareOutput::m_instance = pHVar2;
-    *pHVar2 = (byte)0x0;
+    *(byte *)(pHVar2) = 0;
     *(undefined4 *)(pHVar2 + 4) = 0;
     *(undefined4 *)(pHVar2 + 8) = 0;
     *(undefined4 *)(pHVar2 + 0xc) = 0;
     *(undefined4 *)(pHVar2 + 0x10) = 0;
   }
   this_00 = (std::string *)(g_gameData + 0xb4);
-  g_gameLogic[0x72] = (byte)0x1;
+  ((byte *)(g_gameLogic))[0x72] = 1;
   ghidra::str::assign(this_00,"mainmenu",8);
   pGVar4 = g_gameLogic;
   pGVar8 = g_gameLogic + 0x71;

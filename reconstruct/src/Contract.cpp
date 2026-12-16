@@ -733,7 +733,7 @@ void Contract::describeShortToVector()
     iVar9 = *(int *)((char *)this + 0x54);
   }
   if (0 < *(int *)(iVar9 + 0x44)) {
-    iVar9 = hoursLeft(this);
+    iVar9 = hoursLeft();
     if (iVar9 < 1) {
       local_1c = 0;
       uStack_18 = 0xf;
@@ -969,7 +969,7 @@ LAB_00483c91:
   if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
     pEVar3 = (EmailManager *)operator_new(0x2c);
     ghidra::Singleton<void>::instance = pEVar3;
-    *pEVar3 = (byte)0x0;
+    *(byte *)(pEVar3) = 0;
     *(undefined4 *)(pEVar3 + 4) = 0;
     *(undefined4 *)(pEVar3 + 8) = 0;
     *(undefined4 *)(pEVar3 + 0xc) = 0;
@@ -1111,7 +1111,7 @@ void Contract::performContractFailure()
   if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
     pEVar2 = (EmailManager *)operator_new(0x2c);
     ghidra::Singleton<void>::instance = pEVar2;
-    *pEVar2 = (byte)0x0;
+    *(byte *)(pEVar2) = 0;
     *(undefined4 *)(pEVar2 + 4) = 0;
     *(undefined4 *)(pEVar2 + 8) = 0;
     *(undefined4 *)(pEVar2 + 0xc) = 0;

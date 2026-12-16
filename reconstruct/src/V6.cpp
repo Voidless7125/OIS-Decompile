@@ -234,7 +234,7 @@ void V6::loadEmails(_iobuf * param_1)
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar8 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar8;
-        *pEVar8 = (byte)0x0;
+        *(byte *)(pEVar8) = 0;
         *(undefined4 *)(pEVar8 + 4) = 0;
         *(undefined4 *)(pEVar8 + 8) = 0;
         *(undefined4 *)(pEVar8 + 0xc) = 0;
@@ -373,7 +373,7 @@ void V6::loadEmails(_iobuf * param_1)
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar8 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar8;
-        *pEVar8 = (byte)0x0;
+        *(byte *)(pEVar8) = 0;
         *(undefined4 *)(pEVar8 + 4) = 0;
         *(undefined4 *)(pEVar8 + 8) = 0;
         *(undefined4 *)(pEVar8 + 0xc) = 0;
@@ -425,7 +425,7 @@ void V6::loadEmails(_iobuf * param_1)
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar8 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar8;
-        *pEVar8 = (byte)0x0;
+        *(byte *)(pEVar8) = 0;
         *(undefined4 *)(pEVar8 + 4) = 0;
         *(undefined4 *)(pEVar8 + 8) = 0;
         *(undefined4 *)(pEVar8 + 0xc) = 0;

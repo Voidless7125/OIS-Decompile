@@ -335,7 +335,7 @@ int ShipModule::getFreeHousingSlots()
   if (*(int *)(iVar1 + 4) != 8) {
     return 0;
   }
-  iVar2 = getHousedObjectCount(this);
+  iVar2 = getHousedObjectCount();
   return (int)(*(float *)(iVar1 + 0x104) - (float)iVar2);
 }
 
@@ -1229,7 +1229,7 @@ LAB_004af5c3:
           ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
           local_44 = aSStack_a0;
           // [seh] local_8 = 7;
-          aSStack_a0[0] = (byte)0x0;
+          *(byte *)&(aSStack_a0[0]) = 0;
           uStack_ac = 0x4af97b;
           ghidra::str::assign((std::string *)aSStack_a0,"pdl_kills",9);
           // [seh] local_8 = CONCAT31(local_8._1_3_,8);
@@ -1321,7 +1321,7 @@ LAB_004af5c3:
           ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
           local_40 = (Ship *)aSStack_a0;
           // [seh] local_8 = 0xb;
-          aSStack_a0[0] = (byte)0x0;
+          *(byte *)&(aSStack_a0[0]) = 0;
           uStack_ac = 0x4afb7d;
           ghidra::str::assign((std::string *)aSStack_a0,"ships_hacked",0xc);
           // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
@@ -1404,7 +1404,7 @@ LAB_004af5c3:
         ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
         local_4c = (Ship *)aSStack_a0;
         // [seh] local_8 = 0x10;
-        aSStack_a0[0] = (byte)0x0;
+        *(byte *)&(aSStack_a0[0]) = 0;
         uStack_ac = 0x4b0075;
         ghidra::str::assign((std::string *)aSStack_a0,"cargo_collected",0xf);
         // [seh] local_8 = CONCAT31(local_8._1_3_,0x11);

@@ -1574,7 +1574,7 @@ void InputConfiguration::setOption(ShipCommand param_1, KeyCode param_2)
   ghidra::str::assign(local_4c,(&PTR_s_NONE_005e1a28)[param_1],(int)pcVar7 - param_2);
   param_2 = new ((void *)(pIVar6)) InputOption();
   // [seh] local_8 = 0xffffffff;
-  *(MetaGameAction *)(param_2 + 0x18) = (byte)0x1;
+  *(byte *)(param_2 + 0x18) = 1;
   ppMVar2 = *(MetaGameAction ***)((char *)this + 0x10);
   if (*(MetaGameAction ***)((char *)this + 0x14) == ppMVar2) {
     ghidra::lib::vector___Emplace_reallocate(this_00,ppMVar2,(MetaGameAction **)&param_2);

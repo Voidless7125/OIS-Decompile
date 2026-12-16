@@ -357,11 +357,11 @@ bool UI_Selector::checkButtonStates(float param_2)
   // [seh] local_8 = 0;
   bVar1 = shipDataCanPrev((ShipDataInputType)puVar4);
   bVar2 = shipDataCanNext((ShipDataInputType)puVar4);
-  UVar5 = (byte)0x0;
+  *(byte *)&UVar5 = 0;
   if (((bVar1) && (0.0 <= param_2)) && (param_2 < 11.0)) {
-    UVar5 = (byte)0x1;
+    *(byte *)&UVar5 = 1;
   }
-  UVar3 = (byte)0x0;
+  *(byte *)&UVar3 = 0;
   if ((bVar2) && ((float)(*(int *)((char *)this + 0x2a0) + -0xb) <= param_2)) {
     UVar3 = (UI_Selector)(param_2 <= (float)*(int *)((char *)this + 0x2a0));
   }

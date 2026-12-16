@@ -127,7 +127,7 @@ LAB_0055e44c:
   }
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
   if (!bVar1) {
-    update(this);
+    update();
   }
   iVar4 = *(int *)((char *)this + 0x294);
   if (iVar4 == -1) {
@@ -315,7 +315,7 @@ UIText::~UIText()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  cleanupRender(this);
+  cleanupRender();
   pvVar1 = *(void **)((char *)this + 0x2e4);
   if (pvVar1 != (void *)0x0) {
     pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x2ec) - (int)pvVar1 & 0xfffffffc);
@@ -491,7 +491,7 @@ void UIText::setText(char param_2, char param_3, std::string * param_4)
     *(undefined4 *)((char *)this + 0x294) = 0xffffffff;
   }
   if (param_2 != '\0') {
-    update(this);
+    update();
   }
   iVar3 = *(int *)((char *)this + 0x294);
   if (iVar3 == -1) {
@@ -556,7 +556,7 @@ LAB_0055ed65:
 void UIText::cleanup()
 
 {
-  cleanupRender(this);
+  cleanupRender();
                     // WARNING: Could not recover jumptable at 0x0055edab. Too many branches
                     // WARNING: Treating indirect jump as call
   ((Node *)this)->cleanup();

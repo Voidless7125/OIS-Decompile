@@ -24,7 +24,7 @@ void Screen_Custom::configure()
   int iVar2;
   
   if (*(int *)((char *)this + 0x10) != 0) {
-    configureElements(this);
+    configureElements();
     iVar2 = *(int *)((char *)this + 0x10);
     iVar3 = *(int *)((char *)this + 0xc);
     if ((ghidra::vector *)(iVar3 + 0x94) != (ghidra::vector *)(iVar2 + 0x70)) {
@@ -190,7 +190,7 @@ void Screen_Custom::configureElements()
         *(undefined ***)pRVar4 = UI_Data::vftable;
         *(undefined4 *)(pRVar4 + 0x438) = 0;
         *(undefined4 *)(pRVar4 + 0x43c) = 0xf;
-        *(ScreenElement *)(pRVar4 + 0x428) = (byte)0x0;
+        *(byte *)(pRVar4 + 0x428) = 0;
         *(undefined4 *)(pRVar4 + 0x440) = 0;
         *(undefined4 *)(pRVar4 + 0x444) = 0;
         local_a8 = 0;
@@ -281,9 +281,9 @@ void Screen_Custom::configureElements()
         *(undefined4 *)(pRVar4 + 0x430) = 0;
         *(undefined4 *)(pRVar4 + 0x434) = 0;
         *(undefined4 *)(pRVar4 + 0x438) = 0;
-        *(ScreenElement *)(pRVar4 + 0x2dc) = (byte)0x1;
-        *(ScreenElement *)(pRVar4 + 0x284) = (byte)0x1;
-        *(ScreenElement *)(pRVar4 + 0x286) = (byte)0x1;
+        *(byte *)(pRVar4 + 0x2dc) = 1;
+        *(byte *)(pRVar4 + 0x284) = 1;
+        *(byte *)(pRVar4 + 0x286) = 1;
         local_d8 = 0;
         local_d4 = 0;
         // [seh] local_8 = 0x13;
@@ -322,7 +322,7 @@ void Screen_Custom::configureElements()
         *(undefined ***)pRVar4 = UI_PowerDetailScreen::vftable;
         *(undefined4 *)(pRVar4 + 0x438) = 0;
         *(undefined4 *)(pRVar4 + 0x43c) = 0xf;
-        *(ScreenElement *)(pRVar4 + 0x428) = (byte)0x0;
+        *(byte *)(pRVar4 + 0x428) = 0;
         *(undefined4 *)(pRVar4 + 0x440) = 0;
         local_e0 = 0;
         local_dc = 0;
@@ -423,8 +423,8 @@ void Screen_Custom::configureElements()
         *(undefined4 *)(pRVar4 + 0x438) = 0;
         *(undefined4 *)(pRVar4 + 0x43c) = 0xc2ac0000;
         *(undefined4 *)(pRVar4 + 0x440) = 0xc2ac0000;
-        *(ScreenElement *)(pRVar4 + 0x444) = (byte)0x0;
-        *(ScreenElement *)(pRVar4 + 0x286) = (byte)0x1;
+        *(byte *)(pRVar4 + 0x444) = 0;
+        *(byte *)(pRVar4 + 0x286) = 1;
         local_e8 = 0;
         local_e4 = 0;
         // [seh] local_8 = 0x19;
@@ -1106,9 +1106,9 @@ ScreenElement * Screen_Custom::renderEngPanel(Widget * param_1)
   *(undefined4 *)(this_00 + 0x438) = 0;
   *(undefined4 *)(this_00 + 0x43c) = 0;
   *(undefined4 *)(this_00 + 0x440) = 0;
-  this_00[0x2dc] = (byte)0x1;
-  this_00[0x286] = (byte)0x1;
-  this_00[0x284] = (byte)0x1;
+  ((byte *)(this_00))[0x2dc] = 1;
+  ((byte *)(this_00))[0x286] = 1;
+  ((byte *)(this_00))[0x284] = 1;
   *(undefined4 *)(this_00 + 0x41c) = 200;
   local_20 = 0.0;
   // [seh] local_8 = 1;
@@ -1197,8 +1197,8 @@ ScreenElement * Screen_Custom::renderComponentStorage(Widget * param_1)
     iVar5 = *(int *)(g_gameData + 0xd0) + 0x1dc;
   }
   *(int *)(this_00 + 0x438) = iVar5;
-  this_00[0x286] = (byte)0x1;
-  this_00[0x284] = (byte)0x1;
+  ((byte *)(this_00))[0x286] = 1;
+  ((byte *)(this_00))[0x284] = 1;
   local_48 = local_48 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_48,"nodrag",6);
   bVar4 = (pWVar3)->getOptionAsBool();
@@ -1287,9 +1287,9 @@ ScreenElement * Screen_Custom::renderWeaponTubes(Widget * param_1)
   *(undefined4 *)(this_00 + 0x43c) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
   bVar6 = ShipData::currentlyBoardedShip != (Ship *)0x0;
-  this_00[0x2dc] = (byte)0x1;
-  this_00[0x284] = (byte)0x1;
-  this_00[0x286] = (byte)0x1;
+  ((byte *)(this_00))[0x2dc] = 1;
+  ((byte *)(this_00))[0x284] = 1;
+  ((byte *)(this_00))[0x286] = 1;
   if (bVar6) {
     (**(code **)(*(int *)this_00 + 0x294))(uVar3);
   }
@@ -1466,7 +1466,7 @@ ScreenElement * Screen_Custom::renderIntroSequence(Widget * param_1)
     *(undefined4 *)(this_00 + 0x44c) = 0;
     *(undefined4 *)(this_00 + 0x440) = 0x3fc00000;
     *(undefined4 *)(this_00 + 0x444) = 0x3fc00000;
-    pGVar3[5] = (byte)0x1;
+    ((byte *)(pGVar3))[5] = 1;
   }
   else {
     *(undefined4 *)(this_00 + 0x448) = 4;
@@ -1879,12 +1879,12 @@ ScreenElement * Screen_Custom::renderSensorDisplay(Widget * param_1)
   *(undefined ***)this_00 = UI_SensorDisplay::vftable;
   *(undefined4 *)(this_00 + 0x438) = 0;
   *(undefined4 *)(this_00 + 0x43c) = 0xf;
-  this_00[0x428] = (byte)0x0;
+  ((byte *)(this_00))[0x428] = 0;
   *(undefined4 *)(this_00 + 0x440) = 0;
   *(undefined4 *)(this_00 + 0x444) = 0;
   *(undefined4 *)(this_00 + 0x458) = 0;
   *(undefined4 *)(this_00 + 0x45c) = 0xf;
-  this_00[0x448] = (byte)0x0;
+  ((byte *)(this_00))[0x448] = 0;
   *(undefined4 *)(this_00 + 0x460) = 0;
   local_20 = 0.0;
   // [seh] local_8 = 1;
@@ -2058,14 +2058,14 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
                (bool *)(*(ScreenInterface **)(local_18 + 0xc) + 0x70));
     // [seh] local_8._0_1_ = 5;
     *(undefined ***)this_00 = UI_Text::vftable;
-    this_00[0x428] = (byte)0x1;
+    ((byte *)(this_00))[0x428] = 1;
     *(undefined4 *)(this_00 + 0x42c) = uVar3;
     *(undefined4 *)(this_00 + 0x430) = uVar2;
     ghidra::str::ctor
               ((std::string *)(this_00 + 0x434),(std::string *)local_58);
     *(undefined4 *)(this_00 + 0x45c) = 0;
     *(undefined4 *)(this_00 + 0x460) = 0xf;
-    this_00[0x44c] = (byte)0x0;
+    ((byte *)(this_00))[0x44c] = 0;
     *(undefined8 *)(this_00 + 0x468) = 0x4010000000000000;
     *(undefined4 *)(this_00 + 0x470) = 0;
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
@@ -2106,14 +2106,14 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
                (bool *)(*(ScreenInterface **)(local_18 + 0xc) + 0x70));
     // [seh] local_8._0_1_ = 2;
     *(undefined ***)this_00 = UI_Text::vftable;
-    this_00[0x428] = (byte)0x0;
+    ((byte *)(this_00))[0x428] = 0;
     *(undefined4 *)(this_00 + 0x42c) = uVar3;
     *(undefined4 *)(this_00 + 0x430) = uVar2;
     ghidra::str::ctor
               ((std::string *)(this_00 + 0x434),(std::string *)local_40);
     *(undefined4 *)(this_00 + 0x45c) = 0;
     *(undefined4 *)(this_00 + 0x460) = 0xf;
-    this_00[0x44c] = (byte)0x0;
+    ((byte *)(this_00))[0x44c] = 0;
     *(undefined8 *)(this_00 + 0x468) = 0x4010000000000000;
     *(undefined4 *)(this_00 + 0x470) = 0;
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -2228,8 +2228,8 @@ ScreenElement * Screen_Custom::renderHelmControl(Widget * param_1)
   pGVar4 = g_gameData;
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   *(undefined ***)this_00 = UI_HelmControl::vftable;
-  this_00[0x284] = (byte)0x1;
-  this_00[0x286] = (byte)0x1;
+  ((byte *)(this_00))[0x284] = 1;
+  ((byte *)(this_00))[0x286] = 1;
   *(undefined4 *)(this_00 + 0x428) = 0;
   *(undefined4 *)(this_00 + 0x42c) = 0;
   *(undefined4 *)(this_00 + 0x430) = 0;
@@ -2331,7 +2331,7 @@ ScreenElement * Screen_Custom::renderSlider(Widget * param_1)
   bVar7 = ShipData::currentlyBoardedShip != (Ship *)0x0;
   *(undefined4 *)(this_00 + 0x440) = 0;
   *(undefined ***)this_00 = UI_Slider::vftable;
-  this_00[0x428] = (byte)0x1;
+  ((byte *)(this_00))[0x428] = 1;
   *(undefined4 *)(this_00 + 0x42c) = 0;
   *(undefined4 *)(this_00 + 0x430) = 0;
   *(undefined4 *)(this_00 + 0x434) = 0;
@@ -2342,7 +2342,7 @@ ScreenElement * Screen_Custom::renderSlider(Widget * param_1)
   *(undefined4 *)(this_00 + 0x44c) = 100;
   *(undefined4 *)(this_00 + 0x450) = 1;
   *(undefined2 *)(this_00 + 0x284) = 0x101;
-  this_00[0x286] = (byte)0x1;
+  ((byte *)(this_00))[0x286] = 1;
   piVar1 = *(int **)(pWVar4 + 0x160);
   *(int **)(this_00 + 0x440) = piVar1;
   if (bVar7) {
@@ -2428,13 +2428,13 @@ ScreenElement * Screen_Custom::renderTextBox(Widget * param_1)
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   *(undefined ***)this_00 = UI_TextBox::vftable;
-  this_00[0x428] = (byte)0x0;
+  ((byte *)(this_00))[0x428] = 0;
   *(undefined4 *)(this_00 + 0x42c) = 0;
   *(undefined4 *)(this_00 + 0x430) = 0;
-  this_00[0x434] = (byte)0x0;
+  ((byte *)(this_00))[0x434] = 0;
   *(undefined4 *)(this_00 + 0x438) = 8;
   iVar6 = *(int *)(pWVar4 + 0x10);
-  this_00[0x440] = (byte)0x1;
+  ((byte *)(this_00))[0x440] = 1;
   *(int *)(this_00 + 0x43c) = iVar6 + -4;
   *(undefined4 *)(this_00 + 0x444) = 0x3f800000;
   *(undefined4 *)(this_00 + 0x448) = 0;
@@ -2442,10 +2442,10 @@ ScreenElement * Screen_Custom::renderTextBox(Widget * param_1)
   ghidra::str::assign((std::string *)&local_48,"nolosefocus",0xb);
   bVar5 = ((Widget *)(this_00 + 0x290))->getOptionAsBool();
   if (bVar5) {
-    this_00[0x434] = (byte)0x1;
+    ((byte *)(this_00))[0x434] = 1;
   }
   bVar5 = ShipData::currentlyBoardedShip != (Ship *)0x0;
-  this_00[0x287] = (byte)0x1;
+  ((byte *)(this_00))[0x287] = 1;
   if (((bVar5) && (this_00[0x418] != (byte)0x0)) &&
      (fVar1 = *(float *)(this_00 + 0x444), *(float *)(this_00 + 0x444) = fVar1 - 0.0,
      fVar1 - 0.0 <= 0.0)) {
@@ -2534,8 +2534,8 @@ ScreenElement * Screen_Custom::renderCheckbox(Widget * param_1)
   *(undefined4 *)(this_00 + 0x42c) = 0;
   *(undefined4 *)(this_00 + 0x45c) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  this_00[0x284] = (byte)0x1;
-  this_00[0x286] = (byte)0x1;
+  ((byte *)(this_00))[0x284] = 1;
+  ((byte *)(this_00))[0x286] = 1;
   iVar7 = *(int *)(pWVar4 + 0x160);
   *(int *)(this_00 + 0x434) = iVar7;
   if (iVar7 == 0) {
@@ -2710,9 +2710,9 @@ ScreenElement * Screen_Custom::renderSelector(Widget * param_1)
   *(undefined4 *)(this_00 + 0x440) = 0;
   *(undefined2 *)(this_00 + 0x448) = 0;
   iVar7 = *(int *)(pWVar3 + 0x10);
-  this_00[0x284] = (byte)0x1;
+  ((byte *)(this_00))[0x284] = 1;
   *(int *)(this_00 + 0x44c) = iVar7 + -0x18;
-  this_00[0x286] = (byte)0x1;
+  ((byte *)(this_00))[0x286] = 1;
   *(undefined4 *)(this_00 + 0x444) = *(undefined4 *)(pWVar3 + 0x160);
   bVar4 = shipDataCanPrev((ShipDataInputType)puVar6);
   param_1 = (Widget *)CONCAT13(bVar4,param_1._0_3_);
@@ -2809,9 +2809,9 @@ ScreenElement * Screen_Custom::renderSelectTray(Widget * param_1)
   *(undefined4 *)(this_00 + 0x464) = 0;
   *(undefined2 *)(this_00 + 0x468) = 0;
   iVar5 = *(int *)(pWVar3 + 0x10);
-  this_00[0x284] = (byte)0x1;
+  ((byte *)(this_00))[0x284] = 1;
   *(int *)(this_00 + 0x46c) = iVar5 + -0x1a;
-  this_00[0x286] = (byte)0x1;
+  ((byte *)(this_00))[0x286] = 1;
   *(undefined4 *)(this_00 + 0x458) = *(undefined4 *)(pWVar3 + 0x160);
   local_20 = 0.0;
   // [seh] local_8 = 1;

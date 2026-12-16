@@ -68,6 +68,6 @@ bool WaypointState::checkState()
     return false;
   }
 LAB_00421e37:
-  setState(this);
+  setState();
   return true;
 }

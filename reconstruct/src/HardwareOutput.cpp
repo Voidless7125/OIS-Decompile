@@ -14,7 +14,7 @@ HardwareOutput * HardwareOutput::getInstance()
   if (m_instance == (HardwareOutput *)0x0) {
     pHVar1 = (HardwareOutput *)operator_new(0x14);
     m_instance = pHVar1;
-    *pHVar1 = (byte)0x0;
+    *(byte *)(pHVar1) = 0;
     *(undefined4 *)(pHVar1 + 4) = 0;
     *(undefined4 *)(pHVar1 + 8) = 0;
     *(undefined4 *)(pHVar1 + 0xc) = 0;
@@ -370,7 +370,7 @@ void HardwareOutput::addPort(char * param_2)
     *(int *)((char *)this + 0xc) = *(int *)((char *)this + 0xc) + 4;
     local_30 = pAVar5;
   }
-  *local_34 = (byte)0x1;
+  *(byte *)(local_34) = 1;
   *(AnimationFrames **)(local_34 + 4) = local_30;
   if (0xf < local_18) {
     pnVar7 = (nothrow_t *)(local_18 + 1);

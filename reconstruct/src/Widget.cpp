@@ -305,7 +305,7 @@ Widget::Widget(Widget * param_1)
   *(undefined8 *)((char *)this + 0x2c) = *(undefined8 *)(param_1 + 0x2c);
   *(undefined4 *)(param_1 + 0x2c) = 0;
   *(undefined4 *)(param_1 + 0x30) = 0xf;
-  param_1[0x1c] = (byte)0x0;
+  ((byte *)(param_1))[0x1c] = 0;
   *(undefined4 *)((char *)this + 0x44) = 0;
   *(undefined4 *)((char *)this + 0x48) = 0;
   uVar5 = *(undefined4 *)(param_1 + 0x38);
@@ -318,7 +318,7 @@ Widget::Widget(Widget * param_1)
   *(undefined8 *)((char *)this + 0x44) = *(undefined8 *)(param_1 + 0x44);
   *(undefined4 *)(param_1 + 0x44) = 0;
   *(undefined4 *)(param_1 + 0x48) = 0xf;
-  param_1[0x34] = (byte)0x0;
+  ((byte *)(param_1))[0x34] = 0;
   ((char *)this)[0x4c] = param_1[0x4c];
   *(undefined4 *)((char *)this + 0x50) = *(undefined4 *)(param_1 + 0x50);
   *(undefined4 *)((char *)this + 0x54) = *(undefined4 *)(param_1 + 0x54);
@@ -384,7 +384,7 @@ Widget::Widget(Widget * param_1)
   *(undefined8 *)((char *)this + 200) = *(undefined8 *)(param_1 + 200);
   *(undefined4 *)(param_1 + 200) = 0;
   *(undefined4 *)(param_1 + 0xcc) = 0xf;
-  param_1[0xb8] = (byte)0x0;
+  ((byte *)(param_1))[0xb8] = 0;
   *(undefined4 *)((char *)this + 0xf4) = 0;
   // [seh] local_8 = 9;
   pWVar7 = *(Widget **)(param_1 + 0xf4);
