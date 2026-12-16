@@ -78,6 +78,9 @@ using cocos2d::Value;
 using cocos2d::Vec2;
 using cocos2d::Vec3;
 using KeyCode = cocos2d::EventKeyboard::KeyCode;
+// std::piecewise_construct_t appears unqualified in the Ghidra output
+// (Decompile C/ois.exe/types/p.h placeholder struct).
+using std::piecewise_construct_t;
 
 class AIAttack;
 class AIDesire;
@@ -459,3 +462,24 @@ struct map { unsigned char _unknown_layout; };
 struct nothrow_t { unsigned char _unknown_layout; };
 struct pointer { unsigned char _unknown_layout; };
 struct struct_std { unsigned char _unknown_layout; };
+
+// Placeholders recovered from the remaining `struct X { // PlaceHolder Structure }`
+// definitions in Decompile C/ois.exe/types/*.h that the compiler still reported as
+// undeclared (cocos2d-provided names such as Node/Scene/Sprite are deliberately absent:
+// they already resolve through `using cocos2d::...` above).
+struct BasicEngine { unsigned char _unknown_layout; };          // b.h
+struct BootElement { unsigned char _unknown_layout; };          // b.h
+struct Channel { unsigned char _unknown_layout; };               // c.h  (FMOD channel)
+struct ChannelGroup { unsigned char _unknown_layout; };          // c.h  (FMOD channel group)
+struct FMOD_CREATESOUNDEXINFO { unsigned char _unknown_layout; };  // f.h
+struct HullDamageChance { unsigned char _unknown_layout; };      // h.h
+struct HullStrength { unsigned char _unknown_layout; };          // h.h
+struct JumpPoint { unsigned char _unknown_layout; };             // j.h
+struct NSMSectorInfo { unsigned char _unknown_layout; };         // n.h
+struct NavMarker { unsigned char _unknown_layout; };             // n.h
+struct ScreenTab { unsigned char _unknown_layout; };             // s.h
+struct Scale9Sprite { unsigned char _unknown_layout; };         // s.h  (cocos2d::ui::Scale9Sprite is not
+// present in third_party at all, so the unqualified name cannot resolve to the real class)
+struct SensorSelectionElement { unsigned char _unknown_layout; };  // s.h
+struct WeaponCommand { unsigned char _unknown_layout; };         // w.h
+
