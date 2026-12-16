@@ -1168,7 +1168,7 @@ GameCharacter * GameData::getCharacterAtSpawnPoint(undefined4 param_1, char * pa
   std::string abStack_5c [12];
   undefined4 uStack_50;
   GameCharacter *local_14;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   

@@ -360,7 +360,7 @@ void SpaceStation::regenerateExtras()
   undefined4 local_2c;
   uint local_28;
   ExtraSpawned *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;

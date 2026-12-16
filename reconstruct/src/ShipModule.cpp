@@ -629,7 +629,7 @@ void ShipModule::connect(Ship * param_1)
   undefined4 local_24;
   ShipModule *local_20;
   int iVar4;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   

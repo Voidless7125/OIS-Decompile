@@ -19899,7 +19899,7 @@ void DataLoader::createCharacter()
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005b6fbb;
@@ -21922,7 +21922,7 @@ void DataLoader::createConversationElement()
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005b7458;
@@ -23699,7 +23699,7 @@ void DataLoader::createConversationOption()
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -26842,7 +26842,7 @@ void DataLoader::createWeaponClass()
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005b7aed;
@@ -28233,7 +28233,7 @@ void DataLoader::createSpaceStation()
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005b7d44;
@@ -32829,7 +32829,7 @@ void DataLoader::createScenario()
   std::string *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005b867b;
@@ -34687,7 +34687,7 @@ void DataLoader::createShip()
   std::string *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005b8c91;
@@ -44683,7 +44683,7 @@ void DataLoader::createRoomObject()
   std::string *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005ba60b;

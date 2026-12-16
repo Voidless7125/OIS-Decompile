@@ -1699,7 +1699,7 @@ void RoomObject::runAnimation()
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005c7291;
@@ -2042,7 +2042,7 @@ void RoomObject::recheckValidScreens()
   ghidra::func_class local_3c [36];
   int local_18;
   uint local_14;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   

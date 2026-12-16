@@ -599,7 +599,7 @@ void Screen_PC::executeCommand(char * param_2)
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] puStack_c = &DAT_005c8660;
   // [seh] local_10 = ExceptionList;

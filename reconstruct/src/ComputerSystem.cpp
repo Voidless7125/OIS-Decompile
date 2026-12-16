@@ -679,7 +679,7 @@ void ComputerSystem::renderEmail(CommsData * param_1, int param_2)
   void *local_3c [5];
   uint local_28;
   uint local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -2026,7 +2026,7 @@ void ComputerSystem::syncArticles(CommsData * param_1, uint param_2)
   uint local_20;
   std::string *local_18;
   int local_14;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   

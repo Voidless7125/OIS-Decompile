@@ -134,7 +134,7 @@ void RoomCharacter::renderHeadOverlays(RoomObject * param_1)
   char *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005c6b98;

@@ -316,7 +316,7 @@ bool Faction::officeAtLocation(char * param_2)
   void *local_2c [5];
   uint local_18;
   char *local_14;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   

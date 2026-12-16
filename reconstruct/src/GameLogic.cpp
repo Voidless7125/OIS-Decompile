@@ -2222,7 +2222,7 @@ void GameLogic::addSyntheticInstances()
   undefined4 local_2c;
   uint local_28;
   char *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -5200,7 +5200,7 @@ void GameLogic::runStateCheckLogic()
   std::string abStack_48 [4];
   undefined4 uStack_44;
   uint local_18;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
@@ -7496,7 +7496,7 @@ void GameLogic::addExplosionSensorData(undefined4 param_1_00, undefined4 param_1
   void *local_3c [5];
   uint local_28;
   float local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   int local_14;
@@ -8393,7 +8393,7 @@ void GameLogic::writeObituary()
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   pGVar1 = g_gameLogic;
@@ -9668,7 +9668,7 @@ void GameLogic::getCurrentPlayersAndShips()
   undefined4 local_2c;
   uint local_28;
   char *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   int local_14;

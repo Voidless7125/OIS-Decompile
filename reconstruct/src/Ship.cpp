@@ -6127,7 +6127,7 @@ void Ship::detectsWeaponLaunchFiredAtIt(Ship * param_1)
   undefined4 uStack_30;
   undefined8 local_2c;
   uint local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   int local_14;
@@ -7602,7 +7602,7 @@ void Ship::runSensorLogic(float param_1)
   Dice *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -8564,7 +8564,7 @@ void Ship::runHazardLogic(float param_1)
   char *pcVar9;
   Sound SVar10;
   int iVar11;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   

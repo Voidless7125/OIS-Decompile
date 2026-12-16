@@ -638,7 +638,7 @@ Ship * Sector::getShipClosestTo(int param_2)
   undefined4 local_20;
   float local_1c;
   Ship *local_18;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
@@ -727,7 +727,7 @@ Ship * Sector::getSpaceStationClosestTo()
   undefined4 local_1c;
   float local_18;
   Ship *local_14;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   

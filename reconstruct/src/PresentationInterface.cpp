@@ -3794,7 +3794,7 @@ void PresentationInterface::addShake(char * param_2)
   float local_2c;
   RakNetGUID *local_28;
   PresentationInterface *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;

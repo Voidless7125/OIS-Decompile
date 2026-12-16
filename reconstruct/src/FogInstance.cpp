@@ -153,7 +153,7 @@ bool FogInstance::fogObscuresPoint(float param_2, float param_3)
   int iVar10;
   uint uVar11;
   float fVar12;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   

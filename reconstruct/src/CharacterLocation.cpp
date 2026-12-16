@@ -41,7 +41,7 @@ CharacterLocation::CharacterLocation(void * param_2)
   MetaGameAction *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b3fc5;

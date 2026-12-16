@@ -662,7 +662,7 @@ void TradeLocation::itemiseSaleDetailsWire(int param_1, int param_2)
   undefined4 local_2c;
   uint uStack_28;
   uint local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined1 local_14;
@@ -2002,7 +2002,7 @@ void TradeLocation::getCurrentContractSummary()
   uint local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] puStack_c = &DAT_005bcd32;
   // [seh] local_10 = ExceptionList;

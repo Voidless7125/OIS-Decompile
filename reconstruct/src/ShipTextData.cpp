@@ -1944,7 +1944,7 @@ void ShipTextData::getEngModuleRepair(Ship * param_1, int param_2)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] local_8 = 0xff;
@@ -6458,7 +6458,7 @@ void ShipTextData::getMooredCargoState(Ship * param_1, int param_2)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] local_8 = 0xff;
@@ -6687,7 +6687,7 @@ void ShipTextData::getShipCargoState(Ship * param_1, int param_2)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] local_8 = 0xff;
@@ -7809,7 +7809,7 @@ void ShipTextData::getMooredCargoDetails(Ship * param_1, int param_2)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] local_8 = 0xff;
@@ -9118,7 +9118,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -11539,7 +11539,7 @@ void ShipTextData::getWaypointETA(Ship * param_1, int param_2)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] puStack_c = &DAT_005c1c1d;
   // [seh] local_10 = ExceptionList;

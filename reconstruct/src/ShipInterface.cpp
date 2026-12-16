@@ -339,7 +339,7 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
   Vec2 *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] local_8 = 0xff;

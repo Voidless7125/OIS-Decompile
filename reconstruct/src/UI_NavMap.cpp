@@ -598,15 +598,15 @@ void UI_NavMap::render()
   float fStack_d4;
   float fStack_d0;
   float fStack_b8;
-  // [seh] undefined4 *puStack_a4;
+  undefined4 *puStack_a4;  // restored: was [seh]
   undefined4 uStack_a0;
-  // [seh] undefined4 *puStack_90;
+  undefined4 *puStack_90;  // restored: was [seh]
   undefined4 uStack_8c;
-  // [seh] undefined4 *puStack_7c;
+  undefined4 *puStack_7c;  // restored: was [seh]
   undefined4 uStack_78;
-  // [seh] undefined4 *puStack_68;
+  undefined4 *puStack_68;  // restored: was [seh]
   undefined4 uStack_64;
-  // [seh] undefined4 *puStack_54;
+  undefined4 *puStack_54;  // restored: was [seh]
   undefined4 uStack_50;
   undefined4 uStack_4c;
   undefined4 uStack_48;
@@ -3369,7 +3369,7 @@ void UI_NavMap::renderSector()
   Vec2 *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005cb6c4;
