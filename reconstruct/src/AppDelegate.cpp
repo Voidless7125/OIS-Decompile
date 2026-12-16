@@ -227,7 +227,7 @@ bool AppDelegate::applicationDidFinishLaunching()
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
       (this_03)->setFullscreen();
       pSVar6 = (Size *)(**(code **)(*(int *)this_03 + 0x20))();
-      (&OSInterface::screenSize)->operator=(pSVar6);
+      (&OSInterface::screenSize)->operator=(*pSVar6);
     }
     DAT_0065db64 = 720.0;
     OSInterface::designSize.width = 1280.0;

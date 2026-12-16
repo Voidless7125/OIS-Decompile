@@ -1267,7 +1267,7 @@ void UI_Menu::changedMenu()
         uStack_88 = 0x570fe0;
         local_60 = pAVar8;
         pSVar9 = (Size *)new (local_68) cocos2d::Size(128.0,15.0);
-        ((Size *)(pAVar8 + 0x2c))->operator=(pSVar9);
+        ((Size *)(pAVar8 + 0x2c))->operator=(*pSVar9);
         pAVar8[8] = (AnimationFrames)0x1;
         if (*(int *)(*(int *)((char *)this + 0x474) + 0x374) != 0) {
           piVar2 = *(int **)(*(int *)((char *)this + 0x474) + 0x374);
@@ -1314,7 +1314,7 @@ void UI_Menu::changedMenu()
     uStack_88 = 0x57110a;
     local_4c = pAVar14;
     pSVar9 = (Size *)new (local_68) cocos2d::Size(15.0,15.0);
-    ((Size *)(pAVar14 + 0x2c))->operator=(pSVar9);
+    ((Size *)(pAVar14 + 0x2c))->operator=(*pSVar9);
     ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
     if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
       uStack_88 = 0x571139;
@@ -1346,7 +1346,7 @@ void UI_Menu::changedMenu()
     uStack_88 = 0x5711f7;
     local_4c = pAVar14;
     pSVar9 = (Size *)new (local_68) cocos2d::Size(15.0,15.0);
-    ((Size *)(pAVar14 + 0x2c))->operator=(pSVar9);
+    ((Size *)(pAVar14 + 0x2c))->operator=(*pSVar9);
     ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
     if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
       uStack_88 = 0x57121d;
@@ -1394,7 +1394,7 @@ void UI_Menu::changedMenu()
     uStack_88 = 0x57131c;
     local_48 = pAVar14;
     pSVar9 = (Size *)new (local_68) cocos2d::Size((float)((iVar15 + 1) * 0x40),15.0);
-    ((Size *)(pAVar14 + 0x2c))->operator=(pSVar9);
+    ((Size *)(pAVar14 + 0x2c))->operator=(*pSVar9);
     ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
     if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
       uStack_88 = 0x571349;
