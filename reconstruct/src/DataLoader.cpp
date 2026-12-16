@@ -46496,18 +46496,18 @@ void DataLoader::parseGeneric(uchar * param_1)
     do {
       if ("begin"[iVar14] == '\0') {
         // [seh] local_8 = 1;
-        ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)&data,(ghidra::lib::_Tree_node_t *)(int *)&data[1]);
-        (int *)&data[1] = (int)piVar3;
+        ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)&data,(ghidra::lib::_Tree_node_t *)((int *)&data)[1]);
+        ((int *)&data)[1] = (int)piVar3;
         *(int *)&data = (int)piVar3;
-        (int *)&data[2] = (int)piVar3;
+        ((int *)&data)[2] = (int)piVar3;
         piVar3 = (int *)&multiData;
         DAT_0065d66c = 0;
         // [seh] local_8 = 2;
-        ghidra::lib::_Tree___Erase(this_03,(ghidra::lib::_Tree_node_t *)(int *)&multiData[1]);
-        (int *)&multiData[1] = (int)piVar3;
+        ghidra::lib::_Tree___Erase(this_03,(ghidra::lib::_Tree_node_t *)((int *)&multiData)[1]);
+        ((int *)&multiData)[1] = (int)piVar3;
         *(int *)&multiData = (int)piVar3;
         // [seh] local_8 = 0xffffffff;
-        (int *)&multiData[2] = (int)piVar3;
+        ((int *)&multiData)[2] = (int)piVar3;
         DAT_0065d680 = 0;
         ghidra::str::assign(&str,"",0);
         iVar14 = 6;
