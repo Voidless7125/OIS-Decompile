@@ -69,7 +69,7 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
   local_14 = 0;
   uStack_13 = 0;
   ghidra::str::ctor(abStack_9c,*(std::string **)((char *)this + 0x58));
-  pGVar2 = GameData::getGoodWithShortName();
+  pGVar2 = GameData::getGoodWithShortName(*(std::string *)(abStack_9c));
   if (pGVar2 == (Good *)0x0) {
     debugPrint("ERROR","Unknown good type \'%s\'");
     bVar1 = cc_assert_script_compatible("Unknown good type.");
@@ -119,7 +119,7 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
   }
   if (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 1) {
     ghidra::str::ctor(abStack_9c,(std::string *)((char *)this + 0x20));
-    pSVar4 = GameData::getShipWithRego();
+    pSVar4 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
     if (pSVar4 == (Ship *)0x0) {
       uVar11 = 0x1d;
       pcVar10 = "Error - unknown destination.\n";
@@ -195,7 +195,7 @@ LAB_00482f01:
   else {
     if (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 2) {
       ghidra::str::ctor(abStack_9c,(std::string *)((char *)this + 0x20));
-      pSVar4 = GameData::getShipWithRego();
+      pSVar4 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
       if (pSVar4 != (Ship *)0x0) {
         uStack_98 = 0x482d19;
         strUsingArgs((char *)local_6c);
@@ -266,7 +266,7 @@ LAB_00482f01:
     }
     else {
       ghidra::str::ctor(abStack_9c,(std::string *)((char *)this + 0x38));
-      pSVar4 = GameData::getShipWithRego();
+      pSVar4 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
       if (pSVar4 != (Ship *)0x0) {
         uStack_98 = 0x482eab;
         strUsingArgs((char *)local_3c);
@@ -373,7 +373,7 @@ void Contract::describeShort()
   *in_stack_00000004 = (word)0x0;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_60,*(std::string **)((char *)this + 0x58));
-  pGVar5 = GameData::getGoodWithShortName();
+  pGVar5 = GameData::getGoodWithShortName(*(std::string *)(abStack_60));
   if (pGVar5 == (Good *)0x0) {
     debugPrint("ERROR","Unknown good: \'%s\'");
   }
@@ -432,7 +432,7 @@ void Contract::describeShort()
       operator_delete(pvVar10,pnVar11);
     }
     ghidra::str::ctor(abStack_60,(std::string *)((char *)this + 0x38));
-    pSVar8 = GameData::getShipWithRego();
+    pSVar8 = GameData::getShipWithRego(*(std::string *)(abStack_60));
     if (pSVar8 == ShipData::currentlyBoardedShip) {
       uVar13 = 8;
       pcVar12 = "`2[here]";
@@ -465,7 +465,7 @@ void Contract::describeShort()
   if ((*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 1) || (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 2)
      ) {
     ghidra::str::ctor(abStack_60,(std::string *)((char *)this + 0x20));
-    pSVar9 = GameData::getShipWithRego();
+    pSVar9 = GameData::getShipWithRego(*(std::string *)(abStack_60));
     pSVar8 = pSVar9 + 8;
     if (0xf < *(uint *)(pSVar9 + 0x1c)) {
       pSVar8 = *(Ship **)(pSVar9 + 8);
@@ -534,7 +534,7 @@ void Contract::describeShortToVector()
   *(undefined4 *)(in_stack_00000004 + 8) = 0;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_5c,*(std::string **)((char *)this + 0x58));
-  pGVar5 = GameData::getGoodWithShortName();
+  pGVar5 = GameData::getGoodWithShortName(*(std::string *)(abStack_5c));
   if (pGVar5 == (Good *)0x0) {
     debugPrint("ERROR","Unknown good: \'%s\'");
   }
@@ -630,7 +630,7 @@ void Contract::describeShortToVector()
       operator_delete(pvVar10,pnVar11);
     }
     ghidra::str::ctor(abStack_5c,(std::string *)((char *)this + 0x38));
-    pSVar7 = GameData::getShipWithRego();
+    pSVar7 = GameData::getShipWithRego(*(std::string *)(abStack_5c));
     pbVar8 = *(std::string **)(in_stack_00000004 + 4);
     if (*(std::string **)(in_stack_00000004 + 8) == pbVar8) {
       ghidra::lib::vector___Emplace_reallocate
@@ -701,7 +701,7 @@ void Contract::describeShortToVector()
       operator_delete(pvVar10,pnVar11);
     }
     ghidra::str::ctor(abStack_5c,(std::string *)((char *)this + 0x20));
-    pSVar7 = GameData::getShipWithRego();
+    pSVar7 = GameData::getShipWithRego(*(std::string *)(abStack_5c));
     pbVar8 = *(std::string **)(in_stack_00000004 + 4);
     if (*(std::string **)(in_stack_00000004 + 8) == pbVar8) {
       ghidra::lib::vector___Emplace_reallocate
@@ -712,7 +712,7 @@ void Contract::describeShortToVector()
       *(int *)(in_stack_00000004 + 4) = *(int *)(in_stack_00000004 + 4) + 0x18;
     }
     ghidra::str::ctor(abStack_5c,(std::string *)((char *)this + 0x20));
-    GameData::getSectorOfShip();
+    GameData::getSectorOfShip(*(std::string *)(abStack_5c));
     pbVar8 = (std::string *)strUsingArgs((char *)&local_2c);
     // [seh] local_8 = 6;
     ghidra::lib::vector__push_back(in_stack_00000004,pbVar8);
@@ -898,10 +898,10 @@ void Contract::performContractCompletion()
   }
   ghidra::str::ctor
             ((std::string *)&stack0xffffff74,(std::string *)((char *)this + 0x38));
-  GameData::getShipWithRego();
+  GameData::getShipWithRego(*(std::string *)(&stack0xffffff74));
   ghidra::str::ctor
             ((std::string *)&stack0xffffff74,(std::string *)((char *)this + 0x20));
-  GameData::getShipWithRego();
+  GameData::getShipWithRego(*(std::string *)(&stack0xffffff74));
   local_2c = 0xf00000000;
   local_3c = (void *)((uint)local_3c & 0xffffff00);
   local_14 = 2;
@@ -1095,9 +1095,9 @@ void Contract::performContractFailure()
     (this_02)->modifyState(-*(int *)(*(int *)((char *)this + 0x54) + 100));
   }
   ghidra::str::ctor((std::string *)&local_44,(std::string *)((char *)this + 0x38));
-  GameData::getShipWithRego();
+  GameData::getShipWithRego(*(std::string *)(&local_44));
   ghidra::str::ctor((std::string *)&local_44,(std::string *)((char *)this + 0x20));
-  GameData::getShipWithRego();
+  GameData::getShipWithRego(*(std::string *)(&local_44));
   local_5c = 0x484070;
   strUsingArgs((char *)&local_44);
   // [seh] local_8 = 2;

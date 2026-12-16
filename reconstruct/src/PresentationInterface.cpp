@@ -4685,7 +4685,7 @@ bool PresentationInterface::talkToCharacter(undefined4 param_2, char * param_3)
     *(Conversation **)(this_00 + 0x20) = pCVar2;
     if (pCVar2 != (Conversation *)0x0) {
       ghidra::str::ctor(abStack_58,(std::string *)(pCVar2 + 4));
-      pGVar3 = GameData::getCharacter();
+      pGVar3 = GameData::getCharacter(*(std::string *)(abStack_58));
       *(GameCharacter **)(this_00 + 0x10) = pGVar3;
       if (*(int *)(this_00 + 0x20) != 0) {
         ((byte *)(this_00))[0x18] = 1;

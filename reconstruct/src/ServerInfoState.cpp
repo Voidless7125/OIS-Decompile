@@ -358,7 +358,7 @@ LAB_00422c1b:
                 // [seh] local_8 = 0;
                 ghidra::str::ctor
                           ((std::string *)&uStack_a4,(std::string *)local_5c);
-                pSVar16 = GameData::getModuleClassWithIdentifier();
+                pSVar16 = GameData::getModuleClassWithIdentifier(*(std::string *)(&uStack_a4));
                 if (pSVar16 != (ShipModuleClass *)0x0) {
                   uStack_a4 = 0x422f3e;
                   pcVar13 = (char *)strUsingArgs((char *)local_2c);
@@ -405,7 +405,7 @@ LAB_00422c1b:
               // [seh] local_8 = 2;
               ghidra::str::ctor
                         ((std::string *)&uStack_a4,(std::string *)local_5c);
-              pSVar16 = GameData::getModuleClassWithIdentifier();
+              pSVar16 = GameData::getModuleClassWithIdentifier(*(std::string *)(&uStack_a4));
               if (pSVar16 != (ShipModuleClass *)0x0) {
                 uStack_a4 = 0x42306e;
                 pcVar13 = (char *)strUsingArgs((char *)local_44);

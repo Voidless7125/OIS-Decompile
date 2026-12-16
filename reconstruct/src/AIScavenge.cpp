@@ -390,7 +390,7 @@ LAB_005018d9:
             ((std::string *)local_44,(std::string *)(*(int *)((char *)this + 0x38) + 0x68));
   // [seh] local_8 = 6;
   ghidra::str::ctor(local_84,(std::string *)local_44);
-  pSVar7 = GameData::getShipWithRego();
+  pSVar7 = GameData::getShipWithRego(*(std::string *)(local_84));
   (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->removeSyntheticObject(*(SyntheticObject **)((char *)this + 0x38));
   *(undefined4 *)((char *)this + 0x38) = 0;
   if (((pSVar7 == (Ship *)0x0) ||

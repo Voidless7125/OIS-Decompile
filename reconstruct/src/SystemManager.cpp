@@ -182,7 +182,7 @@ ShipModule * SystemManager::addEmptyModule(int param_1, void * param_3)
   ghidra::str::ctor((std::string *)local_2c,(std::string *)&param_3);
   // [seh] local_8._0_1_ = 1;
   ghidra::str::ctor(abStack_54,(std::string *)local_2c);
-  pSVar2 = GameData::getModuleClassWithIdentifier();
+  pSVar2 = GameData::getModuleClassWithIdentifier(*(std::string *)(abStack_54));
   local_14 = (SystemManager *)operator_new(0x88);
   // [seh] local_8._0_1_ = 2;
   pSVar3 = (ShipModule *)new ((void *)((ShipModule *)local_14)) ShipModule(pSVar2);

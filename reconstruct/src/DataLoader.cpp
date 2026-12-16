@@ -6535,7 +6535,7 @@ void DataLoader::createPassenger(std::string hg_pdb_p0)
     ghidra::str::assign(pbVar9,(char *)pbVar6,*(uint *)(local_34 + 0x28));
   }
   ghidra::str::ctor(abStack_68,(std::string *)this_);
-  pSVar7 = GameData::getSpaceStation();
+  pSVar7 = GameData::getSpaceStation(*(std::string *)(abStack_68));
   if (pSVar7 == (SpaceStation *)0x0) {
     debugPrint("ERROR","Invalid origin for passenger  \'%s\'");
     uStack_64 = 0x4463af;
@@ -6546,7 +6546,7 @@ void DataLoader::createPassenger(std::string hg_pdb_p0)
   }
   else {
     ghidra::str::ctor(abStack_68,(std::string *)pbVar9);
-    pSVar7 = GameData::getSpaceStation();
+    pSVar7 = GameData::getSpaceStation(*(std::string *)(abStack_68));
     if (pSVar7 == (SpaceStation *)0x0) {
       debugPrint("ERROR","Invalid destination for passenger  \'%s\'");
       uStack_64 = 0x446409;
@@ -10597,7 +10597,7 @@ void DataLoader::createModule()
   pbVar4 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_44);
   uStack_108 = 0x44aebb;
   ghidra::str::ctor(abStack_100,(std::string *)pbVar4);
-  local_cc = (UIText *)GameLogic::getModuleTypeForIdentifier();
+  local_cc = (UIText *)GameLogic::getModuleTypeForIdentifier(*(std::string *)(abStack_100));
   // [seh] local_8 = 0xffffffff;
   if (0xf < local_30) {
     pnVar15 = (nothrow_t *)(local_30 + 1);
@@ -11249,7 +11249,7 @@ LAB_0044aef3:
     pbVar4 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     uStack_108 = 0x44bedb;
     ghidra::str::ctor(abStack_100,(std::string *)pbVar4);
-    pCVar10 = ComponentInterface::getInterface();
+    pCVar10 = ComponentInterface::getInterface(*(std::string *)(abStack_100));
     *(ComponentInterface **)(pUVar6 + 0xd8) = pCVar10;
     // [seh] local_8 = 0xffffffff;
     if (0xf < local_18) {
@@ -11282,7 +11282,7 @@ LAB_0044aef3:
     pbVar4 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     uStack_108 = 0x44bdc5;
     ghidra::str::ctor(abStack_100,(std::string *)pbVar4);
-    pCVar10 = ComponentInterface::getInterface();
+    pCVar10 = ComponentInterface::getInterface(*(std::string *)(abStack_100));
     *(ComponentInterface **)(pUVar6 + 0xd8) = pCVar10;
     // [seh] local_8 = 0xffffffff;
     if (0xf < local_18) {
@@ -13224,7 +13224,7 @@ LAB_0044e2d5:
           // [seh] local_8._0_1_ = 0x19;
           ghidra::str::ctor
                     ((std::string *)aSStack_144,(std::string *)local_68);
-          local_dc = (AnimationFrames *)GameData::getGoodWithShortName();
+          local_dc = (AnimationFrames *)GameData::getGoodWithShortName(*(std::string *)(aSStack_144));
           if (local_dc != (AnimationFrames *)0x0) {
             if ((local_50 == 0) && (local_48 == 0)) {
               bVar4 = true;
@@ -13451,7 +13451,7 @@ LAB_0044e9ff:
           // [seh] local_8._0_1_ = 0x23;
           ghidra::str::ctor
                     ((std::string *)aSStack_144,(std::string *)local_80);
-          local_d0 = (AnimationFrames *)GameData::getGoodWithShortName();
+          local_d0 = (AnimationFrames *)GameData::getGoodWithShortName(*(std::string *)(aSStack_144));
           if (local_d0 != (AnimationFrames *)0x0) {
             if ((local_50 == 0) && (local_48 == 0)) {
               bVar4 = true;
@@ -26271,7 +26271,7 @@ LAB_0045e591:
         }
         ghidra::str::ctor
                   (abStack_c4,(std::string *)(*(int *)(pwVar9 + 0x40) + 8));
-        pGVar14 = GameData::getGoodWithShortName();
+        pGVar14 = GameData::getGoodWithShortName(*(std::string *)(abStack_c4));
         if (pGVar14 == (Good *)0x0) {
           debugPrint("ERROR","Unknown good in contract: \'%s\'");
         }
@@ -27068,7 +27068,7 @@ LAB_0045fda4:
     iVar10 = 0;
     do {
       ghidra::str::ctor(abStack_c0,(std::string *)(local_98 + iVar10));
-      pSVar11 = GameData::getModuleClassWithIdentifier();
+      pSVar11 = GameData::getModuleClassWithIdentifier(*(std::string *)(abStack_c0));
       if (pSVar11 != (ShipModuleClass *)0x0) {
         local_78 = (AnimationFrames *)operator_new(8);
         *(undefined4 *)local_78 = 0xffffffff;
@@ -30497,7 +30497,7 @@ void DataLoader::configureWidgetExistValues(std::string * param_1)
               }
               else {
                 ghidra::str::ctor(abStack_88,(std::string *)&param_1);
-                Widget::unpackExistFunction();
+                Widget::unpackExistFunction(*(std::string *)(abStack_88));
               }
             }
             else {
@@ -32494,7 +32494,7 @@ LAB_004669f7:
     // [seh] local_8 = 0x1c;
     pbVar8 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor(local_f0,(std::string *)pbVar8);
-    MVar13 = GameLogic::getModuleTypeForIdentifier();
+    MVar13 = GameLogic::getModuleTypeForIdentifier(*(std::string *)(local_f0));
     *(ModuleType *)((char *)this_ + 0x54) = MVar13;
     // [seh] local_8._0_1_ = 0xff;
     // [seh] local_8._1_3_ = 0xffffff;
@@ -34171,7 +34171,7 @@ void DataLoader::createNavMarker()
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   ghidra::str::ctor(abStack_b0,(std::string *)&currentScenario);
-  pSVar4 = GameData::getScenario();
+  pSVar4 = GameData::getScenario(*(std::string *)(abStack_b0));
   if (pSVar4 != (Scenario *)0x0) {
     local_1c = 0.0;
     local_5c = 0.0;
@@ -34461,7 +34461,7 @@ LAB_0046ac7f:
     ghidra::str::assign((std::string *)local_2c,(char *)ppvVar2,(uint)pvVar8);
   }
   ghidra::str::ctor(abStack_b4,(std::string *)local_2c);
-  pSVar3 = GameData::getSpaceStation();
+  pSVar3 = GameData::getSpaceStation(*(std::string *)(abStack_b4));
   if (pSVar3 == (SpaceStation *)0x0) {
     ghidra::str::ctor(abStack_b4,(std::string *)local_2c);
     splitStringBy();
@@ -36706,7 +36706,7 @@ LAB_0046e24a:
             // [seh] local_8._0_1_ = 10;
             pbVar6 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
             ghidra::str::ctor(abStack_b4,(std::string *)pbVar6);
-            pSVar12 = GameData::getScenario();
+            pSVar12 = GameData::getScenario(*(std::string *)(abStack_b4));
             // [seh] local_8 = CONCAT31(local_8._1_3_,9);
             if (0xf < local_18) {
               pnVar15 = (nothrow_t *)(local_18 + 1);
@@ -36873,7 +36873,7 @@ LAB_0046ea77:
         // [seh] local_8._0_1_ = 3;
         pbVar6 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_5c);
         ghidra::str::ctor(abStack_b4,(std::string *)pbVar6);
-        pSVar7 = GameData::getScenario();
+        pSVar7 = GameData::getScenario(*(std::string *)(abStack_b4));
         // [seh] local_8 = CONCAT31(local_8._1_3_,2);
         if (0xf < local_48) {
           pnVar15 = (nothrow_t *)(local_48 + 1);
@@ -37072,7 +37072,7 @@ LAB_0046ebc4:
     // [seh] local_8 = 0;
     pbVar4 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor(abStack_84,(std::string *)pbVar4);
-    pSVar5 = GameData::getScenario();
+    pSVar5 = GameData::getScenario(*(std::string *)(abStack_84));
     // [seh] local_8 = 0xffffffff;
     if (0xf < local_18) {
       pnVar13 = (nothrow_t *)(local_18 + 1);
@@ -42061,7 +42061,7 @@ LAB_00474648:
     }
   }
   ghidra::str::ctor(abStack_a8,(std::string *)&currentScenario);
-  pSVar18 = GameData::getScenario();
+  pSVar18 = GameData::getScenario(*(std::string *)(abStack_a8));
   if (pSVar18 == (Scenario *)0x0) {
     uStack_a0 = 0x475827;
     debugPrint("ERROR","Invalid scenario for synthetic object - \'%s\'");

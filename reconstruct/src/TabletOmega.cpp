@@ -341,7 +341,7 @@ void TabletOmega::renderLine(undefined4 param_1_00, std::string * param_1, int p
   iVar6 = 0;
   while( true ) {
     ghidra::str::ctor(abStack_5c,(std::string *)&param_4);
-    iVar3 = UIText::getRealWidthWithoutMacros();
+    iVar3 = UIText::getRealWidthWithoutMacros(*(std::string *)(abStack_5c));
     if ((0x1d - iVar3) - param_3 <= iVar6) break;
     ghidra::str::append(param_1," ",1);
     iVar6 = iVar6 + 1;
@@ -462,7 +462,7 @@ void TabletOmega::renderCenterLine(undefined4 param_1_00, std::string * param_1,
     operator_delete(pvVar5,pnVar6);
   }
   ghidra::str::ctor(abStack_68,(std::string *)&param_3);
-  iVar2 = UIText::getRealWidthWithoutMacros();
+  iVar2 = UIText::getRealWidthWithoutMacros(*(std::string *)(abStack_68));
   iVar3 = (0x1d - iVar2) / 2;
   iVar7 = iVar3;
   if (0 < iVar3) {

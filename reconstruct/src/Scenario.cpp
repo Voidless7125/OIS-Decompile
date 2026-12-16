@@ -185,7 +185,7 @@ void Scenario::checkCompletionStates()
           do {
             ghidra::str::ctor
                       (abStack_40,(std::string *)(*(int *)(iVar4 + uVar6 * 4) + 0x1c));
-            this_00 = GameData::getShipWithRego();
+            this_00 = GameData::getShipWithRego(*(std::string *)(abStack_40));
             if (this_00 == (Ship *)0x0) {
 LAB_004cae27:
               *(undefined4 *)(this + uVar6 * 4 + 0x388) = 0;

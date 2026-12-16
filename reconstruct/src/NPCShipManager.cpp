@@ -109,7 +109,7 @@ void NPCShipManager::generateNewFreighter(int param_1)
   local_a0 = local_a0 & 0xffffff00;
   uStack_ac = 0x4a996c;
   ghidra::str::assign((std::string *)&local_a0,"eb10",4);
-  pSVar5 = GameData::getModuleClassWithIdentifier();
+  pSVar5 = GameData::getModuleClassWithIdentifier(*(std::string *)(&local_a0));
   pSVar4 = (ShipModule *)new ((void *)(pSVar4)) ShipModule(pSVar5);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   (*(SystemManager **)(this_00 + 0x40))->addModule(pSVar4, -1);
@@ -139,7 +139,7 @@ void NPCShipManager::generateNewFreighter(int param_1)
   *(undefined8 *)(this_00 + 0x30) = *(undefined8 *)(pSVar6 + 0x30);
   ghidra::str::ctor
             ((std::string *)&local_a0,(std::string *)(*(int *)(this_00 + 0x44) + 0x94));
-  pSVar7 = GameData::getSpaceStation();
+  pSVar7 = GameData::getSpaceStation(*(std::string *)(&local_a0));
   pSVar7 = getRandomSpaceStation(this_03,*(int *)(this_00 + 0x20),(Ship *)pSVar7);
   setFreighterDestination(this,this_00,pSVar7);
   ghidra::any_singleton();
@@ -231,7 +231,7 @@ void NPCShipManager::setFreighterDestination(Ship * param_1, SpaceStation * para
   ghidra::str::ctor
             ((std::string *)&stack0xffffffb0,(std::string *)(*(int *)(param_1 + 0x44) + 0x94))
   ;
-  pSVar4 = GameData::getSpaceStation();
+  pSVar4 = GameData::getSpaceStation(*(std::string *)(&stack0xffffffb0));
   pGVar11 = (GameObject *)(param_2 + 8);
   if (param_2 == (SpaceStation *)0x0) {
     pGVar11 = (GameObject *)0x0;
@@ -449,7 +449,7 @@ LAB_004a9eef:
         iVar12 = -1;
         uStack_a8 = 0x4aa064;
         ghidra::str::assign((std::string *)&stack0xffffff64,"m10",3);
-        pWVar6 = GameData::getWeaponClassWithIdentifier();
+        pWVar6 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff64));
         (this_01)->addWeapon(pWVar6, iVar12);
         iVar5 = iVar5 + 1;
       } while ((float)iVar5 <
@@ -635,7 +635,7 @@ LAB_004aa25f:
         iVar14 = -1;
         uStack_a8 = 0x4aa444;
         ghidra::str::assign((std::string *)&stack0xffffff64,"e10",3);
-        pWVar7 = GameData::getWeaponClassWithIdentifier();
+        pWVar7 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff64));
         (pSVar8)->addWeapon(pWVar7, iVar14);
         iVar6 = iVar6 + 1;
       } while ((float)iVar6 <
@@ -834,7 +834,7 @@ LAB_004aa811:
           }
           uStack_c8 = 0x4aa927;
           ghidra::str::assign((std::string *)&stack0xffffff44,pcVar9,3);
-          pWVar4 = GameData::getWeaponClassWithIdentifier();
+          pWVar4 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff44));
           (pSVar3)->addWeapon(pWVar4, iVar10);
           iVar8 = iVar8 + 1;
         } while ((float)iVar8 <
@@ -1030,7 +1030,7 @@ LAB_004aaad7:
         ghidra::str::ctor
                   ((std::string *)&stack0xffffffa4,(std::string *)(iVar2 + 0x54));
       }
-      pWVar5 = GameData::getWeaponClassWithIdentifier();
+      pWVar5 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffffa4));
       (this_00)->addWeapon(pWVar5, iVar10);
       iVar8 = iVar8 + 1;
     } while ((float)iVar8 <

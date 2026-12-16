@@ -392,7 +392,7 @@ void SoundEngine::playNewTrack()
   ppSVar17 = (Sound **)0x0;
   pFVar16 = (FMOD_CREATESOUNDEXINFO *)0x0;
   ghidra::str::ctor(abStack_78,*(std::string **)(pSVar15 + 0x48));
-  puVar8 = (undefined4 *)OSInterface::getSoundLocationForAsset();
+  puVar8 = (undefined4 *)OSInterface::getSoundLocationForAsset(*(std::string *)(abStack_78));
   // [seh] local_8 = 1;
   if (0xf < (uint)puVar8[5]) {
     puVar8 = (undefined4 *)*puVar8;

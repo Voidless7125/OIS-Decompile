@@ -151,7 +151,7 @@ void AuthorityManager::reportBelligerant(char param_2, void * param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(local_48,(std::string *)&param_3);
-  pSVar1 = GameData::getShipWithRego();
+  pSVar1 = GameData::getShipWithRego(*(std::string *)(local_48));
   if (pSVar1 == (Ship *)0x0) {
     debugPrint("ERROR","Belligerant reported who no longer exists.");
   }
@@ -165,7 +165,7 @@ void AuthorityManager::reportBelligerant(char param_2, void * param_3)
       local_14 = (Faction *)0x0;
       ghidra::str::ctor
                 (local_48,(std::string *)(*(int *)(pSVar1 + 0x24) + 0xf0));
-      this_00 = GameData::getSpaceStation();
+      this_00 = GameData::getSpaceStation(*(std::string *)(local_48));
       if (this_00 != (SpaceStation *)0x0) {
         local_14 = (*(Sector **)(pSVar1 + 0x24))->getMainFaction();
         if (param_2 == '\0') {

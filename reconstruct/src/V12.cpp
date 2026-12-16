@@ -1103,7 +1103,7 @@ void V12::loadPlayerContracts(_iobuf * param_1)
         if ((*(int *)(pCVar5 + 0x54) == 0) || (*(int *)(*(int *)(pCVar5 + 0x54) + 0x18) == 2)) {
           ghidra::str::ctor
                     ((std::string *)&uStack_84,*(std::string **)(pCVar5 + 0x58));
-          pGVar6 = GameData::getGoodWithShortName();
+          pGVar6 = GameData::getGoodWithShortName(*(std::string *)(&uStack_84));
           pGVar2 = g_gameData;
           if ((pGVar6 != (Good *)0x0) &&
              (iVar7 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar6
@@ -1160,7 +1160,7 @@ LAB_004bc8d6:
     // [seh] local_8._0_1_ = 3;
     (*pcVar13)();
     ghidra::str::ctor((std::string *)&uStack_84,(std::string *)local_44);
-    local_54 = GameData::getSpaceStation();
+    local_54 = GameData::getSpaceStation(*(std::string *)(&uStack_84));
     if ((local_54 == (SpaceStation *)0x0) || (iVar14 = *(int *)(local_54 + 0x398), iVar14 == 0)) {
       debugPrint("SAVEHANDLER","Error: invalid tradelocation \'%s\' for contract loaded.");
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
@@ -1634,7 +1634,7 @@ void V12::loadSpaceStationStates(_iobuf * param_1)
         operator_delete(pvVar14,pnVar15);
       }
       ghidra::str::ctor((std::string *)&uStack_b4,(std::string *)&local_3c);
-      pSVar7 = GameData::getShipWithRego();
+      pSVar7 = GameData::getShipWithRego(*(std::string *)(&uStack_b4));
       local_68 = pSVar7;
       debugPrint("SAVEHANDLER","...loaded trade data for platform %s");
       if (pSVar7 == (Ship *)0x0) {
@@ -2659,7 +2659,7 @@ LAB_004bf481:
         pMVar11 = local_c4;
         ghidra::str::ctor
                   ((std::string *)&stack0xfffffee0,(std::string *)local_3c);
-        pWVar13 = GameData::getWeaponClassWithIdentifier();
+        pWVar13 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xfffffee0));
         (pSVar16)->addWeapon(pWVar13, (int)pMVar11);
         debugPrint("SAVEHANDLER","Loaded weapon of class %s into player ship");
         local_14 = CONCAT31(local_14._1_3_,4);
@@ -3141,7 +3141,7 @@ ShipModule * V12::readShipModule(_iobuf * param_1)
   SaveHandler::readLengthString(local_14);
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)&uStack_74,(std::string *)local_2c);
-  pSVar3 = GameData::getModuleClassWithIdentifier();
+  pSVar3 = GameData::getModuleClassWithIdentifier(*(std::string *)(&uStack_74));
   if (pSVar3 == (ShipModuleClass *)0x0) {
     debugPrint("ERROR","Invalid module in save file.");
     bVar2 = cc_assert_script_compatible("Invalid module in save file.");

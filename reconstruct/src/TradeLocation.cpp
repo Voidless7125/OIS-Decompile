@@ -444,7 +444,7 @@ void TradeLocation::addContractGoods(char * param_2)
     }
     iVar2 = in_stack_0000001c;
     ghidra::str::ctor(abStack_54,(std::string *)&param_2);
-    pGVar6 = GameData::getGoodWithShortName();
+    pGVar6 = GameData::getGoodWithShortName(*(std::string *)(abStack_54));
     local_1c = (TradeItemInstance *)operator_new(0x34);
     // [seh] local_8._0_1_ = 1;
     local_1c = (TradeItemInstance *)new ((void *)(local_1c)) TradeItemInstance(*(int *)pGVar6);
@@ -2034,13 +2034,13 @@ void TradeLocation::getCurrentContractSummary()
     }
     ghidra::str::ctor
               ((std::string *)&stack0xffffff58,*(std::string **)(iVar1 + 0x58));
-    pGVar5 = GameData::getGoodWithShortName();
+    pGVar5 = GameData::getGoodWithShortName(*(std::string *)(&stack0xffffff58));
     ghidra::str::ctor
               ((std::string *)&stack0xffffff58,(std::string *)(iVar1 + 0x38));
-    pSVar6 = GameData::getSpaceStation();
+    pSVar6 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff58));
     ghidra::str::ctor
               ((std::string *)&stack0xffffff58,(std::string *)(iVar1 + 0x20));
-    pSVar7 = GameData::getSpaceStation();
+    pSVar7 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff58));
     if ((pSVar6 == (SpaceStation *)0x0) || (pSVar7 == (SpaceStation *)0x0)) {
       ghidra::str::append(in_stack_00000004,"[invalid contract]",0x12);
     }
@@ -2150,7 +2150,7 @@ void TradeLocation::getCurrentPassengerSummary()
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff78,(std::string *)this);
-  pSVar4 = GameData::getSpaceStation();
+  pSVar4 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff78));
   *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
   *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
   *in_stack_00000004 = (std::string)0x0;
@@ -2175,7 +2175,7 @@ void TradeLocation::getCurrentPassengerSummary()
     }
     ghidra::str::ctor
               ((std::string *)&stack0xffffff78,(std::string *)(*(int *)(iVar1 + 0xc) + 0x18));
-    pSVar4 = GameData::getSpaceStation();
+    pSVar4 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff78));
     if (*(int *)(pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8)) {
       strUsingArgs((char *)local_48);
       // [seh] local_8 = 1;
@@ -3533,7 +3533,7 @@ void TradeLocation::generateShip(ShipSale * param_1)
       ghidra::str::assign((std::string *)local_30,(char *)pbVar11,uVar1);
     }
     ghidra::str::ctor((std::string *)&uStack_88,(std::string *)pSVar4);
-    pSVar14 = GameData::getShipClassWithIdentifier();
+    pSVar14 = GameData::getShipClassWithIdentifier(*(std::string *)(&uStack_88));
     local_34 = pSVar14;
     ghidra::str::ctor
               ((std::string *)&uStack_88,(std::string *)(pSVar4 + 0x18));

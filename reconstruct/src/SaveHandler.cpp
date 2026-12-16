@@ -65,7 +65,7 @@ void SaveHandler::loadLocalStats()
         fread(local_64,4,1,_File);
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff6c,(std::string *)local_44);
-        pSVar3 = GameData::getScenario();
+        pSVar3 = GameData::getScenario(*(std::string *)(&stack0xffffff6c));
         if (pSVar3 == (Scenario *)0x0) {
           debugPrint("ERROR","Scenario \'%s\' in stats is unknown.");
         }

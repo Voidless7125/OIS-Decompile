@@ -444,7 +444,7 @@ LAB_0053a256:
       }
       uStack_78 = 0x53a2b9;
       ghidra::str::assign(local_6c,pcVar16,uVar17);
-      pGVar8 = GameData::getCharacter();
+      pGVar8 = GameData::getCharacter(*(std::string *)(local_6c));
       if (pGVar8 != (GameCharacter *)0x0) goto LAB_0053a430;
     }
     if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
@@ -749,7 +749,7 @@ void RoomObject::render(Node * param_1)
       bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
       if (bVar6) {
         ghidra::str::ctor((std::string *)&stack0xffffff08,pbVar1);
-        OSInterface::getLocationForAsset();
+        OSInterface::getLocationForAsset(*(std::string *)(&stack0xffffff08));
         local_14._0_1_ = 6;
         pbVar18 = (std::string *)strUsingArgs((char *)local_48);
         local_14._0_1_ = 7;
@@ -764,7 +764,7 @@ void RoomObject::render(Node * param_1)
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff04,
                  (std::string *)(this + *(int *)((char *)this + 0x7c) * 0x18 + 0x104));
-      OSInterface::getLocationForAsset();
+      OSInterface::getLocationForAsset(*(std::string *)(&stack0xffffff04));
       local_14._0_1_ = 9;
       pbVar21 = (std::string *)strUsingArgs((char *)local_48);
       local_14._0_1_ = 10;
@@ -814,7 +814,7 @@ void RoomObject::render(Node * param_1)
       bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
       if (bVar6) {
         ghidra::str::ctor((std::string *)&stack0xffffff08,pbVar1);
-        pcVar7 = (char *)OSInterface::getLocationForAsset();
+        pcVar7 = (char *)OSInterface::getLocationForAsset(*(std::string *)(&stack0xffffff08));
         local_14._0_1_ = 1;
         if (0xf < *(uint *)(pcVar7 + 0x14)) {
           pcVar7 = *(char **)pcVar7;
@@ -862,7 +862,7 @@ LAB_0053b33e:
       }
       else {
         ghidra::str::ctor((std::string *)&stack0xffffff08,pbVar1);
-        pcVar7 = (char *)OSInterface::getLocationForAsset();
+        pcVar7 = (char *)OSInterface::getLocationForAsset(*(std::string *)(&stack0xffffff08));
         local_14._0_1_ = 3;
         if (0xf < *(uint *)(pcVar7 + 0x14)) {
           pcVar7 = *(char **)pcVar7;
@@ -2197,7 +2197,7 @@ void RoomObject::generateScreen(int param_1)
     ghidra::str::ctor
               ((std::string *)&stack0xffffffc0,
                (std::string *)(*(int *)((char *)this + 0x394) + 0x10 + iVar4));
-    pSVar2 = GameData::getScreenLayout();
+    pSVar2 = GameData::getScreenLayout(*(std::string *)(&stack0xffffffc0));
     if (pSVar2 == (ScreenLayout *)0x0) {
       debugPrint("ERROR","Unknown screen layout: %s");
     }

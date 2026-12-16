@@ -425,7 +425,7 @@ Contract * V8::readContract(_iobuf * param_1)
     ghidra::Singleton<void>::instance = operator_new(1);
   }
   local_14 = (uint)local_14._1_3_ << 8;
-  pCVar7 = ContractManager::getContractClassForIdentifier();
+  pCVar7 = ContractManager::getContractClassForIdentifier(*(std::string *)(&stack0xffffff7c));
   *(ContractClass **)(puVar6 + 0x54) = pCVar7;
   fread(puVar6 + 0x18,4,1,in_ECX);
   fread(puVar6 + 0x1c,4,1,in_ECX);
@@ -668,7 +668,7 @@ void V8::loadSpaceStationStates(_iobuf * param_1)
         operator_delete(pvVar8,pnVar9);
       }
       ghidra::str::ctor(abStack_94,(std::string *)&local_3c);
-      pSVar5 = GameData::getShipWithRego();
+      pSVar5 = GameData::getShipWithRego(*(std::string *)(abStack_94));
       debugPrint("SAVEHANDLER","...loading trade data for platform %s");
       if (pSVar5 == (Ship *)0x0) {
         debugPrint("ERROR","ERROR: No valid space station with this_ rego.");
@@ -1557,7 +1557,7 @@ LAB_004c611d:
           pSVar21 = local_80;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff20,(std::string *)local_2c);
-          pWVar11 = GameData::getWeaponClassWithIdentifier();
+          pWVar11 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff20));
           (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar11, (int)pSVar21);
           debugPrint("SAVEHANDLER","Loaded weapon of class %s into player ship");
           // [seh] local_8._0_1_ = 2;
@@ -1680,7 +1680,7 @@ ShipModule * V8::readShipModule(_iobuf * param_1)
   fread(local_4c,4,1,in_ECX);
   ghidra::str::ctor((std::string *)&stack0xffffff8c,(std::string *)local_2c)
   ;
-  pSVar3 = GameData::getModuleClassWithIdentifier();
+  pSVar3 = GameData::getModuleClassWithIdentifier(*(std::string *)(&stack0xffffff8c));
   if (pSVar3 == (ShipModuleClass *)0x0) {
     debugPrint("ERROR","Invalid module in save file.");
     bVar2 = cc_assert_script_compatible("Invalid module in save file.");

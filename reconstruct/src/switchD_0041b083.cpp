@@ -17,7 +17,7 @@ void switchD_0041b083::caseD_1()
   local_4 = 0xf;
   local_18[0] = (std::string)0x0;
   ghidra::str::assign(local_18,"Error: INVALID_PARAMETER",0x18);
-  NetworkClient::addChatLogItem();
+  NetworkClient::addChatLogItem(*(std::string *)(local_18));
   *(undefined1 *)(unaff_ESI + 0x1c) = 0;
   return;
 }

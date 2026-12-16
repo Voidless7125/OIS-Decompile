@@ -614,7 +614,7 @@ void Screen_WeaponTerminal::cmd_List(char param_1)
       } while (cVar1 != '\0');
       ghidra::str::assign
                 ((std::string *)&local_5c,pcVar2,(int)pcVar6 - (int)(pcVar2 + 1));
-      pWVar3 = GameData::getWeaponClassWithIdentifier();
+      pWVar3 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&local_5c));
       if (pWVar3 == (WeaponClass *)0x0) break;
       local_1c = 0;
       local_18 = 0xf;
@@ -819,7 +819,7 @@ LAB_005546a4:
             pcVar9 = pcVar9 + 1;
           } while (cVar1 != '\0');
           ghidra::str::assign(local_40,pcVar3,(int)pcVar9 - (int)(pcVar3 + 1));
-          _param_1 = GameData::getWeaponClassWithIdentifier();
+          _param_1 = GameData::getWeaponClassWithIdentifier(*(std::string *)(local_40));
           if (_param_1 == (WeaponClass *)0x0) goto LAB_005547d7;
         }
         ppuVar10 = ppuVar10 + 1;
@@ -931,7 +931,7 @@ void Screen_WeaponTerminal::cmd_Info(char param_1, std::string * param_3, int pa
       }
       else {
         ghidra::str::ctor((std::string *)&stack0xffffffa8,pbVar1);
-        pWVar4 = GameData::getWeaponClassWithIdentifier();
+        pWVar4 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffffa8));
         if (pWVar4 != (WeaponClass *)0x0) {
           local_1c = 0;
           local_18 = 0xf;

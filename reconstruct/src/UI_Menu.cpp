@@ -742,7 +742,7 @@ LAB_005703cf:
         ghidra::str::ctor((std::string *)local_2c,pbVar11);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
         ghidra::str::ctor(abStack_64,(std::string *)local_2c);
-        bVar2 = Menu::triggerValid();
+        bVar2 = Menu::triggerValid(*(std::string *)(abStack_64));
         if (bVar2) {
           ghidra::str::ctor(abStack_64,(std::string *)local_2c);
           runTrigger(this);
@@ -905,7 +905,7 @@ void UI_Menu::runTrigger(void * param_2)
     bVar3 = ghidra::lib::_Traits_equal___x28_x29("%ANYSINGLE",10,(char *)pSVar4,unaff_EDI);
     if (bVar3) {
       ghidra::str::ctor(abStack_48,(std::string *)(g_gameData + 0xb4));
-      pSVar8 = GameData::getScenario();
+      pSVar8 = GameData::getScenario(*(std::string *)(abStack_48));
       if ((pSVar8 == (Scenario *)0x0) || (*(int *)(pSVar8 + 0x6c) != 2)) {
         for (puVar9 = *(undefined4 **)(g_gameData + 0x60);
             puVar9 != *(undefined4 **)(g_gameData + 100); puVar9 = puVar9 + 1) {
@@ -1079,7 +1079,7 @@ void UI_Menu::clearMenu()
       ghidra::str::ctor((std::string *)local_2c,pbVar7);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::str::ctor(abStack_64,(std::string *)local_2c);
-      bVar2 = Menu::triggerValid();
+      bVar2 = Menu::triggerValid(*(std::string *)(abStack_64));
       if (bVar2) {
         ghidra::str::ctor(abStack_64,(std::string *)local_2c);
         runTrigger(this);

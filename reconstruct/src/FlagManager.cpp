@@ -97,7 +97,7 @@ LAB_004a114c:
   bVar1 = (bool)in_stack_0000001c;
   if ((bool)in_stack_0000001c == true) {
     ghidra::str::ctor(abStack_48,(std::string *)&param_2);
-    GameLogic::removeShipOnSettingFlag();
+    GameLogic::removeShipOnSettingFlag(*(std::string *)(abStack_48));
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("PASSENGER_FLAG",0xe,pcVar3,unaff_EDI);
     if ((bVar2) && (*(PassengerInstance **)(g_gameData + 0x128) != (PassengerInstance *)0x0)) {
       (*(PassengerInstance **)(g_gameData + 0x128))->leaveAngry();

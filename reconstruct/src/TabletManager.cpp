@@ -393,7 +393,7 @@ void TabletManager::getNotes()
       iVar1 = *(int *)(*(int *)(g_gameData + 0x130) + (int)local_30 * 4);
       ghidra::str::ctor
                 (abStack_74,(std::string *)(*(int *)(iVar1 + 0x4c) + 0x24));
-      local_34 = GameData::getShipClassWithIdentifier();
+      local_34 = GameData::getShipClassWithIdentifier(*(std::string *)(abStack_74));
       puVar4 = *(undefined4 **)(g_gameData + 0x3c);
       if (puVar4 != *(undefined4 **)(g_gameData + 0x40)) {
         do {
@@ -544,13 +544,13 @@ LAB_0055b1e8:
   if (*(int *)(g_gameData + 0x128) != 0) {
     ghidra::str::ctor
               (abStack_74,*(std::string **)(*(int *)(g_gameData + 0x128) + 0xc));
-    GameData::getShipWithRego();
+    GameData::getShipWithRego(*(std::string *)(abStack_74));
     ghidra::str::ctor
               (abStack_74,(std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
-    GameData::getShipWithRego();
+    GameData::getShipWithRego(*(std::string *)(abStack_74));
     ghidra::str::ctor
               (abStack_74,(std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
-    local_30 = GameData::getSectorOfShip();
+    local_30 = GameData::getSectorOfShip(*(std::string *)(abStack_74));
     ghidra::str::append(in_stack_00000004,"\n",1);
     ghidra::str::append(in_stack_00000004,"`!- Passenger -\n",0x10);
     uStack_6c = 0x55b336;
@@ -1571,7 +1571,7 @@ LAB_0055c802:
           // [seh] ExceptionList = &local_10;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffffa4,(std::string *)(param_1 + 4));
-          pWVar8 = GameData::getWeaponClassWithIdentifier();
+          pWVar8 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffffa4));
           (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar8, iVar10);
           // [seh] ExceptionList = local_10;
           return;

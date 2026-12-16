@@ -34,7 +34,7 @@ RoomCharacter::RoomCharacter(void * param_2)
   *(undefined1 **)((char *)this + 0x10) = &DAT_bf800000;
   *(undefined1 **)((char *)this + 0x14) = &DAT_bf800000;
   ghidra::str::ctor(abStack_4c,(std::string *)&param_2);
-  pGVar1 = GameData::getCharacter();
+  pGVar1 = GameData::getCharacter(*(std::string *)(abStack_4c));
   *(GameCharacter **)((char *)this + 0x1c) = pGVar1;
   *(undefined4 *)((char *)this + 0x20) = 0;
   *(undefined4 *)((char *)this + 0x24) = 0;

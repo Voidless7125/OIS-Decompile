@@ -402,7 +402,7 @@ LAB_004a2210:
             }
             ghidra::lib::transform___x28_x29(ppppuVar17,local_1c + (int)ppppuVar7,ppppuVar14);
             ghidra::str::ctor(abStack_b4,(std::string *)local_2c);
-            pGVar12 = GameData::getGoodWithShortName();
+            pGVar12 = GameData::getGoodWithShortName(*(std::string *)(abStack_b4));
             if (pGVar12 == (Good *)0x0) {
               uStack_ac = 0x4a2360;
               debugPrint("ERROR","Invalid good \'%s\'");

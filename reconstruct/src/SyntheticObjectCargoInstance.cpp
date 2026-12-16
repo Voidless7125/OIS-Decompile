@@ -24,7 +24,7 @@ SyntheticObjectCargoInstance::SyntheticObjectCargoInstance(undefined4 param_1, v
   // [seh] local_8 = 0;
   *(undefined4 *)((char *)this + 4) = param_1;
   ghidra::str::ctor(abStack_38,(std::string *)&param_3);
-  pGVar1 = GameData::getGoodWithShortName();
+  pGVar1 = GameData::getGoodWithShortName(*(std::string *)(abStack_38));
   if (pGVar1 == (Good *)0x0) {
     uStack_30 = 0x522f48;
     debugPrint("ERROR","invalid good \'%s\'");

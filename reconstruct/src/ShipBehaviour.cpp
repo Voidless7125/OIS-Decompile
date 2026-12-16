@@ -1520,7 +1520,7 @@ void ShipBehaviour::merchant_runLogic(float param_1)
     this_00 = ghidra::any_singleton();
     ghidra::str::ctor
               (abStack_4c,(std::string *)(*(int *)(pSVar3 + 0x44) + 0x94));
-    pSVar8 = GameData::getSpaceStation();
+    pSVar8 = GameData::getSpaceStation(*(std::string *)(abStack_4c));
     pSVar8 = (this_01)->getRandomSpaceStation(*(int *)(pSVar3 + 0x20), (Ship *)pSVar8);
     (this_00)->setFreighterDestination(pSVar3, pSVar8);
     piVar4 = *(int **)((char *)this + 0x3c);

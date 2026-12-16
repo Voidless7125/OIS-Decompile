@@ -965,7 +965,7 @@ LAB_00431a93:
       if (*(char *)(iVar17 + 0x1d) == '\0') {
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff94,(std::string *)(iVar17 + 4));
-        pSVar7 = GameData::getShipWithRego();
+        pSVar7 = GameData::getShipWithRego(*(std::string *)(&stack0xffffff94));
         *(Ship **)((char *)this + 0x90) = pSVar7;
       }
       else {

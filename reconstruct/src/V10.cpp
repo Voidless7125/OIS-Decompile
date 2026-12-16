@@ -79,7 +79,7 @@ void V10::loadStatesActive(_iobuf * param_1)
       local_54 = (void *)((uint)local_54 & 0xffffff00);
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff7c,(std::string *)&local_3c);
-      pSVar3 = GameData::getStateModifier();
+      pSVar3 = GameData::getStateModifier(*(std::string *)(&stack0xffffff7c));
       if (pSVar3 != (StateModifier *)0x0) {
         fread(pSVar3 + 0x18,1,1,in_ECX);
         fread(pSVar3 + 0x19,1,1,in_ECX);
@@ -195,7 +195,7 @@ void V10::loadSpaceStationStates(_iobuf * param_1)
         operator_delete(pvVar7,pnVar8);
       }
       ghidra::str::ctor(abStack_9c,(std::string *)&local_3c);
-      this_00 = GameData::getShipWithRego();
+      this_00 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
       debugPrint("SAVEHANDLER","...loading trade data for platform %s");
       if (this_00 == (Ship *)0x0) {
         debugPrint("ERROR","ERROR: No valid space station with this_ rego.");

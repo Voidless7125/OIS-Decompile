@@ -84,7 +84,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
         uStack_48 = 0x4a3cef;
         ghidra::lib::transform___x28_x29();
         ghidra::str::ctor(abStack_50,(std::string *)local_20[0]);
-        pGVar8 = GameData::getGoodWithShortName();
+        pGVar8 = GameData::getGoodWithShortName(*(std::string *)(abStack_50));
         uVar1 = *(undefined4 *)pGVar8;
         pbVar9 = (std::string *)(local_20[0] + 0x18);
         if (0xf < *(uint *)(local_20[0] + 0x2c)) {
@@ -110,7 +110,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
         uStack_48 = 0x4a3d96;
         ghidra::lib::transform___x28_x29();
         ghidra::str::ctor(abStack_50,(std::string *)local_20[0]);
-        pGVar8 = GameData::getGoodWithShortName();
+        pGVar8 = GameData::getGoodWithShortName(*(std::string *)(abStack_50));
         uVar1 = *(undefined4 *)pGVar8;
         pbVar9 = (std::string *)(local_20[0] + 0x18);
         if (0xf < *(uint *)(local_20[0] + 0x2c)) {
@@ -418,7 +418,7 @@ void MetaGameAction::perform()
       iVar12 = -1;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff88,(std::string *)((char *)this + 4));
-      pWVar9 = GameData::getWeaponClassWithIdentifier();
+      pWVar9 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff88));
       (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar9, iVar12);
       // [seh] ExceptionList = local_10;
       return;

@@ -683,7 +683,7 @@ void NameManager::loadLinesFromFile(undefined4 param_1, undefined4 * param_2, vo
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff48,(std::string *)&param_3)
   ;
-  OSInterface::getLocationForAsset();
+  OSInterface::getLocationForAsset(*(std::string *)(&stack0xffffff48));
   // [seh] local_8._0_1_ = 1;
   local_50 = 0;
   ppppcVar5 = local_48;

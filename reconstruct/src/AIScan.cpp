@@ -243,7 +243,7 @@ void AIScan::runLogic(float param_1)
                   (local_88,*(std::string **)
                              (*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x24) + 0x10c) + uVar12 * 4)
                   );
-        local_64 = GameData::getGoodWithShortName();
+        local_64 = GameData::getGoodWithShortName(*(std::string *)(local_88));
         if ((local_64 != (Good *)0x0) &&
            ((*(CargoHold **)(*(int *)((char *)this + 0x34) + 0x1f8) != (CargoHold *)0x0 &&
             (iVar3 = (*(CargoHold **)(*(int *)((char *)this + 0x34) + 0x1f8))->amountHeld(*(int *)local_64),
@@ -436,7 +436,7 @@ LAB_0050085a:
     local_4c = (Faction *)0x0;
     ghidra::str::ctor
               (local_88,(std::string *)(*(int *)(*(int *)((char *)this + 0x24) + 0x24) + 0xf0));
-    pSVar5 = GameData::getSpaceStation();
+    pSVar5 = GameData::getSpaceStation(*(std::string *)(local_88));
     iVar3 = *(int *)((char *)this + 0x34);
     if (*(char *)(iVar3 + 0x234) != '\0') {
       if (pSVar5 != (SpaceStation *)0x0) {
@@ -518,7 +518,7 @@ LAB_00500955:
       local_4c = (Faction *)0x0;
       ghidra::str::ctor
                 (local_88,(std::string *)(*(int *)(*(int *)((char *)this + 0x24) + 0x24) + 0xf0));
-      local_50 = GameData::getSpaceStation();
+      local_50 = GameData::getSpaceStation(*(std::string *)(local_88));
       local_54 = (Stats *)(*(int *)((char *)this + 0x34) + 0x238);
       pAVar7 = ghidra::any_singleton();
       this_01 = *(std::string **)(pAVar7 + 0xc);

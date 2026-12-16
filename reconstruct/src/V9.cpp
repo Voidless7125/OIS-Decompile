@@ -872,7 +872,7 @@ void V9::loadPlayerContracts(_iobuf * param_1)
     // [seh] local_8._0_1_ = 3;
     (*pcVar11)();
     ghidra::str::ctor((std::string *)&uStack_84,(std::string *)local_44);
-    local_50 = GameData::getSpaceStation();
+    local_50 = GameData::getSpaceStation(*(std::string *)(&uStack_84));
     if ((local_50 == (SpaceStation *)0x0) ||
        (iVar10 = *(int *)(local_50 + 0x398), pcVar11 = (code *)PTR_fread_005cf288, iVar10 == 0)) {
       debugPrint("SAVEHANDLER","Error: invalid tradelocation \'%s\' for contract loaded.");
@@ -1044,7 +1044,7 @@ void V9::loadSpaceStationStates(_iobuf * param_1)
         operator_delete(pvVar8,pnVar9);
       }
       ghidra::str::ctor(abStack_94,(std::string *)&local_3c);
-      pSVar5 = GameData::getShipWithRego();
+      pSVar5 = GameData::getShipWithRego(*(std::string *)(abStack_94));
       debugPrint("SAVEHANDLER","...loading trade data for platform %s");
       if (pSVar5 == (Ship *)0x0) {
         debugPrint("ERROR","ERROR: No valid space station with this_ rego.");
@@ -1487,7 +1487,7 @@ LAB_004c79a7:
           pSVar4 = local_80;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff20,(std::string *)local_2c);
-          pWVar12 = GameData::getWeaponClassWithIdentifier();
+          pWVar12 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff20));
           (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar12, (int)pSVar4);
           debugPrint("SAVEHANDLER","Loaded weapon of class %s into player ship");
           // [seh] local_8._0_1_ = 2;

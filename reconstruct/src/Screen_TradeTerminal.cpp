@@ -911,7 +911,7 @@ LAB_0054da35:
             if (bVar2) {
               ghidra::str::ctor
                         ((std::string *)&stack0xffffff60,*(std::string **)(iVar6 + 0x58));
-              pGVar5 = GameData::getGoodWithShortName();
+              pGVar5 = GameData::getGoodWithShortName(*(std::string *)(&stack0xffffff60));
               if (!bVar1) {
                 (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
                 ghidra::str::assign
@@ -1056,7 +1056,7 @@ void Screen_TradeTerminal::cmd_Info(char param_1, std::string * param_3, int par
   ghidra::lib::transform___x28_x29();
   ghidra::str::ctor((std::string *)&stack0xffffff9c,(std::string *)local_2c)
   ;
-  pGVar4 = GameData::getGoodWithShortName();
+  pGVar4 = GameData::getGoodWithShortName(*(std::string *)(&stack0xffffff9c));
   if (pGVar4 == (Good *)0x0) {
     ppppcVar9 = local_2c;
     if (0xf < local_18) {
@@ -1075,11 +1075,11 @@ void Screen_TradeTerminal::cmd_Info(char param_1, std::string * param_3, int par
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff9c,
                    (std::string *)(*(int *)(iVar5 + 0xc) + 0x18));
-        GameData::getSpaceStation();
+        GameData::getSpaceStation(*(std::string *)(&stack0xffffff9c));
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff9c,
                    (std::string *)(*(int *)(iVar5 + 0xc) + 0x18));
-        pSVar7 = GameData::getSectorOfShip();
+        pSVar7 = GameData::getSectorOfShip(*(std::string *)(&stack0xffffff9c));
         this_04 = pSVar7 + 0x1c;
         if (0xf < *(uint *)(pSVar7 + 0x30)) {
           this_04 = *(Sector **)this_04;
@@ -1252,7 +1252,7 @@ void Screen_TradeTerminal::cmd_Buy(char param_1, char * param_3, int param_4)
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   ghidra::lib::transform___x28_x29();
   ghidra::str::ctor((std::string *)&local_70,(std::string *)local_2c);
-  pGVar5 = GameData::getGoodWithShortName();
+  pGVar5 = GameData::getGoodWithShortName(*(std::string *)(&local_70));
   if (pGVar5 == (Good *)0x0) {
     (this_02)->addLinef(*(char **)((char *)this + 0x20));
   }
@@ -1300,7 +1300,7 @@ LAB_0054e7d4:
             if (bVar3) {
               ghidra::str::ctor
                         ((std::string *)&local_70,*(std::string **)(iVar9 + 0x58));
-              pGVar8 = GameData::getGoodWithShortName();
+              pGVar8 = GameData::getGoodWithShortName(*(std::string *)(&local_70));
               pGVar12 = g_gameData;
               if (pGVar8 == pGVar5) {
                 bVar2 = true;
@@ -1570,7 +1570,7 @@ LAB_0054ece7:
         iVar5 = -1;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffffa0,(std::string *)local_2c);
-        pWVar6 = GameData::getWeaponClassWithIdentifier();
+        pWVar6 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffffa0));
         (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar6, iVar5);
         iVar9 = iVar9 + -1;
       } while (iVar9 != 0);
@@ -1672,7 +1672,7 @@ void Screen_TradeTerminal::cmd_Sell(char param_1, char * param_3, int param_4)
       uStack_50 = 0x54efe1;
       ghidra::lib::transform___x28_x29();
       ghidra::str::ctor(local_58,(std::string *)local_2c);
-      pGVar4 = GameData::getGoodWithShortName();
+      pGVar4 = GameData::getGoodWithShortName(*(std::string *)(local_58));
       if (pGVar4 == (Good *)0x0) {
         uStack_50 = 0x54f016;
         (this_00)->addLinef(*(char **)((char *)this + 0x20));
@@ -1901,7 +1901,7 @@ void Screen_TradeTerminal::cmd_Passengers(char param_1)
           ghidra::str::ctor
                     ((std::string *)&local_38,
                      (std::string *)(*(int *)(*(int *)(iVar3 + uVar5 * 4) + 0xc) + 0x18));
-          pSVar2 = GameData::getSpaceStation();
+          pSVar2 = GameData::getSpaceStation(*(std::string *)(&local_38));
           this_00 = pSVar2 + 8;
           if (0xf < *(uint *)(pSVar2 + 0x1c)) {
             this_00 = *(SpaceStation **)this_00;
@@ -2001,11 +2001,11 @@ void Screen_TradeTerminal::cmd_Take(char param_1, char * param_3, int param_4)
           ghidra::str::ctor
                     ((std::string *)&local_40,(std::string *)(*(int *)(this_00 + 0xc) + 0x18))
           ;
-          GameData::getSpaceStation();
+          GameData::getSpaceStation(*(std::string *)(&local_40));
           ghidra::str::ctor
                     ((std::string *)&local_40,(std::string *)(*(int *)(this_00 + 0xc) + 0x18))
           ;
-          pSVar4 = GameData::getSectorOfShip();
+          pSVar4 = GameData::getSectorOfShip(*(std::string *)(&local_40));
           this_03 = pSVar4 + 0x1c;
           if (0xf < *(uint *)(pSVar4 + 0x30)) {
             this_03 = *(Sector **)this_03;

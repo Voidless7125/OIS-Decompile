@@ -412,7 +412,7 @@ LAB_004c306a:
           ppppuVar13 = (undefined4 ****)local_78;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff20,(std::string *)local_2c);
-          pWVar10 = GameData::getWeaponClassWithIdentifier();
+          pWVar10 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff20));
           (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar10, (int)ppppuVar13);
           debugPrint("SAVEHANDLER","Loaded weapon of class %s into player ship");
           // [seh] local_8._0_1_ = 2;

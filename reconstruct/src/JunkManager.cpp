@@ -381,7 +381,7 @@ LAB_004a93ad:
                       *(undefined1 *)(*(int *)(local_1c + (int)this_00) + local_44) = 1;
                     }
                     ghidra::str::ctor((std::string *)&stack0xffffff58,pbVar11);
-                    local_50 = GameData::getGoodWithShortName();
+                    local_50 = GameData::getGoodWithShortName(*(std::string *)(&stack0xffffff58));
                     *(undefined4 *)(*(int *)(local_1c + *(int *)(local_2c + 0xe8)) + 4) =
                          *(undefined4 *)local_50;
                     iVar5 = *(int *)(pbVar11 + 0x18);

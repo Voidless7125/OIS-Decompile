@@ -546,7 +546,7 @@ void V6::loadStatesActive(_iobuf * param_1)
       local_54 = (void *)((uint)local_54 & 0xffffff00);
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff7c,(std::string *)&local_3c);
-      pSVar3 = GameData::getStateModifier();
+      pSVar3 = GameData::getStateModifier(*(std::string *)(&stack0xffffff7c));
       if (pSVar3 != (StateModifier *)0x0) {
         fread(pSVar3 + 0x18,1,1,in_ECX);
         fread(pSVar3 + 0x19,1,1,in_ECX);
@@ -871,7 +871,7 @@ void V6::loadSpaceStationStates(_iobuf * param_1)
         operator_delete(pvVar8,pnVar9);
       }
       ghidra::str::ctor(abStack_94,(std::string *)&local_3c);
-      pSVar5 = GameData::getShipWithRego();
+      pSVar5 = GameData::getShipWithRego(*(std::string *)(abStack_94));
       local_60 = pSVar5;
       debugPrint("SAVEHANDLER","...loading trade data for platform %s");
       if (pSVar5 == (Ship *)0x0) {
@@ -1032,7 +1032,7 @@ ShipModule * V6::readShipModule(_iobuf * param_1)
   pFStack_70 = (FILE *)0x4c3382;
   fread(&local_2d,1,1,in_ECX);
   ghidra::str::ctor((std::string *)&uStack_74,(std::string *)local_2c);
-  pSVar3 = GameData::getModuleClassWithIdentifier();
+  pSVar3 = GameData::getModuleClassWithIdentifier(*(std::string *)(&uStack_74));
   if (pSVar3 == (ShipModuleClass *)0x0) {
     debugPrint("ERROR","Invalid module in save file.");
     bVar2 = cc_assert_script_compatible("Invalid module in save file.");

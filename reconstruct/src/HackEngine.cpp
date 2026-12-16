@@ -513,7 +513,7 @@ LAB_00508a9e:
                     ((std::string *)&pcStack_bc,
                      *(std::string **)
                       (*(int *)(*(int *)(g_gameData + 0xd8) + 0x10c) + uVar23 * 4));
-          pGVar10 = GameData::getGoodWithShortName();
+          pGVar10 = GameData::getGoodWithShortName(*(std::string *)(&pcStack_bc));
           if ((pGVar10 != (Good *)0x0) &&
              ((*(CargoHold **)(this_00 + 0x1f8) != (CargoHold *)0x0 &&
               (iVar12 = (*(CargoHold **)(this_00 + 0x1f8))->amountHeld(*(int *)pGVar10),

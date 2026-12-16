@@ -169,7 +169,7 @@ Contract * V11::readContract(_iobuf * param_1)
     ghidra::Singleton<void>::instance = operator_new(1);
   }
   local_14 = (uint)local_14._1_3_ << 8;
-  pCVar7 = ContractManager::getContractClassForIdentifier();
+  pCVar7 = ContractManager::getContractClassForIdentifier(*(std::string *)(&stack0xffffff7c));
   *(ContractClass **)(pbVar6 + 0x54) = pCVar7;
   if (pbVar6 != (std::string *)local_54) {
     pbVar8 = (std::string *)local_54;
@@ -1079,7 +1079,7 @@ LAB_004c8bf7:
         pSVar5 = local_80;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff20,(std::string *)local_2c);
-        pWVar12 = GameData::getWeaponClassWithIdentifier();
+        pWVar12 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff20));
         (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar12, (int)pSVar5);
         debugPrint("SAVEHANDLER","Loaded weapon of class %s into player ship");
         // [seh] local_8._0_1_ = 2;
@@ -1287,7 +1287,7 @@ void V11::loadSpaceStationStates(_iobuf * param_1)
       }
       ghidra::str::ctor
                 ((std::string *)&stack0xfffffedc,(std::string *)&local_3c);
-      pSVar8 = GameData::getShipWithRego();
+      pSVar8 = GameData::getShipWithRego(*(std::string *)(&stack0xfffffedc));
       local_d4 = pSVar8;
       debugPrint("SAVEHANDLER","...loaded trade data for platform %s");
       if (pSVar8 == (Ship *)0x0) {
@@ -1535,7 +1535,7 @@ LAB_004c9b7d:
                     ((std::string *)&stack0xfffffec4,(std::string *)local_6c);
           local_14 = 8;
           ghidra::str::ctor(abStack_158,(std::string *)local_b4);
-          pSStack_144 = GameData::getShipClassWithIdentifier();
+          pSStack_144 = GameData::getShipClassWithIdentifier(*(std::string *)(abStack_158));
           local_14 = 6;
           uStack_148 = 0x4c9d06;
           local_c4 = (AnimationFrames *)new ((void *)(pSVar8)) Ship();

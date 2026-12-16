@@ -332,7 +332,7 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
   NetworkData::sendAddShip();
   ghidra::str::ctor((std::string *)&stack0xffffff74,(std::string *)&param_6)
   ;
-  pSVar9 = GameData::getShipWithRego();
+  pSVar9 = GameData::getShipWithRego(*(std::string *)(&stack0xffffff74));
   local_3c = 0;
   iVar20 = *(int *)(pSVar9 + 0x40);
   local_4c = pSVar9;
@@ -792,7 +792,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     ghidra::str::assign(pbVar3,(char *)pbVar4,in_stack_00000014);
   }
   ghidra::str::ctor((std::string *)&uStack_40,(std::string *)&param_2);
-  pSVar5 = GameData::getShipWithRego();
+  pSVar5 = GameData::getShipWithRego(*(std::string *)(&uStack_40));
   *(Ship **)(pbVar3 + 0x18) = pSVar5;
   if (pSVar5 == (Ship *)0x0) {
     ((ShipSyncNode *)pbVar3)->~ShipSyncNode();

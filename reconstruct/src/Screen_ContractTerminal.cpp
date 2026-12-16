@@ -1444,7 +1444,7 @@ void Screen_ContractTerminal::cmd_Current(char param_1)
           }
           else {
             ghidra::str::ctor(local_3c,(std::string *)(iVar3 + 0x38));
-            GameData::getShipWithRego();
+            GameData::getShipWithRego(*(std::string *)(local_3c));
             (this_00)->addLinef(*(char **)((char *)this + 0x20));
           }
         }
@@ -1464,7 +1464,7 @@ void Screen_ContractTerminal::cmd_Current(char param_1)
           }
           else {
             ghidra::str::ctor(local_3c,(std::string *)(iVar3 + 0x20));
-            GameData::getShipWithRego();
+            GameData::getShipWithRego(*(std::string *)(local_3c));
             (this_01)->addLinef(*(char **)((char *)this + 0x20));
           }
         }
@@ -1479,7 +1479,7 @@ void Screen_ContractTerminal::cmd_Current(char param_1)
         ghidra::str::ctor
                   (local_3c,*(std::string **)
                              (*(int *)(*(int *)(g_gameData + 0x13c) + iVar8) + 0x58));
-        GameData::getGoodWithShortName();
+        GameData::getGoodWithShortName(*(std::string *)(local_3c));
         uStack_38 = 0x54107e;
         (this_02)->addLinef(*(char **)((char *)this + 0x20));
         if (*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0x13c) + iVar8) + 0x58) + 0x28) == -1)
@@ -1628,7 +1628,7 @@ void Screen_ContractTerminal::cmd_Info(char param_1, char * param_3, int param_4
       }
       else {
         ghidra::str::ctor(local_40,(std::string *)(iVar2 + 0x38));
-        GameData::getShipWithRego();
+        GameData::getShipWithRego(*(std::string *)(local_40));
         (this_00)->addLinef(*(char **)((char *)this + 0x20));
       }
     }
@@ -1648,7 +1648,7 @@ void Screen_ContractTerminal::cmd_Info(char param_1, char * param_3, int param_4
       }
       else {
         ghidra::str::ctor(local_40,(std::string *)(iVar2 + 0x20));
-        pSVar8 = GameData::getShipWithRego();
+        pSVar8 = GameData::getShipWithRego(*(std::string *)(local_40));
         pTVar9 = (TextEngine *)(*(int *)(pSVar8 + 0x24) + 0x1c);
         if (0xf < *(uint *)(*(int *)(pSVar8 + 0x24) + 0x30)) {
           pTVar9 = *(TextEngine **)pTVar9;
@@ -1667,7 +1667,7 @@ void Screen_ContractTerminal::cmd_Info(char param_1, char * param_3, int param_4
     (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_40));
     ghidra::str::ctor
               (local_40,*(std::string **)(*(int *)(*(int *)(iVar1 + 0x94) + iVar6) + 0x58));
-    GameData::getGoodWithShortName();
+    GameData::getGoodWithShortName(*(std::string *)(local_40));
     uStack_3c = 0x5415f0;
     (this_01)->addLinef(*(char **)((char *)this + 0x20));
     iVar2 = *(int *)(*(int *)(*(int *)(iVar6 + *(int *)(iVar1 + 0x94)) + 0x58) + 0x28);

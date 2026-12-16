@@ -11247,7 +11247,7 @@ bool ShipData::checkCommerceTermCannotDeliverContract(int param_1, undefined4 pa
       }
       else {
         ghidra::str::ctor(abStack_34,*(std::string **)(iVar2 + 0x58));
-        pGVar5 = GameData::getGoodWithShortName();
+        pGVar5 = GameData::getGoodWithShortName(*(std::string *)(abStack_34));
         if (pGVar5 == (Good *)0x0) {
           bVar3 = 0 < *(int *)(*(int *)(iVar2 + 0x58) + 0x1c);
         }
@@ -12976,7 +12976,7 @@ bool ShipData::checkMechanicCannotBuyArmament(int param_1, int param_2, void * p
         if (*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x3c + *(int *)(pTVar4 + 0xf4) * 4)
             == 0) {
           ghidra::str::ctor(abStack_3c,(&PTR_s_m10_005dfacc)[param_2]);
-          pWVar5 = GameData::getWeaponClassWithIdentifier();
+          pWVar5 = GameData::getWeaponClassWithIdentifier(*(std::string *)(abStack_3c));
           if ((pWVar5 != (WeaponClass *)0x0) &&
              (*(int *)(pWVar5 + 0x1a0) <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))) {
             bVar8 = false;

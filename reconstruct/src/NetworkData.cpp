@@ -1090,7 +1090,7 @@ void NetworkData::unpackSetScenario(Packet_SetScenario * param_1)
     pPVar2 = pPVar2 + 1;
   } while (PVar1 != (Packet_SetScenario)0x0);
   ghidra::str::assign(local_30,(char *)pPVar4,(int)pPVar2 - (int)(param_1 + 2));
-  pSVar3 = GameData::getScenario();
+  pSVar3 = GameData::getScenario(*(std::string *)(local_30));
   *(Scenario **)(g_gameData + 0xcc) = pSVar3;
   if (pSVar3 == (Scenario *)0x0) {
     uStack_28 = 0x41ddee;
@@ -2354,7 +2354,7 @@ LAB_0041f4c5:
       local_2d = true;
     }
     ghidra::str::ctor((std::string *)&uStack_8c,(std::string *)this_01);
-    pSVar10 = GameData::getShipWithRego();
+    pSVar10 = GameData::getShipWithRego(*(std::string *)(&uStack_8c));
     *(Ship **)((int)&this_00[6].g + 4) = pSVar10;
     if (pSVar10 == (Ship *)0x0) {
       uVar15 = 0xffffffff;
@@ -2733,7 +2733,7 @@ void NetworkData::unpackWeaponCommand(Packet_WeaponCommand * param_1)
       pPVar4 = pPVar4 + 1;
     } while (PVar1 != (Packet_WeaponCommand)0x0);
     ghidra::str::assign(local_30,(char *)(param_1 + 9),(int)pPVar4 - (int)(param_1 + 10));
-    pWVar3 = GameData::getWeaponClassWithIdentifier();
+    pWVar3 = GameData::getWeaponClassWithIdentifier(*(std::string *)(local_30));
     (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar3, *(int *)(param_1 + 5));
   }
   else if (*(int *)(param_1 + 1) == 1) {

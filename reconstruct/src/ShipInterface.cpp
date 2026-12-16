@@ -6961,7 +6961,7 @@ bool ShipInterface::doRearmAtDepot(Ship * param_1, int param_2, int param_3, int
           if (0 < (int)(*(float *)(iVar8 + 0x104) - (float)iVar3)) {
             iVar8 = -1;
             ghidra::str::assign((std::string *)&stack0xffffffac,"m10",3);
-            pWVar4 = GameData::getWeaponClassWithIdentifier();
+            pWVar4 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffffac));
             (param_1)->addWeapon(pWVar4, iVar8);
           }
         }
@@ -9029,7 +9029,7 @@ bool ShipInterface::doMechanicBuyArmament(Ship * param_1, int param_2, int param
         pcVar9 = pcVar9 + 1;
       } while (cVar2 != '\0');
       ghidra::str::assign(local_3c,pcVar3,(int)pcVar9 - (int)(pcVar3 + 1));
-      pWVar6 = GameData::getWeaponClassWithIdentifier();
+      pWVar6 = GameData::getWeaponClassWithIdentifier(*(std::string *)(local_3c));
       (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar6, -1);
       ghidra::str::ctor(local_3c,(std::string *)pWVar6);
       (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_01,-*(int *)(pWVar6 + 0x1a0));
@@ -9431,7 +9431,7 @@ bool ShipInterface::doTimeSlower(Ship * param_1, int param_2, int param_3, int p
   }
   strUsingArgs(acStack_98,"Time compression: %.0fx",
                (double)(float)(&timeCompressionScales)[*(int *)(pGVar2 + 100)]);
-  GameLogic::setTimeCompressionText();
+  GameLogic::setTimeCompressionText(*(std::string *)(acStack_98));
   iVar4 = -1;
   SVar3 = 10;
   uStack_94 = 0x4e9d89;
@@ -9465,7 +9465,7 @@ bool ShipInterface::doTimeFaster(Ship * param_1, int param_2, int param_3, int p
     return true;
   }
   strUsingArgs(acStack_98,"Time compression: %.0fx",(double)(float)(&timeCompressionScales)[iVar3]);
-  GameLogic::setTimeCompressionText();
+  GameLogic::setTimeCompressionText(*(std::string *)(acStack_98));
   iVar3 = -1;
   SVar2 = 10;
   uStack_94 = 0x4e9e3b;
@@ -9491,7 +9491,7 @@ bool ShipInterface::doBeginGame(Ship * param_1, int param_2, int param_3, int pa
   undefined4 uStack_1c;
   
   ghidra::str::ctor(abStack_28,(std::string *)(g_gameData + 0xb4));
-  pSVar3 = GameData::getScenario();
+  pSVar3 = GameData::getScenario(*(std::string *)(abStack_28));
   if (((*(int *)(pSVar3 + 0x6c) == 0) || (*(int *)(pSVar3 + 0x6c) == 1)) &&
      (((byte *)g_gameLogic)[0x118] == (byte)0x0)) {
     ghidra::any_singleton();
@@ -9745,7 +9745,7 @@ bool ShipInterface::doSendChatMessage(Ship * param_1, int param_2, int param_3, 
           ghidra::Singleton<void>::instance = operator_new(1);
         }
         // [seh] local_8 = 0xffffffff;
-        NetworkData::sendChatLineToServer();
+        NetworkData::sendChatLineToServer(*(std::string *)(local_30));
         pGVar4 = g_gameData + 0x1f0;
         pGVar1 = g_gameData + 0x204;
         *(undefined4 *)(g_gameData + 0x200) = 0;
@@ -9926,7 +9926,7 @@ bool ShipInterface::doSendServerCommand(Ship * param_1, int param_2, int param_3
      (*(int *)(g_gameData + 0x274) != -1)) {
     uStack_7c = 0x4ea5e5;
     ghidra::str::ctor(abStack_74,(std::string *)(g_gameData + 0x25c));
-    UIText::getTextWithoutMacros();
+    UIText::getTextWithoutMacros(*(std::string *)(abStack_74));
     ppppcVar11 = (char ****)local_44[0];
     local_1c = 0;
     local_18 = 0xf;
