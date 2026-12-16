@@ -890,7 +890,7 @@ bool TabletOmega::keyPressed(KeyCode param_1)
         return true;
       }
       SVar2 = pSVar5[0xd0];
-      if (g_gameLogic[0x71] == (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         if (SVar2 != (byte)0x0) {
           ShipInterface::doTurnOffShip(pSVar5,0,0,0);
           return true;

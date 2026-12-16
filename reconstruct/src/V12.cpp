@@ -2562,7 +2562,7 @@ Ship * V12::loadShip(_iobuf * param_1)
   fread(pSVar16 + 0x378,4,1,in_ECX);
   p_Var26 = (_iobuf *)&DAT_00000001;
   fread(pSVar16 + 0x234,1,1,in_ECX);
-  if (pSVar16[0x234] != (byte)0x0) {
+  if (((byte *)pSVar16)[0x234] != (byte)0x0) {
     puVar9 = *(undefined4 **)(g_gameData + 0x3c);
     if (puVar9 != *(undefined4 **)(g_gameData + 0x40)) {
       local_b8 = *(word **)(pSVar16 + 0x20);
@@ -2779,7 +2779,7 @@ LAB_004bf863:
     local_3c[0] = (word *)((uint)local_3c[0] & 0xffffff00);
   }
   pGVar6 = g_gameData;
-  if (pSVar16[0x234] == (byte)0x0) goto LAB_004bfd30;
+  if (((byte *)pSVar16)[0x234] == (byte)0x0) goto LAB_004bfd30;
   *(Ship **)(g_gameData + 0xd0) = pSVar16;
   *(undefined4 *)(pSVar16 + 100) = 1;
   pSVar2 = *(Ship **)(pGVar6 + 0xd0);

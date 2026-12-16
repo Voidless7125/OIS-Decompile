@@ -201,7 +201,7 @@ void SpaceStation::shipDocking(Ship * param_1)
 LAB_0051b8d3:
   pSVar3 = param_1;
   debugPrint("GAME",pcVar8,pSVar6,pSVar4);
-  if (pSVar3[0x234] != (byte)0x0) {
+  if (((byte *)pSVar3)[0x234] != (byte)0x0) {
     iVar5 = rand();
     *(int *)((char *)this + 0x3b4) = iVar5 % 10 + 1;
   }
@@ -699,12 +699,12 @@ void SpaceStation::dockShip(Ship * param_1)
   int iVar1;
   LogSystem *this_00;
   
-  if (param_1[0x234] != (byte)0x0) {
+  if (((byte *)param_1)[0x234] != (byte)0x0) {
     regenerateExtras();
   }
   if ((*(char *)(*(int *)(param_1 + 0x40) + 0x34) == '\0') &&
      (this_00 = *(LogSystem **)((char *)this + 0x3e4), 0 < (int)this_00)) {
-    if (param_1[0x234] != (byte)0x0) {
+    if (((byte *)param_1)[0x234] != (byte)0x0) {
       (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224),(char *)0x3,
                  "`^WARNING`7: Docked without an active iFF signal; `$%dc`7 fine.",this_00);
       this_00 = *(LogSystem **)((char *)this + 0x3e4);
@@ -717,7 +717,7 @@ void SpaceStation::dockShip(Ship * param_1)
       *(float *)(iVar1 + 0xd0) = (float)(int)this_00 + *(float *)(iVar1 + 0xd0);
     }
   }
-  if ((param_1[0x234] != (byte)0x0) && (*(TradeLocation **)((char *)this + 0x398) != (TradeLocation *)0x0))
+  if ((((byte *)param_1)[0x234] != (byte)0x0) && (*(TradeLocation **)((char *)this + 0x398) != (TradeLocation *)0x0))
   {
     (*(TradeLocation **)((char *)this + 0x398))->resetAndRepopulate();
   }

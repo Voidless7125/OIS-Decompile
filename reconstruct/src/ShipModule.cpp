@@ -692,7 +692,7 @@ void ShipModule::connect(Ship * param_1)
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(local_20 + 0x20) = this;
     ppvVar2 = ExceptionList;
-    if (param_1[0x234] == (byte)0x0) break;
+    if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
     local_34[0] = (std::string)0x0;
@@ -717,7 +717,7 @@ void ShipModule::connect(Ship * param_1)
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(local_20 + 0x14) = this;
     ppvVar2 = ExceptionList;
-    if (param_1[0x234] == (byte)0x0) break;
+    if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
     local_34[0] = (std::string)0x0;
@@ -769,7 +769,7 @@ void ShipModule::connect(Ship * param_1)
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(local_20 + 0x30) = this;
     ppvVar2 = ExceptionList;
-    if (param_1[0x234] == (byte)0x0) break;
+    if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
     local_34[0] = (std::string)0x0;
@@ -785,7 +785,7 @@ void ShipModule::connect(Ship * param_1)
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(local_20 + 0x2c) = this;
     ppvVar2 = ExceptionList;
-    if (param_1[0x234] == (byte)0x0) break;
+    if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
     local_34[0] = (std::string)0x0;
@@ -1121,7 +1121,7 @@ LAB_004af344:
           if (iVar18 == -1) {
             pWVar11 = (Weapon *)0x0;
           }
-          if (pWVar11[0x3bc] == (byte)0x0) {
+          if (((byte *)pWVar11)[0x3bc] == (byte)0x0) {
             if ((iVar18 != -1) && (pWVar19 != (Weapon *)0x0)) {
               if (iVar18 == -1) {
                 pWVar19 = (Weapon *)0x0;
@@ -1274,7 +1274,7 @@ LAB_004af5c3:
       else {
         pSVar30 = *(Ship **)((char *)this_ + 0x18);
         this_03 = extraout_ECX_01;
-        if (((pSVar30 == (Ship *)0x0) || (pSVar30[0x168] != (byte)0x0)) ||
+        if (((pSVar30 == (Ship *)0x0) || (((byte *)pSVar30)[0x168] != (byte)0x0)) ||
            (bVar6 = ((Ship *)param_1)->canCurrentlyDetect(pSVar30), this_03 = this_02, !bVar6)) {
           (this_03)->addLogLine(*(LogPriority *)((int)param_1 + 0x224), (char *)0x3);
           ((char *)this_)[0x62] = (byte)0x0;

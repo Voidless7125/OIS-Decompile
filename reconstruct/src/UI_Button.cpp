@@ -108,7 +108,7 @@ void UI_Button::render()
       if (0xf < *(uint *)((char *)this + 0x448)) {
         local_6c = *(UI_Button **)pUVar1;
       }
-      if (local_6c[local_60] == (byte)0x26) {
+      if (((byte *)local_6c)[local_60] == (byte)0x26) {
         uVar9 = CONCAT31((int3)(uVar9 >> 8),1);
         local_61 = 1;
       }
@@ -424,7 +424,7 @@ bool UI_Button::keyUp(KeyCode param_1)
     }
     else {
       this_00 = pPVar1 + 0x2f0;
-      if (pPVar1[0x2f8] == (byte)0x0) {
+      if (((byte *)pPVar1)[0x2f8] == (byte)0x0) {
         this_00 = pPVar1 + 0x2e8;
       }
       pUVar2 = (UI_Button *)ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)this_00,local_44);

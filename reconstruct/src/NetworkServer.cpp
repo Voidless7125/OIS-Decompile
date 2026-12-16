@@ -4751,7 +4751,7 @@ LAB_00429c39:
                 if ((*(int *)(local_220 + 0x44) ==
                      *(int *)(*(int *)(*(int *)(iVar29 + *(int *)((char *)this_ + 0x48)) + 0x18) + 0x250)) &&
                    (local_240 = *(RakNetGUID **)(iVar14 + (int)local_218 * 4),
-                   local_220[0x61] != (byte)0x0)) {
+                   ((byte *)local_220)[0x61] != (byte)0x0)) {
                   if (OISConfiguration::multiDebug != false) {
                     uVar18 = (uint)DAT_0065e444;
                     DAT_0065e444 = DAT_0065e444 + 1;

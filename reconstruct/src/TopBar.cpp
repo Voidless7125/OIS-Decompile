@@ -488,7 +488,7 @@ LAB_005628ac:
     fVar6 = in_XMM1_Da;
   }
 LAB_005628ea:
-  if (g_gameLogic[0x73] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x73] == (byte)0x0) {
     iVar2 = (int)(float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)];
   }
   else {
@@ -952,7 +952,7 @@ LAB_005635ea:
       goto LAB_005635ea;
     }
   }
-  if ((g_gameLogic[0x73] != (byte)0x0) ||
+  if ((((byte *)g_gameLogic)[0x73] != (byte)0x0) ||
      ((0 < *(int *)(g_gameLogic + 100) &&
       (((float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] == 2.0 ||
        ((float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] == 4.0)))))) {

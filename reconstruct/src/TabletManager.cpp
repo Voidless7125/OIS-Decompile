@@ -261,8 +261,8 @@ void TabletManager::getTabletSummary()
       local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
     }
   }
-  if (g_gameLogic[0x72] == (byte)0x0) {
-    if ((g_gameLogic[0x71] != (byte)0x0) &&
+  if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
+    if ((((byte *)g_gameLogic)[0x71] != (byte)0x0) &&
        (iVar1 = *(int *)(g_gameData + 0xcc), *(int *)(iVar1 + 0x70) == 4)) {
       uVar13 = 0x33;
       if (*(int *)(iVar1 + 0x3a8) == 0) {

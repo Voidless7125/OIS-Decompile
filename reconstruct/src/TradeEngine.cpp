@@ -2834,7 +2834,7 @@ LAB_004899d6:
                     if (((!bVar15) &&
                         (*(int *)(local_5c + *(int *)param_1 + 0x50) ==
                          *(int *)(*(int *)(local_64 + *(int *)(local_68 + 100)) + 4))) &&
-                       (local_5c[*(int *)param_1 + 0x5e] == (byte)0x0)) {
+                       (((byte *)local_5c)[*(int *)param_1 + 0x5e] == (byte)0x0)) {
                       local_14 = 0xffffffff;
                       iVar14 = local_60;
                       if (0xf < uStack_28) {
@@ -7416,7 +7416,7 @@ LAB_0048fd93:
     ghidra::str::append(in_stack_00000004,"`7Offices: ",0xb);
     iVar7 = 0xb0;
     bVar2 = true;
-    if (g_gameLogic[0x11b] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x11b] == (byte)0x0) {
       iVar7 = 0xbc;
     }
     pbVar1 = *(std::string **)(iVar7 + 4 + (int)piVar11);
@@ -14217,7 +14217,7 @@ void TradeEngine::performBuyShip()
          *(undefined4 *)(*(int *)(pGVar11 + 0xd0) + 0x368);
     (this_03)->setNoFog();
     this_01 = extraout_ECX;
-    if (g_gameLogic[0x11a] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x11a] == (byte)0x0) {
       local_34 = *(int **)(iVar12 + 0x348);
       local_38 = (ghidra::lib::map_t *)(iVar12 + 0x348);
       local_24 = (int *)*local_34;

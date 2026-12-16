@@ -343,7 +343,7 @@ bool RoomObject::spawnPointCheck()
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar7;
   if (*(int *)((char *)this + 0x3c) != 6) goto LAB_0053a602;
-  if (g_gameLogic[0x11b] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x11b] == (byte)0x0) {
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (char *****)((uint)local_2c[0] & 0xffffff00);
@@ -365,8 +365,8 @@ bool RoomObject::spawnPointCheck()
 LAB_0053a430:
     if ((*(int *)((char *)this + 0x100) == 0) ||
        (*(GameCharacter **)(*(int *)((char *)this + 0x100) + 0x1c) != pGVar8)) {
-      if (pGVar8[9] == (byte)0x0) {
-        if (pGVar8[8] == (byte)0x0) {
+      if (((byte *)pGVar8)[9] == (byte)0x0) {
+        if (((byte *)pGVar8)[8] == (byte)0x0) {
           if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
             pbVar15 = (std::string *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x174) + 0x80);
           }
@@ -2010,11 +2010,11 @@ void RoomObject::switchToScreen(int param_1)
     resetScreen(SUB41(this,0));
     if (*(char *)(*(int *)(*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) + 0x180) + 0x59) ==
         '\0') {
-      if (g_gameLogic[0x73] != (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x73] != (byte)0x0) {
         ((byte *)(g_gameLogic))[0x73] = 0;
       }
     }
-    else if (g_gameLogic[0x73] == (byte)0x0) {
+    else if (((byte *)g_gameLogic)[0x73] == (byte)0x0) {
       ((byte *)(g_gameLogic))[0x73] = 1;
       return;
     }
@@ -2264,7 +2264,7 @@ bool RoomObject::isInteractAble()
       (((char *)this)[0x4c] == (byte)0x0)) ||
      (((*(int *)((char *)this + 0x3c) != 5 && (*(int *)((char *)this + 0x3c) != 6)) ||
       ((*(int *)((char *)this + 0x100) == 0 || (((char *)this)[0xfd] != (byte)0x0)))))) goto LAB_0053d167;
-  if (g_gameLogic[0x11b] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x11b] == (byte)0x0) {
     ghidra::str::ctor
               (local_78,(std::string *)(*(int *)(*(int *)((char *)this + 0x100) + 0x1c) + 0xf8));
     uVar12 = 0;
@@ -2797,11 +2797,11 @@ void RoomObject::recheckTabs()
       if (((*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) == 0) ||
           (iVar4 = *(int *)(*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) + 0x180), iVar4 == 0
           )) || (*(char *)(iVar4 + 0x59) == '\0')) {
-        if (g_gameLogic[0x73] != (byte)0x0) {
+        if (((byte *)g_gameLogic)[0x73] != (byte)0x0) {
           ((byte *)(g_gameLogic))[0x73] = 0;
         }
       }
-      else if (g_gameLogic[0x73] == (byte)0x0) {
+      else if (((byte *)g_gameLogic)[0x73] == (byte)0x0) {
         ((byte *)(g_gameLogic))[0x73] = 1;
       }
       pPVar2 = ghidra::any_singleton();
@@ -3113,7 +3113,7 @@ LAB_0053df5a:
       **(undefined1 **)(*(int *)((char *)this + 0x100) + 0x1c) = 0;
       this_00 = *(RoomCharacter **)((char *)this + 0x100);
     }
-    if (this_00[0xc] != (byte)0x0) {
+    if (((byte *)this_00)[0xc] != (byte)0x0) {
       (this_00)->setTextures(this);
       *(undefined1 *)(*(int *)((char *)this + 0x100) + 0xc) = 0;
     }

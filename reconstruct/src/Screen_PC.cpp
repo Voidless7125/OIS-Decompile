@@ -469,7 +469,7 @@ LAB_00547c5b:
     }
     else {
       if (param_1 == 0x1d) {
-        if (this_00[0xc0] == (byte)0x0) {
+        if (((byte *)this_00)[0xc0] == (byte)0x0) {
           *(int *)(this_00 + 0xbc) = *(int *)(this_00 + 0xbc) + 1;
           uVar2 = (*(int *)(this_00 + 0xe0) - *(int *)(this_00 + 0xdc)) / 0x18;
           if (uVar2 <= *(uint *)(this_00 + 0xbc)) {
@@ -480,7 +480,7 @@ LAB_00547c5b:
         goto LAB_00547c5b;
       }
       if (param_1 == 0x1c) {
-        if (this_00[0xc0] == (byte)0x0) {
+        if (((byte *)this_00)[0xc0] == (byte)0x0) {
           pTVar1 = this_00 + 0xbc;
           *(int *)pTVar1 = *(int *)pTVar1 + -1;
           if (*(int *)pTVar1 < 0) {
@@ -491,7 +491,7 @@ LAB_00547c5b:
         goto LAB_00547c5b;
       }
       if ((((param_1 == 0xa4) || (param_1 == 10)) || (param_1 == 0x23)) &&
-         (this_00[0xc0] == (byte)0x0)) {
+         (((byte *)this_00)[0xc0] == (byte)0x0)) {
         *(undefined4 *)((char *)this + 0x18) = 0;
         (this_00)->finishShowingList(true);
         goto LAB_00547c54;

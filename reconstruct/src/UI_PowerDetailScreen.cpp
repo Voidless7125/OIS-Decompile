@@ -188,7 +188,7 @@ LAB_0057fb22:
   fVar19 = 0.0;
   fVar20 = *(float *)(*(int *)(this_00 + 8) + 200);
   if (0.0 < fVar20) {
-    if (this_00[99] == (byte)0x0) {
+    if (((byte *)this_00)[99] == (byte)0x0) {
       fVar20 = 0.0;
       local_78 = 0.0;
       fVar22 = 0.0;
@@ -196,7 +196,7 @@ LAB_0057fb22:
     else {
       (this_00)->getCurrentGenerationRate();
       local_78 = fVar19;
-      if (this_00[99] == (byte)0x0) {
+      if (((byte *)this_00)[99] == (byte)0x0) {
         fVar22 = 0.0;
       }
       else {

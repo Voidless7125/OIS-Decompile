@@ -45309,7 +45309,7 @@ LAB_00479db8:
     // [seh] local_8._0_1_ = 5;
     // [mislabelled-dtor] word::~word(local_2c);
   }
-  if ((*(int *)(pRVar6 + 0x54) == -1) || (pRVar6[0x449] != (byte)0x0)) {
+  if ((*(int *)(pRVar6 + 0x54) == -1) || (((byte *)pRVar6)[0x449] != (byte)0x0)) {
     ghidra::str::ctor((std::string *)local_2c,"locationx");
     // [seh] local_8._0_1_ = 0x66;
     pbVar13 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
@@ -46051,7 +46051,7 @@ LAB_0047b20a:
       } while (uVar12 < uVar7);
     }
   }
-  if ((*(int *)(pRVar6 + 0x3c) == 4) && (pRVar6[8] != (byte)0x0)) {
+  if ((*(int *)(pRVar6 + 0x3c) == 4) && (((byte *)pRVar6)[8] != (byte)0x0)) {
     new ((void *)((ScreenData *)&local_11c)) ScreenData();
     // [seh] local_8._0_1_ = 0xb8;
     iVar14 = *(int *)(pRVar6 + 0x390);

@@ -144,7 +144,7 @@ bool ShipData::checkSOSCanBeActivated(Ship * param_1, undefined4 param_2, void *
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((param_1 == (Ship *)0x0) || (g_gameLogic[0x72] == (byte)0x0)) {
+  if ((param_1 == (Ship *)0x0) || (((byte *)g_gameLogic)[0x72] == (byte)0x0)) {
     bVar1 = false;
   }
   else {
@@ -732,7 +732,7 @@ bool ShipData::checkEngCurrentModuleCanOpen(int param_1, undefined4 param_2, voi
   if ((param_1 != 0) && (*(int *)(param_1 + 0x1e4) != -1)) {
     pSVar1 = (*(SystemManager **)(param_1 + 0x40))->getModule(*(int *)(param_1 + 0x1e4))
     ;
-    if ((pSVar1 != (ShipModule *)0x0) && (pSVar1[99] == (byte)0x0)) {
+    if ((pSVar1 != (ShipModule *)0x0) && (((byte *)pSVar1)[99] == (byte)0x0)) {
       bVar4 = true;
       goto LAB_004cbf6f;
     }
@@ -863,13 +863,13 @@ bool ShipData::checkEngModuleCanBeConnected(int param_1, undefined4 param_2, voi
   if ((param_1 != 0) && (*(int *)(param_1 + 0x1e4) != -1)) {
     pSVar1 = (*(SystemManager **)(param_1 + 0x40))->getModule(*(int *)(param_1 + 0x1e4))
     ;
-    if ((pSVar1 != (ShipModule *)0x0) && (pSVar1[99] == (byte)0x0)) {
+    if ((pSVar1 != (ShipModule *)0x0) && (((byte *)pSVar1)[99] == (byte)0x0)) {
       iVar2 = 0;
       do {
-        if (pSVar1[iVar2 + 0x1e] == (byte)0x0) goto LAB_004cc0f7;
+        if (((byte *)pSVar1)[iVar2 + 0x1e] == (byte)0x0) goto LAB_004cc0f7;
         iVar2 = iVar2 + 1;
       } while (iVar2 < 4);
-      if (pSVar1[0x1c] == (byte)0x0) {
+      if (((byte *)pSVar1)[0x1c] == (byte)0x0) {
         bVar5 = true;
         goto LAB_004cc0f9;
       }
@@ -968,7 +968,7 @@ bool ShipData::checkNotDockedOrMultiplayer(int param_1, undefined4 param_2, void
   bool bVar3;
   uint in_stack_00000020;
   
-  if ((param_1 == 0) || (g_gameLogic[0x71] != (byte)0x0)) {
+  if ((param_1 == 0) || (((byte *)g_gameLogic)[0x71] != (byte)0x0)) {
     bVar3 = false;
   }
   else {
@@ -1000,7 +1000,7 @@ bool ShipData::checkNotDockedOrMultiplayerOrTutorial(int param_1, undefined4 par
   bool bVar3;
   uint in_stack_00000020;
   
-  if (((param_1 == 0) || (g_gameLogic[0x71] != (byte)0x0)) ||
+  if (((param_1 == 0) || (((byte *)g_gameLogic)[0x71] != (byte)0x0)) ||
      ((*(int *)(g_gameData + 0xcc) != 0 && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)))) {
     bVar3 = false;
   }
@@ -3136,7 +3136,7 @@ bool ShipData::checkNeedsDockingPermission(int param_1, undefined4 param_2, void
   uint in_stack_00000020;
   
   if ((param_1 != 0) &&
-     ((g_gameLogic[0x11d] != (byte)0x0 || (*(char *)(*(int *)(param_1 + 0x254) + 0xe0) == '\0')
+     ((((byte *)g_gameLogic)[0x11d] != (byte)0x0 || (*(char *)(*(int *)(param_1 + 0x254) + 0xe0) == '\0')
       ))) {
     pSVar1 = *(SpaceStation **)(param_1 + 0x17c);
     if (pSVar1 == (SpaceStation *)0x0) {
@@ -3213,7 +3213,7 @@ bool ShipData::checkHasUndockingPermission(Ship * param_1, undefined4 param_2, v
       bVar2 = (pFVar3)->flagSet();
       if (!bVar2) goto LAB_004ce40c;
     }
-    if (((((g_gameLogic[0x11d] != (byte)0x0) ||
+    if (((((((byte *)g_gameLogic)[0x11d] != (byte)0x0) ||
           (*(char *)(*(int *)(param_1 + 0x254) + 0xe0) == '\0')) ||
          (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) &&
         ((this = *(SpaceStation **)(param_1 + 0x178), this != (SpaceStation *)0x0 &&
@@ -3258,7 +3258,7 @@ bool ShipData::checkNeedsUndockingPermission(Ship * param_1, undefined4 param_2,
   uint in_stack_00000020;
   
   if (((param_1 != (Ship *)0x0) &&
-      (((g_gameLogic[0x11d] != (byte)0x0 ||
+      (((((byte *)g_gameLogic)[0x11d] != (byte)0x0 ||
         (*(char *)(*(int *)(param_1 + 0x254) + 0xe0) == '\0')) ||
        (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)))) &&
      ((this = *(SpaceStation **)(param_1 + 0x178), this != (SpaceStation *)0x0 &&
@@ -3511,8 +3511,8 @@ bool ShipData::checkCanUndock(Ship * param_1, undefined4 param_2, void * param_3
       if (!bVar1) goto LAB_004ce886;
     }
     if ((((*(int *)(param_1 + 0xd4) == 3) && (*(int *)(param_1 + 0xf8) == 2)) &&
-        (param_1[0x280] != (byte)0x0)) &&
-       ((param_1[0x281] != (byte)0x0 && (*(int *)(param_1 + 0x178) != 0)))) {
+        (((byte *)param_1)[0x280] != (byte)0x0)) &&
+       ((((byte *)param_1)[0x281] != (byte)0x0 && (*(int *)(param_1 + 0x178) != 0)))) {
       bVar1 = (*(ShipClass **)(*(int *)(param_1 + 0x178) + 0x254))->canBeDockedWith();
       if (bVar1) {
         bVar1 = (this)->shipHasUndockingClearance(param_1);
@@ -3649,7 +3649,7 @@ bool ShipData::checkSelectedNavObjectCanCommunicate(int param_1, undefined4 para
   
   if ((((param_1 == 0) ||
        (((*(int *)(g_gameData + 0xcc) != 0 && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
-        || (g_gameLogic[0x72] == (byte)0x0)))) ||
+        || (((byte *)g_gameLogic)[0x72] == (byte)0x0)))) ||
       ((iVar1 = *(int *)(param_1 + 0x19c), iVar1 == 0 || (*(int *)(iVar1 + 0x130) == 0)))) ||
      ((*(char *)(*(int *)(*(int *)(iVar1 + 0x130) + 0x40) + 0x34) == '\0' &&
       (5.0 < *(float *)(iVar1 + 0x40))))) {
@@ -5677,7 +5677,7 @@ bool ShipData::checkModuleReactorConnected(int param_1, undefined4 param_2, void
   
   if (param_1 != 0) {
     pSVar1 = (*(SystemManager **)(param_1 + 0x40))->getModule(1);
-    if ((pSVar1 != (ShipModule *)0x0) && (pSVar1[99] != (byte)0x0)) {
+    if ((pSVar1 != (ShipModule *)0x0) && (((byte *)pSVar1)[99] != (byte)0x0)) {
       bVar4 = true;
       goto LAB_004d0965;
     }
@@ -5724,7 +5724,7 @@ bool ShipData::checkModuleReactorFunctioning(int param_1, undefined4 param_2, vo
   // [seh] local_8 = 0;
   if (param_1 != 0) {
     pSVar3 = (*(SystemManager **)(param_1 + 0x40))->getModule(1);
-    if ((pSVar3 != (ShipModule *)0x0) && (pSVar3[99] != (byte)0x0)) {
+    if ((pSVar3 != (ShipModule *)0x0) && (((byte *)pSVar3)[99] != (byte)0x0)) {
       cVar1 = (**(code **)(*(int *)pSVar3 + 0x10))(0,uVar2);
       if (cVar1 != '\0') {
         bVar6 = true;
@@ -6467,7 +6467,7 @@ bool ShipData::checkModuleBatt1Connected(int param_1, undefined4 param_2, void *
     pSVar1 = (this_)->getBattery(1);
     if (pSVar1 != (ShipModule *)0x0) {
       pSVar1 = (this_)->getBattery(1);
-      if (pSVar1[99] != (byte)0x0) {
+      if (((byte *)pSVar1)[99] != (byte)0x0) {
         bVar4 = true;
         goto LAB_004d1391;
       }
@@ -6727,7 +6727,7 @@ bool ShipData::checkModuleBatt3Connected(int param_1, undefined4 param_2, void *
     pSVar1 = (this_)->getBattery(2);
     if (pSVar1 != (ShipModule *)0x0) {
       pSVar1 = (this_)->getBattery(2);
-      if (pSVar1[99] != (byte)0x0) {
+      if (((byte *)pSVar1)[99] != (byte)0x0) {
         bVar4 = true;
         goto LAB_004d16d1;
       }
@@ -9228,7 +9228,7 @@ bool ShipData::checkEngCurrentModuleOff(int param_1, undefined4 param_2, void * 
     pSVar1 = (*(SystemManager **)(param_1 + 0x40))->getModule(*(int *)(param_1 + 0x1e4))
     ;
     if (pSVar1 != (ShipModule *)0x0) {
-      bVar4 = pSVar1[99] == (byte)0x0;
+      bVar4 = ((byte *)pSVar1)[99] == (byte)0x0;
       goto LAB_004d3ade;
     }
   }
@@ -9376,7 +9376,7 @@ bool ShipData::checkPwrCurrentModuleOff(int param_1, undefined4 param_2, void * 
     }
     else {
       pSVar2 = (this_)->getModule(iVar1);
-      bVar5 = pSVar2[99] == (byte)0x0;
+      bVar5 = ((byte *)pSVar2)[99] == (byte)0x0;
     }
   }
   if (0xf < in_stack_00000020) {
@@ -9471,7 +9471,7 @@ bool ShipData::checkPwrCurrentModuleEmconOff(int param_1, undefined4 param_2, vo
     }
     else {
       pSVar2 = (this_)->getModule(iVar1);
-      bVar5 = pSVar2[0x14] == (byte)0x0;
+      bVar5 = ((byte *)pSVar2)[0x14] == (byte)0x0;
     }
   }
   if (0xf < in_stack_00000020) {
@@ -10090,7 +10090,7 @@ bool ShipData::checkMenuMain(int param_1, undefined4 param_2, void * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((param_1 != 0) && (g_gameLogic[5] == (byte)0x0)) {
+  if ((param_1 != 0) && (((byte *)g_gameLogic)[5] == (byte)0x0)) {
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30,"menu_main",9);
     // [seh] local_8._0_1_ = 1;
@@ -10142,7 +10142,7 @@ bool ShipData::checkSubmenuOptions(int param_1, undefined4 param_2, void * param
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((param_1 != 0) && (g_gameLogic[5] == (byte)0x0)) {
+  if ((param_1 != 0) && (((byte *)g_gameLogic)[5] == (byte)0x0)) {
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30,"submenu_options",0xf);
     // [seh] local_8._0_1_ = 1;
@@ -10194,7 +10194,7 @@ bool ShipData::checkSubmenuInput(int param_1, undefined4 param_2, void * param_3
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((param_1 != 0) && (g_gameLogic[5] == (byte)0x0)) {
+  if ((param_1 != 0) && (((byte *)g_gameLogic)[5] == (byte)0x0)) {
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30,"submenu_input",0xd);
     // [seh] local_8._0_1_ = 1;
@@ -10246,7 +10246,7 @@ bool ShipData::checkSubmenuNews(int param_1, undefined4 param_2, void * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((param_1 != 0) && (g_gameLogic[5] == (byte)0x0)) {
+  if ((param_1 != 0) && (((byte *)g_gameLogic)[5] == (byte)0x0)) {
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30,"submenu_news",0xc);
     // [seh] local_8._0_1_ = 1;
@@ -10298,7 +10298,7 @@ bool ShipData::checkSubmenuCredits(int param_1, undefined4 param_2, void * param
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((param_1 != 0) && (g_gameLogic[5] == (byte)0x0)) {
+  if ((param_1 != 0) && (((byte *)g_gameLogic)[5] == (byte)0x0)) {
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30,"submenu_credits",0xf);
     // [seh] local_8._0_1_ = 1;
@@ -10350,7 +10350,7 @@ bool ShipData::checkSubmenuGameOver(int param_1, undefined4 param_2, void * para
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((param_1 != 0) && (g_gameLogic[5] == (byte)0x0)) {
+  if ((param_1 != 0) && (((byte *)g_gameLogic)[5] == (byte)0x0)) {
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30,"submenu_gameover",0x10);
     // [seh] local_8._0_1_ = 1;
@@ -13394,7 +13394,7 @@ LAB_004d7bbb:
     bVar4 = false;
   }
   else {
-    if ((g_gameLogic[0x71] != (byte)0x0) || (g_gameLogic[0x72] != (byte)0x0)) {
+    if ((((byte *)g_gameLogic)[0x71] != (byte)0x0) || (((byte *)g_gameLogic)[0x72] != (byte)0x0)) {
       pPVar1 = ghidra::any_singleton();
       if (*(float *)(pPVar1 + 8) < 0.7) goto LAB_004d7bbb;
     }
@@ -14438,7 +14438,7 @@ bool ShipData::checkNewGameOptions(int param_1, undefined4 param_2, void * param
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((param_1 != 0) && (g_gameLogic[0xa4] != (byte)0x0)) {
+  if ((param_1 != 0) && (((byte *)g_gameLogic)[0xa4] != (byte)0x0)) {
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30,"starting_new_game",0x11);
     // [seh] local_8._0_1_ = 1;
@@ -14577,7 +14577,7 @@ bool ShipData::checkMusicNotPlaying(int param_1, undefined4 param_2, void * para
   }
   else {
     pSVar1 = ghidra::any_singleton();
-    bVar4 = pSVar1[0x44] == (byte)0x0;
+    bVar4 = ((byte *)pSVar1)[0x44] == (byte)0x0;
   }
   if (0xf < in_stack_00000020) {
     pnVar3 = (nothrow_t *)(in_stack_00000020 + 1);
@@ -14672,7 +14672,7 @@ bool ShipData::checkCanJettisonCargo(int param_1, undefined4 param_2, void * par
   nothrow_t *pnVar3;
   uint in_stack_00000020;
   
-  if ((((param_1 != 0) && (g_gameLogic[0x71] == (byte)0x0)) &&
+  if ((((param_1 != 0) && (((byte *)g_gameLogic)[0x71] == (byte)0x0)) &&
       (*(int *)(param_1 + 0x1ec) != -1)) && (*(int *)(param_1 + 0x174) == 0)) {
     bVar1 = (*(CargoHold **)(param_1 + 0x1f8))->podExists(*(int *)(param_1 + 0x1ec));
     if (bVar1) {
@@ -14712,7 +14712,7 @@ bool ShipData::checkCanJettisonAllCargo(int param_1, undefined4 param_2, void * 
   bool bVar7;
   uint in_stack_00000020;
   
-  if (((param_1 != 0) && (g_gameLogic[0x71] == (byte)0x0)) && (*(int *)(param_1 + 0x174) == 0))
+  if (((param_1 != 0) && (((byte *)g_gameLogic)[0x71] == (byte)0x0)) && (*(int *)(param_1 + 0x174) == 0))
   {
     iVar4 = 0;
     iVar1 = *(int *)(*(int *)(param_1 + 0x254) + 0xe4);
@@ -14988,7 +14988,7 @@ bool ShipData::checkMenuCanBeginGame(undefined4 param_1, undefined4 param_2, voi
   uStack_28 = 0x4d9577;
   // [cookie] bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EBX)
   ;
-  if ((!bVar1) && (g_gameLogic[0x1c4] == (byte)0x0)) {
+  if ((!bVar1) && (((byte *)g_gameLogic)[0x1c4] == (byte)0x0)) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"starting_new_game",0x11);
     // [seh] local_8 = 1;
@@ -15064,7 +15064,7 @@ bool ShipData::checkMenuCanBeginStory(undefined4 param_1, undefined4 param_2, vo
   uStack_28 = 0x4d96e7;
   // [cookie] bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EBX)
   ;
-  if ((!bVar1) && (g_gameLogic[0x1c4] == (byte)0x0)) {
+  if ((!bVar1) && (((byte *)g_gameLogic)[0x1c4] == (byte)0x0)) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"starting_new_game",0x11);
     // [seh] local_8._0_1_ = 1;
@@ -15129,7 +15129,7 @@ bool ShipData::checkMenuCanDeleteSave(undefined4 param_1, undefined4 param_2, vo
   if ((!bVar1) && (*(int *)(g_gameLogic + 0x74) != -1)) {
     ghidra::any_singleton();
     bVar1 = (this)->saveExists(*(int *)(g_gameLogic + 0x74));
-    if ((bVar1) && (g_gameLogic[0x1c4] == (byte)0x0)) {
+    if ((bVar1) && (((byte *)g_gameLogic)[0x1c4] == (byte)0x0)) {
       local_34[0] = (std::string)0x0;
       ghidra::str::assign(local_34,"starting_new_game",0x11);
       // [seh] local_8._0_1_ = 1;
@@ -15186,7 +15186,7 @@ bool ShipData::checkMenuCanConfirmDelete(undefined4 param_1, undefined4 param_2,
   if (*(int *)(g_gameLogic + 0x74) != -1) {
     ghidra::any_singleton();
     bVar1 = (this)->saveExists(*(int *)(g_gameLogic + 0x74));
-    if ((bVar1) && (g_gameLogic[0x1c4] != (byte)0x0)) {
+    if ((bVar1) && (((byte *)g_gameLogic)[0x1c4] != (byte)0x0)) {
       local_34[0] = (std::string)0x0;
       ghidra::str::assign(local_34,"starting_new_game",0x11);
       // [seh] local_8._0_1_ = 1;
@@ -15550,7 +15550,7 @@ bool ShipData::checkCanSendReadyStateToServer(undefined4 param_1, undefined4 par
   bVar1 = checkCanDisconnectFromServer(param_1,param_2);
   if (bVar1) {
     pNVar2 = ghidra::any_singleton();
-    if (pNVar2[0x1c] == (byte)0x0) {
+    if (((byte *)pNVar2)[0x1c] == (byte)0x0) {
       bVar1 = true;
       goto LAB_004d9edc;
     }
@@ -15599,7 +15599,7 @@ bool ShipData::checkCanRemoveReadyStateFromServer(undefined4 param_1, undefined4
   bVar1 = checkCanDisconnectFromServer(param_1,param_2);
   if (bVar1) {
     pNVar2 = ghidra::any_singleton();
-    if (pNVar2[0x1c] != (byte)0x0) {
+    if (((byte *)pNVar2)[0x1c] != (byte)0x0) {
       bVar1 = true;
       goto LAB_004d9f8c;
     }

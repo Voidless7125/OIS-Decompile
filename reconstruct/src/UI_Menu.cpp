@@ -394,7 +394,7 @@ void UI_Menu::render()
   // [cookie] pcVar4 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))();
-  if (g_gameLogic[5] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[5] == (byte)0x0) {
     if ((*(int *)((char *)this + 0x278) != 0) &&
        (iVar1 = *(int *)(*(int *)((char *)this + 0x278) + 300), iVar1 != 0)) {
       *(undefined1 *)(iVar1 + 5) = 0;
@@ -484,7 +484,7 @@ void UI_Menu::specialDataCheckFunction(float param_1)
   int iVar5;
   Menu *apMStack_c [2];
   
-  if (g_gameLogic[5] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[5] == (byte)0x0) {
     apMStack_c[0] = (Menu *)this;
     if (((char *)this)[0x428] != (byte)0x0) {
       ((char *)this)[0x428] = (byte)0x0;
@@ -514,7 +514,7 @@ void UI_Menu::specialDataCheckFunction(float param_1)
       (**(code **)(*(int *)this + 0x294))();
       return;
     }
-    if (g_gameLogic[0x60] != (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x60] != (byte)0x0) {
       ((byte *)(g_gameLogic))[0x60] = 0;
       piVar1 = *(int **)(*(Menu **)((char *)this + 0x474) + 0x34c);
       if (piVar1 != (int *)0x0) {
@@ -545,7 +545,7 @@ void UI_Menu::mouseMove(undefined4 param_2, float param_3)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (g_gameLogic[5] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[5] == (byte)0x0) {
     bVar1 = recheckButtonPressed(this,param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
     if (bVar1) {
       (**(code **)(*(int *)this + 0x294))(uVar2);
@@ -575,7 +575,7 @@ void UI_Menu::mouseUp(undefined4 param_2, float param_3)
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (g_gameLogic[5] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[5] == (byte)0x0) {
     recheckButtonPressed(this,param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
     for (puVar2 = *(undefined4 **)((char *)this + 0x468); puVar2 != *(undefined4 **)((char *)this + 0x46c);
         puVar2 = puVar2 + 1) {
@@ -1547,7 +1547,7 @@ bool UI_Menu::keyDown(KeyCode param_1)
   uint uVar4;
   uint uVar5;
   
-  if (g_gameLogic[5] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[5] != (byte)0x0) {
     return false;
   }
   if ((((param_1 == 0x3b) || (param_1 == 0x1b)) || (param_1 == 0x29)) ||
@@ -1593,7 +1593,7 @@ bool UI_Menu::keyUp(KeyCode param_1)
   uint uVar6;
   uint uVar7;
   
-  if (g_gameLogic[5] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[5] != (byte)0x0) {
     return false;
   }
   if ((((param_1 == 0x1d) || (param_1 == 0x2b)) || (param_1 == 0x4e)) || (param_1 == 0x8e)) {
@@ -1641,7 +1641,7 @@ bool UI_Menu::keyUp(KeyCode param_1)
       pPVar3 = ghidra::any_singleton();
       if (((int)param_1 < 0x7c) || (0x95 < (int)param_1)) {
         this_00 = pPVar3 + 0x2f0;
-        if (pPVar3[0x2f8] == (byte)0x0) {
+        if (((byte *)pPVar3)[0x2f8] == (byte)0x0) {
           this_00 = pPVar3 + 0x2e8;
         }
         ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)this_00,&param_1);

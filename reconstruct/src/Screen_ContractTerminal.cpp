@@ -1119,7 +1119,7 @@ void Screen_ContractTerminal::cmd_Faction(char param_1, std::string * param_3, i
         (*(TextEngine **)((char *)this + 0x20))->addLine();
         this_02 = extraout_ECX_00;
       }
-      if (pFVar5[0xe0] == (byte)0x0) {
+      if (((byte *)pFVar5)[0xe0] == (byte)0x0) {
         (this_02)->addLinef(*(char **)((char *)this + 0x20));
       }
       else {
@@ -1246,9 +1246,9 @@ void Screen_ContractTerminal::cmd_License(char param_1, int param_3, int param_4
         bVar1 = (*(Faction **)(*(int *)(this_00 + 0x4c) + uVar7 * 4))->officeAtLocation();
         if ((bVar1) &&
            (((this_01 = *(Faction **)(uVar7 * 4 + *(int *)(this_00 + 0x4c)), pTVar4 = extraout_ECX,
-             this_01[0xe0] == (byte)0x0 ||
+             ((byte *)this_01)[0xe0] == (byte)0x0 ||
              (iVar3 = (this_01)->getCurrentTier(), pTVar4 = extraout_ECX_00, iVar3 == 0)) ||
-            (this_01[0xe0] == (byte)0x0)))) {
+            (((byte *)this_01)[0xe0] == (byte)0x0)))) {
           uStack_3c = 0x54086d;
           (pTVar4)->addLinef(*(char **)((char *)this + 0x20));
         }

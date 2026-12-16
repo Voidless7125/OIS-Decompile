@@ -589,7 +589,7 @@ void UI_WeaponTubes::mouseUp(undefined4 param_1, float param_2)
        ((float)iVar4 <
         *(float *)(*(int *)(*(int *)(*(int *)(*(Ship **)(g_gameData + 0xd0) + 0x40) + 0x20) + 8) +
                   0x104))) {
-      if (g_gameLogic[0x71] != (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
         ghidra::any_singleton();
         (this)->sendShipCommand(0x19,(double)((ulonglong)uVar5 << 0x20),(double)CONCAT44(unaff_ESI,uVar3),
                    (double)CONCAT44(puVar7,pvVar6));

@@ -305,7 +305,7 @@ LAB_00580dd3:
     local_206 = *(undefined1 *)(puVar9 + 1);
   }
   else {
-    if (param_1[99] == (byte)0x0) {
+    if (((byte *)param_1)[99] == (byte)0x0) {
       uVar26 = '@';
       uVar25 = '@';
       uVar24 = '@';
@@ -418,7 +418,7 @@ LAB_00580dd3:
   local_14._0_1_ = uVar3;
   local_1f0 = (int)(*(int *)(pUVar21 + 0x428) + (*(int *)(pUVar21 + 0x428) >> 0x1f & 3U)) >> 2;
   local_1ec = *(int *)(pUVar21 + 0x42c) + -0x10;
-  if (param_1[99] == (byte)0x0) {
+  if (((byte *)param_1)[99] == (byte)0x0) {
     fVar22 = 0.0;
     *(byte *)&SVar17 = 0;
   }
@@ -598,7 +598,7 @@ LAB_0058164a:
         local_2e = *(undefined1 *)(puVar5 + 1);
       }
       else {
-        if (this_00[99] == (byte)0x0) {
+        if (((byte *)this_00)[99] == (byte)0x0) {
           uVar19 = 0x4000000040;
           uVar18 = '@';
           this_01 = local_62;
@@ -680,7 +680,7 @@ LAB_0058164a:
           (**(code **)(*piVar1 + 0x294))();
         }
       }
-      if (this_00[99] == (byte)0x0) {
+      if (((byte *)this_00)[99] == (byte)0x0) {
         fVar17 = 0.0;
         fVar15 = 0.0;
         *(byte *)&SVar9 = 0;
@@ -700,7 +700,7 @@ LAB_0058164a:
 LAB_005818e8:
         if (fVar17 == 0.0) {
           if (SVar9 == (byte)0x0) goto LAB_005818f5;
-          if (this_00[0x62] == (byte)0x0) {
+          if (((byte *)this_00)[0x62] == (byte)0x0) {
             local_3c = *(float *)(*(int *)(this_00 + 8) + 0xc0);
             auVar16 = ZEXT416((uint)local_3c);
             (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
@@ -827,7 +827,7 @@ bool UI_PowerScreen::updateEmissionState(Sprite * param_1, ShipModule * param_2)
   if (param_1 == (Sprite *)0x0) {
     return false;
   }
-  if (param_2[99] == (byte)0x0) {
+  if (((byte *)param_2)[99] == (byte)0x0) {
 LAB_00581c90:
     cVar5 = (**(code **)(*(int *)pSVar3 + 0xb8))();
     if (cVar5 != '\x01') {
@@ -836,7 +836,7 @@ LAB_00581c90:
     (**(code **)(*(int *)pSVar3 + 0xb4))(0);
     return true;
   }
-  if (param_2[0x62] == (byte)0x0) {
+  if (((byte *)param_2)[0x62] == (byte)0x0) {
     iVar2 = *(int *)(*(int *)(param_2 + 8) + 0xd4);
     (*(ComponentInterfaceInstance **)(param_2 + 0xc))->getEmissionsModifier();
     fVar8 = (float)iVar2;
@@ -943,7 +943,7 @@ void UI_PowerScreen::mouseUp(float param_2, float param_3)
     puVar1 = (undefined1 *)ExceptionList;
   }
   // [seh] ExceptionList = puVar1;
-  if (g_gameLogic[0x71] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(1);
       this_00 = extraout_ECX_00;

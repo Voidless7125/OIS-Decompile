@@ -349,7 +349,7 @@ LAB_0058e647:
     local_48 = param_1;
     pPVar5 = ghidra::any_singleton();
     if (local_48 - 0x7c < 0x1a) {
-      if (pPVar5[0x2f8] == (byte)0x0) {
+      if (((byte *)pPVar5)[0x2f8] == (byte)0x0) {
         cVar11 = (char)local_48 + -0x1b;
       }
       else {
@@ -358,7 +358,7 @@ LAB_0058e647:
     }
     else {
       this_01 = pPVar5 + 0x2f0;
-      if (pPVar5[0x2f8] == (byte)0x0) {
+      if (((byte *)pPVar5)[0x2f8] == (byte)0x0) {
         this_01 = pPVar5 + 0x2e8;
       }
       pcVar6 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)this_01,&local_48);

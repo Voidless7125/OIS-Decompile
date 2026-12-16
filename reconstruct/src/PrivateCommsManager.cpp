@@ -1583,7 +1583,7 @@ void PrivateCommsManager::render(bool param_1, bool param_2)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar2;
-  if ((*(int *)((char *)this + 0x68) == 0) || (g_gameLogic[0x72] == (byte)0x0)) goto LAB_0043316e;
+  if ((*(int *)((char *)this + 0x68) == 0) || (((byte *)g_gameLogic)[0x72] == (byte)0x0)) goto LAB_0043316e;
   pbVar15 = (std::string *)((char *)this + 0x20);
   *(undefined4 *)((char *)this + 0x30) = 0;
   pbVar3 = pbVar15;

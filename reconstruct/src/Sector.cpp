@@ -385,7 +385,7 @@ void Sector::removeWeapon(Weapon * param_1)
   // [seh] ExceptionList = &local_10;
   this_00 = *(Ship **)(param_1 + 0x39c);
   if (this_00 != (Ship *)0x0) {
-    if (g_gameLogic[0x70] != (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
       ghidra::str::ctor(abStack_38,(std::string *)(this_00 + 0x238));
       // [seh] local_8 = 0;
       pWVar2 = param_1;

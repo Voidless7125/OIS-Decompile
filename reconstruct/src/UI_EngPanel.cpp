@@ -654,7 +654,7 @@ void UI_EngPanel::mouseUp(float param_2, float param_3)
     SVar5 = 8;
     pSVar3 = ghidra::any_singleton();
     (pSVar3)->playSound(pSVar4, SVar5, iVar6);
-    if (g_gameLogic[0x71] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
       pSVar4 = ShipData::currentlyBoardedShip;
       if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
         pSVar4 = *(Ship **)(g_gameData + 0xd0);
@@ -951,7 +951,7 @@ void UI_EngPanel::dragOnto(int param_1, int param_2, float param_4, float param_
                 (float)(int)(&moduleSlotHeightLookup)[*(int *)(this_01 + 4)] +
                 *(float *)(this_01 + 0x14))) {
               if (*(int *)(this_01 + 8) != -1) {
-                if (g_gameLogic[0x71] != (byte)0x0) {
+                if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
                   if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                     ghidra::Singleton<void>::instance = operator_new(1);
                     this_01 = extraout_ECX;

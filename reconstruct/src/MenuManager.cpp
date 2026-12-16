@@ -69,7 +69,7 @@ void MenuManager::resetGame()
   local_34 = 0x52c0c1;
   bVar3 = ghidra::lib::_Traits_equal___x28_x29("objectsinspace",0xe,pcVar4,unaff_EDI);
   this_03 = extraout_ECX;
-  if ((bVar3) && (g_gameLogic[0x119] != (byte)0x0)) {
+  if ((bVar3) && (((byte *)g_gameLogic)[0x119] != (byte)0x0)) {
     local_34 = 0;
     ghidra::str::assign
               ((std::string *)&stack0xffffffbc,"lock_manual_engine_control",0x1a);
@@ -127,7 +127,7 @@ LAB_0052c28a:
   local_34 = 0x52c2ae;
   bVar3 = ghidra::lib::_Traits_equal___x28_x29("objectsinspace",0xe,pcVar4,unaff_EDI);
   if (bVar3) {
-    if (g_gameLogic[0x119] == (byte)0x0) goto LAB_0052c43a;
+    if (((byte *)g_gameLogic)[0x119] == (byte)0x0) goto LAB_0052c43a;
     local_34 = 0;
     ghidra::str::assign((std::string *)&stack0xffffffbc,"int_wendymafumoconv2done",0x18);
     // [seh] local_8 = 2;
@@ -156,7 +156,7 @@ LAB_0052c28a:
     // [seh] local_8 = 0xffffffff;
     (pFVar5)->setFlag();
   }
-  if ((g_gameLogic[0x119] != (byte)0x0) && (g_gameLogic[0x11b] == (byte)0x0)) {
+  if ((((byte *)g_gameLogic)[0x119] != (byte)0x0) && (((byte *)g_gameLogic)[0x11b] == (byte)0x0)) {
     local_40[0] = (std::string)0x0;
     ghidra::str::assign(local_40,"ulse",4);
     // [seh] local_8 = 6;

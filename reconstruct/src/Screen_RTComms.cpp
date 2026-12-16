@@ -166,7 +166,7 @@ void Screen_RTComms::update(float param_1)
     pbVar4 = extraout_ECX;
     if (cVar2 != '\0') {
       pCVar3 = ghidra::any_singleton();
-      if (pCVar3[0xc] != (byte)0x0) {
+      if (((byte *)pCVar3)[0xc] != (byte)0x0) {
         pCVar3 = ghidra::any_singleton();
         ((byte *)(pCVar3))[0xc] = 0;
         (**(code **)(*(int *)this + 0xc))();

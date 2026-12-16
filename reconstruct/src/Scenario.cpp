@@ -341,7 +341,7 @@ void Scenario::messageScenarioState()
     pvVar7 = local_2c;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
     if (!bVar2) {
-      if (g_gameLogic[0x72] == (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
         uVar10 = 0;
         piVar8 = (int *)(*(int *)(g_gameData + 0xd8) + 0xcc);
         if (*(int *)(*(int *)(g_gameData + 0xd8) + 0xd0) - *piVar8 >> 2 != 0) {

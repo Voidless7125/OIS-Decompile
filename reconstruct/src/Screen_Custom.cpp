@@ -1034,7 +1034,7 @@ ScreenElement * Screen_Custom::renderButton(Widget * param_1, bool param_2)
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_1c);
   pSVar6 = local_14;
-  if (local_14[0x14] == (byte)0x0) {
+  if (((byte *)local_14)[0x14] == (byte)0x0) {
     iVar7 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
   }
   else {
@@ -1461,7 +1461,7 @@ ScreenElement * Screen_Custom::renderIntroSequence(Widget * param_1)
   *(undefined4 *)(this_00 + 0x43c) = 0;
   pGVar3 = g_gameLogic;
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-  if ((OISConfiguration::skipIntro == false) && (g_gameLogic[0x78] != (byte)0x0)) {
+  if ((OISConfiguration::skipIntro == false) && (((byte *)g_gameLogic)[0x78] != (byte)0x0)) {
     *(undefined4 *)(this_00 + 0x448) = 1;
     *(undefined4 *)(this_00 + 0x44c) = 0;
     *(undefined4 *)(this_00 + 0x440) = 0x3fc00000;
@@ -2138,7 +2138,7 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
   // [seh] local_8 = 6;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_28);
   pSVar6 = local_18;
-  if (local_18[0x14] == (byte)0x0) {
+  if (((byte *)local_18)[0x14] == (byte)0x0) {
     iVar8 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
   }
   else {
@@ -2446,7 +2446,7 @@ ScreenElement * Screen_Custom::renderTextBox(Widget * param_1)
   }
   bVar5 = ShipData::currentlyBoardedShip != (Ship *)0x0;
   ((byte *)(this_00))[0x287] = 1;
-  if (((bVar5) && (this_00[0x418] != (byte)0x0)) &&
+  if (((bVar5) && (((byte *)this_00)[0x418] != (byte)0x0)) &&
      (fVar1 = *(float *)(this_00 + 0x444), *(float *)(this_00 + 0x444) = fVar1 - 0.0,
      fVar1 - 0.0 <= 0.0)) {
     *(undefined4 *)(this_00 + 0x444) = 0x3f800000;
@@ -2887,7 +2887,7 @@ void Screen_Custom::clickOnObject(int param_1)
   iVar1 = *(int *)(*(int *)((char *)this_ + 0x10) + 100);
   if (*(int *)(iVar1 + 0x124 + iVar5) != 0) {
     if (*(char *)(iVar5 + 0xf8 + iVar1) == '\0') {
-      if (g_gameLogic[0x71] != (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(1);
           this_ = (Screen_Custom *)extraout_ECX;
@@ -2952,7 +2952,7 @@ void Screen_Custom::updateExistence(Widget * param_1, int param_2)
     bVar5 = ghidra::lib::_Func_class__operator_x28_x29
                       ((ghidra::func_class *)(pWVar4 + 0xd0),*(undefined4 *)(g_gameData + 0xd0),
                        *(undefined4 *)(pWVar4 + 0xb4));
-    if (pWVar4[0xb1] != (byte)0x0) {
+    if (((byte *)pWVar4)[0xb1] != (byte)0x0) {
       bVar5 = !bVar5;
     }
     goto switchD_005462ed_default;

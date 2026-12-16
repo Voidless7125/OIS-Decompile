@@ -159,7 +159,7 @@ void AuthorityManager::reportBelligerant(char param_2, void * param_3)
     debugPrint("GAME","Belligerant reported: %s / %s");
     piVar2 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0x14),(std::string *)&param_3);
     *piVar2 = 1;
-    if ((pSVar1[0x234] != (byte)0x0) && (*(char *)(*(int *)(pSVar1 + 0x40) + 0x34) != '\0')) {
+    if ((((byte *)pSVar1)[0x234] != (byte)0x0) && (*(char *)(*(int *)(pSVar1 + 0x40) + 0x34) != '\0')) {
       local_14 = (Faction *)0x0;
       ghidra::str::ctor
                 (local_48,(std::string *)(*(int *)(pSVar1 + 0x24) + 0xf0));

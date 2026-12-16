@@ -736,7 +736,7 @@ LAB_00500f53:
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(1);
   this_00 = *(LogSystem **)((char *)this + 0x34);
-  if (this_00[0x234] != (byte)0x0) {
+  if (((byte *)this_00)[0x234] != (byte)0x0) {
     uStack_6c = 0x500fe7;
     (this_00)->addLogLine(*(LogPriority *)(this_00 + 0x224), &DAT_00000002);
   }

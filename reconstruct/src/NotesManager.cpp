@@ -89,7 +89,7 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
       ghidra::Singleton<void>::instance = pFVar4;
     }
     if (((uint)(*(int *)(pFVar4 + 0x10) - *(int *)(pFVar4 + 0xc) >> 2) <= uVar13) ||
-       (g_gameLogic[0x11b] != (byte)0x0)) break;
+       (((byte *)g_gameLogic)[0x11b] != (byte)0x0)) break;
     local_209 = '\x01';
     uVar13 = 0;
     while( true ) {
