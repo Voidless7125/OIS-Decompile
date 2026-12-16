@@ -98,3 +98,48 @@ template <class... A> any_value vector__vector(A&&...);
 template <class... A> any_value vector___x7evector(A&&...);
 
 }}  // namespace ghidra::lib
+
+// ---- MSVC std:: internals that Ghidra names but the lowering broke -----------
+// Ghidra spells the std::function lambda vtable as
+//     std::_Func_impl_no_alloc<lambda, void>::vftable
+// The lowering erased the template arguments, leaving `std::_Func_impl_no_alloc<>::vftable`,
+// which does not parse ("no member named '_Func_impl_no_alloc' in namespace 'std'").  This is
+// a stand-in for that vtable: it converts to any pointer type, for the
+// `*(undefined ***)in_ECX = ...` / `local_a4 = ...` forms, and to the 32-bit integer slots
+// Ghidra also stores vtable pointers in (`*in_ECX = ...`, where in_ECX is undefined4 *).
+namespace std {
+
+template <class... A>
+struct _Func_impl_no_alloc {
+  struct vftable_t {
+    template <class T> operator T *() const { return (T *)0; }
+    operator unsigned int() const { return 0u; }
+  };
+  // Declared, never defined - as with the ghidra::lib placeholders above.
+  static vftable_t vftable;
+};
+
+}  // namespace std
+
+// Second lowering casualty of the same kind: `std::_Compressed_pair<>::ghidra::lib::_Compressed_pair_t<>`
+// - the real name is std::_Compressed_pair<...>::_Compressed_pair_t, and the lowerer inserted a
+// bogus `ghidra::lib::` step before the member template.  Shape the placeholder so that the exact
+// sequence std::_Compressed_pair<> :: ghidra :: lib :: _Compressed_pair_t<...> (args...) parses and
+// accepts both the 1- and 2-argument temporary-construction forms in DataLoader.cpp / UI_NavMap.cpp.
+namespace std {
+
+template <class... A>
+struct _Compressed_pair {
+  struct ghidra {
+    struct lib {
+      // Deliberately a member *function* template, not a class template: two of the call sites
+      // are `_Compressed_pair_t<>(local_bc);`, which as a class template would be parsed as a
+      // declaration of `local_bc` (most vexing parse) and collide with the existing local.
+      template <class... B>
+      static void _Compressed_pair_t(B &&...) {}
+    };
+  };
+};
+
+}  // namespace std
+
