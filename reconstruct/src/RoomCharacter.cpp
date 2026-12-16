@@ -167,7 +167,7 @@ void RoomCharacter::renderHeadOverlays(RoomObject * param_1)
         local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
         ghidra::str::assign((std::string *)local_30,"Neutral_Head_Base.png",0x15);
         // [seh] local_8._0_1_ = 1;
-        pSVar6 = cocos2d::Sprite::create(*(std::string *)(local_30), 0.0f, false);
+        pSVar6 = cocos2d::Sprite::create((std::string *)local_30);
         // [seh] local_8._0_1_ = 0;
         uVar3 = (undefined1)local_8;
         // [seh] local_8._0_1_ = 0;
@@ -372,7 +372,7 @@ LAB_0053823a:
                 ghidra::str::assign
                           ((std::string *)local_30,"Male_Head_Eyes_Raised_4.png",0x1b);
               }
-              pSVar6 = cocos2d::Sprite::create(*(std::string *)(local_30), 0.0f, false);
+              pSVar6 = cocos2d::Sprite::create((std::string *)local_30);
               // [seh] local_8._0_1_ = 6;
               (**(code **)(*(int *)pSVar6 + 0xa0))();
               // [seh] local_8._0_1_ = 4;
@@ -563,7 +563,7 @@ void RoomCharacter::renderOverlay(RoomObject * param_1, int param_2)
   pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8._0_1_ = 1;
   uStack_dc = 0x53874a;
-  pSVar5 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
+  pSVar5 = cocos2d::Sprite::create(pbVar4);
   // [seh] local_8._0_1_ = 0;
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
@@ -665,7 +665,7 @@ LAB_00538779:
               operator_delete(pvVar10,pnVar11);
             }
             ghidra::str::append((std::string *)local_2c,".png",4);
-            pSVar5 = cocos2d::Sprite::create(std::string(), 0.0f, false);
+            pSVar5 = cocos2d::Sprite::create((std::string *)local_2c);
             // [seh] local_8._0_1_ = 7;
             (**(code **)(*(int *)pSVar5 + 0xa0))();
             // [seh] local_8._0_1_ = 5;
@@ -720,7 +720,7 @@ LAB_00538779:
             }
           }
           ghidra::str::append((std::string *)local_44,".png",4);
-          pSVar5 = cocos2d::Sprite::create(std::string(), 0.0f, false);
+          pSVar5 = cocos2d::Sprite::create((std::string *)local_44);
           // [seh] local_8._0_1_ = 10;
           (**(code **)(*(int *)pSVar5 + 0xa0))();
           // [seh] local_8._0_1_ = 4;

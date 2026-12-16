@@ -3390,7 +3390,7 @@ void UI_NavMap::renderSector()
   if (((byte *)pSVar9)[0x285] != (byte)0x0) {
     pbVar10 = (std::string *)strUsingArgs((char *)local_54);
     // [seh] local_8 = 0;
-    pSVar11 = cocos2d::Sprite::create(*(std::string *)(local_54), 0.0f, false);
+    pSVar11 = cocos2d::Sprite::create(pbVar10);
     *(Sprite **)((char *)this_ + 0x47c) = pSVar11;
     // [seh] local_8 = 1;
     // [mislabelled-dtor] word::~word(local_54);
@@ -3580,7 +3580,7 @@ LAB_0057aee3:
             if (*(float *)(local_58 + 0x24) == 0.0) {
               pbVar10 = (std::string *)strUsingArgs((char *)local_3c);
               // [seh] local_8._0_1_ = 0x13;
-              pSVar11 = cocos2d::Sprite::create(*(std::string *)(local_3c), 0.0f, false);
+              pSVar11 = cocos2d::Sprite::create(pbVar10);
               *(Sprite **)(local_58 + 0x24) = pSVar11;
               // [seh] local_8._0_1_ = 0x14;
               // [mislabelled-dtor] word::~word((word *)local_3c);
@@ -3640,14 +3640,14 @@ LAB_0057b953:
                 // [seh] local_8._0_1_ = uVar6;
                 pbVar10 = (std::string *)strUsingArgs((char *)local_3c);
                 // [seh] local_8._0_1_ = 0x1d;
-                pSVar11 = cocos2d::Sprite::create(*(std::string *)(local_3c), 0.0f, false);
+                pSVar11 = cocos2d::Sprite::create(pbVar10);
                 *(Sprite **)(local_58 + 0x24) = pSVar11;
                 // [seh] local_8._0_1_ = 0x1e;
               }
               else {
                 pbVar10 = (std::string *)strUsingArgs((char *)local_3c);
                 // [seh] local_8._0_1_ = 0x1b;
-                pSVar11 = cocos2d::Sprite::create(*(std::string *)(local_3c), 0.0f, false);
+                pSVar11 = cocos2d::Sprite::create(pbVar10);
                 *(Sprite **)(local_58 + 0x24) = pSVar11;
                 // [seh] local_8._0_1_ = 0x1c;
               }

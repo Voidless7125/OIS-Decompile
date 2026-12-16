@@ -3139,7 +3139,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
           angleInDegreesFrom(Vec2(), Vec2());
           fVar6 = 4.0;
           iVar8 = **(int **)(this_00 + 0x3dc);
-          pRVar5 = cocos2d::RotateTo::create(std::string(), 0.0f, false);
+          pRVar5 = cocos2d::RotateTo::create(1.4,(Vec3 *)&stack0xffffffc8);
           cocos2d::EaseInOut::create((ActionInterval *)pRVar5,fVar6);
           (**(code **)(iVar8 + 0x1d0))();
           // [seh] local_8 = (uint)local_8._1_3_ << 8;

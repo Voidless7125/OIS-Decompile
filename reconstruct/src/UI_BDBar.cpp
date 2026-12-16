@@ -85,7 +85,7 @@ void UI_BDBar::render()
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"white.png",9);
   // [seh] local_8 = 0;
-  pSVar2 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
+  pSVar2 = cocos2d::Sprite::create((std::string *)local_2c);
   // [seh] local_8 = 0xffffffff;
   *(Sprite **)((char *)this + 0x428) = pSVar2;
   if (0xf < local_18) {
@@ -121,7 +121,7 @@ void UI_BDBar::render()
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"white.png",9);
   // [seh] local_8 = 2;
-  pSVar2 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
+  pSVar2 = cocos2d::Sprite::create((std::string *)local_2c);
   // [seh] local_8 = 0xffffffff;
   *(Sprite **)(pUVar13 + 0x430) = pSVar2;
   if (0xf < local_18) {
@@ -177,7 +177,7 @@ void UI_BDBar::render()
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"white.png",9);
   // [seh] local_8 = 4;
-  pSVar2 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
+  pSVar2 = cocos2d::Sprite::create((std::string *)local_2c);
   // [seh] local_8 = 0xffffffff;
   *(Sprite **)(pUVar13 + 0x42c) = pSVar2;
   if (0xf < local_18) {
