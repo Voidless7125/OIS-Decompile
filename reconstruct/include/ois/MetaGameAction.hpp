@@ -8,4 +8,6 @@ class MetaGameAction {
 public:
     MetaGameAction(int param_1, std::string * param_3);
     void perform();
+    MetaGameAction() {}
+
 };

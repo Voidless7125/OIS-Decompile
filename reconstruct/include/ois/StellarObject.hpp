@@ -7,4 +7,6 @@
 class StellarObject {
 public:
     StellarObject(int param_1, StellarCategory param_2);
+    StellarObject() {}
+
 };

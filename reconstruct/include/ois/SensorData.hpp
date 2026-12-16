@@ -15,4 +15,6 @@ public:
     bool canBeMooredWith();
     bool isSynthetic();
     bool analysed();
+    SensorData() {}
+
 };

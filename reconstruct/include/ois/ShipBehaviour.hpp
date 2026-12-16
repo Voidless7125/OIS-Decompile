@@ -21,4 +21,6 @@ public:
     void runGeneralDestinationLogic(float param_1);
     int getNextTubeWithValidWeapon();
     void correctWaypointsToFlyWith(Ship * param_1, FollowMode param_2);
+    ShipBehaviour() {}
+
 };

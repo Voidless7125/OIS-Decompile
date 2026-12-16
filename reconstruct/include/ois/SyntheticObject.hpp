@@ -9,4 +9,6 @@ public:
     SyntheticObject(SyntheticObjectType param_1);
     ~SyntheticObject();
     int getNextEmptyCargoPod();
+    SyntheticObject() {}
+
 };

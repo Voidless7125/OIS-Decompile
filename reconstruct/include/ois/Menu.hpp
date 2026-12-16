@@ -10,4 +10,6 @@ public:
     ~Menu();
     void removeAllItems();
     bool triggerValid(undefined4 param_1, void * param_2);
+    Menu() {}
+
 };

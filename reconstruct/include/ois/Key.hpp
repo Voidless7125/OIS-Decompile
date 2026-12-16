@@ -7,4 +7,6 @@
 class Key {
 public:
     Key(undefined4 param_1, void * param_3);
+    Key() {}
+
 };

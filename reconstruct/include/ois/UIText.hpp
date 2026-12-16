@@ -20,4 +20,6 @@ public:
     static void getTextWithoutMacros(undefined4 * param_1);
     static int getActualTextWidth(void * param_1);
     void setOpacity(uchar param_1);
+    UIText() {}
+
 };

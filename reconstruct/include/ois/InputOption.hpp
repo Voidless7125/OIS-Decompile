@@ -7,4 +7,6 @@
 class InputOption {
 public:
     InputOption(void * param_2);
+    InputOption() {}
+
 };

@@ -121,4 +121,6 @@ public:
     Conversation * getForcedConversation(bool param_1);
     Conversation * getConversation(bool param_1, bool param_2);
     void generateSaleDescription(ModuleType param_1, ModuleType param_2);
+    Ship() {}
+
 };

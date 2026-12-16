@@ -7,4 +7,6 @@
 class SyncNode {
 public:
     SyncNode(int param_1, SyncVarType param_2, void * param_3);
+    SyncNode() {}
+
 };

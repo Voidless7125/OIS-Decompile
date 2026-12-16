@@ -11,4 +11,6 @@ public:
     void enterState();
     void leaveState();
     AIAttack(Ship * param_1);
+    AIAttack() {}
+
 };

@@ -8,4 +8,6 @@ class CommsCommand {
 public:
     CommsCommand(void * param_2);
     ~CommsCommand();
+    CommsCommand() {}
+
 };

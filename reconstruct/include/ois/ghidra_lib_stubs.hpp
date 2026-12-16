@@ -7,27 +7,111 @@
 
 namespace ghidra { namespace lib {
 
-struct _Binder_t { unsigned char _opaque[16]; };
-struct _Compressed_pair_t { unsigned char _opaque[16]; };
-struct _Destroy_range_t { unsigned char _opaque[16]; };
-struct _Find_unchecked_t { unsigned char _opaque[16]; };
-struct _Func_base_t { unsigned char _opaque[16]; };
-struct _Func_impl_no_alloc_t { unsigned char _opaque[16]; };
-struct _String_val_t { unsigned char _opaque[16]; };
-struct _Traits_equal_t { unsigned char _opaque[16]; };
-struct _Tree_t { unsigned char _opaque[16]; };
-struct _Tree_comp_alloc_t { unsigned char _opaque[16]; };
-struct _Tree_node_t { unsigned char _opaque[16]; };
-struct _Tree_unchecked_const_iterator_t { unsigned char _opaque[16]; };
-struct _Tree_val_t { unsigned char _opaque[16]; };
-struct _func_bool_Ship_ptr_int_basic_string_t { unsigned char _opaque[16]; };
-struct allocator_t { unsigned char _opaque[16]; };
-struct bool____cdecl_____Ship__int_std__basic_string_t { unsigned char _opaque[16]; };
-struct class_std__basic_string_t { unsigned char _opaque[16]; };
-struct function_t { unsigned char _opaque[16]; };
-struct map_t { unsigned char _opaque[16]; };
-struct pair_t { unsigned char _opaque[16]; };
-struct tuple_t { unsigned char _opaque[16]; };
+struct _Binder_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Binder_t(B &&...) {}
+};
+struct _Compressed_pair_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Compressed_pair_t(B &&...) {}
+};
+struct _Destroy_range_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Destroy_range_t(B &&...) {}
+};
+struct _Find_unchecked_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Find_unchecked_t(B &&...) {}
+};
+struct _Func_base_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Func_base_t(B &&...) {}
+};
+struct _Func_impl_no_alloc_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Func_impl_no_alloc_t(B &&...) {}
+};
+struct _String_val_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _String_val_t(B &&...) {}
+};
+struct _Traits_equal_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Traits_equal_t(B &&...) {}
+};
+struct _Tree_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Tree_t(B &&...) {}
+};
+struct _Tree_comp_alloc_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Tree_comp_alloc_t(B &&...) {}
+};
+struct _Tree_node_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Tree_node_t(B &&...) {}
+};
+struct _Tree_unchecked_const_iterator_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Tree_unchecked_const_iterator_t(B &&...) {}
+};
+struct _Tree_val_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Tree_val_t(B &&...) {}
+};
+struct _func_bool_Ship_ptr_int_basic_string_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _func_bool_Ship_ptr_int_basic_string_t(B &&...) {}
+};
+struct allocator_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> allocator_t(B &&...) {}
+};
+struct bool____cdecl_____Ship__int_std__basic_string_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> bool____cdecl_____Ship__int_std__basic_string_t(B &&...) {}
+};
+struct class_std__basic_string_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> class_std__basic_string_t(B &&...) {}
+};
+struct function_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> function_t(B &&...) {}
+};
+struct map_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> map_t(B &&...) {}
+};
+struct pair_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> pair_t(B &&...) {}
+};
+struct tuple_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> tuple_t(B &&...) {}
+};
 
 template <class... A> any_value Read___x28_x29(A&&...);
 template <class... A> any_value Write___x28_x29(A&&...);

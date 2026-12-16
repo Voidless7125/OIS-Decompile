@@ -8,4 +8,6 @@ class ShipInstance {
 public:
     ShipInstance(Scenario * param_1);
     bool readyToSpawn();
+    ShipInstance() {}
+
 };

@@ -11,4 +11,6 @@ public:
     void setExistFunction(void * param_2);
     ~PrivateCommOption();
     PrivateCommOption(PrivateCommOption * param_1);
+    PrivateCommOption() {}
+
 };

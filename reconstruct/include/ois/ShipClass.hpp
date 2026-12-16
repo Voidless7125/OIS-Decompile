@@ -11,4 +11,6 @@ public:
     void unpackAndAddConfiguration(char * param_2, undefined4 param_3, undefined4 param_4, char * param_5, undefined8 param_6);
     void hullStrengthForSection(HullLocation param_1);
     bool canBeDockedWith();
+    ShipClass() {}
+
 };

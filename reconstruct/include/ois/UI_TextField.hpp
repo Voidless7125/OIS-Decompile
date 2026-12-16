@@ -17,4 +17,6 @@ public:
     void mouseCancel();
     void resetButtonsValid();
     void updatePressedStates(float param_2, float param_3);
+    UI_TextField() {}
+
 };

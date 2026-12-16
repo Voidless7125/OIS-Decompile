@@ -27,4 +27,6 @@ public:
     bool keyDown(KeyCode param_1);
     bool keyUp(KeyCode param_1);
     bool containsPoint(undefined4 param_2, undefined4 param_3);
+    UI_Menu() {}
+
 };

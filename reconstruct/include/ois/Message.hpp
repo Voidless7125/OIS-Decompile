@@ -7,4 +7,6 @@
 class Message {
 public:
     Message(undefined4 param_1, void * param_3);
+    Message() {}
+
 };

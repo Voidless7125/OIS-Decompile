@@ -6,4 +6,8 @@
 
 class ServerUserState {
 public:
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `ServerUserState::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(ServerUserState * self, uint flags);
+
 };

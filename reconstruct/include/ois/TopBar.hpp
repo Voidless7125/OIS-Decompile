@@ -13,4 +13,6 @@ public:
     void runLogic(float param_1);
     void render();
     void updateBarPosition();
+    TopBar() {}
+
 };

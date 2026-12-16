@@ -8,4 +8,6 @@ class AITravel {
 public:
     void runLogic(float param_1);
     AITravel(Ship * param_1);
+    AITravel() {}
+
 };

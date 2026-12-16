@@ -7,4 +7,6 @@
 class Beacon {
 public:
     Beacon(void * param_2);
+    Beacon() {}
+
 };

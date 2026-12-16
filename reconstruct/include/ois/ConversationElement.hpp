@@ -8,4 +8,6 @@ class ConversationElement {
 public:
     ConversationElement(int param_1, int param_2);
     ConversationOption * getOption(int param_1);
+    ConversationElement() {}
+
 };

@@ -7,4 +7,6 @@
 class PlayerGuidedToPort {
 public:
     PlayerGuidedToPort(void * param_2);
+    PlayerGuidedToPort() {}
+
 };

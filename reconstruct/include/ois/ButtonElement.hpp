@@ -8,4 +8,6 @@ class ButtonElement {
 public:
     ButtonElement(undefined4 param_1, void * param_3);
     void render(int param_1, ghidra::vector * param_2, ghidra::vector * param_3, Node * param_4);
+    ButtonElement() {}
+
 };

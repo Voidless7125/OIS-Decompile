@@ -9,4 +9,6 @@ public:
     Conversation(undefined4 param_1, void * param_3);
     ConversationElement * getElement(int param_1);
     ~Conversation();
+    Conversation() {}
+
 };

@@ -32,4 +32,6 @@ public:
     bool keyDown(KeyCode param_1);
     bool keyUp(KeyCode param_1);
     void cancelAllKeys();
+    UI_NavMap() {}
+
 };

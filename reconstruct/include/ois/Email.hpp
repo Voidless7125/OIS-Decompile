@@ -7,4 +7,6 @@
 class Email {
 public:
     Email(void * param_2);
+    Email() {}
+
 };

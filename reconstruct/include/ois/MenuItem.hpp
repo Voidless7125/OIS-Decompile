@@ -8,4 +8,6 @@ class MenuItem {
 public:
     ~MenuItem();
     MenuItem(undefined4 param_1, void * param_3);
+    MenuItem() {}
+
 };

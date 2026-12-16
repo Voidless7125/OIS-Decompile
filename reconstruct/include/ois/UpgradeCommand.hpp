@@ -7,4 +7,6 @@
 class UpgradeCommand {
 public:
     UpgradeCommand(void * param_2);
+    UpgradeCommand() {}
+
 };

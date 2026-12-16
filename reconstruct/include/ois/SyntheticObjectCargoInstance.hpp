@@ -7,4 +7,6 @@
 class SyntheticObjectCargoInstance {
 public:
     SyntheticObjectCargoInstance(undefined4 param_1, void * param_3);
+    SyntheticObjectCargoInstance() {}
+
 };

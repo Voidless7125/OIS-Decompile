@@ -7,4 +7,6 @@
 class NM_MapObject {
 public:
     NM_MapObject(undefined4 param_1, void * param_3);
+    NM_MapObject() {}
+
 };

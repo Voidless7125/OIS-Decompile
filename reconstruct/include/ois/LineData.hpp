@@ -6,5 +6,15 @@
 
 class LineData {
 public:
+    // Ghidra partial-write aliases (M-byte piece at byte offset N) on the
+    // recovered member layout; names kept verbatim.
+    union {
+        undefined1 _0_1_;
+        struct { undefined1 _pad1[1]; undefined3 _1_3_; };
+        struct { undefined1 _pad1b[1]; undefined4 _1_4_; };
+    };
+
     LineData(uchar * param_1);
+    LineData() {}
+
 };

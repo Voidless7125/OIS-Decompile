@@ -9,4 +9,6 @@ public:
     void setValue(double param_1);
     UI_StatusBar(ScreenInterface * param_1, Widget * param_2, bool * param_3, float param_4, float param_5, int param_6, int param_7);
     void render();
+    UI_StatusBar() {}
+
 };

@@ -10,4 +10,6 @@ public:
     UI_BDBar(ScreenInterface * param_1, Widget * param_2, bool * param_3, float param_4, int param_5, int param_6);
     void cleanupRender();
     void render();
+    UI_BDBar() {}
+
 };

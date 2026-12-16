@@ -19,11 +19,11 @@ void __ArrayUnwind(void * param_1, uint param_2, uint param_3, _func_void_void_p
 undefined4 __scrt_initialize_thread_safe_statics();
 void __scrt_initialize_thread_safe_statics_platform_specific();
 void __scrt_uninitialize_thread_safe_statics();
-void __Init_thread_abort(undefined4 * param_1);
-void __Init_thread_footer(int * param_1);
-void __Init_thread_header(int * param_1);
-void __Init_thread_notify();
-void __Init_thread_wait(DWORD param_1);
+void __Init_thread_abort(...);
+void __Init_thread_footer(...);
+void __Init_thread_header(...);
+void __Init_thread_notify(...);
+void __Init_thread_wait(...);
 undefined4 ___scrt_acquire_startup_lock();
 int ___scrt_initialize_crt(int param_1, int param_2);
 undefined4 ___scrt_initialize_onexit_tables(int param_1);
@@ -242,3 +242,56 @@ void FUN_005ce740();
 void FUN_005ce7a0();
 void FUN_005ce7b0();
 void FUN_005ce820();
+
+// ---------------------------------------------------------------------------
+// Hand-added: engine helpers and OS/CRT entry points whose prototypes Ghidra
+// dropped (they appear only as calls, never as declarations).
+// ---------------------------------------------------------------------------
+
+// cocos2d's CCASSERT_SCRIPT_COMPATIBLE helper.  The recovered code calls it as
+// `bVar = cc_assert_script_compatible("message")` inside `if (... || !bVar)` and
+// comma expressions, i.e. it logs the message and returns whether the message was
+// already reported (true == keep going, matching cocos2d's `CCASSERT` pattern).
+bool cc_assert_script_compatible(char const *msg, ...);
+
+// MSVC "secure CRT" string writers (StackWalker/OSInterface error reporting).
+int strcat_s(...);
+int strcpy_s(...);
+int strncpy_s(...);
+template <int N> int _snprintf_s(char *dst, std::size_t count, const char *format, ...);
+
+// ---- Win32 (kernel32/user32/gdi32/winmm) entry points ----------------------
+// Signature: Ghidra kept only the call sites, so the parameter lists are the
+// documented Win32 ones where they are obvious and variadic where they are not.
+FARPROC GetProcAddress(HMODULE module, const char *procName);
+HMODULE LoadLibraryW(const wchar_t *fileName);
+int FreeLibrary(HMODULE module);
+int CloseHandle(HANDLE object);
+DWORD GetLastError();
+void SetLastError(DWORD error);
+DWORD GetFileAttributesA(const char *fileName);
+DWORD GetFileAttributesW(const wchar_t *fileName);
+int DeleteFileA(const char *fileName);
+void OutputDebugStringA(const char *text);
+int MessageBoxA(...);
+HWND GetDesktopWindow();
+HCURSOR GetCursor();
+int ShowCursor(int show);
+int PurgeComm(...);
+long long _time64(long long *timer);
+int fstat64i32();
+
+// ---- Steamworks (steam_api.h) ---------------------------------------------
+int SteamAPI_Init();
+void SteamAPI_Shutdown(...);
+int SteamAPI_GetHSteamUser();
+int SteamAPI_GetHSteamPipe();
+void SteamAPI_RegisterCallback(...);
+void *SteamInternal_CreateInterface(const char *versionString);
+void *SteamInternal_ContextInit(...);
+
+// ---- misc CRT helpers ------------------------------------------------------
+void *operator_new__(int size);                 // Ghidra's spelling of operator new
+void operator_delete__(void *p);                // Ghidra's spelling of operator delete
+int _fileno(...);                               // MSVC CRT
+char *_strdup(const char *src);                 // MSVC CRT

@@ -24,4 +24,6 @@ public:
     int getCurrentAmountOwed();
     void clearPassengers();
     void populatePassengers();
+    SpaceStation() {}
+
 };

@@ -7,4 +7,6 @@
 class PossibleLocation {
 public:
     PossibleLocation(void * param_2);
+    PossibleLocation() {}
+
 };

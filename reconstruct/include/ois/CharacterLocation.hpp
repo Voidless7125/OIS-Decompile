@@ -7,4 +7,6 @@
 class CharacterLocation {
 public:
     CharacterLocation(void * param_2);
+    CharacterLocation() {}
+
 };

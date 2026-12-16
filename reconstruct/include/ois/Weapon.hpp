@@ -29,4 +29,6 @@ public:
     void goActive();
     void setTarget(GameObject * param_1);
     void unsetTarget();
+    Weapon() {}
+
 };

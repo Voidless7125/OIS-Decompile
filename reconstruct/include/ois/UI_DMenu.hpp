@@ -15,4 +15,6 @@ public:
     void mouseMove(undefined4 param_2, undefined4 param_3);
     void mouseUp(undefined4 param_2, undefined4 param_3);
     void mouseHoverCancel();
+    UI_DMenu() {}
+
 };

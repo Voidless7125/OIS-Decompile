@@ -10,4 +10,8 @@ public:
     void executeCurrentCommand();
     bool keyReleased(KeyCode param_1);
     void renderNextChunkOfFile();
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `TerminalEngine::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(TerminalEngine * self, uint flags);
+
 };

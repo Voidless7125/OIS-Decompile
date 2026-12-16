@@ -19,4 +19,6 @@ public:
     void cmd_News(char param_1);
     void cmd_Email(char param_1);
     std::string * getCurrentBootString();
+    Screen_PC() {}
+
 };

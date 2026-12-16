@@ -8,4 +8,10 @@ class Requirement {
 public:
     Requirement(undefined4 * param_2);
     bool checkReq(CargoHold * param_1, BankAccount * param_2);
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `Requirement::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(Requirement * self, uint flags);
+
+    Requirement() {}
+
 };

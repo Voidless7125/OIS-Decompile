@@ -18,4 +18,6 @@ public:
     void setActive(bool param_1);
     bool containsPoint();
     static undefined4 vftable;  // data symbol used as ScreenElement::vftable
+    ScreenElement() {}
+
 };

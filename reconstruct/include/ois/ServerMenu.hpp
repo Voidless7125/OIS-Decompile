@@ -8,4 +8,6 @@ class ServerMenu {
 public:
     ServerMenu(void * param_2);
     ~ServerMenu();
+    ServerMenu() {}
+
 };

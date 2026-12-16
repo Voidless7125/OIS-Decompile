@@ -9,4 +9,6 @@ public:
     ShipModuleClass(undefined4 param_1, undefined4 param_2, void * param_4);
     static ModuleSlotType getSlotTypeForModuleType(ModuleType param_1);
     ModuleConfiguration * getRandomConfigurationOfType(int param_1);
+    ShipModuleClass() {}
+
 };

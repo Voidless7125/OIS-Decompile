@@ -19,4 +19,6 @@ public:
     std::string * getDragLook(std::string * param_2, float param_3, float param_4);
     int getDragValue(float param_2, float param_3);
     void dragOnto(undefined4 param_1, int param_2, float param_4, float param_5);
+    UI_IconTray() {}
+
 };

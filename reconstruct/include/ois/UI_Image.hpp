@@ -12,4 +12,6 @@ public:
     void render();
     void cacheFrames();
     void specialDataCheckFunction(float param_1);
+    UI_Image() {}
+
 };

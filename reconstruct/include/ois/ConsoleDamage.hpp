@@ -7,4 +7,6 @@
 class ConsoleDamage {
 public:
     ConsoleDamage(void * param_2);
+    ConsoleDamage() {}
+
 };

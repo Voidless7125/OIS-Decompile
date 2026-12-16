@@ -15,4 +15,6 @@ public:
     void mouseMove(float param_2, float param_3);
     void mouseUp(float param_2, float param_3);
     bool keyUp(KeyCode param_1);
+    UI_Sheet() {}
+
 };

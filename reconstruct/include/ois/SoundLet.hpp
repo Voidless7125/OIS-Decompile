@@ -7,4 +7,10 @@
 class SoundLet {
 public:
     SoundLet(int param_1, char * param_2, bool param_3, float param_4);
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `SoundLet::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(SoundLet * self, uint flags);
+
+    SoundLet() {}
+
 };

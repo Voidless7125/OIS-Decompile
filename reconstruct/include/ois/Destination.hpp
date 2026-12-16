@@ -7,4 +7,6 @@
 class Destination {
 public:
     Destination(undefined4 param_2, undefined4 param_3, void * param_4);
+    Destination() {}
+
 };

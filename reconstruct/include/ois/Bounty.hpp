@@ -7,4 +7,8 @@
 class Bounty {
 public:
     void describeThreeLines();
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `Bounty::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(Bounty * self, uint flags);
+
 };

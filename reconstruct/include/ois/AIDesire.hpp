@@ -11,4 +11,6 @@ public:
     ~AIDesire();
     std::string * describe();
     AIDesire(undefined4 param_1, void * param_3);
+    AIDesire() {}
+
 };

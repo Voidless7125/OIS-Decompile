@@ -11,4 +11,6 @@ public:
     void render();
     bool checkState(float param_1);
     void specialDataCheckFunction(float param_1);
+    UI_ShipHullState() {}
+
 };

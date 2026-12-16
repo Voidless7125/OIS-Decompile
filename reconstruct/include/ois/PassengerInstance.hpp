@@ -11,4 +11,6 @@ public:
     void pickup();
     void leaveAngry();
     void leave();
+    PassengerInstance() {}
+
 };

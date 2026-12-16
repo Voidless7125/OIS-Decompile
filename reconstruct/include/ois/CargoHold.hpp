@@ -26,4 +26,8 @@ public:
     void addComponent(ShipComponent * param_1);
     bool hasComponent(int param_1);
     void removeComponent(ShipComponent * param_1);
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `CargoHold::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(CargoHold * self, uint flags);
+
 };

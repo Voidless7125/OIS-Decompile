@@ -22,4 +22,6 @@ public:
     void addLine(void * param_2);
     void addLinef(char * param_1, ...);
     void setBottomText(std::string * param_2);
+    TextEngine() {}
+
 };

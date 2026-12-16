@@ -11,4 +11,6 @@ public:
     void setText(undefined4 param_1, int param_2, undefined4 * param_4);
     void update();
     void paintBackground(undefined4 param_2, undefined4 param_3, int param_4, int param_5);
+    TextField() {}
+
 };

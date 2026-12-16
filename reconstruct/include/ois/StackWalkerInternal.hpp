@@ -12,4 +12,6 @@ public:
     ulong LoadModule(void * param_1, char * param_2, char * param_3, __uint64 param_4, ulong param_5);
     int GetModuleInfo(void * param_1, __uint64 param_2, IMAGEHLP_MODULE64_V3 * param_3);
     static undefined4 IMAGEHLP_MODULE64_V3;  // data symbol used as StackWalkerInternal::IMAGEHLP_MODULE64_V3
+    StackWalkerInternal() {}
+
 };

@@ -6,6 +6,12 @@
 
 class RoomObject {
 public:
+    // Ghidra partial-write aliases (M-byte piece at byte offset N) on the
+    // recovered member layout; names kept verbatim.
+    union {
+        undefined1 _0_1_; undefined2 _0_2_; undefined3 _0_3_; undefined4 _0_4_;
+    };
+
     bool isCharacter();
     RoomObject();
     void cleanupObject();

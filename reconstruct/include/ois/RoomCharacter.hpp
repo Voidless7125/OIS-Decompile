@@ -12,4 +12,6 @@ public:
     void renderCharacterOverlays(RoomObject * param_1);
     void renderCharacter(RoomObject * param_1);
     void setTextures(RoomObject * param_1);
+    RoomCharacter() {}
+
 };

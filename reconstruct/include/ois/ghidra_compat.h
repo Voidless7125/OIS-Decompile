@@ -42,6 +42,133 @@ typedef int (*FARPROC)();
 typedef unsigned long DWORD;
 typedef long double float10;   // x87 80-bit; exact width is irrelevant for type-checking
 
+// Another Ghidra primitive that did not make it into reconstruct/include before:
+// Decompile C/ois.exe/types/base.h spells it `__uint64` and the PDB says it is a
+// plain 8-byte unsigned integer (used for RakNetGUID::g and ULARGE_INTEGER parts).
+typedef unsigned long long __uint64;
+
+// ---- more Win32 / MSVC CRT types the decompiled code names -------------------
+// (win32.h / ws2tcpip.h / wincon.h spellings, ported from the MSVC headers the
+// original was built against; kept minimal but complete enough for the field
+// accesses the reconstructed sources make.)
+typedef int BOOL;
+typedef char CHAR;
+typedef wchar_t WCHAR;
+typedef const wchar_t *LPCWSTR;
+typedef const void *LPCVOID;
+typedef DWORD *LPDWORD;
+typedef std::size_t SIZE_T;
+typedef void *LPSECURITY_ATTRIBUTES;
+typedef void *LPOVERLAPPED;
+typedef void *LPCOMSTAT;
+typedef void *HCURSOR;
+typedef int FMOD_RESULT;                       // FMOD_RESULT is an enum in fmod.h
+struct tagRECT { long left; long top; long right; long bottom; };
+struct _WIN32_FIND_DATAW {
+    DWORD dwFileAttributes;
+    unsigned long long ftCreationTime[2];
+    unsigned long long ftLastAccessTime[2];
+    unsigned long long ftLastWriteTime[2];
+    DWORD nFileSizeHigh;
+    DWORD nFileSizeLow;
+    DWORD dwReserved0;
+    DWORD dwReserved1;
+    WCHAR cFileName[260];
+    WCHAR cAlternateFileName[14];
+};
+struct _DCB {                                  // MSVC DCB (serial port configuration)
+  union {
+    struct {
+    DWORD DCBlength;
+    DWORD BaudRate;
+    DWORD fBinary : 1;
+    DWORD fParity : 1;
+    DWORD fOutxCtsFlow : 1;
+    DWORD fOutxDsrFlow : 1;
+    DWORD fDtrControl : 2;
+    DWORD fDsrSensitivity : 1;
+    DWORD fTXContinueOnXoff : 1;
+    DWORD fOutX : 1;
+    DWORD fInX : 1;
+    DWORD fErrorChar : 1;
+    DWORD fNull : 1;
+    DWORD fRtsControl : 2;
+    DWORD fAbortOnError : 1;
+    DWORD fDummy2 : 17;
+    word wReserved;
+    word XonLim;
+    word XoffLim;
+    byte ByteSize;
+    byte Parity;
+    byte StopBits;
+    char XonChar;
+    char XoffChar;
+    char ErrorChar;
+    char EofChar;
+    char EvtChar;
+    word wReserved1;
+    };
+    // The game rewrites whole words of the flag block, which Ghidra renders as
+    // `_N_M_` (M-byte piece at byte offset N) accesses to the raw bytes.
+    struct {
+    undefined4 _0_4_;
+    undefined4 _4_4_;
+    undefined4 _8_4_;
+    undefined4 _12_4_;
+    undefined4 _16_4_;
+    undefined4 _20_4_;
+    undefined4 _24_4_;
+    undefined4 _28_4_;
+    undefined4 _32_4_;
+    };
+    struct {
+    undefined1 _raw_0x16[0x16];
+    undefined8 _16_8_;
+    undefined1 _raw_0x1e[3];
+    undefined3 _21_3_;
+    };
+  };
+};
+struct WSAData {                               // ws2def.h
+    word wVersion;
+    word wHighVersion;
+    char szDescription[257];
+    char szSystemStatus[129];
+    unsigned short iMaxSockets;
+    unsigned short iMaxUdpDg;
+    char *lpVendorInfo;
+};
+struct DEVMODEW {                              // wingdi.h (only the fields the game touches)
+    WCHAR dmDeviceName[32];
+    word dmSpecVersion;
+    word dmDriverVersion;
+    word dmSize;
+    word dmDriverExtra;
+    DWORD dmFields;
+    long dmPositionX;
+    long dmPositionY;
+    DWORD dmDisplayOrientation;
+    DWORD dmDisplayFixedOutput;
+    short dmColor;
+    short dmDuplex;
+    short dmYResolution;
+    short dmTTOption;
+    short dmCollate;
+    WCHAR dmFormName[32];
+    word dmLogPixels;
+    DWORD dmBitsPerPel;
+    DWORD dmPelsWidth;
+    DWORD dmPelsHeight;
+    DWORD dmDisplayFlags;
+    DWORD dmDisplayFrequency;
+};
+
+// Ghidra spells a 3-byte value `int3` / `uint3`.  The reconstructed code only ever
+// uses them as the high half of CONCAT31(), so a 4-byte integer keeps the exact
+// spelling and type-checks the widening (the real value is zero-extended there).
+typedef unsigned int int3;
+typedef unsigned int uint3;
+
 // ---- calling conventions ---------------------------------------------------
 // The original is a 32-bit MSVC build.  When compile-checking on a 64-bit
 // Linux host these keywords do not exist, so they are erased.  When targeting
@@ -56,8 +183,13 @@ typedef long double float10;   // x87 80-bit; exact width is irrelevant for type
 namespace ghidra {
 
 // Ghidra could not tell us the element type of std::vector<> instances.
-// Opaque placeholder: replace with std::vector<T> once T is known.
-struct vector { unsigned char _opaque[12]; };
+// Opaque placeholder with the byte aliases Ghidra emits for partial writes
+// (`x._0_1_ = ...`); replace with std::vector<T> once T is known.
+union vector {
+    unsigned char _opaque[12];
+    undefined1 _0_1_;
+    undefined4 _0_4_;
+};
 
 // std::function-like object whose signature Ghidra could not recover.
 struct func_class { unsigned char _opaque[8]; };
@@ -124,6 +256,60 @@ template <class T> inline std::uint32_t SUB43(T v, int i) { return std::uint32_t
 template <class T> inline std::uint8_t  SUB81(T v, int i) { return std::uint8_t(std::uint64_t(v) >> (8 * i)); }
 template <class T> inline std::uint32_t SUB83(T v, int i) { return std::uint32_t(std::uint64_t(v) >> (8 * i)) & 0xffffffu; }
 template <class T> inline std::uint32_t SUB84(T v, int i) { return std::uint32_t(std::uint64_t(v) >> (8 * i)); }
+
+// ZEXTnm(v): zero-extend the low m bytes of v to n bytes.  Ghidra emits these for
+// integer -> xmm (16-byte) widening and for 4 -> 8 byte widenings.
+template <class T> inline unsigned long long ZEXT48(T v) { return (unsigned long long)(unsigned int)v; }
+template <class T> inline unsigned long long ZEXT816(T v) { return (unsigned long long)v; }
+
+// 16-byte widened value; the reconstructed code only ever writes one of the
+// _N_M_ sub-pieces (whole 16-byte, 12-byte, 8-byte or 4-byte pieces).
+struct ois_xmm16 {
+    union {
+        undefined1 _bytes[16];
+        double   _0_8_;
+        double   _8_8_;
+        undefined4 _0_4_;
+        undefined2 _0_2_;
+        undefined1 _0_1_;
+        struct {
+            undefined1 _xmm_12[12];
+            undefined4 _12_4_;
+        };
+    };
+    ois_xmm16() { for (int i = 0; i < 16; ++i) _bytes[i] = 0; }
+};
+// 12-byte piece written by ZEXT812 (low 12 bytes of an xmm register).
+struct ois_xmm12 {
+    union {
+        undefined1 _bytes[12];
+        undefined8 _0_8_;
+        undefined4 _0_4_;
+    };
+    ois_xmm12() { for (int i = 0; i < 12; ++i) _bytes[i] = 0; }
+};
+template <class T> inline ois_xmm16 ZEXT416(T v) { ois_xmm16 r; r._0_4_ = (undefined4)v; return r; }
+template <class T> inline ois_xmm12 ZEXT812(T v) { ois_xmm12 r; r._0_4_ = (undefined4)v; return r; }
+
+// ROUND(v): x87 `frndint` with round-half-away-from-zero, as RakNet's
+// ROUND() macro does it.
+template <class T> inline double ROUND(T v) {
+    double d = (double)v;
+    return d < 0.0 ? -(double)(long)(-d + 0.5) : (double)(long)(d + 0.5);
+}
+
+// SBORROWn(a, b): p-code "signed borrow" flag of a - b (sign of the difference
+// differs from the sign of the minuend).
+inline bool SBORROW1(long long a, long long b) { return (b > 0) ? (a < a - b) : (a > a - b); }
+inline bool SBORROW4(long long a, long long b) { return (b > 0) ? (a < a - b) : (a > a - b); }
+
+// Ghidra spells __builtin_strncpy as a plain function when it cannot fold it.
+inline char *builtin_strncpy(char *dst, const char *src, std::size_t n) {
+    std::size_t i = 0;
+    for (; i < n && src[i]; ++i) dst[i] = src[i];
+    for (; i < n; ++i) dst[i] = 0;
+    return dst;
+}
 
 // ---- C runtime entry points Ghidra found inside the executable --------------
 [[noreturn]] void _invalid_parameter_noinfo_noreturn();

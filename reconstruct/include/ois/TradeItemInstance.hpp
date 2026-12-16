@@ -7,4 +7,10 @@
 class TradeItemInstance {
 public:
     TradeItemInstance(int param_1);
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `TradeItemInstance::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(TradeItemInstance * self, uint flags);
+
+    TradeItemInstance() {}
+
 };

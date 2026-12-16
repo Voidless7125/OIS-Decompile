@@ -7,4 +7,6 @@
 class ServerMenuItem {
 public:
     ServerMenuItem(undefined4 param_1, void * param_3);
+    ServerMenuItem() {}
+
 };

@@ -20,4 +20,6 @@ public:
     void updateMousePosition(bool param_1, bool param_2);
     ScreenElement * getElementAtPosition(undefined4 param_2, undefined4 param_3);
     void update(float param_1, bool param_2);
+    ScreenInterface() {}
+
 };
