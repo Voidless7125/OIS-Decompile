@@ -169,7 +169,7 @@ bool AppDelegate::applicationDidFinishLaunching()
       OISConfiguration::displayWidth = 0x500;
       OISConfiguration::displayHeight = 0x2d0;
     }
-    _screenSize = (float)OISConfiguration::displayWidth;
+    OSInterface::screenSize.width = (float)OISConfiguration::displayWidth;
     DAT_0065db5c = (float)OISConfiguration::displayHeight;
     if (OISConfiguration::displayFullscreen == false) {
       debugPrint("GAME","Desired ScreenSize = %.0fx%.0f");
@@ -230,7 +230,7 @@ bool AppDelegate::applicationDidFinishLaunching()
       (&OSInterface::screenSize)->operator=(pSVar6);
     }
     DAT_0065db64 = 720.0;
-    _designSize = 1280.0;
+    OSInterface::designSize.width = 1280.0;
     (this_00)->setOpenGLView((GLView *)this_03);
     pcVar5 = (char *)glGetString();
     ghidra::str::ctor((std::string *)local_5c,pcVar5);
@@ -240,12 +240,12 @@ bool AppDelegate::applicationDidFinishLaunching()
     local_64._4_4_ = *(undefined4 *)(iVar4 + 4);
     pfVar7 = (float *)(**(code **)(*(int *)this_03 + 0x54))();
     debugPrint("GAME","Got design size %fx%f",(double)*pfVar7);
-    OSInterface::cameraScale = _screenSize / _designSize;
+    OSInterface::cameraScale = OSInterface::screenSize.width / OSInterface::designSize.width;
     pfVar7 = (float *)(**(code **)(*(int *)this_03 + 0x20))();
-    OSInterface::renderScale = *pfVar7 / _designSize;
-    debugPrint("GAME","designSize: %fx%f",(double)_designSize);
-    debugPrint("GAME","screenSize: %fx%f",(double)_screenSize);
-    local_64 = (double)_designSize;
+    OSInterface::renderScale = *pfVar7 / OSInterface::designSize.width;
+    debugPrint("GAME","designSize: %fx%f",(double)OSInterface::designSize.width);
+    debugPrint("GAME","screenSize: %fx%f",(double)OSInterface::screenSize.width);
+    local_64 = (double)OSInterface::designSize.width;
     pfVar7 = (float *)(**(code **)(*(int *)this_03 + 0x20))();
     debugPrint("GAME","Render scale = %f (%f / %f)",(double)OSInterface::renderScale,(double)*pfVar7
               );

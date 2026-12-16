@@ -91,7 +91,7 @@ bool DataLoader::loadNewsArticle(undefined4 * param_1)
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b55bd;
@@ -120,7 +120,7 @@ bool DataLoader::loadNewsArticle(undefined4 * param_1)
   local_48 = 0xf;
   local_5c[0] = (undefined4 ****)((uint)local_5c[0] & 0xffffff00);
   iVar29 = 0;
-  _local_8 = CONCAT31(uStack_7,4);
+  local_8 = CONCAT31(uStack_7,4);
   if (0 < (int)local_7c) {
     do {
       uVar3 = local_bc[iVar29];
@@ -476,7 +476,7 @@ LAB_0043eff3:
           local_18 = 0xf;
           local_2c[0] = (std::string *)((uint)local_2c[0] & 0xffffff00);
         }
-        _local_8 = CONCAT31(uStack_7,4);
+        local_8 = CONCAT31(uStack_7,4);
         ghidra::lib::vector___Tidy((ghidra::vector *)&local_a8);
         iVar29 = local_b4;
       }
@@ -719,7 +719,7 @@ bool DataLoader::loadInfoArticle(void * param_1)
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b5644;
@@ -750,7 +750,7 @@ bool DataLoader::loadInfoArticle(void * param_1)
   local_48 = 0xf;
   local_5c[0] = (undefined4 ***)((uint)local_5c[0] & 0xffffff00);
   iVar23 = 0;
-  _local_8 = CONCAT31(uStack_7,4);
+  local_8 = CONCAT31(uStack_7,4);
   if ((int)local_78 < 1) {
     pbVar16 = (std::string *)0x0;
   }
@@ -1019,7 +1019,7 @@ LAB_0043f727:
           local_18 = 0xf;
           local_2c[0] = (std::string *)((uint)local_2c[0] & 0xffffff00);
         }
-        _local_8 = CONCAT31(uStack_7,4);
+        local_8 = CONCAT31(uStack_7,4);
         ghidra::lib::vector___Tidy((ghidra::vector *)&local_a4);
         uVar20 = local_94;
         pbVar16 = local_90;
@@ -30434,7 +30434,7 @@ void DataLoader::configureWidgetExistValues(std::string * param_1)
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   uVar1 = in_stack_00000018;
@@ -30552,7 +30552,7 @@ void DataLoader::configureWidgetExistValues(std::string * param_1)
         else {
           ghidra::str::ctor(abStack_88,(std::string *)&param_1);
           splitStringBy();
-          _local_8 = CONCAT31(uStack_7,5);
+          local_8 = CONCAT31(uStack_7,5);
           uStack_80 = 0x46466e;
           pbVar5 = (std::string *)
                    ghidra::lib::basic_string__substr
@@ -30593,7 +30593,7 @@ void DataLoader::configureWidgetExistValues(std::string * param_1)
       else {
         ghidra::str::ctor(abStack_88,(std::string *)&param_1);
         splitStringBy();
-        _local_8 = CONCAT31(uStack_7,4);
+        local_8 = CONCAT31(uStack_7,4);
         uStack_80 = 0x464577;
         pbVar5 = (std::string *)
                  ghidra::lib::basic_string__substr((std::string *)(local_60 + 0x18),(uint)&local_44,1);
@@ -30656,7 +30656,7 @@ void DataLoader::configureWidgetExistValues(std::string * param_1)
   else {
     ghidra::str::ctor(abStack_88,(std::string *)&param_1);
     splitStringBy();
-    _local_8 = CONCAT31(uStack_7,2);
+    local_8 = CONCAT31(uStack_7,2);
     pbVar5 = local_60 + 0x18;
     local_34 = 0;
     piStack_30 = (int *)&DAT_0000000f;
@@ -34434,7 +34434,7 @@ void DataLoader::addShipDestination(void ** param_1)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b8763;
@@ -34453,7 +34453,7 @@ void DataLoader::addShipDestination(void ** param_1)
   local_70 = in_ECX;
   ghidra::str::ctor(abStack_b4,(std::string *)&param_1);
   splitStringBy();
-  _local_8 = CONCAT31(uStack_7,3);
+  local_8 = CONCAT31(uStack_7,3);
   if ((local_88 - (int)local_8c) / 0x18 == 2) {
     if (local_44 != local_8c) {
       ppvVar2 = local_8c;
@@ -37591,7 +37591,7 @@ void DataLoader::createEmailFileMetaData()
   else {
     pbVar3 = &currentEmailPrefix;
     if (0xf < DAT_00657734) {
-      pbVar3 = _currentEmailPrefix;
+      pbVar3 = (char *)&currentEmailPrefix;
     }
     debugPrint("ERROR","ERROR: duplicate prefix \'%s\'.",pbVar3);
     bVar1 = cc_assert_script_compatible("ERROR: duplicate prefix.");
@@ -46516,7 +46516,7 @@ void DataLoader::parseGeneric(uchar * param_1)
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
-  piVar3 = _data;
+  piVar3 = (int *)&data;
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005ba64f;
   // [seh] local_10 = ExceptionList;
@@ -46527,18 +46527,18 @@ void DataLoader::parseGeneric(uchar * param_1)
     do {
       if ("begin"[iVar14] == '\0') {
         // [seh] local_8 = 1;
-        ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)&data,(ghidra::lib::_Tree_node_t *)_data[1]);
-        _data[1] = (int)piVar3;
-        *_data = (int)piVar3;
-        _data[2] = (int)piVar3;
-        piVar3 = _multiData;
-        _DAT_0065d66c = 0;
+        ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)&data,(ghidra::lib::_Tree_node_t *)(int *)&data[1]);
+        (int *)&data[1] = (int)piVar3;
+        *(int *)&data = (int)piVar3;
+        (int *)&data[2] = (int)piVar3;
+        piVar3 = (int *)&multiData;
+        DAT_0065d66c = 0;
         // [seh] local_8 = 2;
-        ghidra::lib::_Tree___Erase(this_03,(ghidra::lib::_Tree_node_t *)_multiData[1]);
-        _multiData[1] = (int)piVar3;
-        *_multiData = (int)piVar3;
+        ghidra::lib::_Tree___Erase(this_03,(ghidra::lib::_Tree_node_t *)(int *)&multiData[1]);
+        (int *)&multiData[1] = (int)piVar3;
+        *(int *)&multiData = (int)piVar3;
         // [seh] local_8 = 0xffffffff;
-        _multiData[2] = (int)piVar3;
+        (int *)&multiData[2] = (int)piVar3;
         DAT_0065d680 = 0;
         ghidra::str::assign(&str,"",0);
         iVar14 = 6;
@@ -46560,7 +46560,7 @@ void DataLoader::parseGeneric(uchar * param_1)
           else {
             pbVar7 = &str;
             if (0xf < DAT_00657704) {
-              pbVar7 = _str;
+              pbVar7 = (char *)&str;
             }
             pbVar7 = pbVar7 + DAT_00657700;
             DAT_00657700 = DAT_00657700 + 1;
@@ -46599,7 +46599,7 @@ void DataLoader::parseGeneric(uchar * param_1)
       else {
         pbVar7 = &str;
         if (0xf < DAT_00657704) {
-          pbVar7 = _str;
+          pbVar7 = (char *)&str;
         }
         pbVar7 = pbVar7 + DAT_00657700;
         DAT_00657700 = DAT_00657700 + 1;

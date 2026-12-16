@@ -245,7 +245,7 @@ GameLogic::GameLogic()
   *(undefined4 *)((char *)this + 0xfc) = 1;
   ghidra::str::assign((std::string *)((char *)this + 0x100),"Leo",3);
   debugPrint("","");
-  _Var8 = _time64((__time64_t *)0x0);
+  _Var8 = time((time_t *)0x0);  // _time64 -> time
   uStack_58 = 0x404b4d;
   srand((uint)_Var8);
   local_14 = (GameLogic *)local_5c;
@@ -1303,7 +1303,7 @@ void GameLogic::initialiseScenario()
   if ((bVar6) && (pbVar24 != &OISConfiguration::scenario)) {
     pbVar8 = &OISConfiguration::scenario;
     if (0xf < DAT_006577ac) {
-      pbVar8 = _scenario;
+      pbVar8 = (char *)&scenario;
     }
     ghidra::str::assign(pbVar24,(char *)pbVar8,DAT_006577a8);
   }
@@ -3995,10 +3995,10 @@ LAB_00409c2e:
     pCVar1 = (CargoHold *)(&startLocationMap + *(int *)(local_64 + 0xfc));
     local_40 = (double)CONCAT44(pCVar1,(uint)local_40);
     this_03 = (ghidra::lib::_Tree_comp_alloc_t *)local_64;
-    if ((*(CargoHold **)(_startStationsPersector + 4))[0xd] == (byte)0x0) {
+    if ((*(CargoHold **)((int *)&startStationsPersector + 4))[0xd] == (byte)0x0) {
       this_03 = *(ghidra::lib::_Tree_comp_alloc_t **)pCVar1;
-      pCVar14 = *(CargoHold **)(_startStationsPersector + 4);
-      pCVar36 = _startStationsPersector;
+      pCVar14 = *(CargoHold **)((int *)&startStationsPersector + 4);
+      pCVar36 = (int *)&startStationsPersector;
       do {
         if (*(int *)(pCVar14 + 0x10) < (int)this_03) {
           pCVar15 = *(CargoHold **)(pCVar14 + 8);
@@ -4009,7 +4009,7 @@ LAB_00409c2e:
         }
         pCVar14 = pCVar15;
       } while (pCVar15[0xd] == (byte)0x0);
-      if ((pCVar36 == _startStationsPersector) || ((int)this_03 < *(int *)(pCVar36 + 0x10)))
+      if ((pCVar36 == (int *)&startStationsPersector) || ((int)this_03 < *(int *)(pCVar36 + 0x10)))
       goto LAB_0040a0b2;
     }
     else {
@@ -9903,7 +9903,7 @@ bool GameLogic::canTakeShip()
         iVar1 = *piVar10;
         pbVar6 = &OISConfiguration::username;
         if (0xf < DAT_006577c4) {
-          pbVar6 = _username;
+          pbVar6 = (char *)&username;
         }
         uStack_68 = 0x41246e;
         bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar6,DAT_006577c0,pcVar4,unaff_EDI);

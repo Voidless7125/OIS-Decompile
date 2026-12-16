@@ -160,8 +160,8 @@ UI_NavMap::~UI_NavMap()
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
   piVar2 = DAT_0065dab8;
-  piVar10 = _s_navMaps;
-  if (_s_navMaps != DAT_0065dab8) {
+  piVar10 = (UI_NavMap **)&s_navMaps;
+  if ((UI_NavMap **)&s_navMaps != DAT_0065dab8) {
     do {
       if ((UI_NavMap *)*piVar10 == this) break;
       piVar10 = piVar10 + 1;
@@ -1245,7 +1245,7 @@ LAB_00577548:
   else {
     PresentationData::m_tabletMapSelectedSector = *piVar3;
     PresentationData::m_tabletMapZoomLevel = 3;
-    _m_tabletMapCenterPoint = 0;
+    PresentationData::m_tabletMapCenterPoint.x = 0;
     DAT_0065e058 = 0;
   }
   // [seh] local_8 = 1;
@@ -1805,7 +1805,7 @@ void UI_NavMap::specialDataCheckFunction(float param_1)
           if (((char *)this)[0x45d] == (byte)0x0) {
             if (PresentationData::m_lockToShip != false) {
               PresentationData::m_lockToShip = false;
-              _m_mapCenterPoint = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
+              PresentationData::m_mapCenterPoint.x = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
               DAT_0065e060 = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x30);
               fVar3 = *(float *)((char *)this + 0x44c);
             }
@@ -1815,12 +1815,12 @@ void UI_NavMap::specialDataCheckFunction(float param_1)
             else {
               fVar4 = 8.0;
             }
-            _m_mapCenterPoint = fVar4 * fVar3 + _m_mapCenterPoint;
+            PresentationData::m_mapCenterPoint.x = fVar4 * fVar3 + PresentationData::m_mapCenterPoint.x;
           }
           else {
             if (PresentationData::m_tabletLockToShip != false) {
               PresentationData::m_tabletLockToShip = false;
-              _m_tabletMapCenterPoint = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
+              PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
               DAT_0065e058 = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x30);
               fVar3 = *(float *)((char *)this + 0x44c);
             }
@@ -1830,7 +1830,7 @@ void UI_NavMap::specialDataCheckFunction(float param_1)
             else {
               fVar4 = 8.0;
             }
-            _m_tabletMapCenterPoint = fVar4 * fVar3 + _m_tabletMapCenterPoint;
+            PresentationData::m_tabletMapCenterPoint.x = fVar4 * fVar3 + PresentationData::m_tabletMapCenterPoint.x;
           }
           **(undefined1 **)((char *)this + 0x288) = 1;
         }
@@ -1839,7 +1839,7 @@ void UI_NavMap::specialDataCheckFunction(float param_1)
           if (((char *)this)[0x45d] == (byte)0x0) {
             if (PresentationData::m_lockToShip != false) {
               PresentationData::m_lockToShip = false;
-              _m_mapCenterPoint = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
+              PresentationData::m_mapCenterPoint.x = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
               DAT_0065e060 = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x30);
               fVar3 = *(float *)((char *)this + 0x450);
             }
@@ -1851,7 +1851,7 @@ void UI_NavMap::specialDataCheckFunction(float param_1)
           else {
             if (PresentationData::m_tabletLockToShip != false) {
               PresentationData::m_tabletLockToShip = false;
-              _m_tabletMapCenterPoint = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
+              PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x28);
               DAT_0065e058 = (float)*(double *)(*(int *)(pGVar2 + 0xd0) + 0x30);
               fVar3 = *(float *)((char *)this + 0x450);
             }
@@ -2286,7 +2286,7 @@ void UI_NavMap::centreOfMap()
       operator_delete(pvVar3,pnVar4);
     }
 LAB_005792aa:
-    *in_stack_00000004 = _m_mapCenterPoint;
+    *in_stack_00000004 = PresentationData::m_mapCenterPoint.x;
     in_stack_00000004[1] = DAT_0065e060;
     return;
   }

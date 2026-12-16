@@ -21,7 +21,7 @@ void OISConfiguration::configure()
   // [cookie] local_8 = ___security_cookie ^ (uint)&stack0xfffffffc;
   this_ = ghidra::any_singleton();
   ghidra::str::assign((std::string *)this_,"Objects in Space",0x10);
-  DAT_0065d764 = _validResolutions;
+  DAT_0065d764 = (Resolution *)&validResolutions;
   memset(&local_e4,0,0xdc);
   iModeNum = 0;
   local_e4.dmSize = 0xdc;
@@ -71,22 +71,22 @@ void OISConfiguration::setOptimalResolution()
     iVar5 = 0x2d0;
   }
   currentResolution = 0;
-  uVar3 = DAT_0065d764 - _validResolutions >> 3;
+  uVar3 = DAT_0065d764 - (Resolution *)&validResolutions >> 3;
   if (uVar3 != 0) {
     do {
-      if ((*(int *)(_validResolutions + currentResolution * 8) == iVar6) &&
-         (*(int *)(_validResolutions + 4 + currentResolution * 8) == iVar5)) {
+      if ((*(int *)((Resolution *)&validResolutions + currentResolution * 8) == iVar6) &&
+         (*(int *)((Resolution *)&validResolutions + 4 + currentResolution * 8) == iVar5)) {
         pbVar1 = (std::string *)
                  strUsingArgs((char *)&local_24,"%dx%d",
-                              *(undefined4 *)(_validResolutions + currentResolution * 8),
-                              *(undefined4 *)(_validResolutions + 4 + currentResolution * 8));
+                              *(undefined4 *)((Resolution *)&validResolutions + currentResolution * 8),
+                              *(undefined4 *)((Resolution *)&validResolutions + 4 + currentResolution * 8));
         if (pbVar1 != &currentResolutionStr) {
           // [mislabelled-dtor] word::~word((word *)&currentResolutionStr);
-          _currentResolutionStr = *(std::string **)pbVar1;
+          *(std::string **)&currentResolutionStr = *(std::string **)pbVar1;
           uRam006577cc = *(undefined4 *)(pbVar1 + 4);
           uRam006577d0 = *(undefined4 *)(pbVar1 + 8);
           uRam006577d4 = *(undefined4 *)(pbVar1 + 0xc);
-          _DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
+          DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
           *(undefined4 *)(pbVar1 + 0x10) = 0;
           *(undefined4 *)(pbVar1 + 0x14) = 0xf;
           *pbVar1 = (std::string)0x0;
@@ -111,11 +111,11 @@ void OISConfiguration::setOptimalResolution()
   pbVar1 = (std::string *)strUsingArgs((char *)&local_24,"%dx%d",0x500,0x2d0);
   if (pbVar1 != &currentResolutionStr) {
     // [mislabelled-dtor] word::~word((word *)&currentResolutionStr);
-    _currentResolutionStr = *(std::string **)pbVar1;
+    *(std::string **)&currentResolutionStr = *(std::string **)pbVar1;
     uRam006577cc = *(undefined4 *)(pbVar1 + 4);
     uRam006577d0 = *(undefined4 *)(pbVar1 + 8);
     uRam006577d4 = *(undefined4 *)(pbVar1 + 0xc);
-    _DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
+    DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
     *(undefined4 *)(pbVar1 + 0x10) = 0;
     *(undefined4 *)(pbVar1 + 0x14) = 0xf;
     *pbVar1 = (std::string)0x0;
@@ -137,7 +137,7 @@ LAB_004b0d58:
 LAB_004b0d62:
   pbVar1 = &currentResolutionStr;
   if (0xf < DAT_006577dc) {
-    pbVar1 = _currentResolutionStr;
+    pbVar1 = *(std::string **)&currentResolutionStr;
   }
   debugPrint("GAME","Setting res to %s",pbVar1);
   displayFullscreen = true;
@@ -160,15 +160,15 @@ void OISConfiguration::setRes()
   // [cookie] local_c = ___security_cookie ^ (uint)local_24;
   pbVar1 = (std::string *)
            strUsingArgs((char *)local_24,"%dx%d",
-                        *(undefined4 *)(_validResolutions + currentResolution * 8),
-                        *(undefined4 *)(_validResolutions + 4 + currentResolution * 8));
+                        *(undefined4 *)((Resolution *)&validResolutions + currentResolution * 8),
+                        *(undefined4 *)((Resolution *)&validResolutions + 4 + currentResolution * 8));
   if (pbVar1 != &currentResolutionStr) {
     // [mislabelled-dtor] word::~word((word *)&currentResolutionStr);
-    _currentResolutionStr = *(undefined4 *)pbVar1;
+    *(std::string **)&currentResolutionStr = *(undefined4 *)pbVar1;
     uRam006577cc = *(undefined4 *)(pbVar1 + 4);
     uRam006577d0 = *(undefined4 *)(pbVar1 + 8);
     uRam006577d4 = *(undefined4 *)(pbVar1 + 0xc);
-    _DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
+    DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
     *(undefined4 *)(pbVar1 + 0x10) = 0;
     *(undefined4 *)(pbVar1 + 0x14) = 0xf;
     *pbVar1 = (std::string)0x0;
@@ -795,13 +795,13 @@ LAB_004b1800:
             ghidra::lib::basic_string__operator_x3d(&currentResolutionStr,(std::string *)(iVar15 + 0x18));
             debugPrint("GAME","Configuration::displayRes = \'%s\'");
             uVar10 = 0;
-            if (DAT_0065d764 - _validResolutions >> 3 != 0) {
+            if (DAT_0065d764 - (Resolution *)&validResolutions >> 3 != 0) {
               do {
                 uStack_20ec = 0x4b1bd8;
                 strUsingArgs((char *)&local_202c);
                 pbVar16 = &currentResolutionStr;
                 if (0xf < DAT_006577dc) {
-                  pbVar16 = _currentResolutionStr;
+                  pbVar16 = *(std::string **)&currentResolutionStr;
                 }
                 local_2045 = ghidra::lib::_Traits_equal_t
                                        ((char *)pbVar16,DAT_006577d8,(char *)ppvVar20,(uint)pcVar21)
@@ -819,7 +819,7 @@ LAB_004b1800:
                 }
                 if (local_2045 != '\0') goto LAB_004b2907;
                 uVar10 = uVar10 + 1;
-              } while (uVar10 < (uint)(DAT_0065d764 - _validResolutions >> 3));
+              } while (uVar10 < (uint)(DAT_0065d764 - (Resolution *)&validResolutions >> 3));
             }
             currentResolution = 0;
             uStack_20ec = 0x4b1c91;
@@ -1090,13 +1090,13 @@ LAB_004b2936:
   originalFullscreen = displayFullscreen;
   pbVar16 = &currentResolutionStr;
   if (0xf < DAT_006577dc) {
-    pbVar16 = _currentResolutionStr;
+    pbVar16 = *(std::string **)&currentResolutionStr;
   }
   ghidra::str::assign(&originalResolution,(char *)pbVar16,DAT_006577d8);
   if (originalFullscreen == displayFullscreen) {
     pbVar16 = &currentResolutionStr;
     if (0xf < DAT_006577dc) {
-      pbVar16 = _currentResolutionStr;
+      pbVar16 = *(std::string **)&currentResolutionStr;
     }
     bVar4 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar16,DAT_006577d8,(char *)ppvVar20,(uint)pcVar21);
     displayChanged = false;
@@ -1399,7 +1399,7 @@ LAB_004b3284:
     if (originalFullscreen == displayFullscreen) {
       pbVar13 = &currentResolutionStr;
       if (0xf < DAT_006577dc) {
-        pbVar13 = _currentResolutionStr;
+        pbVar13 = *(std::string **)&currentResolutionStr;
       }
       bVar6 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar13,DAT_006577d8,pcVar7,unaff_EDI);
       displayChanged = false;

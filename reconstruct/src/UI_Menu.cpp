@@ -1710,7 +1710,7 @@ bool UI_Menu::containsPoint(undefined4 param_2, undefined4 param_3)
   undefined4 local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005cac4b;
@@ -1722,7 +1722,7 @@ bool UI_Menu::containsPoint(undefined4 param_2, undefined4 param_3)
   uStack_7 = 0;
   this_00 = (Rect *)(**(code **)(*(int *)this + 0x1b4))
                               // [cookie] (local_28,___security_cookie ^ (uint)&stack0xfffffffc);
-  _local_8 = CONCAT31(uStack_7,2);
+  local_8 = CONCAT31(uStack_7,2);
   bVar1 = (this_00)->containsPoint(*(Vec2 *)&local_18);
   (local_28)->~Rect();
   // [seh] ExceptionList = local_10;

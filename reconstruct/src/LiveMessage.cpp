@@ -89,7 +89,7 @@ LAB_0042f234:
           iVar5 = rand();
           pbVar6 = &randomChars;
           if (0xf < DAT_006576d4) {
-            pbVar6 = _randomChars;
+            pbVar6 = (char *)&randomChars;
           }
           pcVar4 = (char *)strUsingArgs((char *)local_2c,"`%c%c",
                                         (int)(char)(&DAT_005d06c4)[*(int *)this],

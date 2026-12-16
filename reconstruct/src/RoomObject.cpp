@@ -23,7 +23,7 @@ RoomObject::RoomObject()
   std::string *pbVar2;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005c6f74;
@@ -194,7 +194,7 @@ RoomObject::RoomObject()
   *(undefined4 *)((char *)this + 0x660) = 0;
   *(undefined4 *)((char *)this + 0x664) = 0;
   pbVar2 = (std::string *)((char *)this + 0x80);
-  _local_8 = CONCAT31(uStack_7,0x29);
+  local_8 = CONCAT31(uStack_7,0x29);
   *(undefined4 *)((char *)this + 0x69c) = 0;
   if ((std::string *)((char *)this + 0x98) != pbVar2) {
     if (0xf < *(uint *)((char *)this + 0x94)) {

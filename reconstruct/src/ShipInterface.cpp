@@ -9798,11 +9798,11 @@ bool ShipInterface::doConnectToServer(Ship * param_1, int param_2, int param_3, 
   }
   _Str = &OISConfiguration::serverPort;
   if (0xf < DAT_0065d75c) {
-    _Str = _serverPort;
+    _Str = (char *)&serverPort;
   }
   pbVar3 = &OISConfiguration::serverIP;
   if (0xf < DAT_00657764) {
-    pbVar3 = _serverIP;
+    pbVar3 = (char *)&serverIP;
   }
   iVar2 = atoi((char *)_Str);
   uStack_18 = 0x4ea1a4;
@@ -9929,7 +9929,7 @@ bool ShipInterface::doSendReadyCommand(Ship * param_1, int param_2, int param_3,
     uStack_1c = 0x4ea3a9;
     ghidra::Singleton<void>::instance = operator_new(1);
   }
-  _local_8 = CONCAT11(param_2 == 1,0xa6);
+  local_8 = CONCAT11(param_2 == 1,0xa6);
   pNVar3 = ghidra::any_singleton();
   uStack_1c = 1;
   piVar1 = *(int **)(pNVar3 + 0x30);

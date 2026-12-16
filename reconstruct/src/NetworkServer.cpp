@@ -5257,7 +5257,7 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
           else {
             pbVar7 = &OISConfiguration::rconPassword;
             if (0xf < DAT_00657794) {
-              pbVar7 = _rconPassword;
+              pbVar7 = (char *)&rconPassword;
             }
             bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar7,DAT_00657790,pcVar2,unaff_EDI);
             if (bVar1) {

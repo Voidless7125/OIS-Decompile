@@ -580,8 +580,8 @@ void SaveHandler::packMetaData(_iobuf * param_1)
   local_2c = 0xf00000000;
   local_3c = (void *)((uint)local_3c & 0xffffff00);
   local_14 = CONCAT31(local_14._1_3_,1);
-  local_88 = _time64((__time64_t *)0x0);
-  _localtime64(&local_88);
+  local_88 = time((time_t *)0x0);  // _time64 -> time
+  localtime((time_t *)&local_88);  // _localtime64 -> localtime
   pwVar1 = (word *)strUsingArgs((char *)local_6c);
   if ((word *)&local_3c != pwVar1) {
     // [mislabelled-dtor] word::~word((word *)&local_3c);

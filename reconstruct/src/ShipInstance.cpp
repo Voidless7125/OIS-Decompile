@@ -14,7 +14,7 @@ ShipInstance::ShipInstance(Scenario * param_1)
   ghidra::lib::_Tree_comp_alloc_t *this_01;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005bf6a3;
@@ -86,7 +86,7 @@ ShipInstance::ShipInstance(Scenario * param_1)
   *(undefined4 *)((char *)this + 0x1f8) = 0;
   *(undefined4 *)((char *)this + 0x1fc) = 0;
   *(undefined4 *)((char *)this + 0x200) = 0;
-  _local_8 = CONCAT31(uStack_7,0x12);
+  local_8 = CONCAT31(uStack_7,0x12);
   *(undefined4 *)((char *)this + 0x204) = 0;
   *(undefined4 *)((char *)this + 0x208) = 0;
   p_Var2 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_01);

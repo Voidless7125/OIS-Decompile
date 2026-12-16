@@ -213,7 +213,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
         ppMVar1 = *(MetaGameAction ***)((char *)this + 0x478);
         pMVar14 = (MetaGameAction *)(int)((double)*(int *)((char *)this + 0x434) * (dVar17 / 100.0));
         local_48 = SUB84(dVar17 / 100.0,0);
-        _local_48 = CONCAT44(pMVar14,local_48);
+        local_48 = CONCAT44(pMVar14,local_48);
         if (*(MetaGameAction ***)((char *)this + 0x47c) == ppMVar1) {
           ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x474),ppMVar1,&pMStack_44);
         }
@@ -234,7 +234,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
     if (0 < iVar10) {
       do {
         ppMVar1 = *(MetaGameAction ***)((char *)this + 0x478);
-        _local_48 = CONCAT44((MetaGameAction *)(*(int *)((char *)this + 0x434) / iVar10),local_48);
+        local_48 = CONCAT44((MetaGameAction *)(*(int *)((char *)this + 0x434) / iVar10),local_48);
         if (*(MetaGameAction ***)((char *)this + 0x47c) == ppMVar1) {
           ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x474),ppMVar1,&pMStack_44);
         }

@@ -13,7 +13,7 @@ Zone::Zone()
   ghidra::lib::_Tree_comp_alloc_t *this_01;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b542f;
@@ -54,7 +54,7 @@ Zone::Zone()
   *(undefined4 *)((char *)this + 0xdc) = 0;
   p_Var1 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_00);
   *(ghidra::lib::_Tree_node_t **)((char *)this + 0xd8) = p_Var1;
-  _local_8 = CONCAT31(uStack_7,8);
+  local_8 = CONCAT31(uStack_7,8);
   *(undefined4 *)((char *)this + 0xe0) = 0;
   *(undefined4 *)((char *)this + 0xe4) = 0;
   p_Var1 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_01);

@@ -389,7 +389,7 @@ LAB_00486848:
                    strUsingArgs((char *)local_2c,"`!%s\n`!Component Trading Terminal\n",piVar4,
                                 local_14);
           // [seh] local_8._0_1_ = 2;
-          ghidra::str::append((std::string *)&local_44,pbVar5);
+          ghidra::str::append((std::string *)&local_44,*pbVar5);
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
           if (0xf < local_18) {
             pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -521,7 +521,7 @@ void TradeEngine::populateCargoItems(ghidra::vector * param_1, bool param_2)
   // [cookie] pLVar2 = (ListData *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_151 = param_2;
-  _local_16c = CONCAT31(uStack_16b,param_2);
+  local_16c = param_2;  // Ghidra: CONCAT31(uStack_16b,param_2) -> low byte (_local_16c slot)
   local_14 = pLVar2;
   if (*(int *)(g_gameData + 0xd0) == 0) {
 LAB_00486ef8:
@@ -11238,7 +11238,7 @@ bool TradeEngine::canBuyArmament(Ship * param_1, int param_2)
       if ((cVar3 != '\0') &&
          (*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x3c + *(int *)((char *)this + 0xf4) * 4) ==
           0)) {
-        ghidra::str::ctor(abStack_2c,(&PTR_s_m10_005dfacc)[param_2]);
+        ghidra::str::ctor(abStack_2c,(char *)(&PTR_s_m10_005dfacc)[param_2]);
         pWVar4 = GameData::getWeaponClassWithIdentifier();
         if ((pWVar4 != (WeaponClass *)0x0) &&
            (*(int *)(pWVar4 + 0x1a0) <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))) {
@@ -12095,7 +12095,7 @@ LAB_0049626c:
       ghidra::str::assign(local_110,"",0);
       // [seh] local_8 = 0;
       paVar7 = (allocator<ListData> *)new ((void *)(local_a8)) ListData(HVar11);
-      _local_8 = CONCAT31(uStack_7,3);
+      local_8 = CONCAT31(uStack_7,3);
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
         std::vector<>::_Emplace_reallocate<ListData>
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar7);

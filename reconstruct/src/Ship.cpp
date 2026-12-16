@@ -313,7 +313,7 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   *(undefined4 *)((char *)this + 0x368) = 0;
   *(undefined4 *)((char *)this + 0x36c) = 0;
   *(undefined4 *)((char *)this + 0x370) = 0;
-  _local_14 = CONCAT31(uStack_13,0x1a);
+  local_14 = CONCAT31(uStack_13,0x1a);
   *(undefined4 *)((char *)this + 0x374) = 0;
   *(undefined4 *)((char *)this + 0x378) = 1;
   *(undefined4 *)((char *)this + 0x37c) = 0;
@@ -6796,7 +6796,7 @@ LAB_00513c72:
     fVar6 = (float)*(double *)((char *)this + 0x28);
     PresentationData::m_lockToShip = true;
     DAT_0065e060 = (float)*(double *)((char *)this + 0x30);
-    _m_mapCenterPoint = fVar6;
+    PresentationData::m_mapCenterPoint.x = fVar6;
     *(undefined4 *)((char *)this + 0x1d0) = 0xffffffff;
     if (PresentationData::m_mapZoomLevel == 0) {
       PresentationData::m_mapZoomLevel = 1;

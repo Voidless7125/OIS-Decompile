@@ -22,11 +22,11 @@ void OSInterface::initialiseOSFunctions()
   pbVar1 = (std::string *)strUsingArgs((char *)local_230,"%ls",local_218);
   if (pbVar1 != &this_006578b8) {
     // [mislabelled-dtor] word::~word((word *)&this_006578b8);
-    _this_006578b8 = *(undefined4 *)pbVar1;
+    *(undefined4 *)&this_006578b8 = *(undefined4 *)pbVar1;
     uRam006578bc = *(undefined4 *)(pbVar1 + 4);
     uRam006578c0 = *(undefined4 *)(pbVar1 + 8);
     uRam006578c4 = *(undefined4 *)(pbVar1 + 0xc);
-    _DAT_006578c8 = *(undefined8 *)(pbVar1 + 0x10);
+    DAT_006578c8 = *(undefined8 *)(pbVar1 + 0x10);
     *(undefined4 *)(pbVar1 + 0x10) = 0;
     *(undefined4 *)(pbVar1 + 0x14) = 0xf;
     *pbVar1 = (std::string)0x0;
@@ -224,7 +224,7 @@ uchar * OSInterface::getDataFromFile(std::string * param_1)
   iStack_a8 = 0x590c3f;
   _File = fopen((char *)ppppcVar3,"rb");
   if (_File != (FILE *)0x0) {
-    iStack_a8 = _fileno(_File);
+    iStack_a8 = fileno(_File);  // _fileno -> fileno
     uStack_ac = 0x590c5a;
     iVar4 = fstat64i32();
     if (iVar4 != -1) {
@@ -316,7 +316,7 @@ void OSInterface::getBaseDirectory()
   local_14 = 0;
   pbVar4 = &this_006578b8;
   if (0xf < DAT_006578cc) {
-    pbVar4 = _this_006578b8;
+    pbVar4 = *(undefined4 *)&this_006578b8;
   }
   pwVar5 = (word *)strUsingArgs((char *)local_240,"%s\\ObjectsInSpace\\",pbVar4,local_24);
   if (in_ECX != pwVar5) {

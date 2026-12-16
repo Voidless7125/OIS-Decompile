@@ -145,13 +145,13 @@ void AIHunt::doneAtLocation()
   // [seh] ExceptionList = &local_10;
   if (*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74) == 3) {
 LAB_004fd190:
-    _local_34 = 2.124580250829e-314;
+    local_34 = 2.124580250829e-314;
     pNVar4 = (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->getRandomNavPoint(1);
     if (pNVar4 == (NavPoint *)0x0) {
-      _local_34 = 2.58446875690542e-317;
+      local_34 = 2.58446875690542e-317;
       pNVar4 = (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->getRandomNavPoint(0);
       if (pNVar4 == (NavPoint *)0x0) {
-        _local_34 = 2.12458026910943e-314;
+        local_34 = 2.12458026910943e-314;
         pNVar4 = (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->getRandomNavPoint(1);
         if (pNVar4 == (NavPoint *)0x0) {
           // [seh] ExceptionList = local_10;
@@ -162,13 +162,13 @@ LAB_004fd190:
     local_1c = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
     local_18 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
     // [seh] local_8 = 0;
-    _local_34 = (double)CONCAT44((Vec2 *)(pNVar4 + 8),0x4fd1ff);
+    local_34 = (double)CONCAT44((Vec2 *)(pNVar4 + 8),0x4fd1ff);
     fVar6 = ((Vec2 *)&local_1c)->getDistanceSq(*(Vec2 *)(pNVar4 + 8));
     local_14 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
     fVar6 = (1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14 * fVar6;
   }
   else {
-    _local_34 = (double)CONCAT44(0x4fd06f,local_34);
+    local_34 = (double)CONCAT44(0x4fd06f,local_34);
     uVar3 = rand();
     uVar3 = uVar3 & 0x80000001;
     bVar5 = uVar3 == 0;
@@ -176,14 +176,14 @@ LAB_004fd190:
       bVar5 = (uVar3 - 1 | 0xfffffffe) == 0xffffffff;
     }
     if (bVar5) goto LAB_004fd190;
-    _local_34 = 1.06125632817864e-313;
+    local_34 = 1.06125632817864e-313;
     pNVar4 = (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->getRandomNavPoint(5);
     iVar1 = *(int *)((char *)this + 0x24);
     if (pNVar4 != (NavPoint *)0x0) {
       local_1c = (float)*(double *)(iVar1 + 0x28);
       local_18 = (float)*(double *)(iVar1 + 0x30);
       // [seh] local_8 = 1;
-      _local_34 = (double)CONCAT44((Vec2 *)(pNVar4 + 8),0x4fd0cd);
+      local_34 = (double)CONCAT44((Vec2 *)(pNVar4 + 8),0x4fd0cd);
       fVar6 = ((Vec2 *)&local_1c)->getDistanceSq(*(Vec2 *)(pNVar4 + 8));
       local_14 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
       fVar6 = (1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14 * fVar6;
@@ -193,10 +193,10 @@ LAB_004fd190:
       ;
       goto LAB_004fd25c;
     }
-    _local_34 = 2.58441045715921e-317;
+    local_34 = 2.58441045715921e-317;
     pNVar4 = (*(Sector **)(iVar1 + 0x24))->getRandomNavPoint(0);
     if (pNVar4 == (NavPoint *)0x0) {
-      _local_34 = 2.12458021080968e-314;
+      local_34 = 2.12458021080968e-314;
       pNVar4 = (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->getRandomNavPoint(1);
       if (pNVar4 == (NavPoint *)0x0) {
         // [seh] ExceptionList = local_10;
@@ -206,14 +206,14 @@ LAB_004fd190:
     local_1c = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
     fVar6 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
     // [seh] local_8 = 2;
-    _local_34 = (double)CONCAT44(0x4fd187,local_34);
+    local_34 = (double)CONCAT44(0x4fd187,local_34);
     local_18 = fVar6;
     fastDistance(pVVar2,unaff_EDI);
   }
   uVar3 = 0x56;
   pcVar7 = "Travelling around the map hunting for targets. Distance to my selected waypoint: %fGms";
 LAB_004fd25c:
-  _local_34 = (double)fVar6;
+  local_34 = (double)fVar6;
   local_3c = 0;
   local_38 = 0xf;
   local_4c[0] = (std::string)0x0;
@@ -221,7 +221,7 @@ LAB_004fd25c:
   Ship::log();
   // [seh] local_8 = 0xffffffff;
   if (pNVar4 != (NavPoint *)0x0) {
-    _local_34 = (double)CONCAT44(pNVar4,0x4fd291);
+    local_34 = (double)CONCAT44(pNVar4,0x4fd291);
     (*(Ship **)((char *)this + 0x24))->mapCourseTo(pNVar4);
   }
   // [seh] ExceptionList = local_10;

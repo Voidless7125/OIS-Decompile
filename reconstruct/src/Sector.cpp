@@ -310,7 +310,7 @@ StellarObject * Sector::getStellarObjectNear()
   float local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005c489c;
@@ -341,7 +341,7 @@ LAB_0052121c:
         if (pSVar5 != (StellarObject *)0x0) {
           local_30 = (float)*(double *)(pSVar5 + 0x20);
           local_2c = (float)*(double *)(pSVar5 + 0x28);
-          _local_8 = CONCAT31(uStack_7,2);
+          local_8 = CONCAT31(uStack_7,2);
           bVar1 = true;
           local_14 = 1.4013e-45;
           fVar6 = ((Vec2 *)&local_30)->getDistanceSq(*(Vec2 *)&stack0x00000004);

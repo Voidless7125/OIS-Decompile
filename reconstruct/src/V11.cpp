@@ -1540,7 +1540,7 @@ LAB_004c9b7d:
           local_14 = 6;
           uStack_148 = 0x4c9d06;
           local_c4 = (AnimationFrames *)new ((void *)(pSVar8)) Ship();
-          _local_14 = CONCAT31(uStack_13,5);
+          local_14 = CONCAT31(uStack_13,5);
           local_bc = (Contract *)local_c4;
           pNVar14 = ghidra::any_singleton();
           pbVar15 = *(std::string **)(pNVar14 + 0x88);
@@ -1558,7 +1558,7 @@ LAB_004c9b7d:
                     ((std::string *)&stack0xfffffedc,(std::string *)local_84);
           local_14 = 9;
           pNVar14 = ghidra::any_singleton();
-          _local_14 = CONCAT31(uStack_13,5);
+          local_14 = CONCAT31(uStack_13,5);
           (pNVar14)->addRego();
           ghidra::str::ctor
                     ((std::string *)&stack0xfffffedc,(std::string *)local_9c);

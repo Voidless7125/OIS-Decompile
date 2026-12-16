@@ -279,7 +279,7 @@ Widget::Widget(Widget * param_1)
   Widget *pWVar7;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005bab1f;
@@ -447,7 +447,7 @@ Widget::Widget(Widget * param_1)
       *(undefined4 *)(param_1 + 0x154) = 0;
     }
   }
-  _local_8 = CONCAT31(uStack_7,0x11);
+  local_8 = CONCAT31(uStack_7,0x11);
   *(undefined4 *)((char *)this + 0x158) = *(undefined4 *)(param_1 + 0x158);
   *(undefined4 *)((char *)this + 0x15c) = *(undefined4 *)(param_1 + 0x15c);
   *(undefined4 *)((char *)this + 0x160) = *(undefined4 *)(param_1 + 0x160);

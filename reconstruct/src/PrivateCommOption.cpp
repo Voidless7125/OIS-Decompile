@@ -19,7 +19,7 @@ PrivateCommOption::PrivateCommOption(undefined4 param_1, undefined4 param_2, voi
   undefined4 uStack_30;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b40da;
@@ -39,7 +39,7 @@ PrivateCommOption::PrivateCommOption(undefined4 param_1, undefined4 param_2, voi
   *(undefined4 *)((char *)this + 0x7c) = 0xf;
   ((char *)this)[0x68] = (byte)0x0;
   *(undefined4 *)((char *)this + 0xa4) = 0;
-  _local_8 = CONCAT31(uStack_7,6);
+  local_8 = CONCAT31(uStack_7,6);
   ghidra::str::ctor(abStack_3c,(std::string *)&stack0x00000024);
   setExistFunction(this);
   if (0xf < in_stack_00000020) {
@@ -310,7 +310,7 @@ PrivateCommOption::PrivateCommOption(PrivateCommOption * param_1)
   undefined4 uVar6;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b4adc;
@@ -392,7 +392,7 @@ PrivateCommOption::PrivateCommOption(PrivateCommOption * param_1)
     if (pPVar1 == param_1 + 0x80) {
       uVar6 = (**(code **)(*(int *)pPVar1 + 4))((char *)this + 0x80);
       *(undefined4 *)((char *)this + 0xa4) = uVar6;
-      _local_8 = CONCAT31(uStack_7,7);
+      local_8 = CONCAT31(uStack_7,7);
       pPVar1 = *(PrivateCommOption **)(param_1 + 0xa4);
       if (pPVar1 == (PrivateCommOption *)0x0) {
         // [seh] ExceptionList = local_10;
