@@ -592,7 +592,6 @@ LAB_00537220:
 std::string * Room::getObjectTooltipText(undefined4 param_1, std::string * param_2, float param_3, float param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;

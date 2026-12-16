@@ -8,7 +8,6 @@
 void V8::loadStats(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::lib::_Tree_t *this_;
   _iobuf *p_Var1;
@@ -125,7 +124,6 @@ void V8::loadStats(_iobuf * param_1)
 Bounty * V8::readBounty(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   word *this_;
   int iVar1;
@@ -590,7 +588,6 @@ Contract * V8::readContract(_iobuf * param_1)
 void V8::loadSpaceStationStates(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   Contract *this_;
@@ -801,7 +798,6 @@ LAB_004c4ab4:
 void V8::loadEmails(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff64[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1266,7 +1262,6 @@ LAB_004c5705:
 void V8::loadShips(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff24[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff0c[1] = {0};  // [pseudo] address of an unnamed stack slot

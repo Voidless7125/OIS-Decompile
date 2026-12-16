@@ -3289,7 +3289,6 @@ LAB_00532266:
 bool PresentationInterface::doToggleRoomObject(Ship * param_1, double param_2, double param_3, double param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int *piVar1;
   RoomObject *this_;
   bool bVar2;

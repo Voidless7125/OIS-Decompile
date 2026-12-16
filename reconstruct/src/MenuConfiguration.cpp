@@ -8,7 +8,6 @@
 void MenuConfiguration::configureMenus()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff30[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -983,7 +982,6 @@ bool MenuConfiguration::saveSlotIsSelected(void * param_1)
 void MenuConfiguration::updateWithSaveSlots(Menu * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   MetaGameAction **ppMVar1;
   bool bVar2;
   SaveHandler *this_;
@@ -1086,7 +1084,6 @@ void MenuConfiguration::updateWithSaveSlots(Menu * param_1)
 void MenuConfiguration::updateWithMultiplayerOptions(Menu * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   MetaGameAction **ppMVar1;
   Menu *pMVar2;
   NetworkClient *pNVar3;
@@ -1190,7 +1187,6 @@ void MenuConfiguration::updateWithMultiplayerOptions(Menu * param_1)
 void MenuConfiguration::updateWithSinglePlayerScenarioCategories(Menu * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   int iVar2;
   char *pcVar3;

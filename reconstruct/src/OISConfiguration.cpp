@@ -8,7 +8,6 @@
 void OISConfiguration::configure()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   Resolution *pRVar1;
   NetworkServer *this_;
@@ -510,7 +509,6 @@ LAB_004b0f2f:
 void OISConfiguration::load()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffdf0c[1] = {0};  // [pseudo] address of an unnamed stack slot
   InputConfiguration IVar1;

@@ -1918,7 +1918,6 @@ LAB_004ef2f9:
 void ShipTextData::getEngModuleRepair(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined1 uVar1;
   uint uVar2;
@@ -2865,7 +2864,6 @@ void ShipTextData::getEngModuleData(Ship * param_1, int param_2)
 void ShipTextData::getEngineeringSummary(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SystemManager *this_;
   char cVar1;
@@ -3257,7 +3255,6 @@ void ShipTextData::getStealthRating(Ship * param_1, int param_2)
 void ShipTextData::getTubeSummary(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   Weapon *this_;
@@ -3562,7 +3559,6 @@ LAB_004f12c1:
 void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   Weapon *this_;
@@ -4781,7 +4777,6 @@ LAB_004f29ae:
 void ShipTextData::getDockingProcessString(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   MetaGameAction **ppMVar2;
@@ -4947,7 +4942,6 @@ LAB_004f2cd6:
 void ShipTextData::getUndockingProcessString(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   MetaGameAction **ppMVar2;
@@ -6171,7 +6165,6 @@ Ship * ShipTextData::getCommsModel(Ship * param_1, int param_2)
 Ship * ShipTextData::getCommsEmailState(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   EmailManager *pEVar1;
   EmailManager *this_;
   int iVar2;
@@ -6420,7 +6413,6 @@ void ShipTextData::getMooredObjectState(Ship * param_1, int param_2)
 void ShipTextData::getMooredCargoState(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   int iVar2;
@@ -6646,7 +6638,6 @@ LAB_004f4a1f:
 void ShipTextData::getShipCargoState(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   int iVar2;
@@ -6863,7 +6854,6 @@ LAB_004f4d63:
 void ShipTextData::getShipCargoDetails(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   CargoHold *this_;
@@ -7104,7 +7094,6 @@ void ShipTextData::getShipCargoDetails(Ship * param_1, int param_2)
 void ShipTextData::getDepotState(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
   ShipModule *this_;
@@ -7779,7 +7768,6 @@ void ShipTextData::getCassandraDockingBay(Ship * param_1, int param_2)
 void ShipTextData::getMooredCargoDetails(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   CargoHold *this_;
   int iVar1;
@@ -8203,7 +8191,6 @@ LAB_004f65cf:
 void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SensorData *this_;
   int iVar1;
@@ -9811,7 +9798,6 @@ Ship * ShipTextData::getTabletSummary(Ship * param_1, int param_2)
 Ship * ShipTextData::getTabletTranslate(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TabletManager *this_;
   
   if (param_2 == 0) {
@@ -9867,7 +9853,6 @@ Ship * ShipTextData::getOmegaTabletHeader(Ship * param_1, int param_2)
 Ship * ShipTextData::getCargoViewText(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -9901,7 +9886,6 @@ Ship * ShipTextData::getCargoViewText(Ship * param_1, int param_2)
 Ship * ShipTextData::getEmailStateText(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   EmailManager *this_;
   
   if (param_2 == 0) {
@@ -9921,7 +9905,6 @@ Ship * ShipTextData::getEmailStateText(Ship * param_1, int param_2)
 Ship * ShipTextData::getPlayerNote(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   NotesManager *this_;
   
   if (param_2 == 0) {
@@ -9999,7 +9982,6 @@ Ship * ShipTextData::getOmegaTabletFooter(Ship * param_1, int param_2)
 Ship * ShipTextData::getShopStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   TradeEngine *in_ECX;
   TradeEngine *extraout_ECX;
@@ -10036,7 +10018,6 @@ Ship * ShipTextData::getShopStr(Ship * param_1, int param_2)
 Ship * ShipTextData::getTradeStrBottom(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   TradeEngine *pTVar2;
   TradeEngine *this_;
@@ -10087,7 +10068,6 @@ Ship * ShipTextData::getTradeStrBottom(Ship * param_1, int param_2)
 Ship * ShipTextData::getTradeStrTop(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10121,7 +10101,6 @@ Ship * ShipTextData::getTradeStrTop(Ship * param_1, int param_2)
 Ship * ShipTextData::getTradeStrFull(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   int in_stack_0000000c;
   char *pcVar1;
@@ -10165,7 +10144,6 @@ LAB_004f90b2:
 Ship * ShipTextData::getTradeCommodityIcon(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10199,7 +10177,6 @@ Ship * ShipTextData::getTradeCommodityIcon(Ship * param_1, int param_2)
 Ship * ShipTextData::getCompanyStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10233,7 +10210,6 @@ Ship * ShipTextData::getCompanyStr(Ship * param_1, int param_2)
 Ship * ShipTextData::getLoanStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10267,7 +10243,6 @@ Ship * ShipTextData::getLoanStr(Ship * param_1, int param_2)
 Ship * ShipTextData::getContractStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10301,7 +10276,6 @@ Ship * ShipTextData::getContractStr(Ship * param_1, int param_2)
 Ship * ShipTextData::getBountyStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10335,7 +10309,6 @@ Ship * ShipTextData::getBountyStr(Ship * param_1, int param_2)
 Ship * ShipTextData::getPassengerInfo(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10369,7 +10342,6 @@ Ship * ShipTextData::getPassengerInfo(Ship * param_1, int param_2)
 Ship * ShipTextData::getMechanicStatusStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   TradeEngine *in_ECX;
   TradeEngine *extraout_ECX;
@@ -10406,7 +10378,6 @@ Ship * ShipTextData::getMechanicStatusStr(Ship * param_1, int param_2)
 Ship * ShipTextData::getMechanicPodStatusStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10440,7 +10411,6 @@ Ship * ShipTextData::getMechanicPodStatusStr(Ship * param_1, int param_2)
 Ship * ShipTextData::getMechanicModuleStatusStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10474,7 +10444,6 @@ Ship * ShipTextData::getMechanicModuleStatusStr(Ship * param_1, int param_2)
 Ship * ShipTextData::getMechanicHullSectionStatusStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10508,7 +10477,6 @@ Ship * ShipTextData::getMechanicHullSectionStatusStr(Ship * param_1, int param_2
 Ship * ShipTextData::getMechanicArmamentStatusStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10542,7 +10510,6 @@ Ship * ShipTextData::getMechanicArmamentStatusStr(Ship * param_1, int param_2)
 Ship * ShipTextData::getSelectedPodIcon(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   int iVar2;
   TradeEngine *this_;
@@ -10620,7 +10587,6 @@ LAB_004f9980:
 Ship * ShipTextData::getShipSelectedText(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10979,7 +10945,6 @@ void ShipTextData::getLogStr(Ship * param_1, int param_2)
 void ShipTextData::getSelectedScenarioStr(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;

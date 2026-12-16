@@ -2563,7 +2563,6 @@ bool ShipData::checkIsInStableOrbit(int param_1, undefined4 param_2, void * para
 bool ShipData::checkCanRepairHullAtDepot(Ship * param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   int iVar2;
   ShipMechanics *extraout_ECX;
@@ -2624,7 +2623,6 @@ LAB_004cda13:
 bool ShipData::checkCannotRepairHullAtDepot(Ship * param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   int iVar2;
   ShipMechanics *extraout_ECX;
@@ -2685,7 +2683,6 @@ LAB_004cdb03:
 bool ShipData::checkCanRepairModulesAtDepot(Ship * param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   int iVar2;
   ShipMechanics *extraout_ECX;
@@ -2746,7 +2743,6 @@ LAB_004cdbf1:
 bool ShipData::checkCannotRepairModulesAtDepot(Ship * param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   int iVar2;
   ShipMechanics *extraout_ECX;
@@ -2807,7 +2803,6 @@ LAB_004cdce1:
 bool ShipData::checkCanRearmAtDepot(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   bool bVar1;
   int iVar2;
@@ -2894,7 +2889,6 @@ LAB_004cde43:
 bool ShipData::checkCannotRearmAtDepot(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   bool bVar1;
   int iVar2;
@@ -3358,7 +3352,6 @@ LAB_004ce5a6:
 bool ShipData::checkCannotGetUndockingPermission(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SpaceStation *this_;
   bool bVar1;
   int iVar2;
@@ -6297,7 +6290,6 @@ bool ShipData::checkModuleCommsConnected(int param_1, undefined4 param_2, void *
 bool ShipData::checkModuleBatt1Undamaged(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SystemManager *this_;
   char cVar1;
@@ -6352,7 +6344,6 @@ LAB_004d119e:
 bool ShipData::checkModuleBatt1Damaged(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SystemManager *this_;
   char cVar1;
@@ -6410,7 +6401,6 @@ LAB_004d125d:
 bool ShipData::checkModuleBatt1Destroyed(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SystemManager *this_;
   char cVar1;
@@ -6465,7 +6455,6 @@ LAB_004d130e:
 bool ShipData::checkModuleBatt1Connected(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SystemManager *this_;
   ShipModule *pSVar1;
   void *pvVar2;
@@ -6507,7 +6496,6 @@ LAB_004d1391:
 bool ShipData::checkModuleBatt2Undamaged(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SystemManager *this_;
   char cVar1;
@@ -6562,7 +6550,6 @@ LAB_004d142e:
 bool ShipData::checkModuleBatt3Undamaged(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SystemManager *this_;
   char cVar1;
@@ -6617,7 +6604,6 @@ LAB_004d14de:
 bool ShipData::checkModuleBatt3Damaged(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SystemManager *this_;
   char cVar1;
@@ -6675,7 +6661,6 @@ LAB_004d159d:
 bool ShipData::checkModuleBatt3Destroyed(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SystemManager *this_;
   char cVar1;
@@ -6730,7 +6715,6 @@ LAB_004d164e:
 bool ShipData::checkModuleBatt3Connected(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SystemManager *this_;
   ShipModule *pSVar1;
   void *pvVar2;
@@ -9321,7 +9305,6 @@ LAB_004d3b56:
 bool ShipData::checkPwrCurrentModuleOn(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SystemManager *this_;
   int iVar1;
   uint uVar2;
@@ -9374,7 +9357,6 @@ LAB_004d3bd6:
 bool ShipData::checkPwrCurrentModuleOff(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   SystemManager *this_;
   ShipModule *pSVar2;
@@ -9418,7 +9400,6 @@ bool ShipData::checkPwrCurrentModuleOff(int param_1, undefined4 param_2, void * 
 bool ShipData::checkPwrCurrentModuleEmconOn(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SystemManager *this_;
   int iVar1;
   uint uVar2;
@@ -9471,7 +9452,6 @@ LAB_004d3ce6:
 bool ShipData::checkPwrCurrentModuleEmconOff(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   SystemManager *this_;
   ShipModule *pSVar2;
@@ -9515,7 +9495,6 @@ bool ShipData::checkPwrCurrentModuleEmconOff(int param_1, undefined4 param_2, vo
 bool ShipData::checkPwrCanRaisePriority(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SystemManager *this_;
   ShipModule *pSVar1;
   uint uVar2;
@@ -9573,7 +9552,6 @@ LAB_004d3e0e:
 bool ShipData::checkPwrCanLowerPriority(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SystemManager *this_;
   ShipModule *pSVar1;
   int *piVar2;
@@ -10409,7 +10387,6 @@ LAB_004d4ade:
 bool ShipData::checkHasPurchase(int param_1, int param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -10456,7 +10433,6 @@ bool ShipData::checkHasPurchase(int param_1, int param_2, void * param_3)
 bool ShipData::checkValidPurchase(int param_1, Shop param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -10564,7 +10540,6 @@ LAB_004d4d6c:
 bool ShipData::checkHasSale(int param_1, int param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -10611,7 +10586,6 @@ bool ShipData::checkHasSale(int param_1, int param_2, void * param_3)
 bool ShipData::checkValidSale(int param_1, Shop param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -10780,7 +10754,6 @@ LAB_004d5109:
 bool ShipData::checkCommerceAtMenu(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -10827,7 +10800,6 @@ bool ShipData::checkCommerceAtMenu(int param_1, undefined4 param_2, void * param
 bool ShipData::checkCommerceNotAtMenu(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -10874,7 +10846,6 @@ bool ShipData::checkCommerceNotAtMenu(int param_1, undefined4 param_2, void * pa
 bool ShipData::checkCommerceMenuIs(int param_1, int param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -10921,7 +10892,6 @@ bool ShipData::checkCommerceMenuIs(int param_1, int param_2, void * param_3)
 bool ShipData::checkCommerceTermCanPurchaseLicense(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -10969,7 +10939,6 @@ bool ShipData::checkCommerceTermCanPurchaseLicense(int param_1, undefined4 param
 bool ShipData::checkCommerceTermCannotPurchaseLicense(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   undefined4 *puVar1;
   TradeEngine *this_;
   FictionData *pFVar2;
@@ -11046,7 +11015,6 @@ LAB_004d550a:
 bool ShipData::checkCommerceTermLoanGiverSelected(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -11096,7 +11064,6 @@ LAB_004d55d1:
 bool ShipData::checkCommerceTermLoanGiverNotSelected(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -11146,7 +11113,6 @@ LAB_004d5691:
 bool ShipData::checkCommerceTermRepayingLoan(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -11193,7 +11159,6 @@ bool ShipData::checkCommerceTermRepayingLoan(int param_1, undefined4 param_2, vo
 bool ShipData::checkCommerceTermCanDeliverContract(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -11241,7 +11206,6 @@ bool ShipData::checkCommerceTermCanDeliverContract(int param_1, undefined4 param
 bool ShipData::checkCommerceTermCannotDeliverContract(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
   int iVar2;
@@ -11320,7 +11284,6 @@ LAB_004d5961:
 bool ShipData::checkCommerceTermCanTakeContract(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -11438,7 +11401,6 @@ bool ShipData::checkCommerceTermCannotTakeContract(int param_1, undefined4 param
 bool ShipData::checkCommerceTermCanTakePassenger(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   GameLogic *in_ECX;
@@ -11503,7 +11465,6 @@ bool ShipData::checkCommerceTermCanTakePassenger(int param_1, undefined4 param_2
 bool ShipData::checkCommerceTermCannotTakePassenger(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   GameLogic *in_ECX;
@@ -11567,7 +11528,6 @@ bool ShipData::checkCommerceTermCannotTakePassenger(int param_1, undefined4 para
 bool ShipData::checkCommerceTermCanTakeBounty(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -11619,7 +11579,6 @@ bool ShipData::checkCommerceTermCanTakeBounty(int param_1, undefined4 param_2, v
 bool ShipData::checkCommerceTermCannotTakeBounty(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -11671,7 +11630,6 @@ bool ShipData::checkCommerceTermCannotTakeBounty(int param_1, undefined4 param_2
 bool ShipData::checkCommerceTermLoanValid(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -11719,7 +11677,6 @@ bool ShipData::checkCommerceTermLoanValid(int param_1, undefined4 param_2, void 
 bool ShipData::checkCommerceTermLoanInvalid(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   undefined4 *puVar1;
   TradeEngine *pTVar2;
   FictionData *pFVar3;
@@ -11816,7 +11773,6 @@ LAB_004d6075:
 bool ShipData::checkCommerceTermRepaymentValid(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -11864,7 +11820,6 @@ bool ShipData::checkCommerceTermRepaymentValid(int param_1, undefined4 param_2, 
 bool ShipData::checkCommerceTermRepaymentInvalid(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *pTVar1;
   FictionData *this_;
   Faction *pFVar2;
@@ -11946,7 +11901,6 @@ LAB_004d628c:
 bool ShipData::checkWireVisible(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -11993,7 +11947,6 @@ bool ShipData::checkWireVisible(int param_1, undefined4 param_2, void * param_3)
 bool ShipData::checkMechanicAtMenu(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12040,7 +11993,6 @@ bool ShipData::checkMechanicAtMenu(int param_1, undefined4 param_2, void * param
 bool ShipData::checkMechanicAt(int param_1, int param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12241,7 +12193,6 @@ LAB_004d674f:
 bool ShipData::checkMechanicCanBuyPod(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12294,7 +12245,6 @@ LAB_004d6838:
 bool ShipData::checkMechanicCannotBuyPod(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12350,7 +12300,6 @@ LAB_004d691b:
 bool ShipData::checkMechanicCanSellPod(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12402,7 +12351,6 @@ LAB_004d69fb:
 bool ShipData::checkMechanicCannotSellPod(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12453,7 +12401,6 @@ LAB_004d6ada:
 bool ShipData::checkMechanicCanUpgradePod(int param_1, int param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -12500,7 +12447,6 @@ bool ShipData::checkMechanicCanUpgradePod(int param_1, int param_2, void * param
 bool ShipData::checkMechanicCannotUpgradePod(int param_1, GoodContainmentOption param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   CargoPod *this_;
   GameData *pGVar1;
   bool bVar2;
@@ -12569,7 +12515,6 @@ LAB_004d6cb1:
 bool ShipData::checkMechanicCanBuyModule(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -12617,7 +12562,6 @@ bool ShipData::checkMechanicCanBuyModule(int param_1, undefined4 param_2, void *
 bool ShipData::checkMechanicCannotBuyModule(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   undefined4 *puVar1;
   bool bVar2;
   TradeEngine *this_;
@@ -12689,7 +12633,6 @@ bool ShipData::checkMechanicCannotBuyModule(int param_1, undefined4 param_2, voi
 bool ShipData::checkMechanicCanSellModule(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12746,7 +12689,6 @@ bool ShipData::checkMechanicCanSellModule(int param_1, undefined4 param_2, void 
 bool ShipData::checkMechanicCannotSellModule(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12786,7 +12728,6 @@ bool ShipData::checkMechanicCannotSellModule(int param_1, undefined4 param_2, vo
 bool ShipData::checkBuyingModules(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12835,7 +12776,6 @@ LAB_004d70c0:
 bool ShipData::checkShipCanBuy(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -12943,7 +12883,6 @@ LAB_004d729d:
 bool ShipData::checkMechanicCanBuyArmament(Ship * param_1, int param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -13088,7 +13027,6 @@ LAB_004d7509:
 bool ShipData::checkMechanicCanSellArmament(Ship * param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   int in_ECX;
@@ -14193,7 +14131,6 @@ bool ShipData::checkMooredWreckHasNotUnclampedCargo(int param_1, undefined4 para
 bool ShipData::checkCanBoardBrokerShip(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -14243,7 +14180,6 @@ LAB_004d8921:
 bool ShipData::checkCannotBoardBrokerShip(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -14296,7 +14232,6 @@ bool ShipData::checkCannotBoardBrokerShip(int param_1, undefined4 param_2, void 
 bool ShipData::checkIsViewingSelectedShip(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -14346,7 +14281,6 @@ LAB_004d8aa2:
 bool ShipData::checkIsNotViewingSelectedShip(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -14396,7 +14330,6 @@ LAB_004d8b62:
 bool ShipData::checkHasEmailsToDownload(int param_1, undefined4 param_2, void * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   EmailManager *this_;
   int iVar1;
   void *pvVar2;

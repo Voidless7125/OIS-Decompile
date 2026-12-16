@@ -114,7 +114,6 @@ LAB_004bc1ae:
 void V10::loadSpaceStationStates(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   Contract *this_;

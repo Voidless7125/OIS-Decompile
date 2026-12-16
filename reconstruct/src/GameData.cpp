@@ -806,7 +806,6 @@ LAB_004a76b0:
 Room * GameData::getRoom(undefined4 param_1, void * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   GameData *pGVar1;
   bool bVar2;
   Structure *this_;

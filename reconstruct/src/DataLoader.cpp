@@ -652,7 +652,6 @@ LAB_0043f263:
 bool DataLoader::loadInfoArticle(void * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_;
   std::string *this_00;
@@ -1601,7 +1600,6 @@ void DataLoader::loadAllChatter()
 void DataLoader::createSector()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   int iVar2;
@@ -2903,7 +2901,6 @@ LAB_0044148d:
 void DataLoader::createGameState()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   GameData *pGVar2;
@@ -3317,7 +3314,6 @@ LAB_00441fb1:
 void DataLoader::createJunkSpawn()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_;
   MetaGameAction **ppMVar1;
@@ -3643,7 +3639,6 @@ LAB_0044293c:
 void DataLoader::createPlanet()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   char *pcVar2;
@@ -4145,7 +4140,6 @@ LAB_004434dc:
 void DataLoader::createTextMarker()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   GameData *pGVar2;
@@ -6481,7 +6475,6 @@ LAB_004452f2:
 void DataLoader::createPassenger(void * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
   AnimationFrames **ppAVar2;
@@ -9169,7 +9162,6 @@ LAB_00448d4f:
 void DataLoader::createNavpoint()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_;
   char *pcVar1;
@@ -9697,7 +9689,6 @@ LAB_00449e21:
 void DataLoader::createStar()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   char *pcVar2;
@@ -12251,7 +12242,6 @@ void DataLoader::createHazard()
 void DataLoader::createGood()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_;
   int iVar1;
@@ -12687,7 +12677,6 @@ LAB_0044d83b:
 void DataLoader::createTradeLocation()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
   AnimationFrames **ppAVar2;
@@ -13968,7 +13957,6 @@ LAB_0044fab4:
 void DataLoader::addDockingElement(void * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   uint uVar2;
@@ -14332,7 +14320,6 @@ void DataLoader::addHullStrengthElement(std::string * param_1, int param_2)
 void DataLoader::createShipClass()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff44[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff3c[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -16429,7 +16416,6 @@ void DataLoader::addComponentInterfaceLine(void * param_1)
 void DataLoader::createComponentInterface()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   int iVar2;
@@ -18087,7 +18073,6 @@ void DataLoader::addCharacterOverlay(void * param_1)
 void DataLoader::addCharacterComponent(void * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   AnimationFrames **ppAVar1;
   std::string *this_;
   OverlaySegment OVar2;
@@ -18415,7 +18400,6 @@ LAB_00455371:
 void DataLoader::createTrack()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_;
   AnimationFrames **ppAVar1;
@@ -26783,7 +26767,6 @@ LAB_0045e591:
 void DataLoader::createWeaponClass()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   int iVar2;
@@ -30402,7 +30385,6 @@ LAB_00463db8:
 void DataLoader::configureWidgetExistValues(std::string * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   word *this_;
   uint uVar1;
@@ -30853,7 +30835,6 @@ void DataLoader::configureTextDataForWidget(void * param_1)
 void DataLoader::createWidget(void * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffdc8[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -31728,7 +31709,6 @@ void DataLoader::checkAndCreateWidget(void * param_1)
 void DataLoader::createScreen()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   Rect *pRVar1;
   int iVar2;
@@ -32771,7 +32751,6 @@ LAB_00467681:
 void DataLoader::createScenario()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff28[1] = {0};  // [pseudo] address of an unnamed stack slot
   JumpPoint *pJVar1;
@@ -34398,7 +34377,6 @@ void DataLoader::createNavMarker()
 void DataLoader::addShipDestination(void ** param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   void **ppvVar2;
@@ -34625,7 +34603,6 @@ LAB_0046af4f:
 void DataLoader::createShip()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   undefined1 uVar2;
@@ -36513,7 +36490,6 @@ LAB_0046dda4:
 void DataLoader::createTimedFlags()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
   int iVar2;
@@ -36999,7 +36975,6 @@ LAB_0046e587:
 void DataLoader::createTimedFlag()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
   int iVar2;
@@ -39125,7 +39100,6 @@ LAB_0046f849:
 void DataLoader::createDraftSet()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_;
   MetaGameAction **ppMVar1;
@@ -39477,7 +39451,6 @@ LAB_00471bf1:
 void DataLoader::createDraft()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff6c[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
@@ -42112,7 +42085,6 @@ LAB_00474648:
 void DataLoader::createFaction()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_;
   MetaGameAction **ppMVar1;
@@ -44612,7 +44584,6 @@ void DataLoader::createRoom()
 void DataLoader::createRoomObject()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffdf4[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined1 uVar1;

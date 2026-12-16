@@ -187,7 +187,6 @@ LAB_0055e44c:
 UIText * UIText::create(undefined1 param_1, void * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   UIText *pUVar1;
   Ref *this_;
   undefined4 in_ECX;
@@ -245,7 +244,6 @@ UIText * UIText::create(undefined1 param_1, void * param_2)
 UIText * UIText::create(void * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   UIText *pUVar1;
   Ref *this_;
   undefined1 in_CL;
@@ -596,7 +594,6 @@ void UIText::cleanupRender()
 int UIText::generateLines(undefined4 * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_;

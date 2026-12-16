@@ -744,7 +744,6 @@ LAB_004baa21:
 void V12::saveFlags(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   FlagManager *pFVar2;
   std::string *pbVar3;
@@ -1294,7 +1293,6 @@ void V12::writeBounty(_iobuf * param_1, Bounty * param_2)
 void V12::saveSpaceStationStates(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff8c[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
@@ -1537,7 +1535,6 @@ void V12::saveSpaceStationStates(_iobuf * param_1)
 void V12::loadSpaceStationStates(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
@@ -2059,7 +2056,6 @@ void V12::writeCargo(_iobuf * param_1, CargoHold * param_2)
 CargoHold * V12::readCargo(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_;

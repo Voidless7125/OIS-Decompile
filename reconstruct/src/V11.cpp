@@ -339,7 +339,6 @@ Contract * V11::readContract(_iobuf * param_1)
 void V11::loadPassenger(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   PassengerInstance *this_;

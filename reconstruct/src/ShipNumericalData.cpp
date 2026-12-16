@@ -292,7 +292,6 @@ double ShipNumericalData::getPowerGeneration(Ship * param_1, int param_2)
 double ShipNumericalData::getPowerGenerationPercent(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SystemManager *this_;
   int iVar1;
   int *piVar2;
@@ -344,7 +343,6 @@ double ShipNumericalData::getPowerDrain(Ship * param_1, int param_2)
 double ShipNumericalData::getPowerDrainPercent(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   SystemManager *this_;
   uint uVar2;
@@ -820,7 +818,6 @@ double ShipNumericalData::getGrappleArmPercentage(Ship * param_1, int param_2)
 double ShipNumericalData::getHackPercentage(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   bool bVar2;
@@ -859,7 +856,6 @@ double ShipNumericalData::getHackPercentage(Ship * param_1, int param_2)
 double ShipNumericalData::getPendingEmails(Ship * param_1, int param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   EmailManager *this_;
   int iVar1;
   

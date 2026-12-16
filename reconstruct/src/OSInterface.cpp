@@ -451,7 +451,6 @@ void OSInterface::getSaveDirectory()
 void OSInterface::listFiles(void * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_;
   bool bVar1;

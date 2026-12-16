@@ -81,7 +81,6 @@ bool ShipInterface::doBurnMainEngine(Ship * param_1, int param_2, int param_3, i
 bool ShipInterface::doStopMainEngine(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   SoundEngine *this_;
   bool bVar2;
@@ -160,7 +159,6 @@ bool ShipInterface::doToggleMainEngine(Ship * param_1, int param_2, int param_3,
 bool ShipInterface::doCancelAP(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   FlagManager *pFVar2;
   SoundEngine *this_;
@@ -224,7 +222,6 @@ bool ShipInterface::doCancelAP(Ship * param_1, int param_2, int param_3, int par
 bool ShipInterface::doClearCourse(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *this_00;
   Ship *pSVar1;
@@ -269,7 +266,6 @@ bool ShipInterface::doClearCourse(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doRemoveLastWaypoint(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   int iVar2;
   SoundEngine *this_;
@@ -303,7 +299,6 @@ bool ShipInterface::doRemoveLastWaypoint(Ship * param_1, int param_2, int param_
 bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff94[1] = {0};  // [pseudo] address of an unnamed stack slot
   SensorData *this_;
@@ -680,7 +675,6 @@ bool ShipInterface::doEngageCourse(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doFullStop(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xffffffc4[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char cVar2;
@@ -740,7 +734,6 @@ bool ShipInterface::doFullStop(Ship * param_1, int param_2, int param_3, int par
 bool ShipInterface::doRotateTo(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   LogSystem *extraout_ECX;
   LogSystem *extraout_ECX_00;
@@ -785,7 +778,6 @@ bool ShipInterface::doRotateTo(Ship * param_1, int param_2, int param_3, int par
 bool ShipInterface::doFireRCSCW(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   char cVar2;
@@ -874,7 +866,6 @@ bool ShipInterface::doFireRCSCW(Ship * param_1, int param_2, int param_3, int pa
 bool ShipInterface::doFireRCSCCW(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   char cVar2;
@@ -968,7 +959,6 @@ bool ShipInterface::doFireRCSCCW(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doStopRCS(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   LogSystem *extraout_ECX;
@@ -1049,7 +1039,6 @@ bool ShipInterface::doToggleEMCON(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doActiveEMCONMode(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   undefined4 in_emcon_mode = 0;  // [pseudo] register/stack value live on entry
   SoundEngine *pSVar1;
   PresentationInterface *this_;
@@ -1104,7 +1093,6 @@ bool ShipInterface::doActiveEMCONMode(Ship * param_1, int param_2, int param_3, 
 bool ShipInterface::doDeactivateEMCONMode(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   undefined4 in_emcon_mode = 0;  // [pseudo] register/stack value live on entry
   SoundEngine *pSVar1;
   PresentationInterface *this_;
@@ -1169,7 +1157,6 @@ bool ShipInterface::doDeactivateEMCONMode(Ship * param_1, int param_2, int param
 bool ShipInterface::doEnableLADAR(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -1194,7 +1181,6 @@ bool ShipInterface::doEnableLADAR(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doDisableLADAR(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -1241,7 +1227,6 @@ bool ShipInterface::doToggleLADAR(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doActivatePDS(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -1266,7 +1251,6 @@ bool ShipInterface::doActivatePDS(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doDectivatePDS(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -1313,7 +1297,6 @@ bool ShipInterface::doTogglePDS(Ship * param_1, int param_2, int param_3, int pa
 bool ShipInterface::doFireCM(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xffffffbc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
   char cVar2;
@@ -1401,7 +1384,6 @@ bool ShipInterface::doFireCM(Ship * param_1, int param_2, int param_3, int param
 bool ShipInterface::doMainDrivePowerIncrease(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int *piVar1;
   char cVar2;
   SoundEngine *this_;
@@ -1431,7 +1413,6 @@ bool ShipInterface::doMainDrivePowerIncrease(Ship * param_1, int param_2, int pa
 bool ShipInterface::doMainDrivePowerDecrease(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int *piVar1;
   char cVar2;
   SoundEngine *this_;
@@ -1461,7 +1442,6 @@ bool ShipInterface::doMainDrivePowerDecrease(Ship * param_1, int param_2, int pa
 bool ShipInterface::doPwrCurrentModulePowerIncrease(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int *piVar1;
   char cVar2;
   uint uVar3;
@@ -1506,7 +1486,6 @@ bool ShipInterface::doPwrCurrentModulePowerIncrease(Ship * param_1, int param_2,
 bool ShipInterface::doPwrCurrentModulePowerDecrease(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int *piVar1;
   char cVar2;
   uint uVar3;
@@ -1551,7 +1530,6 @@ bool ShipInterface::doPwrCurrentModulePowerDecrease(Ship * param_1, int param_2,
 bool ShipInterface::doEngConnectCurrentModule(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   uint uVar1;
   SoundEngine *pSVar2;
@@ -1602,7 +1580,6 @@ bool ShipInterface::doEngConnectCurrentModule(Ship * param_1, int param_2, int p
 bool ShipInterface::doEngDisconnectCurrentModule(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   uint uVar1;
   SoundEngine *this_00;
@@ -1642,7 +1619,6 @@ bool ShipInterface::doEngDisconnectCurrentModule(Ship * param_1, int param_2, in
 bool ShipInterface::doEngOpenCurrentModule(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   uint uVar2;
   SoundEngine *this_;
@@ -1684,7 +1660,6 @@ bool ShipInterface::doEngOpenCurrentModule(Ship * param_1, int param_2, int para
 bool ShipInterface::doEngCloseCurrentModule(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *pSVar1;
   Sound SVar2;
@@ -1746,7 +1721,6 @@ bool ShipInterface::doEngRepairCurrentComponent(Ship * param_1, int param_2, int
 bool ShipInterface::doToggleMapMode(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Sound SVar1;
   
@@ -1781,7 +1755,6 @@ bool ShipInterface::doToggleMapMode(Ship * param_1, int param_2, int param_3, in
 bool ShipInterface::doTogglePwrCurrentModuleEmcon(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   int iVar2;
   SystemManager *this_;
@@ -1820,7 +1793,6 @@ LAB_004e0b54:
 bool ShipInterface::doTogglePwrCurrentModulePower(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   uint uVar1;
   int iVar2;
   SoundEngine *pSVar3;
@@ -2046,7 +2018,6 @@ LAB_004e0e25:
 bool ShipInterface::doPwrSelectModule(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   int iVar1;
   
@@ -2065,7 +2036,6 @@ bool ShipInterface::doPwrSelectModule(Ship * param_1, int param_2, int param_3, 
 bool ShipInterface::doEngSelectModule(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   int iVar1;
   
@@ -2509,7 +2479,6 @@ LAB_004e1531:
 bool ShipInterface::doSelectComponent(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   undefined4 *puVar2;
   SoundEngine *this_;
@@ -2544,7 +2513,6 @@ bool ShipInterface::doSelectComponent(Ship * param_1, int param_2, int param_3, 
 bool ShipInterface::doEngSelectComponent(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   int iVar2;
   int iVar3;
@@ -2624,7 +2592,6 @@ bool ShipInterface::doEngSelectComponent(Ship * param_1, int param_2, int param_
 bool ShipInterface::doEngToggleScrew(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   uint uVar2;
   int iVar3;
@@ -2666,7 +2633,6 @@ bool ShipInterface::doEngToggleScrew(Ship * param_1, int param_2, int param_3, i
 bool ShipInterface::doEngToggleShield(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   int iVar2;
   int iVar3;
@@ -2714,7 +2680,6 @@ bool ShipInterface::doAlterServerSetting(Ship * param_1, int param_2, int param_
 bool ShipInterface::doJmpSetJumpDestination(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   GameLogic *this_;
   LogSystem *this_00;
   char cVar1;
@@ -2785,7 +2750,6 @@ bool ShipInterface::doJmpSetJumpDestination(Ship * param_1, int param_2, int par
 bool ShipInterface::doJmpSpinUpJumpDrive(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xffffffec[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   char cVar2;
@@ -3104,7 +3068,6 @@ bool ShipInterface::doTutorialJump(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doTradeToMax(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   TradeEngine *this_;
   int iVar2;
@@ -3134,7 +3097,6 @@ bool ShipInterface::doTradeToMax(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doPerformTrade(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *pSVar1;
   TradeEngine *this_;
   Ship *pSVar2;
@@ -3173,7 +3135,6 @@ bool ShipInterface::doPerformTrade(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doCancelTrade(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   TradeEngine *this_;
   // [seh] void *local_10;
@@ -3201,7 +3162,6 @@ bool ShipInterface::doCancelTrade(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doCommerceBackToMenu(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   TradeEngine *this_00;
   Sound SVar1;
@@ -3233,7 +3193,6 @@ bool ShipInterface::doCommerceBackToMenu(Ship * param_1, int param_2, int param_
 bool ShipInterface::doCommerceGetLicense(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   SoundEngine *pSVar2;
@@ -3278,7 +3237,6 @@ bool ShipInterface::doCommerceGetLicense(Ship * param_1, int param_2, int param_
 bool ShipInterface::doCommerceTakeLoan(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   TradeEngine *this_00;
   Sound SVar1;
@@ -3311,7 +3269,6 @@ bool ShipInterface::doCommerceTakeLoan(Ship * param_1, int param_2, int param_3,
 bool ShipInterface::doCommerceRepayLoan(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   SoundEngine *pSVar2;
   TradeEngine *this_;
@@ -3361,7 +3318,6 @@ bool ShipInterface::doCommerceRepayLoan(Ship * param_1, int param_2, int param_3
 bool ShipInterface::doCommerceTakeContract(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xffffffc4[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   TradeEngine *pTVar2;
@@ -3499,7 +3455,6 @@ bool ShipInterface::doCommerceDeliverContract(Ship * param_1, int param_2, int p
 bool ShipInterface::doCommerceTakePassenger(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xffffffb0[1] = {0};  // [pseudo] address of an unnamed stack slot
   PassengerInstance *this_;
   void *pvVar1;
@@ -3613,7 +3568,6 @@ bool ShipInterface::doCommerceTakePassenger(Ship * param_1, int param_2, int par
 bool ShipInterface::doCommerceTakeBounty(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xffffffc4[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   TradeEngine *pTVar2;
@@ -3699,7 +3653,6 @@ bool ShipInterface::doCommerceTakeBounty(Ship * param_1, int param_2, int param_
 bool ShipInterface::doViewWire(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *pSVar1;
   TradeEngine *this_;
   Ship *pSVar2;
@@ -3742,7 +3695,6 @@ bool ShipInterface::doViewWire(Ship * param_1, int param_2, int param_3, int par
 bool ShipInterface::doDock(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   float fVar2;
@@ -3811,7 +3763,6 @@ bool ShipInterface::doDock(Ship * param_1, int param_2, int param_3, int param_4
 bool ShipInterface::doUndock(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   RoomObject *this_;
   int iVar1;
@@ -3892,7 +3843,6 @@ bool ShipInterface::doUndock(Ship * param_1, int param_2, int param_3, int param
 bool ShipInterface::doBreakOrbit(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *pSVar1;
   Sound SVar2;
@@ -3917,7 +3867,6 @@ bool ShipInterface::doBreakOrbit(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doChangeToStandardOrbit(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *pSVar1;
   Sound SVar2;
@@ -3945,7 +3894,6 @@ bool ShipInterface::doChangeToStandardOrbit(Ship * param_1, int param_2, int par
 bool ShipInterface::doChangeToHighOrbit(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *pSVar1;
   Sound SVar2;
@@ -3973,7 +3921,6 @@ bool ShipInterface::doChangeToHighOrbit(Ship * param_1, int param_2, int param_3
 bool ShipInterface::doChangeToPolarOrbit(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *pSVar1;
   Sound SVar2;
@@ -4001,7 +3948,6 @@ bool ShipInterface::doChangeToPolarOrbit(Ship * param_1, int param_2, int param_
 bool ShipInterface::doSpinUpWeapon(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   SoundEngine *this_;
@@ -4044,7 +3990,6 @@ bool ShipInterface::doSpinUpWeapon(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doPowerDownWeapon(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   char cVar2;
   SoundEngine *this_;
@@ -4273,7 +4218,6 @@ bool ShipInterface::doDisableWeapon(Ship * param_1, int param_2, int param_3, in
 bool ShipInterface::doSetWeaponTarget(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   float fVar1;
   double dVar2;
@@ -4527,7 +4471,6 @@ bool ShipInterface::doRequestDockingPermission(Ship * param_1, int param_2, int 
 bool ShipInterface::doRequestUndockingPermission(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xffffffc8[1] = {0};  // [pseudo] address of an unnamed stack slot
   SpaceStation *this_;
   bool bVar1;
@@ -4701,7 +4644,6 @@ bool ShipInterface::doRescindUndockingPermission(Ship * param_1, int param_2, in
 bool ShipInterface::doPayForJumpgate(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SpaceStation *pSVar1;
   std::string *this_;
   bool bVar2;
@@ -5224,7 +5166,6 @@ LAB_004e518b:
 bool ShipInterface::doActivateIFF(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *pSVar1;
   Sound SVar2;
@@ -5247,7 +5188,6 @@ bool ShipInterface::doActivateIFF(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doDeactivateIFF(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *pSVar1;
   Sound SVar2;
@@ -5269,7 +5209,6 @@ bool ShipInterface::doDeactivateIFF(Ship * param_1, int param_2, int param_3, in
 bool ShipInterface::doToggleIFF(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   SoundEngine *this_;
   
@@ -5293,7 +5232,6 @@ bool ShipInterface::doToggleIFF(Ship * param_1, int param_2, int param_3, int pa
 bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff9c[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
@@ -5435,7 +5373,6 @@ bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int pa
 bool ShipInterface::doTurnOffSOS(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *pSVar1;
   Sound SVar2;
@@ -5455,7 +5392,6 @@ bool ShipInterface::doTurnOffSOS(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doSetViewShip(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   SoundEngine *pSVar1;
   Sound SVar2;
@@ -5645,7 +5581,6 @@ LAB_004e58c7:
 bool ShipInterface::doCommunicateWithSelected(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   PrivateCommsManager *this_;
   PresentationInterface *this_00;
@@ -5688,7 +5623,6 @@ bool ShipInterface::doCommunicateWithSelected(Ship * param_1, int param_2, int p
 bool ShipInterface::doCommsSync(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   char cVar2;
   int iVar3;
@@ -5719,7 +5653,6 @@ bool ShipInterface::doCommsSync(Ship * param_1, int param_2, int param_3, int pa
 bool ShipInterface::doCommsTurnOnAuto(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -5747,7 +5680,6 @@ bool ShipInterface::doCommsTurnOnAuto(Ship * param_1, int param_2, int param_3, 
 bool ShipInterface::doCommsTurnOffAuto(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -5960,7 +5892,6 @@ bool ShipInterface::doMooredWreckDownloadData(Ship * param_1, int param_2, int p
 bool ShipInterface::doShipCargoDown(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -5988,7 +5919,6 @@ bool ShipInterface::doShipCargoDown(Ship * param_1, int param_2, int param_3, in
 bool ShipInterface::doShipCargoUp(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -6014,7 +5944,6 @@ bool ShipInterface::doShipCargoUp(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doMooredCargoDown(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   int iVar2;
   SoundEngine *this_;
@@ -6062,7 +5991,6 @@ bool ShipInterface::doMooredCargoDown(Ship * param_1, int param_2, int param_3, 
 bool ShipInterface::doMooredCargoUp(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   SoundEngine *this_;
   int iVar2;
@@ -6107,7 +6035,6 @@ bool ShipInterface::doMooredCargoUp(Ship * param_1, int param_2, int param_3, in
 bool ShipInterface::doJettisonCargo(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff7c[1] = {0};  // [pseudo] address of an unnamed stack slot
   ulonglong uVar1;
@@ -6319,7 +6246,6 @@ LAB_004e645f:
 bool ShipInterface::doMoveModule(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int *piVar1;
   SoundEngine *pSVar2;
   ShipModule *this_;
@@ -6488,7 +6414,6 @@ bool ShipInterface::doJettisonComponent(Ship * param_1, int param_2, int param_3
 bool ShipInterface::doJettisonAllCargo(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff90[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined8 uVar1;
@@ -6641,7 +6566,6 @@ bool ShipInterface::doJettisonAllCargo(Ship * param_1, int param_2, int param_3,
 bool ShipInterface::doTransferCargoFromShip(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   int iVar2;
   SoundEngine *this_;
@@ -6677,7 +6601,6 @@ bool ShipInterface::doTransferCargoFromShip(Ship * param_1, int param_2, int par
 bool ShipInterface::doTransferCargoFromMoored(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   int iVar2;
   SoundEngine *this_;
@@ -6842,7 +6765,6 @@ bool ShipInterface::doRepairHullAtDepot(Ship * param_1, int param_2, int param_3
 bool ShipInterface::doRepairModulesAtDepot(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   undefined4 *puVar1;
   ShipMechanics *pSVar2;
   bool bVar3;
@@ -6968,7 +6890,6 @@ bool ShipInterface::doRepairModulesAtDepot(Ship * param_1, int param_2, int para
 bool ShipInterface::doRearmAtDepot(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xffffffac[1] = {0};  // [pseudo] address of an unnamed stack slot
   ShipModule *this_;
   bool bVar1;
@@ -7304,7 +7225,6 @@ bool ShipInterface::doConnectModule(Ship * param_1, ShipModule * param_2)
 bool ShipInterface::doToggleReactor(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   SoundEngine *this_00;
@@ -7349,7 +7269,6 @@ bool ShipInterface::doToggleReactor(Ship * param_1, int param_2, int param_3, in
 bool ShipInterface::doDisconnectReactor(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   SoundEngine *this_00;
@@ -7414,7 +7333,6 @@ bool ShipInterface::doConnectReactor(Ship * param_1, int param_2, int param_3, i
 bool ShipInterface::doToggleHelm(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -7446,7 +7364,6 @@ bool ShipInterface::doToggleHelm(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doDisconnectHelm(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   SoundEngine *this_00;
@@ -7485,7 +7402,6 @@ bool ShipInterface::doConnectHelm(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doToggleRCS(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -7517,7 +7433,6 @@ bool ShipInterface::doToggleRCS(Ship * param_1, int param_2, int param_3, int pa
 bool ShipInterface::doDisconnectRCS(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   SoundEngine *this_00;
@@ -7556,7 +7471,6 @@ bool ShipInterface::doConnectRCS(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doToggleMainDrive(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -7588,7 +7502,6 @@ bool ShipInterface::doToggleMainDrive(Ship * param_1, int param_2, int param_3, 
 bool ShipInterface::doDisconnectMainDrive(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   SoundEngine *this_00;
@@ -7627,7 +7540,6 @@ bool ShipInterface::doConnectMainDrive(Ship * param_1, int param_2, int param_3,
 bool ShipInterface::doToggleComms(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -7659,7 +7571,6 @@ bool ShipInterface::doToggleComms(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doDisconnectComms(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   SoundEngine *this_00;
@@ -7698,7 +7609,6 @@ bool ShipInterface::doConnectComms(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doToggleWeap(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -7730,7 +7640,6 @@ bool ShipInterface::doToggleWeap(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doDisconnectWeap(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   SoundEngine *this_00;
@@ -7769,7 +7678,6 @@ bool ShipInterface::doConnectWeap(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doToggleJumpDrive(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -7801,7 +7709,6 @@ bool ShipInterface::doToggleJumpDrive(Ship * param_1, int param_2, int param_3, 
 bool ShipInterface::doDisconnectJumpDrive(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   SoundEngine *this_00;
@@ -7840,7 +7747,6 @@ bool ShipInterface::doConnectJumpDrive(Ship * param_1, int param_2, int param_3,
 bool ShipInterface::doToggleBatt1(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -7872,7 +7778,6 @@ bool ShipInterface::doToggleBatt1(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doDisconnectBatt1(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   ShipModule *this_;
   SoundEngine *this_00;
@@ -7915,7 +7820,6 @@ bool ShipInterface::doConnectBatt1(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doToggleBatt2(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -7947,7 +7851,6 @@ bool ShipInterface::doToggleBatt2(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doDisconnectBatt2(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   ShipModule *this_;
   SoundEngine *this_00;
@@ -7990,7 +7893,6 @@ bool ShipInterface::doConnectBatt2(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doToggleBatt3(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -8022,7 +7924,6 @@ bool ShipInterface::doToggleBatt3(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doDisconnectBatt3(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   ShipModule *this_;
   SoundEngine *this_00;
@@ -8065,7 +7966,6 @@ bool ShipInterface::doConnectBatt3(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doToggleNavCom(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -8097,7 +7997,6 @@ bool ShipInterface::doToggleNavCom(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doDisconnectNavCom(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   SoundEngine *this_00;
@@ -8136,7 +8035,6 @@ bool ShipInterface::doConnectNavCom(Ship * param_1, int param_2, int param_3, in
 bool ShipInterface::doToggleSensors(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   bool bVar2;
   ShipModule *this_;
@@ -8168,7 +8066,6 @@ bool ShipInterface::doToggleSensors(Ship * param_1, int param_2, int param_3, in
 bool ShipInterface::doDisconnectSensors(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   ShipModule *this_;
   char cVar1;
   SoundEngine *this_00;
@@ -8234,7 +8131,6 @@ bool ShipInterface::doTurnOnShip(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doTurnOffShip(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Sound SVar1;
   int iVar2;
@@ -8255,7 +8151,6 @@ bool ShipInterface::doTurnOffShip(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doSensorSelectDown(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   SensorManager *in_ECX;
   SensorManager *extraout_ECX;
@@ -8280,7 +8175,6 @@ bool ShipInterface::doSensorSelectDown(Ship * param_1, int param_2, int param_3,
 bool ShipInterface::doSensorSelectUp(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   SensorManager *in_ECX;
   SensorManager *extraout_ECX;
@@ -8305,7 +8199,6 @@ bool ShipInterface::doSensorSelectUp(Ship * param_1, int param_2, int param_3, i
 bool ShipInterface::doSensorSelectRight(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   Ship *pSVar1;
   SoundEngine *this_;
   SensorManager *extraout_ECX;
@@ -8338,7 +8231,6 @@ bool ShipInterface::doSensorSelectRight(Ship * param_1, int param_2, int param_3
 bool ShipInterface::doSensorSelectLeft(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   Ship *pSVar1;
   SoundEngine *this_;
   SensorManager *extraout_ECX;
@@ -8371,7 +8263,6 @@ bool ShipInterface::doSensorSelectLeft(Ship * param_1, int param_2, int param_3,
 bool ShipInterface::doSensorSetNavAndSensorLinked(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   Ship *pSVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -8395,7 +8286,6 @@ bool ShipInterface::doSensorSetNavAndSensorLinked(Ship * param_1, int param_2, i
 bool ShipInterface::doSensorUnsetNavAndSensorLinked(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   Ship *pSVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -8419,7 +8309,6 @@ bool ShipInterface::doSensorUnsetNavAndSensorLinked(Ship * param_1, int param_2,
 bool ShipInterface::doSensorSetHistoryLocked(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Sound SVar1;
   int iVar2;
@@ -8437,7 +8326,6 @@ bool ShipInterface::doSensorSetHistoryLocked(Ship * param_1, int param_2, int pa
 bool ShipInterface::doSensorUnsetHistoryLocked(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Sound SVar1;
   int iVar2;
@@ -8455,7 +8343,6 @@ bool ShipInterface::doSensorUnsetHistoryLocked(Ship * param_1, int param_2, int 
 bool ShipInterface::doSensorSetAuto(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   Ship *pSVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -8482,7 +8369,6 @@ bool ShipInterface::doSensorSetAuto(Ship * param_1, int param_2, int param_3, in
 bool ShipInterface::doSensorUnsetAuto(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   Ship *pSVar1;
   SoundEngine *this_;
   Sound SVar2;
@@ -8542,7 +8428,6 @@ bool ShipInterface::doSelectTube(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doDeselectTube(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *pSVar1;
   Sound SVar2;
@@ -8562,7 +8447,6 @@ bool ShipInterface::doDeselectTube(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doSelectTube1(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   float fVar1;
   char cVar2;
   SoundEngine *this_;
@@ -8588,7 +8472,6 @@ bool ShipInterface::doSelectTube1(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doSelectTube2(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   float fVar1;
   char cVar2;
   SoundEngine *this_;
@@ -8614,7 +8497,6 @@ bool ShipInterface::doSelectTube2(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doSelectTube3(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   float fVar1;
   char cVar2;
   SoundEngine *this_;
@@ -8640,7 +8522,6 @@ bool ShipInterface::doSelectTube3(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doSelectTube4(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   float fVar1;
   char cVar2;
   SoundEngine *this_;
@@ -8666,7 +8547,6 @@ bool ShipInterface::doSelectTube4(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doSelectTube5(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   float fVar1;
   char cVar2;
   SoundEngine *this_;
@@ -8692,7 +8572,6 @@ bool ShipInterface::doSelectTube5(Ship * param_1, int param_2, int param_3, int 
 bool ShipInterface::doMechanicToMenu(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   SoundEngine *this_00;
   Sound SVar1;
@@ -8725,7 +8604,6 @@ bool ShipInterface::doMechanicToMenu(Ship * param_1, int param_2, int param_3, i
 bool ShipInterface::doMechanicRepair(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   SoundEngine *pSVar2;
@@ -8775,7 +8653,6 @@ bool ShipInterface::doMechanicRepair(Ship * param_1, int param_2, int param_3, i
 bool ShipInterface::doMechanicBuyPod(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   SoundEngine *pSVar2;
@@ -8854,7 +8731,6 @@ bool ShipInterface::doMechanicBuyPod(Ship * param_1, int param_2, int param_3, i
 bool ShipInterface::doMechanicSellPod(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   SoundEngine *pSVar2;
@@ -8922,7 +8798,6 @@ bool ShipInterface::doMechanicSellPod(Ship * param_1, int param_2, int param_3, 
 bool ShipInterface::doMechanicUpgradePod(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   SoundEngine *pSVar2;
@@ -8983,7 +8858,6 @@ bool ShipInterface::doMechanicUpgradePod(Ship * param_1, int param_2, int param_
 bool ShipInterface::doMechanicCancelModule(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   TradeEngine *this_;
   SoundEngine *this_00;
@@ -9030,7 +8904,6 @@ bool ShipInterface::doMechanicCancelModule(Ship * param_1, int param_2, int para
 bool ShipInterface::doMechanicModuleTransaction(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   std::string bVar1;
   bool bVar2;
   TradeEngine *this_;
@@ -9192,7 +9065,6 @@ bool ShipInterface::doMechanicBuyArmament(Ship * param_1, int param_2, int param
 bool ShipInterface::doMechanicSellArmament(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   bool bVar2;
@@ -9258,7 +9130,6 @@ bool ShipInterface::doMechanicSellArmament(Ship * param_1, int param_2, int para
 bool ShipInterface::doBuyShip(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   SoundEngine *pSVar1;
   std::string abStack_30 [8];
@@ -9431,7 +9302,6 @@ bool ShipInterface::doQuitToMenu(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doQuitToOS(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
   PresentationInterface *this_;
@@ -9541,7 +9411,6 @@ bool ShipInterface::doRoomRight(Ship * param_1, int param_2, int param_3, int pa
 bool ShipInterface::doTimeSlower(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   GameLogic *pGVar1;
   GameLogic *pGVar2;
   SoundEngine *this_;
@@ -9578,7 +9447,6 @@ bool ShipInterface::doTimeSlower(Ship * param_1, int param_2, int param_3, int p
 bool ShipInterface::doTimeFaster(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   GameLogic *pGVar1;
   SoundEngine *this_;
   char acStack_98 [4];
@@ -9781,7 +9649,6 @@ bool ShipInterface::doSwitchToMenu(Ship * param_1, int param_2, int param_3, int
 bool ShipInterface::doConnectToServer(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   bool bVar1;
   std::string *_Str;
   int iVar2;
@@ -9847,7 +9714,6 @@ bool ShipInterface::doDisconnectFromServer(Ship * param_1, int param_2, int para
 bool ShipInterface::doSendChatMessage(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   GameData *pGVar1;
   bool bVar2;
   NetworkClient *pNVar3;
@@ -9907,7 +9773,6 @@ bool ShipInterface::doSendChatMessage(Ship * param_1, int param_2, int param_3, 
 bool ShipInterface::doSendReadyCommand(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int *piVar1;
   NetworkClient *pNVar2;
   NetworkClient *pNVar3;
@@ -9948,7 +9813,6 @@ bool ShipInterface::doSendReadyCommand(Ship * param_1, int param_2, int param_3,
 bool ShipInterface::doMoveCargo(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   GameData *this_;
   CargoPod *this_00;
@@ -10952,7 +10816,6 @@ void ShipInterface::getShipCommandFunction(ShipCommand param_1)
 void ShipInterface::stationBeepHigh(Ship * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *extraout_var;
   Sound SVar1;
@@ -10970,7 +10833,6 @@ void ShipInterface::stationBeepHigh(Ship * param_1)
 void ShipInterface::commerceBeep(Ship * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *extraout_var;
   Sound SVar1;
@@ -10988,7 +10850,6 @@ void ShipInterface::commerceBeep(Ship * param_1)
 void ShipInterface::soundHigh(Ship * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *extraout_var;
   Sound SVar1;
@@ -11006,7 +10867,6 @@ void ShipInterface::soundHigh(Ship * param_1)
 void ShipInterface::soundLow(Ship * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *extraout_var;
   Sound SVar1;
@@ -11024,7 +10884,6 @@ void ShipInterface::soundLow(Ship * param_1)
 void ShipInterface::soundError(Ship * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   Ship *extraout_var;
   Sound SVar1;

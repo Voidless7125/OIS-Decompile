@@ -6797,7 +6797,6 @@ LAB_0040dda5:
 SpaceStation * GameLogic::generateSpaceStation(undefined4 param_1, std::string * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000038[1] = {0};  // [pseudo] address of an unnamed stack slot
   ShipClass *pSVar1;
@@ -7471,7 +7470,6 @@ void GameLogic::removeSensorDataFor(Ship * param_1)
 void GameLogic::addExplosionSensorData(undefined4 param_1_00, undefined4 param_1, float param_3, float param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
@@ -7994,7 +7992,6 @@ LAB_00410374:
 void GameLogic::trackGoodsBought(undefined4 param_1, int param_2, char * param_3)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;

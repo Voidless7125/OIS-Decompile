@@ -178,7 +178,6 @@ bool PresentationData::doMoveMapDown(Ship * param_1, double param_2, double para
 bool PresentationData::doMapZoomIn(Ship * param_1, double param_2, double param_3, double param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   undefined4 in_stack_00000008;
   Sound SVar1;
@@ -209,7 +208,6 @@ bool PresentationData::doMapZoomIn(Ship * param_1, double param_2, double param_
 bool PresentationData::doMapZoomOut(Ship * param_1, double param_2, double param_3, double param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   undefined4 in_stack_00000008;
   Sound SVar1;
@@ -240,7 +238,6 @@ bool PresentationData::doMapZoomOut(Ship * param_1, double param_2, double param
 bool PresentationData::doRecenterMapOnShip(Ship * param_1, double param_2, double param_3, double param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   undefined4 in_stack_00000008;
   Sound SVar1;
