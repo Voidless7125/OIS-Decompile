@@ -7,7 +7,7 @@
 class GameData {
 public:
     GameData();
-    Ship * getShipWithinDistance(undefined4 param_1_00, int param_1, int param_3, char param_4);
+    static Ship * getShipWithinDistance(int param_1, Vec2 param_2, float param_3, Ship * param_4, bool param_5);
     Ship * getShipWithID(int param_1);
     static SpaceStation * getSpaceStation(std::string param_1);
     static Sector * getSectorOfShip(std::string param_1);
@@ -16,13 +16,13 @@ public:
     Sector * getSectorWithShortName(std::string param_1);
     HazardCategory * getNebulaHazardCategory(int param_1);
     HazardCategory * getAsteroidHazardCategory(int param_1);
-    Structure * getStructure(char param_2, char * param_3);
-    Room * getRoom(undefined4 param_1, void * param_2);
+    Structure * getStructure(std::string param_1, bool param_2);
+    static Room * getRoom(std::string param_1, int param_2);
     static GameCharacter * getCharacter(std::string param_1);
-    GameCharacter * getExtraWithTag(undefined4 param_1, void * param_2);
-    void setUniqueObjects(undefined4 param_1, int param_2, byte param_3, void * param_4);
-    GameCharacter * getCharacterAtSpawnPoint(undefined4 param_1, char * param_2);
-    CharacterLocation * getCharacterLocationAtSpawnPoint(undefined4 param_1, char * param_2);
+    static GameCharacter * getExtraWithTag(std::string param_1, SpaceStation * param_2);
+    static void setUniqueObjects(std::string param_1, int param_2, bool param_3);
+    static GameCharacter * getCharacterAtSpawnPoint(std::string param_1, std::string param_2);
+    static CharacterLocation * getCharacterLocationAtSpawnPoint(std::string param_1, std::string param_2);
     static ShipModuleClass * getModuleClassWithIdentifier(std::string param_1);
     static ShipClass * getShipClassWithIdentifier(std::string param_1);
     static WeaponClass * getWeaponClassWithIdentifier(std::string param_1);
@@ -30,7 +30,7 @@ public:
     static Scenario * getScenario(std::string param_1);
     static Good * getGoodWithShortName(std::string param_1);
     Good * getGood(int param_1);
-    StellarObject * getStellarObjectWithinDistance(undefined4 param_1_00, int param_1, undefined4 param_3, undefined4 param_4, float param_5);
+    static StellarObject * getStellarObjectWithinDistance(int param_1, Vec2 param_2, float param_3, bool param_4);
     static StateModifier * getStateModifier(std::string param_1);
     void resetStateModifiers();
     static int s_nextAdID;  // data symbol used as GameData::s_nextAdID

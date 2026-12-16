@@ -18,5 +18,5 @@ public:
     int getUnreadNewsArticleCount();
     int getDraftCount();
     void syncEmails(CommsData * param_1);
-    void addCustomEmail(std::string * param_2);
+    void addCustomEmail(std::string param_1, std::string param_2, std::string param_3);
 };

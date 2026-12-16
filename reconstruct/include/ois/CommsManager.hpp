@@ -7,6 +7,6 @@
 class CommsManager {
 public:
     void reset();
-    void addLiveMessage(undefined4 param_1, std::string * param_3);
+    void addLiveMessage(CommsType param_1, std::string param_2, std::string param_3, int param_4);
     static undefined4 vftable;  // data symbol used as CommsManager::vftable
 };

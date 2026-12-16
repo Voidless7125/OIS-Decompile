@@ -8,5 +8,5 @@ class ShipChatter {
 public:
     void runLogic(float param_1);
     int getCurrentTransmissionQuality();
-    void addMessage(undefined4 param_1, std::string * param_3);
+    void addMessage(int param_1, std::string param_2, std::string param_3);
 };

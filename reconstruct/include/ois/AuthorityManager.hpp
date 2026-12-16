@@ -8,5 +8,5 @@ class AuthorityManager {
 public:
     bool shipHasBeenScanned(std::string param_1);
     void haveScannedShip(std::string param_1);
-    void reportBelligerant(char param_2, void * param_3);
+    void reportBelligerant(std::string param_1, bool param_2);
 };

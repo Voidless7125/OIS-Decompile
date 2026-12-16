@@ -3145,9 +3145,11 @@ void RoomObject::clearTextureElements()
 
 
 // Ghidra: void __thiscall RoomObject::addTextureElement(RoomObject *this,undefined4 param_2,undefined4 *param_3)
-void RoomObject::addTextureElement(undefined4 param_2, undefined4 * param_3)
+void RoomObject::addTextureElement(std::string hg_pdb_p0, cocos2d::RenderTexture * hg_pdb_p1)
 
 {
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  undefined4 * param_3 = {};  // [pdb-shim] old param
   AnimationFrames **ppAVar1;
   std::string *this_00;
   undefined4 *puVar2;
@@ -3314,9 +3316,11 @@ void RoomObject::unsetCharacter()
 
 
 // Ghidra: void __thiscall RoomObject::setCharacter(RoomObject *this,int param_2,void *param_3)
-void RoomObject::setCharacter(int param_2, void * param_3)
+void RoomObject::setCharacter(std::string hg_pdb_p0, CharacterLocation * hg_pdb_p1)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_00;
   char cVar1;

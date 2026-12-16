@@ -58,9 +58,12 @@ LAB_004234e8:
 
 
 // Ghidra: void __thiscall NetworkServer::sendSound(NetworkServer *this,undefined4 param_2,undefined4 param_3,char *param_4)
-void NetworkServer::sendSound(undefined4 param_2, undefined4 param_3, char * param_4)
+void NetworkServer::sendSound(std::string hg_pdb_p0, Sound hg_pdb_p1, int hg_pdb_p2)
 
 {
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  undefined4 param_3 = {};  // [pdb-shim] old param
+  char * param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff64[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -176,9 +179,11 @@ void NetworkServer::sendSound(undefined4 param_2, undefined4 param_3, char * par
 
 
 // Ghidra: void __thiscall NetworkServer::sendLog(NetworkServer *this,LogLine *param_2,char *param_3)
-void NetworkServer::sendLog(LogLine * param_2, char * param_3)
+void NetworkServer::sendLog(std::string hg_pdb_p0, LogLine * hg_pdb_p1)
 
 {
+  LogLine * param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffb0[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
@@ -244,9 +249,14 @@ void NetworkServer::sendLog(LogLine * param_2, char * param_3)
 
 
 // Ghidra: void __thiscall NetworkServer::sendShipDetailsToClient (NetworkServer *this,int param_1,int param_3,undefined4 param_4,int param_5,void *param_6)
-void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4 param_4, int param_5, void * param_6)
+void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  undefined4 param_4 = {};  // [pdb-shim] old param
+  int param_5 = {};  // [pdb-shim] old param
+  void * param_6 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff74[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff70[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1735,9 +1745,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
 
 
 // Ghidra: void __thiscall NetworkServer::addOrRemoveComponent(NetworkServer *this,char *param_2)
-void NetworkServer::addOrRemoveComponent(char * param_2)
+void NetworkServer::addOrRemoveComponent(std::string hg_pdb_p0, ShipModule * hg_pdb_p1, int hg_pdb_p2)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
   ShipModule *pSVar2;
@@ -1807,9 +1818,11 @@ void NetworkServer::addOrRemoveComponent(char * param_2)
 
 
 // Ghidra: void __thiscall NetworkServer::removeWeapon(NetworkServer *this,int param_2,char *param_3)
-void NetworkServer::removeWeapon(int param_2, char * param_3)
+void NetworkServer::removeWeapon(std::string hg_pdb_p0, Weapon * hg_pdb_p1)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -1893,9 +1906,11 @@ void NetworkServer::removeWeapon(int param_2, char * param_3)
 
 
 // Ghidra: void __thiscall NetworkServer::stopSyncingModule(NetworkServer *this,int param_2,char *param_3)
-void NetworkServer::stopSyncingModule(int param_2, char * param_3)
+void NetworkServer::stopSyncingModule(std::string hg_pdb_p0, ShipModule * hg_pdb_p1)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;
@@ -5097,9 +5112,11 @@ void NetworkServer::removeClientInfo(RakNetGUID param_1)
 
 
 // Ghidra: void __thiscall NetworkServer::parseRemoteCommand(undefined4 param_1_00,undefined1 *param_1,void *param_3)
-void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param_1, void * param_3)
+void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined1 * param_1 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff6c[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;

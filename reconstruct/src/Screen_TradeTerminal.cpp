@@ -725,9 +725,12 @@ void Screen_TradeTerminal::renderBottomLine()
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_List(Screen_TradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_TradeTerminal::cmd_List(char param_1, int param_3, int param_4)
+void Screen_TradeTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff60[1] = {0};  // [pseudo] address of an unnamed stack slot
   TradeLocation *this_00;
@@ -995,9 +998,12 @@ LAB_0054dfba:
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Info (Screen_TradeTerminal *this,char param_1,basic_string<> *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Info(char param_1, std::string * param_3, int param_4)
+void Screen_TradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  std::string * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff9c[1] = {0};  // [pseudo] address of an unnamed stack slot
   TradeLocation *this_00;
@@ -1195,9 +1201,12 @@ LAB_0054e549:
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Buy(Screen_TradeTerminal *this,char param_1,char *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Buy(char param_1, char * param_3, int param_4)
+void Screen_TradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 uVar1;
   TradeLocation *this_00;
@@ -1447,9 +1456,12 @@ void Screen_TradeTerminal::cmd_Cancel()
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Weapons(Screen_TradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_TradeTerminal::cmd_Weapons(char param_1, int param_3, int param_4)
+void Screen_TradeTerminal::cmd_Weapons(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffa0[1] = {0};  // [pseudo] address of an unnamed stack slot
   ShipModule *this_00;
@@ -1627,9 +1639,12 @@ LAB_0054eec7:
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Sell(Screen_TradeTerminal *this,char param_1,char *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Sell(char param_1, char * param_3, int param_4)
+void Screen_TradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 uVar1;
   int iVar2;
@@ -1932,9 +1947,12 @@ void Screen_TradeTerminal::cmd_Passengers(char param_1)
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Take(Screen_TradeTerminal *this,char param_1,char *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Take(char param_1, char * param_3, int param_4)
+void Screen_TradeTerminal::cmd_Take(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xffffffcc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   PassengerInstance *this_00;

@@ -952,9 +952,12 @@ void Screen_PC::cmd_DIR()
 
 
 // Ghidra: void __thiscall Screen_PC::cmd_VIEW(Screen_PC *this,char param_1,basic_string<> *param_3,int param_4)
-void Screen_PC::cmd_VIEW(char param_1, std::string * param_3, int param_4)
+void Screen_PC::cmd_VIEW(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  std::string * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff6c[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
@@ -1286,9 +1289,12 @@ LAB_00548daa:
 
 
 // Ghidra: void __thiscall Screen_PC::cmd_DEL(Screen_PC *this,char param_1,basic_string<> *param_3,int param_4)
-void Screen_PC::cmd_DEL(char param_1, std::string * param_3, int param_4)
+void Screen_PC::cmd_DEL(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  std::string * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   bool bVar2;

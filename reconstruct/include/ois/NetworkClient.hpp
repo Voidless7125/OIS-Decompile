@@ -7,7 +7,7 @@
 class NetworkClient {
 public:
     void initialise();
-    bool validServer(undefined4 param_1, void * param_2);
+    static bool validServer(std::string param_1, std::string param_2);
     void connectToServer(char * param_1, int param_2);
     void disconnectFromServer();
     void runLogic(float param_1);

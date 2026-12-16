@@ -14,7 +14,7 @@ public:
     void cmd_Power(char param_1, int param_3, int param_4);
     void cmd_Inv(char param_1);
     void cmd_Modules(char param_1);
-    void cmd_Module(char param_1, char * param_3, int param_4);
+    void cmd_Module(bool param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
     void showCommandList();
     void cmd_Rotate(char param_1, char * param_3, int param_4);
     void cmd_Burn(char param_1, int param_3, int param_4);

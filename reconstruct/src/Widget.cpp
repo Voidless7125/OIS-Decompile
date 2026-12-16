@@ -479,6 +479,7 @@ Widget::Widget(Widget * param_1)
 void Widget::unpackExistFunction(std::string hg_pdb_p0)
 
 {
+  std::string hg_pdb_p0 = {};  // [pdb-shim] old param
   void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined1 *puVar1;
@@ -577,9 +578,12 @@ void Widget::unpackExistFunction(std::string hg_pdb_p0)
 
 
 // Ghidra: void __thiscall Widget::unpackOptions(Widget *this,int param_2,int param_3,undefined4 param_4,uint param_5)
-void Widget::unpackOptions(int param_2, int param_3, undefined4 param_4, uint param_5)
+void Widget::unpackOptions(std::vector<std::string, class std::allocator<std::string>> hg_pdb_p0, int hg_pdb_p1)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  uint param_5 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -752,9 +756,10 @@ bool Widget::getOptionAsBool(std::string hg_pdb_p0)
 
 
 // Ghidra: bool __thiscall Widget::hasOption(Widget *this,void *param_2)
-bool Widget::hasOption(void * param_2)
+bool Widget::hasOption(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   int iVar3;
@@ -788,9 +793,11 @@ bool Widget::hasOption(void * param_2)
 
 
 // Ghidra: basic_string<> * __thiscall Widget::getOption(Widget *this,basic_string<> *param_2,void *param_3)
-std::string * Widget::getOption(std::string * param_2, void * param_3)
+std::string * Widget::getOption(std::string hg_pdb_p0)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   std::string *pbVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

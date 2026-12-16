@@ -437,9 +437,12 @@ bool ShipData::checkInNebula(int param_1, undefined4 param_2, void * param_3)
 
 
 // Ghidra: bool __cdecl ShipData::checkNavTargetSelected(Ship *param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkNavTargetSelected(Ship * param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkNavTargetSelected(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  Ship * param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   int iVar1;
   float *pfVar2;
   Ship *extraout_ECX;
@@ -548,9 +551,12 @@ LAB_004cbbb1:
 
 
 // Ghidra: bool __cdecl ShipData::checkValidTravelTargetSelected(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkValidTravelTargetSelected(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkValidTravelTargetSelected(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;
@@ -683,9 +689,12 @@ bool ShipData::checkMainEngineBurning(int param_1, undefined4 param_2, void * pa
 
 
 // Ghidra: bool __cdecl ShipData::checkHasSelectedDestination(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkHasSelectedDestination(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkHasSelectedDestination(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -1071,9 +1080,12 @@ bool ShipData::checkNotDockedWithStation(int param_1, undefined4 param_2, void *
 
 
 // Ghidra: bool __cdecl ShipData::checkIsDockedWithStation(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkIsDockedWithStation(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkIsDockedWithStation(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1120,9 +1132,12 @@ LAB_004cc423:
 
 
 // Ghidra: bool __cdecl ShipData::checkIsDockedWithDepot(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkIsDockedWithDepot(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkIsDockedWithDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1169,9 +1184,12 @@ LAB_004cc4f3:
 
 
 // Ghidra: bool __cdecl ShipData::checkNeedToPayForJumpgate(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkNeedToPayForJumpgate(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkNeedToPayForJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1221,9 +1239,12 @@ LAB_004cc5da:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanActivateJumpgate(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanActivateJumpgate(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanActivateJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1274,9 +1295,12 @@ LAB_004cc6dc:
 
 
 // Ghidra: bool __cdecl ShipData::checkIsDockedWithJumpgate(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkIsDockedWithJumpgate(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkIsDockedWithJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1323,9 +1347,12 @@ LAB_004cc7b3:
 
 
 // Ghidra: bool __cdecl ShipData::checkDockedWithEarthgate(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkDockedWithEarthgate(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkDockedWithEarthgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   int iVar1;
   bool bVar2;
   void *pvVar3;
@@ -1373,9 +1400,12 @@ LAB_004cc88c:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanChangeDetails(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanChangeDetails(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanChangeDetails(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   int iVar1;
   GameData *pGVar2;
   bool bVar3;
@@ -1497,9 +1527,12 @@ bool ShipData::checkIsUndocking(int param_1, undefined4 param_2, void * param_3)
 
 
 // Ghidra: bool __cdecl ShipData::checkIsFullyDocked(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkIsFullyDocked(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkIsFullyDocked(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -2141,9 +2174,12 @@ bool ShipData::checkNavMapInSectorMode(int param_1, undefined4 param_2, void * p
 
 
 // Ghidra: bool __cdecl ShipData::checkIsInFreeSpace(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkIsInFreeSpace(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkIsInFreeSpace(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -2560,9 +2596,12 @@ bool ShipData::checkIsInStableOrbit(int param_1, undefined4 param_2, void * para
 
 
 // Ghidra: bool __cdecl ShipData::checkCanRepairHullAtDepot(Ship *param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanRepairHullAtDepot(Ship * param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanRepairHullAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  Ship * param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   int iVar2;
   ShipMechanics *extraout_ECX;
@@ -2800,9 +2839,12 @@ LAB_004cdce1:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanRearmAtDepot(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanRearmAtDepot(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanRearmAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   ShipModule *this_;
   bool bVar1;
   int iVar2;
@@ -2975,9 +3017,12 @@ LAB_004cdfa7:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanBuyCMAtDepot(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanBuyCMAtDepot(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanBuyCMAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   int iVar1;
   bool bVar2;
   void *pvVar3;
@@ -3247,9 +3292,12 @@ LAB_004ce40e:
 
 
 // Ghidra: bool __cdecl ShipData::checkNeedsUndockingPermission(Ship *param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkNeedsUndockingPermission(Ship * param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkNeedsUndockingPermission(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  Ship * param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   SpaceStation *this_loc;
   int iVar1;
   bool bVar2;
@@ -3481,9 +3529,12 @@ bool ShipData::checkAllAirlocksSealed(int param_1, undefined4 param_2, void * pa
 
 
 // Ghidra: bool __cdecl ShipData::checkCanUndock(Ship *param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanUndock(Ship * param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanUndock(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  Ship * param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   FlagManager *pFVar2;
   void *pvVar3;
@@ -3843,9 +3894,12 @@ LAB_004ced5e:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanJumpInTutorial(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanJumpInTutorial(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanJumpInTutorial(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   FlagManager *pFVar2;
   void *pvVar3;
@@ -4049,9 +4103,12 @@ bool ShipData::checkCoursePlottedNotEngaged(int param_1, undefined4 param_2, voi
 
 
 // Ghidra: bool __cdecl ShipData::checkAutoPilotEngaged(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkAutoPilotEngaged(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkAutoPilotEngaged(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -4114,9 +4171,12 @@ bool ShipData::checkAutoPilotNotEngaged(int param_1, undefined4 param_2, void * 
 
 
 // Ghidra: bool __cdecl ShipData::checkDockedWithJumpgate(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkDockedWithJumpgate(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkDockedWithJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -5235,9 +5295,12 @@ LAB_004d02b6:
 
 
 // Ghidra: bool __cdecl ShipData::checkTubeSpinningUp(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkTubeSpinningUp(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkTubeSpinningUp(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   int iVar2;
@@ -8159,9 +8222,12 @@ bool ShipData::checkHasNoJumpDrive(int param_1, undefined4 param_2, void * param
 
 
 // Ghidra: bool __cdecl ShipData::checkJumpDriveSpinningUp(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkJumpDriveSpinningUp(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkJumpDriveSpinningUp(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -8210,9 +8276,12 @@ LAB_004d2bcf:
 
 
 // Ghidra: bool __cdecl ShipData::checkJumpDriveCalculating(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkJumpDriveCalculating(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkJumpDriveCalculating(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -8262,9 +8331,12 @@ LAB_004d2ca5:
 
 
 // Ghidra: bool __cdecl ShipData::checkJumpDriveCalculated(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkJumpDriveCalculated(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkJumpDriveCalculated(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -8314,9 +8386,12 @@ LAB_004d2d64:
 
 
 // Ghidra: bool __cdecl ShipData::checkJumpDriveSpunUp(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkJumpDriveSpunUp(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkJumpDriveSpunUp(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -9492,9 +9567,12 @@ bool ShipData::checkPwrCurrentModuleEmconOff(int param_1, undefined4 param_2, vo
 
 
 // Ghidra: bool __cdecl ShipData::checkPwrCanRaisePriority(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkPwrCanRaisePriority(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkPwrCanRaisePriority(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   SystemManager *this_;
   ShipModule *pSVar1;
   uint uVar2;
@@ -9549,9 +9627,12 @@ LAB_004d3e0e:
 
 
 // Ghidra: bool __cdecl ShipData::checkPwrCanLowerPriority(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkPwrCanLowerPriority(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkPwrCanLowerPriority(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   SystemManager *this_;
   ShipModule *pSVar1;
   int *piVar2;
@@ -9606,9 +9687,12 @@ LAB_004d3eae:
 
 
 // Ghidra: bool __cdecl ShipData::checkCounterMeasureExists(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCounterMeasureExists(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCounterMeasureExists(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -9754,9 +9838,12 @@ LAB_004d40f3:
 
 
 // Ghidra: bool __cdecl ShipData::checkPDSExists(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkPDSExists(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkPDSExists(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -11770,9 +11857,12 @@ LAB_004d6075:
 
 
 // Ghidra: bool __cdecl ShipData::checkCommerceTermRepaymentValid(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCommerceTermRepaymentValid(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCommerceTermRepaymentValid(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -12190,9 +12280,12 @@ LAB_004d674f:
 
 
 // Ghidra: bool __cdecl ShipData::checkMechanicCanBuyPod(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkMechanicCanBuyPod(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkMechanicCanBuyPod(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12297,9 +12390,12 @@ LAB_004d691b:
 
 
 // Ghidra: bool __cdecl ShipData::checkMechanicCanSellPod(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkMechanicCanSellPod(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkMechanicCanSellPod(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12398,9 +12494,12 @@ LAB_004d6ada:
 
 
 // Ghidra: bool __cdecl ShipData::checkMechanicCanUpgradePod(int param_1,int param_2,void *param_3)
-bool ShipData::checkMechanicCanUpgradePod(int param_1, int param_2, void * param_3)
+bool ShipData::checkMechanicCanUpgradePod(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  int param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -12512,9 +12611,12 @@ LAB_004d6cb1:
 
 
 // Ghidra: bool __cdecl ShipData::checkMechanicCanBuyModule(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkMechanicCanBuyModule(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkMechanicCanBuyModule(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -12630,9 +12732,12 @@ bool ShipData::checkMechanicCannotBuyModule(int param_1, undefined4 param_2, voi
 
 
 // Ghidra: bool __cdecl ShipData::checkMechanicCanSellModule(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkMechanicCanSellModule(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkMechanicCanSellModule(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -13150,9 +13255,12 @@ bool ShipData::checkMechanicCannotSellArmament(int param_1, undefined4 param_2, 
 
 
 // Ghidra: bool __cdecl ShipData::checkCanHack(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanHack(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanHack(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   float *pfVar1;
   int *piVar2;
@@ -13278,9 +13386,12 @@ LAB_004d79ae:
 
 
 // Ghidra: bool __cdecl ShipData::checkIsHacking(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkIsHacking(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkIsHacking(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -13581,9 +13692,12 @@ LAB_004d7df2:
 
 
 // Ghidra: bool __cdecl ShipData::checkGrapplingArmInUse(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkGrapplingArmInUse(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkGrapplingArmInUse(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -13628,9 +13742,12 @@ LAB_004d7ea7:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanGrappleFromMoored(Ship *param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanGrappleFromMoored(Ship * param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanGrappleFromMoored(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  Ship * param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char cVar1;
   bool bVar2;
   void *pvVar3;
@@ -13697,9 +13814,12 @@ LAB_004d7ffa:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanGrappleFromShip(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanGrappleFromShip(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanGrappleFromShip(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   int *piVar1;
   char cVar2;
   bool bVar3;
@@ -13849,9 +13969,12 @@ bool ShipData::checkMooredWreckHasNotDownloadedData(int param_1, undefined4 para
 
 
 // Ghidra: bool __cdecl ShipData::checkMooredWreckHasDownloadedData(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkMooredWreckHasDownloadedData(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkMooredWreckHasDownloadedData(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   undefined1 uVar2;
@@ -13948,9 +14071,12 @@ bool ShipData::checkMooredWreckHasDownloadedData(int param_1, undefined4 param_2
 
 
 // Ghidra: bool __cdecl ShipData::checkMooredWreckHasUnclampedCargo(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkMooredWreckHasUnclampedCargo(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkMooredWreckHasUnclampedCargo(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff90[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
@@ -14038,9 +14164,12 @@ bool ShipData::checkMooredWreckHasUnclampedCargo(int param_1, undefined4 param_2
 
 
 // Ghidra: bool __cdecl ShipData::checkMooredWreckHasNotUnclampedCargo(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkMooredWreckHasNotUnclampedCargo(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkMooredWreckHasNotUnclampedCargo(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff90[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
@@ -14630,9 +14759,12 @@ bool ShipData::checkCanUseMusic(int param_1, undefined4 param_2, void * param_3)
 
 
 // Ghidra: bool __cdecl ShipData::checkCanJettisonComponent(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanJettisonComponent(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanJettisonComponent(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -14700,9 +14832,12 @@ LAB_004d90a0:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanJettisonAllCargo(int param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanJettisonAllCargo(int param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanJettisonAllCargo(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   int iVar1;
   int iVar2;
   int *piVar3;
@@ -14750,9 +14885,12 @@ LAB_004d913e:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanBeginDock(Ship *param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanBeginDock(Ship * param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanBeginDock(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  Ship * param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   Vec2 *pVVar1;
   Ship *pSVar2;
@@ -15250,9 +15388,12 @@ bool ShipData::checkConnectedToServer(undefined4 param_1, undefined4 param_2, vo
 
 
 // Ghidra: bool __cdecl ShipData::checkCanConnectToServer(undefined4 param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanConnectToServer(undefined4 param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanConnectToServer(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   std::string bVar1;
   bool bVar2;
   FlagManager *pFVar3;
@@ -15398,9 +15539,12 @@ LAB_004d9c2a:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanDisconnectFromServer(undefined4 param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanDisconnectFromServer(undefined4 param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanDisconnectFromServer(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   std::string bVar1;
   bool bVar2;
   FlagManager *pFVar3;
@@ -15626,9 +15770,12 @@ LAB_004d9f8c:
 
 
 // Ghidra: bool __cdecl ShipData::checkCanSendChatMessage(undefined4 param_1,undefined4 param_2,void *param_3)
-bool ShipData::checkCanSendChatMessage(undefined4 param_1, undefined4 param_2, void * param_3)
+bool ShipData::checkCanSendChatMessage(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   bool bVar1;
   FlagManager *pFVar2;
   void *pvVar3;
@@ -16925,9 +17072,12 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
 
 
 // Ghidra: void __cdecl ShipData::stringWithVars(int param_1,int param_2,void *param_3)
-void ShipData::stringWithVars(int param_1, int param_2, void * param_3)
+std::string * ShipData::stringWithVars(std::string hg_pdb_p0, Ship * hg_pdb_p1, Ship * hg_pdb_p2, int hg_pdb_p3)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  int param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;

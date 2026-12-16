@@ -10,7 +10,7 @@ public:
     void generateFreighterName();
     void generatePirateName();
     void generatePoliceName();
-    void loadLinesFromFile(undefined4 param_1, undefined4 * param_2, void * param_3);
+    static std::vector<std::string, class std::allocator<std::string>> * loadLinesFromFile(std::string param_1);
     void generateBuyableName();
     void addRego(std::string param_1);
     void generateGeneralRego();

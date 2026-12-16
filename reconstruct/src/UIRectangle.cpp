@@ -127,9 +127,10 @@ void UIRectangle::cleanupAll()
 
 
 // Ghidra: void __thiscall UIRectangle::setColour(UIRectangle *this,undefined4 param_2)
-void UIRectangle::setColour(undefined4 param_2)
+void UIRectangle::setColour(Color3B hg_pdb_p0)
 
 {
+  undefined4 param_2 = {};  // [pdb-shim] old param
   UIRectangle *pUVar1;
   int iVar2;
   

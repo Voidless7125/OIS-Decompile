@@ -1087,9 +1087,12 @@ LAB_0054be59:
 
 
 // Ghidra: void __thiscall Screen_Terminal::cmd_Module(Screen_Terminal *this,char param_1,char *param_3,int param_4)
-void Screen_Terminal::cmd_Module(char param_1, char * param_3, int param_4)
+void Screen_Terminal::cmd_Module(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   int *piVar1;
   int iVar2;
   char cVar3;

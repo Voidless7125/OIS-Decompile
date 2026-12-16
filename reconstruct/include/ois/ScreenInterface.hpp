@@ -8,7 +8,7 @@ class ScreenInterface {
 public:
     ScreenInterface(RoomObject * param_1, ScreenType param_2, bool param_3, Sprite3D * param_4, int param_5, int param_6, ScreenLayout * param_7);
     ~ScreenInterface();
-    void setToolTip(std::string * param_2);
+    void setToolTip(std::string param_1, Color3B param_2);
     void clearToolTip();
     void cleanupScreen();
     void setMouseCursor(std::string * param_2);

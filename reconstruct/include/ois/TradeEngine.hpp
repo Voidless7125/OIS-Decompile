@@ -7,7 +7,7 @@
 class TradeEngine {
 public:
     TradeEngine();
-    TradeLocation * getTradeLocation(char param_2, char * param_3);
+    TradeLocation * getTradeLocation(std::string param_1, bool param_2);
     void repopulateCurrentContracts();
     void getShopHeader(Shop param_1);
     void populateCargoItems(ghidra::vector * param_1, bool param_2);

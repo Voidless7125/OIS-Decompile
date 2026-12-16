@@ -8,7 +8,7 @@ class UIRectangle {
 public:
     UIRectangle(int param_1, int param_2);
     void cleanupAll();
-    void setColour(undefined4 param_2);
+    void setColour(Color3B param_1);
     UIRectangle() {}
 
 };

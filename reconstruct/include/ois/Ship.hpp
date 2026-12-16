@@ -15,13 +15,13 @@ public:
     Ship(int param_2, int param_3, std::string * param_4);
     ~Ship();
     void initialiseBehaviour(CraftPurpose param_1, int param_2, int param_3);
-    void log(undefined4 param_1, int param_2, char * param_3, ...);
+    static void log(std::string param_1, ...);
     void setNoFog();
     void setFullFog();
     void removeAllFog();
-    double relativeAngleToLocation(undefined4 param_2, undefined4 param_3);
+    double relativeAngleToLocation(Vec2 param_1);
     double relativeAngleToObject(GameObject * param_1);
-    double trueAngleToPosition(float param_2);
+    double trueAngleToPosition(Vec2 param_1);
     double trueAngleToObject(GameObject * param_1);
     SensorData * getMostDangerousSensorObject();
     void selectNextValidSensorObject();
@@ -77,7 +77,7 @@ public:
     void runDockLogic(float param_1);
     void runOrbitLogic(float param_1);
     void clearSelectPoints();
-    void beginJump(undefined4 param_1, undefined4 param_3, undefined4 param_4);
+    void beginJump(int param_1, Vec2 param_2);
     void performSectorChange(int param_1);
     void dischargeJumpDrive();
     void runJumpLogic(float param_1);

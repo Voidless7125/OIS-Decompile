@@ -5,9 +5,10 @@
 
 
 // Ghidra: void __thiscall Analytics::logEvent(undefined4 param_1,void *param_2)
-void Analytics::logEvent(undefined4 param_1, void * param_2)
+void Analytics::logEvent(std::string hg_pdb_p0, std::string hg_pdb_p1, std::string hg_pdb_p2, float hg_pdb_p3)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   uint in_stack_00000018;

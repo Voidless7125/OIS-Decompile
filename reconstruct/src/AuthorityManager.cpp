@@ -118,9 +118,11 @@ void AuthorityManager::haveScannedShip(std::string hg_pdb_p0)
 
 
 // Ghidra: void __thiscall AuthorityManager::reportBelligerant(AuthorityManager *this,char param_2,void *param_3)
-void AuthorityManager::reportBelligerant(char param_2, void * param_3)
+void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
 
 {
+  char param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xffffffb4[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff9c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff84[1] = {0};  // [pseudo] address of an unnamed stack slot

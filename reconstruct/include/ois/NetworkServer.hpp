@@ -7,14 +7,14 @@
 class NetworkServer {
 public:
     bool shipHasConnectedClient(std::string param_1);
-    void sendSound(undefined4 param_2, undefined4 param_3, char * param_4);
-    void sendLog(LogLine * param_2, char * param_3);
-    void sendShipDetailsToClient(int param_1, int param_3, undefined4 param_4, int param_5, void * param_6);
+    void sendSound(std::string param_1, Sound param_2, int param_3);
+    void sendLog(std::string param_1, LogLine * param_2);
+    void sendShipDetailsToClient(RakNet::RakNetGUID param_1, std::string param_2);
     void recheckShipsToSync();
     ShipSyncNode * startSyncingShip(std::string * param_2);
-    void addOrRemoveComponent(char * param_2);
-    void removeWeapon(int param_2, char * param_3);
-    void stopSyncingModule(int param_2, char * param_3);
+    void addOrRemoveComponent(std::string param_1, ShipModule * param_2, int param_3);
+    void removeWeapon(std::string param_1, Weapon * param_2);
+    void stopSyncingModule(std::string param_1, ShipModule * param_2);
     void startSyncingCargoState(ShipSyncNode * param_1);
     void startSyncingWaypoints(ShipSyncNode * param_1);
     void startSyncingModuleState(ShipSyncNode * param_1, ShipModule * param_2);
@@ -24,8 +24,8 @@ public:
     void startSyncingSensorDataState(ShipSyncNode * param_1, SensorData * param_2);
     void runLogic(float param_1);
     void runSyncCheck(float param_1, bool param_2);
-    ClientInfo * addClientInfo(int param_1, int param_3, undefined4 param_4, undefined4 param_5, std::string * param_6);
+    ClientInfo * addClientInfo(RakNet::RakNetGUID param_1, std::string param_2);
     void removeClientInfo(RakNetGUID param_1);
-    void parseRemoteCommand(undefined4 param_1_00, undefined1 * param_1, void * param_3);
+    static void parseRemoteCommand(ClientInfo * param_1, std::string param_2);
     void forceSessionToBegin();
 };

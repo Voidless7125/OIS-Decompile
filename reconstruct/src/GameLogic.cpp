@@ -6487,9 +6487,10 @@ int GameLogic::convertedTimeInHours()
 
 
 // Ghidra: void __thiscall GameLogic::setHazardState(undefined4 param_1_00,int param_1)
-void GameLogic::setHazardState(undefined4 param_1_00, int param_1)
+void GameLogic::setHazardState(Ship * hg_pdb_p0, Vec2 hg_pdb_p1)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   int *piVar2;
@@ -6796,9 +6797,11 @@ LAB_0040dda5:
 
 
 // Ghidra: SpaceStation * __thiscall GameLogic::generateSpaceStation(undefined4 param_1,basic_string<> *param_2)
-SpaceStation * GameLogic::generateSpaceStation(undefined4 param_1, std::string * param_2)
+SpaceStation * GameLogic::generateSpaceStation(std::string hg_pdb_p0, std::string hg_pdb_p1, int hg_pdb_p2, std::string hg_pdb_p3, bool hg_pdb_p4)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  std::string * param_2 = {};  // [pdb-shim] old param
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000038[1] = {0};  // [pseudo] address of an unnamed stack slot
   ShipClass *pSVar1;
@@ -6895,9 +6898,13 @@ SpaceStation * GameLogic::generateSpaceStation(undefined4 param_1, std::string *
 
 
 // Ghidra: Ship * __thiscall GameLogic::generateShip(undefined4 param_1,undefined4 param_2,int param_3,void *param_4)
-Ship * GameLogic::generateShip(undefined4 param_1, undefined4 param_2, int param_3, void * param_4)
+Ship * GameLogic::generateShip(std::string hg_pdb_p0, std::string hg_pdb_p1, std::string hg_pdb_p2, int hg_pdb_p3, int hg_pdb_p4, std::string hg_pdb_p5)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  void * param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000003c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000024[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -7666,9 +7673,11 @@ bool GameLogic::playerHasContract()
 
 
 // Ghidra: int __thiscall GameLogic::contractAmountLeftToDeliver(undefined4 param_1,char *param_2)
-int GameLogic::contractAmountLeftToDeliver(undefined4 param_1, char * param_2)
+int GameLogic::contractAmountLeftToDeliver(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -7792,9 +7801,11 @@ bool GameLogic::hasPassenger()
 
 
 // Ghidra: int __thiscall GameLogic::getDeliveringGoodValueInPlayerContracts(undefined4 param_1,char *param_2)
-int GameLogic::getDeliveringGoodValueInPlayerContracts(undefined4 param_1, char * param_2)
+int GameLogic::getDeliveringGoodValueInPlayerContracts(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -7873,9 +7884,11 @@ LAB_004101f9:
 
 
 // Ghidra: int __thiscall GameLogic::getPurchaseGoodValueInPlayerContracts(undefined4 param_1,char *param_2)
-int GameLogic::getPurchaseGoodValueInPlayerContracts(undefined4 param_1, char * param_2)
+int GameLogic::getPurchaseGoodValueInPlayerContracts(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
@@ -7993,9 +8006,12 @@ LAB_00410374:
 
 
 // Ghidra: void __thiscall GameLogic::trackGoodsBought(undefined4 param_1,int param_2,char *param_3)
-void GameLogic::trackGoodsBought(undefined4 param_1, int param_2, char * param_3)
+void GameLogic::trackGoodsBought(std::string hg_pdb_p0, std::string hg_pdb_p1, int hg_pdb_p2)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  int param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;

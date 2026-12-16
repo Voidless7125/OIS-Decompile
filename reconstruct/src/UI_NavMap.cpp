@@ -2327,9 +2327,12 @@ LAB_0057932e:
 
 
 // Ghidra: float * __thiscall UI_NavMap::positionForWorldPosition(UI_NavMap *this,float *param_2,float param_3,float param_4)
-float * UI_NavMap::positionForWorldPosition(float * param_2, float param_3, float param_4)
+Vec2 * UI_NavMap::positionForWorldPosition(Vec2 hg_pdb_p0)
 
 {
+  float * param_2 = {};  // [pdb-shim] old param
+  float param_3 = {};  // [pdb-shim] old param
+  float param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   double dVar1;
   int iVar2;
@@ -2386,9 +2389,12 @@ float * UI_NavMap::positionForWorldPosition(float * param_2, float param_3, floa
 
 
 // Ghidra: float * __thiscall UI_NavMap::worldPositionForPosition(UI_NavMap *this,float *param_2,float param_3,float param_4)
-float * UI_NavMap::worldPositionForPosition(float * param_2, float param_3, float param_4)
+Vec2 * UI_NavMap::worldPositionForPosition(Vec2 hg_pdb_p0)
 
 {
+  float * param_2 = {};  // [pdb-shim] old param
+  float param_3 = {};  // [pdb-shim] old param
+  float param_4 = {};  // [pdb-shim] old param
   bool bVar1;
   float *pfVar2;
   void *pvVar3;

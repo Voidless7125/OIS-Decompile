@@ -184,9 +184,11 @@ LAB_0055e44c:
 
 
 // Ghidra: UIText * __cdecl UIText::create(undefined1 param_1,void *param_2)
-UIText * UIText::create(undefined1 param_1, void * param_2)
+UIText * UIText::create(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2, float hg_pdb_p3, bool hg_pdb_p4)
 
 {
+  undefined1 param_1 = {};  // [pdb-shim] old param
+  void * param_2 = {};  // [pdb-shim] old param
   UIText *pUVar1;
   Ref *this_;
   undefined4 in_ECX;
@@ -241,9 +243,10 @@ UIText * UIText::create(undefined1 param_1, void * param_2)
 
 
 // Ghidra: UIText * __cdecl UIText::create(void *param_1)
-UIText * UIText::create(void * param_1)
+UIText * UIText::create(std::string hg_pdb_p0, float hg_pdb_p1, bool hg_pdb_p2)
 
 {
+  void * param_1 = {};  // [pdb-shim] old param
   UIText *pUVar1;
   Ref *this_;
   undefined1 in_CL;
@@ -439,9 +442,12 @@ void UIText::translateColour(char param_1)
 
 
 // Ghidra: void __thiscall UIText::setText(UIText *this,char param_2,char param_3,basic_string<> *param_4)
-void UIText::setText(char param_2, char param_3, std::string * param_4)
+void UIText::setText(std::string hg_pdb_p0, bool hg_pdb_p1, bool hg_pdb_p2)
 
 {
+  char param_2 = {};  // [pdb-shim] old param
+  char param_3 = {};  // [pdb-shim] old param
+  std::string * param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   std::string *pbVar2;
@@ -591,9 +597,10 @@ void UIText::cleanupRender()
 
 
 // Ghidra: int __cdecl UIText::generateLines(undefined4 *param_1)
-int UIText::generateLines(undefined4 * param_1)
+int UIText::generateLines(std::vector<std::string, class std::allocator<std::string>> & hg_pdb_p0, std::string hg_pdb_p1, int hg_pdb_p2)
 
 {
+  undefined4 * param_1 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_;
@@ -1960,9 +1967,10 @@ std::string * UIText::getTextWithoutMacros(std::string hg_pdb_p0)
 
 
 // Ghidra: int __cdecl UIText::getActualTextWidth(void *param_1)
-int UIText::getActualTextWidth(void * param_1)
+int UIText::getActualTextWidth(std::string hg_pdb_p0, float hg_pdb_p1)
 
 {
+  void * param_1 = {};  // [pdb-shim] old param
   int iVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

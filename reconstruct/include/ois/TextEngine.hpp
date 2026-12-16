@@ -7,21 +7,21 @@
 class TextEngine {
 public:
     TextEngine(TextField * param_1, int param_2, int param_3, int param_4, ghidra::vector * param_5);
-    void showDocument(undefined4 * param_2);
+    void showDocument(std::string param_1, std::string param_2, std::function<void __cdecl(void)> param_3);
     void finishShowingDocument();
     void renderDocument();
     void renderDocumentFooter();
-    void showList(undefined4 param_2, undefined4 param_3, undefined4 param_4, int param_5, std::string * param_6);
+    void showList(std::vector<std::string, class std::allocator<std::string>> param_1, std::string param_2, std::function<void __cdecl(int)> param_3, int param_4, std::string param_5);
     void renderList();
     void finishShowingList(bool param_1);
     void render();
     bool lineIsNull(std::string param_1);
     bool lineEndsWithSpace(std::string param_1);
-    void addLineWithWrap(uint param_2, undefined4 * param_3);
+    void addLineWithWrap(std::string param_1, int param_2);
     void addBlankLine();
     void addLine(std::string param_1);
     void addLinef(char * param_1, ...);
-    void setBottomText(std::string * param_2);
+    void setBottomText(std::string param_1, Color3B param_2);
     TextEngine() {}
 
 };

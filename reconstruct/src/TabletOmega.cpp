@@ -255,9 +255,13 @@ void TabletOmega::renderBottomFrame(std::string * param_1)
 
 
 // Ghidra: void __thiscall TabletOmega::renderLine(undefined4 param_1_00,basic_string<> *param_1,int param_3,char *param_4)
-void TabletOmega::renderLine(undefined4 param_1_00, std::string * param_1, int param_3, char * param_4)
+void TabletOmega::renderLine(std::string * hg_pdb_p0, std::string hg_pdb_p1, int hg_pdb_p2)
 
 {
+  undefined4 param_1_00 = {};  // [pdb-shim] old param
+  std::string * param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  char * param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   char *pcVar2;
@@ -389,9 +393,11 @@ void TabletOmega::renderLine(undefined4 param_1_00, std::string * param_1, int p
 
 
 // Ghidra: void __thiscall TabletOmega::renderCenterLine(undefined4 param_1_00,basic_string<> *param_1,char *param_3)
-void TabletOmega::renderCenterLine(undefined4 param_1_00, std::string * param_1, char * param_3)
+void TabletOmega::renderCenterLine(std::string * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  std::string * param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   int iVar2;

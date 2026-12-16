@@ -845,9 +845,12 @@ void Ship::initialiseBehaviour(CraftPurpose param_1, int param_2, int param_3)
 
 
 // Ghidra: void __thiscall Ship::log(undefined4 param_1,int param_2,char *param_3,...)
-void Ship::log(undefined4 param_1, int param_2, char * param_3, ...)
+void Ship::log(std::string hg_pdb_p0, ...)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  int param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
@@ -1070,9 +1073,11 @@ void Ship::removeAllFog()
 
 
 // Ghidra: double __thiscall Ship::relativeAngleToLocation(Ship *this,undefined4 param_2,undefined4 param_3)
-double Ship::relativeAngleToLocation(undefined4 param_2, undefined4 param_3)
+double Ship::relativeAngleToLocation(Vec2 hg_pdb_p0)
 
 {
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  undefined4 param_3 = {};  // [pdb-shim] old param
   double dVar1;
   
   dVar1 = trueAngleToPosition(this,param_2,param_3);
@@ -1092,9 +1097,10 @@ double Ship::relativeAngleToObject(GameObject * param_1)
 
 
 // Ghidra: double __thiscall Ship::trueAngleToPosition(Ship *this,float param_2)
-double Ship::trueAngleToPosition(float param_2)
+double Ship::trueAngleToPosition(Vec2 hg_pdb_p0)
 
 {
+  float param_2 = {};  // [pdb-shim] old param
   float10 extraout_ST1;
   
   __CIatan2(*(double *)((char *)this + 0x28) - (double)param_2);
@@ -6445,9 +6451,12 @@ void Ship::clearSelectPoints()
 
 
 // Ghidra: void __thiscall Ship::beginJump(Ship *this,undefined4 param_1,undefined4 param_3,undefined4 param_4)
-void Ship::beginJump(undefined4 param_1, undefined4 param_3, undefined4 param_4)
+void Ship::beginJump(int hg_pdb_p0, Vec2 hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 param_3 = {};  // [pdb-shim] old param
+  undefined4 param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
   int iVar2;

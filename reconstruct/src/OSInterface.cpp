@@ -139,9 +139,10 @@ std::string * OSInterface::getLocationForAsset(std::string hg_pdb_p0)
 
 
 // Ghidra: uchar * __cdecl OSInterface::getDataFromFile(basic_string<> *param_1)
-uchar * OSInterface::getDataFromFile(std::string * param_1)
+unsigned char * OSInterface::getDataFromFile(std::string hg_pdb_p0, long & hg_pdb_p1, bool hg_pdb_p2)
 
 {
+  std::string * param_1 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;

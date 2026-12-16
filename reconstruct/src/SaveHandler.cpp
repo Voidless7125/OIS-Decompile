@@ -1235,9 +1235,10 @@ void SaveHandler::saveGame()
 
 
 // Ghidra: void __cdecl SaveHandler::writeLengthString(undefined4 *param_1)
-void SaveHandler::writeLengthString(undefined4 * param_1)
+void SaveHandler::writeLengthString(_iobuf * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 * param_1 = {};  // [pdb-shim] old param
   undefined4 *puVar1;
   FILE *in_ECX;
   nothrow_t *pnVar2;

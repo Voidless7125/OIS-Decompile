@@ -5,9 +5,10 @@
 
 
 // Ghidra: void __thiscall TextEngine::showDocument(TextEngine *this,undefined4 *param_2)
-void TextEngine::showDocument(undefined4 * param_2)
+void TextEngine::showDocument(std::string hg_pdb_p0, std::string hg_pdb_p1, std::function<void __cdecl(void)> hg_pdb_p2)
 
 {
+  undefined4 * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000034[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1173,9 +1174,11 @@ LAB_0042d6ad:
 
 
 // Ghidra: void __thiscall TextEngine::addLineWithWrap(TextEngine *this,uint param_2,undefined4 *param_3)
-void TextEngine::addLineWithWrap(uint param_2, undefined4 * param_3)
+void TextEngine::addLineWithWrap(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
+  uint param_2 = {};  // [pdb-shim] old param
+  undefined4 * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *pvVar1;
   void *pvVar2;
@@ -1826,9 +1829,10 @@ void TextEngine::addLinef(char * param_1, ...)
 
 
 // Ghidra: void __thiscall TextEngine::setBottomText(TextEngine *this,basic_string<> *param_2)
-void TextEngine::setBottomText(std::string * param_2)
+void TextEngine::setBottomText(std::string hg_pdb_p0, Color3B hg_pdb_p1)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;

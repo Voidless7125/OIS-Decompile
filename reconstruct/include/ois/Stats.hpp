@@ -9,13 +9,13 @@ public:
     Stats();
     void setBinaryStat(std::string param_1);
     void setStat(void * param_2);
-    void addStat(int param_2, void * param_3);
+    void addStat(std::string param_1, int param_2);
     bool storeStats();
     void onUserStatsReceived(UserStatsReceived_t * param_1);
     void onUserStatsStored(UserStatsStored_t * param_1);
     bool hasCustomStat(std::string param_1);
     float getCustomStat(std::string param_1);
-    void setCustomStat(void * param_2);
+    void setCustomStat(std::string param_1, float param_2);
 
     // Layout: recovered from Decompile C/ois.exe/game/Stats.c
     // The first two members are the Steam CCallback<> objects (0x14 bytes each:

@@ -195,9 +195,11 @@ void Stats::setStat(void * param_2)
 
 
 // Ghidra: void __thiscall Stats::addStat(Stats *this,int param_2,void *param_3)
-void Stats::addStat(int param_2, void * param_3)
+void Stats::addStat(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   int *piVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -762,9 +764,10 @@ float Stats::getCustomStat(std::string hg_pdb_p0)
 
 
 // Ghidra: void __thiscall Stats::setCustomStat(Stats *this,void *param_2)
-void Stats::setCustomStat(void * param_2)
+void Stats::setCustomStat(std::string hg_pdb_p0, float hg_pdb_p1)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   float *pfVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

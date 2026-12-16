@@ -138,9 +138,11 @@ TradeEngine::TradeEngine()
 
 
 // Ghidra: TradeLocation * __thiscall TradeEngine::getTradeLocation(TradeEngine *this,char param_2,char *param_3)
-TradeLocation * TradeEngine::getTradeLocation(char param_2, char * param_3)
+TradeLocation * TradeEngine::getTradeLocation(std::string hg_pdb_p0, bool hg_pdb_p1)
 
 {
+  char param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   TradeEngine *this_00;

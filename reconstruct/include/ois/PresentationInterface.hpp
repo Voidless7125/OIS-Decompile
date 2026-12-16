@@ -41,13 +41,13 @@ public:
     static bool doToggleRoomObject(Ship * param_1, double param_2, double param_3, double param_4);
     void moveToCameraPos(int param_1, float param_2);
     std::string * getConsoleToDamage();
-    void addShake(char * param_2);
+    void addShake(std::string param_1, float param_2, float param_3);
     void switchJumpMode(bool param_1);
     void switchEmconMode(bool param_1);
     void runCameraLogic(float param_1);
     void runLightLogic(float param_1);
     void giveEmoteToCharacter(char * param_2);
-    bool talkToCharacter(undefined4 param_2, char * param_3);
+    bool talkToCharacter(std::string param_1, int param_2);
     void flicker(int param_1);
     void exitGame();
     bool hasForcedConversationPending();

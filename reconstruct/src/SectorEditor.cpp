@@ -20,9 +20,11 @@ void SectorEditor::disable()
 
 
 // Ghidra: void __thiscall SectorEditor::linkNavPoint(SectorEditor *this,undefined4 param_2,undefined4 param_3)
-void SectorEditor::linkNavPoint(undefined4 param_2, undefined4 param_3)
+void SectorEditor::linkNavPoint(Vec2 hg_pdb_p0)
 
 {
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  undefined4 param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   NavPoint *this_00;
   MetaGameAction **ppMVar1;

@@ -221,9 +221,10 @@ LAB_00555ecb:
 
 
 // Ghidra: void __thiscall ScreenInterface::setToolTip(ScreenInterface *this,basic_string<> *param_2)
-void ScreenInterface::setToolTip(std::string * param_2)
+void ScreenInterface::setToolTip(std::string hg_pdb_p0, Color3B hg_pdb_p1)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   std::string *pbVar2;

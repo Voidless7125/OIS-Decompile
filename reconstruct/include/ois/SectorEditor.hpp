@@ -7,7 +7,7 @@
 class SectorEditor {
 public:
     void disable();
-    void linkNavPoint(undefined4 param_2, undefined4 param_3);
+    void linkNavPoint(Vec2 param_1);
     void addAsteroid();
     void describeCurrentState();
 };

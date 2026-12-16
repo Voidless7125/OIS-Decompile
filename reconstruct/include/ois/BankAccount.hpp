@@ -6,5 +6,5 @@
 
 class BankAccount {
 public:
-    bool addTransaction(undefined4 param_1, int param_2, void * param_4);
+    bool addTransaction(int param_1, int param_2, std::string param_3);
 };

@@ -9,7 +9,7 @@ public:
     static void initialiseOSFunctions();
    static  static std::string * getSoundLocationForAsset(std::string param_1);
    static  static std::string * getLocationForAsset(std::string param_1);
-    static uchar * getDataFromFile(std::string * param_1);
+    static unsigned char * getDataFromFile(std::string param_1, long & param_2, bool param_3);
     static void getBaseDirectory();
     static void getModDirectory();
     static void getSaveDirectory();

@@ -5,9 +5,11 @@
 
 
 // Ghidra: void __thiscall NetworkData::sendSetClientInfo(undefined4 param_1,void *param_2)
-void NetworkData::sendSetClientInfo(undefined4 param_1, void * param_2)
+void NetworkData::sendSetClientInfo(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff98[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1101,9 +1103,11 @@ void NetworkData::unpackSetScenario(Packet_SetScenario * param_1)
 
 
 // Ghidra: void __thiscall NetworkData::sendChatLineFromServer(undefined4 param_1,void *param_2)
-void NetworkData::sendChatLineFromServer(undefined4 param_1, void * param_2)
+void NetworkData::sendChatLineFromServer(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffefc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1204,9 +1208,11 @@ void NetworkData::sendChatLineFromServer(undefined4 param_1, void * param_2)
 
 
 // Ghidra: void __thiscall NetworkData::sendMessageToClient(undefined4 param_1_00,undefined4 *param_1,undefined4 *param_3)
-void NetworkData::sendMessageToClient(undefined4 param_1_00, undefined4 * param_1, undefined4 * param_3)
+void NetworkData::sendMessageToClient(ClientInfo * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 * param_1 = {};  // [pdb-shim] old param
+  undefined4 * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffefc[1] = {0};  // [pseudo] address of an unnamed stack slot
   NetworkServer *pNVar1;

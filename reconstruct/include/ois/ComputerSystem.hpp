@@ -26,6 +26,6 @@ public:
     void selectedEmail(int param_1);
     void selectedDraft(int param_1);
     void runArticleLogic(float param_1);
-    void syncArticles(CommsData * param_1, uint param_2);
+    void syncArticles(CommsData * param_1, int param_2, Vec2 param_3);
     void renderFiles(int param_1);
 };

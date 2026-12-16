@@ -3767,9 +3767,10 @@ std::string * PresentationInterface::getConsoleToDamage()
 
 
 // Ghidra: void __thiscall PresentationInterface::addShake(PresentationInterface *this,char *param_2)
-void PresentationInterface::addShake(char * param_2)
+void PresentationInterface::addShake(std::string hg_pdb_p0, float hg_pdb_p1, float hg_pdb_p2)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined1 *puVar1;
@@ -4636,9 +4637,11 @@ LAB_00534218:
 
 
 // Ghidra: bool __thiscall PresentationInterface::talkToCharacter(PresentationInterface *this,undefined4 param_2,char *param_3)
-bool PresentationInterface::talkToCharacter(undefined4 param_2, char * param_3)
+bool PresentationInterface::talkToCharacter(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   TabletManager *this_00;
   ConversationManager *pCVar1;
   Conversation *pCVar2;

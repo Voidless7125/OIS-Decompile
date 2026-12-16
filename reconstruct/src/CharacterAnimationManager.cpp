@@ -5,9 +5,10 @@
 
 
 // Ghidra: void __thiscall CharacterAnimationManager::addAnimation(CharacterAnimationManager *this,basic_string<> *param_2)
-void CharacterAnimationManager::addAnimation(std::string * param_2)
+void CharacterAnimationManager::addAnimation(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   AnimationSet *pAVar2;
@@ -125,9 +126,11 @@ void CharacterAnimationManager::addAnimation(std::string * param_2)
 
 
 // Ghidra: basic_string<> * __thiscall CharacterAnimationManager::getRandomAnimation (CharacterAnimationManager *this,basic_string<> *param_2,void *param_3)
-std::string * CharacterAnimationManager::getRandomAnimation(std::string * param_2, void * param_3)
+std::string * CharacterAnimationManager::getRandomAnimation(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;

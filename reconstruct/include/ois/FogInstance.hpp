@@ -8,6 +8,6 @@ class FogInstance {
 public:
     void resetFog();
     static int getChunk(float param_1);
-    bool removeFogInRadius(int param_1, int param_2, undefined4 param_4, undefined4 param_5, float param_6);
-    bool fogObscuresPoint(float param_2, float param_3);
+    bool removeFogInRadius(int param_1, int param_2, Vec2 param_3, float param_4);
+    bool fogObscuresPoint(Vec2 param_1);
 };

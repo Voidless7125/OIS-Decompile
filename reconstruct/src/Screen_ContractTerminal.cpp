@@ -922,9 +922,10 @@ void Screen_ContractTerminal::reset()
 
 
 // Ghidra: void __thiscall Screen_ContractTerminal::cmd_List(Screen_ContractTerminal *this,char param_1)
-void Screen_ContractTerminal::cmd_List(char param_1)
+void Screen_ContractTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
@@ -1059,9 +1060,12 @@ LAB_005404e6:
 
 
 // Ghidra: void __thiscall Screen_ContractTerminal::cmd_Faction (Screen_ContractTerminal *this,char param_1,basic_string<> *param_3,int param_4)
-void Screen_ContractTerminal::cmd_Faction(char param_1, std::string * param_3, int param_4)
+void Screen_ContractTerminal::cmd_Faction(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  std::string * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xffffffd0[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
   int iVar2;
@@ -1276,9 +1280,12 @@ LAB_00540973:
 
 
 // Ghidra: void __thiscall Screen_ContractTerminal::cmd_Take (Screen_ContractTerminal *this,MetaGameAction *param_1,char *param_3,int param_4)
-void Screen_ContractTerminal::cmd_Take(MetaGameAction * param_1, char * param_3, int param_4)
+void Screen_ContractTerminal::cmd_Take(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  MetaGameAction * param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   float fVar1;
   int iVar2;
   int iVar3;
@@ -1544,9 +1551,12 @@ void Screen_ContractTerminal::cmd_Current(char param_1)
 
 
 // Ghidra: void __thiscall Screen_ContractTerminal::cmd_Info (Screen_ContractTerminal *this,char param_1,char *param_3,int param_4)
-void Screen_ContractTerminal::cmd_Info(char param_1, char * param_3, int param_4)
+void Screen_ContractTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   int iVar2;

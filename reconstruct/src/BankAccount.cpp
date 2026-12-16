@@ -5,9 +5,11 @@
 
 
 // Ghidra: bool __thiscall BankAccount::addTransaction(BankAccount *this,undefined4 param_1,int param_2,void *param_4)
-bool BankAccount::addTransaction(undefined4 param_1, int param_2, void * param_4)
+bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
+  void * param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff60[1] = {0};  // [pseudo] address of an unnamed stack slot

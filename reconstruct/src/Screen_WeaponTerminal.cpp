@@ -567,9 +567,10 @@ void Screen_WeaponTerminal::renderBottomLine()
 
 
 // Ghidra: void __thiscall Screen_WeaponTerminal::cmd_List(Screen_WeaponTerminal *this,char param_1)
-void Screen_WeaponTerminal::cmd_List(char param_1)
+void Screen_WeaponTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
@@ -733,9 +734,12 @@ void Screen_WeaponTerminal::cmd_Inventory()
 
 
 // Ghidra: void __thiscall Screen_WeaponTerminal::cmd_Buy(Screen_WeaponTerminal *this,char param_1,int param_3,int param_4)
-void Screen_WeaponTerminal::cmd_Buy(char param_1, int param_3, int param_4)
+void Screen_WeaponTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   int iVar2;
@@ -875,9 +879,12 @@ LAB_005547d7:
 
 
 // Ghidra: void __thiscall Screen_WeaponTerminal::cmd_Info (Screen_WeaponTerminal *this,char param_1,basic_string<> *param_3,int param_4)
-void Screen_WeaponTerminal::cmd_Info(char param_1, std::string * param_3, int param_4)
+void Screen_WeaponTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  std::string * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffa8[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;

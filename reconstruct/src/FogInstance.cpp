@@ -138,9 +138,11 @@ int FogInstance::getChunk(float param_1)
 
 
 // Ghidra: bool __thiscall FogInstance::fogObscuresPoint(FogInstance *this,float param_2,float param_3)
-bool FogInstance::fogObscuresPoint(float param_2, float param_3)
+bool FogInstance::fogObscuresPoint(Vec2 hg_pdb_p0)
 
 {
+  float param_2 = {};  // [pdb-shim] old param
+  float param_3 = {};  // [pdb-shim] old param
   uint uVar1;
   int iVar2;
   uint uVar3;

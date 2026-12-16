@@ -33,9 +33,11 @@ void NetworkClient::initialise()
 
 
 // Ghidra: bool __thiscall NetworkClient::validServer(undefined4 param_1,void *param_2)
-bool NetworkClient::validServer(undefined4 param_1, void * param_2)
+bool NetworkClient::validServer(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   int iVar2;

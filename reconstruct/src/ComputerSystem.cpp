@@ -2007,9 +2007,11 @@ void ComputerSystem::runArticleLogic(float param_1)
 
 
 // Ghidra: void __thiscall ComputerSystem::syncArticles(ComputerSystem *this,CommsData *param_1,uint param_2)
-void ComputerSystem::syncArticles(CommsData * param_1, uint param_2)
+void ComputerSystem::syncArticles(CommsData * hg_pdb_p0, int hg_pdb_p1, Vec2 hg_pdb_p2)
 
 {
+  CommsData * param_1 = {};  // [pdb-shim] old param
+  uint param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
   bool bVar2;

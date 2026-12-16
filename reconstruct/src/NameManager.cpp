@@ -649,9 +649,12 @@ LAB_004a5879:
 
 
 // Ghidra: void __thiscall NameManager::loadLinesFromFile(undefined4 param_1,undefined4 *param_2,void *param_3)
-void NameManager::loadLinesFromFile(undefined4 param_1, undefined4 * param_2, void * param_3)
+std::vector<std::string, class std::allocator<std::string>> * NameManager::loadLinesFromFile(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 * param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff48[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;

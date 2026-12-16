@@ -977,9 +977,10 @@ LAB_0043ac83:
 
 
 // Ghidra: void __thiscall EmailManager::addCustomEmail(EmailManager *this,basic_string<> *param_2)
-void EmailManager::addCustomEmail(std::string * param_2)
+void EmailManager::addCustomEmail(std::string hg_pdb_p0, std::string hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000034[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
