@@ -7,6 +7,6 @@
 class ModManager {
 public:
     void initialise();
-    Mod * getModInfo(undefined4 param_1, std::string * param_2);
-    void getFolders(undefined4 param_1, ghidra::vector * param_2, char * param_3, int param_4, int param_5, int param_6, undefined8 param_7);
+    Mod * getModInfo(std::string param_1);
+    std::vector<std::string> * getFolders(std::string param_1);
 };

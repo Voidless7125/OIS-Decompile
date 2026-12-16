@@ -320,7 +320,7 @@ LAB_004a21d2:
           *(undefined4 *)this = 5;
 LAB_004a2210:
           ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
-          CVar10 = comparisonFromString();
+          CVar10 = comparisonFromString(*(std::string *)(abStack_b4));
           *(ComparisonCheckType *)((char *)this + 4) = CVar10;
           goto LAB_004a23a5;
         }
@@ -340,7 +340,7 @@ LAB_004a2210:
         if (bVar2) {
           *(undefined4 *)this = 3;
           ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
-          CVar10 = comparisonFromString();
+          CVar10 = comparisonFromString(*(std::string *)(abStack_b4));
           *(ComparisonCheckType *)((char *)this + 4) = CVar10;
           pbVar13 = (std::string *)local_44;
           if (0xf < local_30) {
@@ -353,7 +353,7 @@ LAB_004a2210:
           if (bVar2) {
             *(undefined4 *)this = 7;
             ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
-            CVar10 = comparisonFromString();
+            CVar10 = comparisonFromString(*(std::string *)(abStack_b4));
             *(ComparisonCheckType *)((char *)this + 4) = CVar10;
             ghidra::lib::basic_string__operator_x3d(pbVar13,(std::string *)local_44);
             goto LAB_004a21d2;
@@ -375,18 +375,18 @@ LAB_004a2210:
           // [seh] local_8 = 0xb;
           pSVar11 = Singleton<Stats>::getInstance();
           // [seh] local_8 = 5;
-          bVar2 = (pSVar11)->hasCustomStat();
+          bVar2 = (pSVar11)->hasCustomStat(*(std::string *)(abStack_b4));
           if (bVar2) {
             *(undefined4 *)this = 10;
             ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
-            CVar10 = comparisonFromString();
+            CVar10 = comparisonFromString(*(std::string *)(abStack_b4));
             *(ComparisonCheckType *)((char *)this + 4) = CVar10;
             ghidra::lib::basic_string__operator_x3d(pbVar13,(std::string *)local_2c);
           }
           else {
             *(undefined4 *)this = 4;
             ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
-            CVar10 = comparisonFromString();
+            CVar10 = comparisonFromString(*(std::string *)(abStack_b4));
             ppppuVar7 = local_2c;
             if (0xf < local_18) {
               ppppuVar7 = (undefined4 ****)local_2c[0];
@@ -402,7 +402,7 @@ LAB_004a2210:
             }
             ghidra::lib::transform___x28_x29(ppppuVar17,local_1c + (int)ppppuVar7,ppppuVar14);
             ghidra::str::ctor(abStack_b4,(std::string *)local_2c);
-            pGVar12 = GameData::getGoodWithShortName();
+            pGVar12 = GameData::getGoodWithShortName(*(std::string *)(abStack_b4));
             if (pGVar12 == (Good *)0x0) {
               uStack_ac = 0x4a2360;
               debugPrint("ERROR","Invalid good \'%s\'");
@@ -601,12 +601,12 @@ switchD_004a265a_default:
   if (iVar9 != 4) {
     if (iVar9 == 1) {
       ghidra::str::ctor(local_84,(std::string *)((char *)this + 8));
-      (m_flagManager)->flagSet();
+      (m_flagManager)->flagSet(*(std::string *)(local_84));
       goto switchD_004a265a_default;
     }
     if (iVar9 == 2) {
       ghidra::str::ctor(local_84,(std::string *)((char *)this + 8));
-      (m_flagManager)->flagSet();
+      (m_flagManager)->flagSet(*(std::string *)(local_84));
       goto switchD_004a265a_default;
     }
     if (iVar9 == 5) {
@@ -639,7 +639,7 @@ switchD_004a265a_default:
       if (iVar9 == 0xb) {
         uStack_78 = 1;
         uStack_7c = 0x4a2884;
-        pSVar11 = (*(Sector **)(g_gameData + 0xd8))->getShipClosestTo();
+        pSVar11 = (*(Sector **)(g_gameData + 0xd8))->getShipClosestTo(Vec2(), 0);
         if (pSVar11 != (Ship *)0x0) {
           (*(Ship **)(g_gameData + 0xd0))->getFinalWaypointObject();
         }

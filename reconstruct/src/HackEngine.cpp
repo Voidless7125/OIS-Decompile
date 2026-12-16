@@ -119,7 +119,7 @@ LAB_0050818f:
   // [seh] local_8._0_1_ = 1;
   pFVar3 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  (pFVar3)->setFlag();
+  (pFVar3)->setFlag(*(std::string *)(acStack_64), false);
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     ppppuVar5 = (undefined4 ****)local_2c[0];
@@ -513,7 +513,7 @@ LAB_00508a9e:
                     ((std::string *)&pcStack_bc,
                      *(std::string **)
                       (*(int *)(*(int *)(g_gameData + 0xd8) + 0x10c) + uVar23 * 4));
-          pGVar10 = GameData::getGoodWithShortName();
+          pGVar10 = GameData::getGoodWithShortName(*(std::string *)(&pcStack_bc));
           if ((pGVar10 != (Good *)0x0) &&
              ((*(CargoHold **)(this_00 + 0x1f8) != (CargoHold *)0x0 &&
               (iVar12 = (*(CargoHold **)(this_00 + 0x1f8))->amountHeld(*(int *)pGVar10),

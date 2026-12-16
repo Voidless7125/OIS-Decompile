@@ -11,10 +11,10 @@ public:
     void renderWelcomeMessage();
     void updateScreenCall();
     void renderBottomLine();
-    void cmd_List(char param_1);
+    void cmd_List(bool param_1, std::vector<std::string> param_2);
     void cmd_Inventory();
-    void cmd_Buy(char param_1, int param_3, int param_4);
-    void cmd_Info(char param_1, std::string * param_3, int param_4);
+    void cmd_Buy(bool param_1, std::vector<std::string> param_2);
+    void cmd_Info(bool param_1, std::vector<std::string> param_2);
     void showCommandList();
     void reset();
 };

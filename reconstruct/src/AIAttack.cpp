@@ -72,7 +72,7 @@ void AIAttack::runLogic(float param_1)
   if ((piVar1 == (int *)0x0) || (cVar4 = (**(code **)(*piVar1 + 0x10))(), cVar4 == '\0')) {
     local_60[0] = (std::string)0x0;
     ghidra::str::assign(local_60,"No weapon system. Cannot engage.",0x20);
-    Ship::log();
+    Ship::log(*(std::string *)(local_60));
     *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x40) = 0;
     // [seh] ExceptionList = local_10;
     return;
@@ -82,7 +82,7 @@ void AIAttack::runLogic(float param_1)
   if (iVar7 == 0) {
     local_60[0] = (std::string)0x0;
     ghidra::str::assign(local_60,"No weapons. Cannot engage.",0x1a);
-    Ship::log();
+    Ship::log(*(std::string *)(local_60));
     // [seh] ExceptionList = local_10;
     return;
   }
@@ -110,12 +110,12 @@ void AIAttack::runLogic(float param_1)
     ghidra::str::assign
               ((std::string *)&stack0xffffff9c,
                "Had an invalid weapon selected Changing over to tube %d",0x37);
-    Ship::log();
+    Ship::log(*(std::string *)(&stack0xffffff9c));
   }
   if ((float)local_1c <= 120.0) {
     local_60[0] = (std::string)0x0;
     ghidra::str::assign(local_60,"",0);
-    bVar5 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired();
+    bVar5 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired(*(std::string *)(local_60));
     if (!bVar5) {
       pSVar2 = *(Ship **)((char *)this + 0x24);
       bVar5 = (pSVar2)->weaponSpunUp();
@@ -166,7 +166,7 @@ LAB_004fc27d:
       if ((((float)puVar11 != -1.0) && ((float)puVar11 < 70.0)) || (local_11 != '\0')) {
         local_60[0] = (std::string)0x0;
         ghidra::str::assign(local_60,"",0);
-        bVar5 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired();
+        bVar5 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired(*(std::string *)(local_60));
         if (!bVar5) {
           iVar7 = *(int *)(*(int *)((char *)this + 0x24) + 0x44);
           iVar3 = *(int *)(iVar7 + 0x40);
@@ -180,7 +180,7 @@ LAB_004fc27d:
           (*(Ship **)((char *)this + 0x24))->fireWeapon(*(int *)(*(int *)(*(Ship **)((char *)this + 0x24) + 0x44) + 0x5c));
           local_60[0] = (std::string)0x0;
           ghidra::str::assign(local_60,"Fired a torpedo at my target.",0x1d);
-          Ship::log();
+          Ship::log(*(std::string *)(local_60));
         }
       }
     }
@@ -220,7 +220,7 @@ void AIAttack::enterState()
   local_44 = 0.0;
   local_54[0] = (std::string)0x0;
   ghidra::str::assign(local_54,"Entering combat with target \'%s\'",0x20);
-  Ship::log();
+  Ship::log(*(std::string *)(local_54));
   *(undefined4 *)((char *)this + 0x34) = 0;
   iVar2 = *(int *)(*(Ship **)((char *)this + 0x24) + 0x44);
   if (((*(int *)(iVar2 + 0x70) != 7) && (*(int *)(iVar2 + 0x70) != 8)) &&
@@ -249,7 +249,7 @@ void AIAttack::enterState()
       fVar6 = (float)((double)*(float *)(this_00 + 0x108) + *(double *)(this_00 + 0x18));
       uStack_4c = 0x4fc67c;
       local_44 = fVar6;
-      angleInDegreesFrom();
+      angleInDegreesFrom(Vec2(), Vec2());
       fVar1 = *(float *)(*(int *)(this_00 + 0x130) + 0x120);
       (this_00)->getPresumedLocation();
       fVar7 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
@@ -271,7 +271,7 @@ LAB_004fc71c:
   local_44 = 0.0;
   local_54[0] = (std::string)0x0;
   ghidra::str::assign(local_54,"Attack pattern chosen: %s",0x19);
-  Ship::log();
+  Ship::log(*(std::string *)(local_54));
   iVar2 = *(int *)((char *)this + 0x24);
   if (*(int *)((char *)this + 0x34) == 0) {
     *(undefined1 **)((char *)this + 0x30) = &DAT_428c0000;
@@ -300,7 +300,7 @@ void AIAttack::leaveState()
   local_10 = 0xf;
   local_24[0] = (std::string)0x0;
   ghidra::str::assign(local_24,"Leaving combat mode.",0x14);
-  Ship::log();
+  Ship::log(*(std::string *)(local_24));
   return;
 }
 

@@ -66,8 +66,7 @@ LAB_004fe80f:
     return 0;
   }
   fVar3 = (float)((double)*(float *)(param_1 + 0x108) + *(double *)(param_1 + 0x18));
-  angleInDegreesFrom((float)((double)*(float *)(param_1 + 0x104) + *(double *)(param_1 + 0x10)),
-                     fVar3,(float)*(double *)(iVar5 + 0x28),(float)*(double *)(iVar5 + 0x30));
+  angleInDegreesFrom(Vec2(), Vec2());
   iVar6 = 5;
   uVar4 = -(uint)(0xb4 < (int)(*(float *)(*(int *)(param_1 + 0x130) + 0x120) - (float)(int)fVar3) -
                          0x5aU) & 0xfffffff6;
@@ -242,7 +241,7 @@ void AIPiracy::recalculateLogic()
             ghidra::str::assign
                       ((std::string *)&stack0xffffff8c,
                        "Ignoring vessel \'%s\' as it has no cargo we can detect.",0x36);
-            Ship::log();
+            Ship::log(*(std::string *)(&stack0xffffff8c));
             ghidra::str::ctor
                       (abStack_70,(std::string *)(*(int *)(pSVar2 + 0x130) + 0x238));
             ignoreVessel(this);
@@ -364,7 +363,7 @@ void AIPiracy::enterState()
   ((char *)this)[0x3c] = (byte)0x0;
   local_48[0] = (std::string)0x0;
   ghidra::str::assign(local_48,"Entering piracy mode.",0x15);
-  Ship::log();
+  Ship::log(*(std::string *)(local_48));
   iVar4 = (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44))->getNextTubeWithValidWeapon();
   *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x5c) = iVar4;
   if (*(char *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x15d) != '\0') {
@@ -426,7 +425,7 @@ void AIPiracy::leaveState()
   
   local_38[0] = (std::string)0x0;
   ghidra::str::assign(local_38,"Leaving piracy mode.",0x14);
-  Ship::log();
+  Ship::log(*(std::string *)(local_38));
   iVar2 = *(int *)((char *)this + 0x24);
   if (*(int *)(*(int *)(iVar2 + 0x40) + 0x20) != 0) {
     iVar3 = 0x3c;
@@ -581,7 +580,7 @@ LAB_004ff41a:
                 ghidra::str::assign
                           ((std::string *)&stack0xffffff68,
                            "Ignoring vessel \'%s\' as they\'ve dropped cargo.",0x2e);
-                Ship::log();
+                Ship::log(*(std::string *)(&stack0xffffff68));
                 iVar9 = 0x3c;
                 do {
                   piVar11 = *(int **)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x20) +
@@ -597,14 +596,14 @@ LAB_004ff41a:
                 ignoreVessel(this);
                 local_94[0] = (std::string)0x0;
                 ghidra::str::assign(local_94,"Prey dropped cargo. A wise choice.",0x22);
-                Ship::log();
+                Ship::log(*(std::string *)(local_94));
                 local_94[0] = (std::string)0x0;
                 ghidra::str::assign(local_94,"A wise choice.",0xe);
                 // [seh] local_8 = 2;
                 abStack_ac[0] = (std::string)0x0;
                 ghidra::str::assign(abStack_ac,"XX-XXX",6);
                 // [seh] local_8 = 0xffffffff;
-                (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3);
+                (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3, *(std::string *)(local_94), *(std::string *)(abStack_ac));
                 *(undefined4 *)((char *)this + 0x48) = 0;
                 goto LAB_004ffd58;
               }
@@ -645,7 +644,7 @@ LAB_004ff41a:
           uStack_a4 = 0x4ff76c;
           ghidra::str::assign
                     ((std::string *)&stack0xffffff68,"Spun up my weapon in tube %d.",0x1d);
-          Ship::log();
+          Ship::log(*(std::string *)(&stack0xffffff68));
         }
         goto LAB_004ff777;
       }
@@ -670,7 +669,7 @@ LAB_004ff777:
       ((char *)this)[0x3d] = (byte)0x1;
       local_94[0] = (std::string)0x0;
       ghidra::str::assign(local_94,"Warned target.",0xe);
-      Ship::log();
+      Ship::log(*(std::string *)(local_94));
       local_34 = 0;
       local_30 = 0xf;
       local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
@@ -738,7 +737,7 @@ LAB_004ff973:
       abStack_ac[0] = (std::string)0x0;
       ghidra::str::assign(abStack_ac,"XX-XXX",6);
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-      (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3);
+      (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3, *(std::string *)(local_94), *(std::string *)(abStack_ac));
       iVar9 = *(int *)(g_gameData + 0xd0);
       local_5c = (char *)(iVar9 + 0x238);
       if (0xf < *(uint *)(iVar9 + 0x24c)) {
@@ -815,7 +814,7 @@ LAB_004ff8c8:
             (*(Ship **)((char *)this + 0x24))->fireWeapon(*(int *)(*(int *)(*(Ship **)((char *)this + 0x24) + 0x44) + 0x5c));
             local_94[0] = (std::string)0x0;
             ghidra::str::assign(local_94,"Fired a torpedo at my target.",0x1d);
-            Ship::log();
+            Ship::log(*(std::string *)(local_94));
           }
           else {
             iVar9 = (this_01)->getNextTubeWithValidWeapon();
@@ -824,7 +823,7 @@ LAB_004ff8c8:
             ghidra::str::assign
                       ((std::string *)&stack0xffffff68,
                        "Had an invalid weapon selected Changing over to tube %d",0x37);
-            Ship::log();
+            Ship::log(*(std::string *)(&stack0xffffff68));
           }
         }
       }
@@ -832,7 +831,7 @@ LAB_004ff8c8:
     }
     local_94[0] = (std::string)0x0;
     ghidra::str::assign(local_94,"",0);
-    bVar16 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired();
+    bVar16 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired(*(std::string *)(local_94));
     if (bVar16) goto LAB_004ffd58;
     ghidra::str::ctor
               (local_94,(std::string *)(*(int *)(*(int *)((char *)this + 0x48) + 0x130) + 0x238));
@@ -849,7 +848,7 @@ LAB_004ff8c8:
   }
   local_94[0] = (std::string)0x0;
   ghidra::str::assign(local_94,pcVar19,uVar20);
-  Ship::log();
+  Ship::log(*(std::string *)(local_94));
   *(undefined4 *)((char *)this + 0x48) = 0;
 LAB_004ffd58:
   // [seh] ExceptionList = local_10;

@@ -204,8 +204,8 @@ void LogSystem::renderWarning()
                 ((std::string *)local_2c,(std::string *)(iVar1 + 0x18));
       // [seh] local_8 = 0;
       ghidra::str::ctor(abStack_74,(std::string *)local_2c);
-      strWithMaxLength();
-      pUVar2 = UIText::create();
+      strWithMaxLength(*(std::string *)(abStack_74), 0);
+      pUVar2 = UIText::create(*(std::string *)(abStack_74), 0.0f, false);
       *(UIText **)((char *)this + 0x34) = pUVar2;
       uStack_6c = 0x528f40;
       debugPrint("RENDER","RENDERING: %s");
@@ -368,7 +368,7 @@ void LogSystem::addLogLine(LogPriority param_1, char * param_2, ...)
     local_14._0_1_ = 3;
     pNVar9 = ghidra::any_singleton();
     local_14 = (uint)local_14._1_3_ << 8;
-    (pNVar9)->sendLog();
+    (pNVar9)->sendLog(*(std::string *)(&uStack_408c), nullptr);
     if (local_405c != (AnimationFrames *)0x0) {
       LogLine::_scalar_deleting_destructor_((LogLine *)local_405c,extraout_ECX);
     }

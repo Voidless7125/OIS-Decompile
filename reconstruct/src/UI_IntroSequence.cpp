@@ -95,7 +95,7 @@ void UI_IntroSequence::render()
       pcVar7 = "Logo_FE.png";
     }
     ghidra::str::assign((std::string *)&stack0xffffff9c,pcVar7,uVar8);
-    pSVar3 = loadSprite();
+    pSVar3 = loadSprite(*(std::string *)(&stack0xffffff9c));
     local_30 = (AnimationFrames *)pSVar3;
     if (*(int *)((char *)this + 0x44c) == 0) {
       (**(code **)(*(int *)pSVar3 + 0x244))();
@@ -123,7 +123,7 @@ void UI_IntroSequence::render()
   }
   ((byte *)(g_gameLogic))[4] = 1;
   ghidra::str::assign((std::string *)&stack0xffffff9c,"FELogo_Lores.png",0x10);
-  pSVar3 = loadSprite();
+  pSVar3 = loadSprite(*(std::string *)(&stack0xffffff9c));
   // [seh] local_8 = 0;
   local_30 = (AnimationFrames *)pSVar3;
   (**(code **)(*(int *)pSVar3 + 0xa0))();
@@ -199,7 +199,7 @@ LAB_0056eb9e:
     ghidra::str::append((std::string *)local_2c,pcVar7,uVar8);
   }
   ghidra::str::ctor((std::string *)&uStack_74,(std::string *)local_2c);
-  pUVar4 = UIText::create(0);
+  pUVar4 = UIText::create(*(std::string *)(&uStack_74), 0.0f, false);
   // [seh] local_8._0_1_ = 2;
   local_30 = (AnimationFrames *)pUVar4;
   (**(code **)(*(int *)pUVar4 + 0xa0))();

@@ -98,9 +98,12 @@ bool PresentationData::checkHasSelectedDirection(int param_1, undefined4 param_2
 
 
 // Ghidra: bool __cdecl PresentationData::checkNavMapLockedToShip(int param_1,int param_2,void *param_3)
-bool PresentationData::checkNavMapLockedToShip(int param_1, int param_2, void * param_3)
+bool PresentationData::checkNavMapLockedToShip(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  int param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;

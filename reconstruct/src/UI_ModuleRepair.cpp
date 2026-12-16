@@ -432,7 +432,7 @@ LAB_005722e7:
   if (!bVar9) {
     ghidra::str::ctor
               ((std::string *)&stack0xffffff3c,(std::string *)local_2c);
-    local_48 = (AnimationFrames *)loadSprite();
+    local_48 = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff3c));
     local_5c = 0x3f000000;
     local_58 = (AnimationFrames *)0x3f000000;
     // [seh] local_8._0_1_ = 1;
@@ -453,7 +453,7 @@ LAB_005722e7:
   iVar12 = *(int *)(iVar1 + 4 + *(int *)(param_2 + 0xc));
   if (iVar12 == 0) {
     strUsingArgs((char *)&stack0xffffff3c);
-    local_48 = (AnimationFrames *)loadSprite();
+    local_48 = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff3c));
     local_50 = 0x3f000000;
     local_4c = (AnimationFrames *)0x3f000000;
     // [seh] local_8._0_1_ = 8;
@@ -564,7 +564,7 @@ LAB_005722e7:
     ghidra::str::append((std::string *)local_44,"_Offline",8);
 LAB_00572447:
     strUsingArgs((char *)&stack0xffffff3c);
-    local_48 = (AnimationFrames *)loadSprite();
+    local_48 = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff3c));
     local_50 = 0x3f000000;
     local_4c = (AnimationFrames *)0x3f000000;
     // [seh] local_8._0_1_ = 7;
@@ -625,7 +625,7 @@ LAB_005727d6:
   local_74 = (float)local_6c * 0.5 + *(float *)(*(int *)(iVar1 + *(int *)(*piVar6 + 0x50)) + 0x10);
   if (piVar6[local_60 + 0x15] == 0) {
     ghidra::str::assign((std::string *)&stack0xffffff2c,"Addon_Empty.png",0xf);
-    local_4c = (AnimationFrames *)loadSprite();
+    local_4c = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff2c));
     // [seh] local_8._0_1_ = 0xb;
   }
   else {
@@ -635,7 +635,7 @@ LAB_005727d6:
       puVar14 = (undefined4 *)*puVar14;
     }
     strUsingArgs((char *)&stack0xffffff2c,"%s.png",puVar14);
-    local_4c = (AnimationFrames *)loadSprite();
+    local_4c = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff2c));
     // [seh] local_8._0_1_ = 10;
   }
   local_60 = 0x3f000000;
@@ -719,7 +719,7 @@ void UI_ModuleRepair::renderButton()
         pcVar4 = pcVar4 + 1;
       } while (cVar1 != '\0');
       ghidra::str::assign(local_30,pcVar5,(int)pcVar4 - (int)(pcVar5 + 1));
-      pSVar2 = loadSprite();
+      pSVar2 = loadSprite(*(std::string *)(local_30));
       *(Sprite **)((char *)this + 0x52c) = pSVar2;
       iVar6 = *(int *)pSVar2;
       local_1c = 0x572b80;
@@ -742,7 +742,7 @@ void UI_ModuleRepair::renderButton()
         pcVar4 = pcVar4 + 1;
       } while (cVar1 != '\0');
       ghidra::str::assign(local_30,pcVar5,(int)pcVar4 - (int)(pcVar5 + 1));
-      pSVar2 = loadSprite();
+      pSVar2 = loadSprite(*(std::string *)(local_30));
       *(Sprite **)((char *)this + 0x52c) = pSVar2;
       iVar6 = *(int *)pSVar2;
       local_1c = 0x572b02;
@@ -812,7 +812,7 @@ void UI_ModuleRepair::render()
   pcStack_50 = "%s.png";
   strUsingArgs((char *)&fStack_48);
   pSStack_4c = (Sprite *)0x572c81;
-  pSVar5 = loadSprite();
+  pSVar5 = loadSprite(*(std::string *)(&fStack_48));
   *(Sprite **)((char *)this + 0x520) = pSVar5;
   (**(code **)(*(int *)this + 0x108))();
   pSVar6 = *(ShipModule **)((char *)this + 0x428);
@@ -829,7 +829,7 @@ void UI_ModuleRepair::render()
       pSStack_4c = (Sprite *)*puVar3;
       fStack_48 = (float)puVar3[1];
       pcStack_50 = (char *)0x572d2b;
-      renderLine(this);
+      renderLine(Vec2(), Vec2(), false);
       pSVar6 = *(ShipModule **)((char *)this + 0x428);
       local_14 = local_14 + 1;
     } while (local_14 <
@@ -858,7 +858,7 @@ void UI_ModuleRepair::render()
   }
   pcStack_50 = (char *)((uint)pcStack_50 & 0xffffff00);
   ghidra::str::assign((std::string *)&pcStack_50,"ComponentBackground_Border.png",0x1e);
-  pSVar5 = loadSprite();
+  pSVar5 = loadSprite(*(std::string *)(&pcStack_50));
   *(Sprite **)((char *)this + 0x528) = pSVar5;
   (**(code **)(*(int *)this + 0x108))();
   renderButton();
@@ -878,7 +878,7 @@ LAB_00572e48:
   fStack_48 = 0.0;
   ghidra::str::assign
             ((std::string *)&stack0xffffffa8,"ComponentBackground_Glass.png",0x1d);
-  pSVar5 = loadSprite();
+  pSVar5 = loadSprite(*(std::string *)(&stack0xffffffa8));
   *(Sprite **)((char *)this + 0x528) = pSVar5;
   setCoverState();
   fStack_48 = *(float *)((char *)this + 0x528);
@@ -890,7 +890,7 @@ LAB_00572e9a:
     fStack_48 = 0.0;
     ghidra::str::assign
               ((std::string *)&stack0xffffffa8,"ComponentBackground_Screw.png",0x1d);
-    pSVar5 = loadSprite();
+    pSVar5 = loadSprite(*(std::string *)(&stack0xffffffa8));
     // [seh] local_8 = 0;
     fStack_48 = 8.006525e-39;
     (**(code **)(*(int *)pSVar5 + 0xa0))();
@@ -1559,7 +1559,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
       uStack_44 = 0;
       abStack_54[0] = (std::string)0x0;
       ghidra::str::assign(abStack_54,"Module open/close switch",0x18);
-      (*(ScreenInterface **)((char *)this + 0x278))->setToolTip();
+      (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(abStack_54), Color3B());
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -1596,7 +1596,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
         }
         strUsingArgs((char *)abStack_54,"%s %s %s%s",piVar9,piVar10,
                      (&PTR_s_Hap_Node_005e2d68)[*(int *)((int)fVar2 + 0x80)],pcVar4);
-        (*(ScreenInterface **)((char *)this + 0x278))->setToolTip();
+        (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(abStack_54), Color3B());
         // [seh] ExceptionList = local_10;
         return;
       }
@@ -1604,7 +1604,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
                    (&PTR_s_Hap_Node_005e2d68)
                    [**(int **)(*(int *)(*(int *)(*(int *)(pSVar8 + 8) + 0xd8) + 0x50) +
                               (int)local_18)]);
-      (*(ScreenInterface **)((char *)this + 0x278))->setToolTip();
+      (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(abStack_54), Color3B());
       // [seh] ExceptionList = local_10;
       return;
     }

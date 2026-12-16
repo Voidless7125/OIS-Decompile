@@ -203,6 +203,6 @@ bool ShipInstance::readyToSpawn()
     return false;
   }
   ghidra::str::ctor(abStack_44,(std::string *)((char *)this + 0x1c));
-  pSVar5 = GameData::getShipWithRego();
+  pSVar5 = GameData::getShipWithRego(*(std::string *)(abStack_44));
   return pSVar5 == (Ship *)0x0;
 }

@@ -79,7 +79,7 @@ UI_TextField::UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * p
   *(int *)((char *)this + 0x490) = *(int *)(param_2 + 0x10) + -0x1a;
   local_70[0] = (std::string)0x0;
   ghidra::str::assign(local_70,"sticktobottom",0xd);
-  bVar1 = (param_2)->getOptionAsBool();
+  bVar1 = (param_2)->getOptionAsBool(*(std::string *)(local_70));
   if (bVar1) {
     *(undefined2 *)((char *)this + 0x428) = 0x101;
   }
@@ -320,7 +320,7 @@ void UI_TextField::render()
   // [seh] local_8._1_3_ = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff68,(std::string *)local_44)
   ;
-  UIText::generateLines();
+  UIText::generateLines(*(std::vector<std::string> *)nullptr, *(std::string *)(&stack0xffffff68), 0);
   if ((((char *)this)[0x428] != (byte)0x0) && (((char *)this)[0x429] != (byte)0x0)) {
     iVar2 = (local_60 - local_64) / 0x18 - *(int *)((char *)this + 0x488);
     if (iVar2 < 0) {
@@ -403,7 +403,7 @@ LAB_0058ee6c:
     }
   }
   strUsingArgs(acStack_c0,"`%c`a1",uVar13);
-  pUVar5 = UIText::create();
+  pUVar5 = UIText::create(*(std::string *)(acStack_c0), 0.0f, false);
   *(UIText **)((char *)this + 0x470) = pUVar5;
   local_4c = 0x3f000000;
   local_48 = 0x3f000000;
@@ -476,7 +476,7 @@ LAB_0058ee6c:
   }
   ghidra::str::ctor
             ((std::string *)&stack0xffffff68,(std::string *)((char *)this + 0x454));
-  pUVar5 = UIText::create();
+  pUVar5 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
   *(UIText **)((char *)this + 0x480) = pUVar5;
   local_4c = 0;
   local_48 = 0x3f800000;
@@ -528,7 +528,7 @@ LAB_0058ee6c:
   // [seh] puStack_ac = (undefined4 *)0x58f3f4;
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs(acStack_c0,"`%c`a2",uVar13);
-  pUVar5 = UIText::create();
+  pUVar5 = UIText::create(*(std::string *)(acStack_c0), 0.0f, false);
   *(UIText **)((char *)this + 0x478) = pUVar5;
   local_58 = 0x3f000000;
   local_54 = 0x3f000000;
@@ -783,7 +783,7 @@ void UI_TextField::resetButtonsValid()
   local_34 = 0;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_70,(std::string *)local_2c);
-  UIText::generateLines();
+  UIText::generateLines(*(std::vector<std::string> *)nullptr, *(std::string *)(abStack_70), 0);
   uVar5 = (local_38 - local_3c) / 0x18;
   *(uint *)((char *)this + 0x484) = uVar5;
   uVar2 = (int)(*(int *)((char *)this + 0x2a4) + -2 + (*(int *)((char *)this + 0x2a4) + -2 >> 0x1f & 7U)) >> 3;

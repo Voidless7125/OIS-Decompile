@@ -198,7 +198,7 @@ PresentationInterface::PresentationInterface()
   (*(EventDispatcher **)(pDVar8 + 0x58))->addEventListenerWithFixedPriority(*(EventListener **)(local_1c + 0x2dc),1000);
   local_5c = (float)((uint)local_5c & 0xffffff00);
   ghidra::str::assign((std::string *)&local_5c,"NDMouseCursor_Invalid.png",0x19);
-  pSVar10 = loadSprite();
+  pSVar10 = loadSprite(*(std::string *)(&local_5c));
   pPVar1 = local_1c;
   local_18 = 0;
   local_14 = (undefined4)((PresentationInterface *)0x3f800000);
@@ -209,7 +209,7 @@ PresentationInterface::PresentationInterface()
   fStack_54 = 7.608123e-39;
   ((Node *)pPVar1)->addChild(*(Node **)(pPVar1 + 0x364),1000);
   ghidra::str::assign((std::string *)&stack0xffffffa0,"white.png",9);
-  pSVar10 = loadSprite();
+  pSVar10 = loadSprite(*(std::string *)(&stack0xffffffa0));
   *(Sprite **)(pPVar1 + 0x2b0) = pSVar10;
   local_18 = 0;
   local_14 = (undefined4)((PresentationInterface *)0x0);
@@ -571,7 +571,7 @@ void PresentationInterface::configureSoundForShip()
     }
     ghidra::str::ctor
               ((std::string *)&stack0xffffffc8,(std::string *)(iVar1 + 0xa8));
-    SVar3 = getSound();
+    SVar3 = getSound(*(std::string *)(&stack0xffffffc8));
     (*(SoundEngine **)((char *)this + 0x2e0))->addSound(4, SVar3, -1, true, true, 1.0);
   }
   return;
@@ -730,7 +730,7 @@ LAB_0052eae3:
           this_03 = Singleton<Pather>::getInstance();
           (this_03)->resetSector();
           (*(Ship **)(g_gameData + 0xd0))->setSpeed((float)pVVar6);
-          ((GameObject *)(*(int *)(g_gameData + 0xd0) + 8))->setLocation();
+          ((GameObject *)(*(int *)(g_gameData + 0xd0) + 8))->setLocation(Vec2());
           *(undefined4 *)(*(int *)(extraout_EDX + 0xd0) + 0x174) = 0;
           (*(Ship **)(extraout_EDX + 0xd0))->setDocked((Ship *)this_01, false, false);
           pcStack_68 = (char *)0x52e5c7;
@@ -765,7 +765,7 @@ LAB_0052eae3:
           ShipData::currentlyBoardedShip = pSVar17;
           ghidra::str::ctor
                     ((std::string *)&pcStack_68,(std::string *)(pSVar17 + 0x68));
-          _DstBuf_0065d520 = (g_gameData)->getStructure(0);
+          _DstBuf_0065d520 = (g_gameData)->getStructure(*(std::string *)(&pcStack_68), 0);
           if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
             this_04 = (PresentationInterface *)operator_new(0x418);
             // [seh] local_8 = 2;
@@ -1013,7 +1013,7 @@ LAB_0052ece2:
     *(undefined4 *)((char *)this + 0x2a4) = 10;
     if (*(int *)pGVar5 == 2) {
       ghidra::str::assign((std::string *)&stack0xffffffc0,"",0);
-      addShake(this);
+      addShake(*(std::string *)(&stack0xffffffc0), 0.0f, 0.0f);
       pSVar22 = (SoundSpace *)0x0;
       *(undefined2 *)((char *)this + 0x2a0) = 1;
       *(undefined4 *)((char *)this + 0x29c) = 1;
@@ -1071,7 +1071,7 @@ LAB_0052ece2:
         ghidra::str::ctor
                   ((std::string *)&stack0xffffffc0,(std::string *)(iVar18 + 0x238));
       }
-      addShake(this);
+      addShake(*(std::string *)(&stack0xffffffc0), 0.0f, 0.0f);
     }
   }
 LAB_0052ef27:
@@ -1212,7 +1212,7 @@ LAB_0052f250:
             // [seh] local_8 = 0;
             pCVar17 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            iVar18 = (pCVar17)->hasConversationToForce();
+            iVar18 = (pCVar17)->hasConversationToForce(*(std::string *)(&stack0xffffffc0));
             if (iVar18 != -1) {
               ghidra::str::assign
                         ((std::string *)
@@ -1272,7 +1272,7 @@ void PresentationInterface::boardDockedVessel(Ship * param_1)
     ghidra::str::ctor
               ((std::string *)&pppuStack_6c,
                (std::string *)(ShipData::currentlyBoardedShip + 0x68));
-    _DstBuf_0065d520 = (g_gameData)->getStructure();
+    _DstBuf_0065d520 = (g_gameData)->getStructure(*(std::string *)(&pppuStack_6c), false);
     showRoom(*(int *)(*(int *)(param_1 + 0x178) + 0x2ac));
     pppuStack_64 = (undefined4 ***)0x52f4a4;
     strUsingArgs((char *)local_2c);
@@ -1292,7 +1292,7 @@ void PresentationInterface::boardDockedVessel(Ship * param_1)
     // [seh] local_8._0_1_ = 1;
     pFVar1 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (pFVar1)->setFlag();
+    (pFVar1)->setFlag(*(std::string *)(&stack0xffffff90), false);
     pppuStack_64 = (undefined4 ***)0x52f529;
     pbVar2 = (std::string *)strUsingArgs((char *)local_44);
     ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,pbVar2);
@@ -1316,7 +1316,7 @@ void PresentationInterface::boardDockedVessel(Ship * param_1)
     // [seh] local_8._0_1_ = 2;
     pFVar1 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (pFVar1)->setFlag();
+    (pFVar1)->setFlag(*(std::string *)(&stack0xffffff90), false);
     if (0xf < local_18) {
       pnVar5 = (nothrow_t *)(local_18 + 1);
       ppppuVar4 = (undefined4 ****)local_2c[0];
@@ -1401,7 +1401,7 @@ void PresentationInterface::leaveDockedVessel(Ship * param_1)
   // [seh] local_8._0_1_ = 1;
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  (pFVar2)->setFlag();
+  (pFVar2)->setFlag(*(std::string *)(&stack0xffffff80), false);
   uStack_74 = 0x52f736;
   pwVar3 = (word *)strUsingArgs((char *)local_44);
   if ((word *)&local_2c != pwVar3) {
@@ -1453,10 +1453,10 @@ void PresentationInterface::leaveDockedVessel(Ship * param_1)
   // [seh] local_8._0_1_ = 2;
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8._0_1_ = 0;
-  (pFVar2)->setFlag();
+  (pFVar2)->setFlag(*(std::string *)(&stack0xffffff80), false);
   ShipData::currentlyBoardedShip = param_1;
   ghidra::str::ctor(abStack_7c,(std::string *)(param_1 + 0x68));
-  _DstBuf_0065d520 = (g_gameData)->getStructure();
+  _DstBuf_0065d520 = (g_gameData)->getStructure(*(std::string *)(abStack_7c), false);
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
     this_00 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8._0_1_ = 3;
@@ -1562,9 +1562,9 @@ void PresentationInterface::setAirlockStates(Ship * param_1, bool param_2)
   param_1[0x281] = (Ship)param_2;
   if ((((byte *)param_1)[0x234] != (byte)0x0) && (*(Ship **)(g_gameData + 0xd0) == param_1)) {
     ghidra::str::ctor(abStack_24,(std::string *)(param_1 + 0x68));
-    GameData::setUniqueObjects();
+    GameData::setUniqueObjects(*(std::string *)(abStack_24), 0, false);
     ghidra::str::ctor(abStack_24,(std::string *)(param_1 + 0x68));
-    GameData::setUniqueObjects();
+    GameData::setUniqueObjects(*(std::string *)(abStack_24), 0, false);
   }
   return;
 }
@@ -2889,7 +2889,7 @@ void PresentationInterface::onMouseMove(Event * param_1)
   local_2c = (std::string *)((uint)local_2c & 0xffffff00);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   if (*(int *)((char *)this + 0x2d4) == 0) goto LAB_00531cb1;
-  local_4c = (*(Room **)((char *)this + 0x2d4))->getObjectClickedOn();
+  local_4c = (*(Room **)((char *)this + 0x2d4))->getObjectClickedOn(Vec2());
   if (local_4c == (RoomObject *)0x0) {
     if (*(int *)((char *)this + 0x408) != 0) {
       piVar13 = *(int **)(*(int *)((char *)this + 0x408) + 0x3dc);
@@ -2925,7 +2925,7 @@ void PresentationInterface::onMouseMove(Event * param_1)
       }
     }
   }
-  pwVar5 = (word *)(*(Room **)((char *)this + 0x2d4))->getObjectTooltipText();
+  pwVar5 = (word *)(*(Room **)((char *)this + 0x2d4))->getObjectTooltipText(Vec2());
   if ((word *)&local_2c != pwVar5) {
     // [mislabelled-dtor] word::~word((word *)&local_2c);
     local_2c = *(std::string **)pwVar5;
@@ -2983,7 +2983,7 @@ LAB_00531c0e:
     }
     ghidra::str::ctor
               ((std::string *)&stack0xffffff84,(std::string *)&local_2c);
-    pUVar6 = UIText::create();
+    pUVar6 = UIText::create(*(std::string *)(&stack0xffffff84), 0.0f, false);
     *(UIText **)((char *)this + 0x368) = pUVar6;
     local_50 = 0;
     local_4c = (RoomObject *)0x3f800000;
@@ -3004,7 +3004,7 @@ LAB_00531c0e:
     if (piVar13 == (int *)0x0) {
       auStack_90[0] = auStack_90[0] & 0xffffff00;
       ghidra::str::assign((std::string *)auStack_90,"white.png",9);
-      pSVar8 = loadSprite();
+      pSVar8 = loadSprite(*(std::string *)(auStack_90));
       *(Sprite **)((char *)this + 0x36c) = pSVar8;
       iVar2 = *(int *)pSVar8;
       auStack_90[2] = 0x531ad7;
@@ -3112,7 +3112,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
           // [seh] local_8._0_1_ = 1;
           pFVar4 = ghidra::any_singleton();
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
-          (pFVar4)->setFlag();
+          (pFVar4)->setFlag(*(std::string *)(&stack0xffffff9c), false);
         }
         moveToCameraPos(this,-1,fVar2);
       }
@@ -3120,7 +3120,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
     else if (((*(int *)((char *)this + 0x354) == 0) || (*(int *)((char *)this + 0x350) == 0)) ||
             (*(char *)(*(int *)((char *)this + 0x350) + 4) == '\0')) {
       if (((*(int *)((char *)this + 0x3a0) == 0) || (((char *)this)[0x39d] == (byte)0x0)) &&
-         (this_00 = (*(Room **)((char *)this + 0x2d4))->getObjectClickedOn(), this_00 != (RoomObject *)0x0
+         (this_00 = (*(Room **)((char *)this + 0x2d4))->getObjectClickedOn(Vec2()), this_00 != (RoomObject *)0x0
          )) {
         bVar1 = hasForcedConversationPending();
         if (bVar1) {
@@ -3136,7 +3136,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
           (**(code **)(**(int **)(this_00 + 0x3dc) + 0x5c))();
           (**(code **)(**(int **)(this_00 + 0x3dc) + 0x5c))();
           // [seh] local_8._0_1_ = 4;
-          angleInDegreesFrom();
+          angleInDegreesFrom(Vec2(), Vec2());
           fVar6 = 4.0;
           iVar8 = **(int **)(this_00 + 0x3dc);
           pRVar5 = cocos2d::RotateTo::create(1.4,(Vec3 *)&stack0xffffffc8);
@@ -3263,7 +3263,7 @@ void PresentationInterface::onMouseScroll(Event * param_1)
     }
     if (*(int *)((char *)this + 0x350) == 0) {
       if (((bVar2 || bVar1) ||
-          (pRVar4 = (*(Room **)((char *)this + 0x2d4))->getObjectClickedOn(local_18, local_14),
+          (pRVar4 = (*(Room **)((char *)this + 0x2d4))->getObjectClickedOn(Vec2()),
           pRVar4 == (RoomObject *)0x0)) || (iVar5 = *(int *)(pRVar4 + 900), iVar5 == -1))
       goto LAB_00532266;
     }
@@ -3513,7 +3513,7 @@ LAB_005329f6:
         // [seh] local_8 = 1;
         pFVar11 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        (pFVar11)->setFlag();
+        (pFVar11)->setFlag(*(std::string *)(&stack0xffffff44), false);
       }
     }
     iVar2 = *(int *)(*(int *)((char *)this + 0x34c) + 0x3c);
@@ -3599,7 +3599,7 @@ LAB_00532767:
         ghidra::str::assign(abStack_b8,"passenger",9);
         dStack_bc = (double)CONCAT44(abStack_b8,
                                      *(undefined4 *)(**(int **)(g_gameData + 0x128) + 0x5c));
-        talkToCharacter(this);
+        talkToCharacter(*(std::string *)(abStack_b8), 0);
         *(undefined1 *)(*(int *)(g_gameData + 0x128) + 0x90) = 1;
       }
       else {
@@ -3608,7 +3608,7 @@ LAB_00532767:
                    (std::string *)
                    (*(int *)(*(int *)(*(int *)((char *)this + 0x34c) + 0x100) + 0x1c) + 0xf8));
         dStack_bc = (double)CONCAT44(abStack_b8,0xffffffff);
-        bVar5 = talkToCharacter(this);
+        bVar5 = talkToCharacter(*(std::string *)(abStack_b8), 0);
         if (!bVar5) goto LAB_005329af;
         uStack_ac = 6.4534203941783e-307;
         ghidra::str::assign((std::string *)(*(int *)((char *)this + 0x34c) + 200),"",0);
@@ -3767,9 +3767,10 @@ std::string * PresentationInterface::getConsoleToDamage()
 
 
 // Ghidra: void __thiscall PresentationInterface::addShake(PresentationInterface *this,char *param_2)
-void PresentationInterface::addShake(char * param_2)
+void PresentationInterface::addShake(std::string hg_pdb_p0, float hg_pdb_p1, float hg_pdb_p2)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined1 *puVar1;
@@ -4636,9 +4637,11 @@ LAB_00534218:
 
 
 // Ghidra: bool __thiscall PresentationInterface::talkToCharacter(PresentationInterface *this,undefined4 param_2,char *param_3)
-bool PresentationInterface::talkToCharacter(undefined4 param_2, char * param_3)
+bool PresentationInterface::talkToCharacter(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   TabletManager *this_00;
   ConversationManager *pCVar1;
   Conversation *pCVar2;
@@ -4681,11 +4684,11 @@ bool PresentationInterface::talkToCharacter(undefined4 param_2, char * param_3)
     // [seh] local_8 = 3;
     pCVar1 = ghidra::any_singleton();
     // [seh] local_8 = 2;
-    pCVar2 = (pCVar1)->getConversation(param_2, uVar9);
+    pCVar2 = (pCVar1)->getConversation(*(std::string *)(abStack_58), param_2, uVar9);
     *(Conversation **)(this_00 + 0x20) = pCVar2;
     if (pCVar2 != (Conversation *)0x0) {
       ghidra::str::ctor(abStack_58,(std::string *)(pCVar2 + 4));
-      pGVar3 = GameData::getCharacter();
+      pGVar3 = GameData::getCharacter(*(std::string *)(abStack_58));
       *(GameCharacter **)(this_00 + 0x10) = pGVar3;
       if (*(int *)(this_00 + 0x20) != 0) {
         ((byte *)(this_00))[0x18] = 1;
@@ -4815,7 +4818,7 @@ bool PresentationInterface::hasForcedConversationPending()
         // [seh] local_8 = 0;
         pCVar1 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        iVar2 = (pCVar1)->hasConversationToForce();
+        iVar2 = (pCVar1)->hasConversationToForce(*(std::string *)(abStack_3c));
         if (iVar2 != -1) {
           // [seh] ExceptionList = local_10;
           return true;

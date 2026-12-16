@@ -464,7 +464,7 @@ LAB_00588284:
   }
   ghidra::str::ctor((std::string *)&stack0xffffff7c,(std::string *)local_2c)
   ;
-  pUVar4 = UIText::create(0);
+  pUVar4 = UIText::create(*(std::string *)(&stack0xffffff7c), 0.0f, false);
   *(UIText **)((char *)this + 0x42c) = pUVar4;
   local_54 = 0;
   local_50 = 0;

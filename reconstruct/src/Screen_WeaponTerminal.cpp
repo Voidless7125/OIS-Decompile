@@ -277,7 +277,7 @@ void Screen_WeaponTerminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8._0_1_ = 2;
   pTVar9 = extraout_ECX;
   if (0xf < local_3c) {
@@ -303,7 +303,7 @@ void Screen_WeaponTerminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   if (0xf < local_3c) {
     pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -394,7 +394,7 @@ void Screen_WeaponTerminal::executeCommand(char * param_2)
     pTVar9 = *(TextEngine **)(pSVar4 + 0x20);
     // [seh] local_8._0_1_ = 7;
     ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-    (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+    (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     if (0xf < local_3c) {
       pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -466,11 +466,11 @@ void Screen_WeaponTerminal::renderWelcomeMessage()
     ((TextEngine *)this)->addLinef(*(char **)((char *)this + 0x20));
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30," `$ Weapons Terminal",0x14);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_30));
     (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
     ghidra::str::ctor(local_30,(std::string *)(*(int *)(iVar1 + 0x398) + 0x18))
     ;
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_30));
     (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
   }
   return;
@@ -533,7 +533,7 @@ void Screen_WeaponTerminal::renderBottomLine()
   new (local_47) cocos2d::Color3B('\0','\0',0xff);
   ghidra::str::ctor((std::string *)&stack0xffffff8c,(std::string *)local_44)
   ;
-  (*(TextEngine **)((char *)this + 0x20))->setBottomText();
+  (*(TextEngine **)((char *)this + 0x20))->setBottomText(*(std::string *)(&stack0xffffff8c), Color3B());
   if (0xf < local_18) {
     pnVar3 = (nothrow_t *)(local_18 + 1);
     ppppcVar1 = (char ****)local_2c[0];
@@ -567,9 +567,10 @@ void Screen_WeaponTerminal::renderBottomLine()
 
 
 // Ghidra: void __thiscall Screen_WeaponTerminal::cmd_List(Screen_WeaponTerminal *this,char param_1)
-void Screen_WeaponTerminal::cmd_List(char param_1)
+void Screen_WeaponTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
@@ -600,7 +601,7 @@ void Screen_WeaponTerminal::cmd_List(char param_1)
   local_5c = (TextEngine *)((uint)local_5c & 0xffffff00);
   if (param_1 == '\0') {
     ghidra::str::assign((std::string *)&local_5c,"`!Weapons for sale:",0x13);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_5c));
     local_58 = (double)CONCAT44(0x554200,(undefined4)local_58);
     (this_00)->addLinef(*(char **)((char *)this + 0x20));
     ppuVar9 = &PTR_s_m10_005e2044;
@@ -614,7 +615,7 @@ void Screen_WeaponTerminal::cmd_List(char param_1)
       } while (cVar1 != '\0');
       ghidra::str::assign
                 ((std::string *)&local_5c,pcVar2,(int)pcVar6 - (int)(pcVar2 + 1));
-      pWVar3 = GameData::getWeaponClassWithIdentifier();
+      pWVar3 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&local_5c));
       if (pWVar3 == (WeaponClass *)0x0) break;
       local_1c = 0;
       local_18 = 0xf;
@@ -670,7 +671,7 @@ void Screen_WeaponTerminal::cmd_List(char param_1)
   else {
     ghidra::str::assign
               ((std::string *)&local_5c,"`3LIST`2: list all weapons available for sale",0x2d);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_5c));
   }
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
   // [seh] ExceptionList = local_10;
@@ -699,11 +700,11 @@ void Screen_WeaponTerminal::cmd_Inventory()
   local_3c = local_3c & 0xffffff00;
   if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20) == 0) {
     ghidra::str::assign((std::string *)&local_3c,"`@ ** ERROR: No weapons module",0x1e);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_3c));
   }
   else {
     ghidra::str::assign((std::string *)&local_3c,"`! Weapons:",0xb);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_3c));
     iVar1 = 0;
     iVar2 = 0x3c;
     do {
@@ -733,9 +734,12 @@ void Screen_WeaponTerminal::cmd_Inventory()
 
 
 // Ghidra: void __thiscall Screen_WeaponTerminal::cmd_Buy(Screen_WeaponTerminal *this,char param_1,int param_3,int param_4)
-void Screen_WeaponTerminal::cmd_Buy(char param_1, int param_3, int param_4)
+void Screen_WeaponTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   int iVar2;
@@ -768,7 +772,7 @@ void Screen_WeaponTerminal::cmd_Buy(char param_1, int param_3, int param_4)
     iVar2 = param_4 - param_3 >> 0x1f;
     if ((param_4 - param_3) / 0x18 + iVar2 == iVar2) {
       uStack_3c = 0x554584;
-      cmd_Buy(this);
+      cmd_Buy(false, std::vector<std::string>());
       goto LAB_005547d7;
     }
     _param_1 = (int)((WeaponClass *)0x0);
@@ -791,7 +795,7 @@ LAB_005545fd:
             *(int *)(iVar2 + 0x68) = *(int *)(iVar2 + 0x68) + 1;
             local_40[0] = (std::string)0x0;
             ghidra::str::assign(local_40,"CM",2);
-            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX,0xffffffce);
+            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_40));
             (this_00)->addLinef(*(char **)((char *)this + 0x20));
             goto LAB_005546a4;
           }
@@ -819,7 +823,7 @@ LAB_005546a4:
             pcVar9 = pcVar9 + 1;
           } while (cVar1 != '\0');
           ghidra::str::assign(local_40,pcVar3,(int)pcVar9 - (int)(pcVar3 + 1));
-          _param_1 = GameData::getWeaponClassWithIdentifier();
+          _param_1 = GameData::getWeaponClassWithIdentifier(*(std::string *)(local_40));
           if (_param_1 == (WeaponClass *)0x0) goto LAB_005547d7;
         }
         ppuVar10 = ppuVar10 + 1;
@@ -843,8 +847,7 @@ LAB_005546a4:
             if (((float)iVar7 < *(float *)(*(int *)(iVar2 + 8) + 0x104)) && (*piVar6 == 0)) {
               (*(Ship **)(g_gameData + 0xd0))->addWeapon(_param_1, -1);
               ghidra::str::ctor(local_40,(std::string *)_param_1);
-              (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_00,
-                         -*(int *)(_param_1 + 0x1a0));
+              (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_40));
               uStack_3c = 0x55483a;
               (this_01)->addLinef(*(char **)((char *)this + 0x20));
               goto LAB_005547d7;
@@ -866,7 +869,7 @@ LAB_005546a4:
     ghidra::str::assign(local_40,"`3BUY [weapon]`2: purchase a weapon",0x23);
     pTVar8 = *(TextEngine **)((char *)this + 0x20);
   }
-  (pTVar8)->addLine();
+  (pTVar8)->addLine(*(std::string *)(local_40));
 LAB_005547d7:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -875,9 +878,12 @@ LAB_005547d7:
 
 
 // Ghidra: void __thiscall Screen_WeaponTerminal::cmd_Info (Screen_WeaponTerminal *this,char param_1,basic_string<> *param_3,int param_4)
-void Screen_WeaponTerminal::cmd_Info(char param_1, std::string * param_3, int param_4)
+void Screen_WeaponTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  std::string * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffa8[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
@@ -915,7 +921,7 @@ void Screen_WeaponTerminal::cmd_Info(char param_1, std::string * param_3, int pa
   if (param_1 == '\0') {
     iVar5 = param_4 - (int)param_3 >> 0x1f;
     if ((param_4 - (int)param_3) / 0x18 + iVar5 == iVar5) {
-      cmd_Info(this);
+      cmd_Info(false, std::vector<std::string>());
     }
     else {
       ghidra::lib::transform___x28_x29();
@@ -924,14 +930,14 @@ void Screen_WeaponTerminal::cmd_Info(char param_1, std::string * param_3, int pa
       if (bVar2) {
         ghidra::str::assign
                   ((std::string *)&stack0xffffffa8,"`! ** Weapon Details ** ",0x18);
-        (*(TextEngine **)((char *)this + 0x20))->addLine();
+        (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffffa8));
         (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
         (this_00)->addLinef(*(char **)((char *)this + 0x20));
         (this_01)->addLinef(*(char **)((char *)this + 0x20));
       }
       else {
         ghidra::str::ctor((std::string *)&stack0xffffffa8,pbVar1);
-        pWVar4 = GameData::getWeaponClassWithIdentifier();
+        pWVar4 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffffa8));
         if (pWVar4 != (WeaponClass *)0x0) {
           local_1c = 0;
           local_18 = 0xf;
@@ -952,14 +958,14 @@ void Screen_WeaponTerminal::cmd_Info(char param_1, std::string * param_3, int pa
           }
           ghidra::str::assign
                     ((std::string *)&stack0xffffffa8,"`! ** Weapon Details ** ",0x18);
-          (*(TextEngine **)((char *)this + 0x20))->addLine();
+          (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffffa8));
           (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
           (this_02)->addLinef(*(char **)((char *)this + 0x20));
           (this_03)->addLinef(*(char **)((char *)this + 0x20));
           (this_04)->addLinef(*(char **)((char *)this + 0x20));
           if (*(int *)(pWVar4 + 0x1b4) == 4) {
             ghidra::str::assign((std::string *)&stack0xffffffa8,"`3Size  : `8n/a",0xf);
-            (*(TextEngine **)((char *)this + 0x20))->addLine();
+            (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffffa8));
             this_06 = extraout_ECX;
           }
           else {
@@ -990,7 +996,7 @@ void Screen_WeaponTerminal::cmd_Info(char param_1, std::string * param_3, int pa
     ghidra::str::assign
               ((std::string *)&stack0xffffffa8,
                "`3INFO [weapon]`2: get detailed information about a weapon for sale",0x43);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffffa8));
   }
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1022,13 +1028,13 @@ void Screen_WeaponTerminal::showCommandList()
   // [seh] ExceptionList = &local_10;
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"",0);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"`%Weapon Terminal 3.0.1 `7(c) by Purchase Tech",0x2e);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"`0Valid commands:",0x11);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   local_14 = 0;
   if (*(int *)((char *)this + 0x2c) - *(int *)((char *)this + 0x28) >> 6 != 0) {
     do {
@@ -1037,7 +1043,7 @@ void Screen_WeaponTerminal::showCommandList()
       pTVar1 = *(TextEngine **)((char *)this + 0x20);
       // [seh] local_8 = 0;
       ghidra::str::ctor(local_58,(std::string *)local_30);
-      (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+      (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_1c) {
         pnVar3 = (nothrow_t *)(local_1c + 1);
@@ -1059,7 +1065,7 @@ void Screen_WeaponTerminal::showCommandList()
   pTVar1 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8 = 1;
   ghidra::str::ctor(local_58,(std::string *)local_30);
-  (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+  (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
   if (0xf < local_1c) {
     pnVar3 = (nothrow_t *)(local_1c + 1);
     pvVar2 = local_30[0];

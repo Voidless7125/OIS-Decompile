@@ -14,7 +14,7 @@ public:
     SaveMetaData * metadataForSave(int param_1);
     void loadGame();
     void saveGame();
-    static void writeLengthString(undefined4 * param_1);
+    static void writeLengthString(_iobuf * param_1, std::string param_2);
     static void readLengthString(_iobuf * param_1);
     void saveGameV12(_iobuf * param_1);
     void loadGameV12(_iobuf * param_1);

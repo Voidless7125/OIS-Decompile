@@ -8,7 +8,7 @@ class Faction {
 public:
     ~Faction();
     void getAccess();
-    bool officeAtLocation(char * param_2);
+    bool officeAtLocation(std::string param_1);
     void modifyState(int param_1);
     int getCurrentTier();
     int amountCanBorrow();

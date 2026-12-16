@@ -33,9 +33,11 @@ void NetworkClient::initialise()
 
 
 // Ghidra: bool __thiscall NetworkClient::validServer(undefined4 param_1,void *param_2)
-bool NetworkClient::validServer(undefined4 param_1, void * param_2)
+bool NetworkClient::validServer(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   int iVar2;
@@ -106,7 +108,7 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
   *(undefined4 *)(g_gameData + 0x274) = 0xffffffff;
   *(undefined2 *)(g_gameLogic + 0x71) = 1;
   strUsingArgs((char *)&stack0xffffffd0);
-  addChatLogItem(this);
+  addChatLogItem(*(std::string *)(&stack0xffffffd0));
   if (*(void **)((char *)this + 0x34) != (void *)0x0) {
     operator_delete(*(void **)((char *)this + 0x34),(nothrow_t *)0x34);
   }
@@ -165,7 +167,7 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
     pcVar3 = "Error: STARTUP_OTHER_FAILURE";
   }
   ghidra::str::assign((std::string *)&stack0xffffffc0,pcVar3,uVar4);
-  addChatLogItem(this);
+  addChatLogItem(*(std::string *)(&stack0xffffffc0));
 switchD_0041af99_caseD_2:
   uVar2 = (**(code **)(**(int **)((char *)this + 0x30) + 0x30))();
   switch(uVar2) {
@@ -200,7 +202,7 @@ switchD_0041af99_caseD_2:
   }
   abStack_64[0] = (std::string)0x0;
   ghidra::str::assign(abStack_64,pcVar3,uVar4);
-  addChatLogItem(this);
+  addChatLogItem(*(std::string *)(abStack_64));
 switchD_0041b083_default:
   ((char *)this)[0x1c] = (byte)0x0;
   return;
@@ -331,7 +333,7 @@ void NetworkClient::runLogic(float param_1)
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_REMOTE_SYSTEM_REQUIRES_PUBLIC_KEY",
                    0x2b);
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 0;
         debugPrint("ERROR","ID_REMOTE_SYSTEM_REQUIRES_PUBLIC_KEY");
         break;
@@ -339,14 +341,14 @@ void NetworkClient::runLogic(float param_1)
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_OUR_SYSTEM_REQUIRES_SECURITY",0x26)
         ;
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 0;
         debugPrint("ERROR","ID_OUR_SYSTEM_REQUIRES_SECURITY");
         break;
       case 0xc:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_PUBLIC_KEY_MISMATCH",0x1d);
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 0;
         debugPrint("ERROR","ID_PUBLIC_KEY_MISMATCH");
         break;
@@ -359,7 +361,7 @@ LAB_0041c326:
         break;
       case 0x10:
         ghidra::str::assign((std::string *)&stack0xffffff80,"Connected to server.",0x14);
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 2;
         debugPrint("MULTI","Connected to server.");
         local_1c = (SystemManager *)&stack0xffffff80;
@@ -372,7 +374,7 @@ LAB_0041c326:
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
         ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        NetworkData::sendSetClientInfo();
+        NetworkData::sendSetClientInfo(*(std::string *)(&stack0xffffff80), *(std::string *)(&uStack_98));
         ghidra::any_singleton();
         local_34 = 0x86;
         local_33 = 0;
@@ -403,14 +405,14 @@ LAB_0041c326:
       case 0x11:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_CONNECTION_ATTEMPT_FAILED",0x23);
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 0;
         debugPrint("ERROR","ID_CONNECTION_ATTEMPT_FAILED");
         break;
       case 0x12:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_ALREADY_CONNECTED",0x1b);
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 0;
         debugPrint("ERROR","ID_ALREADY_CONNECTED");
         break;
@@ -418,21 +420,21 @@ LAB_0041c326:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_NO_FREE_INCOMING_CONNECTIONS",0x26)
         ;
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 0;
         debugPrint("ERROR","ID_NO_FREE_INCOMING_CONNECTIONS");
         break;
       case 0x17:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_CONNECTION_BANNED",0x1b);
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 0;
         debugPrint("ERROR","ID_CONNECTION_BANNED");
         break;
       case 0x18:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_INVALID_PASSWORD",0x1a);
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 0;
         debugPrint("ERROR","ID_INVALID_PASSWORD");
         break;
@@ -440,14 +442,14 @@ LAB_0041c326:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_INCOMPATIBLE_PROTOCOL_VERSION",0x27
                   );
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 0;
         debugPrint("ERROR","ID_INCOMPATIBLE_PROTOCOL_VERSION");
         break;
       case 0x1a:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_IP_RECENTLY_CONNECTED",0x1f);
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         *(undefined4 *)((char *)this_ + 0x20) = 0;
         debugPrint("ERROR","ID_IP_RECENTLY_CONNECTED");
         break;
@@ -494,7 +496,7 @@ LAB_0041c326:
         break;
       case 0x8d:
         ghidra::str::assign((std::string *)&stack0xffffff80,"Beginning game...",0x11);
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         if (OISConfiguration::multiDebug != false) {
           debugPrint("NETWORK","Received ID_START_GAME. Initialising client.");
         }
@@ -532,7 +534,7 @@ LAB_0041c326:
           ghidra::str::assign
                     ((std::string *)&stack0xffffff80,(char *)(iVar21 + 10),
                      (int)pcVar24 - (int)local_1c);
-          (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->addEmptyModule();
+          (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->addEmptyModule(0, *(std::string *)(&stack0xffffff80));
         }
         else {
           uVar12 = 0;
@@ -886,7 +888,7 @@ LAB_0041beac:
         // [seh] local_8 = 6;
         pNVar13 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        addChatLogItem(pNVar13);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         pcVar24 = (char *)(iVar21 + 1);
         do {
           cVar2 = *pcVar24;
@@ -1005,9 +1007,10 @@ LAB_0041c333:
 
 
 // Ghidra: void __thiscall NetworkClient::addChatLogItem(NetworkClient *this,void *param_2)
-void NetworkClient::addChatLogItem(void * param_2)
+void NetworkClient::addChatLogItem(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   ghidra::vector *this_00;
   std::string *this_01;
   void *pvVar1;

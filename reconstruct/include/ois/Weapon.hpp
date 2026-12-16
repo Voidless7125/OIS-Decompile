@@ -25,7 +25,7 @@ public:
     void updateTarget();
     void runTravelLogic(float param_1);
     void runStopLogic(float param_1);
-    void runAimLogic(undefined4 param_1, undefined4 param_3);
+    void runAimLogic(float param_1, Vec2 param_2);
     void goActive();
     void setTarget(GameObject * param_1);
     void unsetTarget();

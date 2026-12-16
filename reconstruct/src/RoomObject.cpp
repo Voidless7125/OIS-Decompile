@@ -359,7 +359,7 @@ bool RoomObject::spawnPointCheck()
     uStack_8c = 0x53a237;
     ghidra::str::ctor(abStack_84,pbVar15);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    pGVar8 = GameData::getCharacterAtSpawnPoint();
+    pGVar8 = GameData::getCharacterAtSpawnPoint(*(std::string *)(local_6c), *(std::string *)(abStack_84));
     // [seh] local_8 = 0xffffffff;
     if (pGVar8 == (GameCharacter *)0x0) goto LAB_0053a256;
 LAB_0053a430:
@@ -380,13 +380,13 @@ LAB_0053a430:
           // [seh] local_8._0_1_ = 4;
           ghidra::str::ctor(abStack_9c,pbVar15);
           // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-          GameData::getCharacterLocationAtSpawnPoint();
+          GameData::getCharacterLocationAtSpawnPoint(*(std::string *)(abStack_84), *(std::string *)(abStack_9c));
           // [seh] local_8 = 0xffffffff;
-          setCharacter(this);
+          setCharacter(*(std::string *)(abStack_9c), nullptr);
         }
         else if ((*(int *)(pGVar8 + 0xf0) - *(int *)(pGVar8 + 0xec) & 0xfffffffcU) != 0) {
           ghidra::str::ctor(local_6c,(std::string *)(pGVar8 + 0xf8));
-          setCharacter(this);
+          setCharacter(*(std::string *)(local_6c), nullptr);
         }
       }
       else {
@@ -444,7 +444,7 @@ LAB_0053a256:
       }
       uStack_78 = 0x53a2b9;
       ghidra::str::assign(local_6c,pcVar16,uVar17);
-      pGVar8 = GameData::getCharacter();
+      pGVar8 = GameData::getCharacter(*(std::string *)(local_6c));
       if (pGVar8 != (GameCharacter *)0x0) goto LAB_0053a430;
     }
     if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
@@ -749,7 +749,7 @@ void RoomObject::render(Node * param_1)
       bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
       if (bVar6) {
         ghidra::str::ctor((std::string *)&stack0xffffff08,pbVar1);
-        OSInterface::getLocationForAsset();
+        OSInterface::getLocationForAsset(*(std::string *)(&stack0xffffff08));
         local_14._0_1_ = 6;
         pbVar18 = (std::string *)strUsingArgs((char *)local_48);
         local_14._0_1_ = 7;
@@ -764,7 +764,7 @@ void RoomObject::render(Node * param_1)
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff04,
                  (std::string *)(this + *(int *)((char *)this + 0x7c) * 0x18 + 0x104));
-      OSInterface::getLocationForAsset();
+      OSInterface::getLocationForAsset(*(std::string *)(&stack0xffffff04));
       local_14._0_1_ = 9;
       pbVar21 = (std::string *)strUsingArgs((char *)local_48);
       local_14._0_1_ = 10;
@@ -814,7 +814,7 @@ void RoomObject::render(Node * param_1)
       bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
       if (bVar6) {
         ghidra::str::ctor((std::string *)&stack0xffffff08,pbVar1);
-        pcVar7 = (char *)OSInterface::getLocationForAsset();
+        pcVar7 = (char *)OSInterface::getLocationForAsset(*(std::string *)(&stack0xffffff08));
         local_14._0_1_ = 1;
         if (0xf < *(uint *)(pcVar7 + 0x14)) {
           pcVar7 = *(char **)pcVar7;
@@ -862,7 +862,7 @@ LAB_0053b33e:
       }
       else {
         ghidra::str::ctor((std::string *)&stack0xffffff08,pbVar1);
-        pcVar7 = (char *)OSInterface::getLocationForAsset();
+        pcVar7 = (char *)OSInterface::getLocationForAsset(*(std::string *)(&stack0xffffff08));
         local_14._0_1_ = 3;
         if (0xf < *(uint *)(pcVar7 + 0x14)) {
           pcVar7 = *(char **)pcVar7;
@@ -1049,7 +1049,7 @@ LAB_0053b700:
       if (!bVar6) {
         ghidra::str::ctor
                   ((std::string *)&uStack_108,(std::string *)((char *)this + 0x58));
-        pCVar20 = (ShipData::currentlyBoardedShip)->getConsoleDamage();
+        pCVar20 = (ShipData::currentlyBoardedShip)->getConsoleDamage(*(std::string *)(&uStack_108));
         if ((pCVar20 != (ConsoleDamage *)0x0) && (*(int *)(pCVar20 + 0x24) != 0)) {
           local_b8 = (float)*(int *)(pCVar20 + 0x24) + local_b8;
           (**(code **)(**(int **)((char *)this + 0x3dc) + 0xc4))();
@@ -1082,7 +1082,7 @@ LAB_0053b700:
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff08,
                    (std::string *)(this + *(int *)((char *)this + 0x7c) * 0x18 + 0x104));
-        splitStringBy();
+        splitStringBy(*(std::string *)(&stack0xffffff08), 0);
         local_14._0_1_ = 0x16;
         ghidra::str::ctor((std::string *)local_48,local_54);
         local_14._0_1_ = 0x17;
@@ -1735,7 +1735,7 @@ void RoomObject::runAnimation()
     // [seh] local_8._0_1_ = 2;
     pCVar5 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0;
-    pwVar6 = (word *)(pCVar5)->getRandomAnimation(ppvVar14);
+    pwVar6 = (word *)(pCVar5)->getRandomAnimation(*(std::string *)(&uStack_d0), *(std::string *)(aCStack_e8));
     if ((word *)&local_2c != pwVar6) {
       // [mislabelled-dtor] word::~word((word *)&local_2c);
       local_2c = *(std::string **)pwVar6;
@@ -2197,7 +2197,7 @@ void RoomObject::generateScreen(int param_1)
     ghidra::str::ctor
               ((std::string *)&stack0xffffffc0,
                (std::string *)(*(int *)((char *)this + 0x394) + 0x10 + iVar4));
-    pSVar2 = GameData::getScreenLayout();
+    pSVar2 = GameData::getScreenLayout(*(std::string *)(&stack0xffffffc0));
     if (pSVar2 == (ScreenLayout *)0x0) {
       debugPrint("ERROR","Unknown screen layout: %s");
     }
@@ -2272,7 +2272,7 @@ bool RoomObject::isInteractAble()
     // [seh] local_8 = 0;
     pCVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    pCVar8 = (pCVar7)->getConversation(uVar11, uVar12);
+    pCVar8 = (pCVar7)->getConversation(*(std::string *)(local_78), uVar11, uVar12);
     if (pCVar8 == (Conversation *)0x0) goto LAB_0053cfa6;
 LAB_0053d042:
     bVar3 = false;
@@ -2346,7 +2346,7 @@ LAB_0053d049:
     uVar11 = *(undefined4 *)(**(int **)(g_gameData + 0x128) + 0x5c);
     pCVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pCVar7)->getConversation(uVar11, uVar12);
+    (pCVar7)->getConversation(*(std::string *)(local_78), uVar11, uVar12);
   }
 LAB_0053d167:
   // [seh] ExceptionList = local_10;
@@ -2881,7 +2881,7 @@ void RoomObject::runLogic(float param_1)
     // [seh] local_8 = 1;
     pCVar6 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    pCVar7 = (pCVar6)->getConversation(uVar18, uVar19);
+    pCVar7 = (pCVar6)->getConversation(*(std::string *)(aPStack_70), uVar18, uVar19);
     fVar16 = *(float *)((char *)this + 0xf4);
     *(float *)((char *)this + 0xf4) = fVar16 - param_1;
     if (fVar16 - param_1 <= 0.0) {
@@ -3145,9 +3145,11 @@ void RoomObject::clearTextureElements()
 
 
 // Ghidra: void __thiscall RoomObject::addTextureElement(RoomObject *this,undefined4 param_2,undefined4 *param_3)
-void RoomObject::addTextureElement(undefined4 param_2, undefined4 * param_3)
+void RoomObject::addTextureElement(std::string hg_pdb_p0, cocos2d::RenderTexture * hg_pdb_p1)
 
 {
+  undefined4 param_2 = {};  // [pdb-shim] old param
+  undefined4 * param_3 = {};  // [pdb-shim] old param
   AnimationFrames **ppAVar1;
   std::string *this_00;
   undefined4 *puVar2;
@@ -3226,9 +3228,10 @@ void RoomObject::addTextureElement(undefined4 param_2, undefined4 * param_3)
 
 
 // Ghidra: Sprite * __thiscall RoomObject::getTextureElement(RoomObject *this,char *param_2)
-Sprite * RoomObject::getTextureElement(char * param_2)
+cocos2d::Sprite * RoomObject::getTextureElement(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -3313,9 +3316,11 @@ void RoomObject::unsetCharacter()
 
 
 // Ghidra: void __thiscall RoomObject::setCharacter(RoomObject *this,int param_2,void *param_3)
-void RoomObject::setCharacter(int param_2, void * param_3)
+void RoomObject::setCharacter(std::string hg_pdb_p0, CharacterLocation * hg_pdb_p1)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_00;
   char cVar1;
@@ -3358,20 +3363,20 @@ void RoomObject::setCharacter(int param_2, void * param_3)
   // [seh] local_8._0_1_ = 2;
   pCVar6 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  pCVar7 = (pCVar6)->getConversation(uVar5, uVar14);
+  pCVar7 = (pCVar6)->getConversation(*(std::string *)(abStack_48), uVar5, uVar14);
   if (pCVar7 != (Conversation *)0x0) {
     uStack_3c = 0x53e7ed;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
     if (!bVar2) {
       ghidra::str::ctor(abStack_48,(std::string *)(pCVar7 + 0x74));
-      CVar8 = getCharacterEyeState();
+      CVar8 = getCharacterEyeState(*(std::string *)(abStack_48));
       *(CharacterEyeState *)(*(int *)(*(int *)((char *)this + 0x100) + 0x1c) + 0x58) = CVar8;
     }
     uStack_3c = 0x53e82f;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
     if (!bVar2) {
       ghidra::str::ctor(abStack_48,(std::string *)(pCVar7 + 0x5c));
-      CVar9 = getCharacterMouthState();
+      CVar9 = getCharacterMouthState(*(std::string *)(abStack_48));
       *(CharacterMouthState *)(*(int *)(*(int *)((char *)this + 0x100) + 0x1c) + 0x54) = CVar9;
     }
   }

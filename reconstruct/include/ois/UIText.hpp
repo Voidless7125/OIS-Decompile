@@ -7,18 +7,18 @@
 class UIText {
 public:
     UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5);
-    static UIText * create(undefined1 param_1, void * param_2);
-    static UIText * create(void * param_1);
+    static UIText * create(int param_1, int param_2, std::string param_3, float param_4, bool param_5);
+    static UIText * create(std::string param_1, float param_2, bool param_3);
     ~UIText();
     static void translateColour(char param_1);
-    void setText(char param_2, char param_3, std::string * param_4);
+    void setText(std::string param_1, bool param_2, bool param_3);
     void cleanup();
     void cleanupRender();
-    static int generateLines(undefined4 * param_1);
+    static int generateLines(std::vector<std::string> & param_1, std::string param_2, int param_3);
     void update();
-    static int getRealWidthWithoutMacros(void * param_1);
-    static void getTextWithoutMacros(undefined4 * param_1);
-    static int getActualTextWidth(void * param_1);
+   static  static int getRealWidthWithoutMacros(std::string param_1);
+   static  static std::string * getTextWithoutMacros(std::string param_1);
+    static int getActualTextWidth(std::string param_1, float param_2);
     void setOpacity(uchar param_1);
     UIText() {}
 

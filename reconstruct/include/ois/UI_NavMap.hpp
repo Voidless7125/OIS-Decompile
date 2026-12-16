@@ -22,8 +22,8 @@ public:
     SensorData * getShipLook(SensorData * param_1, bool param_2);
     Ship * getShipLook(Ship * param_1, bool param_2);
     void centreOfMap();
-    float * positionForWorldPosition(float * param_2, float param_3, float param_4);
-    float * worldPositionForPosition(float * param_2, float param_3, float param_4);
+    Vec2 * positionForWorldPosition(Vec2 param_1);
+    Vec2 * worldPositionForPosition(Vec2 param_1);
     void renderDetectionCone(SensorData * param_1, NM_MapObject * param_2, float param_3);
     void renderSensorObject(SensorData * param_1, float param_2);
     void renderCraft(Ship * param_1, SensorData * param_2, float param_3);

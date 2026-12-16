@@ -111,17 +111,17 @@ LAB_0055e44c:
   }
   if ((param_1 == -1) && (in_stack_00000020 != 0)) {
     ghidra::str::ctor(abStack_68,(std::string *)&param_5);
-    iVar4 = getActualTextWidth();
+    iVar4 = getActualTextWidth(*(std::string *)(abStack_68), 0.0f);
     *(int *)((char *)this + 0x294) = iVar4 + 2;
   }
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
   if (!bVar1) {
     ghidra::str::ctor(abStack_68,(std::string *)&param_5);
-    setText(this,0,0);
+    setText(*(std::string *)(abStack_68), 0, 0);
   }
   if (*(int *)((char *)this + 0x298) == -1) {
     ghidra::str::ctor(abStack_68,(std::string *)((char *)this + 0x2c0));
-    iVar4 = generateLines();
+    iVar4 = generateLines(*(std::vector<std::string> *)nullptr, *(std::string *)(abStack_68), 0);
     *(int *)((char *)this + 0x29c) = iVar4;
     *(int *)((char *)this + 0x298) = (int)((float)(iVar4 + -1) + (float)iVar4 * 7.0);
   }
@@ -139,7 +139,7 @@ LAB_0055e44c:
         ghidra::str::ctor((std::string *)local_30,pbVar9);
         // [seh] local_8._0_1_ = 8;
         ghidra::str::ctor(abStack_68,(std::string *)local_30);
-        iVar5 = getActualTextWidth();
+        iVar5 = getActualTextWidth(*(std::string *)(abStack_68), 0.0f);
         // [seh] local_8._0_1_ = 6;
         if (iVar4 < iVar5) {
           iVar4 = iVar5;
@@ -184,9 +184,11 @@ LAB_0055e44c:
 
 
 // Ghidra: UIText * __cdecl UIText::create(undefined1 param_1,void *param_2)
-UIText * UIText::create(undefined1 param_1, void * param_2)
+UIText * UIText::create(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2, float hg_pdb_p3, bool hg_pdb_p4)
 
 {
+  undefined1 param_1 = {};  // [pdb-shim] old param
+  void * param_2 = {};  // [pdb-shim] old param
   UIText *pUVar1;
   Ref *this_;
   undefined4 in_ECX;
@@ -241,9 +243,10 @@ UIText * UIText::create(undefined1 param_1, void * param_2)
 
 
 // Ghidra: UIText * __cdecl UIText::create(void *param_1)
-UIText * UIText::create(void * param_1)
+UIText * UIText::create(std::string hg_pdb_p0, float hg_pdb_p1, bool hg_pdb_p2)
 
 {
+  void * param_1 = {};  // [pdb-shim] old param
   UIText *pUVar1;
   Ref *this_;
   undefined1 in_CL;
@@ -439,9 +442,12 @@ void UIText::translateColour(char param_1)
 
 
 // Ghidra: void __thiscall UIText::setText(UIText *this,char param_2,char param_3,basic_string<> *param_4)
-void UIText::setText(char param_2, char param_3, std::string * param_4)
+void UIText::setText(std::string hg_pdb_p0, bool hg_pdb_p1, bool hg_pdb_p2)
 
 {
+  char param_2 = {};  // [pdb-shim] old param
+  char param_3 = {};  // [pdb-shim] old param
+  std::string * param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   std::string *pbVar2;
@@ -481,7 +487,7 @@ void UIText::setText(char param_2, char param_3, std::string * param_4)
   }
   if (*(int *)((char *)this + 0x298) == -1) {
     ghidra::str::ctor(abStack_64,(std::string *)pbVar6);
-    iVar3 = generateLines();
+    iVar3 = generateLines(*(std::vector<std::string> *)nullptr, *(std::string *)(abStack_64), 0);
     *(int *)((char *)this + 0x29c) = iVar3;
     *(int *)((char *)this + 0x298) = (int)((float)(iVar3 + -1) + (float)iVar3 * 7.0);
   }
@@ -501,7 +507,7 @@ void UIText::setText(char param_2, char param_3, std::string * param_4)
         ghidra::str::ctor((std::string *)local_2c,pbVar8);
         // [seh] local_8._0_1_ = 1;
         ghidra::str::ctor(abStack_64,(std::string *)local_2c);
-        iVar4 = getActualTextWidth();
+        iVar4 = getActualTextWidth(*(std::string *)(abStack_64), 0.0f);
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
         if (iVar3 < iVar4) {
           iVar3 = iVar4;
@@ -591,9 +597,10 @@ void UIText::cleanupRender()
 
 
 // Ghidra: int __cdecl UIText::generateLines(undefined4 *param_1)
-int UIText::generateLines(undefined4 * param_1)
+int UIText::generateLines(std::vector<std::string> & hg_pdb_p0, std::string hg_pdb_p1, int hg_pdb_p2)
 
 {
+  undefined4 * param_1 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_;
@@ -736,7 +743,7 @@ int UIText::generateLines(undefined4 * param_1)
           }
           ghidra::str::assign((std::string *)local_74,(char *)ppppcVar7,local_2c);
           ghidra::str::ctor(local_144,(std::string *)local_3c);
-          local_58 = getActualTextWidth();
+          local_58 = getActualTextWidth(*(std::string *)(local_144), 0.0f);
           if (local_e8 == pbVar16) {
             ghidra::lib::vector___Emplace_reallocate
                       ((ghidra::vector *)&local_f0,(word *)pbVar16,(word *)local_74);
@@ -758,7 +765,7 @@ int UIText::generateLines(undefined4 * param_1)
         ghidra::str::assign((std::string *)local_74," ",1);
         local_144[0] = (std::string)0x0;
         ghidra::str::assign(local_144," ",1);
-        local_58 = getActualTextWidth();
+        local_58 = getActualTextWidth(*(std::string *)(local_144), 0.0f);
         local_5c = (std::string)0x1;
         if (local_e8 == pbVar16) {
           ghidra::lib::vector___Emplace_reallocate
@@ -818,7 +825,7 @@ joined_r0x0055f226:
           }
           ghidra::str::assign((std::string *)local_94,(char *)ppppcVar7,local_2c);
           ghidra::str::ctor(local_144,(std::string *)local_3c);
-          local_78 = getActualTextWidth();
+          local_78 = getActualTextWidth(*(std::string *)(local_144), 0.0f);
           if (local_e8 == pbVar16) {
             ghidra::lib::vector___Emplace_reallocate
                       ((ghidra::vector *)&local_f0,(word *)pbVar16,(word *)local_94);
@@ -878,7 +885,7 @@ joined_r0x0055f226:
       }
       ghidra::str::assign((std::string *)local_b4,(char *)ppppcVar7,local_2c);
       ghidra::str::ctor(local_144,(std::string *)local_3c);
-      local_98 = getActualTextWidth();
+      local_98 = getActualTextWidth(*(std::string *)(local_144), 0.0f);
       if (local_e8 == pbVar16) {
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&local_f0,(word *)pbVar16,(word *)local_b4)
         ;
@@ -1488,7 +1495,7 @@ LAB_0055ff9a:
     ghidra::str::ctor
               ((std::string *)&stack0xffffff6c,(std::string *)((char *)this_ + 0x2c0));
     pUVar19 = this_ + 0x2d8;
-    iVar7 = generateLines();
+    iVar7 = generateLines(*(std::vector<std::string> *)nullptr, *(std::string *)(&stack0xffffff6c), 0);
     *(int *)((char *)this_ + 0x29c) = iVar7;
     local_2d = '\0';
     iVar7 = *(int *)((char *)this_ + 0x2dc) - *(int *)pUVar19 >> 0x1f;
@@ -1777,7 +1784,7 @@ LAB_0055ff9a:
       fStack_9c = 7.899718e-39;
       (**(code **)(**(int **)((char *)this_ + 0x280) + 0x48))();
       ghidra::str::ctor(abStack_b0,(std::string *)((char *)this_ + 0x2c0));
-      iVar7 = getActualTextWidth();
+      iVar7 = getActualTextWidth(*(std::string *)(abStack_b0), 0.0f);
       if (*(int *)((char *)this_ + 0x294) < iVar7) {
         iVar7 = *(int *)((char *)this_ + 0x294);
       }
@@ -1807,9 +1814,10 @@ LAB_0055ff9a:
 
 
 // Ghidra: int __cdecl UIText::getRealWidthWithoutMacros(void *param_1)
-int UIText::getRealWidthWithoutMacros(void * param_1)
+int UIText::getRealWidthWithoutMacros(std::string hg_pdb_p0)
 
 {
+  void * param_1 = {};  // [pdb-shim] old param
   uint *puVar1;
   void *pvVar2;
   int iVar3;
@@ -1836,7 +1844,7 @@ int UIText::getRealWidthWithoutMacros(void * param_1)
   uVar7 = 0;
   local_14 = 0;
   ghidra::str::ctor(abStack_4c,(std::string *)&param_1);
-  splitStringBy();
+  splitStringBy(*(std::string *)(abStack_4c), 0);
   local_18 = (local_20 - local_24) / 0x18;
   if (local_18 != 0) {
     puVar6 = (uint *)(local_24 + 0x10);
@@ -1890,9 +1898,10 @@ int UIText::getRealWidthWithoutMacros(void * param_1)
 
 
 // Ghidra: void __cdecl UIText::getTextWithoutMacros(undefined4 *param_1)
-void UIText::getTextWithoutMacros(undefined4 * param_1)
+std::string * UIText::getTextWithoutMacros(std::string hg_pdb_p0)
 
 {
+  undefined4 * param_1 = {};  // [pdb-shim] old param
   undefined4 *puVar1;
   std::string *in_ECX;
   undefined4 *puVar2;
@@ -1958,9 +1967,10 @@ void UIText::getTextWithoutMacros(undefined4 * param_1)
 
 
 // Ghidra: int __cdecl UIText::getActualTextWidth(void *param_1)
-int UIText::getActualTextWidth(void * param_1)
+int UIText::getActualTextWidth(std::string hg_pdb_p0, float hg_pdb_p1)
 
 {
+  void * param_1 = {};  // [pdb-shim] old param
   int iVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1977,7 +1987,7 @@ int UIText::getActualTextWidth(void * param_1)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_3c,(std::string *)&param_1);
-  iVar1 = getRealWidthWithoutMacros();
+  iVar1 = getRealWidthWithoutMacros(*(std::string *)(abStack_3c));
   if (0xf < in_stack_00000018) {
     pnVar3 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar2 = param_1;

@@ -465,7 +465,7 @@ LAB_004b0f2f:
       }
       else {
         ghidra::str::ctor(abStack_b0,(std::string *)local_8c);
-        writeTextToFile();
+        writeTextToFile(nullptr, *(std::string *)(abStack_b0));
         fclose(_File);
       }
       if (0xf < local_48) {
@@ -706,7 +706,7 @@ LAB_004b17b2:
 LAB_004b1800:
       ghidra::str::ctor
                 (abStack_20f0,(std::string *)(local_2070 + local_2064 * 0x18));
-      splitStringBy();
+      splitStringBy(*(std::string *)(abStack_20f0), 0);
       iVar15 = local_2060;
       // [seh] local_8._0_1_ = 4;
       if ((local_205c - local_2060) / 0x18 == 2) {
@@ -776,7 +776,7 @@ LAB_004b1800:
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("difficulty",10,(char *)ppvVar20,(uint)pcVar21);
         if (bVar4) {
           ghidra::str::ctor(abStack_20f0,(std::string *)(iVar15 + 0x18));
-          difficulty = getDifficulty();
+          difficulty = getDifficulty(*(std::string *)(abStack_20f0));
           debugPrint("GAME","Configuration::difficulty = \'%s\'");
           uVar10 = currentResolution;
           goto LAB_004b2907;
@@ -915,7 +915,7 @@ LAB_004b1800:
                         if (bVar4) {
                           ghidra::str::ctor
                                     (abStack_20f0,(std::string *)(iVar15 + 0x18));
-                          splitStringBy();
+                          splitStringBy(*(std::string *)(abStack_20f0), 0);
                           // [seh] local_8._0_1_ = 5;
                           if (1 < (uint)((local_2078 - (int)local_207c) / 0x18)) {
                             local_204c = (InputConfiguration *)local_207c;
@@ -979,7 +979,7 @@ LAB_004b23c2:
                             local_201c = 0;
                             ghidra::str::ctor
                                       ((std::string *)&stack0xffffdf0c,local_207c);
-                            SVar9 = getShipCommandType();
+                            SVar9 = getShipCommandType(*(std::string *)(&stack0xffffdf0c));
                             pIVar11 = ghidra::any_singleton();
                             (pIVar11)->setOption(SVar9, KVar18);
                             uStack_20ec = 0x4b242d;
@@ -1198,7 +1198,7 @@ void OISConfiguration::save()
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"resolution",10);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
@@ -1206,7 +1206,7 @@ void OISConfiguration::save()
     // [seh] local_8._0_1_ = 2;
     uStack_98 = 0x4b2c1e;
     strUsingArgs((char *)local_84);
-    writeTextToFile();
+    writeTextToFile(nullptr, *(std::string *)(local_84));
     // [seh] local_8._0_1_ = 0;
     if (0xf < local_18) {
       pnVar17 = (nothrow_t *)(local_18 + 1);
@@ -1228,31 +1228,31 @@ LAB_004b2c55:
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"lastverplayed",0xd);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     ghidra::str::ctor(local_84,(std::string *)&username);
     // [seh] local_8._0_1_ = 4;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"name",4);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     ghidra::str::ctor(local_84,(std::string *)&serverIP);
     // [seh] local_8._0_1_ = 5;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"serverip",8);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     ghidra::str::ctor(local_84,(std::string *)&serverPort);
     // [seh] local_8._0_1_ = 6;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"port",4);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     ghidra::str::ctor(local_84,(std::string *)&scenario);
     // [seh] local_8._0_1_ = 7;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"scenario",8);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     pcVar2 = *(char **)(&UNK_005dfd68 + difficulty * 4);
     local_84[0] = (std::string)0x0;
     pcVar14 = pcVar2;
@@ -1265,20 +1265,20 @@ LAB_004b2c55:
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"difficulty",10);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     pNVar8 = ghidra::any_singleton();
     ghidra::str::ctor(local_84,(std::string *)pNVar8);
     // [seh] local_8._0_1_ = 9;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"servername",10);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     strUsingArgs((char *)local_84);
     // [seh] local_8._0_1_ = 10;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"soundvolume",0xb);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     pSVar10 = ghidra::any_singleton();
     (pSVar10)->resetSoundVolume();
     strUsingArgs((char *)local_84);
@@ -1286,46 +1286,46 @@ LAB_004b2c55:
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"musicvolume",0xb);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     pSVar10 = ghidra::any_singleton();
     FMOD::ChannelControl::isPlaying(*(bool **)(pSVar10 + 100));
     FMOD::ChannelControl::setVolume(*(float *)(pSVar10 + 100));
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"keysounds",9);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"scrollwheel",0xb);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"alwaysshowmenu",0xe);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"sendanalytics",0xd);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"hardware",8);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"hardwarecrlf",0xc);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"ignorecom12",0xb);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"nocameramotion",0xe);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"tooltips",8);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"skipintro",9);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"multiplayerverbosedebug",0x17);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"alternatetextrendering",0x16);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     if (ghidra::Singleton<void>::instance == (InputConfiguration *)0x0) {
       pIVar11 = (InputConfiguration *)operator_new(0x24);
       // [seh] local_8._0_1_ = 0xc;
@@ -1375,7 +1375,7 @@ LAB_004b3284:
         // [seh] local_8._0_1_ = 0xe;
         uStack_98 = 0x4b32ae;
         strUsingArgs((char *)local_84);
-        writeTextToFile();
+        writeTextToFile(nullptr, *(std::string *)(local_84));
         // [seh] local_8._0_1_ = 0;
         pIVar11 = (InputConfiguration *)ghidra::Singleton<void>::instance;
         if (0xf < local_18) {

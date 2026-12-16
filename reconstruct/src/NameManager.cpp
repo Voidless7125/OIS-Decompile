@@ -39,7 +39,7 @@ void NameManager::loadNames()
   local_5c[0] = (std::string)0x0;
   local_18 = this;
   ghidra::str::assign(local_5c,"freighter_names.txt",0x13);
-  loadLinesFromFile();
+  loadLinesFromFile(*(std::string *)(local_5c));
   // [seh] local_8 = 0;
   local_14 = 0;
   iVar5 = local_20 - local_24 >> 0x1f;
@@ -67,7 +67,7 @@ void NameManager::loadNames()
   }
   local_5c[0] = (std::string)0x0;
   ghidra::str::assign(local_5c,"pirate_names.txt",0x10);
-  pvVar4 = (ghidra::vector *)loadLinesFromFile();
+  pvVar4 = (ghidra::vector *)loadLinesFromFile(*(std::string *)(local_5c));
   if ((ghidra::vector *)&local_24 != pvVar4) {
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);
     local_24 = *(int *)pvVar4;
@@ -105,7 +105,7 @@ void NameManager::loadNames()
   }
   local_5c[0] = (std::string)0x0;
   ghidra::str::assign(local_5c,"police_names.txt",0x10);
-  pvVar4 = (ghidra::vector *)loadLinesFromFile();
+  pvVar4 = (ghidra::vector *)loadLinesFromFile(*(std::string *)(local_5c));
   if ((ghidra::vector *)&local_24 != pvVar4) {
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);
     local_24 = *(int *)pvVar4;
@@ -140,7 +140,7 @@ void NameManager::loadNames()
   }
   local_5c[0] = (std::string)0x0;
   ghidra::str::assign(local_5c,"military_names.txt",0x12);
-  pvVar4 = (ghidra::vector *)loadLinesFromFile();
+  pvVar4 = (ghidra::vector *)loadLinesFromFile(*(std::string *)(local_5c));
   if ((ghidra::vector *)&local_24 != pvVar4) {
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);
     local_24 = *(int *)pvVar4;
@@ -175,7 +175,7 @@ void NameManager::loadNames()
   }
   local_5c[0] = (std::string)0x0;
   ghidra::str::assign(local_5c,"buyable_names.txt",0x11);
-  pvVar4 = (ghidra::vector *)loadLinesFromFile();
+  pvVar4 = (ghidra::vector *)loadLinesFromFile(*(std::string *)(local_5c));
   if ((ghidra::vector *)&local_24 != pvVar4) {
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);
     local_24 = *(int *)pvVar4;
@@ -649,9 +649,12 @@ LAB_004a5879:
 
 
 // Ghidra: void __thiscall NameManager::loadLinesFromFile(undefined4 param_1,undefined4 *param_2,void *param_3)
-void NameManager::loadLinesFromFile(undefined4 param_1, undefined4 * param_2, void * param_3)
+std::vector<std::string> * NameManager::loadLinesFromFile(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 * param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff48[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
@@ -683,7 +686,7 @@ void NameManager::loadLinesFromFile(undefined4 param_1, undefined4 * param_2, vo
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff48,(std::string *)&param_3)
   ;
-  OSInterface::getLocationForAsset();
+  OSInterface::getLocationForAsset(*(std::string *)(&stack0xffffff48));
   // [seh] local_8._0_1_ = 1;
   local_50 = 0;
   ppppcVar5 = local_48;
@@ -920,9 +923,10 @@ LAB_004a5f4f:
 
 
 // Ghidra: void __thiscall NameManager::addRego(NameManager *this,void *param_2)
-void NameManager::addRego(void * param_2)
+void NameManager::addRego(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   std::string *this_00;
   bool bVar1;
   void *pvVar2;
@@ -1042,7 +1046,7 @@ void NameManager::generateGeneralRego()
     bVar4 = regoExists(this);
   } while (bVar4);
   ghidra::str::ctor(abStack_74,(std::string *)in_stack_00000004);
-  addRego(this);
+  addRego(*(std::string *)(abStack_74));
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
   return;
@@ -1050,9 +1054,11 @@ void NameManager::generateGeneralRego()
 
 
 // Ghidra: void __thiscall NameManager::getLocationForRego(undefined4 param_1,basic_string<> *param_2,char *param_3)
-void NameManager::getLocationForRego(undefined4 param_1, std::string * param_2, char * param_3)
+std::string * NameManager::getLocationForRego(std::string hg_pdb_p0)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   void *pvVar2;
@@ -1251,7 +1257,7 @@ void NameManager::generatePoliceRego()
     bVar4 = regoExists(this);
   } while (bVar4);
   ghidra::str::ctor(abStack_74,(std::string *)in_stack_00000004);
-  addRego(this);
+  addRego(*(std::string *)(abStack_74));
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
   return;

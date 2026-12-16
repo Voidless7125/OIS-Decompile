@@ -15,12 +15,12 @@ public:
     void showCommandList();
     void reset();
     void describeModule(ModuleSaleInstance * param_1);
-    void cmd_List(char param_1, int param_3, int param_4);
-    void cmd_Repair(ShipMechanics * param_1, ShipMechanics * param_3, int param_4);
-    void cmd_Info(char param_1, int param_3, int param_4);
-    void cmd_Pods(char param_1, int param_3, int param_4);
-    void cmd_Buy(char param_1, undefined4 * param_3, int param_4);
-    void cmd_Sell(char param_1, int param_3, int param_4);
+    void cmd_List(bool param_1, std::vector<std::string> param_2);
+    void cmd_Repair(bool param_1, std::vector<std::string> param_2);
+    void cmd_Info(bool param_1, std::vector<std::string> param_2);
+    void cmd_Pods(bool param_1, std::vector<std::string> param_2);
+    void cmd_Buy(bool param_1, std::vector<std::string> param_2);
+    void cmd_Sell(bool param_1, std::vector<std::string> param_2);
     void cmd_Confirm(char param_1);
     void cmd_Cancel(char param_1);
     void cmd_Components(char param_1);

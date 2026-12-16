@@ -31,7 +31,7 @@ Faction * Sector::getMainFaction()
     // [seh] local_8 = 0;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    pFVar3 = (pFVar2)->getFactionForID();
+    pFVar3 = (pFVar2)->getFactionForID(*(std::string *)(abStack_34));
     // [seh] ExceptionList = local_10;
     return pFVar3;
   }
@@ -40,9 +40,12 @@ Faction * Sector::getMainFaction()
 
 
 // Ghidra: Zone * __thiscall Sector::getZone(Sector *this,float param_2,float param_3,char param_4)
-Zone * Sector::getZone(float param_2, float param_3, char param_4)
+Zone * Sector::getZone(Vec2 hg_pdb_p0, bool hg_pdb_p1)
 
 {
+  float param_2 = {};  // [pdb-shim] old param
+  float param_3 = {};  // [pdb-shim] old param
+  char param_4 = {};  // [pdb-shim] old param
   auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   bool bVar2;
@@ -391,7 +394,7 @@ void Sector::removeWeapon(Weapon * param_1)
       pWVar2 = param_1;
       pNVar1 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pNVar1)->removeWeapon(pWVar2);
+      (pNVar1)->removeWeapon(*(std::string *)(abStack_38), pWVar2);
       this_00 = *(Ship **)(param_1 + 0x39c);
     }
     uStack_28 = 0x5212f0;
@@ -617,9 +620,10 @@ LAB_00521679:
 
 
 // Ghidra: Ship * __thiscall Sector::getShipClosestTo(Sector *this,int param_2)
-Ship * Sector::getShipClosestTo(int param_2)
+Ship * Sector::getShipClosestTo(Vec2 hg_pdb_p0, int hg_pdb_p1)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;
@@ -890,8 +894,7 @@ LAB_00521c5a:
       iVar5 = *(int *)((char *)this + 0x84);
     } while (uVar7 < (uint)(*(int *)((char *)this + 0x88) - iVar5 >> 2));
     if (iVar6 != 0) {
-      fVar8 = angleInDegreesFrom(param_2,param_3,(float)*(double *)(iVar6 + 0x20),
-                                 (float)*(double *)(iVar6 + 0x28),uVar4);
+      fVar8 = angleInDegreesFrom(Vec2(), Vec2());
       // [seh] ExceptionList = local_10;
       return fVar8;
     }
@@ -1709,9 +1712,10 @@ NavPoint * Sector::getRandomNavPoint(MeshCategory param_1)
 
 
 // Ghidra: NavPoint * __thiscall Sector::getRandomNavPointNotNear(Sector *this,int param_1)
-NavPoint * Sector::getRandomNavPointNotNear(int param_1)
+NavPoint * Sector::getRandomNavPointNotNear(MeshCategory hg_pdb_p0, Vec2 hg_pdb_p1, float hg_pdb_p2)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   void *pvVar1;
   AnimationFrames **ppAVar2;

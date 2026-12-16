@@ -86,7 +86,7 @@ void UI_Text::render()
   }
   ghidra::str::ctor
             ((std::string *)&stack0xffffff90,(std::string *)&local_2c);
-  pUVar3 = UIText::create(0);
+  pUVar3 = UIText::create(*(std::string *)(&stack0xffffff90), 0.0f, false);
   *(UIText **)((char *)this + 0x470) = pUVar3;
   // [seh] local_8._0_1_ = 1;
   (**(code **)(*(int *)pUVar3 + 0xa0))();

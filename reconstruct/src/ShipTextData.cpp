@@ -4267,7 +4267,7 @@ void ShipTextData::getSSDockingPermit(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 8;
       ghidra::any_singleton();
       // [seh] local_8._0_1_ = 0;
-      NameManager::getLocationForRego();
+      NameManager::getLocationForRego(*(std::string *)(&uStack_88));
       // [seh] local_8._0_1_ = 9;
       pcVar1 = (char *)strUsingArgs((char *)local_5c);
       // [seh] local_8._0_1_ = 10;
@@ -4534,7 +4534,7 @@ void ShipTextData::getSSRegistration(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 6;
       ghidra::any_singleton();
       // [seh] local_8._0_1_ = 0;
-      NameManager::getLocationForRego();
+      NameManager::getLocationForRego(*(std::string *)(abStack_84));
       // [seh] local_8._0_1_ = 7;
       uStack_7c = 0x4f2594;
       pcVar2 = (char *)strUsingArgs((char *)local_5c);
@@ -4651,7 +4651,7 @@ void ShipTextData::getSSChangeDetails(Ship * param_1, int param_2)
       // [seh] local_8 = 0;
       local_84[0] = (std::string)0x0;
       ghidra::str::assign(local_84,"",0);
-      bVar6 = ShipData::checkCanChangeDetails(param_2,0);
+      bVar6 = ShipData::checkCanChangeDetails(nullptr, 0, *(std::string *)(local_84));
       if (bVar6) {
         uStack_7c = 0x4f27b7;
         pcVar2 = (char *)strUsingArgs((char *)local_44);
@@ -4679,7 +4679,7 @@ void ShipTextData::getSSChangeDetails(Ship * param_1, int param_2)
         // [seh] local_8._0_1_ = 2;
         ghidra::any_singleton();
         // [seh] local_8._0_1_ = 0;
-        NameManager::getLocationForRego();
+        NameManager::getLocationForRego(*(std::string *)(local_84));
         // [seh] local_8._0_1_ = 3;
         uStack_7c = 0x4f2853;
         pcVar2 = (char *)strUsingArgs((char *)local_44);
@@ -4825,7 +4825,7 @@ LAB_004f2cb7:
   else {
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"",0);
-    bVar3 = ShipData::checkDockedWithEarthgate(param_2,0);
+    bVar3 = ShipData::checkDockedWithEarthgate(nullptr, 0, *(std::string *)(local_84));
     if (!bVar3) {
 LAB_004f2a64:
       if (((*(int *)(param_2 + 0xd4) == 3) && (*(int *)(param_2 + 0xf8) == 1)) &&
@@ -5212,7 +5212,7 @@ LAB_004f3080:
         operator_delete(pvVar9,pnVar10);
       }
       ghidra::str::ctor(abStack_78,(std::string *)(param_2 + 0x238));
-      bVar4 = (pSVar1)->shipHasPaidForUse();
+      bVar4 = (pSVar1)->shipHasPaidForUse(*(std::string *)(abStack_78));
       if (bVar4) {
         ghidra::str::append((std::string *)&local_2c," `$**paid**",0xb);
       }
@@ -5242,7 +5242,7 @@ LAB_004f3080:
         puVar3 = (undefined4 *)piVar2[0x44];
         for (puVar11 = (undefined4 *)piVar2[0x43]; puVar11 != puVar3; puVar11 = puVar11 + 1) {
           ghidra::str::ctor(abStack_78,(std::string *)*puVar11);
-          pGVar6 = GameData::getGoodWithShortName();
+          pGVar6 = GameData::getGoodWithShortName(*(std::string *)(abStack_78));
           if (pGVar6 != (Good *)0x0) {
             uStack_70 = 0x4f32b6;
             pcVar5 = (char *)strUsingArgs((char *)local_44);
@@ -6391,7 +6391,7 @@ void ShipTextData::getMooredObjectState(Ship * param_1, int param_2)
     }
     local_6c[0] = (std::string)0x0;
     ghidra::str::assign(local_6c,"",0);
-    bVar1 = ShipData::checkMooredWreckHasUnclampedCargo(param_2,0);
+    bVar1 = ShipData::checkMooredWreckHasUnclampedCargo(nullptr, 0, *(std::string *)(local_6c));
     if (!bVar1) {
       ghidra::str::append((std::string *)&local_2c,"`$ERR  : `@*MAG LOCKED*",0x17);
     }
@@ -6473,7 +6473,7 @@ void ShipTextData::getMooredCargoState(Ship * param_1, int param_2)
     uStack_7 = 0;
     local_a0 = local_a0 & 0xffffff00;
     ghidra::str::assign((std::string *)&local_a0,"",0);
-    bVar4 = ShipData::checkMooredWreckHasNotUnclampedCargo(param_2,0);
+    bVar4 = ShipData::checkMooredWreckHasNotUnclampedCargo(nullptr, 0, *(std::string *)(&local_a0));
     if (*(int *)(param_2 + 0x174) == 0) {
       ghidra::str::assign((std::string *)&local_5c,"`8** unmoored **",0x10);
     }
@@ -7396,7 +7396,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
     if (bVar1) {
       uStack_44 = 0x4f573e;
       ghidra::str::append
@@ -7422,7 +7422,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 2;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8._0_1_ = 0;
-      bVar1 = (pFVar2)->flagSet();
+      bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
       if (bVar1) {
         uStack_44 = 0x4f57f0;
         ghidra::str::append((std::string *)&local_2c,"`%Ship State : `#JUMPING\n",0x19);
@@ -7449,7 +7449,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
         // [seh] local_8._0_1_ = 3;
         pFVar2 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 0;
-        bVar1 = (pFVar2)->flagSet();
+        bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
         if (bVar1) {
           uStack_44 = 0x4f58a2;
           ghidra::str::append
@@ -7479,7 +7479,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
           // [seh] local_8._0_1_ = 4;
           pFVar2 = ghidra::any_singleton();
           // [seh] local_8._0_1_ = 0;
-          bVar1 = (pFVar2)->flagSet();
+          bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
           if (bVar1) {
             uStack_44 = 0x4f5954;
             ghidra::str::append
@@ -7821,7 +7821,7 @@ void ShipTextData::getMooredCargoDetails(Ship * param_1, int param_2)
   uStack_7 = 0;
   local_84 = local_84 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_84,"",0);
-  bVar3 = ShipData::checkMooredWreckHasNotUnclampedCargo(param_2,0);
+  bVar3 = ShipData::checkMooredWreckHasNotUnclampedCargo(nullptr, 0, *(std::string *)(&local_84));
   if (bVar3) {
     uVar10 = 0x1f;
     pcVar9 = "`$Board vessel to remove locks.";
@@ -8606,8 +8606,7 @@ LAB_004f7951:
       }
       pSVar2 = local_d8;
       auVar15 = ZEXT416((uint)(float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18)));
-      (local_d8)->trueAngleToPosition((float)((double)*(float *)((char *)this_ + 0x104) + *(double *)((char *)this_ + 0x10)),
-                 (float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18)));
+      (local_d8)->trueAngleToPosition(Vec2());
       dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar2 + 0x120);
       if (dVar14 < 0.0) {
         dVar14 = dVar14 + 360.0;
@@ -8880,8 +8879,7 @@ LAB_004f7951:
       }
       pSVar2 = local_d8;
       auVar15 = ZEXT416((uint)(float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18)));
-      (local_d8)->trueAngleToPosition((float)((double)*(float *)((char *)this_ + 0x104) + *(double *)((char *)this_ + 0x10)),
-                 (float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18)));
+      (local_d8)->trueAngleToPosition(Vec2());
       dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar2 + 0x120);
       if (dVar14 < 0.0) {
         dVar14 = dVar14 + 360.0;
@@ -10678,7 +10676,7 @@ void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 3;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-      (pFVar4)->flagSet();
+      (pFVar4)->flagSet(*(std::string *)(&stack0xffffff58));
       pbVar5 = (std::string *)strUsingArgs((char *)local_44);
       ghidra::lib::basic_string__operator_x3d((std::string *)local_74,pbVar5);
       if (0xf < local_30) {
@@ -10699,7 +10697,7 @@ void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 4;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-      bVar2 = (pFVar4)->flagSet();
+      bVar2 = (pFVar4)->flagSet(*(std::string *)(&stack0xffffff58));
       if (!bVar2) {
         ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
       }
@@ -10991,7 +10989,7 @@ void ShipTextData::getSelectedScenarioStr(Ship * param_1, int param_2)
     bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
     if (!bVar1) {
       ghidra::str::ctor(abStack_88,pbVar9);
-      pSVar3 = GameData::getScenario();
+      pSVar3 = GameData::getScenario(*(std::string *)(abStack_88));
       if ((*(int *)(g_gameLogic + 0x74) == -1) || (*(int *)(pSVar3 + 0x6c) != 1)) {
 LAB_004fa738:
         pSVar7 = pSVar3 + 0x48;
@@ -11165,7 +11163,7 @@ LAB_004fa738:
           operator_delete(pvVar6,pnVar8);
         }
         ghidra::str::ctor(abStack_88,(std::string *)(pSVar4 + 100));
-        GameData::getShipClassWithIdentifier();
+        GameData::getShipClassWithIdentifier(*(std::string *)(abStack_88));
         uStack_80 = 0x4fa2ee;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 4;
@@ -11275,7 +11273,7 @@ LAB_004fa738:
           operator_delete(pvVar6,pnVar8);
         }
         ghidra::str::ctor(abStack_88,(std::string *)(pSVar4 + 0xc4));
-        GameData::getSpaceStation();
+        GameData::getSpaceStation(*(std::string *)(abStack_88));
         (g_gameData)->getSectorWithID(*(int *)(pSVar4 + 0x104));
         uStack_80 = 0x4fa5a2;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
@@ -11726,7 +11724,7 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
   *(byte *)(param_1) = 0;
   // [seh] local_8 = 0;
   ghidra::str::assign((std::string *)&stack0xffffff90,"",0);
-  bVar2 = ShipData::checkIsInFreeSpace(param_2,0);
+  bVar2 = ShipData::checkIsInFreeSpace(nullptr, 0, *(std::string *)(&stack0xffffff90));
   if (!bVar2) goto LAB_004fb72d;
   pcVar3 = (char *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 1;
@@ -11776,7 +11774,7 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
     operator_delete(pvVar7,pnVar8);
   }
   ghidra::str::assign((std::string *)&stack0xffffff90,"",0);
-  bVar2 = ShipData::checkHasSelectedDestination(param_2,0);
+  bVar2 = ShipData::checkHasSelectedDestination(nullptr, 0, *(std::string *)(&stack0xffffff90));
   if (bVar2) {
     ShipNumericalData::getCurrentDistanceToNavObject((Ship *)param_2,0);
     pcVar3 = (char *)strUsingArgs((char *)local_2c);
@@ -11874,7 +11872,7 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
     }
     // [seh] local_8 = local_8 & 0xffffff00;
     (*(SensorData **)(param_2 + 0x194))->getPresumedLocation();
-    ((Ship *)param_2)->trueAngleToPosition();
+    ((Ship *)param_2)->trueAngleToPosition(Vec2());
     pcVar3 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 0xc;
     pcVar4 = pcVar3;
@@ -11996,7 +11994,7 @@ void ShipTextData::getCurrentServerDetails(Ship * param_1, int param_2)
     bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
     if (!bVar3) {
       ghidra::str::ctor(abStack_a0,pbVar16);
-      UIText::getTextWithoutMacros();
+      UIText::getTextWithoutMacros(*(std::string *)(abStack_a0));
       // [seh] local_8 = 1;
       piVar1 = *(int **)(g_gameData + 0x254);
       for (piVar13 = *(int **)(g_gameData + 0x250); piVar13 != piVar1; piVar13 = piVar13 + 1) {
@@ -12026,7 +12024,7 @@ void ShipTextData::getCurrentServerDetails(Ship * param_1, int param_2)
             operator_delete(pvVar12,pnVar14);
           }
           ghidra::str::ctor(abStack_a0,(std::string *)(iVar2 + 0x30));
-          GameData::getShipClassWithIdentifier();
+          GameData::getShipClassWithIdentifier(*(std::string *)(abStack_a0));
           pcVar7 = (char *)strUsingArgs((char *)local_44);
           // [seh] local_8 = 3;
           pcVar11 = pcVar7;
@@ -12200,7 +12198,7 @@ LAB_004fbb6c:
               operator_delete(pvVar12,pnVar14);
             }
             ghidra::str::ctor(abStack_a0,(std::string *)(iVar2 + 0x18));
-            pSVar9 = GameData::getShipWithRego();
+            pSVar9 = GameData::getShipWithRego(*(std::string *)(abStack_a0));
             if (pSVar9 == (Ship *)0x0) {
               ghidra::str::append((std::string *)&local_2c,"`%Ship : `8none\n",0x10);
             }

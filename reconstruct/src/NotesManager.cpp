@@ -182,7 +182,7 @@ LAB_0043ba76:
     pFVar6 = ghidra::any_singleton();
     local_14._0_1_ = 0xff;
     local_14._1_3_ = 0xffffff;
-    bVar2 = (pFVar6)->flagSet();
+    bVar2 = (pFVar6)->flagSet(*(std::string *)(&local_254));
     if (!bVar2) goto LAB_0043bc17;
   }
   bVar2 = true;
@@ -198,7 +198,7 @@ LAB_0043bc17:
       ghidra::str::ctor
                 ((std::string *)&local_254,
                  (std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
-      GameData::getSpaceStation();
+      GameData::getSpaceStation(*(std::string *)(&local_254));
       pcVar7 = (char *)strUsingArgs((char *)local_84);
       local_14._0_1_ = 4;
       pcVar9 = pcVar7;
@@ -493,7 +493,7 @@ void NotesManager::getSelectedNotesText()
         // [seh] local_8._0_1_ = 0xc;
         pFVar2 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 0;
-        (pFVar2)->getFactionForID();
+        (pFVar2)->getFactionForID(*(std::string *)(abStack_74));
         ghidra::str::append((std::string *)&local_44,"`!CARGO CONTRACT\n\n",0x12);
         local_48 = (SpaceStation *)0x0;
         local_50 = (SpaceStation *)0x0;
@@ -516,7 +516,7 @@ void NotesManager::getSelectedNotesText()
         if ((*(int *)(*(int *)(this_00 + 0x54) + 0x18) == 2) ||
            (*(int *)(*(int *)(this_00 + 0x54) + 0x18) == 1)) {
           ghidra::str::ctor(abStack_74,(std::string *)(this_00 + 0x20));
-          local_48 = GameData::getSpaceStation();
+          local_48 = GameData::getSpaceStation(*(std::string *)(abStack_74));
           if (local_48 == (SpaceStation *)ShipData::currentlyBoardedShip) {
             ghidra::str::append((std::string *)&local_44,"`7Deliver to `!here\n",0x14);
           }
@@ -542,7 +542,7 @@ void NotesManager::getSelectedNotesText()
         if ((*(int *)(*(int *)(this_00 + 0x54) + 0x18) == 2) ||
            (*(int *)(*(int *)(this_00 + 0x54) + 0x18) == 0)) {
           ghidra::str::ctor(abStack_74,(std::string *)(this_00 + 0x38));
-          local_50 = GameData::getSpaceStation();
+          local_50 = GameData::getSpaceStation(*(std::string *)(abStack_74));
           if (local_50 == (SpaceStation *)ShipData::currentlyBoardedShip) {
             ghidra::str::append((std::string *)&local_44,"`7From `%here\n",0xe);
           }
@@ -640,7 +640,7 @@ void NotesManager::getSelectedNotesText()
         ghidra::str::append((std::string *)&local_44,"\n",1);
         ghidra::str::append((std::string *)&local_44,"`7Cargo Details\n",0x10);
         ghidra::str::ctor(abStack_74,*(std::string **)(this_00 + 0x58));
-        pGVar7 = GameData::getGoodWithShortName();
+        pGVar7 = GameData::getGoodWithShortName(*(std::string *)(abStack_74));
         pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 0x15;
         ghidra::str::append((std::string *)&local_44,pbVar6);
@@ -695,11 +695,11 @@ void NotesManager::getSelectedNotesText()
         if (*(int *)(g_gameData + 0x128) != 0) {
           ghidra::str::ctor
                     (abStack_74,*(std::string **)(*(int *)(g_gameData + 0x128) + 0xc));
-          GameData::getSpaceStation();
+          GameData::getSpaceStation(*(std::string *)(abStack_74));
           ghidra::str::ctor
                     (abStack_74,
                      (std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
-          pSVar5 = GameData::getSpaceStation();
+          pSVar5 = GameData::getSpaceStation(*(std::string *)(abStack_74));
           pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8._0_1_ = 7;
           ghidra::str::append((std::string *)&local_44,pbVar6);
@@ -819,7 +819,7 @@ LAB_0043c386:
       iVar8 = *(int *)(*(int *)(g_gameData + 0x130) + -8000 + uVar11 * 4);
       ghidra::str::ctor
                 (abStack_74,(std::string *)(*(int *)(iVar8 + 0x4c) + 0x24));
-      GameData::getShipClassWithIdentifier();
+      GameData::getShipClassWithIdentifier(*(std::string *)(abStack_74));
       (g_gameData)->getSectorWithID(*(int *)(*(int *)(iVar8 + 0x4c) + 0x18));
       pcVar4 = (char *)strUsingArgs((char *)local_2c);
       // [seh] local_8._0_1_ = 1;

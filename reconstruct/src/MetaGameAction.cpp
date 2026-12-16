@@ -75,7 +75,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
       }
       if (param_1 == 4) {
         ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-        splitStringBy();
+        splitStringBy(*(std::string *)(abStack_50), 0);
         // [seh] local_8 = 2;
         local_14 = local_20[0];
         if (0xf < *(uint *)(local_20[0] + 0x14)) {
@@ -84,7 +84,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
         uStack_48 = 0x4a3cef;
         ghidra::lib::transform___x28_x29();
         ghidra::str::ctor(abStack_50,(std::string *)local_20[0]);
-        pGVar8 = GameData::getGoodWithShortName();
+        pGVar8 = GameData::getGoodWithShortName(*(std::string *)(abStack_50));
         uVar1 = *(undefined4 *)pGVar8;
         pbVar9 = (std::string *)(local_20[0] + 0x18);
         if (0xf < *(uint *)(local_20[0] + 0x2c)) {
@@ -101,7 +101,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
       if (param_1 == 5) {
         uStack_7 = uVar2;
         ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-        splitStringBy();
+        splitStringBy(*(std::string *)(abStack_50), 0);
         // [seh] local_8 = 3;
         local_14 = local_20[0];
         if (0xf < *(uint *)(local_20[0] + 0x14)) {
@@ -110,7 +110,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
         uStack_48 = 0x4a3d96;
         ghidra::lib::transform___x28_x29();
         ghidra::str::ctor(abStack_50,(std::string *)local_20[0]);
-        pGVar8 = GameData::getGoodWithShortName();
+        pGVar8 = GameData::getGoodWithShortName(*(std::string *)(abStack_50));
         uVar1 = *(undefined4 *)pGVar8;
         pbVar9 = (std::string *)(local_20[0] + 0x18);
         if (0xf < *(uint *)(local_20[0] + 0x2c)) {
@@ -151,7 +151,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
               *(undefined4 *)this = 0xc;
               uStack_7 = uVar2;
               ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-              splitStringBy();
+              splitStringBy(*(std::string *)(abStack_50), 0);
               // [seh] local_8 = 4;
               pMVar10 = local_20[0] + 0x18;
               if (0xf < *(uint *)(local_20[0] + 0x2c)) {
@@ -188,7 +188,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
               *(undefined4 *)this = 0xb;
               uStack_7 = uVar2;
               ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-              splitStringBy();
+              splitStringBy(*(std::string *)(abStack_50), 0);
               // [seh] local_8 = 6;
               pMVar10 = local_20[0] + 0x18;
               if (0xf < *(uint *)(local_20[0] + 0x2c)) {
@@ -205,7 +205,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
               pSVar11 = Singleton<Stats>::getInstance();
               // [seh] local_8 = 6;
             }
-            bVar4 = (pSVar11)->hasCustomStat();
+            bVar4 = (pSVar11)->hasCustomStat(*(std::string *)(abStack_50));
             if (!bVar4) {
               uStack_48 = 0x4a3f8d;
               debugPrint("ERROR","Invalid stat \'%s\'");
@@ -324,7 +324,7 @@ void MetaGameAction::perform()
     // [seh] local_8 = 0;
     pFVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar7)->setFlag();
+    (pFVar7)->setFlag(*(std::string *)(&stack0xffffff88), false);
     debugPrint("GAME","Set flag \'%s\'");
     // [seh] ExceptionList = local_10;
     return;
@@ -336,14 +336,14 @@ void MetaGameAction::perform()
     // [seh] local_8 = 1;
     pFVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar7)->setFlag();
+    (pFVar7)->setFlag(*(std::string *)(&stack0xffffff88), false);
     debugPrint("GAME","Unset flag \'%s\'");
     // [seh] ExceptionList = local_10;
     return;
   }
   if (iVar12 == 2) {
     ghidra::str::assign((std::string *)&stack0xffffff8c,"Transfer",8);
-    (pBVar1)->addTransaction();
+    (pBVar1)->addTransaction(0, 0, *(std::string *)(&stack0xffffff8c));
     debugPrint("GAME","Gave %d credits to player.");
     // [seh] ExceptionList = local_10;
     return;
@@ -356,7 +356,7 @@ void MetaGameAction::perform()
     // [seh] local_8 = 2;
     pFVar8 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    this_00 = (pFVar8)->getFactionForID();
+    this_00 = (pFVar8)->getFactionForID(*(std::string *)(&stack0xffffff8c));
     if (this_00 == (Faction *)0x0) {
       debugPrint("WORLD","Invalid faction \'%s\'");
       bVar6 = cc_assert_script_compatible("Invalid faction.");
@@ -407,7 +407,7 @@ void MetaGameAction::perform()
   else if (iVar12 == 3) {
     if (*(int *)((char *)this + 0x20) <= *(int *)(pBVar1 + 0x1c)) {
       ghidra::str::assign((std::string *)&stack0xffffff8c,"Transfer",8);
-      (pBVar1)->addTransaction();
+      (pBVar1)->addTransaction(0, 0, *(std::string *)(&stack0xffffff8c));
       debugPrint("GAME","Took %d credits from player.");
       // [seh] ExceptionList = local_10;
       return;
@@ -418,7 +418,7 @@ void MetaGameAction::perform()
       iVar12 = -1;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff88,(std::string *)((char *)this + 4));
-      pWVar9 = GameData::getWeaponClassWithIdentifier();
+      pWVar9 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff88));
       (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar9, iVar12);
       // [seh] ExceptionList = local_10;
       return;
@@ -526,7 +526,7 @@ LAB_004a457c:
       // [seh] local_8 = 3;
       pSVar13 = Singleton<Stats>::getInstance();
       // [seh] local_8 = 0xffffffff;
-      (pSVar13)->setCustomStat();
+      (pSVar13)->setCustomStat(*(std::string *)(&stack0xffffff8c), 0.0f);
       debugPrint("GAME","Set stat %s to %d.");
       // [seh] ExceptionList = local_10;
       return;
@@ -559,7 +559,7 @@ LAB_004a457c:
       // [seh] local_8 = 6;
       pSVar13 = Singleton<Stats>::getInstance();
       // [seh] local_8 = 0xffffffff;
-      (pSVar13)->getCustomStat();
+      (pSVar13)->getCustomStat(*(std::string *)(&stack0xffffff8c));
       debugPrint("GAME","Changed stat %s by %d, amount now %d.");
       // [seh] ExceptionList = local_10;
       return;
@@ -574,7 +574,7 @@ LAB_004a457c:
         // [seh] local_8 = 7;
         pTVar15 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        pTVar16 = (pTVar15)->getTradeLocation();
+        pTVar16 = (pTVar15)->getTradeLocation(*(std::string *)(&stack0xffffff8c), false);
         if (pTVar16 != (TradeLocation *)0x0) {
           (pTVar16)->resetContracts();
         }
@@ -587,7 +587,7 @@ LAB_004a457c:
       // [seh] local_8 = 8;
       pSVar13 = Singleton<Stats>::getInstance();
       // [seh] local_8 = 0xffffffff;
-      (pSVar13)->addStat();
+      (pSVar13)->addStat(*(std::string *)(&stack0xffffff8c), 0);
       local_1c = (ShipComponent *)&stack0xffffff88;
       uStack_84 = 0x4a4887;
       ghidra::str::assign((std::string *)&stack0xffffff88,"",0);
@@ -600,7 +600,7 @@ LAB_004a457c:
       local_a8[0] = (std::string)0x0;
       ghidra::str::assign(local_a8,"play",4);
       // [seh] local_8 = 0xffffffff;
-      Analytics::logEvent();
+      Analytics::logEvent(*(std::string *)(&stack0xffffff88), *(std::string *)(local_90), *(std::string *)(local_a8), 0.0f);
       debugPrint("GAME","Begun a quest.");
     }
     else if (iVar12 == 0xf) {
@@ -609,7 +609,7 @@ LAB_004a457c:
       // [seh] local_8 = 0xb;
       pSVar13 = Singleton<Stats>::getInstance();
       // [seh] local_8 = 0xffffffff;
-      (pSVar13)->addStat();
+      (pSVar13)->addStat(*(std::string *)(&stack0xffffff8c), 0);
       local_1c = (ShipComponent *)&stack0xffffff88;
       uStack_84 = 0x4a4968;
       ghidra::str::assign((std::string *)&stack0xffffff88,"",0);
@@ -622,7 +622,7 @@ LAB_004a457c:
       local_a8[0] = (std::string)0x0;
       ghidra::str::assign(local_a8,"play",4);
       // [seh] local_8 = 0xffffffff;
-      Analytics::logEvent();
+      Analytics::logEvent(*(std::string *)(&stack0xffffff88), *(std::string *)(local_90), *(std::string *)(local_a8), 0.0f);
       debugPrint("GAME","Completed a quest.");
     }
     else if (iVar12 == 0x10) {
@@ -631,7 +631,7 @@ LAB_004a457c:
       // [seh] local_8 = 0xe;
       pSVar13 = Singleton<Stats>::getInstance();
       // [seh] local_8 = 0xffffffff;
-      (pSVar13)->addStat();
+      (pSVar13)->addStat(*(std::string *)(&stack0xffffff8c), 0);
       local_1c = (ShipComponent *)&stack0xffffff88;
       uStack_84 = 0x4a4a4d;
       ghidra::str::assign((std::string *)&stack0xffffff88,"",0);
@@ -644,7 +644,7 @@ LAB_004a457c:
       local_a8[0] = (std::string)0x0;
       ghidra::str::assign(local_a8,"play",4);
       // [seh] local_8 = 0xffffffff;
-      Analytics::logEvent();
+      Analytics::logEvent(*(std::string *)(&stack0xffffff88), *(std::string *)(local_90), *(std::string *)(local_a8), 0.0f);
       debugPrint("GAME","Failed a quest.");
     }
     else {

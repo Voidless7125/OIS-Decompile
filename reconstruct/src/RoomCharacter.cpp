@@ -34,7 +34,7 @@ RoomCharacter::RoomCharacter(void * param_2)
   *(undefined1 **)((char *)this + 0x10) = &DAT_bf800000;
   *(undefined1 **)((char *)this + 0x14) = &DAT_bf800000;
   ghidra::str::ctor(abStack_4c,(std::string *)&param_2);
-  pGVar1 = GameData::getCharacter();
+  pGVar1 = GameData::getCharacter(*(std::string *)(abStack_4c));
   *(GameCharacter **)((char *)this + 0x1c) = pGVar1;
   *(undefined4 *)((char *)this + 0x20) = 0;
   *(undefined4 *)((char *)this + 0x24) = 0;
@@ -459,7 +459,7 @@ LAB_00538022:
         }
         (**(code **)(*(int *)this_00 + 0x2a4))();
         ghidra::str::ctor(abStack_e0,(std::string *)local_48);
-        (param_1)->addTextureElement(this_00);
+        (param_1)->addTextureElement(*(std::string *)(abStack_e0), nullptr);
         // [seh] puStack_d8 = (undefined1 *)0x538585;
         debugPrint("DETAIL","Added element \'%s\'");
         // [seh] local_8._0_1_ = 0;
@@ -765,7 +765,7 @@ LAB_00538779:
   ghidra::str::assign((std::string *)local_2c,pcVar9,(int)pcVar7 - (int)(pcVar9 + 1));
   // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
   ghidra::str::ctor((std::string *)&uStack_dc,(std::string *)local_2c);
-  (param_1)->addTextureElement(this_00);
+  (param_1)->addTextureElement(*(std::string *)(&uStack_dc), nullptr);
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
     pvVar10 = local_2c[0];
@@ -973,7 +973,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
           }
         }
         ghidra::str::ctor(abStack_80,(std::string *)local_30);
-        pSVar4 = (param_1)->getTextureElement();
+        pSVar4 = (param_1)->getTextureElement(*(std::string *)(abStack_80));
         ghidra::str::ctor(abStack_80,(std::string *)local_48);
         // [seh] local_8._0_1_ = 3;
         (**(code **)(*(int *)(pSVar4 + 0x278) + 0xc))();
@@ -1235,7 +1235,7 @@ void RoomCharacter::setTextures(RoomObject * param_1)
         }
       }
       ghidra::str::ctor(abStack_90,(std::string *)local_30);
-      pSVar6 = (pRVar14)->getTextureElement();
+      pSVar6 = (pRVar14)->getTextureElement(*(std::string *)(abStack_90));
       local_4c = abStack_90;
       ghidra::str::ctor(abStack_90,(std::string *)local_48);
       // [seh] local_8._0_1_ = 2;

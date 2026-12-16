@@ -6,9 +6,9 @@
 
 class DataLoader {
 public:
-    static bool loadNewsArticle(undefined4 * param_1);
-    static bool loadInfoArticle(void * param_1);
-    static void loadChatter(void * param_1);
+   static  static bool loadNewsArticle(std::string param_1);
+   static  static bool loadInfoArticle(std::string param_1);
+    static void loadChatter(std::vector<ShipChatter_Element *> * param_1, std::string param_2);
     static void loadAllChatter();
     static void createSector();
     static void createGameState();
@@ -19,7 +19,7 @@ public:
     static void createAsteroidField();
     static void createMoon();
     static void createPassengerQuirk();
-    static void createPassenger(void * param_1);
+   static  static void createPassenger(std::string param_1);
     static void createPassengers();
     static void createJunk();
     static void createJumpPoint();
@@ -27,23 +27,23 @@ public:
     static void createZone();
     static void createNavpoint();
     static void createStar();
-    static void addBootElement(void * param_1);
-    static void addModuleConfiguration(void * param_1);
+    static void addBootElement(ShipModuleClass * param_1, std::string param_2);
+    static void addModuleConfiguration(ShipModuleClass * param_1, std::string param_2);
     static void createModule();
     static void createHazard();
     static void createGood();
     static void createTradeLocation();
-    static void addDockingElement(void * param_1);
-    static void addHullDamageChanceElement(std::string * param_1, int param_2);
-    static void addHullStrengthElement(std::string * param_1, int param_2);
+    static void addDockingElement(int param_1, ShipClass * param_2, std::string param_3, bool param_4, bool param_5);
+    static void addHullDamageChanceElement(ShipClass * param_1, std::vector<std::string> param_2);
+    static void addHullStrengthElement(ShipClass * param_1, std::vector<std::string> param_2);
     static void createShipClass();
-    static void addComponentInterfaceSlot(void * param_1);
-    static void addComponentInterfaceLine(void * param_1);
+    static void addComponentInterfaceSlot(ComponentInterface * param_1, std::string param_2);
+    static void addComponentInterfaceLine(ComponentInterface * param_1, std::string param_2);
     static void createComponentInterface();
     static void createComponentClass();
-    static void addCharacterOverlay(void * param_1);
-    static void addCharacterComponent(void * param_1);
-    static void addCharacterAddition(void * param_1);
+    static void addCharacterOverlay(RoomCharacterClass * param_1, std::string param_2);
+    static void addCharacterComponent(RoomCharacterClass * param_1, std::string param_2);
+    static void addCharacterAddition(RoomCharacterClass * param_1, std::string param_2);
     static void createTrack();
     static void createAds();
     static void createEmotes();
@@ -59,14 +59,14 @@ public:
     static void createSpaceStation();
     static void createJumpgate();
     static void configureLocations(LocationManager * param_1);
-    static void configureWidgetExistValues(std::string * param_1);
-    static void configureTextDataForWidget(void * param_1);
-    static void createWidget(void * param_1);
-    static void checkAndCreateWidget(void * param_1);
+    static void configureWidgetExistValues(Widget * param_1, std::string param_2);
+    static void configureTextDataForWidget(Widget * param_1, std::string param_2);
+    static void createWidget(ScreenLayout * param_1, std::string param_2, std::string param_3);
+    static void checkAndCreateWidget(ScreenLayout * param_1, std::string param_2);
     static void createScreen();
     static void createScenario();
     static void createNavMarker();
-    static void addShipDestination(void ** param_1);
+    static void addShipDestination(ShipInstance * param_1, std::string param_2);
     static void createShip();
     static void createCharacterAnimationSet();
     static void createStats();

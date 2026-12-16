@@ -431,7 +431,7 @@ void Screen_UpgradeTerminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8._0_1_ = 2;
   pTVar9 = extraout_ECX;
   if (0xf < local_3c) {
@@ -457,7 +457,7 @@ void Screen_UpgradeTerminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   if (0xf < local_3c) {
     pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -548,7 +548,7 @@ void Screen_UpgradeTerminal::executeCommand(char * param_2)
     pTVar9 = *(TextEngine **)(pSVar4 + 0x20);
     // [seh] local_8._0_1_ = 7;
     ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-    (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+    (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     if (0xf < local_3c) {
       pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -620,11 +620,11 @@ void Screen_UpgradeTerminal::renderWelcomeMessage()
     ((TextEngine *)this)->addLinef(*(char **)((char *)this + 0x20));
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30," `!** Ship Mechanic Terminal",0x1c);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_30));
     (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
     ghidra::str::ctor(local_30,(std::string *)(*(int *)(iVar1 + 0x398) + 0x18))
     ;
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_30));
     (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
   }
   return;
@@ -687,7 +687,7 @@ void Screen_UpgradeTerminal::renderBottomLine()
   new (local_47) cocos2d::Color3B('\0','\0',0xff);
   ghidra::str::ctor((std::string *)&stack0xffffff8c,(std::string *)local_44)
   ;
-  (*(TextEngine **)((char *)this + 0x20))->setBottomText();
+  (*(TextEngine **)((char *)this + 0x20))->setBottomText(*(std::string *)(&stack0xffffff8c), Color3B());
   if (0xf < local_18) {
     pnVar3 = (nothrow_t *)(local_18 + 1);
     ppppcVar1 = (char ****)local_2c[0];
@@ -743,16 +743,16 @@ void Screen_UpgradeTerminal::showCommandList()
   // [seh] ExceptionList = &local_10;
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"",0);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"`%Upgrade Terminal 1.9.1",0x18);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"`7(c) by Purchase Tech",0x16);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"`0Valid commands:",0x11);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   local_14 = 0;
   if (*(int *)((char *)this + 0x2c) - *(int *)((char *)this + 0x28) >> 6 != 0) {
     do {
@@ -761,7 +761,7 @@ void Screen_UpgradeTerminal::showCommandList()
       pTVar1 = *(TextEngine **)((char *)this + 0x20);
       // [seh] local_8 = 0;
       ghidra::str::ctor(local_58,(std::string *)local_30);
-      (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+      (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_1c) {
         pnVar3 = (nothrow_t *)(local_1c + 1);
@@ -783,7 +783,7 @@ void Screen_UpgradeTerminal::showCommandList()
   pTVar1 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8 = 1;
   ghidra::str::ctor(local_58,(std::string *)local_30);
-  (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+  (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
   if (0xf < local_1c) {
     pnVar3 = (nothrow_t *)(local_1c + 1);
     pvVar2 = local_30[0];
@@ -1003,9 +1003,12 @@ switchD_00550f76_caseD_6:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_List(Screen_UpgradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_List(char param_1, int param_3, int param_4)
+void Screen_UpgradeTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffc4[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
@@ -1033,7 +1036,7 @@ void Screen_UpgradeTerminal::cmd_List(char param_1, int param_3, int param_4)
               ((std::string *)&stack0xffffffc4,
                "`3LIST [components|module|pods]`2: list all components, modules or pods available for sale"
                ,0x5a);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffffc4));
     goto LAB_005516bf;
   }
   iVar6 = param_4 - param_3 >> 0x1f;
@@ -1079,7 +1082,7 @@ void Screen_UpgradeTerminal::cmd_List(char param_1, int param_3, int param_4)
     bVar1 = ghidra::lib::_Traits_equal___x28_x29("pods",4,pcVar2,unaff_EDI);
     if (bVar1) {
       ghidra::str::assign((std::string *)&stack0xffffffc4,"`!Pods available:",0x11);
-      (*(TextEngine **)((char *)this + 0x20))->addLine();
+      (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffffc4));
       (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
       iVar6 = 0;
       pTVar4 = extraout_ECX;
@@ -1098,7 +1101,7 @@ void Screen_UpgradeTerminal::cmd_List(char param_1, int param_3, int param_4)
       goto LAB_005516bf;
     }
   }
-  cmd_List(this);
+  cmd_List(false, std::vector<std::string>());
 LAB_005516bf:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1107,9 +1110,12 @@ LAB_005516bf:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_Repair (Screen_UpgradeTerminal *this,ShipMechanics *param_1,ShipMechanics *param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_Repair(ShipMechanics * param_1, ShipMechanics * param_3, int param_4)
+void Screen_UpgradeTerminal::cmd_Repair(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  ShipMechanics * param_1 = {};  // [pdb-shim] old param
+  ShipMechanics * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
@@ -1196,7 +1202,7 @@ LAB_00551ac3:
           (this_01)->performHullRepairAll(*(Ship **)(g_gameData + 0xd0));
           local_5c[0] = (std::string)0x0;
           ghidra::str::assign(local_5c,"Repair",6);
-          (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_01,iVar7 * -5);
+          (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_01, iVar7 * -5, *(std::string *)(local_5c));
           uVar16 = 0x15;
           pcVar6 = "`0 ** repair complete";
         }
@@ -1257,7 +1263,7 @@ LAB_00551ac3:
             operator_delete(ppppuVar8,pnVar13);
           }
           ghidra::str::ctor(local_5c,(std::string *)param_3);
-          pSVar11 = (ShipMechanics *)getHullLocationForString();
+          pSVar11 = (ShipMechanics *)getHullLocationForString(*(std::string *)(local_5c));
           ghidra::any_singleton();
           local_50 = (ShipMechanics *)0x551a34;
           iVar7 = ((ShipMechanics *)g_gameData)->hullRepairCost(*(Ship **)(g_gameData + 0xd0),
@@ -1270,7 +1276,7 @@ LAB_00551ac3:
             if (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < iVar7) goto LAB_00551ac3;
             local_5c[0] = (std::string)0x0;
             ghidra::str::assign(local_5c,"Repair",6);
-            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_02,-iVar7);
+            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_02, -iVar7, *(std::string *)(local_5c));
             param_1 = pSVar11;
             piVar12 = ghidra::lib::map__operator_x5b_x5d
                                 ((ghidra::lib::map_t *)(*(int *)(g_gameData + 0xd0) + 0x14c),(int *)&param_1);
@@ -1299,12 +1305,12 @@ LAB_00551ac3:
       }
       local_5c[0] = (std::string)0x0;
       ghidra::str::assign(local_5c,"`$ ** unknown hull section",0x1a);
-      (*(TextEngine **)((char *)this_ + 0x20))->addLine();
+      (*(TextEngine **)((char *)this_ + 0x20))->addLine(*(std::string *)(local_5c));
     }
     uStack_54 = 1;
     local_50 = (ShipMechanics *)0x0;
     uStack_58 = 0x5519c8;
-    cmd_Repair(this_);
+    cmd_Repair(false, std::vector<std::string>());
   }
   else {
     uVar16 = 0x4c;
@@ -1312,7 +1318,7 @@ LAB_00551ac3:
 LAB_00551acf:
     local_5c[0] = (std::string)0x0;
     ghidra::str::assign(local_5c,pcVar6,uVar16);
-    (*(TextEngine **)((char *)this_ + 0x20))->addLine();
+    (*(TextEngine **)((char *)this_ + 0x20))->addLine(*(std::string *)(local_5c));
   }
 LAB_00551aed:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
@@ -1322,9 +1328,12 @@ LAB_00551aed:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_Info(Screen_UpgradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_Info(char param_1, int param_3, int param_4)
+void Screen_UpgradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffc4[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
@@ -1352,12 +1361,12 @@ void Screen_UpgradeTerminal::cmd_Info(char param_1, int param_3, int param_4)
               ((std::string *)&stack0xffffffc4,
                "`3INFO [component|module|pod] [number]`2: describe a module, component or pod for sale"
                ,0x56);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffffc4));
     goto LAB_00551d4a;
   }
   if ((uint)((param_4 - param_3) / 0x18) < 2) {
 LAB_00551d28:
-    cmd_Info(this);
+    cmd_Info(false, std::vector<std::string>());
   }
   else {
     iVar2 = *(int *)(ShipData::currentlyBoardedShip + 0x398);
@@ -1392,7 +1401,7 @@ LAB_00551d28:
     }
     ghidra::str::assign
               ((std::string *)&stack0xffffffc4,"`$Error:`3 invalid module.",0x1a);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffffc4));
   }
 LAB_00551d4a:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
@@ -1402,9 +1411,12 @@ LAB_00551d4a:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_Pods(Screen_UpgradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_Pods(char param_1, int param_3, int param_4)
+void Screen_UpgradeTerminal::cmd_Pods(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffb4[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
@@ -1448,7 +1460,7 @@ void Screen_UpgradeTerminal::cmd_Pods(char param_1, int param_3, int param_4)
     ghidra::str::assign
               ((std::string *)&local_58,
                "`3PODS [list,upgrade]`2: list or upgrade pods on your ship",0x3a);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_58));
     goto LAB_0055236e;
   }
   iVar13 = param_4 - param_3 >> 0x1f;
@@ -1459,7 +1471,7 @@ void Screen_UpgradeTerminal::cmd_Pods(char param_1, int param_3, int param_4)
     if (bVar4) {
       local_58 = local_58 & 0xffffff00;
       ghidra::str::assign((std::string *)&local_58,"`%Pods:",7);
-      (*(TextEngine **)((char *)this + 0x20))->addLine();
+      (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_58));
       iVar13 = 0;
       this_00 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
       pCVar11 = this_00 + 0xc;
@@ -1531,7 +1543,7 @@ void Screen_UpgradeTerminal::cmd_Pods(char param_1, int param_3, int param_4)
             }
             ghidra::str::ctor
                       ((std::string *)&local_58,(std::string *)(param_3 + 0x18));
-            GVar7 = getContainmentOption();
+            GVar7 = getContainmentOption(*(std::string *)(&local_58));
             pcVar5 = (char *)(param_3 + 0x30);
             if (0xf < *(uint *)(param_3 + 0x44)) {
               pcVar5 = *(char **)pcVar5;
@@ -1542,7 +1554,7 @@ void Screen_UpgradeTerminal::cmd_Pods(char param_1, int param_3, int param_4)
                (*(int *)(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 8) <= iVar13)) {
               local_58 = local_58 & 0xffffff00;
               ghidra::str::assign((std::string *)&local_58,"`2Invalid pod number.",0x15);
-              (*(TextEngine **)((char *)this + 0x20))->addLine();
+              (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_58));
             }
             else {
               bVar4 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->podExists(iVar13);
@@ -1556,13 +1568,12 @@ void Screen_UpgradeTerminal::cmd_Pods(char param_1, int param_3, int param_4)
                     ghidra::str::assign
                               ((std::string *)&local_58,"`2Not enough money for this upgrade.",
                                0x24);
-                    (*(TextEngine **)((char *)this + 0x20))->addLine();
+                    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_58));
                   }
                   else {
                     ghidra::str::ctor
                               ((std::string *)&local_58,(&PTR_s_none_005e1f2c)[GVar7]);
-                    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_02,
-                               -(int)(&goodContainmentOptionCost)[GVar7]);
+                    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&local_58));
                     (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->addOption(iVar13,GVar7);
                     (this_01)->addLinef(*(char **)((char *)this + 0x20));
                   }
@@ -1571,14 +1582,14 @@ void Screen_UpgradeTerminal::cmd_Pods(char param_1, int param_3, int param_4)
                   local_58 = (uint)local_58._1_3_ << 8;
                   ghidra::str::assign
                             ((std::string *)&local_58,"`2Pod already has this upgrade.",0x1f);
-                  (*(TextEngine **)((char *)this + 0x20))->addLine();
+                  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_58));
                 }
               }
               else {
                 local_58 = (uint)local_58._1_3_ << 8;
                 ghidra::str::assign
                           ((std::string *)&local_58,"`2No pod in that slot to upgrade.",0x21);
-                (*(TextEngine **)((char *)this + 0x20))->addLine();
+                (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_58));
               }
             }
             goto LAB_0055236e;
@@ -1601,14 +1612,14 @@ LAB_005520a9:
         }
         local_58 = local_58 & 0xffffff00;
         ghidra::str::assign((std::string *)&local_58,"`2Invalid pod upgrade.",0x16);
-        (*(TextEngine **)((char *)this + 0x20))->addLine();
+        (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_58));
       }
       local_58 = local_58 & 0xffffff00;
       ghidra::str::assign
                 ((std::string *)&local_58,
                  "`3PODS [upgrade] [upgrade type] [pod number]`2: upgrade a pod with a new feature",
                  0x50);
-      (*(TextEngine **)((char *)this + 0x20))->addLine();
+      (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_58));
       (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
       iVar13 = 0;
       pTVar6 = extraout_ECX;
@@ -1622,10 +1633,10 @@ LAB_005520a9:
     }
     local_58 = local_58 & 0xffffff00;
     ghidra::str::assign((std::string *)&local_58,"`2Invalid parameter.",0x14);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_58));
   }
   ghidra::lib::vector__vector((ghidra::vector *)&stack0xffffffb4,(ghidra::vector *)&param_3);
-  cmd_Pods(this);
+  cmd_Pods(false, std::vector<std::string>());
 LAB_0055236e:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1635,9 +1646,12 @@ LAB_0055236e:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_Buy (Screen_UpgradeTerminal *this,char param_1,undefined4 *param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_Buy(char param_1, undefined4 * param_3, int param_4)
+void Screen_UpgradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  undefined4 * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
   undefined4 ***pppuVar2;
@@ -1680,7 +1694,7 @@ void Screen_UpgradeTerminal::cmd_Buy(char param_1, undefined4 * param_3, int par
               (local_60,
                "`3BUY [component|module|pod] [number/designation]`2: buy a component, module or pod"
                ,0x53);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_60));
     goto LAB_00552987;
   }
   iVar5 = param_4 - (int)param_3 >> 0x1f;
@@ -1735,7 +1749,7 @@ void Screen_UpgradeTerminal::cmd_Buy(char param_1, undefined4 * param_3, int par
               local_60[0] = (std::string)0x0;
               ghidra::str::assign
                         (local_60,"`!Transaction queued. Type `%confirm`! to perform.",0x32);
-              (*(TextEngine **)((char *)this + 0x20))->addLine();
+              (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_60));
               if (0xf < local_18) {
                 pnVar9 = (nothrow_t *)(local_18 + 1);
                 ppppuVar10 = (undefined4 ****)local_2c[0];
@@ -1822,7 +1836,7 @@ LAB_005527f7:
              ((uint)(*(int *)(iVar5 + 0x5c) - *(int *)(iVar5 + 0x58) >> 2) <= uVar13)) {
             local_60[0] = (std::string)0x0;
             ghidra::str::assign(local_60,"`$Error:`3 invalid module.",0x1a);
-            (*(TextEngine **)((char *)this + 0x20))->addLine();
+            (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_60));
             goto LAB_00552987;
           }
           puVar1 = *(undefined4 **)(*(int *)(iVar5 + 0x58) + uVar13 * 4);
@@ -1844,7 +1858,7 @@ LAB_005527f7:
 LAB_005527fe:
           local_60[0] = (std::string)0x0;
           ghidra::str::assign(local_60,pcVar4,uVar13);
-          (*(TextEngine **)((char *)this + 0x20))->addLine();
+          (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_60));
           goto LAB_00552987;
         }
       }
@@ -1875,18 +1889,18 @@ LAB_005527fe:
             if (iVar7 == 0) {
               local_60[0] = (std::string)0x0;
               ghidra::str::assign(local_60,"`$Error:`3 no empty slot for this pod.",0x26);
-              (*(TextEngine **)((char *)this + 0x20))->addLine();
+              (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_60));
               goto LAB_00552987;
             }
             bVar3 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->addPod(-1);
             local_60[0] = (std::string)0x0;
             if (!bVar3) {
               ghidra::str::assign(local_60,"`^Unable to purchase pod.",0x19);
-              (*(TextEngine **)((char *)this + 0x20))->addLine();
+              (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_60));
               goto LAB_00552987;
             }
             ghidra::str::assign(local_60,"Pod",3);
-            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX,0xffffff9c);
+            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_60));
             uVar13 = 0x2c;
             pcVar4 = "`!Transaction complete. Pod added to vessel.";
           }
@@ -1898,7 +1912,7 @@ LAB_005527fe:
   uStack_58 = 1;
   local_54 = (undefined4 ***)0x0;
   uStack_5c = 0x552987;
-  cmd_Buy(this);
+  cmd_Buy(false, std::vector<std::string>());
 LAB_00552987:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1908,9 +1922,12 @@ LAB_00552987:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_Sell(Screen_UpgradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_Sell(char param_1, int param_3, int param_4)
+void Screen_UpgradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   CargoHold *this_00;
   bool bVar1;
@@ -1939,7 +1956,7 @@ void Screen_UpgradeTerminal::cmd_Sell(char param_1, int param_3, int param_4)
 LAB_00552ca4:
       uStack_30 = 1;
       uStack_34 = 0x552cc6;
-      cmd_Sell(this);
+      cmd_Sell(false, std::vector<std::string>());
       goto LAB_00552cc6;
     }
     uStack_30 = 0x552a4d;
@@ -1986,7 +2003,7 @@ LAB_00552b0b:
            (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0xe4) <= (int)uVar5)) {
           local_38[0] = (std::string)0x0;
           ghidra::str::assign(local_38,"`$Error:`3 invalid pod slot.",0x1c);
-          (*(TextEngine **)((char *)this + 0x20))->addLine();
+          (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_38));
           goto LAB_00552cc6;
         }
         pcVar2 = (char *)(iVar4 + 0x18);
@@ -2007,7 +2024,7 @@ LAB_00552b0b:
             iVar3 = (this_00)->getPodSellCost(iVar4);
             local_38[0] = (std::string)0x0;
             ghidra::str::assign(local_38,"Pod",3);
-            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX, -iVar3);
+            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_38));
             uStack_30 = 0x552c4b;
             (this_01)->addLinef(*(char **)((char *)this + 0x20));
             (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->removePod(iVar4);
@@ -2027,7 +2044,7 @@ LAB_00552b0b:
   }
   local_38[0] = (std::string)0x0;
   ghidra::str::assign(local_38,pcVar2,uVar5);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_38));
 LAB_00552cc6:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -2078,7 +2095,7 @@ void Screen_UpgradeTerminal::cmd_Confirm(char param_1)
                               (*(int *)(**(int **)(*(int *)(iVar4 + 0x58) +
                                                   *(int *)((char *)this + 0x44) * 4) + 8) + 8));
           iVar5 = (pSVar1)->getValue();
-          (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_00, -iVar5);
+          (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_40));
           (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->addModule(pSVar1,-1);
           (pSVar1)->disconnect(*(Ship **)(g_gameData + 0xd0));
           pvVar2 = *(void **)(iVar4 + 0x5c);
@@ -2108,7 +2125,7 @@ void Screen_UpgradeTerminal::cmd_Confirm(char param_1)
                             (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40)
                                                        + 0x3c) + *(int *)((char *)this + 0x44) * 4) + 8) + 8
                             ));
-        (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX, iVar4 / 2);
+        (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_40));
         (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->removeModule(
                    *(ShipModule **)
                     (*(int *)(*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c) +
@@ -2124,7 +2141,7 @@ void Screen_UpgradeTerminal::cmd_Confirm(char param_1)
   else {
     local_40[0] = (std::string)0x0;
     ghidra::str::assign(local_40,"`3CONFIRM`2: executes the current trade",0x27);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_40));
   }
 LAB_00552f10:
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
@@ -2167,7 +2184,7 @@ void Screen_UpgradeTerminal::cmd_Cancel(char param_1)
   local_1c = 0xf;
   local_30[0] = (std::string)0x0;
   ghidra::str::assign(local_30,pcVar1,uVar2);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_30));
   local_1c = 0x552fa4;
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
   // [seh] ExceptionList = local_10;
@@ -2246,7 +2263,7 @@ void Screen_UpgradeTerminal::cmd_Components(char param_1)
     ghidra::str::assign
               ((std::string *)&local_38,
                "`3COMPONENTS`2: list all components or modules on your ship",0x3b);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_38));
   }
   local_24 = 0x5530ff;
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
@@ -2329,7 +2346,7 @@ void Screen_UpgradeTerminal::cmd_Modules(char param_1)
     ghidra::str::assign
               ((std::string *)&local_40,
                "`3MODULES`2: list all components or modules on your ship",0x38);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_40));
   }
   local_2c = 0x553250;
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);

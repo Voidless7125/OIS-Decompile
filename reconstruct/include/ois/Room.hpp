@@ -15,6 +15,6 @@ public:
     Screen_Renderer * getConsole(int param_1);
     RoomObject * getObjectForScreenID(int param_1);
     RoomObject * getObject(int param_1);
-    RoomObject * getObjectClickedOn(float param_2, float param_3);
-    std::string * getObjectTooltipText(undefined4 param_1, std::string * param_2, float param_3, float param_4);
+    RoomObject * getObjectClickedOn(Vec2 param_1);
+    std::string * getObjectTooltipText(Vec2 param_1);
 };

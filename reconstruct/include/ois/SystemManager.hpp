@@ -8,7 +8,7 @@ class SystemManager {
 public:
     void generatePower(float param_1);
     bool drawPower(float param_1);
-    ShipModule * addEmptyModule(int param_1, void * param_3);
+    ShipModule * addEmptyModule(int param_1, std::string param_2);
     bool addModule(ShipModule * param_1, int param_2);
     void removeModule(ShipModule * param_1);
     bool canAddModule(ShipModule * param_1);

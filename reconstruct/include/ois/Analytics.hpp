@@ -6,5 +6,5 @@
 
 class Analytics {
 public:
-    void logEvent(undefined4 param_1, void * param_2);
+    static void logEvent(std::string param_1, std::string param_2, std::string param_3, float param_4);
 };

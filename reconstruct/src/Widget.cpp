@@ -476,9 +476,11 @@ Widget::Widget(Widget * param_1)
 
 
 // Ghidra: void __thiscall Widget::unpackExistFunction(Widget *this,void *param_2)
-void Widget::unpackExistFunction(void * param_2)
+void Widget::unpackExistFunction(std::string hg_pdb_p0)
 
 {
+  std::string hg_pdb_p0 = {};  // [pdb-shim] old param
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined1 *puVar1;
   ghidra::lib::function_t *pfVar2;
@@ -507,12 +509,12 @@ void Widget::unpackExistFunction(void * param_2)
   // [seh] local_8 = 0;
   local_14 = puVar1;
   ghidra::str::ctor(abStack_70,(std::string *)&param_2);
-  splitStringBy();
+  splitStringBy(*(std::string *)(abStack_70), 0);
   // [seh] local_8._0_1_ = 1;
   iVar3 = (local_48 - (int)local_4c) / 0x18;
   if (iVar3 == 1) {
     ghidra::str::ctor(abStack_70,local_4c);
-    getShipCheckDataType();
+    getShipCheckDataType(*(std::string *)(abStack_70));
     pfVar2 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)puVar1);
     // [seh] local_8._0_1_ = 2;
     ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 0xd0),pfVar2);
@@ -523,7 +525,7 @@ void Widget::unpackExistFunction(void * param_2)
   }
   else if (iVar3 == 2) {
     ghidra::str::ctor(abStack_70,local_4c);
-    getShipCheckDataType();
+    getShipCheckDataType(*(std::string *)(abStack_70));
     pfVar2 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)puVar1);
     // [seh] local_8._0_1_ = 4;
     ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 0xd0),pfVar2);
@@ -576,9 +578,12 @@ void Widget::unpackExistFunction(void * param_2)
 
 
 // Ghidra: void __thiscall Widget::unpackOptions(Widget *this,int param_2,int param_3,undefined4 param_4,uint param_5)
-void Widget::unpackOptions(int param_2, int param_3, undefined4 param_4, uint param_5)
+void Widget::unpackOptions(std::vector<std::string> hg_pdb_p0, int hg_pdb_p1)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  uint param_5 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -613,7 +618,7 @@ void Widget::unpackOptions(int param_2, int param_3, undefined4 param_4, uint pa
     local_18 = param_5 * 0x18;
     do {
       ghidra::str::ctor(abStack_54,(std::string *)(local_18 + param_2));
-      splitStringBy();
+      splitStringBy(*(std::string *)(abStack_54), 0);
       // [seh] local_8._0_1_ = 1;
       iVar4 = (local_28 - (int)local_2c) / 0x18;
       if (iVar4 == 2) {
@@ -710,9 +715,10 @@ LAB_005592b4:
 
 
 // Ghidra: bool __thiscall Widget::getOptionAsBool(Widget *this,void *param_2)
-bool Widget::getOptionAsBool(void * param_2)
+bool Widget::getOptionAsBool(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -750,9 +756,10 @@ bool Widget::getOptionAsBool(void * param_2)
 
 
 // Ghidra: bool __thiscall Widget::hasOption(Widget *this,void *param_2)
-bool Widget::hasOption(void * param_2)
+bool Widget::hasOption(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   int iVar3;
@@ -786,9 +793,11 @@ bool Widget::hasOption(void * param_2)
 
 
 // Ghidra: basic_string<> * __thiscall Widget::getOption(Widget *this,basic_string<> *param_2,void *param_3)
-std::string * Widget::getOption(std::string * param_2, void * param_3)
+std::string * Widget::getOption(std::string hg_pdb_p0)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
+  void * param_3 = {};  // [pdb-shim] old param
   std::string *pbVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

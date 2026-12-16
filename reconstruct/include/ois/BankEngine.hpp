@@ -6,5 +6,5 @@
 
 class BankEngine {
 public:
-    BankAccount * openAccount(void * param_2);
+    BankAccount * openAccount(std::string param_1, int param_2);
 };

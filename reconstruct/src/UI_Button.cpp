@@ -157,7 +157,7 @@ void UI_Button::render()
   if (((char *)this)[0x430] == (byte)0x0) {
     ghidra::str::ctor
               ((std::string *)&stack0xffffff68,(std::string *)local_44);
-    pUVar3 = UIText::create();
+    pUVar3 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
     *(UIText **)((char *)this + 0x45c) = pUVar3;
     local_70 = 0x3f000000;
     local_6c = (UI_Button *)0x3f000000;
@@ -181,7 +181,7 @@ void UI_Button::render()
     *(undefined4 *)(puVar5 + 0x10) = 0;
     *(undefined4 *)(puVar5 + 0x14) = 0xf;
     *puVar5 = 0;
-    pSVar4 = loadSprite();
+    pSVar4 = loadSprite(*(std::string *)(local_5c));
     *(Sprite **)((char *)this + 0x450) = pSVar4;
     // [seh] local_8 = 8;
     if ((local_60 & 2) != 0) {
@@ -237,7 +237,7 @@ LAB_00565cdb:
     *(undefined4 *)(puVar5 + 0x10) = 0;
     *(undefined4 *)(puVar5 + 0x14) = 0xf;
     *puVar5 = 0;
-    pSVar4 = loadSprite();
+    pSVar4 = loadSprite(*(std::string *)(local_5c));
     *(Sprite **)((char *)this + 0x454) = pSVar4;
     // [seh] local_8 = 10;
     if ((local_60 & 8) != 0) {
@@ -296,7 +296,7 @@ LAB_00565cdb:
     puVar6[4] = 0;
     puVar6[5] = 0xf;
     *(undefined1 *)puVar6 = 0;
-    pSVar4 = loadSprite();
+    pSVar4 = loadSprite(*(std::string *)(local_5c));
     *(Sprite **)((char *)this + 0x458) = pSVar4;
     // [seh] local_8 = 0xc;
     if ((local_60 & 0x20) != 0) {
@@ -336,7 +336,7 @@ LAB_00565cdb:
   }
   else {
     strUsingArgs((char *)&stack0xffffff68);
-    pUVar3 = UIText::create();
+    pUVar3 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
     *(UIText **)((char *)this + 0x45c) = pUVar3;
     local_70 = 0x3f000000;
     local_6c = (UI_Button *)0x3f000000;
@@ -350,7 +350,7 @@ LAB_00565cdb:
     // [seh] local_8._0_1_ = 4;
     strUsingArgs((char *)&stack0xffffff44);
     // [seh] local_8._0_1_ = 0;
-    pSVar4 = loadSprite();
+    pSVar4 = loadSprite(*(std::string *)(&stack0xffffff44));
     *(Sprite **)((char *)this + 0x450) = pSVar4;
     (**(code **)(*(int *)pSVar4 + 0x48))();
     (**(code **)(*(int *)this + 0x10c))();
@@ -360,7 +360,7 @@ LAB_00565cdb:
     uStack_d8 = 0x565a33;
     strUsingArgs((char *)&stack0xffffff38);
     // [seh] local_8._0_1_ = 0;
-    pSVar4 = loadSprite();
+    pSVar4 = loadSprite(*(std::string *)(&stack0xffffff38));
     *(Sprite **)((char *)this + 0x454) = pSVar4;
     (**(code **)(*(int *)pSVar4 + 0x48))();
     iVar11 = **(int **)((char *)this + 0x454);
@@ -372,7 +372,7 @@ LAB_00565cdb:
     // [seh] local_8._0_1_ = 6;
     strUsingArgs((char *)&uStack_d8,"%c_Button_Greyed.png",(int)(char)g_gameData[0xd4]);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    pSVar4 = loadSprite();
+    pSVar4 = loadSprite(*(std::string *)(&uStack_d8));
     *(Sprite **)((char *)this + 0x458) = pSVar4;
     iVar11 = *(int *)pSVar4;
   }

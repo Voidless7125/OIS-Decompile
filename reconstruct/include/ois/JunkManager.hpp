@@ -7,5 +7,5 @@
 class JunkManager {
 public:
     Junk * getRandomJunkForSector(Sector * param_1);
-    void generateJunkForSector(Sector * param_1, undefined4 param_3, undefined4 param_4);
+    void generateJunkForSector(Sector * param_1, Vec2 param_2);
 };

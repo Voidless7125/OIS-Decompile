@@ -94,12 +94,12 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
   uStack_7c = 0x56b083;
   ghidra::str::assign(local_70,"cellwidth",9);
   pWVar1 = (Widget *)((char *)this_ + 0x290);
-  bVar5 = (pWVar1)->hasOption();
+  bVar5 = (pWVar1)->hasOption(*(std::string *)(local_70));
   if (bVar5) {
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b0c0;
     ghidra::str::assign(local_70,"cellwidth",9);
-    pcVar8 = (char *)(pWVar1)->getOption();
+    pcVar8 = (char *)(pWVar1)->getOption(*(std::string *)(local_70));
     if (0xf < *(uint *)(pcVar8 + 0x14)) {
       pcVar8 = *(char **)pcVar8;
     }
@@ -123,12 +123,12 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b143;
   ghidra::str::assign(local_70,"cellheight",10);
-  bVar5 = (pWVar1)->hasOption();
+  bVar5 = (pWVar1)->hasOption(*(std::string *)(local_70));
   if (bVar5) {
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b174;
     ghidra::str::assign(local_70,"cellheight",10);
-    pcVar8 = (char *)(pWVar1)->getOption();
+    pcVar8 = (char *)(pWVar1)->getOption(*(std::string *)(local_70));
     if (0xf < *(uint *)(pcVar8 + 0x14)) {
       pcVar8 = *(char **)pcVar8;
     }
@@ -152,12 +152,12 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b1f7;
   ghidra::str::assign(local_70,"iconwidth",9);
-  bVar5 = (pWVar1)->hasOption();
+  bVar5 = (pWVar1)->hasOption(*(std::string *)(local_70));
   if (bVar5) {
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b224;
     ghidra::str::assign(local_70,"iconwidth",9);
-    pcVar8 = (char *)(pWVar1)->getOption();
+    pcVar8 = (char *)(pWVar1)->getOption(*(std::string *)(local_70));
     if (0xf < *(uint *)(pcVar8 + 0x14)) {
       pcVar8 = *(char **)pcVar8;
     }
@@ -180,12 +180,12 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b29b;
   ghidra::str::assign(local_70,"iconheight",10);
-  bVar5 = (pWVar1)->hasOption();
+  bVar5 = (pWVar1)->hasOption(*(std::string *)(local_70));
   if (bVar5) {
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b2c8;
     ghidra::str::assign(local_70,"iconheight",10);
-    pcVar8 = (char *)(pWVar1)->getOption();
+    pcVar8 = (char *)(pWVar1)->getOption(*(std::string *)(local_70));
     if (0xf < *(uint *)(pcVar8 + 0x14)) {
       pcVar8 = *(char **)pcVar8;
     }
@@ -208,74 +208,74 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b33f;
   ghidra::str::assign(local_70,"showtext",8);
-  bVar5 = (pWVar1)->hasOption();
+  bVar5 = (pWVar1)->hasOption(*(std::string *)(local_70));
   if (bVar5) {
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b36c;
     ghidra::str::assign(local_70,"showtext",8);
-    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool();
+    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool(*(std::string *)(local_70));
     ((char *)this_)[0x454] = UVar6;
   }
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b39b;
   ghidra::str::assign(local_70,"centreicon",10);
-  bVar5 = (pWVar1)->hasOption();
+  bVar5 = (pWVar1)->hasOption(*(std::string *)(local_70));
   if (bVar5) {
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b3c8;
     ghidra::str::assign(local_70,"centreicon",10);
-    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool();
+    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool(*(std::string *)(local_70));
     ((char *)this_)[0x459] = UVar6;
   }
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b3f7;
   ghidra::str::assign(local_70,"centretext",10);
-  bVar5 = (pWVar1)->hasOption();
+  bVar5 = (pWVar1)->hasOption(*(std::string *)(local_70));
   if (bVar5) {
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b424;
     ghidra::str::assign(local_70,"centretext",10);
-    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool();
+    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool(*(std::string *)(local_70));
     ((char *)this_)[0x456] = UVar6;
   }
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b453;
   ghidra::str::assign(local_70,"bottomcentretext",0x10);
-  bVar5 = (pWVar1)->hasOption();
+  bVar5 = (pWVar1)->hasOption(*(std::string *)(local_70));
   if (bVar5) {
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b480;
     ghidra::str::assign(local_70,"bottomcentretext",0x10);
-    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool();
+    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool(*(std::string *)(local_70));
     ((char *)this_)[0x455] = UVar6;
   }
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b4af;
   ghidra::str::assign(local_70,"honourshipcolours",0x11);
-  bVar5 = (pWVar1)->hasOption();
+  bVar5 = (pWVar1)->hasOption(*(std::string *)(local_70));
   if (bVar5) {
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b4dc;
     ghidra::str::assign(local_70,"honourshipcolours",0x11);
-    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool();
+    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool(*(std::string *)(local_70));
     ((char *)this_)[0x458] = UVar6;
   }
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b50b;
   ghidra::str::assign(local_70,"draghook",8);
-  bVar5 = (pWVar1)->hasOption();
+  bVar5 = (pWVar1)->hasOption(*(std::string *)(local_70));
   if (bVar5) {
     *(undefined4 *)((char *)this_ + 0x41c) = 300;
     local_88[0] = (std::string)0x0;
     ghidra::str::assign(local_88,"draghook",8);
-    (pWVar1)->getOption(local_70);
-    SVar10 = getShipCommandType();
+    (pWVar1)->getOption(*(std::string *)(local_88));
+    SVar10 = getShipCommandType(*(std::string *)(local_88));
     *(ShipCommand *)((char *)this_ + 0x45c) = SVar10;
   }
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b57f;
   ghidra::str::assign(local_70,"noscroll",8);
-  bVar5 = (pWVar1)->getOptionAsBool();
+  bVar5 = (pWVar1)->getOptionAsBool(*(std::string *)(local_70));
   if (bVar5) {
     *(undefined4 *)((char *)this_ + 0x434) = *(undefined4 *)((char *)this_ + 0x2a0);
     *(undefined4 *)((char *)this_ + 0x438) = *(undefined4 *)((char *)this_ + 0x2a4);
@@ -571,7 +571,7 @@ void UI_IconTray::render()
     *(int *)((char *)this + 0x428) = (*(int *)((char *)this + 0x46c) - *(int *)local_4c) / 0x60;
   }
   ghidra::str::assign((std::string *)&stack0xffffff18,"white.png",9);
-  pSVar4 = loadSprite();
+  pSVar4 = loadSprite(*(std::string *)(&stack0xffffff18));
   local_64 = 0;
   *(Sprite **)((char *)this + 0x498) = pSVar4;
   local_60 = (AnimationFrames *)0x0;
@@ -606,7 +606,7 @@ void UI_IconTray::render()
       local_34 = pAVar9;
       if (((byte *)pUVar22)[0x457] != (byte)0x0) {
         ghidra::str::assign((std::string *)&stack0xffffff00,"white.png",9);
-        local_30 = (AnimationFrames *)loadSprite();
+        local_30 = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff00));
         iVar17 = *(int *)local_30;
         iVar7 = (**(code **)(iVar17 + 0xb0))();
         local_50 = *(int *)(iVar7 + 4);
@@ -696,7 +696,7 @@ void UI_IconTray::render()
           }
         }
         ghidra::str::assign((std::string *)&stack0xffffff00,"white.png",9);
-        pSVar4 = loadSprite();
+        pSVar4 = loadSprite(*(std::string *)(&stack0xffffff00));
         local_30 = (AnimationFrames *)pSVar4;
         (**(code **)(*(int *)pSVar4 + 0x25c))();
         iVar17 = *(int *)pSVar4;
@@ -727,7 +727,7 @@ void UI_IconTray::render()
                 ghidra::str::ctor
                           ((std::string *)&stack0xffffff00,
                            (std::string *)(iVar17 + 0x20 + iVar7));
-                pUVar14 = UIText::create();
+                pUVar14 = UIText::create(*(std::string *)(&stack0xffffff00), 0.0f, false);
                 local_84 = 0x3f000000;
                 local_80 = 0x3f000000;
                 // [seh] local_8 = 4;
@@ -738,7 +738,7 @@ void UI_IconTray::render()
               ghidra::str::ctor
                         ((std::string *)&stack0xffffff00,
                          (std::string *)(iVar7 + 0x20 + iVar17));
-              pUVar14 = UIText::create();
+              pUVar14 = UIText::create(*(std::string *)(&stack0xffffff00), 0.0f, false);
               local_8c = 0;
               local_88 = 0;
               // [seh] local_8 = 5;
@@ -751,7 +751,7 @@ void UI_IconTray::render()
               ghidra::str::ctor
                         ((std::string *)&stack0xffffff00,
                          (std::string *)(iVar17 + 0x20 + iVar7));
-              pUVar14 = UIText::create();
+              pUVar14 = UIText::create(*(std::string *)(&stack0xffffff00), 0.0f, false);
               local_7c = 0x3f000000;
               local_78 = 0;
               // [seh] local_8 = 3;
@@ -785,7 +785,7 @@ LAB_0056c27d:
         else {
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff00,(std::string *)(iVar7 + 4 + iVar17));
-          pAVar9 = (AnimationFrames *)loadSprite();
+          pAVar9 = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff00));
           local_30 = pAVar9;
           if (((byte *)pUVar22)[0x459] == (byte)0x0) {
             pfVar6 = (float *)(**(code **)(*(int *)pAVar9 + 0xb0))();
@@ -876,7 +876,7 @@ LAB_0056c771:
         if ((iVar7 != -999) && (iVar7 != 0)) {
           pAStack_110 = (AnimationFrames *)0x56c80e;
           strUsingArgs((char *)&stack0xffffff00);
-          local_34 = (AnimationFrames *)UIText::create();
+          local_34 = (AnimationFrames *)UIText::create(*(std::string *)(&stack0xffffff00), 0.0f, false);
           local_9c = 0x3f800000;
           local_98 = 0x3f800000;
           // [seh] local_8 = 7;
@@ -896,7 +896,7 @@ LAB_0056c771:
         if (-1 < *(int *)(*(int *)local_4c + 0x1c + iVar17)) {
           pAStack_110 = (AnimationFrames *)0x56c8f0;
           strUsingArgs((char *)&stack0xffffff00);
-          local_34 = (AnimationFrames *)UIText::create();
+          local_34 = (AnimationFrames *)UIText::create(*(std::string *)(&stack0xffffff00), 0.0f, false);
           local_a4 = 0x3f800000;
           local_a0 = 0;
           // [seh] local_8 = 8;
@@ -927,7 +927,7 @@ LAB_0056c771:
             local_38 = (AnimationFrames *)0x0;
           }
           ghidra::str::assign((std::string *)&stack0xffffff00,"white.png",9);
-          local_30 = (AnimationFrames *)loadSprite();
+          local_30 = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff00));
           iVar17 = *(int *)local_30;
           new (local_c0) cocos2d::Color3B('\0','\0','\0');
           (**(code **)(iVar17 + 0x25c))();
@@ -953,7 +953,7 @@ LAB_0056c771:
           }
           if (0.0 < (float)local_38) {
             ghidra::str::assign((std::string *)&stack0xffffff00,"white.png",9);
-            pSVar4 = loadSprite();
+            pSVar4 = loadSprite(*(std::string *)(&stack0xffffff00));
             local_30 = (AnimationFrames *)pSVar4;
             (**(code **)(*(int *)pSVar4 + 0x25c))();
             iVar17 = *(int *)pSVar4;
@@ -980,7 +980,7 @@ LAB_0056c771:
       }
       else {
         ghidra::str::assign((std::string *)&stack0xffffff00,"white.png",9);
-        pSVar4 = loadSprite();
+        pSVar4 = loadSprite(*(std::string *)(&stack0xffffff00));
         iVar17 = *(int *)pSVar4;
         local_30 = (AnimationFrames *)pSVar4;
         new (local_ba) cocos2d::Color3B('\0','\0','\0');
@@ -1066,7 +1066,7 @@ LAB_0056cc59:
     uVar19 = 0x38;
   }
   strUsingArgs((char *)&uStack_114,"`%c`a1",uVar19);
-  pUVar14 = UIText::create();
+  pUVar14 = UIText::create(*(std::string *)(&uStack_114), 0.0f, false);
   local_5c = 0x3f000000;
   local_58 = 0x3f000000;
   // [seh] local_8 = 0xe;
@@ -1172,7 +1172,7 @@ LAB_0056d0b3:
     *(int *)(pUVar22 + 0x484) = *(int *)(pUVar22 + 0x484) + 4;
   }
   strUsingArgs((char *)&uStack_114,"`%c`a2",local_54);
-  pUVar14 = UIText::create();
+  pUVar14 = UIText::create(*(std::string *)(&uStack_114), 0.0f, false);
   local_6c = 0x3f000000;
   local_68 = 0x3f000000;
   // [seh] local_8 = 0x12;
@@ -1289,7 +1289,7 @@ void UI_IconTray::mouseHoverUpdate(float param_2, float param_3)
           uVar5 = 0x38;
         }
         strUsingArgs(acStack_40,"`%c%s",uVar5,puVar7);
-        (*(ScreenInterface **)((char *)this + 0x278))->setToolTip();
+        (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(acStack_40), Color3B());
         // [seh] ExceptionList = local_10;
         return;
       }

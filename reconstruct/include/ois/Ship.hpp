@@ -15,13 +15,13 @@ public:
     Ship(int param_2, int param_3, std::string * param_4);
     ~Ship();
     void initialiseBehaviour(CraftPurpose param_1, int param_2, int param_3);
-    void log(undefined4 param_1, int param_2, char * param_3, ...);
+    static void log(std::string param_1, ...);
     void setNoFog();
     void setFullFog();
     void removeAllFog();
-    double relativeAngleToLocation(undefined4 param_2, undefined4 param_3);
+    double relativeAngleToLocation(Vec2 param_1);
     double relativeAngleToObject(GameObject * param_1);
-    double trueAngleToPosition(float param_2);
+    double trueAngleToPosition(Vec2 param_1);
     double trueAngleToObject(GameObject * param_1);
     SensorData * getMostDangerousSensorObject();
     void selectNextValidSensorObject();
@@ -34,7 +34,7 @@ public:
     int getDamageAmountForHullSection(HullLocation param_1);
     void setSector(int param_1);
     void giveFullPower();
-    void addModulesWithConfig(void * param_2);
+    void addModulesWithConfig(std::string param_1);
     void setDefaultEMCONSettings();
     bool reactorOnline();
     SensorData * getSensorDataNear();
@@ -55,7 +55,7 @@ public:
     void removeWeapon(Weapon * param_1);
     int maxWeapons();
     bool weaponSpunUp();
-    bool hasWeaponFired(char * param_2);
+    bool hasWeaponFired(std::string param_1);
     int addWeapon(WeaponClass * param_1, int param_2);
     void fireWeapon(int param_1);
     HullLocation getDamageLocationForAngle(DamageAngle param_1);
@@ -63,7 +63,7 @@ public:
     bool damage(int param_1, float param_2, DamageType param_3, Ship * param_4);
     void repairConsoleDamage();
     void damageConsole();
-    ConsoleDamage * getConsoleDamage(char * param_2);
+    ConsoleDamage * getConsoleDamage(std::string param_1);
     int getValue();
     bool hasCargo();
     bool hasEmptyPodSlot();
@@ -77,7 +77,7 @@ public:
     void runDockLogic(float param_1);
     void runOrbitLogic(float param_1);
     void clearSelectPoints();
-    void beginJump(undefined4 param_1, undefined4 param_3, undefined4 param_4);
+    void beginJump(int param_1, Vec2 param_2);
     void performSectorChange(int param_1);
     void dischargeJumpDrive();
     void runJumpLogic(float param_1);

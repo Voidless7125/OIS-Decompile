@@ -15,11 +15,11 @@ public:
     void renderBottomLine();
     void showCommandList();
     void reset();
-    void cmd_List(char param_1);
+    void cmd_List(bool param_1, std::vector<std::string> param_2);
     void cmd_Drop(char param_1);
-    void cmd_Faction(char param_1, std::string * param_3, int param_4);
+    void cmd_Faction(bool param_1, std::vector<std::string> param_2);
     void cmd_License(char param_1, int param_3, int param_4);
-    void cmd_Take(MetaGameAction * param_1, char * param_3, int param_4);
+    void cmd_Take(bool param_1, std::vector<std::string> param_2);
     void cmd_Current(char param_1);
-    void cmd_Info(char param_1, char * param_3, int param_4);
+    void cmd_Info(bool param_1, std::vector<std::string> param_2);
 };

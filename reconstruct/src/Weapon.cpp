@@ -539,7 +539,7 @@ LAB_0051d47d:
     ghidra::str::ctor((std::string *)&local_b4,(std::string *)local_44);
     pWVar15 = this + 8;
     uStack_c4 = 0x51d5b4;
-    local_5c = GameLogic::getClosestCounterMeasureTo();
+    local_5c = ((GameLogic *)0)->getClosestCounterMeasureTo(0, Vec2(), *(std::string *)(&local_b4));
     if (local_5c == (CounterMeasure *)0x0) {
 LAB_0051d66f:
       bVar21 = false;
@@ -573,7 +573,7 @@ LAB_0051d66f:
     if (bVar21) {
       fVar22 = (float)*(double *)(local_5c + 0x30);
       uVar24 = 0;
-      ((Ship *)this)->trueAngleToPosition();
+      ((Ship *)this)->trueAngleToPosition(Vec2());
       dVar26 = (double)CONCAT44(uVar24,fVar22) - (double)*(float *)((char *)this + 0x120);
       if (dVar26 < 0.0) {
         dVar26 = dVar26 + 360.0;
@@ -750,9 +750,9 @@ LAB_0051d8ec:
     fVar22 = 0.6;
   }
   local_58 = fVar22;
-  runAimLogic(pWVar20);
+  runAimLogic(0.0f, Vec2());
   local_b4 = (Weapon *)0x51dbcd;
-  local_48 = (CounterMeasure *)GameData::getShipWithinDistance();
+  local_48 = (CounterMeasure *)GameData::getShipWithinDistance(0, Vec2(), 0.0f, nullptr, false);
   if (local_48 != (CounterMeasure *)0x0) {
     debugPrint("AI","%s: Triggering explosive due to proximity to %s");
     pCVar14 = local_48;
@@ -767,7 +767,7 @@ LAB_0051d8ec:
         Singleton<Stats>::instance = (Stats *)new ((void *)((Stats *)local_68)) Stats();
       }
       // [seh] local_8 = 0xffffffff;
-      (Singleton<Stats>::instance)->addStat();
+      (Singleton<Stats>::instance)->addStat(*(std::string *)(&local_b4), 0);
       local_48 = (CounterMeasure *)&stack0xffffff48;
       uStack_c4 = 0x51dc9e;
       ghidra::str::assign((std::string *)&stack0xffffff48,"",0);
@@ -780,7 +780,7 @@ LAB_0051d8ec:
       local_e8[0] = (std::string)0x0;
       ghidra::str::assign(local_e8,"play",4);
       // [seh] local_8 = 0xffffffff;
-      Analytics::logEvent();
+      Analytics::logEvent(*(std::string *)(&stack0xffffff48), *(std::string *)(local_d0), *(std::string *)(local_e8), 0.0f);
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (char ***)((uint)local_2c[0] & 0xffffff00);
@@ -792,7 +792,7 @@ LAB_0051d8ec:
       // [seh] local_8._0_1_ = 0xd;
       pFVar5 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
-      (pFVar5)->setFlag();
+      (pFVar5)->setFlag(*(std::string *)(&stack0xffffff48), false);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_18) {
         pnVar16 = (nothrow_t *)(local_18 + 1);
@@ -847,7 +847,7 @@ LAB_0051ddc7:
       // [seh] local_8._0_1_ = 0xf;
       pFVar5 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,0xe);
-      (pFVar5)->setFlag();
+      (pFVar5)->setFlag(*(std::string *)(&stack0xffffff48), false);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_18) {
         pnVar16 = (nothrow_t *)(local_18 + 1);
@@ -926,7 +926,7 @@ void Weapon::detonateWarhead()
       pWVar3 = *(Weapon **)pWVar3;
     }
     debugPrint("AI","%s: Triggering my warhead.",pWVar3);
-    GameLogic::explosion();
+    ((GameLogic *)0)->explosion(DamageType(), nullptr, Vec2(), 0.0f, nullptr, nullptr);
     if (((char *)this)[0x3fc] == (byte)0x0) {
       return;
     }
@@ -1033,7 +1033,7 @@ void Weapon::runLogic(float param_1)
       // [seh] local_8 = 0;
       pFVar5 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar5)->setFlag();
+      (pFVar5)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     }
   }
   runEmissionsLogic(fVar4);
@@ -1106,7 +1106,7 @@ LAB_0051e4ca:
   if ((local_30 == 0) && (((char *)this)[0x3c4] != (byte)0x0)) {
     local_40[0] = (std::string)0x0;
     ghidra::str::assign(local_40,"I\'m out of power. Destroying myself.",0x24);
-    Ship::log();
+    Ship::log(*(std::string *)(local_40));
     (**(code **)(*(int *)this + 0x10))();
   }
   // [seh] ExceptionList = local_10;
@@ -1341,7 +1341,7 @@ void Weapon::runTravelLogic(float param_1)
         *(undefined4 *)((char *)this + 0x130) = puVar4[1];
       }
     }
-    runAimLogic(this);
+    runAimLogic(0.0f, Vec2());
     if ((*(int *)(*(int *)((char *)this + 0x388) + 0x1b4) != 3) &&
        (*(int *)(*(int *)((char *)this + 0x388) + 0x1b4) != 5)) {
       local_38 = (float)*(double *)((char *)this + 0x28);
@@ -1369,7 +1369,7 @@ void Weapon::runTravelLogic(float param_1)
             // [seh] local_8 = 4;
             pFVar6 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            (pFVar6)->setFlag();
+            (pFVar6)->setFlag(*(std::string *)(abStack_74), false);
           }
           ghidra::str::ctor
                     ((std::string *)local_2c,(std::string *)(pSVar5 + 0x5c));
@@ -1384,7 +1384,7 @@ void Weapon::runTravelLogic(float param_1)
           // [seh] local_8._0_1_ = 6;
           pFVar6 = ghidra::any_singleton();
           // [seh] local_8 = CONCAT31(local_8._1_3_,5);
-          (pFVar6)->setFlag();
+          (pFVar6)->setFlag(*(std::string *)(abStack_74), false);
           uStack_6c = 0x51eae6;
           debugPrint("DETAIL","Scanned stellar object \'%s\' (%s) with a probe.");
           (**(code **)(*(int *)this + 0x10))();
@@ -1474,9 +1474,11 @@ void Weapon::runStopLogic(float param_1)
 
 
 // Ghidra: void __thiscall Weapon::runAimLogic(Weapon *this,undefined4 param_1,undefined4 param_3)
-void Weapon::runAimLogic(undefined4 param_1, undefined4 param_3)
+void Weapon::runAimLogic(float hg_pdb_p0, Vec2 hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   float fVar1;
   float fVar2;
@@ -1490,7 +1492,7 @@ void Weapon::runAimLogic(undefined4 param_1, undefined4 param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   fVar2 = (float)*(double *)((char *)this + 0x28);
-  angleInDegreesFrom(fVar2,(float)*(double *)((char *)this + 0x30),param_1,param_3);
+  angleInDegreesFrom(Vec2(), Vec2());
   if (fVar2 != *(float *)((char *)this + 0x128)) {
     ((Ship *)this)->rotateTo(fVar1);
   }
@@ -1577,7 +1579,7 @@ void Weapon::setTarget(GameObject * param_1)
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (pFVar2)->setFlag();
+    (pFVar2)->setFlag(*(std::string *)(&uStack_5c), false);
     if (0xf < local_18) {
       pnVar4 = (nothrow_t *)(local_18 + 1);
       ppppuVar3 = (undefined4 ****)local_2c[0];

@@ -105,7 +105,7 @@ void Screen_RTComms::configure()
   }
   new ((Color3B *)((int)&local_1b8 + 1)) cocos2d::Color3B('\0','\0',0xff);
   ghidra::str::ctor((std::string *)&uStack_1fc,(std::string *)local_2c);
-  (*(TextEngine **)(pCVar4 + 0x10))->setBottomText();
+  (*(TextEngine **)(pCVar4 + 0x10))->setBottomText(*(std::string *)(&uStack_1fc), Color3B());
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
@@ -201,7 +201,7 @@ void Screen_RTComms::update(float param_1)
   uStack_1c = 0;
   abStack_2c[0] = (std::string)0x0;
   ghidra::str::assign(abStack_2c,pcVar5,uVar6);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(abStack_2c));
   (*(TextEngine **)((char *)this + 0x20))->render();
   return;
 }
@@ -300,7 +300,7 @@ void Screen_RTComms::render()
       pTVar1 = *(TextEngine **)(pCVar4 + 0x10);
       // [seh] local_8 = 0;
       ghidra::str::ctor(abStack_58,(std::string *)local_30);
-      (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+      (pTVar1)->addLineWithWrap(*(std::string *)(abStack_58), 0);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_1c) {
         pnVar7 = (nothrow_t *)(local_1c + 1);

@@ -151,7 +151,7 @@ void SoundEngine::playSound(Ship * param_1, Sound param_2, int param_3)
       // [seh] local_8 = 0;
       pNVar1 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pNVar1)->sendSound(param_2, param_3);
+      (pNVar1)->sendSound(*(std::string *)(&stack0xffffffd0), Sound(), 0);
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -392,7 +392,7 @@ void SoundEngine::playNewTrack()
   ppSVar17 = (Sound **)0x0;
   pFVar16 = (FMOD_CREATESOUNDEXINFO *)0x0;
   ghidra::str::ctor(abStack_78,*(std::string **)(pSVar15 + 0x48));
-  puVar8 = (undefined4 *)OSInterface::getSoundLocationForAsset();
+  puVar8 = (undefined4 *)OSInterface::getSoundLocationForAsset(*(std::string *)(abStack_78));
   // [seh] local_8 = 1;
   if (0xf < (uint)puVar8[5]) {
     puVar8 = (undefined4 *)*puVar8;

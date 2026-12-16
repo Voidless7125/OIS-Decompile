@@ -255,9 +255,13 @@ void TabletOmega::renderBottomFrame(std::string * param_1)
 
 
 // Ghidra: void __thiscall TabletOmega::renderLine(undefined4 param_1_00,basic_string<> *param_1,int param_3,char *param_4)
-void TabletOmega::renderLine(undefined4 param_1_00, std::string * param_1, int param_3, char * param_4)
+void TabletOmega::renderLine(std::string * hg_pdb_p0, std::string hg_pdb_p1, int hg_pdb_p2)
 
 {
+  undefined4 param_1_00 = {};  // [pdb-shim] old param
+  std::string * param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  char * param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   char *pcVar2;
@@ -341,7 +345,7 @@ void TabletOmega::renderLine(undefined4 param_1_00, std::string * param_1, int p
   iVar6 = 0;
   while( true ) {
     ghidra::str::ctor(abStack_5c,(std::string *)&param_4);
-    iVar3 = UIText::getRealWidthWithoutMacros();
+    iVar3 = UIText::getRealWidthWithoutMacros(*(std::string *)(abStack_5c));
     if ((0x1d - iVar3) - param_3 <= iVar6) break;
     ghidra::str::append(param_1," ",1);
     iVar6 = iVar6 + 1;
@@ -389,9 +393,11 @@ void TabletOmega::renderLine(undefined4 param_1_00, std::string * param_1, int p
 
 
 // Ghidra: void __thiscall TabletOmega::renderCenterLine(undefined4 param_1_00,basic_string<> *param_1,char *param_3)
-void TabletOmega::renderCenterLine(undefined4 param_1_00, std::string * param_1, char * param_3)
+void TabletOmega::renderCenterLine(std::string * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  std::string * param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   int iVar2;
@@ -462,7 +468,7 @@ void TabletOmega::renderCenterLine(undefined4 param_1_00, std::string * param_1,
     operator_delete(pvVar5,pnVar6);
   }
   ghidra::str::ctor(abStack_68,(std::string *)&param_3);
-  iVar2 = UIText::getRealWidthWithoutMacros();
+  iVar2 = UIText::getRealWidthWithoutMacros(*(std::string *)(abStack_68));
   iVar3 = (0x1d - iVar2) / 2;
   iVar7 = iVar3;
   if (0 < iVar3) {
@@ -661,7 +667,7 @@ void TabletOmega::renderHeader()
     *(undefined1 *)puVar4 = 0;
     renderTopFrame(*(std::string **)((char *)this + 0x24));
     strUsingArgs((char *)local_a4,"`@O`^m`$e`0g`!a `9O`#S `3v1.01");
-    renderCenterLine(this,*(undefined4 *)((char *)this + 0x24));
+    renderCenterLine(*(undefined4 *)((char *)this + 0x24), *(std::string *)(local_a4));
     this_00 = *(std::string **)((char *)this + 0x24);
     pcVar5 = (char *)strUsingArgs((char *)local_74);
     // [seh] local_8 = 0;
@@ -781,7 +787,7 @@ LAB_0055ddd6:
     } while (cVar1 != '\0');
     ghidra::str::assign
               (local_a4,(char *)ppppcVar10,(int)ppppcVar9 - (int)((int)ppppcVar10 + 1));
-    renderCenterLine(this,*(undefined4 *)((char *)this + 0x24));
+    renderCenterLine(*(undefined4 *)((char *)this + 0x24), *(std::string *)(local_a4));
     renderBottomFrame(*(std::string **)((char *)this + 0x24));
     if (0xf < local_30) {
       pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -823,7 +829,7 @@ void TabletOmega::renderFooter()
     local_18 = 0;
     local_28[0] = (std::string)0x0;
     ghidra::str::assign(local_28,"[`$arrows`!] - [`$return`!]",0x1b);
-    renderLine(this,*(undefined4 *)((char *)this + 0x2c),2);
+    renderLine(nullptr, *(std::string *)(local_28), 0);
     local_18 = 0x55dfe3;
     renderBottomFrame(*(std::string **)((char *)this + 0x2c));
   }

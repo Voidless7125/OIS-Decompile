@@ -185,7 +185,7 @@ void Scenario::checkCompletionStates()
           do {
             ghidra::str::ctor
                       (abStack_40,(std::string *)(*(int *)(iVar4 + uVar6 * 4) + 0x1c));
-            this_00 = GameData::getShipWithRego();
+            this_00 = GameData::getShipWithRego(*(std::string *)(abStack_40));
             if (this_00 == (Ship *)0x0) {
 LAB_004cae27:
               *(undefined4 *)(this + uVar6 * 4 + 0x388) = 0;
@@ -223,7 +223,7 @@ LAB_004cae59:
         // [seh] local_8 = (uint)(SVar1 != (byte)0x0);
         pFVar3 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        (pFVar3)->setFlag();
+        (pFVar3)->setFlag(*(std::string *)(&stack0xffffffbc), false);
         ((char *)this)[0x400] = ((char *)this)[900];
       }
       // [seh] ExceptionList = local_10;
@@ -351,7 +351,7 @@ void Scenario::messageScenarioState()
             // [seh] local_8._0_1_ = 1;
             pNVar5 = ghidra::any_singleton();
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
-            bVar2 = (pNVar5)->shipHasConnectedClient();
+            bVar2 = (pNVar5)->shipHasConnectedClient(*(std::string *)(abStack_7c));
             if ((bVar2) &&
                (pLVar1 = *(LogSystem **)(uVar10 * 4 + *(int *)(*(int *)(g_gameData + 0xd8) + 0xcc)),
                *(int *)(pLVar1 + 100) == local_48)) {

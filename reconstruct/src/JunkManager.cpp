@@ -139,9 +139,12 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
 
 
 // Ghidra: void __thiscall JunkManager::generateJunkForSector (JunkManager *this,Sector *param_1,undefined4 param_3,undefined4 param_4)
-void JunkManager::generateJunkForSector(Sector * param_1, undefined4 param_3, undefined4 param_4)
+void JunkManager::generateJunkForSector(Sector * hg_pdb_p0, Vec2 hg_pdb_p1)
 
 {
+  Sector * param_1 = {};  // [pdb-shim] old param
+  undefined4 param_3 = {};  // [pdb-shim] old param
+  undefined4 param_4 = {};  // [pdb-shim] old param
   char stack0xffffff58[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   CargoHold *this_00;
@@ -290,12 +293,12 @@ LAB_004a9215:
 LAB_004a93ad:
                 // [seh] local_8 = (uint)local_8._1_3_ << 8;
                 if (pVVar13 == (Vec2 *)0x0) goto LAB_004a977e;
-                randomPositionWithinRadius();
+                randomPositionWithinRadius(Vec2(), 0.0f);
                 // [seh] local_8 = CONCAT31(local_8._1_3_,2);
                 debugPrint("WORLD","Spawning junk at location %f, %f...");
                 local_2c = (param_1)->addSyntheticObject((uint)(*(int *)local_18 == 0));
                 *(undefined1 **)(local_2c + 100) = &DAT_42f00000;
-                ((GameObject *)(local_2c + 8))->setLocation();
+                ((GameObject *)(local_2c + 8))->setLocation(Vec2());
                 local_20 = 0;
                 iVar5 = *(int *)(local_18 + 0x34);
                 if ((iVar5 == 0) && (*(int *)(local_18 + 0x3c) == 0)) {
@@ -381,7 +384,7 @@ LAB_004a93ad:
                       *(undefined1 *)(*(int *)(local_1c + (int)this_00) + local_44) = 1;
                     }
                     ghidra::str::ctor((std::string *)&stack0xffffff58,pbVar11);
-                    local_50 = GameData::getGoodWithShortName();
+                    local_50 = GameData::getGoodWithShortName(*(std::string *)(&stack0xffffff58));
                     *(undefined4 *)(*(int *)(local_1c + *(int *)(local_2c + 0xe8)) + 4) =
                          *(undefined4 *)local_50;
                     iVar5 = *(int *)(pbVar11 + 0x18);

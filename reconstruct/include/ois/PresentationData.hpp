@@ -8,7 +8,7 @@ class PresentationData {
 public:
     static bool checkRoomObjectState(int param_1, int param_2, void * param_3);
     static bool checkHasSelectedDirection(int param_1, undefined4 param_2, void * param_3);
-    static bool checkNavMapLockedToShip(int param_1, int param_2, void * param_3);
+    static bool checkNavMapLockedToShip(Ship * param_1, int param_2, std::string param_3);
     static bool doMoveMapLeft(Ship * param_1, double param_2, double param_3, double param_4);
     static bool doMoveMapRight(Ship * param_1, double param_2, double param_3, double param_4);
     static bool doMoveMapUp(Ship * param_1, double param_2, double param_3, double param_4);

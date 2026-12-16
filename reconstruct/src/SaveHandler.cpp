@@ -65,7 +65,7 @@ void SaveHandler::loadLocalStats()
         fread(local_64,4,1,_File);
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff6c,(std::string *)local_44);
-        pSVar3 = GameData::getScenario();
+        pSVar3 = GameData::getScenario(*(std::string *)(&stack0xffffff6c));
         if (pSVar3 == (Scenario *)0x0) {
           debugPrint("ERROR","Scenario \'%s\' in stats is unknown.");
         }
@@ -160,7 +160,7 @@ void SaveHandler::saveLocalStats()
     do {
       pbVar1 = (std::string *)*local_30;
       ghidra::str::ctor((std::string *)&stack0xffffff90,pbVar1);
-      writeLengthString();
+      writeLengthString(nullptr, *(std::string *)(&stack0xffffff90));
       fwrite(pbVar1 + 0x3c4,4,1,_File);
       fwrite(pbVar1 + 0x3d0,4,1,_File);
       fwrite(pbVar1 + 0x3d4,4,1,_File);
@@ -520,13 +520,13 @@ void SaveHandler::packMetaData(_iobuf * param_1)
   local_14 = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff54,(std::string *)local_54)
   ;
-  writeLengthString();
+  writeLengthString(nullptr, *(std::string *)(&stack0xffffff54));
   ghidra::str::assign((std::string *)&stack0xffffff54,"1.0.8",5);
-  writeMetaDataStr();
+  writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   ghidra::str::ctor
             ((std::string *)&stack0xffffff54,(std::string *)(*(int *)(g_gameData + 0x124) + 4)
             );
-  writeMetaDataStr();
+  writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   local_6d = 0;
   local_74 = *(undefined4 *)(*(int *)(g_gameData + 0x124) + 0x1c);
   local_78 = 0x3ea;
@@ -536,11 +536,11 @@ void SaveHandler::packMetaData(_iobuf * param_1)
   ghidra::str::ctor
             ((std::string *)&stack0xffffff54,(std::string *)(*(int *)(g_gameData + 0xd0) + 8))
   ;
-  writeMetaDataStr();
+  writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   ghidra::str::ctor
             ((std::string *)&stack0xffffff54,
              (std::string *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0x60));
-  writeMetaDataStr();
+  writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   local_78 = (uint)(((byte *)g_gameLogic)[0x11b] != (byte)0x0);
   local_74 = 0x3f4;
   local_6d = 0;
@@ -569,7 +569,7 @@ void SaveHandler::packMetaData(_iobuf * param_1)
     ghidra::str::ctor
               ((std::string *)&stack0xffffff54,
                (std::string *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x238));
-    writeMetaDataStr();
+    writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   }
   local_78 = **(uint **)(g_gameData + 0xd8);
   local_74 = 0x3f0;
@@ -609,12 +609,12 @@ void SaveHandler::packMetaData(_iobuf * param_1)
   }
   ghidra::str::ctor
             ((std::string *)&stack0xffffff54,(std::string *)&local_3c);
-  writeMetaDataStr();
+  writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   local_7c = &stack0xffffff54;
   strUsingArgs((char *)&stack0xffffff54,"%02d-%02d-%02d %d:%d",*(undefined4 *)(g_gameLogic + 400),
                *(int *)(g_gameLogic + 0x18c) + 1,*(undefined4 *)(g_gameLogic + 0x188),
                *(undefined4 *)(g_gameLogic + 0x184),*(undefined4 *)(g_gameLogic + 0x180));
-  writeMetaDataStr();
+  writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   local_78 = 999;
   local_74 = 0xffffd8f1;
   local_6d = 0;
@@ -901,7 +901,7 @@ void SaveHandler::loadGame()
     ghidra::str::ctor
               ((std::string *)&stack0xffffff40,
                (std::string *)(*(int *)(this + *(int *)(pGVar2 + 0x74) * 4) + 0x94));
-    ((DateTime *)(g_gameLogic + 0x17c))->setFromString();
+    ((DateTime *)(g_gameLogic + 0x17c))->setFromString(*(std::string *)(&stack0xffffff40));
     debugPrint("SAVEHANDLER","Save game version %d (OiS Version %s) located in file %s...");
     switch(local_90._Placeholder) {
     case (void *)0x6:
@@ -1147,7 +1147,7 @@ void SaveHandler::saveGame()
       fwrite(&local_60,4,1,_File);
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff74,*(std::string **)(g_gameData + 0xcc));
-      writeLengthString();
+      writeLengthString(nullptr, *(std::string *)(&stack0xffffff74));
       packMetaData(this_01,(_iobuf *)_File);
       if (local_60 == 0xc) {
         saveGameV12(this_02,(_iobuf *)_File);
@@ -1235,9 +1235,10 @@ void SaveHandler::saveGame()
 
 
 // Ghidra: void __cdecl SaveHandler::writeLengthString(undefined4 *param_1)
-void SaveHandler::writeLengthString(undefined4 * param_1)
+void SaveHandler::writeLengthString(_iobuf * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 * param_1 = {};  // [pdb-shim] old param
   undefined4 *puVar1;
   FILE *in_ECX;
   nothrow_t *pnVar2;
@@ -1403,7 +1404,7 @@ void SaveHandler::saveGameV12(_iobuf * param_1)
       ghidra::str::ctor
                 ((std::string *)&stack0xffffffc0,
                  (std::string *)(*(int *)(g_gameData + 0x148) + iVar5));
-      writeLengthString();
+      writeLengthString(nullptr, *(std::string *)(&stack0xffffffc0));
       iVar3 = iVar3 + 1;
       iVar5 = iVar5 + 0x18;
     } while (iVar3 < local_18);
@@ -1416,7 +1417,7 @@ void SaveHandler::saveGameV12(_iobuf * param_1)
   while (local_14 = puVar2, puVar2 != puVar1) {
     ghidra::str::ctor
               ((std::string *)&stack0xffffffc0,(std::string *)(puVar2 + 4));
-    writeLengthString();
+    writeLengthString(nullptr, *(std::string *)(&stack0xffffffc0));
     local_18 = puVar2[10];
     fwrite(&local_18,4,1,(FILE *)param_1);
     debugPrint("SAVEHANDLER","...saved rego %s with state %d");
@@ -1435,7 +1436,7 @@ void SaveHandler::saveGameV12(_iobuf * param_1)
       ghidra::str::ctor
                 ((std::string *)&stack0xffffffc0,
                  *(std::string **)(*(int *)(g_gameData + 0x9c) + iVar5));
-      writeLengthString();
+      writeLengthString(nullptr, *(std::string *)(&stack0xffffffc0));
       fwrite((void *)(*(int *)(*(int *)(g_gameData + 0x9c) + iVar5) + 0x18),1,1,(FILE *)param_1);
       fwrite((void *)(*(int *)(*(int *)(g_gameData + 0x9c) + iVar5) + 0x19),1,1,(FILE *)param_1);
       debugPrint("SAVEHANDLER","..state %s saved");
@@ -1869,7 +1870,7 @@ void SaveHandler::loadGameV6(_iobuf * param_1)
   local_14 = (uint)bVar4;
   pFVar11 = ghidra::any_singleton();
   local_14 = 0xffffffff;
-  (pFVar11)->setFlag();
+  (pFVar11)->setFlag(*(std::string *)(&stack0xffffff70), false);
   (this_01)->clearPlayerBounties();
   local_40 = (undefined4 *)0x0;
   (*pcVar20)();
@@ -2163,7 +2164,7 @@ void SaveHandler::loadGameV7(_iobuf * param_1)
   local_14 = (uint)bVar4;
   pFVar11 = ghidra::any_singleton();
   local_14 = 0xffffffff;
-  (pFVar11)->setFlag();
+  (pFVar11)->setFlag(*(std::string *)(&stack0xffffff70), false);
   (this_01)->clearPlayerBounties();
   local_40 = (undefined4 *)0x0;
   (*pcVar20)();
@@ -2461,7 +2462,7 @@ void SaveHandler::loadGameV8(_iobuf * param_1)
   local_14 = (uint)bVar4;
   pFVar11 = ghidra::any_singleton();
   local_14 = 0xffffffff;
-  (pFVar11)->setFlag();
+  (pFVar11)->setFlag(*(std::string *)(&stack0xffffff70), false);
   (this_01)->clearPlayerBounties();
   local_40 = (undefined4 *)0x0;
   (*pcVar20)();

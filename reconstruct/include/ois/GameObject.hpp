@@ -7,6 +7,6 @@
 class GameObject {
 public:
     void getLocation();
-    void setLocation(float param_2, float param_3);
+    void setLocation(Vec2 param_1);
     Quadrant getQuadrant();
 };

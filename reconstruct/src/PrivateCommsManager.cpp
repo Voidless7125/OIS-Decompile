@@ -965,7 +965,7 @@ LAB_00431a93:
       if (*(char *)(iVar17 + 0x1d) == '\0') {
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff94,(std::string *)(iVar17 + 4));
-        pSVar7 = GameData::getShipWithRego();
+        pSVar7 = GameData::getShipWithRego(*(std::string *)(&stack0xffffff94));
         *(Ship **)((char *)this + 0x90) = pSVar7;
       }
       else {
@@ -1049,7 +1049,7 @@ LAB_00431dbc:
           // [seh] local_8 = 1;
           pFVar9 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          (pFVar9)->setFlag();
+          (pFVar9)->setFlag(*(std::string *)(&stack0xffffff90), false);
         }
         cancelCurrentHail();
       }
@@ -3024,7 +3024,7 @@ LAB_0043405c:
   local_2e4[0] = (std::string)0x0;
   uStack_2f0 = 0x43424d;
   ghidra::str::assign(local_2e4,"REQUEST_DOCKING_PERMISSION",0x1a);
-  ((PrivateCommOption *)&local_1e0)->setActionFunction();
+  ((PrivateCommOption *)&local_1e0)->setActionFunction(*(std::string *)(local_2e4));
   local_1dc = 4;
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate
@@ -3040,11 +3040,11 @@ LAB_0043405c:
   local_2e4[0] = (std::string)0x0;
   uStack_2f0 = 0x4342d2;
   ghidra::str::assign(local_2e4,"HAS_DOCKING_PERMISSION",0x16);
-  ((PrivateCommOption *)&local_1e0)->setExistFunction();
+  ((PrivateCommOption *)&local_1e0)->setExistFunction(*(std::string *)(local_2e4));
   local_2e4[0] = (std::string)0x0;
   uStack_2f0 = 0x4342ff;
   ghidra::str::assign(local_2e4,"RESCIND_DOCKING_PERMISSION",0x1a);
-  ((PrivateCommOption *)&local_1e0)->setActionFunction();
+  ((PrivateCommOption *)&local_1e0)->setActionFunction(*(std::string *)(local_2e4));
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate
               ((ghidra::vector *)&pPStack_30,local_2c,(PrivateCommOption *)&local_1e0);

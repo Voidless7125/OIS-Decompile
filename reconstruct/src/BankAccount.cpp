@@ -5,9 +5,11 @@
 
 
 // Ghidra: bool __thiscall BankAccount::addTransaction(BankAccount *this,undefined4 param_1,int param_2,void *param_4)
-bool BankAccount::addTransaction(undefined4 param_1, int param_2, void * param_4)
+bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
+  void * param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff60[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -82,7 +84,7 @@ bool BankAccount::addTransaction(undefined4 param_1, int param_2, void * param_4
         Singleton<Stats>::instance = (Stats *)new ((void *)(local_54)) Stats();
       }
       local_14._0_1_ = 0;
-      Stats::addStat();
+      ((Stats *)0)->addStat(*(std::string *)(local_9c), 0);
       local_5c = &stack0xffffff60;
       local_90 = 0;
       uStack_ac = 0x481b7e;
@@ -104,7 +106,7 @@ bool BankAccount::addTransaction(undefined4 param_1, int param_2, void * param_4
         Singleton<Stats>::instance = (Stats *)new ((void *)(local_54)) Stats();
       }
       local_14._0_1_ = 0;
-      (Singleton<Stats>::instance)->addStat();
+      (Singleton<Stats>::instance)->addStat(*(std::string *)(local_9c), 0);
       local_54 = (Stats *)&stack0xffffff60;
       local_90 = 0;
       uStack_ac = 0x481ad8;
@@ -119,7 +121,7 @@ bool BankAccount::addTransaction(undefined4 param_1, int param_2, void * param_4
     local_d0[0] = (std::string)0x0;
     ghidra::str::assign(local_d0,"commerce",8);
     local_14._0_1_ = 0;
-    Analytics::logEvent();
+    Analytics::logEvent(std::string(), *(std::string *)(local_b8), *(std::string *)(local_d0), 0.0f);
     *(int *)((char *)this + 0x1c) = *(int *)((char *)this + 0x1c) + param_2;
     ghidra::str::ctor((std::string *)local_78,(std::string *)&param_4);
     local_40 = *(undefined4 *)((char *)this + 0x1c);

@@ -711,7 +711,7 @@ void UI_PowerDetailScreen::updateRender()
   iVar1 = *(int *)((char *)this + 0x440);
   if (iVar1 == 0) {
     ghidra::str::ctor(abStack_44,(std::string *)((char *)this + 0x428));
-    pUVar3 = UIText::create(0);
+    pUVar3 = UIText::create(*(std::string *)(abStack_44), 0.0f, false);
     *(UIText **)((char *)this + 0x440) = pUVar3;
     // [seh] local_8 = 0;
     (**(code **)(*(int *)pUVar3 + 0xa0))();

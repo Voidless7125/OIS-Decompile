@@ -6,8 +6,8 @@
 
 class FlagManager {
 public:
-    void setFlag(char * param_2);
-    bool flagSet(void * param_2);
+    void setFlag(std::string param_1, bool param_2);
+    bool flagSet(std::string param_1);
     void reset();
     void runFlagLogic(float param_1, FlagTimeToSet * param_2);
     void runLogic(float param_1);

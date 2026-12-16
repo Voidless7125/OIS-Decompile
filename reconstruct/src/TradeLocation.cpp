@@ -444,7 +444,7 @@ void TradeLocation::addContractGoods(char * param_2)
     }
     iVar2 = in_stack_0000001c;
     ghidra::str::ctor(abStack_54,(std::string *)&param_2);
-    pGVar6 = GameData::getGoodWithShortName();
+    pGVar6 = GameData::getGoodWithShortName(*(std::string *)(abStack_54));
     local_1c = (TradeItemInstance *)operator_new(0x34);
     // [seh] local_8._0_1_ = 1;
     local_1c = (TradeItemInstance *)new ((void *)(local_1c)) TradeItemInstance(*(int *)pGVar6);
@@ -1139,13 +1139,13 @@ LAB_0049d300:
     // [seh] local_8 = 0;
     ghidra::str::ctor(abStack_5c,(std::string *)this);
     // [seh] local_8 = 0xffffffff;
-    iVar2 = GameLogic::getPurchaseGoodValueInPlayerContracts();
+    iVar2 = GameLogic::getPurchaseGoodValueInPlayerContracts(*(std::string *)(abStack_44), *(std::string *)(abStack_5c));
   }
   else {
     // [seh] local_8 = 1;
     ghidra::str::ctor(abStack_5c,(std::string *)this);
     // [seh] local_8 = 0xffffffff;
-    iVar2 = GameLogic::getDeliveringGoodValueInPlayerContracts();
+    iVar2 = GameLogic::getDeliveringGoodValueInPlayerContracts(*(std::string *)(abStack_5c), *(std::string *)(abStack_5c));
   }
   if (iVar2 == -1) {
     pGVar3 = (GameData *)0x0;
@@ -1245,13 +1245,13 @@ LAB_0049d490:
     // [seh] local_8 = 0;
     ghidra::str::ctor(abStack_58,(std::string *)this);
     // [seh] local_8 = 0xffffffff;
-    iVar4 = GameLogic::getPurchaseGoodValueInPlayerContracts();
+    iVar4 = GameLogic::getPurchaseGoodValueInPlayerContracts(*(std::string *)(abStack_40), *(std::string *)(abStack_58));
   }
   else {
     // [seh] local_8 = 1;
     ghidra::str::ctor(abStack_58,(std::string *)this);
     // [seh] local_8 = 0xffffffff;
-    iVar4 = GameLogic::getDeliveringGoodValueInPlayerContracts();
+    iVar4 = GameLogic::getDeliveringGoodValueInPlayerContracts(*(std::string *)(abStack_58), *(std::string *)(abStack_58));
   }
   if (iVar4 == -1) {
     pGVar8 = (GameData *)0x0;
@@ -1540,7 +1540,7 @@ LAB_0049d8b6:
   ghidra::str::ctor(abStack_bc,(std::string *)this);
   local_14._0_1_ = 0xff;
   local_14._1_3_ = 0xffffff;
-  iVar4 = GameLogic::getPurchaseGoodValueInPlayerContracts();
+  iVar4 = GameLogic::getPurchaseGoodValueInPlayerContracts(*(std::string *)(&stack0xffffff5c), *(std::string *)(abStack_bc));
   if (iVar4 == -1) {
     local_2c = 0;
     uStack_28 = 0xf;
@@ -2034,13 +2034,13 @@ void TradeLocation::getCurrentContractSummary()
     }
     ghidra::str::ctor
               ((std::string *)&stack0xffffff58,*(std::string **)(iVar1 + 0x58));
-    pGVar5 = GameData::getGoodWithShortName();
+    pGVar5 = GameData::getGoodWithShortName(*(std::string *)(&stack0xffffff58));
     ghidra::str::ctor
               ((std::string *)&stack0xffffff58,(std::string *)(iVar1 + 0x38));
-    pSVar6 = GameData::getSpaceStation();
+    pSVar6 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff58));
     ghidra::str::ctor
               ((std::string *)&stack0xffffff58,(std::string *)(iVar1 + 0x20));
-    pSVar7 = GameData::getSpaceStation();
+    pSVar7 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff58));
     if ((pSVar6 == (SpaceStation *)0x0) || (pSVar7 == (SpaceStation *)0x0)) {
       ghidra::str::append(in_stack_00000004,"[invalid contract]",0x12);
     }
@@ -2150,7 +2150,7 @@ void TradeLocation::getCurrentPassengerSummary()
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff78,(std::string *)this);
-  pSVar4 = GameData::getSpaceStation();
+  pSVar4 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff78));
   *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
   *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
   *in_stack_00000004 = (std::string)0x0;
@@ -2175,7 +2175,7 @@ void TradeLocation::getCurrentPassengerSummary()
     }
     ghidra::str::ctor
               ((std::string *)&stack0xffffff78,(std::string *)(*(int *)(iVar1 + 0xc) + 0x18));
-    pSVar4 = GameData::getSpaceStation();
+    pSVar4 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff78));
     if (*(int *)(pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8)) {
       strUsingArgs((char *)local_48);
       // [seh] local_8 = 1;
@@ -2265,7 +2265,7 @@ LAB_0049e6b7:
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_54,(std::string *)this);
   // [seh] local_8 = 0xffffffff;
-  iVar2 = GameLogic::getDeliveringGoodValueInPlayerContracts();
+  iVar2 = GameLogic::getDeliveringGoodValueInPlayerContracts(*(std::string *)(abStack_3c), *(std::string *)(abStack_54));
   if (iVar2 != -1) {
     // [seh] ExceptionList = local_10;
     return true;
@@ -3271,7 +3271,7 @@ LAB_0049f746:
             if (uVar16 != 0) {
               do {
                 local_30 = local_30 + 1;
-                generateShip(local_14,*(ShipSale **)((int)pvVar13 + uVar17 * 4));
+                generateShip(std::string(), std::string(), std::string(), 0, 0, std::string());
                 uVar17 = uVar17 + 1;
               } while (uVar17 < uVar16);
             }
@@ -3533,11 +3533,11 @@ void TradeLocation::generateShip(ShipSale * param_1)
       ghidra::str::assign((std::string *)local_30,(char *)pbVar11,uVar1);
     }
     ghidra::str::ctor((std::string *)&uStack_88,(std::string *)pSVar4);
-    pSVar14 = GameData::getShipClassWithIdentifier();
+    pSVar14 = GameData::getShipClassWithIdentifier(*(std::string *)(&uStack_88));
     local_34 = pSVar14;
     ghidra::str::ctor
               ((std::string *)&uStack_88,(std::string *)(pSVar4 + 0x18));
-    pSVar22 = (pSVar14)->getShipConfiguration();
+    pSVar22 = (pSVar14)->getShipConfiguration(*(std::string *)(&uStack_88));
 LAB_0049fba5:
     if (pSVar14 != (ShipClass *)0x0) {
       pSVar12 = (Ship *)operator_new(0x388);
@@ -3556,7 +3556,7 @@ LAB_0049fba5:
       local_44 = (Ship *)pSVar14;
       local_34 = pSVar14;
       ghidra::str::ctor((std::string *)&uStack_88,(std::string *)local_48);
-      ((Ship *)pSVar14)->addModulesWithConfig();
+      ((Ship *)pSVar14)->addModulesWithConfig(*(std::string *)(&uStack_88));
       pGVar3 = g_gameData;
       if (pSVar22[0x31] == (ShipConfiguration)0x0) {
         pbVar23 = (std::string *)(pSVar22 + 0x18);

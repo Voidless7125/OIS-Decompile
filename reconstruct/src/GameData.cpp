@@ -100,7 +100,7 @@ GameData::GameData()
     *(undefined4 *)(pBVar1 + 8) = 0;
   }
   // [seh] local_8 = 0x12;
-  pBVar2 = (pBVar1)->openAccount();
+  pBVar2 = (pBVar1)->openAccount(std::string(), 0);
   *(BankAccount **)((char *)this + 0x124) = pBVar2;
   *(undefined4 *)((char *)this + 0x128) = 0;
   puVar3 = (undefined4 *)operator_new(0x2c);
@@ -181,9 +181,12 @@ GameData::GameData()
 
 
 // Ghidra: Ship * __thiscall GameData::getShipWithinDistance(undefined4 param_1_00,int param_1,int param_3,char param_4)
-Ship * GameData::getShipWithinDistance(undefined4 param_1_00, int param_1, int param_3, char param_4)
+Ship * GameData::getShipWithinDistance(int hg_pdb_p0, Vec2 hg_pdb_p1, float hg_pdb_p2, Ship * hg_pdb_p3, bool hg_pdb_p4)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  char param_4 = {};  // [pdb-shim] old param
   char stack0x00000010[1] = {0};  // [pseudo] address of an unnamed stack slot
   float fVar1;
   undefined4 *puVar2;
@@ -277,9 +280,11 @@ Ship * GameData::getShipWithID(int param_1)
 
 
 // Ghidra: SpaceStation * __thiscall GameData::getSpaceStation(undefined4 param_1,char *param_2)
-SpaceStation * GameData::getSpaceStation(undefined4 param_1, char * param_2)
+SpaceStation * GameData::getSpaceStation(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   GameData *pGVar1;
   bool bVar2;
@@ -378,9 +383,11 @@ LAB_004a705b:
 
 
 // Ghidra: Sector * __thiscall GameData::getSectorOfShip(undefined4 param_1,char *param_2)
-Sector * GameData::getSectorOfShip(undefined4 param_1, char * param_2)
+Sector * GameData::getSectorOfShip(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   GameData *pGVar1;
   bool bVar2;
@@ -473,9 +480,11 @@ LAB_004a71d8:
 
 
 // Ghidra: Ship * __thiscall GameData::getShipWithRego(undefined4 param_1,char *param_2)
-Ship * GameData::getShipWithRego(undefined4 param_1, char * param_2)
+Ship * GameData::getShipWithRego(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   GameData *pGVar1;
   bool bVar2;
@@ -589,9 +598,11 @@ Sector * GameData::getSectorWithID(int param_1)
 
 
 // Ghidra: Sector * __thiscall GameData::getSectorWithShortName(undefined4 param_1,char *param_2)
-Sector * GameData::getSectorWithShortName(undefined4 param_1, char * param_2)
+Sector * GameData::getSectorWithShortName(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   undefined4 *puVar1;
   char *pcVar2;
   bool bVar3;
@@ -681,9 +692,11 @@ HazardCategory * GameData::getAsteroidHazardCategory(int param_1)
 
 
 // Ghidra: Structure * __thiscall GameData::getStructure(GameData *this,char param_2,char *param_3)
-Structure * GameData::getStructure(char param_2, char * param_3)
+Structure * GameData::getStructure(std::string hg_pdb_p0, bool hg_pdb_p1)
 
 {
+  char param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_00;
   AnimationFrames **ppAVar1;
@@ -803,9 +816,11 @@ LAB_004a76b0:
 
 
 // Ghidra: Room * __thiscall GameData::getRoom(undefined4 param_1,void *param_2)
-Room * GameData::getRoom(undefined4 param_1, void * param_2)
+Room * GameData::getRoom(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  void * param_2 = {};  // [pdb-shim] old param
   GameData *pGVar1;
   bool bVar2;
   Structure *this_;
@@ -826,7 +841,7 @@ Room * GameData::getRoom(undefined4 param_1, void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_34,(std::string *)&param_2);
-  this_ = getStructure(pGVar1,0);
+  this_ = ((GameData *)0)->getStructure(*(std::string *)(abStack_34), pGVar1);
   if (this_ == (Structure *)0x0) {
     debugPrint("ERROR","Error: invalid structure \'%s\'");
     uStack_30 = 0x4a7774;
@@ -855,9 +870,11 @@ Room * GameData::getRoom(undefined4 param_1, void * param_2)
 
 
 // Ghidra: GameCharacter * __thiscall GameData::getCharacter(undefined4 param_1,char *param_2)
-GameCharacter * GameData::getCharacter(undefined4 param_1, char * param_2)
+GameCharacter * GameData::getCharacter(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   GameData *pGVar1;
   void *pvVar2;
@@ -935,9 +952,11 @@ LAB_004a78e8:
 
 
 // Ghidra: GameCharacter * __thiscall GameData::getExtraWithTag(undefined4 param_1,void *param_2)
-GameCharacter * GameData::getExtraWithTag(undefined4 param_1, void * param_2)
+GameCharacter * GameData::getExtraWithTag(std::string hg_pdb_p0, SpaceStation * hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
   undefined4 *puVar2;
@@ -1070,9 +1089,13 @@ LAB_004a7a35:
 
 
 // Ghidra: void __thiscall GameData::setUniqueObjects(undefined4 param_1,int param_2,byte param_3,void *param_4)
-void GameData::setUniqueObjects(undefined4 param_1, int param_2, byte param_3, void * param_4)
+void GameData::setUniqueObjects(std::string hg_pdb_p0, int hg_pdb_p1, bool hg_pdb_p2)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  int param_2 = {};  // [pdb-shim] old param
+  byte param_3 = {};  // [pdb-shim] old param
+  void * param_4 = {};  // [pdb-shim] old param
   GameData *pGVar1;
   Structure *pSVar2;
   uint uVar3;
@@ -1094,7 +1117,7 @@ void GameData::setUniqueObjects(undefined4 param_1, int param_2, byte param_3, v
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_44,(std::string *)&param_4);
-  pSVar2 = getStructure(pGVar1,0);
+  pSVar2 = ((GameData *)0)->getStructure(*(std::string *)(abStack_44), pGVar1);
   local_14 = 0;
   iVar5 = *(int *)(pSVar2 + 0x18);
   if (*(int *)(pSVar2 + 0x1c) - iVar5 >> 2 != 0) {
@@ -1136,9 +1159,11 @@ void GameData::setUniqueObjects(undefined4 param_1, int param_2, byte param_3, v
 
 
 // Ghidra: GameCharacter * __thiscall GameData::getCharacterAtSpawnPoint(undefined4 param_1,char *param_2)
-GameCharacter * GameData::getCharacterAtSpawnPoint(undefined4 param_1, char * param_2)
+GameCharacter * GameData::getCharacterAtSpawnPoint(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
@@ -1258,7 +1283,7 @@ LAB_004a7d0b:
           // [seh] local_8._0_1_ = 2;
           pCVar9 = ghidra::any_singleton();
           // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-          iVar10 = (pCVar9)->hasConversationToForce();
+          iVar10 = (pCVar9)->hasConversationToForce(*(std::string *)(abStack_5c));
           pGVar15 = g_gameData;
           if (iVar10 == -1) goto LAB_004a7dd0;
         }
@@ -1284,9 +1309,11 @@ LAB_004a7dd0:
 
 
 // Ghidra: CharacterLocation * __thiscall GameData::getCharacterLocationAtSpawnPoint(undefined4 param_1,char *param_2)
-CharacterLocation * GameData::getCharacterLocationAtSpawnPoint(undefined4 param_1, char * param_2)
+CharacterLocation * GameData::getCharacterLocationAtSpawnPoint(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
@@ -1407,9 +1434,11 @@ LAB_004a80af:
 
 
 // Ghidra: ShipModuleClass * __thiscall GameData::getModuleClassWithIdentifier(undefined4 param_1,char *param_2)
-ShipModuleClass * GameData::getModuleClassWithIdentifier(undefined4 param_1, char * param_2)
+ShipModuleClass * GameData::getModuleClassWithIdentifier(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -1461,9 +1490,11 @@ LAB_004a81a9:
 
 
 // Ghidra: ShipClass * __thiscall GameData::getShipClassWithIdentifier(undefined4 param_1,char *param_2)
-ShipClass * GameData::getShipClassWithIdentifier(undefined4 param_1, char * param_2)
+ShipClass * GameData::getShipClassWithIdentifier(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -1515,9 +1546,11 @@ LAB_004a8259:
 
 
 // Ghidra: WeaponClass * __thiscall GameData::getWeaponClassWithIdentifier(undefined4 param_1,char *param_2)
-WeaponClass * GameData::getWeaponClassWithIdentifier(undefined4 param_1, char * param_2)
+WeaponClass * GameData::getWeaponClassWithIdentifier(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -1569,9 +1602,11 @@ LAB_004a8309:
 
 
 // Ghidra: ScreenLayout * __thiscall GameData::getScreenLayout(undefined4 param_1,char *param_2)
-ScreenLayout * GameData::getScreenLayout(undefined4 param_1, char * param_2)
+ScreenLayout * GameData::getScreenLayout(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -1623,9 +1658,11 @@ LAB_004a83b9:
 
 
 // Ghidra: Scenario * __thiscall GameData::getScenario(undefined4 param_1,char *param_2)
-Scenario * GameData::getScenario(undefined4 param_1, char * param_2)
+Scenario * GameData::getScenario(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -1677,9 +1714,11 @@ LAB_004a8467:
 
 
 // Ghidra: Good * __thiscall GameData::getGoodWithShortName(undefined4 param_1,char *param_2)
-Good * GameData::getGoodWithShortName(undefined4 param_1, char * param_2)
+Good * GameData::getGoodWithShortName(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   int iVar2;
   bool bVar3;
@@ -1765,9 +1804,12 @@ Good * GameData::getGood(int param_1)
 
 
 // Ghidra: StellarObject * __thiscall GameData::getStellarObjectWithinDistance (undefined4 param_1_00,int param_1,undefined4 param_3,undefined4 param_4,float param_5)
-StellarObject * GameData::getStellarObjectWithinDistance(undefined4 param_1_00, int param_1, undefined4 param_3, undefined4 param_4, float param_5)
+StellarObject * GameData::getStellarObjectWithinDistance(int hg_pdb_p0, Vec2 hg_pdb_p1, float hg_pdb_p2, bool hg_pdb_p3)
 
 {
+  int param_1 = {};  // [pdb-shim] old param
+  undefined4 param_3 = {};  // [pdb-shim] old param
+  float param_5 = {};  // [pdb-shim] old param
   GameData *pGVar1;
   char cVar2;
   int iVar3;
@@ -1817,9 +1859,10 @@ StellarObject * GameData::getStellarObjectWithinDistance(undefined4 param_1_00, 
 
 
 // Ghidra: StateModifier * __thiscall GameData::getStateModifier(undefined4 param_1,char *param_2)
-StateModifier * GameData::getStateModifier(undefined4 param_1, char * param_2)
+StateModifier * GameData::getStateModifier(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;

@@ -393,7 +393,7 @@ void TabletManager::getNotes()
       iVar1 = *(int *)(*(int *)(g_gameData + 0x130) + (int)local_30 * 4);
       ghidra::str::ctor
                 (abStack_74,(std::string *)(*(int *)(iVar1 + 0x4c) + 0x24));
-      local_34 = GameData::getShipClassWithIdentifier();
+      local_34 = GameData::getShipClassWithIdentifier(*(std::string *)(abStack_74));
       puVar4 = *(undefined4 **)(g_gameData + 0x3c);
       if (puVar4 != *(undefined4 **)(g_gameData + 0x40)) {
         do {
@@ -544,13 +544,13 @@ LAB_0055b1e8:
   if (*(int *)(g_gameData + 0x128) != 0) {
     ghidra::str::ctor
               (abStack_74,*(std::string **)(*(int *)(g_gameData + 0x128) + 0xc));
-    GameData::getShipWithRego();
+    GameData::getShipWithRego(*(std::string *)(abStack_74));
     ghidra::str::ctor
               (abStack_74,(std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
-    GameData::getShipWithRego();
+    GameData::getShipWithRego(*(std::string *)(abStack_74));
     ghidra::str::ctor
               (abStack_74,(std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
-    local_30 = GameData::getSectorOfShip();
+    local_30 = GameData::getSectorOfShip(*(std::string *)(abStack_74));
     ghidra::str::append(in_stack_00000004,"\n",1);
     ghidra::str::append(in_stack_00000004,"`!- Passenger -\n",0x10);
     uStack_6c = 0x55b336;
@@ -813,7 +813,7 @@ LAB_0055b780:
     // [seh] local_8 = 4;
     pFVar9 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-    bVar5 = (pFVar9)->flagSet();
+    bVar5 = (pFVar9)->flagSet(*(std::string *)(&local_c8));
     bVar4 = true;
     if (bVar5) goto LAB_0055b780;
   }
@@ -1213,7 +1213,7 @@ void TabletManager::selectElement()
         bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,unaff_EDI,unaff_ESI);
         if (!bVar2) {
           ghidra::str::ctor(abStack_38,(std::string *)(iVar13 + 0x24));
-          CVar5 = getCharacterEyeState();
+          CVar5 = getCharacterEyeState(*(std::string *)(abStack_38));
           *(CharacterEyeState *)(*(int *)((char *)this + 0x10) + 0x58) = CVar5;
           local_c = *(int *)((char *)this + 0x24);
           local_10 = *(TabletManager **)((char *)this + 0x28);
@@ -1222,7 +1222,7 @@ void TabletManager::selectElement()
         if (!bVar2) {
           ghidra::str::ctor
                     (abStack_38,(std::string *)(*(int *)(local_10 + local_c * 4) + 0xc));
-          CVar6 = getCharacterMouthState();
+          CVar6 = getCharacterMouthState(*(std::string *)(abStack_38));
           *(CharacterMouthState *)(*(int *)((char *)this + 0x10) + 0x54) = CVar6;
           local_c = *(int *)((char *)this + 0x24);
           local_10 = *(TabletManager **)((char *)this + 0x28);
@@ -1502,7 +1502,7 @@ void TabletManager::performMetaGameAction(MetaGameAction * param_1, CargoHold * 
     // [seh] local_8 = 0;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag();
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffa4), false);
     debugPrint("GAME","Set flag \'%s\'");
     // [seh] ExceptionList = local_10;
     return;
@@ -1514,7 +1514,7 @@ void TabletManager::performMetaGameAction(MetaGameAction * param_1, CargoHold * 
     // [seh] local_8 = 1;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag();
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffa4), false);
     debugPrint("GAME","Unset flag \'%s\'");
     // [seh] ExceptionList = local_10;
     return;
@@ -1522,7 +1522,7 @@ void TabletManager::performMetaGameAction(MetaGameAction * param_1, CargoHold * 
   if (iVar10 == 2) {
     // [seh] ExceptionList = &local_10;
     ghidra::str::assign((std::string *)&stack0xffffffa8,"Transfer",8);
-    (param_3)->addTransaction(extraout_ECX);
+    (param_3)->addTransaction(0, 0, *(std::string *)(&stack0xffffffa8));
     debugPrint("GAME","Gave %d credits to player.");
     // [seh] ExceptionList = local_10;
     return;
@@ -1535,7 +1535,7 @@ void TabletManager::performMetaGameAction(MetaGameAction * param_1, CargoHold * 
     // [seh] local_8 = 2;
     pFVar6 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    pFVar7 = (pFVar6)->getFactionForID();
+    pFVar7 = (pFVar6)->getFactionForID(*(std::string *)(&stack0xffffffa8));
     if (pFVar7 != (Faction *)0x0) {
       (pFVar7)->getAccess();
       pcVar23 = "Gave player license for faction %s";
@@ -1553,7 +1553,7 @@ LAB_0055c802:
         if (*(int *)(param_1 + 0x20) <= *(int *)(param_3 + 0x1c)) {
           // [seh] ExceptionList = &local_10;
           ghidra::str::assign((std::string *)&stack0xffffffa8,"Transfer",8);
-          (param_3)->addTransaction(extraout_ECX_00);
+          (param_3)->addTransaction(0, 0, *(std::string *)(&stack0xffffffa8));
           debugPrint("GAME","Took %d credits from player.");
           // [seh] ExceptionList = local_10;
           return;
@@ -1571,7 +1571,7 @@ LAB_0055c802:
           // [seh] ExceptionList = &local_10;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffffa4,(std::string *)(param_1 + 4));
-          pWVar8 = GameData::getWeaponClassWithIdentifier();
+          pWVar8 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffffa4));
           (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar8, iVar10);
           // [seh] ExceptionList = local_10;
           return;
@@ -1689,7 +1689,7 @@ LAB_0055cad9:
           // [seh] local_8 = 4;
           pSVar12 = Singleton<Stats>::getInstance();
           // [seh] local_8 = 0xffffffff;
-          (pSVar12)->setCustomStat();
+          (pSVar12)->setCustomStat(*(std::string *)(&stack0xffffffa8), 0.0f);
           debugPrint("GAME","Set stat %s to %d.");
           // [seh] ExceptionList = local_10;
           return;
@@ -1726,7 +1726,7 @@ LAB_0055cad9:
           // [seh] local_8 = 7;
           pSVar12 = Singleton<Stats>::getInstance();
           // [seh] local_8 = 0xffffffff;
-          (pSVar12)->getCustomStat();
+          (pSVar12)->getCustomStat(*(std::string *)(&stack0xffffffa8));
           debugPrint("GAME","Changed stat %s by %d, amount now %d.");
           // [seh] ExceptionList = local_10;
           return;
@@ -1743,7 +1743,7 @@ LAB_0055cad9:
           // [seh] local_8 = 8;
           pTVar14 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          this_00 = (pTVar14)->getTradeLocation();
+          this_00 = (pTVar14)->getTradeLocation(*(std::string *)(&stack0xffffffa8), false);
           if (this_00 != (TradeLocation *)0x0) {
             (this_00)->resetContracts();
           }
@@ -1762,7 +1762,7 @@ LAB_0055cad9:
     // [seh] local_8 = 3;
     pFVar6 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    pFVar7 = (pFVar6)->getFactionForID();
+    pFVar7 = (pFVar6)->getFactionForID(*(std::string *)(&stack0xffffffa8));
     if (pFVar7 != (Faction *)0x0) {
       *(undefined4 *)(pFVar7 + 0xd8) = 0;
       *(undefined4 *)(pFVar7 + 0xdc) = 5;
@@ -1841,14 +1841,14 @@ void TabletManager::setElement(int param_1)
           if (!bVar2) {
             ghidra::str::ctor
                       ((std::string *)&uStack_80,(std::string *)(piVar1 + 9));
-            CVar5 = getCharacterEyeState();
+            CVar5 = getCharacterEyeState(*(std::string *)(&uStack_80));
             *(CharacterEyeState *)(*(int *)((char *)this + 0x10) + 0x58) = CVar5;
           }
           bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar3,(uint)unaff_EDI);
           if (!bVar2) {
             ghidra::str::ctor
                       ((std::string *)&uStack_80,(std::string *)(piVar1 + 3));
-            CVar6 = getCharacterMouthState();
+            CVar6 = getCharacterMouthState(*(std::string *)(&uStack_80));
             *(CharacterMouthState *)(*(int *)((char *)this + 0x10) + 0x54) = CVar6;
           }
           local_20 = 0;

@@ -420,7 +420,7 @@ void Screen_TradeTerminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8._0_1_ = 2;
   pTVar9 = extraout_ECX;
   if (0xf < local_3c) {
@@ -446,7 +446,7 @@ void Screen_TradeTerminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   if (0xf < local_3c) {
     pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -537,7 +537,7 @@ void Screen_TradeTerminal::executeCommand(char * param_2)
     pTVar9 = *(TextEngine **)(pSVar4 + 0x20);
     // [seh] local_8._0_1_ = 7;
     ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-    (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+    (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     if (0xf < local_3c) {
       pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -611,11 +611,11 @@ void Screen_TradeTerminal::renderWelcomeMessage()
     ((TextEngine *)this)->addLinef(*(char **)((char *)this + 0x20));
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30," `!** Trading Terminal",0x16);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_30));
     (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
     ghidra::str::ctor(local_30,(std::string *)(*(int *)(iVar1 + 0x398) + 0x18))
     ;
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_30));
     (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
     uVar2 = *(int *)(iVar1 + 0x40c) - *(int *)(iVar1 + 0x408) >> 2;
     if (1 < uVar2) {
@@ -627,7 +627,7 @@ void Screen_TradeTerminal::renderWelcomeMessage()
     if (uVar2 == 1) {
       local_30[0] = (std::string)0x0;
       ghidra::str::assign(local_30,"`$A passenger is looking for transport here.",0x2c);
-      (*(TextEngine **)((char *)this + 0x20))->addLine();
+      (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_30));
     }
     (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
   }
@@ -691,7 +691,7 @@ void Screen_TradeTerminal::renderBottomLine()
   new (local_47) cocos2d::Color3B('\0','\0',0xff);
   ghidra::str::ctor((std::string *)&stack0xffffff8c,(std::string *)local_44)
   ;
-  (*(TextEngine **)((char *)this + 0x20))->setBottomText();
+  (*(TextEngine **)((char *)this + 0x20))->setBottomText(*(std::string *)(&stack0xffffff8c), Color3B());
   if (0xf < local_18) {
     pnVar3 = (nothrow_t *)(local_18 + 1);
     ppppcVar1 = (char ****)local_2c[0];
@@ -725,9 +725,12 @@ void Screen_TradeTerminal::renderBottomLine()
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_List(Screen_TradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_TradeTerminal::cmd_List(char param_1, int param_3, int param_4)
+void Screen_TradeTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff60[1] = {0};  // [pseudo] address of an unnamed stack slot
   TradeLocation *this_00;
@@ -774,7 +777,7 @@ void Screen_TradeTerminal::cmd_List(char param_1, int param_3, int param_4)
     ghidra::str::assign
               ((std::string *)&stack0xffffff60,
                "`3LIST [buy|sell]`2: list all tradeable items either to buy or for sale",0x47);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff60));
     goto LAB_0054dfba;
   }
   iVar6 = param_4 - param_3 >> 0x1f;
@@ -785,7 +788,7 @@ void Screen_TradeTerminal::cmd_List(char param_1, int param_3, int param_4)
     if (bVar1) {
       ghidra::str::assign
                 ((std::string *)&stack0xffffff60,"`7Wanted to buy (base rate):",0x1c);
-      (*(TextEngine **)((char *)this + 0x20))->addLine();
+      (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff60));
       iVar6 = *(int *)(this_00 + 0x70);
       local_60 = 0;
       if (*(int *)(this_00 + 0x74) - iVar6 >> 2 != 0) {
@@ -849,7 +852,7 @@ LAB_0054da35:
     bVar1 = ghidra::lib::_Traits_equal___x28_x29("buy",3,pcVar3,unaff_EDI);
     if (bVar1) {
       ghidra::str::assign((std::string *)&stack0xffffff60,"`7For sale:",0xb);
-      (*(TextEngine **)((char *)this + 0x20))->addLine();
+      (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff60));
       pGVar10 = *(GameData **)(this_00 + 0x70);
       local_70 = 0;
       if (*(int *)(this_00 + 0x74) - (int)pGVar10 >> 2 != 0) {
@@ -911,12 +914,12 @@ LAB_0054da35:
             if (bVar2) {
               ghidra::str::ctor
                         ((std::string *)&stack0xffffff60,*(std::string **)(iVar6 + 0x58));
-              pGVar5 = GameData::getGoodWithShortName();
+              pGVar5 = GameData::getGoodWithShortName(*(std::string *)(&stack0xffffff60));
               if (!bVar1) {
                 (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
                 ghidra::str::assign
                           ((std::string *)&stack0xffffff60," `%Contract pick-ups here:",0x1a);
-                (*(TextEngine **)((char *)this + 0x20))->addLine();
+                (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff60));
                 bVar1 = true;
               }
               iVar6 = *(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0x13c) + local_60 * 4) + 0x58
@@ -985,7 +988,7 @@ LAB_0054db8e:
       goto LAB_0054dfba;
     }
   }
-  cmd_List(this);
+  cmd_List(false, std::vector<std::string>());
 LAB_0054dfba:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -995,9 +998,12 @@ LAB_0054dfba:
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Info (Screen_TradeTerminal *this,char param_1,basic_string<> *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Info(char param_1, std::string * param_3, int param_4)
+void Screen_TradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  std::string * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff9c[1] = {0};  // [pseudo] address of an unnamed stack slot
   TradeLocation *this_00;
@@ -1043,12 +1049,12 @@ void Screen_TradeTerminal::cmd_Info(char param_1, std::string * param_3, int par
     ghidra::str::assign
               ((std::string *)&stack0xffffff9c,
                "`3INFO [identifier, number]`2: get info on a specific item or passenger",0x47);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff9c));
     goto LAB_0054e549;
   }
   iVar5 = param_4 - (int)param_3 >> 0x1f;
   if ((param_4 - (int)param_3) / 0x18 + iVar5 == iVar5) {
-    cmd_Info(this);
+    cmd_Info(false, std::vector<std::string>());
     goto LAB_0054e549;
   }
   ghidra::str::ctor((std::string *)local_2c,param_3);
@@ -1056,7 +1062,7 @@ void Screen_TradeTerminal::cmd_Info(char param_1, std::string * param_3, int par
   ghidra::lib::transform___x28_x29();
   ghidra::str::ctor((std::string *)&stack0xffffff9c,(std::string *)local_2c)
   ;
-  pGVar4 = GameData::getGoodWithShortName();
+  pGVar4 = GameData::getGoodWithShortName(*(std::string *)(&stack0xffffff9c));
   if (pGVar4 == (Good *)0x0) {
     ppppcVar9 = local_2c;
     if (0xf < local_18) {
@@ -1075,11 +1081,11 @@ void Screen_TradeTerminal::cmd_Info(char param_1, std::string * param_3, int par
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff9c,
                    (std::string *)(*(int *)(iVar5 + 0xc) + 0x18));
-        GameData::getSpaceStation();
+        GameData::getSpaceStation(*(std::string *)(&stack0xffffff9c));
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff9c,
                    (std::string *)(*(int *)(iVar5 + 0xc) + 0x18));
-        pSVar7 = GameData::getSectorOfShip();
+        pSVar7 = GameData::getSectorOfShip(*(std::string *)(&stack0xffffff9c));
         this_04 = pSVar7 + 0x1c;
         if (0xf < *(uint *)(pSVar7 + 0x30)) {
           this_04 = *(Sector **)this_04;
@@ -1106,7 +1112,7 @@ LAB_0054e19c:
     (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
     ghidra::str::assign((std::string *)&stack0xffffff9c,"`%**Station Information**",0x19)
     ;
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff9c));
     (this_00)->goodAmount(*(int *)pGVar4);
     bVar2 = false;
     iVar5 = *(int *)(g_gameData + 0x140) - *(int *)(g_gameData + 0x13c) >> 2;
@@ -1121,7 +1127,7 @@ LAB_0054e474:
       else {
         ghidra::str::assign((std::string *)&stack0xffffff9c,"`7None for sale here.",0x15)
         ;
-        (*(TextEngine **)((char *)this + 0x20))->addLine();
+        (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff9c));
       }
     }
     else {
@@ -1152,7 +1158,7 @@ LAB_0054e474:
             if (iVar5 == 0) {
               ghidra::str::assign
                         ((std::string *)&stack0xffffff9c,"`7Pickup : `0free",0x11);
-              (*(TextEngine **)((char *)this + 0x20))->addLine();
+              (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff9c));
             }
             else {
               ((TextEngine *)&DAT_00000001)->addLinef(*(char **)((char *)this + 0x20));
@@ -1170,7 +1176,7 @@ LAB_0054e474:
       goto LAB_0054e19c;
     }
     ghidra::str::assign((std::string *)&stack0xffffff9c,"`7Does not buy here.",0x14);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff9c));
   }
 LAB_0054e1a7:
   if (0xf < local_18) {
@@ -1195,9 +1201,12 @@ LAB_0054e549:
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Buy(Screen_TradeTerminal *this,char param_1,char *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Buy(char param_1, char * param_3, int param_4)
+void Screen_TradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 uVar1;
   TradeLocation *this_00;
@@ -1240,11 +1249,11 @@ void Screen_TradeTerminal::cmd_Buy(char param_1, char * param_3, int param_4)
     local_70 = local_70 & 0xffffff00;
     ghidra::str::assign
               ((std::string *)&local_70,"`3BUY [amount] [identifier]`2: buy goods",0x28);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_70));
     goto LAB_0054e8f1;
   }
   if ((uint)((param_4 - (int)param_3) / 0x18) < 2) {
-    cmd_Buy(this);
+    cmd_Buy(false, std::vector<std::string>());
     goto LAB_0054e8f1;
   }
   ghidra::str::ctor((std::string *)local_2c,(std::string *)(param_3 + 0x18))
@@ -1252,7 +1261,7 @@ void Screen_TradeTerminal::cmd_Buy(char param_1, char * param_3, int param_4)
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   ghidra::lib::transform___x28_x29();
   ghidra::str::ctor((std::string *)&local_70,(std::string *)local_2c);
-  pGVar5 = GameData::getGoodWithShortName();
+  pGVar5 = GameData::getGoodWithShortName(*(std::string *)(&local_70));
   if (pGVar5 == (Good *)0x0) {
     (this_02)->addLinef(*(char **)((char *)this + 0x20));
   }
@@ -1300,7 +1309,7 @@ LAB_0054e7d4:
             if (bVar3) {
               ghidra::str::ctor
                         ((std::string *)&local_70,*(std::string **)(iVar9 + 0x58));
-              pGVar8 = GameData::getGoodWithShortName();
+              pGVar8 = GameData::getGoodWithShortName(*(std::string *)(&local_70));
               pGVar12 = g_gameData;
               if (pGVar8 == pGVar5) {
                 bVar2 = true;
@@ -1316,7 +1325,7 @@ LAB_0054e7d4:
         (this_00)->singleGoodCost(*(int *)pGVar5, true);
         local_70 = local_70 & 0xffffff00;
         ghidra::str::assign((std::string *)&local_70,"`!Transaction details:",0x16);
-        (*(TextEngine **)((char *)this + 0x20))->addLine();
+        (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_70));
         if (local_3c == 0) {
           (this_01)->addLinef(*(char **)((char *)this + 0x20));
         }
@@ -1332,7 +1341,7 @@ LAB_0054e7d4:
         ghidra::str::assign
                   ((std::string *)&local_70,
                    "`%TRANSACTION READY. Type `!CONFIRM`% to perform, `@CANCEL`% to ignore.",0x47);
-        (*(TextEngine **)((char *)this + 0x20))->addLine();
+        (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_70));
       }
     }
   }
@@ -1376,7 +1385,7 @@ void Screen_TradeTerminal::cmd_Confirm()
   if (*(int *)((char *)this + 0x40) == -1) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"`7No active transaction to confirm.",0x23);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_34));
     goto LAB_0054e9df;
   }
   if (((char *)this)[0x48] == (byte)0x0) {
@@ -1438,7 +1447,7 @@ void Screen_TradeTerminal::cmd_Cancel()
   local_20 = 0xf;
   local_34[0] = (std::string)0x0;
   ghidra::str::assign(local_34,pcVar1,uVar2);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_34));
   local_20 = 0x54ea7c;
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
   // [seh] ExceptionList = local_10;
@@ -1447,9 +1456,12 @@ void Screen_TradeTerminal::cmd_Cancel()
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Weapons(Screen_TradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_TradeTerminal::cmd_Weapons(char param_1, int param_3, int param_4)
+void Screen_TradeTerminal::cmd_Weapons(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  int param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffa0[1] = {0};  // [pseudo] address of an unnamed stack slot
   ShipModule *this_00;
@@ -1488,17 +1500,17 @@ void Screen_TradeTerminal::cmd_Weapons(char param_1, int param_3, int param_4)
     ghidra::str::assign
               ((std::string *)&local_5c,"`3WEAP [buy] [amount] [identifier]`2: buy a weapon",0x32
               );
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_5c));
     local_5c = local_5c & 0xffffff00;
     ghidra::str::assign
               ((std::string *)&local_5c,"`3WEAP [list] `2: list available weapons",0x28);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_5c));
     goto LAB_0054eec7;
   }
   iVar4 = param_4 - param_3 >> 0x1f;
   if ((param_4 - param_3) / 0x18 + iVar4 == iVar4) {
 LAB_0054eea5:
-    cmd_Weapons(this);
+    cmd_Weapons(false, std::vector<std::string>());
     goto LAB_0054eec7;
   }
   ghidra::lib::transform___x28_x29();
@@ -1507,16 +1519,16 @@ LAB_0054eea5:
   if (bVar1) {
     local_5c = local_5c & 0xffffff00;
     ghidra::str::assign((std::string *)&local_5c,"`3Weapons available:",0x14);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_5c));
     local_5c = local_5c & 0xffffff00;
     ghidra::str::assign
               ((std::string *)&local_5c,"`2  m10`3: M-10 Explosive-tipped Shipkiller: `$600c",
                0x33);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_5c));
     local_5c = local_5c & 0xffffff00;
     ghidra::str::assign
               ((std::string *)&local_5c,"`2  e10`3: E-10 EMP torpedo: `$300c",0x23);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_5c));
     goto LAB_0054eec7;
   }
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("buy",3,pcVar2,unaff_EDI);
@@ -1570,19 +1582,19 @@ LAB_0054ece7:
         iVar5 = -1;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffffa0,(std::string *)local_2c);
-        pWVar6 = GameData::getWeaponClassWithIdentifier();
+        pWVar6 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffffa0));
         (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar6, iVar5);
         iVar9 = iVar9 + -1;
       } while (iVar9 != 0);
     }
     ghidra::str::ctor((std::string *)&local_5c,(std::string *)local_2c);
-    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX);
+    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&local_5c));
     ppppcVar7 = local_2c;
     if (0xf < local_18) {
       ppppcVar7 = (char ****)local_2c[0];
     }
     strUsingArgs((char *)&local_5c,"`2  %dx %s bought for `$%dc",iVar4,ppppcVar7);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_5c));
     if (local_18 < 0x10) goto LAB_0054eec7;
     pnVar8 = (nothrow_t *)(local_18 + 1);
     ppppcVar7 = (char ****)local_2c[0];
@@ -1603,7 +1615,7 @@ LAB_0054ece7:
     }
     local_5c = local_5c & 0xffffff00;
     ghidra::str::assign((std::string *)&local_5c,"`^Error: unknown weapon.",0x18);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_5c));
 LAB_0054ee79:
     if (local_18 < 0x10) goto LAB_0054eec7;
     pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -1627,9 +1639,12 @@ LAB_0054eec7:
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Sell(Screen_TradeTerminal *this,char param_1,char *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Sell(char param_1, char * param_3, int param_4)
+void Screen_TradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 uVar1;
   int iVar2;
@@ -1663,7 +1678,7 @@ void Screen_TradeTerminal::cmd_Sell(char param_1, char * param_3, int param_4)
     if ((uint)((param_4 - (int)param_3) / 0x18) < 2) {
       uStack_50 = 1;
       uStack_54 = 0x54ef99;
-      cmd_Sell(this);
+      cmd_Sell(false, std::vector<std::string>());
     }
     else {
       ghidra::str::ctor
@@ -1672,7 +1687,7 @@ void Screen_TradeTerminal::cmd_Sell(char param_1, char * param_3, int param_4)
       uStack_50 = 0x54efe1;
       ghidra::lib::transform___x28_x29();
       ghidra::str::ctor(local_58,(std::string *)local_2c);
-      pGVar4 = GameData::getGoodWithShortName();
+      pGVar4 = GameData::getGoodWithShortName(*(std::string *)(local_58));
       if (pGVar4 == (Good *)0x0) {
         uStack_50 = 0x54f016;
         (this_00)->addLinef(*(char **)((char *)this + 0x20));
@@ -1705,7 +1720,7 @@ void Screen_TradeTerminal::cmd_Sell(char param_1, char * param_3, int param_4)
             local_58[0] = (std::string)0x0;
             ghidra::str::assign
                       (local_58,"`%TRANSACTION READY. Type `!CONFIRM`% to perform.",0x31);
-            (*(TextEngine **)((char *)this + 0x20))->addLine();
+            (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
           }
         }
       }
@@ -1727,7 +1742,7 @@ void Screen_TradeTerminal::cmd_Sell(char param_1, char * param_3, int param_4)
   else {
     local_58[0] = (std::string)0x0;
     ghidra::str::assign(local_58,"`3SELL [amount] [identifier]`2: sell goods",0x2a);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   }
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1772,7 +1787,7 @@ void Screen_TradeTerminal::cmd_Cargo(char param_1)
   if (param_1 == '\0') {
     this_00 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
     ghidra::str::assign((std::string *)&stack0xffffff88,"`%Cargo:",8);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff88));
     bVar2 = false;
     iVar6 = 0;
     pCVar7 = this_00 + 0xc;
@@ -1838,7 +1853,7 @@ LAB_0054f40a:
     } while (iVar6 < 0xe);
     if (!bVar2) {
       ghidra::str::assign((std::string *)&stack0xffffff88," `7** no cargo pods **",0x16);
-      (*(TextEngine **)((char *)this + 0x20))->addLine();
+      (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff88));
     }
     (*(TextEngine **)((char *)this + 0x20))->addBlankLine();
     GVar8 = 1;
@@ -1857,7 +1872,7 @@ LAB_0054f40a:
     ghidra::str::assign
               ((std::string *)&stack0xffffff88,
                "`3CARGO`2: view the cargo and free space on your ship",0x35);
-    (*(TextEngine **)((char *)this + 0x20))->addLine();
+    (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&stack0xffffff88));
   }
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
   // [seh] ExceptionList = local_10;
@@ -1901,7 +1916,7 @@ void Screen_TradeTerminal::cmd_Passengers(char param_1)
           ghidra::str::ctor
                     ((std::string *)&local_38,
                      (std::string *)(*(int *)(*(int *)(iVar3 + uVar5 * 4) + 0xc) + 0x18));
-          pSVar2 = GameData::getSpaceStation();
+          pSVar2 = GameData::getSpaceStation(*(std::string *)(&local_38));
           this_00 = pSVar2 + 8;
           if (0xf < *(uint *)(pSVar2 + 0x1c)) {
             this_00 = *(SpaceStation **)this_00;
@@ -1924,7 +1939,7 @@ void Screen_TradeTerminal::cmd_Passengers(char param_1)
   }
   local_38 = local_38 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_38,pcVar4,uVar5);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_38));
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
   // [seh] ExceptionList = local_10;
   return;
@@ -1932,9 +1947,12 @@ void Screen_TradeTerminal::cmd_Passengers(char param_1)
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Take(Screen_TradeTerminal *this,char param_1,char *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Take(char param_1, char * param_3, int param_4)
+void Screen_TradeTerminal::cmd_Take(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
+  char param_1 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
+  int param_4 = {};  // [pdb-shim] old param
   char stack0xffffffcc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   PassengerInstance *this_00;
@@ -1964,7 +1982,7 @@ void Screen_TradeTerminal::cmd_Take(char param_1, char * param_3, int param_4)
       uStack_3c = 0x54f5e4;
       ghidra::lib::vector__vector((ghidra::vector *)&stack0xffffffcc,(ghidra::vector *)&param_3);
       uStack_3c = 0x54f5ed;
-      cmd_Take(this);
+      cmd_Take(false, std::vector<std::string>());
       goto LAB_0054f77d;
     }
     iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x178);
@@ -2001,11 +2019,11 @@ void Screen_TradeTerminal::cmd_Take(char param_1, char * param_3, int param_4)
           ghidra::str::ctor
                     ((std::string *)&local_40,(std::string *)(*(int *)(this_00 + 0xc) + 0x18))
           ;
-          GameData::getSpaceStation();
+          GameData::getSpaceStation(*(std::string *)(&local_40));
           ghidra::str::ctor
                     ((std::string *)&local_40,(std::string *)(*(int *)(this_00 + 0xc) + 0x18))
           ;
-          pSVar4 = GameData::getSectorOfShip();
+          pSVar4 = GameData::getSectorOfShip(*(std::string *)(&local_40));
           this_03 = pSVar4 + 0x1c;
           if (0xf < *(uint *)(pSVar4 + 0x30)) {
             this_03 = *(Sector **)this_03;
@@ -2028,7 +2046,7 @@ void Screen_TradeTerminal::cmd_Take(char param_1, char * param_3, int param_4)
   }
   local_40 = (char *)((uint)local_40 & 0xffffff00);
   ghidra::str::assign((std::string *)&local_40,pcVar6,uVar7);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_40));
 LAB_0054f77d:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -2059,13 +2077,13 @@ void Screen_TradeTerminal::showCommandList()
   // [seh] ExceptionList = &local_10;
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"",0);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"`%Trade Terminal 2.1.0 `7(c) by Purchase Tech",0x2d);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"`0Valid commands:",0x11);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(local_58));
   local_14 = 0;
   if (*(int *)((char *)this + 0x2c) - *(int *)((char *)this + 0x28) >> 6 != 0) {
     do {
@@ -2074,7 +2092,7 @@ void Screen_TradeTerminal::showCommandList()
       pTVar1 = *(TextEngine **)((char *)this + 0x20);
       // [seh] local_8 = 0;
       ghidra::str::ctor(local_58,(std::string *)local_30);
-      (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+      (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_1c) {
         pnVar3 = (nothrow_t *)(local_1c + 1);
@@ -2096,7 +2114,7 @@ void Screen_TradeTerminal::showCommandList()
   pTVar1 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8 = 1;
   ghidra::str::ctor(local_58,(std::string *)local_30);
-  (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+  (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
   if (0xf < local_1c) {
     pnVar3 = (nothrow_t *)(local_1c + 1);
     pvVar2 = local_30[0];

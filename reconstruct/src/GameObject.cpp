@@ -17,9 +17,11 @@ void GameObject::getLocation()
 
 
 // Ghidra: void __thiscall GameObject::setLocation(GameObject *this,float param_2,float param_3)
-void GameObject::setLocation(float param_2, float param_3)
+void GameObject::setLocation(Vec2 hg_pdb_p0)
 
 {
+  float param_2 = {};  // [pdb-shim] old param
+  float param_3 = {};  // [pdb-shim] old param
   *(double *)((char *)this + 0x20) = (double)param_2;
   *(double *)((char *)this + 0x28) = (double)param_3;
   return;

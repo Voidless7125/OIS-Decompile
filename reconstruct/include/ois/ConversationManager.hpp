@@ -6,14 +6,14 @@
 
 class ConversationManager {
 public:
-    ConversationElement * addConversationElement(void * param_2);
-    void addConversationReq(void * param_2);
-    ConversationOption * addConversationOption(void * param_2);
-    void addConversationOptionReq(void * param_2);
-    void addConversationOptionAction(void * param_2);
-    void addConversationElementAction(void * param_2);
-    Conversation * getConversation(int param_2, char param_3, char * param_4);
-    int hasConversationToForce(char * param_2);
+    ConversationElement * addConversationElement(std::string param_1, int param_2, int param_3, std::string param_4);
+    void addConversationReq(std::string param_1, int param_2, std::string param_3);
+    ConversationOption * addConversationOption(std::string param_1, int param_2, int param_3, int param_4, std::string param_5, int param_6);
+    void addConversationOptionReq(std::string param_1, int param_2, int param_3, int param_4, std::string param_5);
+    void addConversationOptionAction(std::string param_1, int param_2, int param_3, int param_4, int param_5, std::string param_6);
+    void addConversationElementAction(std::string param_1, int param_2, int param_3, int param_4, std::string param_5);
+    Conversation * getConversation(std::string param_1, int param_2, bool param_3);
+    int hasConversationToForce(std::string param_1);
     void keyHit(KeyCode param_1);
     void performElementActions(ConversationElement * param_1);
 };

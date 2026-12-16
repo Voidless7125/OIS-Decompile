@@ -5,9 +5,10 @@
 
 
 // Ghidra: ConversationElement * __thiscall ConversationManager::addConversationElement(ConversationManager *this,void *param_2)
-ConversationElement * ConversationManager::addConversationElement(void * param_2)
+ConversationElement * ConversationManager::addConversationElement(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, std::string hg_pdb_p3)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xffffffc0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000024[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_00;
@@ -44,7 +45,7 @@ ConversationElement * ConversationManager::addConversationElement(void * param_2
   // [seh] local_8 = 1;
   ghidra::str::ctor((std::string *)&stack0xffffffc0,(std::string *)&param_2)
   ;
-  pCVar4 = getConversation(this,pAVar5,1);
+  pCVar4 = getConversation(*(std::string *)(&stack0xffffffc0), 0, false);
   pAVar5 = local_14;
   if (pCVar4 == (Conversation *)0x0) {
     pAVar5 = (AnimationFrames *)0x0;
@@ -129,9 +130,10 @@ ConversationElement * ConversationManager::addConversationElement(void * param_2
 
 
 // Ghidra: void __thiscall ConversationManager::addConversationReq(ConversationManager *this,void *param_2)
-void ConversationManager::addConversationReq(void * param_2)
+void ConversationManager::addConversationReq(std::string hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
   undefined4 uVar2;
@@ -157,7 +159,7 @@ void ConversationManager::addConversationReq(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_3c,(std::string *)&param_2);
-  pCVar3 = getConversation(this,uVar2,1);
+  pCVar3 = getConversation(*(std::string *)(abStack_3c), uVar2, 1);
   if (pCVar3 != (Conversation *)0x0) {
     pRVar4 = (Requirement *)operator_new(0x40);
     // [seh] local_8._0_1_ = 2;
@@ -213,9 +215,10 @@ void ConversationManager::addConversationReq(void * param_2)
 
 
 // Ghidra: ConversationOption * __thiscall ConversationManager::addConversationOption(ConversationManager *this,void *param_2)
-ConversationOption * ConversationManager::addConversationOption(void * param_2)
+ConversationOption * ConversationManager::addConversationOption(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, std::string hg_pdb_p4, int hg_pdb_p5)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xffffffbc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000028[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
@@ -253,7 +256,7 @@ ConversationOption * ConversationManager::addConversationOption(void * param_2)
   local_14 = in_stack_00000040;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_40,(std::string *)&param_2);
-  pCVar6 = getConversation(this,uVar4);
+  pCVar6 = getConversation(*(std::string *)(abStack_40), 0, false);
   iVar5 = in_stack_00000020;
   if (pCVar6 != (Conversation *)0x0) {
     uVar8 = 0;
@@ -331,9 +334,10 @@ LAB_00438aa2:
 
 
 // Ghidra: void __thiscall ConversationManager::addConversationOptionReq(ConversationManager *this,void *param_2)
-void ConversationManager::addConversationOptionReq(void * param_2)
+void ConversationManager::addConversationOptionReq(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, std::string hg_pdb_p4)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0x00000028[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
   MetaGameAction **ppMVar2;
@@ -367,7 +371,7 @@ void ConversationManager::addConversationOptionReq(void * param_2)
   local_14 = in_stack_00000024;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_40,(std::string *)&param_2);
-  pCVar4 = getConversation(this,uVar3,1);
+  pCVar4 = getConversation(*(std::string *)(abStack_40), uVar3, 1);
   if (pCVar4 != (Conversation *)0x0) {
     uVar7 = 0;
     puVar1 = *(undefined4 **)(pCVar4 + 0xa0);
@@ -438,9 +442,10 @@ void ConversationManager::addConversationOptionReq(void * param_2)
 
 
 // Ghidra: void __thiscall ConversationManager::addConversationOptionAction(ConversationManager *this,void *param_2)
-void ConversationManager::addConversationOptionAction(void * param_2)
+void ConversationManager::addConversationOptionAction(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, int hg_pdb_p4, std::string hg_pdb_p5)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0x0000002c[1] = {0};  // [pseudo] address of an unnamed stack slot
   ConversationElement *this_00;
   MetaGameAction **ppMVar1;
@@ -478,7 +483,7 @@ void ConversationManager::addConversationOptionAction(void * param_2)
   local_14 = in_stack_00000024;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_40,(std::string *)&param_2);
-  pCVar4 = getConversation(this,uVar2,1);
+  pCVar4 = getConversation(*(std::string *)(abStack_40), uVar2, 1);
   if (pCVar4 == (Conversation *)0x0) {
     debugPrint("GAME","Invalid conversationID \'%d\'");
   }
@@ -559,9 +564,10 @@ LAB_00438de2:
 
 
 // Ghidra: void __thiscall ConversationManager::addConversationElementAction(ConversationManager *this,void *param_2)
-void ConversationManager::addConversationElementAction(void * param_2)
+void ConversationManager::addConversationElementAction(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, std::string hg_pdb_p4)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0x00000028[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
   undefined4 uVar2;
@@ -594,7 +600,7 @@ void ConversationManager::addConversationElementAction(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_44,(std::string *)&param_2);
-  local_14 = getConversation(this,uVar2,1);
+  local_14 = getConversation(*(std::string *)(abStack_44), uVar2, 1);
   if (local_14 == (Conversation *)0x0) {
     debugPrint("GAME","Invalid conversationID \'%d\'");
   }
@@ -668,9 +674,12 @@ LAB_00438fa8:
 
 
 // Ghidra: Conversation * __thiscall ConversationManager::getConversation (ConversationManager *this,int param_2,char param_3,char *param_4)
-Conversation * ConversationManager::getConversation(int param_2, char param_3, char * param_4)
+Conversation * ConversationManager::getConversation(std::string hg_pdb_p0, int hg_pdb_p1, bool hg_pdb_p2)
 
 {
+  int param_2 = {};  // [pdb-shim] old param
+  char param_3 = {};  // [pdb-shim] old param
+  char * param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   bool bVar2;
@@ -773,9 +782,10 @@ LAB_004391fc:
 
 
 // Ghidra: int __thiscall ConversationManager::hasConversationToForce(ConversationManager *this,char *param_2)
-int ConversationManager::hasConversationToForce(char * param_2)
+int ConversationManager::hasConversationToForce(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;

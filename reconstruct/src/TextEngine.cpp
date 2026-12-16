@@ -5,9 +5,10 @@
 
 
 // Ghidra: void __thiscall TextEngine::showDocument(TextEngine *this,undefined4 *param_2)
-void TextEngine::showDocument(undefined4 * param_2)
+void TextEngine::showDocument(std::string hg_pdb_p0, std::string hg_pdb_p1, std::function<void __cdecl(void)> hg_pdb_p2)
 
 {
+  undefined4 * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000034[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -284,10 +285,10 @@ LAB_0042c250:
                   local_94 = 0;
                 }
                 ghidra::str::ctor(abStack_cc,(std::string *)local_2c);
-                bVar3 = lineEndsWithSpace();
+                bVar3 = lineEndsWithSpace(*(std::string *)(abStack_cc));
                 if (!bVar3) {
                   ghidra::str::ctor(abStack_cc,(std::string *)local_2c);
-                  bVar3 = lineIsNull();
+                  bVar3 = lineIsNull(*(std::string *)(abStack_cc));
                   if (!bVar3) {
                     ghidra::str::append((std::string *)local_2c," ",1);
                   }
@@ -612,7 +613,7 @@ void TextEngine::renderDocument()
                 ((std::string *)local_3c,(std::string *)(*(int *)((char *)this + 0xb0) + local_18));
       // [seh] local_8 = 0;
       ghidra::str::ctor(abStack_64,(std::string *)local_3c);
-      addLineWithWrap(this,*(undefined4 *)((char *)this + 0x20));
+      addLineWithWrap(*(std::string *)(abStack_64), 0);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_28) {
         pnVar3 = (nothrow_t *)(local_28 + 1);
@@ -772,7 +773,7 @@ void TextEngine::renderDocumentFooter()
   }
   new (local_57) cocos2d::Color3B('\0','\0',0x80);
   ghidra::str::ctor(abStack_88,(std::string *)&local_54);
-  setBottomText(this);
+  setBottomText(*(std::string *)(abStack_88), Color3B());
   if (0xf < local_44._4_4_) {
     pnVar6 = (nothrow_t *)(local_44._4_4_ + 1);
     pvVar5 = local_54;
@@ -854,7 +855,7 @@ void TextEngine::renderList()
   // [seh] local_8 = 0;
   new ((Color3B *)((int)&local_30 + 1)) cocos2d::Color3B(0x80,'\0',0x80);
   ghidra::str::ctor(abStack_60,(std::string *)local_2c);
-  setBottomText(this);
+  setBottomText(*(std::string *)(abStack_60), Color3B());
   // [seh] local_8 = 0xffffffff;
   if (0xf < local_18) {
     pnVar4 = (nothrow_t *)(local_18 + 1);
@@ -994,7 +995,7 @@ void TextEngine::render()
   if (((char *)this)[0x28] != (byte)0x0) {
     ghidra::str::ctor
               ((std::string *)&uStack_34,(std::string *)((char *)this + 0x2c));
-    (*(TextField **)this)->setText(extraout_ECX, 0);
+    (*(TextField **)this)->setText(*(std::string *)(&uStack_34), false, false);
     iStack_20 = extraout_ECX_00;
   }
   iStack_24 = *(int *)((char *)this + 0x20) + -1;
@@ -1002,18 +1003,18 @@ void TextEngine::render()
   iStack_28 = 0;
   local_2e = ((char *)this)[0x5e];
   uStack_34 = 0x42d500;
-  (*(TextField **)this)->paintBackground();
+  (*(TextField **)this)->paintBackground(Color3B(), 0, 0, 0, 0);
   if (((char *)this)[0x29] != (byte)0x0) {
     ghidra::str::ctor
               ((std::string *)&uStack_34,(std::string *)((char *)this + 0x44));
-    (*(TextField **)this)->setText(extraout_ECX_01, iVar6);
+    (*(TextField **)this)->setText(*(std::string *)(&uStack_34), false, false);
   }
   iStack_24 = *(int *)((char *)this + 0x20) + -1;
   local_30 = *(undefined2 *)((char *)this + 0x5f);
   local_2e = ((char *)this)[0x61];
   uStack_34 = 0x42d53d;
   iStack_28 = iVar6;
-  (*(TextField **)this)->paintBackground();
+  (*(TextField **)this)->paintBackground(Color3B(), 0, 0, 0, 0);
   uVar8 = 0;
   if (0 < iVar6) {
     do {
@@ -1027,7 +1028,7 @@ void TextEngine::render()
         ghidra::str::ctor
                   ((std::string *)&uStack_34,
                    (std::string *)(iVar5 + ((uVar1 - uVar8) + -1) * 0x18));
-        (*(TextField **)this)->setText(extraout_ECX_02, iVar6 - uVar7);
+        (*(TextField **)this)->setText(*(std::string *)(&uStack_34), false, false);
       }
       uVar8 = uVar8 + 1;
     } while ((int)uVar8 < iVar6);
@@ -1039,9 +1040,11 @@ void TextEngine::render()
 
 
 // Ghidra: bool __thiscall TextEngine::lineIsNull(undefined4 param_1,undefined4 *param_2)
-bool TextEngine::lineIsNull(undefined4 param_1, undefined4 * param_2)
+bool TextEngine::lineIsNull(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 * param_2 = {};  // [pdb-shim] old param
   undefined4 *puVar1;
   uint uVar2;
   bool bVar3;
@@ -1096,9 +1099,10 @@ LAB_0042d60c:
 
 
 // Ghidra: bool __thiscall TextEngine::lineEndsWithSpace(undefined4 param_1,undefined4 *param_2)
-bool TextEngine::lineEndsWithSpace(undefined4 param_1, undefined4 * param_2)
+bool TextEngine::lineEndsWithSpace(std::string hg_pdb_p0)
 
 {
+  undefined4 * param_2 = {};  // [pdb-shim] old param
   undefined4 *puVar1;
   uint uVar2;
   char cVar3;
@@ -1170,9 +1174,11 @@ LAB_0042d6ad:
 
 
 // Ghidra: void __thiscall TextEngine::addLineWithWrap(TextEngine *this,uint param_2,undefined4 *param_3)
-void TextEngine::addLineWithWrap(uint param_2, undefined4 * param_3)
+void TextEngine::addLineWithWrap(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
+  uint param_2 = {};  // [pdb-shim] old param
+  undefined4 * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *pvVar1;
   void *pvVar2;
@@ -1246,10 +1252,10 @@ void TextEngine::addLineWithWrap(uint param_2, undefined4 * param_3)
         if (*(char *)((int)puVar10 + uVar14) == ' ') {
           if (bVar18) {
             ghidra::str::ctor(abStack_a8,(std::string *)local_48);
-            bVar5 = lineIsNull();
+            bVar5 = lineIsNull(*(std::string *)(abStack_a8));
             if (bVar5) {
               ghidra::str::ctor(abStack_a8,(std::string *)local_30);
-              bVar5 = lineIsNull();
+              bVar5 = lineIsNull(*(std::string *)(abStack_a8));
               if (bVar5) goto LAB_0042dc2e;
             }
           }
@@ -1301,7 +1307,7 @@ void TextEngine::addLineWithWrap(uint param_2, undefined4 * param_3)
           else {
             bVar18 = false;
             ghidra::str::ctor(abStack_a8,(std::string *)local_48);
-            bVar5 = lineEndsWithSpace();
+            bVar5 = lineEndsWithSpace(*(std::string *)(abStack_a8));
             if (!bVar5) {
               ghidra::str::ctor
                         ((std::string *)local_60,(std::string *)local_30);
@@ -1752,9 +1758,10 @@ void TextEngine::addBlankLine()
 
 
 // Ghidra: void __thiscall TextEngine::addLine(TextEngine *this,void *param_2)
-void TextEngine::addLine(void * param_2)
+void TextEngine::addLine(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   uint in_stack_00000018;
@@ -1769,7 +1776,7 @@ void TextEngine::addLine(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_34,(std::string *)&param_2);
-  addLineWithWrap(this,*(undefined4 *)((char *)this + 0x20));
+  addLineWithWrap(*(std::string *)(abStack_34), 0);
   if (0xf < in_stack_00000018) {
     pnVar2 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar1 = param_2;
@@ -1815,16 +1822,17 @@ void TextEngine::addLinef(char * param_1, ...)
     pcVar2 = pcVar2 + 1;
   } while (cVar1 != '\0');
   ghidra::str::assign(local_402c,local_400c,(int)pcVar2 - (int)(local_400c + 1));
-  addLine((TextEngine *)param_1);
+  addLine(*(std::string *)(local_402c));
   // [cookie] __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
   return;
 }
 
 
 // Ghidra: void __thiscall TextEngine::setBottomText(TextEngine *this,basic_string<> *param_2)
-void TextEngine::setBottomText(std::string * param_2)
+void TextEngine::setBottomText(std::string hg_pdb_p0, Color3B hg_pdb_p1)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;

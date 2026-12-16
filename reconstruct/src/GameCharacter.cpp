@@ -5,9 +5,10 @@
 
 
 // Ghidra: void __thiscall GameCharacter::addAddition(GameCharacter *this,undefined4 *param_2)
-void GameCharacter::addAddition(undefined4 * param_2)
+void GameCharacter::addAddition(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;

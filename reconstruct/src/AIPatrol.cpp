@@ -113,7 +113,7 @@ LAB_004fd909:
     local_54[0] = (std::string)0x0;
     ghidra::str::assign(local_54,"Moving as close as we can get to the intruder.",0x2e);
     this_ = local_1c;
-    Ship::log();
+    Ship::log(*(std::string *)(local_54));
   }
   (*(Ship **)((char *)this_ + 0x24))->mapCourseTo(pNVar5);
   // [seh] ExceptionList = local_10;
@@ -294,7 +294,7 @@ void AIPatrol::runLogic(float param_1)
         if (*(int *)(*(int *)((char *)this + 0x24) + 0xd4) != 1) {
           ghidra::str::assign
                     ((std::string *)&stack0xffffffa4,"Beginning transit to nav point %d",0x21);
-          Ship::log();
+          Ship::log(*(std::string *)(&stack0xffffffa4));
           this_01 = *(Ship **)((char *)this + 0x24);
           pNVar2 = *(NavPoint **)(*(int *)(this_01 + 0x44) + 0x34);
           if (pNVar2 != (NavPoint *)0x0) {
@@ -316,7 +316,7 @@ void AIPatrol::runLogic(float param_1)
       else {
         local_58[0] = (std::string)0x0;
         ghidra::str::assign(local_58,"Arrived at destination.",0x17);
-        Ship::log();
+        Ship::log(*(std::string *)(local_58));
         doneAtLocation();
       }
     }
@@ -345,7 +345,7 @@ void AIPatrol::runLogic(float param_1)
       // [seh] local_8 = 3;
       pFVar6 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      bVar4 = (pFVar6)->flagSet();
+      bVar4 = (pFVar6)->flagSet(*(std::string *)(local_58));
       if (!bVar4) break;
       iVar7 = *(int *)((char *)this + 0x24);
       uVar9 = uVar9 + 1;
@@ -432,7 +432,7 @@ LAB_004fe1b1:
     // [seh] local_8 = 0;
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar4)->setFlag();
+    (pFVar4)->setFlag(*(std::string *)(&stack0xffffff98), false);
     iVar3 = *(int *)((char *)this + 0x3c);
   }
   ghidra::str::ctor
@@ -498,7 +498,7 @@ LAB_004fe2d8:
         local_64[0] = (std::string)0x0;
         ghidra::str::assign
                   (local_64,"Firing weapon as our target remains in the forbidden zone.",0x3a);
-        Ship::log();
+        Ship::log(*(std::string *)(local_64));
         (*(Weapon **)
                            (*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x20) + 0x3c +
                            *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x5c) * 4))->setTarget((GameObject *)
@@ -596,7 +596,7 @@ void AIPatrol::vesselFailedHackingMe(Ship * param_1)
       // [seh] local_8 = 0;
       pFVar3 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar3)->setFlag();
+      (pFVar3)->setFlag(*(std::string *)(abStack_38), false);
     }
   }
   // [seh] ExceptionList = local_10;

@@ -10,11 +10,11 @@ public:
     void generateFreighterName();
     void generatePirateName();
     void generatePoliceName();
-    void loadLinesFromFile(undefined4 param_1, undefined4 * param_2, void * param_3);
+    static std::vector<std::string> * loadLinesFromFile(std::string param_1);
     void generateBuyableName();
-    void addRego(void * param_2);
+    void addRego(std::string param_1);
     void generateGeneralRego();
-    void getLocationForRego(undefined4 param_1, std::string * param_2, char * param_3);
+    static std::string * getLocationForRego(std::string param_1);
     void generatePoliceRego();
     bool regoExists(char * param_2);
 };

@@ -9,8 +9,8 @@ public:
     TabletOmega();
     void renderTopFrame(std::string * param_1);
     void renderBottomFrame(std::string * param_1);
-    void renderLine(undefined4 param_1_00, std::string * param_1, int param_3, char * param_4);
-    void renderCenterLine(undefined4 param_1_00, std::string * param_1, char * param_3);
+    static void renderLine(std::string * param_1, std::string param_2, int param_3);
+    static void renderCenterLine(std::string * param_1, std::string param_2);
     void render(bool param_1);
     void renderHeader();
     void renderFooter();

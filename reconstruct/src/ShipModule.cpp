@@ -609,7 +609,7 @@ void ShipModule::disconnect(Ship * param_1)
     // [seh] local_8 = 0;
     pFVar1 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar1)->setFlag();
+    (pFVar1)->setFlag(*(std::string *)(local_3c), false);
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -794,7 +794,7 @@ void ShipModule::connect(Ship * param_1)
 LAB_004aee10:
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar3)->setFlag();
+    (pFVar3)->setFlag(*(std::string *)(local_34), false);
     local_20 = extraout_ECX;
     ppvVar2 = ExceptionList;
   }
@@ -820,7 +820,7 @@ LAB_004aee10:
     // [seh] local_8 = 5;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar3)->setFlag();
+    (pFVar3)->setFlag(*(std::string *)(local_34), false);
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -1007,7 +1007,7 @@ LAB_004af02d:
       // [seh] local_8 = 2;
       pFVar10 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar10)->setFlag();
+      (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), false);
     }
     if (((char *)this_)[0x70] == (byte)0x1) {
       ((char *)this_)[0x70] = (byte)0x0;
@@ -1021,13 +1021,13 @@ LAB_004af02d:
       // [seh] local_8 = 0;
       pFVar10 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar10)->setFlag();
+      (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), false);
       local_40 = (Ship *)&stack0xffffff78;
       ghidra::str::assign((std::string *)&stack0xffffff78,"has_rotated",0xb);
       // [seh] local_8 = 1;
       pFVar10 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar10)->setFlag();
+      (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), false);
       iVar9 = *(int *)((char *)this_ + 8);
     }
     if (((char *)this_)[0x60] == (byte)0x0) {
@@ -1200,7 +1200,7 @@ LAB_004af5c3:
     // [seh] local_8 = 3;
     (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
     // [seh] local_8 = 0xffffffff;
-    local_40 = GameData::getShipWithinDistance();
+    local_40 = GameData::getShipWithinDistance(0, Vec2(), 0.0f, nullptr, false);
     if (local_40 != (Ship *)0x0) {
       local_18 = (undefined1 *)(float)*(double *)((int)param_1 + 0x30);
       local_20 = CONCAT44((float)*(double *)((int)param_1 + 0x28),(undefined4)local_20);
@@ -1215,7 +1215,7 @@ LAB_004af5c3:
       if (local_44 == (ShipModule *)&DAT_00000001) {
         debugPrint("GAME","%s: hit PDL target. Delivering heat damage.");
         pSVar30 = local_40;
-        angleInDegreesFrom();
+        angleInDegreesFrom(Vec2(), Vec2());
         (**(code **)(*(int *)pSVar30 + 0xc))();
         if ((*(char *)(*(int *)(*(int *)((char *)this_ + 4) + 0x48) + 0x234) != '\0') &&
            (cVar5 = (**(code **)(*(int *)pSVar30 + 0x20))(), cVar5 != '\0')) {
@@ -1224,7 +1224,7 @@ LAB_004af5c3:
           // [seh] local_8 = 6;
           pSVar14 = Singleton<Stats>::getInstance();
           // [seh] local_8 = 0xffffffff;
-          (pSVar14)->addStat();
+          (pSVar14)->addStat(*(std::string *)(&stack0xffffff7c), 0);
           local_40 = (Ship *)&stack0xffffff78;
           ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
           local_44 = aSStack_a0;
@@ -1236,7 +1236,7 @@ LAB_004af5c3:
           abStack_b8[0] = (std::string)0x0;
           ghidra::str::assign(abStack_b8,"play",4);
           // [seh] local_8 = 0xffffffff;
-          Analytics::logEvent();
+          Analytics::logEvent(*(std::string *)(&stack0xffffff78), *(std::string *)(aSStack_a0), *(std::string *)(abStack_b8), 0.0f);
         }
       }
       else {
@@ -1248,7 +1248,7 @@ LAB_004af5c3:
       // [seh] local_8 = 9;
       pPVar15 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pPVar15)->addShake();
+      (pPVar15)->addShake(*(std::string *)(&stack0xffffff7c), 0.0f, 0.0f);
       iVar9 = -1;
       SVar31 = 0x21;
       pSVar30 = (Ship *)param_1;
@@ -1316,7 +1316,7 @@ LAB_004af5c3:
           // [seh] local_8 = 10;
           pSVar14 = Singleton<Stats>::getInstance();
           // [seh] local_8 = 0xffffffff;
-          (pSVar14)->addStat();
+          (pSVar14)->addStat(*(std::string *)(&stack0xffffff7c), 0);
           local_18 = &stack0xffffff78;
           ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
           local_40 = (Ship *)aSStack_a0;
@@ -1328,7 +1328,7 @@ LAB_004af5c3:
           abStack_b8[0] = (std::string)0x0;
           ghidra::str::assign(abStack_b8,"play",4);
           // [seh] local_8 = 0xffffffff;
-          Analytics::logEvent();
+          Analytics::logEvent(*(std::string *)(&stack0xffffff78), *(std::string *)(aSStack_a0), *(std::string *)(abStack_b8), 0.0f);
           ghidra::str::ctor
                     ((std::string *)local_38,(std::string *)(*(int *)((char *)this_ + 0x18) + 0x238));
           // [seh] local_8 = 0xd;
@@ -1339,7 +1339,7 @@ LAB_004af5c3:
           // [seh] local_8._0_1_ = 0xe;
           pFVar10 = ghidra::any_singleton();
           // [seh] local_8 = CONCAT31(local_8._1_3_,0xd);
-          (pFVar10)->setFlag();
+          (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), false);
           // [seh] local_8 = 0xffffffff;
           if (0xf < local_24) {
             pnVar23 = (nothrow_t *)(local_24 + 1);
@@ -1399,7 +1399,7 @@ LAB_004af5c3:
         // [seh] local_8 = 0xf;
         pSVar14 = Singleton<Stats>::getInstance();
         // [seh] local_8 = 0xffffffff;
-        (pSVar14)->addStat();
+        (pSVar14)->addStat(*(std::string *)(&stack0xffffff7c), 0);
         local_18 = &stack0xffffff78;
         ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
         local_4c = (Ship *)aSStack_a0;
@@ -1411,7 +1411,7 @@ LAB_004af5c3:
         abStack_b8[0] = (std::string)0x0;
         ghidra::str::assign(abStack_b8,"play",4);
         // [seh] local_8 = 0xffffffff;
-        Analytics::logEvent();
+        Analytics::logEvent(*(std::string *)(&stack0xffffff78), *(std::string *)(aSStack_a0), *(std::string *)(abStack_b8), 0.0f);
         debugPrint("DETAIL","Transfered %dx goodID %d from moored object to ship");
         local_4c = *(Ship **)((int)param_1 + 0x174);
         pbVar17 = (std::string *)(local_4c + 0x98);
@@ -1419,7 +1419,7 @@ LAB_004af5c3:
         pSVar26 = (SyntheticObject *)local_4c;
         if (!bVar6) {
           ghidra::str::ctor((std::string *)&stack0xffffff7c,pbVar17);
-          splitStringBy();
+          splitStringBy(*(std::string *)(&stack0xffffff7c), 0);
           // [seh] local_8 = 0x12;
           iVar9 = (local_58 - (int)local_5c) / 0x18;
           if (iVar9 == 2) {
@@ -1438,7 +1438,7 @@ LAB_004b016d:
                 // [seh] local_8._0_1_ = 0x13;
                 pFVar10 = ghidra::any_singleton();
                 // [seh] local_8._0_1_ = 0x12;
-                bVar6 = (pFVar10)->flagSet();
+                bVar6 = (pFVar10)->flagSet(*(std::string *)(&stack0xffffff7c));
                 if (!bVar6) {
                   debugPrint("DETAIL","Cargo with flag has been taken; setting flag \'%s\'.");
                   local_18 = &stack0xffffff78;
@@ -1446,7 +1446,7 @@ LAB_004b016d:
                   // [seh] local_8._0_1_ = 0x14;
                   pFVar10 = ghidra::any_singleton();
                   // [seh] local_8 = CONCAT31(local_8._1_3_,0x12);
-                  (pFVar10)->setFlag();
+                  (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), false);
                 }
               }
             }

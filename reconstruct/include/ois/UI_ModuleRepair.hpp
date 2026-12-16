@@ -9,7 +9,7 @@ public:
     UI_ModuleRepair(ScreenInterface * param_1, Widget * param_2, bool * param_3);
     ~UI_ModuleRepair();
     void cleanupRender();
-    void renderLine(undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, char param_6);
+    void renderLine(Vec2 param_1, Vec2 param_2, bool param_3);
     void renderComponent(int param_1, ShipModule * param_2, bool param_3);
     void renderButton();
     void render();

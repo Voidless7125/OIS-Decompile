@@ -71,7 +71,7 @@ void UI_SelectedObjectSummary::render()
   ghidra::str::ctor((std::string *)&fStack_44,(std::string *)((char *)this + 0x428))
   ;
   uStack_4c = 0x5827c3;
-  pUVar2 = UIText::create();
+  pUVar2 = UIText::create(*(std::string *)(&fStack_44), 0.0f, false);
   *(UIText **)((char *)this + 0x440) = pUVar2;
   local_18 = 0;
   local_14 = 0;
@@ -89,7 +89,7 @@ void UI_SelectedObjectSummary::render()
   (**(code **)(*(int *)this + 0x10c))();
   builtin_strncpy(acStack_64,"@(X",4);
   strUsingArgs((char *)&fStack_54);
-  pSVar3 = loadSprite();
+  pSVar3 = loadSprite(*(std::string *)(&fStack_54));
   *(Sprite **)((char *)this + 0x444) = pSVar3;
   local_18 = 0;
   local_14 = 0x3f800000;
@@ -109,7 +109,7 @@ void UI_SelectedObjectSummary::render()
   acStack_74[2] = 'X';
   acStack_74[3] = '\0';
   strUsingArgs(acStack_64);
-  pSVar3 = loadSprite();
+  pSVar3 = loadSprite(*(std::string *)(acStack_64));
   *(Sprite **)((char *)this + 0x448) = pSVar3;
   local_18 = 0x3f800000;
   local_14 = 0x3f800000;
@@ -122,7 +122,7 @@ void UI_SelectedObjectSummary::render()
   (**(code **)(**(int **)((char *)this + 0x448) + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs(acStack_74);
-  pSVar3 = loadSprite();
+  pSVar3 = loadSprite(*(std::string *)(acStack_74));
   *(Sprite **)((char *)this + 0x44c) = pSVar3;
   local_18 = 0;
   local_14 = 0;
@@ -140,7 +140,7 @@ void UI_SelectedObjectSummary::render()
   (**(code **)(**(int **)((char *)this + 0x44c) + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs(&stack0xffffff7c,"%c_BrokenCorner_BottomRight.png",(int)(char)g_gameData[0xd4]);
-  pSVar3 = loadSprite();
+  pSVar3 = loadSprite(*(std::string *)(&stack0xffffff7c));
   *(Sprite **)((char *)this + 0x450) = pSVar3;
   local_18 = 0x3f800000;
   local_14 = 0;
@@ -291,7 +291,7 @@ void UI_SelectedObjectSummary::specialDataCheckFunction(float param_1)
           // [seh] local_8._0_1_ = 2;
           pFVar7 = ghidra::any_singleton();
           // [seh] local_8._0_1_ = 0;
-          pFVar8 = (pFVar7)->getFactionForID();
+          pFVar8 = (pFVar7)->getFactionForID(*(std::string *)(&stack0xffffff00));
           if (0 < (int)uVar18) {
             ghidra::str::append((std::string *)local_2c,"`2,",3);
           }
@@ -379,7 +379,7 @@ LAB_00582dea:
             // [seh] local_8._0_1_ = 4;
             pFVar7 = ghidra::any_singleton();
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
-            pFVar8 = (pFVar7)->getFactionForID();
+            pFVar8 = (pFVar7)->getFactionForID(*(std::string *)(&stack0xffffff00));
             if (0 < (int)uVar18) {
               ghidra::str::append((std::string *)local_2c,"`2,",3);
             }
@@ -530,7 +530,7 @@ LAB_00583192:
       new ((Vec2 *)&stack0xffffff08) cocos2d::Vec2((float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28),
                           (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30));
       // [seh] local_8._0_1_ = 0;
-      angleInDegreesFrom();
+      angleInDegreesFrom(Vec2(), Vec2());
       pcVar5 = (char *)strUsingArgs((char *)local_8c);
       // [seh] local_8._0_1_ = 0x3d;
       pcVar11 = pcVar5;

@@ -9,10 +9,10 @@ public:
     SpaceStation(undefined4 param_1, void * param_3);
     void shipUndocking(Ship * param_1);
     void shipDocking(Ship * param_1);
-    bool shipHasPaidForUse(char * param_2);
+    bool shipHasPaidForUse(std::string param_1);
     bool requestUndockingClearance(Ship * param_1, bool param_2);
     void regenerateExtras();
-    std::string * getTagFor(std::string * param_2, char * param_3);
+    std::string * getTagFor(std::string param_1);
     void dockShip(Ship * param_1);
     bool shipHasDockingClearance(Ship * param_1);
     bool shipHasUndockingClearance(Ship * param_1);

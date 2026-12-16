@@ -7,7 +7,7 @@
 class Sector {
 public:
     Faction * getMainFaction();
-    Zone * getZone(float param_2, float param_3, char param_4);
+    Zone * getZone(Vec2 param_1, bool param_2);
     SyntheticObject * getSyntheticObjectWithID(int param_1);
     SyntheticObject * addSyntheticObject(int param_1);
     void removeSyntheticObject(SyntheticObject * param_1);
@@ -18,7 +18,7 @@ public:
     void removeShip(Ship * param_1);
     Ship * getShip(int param_1);
     Ship * getShip(char * param_2);
-    Ship * getShipClosestTo(int param_2);
+    Ship * getShipClosestTo(Vec2 param_1, int param_2);
     Ship * getSpaceStationClosestTo();
     float getAngleToNearestStar(undefined4 param_2, undefined4 param_3);
     float getSolarRadiationAt();
@@ -30,7 +30,7 @@ public:
     NavPoint * getNavPoint(int param_1, NavPointType param_2);
     NavPoint * getNavPoint(int param_1);
     NavPoint * getRandomNavPoint(MeshCategory param_1);
-    NavPoint * getRandomNavPointNotNear(int param_1);
+    NavPoint * getRandomNavPointNotNear(MeshCategory param_1, Vec2 param_2, float param_3);
     void repopulateTradeLocations();
     static int s_zoneID;  // data symbol used as Sector::s_zoneID
 };

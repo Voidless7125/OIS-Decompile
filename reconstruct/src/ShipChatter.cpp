@@ -47,7 +47,7 @@ void ShipChatter::runLogic(float param_1)
     uVar9 = *(undefined4 *)this_00;
     pCVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pCVar4)->addLiveMessage(uVar9);
+    (pCVar4)->addLiveMessage(CommsType(), *(std::string *)(abStack_4c), *(std::string *)(abStack_64), 0);
     puVar2 = *(undefined4 **)((char *)this + 0x2c);
     puVar8 = *(undefined4 **)((char *)this + 0x28);
     pSVar6 = extraout_ECX;
@@ -120,9 +120,11 @@ int ShipChatter::getCurrentTransmissionQuality()
 
 
 // Ghidra: void __thiscall ShipChatter::addMessage(ShipChatter *this,undefined4 param_1,basic_string<> *param_3)
-void ShipChatter::addMessage(undefined4 param_1, std::string * param_3)
+void ShipChatter::addMessage(int hg_pdb_p0, std::string hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  std::string * param_3 = {};  // [pdb-shim] old param
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_00;
   AnimationFrames **ppAVar1;

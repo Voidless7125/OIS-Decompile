@@ -373,7 +373,7 @@ void V9::loadEmails(_iobuf * param_1)
         local_58 = (EmailInstance *)pEVar6;
       }
       local_14 = 0xffffffff;
-      (pEVar6)->markEmailSent();
+      (pEVar6)->markEmailSent(std::string());
       debugPrint("SAVEHANDLER"," - Loaded: \'%s\'");
       local_64 = local_64 + 1;
     } while ((int)local_64 < local_5c);
@@ -631,7 +631,7 @@ void V9::loadEmails(_iobuf * param_1)
       }
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff6c,(std::string *)local_3c);
-      pAVar9 = (*(ComputerSystem **)(g_gameLogic + 0xc))->getArticle();
+      pAVar9 = (*(ComputerSystem **)(g_gameLogic + 0xc))->getArticle(*(std::string *)(&stack0xffffff6c));
       if (pAVar9 == (Article *)0x0) {
         pcVar15 = "Invalid article \'%s\' to download, ignoring.";
       }
@@ -687,7 +687,7 @@ void V9::loadEmails(_iobuf * param_1)
         local_58 = (EmailInstance *)pEVar6;
       }
       local_14 = CONCAT31(local_14._1_3_,4);
-      pEVar10 = (pEVar6)->getEmail();
+      pEVar10 = (pEVar6)->getEmail(std::string());
       if (pEVar10 == (Email *)0x0) {
         pcVar16 = "ERROR: invalid email \'%s\' loaded";
         pcVar15 = "ERROR";
@@ -748,7 +748,7 @@ void V9::loadEmails(_iobuf * param_1)
       local_58 = (EmailInstance *)pEVar6;
     }
     local_14 = CONCAT31(local_14._1_3_,6);
-    pEVar10 = (pEVar6)->getEmail();
+    pEVar10 = (pEVar6)->getEmail(std::string());
     if (pEVar10 == (Email *)0x0) {
       debugPrint("ERROR","ERROR: invalid email \'%s\' loaded");
     }
@@ -855,7 +855,7 @@ void V9::loadPlayerContracts(_iobuf * param_1)
   // [seh] local_8 = (uint)bVar3;
   pFVar5 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar5)->setFlag();
+  (pFVar5)->setFlag(*(std::string *)(&stack0xffffff78), false);
   pcVar11 = (code *)PTR_fread_005cf288;
   local_4c = 0;
   fread(&local_45,1,1,in_ECX);
@@ -872,7 +872,7 @@ void V9::loadPlayerContracts(_iobuf * param_1)
     // [seh] local_8._0_1_ = 3;
     (*pcVar11)();
     ghidra::str::ctor((std::string *)&uStack_84,(std::string *)local_44);
-    local_50 = GameData::getSpaceStation();
+    local_50 = GameData::getSpaceStation(*(std::string *)(&uStack_84));
     if ((local_50 == (SpaceStation *)0x0) ||
        (iVar10 = *(int *)(local_50 + 0x398), pcVar11 = (code *)PTR_fread_005cf288, iVar10 == 0)) {
       debugPrint("SAVEHANDLER","Error: invalid tradelocation \'%s\' for contract loaded.");
@@ -1044,7 +1044,7 @@ void V9::loadSpaceStationStates(_iobuf * param_1)
         operator_delete(pvVar8,pnVar9);
       }
       ghidra::str::ctor(abStack_94,(std::string *)&local_3c);
-      pSVar5 = GameData::getShipWithRego();
+      pSVar5 = GameData::getShipWithRego(*(std::string *)(abStack_94));
       debugPrint("SAVEHANDLER","...loading trade data for platform %s");
       if (pSVar5 == (Ship *)0x0) {
         debugPrint("ERROR","ERROR: No valid space station with this_ rego.");
@@ -1273,7 +1273,7 @@ void V9::loadShips(_iobuf * param_1)
   // [seh] local_8._0_1_ = 5;
   ghidra::str::ctor(abStack_124,(std::string *)local_5c);
   // [seh] local_8._0_1_ = 2;
-  pSVar4 = GameLogic::generateShip();
+  pSVar4 = GameLogic::generateShip(std::string(), *(std::string *)(&stack0xffffff0c), *(std::string *)(avStack_10c), 0, 0, *(std::string *)(abStack_124));
   pGVar2 = g_gameData;
   local_80 = pSVar4;
   if (pSVar4 == (Ship *)0x0) {
@@ -1368,7 +1368,7 @@ LAB_004c75f9:
     else {
       *(undefined1 *)(*(int *)(this_00 + 0x40) + 0x34) = 1;
     }
-    local_78 = (ghidra::vector *)GameData::getShipWithinDistance();
+    local_78 = (ghidra::vector *)GameData::getShipWithinDistance(0, Vec2(), 0.0f, nullptr, false);
     if (local_78 == (ghidra::vector *)0x0) {
       (**(code **)(**(int **)(this_00 + 0x178) + 4))();
       *(undefined4 *)(this_00 + 0x178) = 0;
@@ -1436,7 +1436,7 @@ LAB_004c75f9:
           local_78[0x14] = (ghidra::vector)0x0;
         }
         // [seh] local_8._0_1_ = 8;
-        FlagManager::setFlag();
+        ((FlagManager *)0)->setFlag(std::string(), false);
         // [seh] local_8._0_1_ = 2;
         if (0xf < local_18) {
           pnVar16 = (nothrow_t *)(local_18 + 1);
@@ -1487,7 +1487,7 @@ LAB_004c79a7:
           pSVar4 = local_80;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff20,(std::string *)local_2c);
-          pWVar12 = GameData::getWeaponClassWithIdentifier();
+          pWVar12 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff20));
           (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar12, (int)pSVar4);
           debugPrint("SAVEHANDLER","Loaded weapon of class %s into player ship");
           // [seh] local_8._0_1_ = 2;

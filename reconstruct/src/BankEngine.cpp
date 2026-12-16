@@ -5,9 +5,10 @@
 
 
 // Ghidra: BankAccount * __thiscall BankEngine::openAccount(BankEngine *this,void *param_2)
-BankAccount * BankEngine::openAccount(void * param_2)
+BankAccount * BankEngine::openAccount(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   auto this_ = (decltype(this))this;  // [this-reuse]
   int *piVar1;
   int iVar2;

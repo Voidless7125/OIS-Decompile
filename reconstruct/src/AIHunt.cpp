@@ -84,7 +84,7 @@ void AIHunt::hitTravelLocation()
     local_a0[0] = (std::string)0x0;
     ghidra::str::assign
               (local_a0,"Coming to stop and lurking in this nebula for %.0f seconds",0x3a);
-    Ship::log();
+    Ship::log(*(std::string *)(local_a0));
     local_88 = (double)CONCAT44(0x4fcfa4,(undefined4)local_88);
     uVar2 = rand();
     uVar2 = uVar2 & 0x80000001;
@@ -218,7 +218,7 @@ LAB_004fd25c:
   local_38 = 0xf;
   local_4c[0] = (std::string)0x0;
   ghidra::str::assign(local_4c,pcVar7,uVar3);
-  Ship::log();
+  Ship::log(*(std::string *)(local_4c));
   // [seh] local_8 = 0xffffffff;
   if (pNVar4 != (NavPoint *)0x0) {
     local_34 = (double)CONCAT44(pNVar4,0x4fd291);
@@ -301,7 +301,7 @@ void AIHunt::runTravelLogic(float param_1)
       if (fVar5 * fVar6 <= 5.0) {
         local_3c[0] = (std::string)0x0;
         ghidra::str::assign(local_3c,"Arrived at destination.",0x17);
-        Ship::log();
+        Ship::log(*(std::string *)(local_3c));
         doneAtLocation();
         // [seh] ExceptionList = local_10;
         return;
@@ -309,7 +309,7 @@ void AIHunt::runTravelLogic(float param_1)
       if (*(int *)(*(int *)((char *)this + 0x24) + 0xd4) != 1) {
         ghidra::str::assign
                   ((std::string *)&stack0xffffffc0,"Beginning transit to nav point %d",0x21);
-        Ship::log();
+        Ship::log(*(std::string *)(&stack0xffffffc0));
         (*(Ship **)((char *)this + 0x24))->travelTo(*(NavPoint **)(*(int *)(*(Ship **)((char *)this + 0x24) + 0x44) + 0x34));
         iVar4 = *(int *)((char *)this + 0x24);
         dVar1 = *(double *)(iVar4 + 0x30);
@@ -364,7 +364,7 @@ void AIHunt::runLurkLogic(float param_1)
     local_3c[0] = (std::string)0x0;
     ghidra::str::assign
               (local_3c,"Roating to avoid a blind spot problem while lurking in nebula.",0x3e);
-    Ship::log();
+    Ship::log(*(std::string *)(local_3c));
     fVar3 = *(float *)((char *)this + 0x34);
   }
   if (0.0 < fVar3) {
@@ -406,7 +406,7 @@ void AIHunt::runLurkLogic(float param_1)
   local_2c = 0;
   local_3c[0] = (std::string)0x0;
   ghidra::str::assign(local_3c,"No targets here. Moving on.",0x1b);
-  Ship::log();
+  Ship::log(*(std::string *)(local_3c));
   *(undefined4 *)((char *)this + 0x30) = 0;
   doneAtLocation();
   // [seh] ExceptionList = local_10;

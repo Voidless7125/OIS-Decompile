@@ -92,9 +92,10 @@ ShipClass::ShipClass(VesselType param_1)
 
 
 // Ghidra: ShipConfiguration * __thiscall ShipClass::getShipConfiguration(ShipClass *this,char *param_2)
-ShipConfiguration * ShipClass::getShipConfiguration(char * param_2)
+ShipConfiguration * ShipClass::getShipConfiguration(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;

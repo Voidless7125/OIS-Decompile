@@ -47,7 +47,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
   *(undefined4 *)((char *)this + 0x4f0) = 0;
   local_40 = local_40 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_40,"ownedship",9);
-  bVar1 = ((Widget *)((char *)this + 0x290))->getOptionAsBool();
+  bVar1 = ((Widget *)((char *)this + 0x290))->getOptionAsBool(*(std::string *)(&local_40));
   if (bVar1) {
     ((char *)this)[0x429] = (byte)0x1;
   }
@@ -204,7 +204,7 @@ void UI_ShipHullState::render()
       do {
         if (*piVar12 == local_60) {
           ghidra::str::ctor((std::string *)&uStack_a0,local_70);
-          pSVar3 = loadSprite();
+          pSVar3 = loadSprite(*(std::string *)(&uStack_a0));
           *(Sprite **)local_68 = pSVar3;
           (**(code **)(*(int *)pSVar3 + 0x25c))();
           (**(code **)(**(int **)local_68 + 0x244))();
@@ -305,7 +305,7 @@ void UI_ShipHullState::render()
     }
     strUsingArgs((char *)&uStack_a0,"UI_Schematic_%s_selector_%s.png",puVar9,
                  (&PTR_s_bow_005e2f5c)[*(int *)((char *)this + 0x4ec)]);
-    pSVar3 = loadSprite();
+    pSVar3 = loadSprite(*(std::string *)(&uStack_a0));
     *(Sprite **)((char *)this + 0x4e4) = pSVar3;
     iVar5 = *(int *)pSVar3;
     new ((Color3B *)((int)&local_60 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
@@ -344,7 +344,7 @@ LAB_0058c61c:
   if (*(int *)((char *)this + 0x4f0) == 0) {
 LAB_0058c66c:
     ghidra::str::ctor((std::string *)&uStack_a0,(std::string *)&local_44);
-    pUVar7 = UIText::create();
+    pUVar7 = UIText::create(*(std::string *)(&uStack_a0), 0.0f, false);
     *(UIText **)((char *)this + 0x4f0) = pUVar7;
     // [seh] local_8._0_1_ = 2;
     (**(code **)(*(int *)pUVar7 + 0xa0))();

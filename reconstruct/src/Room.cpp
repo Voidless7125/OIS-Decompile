@@ -324,7 +324,7 @@ LAB_00536c84:
           // [seh] local_8 = 0;
           pFVar6 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          bVar4 = (pFVar6)->flagSet();
+          bVar4 = (pFVar6)->flagSet(*(std::string *)(local_58));
           goto LAB_00536d67;
         }
       }
@@ -486,9 +486,11 @@ RoomObject * Room::getObject(int param_1)
 
 
 // Ghidra: RoomObject * __thiscall Room::getObjectClickedOn(Room *this,float param_2,float param_3)
-RoomObject * Room::getObjectClickedOn(float param_2, float param_3)
+RoomObject * Room::getObjectClickedOn(Vec2 hg_pdb_p0)
 
 {
+  float param_2 = {};  // [pdb-shim] old param
+  float param_3 = {};  // [pdb-shim] old param
   int iVar1;
   bool bVar2;
   Camera *pCVar3;
@@ -589,9 +591,12 @@ LAB_00537220:
 
 
 // Ghidra: basic_string<> * __thiscall Room::getObjectTooltipText(undefined4 param_1,basic_string<> *param_2,float param_3,float param_4)
-std::string * Room::getObjectTooltipText(undefined4 param_1, std::string * param_2, float param_3, float param_4)
+std::string * Room::getObjectTooltipText(Vec2 hg_pdb_p0)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
+  float param_3 = {};  // [pdb-shim] old param
+  float param_4 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
