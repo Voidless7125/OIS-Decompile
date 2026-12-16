@@ -83,6 +83,11 @@ namespace str {
 template <class... A> std::string *assign(std::string *s, A... a) { s->assign(a...); return s; }
 template <class... A> std::string *append(std::string *s, A... a) { s->append(a...); return s; }
 template <class... A> std::string *ctor(std::string *s, A... a) { return new (s) std::string(a...); }
+// Copy-construction through MSVC's hidden return pointer (Ghidra:
+//   std::basic_string<>::basic_string<>(ret_slot, src_ptr), e.g.
+//   Decompile C/ois.exe/game/AIDesire.c:71) -> copy from the pointee.
+inline std::string *ctor(std::string *s, std::string *src) { return new (s) std::string(*src); }
+inline std::string *ctor(std::string *s, const std::string *src) { return new (s) std::string(*src); }
 inline const char *c_str(const std::string *s) { return s->c_str(); }
 inline std::size_t size(const std::string *s) { return s->size(); }
 }  // namespace str
