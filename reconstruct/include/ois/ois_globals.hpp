@@ -1,6 +1,8 @@
 // GENERATED extern declarations for Ghidra data symbols (types are guesses).
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <map>
+#include <vector>
 
 extern undefined DAT_00657560;
 extern undefined DAT_00657564;
@@ -2368,3 +2370,99 @@ extern uint DAT_0065789c;
 extern undefined DAT_00657898;
 extern uint DAT_0065786c;
 extern undefined DAT_00657868;
+
+// ---------------------------------------------------------------------------
+// Restored from Decompile C/ois.exe/globals.c — globals the generator dropped
+// (they caused ~1500 "use of undeclared identifier" errors). The Ghidra
+// declaration is quoted above each extern; `basic_string<char,...>` with
+// std::char_traits/std::allocator is MSVC's std::string, `vector`/`map` keep
+// their recovered element types.
+// Deliberately not declared here:
+//   * `vftable` (Ghidra emits `pointer[N] vftable` for every vtable, N differs
+//     per class; not a single symbol).
+//   * crashHandler, __security_check_cookie, __scrt_uninitialize_thread_safe_statics,
+//     ___scrt_exe_initialize_mta, __RTC_Terminate — already function prototypes
+//     in free_functions.hpp (declaring them as data would conflict).
+//   * Ghidra pseudo-names that are not identifiers (`~vector<...>`, `PTR_s_Hap-Node_..`,
+//     `` `dynamic_atexit_destructor_for_'x' ``, `s_::1`, `__xmm@41f0..`, `<unnamed-type-..>`).
+// ---------------------------------------------------------------------------
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> *firstTimeBonusStr;
+extern std::string * firstTimeBonusStr;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> *combatDiffStr;
+extern std::string * combatDiffStr;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> *economyDiffStr;
+extern std::string * economyDiffStr;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> currentResolutionStr;
+extern std::string currentResolutionStr;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> this_006578b8;
+extern std::string this_006578b8;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> privateComms;
+extern std::string privateComms;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> scenario;
+extern std::string scenario;
+// map<int,basic_string<...>,less<int>,allocator<pair<int_const_,basic_string<...>>>> startStationsPersector;
+extern std::map<int, std::string> startStationsPersector;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> username;
+extern std::string username;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> rconPassword;
+extern std::string rconPassword;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> randomChars;
+extern std::string randomChars;
+// vector<ComponentInterface*,std::allocator<ComponentInterface*>_> m_interfaces;
+extern std::vector<ComponentInterface *> m_interfaces;
+// basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *DAT_0065d660;
+extern std::string * DAT_0065d660;
+// basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *DAT_0065d664;
+extern std::string * DAT_0065d664;
+// vector<basic_string<...>,allocator<basic_string<...>>> filesIncluded;
+extern std::vector<std::string> filesIncluded;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> str;
+extern std::string str;
+// map<basic_string<...>,basic_string<...>,less<basic_string<...>>,allocator<pair<...>>> data;
+extern std::map<std::string, std::string> data;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> currentConversationPartner;
+extern std::string currentConversationPartner;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> currentScenario;
+extern std::string currentScenario;
+// map<basic_string<...>,vector<basic_string<...>>,...> multiData;
+extern std::map<std::string, std::vector<std::string> > multiData;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> *DAT_0065d674;
+extern std::string * DAT_0065d674;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> currentEmailPrefix;
+extern std::string currentEmailPrefix;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> *DAT_0065d678;
+extern std::string * DAT_0065d678;
+// vector<basic_string<...>,allocator<basic_string<...>>> m_prefixes;
+extern std::vector<std::string> m_prefixes;
+// vector<Resolution,std::allocator<Resolution>_> validResolutions;
+extern std::vector<Resolution> validResolutions;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> serverPort;
+extern std::string serverPort;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> serverIP;
+extern std::string serverIP;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> lastVersionPlayed;
+extern std::string lastVersionPlayed;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> originalResolution;
+extern std::string originalResolution;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> shipsLogCurrentItem;
+extern std::string shipsLogCurrentItem;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> rtComms;
+extern std::string rtComms;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_tabletHeader;
+extern std::string m_tabletHeader;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_tabletScreen;
+extern std::string m_tabletScreen;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_tabletFooter;
+extern std::string m_tabletFooter;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_talkingTo;
+extern std::string m_talkingTo;
+// vector<UI_NavMap*,std::allocator<UI_NavMap*>_> s_navMaps;
+extern std::vector<UI_NavMap *> s_navMaps;
+// List<RakNet::RakString::SharedString*> freeList;  (List = opaque placeholder, ois_fwd.hpp:372)
+extern List freeList;
+// vector<UIText*,std::allocator<UIText*>_> m_elements;
+extern std::vector<UIText *> m_elements;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_inputText;
+extern std::string m_inputText;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_selectedShipRego;
+extern std::string m_selectedShipRego;
