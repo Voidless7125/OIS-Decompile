@@ -299,6 +299,13 @@ int wcscat_s(...);                              // MSVC CRT (wide)
 int __stdio_common_vsprintf(...);               // UCRT printf core
 char *builtin_memcpy(char *dst, const char *src, std::size_t n);
 
+// MSVC's exception-vector helpers (`{ctor,dtor,copy_ctor}`-iterator over a raw
+// array).  Ghidra calls them with a mix of element type names, ctor/dtor
+// markers and raw pointers, so the parameters stay variadic (task H3).
+void _eh_vector_constructor_iterator_(...);
+void _eh_vector_copy_constructor_iterator_(...);
+void _eh_vector_destructor_iterator_(...);
+
 // ---- further Win32 entry points -------------------------------------------
 DWORD GetEnvironmentVariableA(const char *name, char *buffer, DWORD size);
 DWORD GetEnvironmentVariableW(const wchar_t *name, wchar_t *buffer, DWORD size);
@@ -310,3 +317,30 @@ int SetCommState(...);
 int WriteFile(...);
 int ReadFile(...);
 int WSAStartup(...);
+
+// ---- file / serial-port / window queries (headers pass, task H3) -----------
+// Same story: Ghidra kept the call sites only.  Signatures are the documented
+// Win32 ones (kernel32/user32), spelled with the types ghidra_compat.h defines.
+HANDLE CreateFileA(LPCSTR fileName, DWORD access, DWORD share, LPSECURITY_ATTRIBUTES sa,
+                   DWORD creation, DWORD flags, HANDLE templateFile);
+HANDLE CreateFileW(LPCWSTR fileName, DWORD access, DWORD share, LPSECURITY_ATTRIBUTES sa,
+                   DWORD creation, DWORD flags, HANDLE templateFile);
+int CopyFileA(LPCSTR existingFileName, LPCSTR newFileName, int failIfExists);
+int GetCommState(HANDLE port, void *dcb);
+int GetWindowRect(HWND wnd, void *rect);
+DWORD GetCurrentDirectoryA(DWORD size, char *buffer);
+DWORD GetCurrentDirectoryW(DWORD size, wchar_t *buffer);
+DWORD GetModuleFileNameA(HMODULE module, char *fileName, DWORD size);
+DWORD GetModuleFileNameW(HMODULE module, wchar_t *fileName, DWORD size);
+int GetUserNameA(char *buffer, void *size);
+HANDLE FindFirstFileW(LPCWSTR pattern, void *findData);
+int FindNextFileW(HANDLE findFile, void *findData);
+int FindClose(HANDLE findFile);
+BOOL GetVersionExA(LPOSVERSIONINFOA versionInfo);   // OSVERSIONINFOA * (cast arg)
+BOOL GetVersionExW(LPOSVERSIONINFOW versionInfo);
+
+// ---- UI list callbacks Ghidra flattened into free functions ----------------
+// Called unqualified from UI_DMenu/UI_IconTray with a ShipDataInputType and a
+// pseudo-variable second argument, so the signatures stay variadic (H3).
+bool checkListDataChanged(...);
+void populateListData(...);

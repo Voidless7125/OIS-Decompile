@@ -2383,8 +2383,11 @@ extern undefined DAT_00657868;
 //   * crashHandler, __security_check_cookie, __scrt_uninitialize_thread_safe_statics,
 //     ___scrt_exe_initialize_mta, __RTC_Terminate — already function prototypes
 //     in free_functions.hpp (declaring them as data would conflict).
-//   * Ghidra pseudo-names that are not identifiers (`~vector<...>`, `PTR_s_Hap-Node_..`,
-//     `` `dynamic_atexit_destructor_for_'x' ``, `s_::1`, `__xmm@41f0..`, `<unnamed-type-..>`).
+//   * Ghidra pseudo-names that are not identifiers (`~vector<...>`,
+//     `` `dynamic_atexit_destructor_for_'x' ``, `s_::1`, `<unnamed-type-..>`).
+//     (The string tables `PTR_s_Hap-Node_..` and the xmm constant `__xmm@41f0..`
+//     used to be on this list; they are declared under their sanitised spelling
+//     at the end of this file.)
 // ---------------------------------------------------------------------------
 // basic_string<char,std::char_traits<char>,std::allocator<char>_> *firstTimeBonusStr;
 extern std::string * firstTimeBonusStr;
@@ -2466,3 +2469,69 @@ extern std::vector<UIText *> m_elements;
 extern std::string m_inputText;
 // basic_string<char,std::char_traits<char>,std::allocator<char>_> m_selectedShipRego;
 extern std::string m_selectedShipRego;
+
+// ---------------------------------------------------------------------------
+// Headers pass (task H3): data symbols the reconstruction names but no header
+// declared, taken from Decompile C/ois.exe/globals.c.  Two families:
+//
+//   * uRam006577xx / uRam006578xx — the raw words of a global std::string that
+//     the code rebuilds word-by-word (the `// [mislabelled-dtor]` block in
+//     OISConfiguration/OSInterface).  Same storage the discarded UNK_00xxxxxx
+//     declarations above describe, spelled the way the sources use it.
+//   * PTR_s_<text>_<addr> — string tables from globals.c whose Ghidra name
+//     (`PTR_s_Hap-Node_005e07f4`, `PTR_s_\`%Brand_New_005dfb70`, ...) is not a
+//     C++ identifier; the sources index them as `(&PTR_s_<sanitised>)[i]`, so
+//     they are declared `char *` (the dump's `undefined *` only produces
+//     char*/unsigned char* conversion errors at every use).
+// ---------------------------------------------------------------------------
+extern undefined4 uRam006577cc;
+extern undefined4 uRam006577d0;
+extern undefined4 uRam006577d4;
+extern undefined4 uRam006578bc;
+extern undefined4 uRam006578c0;
+extern undefined4 uRam006578c4;
+
+// undefined *PTR_s_Hap-Node_005e07f4;            (item slot-name table)
+extern char * PTR_s_Hap_Node_005e07f4;
+extern char * PTR_s_Hap_Node_005df9f4;
+extern char * PTR_s_Hap_Node_005e2d68;
+// undefined *PTR_s_`%Brand_New_005dfb70;           (trade-item condition table)
+extern char * PTR_s___Brand_New_005dfb70;
+extern char * PTR_s___Brand_New_005df96c;
+// undefined *PTR_s_Kept_in_pristine_condition._005e1750;
+extern char * PTR_s_Kept_in_pristine_condition__005e1750;
+// undefined *PTR_s_Fixer-upper._005e16f4;
+extern char * PTR_s_Fixer_upper__005e16f4;
+// undefined *PTR_s_Has_an_after-market_%s_installe_005e184c;
+extern char * PTR_s_Has_an_after_market__s_installe_005e184c;
+// undefined *PTR_s_Needs_a_new_%s._005e1874;
+extern char * PTR_s_Needs_a_new__s__005e1874;
+// undefined *PTR_s_CHAR_unknown.png_005e2a48;      (sprite-name tables)
+extern char * PTR_s_CHAR_unknown_png_005e2a48;
+extern char * PTR_s_CHAR_unknown_png_005e27d8;
+extern char * PTR_s_CHAR_unknown_png_005e2568;
+extern char * PTR_s_CHAR_unknown_png_005e22f8;
+
+// Ghidra's name for an xmm constant pool entry (`__xmm@41f00000...` = the double
+// 1.0; the eight bytes in front of it hold -1.0).  The code only ever forms
+// `&__xmm_... + ((int)x >> 0x1f) * -8`, i.e. a byte offset, so the symbol is
+// declared byte-wide and the arithmetic stays byte-scaled.
+extern undefined1 __xmm_41f00000000000000000000000000000;
+
+// `_vcall__<vtable-offset>__flat______` is Ghidra's thunk for "call through the
+// vtable slot at this offset"; the code takes its address and stores it in a
+// `code *`.  No C++ member name can be recovered for it, so it stays a data
+// symbol holding a function pointer.
+extern code * _vcall__776__flat______;
+extern code * _vcall__780__flat______;
+
+// `<Sym>_exref` is Ghidra's name for the *data reference* to <Sym>, i.e. the word
+// holding its address; it is not a global in globals.c, so there is nothing to
+// type it from.  Vec2_exref only ever appears as the ctor/dtor marker argument of
+// the compiler's exception-vector helpers
+// (`_eh_vector_constructor_iterator_(p,8,2,Vec2_exref,~Vec2_exref)`), where the
+// code complements it, so it is declared as the integer-sized marker it is used
+// as.  Vec3_exref is different: it is complemented straight into a pointer
+// (`pcVar12 = ~Vec3_exref;`), which no declaration can satisfy -- that one needs
+// the src-side cast.
+extern int Vec2_exref;

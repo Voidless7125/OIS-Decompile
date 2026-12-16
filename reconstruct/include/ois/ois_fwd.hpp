@@ -412,6 +412,10 @@ struct Packet_UpdateSensorDataAdvanced { unsigned char _unknown_layout; };
 struct Packet_UpdateSensorWaveform { unsigned char _unknown_layout; };
 struct Packet_WeaponCommand { unsigned char _unknown_layout; };
 struct PathNode { unsigned char _unknown_layout; };
+// Ghidra recovered only the static factory of OIS's object pool
+// (`Pool<PathNode>::TakeObject((Pool<PathNode> *)(pPVar + 0x84))`), not the
+// template itself; the pool object is always reached through a raw offset.
+template <class T> struct Pool { static T *TakeObject(Pool<T> *pool); };
 struct Quadrant { unsigned char _unknown_layout; };
 struct Resolution { unsigned char _unknown_layout; };
 struct ScenarioCategory { unsigned char _unknown_layout; };

@@ -85,6 +85,8 @@ typedef void *LPSECURITY_ATTRIBUTES;
 typedef void *LPOVERLAPPED;
 typedef void *LPCOMSTAT;
 typedef void *HCURSOR;
+typedef void *LPOSVERSIONINFOA;               // OSVERSIONINFOA * (only ever cast to)
+typedef void *LPOSVERSIONINFOW;
 typedef int FMOD_RESULT;                       // FMOD_RESULT is an enum in fmod.h
 struct tagRECT { long left; long top; long right; long bottom; };
 struct _WIN32_FIND_DATAW {
@@ -456,3 +458,15 @@ inline char *builtin_strncpy(char *dst, const char *src, std::size_t n) {
 
 // ---- C runtime entry points Ghidra found inside the executable --------------
 [[noreturn]] void _invalid_parameter_noinfo_noreturn();
+
+// ---- byte-order helpers -----------------------------------------------------
+// Winsock's htonl/ntohl; the reconstructed code calls them on the sockets path
+// (DatagramHeaderFormat).  On the POSIX compile-check build the real prototypes
+// come from the system header -- writing our own here would clash with them,
+// because glibc declares `uint32_t htonl(uint32_t)` and a hand-written
+// `unsigned long htonl(unsigned long)` is a different (conflicting) type on a
+// 64-bit host.  The real MSVC build gets them from winsock2.h, which
+// ois_fwd.hpp already pulls in on _WIN32.
+#if !defined(_WIN32)
+#  include <arpa/inet.h>
+#endif
