@@ -755,7 +755,7 @@ LAB_0041b97e:
           if (OISConfiguration::multiDebug != false) {
             debugPrint("NETWORK","Received SET_SHAKE presentation request - %f, %f");
           }
-          local_24 = &stack0xffffff80;
+          local_24 = (undefined1 *)&stack0xffffff80;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff80,
                      (std::string *)(*(int *)(g_gameData + 0xd0) + 0x238));
@@ -882,7 +882,7 @@ LAB_0041beac:
         }
         iVar21 = *(int *)(DAT_0065e554 + 0x30);
         ghidra::any_singleton();
-        local_24 = &stack0xffffff80;
+        local_24 = (undefined1 *)&stack0xffffff80;
         uStack_98 = 0x41c071;
         strUsingArgs((char *)&stack0xffffff80);
         // [seh] local_8 = 6;

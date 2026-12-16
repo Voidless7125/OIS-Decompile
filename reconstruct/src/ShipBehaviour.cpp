@@ -2339,7 +2339,7 @@ LAB_00505f77:
         pDVar21 = *(Destination **)((char *)this_ + 0x10c);
         if (pDVar21 != local_4c) {
           do {
-            local_5c = &stack0xffffff60;
+            local_5c = (undefined1 *)&stack0xffffff60;
             // [seh] local_8._0_1_ = 5;
             ghidra::str::ctor
                       ((std::string *)&stack0xffffff68,(std::string *)local_30);
@@ -2354,7 +2354,7 @@ LAB_00505f77:
               local_6c = (word *)(pDVar21 + 8);
               local_48 = (ShipBehaviour *)(pDVar21 + 0x2c);
               do {
-                local_3c = &stack0xffffff60;
+                local_3c = (undefined1 *)&stack0xffffff60;
                 // [seh] local_8._0_1_ = 6;
                 ghidra::str::ctor
                           ((std::string *)&stack0xffffff68,(std::string *)local_30);

@@ -85,7 +85,7 @@ bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pd
       }
       local_14._0_1_ = 0;
       ((Stats *)0)->addStat(*(std::string *)(local_9c), 0);
-      local_5c = &stack0xffffff60;
+      local_5c = (undefined1 *)&stack0xffffff60;
       local_90 = 0;
       uStack_ac = 0x481b7e;
       ghidra::str::assign((std::string *)&stack0xffffff60,"",0);

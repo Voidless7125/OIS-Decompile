@@ -555,7 +555,7 @@ LAB_00500955:
         }
         // [seh] local_8._0_1_ = 6;
         (Singleton<Stats>::instance)->addStat(*(std::string *)(local_88), 0);
-        local_5c = &stack0xffffff74;
+        local_5c = (undefined1 *)&stack0xffffff74;
         pGStack_98 = (Good *)0x500a92;
         ghidra::str::assign((std::string *)&stack0xffffff74,"",0);
         local_50 = (SpaceStation *)&stack0xffffff5c;

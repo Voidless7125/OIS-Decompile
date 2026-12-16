@@ -1242,7 +1242,7 @@ LAB_004af5c3:
       else {
         debugPrint("GAME","%s: miss.");
       }
-      local_18 = &stack0xffffff7c;
+      local_18 = (undefined1 *)&stack0xffffff7c;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff7c,(std::string *)((int)param_1 + 0x238));
       // [seh] local_8 = 9;
@@ -1311,13 +1311,13 @@ LAB_004af5c3:
         (pHVar22)->performHack((Ship *)param_1,*(CommsData **)(g_gameData + 300),
                    *(BankAccount **)(g_gameData + 0x124));
         if (*(char *)(*(int *)(*(int *)((char *)this_ + 4) + 0x48) + 0x234) != '\0') {
-          local_18 = &stack0xffffff7c;
+          local_18 = (undefined1 *)&stack0xffffff7c;
           ghidra::str::assign((std::string *)&stack0xffffff7c,"ships_hacked",0xc);
           // [seh] local_8 = 10;
           pSVar14 = Singleton<Stats>::getInstance();
           // [seh] local_8 = 0xffffffff;
           (pSVar14)->addStat(*(std::string *)(&stack0xffffff7c), 0);
-          local_18 = &stack0xffffff78;
+          local_18 = (undefined1 *)&stack0xffffff78;
           ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
           local_40 = (Ship *)aSStack_a0;
           // [seh] local_8 = 0xb;
@@ -1334,7 +1334,7 @@ LAB_004af5c3:
           // [seh] local_8 = 0xd;
           ghidra::lib::transform___x28_x29();
           uStack_98 = 0x4afc1e;
-          local_18 = &stack0xffffff78;
+          local_18 = (undefined1 *)&stack0xffffff78;
           strUsingArgs((char *)&stack0xffffff78);
           // [seh] local_8._0_1_ = 0xe;
           pFVar10 = ghidra::any_singleton();
@@ -1394,13 +1394,13 @@ LAB_004af5c3:
               (*(int *)(*(int *)(*(int *)((int)param_1 + 0x174) + 0xe8) + 0xc + uVar25 * 4) + 8);
         local_20 = uVar1;
         (*(CargoHold **)(*(int *)((int)param_1 + 0x174) + 0xe8))->removePod(uVar25);
-        local_18 = &stack0xffffff7c;
+        local_18 = (undefined1 *)&stack0xffffff7c;
         ghidra::str::assign((std::string *)&stack0xffffff7c,"cargo_collected",0xf);
         // [seh] local_8 = 0xf;
         pSVar14 = Singleton<Stats>::getInstance();
         // [seh] local_8 = 0xffffffff;
         (pSVar14)->addStat(*(std::string *)(&stack0xffffff7c), 0);
-        local_18 = &stack0xffffff78;
+        local_18 = (undefined1 *)&stack0xffffff78;
         ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
         local_4c = (Ship *)aSStack_a0;
         // [seh] local_8 = 0x10;
@@ -1433,7 +1433,7 @@ LAB_004b016d:
               pbVar17 = local_5c;
               bVar6 = (*(CargoHold **)(*(int *)((int)param_1 + 0x174) + 0xe8))->podExists(iVar9);
               if (!bVar6) {
-                local_18 = &stack0xffffff7c;
+                local_18 = (undefined1 *)&stack0xffffff7c;
                 ghidra::str::ctor((std::string *)&stack0xffffff7c,pbVar17);
                 // [seh] local_8._0_1_ = 0x13;
                 pFVar10 = ghidra::any_singleton();
@@ -1441,7 +1441,7 @@ LAB_004b016d:
                 bVar6 = (pFVar10)->flagSet(*(std::string *)(&stack0xffffff7c));
                 if (!bVar6) {
                   debugPrint("DETAIL","Cargo with flag has been taken; setting flag \'%s\'.");
-                  local_18 = &stack0xffffff78;
+                  local_18 = (undefined1 *)&stack0xffffff78;
                   ghidra::str::ctor((std::string *)&stack0xffffff78,local_5c);
                   // [seh] local_8._0_1_ = 0x14;
                   pFVar10 = ghidra::any_singleton();

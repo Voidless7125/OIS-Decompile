@@ -21998,7 +21998,7 @@ LAB_004597a5:
   local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
   ghidra::str::ctor(local_94,local_5c);
   // [seh] local_8._0_1_ = 6;
-  local_64 = &stack0xffffff4c;
+  local_64 = (undefined1 *)&stack0xffffff4c;
   ghidra::str::ctor
             ((std::string *)&stack0xffffff4c,(std::string *)&currentConversationPartner);
   // [seh] local_8._0_1_ = 7;
@@ -22197,7 +22197,7 @@ LAB_004597a5:
         ghidra::str::ctor(local_94,(std::string *)(*(int *)pvVar12 + iVar16));
         // [seh] local_8._0_1_ = 0x11;
         iStack_a0 = currentConversation;
-        local_64 = &stack0xffffff48;
+        local_64 = (undefined1 *)&stack0xffffff48;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner)
         ;
@@ -22230,7 +22230,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0xd;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0xe;
@@ -22294,7 +22294,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x14;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x15;
@@ -22405,7 +22405,7 @@ LAB_004597a5:
         ghidra::str::ctor(local_94,(std::string *)(*(int *)pvVar12 + iVar16));
         // [seh] local_8._0_1_ = 0x1b;
         iStack_a0 = currentConversation;
-        local_64 = &stack0xffffff48;
+        local_64 = (undefined1 *)&stack0xffffff48;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner)
         ;
@@ -22438,7 +22438,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x17;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x18;
@@ -22549,7 +22549,7 @@ LAB_004597a5:
         ghidra::str::ctor(local_94,(std::string *)(*(int *)pvVar12 + iVar16));
         // [seh] local_8._0_1_ = 0x22;
         iStack_a0 = currentConversation;
-        local_64 = &stack0xffffff48;
+        local_64 = (undefined1 *)&stack0xffffff48;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner)
         ;
@@ -22582,7 +22582,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x1e;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x1f;
@@ -22693,7 +22693,7 @@ LAB_004597a5:
         ghidra::str::ctor(local_94,(std::string *)(*(int *)pvVar12 + iVar16));
         // [seh] local_8._0_1_ = 0x29;
         iStack_a0 = currentConversation;
-        local_64 = &stack0xffffff48;
+        local_64 = (undefined1 *)&stack0xffffff48;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner)
         ;
@@ -22726,7 +22726,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x25;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x26;
@@ -22790,7 +22790,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x2c;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x2d;
@@ -22854,7 +22854,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x2f;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x30;
@@ -22918,7 +22918,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x32;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x33;
@@ -23029,7 +23029,7 @@ LAB_004597a5:
         ghidra::str::ctor(local_94,(std::string *)(*(int *)pvVar12 + iVar16));
         // [seh] local_8._0_1_ = 0x39;
         iStack_a0 = currentConversation;
-        local_64 = &stack0xffffff48;
+        local_64 = (undefined1 *)&stack0xffffff48;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner)
         ;
@@ -23062,7 +23062,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x35;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x36;
@@ -23173,7 +23173,7 @@ LAB_004597a5:
         ghidra::str::ctor(local_94,(std::string *)(*(int *)pvVar12 + iVar16));
         // [seh] local_8._0_1_ = 0x40;
         iStack_a0 = currentConversation;
-        local_64 = &stack0xffffff48;
+        local_64 = (undefined1 *)&stack0xffffff48;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner)
         ;
@@ -23206,7 +23206,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x3c;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x3d;
@@ -23256,7 +23256,7 @@ LAB_004597a5:
           ghidra::str::ctor(local_94,(std::string *)pbVar7);
           // [seh] local_8._0_1_ = 0x47;
           iStack_a0 = currentConversation;
-          local_64 = &stack0xffffff48;
+          local_64 = (undefined1 *)&stack0xffffff48;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff48,
                      (std::string *)&currentConversationPartner);
@@ -23284,7 +23284,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x43;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x44;
@@ -23321,7 +23321,7 @@ LAB_004597a5:
           ghidra::str::ctor(local_94,(std::string *)pbVar7);
           // [seh] local_8._0_1_ = 0x4e;
           iStack_a0 = currentConversation;
-          local_64 = &stack0xffffff48;
+          local_64 = (undefined1 *)&stack0xffffff48;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff48,
                      (std::string *)&currentConversationPartner);
@@ -23349,7 +23349,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x4a;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x4b;
@@ -23386,7 +23386,7 @@ LAB_004597a5:
           ghidra::str::ctor(local_94,(std::string *)pbVar7);
           // [seh] local_8._0_1_ = 0x55;
           iStack_a0 = currentConversation;
-          local_64 = &stack0xffffff48;
+          local_64 = (undefined1 *)&stack0xffffff48;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff48,
                      (std::string *)&currentConversationPartner);
@@ -23414,7 +23414,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x51;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x52;
@@ -23451,7 +23451,7 @@ LAB_004597a5:
           ghidra::str::ctor(local_94,(std::string *)pbVar7);
           // [seh] local_8._0_1_ = 0x5c;
           iStack_a0 = currentConversation;
-          local_64 = &stack0xffffff48;
+          local_64 = (undefined1 *)&stack0xffffff48;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff48,
                      (std::string *)&currentConversationPartner);
@@ -23479,7 +23479,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x58;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x59;
@@ -23500,7 +23500,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x5f;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x60;
@@ -23521,7 +23521,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x62;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 99;
@@ -23542,7 +23542,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x65;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x66;
@@ -23561,13 +23561,13 @@ LAB_004597a5:
     pbVar7 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     pcVar6 = (char *)(ghidra::str::c_str(pbVar7));
     atoi(pcVar6);
-    local_68 = &stack0xffffff68;
+    local_68 = (undefined1 *)&stack0xffffff68;
     iStack_a0 = 0x45ba22;
     ghidra::str::ctor((std::string *)&stack0xffffff68,"*continue*");
     // [seh] local_8._0_1_ = 0x68;
     iStack_a0 = currentConversationElement;
     iStack_a4 = currentConversation;
-    local_64 = &stack0xffffff44;
+    local_64 = (undefined1 *)&stack0xffffff44;
     uStack_c4 = 0x45ba4a;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff44,(std::string *)&currentConversationPartner);
@@ -23592,7 +23592,7 @@ LAB_004597a5:
     ghidra::str::ctor(local_94,(std::string *)pbVar7);
     // [seh] local_8._0_1_ = 0x6c;
     iStack_a0 = currentConversation;
-    local_64 = &stack0xffffff48;
+    local_64 = (undefined1 *)&stack0xffffff48;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff48,(std::string *)&currentConversationPartner);
     // [seh] local_8._0_1_ = 0x6d;

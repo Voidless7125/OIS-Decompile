@@ -691,7 +691,7 @@ void ComputerSystem::renderEmail(CommsData * param_1, int param_2)
   // [seh] local_1c = ExceptionList;
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
-  puVar1 = &stack0xfffffffc;
+  puVar1 = (undefined1 *)&stack0xfffffffc;
   if (*(char **)((char *)this + 100) != (char *)0x0) {
     if ((uint)param_2 < (uint)(*(int *)(param_1 + 4) - *(int *)param_1 >> 2)) {
       this_00 = (std::string *)((char *)this + 0x44);

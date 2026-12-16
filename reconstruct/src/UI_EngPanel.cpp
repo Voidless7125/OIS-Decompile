@@ -934,7 +934,7 @@ void UI_EngPanel::dragOnto(int param_1, int param_2, float param_4, float param_
         bVar5 = *(int *)(iVar3 + 0x158) == 1;
       }
       if (bVar5) {
-        puVar1 = &stack0xfffffff0;
+        puVar1 = (undefined1 *)&stack0xfffffff0;
         if (param_1 == 200) {
           // [seh] ExceptionList = &stack0xfffffff0;
           iVar3 = (**(code **)(*(int *)this + 0xb0))();

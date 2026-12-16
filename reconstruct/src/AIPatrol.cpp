@@ -426,7 +426,7 @@ LAB_004fe1b1:
   if (*(char *)(*(int *)(iVar3 + 0x130) + 0x234) != '\0') {
     uStack_5c = 0x4fe1fc;
     debugPrint("GAME","Zone breached by player, flag \'%s\' being set");
-    local_14 = &stack0xffffff98;
+    local_14 = (undefined1 *)&stack0xffffff98;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff98,(std::string *)(*(int *)((char *)this + 0x34) + 0x90));
     // [seh] local_8 = 0;

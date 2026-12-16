@@ -287,12 +287,12 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
   uVar1 = local_44;
-  puVar3 = &stack0xfffffffc;
+  puVar3 = (undefined1 *)&stack0xfffffffc;
   if (*(char *)((int)param_1 + 1) != '\0') goto LAB_004a1a3e;
   pbVar2 = *(std::string **)((int)param_1 + 0x4c);
   pbVar12 = *(std::string **)((int)param_1 + 0x48);
   bVar6 = true;
-  puVar3 = &stack0xfffffffc;
+  puVar3 = (undefined1 *)&stack0xfffffffc;
   if (pbVar12 != pbVar2) {
     do {
       // [seh] puStack_20 = puVar3;

@@ -1305,7 +1305,7 @@ void UI_NavMap::editorModeClick()
   // [seh] local_8._0_1_ = 1;
   pSVar2 = ghidra::any_singleton();
   if (*(int *)(pSVar2 + 0x27c) == 3) {
-    local_38 = &stack0xffffff94;
+    local_38 = (undefined1 *)&stack0xffffff94;
     // [seh] local_8._0_1_ = 2;
     pSVar2 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
@@ -3833,7 +3833,7 @@ LAB_0057b953:
               pfVar12 = (float *)(**(code **)((int)fVar35 + 0xb0))();
               in_XMM0_Da = (UIText *)((float)local_5c / *pfVar12);
               (**(code **)((int)fVar35 + 0x2c))();
-              local_74 = &stack0xfffffebc;
+              local_74 = (undefined1 *)&stack0xfffffebc;
               new ((Vec2 *)&stack0xfffffebc) cocos2d::Vec2(pVVar33);
               pUVar15 = local_60;
               // [seh] local_8 = 0x27;
@@ -4276,7 +4276,7 @@ LAB_0057b953:
         ((Vec2 *)&local_cc)->~Vec2();
         // [seh] local_8 = 0xffffffff;
         ((Vec2 *)&local_c4)->~Vec2();
-        local_74 = &stack0xfffffeb4;
+        local_74 = (undefined1 *)&stack0xfffffeb4;
         pWVar24 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4),0);
         new ((Vec2 *)&stack0xfffffeb4) cocos2d::Vec2((Vec2 *)(pWVar24 + 8));
         // [seh] local_8 = 0x44;
@@ -4316,7 +4316,7 @@ LAB_0057b953:
         new ((Color3B *)((int)&local_9c + 1)) cocos2d::Color3B(0xff,0xff,0xff);
         (**(code **)(iVar21 + 0x25c))();
         pUVar15 = local_64;
-        local_74 = &stack0xfffffeb0;
+        local_74 = (undefined1 *)&stack0xfffffeb0;
         pWVar24 = ghidra::lib::vector__operator_x5b_x5d
                             ((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4),(uint)local_64);
         new ((Vec2 *)&stack0xfffffeb0) cocos2d::Vec2((Vec2 *)(pWVar24 + 8));
@@ -4447,7 +4447,7 @@ LAB_0057d42a:
                           ((ghidra::vector *)(*(int *)(g_gameData + 0xcc) + 0x324),(uint)pvVar28);
       if (*(int *)(pNVar25 + 0x24) == **(int **)(g_gameData + 0xd8)) {
         if (((byte *)g_gameLogic)[0x72] != (byte)0x0) {
-          local_74 = &stack0xfffffecc;
+          local_74 = (undefined1 *)&stack0xfffffecc;
           pNVar25 = ghidra::lib::vector__operator_x5b_x5d
                               ((ghidra::vector *)(*(int *)(g_gameData + 0xcc) + 0x324),(uint)local_70);
           new ((Vec2 *)&stack0xfffffecc) cocos2d::Vec2((Vec2 *)pNVar25);

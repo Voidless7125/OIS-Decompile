@@ -3063,7 +3063,7 @@ LAB_0050de85:
                   ghidra::lib::basic_string__end(local_2c);
                   ghidra::lib::transform___x28_x29();
                   local_4c = (Ship *)&stack0xfffffedc;
-                  local_58 = &stack0xfffffedc;
+                  local_58 = (undefined1 *)&stack0xfffffedc;
                   std::_Compressed_pair<>::ghidra::lib::_Compressed_pair_t<>
                             ((ghidra::lib::_Compressed_pair_t *)&stack0xfffffedc,&stack0xfffffedc,&local_75);
                   // [seh] local_8._0_1_ = 4;
@@ -3520,8 +3520,8 @@ LAB_0050ec75:
                 // [seh] local_8 = 0x19;
                 ghidra::lib::basic_string__end(local_2c);
                 ghidra::lib::transform___x28_x29();
-                local_58 = &stack0xfffffedc;
-                local_b4 = &stack0xfffffedc;
+                local_58 = (undefined1 *)&stack0xfffffedc;
+                local_b4 = (undefined1 *)&stack0xfffffedc;
                 std::_Compressed_pair<>::ghidra::lib::_Compressed_pair_t<>
                           ((ghidra::lib::_Compressed_pair_t *)&stack0xfffffedc,local_74,&local_59);
                 // [seh] local_8._0_1_ = 0x1a;
@@ -3634,8 +3634,8 @@ LAB_0050ec75:
                     // [seh] local_8 = 0x21;
                     bVar20 = ghidra::lib::basic_string___Equal(local_2c,"");
                     if (!bVar20) {
-                      local_58 = &stack0xfffffee0;
-                      local_a8 = &stack0xfffffee0;
+                      local_58 = (undefined1 *)&stack0xfffffee0;
+                      local_a8 = (undefined1 *)&stack0xfffffee0;
                       ghidra::lib::_String_val___String_val((ghidra::lib::_String_val_t *)&stack0xfffffee0);
                       // [seh] local_8._0_1_ = 0x22;
                       ghidra::lib::basic_string___Construct_lv_contents
@@ -3645,7 +3645,7 @@ LAB_0050ec75:
                       // [seh] local_8._0_1_ = 0x21;
                       bVar20 = (pFVar8)->flagSet(std::string());
                       if (!bVar20) {
-                        local_58 = &stack0xfffffedc;
+                        local_58 = (undefined1 *)&stack0xfffffedc;
                         local_6c = (Ship *)&stack0xfffffedc;
                         ghidra::lib::_String_val___String_val((ghidra::lib::_String_val_t *)&stack0xfffffedc);
                         // [seh] local_8._0_1_ = 0x24;
@@ -3688,8 +3688,8 @@ LAB_0050ec75:
                       // [seh] local_8 = 0x28;
                       bVar20 = ghidra::lib::basic_string___Equal(local_2c,"");
                       if (!bVar20) {
-                        local_58 = &stack0xfffffee0;
-                        local_44 = &stack0xfffffee0;
+                        local_58 = (undefined1 *)&stack0xfffffee0;
+                        local_44 = (undefined1 *)&stack0xfffffee0;
                         ghidra::lib::_String_val___String_val((ghidra::lib::_String_val_t *)&stack0xfffffee0);
                         // [seh] local_8._0_1_ = 0x29;
                         ghidra::lib::basic_string___Construct_lv_contents
@@ -3699,8 +3699,8 @@ LAB_0050ec75:
                         // [seh] local_8._0_1_ = 0x28;
                         bVar20 = (pFVar8)->flagSet(std::string());
                         if (!bVar20) {
-                          local_58 = &stack0xfffffedc;
-                          local_a0 = &stack0xfffffedc;
+                          local_58 = (undefined1 *)&stack0xfffffedc;
+                          local_a0 = (undefined1 *)&stack0xfffffedc;
                           ghidra::lib::_String_val___String_val((ghidra::lib::_String_val_t *)&stack0xfffffedc);
                           // [seh] local_8._0_1_ = 0x2b;
                           ghidra::lib::basic_string___Construct_lv_contents
@@ -4787,13 +4787,13 @@ LAB_00510cd8:
     }
     if (((((char *)this)[0x234] == (byte)0x0) && (local_50 != (Ship *)0x0)) && (((byte *)local_50)[0x234] != (byte)0x0))
     {
-      local_54 = &stack0xffffff7c;
+      local_54 = (undefined1 *)&stack0xffffff7c;
       ghidra::str::assign((std::string *)&stack0xffffff7c,"ships_disabled",0xe);
       // [seh] local_8 = 1;
       pSVar11 = Singleton<Stats>::getInstance();
       // [seh] local_8 = 0xffffffff;
       (pSVar11)->addStat(*(std::string *)(&stack0xffffff7c), 0);
-      local_54 = &stack0xffffff78;
+      local_54 = (undefined1 *)&stack0xffffff78;
       ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
       local_4c = local_a0;
       // [seh] local_8 = 2;
@@ -4810,7 +4810,7 @@ LAB_00510cd8:
     ;
     // [seh] local_8 = 4;
     ghidra::lib::transform___x28_x29();
-    local_48 = &stack0xffffff78;
+    local_48 = (undefined1 *)&stack0xffffff78;
     uStack_98 = 0x510f1b;
     strUsingArgs((char *)&stack0xffffff78);
     // [seh] local_8._0_1_ = 5;
@@ -4882,7 +4882,7 @@ LAB_00510cd8:
   pSVar22 = local_50;
   if (((cVar4 != '\0') && (param_3 == 0)) &&
      ((((char *)this)[0x234] == (byte)0x0 && (local_50 == *(Ship **)(g_gameData + 0xd0))))) {
-    local_48 = &stack0xffffff78;
+    local_48 = (undefined1 *)&stack0xffffff78;
     ghidra::str::assign((std::string *)&stack0xffffff78,"has_destroyed_ship",0x12);
     // [seh] local_8 = 6;
     pFVar12 = ghidra::any_singleton();
@@ -4893,20 +4893,20 @@ LAB_00510cd8:
     // [seh] local_8 = 7;
     ghidra::lib::transform___x28_x29();
     uStack_98 = 0x5111d7;
-    local_48 = &stack0xffffff78;
+    local_48 = (undefined1 *)&stack0xffffff78;
     strUsingArgs((char *)&stack0xffffff78);
     // [seh] local_8._0_1_ = 8;
     pFVar12 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 7;
     (pFVar12)->setFlag(*(std::string *)(&stack0xffffff78), false);
     if (((((char *)this)[0x234] == (byte)0x0) && (pSVar22 != (Ship *)0x0)) && (((byte *)pSVar22)[0x234] != (byte)0x0)) {
-      local_48 = &stack0xffffff7c;
+      local_48 = (undefined1 *)&stack0xffffff7c;
       ghidra::str::assign((std::string *)&stack0xffffff7c,"ships_destroyed",0xf);
       // [seh] local_8._0_1_ = 9;
       pSVar11 = Singleton<Stats>::getInstance();
       // [seh] local_8._0_1_ = 7;
       (pSVar11)->addStat(*(std::string *)(&stack0xffffff7c), 0);
-      local_48 = &stack0xffffff78;
+      local_48 = (undefined1 *)&stack0xffffff78;
       ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
       local_54 = local_a0;
       // [seh] local_8._0_1_ = 10;
@@ -4966,7 +4966,7 @@ LAB_00511441:
                   ((std::string *)local_2c,(std::string *)((char *)this + 0x238));
         // [seh] local_8 = 0xc;
         ghidra::lib::transform___x28_x29();
-        local_48 = &stack0xffffff78;
+        local_48 = (undefined1 *)&stack0xffffff78;
         uStack_98 = 0x5113a6;
         strUsingArgs((char *)&stack0xffffff78);
         // [seh] local_8._0_1_ = 0xd;
@@ -5020,7 +5020,7 @@ LAB_00511415:
       pSVar22 = this;
       pSVar13 = ghidra::any_singleton();
       (pSVar13)->playSound(pSVar22, SVar26, iVar9);
-      local_48 = &stack0xffffff7c;
+      local_48 = (undefined1 *)&stack0xffffff7c;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff7c,(std::string *)((char *)this + 0x238));
       // [seh] local_8 = 0x10;
@@ -5040,7 +5040,7 @@ LAB_00511415:
       pSVar22 = this;
       pSVar13 = ghidra::any_singleton();
       (pSVar13)->playSound(pSVar22, SVar26, iVar9);
-      local_48 = &stack0xffffff7c;
+      local_48 = (undefined1 *)&stack0xffffff7c;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff7c,(std::string *)((char *)this + 0x238));
       // [seh] local_8 = 0x11;
@@ -5068,7 +5068,7 @@ LAB_00511b4a:
       pSVar22 = this;
       pSVar13 = ghidra::any_singleton();
       (pSVar13)->playSound(pSVar22, SVar26, iVar9);
-      local_48 = &stack0xffffff7c;
+      local_48 = (undefined1 *)&stack0xffffff7c;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff7c,(std::string *)((char *)this + 0x238));
       // [seh] local_8 = 0x12;
@@ -5089,7 +5089,7 @@ LAB_00511b4a:
       pSVar22 = this;
       pSVar13 = ghidra::any_singleton();
       (pSVar13)->playSound(pSVar22, SVar26, iVar9);
-      local_48 = &stack0xffffff7c;
+      local_48 = (undefined1 *)&stack0xffffff7c;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff7c,(std::string *)((char *)this + 0x238));
       // [seh] local_8 = 0x13;
@@ -5106,7 +5106,7 @@ LAB_00511b4a:
     else {
       if (param_3 != 0) {
         if (param_3 == 5) {
-          local_48 = &stack0xffffff7c;
+          local_48 = (undefined1 *)&stack0xffffff7c;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff7c,(std::string *)((char *)this + 0x238));
           // [seh] local_8 = 0x15;
@@ -5121,7 +5121,7 @@ LAB_00511b4a:
       pSVar22 = this;
       pSVar13 = ghidra::any_singleton();
       (pSVar13)->playSound(pSVar22, SVar26, iVar9);
-      local_48 = &stack0xffffff7c;
+      local_48 = (undefined1 *)&stack0xffffff7c;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff7c,(std::string *)((char *)this + 0x238));
       // [seh] local_8 = 0x14;
@@ -5146,7 +5146,7 @@ LAB_00511b4a:
   piVar17 = (int *)(iVar9 + 0xcc);
   if (*(int *)(iVar9 + 0xd0) - *piVar17 >> 2 != 0) {
     do {
-      local_48 = &stack0xffffff7c;
+      local_48 = (undefined1 *)&stack0xffffff7c;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff7c,
                  (std::string *)(*(int *)(*piVar17 + uVar27 * 4) + 0x238));
@@ -6148,11 +6148,11 @@ void Ship::detectsWeaponLaunchFiredAtIt(Ship * param_1)
   uVar6 = 0;
   piVar2 = *(int **)((char *)this + 0x214);
   uVar8 = *(int *)((char *)this + 0x218) - (int)piVar2 >> 2;
-  puVar1 = &stack0xfffffffc;
+  puVar1 = (undefined1 *)&stack0xfffffffc;
   if (uVar8 != 0) {
     do {
       if (*(Ship **)(*piVar2 + 0x130) == param_1) {
-        puVar1 = &stack0xfffffffc;
+        puVar1 = (undefined1 *)&stack0xfffffffc;
         if (*(float *)(*piVar2 + 0x40) <= 0.5) {
           uStack_7c = 0x512c85;
           strUsingArgs((char *)&local_3c);
@@ -6219,7 +6219,7 @@ void Ship::detectsWeaponLaunchFiredAtIt(Ship * param_1)
       }
       uVar6 = uVar6 + 1;
       piVar2 = piVar2 + 1;
-      puVar1 = &stack0xfffffffc;
+      puVar1 = (undefined1 *)&stack0xfffffffc;
     } while (uVar6 < uVar8);
   }
   // [seh] puStack_20 = puVar1;
@@ -6998,7 +6998,7 @@ LAB_0051412b:
         // [seh] local_8 = 0xffffffff;
         bVar22 = (pFVar10)->flagSet(*(std::string *)(&pcStack_84));
         if (!bVar22) {
-          local_34 = &stack0xffffff78;
+          local_34 = (undefined1 *)&stack0xffffff78;
           pbVar11 = ghidra::lib::map__operator_x5b_x5d
                               ((ghidra::lib::map_t *)(pZVar9 + 0xd8),(std::string *)((char *)this_ + 0x238));
           ghidra::str::ctor
@@ -7019,7 +7019,7 @@ LAB_0051412b:
       // [seh] local_8 = 0xffffffff;
       bVar22 = (pFVar10)->flagSet(*(std::string *)(&pcStack_84));
       if (bVar22) goto LAB_0051412b;
-      local_34 = &stack0xffffff78;
+      local_34 = (undefined1 *)&stack0xffffff78;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff78,(std::string *)(pZVar9 + 0xc0));
       // [seh] local_8 = 1;
@@ -7061,7 +7061,7 @@ LAB_005141c8:
         ghidra::lib::map__operator_x5b_x5d(local_40,pbVar2);
         // [seh] puStack_80 = (undefined1 *)0x5142d2;
         (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000004);
-        local_34 = &stack0xffffff78;
+        local_34 = (undefined1 *)&stack0xffffff78;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff78,(std::string *)local_2c);
         // [seh] local_8._0_1_ = 6;
@@ -7109,7 +7109,7 @@ LAB_005141c8:
     if (((char *)this_)[0x321] == (byte)0x0) {
       if ((*(int *)((char *)this_ + 0xd4) == 1) &&
          (*(int *)((char *)this_ + 0x1c8) - *(int *)((char *)this_ + 0x1c4) >> 5 != 0)) {
-        local_34 = &stack0xffffff78;
+        local_34 = (undefined1 *)&stack0xffffff78;
         ((char *)this_)[0x321] = (byte)0x1;
         uStack_94 = 0x5144ac;
         ghidra::str::assign((std::string *)&stack0xffffff78,"on_course",9);
@@ -7119,7 +7119,7 @@ LAB_005141c8:
     }
     else if ((*(int *)((char *)this_ + 0xd4) != 1) ||
             ((uint)(*(int *)((char *)this_ + 0x1c8) - *(int *)((char *)this_ + 0x1c4)) < 0x20)) {
-      local_34 = &stack0xffffff78;
+      local_34 = (undefined1 *)&stack0xffffff78;
       ((char *)this_)[0x321] = (byte)0x0;
       uStack_94 = 0x514459;
       ghidra::str::assign((std::string *)&stack0xffffff78,"on_course",9);
@@ -7135,7 +7135,7 @@ LAB_005144b3:
           (*(char *)(*(int *)(*(int *)((char *)this_ + 0x40) + 0x20) + 0x62) != '\0')) &&
          (*(int *)(*(int *)(*(int *)((char *)this_ + 0x40) + 0x20) + 0x38 + *(int *)((char *)this_ + 0x1b4) * 4) != 0)
          ) {
-        local_34 = &stack0xffffff78;
+        local_34 = (undefined1 *)&stack0xffffff78;
         uStack_94 = 0x5145b1;
         ghidra::str::assign((std::string *)&stack0xffffff78,"spinning_up_weapon",0x12);
         // [seh] local_8 = 10;
@@ -7145,7 +7145,7 @@ LAB_005144b3:
         if ((*(int *)(g_gameData + 0xcc) != 0) &&
            (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
           uStack_94 = 0x514607;
-          local_34 = &stack0xffffff78;
+          local_34 = (undefined1 *)&stack0xffffff78;
           ghidra::str::assign
                     ((std::string *)&stack0xffffff78,"has_been_spinning_up_weapon",0x1b);
           // [seh] local_8 = 0xb;
@@ -7160,7 +7160,7 @@ LAB_005144b3:
             || ((*(char *)(*(int *)(*(int *)((char *)this_ + 0x40) + 0x20) + 0x62) == '\0' ||
                 (*(int *)(*(int *)(*(int *)((char *)this_ + 0x40) + 0x20) + 0x38 + *(int *)((char *)this_ + 0x1b4) * 4
                          ) == 0)))) {
-      local_34 = &stack0xffffff78;
+      local_34 = (undefined1 *)&stack0xffffff78;
       uStack_94 = 0x51452a;
       ghidra::str::assign((std::string *)&stack0xffffff78,"spinning_up_weapon",0x12);
       // [seh] local_8 = 9;
@@ -7172,7 +7172,7 @@ LAB_005144b3:
     if (((char *)this_)[0x323] == (byte)0x0) {
       local_40 = (ghidra::lib::map_t *)((Vec2 *)((char *)this_ + 0x118))->getLength();
       if ((float)local_40 == 0.0) {
-        local_34 = &stack0xffffff78;
+        local_34 = (undefined1 *)&stack0xffffff78;
         uStack_94 = 0x5146dc;
         ghidra::str::assign((std::string *)&stack0xffffff78,"is_moving",9);
         // [seh] local_8 = 0xd;
@@ -7185,7 +7185,7 @@ LAB_005144b3:
     else {
       local_40 = (ghidra::lib::map_t *)((Vec2 *)((char *)this_ + 0x118))->getLength();
       if (0.0 < (float)local_40) {
-        local_34 = &stack0xffffff78;
+        local_34 = (undefined1 *)&stack0xffffff78;
         uStack_94 = 0x514678;
         ghidra::str::assign((std::string *)&stack0xffffff78,"is_moving",9);
         // [seh] local_8 = 0xc;
@@ -7819,7 +7819,7 @@ LAB_00515979:
                           debugPrint("GAME",
                                      "Player was detected by a pirate, which is a scenario-specific setting."
                                     );
-                          local_64 = &stack0xffffff54;
+                          local_64 = (undefined1 *)&stack0xffffff54;
                           ghidra::str::ctor
                                     ((std::string *)&stack0xffffff54,
                                      (std::string *)
@@ -7839,7 +7839,7 @@ LAB_00515979:
                 }
                 else {
                   if (pMVar21 == (MetaGameAction *)0x5) {
-                    local_5c = &stack0xffffff58;
+                    local_5c = (undefined1 *)&stack0xffffff58;
                     ghidra::str::assign
                               ((std::string *)&stack0xffffff58,"beacons_detected",0x10);
                     // [seh] local_8._0_1_ = 6;
@@ -7847,7 +7847,7 @@ LAB_00515979:
                     // [seh] local_8._0_1_ = 5;
                     (pSVar7)->addStat(*(std::string *)(&stack0xffffff58), 0);
                     uStack_b8 = 0x515913;
-                    local_5c = &stack0xffffff54;
+                    local_5c = (undefined1 *)&stack0xffffff54;
                     ghidra::str::assign((std::string *)&stack0xffffff54,"",0);
                     local_30 = aMStack_c4;
                     // [seh] local_8._0_1_ = 7;
@@ -7903,7 +7903,7 @@ LAB_00515979:
                       pMVar15 = local_34;
                       pMVar16 = local_40;
                       if (!bVar18) {
-                        local_64 = &stack0xffffff54;
+                        local_64 = (undefined1 *)&stack0xffffff54;
                         ghidra::str::ctor
                                   ((std::string *)&stack0xffffff54,
                                    (std::string *)(iVar5 + 0x1c4));
@@ -7952,7 +7952,7 @@ LAB_00515bd7:
                       strUsingArgs((char *)local_2c);
                       // [seh] local_8._0_1_ = 0xc;
                       ghidra::lib::transform___x28_x29();
-                      local_64 = &stack0xffffff54;
+                      local_64 = (undefined1 *)&stack0xffffff54;
                       ghidra::str::ctor
                                 ((std::string *)&stack0xffffff54,(std::string *)local_2c);
                       // [seh] local_8._0_1_ = 0xd;

@@ -3808,7 +3808,7 @@ void PresentationInterface::addShake(std::string hg_pdb_p0, float hg_pdb_p1, flo
   // [seh] ExceptionList = &local_1c;
   local_14 = 0;
   local_24 = this;
-  puVar1 = &stack0xfffffffc;
+  puVar1 = (undefined1 *)&stack0xfffffffc;
   if (OISConfiguration::noCameraMotion) goto LAB_00532f79;
   if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
     local_2c = in_XMM2_Da;
@@ -3860,7 +3860,7 @@ void PresentationInterface::addShake(std::string hg_pdb_p0, float hg_pdb_p1, flo
     }
     goto LAB_00532f79;
   }
-  puVar1 = &stack0xfffffffc;
+  puVar1 = (undefined1 *)&stack0xfffffffc;
   if (*(int *)(g_gameData + 0xd0) == 0) {
 LAB_00532ff4:
     // [seh] puStack_20 = puVar1;
@@ -3918,7 +3918,7 @@ void PresentationInterface::switchJumpMode(bool param_1)
     puVar2 = (undefined2 *)new ((Color3B *)&stack0x00000005) cocos2d::Color3B(0x80,'\0',0x80);
   }
   else {
-    puVar2 = &stack0x00000005;
+    puVar2 = (undefined2 *)&stack0x00000005;
     in_stack_00000005 = *(undefined2 *)(*(int *)((char *)this + 0x2d4) + 0x8c);
     in_stack_00000007 = *(undefined1 *)(*(int *)((char *)this + 0x2d4) + 0x8e);
   }

@@ -379,7 +379,7 @@ void SpaceStation::regenerateExtras()
     bVar11 = *(int *)(*(int *)((char *)this + 0x254) + 0x158) == 1;
   }
   local_7c = this;
-  puVar3 = &stack0xfffffffc;
+  puVar3 = (undefined1 *)&stack0xfffffffc;
   if (bVar11) {
     ghidra::lib::_Destroy_range___x28_x29((ExtraSpawned *)this,local_24,unaff_EDI);
     *(undefined4 *)((char *)this + 0x3f0) = *(undefined4 *)((char *)this + 0x3ec);

@@ -145,7 +145,7 @@ void UI_ComponentStorage::dragOnto(undefined4 param_1_00, int param_1, int param
     else {
       pcVar6 = "component hold full.";
       pcVar5 = "ERROR";
-      puVar3 = &stack0xfffffff0;
+      puVar3 = (undefined1 *)&stack0xfffffff0;
     }
     // [seh] ExceptionList = puVar3;
     debugPrint(pcVar5,pcVar6);

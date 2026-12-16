@@ -1110,7 +1110,7 @@ void UI_Menu::clearMenu()
       return;
     }
     ghidra::str::ctor((std::string *)local_2c,pbVar7);
-    local_30 = &stack0xffffff98;
+    local_30 = (undefined1 *)&stack0xffffff98;
     // [seh] local_8 = 2;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff98,(std::string *)local_2c);

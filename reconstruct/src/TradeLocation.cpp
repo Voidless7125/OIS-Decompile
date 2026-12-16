@@ -705,7 +705,7 @@ LAB_0049cbb8:
           iVar18 = *(int *)(*piVar2 + 0x24);
           iVar8 = -1;
           // [seh] puStack_20 = &stack0xfffffffc;
-          puVar3 = &stack0xfffffffc;
+          puVar3 = (undefined1 *)&stack0xfffffffc;
           if (0 < in_stack_0000000c) goto LAB_0049cc98;
           goto LAB_0049cee8;
         }

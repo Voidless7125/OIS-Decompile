@@ -697,7 +697,7 @@ void RoomObject::render(Node * param_1)
   // [seh] puStack_18 = &DAT_005c71a4;
   // [seh] local_1c = ExceptionList;
   // [cookie] pcVar7 = (char *)(___security_cookie ^ (uint)&stack0xfffffff0);
-  local_20 = &stack0xffffff20;
+  local_20 = (undefined1 *)&stack0xffffff20;
   // [seh] ExceptionList = &local_1c;
   local_b4 = param_1;
   local_2c = pcVar7;

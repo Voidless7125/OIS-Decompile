@@ -285,7 +285,7 @@ void UI_SelectedObjectSummary::specialDataCheckFunction(float param_1)
       if (iVar13 / 0x18 + iVar20 != iVar20) {
         iVar20 = 0;
         do {
-          local_c0 = &stack0xffffff00;
+          local_c0 = (undefined1 *)&stack0xffffff00;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff00,(std::string *)(*piVar22 + iVar20));
           // [seh] local_8._0_1_ = 2;
@@ -373,7 +373,7 @@ LAB_00582dea:
         if ((piVar22[0x3a] - iVar20) / 0x18 + iVar13 != iVar13) {
           local_c0 = (undefined1 *)0x0;
           do {
-            local_c8 = &stack0xffffff00;
+            local_c8 = (undefined1 *)&stack0xffffff00;
             ghidra::str::ctor
                       ((std::string *)&stack0xffffff00,(std::string *)(local_c0 + iVar20));
             // [seh] local_8._0_1_ = 4;
@@ -523,7 +523,7 @@ LAB_00583192:
         // [seh] local_8._0_1_ = 0;
         // [mislabelled-dtor] word::~word((word *)local_a4);
       }
-      local_c8 = &stack0xffffff10;
+      local_c8 = (undefined1 *)&stack0xffffff10;
       new ((Vec2 *)&stack0xffffff10) cocos2d::Vec2((float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x20),
                           (float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x28));
       // [seh] local_8._0_1_ = 0x3c;

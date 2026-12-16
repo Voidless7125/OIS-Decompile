@@ -2058,7 +2058,7 @@ void TradeEngine::populateWireCargoItems(ghidra::vector * param_1)
   local_24 = pLVar2;
   // [seh] puStack_20 = &stack0xfffffffc;
   if ((*(int *)(g_gameData + 0xd0) != 0) &&
-     (iVar4 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x178), puStack_20 = &stack0xfffffffc,
+     (iVar4 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x178), puStack_20 = (undefined1 *)&stack0xfffffffc,
      iVar4 != 0)) {
     bVar11 = false;
     if (*(int *)(iVar4 + 0x254) != 0) {
@@ -2565,7 +2565,7 @@ void TradeEngine::populateShopComponentItems(ghidra::vector * param_1)
   local_c8 = this;
   local_c0 = iVar9;
   local_24 = pLVar4;
-  puVar2 = &stack0xfffffffc;
+  puVar2 = (undefined1 *)&stack0xfffffffc;
   if (*(int *)(local_bc + 0x68) - iVar10 >> 2 != 0) {
     do {
       if ((*(int *)(iVar9 + 0x54) == -1) ||
@@ -2713,16 +2713,16 @@ bool TradeEngine::checkShopComponentItems(ghidra::vector * param_1)
   // [cookie] pcVar4 = (char *)(___security_cookie ^ (uint)&stack0xfffffff0);
   // [seh] ExceptionList = &local_1c;
   local_24 = pcVar4;
-  puVar2 = &stack0xfffffffc;
+  puVar2 = (undefined1 *)&stack0xfffffffc;
   if ((*(int *)(g_gameData + 0xd0) != 0) &&
-     (iVar11 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x178), puVar2 = &stack0xfffffffc, iVar11 != 0
+     (iVar11 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x178), puVar2 = (undefined1 *)&stack0xfffffffc, iVar11 != 0
      )) {
     iVar11 = *(int *)(iVar11 + 0x254);
     bVar15 = false;
     if (iVar11 != 0) {
       bVar15 = *(int *)(iVar11 + 0x158) == 1;
     }
-    puVar2 = &stack0xfffffffc;
+    puVar2 = (undefined1 *)&stack0xfffffffc;
     if (bVar15) {
       uVar12 = 0;
       local_60 = *(int *)((char *)this + 0x11c);
@@ -5720,7 +5720,7 @@ void TradeEngine::performCommodityTrade(TextEngine * param_1)
     }
   }
   else {
-    puVar6 = &stack0xfffffffc;
+    puVar6 = (undefined1 *)&stack0xfffffffc;
     if (*(int *)(iVar1 + 4) != 2) goto LAB_0048db77;
     iVar12 = *(int *)(iVar1 + 0x18);
     pTVar2 = *(TradeLocation **)(ShipData::currentlyBoardedShip + 0x398);
@@ -6136,7 +6136,7 @@ void TradeEngine::performComponentTrade(TextEngine * param_1)
   // [seh] ExceptionList = &local_1c;
   iVar1 = *(int *)((char *)this + 0x11c);
   if (*(int *)(iVar1 + 0x48) != 1) {
-    puVar8 = &stack0xfffffffc;
+    puVar8 = (undefined1 *)&stack0xfffffffc;
     if ((*(int *)(iVar1 + 0x48) != 2) ||
        (bVar9 = currentSaleValid(this,1,(TextEngine *)0x0), puVar8 = puStack_20, !bVar9))
     goto LAB_0048eea8;
@@ -7658,7 +7658,7 @@ void TradeEngine::populateContracts(ghidra::vector * param_1)
   pGVar6 = g_gameData + 0x13c;
   local_d8 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398);
   local_24 = pLVar3;
-  puVar2 = &stack0xfffffffc;
+  puVar2 = (undefined1 *)&stack0xfffffffc;
   if (*(int *)(g_gameData + 0x140) - *(int *)pGVar6 >> 2 != 0) {
     do {
       local_2c = 0;

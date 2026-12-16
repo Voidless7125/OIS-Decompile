@@ -4859,7 +4859,7 @@ LAB_004e49df:
         // [seh] local_8 = 0xffffffff;
         (pSVar5)->addStat(*(std::string *)(local_5c), 0);
         uStack_6c = 0x4e4b36;
-        local_18 = &stack0xffffffa0;
+        local_18 = (undefined1 *)&stack0xffffffa0;
         ghidra::str::assign((std::string *)&stack0xffffffa0,"",0);
         local_14 = local_78;
         // [seh] local_8 = 2;
@@ -6223,7 +6223,7 @@ LAB_004e645f:
     // [seh] local_8 = 0xffffffff;
     (pSVar10)->addStat(*(std::string *)(&local_80), 0);
     uStack_90 = 0x4e674f;
-    local_34 = &stack0xffffff7c;
+    local_34 = (undefined1 *)&stack0xffffff7c;
     ghidra::str::assign((std::string *)&stack0xffffff7c,"",0);
     local_38 = local_9c;
     // [seh] local_8 = 5;

@@ -2235,10 +2235,10 @@ void GameLogic::addSyntheticInstances()
   local_24 = pcVar7;
   // [seh] puStack_20 = &stack0xfffffffc;
   if ((((((byte *)g_gameLogic)[0x11b] == (byte)0x0) &&
-       (iVar12 = *(int *)(g_gameData + 0xcc), puStack_20 = &stack0xfffffffc, iVar12 != 0)) &&
-      (puStack_20 = &stack0xfffffffc, *(int *)(g_gameData + 0xd8) != 0)) &&
-     ((puStack_20 = &stack0xfffffffc, *(int *)(g_gameData + 0xd0) != 0 &&
-      (local_50 = 0, pGVar16 = g_gameData, puStack_20 = &stack0xfffffffc, puVar5 = &stack0xfffffffc,
+       (iVar12 = *(int *)(g_gameData + 0xcc), puStack_20 = (undefined1 *)&stack0xfffffffc, iVar12 != 0)) &&
+      (puStack_20 = (undefined1 *)&stack0xfffffffc, *(int *)(g_gameData + 0xd8) != 0)) &&
+     ((puStack_20 = (undefined1 *)&stack0xfffffffc, *(int *)(g_gameData + 0xd0) != 0 &&
+      (local_50 = 0, pGVar16 = g_gameData, puStack_20 = (undefined1 *)&stack0xfffffffc, puVar5 = (undefined1 *)&stack0xfffffffc,
       *(int *)(iVar12 + 0x334) - *(int *)(iVar12 + 0x330) >> 2 != 0)))) {
     do {
       // [seh] puStack_20 = puVar5;
@@ -7519,7 +7519,7 @@ void GameLogic::addExplosionSensorData(undefined4 param_1_00, undefined4 param_1
   local_48 = 0;
   pGVar15 = g_gameData;
   local_24 = fVar8;
-  puVar7 = &stack0xfffffffc;
+  puVar7 = (undefined1 *)&stack0xfffffffc;
   if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
     do {
       local_40 = 0;
@@ -9704,7 +9704,7 @@ void GameLogic::getCurrentPlayersAndShips()
   local_40 = (std::string *)0x0;
   local_14 = 0;
   local_24 = pcVar8;
-  puVar6 = &stack0xfffffffc;
+  puVar6 = (undefined1 *)&stack0xfffffffc;
   if ((((char *)this)[0x71] == (byte)0x0) ||
      (pNVar9 = ghidra::any_singleton(), puVar6 = puStack_20, *(int *)(pNVar9 + 0x20) == 0)) {
     // [seh] puStack_20 = puVar6;

@@ -1026,7 +1026,7 @@ void Weapon::runLogic(float param_1)
     ((char *)this)[0x3bc] = (byte)0x1;
     if (((*(int *)(pGVar2 + 0xcc) != 0) && (*(int *)(*(int *)(pGVar2 + 0xcc) + 0x70) == 1)) &&
        (*(char *)(*(int *)(*(int *)((char *)this + 0x40) + 0x48) + 0x234) != '\0')) {
-      local_14 = &stack0xffffffbc;
+      local_14 = (undefined1 *)&stack0xffffffbc;
       local_34 = 0;
       local_30 = 0xf;
       ghidra::str::assign((std::string *)&stack0xffffffbc,"spun_up_torpedo",0xf);

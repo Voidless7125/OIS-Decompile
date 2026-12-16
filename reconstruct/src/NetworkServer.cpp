@@ -109,7 +109,7 @@ void NetworkServer::sendSound(std::string hg_pdb_p0, Sound hg_pdb_p1, int hg_pdb
   uVar8 = in_stack_00000020;
   local_40 = this;
   local_24 = pcVar4;
-  puVar2 = &stack0xfffffffc;
+  puVar2 = (undefined1 *)&stack0xfffffffc;
   if (*(int *)((char *)this + 0x40) - iVar9 >> 2 != 0) {
     do {
       local_38 = (undefined4 *)(iVar9 + local_34 * 4);
@@ -2267,7 +2267,7 @@ void NetworkServer::startSyncingServerInfoState()
   // [seh] ExceptionList = &local_1c;
   local_58 = 0;
   local_24 = uVar7;
-  puVar6 = &stack0xfffffffc;
+  puVar6 = (undefined1 *)&stack0xfffffffc;
   if ((std::string *)((char *)this + 0x54) != (std::string *)this) {
     pNVar8 = this;
     if (0xf < *(uint *)((char *)this + 0x14)) {

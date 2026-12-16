@@ -933,7 +933,7 @@ void UI_PowerScreen::mouseUp(float param_2, float param_3)
   uVar3 = (int)(param_2 / (float)*(int *)((char *)this + 0x428)) +
           (int)(param_3 / (float)*(int *)((char *)this + 0x42c)) * 6;
   this_00 = *(NetworkData **)(*(int *)(g_gameData + 0xd0) + 0x40);
-  puVar1 = &stack0xfffffff0;
+  puVar1 = (undefined1 *)&stack0xfffffff0;
   pvVar4 = ExceptionList;
   if ((uint)(*(int *)(this_00 + 0x40) - *(int *)(this_00 + 0x3c) >> 2) <= uVar3) {
     // [seh] ExceptionList = &stack0xfffffff0;
