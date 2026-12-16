@@ -9211,7 +9211,7 @@ bool ShipData::checkEngCurrentModuleOn(int param_1, undefined4 param_2, void * p
       goto LAB_004d3a6a;
     }
   }
-  SVar4 = (byte)0x0;
+  *(byte *)&SVar4 = 0;
 LAB_004d3a6a:
   if (0xf < in_stack_00000020) {
     pnVar3 = (nothrow_t *)(in_stack_00000020 + 1);
@@ -9351,7 +9351,7 @@ bool ShipData::checkPwrCurrentModuleOn(int param_1, undefined4 param_2, void * p
       } while (uVar2 < uVar5);
     }
   }
-  SVar7 = (byte)0x0;
+  *(byte *)&SVar7 = 0;
 LAB_004d3bd6:
   if (0xf < in_stack_00000020) {
     pnVar6 = (nothrow_t *)(in_stack_00000020 + 1);
@@ -9448,7 +9448,7 @@ bool ShipData::checkPwrCurrentModuleEmconOn(int param_1, undefined4 param_2, voi
       } while (uVar2 < uVar5);
     }
   }
-  SVar7 = (byte)0x0;
+  *(byte *)&SVar7 = 0;
 LAB_004d3ce6:
   if (0xf < in_stack_00000020) {
     pnVar6 = (nothrow_t *)(in_stack_00000020 + 1);
@@ -11161,7 +11161,7 @@ bool ShipData::checkCommerceTermRepayingLoan(int param_1, undefined4 param_2, vo
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if (param_1 == 0) {
-    TVar3 = (byte)0x0;
+    *(byte *)&TVar3 = 0;
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
@@ -11961,7 +11961,7 @@ bool ShipData::checkWireVisible(int param_1, undefined4 param_2, void * param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if (param_1 == 0) {
-    TVar3 = (byte)0x0;
+    *(byte *)&TVar3 = 0;
   }
   else {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
@@ -14598,7 +14598,7 @@ bool ShipData::checkMusicPlaying(int param_1, undefined4 param_2, void * param_3
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if ((param_1 == 0) || (*(char *)(param_1 + 0xe4) != '\0')) {
-    SVar4 = (byte)0x0;
+    *(byte *)&SVar4 = 0;
   }
   else {
     pSVar1 = ghidra::any_singleton();

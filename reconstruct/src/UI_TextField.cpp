@@ -61,7 +61,7 @@ UI_TextField::UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * p
   *(undefined4 *)((char *)this + 0x438) = 0;
   *(undefined4 *)((char *)this + 0x44c) = 0;
   *(undefined4 *)((char *)this + 0x450) = 0xf;
-  *pUVar4 = (byte)0x0;
+  *(byte *)(pUVar4) = 0;
   *(undefined4 *)((char *)this + 0x464) = 0;
   *(undefined4 *)((char *)this + 0x468) = 0xf;
   ((char *)this)[0x454] = (byte)0x0;
@@ -434,7 +434,7 @@ LAB_0058ee6c:
   if (0xf < *(uint *)((char *)this + 0x468)) {
     pUVar8 = *(UI_TextField **)((char *)this + 0x454);
   }
-  *pUVar8 = (byte)0x0;
+  *(byte *)(pUVar8) = 0;
   uVar12 = 0;
   uVar7 = (local_60 - local_64) / 0x18;
   local_50 = uVar7;
@@ -794,7 +794,7 @@ void UI_TextField::resetButtonsValid()
     UVar1 = (UI_TextField)(uVar5 != uVar2 && -1 < (int)(uVar5 - uVar2));
   }
   else {
-    UVar1 = (byte)0x0;
+    *(byte *)&UVar1 = 0;
   }
   ((char *)this)[0x48d] = UVar1;
   ghidra::lib::vector___Tidy((ghidra::vector *)&local_3c);
@@ -826,10 +826,10 @@ void UI_TextField::updatePressedStates(float param_2, float param_3)
   
   if ((((((char *)this)[0x48c] == (byte)0x0) || (param_2 < (float)(*(int *)((char *)this + 0x438) + 1))) ||
       ((float)(*(int *)((char *)this + 0x438) + 0xd) < param_2)) || ((param_3 < 0.0 || (12.0 < param_3)))) {
-    UVar1 = (byte)0x0;
+    *(byte *)&UVar1 = 0;
   }
   else {
-    UVar1 = (byte)0x1;
+    *(byte *)&UVar1 = 1;
   }
   ((char *)this)[0x48e] = UVar1;
   if (((((char *)this)[0x48d] != (byte)0x0) && ((float)(*(int *)((char *)this + 0x438) + 1) <= param_2)) &&

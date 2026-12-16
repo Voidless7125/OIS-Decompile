@@ -126,7 +126,7 @@ LAB_00571b9a:
   iVar3 = 0;
   do {
     if (*(int *)((char *)this + 0x428) == 0) {
-      this[iVar3 + 0x431] = (byte)0x1;
+      ((byte *)(this))[iVar3 + 0x431] = 1;
     }
     else {
       this[iVar3 + 0x431] = *(UI_ModuleRepair *)(*(int *)((char *)this + 0x428) + 0x1e + iVar3);
@@ -984,7 +984,7 @@ LAB_0057304c:
   if (local_10 != iVar9) {
     *(int *)((char *)this + 0x428) = local_10;
     if (local_10 == 0) {
-      UVar13 = (byte)0x0;
+      *(byte *)&UVar13 = 0;
     }
     else {
       UVar13 = *(UI_ModuleRepair *)(local_10 + 99);
@@ -1028,7 +1028,7 @@ LAB_0057304c:
     }
     *(float *)((char *)this + 0x4f4) = fVar14;
     if (local_10 == 0) {
-      UVar13 = (byte)0x1;
+      *(byte *)&UVar13 = 1;
     }
     else {
       UVar13 = (UI_ModuleRepair)(*(char *)(local_10 + 0x1c) == '\0');

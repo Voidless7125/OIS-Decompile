@@ -1012,7 +1012,7 @@ LAB_004aaad7:
   *(undefined4 *)(this_00 + 100) = 3;
   *(double *)(this_00 + 0x28) = (double)*(float *)(local_18 + 8);
   fVar1 = *(float *)(local_18 + 0xc);
-  this_00[0x326] = (byte)0x1;
+  ((byte *)(this_00))[0x326] = 1;
   *(double *)(this_00 + 0x30) = (double)fVar1;
   (this_00)->giveFullPower();
   if ((*(int *)(*(int *)(this_00 + 0x40) + 0x20) != 0) &&

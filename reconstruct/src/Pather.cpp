@@ -91,7 +91,7 @@ Pather::Pather()
   *(undefined4 *)(local_14 + 0x8c) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,5);
   iVar7 = 0x400;
-  local_14[0x90] = (byte)0x0;
+  ((byte *)(local_14))[0x90] = 0;
   *(undefined4 *)(local_14 + 0x94) = 0x400;
   if ((uint)(*(int *)(local_14 + 0x8c) - *(int *)pvVar1 >> 2) < 0x400) {
     ghidra::lib::vector___Reallocate_exactly(pvVar1,0x400);

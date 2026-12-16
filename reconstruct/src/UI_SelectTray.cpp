@@ -550,12 +550,12 @@ bool UI_SelectTray::checkButtonStates(float param_2, float param_3)
   // [seh] local_8 = 0;
   bVar1 = shipDataCanPrev((ShipDataInputType)puVar4);
   bVar2 = shipDataCanNext((ShipDataInputType)puVar4);
-  UVar5 = (byte)0x0;
+  *(byte *)&UVar5 = 0;
   if ((((bVar1) && ((float)(*(int *)((char *)this + 0x2a0) + -0xc) <= param_2)) &&
       (param_2 < (float)*(int *)((char *)this + 0x2a0))) && (param_3 < 12.0)) {
     UVar5 = (UI_SelectTray)(0.0 <= param_3);
   }
-  UVar3 = (byte)0x0;
+  *(byte *)&UVar3 = 0;
   if (((bVar2) && ((float)(*(int *)((char *)this + 0x2a0) + -0xc) <= param_2)) &&
      ((param_2 < (float)*(int *)((char *)this + 0x2a0) && (param_3 < (float)*(int *)((char *)this + 0x2a4))))) {
     UVar3 = (UI_SelectTray)((float)(*(int *)((char *)this + 0x2a4) + -0xc) <= param_3);

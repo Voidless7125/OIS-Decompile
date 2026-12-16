@@ -1352,18 +1352,18 @@ void UI_IconTray::mouseMove(float param_2, float param_3)
   // [cookie] uVar6 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  UVar7 = (byte)0x0;
+  *(byte *)&UVar7 = 0;
   UVar1 = ((char *)this)[0x431];
   UVar2 = ((char *)this)[0x432];
   if ((((((uint)(*(int *)((char *)this + 0x440) * *(int *)((char *)this + 0x43c)) <
           (uint)((*(int *)((char *)this + 0x46c) - *(int *)((char *)this + 0x468)) / 0x60)) &&
         (0 < *(int *)((char *)this + 0x42c))) && ((float)(*(int *)((char *)this + 0x2a0) + -0xc) <= param_2)) &&
       ((param_2 < (float)*(int *)((char *)this + 0x2a0) && (param_3 < 12.0)))) &&
-     (UVar7 = (byte)0x0, 0.0 <= param_3)) {
-    UVar7 = (byte)0x1;
+     *(byte *)&UVar7 = 0, 0.0 <= param_3)) {
+    *(byte *)&UVar7 = 1;
   }
   bVar3 = canNext();
-  UVar4 = (byte)0x0;
+  *(byte *)&UVar4 = 0;
   if (((bVar3) && ((float)(*(int *)((char *)this + 0x2a0) + -0xc) <= param_2)) &&
      ((param_2 < (float)*(int *)((char *)this + 0x2a0) && (param_3 < (float)*(int *)((char *)this + 0x2a4))))) {
     UVar4 = (UI_IconTray)((float)(*(int *)((char *)this + 0x2a4) + -0xc) <= param_3);

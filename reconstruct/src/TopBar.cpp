@@ -27,7 +27,7 @@ TopBar::TopBar(bool param_1, bool param_2)
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (param_2) {
-    GVar2 = (byte)0x54;
+    *(byte *)&GVar2 = 84;
   }
   else {
     GVar2 = g_gameData[0xd4];

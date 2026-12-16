@@ -121,7 +121,7 @@ void UI_IntroSequence::render()
     }
     goto LAB_0056edd7;
   }
-  g_gameLogic[4] = (byte)0x1;
+  ((byte *)(g_gameLogic))[4] = 1;
   ghidra::str::assign((std::string *)&stack0xffffff9c,"FELogo_Lores.png",0x10);
   pSVar3 = loadSprite();
   // [seh] local_8 = 0;
@@ -252,7 +252,7 @@ void UI_IntroSequence::specialDataCheckFunction(float param_1)
   bool bVar7;
   
   if (*(float *)((char *)this + 0x440) <= -1.0) {
-    g_gameLogic[4] = (byte)0x0;
+    ((byte *)(g_gameLogic))[4] = 0;
     if ((*(int *)((char *)this + 0x278) != 0) &&
        (iVar3 = *(int *)(*(int *)((char *)this + 0x278) + 300), iVar3 != 0)) {
       *(undefined1 *)(iVar3 + 5) = 0;
@@ -290,10 +290,10 @@ void UI_IntroSequence::specialDataCheckFunction(float param_1)
   }
   else if ((iVar3 != 1) && (iVar3 != 2)) {
     if (iVar3 == 0) {
-      g_gameLogic[0x78] = (byte)0x0;
+      ((byte *)(g_gameLogic))[0x78] = 0;
       *(undefined4 *)((char *)this + 0x44c) = 0;
       *(undefined4 *)((char *)this + 0x448) = 4;
-      pGVar1[5] = (byte)0x0;
+      ((byte *)(pGVar1))[5] = 0;
     }
     goto LAB_0056ef37;
   }

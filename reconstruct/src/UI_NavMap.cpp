@@ -1926,7 +1926,7 @@ StellarObject * UI_NavMap::getStellarObjectLook(StellarObject * param_1)
     default:
       *(undefined4 *)(param_1 + 0x10) = 0;
       *(undefined4 *)(param_1 + 0x14) = 0xf;
-      *param_1 = (byte)0x0;
+      *(byte *)(param_1) = 0;
       ghidra::str::assign((std::string *)param_1,"",0);
       return param_1;
     }
@@ -2069,7 +2069,7 @@ SensorData * UI_NavMap::getShipLook(SensorData * param_1, bool param_2)
       }
       *(undefined4 *)(param_1 + 0x10) = 0;
       *(undefined4 *)(param_1 + 0x14) = 0xf;
-      *param_1 = (byte)0x0;
+      *(byte *)(param_1) = 0;
       ghidra::str::assign((std::string *)param_1,"",0);
       return param_1;
     }
@@ -2225,7 +2225,7 @@ Ship * UI_NavMap::getShipLook(Ship * param_1, bool param_2)
     }
     *(undefined4 *)(param_1 + 0x10) = 0;
     *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }

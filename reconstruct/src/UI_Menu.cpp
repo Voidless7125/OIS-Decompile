@@ -55,7 +55,7 @@ UI_Menu::UI_Menu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   *(undefined4 *)((char *)this + 0x474) = 0;
   ((char *)this)[0x284] = (byte)0x1;
   ((char *)this)[0x286] = (byte)0x1;
-  param_2[0xb0] = (byte)0x1;
+  ((byte *)(param_2))[0xb0] = 1;
   if (pMVar3 == (MenuManager *)0x0) {
     pMVar3 = (MenuManager *)operator_new(0x10);
     ghidra::Singleton<void>::instance = pMVar3;
@@ -491,7 +491,7 @@ void UI_Menu::specialDataCheckFunction(float param_1)
       (**(code **)(*(int *)this + 0x294))();
     }
     if (*(int *)(g_gameLogic + 0x144) != -1) {
-      g_gameLogic[0x1c4] = (byte)0x0;
+      ((byte *)(g_gameLogic))[0x1c4] = 0;
       clearMenu();
       iVar5 = *(int *)(g_gameLogic + 0x144);
       this_00 = ghidra::any_singleton();
@@ -515,7 +515,7 @@ void UI_Menu::specialDataCheckFunction(float param_1)
       return;
     }
     if (g_gameLogic[0x60] != (byte)0x0) {
-      g_gameLogic[0x60] = (byte)0x0;
+      ((byte *)(g_gameLogic))[0x60] = 0;
       piVar1 = *(int **)(*(Menu **)((char *)this + 0x474) + 0x34c);
       if (piVar1 != (int *)0x0) {
         apMStack_c[0] = *(Menu **)((char *)this + 0x474);
@@ -689,8 +689,8 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
         pMVar5 = (this_00)->getMenu(iVar13);
         *(Menu **)((char *)this + 0x474) = pMVar5;
         pGVar1 = g_gameLogic;
-        g_gameLogic[0x1c4] = (byte)0x0;
-        pGVar1[0xa4] = (byte)0x0;
+        ((byte *)(g_gameLogic))[0x1c4] = 0;
+        ((byte *)(pGVar1))[0xa4] = 0;
         piVar7 = *(int **)(*(int *)((char *)this + 0x474) + 0x34c);
         if (piVar7 != (int *)0x0) {
           local_30 = *(int *)((char *)this + 0x474);
@@ -838,7 +838,7 @@ void UI_Menu::runTrigger(void * param_2)
       pcVar13 = *(char **)pcVar13;
     }
     iVar6 = atoi(pcVar13);
-    g_gameLogic[0x1c4] = (byte)0x0;
+    ((byte *)(g_gameLogic))[0x1c4] = 0;
     clearMenu();
     this_01 = ghidra::any_singleton();
     pMVar7 = (this_01)->getMenu(iVar6);
@@ -887,7 +887,7 @@ void UI_Menu::runTrigger(void * param_2)
       iVar6 = atoi(pcVar13);
       *(int *)(g_gameLogic + 0x74) = iVar6;
       ghidra::str::assign((std::string *)(g_gameData + 0xb4),"objectsinspace",0xe);
-      g_gameLogic[0xa4] = (byte)0x0;
+      ((byte *)(g_gameLogic))[0xa4] = 0;
       changedMenu();
       (**(code **)(*(int *)this + 0x294))();
       uStack_40 = 0x570bcd;
@@ -917,7 +917,7 @@ void UI_Menu::runTrigger(void * param_2)
         }
       }
       pGVar2 = g_gameLogic;
-      g_gameLogic[0x1c4] = (byte)0x0;
+      ((byte *)(g_gameLogic))[0x1c4] = 0;
       if (*(int *)(pSVar8 + 0x6c) == 1) {
         if (*(int *)(pGVar2 + 0x74) != -1) {
           ghidra::any_singleton();

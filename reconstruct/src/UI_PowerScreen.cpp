@@ -270,7 +270,7 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   piStack_4c = (int *)0x0;
   pSStack_48 = (Sprite *)0x0;
   local_44 = (Sprite *)0x0;
-  local_40 = (byte)0x0;
+  *(byte *)&local_40 = 0;
   local_14 = 0;
   local_204 = this_;
   new ((Color3B *)&local_208) cocos2d::Color3B('X',0xa1,'^');
@@ -349,7 +349,7 @@ LAB_00580dd3:
   local_70 = pSVar12;
   (**(code **)(*(int *)local_204 + 0x10c))();
   if (pSVar8 == (ShipModule *)0x0) {
-    SVar17 = (byte)0x0;
+    *(byte *)&SVar17 = 0;
   }
   else {
     SVar17 = pSVar8[0x14];
@@ -420,7 +420,7 @@ LAB_00580dd3:
   local_1ec = *(int *)(pUVar21 + 0x42c) + -0x10;
   if (param_1[99] == (byte)0x0) {
     fVar22 = 0.0;
-    SVar17 = (byte)0x0;
+    *(byte *)&SVar17 = 0;
   }
   else {
     (param_1)->getCurrentGenerationRate();
@@ -683,7 +683,7 @@ LAB_0058164a:
       if (this_00[99] == (byte)0x0) {
         fVar17 = 0.0;
         fVar15 = 0.0;
-        SVar9 = (byte)0x0;
+        *(byte *)&SVar9 = 0;
       }
       else {
         (this_00)->getCurrentGenerationRate();

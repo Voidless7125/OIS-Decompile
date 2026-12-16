@@ -1597,7 +1597,7 @@ void PrivateCommsManager::render(bool param_1, bool param_2)
     pPVar11 = *(PrivateCommsManager **)((char *)this + 0x38);
   }
   pbVar3 = (std::string *)((char *)this + 0x50);
-  *pPVar11 = (byte)0x0;
+  *(byte *)(pPVar11) = 0;
   *(undefined4 *)((char *)this + 0x60) = 0;
   pbVar4 = pbVar3;
   if (0xf < *(uint *)((char *)this + 100)) {
@@ -2593,7 +2593,7 @@ bool PrivateCommsManager::regenerateList()
         *(undefined4 *)(pPVar7 + 0x28) = 0;
         *(undefined4 *)(pPVar7 + 0x3c) = 0;
         *(undefined4 *)(pPVar7 + 0x40) = 0xf;
-        pPVar7[0x2c] = (byte)0x0;
+        ((byte *)(pPVar7))[0x2c] = 0;
         *(undefined4 *)(pPVar7 + 0x44) = 0;
         *(undefined4 *)(pPVar7 + 0x48) = 0;
         *(undefined4 *)(pPVar7 + 0x4c) = 0;
@@ -2608,7 +2608,7 @@ bool PrivateCommsManager::regenerateList()
         }
         *(undefined4 *)(pPVar7 + 4) = *(undefined4 *)(pSVar2 + 0x250);
         *(SpaceStation **)(pPVar7 + 8) = pSVar2;
-        pPVar7[1] = (byte)0x1;
+        ((byte *)(pPVar7))[1] = 1;
         ghidra::str::assign((std::string *)(pPVar7 + 0x2c),"%7",2);
         ppAVar3 = *(AnimationFrames ***)(local_7c + 4);
         if (*(AnimationFrames ***)(local_7c + 8) == ppAVar3) {

@@ -69,7 +69,7 @@ LineData::LineData(uchar * param_1)
           pLVar4 = *(LineData **)this;
         }
         pLVar4[uVar6] = LVar1;
-        pLVar4[uVar6 + 1] = (byte)0x0;
+        ((byte *)(pLVar4))[uVar6 + 1] = 0;
         bVar2 = bVar3;
       }
     }
@@ -88,7 +88,7 @@ LAB_0043e035:
           pLVar4 = *(LineData **)((char *)this + 0x18);
         }
         pLVar4[uVar6] = LVar1;
-        pLVar4[uVar6 + 1] = (byte)0x0;
+        ((byte *)(pLVar4))[uVar6 + 1] = 0;
         bVar2 = bVar3;
       }
     }

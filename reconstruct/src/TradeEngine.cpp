@@ -14291,7 +14291,7 @@ void TradeEngine::performBuyShip()
     *(undefined2 *)(this_03 + 0x280) = 0;
     *(undefined4 *)(this_03 + 100) = 1;
     *(undefined4 *)(local_28 + 0xf8) = 0xffffffff;
-    this_03[0x325] = (byte)0x1;
+    ((byte *)(this_03))[0x325] = 1;
     pvVar4 = *(void **)(local_18 + 0x40);
     puVar9 = (undefined4 *)ghidra::lib::remove___x28_x29();
     pvVar5 = (void *)*puVar9;
@@ -14599,7 +14599,7 @@ bool TradeEngine::checkPassengers(ghidra::vector * param_1)
   local_18 = pbVar3;
   if (3 < (uint)(*(int *)(iVar7 + 0x40c) - *(int *)(iVar7 + 0x408))) {
     local_4c = local_80;
-    local_80[0] = (byte)0x0;
+    *(byte *)&(local_80[0]) = 0;
     ghidra::str::assign((std::string *)local_80,"no_procgen_passengers",0x15);
     // [seh] local_8 = 0;
     pFVar4 = ghidra::any_singleton();

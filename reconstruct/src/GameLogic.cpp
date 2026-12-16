@@ -69,14 +69,14 @@ GameLogic::GameLogic()
   *(undefined4 *)(pGVar1 + 0x14) = 0;
   *(undefined4 *)(pGVar1 + 0x2c) = 0;
   *(undefined4 *)(pGVar1 + 0x30) = 0xf;
-  pGVar1[0x1c] = (byte)0x0;
+  ((byte *)(pGVar1))[0x1c] = 0;
   *(undefined4 *)(pGVar1 + 0x34) = 0;
   *(undefined4 *)(pGVar1 + 0x38) = 0;
   *(undefined4 *)(pGVar1 + 0x3c) = 0;
   *(undefined4 *)(pGVar1 + 0x40) = 0;
   *(undefined4 *)(pGVar1 + 0x54) = 0;
   *(undefined4 *)(pGVar1 + 0x58) = 0xf;
-  pGVar1[0x44] = (byte)0x0;
+  ((byte *)(pGVar1))[0x44] = 0;
   *(undefined4 *)(pGVar1 + 0x5c) = 0;
   *(undefined4 *)(pGVar1 + 0x60) = 0xffffffff;
   *(undefined4 *)(pGVar1 + 100) = 0;
@@ -934,7 +934,7 @@ LAB_004059d9:
     uStack_44 = 0x405c9d;
     (**(code **)(iVar19 + 0x108))();
     this_01 = Singleton<RoomEditor>::getInstance();
-    this_01[0x278] = (byte)0x0;
+    ((byte *)(this_01))[0x278] = 0;
     *(undefined4 *)(this_01 + 0x280) = 0;
     (this_01)->describeCurrentState();
     pDVar9 = cocos2d::Director::getInstance();
@@ -990,7 +990,7 @@ LAB_004059d9:
       pGVar10 = g_gameData;
     }
     else {
-      g_gameLogic[5] = (byte)0x0;
+      ((byte *)(g_gameLogic))[5] = 0;
     }
   }
   if (((pGVar3[0x71] != (byte)0x0) ||
@@ -1119,7 +1119,7 @@ void GameLogic::shutDownCurrentScenario()
     *(undefined4 *)(iVar1 + 0x374) = 0;
   }
   bVar9 = OISConfiguration::hardwareEnabled != false;
-  pPVar5[0x80] = (byte)0x0;
+  ((byte *)(pPVar5))[0x80] = 0;
   *(undefined4 *)(pPVar5 + 0x1c) = 0xffffffff;
   *(undefined1 **)(pPVar5 + 0x18) = &DAT_bf800000;
   *(undefined4 *)(pPVar5 + 0x10) = 0;
@@ -1134,7 +1134,7 @@ void GameLogic::shutDownCurrentScenario()
     if (HardwareOutput::m_instance == (HardwareOutput *)0x0) {
       this_03 = (HardwareOutput *)operator_new(0x14);
       HardwareOutput::m_instance = this_03;
-      *this_03 = (byte)0x0;
+      *(byte *)(this_03) = 0;
       *(undefined4 *)(this_03 + 4) = 0;
       *(undefined4 *)(this_03 + 8) = 0;
       *(undefined4 *)(this_03 + 0xc) = 0;
@@ -1229,7 +1229,7 @@ void GameLogic::initialiseScenario()
     *(undefined4 *)(pGVar15 + 0x180) = 0x32;
     *(undefined4 *)(pGVar15 + 0x17c) = 0;
   }
-  pGVar15[4] = (byte)0x1;
+  ((byte *)(pGVar15))[4] = 1;
   this_03 = ghidra::any_singleton();
   (this_03)->reset();
   uVar23 = 0;
@@ -1283,7 +1283,7 @@ void GameLogic::initialiseScenario()
   if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
     this_05 = (EmailManager *)operator_new(0x2c);
     ghidra::Singleton<void>::instance = this_05;
-    *this_05 = (byte)0x0;
+    *(byte *)(this_05) = 0;
     *(undefined4 *)(this_05 + 4) = 0;
     *(undefined4 *)(this_05 + 8) = 0;
     *(undefined4 *)(this_05 + 0xc) = 0;
@@ -1359,7 +1359,7 @@ void GameLogic::initialiseScenario()
         this_06 = local_18;
         if (local_18 == (NPCShipManager *)0x0) {
           this_06 = (NPCShipManager *)operator_new(0x20);
-          *this_06 = (byte)0x0;
+          *(byte *)(this_06) = 0;
           *(undefined4 *)(this_06 + 4) = 0;
           *(undefined4 *)(this_06 + 8) = 0;
           *(undefined4 *)(this_06 + 0xc) = 0;
@@ -1658,16 +1658,16 @@ LAB_00406c36:
         bVar6 = *(int *)(iVar25 + 0x158) == 1;
       }
       if ((bVar6) && (pSVar5 == pSVar17)) {
-        pSVar5[0x280] = (byte)0x1;
+        ((byte *)(pSVar5))[0x280] = 1;
         *(undefined1 *)(*(int *)(pGVar16 + 0xd0) + 0x281) = 1;
         goto LAB_00406e2e;
       }
     }
-    pSVar5[0x280] = (byte)0x0;
+    ((byte *)(pSVar5))[0x280] = 0;
     *(undefined1 *)(*(int *)(pGVar16 + 0xd0) + 0x281) = 0;
   }
 LAB_00406e2e:
-  pGVar15[4] = (byte)0x0;
+  ((byte *)(pGVar15))[4] = 0;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -1818,7 +1818,7 @@ void GameLogic::completeSingleplayerScenario(bool param_1)
   bVar3 = hasPassenger();
   pGVar11 = g_gameData;
   if (bVar3) {
-    g_gameData[0x1c7] = (byte)0x1;
+    ((byte *)(g_gameData))[0x1c7] = 1;
   }
   iVar9 = *(int *)(pGVar11 + 0xd0);
   pbVar5 = (std::string *)(iVar9 + 8);
@@ -2475,7 +2475,7 @@ LAB_00407db0:
             }
             if ((local_40 != (int *****)0x0) &&
                (local_4c = *(CargoHold **)(local_4c + (int)local_44), (int)local_40 - 1U < 3)) {
-              local_4c[(int)local_40] = (byte)0x1;
+              ((byte *)(local_4c))[(int)local_40] = 1;
               pGVar16 = g_gameData;
             }
             local_44 = (CargoHold *)((int)local_44 + 4);
@@ -3545,7 +3545,7 @@ LAB_00409519:
     if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
       pEVar13 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar13;
-      *pEVar13 = (byte)0x0;
+      *(byte *)(pEVar13) = 0;
       *(undefined4 *)(pEVar13 + 4) = 0;
       *(undefined4 *)(pEVar13 + 8) = 0;
       *(undefined4 *)(pEVar13 + 0xc) = 0;
@@ -3563,7 +3563,7 @@ LAB_00409519:
     if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
       pEVar13 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar13;
-      *pEVar13 = (byte)0x0;
+      *(byte *)(pEVar13) = 0;
       *(undefined4 *)(pEVar13 + 4) = 0;
       *(undefined4 *)(pEVar13 + 8) = 0;
       *(undefined4 *)(pEVar13 + 0xc) = 0;
@@ -3910,7 +3910,7 @@ LAB_00409c2e:
              (char *****)((*(int *)(param_1 + 0x234) - *(int *)(param_1 + 0x230)) / 0x18));
   }
   if ((param_1[0xf9] != (byte)0x0) && (local_64[0x1c5] == (byte)0x0)) {
-    this_01[0xd0] = (byte)0x0;
+    ((byte *)(this_01))[0xd0] = 0;
   }
   if ((*(int *)(param_1 + 0xe8) == 2) || (param_1[0xf8] != (byte)0x0)) {
     *(undefined1 *)(*(int *)(this_01 + 0x40) + 0x34) = 0;
@@ -3932,7 +3932,7 @@ LAB_00409c2e:
       if (((char *****)local_5c != (char *****)0x0) &&
          (local_44 = *(CargoHold **)((int)pppppcVar27 + (int)local_44),
          (char *)((int)local_5c - 1U) < (char *)0x3)) {
-        local_44[(int)local_5c] = (byte)0x1;
+        ((byte *)(local_44))[(int)local_5c] = 1;
       }
       uVar35 = uVar35 + 1;
       iVar12 = *(int *)(param_1 + 0xfc);
@@ -4203,7 +4203,7 @@ LAB_0040a3be:
             ghidra::Singleton<void>::instance = (FlagManager *)local_44;
             *(undefined4 *)(local_44 + 0x24) = 0;
             *(undefined4 *)(local_44 + 0x28) = 0xf;
-            local_44[0x14] = (byte)0x0;
+            ((byte *)(local_44))[0x14] = 0;
           }
           // [seh] local_8 = CONCAT31(local_8._1_3_,9);
           FlagManager::setFlag();
@@ -4408,7 +4408,7 @@ LAB_0040a9ef:
       ghidra::Singleton<void>::instance = local_50;
       *(undefined4 *)(local_50 + 0x24) = 0;
       *(undefined4 *)(local_50 + 0x28) = 0xf;
-      local_50[0x14] = (byte)0x0;
+      ((byte *)(local_50))[0x14] = 0;
     }
     // [seh] local_8 = 0xffffffff;
     FlagManager::setFlag();
@@ -5548,7 +5548,7 @@ void GameLogic::runServerLogic(float param_1)
   }
   (Singleton<Pather>::instance)->runLogic(unaff_EDI);
   pGVar8 = g_gameLogic;
-  pGVar24[0x62] = (byte)0x0;
+  ((byte *)(pGVar24))[0x62] = 0;
   if (pGVar8[0x72] == (byte)0x0) {
     if (pGVar8[0x70] == (byte)0x0) goto LAB_0040c675;
     pNVar11 = ghidra::any_singleton();
@@ -5567,7 +5567,7 @@ void GameLogic::runServerLogic(float param_1)
     bVar35 = *(int *)pGVar8 == 1;
   }
   if (bVar35) {
-    pGVar24[0x62] = (byte)0x1;
+    ((byte *)(pGVar24))[0x62] = 1;
   }
 LAB_0040c675:
   local_11 = pGVar24[0x62];
@@ -5581,7 +5581,7 @@ LAB_0040c675:
       local_30 = (AnimationFrames **)piVar31[2];
       (this_02)->removeAllShipsInSector((int)local_38);
     }
-    *this_02 = (byte)0x0;
+    *(byte *)(this_02) = 0;
   }
   if (local_11 != (byte)0x0) {
     iVar26 = *(int *)(this_02 + 8);
@@ -5873,7 +5873,7 @@ LAB_0040cd4c:
           }
         }
         if (local_1c[0x11e] != (byte)0x0) {
-          local_1c[0x11e] = (byte)0x0;
+          ((byte *)(local_1c))[0x11e] = 0;
           break;
         }
         cVar10 = (**(code **)(*(int *)pSVar29 + 0x20))();
@@ -6366,7 +6366,7 @@ joined_r0x0040d81a:
       if (*(int *)(pGVar3 + 0xd0) != 0) {
         *(undefined4 *)(*(int *)(pGVar3 + 0xd0) + 0x374) = 0;
       }
-      pPVar9[0x80] = (byte)0x0;
+      ((byte *)(pPVar9))[0x80] = 0;
       *(undefined4 *)(pPVar9 + 0x1c) = 0xffffffff;
       *(undefined1 **)(pPVar9 + 0x18) = &DAT_bf800000;
       *(undefined4 *)(pPVar9 + 0x10) = 0;
@@ -7067,7 +7067,7 @@ void GameLogic::switchPlayerShipTo(Ship * param_1)
   pSVar7 = *(ShipBehaviour **)(param_1 + 0x44);
   *(undefined4 *)(param_1 + 0xf8) = 2;
   *(undefined2 *)(param_1 + 0x280) = 0;
-  param_1[0x234] = (byte)0x1;
+  ((byte *)(param_1))[0x234] = 1;
   if (pSVar7 != (ShipBehaviour *)0x0) {
     (pSVar7)->~ShipBehaviour();
     operator_delete(pSVar7,(nothrow_t *)0x164);
@@ -8904,7 +8904,7 @@ void GameLogic::skipIntroSequence()
   // [seh] local_10 = ExceptionList;
   // [cookie] fVar5 = (float)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  g_gameLogic[5] = (byte)0x0;
+  ((byte *)(g_gameLogic))[5] = 0;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
     pPVar6 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
@@ -8960,7 +8960,7 @@ void GameLogic::skipIntroSequence()
     (*(BaseLight **)(iVar7 + 0x9c))->setIntensity(*(float *)(iVar7 + 0x40));
   }
   ghidra::any_singleton();
-  g_gameLogic[0x78] = (byte)0x0;
+  ((byte *)(g_gameLogic))[0x78] = 0;
   // [seh] ExceptionList = local_10;
   return;
 }

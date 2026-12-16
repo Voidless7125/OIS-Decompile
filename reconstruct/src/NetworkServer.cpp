@@ -3267,7 +3267,7 @@ LAB_004278a7:
           pGVar10 = g_gameLogic;
           *(undefined4 *)((char *)this_ + 0x1c) = 3;
           local_6c = 0;
-          pGVar10[0x62] = (byte)0x1;
+          ((byte *)(pGVar10))[0x62] = 1;
           iVar15 = *(int *)((char *)this_ + 0x3c);
           if (*(int *)((char *)this_ + 0x40) - iVar15 >> 2 != 0) {
             do {

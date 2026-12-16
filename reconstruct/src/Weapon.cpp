@@ -314,7 +314,7 @@ bool Weapon::canFire()
     if ((WVar1 == (byte)0x0) && (*(float *)((char *)this + 0x3c0) == -1.0)) {
       return false;
     }
-    WVar1 = (byte)0x1;
+    *(byte *)&WVar1 = 1;
   }
   return (bool)WVar1;
 }
@@ -677,7 +677,7 @@ LAB_0051d8ec:
         if (*(Ship *)(pWVar20 + 0x3dc) == (byte)0x0) {
           debugPrint("AI","%s: regained contact with my target, %s");
           iVar12 = *(int *)(pWVar20 + 0x38c);
-          *(Ship *)(pWVar20 + 0x3dc) = (byte)0x1;
+          *(byte *)(pWVar20 + 0x3dc) = 1;
         }
         puVar4 = (undefined4 *)(iVar12 + 0xf8);
         if (iVar12 == 0) {
@@ -725,7 +725,7 @@ LAB_0051d8ec:
       }
       else if (*(Ship *)(pWVar20 + 0x3dc) != (byte)0x0) {
         debugPrint("AI","%s: Lost contact with my target, %s");
-        *(Ship *)(pWVar20 + 0x3dc) = (byte)0x0;
+        *(byte *)(pWVar20 + 0x3dc) = 0;
       }
     }
     // [seh] local_8 = 0xffffffff;
@@ -773,7 +773,7 @@ LAB_0051d8ec:
       ghidra::str::assign((std::string *)&stack0xffffff48,"",0);
       local_68 = local_d0;
       // [seh] local_8 = 10;
-      local_d0[0] = (byte)0x0;
+      *(byte *)&(local_d0[0]) = 0;
       uStack_dc = 0x51dcca;
       ghidra::str::assign((std::string *)local_d0,"hit_by_torp",0xb);
       // [seh] local_8 = CONCAT31(local_8._1_3_,0xb);

@@ -244,7 +244,7 @@ void EmailManager::sendEmail(CommsData * param_1, Email * param_2)
   EmailManager *local_8;
   
   if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) == '\0') {
-    param_2[0x65] = (byte)0x1;
+    ((byte *)(param_2))[0x65] = 1;
     local_8 = this;
     local_8 = (EmailManager *)operator_new(0xa0);
     pAVar4 = (AnimationFrames *)new ((void *)((EmailInstance *)local_8)) EmailInstance();

@@ -422,14 +422,14 @@ void ShipBehaviour::configureShipDesires()
         new ((void *)(pAVar4)) AIDesire(4);
         *(undefined ***)pAVar4 = AIPiracy::vftable;
         *(undefined4 *)(pAVar4 + 0x30) = 0;
-        pAVar4[0x3c] = (byte)0x0;
-        pAVar4[0x3e] = (byte)0x0;
+        ((byte *)(pAVar4))[0x3c] = 0;
+        ((byte *)(pAVar4))[0x3e] = 0;
         *(undefined4 *)(pAVar4 + 0x48) = 0;
         *(undefined4 *)(pAVar4 + 0x50) = 0;
         *(undefined4 *)(pAVar4 + 0x54) = 0;
         *(undefined4 *)(pAVar4 + 0x58) = 0;
         // [seh] local_8 = 0xffffffff;
-        pAVar4[0x2c] = (byte)0x1;
+        ((byte *)(pAVar4))[0x2c] = 1;
         local_14 = (AITravel *)pAVar4;
         ghidra::lib::vector__push_back((ghidra::vector *)this_00,(UIText **)&local_14);
         pAVar4 = (AIDesire *)operator_new(0x3c);
@@ -535,11 +535,11 @@ void ShipBehaviour::configureShipDesires()
         *(undefined4 *)(pAVar4 + 0x34) = 0;
         *(undefined4 *)(pAVar4 + 0x38) = 0;
         *(undefined4 *)(pAVar4 + 0x3c) = 0;
-        pAVar4[0x40] = (byte)0x0;
+        ((byte *)(pAVar4))[0x40] = 0;
         *(undefined4 *)(pAVar4 + 0x44) = 0x41f00000;
         *(undefined4 *)(pAVar4 + 0x58) = 0;
         *(undefined4 *)(pAVar4 + 0x5c) = 0xf;
-        pAVar4[0x48] = (byte)0x0;
+        ((byte *)(pAVar4))[0x48] = 0;
         *(undefined4 *)(pAVar4 + 100) = 0;
       }
       // [seh] local_8 = 0xffffffff;
@@ -2379,7 +2379,7 @@ LAB_00505f77:
                     *(float *)(local_6c + 0x14) = fVar23;
                     *(float *)(pSVar17 + 0x10) = 0.0;
                     *(float *)(pSVar17 + 0x14) = 2.10195e-44;
-                    *pSVar17 = (byte)0x0;
+                    *(byte *)(pSVar17) = 0;
                   }
                   pDVar21 = pDVar21 + 0x24;
                   *(ShipBehaviour *)(local_6c + 0x18) = pSVar17[0x18];

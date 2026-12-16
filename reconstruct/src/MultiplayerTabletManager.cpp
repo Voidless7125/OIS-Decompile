@@ -16,7 +16,7 @@ void MultiplayerTabletManager::render(TabletScreenType param_1)
   if (0xf < *(uint *)((char *)this + 0x38)) {
     pMVar1 = *(MultiplayerTabletManager **)((char *)this + 0x24);
   }
-  *pMVar1 = (byte)0x0;
+  *(byte *)(pMVar1) = 0;
   if (param_1 == 4) {
     renderStatus();
     return;

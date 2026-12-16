@@ -82,7 +82,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
           *(int *)pUVar4 = iVar5;
           if (iVar5 < 0x41) {
             *(int *)pUVar4 = 0x40;
-            *pUVar6 = (byte)0x1;
+            *(byte *)(pUVar6) = 1;
           }
         }
         else {
@@ -90,7 +90,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
           *(int *)pUVar4 = iVar5;
           if (0xfe < iVar5) {
             *(int *)pUVar4 = 0xff;
-            *pUVar6 = (byte)0x0;
+            *(byte *)(pUVar6) = 0;
           }
         }
         pUVar6 = pUVar6 + 1;

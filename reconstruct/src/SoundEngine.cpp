@@ -369,7 +369,7 @@ void SoundEngine::playNewTrack()
   if (*(int *)(local_34 + 100) != 0) {
     FMOD::ChannelControl::stop();
   }
-  pSVar15[0x44] = (byte)0x1;
+  ((byte *)(pSVar15))[0x44] = 1;
   uVar13 = *(int *)((char *)this + 0x50) - (int)*(undefined4 **)this_00 >> 2;
   if (uVar13 < 2) {
     uVar7 = **(undefined4 **)this_00;
@@ -522,7 +522,7 @@ void SoundEngine::runLogic(float param_1)
     if (0xf < *(uint *)((char *)this + 0x20)) {
       pSVar7 = *(SoundEngine **)pSVar7;
     }
-    *pSVar7 = (byte)0x0;
+    *(byte *)(pSVar7) = 0;
   }
   else {
     local_1c = 0;
@@ -588,7 +588,7 @@ void SoundEngine::runLogic(float param_1)
     if (0xf < *(uint *)((char *)this + 0x20)) {
       pSVar7 = *(SoundEngine **)((char *)this + 0xc);
     }
-    *pSVar7 = (byte)0x0;
+    *(byte *)(pSVar7) = 0;
     uVar16 = 0;
     pbVar6 = local_2c[0];
     uVar18 = local_18;

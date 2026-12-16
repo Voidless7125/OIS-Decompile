@@ -84,7 +84,7 @@ void Screen_RTComms::configure()
     *(undefined ***)pCVar4 = CommsManager::vftable;
     *(undefined4 *)(pCVar4 + 4) = 0x50;
     *(undefined4 *)(pCVar4 + 8) = 0x28;
-    pCVar4[0xc] = (byte)0x0;
+    ((byte *)(pCVar4))[0xc] = 0;
     *(undefined4 *)(pCVar4 + 0x14) = 0;
     *(undefined4 *)(pCVar4 + 0x18) = 0;
     *(undefined4 *)(pCVar4 + 0x1c) = 0;
@@ -127,14 +127,14 @@ void Screen_RTComms::configure()
     *(undefined ***)pCVar4 = CommsManager::vftable;
     *(undefined4 *)(pCVar4 + 4) = 0x50;
     *(undefined4 *)(pCVar4 + 8) = 0x28;
-    pCVar4[0xc] = (byte)0x0;
+    ((byte *)(pCVar4))[0xc] = 0;
     *(undefined4 *)(pCVar4 + 0x14) = 0;
     *(undefined4 *)(pCVar4 + 0x18) = 0;
     *(undefined4 *)(pCVar4 + 0x1c) = 0;
   }
   *(undefined4 *)(pCVar4 + 4) = *(undefined4 *)((char *)this + 0x14);
   *(undefined4 *)(pCVar4 + 8) = *(undefined4 *)((char *)this + 0x18);
-  pCVar4[0xc] = (byte)0x1;
+  ((byte *)(pCVar4))[0xc] = 1;
   (local_1b4)->~Widget();
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -168,7 +168,7 @@ void Screen_RTComms::update(float param_1)
       pCVar3 = ghidra::any_singleton();
       if (pCVar3[0xc] != (byte)0x0) {
         pCVar3 = ghidra::any_singleton();
-        pCVar3[0xc] = (byte)0x0;
+        ((byte *)(pCVar3))[0xc] = 0;
         (**(code **)(*(int *)this + 0xc))();
       }
       if (*(int *)((char *)this + 0xc) == 0) {
@@ -229,7 +229,7 @@ bool Screen_RTComms::onKeyReleased(KeyCode param_1, Event * param_2)
     *(undefined ***)pCVar1 = CommsManager::vftable;
     *(undefined4 *)(pCVar1 + 4) = 0x50;
     *(undefined4 *)(pCVar1 + 8) = 0x28;
-    pCVar1[0xc] = (byte)0x0;
+    ((byte *)(pCVar1))[0xc] = 0;
     *(undefined4 *)(pCVar1 + 0x14) = 0;
     *(undefined4 *)(pCVar1 + 0x18) = 0;
     *(undefined4 *)(pCVar1 + 0x1c) = 0;
@@ -279,7 +279,7 @@ void Screen_RTComms::render()
     *(undefined ***)pCVar4 = CommsManager::vftable;
     *(undefined4 *)(pCVar4 + 4) = 0x50;
     *(undefined4 *)(pCVar4 + 8) = 0x28;
-    pCVar4[0xc] = (byte)0x0;
+    ((byte *)(pCVar4))[0xc] = 0;
     *(undefined4 *)(pCVar4 + 0x14) = 0;
     *(undefined4 *)(pCVar4 + 0x18) = 0;
     *(undefined4 *)(pCVar4 + 0x1c) = 0;

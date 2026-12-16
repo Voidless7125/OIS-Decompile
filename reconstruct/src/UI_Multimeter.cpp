@@ -204,7 +204,7 @@ void UI_Multimeter::specialDataCheckFunction(float param_1)
     *(float *)((char *)this + 0x43c) = fVar6;
   }
   else {
-    pSVar1[0x1d] = (byte)0x0;
+    ((byte *)(pSVar1))[0x1d] = 0;
     fVar6 = *(float *)((char *)this + 0x440);
   }
   fVar7 = *(float *)((char *)this + 0x43c);

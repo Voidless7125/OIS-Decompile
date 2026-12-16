@@ -755,7 +755,7 @@ LAB_0052eae3:
           pSVar17 = *(Ship **)(g_gameData + 0xd0);
           pPVar8 = ghidra::any_singleton();
           boardMooredStructure(pPVar8,pSVar17);
-          g_gameData[0xd4] = (byte)0x43;
+          ((byte *)(g_gameData))[0xd4] = 67;
           *(undefined4 *)((char *)this + 0x2a4) = 0;
         }
         else if (iVar12 == 6) {
@@ -781,10 +781,10 @@ LAB_0052eae3:
           debugPrint("WORLD","Switching to main scenario now; tutorial done.");
           ghidra::str::assign((std::string *)(g_gameData + 0xb4),"objectsinspace",0xe);
           pGVar2 = g_gameLogic;
-          g_gameLogic[0x1c5] = (byte)0x0;
-          pGVar2[0xa4] = (byte)0x0;
+          ((byte *)(g_gameLogic))[0x1c5] = 0;
+          ((byte *)(pGVar2))[0xa4] = 0;
           *(undefined2 *)(pGVar2 + 0x71) = 0x100;
-          pGVar2[0x70] = (byte)0x0;
+          ((byte *)(pGVar2))[0x70] = 0;
           ghidra::any_singleton();
           (this_06)->resetGame();
           *(undefined4 *)((char *)this + 0x2a4) = 0;
@@ -850,10 +850,10 @@ LAB_0052eae3:
               }
               (pGVar2)->setStartLocation(1);
               *(undefined2 *)(pGVar2 + 0x11b) = 0x100;
-              pGVar2[0x11d] = (byte)0x0;
+              ((byte *)(pGVar2))[0x11d] = 0;
               *(undefined2 *)(pGVar2 + 0x118) = 0;
-              pGVar2[0x11a] = (byte)0x0;
-              pGVar2[0xa4] = (byte)0x0;
+              ((byte *)(pGVar2))[0x11a] = 0;
+              ((byte *)(pGVar2))[0xa4] = 0;
             }
             else {
               if (iVar12 != 10) goto LAB_0052e9bc;
@@ -976,14 +976,14 @@ void PresentationInterface::update(float param_1)
       pMVar10 = extraout_ECX_00;
     }
     (pMVar10)->resetGame();
-    g_gameLogic[0x73] = (byte)0x0;
+    ((byte *)(g_gameLogic))[0x73] = 0;
     *(undefined4 *)((char *)this + 0x294) = 0;
     *(undefined4 *)((char *)this + 0x29c) = 3;
     // [seh] ExceptionList = local_10;
     return;
   }
   if (g_gameLogic[0x1c6] != (byte)0x0) {
-    g_gameLogic[0x1c6] = (byte)0x0;
+    ((byte *)(g_gameLogic))[0x1c6] = 0;
     ghidra::any_singleton();
     (this_00)->resetGame();
     PresentationData::m_mapZoomLevel = 2;
@@ -1968,12 +1968,12 @@ void PresentationInterface::quitToMenu()
   iVar4 = -1;
   SVar3 = 8;
   *(undefined4 *)(g_gameLogic + 100) = 0;
-  pGVar1[0x1c5] = (byte)0x0;
-  pGVar1[0xa4] = (byte)0x0;
+  ((byte *)(pGVar1))[0x1c5] = 0;
+  ((byte *)(pGVar1))[0xa4] = 0;
   pSVar2 = *(Ship **)(g_gameData + 0xd0);
   this_00 = ghidra::any_singleton();
   (this_00)->playSound(pSVar2, SVar3, iVar4);
-  g_gameLogic[0x73] = (byte)0x1;
+  ((byte *)(g_gameLogic))[0x73] = 1;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
     this_01 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
@@ -2067,11 +2067,11 @@ void PresentationInterface::onKeyReleased(KeyCode param_1, Event * param_2)
                 (iVar10 = *(int *)(*(int *)(this_01 + *(int *)(this_01 + 0x388) * 4 + 0x624) + 0x180
                                   ), iVar10 == 0)) || (*(char *)(iVar10 + 0x59) == '\0')) {
               if (g_gameLogic[0x73] != (byte)0x0) {
-                g_gameLogic[0x73] = (byte)0x0;
+                ((byte *)(g_gameLogic))[0x73] = 0;
               }
             }
             else if (g_gameLogic[0x73] == (byte)0x0) {
-              g_gameLogic[0x73] = (byte)0x1;
+              ((byte *)(g_gameLogic))[0x73] = 1;
             }
             (this_01)->resetScreen(extraout_CL);
             setTabletScreen(this,*(int *)(this_01 + 0x388));
@@ -2087,11 +2087,11 @@ void PresentationInterface::onKeyReleased(KeyCode param_1, Event * param_2)
                 (iVar10 = *(int *)(*(int *)(this_00 + *(int *)(this_00 + 0x388) * 4 + 0x624) + 0x180
                                   ), iVar10 == 0)) || (*(char *)(iVar10 + 0x59) == '\0')) {
               if (g_gameLogic[0x73] != (byte)0x0) {
-                g_gameLogic[0x73] = (byte)0x0;
+                ((byte *)(g_gameLogic))[0x73] = 0;
               }
             }
             else if (g_gameLogic[0x73] == (byte)0x0) {
-              g_gameLogic[0x73] = (byte)0x1;
+              ((byte *)(g_gameLogic))[0x73] = 1;
             }
             (this_00)->resetScreen(extraout_CL_00);
             bVar3 = tabletActive();
@@ -2357,10 +2357,10 @@ void PresentationInterface::setTabletScreen(int param_1)
   iVar1 = *(int *)(*(int *)(*(int *)((char *)this + 0x3a0) + 0x624 +
                            *(int *)(*(int *)((char *)this + 0x3a0) + 0x388) * 4) + 0x180);
   if ((iVar1 != 0) && (*(char *)(iVar1 + 0x59) != '\0')) {
-    g_gameLogic[0x73] = (byte)0x1;
+    ((byte *)(g_gameLogic))[0x73] = 1;
     return;
   }
-  g_gameLogic[0x73] = (byte)0x0;
+  ((byte *)(g_gameLogic))[0x73] = 0;
   return;
 }
 
@@ -2380,7 +2380,7 @@ void PresentationInterface::hideTablet(bool param_1)
   if ((!param_1) && (pTVar2 = ghidra::any_singleton(), *(int *)(pTVar2 + 0x20) != 0)) {
     return;
   }
-  g_gameLogic[0x73] = (byte)0x0;
+  ((byte *)(g_gameLogic))[0x73] = 0;
   (*(RoomObject **)((char *)this + 0x3a0))->movePosition();
   pGVar5 = g_gameData;
   iVar1 = *(int *)(*(Room **)((char *)this + 0x2d4) + 0x3c);
@@ -2398,7 +2398,7 @@ void PresentationInterface::hideTablet(bool param_1)
     pGVar5 = g_gameData;
     *(ScreenInterface **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x224) + 0x58) = pSVar3;
   }
-  g_gameLogic[0x73] = (byte)0x0;
+  ((byte *)(g_gameLogic))[0x73] = 0;
   iVar1 = *(int *)(*(int *)(pGVar5 + 0xd0) + 0x224);
   if (*(int **)(iVar1 + 0x34) != (int *)0x0) {
     (**(code **)(**(int **)(iVar1 + 0x34) + 0x138))(1);
@@ -2440,7 +2440,7 @@ void PresentationInterface::hideTabletInstantly()
   *(undefined1 *)(*(int *)((char *)this + 0x3a0) + 0x34c) = 0;
   (*(RoomObject **)((char *)this + 0x3a0))->resetPosition();
   pGVar5 = g_gameData;
-  g_gameLogic[0x73] = (byte)0x0;
+  ((byte *)(g_gameLogic))[0x73] = 0;
   iVar1 = *(int *)(pGVar5 + 0xd0);
   if (iVar1 != 0) {
     iVar2 = *(int *)(*(Room **)((char *)this + 0x2d4) + 0x3c);
@@ -2587,11 +2587,11 @@ LAB_00531156:
     if (*(char *)(*(int *)(*(int *)(this_00 + *(int *)(this_00 + 0x388) * 4 + 0x624) + 0x180) + 0x59
                  ) == '\0') {
       if (g_gameLogic[0x73] != (byte)0x0) {
-        g_gameLogic[0x73] = (byte)0x0;
+        ((byte *)(g_gameLogic))[0x73] = 0;
       }
     }
     else if (g_gameLogic[0x73] == (byte)0x0) {
-      g_gameLogic[0x73] = (byte)0x1;
+      ((byte *)(g_gameLogic))[0x73] = 1;
     }
   }
 LAB_005311bb:
@@ -2618,10 +2618,10 @@ void PresentationInterface::setMessageFocus(RoomObject * param_1)
     do {
       pRVar1 = *(RoomObject **)(*(int *)(iVar2 + 0x90) + uVar3 * 4);
       if (pRVar1 == param_1) {
-        pRVar1[9] = (byte)0x1;
+        ((byte *)(pRVar1))[9] = 1;
       }
       else if (*(int *)(pRVar1 + 0x3c) == 4) {
-        pRVar1[9] = (byte)0x0;
+        ((byte *)(pRVar1))[9] = 0;
       }
       iVar2 = *(int *)((char *)this + 0x2d4);
       uVar3 = uVar3 + 1;
@@ -2727,11 +2727,11 @@ LAB_005314ec:
               if (*(char *)(*(int *)(*(int *)(this_00 + *(int *)(this_00 + 0x388) * 4 + 0x624) +
                                     0x180) + 0x59) == '\0') {
                 if (g_gameLogic[0x73] != (byte)0x0) {
-                  g_gameLogic[0x73] = (byte)0x0;
+                  ((byte *)(g_gameLogic))[0x73] = 0;
                 }
               }
               else if (g_gameLogic[0x73] == (byte)0x0) {
-                g_gameLogic[0x73] = (byte)0x1;
+                ((byte *)(g_gameLogic))[0x73] = 1;
               }
             }
             iVar2 = *(int *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0x90) + local_c * 4);
@@ -3180,7 +3180,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
       (**(code **)(**(int **)((char *)this + 0x354) + 4))();
     }
     if (g_gameLogic[0x1c6] != (byte)0x0) {
-      g_gameLogic[0x1c6] = (byte)0x0;
+      ((byte *)(g_gameLogic))[0x1c6] = 0;
       ghidra::any_singleton();
       (this_03)->resetGame();
       PresentationData::m_mapZoomLevel = 2;
@@ -4689,7 +4689,7 @@ bool PresentationInterface::talkToCharacter(undefined4 param_2, char * param_3)
       pGVar3 = GameData::getCharacter();
       *(GameCharacter **)(this_00 + 0x10) = pGVar3;
       if (*(int *)(this_00 + 0x20) != 0) {
-        this_00[0x18] = (byte)0x1;
+        ((byte *)(this_00))[0x18] = 1;
         (this_00)->setElement(0);
         *(undefined4 *)(this_00 + 0x24) = 0;
         *(undefined4 *)(this_00 + 4) = 0;

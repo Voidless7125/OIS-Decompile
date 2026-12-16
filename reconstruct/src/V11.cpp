@@ -1100,7 +1100,7 @@ LAB_004c8bf7:
   }
   pGVar3 = g_gameData;
   *(undefined4 *)(this_00 + 100) = 1;
-  this_00[0x234] = (byte)0x1;
+  ((byte *)(this_00))[0x234] = 1;
   *(Ship **)(pGVar3 + 0xd0) = this_00;
   ShipData::currentlyBoardedShip = *(Ship **)(this_00 + 0x178);
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {

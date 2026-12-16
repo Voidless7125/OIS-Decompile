@@ -756,7 +756,7 @@ LAB_00508a9e:
     if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
       pEVar15 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar15;
-      *pEVar15 = (byte)0x0;
+      *(byte *)(pEVar15) = 0;
       *(undefined4 *)(pEVar15 + 4) = 0;
       *(undefined4 *)(pEVar15 + 8) = 0;
       *(undefined4 *)(pEVar15 + 0xc) = 0;

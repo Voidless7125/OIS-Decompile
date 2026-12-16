@@ -89,7 +89,7 @@ int CommsData::getDraftCount()
     if (pEVar4 == (EmailManager *)0x0) {
       pEVar4 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar4;
-      *pEVar4 = (byte)0x0;
+      *(byte *)(pEVar4) = 0;
       *(undefined4 *)(pEVar4 + 4) = 0;
       *(undefined4 *)(pEVar4 + 8) = 0;
       *(undefined4 *)(pEVar4 + 0xc) = 0;
@@ -108,7 +108,7 @@ int CommsData::getDraftCount()
     if (pEVar4 == (EmailManager *)0x0) {
       pEVar4 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar4;
-      *pEVar4 = (byte)0x0;
+      *(byte *)(pEVar4) = 0;
       *(undefined4 *)(pEVar4 + 4) = 0;
       *(undefined4 *)(pEVar4 + 8) = 0;
       *(undefined4 *)(pEVar4 + 0xc) = 0;

@@ -1777,7 +1777,7 @@ LAB_0053c477:
     if (0xf < *(uint *)((char *)this + 0xdc)) {
       pRVar13 = *(RoomObject **)pRVar13;
     }
-    *pRVar13 = (byte)0x0;
+    *(byte *)(pRVar13) = 0;
   }
   bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
   if (bVar2) {
@@ -2011,11 +2011,11 @@ void RoomObject::switchToScreen(int param_1)
     if (*(char *)(*(int *)(*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) + 0x180) + 0x59) ==
         '\0') {
       if (g_gameLogic[0x73] != (byte)0x0) {
-        g_gameLogic[0x73] = (byte)0x0;
+        ((byte *)(g_gameLogic))[0x73] = 0;
       }
     }
     else if (g_gameLogic[0x73] == (byte)0x0) {
-      g_gameLogic[0x73] = (byte)0x1;
+      ((byte *)(g_gameLogic))[0x73] = 1;
       return;
     }
   }
@@ -2643,7 +2643,7 @@ void RoomObject::movePosition()
       pSVar2 = ghidra::any_singleton();
       (pSVar2)->playSound(pSVar3, SVar8, iVar9);
     }
-    RVar6 = (byte)0x1;
+    *(byte *)&RVar6 = 1;
   }
   else {
     SVar8 = *(Sound *)((char *)this + 0x330);
@@ -2656,7 +2656,7 @@ void RoomObject::movePosition()
       pSVar2 = ghidra::any_singleton();
       (pSVar2)->playSound(pSVar3, SVar8, iVar9);
     }
-    RVar6 = (byte)0x0;
+    *(byte *)&RVar6 = 0;
   }
   *(undefined8 *)((char *)this + 800) = *(undefined8 *)((char *)this + 0x2f0);
   *(undefined4 *)((char *)this + 0x328) = *(undefined4 *)((char *)this + 0x2f8);
@@ -2798,11 +2798,11 @@ void RoomObject::recheckTabs()
           (iVar4 = *(int *)(*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) + 0x180), iVar4 == 0
           )) || (*(char *)(iVar4 + 0x59) == '\0')) {
         if (g_gameLogic[0x73] != (byte)0x0) {
-          g_gameLogic[0x73] = (byte)0x0;
+          ((byte *)(g_gameLogic))[0x73] = 0;
         }
       }
       else if (g_gameLogic[0x73] == (byte)0x0) {
-        g_gameLogic[0x73] = (byte)0x1;
+        ((byte *)(g_gameLogic))[0x73] = 1;
       }
       pPVar2 = ghidra::any_singleton();
       iVar4 = *(int *)(pPVar2 + 0x34c);

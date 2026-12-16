@@ -832,7 +832,7 @@ void TextEngine::renderList()
     }
   }
   iVar6 = uVar5 + uVar7;
-  TVar2 = (byte)0x0;
+  *(byte *)&TVar2 = 0;
   local_30 = iVar6;
   if (((char *)this)[0xc0] != (byte)0x0) {
     addLinef(this_00,(char *)this);

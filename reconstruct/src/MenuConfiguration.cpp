@@ -71,13 +71,13 @@ void MenuConfiguration::configureMenus()
   pMVar11 = (Menu *)operator_new(0x378);
   local_5c = local_9c;
   local_14 = 0;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x529629;
   local_54 = (MetaGameAction *)pMVar11;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 1;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign((std::string *)local_b4,"",0);
   local_14._0_1_ = 2;
   ghidra::str::assign((std::string *)&stack0xffffff30,"",0);
@@ -130,13 +130,13 @@ LAB_00529723:
   pMVar13 = (MenuItem *)operator_new(0x68);
   local_5c = local_9c;
   local_14 = 4;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x52976b;
   local_54 = (MetaGameAction *)pMVar13;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 5;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign
             ((std::string *)local_b4,"selectscenario=objectsinspace,selectsaveslot=0,menu=1",0x35
             );
@@ -159,13 +159,13 @@ LAB_00529723:
   pMVar13 = (MenuItem *)operator_new(0x68);
   local_5c = local_9c;
   local_14 = 7;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x52982d;
   local_54 = (MetaGameAction *)pMVar13;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 8;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign((std::string *)local_b4,"menu=2",6);
   local_14._0_1_ = 9;
   local_cc[0] = (std::string)0x0;
@@ -185,13 +185,13 @@ LAB_00529723:
   pMVar13 = (MenuItem *)operator_new(0x68);
   local_5c = local_9c;
   local_14 = 10;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x5298e7;
   local_54 = (MetaGameAction *)pMVar13;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 0xb;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign((std::string *)local_b4,"menu=3",6);
   local_14._0_1_ = 0xc;
   local_cc[0] = (std::string)0x0;
@@ -211,13 +211,13 @@ LAB_00529723:
   pMVar13 = (MenuItem *)operator_new(0x68);
   local_5c = local_9c;
   local_14 = 0xd;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x5299a1;
   local_54 = (MetaGameAction *)pMVar13;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 0xe;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign((std::string *)local_b4,"menu=7",6);
   local_14._0_1_ = 0xf;
   local_cc[0] = (std::string)0x0;
@@ -237,13 +237,13 @@ LAB_00529723:
   pMVar13 = (MenuItem *)operator_new(0x68);
   local_5c = local_9c;
   local_14 = 0x10;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x529a5b;
   local_54 = (MetaGameAction *)pMVar13;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 0x11;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign((std::string *)local_b4,"menu=8",6);
   local_14._0_1_ = 0x12;
   local_cc[0] = (std::string)0x0;
@@ -263,13 +263,13 @@ LAB_00529723:
   pMVar13 = (MenuItem *)operator_new(0x68);
   local_5c = local_9c;
   local_14 = 0x13;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x529b15;
   local_54 = (MetaGameAction *)pMVar13;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 0x14;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign((std::string *)local_b4,"menu=4",6);
   local_14._0_1_ = 0x15;
   local_cc[0] = (std::string)0x0;
@@ -289,13 +289,13 @@ LAB_00529723:
   pMVar13 = (MenuItem *)operator_new(0x68);
   local_5c = local_9c;
   local_14 = 0x16;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x529bcf;
   local_54 = (MetaGameAction *)pMVar13;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 0x17;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign((std::string *)local_b4,"menu=5",6);
   local_14._0_1_ = 0x18;
   local_cc[0] = (std::string)0x0;
@@ -315,13 +315,13 @@ LAB_00529723:
   pMVar13 = (MenuItem *)operator_new(0x68);
   local_5c = local_9c;
   local_14 = 0x19;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x529c89;
   local_54 = (MetaGameAction *)pMVar13;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 0x1a;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign((std::string *)local_b4,"menu=6",6);
   local_14._0_1_ = 0x1b;
   local_cc[0] = (std::string)0x0;
@@ -361,13 +361,13 @@ LAB_00529723:
   pMVar11 = (Menu *)operator_new(0x378);
   local_5c = local_9c;
   local_14 = 0x1c;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x529d9c;
   local_54 = (MetaGameAction *)pMVar11;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 0x1d;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign((std::string *)local_b4,"",0);
   local_14._0_1_ = 0x1e;
   ghidra::str::assign((std::string *)&stack0xffffff30,"Story",5);
@@ -454,13 +454,13 @@ LAB_00529723:
   pMVar11 = (Menu *)operator_new(0x378);
   local_5c = local_9c;
   local_14 = 0x22;
-  local_9c[0] = (byte)0x0;
+  *(byte *)&(local_9c[0]) = 0;
   uStack_a8 = 0x529fb1;
   local_54 = (MetaGameAction *)pMVar11;
   ghidra::str::assign((std::string *)local_9c,"",0);
   local_60 = local_b4;
   local_14._0_1_ = 0x23;
-  local_b4[0] = (byte)0x0;
+  *(byte *)&(local_b4[0]) = 0;
   ghidra::str::assign((std::string *)local_b4,"",0);
   local_14._0_1_ = 0x24;
   ghidra::str::assign((std::string *)&stack0xffffff30,"Scenarios",9);
@@ -546,7 +546,7 @@ LAB_00529723:
       local_54 = local_9c;
       pcVar5 = (&PTR_s_Testing_005e1d84)[local_70];
       local_64 = (MetaGameAction *)(pcVar5 + 1);
-      local_9c[0] = (byte)0x0;
+      *(byte *)&(local_9c[0]) = 0;
       pcVar17 = pcVar5;
       do {
         cVar1 = *pcVar17;
@@ -556,7 +556,7 @@ LAB_00529723:
       ghidra::str::assign((std::string *)local_9c,pcVar5,(int)pcVar17 - (int)local_64);
       local_5c = (MetaGameAction *)local_b4;
       local_14._0_1_ = 0x28;
-      local_b4[0] = (byte)0x0;
+      *(byte *)&(local_b4[0]) = 0;
       ghidra::str::assign((std::string *)local_b4,"",0);
       local_14._0_1_ = 0x29;
       pcVar5 = (&PTR_s_Testing_005e1d84)[local_70];
@@ -630,7 +630,7 @@ LAB_00529723:
           local_60 = (MenuItem *)operator_new(0x68);
           local_54 = local_9c;
           local_14 = 0x2c;
-          local_9c[0] = (byte)0x0;
+          *(byte *)&(local_9c[0]) = 0;
           uStack_a8 = 0x52a3a1;
           ghidra::str::assign((std::string *)local_9c,"",0);
           local_14._0_1_ = 0x2d;
@@ -689,12 +689,12 @@ LAB_00529723:
       pMVar11 = (Menu *)operator_new(0x378);
       local_54 = local_9c;
       local_14 = 0x2f;
-      local_9c[0] = (byte)0x0;
+      *(byte *)&(local_9c[0]) = 0;
       uStack_a8 = 0x52a4e8;
       ghidra::str::assign((std::string *)local_9c,"",0);
       local_5c = (MetaGameAction *)local_b4;
       local_14._0_1_ = 0x30;
-      local_b4[0] = (byte)0x0;
+      *(byte *)&(local_b4[0]) = 0;
       ghidra::str::assign((std::string *)local_b4,"",0);
       local_14._0_1_ = 0x31;
       ghidra::str::assign((std::string *)&stack0xffffff30,"LAN",3);
@@ -1020,7 +1020,7 @@ void MenuConfiguration::updateWithSaveSlots(Menu * param_1)
       pMVar4 = (MenuItem *)operator_new(0x68);
       if (pSVar3 == (SaveMetaData *)0x0) {
         // [seh] local_8 = 3;
-        local_50[0] = (byte)0x0;
+        *(byte *)&(local_50[0]) = 0;
         uStack_5c = 0x52af54;
         ghidra::str::assign((std::string *)local_50,"",0);
         // [seh] local_8._0_1_ = 4;
@@ -1034,7 +1034,7 @@ void MenuConfiguration::updateWithSaveSlots(Menu * param_1)
       else {
         local_18 = local_50;
         // [seh] local_8 = 0;
-        local_50[0] = (byte)0x0;
+        *(byte *)&(local_50[0]) = 0;
         uStack_5c = 0x52aedc;
         local_14 = pMVar4;
         ghidra::str::assign((std::string *)local_50,"",0);
@@ -1053,7 +1053,7 @@ void MenuConfiguration::updateWithSaveSlots(Menu * param_1)
     else {
       pMVar4 = (MenuItem *)operator_new(0x68);
       // [seh] local_8 = 6;
-      local_50[0] = (byte)0x0;
+      *(byte *)&(local_50[0]) = 0;
       uStack_5c = 0x52afe1;
       ghidra::str::assign((std::string *)local_50,"",0);
       // [seh] local_8._0_1_ = 7;
@@ -1268,7 +1268,7 @@ void MenuConfiguration::updateWithSinglePlayerScenarioCategories(Menu * param_1)
           local_18 = (MetaGameAction *)new ((void *)(pMVar7)) MenuItem(local_14);
           local_14 = iVar5 + 1;
           // [seh] local_8 = 0xffffffff;
-          local_18[100] = (byte)0x1;
+          ((byte *)(local_18))[100] = 1;
           ppMVar4 = *(MetaGameAction ***)(param_1 + 800);
           if (*(MetaGameAction ***)(param_1 + 0x324) == ppMVar4) {
             uStack_44 = 0x52b451;
