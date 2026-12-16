@@ -3956,7 +3956,7 @@ LAB_0057b953:
         (**(code **)(*(int *)this_ + 0x108))();
         ghidra::lib::vector__push_back((ghidra::vector *)((char *)this_ + 0x498),&local_58);
         ppJVar17 = ghidra::lib::vector__operator_x5b_x5d(pvVar28,(uint)local_60);
-        pcVar22 = ghidra::str::c_str((std::string *)(*ppJVar17 + 4));
+        pcVar22 = (char *)(ghidra::str::c_str((std::string *)(*ppJVar17 + 4)));
         strUsingArgs(acStack_174,"`8%s",pcVar22);
         in_XMM0_Da = (UIText *)&DAT_3f800000;
         local_64 = UIText::create();
