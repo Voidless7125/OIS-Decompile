@@ -630,7 +630,7 @@ void HardwareInterface::updateDataRequests(float param_1)
   uStack_10 = 0;
   if (*(int *)((char *)this + 0x6c) - iVar7 >> 2 != 0) {
     do {
-      pcVar6 = rand_exref;
+      pcVar6 = (code *)PTR_rand_005cf2d4;
       piVar2 = *(int **)(uStack_10 * 4 + iVar7);
       bVar3 = false;
       fVar1 = (float)piVar2[0x16];
@@ -648,7 +648,7 @@ void HardwareInterface::updateDataRequests(float param_1)
             }
             iVar7 = iVar7 + uVar5 + 1;
             iVar8 = iVar8 + -1;
-            pcVar6 = rand_exref;
+            pcVar6 = (code *)PTR_rand_005cf2d4;
           } while (iVar8 != 0);
           iVar8 = *(int *)(uStack_10 * 4 + *(int *)((char *)this + 0x68));
         }
@@ -663,7 +663,7 @@ void HardwareInterface::updateDataRequests(float param_1)
             }
             iVar7 = iVar7 + uVar5 + 1;
             iVar8 = iVar8 + -1;
-            pcVar6 = rand_exref;
+            pcVar6 = (code *)PTR_rand_005cf2d4;
           } while (iVar8 != 0);
           iVar7 = iVar7 + 4;
           iVar8 = *(int *)(uStack_10 * 4 + *(int *)((char *)this + 0x68));

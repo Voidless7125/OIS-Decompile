@@ -1126,7 +1126,7 @@ void Sector::setNewBounties()
   local_4c = 0;
   local_5c = local_3c;
   if (0 < local_50) {
-    local_40 = rand_exref;
+    local_40 = (code *)PTR_rand_005cf2d4;
     do {
       iVar19 = (int)ppAVar21 - (int)local_3c >> 2;
       if (iVar19 == 0) break;

@@ -844,7 +844,7 @@ void V11::loadShips(_iobuf * param_1)
   SaveHandler::readLengthString(p_Var4);
   // [seh] local_8._0_1_ = 1;
   SaveHandler::readLengthString(p_Var4);
-  pcVar17 = fread_exref;
+  pcVar17 = (code *)PTR_fread_005cf288;
   // [seh] local_8._0_1_ = 2;
   fread(&local_b4,8,1,in_ECX);
   uVar22 = 0;
@@ -940,7 +940,7 @@ LAB_004c8839:
       debugPrint("SAVEHANDLER","  Console damage loaded for: %s");
       local_7c = local_7c + 1;
       this_00 = local_80;
-      pcVar17 = fread_exref;
+      pcVar17 = (code *)PTR_fread_005cf288;
     } while ((int)local_7c < local_94);
   }
   (*pcVar17)();

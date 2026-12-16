@@ -1864,7 +1864,7 @@ LAB_0053c477:
           local_34 = 0;
           local_30 = 0xf;
           local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
-          *(undefined4 *)_transTime_exref = 0x3f800000;
+          *(undefined4 *)PTR__transTime_005cf560 = 0x3f800000;
           local_60 = &local_84;
           local_84 = std::_Func_impl_no_alloc<>::vftable;
           local_80 = animationDoneCallback;
@@ -1937,7 +1937,7 @@ LAB_0053c990:
     }
     local_34 = 0;
     local_30 = 0xf;
-    *(undefined4 *)_transTime_exref = 0x3f800000;
+    *(undefined4 *)PTR__transTime_005cf560 = 0x3f800000;
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
     iVar15 = **(int **)(*(int *)((char *)this + 0x650) + (int)pCVar5 * 4);
     cocos2d::CallFunc::create((ghidra::lib::function_t *)&local_84);

@@ -149,7 +149,7 @@ void Room::render(float param_1, Node * param_2)
     } while (local_18 < (uint)(iVar9 - iVar7 >> 2));
   }
   if (*(float *)(pRVar10 + 0x40) != -1.0) {
-    pAVar5 = cocos2d::AmbientLight::create(*(Color3B *)WHITE_exref);
+    pAVar5 = cocos2d::AmbientLight::create(*(Color3B *)PTR_WHITE_005cf524);
     *(AmbientLight **)(pRVar10 + 0x9c) = pAVar5;
     *(undefined4 *)(pAVar5 + 0x27c) = 2;
     (*(BaseLight **)(pRVar10 + 0x9c))->setIntensity(*(float *)(pRVar10 + 0x40));

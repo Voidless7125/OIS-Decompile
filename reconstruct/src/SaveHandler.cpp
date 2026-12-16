@@ -1505,7 +1505,7 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
   // [cookie] pbVar7 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffff0);
   // [seh] ExceptionList = &local_1c;
   local_58 = param_1;
-  local_54 = fread_exref;
+  local_54 = (code *)PTR_fread_005cf288;
   local_48 = this;
   local_24 = pbVar7;
   fread(&local_44,4,1,(FILE *)param_1);
@@ -1814,9 +1814,9 @@ void SaveHandler::loadGameV6(_iobuf * param_1)
   local_54 = param_1;
   local_24 = pbVar10;
   V7::loadFlags((_iobuf *)pbVar10);
-  pcVar20 = fread_exref;
+  pcVar20 = (code *)PTR_fread_005cf288;
   p_Var22 = &local_44;
-  local_50 = fread_exref;
+  local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var22,4,1,(FILE *)param_1);
   *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V7::loadShips(p_Var22);
@@ -2110,9 +2110,9 @@ void SaveHandler::loadGameV7(_iobuf * param_1)
   local_54 = param_1;
   local_24 = pbVar10;
   V7::loadFlags((_iobuf *)pbVar10);
-  pcVar20 = fread_exref;
+  pcVar20 = (code *)PTR_fread_005cf288;
   p_Var22 = &local_44;
-  local_50 = fread_exref;
+  local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var22,4,1,(FILE *)param_1);
   *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V7::loadShips(p_Var22);
@@ -2406,9 +2406,9 @@ void SaveHandler::loadGameV8(_iobuf * param_1)
   local_54 = param_1;
   local_24 = pbVar10;
   V7::loadFlags((_iobuf *)pbVar10);
-  pcVar20 = fread_exref;
+  pcVar20 = (code *)PTR_fread_005cf288;
   p_Var22 = &local_44;
-  local_50 = fread_exref;
+  local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var22,4,1,(FILE *)param_1);
   *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V8::loadShips(p_Var22);
@@ -2700,7 +2700,7 @@ void SaveHandler::loadGameV9(_iobuf * param_1)
   local_24 = pbVar8;
   V7::loadFlags((_iobuf *)pbVar8);
   p_Var19 = &local_44;
-  local_50 = fread_exref;
+  local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var19,4,1,(FILE *)param_1);
   *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V9::loadShips(p_Var19);
@@ -2965,7 +2965,7 @@ void SaveHandler::loadGameV10(_iobuf * param_1)
   local_24 = pbVar8;
   V7::loadFlags((_iobuf *)pbVar8);
   p_Var19 = &local_44;
-  local_50 = fread_exref;
+  local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var19,4,1,(FILE *)param_1);
   *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V11::loadShips(p_Var19);
@@ -3231,7 +3231,7 @@ void SaveHandler::loadGameV11(_iobuf * param_1)
   local_24 = pbVar8;
   V7::loadFlags((_iobuf *)pbVar8);
   p_Var19 = &local_44;
-  local_50 = fread_exref;
+  local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var19,4,1,(FILE *)param_1);
   *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V11::loadShips(p_Var19);

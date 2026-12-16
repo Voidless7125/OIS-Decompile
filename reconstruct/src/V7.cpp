@@ -195,7 +195,7 @@ void V7::loadShips(_iobuf * param_1)
   SaveHandler::readLengthString(p_Var3);
   // [seh] local_8._0_1_ = 1;
   SaveHandler::readLengthString(p_Var3);
-  pcVar18 = fread_exref;
+  pcVar18 = (code *)PTR_fread_005cf288;
   // [seh] local_8._0_1_ = 2;
   fread(&local_b4,8,1,in_ECX);
   uVar19 = 0;
@@ -274,7 +274,7 @@ LAB_004c2ce8:
         p_Var20 = (_iobuf *)&DAT_00000001;
         fread((void *)(iVar16 + 0x24),4,1,in_ECX);
         fread((void *)(iVar16 + 0x18),4,1,in_ECX);
-        pcVar18 = fread_exref;
+        pcVar18 = (code *)PTR_fread_005cf288;
         uStack_108 = 0x4c2e1c;
         fread((void *)(iVar16 + 0x1c),4,1,in_ECX);
         debugPrint("SAVEHANDLER","  Console damage loaded for: %s");
@@ -382,7 +382,7 @@ LAB_004c306a:
         local_1c = 0;
         local_18 = 0xf;
         local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
-        pcVar18 = fread_exref;
+        pcVar18 = (code *)PTR_fread_005cf288;
       }
     }
     pGVar2 = g_gameData;

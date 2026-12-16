@@ -7628,7 +7628,7 @@ void Ship::runSensorLogic(float param_1)
       *(float *)((char *)this + 0x114) = fVar19 - local_48;
       if (fVar19 - local_48 <= 0.0) {
         iVar5 = diceRoll(pDVar4);
-        pcVar17 = rand_exref;
+        pcVar17 = (code *)PTR_rand_005cf2d4;
         *(float *)((char *)this + 0x114) = (float)iVar5;
         uVar6 = rand();
         uVar6 = uVar6 & 0x80000001;
@@ -7646,7 +7646,7 @@ void Ship::runSensorLogic(float param_1)
 LAB_0051562d:
           // [seh] local_8._0_1_ = 0;
           // [seh] local_8._1_3_ = 0;
-          pcVar17 = rand_exref;
+          pcVar17 = (code *)PTR_rand_005cf2d4;
           goto LAB_00515633;
         }
         do {
@@ -7702,7 +7702,7 @@ LAB_005154fa:
         uVar23 = 0;
         puVar12 = local_4c;
         trueAngleToPosition(this);
-        pcVar17 = rand_exref;
+        pcVar17 = (code *)PTR_rand_005cf2d4;
         iVar5 = rand();
         pMVar15 = (MetaGameAction *)
                   (int)((double)(iVar5 % 0x14 + -10) + (double)CONCAT44(uVar23,puVar12));

@@ -6732,7 +6732,7 @@ LAB_0040dda5:
         uVar14 = (int)ppAVar13 - (int)local_4c;
         local_28._4_4_ = (int)uVar14 >> 2;
         debugPrint("GAME","Possible entry points: %d");
-        pcVar16 = rand_exref;
+        pcVar16 = (code *)PTR_rand_005cf2d4;
         if (uVar14 < 4) {
           debugPrint("ERROR","ERROR: No jump point found for quadrant %s");
           iVar7 = piVar15[0x2e];
@@ -6740,7 +6740,7 @@ LAB_0040dda5:
           iVar5 = rand();
           iVar5 = iVar5 % ((iVar7 - iVar3 >> 2) + -1);
           pvVar6 = (void *)piVar15[0x2d];
-          pcVar16 = rand_exref;
+          pcVar16 = (code *)PTR_rand_005cf2d4;
         }
         else {
           iVar5 = rand();

@@ -2331,7 +2331,7 @@ bool TradeEngine::checkWireCargoItems(ghidra::vector * param_1)
       iVar14 = 0;
       local_60 = 0;
       local_5c = (GameData *)0xc;
-      pcVar12 = Color3B_exref;
+      pcVar12 = (code *)PTR_Color3B_005cf468;
       do {
         if (*(int *)(local_5c + *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8)) == 0) {
           piVar13 = (int *)(*(int *)param_1 + iVar14);
@@ -2481,7 +2481,7 @@ LAB_00489566:
                 bVar15 || (*(int *)(iVar14 + 0x50 + *(int *)param_1) != iVar7)))))) ||
              ((bool)*(char *)(iVar14 + *(int *)param_1 + 0x5e) != iVar7 < 1)) goto LAB_00489540;
           // [seh] local_8 = 0xffffffff;
-          pcVar12 = Color3B_exref;
+          pcVar12 = (code *)PTR_Color3B_005cf468;
           if (0xf < local_34) {
             pnVar11 = (nothrow_t *)(local_34 + 1);
             pvVar10 = local_48[0];
@@ -2491,7 +2491,7 @@ LAB_00489566:
               if (0x1f < (uint)((int)local_48[0] + (-4 - (int)pvVar10))) goto LAB_00489566;
             }
             operator_delete(pvVar10,pnVar11);
-            pcVar12 = Color3B_exref;
+            pcVar12 = (code *)PTR_Color3B_005cf468;
           }
         }
         iVar14 = iVar14 + 0x60;
@@ -7107,7 +7107,7 @@ void TradeEngine::populateCompanies(ghidra::vector * param_1)
   uVar8 = 0;
   local_e0 = param_1;
   local_dc = *(std::string **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398);
-  local_d4 = Color3B_exref;
+  local_d4 = (code *)PTR_Color3B_005cf468;
   local_24 = pLVar3;
   do {
     local_d8 = uVar8;
@@ -8540,7 +8540,7 @@ void TradeEngine::populateBanks(ghidra::vector * param_1)
   // [seh] ExceptionList = &local_1c;
   uVar12 = 0;
   local_c8 = param_1;
-  local_c4 = Color3B_exref;
+  local_c4 = (code *)PTR_Color3B_005cf468;
   pFVar3 = (FictionData *)ghidra::Singleton<void>::instance;
   local_24 = pLVar2;
   do {
@@ -8791,7 +8791,7 @@ bool TradeEngine::checkBanks(ghidra::vector * param_1)
   }
   if ((Faction *)((*(int *)(local_68 + 4) - *(int *)local_68) / 0x60) == pFVar13) {
     local_58 = 0;
-    local_64 = Color3B_exref;
+    local_64 = (code *)PTR_Color3B_005cf468;
     iVar14 = 0;
     local_6c = operator!=_exref;
     while( true ) {
@@ -12014,7 +12014,7 @@ void TradeEngine::populateMechanicHullParts(ghidra::vector * param_1)
   iVar8 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0x11c) -
           *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0x118);
   iVar5 = iVar8 >> 0x1f;
-  pcVar12 = Color3B_exref;
+  pcVar12 = (code *)PTR_Color3B_005cf468;
   local_18 = pLVar3;
   if (iVar8 / 0xc + iVar5 != iVar5) {
     do {
@@ -12039,9 +12039,9 @@ void TradeEngine::populateMechanicHullParts(ghidra::vector * param_1)
         this_00 = *(Ship **)(g_gameData + 0xd0);
         iVar5 = (this_00)->getDamageAmountForHullSection(HVar11);
         if ((99 < iVar5) ||
-           (iVar5 = (this_00)->getDamageAmountForHullSection(HVar11), pcVar12 = Color3B_exref,
+           (iVar5 = (this_00)->getDamageAmountForHullSection(HVar11), pcVar12 = (code *)PTR_Color3B_005cf468,
            iVar5 < 1)) {
-          pcVar12 = Color3B_exref;
+          pcVar12 = (code *)PTR_Color3B_005cf468;
           uStack_e0 = 0x496265;
           puVar6 = (undefined2 *)cocos2d::Color3B::Color3B(local_b9,' ','@',' ');
           uVar14 = 0xc;

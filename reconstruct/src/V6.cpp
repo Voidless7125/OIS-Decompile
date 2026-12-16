@@ -58,7 +58,7 @@ void V6::loadEmails(_iobuf * param_1)
   pEVar8 = ghidra::any_singleton();
   (pEVar8)->resetState();
   (*(CommsData **)(g_gameData + 300))->clearState();
-  pcVar16 = fread_exref;
+  pcVar16 = (code *)PTR_fread_005cf288;
   local_58 = 0;
   fread(&local_58,4,1,in_ECX);
   debugPrint("SAVEHANDLER","Loading %d emails...");
@@ -251,7 +251,7 @@ void V6::loadEmails(_iobuf * param_1)
       (pEVar8)->markEmailSent();
       debugPrint("SAVEHANDLER"," - Loaded: \'%s\'");
       local_64 = local_64 + 1;
-      pcVar16 = fread_exref;
+      pcVar16 = (code *)PTR_fread_005cf288;
     } while (local_64 < local_58);
   }
   (*pcVar16)();
@@ -1030,7 +1030,7 @@ ShipModule * V6::readShipModule(_iobuf * param_1)
   // [cookie] local_14 = (_iobuf *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   SaveHandler::readLengthString(local_14);
-  pcVar12 = fread_exref;
+  pcVar12 = (code *)PTR_fread_005cf288;
   // [seh] local_8 = 0;
   pFStack_70 = (FILE *)0x4c3382;
   fread(&local_2d,1,1,in_ECX);
@@ -1059,7 +1059,7 @@ ShipModule * V6::readShipModule(_iobuf * param_1)
         pGVar1 = g_gameData;
         uVar7 = 0;
         *puVar4 = 0x42c80000;
-        pcVar12 = fread_exref;
+        pcVar12 = (code *)PTR_fread_005cf288;
         uVar11 = *(int *)(pGVar1 + 4) - *(int *)pGVar1 >> 2;
         if (uVar11 != 0) {
           local_40 = *(undefined4 **)pGVar1;
@@ -1093,7 +1093,7 @@ LAB_004c3464:
         pGVar1 = g_gameData;
         uVar7 = 0;
         *puVar4 = 0x42c80000;
-        pcVar12 = fread_exref;
+        pcVar12 = (code *)PTR_fread_005cf288;
         uVar11 = *(int *)(pGVar1 + 4) - *(int *)pGVar1 >> 2;
         if (uVar11 != 0) {
           local_38 = *(ShipModule **)pGVar1;

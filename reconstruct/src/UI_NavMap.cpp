@@ -2571,7 +2571,7 @@ void UI_NavMap::renderDetectionCone(SensorData * param_1, NM_MapObject * param_2
   else {
     if (param_1[0x45] == (byte)0x0) {
 switchD_0057999c_caseD_1:
-      pcVar13 = YELLOW_exref;
+      pcVar13 = (code *)PTR_YELLOW_005cf704;
 LAB_00579a28:
       (**(code **)(**(int **)(pNVar3 + 0x28) + 0x25c))(pcVar13);
       goto switchD_0057999c_default;
@@ -2580,9 +2580,9 @@ LAB_00579a28:
     case 0:
       iVar2 = *(int *)(param_1 + 0xdc);
       if (iVar2 != 0) {
-        pcVar13 = GREEN_exref;
-        if (((iVar2 != 1) && (pcVar13 = RED_exref, iVar2 != 2)) &&
-           (pcVar13 = YELLOW_exref, iVar2 != 3)) goto switchD_0057999c_default;
+        pcVar13 = (code *)PTR_GREEN_005cf6f4;
+        if (((iVar2 != 1) && (pcVar13 = (code *)PTR_RED_005cf6f8, iVar2 != 2)) &&
+           (pcVar13 = (code *)PTR_YELLOW_005cf704, iVar2 != 3)) goto switchD_0057999c_default;
         goto LAB_00579a28;
       }
       uVar12 = 0xd0;
@@ -2594,7 +2594,7 @@ LAB_00579a28:
     case 2:
       goto switchD_0057999c_caseD_1;
     case 3:
-      pcVar13 = ORANGE_exref;
+      pcVar13 = (code *)PTR_ORANGE_005cf700;
       goto LAB_00579a28;
     case 4:
     case 5:
@@ -3702,7 +3702,7 @@ LAB_0057b953:
     } while (local_64 < (UIText *)(*(int *)(pSVar13 + 0x88) - iVar21 >> 2));
   }
   pSVar9 = ghidra::any_singleton();
-  pcVar31 = Color3B_exref;
+  pcVar31 = (code *)PTR_Color3B_005cf468;
   if (pSVar9[0x285] != (byte)0x0) {
     iVar21 = *(int *)(pSVar13 + 0xa8);
     local_68 = pSVar13 + 0xa8;
@@ -4051,7 +4051,7 @@ LAB_0057b953:
     local_60 = (UIText *)(pSVar13 + 0xb4);
     local_64 = (UIText *)0x0;
     uVar18 = ghidra::lib::vector__size((ghidra::vector *)local_60);
-    pcVar31 = Color3B_exref;
+    pcVar31 = (code *)PTR_Color3B_005cf468;
     if (uVar18 != 0) {
       do {
         ghidra::str::ctor

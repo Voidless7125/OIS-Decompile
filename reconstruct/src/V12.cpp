@@ -359,7 +359,7 @@ void V12::saveEmails(_iobuf * param_1)
   local_1c = ((int)pbVar8 - (int)local_44) / 0x18;
   local_18 = local_1c;
   debugPrint("SAVEHANDLER","Writing %d \'articles read\'...");
-  pcVar10 = fwrite_exref;
+  pcVar10 = (code *)PTR_fwrite_005cf284;
   fwrite(&local_18,4,1,in_ECX);
   if (local_1c != 0) {
     uVar7 = 0;
@@ -368,7 +368,7 @@ void V12::saveEmails(_iobuf * param_1)
       SaveHandler::writeLengthString();
       uVar7 = uVar7 + 1;
       pbVar4 = pbVar4 + 0x18;
-      pcVar10 = fwrite_exref;
+      pcVar10 = (code *)PTR_fwrite_005cf284;
     } while (uVar7 < local_1c);
   }
   local_18 = (*(int *)(*(int *)(g_gameData + 300) + 0x24) -
@@ -388,7 +388,7 @@ void V12::saveEmails(_iobuf * param_1)
       local_1c = local_1c + 1;
       iVar9 = iVar9 + 0x18;
       piVar5 = (int *)(*(int *)(g_gameData + 300) + 0x20);
-      pcVar10 = fwrite_exref;
+      pcVar10 = (code *)PTR_fwrite_005cf284;
     } while (local_1c < (uint)((*(int *)(*(int *)(g_gameData + 300) + 0x24) - *piVar5) / 0x18));
   }
   local_18 = (*(int *)(*(int *)(g_gameData + 300) + 0x18) -
@@ -976,7 +976,7 @@ void V12::savePlayerContracts(_iobuf * param_1)
   FILE *local_c;
   undefined1 local_5;
   
-  pcVar6 = fwrite_exref;
+  pcVar6 = (code *)PTR_fwrite_005cf284;
   local_18 = *(int *)(g_gameData + 0x140) - *(int *)(g_gameData + 0x13c) >> 2;
   local_c = in_ECX;
   fwrite(&local_18,4,1,in_ECX);
@@ -1035,7 +1035,7 @@ void V12::savePlayerContracts(_iobuf * param_1)
       }
       iVar3 = *(int *)(pGVar4 + 0x3c);
       local_10 = local_10 + 1;
-      pcVar6 = fwrite_exref;
+      pcVar6 = (code *)PTR_fwrite_005cf284;
     } while (local_10 < (uint)(*(int *)(pGVar4 + 0x40) - iVar3 >> 2));
   }
   local_5 = 0;
@@ -1092,7 +1092,7 @@ void V12::loadPlayerContracts(_iobuf * param_1)
   // [seh] ExceptionList = &local_10;
   local_14 = p_Var4;
   ((GameLogic *)in_ECX)->clearPlayerContracts();
-  pcVar13 = fread_exref;
+  pcVar13 = (code *)PTR_fread_005cf288;
   local_4c = 0;
   fread(&local_4c,4,1,in_ECX);
   iVar14 = 0;
@@ -1129,7 +1129,7 @@ void V12::loadPlayerContracts(_iobuf * param_1)
       }
 LAB_004bc8d6:
       iVar14 = iVar14 + 1;
-      pcVar13 = fread_exref;
+      pcVar13 = (code *)PTR_fread_005cf288;
     } while (iVar14 < local_4c);
   }
   debugPrint("SAVEHANDLER","...loaded %d current contracts for the player");
@@ -1227,7 +1227,7 @@ LAB_004bc8d6:
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (char ****)((uint)local_2c[0] & 0xffffff00);
-      pcVar13 = fread_exref;
+      pcVar13 = (code *)PTR_fread_005cf288;
       if (0xf < local_30) {
         pnVar10 = (nothrow_t *)(local_30 + 1);
         pvVar11 = local_44[0];
@@ -1241,7 +1241,7 @@ LAB_004bcc3a:
           }
         }
         operator_delete(pvVar11,pnVar10);
-        pcVar13 = fread_exref;
+        pcVar13 = (code *)PTR_fread_005cf288;
       }
     }
     (*pcVar13)();
@@ -1385,7 +1385,7 @@ void V12::saveSpaceStationStates(_iobuf * param_1)
     local_1c = local_48;
   }
   _File = local_28;
-  pcVar14 = fwrite_exref;
+  pcVar14 = (code *)PTR_fwrite_005cf284;
   uVar13 = (int)pAVar10 - (int)local_1c >> 2;
   local_48 = local_1c;
   local_3c = uVar13;
@@ -1452,7 +1452,7 @@ void V12::saveSpaceStationStates(_iobuf * param_1)
           piVar11 = piVar11 + 1;
           local_24 = local_24 + 1;
           pFVar12 = local_28;
-          pcVar14 = fwrite_exref;
+          pcVar14 = (code *)PTR_fwrite_005cf284;
         } while ((int *)local_24 != local_34);
       }
       debugPrint("SAVEHANDLER","...saved %d modules for sale at space station %s");
@@ -1470,7 +1470,7 @@ void V12::saveSpaceStationStates(_iobuf * param_1)
           piVar1 = (int *)*piVar11;
           fwrite(*(void **)(*piVar1 + 4),4,1,_File);
           fwrite((void *)*piVar1,4,1,_File);
-          pcVar14 = fwrite_exref;
+          pcVar14 = (code *)PTR_fwrite_005cf284;
           fwrite(piVar1 + 1,4,1,_File);
           piVar11 = piVar11 + 1;
           local_24 = local_24 + 1;
@@ -1757,7 +1757,7 @@ LAB_004bdeee:
           in_ECX = local_70;
         } while (pAVar21 != local_5c);
       }
-      pcVar19 = fread_exref;
+      pcVar19 = (code *)PTR_fread_005cf288;
       *(undefined4 *)(local_58 + 0x5c) = *(undefined4 *)(local_58 + 0x58);
       pFStack_b0 = (FILE *)0x4bdaf6;
       fread(&local_60,4,1,in_ECX);
@@ -1785,7 +1785,7 @@ LAB_004bdeee:
             *(int *)(iVar18 + 0x5c) = *(int *)(iVar18 + 0x5c) + 4;
           }
           local_58 = local_58 + 1;
-          pcVar19 = fread_exref;
+          pcVar19 = (code *)PTR_fread_005cf288;
         } while ((int)local_58 < local_60);
       }
       debugPrint("SAVEHANDLER","...loaded %d module sale instances for platform");
@@ -1805,7 +1805,7 @@ LAB_004bdeee:
           in_ECX = local_70;
         } while (pAVar21 != local_5c);
       }
-      pcVar19 = fread_exref;
+      pcVar19 = (code *)PTR_fread_005cf288;
       *(undefined4 *)(local_58 + 0x68) = *(undefined4 *)(local_58 + 100);
       pFStack_b0 = (FILE *)0x4bdc05;
       fread(&local_60,4,1,in_ECX);
@@ -1857,7 +1857,7 @@ LAB_004bdd46:
             *(int *)(iVar18 + 0x68) = *(int *)(iVar18 + 0x68) + 4;
           }
           local_58 = local_58 + 1;
-          pcVar19 = fread_exref;
+          pcVar19 = (code *)PTR_fread_005cf288;
         } while ((int)local_58 < local_60);
       }
       debugPrint("SAVEHANDLER","...loaded %d component sale instances for platform");
@@ -2008,7 +2008,7 @@ void V12::writeCargo(_iobuf * param_1, CargoHold * param_2)
   undefined1 local_6;
   char local_5;
   
-  pcVar2 = fwrite_exref;
+  pcVar2 = (code *)PTR_fwrite_005cf284;
   fwrite((void *)(in_EDX + 4),4,1,in_ECX);
   local_14 = *(int *)(in_EDX + 0x48) - *(int *)(in_EDX + 0x44) >> 2;
   fwrite(&local_14,4,1,in_ECX);
@@ -2041,7 +2041,7 @@ void V12::writeCargo(_iobuf * param_1, CargoHold * param_2)
       do {
         local_6 = *(undefined1 *)(iVar1 + *piVar3);
         fwrite(&local_6,1,1,in_ECX);
-        pcVar2 = fwrite_exref;
+        pcVar2 = (code *)PTR_fwrite_005cf284;
         iVar1 = iVar1 + 1;
       } while (iVar1 < 3);
       fwrite((void *)(*piVar3 + 4),4,1,in_ECX);
@@ -2287,7 +2287,7 @@ void V12::saveShip(_iobuf * param_1, Ship * param_2)
   ghidra::str::ctor
             ((std::string *)&stack0xffffffac,(std::string *)(in_EDX + 600));
   SaveHandler::writeLengthString();
-  pcVar7 = fwrite_exref;
+  pcVar7 = (code *)PTR_fwrite_005cf284;
   if (*(int *)(in_EDX + 0x44) == 0) {
     local_18 = 0;
     piVar2 = &local_18;
@@ -2363,7 +2363,7 @@ void V12::saveShip(_iobuf * param_1, Ship * param_2)
     do {
       writeShipModule(unaff_EDI,unaff_ESI);
       uVar6 = uVar6 + 1;
-      pcVar7 = fwrite_exref;
+      pcVar7 = (code *)PTR_fwrite_005cf284;
     } while (uVar6 < (uint)(*(int *)(*(int *)(in_EDX + 0x40) + 0x40) -
                             *(int *)(*(int *)(in_EDX + 0x40) + 0x3c) >> 2));
   }
@@ -3159,7 +3159,7 @@ ShipModule * V12::readShipModule(_iobuf * param_1)
     local_30 = new ((void *)(local_38)) ShipModule(pSVar3);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     iVar13 = 0;
-    pcVar12 = fread_exref;
+    pcVar12 = (code *)PTR_fread_005cf288;
     do {
       uStack_70 = 0x4c082b;
       (*pcVar12)();
@@ -3170,7 +3170,7 @@ ShipModule * V12::readShipModule(_iobuf * param_1)
         pGVar1 = g_gameData;
         local_3c = local_34;
         *puVar4 = 0x42c80000;
-        pcVar12 = fread_exref;
+        pcVar12 = (code *)PTR_fread_005cf288;
         uVar7 = 0;
         uVar11 = *(int *)(pGVar1 + 4) - *(int *)pGVar1 >> 2;
         if (uVar11 != 0) {
@@ -3203,7 +3203,7 @@ LAB_004c088f:
         pGVar1 = g_gameData;
         local_38 = local_34;
         *puVar4 = 0x42c80000;
-        pcVar12 = fread_exref;
+        pcVar12 = (code *)PTR_fread_005cf288;
         uVar7 = 0;
         uVar11 = *(int *)(pGVar1 + 4) - *(int *)pGVar1 >> 2;
         if (uVar11 != 0) {

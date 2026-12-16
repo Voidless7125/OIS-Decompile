@@ -72,7 +72,7 @@ void FogInstance::resetFog()
      (*(char *)(*(int *)(g_gameData + 0xcc) + 0x376) != '\0')) {
     // [seh] local_8._1_3_ = 0;
     local_18 = -0x24c;
-    pcVar5 = rand_exref;
+    pcVar5 = (code *)PTR_rand_005cf2d4;
     do {
       local_40 = (float)local_18;
       local_1c = -0x24c;
@@ -115,7 +115,7 @@ void FogInstance::resetFog()
             *ppAVar1 = local_28;
             *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 4;
           }
-          pcVar5 = rand_exref;
+          pcVar5 = (code *)PTR_rand_005cf2d4;
         }
         local_1c = local_1c + 0x18;
       } while (local_1c < 0x264);
