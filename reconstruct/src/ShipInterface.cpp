@@ -24,12 +24,12 @@ bool ShipInterface::doBurnMainEngine(Ship * param_1, int param_2, int param_3, i
   // [seh] puStack_c = &DAT_005c0030;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) {
+  if (*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) {
     pSVar5 = (Ship *)0x0;
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))();
-    if ((cVar2 != '\0') && (*(int *)(param_1 + 0xd4) != 3)) {
-      if (*(int *)(param_1 + 0x178) != 0) {
-        iVar1 = *(int *)(*(int *)(param_1 + 0x178) + 0x254);
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))();
+    if ((cVar2 != '\0') && (param_1->field_0x0d4 != 3)) {
+      if ((*(int *)&param_1->dockTarget) != 0) {
+        iVar1 = *(int *)((*(int *)&param_1->dockTarget) + 0x254);
         bVar4 = false;
         if (iVar1 != 0) {
           bVar4 = *(int *)(iVar1 + 0x158) == 2;
@@ -60,8 +60,8 @@ bool ShipInterface::doBurnMainEngine(Ship * param_1, int param_2, int param_3, i
         (pFVar3)->setFlag();
       }
       (param_1)->cancelTravel();
-      if (*(int *)(*(int *)(param_1 + 0x40) + 0x10) != 0) {
-        *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 0x62) = 1;
+      if (*(int *)(param_1->field_0x40 + 0x10) != 0) {
+        *(undefined1 *)(*(int *)(param_1->field_0x40 + 0x10) + 0x62) = 1;
         soundHigh(pSVar5);
         uStack_28 = 0x4de9b9;
         debugPrint("GAME","BURNING MAIN ENGINE.");
@@ -87,11 +87,11 @@ bool ShipInterface::doStopMainEngine(Ship * param_1, int param_2, int param_3, i
   Sound SVar3;
   int iVar4;
   
-  if ((*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) &&
-     (cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(0), cVar1 != '\0'))
+  if ((*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) &&
+     (cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(0), cVar1 != '\0'))
   {
-    if (*(int *)(param_1 + 0x178) != 0) {
-      iVar4 = *(int *)(*(int *)(param_1 + 0x178) + 0x254);
+    if ((*(int *)&param_1->dockTarget) != 0) {
+      iVar4 = *(int *)((*(int *)&param_1->dockTarget) + 0x254);
       bVar2 = false;
       if (iVar4 != 0) {
         bVar2 = *(int *)(iVar4 + 0x158) == 2;
@@ -100,12 +100,12 @@ bool ShipInterface::doStopMainEngine(Ship * param_1, int param_2, int param_3, i
         return false;
       }
     }
-    if (*(int *)(param_1 + 0xd4) != 3) {
+    if (param_1->field_0x0d4 != 3) {
       (param_1)->cancelTravel();
-      if (*(int *)(*(int *)(param_1 + 0x40) + 0x10) != 0) {
+      if (*(int *)(param_1->field_0x40 + 0x10) != 0) {
         iVar4 = -1;
         SVar3 = 9;
-        *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 0x62) = 0;
+        *(undefined1 *)(*(int *)(param_1->field_0x40 + 0x10) + 0x62) = 0;
         this_ = ghidra::any_singleton();
         (this_)->playSound(param_1, SVar3, iVar4);
         debugPrint("GAME","STOPPING MAIN ENGINE.");
@@ -126,11 +126,11 @@ bool ShipInterface::doToggleMainEngine(Ship * param_1, int param_2, int param_3,
   char cVar2;
   bool bVar3;
   
-  if (((*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) &&
-      (cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(0), cVar2 != '\0'))
-     && (*(int *)(param_1 + 0xd4) != 3)) {
-    if (*(int *)(param_1 + 0x178) != 0) {
-      iVar1 = *(int *)(*(int *)(param_1 + 0x178) + 0x254);
+  if (((*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) &&
+      (cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(0), cVar2 != '\0'))
+     && (param_1->field_0x0d4 != 3)) {
+    if ((*(int *)&param_1->dockTarget) != 0) {
+      iVar1 = *(int *)((*(int *)&param_1->dockTarget) + 0x254);
       bVar3 = false;
       if (iVar1 != 0) {
         bVar3 = *(int *)(iVar1 + 0x158) == 2;
@@ -139,11 +139,11 @@ bool ShipInterface::doToggleMainEngine(Ship * param_1, int param_2, int param_3,
         return false;
       }
     }
-    *(undefined4 *)(param_1 + 0xd4) = 0;
-    *(undefined4 *)(param_1 + 0x2c0) = 0;
-    *(undefined4 *)(param_1 + 0x2c4) = 0;
-    if (*(int *)(*(int *)(param_1 + 0x40) + 0x10) != 0) {
-      if (*(char *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 0x62) == '\0') {
+    param_1->field_0x0d4 = 0;
+    param_1->travelState = 0;
+    param_1->field_0x2c4 = 0;
+    if (*(int *)(param_1->field_0x40 + 0x10) != 0) {
+      if (*(char *)(*(int *)(param_1->field_0x40 + 0x10) + 0x62) == '\0') {
         doBurnMainEngine(param_1,param_2,param_3,param_4);
         return true;
       }
@@ -175,14 +175,14 @@ bool ShipInterface::doCancelAP(Ship * param_1, int param_2, int param_3, int par
   // [seh] puStack_c = &DAT_005c0058;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (((*(int **)(*(int *)(param_1 + 0x40) + 0x24) == (int *)0x0) ||
-      (cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(), cVar1 == '\0'))
-     || (*(int *)(param_1 + 0xd4) == 3)) {
+  if (((*(int **)(param_1->field_0x40 + 0x24) == (int *)0x0) ||
+      (cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(), cVar1 == '\0'))
+     || (param_1->field_0x0d4 == 3)) {
     // [seh] ExceptionList = local_10;
     return false;
   }
-  if (*(int *)(param_1 + 0x178) != 0) {
-    iVar5 = *(int *)(*(int *)(param_1 + 0x178) + 0x254);
+  if ((*(int *)&param_1->dockTarget) != 0) {
+    iVar5 = *(int *)((*(int *)&param_1->dockTarget) + 0x254);
     bVar3 = false;
     if (iVar5 != 0) {
       bVar3 = *(int *)(iVar5 + 0x158) == 2;
@@ -205,7 +205,7 @@ bool ShipInterface::doCancelAP(Ship * param_1, int param_2, int param_3, int par
     }
   }
   (param_1)->clearWaypointFlags();
-  *(undefined4 *)(param_1 + 0x1c8) = *(undefined4 *)(param_1 + 0x1c4);
+  (*(undefined4 *)&param_1->vector1End) = (*(undefined4 *)&param_1->vector1Begin);
   (param_1)->cancelAutopilot();
   iVar5 = -1;
   SVar4 = 9;
@@ -229,11 +229,11 @@ bool ShipInterface::doClearCourse(Ship * param_1, int param_2, int param_3, int 
   Sound SVar3;
   int iVar4;
   
-  if (*(int *)(param_1 + 0xd4) == 3) {
+  if (param_1->field_0x0d4 == 3) {
     return false;
   }
-  if (*(int *)(param_1 + 0x178) != 0) {
-    iVar4 = *(int *)(*(int *)(param_1 + 0x178) + 0x254);
+  if ((*(int *)&param_1->dockTarget) != 0) {
+    iVar4 = *(int *)((*(int *)&param_1->dockTarget) + 0x254);
     bVar2 = false;
     if (iVar4 != 0) {
       bVar2 = *(int *)(iVar4 + 0x158) == 2;
@@ -249,12 +249,12 @@ bool ShipInterface::doClearCourse(Ship * param_1, int param_2, int param_3, int 
   (this_)->playSound(pSVar1, SVar3, iVar4);
   (param_1)->clearSelectPoints();
   (this_00)->clearWaypointFlags();
-  *(undefined4 *)(param_1 + 0x1c8) = *(undefined4 *)(param_1 + 0x1c4);
-  *(undefined4 *)(param_1 + 0xd4) = 0;
-  *(undefined4 *)(param_1 + 0x2c0) = 0;
-  *(undefined4 *)(param_1 + 0x2c4) = 0;
+  (*(undefined4 *)&param_1->vector1End) = (*(undefined4 *)&param_1->vector1Begin);
+  param_1->field_0x0d4 = 0;
+  param_1->travelState = 0;
+  param_1->field_0x2c4 = 0;
   pSVar1 = param_1 + 8;
-  if (0xf < *(uint *)(param_1 + 0x1c)) {
+  if (0xf < (*(uint *)((char *)&param_1->gameObjectName + 0x14))) {
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("GAME","%s: Autopilot cancelled.",pSVar1);
@@ -275,14 +275,14 @@ bool ShipInterface::doRemoveLastWaypoint(Ship * param_1, int param_2, int param_
   
   this_00 = param_1;
   if (param_1 != (Ship *)0x0) {
-    iVar4 = *(int *)(param_1 + 0x1c4);
-    iVar2 = *(int *)(param_1 + 0x1c8) - iVar4 >> 5;
+    iVar4 = (*(int *)&param_1->vector1Begin);
+    iVar2 = (*(int *)&param_1->vector1End) - iVar4 >> 5;
     if (iVar2 != 0) {
       if (iVar2 == 1) {
         bVar1 = doClearCourse(param_1,0,0,0);
         return bVar1;
       }
-      ghidra::lib::vector__erase((ghidra::vector *)(param_1 + 0x1c4),&param_1,iVar2 * 0x20 + iVar4 + -0x20);
+      ghidra::lib::vector__erase((ghidra::vector *)&param_1->vector1Begin,&param_1,iVar2 * 0x20 + iVar4 + -0x20);
       (this_00)->clearSelectPoints();
       iVar4 = -1;
       SVar3 = 9;
@@ -351,24 +351,24 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
     iStack_64 = 0x4dee31;
     doCancelAP(param_1,0,0,0);
   }
-  if ((*(int **)(*(int *)(param_1 + 0x40) + 0x24) == (int *)0x0) ||
-     (cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(), cVar2 == '\0'))
+  if ((*(int **)(param_1->field_0x40 + 0x24) == (int *)0x0) ||
+     (cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(), cVar2 == '\0'))
   goto LAB_004df4c0;
-  fVar11 = (float)*(double *)(param_1 + 0x30);
+  fVar11 = (float)param_1->positionY;
   // [seh] local_8 = 0;
   uStack_7 = 0;
   (param_1)->distanceToDecelerateFromFull();
   iVar9 = (int)fVar11;
-  if (*(int *)(*(int *)(param_1 + 0x40) + 0x18) == 0) {
+  if (*(int *)(param_1->field_0x40 + 0x18) == 0) {
     puVar12 = &DAT_bf800000;
   }
   else {
     puVar12 = (undefined1 *)
-              (360.0 / *(float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x18) + 8) + 0x104));
+              (360.0 / *(float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x18) + 8) + 0x104));
   }
   iVar10 = (int)(float)puVar12;
   if ((iVar9 == -1) || (iVar10 == -1)) {
-    (this_01)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+    (this_01)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
     iVar9 = -1;
     SVar14 = 10;
     this_00 = ghidra::any_singleton();
@@ -377,36 +377,36 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
   }
   (param_1)->getSpeed();
   if (((float)puVar12 == 0.0) &&
-     ((uint)(*(int *)(param_1 + 0x1c8) - *(int *)(param_1 + 0x1c4)) < 0x20)) {
+     ((uint)((*(int *)&param_1->vector1End) - (*(int *)&param_1->vector1Begin)) < 0x20)) {
     iVar9 = iVar9 * 2;
   }
   else {
     iVar9 = iVar9 + (iVar9 / 3) * 2;
   }
   fVar11 = (float)iVar9 + 3.0 + (float)iVar10;
-  if (*(int *)(param_1 + 0x1a4) != 0) {
-    fVar13 = (float)*(double *)(*(int *)(param_1 + 0x1a4) + 0x28);
+  if (param_1->field_0x1a4 != 0) {
+    fVar13 = (float)*(double *)(param_1->field_0x1a4 + 0x28);
     // [seh] local_8 = 1;
     fastDistance(pVVar4,unaff_EDI);
     // [seh] local_8 = 0;
     if (fVar11 < fVar13) {
-      (param_1)->addWaypoint(*(GameObject **)(param_1 + 0x1a4));
+      (param_1)->addWaypoint((*(GameObject **)&param_1->field_0x1a4));
       soundHigh((Ship *)pVVar4);
     }
     else {
       soundError((Ship *)pVVar4);
-      (this_02)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+      (this_02)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
     }
     goto LAB_004df4c0;
   }
-  fVar13 = *(float *)(param_1 + 0x1b8);
-  if ((fVar13 != -9999.0) || (fVar13 = *(float *)(param_1 + 0x1bc), fVar13 != -9999.0)) {
+  fVar13 = param_1->field_0x1b8;
+  if ((fVar13 != -9999.0) || (fVar13 = param_1->field_0x1bc, fVar13 != -9999.0)) {
     fastDistance(pVVar4,unaff_EDI);
     uVar3 = local_8;
     if (fVar11 < fVar13) goto LAB_004df486;
     goto LAB_004df438;
   }
-  this_ = *(SensorData **)(param_1 + 0x19c);
+  this_ = (*(SensorData **)&param_1->field_0x19c);
   if (this_ == (SensorData *)0x0) goto LAB_004df4c0;
   iVar9 = *(int *)((char *)this_ + 0x130);
   if (iVar9 == 0) {
@@ -421,8 +421,8 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
       if (fVar11 < fVar13) {
         if ((((*(int *)(g_gameData + 0xcc) != 0) &&
              (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) &&
-            (*(int *)(*(int *)(param_1 + 0x19c) + 0xe0) == 5)) &&
-           (pSVar5 = (*(Sector **)(param_1 + 0x24))->getSyntheticObjectWithID(*(int *)(*(int *)(param_1 + 0x19c) + 4)
+            (*(int *)(param_1->field_0x19c + 0xe0) == 5)) &&
+           (pSVar5 = ((*(Sector **)&param_1->field_0x24))->getSyntheticObjectWithID(*(int *)(param_1->field_0x19c + 4)
 ), uVar3 = local_8, pSVar5 != (SyntheticObject *)0x0)) {
           strUsingArgs((char *)local_2c);
           // [seh] local_8 = 8;
@@ -467,9 +467,9 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
     fastDistance(pVVar4,unaff_EDI);
     // [seh] local_8 = 0;
     if (fVar11 < fVar13) {
-      pSVar5 = (*(Sector **)(param_1 + 0x24))->getSyntheticObjectWithID(*(int *)(*(int *)(param_1 + 0x19c) + 4));
+      pSVar5 = ((*(Sector **)&param_1->field_0x24))->getSyntheticObjectWithID(*(int *)(param_1->field_0x19c + 4));
       if (pSVar5 != (SyntheticObject *)0x0) {
-        *(SyntheticObject **)(param_1 + 0x170) = pSVar5;
+        (*(SyntheticObject **)&param_1->field_0x170) = pSVar5;
         soundHigh((Ship *)pVVar4);
         (param_1)->addWaypoint((GameObject *)(pSVar5 + 8));
         debugPrint("GAME","Plotting course to moor with synthetic object.");
@@ -511,7 +511,7 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
       goto LAB_004df4c0;
     }
     soundError((Ship *)pVVar4);
-    *(undefined4 *)(param_1 + 0x170) = 0;
+    param_1->field_0x170 = 0;
     this_03 = extraout_ECX_00;
   }
   else {
@@ -526,8 +526,8 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
       if (fVar11 < fVar13) {
         soundHigh((Ship *)pVVar4);
         (param_1)->addWaypoint((GameObject *)
-                                  (-(uint)(*(int *)(*(int *)(param_1 + 0x19c) + 0x130) != 0) &
-                                  *(int *)(*(int *)(param_1 + 0x19c) + 0x130) + 8U));
+                                  (-(uint)(*(int *)(param_1->field_0x19c + 0x130) != 0) &
+                                  *(int *)(param_1->field_0x19c + 0x130) + 8U));
         debugPrint("GAME","Plotting course to space station.");
         goto LAB_004df4c0;
       }
@@ -554,7 +554,7 @@ LAB_004df486:
       this_03 = extraout_ECX;
     }
   }
-  (this_03)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+  (this_03)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
 LAB_004df4c0:
   // [seh] ExceptionList = local_10;
   // [cookie] uVar3 = __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
@@ -595,51 +595,51 @@ bool ShipInterface::doEngageCourse(Ship * param_1, int param_2, int param_3, int
   // [seh] local_10 = ExceptionList;
   // [cookie] pSVar5 = (Ship *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  if ((param_1 != (Ship *)0x0) && (*(int *)(param_1 + 0xd4) != 3)) {
+  if ((param_1 != (Ship *)0x0) && (param_1->field_0x0d4 != 3)) {
     pLVar9 = (LogSystem *)0x0;
-    if ((*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) &&
-       (cVar3 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(),
+    if ((*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) &&
+       (cVar3 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(),
        pLVar9 = extraout_ECX, cVar3 != '\0')) {
       pLVar9 = (LogSystem *)0x0;
-      if ((*(int **)(*(int *)(param_1 + 0x40) + 0x10) != (int *)0x0) &&
-         (cVar3 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x10) + 0x10))(),
+      if ((*(int **)(param_1->field_0x40 + 0x10) != (int *)0x0) &&
+         (cVar3 = (**(code **)(**(int **)(param_1->field_0x40 + 0x10) + 0x10))(),
          pLVar9 = extraout_ECX_00, cVar3 != '\0')) {
         pLVar9 = (LogSystem *)0x0;
-        if ((*(int **)(*(int *)(param_1 + 0x40) + 0x18) != (int *)0x0) &&
-           (cVar3 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x18) + 0x10))(),
+        if ((*(int **)(param_1->field_0x40 + 0x18) != (int *)0x0) &&
+           (cVar3 = (**(code **)(**(int **)(param_1->field_0x40 + 0x18) + 0x10))(),
            pLVar9 = extraout_ECX_01, cVar3 != '\0')) {
-          if (*(int *)(param_1 + 0x1c8) - *(int *)(param_1 + 0x1c4) >> 5 == 0) {
+          if ((*(int *)&param_1->vector1End) - (*(int *)&param_1->vector1Begin) >> 5 == 0) {
             // [seh] ExceptionList = local_10;
             return false;
           }
-          if (*(int *)(param_1 + 0xd4) != 0) {
+          if (param_1->field_0x0d4 != 0) {
             // [seh] ExceptionList = local_10;
             return false;
           }
-          *(undefined4 *)(param_1 + 0xd4) = 1;
-          *(undefined4 *)(param_1 + 0x2c0) = 0;
-          *(undefined4 *)(param_1 + 0x2c4) = 0;
-          dVar1 = *(double *)(param_1 + 0x30);
-          pfVar2 = *(float **)(param_1 + 0x1c4);
-          *pfVar2 = (float)*(double *)(param_1 + 0x28);
+          param_1->field_0x0d4 = 1;
+          param_1->travelState = 0;
+          param_1->field_0x2c4 = 0;
+          dVar1 = param_1->positionY;
+          pfVar2 = (*(float **)&param_1->vector1Begin);
+          *pfVar2 = (float)param_1->positionX;
           pfVar2[1] = (float)dVar1;
-          local_18 = (float)*(double *)(param_1 + 0x28);
-          local_14 = (float)*(double *)(param_1 + 0x30);
+          local_18 = (float)param_1->positionX;
+          local_14 = (float)param_1->positionY;
           // [seh] local_8 = 0;
-          fVar10 = ((Vec2 *)(*(int *)(param_1 + 0x1c4) + 8))->getDistanceSq(*(Vec2 *)&local_18);
+          fVar10 = ((Vec2 *)((*(int *)&param_1->vector1Begin) + 8))->getDistanceSq(*(Vec2 *)&local_18);
           fVar6 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
           // [seh] local_8 = 0xffffffff;
-          *(double *)(param_1 + 0x138) =
+          param_1->field_0x138 =
                (double)((1.5 - fVar10 * 0.5 * fVar6 * fVar6) * fVar6 * fVar10);
-          pLVar9 = *(LogSystem **)(param_1 + 0x1c4);
-          iVar7 = *(int *)(param_1 + 0x1c8) - (int)pLVar9 >> 5;
+          pLVar9 = (*(LogSystem **)&param_1->vector1Begin);
+          iVar7 = (*(int *)&param_1->vector1End) - (int)pLVar9 >> 5;
           if ((iVar7 == 0) || (*(int *)(pLVar9 + iVar7 * 0x20 + -0xc) == 0)) {
-            (pLVar9)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)0x0);
+            (pLVar9)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)0x0);
           }
           else {
             (param_1)->getFinalWaypointObject();
             uStack_34 = 0x4df6bb;
-            (logSystem)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)0x0);
+            (logSystem)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)0x0);
           }
           if ((*(int *)(g_gameData + 0xcc) != 0) &&
              (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
@@ -664,7 +664,7 @@ bool ShipInterface::doEngageCourse(Ship * param_1, int param_2, int param_3, int
         }
       }
     }
-    (pLVar9)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+    (pLVar9)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
   }
   // [seh] ExceptionList = local_10;
   return false;
@@ -704,10 +704,10 @@ bool ShipInterface::doFullStop(Ship * param_1, int param_2, int param_3, int par
       return false;
     }
   }
-  if ((*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) &&
-     (cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(), cVar2 != '\0')) {
+  if ((*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) &&
+     (cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(), cVar2 != '\0')) {
     (param_1)->clearWaypointFlags();
-    *(undefined4 *)(param_1 + 0x1c8) = *(undefined4 *)(param_1 + 0x1c4);
+    (*(undefined4 *)&param_1->vector1End) = (*(undefined4 *)&param_1->vector1Begin);
     (param_1)->allStop();
     iVar5 = -1;
     SVar4 = 9;
@@ -745,31 +745,31 @@ bool ShipInterface::doRotateTo(Ship * param_1, int param_2, int param_3, int par
     return false;
   }
   this_ = (LogSystem *)0x0;
-  if ((*(int **)(*(int *)(param_1 + 0x40) + 0x24) == (int *)0x0) ||
-     (cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(0),
+  if ((*(int **)(param_1->field_0x40 + 0x24) == (int *)0x0) ||
+     (cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(0),
      this_ = extraout_ECX, cVar1 == '\0')) {
     pcVar2 = "Not possible: helm non-functional";
   }
   else {
     this_ = (LogSystem *)0x0;
-    if ((*(int **)(*(int *)(param_1 + 0x40) + 0x18) != (int *)0x0) &&
-       (cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x18) + 0x10))(0),
+    if ((*(int **)(param_1->field_0x40 + 0x18) != (int *)0x0) &&
+       (cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x18) + 0x10))(0),
        this_ = extraout_ECX_00, cVar1 != '\0')) {
-      if (*(int *)(param_1 + 0xd4) == 3) {
+      if (param_1->field_0x0d4 == 3) {
         return false;
       }
-      if (*(int *)(param_1 + 0xd4) == 1) {
+      if (param_1->field_0x0d4 == 1) {
         (param_1)->cancelAutopilot();
       }
       (param_1)->rotateTo(unaff_ESI);
-      *(undefined4 *)(param_1 + 0xd4) = 1;
-      *(undefined4 *)(param_1 + 0x2c0) = 0;
-      *(undefined4 *)(param_1 + 0x2c4) = 0;
+      param_1->field_0x0d4 = 1;
+      param_1->travelState = 0;
+      param_1->field_0x2c4 = 0;
       return true;
     }
     pcVar2 = "Not possible: RCS non-functional";
   }
-  (this_)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002, pcVar2);
+  (this_)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002, pcVar2);
   return false;
 }
 
@@ -799,14 +799,14 @@ bool ShipInterface::doFireRCSCW(Ship * param_1, int param_2, int param_3, int pa
   // [cookie] pSVar4 = (Ship *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   this_ = (LogSystem *)0x0;
-  if ((*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) &&
-     (cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(),
+  if ((*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) &&
+     (cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(),
      this_ = extraout_ECX, cVar2 != '\0')) {
     this_ = (LogSystem *)0x0;
-    if ((*(int **)(*(int *)(param_1 + 0x40) + 0x18) != (int *)0x0) &&
-       (cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x18) + 0x10))(),
+    if ((*(int **)(param_1->field_0x40 + 0x18) != (int *)0x0) &&
+       (cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x18) + 0x10))(),
        this_ = extraout_ECX_00, cVar2 != '\0')) {
-      if (*(int *)(param_1 + 0xd4) == 3) {
+      if (param_1->field_0x0d4 == 3) {
         // [seh] ExceptionList = local_10;
         return false;
       }
@@ -833,7 +833,7 @@ bool ShipInterface::doFireRCSCW(Ship * param_1, int param_2, int param_3, int pa
         }
       }
       (param_1)->cancelTravel();
-      iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 0x18);
+      iVar1 = *(int *)(param_1->field_0x40 + 0x18);
       if (iVar1 == 0) {
         soundError(pSVar4);
         debugPrint("GAME","NO RCS TO BURN.");
@@ -847,16 +847,16 @@ bool ShipInterface::doFireRCSCW(Ship * param_1, int param_2, int param_3, int pa
         return true;
       }
       *(undefined1 *)(iVar1 + 0x62) = 1;
-      *(undefined1 **)(param_1 + 0x128) = &DAT_bf800000;
+      (*(undefined1 **)&param_1->field_0x128) = &DAT_bf800000;
       PresentationData::m_selectedHeading = -1.0;
-      *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x18) + 0x34) = 1;
+      *(undefined4 *)(*(int *)(param_1->field_0x40 + 0x18) + 0x34) = 1;
       debugPrint("GAME","BURNING RCS CW.");
       soundHigh(pSVar4);
       // [seh] ExceptionList = local_10;
       return true;
     }
   }
-  (this_)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+  (this_)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
   // [seh] ExceptionList = local_10;
   return false;
 }
@@ -887,19 +887,19 @@ bool ShipInterface::doFireRCSCCW(Ship * param_1, int param_2, int param_3, int p
   // [cookie] pSVar4 = (Ship *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   this_ = (LogSystem *)0x0;
-  if ((*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) &&
-     (cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(),
+  if ((*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) &&
+     (cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(),
      this_ = extraout_ECX, cVar2 != '\0')) {
     this_ = (LogSystem *)0x0;
-    if ((*(int **)(*(int *)(param_1 + 0x40) + 0x18) != (int *)0x0) &&
-       (cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x18) + 0x10))(),
+    if ((*(int **)(param_1->field_0x40 + 0x18) != (int *)0x0) &&
+       (cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x18) + 0x10))(),
        this_ = extraout_ECX_00, cVar2 != '\0')) {
-      if (*(int *)(param_1 + 0xd4) == 3) {
+      if (param_1->field_0x0d4 == 3) {
         // [seh] ExceptionList = local_10;
         return false;
       }
-      if ((*(Ship **)(param_1 + 0x178) != (Ship *)0x0) &&
-         (bVar3 = (*(Ship **)(param_1 + 0x178))->isJumpGate(), bVar3)) {
+      if (((*(Ship **)&param_1->dockTarget) != (Ship *)0x0) &&
+         (bVar3 = ((*(Ship **)&param_1->dockTarget))->isJumpGate(), bVar3)) {
         // [seh] ExceptionList = local_10;
         return false;
       }
@@ -926,7 +926,7 @@ bool ShipInterface::doFireRCSCCW(Ship * param_1, int param_2, int param_3, int p
         }
       }
       (param_1)->cancelTravel();
-      iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 0x18);
+      iVar1 = *(int *)(param_1->field_0x40 + 0x18);
       if (iVar1 == 0) {
         soundError(pSVar4);
         debugPrint("GAME","NO RCS TO BURN.");
@@ -940,16 +940,16 @@ bool ShipInterface::doFireRCSCCW(Ship * param_1, int param_2, int param_3, int p
         return true;
       }
       *(undefined1 *)(iVar1 + 0x62) = 1;
-      *(undefined1 **)(param_1 + 0x128) = &DAT_bf800000;
+      (*(undefined1 **)&param_1->field_0x128) = &DAT_bf800000;
       PresentationData::m_selectedHeading = -1.0;
-      *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x18) + 0x34) = 2;
+      *(undefined4 *)(*(int *)(param_1->field_0x40 + 0x18) + 0x34) = 2;
       soundHigh(pSVar4);
       debugPrint("GAME","BURNING RCS CCW.");
       // [seh] ExceptionList = local_10;
       return true;
     }
   }
-  (this_)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+  (this_)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
   // [seh] ExceptionList = local_10;
   return false;
 }
@@ -970,34 +970,34 @@ bool ShipInterface::doStopRCS(Ship * param_1, int param_2, int param_3, int para
   if (param_1 == (Ship *)0x0) {
     return false;
   }
-  if (*(int *)(param_1 + 0xd4) == 3) {
+  if (param_1->field_0x0d4 == 3) {
     return false;
   }
   this_ = (LogSystem *)0x0;
-  if ((*(int **)(*(int *)(param_1 + 0x40) + 0x24) == (int *)0x0) ||
-     (cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(0),
+  if ((*(int **)(param_1->field_0x40 + 0x24) == (int *)0x0) ||
+     (cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(0),
      this_ = extraout_ECX, cVar1 == '\0')) {
     pcVar3 = "Not possible: helm non-functional";
   }
   else {
     this_ = (LogSystem *)0x0;
-    if ((*(int **)(*(int *)(param_1 + 0x40) + 0x18) != (int *)0x0) &&
-       (cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x18) + 0x10))(0),
+    if ((*(int **)(param_1->field_0x40 + 0x18) != (int *)0x0) &&
+       (cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x18) + 0x10))(0),
        this_ = extraout_ECX_00, cVar1 != '\0')) {
-      if (*(int *)(param_1 + 0xd4) == 3) {
+      if (param_1->field_0x0d4 == 3) {
         return false;
       }
-      if ((*(Ship **)(param_1 + 0x178) != (Ship *)0x0) &&
-         (bVar2 = (*(Ship **)(param_1 + 0x178))->isJumpGate(), bVar2)) {
+      if (((*(Ship **)&param_1->dockTarget) != (Ship *)0x0) &&
+         (bVar2 = ((*(Ship **)&param_1->dockTarget))->isJumpGate(), bVar2)) {
         return false;
       }
       (param_1)->cancelTravel();
-      if (*(int *)(*(int *)(param_1 + 0x40) + 0x18) == 0) {
+      if (*(int *)(param_1->field_0x40 + 0x18) == 0) {
         soundError(unaff_ESI);
         debugPrint("GAME","NO RCS TO BURN.");
         return false;
       }
-      *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x18) + 0x62) = 0;
+      *(undefined1 *)(*(int *)(param_1->field_0x40 + 0x18) + 0x62) = 0;
       PresentationData::m_selectedHeading = -1.0;
       soundLow(unaff_ESI);
       debugPrint("GAME","STOPPING RCS BURN.");
@@ -1005,7 +1005,7 @@ bool ShipInterface::doStopRCS(Ship * param_1, int param_2, int param_3, int para
     }
     pcVar3 = "Not possible: RCS non-functional";
   }
-  (this_)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002, pcVar3);
+  (this_)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002, pcVar3);
   return false;
 }
 
@@ -1019,9 +1019,9 @@ bool ShipInterface::doToggleEMCON(Ship * param_1, int param_2, int param_3, int 
   
   if ((((*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1) &&
        (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 0)) &&
-      (*(char *)(*(int *)(param_1 + 0x254) + 0xdf) != '\0')) && (*(int *)(param_1 + 0xd4) != 3)) {
-    if ((*(Ship **)(param_1 + 0x178) != (Ship *)0x0) &&
-       (bVar1 = (*(Ship **)(param_1 + 0x178))->isJumpGate(), param_1 = extraout_EDX, bVar1)) {
+      (*(char *)((*(int *)&param_1->shipClass) + 0xdf) != '\0')) && (param_1->field_0x0d4 != 3)) {
+    if (((*(Ship **)&param_1->dockTarget) != (Ship *)0x0) &&
+       (bVar1 = ((*(Ship **)&param_1->dockTarget))->isJumpGate(), param_1 = extraout_EDX, bVar1)) {
       return false;
     }
     if (((byte *)param_1)[0xe4] == (byte)0x0) {
@@ -1058,11 +1058,11 @@ bool ShipInterface::doActiveEMCONMode(Ship * param_1, int param_2, int param_3, 
   // [seh] local_10 = ExceptionList;
   if ((((*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1) &&
        (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 0)) &&
-      (*(char *)(*(int *)(param_1 + 0x254) + 0xdf) != '\0')) && (*(int *)(param_1 + 0xd4) != 3)) {
+      (*(char *)((*(int *)&param_1->shipClass) + 0xdf) != '\0')) && (param_1->field_0x0d4 != 3)) {
     iVar6 = -1;
     SVar4 = 3;
     // [seh] ExceptionList = &local_10;
-    *(undefined1 *)(*(int *)(param_1 + 0x40) + 0x34) = 0;
+    *(undefined1 *)(param_1->field_0x40 + 0x34) = 0;
     uStack_2c = 0x4e0037;
     pSVar3 = param_1;
     pSVar1 = ghidra::any_singleton();
@@ -1114,7 +1114,7 @@ bool ShipInterface::doDeactivateEMCONMode(Ship * param_1, int param_2, int param
   // [seh] local_10 = ExceptionList;
   if ((((*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1) &&
        (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 0)) &&
-      (*(char *)(*(int *)(param_1 + 0x254) + 0xdf) != '\0')) && (*(int *)(param_1 + 0xd4) != 3)) {
+      (*(char *)((*(int *)&param_1->shipClass) + 0xdf) != '\0')) && (param_1->field_0x0d4 != 3)) {
     iVar7 = -1;
     SVar5 = 4;
     uStack_38 = 0x4e0154;
@@ -1123,13 +1123,13 @@ bool ShipInterface::doDeactivateEMCONMode(Ship * param_1, int param_2, int param
     pSVar1 = ghidra::any_singleton();
     uStack_34 = 0x4e015e;
     (pSVar1)->playSound(pSVar4, SVar5, iVar7);
-    iVar7 = *(int *)(param_1 + 0x40);
+    iVar7 = param_1->field_0x40;
     uVar3 = 0;
     ((byte *)(param_1))[0xe4] = 0;
     if (*(int *)(iVar7 + 0x40) - *(int *)(iVar7 + 0x3c) >> 2 != 0) {
       do {
         (*(ShipModule **)(*(int *)(iVar7 + 0x3c) + uVar3 * 4))->connect(param_1);
-        iVar7 = *(int *)(param_1 + 0x40);
+        iVar7 = param_1->field_0x40;
         uVar3 = uVar3 + 1;
       } while (uVar3 < (uint)(*(int *)(iVar7 + 0x40) - *(int *)(iVar7 + 0x3c) >> 2));
     }
@@ -1162,12 +1162,12 @@ bool ShipInterface::doEnableLADAR(Ship * param_1, int param_2, int param_3, int 
   Sound SVar2;
   int iVar3;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 4) != (int *)0x0) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 4) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 4) != (int *)0x0) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 4) + 0x10))(0);
     if (cVar1 != '\0') {
       iVar3 = -1;
       SVar2 = 8;
-      *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x40) + 4) + 0x62) = 1;
+      *(undefined1 *)(*(int *)(param_1->field_0x40 + 4) + 0x62) = 1;
       this_ = ghidra::any_singleton();
       (this_)->playSound(param_1, SVar2, iVar3);
       return true;
@@ -1186,12 +1186,12 @@ bool ShipInterface::doDisableLADAR(Ship * param_1, int param_2, int param_3, int
   Sound SVar2;
   int iVar3;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 4) != (int *)0x0) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 4) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 4) != (int *)0x0) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 4) + 0x10))(0);
     if (cVar1 != '\0') {
       iVar3 = -1;
       SVar2 = 9;
-      *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x40) + 4) + 0x62) = 0;
+      *(undefined1 *)(*(int *)(param_1->field_0x40 + 4) + 0x62) = 0;
       this_ = ghidra::any_singleton();
       (this_)->playSound(param_1, SVar2, iVar3);
       return true;
@@ -1208,10 +1208,10 @@ bool ShipInterface::doToggleLADAR(Ship * param_1, int param_2, int param_3, int 
   char cVar1;
   bool bVar2;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 4) != (int *)0x0) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 4) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 4) != (int *)0x0) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 4) + 0x10))(0);
     if (cVar1 != '\0') {
-      if (*(char *)(*(int *)(*(int *)(param_1 + 0x40) + 4) + 0x62) != '\0') {
+      if (*(char *)(*(int *)(param_1->field_0x40 + 4) + 0x62) != '\0') {
         bVar2 = doDisableLADAR(param_1,0,0,0);
         return bVar2;
       }
@@ -1232,12 +1232,12 @@ bool ShipInterface::doActivatePDS(Ship * param_1, int param_2, int param_3, int 
   Sound SVar2;
   int iVar3;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0xc) != (int *)0x0) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0xc) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0xc) != (int *)0x0) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0xc) + 0x10))(0);
     if (cVar1 != '\0') {
       iVar3 = -1;
       SVar2 = 8;
-      *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x40) + 0xc) + 0x62) = 1;
+      *(undefined1 *)(*(int *)(param_1->field_0x40 + 0xc) + 0x62) = 1;
       this_ = ghidra::any_singleton();
       (this_)->playSound(param_1, SVar2, iVar3);
       return true;
@@ -1256,12 +1256,12 @@ bool ShipInterface::doDectivatePDS(Ship * param_1, int param_2, int param_3, int
   Sound SVar2;
   int iVar3;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0xc) != (int *)0x0) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0xc) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0xc) != (int *)0x0) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0xc) + 0x10))(0);
     if (cVar1 != '\0') {
       iVar3 = -1;
       SVar2 = 9;
-      *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x40) + 0xc) + 0x62) = 0;
+      *(undefined1 *)(*(int *)(param_1->field_0x40 + 0xc) + 0x62) = 0;
       this_ = ghidra::any_singleton();
       (this_)->playSound(param_1, SVar2, iVar3);
       return true;
@@ -1278,10 +1278,10 @@ bool ShipInterface::doTogglePDS(Ship * param_1, int param_2, int param_3, int pa
   char cVar1;
   bool bVar2;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0xc) != (int *)0x0) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0xc) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0xc) != (int *)0x0) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0xc) + 0x10))(0);
     if (cVar1 != '\0') {
-      if (*(char *)(*(int *)(*(int *)(param_1 + 0x40) + 0xc) + 0x62) != '\0') {
+      if (*(char *)(*(int *)(param_1->field_0x40 + 0xc) + 0x62) != '\0') {
         bVar2 = doDectivatePDS(param_1,0,0,0);
         return bVar2;
       }
@@ -1322,23 +1322,23 @@ bool ShipInterface::doFireCM(Ship * param_1, int param_2, int param_3, int param
   // [seh] puStack_c = &DAT_005c01c0;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if ((*(int **)(*(int *)(param_1 + 0x40) + 8) != (int *)0x0) &&
-     (cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 8) + 0x10))(), cVar2 != '\0')) {
-    iVar7 = *(int *)(*(int *)(param_1 + 0x40) + 8);
+  if ((*(int **)(param_1->field_0x40 + 8) != (int *)0x0) &&
+     (cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 8) + 0x10))(), cVar2 != '\0')) {
+    iVar7 = *(int *)(param_1->field_0x40 + 8);
     if ((0 < *(int *)(iVar7 + 0x68)) && (*(float *)(iVar7 + 0x6c) <= -1.0)) {
       iVar3 = *(int *)(iVar7 + 0x68) + -1;
       *(int *)(iVar7 + 0x68) = iVar3;
       if (0 < iVar3) {
-        iVar7 = *(int *)(*(int *)(param_1 + 0x40) + 8);
+        iVar7 = *(int *)(param_1->field_0x40 + 8);
         iVar3 = (*(ComponentInterfaceInstance **)(iVar7 + 0xc))->getEfficiencyPercent();
-        *(float *)(*(int *)(*(int *)(param_1 + 0x40) + 8) + 0x6c) =
+        *(float *)(*(int *)(param_1->field_0x40 + 8) + 0x6c) =
              (((float)iVar3 / 100.0 - 1.0) * -1.0 + 1.0) * 0.5 *
              *(float *)(*(int *)(iVar7 + 8) + 0x108);
       }
-      pbVar1 = (std::string *)(param_1 + 0x238);
+      pbVar1 =(std::string *)&param_1->field_0x238;
       ghidra::str::ctor(abStack_40,pbVar1);
-      fStack_50 = (float)*(double *)(param_1 + 0x28);
-      uStack_54 = *(undefined4 *)(param_1 + 0x20);
+      fStack_50 = (float)param_1->positionX;
+      uStack_54 = param_1->field_0x20;
       uStack_58 = 0x4e050a;
       GameLogic::addCountermeasure();
       iVar7 = -1;
@@ -1390,13 +1390,13 @@ bool ShipInterface::doMainDrivePowerIncrease(Ship * param_1, int param_2, int pa
   Sound SVar3;
   int iVar4;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x10) != (int *)0x0) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x10) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0x10) != (int *)0x0) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x10) + 0x10))(0);
     if (cVar2 != '\0') {
-      piVar1 = (int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100);
+      piVar1 = (int *)(*(int *)(param_1->field_0x40 + 0x10) + 100);
       *piVar1 = *piVar1 + 10;
-      if (100 < *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100)) {
-        *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100) = 100;
+      if (100 < *(int *)(*(int *)(param_1->field_0x40 + 0x10) + 100)) {
+        *(undefined4 *)(*(int *)(param_1->field_0x40 + 0x10) + 100) = 100;
       }
       iVar4 = -1;
       SVar3 = 8;
@@ -1419,13 +1419,13 @@ bool ShipInterface::doMainDrivePowerDecrease(Ship * param_1, int param_2, int pa
   Sound SVar3;
   int iVar4;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x10) != (int *)0x0) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x10) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0x10) != (int *)0x0) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x10) + 0x10))(0);
     if (cVar2 != '\0') {
-      piVar1 = (int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100);
+      piVar1 = (int *)(*(int *)(param_1->field_0x40 + 0x10) + 100);
       *piVar1 = *piVar1 + -10;
-      if (*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100) < 10) {
-        *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100) = 10;
+      if (*(int *)(*(int *)(param_1->field_0x40 + 0x10) + 100) < 10) {
+        *(undefined4 *)(*(int *)(param_1->field_0x40 + 0x10) + 100) = 10;
       }
       iVar4 = -1;
       SVar3 = 9;
@@ -1451,12 +1451,12 @@ bool ShipInterface::doPwrCurrentModulePowerIncrease(Ship * param_1, int param_2,
   int iVar6;
   
   uVar4 = 0;
-  iVar6 = *(int *)(*(int *)(param_1 + 0x40) + 0x3c);
-  uVar3 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - iVar6 >> 2;
+  iVar6 = *(int *)(param_1->field_0x40 + 0x3c);
+  uVar3 = *(int *)(param_1->field_0x40 + 0x40) - iVar6 >> 2;
   if (uVar3 != 0) {
     do {
       piVar1 = *(int **)(iVar6 + uVar4 * 4);
-      if (piVar1[4] == *(int *)(param_1 + 0x1e8)) {
+      if (piVar1[4] == param_1->field_0x1e8) {
         if (piVar1 == (int *)0x0) {
           return false;
         }
@@ -1464,10 +1464,10 @@ bool ShipInterface::doPwrCurrentModulePowerIncrease(Ship * param_1, int param_2,
         if (cVar2 == '\0') {
           return false;
         }
-        piVar1 = (int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100);
+        piVar1 = (int *)(*(int *)(param_1->field_0x40 + 0x10) + 100);
         *piVar1 = *piVar1 + 10;
-        if (100 < *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100)) {
-          *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100) = 100;
+        if (100 < *(int *)(*(int *)(param_1->field_0x40 + 0x10) + 100)) {
+          *(undefined4 *)(*(int *)(param_1->field_0x40 + 0x10) + 100) = 100;
         }
         iVar6 = -1;
         SVar5 = 8;
@@ -1495,12 +1495,12 @@ bool ShipInterface::doPwrCurrentModulePowerDecrease(Ship * param_1, int param_2,
   int iVar6;
   
   uVar4 = 0;
-  iVar6 = *(int *)(*(int *)(param_1 + 0x40) + 0x3c);
-  uVar3 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - iVar6 >> 2;
+  iVar6 = *(int *)(param_1->field_0x40 + 0x3c);
+  uVar3 = *(int *)(param_1->field_0x40 + 0x40) - iVar6 >> 2;
   if (uVar3 != 0) {
     do {
       piVar1 = *(int **)(iVar6 + uVar4 * 4);
-      if (piVar1[4] == *(int *)(param_1 + 0x1e8)) {
+      if (piVar1[4] == param_1->field_0x1e8) {
         if (piVar1 == (int *)0x0) {
           return false;
         }
@@ -1508,10 +1508,10 @@ bool ShipInterface::doPwrCurrentModulePowerDecrease(Ship * param_1, int param_2,
         if (cVar2 == '\0') {
           return false;
         }
-        piVar1 = (int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100);
+        piVar1 = (int *)(*(int *)(param_1->field_0x40 + 0x10) + 100);
         *piVar1 = *piVar1 + -10;
-        if (*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100) < 10) {
-          *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100) = 10;
+        if (*(int *)(*(int *)(param_1->field_0x40 + 0x10) + 100) < 10) {
+          *(undefined4 *)(*(int *)(param_1->field_0x40 + 0x10) + 100) = 10;
         }
         iVar6 = -1;
         SVar5 = 9;
@@ -1539,24 +1539,24 @@ bool ShipInterface::doEngConnectCurrentModule(Ship * param_1, int param_2, int p
   Sound SVar5;
   int iVar6;
   
-  if (*(int *)(param_1 + 0x1e4) != -1) {
+  if (param_1->field_0x1e4 != -1) {
     uVar3 = 0;
-    iVar6 = *(int *)(*(int *)(param_1 + 0x40) + 0x3c);
-    uVar1 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - iVar6 >> 2;
+    iVar6 = *(int *)(param_1->field_0x40 + 0x3c);
+    uVar1 = *(int *)(param_1->field_0x40 + 0x40) - iVar6 >> 2;
     if (uVar1 != 0) {
       do {
         this_ = *(ShipModule **)(iVar6 + uVar3 * 4);
-        if (*(int *)((char *)this_ + 0x10) == *(int *)(param_1 + 0x1e4)) {
+        if (*(int *)((char *)this_ + 0x10) == param_1->field_0x1e4) {
           if (this_ == (ShipModule *)0x0) {
             return false;
           }
-          if ((*(int *)(*(int *)((char *)this_ + 8) + 4) == 1) && (*(int *)(param_1 + 0xd4) == 3)) {
+          if ((*(int *)(*(int *)((char *)this_ + 8) + 4) == 1) && (param_1->field_0x0d4 == 3)) {
             iVar6 = -1;
             SVar5 = 10;
             pSVar4 = param_1;
             pSVar2 = ghidra::any_singleton();
             (pSVar2)->playSound(pSVar4, SVar5, iVar6);
-            (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224),&DAT_00000002,
+            (this_00)->addLogLine((*(LogPriority *)&param_1->logOrComms),&DAT_00000002,
                        "Cannot start reactor when docked.");
             return false;
           }
@@ -1588,14 +1588,14 @@ bool ShipInterface::doEngDisconnectCurrentModule(Ship * param_1, int param_2, in
   Sound SVar4;
   int iVar5;
   
-  if (*(int *)(param_1 + 0x1e4) != -1) {
+  if (param_1->field_0x1e4 != -1) {
     uVar2 = 0;
-    iVar5 = *(int *)(*(int *)(param_1 + 0x40) + 0x3c);
-    uVar1 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - iVar5 >> 2;
+    iVar5 = *(int *)(param_1->field_0x40 + 0x3c);
+    uVar1 = *(int *)(param_1->field_0x40 + 0x40) - iVar5 >> 2;
     if (uVar1 != 0) {
       do {
         this_ = *(ShipModule **)(iVar5 + uVar2 * 4);
-        if (*(int *)((char *)this_ + 0x10) == *(int *)(param_1 + 0x1e4)) {
+        if (*(int *)((char *)this_ + 0x10) == param_1->field_0x1e4) {
           if (this_ == (ShipModule *)0x0) {
             return false;
           }
@@ -1627,14 +1627,14 @@ bool ShipInterface::doEngOpenCurrentModule(Ship * param_1, int param_2, int para
   Sound SVar5;
   int iVar6;
   
-  if (*(int *)(param_1 + 0x1e4) != -1) {
+  if (param_1->field_0x1e4 != -1) {
     uVar3 = 0;
-    iVar6 = *(int *)(*(int *)(param_1 + 0x40) + 0x3c);
-    uVar2 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - iVar6 >> 2;
+    iVar6 = *(int *)(param_1->field_0x40 + 0x3c);
+    uVar2 = *(int *)(param_1->field_0x40 + 0x40) - iVar6 >> 2;
     if (uVar2 != 0) {
       do {
         iVar1 = *(int *)(iVar6 + uVar3 * 4);
-        if (*(int *)(iVar1 + 0x10) == *(int *)(param_1 + 0x1e4)) {
+        if (*(int *)(iVar1 + 0x10) == param_1->field_0x1e4) {
           if (iVar1 == 0) {
             return false;
           }
@@ -1644,8 +1644,8 @@ bool ShipInterface::doEngOpenCurrentModule(Ship * param_1, int param_2, int para
           this_ = ghidra::any_singleton();
           (this_)->playSound(pSVar4, SVar5, iVar6);
           *(undefined1 *)(iVar1 + 0x1d) = 1;
-          *(undefined4 *)(param_1 + 0x1d8) = *(undefined4 *)(param_1 + 0x1e4);
-          *(undefined4 *)(param_1 + 0x1dc) = 0xffffffff;
+          param_1->field_0x1d8 = param_1->field_0x1e4;
+          param_1->field_0x1dc = 0xffffffff;
           return true;
         }
         uVar3 = uVar3 + 1;
@@ -1670,8 +1670,8 @@ bool ShipInterface::doEngCloseCurrentModule(Ship * param_1, int param_2, int par
   pSVar1 = param_1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(pSVar1, SVar2, iVar3);
-  *(undefined4 *)(param_1 + 0x1d8) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x1dc) = 0xffffffff;
+  param_1->field_0x1d8 = 0xffffffff;
+  param_1->field_0x1dc = 0xffffffff;
   return true;
 }
 
@@ -1686,12 +1686,12 @@ bool ShipInterface::doEngRepairCurrentComponent(Ship * param_1, int param_2, int
   Sound SVar4;
   int iVar5;
   
-  if ((99 < *(int *)(param_1 + 0x1dc)) &&
-     (iVar5 = *(int *)(*(int *)(*(int *)(param_1 + 0x1f8) + 0x44) + -400 +
-                      *(int *)(param_1 + 0x1dc) * 4), iVar5 != 0)) {
-    if (*(float *)(param_1 + 0x154) <= 0.0) {
-      *(int *)(param_1 + 0x158) = iVar5;
-      *(undefined4 *)(param_1 + 0x154) = 0x40800000;
+  if ((99 < param_1->field_0x1dc) &&
+     (iVar5 = *(int *)(*(int *)((*(int *)&param_1->cargoHold) + 0x44) + -400 +
+                      param_1->field_0x1dc * 4), iVar5 != 0)) {
+    if ((*(float *)&param_1->field_0x154) <= 0.0) {
+      param_1->field_0x158 = iVar5;
+      param_1->field_0x154 = 0x40800000;
     }
     iVar5 = -1;
     SVar4 = 8;
@@ -1764,11 +1764,11 @@ bool ShipInterface::doTogglePwrCurrentModuleEmcon(Ship * param_1, int param_2, i
   int iVar5;
   uint uVar6;
   
-  iVar2 = *(int *)(param_1 + 0x1e8);
+  iVar2 = param_1->field_0x1e8;
   if (iVar2 == -1) {
     return false;
   }
-  this_ = *(SystemManager **)(param_1 + 0x40);
+  this_ = (*(SystemManager **)&param_1->field_0x40);
   uVar3 = 0;
   uVar6 = *(int *)((char *)this_ + 0x40) - *(int *)((char *)this_ + 0x3c) >> 2;
   if (uVar6 != 0) {
@@ -1800,16 +1800,16 @@ bool ShipInterface::doTogglePwrCurrentModulePower(Ship * param_1, int param_2, i
   ShipModule *this_;
   Sound SVar5;
   
-  if (*(int *)(param_1 + 0x1e8) == -1) {
+  if (param_1->field_0x1e8 == -1) {
     return false;
   }
   uVar4 = 0;
-  iVar2 = *(int *)(*(int *)(param_1 + 0x40) + 0x3c);
-  uVar1 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - iVar2 >> 2;
+  iVar2 = *(int *)(param_1->field_0x40 + 0x3c);
+  uVar1 = *(int *)(param_1->field_0x40 + 0x40) - iVar2 >> 2;
   if (uVar1 != 0) {
     do {
       this_ = *(ShipModule **)(iVar2 + uVar4 * 4);
-      if (*(int *)((char *)this_ + 0x10) == *(int *)(param_1 + 0x1e8)) goto LAB_004e0bdf;
+      if (*(int *)((char *)this_ + 0x10) == param_1->field_0x1e8) goto LAB_004e0bdf;
       uVar4 = uVar4 + 1;
     } while (uVar4 < uVar1);
   }
@@ -1866,14 +1866,14 @@ bool ShipInterface::doPwrRaisePriority(Ship * param_1, int param_2, int param_3,
   ghidra::str::assign(local_3c,"",0);
   bVar6 = ShipData::checkPwrCanRaisePriority(param_1,0);
   if (bVar6) {
-    iVar8 = *(int *)(param_1 + 0x40);
+    iVar8 = param_1->field_0x40;
     uVar9 = 0;
     iVar2 = *(int *)(iVar8 + 0x3c);
     uVar10 = *(int *)(iVar8 + 0x40) - iVar2 >> 2;
     if (uVar10 != 0) {
       do {
         local_c = *(AnimationFrames **)(iVar2 + uVar9 * 4);
-        if (*(int *)(local_c + 0x10) == *(int *)(param_1 + 0x1e8)) goto LAB_004e0cc5;
+        if (*(int *)(local_c + 0x10) == param_1->field_0x1e8) goto LAB_004e0cc5;
         uVar9 = uVar9 + 1;
       } while (uVar9 < uVar10);
     }
@@ -1890,13 +1890,13 @@ LAB_004e0cc5:
           local_8 = local_c;
           puVar7 = (undefined4 *)ghidra::lib::remove___x28_x29();
           pvVar4 = (void *)*puVar7;
-          iVar8 = *(int *)(param_1 + 0x40);
+          iVar8 = param_1->field_0x40;
           if (pvVar4 != pvVar3) {
             sVar11 = *(int *)(iVar8 + 0x40) - (int)pvVar3;
             uStack_34 = 0x4e0d20;
             memmove(pvVar4,pvVar3,sVar11);
             *(size_t *)(iVar8 + 0x40) = sVar11 + (int)pvVar4;
-            iVar8 = *(int *)(param_1 + 0x40);
+            iVar8 = param_1->field_0x40;
           }
           ppAVar5 = *(AnimationFrames ***)(iVar8 + 0x40);
           ppAVar1 = (AnimationFrames **)(*(int *)(iVar8 + 0x3c) + (uVar9 - 1) * 4);
@@ -1952,14 +1952,14 @@ bool ShipInterface::doPwrLowerPriority(Ship * param_1, int param_2, int param_3,
   ghidra::str::assign(local_3c,"",0);
   bVar6 = ShipData::checkPwrCanLowerPriority(param_1,0);
   if (bVar6) {
-    iVar8 = *(int *)(param_1 + 0x40);
+    iVar8 = param_1->field_0x40;
     uVar9 = 0;
     iVar2 = *(int *)(iVar8 + 0x3c);
     uVar10 = *(int *)(iVar8 + 0x40) - iVar2 >> 2;
     if (uVar10 != 0) {
       do {
         local_c = *(AnimationFrames **)(iVar2 + uVar9 * 4);
-        if (*(int *)(local_c + 0x10) == *(int *)(param_1 + 0x1e8)) goto LAB_004e0e25;
+        if (*(int *)(local_c + 0x10) == param_1->field_0x1e8) goto LAB_004e0e25;
         uVar9 = uVar9 + 1;
       } while (uVar9 < uVar10);
     }
@@ -1976,13 +1976,13 @@ LAB_004e0e25:
           local_8 = local_c;
           puVar7 = (undefined4 *)ghidra::lib::remove___x28_x29();
           pvVar4 = (void *)*puVar7;
-          iVar8 = *(int *)(param_1 + 0x40);
+          iVar8 = param_1->field_0x40;
           if (pvVar4 != pvVar3) {
             sVar11 = *(int *)(iVar8 + 0x40) - (int)pvVar3;
             uStack_34 = 0x4e0e80;
             memmove(pvVar4,pvVar3,sVar11);
             *(size_t *)(iVar8 + 0x40) = sVar11 + (int)pvVar4;
-            iVar8 = *(int *)(param_1 + 0x40);
+            iVar8 = param_1->field_0x40;
           }
           ppAVar5 = *(AnimationFrames ***)(iVar8 + 0x40);
           ppAVar1 = (AnimationFrames **)(*(int *)(iVar8 + 0x3c) + (uVar9 + 1) * 4);
@@ -2024,10 +2024,10 @@ bool ShipInterface::doPwrSelectModule(Ship * param_1, int param_2, int param_3, 
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, (param_2 == -1) + 8, -1);
   iVar1 = -1;
-  if (*(int *)(param_1 + 0x1e8) != param_2) {
+  if (param_1->field_0x1e8 != param_2) {
     iVar1 = param_2;
   }
-  *(int *)(param_1 + 0x1e8) = iVar1;
+  param_1->field_0x1e8 = iVar1;
   return true;
 }
 
@@ -2040,10 +2040,10 @@ bool ShipInterface::doEngSelectModule(Ship * param_1, int param_2, int param_3, 
   int iVar1;
   
   iVar1 = -1;
-  if (*(int *)(param_1 + 0x1e4) != param_2) {
+  if (param_1->field_0x1e4 != param_2) {
     iVar1 = param_2;
   }
-  *(int *)(param_1 + 0x1e4) = iVar1;
+  param_1->field_0x1e4 = iVar1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, (iVar1 == -1) + 8, -1);
   return true;
@@ -2079,12 +2079,12 @@ bool ShipInterface::doEngMoveComponent(Ship * param_1, int param_2, int param_3,
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   uVar11 = 0;
-  piVar9 = *(int **)(*(int *)(param_1 + 0x40) + 0x3c);
-  uVar5 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - (int)piVar9 >> 2;
+  piVar9 = *(int **)(param_1->field_0x40 + 0x3c);
+  uVar5 = *(int *)(param_1->field_0x40 + 0x40) - (int)piVar9 >> 2;
   if (uVar5 != 0) {
     do {
       piVar1 = (int *)*piVar9;
-      if (piVar1[4] == *(int *)(param_1 + 0x1e4)) {
+      if (piVar1[4] == param_1->field_0x1e4) {
         if (piVar1 != (int *)0x0) {
           bVar3 = (std::string)(**(code **)(*piVar1 + 0x10))();
           if (param_2 < 100) {
@@ -2104,7 +2104,7 @@ bool ShipInterface::doEngMoveComponent(Ship * param_1, int param_2, int param_3,
             pGVar10 = g_gameLogic;
             *(int *)(piVar1[3] + 4 + param_2 * 4) = iVar14;
             if (((byte *)pGVar10)[0x70] != (byte)0x0) {
-              ghidra::str::ctor(abStack_48,(std::string *)(param_1 + 0x238));
+              ghidra::str::ctor(abStack_48,(std::string *)&param_1->field_0x238);
               // [seh] local_8 = 0;
               pNVar7 = ghidra::any_singleton();
               // [seh] local_8 = 0xffffffff;
@@ -2113,7 +2113,7 @@ bool ShipInterface::doEngMoveComponent(Ship * param_1, int param_2, int param_3,
             }
             *(int *)(piVar1[3] + 4 + param_3 * 4) = iVar2;
             if (((byte *)pGVar10)[0x70] != (byte)0x0) {
-              ghidra::str::ctor(abStack_48,(std::string *)(param_1 + 0x238));
+              ghidra::str::ctor(abStack_48,(std::string *)&param_1->field_0x238);
               // [seh] local_8 = 1;
               pNVar7 = ghidra::any_singleton();
               // [seh] local_8 = 0xffffffff;
@@ -2204,7 +2204,7 @@ bool ShipInterface::doEngUnmountComponent(Ship * param_1, int param_2, int param
   }
   // [seh] ExceptionList = &local_10;
   if (param_2 < 100) {
-    pSVar4 = (*(SystemManager **)(param_1 + 0x40))->getModule(*(int *)(param_1 + 0x1e4))
+    pSVar4 = ((*(SystemManager **)&param_1->field_0x40))->getModule(param_1->field_0x1e4)
     ;
     if (*(int *)(*(int *)(pSVar4 + 0xc) + 4 + param_2 * 4) == 0) {
       debugPrint("GAME","%s: no component found at offset %d");
@@ -2217,7 +2217,7 @@ bool ShipInterface::doEngUnmountComponent(Ship * param_1, int param_2, int param
     else {
       uStack_38 = 0x4e13af;
       debugPrint("GAME","%s: Unmounting addon \'%s\' from module \'%s\'");
-      iVar11 = *(int *)(param_1 + 0x1f8);
+      iVar11 = (*(int *)&param_1->cargoHold);
       ppAVar5 = (AnimationFrames **)(*(int *)(pSVar4 + 0xc) + param_2 * 4 + 4);
       ppAVar2 = *(AnimationFrames ***)(iVar11 + 0x48);
       if (*(AnimationFrames ***)(iVar11 + 0x4c) == ppAVar2) {
@@ -2251,12 +2251,12 @@ bool ShipInterface::doEngUnmountComponent(Ship * param_1, int param_2, int param
       return true;
     }
     ghidra::str::ctor
-              ((std::string *)&stack0xffffffc0,(std::string *)(param_1 + 0x238));
+              ((std::string *)&stack0xffffffc0,(std::string *)&param_1->field_0x238);
     // [seh] local_8 = 2;
   }
   else {
     iVar11 = param_2 + -100;
-    pSVar4 = (*(SystemManager **)(param_1 + 0x40))->getModule(*(int *)(param_1 + 0x1e4))
+    pSVar4 = ((*(SystemManager **)&param_1->field_0x40))->getModule(param_1->field_0x1e4)
     ;
     if (*(int *)(iVar11 * 4 + 0x54 + *(int *)(pSVar4 + 0xc)) == 0) {
       debugPrint("GAME","%s: no addon found at offset %d");
@@ -2266,7 +2266,7 @@ bool ShipInterface::doEngUnmountComponent(Ship * param_1, int param_2, int param
       uStack_38 = 0x4e129f;
       debugPrint("GAME","%s: Unmounting addon \'%s\' from module \'%s\'");
       ppAVar5 = (AnimationFrames **)(*(int *)(pSVar4 + 0xc) + iVar11 * 4 + 0x54);
-      iVar1 = *(int *)(param_1 + 0x1f8);
+      iVar1 = (*(int *)&param_1->cargoHold);
       ppAVar2 = *(AnimationFrames ***)(iVar1 + 0x48);
       if (*(AnimationFrames ***)(iVar1 + 0x4c) == ppAVar2) {
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(iVar1 + 0x44),ppAVar2,ppAVar5);
@@ -2287,7 +2287,7 @@ bool ShipInterface::doEngUnmountComponent(Ship * param_1, int param_2, int param
       return true;
     }
     ghidra::str::ctor
-              ((std::string *)&stack0xffffffc0,(std::string *)(param_1 + 0x238));
+              ((std::string *)&stack0xffffffc0,(std::string *)&param_1->field_0x238);
     // [seh] local_8 = 0;
   }
   pNVar8 = ghidra::any_singleton();
@@ -2336,13 +2336,13 @@ bool ShipInterface::doEngMountComponent(Ship * param_1, int param_2, int param_3
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   uVar15 = 0;
-  iVar21 = *(int *)(*(int *)(*(int *)(param_1 + 0x1f8) + 0x44) + param_3 * 4);
-  piVar14 = *(int **)(*(int *)(param_1 + 0x40) + 0x3c);
-  uVar9 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - (int)piVar14 >> 2;
+  iVar21 = *(int *)(*(int *)((*(int *)&param_1->cargoHold) + 0x44) + param_3 * 4);
+  piVar14 = *(int **)(param_1->field_0x40 + 0x3c);
+  uVar9 = *(int *)(param_1->field_0x40 + 0x40) - (int)piVar14 >> 2;
   if (uVar9 != 0) {
     do {
       piVar16 = (int *)*piVar14;
-      if (piVar16[4] == *(int *)(param_1 + 0x1e4)) goto LAB_004e1531;
+      if (piVar16[4] == param_1->field_0x1e4) goto LAB_004e1531;
       uVar15 = uVar15 + 1;
       piVar14 = piVar14 + 1;
     } while (uVar15 < uVar9);
@@ -2368,7 +2368,7 @@ LAB_004e1531:
         soundHigh(pSVar22);
         *(int *)(piVar16[3] + 0x54 + param_2 * 4) = iVar21;
         ghidra::lib::remove___x28_x29();
-        ghidra::lib::vector__erase((ghidra::vector *)(*(int *)(param_1 + 0x1f8) + 0x44));
+        ghidra::lib::vector__erase((ghidra::vector *)((*(int *)&param_1->cargoHold) + 0x44));
         uStack_4c = 0x4e18a6;
         debugPrint("DETAIL","Addon \'%s\' added to %s.");
         if (((byte *)g_gameLogic)[0x70] == (byte)0x0) {
@@ -2376,7 +2376,7 @@ LAB_004e1531:
           return true;
         }
         ghidra::str::ctor
-                  ((std::string *)&stack0xffffffa8,(std::string *)(param_1 + 0x238));
+                  ((std::string *)&stack0xffffffa8,(std::string *)&param_1->field_0x238);
         // [seh] local_8 = 0;
         pNVar12 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
@@ -2405,7 +2405,7 @@ LAB_004e1531:
       if (bVar6) {
         if (*(int *)(piVar16[3] + 4 + param_2 * 4) != 0) {
           debugPrint("DETAIL","Component exists.");
-          iVar20 = *(int *)(param_1 + 0x1f8);
+          iVar20 = (*(int *)&param_1->cargoHold);
           ppAVar10 = (AnimationFrames **)(piVar16[3] + param_2 * 4 + 4);
           ppAVar4 = *(AnimationFrames ***)(iVar20 + 0x48);
           if (*(AnimationFrames ***)(iVar20 + 0x4c) == ppAVar4) {
@@ -2437,12 +2437,12 @@ LAB_004e1531:
         (pSVar13)->playSound(pSVar22, SVar18, iVar20);
         *(int *)(piVar16[3] + 4 + param_2 * 4) = iVar21;
         ghidra::lib::remove___x28_x29();
-        ghidra::lib::vector__erase((ghidra::vector *)(*(int *)(param_1 + 0x1f8) + 0x44));
+        ghidra::lib::vector__erase((ghidra::vector *)((*(int *)&param_1->cargoHold) + 0x44));
         uStack_4c = 0x4e1718;
         debugPrint("DETAIL","Component \'%s\' added to %s.");
         if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
           ghidra::str::ctor
-                    ((std::string *)&stack0xffffffa8,(std::string *)(param_1 + 0x238));
+                    ((std::string *)&stack0xffffffa8,(std::string *)&param_1->field_0x238);
           // [seh] local_8 = 2;
           pNVar12 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
@@ -2487,8 +2487,8 @@ bool ShipInterface::doSelectComponent(Ship * param_1, int param_2, int param_3, 
   
   pGVar4 = g_gameData;
   *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d4) = param_2;
-  if ((*(int *)(param_1 + 0x1d4) != -1) &&
-     (iVar1 = *(int *)(*(int *)(*(int *)(param_1 + 0x1f8) + 0x44) + *(int *)(param_1 + 0x1d4) * 4),
+  if ((param_1->field_0x1d4 != -1) &&
+     (iVar1 = *(int *)(*(int *)((*(int *)&param_1->cargoHold) + 0x44) + param_1->field_0x1d4 * 4),
      iVar1 != 0)) {
     iVar1 = *(int *)(iVar1 + 4);
     piVar3 = (int *)(iVar1 + 0x38);
@@ -2524,10 +2524,10 @@ bool ShipInterface::doEngSelectComponent(Ship * param_1, int param_2, int param_
   int *piVar8;
   
   *(int *)(*(int *)(g_gameData + 0xd0) + 0x1dc) = param_2;
-  iVar1 = *(int *)(param_1 + 0x1dc);
+  iVar1 = param_1->field_0x1dc;
   if (iVar1 != -1) {
     if (iVar1 < 100) {
-      pSVar5 = (*(SystemManager **)(param_1 + 0x40))->getModule(*(int *)(param_1 + 0x1e4));
+      pSVar5 = ((*(SystemManager **)&param_1->field_0x40))->getModule(param_1->field_0x1e4);
       if (pSVar5 != (ShipModule *)0x0) {
         iVar2 = *(int *)(*(int *)(pSVar5 + 0xc) + 4 + iVar1 * 4);
         iVar3 = *(int *)(pSVar5 + 8);
@@ -2566,7 +2566,7 @@ bool ShipInterface::doEngSelectComponent(Ship * param_1, int param_2, int param_
       }
     }
     else {
-      iVar1 = *(int *)(*(int *)(*(int *)(param_1 + 0x1f8) + 0x44) + -400 + iVar1 * 4);
+      iVar1 = *(int *)(*(int *)((*(int *)&param_1->cargoHold) + 0x44) + -400 + iVar1 * 4);
       if (iVar1 != 0) {
         iVar1 = *(int *)(iVar1 + 4);
         piVar6 = (int *)(iVar1 + 0x38);
@@ -2599,14 +2599,14 @@ bool ShipInterface::doEngToggleScrew(Ship * param_1, int param_2, int param_3, i
   uint uVar4;
   Sound SVar5;
   
-  if (*(int *)(param_1 + 0x1e4) != -1) {
+  if (param_1->field_0x1e4 != -1) {
     uVar2 = 0;
-    iVar3 = *(int *)(*(int *)(param_1 + 0x40) + 0x3c);
-    uVar4 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - iVar3 >> 2;
+    iVar3 = *(int *)(param_1->field_0x40 + 0x3c);
+    uVar4 = *(int *)(param_1->field_0x40 + 0x40) - iVar3 >> 2;
     if (uVar4 != 0) {
       do {
         iVar1 = *(int *)(iVar3 + uVar2 * 4);
-        if (*(int *)(iVar1 + 0x10) == *(int *)(param_1 + 0x1e4)) {
+        if (*(int *)(iVar1 + 0x10) == param_1->field_0x1e4) {
           if (iVar1 == 0) {
             return false;
           }
@@ -2640,14 +2640,14 @@ bool ShipInterface::doEngToggleShield(Ship * param_1, int param_2, int param_3, 
   SoundEngine *this_;
   uint uVar5;
   
-  if (*(int *)(param_1 + 0x1e4) != -1) {
+  if (param_1->field_0x1e4 != -1) {
     uVar4 = 0;
-    iVar2 = *(int *)(*(int *)(param_1 + 0x40) + 0x3c);
-    uVar5 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - iVar2 >> 2;
+    iVar2 = *(int *)(param_1->field_0x40 + 0x3c);
+    uVar5 = *(int *)(param_1->field_0x40 + 0x40) - iVar2 >> 2;
     if (uVar5 != 0) {
       do {
         iVar3 = *(int *)(iVar2 + uVar4 * 4);
-        if (*(int *)(iVar3 + 0x10) == *(int *)(param_1 + 0x1e4)) {
+        if (*(int *)(iVar3 + 0x10) == param_1->field_0x1e4) {
           if (iVar3 == 0) {
             return false;
           }
@@ -2692,50 +2692,50 @@ bool ShipInterface::doJmpSetJumpDestination(Ship * param_1, int param_2, int par
   Ship *pSVar7;
   undefined1 auStack_14 [16];
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) {
+  if (*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) {
     pSVar7 = (Ship *)0x0;
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))();
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))();
     if (cVar1 != '\0') {
-      this_ = *(GameLogic **)(param_1 + 0x1d0);
-      if (*(GameLogic **)(param_1 + 0x50) == this_) {
+      this_ = (*(GameLogic **)&param_1->field_0x1d0);
+      if ((*(GameLogic **)&param_1->field_0x50) == this_) {
         pcVar5 = "Sector already selected.";
       }
       else {
-        if ((GameLogic *)**(undefined4 **)(param_1 + 0x24) != this_) {
+        if ((GameLogic *)*(*(undefined4 **)&param_1->field_0x24) != this_) {
           if (this_ == (GameLogic *)0xffffffff) {
-            ((LogSystem *)0xffffffff)->addLogLine(*(LogPriority *)(param_1 + 0x224),(char *)0x3,
+            ((LogSystem *)0xffffffff)->addLogLine((*(LogPriority *)&param_1->logOrComms),(char *)0x3,
                        "Select a cluster from cluster map first.");
             soundError(pSVar7);
             return false;
           }
-          *(GameLogic **)(param_1 + 0x50) = this_;
+          (*(GameLogic **)&param_1->field_0x50) = this_;
           puVar2 = (undefined4 *)
-                   (this_)->calculateJumpDestination((int)auStack_14,*(int *)(param_1 + 0x20));
-          *(undefined4 *)(param_1 + 0x48) = *puVar2;
-          *(undefined4 *)(param_1 + 0x4c) = puVar2[1];
-          quadrantFor(*(undefined4 *)(param_1 + 0x48),*(undefined4 *)(param_1 + 0x4c));
+                   (this_)->calculateJumpDestination((int)auStack_14,param_1->field_0x20);
+          (*(undefined4 *)&param_1->field_0x48) = *puVar2;
+          (*(undefined4 *)((char *)&param_1->field_0x48 + 0x4)) = puVar2[1];
+          quadrantFor((*(undefined4 *)&param_1->field_0x48),(*(undefined4 *)((char *)&param_1->field_0x48 + 0x4)));
           QVar3 = invertQuadrant((Quadrant)pSVar7);
-          *(Quadrant *)(param_1 + 0x60) = QVar3;
+          (*(Quadrant *)&param_1->field_0x60) = QVar3;
           if (((byte *)param_1)[0x234] != (byte)0x0) {
-            QVar3 = ((GameObject *)(param_1 + 8))->getQuadrant();
-            this_00 = *(LogSystem **)(param_1 + 0x224);
-            if (*(Quadrant *)(param_1 + 0x60) == QVar3) {
+            QVar3 = ((GameObject *)&param_1->gameObjectName)->getQuadrant();
+            this_00 = (*(LogSystem **)&param_1->logOrComms);
+            if ((*(Quadrant *)&param_1->field_0x60) == QVar3) {
               (this_00)->addLogLine((LogPriority)this_00,&DAT_00000001,
                          "Jump destination set. In jump quadrant.");
             }
             else {
               (this_00)->addLogLine((LogPriority)this_00,&DAT_00000002,
                          "Jump destination set. Maneuver to quadrant %s.",
-                         (&PTR_s_A_005e13d4)[*(Quadrant *)(param_1 + 0x60)]);
+                         (&PTR_s_A_005e13d4)[(*(Quadrant *)&param_1->field_0x60)]);
             }
           }
-          *(undefined1 **)(param_1 + 0x5c) = &DAT_bf800000;
+          (*(undefined1 **)&param_1->field_0x5c) = &DAT_bf800000;
           soundHigh(pSVar7);
           return true;
         }
         pcVar5 = "Already in this_ sector.";
       }
-      ((LogSystem *)this_)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)0x3, pcVar5);
+      ((LogSystem *)this_)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)0x3, pcVar5);
       iVar6 = -1;
       SVar4 = 10;
       this_01 = ghidra::any_singleton();
@@ -2761,33 +2761,33 @@ bool ShipInterface::doJmpSpinUpJumpDrive(Ship * param_1, int param_2, int param_
   char *pcVar6;
   Ship *pSVar7;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) {
+  if (*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) {
     pSVar7 = (Ship *)0x0;
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))();
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))();
     if ((cVar2 != '\0') &&
-       (((*(int *)(param_1 + 0xd4) != 3 ||
-         ((*(int *)(param_1 + 0xf8) != 2 && (*(int *)(param_1 + 0xf8) != 3)))) &&
-        (*(int *)(param_1 + 0x178) == 0)))) {
-      if (*(int **)(*(int *)(param_1 + 0x40) + 0x14) == (int *)0x0) {
+       (((param_1->field_0x0d4 != 3 ||
+         ((param_1->field_0xf8 != 2 && (param_1->field_0xf8 != 3)))) &&
+        ((*(int *)&param_1->dockTarget) == 0)))) {
+      if (*(int **)(param_1->field_0x40 + 0x14) == (int *)0x0) {
         pcVar6 = "No jump drive installed.";
         this_ = (LogSystem *)0x0;
       }
       else {
-        cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x14) + 0x10))(0);
+        cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x14) + 0x10))(0);
         if (cVar2 != '\0') {
-          if (*(int *)(param_1 + 0x50) != -1) {
+          if (param_1->field_0x50 != -1) {
             puVar3 = (undefined4 *)
-                     (this_00)->calculateJumpDestination((int)&stack0xffffffec,*(int *)(param_1 + 0x20));
-            *(undefined4 *)(param_1 + 0x48) = *puVar3;
-            *(undefined4 *)(param_1 + 0x4c) = puVar3[1];
-            quadrantFor(*(undefined4 *)(param_1 + 0x48),*(undefined4 *)(param_1 + 0x4c));
+                     (this_00)->calculateJumpDestination((int)&stack0xffffffec,param_1->field_0x20);
+            (*(undefined4 *)&param_1->field_0x48) = *puVar3;
+            (*(undefined4 *)((char *)&param_1->field_0x48 + 0x4)) = puVar3[1];
+            quadrantFor((*(undefined4 *)&param_1->field_0x48),(*(undefined4 *)((char *)&param_1->field_0x48 + 0x4)));
             QVar4 = invertQuadrant((Quadrant)pSVar7);
-            *(Quadrant *)(param_1 + 0x60) = QVar4;
+            (*(Quadrant *)&param_1->field_0x60) = QVar4;
           }
-          iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 0x14);
+          iVar1 = *(int *)(param_1->field_0x40 + 0x14);
           iVar5 = (*(ComponentInterfaceInstance **)
                               (*(int *)(*(int *)(iVar1 + 4) + 0x14) + 0xc))->getEfficiencyPercent();
-          *(float *)(param_1 + 0x58) =
+          param_1->field_0x58 =
                *(float *)(*(int *)(iVar1 + 8) + 0x108) * (((float)iVar5 / 100.0 - 1.0) * -1.0 + 1.0)
           ;
           soundHigh(pSVar7);
@@ -2796,7 +2796,7 @@ bool ShipInterface::doJmpSpinUpJumpDrive(Ship * param_1, int param_2, int param_
         pcVar6 = "Jump drive non-functional.";
         this_ = (LogSystem *)this_00;
       }
-      (this_)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)0x3, pcVar6);
+      (this_)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)0x3, pcVar6);
       soundError(pSVar7);
     }
   }
@@ -2814,32 +2814,32 @@ bool ShipInterface::doJmpDischargeJumpDrive(Ship * param_1, int param_2, int par
   char *pcVar3;
   Ship *pSVar4;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) {
+  if (*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) {
     pSVar4 = (Ship *)0x0;
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))();
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))();
     if ((cVar1 != '\0') &&
-       (((*(int *)(param_1 + 0xd4) != 3 ||
-         ((*(int *)(param_1 + 0xf8) != 2 && (*(int *)(param_1 + 0xf8) != 3)))) &&
-        (*(int *)(param_1 + 0x178) == 0)))) {
-      if (*(int **)(*(int *)(param_1 + 0x40) + 0x14) == (int *)0x0) {
+       (((param_1->field_0x0d4 != 3 ||
+         ((param_1->field_0xf8 != 2 && (param_1->field_0xf8 != 3)))) &&
+        ((*(int *)&param_1->dockTarget) == 0)))) {
+      if (*(int **)(param_1->field_0x40 + 0x14) == (int *)0x0) {
         pcVar3 = "No jump drive installed.";
         pLVar2 = (LogSystem *)0x0;
       }
       else {
-        cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x14) + 0x10))(0);
+        cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x14) + 0x10))(0);
         pLVar2 = extraout_ECX;
         if (cVar1 == '\0') {
           pcVar3 = "Jump drive non-functional.";
         }
         else {
-          if (*(float *)(param_1 + 0x58) == 0.0) {
+          if (param_1->field_0x58 == 0.0) {
             (param_1)->dischargeJumpDrive();
             return true;
           }
           pcVar3 = "Jump drive not spun up.";
         }
       }
-      (pLVar2)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)0x3, pcVar3);
+      (pLVar2)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)0x3, pcVar3);
       soundError(pSVar4);
     }
   }
@@ -2862,39 +2862,39 @@ bool ShipInterface::doJmpCalculateJumpSolution(Ship * param_1, int param_2, int 
   char *pcVar5;
   Ship *pSVar6;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) {
+  if (*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) {
     pSVar6 = (Ship *)0x0;
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))();
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))();
     if ((cVar1 != '\0') &&
-       (((*(int *)(param_1 + 0xd4) != 3 ||
-         ((*(int *)(param_1 + 0xf8) != 2 && (*(int *)(param_1 + 0xf8) != 3)))) &&
-        (*(int *)(param_1 + 0x178) == 0)))) {
-      if (*(int **)(*(int *)(param_1 + 0x40) + 0x14) == (int *)0x0) {
+       (((param_1->field_0x0d4 != 3 ||
+         ((param_1->field_0xf8 != 2 && (param_1->field_0xf8 != 3)))) &&
+        ((*(int *)&param_1->dockTarget) == 0)))) {
+      if (*(int **)(param_1->field_0x40 + 0x14) == (int *)0x0) {
         pcVar5 = "No jump drive installed.";
         pLVar3 = (LogSystem *)0x0;
       }
       else {
-        cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x14) + 0x10))(0);
+        cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x14) + 0x10))(0);
         pLVar3 = extraout_ECX;
         if (cVar1 == '\0') {
           pcVar5 = "Jump drive non-functional.";
         }
-        else if (*(float *)(param_1 + 0x58) == 0.0) {
-          if ((*(int *)(param_1 + 0x50) == -1) ||
-             (fVar4 = *(float *)(param_1 + 0x5c), fVar4 != -1.0)) {
+        else if (param_1->field_0x58 == 0.0) {
+          if ((param_1->field_0x50 == -1) ||
+             (fVar4 = param_1->field_0x5c, fVar4 != -1.0)) {
             pcVar5 = "Jump target not selected from sector map.";
           }
           else {
-            QVar2 = ((GameObject *)(param_1 + 8))->getQuadrant();
+            QVar2 = ((GameObject *)&param_1->gameObjectName)->getQuadrant();
             if (extraout_EDX != QVar2) {
-              (logSystem)->addLogLine(*(LogPriority *)(param_1 + 0x224),(char *)0x3,
+              (logSystem)->addLogLine((*(LogPriority *)&param_1->logOrComms),(char *)0x3,
                          "Navigate to quadrant %s for calculation.",
                          (&PTR_s_Quadrant_A_005e104c)[extraout_EDX]);
               return false;
             }
             (param_1)->getSpeed();
             if (fVar4 <= 0.0) {
-              *(undefined4 *)(param_1 + 0x5c) = 0;
+              (*(undefined4 *)&param_1->field_0x5c) = 0;
               soundHigh(pSVar6);
               return true;
             }
@@ -2906,7 +2906,7 @@ bool ShipInterface::doJmpCalculateJumpSolution(Ship * param_1, int param_2, int 
           pcVar5 = "Jump drive not spun up.";
         }
       }
-      (pLVar3)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)0x3, pcVar5);
+      (pLVar3)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)0x3, pcVar5);
       soundError(pSVar6);
     }
   }
@@ -2934,18 +2934,18 @@ bool ShipInterface::doJmpBeginJump(Ship * param_1, int param_2, int param_3, int
   // [seh] puStack_c = &DAT_005c0058;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (((((*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0) &&
-        (cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(), cVar1 != '\0')
-        ) && ((*(int *)(param_1 + 0xd4) != 3 ||
-              ((*(int *)(param_1 + 0xf8) != 2 && (*(int *)(param_1 + 0xf8) != 3)))))) &&
-      (*(int *)(param_1 + 0x178) == 0)) &&
-     (*(int **)(*(int *)(param_1 + 0x40) + 0x14) != (int *)0x0)) {
+  if (((((*(int **)(param_1->field_0x40 + 0x24) != (int *)0x0) &&
+        (cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x24) + 0x10))(), cVar1 != '\0')
+        ) && ((param_1->field_0x0d4 != 3 ||
+              ((param_1->field_0xf8 != 2 && (param_1->field_0xf8 != 3)))))) &&
+      ((*(int *)&param_1->dockTarget) == 0)) &&
+     (*(int **)(param_1->field_0x40 + 0x14) != (int *)0x0)) {
     pSVar6 = (Ship *)0x0;
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x14) + 0x10))();
-    if ((((cVar1 != '\0') && (*(float *)(param_1 + 0x58) == 0.0)) &&
-        (50.0 < *(float *)(param_1 + 0x5c) || *(float *)(param_1 + 0x5c) == 50.0)) &&
-       (QVar2 = ((GameObject *)(param_1 + 8))->getQuadrant(),
-       QVar2 == *(Quadrant *)(param_1 + 0x60))) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x14) + 0x10))();
+    if ((((cVar1 != '\0') && (param_1->field_0x58 == 0.0)) &&
+        (50.0 < param_1->field_0x5c || param_1->field_0x5c == 50.0)) &&
+       (QVar2 = ((GameObject *)&param_1->gameObjectName)->getQuadrant(),
+       QVar2 == (*(Quadrant *)&param_1->field_0x60))) {
       soundHigh(pSVar6);
       uStack_34 = 0x4e218e;
       debugPrint("GAME","Jumping from sector %d to sector %d");
@@ -2956,7 +2956,7 @@ bool ShipInterface::doJmpBeginJump(Ship * param_1, int param_2, int param_3, int
       bVar4 = true;
       pPVar3 = ghidra::any_singleton();
       (pPVar3)->switchJumpMode(bVar4);
-      ghidra::str::ctor(abStack_38,(std::string *)(param_1 + 0x238));
+      ghidra::str::ctor(abStack_38,(std::string *)&param_1->field_0x238);
       // [seh] local_8 = 0;
       pPVar3 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
@@ -3048,7 +3048,7 @@ bool ShipInterface::doTutorialJump(Ship * param_1, int param_2, int param_3, int
     *(undefined4 *)(pPVar4 + 0x3c8) = 0x40000000;
     ((byte *)(pPVar4))[0x3c0] = 1;
   }
-  ghidra::str::ctor(local_40,(std::string *)(param_1 + 0x238));
+  ghidra::str::ctor(local_40,(std::string *)&param_1->field_0x238);
   // [seh] local_8 = 4;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
     pPVar4 = (PresentationInterface *)operator_new(0x418);
@@ -3723,7 +3723,7 @@ bool ShipInterface::doDock(Ship * param_1, int param_2, int param_3, int param_4
     // [seh] ExceptionList = local_10;
     return false;
   }
-  pSVar3 = (*(Sector **)(param_1 + 0x24))->getSpaceStationClosestTo();
+  pSVar3 = ((*(Sector **)&param_1->field_0x24))->getSpaceStationClosestTo();
   iVar7 = -1;
   SVar6 = 8;
   uStack_34 = 0x4e3230;
@@ -3734,9 +3734,9 @@ bool ShipInterface::doDock(Ship * param_1, int param_2, int param_3, int param_4
   uStack_34 = 0x4e3252;
   debugPrint("GAME","Manually began docking procedure with %s");
   (param_1)->setSpeed(fVar2);
-  *(undefined8 *)(param_1 + 0x28) = *(undefined8 *)(pSVar3 + 0x28);
-  *(undefined8 *)(param_1 + 0x30) = *(undefined8 *)(pSVar3 + 0x30);
-  ghidra::str::ctor(local_3c,(std::string *)(param_1 + 0x238));
+  param_1->positionX = *(undefined8 *)(pSVar3 + 0x28);
+  param_1->positionY = *(undefined8 *)(pSVar3 + 0x30);
+  ghidra::str::ctor(local_3c,(std::string *)&param_1->field_0x238);
   // [seh] local_8 = 0;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
     this_ = operator_new(0x418);
@@ -3848,7 +3848,7 @@ bool ShipInterface::doBreakOrbit(Ship * param_1, int param_2, int param_3, int p
   Sound SVar2;
   int iVar3;
   
-  if (*(int *)(param_1 + 0xd4) != 2) {
+  if (param_1->field_0x0d4 != 2) {
     return false;
   }
   iVar3 = -1;
@@ -3856,9 +3856,9 @@ bool ShipInterface::doBreakOrbit(Ship * param_1, int param_2, int param_3, int p
   pSVar1 = param_1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(pSVar1, SVar2, iVar3);
-  *(undefined4 *)(param_1 + 0xf0) = *(undefined4 *)(param_1 + 0xec);
-  *(undefined4 *)(param_1 + 0xe8) = 5;
-  *(undefined4 *)(param_1 + 0xf4) = 0x40800000;
+  param_1->field_0xf0 = param_1->field_0xec;
+  param_1->field_0xe8 = 5;
+  (*(undefined4 *)&param_1->field_0xf4) = 0x40800000;
   return true;
 }
 
@@ -3872,7 +3872,7 @@ bool ShipInterface::doChangeToStandardOrbit(Ship * param_1, int param_2, int par
   Sound SVar2;
   int iVar3;
   
-  if (*(int *)(param_1 + 0xd4) != 2) {
+  if (param_1->field_0x0d4 != 2) {
     return false;
   }
   iVar3 = -1;
@@ -3880,11 +3880,11 @@ bool ShipInterface::doChangeToStandardOrbit(Ship * param_1, int param_2, int par
   pSVar1 = param_1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(pSVar1, SVar2, iVar3);
-  if (((*(int *)(param_1 + 0xd4) == 2) && (*(int *)(param_1 + 0xe8) == 2)) &&
-     (*(int *)(param_1 + 0xec) != 0)) {
-    *(undefined4 *)(param_1 + 0xe8) = 4;
-    *(undefined4 *)(param_1 + 0xf0) = 0;
-    *(undefined4 *)(param_1 + 0xf4) = 0x40e00000;
+  if (((param_1->field_0x0d4 == 2) && (param_1->field_0xe8 == 2)) &&
+     (param_1->field_0xec != 0)) {
+    param_1->field_0xe8 = 4;
+    param_1->field_0xf0 = 0;
+    (*(undefined4 *)&param_1->field_0xf4) = 0x40e00000;
   }
   return true;
 }
@@ -3899,7 +3899,7 @@ bool ShipInterface::doChangeToHighOrbit(Ship * param_1, int param_2, int param_3
   Sound SVar2;
   int iVar3;
   
-  if (*(int *)(param_1 + 0xd4) != 2) {
+  if (param_1->field_0x0d4 != 2) {
     return false;
   }
   iVar3 = -1;
@@ -3907,11 +3907,11 @@ bool ShipInterface::doChangeToHighOrbit(Ship * param_1, int param_2, int param_3
   pSVar1 = param_1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(pSVar1, SVar2, iVar3);
-  if (((*(int *)(param_1 + 0xd4) == 2) && (*(int *)(param_1 + 0xe8) == 2)) &&
-     (*(int *)(param_1 + 0xec) != 2)) {
-    *(undefined4 *)(param_1 + 0xe8) = 4;
-    *(undefined4 *)(param_1 + 0xf0) = 2;
-    *(undefined4 *)(param_1 + 0xf4) = 0x40e00000;
+  if (((param_1->field_0x0d4 == 2) && (param_1->field_0xe8 == 2)) &&
+     (param_1->field_0xec != 2)) {
+    param_1->field_0xe8 = 4;
+    param_1->field_0xf0 = 2;
+    (*(undefined4 *)&param_1->field_0xf4) = 0x40e00000;
   }
   return true;
 }
@@ -3926,7 +3926,7 @@ bool ShipInterface::doChangeToPolarOrbit(Ship * param_1, int param_2, int param_
   Sound SVar2;
   int iVar3;
   
-  if (*(int *)(param_1 + 0xd4) != 2) {
+  if (param_1->field_0x0d4 != 2) {
     return false;
   }
   iVar3 = -1;
@@ -3934,11 +3934,11 @@ bool ShipInterface::doChangeToPolarOrbit(Ship * param_1, int param_2, int param_
   pSVar1 = param_1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(pSVar1, SVar2, iVar3);
-  if (((*(int *)(param_1 + 0xd4) == 2) && (*(int *)(param_1 + 0xe8) == 2)) &&
-     (*(int *)(param_1 + 0xec) != 1)) {
-    *(undefined4 *)(param_1 + 0xe8) = 4;
-    *(undefined4 *)(param_1 + 0xf0) = 1;
-    *(undefined4 *)(param_1 + 0xf4) = 0x40e00000;
+  if (((param_1->field_0x0d4 == 2) && (param_1->field_0xe8 == 2)) &&
+     (param_1->field_0xec != 1)) {
+    param_1->field_0xe8 = 4;
+    param_1->field_0xf0 = 1;
+    (*(undefined4 *)&param_1->field_0xf4) = 0x40e00000;
   }
   return true;
 }
@@ -3956,12 +3956,12 @@ bool ShipInterface::doSpinUpWeapon(Ship * param_1, int param_2, int param_3, int
   Sound SVar3;
   int iVar4;
   
-  if ((*(int *)(param_1 + 0x1b4) != -1) &&
-     (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0)) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))();
+  if ((param_1->field_0x1b4 != -1) &&
+     (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0)) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))();
     if ((cVar1 != '\0') &&
-       ((*(char *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x62) == '\0' &&
-        (*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + *(int *)(param_1 + 0x1b4) * 4)
+       ((*(char *)(*(int *)(param_1->field_0x40 + 0x20) + 0x62) == '\0' &&
+        (*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 + param_1->field_0x1b4 * 4)
          != 0)))) {
       uStack_28 = uStack_28 & 0xffffff00;
       ghidra::str::assign((std::string *)&uStack_28,"",0);
@@ -3969,13 +3969,13 @@ bool ShipInterface::doSpinUpWeapon(Ship * param_1, int param_2, int param_3, int
       if (bVar2) {
         debugPrint("GAME","Unable to spin up.");
         uStack_28 = 0x4e371a;
-        (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+        (this_00)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
         return false;
       }
       iVar4 = -1;
       SVar3 = 5;
-      *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x30) = *(int *)(param_1 + 0x1b4) + -1;
-      *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x62) = 1;
+      *(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x30) = param_1->field_0x1b4 + -1;
+      *(undefined1 *)(*(int *)(param_1->field_0x40 + 0x20) + 0x62) = 1;
       this_ = ghidra::any_singleton();
       (this_)->playSound(param_1, SVar3, iVar4);
       return true;
@@ -3996,17 +3996,17 @@ bool ShipInterface::doPowerDownWeapon(Ship * param_1, int param_2, int param_3, 
   Sound SVar3;
   int iVar4;
   
-  if ((*(int *)(param_1 + 0x1b4) != -1) &&
-     (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0)) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(0);
+  if ((param_1->field_0x1b4 != -1) &&
+     (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0)) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))(0);
     if ((cVar2 != '\0') &&
-       (*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + *(int *)(param_1 + 0x1b4) * 4)
+       (*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 + param_1->field_0x1b4 * 4)
         != 0)) {
-      *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x62) = 0;
+      *(undefined1 *)(*(int *)(param_1->field_0x40 + 0x20) + 0x62) = 0;
       iVar4 = -1;
       SVar3 = 9;
-      iVar1 = *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 +
-                      *(int *)(param_1 + 0x1b4) * 4);
+      iVar1 = *(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 +
+                      param_1->field_0x1b4 * 4);
       *(undefined1 **)(iVar1 + 0x3c0) = &DAT_bf800000;
       *(undefined1 *)(iVar1 + 0x3bc) = 0;
       this_ = ghidra::any_singleton();
@@ -4047,12 +4047,12 @@ bool ShipInterface::doFireWeapon(Ship * param_1, int param_2, int param_3, int p
   // [seh] puStack_c = &DAT_005c0538;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if ((*(int *)(param_1 + 0x1b4) != -1) &&
-     (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0)) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))();
+  if ((param_1->field_0x1b4 != -1) &&
+     (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0)) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))();
     if ((cVar1 != '\0') &&
        (weapon = *(Weapon **)
-                (*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + *(int *)(param_1 + 0x1b4) * 4),
+                (*(int *)(param_1->field_0x40 + 0x20) + 0x38 + param_1->field_0x1b4 * 4),
        weapon != (Weapon *)0x0)) {
       bVar2 = (weapon)->canFire();
       if ((bVar2) && (*(char *)(extraout_ECX + 0x3c4) == '\0')) {
@@ -4098,7 +4098,7 @@ bool ShipInterface::doFireWeapon(Ship * param_1, int param_2, int param_3, int p
             *(int *)(g_gameLogic + 0x6c) = *(int *)(g_gameLogic + 0x6c) + 1;
           }
         }
-        (param_1)->fireWeapon(*(int *)(param_1 + 0x1b4) + -1);
+        (param_1)->fireWeapon(param_1->field_0x1b4 + -1);
         iVar7 = -1;
         SVar6 = 6;
         uStack_34 = 0x4e3a60;
@@ -4106,7 +4106,7 @@ bool ShipInterface::doFireWeapon(Ship * param_1, int param_2, int param_3, int p
         this_00 = ghidra::any_singleton();
         uStack_34 = 0x4e3a67;
         (this_00)->playSound(pSVar5, SVar6, iVar7);
-        ghidra::str::ctor(abStack_3c,(std::string *)(param_1 + 0x238));
+        ghidra::str::ctor(abStack_3c,(std::string *)&param_1->field_0x238);
         // [seh] local_8 = 6;
         pPVar4 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
@@ -4131,17 +4131,17 @@ bool ShipInterface::doUnlinkWeapon(Ship * param_1, int param_2, int param_3, int
   char cVar2;
   Ship *pSVar3;
   
-  if ((*(int *)(param_1 + 0x1b4) != -1) &&
-     (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0)) {
+  if ((param_1->field_0x1b4 != -1) &&
+     (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0)) {
     pSVar3 = (Ship *)0x0;
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))();
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))();
     if ((cVar2 != '\0') &&
-       ((iVar1 = *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 +
-                         *(int *)(param_1 + 0x1b4) * 4), iVar1 != 0 &&
+       ((iVar1 = *(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 +
+                         param_1->field_0x1b4 * 4), iVar1 != 0 &&
         (*(char *)(iVar1 + 0x3c4) != '\0')))) {
       *(undefined1 *)(iVar1 + 0x3fc) = 0;
       *(undefined4 *)
-       (*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + *(int *)(param_1 + 0x1b4) * 4) = 0;
+       (*(int *)(param_1->field_0x40 + 0x20) + 0x38 + param_1->field_0x1b4 * 4) = 0;
       soundLow(pSVar3);
       return true;
     }
@@ -4158,13 +4158,13 @@ bool ShipInterface::doArmWeapon(Ship * param_1, int param_2, int param_3, int pa
   char cVar1;
   Ship *pSVar2;
   
-  if ((*(int *)(param_1 + 0x1b4) != -1) &&
-     (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0)) {
+  if ((param_1->field_0x1b4 != -1) &&
+     (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0)) {
     pSVar2 = (Ship *)0x0;
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))();
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))();
     if ((cVar1 != '\0') &&
        (((weapon = *(Weapon **)
-                  (*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + *(int *)(param_1 + 0x1b4) * 4)
+                  (*(int *)(param_1->field_0x40 + 0x20) + 0x38 + param_1->field_0x1b4 * 4)
          , weapon != (Weapon *)0x0 && (((char *)weapon)[0x3c4] != (byte)0x0)) && (((char *)weapon)[0x3fc] != (byte)0x0))))
     {
       (weapon)->goActive();
@@ -4186,17 +4186,17 @@ bool ShipInterface::doDisableWeapon(Ship * param_1, int param_2, int param_3, in
   int *piVar3;
   Ship *unaff_EDI;
   
-  if ((*(int *)(param_1 + 0x1b4) != -1) &&
-     (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0)) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(0);
+  if ((param_1->field_0x1b4 != -1) &&
+     (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0)) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))(0);
     if ((cVar2 != '\0') &&
        (((weapon = *(Weapon **)
-                  (*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + *(int *)(param_1 + 0x1b4) * 4)
+                  (*(int *)(param_1->field_0x40 + 0x20) + 0x38 + param_1->field_0x1b4 * 4)
          , weapon != (Weapon *)0x0 && (((char *)weapon)[0x3c4] != (byte)0x0)) && (((char *)weapon)[0x3fc] != (byte)0x0))))
     {
       (weapon)->unsetTarget();
-      iVar1 = *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 +
-                      *(int *)(param_1 + 0x1b4) * 4);
+      iVar1 = *(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 +
+                      param_1->field_0x1b4 * 4);
       if (*(int *)(iVar1 + 0x3d0) == 2) {
         piVar3 = (int *)(iVar1 + 0x238);
         if (0xf < *(uint *)(iVar1 + 0x24c)) {
@@ -4251,26 +4251,26 @@ bool ShipInterface::doSetWeaponTarget(Ship * param_1, int param_2, int param_3, 
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if (((*(int *)(param_1 + 0x1b4) == -1) ||
-      (*(int **)(*(int *)(param_1 + 0x40) + 0x20) == (int *)0x0)) ||
-     (cVar4 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(), cVar4 == '\0'))
+  if (((param_1->field_0x1b4 == -1) ||
+      (*(int **)(param_1->field_0x40 + 0x20) == (int *)0x0)) ||
+     (cVar4 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))(), cVar4 == '\0'))
   goto LAB_004e3d0e;
-  iVar11 = *(int *)(*(int *)(param_1 + 0x40) + 0x20);
-  iVar6 = *(int *)(iVar11 + 0x38 + *(int *)(param_1 + 0x1b4) * 4);
+  iVar11 = *(int *)(param_1->field_0x40 + 0x20);
+  iVar6 = *(int *)(iVar11 + 0x38 + param_1->field_0x1b4 * 4);
   iVar3 = *(int *)(g_gameData + 0xcc);
   if (iVar6 == 0) {
     if ((iVar3 != 0) && (*(int *)(iVar3 + 0x70) == 1)) {
-      ((LogSystem *)0x0)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+      ((LogSystem *)0x0)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
     }
     goto LAB_004e3d0e;
   }
   if (((iVar3 != 0) && (*(int *)(iVar3 + 0x70) == 1)) && (*(char *)(iVar6 + 0x3bc) == '\0')) {
     iVar6 = (*(ComponentInterfaceInstance **)(iVar11 + 0xc))->getEfficiencyPercent();
     (*(Weapon **)
-                (*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + *(int *)(param_1 + 0x1b4) * 4))->getSpinUpPercent(
+                (*(int *)(param_1->field_0x40 + 0x20) + 0x38 + param_1->field_0x1b4 * 4))->getSpinUpPercent(
                (int)(((float)iVar6 / 100.0) * 0.5 *
                     *(float *)(*(int *)(*(int *)(*(int *)(iVar11 + 4) + 0x20) + 8) + 0x108)));
-    (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+    (this_00)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
     goto LAB_004e3d0e;
   }
   local_34 = 0;
@@ -4278,14 +4278,14 @@ bool ShipInterface::doSetWeaponTarget(Ship * param_1, int param_2, int param_3, 
   local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_44,"[unknown]",9);
   // [seh] local_8 = 0;
-  iVar11 = *(int *)(param_1 + 0x19c);
+  iVar11 = param_1->field_0x19c;
   if (iVar11 == 0) {
-    if (*(int *)(param_1 + 0x1a4) == 0) {
-      if ((*(float *)(param_1 + 0x1b8) != -9999.0) || (*(float *)(param_1 + 0x1bc) != -9999.0)) {
-        iVar11 = *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 +
-                         *(int *)(param_1 + 0x1b4) * 4);
-        *(undefined4 *)(iVar11 + 300) = *(undefined4 *)(param_1 + 0x1b8);
-        *(undefined4 *)(iVar11 + 0x130) = *(undefined4 *)(param_1 + 0x1bc);
+    if (param_1->field_0x1a4 == 0) {
+      if ((param_1->field_0x1b8 != -9999.0) || (param_1->field_0x1bc != -9999.0)) {
+        iVar11 = *(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 +
+                         param_1->field_0x1b4 * 4);
+        *(undefined4 *)(iVar11 + 300) = (*(undefined4 *)&param_1->field_0x1b8);
+        *(undefined4 *)(iVar11 + 0x130) = (*(undefined4 *)&param_1->field_0x1bc);
         uStack_78 = 0x4e410e;
         pbVar8 = (std::string *)strUsingArgs((char *)local_2c);
         ghidra::lib::basic_string__operator_x3d((std::string *)local_44,pbVar8);
@@ -4293,16 +4293,16 @@ bool ShipInterface::doSetWeaponTarget(Ship * param_1, int param_2, int param_3, 
       }
     }
     else {
-      *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 +
-                       *(int *)(param_1 + 0x1b4) * 4) + 0x38c) = *(int *)(param_1 + 0x1a4);
+      *(int *)(*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 +
+                       param_1->field_0x1b4 * 4) + 0x38c) = param_1->field_0x1a4;
       ghidra::lib::basic_string__operator_x3d
-                ((std::string *)local_44,*(std::string **)(param_1 + 0x1a4));
+                ((std::string *)local_44,(*(std::string **)&param_1->field_0x1a4));
     }
   }
   else {
     if ((((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
-        && (iVar6 = *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 +
-                                     *(int *)(param_1 + 0x1b4) * 4) + 0x38c), iVar6 != 0)) &&
+        && (iVar6 = *(int *)(*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 +
+                                     param_1->field_0x1b4 * 4) + 0x38c), iVar6 != 0)) &&
        (*(int *)(iVar6 + 0x30) == 1)) {
       strUsingArgs((char *)local_2c);
       // [seh] local_8._0_1_ = 1;
@@ -4327,23 +4327,23 @@ bool ShipInterface::doSetWeaponTarget(Ship * param_1, int param_2, int param_3, 
         }
         operator_delete(pvVar9,pnVar10);
       }
-      iVar11 = *(int *)(param_1 + 0x19c);
+      iVar11 = param_1->field_0x19c;
     }
-    *(uint *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 +
-                      *(int *)(param_1 + 0x1b4) * 4) + 0x38c) =
+    *(uint *)(*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 +
+                      param_1->field_0x1b4 * 4) + 0x38c) =
          -(uint)(*(int *)(iVar11 + 0x130) != 0) & *(int *)(iVar11 + 0x130) + 8U;
-    iVar11 = *(int *)(param_1 + 0x19c);
+    iVar11 = param_1->field_0x19c;
     fVar1 = *(float *)(iVar11 + 0x108);
     dVar2 = *(double *)(iVar11 + 0x18);
-    iVar6 = *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 +
-                    *(int *)(param_1 + 0x1b4) * 4);
+    iVar6 = *(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 +
+                    param_1->field_0x1b4 * 4);
     *(float *)(iVar6 + 300) =
          (float)((double)*(float *)(iVar11 + 0x104) + *(double *)(iVar11 + 0x10));
     *(float *)(iVar6 + 0x130) = (float)((double)fVar1 + dVar2);
     ghidra::lib::basic_string__operator_x3d
-              ((std::string *)local_44,(std::string *)(*(int *)(param_1 + 0x19c) + 0x48));
+              ((std::string *)local_44,(std::string *)(param_1->field_0x19c + 0x48));
     if (((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
-       && (*(int *)(*(int *)(param_1 + 0x19c) + 0x130) != 0)) {
+       && (*(int *)(param_1->field_0x19c + 0x130) != 0)) {
       strUsingArgs((char *)local_2c);
       // [seh] local_8._0_1_ = 3;
       uStack_78 = 0x4e3ff1;
@@ -4373,14 +4373,14 @@ LAB_004e401f:
   this_ = ghidra::any_singleton();
   (this_)->playSound(pSVar12, SVar13, iVar11);
   (*(Weapon **)
-              (*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + *(int *)(param_1 + 0x1b4) * 4))->updateTarget();
-  this_01 = *(LogSystem **)(param_1 + 0x1b4);
-  iVar11 = *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + (int)this_01 * 4);
+              (*(int *)(param_1->field_0x40 + 0x20) + 0x38 + param_1->field_0x1b4 * 4))->updateTarget();
+  this_01 = (*(LogSystem **)&param_1->field_0x1b4);
+  iVar11 = *(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x38 + (int)this_01 * 4);
   if (*(int *)(iVar11 + 0x3d0) == 3) {
     *(undefined4 *)(iVar11 + 0x3d0) = 1;
-    this_01 = *(LogSystem **)(param_1 + 0x1b4);
+    this_01 = (*(LogSystem **)&param_1->field_0x1b4);
   }
-  (this_01)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000001);
+  (this_01)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000001);
   if (0xf < local_30) {
     pnVar10 = (nothrow_t *)(local_30 + 1);
     pvVar9 = local_44[0];
@@ -4418,7 +4418,7 @@ bool ShipInterface::doRequestDockingPermission(Ship * param_1, int param_2, int 
   MetaGameAction *local_c [2];
   
   if (((param_1 != (Ship *)0x0) &&
-      (spaceStation = *(SpaceStation **)(param_1 + 0x17c), spaceStation != (SpaceStation *)0x0)) &&
+      (spaceStation = (*(SpaceStation **)&param_1->field_0x17c), spaceStation != (SpaceStation *)0x0)) &&
      ((iVar1 = *(int *)(*(int *)((char *)spaceStation + 0x254) + 0x158), iVar1 == 1 ||
       ((iVar1 == 2 || (iVar1 == 3)))))) {
     if (*(int *)((char *)spaceStation + 0x3dc) != 0) {
@@ -4428,7 +4428,7 @@ bool ShipInterface::doRequestDockingPermission(Ship * param_1, int param_2, int 
         if (0xf < *(uint *)((char *)spaceStation + 0x1c)) {
           pSVar4 = *(SpaceStation **)pSVar4;
         }
-        (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224),&DAT_00000002,
+        (this_00)->addLogLine((*(LogPriority *)&param_1->logOrComms),&DAT_00000002,
                    "Docking permission `^denied`7 for %s",pSVar4);
         return false;
       }
@@ -4459,7 +4459,7 @@ bool ShipInterface::doRequestDockingPermission(Ship * param_1, int param_2, int 
     if (0xf < *(uint *)((char *)spaceStation + 0x1c)) {
       pSVar4 = *(SpaceStation **)pSVar4;
     }
-    ((LogSystem *)in_ECX)->addLogLine(*(LogPriority *)(param_1 + 0x224),&DAT_00000001,
+    ((LogSystem *)in_ECX)->addLogLine((*(LogPriority *)&param_1->logOrComms),&DAT_00000001,
                "Docking permission granted for %s",pSVar4);
     return true;
   }
@@ -4491,8 +4491,8 @@ bool ShipInterface::doRequestUndockingPermission(Ship * param_1, int param_2, in
   // [seh] puStack_c = &DAT_005c05c0;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (((param_1 != (Ship *)0x0) && (*(int *)(param_1 + 0x178) != 0)) &&
-     ((iVar5 = *(int *)(*(int *)(*(int *)(param_1 + 0x178) + 0x254) + 0x158), iVar5 == 1 ||
+  if (((param_1 != (Ship *)0x0) && ((*(int *)&param_1->dockTarget) != 0)) &&
+     ((iVar5 = *(int *)(*(int *)((*(int *)&param_1->dockTarget) + 0x254) + 0x158), iVar5 == 1 ||
       ((iVar5 == 2 || (iVar5 == 3)))))) {
     if ((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
       local_34[0] = (std::string)0x0;
@@ -4506,7 +4506,7 @@ bool ShipInterface::doRequestUndockingPermission(Ship * param_1, int param_2, in
         return false;
       }
     }
-    this_ = *(SpaceStation **)(param_1 + 0x178);
+    this_ = (*(SpaceStation **)&param_1->dockTarget);
     iVar5 = -1;
     SVar4 = 0x2d;
     uStack_2c = 0x4e43d8;
@@ -4517,7 +4517,7 @@ bool ShipInterface::doRequestUndockingPermission(Ship * param_1, int param_2, in
     bVar1 = (this_)->requestUndockingClearance(param_1, false);
     if (bVar1) {
       uStack_2c = 0x4e4403;
-      (this_01)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000001);
+      (this_01)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000001);
       ghidra::any_singleton();
       (this_02)->saveGame();
       if ((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
@@ -4532,7 +4532,7 @@ bool ShipInterface::doRequestUndockingPermission(Ship * param_1, int param_2, in
       return true;
     }
     uStack_2c = 0x4e448b;
-    (this_01)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000001);
+    (this_01)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000001);
   }
   // [seh] ExceptionList = local_10;
   return false;
@@ -4555,7 +4555,7 @@ bool ShipInterface::doRescindDockingPermission(Ship * param_1, int param_2, int 
   undefined1 local_c [8];
   
   if (((param_1 == (Ship *)0x0) ||
-      (spaceStation = *(SpaceStation **)(param_1 + 0x17c), spaceStation == (SpaceStation *)0x0)) ||
+      (spaceStation = (*(SpaceStation **)&param_1->field_0x17c), spaceStation == (SpaceStation *)0x0)) ||
      ((iVar1 = *(int *)(*(int *)((char *)spaceStation + 0x254) + 0x158), iVar1 != 1 &&
       ((iVar1 != 2 && (iVar1 != 3)))))) {
     return false;
@@ -4578,7 +4578,7 @@ bool ShipInterface::doRescindDockingPermission(Ship * param_1, int param_2, int 
       if (0xf < *(uint *)((char *)spaceStation + 0x1c)) {
         pSVar5 = *(SpaceStation **)pSVar5;
       }
-      (in_ECX)->addLogLine(*(LogPriority *)(param_1 + 0x224),&DAT_00000002,
+      (in_ECX)->addLogLine((*(LogPriority *)&param_1->logOrComms),&DAT_00000002,
                  "No docking permission found for %s",pSVar5);
       return false;
     }
@@ -4587,7 +4587,7 @@ bool ShipInterface::doRescindDockingPermission(Ship * param_1, int param_2, int 
   if (0xf < *(uint *)((char *)spaceStation + 0x1c)) {
     pSVar5 = *(SpaceStation **)pSVar5;
   }
-  (in_ECX)->addLogLine(*(LogPriority *)(param_1 + 0x224),&DAT_00000001,
+  (in_ECX)->addLogLine((*(LogPriority *)&param_1->logOrComms),&DAT_00000001,
              "Docking permission rescinded for %s",pSVar5);
   return true;
 }
@@ -4609,7 +4609,7 @@ bool ShipInterface::doRescindUndockingPermission(Ship * param_1, int param_2, in
   undefined1 local_c [8];
   
   if (((param_1 == (Ship *)0x0) ||
-      (spaceStation = *(SpaceStation **)(param_1 + 0x178), spaceStation == (SpaceStation *)0x0)) ||
+      (spaceStation = (*(SpaceStation **)&param_1->dockTarget), spaceStation == (SpaceStation *)0x0)) ||
      ((iVar1 = *(int *)(*(int *)((char *)spaceStation + 0x254) + 0x158), iVar1 != 1 &&
       ((iVar1 != 2 && (iVar1 != 3)))))) {
     return false;
@@ -4629,12 +4629,12 @@ bool ShipInterface::doRescindUndockingPermission(Ship * param_1, int param_2, in
       in_ECX = extraout_ECX_00;
     }
     if (!bVar3) {
-      (in_ECX)->addLogLine(*(LogPriority *)(param_1 + 0x224),&DAT_00000001,
+      (in_ECX)->addLogLine((*(LogPriority *)&param_1->logOrComms),&DAT_00000001,
                  "No undocking permission found.");
       return false;
     }
   }
-  (in_ECX)->addLogLine(*(LogPriority *)(param_1 + 0x224),&DAT_00000001,
+  (in_ECX)->addLogLine((*(LogPriority *)&param_1->logOrComms),&DAT_00000001,
              "Permission to undock rescinded.");
   return true;
 }
@@ -4680,9 +4680,9 @@ bool ShipInterface::doPayForJumpgate(Ship * param_1, int param_2, int param_3, i
     // [seh] ExceptionList = local_10;
     return false;
   }
-  pSVar1 = *(SpaceStation **)(param_1 + 0x178);
+  pSVar1 = (*(SpaceStation **)&param_1->dockTarget);
   if (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < *(int *)(pSVar1 + 0x3e0)) {
-    (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+    (this_00)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
     iVar8 = -1;
     SVar7 = 0x2c;
     uStack_50 = 0x4e4748;
@@ -4695,7 +4695,7 @@ bool ShipInterface::doPayForJumpgate(Ship * param_1, int param_2, int param_3, i
   ghidra::str::assign(local_54,"Jumpgate",8);
   (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX,-*(int *)(pSVar1 + 0x3e0));
   ghidra::str::ctor
-            ((std::string *)local_2c,(std::string *)(param_1 + 0x238));
+            ((std::string *)local_2c,(std::string *)&param_1->field_0x238);
   // [seh] local_8 = 0;
   ghidra::str::ctor(local_54,(std::string *)local_2c);
   bVar2 = (pSVar1)->shipHasPaidForUse();
@@ -4747,7 +4747,7 @@ LAB_004e4874:
   local_18 = 0xf;
   local_1c = 0;
   uStack_50 = 0x4e489e;
-  (this_01)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000001);
+  (this_01)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000001);
   iVar8 = -1;
   SVar7 = 0x2d;
   uStack_50 = 0x4e48ac;
@@ -4816,7 +4816,7 @@ bool ShipInterface::doActivateJumpgate(Ship * param_1, int param_2, int param_3,
       ghidra::str::assign(local_5c,"",0);
       bVar1 = ShipData::checkCanActivateJumpgate();
       if (bVar1) {
-        local_14 = *(undefined1 **)(*(int *)(param_1 + 0x178) + 0x38c);
+        local_14 = *(undefined1 **)((*(int *)&param_1->dockTarget) + 0x38c);
         for (puVar6 = *(undefined4 **)(g_gameData + 0x3c);
             puVar6 != *(undefined4 **)(g_gameData + 0x40); puVar6 = puVar6 + 1) {
           piVar3 = (int *)*puVar6;
@@ -4830,7 +4830,7 @@ LAB_004e49df:
         if (uVar13 != 0) {
           do {
             if ((*(int *)(*(int *)(*piVar8 + 0x254) + 0x158) == 2) &&
-               (*(int *)(*piVar8 + 0x38c) == *(int *)(param_1 + 0x20))) break;
+               (*(int *)(*piVar8 + 0x38c) == param_1->field_0x20)) break;
             uVar10 = uVar10 + 1;
             piVar8 = piVar8 + 1;
           } while (uVar10 < uVar13);
@@ -4845,7 +4845,7 @@ LAB_004e49df:
         pPVar4 = ghidra::any_singleton();
         (pPVar4)->switchJumpMode(bVar1);
         local_18 = local_5c;
-        pbVar12 = (std::string *)(param_1 + 0x238);
+        pbVar12 =(std::string *)&param_1->field_0x238;
         ghidra::str::ctor(local_5c,pbVar12);
         // [seh] local_8 = 0;
         pPVar4 = ghidra::any_singleton();
@@ -4871,8 +4871,8 @@ LAB_004e49df:
         ghidra::str::assign(local_90,"play",4);
         // [seh] local_8 = 0xffffffff;
         Analytics::logEvent();
-        iVar14 = *(int *)(param_1 + 0x178);
-        if (0xf < *(uint *)(param_1 + 0x24c)) {
+        iVar14 = (*(int *)&param_1->dockTarget);
+        if (0xf < (*(uint *)((char *)&param_1->field_0x238 + 0x14))) {
           pbVar12 = *(std::string **)pbVar12;
         }
         ghidra::str::ctor((std::string *)local_34,(char *)pbVar12);
@@ -4924,7 +4924,7 @@ bool ShipInterface::doPayDockedStation(Ship * param_1, int param_2, int param_3,
   undefined4 uStack_2c;
   
   if (((param_1 != (Ship *)0x0) &&
-      (spaceStation = *(SpaceStation **)(param_1 + 0x178), spaceStation != (SpaceStation *)0x0)) &&
+      (spaceStation = (*(SpaceStation **)&param_1->dockTarget), spaceStation != (SpaceStation *)0x0)) &&
      ((iVar1 = *(int *)(*(int *)((char *)spaceStation + 0x254) + 0x158), iVar1 == 1 ||
       ((iVar1 == 2 || (iVar1 == 3)))))) {
     if ((*(int *)((char *)spaceStation + 0x390) != 0) &&
@@ -4937,18 +4937,18 @@ bool ShipInterface::doPayDockedStation(Ship * param_1, int param_2, int param_3,
         (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX, -iVar1);
         (spaceStation)->removeAmount(iVar1);
         uStack_2c = 0x4e4d25;
-        (this_01)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000001);
+        (this_01)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000001);
         commerceBeep(unaff_EDI);
         stationBeepHigh(unaff_EDI);
         ghidra::any_singleton();
         (this_02)->saveGame();
         return true;
       }
-      (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+      (this_00)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
       soundError(unaff_EDI);
       return false;
     }
-    (in_ECX)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000001);
+    (in_ECX)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000001);
   }
   return false;
 }
@@ -4991,8 +4991,8 @@ bool ShipInterface::doChangeDetails(Ship * param_1, int param_2, int param_3, in
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if ((param_1 != (Ship *)0x0) && (*(int *)(param_1 + 0x178) != 0)) {
-    iVar11 = *(int *)(*(int *)(param_1 + 0x178) + 0x254);
+  if ((param_1 != (Ship *)0x0) && ((*(int *)&param_1->dockTarget) != 0)) {
+    iVar11 = *(int *)((*(int *)&param_1->dockTarget) + 0x254);
     bVar8 = false;
     if (iVar11 != 0) {
       bVar8 = *(int *)(iVar11 + 0x158) == 1;
@@ -5004,7 +5004,7 @@ bool ShipInterface::doChangeDetails(Ship * param_1, int param_2, int param_3, in
       uStack_80 = 0x4e4e1b;
       bVar8 = ShipData::checkCanChangeDetails();
       if (bVar8) {
-        iVar11 = *(int *)(param_1 + 0x178);
+        iVar11 = (*(int *)&param_1->dockTarget);
         local_1c = 0;
         local_18 = 0xf;
         local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
@@ -5179,7 +5179,7 @@ bool ShipInterface::doActivateIFF(Ship * param_1, int param_2, int param_3, int 
   pSVar1 = param_1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(pSVar1, SVar2, iVar3);
-  *(undefined1 *)(*(int *)(param_1 + 0x40) + 0x34) = 1;
+  *(undefined1 *)(param_1->field_0x40 + 0x34) = 1;
   return true;
 }
 
@@ -5199,7 +5199,7 @@ bool ShipInterface::doDeactivateIFF(Ship * param_1, int param_2, int param_3, in
     pSVar1 = param_1;
     this_ = ghidra::any_singleton();
     (this_)->playSound(pSVar1, SVar2, iVar3);
-    *(undefined1 *)(*(int *)(param_1 + 0x40) + 0x34) = 0;
+    *(undefined1 *)(param_1->field_0x40 + 0x34) = 0;
   }
   return false;
 }
@@ -5215,15 +5215,15 @@ bool ShipInterface::doToggleIFF(Ship * param_1, int param_2, int param_3, int pa
   if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x30c) != '\0') {
     return false;
   }
-  cVar1 = *(char *)(*(int *)(param_1 + 0x40) + 0x34);
+  cVar1 = *(char *)(param_1->field_0x40 + 0x34);
   this_ = ghidra::any_singleton();
   if (cVar1 != '\0') {
     (this_)->playSound(param_1, 9, -1);
-    *(undefined1 *)(*(int *)(param_1 + 0x40) + 0x34) = 0;
+    *(undefined1 *)(param_1->field_0x40 + 0x34) = 0;
     return false;
   }
   (this_)->playSound(param_1, 8, -1);
-  *(undefined1 *)(*(int *)(param_1 + 0x40) + 0x34) = 1;
+  *(undefined1 *)(param_1->field_0x40 + 0x34) = 1;
   return true;
 }
 
@@ -5359,8 +5359,8 @@ bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int pa
     }
     iVar2 = (int)fVar5;
   }
-  *(float *)(param_1 + 0x31c) = (float)iVar2;
-  (this_01)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000004);
+  param_1->field_0x31c = (float)iVar2;
+  (this_01)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000004);
   uStack_5c = 0x4e5637;
   debugPrint("GAME",
              "Vessel fired SOS beacon - will be taken back to a starbase via tow in %f seconds");
@@ -5459,10 +5459,10 @@ bool ShipInterface::doLeaveShip(Ship * param_1, int param_2, int param_3, int pa
   // [seh] ExceptionList = &local_10;
   *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1d8) = 0xffffffff;
   local_14 = pcVar3;
-  if (*(int *)(param_1 + 0x174) == 0) {
+  if (param_1->field_0x174 == 0) {
 LAB_004e5984:
-    if ((((*(int *)(param_1 + 0x178) == 0) || (*(int *)(param_1 + 0xd4) != 3)) ||
-        (*(int *)(param_1 + 0xf8) != 2)) ||
+    if (((((*(int *)&param_1->dockTarget) == 0) || (param_1->field_0x0d4 != 3)) ||
+        (param_1->field_0xf8 != 2)) ||
        ((((byte *)param_1)[0x280] != (byte)0x0 || (((byte *)param_1)[0x281] != (byte)0x0)))) goto LAB_004e58c7;
     local_54[0] = (std::string)0x0;
     ghidra::str::assign(local_54,"cannot_board_vessel",0x13);
@@ -5473,8 +5473,8 @@ LAB_004e5984:
     if (bVar1) goto LAB_004e58c7;
     if (ShipData::currentlyBoardedShip == param_1) {
       if ((((*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1) &&
-           (*(char *)(*(int *)(param_1 + 0x254) + 0xe0) != '\0')) &&
-          (bVar1 = (*(Ship **)(param_1 + 0x178))->isSpaceStation(), bVar1)) &&
+           (*(char *)((*(int *)&param_1->shipClass) + 0xe0) != '\0')) &&
+          (bVar1 = ((*(Ship **)&param_1->dockTarget))->isSpaceStation(), bVar1)) &&
          (*(char *)(extraout_EDX + 0x388) == '\0')) {
         pPVar5 = ghidra::any_singleton();
         *(undefined4 *)(pPVar5 + 0x2a4) = 7;
@@ -5486,7 +5486,7 @@ LAB_004e5984:
     }
     else {
       if (((*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1) &&
-          (*(char *)(*(int *)(param_1 + 0x254) + 0xe0) != '\0')) &&
+          (*(char *)((*(int *)&param_1->shipClass) + 0xe0) != '\0')) &&
          (((byte *)g_gameLogic)[0x11d] == (byte)0x0)) goto LAB_004e58c7;
       pPVar5 = ghidra::any_singleton();
       *(undefined4 *)(pPVar5 + 0x2a4) = 3;
@@ -5497,11 +5497,11 @@ LAB_004e5984:
     bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
     if (bVar1) goto LAB_004e5984;
     pSVar8 = param_1 + 0x68;
-    if (0xf < *(uint *)(param_1 + 0x7c)) {
-      pSVar8 = *(Ship **)(param_1 + 0x68);
+    if (0xf < (*(uint *)((char *)&param_1->className + 0x14))) {
+      pSVar8 = (*(Ship **)&param_1->className);
     }
     uStack_48 = 0x4e57ea;
-    bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pSVar8,*(uint *)(param_1 + 0x78),pcVar3,unaff_EDI);
+    bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pSVar8,(*(uint *)((char *)&param_1->className + 0x10)),pcVar3,unaff_EDI);
     if (bVar1) {
       local_54[0] = (std::string)0x0;
       ghidra::str::assign(local_54,"cannot_board_structure",0x16);
@@ -5511,7 +5511,7 @@ LAB_004e5984:
       bVar1 = (pFVar4)->flagSet();
       if (bVar1) goto LAB_004e58c7;
       ghidra::str::ctor
-                ((std::string *)local_2c,(std::string *)(*(int *)(param_1 + 0x174) + 0x80));
+                ((std::string *)local_2c,(std::string *)(param_1->field_0x174 + 0x80));
       // [seh] local_8 = 1;
       ppppuVar6 = local_2c;
       if (0xf < local_18) {
@@ -5589,11 +5589,11 @@ bool ShipInterface::doCommunicateWithSelected(Ship * param_1, int param_2, int p
   LogSystem *pLVar3;
   char *pcVar4;
   
-  if (*(int *)(param_1 + 0x19c) == 0) {
+  if (param_1->field_0x19c == 0) {
     pcVar4 = "No object selected.";
   }
   else {
-    iVar1 = *(int *)(*(int *)(param_1 + 0x19c) + 0x130);
+    iVar1 = *(int *)(param_1->field_0x19c + 0x130);
     if (iVar1 != 0) {
       this_ = ghidra::any_singleton();
       in_ECX = (LogSystem *)0x0;
@@ -5614,7 +5614,7 @@ bool ShipInterface::doCommunicateWithSelected(Ship * param_1, int param_2, int p
     }
     pcVar4 = "No communication channel available.";
   }
-  (in_ECX)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002, pcVar4);
+  (in_ECX)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002, pcVar4);
   return false;
 }
 
@@ -5630,14 +5630,14 @@ bool ShipInterface::doCommsSync(Ship * param_1, int param_2, int param_3, int pa
   Sound SVar4;
   int iVar5;
   
-  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x1c) != (int *)0x0)) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x1c) + 0x10))(0);
-    if ((cVar2 != '\0') && (*(float *)(param_1 + 0x160) <= 0.0)) {
-      iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 0x1c);
+  if ((param_1 != (Ship *)0x0) && (*(int **)(param_1->field_0x40 + 0x1c) != (int *)0x0)) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x1c) + 0x10))(0);
+    if ((cVar2 != '\0') && (param_1->field_0x160 <= 0.0)) {
+      iVar1 = *(int *)(param_1->field_0x40 + 0x1c);
       iVar3 = (*(ComponentInterfaceInstance **)(iVar1 + 0xc))->getEfficiencyPercent();
       iVar5 = -1;
       SVar4 = 8;
-      *(float *)(param_1 + 0x160) =
+      param_1->field_0x160 =
            (((float)iVar3 / 100.0 - 1.0) * -1.0 + 1.0) * 0.5 *
            *(float *)(*(int *)(iVar1 + 8) + 0x104);
       this_ = ghidra::any_singleton();
@@ -5658,12 +5658,12 @@ bool ShipInterface::doCommsTurnOnAuto(Ship * param_1, int param_2, int param_3, 
   Sound SVar2;
   int iVar3;
   
-  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x1c) != (int *)0x0)) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x1c) + 0x10))(0);
+  if ((param_1 != (Ship *)0x0) && (*(int **)(param_1->field_0x40 + 0x1c) != (int *)0x0)) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x1c) + 0x10))(0);
     if (cVar1 != '\0') {
       ((byte *)(param_1))[0x15c] = 1;
-      if (*(float *)(param_1 + 0x160) == -1.0) {
-        *(undefined4 *)(param_1 + 0x164) = 0x43340000;
+      if (param_1->field_0x160 == -1.0) {
+        (*(undefined4 *)&param_1->field_0x164) = 0x43340000;
       }
       iVar3 = -1;
       SVar2 = 8;
@@ -5685,13 +5685,13 @@ bool ShipInterface::doCommsTurnOffAuto(Ship * param_1, int param_2, int param_3,
   Sound SVar2;
   int iVar3;
   
-  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x1c) != (int *)0x0)) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x1c) + 0x10))(0);
+  if ((param_1 != (Ship *)0x0) && (*(int **)(param_1->field_0x40 + 0x1c) != (int *)0x0)) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x1c) + 0x10))(0);
     if (cVar1 != '\0') {
       iVar3 = -1;
       SVar2 = 9;
       ((byte *)(param_1))[0x15c] = 0;
-      *(undefined1 **)(param_1 + 0x164) = &DAT_bf800000;
+      (*(undefined1 **)&param_1->field_0x164) = &DAT_bf800000;
       this_ = ghidra::any_singleton();
       (this_)->playSound(param_1, SVar2, iVar3);
       return true;
@@ -5736,7 +5736,7 @@ bool ShipInterface::doMooredWreckUnlockCargo(Ship * param_1, int param_2, int pa
   bVar1 = ShipData::checkMooredWreckHasUnclampedCargo(param_1);
   if (!bVar1) {
     ghidra::str::ctor
-              ((std::string *)local_2c,(std::string *)(*(int *)(param_1 + 0x174) + 0x80));
+              ((std::string *)local_2c,(std::string *)(param_1->field_0x174 + 0x80));
     // [seh] local_8 = 0;
     ghidra::lib::transform___x28_x29();
     strUsingArgs((char *)local_44);
@@ -5748,7 +5748,7 @@ bool ShipInterface::doMooredWreckUnlockCargo(Ship * param_1, int param_2, int pa
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     (pFVar3)->setFlag();
     debugPrint("WORLD","Unlocked magnetic clamps on cargo for %s");
-    (logSystem)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)&DAT_00000001);
+    (logSystem)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)&DAT_00000001);
     iVar9 = -1;
     SVar8 = 8;
     pSVar7 = param_1;
@@ -5826,7 +5826,7 @@ bool ShipInterface::doMooredWreckDownloadData(Ship * param_1, int param_2, int p
   bVar1 = ShipData::checkMooredWreckHasDownloadedData(param_1);
   if (!bVar1) {
     ghidra::str::ctor
-              ((std::string *)local_2c,(std::string *)(*(int *)(param_1 + 0x174) + 0x80));
+              ((std::string *)local_2c,(std::string *)(param_1->field_0x174 + 0x80));
     // [seh] local_8 = 0;
     ghidra::lib::transform___x28_x29();
     strUsingArgs((char *)local_44);
@@ -5839,13 +5839,13 @@ bool ShipInterface::doMooredWreckDownloadData(Ship * param_1, int param_2, int p
     (pFVar3)->setFlag();
     ghidra::str::ctor
               ((std::string *)&stack0xffffff8c,
-               (std::string *)(*(int *)(param_1 + 0x174) + 0xb0));
+               (std::string *)(param_1->field_0x174 + 0xb0));
     // [seh] local_8._0_1_ = 3;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     (pFVar3)->setFlag();
     debugPrint("WORLD","Downloaded data for wreck %s");
-    (logSystem)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)&DAT_00000001);
+    (logSystem)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)&DAT_00000001);
     iVar9 = -1;
     SVar8 = 9;
     pSVar7 = param_1;
@@ -5900,15 +5900,15 @@ bool ShipInterface::doShipCargoDown(Ship * param_1, int param_2, int param_3, in
   if (param_1 == (Ship *)0x0) {
     return false;
   }
-  if (*(int *)(param_1 + 0x1ec) == *(int *)(*(int *)(param_1 + 0x254) + 0xe4) + -1) {
+  if (param_1->field_0x1ec == *(int *)((*(int *)&param_1->shipClass) + 0xe4) + -1) {
     iVar1 = 0;
   }
   else {
-    iVar1 = *(int *)(param_1 + 0x1ec) + 1;
+    iVar1 = param_1->field_0x1ec + 1;
   }
   iVar3 = -1;
   SVar2 = 9;
-  *(int *)(param_1 + 0x1ec) = iVar1;
+  param_1->field_0x1ec = iVar1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar2, iVar3);
   return true;
@@ -5927,13 +5927,13 @@ bool ShipInterface::doShipCargoUp(Ship * param_1, int param_2, int param_3, int 
   if (param_1 == (Ship *)0x0) {
     return false;
   }
-  iVar1 = *(int *)(param_1 + 0x1ec);
+  iVar1 = param_1->field_0x1ec;
   if (iVar1 == 0) {
-    iVar1 = *(int *)(*(int *)(param_1 + 0x254) + 0xe4);
+    iVar1 = *(int *)((*(int *)&param_1->shipClass) + 0xe4);
   }
   iVar3 = -1;
   SVar2 = 8;
-  *(int *)(param_1 + 0x1ec) = iVar1 + -1;
+  param_1->field_0x1ec = iVar1 + -1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar2, iVar3);
   return true;
@@ -5952,8 +5952,8 @@ bool ShipInterface::doMooredCargoDown(Ship * param_1, int param_2, int param_3, 
   Sound SVar5;
   int iVar6;
   
-  if (((param_1 != (Ship *)0x0) && (*(int *)(param_1 + 0x174) != 0)) &&
-     (iVar2 = *(int *)(*(int *)(param_1 + 0x174) + 0xe8), iVar2 != 0)) {
+  if (((param_1 != (Ship *)0x0) && (param_1->field_0x174 != 0)) &&
+     (iVar2 = *(int *)(param_1->field_0x174 + 0xe8), iVar2 != 0)) {
     iVar3 = 0;
     iVar6 = -1;
     do {
@@ -5970,15 +5970,15 @@ bool ShipInterface::doMooredCargoDown(Ship * param_1, int param_2, int param_3, 
       iVar3 = iVar3 + 1;
       iVar6 = iVar1;
     } while (iVar3 < 0xe);
-    if (*(int *)(param_1 + 0x1f0) == iVar1) {
+    if (param_1->field_0x1f0 == iVar1) {
       iVar2 = 0;
     }
     else {
-      iVar2 = *(int *)(param_1 + 0x1f0) + 1;
+      iVar2 = param_1->field_0x1f0 + 1;
     }
     iVar6 = -1;
     SVar5 = 9;
-    *(int *)(param_1 + 0x1f0) = iVar2;
+    param_1->field_0x1f0 = iVar2;
     this_ = ghidra::any_singleton();
     (this_)->playSound(param_1, SVar5, iVar6);
     return true;
@@ -5999,8 +5999,8 @@ bool ShipInterface::doMooredCargoUp(Ship * param_1, int param_2, int param_3, in
   Sound SVar5;
   int iVar6;
   
-  if (((param_1 != (Ship *)0x0) && (*(int *)(param_1 + 0x174) != 0)) &&
-     (iVar6 = *(int *)(*(int *)(param_1 + 0x174) + 0xe8), iVar6 != 0)) {
+  if (((param_1 != (Ship *)0x0) && (param_1->field_0x174 != 0)) &&
+     (iVar6 = *(int *)(param_1->field_0x174 + 0xe8), iVar6 != 0)) {
     iVar2 = 0;
     iVar3 = -1;
     do {
@@ -6017,12 +6017,12 @@ bool ShipInterface::doMooredCargoUp(Ship * param_1, int param_2, int param_3, in
       iVar2 = iVar2 + 1;
       iVar3 = iVar1;
     } while (iVar2 < 0xe);
-    if (*(int *)(param_1 + 0x1f0) != 0) {
-      iVar1 = *(int *)(param_1 + 0x1f0) + -1;
+    if (param_1->field_0x1f0 != 0) {
+      iVar1 = param_1->field_0x1f0 + -1;
     }
     iVar6 = -1;
     SVar5 = 8;
-    *(int *)(param_1 + 0x1f0) = iVar1;
+    param_1->field_0x1f0 = iVar1;
     this_ = ghidra::any_singleton();
     (this_)->playSound(param_1, SVar5, iVar6);
     return true;
@@ -6059,7 +6059,7 @@ bool ShipInterface::doJettisonCargo(Ship * param_1, int param_2, int param_3, in
   float fVar16;
   std::string local_b4 [12];
   undefined4 uStack_a8;
-  Ship local_9c [12];
+  undefined1 local_9c [12];  // 12-byte SEH scratch buffer (Ghidra typed it Ship[12])
   undefined4 uStack_90;
   uint local_80;
   Ship *pSVar17;
@@ -6091,13 +6091,13 @@ bool ShipInterface::doJettisonCargo(Ship * param_1, int param_2, int param_3, in
   bVar5 = false;
   local_30 = (SyntheticObject *)0x0;
   local_38 = param_1;
-  iVar9 = *(int *)(param_1 + 0x1ec);
-  if (((((iVar9 != -1) && (iVar9 < *(int *)(*(int *)(param_1 + 0x254) + 0xe4))) && (-1 < iVar9)) &&
-      ((iVar2 = *(int *)(*(int *)(param_1 + 0x1f8) + 8), iVar2 < 1 || (iVar9 < iVar2)))) &&
-     (*(int *)(*(int *)(param_1 + 0x1f8) + 0xc + iVar9 * 4) != 0)) {
-    local_3c = *(float *)(param_1 + 0x24);
-    local_48 = (float)*(double *)(param_1 + 0x28);
-    local_44 = (float)*(double *)(param_1 + 0x30);
+  iVar9 = param_1->field_0x1ec;
+  if (((((iVar9 != -1) && (iVar9 < *(int *)((*(int *)&param_1->shipClass) + 0xe4))) && (-1 < iVar9)) &&
+      ((iVar2 = *(int *)((*(int *)&param_1->cargoHold) + 8), iVar2 < 1 || (iVar9 < iVar2)))) &&
+     (*(int *)((*(int *)&param_1->cargoHold) + 0xc + iVar9 * 4) != 0)) {
+    local_3c = (*(float *)&param_1->field_0x24);
+    local_48 = (float)param_1->positionX;
+    local_44 = (float)param_1->positionY;
     pSVar14 = (SyntheticObject *)0x0;
     iVar9 = *(int *)((int)local_3c + 0x9c);
     local_30 = (SyntheticObject *)0x0;
@@ -6225,7 +6225,7 @@ LAB_004e645f:
     uStack_90 = 0x4e674f;
     local_34 = &stack0xffffff7c;
     ghidra::str::assign((std::string *)&stack0xffffff7c,"",0);
-    local_38 = local_9c;
+    local_38 = (Ship *)local_9c;  // opaque SEH buffer (was a Ship[12] placeholder before the layout)
     // [seh] local_8 = 5;
     *(byte *)&(local_9c[0]) = 0;
     uStack_a8 = 0x4e677b;
@@ -6264,10 +6264,10 @@ bool ShipInterface::doMoveModule(Ship * param_1, int param_2, int param_3, int p
   
   if (((param_2 != -1) && (param_3 != -1)) &&
      ((*(int *)(g_gameData + 0xcc) == 0 || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)))) {
-    if ((*(int *)(param_1 + 0xd4) == 3) && (*(int *)(param_1 + 0xf8) == 2)) {
+    if ((param_1->field_0x0d4 == 3) && (param_1->field_0xf8 == 2)) {
       uVar8 = 0;
-      piVar1 = *(int **)(*(int *)(param_1 + 0x254) + 0x13c);
-      iVar5 = *(int *)(*(int *)(param_1 + 0x254) + 0x140) - (int)piVar1;
+      piVar1 = *(int **)((*(int *)&param_1->shipClass) + 0x13c);
+      iVar5 = *(int *)((*(int *)&param_1->shipClass) + 0x140) - (int)piVar1;
       iVar11 = iVar5 >> 0x1f;
       iVar5 = iVar5 / 0x18 + iVar11;
       piVar7 = piVar1;
@@ -6311,12 +6311,12 @@ LAB_004e68a6:
         pSVar9 = param_1;
         pSVar2 = ghidra::any_singleton();
         (pSVar2)->playSound(pSVar9, SVar10, iVar11);
-        (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224),&DAT_00000001,"Invalid slot type.");
+        (this_00)->addLogLine((*(LogPriority *)&param_1->logOrComms),&DAT_00000001,"Invalid slot type.");
         return false;
       }
       iVar11 = piVar6[2];
-      this_ = (*(SystemManager **)(param_1 + 0x40))->getModule(iVar11);
-      pSVar3 = (*(SystemManager **)(param_1 + 0x40))->getModule(piVar7[2]);
+      this_ = ((*(SystemManager **)&param_1->field_0x40))->getModule(iVar11);
+      pSVar3 = ((*(SystemManager **)&param_1->field_0x40))->getModule(piVar7[2]);
       if (this_ != pSVar3) {
         *(int *)(pSVar3 + 0x10) = iVar11;
         if (this_ == (ShipModule *)0x0) {
@@ -6326,7 +6326,7 @@ LAB_004e68a6:
           *(int *)((char *)this_ + 0x10) = piVar7[2];
           pcVar4 = "Module positions swapped.";
         }
-        ((LogSystem *)this_)->addLogLine(*(LogPriority *)(param_1 + 0x224),&DAT_00000001,pcVar4);
+        ((LogSystem *)this_)->addLogLine((*(LogPriority *)&param_1->logOrComms),&DAT_00000001,pcVar4);
         uVar8 = rand();
         uVar8 = uVar8 & 0x80000001;
         if ((int)uVar8 < 0) {
@@ -6343,7 +6343,7 @@ LAB_004e68a6:
       soundError(unaff_EDI);
       return false;
     }
-    (in_ECX)->addLogLine(*(LogPriority *)(param_1 + 0x224),&DAT_00000001,
+    (in_ECX)->addLogLine((*(LogPriority *)&param_1->logOrComms),&DAT_00000001,
                "Station machinery required to move modules.");
     iVar11 = -1;
     SVar10 = 10;
@@ -6382,10 +6382,10 @@ bool ShipInterface::doJettisonComponent(Ship * param_1, int param_2, int param_3
     (pSVar4)->playSound(param_1, SVar8, iVar9);
     return false;
   }
-  pvVar1 = *(void **)(*(int *)(param_1 + 0x1f8) + 0x48);
+  pvVar1 = *(void **)((*(int *)&param_1->cargoHold) + 0x48);
   puVar5 = (undefined4 *)ghidra::lib::remove___x28_x29();
   pvVar2 = (void *)*puVar5;
-  iVar9 = *(int *)(param_1 + 0x1f8);
+  iVar9 = (*(int *)&param_1->cargoHold);
   if (pvVar2 != pvVar1) {
     sVar6 = *(int *)(iVar9 + 0x48) - (int)pvVar1;
     uStack_2c = 0x4e6a8b;
@@ -6394,7 +6394,7 @@ bool ShipInterface::doJettisonComponent(Ship * param_1, int param_2, int param_3
   }
   iVar9 = -1;
   SVar8 = 0x22;
-  *(undefined4 *)(param_1 + 0x1d4) = 0xffffffff;
+  param_1->field_0x1d4 = 0xffffffff;
   uStack_2c = 0x4e6aab;
   pSVar7 = param_1;
   pSVar4 = ghidra::any_singleton();
@@ -6460,9 +6460,9 @@ bool ShipInterface::doJettisonAllCargo(Ship * param_1, int param_2, int param_3,
   ghidra::str::assign(local_6c,"",0);
   bVar4 = ShipData::checkCanJettisonAllCargo();
   if (bVar4) {
-    local_2c = (*(Sector **)(param_1 + 0x24))->addSyntheticObject(1);
-    local_3c = (float)*(double *)(param_1 + 0x28);
-    local_38 = (float)*(double *)(param_1 + 0x30);
+    local_2c = ((*(Sector **)&param_1->field_0x24))->addSyntheticObject(1);
+    local_3c = (float)param_1->positionX;
+    local_38 = (float)param_1->positionY;
     iVar6 = rand();
     iVar7 = rand();
     fVar11 = (float)(iVar7 % 100) / 100.0;
@@ -6477,20 +6477,20 @@ bool ShipInterface::doJettisonAllCargo(Ship * param_1, int param_2, int param_3,
     local_34._0_4_ = (float)local_28;
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     ((Vec2 *)&local_3c)->operator+(*(Vec2 *)&local_44);
-    pbVar8 = (std::string *)(param_1 + 0x238);
+    pbVar8 =(std::string *)&param_1->field_0x238;
     // [seh] local_8 = 2;
     this_00 = (std::string *)(local_2c + 0x68);
     *(double *)(local_2c + 0x28) = (double)local_44;
     *(double *)(local_2c + 0x30) = (double)local_40;
     if (this_00 != pbVar8) {
-      if (0xf < *(uint *)(param_1 + 0x24c)) {
+      if (0xf < (*(uint *)((char *)&param_1->field_0x238 + 0x14))) {
         pbVar8 = *(std::string **)pbVar8;
       }
-      ghidra::str::assign(this_00,(char *)pbVar8,*(uint *)(param_1 + 0x248));
+      ghidra::str::assign(this_00,(char *)pbVar8,(*(uint *)((char *)&param_1->field_0x238 + 0x10)));
       this_00 = (std::string *)extraout_ECX;
     }
     uStack_64 = 0x4e6c6a;
-    ((LogSystem *)this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+    ((LogSystem *)this_00)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000002);
     pSVar9 = (Stats *)0x0;
     iVar6 = 0xc;
     local_28 = (Stats *)0x0;
@@ -6498,20 +6498,20 @@ bool ShipInterface::doJettisonAllCargo(Ship * param_1, int param_2, int param_3,
     local_24 = 1.68156e-44;
     do {
       if ((-1 < iVar7) &&
-         (((iVar2 = *(int *)(*(int *)(param_1 + 0x1f8) + 8), iVar2 < 1 || (iVar7 < iVar2)) &&
-          (*(int *)(iVar6 + *(int *)(param_1 + 0x1f8)) != 0)))) {
+         (((iVar2 = *(int *)((*(int *)&param_1->cargoHold) + 8), iVar2 < 1 || (iVar7 < iVar2)) &&
+          (*(int *)(iVar6 + (*(int *)&param_1->cargoHold)) != 0)))) {
         (*(CargoHold **)(local_2c + 0xe8))->addPod((int)pSVar9);
-        uVar1 = **(undefined8 **)(iVar6 + *(int *)(param_1 + 0x1f8));
+        uVar1 = **(undefined8 **)(iVar6 + (*(int *)&param_1->cargoHold));
         puVar3 = *(undefined2 **)((int)local_24 + *(int *)(local_2c + 0xe8));
         local_20._0_2_ = (undefined2)uVar1;
         *puVar3 = (undefined2)local_20;
         local_20._2_1_ = (undefined1)((ulonglong)uVar1 >> 0x10);
         *(undefined1 *)(puVar3 + 1) = local_20._2_1_;
         *(undefined4 *)(*(int *)((int)local_24 + *(int *)(local_2c + 0xe8)) + 4) =
-             *(undefined4 *)(*(int *)(iVar6 + *(int *)(param_1 + 0x1f8)) + 4);
+             *(undefined4 *)(*(int *)(iVar6 + (*(int *)&param_1->cargoHold)) + 4);
         *(undefined4 *)(*(int *)((int)local_24 + *(int *)(local_2c + 0xe8)) + 8) =
-             *(undefined4 *)(*(int *)(iVar6 + *(int *)(param_1 + 0x1f8)) + 8);
-        local_34._4_4_ = *(float *)(param_1 + 0x1f8);
+             *(undefined4 *)(*(int *)(iVar6 + (*(int *)&param_1->cargoHold)) + 8);
+        local_34._4_4_ = (*(float *)&param_1->cargoHold);
         local_20 = uVar1;
         if (((*(int *)((int)local_34._4_4_ + 8) < 1) || (iVar7 < *(int *)((int)local_34._4_4_ + 8)))
            && (*(void **)(iVar6 + (int)local_34._4_4_) != (void *)0x0)) {
@@ -6580,11 +6580,11 @@ bool ShipInterface::doTransferCargoFromShip(Ship * param_1, int param_2, int par
     return false;
   }
   iVar2 = (*(ComponentInterfaceInstance **)
-                      (*(int *)(*(int *)(param_1 + 0x40) + 0x2c) + 0xc))->getEfficiencyPercent();
-  *(float *)(*(int *)(*(int *)(param_1 + 0x40) + 0x2c) + 0x6c) =
-       *(float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x2c) + 8) + 0x104) *
+                      (*(int *)(param_1->field_0x40 + 0x2c) + 0xc))->getEfficiencyPercent();
+  *(float *)(*(int *)(param_1->field_0x40 + 0x2c) + 0x6c) =
+       *(float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x2c) + 8) + 0x104) *
        (((float)iVar2 / 100.0 - 1.0) * -1.0 + 1.0);
-  *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x2c) + 0x34) = *(int *)(param_1 + 0x1ec) + 1;
+  *(int *)(*(int *)(param_1->field_0x40 + 0x2c) + 0x34) = param_1->field_0x1ec + 1;
   uStack_1c = 0x4e6f32;
   debugPrint("GAME","Beginning transfer from ship cargo slot %d to moored vessel");
   iVar2 = -1;
@@ -6615,11 +6615,11 @@ bool ShipInterface::doTransferCargoFromMoored(Ship * param_1, int param_2, int p
     return false;
   }
   iVar2 = (*(ComponentInterfaceInstance **)
-                      (*(int *)(*(int *)(param_1 + 0x40) + 0x2c) + 0xc))->getEfficiencyPercent();
-  *(float *)(*(int *)(*(int *)(param_1 + 0x40) + 0x2c) + 0x6c) =
-       *(float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x2c) + 8) + 0x104) *
+                      (*(int *)(param_1->field_0x40 + 0x2c) + 0xc))->getEfficiencyPercent();
+  *(float *)(*(int *)(param_1->field_0x40 + 0x2c) + 0x6c) =
+       *(float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x2c) + 8) + 0x104) *
        (((float)iVar2 / 100.0 - 1.0) * -1.0 + 1.0);
-  *(uint *)(*(int *)(*(int *)(param_1 + 0x40) + 0x2c) + 0x34) = ~*(uint *)(param_1 + 0x1f0);
+  *(uint *)(*(int *)(param_1->field_0x40 + 0x2c) + 0x34) = ~param_1->field_0x1f0;
   uStack_1c = 0x4e7003;
   debugPrint("GAME","Beginning transfer from moored cargo slot %d to vessel");
   iVar2 = -1;
@@ -6663,17 +6663,17 @@ bool ShipInterface::doHack(Ship * param_1, int param_2, int param_3, int param_4
   bVar1 = ShipData::checkCanHack(param_1,0);
   if (bVar1) {
     iVar3 = (*(ComponentInterfaceInstance **)
-                        (*(int *)(*(int *)(param_1 + 0x40) + 0x30) + 0xc))->getEfficiencyPercent();
-    *(float *)(*(int *)(*(int *)(param_1 + 0x40) + 0x30) + 0x6c) =
-         *(float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x30) + 8) + 0x104) *
+                        (*(int *)(param_1->field_0x40 + 0x30) + 0xc))->getEfficiencyPercent();
+    *(float *)(*(int *)(param_1->field_0x40 + 0x30) + 0x6c) =
+         *(float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x30) + 8) + 0x104) *
          (((float)iVar3 / 100.0 - 1.0) * -1.0 + 1.0);
-    *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x30) + 0x62) = 1;
-    *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x40) + 0x30) + 0x18) =
-         *(undefined4 *)(*(int *)(param_1 + 0x194) + 0x130);
-    (*(SensorData **)(param_1 + 0x194))->describe(SUB41(local_2c,0), '\0');
+    *(undefined1 *)(*(int *)(param_1->field_0x40 + 0x30) + 0x62) = 1;
+    *(undefined4 *)(*(int *)(param_1->field_0x40 + 0x30) + 0x18) =
+         *(undefined4 *)(param_1->field_0x194 + 0x130);
+    ((*(SensorData **)&param_1->field_0x194))->describe(SUB41(local_2c,0), '\0');
     // [seh] local_8 = 0;
     uStack_4c = 0x4e7124;
-    (logSystem)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)&DAT_00000002);
+    (logSystem)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)&DAT_00000002);
     // [seh] local_8 = 0xffffffff;
     if (0xf < local_18) {
       pnVar5 = (nothrow_t *)(local_18 + 1);
@@ -6747,7 +6747,7 @@ bool ShipInterface::doRepairHullAtDepot(Ship * param_1, int param_2, int param_3
       uStack_20 = 0x4e72b0;
       (pSVar2)->playSound(pSVar4, SVar5, iVar6);
       uStack_20 = 0x4e72c2;
-      (logSystem)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)&DAT_00000001);
+      (logSystem)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)&DAT_00000001);
       return true;
     }
   }
@@ -6800,8 +6800,8 @@ bool ShipInterface::doRepairModulesAtDepot(Ship * param_1, int param_2, int para
         ghidra::Singleton<void>::instance = operator_new(1);
       }
       uVar8 = 0;
-      iVar6 = *(int *)(*(int *)(param_1 + 0x40) + 0x3c);
-      if (*(int *)(*(int *)(param_1 + 0x40) + 0x40) - iVar6 >> 2 != 0) {
+      iVar6 = *(int *)(param_1->field_0x40 + 0x3c);
+      if (*(int *)(param_1->field_0x40 + 0x40) - iVar6 >> 2 != 0) {
         do {
           iVar6 = *(int *)(iVar6 + uVar8 * 4);
           iVar7 = 0xc;
@@ -6858,8 +6858,8 @@ bool ShipInterface::doRepairModulesAtDepot(Ship * param_1, int param_2, int para
             iVar7 = iVar7 + 0x28;
           } while (iVar7 < 0x5c);
           uVar8 = uVar8 + 1;
-          iVar6 = *(int *)(*(int *)(param_1 + 0x40) + 0x3c);
-        } while (uVar8 < (uint)(*(int *)(*(int *)(param_1 + 0x40) + 0x40) - iVar6 >> 2));
+          iVar6 = *(int *)(param_1->field_0x40 + 0x3c);
+        } while (uVar8 < (uint)(*(int *)(param_1->field_0x40 + 0x40) - iVar6 >> 2));
       }
       local_30[0] = (std::string)0x0;
       ghidra::str::assign(local_30,"Repair",6);
@@ -6872,7 +6872,7 @@ bool ShipInterface::doRepairModulesAtDepot(Ship * param_1, int param_2, int para
       uStack_28 = 0x4e74b7;
       (pSVar4)->playSound(pSVar9, SVar10, iVar11);
       uStack_28 = 0x4e74c9;
-      (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000001);
+      (this_00)->addLogLine((*(LogPriority *)&param_1->logOrComms), &DAT_00000001);
       return true;
     }
   }
@@ -6953,8 +6953,8 @@ bool ShipInterface::doRearmAtDepot(Ship * param_1, int param_2, int param_3, int
         local_14 = (ShipMechanics *)ghidra::Singleton<void>::instance;
       }
       // [seh] local_8 = 2;
-      if ((param_1 != (Ship *)0x0) && (*(int *)(param_1 + 0x40) != 0)) {
-        this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x20);
+      if ((param_1 != (Ship *)0x0) && (param_1->field_0x40 != 0)) {
+        this_ = *(ShipModule **)(param_1->field_0x40 + 0x20);
         iVar8 = *(int *)((char *)this_ + 8);
         if (*(int *)(iVar8 + 4) == 8) {
           iVar3 = (this_)->getHousedObjectCount();
@@ -7028,7 +7028,7 @@ bool ShipInterface::doBuyCMAtDepot(Ship * param_1, int param_2, int param_3, int
       if (ghidra::Singleton<void>::instance == (ShipMechanics *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(1);
       }
-      piVar1 = (int *)(*(int *)(*(int *)(param_1 + 0x40) + 8) + 0x68);
+      piVar1 = (int *)(*(int *)(param_1->field_0x40 + 8) + 0x68);
       *piVar1 = *piVar1 + 1;
       local_24[0] = (std::string)0x0;
       ghidra::str::assign(local_24,"CM",2);
@@ -7090,7 +7090,7 @@ bool ShipInterface::doMapClick(Ship * param_1, int param_2, int param_3, int par
       if (*(int *)(pSVar4 + 0x54) != 1) {
         // [seh] local_8._0_1_ = 2;
         piVar3 = ghidra::lib::map__operator_x5b_x5d
-                           ((ghidra::lib::map_t *)(*(int *)(g_gameData + 0xd0) + 0x348),(int *)(param_1 + 0x20));
+                           ((ghidra::lib::map_t *)(*(int *)(g_gameData + 0xd0) + 0x348),(int *)&param_1->field_0x20);
         // [seh] local_8._0_1_ = 0;
         bVar1 = ((FogInstance *)*piVar3)->fogObscuresPoint();
         if (bVar1) {
@@ -7099,52 +7099,52 @@ bool ShipInterface::doMapClick(Ship * param_1, int param_2, int param_3, int par
         }
       }
       debugPrint("GAME","Selected stellar object.");
-      *(StellarObject **)(param_1 + 0x1a4) = pSVar4;
-      *(undefined4 *)(param_1 + 0x1a0) = *(undefined4 *)(pSVar4 + 0x38);
+      (*(StellarObject **)&param_1->field_0x1a4) = pSVar4;
+      param_1->field_0x1a0 = *(undefined4 *)(pSVar4 + 0x38);
       local_20 = 0xc61c3c00;
       local_1c = 0xc61c3c00;
-      *(undefined4 *)(param_1 + 0x1b8) = 0xc61c3c00;
-      *(undefined4 *)(param_1 + 0x19c) = 0;
-      *(undefined4 *)(param_1 + 0x198) = 0xffffffff;
-      *(undefined4 *)(param_1 + 0x1bc) = 0xc61c3c00;
+      (*(undefined4 *)&param_1->field_0x1b8) = 0xc61c3c00;
+      param_1->field_0x19c = 0;
+      param_1->field_0x198 = 0xffffffff;
+      (*(undefined4 *)&param_1->field_0x1bc) = 0xc61c3c00;
       if (((byte *)param_1)[0x1b0] != (byte)0x0) {
-        *(undefined4 *)(param_1 + 0x194) = 0;
-        *(undefined4 *)(param_1 + 400) = 0xffffffff;
-        *(StellarObject **)(param_1 + 0x1ac) = pSVar4;
-        *(undefined4 *)(param_1 + 0x1a8) = *(undefined4 *)(pSVar4 + 0x38);
+        param_1->field_0x194 = 0;
+        param_1->field_0x190 = 0xffffffff;
+        (*(StellarObject **)&param_1->field_0x1ac) = pSVar4;
+        param_1->field_0x1a8 = *(undefined4 *)(pSVar4 + 0x38);
       }
     }
   }
   else {
-    *(SensorData **)(param_1 + 0x19c) = pSVar2;
-    *(undefined4 *)(param_1 + 0x198) = *(undefined4 *)pSVar2;
+    (*(SensorData **)&param_1->field_0x19c) = pSVar2;
+    param_1->field_0x198 = *(undefined4 *)pSVar2;
     if (((byte *)param_1)[0x1b0] != (byte)0x0) {
-      *(SensorData **)(param_1 + 0x194) = pSVar2;
-      *(undefined4 *)(param_1 + 400) = *(undefined4 *)pSVar2;
-      *(undefined4 *)(param_1 + 0x1ac) = 0;
-      *(undefined4 *)(param_1 + 0x1a8) = 0xffffffff;
+      (*(SensorData **)&param_1->field_0x194) = pSVar2;
+      param_1->field_0x190 = *(undefined4 *)pSVar2;
+      param_1->field_0x1ac = 0;
+      param_1->field_0x1a8 = 0xffffffff;
     }
     local_20 = 0xc61c3c00;
     local_1c = 0xc61c3c00;
-    *(undefined4 *)(param_1 + 0x1b8) = 0xc61c3c00;
-    *(undefined4 *)(param_1 + 0x1a4) = 0;
-    *(undefined4 *)(param_1 + 0x1a0) = 0xffffffff;
-    *(undefined4 *)(param_1 + 0x1bc) = 0xc61c3c00;
+    (*(undefined4 *)&param_1->field_0x1b8) = 0xc61c3c00;
+    param_1->field_0x1a4 = 0;
+    param_1->field_0x1a0 = 0xffffffff;
+    (*(undefined4 *)&param_1->field_0x1bc) = 0xc61c3c00;
   }
 LAB_004e7aec:
   debugPrint("GAME","Clicked on %f, %f",(double)local_18);
   if ((pSVar4 == (StellarObject *)0x0) && (pSVar2 == (SensorData *)0x0)) {
-    *(float *)(param_1 + 0x1b8) = local_18;
-    *(float *)(param_1 + 0x1bc) = local_14;
-    *(undefined4 *)(param_1 + 0x1a4) = 0;
-    *(undefined4 *)(param_1 + 0x1a0) = 0xffffffff;
-    *(undefined4 *)(param_1 + 0x198) = 0xffffffff;
-    *(undefined4 *)(param_1 + 0x19c) = 0;
+    param_1->field_0x1b8 = local_18;
+    param_1->field_0x1bc = local_14;
+    param_1->field_0x1a4 = 0;
+    param_1->field_0x1a0 = 0xffffffff;
+    param_1->field_0x198 = 0xffffffff;
+    param_1->field_0x19c = 0;
     if (((byte *)param_1)[0x1b0] != (byte)0x0) {
-      *(undefined4 *)(param_1 + 400) = 0xffffffff;
-      *(undefined4 *)(param_1 + 0x194) = 0;
-      *(undefined4 *)(param_1 + 0x1ac) = 0;
-      *(undefined4 *)(param_1 + 0x1a8) = 0xffffffff;
+      param_1->field_0x190 = 0xffffffff;
+      param_1->field_0x194 = 0;
+      param_1->field_0x1ac = 0;
+      param_1->field_0x1a8 = 0xffffffff;
       // [seh] ExceptionList = local_10;
       return true;
     }
@@ -7236,7 +7236,7 @@ bool ShipInterface::doToggleReactor(Ship * param_1, int param_2, int param_3, in
   int iVar5;
   
   if (param_1 != (Ship *)0x0) {
-    iVar5 = *(int *)(param_1 + 0x40);
+    iVar5 = param_1->field_0x40;
     uVar2 = 0;
     if (*(int *)(iVar5 + 0x40) - *(int *)(iVar5 + 0x3c) >> 2 != 0) {
       do {
@@ -7255,7 +7255,7 @@ bool ShipInterface::doToggleReactor(Ship * param_1, int param_2, int param_3, in
             (this_00)->playSound(pSVar3, SVar4, iVar5);
           }
         }
-        iVar5 = *(int *)(param_1 + 0x40);
+        iVar5 = param_1->field_0x40;
         uVar2 = uVar2 + 1;
       } while (uVar2 < (uint)(*(int *)(iVar5 + 0x40) - *(int *)(iVar5 + 0x3c) >> 2));
     }
@@ -7278,7 +7278,7 @@ bool ShipInterface::doDisconnectReactor(Ship * param_1, int param_2, int param_3
   int iVar5;
   
   if (param_1 != (Ship *)0x0) {
-    iVar5 = *(int *)(param_1 + 0x40);
+    iVar5 = param_1->field_0x40;
     uVar2 = 0;
     if (*(int *)(iVar5 + 0x40) - *(int *)(iVar5 + 0x3c) >> 2 != 0) {
       do {
@@ -7292,7 +7292,7 @@ bool ShipInterface::doDisconnectReactor(Ship * param_1, int param_2, int param_3
           this_00 = ghidra::any_singleton();
           (this_00)->playSound(pSVar3, SVar4, iVar5);
         }
-        iVar5 = *(int *)(param_1 + 0x40);
+        iVar5 = param_1->field_0x40;
         uVar2 = uVar2 + 1;
       } while (uVar2 < (uint)(*(int *)(iVar5 + 0x40) - *(int *)(iVar5 + 0x3c) >> 2));
     }
@@ -7314,13 +7314,13 @@ bool ShipInterface::doConnectReactor(Ship * param_1, int param_2, int param_3, i
   if (param_1 == (Ship *)0x0) {
     return false;
   }
-  iVar1 = *(int *)(param_1 + 0x40);
+  iVar1 = param_1->field_0x40;
   uVar2 = 0;
   if (*(int *)(iVar1 + 0x40) - *(int *)(iVar1 + 0x3c) >> 2 != 0) {
     do {
       if (*(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x3c) + uVar2 * 4) + 8) + 4) == 1) {
         doConnectModule(unaff_ESI,unaff_EDI);
-        iVar1 = *(int *)(param_1 + 0x40);
+        iVar1 = param_1->field_0x40;
       }
       uVar2 = uVar2 + 1;
     } while (uVar2 < (uint)(*(int *)(iVar1 + 0x40) - *(int *)(iVar1 + 0x3c) >> 2));
@@ -7340,7 +7340,7 @@ bool ShipInterface::doToggleHelm(Ship * param_1, int param_2, int param_3, int p
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getModule(7, false);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getModule(7, false);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -7370,7 +7370,7 @@ bool ShipInterface::doDisconnectHelm(Ship * param_1, int param_2, int param_3, i
   Sound SVar2;
   int iVar3;
   
-  this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x24);
+  this_ = *(ShipModule **)(param_1->field_0x40 + 0x24);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -7392,7 +7392,7 @@ bool ShipInterface::doConnectHelm(Ship * param_1, int param_2, int param_3, int 
 {
   bool bVar1;
   
-  (*(SystemManager **)(param_1 + 0x40))->getModule(7, false);
+  ((*(SystemManager **)&param_1->field_0x40))->getModule(7, false);
   bVar1 = doConnectModule(param_1,(ShipModule *)param_2);
   return bVar1;
 }
@@ -7409,7 +7409,7 @@ bool ShipInterface::doToggleRCS(Ship * param_1, int param_2, int param_3, int pa
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getModule(9, false);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getModule(9, false);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -7439,7 +7439,7 @@ bool ShipInterface::doDisconnectRCS(Ship * param_1, int param_2, int param_3, in
   Sound SVar2;
   int iVar3;
   
-  this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x18);
+  this_ = *(ShipModule **)(param_1->field_0x40 + 0x18);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -7461,7 +7461,7 @@ bool ShipInterface::doConnectRCS(Ship * param_1, int param_2, int param_3, int p
 {
   bool bVar1;
   
-  (*(SystemManager **)(param_1 + 0x40))->getModule(9, false);
+  ((*(SystemManager **)&param_1->field_0x40))->getModule(9, false);
   bVar1 = doConnectModule(param_1,(ShipModule *)param_2);
   return bVar1;
 }
@@ -7478,7 +7478,7 @@ bool ShipInterface::doToggleMainDrive(Ship * param_1, int param_2, int param_3, 
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getModule(0xb, false);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getModule(0xb, false);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -7508,7 +7508,7 @@ bool ShipInterface::doDisconnectMainDrive(Ship * param_1, int param_2, int param
   Sound SVar2;
   int iVar3;
   
-  this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x10);
+  this_ = *(ShipModule **)(param_1->field_0x40 + 0x10);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -7530,7 +7530,7 @@ bool ShipInterface::doConnectMainDrive(Ship * param_1, int param_2, int param_3,
 {
   bool bVar1;
   
-  (*(SystemManager **)(param_1 + 0x40))->getModule(0xb, false);
+  ((*(SystemManager **)&param_1->field_0x40))->getModule(0xb, false);
   bVar1 = doConnectModule(param_1,(ShipModule *)param_2);
   return bVar1;
 }
@@ -7547,7 +7547,7 @@ bool ShipInterface::doToggleComms(Ship * param_1, int param_2, int param_3, int 
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getModule(0xe, false);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getModule(0xe, false);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -7577,7 +7577,7 @@ bool ShipInterface::doDisconnectComms(Ship * param_1, int param_2, int param_3, 
   Sound SVar2;
   int iVar3;
   
-  this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x1c);
+  this_ = *(ShipModule **)(param_1->field_0x40 + 0x1c);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -7599,7 +7599,7 @@ bool ShipInterface::doConnectComms(Ship * param_1, int param_2, int param_3, int
 {
   bool bVar1;
   
-  (*(SystemManager **)(param_1 + 0x40))->getModule(0xe, false);
+  ((*(SystemManager **)&param_1->field_0x40))->getModule(0xe, false);
   bVar1 = doConnectModule(param_1,(ShipModule *)param_2);
   return bVar1;
 }
@@ -7616,7 +7616,7 @@ bool ShipInterface::doToggleWeap(Ship * param_1, int param_2, int param_3, int p
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getModule(8, false);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getModule(8, false);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -7646,7 +7646,7 @@ bool ShipInterface::doDisconnectWeap(Ship * param_1, int param_2, int param_3, i
   Sound SVar2;
   int iVar3;
   
-  this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x20);
+  this_ = *(ShipModule **)(param_1->field_0x40 + 0x20);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -7668,7 +7668,7 @@ bool ShipInterface::doConnectWeap(Ship * param_1, int param_2, int param_3, int 
 {
   bool bVar1;
   
-  (*(SystemManager **)(param_1 + 0x40))->getModule(8, false);
+  ((*(SystemManager **)&param_1->field_0x40))->getModule(8, false);
   bVar1 = doConnectModule(param_1,(ShipModule *)param_2);
   return bVar1;
 }
@@ -7685,7 +7685,7 @@ bool ShipInterface::doToggleJumpDrive(Ship * param_1, int param_2, int param_3, 
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getModule(10, false);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getModule(10, false);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -7715,7 +7715,7 @@ bool ShipInterface::doDisconnectJumpDrive(Ship * param_1, int param_2, int param
   Sound SVar2;
   int iVar3;
   
-  this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x14);
+  this_ = *(ShipModule **)(param_1->field_0x40 + 0x14);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -7737,7 +7737,7 @@ bool ShipInterface::doConnectJumpDrive(Ship * param_1, int param_2, int param_3,
 {
   bool bVar1;
   
-  (*(SystemManager **)(param_1 + 0x40))->getModule(10, false);
+  ((*(SystemManager **)&param_1->field_0x40))->getModule(10, false);
   bVar1 = doConnectModule(param_1,(ShipModule *)param_2);
   return bVar1;
 }
@@ -7754,7 +7754,7 @@ bool ShipInterface::doToggleBatt1(Ship * param_1, int param_2, int param_3, int 
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getBattery(0);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getBattery(0);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -7784,7 +7784,7 @@ bool ShipInterface::doDisconnectBatt1(Ship * param_1, int param_2, int param_3, 
   Sound SVar2;
   int iVar3;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getBattery(0);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getBattery(0);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -7807,7 +7807,7 @@ bool ShipInterface::doConnectBatt1(Ship * param_1, int param_2, int param_3, int
   bool bVar1;
   ShipModule *pSVar2;
   
-  pSVar2 = (*(SystemManager **)(param_1 + 0x40))->getBattery(0);
+  pSVar2 = ((*(SystemManager **)&param_1->field_0x40))->getBattery(0);
   if (pSVar2 == (ShipModule *)0x0) {
     return false;
   }
@@ -7827,7 +7827,7 @@ bool ShipInterface::doToggleBatt2(Ship * param_1, int param_2, int param_3, int 
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getBattery(1);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getBattery(1);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -7857,7 +7857,7 @@ bool ShipInterface::doDisconnectBatt2(Ship * param_1, int param_2, int param_3, 
   Sound SVar2;
   int iVar3;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getBattery(1);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getBattery(1);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -7880,7 +7880,7 @@ bool ShipInterface::doConnectBatt2(Ship * param_1, int param_2, int param_3, int
   bool bVar1;
   ShipModule *pSVar2;
   
-  pSVar2 = (*(SystemManager **)(param_1 + 0x40))->getBattery(1);
+  pSVar2 = ((*(SystemManager **)&param_1->field_0x40))->getBattery(1);
   if (pSVar2 == (ShipModule *)0x0) {
     return false;
   }
@@ -7900,7 +7900,7 @@ bool ShipInterface::doToggleBatt3(Ship * param_1, int param_2, int param_3, int 
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getBattery(2);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getBattery(2);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -7930,7 +7930,7 @@ bool ShipInterface::doDisconnectBatt3(Ship * param_1, int param_2, int param_3, 
   Sound SVar2;
   int iVar3;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getBattery(2);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getBattery(2);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -7953,7 +7953,7 @@ bool ShipInterface::doConnectBatt3(Ship * param_1, int param_2, int param_3, int
   bool bVar1;
   ShipModule *pSVar2;
   
-  pSVar2 = (*(SystemManager **)(param_1 + 0x40))->getBattery(2);
+  pSVar2 = ((*(SystemManager **)&param_1->field_0x40))->getBattery(2);
   if (pSVar2 == (ShipModule *)0x0) {
     return false;
   }
@@ -7973,7 +7973,7 @@ bool ShipInterface::doToggleNavCom(Ship * param_1, int param_2, int param_3, int
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getModule(3, false);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getModule(3, false);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -8003,7 +8003,7 @@ bool ShipInterface::doDisconnectNavCom(Ship * param_1, int param_2, int param_3,
   Sound SVar2;
   int iVar3;
   
-  this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x28);
+  this_ = *(ShipModule **)(param_1->field_0x40 + 0x28);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -8025,7 +8025,7 @@ bool ShipInterface::doConnectNavCom(Ship * param_1, int param_2, int param_3, in
 {
   bool bVar1;
   
-  (*(SystemManager **)(param_1 + 0x40))->getModule(3, false);
+  ((*(SystemManager **)&param_1->field_0x40))->getModule(3, false);
   bVar1 = doConnectModule(param_1,(ShipModule *)param_2);
   return bVar1;
 }
@@ -8042,7 +8042,7 @@ bool ShipInterface::doToggleSensors(Ship * param_1, int param_2, int param_3, in
   Sound SVar3;
   int iVar4;
   
-  this_ = (*(SystemManager **)(param_1 + 0x40))->getModule(4, false);
+  this_ = ((*(SystemManager **)&param_1->field_0x40))->getModule(4, false);
   if (this_ != (ShipModule *)0x0) {
     if (((char *)this_)[99] == (byte)0x0) {
       bVar2 = doConnectModule(param_1,(ShipModule *)param_2);
@@ -8072,7 +8072,7 @@ bool ShipInterface::doDisconnectSensors(Ship * param_1, int param_2, int param_3
   Sound SVar2;
   int iVar3;
   
-  this_ = (ShipModule *)**(undefined4 **)(param_1 + 0x40);
+  this_ = (ShipModule *)*(*(undefined4 **)&param_1->field_0x40);
   if (this_ != (ShipModule *)0x0) {
     cVar1 = (**(code **)(*(int *)this_ + 0x14))();
     if (cVar1 == '\0') {
@@ -8094,7 +8094,7 @@ bool ShipInterface::doConnectSensors(Ship * param_1, int param_2, int param_3, i
 {
   bool bVar1;
   
-  (*(SystemManager **)(param_1 + 0x40))->getModule(4, false);
+  ((*(SystemManager **)&param_1->field_0x40))->getModule(4, false);
   bVar1 = doConnectModule(param_1,(ShipModule *)param_2);
   return bVar1;
 }
@@ -8111,7 +8111,7 @@ bool ShipInterface::doTurnOnShip(Ship * param_1, int param_2, int param_3, int p
   
   if ((param_1 != (Ship *)0x0) && (((byte *)param_1)[0xd0] == (byte)0x0)) {
     ((byte *)(param_1))[0xd0] = 1;
-    (*(SystemManager **)(param_1 + 0x40))->resetHardware(100);
+    ((*(SystemManager **)&param_1->field_0x40))->resetHardware(100);
     iVar4 = -1;
     SVar3 = 8;
     pSVar2 = param_1;
@@ -8208,7 +8208,7 @@ bool ShipInterface::doSensorSelectRight(Ship * param_1, int param_2, int param_3
   int iVar3;
   
   pSVar1 = param_1 + 8;
-  if (0xf < *(uint *)(param_1 + 0x1c)) {
+  if (0xf < (*(uint *)((char *)&param_1->gameObjectName + 0x14))) {
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("DETAIL","%s: sensor select right",pSVar1);
@@ -8240,7 +8240,7 @@ bool ShipInterface::doSensorSelectLeft(Ship * param_1, int param_2, int param_3,
   int iVar3;
   
   pSVar1 = param_1 + 8;
-  if (0xf < *(uint *)(param_1 + 0x1c)) {
+  if (0xf < (*(uint *)((char *)&param_1->gameObjectName + 0x14))) {
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("DETAIL","%s: sensor select left",pSVar1);
@@ -8269,7 +8269,7 @@ bool ShipInterface::doSensorSetNavAndSensorLinked(Ship * param_1, int param_2, i
   int iVar3;
   
   pSVar1 = param_1 + 8;
-  if (0xf < *(uint *)(param_1 + 0x1c)) {
+  if (0xf < (*(uint *)((char *)&param_1->gameObjectName + 0x14))) {
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("DETAIL","%s: set nav and sensor linked.",pSVar1);
@@ -8292,7 +8292,7 @@ bool ShipInterface::doSensorUnsetNavAndSensorLinked(Ship * param_1, int param_2,
   int iVar3;
   
   pSVar1 = param_1 + 8;
-  if (0xf < *(uint *)(param_1 + 0x1c)) {
+  if (0xf < (*(uint *)((char *)&param_1->gameObjectName + 0x14))) {
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("DETAIL","%s: set nav and sensor unlinked.",pSVar1);
@@ -8349,7 +8349,7 @@ bool ShipInterface::doSensorSetAuto(Ship * param_1, int param_2, int param_3, in
   int iVar3;
   
   pSVar1 = param_1 + 8;
-  if (0xf < *(uint *)(param_1 + 0x1c)) {
+  if (0xf < (*(uint *)((char *)&param_1->gameObjectName + 0x14))) {
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("DETAIL","%s: sensors set to auto.",pSVar1);
@@ -8375,7 +8375,7 @@ bool ShipInterface::doSensorUnsetAuto(Ship * param_1, int param_2, int param_3, 
   int iVar3;
   
   pSVar1 = param_1 + 8;
-  if (0xf < *(uint *)(param_1 + 0x1c)) {
+  if (0xf < (*(uint *)((char *)&param_1->gameObjectName + 0x14))) {
     pSVar1 = *(Ship **)pSVar1;
   }
   debugPrint("DETAIL","%s: sensors turned off auto.",pSVar1);
@@ -8399,18 +8399,18 @@ bool ShipInterface::doSelectTube(Ship * param_1, int param_2, int param_3, int p
   Sound SVar5;
   int iVar6;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))(0);
     if (cVar2 != '\0') {
       if ((0 < param_2) &&
-         (pfVar1 = (float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 8) + 0x104),
+         (pfVar1 = (float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 8) + 0x104),
          (float)param_2 < *pfVar1 || (float)param_2 == *pfVar1)) {
         iVar6 = -1;
         SVar5 = 8;
         pSVar4 = param_1;
         pSVar3 = ghidra::any_singleton();
         (pSVar3)->playSound(pSVar4, SVar5, iVar6);
-        *(int *)(param_1 + 0x1b4) = param_2;
+        param_1->field_0x1b4 = param_2;
         return true;
       }
       iVar6 = -1;
@@ -8438,7 +8438,7 @@ bool ShipInterface::doDeselectTube(Ship * param_1, int param_2, int param_3, int
   pSVar1 = param_1;
   this_ = ghidra::any_singleton();
   (this_)->playSound(pSVar1, SVar2, iVar3);
-  *(undefined4 *)(param_1 + 0x1b4) = 0xffffffff;
+  param_1->field_0x1b4 = 0xffffffff;
   return true;
 }
 
@@ -8451,14 +8451,14 @@ bool ShipInterface::doSelectTube1(Ship * param_1, int param_2, int param_3, int 
   char cVar2;
   SoundEngine *this_;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))(0);
     if (cVar2 != '\0') {
-      fVar1 = *(float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 8) + 0x104);
+      fVar1 = *(float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 8) + 0x104);
       this_ = ghidra::any_singleton();
       if (1.0 <= fVar1) {
         (this_)->playSound(param_1, 8, -1);
-        *(undefined4 *)(param_1 + 0x1b4) = 1;
+        param_1->field_0x1b4 = 1;
         return true;
       }
       (this_)->playSound(param_1, 10, -1);
@@ -8476,14 +8476,14 @@ bool ShipInterface::doSelectTube2(Ship * param_1, int param_2, int param_3, int 
   char cVar2;
   SoundEngine *this_;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))(0);
     if (cVar2 != '\0') {
-      fVar1 = *(float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 8) + 0x104);
+      fVar1 = *(float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 8) + 0x104);
       this_ = ghidra::any_singleton();
       if (2.0 <= fVar1) {
         (this_)->playSound(param_1, 8, -1);
-        *(undefined4 *)(param_1 + 0x1b4) = 2;
+        param_1->field_0x1b4 = 2;
         return true;
       }
       (this_)->playSound(param_1, 10, -1);
@@ -8501,14 +8501,14 @@ bool ShipInterface::doSelectTube3(Ship * param_1, int param_2, int param_3, int 
   char cVar2;
   SoundEngine *this_;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))(0);
     if (cVar2 != '\0') {
-      fVar1 = *(float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 8) + 0x104);
+      fVar1 = *(float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 8) + 0x104);
       this_ = ghidra::any_singleton();
       if (3.0 <= fVar1) {
         (this_)->playSound(param_1, 8, -1);
-        *(undefined4 *)(param_1 + 0x1b4) = 3;
+        param_1->field_0x1b4 = 3;
         return true;
       }
       (this_)->playSound(param_1, 10, -1);
@@ -8526,14 +8526,14 @@ bool ShipInterface::doSelectTube4(Ship * param_1, int param_2, int param_3, int 
   char cVar2;
   SoundEngine *this_;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))(0);
     if (cVar2 != '\0') {
-      fVar1 = *(float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 8) + 0x104);
+      fVar1 = *(float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 8) + 0x104);
       this_ = ghidra::any_singleton();
       if (4.0 <= fVar1) {
         (this_)->playSound(param_1, 8, -1);
-        *(undefined4 *)(param_1 + 0x1b4) = 4;
+        param_1->field_0x1b4 = 4;
         return true;
       }
       (this_)->playSound(param_1, 10, -1);
@@ -8551,14 +8551,14 @@ bool ShipInterface::doSelectTube5(Ship * param_1, int param_2, int param_3, int 
   char cVar2;
   SoundEngine *this_;
   
-  if (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(0);
+  if (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0) {
+    cVar2 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))(0);
     if (cVar2 != '\0') {
-      fVar1 = *(float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 8) + 0x104);
+      fVar1 = *(float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 8) + 0x104);
       this_ = ghidra::any_singleton();
       if (5.0 <= fVar1) {
         (this_)->playSound(param_1, 8, -1);
-        *(undefined4 *)(param_1 + 0x1b4) = 5;
+        param_1->field_0x1b4 = 5;
         return true;
       }
       (this_)->playSound(param_1, 10, -1);
@@ -9094,10 +9094,10 @@ bool ShipInterface::doMechanicSellArmament(Ship * param_1, int param_2, int para
   // [seh] local_8 = (TradeEngine *)0xffffffff;
   if ((((param_1 != (Ship *)0x0) && (*(int *)((char *)ghidra::Singleton<void>::instance + 0x10c) == 4)) &&
       (*(int *)((char *)ghidra::Singleton<void>::instance + 0xf4) != -1)) &&
-     (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0)) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(0,uVar3);
+     (*(int **)(param_1->field_0x40 + 0x20) != (int *)0x0)) {
+    cVar1 = (**(code **)(**(int **)(param_1->field_0x40 + 0x20) + 0x10))(0,uVar3);
     if ((cVar1 != '\0') &&
-       (*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x3c + *(int *)(pTVar4 + 0xf4) * 4) !=
+       (*(int *)(*(int *)(param_1->field_0x40 + 0x20) + 0x3c + *(int *)(pTVar4 + 0xf4) * 4) !=
         0)) {
       if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
         pTVar4 = (TradeEngine *)operator_new(300);
