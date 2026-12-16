@@ -105,7 +105,7 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
   ghidra::str::assign((std::string *)(g_gameData + 0x25c),"",0);
   *(undefined4 *)(g_gameData + 0x274) = 0xffffffff;
   *(undefined2 *)(g_gameLogic + 0x71) = 1;
-  strUsingArgs(&stack0xffffffd0);
+  strUsingArgs((char *)&stack0xffffffd0);
   addChatLogItem(this);
   if (*(void **)((char *)this + 0x34) != (void *)0x0) {
     operator_delete(*(void **)((char *)this + 0x34),(nothrow_t *)0x34);
@@ -882,7 +882,7 @@ LAB_0041beac:
         ghidra::any_singleton();
         local_24 = &stack0xffffff80;
         uStack_98 = 0x41c071;
-        strUsingArgs(&stack0xffffff80);
+        strUsingArgs((char *)&stack0xffffff80);
         // [seh] local_8 = 6;
         pNVar13 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;

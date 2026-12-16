@@ -1852,7 +1852,7 @@ void Ship::setSector(int param_1)
       // [seh] local_8 = 0xffffffff;
       (Singleton<Stats>::instance)->setBinaryStat();
       local_1c = (Stats *)&stack0xffffff9c;
-      strUsingArgs(&stack0xffffff9c,"in_sector_%d",**(undefined4 **)((char *)this + 0x24));
+      strUsingArgs((char *)&stack0xffffff9c,"in_sector_%d",**(undefined4 **)((char *)this + 0x24));
       // [seh] local_8 = 2;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
@@ -1891,7 +1891,7 @@ LAB_0050c911:
   }
   if ((((char *)this)[0x234] != (byte)0x0) && (*(undefined4 **)((char *)this + 0x24) != (undefined4 *)0x0)) {
     param_1 = (int)&stack0xffffff9c;
-    strUsingArgs(&stack0xffffff9c,"visited_sector_%d",**(undefined4 **)((char *)this + 0x24));
+    strUsingArgs((char *)&stack0xffffff9c,"visited_sector_%d",**(undefined4 **)((char *)this + 0x24));
     // [seh] local_8 = 3;
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
@@ -1921,7 +1921,7 @@ LAB_0050c911:
       (pFVar4)->setFlag();
     }
     param_1 = (int)&stack0xffffff9c;
-    strUsingArgs(&stack0xffffff9c,"in_sector_%d",**(undefined4 **)((char *)this + 0x24));
+    strUsingArgs((char *)&stack0xffffff9c,"in_sector_%d",**(undefined4 **)((char *)this + 0x24));
     // [seh] local_8 = 6;
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
@@ -4804,7 +4804,7 @@ LAB_00510cd8:
     ghidra::lib::transform___x28_x29();
     local_48 = &stack0xffffff78;
     uStack_98 = 0x510f1b;
-    strUsingArgs(&stack0xffffff78);
+    strUsingArgs((char *)&stack0xffffff78);
     // [seh] local_8._0_1_ = 5;
     pFVar12 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,4);
@@ -4886,7 +4886,7 @@ LAB_00510cd8:
     ghidra::lib::transform___x28_x29();
     uStack_98 = 0x5111d7;
     local_48 = &stack0xffffff78;
-    strUsingArgs(&stack0xffffff78);
+    strUsingArgs((char *)&stack0xffffff78);
     // [seh] local_8._0_1_ = 8;
     pFVar12 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 7;
@@ -4960,7 +4960,7 @@ LAB_00511441:
         ghidra::lib::transform___x28_x29();
         local_48 = &stack0xffffff78;
         uStack_98 = 0x5113a6;
-        strUsingArgs(&stack0xffffff78);
+        strUsingArgs((char *)&stack0xffffff78);
         // [seh] local_8._0_1_ = 0xd;
         pFVar12 = ghidra::any_singleton();
         // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);

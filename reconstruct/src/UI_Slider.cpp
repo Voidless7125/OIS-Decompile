@@ -111,7 +111,7 @@ void UI_Slider::render()
   (**(code **)(*(int *)this + 0x10c))();
   iStack_7c = (int)(char)g_gameData[0xd4];
   pcStack_80 = "%c_Slider_Head.png";
-  strUsingArgs(&stack0xffffff88);
+  strUsingArgs((char *)&stack0xffffff88);
   iStack_7c = 0x58ce28;
   pSVar6 = loadSprite();
   *(Sprite **)((char *)this + 0x43c) = pSVar6;
@@ -127,7 +127,7 @@ void UI_Slider::render()
     // [seh] local_8 = 0xffffffff;
     (**(code **)(*(int *)this + 0x108))();
     uStack_9c = 0x58ced0;
-    strUsingArgs(&stack0xffffff74);
+    strUsingArgs((char *)&stack0xffffff74);
     pUVar7 = UIText::create();
     *(UIText **)((char *)this + 0x430) = pUVar7;
     local_34 = 0;

@@ -8357,7 +8357,7 @@ bool TradeEngine::deliverContract()
         if (0xf < uVar8) {
           piVar9 = (int *)*piVar9;
         }
-        strUsingArgs(&stack0xffffffbc,"completed_contract_%s",piVar9);
+        strUsingArgs((char *)&stack0xffffffbc,"completed_contract_%s",piVar9);
         // [seh] local_8 = 0;
         pFVar7 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
@@ -14174,7 +14174,7 @@ void TradeEngine::performBuyShip()
   if (bVar6) {
     local_40 = (Ship *)&stack0xffffff8c;
     uStack_84 = 0x498eac;
-    strUsingArgs(&stack0xffffff8c);
+    strUsingArgs((char *)&stack0xffffff8c);
     // [seh] local_8 = 0;
     pFVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
@@ -14335,7 +14335,7 @@ void TradeEngine::performBuyShip()
     Analytics::logEvent();
     local_40 = (Ship *)&stack0xffffff8c;
     uStack_84 = 0x499347;
-    strUsingArgs(&stack0xffffff8c);
+    strUsingArgs((char *)&stack0xffffff8c);
     // [seh] local_8 = 5;
     pFVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;

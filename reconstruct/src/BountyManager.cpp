@@ -78,7 +78,7 @@ LAB_00482556:
   }
   // [seh] local_8 = (uint)bVar10;
   local_9c = 0x4825eb;
-  strUsingArgs(&stack0xffffff7c);
+  strUsingArgs((char *)&stack0xffffff7c);
   // [seh] local_8 = 2;
   local_9c = extraout_ECX & 0xffffff00;
   ghidra::str::assign((std::string *)&local_9c,"Bounty Earned",0xd);

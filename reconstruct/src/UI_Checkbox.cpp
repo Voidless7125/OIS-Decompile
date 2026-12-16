@@ -53,7 +53,7 @@ void UI_Checkbox::render()
       pcVar5 = "%c_Checkbox.png";
     }
   }
-  strUsingArgs(&stack0xffffffb8,pcVar5);
+  strUsingArgs((char *)&stack0xffffffb8,pcVar5);
   pSVar2 = loadSprite();
   *(Sprite **)((char *)this + 0x428) = pSVar2;
   (**(code **)(*(int *)this + 0x10c))();
@@ -70,7 +70,7 @@ void UI_Checkbox::render()
   if (0xf < *(uint *)((char *)this + 0x2c0)) {
     pUVar3 = *(UI_Checkbox **)pUVar3;
   }
-  strUsingArgs(&stack0xffffffb4,"`%c%s",(int)cVar6,pUVar3);
+  strUsingArgs((char *)&stack0xffffffb4,"`%c%s",(int)cVar6,pUVar3);
   pUVar4 = UIText::create();
   *(UIText **)((char *)this + 0x42c) = pUVar4;
   local_18 = 0;

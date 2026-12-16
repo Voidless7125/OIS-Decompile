@@ -112,7 +112,7 @@ void UI_Selector::render()
       uVar9 = 0x25;
     }
   }
-  strUsingArgs(&stack0xffffff84,"`%c`a3",uVar9);
+  strUsingArgs((char *)&stack0xffffff84,"`%c`a3",uVar9);
   pUVar6 = UIText::create();
   *(UIText **)((char *)this + 0x430) = pUVar6;
   local_38 = 0x3f000000;
@@ -218,7 +218,7 @@ LAB_00584839:
   new ((Size *)&local_38) cocos2d::Size(11.0,12.0);
   (**(code **)(iVar1 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
-  strUsingArgs(&stack0xffffff84,"`%c`a4",uVar9);
+  strUsingArgs((char *)&stack0xffffff84,"`%c`a4",uVar9);
   pUVar6 = UIText::create();
   *(UIText **)((char *)this + 0x438) = pUVar6;
   local_38 = 0x3f000000;

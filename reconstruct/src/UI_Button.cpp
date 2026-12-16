@@ -335,7 +335,7 @@ LAB_00565cdb:
     iVar11 = **(int **)((char *)this + 0x458);
   }
   else {
-    strUsingArgs(&stack0xffffff68);
+    strUsingArgs((char *)&stack0xffffff68);
     pUVar3 = UIText::create();
     *(UIText **)((char *)this + 0x45c) = pUVar3;
     local_70 = 0x3f000000;
@@ -348,7 +348,7 @@ LAB_00565cdb:
     local_6c = (UI_Button *)&stack0xffffff5c;
     new ((Rect *)&stack0xffffff5c) cocos2d::Rect(0.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
     // [seh] local_8._0_1_ = 4;
-    strUsingArgs(&stack0xffffff44);
+    strUsingArgs((char *)&stack0xffffff44);
     // [seh] local_8._0_1_ = 0;
     pSVar4 = loadSprite();
     *(Sprite **)((char *)this + 0x450) = pSVar4;
@@ -358,7 +358,7 @@ LAB_00565cdb:
     new ((Rect *)&stack0xffffff50) cocos2d::Rect(4.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
     // [seh] local_8._0_1_ = 5;
     uStack_d8 = 0x565a33;
-    strUsingArgs(&stack0xffffff38);
+    strUsingArgs((char *)&stack0xffffff38);
     // [seh] local_8._0_1_ = 0;
     pSVar4 = loadSprite();
     *(Sprite **)((char *)this + 0x454) = pSVar4;

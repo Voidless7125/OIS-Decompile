@@ -202,7 +202,7 @@ LAB_0056f177:
   if (0xf < *(uint *)((char *)this + 0x20)) {
     pBVar9 = *(ButtonElement **)pBVar9;
   }
-  strUsingArgs(&stack0xffffff84,"`%c%s",uVar11,pBVar9);
+  strUsingArgs((char *)&stack0xffffff84,"`%c%s",uVar11,pBVar9);
   pUVar7 = UIText::create();
   // [seh] local_8 = 6;
   local_38 = (AnimationFrames *)pUVar7;

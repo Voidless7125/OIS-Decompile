@@ -875,7 +875,7 @@ LAB_0056c771:
         iVar7 = *(int *)(iVar17 + 0x50 + *(int *)local_4c);
         if ((iVar7 != -999) && (iVar7 != 0)) {
           pAStack_110 = (AnimationFrames *)0x56c80e;
-          strUsingArgs(&stack0xffffff00);
+          strUsingArgs((char *)&stack0xffffff00);
           local_34 = (AnimationFrames *)UIText::create();
           local_9c = 0x3f800000;
           local_98 = 0x3f800000;
@@ -895,7 +895,7 @@ LAB_0056c771:
         }
         if (-1 < *(int *)(*(int *)local_4c + 0x1c + iVar17)) {
           pAStack_110 = (AnimationFrames *)0x56c8f0;
-          strUsingArgs(&stack0xffffff00);
+          strUsingArgs((char *)&stack0xffffff00);
           local_34 = (AnimationFrames *)UIText::create();
           local_a4 = 0x3f800000;
           local_a0 = 0;

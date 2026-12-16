@@ -5197,7 +5197,7 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
     if ((local_58 - (int)local_5c) / 0x18 + iVar12 != iVar12) {
       uStack_a8 = 0x42acb5;
       local_4c = (NetworkServer *)&stack0xffffff6c;
-      strUsingArgs(&stack0xffffff6c);
+      strUsingArgs((char *)&stack0xffffff6c);
       local_48 = local_ac;
       // [seh] local_8._0_1_ = 4;
       local_ac[0] = (std::string)0x0;
@@ -5263,7 +5263,7 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
             if (bVar1) {
               param_1[0x43] = 1;
               local_4c = (NetworkServer *)&stack0xffffff6c;
-              strUsingArgs(&stack0xffffff6c);
+              strUsingArgs((char *)&stack0xffffff6c);
               local_48 = local_ac;
               // [seh] local_8._0_1_ = 8;
               local_ac[0] = (std::string)0x0;

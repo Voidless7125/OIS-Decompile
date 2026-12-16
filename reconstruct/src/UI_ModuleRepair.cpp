@@ -452,7 +452,7 @@ LAB_005722e7:
   }
   iVar12 = *(int *)(iVar1 + 4 + *(int *)(param_2 + 0xc));
   if (iVar12 == 0) {
-    strUsingArgs(&stack0xffffff3c);
+    strUsingArgs((char *)&stack0xffffff3c);
     local_48 = (AnimationFrames *)loadSprite();
     local_50 = 0x3f000000;
     local_4c = (AnimationFrames *)0x3f000000;
@@ -563,7 +563,7 @@ LAB_005722e7:
   else {
     ghidra::str::append((std::string *)local_44,"_Offline",8);
 LAB_00572447:
-    strUsingArgs(&stack0xffffff3c);
+    strUsingArgs((char *)&stack0xffffff3c);
     local_48 = (AnimationFrames *)loadSprite();
     local_50 = 0x3f000000;
     local_4c = (AnimationFrames *)0x3f000000;
@@ -634,7 +634,7 @@ LAB_005727d6:
     if (0xf < *(uint *)(iVar1 + 0x7c)) {
       puVar14 = (undefined4 *)*puVar14;
     }
-    strUsingArgs(&stack0xffffff2c,"%s.png",puVar14);
+    strUsingArgs((char *)&stack0xffffff2c,"%s.png",puVar14);
     local_4c = (AnimationFrames *)loadSprite();
     // [seh] local_8._0_1_ = 10;
   }

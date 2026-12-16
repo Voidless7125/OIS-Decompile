@@ -362,7 +362,7 @@ LAB_00569759:
                 goto LAB_00569759;
               }
             }
-            strUsingArgs(&stack0xffffff1c);
+            strUsingArgs((char *)&stack0xffffff1c);
             local_90 = (Ship *)loadSprite();
             // [seh] local_8 = CONCAT31(local_8._1_3_,2);
             if (0xf < local_18) {
@@ -380,19 +380,19 @@ LAB_00569759:
             local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
             goto LAB_005697df;
           }
-          strUsingArgs(&stack0xffffff1c);
+          strUsingArgs((char *)&stack0xffffff1c);
           local_90 = (Ship *)loadSprite();
 LAB_0056985f:
           ghidra::str::assign((std::string *)&stack0xffffff1c,"`2empty",7);
         }
         else {
-          strUsingArgs(&stack0xffffff1c);
+          strUsingArgs((char *)&stack0xffffff1c);
           local_90 = (Ship *)loadSprite();
 LAB_005697df:
           if (piVar13 == (int *)0x0) goto LAB_0056985f;
-          strUsingArgs(&stack0xffffff1c);
+          strUsingArgs((char *)&stack0xffffff1c);
           local_7c = (AnimationFrames *)loadSprite();
-          strUsingArgs(&stack0xffffff1c);
+          strUsingArgs((char *)&stack0xffffff1c);
         }
         local_78 = (AnimationFrames *)UIText::create();
         pSVar3 = local_90;

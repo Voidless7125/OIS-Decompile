@@ -1335,7 +1335,7 @@ LAB_004af5c3:
           ghidra::lib::transform___x28_x29();
           uStack_98 = 0x4afc1e;
           local_18 = &stack0xffffff78;
-          strUsingArgs(&stack0xffffff78);
+          strUsingArgs((char *)&stack0xffffff78);
           // [seh] local_8._0_1_ = 0xe;
           pFVar10 = ghidra::any_singleton();
           // [seh] local_8 = CONCAT31(local_8._1_3_,0xd);

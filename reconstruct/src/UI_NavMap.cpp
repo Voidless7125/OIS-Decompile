@@ -1003,7 +1003,7 @@ void UI_NavMap::renderMiniMap()
   }
   (**(code **)(*(int *)this + 0x10c))();
   uStack_cc = 0x576cf9;
-  strUsingArgs(&stack0xffffff44);
+  strUsingArgs((char *)&stack0xffffff44);
   pSVar3 = loadSprite();
   local_20 = (AnimationFrames *)pSVar3;
   (**(code **)(*(int *)pSVar3 + 0x48))();
@@ -2868,7 +2868,7 @@ LAB_00579e7a:
     if (0xf < local_18) {
       pppppppuVar11 = local_2c[0];
     }
-    strUsingArgs(&stack0xffffff68,"`%c%s",local_54 & 0xff,pppppppuVar11);
+    strUsingArgs((char *)&stack0xffffff68,"`%c%s",local_54 & 0xff,pppppppuVar11);
     pUVar12 = UIText::create();
     *(UIText **)(pbVar9 + 0x30) = pUVar12;
     local_6c = 0x3f000000;
@@ -2907,7 +2907,7 @@ LAB_00579e7a:
     else {
       uVar20 = 0x32;
     }
-    strUsingArgs(&stack0xffffff68,"`%c%s",uVar20,"Unknown");
+    strUsingArgs((char *)&stack0xffffff68,"`%c%s",uVar20,"Unknown");
     pUVar12 = UIText::create();
     *(UIText **)(pbVar9 + 0x30) = pUVar12;
     local_60 = 0x3f000000;
@@ -2940,7 +2940,7 @@ LAB_0057a631:
       if (0xf < *(uint *)(iVar14 + 0xac)) {
         puVar17 = (undefined4 *)*puVar17;
       }
-      strUsingArgs(&stack0xffffff68,"%s_Ship_Sensors.png",puVar17);
+      strUsingArgs((char *)&stack0xffffff68,"%s_Ship_Sensors.png",puVar17);
       pSVar10 = loadSprite();
       *(Sprite **)(pbVar9 + 0x28) = pSVar10;
       local_60 = 0x3f000000;
@@ -3147,7 +3147,7 @@ void UI_NavMap::renderCraft(Ship * param_1, SensorData * param_2, float param_3)
       if (0xf < *(uint *)(iVar1 + 0xac)) {
         puVar11 = (undefined4 *)*puVar11;
       }
-      strUsingArgs(&stack0xffffff7c,"%s_Ship_Sensors.png",puVar11);
+      strUsingArgs((char *)&stack0xffffff7c,"%s_Ship_Sensors.png",puVar11);
       pSVar7 = loadSprite();
       pGVar3 = g_gameData;
       *(Sprite **)(pbVar6 + 0x28) = pSVar7;
@@ -3212,7 +3212,7 @@ void UI_NavMap::renderCraft(Ship * param_1, SensorData * param_2, float param_3)
     }
     pUVar14 = local_40;
     if (((byte *)local_40)[0x45d] != (byte)0x0) {
-      strUsingArgs(&stack0xffffff8c);
+      strUsingArgs((char *)&stack0xffffff8c);
       pUVar9 = UIText::create();
       *(UIText **)(pbVar6 + 0x30) = pUVar9;
       local_3c = 0x3f000000;
@@ -3436,7 +3436,7 @@ LAB_0057aee3:
           ghidra::str::ctor((std::string *)&stack0xfffffebc,"");
           local_84 = (UIText *)new ((void *)(pNVar14)) NM_MapObject();
           // [seh] local_8 = 0xffffffff;
-          strUsingArgs(&stack0xfffffebc);
+          strUsingArgs((char *)&stack0xfffffebc);
           pUVar15 = UIText::create();
           local_78 = 0x3f000000;
           local_74 = (undefined1 *)0x3f000000;
@@ -3531,7 +3531,7 @@ LAB_0057aee3:
             local_68 = *(Sector **)(pUVar15 + *(int *)(pSVar13 + 0x84));
             fVar35 = *(float *)(local_68 + 0x54);
             if ((fVar35 == 1.4013e-45) || ((fVar35 == 0.0 || (fVar35 == 2.8026e-45)))) {
-              strUsingArgs(&stack0xfffffebc);
+              strUsingArgs((char *)&stack0xfffffebc);
               pUVar20 = UIText::create();
               local_f0 = 0x3f000000;
               local_ec = 0x3f800000;
@@ -3883,7 +3883,7 @@ LAB_0057b953:
                     ((std::string *)
                      (*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x28) + 8) +
                      0x98));
-          strUsingArgs(&stack0xfffffeac);
+          strUsingArgs((char *)&stack0xfffffeac);
           local_58 = (UIText *)loadSprite();
           iVar21 = *(int *)local_58;
           new ((Color3B *)((int)&local_a0 + 1)) cocos2d::Color3B(0xff,'\0','\0');
@@ -4078,7 +4078,7 @@ LAB_0057b953:
                   ((std::string *)
                    (*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x28) + 8) +
                    0x98));
-        strUsingArgs(&stack0xfffffea8);
+        strUsingArgs((char *)&stack0xfffffea8);
         local_58 = (UIText *)loadSprite();
         iVar21 = *(int *)local_58;
         new ((Color3B *)((int)&local_a0 + 1)) cocos2d::Color3B(0xff,'\0','\0');
@@ -4183,7 +4183,7 @@ LAB_0057b953:
                (*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x28) + 8) + 0x98))
     ;
     uStack_170 = 0x57cae7;
-    strUsingArgs(&stack0xfffffea0);
+    strUsingArgs((char *)&stack0xfffffea0);
     pSVar11 = loadSprite();
     *(Sprite **)((char *)this_ + 0x474) = pSVar11;
     new ((Vec2 *)&stack0xfffffeb0) cocos2d::Vec2(*(Vec2 **)(*(int *)(g_gameData + 0xd0) + 0x2b4));
@@ -4229,7 +4229,7 @@ LAB_0057b953:
                 ((std::string *)
                  (*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x28) + 8) + 0x98
                  ));
-      strUsingArgs(&stack0xfffffebc);
+      strUsingArgs((char *)&stack0xfffffebc);
       local_6c = loadSprite();
       new ((Vec2 *)&local_98) cocos2d::Vec2(0.5,0.5);
       // [seh] local_8 = 0x3e;
@@ -4455,7 +4455,7 @@ LAB_0057d42a:
         pNVar25 = ghidra::lib::vector__operator_x5b_x5d
                             ((ghidra::vector *)(*(int *)(g_gameData + 0xcc) + 0x324),(uint)local_70);
         ghidra::str::c_str((std::string *)(pNVar25 + 8));
-        strUsingArgs(&stack0xfffffebc);
+        strUsingArgs((char *)&stack0xfffffebc);
         local_64 = UIText::create();
         new ((Vec2 *)&local_a8) cocos2d::Vec2(0.5,0.5);
         // [seh] local_8 = 0x4b;
@@ -4522,7 +4522,7 @@ LAB_0057d61e:
                           ((std::string *)
                            (*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x28) +
                                     8) + 0x98));
-                strUsingArgs(&stack0xfffffebc);
+                strUsingArgs((char *)&stack0xfffffebc);
                 local_60 = (UIText *)loadSprite();
                 iVar21 = *(int *)local_60;
                 piVar26 = ghidra::lib::map__operator_x5b_x5d
@@ -4539,7 +4539,7 @@ LAB_0057d61e:
               }
               else {
                 ghidra::str::c_str((std::string *)(iVar21 + 0x98));
-                strUsingArgs(&stack0xfffffebc);
+                strUsingArgs((char *)&stack0xfffffebc);
                 local_60 = (UIText *)loadSprite();
               }
               piVar26 = ghidra::lib::map__operator_x5b_x5d
@@ -4664,7 +4664,7 @@ void UI_NavMap::renderCluster()
       local_54 = pAVar8;
       local_4c = piVar10;
       local_44 = pAVar8;
-      strUsingArgs(&stack0xffffff4c);
+      strUsingArgs((char *)&stack0xffffff4c);
       pSVar9 = loadSprite();
       *(Sprite **)(pAVar8 + 4) = pSVar9;
       (**(code **)(*(int *)this_ + 0x108))();
@@ -4860,7 +4860,7 @@ LAB_0057ddd6:
       (**(code **)(*(int *)local_50 + 0x108))();
       if ((*(int *)(*(int *)(g_gameData + 0xd0) + 0x1d0) != -1) &&
          (*(int *)(*(int *)(g_gameData + 0xd0) + 0x1d0) == *local_4c)) {
-        strUsingArgs(&stack0xffffff4c);
+        strUsingArgs((char *)&stack0xffffff4c);
         pSVar9 = loadSprite();
         *(Sprite **)(pAVar8 + 0xc) = pSVar9;
         local_60 = 0.5;
@@ -4897,7 +4897,7 @@ LAB_0057ddd6:
   }
   piVar10 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x14);
   if ((piVar10 != (int *)0x0) && (cVar7 = (**(code **)(*piVar10 + 0x10))(), cVar7 != '\0')) {
-    strUsingArgs(&stack0xffffff4c);
+    strUsingArgs((char *)&stack0xffffff4c);
     pSVar9 = loadSprite();
     pGVar5 = g_gameData;
     *(Sprite **)((char *)this_ + 0x474) = pSVar9;
@@ -5145,7 +5145,7 @@ LAB_0057eae3:
                 (this,&stack0xffffffcc,*(undefined4 *)((char *)this + 0x4d4),*(undefined4 *)((char *)this + 0x4d8));
       // [seh] local_8 = 0;
       pbVar3 = (std::string *)
-               strUsingArgs(&stack0xffffffd4,"Loc: %f, %f",SUB84((double)in_stack_ffffffcc,0),
+               strUsingArgs((char *)&stack0xffffffd4,"Loc: %f, %f",SUB84((double)in_stack_ffffffcc,0),
                             (int)((ulonglong)(double)in_stack_ffffffcc >> 0x20),
                             SUB84((double)in_stack_ffffffd0,0),
                             (int)((ulonglong)(double)in_stack_ffffffd0 >> 0x20));

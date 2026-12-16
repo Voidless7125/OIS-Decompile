@@ -611,7 +611,7 @@ void SaveHandler::packMetaData(_iobuf * param_1)
             ((std::string *)&stack0xffffff54,(std::string *)&local_3c);
   writeMetaDataStr();
   local_7c = &stack0xffffff54;
-  strUsingArgs(&stack0xffffff54,"%02d-%02d-%02d %d:%d",*(undefined4 *)(g_gameLogic + 400),
+  strUsingArgs((char *)&stack0xffffff54,"%02d-%02d-%02d %d:%d",*(undefined4 *)(g_gameLogic + 400),
                *(int *)(g_gameLogic + 0x18c) + 1,*(undefined4 *)(g_gameLogic + 0x188),
                *(undefined4 *)(g_gameLogic + 0x184),*(undefined4 *)(g_gameLogic + 0x180));
   writeMetaDataStr();

@@ -520,7 +520,7 @@ void SystemManager::removeModule(ShipModule * param_1)
     if (0xf < *(uint *)(*(int *)(param_1 + 8) + 100)) {
       puVar3 = (undefined4 *)*puVar3;
     }
-    strUsingArgs(&stack0xffffffbc,"has_module_%s",puVar3);
+    strUsingArgs((char *)&stack0xffffffbc,"has_module_%s",puVar3);
     // [seh] local_8 = 4;
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;

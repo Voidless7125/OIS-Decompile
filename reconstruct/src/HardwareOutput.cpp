@@ -121,7 +121,7 @@ void HardwareOutput::findPorts()
         debugPrint("HARDWARE","Ignoring COM1");
       }
       else {
-        strUsingArgs(&stack0xffffff84,"%S",local_34);
+        strUsingArgs((char *)&stack0xffffff84,"%S",local_34);
         addPort(this);
       }
       CloseHandle(hObject);

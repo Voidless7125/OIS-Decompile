@@ -777,7 +777,7 @@ void UI_Sheet::render()
       acStack_f8[1] = -0x4f;
       acStack_f8[2] = 'X';
       acStack_f8[3] = '\0';
-      strUsingArgs(&stack0xffffff1c);
+      strUsingArgs((char *)&stack0xffffff1c);
       pUVar12 = UIText::create();
       local_94 = 0;
       local_90 = 0;

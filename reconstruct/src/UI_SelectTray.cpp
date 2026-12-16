@@ -309,7 +309,7 @@ void UI_SelectTray::render()
       uVar14 = 0x25;
     }
   }
-  strUsingArgs(&stack0xffffff68,"`%c`a1",uVar14);
+  strUsingArgs((char *)&stack0xffffff68,"`%c`a1",uVar14);
   pUVar9 = UIText::create();
   *(UIText **)((char *)this + 0x43c) = pUVar9;
   local_1c = 0x3f000000;
@@ -380,7 +380,7 @@ LAB_00585757:
   (**(code **)(iVar12 + 0xac))();
   // [seh] puStack_84 = (undefined4 *)0x585a81;
   (**(code **)(*(int *)this + 0x10c))();
-  strUsingArgs(&stack0xffffff68,"`%c`a2",uVar14);
+  strUsingArgs((char *)&stack0xffffff68,"`%c`a2",uVar14);
   pUVar9 = UIText::create();
   *(UIText **)((char *)this + 0x444) = pUVar9;
   local_1c = 0x3f000000;

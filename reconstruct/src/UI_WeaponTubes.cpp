@@ -193,7 +193,7 @@ void UI_WeaponTubes::render()
     local_3c = 0x3c;
     pUVar10 = this;
     do {
-      strUsingArgs(&stack0xffffff8c);
+      strUsingArgs((char *)&stack0xffffff8c);
       pSVar5 = loadSprite();
       (**(code **)(*(int *)pSVar5 + 0x48))();
       (**(code **)(*(int *)pUVar10 + 0x10c))();
@@ -212,11 +212,11 @@ void UI_WeaponTubes::render()
         if ((local_38 == (Sprite *)0x0) ||
            (((iVar8 = *(int *)(*(int *)(local_38 + 0x44) + 0x70), iVar8 != 3 && (iVar8 != 5)) &&
             (iVar8 != 4)))) {
-          strUsingArgs(&stack0xffffff8c);
+          strUsingArgs((char *)&stack0xffffff8c);
           local_30 = (AnimationFrames *)loadSprite();
         }
         else {
-          strUsingArgs(&stack0xffffff8c);
+          strUsingArgs((char *)&stack0xffffff8c);
           local_30 = (AnimationFrames *)loadSprite();
         }
         (**(code **)(*(int *)local_30 + 0x48))();
@@ -229,7 +229,7 @@ void UI_WeaponTubes::render()
           *ppAVar2 = local_30;
           *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
         }
-        strUsingArgs(&stack0xffffff80);
+        strUsingArgs((char *)&stack0xffffff80);
         pUVar6 = UIText::create();
         // [seh] local_8 = 0;
         local_30 = (AnimationFrames *)pUVar6;

@@ -4391,7 +4391,7 @@ LAB_0040a9ef:
     (*(ComputerSystem **)(local_64 + 0xc))->syncArticles();
     local_58 = (double)CONCAT44(&stack0xffffff44,(undefined4)local_58);
     uStack_cc = 0x40aaf5;
-    strUsingArgs(&stack0xffffff44);
+    strUsingArgs((char *)&stack0xffffff44);
     // [seh] local_8 = 0x10;
     if (ghidra::Singleton<void>::instance == (FlagManager *)0x0) {
       local_50 = (FlagManager *)operator_new(0x30);

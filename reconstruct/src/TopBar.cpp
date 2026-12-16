@@ -811,7 +811,7 @@ LAB_00562b84:
                       ((std::string *)local_44,(char *)ppvVar11,(uint)ppvVar9[4]);
           }
           uStack_174 = 0x5631fe;
-          strUsingArgs(&stack0xfffffea4);
+          strUsingArgs((char *)&stack0xfffffea4);
           pSVar6 = loadSprite();
           local_108 = pSVar6;
           (**(code **)(*(int *)pSVar6 + 0x48))();
@@ -956,7 +956,7 @@ LAB_005635ea:
      ((0 < *(int *)(g_gameLogic + 100) &&
       (((float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] == 2.0 ||
        ((float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] == 4.0)))))) {
-    strUsingArgs(&stack0xfffffea4);
+    strUsingArgs((char *)&stack0xfffffea4);
     pSVar6 = loadSprite();
     local_108 = pSVar6;
     if (pSVar6 != (Sprite *)0x0) {
