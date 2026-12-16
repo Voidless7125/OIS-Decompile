@@ -19,7 +19,7 @@ void NetworkData::sendSetClientInfo(undefined4 param_1, void * param_2)
   uint in_stack_00000018;
   void *in_stack_0000001c;
   uint in_stack_00000030;
-  undefined4 uStack_58;
+  ghidra_u4 uStack_58;
   std::string abStack_50 [16];
   undefined4 uStack_40;
   undefined4 uStack_3c;
@@ -99,7 +99,7 @@ void NetworkData::sendShipCommand(int param_1, double param_2, double param_3, d
   undefined4 uStack_c0;
   undefined4 uStack_bc;
   undefined4 uStack_b8;
-  undefined4 uStack_a8;
+  ghidra_u4 uStack_a8;
   undefined1 auStack_7c [24];
   undefined1 local_64;
   int local_63;
@@ -636,7 +636,7 @@ void NetworkData::sendUpdateSensorDataAdvanced(RakNetGUID param_1, SensorData * 
   undefined4 uStack_120;
   undefined4 uStack_11c;
   undefined4 uStack_118;
-  undefined4 uStack_100;
+  ghidra_u4 uStack_100;
   std::string abStack_f8 [4];
   undefined4 uStack_f4;
   undefined1 auStack_dc [12];
@@ -880,7 +880,7 @@ void NetworkData::sendLog(RakNetGUID param_1, LogLine * param_2)
   std::string *pbVar3;
   undefined4 uStack_15c;
   undefined4 uStack_158;
-  undefined4 uStack_140;
+  ghidra_u4 uStack_140;
   std::string abStack_138 [16];
   undefined4 uStack_128;
   undefined4 uStack_124;
@@ -950,7 +950,7 @@ void NetworkData::sendChatLineToServer(undefined4 param_1, undefined4 * param_2)
   undefined4 *puVar3;
   nothrow_t *pnVar4;
   uint in_stack_00000018;
-  undefined4 uStack_e0;
+  ghidra_u4 uStack_e0;
   std::string abStack_d8 [16];
   undefined4 uStack_c8;
   undefined4 uStack_c4;
@@ -1117,7 +1117,7 @@ void NetworkData::sendChatLineFromServer(undefined4 param_1, void * param_2)
   uint in_stack_00000030;
   undefined4 uStack_f8;
   std::string local_ec [8];
-  undefined4 uStack_e4;
+  ghidra_u4 uStack_e4;
   RakNetGUID local_c8;
   undefined1 local_b4 [160];
   uint local_14;
@@ -3043,7 +3043,7 @@ void NetworkData::unpackRunCommand(RakNetGUID param_1, Packet_RunCommand * param
   undefined4 ***local_2c [2];
   int local_24;
   int iStack_20;
-  undefined4 uStack_1c;
+  ghidra_u4 uStack_1c;
   uint uStack_18;
   uint local_14;
   // [seh] void *local_10;

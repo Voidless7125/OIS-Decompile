@@ -878,7 +878,7 @@ void UI_NavMap::renderMiniMap()
   undefined4 *puVar5;
   int iVar6;
   AnimationFrames *pAVar7;
-  uint uStack_cc;
+  ghidra_u4 uStack_cc;
   uchar uVar8;
   uchar uVar9;
   uchar uVar10;
@@ -2682,7 +2682,7 @@ void UI_NavMap::renderSensorObject(SensorData * param_1, float param_2)
   float local_64;
   undefined4 local_60;
   undefined4 local_5c;
-  uint local_54;
+  ghidra_u4 local_54;
   SensorData *local_50;
   UI_NavMap *local_4c;
   char local_45;
@@ -2690,7 +2690,7 @@ void UI_NavMap::renderSensorObject(SensorData * param_1, float param_2)
   void *pvStack_40;
   void *pvStack_3c;
   void *pvStack_38;
-  undefined8 local_34;
+  ghidra_u8 local_34;
   undefined4 *******local_2c [4];
   undefined4 local_1c;
   uint local_18;

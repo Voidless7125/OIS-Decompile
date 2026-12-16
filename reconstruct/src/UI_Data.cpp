@@ -57,7 +57,7 @@ void UI_Data::render()
   undefined4 uStack_28;
   undefined4 uStack_24;
   undefined4 uStack_20;
-  undefined8 local_1c;
+  ghidra_u8 local_1c;
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -265,7 +265,7 @@ void UI_Data::specialDataCheckFunction(float param_1)
   undefined4 uStack_28;
   undefined4 uStack_24;
   undefined4 uStack_20;
-  undefined8 local_1c;
+  ghidra_u8 local_1c;
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;

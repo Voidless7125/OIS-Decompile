@@ -281,7 +281,7 @@ void TopBar::resetTabs(int param_1)
   void *local_6c [4];
   undefined4 local_5c;
   uint local_58;
-  undefined2 local_54;
+  ghidra_u2 local_54;
   undefined4 local_50;
   undefined4 local_4c;
   uint local_48;
@@ -289,7 +289,7 @@ void TopBar::resetTabs(int param_1)
   void *local_40 [4];
   undefined4 local_30;
   uint local_2c;
-  undefined2 local_28;
+  ghidra_u2 local_28;
   undefined4 local_24;
   undefined4 local_20;
   int local_1c;

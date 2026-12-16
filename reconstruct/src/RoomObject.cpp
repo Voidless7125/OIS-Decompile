@@ -690,7 +690,7 @@ void RoomObject::render(Node * param_1)
   undefined1 *local_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_24 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -1695,7 +1695,7 @@ void RoomObject::runAnimation()
   undefined4 uStack_28;
   undefined4 uStack_24;
   undefined4 uStack_20;
-  undefined8 local_1c;
+  ghidra_u8 local_1c;
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;

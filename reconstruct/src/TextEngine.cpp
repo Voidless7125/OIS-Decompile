@@ -665,7 +665,7 @@ void TextEngine::renderDocumentFooter()
   undefined4 uStack_50;
   undefined4 uStack_4c;
   undefined4 uStack_48;
-  undefined8 local_44;
+  ghidra_u8 local_44;
   void *local_3c;
   undefined4 uStack_38;
   undefined4 uStack_34;
@@ -676,7 +676,7 @@ void TextEngine::renderDocumentFooter()
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;

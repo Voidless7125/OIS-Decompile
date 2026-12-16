@@ -267,7 +267,7 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
   int iStack_50;
   int iStack_4c;
   int iStack_48;
-  undefined8 local_44;
+  ghidra_u8 local_44;
   char *******local_3c [4];
   int local_2c;
   uint local_28;
@@ -275,7 +275,7 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14._0_1_ = 0xff;

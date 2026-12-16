@@ -236,7 +236,7 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   undefined4 uStack_68;
   undefined4 uStack_64;
   undefined4 uStack_60;
-  undefined8 local_5c;
+  ghidra_u8 local_5c;
   UIText *local_54;
   int *piStack_50;
   int *piStack_4c;
@@ -252,7 +252,7 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   // [seh] puStack_18 = &DAT_005cba2a;

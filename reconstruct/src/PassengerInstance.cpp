@@ -564,7 +564,7 @@ void PassengerInstance::leave()
   undefined4 uStack_54;
   undefined4 uStack_50;
   undefined4 uStack_4c;
-  undefined8 local_48;
+  ghidra_u8 local_48;
   void *local_40 [4];
   undefined4 local_30;
   uint local_2c;
@@ -572,7 +572,7 @@ void PassengerInstance::leave()
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;

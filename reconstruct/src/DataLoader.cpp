@@ -14266,7 +14266,7 @@ void DataLoader::addHullStrengthElement(std::string * param_1, int param_2)
   std::string abStack_48 [12];
   undefined4 uStack_3c;
   HullLocation local_20;
-  undefined4 uStack_1c;
+  ghidra_u4 uStack_1c;
   int local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -14383,8 +14383,8 @@ void DataLoader::createShipClass()
   ShipClass *local_70;
   undefined1 *local_6c;
   undefined1 *local_68;
-  int local_64;
-  undefined4 local_60;
+  ghidra_u4 local_64;
+  ghidra_u4 local_60;
   std::string local_5c [24];
   std::string local_44 [12];
   char *local_38 [3];
@@ -19869,7 +19869,7 @@ void DataLoader::createCharacter()
   AnimationFrames *local_6c;
   ghidra::vector *local_68;
   AnimationFrames *local_64;
-  undefined4 local_60;
+  ghidra_u4 local_60;
   void *local_5c [4];
   undefined4 local_4c;
   uint local_48;
@@ -32790,7 +32790,7 @@ void DataLoader::createScenario()
   int local_a8;
   InputOption *local_a4;
   std::string *local_a0;
-  undefined8 local_9c;
+  ghidra_u8 local_9c;
   std::string *local_94;
   char local_8d;
   std::string local_8c [12];

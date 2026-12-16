@@ -48,7 +48,7 @@ void UI_TextBox::render()
   void *pvStack_40;
   void *pvStack_3c;
   void *pvStack_38;
-  undefined8 local_34;
+  ghidra_u8 local_34;
   void *local_2c [4];
   std::string *local_1c;
   uint uStack_18;

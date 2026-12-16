@@ -1511,7 +1511,7 @@ void TradeLocation::itemiseSaleDetails(int param_1, int param_2)
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -3119,7 +3119,7 @@ void TradeLocation::regenerateShipsForSale()
   TradeLocation *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  int local_8;
+  ghidra_u4 local_8;
   
   // [seh] local_8 = -1;
   // [seh] puStack_c = &DAT_005bcee0;

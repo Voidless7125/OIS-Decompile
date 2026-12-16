@@ -216,7 +216,7 @@ void DatagramHeaderFormat::Deserialize(BitStream * param_1)
   int extraout_ECX_00;
   int iVar3;
   uint uVar4;
-  undefined4 local_c;
+  ghidra_u4 local_c;
   uint local_8;
   
   // [cookie] local_8 = ___security_cookie ^ (uint)&stack0xfffffffc;

@@ -131,7 +131,7 @@ void Screen_Custom::configureElements()
   undefined4 local_2c;
   uint local_28;
   double local_24;
-  undefined8 local_1c;
+  ghidra_u8 local_1c;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -977,7 +977,7 @@ ScreenElement * Screen_Custom::renderButton(Widget * param_1, bool param_2)
   void *local_34 [4];
   undefined4 local_24;
   uint local_20;
-  undefined8 local_1c;
+  ghidra_u8 local_1c;
   Screen_Custom *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;

@@ -6125,12 +6125,12 @@ void Ship::detectsWeaponLaunchFiredAtIt(Ship * param_1)
   undefined4 uStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
-  undefined8 local_2c;
+  ghidra_u8 local_2c;
   uint local_24;
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = -1;
@@ -8680,7 +8680,7 @@ void Ship::resetBurnVector()
   undefined8 uStack_58;
   undefined8 uStack_50;
   Vec2 local_34 [16];
-  undefined8 local_24;
+  ghidra_u8 local_24;
   undefined8 local_1c;
   float local_14;
   // [seh] void *local_10;
@@ -9947,12 +9947,12 @@ void Ship::pathComplete(PathNode * param_1)
   undefined4 uStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
-  undefined8 local_2c;
+  ghidra_u8 local_2c;
   uint local_24;
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -10216,7 +10216,7 @@ void Ship::accelerate(double param_1)
   undefined4 in_XMM1_Da;
   undefined4 in_XMM1_Db;
   double local_2c;
-  undefined8 local_24;
+  ghidra_u8 local_24;
   float local_1c;
   float local_18;
   float local_14;

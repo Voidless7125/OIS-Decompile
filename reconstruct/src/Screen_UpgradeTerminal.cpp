@@ -44,7 +44,7 @@ void Screen_UpgradeTerminal::configure()
   undefined4 uStack_238;
   undefined **ppuStack_234;
   code *pcStack_230;
-  undefined4 uStack_22c;
+  ghidra_u4 uStack_22c;
   Screen_UpgradeTerminal *pSStack_228;
   code *local_1ec;
   code *local_1e8;
@@ -1428,7 +1428,7 @@ void Screen_UpgradeTerminal::cmd_Pods(char param_1, int param_3, int param_4)
   int iVar13;
   undefined **ppuVar14;
   uint unaff_EDI;
-  uint local_58;
+  ghidra_u4 local_58;
   void *local_2c [4];
   undefined4 local_1c;
   uint local_18;

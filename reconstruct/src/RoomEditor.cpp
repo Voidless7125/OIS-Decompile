@@ -30,7 +30,7 @@ void RoomEditor::describeCurrentState()
   float local_7c;
   int local_78;
   PresentationInterface *local_74;
-  undefined8 local_70;
+  ghidra_u8 local_70;
   float local_68;
   undefined4 local_64;
   RoomEditor *local_60;

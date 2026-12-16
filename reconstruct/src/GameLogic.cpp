@@ -3719,7 +3719,7 @@ void GameLogic::spawnShip(ShipInstance * param_1)
   undefined4 uStack_d8;
   FlagManager aFStack_d0 [4];
   undefined4 uStack_cc;
-  undefined8 local_90;
+  ghidra_u8 local_90;
   char ****local_88 [4];
   uint local_78;
   uint local_74;
@@ -3729,12 +3729,12 @@ void GameLogic::spawnShip(ShipInstance * param_1)
   GameLogic *local_64;
   float local_60;
   char ****local_5c;
-  undefined8 local_58;
+  ghidra_u8 local_58;
   FlagManager *local_50;
   Ship *local_4c;
   float local_48;
   CargoHold *local_44;
-  undefined8 local_40;
+  ghidra_u8 local_40;
   char local_31;
   char ****local_30 [4];
   uint local_20;
@@ -6633,7 +6633,7 @@ int GameLogic::calculateJumpDestination(int param_1, int param_2)
   float local_34;
   float local_30;
   float local_2c;
-  undefined8 local_28;
+  ghidra_u8 local_28;
   undefined4 local_20;
   uint local_1c;
   // [seh] void *local_10;
@@ -7497,7 +7497,7 @@ void GameLogic::addExplosionSensorData(undefined4 param_1_00, undefined4 param_1
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   // [seh] puStack_18 = &DAT_005b20fe;
@@ -9668,7 +9668,7 @@ void GameLogic::getCurrentPlayersAndShips()
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   // [seh] puStack_18 = &DAT_005b24d8;
