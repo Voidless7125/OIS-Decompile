@@ -177,7 +177,7 @@ LAB_0042ec12:
             *(undefined4 *)(local_1c + 0x3c) = 0;
           }
           else {
-            pRVar9 = operator_new(0x40);
+            pRVar9 = (Requirement *)operator_new(0x40);
             // [seh] local_8 = 6;
             ghidra::str::ctor(abStack_80,(std::string *)(local_18 + local_38));
             local_14 = (MetaGameAction *)new ((void *)(pRVar9)) Requirement();

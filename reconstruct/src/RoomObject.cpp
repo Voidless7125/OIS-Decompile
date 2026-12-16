@@ -391,7 +391,7 @@ LAB_0053a430:
       }
       else {
         unsetCharacter(this);
-        pRVar10 = operator_new(0x7c);
+        pRVar10 = (RoomCharacter *)operator_new(0x7c);
         // [seh] local_8 = 2;
         ghidra::str::ctor(local_6c,(std::string *)(pGVar8 + 0xf8));
         uVar11 = new ((void *)(pRVar10)) RoomCharacter();
@@ -2201,7 +2201,7 @@ void RoomObject::generateScreen(int param_1)
     if (pSVar2 == (ScreenLayout *)0x0) {
       debugPrint("ERROR","Unknown screen layout: %s");
     }
-    pSVar3 = operator_new(0x1a0);
+    pSVar3 = (ScreenInterface *)operator_new(0x1a0);
     // [seh] local_8 = 0;
     iVar1 = *(int *)((char *)this + 0x394);
     iVar4 = ScreenInterface::ScreenInterface
@@ -2212,7 +2212,7 @@ void RoomObject::generateScreen(int param_1)
     *(int *)(this + param_1 * 4 + 0x624) = iVar4;
   }
   else {
-    pSVar3 = operator_new(0x1a0);
+    pSVar3 = (ScreenInterface *)operator_new(0x1a0);
     // [seh] local_8 = 1;
     iVar1 = *(int *)((char *)this + 0x394);
     iVar4 = ScreenInterface::ScreenInterface
@@ -2928,7 +2928,7 @@ LAB_0053deda:
     // [seh] local_8 = 0xffffffff;
     if (*(int *)((char *)this + 0x3dc) == 0) goto LAB_0053df5a;
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-      local_18 = operator_new(0x418);
+      local_18 = (PresentationInterface *)operator_new(0x418);
       // [seh] local_8 = 2;
       ghidra::Singleton<void>::instance =
            (PresentationInterface *)new ((void *)(local_18)) PresentationInterface();
@@ -3168,7 +3168,7 @@ void RoomObject::addTextureElement(undefined4 param_2, undefined4 * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  this_00 = operator_new(0x1c);
+  this_00 = (std::string *)operator_new(0x1c);
   // [seh] local_8._0_1_ = 1;
   local_18[0] = this_00;
   ghidra::str::ctor((std::string *)local_30,(std::string *)&param_3);
@@ -3348,7 +3348,7 @@ void RoomObject::setCharacter(int param_2, void * param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   unsetCharacter(this);
-  pRVar4 = operator_new(0x7c);
+  pRVar4 = (RoomCharacter *)operator_new(0x7c);
   // [seh] local_8._0_1_ = 1;
   ghidra::str::ctor(abStack_48,(std::string *)&param_3);
   uVar5 = new ((void *)(pRVar4)) RoomCharacter();

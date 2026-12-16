@@ -282,7 +282,7 @@ LAB_00422c1b:
     if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x7c) - *piVar19 >> 2 != 0) {
       do {
         if (*(int *)(*(int *)(*piVar19 + (int)local_60 * 4) + 0xe8) == 0) {
-          local_64 = operator_new(0x68);
+          local_64 = (AnimationFrames *)operator_new(0x68);
           memset(local_64,0,0x68);
           pGVar20 = g_gameData;
           pbVar29 = (std::string *)(local_64 + 0x18);
@@ -462,7 +462,7 @@ LAB_00422c1b:
     pNVar14 = ghidra::any_singleton();
     if (*(int *)(pNVar14 + 0x40) - *(int *)(pNVar14 + 0x3c) >> 2 != 0) {
       do {
-        pbVar15 = operator_new(0x34);
+        pbVar15 = (std::string *)operator_new(0x34);
         memset(pbVar15,0,0x34);
         *(undefined4 *)(pbVar15 + 0x14) = 0xf;
         *(undefined4 *)(pbVar15 + 0x28) = 0;

@@ -110,7 +110,7 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
   if (*(void **)((char *)this + 0x34) != (void *)0x0) {
     operator_delete(*(void **)((char *)this + 0x34),(nothrow_t *)0x34);
   }
-  puVar1 = operator_new(0x34);
+  puVar1 = (undefined2 *)operator_new(0x34);
   *(undefined1 *)(puVar1 + 0x16) = 1;
   *(undefined4 *)(puVar1 + 0x11) = 2;
   *puVar1 = 0xa609;
@@ -576,7 +576,7 @@ LAB_0041c326:
         ghidra::any_singleton();
         if (*(int *)(pSVar20 + 1) == -1) {
 LAB_0041b989:
-          local_28 = operator_new(0x138);
+          local_28 = (SensorData *)operator_new(0x138);
           // [seh] local_8 = 2;
           local_1c = (SystemManager *)
                      SensorData::SensorData
@@ -682,7 +682,7 @@ LAB_0041b97e:
         }
         iVar21 = *(int *)(DAT_0065e554 + 0x30);
         ghidra::any_singleton();
-        local_20 = operator_new(0x34);
+        local_20 = (LogLine *)operator_new(0x34);
         // [seh] local_8 = 3;
         pcVar24 = (char *)(iVar21 + 0x19);
         pcVar14 = pcVar24;
@@ -760,7 +760,7 @@ LAB_0041b97e:
                      (std::string *)(*(int *)(g_gameData + 0xd0) + 0x238));
           // [seh] local_8 = 4;
           if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-            local_2c = operator_new(0x418);
+            local_2c = (PresentationInterface *)operator_new(0x418);
             // [seh] local_8 = CONCAT31(local_8._1_3_,5);
             ghidra::Singleton<void>::instance =
                  (PresentationInterface *)new ((void *)(local_2c)) PresentationInterface();

@@ -88,7 +88,7 @@ void V7::loadFlags(_iobuf * param_1)
     ghidra::str::ctor((std::string *)&stack0xffffff88,pbVar7);
     // [seh] local_8._0_1_ = 2;
     if (ghidra::Singleton<void>::instance == (FlagManager *)0x0) {
-      pFVar2 = operator_new(0x30);
+      pFVar2 = (FlagManager *)operator_new(0x30);
       *(undefined4 *)pFVar2 = 0;
       *(undefined4 *)(pFVar2 + 4) = 0;
       *(undefined4 *)(pFVar2 + 8) = 0;
@@ -239,7 +239,7 @@ void V7::loadShips(_iobuf * param_1)
 LAB_004c2ce8:
     *(int **)(g_gameData + 0xd8) = piVar11;
     if (Singleton<Pather>::instance == (Pather *)0x0) {
-      local_7c = operator_new(0x98);
+      local_7c = (Weapon *)operator_new(0x98);
       // [seh] local_8._0_1_ = 6;
       Singleton<Pather>::instance = (Pather *)new ((void *)((Pather *)local_7c)) Pather();
       // [seh] local_8._0_1_ = 2;
@@ -264,7 +264,7 @@ LAB_004c2ce8:
     local_78 = (undefined4 ***)0x0;
     if (0 < local_94) {
       do {
-        pCVar5 = operator_new(0x28);
+        pCVar5 = (ConsoleDamage *)operator_new(0x28);
         // [seh] local_8._0_1_ = 7;
         local_7c = (Weapon *)pCVar5;
         SaveHandler::readLengthString(p_Var20);
@@ -345,7 +345,7 @@ LAB_004c2ce8:
                   ((std::string *)&stack0xffffff20,(std::string *)local_2c);
         // [seh] local_8._0_1_ = 9;
         if (ghidra::Singleton<void>::instance == (FlagManager *)0x0) {
-          local_7c = operator_new(0x30);
+          local_7c = (Weapon *)operator_new(0x30);
           *(undefined4 *)local_7c = 0;
           *(undefined4 *)(local_7c + 4) = 0;
           *(undefined4 *)(local_7c + 8) = 0;
@@ -554,7 +554,7 @@ void V7::loadEmails(_iobuf * param_1)
   local_68 = 0;
   if (0 < local_58) {
     do {
-      local_60 = operator_new(0xa0);
+      local_60 = (EmailInstance *)operator_new(0xa0);
       _DstBuf = (AnimationFrames *)new ((void *)(local_60)) EmailInstance();
       local_70 = _DstBuf;
       fread(_DstBuf,4,1,in_ECX);
@@ -709,9 +709,9 @@ void V7::loadEmails(_iobuf * param_1)
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff64,(std::string *)(_DstBuf + 0x80));
       local_14 = 0;
-      pEVar7 = ghidra::Singleton<void>::instance;
+      pEVar7 = (EmailManager *)ghidra::Singleton<void>::instance;
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-        pEVar7 = operator_new(0x2c);
+        pEVar7 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar7;
         *pEVar7 = (byte)0x0;
         *(undefined4 *)(pEVar7 + 4) = 0;
@@ -848,7 +848,7 @@ void V7::loadEmails(_iobuf * param_1)
       local_14._0_1_ = 5;
       pFVar10 = (FILE *)ghidra::Singleton<void>::instance;
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-        pFVar10 = operator_new(0x2c);
+        pFVar10 = (FILE *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = (EmailManager *)pFVar10;
         *(undefined1 *)&pFVar10->_ptr = 0;
         pFVar10->_cnt = 0;
@@ -906,7 +906,7 @@ void V7::loadEmails(_iobuf * param_1)
     local_14._0_1_ = 7;
     pFVar10 = (FILE *)ghidra::Singleton<void>::instance;
     if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-      pFVar10 = operator_new(0x2c);
+      pFVar10 = (FILE *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = (EmailManager *)pFVar10;
       *(undefined1 *)&pFVar10->_ptr = 0;
       pFVar10->_cnt = 0;

@@ -500,7 +500,7 @@ LAB_005722e7:
      *pfVar11 <= (float)*(int *)((int)pfVar11[1] + 0x10) &&
      (float)*(int *)((int)pfVar11[1] + 0x10) != *pfVar11)) {
     if ((cVar16 == '\0') || (*(int *)(local_58 + 0x30) < 2)) goto LAB_00572447;
-    this_01 = operator_new(0x2b8);
+    this_01 = (Node *)operator_new(0x2b8);
     // [seh] local_8._0_1_ = 3;
     uVar5 = *(undefined4 *)(local_58 + 0x30);
     local_7c = this_01;
@@ -1236,7 +1236,7 @@ void UI_ModuleRepair::syncAddonAndComponentStates()
           *(int *)(pUVar8 + -0x50) = 0;
         }
         if (*(int *)(pUVar8 + *(int *)(iVar1 + 0xc) + iVar3 + -0x488) != 0) {
-          puVar5 = operator_new(8);
+          puVar5 = (undefined8 *)operator_new(8);
           *puVar5 = 0;
           *(undefined8 **)(pUVar8 + -0x50) = puVar5;
           *(undefined4 *)puVar5 =
@@ -1249,7 +1249,7 @@ void UI_ModuleRepair::syncAddonAndComponentStates()
           *(int *)pUVar8 = 0;
         }
         if (*(int *)(pUVar8 + *(int *)(iVar1 + 0xc) + iVar4) != 0) {
-          puVar5 = operator_new(8);
+          puVar5 = (undefined8 *)operator_new(8);
           *puVar5 = 0;
           *(undefined8 **)pUVar8 = puVar5;
           *(undefined4 *)puVar5 =

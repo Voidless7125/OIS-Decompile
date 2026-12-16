@@ -145,7 +145,7 @@ void ShipChatter::addMessage(undefined4 param_1, std::string * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
-  this_01 = operator_new(0x50);
+  this_01 = (LiveMessage *)operator_new(0x50);
   memset(this_01,0,0x50);
   pbVar3 = (std::string *)(this_01 + 4);
   *(undefined4 *)(this_01 + 0x14) = 0;

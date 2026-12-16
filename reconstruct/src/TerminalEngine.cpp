@@ -212,7 +212,7 @@ LAB_0042b78d:
     }
   }
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    local_34 = operator_new(0x418);
+    local_34 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(local_34)) PresentationInterface();

@@ -246,7 +246,7 @@ void Screen_PC::configure()
   // [seh] local_8 = 0;
   local_18c = *(undefined4 *)((char *)this + 0x20);
   local_188 = *(undefined4 *)((char *)this + 0x24);
-  pTVar2 = operator_new(0x15c00);
+  pTVar2 = (TextField *)operator_new(0x15c00);
   // [seh] local_8._0_1_ = 1;
   local_1ac = pTVar2;
   ghidra::str::assign((std::string *)&stack0xfffffe2c,"",0);
@@ -276,7 +276,7 @@ void Screen_PC::configure()
   }
   iVar3 = *(int *)((char *)this + 0x30);
   if (iVar3 == 0) {
-    local_1a0 = operator_new(0xa8);
+    local_1a0 = (TerminalEngine *)operator_new(0xa8);
     iVar3 = new ((void *)(local_1a0)) TerminalEngine();
     *(int *)((char *)this + 0x30) = iVar3;
   }
@@ -296,7 +296,7 @@ void Screen_PC::configure()
   *(undefined1 *)(*(int *)((char *)this + 0x30) + 0xd) = 1;
   iVar3 = *(int *)((char *)this + 0x2c);
   if (iVar3 == 0) {
-    local_1a0 = operator_new(0x150);
+    local_1a0 = (TerminalEngine *)operator_new(0x150);
     // [seh] local_8._0_1_ = 3;
     pWStack_1e4 = (Widget *)0x5477f7;
     iVar3 = TextEngine::TextEngine

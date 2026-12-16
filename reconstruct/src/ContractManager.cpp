@@ -31,10 +31,10 @@ ContractClass * ContractManager::getContractClassForIdentifier(undefined4 param_
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uVar7 = 0;
-  pTVar4 = ghidra::Singleton<void>::instance;
+  pTVar4 = (TradeEngine *)ghidra::Singleton<void>::instance;
   do {
     if (pTVar4 == (TradeEngine *)0x0) {
-      pTVar4 = operator_new(300);
+      pTVar4 = (TradeEngine *)operator_new(300);
       // [seh] local_8._0_1_ = 1;
       pTVar4 = (TradeEngine *)new ((void *)(pTVar4)) TradeEngine();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -62,7 +62,7 @@ LAB_004849af:
     uVar9 = 0;
     while( true ) {
       if (pTVar4 == (TradeEngine *)0x0) {
-        pTVar4 = operator_new(300);
+        pTVar4 = (TradeEngine *)operator_new(300);
         // [seh] local_8._0_1_ = 2;
         pTVar4 = (TradeEngine *)new ((void *)(pTVar4)) TradeEngine();
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -134,7 +134,7 @@ Contract * ContractManager::generateContract()
     this_ = (std::string *)0x0;
   }
   else {
-    this_ = operator_new(0x5c);
+    this_ = (decltype(this))operator_new(0x5c);
     pbVar10 = this_ + 0x38;
     *(undefined4 *)((char *)this_ + 0x10) = 0;
     *(undefined4 *)((char *)this_ + 0x14) = 0xf;
@@ -214,7 +214,7 @@ Contract * ContractManager::generateContract()
       }
       ghidra::lib::basic_string__operator_x3d(this_ + 0x20,pbVar7);
     }
-    pbVar8 = operator_new(0x48);
+    pbVar8 = (std::string *)operator_new(0x48);
     *(undefined4 *)(pbVar8 + 0x10) = 0;
     *(undefined4 *)(pbVar8 + 0x14) = 0xf;
     *pbVar8 = (std::string)0x0;

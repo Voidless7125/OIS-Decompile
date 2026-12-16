@@ -323,7 +323,7 @@ LAB_00580dd3:
       goto LAB_00580dc9;
     }
   }
-  pUVar10 = operator_new(0x290);
+  pUVar10 = (UIRectangle *)operator_new(0x290);
   local_14._0_1_ = 1;
   piVar11 = (int *)new ((void *)(pUVar10)) UIRectangle();
   local_14._0_1_ = 2;
@@ -942,7 +942,7 @@ void UI_PowerScreen::mouseUp(float param_2, float param_3)
     debugPrint("DETAIL","invalid module clicked on");
     uVar3 = 0xffffffff;
     this_00 = extraout_ECX;
-    puVar1 = ExceptionList;
+    puVar1 = (undefined1 *)ExceptionList;
   }
   // [seh] ExceptionList = puVar1;
   if (g_gameLogic[0x71] != (byte)0x0) {

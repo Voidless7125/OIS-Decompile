@@ -110,7 +110,7 @@ void HardwareInterface::sendElementData(char param_1, int param_2)
   HardwareOutput *pHVar1;
   
   if (HardwareOutput::m_instance == (HardwareOutput *)0x0) {
-    pHVar1 = operator_new(0x14);
+    pHVar1 = (HardwareOutput *)operator_new(0x14);
     HardwareOutput::m_instance = pHVar1;
     *pHVar1 = (byte)0x0;
     *(undefined4 *)(pHVar1 + 4) = 0;
@@ -264,7 +264,7 @@ void HardwareInterface::runSyncLogic(float param_1)
         // [seh] local_8._0_1_ = 1;
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("NIB",3,(char *)pfVar5,(uint)unaff_EDI);
         if (bVar4) {
-          pDVar6 = operator_new(0x68);
+          pDVar6 = (DataRequest *)operator_new(0x68);
           // [seh] local_8._0_1_ = 2;
           local_a4 = pDVar6;
           ghidra::str::ctor((std::string *)&uStack_124,local_8c[0]);
@@ -398,7 +398,7 @@ LAB_00416c50:
           else {
             bVar4 = ghidra::lib::_Traits_equal___x28_x29("NIN",3,(char *)pfVar5,(uint)unaff_EDI);
             if (bVar4) {
-              pDVar6 = operator_new(0x68);
+              pDVar6 = (DataRequest *)operator_new(0x68);
               // [seh] local_8._0_1_ = 0x10;
               local_a8 = pDVar6;
               ghidra::str::ctor((std::string *)&uStack_124,local_8c[0]);
@@ -436,7 +436,7 @@ LAB_00416c50:
                 }
                 goto LAB_00416c50;
               }
-              pDVar6 = operator_new(0x68);
+              pDVar6 = (DataRequest *)operator_new(0x68);
               // [seh] local_8._0_1_ = 0x11;
               local_ac = pDVar6;
               ghidra::str::ctor((std::string *)&uStack_124,local_8c[0]);

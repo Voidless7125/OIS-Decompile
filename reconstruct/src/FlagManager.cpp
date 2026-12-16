@@ -587,7 +587,7 @@ FlagTimeToSet * FlagManager::addFlagToSet()
   FlagManager *local_8;
   
   local_8 = this;
-  local_8 = operator_new(0x54);
+  local_8 = (FlagManager *)operator_new(0x54);
   local_8 = (FlagManager *)new ((void *)((FlagTimeToSet *)local_8)) FlagTimeToSet();
   ppAVar1 = *(AnimationFrames ***)((char *)this + 4);
   if (*(AnimationFrames ***)((char *)this + 8) != ppAVar1) {

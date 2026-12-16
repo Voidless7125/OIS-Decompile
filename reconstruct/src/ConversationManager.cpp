@@ -73,7 +73,7 @@ ConversationElement * ConversationManager::addConversationElement(void * param_2
         puVar9 = puVar9 + 1;
       } while (uVar7 < uVar11);
     }
-    this_01 = operator_new(0x6c);
+    this_01 = (ConversationElement *)operator_new(0x6c);
     pAVar5 = (AnimationFrames *)new ((void *)(this_01)) ConversationElement((int)pAVar5, iVar2);
     local_14 = pAVar5;
     if ((std::string *)(pAVar5 + 0x3c) != (std::string *)&stack0x00000024) {
@@ -159,7 +159,7 @@ void ConversationManager::addConversationReq(void * param_2)
   ghidra::str::ctor(abStack_3c,(std::string *)&param_2);
   pCVar3 = getConversation(this,uVar2,1);
   if (pCVar3 != (Conversation *)0x0) {
-    pRVar4 = operator_new(0x40);
+    pRVar4 = (Requirement *)operator_new(0x40);
     // [seh] local_8._0_1_ = 2;
     local_14 = pRVar4;
     ghidra::str::ctor(abStack_3c,(std::string *)&stack0x00000020);
@@ -265,7 +265,7 @@ ConversationOption * ConversationManager::addConversationOption(void * param_2)
         if (*(int *)*puVar10 == in_stack_00000020) {
           iVar2 = puVar1[uVar8];
           if (iVar2 != 0) {
-            pCVar7 = operator_new(0x70);
+            pCVar7 = (ConversationOption *)operator_new(0x70);
             // [seh] local_8._0_1_ = 2;
             ghidra::str::ctor
                       ((std::string *)&stack0xffffffbc,(std::string *)&stack0x00000028);
@@ -379,7 +379,7 @@ void ConversationManager::addConversationOptionReq(void * param_2)
           if (((ConversationElement *)puVar1[uVar7] != (ConversationElement *)0x0) &&
              (pCVar5 = ((ConversationElement *)puVar1[uVar7])->getOption((int)local_14),
              pCVar5 != (ConversationOption *)0x0)) {
-            pRVar6 = operator_new(0x40);
+            pRVar6 = (Requirement *)operator_new(0x40);
             // [seh] local_8._0_1_ = 2;
             ghidra::str::ctor(abStack_40,(std::string *)&stack0x00000028);
             local_14 = (MetaGameAction *)new ((void *)(pRVar6)) Requirement();
@@ -496,7 +496,7 @@ void ConversationManager::addConversationOptionAction(void * param_2)
               pcVar12 = "Invalid optionID \'%d\' in conversationID \'%d\'";
               goto LAB_00438dd5;
             }
-            pMVar6 = operator_new(0x24);
+            pMVar6 = (MetaGameAction *)operator_new(0x24);
             // [seh] local_8._0_1_ = 2;
             local_14 = pMVar6;
             ghidra::str::ctor(abStack_40,(std::string *)&stack0x0000002c);
@@ -607,7 +607,7 @@ void ConversationManager::addConversationElementAction(void * param_2)
         if (*(int *)*puVar7 == iVar3) {
           local_14 = *(Conversation **)(*(int *)(local_14 + 0xa0) + uVar5 * 4);
           if (local_14 != (Conversation *)0x0) {
-            pMVar4 = operator_new(0x24);
+            pMVar4 = (MetaGameAction *)operator_new(0x24);
             // [seh] local_8._0_1_ = 2;
             local_18 = pMVar4;
             ghidra::str::ctor(abStack_44,(std::string *)&stack0x00000028);

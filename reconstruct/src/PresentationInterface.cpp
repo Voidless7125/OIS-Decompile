@@ -113,13 +113,13 @@ PresentationInterface::PresentationInterface()
   *(undefined4 *)((char *)this + 0x390) = 0;
   *(undefined4 *)((char *)this + 0x394) = 0;
   *(undefined4 *)((char *)this + 0x398) = 0;
-  this_00 = ghidra::Singleton<void>::instance;
+  this_00 = (ParticleEngine *)ghidra::Singleton<void>::instance;
   // [seh] local_8._0_1_ = 0xb;
   *(undefined2 *)((char *)this + 0x39c) = 0;
   *(undefined4 *)((char *)this + 0x3a0) = 0;
   *(undefined4 *)((char *)this + 0x3a4) = 0;
   if (this_00 == (ParticleEngine *)0x0) {
-    this_00 = operator_new(0x288);
+    this_00 = (ParticleEngine *)operator_new(0x288);
     // [seh] local_8._0_1_ = 0xc;
     local_14 = (PresentationInterface *)this_00;
     cocos2d::Node::Node((Node *)this_00);
@@ -672,7 +672,7 @@ LAB_0052eae3:
           }
           debugPrint("GAME","Player accrued %d credits in towing fees to %s");
           (this_01)->addAmount(iVar12);
-          this_02 = operator_new(0xa0);
+          this_02 = (EmailInstance *)operator_new(0xa0);
           local_30 = (AnimationFrames *)new ((void *)(this_02)) EmailInstance();
           iVar12 = *(int *)(g_gameData + 0x124);
           pbVar14 = (std::string *)(iVar12 + 4);
@@ -767,7 +767,7 @@ LAB_0052eae3:
                     ((std::string *)&pcStack_68,(std::string *)(pSVar17 + 0x68));
           _DstBuf_0065d520 = (g_gameData)->getStructure(0);
           if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-            this_04 = operator_new(0x418);
+            this_04 = (PresentationInterface *)operator_new(0x418);
             // [seh] local_8 = 2;
             ghidra::Singleton<void>::instance = (PresentationInterface *)PresentationInterface(this_04);
             // [seh] local_8 = 0xffffffff;
@@ -967,7 +967,7 @@ void PresentationInterface::update(float param_1)
     ghidra::str::assign((std::string *)(g_gameData + 0xb4),"mainmenu",8);
     pMVar10 = extraout_ECX;
     if (ghidra::Singleton<void>::instance == (MenuManager *)0x0) {
-      pMVar10 = operator_new(0x10);
+      pMVar10 = (MenuManager *)operator_new(0x10);
       ghidra::Singleton<void>::instance = pMVar10;
       *(undefined4 *)pMVar10 = 0;
       *(undefined4 *)(pMVar10 + 4) = 0;
@@ -1458,7 +1458,7 @@ void PresentationInterface::leaveDockedVessel(Ship * param_1)
   ghidra::str::ctor(abStack_7c,(std::string *)(param_1 + 0x68));
   _DstBuf_0065d520 = (g_gameData)->getStructure();
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    this_00 = operator_new(0x418);
+    this_00 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8._0_1_ = 3;
     ghidra::Singleton<void>::instance = (PresentationInterface *)PresentationInterface(this_00);
     // [seh] local_8._0_1_ = 0;
@@ -1975,7 +1975,7 @@ void PresentationInterface::quitToMenu()
   (this_00)->playSound(pSVar2, SVar3, iVar4);
   g_gameLogic[0x73] = (byte)0x1;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    this_01 = operator_new(0x418);
+    this_01 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (PresentationInterface *)PresentationInterface(this_01);
     // [seh] local_8 = 0xffffffff;
@@ -2310,9 +2310,9 @@ void PresentationInterface::showTablet(int param_1)
   RoomObject *pRVar2;
   GameData *pGVar3;
   
-  pNVar1 = ghidra::Singleton<void>::instance;
+  pNVar1 = (NotesManager *)ghidra::Singleton<void>::instance;
   if (ghidra::Singleton<void>::instance == (NotesManager *)0x0) {
-    pNVar1 = operator_new(4);
+    pNVar1 = (NotesManager *)operator_new(4);
     ghidra::Singleton<void>::instance = pNVar1;
     *(undefined4 *)pNVar1 = 0xffffffff;
   }
@@ -3315,7 +3315,7 @@ bool PresentationInterface::doToggleRoomObject(Ship * param_1, double param_2, d
   // [seh] ExceptionList = &local_10;
   debugPrint("RENDER","toggling object %d");
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    this_00 = operator_new(0x418);
+    this_00 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (PresentationInterface *)PresentationInterface(this_00);
     // [seh] local_8 = 0xffffffff;

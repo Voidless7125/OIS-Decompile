@@ -35,7 +35,7 @@ void CharacterAnimationManager::addAnimation(std::string * param_2)
   ghidra::str::ctor(abStack_3c,(std::string *)&param_2);
   pAVar2 = getSet(this);
   if (pAVar2 == (AnimationSet *)0x0) {
-    this_00 = operator_new(0x24);
+    this_00 = (std::string *)operator_new(0x24);
     pbVar3 = (std::string *)0x0;
     this_01 = (std::string *)0x0;
     *(undefined4 *)(this_00 + 0x10) = 0;

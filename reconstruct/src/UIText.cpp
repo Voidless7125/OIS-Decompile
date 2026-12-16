@@ -102,7 +102,7 @@ LAB_0055e44c:
     m_loadedPlist = true;
   }
   if (s_texParams == (_TexParams *)0x0) {
-    p_Var3 = operator_new(0x10);
+    p_Var3 = (_TexParams *)operator_new(0x10);
     s_texParams = p_Var3;
     *(undefined4 *)(p_Var3 + 4) = 0x2600;
     *(undefined4 *)p_Var3 = 0x2600;
@@ -206,7 +206,7 @@ UIText * UIText::create(undefined1 param_1, void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uStack_3c = 0x55e75d;
-  pUVar1 = operator_new(0x2f0,&std::nothrow);
+  pUVar1 = (UIText *)operator_new(0x2f0,&std::nothrow);
   // [seh] local_8._0_1_ = 1;
   if (pUVar1 == (UIText *)0x0) {
     this_ = (Ref *)0x0;
@@ -263,7 +263,7 @@ UIText * UIText::create(void * param_1)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uStack_38 = 0x55e844;
-  pUVar1 = operator_new(0x2f0,&std::nothrow);
+  pUVar1 = (UIText *)operator_new(0x2f0,&std::nothrow);
   // [seh] local_8._0_1_ = 1;
   if (pUVar1 == (UIText *)0x0) {
     this_ = (Ref *)0x0;
@@ -1448,7 +1448,7 @@ void UIText::update()
   local_14 = uVar5;
   if (((char *)this_)[0x27e] != (byte)0x0) {
     if (DAT_0065e440 == (AnimationFrames *)0x0) {
-      pSVar6 = operator_new(0x468);
+      pSVar6 = (Sprite *)operator_new(0x468);
       // [seh] local_8 = 0;
       local_1c = 0;
       local_18 = 0xf;

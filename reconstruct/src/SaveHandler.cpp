@@ -314,7 +314,7 @@ SaveMetaData * SaveHandler::unpackMetaData(_iobuf * param_1)
   // [seh] ExceptionList = &local_1c;
   local_78 = (FILE *)param_1;
   local_24 = p_Var4;
-  pSVar5 = operator_new(0x108);
+  pSVar5 = (SaveMetaData *)operator_new(0x108);
   this_00 = (word *)new ((void *)(pSVar5)) SaveMetaData();
   pwVar6 = (word *)readLengthString(p_Var4);
   if (this_00 != pwVar6) {

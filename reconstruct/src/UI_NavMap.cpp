@@ -2785,7 +2785,7 @@ LAB_00579e4c:
     }
   }
 LAB_00579e7a:
-  pNVar8 = operator_new(0x38);
+  pNVar8 = (NM_MapObject *)operator_new(0x38);
   // [seh] local_8._0_1_ = 1;
   iVar14 = *(int *)(param_1 + 0x130);
   local_74 = pNVar8;
@@ -3111,7 +3111,7 @@ void UI_NavMap::renderCraft(Ship * param_1, SensorData * param_2, float param_3)
   if ((cVar4 != '\0') || ((char)local_30 != '\0')) {
     getShipLook(this_00,(Ship *)local_2c,SUB41(param_1,0));
     // [seh] local_8 = 0;
-    pNVar5 = operator_new(0x38);
+    pNVar5 = (NM_MapObject *)operator_new(0x38);
     // [seh] local_8._0_1_ = 1;
     local_48[0] = pNVar5;
     ghidra::str::ctor
@@ -3430,7 +3430,7 @@ void UI_NavMap::renderSector()
 LAB_0057aee3:
         local_60 = (UIText *)((int)local_64 * 4);
         if (*(int *)(*(int *)(local_60 + *(int *)(pSVar13 + 0x84)) + 0x54) == 5) {
-          pNVar14 = operator_new(0x38);
+          pNVar14 = (NM_MapObject *)operator_new(0x38);
           // [seh] local_8 = 5;
           local_a0 = pNVar14;
           ghidra::str::ctor((std::string *)&stack0xfffffebc,"");
@@ -3462,7 +3462,7 @@ LAB_0057aee3:
           // [seh] local_8._0_1_ = 10;
           // [mislabelled-dtor] word::~word((word *)local_3c);
           // [seh] local_8._0_1_ = 9;
-          pNVar14 = operator_new(0x38);
+          pNVar14 = (NM_MapObject *)operator_new(0x38);
           local_6c = (Sprite *)&stack0xfffffebc;
           // [seh] local_8._0_1_ = 0xb;
           local_9c = pNVar14;
@@ -4656,7 +4656,7 @@ void UI_NavMap::renderCluster()
   if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
     do {
       fVar21 = local_48;
-      pAVar8 = operator_new(0x10);
+      pAVar8 = (AnimationFrames *)operator_new(0x10);
       pGVar5 = g_gameData;
       *(undefined4 *)pAVar8 = 0;
       *(undefined4 *)(pAVar8 + 4) = 0;

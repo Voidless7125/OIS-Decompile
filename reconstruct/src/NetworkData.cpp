@@ -1350,7 +1350,7 @@ void NetworkData::unpackSetCargoComponents(Packet_CargoState * param_1)
   local_18 = 0x14;
   do {
     if (*(int *)pPVar9 != -1) {
-      pSVar4 = operator_new(8);
+      pSVar4 = (ShipComponent *)operator_new(8);
       pGVar2 = g_gameData;
       iVar1 = *(int *)pPVar9;
       uVar7 = 0;
@@ -1602,7 +1602,7 @@ LAB_0041e6ba:
   }
   else {
     if (pfVar2 == (float *)0x0) {
-      puVar6 = operator_new(8);
+      puVar6 = (undefined4 *)operator_new(8);
       pGVar5 = g_gameData;
       iVar7 = *(int *)(param_1 + 0xd);
       *puVar6 = 0x42c80000;
@@ -1737,7 +1737,7 @@ LAB_0041e8fa:
   }
   else {
     if (pfVar2 == (float *)0x0) {
-      puVar6 = operator_new(8);
+      puVar6 = (undefined4 *)operator_new(8);
       pGVar5 = g_gameData;
       iVar7 = *(int *)(param_1 + 0xd);
       *puVar6 = 0x42c80000;
@@ -1843,7 +1843,7 @@ void NetworkData::unpackUpdateSensorDataAdvanced(Packet_UpdateSensorDataAdvanced
 LAB_0041eb57:
     if (pPVar10 != (Packet_UpdateSensorDataAdvanced *)0x0) goto LAB_0041ebed;
   }
-  param_1 = operator_new(0x138);
+  param_1 = (Packet_UpdateSensorDataAdvanced *)operator_new(0x138);
   // [seh] local_8 = 0;
   param_1 = (Packet_UpdateSensorDataAdvanced *)
             SensorData::SensorData
@@ -2823,7 +2823,7 @@ void NetworkData::unpackServerInfoAdvanced(Packet_ServerInfoAdvanced * param_1)
   do {
     local_8 = pPVar6;
     if (*pPVar6 != (Packet_ServerInfoAdvanced)0x0) {
-      pbVar4 = operator_new(0x34);
+      pbVar4 = (std::string *)operator_new(0x34);
       memset(pbVar4,0,0x34);
       *(undefined4 *)(pbVar4 + 0x14) = 0xf;
       *(undefined4 *)(pbVar4 + 0x28) = 0;
@@ -2861,7 +2861,7 @@ void NetworkData::unpackServerInfoAdvanced(Packet_ServerInfoAdvanced * param_1)
       }
     }
     if (*pPVar9 != (Packet_ServerInfoAdvanced)0x0) {
-      pbVar4 = operator_new(0x68);
+      pbVar4 = (std::string *)operator_new(0x68);
       memset(pbVar4,0,0x68);
       *(undefined4 *)(pbVar4 + 0x14) = 0xf;
       *(undefined4 *)(pbVar4 + 0x28) = 0;

@@ -3059,7 +3059,7 @@ bool ShipInterface::doTutorialJump(Ship * param_1, int param_2, int param_3, int
   // [seh] local_8 = 0xffffffff;
   (pFVar3)->setFlag();
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    pPVar4 = operator_new(0x418);
+    pPVar4 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 2;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(pPVar4)) PresentationInterface();
@@ -3067,13 +3067,13 @@ bool ShipInterface::doTutorialJump(Ship * param_1, int param_2, int param_3, int
   }
   (ghidra::Singleton<void>::instance)->moveToCameraPos(-1, fVar2);
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    pPVar4 = operator_new(0x418);
+    pPVar4 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 3;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(pPVar4)) PresentationInterface();
     // [seh] local_8 = 0xffffffff;
   }
-  pPVar4 = ghidra::Singleton<void>::instance;
+  pPVar4 = (PresentationInterface *)ghidra::Singleton<void>::instance;
   uStack_38 = 0x4e2424;
   puVar5 = (undefined2 *)cocos2d::Color3B::Color3B(local_13,0x80,'\0',0x80);
   *(undefined2 *)(pPVar4 + 0x3cc) = *puVar5;
@@ -3087,7 +3087,7 @@ bool ShipInterface::doTutorialJump(Ship * param_1, int param_2, int param_3, int
   ghidra::str::ctor(local_40,(std::string *)(param_1 + 0x238));
   // [seh] local_8 = 4;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    pPVar4 = operator_new(0x418);
+    pPVar4 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = CONCAT31(local_8._1_3_,5);
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(pPVar4)) PresentationInterface();
@@ -3219,7 +3219,7 @@ bool ShipInterface::doCommerceBackToMenu(Ship * param_1, int param_2, int param_
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_00 = operator_new(300);
+    this_00 = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_00)) TradeEngine();
   }
@@ -3296,7 +3296,7 @@ bool ShipInterface::doCommerceTakeLoan(Ship * param_1, int param_2, int param_3,
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_00 = operator_new(300);
+    this_00 = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_00)) TradeEngine();
     // [seh] local_8 = 0xffffffff;
@@ -3385,7 +3385,7 @@ bool ShipInterface::doCommerceTakeContract(Ship * param_1, int param_2, int para
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    pTVar2 = operator_new(300);
+    pTVar2 = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar2)) TradeEngine();
   }
@@ -3406,7 +3406,7 @@ bool ShipInterface::doCommerceTakeContract(Ship * param_1, int param_2, int para
     uStack_30 = 0x4e29ca;
     (pSVar3)->playSound(param_1, SVar5, iVar6);
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      pTVar2 = operator_new(300);
+      pTVar2 = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar2)) TradeEngine();
       // [seh] local_8 = 0xffffffff;
@@ -3462,7 +3462,7 @@ bool ShipInterface::doCommerceDeliverContract(Ship * param_1, int param_2, int p
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    pTVar2 = operator_new(300);
+    pTVar2 = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar2)) TradeEngine();
   }
@@ -3470,7 +3470,7 @@ bool ShipInterface::doCommerceDeliverContract(Ship * param_1, int param_2, int p
   bVar1 = (ghidra::Singleton<void>::instance)->canDeliverContract();
   if (bVar1) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      pTVar2 = operator_new(300);
+      pTVar2 = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar2)) TradeEngine();
       // [seh] local_8 = 0xffffffff;
@@ -3531,7 +3531,7 @@ bool ShipInterface::doCommerceTakePassenger(Ship * param_1, int param_2, int par
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    pTVar5 = operator_new(300);
+    pTVar5 = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar5)) TradeEngine();
     in_ECX = extraout_ECX;
@@ -3551,12 +3551,12 @@ bool ShipInterface::doCommerceTakePassenger(Ship * param_1, int param_2, int par
     pSVar6 = ghidra::any_singleton();
     (pSVar6)->playSound(param_1, SVar10, iVar11);
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      pTVar5 = operator_new(300);
+      pTVar5 = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar5)) TradeEngine();
       // [seh] local_8 = 0xffffffff;
     }
-    pTVar5 = ghidra::Singleton<void>::instance;
+    pTVar5 = (TradeEngine *)ghidra::Singleton<void>::instance;
     iVar11 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x178);
     this_ = *(PassengerInstance **)
             (*(int *)(iVar11 + 0x408) + *(int *)((char *)ghidra::Singleton<void>::instance + 0xd8) * 4);
@@ -3583,7 +3583,7 @@ bool ShipInterface::doCommerceTakePassenger(Ship * param_1, int param_2, int par
       ghidra::str::assign((std::string *)&local_4c,"passengers_taken",0x10);
       // [seh] local_8 = 2;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        this_00 = operator_new(0x58);
+        this_00 = (Stats *)operator_new(0x58);
         // [seh] local_8 = CONCAT31(local_8._1_3_,3);
         Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
       }
@@ -3637,7 +3637,7 @@ bool ShipInterface::doCommerceTakeBounty(Ship * param_1, int param_2, int param_
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    pTVar2 = operator_new(300);
+    pTVar2 = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar2)) TradeEngine();
   }
@@ -3658,7 +3658,7 @@ bool ShipInterface::doCommerceTakeBounty(Ship * param_1, int param_2, int param_
     uStack_30 = 0x4e2f98;
     (pSVar3)->playSound(param_1, SVar5, iVar6);
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      pTVar2 = operator_new(300);
+      pTVar2 = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar2)) TradeEngine();
       // [seh] local_8 = 0xffffffff;
@@ -3842,13 +3842,13 @@ bool ShipInterface::doUndock(Ship * param_1, int param_2, int param_3, int param
   (this_00)->playSound(pSVar6, SVar7, iVar8);
   (param_1)->undock(false);
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    pPVar4 = operator_new(0x418);
+    pPVar4 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(pPVar4)) PresentationInterface();
     // [seh] local_8 = 0xffffffff;
   }
-  pPVar4 = ghidra::Singleton<void>::instance;
+  pPVar4 = (PresentationInterface *)ghidra::Singleton<void>::instance;
   local_14 = 0;
   iVar8 = *(int *)(*(int *)((char *)ghidra::Singleton<void>::instance + 0x2d4) + 0x90);
   if (*(int *)(*(int *)((char *)ghidra::Singleton<void>::instance + 0x2d4) + 0x94) - iVar8 >> 2 != 0) {
@@ -4488,7 +4488,7 @@ bool ShipInterface::doRequestDockingPermission(Ship * param_1, int param_2, int 
                    "Docking permission `^denied`7 for %s",pSVar4);
         return false;
       }
-      local_c[0] = operator_new(0xc);
+      local_c[0] = (MetaGameAction *)operator_new(0xc);
       in_ECX = (ghidra::vector *)((char *)this + 0x3c4);
       *(Ship **)local_c[0] = param_1;
       *(undefined4 *)(local_c[0] + 4) = 0;
@@ -5353,7 +5353,7 @@ bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int pa
     ghidra::str::assign(local_60,"sos_sent",8);
     // [seh] local_8 = 0;
     if (Singleton<Stats>::instance == (Stats *)0x0) {
-      local_14 = operator_new(0x58);
+      local_14 = (Stats *)operator_new(0x58);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       Singleton<Stats>::instance = (Stats *)new ((void *)(local_14)) Stats();
     }
@@ -6605,7 +6605,7 @@ bool ShipInterface::doJettisonAllCargo(Ship * param_1, int param_2, int param_3,
     ghidra::str::assign(local_6c,"cargo_jettisons",0xf);
     // [seh] local_8._0_1_ = 3;
     if (Singleton<Stats>::instance == (Stats *)0x0) {
-      local_28 = operator_new(0x58);
+      local_28 = (Stats *)operator_new(0x58);
       // [seh] local_8._0_1_ = 4;
       Singleton<Stats>::instance = (Stats *)new ((void *)(local_28)) Stats();
     }
@@ -6871,7 +6871,7 @@ bool ShipInterface::doRepairModulesAtDepot(Ship * param_1, int param_2, int para
       ghidra::Singleton<void>::instance = operator_new(1);
       this_ = extraout_ECX_00;
     }
-    pSVar2 = ghidra::Singleton<void>::instance;
+    pSVar2 = (ShipMechanics *)ghidra::Singleton<void>::instance;
     iVar11 = (this_)->moduleRepairCost(param_1);
     if (iVar11 <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c)) {
       if (pSVar2 == (ShipMechanics *)0x0) {
@@ -7005,7 +7005,7 @@ bool ShipInterface::doRearmAtDepot(Ship * param_1, int param_2, int param_3, int
     // [seh] local_8 = 0;
     if (ghidra::Singleton<void>::instance == (ShipMechanics *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(1);
-      local_14 = ghidra::Singleton<void>::instance;
+      local_14 = (ShipMechanics *)ghidra::Singleton<void>::instance;
     }
     // [seh] local_8 = 0xffffffff;
     if (0xf < local_18) {
@@ -7029,7 +7029,7 @@ bool ShipInterface::doRearmAtDepot(Ship * param_1, int param_2, int param_3, int
       // [seh] local_8 = 1;
       if (ghidra::Singleton<void>::instance == (ShipMechanics *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(1);
-        local_14 = ghidra::Singleton<void>::instance;
+        local_14 = (ShipMechanics *)ghidra::Singleton<void>::instance;
       }
       // [seh] local_8 = 2;
       if ((param_1 != (Ship *)0x0) && (*(int *)(param_1 + 0x40) != 0)) {
@@ -9120,7 +9120,7 @@ bool ShipInterface::doMechanicBuyArmament(Ship * param_1, int param_2, int param
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    pTVar5 = operator_new(300);
+    pTVar5 = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar5)) TradeEngine();
   }
@@ -9128,7 +9128,7 @@ bool ShipInterface::doMechanicBuyArmament(Ship * param_1, int param_2, int param
   bVar4 = (ghidra::Singleton<void>::instance)->canBuyArmament(param_1, param_2);
   if (bVar4) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      pTVar5 = operator_new(300);
+      pTVar5 = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 1;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar5)) TradeEngine();
       // [seh] local_8 = 0xffffffff;
@@ -9207,7 +9207,7 @@ bool ShipInterface::doMechanicSellArmament(Ship * param_1, int param_2, int para
   // [seh] undefined *puStack_c;
   TradeEngine *local_8;
   
-  pTVar4 = ghidra::Singleton<void>::instance;
+  pTVar4 = (TradeEngine *)ghidra::Singleton<void>::instance;
   // [seh] local_8 = (TradeEngine *)0xffffffff;
   // [seh] puStack_c = &DAT_005c09e4;
   // [seh] local_10 = ExceptionList;
@@ -9218,7 +9218,7 @@ bool ShipInterface::doMechanicSellArmament(Ship * param_1, int param_2, int para
     // [seh] local_8 = pTVar4;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
-  pTVar4 = ghidra::Singleton<void>::instance;
+  pTVar4 = (TradeEngine *)ghidra::Singleton<void>::instance;
   // [seh] local_8 = (TradeEngine *)0xffffffff;
   if ((((param_1 != (Ship *)0x0) && (*(int *)((char *)ghidra::Singleton<void>::instance + 0x10c) == 4)) &&
       (*(int *)((char *)ghidra::Singleton<void>::instance + 0xf4) != -1)) &&
@@ -9228,7 +9228,7 @@ bool ShipInterface::doMechanicSellArmament(Ship * param_1, int param_2, int para
        (*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x3c + *(int *)(pTVar4 + 0xf4) * 4) !=
         0)) {
       if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-        pTVar4 = operator_new(300);
+        pTVar4 = (TradeEngine *)operator_new(300);
         // [seh] local_8 = (TradeEngine *)0x1;
         ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar4)) TradeEngine();
         // [seh] local_8 = (TradeEngine *)0xffffffff;
@@ -9407,12 +9407,12 @@ bool ShipInterface::doQuitToMenu(Ship * param_1, int param_2, int param_3, int p
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    pPVar1 = operator_new(0x418);
+    pPVar1 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(pPVar1)) PresentationInterface();
   }
-  pPVar1 = ghidra::Singleton<void>::instance;
+  pPVar1 = (PresentationInterface *)ghidra::Singleton<void>::instance;
   if (0.0 <= *(float *)((char *)ghidra::Singleton<void>::instance + 0x2ac)) {
     // [seh] ExceptionList = local_10;
     return false;
@@ -9478,7 +9478,7 @@ bool ShipInterface::doRoomLeft(Ship * param_1, int param_2, int param_3, int par
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    pPVar2 = operator_new(0x418);
+    pPVar2 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(pPVar2)) PresentationInterface();
@@ -9487,7 +9487,7 @@ bool ShipInterface::doRoomLeft(Ship * param_1, int param_2, int param_3, int par
   bVar1 = (ghidra::Singleton<void>::instance)->hasForcedConversationPending();
   if (!bVar1) {
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-      pPVar2 = operator_new(0x418);
+      pPVar2 = (PresentationInterface *)operator_new(0x418);
       // [seh] local_8 = 1;
       ghidra::Singleton<void>::instance =
            (PresentationInterface *)new ((void *)(pPVar2)) PresentationInterface();
@@ -9515,7 +9515,7 @@ bool ShipInterface::doRoomRight(Ship * param_1, int param_2, int param_3, int pa
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    pPVar2 = operator_new(0x418);
+    pPVar2 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(pPVar2)) PresentationInterface();
@@ -9524,7 +9524,7 @@ bool ShipInterface::doRoomRight(Ship * param_1, int param_2, int param_3, int pa
   bVar1 = (ghidra::Singleton<void>::instance)->hasForcedConversationPending();
   if (!bVar1) {
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-      pPVar2 = operator_new(0x418);
+      pPVar2 = (PresentationInterface *)operator_new(0x418);
       // [seh] local_8 = 1;
       ghidra::Singleton<void>::instance =
            (PresentationInterface *)new ((void *)(pPVar2)) PresentationInterface();

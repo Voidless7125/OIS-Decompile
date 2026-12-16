@@ -77,7 +77,7 @@ bool BankAccount::addTransaction(undefined4 param_1, int param_2, void * param_4
       ghidra::str::assign(local_9c,"money_spent",0xb);
       local_14._0_1_ = 5;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        local_54 = operator_new(0x58);
+        local_54 = (Stats *)operator_new(0x58);
         local_14._0_1_ = 6;
         Singleton<Stats>::instance = (Stats *)new ((void *)(local_54)) Stats();
       }
@@ -99,7 +99,7 @@ bool BankAccount::addTransaction(undefined4 param_1, int param_2, void * param_4
       ghidra::str::assign(local_9c,"money_made",10);
       local_14._0_1_ = 1;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        local_54 = operator_new(0x58);
+        local_54 = (Stats *)operator_new(0x58);
         local_14._0_1_ = 2;
         Singleton<Stats>::instance = (Stats *)new ((void *)(local_54)) Stats();
       }

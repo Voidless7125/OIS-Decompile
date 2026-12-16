@@ -44,7 +44,7 @@ Pather::Pather()
   uVar8 = 0;
   if (iVar7 != 0) {
     do {
-      local_18 = operator_new(0x18);
+      local_18 = (MetaGameAction *)operator_new(0x18);
       *(undefined4 *)local_18 = 0;
       *(undefined4 *)(local_18 + 4) = 0;
       *(undefined4 *)(local_18 + 8) = 0;
@@ -100,7 +100,7 @@ Pather::Pather()
   uVar8 = 0;
   if (iVar7 != 0) {
     do {
-      local_18 = operator_new(0x18);
+      local_18 = (MetaGameAction *)operator_new(0x18);
       *(undefined4 *)local_18 = 0;
       *(undefined4 *)(local_18 + 4) = 0;
       *(undefined4 *)(local_18 + 8) = 0;
@@ -202,7 +202,7 @@ LAB_00591700:
       pPVar2 = Singleton<Pather>::instance;
       if (*(int *)((char *)this + 0x70) == 0) {
         if (Singleton<Pather>::instance == (Pather *)0x0) {
-          local_24 = operator_new(0x98);
+          local_24 = (Pather *)operator_new(0x98);
           // [seh] local_8 = 0;
           Singleton<Pather>::instance = (Pather *)Pather(local_24);
           // [seh] local_8 = 0xffffffff;
@@ -210,7 +210,7 @@ LAB_00591700:
         debugPrint("DETAIL","Allocating %lu space for states",
                    *(int *)(Singleton<Pather>::instance + 0x74) << 2,uVar1);
         if (Singleton<Pather>::instance == (Pather *)0x0) {
-          local_28 = operator_new(0x98);
+          local_28 = (Pather *)operator_new(0x98);
           // [seh] local_8 = 1;
           Singleton<Pather>::instance = (Pather *)Pather(local_28);
           // [seh] local_8 = 0xffffffff;
@@ -225,7 +225,7 @@ LAB_00591700:
         iVar8 = 0;
         while( true ) {
           if (pPVar2 == (Pather *)0x0) {
-            local_2c = operator_new(0x98);
+            local_2c = (Pather *)operator_new(0x98);
             // [seh] local_8 = 2;
             pPVar2 = (Pather *)Pather(local_2c);
             // [seh] local_8 = 0xffffffff;
@@ -242,7 +242,7 @@ LAB_00591700:
       *(int *)((char *)this + 0x50) = local_14;
       *(PathNode **)((char *)this + 0x5c) = local_20;
       if (pPVar2 == (Pather *)0x0) {
-        local_30 = operator_new(0x98);
+        local_30 = (Pather *)operator_new(0x98);
         // [seh] local_8 = 3;
         pPVar2 = (Pather *)Pather(local_30);
         // [seh] local_8 = 0xffffffff;
@@ -328,7 +328,7 @@ void Pather::resetSector()
     pPVar2 = Singleton<Pather>::instance;
     while( true ) {
       if (pPVar2 == (Pather *)0x0) {
-        pPVar2 = operator_new(0x98);
+        pPVar2 = (Pather *)operator_new(0x98);
         // [seh] local_8 = 0;
         pPVar2 = (Pather *)Pather(pPVar2);
         // [seh] local_8 = 0xffffffff;
@@ -513,7 +513,7 @@ LAB_00591c61:
         if (bVar4) {
           if (-1 < iVar10) {
             if (pPVar9 == (Pather *)0x0) {
-              local_38 = operator_new(0x98);
+              local_38 = (Pather *)operator_new(0x98);
               // [seh] local_8 = 0;
               pPVar9 = (Pather *)Pather(local_38);
               // [seh] local_8 = 0xffffffff;
@@ -606,7 +606,7 @@ switchD_00591d95_caseD_3:
           local_24 = (MetaGameAction *)(*(float *)(*(int *)(param_1 + 0x10) + 8) + fVar20);
           if (-1 < iVar10) {
             if (pPVar9 == (Pather *)0x0) {
-              local_3c = operator_new(0x98);
+              local_3c = (Pather *)operator_new(0x98);
               // [seh] local_8 = 1;
               pPVar9 = (Pather *)Pather(local_3c);
               // [seh] local_8 = 0xffffffff;

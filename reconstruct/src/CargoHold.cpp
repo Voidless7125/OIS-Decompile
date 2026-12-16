@@ -154,7 +154,7 @@ void CargoHold::configureSlots(int param_1, int param_2)
   iVar2 = 0;
   do {
     if (iVar2 < param_1) {
-      puVar1 = operator_new(0xc);
+      puVar1 = (undefined2 *)operator_new(0xc);
       *(undefined4 *)(puVar1 + 2) = 0xffffffff;
       *(undefined4 *)(puVar1 + 4) = 0;
       *puVar1 = 0;
@@ -497,7 +497,7 @@ bool CargoHold::addPod(int param_1)
   }
 LAB_00507820:
   if (*(int *)(this + param_1 * 4 + 0xc) == 0) {
-    puVar1 = operator_new(0xc);
+    puVar1 = (undefined2 *)operator_new(0xc);
     *(undefined4 *)(puVar1 + 2) = 0xffffffff;
     *(undefined4 *)(puVar1 + 4) = 0;
     *puVar1 = 0;

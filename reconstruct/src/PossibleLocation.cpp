@@ -58,7 +58,7 @@ PossibleLocation::PossibleLocation(void * param_2)
     if (2 < (uint)((local_20 - (int)local_24) / 0x18)) {
       iVar6 = 0x30;
       do {
-        pRVar3 = operator_new(0x40);
+        pRVar3 = (Requirement *)operator_new(0x40);
         // [seh] local_8 = 4;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffffa8,(std::string *)(local_24 + iVar6));

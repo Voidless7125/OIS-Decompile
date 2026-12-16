@@ -25,7 +25,7 @@ TradeItemInstance * V11::readTradeItem(_iobuf * param_1)
   uint local_c;
   
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
-  piVar4 = operator_new(0x34);
+  piVar4 = (int *)operator_new(0x34);
   *piVar4 = 0;
   piVar4[1] = 0;
   piVar4[2] = 0;
@@ -71,7 +71,7 @@ TradeItemInstance * V11::readTradeItem(_iobuf * param_1)
   fread(piVar4 + 2,4,1,in_ECX);
   fread(piVar4 + 3,4,1,in_ECX);
   if (*piVar4 == 0) {
-    puVar6 = operator_new(0x2c);
+    puVar6 = (undefined4 *)operator_new(0x2c);
     *puVar6 = 0;
     puVar6[1] = 0;
     puVar6[2] = 0;
@@ -144,7 +144,7 @@ Contract * V11::readContract(_iobuf * param_1)
   // [cookie] p_Var5 = (_iobuf *)(___security_cookie ^ (uint)&stack0xfffffff0);
   // [seh] ExceptionList = &local_1c;
   local_24 = p_Var5;
-  pbVar6 = operator_new(0x5c);
+  pbVar6 = (std::string *)operator_new(0x5c);
   pwVar11 = (word *)(pbVar6 + 0x38);
   *(undefined4 *)(pbVar6 + 0x10) = 0;
   *(undefined4 *)(pbVar6 + 0x14) = 0xf;
@@ -236,7 +236,7 @@ Contract * V11::readContract(_iobuf * param_1)
     }
     operator_delete(pvVar13,pnVar14);
   }
-  puVar10 = operator_new(0x48);
+  puVar10 = (undefined1 *)operator_new(0x48);
   *(undefined4 *)(puVar10 + 0x10) = 0;
   *(undefined4 *)(puVar10 + 0x14) = 0xf;
   *puVar10 = 0;
@@ -387,7 +387,7 @@ void V11::loadPassenger(_iobuf * param_1)
     }
   }
   else {
-    local_5c = operator_new(0x58);
+    local_5c = (Passenger *)operator_new(0x58);
     this_00 = (word *)new ((void *)(local_5c)) Passenger();
     pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
     if (this_00 != pwVar4) {
@@ -445,7 +445,7 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    local_5c = operator_new(0x94);
+    local_5c = (Passenger *)operator_new(0x94);
     local_14 = 0;
     uVar5 = new ((void *)((PassengerInstance *)local_5c)) PassengerInstance((Passenger *)this_00)
     ;
@@ -656,7 +656,7 @@ CargoHold * V11::readCargo(_iobuf * param_1)
   char local_5;
   
   local_18 = in_ECX;
-  local_10 = operator_new(0x50);
+  local_10 = (CargoHold *)operator_new(0x50);
   *(undefined4 *)(local_10 + 4) = 0x18;
   local_c = local_10 + 0x44;
   pCVar7 = local_10 + 0xc;
@@ -694,7 +694,7 @@ CargoHold * V11::readCargo(_iobuf * param_1)
     do {
       local_1c = -1;
       fread(&local_1c,4,1,_File);
-      local_30 = operator_new(8);
+      local_30 = (AnimationFrames *)operator_new(8);
       pGVar2 = g_gameData;
       *(undefined4 *)local_30 = 0x42c80000;
       local_2c = *(int *)(pGVar2 + 4) - *(int *)pGVar2 >> 2;
@@ -888,7 +888,7 @@ void V11::loadShips(_iobuf * param_1)
 LAB_004c8839:
   *(int **)(g_gameData + 0xd8) = piVar13;
   if (Singleton<Pather>::instance == (Pather *)0x0) {
-    local_78 = operator_new(0x98);
+    local_78 = (ghidra::vector *)operator_new(0x98);
     // [seh] local_8._0_1_ = 6;
     Singleton<Pather>::instance = (Pather *)new ((void *)((Pather *)local_78)) Pather();
     // [seh] local_8._0_1_ = 2;
@@ -915,7 +915,7 @@ LAB_004c8839:
   if (0 < local_94) {
     local_78 = (ghidra::vector *)(pSVar5 + 0x228);
     do {
-      pCVar6 = operator_new(0x28);
+      pCVar6 = (ConsoleDamage *)operator_new(0x28);
       // [seh] local_8._0_1_ = 7;
       local_78 = (ghidra::vector *)pCVar6;
       SaveHandler::readLengthString(p_Var23);
@@ -1013,7 +1013,7 @@ LAB_004c8839:
                 ((std::string *)&stack0xffffff20,(std::string *)local_2c);
       // [seh] local_8._0_1_ = 9;
       if (ghidra::Singleton<void>::instance == (FlagManager *)0x0) {
-        local_78 = operator_new(0x30);
+        local_78 = (ghidra::vector *)operator_new(0x30);
         *(undefined4 *)local_78 = 0;
         *(undefined4 *)(local_78 + 4) = 0;
         *(undefined4 *)(local_78 + 8) = 0;
@@ -1420,7 +1420,7 @@ LAB_004ca070:
           fread(_DstBuf,4,1,in_ECX);
           pSVar11 = V12::readShipModule(_DstBuf);
           pSStack_144 = (ShipClass *)0x4c99c0;
-          local_bc = operator_new(0xc);
+          local_bc = (Contract *)operator_new(0xc);
           pSVar8 = local_d4;
           *(ShipModule **)local_bc = pSVar11;
           *(undefined4 *)(local_bc + 4) = local_e8;
@@ -1467,7 +1467,7 @@ LAB_004ca070:
           fread(&local_f8,4,1,in_ECX);
           fread(&local_f4,4,1,in_ECX);
           pSStack_144 = (ShipClass *)0x4c9b27;
-          puVar12 = operator_new(8);
+          puVar12 = (undefined4 *)operator_new(8);
           pGVar5 = g_gameData;
           local_bc = (Contract *)local_ec;
           *puVar12 = 0x42c80000;
@@ -1490,7 +1490,7 @@ LAB_004ca070:
 LAB_004c9b7d:
           puVar12[1] = uVar13;
           local_f0 = puVar12;
-          local_bc = operator_new(8);
+          local_bc = (Contract *)operator_new(8);
           pSVar8 = local_d4;
           *(undefined4 **)local_bc = puVar12;
           *(undefined4 *)(local_bc + 4) = local_f4;
@@ -1524,7 +1524,7 @@ LAB_004c9b7d:
           local_14 = 4;
           SaveHandler::readLengthString(p_Var6);
           local_14 = 5;
-          pSVar8 = operator_new(0x388);
+          pSVar8 = (Ship *)operator_new(0x388);
           local_bc = (Contract *)&stack0xfffffedc;
           local_14 = 6;
           ghidra::str::ctor

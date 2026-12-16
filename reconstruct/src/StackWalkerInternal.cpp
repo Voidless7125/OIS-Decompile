@@ -203,8 +203,8 @@ int StackWalkerInternal::GetModuleListPSAPI(void * param_1)
     if ((((local_14 != (FARPROC)0x0) && (local_18 != (FARPROC)0x0)) && (local_1c != (FARPROC)0x0))
        && (local_28 != (FARPROC)0x0)) {
       local_c = malloc(0x1fa0);
-      local_8 = malloc(0x1fa0);
-      local_10 = malloc(0x1fa0);
+      local_8 = (char *)malloc(0x1fa0);
+      local_10 = (char *)malloc(0x1fa0);
       _Memory = local_8;
       if ((((local_c != (void *)0x0) && (local_8 != (char *)0x0)) &&
           ((local_10 != (char *)0x0 &&
@@ -260,7 +260,7 @@ int StackWalkerInternal::GetModuleInfo(void * param_1, __uint64 param_2, IMAGEHL
   memset(param_2._4_4_,0,0x688);
   if (*(int *)((char *)this + 0x20) != 0) {
     *param_2._4_4_ = 0x688;
-    _Memory = malloc(0x1000);
+    _Memory = (undefined4 *)malloc(0x1000);
     if (_Memory == (undefined4 *)0x0) {
       SetLastError(8);
       return 0;

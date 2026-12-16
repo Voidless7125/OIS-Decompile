@@ -1223,7 +1223,7 @@ bool UI_Sheet::keyUp(KeyCode param_1)
   }
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (InputConfiguration *)0x0) {
-    pIVar2 = operator_new(0x24);
+    pIVar2 = (InputConfiguration *)operator_new(0x24);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (InputConfiguration *)new ((void *)(pIVar2)) InputConfiguration();
   }

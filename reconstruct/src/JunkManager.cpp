@@ -454,7 +454,7 @@ LAB_004a93ad:
                 if (0.0 < *(float *)(local_18 + 0x30)) {
                   *(float *)(local_18 + 0x40) = *(float *)(local_18 + 0x30);
                 }
-                local_54 = operator_new(8);
+                local_54 = (AnimationFrames *)operator_new(8);
                 *(SyntheticObject **)local_54 = local_2c;
                 *(Sector **)(local_54 + 4) = param_1;
                 ppAVar1 = *(AnimationFrames ***)(local_3c + 0x10);

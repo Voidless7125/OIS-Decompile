@@ -81,7 +81,7 @@ bool AppDelegate::applicationDidFinishLaunching()
   this_00 = cocos2d::Director::getInstance();
   this_01 = Singleton<ModManager>::instance;
   if (Singleton<ModManager>::instance == (ModManager *)0x0) {
-    this_01 = operator_new(0xc);
+    this_01 = (ModManager *)operator_new(0xc);
     Singleton<ModManager>::instance = this_01;
     *(undefined4 *)this_01 = 0;
     *(undefined4 *)(this_01 + 4) = 0;
@@ -128,7 +128,7 @@ bool AppDelegate::applicationDidFinishLaunching()
   }
   debugPrint("DETAIL","Steam initialised.");
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    this_02 = operator_new(0x58);
+    this_02 = (Stats *)operator_new(0x58);
     local_64 = (double)CONCAT44(this_02,(undefined4)local_64);
     // [seh] local_8 = 1;
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_02)) Stats();
@@ -253,7 +253,7 @@ bool AppDelegate::applicationDidFinishLaunching()
     (this_00)->setAnimationInterval(0.016666668);
     (this_05)->createWorld();
     pSVar8 = cocos2d::Scene::create();
-    this_04 = operator_new(0x298,&std::nothrow);
+    this_04 = (Layer *)operator_new(0x298,&std::nothrow);
     local_64 = (double)CONCAT44(this_04,(undefined4)local_64);
     // [seh] local_8._0_1_ = 6;
     if (this_04 == (Layer *)0x0) {
@@ -334,7 +334,7 @@ void AppDelegate::applicationWillClose()
     }
   }
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    this_ = operator_new(0x418);
+    this_ = (decltype(this))operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)
@@ -363,7 +363,7 @@ void AppDelegate::applicationWillEnterForeground()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if ((g_hasLoaded) && (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0)) {
-    this_00 = operator_new(0x418);
+    this_00 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(this_00)) PresentationInterface();

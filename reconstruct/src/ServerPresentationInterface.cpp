@@ -613,7 +613,7 @@ void ServerPresentationInterface::configureMenus()
     } while (uVar9 < (uint)(*(int *)((char *)this + 0x2e4) - iVar10 >> 2));
   }
   *(int *)(local_14 + 0x2e4) = iVar10;
-  pSVar4 = operator_new(0x28);
+  pSVar4 = (ServerMenu *)operator_new(0x28);
   // [seh] local_8 = 0;
   local_60 = 0;
   local_70[0] = (std::string)0x0;
@@ -624,7 +624,7 @@ void ServerPresentationInterface::configureMenus()
   // [seh] local_8 = 0xffffffff;
   local_1c = pAVar5;
   local_18 = pAVar5;
-  pSVar6 = operator_new(0x78);
+  pSVar6 = (ServerMenuItem *)operator_new(0x78);
   local_20 = (AnimationFrames *)&local_80;
   uStack_84 = 1;
   local_88 = (undefined1 *)0x0;
@@ -648,7 +648,7 @@ void ServerPresentationInterface::configureMenus()
     *ppAVar2 = local_20;
     *(int *)(pAVar5 + 0x20) = *(int *)(pAVar5 + 0x20) + 4;
   }
-  pSVar6 = operator_new(0x78);
+  pSVar6 = (ServerMenuItem *)operator_new(0x78);
   uStack_84 = 2;
   local_28 = (ServerMenu *)local_ac;
   local_88 = (undefined1 *)0x0;
@@ -670,7 +670,7 @@ void ServerPresentationInterface::configureMenus()
     *ppAVar2 = local_20;
     *(int *)(pAVar5 + 0x20) = *(int *)(pAVar5 + 0x20) + 4;
   }
-  pSVar6 = operator_new(0x78);
+  pSVar6 = (ServerMenuItem *)operator_new(0x78);
   uStack_84 = 0xffffffff;
   local_28 = (ServerMenu *)local_ac;
   local_88 = (undefined1 *)local_ac;
@@ -696,7 +696,7 @@ void ServerPresentationInterface::configureMenus()
     *ppAVar2 = local_20;
     *(int *)(pAVar5 + 0x20) = *(int *)(pAVar5 + 0x20) + 4;
   }
-  pSVar6 = operator_new(0x78);
+  pSVar6 = (ServerMenuItem *)operator_new(0x78);
   uStack_84 = 0xffffffff;
   local_28 = (ServerMenu *)local_ac;
   local_88 = (undefined1 *)local_ac;
@@ -731,7 +731,7 @@ void ServerPresentationInterface::configureMenus()
     *ppAVar2 = local_1c;
     *(int *)((char *)this + 0x2e4) = *(int *)((char *)this + 0x2e4) + 4;
   }
-  pSVar4 = operator_new(0x28);
+  pSVar4 = (ServerMenu *)operator_new(0x28);
   // [seh] local_8 = 0xd;
   local_60 = 0;
   local_70[0] = (std::string)0x0;
@@ -748,7 +748,7 @@ void ServerPresentationInterface::configureMenus()
     do {
       iVar10 = *(int *)(uVar9 * 4 + *(int *)pGVar8);
       if ((*(int *)(iVar10 + 0x6c) == 3) && (*(int *)(iVar10 + 0x68) != 0)) {
-        pSVar6 = operator_new(0x78);
+        pSVar6 = (ServerMenuItem *)operator_new(0x78);
         local_80 = std::_Func_impl_no_alloc<>::vftable;
         local_70[0] = local_3c;
         local_6c = pSVar3;
@@ -784,7 +784,7 @@ void ServerPresentationInterface::configureMenus()
       this_01 = local_24;
     } while (uVar9 < (uint)(*(int *)(g_gameData + 100) - *(int *)pGVar8 >> 2));
   }
-  pSVar6 = operator_new(0x78);
+  pSVar6 = (ServerMenuItem *)operator_new(0x78);
   uStack_84 = 0;
   local_88 = (undefined1 *)0x0;
   // [seh] local_8._0_1_ = 0x13;
@@ -815,7 +815,7 @@ void ServerPresentationInterface::configureMenus()
     *ppAVar2 = local_20;
     *(int *)(this_01 + 4) = *(int *)(this_01 + 4) + 4;
   }
-  pSVar4 = operator_new(0x28);
+  pSVar4 = (ServerMenu *)operator_new(0x28);
   // [seh] local_8 = 0x14;
   local_60 = 0;
   local_70[0] = (std::string)0x0;
@@ -828,7 +828,7 @@ void ServerPresentationInterface::configureMenus()
   local_1c = pAVar5;
   local_18 = pAVar5;
   do {
-    local_20 = operator_new(0x78);
+    local_20 = (AnimationFrames *)operator_new(0x78);
     local_80 = std::_Func_impl_no_alloc<>::vftable;
     local_70[0] = local_3c;
     local_6c = pSVar3;
@@ -866,7 +866,7 @@ void ServerPresentationInterface::configureMenus()
     }
     iVar10 = iVar10 + 1;
   } while (iVar10 < 4);
-  pSVar6 = operator_new(0x78);
+  pSVar6 = (ServerMenuItem *)operator_new(0x78);
   uStack_84 = 0;
   local_88 = (undefined1 *)0x0;
   // [seh] local_8._0_1_ = 0x1a;
@@ -1038,7 +1038,7 @@ void ServerPresentationInterface::quit(int param_1)
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    this_ = operator_new(0x418);
+    this_ = (decltype(this))operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)

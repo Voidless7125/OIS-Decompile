@@ -118,7 +118,7 @@ void ButtonElement::render(int param_1, ghidra::vector * param_2, ghidra::vector
   this_01 = (Texture2D *)(**(code **)(*(int *)(pAVar4 + 0x278) + 0xc))();
   p_Var5 = this_0065d534;
   if (this_0065d534 == (_TexParams *)0x0) {
-    p_Var5 = operator_new(0x10);
+    p_Var5 = (_TexParams *)operator_new(0x10);
     this_0065d534 = p_Var5;
     *(undefined4 *)(p_Var5 + 4) = 0x2600;
     *(undefined4 *)p_Var5 = 0x2600;

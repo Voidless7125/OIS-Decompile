@@ -50,14 +50,14 @@ UI_Menu::UI_Menu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   *(undefined4 *)((char *)this + 0x468) = 0;
   *(undefined4 *)((char *)this + 0x46c) = 0;
   *(undefined4 *)((char *)this + 0x470) = 0;
-  pMVar3 = ghidra::Singleton<void>::instance;
+  pMVar3 = (MenuManager *)ghidra::Singleton<void>::instance;
   // [seh] local_8 = 5;
   *(undefined4 *)((char *)this + 0x474) = 0;
   ((char *)this)[0x284] = (byte)0x1;
   ((char *)this)[0x286] = (byte)0x1;
   param_2[0xb0] = (byte)0x1;
   if (pMVar3 == (MenuManager *)0x0) {
-    pMVar3 = operator_new(0x10);
+    pMVar3 = (MenuManager *)operator_new(0x10);
     ghidra::Singleton<void>::instance = pMVar3;
     *(int *)pMVar3 = 0;
     *(int *)(pMVar3 + 4) = 0;
@@ -67,7 +67,7 @@ UI_Menu::UI_Menu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   }
   pMVar4 = pMVar3;
   if (pMVar3 == (MenuManager *)0x0) {
-    pMVar4 = operator_new(0x10);
+    pMVar4 = (MenuManager *)operator_new(0x10);
     ghidra::Singleton<void>::instance = pMVar4;
     *(int *)pMVar4 = 0;
     *(int *)(pMVar4 + 4) = 0;
@@ -818,7 +818,7 @@ void UI_Menu::runTrigger(void * param_2)
   bVar3 = ghidra::lib::_Traits_equal___x28_x29("quit",4,(char *)pSVar4,unaff_EDI);
   if (bVar3) {
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-      local_14 = operator_new(0x418);
+      local_14 = (PresentationInterface *)operator_new(0x418);
       // [seh] local_8._0_1_ = 2;
       ghidra::Singleton<void>::instance =
            (PresentationInterface *)new ((void *)(local_14)) PresentationInterface();
@@ -1256,7 +1256,7 @@ void UI_Menu::changedMenu()
       if ((*(int *)((char *)this + 0x434) == -1) ||
          ((*(int *)((char *)this + 0x42c) <= (int)local_5c &&
           ((int)local_5c < *(int *)((char *)this + 0x434) + *(int *)((char *)this + 0x42c))))) {
-        pBVar7 = operator_new(0x3c);
+        pBVar7 = (ButtonElement *)operator_new(0x3c);
         // [seh] local_8 = 0;
         local_54 = pBVar7;
         ghidra::str::ctor(abStack_94,(std::string *)(local_50 + 4));
@@ -1295,7 +1295,7 @@ void UI_Menu::changedMenu()
     iVar15 = *(int *)((char *)this + 0x434);
   }
   if (iVar15 != -1) {
-    pBVar7 = operator_new(0x3c);
+    pBVar7 = (ButtonElement *)operator_new(0x3c);
     // [seh] local_8 = 1;
     abStack_94[0] = (std::string)0x0;
     local_54 = pBVar7;
@@ -1324,7 +1324,7 @@ void UI_Menu::changedMenu()
       *ppAVar3 = pAVar14;
       *(int *)((char *)this + 0x46c) = *(int *)((char *)this + 0x46c) + 4;
     }
-    pBVar7 = operator_new(0x3c);
+    pBVar7 = (ButtonElement *)operator_new(0x3c);
     // [seh] local_8 = 2;
     abStack_94[0] = (std::string)0x0;
     local_54 = pBVar7;
@@ -1383,7 +1383,7 @@ void UI_Menu::changedMenu()
         iVar15 = 1;
       }
     }
-    pBVar7 = operator_new(0x3c);
+    pBVar7 = (ButtonElement *)operator_new(0x3c);
     // [seh] local_8._0_1_ = 4;
     local_54 = pBVar7;
     ghidra::str::ctor(abStack_94,(std::string *)local_2c);
@@ -1434,7 +1434,7 @@ LAB_00571376:
                 ((std::string *)&stack0xffffff68,(std::string *)local_44);
       // [seh] local_8._0_1_ = 6;
       if (ghidra::Singleton<void>::instance == (FlagManager *)0x0) {
-        pAVar10 = operator_new(0x30);
+        pAVar10 = (AnimationFrames *)operator_new(0x30);
         *(undefined4 *)pAVar10 = 0;
         *(undefined4 *)(pAVar10 + 4) = 0;
         *(undefined4 *)(pAVar10 + 8) = 0;

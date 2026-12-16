@@ -210,7 +210,7 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   *(undefined4 *)((char *)this + 0x1ec) = 0;
   *(undefined4 *)((char *)this + 0x1f0) = 0;
   *(undefined4 *)((char *)this + 500) = 0;
-  puVar6 = operator_new(0x50);
+  puVar6 = (undefined1 *)operator_new(0x50);
   *puVar6 = 0;
   *(undefined4 *)(puVar6 + 4) = 0x18;
   *(undefined4 *)(puVar6 + 0x44) = 0;
@@ -333,7 +333,7 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
     }
     ghidra::str::assign((std::string *)((char *)this + 0x238),(char *)pbVar9,in_stack_00000034);
   }
-  puVar7 = operator_new(0x4c);
+  puVar7 = (undefined4 *)operator_new(0x4c);
   *puVar7 = 0;
   puVar7[1] = 0;
   puVar7[2] = 0;
@@ -378,7 +378,7 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   setDefaultEMCONSettings(this);
   (*(CargoHold **)((char *)this + 0x1f8))->configureSlots(*(int *)(*(int *)((char *)this + 0x254) + 0xe8),
              *(int *)(*(int *)((char *)this + 0x254) + 0xe4));
-  puVar7 = operator_new(0x60);
+  puVar7 = (undefined4 *)operator_new(0x60);
   *puVar7 = this;
   puVar7[1] = 0;
   puVar7[2] = 0;
@@ -802,7 +802,7 @@ void Ship::initialiseBehaviour(CraftPurpose param_1, int param_2, int param_3)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  this_00 = operator_new(0x164);
+  this_00 = (ShipBehaviour *)operator_new(0x164);
   if (param_2 < 4) {
     // [seh] local_8 = 1;
     iVar4 = new ((void *)(this_00)) ShipBehaviour(this, param_1);
@@ -974,7 +974,7 @@ void Ship::setFullFog()
   uVar2 = 0;
   if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
     do {
-      this_00 = operator_new(0x300);
+      this_00 = (FogInstance *)operator_new(0x300);
       memset(this_00,0,0x300);
       // [seh] local_8 = 0;
       _eh_vector_constructor_iterator_
@@ -1845,7 +1845,7 @@ void Ship::setSector(int param_1)
       strUsingArgs(acStack_60,"visited_sector_%d");
       // [seh] local_8 = 0;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        local_1c = operator_new(0x58);
+        local_1c = (Stats *)operator_new(0x58);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
         Singleton<Stats>::instance = (Stats *)new ((void *)(local_1c)) Stats();
       }
@@ -2986,7 +2986,7 @@ LAB_0050de85:
                 if (*(char *)(*(int *)(pSVar16 + 0x40) + 0x34) != '\0') {
                   local_44 = &DAT_3f800000;
                 }
-                local_70 = operator_new(0x138);
+                local_70 = (SensorData *)operator_new(0x138);
                 // [seh] local_8 = 2;
                 iVar6 = *(int *)((char *)this_ + 0x220);
                 *(int *)((char *)this_ + 0x220) = iVar6 + 1;
@@ -3503,7 +3503,7 @@ LAB_0050ec75:
                                                         (int)fVar23 * 4) + 0x44));
             if (local_30 == (UIText *)0x0) {
               debugPrint("GAME","%s: detected synthetic object \'%s\' for the first time");
-              local_74 = operator_new(0x138);
+              local_74 = (SensorData *)operator_new(0x138);
               // [seh] local_8 = 0x18;
               iVar6 = *(int *)((char *)this_ + 0x220);
               *(int *)((char *)this_ + 0x220) = iVar6 + 1;
@@ -3798,7 +3798,7 @@ LAB_0050ec75:
                fVar23 <= (float)(int)dVar25)) {
               local_30 = (UIText *)getSensorDataForShipID(this_,*(int *)(local_50 + 0x250));
               if (local_30 == (UIText *)0x0) {
-                pSVar15 = operator_new(0x138);
+                pSVar15 = (SensorData *)operator_new(0x138);
                 // [seh] local_8 = 0x2f;
                 local_74 = pSVar15;
                 iVar6 = getNextSensorID(this_);
@@ -4177,7 +4177,7 @@ int Ship::addWeapon(WeaponClass * param_1, int param_2)
     // [seh] ExceptionList = local_10;
     return -1;
   }
-  pWVar3 = operator_new(0x428);
+  pWVar3 = (Weapon *)operator_new(0x428);
   // [seh] local_8 = 0;
   this_02 = (Ship *)new ((void *)(pWVar3)) Weapon(this, param_1);
   // [seh] local_8 = 0xffffffff;
@@ -5390,7 +5390,7 @@ void Ship::damageConsole()
   this_00 = (PresentationInterface *)this;
   local_14 = pcVar5;
   if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-    local_30 = operator_new(0x418);
+    local_30 = (PresentationInterface *)operator_new(0x418);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance =
          (PresentationInterface *)new ((void *)(local_30)) PresentationInterface();
@@ -5409,7 +5409,7 @@ void Ship::damageConsole()
     pvVar9 = local_2c[0];
     uVar11 = local_18;
     if (pCVar6 == (ConsoleDamage *)0x0) {
-      pCVar6 = operator_new(0x28);
+      pCVar6 = (ConsoleDamage *)operator_new(0x28);
       // [seh] local_8._0_1_ = 2;
       local_30 = (PresentationInterface *)pCVar6;
       ghidra::str::ctor(abStack_6c,(std::string *)local_2c);
@@ -5425,7 +5425,7 @@ void Ship::damageConsole()
       }
       local_34 = (MetaGameAction *)ghidra::Singleton<void>::instance;
       if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-        local_30 = operator_new(0x418);
+        local_30 = (PresentationInterface *)operator_new(0x418);
         // [seh] local_8._0_1_ = 3;
         ghidra::Singleton<void>::instance =
              (PresentationInterface *)new ((void *)(local_30)) PresentationInterface();
@@ -5778,7 +5778,7 @@ void Ship::setDocked(Ship * param_1, bool param_2, bool param_3)
     (*(SpaceStation **)((char *)this + 0x178))->dockShip(this);
     if (((char *)this)[0x234] == (byte)0x0) goto LAB_005126de;
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_03 = operator_new(300);
+      this_03 = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_03)) TradeEngine();
       // [seh] local_8 = 0xffffffff;
@@ -5821,7 +5821,7 @@ void Ship::setDocked(Ship * param_1, bool param_2, bool param_3)
         strUsingArgs((char *)abStack_5c);
         // [seh] local_8 = 1;
         if (Singleton<Stats>::instance == (Stats *)0x0) {
-          pSVar5 = operator_new(0x58);
+          pSVar5 = (Stats *)operator_new(0x58);
           // [seh] local_8 = CONCAT31(local_8._1_3_,2);
           Singleton<Stats>::instance = (Stats *)new ((void *)(pSVar5)) Stats();
         }
@@ -5831,7 +5831,7 @@ void Ship::setDocked(Ship * param_1, bool param_2, bool param_3)
         ghidra::str::assign(abStack_5c,"times_docked",0xc);
         // [seh] local_8 = 3;
         if (Singleton<Stats>::instance == (Stats *)0x0) {
-          pSVar5 = operator_new(0x58);
+          pSVar5 = (Stats *)operator_new(0x58);
           // [seh] local_8 = CONCAT31(local_8._1_3_,4);
           Singleton<Stats>::instance = (Stats *)new ((void *)(pSVar5)) Stats();
         }
@@ -5866,7 +5866,7 @@ void Ship::setDocked(Ship * param_1, bool param_2, bool param_3)
     pPVar7 = Singleton<Pather>::instance;
     *(undefined4 *)(g_gameData + 0xd8) = *(undefined4 *)((char *)this + 0x24);
     if (pPVar7 == (Pather *)0x0) {
-      pPVar7 = operator_new(0x98);
+      pPVar7 = (Pather *)operator_new(0x98);
       // [seh] local_8 = 7;
       pPVar7 = (Pather *)new ((void *)(pPVar7)) Pather();
       // [seh] local_8 = 0xffffffff;
@@ -5976,7 +5976,7 @@ void Ship::dockWith(Ship * param_1, bool param_2)
     (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000001,"Docking with %s",pSVar2);
     pPVar3 = extraout_ECX_02;
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-      pPVar3 = operator_new(0x418);
+      pPVar3 = (PresentationInterface *)operator_new(0x418);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance =
            (PresentationInterface *)new ((void *)(pPVar3)) PresentationInterface();
@@ -6535,7 +6535,7 @@ void Ship::performSectorChange(int param_1)
   if (((char *)this)[0x234] != (byte)0x0) {
     *(undefined4 *)(g_gameData + 0xd8) = *(undefined4 *)((char *)this + 0x24);
     if (Singleton<Pather>::instance == (Pather *)0x0) {
-      this_00 = operator_new(0x98);
+      this_00 = (Pather *)operator_new(0x98);
       // [seh] local_8 = 0;
       Singleton<Pather>::instance = (Pather *)new ((void *)(this_00)) Pather();
       // [seh] local_8 = 0xffffffff;
@@ -6865,14 +6865,14 @@ LAB_00513c72:
     this_00 = ghidra::any_singleton();
     (this_00)->playSound(this, SVar20, iVar7);
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-      pPVar10 = operator_new(0x418);
+      pPVar10 = (PresentationInterface *)operator_new(0x418);
       local_24 = (double)CONCAT44(pPVar10,(undefined4)local_24);
       // [seh] local_8 = 0xc;
       ghidra::Singleton<void>::instance =
            (PresentationInterface *)new ((void *)(pPVar10)) PresentationInterface();
       // [seh] local_8 = 0;
     }
-    pPVar4 = ghidra::Singleton<void>::instance;
+    pPVar4 = (PresentationInterface *)ghidra::Singleton<void>::instance;
     pPVar10 = (char *)ghidra::Singleton<void>::instance + 0x2d4;
     pCVar1 = (Color3B *)((char *)ghidra::Singleton<void>::instance + 0x3cc);
     *(undefined2 *)pCVar1 = *(undefined2 *)(*(int *)pPVar10 + 0x8c);
@@ -8114,7 +8114,7 @@ void Ship::addSensorGhost(int param_1, int param_2, int param_3, float param_4)
   // [seh] local_10 = ExceptionList;
   // [cookie] pDVar3 = (Dice *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  this_00 = operator_new(0x138);
+  this_00 = (SensorData *)operator_new(0x138);
   // [seh] local_8 = 0;
   iVar9 = *(int *)((char *)this + 0x220);
   *(int *)((char *)this + 0x220) = iVar9 + 1;
@@ -8244,7 +8244,7 @@ void Ship::takeHazardDamage()
       ghidra::str::assign((std::string *)&local_44,"hazard_damage",0xd);
       // [seh] local_8 = 0;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        this_00 = operator_new(0x58);
+        this_00 = (Stats *)operator_new(0x58);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
         Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
       }
@@ -9812,7 +9812,7 @@ void Ship::executeCourse(int param_1, int param_2)
   fVar5 = (float)(0x5f3759df - ((uint)fVar12 >> 1));
   if (((char *)this)[0x2ec] != (byte)0x0) {
     if (Singleton<Pather>::instance == (Pather *)0x0) {
-      pPVar6 = operator_new(0x98);
+      pPVar6 = (Pather *)operator_new(0x98);
       // [seh] local_8 = pPVar10;
       Singleton<Pather>::instance = (Pather *)new ((void *)(pPVar6)) Pather();
       // [seh] local_8 = (Pather *)0xffffffff;

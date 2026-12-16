@@ -183,7 +183,7 @@ ShipModule * SystemManager::addEmptyModule(int param_1, void * param_3)
   // [seh] local_8._0_1_ = 1;
   ghidra::str::ctor(abStack_54,(std::string *)local_2c);
   pSVar2 = GameData::getModuleClassWithIdentifier();
-  local_14 = operator_new(0x88);
+  local_14 = (SystemManager *)operator_new(0x88);
   // [seh] local_8._0_1_ = 2;
   pSVar3 = (ShipModule *)new ((void *)((ShipModule *)local_14)) ShipModule(pSVar2);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
@@ -1287,7 +1287,7 @@ LAB_00524be2:
     local_11 = '\x01';
   }
   cVar3 = local_11;
-  local_2c = (void *)0x0;
+  local_2c = (int *)(void *)0x0;
   local_58 = (void *)0x0;
   local_28 = (MetaGameAction *)0x0;
   local_54 = (MetaGameAction *)0x0;
@@ -1406,7 +1406,7 @@ LAB_00524dde:
       local_3c = *(MetaGameAction **)((char *)this_ + 0x3c);
       local_30 = local_30 + 1;
     } while (local_30 < (MetaGameAction *)(*(int *)((char *)this_ + 0x40) - (int)local_3c >> 2));
-    local_2c = local_58;
+    local_2c = (int *)local_58;
     local_20 = local_4c;
   }
   puVar12 = (undefined4 *)(*(int *)((char *)this_ + 0x48) + 8);

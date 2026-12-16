@@ -40,7 +40,7 @@ TabletOmega::TabletOmega()
   *(undefined4 *)((char *)this + 0x40) = 0;
   *(undefined4 *)((char *)this + 0x44) = 0;
   // [seh] local_8 = 2;
-  pMVar2 = operator_new(0x3c);
+  pMVar2 = (MetaGameAction *)operator_new(0x3c);
   local_14 = pMVar2;
   memset(pMVar2,0,0x3c);
   *(undefined4 *)(pMVar2 + 8) = 0x20;
@@ -56,10 +56,10 @@ TabletOmega::TabletOmega()
   *(undefined ***)pMVar2 = CargoManager::vftable;
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
   *(MetaGameAction **)((char *)this + 0x48) = pMVar2;
-  local_14 = operator_new(4);
+  local_14 = (MetaGameAction *)operator_new(4);
   *(undefined4 *)local_14 = 0xffffffff;
   *(MetaGameAction **)((char *)this + 0x4c) = local_14;
-  pMVar2 = operator_new(0x3c);
+  pMVar2 = (MetaGameAction *)operator_new(0x3c);
   local_14 = pMVar2;
   memset(pMVar2,0,0x3c);
   *(undefined4 *)(pMVar2 + 8) = 0x20;
@@ -75,7 +75,7 @@ TabletOmega::TabletOmega()
   *(undefined ***)pMVar2 = TabletInterface::vftable;
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
   *(MetaGameAction **)((char *)this + 0x50) = pMVar2;
-  pMVar2 = operator_new(0x3c);
+  pMVar2 = (MetaGameAction *)operator_new(0x3c);
   local_14 = pMVar2;
   memset(pMVar2,0,0x3c);
   *(undefined4 *)(pMVar2 + 4) = 0x50;

@@ -792,7 +792,7 @@ LAB_0055b674:
     if (local_5c != ppvVar8) {
       pcVar14 = (char *)ppvVar8;
       if ((void *)0xf < ppvVar8[5]) {
-        pcVar14 = *ppvVar8;
+        pcVar14 = (char *)*ppvVar8;
       }
       pvVar23 = ppvVar8[4];
       goto LAB_0055b705;
@@ -944,7 +944,7 @@ LAB_0055b9a4:
                   (abStack_e0,(std::string *)(*(int *)(*(int *)((char *)this + 0x20) + 0x8c) + 0xf8));
         // [seh] local_8._0_1_ = 8;
         if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-          this_01 = operator_new(0x418);
+          this_01 = (PresentationInterface *)operator_new(0x418);
           // [seh] local_8._0_1_ = 9;
           ghidra::Singleton<void>::instance =
                (PresentationInterface *)new ((void *)(this_01)) PresentationInterface();
@@ -1583,7 +1583,7 @@ LAB_0055c802:
             return;
           }
           // [seh] ExceptionList = &local_10;
-          pSVar9 = operator_new(8);
+          pSVar9 = (ShipComponent *)operator_new(8);
           pMVar21 = param_1 + 4;
           if (0xf < *(uint *)(param_1 + 0x18)) {
             pMVar21 = *(MetaGameAction **)pMVar21;

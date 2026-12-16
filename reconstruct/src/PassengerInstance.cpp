@@ -720,7 +720,7 @@ void PassengerInstance::leave()
     ghidra::str::assign(local_a4,"passengermulti",0xe);
     local_14 = 0;
     if (Singleton<Stats>::instance == (Stats *)0x0) {
-      pSVar4 = operator_new(0x58);
+      pSVar4 = (Stats *)operator_new(0x58);
       local_14 = CONCAT31(local_14._1_3_,1);
       Singleton<Stats>::instance = (Stats *)new ((void *)(pSVar4)) Stats();
     }
@@ -731,7 +731,7 @@ void PassengerInstance::leave()
       ghidra::str::assign(local_a4,"passengermulti",0xe);
       local_14 = 2;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        pSVar4 = operator_new(0x58);
+        pSVar4 = (Stats *)operator_new(0x58);
         local_14 = CONCAT31(local_14._1_3_,3);
         Singleton<Stats>::instance = (Stats *)new ((void *)(pSVar4)) Stats();
       }
@@ -743,7 +743,7 @@ void PassengerInstance::leave()
       ghidra::str::assign((std::string *)local_40,"passengermulti",0xe);
       local_14 = 4;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        pSVar4 = operator_new(0x58);
+        pSVar4 = (Stats *)operator_new(0x58);
         local_14 = CONCAT31(local_14._1_3_,5);
         Singleton<Stats>::instance = (Stats *)new ((void *)(pSVar4)) Stats();
       }

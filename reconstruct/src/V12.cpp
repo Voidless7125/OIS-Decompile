@@ -28,28 +28,28 @@ void V12::saveStats(_iobuf * param_1)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    local_18 = operator_new(0x58);
+    local_18 = (Stats *)operator_new(0x58);
     // [seh] local_8 = 0;
     Singleton<Stats>::instance = (Stats *)new ((void *)(local_18)) Stats();
   }
   // [seh] local_8 = 0xffffffff;
   fwrite(Singleton<Stats>::instance + 0x28,4,1,in_ECX);
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    local_18 = operator_new(0x58);
+    local_18 = (Stats *)operator_new(0x58);
     // [seh] local_8 = 1;
     Singleton<Stats>::instance = (Stats *)new ((void *)(local_18)) Stats();
     // [seh] local_8 = 0xffffffff;
   }
   fwrite(Singleton<Stats>::instance + 0x2c,4,1,in_ECX);
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    local_18 = operator_new(0x58);
+    local_18 = (Stats *)operator_new(0x58);
     // [seh] local_8 = 2;
     Singleton<Stats>::instance = (Stats *)new ((void *)(local_18)) Stats();
     // [seh] local_8 = 0xffffffff;
   }
   fwrite(Singleton<Stats>::instance + 0x30,4,1,in_ECX);
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    local_18 = operator_new(0x58);
+    local_18 = (Stats *)operator_new(0x58);
     // [seh] local_8 = 3;
     Singleton<Stats>::instance = (Stats *)new ((void *)(local_18)) Stats();
   }
@@ -60,7 +60,7 @@ void V12::saveStats(_iobuf * param_1)
   // [seh] local_8._0_1_ = 4;
   // [seh] local_8._1_3_ = 0;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    local_18 = operator_new(0x58);
+    local_18 = (Stats *)operator_new(0x58);
     // [seh] local_8._0_1_ = 5;
     Singleton<Stats>::instance = (Stats *)new ((void *)(local_18)) Stats();
   }
@@ -68,7 +68,7 @@ void V12::saveStats(_iobuf * param_1)
   local_14 = *(undefined4 *)(Singleton<Stats>::instance + 0x3c);
   fwrite(&local_14,4,1,in_ECX);
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    local_18 = operator_new(0x58);
+    local_18 = (Stats *)operator_new(0x58);
     // [seh] local_8._0_1_ = 6;
     Singleton<Stats>::instance = (Stats *)new ((void *)(local_18)) Stats();
     // [seh] local_8._0_1_ = 4;
@@ -76,7 +76,7 @@ void V12::saveStats(_iobuf * param_1)
   piVar4 = (int *)**(undefined4 **)(Singleton<Stats>::instance + 0x38);
   while( true ) {
     if (Singleton<Stats>::instance == (Stats *)0x0) {
-      local_18 = operator_new(0x58);
+      local_18 = (Stats *)operator_new(0x58);
       // [seh] local_8._0_1_ = 7;
       Singleton<Stats>::instance = (Stats *)new ((void *)(local_18)) Stats();
       // [seh] local_8._0_1_ = 4;
@@ -248,9 +248,9 @@ void V12::saveEmails(_iobuf * param_1)
       piVar5 = *(int **)(g_gameData + 300);
     } while (local_1c < (uint)(piVar5[1] - *piVar5 >> 2));
   }
-  pEVar2 = ghidra::Singleton<void>::instance;
+  pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
   if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-    pEVar2 = operator_new(0x2c);
+    pEVar2 = (EmailManager *)operator_new(0x2c);
     ghidra::Singleton<void>::instance = pEVar2;
     *pEVar2 = (byte)0x0;
     *(undefined4 *)(pEVar2 + 4) = 0;
@@ -270,10 +270,10 @@ void V12::saveEmails(_iobuf * param_1)
   debugPrint("SAVEHANDLER","Writing %d non-synced emails...");
   uVar7 = 0;
   while( true ) {
-    pEVar2 = ghidra::Singleton<void>::instance;
+    pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
     local_1c = uVar7;
     if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-      pEVar2 = operator_new(0x2c);
+      pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
       *pEVar2 = (byte)0x0;
       *(undefined4 *)(pEVar2 + 4) = 0;
@@ -290,7 +290,7 @@ void V12::saveEmails(_iobuf * param_1)
     }
     if ((uint)(*(int *)(pEVar2 + 0x18) - *(int *)(pEVar2 + 0x14) >> 2) <= uVar7) break;
     if (pEVar2 == (EmailManager *)0x0) {
-      pEVar2 = operator_new(0x2c);
+      pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
       *pEVar2 = (byte)0x0;
       *(undefined4 *)(pEVar2 + 4) = 0;
@@ -417,10 +417,10 @@ void V12::saveEmails(_iobuf * param_1)
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   uVar7 = 0;
   pbVar11 = (std::string *)0x0;
-  pEVar2 = ghidra::Singleton<void>::instance;
+  pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
   while( true ) {
     if (pEVar2 == (EmailManager *)0x0) {
-      pEVar2 = operator_new(0x2c);
+      pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
       *pEVar2 = (byte)0x0;
       *(undefined4 *)(pEVar2 + 4) = 0;
@@ -438,7 +438,7 @@ void V12::saveEmails(_iobuf * param_1)
     pbVar4 = local_38;
     if ((uint)(*(int *)(pEVar2 + 0xc) - *(int *)(pEVar2 + 8) >> 2) <= uVar7) break;
     if (pEVar2 == (EmailManager *)0x0) {
-      pEVar2 = operator_new(0x2c);
+      pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
       *pEVar2 = (byte)0x0;
       *(undefined4 *)(pEVar2 + 4) = 0;
@@ -459,7 +459,7 @@ LAB_004ba7bb:
     }
     else {
       if (pEVar2 == (EmailManager *)0x0) {
-        pEVar2 = operator_new(0x2c);
+        pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
         *pEVar2 = (byte)0x0;
         *(undefined4 *)(pEVar2 + 4) = 0;
@@ -477,7 +477,7 @@ LAB_004ba7bb:
       pbVar4 = (std::string *)(*(int *)(*(int *)(pEVar2 + 8) + uVar7 * 4) + 0xa0);
       if (pbVar11 == pbVar8) {
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&local_38,(std::string *)pbVar8,pbVar4);
-        pEVar2 = ghidra::Singleton<void>::instance;
+        pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
         pbVar8 = local_34;
         pbVar11 = local_30;
         goto LAB_004ba7bb;
@@ -485,7 +485,7 @@ LAB_004ba7bb:
       ghidra::str::ctor(pbVar8,pbVar4);
       pbVar8 = pbVar8 + 0x18;
       uVar7 = uVar7 + 1;
-      pEVar2 = ghidra::Singleton<void>::instance;
+      pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
       local_34 = pbVar8;
     }
   }
@@ -506,11 +506,11 @@ LAB_004ba7bb:
   local_11 = 1;
   pFVar6 = (FILE *)0x0;
   local_1c = 0;
-  pEVar2 = ghidra::Singleton<void>::instance;
+  pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
   do {
     local_20 = pFVar6;
     if (pEVar2 == (EmailManager *)0x0) {
-      pEVar2 = operator_new(0x2c);
+      pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
       *pEVar2 = (byte)0x0;
       *(undefined4 *)(pEVar2 + 4) = 0;
@@ -535,7 +535,7 @@ LAB_004ba7bb:
       return;
     }
     if (pEVar2 == (EmailManager *)0x0) {
-      pEVar2 = operator_new(0x2c);
+      pEVar2 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar2;
       *pEVar2 = (byte)0x0;
       *(undefined4 *)(pEVar2 + 4) = 0;
@@ -553,7 +553,7 @@ LAB_004ba7bb:
     iVar9 = (int)pFVar6 * 4;
     if (*(char *)(*(int *)(*(int *)(pEVar2 + 8) + iVar9) + 0x65) == '\0') {
       if (pEVar2 == (EmailManager *)0x0) {
-        pEVar2 = operator_new(0x2c);
+        pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
         *pEVar2 = (byte)0x0;
         *(undefined4 *)(pEVar2 + 4) = 0;
@@ -570,7 +570,7 @@ LAB_004ba7bb:
       }
       if (*(char *)(*(int *)(*(int *)(pEVar2 + 8) + iVar9) + 100) != '\0') goto LAB_004baa21;
       if (pEVar2 == (EmailManager *)0x0) {
-        pEVar2 = operator_new(0x2c);
+        pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
         *pEVar2 = (byte)0x0;
         *(undefined4 *)(pEVar2 + 4) = 0;
@@ -591,9 +591,9 @@ LAB_004ba7bb:
 LAB_004baa21:
       local_1c = local_1c + 1;
       fwrite(&local_11,1,1,_File);
-      pEVar2 = ghidra::Singleton<void>::instance;
+      pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-        pEVar2 = operator_new(0x2c);
+        pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
         *pEVar2 = (byte)0x0;
         *(undefined4 *)(pEVar2 + 4) = 0;
@@ -612,9 +612,9 @@ LAB_004baa21:
                 ((std::string *)&stack0xffffff94,
                  (std::string *)(*(int *)(*(int *)(pEVar2 + 8) + iVar9) + 0xa0));
       SaveHandler::writeLengthString();
-      pEVar2 = ghidra::Singleton<void>::instance;
+      pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-        pEVar2 = operator_new(0x2c);
+        pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
         *pEVar2 = (byte)0x0;
         *(undefined4 *)(pEVar2 + 4) = 0;
@@ -630,9 +630,9 @@ LAB_004baa21:
         local_28 = pEVar2;
       }
       fwrite((void *)(*(int *)(*(int *)(pEVar2 + 8) + iVar9) + 0x98),4,1,_File);
-      pEVar2 = ghidra::Singleton<void>::instance;
+      pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-        pEVar2 = operator_new(0x2c);
+        pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
         *pEVar2 = (byte)0x0;
         *(undefined4 *)(pEVar2 + 4) = 0;
@@ -648,9 +648,9 @@ LAB_004baa21:
         local_28 = pEVar2;
       }
       fwrite((void *)(*(int *)(*(int *)(pEVar2 + 8) + iVar9) + 100),1,1,_File);
-      pEVar2 = ghidra::Singleton<void>::instance;
+      pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-        pEVar2 = operator_new(0x2c);
+        pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
         *pEVar2 = (byte)0x0;
         *(undefined4 *)(pEVar2 + 4) = 0;
@@ -666,9 +666,9 @@ LAB_004baa21:
         local_28 = pEVar2;
       }
       fwrite((void *)(*(int *)(*(int *)(pEVar2 + 8) + iVar9) + 0x65),1,1,_File);
-      pEVar2 = ghidra::Singleton<void>::instance;
+      pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-        pEVar2 = operator_new(0x2c);
+        pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
         *pEVar2 = (byte)0x0;
         *(undefined4 *)(pEVar2 + 4) = 0;
@@ -685,7 +685,7 @@ LAB_004baa21:
       }
       local_24 = *(int *)(pEVar2 + 8) + iVar9;
       if (pEVar2 == (EmailManager *)0x0) {
-        pEVar2 = operator_new(0x2c);
+        pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
         *pEVar2 = (byte)0x0;
         *(undefined4 *)(pEVar2 + 4) = 0;
@@ -701,7 +701,7 @@ LAB_004baa21:
       }
       local_28 = (EmailManager *)(*(int *)(pEVar2 + 8) + iVar9);
       if (pEVar2 == (EmailManager *)0x0) {
-        pEVar2 = operator_new(0x2c);
+        pEVar2 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar2;
         *pEVar2 = (byte)0x0;
         *(undefined4 *)(pEVar2 + 4) = 0;
@@ -717,7 +717,7 @@ LAB_004baa21:
         local_2c = pEVar2;
       }
       if (pEVar2 == (EmailManager *)0x0) {
-        local_2c = operator_new(0x2c);
+        local_2c = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = local_2c;
         *local_2c = (byte)0x0;
         *(undefined4 *)(local_2c + 4) = 0;
@@ -732,7 +732,7 @@ LAB_004baa21:
         *(undefined4 *)(local_2c + 0x28) = 0;
       }
       debugPrint("SAVEHANDLER","Wrote out email %s with RTF states (%f, %s, %s");
-      pEVar2 = ghidra::Singleton<void>::instance;
+      pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
       pFVar6 = local_20;
     }
     pFVar6 = (FILE *)((int)pFVar6 + 1);
@@ -1771,7 +1771,7 @@ LAB_004bdeee:
           pFStack_b0 = in_ECX;
           (*pcVar19)(p_Var22,4);
           pSVar9 = readShipModule(p_Var22);
-          local_5c = operator_new(0xc);
+          local_5c = (AnimationFrames *)operator_new(0xc);
           *(undefined4 *)(local_5c + 4) = local_80;
           *(ShipModule **)local_5c = pSVar9;
           *(void **)(local_5c + 8) = local_7c._Placeholder;
@@ -1819,7 +1819,7 @@ LAB_004bdeee:
           pFStack_b0 = in_ECX;
           (*pcVar19)(&local_90,4);
           (*pcVar19)(&local_8c,4,1,in_ECX);
-          puVar11 = operator_new(8);
+          puVar11 = (undefined4 *)operator_new(8);
           pGVar4 = g_gameData;
           local_5c = local_84;
           *puVar11 = 0x42c80000;
@@ -1842,7 +1842,7 @@ LAB_004bdeee:
 LAB_004bdd46:
           puVar11[1] = uVar12;
           local_88 = puVar11;
-          local_5c = operator_new(8);
+          local_5c = (AnimationFrames *)operator_new(8);
           pSVar7 = local_68;
           *(undefined4 **)local_5c = puVar11;
           *(undefined4 *)(local_5c + 4) = local_8c;
@@ -2099,7 +2099,7 @@ CargoHold * V12::readCargo(_iobuf * param_1)
   // [seh] local_1c = ExceptionList;
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
-  pCVar2 = operator_new(0x50);
+  pCVar2 = (CargoHold *)operator_new(0x50);
   *(undefined4 *)(pCVar2 + 4) = 0x18;
   local_50 = pCVar2 + 0xc;
   this_ = (ghidra::vector *)(pCVar2 + 0x44);
@@ -2135,7 +2135,7 @@ CargoHold * V12::readCargo(_iobuf * param_1)
     do {
       local_4c = -1;
       fread(&local_4c,4,1,_File);
-      _DstBuf = operator_new(8);
+      _DstBuf = (AnimationFrames *)operator_new(8);
       _File = local_44;
       uVar5 = 0;
       *(undefined4 *)_DstBuf = 0x42c80000;
@@ -2532,7 +2532,7 @@ Ship * V12::loadShip(_iobuf * param_1)
   ghidra::str::ctor(abStack_164,(std::string *)local_9c);
   local_14._0_1_ = 4;
   local_c8 = GameLogic::generateShip();
-  local_bc = operator_new(0x164);
+  local_bc = (word *)operator_new(0x164);
   pSVar16 = local_c8;
   local_14._0_1_ = 9;
   iVar8 = new ((void *)((ShipBehaviour *)local_bc)) ShipBehaviour(local_c8, local_d4);
@@ -2601,7 +2601,7 @@ LAB_004bf481:
   if (0 < local_dc) {
     local_bc = (word *)(pSVar16 + 0x228);
     do {
-      pCVar10 = operator_new(0x28);
+      pCVar10 = (ConsoleDamage *)operator_new(0x28);
       local_14._0_1_ = 10;
       local_d0 = pCVar10;
       SaveHandler::readLengthString(p_Var26);
@@ -2802,7 +2802,7 @@ LAB_004bfa4a:
   }
   pGVar6[0xd4] = *(GameData *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0xd0);
   if (Singleton<Pather>::instance == (Pather *)0x0) {
-    local_d0 = operator_new(0x98);
+    local_d0 = (ConsoleDamage *)operator_new(0x98);
     local_14._0_1_ = 0xc;
     Singleton<Pather>::instance = (Pather *)new ((void *)((Pather *)local_d0)) Pather();
     local_14 = CONCAT31(local_14._1_3_,4);
@@ -2871,7 +2871,7 @@ LAB_004bfa4a:
                 ((std::string *)&stack0xfffffee0,(std::string *)local_3c);
       local_14._0_1_ = 0xe;
       if (ghidra::Singleton<void>::instance == (FlagManager *)0x0) {
-        pwVar19 = operator_new(0x30);
+        pwVar19 = (word *)operator_new(0x30);
         *(undefined4 *)pwVar19 = 0;
         *(undefined4 *)(pwVar19 + 4) = 0;
         *(undefined4 *)(pwVar19 + 8) = 0;
@@ -3154,7 +3154,7 @@ ShipModule * V12::readShipModule(_iobuf * param_1)
     }
   }
   else {
-    local_38 = operator_new(0x88);
+    local_38 = (ShipModule *)operator_new(0x88);
     // [seh] local_8._0_1_ = 1;
     local_30 = new ((void *)(local_38)) ShipModule(pSVar3);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -3166,7 +3166,7 @@ ShipModule * V12::readShipModule(_iobuf * param_1)
       uStack_74 = 1;
       (*pcVar12)(&local_38,4);
       if (local_34 != (ShipModule *)0xffffffff) {
-        puVar4 = operator_new(8);
+        puVar4 = (undefined4 *)operator_new(8);
         pGVar1 = g_gameData;
         local_3c = local_34;
         *puVar4 = 0x42c80000;
@@ -3199,7 +3199,7 @@ LAB_004c088f:
       uStack_74 = 1;
       (*pcVar12)(&local_3c,4);
       if (local_34 != (ShipModule *)0xffffffff) {
-        puVar4 = operator_new(8);
+        puVar4 = (undefined4 *)operator_new(8);
         pGVar1 = g_gameData;
         local_38 = local_34;
         *puVar4 = 0x42c80000;

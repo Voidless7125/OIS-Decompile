@@ -662,7 +662,7 @@ void UI_IconTray::render()
           local_38 = (AnimationFrames *)(**(code **)(*(int *)(pSVar13 + 0x278) + 0xc))();
           p_Var8 = this_0065d534;
           if (this_0065d534 == (_TexParams *)0x0) {
-            p_Var8 = operator_new(0x10);
+            p_Var8 = (_TexParams *)operator_new(0x10);
             this_0065d534 = p_Var8;
             *(undefined4 *)(p_Var8 + 4) = 0x2600;
             *(undefined4 *)p_Var8 = 0x2600;

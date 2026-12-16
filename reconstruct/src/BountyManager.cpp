@@ -143,7 +143,7 @@ LAB_00482556:
   ghidra::str::assign((std::string *)&stack0xffffff7c,"bounties_completed",0x12);
   // [seh] local_8 = 5;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    this_01 = operator_new(0x58);
+    this_01 = (Stats *)operator_new(0x58);
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_01)) Stats();
   }

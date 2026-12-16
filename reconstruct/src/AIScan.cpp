@@ -264,7 +264,7 @@ void AIScan::runLogic(float param_1)
     ghidra::str::assign(local_88,"times_scanned",0xd);
     // [seh] local_8 = 2;
     if (Singleton<Stats>::instance == (Stats *)0x0) {
-      local_54 = operator_new(0x58);
+      local_54 = (Stats *)operator_new(0x58);
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
       Singleton<Stats>::instance = (Stats *)new ((void *)(local_54)) Stats();
     }
@@ -455,7 +455,7 @@ LAB_0050085a:
       ghidra::str::assign(local_88,"fines_received",0xe);
       // [seh] local_8._0_1_ = 10;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        local_54 = operator_new(0x58);
+        local_54 = (Stats *)operator_new(0x58);
         // [seh] local_8._0_1_ = 0xb;
         Singleton<Stats>::instance = (Stats *)new ((void *)(local_54)) Stats();
       }
@@ -549,7 +549,7 @@ LAB_00500955:
         ghidra::str::assign(local_88,"fines_received",0xe);
         // [seh] local_8._0_1_ = 0x12;
         if (Singleton<Stats>::instance == (Stats *)0x0) {
-          local_50 = operator_new(0x58);
+          local_50 = (SpaceStation *)operator_new(0x58);
           // [seh] local_8._0_1_ = 0x13;
           Singleton<Stats>::instance = (Stats *)new ((void *)((Stats *)local_50)) Stats();
         }

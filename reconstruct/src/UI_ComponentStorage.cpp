@@ -140,7 +140,7 @@ void UI_ComponentStorage::dragOnto(undefined4 param_1_00, int param_1, int param
       }
       pcVar6 = "Component dragged.";
       pcVar5 = "DETAIL";
-      puVar3 = ExceptionList;
+      puVar3 = (undefined1 *)ExceptionList;
     }
     else {
       pcVar6 = "component hold full.";
@@ -213,7 +213,7 @@ void UI_ComponentStorage::specialDataCheckFunction(float param_1)
     if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x48) -
         *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44) >> 2 != 0) {
       do {
-        local_14 = operator_new(8);
+        local_14 = (AnimationFrames *)operator_new(8);
         pGVar4 = g_gameData;
         *(undefined8 *)local_14 = 0;
         *(undefined4 *)local_14 =

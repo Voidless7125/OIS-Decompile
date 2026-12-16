@@ -78,7 +78,7 @@ ShipModule::ShipModule(ShipModuleClass * param_1)
   *(undefined4 *)((char *)this + 0x50) = 0;
   *(undefined4 *)((char *)this + 0x54) = 0;
   *(undefined4 *)((char *)this + 0x58) = 0;
-  piVar4 = operator_new(0xa4);
+  piVar4 = (int *)operator_new(0xa4);
   local_14 = 0;
   iVar1 = *(int *)(param_1 + 0xd8);
   *piVar4 = iVar1;
@@ -1291,7 +1291,7 @@ LAB_004af5c3:
             debugPrint("DETAIL","Hack failed - target detected us.");
             pHVar22 = extraout_ECX_02;
             if (Singleton<HackEngine>::instance == (HackEngine *)0x0) {
-              Singleton<HackEngine>::instance = operator_new(1);
+              Singleton<HackEngine>::instance = (HackEngine *)operator_new(1);
               pHVar22 = extraout_ECX_03;
             }
             (pHVar22)->failHack((Ship *)param_1);
@@ -1305,7 +1305,7 @@ LAB_004af5c3:
       if (*(int *)((char *)this_ + 0x18) != 0) {
         pHVar22 = extraout_ECX;
         if (Singleton<HackEngine>::instance == (HackEngine *)0x0) {
-          Singleton<HackEngine>::instance = operator_new(1);
+          Singleton<HackEngine>::instance = (HackEngine *)operator_new(1);
           pHVar22 = extraout_ECX_00;
         }
         (pHVar22)->performHack((Ship *)param_1,*(CommsData **)(g_gameData + 300),

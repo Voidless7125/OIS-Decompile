@@ -246,7 +246,7 @@ void EmailManager::sendEmail(CommsData * param_1, Email * param_2)
   if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) == '\0') {
     param_2[0x65] = (byte)0x1;
     local_8 = this;
-    local_8 = operator_new(0xa0);
+    local_8 = (EmailManager *)operator_new(0xa0);
     pAVar4 = (AnimationFrames *)new ((void *)((EmailInstance *)local_8)) EmailInstance();
     pbVar5 = (std::string *)(param_2 + 0x68);
     local_8 = (EmailManager *)pAVar4;
@@ -1003,7 +1003,7 @@ void EmailManager::addCustomEmail(std::string * param_2)
   // [seh] local_8 = 2;
   local_14 = this;
   if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) == '\0') {
-    local_14 = operator_new(0xa0);
+    local_14 = (EmailManager *)operator_new(0xa0);
     pAVar3 = (AnimationFrames *)new ((void *)((EmailInstance *)local_14)) EmailInstance();
     iVar1 = *(int *)(g_gameData + 0x124);
     pbVar4 = (std::string *)(iVar1 + 4);

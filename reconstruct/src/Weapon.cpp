@@ -762,7 +762,7 @@ LAB_0051d8ec:
       ghidra::str::assign((std::string *)&local_b4,"hit_by_torp",0xb);
       // [seh] local_8 = 8;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        local_68 = operator_new(0x58);
+        local_68 = (CounterMeasure *)operator_new(0x58);
         // [seh] local_8 = CONCAT31(local_8._1_3_,9);
         Singleton<Stats>::instance = (Stats *)new ((void *)((Stats *)local_68)) Stats();
       }

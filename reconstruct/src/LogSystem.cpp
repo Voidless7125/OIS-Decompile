@@ -296,7 +296,7 @@ void LogSystem::addLogLine(LogPriority param_1, char * param_2, ...)
   } while (cVar1 != '\0');
   ghidra::str::append
             ((std::string *)local_4040,local_4028,(int)pcVar10 - (int)(local_4028 + 1));
-  pLVar7 = operator_new(0x34);
+  pLVar7 = (LogLine *)operator_new(0x34);
   local_14._0_1_ = 1;
   local_4060 = pLVar7;
   ghidra::str::ctor

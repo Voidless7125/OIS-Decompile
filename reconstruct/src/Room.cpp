@@ -228,7 +228,7 @@ RoomObject * Room::newObject()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   local_14 = this;
-  local_14 = operator_new(0x6a0);
+  local_14 = (Room *)operator_new(0x6a0);
   // [seh] local_8 = 0;
   local_14 = (Room *)new ((void *)((RoomObject *)local_14)) RoomObject();
   // [seh] local_8 = 0xffffffff;
@@ -544,7 +544,7 @@ RoomObject * Room::getObjectClickedOn(float param_2, float param_3)
   pSVar10 = local_20;
   pCVar3 = cocos2d::Camera::getDefaultCamera();
   (pCVar3)->unproject(pSVar10,pVVar11,pVVar4);
-  this_00 = operator_new(0x18);
+  this_00 = (Ray *)operator_new(0x18);
   // [seh] local_8._0_1_ = 5;
   local_18 = this_00;
   pVVar4 = (Vec3 *)(local_2c)->operator-(local_5c);
@@ -656,7 +656,7 @@ std::string * Room::getObjectTooltipText(undefined4 param_1, std::string * param
     pSVar12 = local_24;
     pCVar3 = cocos2d::Camera::getDefaultCamera();
     (pCVar3)->unproject(pSVar12,pVVar13,pVVar4);
-    this_ = operator_new(0x18);
+    this_ = (decltype(this))operator_new(0x18);
     // [seh] local_8._0_1_ = 5;
     local_18 = this_;
     pVVar4 = (Vec3 *)(local_30).operator-(local_60);

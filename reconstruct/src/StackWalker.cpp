@@ -97,7 +97,7 @@ LAB_00595e5d:
   }
   _Dst = (char *)0x0;
   if (((byte)((char *)this)[0x18] & 0x10) != 0) {
-    _Dst = malloc(0x1000);
+    _Dst = (char *)malloc(0x1000);
     if (_Dst == (char *)0x0) {
       SetLastError(8);
       // [cookie] iVar2 = __security_check_cookie(local_c ^ (uint)auStack_664);

@@ -428,7 +428,7 @@ void MetaGameAction::perform()
     iVar12 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8);
     iVar18 = *(int *)(iVar12 + 0x48) - *(int *)(iVar12 + 0x44) >> 2;
     if (*(int *)(iVar12 + 4) != iVar18 && -1 < *(int *)(iVar12 + 4) - iVar18) {
-      pSVar10 = operator_new(8);
+      pSVar10 = (ShipComponent *)operator_new(8);
       local_18 = this + 4;
       pMVar24 = local_18;
       if (0xf < *(uint *)((char *)this + 0x18)) {

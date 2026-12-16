@@ -43,7 +43,7 @@ void Screen_RTComms::configure()
   // [seh] local_8 = 0;
   local_1a4 = *(undefined4 *)((char *)this + 0x14);
   local_1a0 = *(undefined4 *)((char *)this + 0x18);
-  pTVar2 = operator_new(0x15c00);
+  pTVar2 = (TextField *)operator_new(0x15c00);
   // [seh] local_8._0_1_ = 1;
   local_1b8 = (AnimationFrames *)pTVar2;
   ghidra::str::assign((std::string *)&stack0xfffffe18,"",0);
@@ -70,17 +70,17 @@ void Screen_RTComms::configure()
     *ppAVar1 = local_1b8;
     *(int *)(iVar7 + 0x194) = *(int *)(iVar7 + 0x194) + 4;
   }
-  this_00 = operator_new(0x150);
+  this_00 = (TextEngine *)operator_new(0x150);
   // [seh] local_8._0_1_ = 3;
   pWStack_1f8 = (Widget *)0x54a0a0;
   uVar3 = TextEngine::TextEngine
                     (this_00,*(TextField **)((char *)this + 0x1c),(int)((char *)this + 0x24),*(int *)((char *)this + 0x14),
                      *(int *)((char *)this + 0x18),(ghidra::vector *)((char *)this + 0x24));
-  pCVar4 = ghidra::Singleton<void>::instance;
+  pCVar4 = (CommsManager *)ghidra::Singleton<void>::instance;
   // [seh] local_8._0_1_ = 0;
   *(undefined4 *)((char *)this + 0x20) = uVar3;
   if (pCVar4 == (CommsManager *)0x0) {
-    pCVar4 = operator_new(0x20);
+    pCVar4 = (CommsManager *)operator_new(0x20);
     ghidra::Singleton<void>::instance = pCVar4;
     *(undefined ***)pCVar4 = CommsManager::vftable;
     *(undefined4 *)(pCVar4 + 4) = 0x50;
@@ -121,9 +121,9 @@ void Screen_RTComms::configure()
     }
     operator_delete(pvVar5,pnVar6);
   }
-  pCVar4 = ghidra::Singleton<void>::instance;
+  pCVar4 = (CommsManager *)ghidra::Singleton<void>::instance;
   if (ghidra::Singleton<void>::instance == (CommsManager *)0x0) {
-    pCVar4 = operator_new(0x20);
+    pCVar4 = (CommsManager *)operator_new(0x20);
     ghidra::Singleton<void>::instance = pCVar4;
     *(undefined ***)pCVar4 = CommsManager::vftable;
     *(undefined4 *)(pCVar4 + 4) = 0x50;
@@ -223,9 +223,9 @@ bool Screen_RTComms::onKeyReleased(KeyCode param_1, Event * param_2)
   auto this_ = (decltype(this))this;  // [this-reuse]
   CommsManager *pCVar1;
   
-  pCVar1 = ghidra::Singleton<void>::instance;
+  pCVar1 = (CommsManager *)ghidra::Singleton<void>::instance;
   if (ghidra::Singleton<void>::instance == (CommsManager *)0x0) {
-    pCVar1 = operator_new(0x20);
+    pCVar1 = (CommsManager *)operator_new(0x20);
     ghidra::Singleton<void>::instance = pCVar1;
     *(undefined ***)pCVar1 = CommsManager::vftable;
     *(undefined4 *)(pCVar1 + 4) = 0x50;
@@ -272,10 +272,10 @@ void Screen_RTComms::render()
   // [seh] local_10 = ExceptionList;
   // [cookie] pbVar3 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  pCVar4 = ghidra::Singleton<void>::instance;
+  pCVar4 = (CommsManager *)ghidra::Singleton<void>::instance;
   local_14 = this_;
   if (ghidra::Singleton<void>::instance == (CommsManager *)0x0) {
-    pCVar4 = operator_new(0x20);
+    pCVar4 = (CommsManager *)operator_new(0x20);
     ghidra::Singleton<void>::instance = pCVar4;
     *(undefined ***)pCVar4 = CommsManager::vftable;
     *(undefined4 *)(pCVar4 + 4) = 0x50;

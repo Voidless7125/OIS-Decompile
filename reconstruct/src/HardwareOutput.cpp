@@ -12,7 +12,7 @@ HardwareOutput * HardwareOutput::getInstance()
   
   pHVar1 = m_instance;
   if (m_instance == (HardwareOutput *)0x0) {
-    pHVar1 = operator_new(0x14);
+    pHVar1 = (HardwareOutput *)operator_new(0x14);
     m_instance = pHVar1;
     *pHVar1 = (byte)0x0;
     *(undefined4 *)(pHVar1 + 4) = 0;
@@ -316,7 +316,7 @@ void HardwareOutput::addPort(char * param_2)
     pcVar4 = param_2;
   }
   ghidra::str::append((std::string *)local_2c,pcVar4,in_stack_00000014);
-  pAVar5 = operator_new(0x8c);
+  pAVar5 = (AnimationFrames *)operator_new(0x8c);
   // [seh] local_8._0_1_ = 2;
   iVar1 = *(int *)((char *)this + 0xc);
   iVar2 = *(int *)((char *)this + 8);

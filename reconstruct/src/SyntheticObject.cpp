@@ -48,7 +48,7 @@ SyntheticObject::SyntheticObject(SyntheticObjectType param_1)
   ((char *)this)[200] = (byte)0x0;
   // [seh] local_8 = 6;
   *(undefined1 **)((char *)this + 0xe0) = &DAT_bf800000;
-  this_00 = operator_new(0x50);
+  this_00 = (CargoHold *)operator_new(0x50);
   *this_00 = (byte)0x0;
   *(undefined4 *)(this_00 + 4) = 1000;
   *(undefined4 *)(this_00 + 0x44) = 0;

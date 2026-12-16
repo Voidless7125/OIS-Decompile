@@ -192,7 +192,7 @@ TradeLocation * TradeEngine::getTradeLocation(char param_2, char * param_3)
     pbVar8 = (std::string *)0x0;
   }
   else {
-    pbVar8 = operator_new(0xac);
+    pbVar8 = (std::string *)operator_new(0xac);
     // [seh] local_8._0_1_ = 1;
     local_1c = pbVar8;
     ghidra::str::ctor((std::string *)local_38,(std::string *)&param_3);
@@ -5689,7 +5689,7 @@ void TradeEngine::performCommodityTrade(TextEngine * param_1)
       ghidra::str::assign((std::string *)&local_94,"non_contract_trades",0x13);
       local_14 = 1;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        pSVar10 = operator_new(0x58);
+        pSVar10 = (Stats *)operator_new(0x58);
         local_14 = CONCAT31(local_14._1_3_,2);
         Singleton<Stats>::instance = (Stats *)new ((void *)(pSVar10)) Stats();
       }
@@ -5788,7 +5788,7 @@ LAB_0048d944:
     ghidra::str::assign((std::string *)&local_94,"non_contract_sales",0x12);
     local_14 = 5;
     if (Singleton<Stats>::instance == (Stats *)0x0) {
-      pSVar10 = operator_new(0x58);
+      pSVar10 = (Stats *)operator_new(0x58);
       local_14 = CONCAT31(local_14._1_3_,6);
       Singleton<Stats>::instance = (Stats *)new ((void *)(pSVar10)) Stats();
     }
@@ -6560,7 +6560,7 @@ LAB_0048e448:
   ghidra::str::assign(local_94,"components_purchased",0x14);
   local_14 = 7;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    this_00 = operator_new(0x58);
+    this_00 = (Stats *)operator_new(0x58);
     local_14 = CONCAT31(local_14._1_3_,8);
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
   }
@@ -6831,10 +6831,10 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
         cocos2d::Color3B::Color3B(local_e7,'\0','\0','\0');
         uVar10 = 0;
         local_dc = 0;
-        pFVar6 = ghidra::Singleton<void>::instance;
+        pFVar6 = (FictionData *)ghidra::Singleton<void>::instance;
         while( true ) {
           if (pFVar6 == (FictionData *)0x0) {
-            pFVar6 = operator_new(0x18);
+            pFVar6 = (FictionData *)operator_new(0x18);
             *(int *)(pFVar6 + 0x10) = 0;
             *(int *)(pFVar6 + 0x14) = 0;
             *(int *)pFVar6 = 0;
@@ -6847,7 +6847,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
           }
           if ((uint)(*(int *)(pFVar6 + 4) - *(int *)pFVar6 >> 2) <= uVar10) break;
           if (pFVar6 == (FictionData *)0x0) {
-            pFVar6 = operator_new(0x18);
+            pFVar6 = (FictionData *)operator_new(0x18);
             *(int *)(pFVar6 + 0x10) = 0;
             *(int *)(pFVar6 + 0x14) = 0;
             *(int *)pFVar6 = 0;
@@ -8542,12 +8542,12 @@ void TradeEngine::populateBanks(ghidra::vector * param_1)
   uVar12 = 0;
   local_c8 = param_1;
   local_c4 = Color3B_exref;
-  pFVar3 = ghidra::Singleton<void>::instance;
+  pFVar3 = (FictionData *)ghidra::Singleton<void>::instance;
   local_24 = pLVar2;
   do {
     local_c0 = uVar12;
     if (pFVar3 == (FictionData *)0x0) {
-      pFVar3 = operator_new(0x18);
+      pFVar3 = (FictionData *)operator_new(0x18);
       *(int *)(pFVar3 + 0x10) = 0;
       *(int *)(pFVar3 + 0x14) = 0;
       *(int *)pFVar3 = 0;
@@ -8564,7 +8564,7 @@ void TradeEngine::populateBanks(ghidra::vector * param_1)
       return;
     }
     if (pFVar3 == (FictionData *)0x0) {
-      pFVar3 = operator_new(0x18);
+      pFVar3 = (FictionData *)operator_new(0x18);
       *(int *)(pFVar3 + 0x10) = 0;
       *(int *)(pFVar3 + 0x14) = 0;
       *(int *)pFVar3 = 0;
@@ -8692,7 +8692,7 @@ LAB_00491939:
       }
       local_2c = 0xf00000000;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
-      pFVar3 = ghidra::Singleton<void>::instance;
+      pFVar3 = (FictionData *)ghidra::Singleton<void>::instance;
       uVar12 = local_c0;
     }
     uVar12 = uVar12 + 1;
@@ -8753,13 +8753,13 @@ bool TradeEngine::checkBanks(ghidra::vector * param_1)
   // [seh] ExceptionList = &local_1c;
   local_58 = 0;
   local_68 = param_1;
-  pFVar4 = ghidra::Singleton<void>::instance;
+  pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
   pFVar13 = (Faction *)0x0;
   local_24 = pcVar3;
   while( true ) {
     local_60 = pFVar13;
     if (pFVar4 == (FictionData *)0x0) {
-      pFVar4 = operator_new(0x18);
+      pFVar4 = (FictionData *)operator_new(0x18);
       *(int *)(pFVar4 + 0x10) = 0;
       *(int *)(pFVar4 + 0x14) = 0;
       *(int *)pFVar4 = 0;
@@ -8772,7 +8772,7 @@ bool TradeEngine::checkBanks(ghidra::vector * param_1)
     }
     if ((uint)(*(int *)(pFVar4 + 4) - *(int *)pFVar4 >> 2) <= local_58) break;
     if (pFVar4 == (FictionData *)0x0) {
-      pFVar4 = operator_new(0x18);
+      pFVar4 = (FictionData *)operator_new(0x18);
       *(int *)(pFVar4 + 0x10) = 0;
       *(int *)(pFVar4 + 0x14) = 0;
       *(int *)pFVar4 = 0;
@@ -8797,7 +8797,7 @@ bool TradeEngine::checkBanks(ghidra::vector * param_1)
     local_6c = operator!=_exref;
     while( true ) {
       if (pFVar4 == (FictionData *)0x0) {
-        pFVar4 = operator_new(0x18);
+        pFVar4 = (FictionData *)operator_new(0x18);
         *(int *)(pFVar4 + 0x10) = 0;
         *(int *)(pFVar4 + 0x14) = 0;
         *(int *)pFVar4 = 0;
@@ -8810,7 +8810,7 @@ bool TradeEngine::checkBanks(ghidra::vector * param_1)
       }
       if ((uint)(*(int *)(pFVar4 + 4) - *(int *)pFVar4 >> 2) <= local_58) goto LAB_00491e8b;
       if (pFVar4 == (FictionData *)0x0) {
-        pFVar4 = operator_new(0x18);
+        pFVar4 = (FictionData *)operator_new(0x18);
         *(int *)(pFVar4 + 0x10) = 0;
         *(int *)(pFVar4 + 0x14) = 0;
         *(int *)pFVar4 = 0;
@@ -8937,7 +8937,7 @@ LAB_00491d41:
         }
         local_2c = 0xf00000000;
         local_3c = (char ***)((uint)local_3c & 0xffffff00);
-        pFVar4 = ghidra::Singleton<void>::instance;
+        pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
         goto LAB_00491e47;
       }
     }
@@ -9307,7 +9307,7 @@ LAB_00492405:
   ghidra::str::assign(local_44,"money_borrowed",0xe);
   // [seh] local_8 = 0;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    this_00 = operator_new(0x58);
+    this_00 = (Stats *)operator_new(0x58);
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
   }
@@ -9386,7 +9386,7 @@ LAB_004925f9:
     ghidra::str::assign(local_44,"money_repaid",0xc);
     // [seh] local_8 = 0;
     if (Singleton<Stats>::instance == (Stats *)0x0) {
-      this_00 = operator_new(0x58);
+      this_00 = (Stats *)operator_new(0x58);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
     }
@@ -11755,7 +11755,7 @@ bool TradeEngine::performModuleTransaction()
       (*(ComponentInterfaceInstance **)(local_14 + 0xc))->applyConfiguration(pMVar1);
       iVar10 = (this_02)->getValue();
       iVar7 = rand();
-      local_20 = operator_new(0xc);
+      local_20 = (AnimationFrames *)operator_new(0xc);
       *(undefined4 *)(local_20 + 8) = *(undefined4 *)pMVar1;
       *(ShipModule **)local_20 = local_14;
       *(int *)(local_20 + 4) = (int)((((float)(iVar7 % 100) / 100.0) * 0.5 + 0.75) * (float)iVar10);
@@ -14245,7 +14245,7 @@ void TradeEngine::performBuyShip()
               *piVar10 = piVar10[-1];
               if (*(int *)(iVar12 + (int)piVar10) - *piVar8 >> 2 != 0) {
                 do {
-                  local_2c = operator_new(0x14);
+                  local_2c = (AnimationFrames *)operator_new(0x14);
                   *(undefined4 *)local_2c = 0;
                   *(undefined4 *)(local_2c + 4) = 0;
                   *(undefined4 *)(local_2c + 8) = 0;
@@ -14317,7 +14317,7 @@ void TradeEngine::performBuyShip()
     ghidra::str::assign(local_70,"ships_sold",10);
     // [seh] local_8 = 1;
     if (Singleton<Stats>::instance == (Stats *)0x0) {
-      local_3c = operator_new(0x58);
+      local_3c = (ghidra::lib::map_t *)operator_new(0x58);
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
       Singleton<Stats>::instance = (Stats *)new ((void *)((Stats *)local_3c)) Stats();
     }

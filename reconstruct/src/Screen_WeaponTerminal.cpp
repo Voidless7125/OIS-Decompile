@@ -48,7 +48,7 @@ void Screen_WeaponTerminal::configure()
   // [seh] local_8 = 0;
   local_1cc = *(undefined4 *)((char *)this + 0x14);
   local_1c8 = *(undefined4 *)((char *)this + 0x18);
-  pTVar2 = operator_new(0x15c00);
+  pTVar2 = (TextField *)operator_new(0x15c00);
   // [seh] local_8._0_1_ = 1;
   local_1e0 = pTVar2;
   ghidra::str::assign((std::string *)&stack0xfffffdec,"",0);
@@ -84,7 +84,7 @@ void Screen_WeaponTerminal::configure()
     *ppAVar1 = (AnimationFrames *)local_1e0;
     *(int *)(iVar3 + 0x194) = *(int *)(iVar3 + 0x194) + 4;
   }
-  local_1e4 = operator_new(0xa8);
+  local_1e4 = (TerminalEngine *)operator_new(0xa8);
   iVar3 = new ((void *)(local_1e4)) TerminalEngine();
   *(int *)((char *)this + 0x24) = iVar3;
   local_1ec = executeCommand;
@@ -95,7 +95,7 @@ void Screen_WeaponTerminal::configure()
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x24) + 0x68),(ghidra::lib::_Binder_t *)&local_1e8)
   ;
   *(undefined1 *)(*(int *)((char *)this + 0x24) + 0xd) = 1;
-  local_1e4 = operator_new(0x150);
+  local_1e4 = (TerminalEngine *)operator_new(0x150);
   // [seh] local_8._0_1_ = 3;
   uVar4 = TextEngine::TextEngine
                     ((TextEngine *)local_1e4,*(TextField **)((char *)this + 0x1c),(int)((char *)this + 0x34),

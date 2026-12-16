@@ -722,7 +722,7 @@ LAB_00508a9e:
     if (!bVar7) {
       ghidra::str::append((std::string *)local_5c," - none",7);
     }
-    pEVar14 = operator_new(0xb8);
+    pEVar14 = (Email *)operator_new(0xb8);
     // [seh] local_8._0_1_ = 0x16;
     uStack_c4 = 0x508ffb;
     ghidra::str::ctor((std::string *)&pcStack_bc,(std::string *)local_5c);
@@ -754,7 +754,7 @@ LAB_00508a9e:
     // [seh] local_8._0_1_ = 3;
     pEVar15 = extraout_ECX;
     if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-      pEVar15 = operator_new(0x2c);
+      pEVar15 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar15;
       *pEVar15 = (byte)0x0;
       *(undefined4 *)(pEVar15 + 4) = 0;

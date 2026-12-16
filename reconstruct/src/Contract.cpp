@@ -965,9 +965,9 @@ LAB_00483c91:
   local_14._0_1_ = 4;
   ghidra::str::ctor(abStack_bc,(std::string *)(local_58 + 0x20));
   local_14._0_1_ = 5;
-  pEVar3 = ghidra::Singleton<void>::instance;
+  pEVar3 = (EmailManager *)ghidra::Singleton<void>::instance;
   if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-    pEVar3 = operator_new(0x2c);
+    pEVar3 = (EmailManager *)operator_new(0x2c);
     ghidra::Singleton<void>::instance = pEVar3;
     *pEVar3 = (byte)0x0;
     *(undefined4 *)(pEVar3 + 4) = 0;
@@ -989,7 +989,7 @@ LAB_00483c91:
   ghidra::str::assign((std::string *)&stack0xffffff74,"contracts_completed",0x13);
   local_14._0_1_ = 6;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    this_00 = operator_new(0x58);
+    this_00 = (Stats *)operator_new(0x58);
     local_14._0_1_ = 7;
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
   }
@@ -1107,9 +1107,9 @@ void Contract::performContractFailure()
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(abStack_74,(std::string *)(this_02 + 0x20));
   // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-  pEVar2 = ghidra::Singleton<void>::instance;
+  pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
   if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-    pEVar2 = operator_new(0x2c);
+    pEVar2 = (EmailManager *)operator_new(0x2c);
     ghidra::Singleton<void>::instance = pEVar2;
     *pEVar2 = (byte)0x0;
     *(undefined4 *)(pEVar2 + 4) = 0;
@@ -1133,7 +1133,7 @@ void Contract::performContractFailure()
   ghidra::str::assign((std::string *)&local_44,"contracts_failed",0x10);
   // [seh] local_8 = 5;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    this_00 = operator_new(0x58);
+    this_00 = (Stats *)operator_new(0x58);
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
   }

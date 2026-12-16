@@ -10045,7 +10045,7 @@ Ship * ShipTextData::getTradeStrBottom(Ship * param_1, int param_2)
   // [seh] undefined *puStack_c;
   TradeEngine *local_8;
   
-  pTVar2 = ghidra::Singleton<void>::instance;
+  pTVar2 = (TradeEngine *)ghidra::Singleton<void>::instance;
   // [seh] local_8 = (TradeEngine *)0xffffffff;
   // [seh] puStack_c = &DAT_005c1a02;
   // [seh] local_10 = ExceptionList;
@@ -11458,9 +11458,9 @@ Ship * ShipTextData::getMultiplayerChat(Ship * param_1, int param_2)
   uVar5 = 0;
   iVar4 = 0;
   while( true ) {
-    pNVar1 = ghidra::Singleton<void>::instance;
+    pNVar1 = (NetworkClient *)ghidra::Singleton<void>::instance;
     if (ghidra::Singleton<void>::instance == (NetworkClient *)0x0) {
-      pNVar1 = operator_new(0x38);
+      pNVar1 = (NetworkClient *)operator_new(0x38);
       ghidra::Singleton<void>::instance = pNVar1;
       *(undefined4 *)(pNVar1 + 0x10) = 0;
       *(undefined4 *)(pNVar1 + 0x14) = 0xf;
@@ -11477,10 +11477,10 @@ Ship * ShipTextData::getMultiplayerChat(Ship * param_1, int param_2)
     if ((uint)((*(int *)(pNVar1 + 0x28) - *(int *)(pNVar1 + 0x24)) / 0x18) <= uVar5) break;
     if (0 < (int)uVar5) {
       ghidra::lib::basic_string__push_back((std::string *)param_1,'\n');
-      pNVar1 = ghidra::Singleton<void>::instance;
+      pNVar1 = (NetworkClient *)ghidra::Singleton<void>::instance;
     }
     if (pNVar1 == (NetworkClient *)0x0) {
-      pNVar1 = operator_new(0x38);
+      pNVar1 = (NetworkClient *)operator_new(0x38);
       ghidra::Singleton<void>::instance = pNVar1;
       *(undefined4 *)(pNVar1 + 0x10) = 0;
       *(undefined4 *)(pNVar1 + 0x14) = 0xf;

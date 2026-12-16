@@ -445,14 +445,14 @@ void TradeLocation::addContractGoods(char * param_2)
     iVar2 = in_stack_0000001c;
     ghidra::str::ctor(abStack_54,(std::string *)&param_2);
     pGVar6 = GameData::getGoodWithShortName();
-    local_1c = operator_new(0x34);
+    local_1c = (TradeItemInstance *)operator_new(0x34);
     // [seh] local_8._0_1_ = 1;
     local_1c = (TradeItemInstance *)new ((void *)(local_1c)) TradeItemInstance(*(int *)pGVar6);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     *(undefined8 *)(local_1c + 4) = 0x100000001;
     *(undefined4 *)(local_1c + 0xc) = 1;
     local_18 = (AnimationFrames *)local_1c;
-    piVar7 = operator_new(0x2c);
+    piVar7 = (int *)operator_new(0x2c);
     piVar7[2] = 1;
     piVar7[3] = 1;
     *piVar7 = iVar2;
@@ -2706,7 +2706,7 @@ void TradeLocation::addRandomComponents()
       iVar9 = **(int **)(*(int *)g_gameData + (iVar6 % (iVar11 - iVar9 >> 2)) * 4);
       bVar4 = ghidra::lib::_Traits_equal___x28_x29("OP-LASSLS",9,unaff_EDI,unaff_ESI);
     } while ((bVar4) && (iVar11 = local_c, iVar9 == 0x5d));
-    pAVar7 = operator_new(8);
+    pAVar7 = (AnimationFrames *)operator_new(8);
     pGVar3 = g_gameData;
     uVar5 = 0;
     *(undefined4 *)pAVar7 = 0x42c80000;
@@ -2734,7 +2734,7 @@ LAB_0049ee22:
     else {
       iVar11 = local_c + 1;
       local_c = iVar11;
-      local_18 = operator_new(8);
+      local_18 = (AnimationFrames *)operator_new(8);
       uVar1 = *(undefined4 *)(*(int *)(pAVar7 + 4) + 0x20);
       *(AnimationFrames **)local_18 = pAVar7;
       *(undefined4 *)(local_18 + 4) = uVar1;
@@ -2807,7 +2807,7 @@ void TradeLocation::addRandomModules()
                   (*(int *)(local_1c + 0xc) + (iVar6 % ((iVar8 - iVar12 >> 2) + -1)) * 4);
       } while ((*(int *)(pSVar1 + 4) != local_18) || (*(int *)(pSVar1 + 0x90) < 1));
       if (pSVar1 != (ShipModuleClass *)0x0) {
-        pSVar7 = operator_new(0x88);
+        pSVar7 = (ShipModule *)operator_new(0x88);
         // [seh] local_8 = 0;
         pSVar7 = (ShipModule *)new ((void *)(pSVar7)) ShipModule(pSVar1);
         // [seh] local_8 = 0xffffffff;
@@ -2821,7 +2821,7 @@ void TradeLocation::addRandomModules()
           pAVar13 = (AnimationFrames *)
                     (int)((((float)(iVar8 % 100) / 100.0) * 0.2 + 0.9) * (float)iVar15);
           local_24 = pAVar13;
-          pAVar9 = operator_new(0xc);
+          pAVar9 = (AnimationFrames *)operator_new(0xc);
           iVar15 = *(int *)local_1c;
           *(AnimationFrames **)(pAVar9 + 4) = pAVar13;
           *(int *)(pAVar9 + 8) = iVar15;
@@ -2851,7 +2851,7 @@ void TradeLocation::addRandomModules()
         do {
           if (99 < iVar15) break;
           iVar15 = iVar15 + 1;
-          pSVar7 = operator_new(0x88);
+          pSVar7 = (ShipModule *)operator_new(0x88);
           // [seh] local_8 = 1;
           pSVar7 = (ShipModule *)new ((void *)(pSVar7)) ShipModule(pSVar1);
           // [seh] local_8 = 0xffffffff;
@@ -2898,7 +2898,7 @@ LAB_0049f173:
               } while (iVar8 < 0x50);
               iVar8 = (pSVar7)->getValue();
               iVar12 = rand();
-              local_24 = operator_new(0xc);
+              local_24 = (AnimationFrames *)operator_new(0xc);
               *(int *)(local_24 + 4) =
                    (int)((((float)(iVar12 % 100) / 100.0) * 0.15 + 0.75) * (float)iVar8);
               *(undefined4 *)(local_24 + 8) = 1;
@@ -2964,7 +2964,7 @@ LAB_0049f1fb:
                              local_24,(&PTR_s___Brand_New_005dfb70)[*(int *)pMVar10],local_1c,iVar8)
                   ;
                 }
-                local_24 = operator_new(0xc);
+                local_24 = (AnimationFrames *)operator_new(0xc);
                 uVar4 = *(undefined4 *)pMVar10;
                 *(GameData **)(local_24 + 4) = local_1c;
                 *(undefined4 *)(local_24 + 8) = uVar4;
@@ -3540,7 +3540,7 @@ void TradeLocation::generateShip(ShipSale * param_1)
     pSVar22 = (pSVar14)->getShipConfiguration();
 LAB_0049fba5:
     if (pSVar14 != (ShipClass *)0x0) {
-      pSVar12 = operator_new(0x388);
+      pSVar12 = (Ship *)operator_new(0x388);
       local_48 = (AnimationFrames *)&uStack_88;
       // [seh] local_8._0_1_ = 2;
       local_38 = (ShipClass *)pSVar12;
@@ -3583,7 +3583,7 @@ LAB_0049fba5:
           } while (*(ModuleType *)(pSVar2 + 4) != local_40);
           pSVar14 = local_34;
           if (pSVar2 != (ShipModuleClass *)0x0) {
-            local_38 = operator_new(0x88);
+            local_38 = (ShipClass *)operator_new(0x88);
             // [seh] local_8._0_1_ = 4;
             pSVar15 = (ShipModule *)new ((void *)((ShipModule *)local_38)) ShipModule(pSVar2);
             pSVar14 = local_34;

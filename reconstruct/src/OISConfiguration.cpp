@@ -1329,19 +1329,19 @@ LAB_004b2c55:
     ghidra::str::assign(local_84,"alternatetextrendering",0x16);
     writeBoolean();
     if (ghidra::Singleton<void>::instance == (InputConfiguration *)0x0) {
-      pIVar11 = operator_new(0x24);
+      pIVar11 = (InputConfiguration *)operator_new(0x24);
       // [seh] local_8._0_1_ = 0xc;
       ghidra::Singleton<void>::instance = (InputConfiguration *)new ((void *)(pIVar11)) InputConfiguration();
       // [seh] local_8._0_1_ = 0;
     }
     piVar3 = *(int **)((char *)ghidra::Singleton<void>::instance + 0x10);
-    pIVar11 = ghidra::Singleton<void>::instance;
+    pIVar11 = (InputConfiguration *)ghidra::Singleton<void>::instance;
     for (piVar18 = *(int **)((char *)ghidra::Singleton<void>::instance + 0xc); piVar18 != piVar3; piVar18 = piVar18 + 1)
     {
       iVar4 = *piVar18;
       if ((*(char *)(iVar4 + 0x18) != '\0') || (*(int *)(iVar4 + 0x1c) != *(int *)(iVar4 + 0x20))) {
         if (pIVar11 == (InputConfiguration *)0x0) {
-          pIVar11 = operator_new(0x24);
+          pIVar11 = (InputConfiguration *)operator_new(0x24);
           // [seh] local_8._0_1_ = 0xd;
           pIVar11 = (InputConfiguration *)new ((void *)(pIVar11)) InputConfiguration();
           // [seh] local_8._0_1_ = 0;
@@ -1379,7 +1379,7 @@ LAB_004b3284:
         strUsingArgs((char *)local_84);
         writeTextToFile();
         // [seh] local_8._0_1_ = 0;
-        pIVar11 = ghidra::Singleton<void>::instance;
+        pIVar11 = (InputConfiguration *)ghidra::Singleton<void>::instance;
         if (0xf < local_18) {
           pnVar17 = (nothrow_t *)(local_18 + 1);
           pvVar16 = local_2c[0];
@@ -1389,7 +1389,7 @@ LAB_004b3284:
             if (0x1f < (uint)((int)local_2c[0] + (-4 - (int)pvVar16))) goto LAB_004b2c55;
           }
           operator_delete(pvVar16,pnVar17);
-          pIVar11 = ghidra::Singleton<void>::instance;
+          pIVar11 = (InputConfiguration *)ghidra::Singleton<void>::instance;
         }
       }
     }

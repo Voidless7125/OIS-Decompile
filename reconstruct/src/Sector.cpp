@@ -179,7 +179,7 @@ SyntheticObject * Sector::addSyntheticObject(int param_1)
     // [seh] ExceptionList = local_10;
     return (SyntheticObject *)param_1;
   }
-  pBVar3 = operator_new(0x108);
+  pBVar3 = (Beacon *)operator_new(0x108);
   // [seh] local_8 = 0;
   local_38[0] = (std::string)0x0;
   param_1 = (int)pBVar3;
@@ -1138,7 +1138,7 @@ void Sector::setNewBounties()
         ppAVar21 = (AnimationFrames **)*piVar9;
       }
       local_58 = ppAVar21;
-      pAVar10 = operator_new(0x54);
+      pAVar10 = (AnimationFrames *)operator_new(0x54);
       local_30 = pAVar10;
       memset(pAVar10,0,0x54);
       *(undefined4 *)(pAVar10 + 0x14) = 0;

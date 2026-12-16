@@ -1073,7 +1073,7 @@ void SpaceStation::populatePassengers()
       uVar5 = 0;
       if ((int)local_38 - (int)local_3c >> 2 != 0) {
         do {
-          local_2c = operator_new(0x94);
+          local_2c = (PassengerInstance *)operator_new(0x94);
           // [seh] local_8._0_1_ = 2;
           pAVar6 = (AnimationFrames *)
                    new ((void *)(local_2c)) PassengerInstance((Passenger *)local_3c[uVar5]);
@@ -1104,7 +1104,7 @@ void SpaceStation::populatePassengers()
         iVar7 = (*pcVar14)();
         pAVar6 = local_1c;
         if (iVar7 % 100 < *(int *)(pPVar2 + 0x3c)) {
-          local_30 = operator_new(0x94);
+          local_30 = (PassengerInstance *)operator_new(0x94);
           // [seh] local_8._0_1_ = 3;
           local_28 = (AnimationFrames *)new ((void *)(local_30)) PassengerInstance(pPVar2);
           // [seh] local_8 = CONCAT31(local_8._1_3_,1);

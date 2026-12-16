@@ -90,7 +90,7 @@ void NPCShipManager::generateNewFreighter(int param_1)
   ghidra::str::ctor(abStack_e8,(std::string *)local_30);
   // [seh] local_8._0_1_ = 2;
   this_00 = GameLogic::generateShip();
-  this_01 = operator_new(0x164);
+  this_01 = (ShipBehaviour *)operator_new(0x164);
   // [seh] local_8._0_1_ = 7;
   iVar3 = new ((void *)(this_01)) ShipBehaviour(this_00, 1);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
@@ -104,7 +104,7 @@ void NPCShipManager::generateNewFreighter(int param_1)
     debugPrint("AI","%s: My captain is %s and %s");
   }
   (this_00)->giveFullPower();
-  pSVar4 = operator_new(0x88);
+  pSVar4 = (ShipModule *)operator_new(0x88);
   // [seh] local_8._0_1_ = 8;
   local_a0 = local_a0 & 0xffffff00;
   uStack_ac = 0x4a996c;
@@ -424,7 +424,7 @@ LAB_004a9eef:
     ghidra::str::ctor(abStack_e0,(std::string *)local_60);
     // [seh] local_8._0_1_ = 2;
     this_01 = GameLogic::generateShip();
-    this_02 = operator_new(0x164);
+    this_02 = (ShipBehaviour *)operator_new(0x164);
     // [seh] local_8._0_1_ = 7;
     iVar5 = new ((void *)(this_02)) ShipBehaviour(this_01, 7);
     // [seh] local_8._0_1_ = 2;
@@ -610,7 +610,7 @@ LAB_004aa25f:
     ghidra::str::ctor(abStack_e0,(std::string *)local_60);
     // [seh] local_8._0_1_ = 2;
     pSVar8 = GameLogic::generateShip();
-    this_00 = operator_new(0x164);
+    this_00 = (ShipBehaviour *)operator_new(0x164);
     // [seh] local_8._0_1_ = 9;
     iVar6 = new ((void *)(this_00)) ShipBehaviour(pSVar8, 8);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
@@ -1267,7 +1267,7 @@ void NPCShipManager::reset()
   *(undefined4 *)((char *)this + 4) = 0;
   *(undefined4 *)((char *)this + 0x18) = *(undefined4 *)this_00;
   local_8 = this;
-  local_8 = operator_new(0x2c);
+  local_8 = (NPCShipManager *)operator_new(0x2c);
   *(undefined4 *)local_8 = 0;
   *(undefined4 *)(local_8 + 8) = 0;
   *(undefined4 *)(local_8 + 0xc) = 0;
@@ -1293,7 +1293,7 @@ void NPCShipManager::reset()
     *ppAVar1 = (AnimationFrames *)local_8;
     *(int *)((char *)this + 0x18) = *(int *)((char *)this + 0x18) + 4;
   }
-  local_8 = operator_new(0x2c);
+  local_8 = (NPCShipManager *)operator_new(0x2c);
   *(undefined4 *)local_8 = 0;
   *(undefined4 *)(local_8 + 8) = 0;
   *(undefined4 *)(local_8 + 0xc) = 0;
@@ -1319,7 +1319,7 @@ void NPCShipManager::reset()
     *ppAVar1 = (AnimationFrames *)local_8;
     *(int *)((char *)this + 0x18) = *(int *)((char *)this + 0x18) + 4;
   }
-  local_8 = operator_new(0x2c);
+  local_8 = (NPCShipManager *)operator_new(0x2c);
   *(undefined4 *)local_8 = 0;
   *(undefined4 *)(local_8 + 8) = 0;
   *(undefined4 *)(local_8 + 0xc) = 0;
@@ -1345,7 +1345,7 @@ void NPCShipManager::reset()
     *ppAVar1 = (AnimationFrames *)local_8;
     *(int *)((char *)this + 0x18) = *(int *)((char *)this + 0x18) + 4;
   }
-  local_8 = operator_new(0x2c);
+  local_8 = (NPCShipManager *)operator_new(0x2c);
   *(undefined4 *)local_8 = 0;
   *(undefined4 *)(local_8 + 8) = 0;
   *(undefined4 *)(local_8 + 0xc) = 0;
@@ -1371,7 +1371,7 @@ void NPCShipManager::reset()
     *ppAVar1 = (AnimationFrames *)local_8;
     *(int *)((char *)this + 0x18) = *(int *)((char *)this + 0x18) + 4;
   }
-  local_8 = operator_new(0x2c);
+  local_8 = (NPCShipManager *)operator_new(0x2c);
   *(undefined4 *)local_8 = 0;
   *(undefined4 *)(local_8 + 8) = 0;
   *(undefined4 *)(local_8 + 0xc) = 0;
@@ -1397,7 +1397,7 @@ void NPCShipManager::reset()
     *ppAVar1 = (AnimationFrames *)local_8;
     *(int *)((char *)this + 0x18) = *(int *)((char *)this + 0x18) + 4;
   }
-  local_8 = operator_new(0x2c);
+  local_8 = (NPCShipManager *)operator_new(0x2c);
   *(undefined4 *)local_8 = 0;
   *(undefined4 *)(local_8 + 8) = 0;
   *(undefined4 *)(local_8 + 0xc) = 0;
@@ -1423,7 +1423,7 @@ void NPCShipManager::reset()
     *ppAVar1 = (AnimationFrames *)local_8;
     *(int *)((char *)this + 0x18) = *(int *)((char *)this + 0x18) + 4;
   }
-  local_8 = operator_new(0x2c);
+  local_8 = (NPCShipManager *)operator_new(0x2c);
   *(undefined4 *)local_8 = 0;
   *(undefined4 *)(local_8 + 8) = 0;
   *(undefined4 *)(local_8 + 0xc) = 0;
@@ -1449,7 +1449,7 @@ void NPCShipManager::reset()
     *ppAVar1 = (AnimationFrames *)local_8;
     *(int *)((char *)this + 0x18) = *(int *)((char *)this + 0x18) + 4;
   }
-  local_8 = operator_new(0x2c);
+  local_8 = (NPCShipManager *)operator_new(0x2c);
   *(undefined4 *)local_8 = 0;
   *(undefined4 *)(local_8 + 8) = 0;
   *(undefined4 *)(local_8 + 0xc) = 0;
@@ -1475,7 +1475,7 @@ void NPCShipManager::reset()
     *ppAVar1 = (AnimationFrames *)local_8;
     *(int *)((char *)this + 0x18) = *(int *)((char *)this + 0x18) + 4;
   }
-  local_8 = operator_new(0x2c);
+  local_8 = (NPCShipManager *)operator_new(0x2c);
   *(undefined4 *)local_8 = 0;
   *(undefined4 *)(local_8 + 8) = 0;
   *(undefined4 *)(local_8 + 0xc) = 0;
@@ -1501,7 +1501,7 @@ void NPCShipManager::reset()
     *ppAVar1 = (AnimationFrames *)local_8;
     *(int *)((char *)this + 0x18) = *(int *)((char *)this + 0x18) + 4;
   }
-  local_8 = operator_new(0x2c);
+  local_8 = (NPCShipManager *)operator_new(0x2c);
   *(undefined4 *)local_8 = 0;
   *(undefined4 *)(local_8 + 8) = 0;
   *(undefined4 *)(local_8 + 0xc) = 0;

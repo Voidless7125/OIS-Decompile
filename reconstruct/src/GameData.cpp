@@ -93,7 +93,7 @@ GameData::GameData()
   // [seh] local_8 = 0x13;
   pBVar1 = Singleton<BankEngine>::instance;
   if (Singleton<BankEngine>::instance == (BankEngine *)0x0) {
-    pBVar1 = operator_new(0xc);
+    pBVar1 = (BankEngine *)operator_new(0xc);
     Singleton<BankEngine>::instance = pBVar1;
     *(undefined4 *)pBVar1 = 0;
     *(undefined4 *)(pBVar1 + 4) = 0;
@@ -103,7 +103,7 @@ GameData::GameData()
   pBVar2 = (pBVar1)->openAccount();
   *(BankAccount **)((char *)this + 0x124) = pBVar2;
   *(undefined4 *)((char *)this + 0x128) = 0;
-  puVar3 = operator_new(0x2c);
+  puVar3 = (undefined4 *)operator_new(0x2c);
   *puVar3 = 0;
   puVar3[1] = 0;
   puVar3[2] = 0;
@@ -746,7 +746,7 @@ Structure * GameData::getStructure(char param_2, char * param_3)
     pcVar8 = param_3;
   }
   else {
-    pbVar5 = operator_new(0x24);
+    pbVar5 = (std::string *)operator_new(0x24);
     // [seh] local_8._0_1_ = 1;
     local_1c = pbVar5;
     ghidra::str::ctor((std::string *)local_38,(std::string *)&param_3);

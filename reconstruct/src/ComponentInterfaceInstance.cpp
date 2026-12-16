@@ -66,7 +66,7 @@ void ComponentInterfaceInstance::applyConfiguration(ModuleConfiguration * param_
     do {
       iVar1 = local_8 * 4;
       if (-1 < *(int *)(iVar1 + iVar6)) {
-        puVar3 = operator_new(8);
+        puVar3 = (undefined4 *)operator_new(8);
         pGVar2 = g_gameData;
         iVar6 = *(int *)(*(int *)(param_1 + 0x1c) + iVar1);
         uVar5 = 0;
@@ -100,7 +100,7 @@ LAB_004374cf:
   if (*(int *)(param_1 + 0x38) - iVar6 >> 2 != 0) {
     do {
       if (-1 < *(int *)(iVar6 + uVar5 * 4)) {
-        puVar3 = operator_new(8);
+        puVar3 = (undefined4 *)operator_new(8);
         pGVar2 = g_gameData;
         iVar6 = *(int *)(*(int *)(param_1 + 0x34) + uVar5 * 4);
         uVar9 = 0;

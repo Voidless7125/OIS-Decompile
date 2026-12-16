@@ -70,7 +70,7 @@ void Screen_UpgradeTerminal::configure()
   // [seh] local_8 = 0;
   local_1cc = *(undefined4 *)((char *)this + 0x14);
   local_1c8 = *(undefined4 *)((char *)this + 0x18);
-  pTVar2 = operator_new(0x15c00);
+  pTVar2 = (TextField *)operator_new(0x15c00);
   // [seh] local_8._0_1_ = 1;
   local_1e0 = pTVar2;
   ghidra::str::assign((std::string *)&stack0xfffffdec,"",0);
@@ -106,7 +106,7 @@ void Screen_UpgradeTerminal::configure()
     *ppAVar1 = (AnimationFrames *)local_1e0;
     *(int *)(iVar3 + 0x194) = *(int *)(iVar3 + 0x194) + 4;
   }
-  local_1e4 = operator_new(0xa8);
+  local_1e4 = (TerminalEngine *)operator_new(0xa8);
   iVar3 = new ((void *)(local_1e4)) TerminalEngine();
   *(int *)((char *)this + 0x24) = iVar3;
   local_1ec = executeCommand;
@@ -117,7 +117,7 @@ void Screen_UpgradeTerminal::configure()
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x24) + 0x68),(ghidra::lib::_Binder_t *)&local_1e8)
   ;
   *(undefined1 *)(*(int *)((char *)this + 0x24) + 0xd) = 1;
-  local_1e4 = operator_new(0x150);
+  local_1e4 = (TerminalEngine *)operator_new(0x150);
   // [seh] local_8._0_1_ = 3;
   uVar4 = TextEngine::TextEngine
                     ((TextEngine *)local_1e4,*(TextField **)((char *)this + 0x1c),(int)((char *)this + 0x34),
@@ -1175,7 +1175,7 @@ void Screen_UpgradeTerminal::cmd_Repair(ShipMechanics * param_1, ShipMechanics *
         if (ghidra::Singleton<void>::instance == (ShipMechanics *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(1);
           pSVar11 = extraout_ECX_00;
-          param_1 = ghidra::Singleton<void>::instance;
+          param_1 = (ShipMechanics *)ghidra::Singleton<void>::instance;
         }
         local_50 = (ShipMechanics *)0x5517d9;
         (pSVar11)->itemiseHullRepairCost(*(Ship **)(g_gameData + 0xd0),*(TextEngine **)((char *)this_ + 0x20));
@@ -1778,18 +1778,18 @@ LAB_00552710:
         }
         iVar5 = atoi(pcVar4);
         if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-          pTVar6 = operator_new(300);
+          pTVar6 = (TradeEngine *)operator_new(300);
           // [seh] local_8 = 2;
           ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(pTVar6)) TradeEngine();
           // [seh] local_8 = 0;
         }
-        pTVar6 = ghidra::Singleton<void>::instance;
+        pTVar6 = (TradeEngine *)ghidra::Singleton<void>::instance;
         iVar7 = *(int *)((char *)ghidra::Singleton<void>::instance + 0x11c);
         *(int *)(iVar7 + 0x5c) = iVar5;
         *(undefined4 *)(iVar7 + 0x60) = 1;
         *(undefined4 *)(iVar7 + 0x48) = 1;
         if (pTVar6 == (TradeEngine *)0x0) {
-          pTVar6 = operator_new(300);
+          pTVar6 = (TradeEngine *)operator_new(300);
           // [seh] local_8 = 3;
           pTVar6 = (TradeEngine *)new ((void *)(pTVar6)) TradeEngine();
           // [seh] local_8 = 0;

@@ -262,7 +262,7 @@ void UI_SensorWaveform::renderDigital()
   }
   if (iVar12 == 1) {
 LAB_00589584:
-    pWVar5 = operator_new(0xc);
+    pWVar5 = (WaveformData *)operator_new(0xc);
     *(undefined4 *)pWVar5 = 0;
     *(undefined4 *)(pWVar5 + 4) = 0;
     *(undefined4 *)(pWVar5 + 8) = 0;

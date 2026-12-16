@@ -77,7 +77,7 @@ void UI_TextBox::render()
     ppvVar3 = (void **)ghidra::str::ctor((std::string *)local_5c,pbVar1);
     uVar8 = 2;
   }
-  local_44 = *ppvVar3;
+  local_44 = (undefined4 ***)*ppvVar3;
   pvStack_40 = ppvVar3[1];
   pvStack_3c = ppvVar3[2];
   pvStack_38 = ppvVar3[3];

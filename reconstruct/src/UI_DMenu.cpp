@@ -497,7 +497,7 @@ LAB_005688e2:
       local_6c = (Texture2D *)(**(code **)(*(int *)(pSVar3 + 0x278) + 0xc))();
       p_Var4 = this_0065d534;
       if (this_0065d534 == (_TexParams *)0x0) {
-        p_Var4 = operator_new(0x10);
+        p_Var4 = (_TexParams *)operator_new(0x10);
         this_0065d534 = p_Var4;
         *(undefined4 *)(p_Var4 + 4) = 0x2600;
         *(undefined4 *)p_Var4 = 0x2600;

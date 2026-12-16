@@ -72,12 +72,12 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
   // [seh] ExceptionList = &local_1c;
   uVar13 = 0;
   local_218 = Color3B_exref;
-  pFVar4 = ghidra::Singleton<void>::instance;
+  pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
   local_24 = pLVar3;
   while( true ) {
     local_210 = uVar13;
     if (pFVar4 == (FictionData *)0x0) {
-      pFVar4 = operator_new(0x18);
+      pFVar4 = (FictionData *)operator_new(0x18);
       *(undefined4 *)(pFVar4 + 0x10) = 0;
       *(undefined4 *)(pFVar4 + 0x14) = 0;
       *(undefined4 *)pFVar4 = 0;
@@ -94,7 +94,7 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
     uVar13 = 0;
     while( true ) {
       if (pFVar4 == (FictionData *)0x0) {
-        pFVar4 = operator_new(0x18);
+        pFVar4 = (FictionData *)operator_new(0x18);
         *(undefined4 *)(pFVar4 + 0x10) = 0;
         *(undefined4 *)(pFVar4 + 0x14) = 0;
         *(undefined4 *)pFVar4 = 0;
@@ -110,7 +110,7 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
                  *(int *)(*(int *)(local_214 + *(int *)(pFVar4 + 0xc)) + 0x30) >> 2) <= uVar13)
       goto LAB_0043ba76;
       if (pFVar4 == (FictionData *)0x0) {
-        pFVar4 = operator_new(0x18);
+        pFVar4 = (FictionData *)operator_new(0x18);
         *(undefined4 *)(pFVar4 + 0x10) = 0;
         *(undefined4 *)(pFVar4 + 0x14) = 0;
         *(undefined4 *)pFVar4 = 0;
@@ -125,7 +125,7 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
                           (*(int *)(*(int *)(local_214 + *(int *)(pFVar4 + 0xc)) + 0x30) +
                           uVar13 * 4))->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                          *(BankAccount **)(g_gameData + 0x124));
-      pFVar4 = ghidra::Singleton<void>::instance;
+      pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
       if (!bVar2) break;
       uVar13 = uVar13 + 1;
     }
@@ -170,7 +170,7 @@ LAB_0043ba76:
       local_14._1_3_ = 0xffffff;
       (local_e8)->~ListData();
       uVar13 = uVar13 + 1;
-      pFVar4 = ghidra::Singleton<void>::instance;
+      pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
     }
   }
   if (*(int *)(g_gameData + 0x128) == 0) {

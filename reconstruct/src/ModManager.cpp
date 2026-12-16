@@ -330,7 +330,7 @@ LAB_00418a1f:
   }
   DVar9 = GetFileAttributesA((LPCSTR)ppppCVar8);
   if ((DVar9 != 0xffffffff) && ((DVar9 & 0x10) == 0)) {
-    pwVar7 = operator_new(100);
+    pwVar7 = (word *)operator_new(100);
     memset(pwVar7,0,100);
     *(undefined4 *)(pwVar7 + 0x14) = 0xf;
     local_7c = pwVar7 + 0x18;

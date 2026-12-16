@@ -35,7 +35,7 @@ bool Game::init()
     return false;
   }
   if (HardwareOutput::m_instance == (HardwareOutput *)0x0) {
-    pHVar2 = operator_new(0x14);
+    pHVar2 = (HardwareOutput *)operator_new(0x14);
     HardwareOutput::m_instance = pHVar2;
     *pHVar2 = (byte)0x0;
     *(undefined4 *)(pHVar2 + 4) = 0;
@@ -56,14 +56,14 @@ LAB_00402d47:
   else {
     ghidra::any_singleton();
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-      pPVar3 = operator_new(0x418);
+      pPVar3 = (PresentationInterface *)operator_new(0x418);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance =
            (PresentationInterface *)new ((void *)(pPVar3)) PresentationInterface();
       // [seh] local_8 = 0xffffffff;
     }
-    pPVar3 = ghidra::Singleton<void>::instance;
-    *(PresentationInterface **)((char *)this + 0x290) = ghidra::Singleton<void>::instance;
+    pPVar3 = (PresentationInterface *)ghidra::Singleton<void>::instance;
+    *(PresentationInterface **)((char *)this + 0x290) = (PresentationInterface *)ghidra::Singleton<void>::instance;
     *(Game **)(pPVar3 + 0x404) = this;
     (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x290));
     pGVar4 = g_gameLogic;
@@ -86,7 +86,7 @@ LAB_00402d57:
     if (*(void **)(this_01 + 0x94) != (void *)0x0) {
       operator_delete(*(void **)(this_01 + 0x94),(nothrow_t *)0x34);
     }
-    puVar6 = operator_new(0x34);
+    puVar6 = (undefined2 *)operator_new(0x34);
     *(undefined1 *)(puVar6 + 0x16) = 1;
     *(undefined1 *)(puVar6 + 1) = 0;
     *(undefined4 *)(puVar6 + 0x18) = 0;

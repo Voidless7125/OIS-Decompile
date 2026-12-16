@@ -62,7 +62,7 @@ void CommsManager::addLiveMessage(undefined4 param_1, std::string * param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
   local_14 = this;
-  this_00 = operator_new(0x50);
+  this_00 = (LiveMessage *)operator_new(0x50);
   memset(this_00,0,0x50);
   pbVar4 = (std::string *)(this_00 + 4);
   *(undefined4 *)(this_00 + 0x14) = 0;

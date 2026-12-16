@@ -98,7 +98,7 @@ void FogInstance::resetFog()
           // [seh] local_8 = CONCAT31(local_8._1_3_,2);
           fVar9 = local_34 + 600.0;
           fVar8 = local_30 + 600.0;
-          local_28 = operator_new(0x14);
+          local_28 = (AnimationFrames *)operator_new(0x14);
           *(float *)local_28 = local_34;
           *(float *)(local_28 + 4) = local_30;
           *(FogInstance **)(local_28 + 8) = local_14;

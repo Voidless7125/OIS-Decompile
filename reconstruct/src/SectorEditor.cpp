@@ -138,7 +138,7 @@ void SectorEditor::addAsteroid()
   
   // [cookie] local_44 = ___security_cookie ^ (uint)auStack_74;
   local_60 = this;
-  local_64 = operator_new(0xd0);
+  local_64 = (StellarObject *)operator_new(0xd0);
   pGVar6 = g_gameData;
   iVar10 = -1;
   uVar12 = 0;

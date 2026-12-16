@@ -538,7 +538,7 @@ LAB_00569c52:
         local_94 = (AnimationFrames *)(**(code **)(*(int *)(local_78 + 0x278) + 0xc))();
         p_Var9 = this_0065d534;
         if (this_0065d534 == (_TexParams *)0x0) {
-          p_Var9 = operator_new(0x10);
+          p_Var9 = (_TexParams *)operator_new(0x10);
           this_0065d534 = p_Var9;
           *(undefined4 *)(p_Var9 + 4) = 0x2600;
           *(undefined4 *)p_Var9 = 0x2600;
@@ -940,7 +940,7 @@ void UI_EngPanel::dragOnto(int param_1, int param_2, float param_4, float param_
           iVar3 = (**(code **)(*(int *)this + 0xb0))();
           param_5 = *(float *)(iVar3 + 4) - param_5;
           pSVar4 = *(Ship **)(g_gameData + 0xd0);
-          for (this_01 = *(NetworkData **)(*(int *)(pSVar4 + 0x254) + 0x13c); puVar1 = ExceptionList
+          for (this_01 = *(NetworkData **)(*(int *)(pSVar4 + 0x254) + 0x13c); puVar1 = (undefined1 *)ExceptionList
               , this_01 != *(NetworkData **)(*(int *)(pSVar4 + 0x254) + 0x140);
               this_01 = this_01 + 0x18) {
             if ((((*(float *)(this_01 + 0x10) <= param_4) &&

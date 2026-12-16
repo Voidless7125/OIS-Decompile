@@ -84,10 +84,10 @@ int CommsData::getDraftCount()
   
   uVar8 = 0;
   local_10 = 0;
-  pEVar4 = ghidra::Singleton<void>::instance;
+  pEVar4 = (EmailManager *)ghidra::Singleton<void>::instance;
   do {
     if (pEVar4 == (EmailManager *)0x0) {
-      pEVar4 = operator_new(0x2c);
+      pEVar4 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar4;
       *pEVar4 = (byte)0x0;
       *(undefined4 *)(pEVar4 + 4) = 0;
@@ -106,7 +106,7 @@ int CommsData::getDraftCount()
     }
     pbVar1 = *(std::string **)((char *)this + 0x24);
     if (pEVar4 == (EmailManager *)0x0) {
-      pEVar4 = operator_new(0x2c);
+      pEVar4 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar4;
       *pEVar4 = (byte)0x0;
       *(undefined4 *)(pEVar4 + 4) = 0;
@@ -133,7 +133,7 @@ int CommsData::getDraftCount()
           bVar3 = (*(Requirement **)(iVar6 + uVar9 * 4))->checkReq(
                              *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
-          pEVar4 = ghidra::Singleton<void>::instance;
+          pEVar4 = (EmailManager *)ghidra::Singleton<void>::instance;
           if (!bVar3) goto LAB_004b3d97;
           uVar9 = uVar9 + 1;
           iVar6 = *(int *)(iVar2 + 0x48);
@@ -141,7 +141,7 @@ int CommsData::getDraftCount()
       }
       uVar9 = 0;
       iVar6 = *(int *)(iVar2 + 0x54);
-      pEVar4 = ghidra::Singleton<void>::instance;
+      pEVar4 = (EmailManager *)ghidra::Singleton<void>::instance;
       if (*(int *)(iVar2 + 0x58) - iVar6 >> 2 != 0) {
         do {
           iVar6 = *(int *)(iVar6 + uVar9 * 4);
@@ -162,7 +162,7 @@ int CommsData::getDraftCount()
 LAB_004b3d7d:
           uVar9 = uVar9 + 1;
           iVar6 = *(int *)(iVar2 + 0x54);
-          pEVar4 = ghidra::Singleton<void>::instance;
+          pEVar4 = (EmailManager *)ghidra::Singleton<void>::instance;
         } while (uVar9 < (uint)(*(int *)(iVar2 + 0x58) - iVar6 >> 2));
       }
     }

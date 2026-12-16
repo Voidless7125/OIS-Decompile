@@ -48,7 +48,7 @@ void UI_PowerDetailScreen::render()
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  pUVar3 = operator_new(0x290);
+  pUVar3 = (UIRectangle *)operator_new(0x290);
   // [seh] local_8 = 0;
   local_18 = pUVar3;
   puVar4 = (undefined3 *)cocos2d::Color3B::Color3B(local_13,'X',0xa1,'^');

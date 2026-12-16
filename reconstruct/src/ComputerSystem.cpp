@@ -241,7 +241,7 @@ void ComputerSystem::renderArticle(CommsData * param_1, int param_2)
       ghidra::str::assign((std::string *)&local_94,"articles_read",0xd);
       // [seh] local_8._0_1_ = 10;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        this_01 = operator_new(0x58);
+        this_01 = (Stats *)operator_new(0x58);
         // [seh] local_8._0_1_ = 0xb;
         Singleton<Stats>::instance = (Stats *)new ((void *)(this_01)) Stats();
       }
@@ -399,7 +399,7 @@ void ComputerSystem::sendCurrentDraft()
     memmove(piVar11,piVar1,iVar7 - (int)piVar1);
     *(int *)(local_18 + 0x58) = (iVar7 - (int)piVar1) + (int)piVar11;
   }
-  local_18 = operator_new(0xa0);
+  local_18 = (AnimationFrames *)operator_new(0xa0);
   pAVar5 = (AnimationFrames *)new ((void *)((EmailInstance *)local_18)) EmailInstance();
   iVar7 = *(int *)((char *)this + 0x5c);
   pbVar9 = (std::string *)(iVar7 + 0x1c);
@@ -469,7 +469,7 @@ void ComputerSystem::sendCurrentDraft()
   ghidra::str::assign((std::string *)local_44,"emails_sent",0xb);
   // [seh] local_8 = 0;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    local_14 = operator_new(0x58);
+    local_14 = (Stats *)operator_new(0x58);
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     Singleton<Stats>::instance = (Stats *)new ((void *)(local_14)) Stats();
   }
@@ -798,7 +798,7 @@ void ComputerSystem::renderEmail(CommsData * param_1, int param_2)
       ghidra::str::assign(local_94,"emails_read",0xb);
       local_14 = 4;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
-        this_01 = operator_new(0x58);
+        this_01 = (Stats *)operator_new(0x58);
         local_14 = CONCAT31(local_14._1_3_,5);
         Singleton<Stats>::instance = (Stats *)new ((void *)(this_01)) Stats();
       }
@@ -1492,9 +1492,9 @@ void ComputerSystem::renderDraft(CommsData * param_1, int param_2)
     local_34 = 0;
     uVar13 = 0;
     while( true ) {
-      pEVar6 = ghidra::Singleton<void>::instance;
+      pEVar6 = (EmailManager *)ghidra::Singleton<void>::instance;
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-        pEVar6 = operator_new(0x2c);
+        pEVar6 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar6;
         *pEVar6 = (byte)0x0;
         *(undefined4 *)(pEVar6 + 4) = 0;
@@ -1741,10 +1741,10 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
   local_44 = (std::string *)0x0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   local_38 = 0;
-  pEVar9 = ghidra::Singleton<void>::instance;
+  pEVar9 = (EmailManager *)ghidra::Singleton<void>::instance;
   do {
     if (pEVar9 == (EmailManager *)0x0) {
-      pEVar9 = operator_new(0x2c);
+      pEVar9 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar9;
       *pEVar9 = (byte)0x0;
       *(undefined4 *)(pEVar9 + 4) = 0;
@@ -1830,7 +1830,7 @@ LAB_004b646a:
     }
     local_3c = *(EmailManager **)(param_1 + 0x24);
     if (pEVar9 == (EmailManager *)0x0) {
-      pEVar9 = operator_new(0x2c);
+      pEVar9 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar9;
       *pEVar9 = (byte)0x0;
       *(undefined4 *)(pEVar9 + 4) = 0;
@@ -1858,7 +1858,7 @@ LAB_004b646a:
         }
         bVar6 = ghidra::lib::_Traits_equal_t
                           ((char *)pbVar10,in_stack_00000018,(char *)pbVar8,(uint)unaff_EDI);
-        pEVar9 = ghidra::Singleton<void>::instance;
+        pEVar9 = (EmailManager *)ghidra::Singleton<void>::instance;
         if (!bVar6) goto LAB_004b630d;
       }
       pEVar9 = ghidra::any_singleton();
@@ -1871,7 +1871,7 @@ LAB_004b646a:
           bVar6 = (*(Requirement **)(iVar12 + (int)local_34 * 4))->checkReq(
                              *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
-          pEVar9 = ghidra::Singleton<void>::instance;
+          pEVar9 = (EmailManager *)ghidra::Singleton<void>::instance;
           if (!bVar6) goto LAB_004b630d;
           iVar12 = *(int *)(pEVar1 + 0x48);
           local_34 = local_34 + 1;
@@ -1879,7 +1879,7 @@ LAB_004b646a:
       }
       iVar12 = *(int *)(pEVar1 + 0x54);
       local_34 = (EmailManager *)0x0;
-      pEVar9 = ghidra::Singleton<void>::instance;
+      pEVar9 = (EmailManager *)ghidra::Singleton<void>::instance;
       if (*(int *)(pEVar1 + 0x58) - iVar12 >> 2 != 0) {
         do {
           local_2d = '\x01';
@@ -1944,7 +1944,7 @@ LAB_004b646a:
           }
           iVar12 = *(int *)(pEVar1 + 0x54);
           local_34 = local_34 + 1;
-          pEVar9 = ghidra::Singleton<void>::instance;
+          pEVar9 = (EmailManager *)ghidra::Singleton<void>::instance;
         } while (local_34 < (EmailManager *)(*(int *)(pEVar1 + 0x58) - iVar12 >> 2));
       }
     }

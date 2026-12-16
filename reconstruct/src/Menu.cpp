@@ -347,9 +347,9 @@ bool Menu::triggerValid(undefined4 param_1, void * param_2)
       pcVar2 = *(char **)pcVar2;
     }
     iVar3 = atoi(pcVar2);
-    pMVar4 = ghidra::Singleton<void>::instance;
+    pMVar4 = (MenuManager *)ghidra::Singleton<void>::instance;
     if (ghidra::Singleton<void>::instance == (MenuManager *)0x0) {
-      pMVar4 = operator_new(0x10);
+      pMVar4 = (MenuManager *)operator_new(0x10);
       ghidra::Singleton<void>::instance = pMVar4;
       *(undefined4 *)pMVar4 = 0;
       *(undefined4 *)(pMVar4 + 4) = 0;

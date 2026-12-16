@@ -324,7 +324,7 @@ void ShipBehaviour::configureShipDesires()
     iVar6 = *(int *)((char *)this + 0x70);
     if (iVar6 == 1) {
       // [seh] ExceptionList = &local_10;
-      local_14 = operator_new(0x40);
+      local_14 = (AITravel *)operator_new(0x40);
       // [seh] local_8 = 0;
       local_14 = (AITravel *)new ((void *)(local_14)) AITravel(*(Ship **)((char *)this + 0x6c));
       // [seh] local_8 = 0xffffffff;
@@ -342,7 +342,7 @@ void ShipBehaviour::configureShipDesires()
     }
     if (iVar6 == 7) {
       // [seh] ExceptionList = &local_10;
-      local_14 = operator_new(0x40);
+      local_14 = (AITravel *)operator_new(0x40);
       // [seh] local_8 = 1;
       local_14 = (AITravel *)new ((void *)(local_14)) AITravel(*(Ship **)((char *)this + 0x6c));
       // [seh] local_8 = 0xffffffff;
@@ -355,7 +355,7 @@ void ShipBehaviour::configureShipDesires()
         *ppAVar1 = (AnimationFrames *)local_14;
         *(int *)((char *)this + 200) = *(int *)((char *)this + 200) + 4;
       }
-      pAVar4 = operator_new(0x38);
+      pAVar4 = (AIDesire *)operator_new(0x38);
       // [seh] local_8 = 2;
       local_34 = 0;
       local_44[0] = (std::string)0x0;
@@ -377,7 +377,7 @@ void ShipBehaviour::configureShipDesires()
         *(int *)((char *)this + 200) = *(int *)((char *)this + 200) + 4;
         local_14 = (AITravel *)pAVar4;
       }
-      pAVar5 = operator_new(0x38);
+      pAVar5 = (AIAttack *)operator_new(0x38);
       // [seh] local_8 = 3;
       local_14 = (AITravel *)new ((void *)(pAVar5)) AIAttack(*(Ship **)((char *)this + 0x6c));
       // [seh] local_8 = 0xffffffff;
@@ -399,7 +399,7 @@ void ShipBehaviour::configureShipDesires()
     else {
       if (iVar6 == 2) {
         // [seh] ExceptionList = &local_10;
-        pAVar4 = operator_new(0x50);
+        pAVar4 = (AIDesire *)operator_new(0x50);
         // [seh] local_8 = 4;
         local_34 = 0;
         local_44[0] = (std::string)0x0;
@@ -414,7 +414,7 @@ void ShipBehaviour::configureShipDesires()
         *(undefined4 *)(pAVar4 + 0x4c) = 0;
         local_14 = (AITravel *)pAVar4;
         ghidra::lib::vector__push_back((ghidra::vector *)this_00,(UIText **)&local_14);
-        pAVar4 = operator_new(0x5c);
+        pAVar4 = (AIDesire *)operator_new(0x5c);
         // [seh] local_8 = 5;
         local_34 = 0;
         local_44[0] = (std::string)0x0;
@@ -432,7 +432,7 @@ void ShipBehaviour::configureShipDesires()
         pAVar4[0x2c] = (byte)0x1;
         local_14 = (AITravel *)pAVar4;
         ghidra::lib::vector__push_back((ghidra::vector *)this_00,(UIText **)&local_14);
-        pAVar4 = operator_new(0x3c);
+        pAVar4 = (AIDesire *)operator_new(0x3c);
         // [seh] local_8 = 6;
         local_34 = 0;
         local_44[0] = (std::string)0x0;
@@ -453,7 +453,7 @@ void ShipBehaviour::configureShipDesires()
           if (*(char *)(*(int *)(*(int *)((char *)this + 0x6c) + 0x40) + 0x34) == '\0') {
             *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x6c) + 0x40) + 0x34) = 1;
           }
-          pAVar4 = operator_new(0x5c);
+          pAVar4 = (AIDesire *)operator_new(0x5c);
           // [seh] local_8 = 7;
           local_34 = 0;
           local_44[0] = (std::string)0x0;
@@ -471,7 +471,7 @@ void ShipBehaviour::configureShipDesires()
           *(undefined4 *)(pAVar4 + 0x58) = 0;
           local_14 = (AITravel *)pAVar4;
           ghidra::lib::vector__push_back((ghidra::vector *)this_00,(UIText **)&local_14);
-          pAVar5 = operator_new(0x38);
+          pAVar5 = (AIAttack *)operator_new(0x38);
           // [seh] local_8 = 8;
           local_14 = (AITravel *)new ((void *)(pAVar5)) AIAttack(*(Ship **)((char *)this + 0x6c));
           // [seh] local_8 = 0xffffffff;
@@ -501,12 +501,12 @@ void ShipBehaviour::configureShipDesires()
           return;
         }
         // [seh] ExceptionList = &local_10;
-        this_01 = operator_new(0x40);
+        this_01 = (AITravel *)operator_new(0x40);
         // [seh] local_8 = 9;
         local_14 = (AITravel *)new ((void *)(this_01)) AITravel(*(Ship **)((char *)this + 0x6c));
         // [seh] local_8 = 0xffffffff;
         ghidra::lib::vector__push_back((ghidra::vector *)this_00,(UIText **)&local_14);
-        pAVar5 = operator_new(0x38);
+        pAVar5 = (AIAttack *)operator_new(0x38);
         // [seh] local_8 = 10;
         local_14 = (AITravel *)new ((void *)(pAVar5)) AIAttack(*(Ship **)((char *)this + 0x6c));
         // [seh] local_8 = 0xffffffff;
@@ -524,7 +524,7 @@ void ShipBehaviour::configureShipDesires()
           // [seh] ExceptionList = local_10;
           return;
         }
-        pAVar4 = operator_new(0x68);
+        pAVar4 = (AIDesire *)operator_new(0x68);
         // [seh] local_8 = 0xb;
         local_34 = 0;
         local_44[0] = (std::string)0x0;
