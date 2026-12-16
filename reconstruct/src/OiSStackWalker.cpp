@@ -20,7 +20,7 @@ OiSStackWalker::~OiSStackWalker()
   pvStack_10 = ExceptionList;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &pvStack_10;
-  *(undefined ***)this = StackWalker::vftable;
+  *(undefined ***)this = (undefined **)(StackWalker::vftable);
   if (*(void **)((char *)this + 0x14) != (void *)0x0) {
     free(*(void **)((char *)this + 0x14));
   }

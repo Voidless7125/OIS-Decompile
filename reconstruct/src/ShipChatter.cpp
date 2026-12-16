@@ -67,7 +67,7 @@ void ShipChatter::runLogic(float param_1)
         if (pSVar7 != (ShipChatter *)0x0) {
           do {
             if ((LiveMessage *)*puVar5 != this_00) {
-              *puVar8 = (LiveMessage *)*puVar5;
+              *puVar8 = (undefined4)((LiveMessage *)*puVar5);
               puVar8 = puVar8 + 1;
             }
             pSVar6 = pSVar6 + 1;

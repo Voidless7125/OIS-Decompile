@@ -2814,7 +2814,7 @@ LAB_0044148d:
           // [seh] local_8._0_1_ = 0x24;
           pbVar7 = ghidra::lib::vector__operator_x5b_x5d(local_50,1);
           ghidra::str::ctor(abStack_bc,(std::string *)pbVar7);
-          uVar16 = new ((void *)(pRVar15)) Requirement();
+          uVar16 = (undefined4)(new ((void *)(pRVar15)) Requirement());
           // [seh] local_8._0_1_ = 0x23;
           *(undefined4 *)(local_6c + 0x18) = uVar16;
           pAVar9 = local_70;
@@ -2870,7 +2870,7 @@ LAB_0044148d:
       // [seh] local_8._0_1_ = 0x1f;
       local_7c = (AnimationFrames *)pRVar15;
       ghidra::str::ctor(abStack_bc,(std::string *)(local_90 + 0x18));
-      uVar16 = new ((void *)(pRVar15)) Requirement();
+      uVar16 = (undefined4)(new ((void *)(pRVar15)) Requirement());
       // [seh] local_8 = CONCAT31(local_8._1_3_,0x1e);
       *(undefined4 *)(pbVar7 + 0x18) = uVar16;
     }
@@ -16049,7 +16049,7 @@ LAB_004501cc:
         (local_7c)->~Vec2();
         // [seh] local_8 = 0xffffffff;
         ghidra::lib::vector___Tidy((ghidra::vector *)local_38);
-        puVar18 = local_60 + 1;
+        puVar18 = (undefined1 *)(local_60 + 1);
         local_60 = puVar18;
         ghidra::str::ctor((std::string *)local_2c,"modulelocation");
         // [seh] local_8 = 0x3e;
@@ -32541,7 +32541,7 @@ LAB_004669f7:
     if (ghidra::Singleton<void>::instance == (CommsManager *)0x0) {
       pSVar14 = (SensorManager *)operator_new(0x20);
       ghidra::Singleton<void>::instance = (CommsManager *)pSVar14;
-      *(undefined ***)pSVar14 = CommsManager::vftable;
+      *(undefined ***)pSVar14 = (undefined **)(CommsManager::vftable);
       *(undefined4 *)(pSVar14 + 4) = 0x50;
       *(undefined4 *)(pSVar14 + 8) = 0x28;
       *(Rect *)(pSVar14 + 0xc) = (Rect)0x0;
@@ -32596,7 +32596,7 @@ LAB_004669f7:
         if (ghidra::Singleton<void>::instance == (SensorManager *)0x0) {
           pSVar14 = (SensorManager *)operator_new(4);
           ghidra::Singleton<void>::instance = pSVar14;
-          *(undefined ***)pSVar14 = SensorManager::vftable;
+          *(undefined ***)pSVar14 = (undefined **)(SensorManager::vftable);
           local_b4 = (Rect *)pSVar14;
         }
       }
@@ -43699,9 +43699,9 @@ void DataLoader::createRoom()
     operator_delete(pvVar10,pnVar11);
   }
   pbVar4 = pbVar7;
-  local_54 = pbVar7;
+  local_54 = (undefined4)(pbVar7);
   if (0xf < *(uint *)(pAVar3 + 0x34)) {
-    local_54 = *(std::string **)pbVar7;
+    local_54 = (undefined4)(*(std::string **)pbVar7);
     pbVar4 = *(std::string **)pbVar7;
   }
   if (0xf < *(uint *)(pAVar3 + 0x34)) {
@@ -43780,7 +43780,7 @@ void DataLoader::createRoom()
   ghidra::lib::_Tree___Eqrange((ghidra::lib::_Tree_t *)&data,(std::string *)&local_50);
   pAVar3 = local_4c;
   iVar5 = 0;
-  local_54 = local_50;
+  local_54 = (undefined4)(local_50);
   while (local_54 != (std::string *)pAVar3) {
     iVar5 = iVar5 + 1;
     ghidra::lib::_Tree_unchecked_const_iterator__operator_x2b_x2b((ghidra::lib::_Tree_unchecked_const_iterator_t *)&local_54)
@@ -44224,7 +44224,7 @@ void DataLoader::createRoom()
       pbVar7 = *(std::string **)pbVar7;
     }
     dVar13 = atof((char *)pbVar7);
-    local_54 = (std::string *)CONCAT22(in_FPUControlWord,(undefined2)local_54);
+    local_54 = (undefined4)((std::string *)CONCAT22(in_FPUControlWord,(undefined2)local_54));
     local_4c = (AnimationFrames *)(int)ROUND(dVar13);
     pAVar3[0x8c] = local_4c._0_1_;
     // [seh] local_8 = 0xffffffff;
@@ -44267,7 +44267,7 @@ void DataLoader::createRoom()
       pbVar7 = *(std::string **)pbVar7;
     }
     dVar13 = atof((char *)pbVar7);
-    local_54 = (std::string *)CONCAT22(in_FPUControlWord,(undefined2)local_54);
+    local_54 = (undefined4)((std::string *)CONCAT22(in_FPUControlWord,(undefined2)local_54));
     local_4c = (AnimationFrames *)(int)ROUND(dVar13);
     pAVar3[0x8d] = local_4c._0_1_;
     // [seh] local_8 = 0xffffffff;
@@ -44310,7 +44310,7 @@ void DataLoader::createRoom()
       pbVar7 = *(std::string **)pbVar7;
     }
     dVar13 = atof((char *)pbVar7);
-    local_54 = (std::string *)CONCAT22(in_FPUControlWord,(undefined2)local_54);
+    local_54 = (undefined4)((std::string *)CONCAT22(in_FPUControlWord,(undefined2)local_54));
     local_4c = (AnimationFrames *)(int)ROUND(dVar13);
     pAVar3[0x8e] = local_4c._0_1_;
     // [seh] local_8 = 0xffffffff;

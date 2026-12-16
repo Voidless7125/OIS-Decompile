@@ -316,7 +316,7 @@ void OSInterface::getBaseDirectory()
   local_14 = 0;
   pbVar4 = &this_006578b8;
   if (0xf < DAT_006578cc) {
-    pbVar4 = *(undefined4 *)&this_006578b8;
+    pbVar4 = (std::string *)(*(undefined4 *)&this_006578b8);
   }
   pwVar5 = (word *)strUsingArgs((char *)local_240,"%s\\ObjectsInSpace\\",pbVar4,local_24);
   if (in_ECX != pwVar5) {

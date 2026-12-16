@@ -8159,7 +8159,7 @@ bool ShipInterface::doSensorSelectDown(Ship * param_1, int param_2, int param_3,
   
   if (ghidra::Singleton<void>::instance == (SensorManager *)0x0) {
     ghidra::Singleton<void>::instance = operator_new(4);
-    *(undefined ***)ghidra::Singleton<void>::instance = SensorManager::vftable;
+    *(undefined ***)ghidra::Singleton<void>::instance = (undefined **)(SensorManager::vftable);
     in_ECX = extraout_ECX;
   }
   (in_ECX)->down(param_1);
@@ -8183,7 +8183,7 @@ bool ShipInterface::doSensorSelectUp(Ship * param_1, int param_2, int param_3, i
   
   if (ghidra::Singleton<void>::instance == (SensorManager *)0x0) {
     ghidra::Singleton<void>::instance = operator_new(4);
-    *(undefined ***)ghidra::Singleton<void>::instance = SensorManager::vftable;
+    *(undefined ***)ghidra::Singleton<void>::instance = (undefined **)(SensorManager::vftable);
     in_ECX = extraout_ECX;
   }
   (in_ECX)->up(param_1);
@@ -8215,7 +8215,7 @@ bool ShipInterface::doSensorSelectRight(Ship * param_1, int param_2, int param_3
   this_00 = extraout_ECX;
   if (ghidra::Singleton<void>::instance == (SensorManager *)0x0) {
     ghidra::Singleton<void>::instance = operator_new(4);
-    *(undefined ***)ghidra::Singleton<void>::instance = SensorManager::vftable;
+    *(undefined ***)ghidra::Singleton<void>::instance = (undefined **)(SensorManager::vftable);
     this_00 = extraout_ECX_00;
   }
   (this_00)->right(param_1);
@@ -8247,7 +8247,7 @@ bool ShipInterface::doSensorSelectLeft(Ship * param_1, int param_2, int param_3,
   this_00 = extraout_ECX;
   if (ghidra::Singleton<void>::instance == (SensorManager *)0x0) {
     ghidra::Singleton<void>::instance = operator_new(4);
-    *(undefined ***)ghidra::Singleton<void>::instance = SensorManager::vftable;
+    *(undefined ***)ghidra::Singleton<void>::instance = (undefined **)(SensorManager::vftable);
     this_00 = extraout_ECX_00;
   }
   (this_00)->left(param_1);

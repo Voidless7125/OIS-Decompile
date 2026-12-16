@@ -212,7 +212,7 @@ LAB_0058ec1e:
   *(undefined4 *)((char *)this + 0x44c) = 0;
   *(undefined4 *)((char *)this + 0x450) = 0xf;
   ((char *)this)[0x43c] = (byte)0x0;
-  *(undefined ***)this = ScreenElement::vftable;
+  *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
   ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;

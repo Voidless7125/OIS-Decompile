@@ -2743,7 +2743,7 @@ LAB_004085a0:
     if (local_24 != 0) {
       do {
         if ((undefined4 *)*puVar5 != local_18) {
-          *puVar11 = (undefined4 *)*puVar5;
+          *puVar11 = (undefined4)((undefined4 *)*puVar5);
           puVar11 = puVar11 + 1;
         }
         uVar9 = uVar9 + 1;
@@ -3927,7 +3927,7 @@ LAB_00409c2e:
          (((0 < *(int *)(local_44 + 8) && (*(int *)(local_44 + 8) <= (int)uVar35)) ||
           (*(int *)((int)pppppcVar27 + (int)local_44) == 0)))) {
         (local_44)->addPod(uVar35);
-        pppppcVar27 = local_40._4_4_;
+        pppppcVar27 = (char *****)(local_40._4_4_);
       }
       if (((char *****)local_5c != (char *****)0x0) &&
          (local_44 = *(CargoHold **)((int)pppppcVar27 + (int)local_44),
@@ -3949,7 +3949,7 @@ LAB_00409c2e:
       ghidra::lib::_Tree_unchecked_const_iterator__operator_x2b_x2b
                 ((ghidra::lib::_Tree_unchecked_const_iterator_t *)((int)&local_40 + 4));
       pppppcVar27 = extraout_ECX;
-      puVar5 = local_40._4_4_;
+      puVar5 = (undefined4 *)(local_40._4_4_);
     }
   }
   local_4c = (Ship *)0x0;
@@ -4468,7 +4468,7 @@ LAB_0040a9ef:
         iVar12 = 0;
       }
       if (iVar12 != 0) {
-        local_40._4_4_ = (char *****)((int)pppppcVar27 - (int)pppppcVar38);
+        local_40._4_4_ = (undefined4)((char *****)((int)pppppcVar27 - (int)pppppcVar38));
         iVar37 = 0;
         do {
           iVar18 = toupper((int)*(char *)pppppcVar38);
@@ -6437,7 +6437,7 @@ LAB_0040d8a7:
     if (uVar6 != 0) {
       do {
         if ((int *)*puVar7 != piVar5) {
-          *puVar14 = (int *)*puVar7;
+          *puVar14 = (undefined4)((int *)*puVar7);
           puVar14 = puVar14 + 1;
         }
         uVar12 = uVar12 + 1;
@@ -7418,7 +7418,7 @@ void GameLogic::removeSensorDataFor(Ship * param_1)
                   if (uVar9 != 0) {
                     do {
                       if ((SensorData *)*puVar3 != this_00) {
-                        *puVar4 = (SensorData *)*puVar3;
+                        *puVar4 = (undefined4)((SensorData *)*puVar3);
                         puVar4 = puVar4 + 1;
                       }
                       uVar6 = uVar6 + 1;
@@ -9805,8 +9805,8 @@ LAB_0041229d:
       } while (puVar12 != puVar1);
     }
     *in_stack_00000004 = uVar18;
-    in_stack_00000004[1] = pbVar17;
-    in_stack_00000004[2] = local_40;
+    in_stack_00000004[1] = (undefined4)(pbVar17);
+    in_stack_00000004[2] = (undefined4)(local_40);
   }
   local_48 = 0;
   local_44 = (std::string *)0x0;

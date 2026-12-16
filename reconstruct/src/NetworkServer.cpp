@@ -5073,7 +5073,7 @@ void NetworkServer::removeClientInfo(RakNetGUID param_1)
           if (pNVar9 != (NetworkServer *)0x0) {
             do {
               if ((ClientInfo *)*puVar4 != this_00) {
-                *puVar7 = (ClientInfo *)*puVar4;
+                *puVar7 = (undefined4)((ClientInfo *)*puVar4);
                 puVar7 = puVar7 + 1;
               }
               pNVar5 = pNVar5 + 1;

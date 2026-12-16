@@ -2531,7 +2531,7 @@ Ship * V12::loadShip(_iobuf * param_1)
   local_bc = (word *)operator_new(0x164);
   pSVar16 = local_c8;
   local_14._0_1_ = 9;
-  iVar8 = new ((void *)((ShipBehaviour *)local_bc)) ShipBehaviour(local_c8, local_d4);
+  iVar8 = (int)(new ((void *)((ShipBehaviour *)local_bc)) ShipBehaviour(local_c8, local_d4));
   local_14 = CONCAT31(local_14._1_3_,4);
   *(int *)(pSVar16 + 0x44) = iVar8;
   *(undefined4 *)(iVar8 + 0x74) = 1;
@@ -3152,7 +3152,7 @@ ShipModule * V12::readShipModule(_iobuf * param_1)
   else {
     local_38 = (ShipModule *)operator_new(0x88);
     // [seh] local_8._0_1_ = 1;
-    local_30 = new ((void *)(local_38)) ShipModule(pSVar3);
+    local_30 = (int)(new ((void *)(local_38)) ShipModule(pSVar3));
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     iVar13 = 0;
     pcVar12 = (code *)PTR_fread_005cf288;
@@ -3184,7 +3184,7 @@ ShipModule * V12::readShipModule(_iobuf * param_1)
 LAB_004c088f:
         puVar4[1] = uVar5;
         *(undefined4 **)(iVar13 + 4 + *(int *)(local_30 + 0xc)) = puVar4;
-        **(undefined4 **)(iVar13 + 4 + *(int *)(local_30 + 0xc)) = local_38;
+        **(undefined4 **)(iVar13 + 4 + *(int *)(local_30 + 0xc)) = (undefined4)(local_38);
       }
       iVar13 = iVar13 + 4;
     } while (iVar13 < 0x50);
@@ -3217,7 +3217,7 @@ LAB_004c088f:
 LAB_004c0936:
         puVar4[1] = uVar5;
         *(undefined4 **)(iVar13 + *(int *)(local_30 + 0xc)) = puVar4;
-        **(undefined4 **)(iVar13 + *(int *)(local_30 + 0xc)) = local_3c;
+        **(undefined4 **)(iVar13 + *(int *)(local_30 + 0xc)) = (undefined4)(local_3c);
       }
       iVar13 = iVar13 + 4;
     } while (iVar13 < 0xa4);

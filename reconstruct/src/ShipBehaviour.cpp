@@ -363,7 +363,7 @@ void ShipBehaviour::configureShipDesires()
       ghidra::str::assign(local_44,"Scan",4);
       new ((void *)(pAVar4)) AIDesire(1);
       // [seh] local_8 = 0xffffffff;
-      *(undefined ***)pAVar4 = AIScan::vftable;
+      *(undefined ***)pAVar4 = (undefined **)(AIScan::vftable);
       *(undefined1 **)(pAVar4 + 0x30) = &DAT_bf800000;
       *(undefined4 *)(pAVar4 + 0x34) = 0;
       ppAVar1 = *(AnimationFrames ***)((char *)this + 200);
@@ -405,7 +405,7 @@ void ShipBehaviour::configureShipDesires()
         local_44[0] = (std::string)0x0;
         ghidra::str::assign(local_44,"Hunt",4);
         new ((void *)(pAVar4)) AIDesire(3);
-        *(undefined ***)pAVar4 = AIHunt::vftable;
+        *(undefined ***)pAVar4 = (undefined **)(AIHunt::vftable);
         *(undefined4 *)(pAVar4 + 0x30) = 0;
         *(undefined4 *)(pAVar4 + 0x40) = 0;
         *(undefined4 *)(pAVar4 + 0x44) = 0;
@@ -420,7 +420,7 @@ void ShipBehaviour::configureShipDesires()
         local_44[0] = (std::string)0x0;
         ghidra::str::assign(local_44,"Piracy",6);
         new ((void *)(pAVar4)) AIDesire(4);
-        *(undefined ***)pAVar4 = AIPiracy::vftable;
+        *(undefined ***)pAVar4 = (undefined **)(AIPiracy::vftable);
         *(undefined4 *)(pAVar4 + 0x30) = 0;
         ((byte *)(pAVar4))[0x3c] = 0;
         ((byte *)(pAVar4))[0x3e] = 0;
@@ -438,7 +438,7 @@ void ShipBehaviour::configureShipDesires()
         local_44[0] = (std::string)0x0;
         ghidra::str::assign(local_44,"Scavenge",8);
         new ((void *)(pAVar4)) AIDesire(5);
-        *(undefined ***)pAVar4 = AIScavenge::vftable;
+        *(undefined ***)pAVar4 = (undefined **)(AIScavenge::vftable);
         *(undefined4 *)(pAVar4 + 0x38) = 0;
       }
       else {
@@ -459,7 +459,7 @@ void ShipBehaviour::configureShipDesires()
           local_44[0] = (std::string)0x0;
           ghidra::str::assign(local_44,"Patrol",6);
           new ((void *)(pAVar4)) AIDesire(6);
-          *(undefined ***)pAVar4 = AIPatrol::vftable;
+          *(undefined ***)pAVar4 = (undefined **)(AIPatrol::vftable);
           *(undefined4 *)(pAVar4 + 0x3c) = 0;
           *(undefined4 *)(pAVar4 + 0x40) = 0;
           *(undefined4 *)(pAVar4 + 0x44) = 0;
@@ -530,7 +530,7 @@ void ShipBehaviour::configureShipDesires()
         local_44[0] = (std::string)0x0;
         ghidra::str::assign(local_44,"Follow",6);
         new ((void *)(pAVar4)) AIDesire(7);
-        *(undefined ***)pAVar4 = AIFollow::vftable;
+        *(undefined ***)pAVar4 = (undefined **)(AIFollow::vftable);
         *(undefined4 *)(pAVar4 + 0x30) = 0;
         *(undefined4 *)(pAVar4 + 0x34) = 0;
         *(undefined4 *)(pAVar4 + 0x38) = 0;

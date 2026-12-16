@@ -81,7 +81,7 @@ UI_PowerScreen::~UI_PowerScreen()
     *(undefined4 *)((char *)this + 0x434) = 0;
     *(undefined4 *)((char *)this + 0x438) = 0;
   }
-  *(undefined ***)this = ScreenElement::vftable;
+  *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
   ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
@@ -173,8 +173,8 @@ void UI_PowerScreen::render()
   }
   **(undefined1 **)((char *)this + 0x288) = 1;
   iVar2 = *(int *)this;
-  uVar1 = new (aSStack_10) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4)
-                             );
+  uVar1 = (undefined4)(new (aSStack_10) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4)
+                             ));
   (**(code **)(iVar2 + 0xac))(uVar1);
   return;
 }
@@ -376,7 +376,7 @@ LAB_00580dd3:
   fVar23 = 8.087647e-39;
   pUVar15 = UIText::create(0);
   local_210 = 0x3f000000;
-  local_20c = (UI_BDBar *)0x0;
+  local_20c = (undefined4)((UI_BDBar *)0x0);
   local_14._0_1_ = 5;
   // [seh] puStack_280 = &local_210;
   fStack_284 = 8.08772e-39;
@@ -395,13 +395,13 @@ LAB_00580dd3:
   if (0.0 < fVar22) {
     local_1f0 = (int)(*(int *)(pUVar21 + 0x428) + (*(int *)(pUVar21 + 0x428) >> 0x1f & 3U)) >> 2;
     local_1ec = *(int *)(pUVar21 + 0x42c) + -0x10;
-    local_20c = operator_new(0x460);
+    local_20c = (undefined4)(operator_new(0x460));
     local_14._0_1_ = 7;
     piVar16 = (int *)new ((UI_StatusBar *)local_20c) UI_StatusBar(*(ScreenInterface **)(pUVar21 + 0x278),
                                 local_200,*(bool **)(pUVar21 + 0x288),fVar23,100.0,local_1f0,
                                 local_1ec);
     local_210 = 0;
-    local_20c = (UI_BDBar *)0x0;
+    local_20c = (undefined4)((UI_BDBar *)0x0);
     local_14._0_1_ = 8;
     (**(code **)(*piVar16 + 0xa0))();
     local_14._0_1_ = 6;
@@ -440,11 +440,11 @@ LAB_00580dd3:
     (*(ComponentInterfaceInstance **)(param_1 + 0xc))->getPowerModifier();
   }
 LAB_00581363:
-  local_20c = operator_new(0x458);
+  local_20c = (undefined4)(operator_new(0x458));
   local_14._0_1_ = 9;
   piVar16 = (int *)new ((void *)(local_20c)) UI_BDBar(*(ScreenInterface **)(pUVar21 + 0x278), local_200, *(bool **)(pUVar21 + 0x288), extraout_ECX, local_1f0, local_1ec);
   local_210 = 0x3f800000;
-  local_20c = (UI_BDBar *)0x0;
+  local_20c = (undefined4)((UI_BDBar *)0x0);
   local_14._0_1_ = 10;
   (**(code **)(*piVar16 + 0xa0))();
   local_14 = CONCAT31(local_14._1_3_,6);

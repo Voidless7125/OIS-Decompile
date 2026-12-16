@@ -65,7 +65,7 @@ void UI_PowerDetailScreen::render()
   updateRender();
   **(undefined1 **)((char *)this + 0x288) = 1;
   iVar1 = *(int *)this;
-  uVar6 = new (local_24) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  uVar6 = (undefined4)(new (local_24) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4)));
   (**(code **)(iVar1 + 0xac))(uVar6);
   // [seh] ExceptionList = local_10;
   return;

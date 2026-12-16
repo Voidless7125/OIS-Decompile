@@ -77,7 +77,7 @@ UI_SelectTray::~UI_SelectTray()
     *(undefined4 *)((char *)this + 0x450) = 0;
     *(undefined4 *)((char *)this + 0x454) = 0;
   }
-  *(undefined ***)this = ScreenElement::vftable;
+  *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
   ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
@@ -220,8 +220,8 @@ void UI_SelectTray::render()
   // [seh] local_8 = 0xffffffff;
   (**(code **)(**(int **)((char *)this + 0x448) + 0x48))();
   iVar12 = **(int **)((char *)this + 0x448);
-  uVar8 = new ((Size *)&local_1c) cocos2d::Size((float)*(int *)((char *)this + 0x434),
-                              (float)*(int *)((char *)this + 0x2a4));
+  uVar8 = (uint)(new ((Size *)&local_1c) cocos2d::Size((float)*(int *)((char *)this + 0x434),
+                              (float)*(int *)((char *)this + 0x2a4)));
   (**(code **)(iVar12 + 0xac))();
   pcVar15 = *(char **)((char *)this + 0x448);
   (**(code **)(*(int *)this + 0x10c))();

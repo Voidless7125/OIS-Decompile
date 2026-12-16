@@ -328,7 +328,7 @@ void HardwareOutput::addPort(char * param_2)
   *(undefined4 *)(pAVar5 + 0x10) = 0;
   *(undefined4 *)(pAVar5 + 0x14) = 0;
   // [seh] local_8._0_1_ = 4;
-  *(undefined ***)pAVar5 = HardwareInterface::vftable;
+  *(undefined ***)pAVar5 = (undefined **)(HardwareInterface::vftable);
   ghidra::str::ctor((std::string *)(pAVar5 + 0x18),(std::string *)local_4c);
   *(undefined4 *)(pAVar5 + 0x40) = 0;
   *(undefined4 *)(pAVar5 + 0x44) = 0xf;

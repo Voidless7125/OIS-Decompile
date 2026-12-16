@@ -49,7 +49,7 @@ void UI_SystemBar::render()
     operator_delete(pvVar5,pnVar6);
   }
   iVar1 = **(int **)((char *)this + 0x42c);
-  uVar4 = new (local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  uVar4 = (undefined4)(new (local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4)));
   (**(code **)(iVar1 + 0xac))(uVar4);
   (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x42c));
   **(undefined1 **)((char *)this + 0x288) = 1;

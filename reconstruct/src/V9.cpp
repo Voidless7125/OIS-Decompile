@@ -133,7 +133,7 @@ void V9::loadFogOfWarState(_iobuf * param_1)
         ghidra::lib::_Tree___Insert_hint((ghidra::lib::_Tree_t *)local_3c,&local_44,puVar10,p_Var7 + 0x10,p_Var7);
         puVar10 = local_44;
       }
-      puVar10[5] = local_30;
+      puVar10[5] = (undefined4)(local_30);
       local_34 = local_34 + 1;
     } while (local_34 < local_18);
   }

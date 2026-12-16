@@ -267,7 +267,7 @@ LAB_004c2ce8:
         // [seh] local_8._0_1_ = 7;
         local_7c = (Weapon *)pCVar5;
         SaveHandler::readLengthString(p_Var20);
-        iVar16 = new ((void *)(pCVar5)) ConsoleDamage();
+        iVar16 = (int)(new ((void *)(pCVar5)) ConsoleDamage());
         // [seh] local_8._0_1_ = 2;
         fread((void *)(iVar16 + 0x20),4,1,in_ECX);
         p_Var20 = (_iobuf *)&DAT_00000001;

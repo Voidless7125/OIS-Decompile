@@ -111,7 +111,7 @@ GameData::GameData()
   puVar3[3] = 0;
   puVar3[4] = 0;
   p_Var4 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_00);
-  puVar3[3] = p_Var4;
+  puVar3[3] = (undefined4)(p_Var4);
   puVar3[5] = 0;
   puVar3[6] = 0;
   puVar3[7] = 0;

@@ -3605,7 +3605,7 @@ LAB_0049fca9:
             pSVar15 = (ShipModule *)*puVar18;
             if (*(ModuleType *)(*(int *)(pSVar15 + 8) + 4) == local_3c) {
               (this_00)->removeModule(pSVar15);
-              *(undefined ***)pSVar15 = ShipModule::vftable;
+              *(undefined ***)pSVar15 = (undefined **)(ShipModule::vftable);
               operator_delete(pSVar15,(nothrow_t *)0x88);
               pSVar14 = pSVar5;
               goto LAB_0049fce2;

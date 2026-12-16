@@ -1455,8 +1455,8 @@ void UIText::update()
       // [seh] local_8._0_1_ = 1;
       new (pSVar6) cocos2d::Sprite();
       // [seh] local_8._0_1_ = 2;
-      *(undefined ***)pSVar6 = DummyObject::vftable_for_cocos2d__Node_;
-      *(undefined ***)(pSVar6 + 0x278) = DummyObject::vftable_for_cocos2d__TextureProtocol_;
+      *(undefined ***)pSVar6 = (undefined **)(DummyObject::vftable_for_cocos2d__Node_);
+      *(undefined ***)(pSVar6 + 0x278) = (undefined **)(DummyObject::vftable_for_cocos2d__TextureProtocol_);
       (pSVar6).initWithFile((std::string *)local_2c);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       if (0xf < local_18) {

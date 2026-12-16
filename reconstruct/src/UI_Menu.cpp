@@ -256,7 +256,7 @@ LAB_0056fac9:
     *(undefined4 *)((char *)this + 0x43c) = 0;
     *(undefined4 *)((char *)this + 0x440) = 0;
   }
-  *(undefined ***)this = ScreenElement::vftable;
+  *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
   ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;

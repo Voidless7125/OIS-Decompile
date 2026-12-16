@@ -134,14 +134,14 @@ bool AppDelegate::applicationDidFinishLaunching()
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_02)) Stats();
     // [seh] local_8 = 0xffffffff;
   }
-  iVar4 = SteamInternal_ContextInit();
+  iVar4 = (int)(SteamInternal_ContextInit());
   if ((*(int *)(iVar4 + 0x14) != 0) &&
-     (iVar4 = SteamInternal_ContextInit(), *(int *)(iVar4 + 4) != 0)) {
-    iVar4 = SteamInternal_ContextInit();
+     (iVar4 = (int)(SteamInternal_ContextInit()), *(int *)(iVar4 + 4) != 0)) {
+    iVar4 = (int)(SteamInternal_ContextInit());
     cVar1 = (**(code **)(**(int **)(iVar4 + 4) + 4))();
     if (cVar1 != '\0') {
       debugPrint("DETAIL","Requesting Steam Stats");
-      iVar4 = SteamInternal_ContextInit();
+      iVar4 = (int)(SteamInternal_ContextInit());
       (**(code **)**(undefined4 **)(iVar4 + 0x14))();
     }
   }
@@ -262,7 +262,7 @@ bool AppDelegate::applicationDidFinishLaunching()
     else {
       memset(this_04,0,0x298);
       new (this_04) cocos2d::Layer();
-      *(undefined ***)this_04 = Game::vftable;
+      *(undefined ***)this_04 = (undefined **)(Game::vftable);
     }
     // [seh] local_8 = CONCAT31(local_8._1_3_,5);
     if (this_04 != (Layer *)0x0) {

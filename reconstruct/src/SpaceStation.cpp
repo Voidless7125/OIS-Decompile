@@ -1122,7 +1122,7 @@ void SpaceStation::populatePassengers()
             if (uVar12 != 0) {
               do {
                 if ((Passenger *)*puVar8 != local_24) {
-                  *puVar9 = (Passenger *)*puVar8;
+                  *puVar9 = (undefined4)((Passenger *)*puVar8);
                   puVar9 = puVar9 + 1;
                 }
                 uVar5 = uVar5 + 1;
