@@ -405,7 +405,7 @@ void UI_Menu::render()
       ghidra::lib::_Traits_equal___x28_x29("",0,pcVar4,unaff_EDI);
       pAStack_60 = (AnimationFrames *)0x56fd54;
       strUsingArgs((char *)&stack0xffffffb0);
-      pUVar5 = UIText::create();
+      pUVar5 = UIText::create(*(std::string *)(&stack0xffffffb0), 0.0f, false);
       // [seh] local_8 = 0;
       local_14 = pUVar5;
       (**(code **)(*(int *)pUVar5 + 0xa0))();

@@ -205,7 +205,7 @@ void UI_NewsTicker::render()
   }
   ghidra::str::ctor((std::string *)&stack0xffffff94,(std::string *)local_2c)
   ;
-  pUVar4 = UIText::create();
+  pUVar4 = UIText::create(*(std::string *)(&stack0xffffff94), 0.0f, false);
   local_38 = 0;
   local_34 = 0;
   *(float *)((char *)this_ + 0x428) = (float)*(int *)(*(int *)((char *)this_ + 0x278) + 0x68);

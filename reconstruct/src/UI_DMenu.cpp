@@ -525,7 +525,7 @@ LAB_005688e2:
       }
       strUsingArgs(acStack_d0,"`%c%s",(uint)(*(uint *)((char *)this + 0x450) != local_64) * 4 + 0x21,puVar5)
       ;
-      pUVar6 = UIText::create();
+      pUVar6 = UIText::create(*(std::string *)(acStack_d0), 0.0f, false);
       local_7c = 0x3f000000;
       local_78 = 0x3f000000;
       // [seh] local_8 = 4;

@@ -778,7 +778,7 @@ void UI_Sheet::render()
       acStack_f8[2] = 'X';
       acStack_f8[3] = '\0';
       strUsingArgs((char *)&stack0xffffff1c);
-      pUVar12 = UIText::create();
+      pUVar12 = UIText::create(*(std::string *)(&stack0xffffff1c), 0.0f, false);
       local_94 = 0;
       local_90 = 0;
       // [seh] local_8._0_1_ = 5;
@@ -800,7 +800,7 @@ void UI_Sheet::render()
         ppppuVar11 = (undefined4 ****)local_44[0];
       }
       strUsingArgs(acStack_f8,"`%c%s",local_74 & 0xff,ppppuVar11);
-      local_60 = (AnimationFrames *)UIText::create();
+      local_60 = (AnimationFrames *)UIText::create(*(std::string *)(acStack_f8), 0.0f, false);
       local_70 = 0;
       local_6c = 0;
       // [seh] local_8._0_1_ = 6;
@@ -853,7 +853,7 @@ void UI_Sheet::render()
   if ((((char *)this_)[0x455] != (byte)0x0) && (**(int **)((char *)this_ + 0x450) != -1)) {
     ghidra::str::ctor
               ((std::string *)&stack0xffffff1c,(std::string *)((char *)this_ + 0x458));
-    pUVar12 = UIText::create();
+    pUVar12 = UIText::create(*(std::string *)(&stack0xffffff1c), 0.0f, false);
     local_70 = 0;
     local_6c = 0;
     // [seh] local_8 = 7;
@@ -924,7 +924,7 @@ void UI_Sheet::render()
       uVar18 = 0x38;
     }
     strUsingArgs(acStack_f8,"`%c`a1",uVar18);
-    pUVar12 = UIText::create();
+    pUVar12 = UIText::create(*(std::string *)(acStack_f8), 0.0f, false);
     local_70 = 0x3f000000;
     local_6c = 0x3f000000;
     // [seh] local_8 = 0xb;
@@ -1008,7 +1008,7 @@ LAB_0058b468:
       *(int *)((char *)this_ + 0x4a8) = *(int *)((char *)this_ + 0x4a8) + 4;
     }
     strUsingArgs(acStack_f8,"`%c`a2",local_7c);
-    pUVar12 = UIText::create();
+    pUVar12 = UIText::create(*(std::string *)(acStack_f8), 0.0f, false);
     local_94 = 0x3f000000;
     local_90 = 0x3f000000;
     // [seh] local_8 = 0xf;

@@ -63,7 +63,7 @@ void UI_StatusBar::render()
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"white.png",9);
   // [seh] local_8 = 0;
-  pSVar4 = cocos2d::Sprite::create((std::string *)local_2c);
+  pSVar4 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
   // [seh] local_8 = 0xffffffff;
   *(Sprite **)((char *)this + 0x428) = pSVar4;
   if (0xf < local_18) {
@@ -111,7 +111,7 @@ void UI_StatusBar::render()
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"white.png",9);
   // [seh] local_8 = 2;
-  pSVar4 = cocos2d::Sprite::create((std::string *)local_2c);
+  pSVar4 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
   // [seh] local_8 = 0xffffffff;
   *(Sprite **)(pUVar3 + 0x42c) = pSVar4;
   if (0xf < local_18) {

@@ -125,7 +125,7 @@ void UI_SensorWaveform::render()
       do {
         fVar10 = local_30;
         strUsingArgs(acStack_94,"`0%d",(&WAVEFORM_DESCRIPTORS)[(int)local_30]);
-        pUVar6 = UIText::create();
+        pUVar6 = UIText::create(*(std::string *)(acStack_94), 0.0f, false);
         *(UIText **)(this + (int)fVar10 * 4 + 0x434) = pUVar6;
         if (fVar10 == 0.0) {
           // [seh] local_8 = 2;

@@ -2983,7 +2983,7 @@ LAB_00531c0e:
     }
     ghidra::str::ctor
               ((std::string *)&stack0xffffff84,(std::string *)&local_2c);
-    pUVar6 = UIText::create();
+    pUVar6 = UIText::create(*(std::string *)(&stack0xffffff84), 0.0f, false);
     *(UIText **)((char *)this + 0x368) = pUVar6;
     local_50 = 0;
     local_4c = (RoomObject *)0x3f800000;
@@ -3139,7 +3139,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
           angleInDegreesFrom(Vec2(), Vec2());
           fVar6 = 4.0;
           iVar8 = **(int **)(this_00 + 0x3dc);
-          pRVar5 = cocos2d::RotateTo::create(1.4,(Vec3 *)&stack0xffffffc8);
+          pRVar5 = cocos2d::RotateTo::create(std::string(), 0.0f, false);
           cocos2d::EaseInOut::create((ActionInterval *)pRVar5,fVar6);
           (**(code **)(iVar8 + 0x1d0))();
           // [seh] local_8 = (uint)local_8._1_3_ << 8;

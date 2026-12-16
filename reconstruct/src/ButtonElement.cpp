@@ -203,7 +203,7 @@ LAB_0056f177:
     pBVar9 = *(ButtonElement **)pBVar9;
   }
   strUsingArgs((char *)&stack0xffffff84,"`%c%s",uVar11,pBVar9);
-  pUVar7 = UIText::create();
+  pUVar7 = UIText::create(*(std::string *)(&stack0xffffff84), 0.0f, false);
   // [seh] local_8 = 6;
   local_38 = (AnimationFrames *)pUVar7;
   (**(code **)(*(int *)pUVar7 + 0xa0))();

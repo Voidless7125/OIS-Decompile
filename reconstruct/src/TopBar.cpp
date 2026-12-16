@@ -708,7 +708,7 @@ LAB_00562b84:
       if (local_1c < 0x51) {
         ghidra::str::ctor
                   ((std::string *)&stack0xfffffea4,(std::string *)local_2c);
-        pUVar7 = UIText::create();
+        pUVar7 = UIText::create(*(std::string *)(&stack0xfffffea4), 0.0f, false);
         local_108 = (Sprite *)pUVar7;
         (**(code **)(*(int *)pUVar7 + 0x48))();
         (**(code **)(**(int **)((char *)this + 0x2c) + 0x108))();
@@ -851,7 +851,7 @@ LAB_00562b84:
   }
   else {
     ghidra::str::assign((std::string *)&stack0xfffffea4,"`!Information in Space",0x16);
-    pUVar7 = UIText::create();
+    pUVar7 = UIText::create(*(std::string *)(&stack0xfffffea4), 0.0f, false);
     local_108 = (Sprite *)pUVar7;
     (**(code **)(*(int *)pUVar7 + 0x48))();
     (**(code **)(**(int **)((char *)this + 0x2c) + 0x108))();
@@ -876,7 +876,7 @@ LAB_00562b84:
       // [seh] local_8 = 0xd;
       ghidra::str::ctor((std::string *)&uStack_174,(std::string *)local_2c);
       strWithMaxLength(*(std::string *)(&uStack_174), 0);
-      pUVar7 = UIText::create();
+      pUVar7 = UIText::create(*(std::string *)(&uStack_174), 0.0f, false);
       *(UIText **)((char *)this + 100) = pUVar7;
       ((Ref *)pUVar7)->retain();
       local_110 = 0x3f000000;
@@ -927,7 +927,7 @@ LAB_005635ea:
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
     ghidra::str::ctor((std::string *)&uStack_174,(std::string *)local_104);
     strWithMaxLength(*(std::string *)(&uStack_174), 0);
-    pUVar7 = UIText::create();
+    pUVar7 = UIText::create(*(std::string *)(&uStack_174), 0.0f, false);
     *(UIText **)((char *)this + 100) = pUVar7;
     ((Ref *)pUVar7)->retain();
     local_128 = 0x3f000000;

@@ -727,7 +727,7 @@ void UI_IconTray::render()
                 ghidra::str::ctor
                           ((std::string *)&stack0xffffff00,
                            (std::string *)(iVar17 + 0x20 + iVar7));
-                pUVar14 = UIText::create();
+                pUVar14 = UIText::create(*(std::string *)(&stack0xffffff00), 0.0f, false);
                 local_84 = 0x3f000000;
                 local_80 = 0x3f000000;
                 // [seh] local_8 = 4;
@@ -738,7 +738,7 @@ void UI_IconTray::render()
               ghidra::str::ctor
                         ((std::string *)&stack0xffffff00,
                          (std::string *)(iVar7 + 0x20 + iVar17));
-              pUVar14 = UIText::create();
+              pUVar14 = UIText::create(*(std::string *)(&stack0xffffff00), 0.0f, false);
               local_8c = 0;
               local_88 = 0;
               // [seh] local_8 = 5;
@@ -751,7 +751,7 @@ void UI_IconTray::render()
               ghidra::str::ctor
                         ((std::string *)&stack0xffffff00,
                          (std::string *)(iVar17 + 0x20 + iVar7));
-              pUVar14 = UIText::create();
+              pUVar14 = UIText::create(*(std::string *)(&stack0xffffff00), 0.0f, false);
               local_7c = 0x3f000000;
               local_78 = 0;
               // [seh] local_8 = 3;
@@ -876,7 +876,7 @@ LAB_0056c771:
         if ((iVar7 != -999) && (iVar7 != 0)) {
           pAStack_110 = (AnimationFrames *)0x56c80e;
           strUsingArgs((char *)&stack0xffffff00);
-          local_34 = (AnimationFrames *)UIText::create();
+          local_34 = (AnimationFrames *)UIText::create(*(std::string *)(&stack0xffffff00), 0.0f, false);
           local_9c = 0x3f800000;
           local_98 = 0x3f800000;
           // [seh] local_8 = 7;
@@ -896,7 +896,7 @@ LAB_0056c771:
         if (-1 < *(int *)(*(int *)local_4c + 0x1c + iVar17)) {
           pAStack_110 = (AnimationFrames *)0x56c8f0;
           strUsingArgs((char *)&stack0xffffff00);
-          local_34 = (AnimationFrames *)UIText::create();
+          local_34 = (AnimationFrames *)UIText::create(*(std::string *)(&stack0xffffff00), 0.0f, false);
           local_a4 = 0x3f800000;
           local_a0 = 0;
           // [seh] local_8 = 8;
@@ -1066,7 +1066,7 @@ LAB_0056cc59:
     uVar19 = 0x38;
   }
   strUsingArgs((char *)&uStack_114,"`%c`a1",uVar19);
-  pUVar14 = UIText::create();
+  pUVar14 = UIText::create(*(std::string *)(&uStack_114), 0.0f, false);
   local_5c = 0x3f000000;
   local_58 = 0x3f000000;
   // [seh] local_8 = 0xe;
@@ -1172,7 +1172,7 @@ LAB_0056d0b3:
     *(int *)(pUVar22 + 0x484) = *(int *)(pUVar22 + 0x484) + 4;
   }
   strUsingArgs((char *)&uStack_114,"`%c`a2",local_54);
-  pUVar14 = UIText::create();
+  pUVar14 = UIText::create(*(std::string *)(&uStack_114), 0.0f, false);
   local_6c = 0x3f000000;
   local_68 = 0x3f000000;
   // [seh] local_8 = 0x12;

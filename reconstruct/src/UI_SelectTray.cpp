@@ -242,7 +242,7 @@ void UI_SelectTray::render()
         local_34 = *(AnimationFrames **)(iVar13 + iVar12 + 0x14);
         ghidra::lib::_Traits_equal___x28_x29(local_44,*(uint *)(pcVar1 + 0x10),pcVar15,uVar8);
         strUsingArgs((char *)&puStack_84);
-        pUVar9 = UIText::create();
+        pUVar9 = UIText::create(*(std::string *)(&puStack_84), 0.0f, false);
         local_1c = 0;
         local_18 = 0x3f800000;
         // [seh] local_8 = 2;
@@ -310,7 +310,7 @@ void UI_SelectTray::render()
     }
   }
   strUsingArgs((char *)&stack0xffffff68,"`%c`a1",uVar14);
-  pUVar9 = UIText::create();
+  pUVar9 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
   *(UIText **)((char *)this + 0x43c) = pUVar9;
   local_1c = 0x3f000000;
   local_18 = 0x3f000000;
@@ -381,7 +381,7 @@ LAB_00585757:
   // [seh] puStack_84 = (undefined4 *)0x585a81;
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs((char *)&stack0xffffff68,"`%c`a2",uVar14);
-  pUVar9 = UIText::create();
+  pUVar9 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
   *(UIText **)((char *)this + 0x444) = pUVar9;
   local_1c = 0x3f000000;
   local_18 = 0x3f000000;

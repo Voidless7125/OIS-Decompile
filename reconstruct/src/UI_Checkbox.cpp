@@ -71,7 +71,7 @@ void UI_Checkbox::render()
     pUVar3 = *(UI_Checkbox **)pUVar3;
   }
   strUsingArgs((char *)&stack0xffffffb4,"`%c%s",(int)cVar6,pUVar3);
-  pUVar4 = UIText::create();
+  pUVar4 = UIText::create(*(std::string *)(&stack0xffffffb4), 0.0f, false);
   *(UIText **)((char *)this + 0x42c) = pUVar4;
   local_18 = 0;
   local_14 = 0x3f000000;

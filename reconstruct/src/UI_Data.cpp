@@ -127,7 +127,7 @@ void UI_Data::render()
     uVar3 = ghidra::lib::_Traits_find___x28_x29((char *)0x0,0x622444,4,pcVar1,unaff_EDI);
     if (uVar3 == 0xffffffff) {
       ghidra::str::ctor((std::string *)&stack0xffffff68,pbVar12);
-      pUVar9 = UIText::create(0);
+      pUVar9 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
       *(UIText **)((char *)this + 0x440) = pUVar9;
       // [seh] local_8 = 3;
       (**(code **)(*(int *)pUVar9 + 0xa0))();

@@ -130,7 +130,7 @@ void UI_TextBox::render()
       ppppuVar10 = (undefined4 ****)local_44;
     }
     strUsingArgs((char *)&stack0xffffff70,"`7%s%s",ppppuVar10,pcVar12);
-    pUVar4 = UIText::create(0);
+    pUVar4 = UIText::create(*(std::string *)(&stack0xffffff70), 0.0f, false);
     *(UIText **)((char *)this + 0x42c) = pUVar4;
     local_64 = 0;
     local_60 = 0x3f000000;
@@ -169,7 +169,7 @@ void UI_TextBox::render()
       ppppuVar10 = (undefined4 ****)local_44;
     }
     strUsingArgs((char *)&stack0xffffff70,"`8%s",ppppuVar10);
-    pUVar4 = UIText::create(0);
+    pUVar4 = UIText::create(*(std::string *)(&stack0xffffff70), 0.0f, false);
     *(UIText **)((char *)this + 0x42c) = pUVar4;
     local_64 = 0;
     local_60 = 0x3f000000;

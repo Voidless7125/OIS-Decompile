@@ -92,7 +92,7 @@ void UI_SensorDisplay::render()
   // [seh] puStack_5c = (undefined4 *)0x5862dc;
   (**(code **)(iVar1 + 0xac))();
   ghidra::str::ctor(abStack_70,(std::string *)((char *)this + 0x448));
-  pUVar4 = UIText::create(0);
+  pUVar4 = UIText::create(*(std::string *)(abStack_70), 0.0f, false);
   *(UIText **)((char *)this + 0x460) = pUVar4;
   local_3c = 0;
   local_38 = 0;

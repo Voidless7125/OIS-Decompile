@@ -1007,7 +1007,7 @@ void TextEngine::render()
   if (((char *)this)[0x29] != (byte)0x0) {
     ghidra::str::ctor
               ((std::string *)&uStack_34,(std::string *)((char *)this + 0x44));
-    (*(TextField **)this)->setText(*(std::string *)(&uStack_34), extraout_ECX_01, iVar6);
+    (*(TextField **)this)->setText(*(std::string *)(&uStack_34), false, false);
   }
   iStack_24 = *(int *)((char *)this + 0x20) + -1;
   local_30 = *(undefined2 *)((char *)this + 0x5f);
@@ -1028,7 +1028,7 @@ void TextEngine::render()
         ghidra::str::ctor
                   ((std::string *)&uStack_34,
                    (std::string *)(iVar5 + ((uVar1 - uVar8) + -1) * 0x18));
-        (*(TextField **)this)->setText(*(std::string *)(&uStack_34), extraout_ECX_02, iVar6 - uVar7);
+        (*(TextField **)this)->setText(*(std::string *)(&uStack_34), false, false);
       }
       uVar8 = uVar8 + 1;
     } while ((int)uVar8 < iVar6);

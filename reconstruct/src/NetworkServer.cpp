@@ -5300,7 +5300,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
         }
         else if ((param_1[0x43] != '\0') &&
                 (bVar1 = ghidra::lib::_Traits_equal___x28_x29("launch",6,pcVar2,unaff_EDI), bVar1)) {
-          forceSessionToBegin(local_4c);
+          ((NetworkServer *)0)->forceSessionToBegin();
         }
         if (0xf < local_30) {
           pnVar11 = (nothrow_t *)(local_30 + 1);

@@ -157,7 +157,7 @@ void UI_Button::render()
   if (((char *)this)[0x430] == (byte)0x0) {
     ghidra::str::ctor
               ((std::string *)&stack0xffffff68,(std::string *)local_44);
-    pUVar3 = UIText::create();
+    pUVar3 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
     *(UIText **)((char *)this + 0x45c) = pUVar3;
     local_70 = 0x3f000000;
     local_6c = (UI_Button *)0x3f000000;
@@ -336,7 +336,7 @@ LAB_00565cdb:
   }
   else {
     strUsingArgs((char *)&stack0xffffff68);
-    pUVar3 = UIText::create();
+    pUVar3 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
     *(UIText **)((char *)this + 0x45c) = pUVar3;
     local_70 = 0x3f000000;
     local_6c = (UI_Button *)0x3f000000;

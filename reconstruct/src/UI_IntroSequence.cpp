@@ -199,7 +199,7 @@ LAB_0056eb9e:
     ghidra::str::append((std::string *)local_2c,pcVar7,uVar8);
   }
   ghidra::str::ctor((std::string *)&uStack_74,(std::string *)local_2c);
-  pUVar4 = UIText::create(0);
+  pUVar4 = UIText::create(*(std::string *)(&uStack_74), 0.0f, false);
   // [seh] local_8._0_1_ = 2;
   local_30 = (AnimationFrames *)pUVar4;
   (**(code **)(*(int *)pUVar4 + 0xa0))();

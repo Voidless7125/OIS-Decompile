@@ -8121,7 +8121,7 @@ void GameLogic::trackGoodsBought(std::string hg_pdb_p0, std::string hg_pdb_p1, i
                     operator_delete(ppppcVar9,pnVar10);
                     this_00 = extraout_ECX_00;
                   }
-                  checkContracts(this_00);
+                  ((GameLogic *)0)->checkContracts();
                   pcVar12 = param_3;
                   break;
                 }

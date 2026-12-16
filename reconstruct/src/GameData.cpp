@@ -841,7 +841,7 @@ Room * GameData::getRoom(std::string hg_pdb_p0, int hg_pdb_p1)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_34,(std::string *)&param_2);
-  this_ = getStructure(*(std::string *)(abStack_34), pGVar1);
+  this_ = ((GameData *)0)->getStructure(*(std::string *)(abStack_34), pGVar1);
   if (this_ == (Structure *)0x0) {
     debugPrint("ERROR","Error: invalid structure \'%s\'");
     uStack_30 = 0x4a7774;
@@ -1117,7 +1117,7 @@ void GameData::setUniqueObjects(std::string hg_pdb_p0, int hg_pdb_p1, bool hg_pd
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_44,(std::string *)&param_4);
-  pSVar2 = getStructure(*(std::string *)(abStack_44), pGVar1);
+  pSVar2 = ((GameData *)0)->getStructure(*(std::string *)(abStack_44), pGVar1);
   local_14 = 0;
   iVar5 = *(int *)(pSVar2 + 0x18);
   if (*(int *)(pSVar2 + 0x1c) - iVar5 >> 2 != 0) {

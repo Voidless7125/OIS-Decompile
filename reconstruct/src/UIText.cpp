@@ -1682,7 +1682,7 @@ LAB_0055ff9a:
                   ghidra::str::assign
                             ((std::string *)local_2c,pcVar3,(int)pcVar14 - (int)(pcVar3 + 1));
                   // [seh] local_8 = 3;
-                  this_00 = (Ref *)cocos2d::Sprite::create((std::string *)local_2c);
+                  this_00 = (Ref *)cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
                 }
                 // [seh] local_8 = -1;
                 local_44 = this_00;
@@ -1757,7 +1757,7 @@ LAB_0055ff9a:
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
       ghidra::str::assign((std::string *)local_2c,"white.png",9);
       // [seh] local_8 = 7;
-      pSVar6 = cocos2d::Sprite::create((std::string *)local_2c);
+      pSVar6 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
       // [seh] local_8 = 0xffffffff;
       *(Sprite **)((char *)this_ + 0x280) = pSVar6;
       if (0xf < local_18) {

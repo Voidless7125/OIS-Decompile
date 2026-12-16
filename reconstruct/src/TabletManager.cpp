@@ -1192,7 +1192,7 @@ void TabletManager::selectElement()
           fVar12 = 4.0;
           iVar13 = **(int **)(*(int *)(pPVar3 + 0x34c) + 0x3dc);
           uStack_30 = 0x55bfc1;
-          pRVar4 = cocos2d::RotateTo::create(1.4,(Vec3 *)(*(int *)(pPVar3 + 0x34c) + 0x40));
+          pRVar4 = cocos2d::RotateTo::create(std::string(), 0.0f, false);
           cocos2d::EaseInOut::create((ActionInterval *)pRVar4,fVar12);
           (**(code **)(iVar13 + 0x1d0))();
         }

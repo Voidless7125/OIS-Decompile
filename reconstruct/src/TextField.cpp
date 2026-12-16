@@ -294,7 +294,7 @@ void TextField::update()
             ghidra::str::assign
                       ((std::string *)local_2c,pcVar3,(int)pcVar16 - (int)local_38);
             // [seh] local_8 = 0;
-            pSVar6 = cocos2d::Sprite::create((std::string *)local_2c);
+            pSVar6 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
           }
           // [seh] local_8 = 0xffffffff;
           *(Sprite **)(this + iVar21 * 4) = pSVar6;
@@ -359,7 +359,7 @@ void TextField::update()
             local_1c = piVar18;
             ghidra::str::assign((std::string *)local_2c,"white.png",9);
             // [seh] local_8 = 4;
-            pSVar6 = cocos2d::Sprite::create((std::string *)local_2c);
+            pSVar6 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
             // [seh] local_8 = 0xffffffff;
             *(Sprite **)(this + iVar7 * 4 + -16000) = pSVar6;
             if (0xf < local_18) {

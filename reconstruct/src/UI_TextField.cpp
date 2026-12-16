@@ -403,7 +403,7 @@ LAB_0058ee6c:
     }
   }
   strUsingArgs(acStack_c0,"`%c`a1",uVar13);
-  pUVar5 = UIText::create();
+  pUVar5 = UIText::create(*(std::string *)(acStack_c0), 0.0f, false);
   *(UIText **)((char *)this + 0x470) = pUVar5;
   local_4c = 0x3f000000;
   local_48 = 0x3f000000;
@@ -476,7 +476,7 @@ LAB_0058ee6c:
   }
   ghidra::str::ctor
             ((std::string *)&stack0xffffff68,(std::string *)((char *)this + 0x454));
-  pUVar5 = UIText::create();
+  pUVar5 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
   *(UIText **)((char *)this + 0x480) = pUVar5;
   local_4c = 0;
   local_48 = 0x3f800000;
@@ -528,7 +528,7 @@ LAB_0058ee6c:
   // [seh] puStack_ac = (undefined4 *)0x58f3f4;
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs(acStack_c0,"`%c`a2",uVar13);
-  pUVar5 = UIText::create();
+  pUVar5 = UIText::create(*(std::string *)(acStack_c0), 0.0f, false);
   *(UIText **)((char *)this + 0x478) = pUVar5;
   local_58 = 0x3f000000;
   local_54 = 0x3f000000;

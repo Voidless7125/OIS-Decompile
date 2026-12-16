@@ -829,7 +829,7 @@ void TabletOmega::renderFooter()
     local_18 = 0;
     local_28[0] = (std::string)0x0;
     ghidra::str::assign(local_28,"[`$arrows`!] - [`$return`!]",0x1b);
-    renderLine(*(undefined4 *)((char *)this + 0x2c), *(std::string *)(local_28), 2);
+    renderLine(nullptr, *(std::string *)(local_28), 0);
     local_18 = 0x55dfe3;
     renderBottomFrame(*(std::string **)((char *)this + 0x2c));
   }

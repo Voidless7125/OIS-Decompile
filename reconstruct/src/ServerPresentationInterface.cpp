@@ -464,7 +464,7 @@ switchD_00534ee3_default:
     }
     if (*(int *)((char *)this + 0x2a8) == 0) {
       ghidra::str::ctor((std::string *)&uStack_74,(std::string *)local_44);
-      pUVar6 = UIText::create(0);
+      pUVar6 = UIText::create(*(std::string *)(&uStack_74), 0.0f, false);
       *(UIText **)((char *)this + 0x2a8) = pUVar6;
       (**(code **)(*(int *)pUVar6 + 0x40))();
       // [seh] local_8._0_1_ = 7;
@@ -499,7 +499,7 @@ switchD_00534ee3_default:
     }
     if (*(int *)((char *)this + 0x2c4) == 0) {
       ghidra::str::ctor((std::string *)&uStack_74,(std::string *)local_2c);
-      pUVar6 = UIText::create(0);
+      pUVar6 = UIText::create(*(std::string *)(&uStack_74), 0.0f, false);
       *(UIText **)((char *)this + 0x2c4) = pUVar6;
       (**(code **)(*(int *)pUVar6 + 0x40))();
       // [seh] local_8._0_1_ = 9;

@@ -71,7 +71,7 @@ void UI_SelectedObjectSummary::render()
   ghidra::str::ctor((std::string *)&fStack_44,(std::string *)((char *)this + 0x428))
   ;
   uStack_4c = 0x5827c3;
-  pUVar2 = UIText::create();
+  pUVar2 = UIText::create(*(std::string *)(&fStack_44), 0.0f, false);
   *(UIText **)((char *)this + 0x440) = pUVar2;
   local_18 = 0;
   local_14 = 0;

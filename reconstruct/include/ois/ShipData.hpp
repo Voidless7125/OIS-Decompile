@@ -332,7 +332,7 @@ public:
     static bool checkCannotTakeShip(undefined4 param_1, undefined4 param_2, void * param_3);
     static bool checkNothing(int param_1, undefined4 param_2, void * param_3);
     static void getCheckFunction(ShipDataCheckType param_1);
-    std::string * replaceSubstring(std::string param_1, std::string param_2, std::string param_3);
+    static std::string * replaceSubstring(std::string param_1, std::string param_2, std::string param_3);
     static std::string * stringWithVars(std::string param_1, Ship * param_2, Ship * param_3, int param_4);
     static Ship * currentlyBoardedShip;  // data symbol used as ShipData::currentlyBoardedShip
     static undefined4 privateComms;  // data symbol used as ShipData::privateComms

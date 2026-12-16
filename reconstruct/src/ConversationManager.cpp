@@ -45,7 +45,7 @@ ConversationElement * ConversationManager::addConversationElement(std::string hg
   // [seh] local_8 = 1;
   ghidra::str::ctor((std::string *)&stack0xffffffc0,(std::string *)&param_2)
   ;
-  pCVar4 = getConversation(*(std::string *)(&stack0xffffffc0), pAVar5, 1);
+  pCVar4 = getConversation(*(std::string *)(&stack0xffffffc0), 0, false);
   pAVar5 = local_14;
   if (pCVar4 == (Conversation *)0x0) {
     pAVar5 = (AnimationFrames *)0x0;

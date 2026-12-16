@@ -118,7 +118,7 @@ void UI_Slider::render()
   (**(code **)(*(int *)this + 0x108))();
   if (((char *)this)[0x428] != (byte)0x0) {
     strUsingArgs((char *)&pcStack_80);
-    pUVar7 = UIText::create();
+    pUVar7 = UIText::create(*(std::string *)(&pcStack_80), 0.0f, false);
     *(UIText **)((char *)this + 0x42c) = pUVar7;
     local_34 = 0x3f000000;
     local_30 = 0x3f800000;
@@ -128,7 +128,7 @@ void UI_Slider::render()
     (**(code **)(*(int *)this + 0x108))();
     uStack_9c = 0x58ced0;
     strUsingArgs((char *)&stack0xffffff74);
-    pUVar7 = UIText::create();
+    pUVar7 = UIText::create(*(std::string *)(&stack0xffffff74), 0.0f, false);
     *(UIText **)((char *)this + 0x430) = pUVar7;
     local_34 = 0;
     local_30 = 0;
@@ -141,7 +141,7 @@ void UI_Slider::render()
     (**(code **)(**(int **)((char *)this + 0x430) + 0x48))();
     (**(code **)(*(int *)this + 0x108))();
     strUsingArgs(acStack_a0,"`8%d",*(undefined4 *)((char *)this + 0x44c));
-    pUVar7 = UIText::create();
+    pUVar7 = UIText::create(*(std::string *)(acStack_a0), 0.0f, false);
     *(UIText **)((char *)this + 0x434) = pUVar7;
     local_34 = 0x3f800000;
     local_30 = 0;

@@ -374,7 +374,7 @@ LAB_00580dd3:
   ghidra::str::ctor
             ((std::string *)&stack0xfffffd6c,(std::string *)(*(int *)(param_1 + 8) + 0x20));
   fVar23 = 8.087647e-39;
-  pUVar15 = UIText::create(0);
+  pUVar15 = UIText::create(*(std::string *)(&stack0xfffffd6c), 0.0f, false);
   local_210 = 0x3f000000;
   local_20c = (UI_BDBar *)0x0;
   local_14._0_1_ = 5;

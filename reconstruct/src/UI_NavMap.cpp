@@ -746,7 +746,7 @@ void UI_NavMap::render()
     ghidra::str::ctor
               ((std::string *)&puStack_a4,(std::string *)((char *)this + 0x4e4));
   }
-  pUVar6 = UIText::create();
+  pUVar6 = UIText::create(*(std::string *)(&puStack_a4), 0.0f, false);
   *(UIText **)((char *)this + 0x4e0) = pUVar6;
   local_18 = 0x3f000000;
   local_14 = (UIText *)0x0;
@@ -823,7 +823,7 @@ LAB_00576676:
     fStack_d0 = 0.0;
     uStack_e0 = uStack_e0 & 0xffffff00;
     ghidra::str::assign((std::string *)&uStack_e0,"`7** docked **",0xe);
-    pUVar6 = UIText::create();
+    pUVar6 = UIText::create(*(std::string *)(&uStack_e0), 0.0f, false);
     local_20 = 0x3f000000;
     local_1c = 0x3f800000;
     // [seh] local_8 = 7;
@@ -2875,7 +2875,7 @@ LAB_00579e7a:
       pppppppuVar11 = local_2c[0];
     }
     strUsingArgs((char *)&stack0xffffff68,"`%c%s",local_54 & 0xff,pppppppuVar11);
-    pUVar12 = UIText::create();
+    pUVar12 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
     *(UIText **)(pbVar9 + 0x30) = pUVar12;
     local_6c = 0x3f000000;
     local_68 = 0x3f800000;
@@ -2914,7 +2914,7 @@ LAB_00579e7a:
       uVar20 = 0x32;
     }
     strUsingArgs((char *)&stack0xffffff68,"`%c%s",uVar20,"Unknown");
-    pUVar12 = UIText::create();
+    pUVar12 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
     *(UIText **)(pbVar9 + 0x30) = pUVar12;
     local_60 = 0x3f000000;
     local_5c = 0x3f800000;
@@ -3219,7 +3219,7 @@ void UI_NavMap::renderCraft(Ship * param_1, SensorData * param_2, float param_3)
     pUVar14 = local_40;
     if (((byte *)local_40)[0x45d] != (byte)0x0) {
       strUsingArgs((char *)&stack0xffffff8c);
-      pUVar9 = UIText::create();
+      pUVar9 = UIText::create(*(std::string *)(&stack0xffffff8c), 0.0f, false);
       *(UIText **)(pbVar6 + 0x30) = pUVar9;
       local_3c = 0x3f000000;
       local_38 = 1.0;
@@ -3390,7 +3390,7 @@ void UI_NavMap::renderSector()
   if (((byte *)pSVar9)[0x285] != (byte)0x0) {
     pbVar10 = (std::string *)strUsingArgs((char *)local_54);
     // [seh] local_8 = 0;
-    pSVar11 = cocos2d::Sprite::create(pbVar10);
+    pSVar11 = cocos2d::Sprite::create(*(std::string *)(local_54), 0.0f, false);
     *(Sprite **)((char *)this_ + 0x47c) = pSVar11;
     // [seh] local_8 = 1;
     // [mislabelled-dtor] word::~word(local_54);
@@ -3443,7 +3443,7 @@ LAB_0057aee3:
           local_84 = (UIText *)new ((void *)(pNVar14)) NM_MapObject();
           // [seh] local_8 = 0xffffffff;
           strUsingArgs((char *)&stack0xfffffebc);
-          pUVar15 = UIText::create();
+          pUVar15 = UIText::create(*(std::string *)(&stack0xfffffebc), 0.0f, false);
           local_78 = 0x3f000000;
           local_74 = (undefined1 *)0x3f000000;
           *(UIText **)(local_84 + 0x30) = pUVar15;
@@ -3538,7 +3538,7 @@ LAB_0057aee3:
             fVar35 = *(float *)(local_68 + 0x54);
             if ((fVar35 == 1.4013e-45) || ((fVar35 == 0.0 || (fVar35 == 2.8026e-45)))) {
               strUsingArgs((char *)&stack0xfffffebc);
-              pUVar20 = UIText::create();
+              pUVar20 = UIText::create(*(std::string *)(&stack0xfffffebc), 0.0f, false);
               local_f0 = 0x3f000000;
               local_ec = 0x3f800000;
               *(UIText **)(local_58 + 0x30) = pUVar20;
@@ -3580,7 +3580,7 @@ LAB_0057aee3:
             if (*(float *)(local_58 + 0x24) == 0.0) {
               pbVar10 = (std::string *)strUsingArgs((char *)local_3c);
               // [seh] local_8._0_1_ = 0x13;
-              pSVar11 = cocos2d::Sprite::create(pbVar10);
+              pSVar11 = cocos2d::Sprite::create(*(std::string *)(local_3c), 0.0f, false);
               *(Sprite **)(local_58 + 0x24) = pSVar11;
               // [seh] local_8._0_1_ = 0x14;
               // [mislabelled-dtor] word::~word((word *)local_3c);
@@ -3640,14 +3640,14 @@ LAB_0057b953:
                 // [seh] local_8._0_1_ = uVar6;
                 pbVar10 = (std::string *)strUsingArgs((char *)local_3c);
                 // [seh] local_8._0_1_ = 0x1d;
-                pSVar11 = cocos2d::Sprite::create(pbVar10);
+                pSVar11 = cocos2d::Sprite::create(*(std::string *)(local_3c), 0.0f, false);
                 *(Sprite **)(local_58 + 0x24) = pSVar11;
                 // [seh] local_8._0_1_ = 0x1e;
               }
               else {
                 pbVar10 = (std::string *)strUsingArgs((char *)local_3c);
                 // [seh] local_8._0_1_ = 0x1b;
-                pSVar11 = cocos2d::Sprite::create(pbVar10);
+                pSVar11 = cocos2d::Sprite::create(*(std::string *)(local_3c), 0.0f, false);
                 *(Sprite **)(local_58 + 0x24) = pSVar11;
                 // [seh] local_8._0_1_ = 0x1c;
               }
@@ -3965,7 +3965,7 @@ LAB_0057b953:
         pcVar22 = ghidra::str::c_str((std::string *)(*ppJVar17 + 4));
         strUsingArgs(acStack_174,"`8%s",pcVar22);
         in_XMM0_Da = (UIText *)&DAT_3f800000;
-        local_64 = UIText::create();
+        local_64 = UIText::create(*(std::string *)(acStack_174), 0.0f, false);
         new ((Vec2 *)&local_c4) cocos2d::Vec2(0.5,1.2);
         // [seh] local_8 = 0x2f;
         (**(code **)(*(int *)local_64 + 0xa0))();
@@ -4462,7 +4462,7 @@ LAB_0057d42a:
                             ((ghidra::vector *)(*(int *)(g_gameData + 0xcc) + 0x324),(uint)local_70);
         ghidra::str::c_str((std::string *)(pNVar25 + 8));
         strUsingArgs((char *)&stack0xfffffebc);
-        local_64 = UIText::create();
+        local_64 = UIText::create(*(std::string *)(&stack0xfffffebc), 0.0f, false);
         new ((Vec2 *)&local_a8) cocos2d::Vec2(0.5,0.5);
         // [seh] local_8 = 0x4b;
         (**(code **)((int)*(float *)local_64 + 0xa0))();
@@ -4851,7 +4851,7 @@ LAB_0057ddd6:
       }
       ghidra::str::append((std::string *)local_2c,(char *)piVar13,piVar10[0xb]);
       ghidra::str::ctor((std::string *)&uStack_cc,(std::string *)local_2c);
-      pUVar11 = UIText::create();
+      pUVar11 = UIText::create(*(std::string *)(&uStack_cc), 0.0f, false);
       *(UIText **)pAVar8 = pUVar11;
       // [seh] local_8._0_1_ = 7;
       (**(code **)(*(int *)pUVar11 + 0xa0))();

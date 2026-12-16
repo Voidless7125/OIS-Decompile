@@ -520,7 +520,7 @@ bool ShipData::checkCanAddWaypoint(int param_1, undefined4 param_2, void * param
   if ((param_1 != 0) && (*(int *)(param_1 + 0xd4) != 3)) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar1 = checkValidTravelTargetSelected(param_1, 0, *(std::string *)(local_34));
+    bVar1 = checkValidTravelTargetSelected(nullptr, 0, *(std::string *)(local_34));
     if (bVar1) {
       iVar2 = *(int *)(param_1 + 0x1c8) - *(int *)(param_1 + 0x1c4) >> 5;
       if ((iVar2 == 0) || (*(int *)(iVar2 * 0x20 + -0xc + *(int *)(param_1 + 0x1c4)) == 0)) {
@@ -633,7 +633,7 @@ bool ShipData::checkValidTravelTargetSelected(Ship * hg_pdb_p0, int hg_pdb_p1, s
   }
   local_58 = (undefined4 *******)((uint)local_58 & 0xffffff00);
   ghidra::str::assign((std::string *)&local_58,"",0);
-  checkNavTargetSelected(param_1, param_2, *(std::string *)(&local_58));
+  checkNavTargetSelected(nullptr, 0, *(std::string *)(&local_58));
 LAB_004cbcac:
   if (0xf < in_stack_00000020) {
     pnVar7 = (nothrow_t *)(in_stack_00000020 + 1);
@@ -1057,7 +1057,7 @@ bool ShipData::checkNotDockedWithStation(int param_1, undefined4 param_2, void *
   else {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar1 = checkIsDockedWithStation(param_1, param_2, *(std::string *)(local_34));
+    bVar1 = checkIsDockedWithStation(nullptr, 0, *(std::string *)(local_34));
     bVar1 = !bVar1;
   }
   if (0xf < in_stack_00000020) {
@@ -1103,7 +1103,7 @@ bool ShipData::checkIsDockedWithStation(Ship * hg_pdb_p0, int hg_pdb_p1, std::st
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar1 = checkIsFullyDocked(param_1, param_2, *(std::string *)(local_34));
+    bVar1 = checkIsFullyDocked(nullptr, 0, *(std::string *)(local_34));
     if (((bVar1) && (*(int *)(param_1 + 0x178) != 0)) &&
        (*(int *)(*(int *)(*(int *)(param_1 + 0x178) + 0x254) + 0x158) == 1)) {
       bVar1 = true;
@@ -1155,7 +1155,7 @@ bool ShipData::checkIsDockedWithDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::stri
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar1 = checkIsFullyDocked(param_1, param_2, *(std::string *)(local_34));
+    bVar1 = checkIsFullyDocked(nullptr, 0, *(std::string *)(local_34));
     if (((bVar1) && (*(int *)(param_1 + 0x178) != 0)) &&
        (*(int *)(*(int *)(*(int *)(param_1 + 0x178) + 0x254) + 0x158) == 3)) {
       bVar1 = true;
@@ -1207,7 +1207,7 @@ bool ShipData::checkNeedToPayForJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::s
   if (param_1 != 0) {
     local_38[0] = (std::string)0x0;
     ghidra::str::assign(local_38,"",0);
-    bVar1 = checkIsDockedWithJumpgate(param_1, param_2, *(std::string *)(local_38));
+    bVar1 = checkIsDockedWithJumpgate(nullptr, 0, *(std::string *)(local_38));
     if ((bVar1) && (*(int *)(*(int *)(param_1 + 0x178) + 0x38c) != -1)) {
       ghidra::str::ctor(local_38,(std::string *)(param_1 + 0x238));
       bVar1 = (*(SpaceStation **)(param_1 + 0x178))->shipHasPaidForUse(*(std::string *)(local_38));
@@ -1262,7 +1262,7 @@ bool ShipData::checkCanActivateJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::st
   if (param_1 != 0) {
     local_38[0] = (std::string)0x0;
     ghidra::str::assign(local_38,"",0);
-    bVar1 = checkIsDockedWithJumpgate(param_1, param_2, *(std::string *)(local_38));
+    bVar1 = checkIsDockedWithJumpgate(nullptr, 0, *(std::string *)(local_38));
     if (((bVar1) && (*(int *)(*(int *)(param_1 + 0x178) + 0x38c) != -1)) &&
        (*(float *)(param_1 + 0x54) == -1.0)) {
       ghidra::str::ctor(local_38,(std::string *)(param_1 + 0x238));
@@ -1318,7 +1318,7 @@ bool ShipData::checkIsDockedWithJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::s
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar1 = checkIsFullyDocked(param_1, param_2, *(std::string *)(local_34));
+    bVar1 = checkIsFullyDocked(nullptr, 0, *(std::string *)(local_34));
     if (((bVar1) && (*(int *)(param_1 + 0x178) != 0)) &&
        (*(int *)(*(int *)(*(int *)(param_1 + 0x178) + 0x254) + 0x158) == 2)) {
       bVar1 = true;
@@ -1371,7 +1371,7 @@ bool ShipData::checkDockedWithEarthgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::st
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar2 = checkIsFullyDocked(param_1, param_2, *(std::string *)(local_34));
+    bVar2 = checkIsFullyDocked(nullptr, 0, *(std::string *)(local_34));
     if ((((bVar2) && (iVar1 = *(int *)(param_1 + 0x178), iVar1 != 0)) &&
         (*(int *)(*(int *)(iVar1 + 0x254) + 0x158) == 2)) && (*(int *)(iVar1 + 0x38c) == -1)) {
       bVar2 = true;
@@ -2125,7 +2125,7 @@ LAB_004cd3d8:
     }
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar4 = checkIsFullyDocked(param_1, param_2, *(std::string *)(local_34));
+    bVar4 = checkIsFullyDocked(nullptr, 0, *(std::string *)(local_34));
   }
   if (0xf < in_stack_00000020) {
     pnVar3 = (nothrow_t *)(in_stack_00000020 + 1);
@@ -2868,7 +2868,7 @@ bool ShipData::checkCanRearmAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string
   if (param_1 != 0) {
     local_50[0] = (std::string)0x0;
     ghidra::str::assign(local_50,"",0);
-    bVar1 = checkIsDockedWithDepot(param_1, param_2, *(std::string *)(local_50));
+    bVar1 = checkIsDockedWithDepot(nullptr, 0, *(std::string *)(local_50));
     if (bVar1) {
       this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x20);
       if (this_ == (ShipModule *)0x0) {
@@ -2954,7 +2954,7 @@ bool ShipData::checkCannotRearmAtDepot(int param_1, undefined4 param_2, void * p
   if (param_1 != 0) {
     local_50[0] = (std::string)0x0;
     ghidra::str::assign(local_50,"",0);
-    bVar1 = checkIsDockedWithDepot(param_1, param_2, *(std::string *)(local_50));
+    bVar1 = checkIsDockedWithDepot(nullptr, 0, *(std::string *)(local_50));
     if (bVar1) {
       this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x20);
       if (this_ == (ShipModule *)0x0) {
@@ -3041,7 +3041,7 @@ bool ShipData::checkCanBuyCMAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar2 = checkIsDockedWithDepot(param_1, param_2, *(std::string *)(local_34));
+    bVar2 = checkIsDockedWithDepot(nullptr, 0, *(std::string *)(local_34));
     if (((bVar2) && (iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 8), iVar1 != 0)) &&
        ((float)*(int *)(iVar1 + 0x68) < *(float *)(*(int *)(iVar1 + 8) + 0x104))) {
       ghidra::any_singleton();
@@ -3092,7 +3092,7 @@ bool ShipData::checkCannotBuyCMAtDepot(int param_1, undefined4 param_2, void * p
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar2 = checkIsDockedWithDepot(param_1, param_2, *(std::string *)(local_34));
+    bVar2 = checkIsDockedWithDepot(nullptr, 0, *(std::string *)(local_34));
     if (bVar2) {
       iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 8);
       if ((iVar1 == 0) || (*(float *)(*(int *)(iVar1 + 8) + 0x104) <= (float)*(int *)(iVar1 + 0x68))
@@ -3360,7 +3360,7 @@ bool ShipData::checkCanGetUndockingPermission(int param_1, undefined4 param_2, v
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar1 = checkNeedsUndockingPermission(param_1, 0, *(std::string *)(local_34));
+    bVar1 = checkNeedsUndockingPermission(nullptr, 0, *(std::string *)(local_34));
     if ((bVar1) && (this_loc = *(SpaceStation **)(param_1 + 0x178), this_loc != (SpaceStation *)0x0)) {
       bVar1 = false;
       if (*(int *)((char *)this_loc + 0x254) != 0) {
@@ -3419,7 +3419,7 @@ bool ShipData::checkCannotGetUndockingPermission(int param_1, undefined4 param_2
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar1 = checkNeedsUndockingPermission(param_1, 0, *(std::string *)(local_34));
+    bVar1 = checkNeedsUndockingPermission(nullptr, 0, *(std::string *)(local_34));
     if (!bVar1) {
       bVar1 = true;
       goto LAB_004ce68a;
@@ -3628,7 +3628,7 @@ bool ShipData::checkDockedButCannotUndock(int param_1, undefined4 param_2, void 
     if ((*(int *)(param_1 + 0xd4) == 3) && (*(int *)(param_1 + 0xf8) == 2)) {
       local_34[0] = (std::string)0x0;
       ghidra::str::assign(local_34,"",0);
-      bVar1 = checkCanUndock(param_1, 0, *(std::string *)(local_34));
+      bVar1 = checkCanUndock(nullptr, 0, *(std::string *)(local_34));
       bVar1 = !bVar1;
       goto LAB_004ce9b0;
     }
@@ -3866,7 +3866,7 @@ bool ShipData::checkAirlocksClosedButNeedsUndockPermission(int param_1, undefine
      ((*(int *)(param_1 + 0xd4) == 3 && (*(int *)(param_1 + 0xf8) == 2)))) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar1 = checkNeedsUndockingPermission(param_1, param_2, *(std::string *)(local_34));
+    bVar1 = checkNeedsUndockingPermission(nullptr, 0, *(std::string *)(local_34));
     if (bVar1) {
       bVar1 = true;
       goto LAB_004ced5e;
@@ -5207,7 +5207,7 @@ bool ShipData::checkTubeCanSpinUp(int param_1, undefined4 param_2, void * param_
       if (cVar3 != '\0') {
         abStack_38[0] = (std::string)0x0;
         ghidra::str::assign(abStack_38,"",0);
-        bVar4 = checkTubeSpinningUp(param_1, param_2, *(std::string *)(abStack_38));
+        bVar4 = checkTubeSpinningUp(nullptr, 0, *(std::string *)(abStack_38));
         if ((((!bVar4) && (*(int *)(param_1 + 0x1b4) != -1)) &&
             (iVar2 = *(int *)(*(int *)(param_1 + 0x40) + 0x20), iVar2 != 0)) &&
            (((*(char *)(iVar2 + 0x62) == '\0' &&
@@ -9757,7 +9757,7 @@ bool ShipData::checkCounterMeasureCanLaunch(int param_1, undefined4 param_2, voi
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar2 = checkCounterMeasureExists(param_1, 0, *(std::string *)(local_34));
+    bVar2 = checkCounterMeasureExists(nullptr, 0, *(std::string *)(local_34));
     if (((bVar2) &&
         (iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 8), *(float *)(iVar1 + 0x6c) <= -1.0)) &&
        (0 < *(int *)(iVar1 + 0x68))) {
@@ -9808,7 +9808,7 @@ bool ShipData::checkCounterMeasureCannotLaunch(int param_1, undefined4 param_2, 
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar2 = checkCounterMeasureExists(param_1, 0, *(std::string *)(local_34));
+    bVar2 = checkCounterMeasureExists(nullptr, 0, *(std::string *)(local_34));
     if ((bVar2) &&
        ((iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 8), 0.0 <= *(float *)(iVar1 + 0x6c) ||
         (*(int *)(iVar1 + 0x68) < 1)))) {
@@ -9894,7 +9894,7 @@ bool ShipData::checkPDSActive(int param_1, undefined4 param_2, void * param_3)
   if (param_1 != 0) {
     local_38[0] = (std::string)0x0;
     ghidra::str::assign(local_38,"",0);
-    bVar1 = checkPDSExists(param_1, 0, *(std::string *)(local_38));
+    bVar1 = checkPDSExists(nullptr, 0, *(std::string *)(local_38));
     if (bVar1) {
       cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0xc) + 0x10))();
       if ((cVar2 != '\0') && (*(char *)(*(int *)(*(int *)(param_1 + 0x40) + 0xc) + 0x62) != '\0')) {
@@ -9946,7 +9946,7 @@ bool ShipData::checkPDSInactive(int param_1, undefined4 param_2, void * param_3)
   if (param_1 != 0) {
     local_38[0] = (std::string)0x0;
     ghidra::str::assign(local_38,"",0);
-    bVar1 = checkPDSExists(param_1, 0, *(std::string *)(local_38));
+    bVar1 = checkPDSExists(nullptr, 0, *(std::string *)(local_38));
     if (bVar1) {
       cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0xc) + 0x10))();
       if ((cVar2 != '\0') && (*(char *)(*(int *)(*(int *)(param_1 + 0x40) + 0xc) + 0x62) == '\0')) {
@@ -10082,19 +10082,19 @@ bool ShipData::checkJumpDriveActive(int param_1, undefined4 param_2, void * para
     if (cVar2 != '\0') {
       abStack_38[0] = (std::string)0x0;
       ghidra::str::assign(abStack_38,"",0);
-      bVar3 = (std::string)checkJumpDriveSpinningUp(param_1, 0, *(std::string *)(abStack_38));
+      bVar3 = (std::string)checkJumpDriveSpinningUp(nullptr, 0, *(std::string *)(abStack_38));
       if (!(bool)bVar3) {
         abStack_38[0] = bVar3;
         ghidra::str::assign(abStack_38,"",0);
-        bVar3 = (std::string)checkJumpDriveSpunUp(param_1, 0, *(std::string *)(abStack_38));
+        bVar3 = (std::string)checkJumpDriveSpunUp(nullptr, 0, *(std::string *)(abStack_38));
         if (!(bool)bVar3) {
           abStack_38[0] = bVar3;
           ghidra::str::assign(abStack_38,"",0);
-          bVar3 = (std::string)checkJumpDriveCalculated(param_1, 0, *(std::string *)(abStack_38));
+          bVar3 = (std::string)checkJumpDriveCalculated(nullptr, 0, *(std::string *)(abStack_38));
           if (!(bool)bVar3) {
             abStack_38[0] = bVar3;
             ghidra::str::assign(abStack_38,"",0);
-            bVar4 = checkJumpDriveCalculating(param_1, 0, *(std::string *)(abStack_38));
+            bVar4 = checkJumpDriveCalculating(nullptr, 0, *(std::string *)(abStack_38));
             if (!bVar4) goto LAB_004d458f;
           }
         }
@@ -13550,7 +13550,7 @@ bool ShipData::checkShouldShowCargoScreen(int param_1, undefined4 param_2, void 
   if (param_1 != 0) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
-    bVar1 = checkIsInFreeSpace(param_1, 0, *(std::string *)(local_34));
+    bVar1 = checkIsInFreeSpace(nullptr, 0, *(std::string *)(local_34));
     if ((bVar1) &&
        ((*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 2 ||
         (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 3)))) {
@@ -13842,12 +13842,12 @@ bool ShipData::checkCanGrappleFromShip(Ship * hg_pdb_p0, int hg_pdb_p1, std::str
     if (cVar2 != '\0') {
       abStack_38[0] = (std::string)0x0;
       ghidra::str::assign(abStack_38,"",0);
-      bVar3 = checkGrapplingArmInUse(param_1, 0, *(std::string *)(abStack_38));
+      bVar3 = checkGrapplingArmInUse(nullptr, 0, *(std::string *)(abStack_38));
       if ((!bVar3) && (*(int *)(param_1 + 0x1ec) != -1)) {
         if (*(int *)(*(int *)(param_1 + 0x174) + 0x60) == 4) {
           abStack_38[0] = (std::string)0x0;
           ghidra::str::assign(abStack_38,"",0);
-          bVar3 = checkMooredWreckHasUnclampedCargo(param_1, 0, *(std::string *)(abStack_38));
+          bVar3 = checkMooredWreckHasUnclampedCargo(nullptr, 0, *(std::string *)(abStack_38));
           if (!bVar3) goto LAB_004d8143;
         }
         bVar3 = (*(CargoHold **)(param_1 + 0x1f8))->podExists(*(int *)(param_1 + 0x1ec));
@@ -15691,7 +15691,7 @@ bool ShipData::checkCanSendReadyStateToServer(undefined4 param_1, undefined4 par
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_34,(std::string *)&param_3);
-  bVar1 = checkCanDisconnectFromServer(param_1, param_2, *(std::string *)(abStack_34));
+  bVar1 = checkCanDisconnectFromServer(nullptr, 0, *(std::string *)(abStack_34));
   if (bVar1) {
     pNVar2 = ghidra::any_singleton();
     if (((byte *)pNVar2)[0x1c] == (byte)0x0) {
@@ -15740,7 +15740,7 @@ bool ShipData::checkCanRemoveReadyStateFromServer(undefined4 param_1, undefined4
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_34,(std::string *)&param_3);
-  bVar1 = checkCanDisconnectFromServer(param_1, param_2, *(std::string *)(abStack_34));
+  bVar1 = checkCanDisconnectFromServer(nullptr, 0, *(std::string *)(abStack_34));
   if (bVar1) {
     pNVar2 = ghidra::any_singleton();
     if (((byte *)pNVar2)[0x1c] != (byte)0x0) {

@@ -60,7 +60,7 @@ void UI_HelmControl::render()
   pbVar2 = (std::string *)
            strUsingArgs((char *)local_2c,"%c_Helm_Background.png",(int)(char)g_gameData[0xd4]);
   // [seh] local_8 = 0;
-  pSVar3 = cocos2d::Sprite::create(pbVar2);
+  pSVar3 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
   // [seh] local_8 = 0xffffffff;
   *(Sprite **)((char *)this + 0x428) = pSVar3;
   if (0xf < local_18) {
@@ -86,7 +86,7 @@ void UI_HelmControl::render()
   pbVar2 = (std::string *)
            strUsingArgs((char *)local_2c,"%c_Helm_Heading.png",(int)(char)g_gameData[0xd4]);
   // [seh] local_8 = 2;
-  pSVar3 = cocos2d::Sprite::create(pbVar2);
+  pSVar3 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
   // [seh] local_8 = 0xffffffff;
   *(Sprite **)((char *)this + 0x42c) = pSVar3;
   if (0xf < local_18) {
@@ -113,7 +113,7 @@ void UI_HelmControl::render()
   pbVar2 = (std::string *)
            strUsingArgs((char *)local_2c,"%c_Helm_MoveAngle.png",(int)(char)g_gameData[0xd4]);
   // [seh] local_8 = 4;
-  pSVar3 = cocos2d::Sprite::create(pbVar2);
+  pSVar3 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
   // [seh] local_8 = 0xffffffff;
   *(Sprite **)((char *)this + 0x430) = pSVar3;
   if (0xf < local_18) {
@@ -145,7 +145,7 @@ void UI_HelmControl::render()
   pbVar2 = (std::string *)
            strUsingArgs((char *)local_2c,"%c_Helm_Selector.png",(int)(char)g_gameData[0xd4]);
   // [seh] local_8 = 6;
-  pSVar3 = cocos2d::Sprite::create(pbVar2);
+  pSVar3 = cocos2d::Sprite::create(*(std::string *)(local_2c), 0.0f, false);
   // [seh] local_8 = 0xffffffff;
   *(Sprite **)((char *)this + 0x434) = pSVar3;
   if (0xf < local_18) {

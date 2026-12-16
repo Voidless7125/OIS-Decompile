@@ -394,7 +394,7 @@ LAB_005697df:
           local_7c = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff1c));
           strUsingArgs((char *)&stack0xffffff1c);
         }
-        local_78 = (AnimationFrames *)UIText::create();
+        local_78 = (AnimationFrames *)UIText::create(*(std::string *)(&stack0xffffff1c), 0.0f, false);
         pSVar3 = local_90;
         // [seh] local_8._0_1_ = 4;
         (**(code **)(*(int *)local_90 + 0xa0))();
@@ -563,7 +563,7 @@ LAB_00569c52:
         abStack_fc[0] = (std::string)0x0;
         ghidra::str::assign
                   (abStack_fc,"`%Space Station cranes are available to move modules around.",0x3c);
-        local_7c = (AnimationFrames *)UIText::create(0);
+        local_7c = (AnimationFrames *)UIText::create(*(std::string *)(abStack_fc), 0.0f, false);
         iVar1 = *(int *)local_7c;
         (**(code **)(*(int *)local_78 + 0x74))();
         (**(code **)(*(int *)local_78 + 0x6c))();

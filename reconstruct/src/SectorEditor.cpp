@@ -376,7 +376,7 @@ LAB_00526318:
   if (*(int *)((char *)this + 0x290) == 0) {
     ghidra::str::ctor
               ((std::string *)&stack0xffffff8c,(std::string *)local_44);
-    pUVar4 = UIText::create();
+    pUVar4 = UIText::create(*(std::string *)(&stack0xffffff8c), 0.0f, false);
     *(UIText **)((char *)this + 0x290) = pUVar4;
     // [seh] local_8._0_1_ = 1;
     (**(code **)(*(int *)pUVar4 + 0xa0))();

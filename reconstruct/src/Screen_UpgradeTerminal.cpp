@@ -1573,7 +1573,7 @@ void Screen_UpgradeTerminal::cmd_Pods(bool hg_pdb_p0, std::vector<std::string, c
                   else {
                     ghidra::str::ctor
                               ((std::string *)&local_58,(&PTR_s_none_005e1f2c)[GVar7]);
-                    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_02, -(int)(&goodContainmentOptionCost)[GVar7], *(std::string *)(&local_58));
+                    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&local_58));
                     (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->addOption(iVar13,GVar7);
                     (this_01)->addLinef(*(char **)((char *)this + 0x20));
                   }

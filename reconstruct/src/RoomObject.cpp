@@ -753,7 +753,7 @@ void RoomObject::render(Node * param_1)
         local_14._0_1_ = 6;
         pbVar18 = (std::string *)strUsingArgs((char *)local_48);
         local_14._0_1_ = 7;
-        pSVar14 = cocos2d::Sprite3D::create(pbVar18);
+        pSVar14 = cocos2d::Sprite3D::create(*(std::string *)(local_48), 0.0f, false);
         *(Sprite3D **)((char *)this + 0x3dc) = pSVar14;
         local_14._0_1_ = 6;
         goto LAB_0053b33e;
@@ -768,7 +768,7 @@ void RoomObject::render(Node * param_1)
       local_14._0_1_ = 9;
       pbVar21 = (std::string *)strUsingArgs((char *)local_48);
       local_14._0_1_ = 10;
-      pSVar14 = cocos2d::Sprite3D::create(pbVar21,pbVar18);
+      pSVar14 = cocos2d::Sprite3D::create(*(std::string *)(local_48), pbVar21, pbVar18);
       local_14._0_1_ = 9;
       *(Sprite3D **)((char *)this + 0x3dc) = pSVar14;
       if (0xf < local_34) {
@@ -830,7 +830,7 @@ void RoomObject::render(Node * param_1)
         ghidra::str::assign
                   ((std::string *)local_48,pcVar7,(int)pcVar22 - (int)(pcVar7 + 1));
         local_14._0_1_ = 2;
-        pSVar14 = cocos2d::Sprite3D::create((std::string *)local_48);
+        pSVar14 = cocos2d::Sprite3D::create(*(std::string *)(local_48), 0.0f, false);
         *(Sprite3D **)((char *)this + 0x3dc) = pSVar14;
         local_14._0_1_ = 1;
 LAB_0053b33e:
@@ -880,7 +880,7 @@ LAB_0053b33e:
         local_14._0_1_ = 4;
         pbVar18 = (std::string *)strUsingArgs((char *)local_60);
         local_14._0_1_ = 5;
-        pSVar14 = cocos2d::Sprite3D::create((std::string *)local_48,pbVar18);
+        pSVar14 = cocos2d::Sprite3D::create(*(std::string *)(local_60), 0.0f, false);
         local_14._0_1_ = 4;
         *(Sprite3D **)((char *)this + 0x3dc) = pSVar14;
         if (0xf < local_4c) {
@@ -1090,7 +1090,7 @@ LAB_0053b700:
         local_14._0_1_ = 0x18;
         pbVar21 = (std::string *)strUsingArgs((char *)local_90);
         local_14._0_1_ = 0x19;
-        pSVar14 = cocos2d::Sprite3D::create(pbVar21,pbVar18);
+        pSVar14 = cocos2d::Sprite3D::create(*(std::string *)(local_90), pbVar21, pbVar18);
         local_14._0_1_ = 0x18;
         *(Sprite3D **)((char *)this + 0x3e4) = pSVar14;
         if (0xf < local_7c) {
@@ -1139,7 +1139,7 @@ LAB_0053b700:
         local_14._0_1_ = 0x14;
         pbVar21 = (std::string *)strUsingArgs((char *)local_48);
         local_14._0_1_ = 0x15;
-        pSVar14 = cocos2d::Sprite3D::create(pbVar21,pbVar18);
+        pSVar14 = cocos2d::Sprite3D::create(*(std::string *)(local_48), pbVar21, pbVar18);
         local_14._0_1_ = 0x14;
         *(Sprite3D **)((char *)this + 0x3e4) = pSVar14;
         if (0xf < local_34) {
@@ -1274,7 +1274,7 @@ LAB_0053b700:
     local_48[0] = (std::string *)((uint)local_48[0] & 0xffffff00);
     ghidra::str::assign((std::string *)local_48,"Basic_Human.c3b",0xf);
     local_14._0_1_ = 0x1d;
-    pSVar14 = cocos2d::Sprite3D::create((std::string *)local_48);
+    pSVar14 = cocos2d::Sprite3D::create(*(std::string *)(local_48), 0.0f, false);
     local_14._0_1_ = 0x1c;
     *(Sprite3D **)((char *)this + 0x3dc) = pSVar14;
     if (0xf < local_34) {
@@ -1407,7 +1407,7 @@ LAB_0053af21:
     local_48[0] = (std::string *)((uint)local_48[0] & 0xffffff00);
     ghidra::str::assign((std::string *)local_48,"white.png",9);
     local_14 = 0x22;
-    pSVar10 = cocos2d::Sprite::create((std::string *)local_48);
+    pSVar10 = cocos2d::Sprite::create(*(std::string *)(local_48), 0.0f, false);
     local_14._0_1_ = 0xff;
     local_14._1_3_ = 0xffffff;
     *(Sprite **)((char *)this + 1000) = pSVar10;
@@ -1871,7 +1871,7 @@ LAB_0053c477:
           // [seh] local_8._0_1_ = 6;
           iVar15 = **(int **)((char *)this + 0x3dc);
           local_7c = this;
-          cocos2d::CallFunc::create((ghidra::lib::function_t *)&local_84);
+          cocos2d::CallFunc::create(std::string(), 0.0f, false);
           cocos2d::Sequence::create((FiniteTimeAction *)local_88);
           (**(code **)(iVar15 + 0x1d0))();
           local_8c = (CharacterAnimationManager *)0x0;
@@ -1940,7 +1940,7 @@ LAB_0053c990:
     *(undefined4 *)PTR__transTime_005cf560 = 0x3f800000;
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
     iVar15 = **(int **)(*(int *)((char *)this + 0x650) + (int)pCVar5 * 4);
-    cocos2d::CallFunc::create((ghidra::lib::function_t *)&local_84);
+    cocos2d::CallFunc::create(std::string(), 0.0f, false);
     cocos2d::Sequence::create((FiniteTimeAction *)local_88);
     (**(code **)(iVar15 + 0x1d0))();
     local_8c = local_8c + 1;

@@ -4651,7 +4651,7 @@ void ShipTextData::getSSChangeDetails(Ship * param_1, int param_2)
       // [seh] local_8 = 0;
       local_84[0] = (std::string)0x0;
       ghidra::str::assign(local_84,"",0);
-      bVar6 = ShipData::checkCanChangeDetails(param_2, 0, *(std::string *)(local_84));
+      bVar6 = ShipData::checkCanChangeDetails(nullptr, 0, *(std::string *)(local_84));
       if (bVar6) {
         uStack_7c = 0x4f27b7;
         pcVar2 = (char *)strUsingArgs((char *)local_44);
@@ -4825,7 +4825,7 @@ LAB_004f2cb7:
   else {
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"",0);
-    bVar3 = ShipData::checkDockedWithEarthgate(param_2, 0, *(std::string *)(local_84));
+    bVar3 = ShipData::checkDockedWithEarthgate(nullptr, 0, *(std::string *)(local_84));
     if (!bVar3) {
 LAB_004f2a64:
       if (((*(int *)(param_2 + 0xd4) == 3) && (*(int *)(param_2 + 0xf8) == 1)) &&
@@ -6391,7 +6391,7 @@ void ShipTextData::getMooredObjectState(Ship * param_1, int param_2)
     }
     local_6c[0] = (std::string)0x0;
     ghidra::str::assign(local_6c,"",0);
-    bVar1 = ShipData::checkMooredWreckHasUnclampedCargo(param_2, 0, *(std::string *)(local_6c));
+    bVar1 = ShipData::checkMooredWreckHasUnclampedCargo(nullptr, 0, *(std::string *)(local_6c));
     if (!bVar1) {
       ghidra::str::append((std::string *)&local_2c,"`$ERR  : `@*MAG LOCKED*",0x17);
     }
@@ -6473,7 +6473,7 @@ void ShipTextData::getMooredCargoState(Ship * param_1, int param_2)
     uStack_7 = 0;
     local_a0 = local_a0 & 0xffffff00;
     ghidra::str::assign((std::string *)&local_a0,"",0);
-    bVar4 = ShipData::checkMooredWreckHasNotUnclampedCargo(param_2, 0, *(std::string *)(&local_a0));
+    bVar4 = ShipData::checkMooredWreckHasNotUnclampedCargo(nullptr, 0, *(std::string *)(&local_a0));
     if (*(int *)(param_2 + 0x174) == 0) {
       ghidra::str::assign((std::string *)&local_5c,"`8** unmoored **",0x10);
     }
@@ -7821,7 +7821,7 @@ void ShipTextData::getMooredCargoDetails(Ship * param_1, int param_2)
   uStack_7 = 0;
   local_84 = local_84 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_84,"",0);
-  bVar3 = ShipData::checkMooredWreckHasNotUnclampedCargo(param_2, 0, *(std::string *)(&local_84));
+  bVar3 = ShipData::checkMooredWreckHasNotUnclampedCargo(nullptr, 0, *(std::string *)(&local_84));
   if (bVar3) {
     uVar10 = 0x1f;
     pcVar9 = "`$Board vessel to remove locks.";
@@ -11724,7 +11724,7 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
   *(byte *)(param_1) = 0;
   // [seh] local_8 = 0;
   ghidra::str::assign((std::string *)&stack0xffffff90,"",0);
-  bVar2 = ShipData::checkIsInFreeSpace(param_2, 0, *(std::string *)(&stack0xffffff90));
+  bVar2 = ShipData::checkIsInFreeSpace(nullptr, 0, *(std::string *)(&stack0xffffff90));
   if (!bVar2) goto LAB_004fb72d;
   pcVar3 = (char *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 1;
@@ -11774,7 +11774,7 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
     operator_delete(pvVar7,pnVar8);
   }
   ghidra::str::assign((std::string *)&stack0xffffff90,"",0);
-  bVar2 = ShipData::checkHasSelectedDestination(param_2, 0, *(std::string *)(&stack0xffffff90));
+  bVar2 = ShipData::checkHasSelectedDestination(nullptr, 0, *(std::string *)(&stack0xffffff90));
   if (bVar2) {
     ShipNumericalData::getCurrentDistanceToNavObject((Ship *)param_2,0);
     pcVar3 = (char *)strUsingArgs((char *)local_2c);

@@ -205,7 +205,7 @@ void LogSystem::renderWarning()
       // [seh] local_8 = 0;
       ghidra::str::ctor(abStack_74,(std::string *)local_2c);
       strWithMaxLength(*(std::string *)(abStack_74), 0);
-      pUVar2 = UIText::create();
+      pUVar2 = UIText::create(*(std::string *)(abStack_74), 0.0f, false);
       *(UIText **)((char *)this + 0x34) = pUVar2;
       uStack_6c = 0x528f40;
       debugPrint("RENDER","RENDERING: %s");

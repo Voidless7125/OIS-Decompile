@@ -230,7 +230,7 @@ void UI_WeaponTubes::render()
           *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
         }
         strUsingArgs((char *)&stack0xffffff80);
-        pUVar6 = UIText::create();
+        pUVar6 = UIText::create(*(std::string *)(&stack0xffffff80), 0.0f, false);
         // [seh] local_8 = 0;
         local_30 = (AnimationFrames *)pUVar6;
         (**(code **)(*(int *)pUVar6 + 0xa0))();
