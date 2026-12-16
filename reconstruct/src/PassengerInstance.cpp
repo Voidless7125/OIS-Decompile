@@ -459,14 +459,14 @@ void PassengerInstance::leaveAngry()
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   uStack_58 = 0x485687;
-  ((LogSystem *)this)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
+  ((LogSystem *)this)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
   uStack_58 = 0x4856c1;
   debugPrint("WORLD","Passenger \'%s\' disembarked at %s due to excess time taken.");
   local_5c[0] = (std::string)0x0;
   ghidra::str::assign(local_5c,"Partial Passenger Payment",0x19);
   (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_5c));
   uStack_58 = 0x48571e;
-  (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000001)
+  (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000001)
   ;
   local_1c = 0;
   local_18 = 0xf;
@@ -587,13 +587,13 @@ void PassengerInstance::leave()
   }
   uStack_a0 = 0x4858ce;
   local_24 = pDVar3;
-  (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000001)
+  (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000001)
   ;
   local_a4[0] = (std::string)0x0;
   ghidra::str::assign(local_a4,"Passenger",9);
   (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_a4));
   uStack_a0 = 0x485925;
-  (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000001)
+  (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000001)
   ;
   if (*(int *)this == 0) {
     local_30 = 0;

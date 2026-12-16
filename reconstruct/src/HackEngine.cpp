@@ -770,7 +770,7 @@ LAB_00508a9e:
       pEVar15 = extraout_ECX_00;
     }
     (pEVar15)->sendEmail(param_2, pEVar14);
-    (this_03)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+    (this_03)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)&DAT_00000002);
   }
   else {
     pGVar2 = *(GameData **)(*(int *)(*(int *)(this_00 + 0x44) + 0x38) + 0x1c);

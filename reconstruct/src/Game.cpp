@@ -34,9 +34,9 @@ bool Game::init()
     // [seh] ExceptionList = local_10;
     return false;
   }
-  if (HardwareOutput::m_instance == (HardwareOutput *)0x0) {
+  if (HardwareOutput::(HardwareOutput *)m_instance == (HardwareOutput *)0x0) {
     pHVar2 = (HardwareOutput *)operator_new(0x14);
-    HardwareOutput::m_instance = pHVar2;
+    HardwareOutput::m_instance = (GameLogic *)pHVar2;
     *(byte *)(pHVar2) = 0;
     *(undefined4 *)(pHVar2 + 4) = 0;
     *(undefined4 *)(pHVar2 + 8) = 0;
@@ -182,7 +182,7 @@ void Game::update(float param_1)
         if (0xf < uVar7) {
           ppppuVar5 = ppppuVar6;
         }
-        (this_03)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004,"%s",
+        (this_03)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000004,"%s",
                    ppppuVar5);
         this_01 = ghidra::any_singleton();
         ppppuVar6 = (undefined4 ****)local_2c[0];

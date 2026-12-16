@@ -134,7 +134,7 @@ Contract * ContractManager::generateContract()
     this_ = (std::string *)0x0;
   }
   else {
-    this_ = (decltype(this))operator_new(0x5c);
+    this_ = (std::string *)(decltype(this))operator_new(0x5c);
     pbVar10 = this_ + 0x38;
     *(undefined4 *)((char *)this_ + 0x10) = 0;
     *(undefined4 *)((char *)this_ + 0x14) = 0xf;

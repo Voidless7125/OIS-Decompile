@@ -604,7 +604,7 @@ void Screen_WeaponTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg
     (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_5c));
     local_58 = (double)CONCAT44(0x554200,(undefined4)local_58);
     (this_00)->addLinef(*(char **)((char *)this + 0x20));
-    ppuVar9 = &PTR_s_m10_005e2044;
+    ppuVar9 = (undefined **)&PTR_s_m10_005e2044;
     do {
       pcVar2 = *ppuVar9;
       local_5c = (TextEngine *)((uint)local_5c & 0xffffff00);
@@ -806,7 +806,7 @@ LAB_005545fd:
     }
     else {
 LAB_005546a4:
-      ppuVar10 = &PTR_s_m10_005e2044;
+      ppuVar10 = (undefined **)&PTR_s_m10_005e2044;
       do {
         pcVar3 = *ppuVar10;
         pcVar9 = pcVar3;
@@ -824,11 +824,11 @@ LAB_005546a4:
           } while (cVar1 != '\0');
           ghidra::str::assign(local_40,pcVar3,(int)pcVar9 - (int)(pcVar3 + 1));
           _param_1 = GameData::getWeaponClassWithIdentifier(*(std::string *)(local_40));
-          if (_param_1 == (WeaponClass *)0x0) goto LAB_005547d7;
+          if ((WeaponClass *)_param_1 == (WeaponClass *)0x0) goto LAB_005547d7;
         }
         ppuVar10 = ppuVar10 + 1;
       } while ((int)ppuVar10 < 0x5e2054);
-      if (_param_1 == (WeaponClass *)0x0) {
+      if ((WeaponClass *)_param_1 == (WeaponClass *)0x0) {
         uVar11 = 0x14;
         pcVar5 = "`$ ** Unknown weapon";
       }

@@ -408,7 +408,7 @@ LAB_00430f76:
     (pSVar3)->playSound(pSVar7, SVar8, iVar9);
     if ((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
       ((LogSystem *)g_gameData)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),
-                 &DAT_00000002,"You must complete a task before proceeding.");
+                 (char *)&DAT_00000002,"You must complete a task before proceeding.");
       return;
     }
   }
@@ -1077,7 +1077,7 @@ LAB_00431e04:
     SVar16 = 0x26;
     pSVar8 = ghidra::any_singleton();
     (pSVar8)->playSound(SVar16, iVar17);
-    (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
+    (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
   }
   if (*(float *)((char *)this + 0x18) != -1.0) {
     if (*(int *)((char *)this + 0x6c) == 1) {

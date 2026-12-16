@@ -660,7 +660,7 @@ std::string * Room::getObjectTooltipText(Vec2 hg_pdb_p0)
     pSVar12 = local_24;
     pCVar3 = cocos2d::Camera::getDefaultCamera();
     (pCVar3)->unproject(pSVar12,pVVar13,pVVar4);
-    this_ = (decltype(this))operator_new(0x18);
+    this_ = (Ray *)(decltype(this))operator_new(0x18);
     // [seh] local_8._0_1_ = 5;
     local_18 = this_;
     pVVar4 = (Vec3 *)(local_30).operator-(local_60);

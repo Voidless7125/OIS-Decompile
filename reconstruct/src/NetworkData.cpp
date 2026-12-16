@@ -2278,7 +2278,7 @@ LAB_0041f35a:
     this_00 = (RakNetGUID *)piVar2[uVar12];
     if (this_00 == (RakNetGUID *)0x0) goto LAB_0041f35a;
     bVar5 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
-    this_01 = &this_00[4].systemIndex;
+    this_01 = (ushort *)&this_00[4].systemIndex;
     local_2d = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
     pPVar13 = param_2 + 1;
     do {

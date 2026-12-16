@@ -49,7 +49,7 @@ void BountyManager::completeBounty(Bounty * param_1)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   debugPrint("GAME","Bounty complete on vessel %s");
-  (this_02)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000002)
+  (this_02)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000002)
   ;
   ghidra::str::assign((std::string *)&stack0xffffff7c,"Bounty",6);
   (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff7c));

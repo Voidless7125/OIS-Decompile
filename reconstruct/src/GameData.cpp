@@ -167,10 +167,10 @@ GameData::GameData()
   ((char *)this)[0x25c] = (byte)0x0;
   local_8 = CONCAT31(uStack_7,0x1d);
   *(undefined4 *)((char *)this + 0x274) = 0;
-  if ((std::string *)((char *)this + 0xb4) != &OISConfiguration::scenario) {
-    pbVar5 = &OISConfiguration::scenario;
+  if ((std::string *)((char *)this + 0xb4) != (std::string *)&OISConfiguration::scenario) {
+    pbVar5 = (std::string *)&OISConfiguration::scenario;
     if (0xf < DAT_006577ac) {
-      pbVar5 = (char *)&scenario;
+      pbVar5 = (std::string *)(char *)&scenario;
     }
     local_38 = 0x4a6aec;
     ghidra::str::assign((std::string *)((char *)this + 0xb4),(char *)pbVar5,DAT_006577a8);

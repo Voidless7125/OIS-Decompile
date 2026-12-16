@@ -96,7 +96,7 @@ CharacterLocation::CharacterLocation(void * param_2)
           ghidra::str::ctor
                     ((std::string *)local_50,(std::string *)(local_18 + local_38));
           pvVar11 = local_50[0];
-          ppuVar13 = &PTR_s_drunk_005e1e30;
+          ppuVar13 = (undefined **)&PTR_s_drunk_005e1e30;
           do {
             pcVar2 = *ppuVar13;
             pcVar12 = pcVar2;

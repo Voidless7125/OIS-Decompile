@@ -707,7 +707,7 @@ void ShipBehaviour::detectWeaponLaunch(Ship * param_1, Weapon * param_2)
     this_00 = *(LogSystem **)(this_01 + 0x130);
     if ((this_00 != (LogSystem *)0x0) && (((byte *)this_00)[0x234] != (byte)0x0)) {
       uStack_a4 = 0x503783;
-      (this_00)->addLogLine(*(LogPriority *)(this_00 + 0x224), &DAT_00000004);
+      (this_00)->addLogLine(*(LogPriority *)(this_00 + 0x224), (char *)&DAT_00000004);
     }
     if (*(Ship **)((char *)this + 0x40) != param_1) {
       *(Ship **)((char *)this + 0x40) = param_1;
@@ -999,7 +999,7 @@ LAB_00503bb2:
           pbVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0x118),(std::string *)pbVar1);
           *pbVar11 = true;
           uStack_3c = 0x503d86;
-          (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004);
+          (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000004);
         }
       }
       ghidra::lib::_Tree_unchecked_const_iterator__operator_x2b_x2b
@@ -1718,7 +1718,7 @@ LAB_00504f30:
       // [seh] local_8 = 0xffffffff;
       (*(ShipChatter **)((char *)this + 0x3c))->addMessage(2, *(std::string *)(local_6c), *(std::string *)(abStack_84));
       if (((byte *)param_1)[0x234] != (byte)0x0) {
-        (this_03)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000004);
+        (this_03)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)&DAT_00000004);
       }
     }
     else {
@@ -1737,7 +1737,7 @@ LAB_00504f30:
           rand();
           this_02 = extraout_ECX_00;
         }
-        (this_02)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000004);
+        (this_02)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)&DAT_00000004);
       }
       local_13 = 0;
     }
@@ -1885,7 +1885,7 @@ LAB_005051a1:
           local_3c = *(int ****)(*(int *)((char *)this_ + 0x6c) + 0x214);
           ppppiVar13 = *(int *****)(*(int *)((char *)this_ + 0x6c) + 0x218);
           piVar17 = (int *)((uint)((int)ppppiVar13 + (3 - (int)local_3c)) >> 2);
-          if (ppppiVar13 < local_3c) {
+          if ((int ***)ppppiVar13 < local_3c) {
             piVar17 = (int *)0x0;
           }
           local_38 = piVar17;
@@ -1966,7 +1966,7 @@ LAB_005051a1:
               // [seh] local_8 = 0xffffffff;
               (*(ShipChatter **)((char *)this_ + 0x3c))->addMessage(3, *(std::string *)(abStack_88), *(std::string *)(abStack_a0));
               uStack_80 = 0x50552e;
-              (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)this_ + 0x40) + 0x224),&DAT_00000004);
+              (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)this_ + 0x40) + 0x224),(char *)&DAT_00000004);
             }
           }
         }
@@ -1996,7 +1996,7 @@ LAB_00505531:
                 // [seh] local_8 = 0xffffffff;
                 (*(ShipChatter **)((char *)this_ + 0x3c))->addMessage(3, *(std::string *)(abStack_88), *(std::string *)(abStack_a0));
                 uStack_80 = 0x50566d;
-                (this_02)->addLogLine(*(LogPriority *)(*(int *)((char *)this_ + 0x40) + 0x224),&DAT_00000004);
+                (this_02)->addLogLine(*(LogPriority *)(*(int *)((char *)this_ + 0x40) + 0x224),(char *)&DAT_00000004);
               }
               iVar6 = *(int *)((char *)this_ + 0x6c);
               if (*(int *)(*(int *)(iVar6 + 0x40) + 0x20) != 0) {

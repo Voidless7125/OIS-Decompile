@@ -281,7 +281,7 @@ LAB_004c2ce8:
       } while ((int)local_78 < local_94);
     }
     (*pcVar18)();
-    local_78 = (undefined4 ****)0x0;
+    local_78 = (undefined4 ***)(undefined4 ****)0x0;
     p_Var20 = extraout_ECX;
     if (0 < local_98) {
       do {
@@ -402,7 +402,7 @@ LAB_004c306a:
       } while (local_8c != (FILE *)0x0);
     }
     (*pcVar18)();
-    local_78 = (undefined4 ****)0x0;
+    local_78 = (undefined4 ***)(undefined4 ****)0x0;
     if (0 < local_9c) {
       do {
         (*pcVar18)();

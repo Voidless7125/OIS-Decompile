@@ -263,7 +263,7 @@ int StackWalker::myReadProcMem(void * param_1, __uint64 param_2, void * param_3,
   LPCVOID in_stack_00000008;
   SIZE_T local_8;
   
-  if (DAT_0065e380 == (code *)0x0) {
+  if ((code *)DAT_0065e380 == (code *)0x0) {
     BVar1 = ReadProcessMemory(param_1,in_stack_00000008,param_2._4_4_,(SIZE_T)param_3,&local_8);
     *(SIZE_T *)param_4 = local_8;
     return BVar1;

@@ -1426,7 +1426,7 @@ LAB_004c5da8:
       } while (iVar17 < local_94);
     }
     (*pcVar18)();
-    local_7c = (undefined4 *****)0x0;
+    local_7c = (undefined4 ****)(undefined4 *****)0x0;
     p_Var20 = extraout_ECX;
     if (0 < local_98) {
       do {

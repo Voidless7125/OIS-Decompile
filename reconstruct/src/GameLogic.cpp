@@ -220,7 +220,7 @@ GameLogic::GameLogic()
   *(undefined4 *)((char *)this + 0x17c) = 0;
   *(undefined4 *)((char *)this + 0xa8) = 2;
   if ((std::string *)((char *)this + 0xac) != (std::string *)&DAT_006575c8) {
-    ppcVar4 = &DAT_006575c8;
+    ppcVar4 = (char **)&DAT_006575c8;
     if (0xf < DAT_006575dc) {
       ppcVar4 = (char **)DAT_006575c8;
     }
@@ -236,7 +236,7 @@ GameLogic::GameLogic()
   }
   *(undefined4 *)((char *)this + 0xc4) = 2;
   if (this_00 != (std::string *)&DAT_00657640) {
-    ppcVar4 = &DAT_00657640;
+    ppcVar4 = (char **)&DAT_00657640;
     if (0xf < DAT_00657654) {
       ppcVar4 = (char **)DAT_00657640;
     }
@@ -829,11 +829,11 @@ LAB_004059d9:
   pPVar5 = ghidra::any_singleton();
   bVar18 = true;
   bVar16 = true;
-  *(std::string **)(pPVar5 + 0x68) = &ShipData::privateComms;
+  *(std::string **)(pPVar5 + 0x68) = (std::string *)&ShipData::privateComms;
   pPVar5 = ghidra::any_singleton();
   (pPVar5)->render(bVar16, bVar18);
   if (ghidra::Singleton<void>::instance == (BasicEngine *)0x0) {
-    pBVar6 = (BankEngine *)operator_new(0x20);
+    pBVar6 = (BasicEngine *)(BankEngine *)operator_new(0x20);
     *(undefined4 *)pBVar6 = 0;
     pBVar6[4] = (BasicEngine)0x0;
     *(undefined4 *)(pBVar6 + 8) = 0;
@@ -1130,10 +1130,10 @@ void GameLogic::shutDownCurrentScenario()
      (((((byte *)pGVar2)[0x72] != (byte)0x0 || (((byte *)pGVar2)[0x71] != (byte)0x0)) &&
       (*(int *)(*(int *)(pGVar6 + 0xcc) + 0x70) != 0)))) {
     debugPrint("DETAIL","Shutting down hardware interface...");
-    this_03 = HardwareOutput::m_instance;
-    if (HardwareOutput::m_instance == (HardwareOutput *)0x0) {
+    this_03 = (HardwareOutput *)HardwareOutput::m_instance;
+    if (HardwareOutput::(HardwareOutput *)m_instance == (HardwareOutput *)0x0) {
       this_03 = (HardwareOutput *)operator_new(0x14);
-      HardwareOutput::m_instance = this_03;
+      HardwareOutput::m_instance = (GameLogic *)this_03;
       *(byte *)(this_03) = 0;
       *(undefined4 *)(this_03 + 4) = 0;
       *(undefined4 *)(this_03 + 8) = 0;
@@ -1300,10 +1300,10 @@ void GameLogic::initialiseScenario()
   (*(CommsData **)(g_gameData + 300))->clearState();
   pbVar24 = (std::string *)(g_gameData + 0xb4);
   bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
-  if ((bVar6) && (pbVar24 != &OISConfiguration::scenario)) {
-    pbVar8 = &OISConfiguration::scenario;
+  if ((bVar6) && ((undefined4 *)pbVar24 != &OISConfiguration::scenario)) {
+    pbVar8 = (std::string *)&OISConfiguration::scenario;
     if (0xf < DAT_006577ac) {
-      pbVar8 = (char *)&scenario;
+      pbVar8 = (std::string *)(char *)&scenario;
     }
     ghidra::str::assign(pbVar24,(char *)pbVar8,DAT_006577a8);
   }
@@ -3513,7 +3513,7 @@ LAB_0040948d:
 LAB_00409519:
       local_3c = (AnimationFrames *)((int)local_3c + 1);
       piVar14 = (int *)(*(int *)(g_gameData + 0xcc) + 0x78);
-    } while (local_3c < (uint)(*(int *)(*(int *)(g_gameData + 0xcc) + 0x7c) - *piVar14 >> 2));
+    } while ((uint)local_3c < (uint)(*(int *)(*(int *)(g_gameData + 0xcc) + 0x7c) - *piVar14 >> 2));
   }
   uVar19 = 0;
   pGVar23 = g_gameData + 0xd8;
@@ -3998,7 +3998,7 @@ LAB_00409c2e:
     if (((byte *)(*(CargoHold **)((int *)&startStationsPersector + 4)))[0xd] == (byte)0x0) {
       this_03 = *(ghidra::lib::_Tree_comp_alloc_t **)pCVar1;
       pCVar14 = *(CargoHold **)((int *)&startStationsPersector + 4);
-      pCVar36 = (int *)&startStationsPersector;
+      pCVar36 = (CargoHold *)(int *)&startStationsPersector;
       do {
         if (*(int *)(pCVar14 + 0x10) < (int)this_03) {
           pCVar15 = *(CargoHold **)(pCVar14 + 8);
@@ -4009,7 +4009,7 @@ LAB_00409c2e:
         }
         pCVar14 = pCVar15;
       } while (((byte *)pCVar15)[0xd] == (byte)0x0);
-      if ((pCVar36 == (int *)&startStationsPersector) || ((int)this_03 < *(int *)(pCVar36 + 0x10)))
+      if (((int *)pCVar36 == (int *)&startStationsPersector) || ((int)this_03 < *(int *)(pCVar36 + 0x10)))
       goto LAB_0040a0b2;
     }
     else {
@@ -4555,7 +4555,7 @@ LAB_0040adee:
       iVar12 = *(int *)(param_1 + 0x23c);
       local_5c = (char ****)((int)local_5c + 1);
       local_4c = local_4c + 0x18;
-    } while (local_5c < (char *****)((*(int *)(param_1 + 0x240) - iVar12) / 0x18));
+    } while ((char *****)local_5c < (char *****)((*(int *)(param_1 + 0x240) - iVar12) / 0x18));
   }
   if ((((byte *)this_01)[0x234] != (byte)0x0) && (*(char *)(*(int *)(g_gameData + 0xcc) + 0x30c) != '\0')) {
     *(undefined1 *)(*(int *)(this_01 + 0x40) + 0x34) = 1;
@@ -4852,7 +4852,7 @@ LAB_0040b2ef:
         pGVar2 = (this_00)->getFinalWaypointObject();
         *(GameObject **)(this_00 + 0x16c) = pGVar2;
         if (((byte *)this_00)[0x234] != (byte)0x0) {
-          (this_02)->addLogLine(*(LogPriority *)(this_00 + 0x224),&DAT_00000001,
+          (this_02)->addLogLine(*(LogPriority *)(this_00 + 0x224),(char *)&DAT_00000001,
                      "Entering %s orbit around %s",
                      (&PTR_s_standard_005e1780)[*(int *)(this_00 + 0xec)]);
         }
@@ -4918,7 +4918,7 @@ LAB_0040b2ef:
             (this_00)->clearWaypointFlags();
             *(undefined4 *)(this_00 + 0x1c8) = *(undefined4 *)(this_00 + 0x1c4);
             (this_00)->cancelAutopilot();
-            (this_03)->addLogLine(*(LogPriority *)(this_00 + 0x224), &DAT_00000004);
+            (this_03)->addLogLine(*(LogPriority *)(this_00 + 0x224), (char *)&DAT_00000004);
           }
         }
       }
@@ -4989,7 +4989,7 @@ LAB_0040b8ac:
       *(undefined4 *)(this_00 + 0x170) = 0;
       if ((((byte *)this_00)[0x234] != (byte)0x0) &&
          (((iVar8 = *(int *)(iVar8 + 0x60), iVar8 == 1 || (iVar8 == 0)) || (iVar8 == 4)))) {
-        (this_06)->addLogLine(*(LogPriority *)(this_00 + 0x224), &DAT_00000002);
+        (this_06)->addLogLine(*(LogPriority *)(this_00 + 0x224), (char *)&DAT_00000002);
         this_04 = extraout_ECX_05;
       }
     }
@@ -4998,7 +4998,7 @@ LAB_0040b8ac:
     if ((((byte *)this_00)[0x234] != (byte)0x0) &&
        (((iVar8 = *(int *)(*(int *)(this_00 + 0x174) + 0x60), iVar8 == 1 || (iVar8 == 0)) ||
         (iVar8 == 4)))) {
-      (this_04)->addLogLine(*(LogPriority *)(this_00 + 0x224), &DAT_00000001);
+      (this_04)->addLogLine(*(LogPriority *)(this_00 + 0x224), (char *)&DAT_00000001);
     }
     *(undefined4 *)(this_00 + 0x174) = 0;
   }
@@ -5226,7 +5226,7 @@ void GameLogic::runStateCheckLogic()
           bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
           if (!bVar6) {
             uStack_44 = 0x40c149;
-            (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004);
+            (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000004);
           }
           bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
           if ((!bVar6) && (*(char *)(iVar2 + 0x20) != '\0')) {
@@ -5653,7 +5653,7 @@ LAB_0040c675:
             *(undefined4 *)(iVar23 + 0x40) = 0;
           }
           pGVar22 = pGVar22 + 1;
-        } while (pGVar22 < (GameLogic *)(*(int *)(pJVar14 + 4) - iVar26 >> 2));
+        } while ((GameLogic *)pGVar22 < (GameLogic *)(*(int *)(pJVar14 + 4) - iVar26 >> 2));
       }
     }
     runStateCheckLogic((GameLogic *)pGVar22);
@@ -7528,7 +7528,7 @@ void GameLogic::addExplosionSensorData(undefined4 param_1_00, undefined4 param_1
       if (*(int *)(iVar1 + 0xd0) - iVar12 >> 2 != 0) {
         do {
           if (*(char *)(*(int *)(local_40 * 4 + iVar12) + 0x234) != '\0') {
-            this_ = (decltype(this))operator_new(0x138);
+            this_ = (SensorData *)(decltype(this))operator_new(0x138);
             local_14._0_1_ = 1;
             iVar12 = *(int *)(*(int *)(iVar1 + 0xcc) + local_40 * 4);
             iVar2 = *(int *)(iVar12 + 0x220);
@@ -9368,7 +9368,7 @@ void GameLogic::reportPirate(undefined4 param_1, void * param_2)
   // [seh] local_8 = 0;
   local_18 = g_gameLogic;
   ghidra::str::ctor((std::string *)local_34,(std::string *)&param_2);
-  ppuVar9 = &PTR_s_A_005dfbbc;
+  ppuVar9 = (undefined **)&PTR_s_A_005dfbbc;
   while( true ) {
     pcVar7 = *ppuVar9;
     local_14 = pcVar7 + 1;
@@ -9920,9 +9920,9 @@ bool GameLogic::canTakeShip()
        (piVar10 = *(int **)(g_gameData + 0x244), piVar10 != *(int **)(g_gameData + 0x248))) {
       do {
         iVar1 = *piVar10;
-        pbVar6 = &OISConfiguration::username;
+        pbVar6 = (std::string *)&OISConfiguration::username;
         if (0xf < DAT_006577c4) {
-          pbVar6 = (char *)&username;
+          pbVar6 = (std::string *)(char *)&username;
         }
         uStack_68 = 0x41246e;
         bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar6,DAT_006577c0,pcVar4,unaff_EDI);

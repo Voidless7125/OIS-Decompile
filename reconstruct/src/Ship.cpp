@@ -3712,7 +3712,7 @@ LAB_0050ec75:
                           debugPrint("DETAIL",
                                      "Set flag as required for this_ synthetic object as the solution is at full"
                                     );
-                          (this_00)->addLogLine(*(LogPriority *)((char *)this_ + 0x224),&DAT_00000002);
+                          (this_00)->addLogLine(*(LogPriority *)((char *)this_ + 0x224),(char *)&DAT_00000002);
                         }
                       }
                       // [seh] local_8 = 0xffffffff;
@@ -4735,7 +4735,7 @@ LAB_00510c44:
                   ((std::string *)local_44,"No means of power generation.\n",0x1e);
         pLVar16 = extraout_ECX_00;
       }
-      (pLVar16)->addLogLine(*(LogPriority *)((char *)this + 0x224), &DAT_00000004);
+      (pLVar16)->addLogLine(*(LogPriority *)((char *)this + 0x224), (char *)&DAT_00000004);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_30) {
         pnVar19 = (nothrow_t *)(local_30 + 1);
@@ -4762,7 +4762,7 @@ LAB_00510cd8:
       if (((byte *)g_gameLogic)[0x70] == (byte)0x0) {
         if ((((byte *)g_gameLogic)[0x72] != (byte)0x0) &&
            (pLVar16 = *(LogSystem **)(g_gameData + 0xd0), this != (Ship *)pLVar16)) {
-          (pLVar16)->addLogLine(*(LogPriority *)(pLVar16 + 0x224), &DAT_00000004);
+          (pLVar16)->addLogLine(*(LogPriority *)(pLVar16 + 0x224), (char *)&DAT_00000004);
         }
       }
       else {
@@ -4777,7 +4777,7 @@ LAB_00510cd8:
           do {
             pLVar16 = *(LogSystem **)(*piVar17 + 100);
             if ((pLVar16 != (LogSystem *)0x0) && (pLVar16 != (LogSystem *)this)) {
-              (pLVar16)->addLogLine(*(LogPriority *)(pLVar16 + 0x224), &DAT_00000004);
+              (pLVar16)->addLogLine(*(LogPriority *)(pLVar16 + 0x224), (char *)&DAT_00000004);
             }
             pSVar22 = pSVar22 + 1;
             piVar17 = piVar17 + 1;
@@ -5278,7 +5278,7 @@ LAB_005116ba:
     if (((byte *)g_gameLogic)[0x70] == (byte)0x0) {
       if ((((byte *)g_gameLogic)[0x72] != (byte)0x0) &&
          (pLVar16 = *(LogSystem **)(g_gameData + 0xd0), this != (Ship *)pLVar16)) {
-        (pLVar16)->addLogLine(*(LogPriority *)(pLVar16 + 0x224), &DAT_00000004);
+        (pLVar16)->addLogLine(*(LogPriority *)(pLVar16 + 0x224), (char *)&DAT_00000004);
       }
     }
     else {
@@ -5293,7 +5293,7 @@ LAB_005116ba:
         do {
           pLVar16 = *(LogSystem **)(*piVar17 + 100);
           if ((pLVar16 != (LogSystem *)0x0) && (pLVar16 != (LogSystem *)this)) {
-            (pLVar16)->addLogLine(*(LogPriority *)(pLVar16 + 0x224), &DAT_00000004);
+            (pLVar16)->addLogLine(*(LogPriority *)(pLVar16 + 0x224), (char *)&DAT_00000004);
           }
           puVar23 = puVar23 + 1;
           piVar17 = piVar17 + 1;
@@ -5980,7 +5980,7 @@ void Ship::dockWith(Ship * param_1, bool param_2)
     if (0xf < *(uint *)(param_1 + 0x1c)) {
       pSVar2 = *(Ship **)pSVar2;
     }
-    (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000001,"Docking with %s",pSVar2);
+    (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224),(char *)&DAT_00000001,"Docking with %s",pSVar2);
     pPVar3 = extraout_ECX_02;
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
       pPVar3 = (PresentationInterface *)operator_new(0x418);
@@ -6284,7 +6284,7 @@ void Ship::runDockLogic(float param_1)
         if (0xf < *(uint *)(*(int *)((char *)this + 0x178) + 0x1c)) {
           puVar1 = (undefined4 *)*puVar1;
         }
-        (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000001,"Fully docked with %s",
+        (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224),(char *)&DAT_00000001,"Fully docked with %s",
                    puVar1);
       }
       setDocked(this,*(Ship **)((char *)this + 0x178),false,false);
@@ -6382,7 +6382,7 @@ void Ship::runOrbitLogic(float param_1)
           if (0xf < (uint)piVar3[5]) {
             piVar3 = (int *)*piVar3;
           }
-          (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000001,"Left orbit of %s",piVar3)
+          (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224),(char *)&DAT_00000001,"Left orbit of %s",piVar3)
           ;
         }
         *(undefined4 *)((char *)this + 0xe8) = 0;
@@ -6418,7 +6418,7 @@ void Ship::runOrbitLogic(float param_1)
           if (0xf < (uint)piVar3[5]) {
             piVar3 = (int *)*piVar3;
           }
-          (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000001,
+          (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224),(char *)&DAT_00000001,
                      "Moved into %s orbit of %s",(&PTR_s_standard_005e1780)[(int)this_00],piVar3);
           *(undefined4 *)((char *)this + 0xf4) = 0;
           return;
@@ -6607,7 +6607,7 @@ void Ship::dischargeJumpDrive()
     pSStack_3c = (Ship *)0x51377e;
     (this_00)->playSound(pSVar3, SVar4, iVar5);
     pSStack_3c = (Ship *)0x513790;
-    (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224), &DAT_00000004);
+    (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224), (char *)&DAT_00000004);
     if (this == *(Ship **)(g_gameData + 0xd0)) {
       ghidra::str::ctor
                 ((std::string *)&uStack_44,(std::string *)((char *)this + 0x238));
@@ -6883,7 +6883,7 @@ LAB_00513c72:
       // [seh] local_8 = 0;
     }
     pPVar4 = (PresentationInterface *)ghidra::Singleton<void>::instance;
-    pPVar10 = (char *)ghidra::Singleton<void>::instance + 0x2d4;
+    pPVar10 = (char *)ghidra::Singleton<void>::instance (PresentationInterface *)+ 0x2d4;
     pCVar1 = (Color3B *)((char *)ghidra::Singleton<void>::instance + 0x3cc);
     *(undefined2 *)pCVar1 = *(undefined2 *)(*(int *)pPVar10 + 0x8c);
     pPVar4[0x3ce] = *(PresentationInterface *)(*(int *)pPVar10 + 0x8e);
@@ -7060,7 +7060,7 @@ LAB_005141c8:
       if (!bVar22) {
         ghidra::lib::map__operator_x5b_x5d(local_40,pbVar2);
         // [seh] puStack_80 = (undefined1 *)0x5142d2;
-        (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004);
+        (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000004);
         local_34 = &stack0xffffff78;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff78,(std::string *)local_2c);
@@ -7505,7 +7505,7 @@ LAB_00514e85:
       {
         strUsingArgs((char *)local_2c);
         // [seh] local_8 = 0x1a;
-        (this_01)->addLogLine(*(LogPriority *)((char *)this_ + 0x224), &DAT_00000001);
+        (this_01)->addLogLine(*(LogPriority *)((char *)this_ + 0x224), (char *)&DAT_00000001);
         // [seh] local_8 = 0xffffffff;
         this_02 = extraout_ECX;
         if (0xf < local_18) {
@@ -7523,12 +7523,12 @@ LAB_00514e85:
           this_02 = extraout_ECX_00;
         }
         // [seh] puStack_80 = (undefined1 *)0x51521f;
-        (this_02)->addLogLine(*(LogPriority *)((char *)this_ + 0x224), &DAT_00000001);
+        (this_02)->addLogLine(*(LogPriority *)((char *)this_ + 0x224), (char *)&DAT_00000001);
         // [seh] puStack_80 = (undefined1 *)0x515237;
-        (this_03)->addLogLine(*(LogPriority *)((char *)this_ + 0x224), &DAT_00000001);
+        (this_03)->addLogLine(*(LogPriority *)((char *)this_ + 0x224), (char *)&DAT_00000001);
         // [seh] puStack_80 = local_44;
         pcStack_84 = "%d moons known";
-        (this_04)->addLogLine(*(LogPriority *)((char *)this_ + 0x224), &DAT_00000001);
+        (this_04)->addLogLine(*(LogPriority *)((char *)this_ + 0x224), (char *)&DAT_00000001);
       }
     }
     *(undefined4 *)((char *)this_ + 0x314) = *(undefined4 *)((char *)this_ + 0x310);
@@ -7940,7 +7940,7 @@ LAB_00515bd7:
                       }
                       if ((this_00 != (LogSystem *)0x0) &&
                          (*(int *)(this_00 + 100) != *(int *)((char *)this + 100))) {
-                        (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224), &DAT_00000001);
+                        (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224), (char *)&DAT_00000001);
                         local_35 = '\x01';
                       }
                       debugPrint("GAME","%s: Detected %s at distance: %.2f");
@@ -8249,7 +8249,7 @@ void Ship::takeHazardDamage()
     debugPrint("DETAIL","%s: taking damage at %f, %f in hazard %s");
     if (((char *)this)[0x234] != (byte)0x0) {
       local_44 = (Ship *)0x516389;
-      (*(LogSystem **)((char *)this + 0x184))->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000004);
+      (*(LogSystem **)((char *)this + 0x184))->addLogLine(*(LogPriority *)((char *)this + 0x224),(char *)&DAT_00000004);
       local_44 = (Ship *)(extraout_ECX & 0xffffff00);
       ghidra::str::assign((std::string *)&local_44,"hazard_damage",0xd);
       // [seh] local_8 = 0;
@@ -8478,7 +8478,7 @@ LAB_005168d2:
           if (((float)(int)pLVar2 < fVar10) && (fVar1 <= (float)(int)pLVar2)) {
             (pLVar2)->addLogLine(*(LogPriority *)((char *)this + 0x224),(char *)0x3,
                        "WARNING: Hull temperature passing %d degrees.",pLVar2,uVar3);
-            (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000004,
+            (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224),(char *)&DAT_00000004,
                        "Serious hull damage imminent.");
             uVar13 = 0xffffffff00000025;
             pSVar11 = this;
@@ -8489,13 +8489,13 @@ LAB_005168d2:
         else if (*(int *)(*(int *)((char *)this + 0x254) + 0x158) == 4) {
           pLVar2 = *(LogSystem **)((char *)this + 0x39c);
           if ((pLVar2 != (LogSystem *)0x0) && (((char *)this)[0x3fc] != (byte)0x0)) {
-            (pLVar2)->addLogLine(*(LogPriority *)(pLVar2 + 0x224),&DAT_00000002,
+            (pLVar2)->addLogLine(*(LogPriority *)(pLVar2 + 0x224),(char *)&DAT_00000002,
                        "WARNING: Weapon from tube %d reporting high heat levels.",
                        *(int *)((char *)this + 0x3c8) + 1,uVar3);
           }
         }
         else {
-          (pLVar2)->addLogLine(*(LogPriority *)((char *)this + 0x224),&DAT_00000004,
+          (pLVar2)->addLogLine(*(LogPriority *)((char *)this + 0x224),(char *)&DAT_00000004,
                      "WARNING: Hull temperature passing %d degrees.",(int)pLVar2 / 3,uVar3);
         }
       }
@@ -10097,12 +10097,12 @@ void Ship::pathComplete(PathNode * param_1)
       }
       local_5c = (AnimationFrames *)((int)local_5c + 1);
       pAVar9 = local_64;
-    } while (local_5c < piVar12);
+    } while ((int *)local_5c < piVar12);
   }
   if (*(GameObject **)((char *)this + 0x2f0) == (GameObject *)0x0) {
     addWaypoint(this);
     if (((char *)this)[0x234] != (byte)0x0) {
-      (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224), &DAT_00000001);
+      (this_01)->addLogLine(*(LogPriority *)((char *)this + 0x224), (char *)&DAT_00000001);
     }
     local_d0 = 0x51923e;
     debugPrint("GAME","%s: %d nodes plotted to get to %f, %f. Engaging.");
@@ -10110,7 +10110,7 @@ void Ship::pathComplete(PathNode * param_1)
   else {
     addWaypoint(this,*(GameObject **)((char *)this + 0x2f0));
     if (((char *)this)[0x234] != (byte)0x0) {
-      (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224), &DAT_00000001);
+      (this_00)->addLogLine(*(LogPriority *)((char *)this + 0x224), (char *)&DAT_00000001);
     }
     debugPrint("GAME","%s: %d nodes plotted to get to %s. Engaging.");
   }

@@ -1055,7 +1055,7 @@ joined_r0x004af501:
             }
             bVar6 = (pWVar19)->isSpinningUp();
             if (bVar6) {
-              (this_01)->addLogLine(*(LogPriority *)((int)param_1 + 0x224), &DAT_00000002);
+              (this_01)->addLogLine(*(LogPriority *)((int)param_1 + 0x224), (char *)&DAT_00000002);
               iVar9 = *(int *)(*(int *)(*(int *)((char *)this_ + 4) + 0x20) + 0x30);
               if (iVar9 == -1) {
                 iVar9 = 0;

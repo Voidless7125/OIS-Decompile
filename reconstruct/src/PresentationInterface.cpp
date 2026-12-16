@@ -824,7 +824,7 @@ LAB_0052eae3:
               pbVar14 = (std::string *)(g_gameLogic + 0xac);
               *(undefined4 *)(g_gameLogic + 0xa8) = 2;
               if (pbVar14 != (std::string *)&DAT_006575c8) {
-                ppcVar10 = &DAT_006575c8;
+                ppcVar10 = (char **)&DAT_006575c8;
                 if (0xf < DAT_006575dc) {
                   ppcVar10 = (char **)DAT_006575c8;
                 }
@@ -832,7 +832,7 @@ LAB_0052eae3:
               }
               *(undefined4 *)(pGVar2 + 0xc4) = 2;
               if ((std::string *)(pGVar2 + 200) != (std::string *)&DAT_00657640) {
-                ppcVar10 = &DAT_00657640;
+                ppcVar10 = (char **)&DAT_00657640;
                 if (0xf < DAT_00657654) {
                   ppcVar10 = (char **)DAT_00657640;
                 }

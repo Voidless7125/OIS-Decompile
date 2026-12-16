@@ -1450,7 +1450,7 @@ LAB_00549029:
       }
       pcVar10 = (char *)(((int)puVar13 + *(int *)(pcVar18 + 0x28)) - (int)puVar14);
       pcVar16 = (char *)0x0;
-      if ((uint)((int)puVar13 + *(int *)(pcVar18 + 0x28)) < puVar14) {
+      if ((uint)((int)puVar13 + *(int *)(pcVar18 + 0x28)) < (uint)puVar14) {
         pcVar10 = (char *)0x0;
       }
       local_24 = pcVar10;

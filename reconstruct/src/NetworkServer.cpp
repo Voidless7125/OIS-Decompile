@@ -711,7 +711,7 @@ void NetworkServer::recheckShipsToSync()
 LAB_004240dc:
       iVar10 = *(int *)((char *)this_ + 0x3c);
       local_18 = (NetworkServer *)((int)local_18 + 1);
-    } while (local_18 < (uint)(*(int *)((char *)this_ + 0x40) - iVar10 >> 2));
+    } while ((uint)local_18 < (uint)(*(int *)((char *)this_ + 0x40) - iVar10 >> 2));
   }
   if (local_1c != (int *)0x0) {
     pnVar8 = (nothrow_t *)((int)local_20 - (int)local_1c & 0xfffffffc);
@@ -2440,7 +2440,7 @@ LAB_00426523:
       }
       local_5c = (std::string *)((int)local_5c + 1);
       uVar16 = local_58;
-    } while (local_5c < (uint)(*(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2));
+    } while ((uint)local_5c < (uint)(*(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2));
   }
   if (OISConfiguration::multiDebug != false) {
     debugPrint("NETWORK","Syncing server state",uVar7);
@@ -3694,7 +3694,7 @@ LAB_00427e39:
           }
           iVar14 = *(int *)((char *)this_ + 0x48);
           local_218 = (NetworkData *)((int)local_218 + 1);
-        } while (local_218 <
+        } while ((uint)local_218 <
                  (uint)(*(int *)(*(int *)(iVar14 + iVar29) + 0x2c) -
                         *(int *)(*(int *)(iVar14 + iVar29) + 0x28) >> 2));
       }
@@ -3748,7 +3748,7 @@ LAB_00427e39:
                 }
                 iVar14 = *(int *)((char *)this_ + 0x3c);
                 local_21c = (RakNetGUID *)((int)local_21c + 1);
-              } while (local_21c < (CargoState *)(*(int *)((char *)this_ + 0x40) - iVar14 >> 2));
+              } while ((CargoState *)local_21c < (CargoState *)(*(int *)((char *)this_ + 0x40) - iVar14 >> 2));
             }
             pNVar16 = pNVar16 + *(int *)(*(int *)(local_238 + *(int *)((char *)this_ + 0x48)) + 0x1c);
             if (local_244 == local_218) {
@@ -3980,7 +3980,7 @@ LAB_00427e39:
                   }
                   local_230 = *(RakNetGUID **)((char *)this_ + 0x3c);
                   local_214 = (RakNetGUID *)((int)local_214 + 1);
-                } while (local_214 < (uint)(*(int *)((char *)this_ + 0x40) - (int)local_230 >> 2));
+                } while ((uint)local_214 < (uint)(*(int *)((char *)this_ + 0x40) - (int)local_230 >> 2));
               }
             }
             pCVar28 = *(CargoState **)((char *)this_ + 0x48);
@@ -4031,7 +4031,7 @@ LAB_00428733:
                 local_214 = *(RakNetGUID **)((char *)this_ + 0x48);
                 local_230 = (RakNetGUID *)((int)local_230 + 1);
                 pCVar28 = *(CargoState **)((char *)this_ + 0x48);
-              } while (local_230 <
+              } while ((uint)local_230 <
                        (uint)(*(int *)(*(int *)(pNVar16 +
                                                *(int *)(*(int *)((int)local_214 + iVar29) + 0x1c)) +
                                       0x5c) -
@@ -4363,7 +4363,7 @@ LAB_00428c0a:
 LAB_00429066:
           local_218 = (NetworkData *)((int)local_218 + 1);
           iVar14 = *(int *)(*(int *)(*(int *)((char *)this_ + 0x48) + iVar29) + 0x18);
-        } while (local_218 < (uint)(*(int *)(iVar14 + 0x218) - *(int *)(iVar14 + 0x214) >> 2));
+        } while ((uint)local_218 < (uint)(*(int *)(iVar14 + 0x218) - *(int *)(iVar14 + 0x214) >> 2));
         local_22c = local_268;
         pRVar26 = local_214;
       }
@@ -4389,7 +4389,7 @@ LAB_00429066:
                 goto LAB_00429147;
                 pRVar26 = (RakNetGUID *)((int)local_21c + 1);
                 local_21c = pRVar26;
-              } while (pRVar26 < local_220);
+              } while ((CargoState *)pRVar26 < local_220);
             }
           }
           local_218 = (NetworkData *)0x0;
@@ -4685,7 +4685,7 @@ LAB_004298e3:
           }
 LAB_00429a85:
           local_214 = (RakNetGUID *)((int)local_214 + 1);
-        } while (local_214 < local_218);
+        } while ((NetworkData *)local_214 < local_218);
       }
       iVar14 = *(int *)((char *)this_ + 0x48);
       local_218 = (NetworkData *)0x0;
@@ -4743,7 +4743,7 @@ LAB_00429c39:
           }
           iVar14 = *(int *)((char *)this_ + 0x48);
           local_218 = (NetworkData *)((int)local_218 + 1);
-        } while (local_218 <
+        } while ((MetaGameAction **)local_218 <
                  (MetaGameAction **)
                  (*(int *)(*(int *)(iVar29 + iVar14) + 0x50) -
                   *(int *)(*(int *)(iVar29 + iVar14) + 0x4c) >> 2));
@@ -4824,12 +4824,12 @@ LAB_00429c39:
                 }
                 local_218 = (NetworkData *)((int)local_218 + 1);
                 iVar14 = *(int *)((char *)this_ + 0x3c);
-              } while (local_218 < (MetaGameAction **)(*(int *)((char *)this_ + 0x40) - iVar14 >> 2));
+              } while ((MetaGameAction **)local_218 < (MetaGameAction **)(*(int *)((char *)this_ + 0x40) - iVar14 >> 2));
             }
           }
           iVar14 = *(int *)((char *)this_ + 0x48);
           local_214 = (RakNetGUID *)((int)local_214 + 1);
-        } while (local_214 <
+        } while ((CargoState *)local_214 <
                  (CargoState *)
                  (*(int *)(*(int *)(iVar14 + iVar29) + 0x44) -
                   *(int *)(*(int *)(iVar14 + iVar29) + 0x40) >> 2));
@@ -5241,7 +5241,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
       else {
         if (local_44 != (char ****)local_5c) {
           ppppcVar6 = (char ****)local_5c;
-          if ((char ***)0xf < local_5c[5]) {
+          if ((char ***)0xf < (char ***)local_5c[5]) {
             ppppcVar6 = (char ****)*local_5c;
           }
           ghidra::str::assign
@@ -5269,9 +5269,9 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
             NetworkData::sendMessageToClient(nullptr, *(std::string *)(&stack0xffffff6c));
           }
           else {
-            pbVar7 = &OISConfiguration::rconPassword;
+            pbVar7 = (std::string *)&OISConfiguration::rconPassword;
             if (0xf < DAT_00657794) {
-              pbVar7 = (char *)&rconPassword;
+              pbVar7 = (std::string *)(char *)&rconPassword;
             }
             bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar7,DAT_00657790,pcVar2,unaff_EDI);
             if (bVar1) {

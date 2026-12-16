@@ -852,7 +852,7 @@ void Contract::performContractCompletion()
     ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Bonus",0xe);
     (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
     local_60 = *(int *)((char *)this + 0x50);
-    (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
+    (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
     iVar8 = *(int *)((char *)this + 0x54);
   }
   local_58 = (Faction *)0x0;
@@ -893,7 +893,7 @@ void Contract::performContractCompletion()
       local_60 = local_60 + iVar5;
       ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Time Bonus",0x13);
       (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
-      (this_02)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
+      (this_02)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
     }
   }
   ghidra::str::ctor
@@ -983,7 +983,7 @@ LAB_00483c91:
   }
   local_14._0_1_ = 2;
   (pEVar3)->addCustomEmail(std::string(), std::string(), std::string());
-  (this_03)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000001)
+  (this_03)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000001)
   ;
   debugPrint("GAME","Contract completed; flags and rewards set/given.");
   ghidra::str::assign((std::string *)&stack0xffffff74,"contracts_completed",0x13);
@@ -1125,7 +1125,7 @@ void Contract::performContractFailure()
   }
   // [seh] local_8 = 0xffffffff;
   (pEVar2)->addCustomEmail(std::string(), std::string(), std::string());
-  (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000002)
+  (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000002)
   ;
   local_44 = 0x484151;
   debugPrint("GAME","Contract failed; flags and rewards set/given.");

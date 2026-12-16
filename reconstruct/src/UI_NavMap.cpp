@@ -159,18 +159,18 @@ UI_NavMap::~UI_NavMap()
   // [cookie] pJVar3 = (JumpGateRoute *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  piVar2 = DAT_0065dab8;
-  piVar10 = (UI_NavMap **)&s_navMaps;
+  piVar2 = (int *)DAT_0065dab8;
+  piVar10 = (int *)(UI_NavMap **)&s_navMaps;
   if ((UI_NavMap **)&s_navMaps != DAT_0065dab8) {
     do {
       if ((UI_NavMap *)*piVar10 == this) break;
       piVar10 = piVar10 + 1;
-    } while (piVar10 != DAT_0065dab8);
-    if (piVar10 != DAT_0065dab8) {
+    } while ((UI_NavMap **)piVar10 != DAT_0065dab8);
+    if ((UI_NavMap **)piVar10 != DAT_0065dab8) {
       piVar5 = piVar10 + 1;
       uVar7 = 0;
       uVar8 = (uint)((int)DAT_0065dab8 + (3 - (int)piVar5)) >> 2;
-      if (DAT_0065dab8 < piVar5) {
+      if ((int *)DAT_0065dab8 < piVar5) {
         uVar8 = 0;
       }
       if (uVar8 != 0) {
@@ -186,7 +186,7 @@ UI_NavMap::~UI_NavMap()
       if (piVar10 != piVar2) {
         sVar9 = (int)DAT_0065dab8 - (int)piVar2;
         memmove(piVar10,piVar2,sVar9);
-        DAT_0065dab8 = (int *)(sVar9 + (int)piVar10);
+        DAT_0065dab8 = (UI_NavMap **)(int *)(sVar9 + (int)piVar10);
       }
     }
   }
@@ -4484,7 +4484,7 @@ LAB_0057d61e:
       uVar18 = ghidra::lib::vector__size((ghidra::vector *)(*(int *)(g_gameData + 0xcc) + 0x324));
       pvVar28 = local_70;
       pSVar13 = local_88;
-    } while (local_70 < uVar18);
+    } while ((uint)local_70 < uVar18);
   }
   if (((byte *)g_gameLogic)[0x72] != (byte)0x0) {
     centreOfMap(pUVar34);

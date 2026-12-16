@@ -110,7 +110,7 @@ void MenuConfiguration::configureMenus()
     p_Var20 = (ghidra::func_class *)0xf;
   }
   local_14 = 0xffffffff;
-  if (0xf < p_Var20) {
+  if ((ghidra::func_class *)0xf < p_Var20) {
     pnVar19 = (nothrow_t *)((int)p_Var20 + 1);
     pvVar18 = local_40;
     if ((nothrow_t *)0xfff < pnVar19) {
@@ -416,7 +416,7 @@ LAB_00529723:
     p_Var20 = (ghidra::func_class *)0xf;
   }
   local_14 = 0xffffffff;
-  if (0xf < p_Var20) {
+  if ((ghidra::func_class *)0xf < p_Var20) {
     pnVar19 = (nothrow_t *)((int)p_Var20 + 1);
     pvVar18 = local_40;
     if ((nothrow_t *)0xfff < pnVar19) {
@@ -493,7 +493,7 @@ LAB_00529723:
     p_Var20 = (ghidra::func_class *)0xf;
   }
   local_14 = 0xffffffff;
-  if (0xf < p_Var20) {
+  if ((ghidra::func_class *)0xf < p_Var20) {
     pnVar19 = (nothrow_t *)((int)p_Var20 + 1);
     pvVar18 = local_40;
     if ((nothrow_t *)0xfff < pnVar19) {
@@ -598,7 +598,7 @@ LAB_00529723:
         p_Var20 = (ghidra::func_class *)0xf;
       }
       local_14 = 0xffffffff;
-      if (0xf < p_Var20) {
+      if ((ghidra::func_class *)0xf < p_Var20) {
         pnVar19 = (nothrow_t *)((int)p_Var20 + 1);
         pvVar18 = local_40;
         if ((nothrow_t *)0xfff < pnVar19) {

@@ -747,7 +747,7 @@ LAB_004ff973:
       ;
       if (bVar5) {
         uStack_8c = 0x4ffa7f;
-        (this_00)->addLogLine(*(LogPriority *)(iVar9 + 0x224), &DAT_00000004);
+        (this_00)->addLogLine(*(LogPriority *)(iVar9 + 0x224), (char *)&DAT_00000004);
       }
       iVar9 = rand();
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);

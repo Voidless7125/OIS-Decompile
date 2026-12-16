@@ -311,7 +311,7 @@ void EmailManager::sendEmail(CommsData * param_1, Email * param_2)
       if (0xf < *(uint *)(pAVar4 + 0x7c)) {
         pAVar6 = *(AnimationFrames **)pAVar6;
       }
-      (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001,
+      (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001,
                  "Email sent to %s",pAVar6);
       if (0xf < *(uint *)(pAVar4 + 0x30)) {
         this_02 = *(std::string **)this_02;
@@ -880,7 +880,7 @@ void EmailManager::syncEmails(CommsData * param_1)
   // [seh] ExceptionList = &local_10;
   local_18 = uVar4;
   if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) != '\0') goto LAB_0043ac83;
-  local_34 = (undefined4 ****)0x0;
+  local_34 = (undefined4 ***)(undefined4 ****)0x0;
   local_20 = 0;
   local_1c = 0xf;
   local_30[0] = (undefined4 ***)((uint)local_30[0] & 0xffffff00);
@@ -952,7 +952,7 @@ void EmailManager::syncEmails(CommsData * param_1)
       if ((int)local_34 < 2) goto LAB_0043ac4d;
       pcVar8 = "%d emails received";
     }
-    (this_01)->addLogLine(*(LogPriority *)(*(int *)(pGVar3 + 0xd0) + 0x224),&DAT_00000001,pcVar8,
+    (this_01)->addLogLine(*(LogPriority *)(*(int *)(pGVar3 + 0xd0) + 0x224),(char *)&DAT_00000001,pcVar8,
                local_34,uVar4);
   }
 LAB_0043ac4d:

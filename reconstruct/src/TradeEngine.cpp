@@ -8475,7 +8475,7 @@ bool TradeEngine::takeContract()
   (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->addToHold(*(int *)pGVar10,
              *(int *)(*(int *)(pMVar2 + 0x58) + 0x1c),extraout_ECX);
   *(undefined4 *)(*(int *)(pMVar2 + 0x58) + 0x18) = 0;
-  (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000001)
+  (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000001)
   ;
   ghidra::str::assign((std::string *)&stack0xffffffac,"has_contract",0xc);
   // [seh] local_8 = 0;
@@ -13146,7 +13146,7 @@ LAB_00497ad0:
     local_60 = (undefined4)(*(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c));
     local_54 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40);
     uVar18 = (uint)((int)local_54 + (3 - (int)local_60)) >> 2;
-    if (local_54 < local_60) {
+    if ((undefined4)local_54 < local_60) {
       uVar18 = 0;
     }
     if (uVar18 != 0) {

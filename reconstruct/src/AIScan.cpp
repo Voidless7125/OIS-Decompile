@@ -738,7 +738,7 @@ LAB_00500f53:
   this_00 = *(LogSystem **)((char *)this + 0x34);
   if (((byte *)this_00)[0x234] != (byte)0x0) {
     uStack_6c = 0x500fe7;
-    (this_00)->addLogLine(*(LogPriority *)(this_00 + 0x224), &DAT_00000002);
+    (this_00)->addLogLine(*(LogPriority *)(this_00 + 0x224), (char *)&DAT_00000002);
   }
   if (0xf < local_1c._4_4_) {
     pnVar4 = (nothrow_t *)(local_1c._4_4_ + 1);

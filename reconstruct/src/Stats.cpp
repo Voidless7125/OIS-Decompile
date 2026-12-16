@@ -301,7 +301,7 @@ bool Stats::storeStats()
   // [seh] ExceptionList = &local_10;
   debugPrint("DETAIL","Storing Steam Stats",local_14);
   this_00 = (ghidra::lib::map_t *)((char *)this + 0x50);
-  ppuVar11 = &PTR_s_torps_fired_005e18c8;
+  ppuVar11 = (undefined **)&PTR_s_torps_fired_005e18c8;
   do {
     pcVar2 = *ppuVar11;
     local_1c = 0;
@@ -534,7 +534,7 @@ void Stats::onUserStatsReceived(UserStatsReceived_t * param_1)
   if ((*(int *)((char *)this + 0x48) == *(int *)param_1) && (*(int *)((char *)this + 0x4c) == *(int *)(param_1 + 4))
      ) {
     if (*(int *)(param_1 + 8) == 1) {
-      ppuVar11 = &PTR_s_torps_fired_005e18c8;
+      ppuVar11 = (undefined **)&PTR_s_torps_fired_005e18c8;
       pcVar10 = (code *)PTR_SteamInternal_ContextInit_005cf97c;
       do {
         iVar4 = (*pcVar10)();

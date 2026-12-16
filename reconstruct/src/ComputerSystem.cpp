@@ -988,7 +988,7 @@ LAB_004b54e8:
           *(int *)(param_1 + 4) = *(int *)(param_1 + 4) + 0x18;
         }
         local_2c = (AnimationFrames *)((int)local_2c + 1);
-      } while (local_2c < uVar11);
+      } while ((uint)local_2c < uVar11);
     }
     if (local_14 != (AnimationFrames *)0x0) {
       pnVar8 = (nothrow_t *)((int)local_20 - (int)local_14 & 0xfffffffc);

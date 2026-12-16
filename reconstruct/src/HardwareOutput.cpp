@@ -10,10 +10,10 @@ HardwareOutput * HardwareOutput::getInstance()
 {
   HardwareOutput *pHVar1;
   
-  pHVar1 = m_instance;
-  if (m_instance == (HardwareOutput *)0x0) {
+  pHVar1 = (HardwareOutput *)m_instance;
+  if ((HardwareOutput *)m_instance == (HardwareOutput *)0x0) {
     pHVar1 = (HardwareOutput *)operator_new(0x14);
-    m_instance = pHVar1;
+    m_instance = (GameLogic *)pHVar1;
     *(byte *)(pHVar1) = 0;
     *(undefined4 *)(pHVar1 + 4) = 0;
     *(undefined4 *)(pHVar1 + 8) = 0;

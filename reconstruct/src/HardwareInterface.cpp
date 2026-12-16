@@ -109,9 +109,9 @@ void HardwareInterface::sendElementData(char param_1, int param_2)
 {
   HardwareOutput *pHVar1;
   
-  if (HardwareOutput::m_instance == (HardwareOutput *)0x0) {
+  if (HardwareOutput::(HardwareOutput *)m_instance == (HardwareOutput *)0x0) {
     pHVar1 = (HardwareOutput *)operator_new(0x14);
-    HardwareOutput::m_instance = pHVar1;
+    HardwareOutput::m_instance = (GameLogic *)pHVar1;
     *(byte *)(pHVar1) = 0;
     *(undefined4 *)(pHVar1 + 4) = 0;
     *(undefined4 *)(pHVar1 + 8) = 0;

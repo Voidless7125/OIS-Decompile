@@ -285,7 +285,7 @@ void AIScavenge::runLogic(float param_1)
     bVar1 = ghidra::lib::_Traits_equal___x28_x29(pcVar3,*(uint *)(iVar13 + 0x248),(char *)pVVar2,(uint)unaff_EDI);
     if (bVar1) {
       uStack_7c = 0x501664;
-      (this_01)->addLogLine(*(LogPriority *)(*(int *)(pGVar14 + 0xd0) + 0x224),&DAT_00000004);
+      (this_01)->addLogLine(*(LogPriority *)(*(int *)(pGVar14 + 0xd0) + 0x224),(char *)&DAT_00000004);
       pGVar14 = g_gameData;
     }
     (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44))->forgetPiracyTarget(*(Ship **)(pGVar14 + 0xd0));
@@ -425,7 +425,7 @@ LAB_00501a0e:
     (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3, *(std::string *)(local_84), *(std::string *)(local_9c));
     if (((byte *)pSVar7)[0x234] != (byte)0x0) {
       uStack_7c = 0x501aaf;
-      (this_02)->addLogLine(*(LogPriority *)(pSVar7 + 0x224), &DAT_00000004);
+      (this_02)->addLogLine(*(LogPriority *)(pSVar7 + 0x224), (char *)&DAT_00000004);
     }
     if (0xf < local_18) {
       pnVar11 = (nothrow_t *)(local_18 + 1);

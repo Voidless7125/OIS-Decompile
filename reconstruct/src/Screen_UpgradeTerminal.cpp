@@ -1224,7 +1224,7 @@ LAB_00551ac3:
       }
       iVar14 = 0;
       iVar7 = ((int)ppppuVar8 + local_24) - (int)local_18;
-      if ((undefined4 ****)((int)ppppuVar8 + local_24) < local_18) {
+      if ((undefined4 ****)((int)ppppuVar8 + local_24) < (undefined4 ****)local_18) {
         iVar7 = 0;
       }
       if (iVar7 != 0) {
@@ -1235,7 +1235,7 @@ LAB_00551ac3:
           this_ = local_1c;
         } while (iVar14 != iVar7);
       }
-      ppuVar15 = &PTR_s_bow_005e189c;
+      ppuVar15 = (undefined **)&PTR_s_bow_005e189c;
       do {
         pcVar3 = *ppuVar15;
         param_1 = (ShipMechanics *)(pcVar3 + 1);
@@ -1518,7 +1518,7 @@ void Screen_UpgradeTerminal::cmd_Pods(bool hg_pdb_p0, std::vector<std::string> h
         ghidra::str::ctor
                   ((std::string *)local_2c,(std::string *)(param_3 + 0x18));
         pvVar8 = local_2c[0];
-        ppuVar14 = &PTR_s_temp_005e16ec;
+        ppuVar14 = (undefined **)&PTR_s_temp_005e16ec;
         do {
           pcVar10 = *ppuVar14;
           pcVar1 = pcVar10 + 1;

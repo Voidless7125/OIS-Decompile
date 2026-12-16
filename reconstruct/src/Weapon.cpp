@@ -953,21 +953,21 @@ void Weapon::detonateWarhead()
                           (float)*(double *)((char *)this + 0x30));
       if (pSVar2 == (StellarObject *)0x0) {
         debugPrint("WARNING","Probe was supposed to enter orbit around object, but didn\'t.");
-        (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)this + 0x39c) + 0x224),&DAT_00000002,
+        (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)this + 0x39c) + 0x224),(char *)&DAT_00000002,
                    "Probe from tube %d in scanning position.",*(int *)((char *)this + 0x3c8) + 1);
         return;
       }
       if (0xf < *(uint *)(pSVar2 + 0x14)) {
         pSVar2 = *(StellarObject **)pSVar2;
       }
-      (this_00)->addLogLine(*(LogPriority *)(*(int *)((char *)this + 0x39c) + 0x224),&DAT_00000002,
+      (this_00)->addLogLine(*(LogPriority *)(*(int *)((char *)this + 0x39c) + 0x224),(char *)&DAT_00000002,
                  "Probe from tube %d in scanning orbit of %s",*(int *)((char *)this + 0x3c8) + 1,pSVar2);
       return;
     }
     iVar1 = *(int *)((char *)this + 0x3c8);
     pcVar4 = "Battery dead on probe #%d, contact lost.";
   }
-  (this_02)->addLogLine(*(LogPriority *)(this_02 + 0x224), &DAT_00000002, pcVar4, iVar1 + 1);
+  (this_02)->addLogLine(*(LogPriority *)(this_02 + 0x224), (char *)&DAT_00000002, pcVar4, iVar1 + 1);
   return;
 }
 

@@ -415,7 +415,7 @@ void AIPatrol::runZoneBreachLogic(float param_1)
 LAB_004fe1b1:
     uStack_5c = 0x4fe1c7;
     (this_02)->addLogLine(*(LogPriority *)(*(int *)(*(int *)((char *)this + 0x3c) + 0x130) + 0x224),
-               &DAT_00000004);
+               (char *)&DAT_00000004);
   }
   else {
     bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);

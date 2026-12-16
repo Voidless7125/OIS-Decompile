@@ -525,7 +525,7 @@ LAB_004ba7bb:
       *(undefined4 *)(pEVar2 + 0x28) = 0;
       local_28 = pEVar2;
     }
-    if ((uint)(*(int *)(pEVar2 + 0xc) - *(int *)(pEVar2 + 8) >> 2) <= pFVar6) {
+    if ((uint)(*(int *)(pEVar2 + 0xc) - *(int *)(pEVar2 + 8) >> 2) <= (uint)pFVar6) {
       local_11 = 0;
       fwrite(&local_11,1,1,_File);
       debugPrint("SAVEHANDLER","Wrote out %d emails with RTF or has fired status...");

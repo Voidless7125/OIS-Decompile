@@ -117,7 +117,7 @@ bool ServerInfoState::checkAdvancedDetails()
       }
       pbVar29 = pbVar29 + 1;
       pcVar22 = local_60;
-    } while (pbVar29 < local_68);
+    } while ((AnimationFrames *)pbVar29 < local_68);
   }
   this_01 = (ghidra::vector *)((char *)this + 0x24);
   iVar1 = *(int *)((char *)this + 0x28);

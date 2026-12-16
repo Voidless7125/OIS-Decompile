@@ -735,7 +735,7 @@ void UI_Sheet::render()
           ;
           ppvVar10 = *(void ***)((char *)this_ + 0x480);
         }
-        ppppuVar11 = ppvVar10 + 6;
+        ppppuVar11 = ppvVar10 (undefined4 ****)+ 6;
         if (local_44 != ppppuVar11) {
           if ((void *)0xf < ppvVar10[0xb]) {
             ppppuVar11 = (undefined4 ****)*ppppuVar11;
