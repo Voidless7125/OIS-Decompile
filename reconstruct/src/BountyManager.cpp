@@ -52,7 +52,7 @@ void BountyManager::completeBounty(Bounty * param_1)
   (this_02)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000002)
   ;
   ghidra::str::assign((std::string *)&stack0xffffff7c,"Bounty",6);
-  (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
+  (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff7c));
   puVar6 = *(undefined4 **)(g_gameData + 0x3c);
   if (puVar6 != *(undefined4 **)(g_gameData + 0x40)) {
     do {
@@ -93,7 +93,7 @@ LAB_00482556:
   pEVar5 = ghidra::any_singleton();
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   local_b8 = 0x482660;
-  (pEVar5)->addCustomEmail();
+  (pEVar5)->addCustomEmail(std::string(), std::string(), std::string());
   // [seh] local_8 = 0;
   if ((bVar10) && (0xf < local_18)) {
     pnVar9 = (nothrow_t *)(local_18 + 1);
@@ -148,7 +148,7 @@ LAB_00482556:
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_01)) Stats();
   }
   // [seh] local_8 = 0xffffffff;
-  (Singleton<Stats>::instance)->addStat();
+  (Singleton<Stats>::instance)->addStat(*(std::string *)(&stack0xffffff7c), 0);
   ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
   // [seh] local_8 = 7;
   pvStack_ac = (void *)0x482823;
@@ -157,7 +157,7 @@ LAB_00482556:
   local_b8 = local_b8 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_b8,"commerce",8);
   // [seh] local_8 = 0xffffffff;
-  Analytics::logEvent();
+  Analytics::logEvent(*(std::string *)(&stack0xffffff78), *(std::string *)(&stack0xffffff60), *(std::string *)(&local_b8), 0.0f);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;

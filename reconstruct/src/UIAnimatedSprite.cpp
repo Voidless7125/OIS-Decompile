@@ -42,7 +42,7 @@ void UIAnimatedSprite::render()
         pUVar4 = *(UIAnimatedSprite **)((char *)this + 0x278);
       }
       strUsingArgs(acStack_48,"%s_%02d.png",pUVar4,iVar6);
-      this_01 = loadSprite();
+      this_01 = loadSprite(*(std::string *)(acStack_48));
       local_14 = this_01;
       ((Ref *)this_01)->retain();
       ppAVar1 = *(AnimationFrames ***)((char *)this + 0x2ac);

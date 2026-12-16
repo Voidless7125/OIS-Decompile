@@ -89,7 +89,7 @@ void NPCShipManager::generateNewFreighter(int param_1)
   // [seh] local_8._0_1_ = 5;
   ghidra::str::ctor(abStack_e8,(std::string *)local_30);
   // [seh] local_8._0_1_ = 2;
-  this_00 = GameLogic::generateShip();
+  this_00 = GameLogic::generateShip(*(std::string *)(&local_a0), *(std::string *)(abStack_b8), *(std::string *)(abStack_d0), 0, 0, *(std::string *)(abStack_e8));
   this_01 = (ShipBehaviour *)operator_new(0x164);
   // [seh] local_8._0_1_ = 7;
   iVar3 = new ((void *)(this_01)) ShipBehaviour(this_00, 1);
@@ -423,7 +423,7 @@ LAB_004a9eef:
     // [seh] local_8._0_1_ = 5;
     ghidra::str::ctor(abStack_e0,(std::string *)local_60);
     // [seh] local_8._0_1_ = 2;
-    this_01 = GameLogic::generateShip();
+    this_01 = GameLogic::generateShip(*(std::string *)(&local_98), *(std::string *)(abStack_b0), *(std::string *)(abStack_c8), 0, 0, *(std::string *)(abStack_e0));
     this_02 = (ShipBehaviour *)operator_new(0x164);
     // [seh] local_8._0_1_ = 7;
     iVar5 = new ((void *)(this_02)) ShipBehaviour(this_01, 7);
@@ -595,7 +595,7 @@ LAB_004aa25f:
   else {
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
   }
-  pNVar5 = (pSVar9)->getRandomNavPointNotNear();
+  pNVar5 = (pSVar9)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
   // [seh] local_8 = 2;
   if (pNVar5 != (NavPoint *)0x0) {
     local_98 = local_98 & 0xffffff00;
@@ -609,7 +609,7 @@ LAB_004aa25f:
     // [seh] local_8._0_1_ = 7;
     ghidra::str::ctor(abStack_e0,(std::string *)local_60);
     // [seh] local_8._0_1_ = 2;
-    pSVar8 = GameLogic::generateShip();
+    pSVar8 = GameLogic::generateShip(*(std::string *)(&local_98), *(std::string *)(abStack_b0), *(std::string *)(abStack_c8), 0, 0, *(std::string *)(abStack_e0));
     this_00 = (ShipBehaviour *)operator_new(0x164);
     // [seh] local_8._0_1_ = 9;
     iVar6 = new ((void *)(this_00)) ShipBehaviour(pSVar8, 8);
@@ -775,7 +775,7 @@ LAB_004aa663:
     // [seh] local_8 = CONCAT31(local_8._1_3_,4);
   }
   uStack_b0 = 0x4aa6d6;
-  pNVar2 = (pSVar7)->getRandomNavPointNotNear();
+  pNVar2 = (pSVar7)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
   if (pNVar2 == (NavPoint *)0x0) {
     if (*(int *)(g_gameData + 0xd0) == 0) {
       // [seh] local_8 = 7;
@@ -784,7 +784,7 @@ LAB_004aa663:
       // [seh] local_8 = 6;
     }
     uStack_b0 = 0x4aa76b;
-    pNVar2 = (pSVar7)->getRandomNavPointNotNear();
+    pNVar2 = (pSVar7)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
     if (pNVar2 != (NavPoint *)0x0) goto LAB_004aa811;
     if (*(int *)(g_gameData + 0xd0) == 0) {
       // [seh] local_8 = 9;
@@ -793,7 +793,7 @@ LAB_004aa663:
       // [seh] local_8 = 8;
     }
     uStack_b0 = 0x4aa800;
-    pNVar2 = (pSVar7)->getRandomNavPointNotNear();
+    pNVar2 = (pSVar7)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
     if (pNVar2 != (NavPoint *)0x0) goto LAB_004aa811;
   }
   else {
@@ -810,7 +810,7 @@ LAB_004aa811:
       // [seh] local_8._0_1_ = 0xc;
       ghidra::str::ctor(abStack_100,(std::string *)local_78);
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-      pSVar3 = GameLogic::generateShip();
+      pSVar3 = GameLogic::generateShip(*(std::string *)(abStack_b8), *(std::string *)(abStack_d0), *(std::string *)(abStack_e8), 0, 0, *(std::string *)(abStack_100));
       uStack_b0 = 0x4aa893;
       (pSVar3)->initialiseBehaviour(2, 4, 3);
       *(undefined4 *)(pSVar3 + 100) = 3;
@@ -955,7 +955,7 @@ Ship * NPCShipManager::generateVesselFromBounty(Bounty * param_1)
   pSVar9 = (Sector *)0x0;
 LAB_004aaad7:
   // [seh] local_8 = (uint)(*(int *)(g_gameData + 0xd0) == 0);
-  local_18 = (pSVar9)->getRandomNavPointNotNear();
+  local_18 = (pSVar9)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
   if (local_18 == (NavPoint *)0x0) {
     if (*(int *)(g_gameData + 0xd0) == 0) {
       // [seh] local_8 = 3;
@@ -963,7 +963,7 @@ LAB_004aaad7:
     else {
       // [seh] local_8 = 2;
     }
-    local_18 = (pSVar9)->getRandomNavPointNotNear();
+    local_18 = (pSVar9)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
     if (local_18 == (NavPoint *)0x0) {
       if (*(int *)(g_gameData + 0xd0) == 0) {
         // [seh] local_8 = 5;
@@ -971,7 +971,7 @@ LAB_004aaad7:
       else {
         // [seh] local_8 = 4;
       }
-      local_18 = (pSVar9)->getRandomNavPointNotNear();
+      local_18 = (pSVar9)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
       if (local_18 == (NavPoint *)0x0) {
         // [seh] ExceptionList = local_10;
         return (Ship *)0x0;
@@ -995,7 +995,7 @@ LAB_004aaad7:
   // [seh] local_8 = CONCAT31(local_8._1_3_,8);
   ghidra::str::ctor(abStack_a0,(std::string *)(param_1 + 4));
   // [seh] local_8 = 0xffffffff;
-  this_00 = GameLogic::generateShip();
+  this_00 = GameLogic::generateShip(std::string(), *(std::string *)(abStack_70), *(std::string *)(abStack_88), 0, 0, *(std::string *)(abStack_a0));
   (this_00)->initialiseBehaviour(2, 3, 3);
   if (this_00 == (Ship *)0x0) {
     uStack_54 = 0x4aad50;
@@ -1720,7 +1720,7 @@ void NPCShipManager::runSectorLogic(int param_1)
             local_94 = 0;
             local_a4[0] = (std::string)0x0;
             ghidra::str::assign(local_a4,"Waiting at %s for %.0f seconds.",0x1f);
-            Ship::log();
+            Ship::log(*(std::string *)(local_a4));
             iVar19 = *(int *)(*(int *)(pSVar6 + 0x44) + 0x10);
             piVar7 = (int *)(iVar19 + 0x24c);
             if (iVar19 == 0) {
@@ -1825,12 +1825,12 @@ void NPCShipManager::runPoliceVesselLogic(Ship * param_1)
   }
   bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
   if (bVar4) {
-    pNVar13 = (*(Sector **)(param_1 + 0x24))->getRandomNavPointNotNear();
+    pNVar13 = (*(Sector **)(param_1 + 0x24))->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
   }
   else {
     ghidra::str::ctor
               ((std::string *)&stack0xffffffa0,(std::string *)(pGVar3 + 0x194));
-    local_28 = (NavPoint *)getQuadrant();
+    local_28 = (NavPoint *)getQuadrant(*(std::string *)(&stack0xffffffa0));
     iVar8 = *(int *)(param_1 + 0x24);
     pNVar11 = (NavPoint *)0x0;
     iVar10 = *(int *)(iVar8 + 0xa8);
@@ -1954,7 +1954,7 @@ LAB_004abec8:
   debugPrint("AI","%s: Travelling to nav point at %f, %f");
 LAB_004abf2d:
   ghidra::str::assign((std::string *)&stack0xffffff9c,"Patrolling to nav point %d",0x1a);
-  Ship::log();
+  Ship::log(*(std::string *)(&stack0xffffff9c));
   // [seh] ExceptionList = local_10;
   return;
 }

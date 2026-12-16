@@ -496,7 +496,7 @@ std::vector<std::string> * OSInterface::listFiles(std::string hg_pdb_p0)
         // [seh] local_8._0_1_ = 3;
         ghidra::str::ctor(abStack_2cc,(std::string *)local_2c);
         // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-        bVar1 = stringContains();
+        bVar1 = stringContains(*(std::string *)(abStack_2b4), *(std::string *)(abStack_2cc));
         if (bVar1) {
           this_ = *(std::string **)(in_ECX + 4);
           if (*(std::string **)(in_ECX + 8) == this_) {

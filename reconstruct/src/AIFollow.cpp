@@ -168,13 +168,13 @@ LAB_004fcc50:
   local_38[0] = (std::string)0x0;
   ghidra::str::assign
             (local_38,"Vessel disobeyed instruction to proceed to port. Acting accordingly.",0x44);
-  Ship::log();
+  Ship::log(*(std::string *)(local_38));
   ghidra::str::ctor
             ((std::string *)&stack0xffffffc4,(std::string *)((char *)this + 0x48));
   // [seh] local_8 = 1;
   pFVar5 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar5)->setFlag();
+  (pFVar5)->setFlag(*(std::string *)(&stack0xffffffc4), false);
   // [seh] ExceptionList = local_10;
   return;
 }

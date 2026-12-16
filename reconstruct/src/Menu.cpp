@@ -338,7 +338,7 @@ bool Menu::triggerValid(std::string hg_pdb_p0)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_48,(std::string *)&param_2);
-  splitStringBy();
+  splitStringBy(*(std::string *)(abStack_48), 0);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   uStack_3c = 0x52be2e;
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("menu",4,pcVar2,unaff_EDI);

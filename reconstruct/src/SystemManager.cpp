@@ -361,7 +361,7 @@ LAB_005238ff:
   }
   pFVar6 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar6)->setFlag();
+  (pFVar6)->setFlag(*(std::string *)(local_40), false);
 switchD_0052396a_caseD_9:
   if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) != '\0') {
     puVar7 = (undefined4 *)(*(int *)(this_00 + 8) + 0x50);
@@ -373,7 +373,7 @@ switchD_0052396a_caseD_9:
     // [seh] local_8 = 5;
     pFVar6 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar6)->setFlag();
+    (pFVar6)->setFlag(*(std::string *)(local_40), false);
   }
   // [seh] ExceptionList = local_10;
   return true;
@@ -450,7 +450,7 @@ void SystemManager::removeModule(ShipModule * param_1)
       // [seh] local_8 = 1;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar4)->setFlag();
+      (pFVar4)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     }
     if (param_1 == *(ShipModule **)((char *)this + 0x20)) {
       *(undefined4 *)((char *)this + 0x20) = 0;
@@ -467,7 +467,7 @@ void SystemManager::removeModule(ShipModule * param_1)
       // [seh] local_8 = 0;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar4)->setFlag();
+      (pFVar4)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     }
     if (param_1 == *(ShipModule **)((char *)this + 0x14)) {
       *(undefined4 *)((char *)this + 0x14) = 0;
@@ -502,7 +502,7 @@ void SystemManager::removeModule(ShipModule * param_1)
       // [seh] local_8 = 2;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar4)->setFlag();
+      (pFVar4)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     }
     break;
   case 0x11:
@@ -511,7 +511,7 @@ void SystemManager::removeModule(ShipModule * param_1)
       // [seh] local_8 = 3;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar4)->setFlag();
+      (pFVar4)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     }
     if (param_1 == *(ShipModule **)((char *)this + 0x2c)) {
       *(undefined4 *)((char *)this + 0x2c) = 0;
@@ -526,7 +526,7 @@ void SystemManager::removeModule(ShipModule * param_1)
     // [seh] local_8 = 4;
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar4)->setFlag();
+    (pFVar4)->setFlag(*(std::string *)(&stack0xffffffbc), false);
   }
   if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
     ghidra::str::ctor
@@ -534,7 +534,7 @@ void SystemManager::removeModule(ShipModule * param_1)
     // [seh] local_8 = 5;
     pNVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pNVar5)->stopSyncingModule();
+    (pNVar5)->stopSyncingModule(*(std::string *)(abStack_40), nullptr);
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -930,7 +930,7 @@ void SystemManager::resetHardware(int param_1)
             // [seh] local_8 = 0;
             pFVar5 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            (pFVar5)->setFlag();
+            (pFVar5)->setFlag(*(std::string *)(local_40), false);
           }
           piVar1 = *(int **)(*(int *)((char *)this + 0x3c) + uVar6 * 4);
           if (*(int *)(piVar1[2] + 4) == 2) {

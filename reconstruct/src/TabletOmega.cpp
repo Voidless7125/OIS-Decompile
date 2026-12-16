@@ -667,7 +667,7 @@ void TabletOmega::renderHeader()
     *(undefined1 *)puVar4 = 0;
     renderTopFrame(*(std::string **)((char *)this + 0x24));
     strUsingArgs((char *)local_a4,"`@O`^m`$e`0g`!a `9O`#S `3v1.01");
-    renderCenterLine(this,*(undefined4 *)((char *)this + 0x24));
+    renderCenterLine(*(undefined4 *)((char *)this + 0x24), *(std::string *)(local_a4));
     this_00 = *(std::string **)((char *)this + 0x24);
     pcVar5 = (char *)strUsingArgs((char *)local_74);
     // [seh] local_8 = 0;
@@ -787,7 +787,7 @@ LAB_0055ddd6:
     } while (cVar1 != '\0');
     ghidra::str::assign
               (local_a4,(char *)ppppcVar10,(int)ppppcVar9 - (int)((int)ppppcVar10 + 1));
-    renderCenterLine(this,*(undefined4 *)((char *)this + 0x24));
+    renderCenterLine(*(undefined4 *)((char *)this + 0x24), *(std::string *)(local_a4));
     renderBottomFrame(*(std::string **)((char *)this + 0x24));
     if (0xf < local_30) {
       pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -829,7 +829,7 @@ void TabletOmega::renderFooter()
     local_18 = 0;
     local_28[0] = (std::string)0x0;
     ghidra::str::assign(local_28,"[`$arrows`!] - [`$return`!]",0x1b);
-    renderLine(this,*(undefined4 *)((char *)this + 0x2c),2);
+    renderLine(*(undefined4 *)((char *)this + 0x2c), *(std::string *)(local_28), 2);
     local_18 = 0x55dfe3;
     renderBottomFrame(*(std::string **)((char *)this + 0x2c));
   }

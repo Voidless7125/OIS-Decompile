@@ -32,7 +32,7 @@ void DateTime::setFromString(std::string hg_pdb_p0)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_6c,(std::string *)&param_2);
-  splitStringBy();
+  splitStringBy(*(std::string *)(abStack_6c), 0);
   // [seh] local_8._0_1_ = 1;
   iVar1 = local_28 - (int)local_2c >> 0x1f;
   iVar4 = (local_28 - (int)local_2c) / 0x18 + iVar1;
@@ -50,7 +50,7 @@ void DateTime::setFromString(std::string hg_pdb_p0)
     ghidra::str::ctor((std::string *)local_44,local_2c + 0x18);
     // [seh] local_8._0_1_ = 2;
     ghidra::str::ctor(abStack_6c,(std::string *)local_44);
-    splitStringBy();
+    splitStringBy(*(std::string *)(abStack_6c), 0);
     // [seh] local_8._0_1_ = 3;
     if ((uint)((local_1c - (int)local_20) / 0x18) < 2) {
       uStack_60 = 0x4b3705;
@@ -140,7 +140,7 @@ void DateTime::parseDate(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_44,(std::string *)&param_2);
-  splitStringBy();
+  splitStringBy(*(std::string *)(abStack_44), 0);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   if ((uint)((local_18 - (int)local_1c) / 0x18) < 3) {
     uStack_38 = 0x4b387c;

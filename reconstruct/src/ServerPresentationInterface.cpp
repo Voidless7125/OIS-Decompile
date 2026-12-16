@@ -231,7 +231,7 @@ void ServerPresentationInterface::renderOutlines()
     *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 4;
   }
   ghidra::str::assign((std::string *)&stack0xffffff64,"Logo_Lores.png",0xe);
-  pSVar5 = loadSprite();
+  pSVar5 = loadSprite(*(std::string *)(&stack0xffffff64));
   (**(code **)(*(int *)pSVar5 + 0x48))();
   (**(code **)(*(int *)pSVar5 + 0x40))();
   (**(code **)(*(int *)this + 0x10c))();
@@ -478,7 +478,7 @@ switchD_00534ee3_default:
     }
     else {
       ghidra::str::ctor((std::string *)&uStack_74,(std::string *)local_44);
-      (*(UIText **)((char *)this + 0x2a8))->setText(1, 0);
+      (*(UIText **)((char *)this + 0x2a8))->setText(*(std::string *)(&uStack_74), 1, 0);
     }
   }
   renderServerMenu();
@@ -514,7 +514,7 @@ switchD_00534ee3_default:
     }
     else {
       ghidra::str::ctor((std::string *)&uStack_74,(std::string *)local_2c);
-      (*(UIText **)((char *)this + 0x2c4))->setText(1, 0);
+      (*(UIText **)((char *)this + 0x2c4))->setText(*(std::string *)(&uStack_74), 1, 0);
       pbVar5 = local_2c[0];
     }
   }

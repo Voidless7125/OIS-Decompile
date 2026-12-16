@@ -39,7 +39,7 @@ void NameManager::loadNames()
   local_5c[0] = (std::string)0x0;
   local_18 = this;
   ghidra::str::assign(local_5c,"freighter_names.txt",0x13);
-  loadLinesFromFile();
+  loadLinesFromFile(*(std::string *)(local_5c));
   // [seh] local_8 = 0;
   local_14 = 0;
   iVar5 = local_20 - local_24 >> 0x1f;
@@ -67,7 +67,7 @@ void NameManager::loadNames()
   }
   local_5c[0] = (std::string)0x0;
   ghidra::str::assign(local_5c,"pirate_names.txt",0x10);
-  pvVar4 = (ghidra::vector *)loadLinesFromFile();
+  pvVar4 = (ghidra::vector *)loadLinesFromFile(*(std::string *)(local_5c));
   if ((ghidra::vector *)&local_24 != pvVar4) {
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);
     local_24 = *(int *)pvVar4;
@@ -105,7 +105,7 @@ void NameManager::loadNames()
   }
   local_5c[0] = (std::string)0x0;
   ghidra::str::assign(local_5c,"police_names.txt",0x10);
-  pvVar4 = (ghidra::vector *)loadLinesFromFile();
+  pvVar4 = (ghidra::vector *)loadLinesFromFile(*(std::string *)(local_5c));
   if ((ghidra::vector *)&local_24 != pvVar4) {
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);
     local_24 = *(int *)pvVar4;
@@ -140,7 +140,7 @@ void NameManager::loadNames()
   }
   local_5c[0] = (std::string)0x0;
   ghidra::str::assign(local_5c,"military_names.txt",0x12);
-  pvVar4 = (ghidra::vector *)loadLinesFromFile();
+  pvVar4 = (ghidra::vector *)loadLinesFromFile(*(std::string *)(local_5c));
   if ((ghidra::vector *)&local_24 != pvVar4) {
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);
     local_24 = *(int *)pvVar4;
@@ -175,7 +175,7 @@ void NameManager::loadNames()
   }
   local_5c[0] = (std::string)0x0;
   ghidra::str::assign(local_5c,"buyable_names.txt",0x11);
-  pvVar4 = (ghidra::vector *)loadLinesFromFile();
+  pvVar4 = (ghidra::vector *)loadLinesFromFile(*(std::string *)(local_5c));
   if ((ghidra::vector *)&local_24 != pvVar4) {
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);
     local_24 = *(int *)pvVar4;

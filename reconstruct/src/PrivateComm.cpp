@@ -443,7 +443,7 @@ int PrivateComm::selectElement()
     }
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar4)->setFlag();
+    (pFVar4)->setFlag(*(std::string *)(abStack_60), false);
     iVar10 = *(int *)((char *)this + 0x28);
   }
   // [seh] ExceptionList = local_10;

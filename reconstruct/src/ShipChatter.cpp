@@ -47,7 +47,7 @@ void ShipChatter::runLogic(float param_1)
     uVar9 = *(undefined4 *)this_00;
     pCVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pCVar4)->addLiveMessage(uVar9);
+    (pCVar4)->addLiveMessage(CommsType(), *(std::string *)(abStack_4c), *(std::string *)(abStack_64), 0);
     puVar2 = *(undefined4 **)((char *)this + 0x2c);
     puVar8 = *(undefined4 **)((char *)this + 0x28);
     pSVar6 = extraout_ECX;

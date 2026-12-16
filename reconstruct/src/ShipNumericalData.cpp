@@ -406,7 +406,7 @@ double ShipNumericalData::getMotionAngle(Ship * param_1, int param_2)
          (in_XMM0_Da = *(float *)(param_1 + 0x11c), in_XMM0_Da == 0.0)) {
         return (double)*(float *)(param_1 + 0x120);
       }
-      angleInDegreesFrom(0,0,*(float *)(param_1 + 0x118),*(undefined4 *)(param_1 + 0x11c));
+      angleInDegreesFrom(Vec2(), Vec2());
       return (double)in_XMM0_Da;
     }
   }
@@ -570,21 +570,20 @@ double ShipNumericalData::getCurrentBearingToNavObject(Ship * param_1, int param
     iVar1 = *(int *)(param_1 + 0x1a4);
     if (iVar1 != 0) {
       dVar3 = (double)(ulonglong)(uint)(float)*(double *)(iVar1 + 0x20);
-      (param_1)->trueAngleToPosition((float)*(double *)(iVar1 + 0x20),(float)*(double *)(iVar1 + 0x28));
+      (param_1)->trueAngleToPosition(Vec2());
       return dVar3;
     }
     iVar1 = *(int *)(param_1 + 0x19c);
     if (iVar1 != 0) {
       fVar2 = (float)((double)*(float *)(iVar1 + 0x104) + *(double *)(iVar1 + 0x10));
       dVar3 = (double)(ulonglong)(uint)fVar2;
-      (param_1)->trueAngleToPosition(fVar2,
-                 (float)((double)*(float *)(iVar1 + 0x108) + *(double *)(iVar1 + 0x18)));
+      (param_1)->trueAngleToPosition(Vec2());
       return dVar3;
     }
     if ((*(float *)(param_1 + 0x1b8) != -9999.0) ||
        (in_XMM0_Qa = (double)(ulonglong)(uint)*(float *)(param_1 + 0x1bc),
        *(float *)(param_1 + 0x1bc) != -9999.0)) {
-      (param_1)->trueAngleToPosition(*(float *)(param_1 + 0x1b8),*(undefined4 *)(param_1 + 0x1bc));
+      (param_1)->trueAngleToPosition(Vec2());
       return in_XMM0_Qa;
     }
   }
@@ -836,7 +835,7 @@ double ShipNumericalData::getHackPercentage(Ship * param_1, int param_2)
       uStack_1c = 0xf;
       abStack_30[0] = (std::string)0x0;
       ghidra::str::assign(abStack_30,"",0);
-      bVar2 = ShipData::checkIsHacking(param_1,0);
+      bVar2 = ShipData::checkIsHacking(param_1, 0, *(std::string *)(abStack_30));
       if (bVar2) {
         this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x30);
         uStack_1c = 0x4ecebc;

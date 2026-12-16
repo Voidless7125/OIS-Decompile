@@ -223,7 +223,7 @@ void ComputerSystem::renderArticle(CommsData * param_1, int param_2)
       // [seh] local_8._0_1_ = 9;
       ghidra::str::ctor((std::string *)&uStack_d4,(std::string *)this_00);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      (*(TextEngine **)((char *)this + 100))->showDocument();
+      (*(TextEngine **)((char *)this + 100))->showDocument(*(std::string *)(&uStack_bc), *(std::string *)(&uStack_d4), std::function<void __cdecl(void)>());
       ghidra::str::ctor
                 ((std::string *)&local_94,
                  (std::string *)(*(int *)(param_1 + 0x14) + param_2 * 0x18));
@@ -246,7 +246,7 @@ void ComputerSystem::renderArticle(CommsData * param_1, int param_2)
         Singleton<Stats>::instance = (Stats *)new ((void *)(this_01)) Stats();
       }
       // [seh] local_8._0_1_ = 0;
-      (Singleton<Stats>::instance)->addStat();
+      (Singleton<Stats>::instance)->addStat(*(std::string *)(&local_94), 0);
       local_a4 = (undefined **)0x4b43d6;
       ghidra::str::assign((std::string *)&stack0xffffff68,"",0);
       // [seh] local_8._0_1_ = 0xc;
@@ -258,7 +258,7 @@ void ComputerSystem::renderArticle(CommsData * param_1, int param_2)
       uStack_d4 = 0x4b4425;
       ghidra::str::assign(local_c8,"play",4);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      Analytics::logEvent();
+      Analytics::logEvent(*(std::string *)(&stack0xffffff68), *(std::string *)(local_b0), *(std::string *)(local_c8), 0.0f);
       if (0xf < local_48) {
         pnVar7 = (nothrow_t *)(local_48 + 1);
         pvVar6 = local_5c[0];
@@ -474,7 +474,7 @@ void ComputerSystem::sendCurrentDraft()
     Singleton<Stats>::instance = (Stats *)new ((void *)(local_14)) Stats();
   }
   // [seh] local_8 = 0xffffffff;
-  (Singleton<Stats>::instance)->addStat();
+  (Singleton<Stats>::instance)->addStat(*(std::string *)(local_44), 0);
   local_18 = (AnimationFrames *)&stack0xffffffb8;
   uStack_54 = 0x4b482a;
   ghidra::str::assign((std::string *)&stack0xffffffb8,"",0);
@@ -487,7 +487,7 @@ void ComputerSystem::sendCurrentDraft()
   local_78[0] = (std::string)0x0;
   ghidra::str::assign(local_78,"play",4);
   // [seh] local_8 = 0xffffffff;
-  Analytics::logEvent();
+  Analytics::logEvent(*(std::string *)(&stack0xffffffb8), *(std::string *)(local_60), *(std::string *)(local_78), 0.0f);
   iVar7 = *(int *)(g_gameData + 0xd0);
   if (iVar7 != 0) {
     if ((*(int *)(iVar7 + 0xd4) == 3) && (*(int *)(iVar7 + 0xf8) == 2)) {
@@ -804,7 +804,7 @@ void ComputerSystem::renderEmail(CommsData * param_1, int param_2)
         Singleton<Stats>::instance = (Stats *)new ((void *)(this_01)) Stats();
       }
       local_14 = 0xffffffff;
-      (Singleton<Stats>::instance)->addStat();
+      (Singleton<Stats>::instance)->addStat(*(std::string *)(local_94), 0);
       local_a4 = (undefined **)0x4b4fa6;
       ghidra::str::assign((std::string *)&stack0xffffff68,"",0);
       local_14 = 6;
@@ -816,7 +816,7 @@ void ComputerSystem::renderEmail(CommsData * param_1, int param_2)
       uStack_d4 = 0x4b4ff8;
       ghidra::str::assign(local_c8,"play",4);
       local_14 = 0xffffffff;
-      Analytics::logEvent();
+      Analytics::logEvent(*(std::string *)(&stack0xffffff68), *(std::string *)(local_b0), *(std::string *)(local_c8), 0.0f);
       ghidra::str::ctor(local_94,(std::string *)(*(int *)((char *)this + 0x18) + 0x80))
       ;
       local_14 = 8;
@@ -884,7 +884,7 @@ void ComputerSystem::renderEmail(CommsData * param_1, int param_2)
       ghidra::str::ctor
                 ((std::string *)&uStack_d4,(std::string *)((char *)this + 0x44));
       local_14 = CONCAT31(local_14._1_3_,9);
-      (*(TextEngine **)((char *)this + 100))->showDocument();
+      (*(TextEngine **)((char *)this + 100))->showDocument(*(std::string *)(&uStack_bc), *(std::string *)(&uStack_d4), std::function<void __cdecl(void)>());
       *(undefined4 *)((char *)this + 8) = 1;
       puVar1 = puStack_20;
       if (0xf < local_44._4_4_) {
@@ -1270,7 +1270,7 @@ void ComputerSystem::renderArticles(CommsData * param_1)
     local_14._0_1_ = 4;
     ghidra::lib::vector__vector(avStack_d4,(ghidra::vector *)&local_5c);
     local_14 = (uint)local_14._1_3_ << 8;
-    (*(TextEngine **)(pCVar5 + 100))->showList();
+    (*(TextEngine **)(pCVar5 + 100))->showList(std::vector<std::string>(), std::string(), std::function<void __cdecl(int)>(), 0, *(std::string *)(local_c4));
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_5c);
   }
   // [seh] ExceptionList = local_1c;
@@ -1434,7 +1434,7 @@ void ComputerSystem::renderEmails(CommsData * param_1)
       // [seh] local_8._0_1_ = 4;
       ghidra::lib::vector__vector(avStack_c0,(ghidra::vector *)&local_4c);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      (*(TextEngine **)(pCVar5 + 100))->showList();
+      (*(TextEngine **)(pCVar5 + 100))->showList(std::vector<std::string>(), std::string(), std::function<void __cdecl(int)>(), 0, *(std::string *)(local_b0));
       ghidra::lib::vector___Tidy((ghidra::vector *)&local_4c);
     }
   }
@@ -1647,7 +1647,7 @@ void ComputerSystem::renderDraft(CommsData * param_1, int param_2)
                 // [seh] local_8 = CONCAT31(local_8._1_3_,4);
                 ghidra::str::ctor(abStack_a4,(std::string *)pbVar1);
                 // [seh] local_8 = 0xffffffff;
-                (*(TextEngine **)((char *)this + 100))->showDocument();
+                (*(TextEngine **)((char *)this + 100))->showDocument(*(std::string *)(local_8c), *(std::string *)(abStack_a4), std::function<void __cdecl(void)>());
               }
               *(undefined4 *)((char *)this + 8) = 2;
               goto LAB_004b5f1f;
@@ -1808,7 +1808,7 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
         }
         ghidra::lib::vector__vector(avStack_c0,(ghidra::vector *)&local_4c);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-        (*(TextEngine **)(pCVar5 + 100))->showList();
+        (*(TextEngine **)(pCVar5 + 100))->showList(std::vector<std::string>(), std::string(), std::function<void __cdecl(int)>(), 0, *(std::string *)(local_b0));
       }
       ghidra::lib::vector___Tidy((ghidra::vector *)&local_4c);
       if (0xf < in_stack_0000001c) {
@@ -2046,7 +2046,7 @@ void ComputerSystem::syncArticles(CommsData * hg_pdb_p0, int hg_pdb_p1, Vec2 hg_
       }
     }
     if ((*(int *)(g_gameData + 0xd0) != 0) &&
-       ((ExceptionList = &local_10, pSVar5 = Sector::getShipClosestTo(), pSVar5 != (Ship *)0x0 ||
+       ((ExceptionList = &local_10, pSVar5 = ((Sector *)0)->getShipClosestTo(Vec2(), 0), pSVar5 != (Ship *)0x0 ||
         ((*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) == 3 &&
          (*(int *)(*(int *)(g_gameData + 0xd0) + 0xf8) == 2)))))) {
       iVar8 = *(int *)((char *)this + 0x68);

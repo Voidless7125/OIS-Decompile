@@ -35,7 +35,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   ((Node *)this)->setContentSize(*pSVar1);
   local_48 = (float)((uint)local_48 & 0xffffff00);
   ghidra::str::assign((std::string *)&local_48,"white.png",9);
-  pSVar2 = loadSprite();
+  pSVar2 = loadSprite(*(std::string *)(&local_48));
   *(Sprite **)((char *)this + 0x278) = pSVar2;
   local_20 = 0;
   local_1c = 0;
@@ -49,7 +49,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   local_48 = 0.0;
   uStack_58 = uStack_58 & 0xffffff00;
   ghidra::str::assign((std::string *)&uStack_58,"white.png",9);
-  pSVar2 = loadSprite();
+  pSVar2 = loadSprite(*(std::string *)(&uStack_58));
   local_20 = 0;
   local_1c = 0;
   *(Sprite **)(local_18 + 0x27c) = pSVar2;
@@ -66,7 +66,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   uStack_58 = 0;
   uStack_68 = uStack_68 & 0xffffff00;
   ghidra::str::assign((std::string *)&uStack_68,"white.png",9);
-  pSVar2 = loadSprite();
+  pSVar2 = loadSprite(*(std::string *)(&uStack_68));
   *(Sprite **)(this_00 + 0x280) = pSVar2;
   local_20 = 0;
   local_1c = 0;
@@ -82,7 +82,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   uStack_68 = 0;
   uStack_78 = uStack_78 & 0xffffff00;
   ghidra::str::assign((std::string *)&uStack_78,"white.png",9);
-  pSVar2 = loadSprite();
+  pSVar2 = loadSprite(*(std::string *)(&uStack_78));
   *(Sprite **)(this_00 + 0x284) = pSVar2;
   local_20 = 0;
   local_1c = 0;
@@ -96,7 +96,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   uStack_78 = 0x564281;
   ((Node *)this_00)->addChild(*(Node **)(this_00 + 0x284));
   uStack_78 = 0x564298;
-  setColour(this_00);
+  setColour(Color3B());
   // [seh] ExceptionList = local_10;
   return (Node *)this_00;
 }

@@ -151,7 +151,7 @@ void SoundEngine::playSound(Ship * param_1, Sound param_2, int param_3)
       // [seh] local_8 = 0;
       pNVar1 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pNVar1)->sendSound(param_2, param_3);
+      (pNVar1)->sendSound(*(std::string *)(&stack0xffffffd0), Sound(), 0);
       // [seh] ExceptionList = local_10;
       return;
     }

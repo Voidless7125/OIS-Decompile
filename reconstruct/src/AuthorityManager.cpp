@@ -183,7 +183,7 @@ void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
       // [seh] local_8._0_1_ = 1;
       pSVar3 = Singleton<Stats>::getInstance();
       // [seh] local_8._0_1_ = 0;
-      (pSVar3)->addStat();
+      (pSVar3)->addStat(*(std::string *)(local_48), 0);
       // [seh] puStack_58 = (undefined4 *)0x4a8cb6;
       ghidra::str::assign((std::string *)&stack0xffffffb4,"",0);
       // [seh] local_8._0_1_ = 2;
@@ -192,7 +192,7 @@ void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
       // [seh] local_8._0_1_ = 3;
       ghidra::str::assign((std::string *)&stack0xffffff84,"play",4);
       // [seh] local_8._0_1_ = 0;
-      Analytics::logEvent();
+      Analytics::logEvent(*(std::string *)(&stack0xffffffb4), *(std::string *)(&stack0xffffff9c), *(std::string *)(&stack0xffffff84), 0.0f);
       if (param_2 == '\0') {
         // [seh] puStack_58 = (undefined4 *)(*(int *)(pSVar1 + 0x24) + 0x1c);
         if (0xf < *(uint *)(*(int *)(pSVar1 + 0x24) + 0x30)) {
@@ -235,7 +235,7 @@ void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
       }
       pEVar4 = ghidra::any_singleton();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      (pEVar4)->addCustomEmail();
+      (pEVar4)->addCustomEmail(*(std::string *)(local_48), *(std::string *)(&local_60), *(std::string *)(abStack_78));
     }
   }
   if (0xf < in_stack_0000001c) {

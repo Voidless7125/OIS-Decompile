@@ -46,7 +46,7 @@ void UI_AdShell::render()
   if (*(int *)((char *)this + 0x434) != 0) {
     ghidra::str::ctor
               ((std::string *)&uStack_28,(std::string *)(*(int *)((char *)this + 0x434) + 4));
-    pSVar1 = loadSprite();
+    pSVar1 = loadSprite(*(std::string *)(&uStack_28));
     *(Sprite **)((char *)this + 0x444) = pSVar1;
     iVar2 = rand();
     if (iVar2 % 6 == 0) {

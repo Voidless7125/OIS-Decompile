@@ -680,7 +680,7 @@ LAB_00562b84:
       pcVar14 = "%c_SystemBar_ExitIcon.png";
     }
     strUsingArgs((char *)&uStack_174,pcVar14,(int)(char)*this);
-    pSVar6 = loadSprite();
+    pSVar6 = loadSprite(*(std::string *)(&uStack_174));
     local_108 = pSVar6;
     (**(code **)(*(int *)pSVar6 + 0x48))();
     ppAVar1 = *(AnimationFrames ***)((char *)this + 0x34);
@@ -812,7 +812,7 @@ LAB_00562b84:
           }
           uStack_174 = 0x5631fe;
           strUsingArgs((char *)&stack0xfffffea4);
-          pSVar6 = loadSprite();
+          pSVar6 = loadSprite(*(std::string *)(&stack0xfffffea4));
           local_108 = pSVar6;
           (**(code **)(*(int *)pSVar6 + 0x48))();
           *(int *)(iVar15 + 0x1c + *(int *)((char *)this + 0x68)) = local_114;
@@ -875,7 +875,7 @@ LAB_00562b84:
                 ((std::string *)local_2c,(std::string *)((char *)this + 0x14));
       // [seh] local_8 = 0xd;
       ghidra::str::ctor((std::string *)&uStack_174,(std::string *)local_2c);
-      strWithMaxLength();
+      strWithMaxLength(*(std::string *)(&uStack_174), 0);
       pUVar7 = UIText::create();
       *(UIText **)((char *)this + 100) = pUVar7;
       ((Ref *)pUVar7)->retain();
@@ -926,7 +926,7 @@ LAB_005635ea:
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
     ghidra::str::ctor((std::string *)&uStack_174,(std::string *)local_104);
-    strWithMaxLength();
+    strWithMaxLength(*(std::string *)(&uStack_174), 0);
     pUVar7 = UIText::create();
     *(UIText **)((char *)this + 100) = pUVar7;
     ((Ref *)pUVar7)->retain();
@@ -957,7 +957,7 @@ LAB_005635ea:
       (((float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] == 2.0 ||
        ((float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] == 4.0)))))) {
     strUsingArgs((char *)&stack0xfffffea4);
-    pSVar6 = loadSprite();
+    pSVar6 = loadSprite(*(std::string *)(&stack0xfffffea4));
     local_108 = pSVar6;
     if (pSVar6 != (Sprite *)0x0) {
       (**(code **)(*(int *)pSVar6 + 0x48))();

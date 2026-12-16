@@ -119,7 +119,7 @@ LAB_0050818f:
   // [seh] local_8._0_1_ = 1;
   pFVar3 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  (pFVar3)->setFlag();
+  (pFVar3)->setFlag(*(std::string *)(acStack_64), false);
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     ppppuVar5 = (undefined4 ****)local_2c[0];

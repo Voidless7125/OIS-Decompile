@@ -384,7 +384,7 @@ void SpaceStation::regenerateExtras()
     ghidra::lib::_Destroy_range___x28_x29((ExtraSpawned *)this,local_24,unaff_EDI);
     *(undefined4 *)((char *)this + 0x3f0) = *(undefined4 *)((char *)this + 0x3ec);
     ghidra::str::ctor(abStack_cc,(std::string *)((char *)this + 0x68));
-    local_78 = (g_gameData)->getStructure();
+    local_78 = (g_gameData)->getStructure(*(std::string *)(abStack_cc), false);
     local_88 = 0;
     local_84 = 0;
     iVar5 = *(int *)(local_78 + 0x18);
@@ -412,7 +412,7 @@ void SpaceStation::regenerateExtras()
                 local_14 = 0;
                 ghidra::str::ctor
                           ((std::string *)&stack0xffffff30,(std::string *)local_70);
-                pGVar6 = GameData::getExtraWithTag();
+                pGVar6 = GameData::getExtraWithTag(*(std::string *)(&stack0xffffff30), nullptr);
                 if (pGVar6 != (GameCharacter *)0x0) {
                   ghidra::str::ctor
                             ((std::string *)local_a8,
@@ -575,7 +575,7 @@ std::string * SpaceStation::getTagFor(std::string hg_pdb_p0)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_48,(std::string *)((char *)this + 0x68));
-  pSVar6 = (g_gameData)->getStructure(0);
+  pSVar6 = (g_gameData)->getStructure(*(std::string *)(abStack_48), 0);
   local_14 = 0;
   iVar10 = *(int *)(pSVar6 + 0x18);
   if (*(int *)(pSVar6 + 0x1c) - iVar10 >> 2 != 0) {
@@ -860,7 +860,7 @@ void SpaceStation::checkExistState()
     local_2c = 0xf;
     local_40[0] = (std::string)0x0;
     ghidra::str::assign(local_40,pcVar6,uVar5);
-    Ship::log();
+    Ship::log(*(std::string *)(local_40));
   }
   // [seh] ExceptionList = local_10;
   return;

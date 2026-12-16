@@ -340,7 +340,7 @@ LAB_00580dd3:
   local_5c = local_2c;
   fStack_274 = 8.086888e-39;
   ghidra::str::ctor((std::string *)&fStack_26c,(std::string *)&local_6c);
-  pSVar12 = loadSprite();
+  pSVar12 = loadSprite(*(std::string *)(&fStack_26c));
   local_14._0_1_ = 3;
   (**(code **)(*(int *)pSVar12 + 0xa0))();
   local_14._0_1_ = 0;
@@ -359,7 +359,7 @@ LAB_00580dd3:
   fStack_26c = (float)(*(int *)(local_204 + 0x428) / 2 + iVar5);
   (**(code **)(*(int *)pSVar13 + 0x48))();
   strUsingArgs((char *)&fStack_284);
-  pSVar14 = loadSprite();
+  pSVar14 = loadSprite(*(std::string *)(&fStack_284));
   local_14._0_1_ = 4;
   fStack_274 = 8.087434e-39;
   (**(code **)(*(int *)pSVar14 + 0xa0))();
@@ -620,7 +620,7 @@ LAB_0058164a:
       bVar3 = ((Color3B *)(*(int *)(*(int *)((char *)this + 0x430) + iVar14) + 0x288))->operator!=(
                          (Color3B *)&local_30);
       if (bVar3) {
-        (*(UIRectangle **)(*(int *)((char *)this + 0x430) + iVar14))->setColour();
+        (*(UIRectangle **)(*(int *)((char *)this + 0x430) + iVar14))->setColour(Color3B());
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
       uStack_8c = 0x5816ca;
@@ -654,7 +654,7 @@ LAB_0058164a:
           iVar13 = *(int *)((char *)this + 0x430);
         }
         ghidra::str::ctor(abStack_94,(std::string *)(iVar13 + 8 + iVar14));
-        pSVar7 = loadSprite();
+        pSVar7 = loadSprite(*(std::string *)(abStack_94));
         local_54 = 0x3f000000;
         local_50 = 0x3f000000;
         *(Sprite **)(*(int *)((char *)this + 0x430) + 4 + iVar14) = pSVar7;
@@ -1007,7 +1007,7 @@ void UI_PowerScreen::mouseHoverUpdate(float param_2, float param_3)
     }
     strUsingArgs(acStack_44,"%s %s%s",puVar7,(&PTR_s_Unknown_005e2e98)[*(int *)(piVar3[2] + 4)],
                  pcVar6);
-    (*(ScreenInterface **)((char *)this + 0x278))->setToolTip();
+    (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(acStack_44), Color3B());
     // [seh] ExceptionList = local_10;
     return;
   }
@@ -1077,7 +1077,7 @@ Sprite * UI_PowerScreen::renderEmcon(bool param_1)
   puVar3[4] = 0;
   puVar3[5] = 0xf;
   *(undefined1 *)puVar3 = 0;
-  pSVar4 = loadSprite(uVar2,puVar3[1],puVar3[2],puVar3[3],uVar1);
+  pSVar4 = loadSprite(*(std::string *)(local_54));
   local_14 = 0;
   if (bVar7) {
     if (0xf < local_28) {

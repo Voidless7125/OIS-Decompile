@@ -431,7 +431,7 @@ void Screen_UpgradeTerminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8._0_1_ = 2;
   pTVar9 = extraout_ECX;
   if (0xf < local_3c) {
@@ -457,7 +457,7 @@ void Screen_UpgradeTerminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   if (0xf < local_3c) {
     pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -548,7 +548,7 @@ void Screen_UpgradeTerminal::executeCommand(char * param_2)
     pTVar9 = *(TextEngine **)(pSVar4 + 0x20);
     // [seh] local_8._0_1_ = 7;
     ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-    (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+    (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     if (0xf < local_3c) {
       pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -687,7 +687,7 @@ void Screen_UpgradeTerminal::renderBottomLine()
   new (local_47) cocos2d::Color3B('\0','\0',0xff);
   ghidra::str::ctor((std::string *)&stack0xffffff8c,(std::string *)local_44)
   ;
-  (*(TextEngine **)((char *)this + 0x20))->setBottomText();
+  (*(TextEngine **)((char *)this + 0x20))->setBottomText(*(std::string *)(&stack0xffffff8c), Color3B());
   if (0xf < local_18) {
     pnVar3 = (nothrow_t *)(local_18 + 1);
     ppppcVar1 = (char ****)local_2c[0];
@@ -761,7 +761,7 @@ void Screen_UpgradeTerminal::showCommandList()
       pTVar1 = *(TextEngine **)((char *)this + 0x20);
       // [seh] local_8 = 0;
       ghidra::str::ctor(local_58,(std::string *)local_30);
-      (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+      (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_1c) {
         pnVar3 = (nothrow_t *)(local_1c + 1);
@@ -783,7 +783,7 @@ void Screen_UpgradeTerminal::showCommandList()
   pTVar1 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8 = 1;
   ghidra::str::ctor(local_58,(std::string *)local_30);
-  (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+  (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
   if (0xf < local_1c) {
     pnVar3 = (nothrow_t *)(local_1c + 1);
     pvVar2 = local_30[0];
@@ -1101,7 +1101,7 @@ void Screen_UpgradeTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string, c
       goto LAB_005516bf;
     }
   }
-  cmd_List(this);
+  cmd_List(false, std::vector<std::string>());
 LAB_005516bf:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1202,7 +1202,7 @@ LAB_00551ac3:
           (this_01)->performHullRepairAll(*(Ship **)(g_gameData + 0xd0));
           local_5c[0] = (std::string)0x0;
           ghidra::str::assign(local_5c,"Repair",6);
-          (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_01,iVar7 * -5);
+          (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_01, iVar7 * -5, *(std::string *)(local_5c));
           uVar16 = 0x15;
           pcVar6 = "`0 ** repair complete";
         }
@@ -1276,7 +1276,7 @@ LAB_00551ac3:
             if (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < iVar7) goto LAB_00551ac3;
             local_5c[0] = (std::string)0x0;
             ghidra::str::assign(local_5c,"Repair",6);
-            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_02,-iVar7);
+            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_02, -iVar7, *(std::string *)(local_5c));
             param_1 = pSVar11;
             piVar12 = ghidra::lib::map__operator_x5b_x5d
                                 ((ghidra::lib::map_t *)(*(int *)(g_gameData + 0xd0) + 0x14c),(int *)&param_1);
@@ -1310,7 +1310,7 @@ LAB_00551ac3:
     uStack_54 = 1;
     local_50 = (ShipMechanics *)0x0;
     uStack_58 = 0x5519c8;
-    cmd_Repair(this_);
+    cmd_Repair(false, std::vector<std::string>());
   }
   else {
     uVar16 = 0x4c;
@@ -1366,7 +1366,7 @@ void Screen_UpgradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string, c
   }
   if ((uint)((param_4 - param_3) / 0x18) < 2) {
 LAB_00551d28:
-    cmd_Info(this);
+    cmd_Info(false, std::vector<std::string>());
   }
   else {
     iVar2 = *(int *)(ShipData::currentlyBoardedShip + 0x398);
@@ -1573,8 +1573,7 @@ void Screen_UpgradeTerminal::cmd_Pods(bool hg_pdb_p0, std::vector<std::string, c
                   else {
                     ghidra::str::ctor
                               ((std::string *)&local_58,(&PTR_s_none_005e1f2c)[GVar7]);
-                    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_02,
-                               -(int)(&goodContainmentOptionCost)[GVar7]);
+                    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_02, -(int)(&goodContainmentOptionCost)[GVar7], *(std::string *)(&local_58));
                     (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->addOption(iVar13,GVar7);
                     (this_01)->addLinef(*(char **)((char *)this + 0x20));
                   }
@@ -1637,7 +1636,7 @@ LAB_005520a9:
     (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(&local_58));
   }
   ghidra::lib::vector__vector((ghidra::vector *)&stack0xffffffb4,(ghidra::vector *)&param_3);
-  cmd_Pods(this);
+  cmd_Pods(false, std::vector<std::string>());
 LAB_0055236e:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1901,7 +1900,7 @@ LAB_005527fe:
               goto LAB_00552987;
             }
             ghidra::str::assign(local_60,"Pod",3);
-            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX,0xffffff9c);
+            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_60));
             uVar13 = 0x2c;
             pcVar4 = "`!Transaction complete. Pod added to vessel.";
           }
@@ -1913,7 +1912,7 @@ LAB_005527fe:
   uStack_58 = 1;
   local_54 = (undefined4 ***)0x0;
   uStack_5c = 0x552987;
-  cmd_Buy(this);
+  cmd_Buy(false, std::vector<std::string>());
 LAB_00552987:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1957,7 +1956,7 @@ void Screen_UpgradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string, c
 LAB_00552ca4:
       uStack_30 = 1;
       uStack_34 = 0x552cc6;
-      cmd_Sell(this);
+      cmd_Sell(false, std::vector<std::string>());
       goto LAB_00552cc6;
     }
     uStack_30 = 0x552a4d;
@@ -2025,7 +2024,7 @@ LAB_00552b0b:
             iVar3 = (this_00)->getPodSellCost(iVar4);
             local_38[0] = (std::string)0x0;
             ghidra::str::assign(local_38,"Pod",3);
-            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX, -iVar3);
+            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_38));
             uStack_30 = 0x552c4b;
             (this_01)->addLinef(*(char **)((char *)this + 0x20));
             (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->removePod(iVar4);
@@ -2096,7 +2095,7 @@ void Screen_UpgradeTerminal::cmd_Confirm(char param_1)
                               (*(int *)(**(int **)(*(int *)(iVar4 + 0x58) +
                                                   *(int *)((char *)this + 0x44) * 4) + 8) + 8));
           iVar5 = (pSVar1)->getValue();
-          (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX_00, -iVar5);
+          (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_40));
           (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->addModule(pSVar1,-1);
           (pSVar1)->disconnect(*(Ship **)(g_gameData + 0xd0));
           pvVar2 = *(void **)(iVar4 + 0x5c);
@@ -2126,7 +2125,7 @@ void Screen_UpgradeTerminal::cmd_Confirm(char param_1)
                             (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40)
                                                        + 0x3c) + *(int *)((char *)this + 0x44) * 4) + 8) + 8
                             ));
-        (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX, iVar4 / 2);
+        (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_40));
         (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->removeModule(
                    *(ShipModule **)
                     (*(int *)(*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c) +

@@ -855,7 +855,7 @@ void V9::loadPlayerContracts(_iobuf * param_1)
   // [seh] local_8 = (uint)bVar3;
   pFVar5 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar5)->setFlag();
+  (pFVar5)->setFlag(*(std::string *)(&stack0xffffff78), false);
   pcVar11 = (code *)PTR_fread_005cf288;
   local_4c = 0;
   fread(&local_45,1,1,in_ECX);
@@ -1273,7 +1273,7 @@ void V9::loadShips(_iobuf * param_1)
   // [seh] local_8._0_1_ = 5;
   ghidra::str::ctor(abStack_124,(std::string *)local_5c);
   // [seh] local_8._0_1_ = 2;
-  pSVar4 = GameLogic::generateShip();
+  pSVar4 = GameLogic::generateShip(std::string(), *(std::string *)(&stack0xffffff0c), *(std::string *)(avStack_10c), 0, 0, *(std::string *)(abStack_124));
   pGVar2 = g_gameData;
   local_80 = pSVar4;
   if (pSVar4 == (Ship *)0x0) {
@@ -1368,7 +1368,7 @@ LAB_004c75f9:
     else {
       *(undefined1 *)(*(int *)(this_00 + 0x40) + 0x34) = 1;
     }
-    local_78 = (ghidra::vector *)GameData::getShipWithinDistance();
+    local_78 = (ghidra::vector *)GameData::getShipWithinDistance(0, Vec2(), 0.0f, nullptr, false);
     if (local_78 == (ghidra::vector *)0x0) {
       (**(code **)(**(int **)(this_00 + 0x178) + 4))();
       *(undefined4 *)(this_00 + 0x178) = 0;
@@ -1436,7 +1436,7 @@ LAB_004c75f9:
           local_78[0x14] = (ghidra::vector)0x0;
         }
         // [seh] local_8._0_1_ = 8;
-        FlagManager::setFlag();
+        ((FlagManager *)0)->setFlag(std::string(), false);
         // [seh] local_8._0_1_ = 2;
         if (0xf < local_18) {
           pnVar16 = (nothrow_t *)(local_18 + 1);

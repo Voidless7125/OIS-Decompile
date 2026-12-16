@@ -111,7 +111,7 @@ void Screen_Terminal::configure()
   uStack_23c = 0x54a897;
   strUsingArgs((char *)&pSStack_228);
   uStack_22c = 0x54a8a2;
-  (*(TextEngine **)((char *)this + 0x24))->setBottomText();
+  (*(TextEngine **)((char *)this + 0x24))->setBottomText(*(std::string *)(&pSStack_228), Color3B());
   local_1e4 = (TerminalEngine *)&ppuStack_234;
   ppuStack_234 = std::_Func_impl_no_alloc<>::vftable;
   pcStack_230 = cmd_Status;
@@ -355,7 +355,7 @@ void Screen_Terminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x24);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8._0_1_ = 2;
   pTVar9 = extraout_ECX;
   if (0xf < local_3c) {
@@ -381,7 +381,7 @@ void Screen_Terminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x24);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   if (0xf < local_3c) {
     pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -472,7 +472,7 @@ void Screen_Terminal::executeCommand(char * param_2)
     pTVar9 = *(TextEngine **)(pSVar4 + 0x24);
     // [seh] local_8._0_1_ = 7;
     ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-    (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+    (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     if (0xf < local_3c) {
       pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -546,7 +546,7 @@ void Screen_Terminal::updateScreenCall()
     puVar1 = (undefined4 *)*puVar1;
   }
   strUsingArgs(acStack_2c,"SYS> `%%%s%c",puVar1,3);
-  (*(TextEngine **)((char *)this + 0x24))->setBottomText();
+  (*(TextEngine **)((char *)this + 0x24))->setBottomText(*(std::string *)(acStack_2c), Color3B());
   (*(TextEngine **)((char *)this + 0x24))->render();
   return;
 }
@@ -1121,7 +1121,7 @@ void Screen_Terminal::cmd_Module(bool hg_pdb_p0, std::vector<std::string, class 
   if (param_1 == '\0') {
     iVar4 = param_4 - (int)param_3 >> 0x1f;
     if ((param_4 - (int)param_3) / 0x18 + iVar4 == iVar4) {
-      cmd_Module(this);
+      cmd_Module(false, std::vector<std::string>());
     }
     else {
       pcVar10 = param_3;
@@ -1265,7 +1265,7 @@ void Screen_Terminal::showCommandList()
       pTVar1 = *(TextEngine **)((char *)this + 0x24);
       // [seh] local_8 = 0;
       ghidra::str::ctor(local_58,(std::string *)local_30);
-      (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+      (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_1c) {
         pnVar3 = (nothrow_t *)(local_1c + 1);
@@ -1287,7 +1287,7 @@ void Screen_Terminal::showCommandList()
   pTVar1 = *(TextEngine **)((char *)this + 0x24);
   // [seh] local_8 = 1;
   ghidra::str::ctor(local_58,(std::string *)local_30);
-  (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+  (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
   if (0xf < local_1c) {
     pnVar3 = (nothrow_t *)(local_1c + 1);
     pvVar2 = local_30[0];

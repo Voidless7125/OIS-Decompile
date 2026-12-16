@@ -339,7 +339,7 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
   iStack_98 = param_3;
   uStack_a0._0_2_ = 0x39a7;
   uStack_a0._2_2_ = 0x42;
-  NetworkData::sendAddShip();
+  ((NetworkData *)0)->sendAddShip(RakNet::RakNetGUID(), std::string());
   ghidra::str::ctor((std::string *)&stack0xffffff74,(std::string *)&param_6)
   ;
   pSVar9 = GameData::getShipWithRego(*(std::string *)(&stack0xffffff74));
@@ -366,7 +366,7 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
       iStack_a4 = param_3;
       uStack_a0 = param_4;
       local_9c = param_5;
-      NetworkData::sendSetModule();
+      ((NetworkData *)0)->sendSetModule(RakNet::RakNetGUID(), 0, 0, std::string(), false);
       local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)(pSVar9 + 0x40) + 0x3c) + iVar19);
       pNVar12 = extraout_ECX;
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
@@ -416,7 +416,7 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
         local_28.g._4_4_ = local_3c << 8;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff74,(std::string *)local_68);
-        safeStrCpy();
+        safeStrCpy(nullptr, *(std::string *)(&stack0xffffff74), 0);
         local_38.g._0_4_ = param_1;
         local_38.g._4_4_ = param_3;
         local_38._8_4_ = param_4;
@@ -2929,7 +2929,7 @@ LAB_00426dad:
         uStack_a8._2_2_ = *(undefined2 *)&DAT_0065e55c[1].field_0x6;
         uStack_ac._0_2_ = 0x6e7e;
         uStack_ac._2_2_ = 0x42;
-        addClientInfo(local_5c);
+        addClientInfo(RakNet::RakNetGUID(), *(std::string *)(&uStack_98));
         local_40._4_4_ = *(undefined4 *)&DAT_0065e55c[1].field_0x4;
         iStack_38 = *(int *)&DAT_0065e55c[1].field_0x8;
         iStack_34 = *(int *)&DAT_0065e55c[1].field_0xc;
@@ -2949,7 +2949,7 @@ LAB_00426dad:
         local_2c[0] = 0x8b;
         ghidra::str::ctor
                   ((std::string *)&uStack_98,*(std::string **)(g_gameData + 0xcc));
-        safeStrCpy();
+        safeStrCpy(nullptr, *(std::string *)(&uStack_98), 0);
         ghidra::any_singleton();
         pNVar13 = ghidra::any_singleton();
         piVar21 = *(int **)(pNVar13 + 0x90);
@@ -3023,9 +3023,7 @@ LAB_00426f9b:
         uVar9._0_2_ = DAT_0065e55c[1].debugPort;
         uVar9._2_2_ = DAT_0065e55c[1].systemIndex;
         // [seh] local_8 = 0xffffffff;
-        ((NetworkData *)DAT_0065e55c)->sendServerInfoBasic(*(undefined4 *)&DAT_0065e55c[1].field_0x4,
-                   *(undefined4 *)&DAT_0065e55c[1].field_0x8,
-                   *(undefined4 *)&DAT_0065e55c[1].field_0xc,uVar9);
+        ((NetworkData *)DAT_0065e55c)->sendServerInfoBasic(RakNet::RakNetGUID(), ServerInfoState());
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff44,(std::string *)((char *)this_ + 0x54));
         // [seh] local_8 = 3;
@@ -3039,9 +3037,7 @@ LAB_00426f9b:
         uVar1._0_2_ = DAT_0065e55c[1].debugPort;
         uVar1._2_2_ = DAT_0065e55c[1].systemIndex;
         // [seh] local_8 = 0xffffffff;
-        ((NetworkData *)DAT_0065e55c)->sendServerInfoAdvanced(*(undefined4 *)&DAT_0065e55c[1].field_0x4,
-                   *(undefined4 *)&DAT_0065e55c[1].field_0x8,
-                   *(undefined4 *)&DAT_0065e55c[1].field_0xc,uVar1);
+        ((NetworkData *)DAT_0065e55c)->sendServerInfoAdvanced(RakNet::RakNetGUID(), ServerInfoState());
         break;
       default:
         uVar20 = (uint)DAT_0065e445;
@@ -3121,7 +3117,7 @@ LAB_004272e4:
           ghidra::Singleton<void>::instance = operator_new(1);
         }
         // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-        NetworkData::sendChatLineFromServer();
+        NetworkData::sendChatLineFromServer(*(std::string *)(&uStack_98), *(std::string *)(abStack_b0));
         // [seh] local_8 = 0xffffffff;
         if (0xf < local_44) {
           pnVar22 = (nothrow_t *)(local_44 + 1);
@@ -3368,7 +3364,7 @@ LAB_00427804:
       ghidra::Singleton<void>::instance = operator_new(1);
     }
     // [seh] local_8 = 0xffffffff;
-    NetworkData::sendChatLineFromServer();
+    NetworkData::sendChatLineFromServer(*(std::string *)(&stack0xffffff64), *(std::string *)(&stack0xffffff4c));
   }
 LAB_0042793b:
   // [seh] ExceptionList = local_10;
@@ -3748,7 +3744,7 @@ LAB_00427e39:
                   uStack_2d0 = *(undefined4 *)(pMVar6 + 0xc);
                   // [seh] local_8._0_1_ = 0;
                   uStack_2e0 = 0x4280ba;
-                  NetworkData::sendSetModule();
+                  ((NetworkData *)0)->sendSetModule(RakNet::RakNetGUID(), 0, 0, std::string(), false);
                 }
                 iVar14 = *(int *)((char *)this_ + 0x3c);
                 local_21c = (RakNetGUID *)((int)local_21c + 1);
@@ -4794,13 +4790,13 @@ LAB_00429c39:
                   local_bc = 0x9c;
                   ghidra::str::ctor
                             ((std::string *)&stack0xfffffd40,(std::string *)(iVar14 + 0x2c));
-                  safeStrCpy();
+                  safeStrCpy(nullptr, *(std::string *)(&stack0xfffffd40), 0);
                   ghidra::str::ctor
                             ((std::string *)&stack0xfffffd40,(std::string *)(iVar14 + 0xc));
-                  safeStrCpy();
+                  safeStrCpy(nullptr, *(std::string *)(&stack0xfffffd40), 0);
                   ghidra::str::ctor
                             ((std::string *)&stack0xfffffd40,(std::string *)(iVar14 + 0x44));
-                  safeStrCpy();
+                  safeStrCpy(nullptr, *(std::string *)(&stack0xfffffd40), 0);
                   local_7d = *(undefined4 *)(iVar14 + 0x5c);
                   local_74 = *(undefined4 *)(iVar14 + 0x68);
                   local_79 = *(undefined4 *)(iVar14 + 0x60);
@@ -4951,7 +4947,7 @@ LAB_0042a265:
         pNVar16 = local_210;
         // [seh] local_8._0_1_ = 0xff;
         // [seh] local_8._1_3_ = 0xffffff;
-        NetworkData::sendServerInfoBasic();
+        ((NetworkData *)0)->sendServerInfoBasic(RakNet::RakNetGUID(), ServerInfoState());
         local_210 = pNVar16 + 1;
       } while (local_210 < (NetworkData *)(*(int *)((char *)this_ + 0x40) - *(int *)((char *)this_ + 0x3c) >> 2));
     }
@@ -4981,7 +4977,7 @@ LAB_0042a265:
         pNVar16 = local_210;
         // [seh] local_8._0_1_ = 0xff;
         // [seh] local_8._1_3_ = 0xffffff;
-        NetworkData::sendServerInfoAdvanced();
+        ((NetworkData *)0)->sendServerInfoAdvanced(RakNet::RakNetGUID(), ServerInfoState());
         local_210 = pNVar16 + 1;
       } while (local_210 < (NetworkData *)(*(int *)((char *)this_ + 0x40) - *(int *)((char *)this_ + 0x3c) >> 2));
     }
@@ -5207,7 +5203,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
   }
   ghidra::str::ctor
             ((std::string *)&stack0xffffff6c,(std::string *)(local_6c[0] + 6));
-  splitStringBy();
+  splitStringBy(*(std::string *)(&stack0xffffff6c), 0);
   // [seh] local_8._0_1_ = 3;
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("me",2,in_stack_ffffff6c,in_stack_ffffff70);
   if (bVar1) {
@@ -5225,7 +5221,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
         ghidra::Singleton<void>::instance = operator_new(1);
       }
       // [seh] local_8._0_1_ = 3;
-      NetworkData::sendChatLineFromServer();
+      NetworkData::sendChatLineFromServer(*(std::string *)(&stack0xffffff6c), *(std::string *)(local_ac));
     }
   }
   else {
@@ -5270,7 +5266,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
             // [seh] local_8._0_1_ = 7;
             ghidra::any_singleton();
             // [seh] local_8._0_1_ = 6;
-            NetworkData::sendMessageToClient();
+            NetworkData::sendMessageToClient(nullptr, *(std::string *)(&stack0xffffff6c));
           }
           else {
             pbVar7 = &OISConfiguration::rconPassword;
@@ -5289,7 +5285,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
               // [seh] local_8._0_1_ = 9;
               ghidra::any_singleton();
               // [seh] local_8._0_1_ = 6;
-              NetworkData::sendChatLineFromServer();
+              NetworkData::sendChatLineFromServer(*(std::string *)(&stack0xffffff6c), *(std::string *)(local_ac));
             }
             else {
               local_4c = (NetworkServer *)&stack0xffffff6c;
@@ -5298,7 +5294,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
               // [seh] local_8._0_1_ = 10;
               ghidra::any_singleton();
               // [seh] local_8._0_1_ = 6;
-              NetworkData::sendMessageToClient();
+              NetworkData::sendMessageToClient(nullptr, *(std::string *)(&stack0xffffff6c));
             }
           }
         }
@@ -5396,7 +5392,7 @@ void NetworkServer::forceSessionToBegin()
     ghidra::Singleton<void>::instance = operator_new(1);
   }
   // [seh] local_8 = 0xffffffff;
-  NetworkData::sendChatLineFromServer();
+  NetworkData::sendChatLineFromServer(*(std::string *)(local_3c), *(std::string *)(local_54));
   piVar2 = *(int **)((char *)this + 0x3c);
   uVar3 = 0;
   uVar4 = (uint)((int)*(int **)((char *)this + 0x40) + (3 - (int)piVar2)) >> 2;

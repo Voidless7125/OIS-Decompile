@@ -201,7 +201,7 @@ void UI_Data::render()
       }
       else {
         ghidra::str::ctor((std::string *)&stack0xffffff68,pbVar12);
-        pSVar7 = loadSprite();
+        pSVar7 = loadSprite(*(std::string *)(&stack0xffffff68));
         *(Sprite **)((char *)this + 0x444) = pSVar7;
         local_68 = *(int *)pSVar7;
         iVar8 = (**(code **)(local_68 + 0xb0))();
@@ -333,7 +333,7 @@ void UI_Data::specialDataCheckFunction(float param_1)
     }
     else {
       ghidra::str::ctor(abStack_70,(std::string *)&local_2c);
-      (*(UIText **)((char *)this + 0x440))->setText(1, 0);
+      (*(UIText **)((char *)this + 0x440))->setText(*(std::string *)(abStack_70), 1, 0);
       **(undefined1 **)((char *)this + 0x288) = 1;
     }
   }

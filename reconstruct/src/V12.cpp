@@ -84,7 +84,7 @@ void V12::saveStats(_iobuf * param_1)
     if (piVar4 == *(int **)(Singleton<Stats>::instance + 0x38)) break;
     ghidra::str::ctor((std::string *)&uStack_54,(std::string *)(piVar4 + 4))
     ;
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&uStack_54));
     fwrite(piVar4 + 10,4,1,in_ECX);
     uStack_54 = 0x4b98ff;
     debugPrint("SAVEHANDLER","  Stat: %s, %f");
@@ -228,19 +228,19 @@ void V12::saveEmails(_iobuf * param_1)
       fwrite(pvVar1,4,1,in_ECX);
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff94,(std::string *)((int)pvVar1 + 4));
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff94,(std::string *)((int)pvVar1 + 0x68));
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff94,(std::string *)((int)pvVar1 + 0x1c));
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff94,(std::string *)((int)pvVar1 + 0x34));
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff94,(std::string *)((int)pvVar1 + 0x80));
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
       fwrite((void *)((int)pvVar1 + 0x98),4,1,in_ECX);
       fwrite((void *)((int)pvVar1 + 100),1,1,in_ECX);
       fwrite((void *)((int)pvVar1 + 0x9c),1,1,in_ECX);
@@ -309,19 +309,19 @@ void V12::saveEmails(_iobuf * param_1)
     fwrite(pvVar1,4,1,in_ECX);
     ghidra::str::ctor
               ((std::string *)&stack0xffffff94,(std::string *)((int)pvVar1 + 4));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
     ghidra::str::ctor
               ((std::string *)&stack0xffffff94,(std::string *)((int)pvVar1 + 0x68));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
     ghidra::str::ctor
               ((std::string *)&stack0xffffff94,(std::string *)((int)pvVar1 + 0x1c));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
     ghidra::str::ctor
               ((std::string *)&stack0xffffff94,(std::string *)((int)pvVar1 + 0x34));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
     ghidra::str::ctor
               ((std::string *)&stack0xffffff94,(std::string *)((int)pvVar1 + 0x80));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
     fwrite((void *)((int)pvVar1 + 0x98),4,1,in_ECX);
     *(undefined1 *)((int)pvVar1 + 100) = 0;
     *(undefined1 *)((int)pvVar1 + 0x9c) = 0;
@@ -365,7 +365,7 @@ void V12::saveEmails(_iobuf * param_1)
     uVar7 = 0;
     do {
       ghidra::str::ctor((std::string *)&stack0xffffff94,pbVar4);
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
       uVar7 = uVar7 + 1;
       pbVar4 = pbVar4 + 0x18;
       pcVar10 = (code *)PTR_fwrite_005cf284;
@@ -384,7 +384,7 @@ void V12::saveEmails(_iobuf * param_1)
     do {
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff94,(std::string *)(*piVar5 + iVar9));
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
       local_1c = local_1c + 1;
       iVar9 = iVar9 + 0x18;
       piVar5 = (int *)(*(int *)(g_gameData + 300) + 0x20);
@@ -404,7 +404,7 @@ void V12::saveEmails(_iobuf * param_1)
     do {
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff94,(std::string *)(*piVar5 + iVar9));
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
       local_1c = local_1c + 1;
       iVar9 = iVar9 + 0x18;
       piVar5 = (int *)(*(int *)(g_gameData + 300) + 0x14);
@@ -498,7 +498,7 @@ LAB_004ba7bb:
   if (local_1c != 0) {
     do {
       ghidra::str::ctor((std::string *)&stack0xffffff94,pbVar4);
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
       uVar7 = uVar7 + 1;
       pbVar4 = pbVar4 + 0x18;
     } while (uVar7 < local_1c);
@@ -611,7 +611,7 @@ LAB_004baa21:
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff94,
                  (std::string *)(*(int *)(*(int *)(pEVar2 + 8) + iVar9) + 0xa0));
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff94));
       pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pEVar2 = (EmailManager *)operator_new(0x2c);
@@ -790,7 +790,7 @@ void V12::saveFlags(_iobuf * param_1)
         // [seh] local_8._0_1_ = 1;
         ghidra::str::ctor(abStack_74,pbVar4);
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
-        bVar1 = stringContains();
+        bVar1 = stringContains(*(std::string *)(local_5c), *(std::string *)(abStack_74));
         if (!bVar1) {
           if (pbVar3 == (std::string *)this_) {
             ghidra::lib::vector___Emplace_reallocate
@@ -819,7 +819,7 @@ void V12::saveFlags(_iobuf * param_1)
   for (; iVar5 != 0; iVar5 = iVar5 + -1) {
     debugPrint("SAVEHANDLER"," flag: %s");
     ghidra::str::ctor(local_5c,pbVar4);
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(local_5c));
     pbVar4 = pbVar4 + 0x18;
   }
   debugPrint("SAVEHANDLER","..saved %d flags");
@@ -1013,11 +1013,11 @@ void V12::savePlayerContracts(_iobuf * param_1)
                 if (*(float *)(*(int *)(iVar2 + iVar3) + 0xa8) != 0.0) {
                   fwrite(&local_5,1,1,local_c);
                   ghidra::str::ctor((std::string *)&stack0xffffffbc,pbVar1);
-                  SaveHandler::writeLengthString();
+                  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffbc));
                   ghidra::str::ctor
                             ((std::string *)&stack0xffffffbc,
                              *(std::string **)(*(int *)(pbVar1 + 0xa0) + iVar2));
-                  SaveHandler::writeLengthString();
+                  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffbc));
                   fwrite((void *)(*(int *)(iVar2 + *(int *)(pbVar1 + 0xa0)) + 0xa8),4,1,local_c);
                   debugPrint("SAVEHANDLER","Wrote contract %s with usage timer at %f");
                 }
@@ -1144,7 +1144,7 @@ LAB_004bc8d6:
   // [seh] local_8 = (uint)bVar3;
   pFVar8 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar8)->setFlag();
+  (pFVar8)->setFlag(*(std::string *)(&stack0xffffff78), false);
   local_4c = 0;
   (*pcVar13)();
   do {
@@ -1258,27 +1258,27 @@ void V12::writeBounty(_iobuf * param_1, Bounty * param_2)
   
   ghidra::str::ctor
             ((std::string *)&stack0xffffffd4,(std::string *)((int)in_EDX + 4));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   ghidra::str::ctor
             ((std::string *)&stack0xffffffd4,(std::string *)((int)in_EDX + 0x1c));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   ghidra::str::ctor
             ((std::string *)&stack0xffffffd4,(std::string *)((int)in_EDX + 0x34));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   fwrite((void *)((int)in_EDX + 0x50),4,1,in_ECX);
   fwrite(in_EDX,4,1,in_ECX);
   ghidra::str::ctor
             ((std::string *)&stack0xffffffd4,
              (std::string *)(*(int *)((int)in_EDX + 0x4c) + 0x24));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   ghidra::str::ctor
             ((std::string *)&stack0xffffffd4,
              (std::string *)(*(int *)((int)in_EDX + 0x4c) + 0x3c));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   ghidra::str::ctor
             ((std::string *)&stack0xffffffd4,
              (std::string *)(*(int *)((int)in_EDX + 0x4c) + 0x54));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   fwrite((void *)(*(int *)((int)in_EDX + 0x4c) + 0x1c),4,1,in_ECX);
   fwrite(*(void **)((int)in_EDX + 0x4c),4,1,in_ECX);
   fwrite((void *)(*(int *)((int)in_EDX + 0x4c) + 0x18),4,1,in_ECX);
@@ -1396,7 +1396,7 @@ void V12::saveSpaceStationStates(_iobuf * param_1)
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff8c,
                  (std::string *)(*(int *)((int)local_1c + local_20 * 4) + 0x238));
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffff8c));
       pFVar12 = *(FILE **)(*(int *)((int)local_1c + uVar13 * 4) + 0x398);
       local_18 = *(int *)((int)pFVar12 + 0x98) - *(int *)((int)pFVar12 + 0x94) >> 2;
       local_28 = pFVar12;
@@ -1937,7 +1937,7 @@ void V12::writeTradeItem(_iobuf * param_1, TradeItemInstance * param_2)
   fwrite(in_EDX + 4,4,1,in_ECX);
   ghidra::str::ctor
             ((std::string *)&stack0xffffffd4,(std::string *)(in_EDX + 6));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   fwrite(in_EDX + 0xc,4,1,in_ECX);
   fwrite(in_EDX + 1,4,1,in_ECX);
   fwrite(in_EDX + 2,4,1,in_ECX);
@@ -1966,13 +1966,13 @@ void V12::writeContract(_iobuf * param_1, Contract * param_2)
   std::string *in_EDX;
   
   ghidra::str::ctor((std::string *)&stack0xffffffd4,in_EDX);
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   fwrite(in_EDX + 0x18,4,1,in_ECX);
   fwrite(in_EDX + 0x1c,4,1,in_ECX);
   ghidra::str::ctor((std::string *)&stack0xffffffd4,in_EDX + 0x20);
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   ghidra::str::ctor((std::string *)&stack0xffffffd4,in_EDX + 0x38);
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   fwrite((void *)(*(int *)(in_EDX + 0x58) + 0x18),4,1,in_ECX);
   fwrite((void *)(*(int *)(in_EDX + 0x58) + 0x1c),4,1,in_ECX);
   fwrite((void *)(*(int *)(in_EDX + 0x58) + 0x20),4,1,in_ECX);
@@ -1981,10 +1981,10 @@ void V12::writeContract(_iobuf * param_1, Contract * param_2)
   fwrite((void *)(*(int *)(in_EDX + 0x58) + 0x2c),4,1,in_ECX);
   ghidra::str::ctor
             ((std::string *)&stack0xffffffd4,*(std::string **)(in_EDX + 0x58));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   ghidra::str::ctor
             ((std::string *)&stack0xffffffd4,(std::string *)(*(int *)(in_EDX + 0x58) + 0x30));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
   debugPrint("SAVEHANDLER","...contract [%s -> %s, %s] written");
   return;
 }
@@ -2270,19 +2270,19 @@ void V12::saveShip(_iobuf * param_1, Ship * param_2)
   ghidra::str::ctor
             ((std::string *)&stack0xffffffac,(std::string *)(*(int *)(in_EDX + 0x254) + 0x60))
   ;
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffac));
   ghidra::str::ctor
             ((std::string *)&stack0xffffffac,(std::string *)(in_EDX + 8));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffac));
   ghidra::str::ctor
             ((std::string *)&stack0xffffffac,(std::string *)(in_EDX + 0x238));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffac));
   ghidra::str::ctor
             ((std::string *)&stack0xffffffac,(std::string *)(in_EDX + 0x98));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffac));
   ghidra::str::ctor
             ((std::string *)&stack0xffffffac,(std::string *)(in_EDX + 600));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffac));
   pcVar7 = (code *)PTR_fwrite_005cf284;
   if (*(int *)(in_EDX + 0x44) == 0) {
     local_18 = 0;
@@ -2341,7 +2341,7 @@ void V12::saveShip(_iobuf * param_1, Ship * param_2)
       ghidra::str::ctor
                 ((std::string *)&stack0xffffffac,
                  *(std::string **)(*(int *)(in_EDX + 0x228) + local_c * 4));
-      SaveHandler::writeLengthString();
+      SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffac));
       fwrite((void *)(*(int *)(*(int *)(in_EDX + 0x228) + local_c * 4) + 0x20),4,1,in_ECX);
       fwrite((void *)(*(int *)(*(int *)(in_EDX + 0x228) + local_c * 4) + 0x24),4,1,in_ECX);
       fwrite((void *)(*(int *)(*(int *)(in_EDX + 0x228) + local_c * 4) + 0x18),4,1,in_ECX);
@@ -2383,7 +2383,7 @@ void V12::saveShip(_iobuf * param_1, Ship * param_2)
                    (std::string *)
                    (*(int *)(*(int *)(*(int *)(*(int *)(in_EDX + 0x40) + 0x20) + local_10) + 0x254)
                    + 0x60));
-        SaveHandler::writeLengthString();
+        SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffac));
       }
       local_18 = local_18 + 1;
       local_10 = local_10 + 4;
@@ -2391,17 +2391,17 @@ void V12::saveShip(_iobuf * param_1, Ship * param_2)
   }
   ghidra::str::ctor
             ((std::string *)&stack0xffffffac,(std::string *)(in_EDX + 0x32c));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffac));
   if (*(int *)(in_EDX + 0x328) != 0) {
     local_5 = 1;
     (*pcVar7)();
     ghidra::str::ctor
               ((std::string *)&stack0xffffffac,*(std::string **)(in_EDX + 0x328));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffac));
     ghidra::str::ctor
               ((std::string *)&stack0xffffffac,
                (std::string *)(*(int *)(in_EDX + 0x328) + 0x18));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffac));
     return;
   }
   local_5 = 0;
@@ -2527,7 +2527,7 @@ Ship * V12::loadShip(_iobuf * param_1)
   local_14._0_1_ = 7;
   ghidra::str::ctor(abStack_164,(std::string *)local_9c);
   local_14._0_1_ = 4;
-  local_c8 = GameLogic::generateShip();
+  local_c8 = GameLogic::generateShip(std::string(), *(std::string *)(&stack0xfffffecc), *(std::string *)(aMStack_14c), 0, 0, *(std::string *)(abStack_164));
   local_bc = (word *)operator_new(0x164);
   pSVar16 = local_c8;
   local_14._0_1_ = 9;
@@ -2810,7 +2810,7 @@ LAB_004bfa4a:
   else {
     *(undefined1 *)(*(int *)(pSVar16 + 0x40) + 0x34) = 1;
   }
-  pSVar16 = GameData::getShipWithinDistance();
+  pSVar16 = GameData::getShipWithinDistance(0, Vec2(), 0.0f, nullptr, false);
   if (pSVar16 == (Ship *)0x0) {
     if (*(int **)(*(int *)(g_gameData + 0xd0) + 0x178) != (int *)0x0) {
       (**(code **)(**(int **)(*(int *)(g_gameData + 0xd0) + 0x178) + 4))();
@@ -3000,31 +3000,31 @@ void V12::savePassenger(_iobuf * param_1)
     ghidra::str::ctor
               ((std::string *)&stack0xffffffd4,
                *(std::string **)(*(int *)(g_gameData + 0x128) + 0xc));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
     ghidra::str::ctor
               ((std::string *)&stack0xffffffd4,
                (std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
     ghidra::str::ctor
               ((std::string *)&stack0xffffffd4,
                (std::string *)(*(int *)(g_gameData + 0x128) + 0x28));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
     ghidra::str::ctor
               ((std::string *)&stack0xffffffd4,
                (std::string *)(*(int *)(g_gameData + 0x128) + 0x40));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
     ghidra::str::ctor
               ((std::string *)&stack0xffffffd4,
                (std::string *)(*(int *)(g_gameData + 0x128) + 0x10));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
     ghidra::str::ctor
               ((std::string *)&stack0xffffffd4,
                (std::string *)(*(int *)(g_gameData + 0x128) + 0x58));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
     ghidra::str::ctor
               ((std::string *)&stack0xffffffd4,
                (std::string *)(*(int *)(g_gameData + 0x128) + 0x70));
-    SaveHandler::writeLengthString();
+    SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffd4));
     fwrite((void *)(*(int *)(g_gameData + 0x128) + 4),4,1,in_ECX);
     fwrite((void *)(*(int *)(g_gameData + 0x128) + 0x90),1,1,in_ECX);
     fwrite((void *)(*(int *)(g_gameData + 0x128) + 0x88),1,1,in_ECX);
@@ -3058,7 +3058,7 @@ void V12::writeShipModule(_iobuf * param_1, ShipModule * param_2)
   local_8 = in_EDX;
   ghidra::str::ctor
             ((std::string *)&stack0xffffffcc,(std::string *)(*(int *)(in_EDX + 8) + 0x50));
-  SaveHandler::writeLengthString();
+  SaveHandler::writeLengthString(nullptr, *(std::string *)(&stack0xffffffcc));
   iVar2 = 0;
   do {
     local_c = 0xffffffff;

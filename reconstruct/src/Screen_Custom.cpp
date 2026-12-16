@@ -2243,7 +2243,7 @@ ScreenElement * Screen_Custom::renderHelmControl(Widget * param_1)
     dVar9 = (double)*(float *)(iVar7 + 0x120);
   }
   else {
-    angleInDegreesFrom(0,0,*(float *)(iVar7 + 0x118),*(undefined4 *)(iVar7 + 0x11c));
+    angleInDegreesFrom(Vec2(), Vec2());
     dVar9 = (double)fVar8;
   }
   pGVar4 = g_gameData;

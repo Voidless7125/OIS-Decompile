@@ -45,7 +45,7 @@ ConversationElement * ConversationManager::addConversationElement(std::string hg
   // [seh] local_8 = 1;
   ghidra::str::ctor((std::string *)&stack0xffffffc0,(std::string *)&param_2)
   ;
-  pCVar4 = getConversation(this,pAVar5,1);
+  pCVar4 = getConversation(*(std::string *)(&stack0xffffffc0), pAVar5, 1);
   pAVar5 = local_14;
   if (pCVar4 == (Conversation *)0x0) {
     pAVar5 = (AnimationFrames *)0x0;
@@ -159,7 +159,7 @@ void ConversationManager::addConversationReq(std::string hg_pdb_p0, int hg_pdb_p
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_3c,(std::string *)&param_2);
-  pCVar3 = getConversation(this,uVar2,1);
+  pCVar3 = getConversation(*(std::string *)(abStack_3c), uVar2, 1);
   if (pCVar3 != (Conversation *)0x0) {
     pRVar4 = (Requirement *)operator_new(0x40);
     // [seh] local_8._0_1_ = 2;
@@ -256,7 +256,7 @@ ConversationOption * ConversationManager::addConversationOption(std::string hg_p
   local_14 = in_stack_00000040;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_40,(std::string *)&param_2);
-  pCVar6 = getConversation(this,uVar4);
+  pCVar6 = getConversation(*(std::string *)(abStack_40), 0, false);
   iVar5 = in_stack_00000020;
   if (pCVar6 != (Conversation *)0x0) {
     uVar8 = 0;
@@ -371,7 +371,7 @@ void ConversationManager::addConversationOptionReq(std::string hg_pdb_p0, int hg
   local_14 = in_stack_00000024;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_40,(std::string *)&param_2);
-  pCVar4 = getConversation(this,uVar3,1);
+  pCVar4 = getConversation(*(std::string *)(abStack_40), uVar3, 1);
   if (pCVar4 != (Conversation *)0x0) {
     uVar7 = 0;
     puVar1 = *(undefined4 **)(pCVar4 + 0xa0);
@@ -483,7 +483,7 @@ void ConversationManager::addConversationOptionAction(std::string hg_pdb_p0, int
   local_14 = in_stack_00000024;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_40,(std::string *)&param_2);
-  pCVar4 = getConversation(this,uVar2,1);
+  pCVar4 = getConversation(*(std::string *)(abStack_40), uVar2, 1);
   if (pCVar4 == (Conversation *)0x0) {
     debugPrint("GAME","Invalid conversationID \'%d\'");
   }
@@ -600,7 +600,7 @@ void ConversationManager::addConversationElementAction(std::string hg_pdb_p0, in
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_44,(std::string *)&param_2);
-  local_14 = getConversation(this,uVar2,1);
+  local_14 = getConversation(*(std::string *)(abStack_44), uVar2, 1);
   if (local_14 == (Conversation *)0x0) {
     debugPrint("GAME","Invalid conversationID \'%d\'");
   }

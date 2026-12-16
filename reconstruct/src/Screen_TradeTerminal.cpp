@@ -420,7 +420,7 @@ void Screen_TradeTerminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8._0_1_ = 2;
   pTVar9 = extraout_ECX;
   if (0xf < local_3c) {
@@ -446,7 +446,7 @@ void Screen_TradeTerminal::executeCommand(char * param_2)
   pTVar9 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-  (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+  (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   if (0xf < local_3c) {
     pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -537,7 +537,7 @@ void Screen_TradeTerminal::executeCommand(char * param_2)
     pTVar9 = *(TextEngine **)(pSVar4 + 0x20);
     // [seh] local_8._0_1_ = 7;
     ghidra::str::ctor(abStack_7c,(std::string *)local_50);
-    (pTVar9)->addLineWithWrap(*(undefined4 *)(pTVar9 + 0x20));
+    (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     if (0xf < local_3c) {
       pnVar11 = (nothrow_t *)(local_3c + 1);
@@ -691,7 +691,7 @@ void Screen_TradeTerminal::renderBottomLine()
   new (local_47) cocos2d::Color3B('\0','\0',0xff);
   ghidra::str::ctor((std::string *)&stack0xffffff8c,(std::string *)local_44)
   ;
-  (*(TextEngine **)((char *)this + 0x20))->setBottomText();
+  (*(TextEngine **)((char *)this + 0x20))->setBottomText(*(std::string *)(&stack0xffffff8c), Color3B());
   if (0xf < local_18) {
     pnVar3 = (nothrow_t *)(local_18 + 1);
     ppppcVar1 = (char ****)local_2c[0];
@@ -988,7 +988,7 @@ LAB_0054db8e:
       goto LAB_0054dfba;
     }
   }
-  cmd_List(this);
+  cmd_List(false, std::vector<std::string>());
 LAB_0054dfba:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1054,7 +1054,7 @@ void Screen_TradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string, cla
   }
   iVar5 = param_4 - (int)param_3 >> 0x1f;
   if ((param_4 - (int)param_3) / 0x18 + iVar5 == iVar5) {
-    cmd_Info(this);
+    cmd_Info(false, std::vector<std::string>());
     goto LAB_0054e549;
   }
   ghidra::str::ctor((std::string *)local_2c,param_3);
@@ -1253,7 +1253,7 @@ void Screen_TradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string, clas
     goto LAB_0054e8f1;
   }
   if ((uint)((param_4 - (int)param_3) / 0x18) < 2) {
-    cmd_Buy(this);
+    cmd_Buy(false, std::vector<std::string>());
     goto LAB_0054e8f1;
   }
   ghidra::str::ctor((std::string *)local_2c,(std::string *)(param_3 + 0x18))
@@ -1510,7 +1510,7 @@ void Screen_TradeTerminal::cmd_Weapons(bool hg_pdb_p0, std::vector<std::string, 
   iVar4 = param_4 - param_3 >> 0x1f;
   if ((param_4 - param_3) / 0x18 + iVar4 == iVar4) {
 LAB_0054eea5:
-    cmd_Weapons(this);
+    cmd_Weapons(false, std::vector<std::string>());
     goto LAB_0054eec7;
   }
   ghidra::lib::transform___x28_x29();
@@ -1588,7 +1588,7 @@ LAB_0054ece7:
       } while (iVar9 != 0);
     }
     ghidra::str::ctor((std::string *)&local_5c,(std::string *)local_2c);
-    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(extraout_ECX);
+    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&local_5c));
     ppppcVar7 = local_2c;
     if (0xf < local_18) {
       ppppcVar7 = (char ****)local_2c[0];
@@ -1678,7 +1678,7 @@ void Screen_TradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string, cla
     if ((uint)((param_4 - (int)param_3) / 0x18) < 2) {
       uStack_50 = 1;
       uStack_54 = 0x54ef99;
-      cmd_Sell(this);
+      cmd_Sell(false, std::vector<std::string>());
     }
     else {
       ghidra::str::ctor
@@ -1982,7 +1982,7 @@ void Screen_TradeTerminal::cmd_Take(bool hg_pdb_p0, std::vector<std::string, cla
       uStack_3c = 0x54f5e4;
       ghidra::lib::vector__vector((ghidra::vector *)&stack0xffffffcc,(ghidra::vector *)&param_3);
       uStack_3c = 0x54f5ed;
-      cmd_Take(this);
+      cmd_Take(false, std::vector<std::string>());
       goto LAB_0054f77d;
     }
     iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x178);
@@ -2092,7 +2092,7 @@ void Screen_TradeTerminal::showCommandList()
       pTVar1 = *(TextEngine **)((char *)this + 0x20);
       // [seh] local_8 = 0;
       ghidra::str::ctor(local_58,(std::string *)local_30);
-      (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+      (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_1c) {
         pnVar3 = (nothrow_t *)(local_1c + 1);
@@ -2114,7 +2114,7 @@ void Screen_TradeTerminal::showCommandList()
   pTVar1 = *(TextEngine **)((char *)this + 0x20);
   // [seh] local_8 = 1;
   ghidra::str::ctor(local_58,(std::string *)local_30);
-  (pTVar1)->addLineWithWrap(*(undefined4 *)(pTVar1 + 0x20));
+  (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
   if (0xf < local_1c) {
     pnVar3 = (nothrow_t *)(local_1c + 1);
     pvVar2 = local_30[0];

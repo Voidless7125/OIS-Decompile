@@ -237,7 +237,7 @@ void UI_Image::cacheFrames()
   if (!bVar4) {
     if (*(int *)((char *)this + 0x428) < 2) {
       ghidra::str::ctor(abStack_78,(std::string *)((char *)this + 0x438));
-      pSVar6 = loadSprite();
+      pSVar6 = loadSprite(*(std::string *)(abStack_78));
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
@@ -283,7 +283,7 @@ LAB_0056e45d:
         do {
           pAVar3 = local_38;
           ghidra::str::ctor(abStack_78,(std::string *)((char *)this + 0x438));
-          splitStringBy();
+          splitStringBy(*(std::string *)(abStack_78), 0);
           // [seh] local_8 = 0;
           piVar5 = local_50[0] + 6;
           if (0xf < (uint)local_50[0][0xb]) {
@@ -294,7 +294,7 @@ LAB_0056e45d:
             puVar9 = (undefined4 *)*local_50[0];
           }
           strUsingArgs((char *)abStack_78,"%s%d.%s",puVar9,pAVar3,piVar5);
-          local_3c = loadSprite();
+          local_3c = loadSprite(*(std::string *)(abStack_78));
           local_1c = 0;
           local_18 = 0xf;
           local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);

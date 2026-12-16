@@ -359,7 +359,7 @@ bool RoomObject::spawnPointCheck()
     uStack_8c = 0x53a237;
     ghidra::str::ctor(abStack_84,pbVar15);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    pGVar8 = GameData::getCharacterAtSpawnPoint();
+    pGVar8 = GameData::getCharacterAtSpawnPoint(*(std::string *)(local_6c), *(std::string *)(abStack_84));
     // [seh] local_8 = 0xffffffff;
     if (pGVar8 == (GameCharacter *)0x0) goto LAB_0053a256;
 LAB_0053a430:
@@ -380,13 +380,13 @@ LAB_0053a430:
           // [seh] local_8._0_1_ = 4;
           ghidra::str::ctor(abStack_9c,pbVar15);
           // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-          GameData::getCharacterLocationAtSpawnPoint();
+          GameData::getCharacterLocationAtSpawnPoint(*(std::string *)(abStack_84), *(std::string *)(abStack_9c));
           // [seh] local_8 = 0xffffffff;
-          setCharacter(this);
+          setCharacter(*(std::string *)(abStack_9c), nullptr);
         }
         else if ((*(int *)(pGVar8 + 0xf0) - *(int *)(pGVar8 + 0xec) & 0xfffffffcU) != 0) {
           ghidra::str::ctor(local_6c,(std::string *)(pGVar8 + 0xf8));
-          setCharacter(this);
+          setCharacter(*(std::string *)(local_6c), nullptr);
         }
       }
       else {
@@ -1082,7 +1082,7 @@ LAB_0053b700:
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff08,
                    (std::string *)(this + *(int *)((char *)this + 0x7c) * 0x18 + 0x104));
-        splitStringBy();
+        splitStringBy(*(std::string *)(&stack0xffffff08), 0);
         local_14._0_1_ = 0x16;
         ghidra::str::ctor((std::string *)local_48,local_54);
         local_14._0_1_ = 0x17;
@@ -1735,7 +1735,7 @@ void RoomObject::runAnimation()
     // [seh] local_8._0_1_ = 2;
     pCVar5 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0;
-    pwVar6 = (word *)(pCVar5)->getRandomAnimation(ppvVar14);
+    pwVar6 = (word *)(pCVar5)->getRandomAnimation(*(std::string *)(&uStack_d0), *(std::string *)(aCStack_e8));
     if ((word *)&local_2c != pwVar6) {
       // [mislabelled-dtor] word::~word((word *)&local_2c);
       local_2c = *(std::string **)pwVar6;
@@ -2272,7 +2272,7 @@ bool RoomObject::isInteractAble()
     // [seh] local_8 = 0;
     pCVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    pCVar8 = (pCVar7)->getConversation(uVar11, uVar12);
+    pCVar8 = (pCVar7)->getConversation(*(std::string *)(local_78), uVar11, uVar12);
     if (pCVar8 == (Conversation *)0x0) goto LAB_0053cfa6;
 LAB_0053d042:
     bVar3 = false;
@@ -2346,7 +2346,7 @@ LAB_0053d049:
     uVar11 = *(undefined4 *)(**(int **)(g_gameData + 0x128) + 0x5c);
     pCVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pCVar7)->getConversation(uVar11, uVar12);
+    (pCVar7)->getConversation(*(std::string *)(local_78), uVar11, uVar12);
   }
 LAB_0053d167:
   // [seh] ExceptionList = local_10;
@@ -2881,7 +2881,7 @@ void RoomObject::runLogic(float param_1)
     // [seh] local_8 = 1;
     pCVar6 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    pCVar7 = (pCVar6)->getConversation(uVar18, uVar19);
+    pCVar7 = (pCVar6)->getConversation(*(std::string *)(aPStack_70), uVar18, uVar19);
     fVar16 = *(float *)((char *)this + 0xf4);
     *(float *)((char *)this + 0xf4) = fVar16 - param_1;
     if (fVar16 - param_1 <= 0.0) {
@@ -3363,7 +3363,7 @@ void RoomObject::setCharacter(std::string hg_pdb_p0, CharacterLocation * hg_pdb_
   // [seh] local_8._0_1_ = 2;
   pCVar6 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  pCVar7 = (pCVar6)->getConversation(uVar5, uVar14);
+  pCVar7 = (pCVar6)->getConversation(*(std::string *)(abStack_48), uVar5, uVar14);
   if (pCVar7 != (Conversation *)0x0) {
     uStack_3c = 0x53e7ed;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);

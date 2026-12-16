@@ -416,7 +416,7 @@ void PassengerInstance::pickup()
   // [seh] local_8 = 0;
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar2)->setFlag();
+  (pFVar2)->setFlag(*(std::string *)(local_3c), false);
   uStack_30 = 0x485611;
   debugPrint("WORLD","Passenger \'%s\' has boarded player ship.");
   *(PassengerInstance **)(g_gameData + 0x128) = this;
@@ -464,7 +464,7 @@ void PassengerInstance::leaveAngry()
   debugPrint("WORLD","Passenger \'%s\' disembarked at %s due to excess time taken.");
   local_5c[0] = (std::string)0x0;
   ghidra::str::assign(local_5c,"Partial Passenger Payment",0x19);
-  (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
+  (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_5c));
   uStack_58 = 0x48571e;
   (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000001)
   ;
@@ -501,13 +501,13 @@ void PassengerInstance::leaveAngry()
   // [seh] local_8._0_1_ = 3;
   pEVar2 = ghidra::any_singleton();
   // [seh] local_8._0_1_ = 0;
-  (pEVar2)->addCustomEmail();
+  (pEVar2)->addCustomEmail(*(std::string *)(local_5c), *(std::string *)(local_74), *(std::string *)(abStack_8c));
   uStack_6c = 0x4857f5;
   ghidra::str::assign((std::string *)&stack0xffffffa0,"has_passenger",0xd);
   // [seh] local_8._0_1_ = 4;
   pFVar3 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  (pFVar3)->setFlag();
+  (pFVar3)->setFlag(*(std::string *)(&stack0xffffffa0), false);
   if (0xf < local_18) {
     pnVar5 = (nothrow_t *)(local_18 + 1);
     pvVar4 = local_2c[0];
@@ -591,7 +591,7 @@ void PassengerInstance::leave()
   ;
   local_a4[0] = (std::string)0x0;
   ghidra::str::assign(local_a4,"Passenger",9);
-  (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
+  (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_a4));
   uStack_a0 = 0x485925;
   (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000001)
   ;
@@ -675,7 +675,7 @@ void PassengerInstance::leave()
     local_14._0_1_ = 0xf;
     pEVar6 = ghidra::any_singleton();
     local_14._0_1_ = 0xc;
-    (pEVar6)->addCustomEmail();
+    (pEVar6)->addCustomEmail(*(std::string *)(local_a4), *(std::string *)(local_bc), *(std::string *)(abStack_d4));
     local_14 = CONCAT31(local_14._1_3_,0xb);
     if (0xf < local_48._4_4_) {
       pnVar12 = (nothrow_t *)(local_48._4_4_ + 1);
@@ -779,7 +779,7 @@ void PassengerInstance::leave()
                 (local_bc,(std::string *)
                           (*(int *)(*(int *)this + 0x34) + (iVar5 % iVar11) * 0x18));
       uStack_c8 = 0x485ba6;
-      ShipData::stringWithVars();
+      ShipData::stringWithVars(*(std::string *)(local_bc), nullptr, nullptr, 0);
       local_14 = 7;
       local_bc[0] = (std::string)0x0;
       uStack_c8 = 0x485bd2;
@@ -789,7 +789,7 @@ void PassengerInstance::leave()
       local_14 = CONCAT31(local_14._1_3_,9);
       pEVar6 = ghidra::any_singleton();
       local_14 = 0xffffffff;
-      (pEVar6)->addCustomEmail();
+      (pEVar6)->addCustomEmail(std::string(), *(std::string *)(local_bc), *(std::string *)(abStack_d4));
       iVar5 = *(int *)this;
     }
     piVar13 = (int *)(iVar5 + 0x24);
@@ -804,7 +804,7 @@ void PassengerInstance::leave()
         local_14 = 10;
         pFVar7 = ghidra::any_singleton();
         local_14 = 0xffffffff;
-        (pFVar7)->setFlag();
+        (pFVar7)->setFlag(*(std::string *)(&stack0xffffff58), false);
         local_78 = local_78 + 1;
         local_74 = local_74 + 0x18;
         piVar13 = (int *)(*(int *)this + 0x24);
@@ -816,7 +816,7 @@ void PassengerInstance::leave()
   local_14 = 0x10;
   pFVar7 = ghidra::any_singleton();
   local_14 = 0xffffffff;
-  (pFVar7)->setFlag();
+  (pFVar7)->setFlag(*(std::string *)(&stack0xffffff58), false);
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
   return;

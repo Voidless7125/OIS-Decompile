@@ -374,7 +374,7 @@ LAB_0041c326:
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
         ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        NetworkData::sendSetClientInfo();
+        NetworkData::sendSetClientInfo(*(std::string *)(&stack0xffffff80), *(std::string *)(&uStack_98));
         ghidra::any_singleton();
         local_34 = 0x86;
         local_33 = 0;
@@ -534,7 +534,7 @@ LAB_0041c326:
           ghidra::str::assign
                     ((std::string *)&stack0xffffff80,(char *)(iVar21 + 10),
                      (int)pcVar24 - (int)local_1c);
-          (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->addEmptyModule();
+          (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->addEmptyModule(0, *(std::string *)(&stack0xffffff80));
         }
         else {
           uVar12 = 0;

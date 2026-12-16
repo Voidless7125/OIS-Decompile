@@ -459,7 +459,7 @@ LAB_00538022:
         }
         (**(code **)(*(int *)this_00 + 0x2a4))();
         ghidra::str::ctor(abStack_e0,(std::string *)local_48);
-        (param_1)->addTextureElement(this_00);
+        (param_1)->addTextureElement(*(std::string *)(abStack_e0), nullptr);
         // [seh] puStack_d8 = (undefined1 *)0x538585;
         debugPrint("DETAIL","Added element \'%s\'");
         // [seh] local_8._0_1_ = 0;
@@ -765,7 +765,7 @@ LAB_00538779:
   ghidra::str::assign((std::string *)local_2c,pcVar9,(int)pcVar7 - (int)(pcVar9 + 1));
   // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
   ghidra::str::ctor((std::string *)&uStack_dc,(std::string *)local_2c);
-  (param_1)->addTextureElement(this_00);
+  (param_1)->addTextureElement(*(std::string *)(&uStack_dc), nullptr);
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
     pvVar10 = local_2c[0];

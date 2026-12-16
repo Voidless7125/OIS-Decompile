@@ -1049,7 +1049,7 @@ LAB_00431dbc:
           // [seh] local_8 = 1;
           pFVar9 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          (pFVar9)->setFlag();
+          (pFVar9)->setFlag(*(std::string *)(&stack0xffffff90), false);
         }
         cancelCurrentHail();
       }

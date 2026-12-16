@@ -204,7 +204,7 @@ void UI_ShipHullState::render()
       do {
         if (*piVar12 == local_60) {
           ghidra::str::ctor((std::string *)&uStack_a0,local_70);
-          pSVar3 = loadSprite();
+          pSVar3 = loadSprite(*(std::string *)(&uStack_a0));
           *(Sprite **)local_68 = pSVar3;
           (**(code **)(*(int *)pSVar3 + 0x25c))();
           (**(code **)(**(int **)local_68 + 0x244))();
@@ -305,7 +305,7 @@ void UI_ShipHullState::render()
     }
     strUsingArgs((char *)&uStack_a0,"UI_Schematic_%s_selector_%s.png",puVar9,
                  (&PTR_s_bow_005e2f5c)[*(int *)((char *)this + 0x4ec)]);
-    pSVar3 = loadSprite();
+    pSVar3 = loadSprite(*(std::string *)(&uStack_a0));
     *(Sprite **)((char *)this + 0x4e4) = pSVar3;
     iVar5 = *(int *)pSVar3;
     new ((Color3B *)((int)&local_60 + 1)) cocos2d::Color3B(0xff,0xff,0xff);

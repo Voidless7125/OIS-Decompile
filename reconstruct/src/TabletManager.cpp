@@ -1502,7 +1502,7 @@ void TabletManager::performMetaGameAction(MetaGameAction * param_1, CargoHold * 
     // [seh] local_8 = 0;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag();
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffa4), false);
     debugPrint("GAME","Set flag \'%s\'");
     // [seh] ExceptionList = local_10;
     return;
@@ -1514,7 +1514,7 @@ void TabletManager::performMetaGameAction(MetaGameAction * param_1, CargoHold * 
     // [seh] local_8 = 1;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag();
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffa4), false);
     debugPrint("GAME","Unset flag \'%s\'");
     // [seh] ExceptionList = local_10;
     return;
@@ -1522,7 +1522,7 @@ void TabletManager::performMetaGameAction(MetaGameAction * param_1, CargoHold * 
   if (iVar10 == 2) {
     // [seh] ExceptionList = &local_10;
     ghidra::str::assign((std::string *)&stack0xffffffa8,"Transfer",8);
-    (param_3)->addTransaction(extraout_ECX);
+    (param_3)->addTransaction(0, 0, *(std::string *)(&stack0xffffffa8));
     debugPrint("GAME","Gave %d credits to player.");
     // [seh] ExceptionList = local_10;
     return;
@@ -1553,7 +1553,7 @@ LAB_0055c802:
         if (*(int *)(param_1 + 0x20) <= *(int *)(param_3 + 0x1c)) {
           // [seh] ExceptionList = &local_10;
           ghidra::str::assign((std::string *)&stack0xffffffa8,"Transfer",8);
-          (param_3)->addTransaction(extraout_ECX_00);
+          (param_3)->addTransaction(0, 0, *(std::string *)(&stack0xffffffa8));
           debugPrint("GAME","Took %d credits from player.");
           // [seh] ExceptionList = local_10;
           return;
@@ -1689,7 +1689,7 @@ LAB_0055cad9:
           // [seh] local_8 = 4;
           pSVar12 = Singleton<Stats>::getInstance();
           // [seh] local_8 = 0xffffffff;
-          (pSVar12)->setCustomStat();
+          (pSVar12)->setCustomStat(*(std::string *)(&stack0xffffffa8), 0.0f);
           debugPrint("GAME","Set stat %s to %d.");
           // [seh] ExceptionList = local_10;
           return;
@@ -1743,7 +1743,7 @@ LAB_0055cad9:
           // [seh] local_8 = 8;
           pTVar14 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          this_00 = (pTVar14)->getTradeLocation();
+          this_00 = (pTVar14)->getTradeLocation(*(std::string *)(&stack0xffffffa8), false);
           if (this_00 != (TradeLocation *)0x0) {
             (this_00)->resetContracts();
           }

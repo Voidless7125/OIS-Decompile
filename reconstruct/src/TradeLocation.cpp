@@ -1139,13 +1139,13 @@ LAB_0049d300:
     // [seh] local_8 = 0;
     ghidra::str::ctor(abStack_5c,(std::string *)this);
     // [seh] local_8 = 0xffffffff;
-    iVar2 = GameLogic::getPurchaseGoodValueInPlayerContracts();
+    iVar2 = GameLogic::getPurchaseGoodValueInPlayerContracts(*(std::string *)(abStack_44), *(std::string *)(abStack_5c));
   }
   else {
     // [seh] local_8 = 1;
     ghidra::str::ctor(abStack_5c,(std::string *)this);
     // [seh] local_8 = 0xffffffff;
-    iVar2 = GameLogic::getDeliveringGoodValueInPlayerContracts();
+    iVar2 = GameLogic::getDeliveringGoodValueInPlayerContracts(*(std::string *)(abStack_5c), *(std::string *)(abStack_5c));
   }
   if (iVar2 == -1) {
     pGVar3 = (GameData *)0x0;
@@ -1245,13 +1245,13 @@ LAB_0049d490:
     // [seh] local_8 = 0;
     ghidra::str::ctor(abStack_58,(std::string *)this);
     // [seh] local_8 = 0xffffffff;
-    iVar4 = GameLogic::getPurchaseGoodValueInPlayerContracts();
+    iVar4 = GameLogic::getPurchaseGoodValueInPlayerContracts(*(std::string *)(abStack_40), *(std::string *)(abStack_58));
   }
   else {
     // [seh] local_8 = 1;
     ghidra::str::ctor(abStack_58,(std::string *)this);
     // [seh] local_8 = 0xffffffff;
-    iVar4 = GameLogic::getDeliveringGoodValueInPlayerContracts();
+    iVar4 = GameLogic::getDeliveringGoodValueInPlayerContracts(*(std::string *)(abStack_58), *(std::string *)(abStack_58));
   }
   if (iVar4 == -1) {
     pGVar8 = (GameData *)0x0;
@@ -1540,7 +1540,7 @@ LAB_0049d8b6:
   ghidra::str::ctor(abStack_bc,(std::string *)this);
   local_14._0_1_ = 0xff;
   local_14._1_3_ = 0xffffff;
-  iVar4 = GameLogic::getPurchaseGoodValueInPlayerContracts();
+  iVar4 = GameLogic::getPurchaseGoodValueInPlayerContracts(*(std::string *)(&stack0xffffff5c), *(std::string *)(abStack_bc));
   if (iVar4 == -1) {
     local_2c = 0;
     uStack_28 = 0xf;
@@ -2265,7 +2265,7 @@ LAB_0049e6b7:
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_54,(std::string *)this);
   // [seh] local_8 = 0xffffffff;
-  iVar2 = GameLogic::getDeliveringGoodValueInPlayerContracts();
+  iVar2 = GameLogic::getDeliveringGoodValueInPlayerContracts(*(std::string *)(abStack_3c), *(std::string *)(abStack_54));
   if (iVar2 != -1) {
     // [seh] ExceptionList = local_10;
     return true;
@@ -3271,7 +3271,7 @@ LAB_0049f746:
             if (uVar16 != 0) {
               do {
                 local_30 = local_30 + 1;
-                generateShip(local_14,*(ShipSale **)((int)pvVar13 + uVar17 * 4));
+                generateShip(std::string(), std::string(), std::string(), 0, 0, std::string());
                 uVar17 = uVar17 + 1;
               } while (uVar17 < uVar16);
             }

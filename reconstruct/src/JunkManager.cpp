@@ -293,12 +293,12 @@ LAB_004a9215:
 LAB_004a93ad:
                 // [seh] local_8 = (uint)local_8._1_3_ << 8;
                 if (pVVar13 == (Vec2 *)0x0) goto LAB_004a977e;
-                randomPositionWithinRadius();
+                randomPositionWithinRadius(Vec2(), 0.0f);
                 // [seh] local_8 = CONCAT31(local_8._1_3_,2);
                 debugPrint("WORLD","Spawning junk at location %f, %f...");
                 local_2c = (param_1)->addSyntheticObject((uint)(*(int *)local_18 == 0));
                 *(undefined1 **)(local_2c + 100) = &DAT_42f00000;
-                ((GameObject *)(local_2c + 8))->setLocation();
+                ((GameObject *)(local_2c + 8))->setLocation(Vec2());
                 local_20 = 0;
                 iVar5 = *(int *)(local_18 + 0x34);
                 if ((iVar5 == 0) && (*(int *)(local_18 + 0x3c) == 0)) {

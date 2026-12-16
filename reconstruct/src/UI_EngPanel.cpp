@@ -214,7 +214,7 @@ void UI_EngPanel::render()
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff24,(std::string *)local_74)
   ;
-  local_80 = (word *)loadSprite();
+  local_80 = (word *)loadSprite(*(std::string *)(&stack0xffffff24));
   iVar1 = *(int *)this;
   (**(code **)(*(int *)local_80 + 0xb0))();
   (**(code **)(iVar1 + 0xac))();
@@ -247,7 +247,7 @@ void UI_EngPanel::render()
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
             ghidra::str::ctor
                       ((std::string *)&stack0xffffff1c,(std::string *)local_5c);
-            local_80 = (word *)loadSprite();
+            local_80 = (word *)loadSprite(*(std::string *)(&stack0xffffff1c));
             pvVar16 = local_98;
             ppAVar2 = *(AnimationFrames ***)(local_98 + 4);
             local_7c = (AnimationFrames *)local_80;
@@ -363,7 +363,7 @@ LAB_00569759:
               }
             }
             strUsingArgs((char *)&stack0xffffff1c);
-            local_90 = (Ship *)loadSprite();
+            local_90 = (Ship *)loadSprite(*(std::string *)(&stack0xffffff1c));
             // [seh] local_8 = CONCAT31(local_8._1_3_,2);
             if (0xf < local_18) {
               pnVar12 = (nothrow_t *)(local_18 + 1);
@@ -381,17 +381,17 @@ LAB_00569759:
             goto LAB_005697df;
           }
           strUsingArgs((char *)&stack0xffffff1c);
-          local_90 = (Ship *)loadSprite();
+          local_90 = (Ship *)loadSprite(*(std::string *)(&stack0xffffff1c));
 LAB_0056985f:
           ghidra::str::assign((std::string *)&stack0xffffff1c,"`2empty",7);
         }
         else {
           strUsingArgs((char *)&stack0xffffff1c);
-          local_90 = (Ship *)loadSprite();
+          local_90 = (Ship *)loadSprite(*(std::string *)(&stack0xffffff1c));
 LAB_005697df:
           if (piVar13 == (int *)0x0) goto LAB_0056985f;
           strUsingArgs((char *)&stack0xffffff1c);
-          local_7c = (AnimationFrames *)loadSprite();
+          local_7c = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff1c));
           strUsingArgs((char *)&stack0xffffff1c);
         }
         local_78 = (AnimationFrames *)UIText::create();
@@ -767,7 +767,7 @@ void UI_EngPanel::mouseHoverUpdate(float param_2, float param_3)
       }
       strUsingArgs(acStack_44,"%s %s%s",puVar8,
                    (&PTR_s_Unknown_005e2d20)[*(int *)(*(int *)(pSVar6 + 8) + 4)],pcVar4);
-      (*(ScreenInterface **)((char *)this + 0x278))->setToolTip();
+      (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(acStack_44), Color3B());
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -780,7 +780,7 @@ void UI_EngPanel::mouseHoverUpdate(float param_2, float param_3)
     pcVar4 = "%s %s (destroyed)";
   }
   strUsingArgs(acStack_44,pcVar4,piVar7,puVar9);
-  (*(ScreenInterface **)((char *)this + 0x278))->setToolTip();
+  (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(acStack_44), Color3B());
   // [seh] ExceptionList = local_10;
   return;
 }

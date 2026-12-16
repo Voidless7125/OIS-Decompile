@@ -508,9 +508,7 @@ LAB_005866c7:
             }
             auVar15 = ZEXT416((uint)(float)((double)*(float *)(this_00 + 0x108) +
                                            *(double *)(this_00 + 0x18)));
-            (pSVar1)->trueAngleToPosition((float)((double)*(float *)(this_00 + 0x104) +
-                                     *(double *)(this_00 + 0x10)),
-                       (float)((double)*(float *)(this_00 + 0x108) + *(double *)(this_00 + 0x18)));
+            (pSVar1)->trueAngleToPosition(Vec2());
             dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar1 + 0x120);
             if (dVar14 < 0.0) {
               dVar14 = dVar14 + 360.0;
@@ -788,9 +786,7 @@ LAB_005866c7:
             pSVar1 = local_d8;
             auVar15 = ZEXT416((uint)(float)((double)*(float *)(this_00 + 0x108) +
                                            *(double *)(this_00 + 0x18)));
-            (local_d8)->trueAngleToPosition((float)((double)*(float *)(this_00 + 0x104) +
-                                       *(double *)(this_00 + 0x10)),
-                       (float)((double)*(float *)(this_00 + 0x108) + *(double *)(this_00 + 0x18)));
+            (local_d8)->trueAngleToPosition(Vec2());
             dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar1 + 0x120);
             if (dVar14 < 0.0) {
               dVar14 = dVar14 + 360.0;

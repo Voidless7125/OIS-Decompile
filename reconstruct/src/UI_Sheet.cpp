@@ -127,7 +127,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   local_84[0] = (std::string)0x0;
   uStack_90 = 0x58a190;
   ghidra::str::assign(local_84,"cols",4);
-  ((Widget *)((char *)this + 0x290))->getOption();
+  ((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_84));
   local_3d = (std::string)ghidra::lib::_Traits_equal___x28_x29("",0,pcVar8,(uint)unaff_EDI);
   if (0xf < local_28) {
     pnVar16 = (nothrow_t *)(local_28 + 1);
@@ -146,7 +146,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
     uStack_90 = 0x58a220;
     local_84[0] = local_3d;
     ghidra::str::assign(local_84,"cols",4);
-    pcVar9 = (char *)((Widget *)((char *)this + 0x290))->getOption();
+    pcVar9 = (char *)((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_84));
     if (0xf < *(uint *)(pcVar9 + 0x14)) {
       pcVar9 = *(char **)pcVar9;
     }
@@ -173,12 +173,12 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   local_84[0] = (std::string)0x0;
   uStack_90 = 0x58a2ba;
   ghidra::str::assign(local_84,"titles",6);
-  bVar7 = ((Widget *)((char *)this + 0x290))->hasOption();
+  bVar7 = ((Widget *)((char *)this + 0x290))->hasOption(*(std::string *)(local_84));
   if (bVar7) {
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"titles",6);
-    ((Widget *)((char *)this + 0x290))->getOption(local_84);
-    pvVar11 = (ghidra::vector *)splitStringBy();
+    ((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_9c));
+    pvVar11 = (ghidra::vector *)splitStringBy(*(std::string *)(local_9c), 0);
     if ((ghidra::vector *)((char *)this + 0x480) != pvVar11) {
       ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0x480));
       *(undefined4 *)((char *)this + 0x480) = *(undefined4 *)pvVar11;
@@ -194,12 +194,12 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   local_84[0] = (std::string)0x0;
   uStack_90 = 0x58a383;
   ghidra::str::assign(local_84,"widths",6);
-  bVar7 = ((Widget *)((char *)this + 0x290))->hasOption();
+  bVar7 = ((Widget *)((char *)this + 0x290))->hasOption(*(std::string *)(local_84));
   if (bVar7) {
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"widths",6);
-    ((Widget *)((char *)this + 0x290))->getOption(local_84);
-    splitStringBy();
+    ((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_9c));
+    splitStringBy(*(std::string *)(local_9c), 0);
     local_14._0_1_ = 8;
     local_50 = 0;
     if (0 < *(int *)((char *)this + 0x43c)) {
@@ -250,13 +250,13 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   local_84[0] = (std::string)0x0;
   uStack_90 = 0x58a4ed;
   ghidra::str::assign(local_84,"selecttext",10);
-  bVar7 = ((Widget *)((char *)this + 0x290))->hasOption();
+  bVar7 = ((Widget *)((char *)this + 0x290))->hasOption(*(std::string *)(local_84));
   if (bVar7) {
     ((char *)this)[0x455] = (byte)0x1;
     local_84[0] = (std::string)0x0;
     uStack_90 = 0x58a52b;
     ghidra::str::assign(local_84,"selecttext",10);
-    pwVar12 = (word *)((Widget *)((char *)this + 0x290))->getOption();
+    pwVar12 = (word *)((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_84));
     if ((word *)((char *)this + 0x458) != pwVar12) {
       // [mislabelled-dtor] word::~word((word *)((char *)this + 0x458));
       uVar4 = *(undefined4 *)(pwVar12 + 4);
@@ -288,12 +288,12 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   local_84[0] = (std::string)0x0;
   uStack_90 = 0x58a5cd;
   ghidra::str::assign(local_84,"input",5);
-  bVar7 = ((Widget *)((char *)this + 0x290))->hasOption();
+  bVar7 = ((Widget *)((char *)this + 0x290))->hasOption(*(std::string *)(local_84));
   if (bVar7) {
     local_84[0] = (std::string)0x0;
     uStack_90 = 0x58a5fe;
     ghidra::str::assign(local_84,"input",5);
-    ((Widget *)((char *)this + 0x290))->getOption();
+    ((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_84));
     local_3d = (std::string)ghidra::lib::_Traits_equal___x28_x29("keymapping",10,pcVar8,(uint)unaff_EDI);
     if (0xf < local_28) {
       pnVar16 = (nothrow_t *)(local_28 + 1);
@@ -628,7 +628,7 @@ void UI_Sheet::render()
       }
       if (((((char *)this_)[0x454] != (byte)0x0) && (iVar15 == 0)) || ((bool)local_61 != false)) {
         ghidra::str::assign((std::string *)&stack0xffffff1c,"white.png",9);
-        pSVar6 = loadSprite();
+        pSVar6 = loadSprite(*(std::string *)(&stack0xffffff1c));
         iVar15 = *(int *)pSVar6;
         local_60 = (AnimationFrames *)pSVar6;
         if (local_61 == '\0') {

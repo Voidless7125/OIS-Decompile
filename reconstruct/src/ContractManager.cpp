@@ -129,7 +129,7 @@ Contract * ContractManager::generateContract()
   // [seh] local_8._0_1_ = 2;
   ghidra::lib::vector__vector(avStack_50,(ghidra::vector *)&stack0x00000008);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-  pCVar4 = getRandomContractClassForLocation();
+  pCVar4 = getRandomContractClassForLocation(0, *(std::string *)(abStack_44), std::vector<std::string>());
   if (pCVar4 == (ContractClass *)0x0) {
     this_ = (std::string *)0x0;
   }

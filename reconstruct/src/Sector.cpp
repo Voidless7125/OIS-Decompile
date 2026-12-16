@@ -394,7 +394,7 @@ void Sector::removeWeapon(Weapon * param_1)
       pWVar2 = param_1;
       pNVar1 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pNVar1)->removeWeapon(pWVar2);
+      (pNVar1)->removeWeapon(*(std::string *)(abStack_38), pWVar2);
       this_00 = *(Ship **)(param_1 + 0x39c);
     }
     uStack_28 = 0x5212f0;
@@ -894,8 +894,7 @@ LAB_00521c5a:
       iVar5 = *(int *)((char *)this + 0x84);
     } while (uVar7 < (uint)(*(int *)((char *)this + 0x88) - iVar5 >> 2));
     if (iVar6 != 0) {
-      fVar8 = angleInDegreesFrom(param_2,param_3,(float)*(double *)(iVar6 + 0x20),
-                                 (float)*(double *)(iVar6 + 0x28),uVar4);
+      fVar8 = angleInDegreesFrom(Vec2(), Vec2());
       // [seh] ExceptionList = local_10;
       return fVar8;
     }

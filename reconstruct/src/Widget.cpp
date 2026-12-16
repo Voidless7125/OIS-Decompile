@@ -509,7 +509,7 @@ void Widget::unpackExistFunction(std::string hg_pdb_p0)
   // [seh] local_8 = 0;
   local_14 = puVar1;
   ghidra::str::ctor(abStack_70,(std::string *)&param_2);
-  splitStringBy();
+  splitStringBy(*(std::string *)(abStack_70), 0);
   // [seh] local_8._0_1_ = 1;
   iVar3 = (local_48 - (int)local_4c) / 0x18;
   if (iVar3 == 1) {
@@ -618,7 +618,7 @@ void Widget::unpackOptions(std::vector<std::string, class std::allocator<std::st
     local_18 = param_5 * 0x18;
     do {
       ghidra::str::ctor(abStack_54,(std::string *)(local_18 + param_2));
-      splitStringBy();
+      splitStringBy(*(std::string *)(abStack_54), 0);
       // [seh] local_8._0_1_ = 1;
       iVar4 = (local_28 - (int)local_2c) / 0x18;
       if (iVar4 == 2) {

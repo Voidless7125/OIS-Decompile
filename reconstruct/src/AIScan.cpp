@@ -269,7 +269,7 @@ void AIScan::runLogic(float param_1)
       Singleton<Stats>::instance = (Stats *)new ((void *)(local_54)) Stats();
     }
     // [seh] local_8 = 0xffffffff;
-    (Singleton<Stats>::instance)->addStat();
+    (Singleton<Stats>::instance)->addStat(*(std::string *)(local_88), 0);
     local_50 = (SpaceStation *)&stack0xffffff74;
     pGStack_98 = (Good *)0x50039e;
     ghidra::str::assign((std::string *)&stack0xffffff74,"",0);
@@ -280,7 +280,7 @@ void AIScan::runLogic(float param_1)
     // [seh] local_8 = CONCAT31(local_8._1_3_,5);
     ghidra::str::assign((std::string *)&stack0xffffff44,"play",4);
     // [seh] local_8 = 0xffffffff;
-    Analytics::logEvent();
+    Analytics::logEvent(*(std::string *)(&stack0xffffff74), *(std::string *)(&stack0xffffff5c), *(std::string *)(&stack0xffffff44), 0.0f);
     iVar3 = *(int *)((char *)this + 0x34);
   }
   local_46 = '\0';
@@ -314,7 +314,7 @@ void AIScan::runLogic(float param_1)
       ghidra::str::ctor
                 ((std::string *)&local_a0,(std::string *)(*(int *)((char *)this + 0x24) + 0x238));
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-      (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage();
+      (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(0, *(std::string *)(local_88), *(std::string *)(&local_a0));
       goto LAB_00500955;
     }
 LAB_00500c0e:
@@ -347,7 +347,7 @@ LAB_00500c0e:
     ghidra::str::ctor
               ((std::string *)&local_a0,(std::string *)(*(int *)((char *)this + 0x24) + 0x238));
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-    (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage();
+    (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(0, *(std::string *)(local_88), *(std::string *)(&local_a0));
     iVar3 = *(int *)((char *)this + 0x34);
     if (*(char *)(iVar3 + 0x234) != '\0') {
       uStack_80 = 0x500cf5;
@@ -363,7 +363,7 @@ LAB_00500c0e:
     local_88[0] = (std::string)0x0;
     ghidra::str::assign
               (local_88,"Scanned vessel and found nothing. Moving on with my patrol.",0x3b);
-    Ship::log();
+    Ship::log(*(std::string *)(local_88));
   }
   else {
     if (local_45 == '\0') {
@@ -432,7 +432,7 @@ LAB_0050085a:
     ghidra::str::ctor
               ((std::string *)&local_a0,(std::string *)(*(int *)((char *)this + 0x24) + 0x238));
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-    (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage();
+    (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(0, *(std::string *)(local_88), *(std::string *)(&local_a0));
     local_4c = (Faction *)0x0;
     ghidra::str::ctor
               (local_88,(std::string *)(*(int *)(*(int *)((char *)this + 0x24) + 0x24) + 0xf0));
@@ -460,7 +460,7 @@ LAB_0050085a:
         Singleton<Stats>::instance = (Stats *)new ((void *)(local_54)) Stats();
       }
       // [seh] local_8._0_1_ = 6;
-      (Singleton<Stats>::instance)->addStat();
+      (Singleton<Stats>::instance)->addStat(*(std::string *)(local_88), 0);
       local_50 = (SpaceStation *)&stack0xffffff74;
       pGStack_98 = (Good *)0x5006f8;
       ghidra::str::assign((std::string *)&stack0xffffff74,"",0);
@@ -471,7 +471,7 @@ LAB_0050085a:
       // [seh] local_8._0_1_ = 0xd;
       ghidra::str::assign((std::string *)&stack0xffffff44,"play",4);
       // [seh] local_8._0_1_ = 6;
-      Analytics::logEvent();
+      Analytics::logEvent(*(std::string *)(&stack0xffffff74), *(std::string *)(&stack0xffffff5c), *(std::string *)(&stack0xffffff44), 0.0f);
       local_54 = (Stats *)(local_4c + 0x20);
       if (0xf < *(uint *)(local_4c + 0x34)) {
         local_54 = *(Stats **)local_54;
@@ -500,7 +500,7 @@ LAB_0050085a:
       // [seh] local_8._0_1_ = 0x10;
       pEVar6 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-      (pEVar6)->addCustomEmail();
+      (pEVar6)->addCustomEmail(std::string(), *(std::string *)(&local_a0), *(std::string *)(aSStack_b8));
       iVar3 = *(int *)((char *)this + 0x34);
     }
     local_5c = local_88;
@@ -512,7 +512,7 @@ LAB_0050085a:
     local_88[0] = (std::string)0x0;
     ghidra::str::assign
               (local_88,"Scanned vessel and found no IFF on. Moving on with my patrol.",0x3d);
-    Ship::log();
+    Ship::log(*(std::string *)(local_88));
 LAB_00500955:
     if (local_45 != '\0') {
       local_4c = (Faction *)0x0;
@@ -554,7 +554,7 @@ LAB_00500955:
           Singleton<Stats>::instance = (Stats *)new ((void *)((Stats *)local_50)) Stats();
         }
         // [seh] local_8._0_1_ = 6;
-        (Singleton<Stats>::instance)->addStat();
+        (Singleton<Stats>::instance)->addStat(*(std::string *)(local_88), 0);
         local_5c = &stack0xffffff74;
         pGStack_98 = (Good *)0x500a92;
         ghidra::str::assign((std::string *)&stack0xffffff74,"",0);
@@ -565,7 +565,7 @@ LAB_00500955:
         // [seh] local_8._0_1_ = 0x15;
         ghidra::str::assign((std::string *)&stack0xffffff44,"play",4);
         // [seh] local_8._0_1_ = 6;
-        Analytics::logEvent();
+        Analytics::logEvent(*(std::string *)(&stack0xffffff74), *(std::string *)(&stack0xffffff5c), *(std::string *)(&stack0xffffff44), 0.0f);
         local_54 = (Stats *)(local_4c + 0x20);
         if (0xf < *(uint *)(local_4c + 0x34)) {
           local_54 = *(Stats **)local_54;
@@ -594,7 +594,7 @@ LAB_00500955:
         // [seh] local_8._0_1_ = 0x18;
         pEVar6 = ghidra::any_singleton();
         // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-        (pEVar6)->addCustomEmail();
+        (pEVar6)->addCustomEmail(std::string(), *(std::string *)(&local_a0), *(std::string *)(aSStack_b8));
         iVar3 = *(int *)((char *)this + 0x34);
       }
       local_5c = local_88;
@@ -606,7 +606,7 @@ LAB_00500955:
       local_88[0] = (std::string)0x0;
       ghidra::str::assign
                 (local_88,"Scanned vessel and found contraband. Moving on with my patrol.",0x3e);
-      Ship::log();
+      Ship::log(*(std::string *)(local_88));
     }
     if ((local_46 == '\0') && (local_45 == '\0')) goto LAB_00500c0e;
   }
@@ -667,7 +667,7 @@ void AIScan::enterState()
   uStack_84 = 0x500e0d;
   ghidra::str::assign
             ((std::string *)&stack0xffffff88,"Entering scan mode to scan vessel %s.",0x25);
-  Ship::log();
+  Ship::log(*(std::string *)(&stack0xffffff88));
   local_1c = 0xf00000000;
   local_2c = (void *)((uint)local_2c & 0xffffff00);
   // [seh] local_8 = 0;
@@ -734,7 +734,7 @@ LAB_00500f53:
   // [seh] local_8._0_1_ = 1;
   ghidra::str::ctor(abStack_8c,(std::string *)(*(int *)((char *)this + 0x24) + 0x238));
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(1);
+  (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(1, *(std::string *)(abStack_74), *(std::string *)(abStack_8c));
   this_00 = *(LogSystem **)((char *)this + 0x34);
   if (((byte *)this_00)[0x234] != (byte)0x0) {
     uStack_6c = 0x500fe7;

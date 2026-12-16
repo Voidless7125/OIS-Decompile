@@ -30,7 +30,7 @@ void UI_DockVisualisation::render()
   pSStack_10 = (Sprite *)0xf;
   abStack_24[0] = (std::string)0x0;
   ghidra::str::assign(abStack_24,"DockingReticule.png",0x13);
-  pSStack_10 = loadSprite();
+  pSStack_10 = loadSprite(*(std::string *)(abStack_24));
   *(Sprite **)((char *)this + 0x428) = pSStack_10;
   uStack_14 = 0x56902a;
   (**(code **)(*(int *)this + 0x10c))();

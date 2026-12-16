@@ -208,7 +208,7 @@ void Faction::getAccess()
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
   }
   local_14 = 0xffffffff;
-  (Singleton<Stats>::instance)->addStat();
+  (Singleton<Stats>::instance)->addStat(*(std::string *)(local_8c), 0);
   uStack_9c = 0x4a02ee;
   ghidra::str::assign((std::string *)&stack0xffffff70,"",0);
   local_14 = 2;
@@ -217,7 +217,7 @@ void Faction::getAccess()
   local_14 = CONCAT31(local_14._1_3_,3);
   ghidra::str::assign((std::string *)&stack0xffffff40,"commerce",8);
   local_14 = 0xffffffff;
-  Analytics::logEvent();
+  Analytics::logEvent(*(std::string *)(&stack0xffffff70), *(std::string *)(&stack0xffffff58), *(std::string *)(&stack0xffffff40), 0.0f);
   *(undefined4 *)((char *)this + 0xd8) = **(undefined4 **)((char *)this + 0x80);
   ((char *)this)[0xe0] = (byte)0x1;
   *(undefined4 *)((char *)this + 0xdc) = 0xffffffff;
@@ -272,7 +272,7 @@ void Faction::getAccess()
     local_14._0_1_ = 7;
     pEVar5 = ghidra::any_singleton();
     local_14 = CONCAT31(local_14._1_3_,4);
-    (pEVar5)->addCustomEmail();
+    (pEVar5)->addCustomEmail(*(std::string *)(local_8c), *(std::string *)(local_a4), *(std::string *)(abStack_bc));
     if (0xf < local_2c._4_4_) {
       pnVar7 = (nothrow_t *)(local_2c._4_4_ + 1);
       pvVar6 = local_3c;
@@ -474,7 +474,7 @@ LAB_004a070a:
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
       pEVar2 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pEVar2)->addCustomEmail();
+      (pEVar2)->addCustomEmail(*(std::string *)(abStack_80), *(std::string *)(local_98), *(std::string *)(abStack_b0));
       *(undefined4 *)((char *)this + 0xdc) = 0xffffffff;
       iVar5 = **(int **)((char *)this + 0x80);
       *(int *)((char *)this + 0xd8) = iVar5;
@@ -520,7 +520,7 @@ LAB_004a082b:
         // [seh] local_8 = CONCAT31(local_8._1_3_,9);
         pEVar2 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        (pEVar2)->addCustomEmail();
+        (pEVar2)->addCustomEmail(*(std::string *)(abStack_80), *(std::string *)(local_98), *(std::string *)(abStack_b0));
       }
       goto LAB_004a0a60;
     }
@@ -561,7 +561,7 @@ LAB_004a082b:
     // [seh] local_8._0_1_ = 6;
     pEVar2 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-    (pEVar2)->addCustomEmail();
+    (pEVar2)->addCustomEmail(*(std::string *)(abStack_80), *(std::string *)(local_98), *(std::string *)(abStack_b0));
     if (0xf < local_1c) {
       pnVar9 = (nothrow_t *)(local_1c + 1);
       pvVar6 = local_30[0];
@@ -761,7 +761,7 @@ void Faction::repay(int param_1)
   }
   pEVar5 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pEVar5)->addCustomEmail();
+  (pEVar5)->addCustomEmail(std::string(), *(std::string *)(local_54), *(std::string *)(abStack_6c));
   // [seh] ExceptionList = local_10;
   return;
 }

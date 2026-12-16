@@ -543,7 +543,7 @@ void Screen_PC::renderBottomLine()
     new (local_7) cocos2d::Color3B(0x80,0x80,'\0');
     local_2c[0] = (std::string)0x0;
     ghidra::str::assign(local_2c,"`%Press `$D`%EL again to delete email",0x25);
-    (*(TextEngine **)((char *)this + 0x2c))->setBottomText();
+    (*(TextEngine **)((char *)this + 0x2c))->setBottomText(*(std::string *)(local_2c), Color3B());
     return;
   }
   if (*(int *)(*(int *)((char *)this + 0x2c) + 100) == 0) {
@@ -554,7 +554,7 @@ void Screen_PC::renderBottomLine()
       puVar1 = (undefined4 *)*puVar1;
     }
     strUsingArgs((char *)local_2c,"CMD> `%%%s%c",puVar1,3);
-    (*(TextEngine **)((char *)this + 0x2c))->setBottomText();
+    (*(TextEngine **)((char *)this + 0x2c))->setBottomText(*(std::string *)(local_2c), Color3B());
   }
   return;
 }
@@ -633,7 +633,7 @@ void Screen_PC::executeCommand(char * param_2)
   pTVar10 = *(TextEngine **)((char *)this + 0x2c);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(local_80,(std::string *)local_2c);
-  (pTVar10)->addLineWithWrap(*(undefined4 *)(pTVar10 + 0x20));
+  (pTVar10)->addLineWithWrap(*(std::string *)(local_80), 0);
   // [seh] local_8._0_1_ = 2;
   pTVar10 = extraout_ECX;
   if (0xf < local_18) {
@@ -659,7 +659,7 @@ LAB_00547ee6:
   pTVar10 = *(TextEngine **)((char *)this + 0x2c);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor(local_80,(std::string *)local_2c);
-  (pTVar10)->addLineWithWrap(*(undefined4 *)(pTVar10 + 0x20));
+  (pTVar10)->addLineWithWrap(*(std::string *)(local_80), 0);
   // [seh] local_8._0_1_ = 2;
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
@@ -787,7 +787,7 @@ LAB_00548186:
     pTVar10 = *(TextEngine **)((char *)this + 0x2c);
     // [seh] local_8._0_1_ = 7;
     ghidra::str::ctor(local_80,(std::string *)local_2c);
-    (pTVar10)->addLineWithWrap(*(undefined4 *)(pTVar10 + 0x20));
+    (pTVar10)->addLineWithWrap(*(std::string *)(local_80), 0);
     // [seh] local_8._0_1_ = 2;
     uVar3 = (undefined1)local_8;
     // [seh] local_8._0_1_ = 2;
@@ -1023,11 +1023,11 @@ void Screen_PC::cmd_VIEW(bool hg_pdb_p0, std::vector<std::string, class std::all
   }
   iVar7 = param_4 - (int)param_3 >> 0x1f;
   if ((param_4 - (int)param_3) / 0x18 + iVar7 == iVar7) {
-    cmd_VIEW(this);
+    cmd_VIEW(false, std::vector<std::string>());
     goto LAB_00548daa;
   }
   ghidra::str::ctor((std::string *)&stack0xffffff6c,param_3);
-  splitStringBy();
+  splitStringBy(*(std::string *)(&stack0xffffff6c), 0);
   // [seh] local_8 = 1;
   local_54 = local_64;
   if (0xf < *(uint *)(local_64 + 0x14)) {
@@ -1128,7 +1128,7 @@ LAB_00548a01:
                        (std::string *)
                        (*(int *)(*(int *)(*(int *)((char *)this + 0x40) + 0x74) + local_58 * 4) + 0x1c));
             // [seh] local_8 = 4;
-            (*(TextEngine **)((char *)this + 0x2c))->showDocument();
+            (*(TextEngine **)((char *)this + 0x2c))->showDocument(*(std::string *)(abStack_bc), *(std::string *)(abStack_d4), std::function<void __cdecl(void)>());
             // [seh] local_8 = 3;
             *(undefined4 *)(*(int *)((char *)this + 0x40) + 8) = 3;
             pbVar6 = local_64;
@@ -1344,11 +1344,11 @@ void Screen_PC::cmd_DEL(bool hg_pdb_p0, std::vector<std::string, class std::allo
       uStack_68 = 1;
       local_64 = (char *)0x0;
       uStack_6c = 0x548e79;
-      cmd_DEL(this);
+      cmd_DEL(false, std::vector<std::string>());
     }
     else {
       ghidra::str::ctor(local_70,param_3);
-      splitStringBy();
+      splitStringBy(*(std::string *)(local_70), 0);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       local_64 = local_30[0];
       if (0xf < *(uint *)(local_30[0] + 0x14)) {

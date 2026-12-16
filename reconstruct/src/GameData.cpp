@@ -100,7 +100,7 @@ GameData::GameData()
     *(undefined4 *)(pBVar1 + 8) = 0;
   }
   // [seh] local_8 = 0x12;
-  pBVar2 = (pBVar1)->openAccount();
+  pBVar2 = (pBVar1)->openAccount(std::string(), 0);
   *(BankAccount **)((char *)this + 0x124) = pBVar2;
   *(undefined4 *)((char *)this + 0x128) = 0;
   puVar3 = (undefined4 *)operator_new(0x2c);
@@ -841,7 +841,7 @@ Room * GameData::getRoom(std::string hg_pdb_p0, int hg_pdb_p1)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_34,(std::string *)&param_2);
-  this_ = getStructure(pGVar1,0);
+  this_ = getStructure(*(std::string *)(abStack_34), pGVar1);
   if (this_ == (Structure *)0x0) {
     debugPrint("ERROR","Error: invalid structure \'%s\'");
     uStack_30 = 0x4a7774;
@@ -1117,7 +1117,7 @@ void GameData::setUniqueObjects(std::string hg_pdb_p0, int hg_pdb_p1, bool hg_pd
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_44,(std::string *)&param_4);
-  pSVar2 = getStructure(pGVar1,0);
+  pSVar2 = getStructure(*(std::string *)(abStack_44), pGVar1);
   local_14 = 0;
   iVar5 = *(int *)(pSVar2 + 0x18);
   if (*(int *)(pSVar2 + 0x1c) - iVar5 >> 2 != 0) {

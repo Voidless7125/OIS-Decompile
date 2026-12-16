@@ -842,7 +842,7 @@ void Contract::performContractCompletion()
       local_14 = 0;
       pFVar1 = ghidra::any_singleton();
       local_14 = 0xffffffff;
-      (pFVar1)->setFlag();
+      (pFVar1)->setFlag(*(std::string *)(&stack0xffffff70), false);
       local_5c = local_5c + 1;
       local_58 = (Faction *)((int)local_58 + 0x18);
       iVar8 = *(int *)((char *)this + 0x54);
@@ -850,7 +850,7 @@ void Contract::performContractCompletion()
   }
   if (0 < *(int *)((char *)this + 0x50)) {
     ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Bonus",0xe);
-    (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
+    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
     local_60 = *(int *)((char *)this + 0x50);
     (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
     iVar8 = *(int *)((char *)this + 0x54);
@@ -892,7 +892,7 @@ void Contract::performContractCompletion()
     if (*(int *)(iVar8 + 0x44) <= iVar4) {
       local_60 = local_60 + iVar5;
       ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Time Bonus",0x13);
-      (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
+      (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
       (this_02)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
     }
   }
@@ -982,7 +982,7 @@ LAB_00483c91:
     *(undefined4 *)(pEVar3 + 0x28) = 0;
   }
   local_14._0_1_ = 2;
-  (pEVar3)->addCustomEmail();
+  (pEVar3)->addCustomEmail(std::string(), std::string(), std::string());
   (this_03)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000001)
   ;
   debugPrint("GAME","Contract completed; flags and rewards set/given.");
@@ -994,7 +994,7 @@ LAB_00483c91:
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
   }
   local_14._0_1_ = 2;
-  (Singleton<Stats>::instance)->addStat();
+  (Singleton<Stats>::instance)->addStat(*(std::string *)(&stack0xffffff74), 0);
   uStack_9c = 0x483e0a;
   ghidra::str::assign((std::string *)&stack0xffffff70,"",0);
   local_14._0_1_ = 8;
@@ -1003,7 +1003,7 @@ LAB_00483c91:
   local_14._0_1_ = 9;
   ghidra::str::assign((std::string *)&stack0xffffff40,"commerce",8);
   local_14 = CONCAT31(local_14._1_3_,2);
-  Analytics::logEvent();
+  Analytics::logEvent(*(std::string *)(&stack0xffffff70), *(std::string *)(&stack0xffffff58), *(std::string *)(&stack0xffffff40), 0.0f);
   if (0xf < local_2c._4_4_) {
     pnVar7 = (nothrow_t *)(local_2c._4_4_ + 1);
     pvVar6 = local_3c;
@@ -1068,7 +1068,7 @@ void Contract::performContractFailure()
       // [seh] local_8 = 0;
       pFVar1 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar1)->setFlag();
+      (pFVar1)->setFlag(*(std::string *)(&stack0xffffffb8), false);
       iVar5 = *(int *)((char *)this + 0x54);
       local_14 = local_14 + 1;
       iVar4 = iVar4 + 0x18;
@@ -1124,7 +1124,7 @@ void Contract::performContractFailure()
     *(undefined4 *)(pEVar2 + 0x28) = 0;
   }
   // [seh] local_8 = 0xffffffff;
-  (pEVar2)->addCustomEmail();
+  (pEVar2)->addCustomEmail(std::string(), std::string(), std::string());
   (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000002)
   ;
   local_44 = 0x484151;
@@ -1138,7 +1138,7 @@ void Contract::performContractFailure()
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
   }
   // [seh] local_8 = 0xffffffff;
-  (Singleton<Stats>::instance)->addStat();
+  (Singleton<Stats>::instance)->addStat(*(std::string *)(&local_44), 0);
   // [seh] ExceptionList = local_10;
   return;
 }

@@ -613,7 +613,7 @@ void TextEngine::renderDocument()
                 ((std::string *)local_3c,(std::string *)(*(int *)((char *)this + 0xb0) + local_18));
       // [seh] local_8 = 0;
       ghidra::str::ctor(abStack_64,(std::string *)local_3c);
-      addLineWithWrap(this,*(undefined4 *)((char *)this + 0x20));
+      addLineWithWrap(*(std::string *)(abStack_64), 0);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_28) {
         pnVar3 = (nothrow_t *)(local_28 + 1);
@@ -773,7 +773,7 @@ void TextEngine::renderDocumentFooter()
   }
   new (local_57) cocos2d::Color3B('\0','\0',0x80);
   ghidra::str::ctor(abStack_88,(std::string *)&local_54);
-  setBottomText(this);
+  setBottomText(*(std::string *)(abStack_88), Color3B());
   if (0xf < local_44._4_4_) {
     pnVar6 = (nothrow_t *)(local_44._4_4_ + 1);
     pvVar5 = local_54;
@@ -855,7 +855,7 @@ void TextEngine::renderList()
   // [seh] local_8 = 0;
   new ((Color3B *)((int)&local_30 + 1)) cocos2d::Color3B(0x80,'\0',0x80);
   ghidra::str::ctor(abStack_60,(std::string *)local_2c);
-  setBottomText(this);
+  setBottomText(*(std::string *)(abStack_60), Color3B());
   // [seh] local_8 = 0xffffffff;
   if (0xf < local_18) {
     pnVar4 = (nothrow_t *)(local_18 + 1);
@@ -995,7 +995,7 @@ void TextEngine::render()
   if (((char *)this)[0x28] != (byte)0x0) {
     ghidra::str::ctor
               ((std::string *)&uStack_34,(std::string *)((char *)this + 0x2c));
-    (*(TextField **)this)->setText(extraout_ECX, 0);
+    (*(TextField **)this)->setText(*(std::string *)(&uStack_34), false, false);
     iStack_20 = extraout_ECX_00;
   }
   iStack_24 = *(int *)((char *)this + 0x20) + -1;
@@ -1003,18 +1003,18 @@ void TextEngine::render()
   iStack_28 = 0;
   local_2e = ((char *)this)[0x5e];
   uStack_34 = 0x42d500;
-  (*(TextField **)this)->paintBackground();
+  (*(TextField **)this)->paintBackground(Color3B(), 0, 0, 0, 0);
   if (((char *)this)[0x29] != (byte)0x0) {
     ghidra::str::ctor
               ((std::string *)&uStack_34,(std::string *)((char *)this + 0x44));
-    (*(TextField **)this)->setText(extraout_ECX_01, iVar6);
+    (*(TextField **)this)->setText(*(std::string *)(&uStack_34), extraout_ECX_01, iVar6);
   }
   iStack_24 = *(int *)((char *)this + 0x20) + -1;
   local_30 = *(undefined2 *)((char *)this + 0x5f);
   local_2e = ((char *)this)[0x61];
   uStack_34 = 0x42d53d;
   iStack_28 = iVar6;
-  (*(TextField **)this)->paintBackground();
+  (*(TextField **)this)->paintBackground(Color3B(), 0, 0, 0, 0);
   uVar8 = 0;
   if (0 < iVar6) {
     do {
@@ -1028,7 +1028,7 @@ void TextEngine::render()
         ghidra::str::ctor
                   ((std::string *)&uStack_34,
                    (std::string *)(iVar5 + ((uVar1 - uVar8) + -1) * 0x18));
-        (*(TextField **)this)->setText(extraout_ECX_02, iVar6 - uVar7);
+        (*(TextField **)this)->setText(*(std::string *)(&uStack_34), extraout_ECX_02, iVar6 - uVar7);
       }
       uVar8 = uVar8 + 1;
     } while ((int)uVar8 < iVar6);
@@ -1776,7 +1776,7 @@ void TextEngine::addLine(std::string hg_pdb_p0)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_34,(std::string *)&param_2);
-  addLineWithWrap(this,*(undefined4 *)((char *)this + 0x20));
+  addLineWithWrap(*(std::string *)(abStack_34), 0);
   if (0xf < in_stack_00000018) {
     pnVar2 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar1 = param_2;

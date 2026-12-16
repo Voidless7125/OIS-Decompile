@@ -76,13 +76,13 @@ void MenuManager::resetGame()
     // [seh] local_8 = 0;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag();
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     local_34 = 0;
     ghidra::str::assign((std::string *)&stack0xffffffbc,"owi_tutorialnpcsdisabled",0x18);
     // [seh] local_8 = 1;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag();
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     this_03 = extraout_ECX_00;
   }
   (this_03)->initialiseClient(false);
@@ -133,28 +133,28 @@ LAB_0052c28a:
     // [seh] local_8 = 2;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag();
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     local_34 = 0;
     ghidra::str::assign((std::string *)&stack0xffffffbc,"owi_lesliegarbutconv1done",0x19)
     ;
     // [seh] local_8 = 3;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag();
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     local_34 = 0;
     ghidra::str::assign((std::string *)&stack0xffffffbc,"owi_lesliegarbutconv2done",0x19)
     ;
     // [seh] local_8 = 4;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag();
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     local_34 = 0;
     ghidra::str::assign((std::string *)&stack0xffffffbc,"owi_lesliegarbutconv3done",0x19)
     ;
     // [seh] local_8 = 5;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag();
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffbc), false);
   }
   if ((((byte *)g_gameLogic)[0x119] != (byte)0x0) && (((byte *)g_gameLogic)[0x11b] == (byte)0x0)) {
     local_40[0] = (std::string)0x0;

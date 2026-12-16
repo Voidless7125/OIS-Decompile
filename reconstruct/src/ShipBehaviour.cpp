@@ -623,7 +623,7 @@ void ShipBehaviour::detectWeaponLaunch(Ship * param_1, Weapon * param_2)
     // [seh] local_8 = 2;
     pAVar3 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pAVar3)->reportBelligerant();
+    (pAVar3)->reportBelligerant(*(std::string *)(abStack_ac), false);
     this_01 = (*(Ship **)((char *)this + 0x6c))->getSensorDataForShipID(*(int *)(param_1 + 0x250));
     local_34 = 0;
     local_30 = 0xf;
@@ -703,7 +703,7 @@ void ShipBehaviour::detectWeaponLaunch(Ship * param_1, Weapon * param_2)
     ghidra::str::ctor
               (abStack_c4,(std::string *)(*(int *)((char *)this + 0x6c) + 0x238));
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-    (*(ShipChatter **)((char *)this + 0x3c))->addMessage(3);
+    (*(ShipChatter **)((char *)this + 0x3c))->addMessage(3, *(std::string *)(abStack_ac), *(std::string *)(abStack_c4));
     this_00 = *(LogSystem **)(this_01 + 0x130);
     if ((this_00 != (LogSystem *)0x0) && (((byte *)this_00)[0x234] != (byte)0x0)) {
       uStack_a4 = 0x503783;
@@ -714,7 +714,7 @@ void ShipBehaviour::detectWeaponLaunch(Ship * param_1, Weapon * param_2)
       uStack_bc = 0x5037bf;
       ghidra::str::assign
                 ((std::string *)&stack0xffffff50,"Engaging a belligerant, the %s",0x1e);
-      Ship::log();
+      Ship::log(*(std::string *)(&stack0xffffff50));
     }
     if (0xf < local_30) {
       pnVar8 = (nothrow_t *)(local_30 + 1);
@@ -781,7 +781,7 @@ void ShipBehaviour::forgetPiracyTarget(Ship * param_1)
                     (local_34,
                      "As they haven\'t dropped all their cargo, I\'m going to try pirating from %s again."
                      ,0x51);
-          Ship::log();
+          Ship::log(*(std::string *)(local_34));
         }
         uVar6 = uVar6 + 1;
         iVar5 = *(int *)((char *)this + 0xc4);
@@ -874,7 +874,7 @@ LAB_005039e9:
     (**(code **)(*piVar15 + 0x20))();
     abStack_44[0] = (std::string)0x0;
     ghidra::str::assign(abStack_44,"Switching to desire - %s",0x18);
-    Ship::log();
+    Ship::log(*(std::string *)(abStack_44));
   }
   switch(*(undefined4 *)((char *)this + 0x70)) {
   case 1:
@@ -964,14 +964,14 @@ LAB_00503bb2:
       if (*(char *)(*(int *)(*(int *)(iVar7 + 0x40) + 0x20) + 0x62) == '\0') {
         ghidra::str::assign
                   ((std::string *)&stack0xffffffb8,"Attempting to spin up tube %d",0x1d);
-        Ship::log();
+        Ship::log(*(std::string *)(&stack0xffffffb8));
         *(undefined1 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x6c) + 0x40) + 0x20) + 0x62) = 1;
       }
     }
     else if (*(char *)(iVar8 + 0x62) != '\0') {
       ghidra::str::assign
                 ((std::string *)&stack0xffffffb8,"Pausing weapon spin-up of tube %d",0x21);
-      Ship::log();
+      Ship::log(*(std::string *)(&stack0xffffffb8));
       *(undefined1 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x6c) + 0x40) + 0x20) + 0x62) = 0;
     }
   }
@@ -995,7 +995,7 @@ LAB_00503bb2:
           // [seh] local_8 = 1;
           pFVar10 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          (pFVar10)->setFlag();
+          (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb8), false);
           pbVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0x118),(std::string *)pbVar1);
           *pbVar11 = true;
           uStack_3c = 0x503d86;
@@ -1716,7 +1716,7 @@ LAB_00504f30:
       ghidra::str::ctor
                 (abStack_84,(std::string *)(*(int *)((char *)this + 0x6c) + 0x238));
       // [seh] local_8 = 0xffffffff;
-      (*(ShipChatter **)((char *)this + 0x3c))->addMessage(2);
+      (*(ShipChatter **)((char *)this + 0x3c))->addMessage(2, *(std::string *)(local_6c), *(std::string *)(abStack_84));
       if (((byte *)param_1)[0x234] != (byte)0x0) {
         (this_03)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000004);
       }
@@ -1729,7 +1729,7 @@ LAB_00504f30:
       ghidra::str::ctor
                 (abStack_84,(std::string *)(*(int *)((char *)this + 0x6c) + 0x238));
       // [seh] local_8 = 0xffffffff;
-      (*(ShipChatter **)((char *)this + 0x3c))->addMessage(3);
+      (*(ShipChatter **)((char *)this + 0x3c))->addMessage(3, *(std::string *)(local_6c), *(std::string *)(abStack_84));
       if (((byte *)param_1)[0x234] != (byte)0x0) {
         this_02 = extraout_ECX;
         if (((*(char *)(*(int *)(param_1 + 0x40) + 0x34) == '\0') && (local_11 == '\0')) &&
@@ -1758,7 +1758,7 @@ LAB_00504f30:
       // [seh] local_8 = 6;
       pAVar5 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pAVar5)->reportBelligerant();
+      (pAVar5)->reportBelligerant(*(std::string *)(local_6c), false);
       uStack_80 = 0x505017;
       strUsingArgs((char *)local_6c);
       // [seh] local_8 = 7;
@@ -1775,7 +1775,7 @@ LAB_00504f30:
   }
   ghidra::str::ctor(abStack_84,pbVar6);
   // [seh] local_8 = 0xffffffff;
-  (*(ShipChatter **)((char *)this + 0x3c))->addMessage(3);
+  (*(ShipChatter **)((char *)this + 0x3c))->addMessage(3, *(std::string *)(extraout_EDX_00), *(std::string *)(abStack_84));
   // [seh] ExceptionList = local_10;
   return (bool)local_13;
 }
@@ -1912,7 +1912,7 @@ LAB_005051a1:
                     abStack_88[0] = (std::string)0x0;
                     ghidra::str::assign
                               (abStack_88,"Detected a vessel on an enemy team. Engaging.",0x2d);
-                    Ship::log();
+                    Ship::log(*(std::string *)(abStack_88));
                     piVar17 = local_38;
                   }
                 }
@@ -1954,7 +1954,7 @@ LAB_005051a1:
             *(undefined1 **)((char *)this_ + 0x44) = &DAT_42f00000;
             abStack_88[0] = (std::string)0x0;
             ghidra::str::assign(abStack_88,"Detected the player ship. Engaging.",0x23);
-            Ship::log();
+            Ship::log(*(std::string *)(abStack_88));
             iVar6 = *(int *)((char *)this_ + 0x124);
             bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
             if (!bVar4) {
@@ -1964,7 +1964,7 @@ LAB_005051a1:
               abStack_a0[0] = (std::string)0x0;
               ghidra::str::assign(abStack_a0,"XX-XXX",6);
               // [seh] local_8 = 0xffffffff;
-              (*(ShipChatter **)((char *)this_ + 0x3c))->addMessage(3);
+              (*(ShipChatter **)((char *)this_ + 0x3c))->addMessage(3, *(std::string *)(abStack_88), *(std::string *)(abStack_a0));
               uStack_80 = 0x50552e;
               (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)this_ + 0x40) + 0x224),&DAT_00000004);
             }
@@ -1984,7 +1984,7 @@ LAB_00505531:
             if (bVar4) {
               abStack_88[0] = (std::string)0x0;
               ghidra::str::assign(abStack_88,"Cancelled attack on player.",0x1b);
-              Ship::log();
+              Ship::log(*(std::string *)(abStack_88));
               iVar6 = *(int *)((char *)this_ + 0x124);
               bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
               if (!bVar4) {
@@ -1994,7 +1994,7 @@ LAB_00505531:
                 abStack_a0[0] = (std::string)0x0;
                 ghidra::str::assign(abStack_a0,"XX-XXX",6);
                 // [seh] local_8 = 0xffffffff;
-                (*(ShipChatter **)((char *)this_ + 0x3c))->addMessage(3);
+                (*(ShipChatter **)((char *)this_ + 0x3c))->addMessage(3, *(std::string *)(abStack_88), *(std::string *)(abStack_a0));
                 uStack_80 = 0x50566d;
                 (this_02)->addLogLine(*(LogPriority *)(*(int *)((char *)this_ + 0x40) + 0x224),&DAT_00000004);
               }
@@ -2069,7 +2069,7 @@ LAB_00505531:
                            "Detected a vessel marked as a billegerant - %s. Time to get into combat with them."
                            ,0x52);
                 this_ = local_44;
-                Ship::log();
+                Ship::log(*(std::string *)(&stack0xffffff74));
                 // [seh] local_8 = 0xffffffff;
                 if (local_1c < 0x10) goto LAB_00505951;
                 pnVar15 = (nothrow_t *)(local_1c + 1);
@@ -2483,7 +2483,7 @@ LAB_00505f7d:
       ghidra::str::assign
                 ((std::string *)&stack0xffffff5c,"Beginning transit to new destination - %f, %f",
                  0x2d);
-      Ship::log();
+      Ship::log(*(std::string *)(&stack0xffffff5c));
       if (*(int *)(*(Ship **)((char *)this_ + 0x6c) + 0xd4) == 1) {
         (*(Ship **)((char *)this_ + 0x6c))->cancelAutopilot();
       }
@@ -2625,14 +2625,14 @@ LAB_005062a8:
           local_94[0] = local_94[0] & 0xffffff00;
           ghidra::str::assign
                     ((std::string *)local_94,"Mapping a course to our destination.",0x24);
-          Ship::log();
+          Ship::log(*(std::string *)(local_94));
           local_8c = (double)CONCAT44(0x506537,(undefined4)local_8c);
           (*(Ship **)((char *)this_ + 0x6c))->mapCourseTo();
         }
         else {
           local_94[0] = local_94[0] & 0xffffff00;
           ghidra::str::assign((std::string *)local_94,"Reached destination.",0x14);
-          Ship::log();
+          Ship::log(*(std::string *)(local_94));
           if ((*(int *)((char *)this_ + 0xf8) != 0) || (*(int *)((char *)this_ + 0x100) != 0)) {
             iVar12 = diceRoll((Dice *)pVVar8);
             *(float *)((char *)this_ + 0x104) = (float)iVar12;
@@ -2640,7 +2640,7 @@ LAB_005062a8:
             ghidra::str::assign
                       ((std::string *)&stack0xffffff64,
                        "Waiting %f seconds before heading to next destination...",0x38);
-            Ship::log();
+            Ship::log(*(std::string *)(&stack0xffffff64));
           }
           local_40 = -9999.0;
           local_3c = (undefined1 *)0xc61c3c00;
@@ -2654,7 +2654,7 @@ LAB_005062a8:
       if ((0.0 < fVar23) && (bVar7 = (*(Ship **)((char *)this_ + 0x6c))->isStopping(), !bVar7)) {
         local_94[0] = CONCAT31(local_94[0]._1_3_,bVar7);
         ghidra::str::assign((std::string *)local_94,"Bringing myself to a stop..",0x1b);
-        Ship::log();
+        Ship::log(*(std::string *)(local_94));
         (*(Ship **)((char *)this_ + 0x6c))->allStop();
       }
     }
@@ -2743,7 +2743,7 @@ void ShipBehaviour::correctWaypointsToFlyWith(Ship * param_1, FollowMode param_2
       this_01 = *(Ship **)((char *)this + 0x6c);
       if (((*(float *)(this_01 + 200) == -9999.0) && (*(float *)(this_01 + 0xcc) == -9999.0)) ||
          (20.0 < (1.5 - fVar8 * 0.5 * fVar3 * fVar3) * fVar3 * fVar8)) {
-        positionFromPoint();
+        positionFromPoint(Vec2(), 0.0f, 0.0f);
         // [seh] local_8 = 6;
         iVar5 = *(int *)((char *)this + 0x6c);
         if ((*(float *)(iVar5 + 200) != -9999.0) || (*(float *)(iVar5 + 0xcc) != -9999.0)) {
@@ -2753,7 +2753,7 @@ void ShipBehaviour::correctWaypointsToFlyWith(Ship * param_1, FollowMode param_2
           local_70[0] = (std::string)0x0;
           ghidra::str::assign
                     (local_70,"Correcting approach to my target (from %f,%f to %f,%f.",0x36);
-          Ship::log();
+          Ship::log(*(std::string *)(local_70));
           iVar5 = *(int *)((char *)this + 0x6c);
         }
         *(float *)(iVar5 + 200) = local_18;
@@ -2799,7 +2799,7 @@ LAB_00506c15:
     }
     // [seh] local_8 = 0xffffffff;
     if (bVar2) {
-      puVar4 = (undefined4 *)positionFromPoint();
+      puVar4 = (undefined4 *)positionFromPoint(Vec2(), 0.0f, 0.0f);
       iVar5 = *(int *)((char *)this + 0x6c);
       *(undefined4 *)(iVar5 + 200) = *puVar4;
       *(undefined4 *)(iVar5 + 0xcc) = puVar4[1];
@@ -2851,7 +2851,7 @@ LAB_005066fd:
       local_5c = 0x50675d;
       ghidra::str::assign
                 ((std::string *)&local_50,"Correcting approach to my formation target.",0x2b);
-      Ship::log();
+      Ship::log(*(std::string *)(&local_50));
     }
     local_18 = (float)*(double *)(param_1 + 0x28);
     local_14 = (float)*(double *)(param_1 + 0x30);

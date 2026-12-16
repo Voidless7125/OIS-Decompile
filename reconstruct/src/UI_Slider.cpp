@@ -113,7 +113,7 @@ void UI_Slider::render()
   pcStack_80 = "%c_Slider_Head.png";
   strUsingArgs((char *)&stack0xffffff88);
   iStack_7c = 0x58ce28;
-  pSVar6 = loadSprite();
+  pSVar6 = loadSprite(*(std::string *)(&stack0xffffff88));
   *(Sprite **)((char *)this + 0x43c) = pSVar6;
   (**(code **)(*(int *)this + 0x108))();
   if (((char *)this)[0x428] != (byte)0x0) {

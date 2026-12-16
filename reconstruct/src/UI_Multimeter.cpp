@@ -96,7 +96,7 @@ void UI_Multimeter::render()
   }
   uStack_48 = uStack_48 & 0xffffff00;
   ghidra::str::assign((std::string *)&uStack_48,pcVar3,uVar6);
-  pSVar4 = loadSprite();
+  pSVar4 = loadSprite(*(std::string *)(&uStack_48));
   *(Sprite **)((char *)this + 0x428) = pSVar4;
   // [seh] puStack_3c = (undefined4 *)0x574dfc;
   (**(code **)(*(int *)this + 0x108))();
@@ -105,7 +105,7 @@ void UI_Multimeter::render()
   fStack_5c = 8.017711e-39;
   ghidra::str::assign
             ((std::string *)&stack0xffffffb0,"Ventarii_Multimeter_Indicator.png",0x21);
-  pSVar4 = loadSprite();
+  pSVar4 = loadSprite(*(std::string *)(&stack0xffffffb0));
   *(Sprite **)((char *)this + 0x42c) = pSVar4;
   local_18 = 0x3f000000;
   local_14 = 0;
@@ -128,7 +128,7 @@ void UI_Multimeter::render()
   uStack_74 = 0x574ee1;
   ghidra::str::assign
             ((std::string *)&uStack_68,"Ventarii_Multimeter_Indicator_Base.png",0x26);
-  pSVar4 = loadSprite();
+  pSVar4 = loadSprite(*(std::string *)(&uStack_68));
   *(Sprite **)((char *)this + 0x430) = pSVar4;
   // [seh] local_8 = 1;
   (**(code **)(*(int *)pSVar4 + 0xa0))();
@@ -145,7 +145,7 @@ void UI_Multimeter::render()
   uStack_68 = 0xf;
   abStack_7c[0] = (std::string)0x0;
   ghidra::str::assign(abStack_7c,"Ventarii_Multimeter_Border.png",0x1e);
-  pSVar4 = loadSprite();
+  pSVar4 = loadSprite(*(std::string *)(abStack_7c));
   *(Sprite **)((char *)this + 0x434) = pSVar4;
   uStack_68 = 3;
   (**(code **)(*(int *)this + 0x108))();
@@ -258,7 +258,7 @@ LAB_0057515b:
   pSStack_20 = (Sprite *)0x0;
   abStack_30[0] = (std::string)0x0;
   ghidra::str::assign(abStack_30,pcVar8,uVar9);
-  pSStack_20 = loadSprite();
+  pSStack_20 = loadSprite(*(std::string *)(abStack_30));
   *(Sprite **)((char *)this + 0x438) = pSStack_20;
   uStack_24 = 0x57521b;
   (**(code **)(*(int *)this + 0x108))();

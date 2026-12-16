@@ -235,7 +235,7 @@ void AIScavenge::runLogic(float param_1)
     local_84[0] = (std::string)0x0;
     uStack_90 = 0x5014dd;
     ghidra::str::assign(local_84,"Warned target.",0xe);
-    Ship::log();
+    Ship::log(*(std::string *)(local_84));
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
@@ -275,7 +275,7 @@ void AIScavenge::runLogic(float param_1)
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"XX-XXX",6);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3);
+    (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3, *(std::string *)(local_84), *(std::string *)(local_9c));
     pGVar14 = g_gameData;
     iVar13 = *(int *)(g_gameData + 0xd0);
     pcVar3 = (char *)(iVar13 + 0x238);
@@ -316,7 +316,7 @@ void AIScavenge::runLogic(float param_1)
   if ((((byte *)pSVar7)[0x2ec] != (byte)0x0) || (*(int *)(pSVar7 + 0xd4) == 1)) goto LAB_00501bc1;
   fVar16 = 5.0;
   if (5.0 < (1.5 - fVar17 * 0.5 * local_48 * local_48) * local_48 * fVar17) {
-    randomPositionWithinRadius();
+    randomPositionWithinRadius(Vec2(), 0.0f);
     pSVar7 = *(Ship **)((char *)this + 0x24);
     // [seh] local_8._0_1_ = 0xb;
     // [seh] local_8._1_3_ = 0;
@@ -385,7 +385,7 @@ LAB_005018d9:
   local_84[0] = (std::string)0x0;
   uStack_90 = 0x501931;
   ghidra::str::assign(local_84,"Done gone and grabbed us some cargo.",0x24);
-  Ship::log();
+  Ship::log(*(std::string *)(local_84));
   ghidra::str::ctor
             ((std::string *)local_44,(std::string *)(*(int *)((char *)this + 0x38) + 0x68));
   // [seh] local_8 = 6;
@@ -422,7 +422,7 @@ LAB_00501a0e:
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"XX-XXX",6);
     // [seh] local_8._0_1_ = 9;
-    (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3);
+    (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3, *(std::string *)(local_84), *(std::string *)(local_9c));
     if (((byte *)pSVar7)[0x234] != (byte)0x0) {
       uStack_7c = 0x501aaf;
       (this_02)->addLogLine(*(LogPriority *)(pSVar7 + 0x224), &DAT_00000004);

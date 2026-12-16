@@ -54,7 +54,7 @@ void UI_Checkbox::render()
     }
   }
   strUsingArgs((char *)&stack0xffffffb8,pcVar5);
-  pSVar2 = loadSprite();
+  pSVar2 = loadSprite(*(std::string *)(&stack0xffffffb8));
   *(Sprite **)((char *)this + 0x428) = pSVar2;
   (**(code **)(*(int *)this + 0x10c))();
   cVar6 = '8';

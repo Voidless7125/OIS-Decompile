@@ -359,7 +359,7 @@ LAB_00589584:
     local_1f0 = local_1f4 * 3;
     do {
       ghidra::str::assign((std::string *)&stack0xfffffdac,"white.png",9);
-      pSVar7 = loadSprite();
+      pSVar7 = loadSprite(*(std::string *)(&stack0xfffffdac));
       iVar11 = *(int *)pSVar7;
       local_20c = (AnimationFrames *)pSVar7;
       (**(code **)(iVar11 + 0xb0))();

@@ -223,7 +223,7 @@ LAB_004cae59:
         // [seh] local_8 = (uint)(SVar1 != (byte)0x0);
         pFVar3 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        (pFVar3)->setFlag();
+        (pFVar3)->setFlag(*(std::string *)(&stack0xffffffbc), false);
         ((char *)this)[0x400] = ((char *)this)[900];
       }
       // [seh] ExceptionList = local_10;

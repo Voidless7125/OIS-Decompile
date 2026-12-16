@@ -66,11 +66,11 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   local_68[0] = (std::string)0x0;
   ghidra::str::assign(local_68,"width",5);
   pWVar1 = (Widget *)((char *)this + 0x290);
-  bVar3 = (pWVar1)->hasOption();
+  bVar3 = (pWVar1)->hasOption(*(std::string *)(local_68));
   if (bVar3) {
     local_68[0] = (std::string)0x0;
     ghidra::str::assign(local_68,"width",5);
-    pcVar5 = (char *)(pWVar1)->getOption(local_30);
+    pcVar5 = (char *)(pWVar1)->getOption(*(std::string *)(local_68));
     if (0xf < *(uint *)(pcVar5 + 0x14)) {
       pcVar5 = *(char **)pcVar5;
     }
@@ -92,11 +92,11 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   }
   local_68[0] = (std::string)0x0;
   ghidra::str::assign(local_68,"height",6);
-  bVar3 = (pWVar1)->hasOption();
+  bVar3 = (pWVar1)->hasOption(*(std::string *)(local_68));
   if (bVar3) {
     local_68[0] = (std::string)0x0;
     ghidra::str::assign(local_68,"height",6);
-    pcVar5 = (char *)(pWVar1)->getOption(local_30);
+    pcVar5 = (char *)(pWVar1)->getOption(*(std::string *)(local_68));
     if (0xf < *(uint *)(pcVar5 + 0x14)) {
       pcVar5 = *(char **)pcVar5;
     }
@@ -118,11 +118,11 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   }
   local_68[0] = (std::string)0x0;
   ghidra::str::assign(local_68,"spacing",7);
-  bVar3 = (pWVar1)->hasOption();
+  bVar3 = (pWVar1)->hasOption(*(std::string *)(local_68));
   if (bVar3) {
     local_68[0] = (std::string)0x0;
     ghidra::str::assign(local_68,"spacing",7);
-    pcVar5 = (char *)(pWVar1)->getOption(local_30);
+    pcVar5 = (char *)(pWVar1)->getOption(*(std::string *)(local_68));
     if (0xf < *(uint *)(pcVar5 + 0x14)) {
       pcVar5 = *(char **)pcVar5;
     }

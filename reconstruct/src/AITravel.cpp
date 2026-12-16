@@ -98,7 +98,7 @@ void AITravel::runLogic(float param_1)
       ghidra::str::assign
                 ((std::string *)&stack0xffffffa8,
                  "Arrived at destination, nav point %d. %d destinations remaining in pool.",0x48);
-      Ship::log();
+      Ship::log(*(std::string *)(&stack0xffffffa8));
       *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 4) = 1;
       // [seh] ExceptionList = local_10;
       return;
@@ -111,7 +111,7 @@ void AITravel::runLogic(float param_1)
     local_40 = 0xf;
     local_54[0] = (std::string)0x0;
     ghidra::str::assign(local_54,"Beginning transit to nav point %d",0x21);
-    Ship::log();
+    Ship::log(*(std::string *)(local_54));
     local_40 = 0x50204e;
     (*(Ship **)((char *)this + 0x24))->travelTo(*(NavPoint **)(*(int *)(*(Ship **)((char *)this + 0x24) + 0x44) + 0x34));
     iVar6 = *(int *)((char *)this + 0x24);
@@ -146,7 +146,7 @@ void AITravel::runLogic(float param_1)
       local_40 = 0xf;
       local_54[0] = (std::string)0x0;
       ghidra::str::assign(local_54,"Arrived at destination, \'%s\'.",0x1d);
-      Ship::log();
+      Ship::log(*(std::string *)(local_54));
       *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 4) = 1;
       // [seh] ExceptionList = local_10;
       return;
@@ -163,7 +163,7 @@ void AITravel::runLogic(float param_1)
     local_40 = 0xf;
     local_54[0] = (std::string)0x0;
     ghidra::str::assign(local_54,"Beginning transit to %s",0x17);
-    Ship::log();
+    Ship::log(*(std::string *)(local_54));
     pSVar8 = *(Ship **)((char *)this + 0x24);
     iVar6 = *(int *)(*(int *)(pSVar8 + 0x44) + 0x10);
     if (iVar6 != 0) {

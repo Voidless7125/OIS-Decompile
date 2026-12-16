@@ -639,7 +639,7 @@ switchD_004a265a_default:
       if (iVar9 == 0xb) {
         uStack_78 = 1;
         uStack_7c = 0x4a2884;
-        pSVar11 = (*(Sector **)(g_gameData + 0xd8))->getShipClosestTo();
+        pSVar11 = (*(Sector **)(g_gameData + 0xd8))->getShipClosestTo(Vec2(), 0);
         if (pSVar11 != (Ship *)0x0) {
           (*(Ship **)(g_gameData + 0xd0))->getFinalWaypointObject();
         }
