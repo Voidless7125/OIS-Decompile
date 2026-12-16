@@ -1094,7 +1094,7 @@ void RoomCharacter::setTextures(RoomObject * param_1)
   RoomCharacter *local_5c;
   uint local_58;
   RoomObject *local_54;
-  undefined4 local_50;
+  ghidra_u4 local_50;
   undefined1 *local_4c;
   void *local_48 [4];
   undefined4 local_38;

@@ -2690,7 +2690,7 @@ void UI_NavMap::renderSensorObject(SensorData * param_1, float param_2)
   void *pvStack_40;
   void *pvStack_3c;
   void *pvStack_38;
-  undefined8 local_34;
+  ghidra_u8 local_34;
   undefined4 *******local_2c [4];
   undefined4 local_1c;
   uint local_18;

@@ -899,7 +899,7 @@ float ShipModule::runLogic(float param_1, Ship * param_2)
   void *local_38 [4];
   undefined4 local_28;
   uint local_24;
-  undefined8 local_20;
+  ghidra_u8 local_20;
   undefined1 *local_18;
   Vec2 *local_14;
   // [seh] void *local_10;

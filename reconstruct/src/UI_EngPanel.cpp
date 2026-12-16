@@ -192,7 +192,7 @@ void UI_EngPanel::render()
   undefined4 uStack_40;
   undefined4 uStack_3c;
   undefined4 uStack_38;
-  undefined8 local_34;
+  ghidra_u8 local_34;
   void *local_2c [4];
   undefined4 local_1c;
   uint local_18;

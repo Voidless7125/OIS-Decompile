@@ -6076,7 +6076,7 @@ bool ShipInterface::doJettisonCargo(Ship * param_1, int param_2, int param_3, in
   undefined1 *local_34;
   SyntheticObject *local_30;
   void *local_2c [3];
-  undefined8 local_20;
+  ghidra_u8 local_20;
   uint local_18;
   uint local_14;
   // [seh] void *local_10;
@@ -6441,11 +6441,11 @@ bool ShipInterface::doJettisonAllCargo(Ship * param_1, int param_2, int param_3,
   float local_40;
   float local_3c;
   float local_38;
-  undefined8 local_34;
+  ghidra_u8 local_34;
   SyntheticObject *local_2c;
   Stats *local_28;
   float local_24;
-  undefined8 local_20;
+  ghidra_u8 local_20;
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;

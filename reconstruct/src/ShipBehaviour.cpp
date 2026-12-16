@@ -2716,7 +2716,7 @@ void ShipBehaviour::correctWaypointsToFlyWith(Ship * param_1, FollowMode param_2
   undefined4 local_60;
   undefined4 local_5c;
   double local_50;
-  undefined8 local_28;
+  ghidra_u8 local_28;
   float local_20;
   float local_1c;
   float local_18;

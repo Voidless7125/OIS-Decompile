@@ -275,7 +275,7 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
   int iVar20;
   uint in_stack_00000028;
   int iStack_a4;
-  undefined4 uStack_a0;
+  ghidra_u4 uStack_a0;
   int local_9c;
   int iStack_98;
   void *local_68 [5];
@@ -2769,7 +2769,7 @@ void NetworkServer::runLogic(float param_1)
   char stack0xffffff74[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff64[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff4c[1] = {0};  // [pseudo] address of an unnamed stack slot
-  undefined4 uVar1;
+  ghidra_u4 uVar1;
   RakNetGUID RVar2;
   RakNetGUID RVar3;
   RakNetGUID RVar4;
@@ -2777,7 +2777,7 @@ void NetworkServer::runLogic(float param_1)
   RakNetGUID RVar6;
   RakNetGUID RVar7;
   RakNetGUID RVar8;
-  undefined4 uVar9;
+  ghidra_u4 uVar9;
   GameLogic *pGVar10;
   GameData *pGVar11;
   uint uVar12;
@@ -2810,8 +2810,8 @@ void NetworkServer::runLogic(float param_1)
   float fVar26;
   float in_XMM1_Da;
   std::string abStack_b0 [4];
-  undefined4 uStack_ac;
-  undefined4 uStack_a8;
+  ghidra_u4 uStack_ac;
+  ghidra_u4 uStack_a8;
   uint uStack_98;
   undefined1 uVar27;
   char *pcVar28;
@@ -3406,7 +3406,7 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
   undefined4 uStack_2e0;
   undefined4 uStack_2d8;
   undefined4 uStack_2d4;
-  undefined4 uStack_2d0;
+  ghidra_u4 uStack_2d0;
   RakNetGUID local_29c;
   undefined1 local_28c;
   undefined4 local_28b;

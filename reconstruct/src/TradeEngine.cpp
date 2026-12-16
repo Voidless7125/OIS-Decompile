@@ -1258,7 +1258,7 @@ void TradeEngine::populateShopItems(ghidra::vector * param_1)
   uint local_e8;
   undefined2 local_e4;
   undefined1 local_e2;
-  undefined4 local_e0;
+  ghidra_u4 local_e0;
   undefined1 local_d9;
   ListData local_d8 [96];
   ListData local_78 [96];
@@ -2044,7 +2044,7 @@ void TradeEngine::populateWireCargoItems(ghidra::vector * param_1)
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   local_14 = 0xffffffff;
   // [seh] puStack_18 = &DAT_005bb620;
@@ -2547,7 +2547,7 @@ void TradeEngine::populateShopComponentItems(ghidra::vector * param_1)
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -5606,7 +5606,7 @@ void TradeEngine::performCommodityTrade(TextEngine * param_1)
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -6124,7 +6124,7 @@ void TradeEngine::performComponentTrade(TextEngine * param_1)
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -7096,7 +7096,7 @@ void TradeEngine::populateCompanies(ghidra::vector * param_1)
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -7644,7 +7644,7 @@ void TradeEngine::populateContracts(ghidra::vector * param_1)
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -8525,7 +8525,7 @@ void TradeEngine::populateBanks(ghidra::vector * param_1)
   undefined4 uStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
-  undefined8 local_2c;
+  ghidra_u8 local_2c;
   ListData *local_24;
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
@@ -8737,7 +8737,7 @@ bool TradeEngine::checkBanks(ghidra::vector * param_1)
   undefined4 uStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
-  undefined8 local_2c;
+  ghidra_u8 local_2c;
   char *local_24;
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;

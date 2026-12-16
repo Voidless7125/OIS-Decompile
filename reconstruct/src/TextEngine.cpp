@@ -665,7 +665,7 @@ void TextEngine::renderDocumentFooter()
   undefined4 uStack_50;
   undefined4 uStack_4c;
   undefined4 uStack_48;
-  undefined8 local_44;
+  ghidra_u8 local_44;
   void *local_3c;
   undefined4 uStack_38;
   undefined4 uStack_34;

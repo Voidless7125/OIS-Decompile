@@ -1361,7 +1361,7 @@ void PresentationInterface::leaveDockedVessel(Ship * param_1)
   undefined4 uStack_28;
   undefined4 uStack_24;
   undefined4 uStack_20;
-  undefined8 local_1c;
+  ghidra_u8 local_1c;
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -2863,7 +2863,7 @@ void PresentationInterface::onMouseMove(Event * param_1)
   undefined4 uStack_28;
   undefined4 uStack_24;
   undefined4 uStack_20;
-  undefined8 local_1c;
+  ghidra_u8 local_1c;
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -3796,7 +3796,7 @@ void PresentationInterface::addShake(char * param_2)
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   uVar7 = in_stack_00000018;
   pcVar8 = param_2;

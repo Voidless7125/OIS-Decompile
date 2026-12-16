@@ -267,7 +267,7 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
   int iStack_50;
   int iStack_4c;
   int iStack_48;
-  undefined8 local_44;
+  ghidra_u8 local_44;
   char *******local_3c [4];
   int local_2c;
   uint local_28;

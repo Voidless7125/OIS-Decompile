@@ -675,14 +675,14 @@ void ComputerSystem::renderEmail(CommsData * param_1, int param_2)
   undefined4 uStack_50;
   undefined4 uStack_4c;
   undefined4 uStack_48;
-  undefined8 local_44;
+  ghidra_u8 local_44;
   void *local_3c [5];
   uint local_28;
   uint local_24;
   undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;

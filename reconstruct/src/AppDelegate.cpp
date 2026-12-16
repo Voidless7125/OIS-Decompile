@@ -57,7 +57,7 @@ bool AppDelegate::applicationDidFinishLaunching()
   ulonglong uVar11;
   char *local_70;
   int local_6c;
-  undefined8 local_64;
+  ghidra_u8 local_64;
   void *local_5c [5];
   uint local_48;
   void *local_44 [4];

@@ -21,7 +21,7 @@ void Screen_Terminal::configure()
   undefined4 uStack_23c;
   undefined **ppuStack_234;
   code *pcStack_230;
-  undefined4 uStack_22c;
+  ghidra_u4 uStack_22c;
   Screen_Terminal *pSStack_228;
   code *local_1ec;
   code *local_1e8;
