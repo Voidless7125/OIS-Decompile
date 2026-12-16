@@ -16,4 +16,35 @@ public:
     bool hasCustomStat(void * param_2);
     float getCustomStat(void * param_2);
     void setCustomStat(void * param_2);
+
+    // Layout: recovered from Decompile C/ois.exe/game/Stats.c
+    // The first two members are the Steam CCallback<> objects (0x14 bytes each:
+    // vftable, m_nCallbackFlags, m_iCallback, m_pObj, m_Func).  The three
+    // std::map<> members are 8 bytes in this MSVC build (_Myhead, _Mysize), so
+    // they are spelled out as head/size words to keep the offsets exact
+    // (libstdc++'s std::map is larger).
+    void *_vtable;                         // +0x00  CCallback<Stats,UserStatsReceived_t,0x44d>::vftable
+    undefined1 cbReceivedFlags;            // +0x04  CCallbackBase::m_nCallbackFlags
+    undefined1 _pad_0x05[3];               // +0x05
+    undefined4 cbReceivedId;               // +0x08  CCallbackBase::m_iCallback
+    Stats *cbReceivedOwner;                // +0x0c  CCallback::m_pObj (this)
+    void *cbReceivedFunc;                  // +0x10  CCallback::m_Func (onUserStatsReceived)
+    void *_vtableStored;                   // +0x14  CCallback<Stats,UserStatsStored_t,0x44e>::vftable
+    undefined1 cbStoredFlags;              // +0x18  CCallbackBase::m_nCallbackFlags
+    undefined1 _pad_0x19[3];               // +0x19
+    undefined4 cbStoredId;                 // +0x1c  CCallbackBase::m_iCallback
+    Stats *cbStoredOwner;                  // +0x20  CCallback::m_pObj (this)
+    void *cbStoredFunc;                    // +0x24  CCallback::m_Func (onUserStatsStored)
+    undefined4 field_0x28;                 // +0x28  zeroed by the ctor, never touched again
+    undefined4 field_0x2c;                 // +0x2c  zeroed by the ctor, never touched again
+    undefined4 field_0x30;                 // +0x30  zeroed by the ctor, never touched again
+    undefined4 field_0x34;                 // +0x34  zeroed by the ctor, never touched again
+    void *customStatsMap_head;             // +0x38  std::map<std::string,float> _Myhead (has/get/setCustomStat)
+    unsigned int customStatsMap_size;      // +0x3c  std::map<> _Mysize
+    void *stringMap_head;                  // +0x40  std::map<std::string,std::string> _Myhead (ctor sets ["visited_every_starsystem"])
+    unsigned int stringMap_size;           // +0x44  std::map<> _Mysize
+    unsigned int gameIdLow;                // +0x48  compared with UserStatsReceived_t::m_nGameID low word
+    unsigned int gameIdHigh;               // +0x4c  compared with UserStatsReceived_t::m_nGameID high word
+    void *statsMap_head;                   // +0x50  std::map<std::string,int> _Myhead (setBinaryStat/setStat/addStat/storeStats)
+    unsigned int statsMap_size;            // +0x54  std::map<> _Mysize
 };

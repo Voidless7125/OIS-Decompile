@@ -3,9 +3,30 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class Article {
 public:
     bool readyToPublish(bool param_1);
     bool runLogic(float param_1);
+
+    // Layout: recovered from Decompile C/ois.exe/game/Article.c
+    // (the constructor is inlined in DataLoader::loadNewsArticle, operator_new(0xf0)).
+    undefined1 _pad_0x00[4];                   // +0x00  never touched by the dump
+    std::string author;                        // +0x04  "author" (0x18)
+    std::string shortTitle;                    // +0x1c  "short"; returned by getMostRecentArticles (0x18)
+    std::string text;                          // +0x34  body text, lines joined with '\n' (0x18)
+    std::string subject;                       // +0x4c  "subject" (0x18)
+    float publishTimer;                        // +0x64  -1.0f until ready; counts down in runLogic
+    float delay;                               // +0x68  "delay"; copied into publishTimer
+    std::string nameKey;                       // +0x6c  map key in ComputerSystem::renderArticle (0x18)
+    int importance;                            // +0x84  "importance": low/medium/high -> 0..2
+    undefined1 date[0x18];                     // +0x88  DateTime "date" (DateTime layout not recovered yet)
+    undefined1 publishDate[0x18];              // +0xa0  DateTime copy of date, decremented (see above)
+    int relativeTime;                          // +0xb8  "relativetime", default -1
+    std::string publication;                   // +0xbc  "publication" (0x18)
+    std::vector<Requirement *> requirements;   // +0xd4  "req" entries (0xc)
+    std::vector<MetaGameAction *> actions;     // +0xe0  "setflag" entries (0xc)
+    undefined1 field_0xec;                     // +0xec  set to 1 by the ctor, cleared when a "req" entry is parsed; tested in renderArticle
+    undefined1 _pad_0xed[3];                   // +0xed
 };
