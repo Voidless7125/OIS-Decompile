@@ -1619,7 +1619,7 @@ void UI_IconTray::dragOnto(undefined4 param_1, int param_2, float param_4, float
     }
     iVar2 = (*(int *)((char *)this + 0x42c) + iVar2) * *(int *)((char *)this + 0x43c) + local_40;
     ShipInterface::getShipCommandFunction(in_stack_ffffff74);
-    std::function<>::ghidra::lib::function_t<>(local_3c,in_stack_ffffff74);
+    ghidra::lib::function_t(local_3c,in_stack_ffffff74);
     // [seh] local_8._0_1_ = 1;
     if (local_18 != (ghidra::lib::function_t *)0x0) {
       local_58 = (double)param_2;

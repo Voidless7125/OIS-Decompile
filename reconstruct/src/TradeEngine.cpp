@@ -108,7 +108,7 @@ TradeEngine::TradeEngine()
     local_18 = 0;
     // [seh] local_8 = CONCAT31(local_8._1_3_,10);
     if (*(Shop **)((char *)this + 0x124) == *(Shop **)((char *)this + 0x120)) {
-      std::vector<>::_Emplace_reallocate<Shop>
+      ghidra::lib::vector___Emplace_reallocate
                 ((ghidra::vector *)((char *)this + 0x11c),*(Shop **)((char *)this + 0x120),(Shop *)local_58);
     }
     else {
@@ -587,7 +587,7 @@ LAB_00486da6:
       paVar3 = (allocator<ListData> *)new ((void *)(local_14c)) ListData(local_15c);
       // [seh] local_8 = 6;
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar3);
       }
       else {
@@ -624,7 +624,7 @@ LAB_00486da6:
   paVar3 = (allocator<ListData> *)new ((void *)(local_8c)) ListData(local_164);
   // [seh] local_8 = 1;
   if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-    std::vector<>::_Emplace_reallocate<ListData>
+    ghidra::lib::vector___Emplace_reallocate
               (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar3);
     // [seh] local_8 = 0xffffffff;
     (local_8c)->~ListData();
@@ -676,7 +676,7 @@ LAB_00486c00:
                                                  iVar1) + 4));
   // [seh] local_8 = CONCAT31(local_8._1_3_,4);
   if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-    std::vector<>::_Emplace_reallocate<ListData>
+    ghidra::lib::vector___Emplace_reallocate
               (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar3);
   }
   else {
@@ -1079,7 +1079,7 @@ void TradeEngine::populateCargoComponentItems(ghidra::vector * param_1)
       paVar7 = (allocator<ListData> *)new ((void *)(local_78)) ListData(uVar10);
       // [seh] local_8 = 1;
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar7);
       }
       else {
@@ -1320,7 +1320,7 @@ void TradeEngine::populateShopItems(ghidra::vector * param_1)
               paVar5 = (allocator<ListData> *)new ((void *)(local_78)) ListData(local_e8 + 1000);
               // [seh] local_8 = 1;
               if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-                std::vector<>::_Emplace_reallocate<ListData>
+                ghidra::lib::vector___Emplace_reallocate
                           (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
               }
               else {
@@ -1388,7 +1388,7 @@ LAB_00487c64:
             paVar5 = (allocator<ListData> *)new ((void *)(local_d8)) ListData(*piVar12);
             // [seh] local_8 = 3;
             if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-              std::vector<>::_Emplace_reallocate<ListData>
+              ghidra::lib::vector___Emplace_reallocate
                         (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
             }
             else {
@@ -1782,7 +1782,7 @@ void TradeEngine::populateWireItems(ghidra::vector * param_1)
             pvVar1 = local_94;
             // [seh] local_8 = 1;
             if (*(ListData **)(local_94 + 8) == *(ListData **)(local_94 + 4)) {
-              std::vector<>::_Emplace_reallocate<ListData>
+              ghidra::lib::vector___Emplace_reallocate
                         (local_94,*(ListData **)(local_94 + 4),(ListData *)paVar7);
             }
             else {
@@ -2084,7 +2084,7 @@ void TradeEngine::populateWireCargoItems(ghidra::vector * param_1)
           paVar3 = (allocator<ListData> *)new ((void *)(local_b8)) ListData(local_194);
           local_14 = 1;
           if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-            std::vector<>::_Emplace_reallocate<ListData>
+            ghidra::lib::vector___Emplace_reallocate
                       (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar3);
             local_14 = 0xffffffff;
             (local_b8)->~ListData();
@@ -2146,7 +2146,7 @@ LAB_00488cb6:
                                          ));
             local_14 = 3;
             if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-              std::vector<>::_Emplace_reallocate<ListData>
+              ghidra::lib::vector___Emplace_reallocate
                         (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar3);
               local_14 = 0xffffffff;
               (local_118)->~ListData();
@@ -2208,7 +2208,7 @@ LAB_00488de1:
                                                                     0x1f8)) + 4));
             local_14 = 7;
             if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-              std::vector<>::_Emplace_reallocate<ListData>
+              ghidra::lib::vector___Emplace_reallocate
                         (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar3);
             }
             else {
@@ -2622,7 +2622,7 @@ void TradeEngine::populateShopComponentItems(ghidra::vector * param_1)
         pvVar1 = local_cc;
         local_14 = CONCAT31(local_14._1_3_,2);
         if (*(ListData **)(local_cc + 8) == *(ListData **)(local_cc + 4)) {
-          std::vector<>::_Emplace_reallocate<ListData>
+          ghidra::lib::vector___Emplace_reallocate
                     (local_cc,*(ListData **)(local_cc + 4),(ListData *)paVar6);
         }
         else {
@@ -6817,7 +6817,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
         paVar5 = (allocator<ListData> *)new ((void *)(local_78)) ListData(1);
         // [seh] local_8 = 2;
         if (*(ListData **)(this_01 + 8) == *(ListData **)(this_01 + 4)) {
-          std::vector<>::_Emplace_reallocate<ListData>
+          ghidra::lib::vector___Emplace_reallocate
                     (this_01,*(ListData **)(this_01 + 4),(ListData *)paVar5);
         }
         else {
@@ -6888,7 +6888,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
         paVar5 = (allocator<ListData> *)new ((void *)(local_78)) ListData(2);
         // [seh] local_8 = 4;
         if (*(ListData **)(this_01 + 8) == *(ListData **)(this_01 + 4)) {
-          std::vector<>::_Emplace_reallocate<ListData>
+          ghidra::lib::vector___Emplace_reallocate
                     (this_01,*(ListData **)(this_01 + 4),(ListData *)paVar5);
         }
         else {
@@ -6930,7 +6930,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
         paVar5 = (allocator<ListData> *)new ((void *)(local_78)) ListData(3);
         // [seh] local_8 = 6;
         if (*(ListData **)(this_01 + 8) == *(ListData **)(this_01 + 4)) {
-          std::vector<>::_Emplace_reallocate<ListData>
+          ghidra::lib::vector___Emplace_reallocate
                     (this_01,*(ListData **)(this_01 + 4),(ListData *)paVar5);
         }
         else {
@@ -6963,7 +6963,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
         paVar5 = (allocator<ListData> *)new ((void *)(local_78)) ListData(4);
         // [seh] local_8 = 8;
         if (*(ListData **)(this_01 + 8) == *(ListData **)(this_01 + 4)) {
-          std::vector<>::_Emplace_reallocate<ListData>
+          ghidra::lib::vector___Emplace_reallocate
                     (this_01,*(ListData **)(this_01 + 4),(ListData *)paVar5);
         }
         else {
@@ -6996,7 +6996,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
         paVar5 = (allocator<ListData> *)new ((void *)(local_d8)) ListData(5);
         // [seh] local_8 = 10;
         if (*(ListData **)(this_01 + 8) == *(ListData **)(this_01 + 4)) {
-          std::vector<>::_Emplace_reallocate<ListData>
+          ghidra::lib::vector___Emplace_reallocate
                     (this_01,*(ListData **)(this_01 + 4),(ListData *)paVar5);
         }
         else {
@@ -7283,7 +7283,7 @@ LAB_0048fc79:
       pvVar1 = local_e0;
       local_14 = CONCAT31(local_14._1_3_,4);
       if (*(ListData **)(local_e0 + 8) == *(ListData **)(local_e0 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (local_e0,*(ListData **)(local_e0 + 4),(ListData *)paVar5);
       }
       else {
@@ -7702,7 +7702,7 @@ void TradeEngine::populateContracts(ghidra::vector * param_1)
       paVar5 = (allocator<ListData> *)new ((void *)(local_d0)) ListData(local_d4 + 1000);
       local_14 = CONCAT31(local_14._1_3_,2);
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
       }
       else {
@@ -7780,7 +7780,7 @@ LAB_00490533:
       paVar5 = (allocator<ListData> *)new ((void *)(local_d0)) ListData(local_d4);
       local_14 = CONCAT31(local_14._1_3_,5);
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
       }
       else {
@@ -8666,7 +8666,7 @@ void TradeEngine::populateBanks(ghidra::vector * param_1)
       pvVar1 = local_c8;
       local_14 = CONCAT31(local_14._1_3_,4);
       if (*(ListData **)(local_c8 + 8) == *(ListData **)(local_c8 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (local_c8,*(ListData **)(local_c8 + 4),(ListData *)paVar8);
       }
       else {
@@ -11878,7 +11878,7 @@ void TradeEngine::populateMechanicMenu(ghidra::vector * param_1)
   paVar2 = (allocator<ListData> *)new ((void *)(local_78)) ListData(1);
   // [seh] local_8 = 1;
   if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-    std::vector<>::_Emplace_reallocate<ListData>
+    ghidra::lib::vector___Emplace_reallocate
               (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar2);
   }
   else {
@@ -11901,7 +11901,7 @@ void TradeEngine::populateMechanicMenu(ghidra::vector * param_1)
   paVar2 = (allocator<ListData> *)new ((void *)(local_78)) ListData(2);
   // [seh] local_8 = 3;
   if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-    std::vector<>::_Emplace_reallocate<ListData>
+    ghidra::lib::vector___Emplace_reallocate
               (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar2);
   }
   else {
@@ -11924,7 +11924,7 @@ void TradeEngine::populateMechanicMenu(ghidra::vector * param_1)
   paVar2 = (allocator<ListData> *)new ((void *)(local_78)) ListData(3);
   // [seh] local_8 = 5;
   if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-    std::vector<>::_Emplace_reallocate<ListData>
+    ghidra::lib::vector___Emplace_reallocate
               (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar2);
   }
   else {
@@ -11947,7 +11947,7 @@ void TradeEngine::populateMechanicMenu(ghidra::vector * param_1)
   paVar2 = (allocator<ListData> *)new ((void *)(local_d8)) ListData(4);
   // [seh] local_8 = 7;
   if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-    std::vector<>::_Emplace_reallocate<ListData>
+    ghidra::lib::vector___Emplace_reallocate
               (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar2);
   }
   else {
@@ -12097,7 +12097,7 @@ LAB_0049626c:
       paVar7 = (allocator<ListData> *)new ((void *)(local_a8)) ListData(HVar11);
       local_8 = CONCAT31(uStack_7,3);
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar7);
       }
       else {
@@ -12449,7 +12449,7 @@ LAB_004967c0:
   paVar4 = (allocator<ListData> *)new ((void *)(local_a8)) ListData(iVar10);
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
   if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-    std::vector<>::_Emplace_reallocate<ListData>
+    ghidra::lib::vector___Emplace_reallocate
               (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar4);
     this_00 = local_a8;
   }
@@ -12496,7 +12496,7 @@ LAB_00496a69:
   paVar4 = (allocator<ListData> *)new ((void *)(local_108)) ListData(iVar10);
   // [seh] local_8 = CONCAT31(local_8._1_3_,6);
   if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-    std::vector<>::_Emplace_reallocate<ListData>
+    ghidra::lib::vector___Emplace_reallocate
               (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar4);
   }
   else {
@@ -12859,7 +12859,7 @@ void TradeEngine::populateMechanicModules(ghidra::vector * param_1)
           paVar6 = (allocator<ListData> *)new ((void *)(local_a8)) ListData(uVar12);
           // [seh] local_8 = CONCAT31(local_8._1_3_,8);
           if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-            std::vector<>::_Emplace_reallocate<ListData>
+            ghidra::lib::vector___Emplace_reallocate
                       (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar6);
           }
           else {
@@ -12960,7 +12960,7 @@ LAB_004970f5:
           paVar6 = (allocator<ListData> *)new ((void *)(local_a8)) ListData(uVar12);
           // [seh] local_8 = CONCAT31(local_8._1_3_,3);
           if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-            std::vector<>::_Emplace_reallocate<ListData>
+            ghidra::lib::vector___Emplace_reallocate
                       (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar6);
           }
           else {
@@ -13361,7 +13361,7 @@ void TradeEngine::populateMechanicArmaments(ghidra::vector * param_1)
             paVar4 = (allocator<ListData> *)new ((void *)(local_78)) ListData(iVar7);
             // [seh] local_8 = 5;
             if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-              std::vector<>::_Emplace_reallocate<ListData>
+              ghidra::lib::vector___Emplace_reallocate
                         (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar4);
               this_00 = local_78;
             }
@@ -13386,7 +13386,7 @@ void TradeEngine::populateMechanicArmaments(ghidra::vector * param_1)
             paVar4 = (allocator<ListData> *)new ((void *)(local_d8)) ListData(iVar7);
             // [seh] local_8 = 7;
             if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-              std::vector<>::_Emplace_reallocate<ListData>
+              ghidra::lib::vector___Emplace_reallocate
                         (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar4);
               this_00 = local_d8;
             }
@@ -13409,7 +13409,7 @@ void TradeEngine::populateMechanicArmaments(ghidra::vector * param_1)
             paVar4 = (allocator<ListData> *)new ((void *)(local_138)) ListData(iVar7);
             // [seh] local_8 = 9;
             if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-              std::vector<>::_Emplace_reallocate<ListData>
+              ghidra::lib::vector___Emplace_reallocate
                         (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar4);
             }
             else {
@@ -13441,7 +13441,7 @@ void TradeEngine::populateMechanicArmaments(ghidra::vector * param_1)
     // [seh] local_8 = 3;
   }
   if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-    std::vector<>::_Emplace_reallocate<ListData>
+    ghidra::lib::vector___Emplace_reallocate
               (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar4);
     (local_78)->~ListData();
   }
@@ -13566,7 +13566,7 @@ void TradeEngine::populateShips(ghidra::vector * param_1)
         pvVar2 = local_b8;
         // [seh] local_8 = CONCAT31(local_8._1_3_,3);
         if (*(ListData **)(local_b8 + 8) == *(ListData **)(local_b8 + 4)) {
-          std::vector<>::_Emplace_reallocate<ListData>
+          ghidra::lib::vector___Emplace_reallocate
                     (local_b8,*(ListData **)(local_b8 + 4),(ListData *)paVar8);
         }
         else {
@@ -14489,7 +14489,7 @@ void TradeEngine::populatePassengers(ghidra::vector * param_1)
           paVar7 = (allocator<ListData> *)new ((void *)(local_a8)) ListData(uVar12);
           // [seh] local_8 = CONCAT31(local_8._1_3_,8);
           if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-            std::vector<>::_Emplace_reallocate<ListData>
+            ghidra::lib::vector___Emplace_reallocate
                       (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar7);
           }
           else {
@@ -14537,7 +14537,7 @@ LAB_00499704:
   // [seh] local_8._0_1_ = 2;
   // [seh] local_8._1_3_ = 0;
   if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-    std::vector<>::_Emplace_reallocate<ListData>
+    ghidra::lib::vector___Emplace_reallocate
               (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar7);
   }
   else {
@@ -15556,7 +15556,7 @@ void TradeEngine::populateBountyItems(ghidra::vector * param_1)
     // [seh] local_8._0_1_ = 1;
     // [seh] local_8._1_3_ = 0;
     if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-      std::vector<>::_Emplace_reallocate<ListData>
+      ghidra::lib::vector___Emplace_reallocate
                 (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar4);
     }
     else {
@@ -15652,7 +15652,7 @@ void TradeEngine::populateBountyItems(ghidra::vector * param_1)
         paVar4 = (allocator<ListData> *)new ((void *)(local_108)) ListData(uVar11);
         // [seh] local_8 = CONCAT31(local_8._1_3_,7);
         if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-          std::vector<>::_Emplace_reallocate<ListData>
+          ghidra::lib::vector___Emplace_reallocate
                     (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar4);
         }
         else {

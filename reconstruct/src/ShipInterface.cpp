@@ -10048,11 +10048,11 @@ void ShipInterface::getShipCommandFunction(ShipCommand param_1)
   
   switch(in_EDX) {
   case 0:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,RakNet::RakPeer::IsNetworkSimulatorActive);
+    ghidra::lib::function_t(in_ECX,RakNet::RakPeer::IsNetworkSimulatorActive);
     return;
   default:
     PresentationData::getShipCommandFunction(in_stack_ffffffc8);
-    std::function<>::ghidra::lib::function_t<>();
+    ghidra::lib::function_t();
     return;
   case 2:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
@@ -10135,10 +10135,10 @@ void ShipInterface::getShipCommandFunction(ShipCommand param_1)
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
     return;
   case 0x19:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSelectTube);
+    ghidra::lib::function_t(in_ECX,doSelectTube);
     return;
   case 0x1a:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doDeselectTube);
+    ghidra::lib::function_t(in_ECX,doDeselectTube);
     return;
   case 0x1b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
@@ -10266,19 +10266,19 @@ void ShipInterface::getShipCommandFunction(ShipCommand param_1)
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
     return;
   case 0x35:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSelectTube1);
+    ghidra::lib::function_t(in_ECX,doSelectTube1);
     return;
   case 0x36:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSelectTube2);
+    ghidra::lib::function_t(in_ECX,doSelectTube2);
     return;
   case 0x37:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSelectTube3);
+    ghidra::lib::function_t(in_ECX,doSelectTube3);
     return;
   case 0x38:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSelectTube4);
+    ghidra::lib::function_t(in_ECX,doSelectTube4);
     return;
   case 0x39:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSelectTube5);
+    ghidra::lib::function_t(in_ECX,doSelectTube5);
     return;
   case 0x3a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
@@ -10336,16 +10336,16 @@ void ShipInterface::getShipCommandFunction(ShipCommand param_1)
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
     return;
   case 0x45:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doTogglePwrCurrentModuleEmcon);
+    ghidra::lib::function_t(in_ECX,doTogglePwrCurrentModuleEmcon);
     return;
   case 0x46:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doTogglePwrCurrentModulePower);
+    ghidra::lib::function_t(in_ECX,doTogglePwrCurrentModulePower);
     return;
   case 0x47:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doPwrRaisePriority);
+    ghidra::lib::function_t(in_ECX,doPwrRaisePriority);
     return;
   case 0x48:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doPwrLowerPriority);
+    ghidra::lib::function_t(in_ECX,doPwrLowerPriority);
     return;
   case 0x49:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
@@ -10543,79 +10543,79 @@ void ShipInterface::getShipCommandFunction(ShipCommand param_1)
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
     return;
   case 0x70:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSensorSelectDown);
+    ghidra::lib::function_t(in_ECX,doSensorSelectDown);
     return;
   case 0x71:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSensorSelectUp);
+    ghidra::lib::function_t(in_ECX,doSensorSelectUp);
     return;
   case 0x72:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSensorSelectRight);
+    ghidra::lib::function_t(in_ECX,doSensorSelectRight);
     return;
   case 0x73:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSensorSelectLeft);
+    ghidra::lib::function_t(in_ECX,doSensorSelectLeft);
     return;
   case 0x74:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doAlterServerSetting);
+    ghidra::lib::function_t(in_ECX,doAlterServerSetting);
     return;
   case 0x75:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSensorSetNavAndSensorLinked);
+    ghidra::lib::function_t(in_ECX,doSensorSetNavAndSensorLinked);
     return;
   case 0x76:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSensorUnsetNavAndSensorLinked);
+    ghidra::lib::function_t(in_ECX,doSensorUnsetNavAndSensorLinked);
     return;
   case 0x77:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSensorSetHistoryLocked);
+    ghidra::lib::function_t(in_ECX,doSensorSetHistoryLocked);
     return;
   case 0x78:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSensorUnsetHistoryLocked);
+    ghidra::lib::function_t(in_ECX,doSensorUnsetHistoryLocked);
     return;
   case 0x79:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSensorSetAuto);
+    ghidra::lib::function_t(in_ECX,doSensorSetAuto);
     return;
   case 0x7a:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSensorUnsetAuto);
+    ghidra::lib::function_t(in_ECX,doSensorUnsetAuto);
     return;
   case 0x7b:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doPwrSelectModule);
+    ghidra::lib::function_t(in_ECX,doPwrSelectModule);
     return;
   case 0x7c:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doEngSelectModule);
+    ghidra::lib::function_t(in_ECX,doEngSelectModule);
     return;
   case 0x7d:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doEngSelectComponent);
+    ghidra::lib::function_t(in_ECX,doEngSelectComponent);
     return;
   case 0x7e:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doEngMountComponent);
+    ghidra::lib::function_t(in_ECX,doEngMountComponent);
     return;
   case 0x7f:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doEngMoveComponent);
+    ghidra::lib::function_t(in_ECX,doEngMoveComponent);
     return;
   case 0x80:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doEngUnmountComponent);
+    ghidra::lib::function_t(in_ECX,doEngUnmountComponent);
     return;
   case 0x81:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doEngToggleScrew);
+    ghidra::lib::function_t(in_ECX,doEngToggleScrew);
     return;
   case 0x82:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doEngToggleShield);
+    ghidra::lib::function_t(in_ECX,doEngToggleShield);
     return;
   case 0x83:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSelectComponent);
+    ghidra::lib::function_t(in_ECX,doSelectComponent);
     return;
   case 0x84:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doAlterServerSetting);
+    ghidra::lib::function_t(in_ECX,doAlterServerSetting);
     return;
   case 0x85:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doAlterServerSetting);
+    ghidra::lib::function_t(in_ECX,doAlterServerSetting);
     return;
   case 0x86:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doEnableLADAR);
+    ghidra::lib::function_t(in_ECX,doEnableLADAR);
     return;
   case 0x87:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doDisableLADAR);
+    ghidra::lib::function_t(in_ECX,doDisableLADAR);
     return;
   case 0x88:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doToggleLADAR);
+    ghidra::lib::function_t(in_ECX,doToggleLADAR);
     return;
   case 0x89:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
@@ -10638,175 +10638,175 @@ void ShipInterface::getShipCommandFunction(ShipCommand param_1)
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
     return;
   case 0x8d:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doActivatePDS);
+    ghidra::lib::function_t(in_ECX,doActivatePDS);
     return;
   case 0x8e:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doDectivatePDS);
+    ghidra::lib::function_t(in_ECX,doDectivatePDS);
     return;
   case 0x8f:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doTogglePDS);
+    ghidra::lib::function_t(in_ECX,doTogglePDS);
     return;
   case 0x90:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doFireCM);
+    ghidra::lib::function_t(in_ECX,doFireCM);
     return;
   case 0x91:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommsSync);
+    ghidra::lib::function_t(in_ECX,doCommsSync);
     return;
   case 0x92:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommsTurnOnAuto);
+    ghidra::lib::function_t(in_ECX,doCommsTurnOnAuto);
     return;
   case 0x93:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommsTurnOffAuto);
+    ghidra::lib::function_t(in_ECX,doCommsTurnOffAuto);
     return;
   case 0x94:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doShipCargoDown);
+    ghidra::lib::function_t(in_ECX,doShipCargoDown);
     return;
   case 0x95:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doShipCargoUp);
+    ghidra::lib::function_t(in_ECX,doShipCargoUp);
     return;
   case 0x96:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doJettisonCargo);
+    ghidra::lib::function_t(in_ECX,doJettisonCargo);
     return;
   case 0x97:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doJettisonAllCargo);
+    ghidra::lib::function_t(in_ECX,doJettisonAllCargo);
     return;
   case 0x98:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMooredCargoDown);
+    ghidra::lib::function_t(in_ECX,doMooredCargoDown);
     return;
   case 0x99:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMooredCargoUp);
+    ghidra::lib::function_t(in_ECX,doMooredCargoUp);
     return;
   case 0x9a:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doTransferCargoFromMoored);
+    ghidra::lib::function_t(in_ECX,doTransferCargoFromMoored);
     return;
   case 0x9b:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doTransferCargoFromShip);
+    ghidra::lib::function_t(in_ECX,doTransferCargoFromShip);
     return;
   case 0x9c:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doHack);
+    ghidra::lib::function_t(in_ECX,doHack);
     return;
   case 0x9d:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doRepairHullAtDepot);
+    ghidra::lib::function_t(in_ECX,doRepairHullAtDepot);
     return;
   case 0x9e:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doRepairModulesAtDepot);
+    ghidra::lib::function_t(in_ECX,doRepairModulesAtDepot);
     return;
   case 0x9f:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doRearmAtDepot);
+    ghidra::lib::function_t(in_ECX,doRearmAtDepot);
     return;
   case 0xa0:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doBuyCMAtDepot);
+    ghidra::lib::function_t(in_ECX,doBuyCMAtDepot);
     return;
   case 0xa1:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doTutorialJump);
+    ghidra::lib::function_t(in_ECX,doTutorialJump);
     return;
   case 0xa2:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doTradeToMax);
+    ghidra::lib::function_t(in_ECX,doTradeToMax);
     return;
   case 0xa3:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doPerformTrade);
+    ghidra::lib::function_t(in_ECX,doPerformTrade);
     return;
   case 0xa4:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCancelTrade);
+    ghidra::lib::function_t(in_ECX,doCancelTrade);
     return;
   case 0xa5:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommerceBackToMenu);
+    ghidra::lib::function_t(in_ECX,doCommerceBackToMenu);
     return;
   case 0xa6:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommerceGetLicense);
+    ghidra::lib::function_t(in_ECX,doCommerceGetLicense);
     return;
   case 0xa7:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommerceTakeLoan);
+    ghidra::lib::function_t(in_ECX,doCommerceTakeLoan);
     return;
   case 0xa8:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommerceRepayLoan);
+    ghidra::lib::function_t(in_ECX,doCommerceRepayLoan);
     return;
   case 0xa9:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommerceTakeContract);
+    ghidra::lib::function_t(in_ECX,doCommerceTakeContract);
     return;
   case 0xaa:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommerceDeliverContract);
+    ghidra::lib::function_t(in_ECX,doCommerceDeliverContract);
     return;
   case 0xab:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doViewWire);
+    ghidra::lib::function_t(in_ECX,doViewWire);
     return;
   case 0xac:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMechanicToMenu);
+    ghidra::lib::function_t(in_ECX,doMechanicToMenu);
     return;
   case 0xad:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMechanicRepair);
+    ghidra::lib::function_t(in_ECX,doMechanicRepair);
     return;
   case 0xae:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMechanicBuyPod);
+    ghidra::lib::function_t(in_ECX,doMechanicBuyPod);
     return;
   case 0xaf:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMechanicSellPod);
+    ghidra::lib::function_t(in_ECX,doMechanicSellPod);
     return;
   case 0xb0:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMechanicUpgradePod);
+    ghidra::lib::function_t(in_ECX,doMechanicUpgradePod);
     return;
   case 0xb1:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMechanicCancelModule);
+    ghidra::lib::function_t(in_ECX,doMechanicCancelModule);
     return;
   case 0xb2:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMechanicModuleTransaction);
+    ghidra::lib::function_t(in_ECX,doMechanicModuleTransaction);
     return;
   case 0xb3:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMechanicBuyArmament);
+    ghidra::lib::function_t(in_ECX,doMechanicBuyArmament);
     return;
   case 0xb4:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMechanicSellArmament);
+    ghidra::lib::function_t(in_ECX,doMechanicSellArmament);
     return;
   case 0xb5:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doBuyShip);
+    ghidra::lib::function_t(in_ECX,doBuyShip);
     return;
   case 0xb6:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMooredWreckUnlockCargo);
+    ghidra::lib::function_t(in_ECX,doMooredWreckUnlockCargo);
     return;
   case 0xb7:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMooredWreckDownloadData);
+    ghidra::lib::function_t(in_ECX,doMooredWreckDownloadData);
     return;
   case 0xb8:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doSetViewShip);
+    ghidra::lib::function_t(in_ECX,doSetViewShip);
     return;
   case 0xb9:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,RakNet::RakPeer::IsNetworkSimulatorActive);
+    ghidra::lib::function_t(in_ECX,RakNet::RakPeer::IsNetworkSimulatorActive);
     return;
   case 0xba:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommerceTakePassenger);
+    ghidra::lib::function_t(in_ECX,doCommerceTakePassenger);
     return;
   case 0xbb:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doTurnOnSOS);
+    ghidra::lib::function_t(in_ECX,doTurnOnSOS);
     return;
   case 0xbc:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doTurnOffSOS);
+    ghidra::lib::function_t(in_ECX,doTurnOffSOS);
     return;
   case 0xc1:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doCommerceTakeBounty);
+    ghidra::lib::function_t(in_ECX,doCommerceTakeBounty);
     return;
   case 0xc2:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doQuitToMenu);
+    ghidra::lib::function_t(in_ECX,doQuitToMenu);
     return;
   case 0xc3:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doQuitToOS);
+    ghidra::lib::function_t(in_ECX,doQuitToOS);
     return;
   case 0xca:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doChangeDetails);
+    ghidra::lib::function_t(in_ECX,doChangeDetails);
     return;
   case 0xcb:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doBeginGame);
+    ghidra::lib::function_t(in_ECX,doBeginGame);
     return;
   case 0xcc:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doDeleteSave);
+    ghidra::lib::function_t(in_ECX,doDeleteSave);
     return;
   case 0xcd:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doJettisonComponent);
+    ghidra::lib::function_t(in_ECX,doJettisonComponent);
     return;
   case 0xce:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMoveModule);
+    ghidra::lib::function_t(in_ECX,doMoveModule);
     return;
   case 0xd5:
-    std::function<>::ghidra::lib::function_t<>(in_ECX,doMoveCargo);
+    ghidra::lib::function_t(in_ECX,doMoveCargo);
     return;
   }
 }

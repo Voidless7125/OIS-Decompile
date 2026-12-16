@@ -9333,7 +9333,7 @@ void Ship::addWaypoint(undefined4 param_2, undefined4 param_3)
   local_1c = 0;
   local_18 = 0;
   if (*(Waypoint **)((char *)this + 0x1cc) == pWVar1) {
-    std::vector<>::_Emplace_reallocate<Waypoint>
+    ghidra::lib::vector___Emplace_reallocate
               ((ghidra::vector *)((char *)this + 0x1c4),pWVar1,(Waypoint *)&local_30);
   }
   else {
@@ -9388,7 +9388,7 @@ void Ship::addWaypoint(GameObject * param_1)
     setWaypointFlags();
     return;
   }
-  std::vector<>::_Emplace_reallocate<Waypoint>
+  ghidra::lib::vector___Emplace_reallocate
             ((ghidra::vector *)((char *)this + 0x1c4),pWVar1,(Waypoint *)&local_28);
   setWaypointFlags();
   return;
@@ -10291,7 +10291,7 @@ void Ship::allStop()
   local_10 = 0;
   local_c = 0;
   if (*(Waypoint **)((char *)this + 0x1cc) == pWVar1) {
-    std::vector<>::_Emplace_reallocate<Waypoint>
+    ghidra::lib::vector___Emplace_reallocate
               ((ghidra::vector *)((char *)this + 0x1c4),pWVar1,(Waypoint *)&local_24);
   }
   else {

@@ -28,7 +28,7 @@ void OISConfiguration::configure()
   pRVar1 = DAT_0065d764;
   while (DAT_0065d764 = pRVar1, iVar2 != 0) {
     if (DAT_0065d768 == pRVar1) {
-      std::vector<>::_Emplace_reallocate<Resolution>(local_ec,pRVar1,(Resolution *)local_ec);
+      ghidra::lib::vector___Emplace_reallocate(local_ec,pRVar1,(Resolution *)local_ec);
     }
     else {
       *(DWORD *)pRVar1 = local_e4.dmPelsWidth;

@@ -90,7 +90,7 @@ UI_NavMap::UI_NavMap(ScreenInterface * param_1, Widget * param_2, bool * param_3
   *(undefined4 *)((char *)this + 0x46c) = 0;
   param_3 = (bool *)this;
   if (DAT_0065dabc == DAT_0065dab8) {
-    std::vector<>::_Emplace_reallocate<UI_NavMap*>
+    ghidra::lib::vector___Emplace_reallocate
               ((ghidra::vector *)&param_3,DAT_0065dab8,(UI_NavMap **)&param_3);
   }
   else {

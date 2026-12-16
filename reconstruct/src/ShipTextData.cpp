@@ -16,7 +16,7 @@ ghidra::func_class * ShipTextData::getTextDataFunction(ShipTextDataType param_1)
   
   switch(in_EDX) {
   case 0:
-    std::function<>::ghidra::lib::function_t<>((ghidra::lib::function_t *)in_ECX,returnNoString);
+    ghidra::lib::function_t((ghidra::lib::function_t *)in_ECX,returnNoString);
     return extraout_ECX_00;
   case 1:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
