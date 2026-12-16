@@ -19,6 +19,21 @@ typedef unsigned short     undefined2;
 // widen into the integer types the CONCAT**/assignment sites expect.
 struct undefined3 {
     unsigned char b[3];
+    undefined3() = default;
+    // Ghidra also assigns integers to a 3-byte piece (`local_14._1_3_ = 0xffffff`)
+    // and casts one out of an integer (`(undefined3)param_2`), so the type accepts
+    // the integer forms as well as the PDB field array.
+    undefined3(unsigned v) {
+        b[0] = (unsigned char)v;
+        b[1] = (unsigned char)(v >> 8);
+        b[2] = (unsigned char)(v >> 16);
+    }
+    undefined3 &operator=(unsigned v) {
+        b[0] = (unsigned char)v;
+        b[1] = (unsigned char)(v >> 8);
+        b[2] = (unsigned char)(v >> 16);
+        return *this;
+    }
     operator std::uint32_t() const {
         return (std::uint32_t)b[0] | ((std::uint32_t)b[1] << 8) | ((std::uint32_t)b[2] << 16);
     }
@@ -247,6 +262,121 @@ struct any_value {
 using ghidra::Singleton;
 // Ghidra's type for "some function": any arguments, any result.
 typedef ghidra::any_value code(...);
+
+// ---- Ghidra p-code piece accesses on scalar locals -------------------------
+// When the original code took a scalar apart with p-code PIECE ops, Ghidra keeps
+// the local's storage but renders every access as a "piece" member:
+//
+//     _N_M_   the M-byte piece that starts at byte offset N of the value
+//
+//   local_14._0_1_ = 5;                        // 1 byte at offset 0
+//   local_14 = CONCAT31(local_14._1_3_, 10);   // 3 bytes at offset 1
+//   if (0xf < local_2c._4_4_) { ... }          // 4 bytes at offset 4
+//   uStack_a8._0_2_ = 0xc83b;                  // 2 bytes at offset 0
+//
+// The reconstructed sources declare such locals `undefined4 local_14;`, which
+// spells the accesses as "member reference base type 'undefined4' is not a
+// structure or union".  The ghidra_uN unions below are layout-exact (sizeof is
+// exactly N bytes) and carry the piece names the sources actually use, while
+// still behaving like the integer they hold:
+//   * implicit conversion to the underlying scalar -- covers arithmetic,
+//     comparisons, `switch`, `if (x)`, casts, SUB**()/ZEXT**()/CONCAT**() args
+//     and function arguments declared as the plain scalar;
+//   * assignment from the underlying scalar -- CONCAT31(local,..) results, plain
+//     integer stores and arithmetic results assign back;
+//   * implicit copy construction/assignment (unions keep them) -- `local = other;`
+// De-aliasing the whole value is `_value` / `_bytes`; declaring a local as
+// `ghidra_u4 local_14;` instead of `undefined4 local_14;` makes both the piece
+// accesses and the ordinary integer uses compile.
+//
+// Pieces collected from reconstruct/src usage (offsets/lengths are exact):
+//   ghidra_u4: _0_1_ _1_3_ _0_2_ _2_2_ _2_1_ _3_1_ (plus _0_4_ / _value / _bytes)
+//   ghidra_u8: _0_1_ _1_1_ _2_1_ _1_3_ _0_2_ _2_2_ _4_2_ _6_2_ _0_4_ _4_4_
+//   ghidra_u3: _0_1_ _1_1_ _2_1_ _0_2_ _1_2_
+//   ghidra_u2: _0_1_ _1_1_
+//   ghidra_u1: _0_1_
+// Padding members are named _lead_<piece>_ so every member name stays unique
+// inside its union; they never need to be touched by the sources.
+union ghidra_u4 {
+    undefined4 _value;
+    undefined1 _bytes[4];
+    undefined4 _0_4_;
+    undefined2 _0_2_;
+    struct { undefined1 _0_1_; };
+    struct { undefined1 _lead_1_3_[1]; undefined3 _1_3_; };
+    struct { undefined1 _lead_2_2_[2]; undefined2 _2_2_; };
+    struct { undefined1 _lead_2_1_[2]; undefined1 _2_1_; };
+    struct { undefined1 _lead_3_1_[3]; undefined1 _3_1_; };
+
+    ghidra_u4() = default;
+    ghidra_u4(undefined4 v) : _value(v) {}
+    ghidra_u4 &operator=(undefined4 v) { _value = v; return *this; }
+    operator undefined4() const { return _value; }
+};
+
+union ghidra_u8 {
+    undefined8 _value;
+    undefined1 _bytes[8];
+    undefined8 _0_8_;
+    undefined4 _0_4_;
+    undefined2 _0_2_;
+    struct { undefined1 _0_1_; };
+    struct { undefined1 _lead_1_1_[1]; undefined1 _1_1_; };
+    struct { undefined1 _lead_2_1_[2]; undefined1 _2_1_; };
+    struct { undefined1 _lead_1_3_[1]; undefined3 _1_3_; };
+    struct { undefined1 _lead_2_2_[2]; undefined2 _2_2_; };
+    struct { undefined1 _lead_4_2_[4]; undefined2 _4_2_; };
+    struct { undefined1 _lead_6_2_[6]; undefined2 _6_2_; };
+    struct { undefined1 _lead_4_4_[4]; undefined4 _4_4_; };
+
+    ghidra_u8() = default;
+    ghidra_u8(undefined8 v) : _value(v) {}
+    ghidra_u8 &operator=(undefined8 v) { _value = v; return *this; }
+    operator undefined8() const { return _value; }
+};
+
+#pragma pack(push, 1)  // undefined3 is a 1-aligned 3-byte value; the 2-byte pieces must not pad it to 4
+union ghidra_u3 {
+    undefined3 _value;
+    undefined1 _bytes[3];
+    undefined3 _0_3_;
+    undefined2 _0_2_;
+    struct { undefined1 _0_1_; };
+    struct { undefined1 _lead_1_1_[1]; undefined1 _1_1_; };
+    struct { undefined1 _lead_2_1_[2]; undefined1 _2_1_; };
+    struct { undefined1 _lead_1_2_[1]; undefined2 _1_2_; };
+
+    ghidra_u3() = default;
+    ghidra_u3(undefined3 v) : _value(v) {}
+    ghidra_u3 &operator=(undefined3 v) { _value = v; return *this; }
+    ghidra_u3 &operator=(std::uint32_t v) { _value = v; return *this; }
+    operator std::uint32_t() const { return (std::uint32_t)_value; }
+};
+#pragma pack(pop)
+
+union ghidra_u2 {
+    undefined2 _value;
+    undefined1 _bytes[2];
+    undefined2 _0_2_;
+    struct { undefined1 _0_1_; };
+    struct { undefined1 _lead_1_1_[1]; undefined1 _1_1_; };
+
+    ghidra_u2() = default;
+    ghidra_u2(undefined2 v) : _value(v) {}
+    ghidra_u2 &operator=(undefined2 v) { _value = v; return *this; }
+    operator undefined2() const { return _value; }
+};
+
+union ghidra_u1 {
+    undefined1 _value;
+    undefined1 _0_1_;
+    undefined1 _bytes[1];
+
+    ghidra_u1() = default;
+    ghidra_u1(undefined1 v) : _value(v) {}
+    ghidra_u1 &operator=(undefined1 v) { _value = v; return *this; }
+    operator undefined1() const { return _value; }
+};
 
 // ---- Ghidra p-code helper "functions" --------------------------------------
 // CONCATnm(a, b): glue an n-byte value (high) to an m-byte value (low).
