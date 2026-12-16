@@ -6,12 +6,84 @@
 
 class Widget {
 public:
-    // Ghidra partial-write aliases (M-byte piece at byte offset N) on the
-    // recovered member layout; names kept verbatim.
-    union {
-        undefined1 _0_1_; undefined2 _0_2_; undefined3 _0_3_; undefined4 _0_4_;
-        struct { undefined1 _pad3[3]; undefined1 _3_1_; };
-    };
+// M2 rollout #11: real member layout, recovered from Decompile C/ois.exe/game/Widget.c
+// (9 definitions, 564 receiver-relative accesses incl. the Widget* source param_1 in the
+// copy/move ctors and the `local_14 = this` alias in unpackOptions -> 56 distinct offsets,
+// 0x000..0x180) and the allocation evidence in std/vector.c / ScreenElement.c.
+//
+// sizeof(Widget) == 0x188 (392) -- std::vector<Widget>::_Emplace_reallocate<> in
+// std/vector.c:4024/:4057/:4065 divides and advances by 0x188, and ScreenElement.c:104
+// constructs `Widget::Widget((Widget *)(this + 0x290),...)` while ScreenElement's next own
+// field is at +0x418 (0x418 - 0x290 = 0x188).  The class has no vtable (no Widget::vftable
+// anywhere; the dtor stores none) and no base class; it is a plain description object.
+//
+// What the dump proves: the Widget is a UI-element description parsed by DataLoader::
+// createWidget/configureWidgetExistValues/configureTextDataForWidget: option type id,
+// ShipDataType code, position/size (posX +0x08, posY +0x0c, width +0x10, height +0x14 --
+// UI_* classes read +0x2a0/+0x2a4 off the embedded Widget at ScreenElement+0x290), three
+// std::strings (label +0x1c, tooltip +0x34, exist-function name +0xb8), int/float value
+// pair (+0x50/+0x54), five std::function<> callback blocks (+0x58 numeric data, +0x88
+// unassigned, +0xd0 only +0x58/+0xd0/+0x130 are assigned in DataLoader, +0x100 unassigned,
+// +0x130 text data) each 0x24 bytes of inline storage followed by a manager/proxy pointer,
+// an 8-byte std::map option store (+0x168 head, +0x16c count), and scalar flags.
+//
+// Each std::function is kept as `char xxxStorage[36]` + `void * xxxManager`: the dtor calls
+// manager slot +0x10 with `p != this + <storage>`, the copy/move ctor clones through manager
+// slot 0, and the dump accesses those blocks only by address.  The 1-byte placeholder enums
+// (ShipDataType, ShipTextDataType, ShipDataInputType, ShipCommand) are `int` here -- using
+// the placeholder structs would change the offsets (same rule as Ship/ShipBehaviour/TradeEngine).
+// +0x128 and +0x000 are not initialised by Widget::Widget() itself (copy/move copy them;
+// DataLoader fills them before the copy).  Offsets/types/read-write counts and per-access
+// evidence: .agent/widget_offsets.md; every member is asserted in
+// .agent/check_widget_layout.cpp (offsetof + sizeof).
+    int typeId;                                // +0x000  widget option type index (0..0x27): copied by the copy/move ctors and set by DataLoader::createWidget from its option loop counter before the copy; Widget::Widget() itself leaves +0x000 untouched  [DataLoader.c:30973]
+    int dataType;                              // +0x004  ShipDataType code: DataLoader::createWidget stores `getShipDataType()` here before the copy; copied by both copy/move ctors; default 0  [DataLoader.c:31312]
+    int posX;                                  // +0x008  x position in layout units: parsed with atoi by createWidget into local_1e4 (Widget+0x08); the embedded Widget at ScreenElement+0x290 is read as `pRVar4 + 0x298` in Screen_Custom's layout loop  [DataLoader.c:30974]
+    int posY;                                  // +0x00c  y position in layout units: parsed with atoi by createWidget into local_1e0 (Widget+0x0c); read as `pRVar4 + 0x29c` and added to element height in Screen_Custom  [DataLoader.c:30979]
+    int width;                                 // +0x010  element width: parsed with atoi by createWidget into local_1dc; every UI_* class reads it as `*(int *)(this + 0x2a0)` (ScreenElement Widget +0x10) to build cocos2d::Size  [DataLoader.c:30984]
+    int height;                                // +0x014  element height: parsed with atoi by createWidget into local_1d8; UI_* reads `*(int *)(this + 0x2a4)` and Screen_Custom `pRVar4 + 0x2a4`  [DataLoader.c:30990]
+    bool field_0x018;                          // +0x018  byte flag, zeroed by the default ctor and copied; DataLoader::createWidget sets it to 1 for the 'cimage' option (local_1d4 = Widget+0x18)
+    char pad_0x019[3];                         // +0x019  alignment filler
+    std::string labelText;                     // +0x01c  std::string (buffer +0x1c..+0x2b, size +0x2c, cap +0x30): UI element label; UI_Checkbox formats it into the checkbox text (`%c%s`), default empty with cap 0xf, copied by the copy ctor
+    std::string tooltipText;                   // +0x034  std::string (size +0x44, cap +0x48): tooltip text; Widget::unpackOptions assigns it when the option key compares equal to "tooltip"
+    bool field_0x04c;                          // +0x04c  byte flag, zeroed by the ctor and copied by both copy ctors; no other use in this dump
+    char pad_0x04d[3];                         // +0x04d  alignment filler
+    int valueInt;                              // +0x050  integer value/value-mode of the widget, default 1; DataLoader::createWidget fills it from the trailing numeric config field; UI_Image compares it to 1 to pick the 'selected' image
+    float valueFloat;                          // +0x054  float companion of +0x050, default 0.0f; DataLoader::createWidget's trailing `%f` config field
+    char dataFunctionStorage[36];              // +0x058  std::function<> storage (0x24 bytes; manager pointer at +0x7c): numeric data accessor; DataLoader assigns ShipNumericalData::getDataFunction here, copy/move clones via the manager, dtor releases
+    void * dataFunctionManager;                // +0x07c  std::function manager/proxy pointer of +0x058 (0 = empty); cloned by calling its slot 0, released via slot +0x10
+    int field_0x080;                           // +0x080  value-source selector paired with +0x084: DataLoader::configureWidgetExistValues writes constants 0..5 while parsing `value`-style options
+    int field_0x084;                           // +0x084  integer argument of the +0x080 selector: atoi'd config field
+    char field_0x088[36];                      // +0x088  std::function<> storage (0x24 bytes; manager pointer at +0xac): second callback slot, only copied (through its manager) and destroyed in this dump; no assignment seen
+    void * field_0x0ac;                        // +0x0ac  std::function manager/proxy pointer of +0x088
+    bool field_0x0b0;                          // +0x0b0  byte flag set to 1 by DataLoader::configureTextDataForWidget/configureWidgetExistValues (local_13c = Widget+0xb0); zeroed by the ctor, copied
+    bool field_0x0b1;                          // +0x0b1  second byte of the ctor's 2-byte clear: DataLoader sets it to 1 after assigning the check function at +0xd0
+    char pad_0x0b2[2];                         // +0x0b2  alignment filler
+    int field_0x0b4;                           // +0x0b4  integer argument parsed from the exist-function name (`atoi` of the second split part); written by Widget::unpackExistFunction
+    std::string existFunctionName;             // +0x0b8  std::string (size +0xc8, cap +0xcc): ship-existence function name; unpackExistFunction assigns the second split part here and lower-cases it in place
+    char checkFunctionStorage[36];             // +0x0d0  std::function<> storage (0x24 bytes; manager pointer at +0xf4): check function; Widget::unpackExistFunction assigns ShipData::getCheckFunction here, DataLoader::configureWidgetExistValues too
+    void * checkFunctionManager;               // +0x0f4  std::function manager/proxy pointer of +0x0d0
+    bool field_0x0f8;                          // +0x0f8  byte flag zeroed by the ctor and copied; DataLoader sets local_f4 (Widget+0xf8) to 1 when it also configured +0x128/+0x12c
+    char pad_0x0f9[7];                         // +0x0f9  alignment filler
+    char field_0x100[36];                      // +0x100  std::function<> storage (0x24 bytes; manager pointer at +0x124): third callback slot, only copied and destroyed in this dump; no assignment seen
+    void * field_0x124;                        // +0x124  std::function manager/proxy pointer of +0x100
+    int field_0x128;                           // +0x128  ShipCommand code: DataLoader::createWidget stores `getShipCommandType()` in local_c4 (= Widget+0x128); Widget::Widget() does not initialise +0x128 (the copy/move ctors copy it)
+    int field_0x12c;                           // +0x12c  integer command argument paired with +0x128
+    char textFunctionStorage[36];              // +0x130  std::function<> storage (0x24 bytes; manager pointer at +0x154): text-data accessor; DataLoader::configureTextDataForWidget assigns ShipTextData::getTextDataFunction here
+    void * textFunctionManager;                // +0x154  std::function manager/proxy pointer of +0x130; the move ctor also treats it as a _Tree_comp_alloc-like pointer while stealing
+    int field_0x158;                           // +0x158  numeric text-data argument: configureTextDataForWidget stores the atoi'd second split part (= Widget+0x158); default 0
+    int field_0x15c;                           // +0x15c  ShipTextDataType code, stored by configureTextDataForWidget (ctor default 99); int because ShipTextDataType is a 1-byte placeholder in ois_fwd.hpp
+    void * field_0x160;                        // +0x160  output of ShipData::getShipCheckDataPointer(), stored by DataLoader::createWidget (local_8c = Widget+0x160); default 0
+    int field_0x164;                           // +0x164  ShipDataInputType code: createWidget stores getShipDataInputType() (local_88 = Widget+0x164); ctor default 0x43
+    void * optionsHead;                        // +0x168  std::map<std::string,std::string> head node (8-byte map: head + count at +0x16c): Widget option map; _Buyheadnode() stores it in the ctor, unpackOptions/getOptionAsBool/hasOption/getOption use map<>::operator[] / _Eqrange, dtor erases and deletes the 0x40-byte node
+    int optionsCount;                          // +0x16c  map element count (std::map size field at +0x16c); zeroed by the ctor, copied/moved with the map header
+    bool field_0x170;                          // +0x170  byte flag, zeroed by the ctor and copied; no other use in this dump
+    char pad_0x171[3];                         // +0x171  alignment filler
+    int field_0x174;                           // +0x174  integer config field: createWidget parses it with atoi into local_78 (= Widget+0x174); only copied in Widget.c
+    int field_0x178;                           // +0x178  dword, zeroed by the ctor and copied/moved; no other use in this dump (possibly a vector/array field but not proved)
+    int field_0x17c;                           // +0x17c  dword, zeroed by the ctor and copied/moved; no other use in this dump
+    int field_0x180;                           // +0x180  dword, zeroed by the ctor and copied/moved; no other use in this dump
+    char pad_0x184[4];                         // +0x184  tail padding to 0x188 (vector<Widget> stride 0x188)
 
     Widget();
     ~Widget();
@@ -22,3 +94,10 @@ public:
     bool hasOption(void * param_2);
     std::string * getOption(std::string * param_2, void * param_3);
 };
+
+// sizeof(Widget) == 0x188 -- std/vector.c:4024/:4057/:4065 vector<Widget> stride 0x188;
+// ScreenElement.c:104 Widget at +0x290, next ScreenElement field +0x418.  Offsets, widths
+// and per-access evidence: .agent/widget_offsets.md; every member is asserted in
+// .agent/check_widget_layout.cpp.
+static_assert(sizeof(Widget) == 0x188,
+              "Widget layout - see .agent/widget_offsets.md");
