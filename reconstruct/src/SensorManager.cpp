@@ -14,7 +14,7 @@ void SensorManager::down(Ship * param_1)
   double in_stack_ffffffc4;
   double in_stack_ffffffcc;
   
-  if (g_gameLogic[0x71] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(1);
       this_ = (SensorManager *)extraout_ECX;
@@ -38,7 +38,7 @@ void SensorManager::up(Ship * param_1)
   double in_stack_ffffffc4;
   double in_stack_ffffffcc;
   
-  if (g_gameLogic[0x71] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(1);
       this_ = (SensorManager *)extraout_ECX;
@@ -63,7 +63,7 @@ void SensorManager::left(Ship * param_1)
   undefined4 unaff_retaddr;
   double in_stack_00000008;
   
-  if (g_gameLogic[0x71] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(1);
       this_ = (SensorManager *)extraout_ECX;
@@ -92,7 +92,7 @@ void SensorManager::right(Ship * param_1)
   undefined4 unaff_retaddr;
   double in_stack_00000008;
   
-  if (g_gameLogic[0x71] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(1);
       this_ = (SensorManager *)extraout_ECX;
@@ -122,7 +122,7 @@ bool SensorManager::keyPressed(KeyCode param_1)
   
   if (((param_1 == 0x1c) || (param_1 == 0x25)) || (param_1 == 0x92)) {
     this_00 = *(Ship **)(g_gameData + 0xd0);
-    if (g_gameLogic[0x71] != (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(1);
         this_00 = (Ship *)extraout_ECX;
@@ -139,12 +139,12 @@ bool SensorManager::keyPressed(KeyCode param_1)
       if (((param_1 != 0x1b) && (param_1 != 0x29)) && (param_1 != 0x7f)) {
         return false;
       }
-      right(this,*(Ship **)(g_gameData + 0xd0));
+      right(*(Ship **)(g_gameData + 0xd0));
       return true;
     }
-    left(this,*(Ship **)(g_gameData + 0xd0));
+    left(*(Ship **)(g_gameData + 0xd0));
     return true;
   }
-  down(this,*(Ship **)(g_gameData + 0xd0));
+  down(*(Ship **)(g_gameData + 0xd0));
   return true;
 }

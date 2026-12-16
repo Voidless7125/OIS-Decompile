@@ -261,8 +261,8 @@ void TabletManager::getTabletSummary()
       local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
     }
   }
-  if (g_gameLogic[0x72] == (byte)0x0) {
-    if ((g_gameLogic[0x71] != (byte)0x0) &&
+  if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
+    if ((((byte *)g_gameLogic)[0x71] != (byte)0x0) &&
        (iVar1 = *(int *)(g_gameData + 0xcc), *(int *)(iVar1 + 0x70) == 4)) {
       uVar13 = 0x33;
       if (*(int *)(iVar1 + 0x3a8) == 0) {
@@ -1227,7 +1227,7 @@ void TabletManager::selectElement()
           local_c = *(int *)((char *)this + 0x24);
           local_10 = *(TabletManager **)((char *)this + 0x28);
         }
-        setElement(this,*(int *)(*(int *)(local_10 + local_c * 4) + 8));
+        setElement(*(int *)(*(int *)(local_10 + local_c * 4) + 8));
         *(undefined4 *)((char *)this + 0x24) = 0;
         uStack_30 = 0x55c101;
         debugPrint("GAME","Going to element %d");

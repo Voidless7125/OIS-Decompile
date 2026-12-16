@@ -313,7 +313,7 @@ void AIScavenge::runLogic(float param_1)
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
   pSVar7 = *(Ship **)((char *)this + 0x24);
-  if ((pSVar7[0x2ec] != (byte)0x0) || (*(int *)(pSVar7 + 0xd4) == 1)) goto LAB_00501bc1;
+  if ((((byte *)pSVar7)[0x2ec] != (byte)0x0) || (*(int *)(pSVar7 + 0xd4) == 1)) goto LAB_00501bc1;
   fVar16 = 5.0;
   if (5.0 < (1.5 - fVar17 * 0.5 * local_48 * local_48) * local_48 * fVar17) {
     randomPositionWithinRadius();
@@ -423,7 +423,7 @@ LAB_00501a0e:
     ghidra::str::assign(local_9c,"XX-XXX",6);
     // [seh] local_8._0_1_ = 9;
     (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3);
-    if (pSVar7[0x234] != (byte)0x0) {
+    if (((byte *)pSVar7)[0x234] != (byte)0x0) {
       uStack_7c = 0x501aaf;
       (this_02)->addLogLine(*(LogPriority *)(pSVar7 + 0x224), &DAT_00000004);
     }

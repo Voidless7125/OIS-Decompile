@@ -115,7 +115,7 @@ void UI_ComponentStorage::dragOnto(undefined4 param_1_00, int param_1, int param
     iVar2 = *(int *)(pSVar1 + 0x1f8);
     if ((uint)(*(int *)(iVar2 + 0x48) - *(int *)(iVar2 + 0x44) >> 2) < *(uint *)(iVar2 + 4)) {
       if (99 < param_2) {
-        if (g_gameLogic[0x71] != (byte)0x0) {
+        if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
           // [seh] ExceptionList = &stack0xfffffff0;
           ghidra::any_singleton();
           (this)->sendShipCommand(0x80,(double)((ulonglong)uVar4 << 0x20),(double)CONCAT44(pvVar7,unaff_ESI)
@@ -128,7 +128,7 @@ void UI_ComponentStorage::dragOnto(undefined4 param_1_00, int param_1, int param
         // [seh] ExceptionList = pvVar7;
         return;
       }
-      if (g_gameLogic[0x71] == (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         // [seh] ExceptionList = &stack0xfffffff0;
         ShipInterface::doEngUnmountComponent(pSVar1,param_2,0,0);
       }
@@ -432,7 +432,7 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
   pNVar5 = (NetworkData *)(int)((float)iVar7 - (*(float *)(iVar4 + 4) - param_3) / 40.0);
   pNVar6 = pNVar5 + iVar7 * (int)(param_2 / 40.0);
   if (((int)pNVar6 < 0) || (*(int *)((char *)this + 0x43c) * iVar7 <= (int)pNVar6)) {
-    if (g_gameLogic[0x71] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -446,7 +446,7 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
     pNVar5 = *(NetworkData **)(pSVar1 + 0x1f8);
     if ((NetworkData *)(*(int *)(pNVar5 + 0x48) - *(int *)(pNVar5 + 0x44) >> 2) <=
         pNVar6 + *(int *)(pSVar1 + 0x1e0)) {
-      if (g_gameLogic[0x71] == (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         uStack_38 = 0x5671e6;
         ShipInterface::doEngSelectComponent(pSVar1,-1,0,0);
       }
@@ -466,7 +466,7 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
     ghidra::str::assign(abStack_3c,"invmode",7);
     bVar2 = ((Widget *)((char *)this + 0x290))->getOptionAsBool();
     if (bVar2) {
-      if (g_gameLogic[0x71] == (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         uStack_38 = 0x567282;
         ShipInterface::doSelectComponent(*(Ship **)(g_gameData + 0xd0),(int)pNVar6,0,0);
         // [seh] ExceptionList = local_10;
@@ -477,7 +477,7 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
       pNVar5 = extraout_ECX_00;
       goto LAB_00567323;
     }
-    if (g_gameLogic[0x71] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
       uStack_38 = 0x5672d4;
       ShipInterface::doEngSelectComponent(*(Ship **)(g_gameData + 0xd0),(int)(pNVar6 + 100),0,0);
       // [seh] ExceptionList = local_10;

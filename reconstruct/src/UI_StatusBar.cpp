@@ -129,7 +129,7 @@ void UI_StatusBar::render()
   }
   iVar7 = *(int *)(pUVar3 + 0x440);
   iVar1 = **(int **)(pUVar3 + 0x42c);
-  if (pUVar3[0x430] == (byte)0x0) {
+  if (((byte *)pUVar3)[0x430] == (byte)0x0) {
     iVar9 = (**(code **)(**(int **)(pUVar3 + 0x428) + 0xb0))();
     local_38 = *(float *)(iVar9 + 4);
     local_34 = *(float *)(pUVar3 + 0x434);

@@ -89,7 +89,7 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
       ghidra::Singleton<void>::instance = pFVar4;
     }
     if (((uint)(*(int *)(pFVar4 + 0x10) - *(int *)(pFVar4 + 0xc) >> 2) <= uVar13) ||
-       (g_gameLogic[0x11b] != (byte)0x0)) break;
+       (((byte *)g_gameLogic)[0x11b] != (byte)0x0)) break;
     local_209 = '\x01';
     uVar13 = 0;
     while( true ) {
@@ -159,7 +159,7 @@ LAB_0043ba76:
       paVar5 = (allocator<ListData> *)new ((void *)(local_e8)) ListData(uVar13 + 3000);
       local_14 = 1;
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
       }
       else {
@@ -233,7 +233,7 @@ LAB_0043bcd1:
     paVar5 = (allocator<ListData> *)new ((void *)(local_148)) ListData(1000);
     local_14 = CONCAT31(local_14._1_3_,6);
     if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-      std::vector<>::_Emplace_reallocate<ListData>
+      ghidra::lib::vector___Emplace_reallocate
                 (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
     }
     else {
@@ -306,7 +306,7 @@ LAB_0043bcd1:
       paVar5 = (allocator<ListData> *)new ((void *)(local_1a8)) ListData(local_210);
       local_14 = CONCAT31(local_14._1_3_,9);
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
       }
       else {
@@ -375,7 +375,7 @@ LAB_0043bcd1:
       paVar5 = (allocator<ListData> *)new ((void *)(local_208)) ListData(local_214 + 2000);
       local_14 = CONCAT31(local_14._1_3_,0xc);
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
       }
       else {

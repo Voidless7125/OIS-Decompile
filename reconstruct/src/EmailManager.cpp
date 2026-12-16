@@ -565,7 +565,7 @@ void EmailManager::runLogic(CommsData * param_1, float param_2, bool param_3)
     }
     // [seh] local_8 = 0;
     iVar4 = DAT_0065830c;
-    if (g_gameLogic[0x11b] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x11b] == (byte)0x0) {
       iVar5 = *(int *)((char *)this + 0xc);
       uVar8 = 0;
       iVar6 = *(int *)((char *)this + 8);
@@ -640,7 +640,7 @@ LAB_0043a6bc:
           } while (uVar8 < (uint)(*(int *)((char *)this + 0xc) - iVar6 >> 2));
         }
         iVar4 = DAT_0065830c;
-        if (((g_gameLogic[0x72] != (byte)0x0) &&
+        if (((((byte *)g_gameLogic)[0x72] != (byte)0x0) &&
             (iVar4 = getUnsentEmailCount(), DAT_0065830c != -1)) &&
            ((DAT_0065830c < iVar4 &&
             (((DAT_0065830c != 0 && (iVar4 != 0)) &&
@@ -668,7 +668,7 @@ int EmailManager::getUnsentEmailCount()
   
   if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) == '\0') {
     iVar3 = 0;
-    if (g_gameLogic[0x11b] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x11b] == (byte)0x0) {
       uVar2 = 0;
       uVar4 = *(int *)((char *)this + 0xc) - *(int *)((char *)this + 8) >> 2;
       if (uVar4 != 0) {
@@ -882,7 +882,7 @@ void EmailManager::syncEmails(CommsData * param_1)
   local_1c = 0xf;
   local_30[0] = (undefined4 ***)((uint)local_30[0] & 0xffffff00);
   // [seh] local_8 = 0;
-  if (g_gameLogic[0x11b] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x11b] == (byte)0x0) {
     uVar7 = 0;
     this_00 = *(EmailManager **)((char *)this + 8);
     if (*(int *)((char *)this + 0xc) - (int)this_00 >> 2 != 0) {

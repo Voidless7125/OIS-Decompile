@@ -421,11 +421,11 @@ void AIHunt::runLogic(float param_1)
   float unaff_EBP;
   
   if (*(int *)((char *)this + 0x30) == 0) {
-    runTravelLogic(this,unaff_EBP);
+    runTravelLogic(unaff_EBP);
     return;
   }
   if (*(int *)((char *)this + 0x30) == 1) {
-    runLurkLogic(this,unaff_EBP);
+    runLurkLogic(unaff_EBP);
   }
   return;
 }

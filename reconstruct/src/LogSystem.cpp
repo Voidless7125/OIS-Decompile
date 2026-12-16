@@ -361,7 +361,7 @@ void LogSystem::addLogLine(LogPriority param_1, char * param_2, ...)
     ghidra::lib::vector__erase((ghidra::vector *)(param_1 + 0x38));
     setHistoryItem((LogSystem *)param_1,*(int *)(param_1 + 0x14));
   }
-  if (g_gameLogic[0x70] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
     local_4060 = (LogLine *)&uStack_408c;
     ghidra::str::ctor
               ((std::string *)&uStack_408c,(std::string *)(*(int *)param_1 + 0x238));

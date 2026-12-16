@@ -145,7 +145,7 @@ void SoundEngine::playSound(Ship * param_1, Sound param_2, int param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (*this != (byte)0x0) {
-    if ((g_gameLogic[0x71] == (byte)0x0) && (g_gameLogic[0x72] == (byte)0x0)) {
+    if ((((byte *)g_gameLogic)[0x71] == (byte)0x0) && (((byte *)g_gameLogic)[0x72] == (byte)0x0)) {
       ghidra::str::ctor
                 ((std::string *)&stack0xffffffd0,(std::string *)(param_1 + 0x238));
       // [seh] local_8 = 0;

@@ -1738,7 +1738,7 @@ LAB_00528b97:
       }
       // [seh] local_8 = 6;
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)&local_78);
       }
       else {

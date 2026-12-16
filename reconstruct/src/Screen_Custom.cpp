@@ -160,15 +160,15 @@ void Screen_Custom::configureElements()
       local_1c = (double)CONCAT44((undefined4 *)(iVar10 + iVar14),(undefined4)local_1c);
       switch(*(undefined4 *)(iVar10 + iVar14)) {
       case 0:
-        renderText(this,(Widget *)(iVar14 + iVar10));
+        renderText((Widget *)(iVar14 + iVar10));
         break;
       case 1:
       case 2:
-        renderPercentileBar(this,(Widget *)(iVar14 + iVar10));
+        renderPercentileBar((Widget *)(iVar14 + iVar10));
         break;
       case 3:
       case 4:
-        renderBDBar(this,(Widget *)(iVar14 + iVar10));
+        renderBDBar((Widget *)(iVar14 + iVar10));
         break;
       case 5:
         ((char *)this)[4] = (byte)0x1;
@@ -179,7 +179,7 @@ void Screen_Custom::configureElements()
         renderButton(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14),true);
         break;
       case 7:
-        renderImage(this,(Widget *)(iVar14 + iVar10));
+        renderImage((Widget *)(iVar14 + iVar10));
         break;
       case 8:
         pRVar4 = (Ref *)operator_new(0x448);
@@ -210,7 +210,7 @@ void Screen_Custom::configureElements()
         goto LAB_00542215;
       case 9:
         ((char *)this)[4] = (byte)0x1;
-        renderHelmControl(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderHelmControl((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 10:
         ((char *)this)[4] = (byte)0x1;
@@ -242,7 +242,7 @@ void Screen_Custom::configureElements()
         pRVar4[0x419] = (Ref)0x1;
         pdVar6 = *(double **)((char *)this + 0x24);
         if (*(double **)((char *)this + 0x28) == pdVar6) {
-          std::vector<>::_Emplace_reallocate<double>
+          ghidra::lib::vector___Emplace_reallocate
                     ((ghidra::vector *)((char *)this + 0x20),pdVar6,(double *)&local_1c);
         }
         else {
@@ -266,7 +266,7 @@ void Screen_Custom::configureElements()
         }
         break;
       case 0xb:
-        renderSelectedObjectSummary(this,(Widget *)(iVar14 + iVar10));
+        renderSelectedObjectSummary((Widget *)(iVar14 + iVar10));
         break;
       case 0xc:
         ((char *)this)[4] = (byte)0x1;
@@ -304,7 +304,7 @@ void Screen_Custom::configureElements()
         (pRVar4)->retain();
         pdVar6 = *(double **)((char *)this + 0x24);
         if (*(double **)((char *)this + 0x28) == pdVar6) {
-          std::vector<>::_Emplace_reallocate<double>
+          ghidra::lib::vector___Emplace_reallocate
                     ((ghidra::vector *)((char *)this + 0x20),pdVar6,(double *)&local_1c);
         }
         else {
@@ -344,7 +344,7 @@ void Screen_Custom::configureElements()
         (pRVar4)->retain();
         pdVar6 = *(double **)((char *)this + 0x24);
         if (*(double **)((char *)this + 0x28) == pdVar6) {
-          std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar6,&local_24);
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar6,&local_24);
         }
         else {
           *pdVar6 = 0.0;
@@ -376,7 +376,7 @@ void Screen_Custom::configureElements()
         goto LAB_00542215;
       case 0xf:
         ((char *)this)[4] = (byte)0x1;
-        renderEngPanel(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderEngPanel((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x10:
         ((char *)this)[4] = (byte)0x1;
@@ -405,7 +405,7 @@ void Screen_Custom::configureElements()
         goto LAB_00542ca3;
       case 0x11:
         ((char *)this)[4] = (byte)0x1;
-        renderComponentStorage(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderComponentStorage((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x12:
         ((char *)this)[4] = (byte)0x1;
@@ -448,13 +448,13 @@ void Screen_Custom::configureElements()
         if (*(double **)((char *)this + 0x28) == pdVar6) goto LAB_00542bb0;
         goto LAB_00542258;
       case 0x13:
-        renderShipHullState(this,(Widget *)(iVar14 + iVar10));
+        renderShipHullState((Widget *)(iVar14 + iVar10));
         break;
       case 0x14:
-        renderSensorDisplay(this,(Widget *)(iVar14 + iVar10));
+        renderSensorDisplay((Widget *)(iVar14 + iVar10));
         break;
       case 0x15:
-        renderSensorWaveform(this,(Widget *)(iVar14 + iVar10));
+        renderSensorWaveform((Widget *)(iVar14 + iVar10));
         break;
       case 0x16:
         pRVar4 = (Ref *)operator_new(0x440);
@@ -486,7 +486,7 @@ void Screen_Custom::configureElements()
         goto LAB_00542215;
       case 0x17:
         ((char *)this)[4] = (byte)0x1;
-        renderWeaponTubes(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderWeaponTubes((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x18:
         pRVar4 = (Ref *)operator_new(0x430);
@@ -538,23 +538,23 @@ void Screen_Custom::configureElements()
         goto LAB_00542ca3;
       case 0x1a:
         ((char *)this)[4] = (byte)0x1;
-        renderTextBox(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderTextBox((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x1b:
         ((char *)this)[4] = (byte)0x1;
-        renderSlider(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderSlider((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x1c:
         ((char *)this)[4] = (byte)0x1;
-        renderSelector(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderSelector((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x1d:
         ((char *)this)[4] = (byte)0x1;
-        renderSelectTray(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderSelectTray((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x1e:
         ((char *)this)[4] = (byte)0x1;
-        renderCheckbox(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderCheckbox((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x1f:
         ((char *)this)[4] = (byte)0x1;
@@ -584,7 +584,7 @@ void Screen_Custom::configureElements()
         goto LAB_00542cc9;
       case 0x20:
         ((char *)this)[4] = (byte)0x1;
-        renderSystemBar(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderSystemBar((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x21:
         ((char *)this)[4] = (byte)0x1;
@@ -627,7 +627,7 @@ void Screen_Custom::configureElements()
         pdVar6 = *(double **)((char *)this + 0x24);
         local_24 = 0.0;
         if (*(double **)((char *)this + 0x28) == pdVar6) {
-          std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar6,&local_24);
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar6,&local_24);
         }
         else {
           *pdVar6 = 0.0;
@@ -688,10 +688,10 @@ LAB_00542bb0:
         *(int *)((char *)this + 0x24) = *(int *)((char *)this + 0x24) + 8;
         goto LAB_0054226c;
       case 0x23:
-        renderAdShell(this,(Widget *)(iVar14 + iVar10));
+        renderAdShell((Widget *)(iVar14 + iVar10));
         break;
       case 0x24:
-        renderNewsTicker(this,(Widget *)(iVar14 + iVar10));
+        renderNewsTicker((Widget *)(iVar14 + iVar10));
         break;
       case 0x25:
         local_108 = (UI_Sheet *)operator_new(0x4c0);
@@ -722,7 +722,7 @@ LAB_00542215:
         if (*(double **)((char *)this + 0x28) == pdVar6) {
           pdVar13 = (double *)&local_1c;
 LAB_00542265:
-          std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar6,pdVar13);
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar6,pdVar13);
         }
         else {
 LAB_00542258:
@@ -743,7 +743,7 @@ LAB_0054226c:
         }
         break;
       case 0x26:
-        renderIntroSequence(this,(Widget *)(iVar14 + iVar10));
+        renderIntroSequence((Widget *)(iVar14 + iVar10));
       }
       uVar2 = local_28;
       iVar5 = *(int *)(*(int *)((char *)this + 0xc) + 400);
@@ -848,7 +848,7 @@ ScreenElement * Screen_Custom::renderPercentileBar(Widget * param_1)
   (this_00)->retain();
   pdVar1 = *(double **)((char *)this + 0x24);
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -936,7 +936,7 @@ ScreenElement * Screen_Custom::renderBDBar(Widget * param_1)
   (this_00)->retain();
   pdVar2 = *(double **)((char *)this + 0x24);
   if (*(double **)((char *)this + 0x28) == pdVar2) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar2,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar2,(double *)&local_20)
     ;
   }
   else {
@@ -1034,7 +1034,7 @@ ScreenElement * Screen_Custom::renderButton(Widget * param_1, bool param_2)
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_1c);
   pSVar6 = local_14;
-  if (local_14[0x14] == (byte)0x0) {
+  if (((byte *)local_14)[0x14] == (byte)0x0) {
     iVar7 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
   }
   else {
@@ -1050,7 +1050,7 @@ ScreenElement * Screen_Custom::renderButton(Widget * param_1, bool param_2)
   pdVar3 = *(double **)(pSVar6 + 0x24);
   local_1c = 0.0;
   if (*(double **)(pSVar6 + 0x28) == pdVar3) {
-    std::vector<>::_Emplace_reallocate<double>
+    ghidra::lib::vector___Emplace_reallocate
               ((ghidra::vector *)(pSVar6 + 0x20),pdVar3,(double *)&local_1c);
   }
   else {
@@ -1129,7 +1129,7 @@ ScreenElement * Screen_Custom::renderEngPanel(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -1226,7 +1226,7 @@ ScreenElement * Screen_Custom::renderComponentStorage(Widget * param_1)
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
     local_48 = 0x543d17;
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -1315,7 +1315,7 @@ ScreenElement * Screen_Custom::renderWeaponTubes(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -1403,7 +1403,7 @@ ScreenElement * Screen_Custom::renderImage(Widget * param_1)
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
     uStack_48 = 0x5440d5;
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -1461,7 +1461,7 @@ ScreenElement * Screen_Custom::renderIntroSequence(Widget * param_1)
   *(undefined4 *)(this_00 + 0x43c) = 0;
   pGVar3 = g_gameLogic;
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-  if ((OISConfiguration::skipIntro == false) && (g_gameLogic[0x78] != (byte)0x0)) {
+  if ((OISConfiguration::skipIntro == false) && (((byte *)g_gameLogic)[0x78] != (byte)0x0)) {
     *(undefined4 *)(this_00 + 0x448) = 1;
     *(undefined4 *)(this_00 + 0x44c) = 0;
     *(undefined4 *)(this_00 + 0x440) = 0x3fc00000;
@@ -1497,7 +1497,7 @@ ScreenElement * Screen_Custom::renderIntroSequence(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -1575,7 +1575,7 @@ ScreenElement * Screen_Custom::renderAdShell(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -1669,7 +1669,7 @@ ScreenElement * Screen_Custom::renderNewsTicker(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -1744,7 +1744,7 @@ ScreenElement * Screen_Custom::renderShipHullState(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -1828,7 +1828,7 @@ ScreenElement * Screen_Custom::renderSensorWaveform(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -1905,7 +1905,7 @@ ScreenElement * Screen_Custom::renderSensorDisplay(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -1984,7 +1984,7 @@ ScreenElement * Screen_Custom::renderSelectedObjectSummary(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -2138,7 +2138,7 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
   // [seh] local_8 = 6;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_28);
   pSVar6 = local_18;
-  if (local_18[0x14] == (byte)0x0) {
+  if (((byte *)local_18)[0x14] == (byte)0x0) {
     iVar8 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
   }
   else {
@@ -2167,7 +2167,7 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
   }
   pdVar4 = *(double **)(pSVar6 + 0x24);
   if (*(double **)(pSVar6 + 0x28) == pdVar4) {
-    std::vector<>::_Emplace_reallocate<double>
+    ghidra::lib::vector___Emplace_reallocate
               ((ghidra::vector *)(pSVar6 + 0x20),pdVar4,(double *)&local_28);
   }
   else {
@@ -2276,7 +2276,7 @@ ScreenElement * Screen_Custom::renderHelmControl(Widget * param_1)
   ((Ref *)this_00)->retain();
   pdVar2 = *(double **)((char *)this + 0x24);
   if (*(double **)((char *)this + 0x28) == pdVar2) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar2,&local_28);
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar2,&local_28);
   }
   else {
     *(int *)((char *)this + 0x24) = *(int *)((char *)this + 0x24) + 8;
@@ -2375,7 +2375,7 @@ LAB_005455b6:
   pdVar2 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar2) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar2,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar2,(double *)&local_20)
     ;
   }
   else {
@@ -2446,7 +2446,7 @@ ScreenElement * Screen_Custom::renderTextBox(Widget * param_1)
   }
   bVar5 = ShipData::currentlyBoardedShip != (Ship *)0x0;
   ((byte *)(this_00))[0x287] = 1;
-  if (((bVar5) && (this_00[0x418] != (byte)0x0)) &&
+  if (((bVar5) && (((byte *)this_00)[0x418] != (byte)0x0)) &&
      (fVar1 = *(float *)(this_00 + 0x444), *(float *)(this_00 + 0x444) = fVar1 - 0.0,
      fVar1 - 0.0 <= 0.0)) {
     *(undefined4 *)(this_00 + 0x444) = 0x3f800000;
@@ -2476,7 +2476,7 @@ ScreenElement * Screen_Custom::renderTextBox(Widget * param_1)
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar2) {
     local_48 = 0x5458ec;
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar2,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar2,(double *)&local_20)
     ;
   }
   else {
@@ -2570,7 +2570,7 @@ ScreenElement * Screen_Custom::renderCheckbox(Widget * param_1)
   pdVar2 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar2) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar2,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar2,(double *)&local_20)
     ;
   }
   else {
@@ -2647,7 +2647,7 @@ ScreenElement * Screen_Custom::renderSystemBar(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -2741,7 +2741,7 @@ ScreenElement * Screen_Custom::renderSelector(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -2832,7 +2832,7 @@ ScreenElement * Screen_Custom::renderSelectTray(Widget * param_1)
   pdVar1 = *(double **)((char *)this + 0x24);
   local_20 = 0.0;
   if (*(double **)((char *)this + 0x28) == pdVar1) {
-    std::vector<>::_Emplace_reallocate<double>((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x20),pdVar1,(double *)&local_20)
     ;
   }
   else {
@@ -2887,7 +2887,7 @@ void Screen_Custom::clickOnObject(int param_1)
   iVar1 = *(int *)(*(int *)((char *)this_ + 0x10) + 100);
   if (*(int *)(iVar1 + 0x124 + iVar5) != 0) {
     if (*(char *)(iVar5 + 0xf8 + iVar1) == '\0') {
-      if (g_gameLogic[0x71] != (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(1);
           this_ = (Screen_Custom *)extraout_ECX;
@@ -2952,7 +2952,7 @@ void Screen_Custom::updateExistence(Widget * param_1, int param_2)
     bVar5 = ghidra::lib::_Func_class__operator_x28_x29
                       ((ghidra::func_class *)(pWVar4 + 0xd0),*(undefined4 *)(g_gameData + 0xd0),
                        *(undefined4 *)(pWVar4 + 0xb4));
-    if (pWVar4[0xb1] != (byte)0x0) {
+    if (((byte *)pWVar4)[0xb1] != (byte)0x0) {
       bVar5 = !bVar5;
     }
     goto switchD_005462ed_default;

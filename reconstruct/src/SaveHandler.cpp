@@ -541,7 +541,7 @@ void SaveHandler::packMetaData(_iobuf * param_1)
             ((std::string *)&stack0xffffff54,
              (std::string *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0x60));
   writeMetaDataStr();
-  local_78 = (uint)(g_gameLogic[0x11b] != (byte)0x0);
+  local_78 = (uint)(((byte *)g_gameLogic)[0x11b] != (byte)0x0);
   local_74 = 0x3f4;
   local_6d = 0;
   fwrite(&local_74,4,1,(FILE *)param_1);
@@ -923,7 +923,7 @@ void SaveHandler::loadGame()
       loadGameV11(this_01,(_iobuf *)_File);
       break;
     case (void *)0xc:
-      loadGameV12(this,(_iobuf *)_File);
+      loadGameV12((_iobuf *)_File);
       break;
     default:
       debugPrint("SAVEHANDLER","Unknown save version. Cancelling load.");

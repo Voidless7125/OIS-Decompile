@@ -541,7 +541,7 @@ void CargoHold::addOption(int param_1, GoodContainmentOption param_2)
   if ((param_1 < 0) ||
      (((0 < *(int *)((char *)this + 8) && (*(int *)((char *)this + 8) <= param_1)) ||
       (*(int *)(this + param_1 * 4 + 0xc) == 0)))) {
-    addPod(this,param_1);
+    addPod(param_1);
   }
   if ((param_2 != 0) && (param_2 - 1 < 3)) {
     *(undefined1 *)(param_2 + *(int *)(this + param_1 * 4 + 0xc)) = 1;

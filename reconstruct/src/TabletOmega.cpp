@@ -128,7 +128,7 @@ TabletOmega::TabletOmega()
     *(int *)((char *)this + 0x34) = *(int *)((char *)this + 0x34) + 4;
   }
   *(undefined4 *)((char *)this + 4) = 0;
-  render(this,(bool)uVar4);
+  render((bool)uVar4);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -659,7 +659,7 @@ void TabletOmega::renderHeader()
       puVar4 = (undefined4 *)*puVar4;
     }
     *(undefined1 *)puVar4 = 0;
-    renderTopFrame(this,*(std::string **)((char *)this + 0x24));
+    renderTopFrame(*(std::string **)((char *)this + 0x24));
     strUsingArgs((char *)local_a4,"`@O`^m`$e`0g`!a `9O`#S `3v1.01");
     renderCenterLine(this,*(undefined4 *)((char *)this + 0x24));
     this_00 = *(std::string **)((char *)this + 0x24);
@@ -782,7 +782,7 @@ LAB_0055ddd6:
     ghidra::str::assign
               (local_a4,(char *)ppppcVar10,(int)ppppcVar9 - (int)((int)ppppcVar10 + 1));
     renderCenterLine(this,*(undefined4 *)((char *)this + 0x24));
-    renderBottomFrame(this,*(std::string **)((char *)this + 0x24));
+    renderBottomFrame(*(std::string **)((char *)this + 0x24));
     if (0xf < local_30) {
       pnVar11 = (nothrow_t *)(local_30 + 1);
       ppppcVar10 = (char ****)local_44[0];
@@ -819,13 +819,13 @@ void TabletOmega::renderFooter()
     }
     *(undefined1 *)puVar1 = 0;
     local_18 = 0x55dfab;
-    renderTopFrame(this,*(std::string **)((char *)this + 0x2c));
+    renderTopFrame(*(std::string **)((char *)this + 0x2c));
     local_18 = 0;
     local_28[0] = (std::string)0x0;
     ghidra::str::assign(local_28,"[`$arrows`!] - [`$return`!]",0x1b);
     renderLine(this,*(undefined4 *)((char *)this + 0x2c),2);
     local_18 = 0x55dfe3;
-    renderBottomFrame(this,*(std::string **)((char *)this + 0x2c));
+    renderBottomFrame(*(std::string **)((char *)this + 0x2c));
   }
   return;
 }
@@ -881,7 +881,7 @@ bool TabletOmega::keyPressed(KeyCode param_1)
   else {
     if (param_1 != 0x1b) {
       if (param_1 != 0x84) {
-        pTVar4 = getTab(this,*(int *)(*(int *)((char *)this + 0x30) + *(int *)((char *)this + 4) * 4));
+        pTVar4 = getTab(*(int *)(*(int *)((char *)this + 0x30) + *(int *)((char *)this + 4) * 4));
         (**(code **)(**(int **)(pTVar4 + 0x1c) + 8))(param_1);
         return true;
       }
@@ -890,7 +890,7 @@ bool TabletOmega::keyPressed(KeyCode param_1)
         return true;
       }
       SVar2 = pSVar5[0xd0];
-      if (g_gameLogic[0x71] == (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         if (SVar2 != (byte)0x0) {
           ShipInterface::doTurnOffShip(pSVar5,0,0,0);
           return true;
@@ -913,7 +913,7 @@ bool TabletOmega::keyPressed(KeyCode param_1)
       *(undefined4 *)((char *)this + 4) = 0;
     }
   }
-  render(this,SUB41(this,0));
+  render(SUB41(this,0));
   iVar7 = -1;
   SVar6 = 8;
   pSVar5 = *(Ship **)(g_gameData + 0xd0);

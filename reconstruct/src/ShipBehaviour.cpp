@@ -705,7 +705,7 @@ void ShipBehaviour::detectWeaponLaunch(Ship * param_1, Weapon * param_2)
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
     (*(ShipChatter **)((char *)this + 0x3c))->addMessage(3);
     this_00 = *(LogSystem **)(this_01 + 0x130);
-    if ((this_00 != (LogSystem *)0x0) && (this_00[0x234] != (byte)0x0)) {
+    if ((this_00 != (LogSystem *)0x0) && (((byte *)this_00)[0x234] != (byte)0x0)) {
       uStack_a4 = 0x503783;
       (this_00)->addLogLine(*(LogPriority *)(this_00 + 0x224), &DAT_00000004);
     }
@@ -827,7 +827,7 @@ void ShipBehaviour::runLogic(float param_1)
   // [seh] puStack_c = &DAT_005bf7b0;
   // [seh] local_10 = ExceptionList;
   // [cookie] fVar6 = (float)(___security_cookie ^ (uint)&stack0xfffffffc);
-  if ((*(int *)(g_gameData + 0xd0) == 0) && (g_gameLogic[0x70] == (byte)0x0)) {
+  if ((*(int *)(g_gameData + 0xd0) == 0) && (((byte *)g_gameLogic)[0x70] == (byte)0x0)) {
     return;
   }
   iVar8 = *(int *)((char *)this + 200);
@@ -878,7 +878,7 @@ LAB_005039e9:
   }
   switch(*(undefined4 *)((char *)this + 0x70)) {
   case 1:
-    merchant_runLogic(this,fVar6);
+    merchant_runLogic(fVar6);
     break;
   case 7:
   case 8:
@@ -887,7 +887,7 @@ LAB_005039e9:
     }
   case 2:
   case 6:
-    general_runLogic(this,fVar6);
+    general_runLogic(fVar6);
   }
   (**(code **)(**(int **)((char *)this + 0xd0) + 0x14))();
   if (((char *)this)[0x50] == (byte)0x0) {
@@ -1717,7 +1717,7 @@ LAB_00504f30:
                 (abStack_84,(std::string *)(*(int *)((char *)this + 0x6c) + 0x238));
       // [seh] local_8 = 0xffffffff;
       (*(ShipChatter **)((char *)this + 0x3c))->addMessage(2);
-      if (param_1[0x234] != (byte)0x0) {
+      if (((byte *)param_1)[0x234] != (byte)0x0) {
         (this_03)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000004);
       }
     }
@@ -1730,7 +1730,7 @@ LAB_00504f30:
                 (abStack_84,(std::string *)(*(int *)((char *)this + 0x6c) + 0x238));
       // [seh] local_8 = 0xffffffff;
       (*(ShipChatter **)((char *)this + 0x3c))->addMessage(3);
-      if (param_1[0x234] != (byte)0x0) {
+      if (((byte *)param_1)[0x234] != (byte)0x0) {
         this_02 = extraout_ECX;
         if (((*(char *)(*(int *)(param_1 + 0x40) + 0x34) == '\0') && (local_11 == '\0')) &&
            (local_12 != '\0')) {

@@ -161,7 +161,7 @@ bool AppDelegate::applicationDidFinishLaunching()
       pcVar5 = *(char **)pcVar5;
     }
     OISConfiguration::displayHeight = atoi(pcVar5);
-    if (g_gameLogic[0x70] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x70] == (byte)0x0) {
       if ((OISConfiguration::displayWidth < 1) || (OISConfiguration::displayHeight < 1))
       goto LAB_004023fe;
     }
@@ -326,7 +326,7 @@ void AppDelegate::applicationWillClose()
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if (g_gameLogic[0x71] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     pNVar2 = ghidra::any_singleton();
     if (*(int *)(pNVar2 + 0x20) != 0) {
       pNVar2 = ghidra::any_singleton();

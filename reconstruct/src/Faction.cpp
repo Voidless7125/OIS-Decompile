@@ -324,7 +324,7 @@ bool Faction::officeAtLocation(char * param_2)
   // [cookie] pcVar7 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] local_8 = 0;
   iVar10 = 0xb0;
-  if (g_gameLogic[0x11b] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x11b] == (byte)0x0) {
     iVar10 = 0xbc;
   }
   pbVar1 = *(std::string **)(this + iVar10 + 4);

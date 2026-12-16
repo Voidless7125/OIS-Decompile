@@ -512,7 +512,7 @@ LAB_0051d47d:
       local_50 = fVar17;
       if (pCVar14 != (CounterMeasure *)0x0) {
         debugPrint("AI","%s: detected a target: %s");
-        setTarget(this,(GameObject *)(pCVar14 + 8));
+        setTarget((GameObject *)(pCVar14 + 8));
       }
     }
   }
@@ -1036,7 +1036,7 @@ void Weapon::runLogic(float param_1)
       (pFVar5)->setFlag();
     }
   }
-  runEmissionsLogic(this,fVar4);
+  runEmissionsLogic(fVar4);
   if ((*(float *)((char *)this + 300) == -9999.0) && (*(float *)((char *)this + 0x130) == -9999.0)) {
     *(undefined1 **)((char *)this + 0x41c) = &DAT_bf800000;
   }
@@ -1068,7 +1068,7 @@ LAB_0051e40d:
   iVar1 = *(int *)((char *)this + 0x3d0);
   if (iVar1 != 0) {
     if (iVar1 == 1) {
-      runTravelLogic(this,fVar4);
+      runTravelLogic(fVar4);
     }
     else if (iVar1 == 2) {
       local_30 = 0x51e43c;

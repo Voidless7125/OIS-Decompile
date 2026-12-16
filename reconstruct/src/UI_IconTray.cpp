@@ -604,7 +604,7 @@ void UI_IconTray::render()
       local_44 = (*(int *)(pUVar22 + 0x448) + 1) * (iVar7 - (int)pAVar9) - *(int *)(pUVar22 + 0x448)
       ;
       local_34 = pAVar9;
-      if (pUVar22[0x457] != (byte)0x0) {
+      if (((byte *)pUVar22)[0x457] != (byte)0x0) {
         ghidra::str::assign((std::string *)&stack0xffffff00,"white.png",9);
         local_30 = (AnimationFrames *)loadSprite();
         iVar17 = *(int *)local_30;
@@ -718,12 +718,12 @@ void UI_IconTray::render()
           *(int *)(pUVar22 + 0x484) = *(int *)(pUVar22 + 0x484) + 4;
         }
         iVar17 = local_50;
-        if (pUVar22[0x454] != (byte)0x0) {
+        if (((byte *)pUVar22)[0x454] != (byte)0x0) {
           iVar7 = *(int *)local_4c;
           bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar25,(uint)fVar24);
           if (!bVar3) {
-            if (pUVar22[0x455] == (byte)0x0) {
-              if (pUVar22[0x456] != (byte)0x0) {
+            if (((byte *)pUVar22)[0x455] == (byte)0x0) {
+              if (((byte *)pUVar22)[0x456] != (byte)0x0) {
                 ghidra::str::ctor
                           ((std::string *)&stack0xffffff00,
                            (std::string *)(iVar17 + 0x20 + iVar7));
@@ -787,7 +787,7 @@ LAB_0056c27d:
                     ((std::string *)&stack0xffffff00,(std::string *)(iVar7 + 4 + iVar17));
           pAVar9 = (AnimationFrames *)loadSprite();
           local_30 = pAVar9;
-          if (pUVar22[0x459] == (byte)0x0) {
+          if (((byte *)pUVar22)[0x459] == (byte)0x0) {
             pfVar6 = (float *)(**(code **)(*(int *)pAVar9 + 0xb0))();
             if ((*pfVar6 == (float)*(int *)(pUVar22 + 0x44c)) &&
                (iVar17 = (**(code **)(*(int *)pAVar9 + 0xb0))(),
@@ -1012,7 +1012,7 @@ LAB_0056cc59:
     } while (local_54 < iVar17 * iVar7);
   }
   pUVar18 = local_4c;
-  if (pUVar22[0x430] == (byte)0x0) goto LAB_0056d21d;
+  if (((byte *)pUVar22)[0x430] == (byte)0x0) goto LAB_0056d21d;
   if (((uint)(iVar17 * iVar7) < (uint)((*(int *)(local_4c + 4) - *(int *)local_4c) / 0x60)) &&
      (0 < *(int *)(pUVar22 + 0x42c))) {
     pbVar12 = (std::string *)strUsingArgs((char *)local_2c);
@@ -1058,7 +1058,7 @@ LAB_0056cc59:
        (uint)((*(int *)(pUVar18 + 4) - *(int *)pUVar18) / 0x60)) && (0 < *(int *)(pUVar22 + 0x42c)))
   {
     uVar19 = 0x37;
-    if (pUVar22[0x431] != (byte)0x0) {
+    if (((byte *)pUVar22)[0x431] != (byte)0x0) {
       uVar19 = 0x25;
     }
   }
@@ -1144,7 +1144,7 @@ LAB_0056d043:
     }
     if ((int)uVar15 <= *(int *)(pUVar22 + 0x42c) + *(int *)(pUVar22 + 0x440)) goto LAB_0056d0b3;
     local_54 = 0x37;
-    if (pUVar22[0x432] != (byte)0x0) {
+    if (((byte *)pUVar22)[0x432] != (byte)0x0) {
       local_54 = 0x25;
     }
   }
@@ -1619,7 +1619,7 @@ void UI_IconTray::dragOnto(undefined4 param_1, int param_2, float param_4, float
     }
     iVar2 = (*(int *)((char *)this + 0x42c) + iVar2) * *(int *)((char *)this + 0x43c) + local_40;
     ShipInterface::getShipCommandFunction(in_stack_ffffff74);
-    std::function<>::ghidra::lib::function_t<>(local_3c,in_stack_ffffff74);
+    ghidra::lib::function_t(local_3c,in_stack_ffffff74);
     // [seh] local_8._0_1_ = 1;
     if (local_18 != (ghidra::lib::function_t *)0x0) {
       local_58 = (double)param_2;

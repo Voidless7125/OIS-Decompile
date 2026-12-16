@@ -90,7 +90,7 @@ UI_NavMap::UI_NavMap(ScreenInterface * param_1, Widget * param_2, bool * param_3
   *(undefined4 *)((char *)this + 0x46c) = 0;
   param_3 = (bool *)this;
   if (DAT_0065dabc == DAT_0065dab8) {
-    std::vector<>::_Emplace_reallocate<UI_NavMap*>
+    ghidra::lib::vector___Emplace_reallocate
               ((ghidra::vector *)&param_3,DAT_0065dab8,(UI_NavMap **)&param_3);
   }
   else {
@@ -719,7 +719,7 @@ void UI_NavMap::render()
   (**(code **)(*(int *)this + 0x108))();
   // [seh] puStack_90 = (undefined4 *)0x5763db;
   pSVar4 = ghidra::any_singleton();
-  if (pSVar4[0x285] == (byte)0x0) {
+  if (((byte *)pSVar4)[0x285] == (byte)0x0) {
     if (((char *)this)[0x45d] == (byte)0x0) {
       iVar7 = *(int *)(g_gameData + 0xd0);
       if (*(int *)(iVar7 + 0x60) == -1) {
@@ -797,7 +797,7 @@ LAB_00576887:
 LAB_00576676:
     renderSector();
     if (((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1))
-       && (pSVar4 = ghidra::any_singleton(), pSVar4[0x285] == (byte)0x0)) {
+       && (pSVar4 = ghidra::any_singleton(), ((byte *)pSVar4)[0x285] == (byte)0x0)) {
       if (((char *)this)[0x45d] != (byte)0x0) goto LAB_0057689d;
       renderMiniMap();
     }
@@ -1546,7 +1546,7 @@ LAB_00577eb2:
   *(undefined4 *)(pSVar1 + 0x1c8) = *(undefined4 *)(pSVar1 + 0x1c4);
   (**(code **)(*(int *)this_ + 0x294))();
   pSVar2 = ghidra::any_singleton();
-  if (pSVar2[0x285] != (byte)0x0) {
+  if (((byte *)pSVar2)[0x285] != (byte)0x0) {
     pSVar2 = ghidra::any_singleton();
     (pSVar2)->describeCurrentState();
   }
@@ -1575,7 +1575,7 @@ void UI_NavMap::mouseHoverUpdate(undefined4 param_2, undefined4 param_3)
   *(undefined4 *)((char *)this + 0x4d4) = param_2;
   *(undefined4 *)((char *)this + 0x4d8) = param_3;
   pSVar3 = ghidra::any_singleton();
-  if (pSVar3[0x285] != (byte)0x0) {
+  if (((byte *)pSVar3)[0x285] != (byte)0x0) {
     puVar4 = (undefined4 *)worldPositionForPosition(this,local_18,param_2,param_3);
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     uVar1 = *puVar4;
@@ -1670,14 +1670,14 @@ void UI_NavMap::mouseUp(undefined4 param_2, undefined4 param_3)
   if (((char *)this)[0x45d] == (byte)0x0) {
     if (PresentationData::m_mapZoomLevel != 0) {
       pSVar8 = ghidra::any_singleton();
-      if (pSVar8[0x285] != (byte)0x0) {
+      if (((byte *)pSVar8)[0x285] != (byte)0x0) {
         editorModeClick(this,param_2,param_3);
         goto LAB_00578503;
       }
       worldPositionForPosition(this);
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
       if ((((char *)this)[0x45c] == (byte)0x0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
-        if (g_gameLogic[0x72] == (byte)0x0) {
+        if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
           ghidra::any_singleton();
           dVar12 = (double)(PresentationData::m_mapZoomLevel + 1);
           iVar5 = 0x3a;
@@ -1708,7 +1708,7 @@ void UI_NavMap::mouseUp(undefined4 param_2, undefined4 param_3)
         }
         debugPrint("WORLD","Plotting point over: %f, %f",(double)local_34,SUB84((double)local_30,0),
                    (int)((ulonglong)(double)local_30 >> 0x20));
-        if (g_gameLogic[0x72] == (byte)0x0) {
+        if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
           ghidra::any_singleton();
           (this_01)->sendShipCommand(0x3a,
                      (double)CONCAT44(uVar4,(int)((ulonglong)
@@ -1721,7 +1721,7 @@ void UI_NavMap::mouseUp(undefined4 param_2, undefined4 param_3)
                     (*(Ship **)(g_gameData + 0xd0),(int)local_34,(int)local_30,
                      PresentationData::m_mapZoomLevel + 1);
         }
-        if (g_gameLogic[0x72] == (byte)0x0) {
+        if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
           ghidra::any_singleton();
           dVar12 = 0.0;
           iVar5 = 5;
@@ -2569,7 +2569,7 @@ void UI_NavMap::renderDetectionCone(SensorData * param_1, NM_MapObject * param_2
     this_01 = (Color3B *)((int)&param_2 + 1);
   }
   else {
-    if (param_1[0x45] == (byte)0x0) {
+    if (((byte *)param_1)[0x45] == (byte)0x0) {
 switchD_0057999c_caseD_1:
       pcVar13 = (code *)PTR_YELLOW_005cf704;
 LAB_00579a28:
@@ -2738,7 +2738,7 @@ LAB_00579e70:
     }
   }
   else {
-    if (param_1[0x45] != (byte)0x0) {
+    if (((byte *)param_1)[0x45] != (byte)0x0) {
       if (iVar14 == 1) {
 LAB_00579e4c:
         ppvVar6 = (void **)strUsingArgs((char *)local_2c);
@@ -2833,7 +2833,7 @@ LAB_00579e7a:
     iVar14 = *(int *)(this_00 + 0xd8);
     if (iVar14 == 1) {
       uVar16 = 0x25;
-      if (local_4c[0x45d] == (byte)0x0) {
+      if (((byte *)local_4c)[0x45d] == (byte)0x0) {
         uVar16 = 0x37;
       }
     }
@@ -3211,7 +3211,7 @@ void UI_NavMap::renderCraft(Ship * param_1, SensorData * param_2, float param_3)
       (**(code **)(iVar1 + 0x2c))();
     }
     pUVar14 = local_40;
-    if (local_40[0x45d] != (byte)0x0) {
+    if (((byte *)local_40)[0x45d] != (byte)0x0) {
       strUsingArgs(&stack0xffffff8c);
       pUVar9 = UIText::create();
       *(UIText **)(pbVar6 + 0x30) = pUVar9;
@@ -3381,7 +3381,7 @@ void UI_NavMap::renderSector()
   local_7c = this_;
   local_14 = pVVar8;
   pSVar9 = ghidra::any_singleton();
-  if (pSVar9[0x285] != (byte)0x0) {
+  if (((byte *)pSVar9)[0x285] != (byte)0x0) {
     pbVar10 = (std::string *)strUsingArgs((char *)local_54);
     // [seh] local_8 = 0;
     pSVar11 = cocos2d::Sprite::create(pbVar10);
@@ -3425,7 +3425,7 @@ void UI_NavMap::renderSector()
   local_88 = pSVar13;
   if (*(int *)(pSVar13 + 0x88) - iVar21 >> 2 != 0) {
     do {
-      if ((g_gameLogic[0x72] == (byte)0x0) ||
+      if ((((byte *)g_gameLogic)[0x72] == (byte)0x0) ||
          (iVar21 = *(int *)(iVar21 + (int)local_64 * 4), *(int *)(iVar21 + 0x54) == 1)) {
 LAB_0057aee3:
         local_60 = (UIText *)((int)local_64 * 4);
@@ -3507,7 +3507,7 @@ LAB_0057aee3:
           (**(code **)(**(int **)(local_58 + 0x20) + 0x4c))();
           // [seh] local_8._0_1_ = 9;
           pSVar9 = ghidra::any_singleton();
-          if ((pSVar9[0x285] != (byte)0x0) &&
+          if ((((byte *)pSVar9)[0x285] != (byte)0x0) &&
              ((*(int *)(*(int *)(pUVar15 + *(int *)(pSVar13 + 0x84)) + 0x54) == 4 ||
               (*(int *)(*(int *)(pUVar15 + *(int *)(pSVar13 + 0x84)) + 0x54) == 3)))) {
             ghidra::str::ctor
@@ -3703,7 +3703,7 @@ LAB_0057b953:
   }
   pSVar9 = ghidra::any_singleton();
   pcVar31 = (code *)PTR_Color3B_005cf468;
-  if (pSVar9[0x285] != (byte)0x0) {
+  if (((byte *)pSVar9)[0x285] != (byte)0x0) {
     iVar21 = *(int *)(pSVar13 + 0xa8);
     local_68 = pSVar13 + 0xa8;
     local_58 = (UIText *)0x0;
@@ -4340,7 +4340,7 @@ LAB_0057b953:
   if ((float)in_XMM0_Da <= 1.0) {
     local_64 = in_XMM0_Da;
   }
-  if (pUVar34[0x45d] == (byte)0x0) {
+  if (((byte *)pUVar34)[0x45d] == (byte)0x0) {
     uVar32 = 0;
     uVar18 = ghidra::lib::vector__size((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x214));
     pSVar13 = local_88;
@@ -4349,7 +4349,7 @@ LAB_0057b953:
         ppJVar17 = ghidra::lib::vector__operator_x5b_x5d
                              ((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x214),uVar32);
         pSVar4 = (SensorData *)*ppJVar17;
-        if ((pSVar4[9] != (byte)0x0) && (pSVar4[8] != (byte)0x0)) {
+        if ((((byte *)pSVar4)[9] != (byte)0x0) && (((byte *)pSVar4)[8] != (byte)0x0)) {
           renderSensorObject(pUVar34,pSVar4,(float)pVVar8);
         }
         uVar32 = uVar32 + 1;
@@ -4440,7 +4440,7 @@ LAB_0057d42a:
       pNVar25 = ghidra::lib::vector__operator_x5b_x5d
                           ((ghidra::vector *)(*(int *)(g_gameData + 0xcc) + 0x324),(uint)pvVar28);
       if (*(int *)(pNVar25 + 0x24) == **(int **)(g_gameData + 0xd8)) {
-        if (g_gameLogic[0x72] != (byte)0x0) {
+        if (((byte *)g_gameLogic)[0x72] != (byte)0x0) {
           local_74 = &stack0xfffffecc;
           pNVar25 = ghidra::lib::vector__operator_x5b_x5d
                               ((ghidra::vector *)(*(int *)(g_gameData + 0xcc) + 0x324),(uint)local_70);
@@ -4480,7 +4480,7 @@ LAB_0057d61e:
       pSVar13 = local_88;
     } while (local_70 < uVar18);
   }
-  if (g_gameLogic[0x72] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x72] != (byte)0x0) {
     centreOfMap(pUVar34);
     // [seh] local_8 = 0x4d;
     local_70 = (ghidra::vector *)FogInstance::getChunk((float)pVVar8);
@@ -5063,7 +5063,7 @@ bool UI_NavMap::keyUp(KeyCode param_1)
   uVar7 = uVar2;
   switch(param_1) {
   case 7:
-    if (g_gameLogic[0x72] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
       ghidra::any_singleton();
       iVar6 = 7;
       this_01 = extraout_ECX_02;
@@ -5081,7 +5081,7 @@ LAB_0057ead8:
   case 10:
   case 0x23:
   case 0xa4:
-    if (g_gameLogic[0x72] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
       ghidra::any_singleton();
       iVar6 = 0xf;
       this_01 = extraout_ECX_01;
@@ -5129,7 +5129,7 @@ LAB_0057ead8:
     **(undefined1 **)((char *)this + 0x288) = 1;
     break;
   case 0x7e:
-    if (g_gameLogic[0x72] == (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
       ghidra::any_singleton();
       iVar6 = 6;
       this_01 = extraout_ECX_00;
@@ -5167,7 +5167,7 @@ LAB_0057eae3:
                  (int)((ulonglong)(double)in_stack_ffffffcc >> 0x20),
                  SUB84((double)in_stack_ffffffd0,0),
                  (int)((ulonglong)(double)in_stack_ffffffd0 >> 0x20));
-      if (g_gameLogic[0x72] == (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
         ghidra::any_singleton();
         (this_00)->sendShipCommand(0x3a,
                    (double)CONCAT44(uVar7,(int)((ulonglong)
@@ -5180,7 +5180,7 @@ LAB_0057eae3:
                   (*(Ship **)(g_gameData + 0xd0),(int)in_stack_ffffffcc,(int)in_stack_ffffffd0,
                    PresentationData::m_mapZoomLevel + 1);
       }
-      if (g_gameLogic[0x72] == (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
         ghidra::any_singleton();
         iVar6 = 5;
         this_01 = extraout_ECX;

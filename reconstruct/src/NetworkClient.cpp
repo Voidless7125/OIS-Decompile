@@ -961,7 +961,7 @@ LAB_0041beac:
             local_44 = 0;
             local_54 = fVar1;
             if (*(Waypoint **)(iVar25 + 0x1cc) == pWVar5) {
-              std::vector<>::_Emplace_reallocate<Waypoint>
+              ghidra::lib::vector___Emplace_reallocate
                         ((ghidra::vector *)(iVar25 + 0x1c4),pWVar5,(Waypoint *)&local_5c);
             }
             else {

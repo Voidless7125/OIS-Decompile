@@ -115,7 +115,7 @@ void Room::render(float param_1, Node * param_2)
         // [seh] local_8 = 4;
         pVVar2 = *(Vec3 **)(pRVar10 + 0xa8);
         if (*(Vec3 **)(pRVar10 + 0xac) == pVVar2) {
-          std::vector<>::_Emplace_reallocate<CameraPos>
+          ghidra::lib::vector___Emplace_reallocate
                     ((ghidra::vector *)(pRVar10 + 0xa4),(CameraPos *)pVVar2,(CameraPos *)local_64);
         }
         else {

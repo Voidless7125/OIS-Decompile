@@ -49,9 +49,9 @@ bool Game::init()
   pGVar4 = g_gameLogic;
   pGVar8 = g_gameLogic + 0x71;
   *(undefined4 *)g_gameLogic = 1;
-  if ((*pGVar8 == (byte)0x0) && (pGVar8 = extraout_ECX, pGVar4[0x72] == (byte)0x0)) {
+  if ((*pGVar8 == (byte)0x0) && (pGVar8 = extraout_ECX, ((byte *)pGVar4)[0x72] == (byte)0x0)) {
 LAB_00402d47:
-    if (pGVar4[0x70] == (byte)0x0) goto LAB_00402d57;
+    if (((byte *)pGVar4)[0x70] == (byte)0x0) goto LAB_00402d57;
   }
   else {
     ghidra::any_singleton();
@@ -68,17 +68,17 @@ LAB_00402d47:
     (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x290));
     pGVar4 = g_gameLogic;
     pGVar8 = extraout_ECX_00;
-    if (g_gameLogic[0x72] == (byte)0x0) goto LAB_00402d47;
+    if (((byte *)g_gameLogic)[0x72] == (byte)0x0) goto LAB_00402d47;
   }
   (pGVar8)->initialiseScenario();
   pGVar4 = g_gameLogic;
   pGVar8 = extraout_ECX_01;
 LAB_00402d57:
-  if (pGVar4[0x72] != (byte)0x0) {
+  if (((byte *)pGVar4)[0x72] != (byte)0x0) {
     (pGVar8)->initialiseClient(true);
     pGVar4 = g_gameLogic;
   }
-  if (pGVar4[0x70] != (byte)0x0) {
+  if (((byte *)pGVar4)[0x70] != (byte)0x0) {
     pSVar5 = ghidra::any_singleton();
     *(ServerPresentationInterface **)((char *)this + 0x294) = pSVar5;
     (**(code **)(*(int *)this + 0x10c))(pSVar5);
@@ -144,23 +144,23 @@ void Game::update(float param_1)
   // [cookie] pcVar2 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar2;
-  if (g_gameLogic[0x71] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     this_00 = ghidra::any_singleton();
     (this_00)->runLogic((float)pcVar2);
   }
-  if (g_gameLogic[0x70] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
     pSVar3 = ghidra::any_singleton();
     (**(code **)(*(int *)pSVar3 + 0x1e8))(param_1);
     pNVar4 = ghidra::any_singleton();
     (pNVar4)->runLogic((float)pcVar2);
   }
-  if (g_gameLogic[0x73] == (byte)0x0) {
-    if ((g_gameLogic[0x72] != (byte)0x0) || (g_gameLogic[0x71] != (byte)0x0)) {
+  if (((byte *)g_gameLogic)[0x73] == (byte)0x0) {
+    if ((((byte *)g_gameLogic)[0x72] != (byte)0x0) || (((byte *)g_gameLogic)[0x71] != (byte)0x0)) {
       (g_gameLogic)->runClientLogic((float)pcVar2);
     }
     this_02 = g_gameLogic;
-    if ((g_gameLogic[0x72] != (byte)0x0) ||
-       ((g_gameLogic[0x70] != (byte)0x0 &&
+    if ((((byte *)g_gameLogic)[0x72] != (byte)0x0) ||
+       ((((byte *)g_gameLogic)[0x70] != (byte)0x0 &&
         (pNVar4 = ghidra::any_singleton(), this_02 = extraout_ECX, *(int *)(pNVar4 + 0x1c) == 3))
        )) {
       (this_02)->runServerLogic((float)pcVar2);

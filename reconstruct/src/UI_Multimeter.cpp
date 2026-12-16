@@ -200,7 +200,7 @@ void UI_Multimeter::specialDataCheckFunction(float param_1)
     fVar6 = (float)iVar4 + (((float)iVar3 / 32767.0) * 3.0 - 1.5);
   }
   *(float *)((char *)this + 0x440) = fVar6;
-  if ((pSVar1[0x1d] == (byte)0x0) && (*(float *)((char *)this + 0x43c) == -86.0)) {
+  if ((((byte *)pSVar1)[0x1d] == (byte)0x0) && (*(float *)((char *)this + 0x43c) == -86.0)) {
     *(float *)((char *)this + 0x43c) = fVar6;
   }
   else {

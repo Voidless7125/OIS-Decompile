@@ -583,7 +583,7 @@ LAB_00583192:
         operator_delete(pvVar15,pnVar17);
       }
       ghidra::str::append((std::string *)local_2c,"\n",1);
-      if (((this_00[0x45] == (byte)0x0) || (iVar13 = *(int *)(this_00 + 0xe0), iVar13 == 0))
+      if (((((byte *)this_00)[0x45] == (byte)0x0) || (iVar13 = *(int *)(this_00 + 0xe0), iVar13 == 0))
          || (iVar13 == 1)) {
         strUsingArgs((char *)local_44);
         // [seh] local_8._0_1_ = 10;
@@ -709,7 +709,7 @@ LAB_00584182:
           }
           operator_delete(pvVar15,pnVar17);
         }
-        if (this_00[0x10c] == (byte)0x0) {
+        if (((byte *)this_00)[0x10c] == (byte)0x0) {
           uVar18 = 0xd;
           pcVar11 = "`2IFF : `@no\n";
         }

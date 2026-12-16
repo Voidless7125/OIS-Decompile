@@ -137,7 +137,7 @@ void UI_BDBar::render()
     }
     operator_delete(pvVar10,pnVar11);
   }
-  if (pUVar13[0x435] == (byte)0x0) {
+  if (((byte *)pUVar13)[0x435] == (byte)0x0) {
     iVar7 = **(int **)(pUVar13 + 0x430);
     iVar5 = *(int *)(pUVar13 + 0x440);
     pfVar4 = (float *)(**(code **)(**(int **)(pUVar13 + 0x428) + 0xb0))();
@@ -199,7 +199,7 @@ void UI_BDBar::render()
   }
   iVar7 = *(int *)(pUVar13 + 0x444);
   iVar5 = **(int **)(pUVar13 + 0x42c);
-  if (pUVar13[0x435] == (byte)0x0) {
+  if (((byte *)pUVar13)[0x435] == (byte)0x0) {
     iVar8 = (**(code **)(**(int **)(pUVar13 + 0x428) + 0xb0))();
     local_40 = *(float *)(iVar8 + 4);
     local_38 = *(float *)(pUVar13 + 0x43c);

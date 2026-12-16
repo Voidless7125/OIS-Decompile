@@ -1386,7 +1386,7 @@ LAB_00551d28:
       if (!bVar3) goto LAB_00551d28;
       if ((-1 < (int)uVar1) &&
          (uVar1 < (uint)(*(int *)(iVar2 + 0x5c) - *(int *)(iVar2 + 0x58) >> 2))) {
-        describeModule(this,*(ModuleSaleInstance **)(*(int *)(iVar2 + 0x58) + uVar1 * 4));
+        describeModule(*(ModuleSaleInstance **)(*(int *)(iVar2 + 0x58) + uVar1 * 4));
         goto LAB_00551d4a;
       }
     }

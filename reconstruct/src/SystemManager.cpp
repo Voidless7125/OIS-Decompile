@@ -257,14 +257,14 @@ bool SystemManager::addModule(ShipModule * param_1, int param_2)
     }
   }
   // [seh] ExceptionList = &local_10;
-  iVar3 = getSlotForType(this,*(ModuleType *)(*(int *)(param_1 + 8) + 4));
+  iVar3 = getSlotForType(*(ModuleType *)(*(int *)(param_1 + 8) + 4));
   if (iVar3 == -1) {
     // [seh] ExceptionList = local_10;
     return false;
   }
   iVar3 = param_2;
   if ((param_2 == -1) &&
-     (iVar3 = getSlotForType(this,*(ModuleType *)(*(int *)(this_00 + 8) + 4)), iVar3 == -1)) {
+     (iVar3 = getSlotForType(*(ModuleType *)(*(int *)(this_00 + 8) + 4)), iVar3 == -1)) {
     pcVar8 = "%s: Cannot add module \'%s\' to any slot.";
 LAB_00523875:
     uStack_38 = 0x52387f;
@@ -526,7 +526,7 @@ void SystemManager::removeModule(ShipModule * param_1)
     // [seh] local_8 = 0xffffffff;
     (pFVar4)->setFlag();
   }
-  if (g_gameLogic[0x70] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
     ghidra::str::ctor
               (abStack_40,(std::string *)(*(int *)((char *)this + 0x48) + 0x238));
     // [seh] local_8 = 5;
@@ -558,7 +558,7 @@ bool SystemManager::canAddModule(ShipModule * param_1)
       return false;
     }
   }
-  iVar2 = getSlotForType(this,*(ModuleType *)(*(int *)(param_1 + 8) + 4));
+  iVar2 = getSlotForType(*(ModuleType *)(*(int *)(param_1 + 8) + 4));
   return iVar2 != -1;
 }
 
@@ -794,7 +794,7 @@ ShipModule * SystemManager::getBattery(int param_1)
       pSVar1 = (ShipModule *)*piVar4;
       iVar6 = iVar5;
       if ((((*(int *)(pSVar1 + 8) != 0) && (0.0 < *(float *)(*(int *)(pSVar1 + 8) + 0xc4))) &&
-          (pSVar1[99] != (byte)0x0)) && (iVar6 = iVar5 + 1, iVar5 == param_1)) {
+          (((byte *)pSVar1)[99] != (byte)0x0)) && (iVar6 = iVar5 + 1, iVar5 == param_1)) {
         return pSVar1;
       }
       uVar2 = uVar2 + 1;
@@ -1000,7 +1000,7 @@ float SystemManager::totalPowerGeneration()
   if (*(int *)((char *)this + 0x40) - iVar1 >> 2 != 0) {
     do {
       this_00 = *(ShipModule **)(iVar1 + uVar2 * 4);
-      if (this_00[99] != (byte)0x0) {
+      if (((byte *)this_00)[99] != (byte)0x0) {
         fVar3 = (this_00)->getCurrentGenerationRate();
         in_ST0 = (float10)fVar3;
       }
@@ -1217,7 +1217,7 @@ void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType pa
     pMVar17 = *(MetaGameAction **)(iVar5 + 0x14c);
     pMVar8 = *(MetaGameAction **)(pMVar17 + 4);
     pMVar18 = pMVar17;
-    if ((*(MetaGameAction **)(pMVar17 + 4))[0xd] == (byte)0x0) {
+    if (((byte *)(*(MetaGameAction **)(pMVar17 + 4)))[0xd] == (byte)0x0) {
       do {
         if (*(int *)(pMVar8 + 0x10) < (int)param_1) {
           pMVar9 = *(MetaGameAction **)(pMVar8 + 8);
@@ -1227,7 +1227,7 @@ void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType pa
           pMVar18 = pMVar8;
         }
         pMVar8 = pMVar9;
-      } while (pMVar9[0xd] == (byte)0x0);
+      } while (((byte *)pMVar9)[0xd] == (byte)0x0);
       if ((pMVar18 == pMVar17) || ((int)param_1 < *(int *)(pMVar18 + 0x10))) goto LAB_00524be2;
     }
     else {

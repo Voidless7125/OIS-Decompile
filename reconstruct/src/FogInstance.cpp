@@ -68,7 +68,7 @@ void FogInstance::resetFog()
     } while (local_18 != 0);
     local_1c = local_1c + -1;
   } while (local_1c != 0);
-  if ((g_gameLogic[0x142] == (byte)0x0) &&
+  if ((((byte *)g_gameLogic)[0x142] == (byte)0x0) &&
      (*(char *)(*(int *)(g_gameData + 0xcc) + 0x376) != '\0')) {
     // [seh] local_8._1_3_ = 0;
     local_18 = -0x24c;

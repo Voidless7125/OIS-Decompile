@@ -73,7 +73,7 @@ void ShipMechanics::performHullRepairAll(Ship * param_1)
   ShipMechanics *local_8;
   
   local_8 = this;
-  iVar1 = getRepairPoints(this,param_1);
+  iVar1 = getRepairPoints(param_1);
   if (iVar1 != 0) {
     pGVar5 = g_gameData + 0xd0;
     param_1 = (Ship *)0x0;

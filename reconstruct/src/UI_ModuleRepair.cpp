@@ -840,7 +840,7 @@ void UI_ModuleRepair::render()
   if (*(int *)(**(int **)(pSVar6 + 0xc) + 0x54) - *(int *)(**(int **)(pSVar6 + 0xc) + 0x50) >> 2 !=
       0) {
     do {
-      if ((pSVar6[99] == (byte)0x0) ||
+      if ((((byte *)pSVar6)[99] == (byte)0x0) ||
          (bVar4 = (*(ComponentInterfaceInstance **)(pSVar6 + 0xc))->setActive(
                              *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x50
                                                        ) + uVar7 * 4) + 4)), !bVar4)) {
@@ -1148,7 +1148,7 @@ LAB_00573426:
 LAB_00573466:
     (**(code **)(*(int *)this + 0x294))();
   }
-  bVar6 = runAnimations(this,unaff_EDI);
+  bVar6 = runAnimations(unaff_EDI);
   if ((bVar6) || (bVar4)) {
     **(undefined1 **)((char *)this + 0x288) = 1;
   }
@@ -1709,10 +1709,10 @@ LAB_00573fd4:
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     ((Rect *)&stack0xffffffd8)->~Rect();
     if (!bVar2) {
-      if (this_02[0x1c] != (byte)0x0) {
+      if (((byte *)this_02)[0x1c] != (byte)0x0) {
         iVar4 = getComponentSlot(this,param_2,param_3);
         if (iVar4 == -1) {
-          if (g_gameLogic[0x71] != (byte)0x0) {
+          if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
             ghidra::any_singleton();
             (this_07)->sendShipCommand(0x7d,(double)((ulonglong)uVar3 << 0x20),
                        (double)CONCAT44(unaff_ESI,unaff_EDI),
@@ -1726,7 +1726,7 @@ LAB_00573fd4:
           if (99 < iVar4) {
             iVar4 = iVar4 + -100;
           }
-          if (g_gameLogic[0x71] != (byte)0x0) {
+          if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
             ghidra::any_singleton();
             (this_06)->sendShipCommand(0x7d,(double)((ulonglong)uVar3 << 0x20),
                        (double)CONCAT44(unaff_ESI,unaff_EDI),
@@ -1746,7 +1746,7 @@ LAB_00573fd4:
     }
     bVar2 = anyScrews(this_03);
     if (!bVar2) {
-      if (g_gameLogic[0x71] == (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         ShipInterface::doEngToggleShield(*(Ship **)(g_gameData + 0xd0),0,0,0);
         // [seh] ExceptionList = local_10;
         return;
@@ -1778,8 +1778,8 @@ LAB_00573f22:
       pcVar12 = "Close shield first.";
     }
     else {
-      if (this_02[99] == (byte)0x0) {
-        if (g_gameLogic[0x71] != (byte)0x0) {
+      if (((byte *)this_02)[99] == (byte)0x0) {
+        if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
           if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
             ghidra::Singleton<void>::instance = operator_new(1);
             this_02 = extraout_ECX;
@@ -1915,7 +1915,7 @@ LAB_00574336:
   iVar2 = getComponentSlot(this,param_4,*(float *)(iVar2 + 4) - param_5);
   if (iVar2 != -1) {
     if (param_1 == 0x65) {
-      if (g_gameLogic[0x71] != (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
         ghidra::any_singleton();
         (this_00)->sendShipCommand(0x7f,(double)((ulonglong)uVar1 << 0x20),
                    (double)CONCAT44(unaff_ESI,unaff_EDI),(double)CONCAT44(pUVar9,unaff_EBX));
@@ -1928,7 +1928,7 @@ LAB_00574336:
       if (99 < iVar2) {
         iVar2 = iVar2 + -100;
       }
-      if (g_gameLogic[0x71] != (byte)0x0) {
+      if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
         ghidra::any_singleton();
         (this_01)->sendShipCommand(0x7e,(double)((ulonglong)uVar1 << 0x20),
                    (double)CONCAT44(unaff_ESI,unaff_EDI),(double)CONCAT44(pUVar9,unaff_EBX));

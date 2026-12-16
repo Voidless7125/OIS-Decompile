@@ -385,7 +385,7 @@ void Sector::removeWeapon(Weapon * param_1)
   // [seh] ExceptionList = &local_10;
   this_00 = *(Ship **)(param_1 + 0x39c);
   if (this_00 != (Ship *)0x0) {
-    if (g_gameLogic[0x70] != (byte)0x0) {
+    if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
       ghidra::str::ctor(abStack_38,(std::string *)(this_00 + 0x238));
       // [seh] local_8 = 0;
       pWVar2 = param_1;
@@ -398,7 +398,7 @@ void Sector::removeWeapon(Weapon * param_1)
     (this_00)->removeWeapon(param_1);
   }
   uStack_28 = 0x5212f8;
-  removeShip(this,(Ship *)param_1);
+  removeShip((Ship *)param_1);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -424,7 +424,7 @@ void Sector::removeAllWeapons()
         bVar4 = *(int *)(iVar2 + 0x158) == 4;
       }
       if (bVar4) {
-        removeWeapon(this,pWVar1);
+        removeWeapon(pWVar1);
       }
       uVar3 = uVar3 + 1;
       iVar2 = *(int *)((char *)this + 0xcc);

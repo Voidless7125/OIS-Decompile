@@ -16,7 +16,7 @@ ghidra::func_class * ShipTextData::getTextDataFunction(ShipTextDataType param_1)
   
   switch(in_EDX) {
   case 0:
-    std::function<>::ghidra::lib::function_t<>((ghidra::lib::function_t *)in_ECX,returnNoString);
+    ghidra::lib::function_t((ghidra::lib::function_t *)in_ECX,returnNoString);
     return extraout_ECX_00;
   case 1:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
@@ -2742,7 +2742,7 @@ void ShipTextData::getEngModuleData(Ship * param_1, int param_2)
           puVar7 = (undefined4 *)*puVar7;
         }
         pcVar11 = " `$**connected**";
-        if (pSVar3[99] == (byte)0x0) {
+        if (((byte *)pSVar3)[99] == (byte)0x0) {
           pcVar11 = " `7**disconnected**";
         }
         pcVar4 = (char *)strUsingArgs((char *)local_5c,"`0Module: `2%s %s%s\n",puVar7,piVar9,pcVar11
@@ -2771,7 +2771,7 @@ void ShipTextData::getEngModuleData(Ship * param_1, int param_2)
         local_18 = 0xf;
         local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
         // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-        if (pSVar3[99] == (byte)0x0) {
+        if (((byte *)pSVar3)[99] == (byte)0x0) {
           iVar5 = (*(ComponentInterfaceInstance **)(pSVar3 + 0xc))->damagePercent();
           if (*(int *)(*(int *)(pSVar3 + 8) + 0xdc) < iVar5) {
             ghidra::str::append((std::string *)local_2c,"`0",2);
@@ -4311,7 +4311,7 @@ void ShipTextData::getSSDockingPermit(Ship * param_1, int param_2)
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
       if ((*(char *)(*(int *)(param_2 + 0x254) + 0xe0) != '\0') &&
-         (g_gameLogic[0x11d] == (byte)0x0)) {
+         (((byte *)g_gameLogic)[0x11d] == (byte)0x0)) {
         ghidra::str::append((std::string *)local_44,"\n`$** INVALID REGO **",0x15);
       }
       ghidra::str::append((std::string *)local_44,"\n\n",2);
@@ -4579,7 +4579,7 @@ void ShipTextData::getSSRegistration(Ship * param_1, int param_2)
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
       if ((*(char *)(*(int *)(param_2 + 0x254) + 0xe0) != '\0') &&
-         (g_gameLogic[0x11d] == (byte)0x0)) {
+         (((byte *)g_gameLogic)[0x11d] == (byte)0x0)) {
         ghidra::str::append((std::string *)&local_44,"\n`$** INVALID REGO **",0x15);
       }
       *(undefined4 *)(param_1 + 0x10) = 0;
@@ -10986,7 +10986,7 @@ void ShipTextData::getSelectedScenarioStr(Ship * param_1, int param_2)
   local_44 = (void *)((uint)local_44 & 0xffffff00);
   // [seh] local_8 = 0;
   local_14 = pcVar2;
-  if (g_gameLogic[0xa4] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[0xa4] == (byte)0x0) {
     pbVar9 = (std::string *)(g_gameData + 0xb4);
     bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
     if (!bVar1) {
@@ -11990,7 +11990,7 @@ void ShipTextData::getCurrentServerDetails(Ship * param_1, int param_2)
   // [seh] local_8 = 0;
   uStack_7 = 0;
   local_14 = pcVar5;
-  if ((g_gameLogic[0x71] != (byte)0x0) &&
+  if ((((byte *)g_gameLogic)[0x71] != (byte)0x0) &&
      (pNVar6 = ghidra::any_singleton(), *(int *)(pNVar6 + 0x20) != 0)) {
     pbVar16 = (std::string *)(g_gameData + 0x25c);
     bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);

@@ -136,7 +136,7 @@ void PowerManager::populateListData(ghidra::vector * param_1)
       this_00 = *(ShipModule **)(*(int *)(*(int *)(*(int *)pGVar17 + 0x40) + 0x3c) + local_c4 * 4);
       local_110 = 0x4ac14d;
       new ((Color3B *)&local_ac) cocos2d::Color3B(' ',' ','@');
-      if (this_00[99] == (byte)0x0) {
+      if (((byte *)this_00)[99] == (byte)0x0) {
         uVar24 = '\x10';
         uVar23 = '\x10';
         uVar22 = '\x10';
@@ -147,7 +147,7 @@ LAB_004ac173:
         local_ac = *puVar8;
         local_aa = *(undefined1 *)(puVar8 + 1);
       }
-      else if (this_00[0x62] != (byte)0x0) {
+      else if (((byte *)this_00)[0x62] != (byte)0x0) {
         uVar24 = ' ';
         uVar23 = ' ';
         uVar22 = '@';
@@ -221,7 +221,7 @@ LAB_004ac173:
       fVar21 = 0.0;
       if (in_XMM0._0_4_ <= 0.0) {
         iVar10 = *(int *)(this_00 + 8);
-        if (((iVar10 != 0) && (0.0 < *(float *)(iVar10 + 0xc4))) && (this_00[99] != (byte)0x0)
+        if (((iVar10 != 0) && (0.0 < *(float *)(iVar10 + 0xc4))) && (((byte *)this_00)[99] != (byte)0x0)
            ) {
           cVar6 = (**(code **)(*(int *)this_00 + 0x14))();
           if (cVar6 == '\0') {
@@ -251,8 +251,8 @@ LAB_004ac65f:
           goto LAB_004ac661;
         }
         if (0.0 < *(float *)(iVar10 + 0xbc)) {
-          if (this_00[99] != (byte)0x0) {
-            if (this_00[0x62] == (byte)0x0) {
+          if (((byte *)this_00)[99] != (byte)0x0) {
+            if (((byte *)this_00)[0x62] == (byte)0x0) {
               puVar20 = *(undefined1 **)(iVar10 + 0xc0);
               local_b0 = puVar20;
               (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
@@ -288,8 +288,8 @@ LAB_004ac65f:
         puVar20 = *(undefined1 **)(iVar10 + 0xc0);
         in_XMM0 = ZEXT416(puVar20);
         if (0.0 < (float)puVar20) {
-          if (this_00[99] != (byte)0x0) {
-            if (this_00[0x62] == (byte)0x0) {
+          if (((byte *)this_00)[99] != (byte)0x0) {
+            if (((byte *)this_00)[0x62] == (byte)0x0) {
               local_b0 = puVar20;
               (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
               fVar21 = in_XMM0._0_4_ * (float)local_b0 + (float)local_b0;
@@ -323,14 +323,14 @@ LAB_004ac65f:
         }
       }
       else {
-        if (this_00[99] == (byte)0x0) {
+        if (((byte *)this_00)[99] == (byte)0x0) {
 LAB_004ac369:
           local_3c = 0.0;
         }
         else {
           (this_00)->getCurrentGenerationRate();
           fVar21 = in_XMM0._0_4_;
-          if (this_00[99] == (byte)0x0) goto LAB_004ac369;
+          if (((byte *)this_00)[99] == (byte)0x0) goto LAB_004ac369;
           local_3c = *(float *)(*(int *)(this_00 + 8) + 200);
         }
         local_3c = fVar21 / local_3c;
@@ -838,7 +838,7 @@ void PowerManager::getDetailInformation()
         (*(ShipModule **)(iVar13 + uVar12 * 4))->getCurrentGenerationRate();
         if (0.0 < fVar18) {
           pSVar2 = *(ShipModule **)(*(int *)(iVar11 + 0x3c) + uVar12 * 4);
-          if (pSVar2[99] == (byte)0x0) {
+          if (((byte *)pSVar2)[99] == (byte)0x0) {
             local_4c = local_4c + 0.0;
           }
           else {
@@ -1163,7 +1163,7 @@ void PowerManager::getDetailInformation()
             }
             if ((0.0 < *(float *)(*(int *)(pSVar2 + 8) + 0xc0)) ||
                (0.0 < *(float *)(*(int *)(pSVar2 + 8) + 0xbc))) {
-              if (pSVar2[0x62] == (byte)0x0) {
+              if (((byte *)pSVar2)[0x62] == (byte)0x0) {
                 uVar12 = 0x18;
                 pcVar5 = "`&Mode       : `$Normal\n";
               }

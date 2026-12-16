@@ -678,8 +678,8 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
             }
             if (0.0 < fVar10) {
               pTVar7 = *(TextEngine **)(*(int *)(*(int *)(iVar1 + 0x40) + 0x3c) + uVar8 * 4);
-              if (pTVar7[99] != (byte)0x0) {
-                if (pTVar7[0x62] == (byte)0x0) {
+              if (((byte *)pTVar7)[99] != (byte)0x0) {
+                if (((byte *)pTVar7)[0x62] == (byte)0x0) {
                   (*(ComponentInterfaceInstance **)(pTVar7 + 0xc))->getPowerModifier();
                   pTVar7 = extraout_ECX_00;
                 }
@@ -706,11 +706,11 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
         do {
           pSVar4 = *(ShipModule **)
                     (*(int *)(*(int *)(*(int *)((char *)this + 0x14) + 0x40) + 0x3c) + uVar8 * 4);
-          if ((pSVar4[99] != (byte)0x0) &&
+          if ((((byte *)pSVar4)[99] != (byte)0x0) &&
              ((pSVar4)->getCurrentGenerationRate(), 0.0 < in_XMM0._0_4_)) {
             pTVar7 = *(TextEngine **)(iVar1 + 0x40);
             pSVar4 = *(ShipModule **)(*(int *)(pTVar7 + 0x3c) + uVar8 * 4);
-            if (pSVar4[99] == (byte)0x0) {
+            if (((byte *)pSVar4)[99] == (byte)0x0) {
               in_XMM0 = ZEXT816(0);
             }
             else {

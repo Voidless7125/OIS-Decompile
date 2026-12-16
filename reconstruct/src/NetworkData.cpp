@@ -3130,7 +3130,7 @@ void NetworkData::unpackRunCommand(RakNetGUID param_1, Packet_RunCommand * param
                            uVar13);
               }
               ShipInterface::getShipCommandFunction(in_stack_ffffff74);
-              std::function<>::ghidra::lib::function_t<>
+              ghidra::lib::function_t
                         ((ghidra::lib::function_t *)&stack0xffffffac,in_stack_ffffff74,in_stack_ffffff78,
                          in_stack_ffffff7c,in_stack_ffffff80,in_stack_ffffff84,in_stack_ffffff8c,
                          in_stack_ffffff90,in_stack_ffffff94,uVar13);
