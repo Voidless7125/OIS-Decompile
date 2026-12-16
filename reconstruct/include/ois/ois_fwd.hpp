@@ -2,6 +2,7 @@
 #pragma once
 #include "ois/ghidra_compat.h"
 #include "cocos2d.h"
+#include "ui/UIScale9Sprite.h"
 #include <memory>
 #include <string>
 #include <tuple>
@@ -488,8 +489,7 @@ struct JumpPoint { unsigned char _unknown_layout; static int s_latestIdentifier;
 struct NSMSectorInfo { unsigned char _unknown_layout; };         // n.h
 struct NavMarker { unsigned char _unknown_layout; };             // n.h
 struct ScreenTab { unsigned char _unknown_layout; };             // s.h
-struct Scale9Sprite { unsigned char _unknown_layout; };         // s.h  (cocos2d::ui::Scale9Sprite is not
-// present in third_party at all, so the unqualified name cannot resolve to the real class)
+using Scale9Sprite = cocos2d::ui::Scale9Sprite;            // s.h
 struct SensorSelectionElement { unsigned char _unknown_layout; };  // s.h
 struct WeaponCommand { unsigned char _unknown_layout; };         // w.h
 

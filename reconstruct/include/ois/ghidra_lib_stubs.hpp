@@ -227,3 +227,48 @@ struct _Compressed_pair {
 
 }  // namespace std
 
+
+
+// ---- remaining MSVC std:: internals named by the Ghidra lowering ------------
+// The decompiled bodies call these MSVC STL internals directly
+// (`std::_Xbad_function_call()`, `std::_Tree<>::_Eqrange<int>(...)`,
+// `std::_Default_allocator_traits<>::construct<...>(...)`,
+// `std::_Deallocate<8,0>(...)`, `std::_Adjust_manually_vector_aligned(...)`).
+// libstdc++ has no such names, so the placeholders below only let the calls
+// parse; they do nothing.
+namespace std {
+
+inline void _Xbad_function_call() {}
+
+template <class... A>
+inline void _Adjust_manually_vector_aligned(A &&...) {}
+
+template <std::size_t N, std::size_t M, class... A>
+inline void _Deallocate(A &&...) {}
+
+template <class... A>
+struct _Default_allocator_traits {
+  template <class T, class U, class... B> static void construct(B &&...) {}
+};
+
+template <class... A>
+struct _Tree {
+  template <class T, class... B> static T _Eqrange(B &&...) { return T(); }
+  struct ghidra {
+    struct lib {
+      template <class... T>
+      struct _Tree_t {
+        template <class... B> _Tree_t(B &&...) {}
+      };
+    };
+  };
+};
+
+}  // namespace std
+
+// Ghidra's mangled spelling of std::function's function-class template used as
+// a cast target in two files.
+namespace ghidra { namespace lib {
+struct bool____cdecl_____Ship__int_std__basic_string_t_ { unsigned char _opaque[16]; };
+struct class_std__basic_string_t____cdecl_____Ship__int_ { unsigned char _opaque[16]; };
+}}  // namespace ghidra::lib

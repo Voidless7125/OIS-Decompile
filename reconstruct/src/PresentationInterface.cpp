@@ -1884,15 +1884,15 @@ void PresentationInterface::onKeyPressed(KeyCode param_1, Event * param_2)
     else if ((((param_1 == 0x3b) || (param_1 == 0xa4)) || (param_1 == 10)) || (param_1 == 0x23)) {
       iVar2 = *(int *)(*(int *)(*(int *)(pSVar6 + 0x290) + 0x1c) + *(int *)(pSVar6 + 0x298) * 4);
       if (((*(int *)(iVar2 + 0x6c) != 0) && (*(char *)(iVar2 + 0x74) != '\0')) &&
-         (bVar5 = std::_Func_class<bool,int>::operator()
-                            ((_Func_class<bool,int> *)(iVar2 + 0x48),*(int *)(iVar2 + 0x70)), !bVar5
+         (bVar5 = ghidra::lib::_Func_class__operator_x28_x29
+                            ((ghidra::func_class *)(iVar2 + 0x48),*(int *)(iVar2 + 0x70)), !bVar5
          )) {
         return;
       }
       iVar2 = *(int *)(*(int *)(*(int *)(pSVar6 + 0x290) + 0x1c) + *(int *)(pSVar6 + 0x298) * 4);
       iVar3 = *(int *)(iVar2 + 0x70);
       if (*(int *)(iVar2 + 0x44) != 0) {
-        std::_Func_class<void,int>::operator()((_Func_class<void,int> *)(iVar2 + 0x20),iVar3);
+        ghidra::lib::_Func_class__operator_x28_x29((ghidra::func_class *)(iVar2 + 0x20),iVar3);
         return;
       }
       if (iVar3 != -1) {
