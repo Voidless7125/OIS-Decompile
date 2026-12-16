@@ -283,7 +283,7 @@ LAB_004a9215:
                     iVar14 = iVar17;
                   } while (*(int *)(pVVar13 + 0xc) < iVar5);
                   local_40 = (AnimationFrames *)
-                             ((Vec2 *)&local_70)->getDistanceSq(pVVar13);
+                             ((Vec2 *)&local_70)->getDistanceSq(*pVVar13);
                   local_2c = (SyntheticObject *)(0x5f3759df - ((uint)local_40 >> 1));
                 } while ((1.5 - (float)local_40 * 0.5 * (float)local_2c * (float)local_2c) *
                          (float)local_2c * (float)local_40 < 100.0);

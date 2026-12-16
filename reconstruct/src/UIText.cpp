@@ -163,7 +163,7 @@ LAB_0055e44c:
     iVar5 = *(int *)((char *)this + 0x298);
   }
   pSVar6 = (Size *)cocos2d::Size::Size(local_3c,(float)iVar4,(float)iVar5);
-  ((Node *)this)->setContentSize(pSVar6);
+  ((Node *)this)->setContentSize(*pSVar6);
   if (0xf < in_stack_00000024) {
     pnVar8 = (nothrow_t *)(in_stack_00000024 + 1);
     pvVar7 = param_5;
@@ -1666,7 +1666,7 @@ LAB_0055ff9a:
                             ((std::string *)local_2c,pcVar3,(int)pcVar14 - (int)(pcVar3 + 1));
                   // [seh] local_8 = 4;
                   this_00 = (Ref *)cocos2d::Sprite::createWithSpriteFrameName
-                                             ((std::string *)local_2c);
+                                             (*(std::string *)local_2c);
                 }
                 else {
                   pcVar3 = (&PTR_s_CHAR_unknown_png_005e22f8)[bVar12];

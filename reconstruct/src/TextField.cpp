@@ -281,7 +281,7 @@ void TextField::update()
             ghidra::str::assign
                       ((std::string *)local_2c,pcVar3,(int)pcVar16 - (int)local_38);
             // [seh] local_8 = 1;
-            pSVar6 = cocos2d::Sprite::createWithSpriteFrameName((std::string *)local_2c);
+            pSVar6 = cocos2d::Sprite::createWithSpriteFrameName(*(std::string *)local_2c);
           }
           else {
             pcVar3 = (&PTR_s_CHAR_unknown_png_005e27d8)[(char)*pTVar20];

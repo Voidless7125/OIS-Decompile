@@ -631,7 +631,7 @@ bool ShipInterface::doEngageCourse(Ship * param_1, int param_2, int param_3, int
           local_18 = (float)*(double *)(param_1 + 0x28);
           local_14 = (float)*(double *)(param_1 + 0x30);
           // [seh] local_8 = 0;
-          fVar10 = ((Vec2 *)(*(int *)(param_1 + 0x1c4) + 8))->getDistanceSq((Vec2 *)&local_18);
+          fVar10 = ((Vec2 *)(*(int *)(param_1 + 0x1c4) + 8))->getDistanceSq(*(Vec2 *)&local_18);
           fVar6 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
           // [seh] local_8 = 0xffffffff;
           *(double *)(param_1 + 0x138) =
@@ -5386,7 +5386,7 @@ bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int pa
     local_28 = (float)*(double *)(local_18 + 0x28);
     local_24 = (float)*(double *)(local_18 + 0x30);
     // [seh] local_8 = 5;
-    fVar5 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_20);
+    fVar5 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_20);
     local_14 = (Stats *)(0x5f3759df - ((uint)fVar5 >> 1));
     fVar5 = ((1.5 - fVar5 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 * fVar5) /
             10.0;
@@ -5412,7 +5412,7 @@ bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int pa
       local_38 = (float)*(int *)(this_01 + 0x7c);
       local_34 = (float)*(int *)(this_01 + 0x80);
       // [seh] local_8 = 7;
-      local_18 = (SpaceStation *)((Vec2 *)&local_38)->getDistanceSq((Vec2 *)&local_30);
+      local_18 = (SpaceStation *)((Vec2 *)&local_38)->getDistanceSq(*(Vec2 *)&local_30);
       local_14 = (Stats *)(0x5f3759df - ((uint)local_18 >> 1));
       fVar5 = (1.5 - (float)local_18 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 *
               (float)local_18 + 60.0;
@@ -6183,7 +6183,7 @@ bool ShipInterface::doJettisonCargo(Ship * param_1, int param_2, int param_3, in
         local_4c = (float)*(double *)(iVar9 + 0x30);
         // [seh] local_8._0_1_ = 1;
         // [seh] local_8._1_3_ = 0;
-        fVar16 = ((Vec2 *)&local_50)->getDistanceSq((Vec2 *)&local_48);
+        fVar16 = ((Vec2 *)&local_50)->getDistanceSq(*(Vec2 *)&local_48);
         local_30 = (SyntheticObject *)(0x5f3759df - ((uint)fVar16 >> 1));
         local_34 = (undefined1 *)
                    ((1.5 - fVar16 * 0.5 * (float)local_30 * (float)local_30) * (float)local_30 *
@@ -6199,7 +6199,7 @@ LAB_004e645f:
             // [seh] local_8 = CONCAT31(local_8._1_3_,2);
             bVar5 = true;
             local_30 = (SyntheticObject *)0x1;
-            fVar16 = ((Vec2 *)&local_58)->getDistanceSq((Vec2 *)&local_48);
+            fVar16 = ((Vec2 *)&local_58)->getDistanceSq(*(Vec2 *)&local_48);
             local_30 = (SyntheticObject *)(0x5f3759df - ((uint)fVar16 >> 1));
             if ((float)local_34 <=
                 (1.5 - fVar16 * 0.5 * (float)local_30 * (float)local_30) * (float)local_30 * fVar16)
@@ -6551,7 +6551,7 @@ bool ShipInterface::doJettisonAllCargo(Ship * param_1, int param_2, int param_3,
     local_34._4_4_ = (float)(local_34 * (double)local_24);
     local_34._0_4_ = (float)local_28;
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-    ((Vec2 *)&local_3c)->operator+((Vec2 *)&local_44);
+    ((Vec2 *)&local_3c)->operator+(*(Vec2 *)&local_44);
     pbVar8 = (std::string *)(param_1 + 0x238);
     // [seh] local_8 = 2;
     this_00 = (std::string *)(local_2c + 0x68);
@@ -7157,7 +7157,7 @@ bool ShipInterface::doMapClick(Ship * param_1, int param_2, int param_3, int par
   local_20 = 0;
   local_1c = 0;
   // [seh] local_8._0_1_ = 1;
-  ((Vec2 *)&local_18)->getDistanceSq((Vec2 *)&local_20);
+  ((Vec2 *)&local_18)->getDistanceSq(*(Vec2 *)&local_20);
   debugPrint("GAME","dist from origin = %f");
   // [seh] local_8._0_1_ = 0;
   pSVar4 = (StellarObject *)0x0;

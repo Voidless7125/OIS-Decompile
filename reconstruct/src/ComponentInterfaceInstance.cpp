@@ -315,7 +315,7 @@ void ComponentInterfaceInstance::damageAtLocation(int param_1, DamageType param_
             // [seh] local_8._0_1_ = 1;
             fVar16 = ((Vec2 *)(*(int *)(local_28 +
                                                  *(int *)(*(int *)local_18 + 0x50) + local_2c) + 0xc
-                                        ))->getDistanceSq((Vec2 *)&local_38);
+                                        ))->getDistanceSq(*(Vec2 *)&local_38);
             param_2 = 0x5f3759df - ((uint)fVar16 >> 1);
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
             fVar16 = (1.5 - fVar16 * 0.5 * (float)param_2 * (float)param_2) * (float)param_2 *

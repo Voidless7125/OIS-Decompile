@@ -528,7 +528,7 @@ double ShipNumericalData::getCurrentDistanceToNavObject(Ship * param_1, int para
       local_14 = (float)*(double *)(iVar1 + 0x28);
       // [seh] local_8 = 1;
       // [seh] ExceptionList = &local_10;
-      fVar3 = ((Vec2 *)&stack0xffffffe0)->getDistanceSq((Vec2 *)&local_18);
+      fVar3 = ((Vec2 *)&stack0xffffffe0)->getDistanceSq(*(Vec2 *)&local_18);
       fVar2 = (float)(0x5f3759df - ((uint)fVar3 >> 1));
       // [seh] ExceptionList = local_10;
       return (double)((1.5 - fVar3 * 0.5 * fVar2 * fVar2) * fVar2 * fVar3);

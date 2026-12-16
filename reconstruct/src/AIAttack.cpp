@@ -148,7 +148,7 @@ LAB_004fc27d:
             // [seh] local_8 = 2;
             pVVar6 = (Vec2 *)(this_00)->getPresumedLocation();
             // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-            fVar10 = (pVVar6)->getDistanceSq((Vec2 *)&local_30);
+            fVar10 = (pVVar6)->getDistanceSq(*(Vec2 *)&local_30);
             local_18 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
             // [seh] local_8 = 0xffffffff;
             puVar12 = (undefined1 *)((1.5 - fVar10 * 0.5 * local_18 * local_18) * local_18 * fVar10)

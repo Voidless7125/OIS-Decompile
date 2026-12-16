@@ -83,7 +83,7 @@ void FogInstance::resetFog()
         local_38 = local_40;
         // [seh] local_8._0_1_ = 1;
         local_3c = local_44;
-        fVar9 = ((Vec2 *)&local_3c)->getDistanceSq((Vec2 *)&local_4c);
+        fVar9 = ((Vec2 *)&local_3c)->getDistanceSq(*(Vec2 *)&local_4c);
         local_14 = (FogInstance *)(0x5f3759df - ((uint)fVar9 >> 1));
         // [seh] local_8._0_1_ = 0;
         if ((1.5 - fVar9 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 * fVar9 <
@@ -177,7 +177,7 @@ bool FogInstance::fogObscuresPoint(float param_2, float param_3)
           iVar8 = *(int *)(this + iVar2 * 0xc);
           if (*(int *)(this + iVar2 * 0xc + 4) - iVar8 >> 2 != 0) {
             do {
-              fVar12 = (*(Vec2 **)(iVar8 + uVar11 * 4))->getDistanceSq((Vec2 *)&param_2)
+              fVar12 = (*(Vec2 **)(iVar8 + uVar11 * 4))->getDistanceSq(*(Vec2 *)&param_2)
               ;
               fVar7 = (float)(0x5f3759df - ((uint)fVar12 >> 1));
               if ((1.5 - fVar12 * 0.5 * fVar7 * fVar7) * fVar7 * fVar12 <= 24.0) {

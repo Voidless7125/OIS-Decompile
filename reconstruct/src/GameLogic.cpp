@@ -411,7 +411,7 @@ LAB_00405062:
           // [seh] local_8 = 1;
           fVar7 = 4.2039e-45;
           local_14 = 4.2039e-45;
-          fVar12 = ((Vec2 *)&local_30)->getDistanceSq((Vec2 *)&local_28);
+          fVar12 = ((Vec2 *)&local_30)->getDistanceSq(*(Vec2 *)&local_28);
           local_14 = (float)(0x5f3759df - ((uint)fVar12 >> 1));
           pGVar6 = g_gameData;
           if ((1.5 - fVar12 * 0.5 * local_14 * local_14) * local_14 * fVar12 < local_1c)
@@ -431,7 +431,7 @@ LAB_00405062:
           local_40 = (float)*(double *)(*(int *)(pGVar6 + 0xd0) + 0x28);
           local_3c = (float)*(double *)(*(int *)(pGVar6 + 0xd0) + 0x30);
           // [seh] local_8 = 3;
-          local_1c = ((Vec2 *)&local_40)->getDistanceSq((Vec2 *)&local_38);
+          local_1c = ((Vec2 *)&local_40)->getDistanceSq(*(Vec2 *)&local_38);
           local_14 = (float)(0x5f3759df - ((uint)local_1c >> 1));
           local_1c = (1.5 - local_1c * 0.5 * local_14 * local_14) * local_14 * local_1c;
           pGVar6 = g_gameData;
@@ -465,7 +465,7 @@ LAB_00405272:
           // [seh] local_8 = 5;
           fVar7 = (float)((uint)fVar7 | 0xc);
           local_14 = fVar7;
-          local_1c = ((Vec2 *)&local_50)->getDistanceSq((Vec2 *)&local_48);
+          local_1c = ((Vec2 *)&local_50)->getDistanceSq(*(Vec2 *)&local_48);
           local_18 = (SpaceStation *)(0x5f3759df - ((uint)local_1c >> 1));
           pGVar6 = g_gameData;
           if ((1.5 - local_1c * 0.5 * (float)local_18 * (float)local_18) * (float)local_18 *
@@ -486,7 +486,7 @@ LAB_00405272:
           local_60 = (float)*(int *)(iVar1 + 0x7c);
           local_5c = (float)*(int *)(iVar1 + 0x80);
           // [seh] local_8 = 7;
-          local_20 = ((Vec2 *)&local_60)->getDistanceSq((Vec2 *)&local_58);
+          local_20 = ((Vec2 *)&local_60)->getDistanceSq(*(Vec2 *)&local_58);
           local_18 = (SpaceStation *)(0x5f3759df - ((uint)local_20 >> 1));
           local_20 = (1.5 - local_20 * 0.5 * (float)local_18 * (float)local_18) * (float)local_18 *
                      local_20;
@@ -3982,7 +3982,7 @@ LAB_00409c2e:
       local_48 = (float)local_44;
       local_44 = (CargoHold *)(float)(dVar40 * local_40);
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-      ((Vec2 *)&local_60)->operator+((Vec2 *)&stack0xffffff58);
+      ((Vec2 *)&local_60)->operator+(*(Vec2 *)&stack0xffffff58);
       this_01 = local_68;
       // [seh] local_8 = 0xffffffff;
       ((GameObject *)(local_68 + 8))->setLocation();
@@ -4246,7 +4246,7 @@ LAB_0040a3be:
     local_48 = (float)local_44;
     local_44 = (CargoHold *)(float)(dVar40 * local_58);
     // [seh] local_8 = CONCAT31(local_8._1_3_,0xe);
-    ((Vec2 *)&local_60)->operator+((Vec2 *)&local_90);
+    ((Vec2 *)&local_60)->operator+(*(Vec2 *)&local_90);
     // [seh] local_8 = 0xffffffff;
     *(double *)(local_68 + 0x28) = (double)(float)local_90;
     *(double *)(local_68 + 0x30) = (double)local_90._4_4_;
@@ -4796,7 +4796,7 @@ LAB_0040b2ef:
   local_20 = 0;
   local_1c = 0;
   // [seh] local_8 = 1;
-  fVar12 = ((Vec2 *)(this_00 + 0x118))->getDistance((Vec2 *)&local_20);
+  fVar12 = ((Vec2 *)(this_00 + 0x118))->getDistance(*(Vec2 *)&local_20);
   // [seh] local_8 = 0xffffffff;
   if (0.0 < fVar12) {
     *(double *)(this_00 + 0x28) =
@@ -4819,7 +4819,7 @@ LAB_0040b2ef:
       local_28 = *(undefined4 *)(iVar7 * 0x20 + -0x18 + iVar8);
     }
     // [seh] local_8 = 3;
-    fVar13 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_18);
+    fVar13 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_18);
     fVar12 = (float)(0x5f3759df - ((uint)fVar13 >> 1));
     // [seh] local_8 = 0xffffffff;
     iVar8 = *(int *)(this_00 + 0x1c4);
@@ -4978,7 +4978,7 @@ LAB_0040b8ac:
     local_38 = (float)*(double *)(iVar8 + 0x28);
     local_34 = (float)*(double *)(iVar8 + 0x30);
     // [seh] local_8 = 5;
-    fVar13 = ((Vec2 *)&local_38)->getDistanceSq((Vec2 *)&local_30);
+    fVar13 = ((Vec2 *)&local_38)->getDistanceSq(*(Vec2 *)&local_30);
     fVar12 = (float)(0x5f3759df - ((uint)fVar13 >> 1));
     // [seh] local_8 = 0xffffffff;
     this_04 = this_06;
@@ -5136,7 +5136,7 @@ bool GameLogic::safeForTimeCompression(std::string * param_1)
             // [seh] local_8 = 1;
             bVar5 = true;
             bVar4 = true;
-            fVar14 = (this_00)->getDistanceSq((Vec2 *)&local_28);
+            fVar14 = (this_00)->getDistanceSq(*(Vec2 *)&local_28);
             local_14 = (float)(0x5f3759df - ((uint)fVar14 >> 1));
             if (80.0 <= (1.5 - fVar14 * 0.5 * local_14 * local_14) * local_14 * fVar14)
             goto LAB_0040be64;
@@ -6527,7 +6527,7 @@ void GameLogic::setHazardState(undefined4 param_1_00, int param_1)
         local_28 = (float)*(double *)(iVar1 + 0x20);
         local_24 = (float)*(double *)(iVar1 + 0x28);
         // [seh] local_8 = 1;
-        fVar8 = ((Vec2 *)&stack0x00000008)->getDistanceSq((Vec2 *)&local_28);
+        fVar8 = ((Vec2 *)&stack0x00000008)->getDistanceSq(*(Vec2 *)&local_28);
         local_18 = (float)(0x5f3759df - ((uint)fVar8 >> 1));
         fVar8 = (1.5 - fVar8 * 0.5 * local_18 * local_18) * local_18 * fVar8;
         pGVar6 = g_gameData;
@@ -6668,7 +6668,7 @@ LAB_0040dda5:
         __libm_sse2_cos_precise();
         local_28 = (double)CONCAT44((float)(local_28 * 50.0),(float)(dVar18 * 50.0));
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-        ((Vec2 *)&local_20)->operator+((Vec2 *)&local_38);
+        ((Vec2 *)&local_20)->operator+(*(Vec2 *)&local_38);
         // [seh] local_8 = 2;
         if (0.0 < local_38) {
           if (0.0 < local_34) {
@@ -6761,7 +6761,7 @@ LAB_0040dda5:
         __libm_sse2_cos_precise();
         local_28 = (double)CONCAT44((float)(dVar18 * local_28),(float)dVar19);
         // [seh] local_8._0_1_ = 5;
-        ((Vec2 *)&local_20)->operator+((Vec2 *)&local_30);
+        ((Vec2 *)&local_20)->operator+(*(Vec2 *)&local_30);
         // [seh] local_8 = CONCAT31(local_8._1_3_,6);
         debugPrint("GAME","Jumping to base point %f, %f",(double)local_30,(double)local_2c);
         *(float *)param_1 = local_30;

@@ -343,7 +343,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   }
   pSVar13 = (Size *)cocos2d::Size::Size((Size *)&local_48,(float)*(int *)((char *)this + 0x2a0),
                                         (float)*(int *)((char *)this + 0x2a4));
-  ((Node *)this)->setContentSize(pSVar13);
+  ((Node *)this)->setContentSize(*pSVar13);
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
   return;

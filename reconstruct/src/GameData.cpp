@@ -223,7 +223,7 @@ LAB_004a6d65:
         local_20 = (float)*(double *)(iVar3 + 0x28);
         local_1c = (float)*(double *)(iVar3 + 0x30);
         // [seh] local_8 = 1;
-        fVar6 = ((Vec2 *)&local_20)->getDistanceSq((Vec2 *)&stack0x00000010);
+        fVar6 = ((Vec2 *)&local_20)->getDistanceSq(*(Vec2 *)&stack0x00000010);
         fVar1 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
         if ((1.5 - fVar6 * 0.5 * fVar1 * fVar1) * fVar1 * fVar6 <= local_18) {
           // [seh] ExceptionList = local_10;
@@ -1801,7 +1801,7 @@ StellarObject * GameData::getStellarObjectWithinDistance(undefined4 param_1_00, 
         local_1c = (float)*(double *)(iVar3 + 0x20);
         local_18 = (float)*(double *)(iVar3 + 0x28);
         // [seh] local_8 = 1;
-        fVar5 = ((Vec2 *)&local_1c)->getDistanceSq((Vec2 *)&param_3);
+        fVar5 = ((Vec2 *)&local_1c)->getDistanceSq(*(Vec2 *)&param_3);
         param_5 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
         if ((1.5 - fVar5 * 0.5 * param_5 * param_5) * param_5 * fVar5 <= local_14) {
           // [seh] ExceptionList = local_10;

@@ -477,10 +477,10 @@ LAB_0051d47d:
             local_54 = (char ***)0xf;
             local_74 = local_84;
             local_70 = local_80;
-            local_78 = ((Vec2 *)&local_8c)->getDistanceSq((Vec2 *)&local_84);
+            local_78 = ((Vec2 *)&local_8c)->getDistanceSq(*(Vec2 *)&local_84);
             local_48 = (CounterMeasure *)(local_78 * 0.5);
             local_58 = (float)(0x5f3759df - ((uint)local_78 >> 1));
-            local_54 = (char ***)((Vec2 *)&local_64)->getDistanceSq((Vec2 *)&local_74);
+            local_54 = (char ***)((Vec2 *)&local_64)->getDistanceSq(*(Vec2 *)&local_74);
             local_50 = (float)(0x5f3759df - ((uint)local_54 >> 1));
             if ((1.5 - (float)local_54 * 0.5 * local_50 * local_50) * local_50 * (float)local_54 <
                 (1.5 - (float)local_48 * local_58 * local_58) * local_58 * local_78)
@@ -553,7 +553,7 @@ LAB_0051d66f:
       fVar17 = 6.72623e-44;
       local_50 = 6.72623e-44;
       local_54 = (char ***)&DAT_00000030;
-      local_48 = (CounterMeasure *)((Vec2 *)&local_74)->getDistanceSq((Vec2 *)&local_64)
+      local_48 = (CounterMeasure *)((Vec2 *)&local_74)->getDistanceSq(*(Vec2 *)&local_64)
       ;
       local_58 = (float)(0x5f3759df - ((uint)local_48 >> 1));
       if (*(float *)(local_5c + 100) <
@@ -879,7 +879,7 @@ LAB_0051ddc7:
     local_70 = (float)*(double *)(local_5c + 0x30);
     // [seh] local_8 = 0x11;
     local_54 = (char ***)((uint)fVar17 | 0xc0);
-    local_48 = (CounterMeasure *)((Vec2 *)&local_74)->getDistanceSq((Vec2 *)&local_64);
+    local_48 = (CounterMeasure *)((Vec2 *)&local_74)->getDistanceSq(*(Vec2 *)&local_64);
     local_54 = (char ***)(0x5f3759df - ((uint)local_48 >> 1));
     if ((1.5 - (float)local_48 * 0.5 * (float)local_54 * (float)local_54) * (float)local_54 *
         (float)local_48 <= local_58) {
@@ -1045,7 +1045,7 @@ void Weapon::runLogic(float param_1)
     local_14 = (undefined1 *)(float)*(double *)((char *)this + 0x30);
     // [seh] local_8 = 1;
     local_30 = 0x51e358;
-    fVar6 = ((Vec2 *)((char *)this + 300))->getDistanceSq((Vec2 *)&local_18);
+    fVar6 = ((Vec2 *)((char *)this + 300))->getDistanceSq(*(Vec2 *)&local_18);
     local_14 = (undefined1 *)(0x5f3759df - ((uint)fVar6 >> 1));
     // [seh] local_8 = 0xffffffff;
     *(float *)((char *)this + 0x41c) =
@@ -1347,7 +1347,7 @@ void Weapon::runTravelLogic(float param_1)
       local_38 = (float)*(double *)((char *)this + 0x28);
       local_34 = (undefined1 *)(float)*(double *)((char *)this + 0x30);
       // [seh] local_8 = 3;
-      fVar11 = ((Vec2 *)&local_38)->getDistanceSq(pVVar1);
+      fVar11 = ((Vec2 *)&local_38)->getDistanceSq(*pVVar1);
       local_30 = (Ship *)(0x5f3759df - ((uint)fVar11 >> 1));
       // [seh] local_8 = 0xffffffff;
       if ((1.5 - fVar11 * 0.5 * (float)local_30 * (float)local_30) * (float)local_30 * fVar11 <= 2.0
@@ -1463,7 +1463,7 @@ void Weapon::runStopLogic(float param_1)
   local_1c = 0;
   local_18 = 0;
   // [seh] local_8 = 0;
-  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_1c);
+  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance(*(Vec2 *)&local_1c);
   // [seh] local_8 = 0xffffffff;
   if (local_14 != 0.0) {
     ((Ship *)this)->performAllStopLogic(fVar1);

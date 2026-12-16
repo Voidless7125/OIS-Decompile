@@ -75,7 +75,7 @@ Zone * Sector::getZone(float param_2, float param_3, char param_4)
       iVar1 = *(int *)(iVar3 + (int)pSVar5 * 4);
       // [seh] local_8._0_1_ = 1;
       if (*(float *)(iVar1 + 0x3c) <= 0.0) {
-        fVar6 = ((Vec2 *)&local_20)->getDistanceSq((Vec2 *)(iVar1 + 0xe8));
+        fVar6 = ((Vec2 *)&local_20)->getDistanceSq(*(Vec2 *)(iVar1 + 0xe8));
         fVar7 = 0.5;
         this_ = (Sector *)((uint)fVar6 >> 1);
         local_14 = (float)(0x5f3759df - (int)this_);
@@ -330,7 +330,7 @@ StellarObject * Sector::getStellarObjectNear()
       local_24 = (float)*(double *)(iVar3 + 0x28);
       // [seh] local_8 = 1;
       uStack_7 = 0;
-      local_20 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&stack0x00000004);
+      local_20 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&stack0x00000004);
       local_14 = (float)(0x5f3759df - ((uint)local_20 >> 1));
       local_20 = (1.5 - local_20 * 0.5 * local_14 * local_14) * local_14 * local_20;
       if (local_1c < local_20) {
@@ -344,7 +344,7 @@ LAB_0052121c:
           _local_8 = CONCAT31(uStack_7,2);
           bVar1 = true;
           local_14 = 1.4013e-45;
-          fVar6 = ((Vec2 *)&local_30)->getDistanceSq((Vec2 *)&stack0x00000004);
+          fVar6 = ((Vec2 *)&local_30)->getDistanceSq(*(Vec2 *)&stack0x00000004);
           local_14 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
           if (local_20 <= (1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14 * fVar6)
           goto LAB_0052121c;
@@ -674,10 +674,10 @@ LAB_00521867:
         bVar2 = true;
         bVar1 = true;
         local_20 = 3;
-        local_24 = ((Vec2 *)&local_30)->getDistanceSq((Vec2 *)&stack0x00000008);
+        local_24 = ((Vec2 *)&local_30)->getDistanceSq(*(Vec2 *)&stack0x00000008);
         local_28 = local_24 * 0.5;
         local_1c = (float)(0x5f3759df - ((uint)local_24 >> 1));
-        fVar8 = ((Vec2 *)&local_38)->getDistanceSq((Vec2 *)&stack0x00000008);
+        fVar8 = ((Vec2 *)&local_38)->getDistanceSq(*(Vec2 *)&stack0x00000008);
         fVar5 = (float)(0x5f3759df - ((uint)fVar8 >> 1));
         if ((1.5 - local_28 * local_1c * local_1c) * local_1c * local_24 <
             (1.5 - fVar8 * 0.5 * fVar5 * fVar5) * fVar5 * fVar8) goto LAB_00521867;
@@ -765,10 +765,10 @@ LAB_00521a79:
         bVar3 = true;
         bVar2 = true;
         local_1c = 3;
-        local_20 = ((Vec2 *)&local_2c)->getDistanceSq((Vec2 *)&stack0x00000004);
+        local_20 = ((Vec2 *)&local_2c)->getDistanceSq(*(Vec2 *)&stack0x00000004);
         local_24 = local_20 * 0.5;
         local_18 = (float)(0x5f3759df - ((uint)local_20 >> 1));
-        fVar9 = ((Vec2 *)&local_34)->getDistanceSq((Vec2 *)&stack0x00000004);
+        fVar9 = ((Vec2 *)&local_34)->getDistanceSq(*(Vec2 *)&stack0x00000004);
         fVar5 = (float)(0x5f3759df - ((uint)fVar9 >> 1));
         if ((1.5 - local_24 * local_18 * local_18) * local_18 * local_20 <
             (1.5 - fVar9 * 0.5 * fVar5 * fVar5) * fVar5 * fVar9) goto LAB_00521a79;
@@ -863,10 +863,10 @@ LAB_00521c5a:
           bVar2 = true;
           bVar1 = true;
           local_18 = 4.2039e-45;
-          local_1c = ((Vec2 *)&local_2c)->getDistanceSq((Vec2 *)&param_2);
+          local_1c = ((Vec2 *)&local_2c)->getDistanceSq(*(Vec2 *)&param_2);
           local_24 = local_1c * 0.5;
           local_14 = (float)(0x5f3759df - ((uint)local_1c >> 1));
-          fVar8 = ((Vec2 *)&local_34)->getDistanceSq((Vec2 *)&param_2);
+          fVar8 = ((Vec2 *)&local_34)->getDistanceSq(*(Vec2 *)&param_2);
           local_18 = (float)(0x5f3759df - ((uint)fVar8 >> 1));
           in_ST0 = extraout_ST1;
           if ((1.5 - fVar8 * 0.5 * local_18 * local_18) * local_18 * fVar8 <
@@ -934,7 +934,7 @@ float Sector::getSolarRadiationAt()
         local_20 = (float)*(double *)(iVar1 + 0x20);
         local_1c = (float)*(double *)(iVar1 + 0x28);
         // [seh] local_8 = 1;
-        fVar3 = ((Vec2 *)&stack0x00000004)->getDistanceSq((Vec2 *)&local_20);
+        fVar3 = ((Vec2 *)&stack0x00000004)->getDistanceSq(*(Vec2 *)&local_20);
         local_18 = (float)(0x5f3759df - ((uint)fVar3 >> 1));
         fVar3 = (1.5 - fVar3 * 0.5 * local_18 * local_18) * local_18 * fVar3 - 200.0;
         in_ST0 = extraout_ST1;
@@ -1374,12 +1374,12 @@ NavPoint * Sector::getNavPointNear()
   iVar2 = *(int *)((char *)this + 0xa8);
   if (*(int *)((char *)this + 0xac) - iVar2 >> 2 != 0) {
     do {
-      fVar5 = ((Vec2 *)(*(int *)(iVar2 + uVar4 * 4) + 8))->getDistanceSq((Vec2 *)&stack0x00000004);
+      fVar5 = ((Vec2 *)(*(int *)(iVar2 + uVar4 * 4) + 8))->getDistanceSq(*(Vec2 *)&stack0x00000004);
       fVar1 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
       fVar5 = (1.5 - fVar5 * 0.5 * fVar1 * fVar1) * fVar1 * fVar5;
       if (fVar5 <= in_XMM2_Da) {
         if (pNVar3 != (NavPoint *)0x0) {
-          fVar6 = ((Vec2 *)(pNVar3 + 8))->getDistanceSq((Vec2 *)&stack0x00000004);
+          fVar6 = ((Vec2 *)(pNVar3 + 8))->getDistanceSq(*(Vec2 *)&stack0x00000004);
           fVar1 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
           if (fVar5 <= (1.5 - fVar6 * 0.5 * fVar1 * fVar1) * fVar1 * fVar6) goto LAB_00522606;
         }
@@ -1461,7 +1461,7 @@ NavPoint * Sector::getNavPointNearZoneSet(char * param_2)
               bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar5,in_stack_00000014,pcVar4,unaff_EDI);
               if (bVar3) {
                 fVar12 = ((Vec2 *)(*(int *)(*(int *)((char *)this + 0xa8) + local_20 * 4) + 8))->getDistanceSq(
-                                    (Vec2 *)(*(int *)(iVar9 + uVar10 * 4) + 0xe8));
+                                    *(Vec2 *)(*(int *)(iVar9 + uVar10 * 4) + 0xe8));
                 iVar9 = *(int *)((char *)this + 0x134);
                 local_18 = (float)(0x5f3759df - ((uint)fVar12 >> 1));
                 if ((1.5 - fVar12 * 0.5 * local_18 * local_18) * local_18 * fVar12 <=
@@ -1559,11 +1559,11 @@ int Sector::getNavMeshIDClosestTo(undefined4 param_2, undefined4 param_3, char p
     do {
       iVar3 = *(int *)(iVar3 + uVar4 * 4);
       if ((*(int *)(iVar3 + 4) == 0) && ((param_4 == '\0' || (*(int *)(iVar3 + 0x38) != 3)))) {
-        fVar6 = ((Vec2 *)(iVar3 + 8))->getDistanceSq((Vec2 *)&param_2);
+        fVar6 = ((Vec2 *)(iVar3 + 8))->getDistanceSq(*(Vec2 *)&param_2);
         fVar1 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
         if (uVar5 != 0xffffffff) {
           fVar7 = ((Vec2 *)(*(int *)(*(int *)((char *)this + 0xa8) + uVar5 * 4) + 8))->getDistanceSq(
-                             (Vec2 *)&param_2);
+                             *(Vec2 *)&param_2);
           fVar2 = (float)(0x5f3759df - ((uint)fVar7 >> 1));
           if ((1.5 - fVar7 * 0.5 * fVar2 * fVar2) * fVar2 * fVar7 <=
               (1.5 - fVar6 * 0.5 * fVar1 * fVar1) * fVar1 * fVar6) goto LAB_00522a03;
@@ -1752,7 +1752,7 @@ NavPoint * Sector::getRandomNavPointNotNear(int param_1)
       do {
         iVar7 = *(int *)(uVar4 * 4 + iVar7);
         if ((*(int *)(iVar7 + 4) == 0) && (*(int *)(iVar7 + 0x38) == param_1)) {
-          fVar10 = ((Vec2 *)(iVar7 + 8))->getDistanceSq((Vec2 *)&stack0x00000008);
+          fVar10 = ((Vec2 *)(iVar7 + 8))->getDistanceSq(*(Vec2 *)&stack0x00000008);
           local_14 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
           if (local_1c < (1.5 - fVar10 * 0.5 * local_14 * local_14) * local_14 * fVar10) {
             ppAVar2 = (AnimationFrames **)(*(int *)(local_18 + 0xa8) + uVar4 * 4);

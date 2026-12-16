@@ -148,7 +148,7 @@ bool ScreenElement::containsPoint()
   this_00 = (Rect *)(**(code **)(*(int *)this + 0x1b4))
                               // [cookie] (local_20,___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-  bVar1 = (this_00)->containsPoint((Vec2 *)&stack0x00000004);
+  bVar1 = (this_00)->containsPoint(*(Vec2 *)&stack0x00000004);
   (local_20)->~Rect();
   // [seh] ExceptionList = local_10;
   return bVar1;

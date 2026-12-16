@@ -1017,7 +1017,7 @@ LAB_0053b700:
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0x78))();
     }
     else {
-      pVVar11 = (Vec3 *)((Vec3 *)((char *)this + 0x2f0))->operator+((Vec3 *)&local_3c);
+      pVVar11 = (Vec3 *)((Vec3 *)((char *)this + 0x2f0))->operator+(*(Vec3 *)&local_3c);
       local_14 = 0xd;
       (pVVar11)->operator+(local_70);
       local_14._0_1_ = 0xe;
@@ -1031,7 +1031,7 @@ LAB_0053b700:
     local_14 = 0xffffffff;
     (*pcVar26)();
     if (((char *)this)[0x318] == (byte)0x0) {
-      pRVar8 = (RoomObject *)((Vec3 *)((char *)this + 0x2fc))->operator+((Vec3 *)&local_3c);
+      pRVar8 = (RoomObject *)((Vec3 *)((char *)this + 0x2fc))->operator+(*(Vec3 *)&local_3c);
       local_14 = 0x12;
       (**(code **)(**(int **)((char *)this + 0x3dc) + 0xc4))();
       local_14 = 0xffffffff;
@@ -1182,7 +1182,7 @@ LAB_0053b700:
     if (bVar6) {
       pCVar25 = (Color3B *)(*(int *)((char *)this + 0x3f0) + 0x8c);
     }
-    this_00 = cocos2d::DirectionLight::create((Vec3 *)((char *)this + 0x2f0),pCVar25);
+    this_00 = cocos2d::DirectionLight::create(*(Vec3 *)((char *)this + 0x2f0),*pCVar25);
     *(DirectionLight **)((char *)this + 0x3d0) = this_00;
     ((BaseLight *)this_00)->setIntensity(*(float *)((char *)this + 0x3ac));
     if (((char *)this)[0x381] == (byte)0x0) {
@@ -1207,7 +1207,7 @@ LAB_0053b700:
     cocos2d::Vec3::Vec3((Vec3 *)&stack0xffffff0c,(Vec3 *)((char *)this + 0x2f0));
     pVVar11 = (Vec3 *)OSInterface::getCorrectedWorldPosition();
     local_14 = 0x1a;
-    pPVar12 = cocos2d::PointLight::create(pVVar11,pCVar25,fVar30);
+    pPVar12 = cocos2d::PointLight::create(*pVVar11,*pCVar25,fVar30);
     pcVar26 = ~Vec3_exref;
     local_14 = 0xffffffff;
     *(PointLight **)((char *)this + 0x3d4) = pPVar12;
@@ -1244,7 +1244,7 @@ LAB_0053b700:
     pVVar11 = (Vec3 *)OSInterface::getCorrectedWorldPosition();
     local_14 = 0x1b;
     pSVar13 = cocos2d::SpotLight::create
-                        ((Vec3 *)((char *)this + 0x2fc),pVVar11,pCVar25,fVar29,fVar30,fVar31);
+                        (*(Vec3 *)((char *)this + 0x2fc),*pVVar11,*pCVar25,fVar29,fVar30,fVar31);
     pcVar26 = ~Vec3_exref;
     local_14 = 0xffffffff;
     *(SpotLight **)((char *)this + 0x3d8) = pSVar13;
@@ -1591,7 +1591,7 @@ void RoomObject::setMesh(bool param_2, void * param_3)
     debugPrint("ERROR","unknown model");
   }
   else {
-    this_00 = (*(Sprite3D **)((char *)this + 0x3dc))->getMeshByName((std::string *)&param_3);
+    this_00 = (*(Sprite3D **)((char *)this + 0x3dc))->getMeshByName(*(std::string *)&param_3);
     if (this_00 == (Mesh *)0x0) {
       debugPrint("ERROR","unknown mesh");
     }
@@ -1828,7 +1828,7 @@ LAB_0053c477:
           iVar16 = *(int *)(iVar15 + 0x1c);
           iVar15 = *(int *)(iVar15 + 0x18);
           uStack_d0 = 0x53c668;
-          pAVar8 = cocos2d::Animation3D::create(pbVar7,(std::string *)local_44);
+          pAVar8 = cocos2d::Animation3D::create(*pbVar7,*(std::string *)local_44);
           local_88 = cocos2d::Animate3D::createWithFrames(pAVar8,iVar15,iVar16,fVar17);
           // [seh] local_8._0_1_ = 4;
           if (0xf < local_48) {
@@ -1959,7 +1959,7 @@ LAB_0053c790:
     iVar15 = *(int *)(local_90 + 0x1c);
     iVar16 = *(int *)(local_90 + 0x18);
     uStack_d0 = 0x53c7f4;
-    pAVar8 = cocos2d::Animation3D::create(pbVar7,(std::string *)local_44);
+    pAVar8 = cocos2d::Animation3D::create(*pbVar7,*(std::string *)local_44);
     local_88 = cocos2d::Animate3D::createWithFrames(pAVar8,iVar16,iVar15,fVar17);
     // [seh] local_8._0_1_ = 7;
     uVar1 = (undefined1)local_8;

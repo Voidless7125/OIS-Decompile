@@ -160,7 +160,7 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   }
   pSVar7 = (Size *)cocos2d::Size::Size(local_40,(float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
-  ((Node *)this)->setContentSize(pSVar7);
+  ((Node *)this)->setContentSize(*pSVar7);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((int)((uint)local_18 ^ (uint)&stack0xfffffffc));
   return;

@@ -105,7 +105,7 @@ LAB_0056f6ea:
   updateButtonSelected(this);
   pSVar5 = (Size *)cocos2d::Size::Size(local_20,(float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
-  ((Node *)this)->setContentSize(pSVar5);
+  ((Node *)this)->setContentSize(*pSVar5);
   specialDataCheckFunction(this,0.0);
   // [seh] ExceptionList = local_10;
   return;
@@ -1723,7 +1723,7 @@ bool UI_Menu::containsPoint(undefined4 param_2, undefined4 param_3)
   this_00 = (Rect *)(**(code **)(*(int *)this + 0x1b4))
                               // [cookie] (local_28,___security_cookie ^ (uint)&stack0xfffffffc);
   _local_8 = CONCAT31(uStack_7,2);
-  bVar1 = (this_00)->containsPoint((Vec2 *)&local_18);
+  bVar1 = (this_00)->containsPoint(*(Vec2 *)&local_18);
   (local_28)->~Rect();
   // [seh] ExceptionList = local_10;
   return bVar1;

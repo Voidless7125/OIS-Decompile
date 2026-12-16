@@ -70,10 +70,10 @@ LAB_005012b3:
           bVar3 = true;
           bVar2 = true;
           local_18 = 0xf;
-          local_1c = ((Vec2 *)&local_30)->getDistanceSq((Vec2 *)&local_28);
+          local_1c = ((Vec2 *)&local_30)->getDistanceSq(*(Vec2 *)&local_28);
           local_20 = local_1c * 0.5;
           local_14 = (float)(0x5f3759df - ((uint)local_1c >> 1));
-          fVar13 = ((Vec2 *)&local_40)->getDistanceSq((Vec2 *)&local_38);
+          fVar13 = ((Vec2 *)&local_40)->getDistanceSq(*(Vec2 *)&local_38);
           fVar7 = (float)(0x5f3759df - ((uint)fVar13 >> 1));
           if ((1.5 - fVar13 * 0.5 * fVar7 * fVar7) * fVar7 * fVar13 <
               (1.5 - local_20 * local_14 * local_14) * local_14 * local_1c) goto LAB_005012b3;
@@ -308,7 +308,7 @@ void AIScavenge::runLogic(float param_1)
   local_4c = (float)*(double *)(iVar13 + 0x28);
   local_48 = (float)*(double *)(iVar13 + 0x30);
   // [seh] local_8 = 5;
-  fVar17 = ((Vec2 *)&local_4c)->getDistanceSq((Vec2 *)&local_54);
+  fVar17 = ((Vec2 *)&local_4c)->getDistanceSq(*(Vec2 *)&local_54);
   local_48 = (float)(0x5f3759df - ((uint)fVar17 >> 1));
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;

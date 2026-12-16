@@ -43,7 +43,7 @@ float Ship::getSpeed()
   local_18 = 0;
   local_14 = 0;
   // [seh] local_8 = 0;
-  ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_18);
+  ((Vec2 *)((char *)this + 0x118))->getDistance(*(Vec2 *)&local_18);
   // [seh] ExceptionList = local_10;
   return (float)extraout_ST1;
 }
@@ -1151,7 +1151,7 @@ SensorData * Ship::getMostDangerousSensorObject()
         local_28 = (float)*(double *)((char *)this + 0x28);
         local_24 = (float)*(double *)((char *)this + 0x30);
         // [seh] local_8 = 1;
-        fVar4 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_20);
+        fVar4 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_20);
         local_18 = (float)(0x5f3759df - ((uint)fVar4 >> 1));
         fVar4 = (1.5 - fVar4 * 0.5 * local_18 * local_18) * local_18 * fVar4;
         if (((pSVar3 == (SensorData *)0x0) || (*(int *)(pSVar3 + 0xe0) == 0)) || (fVar4 < local_14))
@@ -1167,7 +1167,7 @@ LAB_0050bdd0:
         local_38 = (float)*(double *)((char *)this + 0x28);
         local_34 = (float)*(double *)((char *)this + 0x30);
         // [seh] local_8 = 3;
-        fVar4 = ((Vec2 *)&local_38)->getDistanceSq((Vec2 *)&local_30);
+        fVar4 = ((Vec2 *)&local_38)->getDistanceSq(*(Vec2 *)&local_30);
         local_18 = (float)(0x5f3759df - ((uint)fVar4 >> 1));
         fVar4 = (1.5 - fVar4 * 0.5 * local_18 * local_18) * local_18 * fVar4;
         if (((pSVar3 == (SensorData *)0x0) || (fVar4 < local_14)) || (*(int *)(pSVar3 + 0xe0) != 0))
@@ -2121,7 +2121,7 @@ SensorData * Ship::getSensorDataNear()
       // [seh] local_8 = 0;
       pVVar1 = (Vec2 *)(*(SensorData **)(iVar3 + uVar4 * 4))->getPresumedLocation();
       // [seh] local_8 = 1;
-      fVar5 = ((Vec2 *)&stack0x00000004)->getDistanceSq(pVVar1);
+      fVar5 = ((Vec2 *)&stack0x00000004)->getDistanceSq(*pVVar1);
       fVar2 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
       if ((1.5 - fVar5 * 0.5 * fVar2 * fVar2) * fVar2 * fVar5 < in_XMM2_Da) {
         // [seh] ExceptionList = local_10;
@@ -2542,7 +2542,7 @@ void Ship::runPassiveSensorLogic(float param_1)
         local_5c = local_48;
         local_58 = (float)(dVar8 * (double)local_4c);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-        ((Vec2 *)&local_64)->operator+((Vec2 *)&local_6c);
+        ((Vec2 *)&local_64)->operator+(*(Vec2 *)&local_6c);
         // [seh] local_8 = 0xffffffff;
         *(double *)(*(int *)(*(int *)((char *)this_ + 0x214) + uVar5 * 4) + 0x10) = (double)local_6c;
         *(double *)(*(int *)(*(int *)((char *)this_ + 0x214) + uVar5 * 4) + 0x18) = (double)local_68;
@@ -2895,7 +2895,7 @@ Ship * Ship::performSensorScan(float param_1)
               local_bc = (float)*(double *)((char *)this_ + 0x28);
               local_b8 = (float)*(double *)((char *)this_ + 0x30);
               // [seh] local_8 = 1;
-              local_68 = ((Vec2 *)&local_bc)->getDistance((Vec2 *)&local_a4);
+              local_68 = ((Vec2 *)&local_bc)->getDistance(*(Vec2 *)&local_a4);
               // [seh] local_8 = 0xffffffff;
               iVar6 = (*(ComponentInterfaceInstance **)(**(int **)((char *)this_ + 0x40) + 0xc))->getEfficiencyPercent();
               local_68 = ((float)iVar6 / 100.0) * local_68;
@@ -3157,7 +3157,7 @@ LAB_0050e433:
                 local_c0 = 0;
                 // [seh] local_8 = 0xc;
                 local_40 = (Ship *)((Vec2 *)(*(int *)(local_30 + 0x130) + 0x118))->getDistance(
-                                              (Vec2 *)&local_c4);
+                                              *(Vec2 *)&local_c4);
                 // [seh] local_8 = 0xffffffff;
                 auVar28 = ZEXT416(local_40);
                 if (0.1 < (float)local_40) {
@@ -3276,7 +3276,7 @@ LAB_0050e573:
                   local_e4 = 0;
                   local_e0 = 0;
                   // [seh] local_8 = 0x10;
-                  local_40 = (Ship *)((Vec2 *)(pSVar16 + 0x118))->getDistance((Vec2 *)&local_e4);
+                  local_40 = (Ship *)((Vec2 *)(pSVar16 + 0x118))->getDistance(*(Vec2 *)&local_e4);
                   *(Ship **)(local_30 + 0x34) = local_40;
                 }
                 puVar18 = local_38;
@@ -3346,7 +3346,7 @@ LAB_0050e994:
                 *(undefined1 **)(local_30 + 0x38) = &DAT_bf800000;
                 *(undefined1 **)(local_30 + 0x3c) = &DAT_bf800000;
                 // [seh] local_8 = 0xf;
-                local_40 = (Ship *)((Vec2 *)(pSVar16 + 0x118))->getDistance((Vec2 *)&local_dc);
+                local_40 = (Ship *)((Vec2 *)(pSVar16 + 0x118))->getDistance(*(Vec2 *)&local_dc);
                 // [seh] local_8 = 0xffffffff;
                 *(Ship **)(local_30 + 0x34) = local_40;
               }
@@ -3363,7 +3363,7 @@ LAB_0050e994:
                 local_8c = 0.0;
                 local_88 = 0.0;
                 // [seh] local_8 = 0x15;
-                pSVar17 = (Ship *)((Vec2 *)(pSVar16 + 0x118))->getDistance((Vec2 *)&local_8c);
+                pSVar17 = (Ship *)((Vec2 *)(pSVar16 + 0x118))->getDistance(*(Vec2 *)&local_8c);
                 // [seh] local_8 = 0xffffffff;
                 local_40 = pSVar17;
                 if (0.0 < (float)pSVar17) {
@@ -4358,7 +4358,7 @@ void Ship::fireWeapon(int param_1)
     local_48 = (double)CONCAT44((float)*(double *)(pSVar11 + 0x30),
                                 (float)*(double *)(pSVar11 + 0x28));
     // [seh] local_8 = 3;
-    local_3c = (undefined1 *)((Vec2 *)&local_48)->getDistanceSq((Vec2 *)(pSVar11 + 300))
+    local_3c = (undefined1 *)((Vec2 *)&local_48)->getDistanceSq(*(Vec2 *)(pSVar11 + 300))
     ;
     local_34 = (Ship *)(0x5f3759df - ((uint)local_3c >> 1));
     // [seh] local_8 = 0xffffffff;
@@ -6735,11 +6735,11 @@ LAB_0051399c:
     __libm_sse2_cos_precise();
     local_24 = (double)CONCAT44((float)(dVar19 * local_24),local_14);
     // [seh] local_8 = 2;
-    ((Vec2 *)&local_34)->operator+((Vec2 *)&local_18);
+    ((Vec2 *)&local_34)->operator+(*(Vec2 *)&local_18);
     // [seh] local_8 = 0;
     local_2c = local_18;
     local_28 = (float)local_14;
-    fVar17 = ((Vec2 *)&local_2c)->getDistanceSq((Vec2 *)((char *)this + 0x48));
+    fVar17 = ((Vec2 *)&local_2c)->getDistanceSq(*(Vec2 *)((char *)this + 0x48));
     local_14 = (undefined1 *)(0x5f3759df - ((uint)fVar17 >> 1));
     local_80 = this + 8;
     if (0xf < *(uint *)((char *)this + 0x1c)) {
@@ -7261,7 +7261,7 @@ LAB_0051492f:
           local_4c = (float)*(double *)(iVar16 + 0x28);
           local_48 = (FogInstance *)(float)*(double *)(iVar16 + 0x30);
           // [seh] local_8 = 0x11;
-          local_30 = (Ship *)((Vec2 *)&local_4c)->getDistanceSq((Vec2 *)&local_38);
+          local_30 = (Ship *)((Vec2 *)&local_4c)->getDistanceSq(*(Vec2 *)&local_38);
           local_3c = (float)(0x5f3759df - ((uint)local_30 >> 1));
           iVar16 = *(int *)(iVar20 + *(int *)(*(int *)((char *)this_ + 0x24) + 0x9c));
           // [seh] local_8 = 0xffffffff;
@@ -7525,7 +7525,7 @@ LAB_00514e85:
     local_4c = 0.0;
     local_48 = (FogInstance *)0x0;
     // [seh] local_8 = 0x1b;
-    fVar25 = ((Vec2 *)((char *)this_ + 0x118))->getDistance((Vec2 *)&local_4c);
+    fVar25 = ((Vec2 *)((char *)this_ + 0x118))->getDistance(*(Vec2 *)&local_4c);
     *(float *)((char *)this_ + 0x310) = fVar25;
     *(undefined4 *)((char *)this_ + 0x124) = *(undefined4 *)((char *)this_ + 0x120);
   }
@@ -8428,7 +8428,7 @@ void Ship::runHeatLogic(float param_1)
           local_24 = (float)*(double *)(iVar6 + 0x20);
           local_20 = (float)*(double *)(iVar6 + 0x28);
           // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-          fVar10 = ((Vec2 *)&local_2c)->getDistanceSq((Vec2 *)&local_24);
+          fVar10 = ((Vec2 *)&local_2c)->getDistanceSq(*(Vec2 *)&local_24);
           local_14 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
           fVar10 = (1.5 - fVar10 * 0.5 * local_14 * local_14) * local_14 * fVar10;
           if (fVar10 <= 22.0) {
@@ -8705,7 +8705,7 @@ void Ship::resetBurnVector()
     local_14 = (float)dVar5;
     local_1c = 0.0;
     // [seh] local_8 = 0;
-    fVar6 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_1c);
+    fVar6 = ((Vec2 *)((char *)this + 0x118))->getDistance(*(Vec2 *)&local_1c);
     local_1c = (double)CONCAT44(fVar6,(undefined4)local_1c);
     // [seh] local_8 = 0xffffffff;
     if (fVar6 == 0.0) {
@@ -8894,14 +8894,14 @@ void Ship::runMotionLogic(float param_1)
   local_28 = (float)*(double *)((char *)this + 0x28);
   local_24 = (float)*(double *)((char *)this + 0x30);
   // [seh] local_8 = 0;
-  local_20 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)(iVar8 + 8));
+  local_20 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)(iVar8 + 8));
   fVar7 = (float)(0x5f3759df - ((uint)local_20 >> 1));
   local_28 = 0.0;
   local_24 = 0.0;
   local_20 = (1.5 - local_20 * 0.5 * fVar7 * fVar7) * fVar7 * local_20;
   // [seh] local_8 = 1;
   local_18 = fVar7;
-  local_18 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_28);
+  local_18 = ((Vec2 *)((char *)this + 0x118))->getDistance(*(Vec2 *)&local_28);
   // [seh] local_8 = 0xffffffff;
   distanceToDecelerateFromFull(this);
   uStack_6c = 0x517564;
@@ -9137,7 +9137,7 @@ void Ship::performAllStopLogic(float param_1)
   local_18 = 0;
   local_14 = 0.0;
   // [seh] local_8 = 0;
-  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_18);
+  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance(*(Vec2 *)&local_18);
   // [seh] local_8 = 0xffffffff;
   fVar4 = 0.1;
   if (local_14 <= 0.1) {
@@ -9206,7 +9206,7 @@ void Ship::setMotionAngle(float param_1)
   local_14 = 0.0;
   // [seh] local_8 = 0;
   local_1c = in_XMM1_Da;
-  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_18);
+  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance(*(Vec2 *)&local_18);
   local_2c = 0;
   local_28 = 0;
   // [seh] local_8 = 1;
@@ -9218,7 +9218,7 @@ void Ship::setMotionAngle(float param_1)
   local_20 = local_1c;
   local_1c = (float)(dVar3 * (double)local_14);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  ((Vec2 *)&local_2c)->operator+((Vec2 *)&local_18);
+  ((Vec2 *)&local_2c)->operator+(*(Vec2 *)&local_18);
   *(undefined4 *)((char *)this + 0x118) = local_18;
   *(float *)((char *)this + 0x11c) = local_14;
   // [seh] ExceptionList = local_10;
@@ -9807,7 +9807,7 @@ void Ship::executeCourse(int param_1, int param_2)
   // [cookie] uVar4 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   fVar12 = ((Vec2 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0xa8) + param_1 * 4) + 8))->getDistanceSq(
-                      (Vec2 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0xa8) + param_2 * 4) + 8));
+                      *(Vec2 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0xa8) + param_2 * 4) + 8));
   pPVar10 = Singleton<Pather>::instance;
   fVar5 = (float)(0x5f3759df - ((uint)fVar12 >> 1));
   if (((char *)this)[0x2ec] != (byte)0x0) {
@@ -10198,7 +10198,7 @@ void Ship::setSpeed(float param_1)
   local_14 = 0;
   // [seh] local_8 = 0;
   // [seh] ExceptionList = &local_10;
-  fVar1 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_18);
+  fVar1 = ((Vec2 *)((char *)this + 0x118))->getDistance(*(Vec2 *)&local_18);
   *(float *)((char *)this + 0x118) = (*(float *)((char *)this + 0x118) / fVar1) * in_XMM1_Da;
   *(float *)((char *)this + 0x11c) = (*(float *)((char *)this + 0x11c) / fVar1) * in_XMM1_Da;
   // [seh] ExceptionList = local_10;
@@ -10232,13 +10232,13 @@ void Ship::accelerate(double param_1)
   local_1c = (float)*(double *)((char *)this + 0x28);
   local_18 = (float)*(double *)((char *)this + 0x30);
   // [seh] local_8 = 0;
-  ((Vec2 *)((char *)this + 0x118))->operator+((Vec2 *)&local_24);
+  ((Vec2 *)((char *)this + 0x118))->operator+(*(Vec2 *)&local_24);
   dVar2 = (double)(ulonglong)local_24._4_4_;
   trueAngleToPosition(this,(undefined4)local_24,local_24._4_4_);
   if ((float)dVar2 == *(float *)((char *)this + 0x120)) {
     local_24 = 0.0;
     // [seh] local_8 = 1;
-    local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_24);
+    local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance(*(Vec2 *)&local_24);
     // [seh] local_8 = 0xffffffff;
     if (local_14 == *(float *)(*(int *)((char *)this + 0x254) + 0x108)) {
       // [seh] ExceptionList = local_10;
@@ -10256,7 +10256,7 @@ void Ship::accelerate(double param_1)
   *(float *)((char *)this + 0x118) = (float)dVar2 + *(float *)((char *)this + 0x118);
   *(float *)((char *)this + 0x11c) = local_14 + *(float *)((char *)this + 0x11c);
   // [seh] local_8 = 2;
-  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance((Vec2 *)&local_2c);
+  local_14 = ((Vec2 *)((char *)this + 0x118))->getDistance(*(Vec2 *)&local_2c);
   // [seh] local_8 = 0xffffffff;
   if (*(float *)(*(int *)((char *)this + 0x254) + 0x108) < local_14) {
     setSpeed(this,fVar1);
@@ -10357,7 +10357,7 @@ LAB_0051970d:
             local_28 = (float)*(double *)((char *)this_ + 0x28);
             local_24 = (float)*(double *)((char *)this_ + 0x30);
             // [seh] local_8 = 1;
-            fVar7 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_20);
+            fVar7 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_20);
             iVar4 = *(int *)((char *)this_ + 0x368);
             local_14 = (float)(0x5f3759df - ((uint)fVar7 >> 1));
             fVar7 = (1.5 - fVar7 * 0.5 * local_14 * local_14) * local_14 * fVar7;

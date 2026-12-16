@@ -367,7 +367,7 @@ void Screen_Custom::configureElements()
         local_c8 = 0;
         local_c4 = 0;
         // [seh] local_8 = 0xd;
-        ((Node *)pRVar4)->setAnchorPoint((Vec2 *)&local_c8);
+        ((Node *)pRVar4)->setAnchorPoint(*(Vec2 *)&local_c8);
         local_54 = (float)*(int *)(pRVar4 + 0x298);
         if (((char *)this)[0x14] == (byte)0x0) {
           iVar5 = *(int *)(pRVar4 + 0x2a4) + *(int *)(pRVar4 + 0x29c);
@@ -435,7 +435,7 @@ void Screen_Custom::configureElements()
         local_e8 = 0;
         local_e4 = 0;
         // [seh] local_8 = 0x19;
-        ((Node *)pRVar4)->setAnchorPoint((Vec2 *)&local_e8);
+        ((Node *)pRVar4)->setAnchorPoint(*(Vec2 *)&local_e8);
         local_7c = (float)*(int *)(pRVar4 + 0x298);
         if (((char *)this)[0x14] == (byte)0x0) {
           iVar5 = *(int *)(pRVar4 + 0x2a4) + *(int *)(pRVar4 + 0x29c);
@@ -508,7 +508,7 @@ void Screen_Custom::configureElements()
         local_b8 = 0;
         local_b4 = 0;
         // [seh] local_8 = 7;
-        ((Node *)pRVar4)->setAnchorPoint((Vec2 *)&local_b8);
+        ((Node *)pRVar4)->setAnchorPoint(*(Vec2 *)&local_b8);
         local_3c = (float)*(int *)(pRVar4 + 0x298);
         if (((char *)this)[0x14] == (byte)0x0) {
           iVar5 = *(int *)(pRVar4 + 0x2a4) + *(int *)(pRVar4 + 0x29c);
@@ -1310,7 +1310,7 @@ ScreenElement * Screen_Custom::renderWeaponTubes(Widget * param_1)
   }
   pSVar4 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
-  ((Node *)this_00)->setContentSize(pSVar4);
+  ((Node *)this_00)->setContentSize(*pSVar4);
   local_20 = 0.0;
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
@@ -1493,7 +1493,7 @@ ScreenElement * Screen_Custom::renderIntroSequence(Widget * param_1)
   ((UI_IntroSequence *)this_00)->specialDataCheckFunction(0.0);
   pSVar4 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
-  ((Node *)this_00)->setContentSize(pSVar4);
+  ((Node *)this_00)->setContentSize(*pSVar4);
   local_20 = 0.0;
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
@@ -1572,7 +1572,7 @@ ScreenElement * Screen_Custom::renderAdShell(Widget * param_1)
   ((UI_AdShell *)this_00)->specialDataCheckFunction(0.0);
   pSVar3 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
-  ((Node *)this_00)->setContentSize(pSVar3);
+  ((Node *)this_00)->setContentSize(*pSVar3);
   local_20 = 0.0;
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
@@ -1667,7 +1667,7 @@ ScreenElement * Screen_Custom::renderNewsTicker(Widget * param_1)
   }
   pSVar5 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
-  ((Node *)this_00)->setContentSize(pSVar5);
+  ((Node *)this_00)->setContentSize(*pSVar5);
   local_20 = 0.0;
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
@@ -2655,7 +2655,7 @@ ScreenElement * Screen_Custom::renderSystemBar(Widget * param_1)
   *(undefined4 *)(this_00 + 0x42c) = 0;
   pSVar4 = (Size *)cocos2d::Size::Size(local_28,(float)*(int *)(this_00 + 0x2a0),
                                        (float)*(int *)(this_00 + 0x2a4));
-  ((Node *)this_00)->setContentSize(pSVar4);
+  ((Node *)this_00)->setContentSize(*pSVar4);
   local_20 = 0.0;
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20,uVar3);

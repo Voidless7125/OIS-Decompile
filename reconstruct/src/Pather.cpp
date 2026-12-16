@@ -684,7 +684,7 @@ switchD_00591d95_caseD_3:
                 local_30 = ((Vec2 *)(*(int *)(*(int *)(iVar10 + 0xa8) +
                                                        *(int *)(*(int *)local_18 + local_1c * 4) * 4
                                                        ) + 8))->getDistanceSq(
-                                      (Vec2 *)(*(int *)(*(int *)(iVar10 + 0xa8) +
+                                      *(Vec2 *)(*(int *)(*(int *)(iVar10 + 0xa8) +
                                                        *(int *)(param_1 + 4) * 4) + 8));
                 local_24 = (MetaGameAction *)(0x5f3759df - ((uint)local_30 >> 1));
                 fVar20 = (1.5 - local_30 * 0.5 * (float)local_24 * (float)local_24) *
@@ -707,7 +707,7 @@ switchD_00591d95_caseD_3:
           *(MetaGameAction **)(pPVar11 + 8) = local_24;
           fVar20 = ((Vec2 *)(*(int *)(*(int *)(*(int *)(pGVar6 + 0xd8) + 0xa8) +
                                                *(int *)(iVar10 + uVar16 * 4) * 4) + 8))->getDistanceSq(
-                              (Vec2 *)(*(int *)(*(int *)(*(int *)(pGVar6 + 0xd8) + 0xa8) +
+                              *(Vec2 *)(*(int *)(*(int *)(*(int *)(pGVar6 + 0xd8) + 0xa8) +
                                                *(int *)(param_1 + 4) * 4) + 8));
           local_24 = (MetaGameAction *)(0x5f3759df - ((uint)fVar20 >> 1));
           fVar20 = (1.5 - fVar20 * 0.5 * (float)local_24 * (float)local_24) * (float)local_24 *

@@ -90,7 +90,7 @@ bool AppDelegate::applicationDidFinishLaunching()
   (this_01)->initialise();
   pbVar12 = &this_006578b8;
   pFVar3 = cocos2d::FileUtils::getInstance();
-  (pFVar3)->setDefaultResourceRootPath(pbVar12);
+  (pFVar3)->setDefaultResourceRootPath(*pbVar12);
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
@@ -98,7 +98,7 @@ bool AppDelegate::applicationDidFinishLaunching()
   // [seh] local_8 = 0;
   uVar11 = ZEXT48(local_2c);
   pFVar3 = cocos2d::FileUtils::getInstance();
-  (pFVar3)->addSearchPath((std::string *)uVar11,SUB81(uVar11 >> 0x20,0));
+  (pFVar3)->addSearchPath(*(std::string *)uVar11,SUB81(uVar11 >> 0x20,0));
   // [seh] local_8 = 0xffffffff;
   if (0xf < local_18) {
     pnVar10 = (nothrow_t *)(local_18 + 1);

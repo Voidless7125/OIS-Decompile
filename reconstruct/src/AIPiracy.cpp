@@ -48,7 +48,7 @@ int AIPiracy::shipWeight(SensorData * param_1)
     local_24 = (float)((double)*(float *)(param_1 + 0x108) + *(double *)(param_1 + 0x18));
     // [seh] local_8 = 1;
     local_14 = 3;
-    fVar7 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_20);
+    fVar7 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_20);
     fVar3 = (float)(0x5f3759df - ((uint)fVar7 >> 1));
     iVar5 = *(int *)((char *)this + 0x24);
     fVar7 = (1.5 - fVar7 * 0.5 * fVar3 * fVar3) * fVar3 * fVar7;
@@ -104,7 +104,7 @@ LAB_004fe80f:
     local_28 = 0.0;
     local_24 = 0.0;
     // [seh] local_8 = 2;
-    fVar3 = ((Vec2 *)(*(int *)(local_18 + 0x24) + 0x118))->getDistance((Vec2 *)&local_28);
+    fVar3 = ((Vec2 *)(*(int *)(local_18 + 0x24) + 0x118))->getDistance(*(Vec2 *)&local_28);
     if (fVar3 == 0.0) {
       iVar5 = uVar4 + 0xc;
     }
@@ -223,7 +223,7 @@ void AIPiracy::recalculateLogic()
             local_48 = (float)((double)*(float *)(pSVar2 + 0x104) + *(double *)(pSVar2 + 0x10));
             local_44 = (float)((double)*(float *)(pSVar2 + 0x108) + *(double *)(pSVar2 + 0x18));
             // [seh] local_8._0_1_ = 2;
-            fVar8 = ((Vec2 *)&local_48)->getDistanceSq((Vec2 *)&local_40);
+            fVar8 = ((Vec2 *)&local_48)->getDistanceSq(*(Vec2 *)&local_40);
             local_30 = (float)(0x5f3759df - ((uint)fVar8 >> 1));
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
             if ((((&minEngagementDistance)[*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x78)]
@@ -304,7 +304,7 @@ void AIPiracy::runLogic(float param_1)
     local_20 = (float)((double)*(float *)(iVar1 + 0x104) + *(double *)(iVar1 + 0x10));
     local_1c = (float)((double)*(float *)(iVar1 + 0x108) + *(double *)(iVar1 + 0x18));
     // [seh] local_8 = 1;
-    fVar5 = ((Vec2 *)&local_20)->getDistanceSq((Vec2 *)&local_18);
+    fVar5 = ((Vec2 *)&local_20)->getDistanceSq(*(Vec2 *)&local_18);
     fVar2 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
     // [seh] local_8 = 0xffffffff;
     fVar5 = (1.5 - fVar5 * 0.5 * fVar2 * fVar2) * fVar2 * fVar5;
@@ -371,7 +371,7 @@ void AIPiracy::enterState()
     local_18 = 0;
     local_14 = 0.0;
     // [seh] local_8 = 0;
-    local_14 = ((Vec2 *)(*(int *)((char *)this + 0x24) + 0x118))->getDistance((Vec2 *)&local_18)
+    local_14 = ((Vec2 *)(*(int *)((char *)this + 0x24) + 0x118))->getDistance(*(Vec2 *)&local_18)
     ;
     // [seh] local_8 = 0xffffffff;
     if ((local_14 == 0.0) && (*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74) != 3)) {
@@ -398,7 +398,7 @@ LAB_004ff0a6:
   local_28 = (float)((double)*(float *)(iVar4 + 0x104) + *(double *)(iVar4 + 0x10));
   local_24 = (float)((double)*(float *)(iVar4 + 0x108) + *(double *)(iVar4 + 0x18));
   // [seh] local_8 = 2;
-  fVar5 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_20);
+  fVar5 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_20);
   pGVar1 = g_gameData;
   local_14 = (float)(0x5f3759df - (int)((uint)fVar5 >> 1));
   *(float *)((char *)this + 0x40) = (1.5 - fVar5 * 0.5 * local_14 * local_14) * local_14 * fVar5;

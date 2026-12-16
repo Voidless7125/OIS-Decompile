@@ -1550,7 +1550,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
   uStack_44 = 0x573bd0;
   this_00 = (Rect *)cocos2d::Rect::Rect(local_28,pVVar7,pSVar6);
   // [seh] local_8._0_1_ = 1;
-  bVar3 = (this_00)->containsPoint((Vec2 *)&param_2);
+  bVar3 = (this_00)->containsPoint(*(Vec2 *)&param_2);
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   (local_28)->~Rect();
   if (bVar3) {
@@ -1705,7 +1705,7 @@ LAB_00573fd4:
     pVVar6 = (Vec2 *)(**(code **)(*piVar1 + 0x5c))();
     this_00 = (Rect *)cocos2d::Rect::Rect((Rect *)&stack0xffffffd8,pVVar6,pSVar5);
     // [seh] local_8._0_1_ = 1;
-    bVar2 = (this_00)->containsPoint((Vec2 *)&param_2);
+    bVar2 = (this_00)->containsPoint(*(Vec2 *)&param_2);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     ((Rect *)&stack0xffffffd8)->~Rect();
     if (!bVar2) {
@@ -1835,7 +1835,7 @@ int UI_ModuleRepair::getComponentSlot()
   if ((*(int *)((char *)this + 0x558) - iVar4) / 0x14 + iVar3 != iVar3) {
     iVar3 = 0;
     do {
-      bVar1 = ((Rect *)(iVar3 + iVar4))->containsPoint((Vec2 *)&stack0x00000004);
+      bVar1 = ((Rect *)(iVar3 + iVar4))->containsPoint(*(Vec2 *)&stack0x00000004);
       if (bVar1) {
         // [seh] ExceptionList = local_10;
         return *(int *)(*(int *)((char *)this + 0x554) + 0x10 + uVar2 * 0x14);

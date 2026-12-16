@@ -406,7 +406,7 @@ LAB_00582dea:
       local_d4 = (float)piVar22[0x20];
       local_d8 = (float)piVar22[0x1f];
       // [seh] local_8._0_1_ = 6;
-      fVar24 = ((Vec2 *)&local_d8)->getDistanceSq((Vec2 *)&local_cc);
+      fVar24 = ((Vec2 *)&local_d8)->getDistanceSq(*(Vec2 *)&local_cc);
       fVar9 = (float)(0x5f3759df - ((uint)fVar24 >> 1));
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       piVar22 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x14);
@@ -549,7 +549,7 @@ LAB_00583192:
       cocos2d::Vec2::Vec2((Vec2 *)&local_d8,(float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28),
                           (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30));
       // [seh] local_8._0_1_ = 0x3f;
-      ((Vec2 *)&local_d8)->getDistance((Vec2 *)&local_cc);
+      ((Vec2 *)&local_d8)->getDistance(*(Vec2 *)&local_cc);
       pcVar5 = (char *)strUsingArgs((char *)local_8c);
       // [seh] local_8._0_1_ = 0x40;
       pcVar11 = pcVar5;

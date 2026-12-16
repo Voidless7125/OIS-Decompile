@@ -8405,7 +8405,7 @@ void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
       cocos2d::Vec2::Vec2((Vec2 *)&local_e8,(float)*(double *)(pSVar2 + 0x28),
                           (float)*(double *)(pSVar2 + 0x30));
       // [seh] local_8 = 0x25;
-      fVar13 = ((Vec2 *)&local_e8)->getDistance((Vec2 *)&local_e0);
+      fVar13 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar13);
       // [seh] local_8 = 0x26;
       pcVar9 = pcVar5;
@@ -8487,7 +8487,7 @@ LAB_004f7951:
       cocos2d::Vec2::Vec2((Vec2 *)&local_e8,(float)*(double *)(pSVar2 + 0x28),
                           (float)*(double *)(pSVar2 + 0x30));
       // [seh] local_8 = 0x30;
-      fVar13 = ((Vec2 *)&local_e8)->getDistance((Vec2 *)&local_e0);
+      fVar13 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar13);
       // [seh] local_8 = 0x31;
       ghidra::str::append((std::string *)&local_44,pbVar4);
@@ -8635,7 +8635,7 @@ LAB_004f7951:
       fVar13 = (float)*(double *)(pSVar2 + 0x30);
       // [seh] local_8 = 10;
       local_dc = fVar13;
-      fVar16 = ((Vec2 *)&local_e0)->getDistance((Vec2 *)&local_e8);
+      fVar16 = ((Vec2 *)&local_e0)->getDistance(*(Vec2 *)&local_e8);
       pcVar5 = (char *)strUsingArgs((char *)local_8c,"`2Dist: `$%0.2fGm\n",(double)fVar16);
       // [seh] local_8 = 0xb;
       pcVar9 = pcVar5;
@@ -8909,7 +8909,7 @@ LAB_004f7951:
       fVar13 = (float)*(double *)(pSVar2 + 0x30);
       // [seh] local_8 = 0x19;
       local_e4 = fVar13;
-      fVar16 = ((Vec2 *)&local_e8)->getDistance((Vec2 *)&local_e0);
+      fVar16 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Dist: `$%0.2fGm\n",(double)fVar16);
       // [seh] local_8 = 0x1a;
       pcVar9 = pcVar5;
@@ -9291,7 +9291,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
         local_f4 = (float)*(double *)(pSVar3 + 0x28);
         local_f0 = (Ship *)(float)*(double *)(pSVar3 + 0x30);
         // [seh] local_8._0_1_ = 0x17;
-        fVar17 = ((Vec2 *)&local_f4)->getDistance((Vec2 *)&local_fc);
+        fVar17 = ((Vec2 *)&local_f4)->getDistance(*(Vec2 *)&local_fc);
         pcVar15 = (char *)strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar17);
         // [seh] local_8._0_1_ = 0x18;
         pcVar6 = pcVar15;
@@ -9415,7 +9415,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
             cocos2d::Vec2::Vec2((Vec2 *)&local_fc,(float)*(double *)(pSVar3 + 0x28),
                                 (float)*(double *)(pSVar3 + 0x30));
             // [seh] local_8._0_1_ = 0x22;
-            fVar17 = ((Vec2 *)&local_fc)->getDistance((Vec2 *)&local_f4);
+            fVar17 = ((Vec2 *)&local_fc)->getDistance(*(Vec2 *)&local_f4);
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar17);
             // [seh] local_8._0_1_ = 0x23;
@@ -11556,7 +11556,7 @@ void ShipTextData::getWaypointETA(Ship * param_1, int param_2)
       local_50 = (float)*(double *)(param_2 + 0x28);
       local_4c = (Ship *)(float)*(double *)(param_2 + 0x30);
       // [seh] local_8 = 0;
-      local_4c = (Ship *)((Vec2 *)(*(int *)(param_2 + 0x1c4) + 8))->getDistanceSq((Vec2 *)&local_50);
+      local_4c = (Ship *)((Vec2 *)(*(int *)(param_2 + 0x1c4) + 8))->getDistanceSq(*(Vec2 *)&local_50);
       fVar3 = (float)(0x5f3759df - ((uint)local_4c >> 1));
       local_48 = (undefined1 *)
                  ((1.5 - (float)local_4c * 0.5 * fVar3 * fVar3) * fVar3 * (float)local_4c);
@@ -11611,12 +11611,12 @@ void ShipTextData::getWaypointETA(Ship * param_1, int param_2)
               local_5c = (float)*(double *)(param_2 + 0x28);
               local_58 = (float)*(double *)(param_2 + 0x30);
               // [seh] local_8._0_1_ = 2;
-              fVar3 = ((Vec2 *)&local_5c)->getDistanceSq((Vec2 *)(iVar8 + 8));
+              fVar3 = ((Vec2 *)&local_5c)->getDistanceSq(*(Vec2 *)(iVar8 + 8));
               // [seh] local_8._0_1_ = 1;
             }
             else {
               fVar3 = ((Vec2 *)(uVar2 * 0x20 + iVar8 + -0x18))->getDistanceSq(
-                                 (Vec2 *)(iVar8 + 8 + uVar2 * 0x20));
+                                 *(Vec2 *)(iVar8 + 8 + uVar2 * 0x20));
             }
             uVar2 = uVar2 + 1;
             local_4c = (Ship *)(0x5f3759df - ((uint)fVar3 >> 1));
@@ -11630,12 +11630,12 @@ void ShipTextData::getWaypointETA(Ship * param_1, int param_2)
         local_5c = 0.0;
         local_58 = 0.0;
         // [seh] local_8._0_1_ = 3;
-        local_54 = (Ship *)((Vec2 *)(param_2 + 0x118))->getDistance((Vec2 *)&local_5c);
+        local_54 = (Ship *)((Vec2 *)(param_2 + 0x118))->getDistance(*(Vec2 *)&local_5c);
         local_48 = (undefined1 *)((float)local_48 / (float)local_54);
         local_5c = 0.0;
         local_58 = 0.0;
         // [seh] local_8._0_1_ = 4;
-        local_54 = (Ship *)((Vec2 *)(param_2 + 0x118))->getDistance((Vec2 *)&local_5c);
+        local_54 = (Ship *)((Vec2 *)(param_2 + 0x118))->getDistance(*(Vec2 *)&local_5c);
         // [seh] local_8._0_1_ = 1;
         uVar1 = (undefined1)local_8;
         // [seh] local_8._0_1_ = 1;
@@ -11787,7 +11787,7 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
   local_38 = 0.0;
   local_34 = 0.0;
   // [seh] local_8 = 2;
-  local_30 = ((Vec2 *)(param_2 + 0x118))->getDistance((Vec2 *)&local_38);
+  local_30 = ((Vec2 *)(param_2 + 0x118))->getDistance(*(Vec2 *)&local_38);
   // [seh] local_8 = local_8 & 0xffffff00;
   pcVar3 = (char *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 3;
@@ -11887,7 +11887,7 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
     local_34 = (float)*(double *)(param_2 + 0x30);
     // [seh] local_8._0_1_ = 10;
     // [seh] local_8._1_3_ = 0;
-    fVar9 = ((Vec2 *)&local_38)->getDistanceSq(pVVar6);
+    fVar9 = ((Vec2 *)&local_38)->getDistanceSq(*pVVar6);
     local_30 = (float)(0x5f3759df - ((uint)fVar9 >> 1));
     pcVar3 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8._0_1_ = 0xb;

@@ -1186,7 +1186,7 @@ void ShipBehaviour::updateSurroundingData()
           local_38 = (float)((double)*(float *)(pAVar8 + 0x108) + *(double *)(pAVar8 + 0x18));
           // [seh] local_8 = 1;
           local_18 = pAVar8;
-          local_24 = ((Vec2 *)&local_3c)->getDistanceSq((Vec2 *)&local_34);
+          local_24 = ((Vec2 *)&local_3c)->getDistanceSq(*(Vec2 *)&local_34);
           local_14 = (GameLogic *)(0x5f3759df - ((uint)local_24 >> 1));
           // [seh] local_8 = 0xffffffff;
           iVar6 = *(int *)(pAVar8 + 0x130);
@@ -1386,7 +1386,7 @@ void ShipBehaviour::giveTravelTask(GameObject * param_1, bool param_2)
     local_20 = (float)*(double *)(iVar1 + 0x28);
     // [seh] local_8 = 1;
     local_14 = 4.2039e-45;
-    fVar5 = ((Vec2 *)&local_24)->getDistanceSq((Vec2 *)&local_1c);
+    fVar5 = ((Vec2 *)&local_24)->getDistanceSq(*(Vec2 *)&local_1c);
     local_14 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
     if ((1.5 - fVar5 * 0.5 * local_14 * local_14) * local_14 * fVar5 <= 0.1) {
       bVar2 = true;
@@ -1467,7 +1467,7 @@ void ShipBehaviour::merchant_runLogic(float param_1)
     local_24 = (float)*(double *)(iVar1 + 0x20);
     local_20 = (float)*(double *)(iVar1 + 0x28);
     // [seh] local_8 = 1;
-    fVar10 = ((Vec2 *)&local_24)->getDistanceSq((Vec2 *)&local_18);
+    fVar10 = ((Vec2 *)&local_24)->getDistanceSq(*(Vec2 *)&local_18);
     local_14 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
     // [seh] local_8 = 0xffffffff;
     if (0.05 < (1.5 - fVar10 * 0.5 * local_14 * local_14) * local_14 * fVar10) {
@@ -1498,7 +1498,7 @@ void ShipBehaviour::merchant_runLogic(float param_1)
     local_18 = (float)*(double *)(iVar2 + 0x20);
     local_14 = (float)*(double *)(iVar2 + 0x28);
     // [seh] local_8 = 3;
-    fVar10 = ((Vec2 *)&local_18)->getDistanceSq((Vec2 *)&local_24);
+    fVar10 = ((Vec2 *)&local_18)->getDistanceSq(*(Vec2 *)&local_24);
     local_14 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
     // [seh] local_8 = 0xffffffff;
     if (0.05 < (1.5 - fVar10 * 0.5 * local_14 * local_14) * local_14 * fVar10) {
@@ -1533,7 +1533,7 @@ void ShipBehaviour::merchant_runLogic(float param_1)
     local_18 = (float)*(double *)(iVar1 + 0x28);
     local_14 = (float)*(double *)(iVar1 + 0x30);
     // [seh] local_8 = 5;
-    fVar11 = ((Vec2 *)&local_18)->getDistanceSq((Vec2 *)&local_24);
+    fVar11 = ((Vec2 *)&local_18)->getDistanceSq(*(Vec2 *)&local_24);
     fVar10 = (float)(0x5f3759df - ((uint)fVar11 >> 1));
     piVar4[5] = (int)((1.5 - fVar11 * 0.5 * fVar10 * fVar10) * fVar10 * fVar11);
   }
@@ -1616,7 +1616,7 @@ bool ShipBehaviour::respondToPirateDemand(Ship * param_1)
   local_28 = (float)*(double *)(*(int *)((char *)this + 0x6c) + 0x28);
   local_24 = (float)*(double *)(*(int *)((char *)this + 0x6c) + 0x30);
   // [seh] local_8 = 1;
-  local_1c = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_30);
+  local_1c = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_30);
   fVar3 = (float)(0x5f3759df - ((uint)local_1c >> 1));
   local_18 = (&dropCargoChance)[*(int *)((char *)this + 0x74)];
   fVar3 = (1.5 - local_1c * 0.5 * fVar3 * fVar3) * fVar3 * local_1c;
@@ -1661,7 +1661,7 @@ LAB_00504d87:
         uVar8 = 3;
         bVar2 = true;
         local_1c = 4.2039e-45;
-        fVar3 = (this_01)->getDistanceSq((Vec2 *)&local_3c);
+        fVar3 = (this_01)->getDistanceSq(*(Vec2 *)&local_3c);
         local_1c = (float)(0x5f3759df - ((uint)fVar3 >> 1));
         if (100.0 <= (1.5 - fVar3 * 0.5 * local_1c * local_1c) * local_1c * fVar3)
         goto LAB_00504d87;
@@ -2559,7 +2559,7 @@ LAB_00506172:
   *(undefined1 *)(*(int *)((char *)this_ + 0x6c) + 0x168) = 0;
   // [seh] local_8 = 0xc;
   local_64 = (Destination *)
-             ((Vec2 *)(*(int *)((char *)this_ + 0x6c) + 0x118))->getDistance((Vec2 *)&local_40);
+             ((Vec2 *)(*(int *)((char *)this_ + 0x6c) + 0x118))->getDistance(*(Vec2 *)&local_40);
   // [seh] local_8 = 0xffffffff;
   if ((float)local_64 == 0.0) {
     local_8c = (double)CONCAT44(0x506237,(undefined4)local_8c);
@@ -2618,7 +2618,7 @@ LAB_005062a8:
             }
             // [seh] local_8 = 0x11;
             local_4c = (Destination *)(uVar16 & 0xffffffbf | 0x20);
-            bVar7 = ((Vec2 *)&local_68)->equals((Vec2 *)&local_60);
+            bVar7 = ((Vec2 *)&local_68)->equals(*(Vec2 *)&local_60);
             if (bVar7) goto LAB_00506537;
           }
           // [seh] local_8 = 0xffffffff;
@@ -2737,7 +2737,7 @@ void ShipBehaviour::correctWaypointsToFlyWith(Ship * param_1, FollowMode param_2
                                   (float)*(double *)(param_1 + 0x28));
       // [seh] local_8 = 5;
       // [seh] ExceptionList = &local_10;
-      fVar8 = ((Vec2 *)(*(int *)((char *)this + 0x6c) + 200))->getDistanceSq((Vec2 *)&local_28);
+      fVar8 = ((Vec2 *)(*(int *)((char *)this + 0x6c) + 200))->getDistanceSq(*(Vec2 *)&local_28);
       fVar3 = (float)(0x5f3759df - ((uint)fVar8 >> 1));
       // [seh] local_8 = 0xffffffff;
       this_01 = *(Ship **)((char *)this + 0x6c);
@@ -2838,7 +2838,7 @@ LAB_005066fd:
     // [seh] local_8 = 1;
     local_14 = 4.2039e-45;
     // [seh] ExceptionList = &local_10;
-    fVar8 = ((Vec2 *)(iVar5 + 200))->getDistanceSq((Vec2 *)&local_20);
+    fVar8 = ((Vec2 *)(iVar5 + 200))->getDistanceSq(*(Vec2 *)&local_20);
     fVar3 = (float)(0x5f3759df - ((uint)fVar8 >> 1));
     if (20.0 < (1.5 - fVar8 * 0.5 * fVar3 * fVar3) * fVar3 * fVar8) goto LAB_005066fd;
     bVar2 = false;
@@ -2864,7 +2864,7 @@ LAB_005066fd:
     local_1c = (float)(dVar7 * 4.0);
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
     local_20 = (float)(dVar6 * 4.0);
-    ((Vec2 *)&local_18)->operator+((Vec2 *)&local_28);
+    ((Vec2 *)&local_18)->operator+(*(Vec2 *)&local_28);
     iVar5 = *(int *)((char *)this + 0x6c);
     *(undefined4 *)(iVar5 + 200) = (undefined4)local_28;
     *(undefined4 *)(iVar5 + 0xcc) = local_28._4_4_;
@@ -2886,7 +2886,7 @@ LAB_005066fd:
   this_00 = (Vec2 *)(this_01)->getFinalWaypointLocation();
   // [seh] local_8 = 4;
 LAB_00506d30:
-  bVar2 = (this_00)->equals((Vec2 *)(this_01 + 200));
+  bVar2 = (this_00)->equals(*(Vec2 *)(this_01 + 200));
   // [seh] local_8 = 0xffffffff;
   if (!bVar2) {
     iVar5 = *(int *)((char *)this + 0x6c);

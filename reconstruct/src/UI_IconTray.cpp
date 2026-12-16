@@ -318,7 +318,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
 LAB_0056b694:
   pSVar13 = (Size *)cocos2d::Size::Size(local_48,(float)*(int *)((char *)this_ + 0x2a0),
                                         (float)*(int *)((char *)this_ + 0x2a4));
-  ((Node *)this_)->setContentSize(pSVar13);
+  ((Node *)this_)->setContentSize(*pSVar13);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((int)((uint)local_18 ^ (uint)&stack0xfffffffc));
   return;

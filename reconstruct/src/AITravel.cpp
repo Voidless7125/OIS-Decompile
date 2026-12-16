@@ -49,7 +49,7 @@ void AITravel::runLogic(float param_1)
     local_14 = 0.0;
     // [seh] local_8 = 0;
     local_40 = 0x501c98;
-    local_14 = ((Vec2 *)(iVar6 + 0x118))->getDistance((Vec2 *)&local_18);
+    local_14 = ((Vec2 *)(iVar6 + 0x118))->getDistance(*(Vec2 *)&local_18);
     // [seh] local_8 = 0xffffffff;
     if ((0.0 < local_14) && (*(int *)(*(Ship **)((char *)this + 0x24) + 0xd4) != 1)) {
       (*(Ship **)((char *)this + 0x24))->allStop();
@@ -67,7 +67,7 @@ void AITravel::runLogic(float param_1)
     local_24 = (float)*(double *)(iVar6 + 0x30);
     // [seh] local_8 = 3;
     local_40 = 0x501ee0;
-    fVar10 = ((Vec2 *)(iVar2 + 8))->getDistanceSq((Vec2 *)&local_28);
+    fVar10 = ((Vec2 *)(iVar2 + 8))->getDistanceSq(*(Vec2 *)&local_28);
     local_14 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
     // [seh] local_8 = 0xffffffff;
     pSVar8 = *(Ship **)((char *)this + 0x24);
@@ -79,7 +79,7 @@ void AITravel::runLogic(float param_1)
         local_40 = 0x501f74;
         pWVar7 = (pSVar8)->getFinalWaypoint();
         local_40 = 0x501f7d;
-        bVar4 = ((Vec2 *)(pWVar7 + 8))->equals((Vec2 *)pAVar11);
+        bVar4 = ((Vec2 *)(pWVar7 + 8))->equals(*(Vec2 *)pAVar11);
         if (bVar4) {
           // [seh] ExceptionList = local_10;
           return;
@@ -139,7 +139,7 @@ void AITravel::runLogic(float param_1)
     // [seh] local_8 = 2;
     local_14 = 4.2039e-45;
     local_40 = 0x501d55;
-    bVar4 = ((Vec2 *)&local_28)->equals((Vec2 *)&local_20);
+    bVar4 = ((Vec2 *)&local_28)->equals(*(Vec2 *)&local_20);
     // [seh] local_8 = 0xffffffff;
     if (bVar4) {
       local_44 = 0;

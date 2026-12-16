@@ -106,7 +106,7 @@ code_r0x0041883e:
             bVar11 = false;
             // [seh] local_8._0_1_ = 5;
             pFVar5 = cocos2d::FileUtils::getInstance();
-            (pFVar5)->addSearchPath(pbVar4,bVar11);
+            (pFVar5)->addSearchPath(*pbVar4,bVar11);
             pvVar7 = local_74[0];
             uVar2 = local_60;
           }
@@ -121,7 +121,7 @@ code_r0x0041883e:
             bVar11 = false;
             // [seh] local_8._0_1_ = 4;
             pFVar5 = cocos2d::FileUtils::getInstance();
-            (pFVar5)->addSearchPath(pbVar4,bVar11);
+            (pFVar5)->addSearchPath(*pbVar4,bVar11);
             pvVar7 = local_5c[0];
             uVar2 = local_48;
           }

@@ -87,7 +87,7 @@ UI_TextField::UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * p
   ((char *)this)[0x286] = (byte)0x1;
   pSVar3 = (Size *)cocos2d::Size::Size(local_40,(float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
-  ((Node *)this)->setContentSize(pSVar3);
+  ((Node *)this)->setContentSize(*pSVar3);
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     local_34 = *(undefined4 *)((char *)this + 1000);
     local_38 = *(undefined4 *)(g_gameData + 0xd0);

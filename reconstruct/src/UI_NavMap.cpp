@@ -1209,7 +1209,7 @@ void UI_NavMap::sectorModeClick(float param_2, float param_3)
       local_30 = (float)*(int *)(iVar2 + 0x7c);
       local_2c = (float)*(int *)(iVar2 + 0x80);
       // [seh] local_8 = 3;
-      fVar5 = ((Vec2 *)&local_30)->getDistanceSq((Vec2 *)&local_28);
+      fVar5 = ((Vec2 *)&local_30)->getDistanceSq(*(Vec2 *)&local_28);
       local_14 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
       if ((1.5 - fVar5 * 0.5 * local_14 * local_14) * local_14 * fVar5 <= local_18) {
         piVar3 = *(int **)(*(int *)(pGVar1 + 0x3c) + uVar4 * 4);
@@ -1233,7 +1233,7 @@ LAB_00577548:
       local_24 = (float)piVar3[0x20];
       local_28 = (float)piVar3[0x1f];
       // [seh] local_8 = 5;
-      local_18 = ((Vec2 *)&local_28)->getDistanceSq((Vec2 *)&local_30);
+      local_18 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_30);
       local_14 = (float)(0x5f3759df - ((uint)local_18 >> 1));
       debugPrint("RENDER","distance from current sector = %f",
                  (double)((1.5 - local_18 * 0.5 * local_14 * local_14) * local_14 * local_18));
@@ -1337,14 +1337,14 @@ void UI_NavMap::editorModeClick()
         if (*(int *)(iVar3 + 0xc4) - iVar5 >> 2 != 0) {
           pVVar7 = (Vec2 *)0x0;
           do {
-            local_20 = (*(Vec2 **)(iVar5 + uVar8 * 4))->getDistanceSq((Vec2 *)&local_4c)
+            local_20 = (*(Vec2 **)(iVar5 + uVar8 * 4))->getDistanceSq(*(Vec2 *)&local_4c)
             ;
             local_14 = (Vec2 *)(0x5f3759df - ((uint)local_20 >> 1));
             local_34 = (1.5 - local_20 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14
                        * local_20;
             if (local_34 <= local_30) {
               if (pVVar7 != (Vec2 *)0x0) {
-                local_20 = (pVVar7)->getDistanceSq((Vec2 *)&local_4c);
+                local_20 = (pVVar7)->getDistanceSq(*(Vec2 *)&local_4c);
                 local_14 = (Vec2 *)(0x5f3759df - ((uint)local_20 >> 1));
                 if (local_34 <=
                     (1.5 - local_20 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 *
@@ -1372,13 +1372,13 @@ LAB_00577b6f:
           iVar5 = *(int *)(iVar3 + 0xb4);
           if (*(int *)(iVar3 + 0xb8) - iVar5 >> 2 != 0) {
             do {
-              local_34 = (*(Vec2 **)(iVar5 + uVar8 * 4))->getDistanceSq((Vec2 *)&local_54);
+              local_34 = (*(Vec2 **)(iVar5 + uVar8 * 4))->getDistanceSq(*(Vec2 *)&local_54);
               local_20 = (float)(0x5f3759df - ((uint)local_34 >> 1));
               local_38 = (undefined1 *)
                          ((1.5 - local_34 * 0.5 * local_20 * local_20) * local_20 * local_34);
               if ((float)local_38 <= local_30) {
                 if (pVVar7 != (Vec2 *)0x0) {
-                  local_34 = (pVVar7)->getDistanceSq((Vec2 *)&local_54);
+                  local_34 = (pVVar7)->getDistanceSq(*(Vec2 *)&local_54);
                   local_20 = (float)(0x5f3759df - ((uint)local_34 >> 1));
                   if ((float)local_38 <=
                       (1.5 - local_34 * 0.5 * local_20 * local_20) * local_20 * local_34)
@@ -2542,7 +2542,7 @@ void UI_NavMap::renderDetectionCone(SensorData * param_1, NM_MapObject * param_2
   pVVar5 = (Vec2 *)(**(code **)(**(int **)(pNVar3 + 0x20) + 0x5c))();
   this_00 = (Vec2 *)(**(code **)(**(int **)(pNVar3 + 0x28) + 0x5c))();
   // [seh] puStack_54 = (undefined1 *)0x57987e;
-  local_18 = (this_00)->getDistanceSq(pVVar5);
+  local_18 = (this_00)->getDistanceSq(*pVVar5);
   piVar1 = *(int **)(pNVar3 + 0x28);
   iVar2 = *piVar1;
   param_2 = (NM_MapObject *)(0x5f3759df - ((uint)local_18 >> 1));
@@ -4223,7 +4223,7 @@ LAB_0057b953:
       // [seh] local_8 = 0x3d;
       pWVar24 = ghidra::lib::vector__operator_x5b_x5d
                           ((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4),(uint)pUVar15);
-      bVar7 = ((Vec2 *)(pWVar24 + 8))->operator==(pVVar19);
+      bVar7 = ((Vec2 *)(pWVar24 + 8))->operator==(*pVVar19);
       // [seh] local_8 = 0xffffffff;
       ((Vec2 *)local_90)->~Vec2();
       if (bVar7) break;
@@ -4393,7 +4393,7 @@ LAB_0057d1b6:
   }
   pVVar19 = (Vec2 *)cocos2d::Vec2::Vec2((Vec2 *)local_90,-9999.0,-9999.0);
   // [seh] local_8 = 0x47;
-  bVar7 = ((Vec2 *)(*(int *)(g_gameData + 0xd0) + 0x1b8))->operator!=(pVVar19);
+  bVar7 = ((Vec2 *)(*(int *)(g_gameData + 0xd0) + 0x1b8))->operator!=(*pVVar19);
   // [seh] local_8 = 0xffffffff;
   ((Vec2 *)local_90)->~Vec2();
   if (bVar7) {
@@ -4415,7 +4415,7 @@ LAB_0057d1b6:
     // [seh] local_8 = 0x49;
     local_70 = (ghidra::vector *)((uint)local_70 | 1);
     local_5c = local_70;
-    bVar7 = ((Vec2 *)(*(int *)(g_gameData + 0xd0) + 0x1b8))->operator==(pVVar19);
+    bVar7 = ((Vec2 *)(*(int *)(g_gameData + 0xd0) + 0x1b8))->operator==(*pVVar19);
     if (((((bVar7) && (iVar21 = *(int *)(g_gameData + 0xd0), *(int *)(iVar21 + 0x19c) == 0)) &&
          (*(int *)(iVar21 + 0x2b0) == 0)) &&
         ((*(int *)(iVar21 + 0x2b4) == 0 && (*(int *)(iVar21 + 700) == 0)))) &&
@@ -4971,7 +4971,7 @@ LAB_0057ddd6:
       local_68 = *(undefined4 *)(iVar17 + 4 + iVar15);
       local_6c = *(undefined4 *)(iVar17 + iVar15);
       // [seh] local_8 = 0xe;
-      fVar21 = ((Vec2 *)&local_6c)->getDistanceSq((Vec2 *)&local_74);
+      fVar21 = ((Vec2 *)&local_6c)->getDistanceSq(*(Vec2 *)&local_74);
       local_58 = (float)(0x5f3759df - ((uint)fVar21 >> 1));
       // [seh] local_8 = 0xffffffff;
       iVar15 = **(int **)(iVar17 + 0x10 + *(int *)((char *)this_ + 0x440));

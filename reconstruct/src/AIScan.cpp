@@ -221,7 +221,7 @@ void AIScan::runLogic(float param_1)
   local_58 = (float)*(double *)(iVar3 + 0x28);
   local_54 = (Stats *)(float)*(double *)(iVar3 + 0x30);
   // [seh] local_8 = 1;
-  fVar13 = ((Vec2 *)&local_58)->getDistanceSq((Vec2 *)&local_60);
+  fVar13 = ((Vec2 *)&local_58)->getDistanceSq(*(Vec2 *)&local_60);
   local_4c = (Faction *)(0x5f3759df - ((uint)fVar13 >> 1));
   // [seh] local_8 = 0xffffffff;
   if ((25.0 <= (1.5 - fVar13 * 0.5 * (float)local_4c * (float)local_4c) * (float)local_4c * fVar13)
