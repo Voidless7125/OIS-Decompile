@@ -257,14 +257,14 @@ bool SystemManager::addModule(ShipModule * param_1, int param_2)
     }
   }
   // [seh] ExceptionList = &local_10;
-  iVar3 = getSlotForType(this,*(ModuleType *)(*(int *)(param_1 + 8) + 4));
+  iVar3 = getSlotForType(*(ModuleType *)(*(int *)(param_1 + 8) + 4));
   if (iVar3 == -1) {
     // [seh] ExceptionList = local_10;
     return false;
   }
   iVar3 = param_2;
   if ((param_2 == -1) &&
-     (iVar3 = getSlotForType(this,*(ModuleType *)(*(int *)(this_00 + 8) + 4)), iVar3 == -1)) {
+     (iVar3 = getSlotForType(*(ModuleType *)(*(int *)(this_00 + 8) + 4)), iVar3 == -1)) {
     pcVar8 = "%s: Cannot add module \'%s\' to any slot.";
 LAB_00523875:
     uStack_38 = 0x52387f;
@@ -558,7 +558,7 @@ bool SystemManager::canAddModule(ShipModule * param_1)
       return false;
     }
   }
-  iVar2 = getSlotForType(this,*(ModuleType *)(*(int *)(param_1 + 8) + 4));
+  iVar2 = getSlotForType(*(ModuleType *)(*(int *)(param_1 + 8) + 4));
   return iVar2 != -1;
 }
 

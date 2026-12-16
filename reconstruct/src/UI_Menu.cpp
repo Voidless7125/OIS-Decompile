@@ -106,7 +106,7 @@ LAB_0056f6ea:
   pSVar5 = (Size *)cocos2d::Size::Size(local_20,(float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
   ((Node *)this)->setContentSize(*pSVar5);
-  specialDataCheckFunction(this,0.0);
+  specialDataCheckFunction(0.0);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -580,7 +580,7 @@ void UI_Menu::mouseUp(undefined4 param_2, float param_3)
     for (puVar2 = *(undefined4 **)((char *)this + 0x468); puVar2 != *(undefined4 **)((char *)this + 0x46c);
         puVar2 = puVar2 + 1) {
       if (((ButtonElement *)*puVar2)[4] != (byte)0x0) {
-        triggerButton(this,(ButtonElement *)*puVar2);
+        triggerButton((ButtonElement *)*puVar2);
         break;
       }
     }
@@ -1651,7 +1651,7 @@ bool UI_Menu::keyUp(KeyCode param_1)
     if (*(int *)((char *)this + 0x430) == -1) {
       return true;
     }
-    bVar2 = triggerButton(this,*(ButtonElement **)
+    bVar2 = triggerButton(*(ButtonElement **)
                                 (*(int *)((char *)this + 0x468) + *(int *)((char *)this + 0x430) * 4));
     if (bVar2) {
       *(undefined4 *)((char *)this + 0x430) = 0;

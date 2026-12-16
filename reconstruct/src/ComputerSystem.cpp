@@ -553,7 +553,7 @@ void ComputerSystem::showEmails()
 
 {
   *(undefined4 *)(*(int *)((char *)this + 4) + 0x18) = 1;
-  renderEmails(this,*(CommsData **)(g_gameData + 300));
+  renderEmails(*(CommsData **)(g_gameData + 300));
   return;
 }
 
@@ -573,7 +573,7 @@ void ComputerSystem::showArticles()
 
 {
   *(undefined4 *)(*(int *)((char *)this + 4) + 0x18) = 3;
-  renderArticles(this,*(CommsData **)(g_gameData + 300));
+  renderArticles(*(CommsData **)(g_gameData + 300));
   return;
 }
 
@@ -1959,7 +1959,7 @@ void ComputerSystem::selectedEmail(int param_1)
 
 {
   if (param_1 == -1) {
-    renderEmails(this,*(CommsData **)(g_gameData + 300));
+    renderEmails(*(CommsData **)(g_gameData + 300));
     return;
   }
   *(int *)this = param_1;

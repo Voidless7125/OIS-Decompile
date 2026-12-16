@@ -1455,7 +1455,7 @@ LAB_0053b364:
     (**(code **)(**(int **)((char *)this + 0x3dc) + 0xb4))();
   }
   renderAllScreens();
-  resetTopBar(this,extraout_CL);
+  resetTopBar(extraout_CL);
   FUN_0053bf8e();
   return;
 }
@@ -2007,7 +2007,7 @@ void RoomObject::switchToScreen(int param_1)
 {
   if (param_1 != *(int *)((char *)this + 0x388)) {
     *(int *)((char *)this + 0x388) = param_1;
-    resetScreen(this,SUB41(this,0));
+    resetScreen(SUB41(this,0));
     if (*(char *)(*(int *)(*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) + 0x180) + 0x59) ==
         '\0') {
       if (g_gameLogic[0x73] != (byte)0x0) {
@@ -2131,7 +2131,7 @@ void RoomObject::renderAllScreens()
   if ((iVar2 - iVar5) / 0x50 + iVar1 != iVar1) {
     do {
       if (*(char *)(iVar5 + 4 + *(int *)((char *)this + 0x388) * 0x50) != '\0') {
-        generateScreen(this,uVar3);
+        generateScreen(uVar3);
       }
       iVar5 = *(int *)((char *)this + 0x394);
       uVar3 = uVar3 + 1;
@@ -2388,7 +2388,7 @@ void RoomObject::resetScreen(bool param_1)
     if (*(char *)(*(int *)((char *)this + 0x394) + 4 + iVar4 * 0x50) != '\0') {
       // [seh] ExceptionList = &local_10;
       if (*(int *)(this + iVar4 * 4 + 0x624) == 0) {
-        generateScreen(this,iVar4);
+        generateScreen(iVar4);
         iVar4 = *(int *)((char *)this + 0x388);
       }
       iVar1 = *(int *)(this + iVar4 * 4 + 0x624);
@@ -2401,7 +2401,7 @@ void RoomObject::resetScreen(bool param_1)
         uVar5 = *(undefined4 *)(iVar1 + 0x168);
       }
       // [seh] local_8 = 0;
-      resetTopBar(this,SUB41(iVar4,0));
+      resetTopBar(SUB41(iVar4,0));
       iVar4 = *(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624);
       *(undefined4 *)(iVar4 + 0x168) = uVar5;
       *(undefined4 *)(iVar4 + 0x16c) = uVar6;
@@ -2793,7 +2793,7 @@ void RoomObject::recheckTabs()
     if (*(char *)(iVar4 + 4 + *(int *)((char *)this + 0x388) * 0x50) == '\0') {
       nextValidScreen();
       local_24 = 0x53dc63;
-      resetScreen(this,false);
+      resetScreen(false);
       if (((*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) == 0) ||
           (iVar4 = *(int *)(*(int *)(this + *(int *)((char *)this + 0x388) * 4 + 0x624) + 0x180), iVar4 == 0
           )) || (*(char *)(iVar4 + 0x59) == '\0')) {

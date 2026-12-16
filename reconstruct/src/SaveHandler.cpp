@@ -923,7 +923,7 @@ void SaveHandler::loadGame()
       loadGameV11(this_01,(_iobuf *)_File);
       break;
     case (void *)0xc:
-      loadGameV12(this,(_iobuf *)_File);
+      loadGameV12((_iobuf *)_File);
       break;
     default:
       debugPrint("SAVEHANDLER","Unknown save version. Cancelling load.");

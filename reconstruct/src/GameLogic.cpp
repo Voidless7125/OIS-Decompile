@@ -3059,7 +3059,7 @@ void GameLogic::resetShipsInScenario(bool param_1)
   // [seh] ExceptionList = &local_10;
   local_74 = this;
   local_18 = pbVar3;
-  clearShipsInScenario(this,param_1);
+  clearShipsInScenario(param_1);
   pbVar22 = (std::string *)0x0;
   local_35 = '\x01';
   local_4c = 0;
@@ -3612,7 +3612,7 @@ void GameLogic::recheckStoryShips()
       this_00 = *(ShipInstance **)(iVar4 + uVar5 * 4);
       if ((*this_00 != (byte)0x0) &&
          (bVar1 = (this_00)->readyToSpawn(), local_8 = g_gameData, bVar1)) {
-        spawnShip(this,*(ShipInstance **)(*(int *)(*(int *)(g_gameData + 0xcc) + 0x78) + uVar5 * 4))
+        spawnShip(*(ShipInstance **)(*(int *)(*(int *)(g_gameData + 0xcc) + 0x78) + uVar5 * 4))
         ;
         iVar4 = *(int *)(g_gameData + 0xcc);
         this_01 = *(std::string **)(iVar4 + 0x3f8);

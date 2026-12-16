@@ -232,7 +232,7 @@ void AIPiracy::recalculateLogic()
                 (1.5 - fVar8 * 0.5 * local_30 * local_30) * local_30 * fVar8 <=
                 (float)(int)(&minEngagementDistance)
                             [*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x78)])) &&
-               ((iVar6 = shipWeight(this,pSVar2), local_34 == (SensorData *)0x0 ||
+               ((iVar6 = shipWeight(pSVar2), local_34 == (SensorData *)0x0 ||
                 (pSVar7 = local_34, 0 < iVar6)))) {
               pSVar7 = pSVar2;
               local_34 = pSVar2;

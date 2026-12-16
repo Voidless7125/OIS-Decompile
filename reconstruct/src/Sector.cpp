@@ -398,7 +398,7 @@ void Sector::removeWeapon(Weapon * param_1)
     (this_00)->removeWeapon(param_1);
   }
   uStack_28 = 0x5212f8;
-  removeShip(this,(Ship *)param_1);
+  removeShip((Ship *)param_1);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -424,7 +424,7 @@ void Sector::removeAllWeapons()
         bVar4 = *(int *)(iVar2 + 0x158) == 4;
       }
       if (bVar4) {
-        removeWeapon(this,pWVar1);
+        removeWeapon(pWVar1);
       }
       uVar3 = uVar3 + 1;
       iVar2 = *(int *)((char *)this + 0xcc);

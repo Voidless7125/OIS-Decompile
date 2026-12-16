@@ -1583,7 +1583,7 @@ void NPCShipManager::runSectorLogic(int param_1)
       } while (uVar17 != uVar16);
     }
     if (iVar18 < (int)(&SM_MerchantCount)[*(int *)(*(int *)((char *)this + 8) + 8 + iVar11)]) {
-      generateNewFreighter(this,*(int *)(*(int *)((char *)this + 8) + iVar11));
+      generateNewFreighter(*(int *)(*(int *)((char *)this + 8) + iVar11));
     }
     local_4c = *(NPCShipManager **)((char *)this + 8);
     iVar19 = 0;

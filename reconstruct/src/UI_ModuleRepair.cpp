@@ -1148,7 +1148,7 @@ LAB_00573426:
 LAB_00573466:
     (**(code **)(*(int *)this + 0x294))();
   }
-  bVar6 = runAnimations(this,unaff_EDI);
+  bVar6 = runAnimations(unaff_EDI);
   if ((bVar6) || (bVar4)) {
     **(undefined1 **)((char *)this + 0x288) = 1;
   }

@@ -160,15 +160,15 @@ void Screen_Custom::configureElements()
       local_1c = (double)CONCAT44((undefined4 *)(iVar10 + iVar14),(undefined4)local_1c);
       switch(*(undefined4 *)(iVar10 + iVar14)) {
       case 0:
-        renderText(this,(Widget *)(iVar14 + iVar10));
+        renderText((Widget *)(iVar14 + iVar10));
         break;
       case 1:
       case 2:
-        renderPercentileBar(this,(Widget *)(iVar14 + iVar10));
+        renderPercentileBar((Widget *)(iVar14 + iVar10));
         break;
       case 3:
       case 4:
-        renderBDBar(this,(Widget *)(iVar14 + iVar10));
+        renderBDBar((Widget *)(iVar14 + iVar10));
         break;
       case 5:
         ((char *)this)[4] = (byte)0x1;
@@ -179,7 +179,7 @@ void Screen_Custom::configureElements()
         renderButton(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14),true);
         break;
       case 7:
-        renderImage(this,(Widget *)(iVar14 + iVar10));
+        renderImage((Widget *)(iVar14 + iVar10));
         break;
       case 8:
         pRVar4 = (Ref *)operator_new(0x448);
@@ -210,7 +210,7 @@ void Screen_Custom::configureElements()
         goto LAB_00542215;
       case 9:
         ((char *)this)[4] = (byte)0x1;
-        renderHelmControl(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderHelmControl((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 10:
         ((char *)this)[4] = (byte)0x1;
@@ -266,7 +266,7 @@ void Screen_Custom::configureElements()
         }
         break;
       case 0xb:
-        renderSelectedObjectSummary(this,(Widget *)(iVar14 + iVar10));
+        renderSelectedObjectSummary((Widget *)(iVar14 + iVar10));
         break;
       case 0xc:
         ((char *)this)[4] = (byte)0x1;
@@ -376,7 +376,7 @@ void Screen_Custom::configureElements()
         goto LAB_00542215;
       case 0xf:
         ((char *)this)[4] = (byte)0x1;
-        renderEngPanel(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderEngPanel((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x10:
         ((char *)this)[4] = (byte)0x1;
@@ -405,7 +405,7 @@ void Screen_Custom::configureElements()
         goto LAB_00542ca3;
       case 0x11:
         ((char *)this)[4] = (byte)0x1;
-        renderComponentStorage(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderComponentStorage((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x12:
         ((char *)this)[4] = (byte)0x1;
@@ -448,13 +448,13 @@ void Screen_Custom::configureElements()
         if (*(double **)((char *)this + 0x28) == pdVar6) goto LAB_00542bb0;
         goto LAB_00542258;
       case 0x13:
-        renderShipHullState(this,(Widget *)(iVar14 + iVar10));
+        renderShipHullState((Widget *)(iVar14 + iVar10));
         break;
       case 0x14:
-        renderSensorDisplay(this,(Widget *)(iVar14 + iVar10));
+        renderSensorDisplay((Widget *)(iVar14 + iVar10));
         break;
       case 0x15:
-        renderSensorWaveform(this,(Widget *)(iVar14 + iVar10));
+        renderSensorWaveform((Widget *)(iVar14 + iVar10));
         break;
       case 0x16:
         pRVar4 = (Ref *)operator_new(0x440);
@@ -486,7 +486,7 @@ void Screen_Custom::configureElements()
         goto LAB_00542215;
       case 0x17:
         ((char *)this)[4] = (byte)0x1;
-        renderWeaponTubes(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderWeaponTubes((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x18:
         pRVar4 = (Ref *)operator_new(0x430);
@@ -538,23 +538,23 @@ void Screen_Custom::configureElements()
         goto LAB_00542ca3;
       case 0x1a:
         ((char *)this)[4] = (byte)0x1;
-        renderTextBox(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderTextBox((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x1b:
         ((char *)this)[4] = (byte)0x1;
-        renderSlider(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderSlider((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x1c:
         ((char *)this)[4] = (byte)0x1;
-        renderSelector(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderSelector((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x1d:
         ((char *)this)[4] = (byte)0x1;
-        renderSelectTray(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderSelectTray((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x1e:
         ((char *)this)[4] = (byte)0x1;
-        renderCheckbox(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderCheckbox((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x1f:
         ((char *)this)[4] = (byte)0x1;
@@ -584,7 +584,7 @@ void Screen_Custom::configureElements()
         goto LAB_00542cc9;
       case 0x20:
         ((char *)this)[4] = (byte)0x1;
-        renderSystemBar(this,(Widget *)(*(int *)(iVar5 + 100) + iVar14));
+        renderSystemBar((Widget *)(*(int *)(iVar5 + 100) + iVar14));
         break;
       case 0x21:
         ((char *)this)[4] = (byte)0x1;
@@ -688,10 +688,10 @@ LAB_00542bb0:
         *(int *)((char *)this + 0x24) = *(int *)((char *)this + 0x24) + 8;
         goto LAB_0054226c;
       case 0x23:
-        renderAdShell(this,(Widget *)(iVar14 + iVar10));
+        renderAdShell((Widget *)(iVar14 + iVar10));
         break;
       case 0x24:
-        renderNewsTicker(this,(Widget *)(iVar14 + iVar10));
+        renderNewsTicker((Widget *)(iVar14 + iVar10));
         break;
       case 0x25:
         local_108 = (UI_Sheet *)operator_new(0x4c0);
@@ -743,7 +743,7 @@ LAB_0054226c:
         }
         break;
       case 0x26:
-        renderIntroSequence(this,(Widget *)(iVar14 + iVar10));
+        renderIntroSequence((Widget *)(iVar14 + iVar10));
       }
       uVar2 = local_28;
       iVar5 = *(int *)(*(int *)((char *)this + 0xc) + 400);

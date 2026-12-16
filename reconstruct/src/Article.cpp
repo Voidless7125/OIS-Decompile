@@ -54,7 +54,7 @@ bool Article::runLogic(float param_1)
   float in_XMM1_Da;
   float fVar3;
   
-  bVar1 = readyToPublish(this,false);
+  bVar1 = readyToPublish(false);
   if ((bVar1) && (*(float *)((char *)this + 100) == -1.0)) {
     fVar3 = *(float *)((char *)this + 0x68);
     pAVar2 = this + 0x1c;

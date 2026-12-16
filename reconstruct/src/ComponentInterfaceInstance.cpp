@@ -192,7 +192,7 @@ int ComponentInterfaceInstance::damagePercent()
            (fVar8 < (float)*(int *)((int)pfVar4[1] + 0x14))) {
           iVar3 = *(int *)(iVar3 + 4);
           if (iVar3 != 0) {
-            bVar5 = setActive(this,iVar3);
+            bVar5 = setActive(iVar3);
             if (!bVar5) goto LAB_004376aa;
           }
           if (fVar8 < (float)iVar7) {

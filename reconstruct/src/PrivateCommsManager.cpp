@@ -151,7 +151,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
             return false;
           }
           ShipInterface::soundHigh(unaff_EDI);
-          switchTo(this,*(int *)((char *)this + 0xc));
+          switchTo(*(int *)((char *)this + 0xc));
           render(this,false,true);
           goto LAB_00430e77;
         }
@@ -1262,7 +1262,7 @@ void PrivateCommsManager::renderConversation(float param_1)
           else {
             cVar15 = '8';
           }
-          addGarbageChar(this,cVar15);
+          addGarbageChar(cVar15);
           iVar16 = iVar16 + -1;
         } while (iVar16 != 0);
       }
@@ -1437,7 +1437,7 @@ void PrivateCommsManager::renderComm(float param_1)
           else {
             cVar15 = '8';
           }
-          addGarbageChar(this,cVar15);
+          addGarbageChar(cVar15);
           iVar16 = iVar16 + -1;
         } while (iVar16 != 0);
       }

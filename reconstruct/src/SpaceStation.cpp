@@ -732,7 +732,7 @@ bool SpaceStation::shipHasDockingClearance(Ship * param_1)
   DockingRequest *pDVar1;
   
   if (*(int *)((char *)this + 0x3dc) != 0) {
-    pDVar1 = getDockingRequest(this,param_1);
+    pDVar1 = getDockingRequest(param_1);
     if ((pDVar1 == (DockingRequest *)0x0) || (*(int *)(pDVar1 + 8) != 0)) {
       return false;
     }
@@ -748,7 +748,7 @@ bool SpaceStation::shipHasUndockingClearance(Ship * param_1)
   DockingRequest *pDVar1;
   
   if ((*(int *)((char *)this + 0x3dc) != 0) && (*(int *)(*(int *)((char *)this + 0x254) + 0x158) != 3)) {
-    pDVar1 = getDockingRequest(this,param_1);
+    pDVar1 = getDockingRequest(param_1);
     if ((pDVar1 == (DockingRequest *)0x0) || (*(int *)(pDVar1 + 8) != 2)) {
       return false;
     }

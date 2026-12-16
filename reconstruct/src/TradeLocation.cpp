@@ -1895,7 +1895,7 @@ void TradeLocation::getCurrentBuyPrices()
       return;
     }
     piVar2 = (int *)*piVar16;
-    bVar7 = doesBuy(this,*piVar2);
+    bVar7 = doesBuy(*piVar2);
     if (bVar7) {
       iVar3 = *piVar2;
       iVar9 = singleBaseGoodCost(this,iVar3,extraout_CL);
@@ -2307,7 +2307,7 @@ void TradeLocation::resetAndRepopulate()
   uint local_c;
   uint local_8;
   
-  clearGoods(this,false);
+  clearGoods(false);
   clearGoods(this_00,true);
   iVar2 = *(int *)((char *)this + 0x70);
   local_c = 0;

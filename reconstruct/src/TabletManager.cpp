@@ -1227,7 +1227,7 @@ void TabletManager::selectElement()
           local_c = *(int *)((char *)this + 0x24);
           local_10 = *(TabletManager **)((char *)this + 0x28);
         }
-        setElement(this,*(int *)(*(int *)(local_10 + local_c * 4) + 8));
+        setElement(*(int *)(*(int *)(local_10 + local_c * 4) + 8));
         *(undefined4 *)((char *)this + 0x24) = 0;
         uStack_30 = 0x55c101;
         debugPrint("GAME","Going to element %d");

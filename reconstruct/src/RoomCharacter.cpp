@@ -808,7 +808,7 @@ void RoomCharacter::renderCharacterOverlays(RoomObject * param_1)
   iVar1 = 0;
   do {
     if (iVar1 == 0) {
-      renderHeadOverlays(this,param_1);
+      renderHeadOverlays(param_1);
     }
     else {
       renderOverlay(this,param_1,iVar1);
@@ -1059,7 +1059,7 @@ LAB_005393c1:
       local_4c = local_4c + 1;
     } while (local_4c < (uint)(*(int *)(iVar11 + 100) - *(int *)(iVar11 + 0x60) >> 2));
   }
-  setTextures(this,param_1);
+  setTextures(param_1);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_18 ^ (uint)&stack0xfffffffc);
   return;

@@ -139,12 +139,12 @@ bool SensorManager::keyPressed(KeyCode param_1)
       if (((param_1 != 0x1b) && (param_1 != 0x29)) && (param_1 != 0x7f)) {
         return false;
       }
-      right(this,*(Ship **)(g_gameData + 0xd0));
+      right(*(Ship **)(g_gameData + 0xd0));
       return true;
     }
-    left(this,*(Ship **)(g_gameData + 0xd0));
+    left(*(Ship **)(g_gameData + 0xd0));
     return true;
   }
-  down(this,*(Ship **)(g_gameData + 0xd0));
+  down(*(Ship **)(g_gameData + 0xd0));
   return true;
 }

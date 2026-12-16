@@ -65,7 +65,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
   *(undefined4 *)((char *)this + 0x4d8) = 0xff;
   *(undefined4 *)pUVar6 = 0;
   ((char *)this)[0x4e0] = (byte)0x0;
-  checkState(this,fVar2);
+  checkState(fVar2);
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     this_00 = ShipData::currentlyBoardedShip;
     if (((char *)this)[0x429] != (byte)0x0) {
@@ -97,7 +97,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
         pUVar4 = pUVar4 + 4;
       } while ((int)(pUVar6 + (-0x4dc - (int)this)) < 5);
     }
-    bVar1 = checkState(this,fVar2);
+    bVar1 = checkState(fVar2);
     if (bVar1) {
       (**(code **)(*(int *)this + 0x294))();
     }
@@ -558,7 +558,7 @@ void UI_ShipHullState::specialDataCheckFunction(float param_1)
         pUVar4 = pUVar4 + 4;
       } while ((int)HVar5 < 5);
     }
-    bVar1 = checkState(this,unaff_EDI);
+    bVar1 = checkState(unaff_EDI);
     if (bVar1) {
       (**(code **)(*(int *)this + 0x294))();
     }

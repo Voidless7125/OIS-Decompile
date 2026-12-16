@@ -3818,15 +3818,15 @@ bool TradeEngine::currentPurchaseValid(Shop param_1, TextEngine * param_2)
   ghidra::str::assign((std::string *)((char *)this + 0x54),"",0);
   if (*(int *)(*(int *)((char *)this + 0x11c) + 4 + param_1 * 0x44) == 1) {
     if (param_1 == 0) {
-      bVar1 = currentCommodityPurchaseValid(this,param_2);
+      bVar1 = currentCommodityPurchaseValid(param_2);
       return bVar1;
     }
     if (param_1 == 2) {
-      bVar1 = currentBlackMarketPurchaseValid(this,param_2);
+      bVar1 = currentBlackMarketPurchaseValid(param_2);
       return bVar1;
     }
     if (param_1 == 1) {
-      bVar1 = currentComponentPurchaseValid(this,param_2);
+      bVar1 = currentComponentPurchaseValid(param_2);
       return bVar1;
     }
   }
@@ -4309,11 +4309,11 @@ bool TradeEngine::currentSaleValid(Shop param_1, TextEngine * param_2)
   iVar1 = *(int *)((char *)this + 0x11c);
   if (*(int *)(iVar1 + 4 + param_1 * 0x44) == 2) {
     if (param_1 == 0) {
-      bVar3 = currentCommoditySaleValid(this,param_2);
+      bVar3 = currentCommoditySaleValid(param_2);
       return bVar3;
     }
     if (param_1 == 2) {
-      bVar3 = currentBlackMarketSaleValid(this,param_2);
+      bVar3 = currentBlackMarketSaleValid(param_2);
       return bVar3;
     }
     if ((((param_1 == 1) && (uVar2 = *(uint *)(iVar1 + 0x5c), uVar2 != 0xffffffff)) &&
@@ -4568,7 +4568,7 @@ void TradeEngine::selectRightSide(Shop param_1)
         GameData::getGoodWithShortName();
       }
       uStack_1c = 0x48be10;
-      iVar3 = maxForCurrentTrade(this,0);
+      iVar3 = maxForCurrentTrade(0);
       *(int *)(iVar1 + 0x1c) = iVar3;
       return;
     }
@@ -4616,7 +4616,7 @@ void TradeEngine::selectLeftSide(Shop param_1)
   else {
     *(undefined4 *)(iVar1 + 4) = 2;
     if (param_1 == 0) {
-      iVar2 = getBestAmountToSellOf(this,iVar2);
+      iVar2 = getBestAmountToSellOf(iVar2);
       *(int *)(iVar1 + 0x1c) = iVar2;
       return;
     }
@@ -6680,13 +6680,13 @@ void TradeEngine::performTrade(Shop param_1, TextEngine * param_2)
   SaveHandler *this_00;
   
   if (param_1 == 0) {
-    performCommodityTrade(this,param_2);
+    performCommodityTrade(param_2);
   }
   else if (param_1 == 2) {
-    performBlackMarketTrade(this,param_2);
+    performBlackMarketTrade(param_2);
   }
   else if (param_1 == 1) {
-    performComponentTrade(this,param_2);
+    performComponentTrade(param_2);
   }
   if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 2) {
     ghidra::any_singleton();
@@ -11800,7 +11800,7 @@ bool TradeEngine::performUpgradePod(int param_1)
   undefined4 local_20;
   
   local_20 = 0x495c55;
-  bVar5 = mechanicCanUpgradePod(this,param_1);
+  bVar5 = mechanicCanUpgradePod(param_1);
   if (!bVar5) {
     return false;
   }

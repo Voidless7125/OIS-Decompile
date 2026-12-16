@@ -878,7 +878,7 @@ LAB_005039e9:
   }
   switch(*(undefined4 *)((char *)this + 0x70)) {
   case 1:
-    merchant_runLogic(this,fVar6);
+    merchant_runLogic(fVar6);
     break;
   case 7:
   case 8:
@@ -887,7 +887,7 @@ LAB_005039e9:
     }
   case 2:
   case 6:
-    general_runLogic(this,fVar6);
+    general_runLogic(fVar6);
   }
   (**(code **)(**(int **)((char *)this + 0xd0) + 0x14))();
   if (((char *)this)[0x50] == (byte)0x0) {

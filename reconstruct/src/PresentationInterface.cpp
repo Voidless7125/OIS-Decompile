@@ -1103,7 +1103,7 @@ LAB_0052ef27:
   if (*(undefined4 **)((char *)this + 0x3a4) != (undefined4 *)0x0) {
     (**(code **)**(undefined4 **)((char *)this + 0x3a4))();
   }
-  runCameraLogic(this,fVar9);
+  runCameraLogic(fVar9);
   if (-1.0 < *(float *)((char *)this + 0x294)) {
     fVar20 = *(float *)((char *)this + 0x294) - param_1;
     *(float *)((char *)this + 0x294) = fVar20;
@@ -1153,7 +1153,7 @@ LAB_0052ef27:
       *(undefined1 **)((char *)this + 0x294) = &DAT_bf800000;
     }
   }
-  runFullFadeLogic(this,fVar9);
+  runFullFadeLogic(fVar9);
   pHVar16 = GetCursor();
   if (pHVar16 != (HCURSOR)0x0) {
     ShowCursor(0);
@@ -1273,7 +1273,7 @@ void PresentationInterface::boardDockedVessel(Ship * param_1)
               ((std::string *)&pppuStack_6c,
                (std::string *)(ShipData::currentlyBoardedShip + 0x68));
     _DstBuf_0065d520 = (g_gameData)->getStructure();
-    showRoom(this,*(int *)(*(int *)(param_1 + 0x178) + 0x2ac));
+    showRoom(*(int *)(*(int *)(param_1 + 0x178) + 0x2ac));
     pppuStack_64 = (undefined4 ***)0x52f4a4;
     strUsingArgs((char *)local_2c);
     // [seh] local_8 = 0;
@@ -1464,7 +1464,7 @@ void PresentationInterface::leaveDockedVessel(Ship * param_1)
     // [seh] local_8._0_1_ = 0;
   }
   configureSoundForShip(ghidra::Singleton<void>::instance);
-  showRoom(this,*(int *)(param_1 + 0x2ac));
+  showRoom(*(int *)(param_1 + 0x2ac));
   if (0xf < local_1c._4_4_) {
     pnVar8 = (nothrow_t *)(local_1c._4_4_ + 1);
     ppppuVar7 = (undefined4 ****)local_2c;
@@ -1587,7 +1587,7 @@ void PresentationInterface::changeRoom(int param_1)
     }
     if ((iVar3 != *(int *)(*(int *)((char *)this + 0x2d4) + 0x1c)) &&
        (pRVar2 = (_DstBuf_0065d520)->getRoom(iVar3), pRVar2 != (Room *)0x0)) {
-      showRoom(this,iVar3);
+      showRoom(iVar3);
     }
   }
   return;
@@ -1934,7 +1934,7 @@ void PresentationInterface::switchToConsoleID(int param_1)
   *(undefined4 *)(this_01 + 0x58) = 0;
   (*(LogSystem **)(*(int *)(pGVar4 + 0xd0) + 0x224))->renderWarning();
   pRVar2 = (*(Room **)((char *)this + 0x2d4))->getObjectForScreenID(*(int *)((char *)this + 0x348));
-  setMessageFocus(this,pRVar2);
+  setMessageFocus(pRVar2);
   return;
 }
 
@@ -2074,7 +2074,7 @@ void PresentationInterface::onKeyReleased(KeyCode param_1, Event * param_2)
               ((byte *)(g_gameLogic))[0x73] = 1;
             }
             (this_01)->resetScreen(extraout_CL);
-            setTabletScreen(this,*(int *)(this_01 + 0x388));
+            setTabletScreen(*(int *)(this_01 + 0x388));
           }
           else {
             param_2 = local_40;
@@ -2099,7 +2099,7 @@ void PresentationInterface::onKeyReleased(KeyCode param_1, Event * param_2)
               setTabletScreen(this_04,*(int *)(this_00 + 0x388));
             }
             else {
-              switchToConsoleID(this,*(int *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0xa4) + 0x18 +
+              switchToConsoleID(*(int *)(*(int *)(*(int *)((char *)this + 0x2d4) + 0xa4) + 0x18 +
                                              *(int *)((char *)this + 0x3b0) * 0x1c));
             }
           }
@@ -2192,13 +2192,13 @@ LAB_00530896:
       if (*(int *)((char *)this + 0x3b0) == -1) {
         if (iVar10 != 0) {
           if ((g_gameLogic[0x71] != (byte)0x0) || (iVar10 != 2)) goto LAB_005306ab;
-          showTablet(this,-1);
+          showTablet(-1);
         }
       }
       else if ((iVar10 != 0) && (iVar10 != 1)) {
         moveToCameraPos(this,-1,(float)pSVar5);
 LAB_005306ab:
-        showTablet(this,-1);
+        showTablet(-1);
       }
       goto LAB_00530896;
     }
@@ -2220,7 +2220,7 @@ LAB_00530654:
           do {
             bVar3 = ghidra::lib::_Traits_equal___x28_x29("tab_options",0xb,(char *)pSVar5,unaff_EDI);
             if (bVar3) {
-              setTabletScreen(this,uVar11);
+              setTabletScreen(uVar11);
               break;
             }
             uVar11 = uVar11 + 1;
@@ -2332,9 +2332,9 @@ void PresentationInterface::showTablet(int param_1)
   if (param_1 == -1) {
     param_1 = 0;
   }
-  setTabletScreen(this,param_1);
+  setTabletScreen(param_1);
   pRVar2 = (*(Room **)((char *)this + 0x2d4))->getObjectForScreenID(*(int *)((char *)this + 0x348));
-  setMessageFocus(this,pRVar2);
+  setMessageFocus(pRVar2);
   debugPrint("DETAIL","Showing tablet.");
   (**(code **)(**(int **)((char *)this + 0x364) + 0xb4))(0);
   return;
@@ -2419,7 +2419,7 @@ void PresentationInterface::hideTablet(bool param_1)
   ((char *)this)[0x39d] = (byte)0x0;
   debugPrint("DETAIL","Hiding tablet.");
   pRVar4 = (*(Room **)((char *)this + 0x2d4))->getObjectForScreenID(*(int *)((char *)this + 0x348));
-  setMessageFocus(this,pRVar4);
+  setMessageFocus(pRVar4);
   (**(code **)(**(int **)((char *)this + 0x364) + 0xb4))(1);
   return;
 }
@@ -2478,7 +2478,7 @@ void PresentationInterface::hideTabletInstantly()
   ((char *)this)[0x39d] = (byte)0x0;
   debugPrint("DETAIL","Hiding tablet.");
   pRVar4 = (*(Room **)((char *)this + 0x2d4))->getObjectForScreenID(*(int *)((char *)this + 0x348));
-  setMessageFocus(this,pRVar4);
+  setMessageFocus(pRVar4);
   (**(code **)(**(int **)((char *)this + 0x364) + 0xb4))(1);
   return;
 }
@@ -2569,7 +2569,7 @@ LAB_005310bc:
   }
   pRVar13 = (RoomObject *)0x0;
 LAB_00531105:
-  setMessageFocus(this,pRVar13);
+  setMessageFocus(pRVar13);
   pGVar10 = g_gameData;
   this_01 = *(LogSystem **)(*(int *)(g_gameData + 0xd0) + 0x224);
   *(undefined4 *)(this_01 + 0x58) = *(undefined4 *)((char *)this + 0x354);
@@ -2875,7 +2875,7 @@ void PresentationInterface::onMouseMove(Event * param_1)
   // [cookie] pcVar4 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar4;
-  eventLocationToLocation(this,(EventMouse *)&local_58);
+  eventLocationToLocation((EventMouse *)&local_58);
   // [seh] local_8 = 0;
   if (((*(int *)((char *)this + 0x354) != 0) && (*(int *)((char *)this + 0x350) != 0)) &&
      (*(char *)(*(int *)((char *)this + 0x350) + 4) != '\0')) {
@@ -3095,7 +3095,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
   // [cookie] fVar2 = (float)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   if (*(int *)((char *)this + 0x2d4) != 0) {
-    eventLocationToLocation(this,(EventMouse *)&local_1c);
+    eventLocationToLocation((EventMouse *)&local_1c);
     // [seh] local_8 = 0;
     if (*(int *)(param_1 + 0x28) == 1) {
       if (((*(int *)((char *)this + 0x3a0) == 0) || (((char *)this)[0x39d] == (byte)0x0)) ||
@@ -3211,7 +3211,7 @@ void PresentationInterface::onMouseDown(Event * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  eventLocationToLocation(this,(EventMouse *)&local_18);
+  eventLocationToLocation((EventMouse *)&local_18);
   // [seh] local_8 = 0;
   if (((*(int *)((char *)this + 0x354) != 0) && (*(int *)((char *)this + 0x350) != 0)) &&
      (*(char *)(*(int *)((char *)this + 0x350) + 4) != '\0')) {
@@ -3247,7 +3247,7 @@ void PresentationInterface::onMouseScroll(Event * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] fVar3 = (float)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  eventLocationToLocation(this,(EventMouse *)&local_18);
+  eventLocationToLocation((EventMouse *)&local_18);
   // [seh] local_8 = 0;
   bVar1 = *(float *)(param_1 + 0x38) == 0.0;
   bVar2 = 0.0 < *(float *)(param_1 + 0x38);
@@ -3257,7 +3257,7 @@ void PresentationInterface::onMouseScroll(Event * param_1)
         // [seh] ExceptionList = local_10;
         return;
       }
-      hideTablet(this,false);
+      hideTablet(false);
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -3500,7 +3500,7 @@ LAB_005329f6:
     uStack_ac = (double)CONCAT44(0x5325e8,uStack_ac);
     pRVar10 = (pRVar1)->getObjectForScreenID(iVar2);
     uStack_ac = (double)CONCAT44(0x5325f0,uStack_ac);
-    setMessageFocus(this,pRVar10);
+    setMessageFocus(pRVar10);
     if ((((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
         && (*(int *)((char *)this + 0x350) != 0)) && (*(int *)(*(int *)((char *)this + 0x350) + 0x10) != 0)) {
       uStack_ac = 8.054702188700713e-307;
@@ -3617,7 +3617,7 @@ LAB_00532767:
       uStack_ac = (double)CONCAT44(0x5328cf,uStack_ac);
       (*(RoomObject **)((char *)this + 0x3a0))->resetTopBars(extraout_CL);
       uStack_ac = (double)CONCAT44(0x5328d8,uStack_ac);
-      showTablet(this,4);
+      showTablet(4);
       // [seh] local_8 = 0xffffffff;
     }
     uStack_ac = (double)CONCAT44(0x5328fd,uStack_ac);
@@ -3666,13 +3666,13 @@ LAB_00532a7f:
   if (((param_1 == -1) && (*(int *)((char *)this + 0x3a0) != 0)) &&
      (((char *)this)[0x39d] != (byte)0x0)) {
     uStack_ac = 2.69305401048276e-317;
-    hideTablet(this,false);
+    hideTablet(false);
   }
 LAB_00532c32:
   uStack_ac = (double)CONCAT44(*(int *)((char *)this + 0x348),0x532c43);
   pRVar10 = (*(Room **)((char *)this + 0x2d4))->getObjectForScreenID(*(int *)((char *)this + 0x348));
   uStack_ac = (double)CONCAT44(pRVar10,0x532c4b);
-  setMessageFocus(this,pRVar10);
+  setMessageFocus(pRVar10);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_18 ^ (uint)&stack0xfffffffc);
   return;
