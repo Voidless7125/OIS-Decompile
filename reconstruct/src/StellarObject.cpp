@@ -10,7 +10,7 @@ StellarObject::StellarObject(int param_1, StellarCategory param_2)
 {
   *(undefined4 *)((char *)this + 0x10) = 0;
   *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *this = (byte)0x0;
+  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   *(int *)((char *)this + 0x38) = param_1;
   *(undefined4 *)((char *)this + 0x18) = 0xffffffff;
   *(undefined4 *)((char *)this + 0x1c) = 0;

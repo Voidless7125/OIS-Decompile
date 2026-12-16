@@ -20,7 +20,7 @@ ShipInstance::ShipInstance(Scenario * param_1)
   // [seh] puStack_c = &DAT_005bf6a3;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  *this = (byte)0x0;
+  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   *(undefined4 *)((char *)this + 0x14) = 0;
   *(undefined4 *)((char *)this + 0x18) = 0xf;
   ((char *)this)[4] = (byte)0x0;

@@ -25,7 +25,7 @@ SoundLet::SoundLet(int param_1, char * param_2, bool param_3, float param_4)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   this_00 = (std::string *)((char *)this + 4);
-  *this = (byte)0x0;
+  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   *(undefined4 *)((char *)this + 0x14) = 0;
   *(undefined4 *)((char *)this + 0x18) = 0xf;
   *this_00 = (std::string)0x0;
