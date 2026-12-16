@@ -15,7 +15,15 @@
 typedef unsigned char      undefined;
 typedef unsigned char      undefined1;
 typedef unsigned short     undefined2;
-typedef struct { unsigned char b[3]; } undefined3;
+// Ghidra's `undefined3` is a 3-byte value; keep the PDB field array but let it
+// widen into the integer types the CONCAT**/assignment sites expect.
+struct undefined3 {
+    unsigned char b[3];
+    operator std::uint32_t() const {
+        return (std::uint32_t)b[0] | ((std::uint32_t)b[1] << 8) | ((std::uint32_t)b[2] << 16);
+    }
+    operator std::uint64_t() const { return (std::uint64_t)(std::uint32_t)(*this); }
+};
 typedef unsigned int       undefined4;
 typedef unsigned long long undefined8;
 typedef unsigned char      byte;
@@ -138,6 +146,7 @@ struct WSAData {                               // ws2def.h
     unsigned short iMaxUdpDg;
     char *lpVendorInfo;
 };
+typedef WSAData *LPWSADATA;
 struct DEVMODEW {                              // wingdi.h (only the fields the game touches)
     WCHAR dmDeviceName[32];
     word dmSpecVersion;
@@ -168,6 +177,10 @@ struct DEVMODEW {                              // wingdi.h (only the fields the 
 // spelling and type-checks the widening (the real value is zero-extended there).
 typedef unsigned int int3;
 typedef unsigned int uint3;
+
+// Ghidra drops the `const` qualifier into the type name in a few template arguments
+// (`std::map<>::_Try_emplace<int_const&>`).
+typedef int int_const;
 
 // ---- calling conventions ---------------------------------------------------
 // The original is a 32-bit MSVC build.  When compile-checking on a 64-bit

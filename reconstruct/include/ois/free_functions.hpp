@@ -295,3 +295,18 @@ void *operator_new__(int size);                 // Ghidra's spelling of operator
 void operator_delete__(void *p);                // Ghidra's spelling of operator delete
 int _fileno(...);                               // MSVC CRT
 char *_strdup(const char *src);                 // MSVC CRT
+int wcscat_s(...);                              // MSVC CRT (wide)
+int __stdio_common_vsprintf(...);               // UCRT printf core
+char *builtin_memcpy(char *dst, const char *src, std::size_t n);
+
+// ---- further Win32 entry points -------------------------------------------
+DWORD GetEnvironmentVariableA(const char *name, char *buffer, DWORD size);
+DWORD GetEnvironmentVariableW(const wchar_t *name, wchar_t *buffer, DWORD size);
+int CreateDirectoryW(...);
+int ClearCommError(...);
+int EnumDisplaySettingsW(...);
+int wsprintfW(...);
+int SetCommState(...);
+int WriteFile(...);
+int ReadFile(...);
+int WSAStartup(...);
