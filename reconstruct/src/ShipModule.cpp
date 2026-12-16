@@ -1438,7 +1438,7 @@ LAB_004b016d:
                 // [seh] local_8._0_1_ = 0x13;
                 pFVar10 = ghidra::any_singleton();
                 // [seh] local_8._0_1_ = 0x12;
-                bVar6 = (pFVar10)->flagSet();
+                bVar6 = (pFVar10)->flagSet(*(std::string *)(&stack0xffffff7c));
                 if (!bVar6) {
                   debugPrint("DETAIL","Cargo with flag has been taken; setting flag \'%s\'.");
                   local_18 = &stack0xffffff78;

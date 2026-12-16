@@ -47,7 +47,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
   *(undefined4 *)((char *)this + 0x4f0) = 0;
   local_40 = local_40 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_40,"ownedship",9);
-  bVar1 = ((Widget *)((char *)this + 0x290))->getOptionAsBool();
+  bVar1 = ((Widget *)((char *)this + 0x290))->getOptionAsBool(*(std::string *)(&local_40));
   if (bVar1) {
     ((char *)this)[0x429] = (byte)0x1;
   }

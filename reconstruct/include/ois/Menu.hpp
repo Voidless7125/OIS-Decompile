@@ -9,7 +9,7 @@ public:
     Menu(undefined4 param_1, void * param_3);
     ~Menu();
     void removeAllItems();
-    bool triggerValid(undefined4 param_1, void * param_2);
+    static bool triggerValid(std::string param_1);
     Menu() {}
 
 };

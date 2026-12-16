@@ -7,5 +7,5 @@
 class FictionData {
 public:
     Faction * getFactionForNumber(int param_1);
-    Faction * getFactionForID(char * param_2);
+    Faction * getFactionForID(std::string param_1);
 };

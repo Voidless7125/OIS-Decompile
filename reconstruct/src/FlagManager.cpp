@@ -127,9 +127,10 @@ LAB_004a1227:
 
 
 // Ghidra: bool __thiscall FlagManager::flagSet(FlagManager *this,void *param_2)
-bool FlagManager::flagSet(void * param_2)
+bool FlagManager::flagSet(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   bool *pbVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -310,7 +311,7 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
           local_14._0_1_ = 1;
           pFVar7 = ghidra::any_singleton();
           local_14 = (uint)local_14._1_3_ << 8;
-          bVar5 = flagSet(pFVar7);
+          bVar5 = flagSet(*(std::string *)(&pcStack_bc));
           if (!bVar5) {
             bVar6 = false;
           }

@@ -3024,7 +3024,7 @@ LAB_0043405c:
   local_2e4[0] = (std::string)0x0;
   uStack_2f0 = 0x43424d;
   ghidra::str::assign(local_2e4,"REQUEST_DOCKING_PERMISSION",0x1a);
-  ((PrivateCommOption *)&local_1e0)->setActionFunction();
+  ((PrivateCommOption *)&local_1e0)->setActionFunction(*(std::string *)(local_2e4));
   local_1dc = 4;
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate
@@ -3040,11 +3040,11 @@ LAB_0043405c:
   local_2e4[0] = (std::string)0x0;
   uStack_2f0 = 0x4342d2;
   ghidra::str::assign(local_2e4,"HAS_DOCKING_PERMISSION",0x16);
-  ((PrivateCommOption *)&local_1e0)->setExistFunction();
+  ((PrivateCommOption *)&local_1e0)->setExistFunction(*(std::string *)(local_2e4));
   local_2e4[0] = (std::string)0x0;
   uStack_2f0 = 0x4342ff;
   ghidra::str::assign(local_2e4,"RESCIND_DOCKING_PERMISSION",0x1a);
-  ((PrivateCommOption *)&local_1e0)->setActionFunction();
+  ((PrivateCommOption *)&local_1e0)->setActionFunction(*(std::string *)(local_2e4));
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate
               ((ghidra::vector *)&pPStack_30,local_2c,(PrivateCommOption *)&local_1e0);

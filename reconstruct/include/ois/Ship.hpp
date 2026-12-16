@@ -34,7 +34,7 @@ public:
     int getDamageAmountForHullSection(HullLocation param_1);
     void setSector(int param_1);
     void giveFullPower();
-    void addModulesWithConfig(void * param_2);
+    void addModulesWithConfig(std::string param_1);
     void setDefaultEMCONSettings();
     bool reactorOnline();
     SensorData * getSensorDataNear();
@@ -55,7 +55,7 @@ public:
     void removeWeapon(Weapon * param_1);
     int maxWeapons();
     bool weaponSpunUp();
-    bool hasWeaponFired(char * param_2);
+    bool hasWeaponFired(std::string param_1);
     int addWeapon(WeaponClass * param_1, int param_2);
     void fireWeapon(int param_1);
     HullLocation getDamageLocationForAngle(DamageAngle param_1);
@@ -63,7 +63,7 @@ public:
     bool damage(int param_1, float param_2, DamageType param_3, Ship * param_4);
     void repairConsoleDamage();
     void damageConsole();
-    ConsoleDamage * getConsoleDamage(char * param_2);
+    ConsoleDamage * getConsoleDamage(std::string param_1);
     int getValue();
     bool hasCargo();
     bool hasEmptyPodSlot();

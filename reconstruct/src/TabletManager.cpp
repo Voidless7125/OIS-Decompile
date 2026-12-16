@@ -813,7 +813,7 @@ LAB_0055b780:
     // [seh] local_8 = 4;
     pFVar9 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-    bVar5 = (pFVar9)->flagSet();
+    bVar5 = (pFVar9)->flagSet(*(std::string *)(&local_c8));
     bVar4 = true;
     if (bVar5) goto LAB_0055b780;
   }
@@ -1535,7 +1535,7 @@ void TabletManager::performMetaGameAction(MetaGameAction * param_1, CargoHold * 
     // [seh] local_8 = 2;
     pFVar6 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    pFVar7 = (pFVar6)->getFactionForID();
+    pFVar7 = (pFVar6)->getFactionForID(*(std::string *)(&stack0xffffffa8));
     if (pFVar7 != (Faction *)0x0) {
       (pFVar7)->getAccess();
       pcVar23 = "Gave player license for faction %s";
@@ -1726,7 +1726,7 @@ LAB_0055cad9:
           // [seh] local_8 = 7;
           pSVar12 = Singleton<Stats>::getInstance();
           // [seh] local_8 = 0xffffffff;
-          (pSVar12)->getCustomStat();
+          (pSVar12)->getCustomStat(*(std::string *)(&stack0xffffffa8));
           debugPrint("GAME","Changed stat %s by %d, amount now %d.");
           // [seh] ExceptionList = local_10;
           return;
@@ -1762,7 +1762,7 @@ LAB_0055cad9:
     // [seh] local_8 = 3;
     pFVar6 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    pFVar7 = (pFVar6)->getFactionForID();
+    pFVar7 = (pFVar6)->getFactionForID(*(std::string *)(&stack0xffffffa8));
     if (pFVar7 != (Faction *)0x0) {
       *(undefined4 *)(pFVar7 + 0xd8) = 0;
       *(undefined4 *)(pFVar7 + 0xdc) = 5;

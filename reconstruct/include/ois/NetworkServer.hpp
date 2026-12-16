@@ -6,7 +6,7 @@
 
 class NetworkServer {
 public:
-    bool shipHasConnectedClient(char * param_2);
+    bool shipHasConnectedClient(std::string param_1);
     void sendSound(undefined4 param_2, undefined4 param_3, char * param_4);
     void sendLog(LogLine * param_2, char * param_3);
     void sendShipDetailsToClient(int param_1, int param_3, undefined4 param_4, int param_5, void * param_6);

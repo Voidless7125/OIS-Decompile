@@ -375,7 +375,7 @@ LAB_004a2210:
           // [seh] local_8 = 0xb;
           pSVar11 = Singleton<Stats>::getInstance();
           // [seh] local_8 = 5;
-          bVar2 = (pSVar11)->hasCustomStat();
+          bVar2 = (pSVar11)->hasCustomStat(*(std::string *)(abStack_b4));
           if (bVar2) {
             *(undefined4 *)this = 10;
             ghidra::str::ctor(abStack_b4,(std::string *)local_5c);
@@ -601,12 +601,12 @@ switchD_004a265a_default:
   if (iVar9 != 4) {
     if (iVar9 == 1) {
       ghidra::str::ctor(local_84,(std::string *)((char *)this + 8));
-      (m_flagManager)->flagSet();
+      (m_flagManager)->flagSet(*(std::string *)(local_84));
       goto switchD_004a265a_default;
     }
     if (iVar9 == 2) {
       ghidra::str::ctor(local_84,(std::string *)((char *)this + 8));
-      (m_flagManager)->flagSet();
+      (m_flagManager)->flagSet(*(std::string *)(local_84));
       goto switchD_004a265a_default;
     }
     if (iVar9 == 5) {

@@ -2932,7 +2932,7 @@ void GameLogic::removeNonPlayedShips()
         // [seh] local_8._0_1_ = 1;
         pNVar3 = ghidra::any_singleton();
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
-        bVar9 = (pNVar3)->shipHasConnectedClient();
+        bVar9 = (pNVar3)->shipHasConnectedClient(*(std::string *)(abStack_54));
         if (!bVar9) {
           if ((AnimationFrames *)local_14 == pAVar7) {
             ghidra::lib::vector___Emplace_reallocate
@@ -5219,7 +5219,7 @@ void GameLogic::runStateCheckLogic()
         // [seh] local_8 = 1;
         pFVar8 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        bVar6 = (pFVar8)->flagSet();
+        bVar6 = (pFVar8)->flagSet(*(std::string *)(abStack_48));
         if (bVar6) {
           *(undefined2 *)(iVar2 + 0x18) = 0x101;
           debugPrint("WORLD","State %s is now enabled.");
@@ -5263,7 +5263,7 @@ void GameLogic::runStateCheckLogic()
       // [seh] local_8 = 0;
       pFVar8 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      bVar6 = (pFVar8)->flagSet();
+      bVar6 = (pFVar8)->flagSet(*(std::string *)(abStack_48));
       if (bVar6) {
         *(undefined1 *)(iVar2 + 0x18) = 0;
         debugPrint("WORLD","State %s is now disabled.");
@@ -6222,9 +6222,11 @@ LAB_0040d44b:
 
 
 // Ghidra: void __thiscall GameLogic::removeShipOnSettingFlag(undefined4 param_1,char *param_2)
-void GameLogic::removeShipOnSettingFlag(undefined4 param_1, char * param_2)
+void GameLogic::removeShipOnSettingFlag(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   int *piVar2;
@@ -6948,7 +6950,7 @@ Ship * GameLogic::generateShip(undefined4 param_1, undefined4 param_2, int param
   if (!bVar1) {
     uStack_4c = 0x40e3d9;
     ghidra::str::ctor(abStack_44,(std::string *)&stack0x00000054);
-    (pSVar4)->addModulesWithConfig();
+    (pSVar4)->addModulesWithConfig(*(std::string *)(abStack_44));
   }
   if (0xf < in_stack_00000020) {
     pnVar6 = (nothrow_t *)(in_stack_00000020 + 1);
@@ -7083,9 +7085,11 @@ void GameLogic::switchPlayerShipTo(Ship * param_1)
 
 
 // Ghidra: ModuleType __thiscall GameLogic::getModuleTypeForIdentifier(undefined4 param_1,void *param_2)
-ModuleType GameLogic::getModuleTypeForIdentifier(undefined4 param_1, void * param_2)
+ModuleType GameLogic::getModuleTypeForIdentifier(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  void * param_2 = {};  // [pdb-shim] old param
   char cVar1;
   char *pcVar2;
   bool bVar3;
@@ -7776,7 +7780,7 @@ bool GameLogic::hasPassenger()
     // [seh] local_8 = 0;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
     if (!bVar1) {
       // [seh] ExceptionList = local_10;
       return false;
@@ -8964,9 +8968,11 @@ void GameLogic::skipIntroSequence()
 
 
 // Ghidra: void __thiscall GameLogic::setTimeCompressionText(undefined4 param_1,basic_string<> *param_2)
-void GameLogic::setTimeCompressionText(undefined4 param_1, std::string * param_2)
+void GameLogic::setTimeCompressionText(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  std::string * param_2 = {};  // [pdb-shim] old param
   GameLogic *pGVar1;
   std::string *pbVar2;
   nothrow_t *pnVar3;
@@ -9207,13 +9213,13 @@ LAB_0041197e:
     // [seh] local_8 = 2;
     pAVar6 = ghidra::any_singleton();
     // [seh] local_8 = 1;
-    bVar2 = (pAVar6)->shipHasBeenScanned();
+    bVar2 = (pAVar6)->shipHasBeenScanned(*(std::string *)(&local_94));
     if (bVar2) {
       ghidra::str::ctor((std::string *)&local_94,(std::string *)this_00);
       // [seh] local_8 = 3;
       pAVar6 = ghidra::any_singleton();
       // [seh] local_8 = 1;
-      bVar2 = (pAVar6)->shipHasBeenScanned();
+      bVar2 = (pAVar6)->shipHasBeenScanned(*(std::string *)(&local_94));
       uVar1 = uStack_7;
       if (bVar2) {
         ghidra::str::ctor((std::string *)local_2c,(std::string *)this_00);

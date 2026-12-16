@@ -78,7 +78,7 @@ UI_NavMap::UI_NavMap(ScreenInterface * param_1, Widget * param_2, bool * param_3
   // [seh] local_8 = 10;
   local_40[0] = local_40[0] & 0xffffff00;
   ghidra::str::assign((std::string *)local_40,"viewmode",8);
-  bVar4 = ((Widget *)((char *)this + 0x290))->getOptionAsBool();
+  bVar4 = ((Widget *)((char *)this + 0x290))->getOptionAsBool(*(std::string *)(local_40));
   if (bVar4) {
     ((char *)this)[0x45d] = (byte)0x1;
   }

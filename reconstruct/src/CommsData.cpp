@@ -173,9 +173,10 @@ LAB_004b3d97:
 
 
 // Ghidra: bool __thiscall CommsData::articleRead(CommsData *this,void *param_2)
-bool CommsData::articleRead(void * param_2)
+bool CommsData::articleRead(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   bool *pbVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

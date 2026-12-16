@@ -5,9 +5,10 @@
 
 
 // Ghidra: ContractClass * __thiscall ContractManager::getContractClassForIdentifier(undefined4 param_1,char *param_2)
-ContractClass * ContractManager::getContractClassForIdentifier(undefined4 param_1, char * param_2)
+ContractClass * ContractManager::getContractClassForIdentifier(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;

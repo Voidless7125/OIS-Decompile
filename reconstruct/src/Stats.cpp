@@ -121,9 +121,10 @@ Stats::Stats()
 
 
 // Ghidra: void __thiscall Stats::setBinaryStat(Stats *this,void *param_2)
-void Stats::setBinaryStat(void * param_2)
+void Stats::setBinaryStat(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   int *piVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -693,9 +694,10 @@ void Stats::onUserStatsStored(UserStatsStored_t * param_1)
 
 
 // Ghidra: bool __thiscall Stats::hasCustomStat(Stats *this,void *param_2)
-bool Stats::hasCustomStat(void * param_2)
+bool Stats::hasCustomStat(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   uint uVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -720,9 +722,10 @@ bool Stats::hasCustomStat(void * param_2)
 
 
 // Ghidra: float __thiscall Stats::getCustomStat(Stats *this,void *param_2)
-float Stats::getCustomStat(void * param_2)
+float Stats::getCustomStat(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   float10 extraout_ST0;

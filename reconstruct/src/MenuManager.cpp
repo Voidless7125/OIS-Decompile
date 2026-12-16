@@ -162,7 +162,7 @@ LAB_0052c28a:
     // [seh] local_8 = 6;
     pFVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    this_01 = (pFVar7)->getFactionForID();
+    this_01 = (pFVar7)->getFactionForID(*(std::string *)(local_40));
     if (this_01 != (Faction *)0x0) {
       (this_01)->getAccess();
       ghidra::any_singleton();

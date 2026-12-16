@@ -182,7 +182,7 @@ LAB_0043ba76:
     pFVar6 = ghidra::any_singleton();
     local_14._0_1_ = 0xff;
     local_14._1_3_ = 0xffffff;
-    bVar2 = (pFVar6)->flagSet();
+    bVar2 = (pFVar6)->flagSet(*(std::string *)(&local_254));
     if (!bVar2) goto LAB_0043bc17;
   }
   bVar2 = true;
@@ -493,7 +493,7 @@ void NotesManager::getSelectedNotesText()
         // [seh] local_8._0_1_ = 0xc;
         pFVar2 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 0;
-        (pFVar2)->getFactionForID();
+        (pFVar2)->getFactionForID(*(std::string *)(abStack_74));
         ghidra::str::append((std::string *)&local_44,"`!CARGO CONTRACT\n\n",0x12);
         local_48 = (SpaceStation *)0x0;
         local_50 = (SpaceStation *)0x0;

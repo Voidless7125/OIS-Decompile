@@ -5212,7 +5212,7 @@ LAB_004f3080:
         operator_delete(pvVar9,pnVar10);
       }
       ghidra::str::ctor(abStack_78,(std::string *)(param_2 + 0x238));
-      bVar4 = (pSVar1)->shipHasPaidForUse();
+      bVar4 = (pSVar1)->shipHasPaidForUse(*(std::string *)(abStack_78));
       if (bVar4) {
         ghidra::str::append((std::string *)&local_2c," `$**paid**",0xb);
       }
@@ -7396,7 +7396,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
     if (bVar1) {
       uStack_44 = 0x4f573e;
       ghidra::str::append
@@ -7422,7 +7422,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 2;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8._0_1_ = 0;
-      bVar1 = (pFVar2)->flagSet();
+      bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
       if (bVar1) {
         uStack_44 = 0x4f57f0;
         ghidra::str::append((std::string *)&local_2c,"`%Ship State : `#JUMPING\n",0x19);
@@ -7449,7 +7449,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
         // [seh] local_8._0_1_ = 3;
         pFVar2 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 0;
-        bVar1 = (pFVar2)->flagSet();
+        bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
         if (bVar1) {
           uStack_44 = 0x4f58a2;
           ghidra::str::append
@@ -7479,7 +7479,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
           // [seh] local_8._0_1_ = 4;
           pFVar2 = ghidra::any_singleton();
           // [seh] local_8._0_1_ = 0;
-          bVar1 = (pFVar2)->flagSet();
+          bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
           if (bVar1) {
             uStack_44 = 0x4f5954;
             ghidra::str::append
@@ -10678,7 +10678,7 @@ void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 3;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-      (pFVar4)->flagSet();
+      (pFVar4)->flagSet(*(std::string *)(&stack0xffffff58));
       pbVar5 = (std::string *)strUsingArgs((char *)local_44);
       ghidra::lib::basic_string__operator_x3d((std::string *)local_74,pbVar5);
       if (0xf < local_30) {
@@ -10699,7 +10699,7 @@ void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 4;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-      bVar2 = (pFVar4)->flagSet();
+      bVar2 = (pFVar4)->flagSet(*(std::string *)(&stack0xffffff58));
       if (!bVar2) {
         ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
       }

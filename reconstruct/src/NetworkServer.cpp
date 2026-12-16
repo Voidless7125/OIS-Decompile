@@ -5,9 +5,10 @@
 
 
 // Ghidra: bool __thiscall NetworkServer::shipHasConnectedClient(NetworkServer *this,char *param_2)
-bool NetworkServer::shipHasConnectedClient(char * param_2)
+bool NetworkServer::shipHasConnectedClient(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   char *pcVar1;
   bool bVar2;
   char *pcVar3;
@@ -572,7 +573,7 @@ void NetworkServer::recheckShipsToSync()
   if (*(int *)((char *)this_ + 0x4c) - iVar10 >> 2 != 0) {
     do {
       ghidra::str::ctor(abStack_78,*(std::string **)(iVar10 + uVar11 * 4));
-      bVar2 = shipHasConnectedClient(this_);
+      bVar2 = shipHasConnectedClient(*(std::string *)(abStack_78));
       if (!bVar2) {
         ppAVar4 = (AnimationFrames **)(*(int *)((char *)this_ + 0x48) + uVar11 * 4);
         if (local_20 == ppAVar9) {

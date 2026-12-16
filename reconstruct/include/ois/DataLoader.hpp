@@ -6,8 +6,8 @@
 
 class DataLoader {
 public:
-    static bool loadNewsArticle(undefined4 * param_1);
-    static bool loadInfoArticle(void * param_1);
+   static  static bool loadNewsArticle(std::string param_1);
+   static  static bool loadInfoArticle(std::string param_1);
     static void loadChatter(void * param_1);
     static void loadAllChatter();
     static void createSector();
@@ -19,7 +19,7 @@ public:
     static void createAsteroidField();
     static void createMoon();
     static void createPassengerQuirk();
-    static void createPassenger(void * param_1);
+   static  static void createPassenger(std::string param_1);
     static void createPassengers();
     static void createJunk();
     static void createJumpPoint();

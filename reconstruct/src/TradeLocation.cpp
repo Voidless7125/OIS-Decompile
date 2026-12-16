@@ -3537,7 +3537,7 @@ void TradeLocation::generateShip(ShipSale * param_1)
     local_34 = pSVar14;
     ghidra::str::ctor
               ((std::string *)&uStack_88,(std::string *)(pSVar4 + 0x18));
-    pSVar22 = (pSVar14)->getShipConfiguration();
+    pSVar22 = (pSVar14)->getShipConfiguration(*(std::string *)(&uStack_88));
 LAB_0049fba5:
     if (pSVar14 != (ShipClass *)0x0) {
       pSVar12 = (Ship *)operator_new(0x388);
@@ -3556,7 +3556,7 @@ LAB_0049fba5:
       local_44 = (Ship *)pSVar14;
       local_34 = pSVar14;
       ghidra::str::ctor((std::string *)&uStack_88,(std::string *)local_48);
-      ((Ship *)pSVar14)->addModulesWithConfig();
+      ((Ship *)pSVar14)->addModulesWithConfig(*(std::string *)(&uStack_88));
       pGVar3 = g_gameData;
       if (pSVar22[0x31] == (ShipConfiguration)0x0) {
         pbVar23 = (std::string *)(pSVar22 + 0x18);

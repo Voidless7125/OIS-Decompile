@@ -291,7 +291,7 @@ void UI_SelectedObjectSummary::specialDataCheckFunction(float param_1)
           // [seh] local_8._0_1_ = 2;
           pFVar7 = ghidra::any_singleton();
           // [seh] local_8._0_1_ = 0;
-          pFVar8 = (pFVar7)->getFactionForID();
+          pFVar8 = (pFVar7)->getFactionForID(*(std::string *)(&stack0xffffff00));
           if (0 < (int)uVar18) {
             ghidra::str::append((std::string *)local_2c,"`2,",3);
           }
@@ -379,7 +379,7 @@ LAB_00582dea:
             // [seh] local_8._0_1_ = 4;
             pFVar7 = ghidra::any_singleton();
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
-            pFVar8 = (pFVar7)->getFactionForID();
+            pFVar8 = (pFVar7)->getFactionForID(*(std::string *)(&stack0xffffff00));
             if (0 < (int)uVar18) {
               ghidra::str::append((std::string *)local_2c,"`2,",3);
             }

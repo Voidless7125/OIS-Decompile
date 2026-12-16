@@ -7,9 +7,9 @@
 class EmailManager {
 public:
     void resetState();
-    Email * getEmail(char * param_2);
-    EmailDraftSet * getDraftSet(char * param_2);
-    void markEmailSent(char * param_2);
+    Email * getEmail(std::string param_1);
+    EmailDraftSet * getDraftSet(std::string param_1);
+    void markEmailSent(std::string param_1);
     void sendEmail(CommsData * param_1, Email * param_2);
     void getEmailStateText();
     void runLogic(CommsData * param_1, float param_2, bool param_3);

@@ -198,7 +198,7 @@ LAB_0042fead:
           // [seh] local_8 = 0;
           pFVar4 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          bVar1 = (pFVar4)->flagSet();
+          bVar1 = (pFVar4)->flagSet(*(std::string *)(local_84));
           if (!bVar1) goto LAB_0042fd14;
         }
         else {
@@ -206,7 +206,7 @@ LAB_0042fead:
           // [seh] local_8 = 1;
           pFVar4 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          bVar1 = (pFVar4)->flagSet();
+          bVar1 = (pFVar4)->flagSet(*(std::string *)(local_84));
           if (bVar1) goto LAB_0042fd14;
         }
       }

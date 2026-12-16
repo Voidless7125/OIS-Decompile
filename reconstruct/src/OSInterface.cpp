@@ -50,9 +50,10 @@ void OSInterface::initialiseOSFunctions()
 
 
 // Ghidra: void __cdecl OSInterface::getSoundLocationForAsset(char *param_1)
-void OSInterface::getSoundLocationForAsset(char * param_1)
+std::string * OSInterface::getSoundLocationForAsset(std::string hg_pdb_p0)
 
 {
+  char * param_1 = {};  // [pdb-shim] old param
   char *pcVar1;
   std::string *in_ECX;
   nothrow_t *pnVar2;
@@ -94,9 +95,10 @@ void OSInterface::getSoundLocationForAsset(char * param_1)
 
 
 // Ghidra: void __cdecl OSInterface::getLocationForAsset(char *param_1)
-void OSInterface::getLocationForAsset(char * param_1)
+std::string * OSInterface::getLocationForAsset(std::string hg_pdb_p0)
 
 {
+  char * param_1 = {};  // [pdb-shim] old param
   char *pcVar1;
   std::string *in_ECX;
   nothrow_t *pnVar2;
@@ -190,7 +192,7 @@ uchar * OSInterface::getDataFromFile(std::string * param_1)
   }
   else {
     ghidra::str::ctor(abStack_b4,(std::string *)&param_1);
-    pwVar2 = (word *)getLocationForAsset();
+    pwVar2 = (word *)getLocationForAsset(*(std::string *)(abStack_b4));
     if ((word *)&local_3c != pwVar2) {
       // [mislabelled-dtor] word::~word((word *)&local_3c);
       local_3c = *(char ****)pwVar2;
@@ -448,9 +450,10 @@ void OSInterface::getSaveDirectory()
 
 
 // Ghidra: void __cdecl OSInterface::listFiles(void *param_1)
-void OSInterface::listFiles(void * param_1)
+std::vector<std::string> * OSInterface::listFiles(std::string hg_pdb_p0)
 
 {
+  void * param_1 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_;
   bool bVar1;

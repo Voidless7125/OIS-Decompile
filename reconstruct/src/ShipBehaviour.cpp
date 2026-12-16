@@ -989,7 +989,7 @@ LAB_00503bb2:
         // [seh] local_8 = 0;
         pFVar10 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        bVar5 = (pFVar10)->flagSet();
+        bVar5 = (pFVar10)->flagSet(*(std::string *)(abStack_44));
         if (bVar5) {
           ghidra::str::ctor((std::string *)&stack0xffffffb8,pbVar1);
           // [seh] local_8 = 1;
@@ -1931,7 +1931,7 @@ LAB_005051a1:
             // [seh] local_8 = 0;
             pFVar8 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            bVar4 = (pFVar8)->flagSet();
+            bVar4 = (pFVar8)->flagSet(*(std::string *)(abStack_88));
             if (!bVar4) goto LAB_00505531;
             iVar6 = *(int *)((char *)this_ + 0x124);
           }
@@ -1942,7 +1942,7 @@ LAB_005051a1:
             // [seh] local_8 = 1;
             pFVar8 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            bVar4 = (pFVar8)->flagSet();
+            bVar4 = (pFVar8)->flagSet(*(std::string *)(abStack_88));
             if (bVar4) goto LAB_00505531;
           }
           pGVar2 = g_gameData;
@@ -1980,7 +1980,7 @@ LAB_00505531:
             // [seh] local_8 = 3;
             pFVar8 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            bVar4 = (pFVar8)->flagSet();
+            bVar4 = (pFVar8)->flagSet(*(std::string *)(abStack_88));
             if (bVar4) {
               abStack_88[0] = (std::string)0x0;
               ghidra::str::assign(abStack_88,"Cancelled attack on player.",0x1b);
@@ -2437,7 +2437,7 @@ LAB_00505f77:
           // [seh] local_8._0_1_ = 8;
           pFVar9 = ghidra::any_singleton();
           // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-          bVar7 = (pFVar9)->flagSet();
+          bVar7 = (pFVar9)->flagSet(*(std::string *)(local_94));
         }
         else {
           local_48 = (ShipBehaviour *)local_94;
@@ -2446,7 +2446,7 @@ LAB_00505f77:
           // [seh] local_8._0_1_ = 7;
           pFVar9 = ghidra::any_singleton();
           // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-          bVar7 = (pFVar9)->flagSet();
+          bVar7 = (pFVar9)->flagSet(*(std::string *)(local_94));
           bVar7 = !bVar7;
         }
         pDVar21 = (Destination *)(local_54 + 0x10c);

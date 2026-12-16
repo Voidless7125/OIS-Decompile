@@ -1871,7 +1871,7 @@ LAB_004bdd46:
           local_14._0_1_ = 1;
           pNVar10 = ghidra::any_singleton();
           local_14 = (uint)local_14._1_3_ << 8;
-          (pNVar10)->addRego();
+          (pNVar10)->addRego(*(std::string *)(&uStack_b4));
           pNVar10 = ghidra::any_singleton();
           this_ = *(std::string **)(pNVar10 + 0x88);
           if (*(std::string **)(pNVar10 + 0x8c) == this_) {

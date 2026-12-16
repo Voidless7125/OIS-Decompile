@@ -45,7 +45,7 @@ void AIFollow::recalculateLogic()
       // [seh] local_8 = 0;
       pFVar6 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      bVar4 = (pFVar6)->flagSet();
+      bVar4 = (pFVar6)->flagSet(*(std::string *)(abStack_70));
       pGVar3 = g_gameData;
       if (bVar4) {
         *(undefined4 *)((char *)this + 0x20) = 0x40000000;
@@ -63,13 +63,13 @@ void AIFollow::recalculateLogic()
       // [seh] local_8._0_1_ = 3;
       pFVar6 = ghidra::any_singleton();
       // [seh] local_8._0_1_ = 2;
-      bVar4 = (pFVar6)->flagSet();
+      bVar4 = (pFVar6)->flagSet(*(std::string *)(abStack_70));
       if (bVar4) {
         ghidra::str::ctor(abStack_70,(std::string *)local_2c);
         // [seh] local_8._0_1_ = 4;
         pFVar6 = ghidra::any_singleton();
         // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-        bVar4 = (pFVar6)->flagSet();
+        bVar4 = (pFVar6)->flagSet(*(std::string *)(abStack_70));
         if (!bVar4) {
           if ((std::string *)((char *)this + 0x48) != (std::string *)local_2c) {
             pbVar7 = (std::string *)local_2c;
@@ -148,7 +148,7 @@ LAB_004fcc03:
     // [seh] local_8 = 0;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    bVar3 = (pFVar5)->flagSet();
+    bVar3 = (pFVar5)->flagSet(*(std::string *)(local_38));
     if (!bVar3) goto LAB_004fcc50;
   }
   else {
@@ -234,7 +234,7 @@ void AIFollow::enterState()
     // [seh] local_8._0_1_ = 2;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-    bVar4 = (pFVar5)->flagSet();
+    bVar4 = (pFVar5)->flagSet(*(std::string *)(abStack_74));
     if (bVar4) {
       *(undefined2 *)((char *)this + 0x40) = 1;
       iVar2 = *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x124);

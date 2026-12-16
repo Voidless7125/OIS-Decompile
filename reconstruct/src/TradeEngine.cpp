@@ -3448,7 +3448,7 @@ LAB_0048a3d1:
     if (param_1 != (TextEngine *)0x0) {
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff60,(std::string *)local_30);
-      (param_1)->addLine();
+      (param_1)->addLine(*(std::string *)(&stack0xffffff60));
     }
 LAB_0048a3ab:
     if (0xf < local_1c) {
@@ -3656,7 +3656,7 @@ bool TradeEngine::currentBlackMarketPurchaseValid(TextEngine * param_1)
     // [seh] local_8 = 1;
     if (param_1 != (TextEngine *)0x0) {
       ghidra::str::ctor((std::string *)&pcStack_88,(std::string *)local_30);
-      (param_1)->addLine();
+      (param_1)->addLine(*(std::string *)(&pcStack_88));
     }
   }
   if (0xf < local_1c) {
@@ -3720,7 +3720,7 @@ bool TradeEngine::currentComponentPurchaseValid(TextEngine * param_1)
         if (param_1 != (TextEngine *)0x0) {
           local_68[0] = (std::string)0x0;
           ghidra::str::assign(local_68,"`$Error:`3 Invalid component.",0x1d);
-          (param_1)->addLine();
+          (param_1)->addLine(*(std::string *)(local_68));
         }
         ghidra::str::assign
                   ((std::string *)((char *)this + 0x54),"`$Error:`3 Invalid component.",0x1d);
@@ -3731,7 +3731,7 @@ bool TradeEngine::currentComponentPurchaseValid(TextEngine * param_1)
           if (param_1 != (TextEngine *)0x0) {
             local_68[0] = (std::string)0x0;
             ghidra::str::assign(local_68,"`$Error:`3 No room in hold for component.",0x29);
-            (param_1)->addLine();
+            (param_1)->addLine(*(std::string *)(local_68));
           }
           ghidra::str::assign
                     ((std::string *)((char *)this + 0x54),"`$Error:`3 No room in hold for component.",
@@ -3742,7 +3742,7 @@ bool TradeEngine::currentComponentPurchaseValid(TextEngine * param_1)
           if (param_1 != (TextEngine *)0x0) {
             local_68[0] = (std::string)0x0;
             ghidra::str::assign(local_68,"`$Error:`3 cannot afford this component.",0x28);
-            (param_1)->addLine();
+            (param_1)->addLine(*(std::string *)(local_68));
           }
           ghidra::str::assign
                     ((std::string *)((char *)this + 0x54),"`$Error:`3 cannot afford this component.",0x28
@@ -3777,7 +3777,7 @@ bool TradeEngine::currentComponentPurchaseValid(TextEngine * param_1)
           // [seh] local_8 = 0;
           if (param_1 != (TextEngine *)0x0) {
             ghidra::str::ctor(local_68,(std::string *)local_30);
-            (param_1)->addLine();
+            (param_1)->addLine(*(std::string *)(local_68));
           }
           if (0xf < local_1c) {
             pnVar9 = (nothrow_t *)(local_1c + 1);
@@ -4075,7 +4075,7 @@ LAB_0048b37b:
       ghidra::lib::basic_string__operator_x3d((std::string *)((char *)this + 0x3c),(std::string *)local_30);
       if (param_1 != (TextEngine *)0x0) {
         ghidra::str::ctor(local_90,(std::string *)local_30);
-        (param_1)->addLine();
+        (param_1)->addLine(*(std::string *)(local_90));
       }
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_1c) {
@@ -4265,7 +4265,7 @@ bool TradeEngine::currentBlackMarketSaleValid(TextEngine * param_1)
           ;
           if (param_1 != (TextEngine *)0x0) {
             ghidra::str::ctor(abStack_80,(std::string *)local_30);
-            (param_1)->addLine();
+            (param_1)->addLine(*(std::string *)(abStack_80));
           }
           if (0xf < local_1c) {
             pnVar9 = (nothrow_t *)(local_1c + 1);
@@ -5714,7 +5714,7 @@ void TradeEngine::performCommodityTrade(TextEngine * param_1)
       ghidra::str::assign
                 ((std::string *)&local_94,"`^Error: unable to put cargo in hold. Cancelling.",
                  0x31);
-      (param_1)->addLine();
+      (param_1)->addLine(*(std::string *)(&local_94));
     }
   }
   else {
@@ -5901,7 +5901,7 @@ void TradeEngine::performBlackMarketTrade(TextEngine * param_1)
           ghidra::str::assign
                     ((std::string *)&local_60,"`^Error: unable to put cargo in hold. Cancelling."
                      ,0x31);
-          (param_1)->addLine();
+          (param_1)->addLine(*(std::string *)(&local_60));
           // [cookie] __security_check_cookie(local_c ^ (uint)&stack0xfffffffc);
           return;
         }
@@ -6000,7 +6000,7 @@ void TradeEngine::performBlackMarketTrade(TextEngine * param_1)
       ghidra::str::assign
                 ((std::string *)&local_60,"`^Error: unable to put cargo in hold. Cancelling.",
                  0x31);
-      (param_1)->addLine();
+      (param_1)->addLine(*(std::string *)(&local_60));
     }
   }
   else {
@@ -7023,7 +7023,7 @@ void TradeEngine::populateCommerceMenu(ghidra::vector * param_1)
         *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       // [seh] local_8 = 0xffffffff;
-      bVar3 = (*(Faction **)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar10 * 4))->officeAtLocation();
+      bVar3 = (*(Faction **)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar10 * 4))->officeAtLocation(std::string());
       if (bVar3) break;
 LAB_0048f179:
       uVar10 = uVar10 + 1;
@@ -7144,7 +7144,7 @@ void TradeEngine::populateCompanies(ghidra::vector * param_1)
       *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
     local_14 = 0xffffffff;
-    bVar2 = (*(Faction **)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar8 * 4))->officeAtLocation();
+    bVar2 = (*(Faction **)(*(int *)(char *)ghidra::Singleton<void>::instance + uVar8 * 4))->officeAtLocation(std::string());
     if (bVar2) {
       local_2c = 0;
       uStack_28 = 0xf;
@@ -7975,7 +7975,7 @@ LAB_00490857:
         // [seh] local_8._0_1_ = 0xd;
         pFVar6 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 0;
-        bVar3 = (*(Faction **)(*(int *)pFVar6 + uVar13 * 4))->officeAtLocation();
+        bVar3 = (*(Faction **)(*(int *)pFVar6 + uVar13 * 4))->officeAtLocation(*(std::string *)(&uStack_7c));
         if (bVar3) {
           pFVar6 = ghidra::any_singleton();
           if (*(char *)(*(int *)(*(int *)pFVar6 + uVar13 * 4) + 0xe0) == '\0') {
@@ -8006,7 +8006,7 @@ LAB_00490857:
     // [seh] local_8._0_1_ = 1;
     pFVar6 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (pFVar6)->getFactionForID();
+    (pFVar6)->getFactionForID(*(std::string *)(&uStack_7c));
     ghidra::str::append((std::string *)&local_44,"`!CARGO CONTRACT\n",0x11);
     if (bVar1) {
       ghidra::str::append((std::string *)&local_44,"`%** Accepted **\n\n",0x12);
@@ -14404,7 +14404,7 @@ void TradeEngine::populatePassengers(ghidra::vector * param_1)
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0xff;
     // [seh] local_8._1_3_ = 0xffffff;
-    bVar3 = (pFVar5)->flagSet();
+    bVar3 = (pFVar5)->flagSet(*(std::string *)(&local_140));
     if (!bVar3) {
       uVar12 = 0;
       iVar10 = *(int *)(iVar1 + 0x408);
@@ -14605,7 +14605,7 @@ bool TradeEngine::checkPassengers(ghidra::vector * param_1)
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0xff;
     // [seh] local_8._1_3_ = 0xffffff;
-    bVar1 = (pFVar4)->flagSet();
+    bVar1 = (pFVar4)->flagSet(*(std::string *)(local_80));
     if (!bVar1) {
       iVar10 = *(int *)(iVar7 + 0x408);
       iVar7 = *(int *)(iVar7 + 0x40c) - iVar10 >> 2;

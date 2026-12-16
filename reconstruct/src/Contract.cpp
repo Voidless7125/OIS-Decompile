@@ -294,7 +294,7 @@ LAB_00482f1c:
     local_14 = 10;
     pFVar6 = ghidra::any_singleton();
     local_14 = 0;
-    pFVar7 = (pFVar6)->getFactionForID();
+    pFVar7 = (pFVar6)->getFactionForID(*(std::string *)(abStack_9c));
     if (pFVar7 == (Faction *)0x0) {
       ghidra::str::append((std::string *)&local_54,"Error: unknown faction.",0x17);
     }

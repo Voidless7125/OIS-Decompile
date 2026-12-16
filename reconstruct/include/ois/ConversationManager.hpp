@@ -13,7 +13,7 @@ public:
     void addConversationOptionAction(void * param_2);
     void addConversationElementAction(void * param_2);
     Conversation * getConversation(int param_2, char param_3, char * param_4);
-    int hasConversationToForce(char * param_2);
+    int hasConversationToForce(std::string param_1);
     void keyHit(KeyCode param_1);
     void performElementActions(ConversationElement * param_1);
 };

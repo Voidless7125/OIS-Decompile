@@ -773,9 +773,10 @@ LAB_004391fc:
 
 
 // Ghidra: int __thiscall ConversationManager::hasConversationToForce(ConversationManager *this,char *param_2)
-int ConversationManager::hasConversationToForce(char * param_2)
+int ConversationManager::hasConversationToForce(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;

@@ -147,7 +147,7 @@ void ShipMechanics::itemiseHullRepairCost(Ship * param_1, TextEngine * param_2)
   (param_2)->addBlankLine();
   if (iVar4 == 0) {
     ghidra::str::assign((std::string *)&stack0xffffffd0,"`0** ship undamaged **",0x16);
-    (param_2)->addLine();
+    (param_2)->addLine(*(std::string *)(&stack0xffffffd0));
     return;
   }
   (this_01)->addLinef((char *)param_2);

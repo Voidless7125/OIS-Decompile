@@ -281,7 +281,7 @@ void UI_ComponentStorage::render()
   *(int *)((char *)this + 0x440) = *(int *)((char *)this + 0x2a4) / 0x28;
   uStack_78 = 0x566d11;
   ghidra::str::assign((std::string *)&stack0xffffff94,"invmode",7);
-  bVar4 = ((Widget *)((char *)this + 0x290))->getOptionAsBool();
+  bVar4 = ((Widget *)((char *)this + 0x290))->getOptionAsBool(*(std::string *)(&stack0xffffff94));
   uVar8 = **(uint **)((char *)this + 0x438);
   uVar9 = uVar8;
   if ((!bVar4) && (uVar9 = local_1c, 99 < (int)uVar8)) {
@@ -464,7 +464,7 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
     }
     abStack_3c[0] = (std::string)0x0;
     ghidra::str::assign(abStack_3c,"invmode",7);
-    bVar2 = ((Widget *)((char *)this + 0x290))->getOptionAsBool();
+    bVar2 = ((Widget *)((char *)this + 0x290))->getOptionAsBool(*(std::string *)(abStack_3c));
     if (bVar2) {
       if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         uStack_38 = 0x567282;

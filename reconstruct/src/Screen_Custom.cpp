@@ -1188,7 +1188,7 @@ ScreenElement * Screen_Custom::renderComponentStorage(Widget * param_1)
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
   local_48 = local_48 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_48,"invmode",7);
-  bVar4 = (pWVar3)->getOptionAsBool();
+  bVar4 = (pWVar3)->getOptionAsBool(*(std::string *)(&local_48));
   if (bVar4) {
     iVar5 = *(int *)(g_gameData + 0xd0) + 0x1d4;
   }
@@ -1200,7 +1200,7 @@ ScreenElement * Screen_Custom::renderComponentStorage(Widget * param_1)
   ((byte *)(this_00))[0x284] = 1;
   local_48 = local_48 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_48,"nodrag",6);
-  bVar4 = (pWVar3)->getOptionAsBool();
+  bVar4 = (pWVar3)->getOptionAsBool(*(std::string *)(&local_48));
   if (!bVar4) {
     *(undefined4 *)(this_00 + 0x41c) = 100;
   }
@@ -2439,7 +2439,7 @@ ScreenElement * Screen_Custom::renderTextBox(Widget * param_1)
   *(undefined4 *)(this_00 + 0x448) = 0;
   local_48 = local_48 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_48,"nolosefocus",0xb);
-  bVar5 = ((Widget *)(this_00 + 0x290))->getOptionAsBool();
+  bVar5 = ((Widget *)(this_00 + 0x290))->getOptionAsBool(*(std::string *)(&local_48));
   if (bVar5) {
     ((byte *)(this_00))[0x434] = 1;
   }

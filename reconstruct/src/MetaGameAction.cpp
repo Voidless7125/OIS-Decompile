@@ -205,7 +205,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
               pSVar11 = Singleton<Stats>::getInstance();
               // [seh] local_8 = 6;
             }
-            bVar4 = (pSVar11)->hasCustomStat();
+            bVar4 = (pSVar11)->hasCustomStat(*(std::string *)(abStack_50));
             if (!bVar4) {
               uStack_48 = 0x4a3f8d;
               debugPrint("ERROR","Invalid stat \'%s\'");
@@ -356,7 +356,7 @@ void MetaGameAction::perform()
     // [seh] local_8 = 2;
     pFVar8 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    this_00 = (pFVar8)->getFactionForID();
+    this_00 = (pFVar8)->getFactionForID(*(std::string *)(&stack0xffffff8c));
     if (this_00 == (Faction *)0x0) {
       debugPrint("WORLD","Invalid faction \'%s\'");
       bVar6 = cc_assert_script_compatible("Invalid faction.");
@@ -559,7 +559,7 @@ LAB_004a457c:
       // [seh] local_8 = 6;
       pSVar13 = Singleton<Stats>::getInstance();
       // [seh] local_8 = 0xffffffff;
-      (pSVar13)->getCustomStat();
+      (pSVar13)->getCustomStat(*(std::string *)(&stack0xffffff8c));
       debugPrint("GAME","Changed stat %s by %d, amount now %d.");
       // [seh] ExceptionList = local_10;
       return;

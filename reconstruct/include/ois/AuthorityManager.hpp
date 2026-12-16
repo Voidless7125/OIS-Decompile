@@ -6,7 +6,7 @@
 
 class AuthorityManager {
 public:
-    bool shipHasBeenScanned(void * param_2);
-    void haveScannedShip(void * param_2);
+    bool shipHasBeenScanned(std::string param_1);
+    void haveScannedShip(std::string param_1);
     void reportBelligerant(char param_2, void * param_3);
 };

@@ -79,7 +79,7 @@ UI_TextField::UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * p
   *(int *)((char *)this + 0x490) = *(int *)(param_2 + 0x10) + -0x1a;
   local_70[0] = (std::string)0x0;
   ghidra::str::assign(local_70,"sticktobottom",0xd);
-  bVar1 = (param_2)->getOptionAsBool();
+  bVar1 = (param_2)->getOptionAsBool(*(std::string *)(local_70));
   if (bVar1) {
     *(undefined2 *)((char *)this + 0x428) = 0x101;
   }

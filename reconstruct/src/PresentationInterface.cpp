@@ -1212,7 +1212,7 @@ LAB_0052f250:
             // [seh] local_8 = 0;
             pCVar17 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            iVar18 = (pCVar17)->hasConversationToForce();
+            iVar18 = (pCVar17)->hasConversationToForce(*(std::string *)(&stack0xffffffc0));
             if (iVar18 != -1) {
               ghidra::str::assign
                         ((std::string *)
@@ -4815,7 +4815,7 @@ bool PresentationInterface::hasForcedConversationPending()
         // [seh] local_8 = 0;
         pCVar1 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        iVar2 = (pCVar1)->hasConversationToForce();
+        iVar2 = (pCVar1)->hasConversationToForce(*(std::string *)(abStack_3c));
         if (iVar2 != -1) {
           // [seh] ExceptionList = local_10;
           return true;

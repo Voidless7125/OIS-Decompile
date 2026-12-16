@@ -7,7 +7,7 @@
 class ContractManager {
 public:
     ContractClass * getRandomContractClassForLocation(undefined4 param_1_00, uint param_1, int param_3, int param_4, undefined4 param_5, void * param_6);
-    ContractClass * getContractClassForIdentifier(undefined4 param_1, char * param_2);
+    static ContractClass * getContractClassForIdentifier(std::string param_1);
     Contract * generateContract();
     static int m_contractNumber;  // data symbol used as ContractManager::m_contractNumber
 };

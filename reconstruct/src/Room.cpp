@@ -324,7 +324,7 @@ LAB_00536c84:
           // [seh] local_8 = 0;
           pFVar6 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          bVar4 = (pFVar6)->flagSet();
+          bVar4 = (pFVar6)->flagSet(*(std::string *)(local_58));
           goto LAB_00536d67;
         }
       }

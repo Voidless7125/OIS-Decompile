@@ -1558,10 +1558,10 @@ LAB_004c9b7d:
           local_14 = 9;
           pNVar14 = ghidra::any_singleton();
           local_14 = CONCAT31(uStack_13,5);
-          (pNVar14)->addRego();
+          (pNVar14)->addRego(*(std::string *)(&stack0xfffffedc));
           ghidra::str::ctor
                     ((std::string *)&stack0xfffffedc,(std::string *)local_9c);
-          ((Ship *)local_c4)->addModulesWithConfig();
+          ((Ship *)local_c4)->addModulesWithConfig(*(std::string *)(&stack0xfffffedc));
           if ((std::string *)(local_c4 + 0x98) != (std::string *)local_54) {
             pbVar15 = (std::string *)local_54;
             if (0xf < local_40) {

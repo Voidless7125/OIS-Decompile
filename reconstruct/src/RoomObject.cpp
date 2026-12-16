@@ -1049,7 +1049,7 @@ LAB_0053b700:
       if (!bVar6) {
         ghidra::str::ctor
                   ((std::string *)&uStack_108,(std::string *)((char *)this + 0x58));
-        pCVar20 = (ShipData::currentlyBoardedShip)->getConsoleDamage();
+        pCVar20 = (ShipData::currentlyBoardedShip)->getConsoleDamage(*(std::string *)(&uStack_108));
         if ((pCVar20 != (ConsoleDamage *)0x0) && (*(int *)(pCVar20 + 0x24) != 0)) {
           local_b8 = (float)*(int *)(pCVar20 + 0x24) + local_b8;
           (**(code **)(**(int **)((char *)this + 0x3dc) + 0xc4))();
@@ -3226,9 +3226,10 @@ void RoomObject::addTextureElement(undefined4 param_2, undefined4 * param_3)
 
 
 // Ghidra: Sprite * __thiscall RoomObject::getTextureElement(RoomObject *this,char *param_2)
-Sprite * RoomObject::getTextureElement(char * param_2)
+cocos2d::Sprite * RoomObject::getTextureElement(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;

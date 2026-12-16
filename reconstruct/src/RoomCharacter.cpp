@@ -973,7 +973,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
           }
         }
         ghidra::str::ctor(abStack_80,(std::string *)local_30);
-        pSVar4 = (param_1)->getTextureElement();
+        pSVar4 = (param_1)->getTextureElement(*(std::string *)(abStack_80));
         ghidra::str::ctor(abStack_80,(std::string *)local_48);
         // [seh] local_8._0_1_ = 3;
         (**(code **)(*(int *)(pSVar4 + 0x278) + 0xc))();
@@ -1235,7 +1235,7 @@ void RoomCharacter::setTextures(RoomObject * param_1)
         }
       }
       ghidra::str::ctor(abStack_90,(std::string *)local_30);
-      pSVar6 = (pRVar14)->getTextureElement();
+      pSVar6 = (pRVar14)->getTextureElement(*(std::string *)(abStack_90));
       local_4c = abStack_90;
       ghidra::str::ctor(abStack_90,(std::string *)local_48);
       // [seh] local_8._0_1_ = 2;

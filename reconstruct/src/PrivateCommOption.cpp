@@ -41,7 +41,7 @@ PrivateCommOption::PrivateCommOption(undefined4 param_1, undefined4 param_2, voi
   *(undefined4 *)((char *)this + 0xa4) = 0;
   local_8 = CONCAT31(uStack_7,6);
   ghidra::str::ctor(abStack_3c,(std::string *)&stack0x00000024);
-  setExistFunction(this);
+  setExistFunction(*(std::string *)(abStack_3c));
   if (0xf < in_stack_00000020) {
     pnVar2 = (nothrow_t *)(in_stack_00000020 + 1);
     pvVar1 = param_4;
@@ -79,9 +79,10 @@ PrivateCommOption::PrivateCommOption(undefined4 param_1, undefined4 param_2, voi
 
 
 // Ghidra: void __thiscall PrivateCommOption::setActionFunction(PrivateCommOption *this,void *param_2)
-void PrivateCommOption::setActionFunction(void * param_2)
+void PrivateCommOption::setActionFunction(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -146,9 +147,10 @@ void PrivateCommOption::setActionFunction(void * param_2)
 
 
 // Ghidra: void __thiscall PrivateCommOption::setExistFunction(PrivateCommOption *this,void *param_2)
-void PrivateCommOption::setExistFunction(void * param_2)
+void PrivateCommOption::setExistFunction(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;

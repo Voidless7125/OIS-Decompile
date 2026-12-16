@@ -901,7 +901,7 @@ void SaveHandler::loadGame()
     ghidra::str::ctor
               ((std::string *)&stack0xffffff40,
                (std::string *)(*(int *)(this + *(int *)(pGVar2 + 0x74) * 4) + 0x94));
-    ((DateTime *)(g_gameLogic + 0x17c))->setFromString();
+    ((DateTime *)(g_gameLogic + 0x17c))->setFromString(*(std::string *)(&stack0xffffff40));
     debugPrint("SAVEHANDLER","Save game version %d (OiS Version %s) located in file %s...");
     switch(local_90._Placeholder) {
     case (void *)0x6:

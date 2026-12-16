@@ -373,7 +373,7 @@ void V9::loadEmails(_iobuf * param_1)
         local_58 = (EmailInstance *)pEVar6;
       }
       local_14 = 0xffffffff;
-      (pEVar6)->markEmailSent();
+      (pEVar6)->markEmailSent(std::string());
       debugPrint("SAVEHANDLER"," - Loaded: \'%s\'");
       local_64 = local_64 + 1;
     } while ((int)local_64 < local_5c);
@@ -631,7 +631,7 @@ void V9::loadEmails(_iobuf * param_1)
       }
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff6c,(std::string *)local_3c);
-      pAVar9 = (*(ComputerSystem **)(g_gameLogic + 0xc))->getArticle();
+      pAVar9 = (*(ComputerSystem **)(g_gameLogic + 0xc))->getArticle(*(std::string *)(&stack0xffffff6c));
       if (pAVar9 == (Article *)0x0) {
         pcVar15 = "Invalid article \'%s\' to download, ignoring.";
       }
@@ -687,7 +687,7 @@ void V9::loadEmails(_iobuf * param_1)
         local_58 = (EmailInstance *)pEVar6;
       }
       local_14 = CONCAT31(local_14._1_3_,4);
-      pEVar10 = (pEVar6)->getEmail();
+      pEVar10 = (pEVar6)->getEmail(std::string());
       if (pEVar10 == (Email *)0x0) {
         pcVar16 = "ERROR: invalid email \'%s\' loaded";
         pcVar15 = "ERROR";
@@ -748,7 +748,7 @@ void V9::loadEmails(_iobuf * param_1)
       local_58 = (EmailInstance *)pEVar6;
     }
     local_14 = CONCAT31(local_14._1_3_,6);
-    pEVar10 = (pEVar6)->getEmail();
+    pEVar10 = (pEVar6)->getEmail(std::string());
     if (pEVar10 == (Email *)0x0) {
       debugPrint("ERROR","ERROR: invalid email \'%s\' loaded");
     }

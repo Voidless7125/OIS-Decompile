@@ -7,8 +7,8 @@
 class PrivateCommOption {
 public:
     PrivateCommOption(undefined4 param_1, undefined4 param_2, void * param_4);
-    void setActionFunction(void * param_2);
-    void setExistFunction(void * param_2);
+    void setActionFunction(std::string param_1);
+    void setExistFunction(std::string param_1);
     ~PrivateCommOption();
     PrivateCommOption(PrivateCommOption * param_1);
     PrivateCommOption() {}

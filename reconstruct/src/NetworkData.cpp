@@ -940,9 +940,11 @@ void NetworkData::sendLog(RakNetGUID param_1, LogLine * param_2)
 
 
 // Ghidra: void __thiscall NetworkData::sendChatLineToServer(undefined4 param_1,undefined4 *param_2)
-void NetworkData::sendChatLineToServer(undefined4 param_1, undefined4 * param_2)
+void NetworkData::sendChatLineToServer(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff10[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
@@ -2304,7 +2306,7 @@ LAB_0041f35a:
           if (*(int *)(iVar3 + 0xe8) == 0) {
             ghidra::str::ctor
                       ((std::string *)&uStack_8c,(std::string *)(iVar3 + 0x1c));
-            bVar6 = (pNVar8)->shipHasConnectedClient();
+            bVar6 = (pNVar8)->shipHasConnectedClient(*(std::string *)(&uStack_8c));
             if (bVar6) goto LAB_0041f4b8;
             ppvVar9 = (void **)(iVar3 + 0x1c);
             if (&local_2c != ppvVar9) {
@@ -2524,7 +2526,7 @@ void NetworkData::unpackReceiveMessageFromServer(Packet_SendMessage * param_1)
   // [seh] local_8._0_1_ = 3;
   pNVar5 = ghidra::any_singleton();
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  (pNVar5)->addChatLogItem();
+  (pNVar5)->addChatLogItem(*(std::string *)(abStack_8c));
   if (OISConfiguration::multiDebug != false) {
     uStack_88 = 0x41f9ea;
     debugPrint("NETWORK","Received chat line from \'%s\': %s");

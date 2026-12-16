@@ -39,7 +39,7 @@ public:
     void runLogic(float param_1);
     void clearTextureElements();
     void addTextureElement(undefined4 param_2, undefined4 * param_3);
-    Sprite * getTextureElement(char * param_2);
+    cocos2d::Sprite * getTextureElement(std::string param_1);
     void unsetCharacter();
     void setCharacter(int param_2, void * param_3);
 };

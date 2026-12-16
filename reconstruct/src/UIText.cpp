@@ -1807,9 +1807,10 @@ LAB_0055ff9a:
 
 
 // Ghidra: int __cdecl UIText::getRealWidthWithoutMacros(void *param_1)
-int UIText::getRealWidthWithoutMacros(void * param_1)
+int UIText::getRealWidthWithoutMacros(std::string hg_pdb_p0)
 
 {
+  void * param_1 = {};  // [pdb-shim] old param
   uint *puVar1;
   void *pvVar2;
   int iVar3;
@@ -1890,9 +1891,10 @@ int UIText::getRealWidthWithoutMacros(void * param_1)
 
 
 // Ghidra: void __cdecl UIText::getTextWithoutMacros(undefined4 *param_1)
-void UIText::getTextWithoutMacros(undefined4 * param_1)
+std::string * UIText::getTextWithoutMacros(std::string hg_pdb_p0)
 
 {
+  undefined4 * param_1 = {};  // [pdb-shim] old param
   undefined4 *puVar1;
   std::string *in_ECX;
   undefined4 *puVar2;
@@ -1977,7 +1979,7 @@ int UIText::getActualTextWidth(void * param_1)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_3c,(std::string *)&param_1);
-  iVar1 = getRealWidthWithoutMacros();
+  iVar1 = getRealWidthWithoutMacros(*(std::string *)(abStack_3c));
   if (0xf < in_stack_00000018) {
     pnVar3 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar2 = param_1;

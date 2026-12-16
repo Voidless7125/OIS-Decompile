@@ -476,9 +476,10 @@ Widget::Widget(Widget * param_1)
 
 
 // Ghidra: void __thiscall Widget::unpackExistFunction(Widget *this,void *param_2)
-void Widget::unpackExistFunction(void * param_2)
+void Widget::unpackExistFunction(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined1 *puVar1;
   ghidra::lib::function_t *pfVar2;
@@ -710,9 +711,10 @@ LAB_005592b4:
 
 
 // Ghidra: bool __thiscall Widget::getOptionAsBool(Widget *this,void *param_2)
-bool Widget::getOptionAsBool(void * param_2)
+bool Widget::getOptionAsBool(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;

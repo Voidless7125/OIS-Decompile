@@ -213,7 +213,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b36c;
     ghidra::str::assign(local_70,"showtext",8);
-    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool();
+    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool(*(std::string *)(local_70));
     ((char *)this_)[0x454] = UVar6;
   }
   local_70[0] = (std::string)0x0;
@@ -224,7 +224,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b3c8;
     ghidra::str::assign(local_70,"centreicon",10);
-    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool();
+    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool(*(std::string *)(local_70));
     ((char *)this_)[0x459] = UVar6;
   }
   local_70[0] = (std::string)0x0;
@@ -235,7 +235,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b424;
     ghidra::str::assign(local_70,"centretext",10);
-    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool();
+    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool(*(std::string *)(local_70));
     ((char *)this_)[0x456] = UVar6;
   }
   local_70[0] = (std::string)0x0;
@@ -246,7 +246,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b480;
     ghidra::str::assign(local_70,"bottomcentretext",0x10);
-    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool();
+    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool(*(std::string *)(local_70));
     ((char *)this_)[0x455] = UVar6;
   }
   local_70[0] = (std::string)0x0;
@@ -257,7 +257,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
     local_70[0] = (std::string)0x0;
     uStack_7c = 0x56b4dc;
     ghidra::str::assign(local_70,"honourshipcolours",0x11);
-    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool();
+    UVar6 = (UI_IconTray)(pWVar1)->getOptionAsBool(*(std::string *)(local_70));
     ((char *)this_)[0x458] = UVar6;
   }
   local_70[0] = (std::string)0x0;
@@ -275,7 +275,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
   local_70[0] = (std::string)0x0;
   uStack_7c = 0x56b57f;
   ghidra::str::assign(local_70,"noscroll",8);
-  bVar5 = (pWVar1)->getOptionAsBool();
+  bVar5 = (pWVar1)->getOptionAsBool(*(std::string *)(local_70));
   if (bVar5) {
     *(undefined4 *)((char *)this_ + 0x434) = *(undefined4 *)((char *)this_ + 0x2a0);
     *(undefined4 *)((char *)this_ + 0x438) = *(undefined4 *)((char *)this_ + 0x2a4);

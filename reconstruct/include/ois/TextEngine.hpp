@@ -15,11 +15,11 @@ public:
     void renderList();
     void finishShowingList(bool param_1);
     void render();
-    bool lineIsNull(undefined4 param_1, undefined4 * param_2);
-    bool lineEndsWithSpace(undefined4 param_1, undefined4 * param_2);
+    bool lineIsNull(std::string param_1);
+    bool lineEndsWithSpace(std::string param_1);
     void addLineWithWrap(uint param_2, undefined4 * param_3);
     void addBlankLine();
-    void addLine(void * param_2);
+    void addLine(std::string param_1);
     void addLinef(char * param_1, ...);
     void setBottomText(std::string * param_2);
     TextEngine() {}

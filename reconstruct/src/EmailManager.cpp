@@ -46,9 +46,10 @@ void EmailManager::resetState()
 
 
 // Ghidra: Email * __thiscall EmailManager::getEmail(EmailManager *this,char *param_2)
-Email * EmailManager::getEmail(char * param_2)
+Email * EmailManager::getEmail(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -100,9 +101,10 @@ LAB_00439cd2:
 
 
 // Ghidra: EmailDraftSet * __thiscall EmailManager::getDraftSet(EmailManager *this,char *param_2)
-EmailDraftSet * EmailManager::getDraftSet(char * param_2)
+EmailDraftSet * EmailManager::getDraftSet(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -154,9 +156,10 @@ LAB_00439d74:
 
 
 // Ghidra: void __thiscall EmailManager::markEmailSent(EmailManager *this,char *param_2)
-void EmailManager::markEmailSent(char * param_2)
+void EmailManager::markEmailSent(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;

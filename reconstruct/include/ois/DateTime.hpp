@@ -6,7 +6,7 @@
 
 class DateTime {
 public:
-    void setFromString(void * param_2);
+    void setFromString(std::string param_1);
     void parseDate(void * param_2);
     void decrement(int param_1);
 };

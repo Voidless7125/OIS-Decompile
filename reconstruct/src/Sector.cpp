@@ -31,7 +31,7 @@ Faction * Sector::getMainFaction()
     // [seh] local_8 = 0;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    pFVar3 = (pFVar2)->getFactionForID();
+    pFVar3 = (pFVar2)->getFactionForID(*(std::string *)(abStack_34));
     // [seh] ExceptionList = local_10;
     return pFVar3;
   }

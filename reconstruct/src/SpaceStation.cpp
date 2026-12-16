@@ -41,7 +41,7 @@ SpaceStation::SpaceStation(undefined4 param_1, void * param_3)
   // [seh] local_8._0_1_ = 3;
   pFVar1 = ghidra::any_singleton();
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  pFVar2 = (pFVar1)->getFactionForID();
+  pFVar2 = (pFVar1)->getFactionForID(*(std::string *)(local_3c));
   *(Faction **)((char *)this + 0x390) = pFVar2;
   *(undefined4 *)((char *)this + 0x394) = 0x50;
   *(undefined4 *)((char *)this + 0x398) = 0;
@@ -210,9 +210,10 @@ LAB_0051b8d3:
 
 
 // Ghidra: bool __thiscall SpaceStation::shipHasPaidForUse(SpaceStation *this,char *param_2)
-bool SpaceStation::shipHasPaidForUse(char * param_2)
+bool SpaceStation::shipHasPaidForUse(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   uint uVar1;
   char *pcVar2;
   bool bVar3;
@@ -407,7 +408,7 @@ void SpaceStation::regenerateExtras()
                            (std::string *)
                            (*(int *)(*(int *)(*(int *)(*(int *)(local_78 + 0x18) + local_74 * 4) +
                                              0x90) + iVar1) + 0x58));
-                getTagFor(local_7c);
+                getTagFor(*(std::string *)(abStack_cc));
                 local_14 = 0;
                 ghidra::str::ctor
                           ((std::string *)&stack0xffffff30,(std::string *)local_70);
@@ -539,9 +540,11 @@ LAB_0051bf1b:
 
 
 // Ghidra: basic_string<> * __thiscall SpaceStation::getTagFor(SpaceStation *this,basic_string<> *param_2,char *param_3)
-std::string * SpaceStation::getTagFor(std::string * param_2, char * param_3)
+std::string * SpaceStation::getTagFor(std::string hg_pdb_p0)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
   int iVar2;
@@ -828,7 +831,7 @@ void SpaceStation::checkExistState()
       // [seh] local_8 = 0;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      bVar3 = (pFVar4)->flagSet();
+      bVar3 = (pFVar4)->flagSet(*(std::string *)(local_40));
       if (!bVar3) {
         bVar2 = false;
       }
@@ -1058,7 +1061,7 @@ void SpaceStation::populatePassengers()
   // [seh] local_8 = 0;
   pPVar4 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pPVar4)->getValidPassengersForLocation(ppuVar15);
+  (pPVar4)->getValidPassengersForLocation(*(std::string *)(aPStack_64));
   // [seh] local_8 = 1;
   uVar5 = (int)local_38 - (int)local_3c >> 2;
   if (uVar5 == 0) {

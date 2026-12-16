@@ -115,7 +115,7 @@ void AIAttack::runLogic(float param_1)
   if ((float)local_1c <= 120.0) {
     local_60[0] = (std::string)0x0;
     ghidra::str::assign(local_60,"",0);
-    bVar5 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired();
+    bVar5 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired(*(std::string *)(local_60));
     if (!bVar5) {
       pSVar2 = *(Ship **)((char *)this + 0x24);
       bVar5 = (pSVar2)->weaponSpunUp();
@@ -166,7 +166,7 @@ LAB_004fc27d:
       if ((((float)puVar11 != -1.0) && ((float)puVar11 < 70.0)) || (local_11 != '\0')) {
         local_60[0] = (std::string)0x0;
         ghidra::str::assign(local_60,"",0);
-        bVar5 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired();
+        bVar5 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired(*(std::string *)(local_60));
         if (!bVar5) {
           iVar7 = *(int *)(*(int *)((char *)this + 0x24) + 0x44);
           iVar3 = *(int *)(iVar7 + 0x40);

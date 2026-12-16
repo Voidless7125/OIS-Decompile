@@ -345,7 +345,7 @@ void AIPatrol::runLogic(float param_1)
       // [seh] local_8 = 3;
       pFVar6 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      bVar4 = (pFVar6)->flagSet();
+      bVar4 = (pFVar6)->flagSet(*(std::string *)(local_58));
       if (!bVar4) break;
       iVar7 = *(int *)((char *)this + 0x24);
       uVar9 = uVar9 + 1;

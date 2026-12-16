@@ -5,9 +5,10 @@
 
 
 // Ghidra: bool __thiscall AuthorityManager::shipHasBeenScanned(AuthorityManager *this,void *param_2)
-bool AuthorityManager::shipHasBeenScanned(void * param_2)
+bool AuthorityManager::shipHasBeenScanned(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   uint uVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -80,9 +81,10 @@ bool AuthorityManager::shipHasBeenScanned(void * param_2)
 
 
 // Ghidra: void __thiscall AuthorityManager::haveScannedShip(AuthorityManager *this,void *param_2)
-void AuthorityManager::haveScannedShip(void * param_2)
+void AuthorityManager::haveScannedShip(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   float *pfVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

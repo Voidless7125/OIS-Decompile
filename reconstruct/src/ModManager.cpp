@@ -65,7 +65,7 @@ LAB_00418614:
     operator_delete(pvVar7,pnVar8);
   }
   OSInterface::getModDirectory();
-  getFolders();
+  getFolders(std::string());
   // [seh] local_8 = 1;
   OSInterface::getModDirectory();
   // [seh] local_8._0_1_ = 2;
@@ -78,7 +78,7 @@ LAB_00418614:
       // [seh] local_8._0_1_ = 3;
       debugPrint("GAME","Checking folder: %s");
       ghidra::str::ctor(abStack_b0,(std::string *)local_2c);
-      local_7c = getModInfo();
+      local_7c = getModInfo(*(std::string *)(abStack_b0));
       if (local_7c == (Mod *)0x0) {
         debugPrint("GAME","Invalid mod: %s");
       }
@@ -179,9 +179,10 @@ code_r0x0041883e:
 
 
 // Ghidra: Mod * __thiscall ModManager::getModInfo(undefined4 param_1,basic_string<> *param_2)
-Mod * ModManager::getModInfo(undefined4 param_1, std::string * param_2)
+Mod * ModManager::getModInfo(std::string hg_pdb_p0)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 uVar1;
   undefined4 uVar2;

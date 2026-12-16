@@ -21,7 +21,7 @@ public:
     void sendUpdateSensorDataAdvanced(RakNetGUID param_1, SensorData * param_2);
     void sendUpdateSensorWaveform(RakNetGUID param_1, SensorData * param_2);
     void sendLog(RakNetGUID param_1, LogLine * param_2);
-    void sendChatLineToServer(undefined4 param_1, undefined4 * param_2);
+    static void sendChatLineToServer(std::string param_1);
     void sendPresentationCommand(RakNetGUID param_1, int param_2, float param_3, float param_4);
     void unpackSetScenario(Packet_SetScenario * param_1);
     void sendChatLineFromServer(undefined4 param_1, void * param_2);

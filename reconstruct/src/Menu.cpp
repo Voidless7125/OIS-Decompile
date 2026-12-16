@@ -308,9 +308,10 @@ void Menu::removeAllItems()
 
 
 // Ghidra: bool __thiscall Menu::triggerValid(undefined4 param_1,void *param_2)
-bool Menu::triggerValid(undefined4 param_1, void * param_2)
+bool Menu::triggerValid(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;

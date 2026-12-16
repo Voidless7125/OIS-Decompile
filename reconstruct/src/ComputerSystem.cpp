@@ -52,7 +52,7 @@ void ComputerSystem::renderArticle(CommsData * param_1, int param_2)
                  (std::string *)(*(int *)(param_1 + 0x14) + param_2 * 0x18));
       // [seh] local_8 = 0;
       ghidra::str::ctor((std::string *)&local_94,(std::string *)local_5c);
-      pAVar1 = getArticle(this);
+      pAVar1 = getArticle(*(std::string *)(&local_94));
       this_00 = (std::string *)((char *)this + 0x44);
       *(Article **)((char *)this + 0x40) = pAVar1;
       *(undefined4 *)((char *)this + 0x54) = 0;
@@ -227,7 +227,7 @@ void ComputerSystem::renderArticle(CommsData * param_1, int param_2)
       ghidra::str::ctor
                 ((std::string *)&local_94,
                  (std::string *)(*(int *)(param_1 + 0x14) + param_2 * 0x18));
-      pAVar1 = getArticle(this);
+      pAVar1 = getArticle(*(std::string *)(&local_94));
       uVar8 = 0;
       if (*(int *)(pAVar1 + 0xe4) - *(int *)(pAVar1 + 0xe0) >> 2 != 0) {
         do {
@@ -589,9 +589,10 @@ void ComputerSystem::doneWithFile()
 
 
 // Ghidra: Article * __thiscall ComputerSystem::getArticle(ComputerSystem *this,char *param_2)
-Article * ComputerSystem::getArticle(char * param_2)
+Article * ComputerSystem::getArticle(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -821,7 +822,7 @@ void ComputerSystem::renderEmail(CommsData * param_1, int param_2)
       local_14 = 8;
       pEVar4 = ghidra::any_singleton();
       local_14 = 0xffffffff;
-      pEVar5 = (pEVar4)->getEmail();
+      pEVar5 = (pEVar4)->getEmail(*(std::string *)(local_94));
       if (((pEVar5 != (Email *)0x0) && (*(char *)(*(int *)((char *)this + 0x18) + 100) == '\0')) &&
          (uVar11 = 0, *(int *)(pEVar5 + 0x90) - *(int *)(pEVar5 + 0x8c) >> 2 != 0)) {
         do {
@@ -1177,7 +1178,7 @@ void ComputerSystem::renderArticles(CommsData * param_1)
     local_84[0] = (std::string)0x0;
     uStack_90 = 0x4b562f;
     ghidra::str::assign(local_84,"`7No articles in system.",0x18);
-    (*(TextEngine **)((char *)this + 100))->addLine();
+    (*(TextEngine **)((char *)this + 100))->addLine(*(std::string *)(local_84));
     (*(TextEngine **)((char *)this + 100))->addBlankLine();
   }
   else {
@@ -1192,7 +1193,7 @@ void ComputerSystem::renderArticles(CommsData * param_1)
     while (pMVar10 = pMVar10 + -1, local_48 = pMVar10, -1 < (int)pMVar10) {
       ghidra::str::ctor
                 (local_84,(std::string *)(*(int *)(local_44 + 0x14) + (int)pMVar10 * 0x18));
-      local_40 = getArticle(local_4c);
+      local_40 = getArticle(*(std::string *)(local_84));
       if (local_40 != (Article *)0x0) {
         ppMVar1 = *(MetaGameAction ***)(local_4c + 0x38);
         if (*(MetaGameAction ***)(local_4c + 0x3c) == ppMVar1) {
@@ -1207,7 +1208,7 @@ void ComputerSystem::renderArticles(CommsData * param_1)
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff78,
                    (std::string *)(*(int *)(local_44 + 0x14) + (int)pMVar10 * 0x18));
-        (local_44)->articleRead();
+        (local_44)->articleRead(*(std::string *)(&stack0xffffff78));
         uStack_80 = 0x4b5719;
         pbVar6 = (std::string *)strUsingArgs((char *)local_3c);
         local_14._0_1_ = 1;
@@ -1342,7 +1343,7 @@ void ComputerSystem::renderEmails(CommsData * param_1)
     if ((uint)(*(int *)(param_1 + 4) - *(int *)param_1) < 4) {
       uStack_7c = 0x4b590b;
       ghidra::str::assign((std::string *)&stack0xffffff90,"Inbox empty.",0xc);
-      (*(TextEngine **)((char *)this + 100))->addLine();
+      (*(TextEngine **)((char *)this + 100))->addLine(*(std::string *)(&stack0xffffff90));
     }
     else {
       pbVar9 = (std::string *)0x0;
@@ -2074,7 +2075,7 @@ void ComputerSystem::syncArticles(CommsData * param_1, uint param_2)
             ghidra::str::ctor
                       (abStack_5c,(std::string *)(*(int *)(*(int *)((char *)this + 0x68) + iVar8) + 0x6c)
                       );
-            bVar2 = (param_1)->articleRead();
+            bVar2 = (param_1)->articleRead(*(std::string *)(abStack_5c));
             if ((!bVar2) &&
                (bVar2 = (*(Article **)(*(int *)((char *)this + 0x68) + iVar8))->readyToPublish(true),
                bVar2)) {

@@ -29,9 +29,10 @@ Passenger::Passenger()
 
 
 // Ghidra: void __thiscall Passenger::addQuirk(undefined4 param_1,undefined4 *param_2)
-void Passenger::addQuirk(undefined4 param_1, undefined4 * param_2)
+void Passenger::addQuirk(std::string hg_pdb_p0)
 
 {
+  undefined4 * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   bool bVar2;

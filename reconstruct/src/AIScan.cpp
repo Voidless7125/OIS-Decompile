@@ -359,7 +359,7 @@ LAB_00500c0e:
     // [seh] local_8._0_1_ = 0x1b;
     pAVar7 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-    (pAVar7)->haveScannedShip();
+    (pAVar7)->haveScannedShip(*(std::string *)(local_88));
     local_88[0] = (std::string)0x0;
     ghidra::str::assign
               (local_88,"Scanned vessel and found nothing. Moving on with my patrol.",0x3b);
@@ -508,7 +508,7 @@ LAB_0050085a:
     // [seh] local_8._0_1_ = 0x11;
     pAVar7 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-    (pAVar7)->haveScannedShip();
+    (pAVar7)->haveScannedShip(*(std::string *)(local_88));
     local_88[0] = (std::string)0x0;
     ghidra::str::assign
               (local_88,"Scanned vessel and found no IFF on. Moving on with my patrol.",0x3d);
@@ -602,7 +602,7 @@ LAB_00500955:
       // [seh] local_8._0_1_ = 0x19;
       pAVar7 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-      (pAVar7)->haveScannedShip();
+      (pAVar7)->haveScannedShip(*(std::string *)(local_88));
       local_88[0] = (std::string)0x0;
       ghidra::str::assign
                 (local_88,"Scanned vessel and found contraband. Moving on with my patrol.",0x3e);

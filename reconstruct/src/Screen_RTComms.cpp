@@ -201,7 +201,7 @@ void Screen_RTComms::update(float param_1)
   uStack_1c = 0;
   abStack_2c[0] = (std::string)0x0;
   ghidra::str::assign(abStack_2c,pcVar5,uVar6);
-  (*(TextEngine **)((char *)this + 0x20))->addLine();
+  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(abStack_2c));
   (*(TextEngine **)((char *)this + 0x20))->render();
   return;
 }

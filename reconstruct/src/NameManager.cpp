@@ -920,9 +920,10 @@ LAB_004a5f4f:
 
 
 // Ghidra: void __thiscall NameManager::addRego(NameManager *this,void *param_2)
-void NameManager::addRego(void * param_2)
+void NameManager::addRego(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   std::string *this_00;
   bool bVar1;
   void *pvVar2;
@@ -1042,7 +1043,7 @@ void NameManager::generateGeneralRego()
     bVar4 = regoExists(this);
   } while (bVar4);
   ghidra::str::ctor(abStack_74,(std::string *)in_stack_00000004);
-  addRego(this);
+  addRego(*(std::string *)(abStack_74));
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
   return;
@@ -1050,9 +1051,11 @@ void NameManager::generateGeneralRego()
 
 
 // Ghidra: void __thiscall NameManager::getLocationForRego(undefined4 param_1,basic_string<> *param_2,char *param_3)
-void NameManager::getLocationForRego(undefined4 param_1, std::string * param_2, char * param_3)
+std::string * NameManager::getLocationForRego(std::string hg_pdb_p0)
 
 {
+  std::string * param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   void *pvVar2;
@@ -1251,7 +1254,7 @@ void NameManager::generatePoliceRego()
     bVar4 = regoExists(this);
   } while (bVar4);
   ghidra::str::ctor(abStack_74,(std::string *)in_stack_00000004);
-  addRego(this);
+  addRego(*(std::string *)(abStack_74));
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
   return;

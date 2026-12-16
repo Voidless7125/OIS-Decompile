@@ -46,7 +46,7 @@ bool ShipInterface::doBurnMainEngine(Ship * param_1, int param_2, int param_3, i
         // [seh] local_8 = 0;
         pFVar3 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        bVar4 = (pFVar3)->flagSet();
+        bVar4 = (pFVar3)->flagSet(*(std::string *)(abStack_34));
         if (bVar4) {
           // [seh] ExceptionList = local_10;
           return false;
@@ -198,7 +198,7 @@ bool ShipInterface::doCancelAP(Ship * param_1, int param_2, int param_3, int par
     // [seh] local_8 = 0;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    bVar3 = (pFVar2)->flagSet();
+    bVar3 = (pFVar2)->flagSet(*(std::string *)(abStack_34));
     if (bVar3) {
       // [seh] ExceptionList = local_10;
       return false;
@@ -648,7 +648,7 @@ bool ShipInterface::doEngageCourse(Ship * param_1, int param_2, int param_3, int
             // [seh] local_8 = 1;
             pFVar8 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            bVar4 = (pFVar8)->flagSet();
+            bVar4 = (pFVar8)->flagSet(*(std::string *)(abStack_38));
             if (bVar4) {
               ghidra::str::assign
                         ((std::string *)&stack0xffffffc4,"lock_manual_control",0x13);
@@ -698,7 +698,7 @@ bool ShipInterface::doFullStop(Ship * param_1, int param_2, int param_3, int par
     // [seh] local_8 = 0;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    bVar1 = (pFVar3)->flagSet();
+    bVar1 = (pFVar3)->flagSet(*(std::string *)(local_34));
     if (bVar1) {
       // [seh] ExceptionList = local_10;
       return false;
@@ -817,7 +817,7 @@ bool ShipInterface::doFireRCSCW(Ship * param_1, int param_2, int param_3, int pa
         // [seh] local_8 = 0;
         pFVar5 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        abStack_30[0] = (std::string)(pFVar5)->flagSet();
+        abStack_30[0] = (std::string)(pFVar5)->flagSet(*(std::string *)(abStack_30));
         if ((bool)abStack_30[0]) {
           // [seh] ExceptionList = local_10;
           return false;
@@ -826,7 +826,7 @@ bool ShipInterface::doFireRCSCW(Ship * param_1, int param_2, int param_3, int pa
         // [seh] local_8 = 1;
         pFVar5 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        bVar3 = (pFVar5)->flagSet();
+        bVar3 = (pFVar5)->flagSet(*(std::string *)(abStack_30));
         if (bVar3) {
           // [seh] ExceptionList = local_10;
           return false;
@@ -910,7 +910,7 @@ bool ShipInterface::doFireRCSCCW(Ship * param_1, int param_2, int param_3, int p
         // [seh] local_8 = 0;
         pFVar5 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        abStack_30[0] = (std::string)(pFVar5)->flagSet();
+        abStack_30[0] = (std::string)(pFVar5)->flagSet(*(std::string *)(abStack_30));
         if ((bool)abStack_30[0]) {
           // [seh] ExceptionList = local_10;
           return false;
@@ -919,7 +919,7 @@ bool ShipInterface::doFireRCSCCW(Ship * param_1, int param_2, int param_3, int p
         // [seh] local_8 = 1;
         pFVar5 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        bVar3 = (pFVar5)->flagSet();
+        bVar3 = (pFVar5)->flagSet(*(std::string *)(abStack_30));
         if (bVar3) {
           // [seh] ExceptionList = local_10;
           return false;
@@ -4500,7 +4500,7 @@ bool ShipInterface::doRequestUndockingPermission(Ship * param_1, int param_2, in
       // [seh] local_8 = 0;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      bVar1 = (pFVar2)->flagSet();
+      bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
       if (!bVar1) {
         // [seh] ExceptionList = local_10;
         return false;
@@ -4698,7 +4698,7 @@ bool ShipInterface::doPayForJumpgate(Ship * param_1, int param_2, int param_3, i
             ((std::string *)local_2c,(std::string *)(param_1 + 0x238));
   // [seh] local_8 = 0;
   ghidra::str::ctor(local_54,(std::string *)local_2c);
-  bVar2 = (pSVar1)->shipHasPaidForUse();
+  bVar2 = (pSVar1)->shipHasPaidForUse(*(std::string *)(local_54));
   if (bVar2) {
     // [seh] local_8 = 0xffffffff;
     this_01 = extraout_ECX_00;
@@ -5469,7 +5469,7 @@ LAB_004e5984:
     // [seh] local_8 = 3;
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    bVar1 = (pFVar4)->flagSet();
+    bVar1 = (pFVar4)->flagSet(*(std::string *)(local_54));
     if (bVar1) goto LAB_004e58c7;
     if (ShipData::currentlyBoardedShip == param_1) {
       if ((((*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1) &&
@@ -5508,7 +5508,7 @@ LAB_004e5984:
       // [seh] local_8 = 0;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      bVar1 = (pFVar4)->flagSet();
+      bVar1 = (pFVar4)->flagSet(*(std::string *)(local_54));
       if (bVar1) goto LAB_004e58c7;
       ghidra::str::ctor
                 ((std::string *)local_2c,(std::string *)(*(int *)(param_1 + 0x174) + 0x80));
@@ -5521,7 +5521,7 @@ LAB_004e5984:
       // [seh] local_8._0_1_ = 2;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-      bVar1 = (pFVar4)->flagSet();
+      bVar1 = (pFVar4)->flagSet(*(std::string *)(local_54));
       if (bVar1) {
         if (0xf < local_18) {
           pnVar7 = (nothrow_t *)(local_18 + 1);

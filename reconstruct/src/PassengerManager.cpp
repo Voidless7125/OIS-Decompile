@@ -5,9 +5,11 @@
 
 
 // Ghidra: vector<> * __thiscall PassengerManager::getValidPassengersForLocation (PassengerManager *this,vector<> *param_2,char *param_3)
-ghidra::vector * PassengerManager::getValidPassengersForLocation(ghidra::vector * param_2, char * param_3)
+std::vector<Passenger *> * PassengerManager::getValidPassengersForLocation(std::string hg_pdb_p0)
 
 {
+  ghidra::vector * param_2 = {};  // [pdb-shim] old param
+  char * param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   AnimationFrames **ppAVar2;
@@ -85,5 +87,5 @@ ghidra::vector * PassengerManager::getValidPassengersForLocation(ghidra::vector 
     operator_delete(pcVar4,pnVar6);
   }
   // [seh] ExceptionList = local_10;
-  return param_2;
+  return (std::vector<Passenger *> *)param_2;
 }

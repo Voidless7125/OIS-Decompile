@@ -30,7 +30,7 @@ public:
     void runServerLogic(float param_1);
     void runClientLogic(float param_1);
     void dropDebrisFromShip(Ship * param_1);
-    void removeShipOnSettingFlag(undefined4 param_1, char * param_2);
+    static void removeShipOnSettingFlag(std::string param_1);
     void entirelyRemoveShip(Ship * param_1, bool param_2);
     int convertedTimeInHours();
     void setHazardState(undefined4 param_1_00, int param_1);
@@ -38,7 +38,7 @@ public:
     SpaceStation * generateSpaceStation(undefined4 param_1, std::string * param_2);
     Ship * generateShip(undefined4 param_1, undefined4 param_2, int param_3, void * param_4);
     void switchPlayerShipTo(Ship * param_1);
-    ModuleType getModuleTypeForIdentifier(undefined4 param_1, void * param_2);
+    static ModuleType getModuleTypeForIdentifier(std::string param_1);
     void addComponentFilter(int param_1, ComponentCategory param_2);
     void addComponentFilterData(int param_1, std::string * param_3);
     void removeSyntheticObject(SyntheticObject * param_1);
@@ -60,7 +60,7 @@ public:
     bool zoneActive(Zone * param_1);
     void writeObituary();
     void skipIntroSequence();
-    void setTimeCompressionText(undefined4 param_1, std::string * param_2);
+    static void setTimeCompressionText(std::string param_1);
     void setCombatDifficulty(int param_1);
     void setEconomyDifficulty(int param_1);
     void setStartBonus(int param_1);

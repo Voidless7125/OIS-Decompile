@@ -351,7 +351,7 @@ void Scenario::messageScenarioState()
             // [seh] local_8._0_1_ = 1;
             pNVar5 = ghidra::any_singleton();
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
-            bVar2 = (pNVar5)->shipHasConnectedClient();
+            bVar2 = (pNVar5)->shipHasConnectedClient(*(std::string *)(abStack_7c));
             if ((bVar2) &&
                (pLVar1 = *(LogSystem **)(uVar10 * 4 + *(int *)(*(int *)(g_gameData + 0xd8) + 0xcc)),
                *(int *)(pLVar1 + 100) == local_48)) {

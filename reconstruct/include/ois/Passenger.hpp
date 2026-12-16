@@ -7,5 +7,5 @@
 class Passenger {
 public:
     Passenger();
-    void addQuirk(undefined4 param_1, undefined4 * param_2);
+    void addQuirk(std::string param_1);
 };

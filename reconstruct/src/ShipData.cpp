@@ -29,7 +29,7 @@ bool ShipData::checkResolutionChanged(int param_1, undefined4 param_2, void * pa
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
     if (bVar1) {
       bVar1 = true;
       goto LAB_004cb4bc;
@@ -585,7 +585,7 @@ bool ShipData::checkValidTravelTargetSelected(int param_1, undefined4 param_2, v
     // [seh] local_8 = 1;
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0;
-    bVar2 = (pFVar4)->flagSet();
+    bVar2 = (pFVar4)->flagSet(*(std::string *)(&local_58));
     iVar1 = *(int *)(param_1 + 0x194);
     if (!bVar2) {
       if ((iVar1 != 0) && (*(int *)(iVar1 + 0x130) != 0)) {
@@ -606,7 +606,7 @@ bool ShipData::checkValidTravelTargetSelected(int param_1, undefined4 param_2, v
         // [seh] local_8 = 3;
         pFVar4 = ghidra::any_singleton();
         // [seh] local_8 = 2;
-        (pFVar4)->flagSet();
+        (pFVar4)->flagSet(*(std::string *)(&local_58));
         if (0xf < local_18) {
           pnVar7 = (nothrow_t *)(local_18 + 1);
           pppppppuVar5 = local_2c[0];
@@ -1192,7 +1192,7 @@ bool ShipData::checkNeedToPayForJumpgate(int param_1, undefined4 param_2, void *
     bVar1 = checkIsDockedWithJumpgate(param_1,param_2);
     if ((bVar1) && (*(int *)(*(int *)(param_1 + 0x178) + 0x38c) != -1)) {
       ghidra::str::ctor(local_38,(std::string *)(param_1 + 0x238));
-      bVar1 = (*(SpaceStation **)(param_1 + 0x178))->shipHasPaidForUse();
+      bVar1 = (*(SpaceStation **)(param_1 + 0x178))->shipHasPaidForUse(*(std::string *)(local_38));
       if (!bVar1) {
         bVar1 = true;
         goto LAB_004cc5da;
@@ -1245,7 +1245,7 @@ bool ShipData::checkCanActivateJumpgate(int param_1, undefined4 param_2, void * 
     if (((bVar1) && (*(int *)(*(int *)(param_1 + 0x178) + 0x38c) != -1)) &&
        (*(float *)(param_1 + 0x54) == -1.0)) {
       ghidra::str::ctor(local_38,(std::string *)(param_1 + 0x238));
-      bVar1 = (*(SpaceStation **)(param_1 + 0x178))->shipHasPaidForUse();
+      bVar1 = (*(SpaceStation **)(param_1 + 0x178))->shipHasPaidForUse(*(std::string *)(local_38));
       if (bVar1) {
         bVar1 = true;
         goto LAB_004cc6dc;
@@ -3210,7 +3210,7 @@ bool ShipData::checkHasUndockingPermission(Ship * param_1, undefined4 param_2, v
       // [seh] local_8._0_1_ = 1;
       pFVar3 = ghidra::any_singleton();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      bVar2 = (pFVar3)->flagSet();
+      bVar2 = (pFVar3)->flagSet(*(std::string *)(local_38));
       if (!bVar2) goto LAB_004ce40c;
     }
     if (((((((byte *)g_gameLogic)[0x11d] != (byte)0x0) ||
@@ -3507,7 +3507,7 @@ bool ShipData::checkCanUndock(Ship * param_1, undefined4 param_2, void * param_3
       // [seh] local_8._0_1_ = 1;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      bVar1 = (pFVar2)->flagSet();
+      bVar1 = (pFVar2)->flagSet(*(std::string *)(local_38));
       if (!bVar1) goto LAB_004ce886;
     }
     if ((((*(int *)(param_1 + 0xd4) == 3) && (*(int *)(param_1 + 0xf8) == 2)) &&
@@ -3571,7 +3571,7 @@ bool ShipData::checkDockedButCannotUndock(int param_1, undefined4 param_2, void 
       // [seh] local_8._0_1_ = 1;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      bVar1 = (pFVar2)->flagSet();
+      bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
       if (!bVar1) goto LAB_004ce9ae;
     }
     if ((*(int *)(param_1 + 0xd4) == 3) && (*(int *)(param_1 + 0xf8) == 2)) {
@@ -3868,7 +3868,7 @@ bool ShipData::checkCanJumpInTutorial(int param_1, undefined4 param_2, void * pa
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
     if (((bVar1) && (*(float *)(param_1 + 0x118) == 0.0)) && (*(float *)(param_1 + 0x11c) == 0.0)) {
       bVar1 = true;
       goto LAB_004cee5f;
@@ -3921,7 +3921,7 @@ bool ShipData::checkCanDetectCassandraInTutorial(int param_1, undefined4 param_2
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
     if (!bVar1) {
       bVar1 = true;
       goto LAB_004cef38;
@@ -10096,7 +10096,7 @@ bool ShipData::checkMenuMain(int param_1, undefined4 param_2, void * param_3)
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
     if (bVar1) {
       bVar1 = true;
       goto LAB_004d46ce;
@@ -10148,7 +10148,7 @@ bool ShipData::checkSubmenuOptions(int param_1, undefined4 param_2, void * param
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
     if (bVar1) {
       bVar1 = true;
       goto LAB_004d479e;
@@ -10200,7 +10200,7 @@ bool ShipData::checkSubmenuInput(int param_1, undefined4 param_2, void * param_3
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
     if (bVar1) {
       bVar1 = true;
       goto LAB_004d486e;
@@ -10252,7 +10252,7 @@ bool ShipData::checkSubmenuNews(int param_1, undefined4 param_2, void * param_3)
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
     if (bVar1) {
       bVar1 = true;
       goto LAB_004d493e;
@@ -10304,7 +10304,7 @@ bool ShipData::checkSubmenuCredits(int param_1, undefined4 param_2, void * param
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
     if (bVar1) {
       bVar1 = true;
       goto LAB_004d4a0e;
@@ -10356,7 +10356,7 @@ bool ShipData::checkSubmenuGameOver(int param_1, undefined4 param_2, void * para
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
     if (bVar1) {
       bVar1 = true;
       goto LAB_004d4ade;
@@ -13798,7 +13798,7 @@ bool ShipData::checkMooredWreckHasNotDownloadedData(int param_1, undefined4 para
     // [seh] local_8._0_1_ = 3;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-    (pFVar2)->flagSet();
+    (pFVar2)->flagSet(*(std::string *)(&stack0xffffff90));
     if (0xf < local_30) {
       pnVar4 = (nothrow_t *)(local_30 + 1);
       pvVar3 = local_44[0];
@@ -13896,7 +13896,7 @@ bool ShipData::checkMooredWreckHasDownloadedData(int param_1, undefined4 param_2
       // [seh] local_8 = 3;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 2;
-      (pFVar4)->flagSet();
+      (pFVar4)->flagSet(*(std::string *)(abStack_70));
       if (0xf < local_30) {
         pnVar6 = (nothrow_t *)(local_30 + 1);
         pvVar5 = local_44[0];
@@ -13987,7 +13987,7 @@ bool ShipData::checkMooredWreckHasUnclampedCargo(int param_1, undefined4 param_2
     // [seh] local_8._0_1_ = 3;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-    (pFVar3)->flagSet();
+    (pFVar3)->flagSet(*(std::string *)(&stack0xffffff90));
     if (0xf < local_30) {
       pnVar5 = (nothrow_t *)(local_30 + 1);
       pvVar4 = local_44[0];
@@ -14077,7 +14077,7 @@ bool ShipData::checkMooredWreckHasNotUnclampedCargo(int param_1, undefined4 para
     // [seh] local_8._0_1_ = 3;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-    (pFVar3)->flagSet();
+    (pFVar3)->flagSet(*(std::string *)(&stack0xffffff90));
     if (0xf < local_30) {
       pnVar5 = (nothrow_t *)(local_30 + 1);
       pvVar4 = local_44[0];
@@ -14398,7 +14398,7 @@ bool ShipData::checkStartingNewGame(int param_1, undefined4 param_2, void * para
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
   }
   if (0xf < in_stack_00000020) {
     pnVar4 = (nothrow_t *)(in_stack_00000020 + 1);
@@ -14444,7 +14444,7 @@ bool ShipData::checkNewGameOptions(int param_1, undefined4 param_2, void * param
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_30));
     if (bVar1) {
       bVar1 = true;
       goto LAB_004d8d81;
@@ -14898,7 +14898,7 @@ bool ShipData::checkFlagSet(undefined4 param_1, undefined4 param_2, void * param
   // [seh] local_8._0_1_ = 1;
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  bVar1 = (pFVar2)->flagSet();
+  bVar1 = (pFVar2)->flagSet(*(std::string *)(abStack_34));
   if (0xf < in_stack_00000020) {
     pnVar4 = (nothrow_t *)(in_stack_00000020 + 1);
     pvVar3 = param_3;
@@ -14941,7 +14941,7 @@ bool ShipData::checkFlagNotSet(undefined4 param_1, undefined4 param_2, void * pa
   // [seh] local_8._0_1_ = 1;
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  bVar1 = (pFVar2)->flagSet();
+  bVar1 = (pFVar2)->flagSet(*(std::string *)(abStack_34));
   if (0xf < in_stack_00000020) {
     pnVar4 = (nothrow_t *)(in_stack_00000020 + 1);
     pvVar3 = param_3;
@@ -14994,7 +14994,7 @@ bool ShipData::checkMenuCanBeginGame(undefined4 param_1, undefined4 param_2, voi
     // [seh] local_8 = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = 0;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
     if (bVar1) {
       if (*(int *)(g_gameLogic + 0x74) != -1) {
         ghidra::any_singleton();
@@ -15011,7 +15011,7 @@ bool ShipData::checkMenuCanBeginGame(undefined4 param_1, undefined4 param_2, voi
       // [seh] local_8 = 2;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8 = 0;
-      bVar1 = (pFVar2)->flagSet();
+      bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
       if (bVar1) {
         bVar1 = true;
         goto LAB_004d9639;
@@ -15070,7 +15070,7 @@ bool ShipData::checkMenuCanBeginStory(undefined4 param_1, undefined4 param_2, vo
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
     if ((bVar1) && (*(int *)(g_gameLogic + 0x74) != -1)) {
       ghidra::any_singleton();
       bVar1 = (this_loc)->saveExists(*(int *)(g_gameLogic + 0x74));
@@ -15135,7 +15135,7 @@ bool ShipData::checkMenuCanDeleteSave(undefined4 param_1, undefined4 param_2, vo
       // [seh] local_8._0_1_ = 1;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      bVar1 = (pFVar2)->flagSet();
+      bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
       if (bVar1) {
         bVar1 = true;
         goto LAB_004d9880;
@@ -15192,7 +15192,7 @@ bool ShipData::checkMenuCanConfirmDelete(undefined4 param_1, undefined4 param_2,
       // [seh] local_8._0_1_ = 1;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      bVar1 = (pFVar2)->flagSet();
+      bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
       if (bVar1) {
         bVar1 = true;
         goto LAB_004d996d;
@@ -15277,7 +15277,7 @@ bool ShipData::checkCanConnectToServer(undefined4 param_1, undefined4 param_2, v
   // [seh] local_8._0_1_ = 1;
   pFVar3 = ghidra::any_singleton();
   // [seh] local_8._0_1_ = 0;
-  bVar1 = (std::string)(pFVar3)->flagSet();
+  bVar1 = (std::string)(pFVar3)->flagSet(*(std::string *)(local_38));
   if ((bool)bVar1) {
 LAB_004d9aa6:
     ghidra::str::ctor(local_38,(std::string *)&OISConfiguration::serverIP);
@@ -15299,7 +15299,7 @@ LAB_004d9aa6:
     // [seh] local_8._0_1_ = 2;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0;
-    bVar2 = (pFVar3)->flagSet();
+    bVar2 = (pFVar3)->flagSet(*(std::string *)(local_38));
     if (bVar2) goto LAB_004d9aa6;
   }
   bVar2 = false;
@@ -15351,7 +15351,7 @@ bool ShipData::checkCannotConnectToServer(undefined4 param_1, undefined4 param_2
   // [seh] local_8._0_1_ = 1;
   pFVar3 = ghidra::any_singleton();
   // [seh] local_8._0_1_ = 0;
-  bVar1 = (std::string)(pFVar3)->flagSet();
+  bVar1 = (std::string)(pFVar3)->flagSet(*(std::string *)(local_38));
   if ((bool)bVar1) {
 LAB_004d9be6:
     ghidra::str::ctor(local_38,(std::string *)&OISConfiguration::serverIP);
@@ -15373,7 +15373,7 @@ LAB_004d9be6:
     // [seh] local_8._0_1_ = 2;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0;
-    bVar2 = (pFVar3)->flagSet();
+    bVar2 = (pFVar3)->flagSet(*(std::string *)(local_38));
     if (bVar2) goto LAB_004d9be6;
   }
   bVar2 = false;
@@ -15423,7 +15423,7 @@ bool ShipData::checkCanDisconnectFromServer(undefined4 param_1, undefined4 param
   // [seh] local_8._0_1_ = 1;
   pFVar3 = ghidra::any_singleton();
   // [seh] local_8._0_1_ = 0;
-  bVar1 = (std::string)(pFVar3)->flagSet();
+  bVar1 = (std::string)(pFVar3)->flagSet(*(std::string *)(local_34));
   if ((bool)bVar1) {
 LAB_004d9d24:
     pNVar4 = ghidra::any_singleton();
@@ -15438,7 +15438,7 @@ LAB_004d9d24:
     // [seh] local_8._0_1_ = 2;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0;
-    bVar2 = (pFVar3)->flagSet();
+    bVar2 = (pFVar3)->flagSet(*(std::string *)(local_34));
     if (bVar2) goto LAB_004d9d24;
   }
   bVar2 = false;
@@ -15488,7 +15488,7 @@ bool ShipData::checkCannotSendReadyState(undefined4 param_1, undefined4 param_2,
   // [seh] local_8._0_1_ = 1;
   pFVar3 = ghidra::any_singleton();
   // [seh] local_8._0_1_ = 0;
-  bVar1 = (std::string)(pFVar3)->flagSet();
+  bVar1 = (std::string)(pFVar3)->flagSet(*(std::string *)(local_34));
   if ((bool)bVar1) {
 LAB_004d9e24:
     pNVar4 = ghidra::any_singleton();
@@ -15503,7 +15503,7 @@ LAB_004d9e24:
     // [seh] local_8._0_1_ = 2;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0;
-    bVar2 = (pFVar3)->flagSet();
+    bVar2 = (pFVar3)->flagSet(*(std::string *)(local_34));
     if (bVar2) goto LAB_004d9e24;
   }
   bVar2 = false;
@@ -15649,7 +15649,7 @@ bool ShipData::checkCanSendChatMessage(undefined4 param_1, undefined4 param_2, v
   // [seh] local_8._0_1_ = 1;
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  bVar1 = (pFVar2)->flagSet();
+  bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
   if ((bVar1) && (*(int *)(g_gameData + 0x200) != 0)) {
     bVar1 = true;
   }
@@ -15699,7 +15699,7 @@ bool ShipData::checkCannotSendChatMessage(undefined4 param_1, undefined4 param_2
   // [seh] local_8._0_1_ = 1;
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  bVar1 = (pFVar2)->flagSet();
+  bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
   if ((bVar1) && (*(int *)(g_gameData + 0x200) == 0)) {
     bVar1 = true;
   }
@@ -15779,7 +15779,7 @@ bool ShipData::checkCanTakeShip(undefined4 param_1, undefined4 param_2, void * p
   // [seh] local_8._0_1_ = 1;
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  bVar1 = (pFVar2)->flagSet();
+  bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
   if (bVar1) {
     bVar1 = (this_loc)->canTakeShip();
     if (bVar1) {
@@ -15833,7 +15833,7 @@ bool ShipData::checkCannotTakeShip(undefined4 param_1, undefined4 param_2, void 
   // [seh] local_8._0_1_ = 1;
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  bVar1 = (pFVar2)->flagSet();
+  bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
   if (bVar1) {
     bVar1 = (this_loc)->canTakeShip();
     if (!bVar1) {

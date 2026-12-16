@@ -11,5 +11,5 @@ public:
     void connectToServer(char * param_1, int param_2);
     void disconnectFromServer();
     void runLogic(float param_1);
-    void addChatLogItem(void * param_2);
+    void addChatLogItem(std::string param_1);
 };

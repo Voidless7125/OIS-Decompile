@@ -7,8 +7,8 @@
 class ShipClass {
 public:
     ShipClass(VesselType param_1);
-    ShipConfiguration * getShipConfiguration(char * param_2);
-    void unpackAndAddConfiguration(char * param_2, undefined4 param_3, undefined4 param_4, char * param_5, undefined8 param_6);
+    ShipConfiguration * getShipConfiguration(std::string param_1);
+    void unpackAndAddConfiguration(std::string param_1);
     void hullStrengthForSection(HullLocation param_1);
     bool canBeDockedWith();
     ShipClass() {}

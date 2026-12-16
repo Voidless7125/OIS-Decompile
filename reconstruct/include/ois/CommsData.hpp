@@ -8,5 +8,5 @@ class CommsData {
 public:
     void clearState();
     int getDraftCount();
-    bool articleRead(void * param_2);
+    bool articleRead(std::string param_1);
 };

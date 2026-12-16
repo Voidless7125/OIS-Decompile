@@ -284,10 +284,10 @@ LAB_0042c250:
                   local_94 = 0;
                 }
                 ghidra::str::ctor(abStack_cc,(std::string *)local_2c);
-                bVar3 = lineEndsWithSpace();
+                bVar3 = lineEndsWithSpace(*(std::string *)(abStack_cc));
                 if (!bVar3) {
                   ghidra::str::ctor(abStack_cc,(std::string *)local_2c);
-                  bVar3 = lineIsNull();
+                  bVar3 = lineIsNull(*(std::string *)(abStack_cc));
                   if (!bVar3) {
                     ghidra::str::append((std::string *)local_2c," ",1);
                   }
@@ -1039,9 +1039,11 @@ void TextEngine::render()
 
 
 // Ghidra: bool __thiscall TextEngine::lineIsNull(undefined4 param_1,undefined4 *param_2)
-bool TextEngine::lineIsNull(undefined4 param_1, undefined4 * param_2)
+bool TextEngine::lineIsNull(std::string hg_pdb_p0)
 
 {
+  undefined4 param_1 = {};  // [pdb-shim] old param
+  undefined4 * param_2 = {};  // [pdb-shim] old param
   undefined4 *puVar1;
   uint uVar2;
   bool bVar3;
@@ -1096,9 +1098,10 @@ LAB_0042d60c:
 
 
 // Ghidra: bool __thiscall TextEngine::lineEndsWithSpace(undefined4 param_1,undefined4 *param_2)
-bool TextEngine::lineEndsWithSpace(undefined4 param_1, undefined4 * param_2)
+bool TextEngine::lineEndsWithSpace(std::string hg_pdb_p0)
 
 {
+  undefined4 * param_2 = {};  // [pdb-shim] old param
   undefined4 *puVar1;
   uint uVar2;
   char cVar3;
@@ -1246,10 +1249,10 @@ void TextEngine::addLineWithWrap(uint param_2, undefined4 * param_3)
         if (*(char *)((int)puVar10 + uVar14) == ' ') {
           if (bVar18) {
             ghidra::str::ctor(abStack_a8,(std::string *)local_48);
-            bVar5 = lineIsNull();
+            bVar5 = lineIsNull(*(std::string *)(abStack_a8));
             if (bVar5) {
               ghidra::str::ctor(abStack_a8,(std::string *)local_30);
-              bVar5 = lineIsNull();
+              bVar5 = lineIsNull(*(std::string *)(abStack_a8));
               if (bVar5) goto LAB_0042dc2e;
             }
           }
@@ -1301,7 +1304,7 @@ void TextEngine::addLineWithWrap(uint param_2, undefined4 * param_3)
           else {
             bVar18 = false;
             ghidra::str::ctor(abStack_a8,(std::string *)local_48);
-            bVar5 = lineEndsWithSpace();
+            bVar5 = lineEndsWithSpace(*(std::string *)(abStack_a8));
             if (!bVar5) {
               ghidra::str::ctor
                         ((std::string *)local_60,(std::string *)local_30);
@@ -1752,9 +1755,10 @@ void TextEngine::addBlankLine()
 
 
 // Ghidra: void __thiscall TextEngine::addLine(TextEngine *this,void *param_2)
-void TextEngine::addLine(void * param_2)
+void TextEngine::addLine(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   void *pvVar1;
   nothrow_t *pnVar2;
   uint in_stack_00000018;
@@ -1815,7 +1819,7 @@ void TextEngine::addLinef(char * param_1, ...)
     pcVar2 = pcVar2 + 1;
   } while (cVar1 != '\0');
   ghidra::str::assign(local_402c,local_400c,(int)pcVar2 - (int)(local_400c + 1));
-  addLine((TextEngine *)param_1);
+  addLine(*(std::string *)(local_402c));
   // [cookie] __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
   return;
 }

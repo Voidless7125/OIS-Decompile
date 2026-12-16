@@ -1850,7 +1850,7 @@ void Ship::setSector(int param_1)
         Singleton<Stats>::instance = (Stats *)new ((void *)(local_1c)) Stats();
       }
       // [seh] local_8 = 0xffffffff;
-      (Singleton<Stats>::instance)->setBinaryStat();
+      (Singleton<Stats>::instance)->setBinaryStat(*(std::string *)(acStack_60));
       local_1c = (Stats *)&stack0xffffff9c;
       strUsingArgs((char *)&stack0xffffff9c,"in_sector_%d",**(undefined4 **)((char *)this + 0x24));
       // [seh] local_8 = 2;
@@ -1960,9 +1960,10 @@ void Ship::giveFullPower()
 
 
 // Ghidra: void __thiscall Ship::addModulesWithConfig(Ship *this,void *param_2)
-void Ship::addModulesWithConfig(void * param_2)
+void Ship::addModulesWithConfig(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ShipModuleClass *pSVar1;
   bool bVar2;
@@ -3636,7 +3637,7 @@ LAB_0050ec75:
                       // [seh] local_8._0_1_ = 0x23;
                       pFVar8 = ghidra::any_singleton();
                       // [seh] local_8._0_1_ = 0x21;
-                      bVar20 = (pFVar8)->flagSet();
+                      bVar20 = (pFVar8)->flagSet(std::string());
                       if (!bVar20) {
                         local_58 = &stack0xfffffedc;
                         local_6c = (Ship *)&stack0xfffffedc;
@@ -3690,7 +3691,7 @@ LAB_0050ec75:
                         // [seh] local_8._0_1_ = 0x2a;
                         pFVar8 = ghidra::any_singleton();
                         // [seh] local_8._0_1_ = 0x28;
-                        bVar20 = (pFVar8)->flagSet();
+                        bVar20 = (pFVar8)->flagSet(std::string());
                         if (!bVar20) {
                           local_58 = &stack0xfffffedc;
                           local_a0 = &stack0xfffffedc;
@@ -4073,9 +4074,10 @@ bool Ship::weaponSpunUp()
 
 
 // Ghidra: bool __thiscall Ship::hasWeaponFired(Ship *this,char *param_2)
-bool Ship::hasWeaponFired(char * param_2)
+bool Ship::hasWeaponFired(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   bool bVar2;
   char *pcVar3;
@@ -4182,7 +4184,7 @@ int Ship::addWeapon(WeaponClass * param_1, int param_2)
   initialiseBehaviour(this_02,*(CraftPurpose *)(param_1 + 0x1b4),4,3);
   local_3c = local_3c & 0xffffff00;
   ghidra::str::assign((std::string *)&local_3c,"stock",5);
-  addModulesWithConfig(this_02);
+  addModulesWithConfig(*(std::string *)(&local_3c));
   this_00 = (std::string *)(this_02 + 8);
   if (*(int *)(param_1 + 0x1b4) == 3) {
     ghidra::str::assign(this_00,"Torpedo",7);
@@ -5145,7 +5147,7 @@ LAB_00511b4a:
       // [seh] local_8 = 0xe;
       pNVar10 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      bVar3 = (pNVar10)->shipHasConnectedClient();
+      bVar3 = (pNVar10)->shipHasConnectedClient(*(std::string *)(&stack0xffffff7c));
       if (bVar3) {
         strUsingArgs((char *)local_2c);
         // [seh] local_8 = 0xf;
@@ -5403,7 +5405,7 @@ void Ship::damageConsole()
   bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
   if (!bVar4) {
     ghidra::str::ctor(abStack_6c,(std::string *)local_2c);
-    pCVar6 = getConsoleDamage(this);
+    pCVar6 = getConsoleDamage(*(std::string *)(abStack_6c));
     pvVar9 = local_2c[0];
     uVar11 = local_18;
     if (pCVar6 == (ConsoleDamage *)0x0) {
@@ -5441,7 +5443,7 @@ void Ship::damageConsole()
              (bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI), !bVar4)) {
             ghidra::str::ctor
                       (abStack_6c,(std::string *)(*(int *)(local_30 + iVar1) + 0x58));
-            local_30 = (PresentationInterface *)getConsoleDamage(ShipData::currentlyBoardedShip);
+            local_30 = (PresentationInterface *)getConsoleDamage(*(std::string *)(abStack_6c));
             pMVar3 = local_34;
             if (local_30 == (PresentationInterface *)0x0) break;
             new (local_44) cocos2d::Vec3((Vec3 *)(*(int *)(*(int *)(*(int *)(local_34 + 0x2d4) +
@@ -5484,9 +5486,10 @@ void Ship::damageConsole()
 
 
 // Ghidra: ConsoleDamage * __thiscall Ship::getConsoleDamage(Ship *this,char *param_2)
-ConsoleDamage * Ship::getConsoleDamage(char * param_2)
+ConsoleDamage * Ship::getConsoleDamage(std::string hg_pdb_p0)
 
 {
+  char * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -5824,7 +5827,7 @@ void Ship::setDocked(Ship * param_1, bool param_2, bool param_3)
           Singleton<Stats>::instance = (Stats *)new ((void *)(pSVar5)) Stats();
         }
         // [seh] local_8 = 0xffffffff;
-        (Singleton<Stats>::instance)->setBinaryStat();
+        (Singleton<Stats>::instance)->setBinaryStat(*(std::string *)(abStack_5c));
         abStack_5c[0] = (std::string)0x0;
         ghidra::str::assign(abStack_5c,"times_docked",0xc);
         // [seh] local_8 = 3;
@@ -6984,7 +6987,7 @@ LAB_0051412b:
         // [seh] local_8 = 2;
         pFVar10 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        bVar22 = (pFVar10)->flagSet();
+        bVar22 = (pFVar10)->flagSet(*(std::string *)(&pcStack_84));
         if (!bVar22) {
           local_34 = &stack0xffffff78;
           pbVar11 = ghidra::lib::map__operator_x5b_x5d
@@ -7005,7 +7008,7 @@ LAB_0051412b:
       // [seh] local_8 = 0;
       pFVar10 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      bVar22 = (pFVar10)->flagSet();
+      bVar22 = (pFVar10)->flagSet(*(std::string *)(&pcStack_84));
       if (bVar22) goto LAB_0051412b;
       local_34 = &stack0xffffff78;
       ghidra::str::ctor
@@ -7044,7 +7047,7 @@ LAB_005141c8:
       // [seh] local_8._0_1_ = 5;
       pFVar10 = ghidra::any_singleton();
       // [seh] local_8._0_1_ = 4;
-      bVar22 = (pFVar10)->flagSet();
+      bVar22 = (pFVar10)->flagSet(*(std::string *)(&pcStack_84));
       if (!bVar22) {
         ghidra::lib::map__operator_x5b_x5d(local_40,pbVar2);
         // [seh] puStack_80 = (undefined1 *)0x5142d2;
@@ -7271,7 +7274,7 @@ LAB_0051492f:
             // [seh] local_8 = 0x12;
             pFVar10 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            bVar22 = (pFVar10)->flagSet();
+            bVar22 = (pFVar10)->flagSet(*(std::string *)(&pcStack_84));
             if (!bVar22) {
               debugPrint("GAME","Proximity to invisible flag beacon hit - setting flag \'%s\'");
               local_30 = (Ship *)&stack0xffffff78;
@@ -7416,7 +7419,7 @@ LAB_00514e85:
       // [seh] local_8 = 0x15;
       pFVar10 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      bVar22 = (pFVar10)->flagSet();
+      bVar22 = (pFVar10)->flagSet(*(std::string *)(&pcStack_84));
       if (bVar22) {
         pSVar24 = *(Ship **)((char *)this_ + 0x120);
         differenceBetweenAngles((float)pcVar8,unaff_EDI);

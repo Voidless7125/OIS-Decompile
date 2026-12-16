@@ -15,7 +15,7 @@ public:
     void doneWithArticle();
     void showArticles();
     void doneWithFile();
-    Article * getArticle(char * param_2);
+    Article * getArticle(std::string param_1);
     void renderEmail(CommsData * param_1, int param_2);
     int getMostRecentArticles(int param_1, bool param_2);
     void renderArticles(CommsData * param_1);

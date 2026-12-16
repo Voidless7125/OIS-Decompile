@@ -5,9 +5,10 @@
 
 
 // Ghidra: void __thiscall DateTime::setFromString(DateTime *this,void *param_2)
-void DateTime::setFromString(void * param_2)
+void DateTime::setFromString(std::string hg_pdb_p0)
 
 {
+  void * param_2 = {};  // [pdb-shim] old param
   int iVar1;
   char *pcVar2;
   void *pvVar3;

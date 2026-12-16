@@ -832,7 +832,7 @@ LAB_004ff8c8:
     }
     local_94[0] = (std::string)0x0;
     ghidra::str::assign(local_94,"",0);
-    bVar16 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired();
+    bVar16 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired(*(std::string *)(local_94));
     if (bVar16) goto LAB_004ffd58;
     ghidra::str::ctor
               (local_94,(std::string *)(*(int *)(*(int *)((char *)this + 0x48) + 0x130) + 0x238));
