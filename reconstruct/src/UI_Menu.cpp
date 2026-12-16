@@ -100,9 +100,9 @@ LAB_0056f6ea:
     pbVar1 = param_3;
   }
   param_3 = pbVar1;
-  changedMenu(this);
+  changedMenu();
   *(undefined4 *)((char *)this + 0x430) = 0;
-  updateButtonSelected(this);
+  updateButtonSelected();
   pSVar5 = (Size *)cocos2d::Size::Size(local_20,(float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
   ((Node *)this)->setContentSize(*pSVar5);
@@ -492,7 +492,7 @@ void UI_Menu::specialDataCheckFunction(float param_1)
     }
     if (*(int *)(g_gameLogic + 0x144) != -1) {
       g_gameLogic[0x1c4] = (byte)0x0;
-      clearMenu(this);
+      clearMenu();
       iVar5 = *(int *)(g_gameLogic + 0x144);
       this_00 = ghidra::any_singleton();
       pMVar2 = (this_00)->getMenu(iVar5);
@@ -501,9 +501,9 @@ void UI_Menu::specialDataCheckFunction(float param_1)
         apMStack_c[0] = pMVar2;
         (**(code **)(**(int **)(pMVar2 + 0x34c) + 8))(apMStack_c);
       }
-      changedMenu(this);
+      changedMenu();
       *(undefined4 *)((char *)this + 0x430) = 0;
-      updateButtonSelected(this);
+      updateButtonSelected();
       (**(code **)(*(int *)this + 0x294))();
       iVar5 = -1;
       SVar4 = 8;
@@ -521,7 +521,7 @@ void UI_Menu::specialDataCheckFunction(float param_1)
         apMStack_c[0] = *(Menu **)((char *)this + 0x474);
         (**(code **)(*piVar1 + 8))(apMStack_c);
       }
-      changedMenu(this);
+      changedMenu();
       (**(code **)(*(int *)this + 0x294))();
     }
   }
@@ -585,7 +585,7 @@ void UI_Menu::mouseUp(undefined4 param_2, float param_3)
       }
     }
     *(undefined4 *)((char *)this + 0x430) = 0xffffffff;
-    updateButtonSelected(this);
+    updateButtonSelected();
     piVar3 = *(int **)((char *)this + 0x468);
     uVar4 = 0;
     uVar5 = (uint)((int)*(int **)((char *)this + 0x46c) + (3 - (int)piVar3)) >> 2;
@@ -683,7 +683,7 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
     iVar13 = *(int *)param_1;
     if (iVar13 == -2) {
       if (*(int *)(*(int *)((char *)this + 0x474) + 0x27c) != -1) {
-        clearMenu(this);
+        clearMenu();
         iVar13 = *(int *)(*(int *)((char *)this + 0x474) + 0x27c);
         this_00 = ghidra::any_singleton();
         pMVar5 = (this_00)->getMenu(iVar13);
@@ -696,9 +696,9 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
           local_30 = *(int *)((char *)this + 0x474);
           (**(code **)(*piVar7 + 8))();
         }
-        changedMenu(this);
+        changedMenu();
         *(undefined4 *)((char *)this + 0x430) = 0;
-        updateButtonSelected(this);
+        updateButtonSelected();
         iVar13 = -1;
         SVar12 = 9;
         uStack_5c = 0x57033f;
@@ -710,7 +710,7 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
     }
     else if (iVar13 == -6) {
       if ((*(int *)((char *)this + 0x434) != -1) && (0 < *(int *)((char *)this + 0x42c))) {
-        performPrev(this);
+        performPrev();
         iVar13 = -1;
         SVar12 = 9;
         uStack_5c = 0x570376;
@@ -721,7 +721,7 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
       }
     }
     else if (iVar13 == -7) {
-      bVar2 = canNext(this);
+      bVar2 = canNext();
       if (bVar2) {
         performNext(this_01);
         ShipInterface::soundHigh(pSVar4);
@@ -839,7 +839,7 @@ void UI_Menu::runTrigger(void * param_2)
     }
     iVar6 = atoi(pcVar13);
     g_gameLogic[0x1c4] = (byte)0x0;
-    clearMenu(this);
+    clearMenu();
     this_01 = ghidra::any_singleton();
     pMVar7 = (this_01)->getMenu(iVar6);
     *(Menu **)((char *)this + 0x474) = pMVar7;
@@ -851,9 +851,9 @@ void UI_Menu::runTrigger(void * param_2)
       }
       (**(code **)(**(int **)(pMVar7 + 0x34c) + 8))();
     }
-    changedMenu(this);
+    changedMenu();
     *(undefined4 *)((char *)this + 0x430) = 0;
-    updateButtonSelected(this);
+    updateButtonSelected();
     (**(code **)(*(int *)this + 0x294))();
     iVar6 = -1;
     SVar15 = 8;
@@ -888,7 +888,7 @@ void UI_Menu::runTrigger(void * param_2)
       *(int *)(g_gameLogic + 0x74) = iVar6;
       ghidra::str::assign((std::string *)(g_gameData + 0xb4),"objectsinspace",0xe);
       g_gameLogic[0xa4] = (byte)0x0;
-      changedMenu(this);
+      changedMenu();
       (**(code **)(*(int *)this + 0x294))();
       uStack_40 = 0x570bcd;
       debugPrint("DETAIL","Selected save slot %d");
@@ -1012,7 +1012,7 @@ LAB_00570a95:
   uStack_40 = 0x570aee;
   debugPrint("DETAIL","Selected scenario %s");
   ShipInterface::soundHigh(pSVar4);
-  changedMenu(this);
+  changedMenu();
   (**(code **)(*(int *)this + 0x294))();
 LAB_00570bd0:
   ghidra::lib::vector___Tidy((ghidra::vector *)&local_20);
@@ -1067,7 +1067,7 @@ void UI_Menu::clearMenu()
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar3;
-  removeButtonData(this);
+  removeButtonData();
   iVar8 = *(int *)((char *)this + 0x474);
   uStack_58 = 0x570c8a;
   bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
@@ -1235,7 +1235,7 @@ void UI_Menu::changedMenu()
   // [cookie] pcVar6 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar6;
-  removeButtonData(this);
+  removeButtonData();
   local_58 = *(int *)((char *)this + 0x2a4) / 6;
   local_5c = (AnimationFrames *)0x0;
   iVar1 = *(int *)((char *)this + 0x474);
@@ -1514,8 +1514,8 @@ void UI_Menu::performPrev()
 
 {
   *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + -1;
-  changedMenu(this);
-  updateButtonSelected(this);
+  changedMenu();
+  updateButtonSelected();
                     // WARNING: Could not recover jumptable at 0x00571548. Too many branches
                     // WARNING: Treating indirect jump as call
   (**(code **)(*(int *)this + 0x294))();
@@ -1528,8 +1528,8 @@ void UI_Menu::performNext()
 
 {
   *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 1;
-  changedMenu(this);
-  updateButtonSelected(this);
+  changedMenu();
+  updateButtonSelected();
                     // WARNING: Could not recover jumptable at 0x00571568. Too many branches
                     // WARNING: Treating indirect jump as call
   (**(code **)(*(int *)this + 0x294))();
@@ -1607,7 +1607,7 @@ bool UI_Menu::keyUp(KeyCode param_1)
       uVar7 = *(int *)((char *)this + 0x46c) - iVar1 >> 2;
       if (uVar6 < uVar7) {
         if (((**(int **)(iVar1 + iVar4 * 4) < 0) || (-1 < **(int **)(iVar1 + uVar6 * 4))) ||
-           (bVar2 = canNext(this), !bVar2)) {
+           (bVar2 = canNext(), !bVar2)) {
           *(uint *)((char *)this + 0x430) = uVar6;
         }
         else {
@@ -1618,7 +1618,7 @@ bool UI_Menu::keyUp(KeyCode param_1)
         *(uint *)((char *)this + 0x430) = uVar7 - 1;
       }
     }
-    updateButtonSelected(this);
+    updateButtonSelected();
     piVar5 = *(int **)((char *)this + 0x468);
     uVar7 = 0;
     uVar6 = (uint)((int)*(int **)((char *)this + 0x46c) + (3 - (int)piVar5)) >> 2;
@@ -1656,7 +1656,7 @@ bool UI_Menu::keyUp(KeyCode param_1)
     if (bVar2) {
       *(undefined4 *)((char *)this + 0x430) = 0;
     }
-    updateButtonSelected(this);
+    updateButtonSelected();
     (**(code **)(*(int *)this + 0x294))();
     return true;
   }
@@ -1670,12 +1670,12 @@ LAB_0057177d:
     if (-1 < iVar4) goto LAB_0057177d;
     if ((*(int *)((char *)this + 0x434) != -1) && (0 < *(int *)((char *)this + 0x42c))) {
       *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + -1;
-      changedMenu(this);
-      updateButtonSelected(this);
+      changedMenu();
+      updateButtonSelected();
       (**(code **)(*(int *)this + 0x294))();
     }
   }
-  updateButtonSelected(this);
+  updateButtonSelected();
   piVar5 = *(int **)((char *)this + 0x468);
   uVar7 = 0;
   uVar6 = (uint)((int)*(int **)((char *)this + 0x46c) + (3 - (int)piVar5)) >> 2;

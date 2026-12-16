@@ -14,7 +14,7 @@ void SectorEditor::disable()
   pDVar1 = cocos2d::Director::getInstance();
   (*(EventDispatcher **)(pDVar1 + 0x58))->removeEventListener(*(EventListener **)((char *)this + 0x294));
   *(undefined4 *)((char *)this + 0x294) = 0;
-  describeCurrentState(this);
+  describeCurrentState();
   return;
 }
 
@@ -100,7 +100,7 @@ void SectorEditor::linkNavPoint(undefined4 param_2, undefined4 param_3)
 LAB_00525cd9:
       debugPrint("DETAIL",pcVar7,puVar8,uVar9,puVar10,uVar11,uVar2);
       *(undefined4 *)((char *)this + 0x27c) = 2;
-      describeCurrentState(this);
+      describeCurrentState();
     }
   }
   // [seh] ExceptionList = local_10;

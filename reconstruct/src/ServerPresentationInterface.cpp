@@ -481,7 +481,7 @@ switchD_00534ee3_default:
       (*(UIText **)((char *)this + 0x2a8))->setText(1, 0);
     }
   }
-  renderServerMenu(this);
+  renderServerMenu();
   pbVar5 = local_2c[0];
   // [seh] local_8 = CONCAT31(local_8._1_3_,8);
   pbVar7 = (std::string *)local_2c;

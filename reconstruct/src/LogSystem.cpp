@@ -119,7 +119,7 @@ void LogSystem::runLogic(float param_1)
           }
         }
       }
-      renderWarning(this);
+      renderWarning();
       *(undefined4 *)((char *)this + 0x30) = 0x40c00000;
     }
     if (*(int *)((char *)this + 0x10) == 0) {
@@ -147,7 +147,7 @@ void LogSystem::runLogic(float param_1)
     if (*(int *)((char *)this + 0x5c) != 0) {
       *(undefined1 *)(*(int *)((char *)this + 0x5c) + 3) = 0;
     }
-    cleanupWarning(this);
+    cleanupWarning();
   }
   else {
     local_30 = *(float *)((char *)this + 0x30) - local_30;

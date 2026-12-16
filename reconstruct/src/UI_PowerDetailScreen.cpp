@@ -62,7 +62,7 @@ void UI_PowerDetailScreen::render()
   // [seh] local_8 = 0xffffffff;
   (**(code **)(**(int **)((char *)this + 0x444) + 0x48))(0,0);
   (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x444));
-  updateRender(this);
+  updateRender();
   **(undefined1 **)((char *)this + 0x288) = 1;
   iVar1 = *(int *)this;
   uVar6 = cocos2d::Size::Size(local_24,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
@@ -78,8 +78,8 @@ void UI_PowerDetailScreen::specialDataCheckFunction(float param_1)
 {
   (**(code **)(*(int *)this + 0x290))();
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
-    updateText(this);
-    updateRender(this);
+    updateText();
+    updateRender();
   }
   return;
 }

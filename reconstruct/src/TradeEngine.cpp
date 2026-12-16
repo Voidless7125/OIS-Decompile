@@ -3076,8 +3076,8 @@ void TradeEngine::resetStates()
       uVar1 = uVar1 + 1;
     } while (uVar1 < (uint)(*(int *)((char *)this + 4) - *(int *)this >> 2));
   }
-  resetComponentFilter(this);
-  resetModuleFilter(this);
+  resetComponentFilter();
+  resetModuleFilter();
   return;
 }
 
@@ -7520,7 +7520,7 @@ bool TradeEngine::performPurchaseLicense()
   int iVar9;
   
   bVar6 = false;
-  bVar1 = canPurchaseLicense(this);
+  bVar1 = canPurchaseLicense();
   if (bVar1) {
     iVar9 = *(int *)((char *)this + 0xd0);
     uVar7 = 0;
@@ -7936,13 +7936,13 @@ void TradeEngine::getContractStr()
     bVar1 = true;
     iVar12 = *(int *)(*(int *)(g_gameData + 0x13c) + -4000 + uVar13 * 4);
   }
-  local_45 = canTakeCurrentContract(this);
+  local_45 = canTakeCurrentContract();
   if ((iVar12 == 0) || (*(int *)(iVar12 + 0x58) == 0)) {
 LAB_00490857:
     local_45 = false;
   }
   else {
-    bVar3 = canTakeCurrentContract(this);
+    bVar3 = canTakeCurrentContract();
     if (!bVar3) {
       ghidra::str::ctor
                 ((std::string *)&uStack_7c,*(std::string **)(iVar12 + 0x58));
@@ -8390,7 +8390,7 @@ bool TradeEngine::canTakeContract()
   
   if (((*(int *)((char *)this + 0xcc) == 3) && (*(int *)((char *)this + 0xd4) != -1)) &&
      (*(int *)((char *)this + 0xd4) < 1000)) {
-    bVar2 = canTakeCurrentContract(this);
+    bVar2 = canTakeCurrentContract();
     if ((bVar2) &&
        (iVar1 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398),
        *(uint *)((char *)this + 0xd4) < (uint)(*(int *)(iVar1 + 0x98) - *(int *)(iVar1 + 0x94) >> 2))) {
@@ -8431,7 +8431,7 @@ bool TradeEngine::takeContract()
   // [seh] puStack_c = &DAT_005bbe28;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  bVar8 = canTakeCurrentContract(this);
+  bVar8 = canTakeCurrentContract();
   if (!bVar8) {
     // [seh] ExceptionList = local_10;
     return false;
@@ -9266,7 +9266,7 @@ void TradeEngine::takeLoan()
   // [seh] puStack_c = &DAT_005bbf87;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  bVar3 = currentLoanValid(this);
+  bVar3 = currentLoanValid();
   if (!bVar3) {
     // [seh] ExceptionList = local_10;
     return;
@@ -9357,7 +9357,7 @@ void TradeEngine::repayLoan()
   // [seh] puStack_c = &DAT_005bbf87;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  bVar3 = currentRepaymentValid(this);
+  bVar3 = currentRepaymentValid();
   if (bVar3) {
     iVar1 = *(int *)((char *)this + 0xdc);
     pFVar4 = ghidra::any_singleton();
@@ -11675,7 +11675,7 @@ bool TradeEngine::performModuleTransaction()
   if (*(int *)((char *)this + 0x118) != -1) {
     local_18 = this;
     if (((char *)this)[0x109] == (byte)0x0) {
-      bVar5 = mechanicCanBuyModule(this);
+      bVar5 = mechanicCanBuyModule();
       if (bVar5) {
         iVar10 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398);
         piVar3 = *(int **)(*(int *)(iVar10 + 0x58) + *(int *)((char *)this + 0x118) * 4);
@@ -14170,7 +14170,7 @@ void TradeEngine::performBuyShip()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   local_28 = this;
-  bVar6 = shipCanBuy(this);
+  bVar6 = shipCanBuy();
   if (bVar6) {
     local_40 = (Ship *)&stack0xffffff8c;
     uStack_84 = 0x498eac;

@@ -1186,13 +1186,13 @@ LAB_0052f250:
   *(undefined4 *)((char *)this + 0x38c) = *(undefined4 *)((char *)this + 0x394);
   *(undefined4 *)((char *)this + 0x390) = *(undefined4 *)((char *)this + 0x398);
   if (*(int *)((char *)this + 0x3b0) == -1) {
-    if ((*(float *)((char *)this + 0x2d0) == 0.0) && (bVar8 = hasForcedConversationPending(this), bVar8)) {
+    if ((*(float *)((char *)this + 0x2d0) == 0.0) && (bVar8 = hasForcedConversationPending(), bVar8)) {
       bVar8 = true;
     }
     else {
       bVar8 = false;
     }
-    if ((bVar8) && (bVar8 = hasForcedConversationPending(this), bVar8)) {
+    if ((bVar8) && (bVar8 = hasForcedConversationPending(), bVar8)) {
       iVar18 = *(int *)((char *)this + 0x2d4);
       uVar19 = 0;
       if (*(int *)(iVar18 + 0x94) - *(int *)(iVar18 + 0x90) >> 2 != 0) {
@@ -1229,7 +1229,7 @@ LAB_0052f250:
     }
   }
   if ((bVar4) && (*(int *)(*(int *)(g_gameData + 0xd0) + 0x374) != 0)) {
-    switchToPComms(this);
+    switchToPComms();
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -2045,7 +2045,7 @@ void PresentationInterface::onKeyReleased(KeyCode param_1, Event * param_2)
     ((char *)this)[0x2f8] = (byte)0x0;
   }
   if ((((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 0))
-      || (bVar3 = hasForcedConversationPending(this), bVar3)) || (param_1 != 6)) {
+      || (bVar3 = hasForcedConversationPending(), bVar3)) || (param_1 != 6)) {
     pRVar6 = Singleton<RoomEditor>::getInstance();
     if (((pRVar6[0x278] != (byte)0x0) ||
         (pSVar7 = ghidra::any_singleton(), pSVar7[0x285] != (byte)0x0)) ||
@@ -2056,10 +2056,10 @@ void PresentationInterface::onKeyReleased(KeyCode param_1, Event * param_2)
         if ((*(float *)(local_44 + 0x334) != 0.0) ||
            (((*(int *)(g_gameData + 0xcc) != 0 &&
              (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) &&
-            (bVar3 = tabletActive(this), bVar3)))) goto LAB_00530a76;
+            (bVar3 = tabletActive(), bVar3)))) goto LAB_00530a76;
         if (*(int *)((char *)this + 0x350) != 0) {
           this_00 = *(RoomObject **)(*(int *)(*(int *)((char *)this + 0x350) + 0xc) + 0x54);
-          bVar3 = tabletActive(this);
+          bVar3 = tabletActive();
           this_01 = local_44;
           if (bVar3) {
             (local_44)->nextValidScreen();
@@ -2094,7 +2094,7 @@ void PresentationInterface::onKeyReleased(KeyCode param_1, Event * param_2)
               g_gameLogic[0x73] = (byte)0x1;
             }
             (this_00)->resetScreen(extraout_CL_00);
-            bVar3 = tabletActive(this);
+            bVar3 = tabletActive();
             if (bVar3) {
               setTabletScreen(this_04,*(int *)(this_00 + 0x388));
             }
@@ -2114,7 +2114,7 @@ LAB_00530896:
           pSVar7 = ghidra::any_singleton();
           (pSVar7)->disable();
         }
-        bVar3 = tabletActive(this);
+        bVar3 = tabletActive();
         this_03 = this_05;
         if (bVar3) goto LAB_00530654;
         moveToCameraPos(this_05,-1,(float)pSVar5);
@@ -2132,7 +2132,7 @@ LAB_00530896:
                       ((piVar12 = *(int **)(*(int *)(iVar10 + 0xc) + 0x188), piVar12 == (int *)0x0
                        || (cVar4 = (**(code **)(*piVar12 + 0x10))(0), cVar4 == '\0')))))) ||
                     (cVar4 = (**(code **)(**(int **)((char *)this + 0x350) + 0x20))(param_1,param_2),
-                    cVar4 == '\0')))) && (bVar3 = tabletActive(this), !bVar3)) {
+                    cVar4 == '\0')))) && (bVar3 = tabletActive(), !bVar3)) {
         if ((param_1 == 0xc) || (param_1 == 0xd)) {
           ((char *)this)[0x2f8] = (byte)0x0;
         }
@@ -2178,14 +2178,14 @@ LAB_00530896:
     fVar13 = 0.0;
     if (((PresentationData::m_talkMode != false) && (iVar10 = *(int *)((char *)this + 0x3a0), iVar10 != 0))
        && ((*(float *)(iVar10 + 0x334) != 0.0 ||
-           (bVar3 = tabletActive(this), iVar10 = extraout_EDX, bVar3)))) {
+           (bVar3 = tabletActive(), iVar10 = extraout_EDX, bVar3)))) {
       *(undefined1 *)(iVar10 + 0x34c) = 1;
       (*(RoomObject **)((char *)this + 0x3a0))->resetPosition();
       goto LAB_00530a76;
     }
     if ((*(float *)(*(int *)((char *)this + 0x3a0) + 0x334) != fVar13) ||
-       (bVar3 = hasForcedConversationPending(this), bVar3)) goto LAB_00530a76;
-    bVar3 = tabletActive(this);
+       (bVar3 = hasForcedConversationPending(), bVar3)) goto LAB_00530a76;
+    bVar3 = tabletActive();
     this_03 = extraout_ECX;
     if (!bVar3) {
       iVar10 = *(int *)(*(int *)(g_gameData + 0xcc) + 0x70);
@@ -2207,7 +2207,7 @@ LAB_00530654:
   }
   else {
     if (*(float *)(*(int *)((char *)this + 0x3a0) + 0x334) != 0.0) goto LAB_00530a76;
-    bVar3 = tabletActive(this);
+    bVar3 = tabletActive();
     this_03 = this_02;
     if (!bVar3) {
       if (*(int *)((char *)this + 0x3b0) == -1) {
@@ -3122,7 +3122,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
       if (((*(int *)((char *)this + 0x3a0) == 0) || (((char *)this)[0x39d] == (byte)0x0)) &&
          (this_00 = (*(Room **)((char *)this + 0x2d4))->getObjectClickedOn(), this_00 != (RoomObject *)0x0
          )) {
-        bVar1 = hasForcedConversationPending(this);
+        bVar1 = hasForcedConversationPending();
         if (bVar1) {
           // [seh] ExceptionList = local_10;
           return;

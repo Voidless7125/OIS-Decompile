@@ -475,7 +475,7 @@ void ComponentInterfaceInstance::damage(int param_1, DamageType param_2)
   // [cookie] uVar5 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar6 = getComponentCount(this);
+  iVar6 = getComponentCount();
   if (iVar6 == 0) {
     debugPrint("DETAIL","Unable to damage this module.");
     // [seh] ExceptionList = local_10;
@@ -536,7 +536,7 @@ void ComponentInterfaceInstance::damage(int param_1, DamageType param_2)
       iVar8 = iVar8 % 0x14;
       if (*(int *)(this + iVar8 * 4 + 4) == 0) {
         iVar8 = -1;
-        iVar9 = getComponentCount(this);
+        iVar9 = getComponentCount();
         if (iVar9 == 0) {
           debugPrint("DETAIL",
                      "Run out of components to damage. Resetting damage set and trying again.");

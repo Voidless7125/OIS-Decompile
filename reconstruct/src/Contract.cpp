@@ -733,7 +733,7 @@ void Contract::describeShortToVector()
     iVar9 = *(int *)((char *)this + 0x54);
   }
   if (0 < *(int *)(iVar9 + 0x44)) {
-    iVar9 = hoursLeft(this);
+    iVar9 = hoursLeft();
     if (iVar9 < 1) {
       local_1c = 0;
       uStack_18 = 0xf;

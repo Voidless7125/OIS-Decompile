@@ -369,7 +369,7 @@ UI_Sheet::~UI_Sheet()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  cleanupRender(this);
+  cleanupRender();
   pvVar1 = *(void **)((char *)this + 0x4b0);
   if (pvVar1 != (void *)0x0) {
     pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x4b8) - (int)pvVar1 & 0xfffffffc);

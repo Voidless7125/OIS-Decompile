@@ -100,7 +100,7 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
   uint uVar4;
   
   if (*(int *)((char *)this + 0x30) == 0) {
-    initialise(this);
+    initialise();
   }
   ghidra::str::assign((std::string *)(g_gameData + 0x25c),"",0);
   *(undefined4 *)(g_gameData + 0x274) = 0xffffffff;

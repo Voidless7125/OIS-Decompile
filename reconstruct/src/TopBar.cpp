@@ -113,7 +113,7 @@ TopBar::~TopBar()
   // [seh] local_10 = ExceptionList;
   // [cookie] pSVar3 = (ScreenTab *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  cleanupRender(this);
+  cleanupRender();
   ghidra::lib::_Destroy_range___x28_x29(extraout_ECX,pSVar3,unaff_EDI);
   *(undefined4 *)((char *)this + 0x6c) = *(undefined4 *)((char *)this + 0x68);
   if (*(Ref **)((char *)this + 0x2c) != (Ref *)0x0) {
@@ -463,7 +463,7 @@ void TopBar::runLogic(float param_1)
   float fVar7;
   
   if (((char *)this)[1] != (byte)0x0) {
-    render(this);
+    render();
     return;
   }
   fVar6 = in_XMM1_Da;
@@ -484,7 +484,7 @@ LAB_005628ac:
       ghidra::lib::basic_string__operator_x3d
                 ((std::string *)((char *)this + 0x14),(std::string *)(iVar2 + 0x18));
     }
-    render(this);
+    render();
     fVar6 = in_XMM1_Da;
   }
 LAB_005628ea:
@@ -500,7 +500,7 @@ LAB_005628ea:
   }
   else {
     *(int *)((char *)this + 8) = iVar2;
-    render(this);
+    render();
     fVar5 = 2.0;
     *(undefined4 *)((char *)this + 4) = 0x40000000;
     fVar6 = in_XMM1_Da;
@@ -535,7 +535,7 @@ LAB_00562954:
     }
     else if ((iVar2 == 3) && (*(float *)((char *)this + 0x78) != fVar7)) {
       *(undefined4 *)((char *)this + 0x78) = 0;
-      updateBarPosition(this);
+      updateBarPosition();
       return;
     }
     return;
@@ -549,7 +549,7 @@ LAB_00562954:
         *(undefined4 *)((char *)this + 0x78) = 0x41400000;
         *(undefined4 *)((char *)this + 0x74) = 0;
       }
-      updateBarPosition(this);
+      updateBarPosition();
       return;
     }
     if (iVar2 != 2) {
@@ -640,7 +640,7 @@ void TopBar::render()
   // [cookie] pbVar3 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pbVar3;
-  cleanupRender(this);
+  cleanupRender();
   if (*(int *)((char *)this + 0x60) == 0) goto LAB_00563747;
   pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 0;

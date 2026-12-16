@@ -1414,7 +1414,7 @@ bool TabletManager::keyPressed(KeyCode param_1)
     case 10:
     case 0x23:
     case 0xa4:
-      selectElement(this);
+      selectElement();
       return true;
     case 0x1c:
     case 0x25:

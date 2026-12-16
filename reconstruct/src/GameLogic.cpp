@@ -1815,7 +1815,7 @@ void GameLogic::completeSingleplayerScenario(bool param_1)
   // [cookie] fVar4 = (float)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = fVar4;
-  bVar3 = hasPassenger(this);
+  bVar3 = hasPassenger();
   pGVar11 = g_gameData;
   if (bVar3) {
     g_gameData[0x1c7] = (byte)0x1;
@@ -9553,7 +9553,7 @@ void GameLogic::setLocalServer(char * param_2)
   // [seh] local_8 = 0;
   local_30 = g_gameLogic;
   local_14 = pcVar7;
-  getCurrentLocalServers(this);
+  getCurrentLocalServers();
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   uVar14 = 0;
   local_34 = (local_3c - local_40) / 0x18;

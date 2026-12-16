@@ -109,7 +109,7 @@ UI_TextField::UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * p
         *(undefined4 *)((char *)this + 0x434) = 0;
       }
       else {
-        resetButtonsValid(this);
+        resetButtonsValid();
       }
       (**(code **)(*(int *)this + 0x294))();
       uVar6 = local_1c;
@@ -303,7 +303,7 @@ void UI_TextField::render()
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))();
   *(int *)((char *)this + 0x438) = *(int *)((char *)this + 0x2a0) + -0xd;
-  resetButtonsValid(this);
+  resetButtonsValid();
   *(int *)((char *)this + 0x42c) =
        (int)(*(int *)((char *)this + 0x2a4) + -4 + (*(int *)((char *)this + 0x2a4) + -4 >> 0x1f & 7U)) >> 3;
   local_50 = *(uint *)((char *)this + 1000);
@@ -328,7 +328,7 @@ void UI_TextField::render()
     }
     *(int *)((char *)this + 0x434) = iVar2;
   }
-  resetButtonsValid(this);
+  resetButtonsValid();
   pbVar3 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8._0_1_ = 2;
   pSVar4 = cocos2d::ui::Scale9Sprite::create(pbVar3);
@@ -628,7 +628,7 @@ void UI_TextField::specialDataCheckFunction(float param_1)
         *(undefined4 *)((char *)this + 0x434) = 0;
       }
       else {
-        resetButtonsValid(this);
+        resetButtonsValid();
       }
       (**(code **)(*(int *)this + 0x294))();
       uVar5 = local_1c;

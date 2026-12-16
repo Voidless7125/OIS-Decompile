@@ -112,8 +112,8 @@ void Screen_TradeTerminal::configure()
                      *(int *)((char *)this + 0x14),*(int *)((char *)this + 0x18),(ghidra::vector *)((char *)this + 0x34));
   // [seh] local_8._0_1_ = 0;
   *(undefined4 *)((char *)this + 0x20) = uVar4;
-  renderWelcomeMessage(this);
-  renderBottomLine(this);
+  renderWelcomeMessage();
+  renderBottomLine();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
   ppuStack_234 = std::_Func_impl_no_alloc<>::vftable;
   pcStack_230 = cmd_List;
@@ -335,7 +335,7 @@ void Screen_TradeTerminal::configure()
   }
   // [seh] local_8 = local_8 & 0xffffff00;
   ((Command *)local_54)->~Command();
-  renderBottomLine(this);
+  renderBottomLine();
   (*(TextEngine **)((char *)this + 0x20))->render();
   (local_1dc)->~Widget();
   // [seh] ExceptionList = local_10;
@@ -639,7 +639,7 @@ void Screen_TradeTerminal::renderWelcomeMessage()
 void Screen_TradeTerminal::updateScreenCall()
 
 {
-  renderBottomLine(this);
+  renderBottomLine();
   (*(TextEngine **)((char *)this + 0x20))->render();
   return;
 }
@@ -2130,8 +2130,8 @@ void Screen_TradeTerminal::reset()
   ghidra::lib::_Destroy_range___x28_x29((std::string *)this,unaff_EDI,unaff_ESI);
   puVar1[1] = *puVar1;
   (this_00)->render();
-  renderWelcomeMessage(this);
-  renderBottomLine(this);
+  renderWelcomeMessage();
+  renderBottomLine();
   (*(TextEngine **)((char *)this + 0x20))->render();
   return;
 }

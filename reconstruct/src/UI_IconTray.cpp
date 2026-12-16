@@ -343,7 +343,7 @@ UI_IconTray::~UI_IconTray()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  cleanupRender(this);
+  cleanupRender();
   pvVar1 = *(void **)((char *)this + 0x48c);
   if (pvVar1 != (void *)0x0) {
     pnVar3 = (nothrow_t *)(*(int *)((char *)this + 0x494) - (int)pvVar1 & 0xfffffffc);
@@ -1362,7 +1362,7 @@ void UI_IconTray::mouseMove(float param_2, float param_3)
      (UVar7 = (byte)0x0, 0.0 <= param_3)) {
     UVar7 = (byte)0x1;
   }
-  bVar3 = canNext(this);
+  bVar3 = canNext();
   UVar4 = (byte)0x0;
   if (((bVar3) && ((float)(*(int *)((char *)this + 0x2a0) + -0xc) <= param_2)) &&
      ((param_2 < (float)*(int *)((char *)this + 0x2a0) && (param_3 < (float)*(int *)((char *)this + 0x2a4))))) {
@@ -1438,7 +1438,7 @@ void UI_IconTray::mouseUp(float param_2, float param_3)
   }
   if (((char *)this)[0x431] == (byte)0x0) {
     if (((char *)this)[0x432] == (byte)0x0) goto LAB_0056d6f5;
-    bVar1 = canNext(this);
+    bVar1 = canNext();
     if (!bVar1) goto LAB_0056d6f5;
     *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 1;
   }

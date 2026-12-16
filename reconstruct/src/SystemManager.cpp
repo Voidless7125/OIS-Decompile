@@ -82,7 +82,7 @@ bool SystemManager::drawPower(float param_1)
   // [cookie] uVar5 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar5;
-  totalCurrentPower(this);
+  totalCurrentPower();
   if (in_XMM1_Da <= in_XMM0_Da) {
     uVar8 = 0;
     iVar2 = *(int *)((char *)this + 0x3c);
@@ -826,9 +826,9 @@ int SystemManager::getCurrentPowerPercentage()
       bVar2 = *(int *)(iVar1 + 0x158) == 2;
     }
     if (!bVar2) {
-      totalCurrentPower(this);
+      totalCurrentPower();
       fVar3 = in_XMM0_Da;
-      totalPossiblePower(this);
+      totalPossiblePower();
       return (int)((in_XMM0_Da / fVar3) * 100.0);
     }
   }

@@ -335,7 +335,7 @@ int ShipModule::getFreeHousingSlots()
   if (*(int *)(iVar1 + 4) != 8) {
     return 0;
   }
-  iVar2 = getHousedObjectCount(this);
+  iVar2 = getHousedObjectCount();
   return (int)(*(float *)(iVar1 + 0x104) - (float)iVar2);
 }
 

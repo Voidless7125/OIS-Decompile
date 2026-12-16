@@ -541,8 +541,8 @@ void TabletOmega::render(bool param_1)
   int iVar9;
   char *pcVar10;
   
-  renderHeader(this);
-  renderFooter(this);
+  renderHeader();
+  renderFooter();
   if (*(int *)((char *)this + 0x28) != 0) {
     pTVar4 = this + 0xc;
     *(undefined4 *)((char *)this + 0x1c) = 0;

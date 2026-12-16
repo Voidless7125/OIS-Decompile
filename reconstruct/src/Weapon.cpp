@@ -178,7 +178,7 @@ Weapon::Weapon(Ship * param_1, WeaponClass * param_2)
   *(undefined4 *)((char *)this + 0x420) = 0;
   *(undefined1 *)(*(int *)((char *)this + 0x40) + 0x34) = 0;
   ((char *)this)[0x235] = (byte)0x0;
-  updateTarget(this);
+  updateTarget();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -352,7 +352,7 @@ void Weapon::destroy()
   }
   debugPrint("DETAIL","%s: I am destroyed.",pWVar1);
   if ((((char *)this)[0x3cc] == (byte)0x0) && (((char *)this)[0x3c5] != (byte)0x0)) {
-    detonateWarhead(this);
+    detonateWarhead();
   }
   ((char *)this)[0x3cc] = (byte)0x1;
   return;
@@ -1051,7 +1051,7 @@ void Weapon::runLogic(float param_1)
     *(float *)((char *)this + 0x41c) =
          (1.5 - fVar6 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 * fVar6;
   }
-  updateTarget(this);
+  updateTarget();
   iVar1 = *(int *)((char *)this + 0x38c);
   if (iVar1 != 0) {
     if (*(int *)(iVar1 + 0x30) == 1) {
@@ -1427,7 +1427,7 @@ LAB_0051ec11:
     }
     // [seh] local_8 = 0xffffffff;
     if (bVar10) {
-      goActive(this);
+      goActive();
     }
     iVar7 = *(int *)(*(int *)((char *)this + 0x40) + 4);
     bVar10 = *(char *)(iVar7 + 0x62) == '\0';

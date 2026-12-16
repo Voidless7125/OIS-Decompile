@@ -190,7 +190,7 @@ UI_NavMap::~UI_NavMap()
       }
     }
   }
-  cleanupRender(this);
+  cleanupRender();
   uVar7 = *(uint *)((char *)this + 0x4f8);
   if (0xf < uVar7) {
     pvVar1 = *(void **)((char *)this + 0x4e4);
@@ -790,16 +790,16 @@ void UI_NavMap::render()
   if (((char *)this)[0x45d] == (byte)0x0) {
     if (PresentationData::m_mapZoomLevel != 0) goto LAB_00576676;
 LAB_00576887:
-    renderCluster(this);
+    renderCluster();
   }
   else {
     if (PresentationData::m_tabletMapZoomLevel == 0) goto LAB_00576887;
 LAB_00576676:
-    renderSector(this);
+    renderSector();
     if (((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1))
        && (pSVar4 = ghidra::any_singleton(), pSVar4[0x285] == (byte)0x0)) {
       if (((char *)this)[0x45d] != (byte)0x0) goto LAB_0057689d;
-      renderMiniMap(this);
+      renderMiniMap();
     }
   }
   if (((((char *)this)[0x45d] == (byte)0x0) && (*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) == 3)) &&

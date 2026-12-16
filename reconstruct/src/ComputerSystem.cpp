@@ -510,7 +510,7 @@ void ComputerSystem::sendCurrentDraft()
 void ComputerSystem::doneWithDraft()
 
 {
-  showDrafts(this);
+  showDrafts();
   debugPrint("DETAIL","doneWithDraft()");
   *(undefined4 *)((char *)this + 0x5c) = 0;
   return;
@@ -540,7 +540,7 @@ void ComputerSystem::showDrafts()
 void ComputerSystem::doneWithEmail()
 
 {
-  showEmails(this);
+  showEmails();
   *(undefined4 *)((char *)this + 8) = 0;
   debugPrint("DETAIL","doneWithEmail()");
   *(undefined4 *)((char *)this + 0x18) = 0;
@@ -562,7 +562,7 @@ void ComputerSystem::showEmails()
 void ComputerSystem::doneWithArticle()
 
 {
-  showArticles(this);
+  showArticles();
   *(undefined4 *)((char *)this + 8) = 0;
   return;
 }

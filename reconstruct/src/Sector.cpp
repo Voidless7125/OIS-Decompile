@@ -1091,7 +1091,7 @@ void Sector::setNewBounties()
   local_48 = 0;
   local_38 = this;
   local_14 = pDVar7;
-  clearBounties(this);
+  clearBounties();
   local_50 = diceRoll(pDVar7);
   local_3c = (void *)0x0;
   ppAVar21 = (AnimationFrames **)0x0;

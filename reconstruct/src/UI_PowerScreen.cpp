@@ -897,7 +897,7 @@ void UI_PowerScreen::specialDataCheckFunction(float param_1)
 
 {
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
-    updateRender(this);
+    updateRender();
   }
   return;
 }
@@ -950,12 +950,12 @@ void UI_PowerScreen::mouseUp(float param_2, float param_3)
     }
     (this_00)->sendShipCommand(0x7b,(double)((ulonglong)uVar2 << 0x20),(double)CONCAT44(unaff_ESI,unaff_EDI)
 ,(double)CONCAT44(puVar5,pvVar4));
-    updateRender(this);
+    updateRender();
     // [seh] ExceptionList = pvVar4;
     return;
   }
   ShipInterface::doPwrSelectModule(*(Ship **)(g_gameData + 0xd0),uVar3,0,0);
-  updateRender(this);
+  updateRender();
   // [seh] ExceptionList = pvVar4;
   return;
 }

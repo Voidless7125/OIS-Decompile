@@ -17,7 +17,7 @@ void SoundEngine::shutdown()
   undefined4 *puVar7;
   
   debugPrint("GAME","Shutting down sound engine");
-  removeAllSounds(this);
+  removeAllSounds();
   if (*(int *)((char *)this + 0x6c) != 0) {
     FMOD::System::release();
     *(undefined4 *)((char *)this + 0x6c) = 0;
@@ -27,7 +27,7 @@ void SoundEngine::shutdown()
   do {
     if (puVar7 == puVar1) {
       *(undefined4 *)((char *)this + 0x5c) = *(undefined4 *)((char *)this + 0x58);
-      removeAllSounds(this);
+      removeAllSounds();
       return;
     }
     piVar2 = (int *)*puVar7;
@@ -288,7 +288,7 @@ void SoundEngine::resumeTrack()
       return;
     }
   }
-  playNewTrack(this);
+  playNewTrack();
   return;
 }
 
@@ -681,7 +681,7 @@ LAB_0055a59a:
       }
       if (*(int *)((char *)this + 0x48) != 0) goto LAB_0055a5f9;
     }
-    playNewTrack(this);
+    playNewTrack();
   }
 LAB_0055a5f9:
   uVar18 = 0;

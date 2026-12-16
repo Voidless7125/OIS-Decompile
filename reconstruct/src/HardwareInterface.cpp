@@ -250,7 +250,7 @@ void HardwareInterface::runSyncLogic(float param_1)
           if (bVar4) {
             *(undefined4 *)((char *)this + 100) = 3;
             debugPrint("HARDWARE","Port %d: entered ACTIVE state");
-            forceUpdateDataRequests(this);
+            forceUpdateDataRequests();
             ghidra::lib::vector___Tidy((ghidra::vector *)&local_a0);
             goto LAB_00416d0f;
           }

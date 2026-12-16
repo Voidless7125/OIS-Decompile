@@ -24,7 +24,7 @@ void Screen_Custom::configure()
   int iVar2;
   
   if (*(int *)((char *)this + 0x10) != 0) {
-    configureElements(this);
+    configureElements();
     iVar2 = *(int *)((char *)this + 0x10);
     iVar3 = *(int *)((char *)this + 0xc);
     if ((ghidra::vector *)(iVar3 + 0x94) != (ghidra::vector *)(iVar2 + 0x70)) {

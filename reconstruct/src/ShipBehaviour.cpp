@@ -952,7 +952,7 @@ LAB_00503bb2:
         bVar5 = false;
       }
       if (!bVar5) {
-        uVar14 = getNextTubeWithValidWeapon(this);
+        uVar14 = getNextTubeWithValidWeapon();
         iVar7 = *(int *)((char *)this + 0x6c);
         *(uint *)((char *)this + 0x5c) = uVar14;
       }
