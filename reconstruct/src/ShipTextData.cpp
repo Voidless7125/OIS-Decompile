@@ -8399,10 +8399,10 @@ void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
       ghidra::str::append((std::string *)&local_44,pcVar9,*(uint *)(pcVar5 + 0x10));
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
-      cocos2d::Vec2::Vec2((Vec2 *)&local_e0,(float)*(double *)(pGVar12 + 0x20),
+      new ((Vec2 *)&local_e0) cocos2d::Vec2((float)*(double *)(pGVar12 + 0x20),
                           (float)*(double *)(pGVar12 + 0x28));
       // [seh] local_8 = 0x24;
-      cocos2d::Vec2::Vec2((Vec2 *)&local_e8,(float)*(double *)(pSVar2 + 0x28),
+      new ((Vec2 *)&local_e8) cocos2d::Vec2((float)*(double *)(pSVar2 + 0x28),
                           (float)*(double *)(pSVar2 + 0x30));
       // [seh] local_8 = 0x25;
       fVar13 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
@@ -8481,10 +8481,10 @@ LAB_004f7951:
       ghidra::str::append((std::string *)&local_44,pbVar4);
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
-      cocos2d::Vec2::Vec2((Vec2 *)&local_e0,(float)*(double *)(pGVar12 + 0x20),
+      new ((Vec2 *)&local_e0) cocos2d::Vec2((float)*(double *)(pGVar12 + 0x20),
                           (float)*(double *)(pGVar12 + 0x28));
       // [seh] local_8 = 0x2f;
-      cocos2d::Vec2::Vec2((Vec2 *)&local_e8,(float)*(double *)(pSVar2 + 0x28),
+      new ((Vec2 *)&local_e8) cocos2d::Vec2((float)*(double *)(pSVar2 + 0x28),
                           (float)*(double *)(pSVar2 + 0x30));
       // [seh] local_8 = 0x30;
       fVar13 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
@@ -9409,10 +9409,10 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
             ghidra::str::append((std::string *)&local_44,pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_2c);
-            cocos2d::Vec2::Vec2((Vec2 *)&local_f4,(float)*(double *)(pGVar1 + 0x20),
+            new ((Vec2 *)&local_f4) cocos2d::Vec2((float)*(double *)(pGVar1 + 0x20),
                                 (float)*(double *)(pGVar1 + 0x28));
             // [seh] local_8._0_1_ = 0x21;
-            cocos2d::Vec2::Vec2((Vec2 *)&local_fc,(float)*(double *)(pSVar3 + 0x28),
+            new ((Vec2 *)&local_fc) cocos2d::Vec2((float)*(double *)(pSVar3 + 0x28),
                                 (float)*(double *)(pSVar3 + 0x30));
             // [seh] local_8._0_1_ = 0x22;
             fVar17 = ((Vec2 *)&local_fc)->getDistance(*(Vec2 *)&local_f4);

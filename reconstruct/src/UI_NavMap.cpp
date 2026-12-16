@@ -816,7 +816,7 @@ LAB_00576676:
     fStack_b8 = (float)*(int *)((char *)this + 0x2a0);
     (**(code **)(**(int **)((char *)this + 0x4b0) + 0x3c))();
     iVar7 = **(int **)((char *)this + 0x4b0);
-    cocos2d::Color3B::Color3B((Color3B *)((int)&local_14 + 1),'\0','\0','\0');
+    new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0','\0','\0');
     (**(code **)(iVar7 + 0x25c))();
     (**(code **)(**(int **)((char *)this + 0x4b0) + 0x244))();
     (**(code **)(*(int *)this + 0x108))();
@@ -2611,7 +2611,7 @@ LAB_00579a28:
     }
   }
   iVar2 = **(int **)(pNVar3 + 0x28);
-  uVar8 = cocos2d::Color3B::Color3B(this_01,uVar10,uVar11,uVar12);
+  uVar8 = new (this_01) cocos2d::Color3B(uVar10,uVar11,uVar12);
   (**(code **)(iVar2 + 0x25c))(uVar8);
 switchD_0057999c_default:
   (**(code **)(*(int *)this + 0x108))(*(undefined4 *)(pNVar3 + 0x28),5);
@@ -3154,7 +3154,7 @@ void UI_NavMap::renderCraft(Ship * param_1, SensorData * param_2, float param_3)
       if (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pGVar3 + 0xd0) + 0x40) + 0x28) + 8) + 0xb0)
           == 2) {
         iVar1 = *(int *)pSVar7;
-        cocos2d::Color3B::Color3B((Color3B *)((int)&local_30 + 1),200,200,0xff);
+        new ((Color3B *)((int)&local_30 + 1)) cocos2d::Color3B(200,200,0xff);
         (**(code **)(iVar1 + 0x25c))();
       }
       local_34 = 0x3f000000;
@@ -3410,7 +3410,7 @@ void UI_NavMap::renderSector()
     (**(code **)(**(int **)((char *)this_ + 0x47c) + 0x4c))();
     // [seh] local_8 = 0xffffffff;
     iVar21 = **(int **)((char *)this_ + 0x47c);
-    cocos2d::Color3B::Color3B((Color3B *)&local_80,0xff,'\0','\0');
+    new ((Color3B *)&local_80) cocos2d::Color3B(0xff,'\0','\0');
     (**(code **)(iVar21 + 0x25c))();
     (**(code **)(*(int *)this_ + 0x108))();
   }
@@ -3564,7 +3564,7 @@ LAB_0057aee3:
             }
             (**(code **)(**(int **)((char *)this_ + 0x478) + 0x40))();
             iVar21 = **(int **)((char *)this_ + 0x478);
-            cocos2d::Color3B::Color3B((Color3B *)&local_80,0xa4,0xf9,0x9e);
+            new ((Color3B *)&local_80) cocos2d::Color3B(0xa4,0xf9,0x9e);
             (**(code **)(iVar21 + 0x25c))();
             (**(code **)(**(int **)((char *)this_ + 0x478) + 0xb4))();
             UVar29 = ((char *)this_)[0x45d];
@@ -3726,35 +3726,35 @@ LAB_0057b953:
                         ((std::string *)&stack0xfffffebc,"NavMap_EditorNavMesh_Danger.png");
               local_58 = (UIText *)loadSprite();
               iVar21 = *(int *)local_58;
-              cocos2d::Color3B::Color3B((Color3B *)((int)&local_e0 + 1),0xff,'\0',0xff);
+              new ((Color3B *)((int)&local_e0 + 1)) cocos2d::Color3B(0xff,'\0',0xff);
             }
             else if (iVar21 == 2) {
               ghidra::str::ctor
                         ((std::string *)&stack0xfffffebc,"NavMap_EditorNavMesh_Danger.png");
               local_58 = (UIText *)loadSprite();
               iVar21 = *(int *)local_58;
-              cocos2d::Color3B::Color3B((Color3B *)((int)&local_6c + 1),0xff,0xff,'\0');
+              new ((Color3B *)((int)&local_6c + 1)) cocos2d::Color3B(0xff,0xff,'\0');
             }
             else if (iVar21 == 3) {
               ghidra::str::ctor
                         ((std::string *)&stack0xfffffebc,"NavMap_EditorNavMesh_Danger.png");
               local_58 = (UIText *)loadSprite();
               iVar21 = *(int *)local_58;
-              cocos2d::Color3B::Color3B((Color3B *)((int)&local_9c + 1),0xff,'\x7f','\0');
+              new ((Color3B *)((int)&local_9c + 1)) cocos2d::Color3B(0xff,'\x7f','\0');
             }
             else if (iVar21 == 4) {
               ghidra::str::ctor
                         ((std::string *)&stack0xfffffebc,"NavMap_EditorNavMesh_Danger.png");
               local_58 = (UIText *)loadSprite();
               iVar21 = *(int *)local_58;
-              cocos2d::Color3B::Color3B((Color3B *)((int)&local_a0 + 1),0xff,'\0','\0');
+              new ((Color3B *)((int)&local_a0 + 1)) cocos2d::Color3B(0xff,'\0','\0');
             }
             else {
               ghidra::str::ctor
                         ((std::string *)&stack0xfffffebc,"NavMap_EditorNavMesh_Stealth.png");
               local_58 = (UIText *)loadSprite();
               iVar21 = *(int *)local_58;
-              cocos2d::Color3B::Color3B((Color3B *)((int)&local_84 + 1),0xff,0xff,0xff);
+              new ((Color3B *)((int)&local_84 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
             }
           }
           else {
@@ -3762,7 +3762,7 @@ LAB_0057b953:
                       ((std::string *)&stack0xfffffebc,"NavMap_EditorNavMesh_StationLink.png");
             local_58 = (UIText *)loadSprite();
             iVar21 = *(int *)local_58;
-            cocos2d::Color3B::Color3B((Color3B *)&local_80,0xff,0xff,0xff);
+            new ((Color3B *)&local_80) cocos2d::Color3B(0xff,0xff,0xff);
           }
         }
         else {
@@ -3773,14 +3773,14 @@ LAB_0057b953:
           ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)(pSVar13 + 0xa8),(uint)local_60);
         }
         (**(code **)(iVar21 + 0x25c))();
-        cocos2d::Vec2::Vec2((Vec2 *)local_90,0.5,0.5);
+        new ((Vec2 *)local_90) cocos2d::Vec2(0.5,0.5);
         // [seh] local_8 = 0x24;
         (**(code **)((int)*(float *)local_58 + 0xa0))();
         // [seh] local_8 = 0xffffffff;
         ((Vec2 *)local_90)->~Vec2();
         pUVar15 = local_60;
         ppJVar17 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)(pSVar13 + 0xa8),(uint)local_60);
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffec4,(Vec2 *)(*ppJVar17 + 8));
+        new ((Vec2 *)&stack0xfffffec4) cocos2d::Vec2((Vec2 *)(*ppJVar17 + 8));
         positionForWorldPosition(this_);
         // [seh] local_8 = 0x25;
         (**(code **)((int)*(float *)local_58 + 0x4c))();
@@ -3812,7 +3812,7 @@ LAB_0057b953:
               pVVar39 = (Vec2 *)&DAT_000000c0;
               (**(code **)((int)*(float *)local_58 + 0x244))();
               ppJVar17 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)local_68,(uint)pUVar15);
-              cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffec4,(Vec2 *)(*ppJVar17 + 8));
+              new ((Vec2 *)&stack0xfffffec4) cocos2d::Vec2((Vec2 *)(*ppJVar17 + 8));
               pVVar19 = (Vec2 *)positionForWorldPosition(this_);
               // [seh] local_8 = 0x26;
               (**(code **)((int)*(float *)local_58 + 0x4c))();
@@ -3828,15 +3828,15 @@ LAB_0057b953:
               in_XMM0_Da = (UIText *)((float)local_5c / *pfVar12);
               (**(code **)((int)fVar35 + 0x2c))();
               local_74 = &stack0xfffffebc;
-              cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffebc,pVVar33);
+              new ((Vec2 *)&stack0xfffffebc) cocos2d::Vec2(pVVar33);
               pUVar15 = local_60;
               // [seh] local_8 = 0x27;
               ppJVar17 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)local_68,(uint)local_60);
-              cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffeb4,(Vec2 *)(*ppJVar17 + 8));
+              new ((Vec2 *)&stack0xfffffeb4) cocos2d::Vec2((Vec2 *)(*ppJVar17 + 8));
               // [seh] local_8 = 0xffffffff;
               angleInDegreesFrom();
               (**(code **)((int)*(float *)local_58 + 0xbc))();
-              cocos2d::Vec2::Vec2((Vec2 *)&local_b0,0.5,0.0);
+              new ((Vec2 *)&local_b0) cocos2d::Vec2(0.5,0.0);
               // [seh] local_8 = 0x28;
               (**(code **)((int)*(float *)local_58 + 0xa0))();
               // [seh] local_8 = 0xffffffff;
@@ -3863,13 +3863,13 @@ LAB_0057b953:
       do {
         ghidra::str::ctor((std::string *)&stack0xfffffebc,"NavMap_Zone.png");
         local_58 = (UIText *)loadSprite();
-        cocos2d::Vec2::Vec2((Vec2 *)local_90,0.5,0.5);
+        new ((Vec2 *)local_90) cocos2d::Vec2(0.5,0.5);
         // [seh] local_8 = 0x29;
         (**(code **)(*(int *)local_58 + 0xa0))();
         // [seh] local_8 = 0xffffffff;
         ((Vec2 *)local_90)->~Vec2();
         ppJVar17 = ghidra::lib::vector__operator_x5b_x5d(pvVar28,(uint)pUVar15);
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffec8,(Vec2 *)(*ppJVar17 + 0xe8));
+        new ((Vec2 *)&stack0xfffffec8) cocos2d::Vec2((Vec2 *)(*ppJVar17 + 0xe8));
         positionForWorldPosition(this_);
         // [seh] local_8 = 0x2a;
         (**(code **)(*(int *)local_58 + 0x4c))();
@@ -3886,10 +3886,10 @@ LAB_0057b953:
           strUsingArgs(&stack0xfffffeac);
           local_58 = (UIText *)loadSprite();
           iVar21 = *(int *)local_58;
-          cocos2d::Color3B::Color3B((Color3B *)((int)&local_a0 + 1),0xff,'\0','\0');
+          new ((Color3B *)((int)&local_a0 + 1)) cocos2d::Color3B(0xff,'\0','\0');
           (**(code **)(iVar21 + 0x25c))();
           ppJVar17 = ghidra::lib::vector__operator_x5b_x5d(pvVar28,(uint)local_60);
-          cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffeb8,(Vec2 *)(*ppJVar17 + 0xe8));
+          new ((Vec2 *)&stack0xfffffeb8) cocos2d::Vec2((Vec2 *)(*ppJVar17 + 0xe8));
           positionForWorldPosition(this_);
           // [seh] local_8 = 0x2d;
           (**(code **)((int)*(float *)local_58 + 0x4c))();
@@ -3907,7 +3907,7 @@ LAB_0057b953:
           (**(code **)((int)*(float *)local_58 + 0xb0))();
           (**(code **)((int)fVar35 + 0x40))();
           (**(code **)((int)*(float *)local_58 + 0x244))();
-          cocos2d::Vec2::Vec2((Vec2 *)&local_cc,0.5,0.5);
+          new ((Vec2 *)&local_cc) cocos2d::Vec2(0.5,0.5);
           // [seh] local_8 = 0x2e;
           (**(code **)((int)*(float *)local_58 + 0xa0))();
           pVVar19 = (Vec2 *)&local_cc;
@@ -3916,10 +3916,10 @@ LAB_0057b953:
           ghidra::str::ctor((std::string *)&stack0xfffffeac,"white.png");
           local_58 = (UIText *)loadSprite();
           iVar21 = *(int *)local_58;
-          cocos2d::Color3B::Color3B((Color3B *)((int)&local_84 + 1),0xff,'\0','\0');
+          new ((Color3B *)((int)&local_84 + 1)) cocos2d::Color3B(0xff,'\0','\0');
           (**(code **)(iVar21 + 0x25c))();
           (**(code **)((int)*(float *)local_58 + 0x244))();
-          cocos2d::Vec2::Vec2((Vec2 *)&local_a8,0.5,0.5);
+          new ((Vec2 *)&local_a8) cocos2d::Vec2(0.5,0.5);
           // [seh] local_8 = 0x2b;
           (**(code **)((int)*(float *)local_58 + 0xa0))();
           // [seh] local_8 = 0xffffffff;
@@ -3944,7 +3944,7 @@ LAB_0057b953:
           (**(code **)((int)*(float *)local_58 + 0xb0))();
           (**(code **)((int)fVar35 + 0x3c))();
           ppJVar17 = ghidra::lib::vector__operator_x5b_x5d(pvVar28,(uint)local_60);
-          cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffea8,(Vec2 *)(*ppJVar17 + 0xe8));
+          new ((Vec2 *)&stack0xfffffea8) cocos2d::Vec2((Vec2 *)(*ppJVar17 + 0xe8));
           this_ = local_7c;
           positionForWorldPosition(local_7c);
           // [seh] local_8 = 0x2c;
@@ -3960,7 +3960,7 @@ LAB_0057b953:
         strUsingArgs(acStack_174,"`8%s",pcVar22);
         in_XMM0_Da = (UIText *)&DAT_3f800000;
         local_64 = UIText::create();
-        cocos2d::Vec2::Vec2((Vec2 *)&local_c4,0.5,1.2);
+        new ((Vec2 *)&local_c4) cocos2d::Vec2(0.5,1.2);
         // [seh] local_8 = 0x2f;
         (**(code **)(*(int *)local_64 + 0xa0))();
         // [seh] local_8 = 0xffffffff;
@@ -3968,7 +3968,7 @@ LAB_0057b953:
         pUVar15 = local_60;
         ppJVar17 = ghidra::lib::vector__operator_x5b_x5d(pvVar28,(uint)local_60);
         uStack_170 = 0x57c35e;
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffe98,(Vec2 *)(*ppJVar17 + 0xe8));
+        new ((Vec2 *)&stack0xfffffe98) cocos2d::Vec2((Vec2 *)(*ppJVar17 + 0xe8));
         uStack_170 = 0x57c36c;
         positionForWorldPosition(this_);
         // [seh] local_8 = 0x30;
@@ -4029,13 +4029,13 @@ LAB_0057b953:
         local_80 = *puVar23;
         local_7e = *(undefined1 *)(puVar23 + 1);
         (**(code **)((int)*(float *)local_58 + 0x25c))();
-        cocos2d::Vec2::Vec2((Vec2 *)local_90,0.5,0.5);
+        new ((Vec2 *)local_90) cocos2d::Vec2(0.5,0.5);
         // [seh] local_8 = 0x31;
         (**(code **)((int)*(float *)local_58 + 0xa0))();
         // [seh] local_8 = 0xffffffff;
         ((Vec2 *)local_90)->~Vec2();
         ppJVar17 = ghidra::lib::vector__operator_x5b_x5d(pvVar28,uVar32);
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffec4,(Vec2 *)*ppJVar17);
+        new ((Vec2 *)&stack0xfffffec4) cocos2d::Vec2((Vec2 *)*ppJVar17);
         positionForWorldPosition(this_);
         // [seh] local_8 = 0x32;
         (**(code **)((int)*(float *)local_58 + 0x4c))();
@@ -4058,15 +4058,15 @@ LAB_0057b953:
                   ((std::string *)&stack0xfffffebc,"NavMap_EditorJumpPoint.png");
         local_58 = (UIText *)loadSprite();
         iVar21 = *(int *)local_58;
-        cocos2d::Color3B::Color3B((Color3B *)((int)&local_84 + 1),0xff,'\0',0xff);
+        new ((Color3B *)((int)&local_84 + 1)) cocos2d::Color3B(0xff,'\0',0xff);
         (**(code **)(iVar21 + 0x25c))();
-        cocos2d::Vec2::Vec2((Vec2 *)local_90,0.5,0.5);
+        new ((Vec2 *)local_90) cocos2d::Vec2(0.5,0.5);
         // [seh] local_8 = 0x33;
         (**(code **)(*(int *)local_58 + 0xa0))();
         // [seh] local_8 = 0xffffffff;
         ((Vec2 *)local_90)->~Vec2();
         ppJVar17 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)local_60,(uint)local_64);
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffec4,(Vec2 *)*ppJVar17);
+        new ((Vec2 *)&stack0xfffffec4) cocos2d::Vec2((Vec2 *)*ppJVar17);
         positionForWorldPosition(this_);
         // [seh] local_8 = 0x34;
         (**(code **)(*(int *)local_58 + 0x4c))();
@@ -4081,11 +4081,11 @@ LAB_0057b953:
         strUsingArgs(&stack0xfffffea8);
         local_58 = (UIText *)loadSprite();
         iVar21 = *(int *)local_58;
-        cocos2d::Color3B::Color3B((Color3B *)((int)&local_a0 + 1),0xff,'\0','\0');
+        new ((Color3B *)((int)&local_a0 + 1)) cocos2d::Color3B(0xff,'\0','\0');
         (**(code **)(iVar21 + 0x25c))();
         pUVar15 = local_64;
         ppJVar17 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)local_60,(uint)local_64);
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffeb4,(Vec2 *)*ppJVar17);
+        new ((Vec2 *)&stack0xfffffeb4) cocos2d::Vec2((Vec2 *)*ppJVar17);
         positionForWorldPosition(this_);
         // [seh] local_8 = 0x35;
         (**(code **)((int)*(float *)local_58 + 0x4c))();
@@ -4104,7 +4104,7 @@ LAB_0057b953:
         in_XMM0_Da = (UIText *)(((float)(iVar21 * 2) / *pfVar12) * (float)local_68);
         (**(code **)((int)fVar35 + 0x40))();
         (**(code **)((int)*(float *)local_58 + 0x244))();
-        cocos2d::Vec2::Vec2((Vec2 *)&local_b0,0.5,0.5);
+        new ((Vec2 *)&local_b0) cocos2d::Vec2(0.5,0.5);
         // [seh] local_8 = 0x36;
         (**(code **)((int)*(float *)local_58 + 0xa0))();
         // [seh] local_8 = 0xffffffff;
@@ -4119,8 +4119,7 @@ LAB_0057b953:
     }
   }
   if (*(int *)(*(int *)(g_gameData + 0xd0) + 0x2b0) != 0) {
-    cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffecc,
-                        (Vec2 *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x2b0) + 8));
+    new ((Vec2 *)&stack0xfffffecc) cocos2d::Vec2((Vec2 *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x2b0) + 8));
     positionForWorldPosition(this_);
     // [seh] local_8 = 0x37;
     (**(code **)(**(int **)((char *)this_ + 0x478) + 0x4c))();
@@ -4135,7 +4134,7 @@ LAB_0057b953:
     (**(code **)(**(int **)((char *)this_ + 0x478) + 0xb4))();
   }
   if (*(Vec2 **)(*(int *)(g_gameData + 0xd0) + 0x2b8) != (Vec2 *)0x0) {
-    cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffecc,*(Vec2 **)(*(int *)(g_gameData + 0xd0) + 0x2b8));
+    new ((Vec2 *)&stack0xfffffecc) cocos2d::Vec2(*(Vec2 **)(*(int *)(g_gameData + 0xd0) + 0x2b8));
     positionForWorldPosition(this_);
     // [seh] local_8 = 0x38;
     (**(code **)(**(int **)((char *)this_ + 0x478) + 0x4c))();
@@ -4150,8 +4149,7 @@ LAB_0057b953:
     (**(code **)(**(int **)((char *)this_ + 0x478) + 0xb4))();
   }
   if (*(int *)(*(int *)(g_gameData + 0xd0) + 700) != 0) {
-    cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffecc,
-                        (Vec2 *)(*(int *)(*(int *)(g_gameData + 0xd0) + 700) + 0xe8));
+    new ((Vec2 *)&stack0xfffffecc) cocos2d::Vec2((Vec2 *)(*(int *)(*(int *)(g_gameData + 0xd0) + 700) + 0xe8));
     positionForWorldPosition(this_);
     // [seh] local_8 = 0x39;
     (**(code **)(**(int **)((char *)this_ + 0x478) + 0x4c))();
@@ -4167,7 +4165,7 @@ LAB_0057b953:
   }
   pUVar34 = this_;
   if (*(Vec2 **)(*(int *)(g_gameData + 0xd0) + 0x2b4) != (Vec2 *)0x0) {
-    cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffecc,*(Vec2 **)(*(int *)(g_gameData + 0xd0) + 0x2b4));
+    new ((Vec2 *)&stack0xfffffecc) cocos2d::Vec2(*(Vec2 **)(*(int *)(g_gameData + 0xd0) + 0x2b4));
     positionForWorldPosition(this_);
     // [seh] local_8 = 0x3a;
     (**(code **)(**(int **)((char *)this_ + 0x478) + 0x4c))();
@@ -4188,7 +4186,7 @@ LAB_0057b953:
     strUsingArgs(&stack0xfffffea0);
     pSVar11 = loadSprite();
     *(Sprite **)((char *)this_ + 0x474) = pSVar11;
-    cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffeb0,*(Vec2 **)(*(int *)(g_gameData + 0xd0) + 0x2b4));
+    new ((Vec2 *)&stack0xfffffeb0) cocos2d::Vec2(*(Vec2 **)(*(int *)(g_gameData + 0xd0) + 0x2b4));
     positionForWorldPosition(this_);
     // [seh] local_8 = 0x3b;
     (**(code **)(**(int **)((char *)this_ + 0x474) + 0x4c))();
@@ -4202,13 +4200,13 @@ LAB_0057b953:
     pfVar12 = (float *)(**(code **)(**(int **)(pUVar34 + 0x474) + 0xb0))();
     in_XMM0_Da = (UIText *)((float)local_5c / *pfVar12);
     (**(code **)(iVar21 + 0x40))();
-    cocos2d::Vec2::Vec2((Vec2 *)&local_98,0.5,0.5);
+    new ((Vec2 *)&local_98) cocos2d::Vec2(0.5,0.5);
     // [seh] local_8 = 0x3c;
     (**(code **)(**(int **)(pUVar34 + 0x474) + 0xa0))();
     // [seh] local_8 = 0xffffffff;
     ((Vec2 *)&local_98)->~Vec2();
     iVar21 = **(int **)(pUVar34 + 0x474);
-    cocos2d::Color3B::Color3B((Color3B *)((int)&local_a0 + 1),0xa4,0xf9,0x9e);
+    new ((Color3B *)((int)&local_a0 + 1)) cocos2d::Color3B(0xa4,0xf9,0x9e);
     (**(code **)(iVar21 + 0x25c))();
     (**(code **)(**(int **)(pUVar34 + 0x474) + 0x244))();
     (**(code **)(**(int **)(pUVar34 + 0x474) + 0xb4))();
@@ -4219,7 +4217,7 @@ LAB_0057b953:
   uVar18 = ghidra::lib::vector__size((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4));
   if (uVar18 != 0) {
     do {
-      pVVar19 = (Vec2 *)cocos2d::Vec2::Vec2((Vec2 *)local_90,-9999.0,-9999.0);
+      pVVar19 = (Vec2 *)new ((Vec2 *)local_90) cocos2d::Vec2(-9999.0,-9999.0);
       // [seh] local_8 = 0x3d;
       pWVar24 = ghidra::lib::vector__operator_x5b_x5d
                           ((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4),(uint)pUVar15);
@@ -4233,7 +4231,7 @@ LAB_0057b953:
                  ));
       strUsingArgs(&stack0xfffffebc);
       local_6c = loadSprite();
-      cocos2d::Vec2::Vec2((Vec2 *)&local_98,0.5,0.5);
+      new ((Vec2 *)&local_98) cocos2d::Vec2(0.5,0.5);
       // [seh] local_8 = 0x3e;
       (**(code **)(*(int *)local_6c + 0xa0))();
       // [seh] local_8 = 0xffffffff;
@@ -4241,7 +4239,7 @@ LAB_0057b953:
       pUVar15 = local_64;
       pWVar24 = ghidra::lib::vector__operator_x5b_x5d
                           ((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4),(uint)local_64);
-      cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffec8,(Vec2 *)(pWVar24 + 8));
+      new ((Vec2 *)&stack0xfffffec8) cocos2d::Vec2((Vec2 *)(pWVar24 + 8));
       positionForWorldPosition(pUVar34);
       // [seh] local_8 = 0x3f;
       (**(code **)(*(int *)local_6c + 0x4c))();
@@ -4251,7 +4249,7 @@ LAB_0057b953:
       ghidra::lib::vector__push_back((ghidra::vector *)(pUVar34 + 0x4a4),(UIText **)&local_6c);
       ghidra::str::ctor((std::string *)&stack0xfffffeac,"white.png");
       local_6c = loadSprite();
-      pVVar19 = (Vec2 *)cocos2d::Vec2::Vec2((Vec2 *)&local_b0,0.5,0.0);
+      pVVar19 = (Vec2 *)new ((Vec2 *)&local_b0) cocos2d::Vec2(0.5,0.0);
       // [seh] local_8 = 0x40;
       (**(code **)(*(int *)local_6c + 0xa0))();
       // [seh] local_8 = 0xffffffff;
@@ -4274,7 +4272,7 @@ LAB_0057b953:
         ((Vec2 *)&local_c4)->~Vec2();
         local_74 = &stack0xfffffeb4;
         pWVar24 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4),0);
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffeb4,(Vec2 *)(pWVar24 + 8));
+        new ((Vec2 *)&stack0xfffffeb4) cocos2d::Vec2((Vec2 *)(pWVar24 + 8));
         // [seh] local_8 = 0x44;
         ((GameObject *)(*(int *)(g_gameData + 0xd0) + 8))->getLocation();
         // [seh] local_8 = 0xffffffff;
@@ -4297,7 +4295,7 @@ LAB_0057b953:
         pUVar20 = pUVar15 + -1;
         pWVar24 = ghidra::lib::vector__operator_x5b_x5d
                             ((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4),(uint)pUVar20);
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffeb8,(Vec2 *)(pWVar24 + 8));
+        new ((Vec2 *)&stack0xfffffeb8) cocos2d::Vec2((Vec2 *)(pWVar24 + 8));
         pUVar34 = local_7c;
         pVVar33 = (Vec2 *)positionForWorldPosition(local_7c);
         // [seh] local_8 = 0x45;
@@ -4309,17 +4307,17 @@ LAB_0057b953:
         fastDistance(pVVar33,pVVar19);
         local_68 = (Sector *)((float)in_XMM0_Da * *(float *)(pUVar34 + 0x4fc));
         iVar21 = *(int *)local_6c;
-        cocos2d::Color3B::Color3B((Color3B *)((int)&local_9c + 1),0xff,0xff,0xff);
+        new ((Color3B *)((int)&local_9c + 1)) cocos2d::Color3B(0xff,0xff,0xff);
         (**(code **)(iVar21 + 0x25c))();
         pUVar15 = local_64;
         local_74 = &stack0xfffffeb0;
         pWVar24 = ghidra::lib::vector__operator_x5b_x5d
                             ((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4),(uint)local_64);
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffeb0,(Vec2 *)(pWVar24 + 8));
+        new ((Vec2 *)&stack0xfffffeb0) cocos2d::Vec2((Vec2 *)(pWVar24 + 8));
         // [seh] local_8 = 0x46;
         pWVar24 = ghidra::lib::vector__operator_x5b_x5d
                             ((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4),(uint)pUVar20);
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffea8,(Vec2 *)(pWVar24 + 8));
+        new ((Vec2 *)&stack0xfffffea8) cocos2d::Vec2((Vec2 *)(pWVar24 + 8));
         // [seh] local_8 = 0xffffffff;
         angleInDegreesFrom();
         (**(code **)(*(int *)local_6c + 0xbc))();
@@ -4391,13 +4389,13 @@ LAB_0057d1b6:
   if (pSVar13 == *(Sector **)(g_gameData + 0xd8)) {
     renderCraft(pUVar34,*(Ship **)(g_gameData + 0xd0),(SensorData *)0x0,(float)pVVar8);
   }
-  pVVar19 = (Vec2 *)cocos2d::Vec2::Vec2((Vec2 *)local_90,-9999.0,-9999.0);
+  pVVar19 = (Vec2 *)new ((Vec2 *)local_90) cocos2d::Vec2(-9999.0,-9999.0);
   // [seh] local_8 = 0x47;
   bVar7 = ((Vec2 *)(*(int *)(g_gameData + 0xd0) + 0x1b8))->operator!=(*pVVar19);
   // [seh] local_8 = 0xffffffff;
   ((Vec2 *)local_90)->~Vec2();
   if (bVar7) {
-    cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffecc,(Vec2 *)(*(int *)(g_gameData + 0xd0) + 0x1b8));
+    new ((Vec2 *)&stack0xfffffecc) cocos2d::Vec2((Vec2 *)(*(int *)(g_gameData + 0xd0) + 0x1b8));
     positionForWorldPosition(pUVar34);
     // [seh] local_8 = 0x48;
     (**(code **)(**(int **)(pUVar34 + 0x478) + 0x4c))();
@@ -4405,13 +4403,13 @@ LAB_0057d1b6:
     ((Vec2 *)&local_98)->~Vec2();
     (**(code **)(**(int **)(pUVar34 + 0x478) + 0x40))();
     iVar21 = **(int **)(pUVar34 + 0x478);
-    cocos2d::Color3B::Color3B((Color3B *)((int)&local_84 + 1),0xff,0xff,0xff);
+    new ((Color3B *)((int)&local_84 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
     (**(code **)(iVar21 + 0x25c))();
     (**(code **)(**(int **)(pUVar34 + 0x478) + 0xb4))();
     pSVar13 = local_88;
   }
   if (*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) == 0) {
-    pVVar19 = (Vec2 *)cocos2d::Vec2::Vec2((Vec2 *)&local_98,-9999.0,-9999.0);
+    pVVar19 = (Vec2 *)new ((Vec2 *)&local_98) cocos2d::Vec2(-9999.0,-9999.0);
     // [seh] local_8 = 0x49;
     local_70 = (ghidra::vector *)((uint)local_70 | 1);
     local_5c = local_70;
@@ -4446,7 +4444,7 @@ LAB_0057d42a:
           local_74 = &stack0xfffffecc;
           pNVar25 = ghidra::lib::vector__operator_x5b_x5d
                               ((ghidra::vector *)(*(int *)(g_gameData + 0xcc) + 0x324),(uint)local_70);
-          cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffecc,(Vec2 *)pNVar25);
+          new ((Vec2 *)&stack0xfffffecc) cocos2d::Vec2((Vec2 *)pNVar25);
           // [seh] local_8 = 0x4a;
           piVar26 = ghidra::lib::map__operator_x5b_x5d
                               ((ghidra::lib::map_t *)(*(int *)(g_gameData + 0xd0) + 0x348),(int *)pSVar27);
@@ -4459,14 +4457,14 @@ LAB_0057d42a:
         ghidra::str::c_str((std::string *)(pNVar25 + 8));
         strUsingArgs(&stack0xfffffebc);
         local_64 = UIText::create();
-        cocos2d::Vec2::Vec2((Vec2 *)&local_a8,0.5,0.5);
+        new ((Vec2 *)&local_a8) cocos2d::Vec2(0.5,0.5);
         // [seh] local_8 = 0x4b;
         (**(code **)((int)*(float *)local_64 + 0xa0))();
         // [seh] local_8 = 0xffffffff;
         ((Vec2 *)&local_a8)->~Vec2();
         pNVar25 = ghidra::lib::vector__operator_x5b_x5d
                             ((ghidra::vector *)(*(int *)(g_gameData + 0xcc) + 0x324),(uint)local_70);
-        cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffec8,(Vec2 *)pNVar25);
+        new ((Vec2 *)&stack0xfffffec8) cocos2d::Vec2((Vec2 *)pNVar25);
         positionForWorldPosition(pUVar34);
         // [seh] local_8 = 0x4c;
         (**(code **)((int)*(float *)local_64 + 0x4c))();
@@ -4547,13 +4545,13 @@ LAB_0057d61e:
               piVar26 = ghidra::lib::map__operator_x5b_x5d
                                   ((ghidra::lib::map_t *)(*(int *)(g_gameData + 0xd0) + 0x348),(int *)local_88);
               ppJVar17 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)(local_7c + *piVar26),uVar32);
-              cocos2d::Vec2::Vec2((Vec2 *)&stack0xfffffecc,(Vec2 *)*ppJVar17);
+              new ((Vec2 *)&stack0xfffffecc) cocos2d::Vec2((Vec2 *)*ppJVar17);
               positionForWorldPosition(pUVar34);
               // [seh] local_8 = 0x4f;
               (**(code **)(*(int *)local_60 + 0x4c))();
               // [seh] local_8 = 0xffffffff;
               ((Vec2 *)local_90)->~Vec2();
-              cocos2d::Vec2::Vec2((Vec2 *)&local_dc,0.5,0.5);
+              new ((Vec2 *)&local_dc) cocos2d::Vec2(0.5,0.5);
               // [seh] local_8 = 0x50;
               (**(code **)(*(int *)local_60 + 0xa0))();
               // [seh] local_8 = 0xffffffff;
@@ -4807,7 +4805,7 @@ LAB_0057ddd6:
         (**(code **)(**(int **)(pAVar8 + 4) + 0x5c))();
         (**(code **)(iVar17 + 0x4c))();
         iVar17 = **(int **)((char *)this_ + 0x478);
-        cocos2d::Color3B::Color3B((Color3B *)((int)&local_58 + 1),0xa4,0xf9,0x9e);
+        new ((Color3B *)((int)&local_58 + 1)) cocos2d::Color3B(0xa4,0xf9,0x9e);
         (**(code **)(iVar17 + 0x25c))();
         (**(code **)(**(int **)((char *)this_ + 0x478) + 0xb4))();
         piVar10 = local_4c;
@@ -4933,7 +4931,7 @@ LAB_0057ddd6:
     (**(code **)(iVar17 + 0xb0))();
     (**(code **)(iVar17 + 0x40))();
     iVar17 = **(int **)((char *)this_ + 0x474);
-    cocos2d::Color3B::Color3B((Color3B *)((int)&local_58 + 1),0xff,'\0',0xff);
+    new ((Color3B *)((int)&local_58 + 1)) cocos2d::Color3B(0xff,'\0',0xff);
     (**(code **)(iVar17 + 0x25c))();
     (**(code **)(**(int **)((char *)this_ + 0x474) + 0x244))();
     local_60 = 0.5;
@@ -4983,7 +4981,7 @@ LAB_0057ddd6:
       angleInDegreesFrom();
       (**(code **)(*piVar10 + 0xbc))();
       iVar15 = **(int **)(iVar17 + 0x10 + *(int *)(local_50 + 0x440));
-      cocos2d::Color3B::Color3B((Color3B *)((int)&local_4c + 1),'V',0xdc,0xdc);
+      new ((Color3B *)((int)&local_4c + 1)) cocos2d::Color3B('V',0xdc,0xdc);
       (**(code **)(iVar15 + 0x25c))();
       iVar17 = iVar17 + 0x14;
       local_54 = local_54 + 1;

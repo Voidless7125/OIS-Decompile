@@ -397,7 +397,7 @@ LAB_00588284:
   (**(code **)(**(int **)((char *)this + 0x428) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
   iVar8 = **(int **)((char *)this + 0x428);
-  cocos2d::Size::Size((Size *)&local_5c,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4))
+  new ((Size *)&local_5c) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4))
   ;
   (**(code **)(iVar8 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();

@@ -120,7 +120,7 @@ void Room::render(float param_1, Node * param_2)
         }
         else {
           local_20 = pVVar2;
-          cocos2d::Vec3::Vec3(pVVar2,local_64);
+          new (pVVar2) cocos2d::Vec3(local_64);
           // [seh] local_8 = CONCAT31(local_8._1_3_,5);
           cocos2d::Vec3::Vec3(pVVar2 + 0xc,local_58);
           *(Vec3 **)(pVVar2 + 0x18) = local_4c;
@@ -551,7 +551,7 @@ RoomObject * Room::getObjectClickedOn(float param_2, float param_3)
   // [seh] local_8 = CONCAT31(local_8._1_3_,6);
   local_14 = (Ray *)0x1;
   pPVar5 = ghidra::any_singleton();
-  local_14 = (Ray *)cocos2d::Ray::Ray(this_00,(Vec3 *)(pPVar5 + 0x2fc),pVVar4);
+  local_14 = (Ray *)new (this_00) cocos2d::Ray((Vec3 *)(pPVar5 + 0x2fc),pVVar4);
   // [seh] local_8 = 4;
   (local_5c)->~Vec3();
   uVar8 = 0;
@@ -663,7 +663,7 @@ std::string * Room::getObjectTooltipText(undefined4 param_1, std::string * param
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
     local_1c = 2;
     pPVar5 = ghidra::any_singleton();
-    local_18 = (Ray *)cocos2d::Ray::Ray(this_,(Vec3 *)(pPVar5 + 0x2fc),pVVar4);
+    local_18 = (Ray *)new (this_) cocos2d::Ray((Vec3 *)(pPVar5 + 0x2fc),pVVar4);
     pcVar11 = ~Vec3_exref;
     // [seh] local_8 = 4;
     (local_60)->~Vec3();

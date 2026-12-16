@@ -31,7 +31,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   // [seh] local_8 = 0;
   // [vtable] *(undefined ***)this = vftable;
   cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0x288));
-  pSVar1 = (Size *)cocos2d::Size::Size((Size *)&local_20,(float)param_1,(float)param_2);
+  pSVar1 = (Size *)new ((Size *)&local_20) cocos2d::Size((float)param_1,(float)param_2);
   ((Node *)this)->setContentSize(*pSVar1);
   local_48 = (float)((uint)local_48 & 0xffffff00);
   ghidra::str::assign((std::string *)&local_48,"white.png",9);

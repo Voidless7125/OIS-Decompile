@@ -150,7 +150,7 @@ void UI_BDBar::render()
     (**(code **)(iVar7 + 0x3c))(0x3f800000,local_30 / *(float *)(iVar5 + 4));
   }
   iVar7 = **(int **)(pUVar13 + 0x430);
-  uVar6 = cocos2d::Color3B::Color3B((Color3B *)((int)&local_30 + 1),'@','@','@');
+  uVar6 = new ((Color3B *)((int)&local_30 + 1)) cocos2d::Color3B('@','@','@');
   (**(code **)(iVar7 + 0x25c))(uVar6);
   (**(code **)(**(int **)(pUVar13 + 0x430) + 0x48))
             ((float)(*(int *)(pUVar13 + 0x440) / 2),(float)(*(int *)(pUVar13 + 0x444) / 2));
@@ -169,7 +169,7 @@ void UI_BDBar::render()
   fVar14 = (float10)(**(code **)(iVar7 + 0x30))();
   fVar15 = (float)(fVar14 * (float10)local_30);
   fVar14 = (float10)(**(code **)(*piVar1 + 0x28))();
-  uVar6 = cocos2d::Size::Size((Size *)&local_3c,(float)(fVar14 * (float10)*pfVar4),fVar15);
+  uVar6 = new ((Size *)&local_3c) cocos2d::Size((float)(fVar14 * (float10)*pfVar4),fVar15);
   pUVar13 = local_34;
   (**(code **)((int)local_40 + 0xac))(uVar6);
   local_1c = 0;

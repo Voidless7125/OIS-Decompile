@@ -73,8 +73,7 @@ void Screen_RTComms::configure()
   this_00 = (TextEngine *)operator_new(0x150);
   // [seh] local_8._0_1_ = 3;
   pWStack_1f8 = (Widget *)0x54a0a0;
-  uVar3 = TextEngine::TextEngine
-                    (this_00,*(TextField **)((char *)this + 0x1c),(int)((char *)this + 0x24),*(int *)((char *)this + 0x14),
+  uVar3 = new (this_00) TextEngine(*(TextField **)((char *)this + 0x1c),(int)((char *)this + 0x24),*(int *)((char *)this + 0x14),
                      *(int *)((char *)this + 0x18),(ghidra::vector *)((char *)this + 0x24));
   pCVar4 = (CommsManager *)ghidra::Singleton<void>::instance;
   // [seh] local_8._0_1_ = 0;
@@ -104,7 +103,7 @@ void Screen_RTComms::configure()
       iVar7 = iVar7 + -1;
     } while (iVar7 != 0);
   }
-  cocos2d::Color3B::Color3B((Color3B *)((int)&local_1b8 + 1),'\0','\0',0xff);
+  new ((Color3B *)((int)&local_1b8 + 1)) cocos2d::Color3B('\0','\0',0xff);
   ghidra::str::ctor((std::string *)&uStack_1fc,(std::string *)local_2c);
   (*(TextEngine **)(pCVar4 + 0x10))->setBottomText();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;

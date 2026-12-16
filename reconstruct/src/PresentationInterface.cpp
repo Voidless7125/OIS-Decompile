@@ -84,17 +84,17 @@ PresentationInterface::PresentationInterface()
   // [seh] local_8._0_1_ = 2;
   ((char *)this)[0x2f8] = (byte)0x0;
   fStack_54 = 7.606526e-39;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x2fc),-9999.0,-9999.0,-9999.0);
+  new ((Vec3 *)((char *)this + 0x2fc)) cocos2d::Vec3(-9999.0,-9999.0,-9999.0);
   // [seh] local_8._0_1_ = 3;
   fStack_54 = 7.606579e-39;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x308),-9999.0,-9999.0,-9999.0);
+  new ((Vec3 *)((char *)this + 0x308)) cocos2d::Vec3(-9999.0,-9999.0,-9999.0);
   // [seh] local_8._0_1_ = 4;
   cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x314));
   // [seh] local_8._0_1_ = 5;
   cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 800));
   // [seh] local_8._0_1_ = 6;
   fStack_54 = 7.606674e-39;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x32c),0.0,0.0,0.0);
+  new ((Vec3 *)((char *)this + 0x32c)) cocos2d::Vec3(0.0,0.0,0.0);
   // [seh] local_8._0_1_ = 7;
   cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x338));
   ((char *)this)[0x344] = (byte)0x0;
@@ -134,25 +134,25 @@ PresentationInterface::PresentationInterface()
   *(undefined4 *)((char *)this + 0x3ac) = 0;
   *(undefined4 *)((char *)this + 0x3b0) = 0xffffffff;
   fStack_54 = 7.607158e-39;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x3b4),0.0,0.0,0.0);
+  new ((Vec3 *)((char *)this + 0x3b4)) cocos2d::Vec3(0.0,0.0,0.0);
   // [seh] local_8._0_1_ = 0xd;
   ((char *)this)[0x3c0] = (byte)0x0;
   *(undefined4 *)((char *)this + 0x3c4) = 0;
   *(undefined4 *)((char *)this + 0x3c8) = 0;
   fStack_54 = 7.607242e-39;
-  cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0x3cc),0xff,0xff,0xff);
+  new ((Color3B *)((char *)this + 0x3cc)) cocos2d::Color3B(0xff,0xff,0xff);
   fStack_54 = 7.607274e-39;
-  cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0x3cf),0xff,0xff,0xff);
+  new ((Color3B *)((char *)this + 0x3cf)) cocos2d::Color3B(0xff,0xff,0xff);
   *(undefined4 *)((char *)this + 0x3d4) = 0;
   *(undefined4 *)((char *)this + 0x3d8) = 0;
   fStack_54 = 7.607358e-39;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x3dc),0.0,0.0,0.0);
+  new ((Vec3 *)((char *)this + 0x3dc)) cocos2d::Vec3(0.0,0.0,0.0);
   // [seh] local_8._0_1_ = 0xe;
   fStack_54 = 7.607411e-39;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 1000),0.0,0.0,0.0);
+  new ((Vec3 *)((char *)this + 1000)) cocos2d::Vec3(0.0,0.0,0.0);
   // [seh] local_8._0_1_ = 0xf;
   fStack_54 = 7.607464e-39;
-  cocos2d::Vec3::Vec3((Vec3 *)((char *)this + 0x3f4),0.0,0.0,0.0);
+  new ((Vec3 *)((char *)this + 0x3f4)) cocos2d::Vec3(0.0,0.0,0.0);
   // [seh] local_8._0_1_ = 0x10;
   *(undefined4 *)((char *)this + 0x400) = 0;
   *(undefined4 *)((char *)this + 0x404) = 0;
@@ -230,7 +230,7 @@ PresentationInterface::PresentationInterface()
   local_5c = 0.0 - _screenSize * 0.25;
   (**(code **)(**(int **)(local_1c + 0x2b0) + 0x48))();
   iVar4 = **(int **)(pPVar1 + 0x2b0);
-  cocos2d::Color3B::Color3B((Color3B *)((int)&local_14 + 1),'\0','\0','\0');
+  new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0','\0','\0');
   pPVar1 = local_1c;
   (**(code **)(iVar4 + 0x25c))();
   (**(code **)(**(int **)(pPVar1 + 0x2b0) + 0x244))(0);
@@ -2895,7 +2895,7 @@ void PresentationInterface::onMouseMove(Event * param_1)
       piVar13 = *(int **)(*(int *)((char *)this + 0x408) + 0x3dc);
       if (piVar13 != (int *)0x0) {
         iVar2 = *piVar13;
-        cocos2d::Color3B::Color3B((Color3B *)((int)&local_48 + 1),0xff,0xff,0xff);
+        new ((Color3B *)((int)&local_48 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
         (**(code **)(iVar2 + 0x25c))();
       }
       *(undefined4 *)((char *)this + 0x408) = 0;
@@ -2907,20 +2907,20 @@ void PresentationInterface::onMouseMove(Event * param_1)
       *(RoomObject **)((char *)this + 0x408) = local_4c;
       if (*(int **)(local_4c + 0x3dc) != (int *)0x0) {
         iVar2 = **(int **)(local_4c + 0x3dc);
-        cocos2d::Color3B::Color3B((Color3B *)((int)&local_48 + 1),0xb4,0xff,0xff);
+        new ((Color3B *)((int)&local_48 + 1)) cocos2d::Color3B(0xb4,0xff,0xff);
         (**(code **)(iVar2 + 0x25c))();
       }
     }
     else if (local_4c != pRVar1) {
       if (*(int **)(pRVar1 + 0x3dc) != (int *)0x0) {
         iVar2 = **(int **)(pRVar1 + 0x3dc);
-        cocos2d::Color3B::Color3B((Color3B *)((int)&local_48 + 1),0xff,0xff,0xff);
+        new ((Color3B *)((int)&local_48 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
         (**(code **)(iVar2 + 0x25c))();
       }
       *(RoomObject **)((char *)this + 0x408) = local_4c;
       if (*(int **)(local_4c + 0x3dc) != (int *)0x0) {
         iVar2 = **(int **)(local_4c + 0x3dc);
-        cocos2d::Color3B::Color3B((Color3B *)((int)&local_48 + 1),0xb4,0xff,0xff);
+        new ((Color3B *)((int)&local_48 + 1)) cocos2d::Color3B(0xb4,0xff,0xff);
         (**(code **)(iVar2 + 0x25c))();
       }
     }
@@ -3008,7 +3008,7 @@ LAB_00531c0e:
       *(Sprite **)((char *)this + 0x36c) = pSVar8;
       iVar2 = *(int *)pSVar8;
       auStack_90[2] = 0x531ad7;
-      cocos2d::Color3B::Color3B((Color3B *)((int)&local_48 + 1),'\0','\0','\0');
+      new ((Color3B *)((int)&local_48 + 1)) cocos2d::Color3B('\0','\0','\0');
       (**(code **)(iVar2 + 0x25c))();
       local_50 = 0;
       local_4c = (RoomObject *)0x3f800000;
@@ -3915,7 +3915,7 @@ void PresentationInterface::switchJumpMode(bool param_1)
   undefined1 in_stack_00000007;
   
   if (param_1) {
-    puVar2 = (undefined2 *)cocos2d::Color3B::Color3B((Color3B *)&stack0x00000005,0x80,'\0',0x80);
+    puVar2 = (undefined2 *)new ((Color3B *)&stack0x00000005) cocos2d::Color3B(0x80,'\0',0x80);
   }
   else {
     puVar2 = &stack0x00000005;
@@ -4232,7 +4232,7 @@ LAB_005334b7:
     } while (uVar4 < (uint)(*(int *)(iVar11 + 0x94) - *(int *)(iVar11 + 0x90) >> 2));
   }
   if ((*(int *)((char *)this + 0x3a0) != 0) && (*(char *)(*(int *)((char *)this + 0x3a0) + 0x3f4) != '\0')) {
-    cocos2d::Vec3::Vec3((Vec3 *)&local_40,*(float *)this_00 / OSInterface::renderScale,
+    new ((Vec3 *)&local_40) cocos2d::Vec3(*(float *)this_00 / OSInterface::renderScale,
                         *(float *)((char *)this + 0x300) / OSInterface::renderScale,
                         *(float *)((char *)this + 0x304) / OSInterface::renderScale);
     iVar11 = *(int *)((char *)this + 0x3a0);

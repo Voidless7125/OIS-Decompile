@@ -308,7 +308,7 @@ void UI_ShipHullState::render()
     pSVar3 = loadSprite();
     *(Sprite **)((char *)this + 0x4e4) = pSVar3;
     iVar5 = *(int *)pSVar3;
-    cocos2d::Color3B::Color3B((Color3B *)((int)&local_60 + 1),0xff,0xff,0xff);
+    new ((Color3B *)((int)&local_60 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
     (**(code **)(iVar5 + 0x25c))();
     (**(code **)(*(int *)this + 0x108))();
     (this_00)->getDamageStateForHullSection(*(HullLocation *)((char *)this + 0x4ec));

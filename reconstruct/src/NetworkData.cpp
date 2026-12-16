@@ -1846,8 +1846,7 @@ LAB_0041eb57:
   param_1 = (Packet_UpdateSensorDataAdvanced *)operator_new(0x138);
   // [seh] local_8 = 0;
   param_1 = (Packet_UpdateSensorDataAdvanced *)
-            SensorData::SensorData
-                      ((SensorData *)param_1,*(int *)(pPVar4 + 5),*(int *)(pPVar4 + 1),fVar5);
+            new ((SensorData *)param_1) SensorData(*(int *)(pPVar4 + 5),*(int *)(pPVar4 + 1),fVar5);
   // [seh] local_8 = 0xffffffff;
   iVar2 = *(int *)(g_gameData + 0xd0);
   ppAVar3 = *(AnimationFrames ***)(iVar2 + 0x218);

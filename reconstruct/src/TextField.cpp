@@ -59,7 +59,7 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ((char *)this)[0x428] = (byte)0x1;
-  cocos2d::Color3B::Color3B((Color3B *)&local_14,'X',0xa1,'^');
+  new ((Color3B *)&local_14) cocos2d::Color3B('X',0xa1,'^');
   iVar5 = -1;
   local_1c = 0;
   TVar4 = local_12;

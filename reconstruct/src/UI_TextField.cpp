@@ -356,7 +356,7 @@ LAB_0058ee6c:
   // [seh] local_8._0_1_ = 1;
   (**(code **)(**(int **)((char *)this + 0x47c) + 0x48))();
   iVar2 = **(int **)((char *)this + 0x47c);
-  cocos2d::Size::Size((Size *)&local_58,(float)*(int *)((char *)this + 0x438),(float)*(int *)((char *)this + 0x2a4))
+  new ((Size *)&local_58) cocos2d::Size((float)*(int *)((char *)this + 0x438),(float)*(int *)((char *)this + 0x2a4))
   ;
   (**(code **)(iVar2 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
@@ -389,7 +389,7 @@ LAB_0058ee6c:
   (**(code **)(**(int **)((char *)this + 0x46c) + 0x48))();
   iVar2 = **(int **)((char *)this + 0x46c);
   // [seh] puStack_ac = (undefined4 *)0x58f022;
-  cocos2d::Size::Size((Size *)&local_58,12.0,12.0);
+  new ((Size *)&local_58) cocos2d::Size(12.0,12.0);
   (**(code **)(iVar2 + 0xac))();
   // [seh] puStack_ac = (undefined4 *)0x58f03f;
   (**(code **)(*(int *)this + 0x10c))();
@@ -523,7 +523,7 @@ LAB_0058ee6c:
   (**(code **)(**(int **)((char *)this + 0x474) + 0x48))();
   iVar2 = **(int **)((char *)this + 0x474);
   // [seh] puStack_ac = (undefined4 *)0x58f3d7;
-  cocos2d::Size::Size((Size *)&local_58,12.0,12.0);
+  new ((Size *)&local_58) cocos2d::Size(12.0,12.0);
   (**(code **)(iVar2 + 0xac))();
   // [seh] puStack_ac = (undefined4 *)0x58f3f4;
   (**(code **)(*(int *)this + 0x10c))();

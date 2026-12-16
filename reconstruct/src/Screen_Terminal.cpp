@@ -97,12 +97,11 @@ void Screen_Terminal::configure()
   *(undefined1 *)(*(int *)((char *)this + 0x28) + 0xd) = 1;
   local_1e4 = (TerminalEngine *)operator_new(0x150);
   // [seh] local_8._0_1_ = 3;
-  uVar4 = TextEngine::TextEngine
-                    ((TextEngine *)local_1e4,*(TextField **)((char *)this + 0x20),(int)((char *)this + 0x38),
+  uVar4 = new ((TextEngine *)local_1e4) TextEngine(*(TextField **)((char *)this + 0x20),(int)((char *)this + 0x38),
                      *(int *)((char *)this + 0x18),*(int *)((char *)this + 0x1c),(ghidra::vector *)((char *)this + 0x38));
   // [seh] local_8._0_1_ = 0;
   *(undefined4 *)((char *)this + 0x24) = uVar4;
-  cocos2d::Color3B::Color3B((Color3B *)((int)&local_1e0 + 1),'\0','\0',0xff);
+  new ((Color3B *)((int)&local_1e0 + 1)) cocos2d::Color3B('\0','\0',0xff);
   pcStack_230 = (code *)(*(int *)((char *)this + 0x28) + 0x90);
   if (0xf < *(uint *)(*(int *)((char *)this + 0x28) + 0xa4)) {
     pcStack_230 = *(code **)pcStack_230;

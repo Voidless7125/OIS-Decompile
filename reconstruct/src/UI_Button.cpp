@@ -177,7 +177,7 @@ void UI_Button::render()
       local_68 = 1;
     }
     local_60 = local_68;
-    cocos2d::Rect::Rect((Rect *)&stack0xffffff70,0.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
+    new ((Rect *)&stack0xffffff70) cocos2d::Rect(0.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
     *(undefined4 *)(puVar5 + 0x10) = 0;
     *(undefined4 *)(puVar5 + 0x14) = 0xf;
     *puVar5 = 0;
@@ -233,7 +233,7 @@ LAB_00565cdb:
       local_68 = local_60 | 4;
     }
     local_60 = local_68;
-    cocos2d::Rect::Rect((Rect *)&stack0xffffff64,4.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
+    new ((Rect *)&stack0xffffff64) cocos2d::Rect(4.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
     *(undefined4 *)(puVar5 + 0x10) = 0;
     *(undefined4 *)(puVar5 + 0x14) = 0xf;
     *puVar5 = 0;
@@ -291,7 +291,7 @@ LAB_00565cdb:
       local_68 = local_60 | 0x10;
     }
     local_60 = local_68;
-    cocos2d::Rect::Rect((Rect *)&stack0xffffff40,8.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
+    new ((Rect *)&stack0xffffff40) cocos2d::Rect(8.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
     uStack_d8 = *puVar6;
     puVar6[4] = 0;
     puVar6[5] = 0xf;
@@ -346,7 +346,7 @@ LAB_00565cdb:
     (**(code **)(**(int **)((char *)this + 0x45c) + 0x48))();
     (**(code **)(*(int *)this + 0x108))();
     local_6c = (UI_Button *)&stack0xffffff5c;
-    cocos2d::Rect::Rect((Rect *)&stack0xffffff5c,0.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
+    new ((Rect *)&stack0xffffff5c) cocos2d::Rect(0.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
     // [seh] local_8._0_1_ = 4;
     strUsingArgs(&stack0xffffff44);
     // [seh] local_8._0_1_ = 0;
@@ -355,7 +355,7 @@ LAB_00565cdb:
     (**(code **)(*(int *)pSVar4 + 0x48))();
     (**(code **)(*(int *)this + 0x10c))();
     local_6c = (UI_Button *)&stack0xffffff50;
-    cocos2d::Rect::Rect((Rect *)&stack0xffffff50,4.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
+    new ((Rect *)&stack0xffffff50) cocos2d::Rect(4.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
     // [seh] local_8._0_1_ = 5;
     uStack_d8 = 0x565a33;
     strUsingArgs(&stack0xffffff38);
@@ -368,7 +368,7 @@ LAB_00565cdb:
     (**(code **)(iVar11 + 0x24))();
     (**(code **)(*(int *)this + 0x10c))();
     local_6c = (UI_Button *)&stack0xffffff40;
-    cocos2d::Rect::Rect((Rect *)&stack0xffffff40,8.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
+    new ((Rect *)&stack0xffffff40) cocos2d::Rect(8.0,0.0,4.0,(float)*(int *)((char *)this + 0x42c));
     // [seh] local_8._0_1_ = 6;
     strUsingArgs((char *)&uStack_d8,"%c_Button_Greyed.png",(int)(char)g_gameData[0xd4]);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -379,7 +379,7 @@ LAB_00565cdb:
   (**(code **)(iVar11 + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   iVar11 = *(int *)this;
-  cocos2d::Size::Size((Size *)&local_70,(float)*(int *)((char *)this + 0x428),(float)*(int *)((char *)this + 0x42c))
+  new ((Size *)&local_70) cocos2d::Size((float)*(int *)((char *)this + 0x428),(float)*(int *)((char *)this + 0x42c))
   ;
   (**(code **)(iVar11 + 0xac))();
   **(undefined1 **)((char *)this + 0x288) = 1;

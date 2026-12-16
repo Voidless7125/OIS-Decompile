@@ -532,7 +532,7 @@ LAB_00569c52:
         (**(code **)(*(int *)pSVar8 + 0xa0))();
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
         iVar1 = *(int *)pSVar8;
-        cocos2d::Color3B::Color3B((Color3B *)((int)&local_84 + 1),'\0',0xbf,0xff);
+        new ((Color3B *)((int)&local_84 + 1)) cocos2d::Color3B('\0',0xbf,0xff);
         (**(code **)(iVar1 + 0x25c))();
         pAVar14 = local_78;
         local_94 = (AnimationFrames *)(**(code **)(*(int *)(local_78 + 0x278) + 0xc))();
@@ -547,7 +547,7 @@ LAB_00569c52:
         }
         ((Texture2D *)local_94)->setTexParameters(p_Var9);
         iVar1 = *(int *)pAVar14;
-        cocos2d::Size::Size((Size *)&local_a8,160.0,27.0);
+        new ((Size *)&local_a8) cocos2d::Size(160.0,27.0);
         (**(code **)(iVar1 + 0xac))();
         ppAVar2 = *(AnimationFrames ***)(pvVar16 + 4);
         local_94 = local_78;

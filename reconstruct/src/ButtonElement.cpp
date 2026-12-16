@@ -26,7 +26,7 @@ ButtonElement::ButtonElement(undefined4 param_1, void * param_3)
   *(undefined4 *)((char *)this + 0x24) = 0;
   *(undefined4 *)((char *)this + 0x28) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  cocos2d::Size::Size((Size *)((char *)this + 0x2c),0.0,0.0);
+  new ((Size *)((char *)this + 0x2c)) cocos2d::Size(0.0,0.0);
   ((char *)this)[0x34] = (byte)0x0;
   if (0xf < in_stack_0000001c) {
     pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
@@ -127,7 +127,7 @@ void ButtonElement::render(int param_1, ghidra::vector * param_2, ghidra::vector
   }
   (this_01)->setTexParameters(p_Var5);
   iVar1 = *(int *)pAVar4;
-  cocos2d::Size::Size((Size *)&local_3c,*(float *)((char *)this + 0x2c),*(float *)((char *)this + 0x30));
+  new ((Size *)&local_3c) cocos2d::Size(*(float *)((char *)this + 0x2c),*(float *)((char *)this + 0x30));
   (**(code **)(iVar1 + 0xac))();
   local_3c = 0;
   local_38 = (AnimationFrames *)&DAT_3f800000;
@@ -170,7 +170,7 @@ LAB_0056f177:
       operator_delete(pvVar8,pnVar10);
     }
     iVar1 = *(int *)pSVar6;
-    cocos2d::Size::Size((Size *)&local_3c,*(float *)((char *)this + 0x2c),*(float *)((char *)this + 0x30));
+    new ((Size *)&local_3c) cocos2d::Size(*(float *)((char *)this + 0x2c),*(float *)((char *)this + 0x30));
     (**(code **)(iVar1 + 0xac))();
     pAVar4 = local_30;
     local_3c = 0;

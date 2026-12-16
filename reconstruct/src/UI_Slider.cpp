@@ -106,7 +106,7 @@ void UI_Slider::render()
   // [seh] local_8 = 0xffffffff;
   (**(code **)(**(int **)((char *)this + 0x438) + 0x48))();
   iVar3 = **(int **)((char *)this + 0x438);
-  cocos2d::Size::Size((Size *)&local_34,(float)*(int *)((char *)this + 0x2a0),4.0);
+  new ((Size *)&local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),4.0);
   (**(code **)(iVar3 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
   iStack_7c = (int)(char)g_gameData[0xd4];

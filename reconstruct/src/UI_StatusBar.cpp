@@ -103,7 +103,7 @@ void UI_StatusBar::render()
   fVar13 = (float10)(**(code **)(iVar7 + 0x30))();
   fVar14 = (float)(fVar13 * (float10)local_34);
   fVar13 = (float10)(**(code **)(*piVar2 + 0x28))();
-  uVar8 = cocos2d::Size::Size((Size *)&local_40,(float)(fVar13 * (float10)*pfVar6),fVar14);
+  uVar8 = new ((Size *)&local_40) cocos2d::Size((float)(fVar13 * (float10)*pfVar6),fVar14);
   pUVar3 = local_30;
   (**(code **)((int)local_38 + 0xac))(uVar8);
   local_1c = 0;

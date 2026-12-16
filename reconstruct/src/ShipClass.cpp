@@ -45,10 +45,10 @@ ShipClass::ShipClass(VesselType param_1)
   *(undefined4 *)((char *)this + 200) = 0;
   *(undefined4 *)((char *)this + 0xcc) = 0x44c;
   ((char *)this)[0xd0] = (byte)0x43;
-  cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0xd1),'\0','c','2');
+  new ((Color3B *)((char *)this + 0xd1)) cocos2d::Color3B('\0','c','2');
   *(undefined2 *)((char *)this + 0xd4) = 0x3032;
   *(undefined4 *)((char *)this + 0xd8) = 10000;
-  cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0xdc),0xff,'\0','\0');
+  new ((Color3B *)((char *)this + 0xdc)) cocos2d::Color3B(0xff,'\0','\0');
   *(undefined2 *)((char *)this + 0xdf) = 1;
   *(undefined4 *)((char *)this + 0xe4) = 6;
   *(undefined4 *)((char *)this + 0xe8) = 6;

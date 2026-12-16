@@ -156,7 +156,7 @@ void ServerPresentationInterface::renderOutlines()
   local_28 = 0xf;
   local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
   iVar1 = *(int *)pSVar3;
-  cocos2d::Size::Size((Size *)&local_1c,318.0,358.0);
+  new ((Size *)&local_1c) cocos2d::Size(318.0,358.0);
   (**(code **)(iVar1 + 0xac))();
   local_1c = 0;
   local_18 = (AnimationFrames *)0x0;
@@ -205,7 +205,7 @@ void ServerPresentationInterface::renderOutlines()
   local_28 = 0xf;
   local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
   iVar1 = *(int *)pSVar3;
-  cocos2d::Size::Size((Size *)&local_1c,318.0,358.0);
+  new ((Size *)&local_1c) cocos2d::Size(318.0,358.0);
   (**(code **)(iVar1 + 0xac))();
   local_1c = 0;
   local_18 = (AnimationFrames *)0x0;

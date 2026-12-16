@@ -178,7 +178,7 @@ bool AppDelegate::applicationDidFinishLaunching()
       local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
       ghidra::str::assign((std::string *)local_44,"Objects in Space",0x10);
       // [seh] local_8._0_1_ = 4;
-      cocos2d::Rect::Rect((Rect *)&stack0xffffff68,0.0,0.0,(float)OISConfiguration::displayWidth,
+      new ((Rect *)&stack0xffffff68) cocos2d::Rect(0.0,0.0,(float)OISConfiguration::displayWidth,
                           (float)OISConfiguration::displayHeight);
       this_03 = cocos2d::GLViewImpl::createWithRect(local_44);
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
@@ -205,7 +205,7 @@ bool AppDelegate::applicationDidFinishLaunching()
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
       ghidra::str::assign((std::string *)local_2c,"Objects in Space",0x10);
       // [seh] local_8._0_1_ = 3;
-      cocos2d::Rect::Rect((Rect *)&stack0xffffff68,0.0,0.0,(float)OISConfiguration::displayWidth,
+      new ((Rect *)&stack0xffffff68) cocos2d::Rect(0.0,0.0,(float)OISConfiguration::displayWidth,
                           (float)OISConfiguration::displayHeight);
       this_03 = cocos2d::GLViewImpl::createWithRect(local_2c);
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);

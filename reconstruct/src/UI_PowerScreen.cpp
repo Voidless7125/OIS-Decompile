@@ -273,7 +273,7 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   local_40 = (byte)0x0;
   local_14 = 0;
   local_204 = this_;
-  cocos2d::Color3B::Color3B((Color3B *)&local_208,'X',0xa1,'^');
+  new ((Color3B *)&local_208) cocos2d::Color3B('X',0xa1,'^');
   uVar18 = 0;
   iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40);
   piVar11 = *(int **)(iVar1 + 0x3c);
@@ -300,7 +300,7 @@ LAB_00580dce:
     uVar24 = 0xff;
 LAB_00580dd3:
     puVar9 = (undefined2 *)
-             cocos2d::Color3B::Color3B((Color3B *)((int)&local_20c + 1),uVar24,uVar25,uVar26);
+             new ((Color3B *)((int)&local_20c + 1)) cocos2d::Color3B(uVar24,uVar25,uVar26);
     local_208 = *puVar9;
     local_206 = *(undefined1 *)(puVar9 + 1);
   }
@@ -397,8 +397,7 @@ LAB_00580dd3:
     local_1ec = *(int *)(pUVar21 + 0x42c) + -0x10;
     local_20c = operator_new(0x460);
     local_14._0_1_ = 7;
-    piVar16 = (int *)UI_StatusBar::UI_StatusBar
-                               ((UI_StatusBar *)local_20c,*(ScreenInterface **)(pUVar21 + 0x278),
+    piVar16 = (int *)new ((UI_StatusBar *)local_20c) UI_StatusBar(*(ScreenInterface **)(pUVar21 + 0x278),
                                 local_200,*(bool **)(pUVar21 + 0x288),fVar23,100.0,local_1f0,
                                 local_1ec);
     local_210 = 0;
@@ -408,7 +407,7 @@ LAB_00580dd3:
     local_14._0_1_ = 6;
     fVar22 = (float)(iVar5 + 3);
     (**(code **)(*piVar16 + 0x48))(fVar22);
-    puVar9 = (undefined2 *)cocos2d::Color3B::Color3B((Color3B *)((int)&local_20c + 1),'@','@','@');
+    puVar9 = (undefined2 *)new ((Color3B *)((int)&local_20c + 1)) cocos2d::Color3B('@','@','@');
     *(undefined2 *)(piVar16 + 0x111) = *puVar9;
     *(undefined1 *)((int)piVar16 + 0x446) = *(undefined1 *)(puVar9 + 1);
     (**(code **)(*(int *)local_204 + 0x10c))(piVar16);
@@ -450,7 +449,7 @@ LAB_00581363:
   (**(code **)(*piVar16 + 0xa0))();
   local_14 = CONCAT31(local_14._1_3_,6);
   (**(code **)(*piVar16 + 0x48))((float)(*(int *)(local_204 + 0x428) + iVar5 + -3));
-  puVar9 = (undefined2 *)cocos2d::Color3B::Color3B((Color3B *)((int)&local_20c + 1),'@','@','@');
+  puVar9 = (undefined2 *)new ((Color3B *)((int)&local_20c + 1)) cocos2d::Color3B('@','@','@');
   *(undefined2 *)(piVar16 + 0x112) = *puVar9;
   *(undefined1 *)((int)piVar16 + 0x44a) = *(undefined1 *)(puVar9 + 1);
   (**(code **)(*piVar16 + 0x294))();
@@ -583,7 +582,7 @@ void UI_PowerScreen::updateRender()
                     (*(int *)(*(int *)(local_34 + 0x40) + 0x3c) + *(int *)(local_34 + 0x1e8) * 4);
       }
       uStack_8c = 0x5815f8;
-      cocos2d::Color3B::Color3B((Color3B *)&local_30,'X',0xa1,'^');
+      new ((Color3B *)&local_30) cocos2d::Color3B('X',0xa1,'^');
       if (local_38 == this_00) {
         uVar20 = 0xff;
         this_01 = local_5f;
@@ -594,8 +593,7 @@ LAB_00581645:
 LAB_0058164a:
         uStack_8c = 0x581651;
         puVar5 = (undefined2 *)
-                 cocos2d::Color3B::Color3B
-                           (this_01,uVar18,(uchar)uVar19,(uchar)((ulonglong)uVar19 >> 0x20));
+                 new (this_01) cocos2d::Color3B(uVar18,(uchar)uVar19,(uchar)((ulonglong)uVar19 >> 0x20));
         local_30 = *puVar5;
         local_2e = *(undefined1 *)(puVar5 + 1);
       }
@@ -854,7 +852,7 @@ LAB_00581c90:
     param_1 = (Sprite *)(((float)pSVar7 * fVar8 + fVar8) * (float)param_2);
   }
   if ((float)param_1 == 0.0) goto LAB_00581c90;
-  cocos2d::Color3B::Color3B((Color3B *)&param_2,'\0',0xff,'\0');
+  new ((Color3B *)&param_2) cocos2d::Color3B('\0',0xff,'\0');
   if ((float)param_1 < 250.0) {
     if (150.0 <= (float)param_1) {
       uVar11 = '\0';
@@ -879,7 +877,7 @@ LAB_00581c90:
     uVar9 = 0xe8;
   }
   puVar6 = (undefined3 *)
-           cocos2d::Color3B::Color3B((Color3B *)((int)&param_1 + 1),uVar9,uVar10,uVar11);
+           new ((Color3B *)((int)&param_1 + 1)) cocos2d::Color3B(uVar9,uVar10,uVar11);
   param_2 = (ShipModule *)CONCAT13(param_2._3_1_,*puVar6);
 LAB_00581c44:
   pCVar12 = (Color3B *)&param_2;

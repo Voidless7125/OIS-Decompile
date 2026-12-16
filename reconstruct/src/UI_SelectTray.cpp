@@ -220,7 +220,7 @@ void UI_SelectTray::render()
   // [seh] local_8 = 0xffffffff;
   (**(code **)(**(int **)((char *)this + 0x448) + 0x48))();
   iVar12 = **(int **)((char *)this + 0x448);
-  uVar8 = cocos2d::Size::Size((Size *)&local_1c,(float)*(int *)((char *)this + 0x434),
+  uVar8 = new ((Size *)&local_1c) cocos2d::Size((float)*(int *)((char *)this + 0x434),
                               (float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar12 + 0xac))();
   pcVar15 = *(char **)((char *)this + 0x448);
@@ -296,7 +296,7 @@ void UI_SelectTray::render()
   (**(code **)(**(int **)((char *)this + 0x438) + 0x48))();
   iVar12 = **(int **)((char *)this + 0x438);
   // [seh] puStack_84 = (undefined4 *)0x585801;
-  cocos2d::Size::Size((Size *)&local_1c,12.0,12.0);
+  new ((Size *)&local_1c) cocos2d::Size(12.0,12.0);
   (**(code **)(iVar12 + 0xac))();
   // [seh] puStack_84 = (undefined4 *)0x58581e;
   (**(code **)(*(int *)this + 0x10c))();
@@ -376,7 +376,7 @@ LAB_00585757:
   (**(code **)(**(int **)((char *)this + 0x440) + 0x48))();
   iVar12 = **(int **)((char *)this + 0x440);
   // [seh] puStack_84 = (undefined4 *)0x585a64;
-  cocos2d::Size::Size((Size *)&local_1c,12.0,12.0);
+  new ((Size *)&local_1c) cocos2d::Size(12.0,12.0);
   (**(code **)(iVar12 + 0xac))();
   // [seh] puStack_84 = (undefined4 *)0x585a81;
   (**(code **)(*(int *)this + 0x10c))();

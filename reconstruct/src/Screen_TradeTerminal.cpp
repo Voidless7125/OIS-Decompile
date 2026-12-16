@@ -108,8 +108,7 @@ void Screen_TradeTerminal::configure()
   *(undefined1 *)(*(int *)((char *)this + 0x24) + 0xd) = 1;
   local_1e4 = (TerminalEngine *)operator_new(0x150);
   // [seh] local_8._0_1_ = 3;
-  uVar4 = TextEngine::TextEngine
-                    ((TextEngine *)local_1e4,*(TextField **)((char *)this + 0x1c),(int)((char *)this + 0x34),
+  uVar4 = new ((TextEngine *)local_1e4) TextEngine(*(TextField **)((char *)this + 0x1c),(int)((char *)this + 0x34),
                      *(int *)((char *)this + 0x14),*(int *)((char *)this + 0x18),(ghidra::vector *)((char *)this + 0x34));
   // [seh] local_8._0_1_ = 0;
   *(undefined4 *)((char *)this + 0x20) = uVar4;

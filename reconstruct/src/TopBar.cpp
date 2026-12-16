@@ -665,7 +665,7 @@ LAB_00562b84:
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   iVar15 = *(int *)pSVar5;
-  cocos2d::Size::Size((Size *)&local_110,(float)*(int *)((char *)this + 0x54),(float)*(int *)((char *)this + 0x58));
+  new ((Size *)&local_110) cocos2d::Size((float)*(int *)((char *)this + 0x54),(float)*(int *)((char *)this + 0x58));
   (**(code **)(iVar15 + 0xac))();
   local_110 = 0;
   local_10c = 0;

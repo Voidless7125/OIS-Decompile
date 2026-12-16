@@ -524,12 +524,10 @@ LAB_00583192:
         // [mislabelled-dtor] word::~word((word *)local_a4);
       }
       local_c8 = &stack0xffffff10;
-      cocos2d::Vec2::Vec2((Vec2 *)&stack0xffffff10,
-                          (float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x20),
+      new ((Vec2 *)&stack0xffffff10) cocos2d::Vec2((float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x20),
                           (float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x28));
       // [seh] local_8._0_1_ = 0x3c;
-      cocos2d::Vec2::Vec2((Vec2 *)&stack0xffffff08,
-                          (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28),
+      new ((Vec2 *)&stack0xffffff08) cocos2d::Vec2((float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28),
                           (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30));
       // [seh] local_8._0_1_ = 0;
       angleInDegreesFrom();
@@ -542,11 +540,10 @@ LAB_00583192:
       ghidra::str::append((std::string *)local_2c,pcVar11,*(uint *)(pcVar5 + 0x10));
       // [seh] local_8._0_1_ = 0;
       // [mislabelled-dtor] word::~word((word *)local_8c);
-      cocos2d::Vec2::Vec2((Vec2 *)&local_cc,
-                          (float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x20),
+      new ((Vec2 *)&local_cc) cocos2d::Vec2((float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x20),
                           (float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x28));
       // [seh] local_8._0_1_ = 0x3e;
-      cocos2d::Vec2::Vec2((Vec2 *)&local_d8,(float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28),
+      new ((Vec2 *)&local_d8) cocos2d::Vec2((float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28),
                           (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30));
       // [seh] local_8._0_1_ = 0x3f;
       ((Vec2 *)&local_d8)->getDistance(*(Vec2 *)&local_cc);

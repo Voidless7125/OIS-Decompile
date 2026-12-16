@@ -852,7 +852,7 @@ void TextEngine::renderList()
   }
   strUsingArgs((char *)local_2c);
   // [seh] local_8 = 0;
-  cocos2d::Color3B::Color3B((Color3B *)((int)&local_30 + 1),0x80,'\0',0x80);
+  new ((Color3B *)((int)&local_30 + 1)) cocos2d::Color3B(0x80,'\0',0x80);
   ghidra::str::ctor(abStack_60,(std::string *)local_2c);
   setBottomText(this);
   // [seh] local_8 = 0xffffffff;

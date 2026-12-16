@@ -563,7 +563,7 @@ LAB_005688e2:
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x454),pRVar1,pRVar10);
       }
       else {
-        cocos2d::Rect::Rect(pRVar1,pRVar10);
+        new (pRVar1) cocos2d::Rect(pRVar10);
         *(int *)((char *)this + 0x458) = *(int *)((char *)this + 0x458) + 0x10;
       }
       // [seh] local_8 = 0xffffffff;

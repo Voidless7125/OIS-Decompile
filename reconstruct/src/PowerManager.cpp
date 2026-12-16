@@ -135,7 +135,7 @@ void PowerManager::populateListData(ghidra::vector * param_1)
     do {
       this_00 = *(ShipModule **)(*(int *)(*(int *)(*(int *)pGVar17 + 0x40) + 0x3c) + local_c4 * 4);
       local_110 = 0x4ac14d;
-      cocos2d::Color3B::Color3B((Color3B *)&local_ac,' ',' ','@');
+      new ((Color3B *)&local_ac) cocos2d::Color3B(' ',' ','@');
       if (this_00[99] == (byte)0x0) {
         uVar24 = '\x10';
         uVar23 = '\x10';
@@ -143,7 +143,7 @@ void PowerManager::populateListData(ghidra::vector * param_1)
         pCVar13 = local_cb;
 LAB_004ac173:
         local_110 = 0x4ac175;
-        puVar8 = (undefined2 *)cocos2d::Color3B::Color3B(pCVar13,uVar22,uVar23,uVar24);
+        puVar8 = (undefined2 *)new (pCVar13) cocos2d::Color3B(uVar22,uVar23,uVar24);
         local_ac = *puVar8;
         local_aa = *(undefined1 *)(puVar8 + 1);
       }
@@ -356,7 +356,7 @@ LAB_004ac661:
         }
 LAB_004ac666:
         local_110 = 0x4ac668;
-        puVar8 = (undefined2 *)cocos2d::Color3B::Color3B(pCVar13,uVar22,uVar23,'\0');
+        puVar8 = (undefined2 *)new (pCVar13) cocos2d::Color3B(uVar22,uVar23,'\0');
         local_35 = *puVar8;
         local_33 = *(undefined1 *)(puVar8 + 1);
       }

@@ -29,7 +29,7 @@ Zone::Zone()
   // [seh] local_8 = 1;
   uStack_7 = 0;
   *(undefined1 **)((char *)this + 0x38) = &DAT_bf800000;
-  cocos2d::Size::Size((Size *)((char *)this + 0x3c),0.0,0.0);
+  new ((Size *)((char *)this + 0x3c)) cocos2d::Size(0.0,0.0);
   *(undefined4 *)((char *)this + 0x54) = 0;
   *(undefined4 *)((char *)this + 0x58) = 0xf;
   ((char *)this)[0x44] = (byte)0x0;

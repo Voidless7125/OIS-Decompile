@@ -615,7 +615,7 @@ LAB_005727d6:
               ((ghidra::vector *)((char *)this_ + 0x554),(Selectable *)local_4c,(Selectable *)&local_78);
   }
   else {
-    cocos2d::Rect::Rect((Rect *)local_4c,(Rect *)&local_78);
+    new ((Rect *)local_4c) cocos2d::Rect((Rect *)&local_78);
     *(int *)(local_4c + 0x10) = local_68;
     *(int *)((char *)this_ + 0x558) = *(int *)((char *)this_ + 0x558) + 0x14;
   }
@@ -662,7 +662,7 @@ LAB_005727d6:
               ((ghidra::vector *)((char *)this_ + 0x554),(Selectable *)this_00,(Selectable *)&local_78);
   }
   else {
-    cocos2d::Rect::Rect(this_00,(Rect *)&local_78);
+    new (this_00) cocos2d::Rect((Rect *)&local_78);
     *(int *)(this_00 + 0x10) = local_68;
     *(int *)((char *)this_ + 0x558) = *(int *)((char *)this_ + 0x558) + 0x14;
   }
@@ -1703,7 +1703,7 @@ LAB_00573fd4:
     piVar1 = *(int **)((char *)this + 0x52c);
     pSVar5 = (Size *)(**(code **)(**(int **)((char *)this + 0x52c) + 0xb0))();
     pVVar6 = (Vec2 *)(**(code **)(*piVar1 + 0x5c))();
-    this_00 = (Rect *)cocos2d::Rect::Rect((Rect *)&stack0xffffffd8,pVVar6,pSVar5);
+    this_00 = (Rect *)new ((Rect *)&stack0xffffffd8) cocos2d::Rect(pVVar6,pSVar5);
     // [seh] local_8._0_1_ = 1;
     bVar2 = (this_00)->containsPoint(*(Vec2 *)&param_2);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;

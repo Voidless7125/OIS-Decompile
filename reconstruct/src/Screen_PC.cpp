@@ -299,8 +299,7 @@ void Screen_PC::configure()
     local_1a0 = (TerminalEngine *)operator_new(0x150);
     // [seh] local_8._0_1_ = 3;
     pWStack_1e4 = (Widget *)0x5477f7;
-    iVar3 = TextEngine::TextEngine
-                      ((TextEngine *)local_1a0,*(TextField **)((char *)this + 0x28),(int)((char *)this + 0x34),
+    iVar3 = new ((TextEngine *)local_1a0) TextEngine(*(TextField **)((char *)this + 0x28),(int)((char *)this + 0x34),
                        *(int *)((char *)this + 0x20),*(int *)((char *)this + 0x24),(ghidra::vector *)((char *)this + 0x34));
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     *(int *)((char *)this + 0x2c) = iVar3;

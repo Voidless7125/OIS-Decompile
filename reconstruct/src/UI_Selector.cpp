@@ -100,7 +100,7 @@ void UI_Selector::render()
   // [seh] local_8 = 0xffffffff;
   (**(code **)(**(int **)((char *)this + 0x42c) + 0x48))();
   iVar1 = **(int **)((char *)this + 0x42c);
-  cocos2d::Size::Size((Size *)&local_38,11.0,12.0);
+  new ((Size *)&local_38) cocos2d::Size(11.0,12.0);
   (**(code **)(iVar1 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
   if (local_2d == '\0') {
@@ -150,7 +150,7 @@ void UI_Selector::render()
   // [seh] local_8 = 0xffffffff;
   (**(code **)(**(int **)((char *)this + 0x43c) + 0x48))();
   iVar1 = **(int **)((char *)this + 0x43c);
-  cocos2d::Size::Size((Size *)&local_38,(float)*(int *)((char *)this + 0x44c),12.0);
+  new ((Size *)&local_38) cocos2d::Size((float)*(int *)((char *)this + 0x44c),12.0);
   (**(code **)(iVar1 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
   ghidra::str::ctor
@@ -215,7 +215,7 @@ LAB_00584839:
   // [seh] local_8 = 0xffffffff;
   (**(code **)(**(int **)((char *)this + 0x434) + 0x48))();
   iVar1 = **(int **)((char *)this + 0x434);
-  cocos2d::Size::Size((Size *)&local_38,11.0,12.0);
+  new ((Size *)&local_38) cocos2d::Size(11.0,12.0);
   (**(code **)(iVar1 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs(&stack0xffffff84,"`%c`a4",uVar9);

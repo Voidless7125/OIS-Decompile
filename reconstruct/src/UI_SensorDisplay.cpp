@@ -83,7 +83,7 @@ void UI_SensorDisplay::render()
   (**(code **)(**(int **)((char *)this + 0x444) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
   iVar1 = **(int **)((char *)this + 0x444);
-  cocos2d::Size::Size((Size *)&local_34,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4))
+  new ((Size *)&local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4))
   ;
   (**(code **)(iVar1 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
@@ -321,10 +321,10 @@ void UI_SensorDisplay::getText()
             ghidra::str::append((std::string *)&local_2c,pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_44);
-            cocos2d::Vec2::Vec2((Vec2 *)&local_e4,(float)*(double *)(pGVar2 + 0x20),
+            new ((Vec2 *)&local_e4) cocos2d::Vec2((float)*(double *)(pGVar2 + 0x20),
                                 (float)*(double *)(pGVar2 + 0x28));
             // [seh] local_8._0_1_ = 0x2b;
-            cocos2d::Vec2::Vec2((Vec2 *)&local_ec,(float)*(double *)(pSVar1 + 0x28),
+            new ((Vec2 *)&local_ec) cocos2d::Vec2((float)*(double *)(pSVar1 + 0x28),
                                 (float)*(double *)(pSVar1 + 0x30));
             // [seh] local_8._0_1_ = 0x2c;
             fVar16 = ((Vec2 *)&local_ec)->getDistance(*(Vec2 *)&local_e4);
@@ -386,10 +386,10 @@ LAB_00587a38:
             ghidra::str::append((std::string *)&local_2c,pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_44);
-            cocos2d::Vec2::Vec2((Vec2 *)&local_e4,(float)*(double *)(pGVar2 + 0x20),
+            new ((Vec2 *)&local_e4) cocos2d::Vec2((float)*(double *)(pGVar2 + 0x20),
                                 (float)*(double *)(pGVar2 + 0x28));
             // [seh] local_8._0_1_ = 0x36;
-            cocos2d::Vec2::Vec2((Vec2 *)&local_ec,(float)*(double *)(pSVar1 + 0x28),
+            new ((Vec2 *)&local_ec) cocos2d::Vec2((float)*(double *)(pSVar1 + 0x28),
                                 (float)*(double *)(pSVar1 + 0x30));
             // [seh] local_8._0_1_ = 0x37;
             fVar16 = ((Vec2 *)&local_ec)->getDistance(*(Vec2 *)&local_e4);

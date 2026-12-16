@@ -53,7 +53,7 @@ GameLogic::GameLogic()
   *(undefined4 *)this = 0;
   *(undefined2 *)((char *)this + 4) = 0x100;
   local_18 = this;
-  cocos2d::Color3B::Color3B((Color3B *)((char *)this + 6),'\0','c','2');
+  new ((Color3B *)((char *)this + 6)) cocos2d::Color3B('\0','c','2');
   pGVar1 = (GameLogic *)operator_new(0x80);
   // [seh] local_8 = 0;
   local_24 = 0;

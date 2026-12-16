@@ -185,8 +185,7 @@ void Screen_Custom::configureElements()
         pRVar4 = (Ref *)operator_new(0x448);
         // [seh] local_8 = 0;
         local_10c = (ScreenElement *)pRVar4;
-        ScreenElement::ScreenElement
-                  ((ScreenElement *)pRVar4,*(ScreenInterface **)((char *)this + 0xc),
+        new ((ScreenElement *)pRVar4) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),
                    (Widget *)local_1c._4_4_,(bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         *(undefined ***)pRVar4 = UI_Data::vftable;
         *(undefined4 *)(pRVar4 + 0x438) = 0;
@@ -219,8 +218,7 @@ void Screen_Custom::configureElements()
         local_1c = 0.0;
         local_ec = (UI_NavMap *)operator_new(0x510);
         // [seh] local_8 = 0xf;
-        pRVar4 = (Ref *)UI_NavMap::UI_NavMap
-                                  (local_ec,*(ScreenInterface **)((char *)this + 0xc),
+        pRVar4 = (Ref *)new (local_ec) UI_NavMap(*(ScreenInterface **)((char *)this + 0xc),
                                    (Widget *)(iVar5 + iVar14),
                                    (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         local_d0 = 0;
@@ -277,8 +275,7 @@ void Screen_Custom::configureElements()
         pRVar4 = (Ref *)operator_new(0x440);
         // [seh] local_8 = 0x12;
         local_80 = (ScreenElement *)pRVar4;
-        ScreenElement::ScreenElement
-                  ((ScreenElement *)pRVar4,*(ScreenInterface **)((char *)this + 0xc),
+        new ((ScreenElement *)pRVar4) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),
                    (Widget *)(iVar5 + iVar14),(bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         *(undefined ***)pRVar4 = UI_PowerScreen::vftable;
         *(undefined4 *)(pRVar4 + 0x430) = 0;
@@ -320,8 +317,7 @@ void Screen_Custom::configureElements()
         pRVar4 = (Ref *)operator_new(0x448);
         // [seh] local_8 = 0x15;
         local_f0 = (ScreenElement *)pRVar4;
-        ScreenElement::ScreenElement
-                  ((ScreenElement *)pRVar4,*(ScreenInterface **)((char *)this + 0xc),
+        new ((ScreenElement *)pRVar4) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),
                    (Widget *)local_1c._4_4_,(bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         *(undefined ***)pRVar4 = UI_PowerDetailScreen::vftable;
         *(undefined4 *)(pRVar4 + 0x438) = 0;
@@ -359,8 +355,7 @@ void Screen_Custom::configureElements()
         pRVar4 = (Ref *)operator_new(0x430);
         // [seh] local_8 = 0xc;
         local_118 = (ScreenElement *)pRVar4;
-        ScreenElement::ScreenElement
-                  ((ScreenElement *)pRVar4,*(ScreenInterface **)((char *)this + 0xc),
+        new ((ScreenElement *)pRVar4) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),
                    (Widget *)local_1c._4_4_,(bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         *(undefined ***)pRVar4 = UI_Border::vftable;
         *(undefined4 *)(pRVar4 + 0x428) = 0;
@@ -388,8 +383,7 @@ void Screen_Custom::configureElements()
         iVar5 = *(int *)(iVar5 + 100);
         local_f4 = (UI_ModuleRepair *)operator_new(0x560);
         // [seh] local_8 = 0x1b;
-        pRVar4 = (Ref *)UI_ModuleRepair::UI_ModuleRepair
-                                  (local_f4,*(ScreenInterface **)((char *)this + 0xc),
+        pRVar4 = (Ref *)new (local_f4) UI_ModuleRepair(*(ScreenInterface **)((char *)this + 0xc),
                                    (Widget *)(iVar5 + iVar14),
                                    (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         // [seh] local_8 = 0xffffffff;
@@ -419,8 +413,7 @@ void Screen_Custom::configureElements()
         pRVar4 = (Ref *)operator_new(0x448);
         // [seh] local_8 = 0x18;
         local_34 = (ScreenElement *)pRVar4;
-        ScreenElement::ScreenElement
-                  ((ScreenElement *)pRVar4,*(ScreenInterface **)((char *)this + 0xc),
+        new ((ScreenElement *)pRVar4) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),
                    (Widget *)(iVar5 + iVar14),(bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         *(undefined ***)pRVar4 = UI_Multimeter::vftable;
         *(undefined4 *)(pRVar4 + 0x428) = 0;
@@ -467,8 +460,7 @@ void Screen_Custom::configureElements()
         pRVar4 = (Ref *)operator_new(0x440);
         // [seh] local_8 = 9;
         local_114 = (ScreenElement *)pRVar4;
-        ScreenElement::ScreenElement
-                  ((ScreenElement *)pRVar4,*(ScreenInterface **)((char *)this + 0xc),
+        new ((ScreenElement *)pRVar4) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),
                    (Widget *)local_1c._4_4_,(bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         *(undefined ***)pRVar4 = UI_SensorSelect::vftable;
         *(undefined4 *)(pRVar4 + 0x428) = 0;
@@ -500,8 +492,7 @@ void Screen_Custom::configureElements()
         pRVar4 = (Ref *)operator_new(0x430);
         // [seh] local_8 = 6;
         local_110 = (ScreenElement *)pRVar4;
-        ScreenElement::ScreenElement
-                  ((ScreenElement *)pRVar4,*(ScreenInterface **)((char *)this + 0xc),
+        new ((ScreenElement *)pRVar4) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),
                    (Widget *)local_1c._4_4_,(bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         *(undefined ***)pRVar4 = UI_DockVisualisation::vftable;
         *(undefined4 *)(pRVar4 + 0x428) = 0;
@@ -525,8 +516,7 @@ void Screen_Custom::configureElements()
         iVar5 = *(int *)(iVar5 + 100);
         local_f8 = (UI_TextField *)operator_new(0x498);
         // [seh] local_8 = 0x1e;
-        pRVar4 = (Ref *)UI_TextField::UI_TextField
-                                  (local_f8,*(ScreenInterface **)((char *)this + 0xc),
+        pRVar4 = (Ref *)new (local_f8) UI_TextField(*(ScreenInterface **)((char *)this + 0xc),
                                    (Widget *)(iVar5 + iVar14),
                                    (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         // [seh] local_8 = 0xffffffff;
@@ -601,8 +591,7 @@ void Screen_Custom::configureElements()
         pWVar9 = (Widget *)(*(int *)(iVar5 + 100) + iVar14);
         local_fc = (UI_IconTray *)operator_new(0x4a0);
         // [seh] local_8 = 0x21;
-        pRVar4 = (Ref *)UI_IconTray::UI_IconTray
-                                  (local_fc,*(ScreenInterface **)((char *)this + 0xc),pWVar9,
+        pRVar4 = (Ref *)new (local_fc) UI_IconTray(*(ScreenInterface **)((char *)this + 0xc),pWVar9,
                                    (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
         // [seh] local_8 = 0xffffffff;
         local_1c._4_4_ = pRVar4;
@@ -831,13 +820,12 @@ ScreenElement * Screen_Custom::renderPercentileBar(Widget * param_1)
   local_20 = (double)fVar6;
   param_1 = (Widget *)operator_new(0x460);
   // [seh] local_8 = 0;
-  this_00 = (Ref *)UI_StatusBar::UI_StatusBar
-                             ((UI_StatusBar *)param_1,*(ScreenInterface **)((char *)this + 0xc),pWVar3,
+  this_00 = (Ref *)new ((UI_StatusBar *)param_1) UI_StatusBar(*(ScreenInterface **)((char *)this + 0xc),pWVar3,
                               (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70),in_stack_ffffffb0,
                               100.0,*(int *)(pWVar3 + 0x10),*(int *)(pWVar3 + 0x14));
   // [seh] local_8 = 0xffffffff;
   puVar4 = (undefined2 *)
-           cocos2d::Color3B::Color3B((Color3B *)((int)&param_1 + 1),'\x18','\x18','\x18');
+           new ((Color3B *)((int)&param_1 + 1)) cocos2d::Color3B('\x18','\x18','\x18');
   local_28 = 0.0;
   local_24 = 0.0;
   *(undefined2 *)(this_00 + 0x444) = *puVar4;
@@ -925,7 +913,7 @@ ScreenElement * Screen_Custom::renderBDBar(Widget * param_1)
   ;
   // [seh] local_8 = 0xffffffff;
   puVar5 = (undefined2 *)
-           cocos2d::Color3B::Color3B((Color3B *)((int)&param_1 + 1),'\x18','\x18','\x18');
+           new ((Color3B *)((int)&param_1 + 1)) cocos2d::Color3B('\x18','\x18','\x18');
   local_28 = 0.0;
   local_24 = 0.0;
   *(undefined2 *)(this_00 + 0x448) = *puVar5;
@@ -1108,8 +1096,7 @@ ScreenElement * Screen_Custom::renderEngPanel(Widget * param_1)
   this_00 = (ScreenElement *)operator_new(0x448);
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_EngPanel::vftable;
   *(undefined4 *)(this_00 + 0x428) = 0xffffffff;
@@ -1189,8 +1176,7 @@ ScreenElement * Screen_Custom::renderComponentStorage(Widget * param_1)
   pWVar3 = param_1;
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_ComponentStorage::vftable;
   *(undefined4 *)(this_00 + 0x428) = 0;
@@ -1290,8 +1276,7 @@ ScreenElement * Screen_Custom::renderWeaponTubes(Widget * param_1)
   this_00 = (ScreenElement *)operator_new(0x440);
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_WeaponTubes::vftable;
   *(undefined4 *)(this_00 + 0x428) = 0;
@@ -1465,8 +1450,7 @@ ScreenElement * Screen_Custom::renderIntroSequence(Widget * param_1)
   this_00 = (ScreenElement *)operator_new(0x450);
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_IntroSequence::vftable;
   *(undefined4 *)(this_00 + 0x428) = 0;
@@ -1558,8 +1542,7 @@ ScreenElement * Screen_Custom::renderAdShell(Widget * param_1)
   this_00 = (ScreenElement *)operator_new(0x448);
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_AdShell::vftable;
   *(undefined4 *)(this_00 + 0x428) = 0xffffffff;
@@ -1642,8 +1625,7 @@ ScreenElement * Screen_Custom::renderNewsTicker(Widget * param_1)
   this_00 = (ScreenElement *)operator_new(0x448);
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_NewsTicker::vftable;
   *(undefined4 *)(this_00 + 0x428) = 0;
@@ -1740,8 +1722,7 @@ ScreenElement * Screen_Custom::renderShipHullState(Widget * param_1)
     param_1 = (Widget *)operator_new(0x4f8);
   }
   // [seh] local_8 = (uint)(iVar5 < 2);
-  this_00 = (Ref *)UI_ShipHullState::UI_ShipHullState
-                             ((UI_ShipHullState *)param_1,*(ScreenInterface **)((char *)this + 0xc),pWVar3,
+  this_00 = (Ref *)new ((UI_ShipHullState *)param_1) UI_ShipHullState(*(ScreenInterface **)((char *)this + 0xc),pWVar3,
                               (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   local_20 = 0.0;
   this_00[0x428] = *(Ref *)(pWVar3 + 0x18);
@@ -1817,8 +1798,7 @@ ScreenElement * Screen_Custom::renderSensorWaveform(Widget * param_1)
   }
   // [seh] local_8 = (uint)(iVar5 < 2);
   param_1 = (Widget *)this_00;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),pWVar3,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),pWVar3,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_SensorWaveform::vftable;
   *(undefined4 *)(this_00 + 0x428) = 0;
@@ -1894,8 +1874,7 @@ ScreenElement * Screen_Custom::renderSensorDisplay(Widget * param_1)
   this_00 = (ScreenElement *)operator_new(0x468);
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_SensorDisplay::vftable;
   *(undefined4 *)(this_00 + 0x438) = 0;
@@ -1972,8 +1951,7 @@ ScreenElement * Screen_Custom::renderSelectedObjectSummary(Widget * param_1)
   this_00 = (ScreenElement *)operator_new(0x458);
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_SelectedObjectSummary::vftable;
   *(undefined4 *)(this_00 + 0x438) = 0;
@@ -2076,8 +2054,7 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
     ghidra::str::ctor
               ((std::string *)local_58,(std::string *)(param_1 + 0x1c));
     // [seh] local_8._0_1_ = 4;
-    ScreenElement::ScreenElement
-              (this_00,*(ScreenInterface **)(local_18 + 0xc),param_1,
+    new (this_00) ScreenElement(*(ScreenInterface **)(local_18 + 0xc),param_1,
                (bool *)(*(ScreenInterface **)(local_18 + 0xc) + 0x70));
     // [seh] local_8._0_1_ = 5;
     *(undefined ***)this_00 = UI_Text::vftable;
@@ -2125,8 +2102,7 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
     ghidra::str::ctor
               ((std::string *)local_40,(std::string *)(param_1 + 0x1c));
     // [seh] local_8._0_1_ = 1;
-    ScreenElement::ScreenElement
-              (this_00,*(ScreenInterface **)(local_18 + 0xc),param_1,
+    new (this_00) ScreenElement(*(ScreenInterface **)(local_18 + 0xc),param_1,
                (bool *)(*(ScreenInterface **)(local_18 + 0xc) + 0x70));
     // [seh] local_8._0_1_ = 2;
     *(undefined ***)this_00 = UI_Text::vftable;
@@ -2247,8 +2223,7 @@ ScreenElement * Screen_Custom::renderHelmControl(Widget * param_1)
   this_00 = (ScreenElement *)operator_new(0x450);
   // [seh] local_8 = 0;
   local_18 = this_00;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   pGVar4 = g_gameData;
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
@@ -2350,8 +2325,7 @@ ScreenElement * Screen_Custom::renderSlider(Widget * param_1)
   pWVar4 = param_1;
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   bVar7 = ShipData::currentlyBoardedShip != (Ship *)0x0;
@@ -2450,8 +2424,7 @@ ScreenElement * Screen_Custom::renderTextBox(Widget * param_1)
   pWVar4 = param_1;
   // [seh] local_8 = 0;
   local_18 = this_00;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   *(undefined ***)this_00 = UI_TextBox::vftable;
@@ -2554,8 +2527,7 @@ ScreenElement * Screen_Custom::renderCheckbox(Widget * param_1)
   pWVar4 = param_1;
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_Checkbox::vftable;
   *(undefined4 *)(this_00 + 0x428) = 0;
@@ -2646,8 +2618,7 @@ ScreenElement * Screen_Custom::renderSystemBar(Widget * param_1)
   this_00 = (ScreenElement *)operator_new(0x430);
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   *(undefined ***)this_00 = UI_SystemBar::vftable;
@@ -2726,8 +2697,7 @@ ScreenElement * Screen_Custom::renderSelector(Widget * param_1)
   pWVar3 = param_1;
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   *(undefined ***)this_00 = UI_Selector::vftable;
@@ -2819,8 +2789,7 @@ ScreenElement * Screen_Custom::renderSelectTray(Widget * param_1)
   pWVar3 = param_1;
   local_20 = (double)CONCAT44(this_00,(undefined4)local_20);
   // [seh] local_8 = 0;
-  ScreenElement::ScreenElement
-            (this_00,*(ScreenInterface **)((char *)this + 0xc),param_1,
+  new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = UI_SelectTray::vftable;
   *(undefined4 *)(this_00 + 0x428) = 0;

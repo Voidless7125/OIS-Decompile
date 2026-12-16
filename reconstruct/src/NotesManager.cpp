@@ -363,7 +363,7 @@ LAB_0043bcd1:
         operator_delete(pvVar11,pnVar12);
       }
       local_254 = 0x43c069;
-      cocos2d::Color3B::Color3B((Color3B *)((int)&local_210 + 1),0x80,'@','D');
+      new ((Color3B *)((int)&local_210 + 1)) cocos2d::Color3B(0x80,'@','D');
       local_220 = (undefined1 *)&uStack_260;
       ghidra::str::ctor((std::string *)&uStack_260,(std::string *)&local_6c)
       ;

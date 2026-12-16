@@ -341,7 +341,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
     (**(code **)(*(int *)this + 0x294))();
     *(undefined4 *)((char *)this + 0x44c) = **(undefined4 **)((char *)this + 0x450);
   }
-  pSVar13 = (Size *)cocos2d::Size::Size((Size *)&local_48,(float)*(int *)((char *)this + 0x2a0),
+  pSVar13 = (Size *)new ((Size *)&local_48) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
                                         (float)*(int *)((char *)this + 0x2a4));
   ((Node *)this)->setContentSize(*pSVar13);
   // [seh] ExceptionList = local_1c;

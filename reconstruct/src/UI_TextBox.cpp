@@ -204,7 +204,7 @@ void UI_TextBox::render()
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   (**(code **)(**(int **)((char *)this + 0x430) + 0x48))(0,0);
   iVar2 = **(int **)((char *)this + 0x430);
-  uVar7 = cocos2d::Size::Size((Size *)&local_64,(float)*(int *)((char *)this + 0x2a0),
+  uVar7 = new ((Size *)&local_64) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
                               (float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar2 + 0xac))(uVar7);
   (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x430));

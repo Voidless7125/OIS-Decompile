@@ -52,8 +52,7 @@ void UI_PowerDetailScreen::render()
   // [seh] local_8 = 0;
   local_18 = pUVar3;
   puVar4 = (undefined3 *)cocos2d::Color3B::Color3B(local_13,'X',0xa1,'^');
-  piVar5 = (int *)UIRectangle::UIRectangle
-                            (pUVar3,*(undefined4 *)((char *)this + 0x2a0),*(undefined4 *)((char *)this + 0x2a4),
+  piVar5 = (int *)new (pUVar3) UIRectangle(*(undefined4 *)((char *)this + 0x2a0),*(undefined4 *)((char *)this + 0x2a4),
                              CONCAT13(extraout_var,*puVar4));
   *(int **)((char *)this + 0x444) = piVar5;
   local_1c = 0;

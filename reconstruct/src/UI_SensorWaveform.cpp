@@ -111,7 +111,7 @@ void UI_SensorWaveform::render()
       (**(code **)(**(int **)((char *)this + 0x440) + 0xa0))();
       // [seh] local_8 = 0xffffffff;
       iVar1 = **(int **)((char *)this + 0x440);
-      cocos2d::Size::Size((Size *)&local_44,(float)*(int *)((char *)this + 0x2a0),
+      new ((Size *)&local_44) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
                           (float)(*(int *)((char *)this + 0x2a4) + -8));
       (**(code **)(iVar1 + 0xac))();
       (**(code **)(*(int *)this + 0x108))();
@@ -580,7 +580,7 @@ void UI_SensorWaveform::renderAnalog()
           } while (iVar9 != 0);
           rand();
           puVar4 = (undefined3 *)
-                   cocos2d::Color3B::Color3B((Color3B *)((int)&local_14 + 1),'\0',0x80,'\0');
+                   new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
           iVar9 = local_20;
           renderPeak(local_18,&local_34,CONCAT13(extraout_var_02,*puVar4),0xfffffffd,0x40);
           local_20 = iVar9 + 8;
@@ -591,7 +591,7 @@ void UI_SensorWaveform::renderAnalog()
       uVar1 = local_28;
       iVar9 = local_40;
       puVar4 = (undefined3 *)
-               cocos2d::Color3B::Color3B((Color3B *)((int)&local_14 + 1),'\0',0x80,'\0');
+               new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
       renderPeak(local_18,&local_34,CONCAT13(extraout_var_03,*puVar4),0xfffffffd,0x40);
       local_24 = 0;
       local_20 = 0x41200000;
@@ -608,7 +608,7 @@ void UI_SensorWaveform::renderAnalog()
           } while (iVar9 != 0);
           rand();
           puVar4 = (undefined3 *)
-                   cocos2d::Color3B::Color3B((Color3B *)((int)&local_14 + 1),'\0',0x80,'\0');
+                   new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
           iVar9 = local_20;
           renderPeak(local_18,&local_34,CONCAT13(extraout_var_04,*puVar4),0xfffffffe,0x80);
           local_20 = iVar9 + 8;
@@ -618,7 +618,7 @@ void UI_SensorWaveform::renderAnalog()
         uVar1 = local_28;
       }
       puVar4 = (undefined3 *)
-               cocos2d::Color3B::Color3B((Color3B *)((int)&local_14 + 1),'\0',0x80,'\0');
+               new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
       pUVar7 = local_18;
       renderPeak(local_18,&local_34,CONCAT13(extraout_var_05,*puVar4),0xfffffffe,0x80);
       local_2c = 0;
@@ -629,13 +629,13 @@ void UI_SensorWaveform::renderAnalog()
       if (uVar1 != 0) {
         do {
           puVar4 = (undefined3 *)
-                   cocos2d::Color3B::Color3B((Color3B *)((int)&local_14 + 1),'\0',0x80,'\0');
+                   new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
           renderPeak(pUVar7,&local_34,CONCAT13(extraout_var_06,*puVar4),0,0xff);
           uVar2 = uVar2 + 1;
         } while (uVar2 < uVar1);
       }
       puVar5 = (undefined2 *)
-               cocos2d::Color3B::Color3B((Color3B *)((int)&local_14 + 1),'\0',0x80,'\0');
+               new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B('\0',0x80,'\0');
       uVar11 = CONCAT22(extraout_var_00,*puVar5);
     }
     else {
@@ -644,13 +644,13 @@ void UI_SensorWaveform::renderAnalog()
       if (uVar1 != 0) {
         do {
           puVar4 = (undefined3 *)
-                   cocos2d::Color3B::Color3B((Color3B *)((int)&local_14 + 1),0xff,0xff,0xff);
+                   new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
           renderPeak(pUVar7,&local_34,CONCAT13(extraout_var_01,*puVar4),0,0xff);
           uVar2 = uVar2 + 1;
         } while (uVar2 < uVar1);
       }
       puVar5 = (undefined2 *)
-               cocos2d::Color3B::Color3B((Color3B *)((int)&local_14 + 1),0xff,0xff,0xff);
+               new ((Color3B *)((int)&local_14 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
       uVar11 = CONCAT22(extraout_var,*puVar5);
     }
     renderPeak(pUVar7,&local_34,

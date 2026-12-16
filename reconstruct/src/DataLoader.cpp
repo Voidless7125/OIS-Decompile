@@ -13266,8 +13266,7 @@ LAB_0044e9ff:
                 local_100 = (TradeEngine *)operator_new(0x34);
                 // [seh] local_8._0_1_ = 0x1a;
                 local_dc = (AnimationFrames *)
-                           TradeItemInstance::TradeItemInstance
-                                     ((TradeItemInstance *)local_100,*(int *)local_dc);
+                           new ((TradeItemInstance *)local_100) TradeItemInstance(*(int *)local_dc);
                 // [seh] local_8._0_1_ = 0x19;
                 ppAVar2 = *(AnimationFrames ***)(pTVar7 + 0x74);
                 if (*(AnimationFrames ***)(pTVar7 + 0x78) == ppAVar2) {
@@ -13494,8 +13493,7 @@ LAB_0044ef40:
                 local_100 = (TradeEngine *)operator_new(0x34);
                 // [seh] local_8._0_1_ = 0x24;
                 local_d0 = (AnimationFrames *)
-                           TradeItemInstance::TradeItemInstance
-                                     ((TradeItemInstance *)local_100,*(int *)local_d0);
+                           new ((TradeItemInstance *)local_100) TradeItemInstance(*(int *)local_d0);
                 // [seh] local_8._0_1_ = 0x23;
                 ppAVar2 = *(AnimationFrames ***)(pTVar7 + 0x8c);
                 if (*(AnimationFrames ***)(pTVar7 + 0x90) == ppAVar2) {
@@ -15993,7 +15991,7 @@ LAB_004501cc:
       iStack_b4 = 0x45279f;
       iVar9 = atoi(pcVar2);
       iStack_b4 = 0x4527b3;
-      cocos2d::Vec2::Vec2((Vec2 *)&uStack_a8,(float)iVar9,fVar19);
+      new ((Vec2 *)&uStack_a8) cocos2d::Vec2((float)iVar9,fVar19);
       // [seh] local_8._0_1_ = 0x46;
       pbVar3 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)local_38,1);
       pcVar2 = ghidra::str::c_str(pbVar3);
@@ -16047,7 +16045,7 @@ LAB_004501cc:
         iStack_b4 = 0x4525ee;
         iVar9 = atoi(pcVar2);
         iStack_b4 = 0x452602;
-        cocos2d::Vec2::Vec2((Vec2 *)&uStack_a8,(float)iVar9,fVar19);
+        new ((Vec2 *)&uStack_a8) cocos2d::Vec2((float)iVar9,fVar19);
         // [seh] local_8._0_1_ = 0x42;
         pbVar3 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)local_38,1);
         pcVar2 = ghidra::str::c_str(pbVar3);
@@ -19932,7 +19930,7 @@ void DataLoader::createCharacter()
   *(undefined4 *)(pAVar7 + 0x54) = 0;
   *(undefined4 *)(pAVar7 + 0x58) = 0;
   local_84 = pAVar7;
-  cocos2d::Color3B::Color3B((Color3B *)(pAVar7 + 0x5c),0xff,0x9a,0x80);
+  new ((Color3B *)(pAVar7 + 0x5c)) cocos2d::Color3B(0xff,0x9a,0x80);
   *(undefined4 *)(pAVar7 + 0x60) = 0;
   *(undefined4 *)(pAVar7 + 100) = 0;
   *(undefined4 *)(pAVar7 + 0x68) = 0;
@@ -27554,7 +27552,7 @@ LAB_0045fda4:
       local_38 = (AnimationFrames *)local_68;
       local_44 = pAVar16;
       local_3c = iVar10;
-      cocos2d::Vec2::Vec2((Vec2 *)&local_34,local_7c);
+      new ((Vec2 *)&local_34) cocos2d::Vec2(local_7c);
       (local_7c)->~Vec2();
       pEVar3 = *(EngineeringSlotLocation **)((char *)this_ + 0x140);
       if (*(EngineeringSlotLocation **)((char *)this_ + 0x144) == pEVar3) {
@@ -27567,7 +27565,7 @@ LAB_0045fda4:
         *(ModuleSlotType *)(pEVar3 + 4) = local_40;
         *(int *)(pEVar3 + 8) = local_3c;
         *(AnimationFrames **)(pEVar3 + 0xc) = local_38;
-        cocos2d::Vec2::Vec2((Vec2 *)(pEVar3 + 0x10),(Vec2 *)&local_34);
+        new ((Vec2 *)(pEVar3 + 0x10)) cocos2d::Vec2((Vec2 *)&local_34);
         *(int *)((char *)this_ + 0x140) = *(int *)((char *)this_ + 0x140) + 0x18;
       }
       ((Vec2 *)&local_34)->~Vec2();
@@ -27658,7 +27656,7 @@ LAB_0045fda4:
       local_38 = local_74;
       local_44 = (AnimationFrames *)local_68;
       local_3c = iVar10;
-      cocos2d::Vec2::Vec2((Vec2 *)&local_34,local_7c);
+      new ((Vec2 *)&local_34) cocos2d::Vec2(local_7c);
       (local_7c)->~Vec2();
       pEVar3 = *(EngineeringSlotLocation **)((char *)this_ + 0x140);
       if (*(EngineeringSlotLocation **)((char *)this_ + 0x144) == pEVar3) {
@@ -27671,7 +27669,7 @@ LAB_0045fda4:
         *(ModuleSlotType *)(pEVar3 + 4) = local_40;
         *(int *)(pEVar3 + 8) = local_3c;
         *(AnimationFrames **)(pEVar3 + 0xc) = local_38;
-        cocos2d::Vec2::Vec2((Vec2 *)(pEVar3 + 0x10),(Vec2 *)&local_34);
+        new ((Vec2 *)(pEVar3 + 0x10)) cocos2d::Vec2((Vec2 *)&local_34);
         *(int *)((char *)this_ + 0x140) = *(int *)((char *)this_ + 0x140) + 0x18;
       }
       ((Vec2 *)&local_34)->~Vec2();
@@ -32363,7 +32361,7 @@ LAB_004669f7:
         }
         else {
           local_b4 = pRVar1;
-          cocos2d::Rect::Rect(pRVar1,(Rect *)&local_6c);
+          new (pRVar1) cocos2d::Rect((Rect *)&local_6c);
           // [seh] local_8 = CONCAT31(local_8._1_3_,0x1b);
           ghidra::str::ctor
                     ((std::string *)(pRVar1 + 0x10),(std::string *)local_5c);
@@ -32466,7 +32464,7 @@ LAB_004669f7:
     }
     else {
       local_c0 = pRVar1;
-      cocos2d::Rect::Rect(pRVar1,(Rect *)&local_94);
+      new (pRVar1) cocos2d::Rect((Rect *)&local_94);
       // [seh] local_8 = CONCAT31(local_8._1_3_,0x15);
       ghidra::str::ctor
                 ((std::string *)(pRVar1 + 0x10),(std::string *)local_84);
@@ -35026,7 +35024,7 @@ void DataLoader::createShip()
             pbVar23 = ghidra::lib::vector__operator_x5b_x5d(local_68,0);
             ghidra::str::c_str(pbVar23);
             iVar9 = (*pcVar30)();
-            pVVar14 = (Vec2 *)cocos2d::Vec2::Vec2((Vec2 *)local_4c,(float)iVar9,fVar33);
+            pVVar14 = (Vec2 *)new ((Vec2 *)local_4c) cocos2d::Vec2((float)iVar9,fVar33);
             // [seh] local_8._0_1_ = 0x40;
             ghidra::lib::vector__push_back((ghidra::vector *)(local_c0 + 0x4c),pVVar14);
             ((Vec2 *)local_4c)->~Vec2();
@@ -35073,7 +35071,7 @@ void DataLoader::createShip()
       pbVar13 = ghidra::lib::vector__operator_x5b_x5d(local_68,0);
       ghidra::str::c_str(pbVar13);
       iVar9 = (*pcVar30)();
-      pVVar14 = (Vec2 *)cocos2d::Vec2::Vec2((Vec2 *)local_4c,(float)iVar9,fVar33);
+      pVVar14 = (Vec2 *)new ((Vec2 *)local_4c) cocos2d::Vec2((float)iVar9,fVar33);
       // [seh] local_8._0_1_ = 0x3b;
       ghidra::lib::vector__push_back((ghidra::vector *)(local_c0 + 0x4c),pVVar14);
       ((Vec2 *)local_4c)->~Vec2();
@@ -35380,7 +35378,7 @@ void DataLoader::createShip()
             pbVar13 = ghidra::lib::vector__operator_x5b_x5d(local_50,0);
             ghidra::str::c_str(pbVar13);
             iVar9 = (*pcVar30)();
-            cocos2d::Vec2::Vec2((Vec2 *)local_64,(float)iVar9,fVar33);
+            new ((Vec2 *)local_64) cocos2d::Vec2((float)iVar9,fVar33);
             // [seh] local_8 = CONCAT31(local_8._1_3_,0x69);
             ghidra::lib::vector__push_back((ghidra::vector *)(local_c0 + 0x70),(Vec2 *)local_64);
             ((Vec2 *)local_64)->~Vec2();
@@ -35414,7 +35412,7 @@ void DataLoader::createShip()
       pbVar13 = ghidra::lib::vector__operator_x5b_x5d(local_50,0);
       ghidra::str::c_str(pbVar13);
       iVar9 = (*pcVar30)();
-      cocos2d::Vec2::Vec2((Vec2 *)local_64,(float)iVar9,fVar33);
+      new ((Vec2 *)local_64) cocos2d::Vec2((float)iVar9,fVar33);
       // [seh] local_8._0_1_ = 0x62;
       this_00 = (ghidra::vector *)(local_c0 + 0x70);
 LAB_0046c5cd:
@@ -35434,7 +35432,7 @@ LAB_0046c5cd:
         pbVar13 = ghidra::lib::vector__operator_x5b_x5d(local_50,1);
         ghidra::str::c_str(pbVar13);
         iVar21 = (*pcVar30)();
-        cocos2d::Vec2::Vec2((Vec2 *)local_64,(float)iVar21,fVar33);
+        new ((Vec2 *)local_64) cocos2d::Vec2((float)iVar21,fVar33);
         // [seh] local_8._0_1_ = 99;
         this_00 = (ghidra::vector *)(local_c0 + iVar9 * 0xc + 0x70);
         goto LAB_0046c5cd;
@@ -43661,13 +43659,13 @@ void DataLoader::createRoom()
   // [seh] local_8._1_3_ = 0;
   uStack_7c = 0x477517;
   local_48 = pAVar3;
-  cocos2d::Vec3::Vec3((Vec3 *)(pAVar3 + 0x74),0.0,0.0,0.0);
+  new ((Vec3 *)(pAVar3 + 0x74)) cocos2d::Vec3(0.0,0.0,0.0);
   // [seh] local_8._0_1_ = 4;
   uStack_7c = 0x47753d;
-  cocos2d::Vec3::Vec3((Vec3 *)(pAVar3 + 0x80),0.0,0.0,0.0);
+  new ((Vec3 *)(pAVar3 + 0x80)) cocos2d::Vec3(0.0,0.0,0.0);
   // [seh] local_8 = CONCAT31(local_8._1_3_,5);
   uStack_7c = 0x47755c;
-  cocos2d::Color3B::Color3B((Color3B *)(pAVar3 + 0x8c),0xff,0xff,0xff);
+  new ((Color3B *)(pAVar3 + 0x8c)) cocos2d::Color3B(0xff,0xff,0xff);
   *(undefined4 *)(pAVar3 + 0x90) = 0;
   *(undefined4 *)(pAVar3 + 0x94) = 0;
   *(undefined4 *)(pAVar3 + 0x98) = 0;

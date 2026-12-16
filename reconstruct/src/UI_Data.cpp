@@ -215,7 +215,7 @@ void UI_Data::render()
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
         (**(code **)(*(int *)this + 0x10c))();
         iVar8 = *(int *)this;
-        cocos2d::Size::Size((Size *)&local_6c,(float)*(int *)((char *)this + 0x2a0),
+        new ((Size *)&local_6c) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
                             (float)*(int *)((char *)this + 0x2a4));
         (**(code **)(iVar8 + 0xac))();
       }
