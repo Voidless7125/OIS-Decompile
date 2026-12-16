@@ -2076,7 +2076,7 @@ void RoomObject::recheckValidScreens()
     }
     // [seh] local_8 = 0xffffffff;
     ((ScreenData *)&local_64)->~ScreenData();
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -3204,7 +3204,7 @@ void RoomObject::addTextureElement(std::string hg_pdb_p0, cocos2d::RenderTexture
     *(int *)((char *)this + 0x660) = *(int *)((char *)this + 0x660) + 4;
     local_18[0] = this_00;
   }
-  puVar2 = &param_3;
+  puVar2 = param_3;
   if (0xf < in_stack_0000001c) {
     puVar2 = param_3;
   }

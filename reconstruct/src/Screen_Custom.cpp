@@ -2714,11 +2714,11 @@ ScreenElement * Screen_Custom::renderSelector(Widget * param_1)
   ((byte *)(this_00))[0x286] = 1;
   *(undefined4 *)(this_00 + 0x444) = *(undefined4 *)(pWVar3 + 0x160);
   bVar4 = shipDataCanPrev((ShipDataInputType)puVar6);
-  param_1 = (Widget *)CONCAT13(bVar4,param_1._0_3_);
+  param_1 = (Widget *)CONCAT13(bVar4,((ghidra_u4 *)&param_1)->_0_3_);
   SVar5 = (ScreenElement)shipDataCanNext((ShipDataInputType)puVar6);
-  if ((param_1._3_1_ != this_00[0x428]) || (SVar5 != this_00[0x429])) {
+  if ((((ghidra_u4 *)&param_1)->_3_1_ != this_00[0x428]) || (SVar5 != this_00[0x429])) {
     this_00[0x429] = SVar5;
-    this_00[0x428] = param_1._3_1_;
+    this_00[0x428] = ((ghidra_u4 *)&param_1)->_3_1_;
     (**(code **)(*(int *)this_00 + 0x294))();
   }
   local_20 = 0.0;

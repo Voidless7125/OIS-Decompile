@@ -699,7 +699,7 @@ LAB_00521867:
     }
     uVar7 = uVar7 + 1;
     iVar6 = *(int *)((char *)this + 0xcc);
-    ppvVar4 = ExceptionList;
+    ppvVar4 = &ExceptionList;
     if ((uint)(*(int *)((char *)this + 0xd0) - iVar6 >> 2) <= uVar7) {
       // [seh] ExceptionList = local_10;
       return local_18;
@@ -802,7 +802,7 @@ LAB_00521a79:
     }
     uVar7 = uVar7 + 1;
     iVar6 = *(int *)((char *)this + 0xcc);
-    ppvVar4 = ExceptionList;
+    ppvVar4 = &ExceptionList;
     if ((uint)(*(int *)((char *)this + 0xd0) - iVar6 >> 2) <= uVar7) {
       // [seh] ExceptionList = local_10;
       return local_14;

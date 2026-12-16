@@ -1772,7 +1772,7 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
           local_3c = (EmailManager *)&local_98;
           local_98 = std::_Func_impl_no_alloc<>::vftable;
           local_94 = selectedDraft;
-          local_90 = local_48._0_1_;
+          local_90 = ((ghidra_u4 *)&local_48)->_0_1_;
           local_8c = pCVar5;
           local_34 = local_b0;
           // [seh] local_8._0_1_ = 7;
@@ -1793,7 +1793,7 @@ void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
           local_3c = (EmailManager *)&local_98;
           local_98 = std::_Func_impl_no_alloc<>::vftable;
           local_94 = selectedDraft;
-          local_90 = local_48._0_1_;
+          local_90 = ((ghidra_u4 *)&local_48)->_0_1_;
           local_8c = pCVar5;
           local_34 = local_b0;
           // [seh] local_8._0_1_ = 4;

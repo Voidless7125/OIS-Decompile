@@ -1109,7 +1109,7 @@ LAB_00503eea:
     }
     ghidra::lib::_Tree_unchecked_const_iterator__operator_x2b_x2b((ghidra::lib::_Tree_unchecked_const_iterator_t *)&local_38)
     ;
-    ppvVar5 = ExceptionList;
+    ppvVar5 = &ExceptionList;
     puVar2 = local_38;
   } while( true );
 }

@@ -382,8 +382,8 @@ void UIText::translateColour(char param_1)
   char unaff_SI;
   
   if (in_DL == 'b') {
-    *in_ECX = colours._0_2_;
-    *(undefined1 *)(in_ECX + 1) = colours._2_1_;
+    *in_ECX = ((ghidra_u4 *)&colours)->_0_2_;
+    *(undefined1 *)(in_ECX + 1) = ((ghidra_u4 *)&colours)->_2_1_;
     return;
   }
   if ((byte)(in_DL - 0x31U) < 9) {
@@ -725,7 +725,7 @@ int UIText::generateLines(std::vector<std::string> & hg_pdb_p0, std::string hg_p
   if (in_stack_00000014 != (word *)0x0) {
     do {
       uVar13 = local_28;
-      puVar5 = &param_1;
+      puVar5 = param_1;
       if (0xf < in_stack_00000018) {
         puVar5 = param_1;
       }
@@ -796,7 +796,7 @@ joined_r0x0055f226:
         }
       }
       else {
-        puVar5 = &param_1;
+        puVar5 = param_1;
         if (0xf < in_stack_00000018) {
           puVar5 = param_1;
         }
@@ -1464,7 +1464,7 @@ void UIText::update()
       // [seh] local_8._0_1_ = 2;
       *(undefined ***)pSVar6 = (undefined **)(DummyObject::vftable_for_cocos2d__Node_);
       *(undefined ***)(pSVar6 + 0x278) = (undefined **)(DummyObject::vftable_for_cocos2d__TextureProtocol_);
-      (pSVar6).initWithFile((std::string *)local_2c);
+      pSVar6->initWithFile((std::string *)local_2c);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       if (0xf < local_18) {
         pnVar17 = (nothrow_t *)(local_18 + 1);
@@ -1928,7 +1928,7 @@ std::string * UIText::getTextWithoutMacros(std::string hg_pdb_p0)
   uVar5 = in_stack_00000014;
   if (in_stack_00000014 != 0) {
     do {
-      puVar1 = &param_1;
+      puVar1 = param_1;
       if (0xf < uVar3) {
         puVar1 = puVar2;
       }
@@ -1936,7 +1936,7 @@ std::string * UIText::getTextWithoutMacros(std::string hg_pdb_p0)
         uVar6 = uVar6 + 1;
       }
       else {
-        puVar1 = &param_1;
+        puVar1 = param_1;
         if (0xf < uVar3) {
           puVar1 = puVar2;
         }

@@ -1254,7 +1254,7 @@ void SaveHandler::writeLengthString(_iobuf * hg_pdb_p0, std::string hg_pdb_p1)
   local_5 = 0;
   if (0 < local_c) {
     do {
-      puVar1 = &param_1;
+      puVar1 = param_1;
       if (0xf < in_stack_00000018) {
         puVar1 = param_1;
       }

@@ -102,7 +102,7 @@ void TextEngine::showDocument(std::string hg_pdb_p0, std::string hg_pdb_p1, std:
   // [seh] local_8._0_1_ = 5;
   if (in_stack_00000014 != 0) {
     do {
-      puVar7 = &param_2;
+      puVar7 = param_2;
       if (0xf < in_stack_00000018) {
         puVar7 = param_2;
       }
@@ -176,7 +176,7 @@ LAB_0042c505:
         iVar12 = local_94;
       }
       else {
-        puVar7 = &param_2;
+        puVar7 = param_2;
         if (0xf < in_stack_00000018) {
           puVar7 = param_2;
         }
@@ -201,7 +201,7 @@ LAB_0042c505:
             }
             operator_delete(pvVar11,pnVar13);
           }
-          puVar7 = &param_2;
+          puVar7 = param_2;
           if (0xf < in_stack_00000018) {
             puVar7 = param_2;
           }
@@ -218,7 +218,7 @@ LAB_0042c505:
           }
         }
         else {
-          puVar7 = &param_2;
+          puVar7 = param_2;
           if (0xf < in_stack_00000018) {
             puVar7 = param_2;
           }
@@ -232,7 +232,7 @@ LAB_0042c505:
             *(undefined2 *)ppppcVar9 = 0x60;
           }
           else {
-            puVar7 = &param_2;
+            puVar7 = param_2;
             if (0xf < in_stack_00000018) {
               puVar7 = param_2;
             }
@@ -254,7 +254,7 @@ LAB_0042c250:
               iVar12 = local_94;
             }
             else {
-              puVar7 = &param_2;
+              puVar7 = param_2;
               if (0xf < in_stack_00000018) {
                 puVar7 = param_2;
               }
@@ -1055,12 +1055,12 @@ bool TextEngine::lineIsNull(std::string hg_pdb_p0)
   bVar3 = true;
   if ((in_stack_00000014 != 0) && (uVar2 = 0, in_stack_00000014 != 0)) {
     do {
-      puVar1 = &param_2;
+      puVar1 = param_2;
       if (0xf < in_stack_00000018) {
         puVar1 = param_2;
       }
       if (*(char *)((int)puVar1 + uVar2) != ' ') {
-        puVar1 = &param_2;
+        puVar1 = param_2;
         if (0xf < in_stack_00000018) {
           puVar1 = param_2;
         }
@@ -1071,7 +1071,7 @@ LAB_0042d60c:
         }
         if (uVar2 != in_stack_00000014 - 1) {
           uVar2 = uVar2 + 1;
-          puVar1 = &param_2;
+          puVar1 = param_2;
           if (0xf < in_stack_00000018) {
             puVar1 = param_2;
           }
@@ -1119,7 +1119,7 @@ bool TextEngine::lineEndsWithSpace(std::string hg_pdb_p0)
     uVar2 = 0;
     if (in_stack_00000014 != 0) {
       do {
-        puVar1 = &param_2;
+        puVar1 = param_2;
         if (0xf < in_stack_00000018) {
           puVar1 = param_2;
         }
@@ -1127,14 +1127,14 @@ bool TextEngine::lineEndsWithSpace(std::string hg_pdb_p0)
           cVar3 = ' ';
         }
         else {
-          puVar1 = &param_2;
+          puVar1 = param_2;
           if (0xf < in_stack_00000018) {
             puVar1 = param_2;
           }
           if (*(char *)((int)puVar1 + uVar2) == '`') {
             if (uVar2 != in_stack_00000014 - 1) {
               uVar2 = uVar2 + 1;
-              puVar1 = &param_2;
+              puVar1 = param_2;
               if (0xf < in_stack_00000018) {
                 puVar1 = param_2;
               }
@@ -1144,7 +1144,7 @@ bool TextEngine::lineEndsWithSpace(std::string hg_pdb_p0)
           }
           else {
 LAB_0042d6ad:
-            puVar1 = &param_2;
+            puVar1 = param_2;
             if (0xf < in_stack_00000018) {
               puVar1 = param_2;
             }
@@ -1245,7 +1245,7 @@ void TextEngine::addLineWithWrap(std::string hg_pdb_p0, int hg_pdb_p1)
     if (in_stack_00000018 != 0) {
       do {
         iVar3 = local_68;
-        puVar10 = &param_3;
+        puVar10 = param_3;
         if (0xf < in_stack_0000001c) {
           puVar10 = param_3;
         }
@@ -1401,20 +1401,20 @@ LAB_0042d952:
           }
         }
         else {
-          puVar10 = &param_3;
+          puVar10 = param_3;
           if (0xf < in_stack_0000001c) {
             puVar10 = param_3;
           }
           if (*(char *)((int)puVar10 + uVar14) == '`') {
             uVar12 = uVar14 + 1;
             if (in_stack_00000018 <= uVar12) break;
-            puVar10 = &param_3;
+            puVar10 = param_3;
             if (0xf < in_stack_0000001c) {
               puVar10 = param_3;
             }
             ghidra::lib::basic_string__push_back
                       ((std::string *)local_30,*(char *)((int)puVar10 + uVar14));
-            puVar10 = &param_3;
+            puVar10 = param_3;
             if (0xf < in_stack_0000001c) {
               puVar10 = param_3;
             }
@@ -1423,7 +1423,7 @@ LAB_0042d952:
             uVar14 = uVar12;
           }
           else {
-            puVar10 = &param_3;
+            puVar10 = param_3;
             if (0xf < in_stack_0000001c) {
               puVar10 = param_3;
             }
@@ -1532,7 +1532,7 @@ LAB_0042d952:
             }
             else {
               bVar18 = false;
-              puVar10 = &param_3;
+              puVar10 = param_3;
               if (0xf < in_stack_0000001c) {
                 puVar10 = param_3;
               }

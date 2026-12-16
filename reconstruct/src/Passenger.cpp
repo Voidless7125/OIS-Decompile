@@ -110,7 +110,7 @@ void Passenger::addQuirk(std::string hg_pdb_p0)
 LAB_00484f0c:
   local_14 = pAVar8;
   if (pAVar8 == (AnimationFrames *)0x0) {
-    puVar6 = &param_2;
+    puVar6 = param_2;
     if (0xf < in_stack_00000018) {
       puVar6 = param_2;
     }

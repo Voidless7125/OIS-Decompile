@@ -390,7 +390,7 @@ LAB_004a0658:
       operator_delete(pvVar11,pnVar9);
     }
     pbVar12 = pbVar12 + 0x18;
-    ppvVar4 = ExceptionList;
+    ppvVar4 = &ExceptionList;
   } while( true );
 }
 

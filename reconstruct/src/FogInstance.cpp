@@ -192,12 +192,12 @@ bool FogInstance::fogObscuresPoint(Vec2 hg_pdb_p0)
           }
         }
         uVar4 = uVar4 + 1;
-        ppvVar5 = ExceptionList;
+        ppvVar5 = &ExceptionList;
       }
       uVar9 = uVar9 + 1;
       uVar3 = uVar1;
       uVar4 = uVar1;
-      ppvVar5 = ExceptionList;
+      ppvVar5 = &ExceptionList;
     } while ((int)uVar9 <= iVar6);
   }
   // [seh] ExceptionList = local_10;

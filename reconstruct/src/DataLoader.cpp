@@ -20767,7 +20767,7 @@ LAB_00457294:
       dVar23 = atof((char *)pbVar9);
       local_60 = (AnimationFrames *)CONCAT22(in_FPUControlWord,(undefined2)local_60);
       local_68 = (ghidra::vector *)(int)ROUND(dVar23);
-      pAVar22[0x5c] = local_68._0_1_;
+      pAVar22[0x5c] = ((ghidra_u4 *)&local_68)->_0_1_;
       pbVar9 = local_38 + 0x18;
       if (0xf < *(uint *)(local_38 + 0x2c)) {
         pbVar9 = *(std::string **)pbVar9;
@@ -20775,7 +20775,7 @@ LAB_00457294:
       dVar23 = atof((char *)pbVar9);
       local_60 = (AnimationFrames *)CONCAT22(in_FPUControlWord,(undefined2)local_60);
       local_68 = (ghidra::vector *)(int)ROUND(dVar23);
-      pAVar22[0x5d] = local_68._0_1_;
+      pAVar22[0x5d] = ((ghidra_u4 *)&local_68)->_0_1_;
       pbVar9 = local_38 + 0x30;
       if (0xf < *(uint *)(local_38 + 0x44)) {
         pbVar9 = *(std::string **)pbVar9;
@@ -20783,7 +20783,7 @@ LAB_00457294:
       dVar23 = atof((char *)pbVar9);
       local_60 = (AnimationFrames *)CONCAT22(in_FPUControlWord,(undefined2)local_60);
       local_68 = (ghidra::vector *)(int)ROUND(dVar23);
-      pAVar22[0x5e] = local_68._0_1_;
+      pAVar22[0x5e] = ((ghidra_u4 *)&local_68)->_0_1_;
     }
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_38);
   }
@@ -34470,7 +34470,7 @@ void DataLoader::addShipDestination(ShipInstance * hg_pdb_p0, std::string hg_pdb
     }
   }
   else {
-    ppvVar2 = &param_1;
+    ppvVar2 = param_1;
     pvVar8 = in_stack_00000014;
     if (0xf < in_stack_00000018) {
       ppvVar2 = param_1;
@@ -34601,7 +34601,7 @@ LAB_0046af4f:
     pnVar9 = (nothrow_t *)(in_stack_00000018 + 1);
     ppvVar2 = param_1;
     if ((nothrow_t *)0xfff < pnVar9) {
-      ppvVar2 = param_1[-1];
+      ppvVar2 = &param_1[-1];
       pnVar9 = (nothrow_t *)(in_stack_00000018 + 0x24);
       if ((char *)0x1f < (char *)((int)param_1 + (-4 - (int)ppvVar2))) {
                     // WARNING: Subroutine does not return
@@ -44245,7 +44245,7 @@ void DataLoader::createRoom()
     dVar13 = atof((char *)pbVar7);
     local_54 = (undefined4)((std::string *)CONCAT22(in_FPUControlWord,(undefined2)local_54));
     local_4c = (AnimationFrames *)(int)ROUND(dVar13);
-    pAVar3[0x8c] = local_4c._0_1_;
+    pAVar3[0x8c] = ((ghidra_u4 *)&local_4c)->_0_1_;
     // [seh] local_8 = 0xffffffff;
     // [mislabelled-dtor] word::~word((word *)local_2c);
   }
@@ -44288,7 +44288,7 @@ void DataLoader::createRoom()
     dVar13 = atof((char *)pbVar7);
     local_54 = (undefined4)((std::string *)CONCAT22(in_FPUControlWord,(undefined2)local_54));
     local_4c = (AnimationFrames *)(int)ROUND(dVar13);
-    pAVar3[0x8d] = local_4c._0_1_;
+    pAVar3[0x8d] = ((ghidra_u4 *)&local_4c)->_0_1_;
     // [seh] local_8 = 0xffffffff;
     // [mislabelled-dtor] word::~word((word *)local_2c);
   }
@@ -44331,7 +44331,7 @@ void DataLoader::createRoom()
     dVar13 = atof((char *)pbVar7);
     local_54 = (undefined4)((std::string *)CONCAT22(in_FPUControlWord,(undefined2)local_54));
     local_4c = (AnimationFrames *)(int)ROUND(dVar13);
-    pAVar3[0x8e] = local_4c._0_1_;
+    pAVar3[0x8e] = ((ghidra_u4 *)&local_4c)->_0_1_;
     // [seh] local_8 = 0xffffffff;
     // [mislabelled-dtor] word::~word((word *)local_2c);
   }
@@ -46382,7 +46382,7 @@ LAB_0047b812:
     dVar25 = atof(pcVar5);
     local_1a4 = CONCAT22(in_FPUControlWord,(undefined2)local_1a4);
     local_1a8 = (RoomObject *)(int)ROUND(dVar25);
-    pRVar6[0x37c] = local_1a8._0_1_;
+    pRVar6[0x37c] = ((ghidra_u4 *)&local_1a8)->_0_1_;
     // [seh] local_8._0_1_ = 5;
     // [mislabelled-dtor] word::~word(local_2c);
   }
@@ -46399,7 +46399,7 @@ LAB_0047b812:
     dVar25 = atof(pcVar5);
     local_1a4 = CONCAT22(in_FPUControlWord,(undefined2)local_1a4);
     local_1a8 = (RoomObject *)(int)ROUND(dVar25);
-    pRVar6[0x37d] = local_1a8._0_1_;
+    pRVar6[0x37d] = ((ghidra_u4 *)&local_1a8)->_0_1_;
     // [seh] local_8._0_1_ = 5;
     // [mislabelled-dtor] word::~word(local_2c);
   }
@@ -46416,7 +46416,7 @@ LAB_0047b812:
     dVar25 = atof(pcVar5);
     local_1a4 = CONCAT22(in_FPUControlWord,(undefined2)local_1a4);
     local_1a8 = (RoomObject *)(int)ROUND(dVar25);
-    pRVar6[0x37e] = local_1a8._0_1_;
+    pRVar6[0x37e] = ((ghidra_u4 *)&local_1a8)->_0_1_;
     // [seh] local_8._0_1_ = 5;
     // [mislabelled-dtor] word::~word(local_2c);
   }
@@ -46540,7 +46540,7 @@ void DataLoader::parseGeneric(uchar * param_1)
           if (((((byte)bVar1 < 0x41) || (0x5a < (byte)bVar1)) &&
               (((byte)bVar1 < 0x61 || (0x7a < (byte)bVar1)))) &&
              ((bVar1 != (std::string)0x5f && (bVar1 != (std::string)0x2d)))) break;
-          local_18 = (LineData *)CONCAT31(local_18._1_3_,bVar1);
+          local_18 = (LineData *)CONCAT31(((ghidra_u4 *)&local_18)->_1_3_,bVar1);
           if (DAT_00657704 == DAT_00657700) {
             local_14 = (LineData *)((uint)local_14 & 0xffffff00);
             ghidra::lib::basic_string___Reallocate_grow_by(&str,bVar1,local_14,bVar1,local_18);
@@ -46579,7 +46579,7 @@ void DataLoader::parseGeneric(uchar * param_1)
       uVar15 = SUB41(unaff_EDI,0);
       bVar1 = *(std::string *)(param_1 + iVar14);
       if ((bVar1 == (std::string)0xa) || (bVar1 == (std::string)0x0)) break;
-      local_14 = (LineData *)CONCAT31(local_14._1_3_,bVar1);
+      local_14 = (LineData *)CONCAT31(((ghidra_u4 *)&local_14)->_1_3_,bVar1);
       if (DAT_00657704 == DAT_00657700) {
         local_18 = (LineData *)((uint)local_18 & 0xffffff00);
         ghidra::lib::basic_string___Reallocate_grow_by(&str,bVar1,local_18,bVar1,local_14);

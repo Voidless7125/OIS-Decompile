@@ -5301,7 +5301,7 @@ void GameLogic::runStateCheckLogic()
         }
       }
     }
-    ppvVar5 = ExceptionList;
+    ppvVar5 = &ExceptionList;
   }
   // [seh] ExceptionList = local_10;
   return;

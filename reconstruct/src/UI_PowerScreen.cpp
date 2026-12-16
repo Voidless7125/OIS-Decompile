@@ -878,7 +878,7 @@ LAB_00581c90:
   }
   puVar6 = (undefined3 *)
            new ((Color3B *)((int)&param_1 + 1)) cocos2d::Color3B(uVar9,uVar10,uVar11);
-  param_2 = (ShipModule *)CONCAT13(param_2._3_1_,*puVar6);
+  param_2 = (ShipModule *)CONCAT13(((ghidra_u4 *)&param_2)->_3_1_,*puVar6);
 LAB_00581c44:
   pCVar12 = (Color3B *)&param_2;
   this_00 = (Color3B *)(**(code **)(*(int *)pSVar3 + 0x254))();

@@ -66,13 +66,13 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
   uVar7 = local_14;
   if (in_stack_0000001c != 0) {
     do {
-      puVar2 = &param_4;
+      puVar2 = param_4;
       if (0xf < in_stack_00000020) {
         puVar2 = param_4;
       }
       if (*(char *)((int)puVar2 + local_1c) == '`') {
         if (in_stack_0000001c <= local_1c) break;
-        puVar2 = &param_4;
+        puVar2 = param_4;
         if (0xf < in_stack_00000020) {
           puVar2 = param_4;
         }
@@ -80,10 +80,10 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
         iVar6 = iVar5;
         if (cVar1 == 'b') {
           local_1c = local_1c + 1;
-          local_14 = colours._0_2_;
-          local_12 = colours._2_1_;
-          TVar4 = colours._2_1_;
-          uVar7 = colours._0_2_;
+          local_14 = ((ghidra_u4 *)&colours)->_0_2_;
+          local_12 = ((ghidra_u4 *)&colours)->_2_1_;
+          TVar4 = ((ghidra_u4 *)&colours)->_2_1_;
+          uVar7 = ((ghidra_u4 *)&colours)->_0_2_;
         }
         else if ((byte)(cVar1 - 0x31U) < 9) {
           local_1c = local_1c + 1;
@@ -152,7 +152,7 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
       else {
         iVar6 = iVar5 + 1;
         if (*(int *)((char *)this + 0x42c) <= iVar6) break;
-        puVar2 = &param_4;
+        puVar2 = param_4;
         if (0xf < in_stack_00000020) {
           puVar2 = param_4;
         }

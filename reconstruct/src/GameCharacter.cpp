@@ -93,7 +93,7 @@ void GameCharacter::addAddition(std::string hg_pdb_p0, std::string hg_pdb_p1)
 LAB_0042eeee:
   local_14 = pAVar11;
   if (pAVar11 == (AnimationFrames *)0x0) {
-    puVar4 = &param_2;
+    puVar4 = param_2;
     if (0xf < in_stack_00000018) {
       puVar4 = param_2;
     }

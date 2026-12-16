@@ -647,7 +647,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x28) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     break;
   case 4:
     local_20 = (ShipModule *)**(int **)(param_1 + 0x40);
@@ -656,7 +656,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     **(int **)(param_1 + 0x40) = (int)this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     break;
   case 5:
     local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 8);
@@ -665,7 +665,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(*(int *)(param_1 + 0x40) + 8) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     break;
   case 7:
     local_20 = *(ShipModule **)(param_1 + 0x40);
@@ -675,7 +675,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(local_20 + 0x24) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     if ((*(int *)(pGVar1 + 0xcc) == 0) || (*(int *)(*(int *)(pGVar1 + 0xcc) + 0x70) != 1)) break;
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
@@ -691,7 +691,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(local_20 + 0x20) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
@@ -706,7 +706,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x18) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     break;
   case 10:
     local_20 = *(ShipModule **)(param_1 + 0x40);
@@ -716,7 +716,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(local_20 + 0x14) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
@@ -731,7 +731,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x10) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     break;
   case 0xc:
     local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0xc);
@@ -740,7 +740,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(*(int *)(param_1 + 0x40) + 0xc) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     break;
   case 0xe:
     local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x1c);
@@ -749,7 +749,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x1c) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     break;
   case 0xf:
     local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 4);
@@ -758,7 +758,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(*(int *)(param_1 + 0x40) + 4) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     break;
   case 0x10:
     local_20 = *(ShipModule **)(param_1 + 0x40);
@@ -768,7 +768,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(local_20 + 0x30) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
@@ -784,7 +784,7 @@ void ShipModule::connect(Ship * param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(local_20 + 0x2c) = this;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
     if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
@@ -796,7 +796,7 @@ LAB_004aee10:
     // [seh] local_8 = 0xffffffff;
     (pFVar3)->setFlag(*(std::string *)(local_34), false);
     local_20 = extraout_ECX;
-    ppvVar2 = ExceptionList;
+    ppvVar2 = &ExceptionList;
   }
   // [seh] ExceptionList = ppvVar2;
   if (((char *)this)[99] == (byte)0x0) {

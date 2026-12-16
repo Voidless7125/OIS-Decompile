@@ -270,14 +270,14 @@ void UI_WeaponTubes::render()
           *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
         }
         if ((pSVar5 == (Sprite *)0x0) || (*(Ship *)(pSVar5 + 0x3fc) == (byte)0x0)) {
-          pAStack_9c = (AnimationFrames *)((uint)pAStack_9c._1_3_ << 8);
+          pAStack_9c = (AnimationFrames *)((uint)((ghidra_u4 *)&pAStack_9c)->_1_3_ << 8);
           pAStack_a8 = (AnimationFrames *)0x590106;
           ghidra::str::assign
                     ((std::string *)&pAStack_9c,"WeaponGlyphs_Linked_False.png",0x1d);
           local_30 = (AnimationFrames *)loadSprite(*(std::string *)(&pAStack_9c));
         }
         else {
-          pAStack_9c = (AnimationFrames *)((uint)pAStack_9c._1_3_ << 8);
+          pAStack_9c = (AnimationFrames *)((uint)((ghidra_u4 *)&pAStack_9c)->_1_3_ << 8);
           pAStack_a8 = (AnimationFrames *)0x5900d8;
           ghidra::str::assign
                     ((std::string *)&pAStack_9c,"WeaponGlyphs_Linked_True.png",0x1c);
@@ -295,14 +295,14 @@ void UI_WeaponTubes::render()
           *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
         }
         if ((pSVar5 == (Sprite *)0x0) || (*(Ship *)(pSVar5 + 0x3c5) == (byte)0x0)) {
-          pAStack_a8 = (AnimationFrames *)((uint)pAStack_a8._1_3_ << 8);
+          pAStack_a8 = (AnimationFrames *)((uint)((ghidra_u4 *)&pAStack_a8)->_1_3_ << 8);
           uStack_b4 = 0x5901c2;
           ghidra::str::assign
                     ((std::string *)&pAStack_a8,"WeaponGlyphs_Armed_False.png",0x1c);
           local_30 = (AnimationFrames *)loadSprite(*(std::string *)(&pAStack_a8));
         }
         else {
-          pAStack_a8 = (AnimationFrames *)((uint)pAStack_a8._1_3_ << 8);
+          pAStack_a8 = (AnimationFrames *)((uint)((ghidra_u4 *)&pAStack_a8)->_1_3_ << 8);
           uStack_b4 = 0x590194;
           ghidra::str::assign
                     ((std::string *)&pAStack_a8,"WeaponGlyphs_Armed_True.png",0x1b);

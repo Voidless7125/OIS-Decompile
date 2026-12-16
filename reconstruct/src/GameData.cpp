@@ -1303,7 +1303,7 @@ LAB_004a7dd0:
       pGVar4 = local_14;
     }
     piVar12 = piVar12 + 1;
-    ppvVar5 = ExceptionList;
+    ppvVar5 = &ExceptionList;
   } while( true );
 }
 

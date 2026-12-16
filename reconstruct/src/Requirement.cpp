@@ -87,22 +87,22 @@ Requirement::Requirement(undefined4 * param_2)
   if (in_stack_00000014 != 0) {
     do {
       if (local_7c == 0) {
-        puVar6 = &param_2;
+        puVar6 = param_2;
         if (0xf < in_stack_00000018) {
           puVar6 = param_2;
         }
         if (*(char *)((int)puVar6 + uVar20) != '>') {
-          puVar6 = &param_2;
+          puVar6 = param_2;
           if (0xf < in_stack_00000018) {
             puVar6 = param_2;
           }
           if (*(char *)((int)puVar6 + uVar20) != '=') {
-            puVar6 = &param_2;
+            puVar6 = param_2;
             if (0xf < in_stack_00000018) {
               puVar6 = param_2;
             }
             if (*(char *)((int)puVar6 + uVar20) != '<') {
-              puVar6 = &param_2;
+              puVar6 = param_2;
               if (0xf < in_stack_00000018) {
                 puVar6 = param_2;
               }
@@ -144,22 +144,22 @@ Requirement::Requirement(undefined4 * param_2)
       }
       else {
         if (local_7c == 1) {
-          puVar6 = &param_2;
+          puVar6 = param_2;
           if (0xf < in_stack_00000018) {
             puVar6 = param_2;
           }
           if (*(char *)((int)puVar6 + uVar20) != '>') {
-            puVar6 = &param_2;
+            puVar6 = param_2;
             if (0xf < in_stack_00000018) {
               puVar6 = param_2;
             }
             if (*(char *)((int)puVar6 + uVar20) != '=') {
-              puVar6 = &param_2;
+              puVar6 = param_2;
               if (0xf < in_stack_00000018) {
                 puVar6 = param_2;
               }
               if (*(char *)((int)puVar6 + uVar20) != '<') {
-                puVar6 = &param_2;
+                puVar6 = param_2;
                 if (0xf < in_stack_00000018) {
                   puVar6 = param_2;
                 }

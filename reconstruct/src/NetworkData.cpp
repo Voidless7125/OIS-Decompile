@@ -985,7 +985,7 @@ void NetworkData::sendChatLineToServer(std::string hg_pdb_p0)
             ((AddressOrGUID *)&stack0xffffff10,(RakNetGUID *)&DAT_00657688);
   (**(code **)(*piVar1 + 0x50))(local_b4,0x9f,1,3,0);
   if (OISConfiguration::multiDebug != false) {
-    puVar3 = &param_2;
+    puVar3 = param_2;
     if (0xf < in_stack_00000018) {
       puVar3 = param_2;
     }
@@ -1265,7 +1265,7 @@ void NetworkData::sendMessageToClient(ClientInfo * hg_pdb_p0, std::string hg_pdb
     if (0xf < (uint)param_1[0xf]) {
       piVar3 = (int *)*piVar3;
     }
-    puVar2 = &param_3;
+    puVar2 = param_3;
     if (0xf < in_stack_0000001c) {
       puVar2 = param_3;
     }
