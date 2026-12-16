@@ -578,7 +578,7 @@ void Widget::unpackExistFunction(std::string hg_pdb_p0)
 
 
 // Ghidra: void __thiscall Widget::unpackOptions(Widget *this,int param_2,int param_3,undefined4 param_4,uint param_5)
-void Widget::unpackOptions(std::vector<std::string, class std::allocator<std::string>> hg_pdb_p0, int hg_pdb_p1)
+void Widget::unpackOptions(std::vector<std::string> hg_pdb_p0, int hg_pdb_p1)
 
 {
   int param_2 = {};  // [pdb-shim] old param

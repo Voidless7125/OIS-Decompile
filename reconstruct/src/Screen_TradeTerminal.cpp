@@ -725,7 +725,7 @@ void Screen_TradeTerminal::renderBottomLine()
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_List(Screen_TradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_TradeTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_TradeTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param
@@ -998,7 +998,7 @@ LAB_0054dfba:
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Info (Screen_TradeTerminal *this,char param_1,basic_string<> *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_TradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param
@@ -1201,7 +1201,7 @@ LAB_0054e549:
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Buy(Screen_TradeTerminal *this,char param_1,char *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_TradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param
@@ -1456,7 +1456,7 @@ void Screen_TradeTerminal::cmd_Cancel()
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Weapons(Screen_TradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_TradeTerminal::cmd_Weapons(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_TradeTerminal::cmd_Weapons(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param
@@ -1639,7 +1639,7 @@ LAB_0054eec7:
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Sell(Screen_TradeTerminal *this,char param_1,char *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_TradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param
@@ -1947,7 +1947,7 @@ void Screen_TradeTerminal::cmd_Passengers(char param_1)
 
 
 // Ghidra: void __thiscall Screen_TradeTerminal::cmd_Take(Screen_TradeTerminal *this,char param_1,char *param_3,int param_4)
-void Screen_TradeTerminal::cmd_Take(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_TradeTerminal::cmd_Take(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param

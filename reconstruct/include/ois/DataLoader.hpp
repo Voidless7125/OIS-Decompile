@@ -8,7 +8,7 @@ class DataLoader {
 public:
    static  static bool loadNewsArticle(std::string param_1);
    static  static bool loadInfoArticle(std::string param_1);
-    static void loadChatter(std::vector<class ShipChatter_Element *, class std::allocator<class ShipChatter_Element *>> * param_1, std::string param_2);
+    static void loadChatter(std::vector<ShipChatter_Element *> * param_1, std::string param_2);
     static void loadAllChatter();
     static void createSector();
     static void createGameState();
@@ -34,8 +34,8 @@ public:
     static void createGood();
     static void createTradeLocation();
     static void addDockingElement(int param_1, ShipClass * param_2, std::string param_3, bool param_4, bool param_5);
-    static void addHullDamageChanceElement(ShipClass * param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
-    static void addHullStrengthElement(ShipClass * param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
+    static void addHullDamageChanceElement(ShipClass * param_1, std::vector<std::string> param_2);
+    static void addHullStrengthElement(ShipClass * param_1, std::vector<std::string> param_2);
     static void createShipClass();
     static void addComponentInterfaceSlot(ComponentInterface * param_1, std::string param_2);
     static void addComponentInterfaceLine(ComponentInterface * param_1, std::string param_2);

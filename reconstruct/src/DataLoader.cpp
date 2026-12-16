@@ -1132,7 +1132,7 @@ LAB_0043fb1a:
 
 
 // Ghidra: void __cdecl DataLoader::loadChatter(void *param_1)
-void DataLoader::loadChatter(std::vector<class ShipChatter_Element *, class std::allocator<class ShipChatter_Element *>> * hg_pdb_p0, std::string hg_pdb_p1)
+void DataLoader::loadChatter(std::vector<ShipChatter_Element *> * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
   void * param_1 = {};  // [pdb-shim] old param
@@ -14129,7 +14129,7 @@ LAB_0044fd7f:
 
 
 // Ghidra: void __cdecl DataLoader::addHullDamageChanceElement(basic_string<> *param_1,int param_2)
-void DataLoader::addHullDamageChanceElement(ShipClass * hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void DataLoader::addHullDamageChanceElement(ShipClass * hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   std::string * param_1 = {};  // [pdb-shim] old param
@@ -14257,7 +14257,7 @@ LAB_0044ff49:
 
 
 // Ghidra: void __cdecl DataLoader::addHullStrengthElement(basic_string<> *param_1,int param_2)
-void DataLoader::addHullStrengthElement(ShipClass * hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void DataLoader::addHullStrengthElement(ShipClass * hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   std::string * param_1 = {};  // [pdb-shim] old param

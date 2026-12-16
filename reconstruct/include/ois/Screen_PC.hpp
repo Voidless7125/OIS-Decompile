@@ -14,8 +14,8 @@ public:
     void updateScreenCall();
     void addString(void * param_2);
     void cmd_DIR();
-    void cmd_VIEW(bool param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
-    void cmd_DEL(bool param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
+    void cmd_VIEW(bool param_1, std::vector<std::string> param_2);
+    void cmd_DEL(bool param_1, std::vector<std::string> param_2);
     void cmd_News(char param_1);
     void cmd_Email(char param_1);
     std::string * getCurrentBootString();

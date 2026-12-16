@@ -11,7 +11,7 @@ public:
     void finishShowingDocument();
     void renderDocument();
     void renderDocumentFooter();
-    void showList(std::vector<std::string, class std::allocator<std::string>> param_1, std::string param_2, std::function<void __cdecl(int)> param_3, int param_4, std::string param_5);
+    void showList(std::vector<std::string> param_1, std::string param_2, std::function<void __cdecl(int)> param_3, int param_4, std::string param_5);
     void renderList();
     void finishShowingList(bool param_1);
     void render();

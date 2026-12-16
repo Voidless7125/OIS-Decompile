@@ -14,7 +14,7 @@ public:
     void setText(std::string param_1, bool param_2, bool param_3);
     void cleanup();
     void cleanupRender();
-    static int generateLines(std::vector<std::string, class std::allocator<std::string>> & param_1, std::string param_2, int param_3);
+    static int generateLines(std::vector<std::string> & param_1, std::string param_2, int param_3);
     void update();
    static  static int getRealWidthWithoutMacros(std::string param_1);
    static  static std::string * getTextWithoutMacros(std::string param_1);

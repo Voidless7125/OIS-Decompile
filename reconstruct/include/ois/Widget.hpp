@@ -17,7 +17,7 @@ public:
     ~Widget();
     Widget(Widget * param_1);
     void unpackExistFunction(std::string param_1);
-    void unpackOptions(std::vector<std::string, class std::allocator<std::string>> param_1, int param_2);
+    void unpackOptions(std::vector<std::string> param_1, int param_2);
     bool getOptionAsBool(std::string param_1);
     bool hasOption(std::string param_1);
     std::string * getOption(std::string param_1);

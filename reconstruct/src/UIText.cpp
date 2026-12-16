@@ -597,7 +597,7 @@ void UIText::cleanupRender()
 
 
 // Ghidra: int __cdecl UIText::generateLines(undefined4 *param_1)
-int UIText::generateLines(std::vector<std::string, class std::allocator<std::string>> & hg_pdb_p0, std::string hg_pdb_p1, int hg_pdb_p2)
+int UIText::generateLines(std::vector<std::string> & hg_pdb_p0, std::string hg_pdb_p1, int hg_pdb_p2)
 
 {
   undefined4 * param_1 = {};  // [pdb-shim] old param

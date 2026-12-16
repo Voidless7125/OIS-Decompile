@@ -248,6 +248,7 @@ class ServerUserState;
 class Ship;
 class ShipBehaviour;
 class ShipChatter;
+class ShipChatter_Element;
 class ShipClass;
 class ShipComponent;
 class ShipData;

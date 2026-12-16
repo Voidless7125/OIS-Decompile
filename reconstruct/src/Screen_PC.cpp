@@ -952,7 +952,7 @@ void Screen_PC::cmd_DIR()
 
 
 // Ghidra: void __thiscall Screen_PC::cmd_VIEW(Screen_PC *this,char param_1,basic_string<> *param_3,int param_4)
-void Screen_PC::cmd_VIEW(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_PC::cmd_VIEW(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param
@@ -1289,7 +1289,7 @@ LAB_00548daa:
 
 
 // Ghidra: void __thiscall Screen_PC::cmd_DEL(Screen_PC *this,char param_1,basic_string<> *param_3,int param_4)
-void Screen_PC::cmd_DEL(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_PC::cmd_DEL(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param

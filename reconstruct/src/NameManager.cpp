@@ -649,7 +649,7 @@ LAB_004a5879:
 
 
 // Ghidra: void __thiscall NameManager::loadLinesFromFile(undefined4 param_1,undefined4 *param_2,void *param_3)
-std::vector<std::string, class std::allocator<std::string>> * NameManager::loadLinesFromFile(std::string hg_pdb_p0)
+std::vector<std::string> * NameManager::loadLinesFromFile(std::string hg_pdb_p0)
 
 {
   undefined4 param_1 = {};  // [pdb-shim] old param

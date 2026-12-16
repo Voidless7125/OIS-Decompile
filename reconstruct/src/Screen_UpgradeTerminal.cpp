@@ -1003,7 +1003,7 @@ switchD_00550f76_caseD_6:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_List(Screen_UpgradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_UpgradeTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param
@@ -1110,7 +1110,7 @@ LAB_005516bf:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_Repair (Screen_UpgradeTerminal *this,ShipMechanics *param_1,ShipMechanics *param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_Repair(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_UpgradeTerminal::cmd_Repair(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   ShipMechanics * param_1 = {};  // [pdb-shim] old param
@@ -1328,7 +1328,7 @@ LAB_00551aed:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_Info(Screen_UpgradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_UpgradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param
@@ -1411,7 +1411,7 @@ LAB_00551d4a:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_Pods(Screen_UpgradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_Pods(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_UpgradeTerminal::cmd_Pods(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param
@@ -1646,7 +1646,7 @@ LAB_0055236e:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_Buy (Screen_UpgradeTerminal *this,char param_1,undefined4 *param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_UpgradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param
@@ -1922,7 +1922,7 @@ LAB_00552987:
 
 
 // Ghidra: void __thiscall Screen_UpgradeTerminal::cmd_Sell(Screen_UpgradeTerminal *this,char param_1,int param_3,int param_4)
-void Screen_UpgradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string, class std::allocator<std::string>> hg_pdb_p1)
+void Screen_UpgradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
   char param_1 = {};  // [pdb-shim] old param

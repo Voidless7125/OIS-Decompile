@@ -15,12 +15,12 @@ public:
     void showCommandList();
     void reset();
     void describeModule(ModuleSaleInstance * param_1);
-    void cmd_List(bool param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
-    void cmd_Repair(bool param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
-    void cmd_Info(bool param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
-    void cmd_Pods(bool param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
-    void cmd_Buy(bool param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
-    void cmd_Sell(bool param_1, std::vector<std::string, class std::allocator<std::string>> param_2);
+    void cmd_List(bool param_1, std::vector<std::string> param_2);
+    void cmd_Repair(bool param_1, std::vector<std::string> param_2);
+    void cmd_Info(bool param_1, std::vector<std::string> param_2);
+    void cmd_Pods(bool param_1, std::vector<std::string> param_2);
+    void cmd_Buy(bool param_1, std::vector<std::string> param_2);
+    void cmd_Sell(bool param_1, std::vector<std::string> param_2);
     void cmd_Confirm(char param_1);
     void cmd_Cancel(char param_1);
     void cmd_Components(char param_1);
