@@ -817,8 +817,9 @@ bool ShipInterface::doFireRCSCW(Ship * param_1, int param_2, int param_3, int pa
         // [seh] local_8 = 0;
         pFVar5 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        abStack_30[0] = (std::string)(pFVar5)->flagSet(*(std::string *)(abStack_30));
-        if ((bool)abStack_30[0]) {
+        // M3 pilot: flagSet() returns bool; Ghidra had stored it into the string temp (temp-loss artifact).
+        bVar3 = (pFVar5)->flagSet(*(std::string *)(abStack_30));
+        if (bVar3) {
           // [seh] ExceptionList = local_10;
           return false;
         }
@@ -910,8 +911,8 @@ bool ShipInterface::doFireRCSCCW(Ship * param_1, int param_2, int param_3, int p
         // [seh] local_8 = 0;
         pFVar5 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        abStack_30[0] = (std::string)(pFVar5)->flagSet(*(std::string *)(abStack_30));
-        if ((bool)abStack_30[0]) {
+        bVar3 = (pFVar5)->flagSet(*(std::string *)(abStack_30));
+        if (bVar3) {
           // [seh] ExceptionList = local_10;
           return false;
         }
@@ -4813,8 +4814,9 @@ bool ShipInterface::doActivateJumpgate(Ship * param_1, int param_2, int param_3,
   if (bVar1) {
     local_5c[0] = (std::string)0x0;
     ghidra::str::assign(local_5c,"",0);
-    local_5c[0] = (std::string)ShipData::checkNeedToPayForJumpgate(nullptr, 0, *(std::string *)(local_5c));
-    if (!(bool)local_5c[0]) {
+    // M3 pilot: checkNeedToPayForJumpgate returns bool; Ghidra had stored it into the string temp.
+    bVar1 = ShipData::checkNeedToPayForJumpgate(nullptr, 0, *(std::string *)(local_5c));
+    if (!bVar1) {
       ghidra::str::assign(local_5c,"",0);
       bVar1 = ShipData::checkCanActivateJumpgate(nullptr, 0, *(std::string *)(local_5c));
       if (bVar1) {
@@ -4848,15 +4850,15 @@ LAB_004e49df:
         bVar1 = true;
         pPVar4 = ghidra::any_singleton();
         (pPVar4)->switchJumpMode(bVar1);
-        local_18 = local_5c;
-        pbVar12 =(std::string *)&param_1->field_0x238;
+        local_18 = (undefined1 *)local_5c;   // M3 pilot: temp-string address slot (Ghidra temp loss)
+        pbVar12 = (std::string *)&param_1->field_0x238;
         ghidra::str::ctor(local_5c,pbVar12);
         // [seh] local_8 = 0;
         pPVar4 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
         (pPVar4)->addShake(*(std::string *)(local_5c), 0.0f, 0.0f);
         local_5c[0] = (std::string)0x0;
-        local_18 = local_5c;
+        local_18 = (undefined1 *)local_5c;   // M3 pilot: temp-string address slot
         ghidra::str::assign(local_5c,"jumpgates_used",0xe);
         // [seh] local_8 = 1;
         pSVar5 = Singleton<Stats>::getInstance();
@@ -4865,7 +4867,7 @@ LAB_004e49df:
         uStack_6c = 0x4e4b36;
         local_18 = (undefined1 *)&stack0xffffffa0;
         ghidra::str::assign((std::string *)&stack0xffffffa0,"",0);
-        local_14 = local_78;
+        local_14 = (undefined1 *)local_78;   // M3 pilot: temp-string address slot
         // [seh] local_8 = 2;
         local_78[0] = (std::string)0x0;
         uStack_84 = 0x4e4b62;
@@ -8920,7 +8922,7 @@ bool ShipInterface::doMechanicCancelModule(Ship * param_1, int param_2, int para
 bool ShipInterface::doMechanicModuleTransaction(Ship * param_1, int param_2, int param_3, int param_4)
 
 {
-  std::string bVar1;
+  bool bVar1;
   bool bVar2;
   TradeEngine *this_;
   SoundEngine *pSVar3;
@@ -8939,9 +8941,10 @@ bool ShipInterface::doMechanicModuleTransaction(Ship * param_1, int param_2, int
   // [seh] ExceptionList = &local_10;
   local_34[0] = (std::string)0x0;
   ghidra::str::assign(local_34,"",0);
-  bVar1 = (std::string)ShipData::checkMechanicCanBuyModule(param_1, 0, *(std::string *)(local_34));
-  if (!(bool)bVar1) {
-    local_34[0] = bVar1;
+  // M3 pilot: returns bool; Ghidra had stored it into the string temp.
+  bVar1 = ShipData::checkMechanicCanBuyModule(param_1, 0, *(std::string *)(local_34));
+  if (!bVar1) {
+    local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"",0);
     bVar2 = ShipData::checkMechanicCanSellModule(param_1, 0, *(std::string *)(local_34));
     if (!bVar2) {
