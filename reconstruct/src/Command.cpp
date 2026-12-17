@@ -24,8 +24,8 @@ Command::~Command()
   // [seh] local_8 = 0;
   pCVar1 = (*(Command **)&this->functionImpl);
   if (pCVar1 != (Command *)0x0) {
-    (**(code **)(*(int *)pCVar1 + 0x10))
-              // [cookie] (pCVar1 != this + 0x18,___security_cookie ^ (uint)&stack0xfffffffc);
+    (**(code **)(*(int *)pCVar1 + 0x10))((char *)&this->functionStorage);
+    // [cookie] (pCVar1 != this + 0x18,___security_cookie ^ (uint)&stack0xfffffffc);
     (*(undefined4 *)&this->functionImpl) = 0;
   }
   uVar2 = (*(uint *)((char *)&this->name + 0x14));
