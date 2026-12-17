@@ -217,9 +217,9 @@ LAB_004c866f:
       }
       local_68 = *(Contract **)(this_00 + 0x398);
       uVar11 = 0;
-      puVar9 = *(undefined4 **)(local_68 + 0x94);
-      uVar6 = (uint)((int)*(undefined4 **)(local_68 + 0x98) + (3 - (int)puVar9)) >> 2;
-      if (*(undefined4 **)(local_68 + 0x98) < puVar9) {
+      puVar9 = *(undefined4 **)((char *)local_68 + 0x94);
+      uVar6 = (uint)((int)*(undefined4 **)((char *)local_68 + 0x98) + (3 - (int)puVar9)) >> 2;
+      if (*(undefined4 **)((char *)local_68 + 0x98) < puVar9) {
         uVar6 = 0;
       }
       local_64 = uVar6;
@@ -234,7 +234,7 @@ LAB_004c866f:
           puVar9 = puVar9 + 1;
         } while (uVar11 != uVar6);
       }
-      *(undefined4 *)(local_68 + 0x98) = *(undefined4 *)(local_68 + 0x94);
+      *(undefined4 *)((char *)local_68 + 0x98) = *(undefined4 *)((char *)local_68 + 0x94);
       local_58 = 0;
       uStack_98 = 0x4c83f4;
       fread(&local_58,4,1,local_60);
