@@ -167,16 +167,16 @@ UI_ModuleRepair::~UI_ModuleRepair()
     if (this_00 != pRVar4) {
       do {
         (this_00)->~Rect();
-        this_00 = this_00 + 0x14;
+        this_00 = (Rect *)((char *)this_00 + 0x14);
       } while (this_00 != pRVar4);
       this_00 = (*(Rect **)&this->selectableRectsBegin);
     }
     pnVar3 = (nothrow_t *)((((*(int *)&this->selectableRectsCap) - (int)this_00) / 0x14) * 0x14);
     pRVar4 = this_00;
     if ((nothrow_t *)0xfff < pnVar3) {
-      pRVar4 = *(Rect **)(this_00 + -4);
+      pRVar4 = *(Rect **)((char *)this_00 - 4);
       pnVar3 = pnVar3 + 0x23;
-      if ((Rect *)0x1f < this_00 + (-4 - (int)pRVar4)) goto LAB_00571e52;
+      if ((Rect *)0x1f < (Rect *)((char *)this_00 + (-4 - (int)pRVar4))) goto LAB_00571e52;
     }
     operator_delete(pRVar4,pnVar3);
     (*(undefined4 *)&this->selectableRectsBegin) = 0;
@@ -392,7 +392,7 @@ void UI_ModuleRepair::renderComponent(int param_1, ShipModule * param_2, bool pa
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   pcVar18 = (&PTR_s_Slot_HapNode_005e2134)
-            [**(int **)(*(int *)(**(int **)(param_2 + 0xc) + 0x50) + iVar1)];
+            [**(int **)(*(int *)(**(int **)((char *)param_2 + 0xc) + 0x50) + iVar1)];
   local_58 = (AnimationFrames *)(pcVar18 + 1);
   pcVar13 = pcVar18;
   do {
@@ -410,7 +410,7 @@ LAB_005722e7:
     ghidra::str::append((std::string *)local_2c,pcVar18,uVar19);
   }
   else {
-    pfVar11 = *(float **)(iVar1 + 4 + *(int *)(param_2 + 0xc));
+    pfVar11 = *(float **)(iVar1 + 4 + *(int *)((char *)param_2 + 0xc));
     if (pfVar11 == (float *)0x0) {
       uVar19 = 0xe;
       pcVar18 = "_EmptyEdge.png";
@@ -450,7 +450,7 @@ LAB_005722e7:
       (*(int *)&this_->componentSpritesEnd) = (*(int *)&this_->componentSpritesEnd) + 4;
     }
   }
-  iVar12 = *(int *)(iVar1 + 4 + *(int *)(param_2 + 0xc));
+  iVar12 = *(int *)(iVar1 + 4 + *(int *)((char *)param_2 + 0xc));
   if (iVar12 == 0) {
     strUsingArgs((char *)&stack0xffffff3c);
     local_48 = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff3c));
@@ -481,7 +481,7 @@ LAB_005722e7:
   ghidra::str::ctor
             ((std::string *)local_44,(std::string *)(local_58 + 0x68));
   // [seh] local_8._0_1_ = 2;
-  pfVar11 = *(float **)(iVar1 + 4 + *(int *)(param_2 + 0xc));
+  pfVar11 = *(float **)(iVar1 + 4 + *(int *)((char *)param_2 + 0xc));
   fVar4 = pfVar11[1];
   fVar2 = *pfVar11;
   if ((float)*(int *)((int)fVar4 + 0x10) <= fVar2) {
@@ -496,7 +496,7 @@ LAB_005722e7:
     cVar16 = '\0';
   }
   if ((param_3) ||
-     (pfVar11 = *(float **)(iVar1 + 4 + *(int *)(param_2 + 0xc)),
+     (pfVar11 = *(float **)(iVar1 + 4 + *(int *)((char *)param_2 + 0xc)),
      *pfVar11 <= (float)*(int *)((int)pfVar11[1] + 0x10) &&
      (float)*(int *)((int)pfVar11[1] + 0x10) != *pfVar11)) {
     if ((cVar16 == '\0') || (*(int *)(local_58 + 0x30) < 2)) goto LAB_00572447;
@@ -603,7 +603,7 @@ LAB_00572447:
 LAB_005727d6:
   new ((Rect *)&local_78) cocos2d::Rect();
   // [seh] local_8 = CONCAT31(local_8._1_3_,9);
-  iVar12 = *(int *)(iVar1 + *(int *)(*(int *)(*(int *)(param_2 + 8) + 0xd8) + 0x50));
+  iVar12 = *(int *)(iVar1 + *(int *)(*(int *)(*(int *)((char *)param_2 + 8) + 0xd8) + 0x50));
   local_78 = *(float *)(iVar12 + 0xc) - (float)local_7c * 0.5;
   local_68 = local_60;
   local_4c = (*(AnimationFrames **)&this_->selectableRectsEnd);
@@ -619,7 +619,7 @@ LAB_005727d6:
     *(int *)(local_4c + 0x10) = local_68;
     (*(int *)&this_->selectableRectsEnd) = (*(int *)&this_->selectableRectsEnd) + 0x14;
   }
-  piVar6 = *(int **)(param_2 + 0xc);
+  piVar6 = *(int **)((char *)param_2 + 0xc);
   local_68 = local_60 + 100;
   local_78 = *(float *)(*(int *)(iVar1 + *(int *)(*piVar6 + 0x50)) + 0xc) - local_70 * 0.5;
   local_74 = (float)local_6c * 0.5 + *(float *)(*(int *)(iVar1 + *(int *)(*piVar6 + 0x50)) + 0x10);
@@ -663,7 +663,7 @@ LAB_005727d6:
   }
   else {
     new (this_00) cocos2d::Rect((Rect *)&local_78);
-    *(int *)(this_00 + 0x10) = local_68;
+    *(int *)((char *)this_00 + 0x10) = local_68;
     (*(int *)&this_->selectableRectsEnd) = (*(int *)&this_->selectableRectsEnd) + 0x14;
   }
   ((Rect *)&local_78)->~Rect();
@@ -796,7 +796,7 @@ void UI_ModuleRepair::render()
   if (this_00 != pRVar2) {
     do {
       (this_00)->~Rect();
-      this_00 = this_00 + 0x14;
+      this_00 = (Rect *)((char *)this_00 + 0x14);
     } while (this_00 != pRVar2);
     this_00 = (*(Rect **)&this->selectableRectsBegin);
   }
@@ -817,8 +817,8 @@ void UI_ModuleRepair::render()
   (**(code **)(*(int *)this + 0x108))();
   pSVar6 = this->currentModule;
   local_14 = 0;
-  if (*(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x60) -
-      *(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x5c) >> 2 != 0) {
+  if (*(int *)(*(int *)(*(int *)((char *)pSVar6 + 8) + 0xd8) + 0x60) -
+      *(int *)(*(int *)(*(int *)((char *)pSVar6 + 8) + 0xd8) + 0x5c) >> 2 != 0) {
     do {
       (*(ComponentInterfaceInstance **)((*(int *)&this->currentModule) + 0xc))->setActive(
                  *(int *)(*(int *)(*(int *)(*(int *)(*(int *)((*(int *)&this->currentModule) + 8) + 0xd8) +
@@ -833,16 +833,16 @@ void UI_ModuleRepair::render()
       pSVar6 = this->currentModule;
       local_14 = local_14 + 1;
     } while (local_14 <
-             (uint)(*(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x60) -
-                    *(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x5c) >> 2));
+             (uint)(*(int *)(*(int *)(*(int *)((char *)pSVar6 + 8) + 0xd8) + 0x60) -
+                    *(int *)(*(int *)(*(int *)((char *)pSVar6 + 8) + 0xd8) + 0x5c) >> 2));
   }
   uVar7 = 0;
-  if (*(int *)(**(int **)(pSVar6 + 0xc) + 0x54) - *(int *)(**(int **)(pSVar6 + 0xc) + 0x50) >> 2 !=
+  if (*(int *)(**(int **)((char *)pSVar6 + 0xc) + 0x54) - *(int *)(**(int **)((char *)pSVar6 + 0xc) + 0x50) >> 2 !=
       0) {
     do {
       if ((((byte *)pSVar6)[99] == (byte)0x0) ||
-         (bVar4 = (*(ComponentInterfaceInstance **)(pSVar6 + 0xc))->setActive(
-                             *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x50
+         (bVar4 = (*(ComponentInterfaceInstance **)((char *)pSVar6 + 0xc))->setActive(
+                             *(int *)(*(int *)(*(int *)(*(int *)(*(int *)((char *)pSVar6 + 8) + 0xd8) + 0x50
                                                        ) + uVar7 * 4) + 4)), !bVar4)) {
         bVar4 = false;
       }
@@ -853,8 +853,8 @@ void UI_ModuleRepair::render()
       renderComponent(uVar7,pSVar6,bVar4);
       pSVar6 = this->currentModule;
       uVar7 = uVar7 + 1;
-    } while (uVar7 < (uint)(*(int *)(**(int **)(pSVar6 + 0xc) + 0x54) -
-                            *(int *)(**(int **)(pSVar6 + 0xc) + 0x50) >> 2));
+    } while (uVar7 < (uint)(*(int *)(**(int **)((char *)pSVar6 + 0xc) + 0x54) -
+                            *(int *)(**(int **)((char *)pSVar6 + 0xc) + 0x50) >> 2));
   }
   pcStack_50 = (char *)((uint)pcStack_50 & 0xffffff00);
   ghidra::str::assign((std::string *)&pcStack_50,"ComponentBackground_Border.png",0x1e);
@@ -1577,7 +1577,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
       pSVar8 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(
                           *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8));
       local_18 = (char *)(iVar5 * 4);
-      pfVar1 = *(float **)(*(int *)(pSVar8 + 0xc) + 4 + (int)local_18);
+      pfVar1 = *(float **)(*(int *)((char *)pSVar8 + 0xc) + 4 + (int)local_18);
       if (pfVar1 != (float *)0x0) {
         fVar2 = pfVar1[1];
         fVar12 = (float)*(int *)((int)fVar2 + 0x14);
@@ -1603,7 +1603,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
       }
       strUsingArgs((char *)abStack_54,"%s slot",
                    (&PTR_s_Hap_Node_005e2d68)
-                   [**(int **)(*(int *)(*(int *)(*(int *)(pSVar8 + 8) + 0xd8) + 0x50) +
+                   [**(int **)(*(int *)(*(int *)(*(int *)((char *)pSVar8 + 8) + 0xd8) + 0x50) +
                               (int)local_18)]);
       (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(abStack_54), Color3B());
       // [seh] ExceptionList = local_10;
@@ -1672,12 +1672,12 @@ void UI_ModuleRepair::mouseUp(float param_2, float param_3)
   uVar7 = 0;
   param_3 = *(float *)(iVar4 + 4) - param_3;
   pSVar10 = *(Ship **)(g_gameData + 0xd0);
-  piVar1 = *(int **)(*(int *)(pSVar10 + 0x40) + 0x3c);
-  uVar9 = *(int *)(*(int *)(pSVar10 + 0x40) + 0x40) - (int)piVar1 >> 2;
+  piVar1 = *(int **)(*(int *)((char *)pSVar10 + 0x40) + 0x3c);
+  uVar9 = *(int *)(*(int *)((char *)pSVar10 + 0x40) + 0x40) - (int)piVar1 >> 2;
   if (uVar9 != 0) {
     piVar8 = piVar1;
     do {
-      if (*(int *)(*piVar8 + 0x10) == *(int *)(pSVar10 + 0x1d8)) {
+      if (*(int *)(*piVar8 + 0x10) == *(int *)((char *)pSVar10 + 0x1d8)) {
         this_02 = (NetworkData *)piVar1[uVar7];
         goto LAB_00573e94;
       }
@@ -1880,12 +1880,12 @@ void UI_ModuleRepair::dragOnto(int param_1, int param_2, undefined4 param_4, flo
   // [seh] local_8 = 0;
   uVar5 = 0;
   pSVar7 = *(Ship **)(g_gameData + 0xd0);
-  piVar4 = *(int **)(*(int *)(pSVar7 + 0x40) + 0x3c);
-  uVar6 = *(int *)(*(int *)(pSVar7 + 0x40) + 0x40) - (int)piVar4 >> 2;
+  piVar4 = *(int **)(*(int *)((char *)pSVar7 + 0x40) + 0x3c);
+  uVar6 = *(int *)(*(int *)((char *)pSVar7 + 0x40) + 0x40) - (int)piVar4 >> 2;
   if (uVar6 != 0) {
     do {
       iVar2 = *piVar4;
-      if (*(int *)(iVar2 + 0x10) == *(int *)(pSVar7 + 0x1d8)) goto LAB_00574336;
+      if (*(int *)(iVar2 + 0x10) == *(int *)((char *)pSVar7 + 0x1d8)) goto LAB_00574336;
       uVar5 = uVar5 + 1;
       piVar4 = piVar4 + 1;
     } while (uVar5 < uVar6);
@@ -1985,7 +1985,7 @@ LAB_00574545:
       pSVar2 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(
                           *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4));
       if (iVar1 < 100) {
-        iVar1 = *(int *)(*(int *)(pSVar2 + 0xc) + 4 + iVar1 * 4);
+        iVar1 = *(int *)(*(int *)((char *)pSVar2 + 0xc) + 4 + iVar1 * 4);
         if (iVar1 != 0) {
           iVar1 = *(int *)(iVar1 + 4);
           puVar3 = (undefined4 *)(iVar1 + 0x68);
@@ -1998,7 +1998,7 @@ LAB_00574545:
         }
       }
       else {
-        iVar1 = *(int *)(*(int *)(pSVar2 + 0xc) + -0x13c + iVar1 * 4);
+        iVar1 = *(int *)(*(int *)((char *)pSVar2 + 0xc) + -0x13c + iVar1 * 4);
         if (iVar1 != 0) {
           iVar1 = *(int *)(iVar1 + 4);
           puVar3 = (undefined4 *)(iVar1 + 0x68);

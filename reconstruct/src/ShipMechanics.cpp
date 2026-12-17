@@ -14,8 +14,8 @@ int ShipMechanics::hullRepairCost(Ship * param_1, HullLocation param_2)
   uint uVar4;
   
   uVar4 = 0;
-  pHVar2 = *(HullLocation **)(*(int *)(param_1 + 0x254) + 0x118);
-  iVar3 = *(int *)(*(int *)(param_1 + 0x254) + 0x11c) - (int)pHVar2;
+  pHVar2 = *(HullLocation **)(*(int *)((char *)param_1 + 0x254) + 0x118);
+  iVar3 = *(int *)(*(int *)((char *)param_1 + 0x254) + 0x11c) - (int)pHVar2;
   iVar1 = iVar3 >> 0x1f;
   iVar3 = iVar3 / 0xc + iVar1;
   if (iVar3 != iVar1) {
@@ -44,8 +44,8 @@ int ShipMechanics::getRepairPoints(Ship * param_1)
   
   iVar3 = 0;
   uVar2 = 0;
-  local_8 = *(int *)(*(int *)(param_1 + 0x254) + 0x118);
-  iVar1 = *(int *)(*(int *)(param_1 + 0x254) + 0x11c) - local_8;
+  local_8 = *(int *)(*(int *)((char *)param_1 + 0x254) + 0x118);
+  iVar1 = *(int *)(*(int *)((char *)param_1 + 0x254) + 0x11c) - local_8;
   iVar4 = iVar1 >> 0x1f;
   if (iVar1 / 0xc + iVar4 != iVar4) {
     iVar4 = 0;
@@ -54,8 +54,8 @@ int ShipMechanics::getRepairPoints(Ship * param_1)
       iVar3 = iVar3 + iVar1;
       iVar4 = iVar4 + 0xc;
       uVar2 = uVar2 + 1;
-      local_8 = *(int *)(*(int *)(param_1 + 0x254) + 0x118);
-    } while (uVar2 < (uint)((*(int *)(*(int *)(param_1 + 0x254) + 0x11c) - local_8) / 0xc));
+      local_8 = *(int *)(*(int *)((char *)param_1 + 0x254) + 0x118);
+    } while (uVar2 < (uint)((*(int *)(*(int *)((char *)param_1 + 0x254) + 0x11c) - local_8) / 0xc));
   }
   return iVar3;
 }
@@ -87,7 +87,7 @@ void ShipMechanics::performHullRepairAll(Ship * param_1)
         piVar2 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(*(int *)pGVar5 + 0x14c),(int *)&local_8);
         iVar4 = iVar4 + 0xc;
         pGVar5 = g_gameData + 0xd0;
-        param_1 = param_1 + 1;
+        param_1 = (Ship *)((char *)param_1 + 1);
         *piVar2 = 0;
         iVar1 = *(int *)pGVar5;
       } while (param_1 < (Ship *)((*(int *)(*(int *)(iVar1 + 0x254) + 0x11c) -
@@ -115,7 +115,7 @@ void ShipMechanics::itemiseHullRepairCost(Ship * param_1, TextEngine * param_2)
   
   local_c = 0;
   iVar4 = 0;
-  iVar2 = *(int *)(param_1 + 0x254);
+  iVar2 = *(int *)((char *)param_1 + 0x254);
   iVar3 = *(int *)(iVar2 + 0x11c) - *(int *)(iVar2 + 0x118);
   iVar1 = iVar3 >> 0x1f;
   if (iVar3 / 0xc + iVar1 != iVar1) {
@@ -124,7 +124,7 @@ void ShipMechanics::itemiseHullRepairCost(Ship * param_1, TextEngine * param_2)
       iVar1 = *(int *)(*(int *)(iVar2 + 0x118) + 8 + local_8);
       iVar2 = (param_1)->getDamageAmountForHullSection(*(HullLocation *)(*(int *)(iVar2 + 0x118) + local_8));
       iVar3 = (param_1)->getDamageAmountForHullSection(*(HullLocation *)
-                                  (*(int *)(*(int *)(param_1 + 0x254) + 0x118) + local_8));
+                                  (*(int *)(*(int *)((char *)param_1 + 0x254) + 0x118) + local_8));
       iVar4 = iVar4 + iVar3;
       if (iVar1 == iVar2) {
         this_00 = (TextEngine *)0x38;
@@ -141,7 +141,7 @@ void ShipMechanics::itemiseHullRepairCost(Ship * param_1, TextEngine * param_2)
       (this_00)->addLinef((char *)param_2);
       local_c = local_c + 1;
       local_8 = local_8 + 0xc;
-      iVar2 = *(int *)(param_1 + 0x254);
+      iVar2 = *(int *)((char *)param_1 + 0x254);
     } while (local_c < (uint)((*(int *)(iVar2 + 0x11c) - *(int *)(iVar2 + 0x118)) / 0xc));
   }
   (param_2)->addBlankLine();
@@ -169,8 +169,8 @@ int ShipMechanics::moduleRepairCost(Ship * param_1)
   int local_8;
   
   local_8 = 0;
-  piVar4 = *(int **)(*(int *)(param_1 + 0x40) + 0x3c);
-  iVar6 = *(int *)(*(int *)(param_1 + 0x40) + 0x40) - (int)piVar4 >> 2;
+  piVar4 = *(int **)(*(int *)((char *)param_1 + 0x40) + 0x3c);
+  iVar6 = *(int *)(*(int *)((char *)param_1 + 0x40) + 0x40) - (int)piVar4 >> 2;
   if (iVar6 == 0) {
     return 0;
   }

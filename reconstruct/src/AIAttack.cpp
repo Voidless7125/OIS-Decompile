@@ -78,7 +78,7 @@ void AIAttack::runLogic(float param_1)
     return;
   }
   pSVar2 = *(Ship **)((char *)this + 0x24);
-  iVar7 = (*(ShipModule **)(*(int *)(pSVar2 + 0x40) + 0x20))->getHousedObjectCount();
+  iVar7 = (*(ShipModule **)(*(int *)((char *)pSVar2 + 0x40) + 0x20))->getHousedObjectCount();
   if (iVar7 == 0) {
     local_60[0] = (std::string)0x0;
     ghidra::str::assign(local_60,"No weapons. Cannot engage.",0x1a);
@@ -86,7 +86,7 @@ void AIAttack::runLogic(float param_1)
     // [seh] ExceptionList = local_10;
     return;
   }
-  local_28 = (pSVar2)->getSensorDataForShipID(*(int *)(*(int *)(*(int *)(pSVar2 + 0x44) + 0x40) + 0x250));
+  local_28 = (pSVar2)->getSensorDataForShipID(*(int *)(*(int *)(*(int *)((char *)pSVar2 + 0x44) + 0x40) + 0x250));
   if (local_28 == (SensorData *)0x0) {
     uStack_54 = 0x4fc15e;
     debugPrint("ERROR","Error: somehow enemy vessel has no sensor data.");
@@ -120,7 +120,7 @@ void AIAttack::runLogic(float param_1)
       pSVar2 = *(Ship **)((char *)this + 0x24);
       bVar5 = (pSVar2)->weaponSpunUp();
       if (!bVar5) {
-        *(undefined1 *)(*(int *)(pSVar2 + 0x44) + 0x58) = 1;
+        *(undefined1 *)(*(int *)((char *)pSVar2 + 0x44) + 0x58) = 1;
         goto LAB_004fc27d;
       }
     }
@@ -131,9 +131,9 @@ LAB_004fc27d:
     pSVar2 = *(Ship **)((char *)this + 0x24);
     bVar5 = (pSVar2)->weaponSpunUp();
     if (bVar5) {
-      puVar8 = *(undefined4 **)(pSVar2 + 0x218);
-      puVar9 = *(undefined4 **)(pSVar2 + 0x214);
-      local_11 = (float)(int)(&fireSolution)[*(int *)(*(int *)(pSVar2 + 0x44) + 0x74)] <=
+      puVar8 = *(undefined4 **)((char *)pSVar2 + 0x218);
+      puVar9 = *(undefined4 **)((char *)pSVar2 + 0x214);
+      local_11 = (float)(int)(&fireSolution)[*(int *)(*(int *)((char *)pSVar2 + 0x44) + 0x74)] <=
                  *(float *)((char *)local_28 + 0x128);
       puVar11 = &DAT_bf800000;
       local_20 = &DAT_bf800000;
@@ -143,8 +143,8 @@ LAB_004fc27d:
           this_00 = (SensorData *)*puVar9;
           if (((*(int *)((char *)this_00 + 0xe0) == 0) && (*(int *)((char *)this_00 + 0xd8) == 4)) &&
              (*(float *)((char *)this_00 + 0x38) <= 30.0 && *(float *)((char *)this_00 + 0x38) != 30.0)) {
-            local_30 = (float)*(double *)(pSVar2 + 0x28);
-            local_2c = (float)*(double *)(pSVar2 + 0x30);
+            local_30 = (float)*(double *)((char *)pSVar2 + 0x28);
+            local_2c = (float)*(double *)((char *)pSVar2 + 0x30);
             // [seh] local_8 = 2;
             pVVar6 = (Vec2 *)(this_00)->getPresumedLocation();
             // [seh] local_8 = CONCAT31(local_8._1_3_,3);

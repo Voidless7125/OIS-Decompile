@@ -144,7 +144,7 @@ void RoomCharacter::renderHeadOverlays(RoomObject * param_1)
   local_50 = 0;
   local_4c = 0xf;
   local_60[0] = (void *)((uint)local_60[0] & 0xffffff00);
-  pcVar13 = (&PTR_s_Female_005e1e10)[*(int *)(param_1 + 0x69c)];
+  pcVar13 = (&PTR_s_Female_005e1e10)[*(int *)((char *)param_1 + 0x69c)];
   pcVar8 = pcVar13;
   do {
     cVar1 = *pcVar8;
@@ -549,7 +549,7 @@ void RoomCharacter::renderOverlay(RoomObject * param_1, int param_2)
   local_4c = 0;
   local_48 = 0xf;
   local_5c[0] = (void *)((uint)local_5c[0] & 0xffffff00);
-  pcVar9 = (&PTR_s_Female_005e1e10)[*(int *)(param_1 + 0x69c)];
+  pcVar9 = (&PTR_s_Female_005e1e10)[*(int *)((char *)param_1 + 0x69c)];
   pcVar7 = pcVar9;
   do {
     cVar1 = *pcVar7;
@@ -878,7 +878,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
       local_48[0] = (void *)((uint)local_48[0] & 0xffffff00);
       // [seh] local_8 = 1;
       if (*(char *)(*(int *)(*(int *)(iVar11 + 0x60) + local_4c * 4) + 0x30) == '\0') {
-        pcVar13 = (&PTR_s_Female_005e1e10)[*(int *)(param_1 + 0x69c)];
+        pcVar13 = (&PTR_s_Female_005e1e10)[*(int *)((char *)param_1 + 0x69c)];
         pcVar6 = pcVar13;
         do {
           cVar1 = *pcVar6;
@@ -939,7 +939,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
         if (*(int *)(*(int *)(*(int *)((*(int *)&this->gameCharacter) + 0x60) + local_4c * 4) + 0x4c) == 0) {
           ghidra::str::append((std::string *)local_30,"_",1);
           pcVar13 = (&PTR_s_neutral_005e1de8)
-                    [*(int *)(*(int *)(*(int *)(param_1 + 0x100) + 0x1c) + 0x58)];
+                    [*(int *)(*(int *)(*(int *)((char *)param_1 + 0x100) + 0x1c) + 0x58)];
           pcVar6 = pcVar13;
           do {
             cVar1 = *pcVar6;
@@ -950,7 +950,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
           ghidra::str::append((std::string *)local_30,"_",1);
           if (this->mouthOpen == (byte)0x0) {
             pcVar6 = (&PTR_s_neutral_005e1db4)
-                     [*(int *)(*(int *)(*(int *)(param_1 + 0x100) + 0x1c) + 0x54)];
+                     [*(int *)(*(int *)(*(int *)((char *)param_1 + 0x100) + 0x1c) + 0x54)];
             pcVar13 = pcVar6 + 1;
             pcVar7 = pcVar6;
             do {
@@ -1002,7 +1002,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
           local_20 = 0;
           local_1c = 0xf;
           local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
-          pcVar13 = (&PTR_s_Female_005e1e10)[*(int *)(param_1 + 0x69c)];
+          pcVar13 = (&PTR_s_Female_005e1e10)[*(int *)((char *)param_1 + 0x69c)];
           pcVar6 = pcVar13;
           do {
             cVar1 = *pcVar6;
@@ -1122,7 +1122,7 @@ void RoomCharacter::setTextures(RoomObject * param_1)
       local_38 = 0;
       local_34 = 0xf;
       local_48[0] = (void *)((uint)local_48[0] & 0xffffff00);
-      pcVar12 = (&PTR_s_Female_005e1e10)[*(int *)(local_54 + 0x69c)];
+      pcVar12 = (&PTR_s_Female_005e1e10)[*(int *)((char *)local_54 + 0x69c)];
       pcVar9 = pcVar12;
       do {
         cVar1 = *pcVar9;
@@ -1197,7 +1197,7 @@ void RoomCharacter::setTextures(RoomObject * param_1)
         ghidra::str::append((std::string *)local_30,"_",1);
         pRVar14 = local_54;
         pcVar12 = (&PTR_s_neutral_005e1de8)
-                  [*(int *)(*(int *)(*(int *)(local_54 + 0x100) + 0x1c) + 0x58)];
+                  [*(int *)(*(int *)(*(int *)((char *)local_54 + 0x100) + 0x1c) + 0x58)];
         pcVar9 = pcVar12;
         do {
           cVar1 = *pcVar9;
@@ -1210,7 +1210,7 @@ void RoomCharacter::setTextures(RoomObject * param_1)
         ghidra::str::append((std::string *)local_30,"_",1);
         if (this_->mouthOpen == (byte)0x0) {
           pcVar12 = (&PTR_s_neutral_005e1db4)
-                    [*(int *)(*(int *)(*(int *)(pRVar14 + 0x100) + 0x1c) + 0x54)];
+                    [*(int *)(*(int *)(*(int *)((char *)pRVar14 + 0x100) + 0x1c) + 0x54)];
           pcVar9 = pcVar12;
           do {
             cVar1 = *pcVar9;

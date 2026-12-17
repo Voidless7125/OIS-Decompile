@@ -337,7 +337,7 @@ void TradeLocation::addTradeItemInstance(TradeItemInstance * param_1, bool param
           if (pTVar2 != pTVar6) {
             iVar1 = (*(int *)((char *)&this->wantedGoods + 0x4));
             memmove(pTVar2,pTVar6,iVar1 - (int)pTVar6);
-            (*(TradeLocation **)((char *)&this->wantedGoods + 0x4)) = pTVar2 + (iVar1 - (int)pTVar6);
+            (*(TradeLocation **)((char *)&this->wantedGoods + 0x4)) = (TradeLocation *)((char *)pTVar2 + (iVar1 - (int)pTVar6));
             pTVar6 = this;
           }
 LAB_0049c76c:
@@ -368,7 +368,7 @@ LAB_0049c76c:
           if (pTVar3 != pTVar6) {
             iVar1 = (*(int *)((char *)&this->goodsInStock + 0x4));
             memmove(pTVar3,pTVar6,iVar1 - (int)pTVar6);
-            (*(TradeLocation **)((char *)&this->goodsInStock + 0x4)) = pTVar3 + (iVar1 - (int)pTVar6);
+            (*(TradeLocation **)((char *)&this->goodsInStock + 0x4)) = (TradeLocation *)((char *)pTVar3 + (iVar1 - (int)pTVar6));
             pTVar6 = this;
             this_01 = pTVar2;
           }
@@ -2814,9 +2814,9 @@ void TradeLocation::addRandomModules()
         pSVar7 = (ShipModule *)new ((void *)(pSVar7)) ShipModule(pSVar1);
         // [seh] local_8 = 0xffffffff;
         local_1c = (GameData *)
-                   (*(ShipModuleClass **)(pSVar7 + 8))->getRandomConfigurationOfType(extraout_ECX);
+                   (*(ShipModuleClass **)((char *)pSVar7 + 8))->getRandomConfigurationOfType(extraout_ECX);
         if (local_1c != (GameData *)0x0) {
-          (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->applyConfiguration((ModuleConfiguration *)local_1c)
+          (*(ComponentInterfaceInstance **)((char *)pSVar7 + 0xc))->applyConfiguration((ModuleConfiguration *)local_1c)
           ;
           iVar15 = (pSVar7)->getValue();
           iVar8 = rand();
@@ -2829,12 +2829,12 @@ void TradeLocation::addRandomModules()
           *(int *)(pAVar9 + 8) = iVar15;
           *(ShipModule **)pAVar9 = pSVar7;
           *(int *)(pAVar9 + 8) = *(int *)local_1c;
-          puVar14 = (undefined4 *)(*(int *)(pSVar7 + 8) + 8);
-          if (0xf < *(uint *)(*(int *)(pSVar7 + 8) + 0x1c)) {
+          puVar14 = (undefined4 *)(*(int *)((char *)pSVar7 + 8) + 8);
+          if (0xf < *(uint *)(*(int *)((char *)pSVar7 + 8) + 0x1c)) {
             puVar14 = (undefined4 *)*puVar14;
           }
           local_14 = pAVar9;
-          iVar15 = (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->getComponentCount();
+          iVar15 = (*(ComponentInterfaceInstance **)((char *)pSVar7 + 0xc))->getComponentCount();
           debugPrint("DETAIL","Populating module %s with config %s: value %d, with %d components.",
                      puVar14,(&PTR_s___Brand_New_005dfb70)[*(int *)local_1c],local_24,iVar15);
           ppAVar2 = (*(AnimationFrames ***)((char *)&local_20->modulesForSale + 0x4));
@@ -2860,12 +2860,12 @@ void TradeLocation::addRandomModules()
           local_24 = (AnimationFrames *)pSVar7;
           iVar8 = rand();
           if (iVar8 % 6 == 0) {
-            pMVar10 = (*(ShipModuleClass **)(pSVar7 + 8))->getRandomConfigurationOfType(6);
+            pMVar10 = (*(ShipModuleClass **)((char *)pSVar7 + 8))->getRandomConfigurationOfType(6);
             if (pMVar10 != (ModuleConfiguration *)0x0) {
-              (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->applyConfiguration(pMVar10);
+              (*(ComponentInterfaceInstance **)((char *)pSVar7 + 0xc))->applyConfiguration(pMVar10);
               iVar8 = 0;
               do {
-                if (*(int *)(iVar8 + 4 + *(int *)(pSVar7 + 0xc)) != 0) {
+                if (*(int *)(iVar8 + 4 + *(int *)((char *)pSVar7 + 0xc)) != 0) {
                   uVar11 = rand();
                   uVar11 = uVar11 & 0x80000003;
                   if ((int)uVar11 < 0) {
@@ -2875,7 +2875,7 @@ void TradeLocation::addRandomModules()
                     iVar12 = rand();
                     iVar12 = iVar12 % 0xc + 0x4d;
 LAB_0049f173:
-                    pfVar3 = *(float **)(iVar8 + 4 + *(int *)(pSVar7 + 0xc));
+                    pfVar3 = *(float **)(iVar8 + 4 + *(int *)((char *)pSVar7 + 0xc));
                     *pfVar3 = *pfVar3 - (float)iVar12;
                   }
                   else {
@@ -2890,7 +2890,7 @@ LAB_0049f173:
                       if ((int)uVar11 < 0) {
                         uVar11 = (uVar11 - 1 | 0xfffffffc) + 1;
                       }
-                      pfVar3 = *(float **)(iVar8 + 4 + *(int *)(pSVar7 + 0xc));
+                      pfVar3 = *(float **)(iVar8 + 4 + *(int *)((char *)pSVar7 + 0xc));
                       *pfVar3 = *pfVar3 - (float)(int)(uVar11 + 1);
                     }
                   }
@@ -2922,7 +2922,7 @@ LAB_0049f1fb:
             }
           }
           else {
-            local_1c = *(GameData **)(pSVar7 + 8);
+            local_1c = *(GameData **)((char *)pSVar7 + 8);
             puVar14 = *(undefined4 **)((char *)local_1c + 0x120);
             iVar8 = *(int *)((char *)local_1c + 0x124) - (int)puVar14 >> 2;
             if (iVar8 != 0) {
@@ -2947,7 +2947,7 @@ LAB_0049f1fb:
               }
               pAVar9 = local_14;
               if (pMVar10 != (ModuleConfiguration *)0x0) {
-                (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->applyConfiguration(pMVar10);
+                (*(ComponentInterfaceInstance **)((char *)pSVar7 + 0xc))->applyConfiguration(pMVar10);
                 local_1c = (GameData *)(pSVar7)->getValue();
                 if (*(int *)pMVar10 == 1) {
                   iVar8 = rand();
@@ -2956,11 +2956,11 @@ LAB_0049f1fb:
                                   (float)(int)local_1c);
                 }
                 else {
-                  local_24 = (AnimationFrames *)(*(int *)(pSVar7 + 8) + 8);
-                  if (0xf < *(uint *)(*(int *)(pSVar7 + 8) + 0x1c)) {
+                  local_24 = (AnimationFrames *)(*(int *)((char *)pSVar7 + 8) + 8);
+                  if (0xf < *(uint *)(*(int *)((char *)pSVar7 + 8) + 0x1c)) {
                     local_24 = *(AnimationFrames **)local_24;
                   }
-                  iVar8 = (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->getComponentCount();
+                  iVar8 = (*(ComponentInterfaceInstance **)((char *)pSVar7 + 0xc))->getComponentCount();
                   debugPrint("DETAIL",
                              "Populating module %s with config %s: value %d, with %d components.",
                              local_24,(&PTR_s___Brand_New_005dfb70)[*(int *)pMVar10],local_1c,iVar8)
@@ -3229,9 +3229,9 @@ LAB_0049f746:
                 pnVar9 = (nothrow_t *)((int)local_28 - (int)local_1c & 0xfffffffc);
                 pMVar8 = local_1c;
                 if ((nothrow_t *)0xfff < pnVar9) {
-                  pMVar8 = *(MetaGameAction **)(local_1c + -4);
+                  pMVar8 = *(MetaGameAction **)((char *)local_1c - 4);
                   pnVar9 = pnVar9 + 0x23;
-                  if ((MetaGameAction *)0x1f < local_1c + (-4 - (int)pMVar8)) goto LAB_0049f854;
+                  if ((MetaGameAction *)0x1f < (MetaGameAction *)((char *)local_1c + (-4 - (int)pMVar8))) goto LAB_0049f854;
                 }
                 operator_delete(pMVar8,pnVar9);
                 local_4c = (MetaGameAction *)0x0;
@@ -3412,7 +3412,7 @@ void TradeLocation::generateShip(ShipSale * param_1)
           }
         }
         local_34 = (ShipClass *)((char *)local_34 + 1);
-        local_44 = local_44 + 4;
+        local_44 = (Ship *)((char *)local_44 + 4);
       } while (local_34 != local_38);
     }
     pvVar19 = local_58;
@@ -3605,7 +3605,7 @@ LAB_0049fca9:
           for (puVar18 = *(undefined4 **)((char *)this_00 + 0x3c);
               puVar18 != *(undefined4 **)((char *)this_00 + 0x40); puVar18 = puVar18 + 1) {
             pSVar15 = (ShipModule *)*puVar18;
-            if (*(ModuleType *)(*(int *)(pSVar15 + 8) + 4) == local_3c) {
+            if (*(ModuleType *)(*(int *)((char *)pSVar15 + 8) + 4) == local_3c) {
               (this_00)->removeModule(pSVar15);
               *(undefined ***)pSVar15 = (undefined **)(ShipModule::vftable);
               operator_delete(pSVar15,(nothrow_t *)0x88);

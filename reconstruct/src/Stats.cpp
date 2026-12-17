@@ -45,7 +45,7 @@ Stats::Stats()
   *(undefined ***)((char *)this + 0x14) = CCallback<>::vftable;
   *(Stats **)((char *)this + 0x20) = this;
   *(code **)((char *)this + 0x24) = ghidra::member_code(&Stats::onUserStatsStored);
-  SteamAPI_RegisterCallback(this + 0x14,0x44e);
+  SteamAPI_RegisterCallback((char *)this + 0x14,0x44e);
   // [seh] local_8._0_1_ = 1;
   *(undefined4 *)((char *)this + 0x28) = 0;
   *(undefined4 *)((char *)this + 0x2c) = 0;

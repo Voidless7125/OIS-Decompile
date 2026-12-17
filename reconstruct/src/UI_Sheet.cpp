@@ -425,9 +425,9 @@ UI_Sheet::~UI_Sheet()
     pnVar4 = (nothrow_t *)((((*(int *)&this->listDataCap) - (int)this_00) / 0x60) * 0x60);
     pLVar5 = this_00;
     if ((nothrow_t *)0xfff < pnVar4) {
-      pLVar5 = *(ListData **)(this_00 + -4);
+      pLVar5 = *(ListData **)((char *)this_00 - 4);
       pnVar4 = pnVar4 + 0x23;
-      if ((ListData *)0x1f < this_00 + (-4 - (int)pLVar5)) goto LAB_0058aa7b;
+      if ((ListData *)0x1f < (ListData *)((char *)this_00 + (-4 - (int)pLVar5))) goto LAB_0058aa7b;
     }
     operator_delete(pLVar5,pnVar4);
     (*(undefined4 *)&this->listDataBegin) = 0;

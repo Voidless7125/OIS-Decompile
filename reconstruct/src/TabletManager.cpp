@@ -82,8 +82,8 @@ void TabletManager::getTabletSummary()
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
     pSVar7 = *(Ship **)(g_gameData + 0xd0);
   }
-  pSVar6 = pSVar7 + 8;
-  if (0xf < *(uint *)(pSVar7 + 0x1c)) {
+  pSVar6 = (Ship *)((char *)pSVar7 + 8);
+  if (0xf < *(uint *)((char *)pSVar7 + 0x1c)) {
     pSVar6 = *(Ship **)pSVar6;
   }
   pcVar5 = (char *)strUsingArgs((char *)local_2c,"`3    on: `!%s\n",pSVar6);
@@ -114,8 +114,8 @@ void TabletManager::getTabletSummary()
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
     pSVar7 = *(Ship **)(g_gameData + 0xd0);
   }
-  pSVar6 = pSVar7 + 0x238;
-  if (0xf < *(uint *)(pSVar7 + 0x24c)) {
+  pSVar6 = (Ship *)((char *)pSVar7 + 0x238);
+  if (0xf < *(uint *)((char *)pSVar7 + 0x24c)) {
     pSVar6 = *(Ship **)pSVar6;
   }
   pcVar5 = (char *)strUsingArgs((char *)local_44,"`3        `!%s\n",pSVar6);
@@ -146,7 +146,7 @@ void TabletManager::getTabletSummary()
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
     pSVar7 = *(Ship **)(g_gameData + 0xd0);
   }
-  piVar8 = *(int **)(pSVar7 + 0x254);
+  piVar8 = *(int **)((char *)pSVar7 + 0x254);
   if (0xf < (uint)piVar8[5]) {
     piVar8 = (int *)*piVar8;
   }
@@ -1701,7 +1701,7 @@ LAB_0055cad9:
           // [seh] local_8 = 5;
           pSVar12 = Singleton<Stats>::getInstance();
           // [seh] local_8 = 6;
-          pfVar13 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(pSVar12 + 0x38),(std::string *)local_30);
+          pfVar13 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)pSVar12 + 0x38),(std::string *)local_30);
           // [seh] local_8 = 0xffffffff;
           *pfVar13 = (float)iVar10 + *pfVar13;
           if (0xf < local_1c) {
