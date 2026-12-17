@@ -255,13 +255,13 @@ void UI_SensorDisplay::getText()
     uVar18 = 0;
   }
   else {
-    if (((int *)**(int **)(pSVar1 + 0x40) != (int *)0x0) &&
-       (cVar4 = (**(code **)(*(int *)**(int **)(pSVar1 + 0x40) + 0x10))(), cVar4 != '\0')) {
+    if (((int *)**(int **)((char *)pSVar1 + 0x40) != (int *)0x0) &&
+       (cVar4 = (**(code **)(*(int *)**(int **)((char *)pSVar1 + 0x40) + 0x10))(), cVar4 != '\0')) {
       local_1c = 0;
       uStack_18 = 0xf;
       local_2c = local_2c & 0xffffff00;
       // [seh] local_8 = 0;
-      if (*(int *)(*(int *)(**(int **)(pSVar1 + 0x40) + 8) + 0xb0) == 1) {
+      if (*(int *)(*(int *)(**(int **)((char *)pSVar1 + 0x40) + 8) + 0xb0) == 1) {
         uVar18 = 0x19;
         pcVar17 = "`%Ventarii Sensors v1.01\n";
       }
@@ -270,12 +270,12 @@ void UI_SensorDisplay::getText()
         pcVar17 = "`%Ventarii Sensors v`!2.1\n";
       }
       ghidra::str::assign((std::string *)&local_2c,pcVar17,uVar18);
-      pGVar2 = *(GameObject **)(pSVar1 + 0x1ac);
-      if ((pGVar2 == (GameObject *)0x0) && (*(int *)(pSVar1 + 0x194) == 0)) {
+      pGVar2 = *(GameObject **)((char *)pSVar1 + 0x1ac);
+      if ((pGVar2 == (GameObject *)0x0) && (*(int *)((char *)pSVar1 + 0x194) == 0)) {
         ghidra::str::append((std::string *)&local_2c,"`2Nothing selected.",0x13);
       }
       else {
-        this_00 = *(SensorData **)(pSVar1 + 0x194);
+        this_00 = *(SensorData **)((char *)pSVar1 + 0x194);
         if (this_00 == (SensorData *)0x0) {
           iVar3 = *(int *)((char *)pGVar2 + 0x54);
           if (iVar3 == 0) {
@@ -324,8 +324,8 @@ void UI_SensorDisplay::getText()
             new ((Vec2 *)&local_e4) cocos2d::Vec2((float)*(double *)((char *)pGVar2 + 0x20),
                                 (float)*(double *)((char *)pGVar2 + 0x28));
             // [seh] local_8._0_1_ = 0x2b;
-            new ((Vec2 *)&local_ec) cocos2d::Vec2((float)*(double *)(pSVar1 + 0x28),
-                                (float)*(double *)(pSVar1 + 0x30));
+            new ((Vec2 *)&local_ec) cocos2d::Vec2((float)*(double *)((char *)pSVar1 + 0x28),
+                                (float)*(double *)((char *)pSVar1 + 0x30));
             // [seh] local_8._0_1_ = 0x2c;
             fVar16 = ((Vec2 *)&local_ec)->getDistance(*(Vec2 *)&local_e4);
             pbVar7 = (std::string *)
@@ -389,8 +389,8 @@ LAB_00587a38:
             new ((Vec2 *)&local_e4) cocos2d::Vec2((float)*(double *)((char *)pGVar2 + 0x20),
                                 (float)*(double *)((char *)pGVar2 + 0x28));
             // [seh] local_8._0_1_ = 0x36;
-            new ((Vec2 *)&local_ec) cocos2d::Vec2((float)*(double *)(pSVar1 + 0x28),
-                                (float)*(double *)(pSVar1 + 0x30));
+            new ((Vec2 *)&local_ec) cocos2d::Vec2((float)*(double *)((char *)pSVar1 + 0x28),
+                                (float)*(double *)((char *)pSVar1 + 0x30));
             // [seh] local_8._0_1_ = 0x37;
             fVar16 = ((Vec2 *)&local_ec)->getDistance(*(Vec2 *)&local_e4);
             pbVar7 = (std::string *)
@@ -509,7 +509,7 @@ LAB_005866c7:
             auVar15 = ZEXT416((uint)(float)((double)*(float *)((char *)this_00 + 0x108) +
                                            *(double *)((char *)this_00 + 0x18)));
             (pSVar1)->trueAngleToPosition(Vec2());
-            dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar1 + 0x120);
+            dVar14 = auVar15._0_8_ - (double)*(float *)((char *)pSVar1 + 0x120);
             if (dVar14 < 0.0) {
               dVar14 = dVar14 + 360.0;
             }
@@ -520,8 +520,8 @@ LAB_005866c7:
             local_e4 = (float)((double)*(float *)((char *)this_00 + 0x104) + *(double *)((char *)this_00 + 0x10));
             local_e0 = (std::string *)
                        (float)((double)*(float *)((char *)this_00 + 0x108) + *(double *)((char *)this_00 + 0x18));
-            local_ec = (float)*(double *)(pSVar1 + 0x28);
-            local_e8 = (float)*(double *)(pSVar1 + 0x30);
+            local_ec = (float)*(double *)((char *)pSVar1 + 0x28);
+            local_e8 = (float)*(double *)((char *)pSVar1 + 0x30);
             // [seh] local_8._0_1_ = 8;
             fVar16 = ((Vec2 *)&local_ec)->getDistance(*(Vec2 *)&local_e4);
             pbVar7 = (std::string *)
@@ -599,7 +599,7 @@ LAB_005866c7:
               }
               operator_delete(pppppppuVar8,pnVar11);
             }
-            if (*(int *)(*(int *)(pSVar1 + 0x194) + 0xe0) == 6) {
+            if (*(int *)(*(int *)((char *)pSVar1 + 0x194) + 0xe0) == 6) {
               pbVar7 = (std::string *)strUsingArgs((char *)local_5c,"`2Crg.: %s\n");
               // [seh] local_8 = CONCAT31(local_8._1_3_,0xd);
               ghidra::str::append((std::string *)&local_2c,pbVar7);
@@ -787,7 +787,7 @@ LAB_005866c7:
             auVar15 = ZEXT416((uint)(float)((double)*(float *)((char *)this_00 + 0x108) +
                                            *(double *)((char *)this_00 + 0x18)));
             (local_d8)->trueAngleToPosition(Vec2());
-            dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar1 + 0x120);
+            dVar14 = auVar15._0_8_ - (double)*(float *)((char *)pSVar1 + 0x120);
             if (dVar14 < 0.0) {
               dVar14 = dVar14 + 360.0;
             }
@@ -797,8 +797,8 @@ LAB_005866c7:
             }
             local_ec = (float)((double)*(float *)((char *)this_00 + 0x104) + *(double *)((char *)this_00 + 0x10));
             local_e8 = (float)((double)*(float *)((char *)this_00 + 0x108) + *(double *)((char *)this_00 + 0x18));
-            local_e4 = (float)*(double *)(pSVar1 + 0x28);
-            pbVar13 = (std::string *)(float)*(double *)(pSVar1 + 0x30);
+            local_e4 = (float)*(double *)((char *)pSVar1 + 0x28);
+            pbVar13 = (std::string *)(float)*(double *)((char *)pSVar1 + 0x30);
             // [seh] local_8._0_1_ = 0x1a;
             local_e0 = pbVar13;
             fVar16 = ((Vec2 *)&local_e4)->getDistance(*(Vec2 *)&local_ec);
