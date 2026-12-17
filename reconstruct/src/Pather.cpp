@@ -64,7 +64,7 @@ Pather::Pather()
   pPVar4 = local_14;
   // [seh] local_8 = 1;
   this_01 = (Pather *)((char *)&local_14->requestQueue0Begin);
-  _eh_vector_constructor_iterator_(this_01,0xc,4,std::vector<>::ghidra::vector,std::vector<>::~ghidra::vector);
+  _eh_vector_constructor_iterator_(this_01,0xc,4,&ghidra::lib::vector__vector<ghidra::vector *>,&ghidra::lib::vector___x7evector<ghidra::vector *>);
   // [seh] local_8._0_1_ = 2;
   pPVar4->searchBudgetUsed = 0;
   (*(undefined4 *)&pPVar4->currentRequest) = 0;
@@ -204,7 +204,7 @@ LAB_00591700:
         if (Singleton<Pather>::instance == (Pather *)0x0) {
           local_24 = (Pather *)operator_new(0x98);
           // [seh] local_8 = 0;
-          Singleton<Pather>::instance = (Pather *)Pather(local_24);
+          Singleton<Pather>::instance = (Pather *)new ((void *)(local_24)) Pather();
           // [seh] local_8 = 0xffffffff;
         }
         debugPrint("DETAIL","Allocating %lu space for states",
@@ -212,7 +212,7 @@ LAB_00591700:
         if (Singleton<Pather>::instance == (Pather *)0x0) {
           local_28 = (Pather *)operator_new(0x98);
           // [seh] local_8 = 1;
-          Singleton<Pather>::instance = (Pather *)Pather(local_28);
+          Singleton<Pather>::instance = (Pather *)new ((void *)(local_28)) Pather();
           // [seh] local_8 = 0xffffffff;
         }
         pvVar3 = operator_new__(-(uint)((int)((ulonglong)
@@ -227,7 +227,7 @@ LAB_00591700:
           if (pPVar2 == (Pather *)0x0) {
             local_2c = (Pather *)operator_new(0x98);
             // [seh] local_8 = 2;
-            pPVar2 = (Pather *)Pather(local_2c);
+            pPVar2 = (Pather *)new ((void *)(local_2c)) Pather();
             // [seh] local_8 = 0xffffffff;
             Singleton<Pather>::instance = pPVar2;
           }
@@ -244,7 +244,7 @@ LAB_00591700:
       if (pPVar2 == (Pather *)0x0) {
         local_30 = (Pather *)operator_new(0x98);
         // [seh] local_8 = 3;
-        pPVar2 = (Pather *)Pather(local_30);
+        pPVar2 = (Pather *)new ((void *)(local_30)) Pather();
         // [seh] local_8 = 0xffffffff;
         Singleton<Pather>::instance = pPVar2;
       }
@@ -330,7 +330,7 @@ void Pather::resetSector()
       if (pPVar2 == (Pather *)0x0) {
         pPVar2 = (Pather *)operator_new(0x98);
         // [seh] local_8 = 0;
-        pPVar2 = (Pather *)Pather(pPVar2);
+        pPVar2 = (Pather *)new ((void *)(pPVar2)) Pather();
         // [seh] local_8 = 0xffffffff;
         Singleton<Pather>::instance = pPVar2;
       }
@@ -396,6 +396,7 @@ PathNode * Pather::calculatePath(PathContext * param_1, uint param_2, bool param
   uint local_2c;
   PathContext *local_28;
   MetaGameAction *local_24;
+  float local_24f;
   Pather *local_20;
   uint local_1c;
   Pather *local_18;
@@ -515,7 +516,7 @@ LAB_00591c61:
             if (pPVar9 == (Pather *)0x0) {
               local_38 = (Pather *)operator_new(0x98);
               // [seh] local_8 = 0;
-              pPVar9 = (Pather *)Pather(local_38);
+              pPVar9 = (Pather *)new ((void *)(local_38)) Pather();
               // [seh] local_8 = 0xffffffff;
               iVar12 = *(int *)pPVar19;
               Singleton<Pather>::instance = pPVar9;
@@ -603,12 +604,12 @@ switchD_00591d95_caseD_3:
             fVar20 = 0.0;
           }
           iVar10 = *(int *)(iVar12 + uVar16 * 4);
-          local_24 = (MetaGameAction *)(*(float *)(*(int *)((char *)param_1 + 0x10) + 8) + fVar20);
+          local_24f = *(float *)(*(int *)((char *)param_1 + 0x10) + 8) + fVar20;
           if (-1 < iVar10) {
             if (pPVar9 == (Pather *)0x0) {
               local_3c = (Pather *)operator_new(0x98);
               // [seh] local_8 = 1;
-              pPVar9 = (Pather *)Pather(local_3c);
+              pPVar9 = (Pather *)new ((void *)(local_3c)) Pather();
               // [seh] local_8 = 0xffffffff;
               Singleton<Pather>::instance = pPVar9;
             }
@@ -616,7 +617,7 @@ switchD_00591d95_caseD_3:
                 (pPVar11 = *(PathNode **)(*(int *)((char *)param_1 + 0x20) + iVar10 * 4), uVar16 = local_1c,
                 pPVar11 != (PathNode *)0x0)) && (*(int *)(pPVar11 + 0x14) == 1)) {
               local_34 = pPVar11;
-              if ((float)local_24 < *(float *)(pPVar11 + 8)) {
+              if (local_24f < *(float *)(pPVar11 + 8)) {
                 puVar17 = *(undefined4 **)local_28;
                 puVar15 = (undefined4 *)puVar17[1];
                 puVar18 = puVar17;
@@ -686,9 +687,12 @@ switchD_00591d95_caseD_3:
                                                        ) + 8))->getDistanceSq(
                                       *(Vec2 *)(*(int *)(*(int *)(iVar10 + 0xa8) +
                                                        *(int *)((char *)param_1 + 4) * 4) + 8));
-                local_24 = (MetaGameAction *)(0x5f3759df - ((uint)local_30 >> 1));
-                fVar20 = (1.5 - local_30 * 0.5 * (float)local_24 * (float)local_24) *
-                         (float)local_24 * local_30;
+                {
+                  uint uBits = 0x5f3759df - (*(uint *)&local_30 >> 1);
+                  local_24f = *(float *)&uBits;
+                }
+                fVar20 = (1.5 - local_30 * 0.5 * local_24f * local_24f) *
+                         local_24f * local_30;
                 *(float *)(pPVar11 + 0xc) = fVar20;
                 *(float *)(pPVar11 + 0x10) = *(float *)(pPVar11 + 8) * fVar20;
                 *(undefined4 *)pPVar11 = *(undefined4 *)((char *)param_1 + 0x10);
@@ -704,13 +708,16 @@ switchD_00591d95_caseD_3:
           *(undefined4 *)(pPVar11 + 4) = *(undefined4 *)(*(int *)pPVar19 + uVar16 * 4);
           pGVar6 = g_gameData;
           iVar10 = *(int *)pPVar19;
-          *(MetaGameAction **)(pPVar11 + 8) = local_24;
+          *(float *)(pPVar11 + 8) = local_24f;
           fVar20 = ((Vec2 *)(*(int *)(*(int *)(*(int *)((char *)pGVar6 + 0xd8) + 0xa8) +
                                                *(int *)(iVar10 + uVar16 * 4) * 4) + 8))->getDistanceSq(
                               *(Vec2 *)(*(int *)(*(int *)(*(int *)((char *)pGVar6 + 0xd8) + 0xa8) +
                                                *(int *)((char *)param_1 + 4) * 4) + 8));
-          local_24 = (MetaGameAction *)(0x5f3759df - ((uint)fVar20 >> 1));
-          fVar20 = (1.5 - fVar20 * 0.5 * (float)local_24 * (float)local_24) * (float)local_24 *
+          {
+            uint uBits = 0x5f3759df - (*(uint *)&fVar20 >> 1);
+            local_24f = *(float *)&uBits;
+          }
+          fVar20 = (1.5 - fVar20 * 0.5 * local_24f * local_24f) * local_24f *
                    fVar20;
           *(float *)(pPVar11 + 0xc) = fVar20;
           *(float *)(pPVar11 + 0x10) = *(float *)(pPVar11 + 8) * fVar20;
