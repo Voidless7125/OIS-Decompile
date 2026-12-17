@@ -426,7 +426,7 @@ void ServerPresentationInterface::update(float param_1)
     operator_delete(pbVar5,pnVar8);
   }
   pNVar4 = ghidra::any_singleton();
-  switch(*(undefined4 *)(pNVar4 + 0x1c)) {
+  switch(*(undefined4 *)((char *)pNVar4 + 0x1c)) {
   case 0:
     uVar10 = 0xb;
     pcVar9 = "`$Disabled\n";
