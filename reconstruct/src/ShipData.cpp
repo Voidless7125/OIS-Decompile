@@ -3,6 +3,16 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?getFinalWaypointLocation@Ship@@QAE?AVVec2@cocos2d@@XZ returns Vec2 by value;
+// Ghidra call sites use the hidden sret pointer as float*; scratch object keeps it alive
+// across the goto labels in this function.
+static float *shipFinalWaypoint_scratch(Ship *s)
+{
+  static Vec2 v;
+  v = s->getFinalWaypointLocation();
+  return (float *)&v;
+}
+
 
 // Ghidra: bool __cdecl ShipData::checkResolutionChanged(int param_1,undefined4 param_2,void *param_3)
 bool ShipData::checkResolutionChanged(int param_1, undefined4 param_2, void * param_3)
@@ -456,7 +466,7 @@ bool ShipData::checkNavTargetSelected(Ship * hg_pdb_p0, int hg_pdb_p1, std::stri
   if ((param_1 != (Ship *)0x0) && (PresentationData::m_mapZoomLevel != 0)) {
     iVar1 = param_1->field_0x19c;
     if (iVar1 != 0) {
-      pfVar2 = (float *)(param_1)->getFinalWaypointLocation();
+      pfVar2 = shipFinalWaypoint_scratch(param_1);
       if (((float)*(double *)(iVar1 + 0x10) == *pfVar2) &&
          (param_1 = extraout_ECX, (float)*(double *)(iVar1 + 0x18) == pfVar2[1])) goto LAB_004cba52;
 LAB_004cbadc:
@@ -466,14 +476,14 @@ LAB_004cbadc:
 LAB_004cba52:
     iVar1 = param_1->field_0x1a4;
     if (iVar1 != 0) {
-      pfVar2 = (float *)(param_1)->getFinalWaypointLocation();
+      pfVar2 = shipFinalWaypoint_scratch(param_1);
       if (((float)*(double *)(iVar1 + 0x20) != *pfVar2) ||
          (param_1 = extraout_ECX_00, (float)*(double *)(iVar1 + 0x28) != pfVar2[1]))
       goto LAB_004cbadc;
     }
     fVar6 = param_1->field_0x1b8;
     if ((fVar6 != -9999.0) || (param_1->field_0x1bc != -9999.0)) {
-      pfVar2 = (float *)(param_1)->getFinalWaypointLocation();
+      pfVar2 = shipFinalWaypoint_scratch(param_1);
       if ((fVar6 != *pfVar2) || (*(float *)(extraout_ECX_01 + 0x1bc) != pfVar2[1]))
       goto LAB_004cbadc;
     }

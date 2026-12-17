@@ -320,7 +320,9 @@ public:
     void addWaypoint(undefined4 param_2, undefined4 param_3);
     void addWaypoint(GameObject * param_1);
     void getNextWaypointLocation();
-    void getFinalWaypointLocation();
+    // PDB: ?getFinalWaypointLocation@Ship@@QAE?AVVec2@cocos2d@@XZ
+    //    = cocos2d::Vec2 __thiscall Ship::getFinalWaypointLocation()  (by-value sret return)
+    Vec2 getFinalWaypointLocation();
     GameObject * getFinalWaypointObject();
     Waypoint * getFinalWaypoint();
     void setWaypointFlags();

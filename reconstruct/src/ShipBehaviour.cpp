@@ -3,6 +3,15 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?getFinalWaypointLocation@Ship@@QAE?AVVec2@cocos2d@@XZ returns Vec2 by value;
+// Ghidra call sites use the hidden sret pointer as Vec2*; scratch keeps it alive across goto labels.
+static Vec2 *shipFinalWaypoint_scratch(Ship *s)
+{
+  static Vec2 v;
+  v = s->getFinalWaypointLocation();
+  return &v;
+}
+
 
 // Ghidra: ShipBehaviour * __thiscall ShipBehaviour::ShipBehaviour(ShipBehaviour *this,Ship *param_1,CraftPurpose param_2)
 ShipBehaviour::ShipBehaviour(Ship * param_1, CraftPurpose param_2)
@@ -2789,7 +2798,7 @@ void ShipBehaviour::correctWaypointsToFlyWith(Ship * param_1, FollowMode param_2
         // [seh] ExceptionList = local_10;
         return;
       }
-      this_00 = (Vec2 *)(this_01)->getFinalWaypointLocation();
+      this_00 = shipFinalWaypoint_scratch(this_01);
       // [seh] local_8 = 7;
       goto LAB_00506d30;
     }
@@ -2833,7 +2842,7 @@ LAB_00506c15:
       // [seh] ExceptionList = local_10;
       return;
     }
-    this_00 = (Vec2 *)(this_01)->getFinalWaypointLocation();
+    this_00 = shipFinalWaypoint_scratch(this_01);
     // [seh] local_8 = 10;
     goto LAB_00506d30;
   }
@@ -2899,7 +2908,7 @@ LAB_005066fd:
     // [seh] ExceptionList = local_10;
     return;
   }
-  this_00 = (Vec2 *)(this_01)->getFinalWaypointLocation();
+  this_00 = shipFinalWaypoint_scratch(this_01);
   // [seh] local_8 = 4;
 LAB_00506d30:
   bVar2 = (this_00)->equals(*(Vec2 *)((char *)this_01 + 200));
