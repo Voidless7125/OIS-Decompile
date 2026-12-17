@@ -129,6 +129,7 @@ void CharacterAnimationManager::addAnimation(std::string hg_pdb_p0, std::string 
 std::string * CharacterAnimationManager::getRandomAnimation(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  // leak placeholder (pdb-sret hidden-return storage)
   std::string * param_2 = (std::string *)new std::string();  // [pdb-sret] hidden return storage
   void * & param_3 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot

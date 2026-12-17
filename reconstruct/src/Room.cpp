@@ -594,6 +594,7 @@ LAB_00537220:
 std::string * Room::getObjectTooltipText(Vec2 hg_pdb_p0)
 
 {
+  // leak placeholder (pdb-sret hidden-return storage)
   std::string * param_2 = (std::string *)new std::string();  // [pdb-sret] hidden return storage
   float & param_3 = hg_pdb_p0.x;
   float & param_4 = hg_pdb_p0.y;

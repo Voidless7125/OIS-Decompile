@@ -8,6 +8,7 @@
 std::vector<Passenger *> * PassengerManager::getValidPassengersForLocation(std::string hg_pdb_p0)
 
 {
+  // leak placeholder (pdb-sret hidden-return storage)
   ghidra::vector * param_2 = (ghidra::vector *)new std::vector<Passenger *>();  // [pdb-sret] hidden return storage
   char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot

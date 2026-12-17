@@ -2334,6 +2334,7 @@ LAB_0057932e:
 Vec2 * UI_NavMap::positionForWorldPosition(Vec2 hg_pdb_p0)
 
 {
+  // leak placeholder (pdb-sret hidden-return storage)
   float * param_2 = (float *)new Vec2();  // [pdb-sret] hidden return storage
   float & param_3 = hg_pdb_p0.x;
   float & param_4 = hg_pdb_p0.y;
@@ -2396,6 +2397,7 @@ Vec2 * UI_NavMap::positionForWorldPosition(Vec2 hg_pdb_p0)
 Vec2 * UI_NavMap::worldPositionForPosition(Vec2 hg_pdb_p0)
 
 {
+  // leak placeholder (pdb-sret hidden-return storage)
   float * param_2 = (float *)new Vec2();  // [pdb-sret] hidden return storage
   float & param_3 = hg_pdb_p0.x;
   float & param_4 = hg_pdb_p0.y;

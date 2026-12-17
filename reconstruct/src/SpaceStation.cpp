@@ -544,6 +544,7 @@ LAB_0051bf1b:
 std::string * SpaceStation::getTagFor(std::string hg_pdb_p0)
 
 {
+  // leak placeholder (pdb-sret hidden-return storage)
   std::string * param_2 = (std::string *)new std::string();  // [pdb-sret] hidden return storage
   char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot

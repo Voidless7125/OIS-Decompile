@@ -795,6 +795,7 @@ bool Widget::hasOption(std::string hg_pdb_p0)
 std::string * Widget::getOption(std::string hg_pdb_p0)
 
 {
+  // leak placeholder (pdb-sret hidden-return storage)
   std::string * param_2 = (std::string *)new std::string();  // [pdb-sret] hidden return storage
   void * & param_3 = *(void * *)&hg_pdb_p0;
   std::string *pbVar1;
