@@ -115,7 +115,7 @@ void PrivateComm::render(std::string * param_1, std::string * param_2)
         bVar1 = ghidra::lib::_Func_class__operator_x28_x29
                           ((ghidra::func_class *)
                            (*(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38) +
-                            0x40 + iVar12),*(undefined4 *)(g_gameData + 0xd0),0);
+                            0x40 + iVar12),*(undefined4 *)((char *)g_gameData + 0xd0),0);
         if (bVar1) goto LAB_0042fc2e;
         goto LAB_0042fe46;
       }
@@ -259,7 +259,7 @@ void PrivateComm::changeElement(int param_1)
       bVar1 = ghidra::lib::_Func_class__operator_x28_x29
                         ((ghidra::func_class *)
                          (*(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38) +
-                          0x40 + iVar2 * 0xa8),*(undefined4 *)(g_gameData + 0xd0),0);
+                          0x40 + iVar2 * 0xa8),*(undefined4 *)((char *)g_gameData + 0xd0),0);
     } while (!bVar1);
     this->currentOption = iVar2;
   }
@@ -295,7 +295,7 @@ int PrivateComm::getNextValidElement()
     bVar2 = ghidra::lib::_Func_class__operator_x28_x29
                       ((ghidra::func_class *)
                        (*(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38) + 0x40
-                       + uVar3 * 0xa8),*(undefined4 *)(g_gameData + 0xd0),0);
+                       + uVar3 * 0xa8),*(undefined4 *)((char *)g_gameData + 0xd0),0);
     if (bVar2) {
       return uVar3;
     }
@@ -328,7 +328,7 @@ int PrivateComm::getValidatedElement()
                       ((ghidra::func_class *)
                        (this->currentOption * 0xa8 +
                         *(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38) + 0x40
-                       ),*(undefined4 *)(g_gameData + 0xd0),0);
+                       ),*(undefined4 *)((char *)g_gameData + 0xd0),0);
     if (!bVar1) {
       local_18 = 0x43010c;
       iVar2 = getNextValidElement();
@@ -371,7 +371,7 @@ int PrivateComm::selectElement()
   if (iVar5 == 0) {
     iVar10 = -1;
     SVar9 = 8;
-    pSVar8 = *(Ship **)(g_gameData + 0xd0);
+    pSVar8 = *(Ship **)((char *)g_gameData + 0xd0);
     uStack_58 = 0x430181;
     // [seh] ExceptionList = &local_10;
     pSVar2 = ghidra::any_singleton();
@@ -399,7 +399,7 @@ int PrivateComm::selectElement()
   if (iVar5 == 1) {
     iVar10 = -1;
     SVar9 = 9;
-    pSVar8 = *(Ship **)(g_gameData + 0xd0);
+    pSVar8 = *(Ship **)((char *)g_gameData + 0xd0);
     uStack_58 = 0x430204;
     // [seh] ExceptionList = &local_10;
     pSVar2 = ghidra::any_singleton();
@@ -410,7 +410,7 @@ int PrivateComm::selectElement()
   }
   if (iVar5 == 2) {
     piVar3 = *(int **)(iVar6 + 0xa4 + iVar10);
-    local_14 = *(undefined4 *)(g_gameData + 0xd0);
+    local_14 = *(undefined4 *)((char *)g_gameData + 0xd0);
     if (piVar3 == (int *)0x0) {
       // [seh] ExceptionList = &local_10;
                     // WARNING: Subroutine does not return
