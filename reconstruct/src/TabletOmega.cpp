@@ -25,20 +25,20 @@ TabletOmega::TabletOmega()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  *(undefined4 *)((char *)this + 4) = 0;
-  *(undefined2 *)((char *)this + 8) = 0x2133;
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined4 *)((char *)this + 0x20) = 0xf;
-  ((char *)this)[0xc] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x24) = 0;
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0;
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0;
+  this->currentTabIndex = 0;
+  (*(undefined2 *)&this->frameColorCode) = 0x2133;
+  (*(undefined4 *)((char *)&this->frameText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->frameText + 0x14)) = 0xf;
+  (*(char *)&this->frameText) = (byte)0x0;
+  (*(undefined4 *)&this->headerText) = 0;
+  (*(undefined4 *)&this->lastHeaderText) = 0;
+  (*(undefined4 *)&this->footerText) = 0;
+  (*(undefined4 *)&this->tabIdListBegin) = 0;
+  (*(undefined4 *)&this->tabIdListEnd) = 0;
+  (*(undefined4 *)&this->tabIdListCap) = 0;
+  (*(undefined4 *)&this->tabsBegin) = 0;
+  (*(undefined4 *)&this->tabsEnd) = 0;
+  (*(undefined4 *)&this->tabsCap) = 0;
   // [seh] local_8 = 2;
   pMVar2 = (MetaGameAction *)operator_new(0x3c);
   local_14 = pMVar2;
@@ -55,10 +55,10 @@ TabletOmega::TabletOmega()
   ((byte *)(pMVar2))[0x24] = 0;
   *(undefined ***)pMVar2 = (undefined **)(CargoManager::vftable);
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
-  *(MetaGameAction **)((char *)this + 0x48) = pMVar2;
+  (*(MetaGameAction **)&this->cargoManager) = pMVar2;
   local_14 = (MetaGameAction *)operator_new(4);
   *(undefined4 *)local_14 = 0xffffffff;
-  *(MetaGameAction **)((char *)this + 0x4c) = local_14;
+  (*(MetaGameAction **)&this->selectedActionId) = local_14;
   pMVar2 = (MetaGameAction *)operator_new(0x3c);
   local_14 = pMVar2;
   memset(pMVar2,0,0x3c);
@@ -74,7 +74,7 @@ TabletOmega::TabletOmega()
   ((byte *)(pMVar2))[0x24] = 0;
   *(undefined ***)pMVar2 = (undefined **)(TabletInterface::vftable);
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
-  *(MetaGameAction **)((char *)this + 0x50) = pMVar2;
+  (*(MetaGameAction **)&this->tabletInterface) = pMVar2;
   pMVar2 = (MetaGameAction *)operator_new(0x3c);
   local_14 = pMVar2;
   memset(pMVar2,0,0x3c);
@@ -90,44 +90,44 @@ TabletOmega::TabletOmega()
   ((byte *)(pMVar2))[0x24] = 0;
   *(undefined ***)pMVar2 = (undefined **)(MultiplayerTabletManager::vftable);
   *(int *)(pMVar2 + 0xc) = *(int *)(pMVar2 + 8) + -8;
-  *(MetaGameAction **)((char *)this + 0x54) = pMVar2;
+  (*(MetaGameAction **)&this->multiplayerTabletManager) = pMVar2;
   pCVar3 = ghidra::any_singleton();
-  *(ConversationManager **)((char *)this + 0x58) = pCVar3;
+  this->conversationManager = pCVar3;
   local_14 = (MetaGameAction *)0x0;
   *(undefined4 *)(pCVar3 + 4) = 0x1f;
-  *(undefined4 *)(*(int *)((char *)this + 0x58) + 8) = 0x18;
-  ppMVar1 = *(MetaGameAction ***)((char *)this + 0x30);
-  *(MetaGameAction ***)((char *)this + 0x34) = ppMVar1;
-  if (*(MetaGameAction ***)((char *)this + 0x38) == ppMVar1) {
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x30),ppMVar1,&local_14);
+  *(undefined4 *)((*(int *)&this->conversationManager) + 8) = 0x18;
+  ppMVar1 = (*(MetaGameAction ***)&this->tabIdListBegin);
+  (*(MetaGameAction ***)&this->tabIdListEnd) = ppMVar1;
+  if ((*(MetaGameAction ***)&this->tabIdListCap) == ppMVar1) {
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->tabIdListBegin,ppMVar1,&local_14);
     uVar4 = extraout_CL_00;
   }
   else {
     *ppMVar1 = (MetaGameAction *)0x0;
-    *(int *)((char *)this + 0x34) = *(int *)((char *)this + 0x34) + 4;
+    (*(int *)&this->tabIdListEnd) = (*(int *)&this->tabIdListEnd) + 4;
     uVar4 = extraout_CL;
   }
-  ppMVar1 = *(MetaGameAction ***)((char *)this + 0x34);
+  ppMVar1 = (*(MetaGameAction ***)&this->tabIdListEnd);
   local_14 = (MetaGameAction *)&DAT_00000001;
-  if (*(MetaGameAction ***)((char *)this + 0x38) == ppMVar1) {
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x30),ppMVar1,&local_14);
+  if ((*(MetaGameAction ***)&this->tabIdListCap) == ppMVar1) {
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->tabIdListBegin,ppMVar1,&local_14);
     uVar4 = extraout_CL_01;
   }
   else {
     *ppMVar1 = (MetaGameAction *)&DAT_00000001;
-    *(int *)((char *)this + 0x34) = *(int *)((char *)this + 0x34) + 4;
+    (*(int *)&this->tabIdListEnd) = (*(int *)&this->tabIdListEnd) + 4;
   }
-  ppMVar1 = *(MetaGameAction ***)((char *)this + 0x34);
+  ppMVar1 = (*(MetaGameAction ***)&this->tabIdListEnd);
   local_14 = (MetaGameAction *)&DAT_00000002;
-  if (*(MetaGameAction ***)((char *)this + 0x38) == ppMVar1) {
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x30),ppMVar1,&local_14);
+  if ((*(MetaGameAction ***)&this->tabIdListCap) == ppMVar1) {
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->tabIdListBegin,ppMVar1,&local_14);
     uVar4 = extraout_CL_02;
   }
   else {
     *ppMVar1 = (MetaGameAction *)&DAT_00000002;
-    *(int *)((char *)this + 0x34) = *(int *)((char *)this + 0x34) + 4;
+    (*(int *)&this->tabIdListEnd) = (*(int *)&this->tabIdListEnd) + 4;
   }
-  *(undefined4 *)((char *)this + 4) = 0;
+  this->currentTabIndex = 0;
   render((bool)uVar4);
   // [seh] ExceptionList = local_10;
   return;
@@ -157,7 +157,7 @@ void TabletOmega::renderTopFrame(std::string * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_18 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  pcVar1 = (char *)strUsingArgs((char *)local_30,"`%c",(int)(char)((char *)this)[8],local_18);
+  pcVar1 = (char *)strUsingArgs((char *)local_30,"`%c",(int)(char)(*(byte *)&this->frameColorCode),local_18);
   // [seh] local_8 = 0;
   pcVar2 = pcVar1;
   if (0xf < *(uint *)(pcVar1 + 0x14)) {
@@ -217,7 +217,7 @@ void TabletOmega::renderBottomFrame(std::string * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_18 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  pcVar1 = (char *)strUsingArgs((char *)local_30,"`%c",(int)(char)((char *)this)[8],local_18);
+  pcVar1 = (char *)strUsingArgs((char *)local_30,"`%c",(int)(char)(*(byte *)&this->frameColorCode),local_18);
   // [seh] local_8 = 0;
   pcVar2 = pcVar1;
   if (0xf < *(uint *)(pcVar1 + 0x14)) {
@@ -548,22 +548,22 @@ void TabletOmega::render(bool param_1)
   
   renderHeader();
   renderFooter();
-  if (*(int *)((char *)this + 0x28) != 0) {
-    pTVar4 = this + 0xc;
-    *(undefined4 *)((char *)this + 0x1c) = 0;
-    if (0xf < *(uint *)((char *)this + 0x20)) {
-      pTVar4 = *(TabletOmega **)((char *)this + 0xc);
+  if ((*(int *)&this->lastHeaderText) != 0) {
+    pTVar4 = (TabletOmega *)((char *)&this->frameText);
+    (*(undefined4 *)((char *)&this->frameText + 0x10)) = 0;
+    if (0xf < (*(uint *)((char *)&this->frameText + 0x14))) {
+      pTVar4 = (*(TabletOmega **)&this->frameText);
     }
     *(byte *)(pTVar4) = 0;
-    ghidra::str::append((std::string *)((char *)this + 0xc),"\n",1);
+    ghidra::str::append((std::string *)&this->frameText,"\n",1);
     uVar6 = 0;
-    iVar7 = *(int *)((char *)this + 0x3c);
-    uVar2 = *(int *)((char *)this + 0x40) - iVar7 >> 2;
+    iVar7 = (*(int *)&this->tabsBegin);
+    uVar2 = (*(int *)&this->tabsEnd) - iVar7 >> 2;
     if (uVar2 != 0) {
       do {
         piVar8 = *(int **)(iVar7 + uVar6 * 4);
-        if (*piVar8 == *(int *)(*(int *)((char *)this + 0x30) + *(int *)((char *)this + 4) * 4)) goto LAB_0055db77;
-        iVar7 = *(int *)((char *)this + 0x3c);
+        if (*piVar8 == *(int *)((*(int *)&this->tabIdListBegin) + this->currentTabIndex * 4)) goto LAB_0055db77;
+        iVar7 = (*(int *)&this->tabsBegin);
         uVar6 = uVar6 + 1;
       } while (uVar6 < uVar2);
     }
@@ -577,15 +577,15 @@ LAB_0055db77:
     if (0xf < *(uint *)(iVar7 + 0x38)) {
       pcVar5 = *(char **)(iVar7 + 0x24);
     }
-    ghidra::str::append((std::string *)((char *)this + 0xc),pcVar5,*(uint *)(iVar7 + 0x34));
+    ghidra::str::append((std::string *)&this->frameText,pcVar5,*(uint *)(iVar7 + 0x34));
     iVar9 = 0x18 - iVar9;
     if (0 < iVar9) {
       do {
-        ghidra::str::append((std::string *)((char *)this + 0xc),"\n",1);
+        ghidra::str::append((std::string *)&this->frameText,"\n",1);
         iVar9 = iVar9 + -1;
       } while (iVar9 != 0);
     }
-    pcVar5 = *(char **)((char *)this + 0x28);
+    pcVar5 = (*(char **)&this->lastHeaderText);
     pcVar3 = pcVar5;
     if (0xf < *(uint *)(pcVar5 + 0x14)) {
       pcVar3 = *(char **)pcVar5;
@@ -600,12 +600,12 @@ LAB_0055db77:
         pcVar5 = *(char **)pcVar5;
       }
       *pcVar5 = '\0';
-      pTVar4 = this + 0xc;
-      if (0xf < *(uint *)((char *)this + 0x20)) {
-        pTVar4 = *(TabletOmega **)((char *)this + 0xc);
+      pTVar4 = (TabletOmega *)((char *)&this->frameText);
+      if (0xf < (*(uint *)((char *)&this->frameText + 0x14))) {
+        pTVar4 = (*(TabletOmega **)&this->frameText);
       }
       ghidra::str::append
-                (*(std::string **)((char *)this + 0x28),(char *)pTVar4,*(uint *)((char *)this + 0x1c));
+                (this->lastHeaderText,(char *)pTVar4,(*(uint *)((char *)&this->frameText + 0x10)));
     }
   }
   return;
@@ -657,17 +657,17 @@ void TabletOmega::renderHeader()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  puVar4 = *(undefined4 **)((char *)this + 0x24);
+  puVar4 = (*(undefined4 **)&this->headerText);
   if (puVar4 != (undefined4 *)0x0) {
     puVar4[4] = 0;
     if (0xf < (uint)puVar4[5]) {
       puVar4 = (undefined4 *)*puVar4;
     }
     *(undefined1 *)puVar4 = 0;
-    renderTopFrame(*(std::string **)((char *)this + 0x24));
+    renderTopFrame(this->headerText);
     strUsingArgs((char *)local_a4,"`@O`^m`$e`0g`!a `9O`#S `3v1.01");
-    renderCenterLine(*(undefined4 *)((char *)this + 0x24), *(std::string *)(local_a4));
-    this_00 = *(std::string **)((char *)this + 0x24);
+    renderCenterLine((*(undefined4 *)&this->headerText), *(std::string *)(local_a4));
+    this_00 = this->headerText;
     pcVar5 = (char *)strUsingArgs((char *)local_74);
     // [seh] local_8 = 0;
     pcVar7 = pcVar5;
@@ -706,18 +706,18 @@ LAB_0055dd01:
     // [seh] local_8._0_1_ = 1;
     // [seh] local_8._1_3_ = 0;
     local_78 = 0;
-    if (*(int *)((char *)this + 0x34) - *(int *)((char *)this + 0x30) >> 2 != 0) {
+    if ((*(int *)&this->tabIdListEnd) - (*(int *)&this->tabIdListBegin) >> 2 != 0) {
       do {
         if (local_78 != 0) {
           ghidra::str::append((std::string *)local_44," `3- ",5);
         }
         uVar12 = 0;
-        piVar6 = *(int **)((char *)this + 0x3c);
-        uVar14 = *(int *)((char *)this + 0x40) - (int)piVar6 >> 2;
+        piVar6 = (*(int **)&this->tabsBegin);
+        uVar14 = (*(int *)&this->tabsEnd) - (int)piVar6 >> 2;
         if (uVar14 != 0) {
           do {
             piVar2 = (int *)*piVar6;
-            if (*piVar2 == *(int *)(*(int *)((char *)this + 0x30) + local_78 * 4)) {
+            if (*piVar2 == *(int *)((*(int *)&this->tabIdListBegin) + local_78 * 4)) {
               if (piVar2 != (int *)0x0) {
                 ghidra::str::ctor
                           ((std::string *)local_2c,(std::string *)(piVar2 + 1));
@@ -772,7 +772,7 @@ LAB_0055ddd6:
           operator_delete(pvVar8,pnVar11);
         }
         local_78 = local_78 + 1;
-      } while (local_78 < (uint)(*(int *)((char *)this + 0x34) - *(int *)((char *)this + 0x30) >> 2));
+      } while (local_78 < (uint)((*(int *)&this->tabIdListEnd) - (*(int *)&this->tabIdListBegin) >> 2));
     }
     ppppcVar10 = local_44;
     if (0xf < local_30) {
@@ -786,8 +786,8 @@ LAB_0055ddd6:
     } while (cVar1 != '\0');
     ghidra::str::assign
               (local_a4,(char *)ppppcVar10,(int)ppppcVar9 - (int)((int)ppppcVar10 + 1));
-    renderCenterLine(*(undefined4 *)((char *)this + 0x24), *(std::string *)(local_a4));
-    renderBottomFrame(*(std::string **)((char *)this + 0x24));
+    renderCenterLine((*(undefined4 *)&this->headerText), *(std::string *)(local_a4));
+    renderBottomFrame(this->headerText);
     if (0xf < local_30) {
       pnVar11 = (nothrow_t *)(local_30 + 1);
       ppppcVar10 = (char ****)local_44[0];
@@ -816,7 +816,7 @@ void TabletOmega::renderFooter()
   std::string local_28 [16];
   undefined4 local_18;
   
-  puVar1 = *(undefined4 **)((char *)this + 0x2c);
+  puVar1 = (*(undefined4 **)&this->footerText);
   if (puVar1 != (undefined4 *)0x0) {
     puVar1[4] = 0;
     if (0xf < (uint)puVar1[5]) {
@@ -824,13 +824,13 @@ void TabletOmega::renderFooter()
     }
     *(undefined1 *)puVar1 = 0;
     local_18 = 0x55dfab;
-    renderTopFrame(*(std::string **)((char *)this + 0x2c));
+    renderTopFrame(this->footerText);
     local_18 = 0;
     local_28[0] = (std::string)0x0;
     ghidra::str::assign(local_28,"[`$arrows`!] - [`$return`!]",0x1b);
     renderLine(nullptr, *(std::string *)(local_28), 0);
     local_18 = 0x55dfe3;
-    renderBottomFrame(*(std::string **)((char *)this + 0x2c));
+    renderBottomFrame(this->footerText);
   }
   return;
 }
@@ -845,10 +845,10 @@ TabletTab * TabletOmega::getTab(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2;
+  uVar3 = (*(int *)&this->tabsEnd) - (*(int *)&this->tabsBegin) >> 2;
   if (uVar3 != 0) {
     do {
-      pTVar1 = *(TabletTab **)(*(int *)((char *)this + 0x3c) + uVar2 * 4);
+      pTVar1 = *(TabletTab **)((*(int *)&this->tabsBegin) + uVar2 * 4);
       if (*(int *)pTVar1 == param_1) {
         return pTVar1;
       }
@@ -877,16 +877,16 @@ bool TabletOmega::keyPressed(KeyCode param_1)
   double in_stack_ffffff8c;
   
   if (param_1 == 0x1a) {
-    pTVar1 = this + 4;
+    pTVar1 = (TabletOmega *)((char *)&this->currentTabIndex);
     *(int *)pTVar1 = *(int *)pTVar1 + -1;
     if (*(int *)pTVar1 < 0) {
-      *(int *)((char *)this + 4) = (*(int *)((char *)this + 0x34) - *(int *)((char *)this + 0x30) >> 2) + -1;
+      this->currentTabIndex = ((*(int *)&this->tabIdListEnd) - (*(int *)&this->tabIdListBegin) >> 2) + -1;
     }
   }
   else {
     if (param_1 != 0x1b) {
       if (param_1 != 0x84) {
-        pTVar4 = getTab(*(int *)(*(int *)((char *)this + 0x30) + *(int *)((char *)this + 4) * 4));
+        pTVar4 = getTab(*(int *)((*(int *)&this->tabIdListBegin) + this->currentTabIndex * 4));
         (**(code **)(**(int **)(pTVar4 + 0x1c) + 8))(param_1);
         return true;
       }
@@ -913,9 +913,9 @@ bool TabletOmega::keyPressed(KeyCode param_1)
                  (double)CONCAT44(unaff_EBX,unaff_ESI),in_stack_ffffff8c);
       return true;
     }
-    *(int *)((char *)this + 4) = *(int *)((char *)this + 4) + 1;
-    if ((uint)(*(int *)((char *)this + 0x34) - *(int *)((char *)this + 0x30) >> 2) <= *(uint *)((char *)this + 4)) {
-      *(undefined4 *)((char *)this + 4) = 0;
+    this->currentTabIndex = this->currentTabIndex + 1;
+    if ((uint)((*(int *)&this->tabIdListEnd) - (*(int *)&this->tabIdListBegin) >> 2) <= this->currentTabIndex) {
+      this->currentTabIndex = 0;
     }
   }
   render(SUB41(this,0));
