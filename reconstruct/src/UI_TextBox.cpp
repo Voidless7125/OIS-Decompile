@@ -145,7 +145,7 @@ void UI_TextBox::render()
     }
     pbVar5 = (std::string *)strUsingArgs((char *)local_2c,pcVar12);
     // [seh] local_8._0_1_ = 7;
-    pSVar6 = cocos2d::ui::Scale9Sprite::create(pbVar5);
+    pSVar6 = cocos2d::ui::Scale9Sprite::create(*pbVar5);
     // [seh] local_8._0_1_ = 2;
     this->background = pSVar6;
     if (0xf < uStack_18) {
@@ -180,7 +180,7 @@ void UI_TextBox::render()
     (**(code **)(*(int *)this + 0x108))();
     pbVar5 = (std::string *)strUsingArgs((char *)local_2c,"%c_TextBox_Greyed.png");
     // [seh] local_8._0_1_ = 4;
-    pSVar6 = cocos2d::ui::Scale9Sprite::create(pbVar5);
+    pSVar6 = cocos2d::ui::Scale9Sprite::create(*pbVar5);
     // [seh] local_8._0_1_ = 2;
     this->background = pSVar6;
     if (0xf < uStack_18) {
@@ -241,7 +241,7 @@ void UI_TextBox::specialDataCheckFunction(float param_1)
      (fVar1 = this->caretTimer, this->caretTimer = fVar1 - param_1,
      fVar1 - param_1 <= 0.0)) {
     (*(undefined4 *)&this->caretTimer) = 0x3f800000;
-    this->caretVisible = (UI_TextBox)(this->caretVisible == (byte)0x0);
+    this->caretVisible = (this->caretVisible == (byte)0x0);
     (**(code **)(*(int *)this + 0x294))();
   }
   return;
@@ -312,7 +312,7 @@ bool UI_TextBox::keyDown(KeyCode param_1)
   ghidra::str::ctor((std::string *)local_2c,this->textValue)
   ;
   // [seh] local_8 = 0;
-  if (((param_1 == 0xa4) || (param_1 == 0x23)) || (param_1 == 10)) {
+  if (((param_1 == (KeyCode)0xa4) || (param_1 == (KeyCode)0x23)) || (param_1 == (KeyCode)10)) {
     if (*(int *)((char *)this + 0x3f4) == 5) {
       ShipInterface::doSendChatMessage(*(Ship **)((char *)g_gameData + 0xd0),0,0,0);
     }
@@ -326,7 +326,7 @@ LAB_0058e647:
     (this_00)->playRandomKeyPress(pSVar8);
   }
   else {
-    if (((param_1 == 7) || (param_1 == 0x17)) || (param_1 == 0x2e)) {
+    if (((param_1 == (KeyCode)7) || (param_1 == (KeyCode)0x17)) || (param_1 == (KeyCode)0x2e)) {
       pbVar10 = this->textValue;
       uVar1 = *(uint *)(pbVar10 + 0x10);
       if (uVar1 < 2) {
@@ -348,7 +348,7 @@ LAB_0058e647:
     }
     local_48 = param_1;
     pPVar5 = ghidra::any_singleton();
-    if (local_48 - 0x7c < 0x1a) {
+    if ((int)local_48 - 0x7c < 0x1a) {
       if (((byte *)pPVar5)[0x2f8] == (byte)0x0) {
         cVar11 = (char)local_48 + -0x1b;
       }
@@ -367,7 +367,7 @@ LAB_0058e647:
     if ((cVar11 != '\0') && (*(uint *)((*(int *)&this->textValue) + 0x10) < this->maxLength)) {
       pbVar7 = (std::string *)strUsingArgs((char *)local_44,"%c",(int)cVar11);
       // [seh] local_8._0_1_ = 1;
-      ghidra::str::append(this->textValue,pbVar7);
+      ghidra::str::append(this->textValue,*pbVar7);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       if (0xf < local_30) {
         pnVar12 = (nothrow_t *)(local_30 + 1);
@@ -424,7 +424,7 @@ bool UI_TextBox::keyUp(KeyCode param_1)
   PresentationInterface *pPVar3;
   
   if ((this->readOnly == (byte)0x0) && (((char *)this)[0x418] != (byte)0x0)) {
-    if (((param_1 == 0xa4) || ((param_1 == 0x23 || (param_1 == 10)))) &&
+    if (((param_1 == (KeyCode)0xa4) || ((param_1 == (KeyCode)0x23 || (param_1 == (KeyCode)10)))) &&
        ((this->noLoseFocus == (byte)0x0 &&
         ((((pPVar3 = ghidra::any_singleton(), *(int *)((char *)pPVar3 + 0x350) != 0 &&
            (iVar1 = *(int *)((char *)pPVar3 + 0x354), iVar1 != 0)) &&
