@@ -19,7 +19,7 @@ CommsCommand::CommsCommand(void * param_2)
   undefined4 in_stack_00000014;
   uint in_stack_00000018;
   int *in_stack_00000040;
-  CommsCommand in_stack_00000044;
+  bool in_stack_00000044;  // [retyped] ctor's bool argument (defined 0x44); Ghidra typed it CommsCommand because it names the 3-byte value it copied at +0x48
   void *in_stack_00000048;
   undefined4 in_stack_00000058;
   uint in_stack_0000005c;
@@ -34,19 +34,19 @@ CommsCommand::CommsCommand(void * param_2)
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 3;
-  ghidra::str::ctor((std::string *)this,(std::string *)&param_2);
+  ghidra::str::ctor((std::string *)&this->name,(std::string *)&param_2);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x18),(std::string *)&stack0x00000048);
+            ((std::string *)&this->publisher,(std::string *)&stack0x00000048);
   // [seh] local_8._0_1_ = 5;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x30),(std::string *)&stack0x00000060);
-  ((char *)this)[0x48] = in_stack_00000044;
-  *(undefined4 *)((char *)this + 0x74) = 0;
+            ((std::string *)&this->version,(std::string *)&stack0x00000060);
+  this->executable = in_stack_00000044;
+  (*(undefined4 *)&this->funcImpl) = 0;
   // [seh] local_8._0_1_ = 7;
   if (in_stack_00000040 != (int *)0x0) {
-    uVar2 = (**(code **)*in_stack_00000040)(this + 0x50,uVar1);
-    *(undefined4 *)((char *)this + 0x74) = uVar2;
+    uVar2 = (**(code **)*in_stack_00000040)((CommsCommand *)((char *)&this->funcStorage),uVar1);
+    (*(undefined4 *)&this->funcImpl) = uVar2;
   }
   // [seh] local_8._0_1_ = 2;
   if (0xf < in_stack_00000018) {
@@ -122,15 +122,15 @@ CommsCommand::~CommsCommand()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  pCVar1 = *(CommsCommand **)((char *)this + 0x74);
+  pCVar1 = (*(CommsCommand **)&this->funcImpl);
   if (pCVar1 != (CommsCommand *)0x0) {
-    (**(code **)(*(int *)pCVar1 + 0x10))
-              // [cookie] (pCVar1 != this + 0x50,___security_cookie ^ (uint)&stack0xfffffffc);
-    *(undefined4 *)((char *)this + 0x74) = 0;
+    (**(code **)(*(int *)pCVar1 + 0x10))((CommsCommand *)((char *)&this->funcStorage));
+    // [cookie] (pCVar1 != this + 0x50,___security_cookie ^ (uint)&stack0xfffffffc);
+    (*(undefined4 *)&this->funcImpl) = 0;
   }
-  uVar2 = *(uint *)((char *)this + 0x44);
+  uVar2 = (*(uint *)((char *)&this->version + 0x14));
   if (0xf < uVar2) {
-    pvVar3 = *(void **)((char *)this + 0x30);
+    pvVar3 = (*(void **)&this->version);
     pnVar5 = (nothrow_t *)(uVar2 + 1);
     pvVar4 = pvVar3;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -140,12 +140,12 @@ CommsCommand::~CommsCommand()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0xf;
-  ((char *)this)[0x30] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x2c);
+  (*(undefined4 *)((char *)&this->version + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->version + 0x14)) = 0xf;
+  (*(char *)&this->version) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->publisher + 0x14));
   if (0xf < uVar2) {
-    pvVar3 = *(void **)((char *)this + 0x18);
+    pvVar3 = (*(void **)&this->publisher);
     pnVar5 = (nothrow_t *)(uVar2 + 1);
     pvVar4 = pvVar3;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -155,12 +155,12 @@ CommsCommand::~CommsCommand()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0xf;
-  ((char *)this)[0x18] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x14);
+  (*(undefined4 *)((char *)&this->publisher + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->publisher + 0x14)) = 0xf;
+  (*(char *)&this->publisher) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->name + 0x14));
   if (0xf < uVar2) {
-    pvVar3 = *(void **)this;
+    pvVar3 = (*(void * *)&this->name);
     pnVar5 = (nothrow_t *)(uVar2 + 1);
     pvVar4 = pvVar3;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -174,9 +174,9 @@ LAB_005475a5:
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
+  (*(undefined4 *)((char *)&this->name + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->name + 0x14)) = 0xf;
+  (*(char *)&this->name) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   // [seh] ExceptionList = local_10;
   return;
 }
