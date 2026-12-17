@@ -308,7 +308,7 @@ void AIPiracy::runLogic(float param_1)
     // [seh] local_8 = 0xffffffff;
     fVar5 = (1.5 - fVar5 * 0.5 * fVar2 * fVar2) * fVar2 * fVar5;
     if (this->initialDistance <= fVar5 && fVar5 != this->initialDistance) {
-      pAVar3 = this + 8;
+      pAVar3 = (AIPiracy *)((char *)this + 8);
       if (0xf < *(uint *)((char *)this + 0x1c)) {
         pAVar3 = *(AIPiracy **)pAVar3;
       }
