@@ -530,7 +530,7 @@ void ComputerSystem::showDrafts()
   local_14 = 0xf;
   local_28[0] = (std::string)0x0;
   ghidra::str::assign(local_28,"",0);
-  renderDrafts(this,*(undefined4 *)((char *)g_gameData + 300));
+  renderDrafts(*(CommsData **)((char *)g_gameData + 300), (std::string *)local_28);
   this->viewMode = 0;
   return;
 }
@@ -1512,7 +1512,7 @@ void ComputerSystem::renderDraft(CommsData * param_1, int param_2)
       if ((uint)(*(int *)((char *)pEVar6 + 0x24) - *(int *)((char *)pEVar6 + 0x20) >> 2) <= uVar13) break;
       pbVar1 = *(std::string **)((char *)param_1 + 0x24);
       pEVar6 = ghidra::any_singleton();
-      pbVar7 = ghidra::lib::_Find_unchecked_t
+      pbVar7 = ghidra::lib::_Find_unchecked___x28_x29
                          (*(std::string **)(*(int *)((char *)pEVar6 + 0x20) + uVar13 * 4),pbVar5,
                           unaff_EDI);
       if (pbVar7 == pbVar1) {
@@ -1670,7 +1670,7 @@ LAB_004b5f1f:
 
 
 // Ghidra: void __thiscall ComputerSystem::renderDrafts(ComputerSystem *this,int param_1,basic_string<> *param_3)
-void ComputerSystem::renderDrafts(int param_1, std::string * param_3)
+void ComputerSystem::renderDrafts(CommsData * param_1, std::string * param_3)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1829,7 +1829,7 @@ LAB_004b646a:
       // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
       return;
     }
-    local_3c = *(EmailManager **)(param_1 + 0x24);
+    local_3c = *(EmailManager **)((char *)param_1 + 0x24);
     if (pEVar9 == (EmailManager *)0x0) {
       pEVar9 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar9;
@@ -1846,7 +1846,7 @@ LAB_004b646a:
       *(undefined4 *)((char *)pEVar9 + 0x28) = 0;
       local_34 = pEVar9;
     }
-    pbVar10 = ghidra::lib::_Find_unchecked_t
+    pbVar10 = ghidra::lib::_Find_unchecked___x28_x29
                         (*(std::string **)(*(int *)((char *)pEVar9 + 0x20) + local_38 * 4),pbVar8,
                          unaff_EDI);
     if (pbVar10 == (std::string *)local_3c) {
@@ -1979,7 +1979,7 @@ void ComputerSystem::selectedDraft(int param_1)
   if (param_1 == -1) {
     local_28[0] = (std::string)0x0;
     ghidra::str::assign(local_28,"",0);
-    renderDrafts(this,*(undefined4 *)((char *)g_gameData + 300));
+    renderDrafts(*(CommsData **)((char *)g_gameData + 300), (std::string *)local_28);
     return;
   }
   uStack_1c = 0x4b654e;

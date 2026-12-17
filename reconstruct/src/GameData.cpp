@@ -1793,12 +1793,16 @@ StellarObject * GameData::getStellarObjectWithinDistance(int hg_pdb_p0, Vec2 hg_
 {
   int param_1 = hg_pdb_p0;
   undefined4 & param_3 = *(undefined4 *)&hg_pdb_p1.x;
-  float param_5 = hg_pdb_p2;
+  // PDB: (int, Vec2, float, bool).  Disasm 0x4a8620: [ebp+8]=int, [ebp+0xc]=Vec2, [ebp+0x14]=bool
+  // (byte), float in xmm3 (0x4a8648 movss [ebp-0x10], xmm3).  Ghidra's `param_5` is the 4-byte
+  // stack slot at [ebp+0x14]: first read as the bool byte (`param_5._0_1_`), then overwritten
+  // with the rsqrt float, so it is a ghidra_u4 union; `in_XMM3_Da` is the float argument.
+  float in_XMM3_Da = hg_pdb_p2;
+  ghidra_u4 param_5 = (undefined4)hg_pdb_p3;
   GameData *pGVar1;
   char cVar2;
   int iVar3;
   uint uVar4;
-  float in_XMM3_Da;
   float fVar5;
   float local_1c;
   float local_18;
