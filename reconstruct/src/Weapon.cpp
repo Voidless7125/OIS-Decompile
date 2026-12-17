@@ -310,7 +310,7 @@ bool Weapon::canFire()
   Weapon WVar1;
   
   WVar1 = this->spinUpComplete;
-  if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1) {
+  if (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 1) {
     if ((WVar1 == (byte)0x0) && (this->spinUpTimer == -1.0)) {
       return false;
     }
@@ -918,7 +918,7 @@ void Weapon::detonateWarhead()
   this->destroyed = (byte)0x1;
   if ((*(int *)((*(int *)&this->weaponClass) + 0x1b4) == 3) ||
      (*(int *)((*(int *)&this->weaponClass) + 0x1b4) == 5)) {
-    if ((*(int *)(g_gameData + 0xd0) != 0) && (*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) == 3)) {
+    if ((*(int *)((char *)g_gameData + 0xd0) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xd4) == 3)) {
       return;
     }
     pWVar3 = (Weapon *)((char *)this + 8);  // Ship base gameObjectName (byte offset)
