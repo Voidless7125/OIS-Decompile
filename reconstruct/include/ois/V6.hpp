@@ -12,3 +12,29 @@ public:
     static void loadSpaceStationStates(_iobuf * param_1);
     static ShipModule * readShipModule(_iobuf * param_1);
 };
+
+// ---------------------------------------------------------------------------
+// Layout (M2 batch 3, wt-4): V6 has NO instance data members.
+//
+// Decompile C/ois.exe/game/V6.c (1,125 lines) defines 5 static `__cdecl`
+// functions loading the V6 save-game section (loadEmails, loadStatesActive,
+// readBounty, loadSpaceStationStates, readShipModule).  No `V6 *this`
+// receiver, no constructor, no destructor, no vtable, no operator_new of the
+// class and no `(V6 *)` cast in the dump; no V6 data symbol in
+// ois.exe/globals.c.  The operator_new calls allocate other objects
+// (EmailInstance 0xa0, EmailManager 0x2c, Bounty 0x54, BountyClass 0x6c,
+// ShipModule 0x88, module config 8).  Static storage is not part of the
+// instance layout, so sizeof(V6) == 1 (same family as V7/V8/V9).
+//
+// The offsets in V6.cpp belong to other classes reached through typed locals
+// (see .agent/v6_offsets.md):
+//   * loadEmails: `Article *pAVar11` (ComputerSystem::getArticle) copies the
+//     0x18-byte DateTime at date (+0x88) into publishDate (+0xa0) - both
+//     Article members (Article.hpp, sizeof 0xf0), rewritten to
+//     `pAVar11->publishDate = pAVar11->date;`;
+//   * loadSpaceStationStates: `Ship *pSVar5` +0x398 is a SpaceStation
+//     extension beyond Ship's 0x388 (unrecovered) and stays raw; the
+//     Bounty/BountyClass/ShipModule/TradeLocation/Contract/EmailInstance/
+//     EmailManager blocks also stay raw (layouts unrecovered).
+static_assert(sizeof(V6) == 1,
+              "V6 is stateless - see .agent/v6_offsets.md");
