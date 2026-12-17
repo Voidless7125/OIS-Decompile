@@ -27,36 +27,36 @@ UI_NewsTicker::~UI_NewsTicker()
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
   uVar7 = 0;
-  iVar5 = *(int *)((char *)this + 0x438);
-  if (*(int *)((char *)this + 0x43c) - iVar5 >> 2 != 0) {
+  iVar5 = (*(int *)&this->altLabelBegin);
+  if ((*(int *)&this->altLabelEnd) - iVar5 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar5 + uVar7 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1,uVar3);
-        *(undefined4 *)(*(int *)((char *)this + 0x438) + uVar7 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->altLabelBegin) + uVar7 * 4) = 0;
       }
       uVar7 = uVar7 + 1;
-      iVar5 = *(int *)((char *)this + 0x438);
-    } while (uVar7 < (uint)(*(int *)((char *)this + 0x43c) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->altLabelBegin);
+    } while (uVar7 < (uint)((*(int *)&this->altLabelEnd) - iVar5 >> 2));
   }
-  *(int *)((char *)this + 0x43c) = iVar5;
+  (*(int *)&this->altLabelEnd) = iVar5;
   uVar3 = 0;
-  iVar5 = *(int *)((char *)this + 0x42c);
-  if (*(int *)((char *)this + 0x430) - iVar5 >> 2 != 0) {
+  iVar5 = (*(int *)&this->labelBegin);
+  if ((*(int *)&this->labelEnd) - iVar5 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar5 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x42c) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->labelBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar5 = *(int *)((char *)this + 0x42c);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x430) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->labelBegin);
+    } while (uVar3 < (uint)((*(int *)&this->labelEnd) - iVar5 >> 2));
   }
-  *(int *)((char *)this + 0x430) = iVar5;
-  pvVar2 = *(void **)((char *)this + 0x438);
+  (*(int *)&this->labelEnd) = iVar5;
+  pvVar2 = this->altLabelBegin;
   if (pvVar2 != (void *)0x0) {
-    pnVar6 = (nothrow_t *)(*(int *)((char *)this + 0x440) - (int)pvVar2 & 0xfffffffc);
+    pnVar6 = (nothrow_t *)((*(int *)&this->altLabelCap) - (int)pvVar2 & 0xfffffffc);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar6) {
       pvVar4 = *(void **)((int)pvVar2 + -4);
@@ -64,13 +64,13 @@ UI_NewsTicker::~UI_NewsTicker()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar4))) goto LAB_0057f3ba;
     }
     operator_delete(pvVar4,pnVar6);
-    *(undefined4 *)((char *)this + 0x438) = 0;
-    *(undefined4 *)((char *)this + 0x43c) = 0;
-    *(undefined4 *)((char *)this + 0x440) = 0;
+    (*(undefined4 *)&this->altLabelBegin) = 0;
+    (*(undefined4 *)&this->altLabelEnd) = 0;
+    (*(undefined4 *)&this->altLabelCap) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x42c);
+  pvVar2 = this->labelBegin;
   if (pvVar2 != (void *)0x0) {
-    pnVar6 = (nothrow_t *)(*(int *)((char *)this + 0x434) - (int)pvVar2 & 0xfffffffc);
+    pnVar6 = (nothrow_t *)((*(int *)&this->labelCap) - (int)pvVar2 & 0xfffffffc);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar6) {
       pvVar4 = *(void **)((int)pvVar2 + -4);
@@ -82,9 +82,9 @@ LAB_0057f3ba:
       }
     }
     operator_delete(pvVar4,pnVar6);
-    *(undefined4 *)((char *)this + 0x42c) = 0;
-    *(undefined4 *)((char *)this + 0x430) = 0;
-    *(undefined4 *)((char *)this + 0x434) = 0;
+    (*(undefined4 *)&this->labelBegin) = 0;
+    (*(undefined4 *)&this->labelEnd) = 0;
+    (*(undefined4 *)&this->labelCap) = 0;
   }
   *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
@@ -103,33 +103,33 @@ void UI_NewsTicker::cleanupRender()
   uint uVar3;
   
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x438);
-  if (*(int *)((char *)this + 0x43c) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->altLabelBegin);
+  if ((*(int *)&this->altLabelEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x438) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->altLabelBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x438);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x43c) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->altLabelBegin);
+    } while (uVar3 < (uint)((*(int *)&this->altLabelEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x43c) = iVar2;
+  (*(int *)&this->altLabelEnd) = iVar2;
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x42c);
-  if (*(int *)((char *)this + 0x430) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->labelBegin);
+  if ((*(int *)&this->labelEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x42c) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->labelBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x42c);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x430) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->labelBegin);
+    } while (uVar3 < (uint)((*(int *)&this->labelEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x430) = iVar2;
+  (*(int *)&this->labelEnd) = iVar2;
   return;
 }
 
@@ -208,21 +208,21 @@ void UI_NewsTicker::render()
   pUVar4 = UIText::create(*(std::string *)(&stack0xffffff94), 0.0f, false);
   local_38 = 0;
   local_34 = 0;
-  *(float *)((char *)this_ + 0x428) = (float)*(int *)(*(int *)((char *)this_ + 0x278) + 0x68);
+  this_->scrollX = (float)*(int *)(*(int *)((char *)this_ + 0x278) + 0x68);
   // [seh] local_8._0_1_ = 2;
   local_30 = (UI_NewsTicker *)pUVar4;
   (**(code **)(*(int *)pUVar4 + 0xa0))();
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   (**(code **)(*(int *)pUVar4 + 0x48))();
   (**(code **)(*(int *)this_ + 0x10c))();
-  ppAVar1 = *(AnimationFrames ***)((char *)this_ + 0x430);
-  if (*(AnimationFrames ***)((char *)this_ + 0x434) == ppAVar1) {
+  ppAVar1 = (*(AnimationFrames ***)&this_->labelEnd);
+  if ((*(AnimationFrames ***)&this_->labelCap) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this_ + 0x42c),ppAVar1,(AnimationFrames **)&local_30);
+              ((ghidra::vector *)&this_->labelBegin,ppAVar1,(AnimationFrames **)&local_30);
   }
   else {
     *ppAVar1 = (AnimationFrames *)pUVar4;
-    *(int *)((char *)this_ + 0x430) = *(int *)((char *)this_ + 0x430) + 4;
+    (*(int *)&this_->labelEnd) = (*(int *)&this_->labelEnd) + 4;
   }
   **(undefined1 **)((char *)this_ + 0x288) = 1;
   ghidra::lib::vector___Tidy((ghidra::vector *)&local_44);
@@ -252,15 +252,15 @@ void UI_NewsTicker::specialDataCheckFunction(float param_1)
   float *pfVar1;
   float fVar2;
   
-  if ((*(int *)((char *)this + 0x430) - *(int *)((char *)this + 0x42c) & 0xfffffffcU) != 0) {
-    *(float *)((char *)this + 0x428) = *(float *)((char *)this + 0x428) - param_1 * 24.0;
-    pfVar1 = (float *)(**(code **)(*(int *)**(undefined4 **)((char *)this + 0x42c) + 0xb0))();
-    fVar2 = *(float *)((char *)this + 0x428);
+  if (((*(int *)&this->labelEnd) - (*(int *)&this->labelBegin) & 0xfffffffcU) != 0) {
+    this->scrollX = this->scrollX - param_1 * 24.0;
+    pfVar1 = (float *)(**(code **)(*(int *)*(*(undefined4 **)&this->labelBegin) + 0xb0))();
+    fVar2 = this->scrollX;
     if (fVar2 < 0.0 - *pfVar1) {
       fVar2 = (float)*(int *)(*(int *)((char *)this + 0x278) + 0x68);
-      *(float *)((char *)this + 0x428) = fVar2;
+      this->scrollX = fVar2;
     }
-    (**(code **)(*(int *)**(undefined4 **)((char *)this + 0x42c) + 0x68))((float)(int)fVar2);
+    (**(code **)(*(int *)*(*(undefined4 **)&this->labelBegin) + 0x68))((float)(int)fVar2);
     **(undefined1 **)((char *)this + 0x288) = 1;
   }
   return;
