@@ -405,7 +405,7 @@ void UI_Image::specialDataCheckFunction(float param_1)
     }
     else {
       local_4c = *(undefined4 *)((char *)this + 1000);
-      local_50 = *(undefined4 *)(g_gameData + 0xd0);
+      local_50 = *(undefined4 *)((char *)g_gameData + 0xd0);
       if (piVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
         std::_Xbad_function_call();
