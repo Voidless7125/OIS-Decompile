@@ -6,7 +6,27 @@
 
 class InputOption {
 public:
+// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/InputOption.c
+// (1 definition, 7 receiver-relative accesses -> 4 distinct offsets 0x18/+0x1c/+0x20/+0x24),
+// the ctor InputOption.c:24-28, the ~45 `operator_new(0x28)` sites in
+// InputConfiguration::InputConfiguration (first InputConfiguration.c:1162, ctor call :1168,
+// last :1493) and InputConfiguration::setOption (operator_new(0x28) at :1565; reads
+// KeyCode +0x1c at :1543, ShipCommand +0x24 at :1556, byte +0x18 at :1578).
+//
+// sizeof(InputOption) == 0x28 (40).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// No base class, no vtable.  Layout: label std::string +0x00, isManual byte +0x18,
+// KeyCode keyCode +0x1c, untyped dword +0x20, ShipCommand command +0x24.
+// Evidence: .agent/inputoption_offsets.md; asserts in .agent/check_inputoption_layout.cpp.
+    std::string label;                         // +0x000  embedded std::string (buffer +0x00, size +0x10, cap +0x14): copy-constructed from the ctor string argument (ghidra::str::ctor at :24); InputConfiguration builds display labels like "`$Move One Room Left" (:1175+)
+    undefined1 isManual;                       // +0x018  byte flag: ctor 0 (:27); set to 1 in InputConfiguration::setOption when a manual command option is created (:1578)
+    char pad_0x019[3];                         // +0x019  alignment padding before the KeyCode at +0x1c
+    KeyCode keyCode;                           // +0x01c  primary KeyCode (4 bytes): ctor stores the key argument (:25); setOption compares it with the pressed KeyCode, clears it to 0 on conflict and reassigns it (:1543-1558); never read elsewhere in this dump
+    undefined4 field_0x20;                     // +0x020  second KeyCode-sized dword: ctor stores the same argument as +0x1c (:26); never read or written anywhere else in this dump
+    ShipCommand command;                       // +0x024  ShipCommand enum (4 bytes): ctor stores the command argument (:28); setOption compares it with param_1 and updates the matching option (:1556-1558)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     InputOption(void * param_2);
     InputOption() {}
 
 };
+static_assert(sizeof(InputOption) == 0x28, "sizeof(InputOption)");
