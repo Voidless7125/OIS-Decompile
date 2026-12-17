@@ -7,4 +7,20 @@
 class ModuleRenderData {
 public:
     ~ModuleRenderData();
+
+    // M2 batch 8 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ModuleRenderData.c
+    // (dtor :14-32) and UI_PowerScreen.c:43-146,:337-493 (field fills, stride 0x38, cleanup).
+    // sizeof == 0x38; no base class, no vtable.  Map: .agent/modulerenderdata_offsets.md.
+    UIRectangle * background;                  // +0x000  UIRectangle* rectangle created with operator_new(0x290) (UI_PowerScreen.c:337-341,:482); cleaned up via UIRectangle::cleanupAll in dtor/cleanupRender (UI_PowerScreen.c:47-49,:120-122)
+    Sprite * backgroundSprite;                 // +0x004  Sprite* created by loadSprite() (UI_PowerScreen.c:352-359,:483); released through vtable+0x138 in dtor/cleanupRender (UI_PowerScreen.c:51-55,:124-128)
+    std::string label;                         // +0x008  std::string (size +0x18, cap +0x1c) formatted label from strUsingArgs (UI_PowerScreen.c:470-486); freed by dtor (ModuleRenderData.c:14-31)
+    UIText * titleText;                        // +0x020  UIText* created by UIText::create (UI_PowerScreen.c:423-433,:487); released via vtable+0x138 in dtor/cleanupRender (UI_PowerScreen.c:57-61,:130-134)
+    void * statusBar;                          // +0x024  optional UI_StatusBar* (operator_new(0x460), UI_PowerScreen.c:394-412,:488); pointer 0 when absent; not explicitly released in the dtor loop
+    void * bdBar;                              // +0x028  optional UI_BDBar* (operator_new(0x458), UI_PowerScreen.c:451-466,:489); pointer 0 when absent; not explicitly released in the dtor loop
+    Sprite * spriteA;                          // +0x02c  Sprite* emcon/status sprite (UI_PowerScreen.c:360-375,:490); released via vtable+0x138 in dtor/cleanupRender (UI_PowerScreen.c:63-67,:136-140)
+    Sprite * spriteB;                          // +0x030  Sprite* second indicator sprite (UI_PowerScreen.c:303-321,:491); released via vtable+0x138 in dtor/cleanupRender (UI_PowerScreen.c:69-73,:142-146)
+    undefined4 field_0x34;                     // +0x034  undefined4 copied from ShipModule+0x14 (UI_PowerScreen.c:470,:492); compared with module+0x14 on render update (UI_PowerScreen.c:753,:767)
 };
+
+static_assert(sizeof(ModuleRenderData) == 0x38,
+              "ModuleRenderData layout - see .agent/modulerenderdata_layout.py");
