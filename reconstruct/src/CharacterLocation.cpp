@@ -98,7 +98,7 @@ CharacterLocation::CharacterLocation(void * param_2)
           pvVar11 = local_50[0];
           ppuVar13 = (undefined **)&PTR_s_drunk_005e1e30;
           do {
-            pcVar2 = *ppuVar13;
+            pcVar2 = (char *)*ppuVar13;
             pcVar12 = pcVar2;
             do {
               cVar1 = *pcVar12;
@@ -140,7 +140,7 @@ LAB_0042ec12:
             pvVar11 = local_50[0];
             iVar14 = 0;
             do {
-              pcVar2 = (&PTR_s_normal_005e1e2c)[iVar14];
+              pcVar2 = ((char **)&PTR_s_normal_005e1e2c)[iVar14];
               local_14 = (MetaGameAction *)(pcVar2 + 1);
               pcVar12 = pcVar2;
               do {
