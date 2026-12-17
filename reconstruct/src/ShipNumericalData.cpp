@@ -4,204 +4,205 @@
 #include "ois/ghidra_lib_stubs.hpp"
 
 
-// Ghidra: void __cdecl ShipNumericalData::getDataFunction(ShipDataType param_1)
-void ShipNumericalData::getDataFunction(ShipDataType param_1)
+// PDB: ?getDataFunction@ShipNumericalData@@YA?AV?$function@$$A6ANPAVShip@@H@Z@std@@W4ShipDataType@EShipDataType@@@Z
+//    = returns std::function<double(Ship*,int)> by value (sret in ECX; enum in EDX)
+ghidra::lib::function_t * ShipNumericalData::getDataFunction(ShipDataType param_1)
 
 {
-  undefined4 *in_ECX;
-  undefined4 in_EDX;
+  undefined4 *in_ECX = (undefined4 *)operator_new(0x28);  // [pdb-sret] hidden return storage (MSVC std::function 0x28 bytes)
+  undefined4 in_EDX = *(undefined4 *)&param_1;
   
   switch(in_EDX) {
   default:
     in_ECX[1] = (undefined4)(uintptr_t)returnNothing;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 1:
     in_ECX[1] = (undefined4)(uintptr_t)getPowerLevel;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 2:
     in_ECX[1] = (undefined4)(uintptr_t)getPowerLevelPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 3:
     in_ECX[1] = (undefined4)(uintptr_t)getPowerFlow;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 4:
     in_ECX[1] = (undefined4)(uintptr_t)getPowerFlowPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 5:
     in_ECX[1] = (undefined4)(uintptr_t)getPowerGeneration;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 6:
     in_ECX[1] = (undefined4)(uintptr_t)getPowerGenerationPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 7:
     in_ECX[1] = (undefined4)(uintptr_t)getPowerDrain;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 8:
     in_ECX[1] = (undefined4)(uintptr_t)getPowerDrainPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 9:
     in_ECX[1] = (undefined4)(uintptr_t)getDesiredDirection;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 10:
     in_ECX[1] = (undefined4)(uintptr_t)getMotionAngle;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xb:
     in_ECX[1] = (undefined4)(uintptr_t)getDirection;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc:
     in_ECX[1] = (undefined4)(uintptr_t)getCurrentSpeed;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd:
     in_ECX[1] = (undefined4)(uintptr_t)getCurrentSpeedPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xe:
     in_ECX[1] = (undefined4)(uintptr_t)getExteriorPressure;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xf:
     in_ECX[1] = (undefined4)(uintptr_t)getInteriorPressure;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x10:
     in_ECX[1] = (undefined4)(uintptr_t)getAirlockPressure;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x11:
     in_ECX[1] = (undefined4)(uintptr_t)getTemperature;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x12:
     in_ECX[1] = (undefined4)(uintptr_t)getCurrentDistanceToNavObject;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x13:
     in_ECX[1] = (undefined4)(uintptr_t)getCurrentBearingToNavObject;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x14:
     in_ECX[1] = (undefined4)(uintptr_t)getNebulaDensity;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x15:
     in_ECX[1] = (undefined4)(uintptr_t)getNebulaDensity;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x16:
     in_ECX[1] = (undefined4)(uintptr_t)getTubeSelected;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x17:
     in_ECX[1] = (undefined4)(uintptr_t)getAmountOwedToDockedStation;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x18:
     in_ECX[1] = (undefined4)(uintptr_t)getAmountOwedToCommsStation;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x1a:
     in_ECX[1] = (undefined4)(uintptr_t)getCurrentTubeSpinUpPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x1b:
     in_ECX[1] = (undefined4)(uintptr_t)getTubeSpinUpPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x1c:
     in_ECX[1] = (undefined4)(uintptr_t)getEngCurrentRepairPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x1d:
     in_ECX[1] = (undefined4)(uintptr_t)getJumpSolution;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x1e:
     in_ECX[1] = (undefined4)(uintptr_t)getMainDrivePowerLevel;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x1f:
     in_ECX[1] = (undefined4)(uintptr_t)getHullHeatTemperature;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x20:
     in_ECX[1] = (undefined4)(uintptr_t)getSolarRadiationPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x21:
     in_ECX[1] = (undefined4)(uintptr_t)getGrappleArmPercentage;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x22:
     in_ECX[1] = (undefined4)(uintptr_t)getHackPercentage;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x23:
     in_ECX[1] = (undefined4)(uintptr_t)getPendingEmails;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x24:
     in_ECX[1] = (undefined4)(uintptr_t)getUnreadEmails;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x25:
     in_ECX[1] = (undefined4)(uintptr_t)getReadEmails;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x26:
     in_ECX[1] = (undefined4)(uintptr_t)getPlayerCredits;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   }
 }
 

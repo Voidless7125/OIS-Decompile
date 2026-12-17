@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include "ois/ghidra_lib_stubs.hpp"
 
 class ShipData {
 public:
@@ -331,7 +332,9 @@ public:
     static bool checkCanTakeShip(undefined4 param_1, undefined4 param_2, void * param_3);
     static bool checkCannotTakeShip(undefined4 param_1, undefined4 param_2, void * param_3);
     static bool checkNothing(int param_1, undefined4 param_2, void * param_3);
-    static void getCheckFunction(ShipDataCheckType param_1);
+    // PDB: ?getCheckFunction@ShipData@@YA?AV?$function@$$A6A_NPAVShip@@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@std@@W4ShipDataCheckType@EShipDataCheckType@@@Z
+    //    = std::function<bool(Ship*,int,std::string)> by value (sret); returns the sret storage pointer here
+    static ghidra::lib::function_t * getCheckFunction(ShipDataCheckType param_1);
     static std::string * replaceSubstring(std::string param_1, std::string param_2, std::string param_3);
     static std::string * stringWithVars(std::string param_1, Ship * param_2, Ship * param_3, int param_4);
     static Ship * currentlyBoardedShip;  // data symbol used as ShipData::currentlyBoardedShip

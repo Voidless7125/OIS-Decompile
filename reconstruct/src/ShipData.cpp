@@ -15968,13 +15968,14 @@ bool ShipData::checkNothing(int param_1, undefined4 param_2, void * param_3)
 }
 
 
-// Ghidra: void __cdecl ShipData::getCheckFunction(ShipDataCheckType param_1)
-void ShipData::getCheckFunction(ShipDataCheckType param_1)
+// PDB: ?getCheckFunction@ShipData@@YA?AV?$function@$$A6A_NPAVShip@@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@std@@W4ShipDataCheckType@EShipDataCheckType@@@Z
+//    = returns std::function<bool(Ship*,int,std::string)> by value (sret in ECX; enum in EDX)
+ghidra::lib::function_t * ShipData::getCheckFunction(ShipDataCheckType param_1)
 
 {
   ghidra::lib::bool____cdecl_____Ship__int_std__basic_string_t_ *pbVar1;
-  ghidra::lib::function_t *in_ECX;
-  undefined4 in_EDX;
+  ghidra::lib::function_t *in_ECX = (ghidra::lib::function_t *)operator_new(0x28);  // [pdb-sret] hidden return storage (MSVC std::function 0x28 bytes)
+  undefined4 in_EDX = *(undefined4 *)&param_1;
   ghidra::lib::_func_bool_Ship_ptr_int_basic_string_t **unaff_ESI;
   code *local_8;
   
@@ -16438,10 +16439,10 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
     break;
   case 0x99:
     ghidra::lib::function_t(in_ECX,checkModuleBooting);
-    return;
+  return in_ECX;
   case 0x9a:
     ghidra::lib::function_t(in_ECX,checkModuleDisconnected);
-    return;
+  return in_ECX;
   case 0x9b:
     local_8 = (code *)checkShowSpaceDisc;
     break;
@@ -16600,19 +16601,19 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
     ghidra::lib::_Func_class___Set((ghidra::func_class *)in_ECX,(ghidra::lib::_Func_base_t *)0x0);
     pbVar1 = ghidra::lib::move___x28_x29(unaff_ESI);
     ghidra::lib::_Func_class___Reset((ghidra::func_class *)in_ECX,pbVar1);
-    return;
+  return in_ECX;
   case 0xcf:
     ghidra::lib::function_t(in_ECX,checkPDSExists);
-    return;
+  return in_ECX;
   case 0xd0:
     ghidra::lib::function_t(in_ECX,checkPDSActive);
-    return;
+  return in_ECX;
   case 0xd1:
     ghidra::lib::function_t(in_ECX,checkPDSInactive);
-    return;
+  return in_ECX;
   case 0xd2:
     ghidra::lib::function_t(in_ECX,checkCommsAutosyncOn);
-    return;
+  return in_ECX;
   case 0xd3:
     local_8 = (code *)checkValidTravelTargetSelected;
     break;
@@ -16621,49 +16622,49 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
     break;
   case 0xd5:
     ghidra::lib::function_t(in_ECX,checkIsMoored);
-    return;
+  return in_ECX;
   case 0xd6:
     ghidra::lib::function_t(in_ECX,checkIsMooredToCargo);
-    return;
+  return in_ECX;
   case 0xd7:
     ghidra::lib::function_t(in_ECX,checkIsMooredToCargo);
-    return;
+  return in_ECX;
   case 0xd8:
     ghidra::lib::function_t(in_ECX,checkHasGrapplingArm);
-    return;
+  return in_ECX;
   case 0xd9:
     ghidra::lib::function_t(in_ECX,checkGrapplingArmInUse);
-    return;
+  return in_ECX;
   case 0xda:
     ghidra::lib::function_t(in_ECX,checkCanGrappleFromMoored);
-    return;
+  return in_ECX;
   case 0xdb:
     ghidra::lib::function_t(in_ECX,checkCanGrappleFromShip);
-    return;
+  return in_ECX;
   case 0xdc:
     ghidra::lib::function_t(in_ECX,checkCanJettisonCargo);
-    return;
+  return in_ECX;
   case 0xdd:
     ghidra::lib::function_t(in_ECX,checkCanJettisonAllCargo);
-    return;
+  return in_ECX;
   case 0xde:
     ghidra::lib::function_t(in_ECX,checkCanHack);
-    return;
+  return in_ECX;
   case 0xdf:
     ghidra::lib::function_t(in_ECX,checkCannotHack);
-    return;
+  return in_ECX;
   case 0xe0:
     ghidra::lib::function_t(in_ECX,checkHackUnitFunctional);
-    return;
+  return in_ECX;
   case 0xe1:
     ghidra::lib::function_t(in_ECX,checkIsHacking);
-    return;
+  return in_ECX;
   case 0xe2:
     ghidra::lib::function_t(in_ECX,checkBeingHailed);
-    return;
+  return in_ECX;
   case 0xe3:
     ghidra::lib::function_t(in_ECX,checkShouldShowCargoScreen);
-    return;
+  return in_ECX;
   case 0xe4:
     local_8 = (code *)checkCanRepairHullAtDepot;
     break;
@@ -16690,241 +16691,241 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
     break;
   case 0xec:
     ghidra::lib::function_t(in_ECX,checkCanJumpInTutorial);
-    return;
+  return in_ECX;
   case 0xed:
     ghidra::lib::function_t(in_ECX,checkCanDetectCassandraInTutorial);
-    return;
+  return in_ECX;
   case 0xee:
     ghidra::lib::function_t(in_ECX,checkJumpDriveActive);
-    return;
+  return in_ECX;
   case 0xef:
     ghidra::lib::function_t(in_ECX,checkPDLActive);
-    return;
+  return in_ECX;
   case 0xf0:
     ghidra::lib::function_t(in_ECX,checkLADARDetected);
-    return;
+  return in_ECX;
   case 0xf1:
     ghidra::lib::function_t(in_ECX,checkMenuMain);
-    return;
+  return in_ECX;
   case 0xf2:
     ghidra::lib::function_t(in_ECX,checkSubmenuOptions);
-    return;
+  return in_ECX;
   case 0xf3:
     ghidra::lib::function_t(in_ECX,checkSubmenuInput);
-    return;
+  return in_ECX;
   case 0xf4:
     ghidra::lib::function_t(in_ECX,checkSubmenuNews);
-    return;
+  return in_ECX;
   case 0xf5:
     ghidra::lib::function_t(in_ECX,checkSubmenuCredits);
-    return;
+  return in_ECX;
   case 0xf6:
     ghidra::lib::function_t(in_ECX,checkSubmenuGameOver);
-    return;
+  return in_ECX;
   case 0xf7:
     ghidra::lib::function_t(in_ECX,checkHasPurchase);
-    return;
+  return in_ECX;
   case 0xf8:
     ghidra::lib::function_t(in_ECX,checkValidPurchase);
-    return;
+  return in_ECX;
   case 0xf9:
     ghidra::lib::function_t(in_ECX,checkInvalidPurchase);
-    return;
+  return in_ECX;
   case 0xfa:
     ghidra::lib::function_t(in_ECX,checkHasSale);
-    return;
+  return in_ECX;
   case 0xfb:
     ghidra::lib::function_t(in_ECX,checkValidSale);
-    return;
+  return in_ECX;
   case 0xfc:
     ghidra::lib::function_t(in_ECX,checkInvalidSale);
-    return;
+  return in_ECX;
   case 0xfd:
     ghidra::lib::function_t(in_ECX,checkHasPurchaseOrSale);
-    return;
+  return in_ECX;
   case 0xfe:
     ghidra::lib::function_t(in_ECX,checkCommerceAtMenu);
-    return;
+  return in_ECX;
   case 0xff:
     ghidra::lib::function_t(in_ECX,checkCommerceNotAtMenu);
-    return;
+  return in_ECX;
   case 0x100:
     ghidra::lib::function_t(in_ECX,checkCommerceMenuIs);
-    return;
+  return in_ECX;
   case 0x101:
     ghidra::lib::function_t(in_ECX,checkCommerceTermCanPurchaseLicense);
-    return;
+  return in_ECX;
   case 0x102:
     ghidra::lib::function_t(in_ECX,checkCommerceTermCannotPurchaseLicense);
-    return;
+  return in_ECX;
   case 0x103:
     ghidra::lib::function_t(in_ECX,checkCommerceTermLoanGiverSelected);
-    return;
+  return in_ECX;
   case 0x104:
     ghidra::lib::function_t(in_ECX,checkCommerceTermLoanGiverNotSelected);
-    return;
+  return in_ECX;
   case 0x105:
     ghidra::lib::function_t(in_ECX,checkCommerceTermRepayingLoan);
-    return;
+  return in_ECX;
   case 0x106:
     ghidra::lib::function_t(in_ECX,checkCommerceTermLoanValid);
-    return;
+  return in_ECX;
   case 0x107:
     ghidra::lib::function_t(in_ECX,checkCommerceTermLoanInvalid);
-    return;
+  return in_ECX;
   case 0x108:
     ghidra::lib::function_t(in_ECX,checkCommerceTermRepaymentValid);
-    return;
+  return in_ECX;
   case 0x109:
     ghidra::lib::function_t(in_ECX,checkCommerceTermRepaymentInvalid);
-    return;
+  return in_ECX;
   case 0x10a:
     ghidra::lib::function_t(in_ECX,checkCommerceTermCanTakeContract);
-    return;
+  return in_ECX;
   case 0x10b:
     ghidra::lib::function_t(in_ECX,checkCommerceTermCannotTakeContract);
-    return;
+  return in_ECX;
   case 0x10c:
     ghidra::lib::function_t(in_ECX,checkCommerceTermCanDeliverContract);
-    return;
+  return in_ECX;
   case 0x10d:
     ghidra::lib::function_t(in_ECX,checkCommerceTermCannotDeliverContract);
-    return;
+  return in_ECX;
   case 0x10e:
     ghidra::lib::function_t(in_ECX,checkCommerceTermCanTakePassenger);
-    return;
+  return in_ECX;
   case 0x10f:
     ghidra::lib::function_t(in_ECX,checkCommerceTermCannotTakePassenger);
-    return;
+  return in_ECX;
   case 0x110:
     ghidra::lib::function_t(in_ECX,checkWireVisible);
-    return;
+  return in_ECX;
   case 0x111:
     ghidra::lib::function_t(in_ECX,checkMechanicAtMenu);
-    return;
+  return in_ECX;
   case 0x112:
     ghidra::lib::function_t(in_ECX,checkMechanicAt);
-    return;
+  return in_ECX;
   case 0x113:
     ghidra::lib::function_t(in_ECX,checkMechanicCanRepair);
-    return;
+  return in_ECX;
   case 0x114:
     ghidra::lib::function_t(in_ECX,checkMechanicCannotRepair);
-    return;
+  return in_ECX;
   case 0x115:
     ghidra::lib::function_t(in_ECX,checkMechanicCanBuyPod);
-    return;
+  return in_ECX;
   case 0x116:
     ghidra::lib::function_t(in_ECX,checkMechanicCannotBuyPod);
-    return;
+  return in_ECX;
   case 0x117:
     ghidra::lib::function_t(in_ECX,checkMechanicCanSellPod);
-    return;
+  return in_ECX;
   case 0x118:
     ghidra::lib::function_t(in_ECX,checkMechanicCannotSellPod);
-    return;
+  return in_ECX;
   case 0x119:
     ghidra::lib::function_t(in_ECX,checkMechanicCanUpgradePod);
-    return;
+  return in_ECX;
   case 0x11a:
     ghidra::lib::function_t(in_ECX,checkMechanicCannotUpgradePod);
-    return;
+  return in_ECX;
   case 0x11b:
     ghidra::lib::function_t(in_ECX,checkMechanicCanBuyModule);
-    return;
+  return in_ECX;
   case 0x11c:
     ghidra::lib::function_t(in_ECX,checkMechanicCannotBuyModule);
-    return;
+  return in_ECX;
   case 0x11d:
     ghidra::lib::function_t(in_ECX,checkMechanicCanSellModule);
-    return;
+  return in_ECX;
   case 0x11e:
     ghidra::lib::function_t(in_ECX,checkMechanicCannotSellModule);
-    return;
+  return in_ECX;
   case 0x11f:
     ghidra::lib::function_t(in_ECX,checkMechanicCanBuyArmament);
-    return;
+  return in_ECX;
   case 0x120:
     ghidra::lib::function_t(in_ECX,checkMechanicCannotBuyArmament);
-    return;
+  return in_ECX;
   case 0x121:
     ghidra::lib::function_t(in_ECX,checkMechanicCanSellArmament);
-    return;
+  return in_ECX;
   case 0x122:
     ghidra::lib::function_t(in_ECX,checkMechanicCannotSellArmament);
-    return;
+  return in_ECX;
   case 0x123:
     ghidra::lib::function_t(in_ECX,checkBuyingModules);
-    return;
+  return in_ECX;
   case 0x124:
     ghidra::lib::function_t(in_ECX,checkShipCanBuy);
-    return;
+  return in_ECX;
   case 0x125:
     ghidra::lib::function_t(in_ECX,checkShipCannotBuy);
-    return;
+  return in_ECX;
   case 0x126:
     ghidra::lib::function_t(in_ECX,checkMooredWreckHasNotDownloadedData);
-    return;
+  return in_ECX;
   case 0x127:
     ghidra::lib::function_t(in_ECX,checkMooredWreckHasDownloadedData);
-    return;
+  return in_ECX;
   case 0x128:
     ghidra::lib::function_t(in_ECX,checkMooredWreckHasUnclampedCargo);
-    return;
+  return in_ECX;
   case 0x129:
     ghidra::lib::function_t(in_ECX,checkMooredWreckHasNotUnclampedCargo);
-    return;
+  return in_ECX;
   case 0x12a:
     ghidra::lib::function_t(in_ECX,checkCanBoardBrokerShip);
-    return;
+  return in_ECX;
   case 299:
     ghidra::lib::function_t(in_ECX,checkCannotBoardBrokerShip);
-    return;
+  return in_ECX;
   case 300:
     ghidra::lib::function_t(in_ECX,checkIsViewingSelectedShip);
-    return;
+  return in_ECX;
   case 0x12d:
     ghidra::lib::function_t(in_ECX,checkIsNotViewingSelectedShip);
-    return;
+  return in_ECX;
   case 0x12e:
     ghidra::lib::function_t(in_ECX,checkHasEmailsToDownload);
-    return;
+  return in_ECX;
   case 0x12f:
     ghidra::lib::function_t(in_ECX,checkStartingNewGame);
-    return;
+  return in_ECX;
   case 0x130:
     ghidra::lib::function_t(in_ECX,checkNewGameOptions);
-    return;
+  return in_ECX;
   case 0x131:
     ghidra::lib::function_t(in_ECX,checkConversationActive);
-    return;
+  return in_ECX;
   case 0x132:
     ghidra::lib::function_t(in_ECX,checkMusicPlaying);
-    return;
+  return in_ECX;
   case 0x133:
     ghidra::lib::function_t(in_ECX,checkMusicNotPlaying);
-    return;
+  return in_ECX;
   case 0x134:
     ghidra::lib::function_t(in_ECX,checkCanUseMusic);
-    return;
+  return in_ECX;
   case 0x135:
     ghidra::lib::function_t(in_ECX,checkSOSActive);
-    return;
+  return in_ECX;
   case 0x136:
     ghidra::lib::function_t(in_ECX,checkSOSCanBeActivated);
-    return;
+  return in_ECX;
   case 0x137:
     ghidra::lib::function_t(in_ECX,checkShipDisabled);
-    return;
+  return in_ECX;
   case 0x138:
     ghidra::lib::function_t(in_ECX,checkCommerceTermCanTakeBounty);
-    return;
+  return in_ECX;
   case 0x139:
     ghidra::lib::function_t(in_ECX,checkCommerceTermCannotTakeBounty);
-    return;
+  return in_ECX;
   case 0x13a:
     ghidra::lib::function_t(in_ECX,checkResolutionChanged);
-    return;
+  return in_ECX;
   case 0x13b:
     local_8 = (code *)checkCanBeginDock;
     break;
@@ -16939,69 +16940,69 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
     break;
   case 0x13f:
     ghidra::lib::function_t(in_ECX,checkMenuCanBeginGame);
-    return;
+  return in_ECX;
   case 0x140:
     ghidra::lib::function_t(in_ECX,checkMenuCanDeleteSave);
-    return;
+  return in_ECX;
   case 0x141:
     ghidra::lib::function_t(in_ECX,checkMenuCanDeleteSave);
-    return;
+  return in_ECX;
   case 0x142:
     ghidra::lib::function_t(in_ECX,checkMenuCanConfirmDelete);
-    return;
+  return in_ECX;
   case 0x143:
     ghidra::lib::function_t(in_ECX,checkMenuCanBeginStory);
-    return;
+  return in_ECX;
   case 0x144:
     ghidra::lib::function_t(in_ECX,checkCanJettisonComponent);
-    return;
+  return in_ECX;
   case 0x145:
     ghidra::lib::function_t(in_ECX,checkConnectedToServer);
-    return;
+  return in_ECX;
   case 0x146:
     ghidra::lib::function_t(in_ECX,checkCanConnectToServer);
-    return;
+  return in_ECX;
   case 0x147:
     ghidra::lib::function_t(in_ECX,checkCannotConnectToServer);
-    return;
+  return in_ECX;
   case 0x148:
     ghidra::lib::function_t(in_ECX,checkCanDisconnectFromServer);
-    return;
+  return in_ECX;
   case 0x149:
     ghidra::lib::function_t(in_ECX,checkCannotSendReadyState);
-    return;
+  return in_ECX;
   case 0x14a:
     ghidra::lib::function_t(in_ECX,checkCanSendChatMessage);
-    return;
+  return in_ECX;
   case 0x14b:
     ghidra::lib::function_t(in_ECX,checkCannotSendChatMessage);
-    return;
+  return in_ECX;
   case 0x14c:
     ghidra::lib::function_t(in_ECX,checkCanSendReadyStateToServer);
-    return;
+  return in_ECX;
   case 0x14d:
     ghidra::lib::function_t(in_ECX,checkCanRemoveReadyStateFromServer);
-    return;
+  return in_ECX;
   case 0x14e:
     ghidra::lib::function_t(in_ECX,checkCannotSendReadyState);
-    return;
+  return in_ECX;
   default:
     ghidra::lib::function__function(in_ECX,0);
-    return;
+  return in_ECX;
   case 0x150:
     ghidra::lib::function_t(in_ECX,checkSmugglerDetected);
-    return;
+  return in_ECX;
   case 0x151:
     ghidra::lib::function_t(in_ECX,checkCanTakeShip);
-    return;
+  return in_ECX;
   case 0x152:
     ghidra::lib::function_t(in_ECX,checkCannotTakeShip);
-    return;
+  return in_ECX;
   }
   *(undefined4 *)(in_ECX + 0x24) = 0;
   ghidra::lib::_Func_class___Reset
             ((ghidra::func_class *)in_ECX,(ghidra::lib::bool____cdecl_____Ship__int_std__basic_string_t_ *)&local_8);
-  return;
+  return in_ECX;
 }
 
 
