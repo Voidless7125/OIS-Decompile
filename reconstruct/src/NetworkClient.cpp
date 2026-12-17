@@ -24,7 +24,10 @@ void NetworkClient::initialise()
     this_00 = (RakPeer *)operator_new(0x5e0);
     // [seh] local_8 = 0;
     memset(this_00,0,0x5e0);
-    uVar1 = RakNet::RakPeer::RakPeer(this_00);
+    // PDB ??0RakPeer@RakNet@@QAE@XZ returns RakPeer* (this in eax); disasm 0x41adf9 call then
+    // 0x41adfe mov [edi+0x30], eax.  The shared stub RakPeer_t::RakPeer is spelled void.
+    RakNet::RakPeer::RakPeer(this_00);
+    uVar1 = (undefined4)(uintptr_t)this_00;
     (*(undefined4 *)&this->peer) = uVar1;
   }
   // [seh] ExceptionList = local_10;
@@ -580,7 +583,8 @@ LAB_0041b989:
           local_28 = (SensorData *)operator_new(0x138);
           // [seh] local_8 = 2;
           local_1c = (SystemManager *)
-                     new (local_28) SensorData(*(int *)((char *)pSVar20 + 5),*(int *)((char *)pSVar20 + 1),(float)pcVar9);
+                     new (local_28) SensorData(*(int *)((char *)pSVar20 + 5),*(int *)((char *)pSVar20 + 1),
+                                               *(float *)((char *)pSVar20 + 0x19));
           // [seh] local_8 = 0xffffffff;
           iVar21 = *(int *)((char *)g_gameData + 0xd0);
           ppAVar3 = *(AnimationFrames ***)(iVar21 + 0x218);
@@ -766,7 +770,11 @@ LAB_0041b97e:
                  (PresentationInterface *)new ((void *)(local_2c)) PresentationInterface();
           }
           // [seh] local_8 = 0xffffffff;
-          (ghidra::Singleton<void>::instance)->addShake();
+          // disasm 0x41bded: xmm2 = [esi+9], xmm1 = [esi+5] (esi == iVar21 packet payload) and the
+          // 24-byte string temp built at 0x41bd97 from g_gameData+0xd0+0x238; PDB addShake(string,float,float)
+          ((PresentationInterface *)ghidra::Singleton<void>::instance)->addShake(
+              *(std::string *)&stack0xffffff80,
+              *(float *)(iVar21 + 5), *(float *)(iVar21 + 9));
           this_ = local_18;
         }
         break;
@@ -971,7 +979,8 @@ LAB_0041beac:
               *(float *)(pWVar5 + 0xc) = local_50;
               *(undefined1 **)(pWVar5 + 0x10) = &DAT_bf800000;
               *(undefined4 *)(pWVar5 + 0x14) = 0;
-              pWVar5[0x18] = (Waypoint)0x0;
+              // disasm 0x41c2ba: mov byte ptr [eax+0x18], 0
+              *(undefined1 *)((char *)pWVar5 + 0x18) = 0;
               *(undefined4 *)(pWVar5 + 0x1c) = local_40;
               *(int *)(iVar25 + 0x1c8) = *(int *)(iVar25 + 0x1c8) + 0x20;
             }
