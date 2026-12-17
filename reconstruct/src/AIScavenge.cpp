@@ -44,13 +44,13 @@ void AIScavenge::recalculateLogic()
   bVar4 = false;
   bVar3 = false;
   bVar2 = false;
-  if (*(int *)((char *)this + 0x38) == 0) {
+  if ((*(int *)&this->targetWreck) == 0) {
     iVar8 = *(int *)((char *)this + 0x24);
     uVar12 = 0;
     if (*(int *)(*(int *)(iVar8 + 0x44) + 0x148) - *(int *)(*(int *)(iVar8 + 0x44) + 0x144) >> 2 !=
         0) {
       do {
-        iVar1 = *(int *)((char *)this + 0x38);
+        iVar1 = (*(int *)&this->targetWreck);
         if (iVar1 == 0) {
 LAB_005012b3:
           bVar6 = true;
@@ -121,7 +121,7 @@ LAB_00501346:
 LAB_00501355:
   iVar8 = 0;
 LAB_00501357:
-  *(int *)((char *)this + 0x38) = iVar8;
+  (*(int *)&this->targetWreck) = iVar8;
 LAB_0050135a:
   *(undefined4 *)((char *)this + 0x20) = 0x40400000;
   // [seh] ExceptionList = local_10;
@@ -145,8 +145,8 @@ void AIScavenge::enterState()
     *(undefined4 *)(iVar1 + 0x2c0) = 0;
     *(undefined4 *)(iVar1 + 0x2c4) = 0;
   }
-  ((char *)this)[0x30] = (byte)0x1;
-  *(undefined4 *)((char *)this + 0x34) = 0x40c00000;
+  this->targetWarned = (byte)0x1;
+  (*(undefined4 *)&this->scavengeTimer) = 0x40c00000;
   return;
 }
 
@@ -159,8 +159,8 @@ void AIScavenge::leaveState()
   int iVar1;
   
   this_00 = *(Ship **)((char *)this + 0x24);
-  ((char *)this)[0x30] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
+  this->targetWarned = (byte)0x0;
+  (*(undefined4 *)&this->targetWreck) = 0;
   if (*(int *)(this_00 + 0xd4) == 1) {
     (this_00)->clearWaypointFlags();
     *(undefined4 *)(this_00 + 0x1c8) = *(undefined4 *)(this_00 + 0x1c4);
@@ -226,12 +226,12 @@ void AIScavenge::runLogic(float param_1)
   local_50 = (undefined1 *)0x0;
   *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x50) = 1;
   *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x58) = 0;
-  iVar13 = *(int *)((char *)this + 0x38);
+  iVar13 = (*(int *)&this->targetWreck);
   local_14 = pVVar2;
   if (iVar13 == 0) goto LAB_00501bc1;
-  if ((*(int *)(*(int *)(g_gameData + 0xd0) + 0x174) == iVar13) && (((char *)this)[0x30] == (byte)0x0))
+  if ((*(int *)(*(int *)(g_gameData + 0xd0) + 0x174) == iVar13) && (this->targetWarned == (byte)0x0))
   {
-    ((char *)this)[0x30] = (byte)0x1;
+    this->targetWarned = (byte)0x1;
     local_84[0] = (std::string)0x0;
     uStack_90 = 0x5014dd;
     ghidra::str::assign(local_84,"Warned target.",0xe);
@@ -301,7 +301,7 @@ void AIScavenge::runLogic(float param_1)
       }
       operator_delete(pvVar10,pnVar11);
     }
-    iVar13 = *(int *)((char *)this + 0x38);
+    iVar13 = (*(int *)&this->targetWreck);
   }
   local_54 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
   local_50 = (undefined1 *)(float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
@@ -333,12 +333,12 @@ void AIScavenge::runLogic(float param_1)
     }
     goto LAB_00501bc1;
   }
-  fVar17 = *(float *)((char *)this + 0x34);
-  *(float *)((char *)this + 0x34) = fVar17 - param_1;
+  fVar17 = this->scavengeTimer;
+  this->scavengeTimer = fVar17 - param_1;
   if (0.0 < fVar17 - param_1) goto LAB_00501bc1;
   iVar13 = 0xc;
   do {
-    local_48 = *(float *)(*(int *)((char *)this + 0x38) + 0xe8);
+    local_48 = *(float *)((*(int *)&this->targetWreck) + 0xe8);
     if (*(int *)(iVar13 + (int)local_48) != 0) {
       pSVar7 = *(Ship **)((char *)this + 0x24);
       bVar1 = (pSVar7)->hasEmptyPodSlot();
@@ -346,15 +346,15 @@ void AIScavenge::runLogic(float param_1)
         iVar4 = (pSVar7)->getNextEmptyCargoPod();
         (*(CargoHold **)(*(int *)((char *)this + 0x24) + 0x1f8))->addPod(iVar4);
         **(undefined1 **)(*(int *)(*(int *)((char *)this + 0x24) + 0x1f8) + 0xc + iVar4 * 4) =
-             **(undefined1 **)(iVar13 + *(int *)(*(int *)((char *)this + 0x38) + 0xe8));
+             **(undefined1 **)(iVar13 + *(int *)((*(int *)&this->targetWreck) + 0xe8));
         *(undefined1 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x1f8) + 0xc + iVar4 * 4) + 1) =
-             *(undefined1 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x38) + 0xe8) + iVar13) + 1);
+             *(undefined1 *)(*(int *)(*(int *)((*(int *)&this->targetWreck) + 0xe8) + iVar13) + 1);
         *(undefined1 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x1f8) + 0xc + iVar4 * 4) + 2) =
-             *(undefined1 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x38) + 0xe8) + iVar13) + 2);
+             *(undefined1 *)(*(int *)(*(int *)((*(int *)&this->targetWreck) + 0xe8) + iVar13) + 2);
         *(undefined4 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x1f8) + 0xc + iVar4 * 4) + 4) =
-             *(undefined4 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x38) + 0xe8) + iVar13) + 4);
+             *(undefined4 *)(*(int *)(*(int *)((*(int *)&this->targetWreck) + 0xe8) + iVar13) + 4);
         *(undefined4 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x1f8) + 0xc + iVar4 * 4) + 8) =
-             *(undefined4 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x38) + 0xe8) + iVar13) + 8);
+             *(undefined4 *)(*(int *)(*(int *)((*(int *)&this->targetWreck) + 0xe8) + iVar13) + 8);
       }
       else {
         uVar12 = 0;
@@ -387,12 +387,12 @@ LAB_005018d9:
   ghidra::str::assign(local_84,"Done gone and grabbed us some cargo.",0x24);
   Ship::log(*(std::string *)(local_84));
   ghidra::str::ctor
-            ((std::string *)local_44,(std::string *)(*(int *)((char *)this + 0x38) + 0x68));
+            ((std::string *)local_44,(std::string *)((*(int *)&this->targetWreck) + 0x68));
   // [seh] local_8 = 6;
   ghidra::str::ctor(local_84,(std::string *)local_44);
   pSVar7 = GameData::getShipWithRego(*(std::string *)(local_84));
-  (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->removeSyntheticObject(*(SyntheticObject **)((char *)this + 0x38));
-  *(undefined4 *)((char *)this + 0x38) = 0;
+  (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->removeSyntheticObject(this->targetWreck);
+  (*(undefined4 *)&this->targetWreck) = 0;
   if (((pSVar7 == (Ship *)0x0) ||
       (bVar1 = (*(Ship **)((char *)this + 0x24))->canCurrentlyDetect(pSVar7), !bVar1)) ||
      (bVar1 = (pSVar7)->hasCargo(), !bVar1)) {
@@ -465,10 +465,10 @@ void AIScavenge::removeDesireTarget(GameObject * param_1)
 {
   int iVar1;
   
-  if ((((*(int *)((char *)this + 0x38) != 0) &&
-       (iVar1 = *(int *)(*(int *)((char *)this + 0x38) + 0x44), iVar1 != -1)) &&
+  if (((((*(int *)&this->targetWreck) != 0) &&
+       (iVar1 = *(int *)((*(int *)&this->targetWreck) + 0x44), iVar1 != -1)) &&
       (*(int *)(param_1 + 0x30) == 2)) && (*(int *)(param_1 + 0x3c) == iVar1)) {
-    *(undefined4 *)((char *)this + 0x38) = 0;
+    (*(undefined4 *)&this->targetWreck) = 0;
   }
   if (*(GameObject **)((char *)this + 0x28) == param_1) {
     *(undefined4 *)((char *)this + 0x28) = 0;

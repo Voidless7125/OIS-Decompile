@@ -132,14 +132,14 @@ void AIPiracy::ignoreVessel(void * param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  this_00 = *(std::string **)((char *)this + 0x54);
-  if (*(std::string **)((char *)this + 0x58) == this_00) {
+  this_00 = (*(std::string **)&this->ignoredVesselsEnd);
+  if ((*(std::string **)&this->ignoredVesselsCap) == this_00) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x50),(std::string *)this_00,(std::string *)&param_2);
+              ((ghidra::vector *)&this->ignoredVesselsBegin,(std::string *)this_00,(std::string *)&param_2);
   }
   else {
     ghidra::str::ctor(this_00,(std::string *)&param_2);
-    *(int *)((char *)this + 0x54) = *(int *)((char *)this + 0x54) + 0x18;
+    (*(int *)&this->ignoredVesselsEnd) = (*(int *)&this->ignoredVesselsEnd) + 0x18;
   }
   if (0xf < in_stack_00000018) {
     pnVar2 = (nothrow_t *)(in_stack_00000018 + 1);
@@ -205,7 +205,7 @@ void AIPiracy::recalculateLogic()
   iVar1 = *(int *)(*(int *)(iVar6 + 0x44) + 0x128);
   *(undefined4 *)((char *)this + 0x20) = 0;
   local_14 = pbVar4;
-  if (*(int *)((char *)this + 0x48) == 0) {
+  if ((*(int *)&this->targetSensor) == 0) {
     if ((iVar1 == 0) &&
        (local_38 = 0,
        *(int *)(*(int *)(iVar6 + 0x44) + 0x130) - *(int *)(*(int *)(iVar6 + 0x44) + 300) >> 2 != 0))
@@ -214,7 +214,7 @@ void AIPiracy::recalculateLogic()
         pSVar2 = *(SensorData **)(*(int *)(*(int *)(iVar6 + 0x44) + 300) + local_38 * 4);
         if ((*(int *)(pSVar2 + 0x130) != 0) &&
            (pbVar5 = ghidra::lib::_Find_unchecked___x28_x29((std::string *)(pSVar2 + 0x90),pbVar4,unaff_EDI),
-           pSVar7 = local_34, pbVar5 == *(std::string **)((char *)this + 0x54))) {
+           pSVar7 = local_34, pbVar5 == (*(std::string **)&this->ignoredVesselsEnd))) {
           if ((*(char *)(*(int *)(g_gameData + 0xcc) + 0xb8) != '\0') ||
              (bVar3 = (*(Ship **)(pSVar2 + 0x130))->hasCargo(), bVar3)) {
             local_40 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
@@ -255,13 +255,13 @@ void AIPiracy::recalculateLogic()
                       *(int *)(*(int *)(iVar6 + 0x44) + 300) >> 2));
       if (pSVar7 != (SensorData *)0x0) {
         *(undefined4 *)((char *)this + 0x20) = 0x40000000;
-        *(SensorData **)((char *)this + 0x48) = pSVar7;
+        this->targetSensor = pSVar7;
         uStack_6c = 0x4fec5d;
         debugPrint("AI","%s: selected possible piracy target, %s");
       }
     }
   }
-  else if ((iVar1 == 0) && (*(float *)(*(int *)((char *)this + 0x48) + 0x40) <= 120.0)) {
+  else if ((iVar1 == 0) && (*(float *)((*(int *)&this->targetSensor) + 0x40) <= 120.0)) {
     *(undefined4 *)((char *)this + 0x20) = 0x40000000;
   }
   // [seh] ExceptionList = local_10;
@@ -292,14 +292,14 @@ void AIPiracy::runLogic(float param_1)
   // [seh] puStack_c = &DAT_005c20c2;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (*(int *)((char *)this + 0x4c) == 0) {
+  if (this->piracyState == 0) {
     // [cookie] runApproachTargetLogic(this,(float)(___security_cookie ^ (uint)&stack0xfffffffc));
   }
-  else if (*(int *)((char *)this + 0x4c) == 1) {
+  else if (this->piracyState == 1) {
     *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x50) = 0;
     local_18 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
     local_14 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
-    iVar1 = *(int *)((char *)this + 0x48);
+    iVar1 = (*(int *)&this->targetSensor);
     local_20 = (float)((double)*(float *)(iVar1 + 0x104) + *(double *)(iVar1 + 0x10));
     local_1c = (float)((double)*(float *)(iVar1 + 0x108) + *(double *)(iVar1 + 0x18));
     // [seh] local_8 = 1;
@@ -307,7 +307,7 @@ void AIPiracy::runLogic(float param_1)
     fVar2 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
     // [seh] local_8 = 0xffffffff;
     fVar5 = (1.5 - fVar5 * 0.5 * fVar2 * fVar2) * fVar2 * fVar5;
-    if (*(float *)((char *)this + 0x40) <= fVar5 && fVar5 != *(float *)((char *)this + 0x40)) {
+    if (this->initialDistance <= fVar5 && fVar5 != this->initialDistance) {
       pAVar3 = this + 8;
       if (0xf < *(uint *)((char *)this + 0x1c)) {
         pAVar3 = *(AIPiracy **)pAVar3;
@@ -316,14 +316,14 @@ void AIPiracy::runLogic(float param_1)
                  "%s: My target distance is increasing. We should be more or less behind him, time to approach as quietly as we can."
                  ,pAVar3);
       puVar4 = (undefined4 *)(*(int *)((char *)this + 0x24) + 8);
-      *(undefined4 *)((char *)this + 0x4c) = 0;
-      *(undefined4 *)((char *)this + 0x30) = 0;
+      this->piracyState = 0;
+      (*(undefined4 *)&this->approachTimer) = 0;
       if (0xf < *(uint *)(*(int *)((char *)this + 0x24) + 0x1c)) {
         puVar4 = (undefined4 *)*puVar4;
       }
       debugPrint("AI","%s: changing piracy state to %s",puVar4,"Approaching Target");
       iVar1 = *(int *)((char *)this + 0x24);
-      *(undefined4 *)(iVar1 + 0x380) = *(undefined4 *)(*(int *)((char *)this + 0x48) + 0x130);
+      *(undefined4 *)(iVar1 + 0x380) = *(undefined4 *)((*(int *)&this->targetSensor) + 0x130);
       *(undefined4 *)(iVar1 + 200) = 0xc61c3c00;
       *(undefined4 *)(iVar1 + 0xcc) = 0xc61c3c00;
       // [seh] ExceptionList = local_10;
@@ -360,7 +360,7 @@ void AIPiracy::enterState()
   ppVStack_c = &param_1_005c20fb;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  ((char *)this)[0x3c] = (byte)0x0;
+  this->weaponSpunUp = (byte)0x0;
   local_48[0] = (std::string)0x0;
   ghidra::str::assign(local_48,"Entering piracy mode.",0x15);
   Ship::log(*(std::string *)(local_48));
@@ -374,40 +374,40 @@ void AIPiracy::enterState()
     ;
     // [seh] local_8 = 0xffffffff;
     if ((local_14 == 0.0) && (*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74) != 3)) {
-      *(undefined4 *)((char *)this + 0x4c) = 1;
+      this->piracyState = 1;
       uStack_44 = 0x4ff040;
       debugPrint("AI","%s: changing piracy state to %s");
       goto LAB_004ff0a6;
     }
   }
-  *(undefined4 *)((char *)this + 0x4c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
+  this->piracyState = 0;
+  (*(undefined4 *)&this->approachTimer) = 0;
   uStack_44 = 0x4ff074;
   debugPrint("AI","%s: changing piracy state to %s");
   iVar4 = *(int *)((char *)this + 0x24);
   local_18 = 0xc61c3c00;
   local_14 = -9999.0;
-  *(undefined4 *)(iVar4 + 0x380) = *(undefined4 *)(*(int *)((char *)this + 0x48) + 0x130);
+  *(undefined4 *)(iVar4 + 0x380) = *(undefined4 *)((*(int *)&this->targetSensor) + 0x130);
   *(undefined4 *)(iVar4 + 200) = 0xc61c3c00;
   *(undefined4 *)(iVar4 + 0xcc) = 0xc61c3c00;
 LAB_004ff0a6:
   local_20 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
   local_1c = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
-  iVar4 = *(int *)((char *)this + 0x48);
+  iVar4 = (*(int *)&this->targetSensor);
   local_28 = (float)((double)*(float *)(iVar4 + 0x104) + *(double *)(iVar4 + 0x10));
   local_24 = (float)((double)*(float *)(iVar4 + 0x108) + *(double *)(iVar4 + 0x18));
   // [seh] local_8 = 2;
   fVar5 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_20);
   pGVar1 = g_gameData;
   local_14 = (float)(0x5f3759df - (int)((uint)fVar5 >> 1));
-  *(float *)((char *)this + 0x40) = (1.5 - fVar5 * 0.5 * local_14 * local_14) * local_14 * fVar5;
+  this->initialDistance = (1.5 - fVar5 * 0.5 * local_14 * local_14) * local_14 * fVar5;
   if ((*(char *)(*(int *)(pGVar1 + 0xcc) + 0xb8) != '\0') ||
      (bVar2 = ((GameLogic *)((uint)fVar5 >> 1))->playerHostilePiratesInSector(*(int *)(*(int *)((char *)this + 0x24) + 0x20)),
      *(byte *)&AVar3 = 0, bVar2)) {
     *(byte *)&AVar3 = 1;
   }
-  ((char *)this)[0x3d] = AVar3;
-  *(undefined1 **)((char *)this + 0x38) = &DAT_bf800000;
+  this->targetWarned = AVar3;
+  (*(undefined1 **)&this->warnTimer) = &DAT_bf800000;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -444,7 +444,7 @@ void AIPiracy::leaveState()
   *(undefined4 *)(iVar2 + 200) = 0xc61c3c00;
   *(undefined4 *)(iVar2 + 0x380) = 0;
   *(undefined4 *)(iVar2 + 0xcc) = 0xc61c3c00;
-  *(undefined4 *)((char *)this + 0x48) = 0;
+  (*(undefined4 *)&this->targetSensor) = 0;
   return;
 }
 
@@ -507,21 +507,21 @@ void AIPiracy::runApproachTargetLogic(float param_1)
     debugPrint("ERROR","Invalid ship for behaviour logic AIPiracy");
     goto LAB_004ffd58;
   }
-  if (*(int *)((char *)this + 0x48) == 0) goto LAB_004ffd58;
+  if ((*(int *)&this->targetSensor) == 0) goto LAB_004ffd58;
   *(undefined1 *)(iVar9 + 0x50) = 0;
   *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x58) = 0;
-  fVar17 = *(float *)((char *)this + 0x30);
-  *(float *)((char *)this + 0x30) = fVar17 + in_XMM1_Da;
+  fVar17 = this->approachTimer;
+  this->approachTimer = fVar17 + in_XMM1_Da;
   if (fVar17 + in_XMM1_Da <= 120.0) {
-    fVar17 = (float)((double)*(float *)(*(int *)((char *)this + 0x48) + 0x108) +
-                    *(double *)(*(int *)((char *)this + 0x48) + 0x18));
+    fVar17 = (float)((double)*(float *)((*(int *)&this->targetSensor) + 0x108) +
+                    *(double *)((*(int *)&this->targetSensor) + 0x18));
     // [seh] local_8 = 1;
     fastDistance(pVVar6,unaff_EDI);
     // [seh] local_8 = 0xffffffff;
     iVar9 = *(int *)((char *)this + 0x24);
     if (20.0 <= fVar17) {
       if (*(int *)(iVar9 + 0x380) == 0) {
-        *(undefined4 *)(iVar9 + 0x380) = *(undefined4 *)(*(int *)((char *)this + 0x48) + 0x130);
+        *(undefined4 *)(iVar9 + 0x380) = *(undefined4 *)((*(int *)&this->targetSensor) + 0x130);
         goto LAB_004ff41a;
       }
     }
@@ -533,7 +533,7 @@ LAB_004ff41a:
     }
     ghidra::str::ctor
               ((std::string *)local_2c,
-               (std::string *)(*(int *)(*(int *)((char *)this + 0x48) + 0x130) + 0x238));
+               (std::string *)(*(int *)((*(int *)&this->targetSensor) + 0x130) + 0x238));
     iVar14 = *(int *)((char *)this + 0x24);
     local_50 = 0;
     iVar9 = *(int *)(iVar14 + 0x214);
@@ -592,7 +592,7 @@ LAB_004ff41a:
                 } while (iVar9 < 0x5c);
                 ghidra::str::ctor
                           (local_94,(std::string *)
-                                    (*(int *)(*(int *)((char *)this + 0x48) + 0x130) + 0x238));
+                                    (*(int *)((*(int *)&this->targetSensor) + 0x130) + 0x238));
                 ignoreVessel(this);
                 local_94[0] = (std::string)0x0;
                 ghidra::str::assign(local_94,"Prey dropped cargo. A wise choice.",0x22);
@@ -604,7 +604,7 @@ LAB_004ff41a:
                 ghidra::str::assign(abStack_ac,"XX-XXX",6);
                 // [seh] local_8 = 0xffffffff;
                 (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3, *(std::string *)(local_94), *(std::string *)(abStack_ac));
-                *(undefined4 *)((char *)this + 0x48) = 0;
+                (*(undefined4 *)&this->targetSensor) = 0;
                 goto LAB_004ffd58;
               }
               uVar13 = uVar13 + 1;
@@ -636,11 +636,11 @@ LAB_004ff41a:
                         *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x5c) * 4), iVar9 != 0)) {
       bVar16 = *(char *)(iVar9 + 0x3bc) != '\0';
     }
-    if (((char *)this)[0x3c] == (byte)0x0) {
+    if (this->weaponSpunUp == (byte)0x0) {
       if (bVar16) {
         piVar11 = *(int **)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x20);
         if ((piVar11 != (int *)0x0) && (cVar4 = (**(code **)(*piVar11 + 0x10))(), cVar4 != '\0')) {
-          ((char *)this)[0x3c] = (byte)0x1;
+          this->weaponSpunUp = (byte)0x1;
           uStack_a4 = 0x4ff76c;
           ghidra::str::assign
                     ((std::string *)&stack0xffffff68,"Spun up my weapon in tube %d.",0x1d);
@@ -662,11 +662,11 @@ LAB_004ff777:
         *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x50) = 0;
       }
     }
-    if ((((char *)this)[0x3d] == (byte)0x0) &&
+    if ((this->targetWarned == (byte)0x0) &&
        (((float)(&piracyDistance)[*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74)] == -1.0
         || (fVar17 <= (float)(&piracyDistance)
                              [*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74)] * 1.5)))) {
-      ((char *)this)[0x3d] = (byte)0x1;
+      this->targetWarned = (byte)0x1;
       local_94[0] = (std::string)0x0;
       ghidra::str::assign(local_94,"Warned target.",0xe);
       Ship::log(*(std::string *)(local_94));
@@ -725,8 +725,8 @@ LAB_004ff973:
       pvVar12 = local_2c[0];
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
       bVar5 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pVVar6,(uint)unaff_EDI);
-      if ((((!bVar5) && (*(int *)((char *)this + 0x48) != 0)) &&
-          (iVar9 = *(int *)(*(int *)((char *)this + 0x48) + 0x130), iVar9 != 0)) &&
+      if ((((!bVar5) && ((*(int *)&this->targetSensor) != 0)) &&
+          (iVar9 = *(int *)((*(int *)&this->targetSensor) + 0x130), iVar9 != 0)) &&
          (*(char *)(iVar9 + 0x234) != '\0')) {
         ghidra::lib::basic_string__operator_x3d((std::string *)local_44,(std::string *)local_2c);
         uVar20 = local_18;
@@ -751,7 +751,7 @@ LAB_004ff973:
       }
       iVar9 = rand();
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-      *(float *)((char *)this + 0x38) = (float)(iVar9 % 6 + 3);
+      this->warnTimer = (float)(iVar9 % 6 + 3);
       if (0xf < uVar20) {
         pnVar10 = (nothrow_t *)(uVar20 + 1);
         pvVar15 = pvVar12;
@@ -778,17 +778,17 @@ LAB_004ff8c8:
         operator_delete(pvVar12,pnVar10);
       }
     }
-    if ((0.0 < *(float *)((char *)this + 0x38)) &&
-       (fVar18 = *(float *)((char *)this + 0x38) - in_XMM1_Da, *(float *)((char *)this + 0x38) = fVar18,
+    if ((0.0 < this->warnTimer) &&
+       (fVar18 = this->warnTimer - in_XMM1_Da, this->warnTimer = fVar18,
        fVar18 <= 0.0)) {
-      *(undefined4 *)((char *)this + 0x38) = 0;
-      if ((*(int *)((char *)this + 0x48) != 0) &&
-         ((iVar9 = *(int *)(*(int *)((char *)this + 0x48) + 0x130), iVar9 != 0 &&
+      (*(undefined4 *)&this->warnTimer) = 0;
+      if (((*(int *)&this->targetSensor) != 0) &&
+         ((iVar9 = *(int *)((*(int *)&this->targetSensor) + 0x130), iVar9 != 0 &&
           (puVar3 = *(undefined4 **)(iVar9 + 0x44), puVar3 != (undefined4 *)0x0)))) {
         (**(code **)*puVar3)();
       }
     }
-    if (((char *)this)[0x3e] == (byte)0x0) {
+    if (this->weaponFired == (byte)0x0) {
       piVar11 = *(int **)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x20);
       if ((piVar11 != (int *)0x0) && (cVar4 = (**(code **)(*piVar11 + 0x10))(), cVar4 != '\0')) {
         iVar9 = *(int *)((char *)this + 0x24);
@@ -798,12 +798,12 @@ LAB_004ff8c8:
           bVar16 = (*(ShipModule **)(*(int *)(iVar9 + 0x40) + 0x20))->validHousedWeaponInSlot(
                               *(int *)(*(int *)(iVar9 + 0x44) + 0x5c));
           if (bVar16) {
-            ((char *)this)[0x3e] = (byte)0x1;
+            this->weaponFired = (byte)0x1;
             *(uint *)(*(int *)(*(int *)(*(int *)(iVar9 + 0x40) + 0x20) + 0x3c +
                               *(int *)(*(int *)(iVar9 + 0x44) + 0x5c) * 4) + 0x38c) =
-                 -(uint)(*(int *)(*(int *)((char *)this + 0x48) + 0x130) != 0) &
-                 *(int *)(*(int *)((char *)this + 0x48) + 0x130) + 8U;
-            iVar9 = *(int *)((char *)this + 0x48);
+                 -(uint)(*(int *)((*(int *)&this->targetSensor) + 0x130) != 0) &
+                 *(int *)((*(int *)&this->targetSensor) + 0x130) + 8U;
+            iVar9 = (*(int *)&this->targetSensor);
             fVar17 = *(float *)(iVar9 + 0x108);
             dVar1 = *(double *)(iVar9 + 0x18);
             iVar14 = *(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x20) + 0x3c +
@@ -827,21 +827,21 @@ LAB_004ff8c8:
           }
         }
       }
-      if (((char *)this)[0x3e] == (byte)0x0) goto LAB_004ffd58;
+      if (this->weaponFired == (byte)0x0) goto LAB_004ffd58;
     }
     local_94[0] = (std::string)0x0;
     ghidra::str::assign(local_94,"",0);
     bVar16 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired(*(std::string *)(local_94));
     if (bVar16) goto LAB_004ffd58;
     ghidra::str::ctor
-              (local_94,(std::string *)(*(int *)(*(int *)((char *)this + 0x48) + 0x130) + 0x238));
+              (local_94,(std::string *)(*(int *)((*(int *)&this->targetSensor) + 0x130) + 0x238));
     ignoreVessel(this);
     uVar20 = 0x3c;
     pcVar19 = "Giving up on this piracy target. Already wasted one torpedo.";
   }
   else {
     ghidra::str::ctor
-              (local_94,(std::string *)(*(int *)(*(int *)((char *)this + 0x48) + 0x130) + 0x238));
+              (local_94,(std::string *)(*(int *)((*(int *)&this->targetSensor) + 0x130) + 0x238));
     ignoreVessel(this);
     uVar20 = 0x47;
     pcVar19 = "Giving up on this piracy target. They\'re giving up too much of a chase.";
@@ -849,7 +849,7 @@ LAB_004ff8c8:
   local_94[0] = (std::string)0x0;
   ghidra::str::assign(local_94,pcVar19,uVar20);
   Ship::log(*(std::string *)(local_94));
-  *(undefined4 *)((char *)this + 0x48) = 0;
+  (*(undefined4 *)&this->targetSensor) = 0;
 LAB_004ffd58:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
@@ -863,9 +863,9 @@ void AIPiracy::removeDesireTarget(GameObject * param_1)
 {
   int iVar1;
   
-  if (((*(int *)((char *)this + 0x48) != 0) && (iVar1 = *(int *)(*(int *)((char *)this + 0x48) + 0x130), iVar1 != 0)
+  if ((((*(int *)&this->targetSensor) != 0) && (iVar1 = *(int *)((*(int *)&this->targetSensor) + 0x130), iVar1 != 0)
       ) && ((GameObject *)(iVar1 + 8) == param_1)) {
-    *(undefined4 *)((char *)this + 0x48) = 0;
+    (*(undefined4 *)&this->targetSensor) = 0;
   }
   if (*(GameObject **)((char *)this + 0x28) == param_1) {
     *(undefined4 *)((char *)this + 0x28) = 0;
@@ -878,8 +878,8 @@ void AIPiracy::removeDesireTarget(GameObject * param_1)
 void AIPiracy::removeSensorObject(SensorData * param_1)
 
 {
-  if (param_1 == *(SensorData **)((char *)this + 0x48)) {
-    *(undefined4 *)((char *)this + 0x48) = 0;
+  if (param_1 == this->targetSensor) {
+    (*(undefined4 *)&this->targetSensor) = 0;
   }
   return;
 }
@@ -893,17 +893,17 @@ char * AIPiracy::describe()
   undefined4 *puVar2;
   char *in_stack_00000004;
   
-  if (*(int *)((char *)this + 0x48) != 0) {
-    iVar1 = *(int *)(*(int *)((char *)this + 0x48) + 0x130);
+  if ((*(int *)&this->targetSensor) != 0) {
+    iVar1 = *(int *)((*(int *)&this->targetSensor) + 0x130);
     puVar2 = (undefined4 *)(iVar1 + 8);
     if (0xf < *(uint *)(iVar1 + 0x1c)) {
       puVar2 = (undefined4 *)*puVar2;
     }
     strUsingArgs(in_stack_00000004,"Piracy from %s (%s)",puVar2,
-                 (&PTR_s_approach_005e1494)[*(int *)((char *)this + 0x4c)]);
+                 (&PTR_s_approach_005e1494)[this->piracyState]);
     return in_stack_00000004;
   }
   strUsingArgs(in_stack_00000004,"Piracy without a target (%s)",
-               (&PTR_s_approach_005e1494)[*(int *)((char *)this + 0x4c)]);
+               (&PTR_s_approach_005e1494)[this->piracyState]);
   return in_stack_00000004;
 }

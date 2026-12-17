@@ -12,4 +12,28 @@ public:
     void leaveState();
     std::string * describe();
     static undefined4 vftable;  // data symbol used as AIScan::vftable
+
+    // M2 batch 4 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/AIScan.c
+    // (6 definitions, 128 receiver-relative accesses -> 4 distinct offsets: 0x20/0x24 are
+    // inherited AIDesire fields, 2 own offsets 0x30/0x34).
+    //
+    // sizeof(AIScan) == 0x38 -- ShipBehaviour.c:430 `pAVar4 = operator_new(0x38);` before
+    // AIDesire::AIDesire(pAVar4,1) (:436), `*(undefined ***)pAVar4 = AIScan::vftable` (:438),
+    // `*(undefined4 *)(pAVar4 + 0x30) = 0xbf800000` (-1.0f, :439) and `+0x34 = 0` (:440);
+    // AIScan.c:808 scalar deleting destructor `operator_delete(this,(nothrow_t *)0x38)`.
+    //
+    // Base: AIDesire (0x30-byte sub-object at +0x000, kept as one flat pad, flat-header
+    // convention: no C++ base class).  AIDesire::AIDesire runs first (ShipBehaviour.c:436),
+    // AIDesire::~AIDesire is called by the deleting dtor (AIScan.c:806) and frees 0x30 bytes
+    // (AIDesire.c:83).  Inherited AIDesire offsets +0x20 (int field_0x20) and +0x24 (Ship* ship)
+    // stay raw in AIScan.cpp.
+    //
+    // Offsets/types/evidence: .agent/aiscan_offsets.md; every member is asserted in
+    // .agent/check_aiscan_layout.cpp (offsetof + sizeof).
+    char pad_0x000[0x30];                      // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, std::string +0x08, Ship* +0x24, GameObject* +0x28, byte +0x2c)
+    float scanTimer;                           // +0x030  scan progress timer: ctor 0xbf800000 (-1.0f), enterState 10.0f (0x41200000), runLogic subtracts delta [AIScan.c:222]
+    Ship * scanTarget;                         // +0x034  target Ship* being scanned (0 = none); stored from SensorData+0x130 in recalculateLogic, dereferenced +0x40/+0x44/+0x1f8/+0x224/+0x238 in runLogic [AIScan.c:130]
 };
+
+static_assert(sizeof(AIScan) == 0x38,
+              "AIScan layout - see .agent/aiscan_offsets.md");

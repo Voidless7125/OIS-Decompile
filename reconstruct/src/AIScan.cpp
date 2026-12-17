@@ -40,7 +40,7 @@ void AIScan::recalculateLogic()
   // [cookie] pVVar4 = (Vec2 *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_1c = 0;
-  if (*(int *)((char *)this + 0x34) != 0) {
+  if ((*(int *)&this->scanTarget) != 0) {
 LAB_004ffe84:
     *(undefined4 *)((char *)this + 0x20) = 0x40000000;
     // [seh] ExceptionList = local_10;
@@ -130,7 +130,7 @@ LAB_005000ec:
             }
             local_1c = local_20 & 0xfffffffc;
             if (bVar9) {
-              *(undefined4 *)((char *)this + 0x34) =
+              (*(undefined4 *)&this->scanTarget) =
                    *(undefined4 *)
                     (*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x214) + iVar1) + 0x130);
             }
@@ -140,7 +140,7 @@ LAB_005000ec:
       iVar6 = *(int *)((char *)this + 0x24);
       local_14 = local_14 + 1;
     } while (local_14 < (uint)(*(int *)(iVar6 + 0x218) - *(int *)(iVar6 + 0x214) >> 2));
-    if (*(int *)((char *)this + 0x34) != 0) goto LAB_004ffe84;
+    if ((*(int *)&this->scanTarget) != 0) goto LAB_004ffe84;
   }
   *(undefined4 *)((char *)this + 0x20) = 0;
   // [seh] ExceptionList = local_10;
@@ -213,7 +213,7 @@ void AIScan::runLogic(float param_1)
   }
   *(undefined1 *)(*(int *)(iVar3 + 0x44) + 0x50) = 1;
   *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x58) = 0;
-  iVar3 = *(int *)((char *)this + 0x34);
+  iVar3 = (*(int *)&this->scanTarget);
   local_14 = pcVar2;
   if (iVar3 == 0) goto LAB_00500d8b;
   local_60 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
@@ -225,7 +225,7 @@ void AIScan::runLogic(float param_1)
   local_4c = (Faction *)(0x5f3759df - ((uint)fVar13 >> 1));
   // [seh] local_8 = 0xffffffff;
   if ((25.0 <= (1.5 - fVar13 * 0.5 * (float)local_4c * (float)local_4c) * (float)local_4c * fVar13)
-     || (fVar13 = *(float *)((char *)this + 0x30), *(float *)((char *)this + 0x30) = fVar13 - param_1,
+     || (fVar13 = this->scanTimer, this->scanTimer = fVar13 - param_1,
         0.0 < fVar13 - param_1)) goto LAB_00500d8b;
   iVar3 = *(int *)((char *)this + 0x24);
   uVar12 = 0;
@@ -245,8 +245,8 @@ void AIScan::runLogic(float param_1)
                   );
         local_64 = GameData::getGoodWithShortName(*(std::string *)(local_88));
         if ((local_64 != (Good *)0x0) &&
-           ((*(CargoHold **)(*(int *)((char *)this + 0x34) + 0x1f8) != (CargoHold *)0x0 &&
-            (iVar3 = (*(CargoHold **)(*(int *)((char *)this + 0x34) + 0x1f8))->amountHeld(*(int *)local_64),
+           ((*(CargoHold **)((*(int *)&this->scanTarget) + 0x1f8) != (CargoHold *)0x0 &&
+            (iVar3 = (*(CargoHold **)((*(int *)&this->scanTarget) + 0x1f8))->amountHeld(*(int *)local_64),
             0 < iVar3)))) {
           local_45 = '\x01';
           break;
@@ -257,7 +257,7 @@ void AIScan::runLogic(float param_1)
     } while (uVar12 < (uint)(*(int *)(*(int *)(iVar3 + 0x24) + 0x110) -
                              *(int *)(*(int *)(iVar3 + 0x24) + 0x10c) >> 2));
   }
-  iVar3 = *(int *)((char *)this + 0x34);
+  iVar3 = (*(int *)&this->scanTarget);
   if (*(char *)(iVar3 + 0x234) != '\0') {
     local_50 = (SpaceStation *)local_88;
     local_88[0] = (std::string)0x0;
@@ -281,7 +281,7 @@ void AIScan::runLogic(float param_1)
     ghidra::str::assign((std::string *)&stack0xffffff44,"play",4);
     // [seh] local_8 = 0xffffffff;
     Analytics::logEvent(*(std::string *)(&stack0xffffff74), *(std::string *)(&stack0xffffff5c), *(std::string *)(&stack0xffffff44), 0.0f);
-    iVar3 = *(int *)((char *)this + 0x34);
+    iVar3 = (*(int *)&this->scanTarget);
   }
   local_46 = '\0';
   if (((*(int *)(iVar3 + 0x40) != 0) && (*(char *)(*(int *)(iVar3 + 0x40) + 0x34) == '\0')) ||
@@ -348,11 +348,11 @@ LAB_00500c0e:
               ((std::string *)&local_a0,(std::string *)(*(int *)((char *)this + 0x24) + 0x238));
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
     (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(0, *(std::string *)(local_88), *(std::string *)(&local_a0));
-    iVar3 = *(int *)((char *)this + 0x34);
+    iVar3 = (*(int *)&this->scanTarget);
     if (*(char *)(iVar3 + 0x234) != '\0') {
       uStack_80 = 0x500cf5;
       (this_02)->addLogLine(*(LogPriority *)(iVar3 + 0x224), (char *)0x3);
-      iVar3 = *(int *)((char *)this + 0x34);
+      iVar3 = (*(int *)&this->scanTarget);
     }
     local_5c = local_88;
     ghidra::str::ctor(local_88,(std::string *)(iVar3 + 0x238));
@@ -437,12 +437,12 @@ LAB_0050085a:
     ghidra::str::ctor
               (local_88,(std::string *)(*(int *)(*(int *)((char *)this + 0x24) + 0x24) + 0xf0));
     pSVar5 = GameData::getSpaceStation(*(std::string *)(local_88));
-    iVar3 = *(int *)((char *)this + 0x34);
+    iVar3 = (*(int *)&this->scanTarget);
     if (*(char *)(iVar3 + 0x234) != '\0') {
       if (pSVar5 != (SpaceStation *)0x0) {
         local_4c = (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->getMainFaction();
         (pSVar5)->addAmount(0x32);
-        iVar3 = *(int *)((char *)this + 0x34);
+        iVar3 = (*(int *)&this->scanTarget);
       }
       pLVar9 = (LogSystem *)&local_2c;
       if (0xf < local_1c._4_4_) {
@@ -476,8 +476,8 @@ LAB_0050085a:
       if (0xf < *(uint *)(local_4c + 0x34)) {
         local_54 = *(Stats **)local_54;
       }
-      pGStack_98 = (Good *)(*(int *)((char *)this + 0x34) + 8);
-      if (0xf < *(uint *)(*(int *)((char *)this + 0x34) + 0x1c)) {
+      pGStack_98 = (Good *)((*(int *)&this->scanTarget) + 8);
+      if (0xf < *(uint *)((*(int *)&this->scanTarget) + 0x1c)) {
         pGStack_98 = *(Good **)pGStack_98;
       }
       piStack_9c = (int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x24) + 0x1c);
@@ -501,7 +501,7 @@ LAB_0050085a:
       pEVar6 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
       (pEVar6)->addCustomEmail(std::string(), *(std::string *)(&local_a0), *(std::string *)(aSStack_b8));
-      iVar3 = *(int *)((char *)this + 0x34);
+      iVar3 = (*(int *)&this->scanTarget);
     }
     local_5c = local_88;
     ghidra::str::ctor(local_88,(std::string *)(iVar3 + 0x238));
@@ -519,7 +519,7 @@ LAB_00500955:
       ghidra::str::ctor
                 (local_88,(std::string *)(*(int *)(*(int *)((char *)this + 0x24) + 0x24) + 0xf0));
       local_50 = GameData::getSpaceStation(*(std::string *)(local_88));
-      local_54 = (Stats *)(*(int *)((char *)this + 0x34) + 0x238);
+      local_54 = (Stats *)((*(int *)&this->scanTarget) + 0x238);
       pAVar7 = ghidra::any_singleton();
       this_01 = *(std::string **)(pAVar7 + 0xc);
       if (*(std::string **)(pAVar7 + 0x10) == this_01) {
@@ -531,12 +531,12 @@ LAB_00500955:
         *(int *)(pAVar7 + 0xc) = *(int *)(pAVar7 + 0xc) + 0x18;
       }
       pSVar5 = local_50;
-      iVar3 = *(int *)((char *)this + 0x34);
+      iVar3 = (*(int *)&this->scanTarget);
       if (*(char *)(iVar3 + 0x234) != '\0') {
         if (local_50 != (SpaceStation *)0x0) {
           local_4c = (*(Sector **)(*(int *)((char *)this + 0x24) + 0x24))->getMainFaction();
           (pSVar5)->addAmount(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x24) + 0x108));
-          iVar3 = *(int *)((char *)this + 0x34);
+          iVar3 = (*(int *)&this->scanTarget);
         }
         pLVar9 = (LogSystem *)&local_2c;
         if (0xf < local_1c._4_4_) {
@@ -595,7 +595,7 @@ LAB_00500955:
         pEVar6 = ghidra::any_singleton();
         // [seh] local_8 = CONCAT31(local_8._1_3_,6);
         (pEVar6)->addCustomEmail(std::string(), *(std::string *)(&local_a0), *(std::string *)(aSStack_b8));
-        iVar3 = *(int *)((char *)this + 0x34);
+        iVar3 = (*(int *)&this->scanTarget);
       }
       local_5c = local_88;
       ghidra::str::ctor(local_88,(std::string *)(iVar3 + 0x238));
@@ -610,7 +610,7 @@ LAB_00500955:
     }
     if ((local_46 == '\0') && (local_45 == '\0')) goto LAB_00500c0e;
   }
-  *(undefined4 *)((char *)this + 0x34) = 0;
+  (*(undefined4 *)&this->scanTarget) = 0;
   if (0xf < local_1c._4_4_) {
     pnVar11 = (nothrow_t *)(local_1c._4_4_ + 1);
     pLVar9 = local_2c;
@@ -671,7 +671,7 @@ void AIScan::enterState()
   local_1c = 0xf00000000;
   local_2c = (void *)((uint)local_2c & 0xffffff00);
   // [seh] local_8 = 0;
-  if (*(char *)(*(int *)(*(int *)((char *)this + 0x34) + 0x40) + 0x34) == '\0') {
+  if (*(char *)(*(int *)((*(int *)&this->scanTarget) + 0x40) + 0x34) == '\0') {
     uStack_6c = 0x500ee8;
     pwVar2 = (word *)strUsingArgs((char *)local_44);
     if ((word *)&local_2c != pwVar2) {
@@ -726,8 +726,8 @@ void AIScan::enterState()
   operator_delete(pvVar3,pnVar4);
 LAB_00500f53:
   iVar1 = *(int *)((char *)this + 0x24);
-  *(undefined4 *)((char *)this + 0x30) = 0x41200000;
-  *(undefined4 *)(iVar1 + 900) = *(undefined4 *)((char *)this + 0x34);
+  (*(undefined4 *)&this->scanTimer) = 0x41200000;
+  *(undefined4 *)(iVar1 + 900) = (*(undefined4 *)&this->scanTarget);
   *(undefined4 *)(iVar1 + 200) = 0xc61c3c00;
   *(undefined4 *)(iVar1 + 0xcc) = 0xc61c3c00;
   ghidra::str::ctor(abStack_74,(std::string *)&local_2c);
@@ -735,7 +735,7 @@ LAB_00500f53:
   ghidra::str::ctor(abStack_8c,(std::string *)(*(int *)((char *)this + 0x24) + 0x238));
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(1, *(std::string *)(abStack_74), *(std::string *)(abStack_8c));
-  this_00 = *(LogSystem **)((char *)this + 0x34);
+  this_00 = (*(LogSystem **)&this->scanTarget);
   if (((byte *)this_00)[0x234] != (byte)0x0) {
     uStack_6c = 0x500fe7;
     (this_00)->addLogLine(*(LogPriority *)(this_00 + 0x224), (char *)&DAT_00000002);
@@ -766,11 +766,11 @@ void AIScan::leaveState()
   int iVar1;
   
   iVar1 = *(int *)((char *)this + 0x24);
-  *(undefined1 **)((char *)this + 0x30) = &DAT_bf800000;
+  (*(undefined1 **)&this->scanTimer) = &DAT_bf800000;
   *(undefined4 *)(iVar1 + 200) = 0xc61c3c00;
   *(undefined4 *)(iVar1 + 900) = 0;
   *(undefined4 *)(iVar1 + 0xcc) = 0xc61c3c00;
-  *(undefined4 *)((char *)this + 0x34) = 0;
+  (*(undefined4 *)&this->scanTarget) = 0;
   return;
 }
 
@@ -783,14 +783,14 @@ std::string * AIScan::describe()
   undefined4 *puVar2;
   std::string *in_stack_00000004;
   
-  iVar1 = *(int *)((char *)this + 0x34);
+  iVar1 = (*(int *)&this->scanTarget);
   if (iVar1 != 0) {
     puVar2 = (undefined4 *)(iVar1 + 8);
     if (0xf < *(uint *)(iVar1 + 0x1c)) {
       puVar2 = (undefined4 *)*puVar2;
     }
     strUsingArgs((char *)in_stack_00000004,"Scanning %s (%.0f%%)",puVar2,
-                 (double)(100.0 - (*(float *)((char *)this + 0x30) / 10.0) * 100.0));
+                 (double)(100.0 - (this->scanTimer / 10.0) * 100.0));
     return in_stack_00000004;
   }
   *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
