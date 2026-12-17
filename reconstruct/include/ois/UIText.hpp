@@ -7,11 +7,11 @@
 
 class UIText {
 public:
-    UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5);
+    UIText(int param_1, int param_2, std::string hg_pdb_p2, float param_3, bool param_4);
     static UIText * create(int param_1, int param_2, std::string param_3, float param_4, bool param_5);
     static UIText * create(std::string param_1, float param_2, bool param_3);
     ~UIText();
-    static void translateColour(char param_1);
+    static Color3B translateColour(char param_1);
     void setText(std::string param_1, bool param_2, bool param_3);
     void cleanup();
     void cleanupRender();

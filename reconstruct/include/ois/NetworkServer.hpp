@@ -11,7 +11,7 @@ public:
     void sendLog(std::string param_1, LogLine * param_2);
     void sendShipDetailsToClient(RakNet::RakNetGUID param_1, std::string param_2);
     void recheckShipsToSync();
-    ShipSyncNode * startSyncingShip(std::string * param_2);
+    ShipSyncNode * startSyncingShip(std::string hg_pdb_p0);
     void addOrRemoveComponent(std::string param_1, ShipModule * param_2, int param_3);
     void removeWeapon(std::string param_1, Weapon * param_2);
     void stopSyncingModule(std::string param_1, ShipModule * param_2);

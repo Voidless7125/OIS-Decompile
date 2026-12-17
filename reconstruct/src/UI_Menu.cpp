@@ -579,7 +579,7 @@ void UI_Menu::mouseUp(undefined4 param_2, float param_3)
     recheckButtonPressed(param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
     for (puVar2 = (*(undefined4 **)&this->buttonsBegin); puVar2 != (*(undefined4 **)&this->buttonsEnd);
         puVar2 = puVar2 + 1) {
-      if (((ButtonElement *)*puVar2)[4] != (byte)0x0) {
+      if (((byte *)(ButtonElement *)*puVar2)[4] != (byte)0x0) {
         triggerButton((ButtonElement *)*puVar2);
         break;
       }
@@ -1373,7 +1373,7 @@ void UI_Menu::changedMenu()
     if (!bVar5) {
       if (local_2c != ppvVar16) {
         if (0xf < *(uint *)(iVar1 + 0x2ac)) {
-          ppvVar16 = *ppvVar16;
+          ppvVar16 = (void **)*ppvVar16;
         }
         uStack_88 = 0x5712a6;
         ghidra::str::assign((std::string *)local_2c,(char *)ppvVar16,(uint)local_48);
@@ -1550,8 +1550,8 @@ bool UI_Menu::keyDown(KeyCode param_1)
   if (((byte *)g_gameLogic)[5] != (byte)0x0) {
     return false;
   }
-  if ((((param_1 == 0x3b) || (param_1 == 0x1b)) || (param_1 == 0x29)) ||
-     (((param_1 == 0x7f || (param_1 == 0xa4)) || ((param_1 == 0x23 || (param_1 == 10)))))) {
+  if (((((int)param_1 == 0x3b) || ((int)param_1 == 0x1b)) || ((int)param_1 == 0x29)) ||
+     ((((int)param_1 == 0x7f || ((int)param_1 == 0xa4)) || (((int)param_1 == 0x23 || ((int)param_1 == 10)))))) {
     piVar3 = (*(int **)&this->buttonsBegin);
     uVar4 = 0;
     iVar1 = piVar3[this->selectedIndex];
@@ -1569,10 +1569,10 @@ bool UI_Menu::keyDown(KeyCode param_1)
     }
     (**(code **)(*(int *)this + 0x294))();
   }
-  else if (((param_1 != 0x1d) && (param_1 != 0x2b)) &&
-          ((param_1 != 0x4e &&
-           ((((param_1 != 0x8e && (param_1 != 0x1c)) && (param_1 != 0x25)) &&
-            ((param_1 != 0x54 && (param_1 != 0x92)))))))) {
+  else if ((((int)param_1 != 0x1d) && ((int)param_1 != 0x2b)) &&
+          (((int)param_1 != 0x4e &&
+           (((((int)param_1 != 0x8e && ((int)param_1 != 0x1c)) && ((int)param_1 != 0x25)) &&
+            (((int)param_1 != 0x54 && ((int)param_1 != 0x92)))))))) {
     return false;
   }
   return true;
@@ -1596,7 +1596,7 @@ bool UI_Menu::keyUp(KeyCode param_1)
   if (((byte *)g_gameLogic)[5] != (byte)0x0) {
     return false;
   }
-  if ((((param_1 == 0x1d) || (param_1 == 0x2b)) || (param_1 == 0x4e)) || (param_1 == 0x8e)) {
+  if (((((int)param_1 == 0x1d) || ((int)param_1 == 0x2b)) || ((int)param_1 == 0x4e)) || ((int)param_1 == 0x8e)) {
     iVar4 = this->selectedIndex;
     if (iVar4 == -1) {
       this->selectedIndex = this->pageStart;
@@ -1635,9 +1635,9 @@ bool UI_Menu::keyUp(KeyCode param_1)
     }
     goto LAB_005718b2;
   }
-  if (((param_1 != 0x1c) && (param_1 != 0x25)) && ((param_1 != 0x54 && (param_1 != 0x92)))) {
-    if ((((((param_1 != 0x3b) && (param_1 != 0x1b)) && (param_1 != 0x29)) &&
-         ((param_1 != 0x7f && (param_1 != 0xa4)))) && (param_1 != 0x23)) && (param_1 != 10)) {
+  if ((((int)param_1 != 0x1c) && ((int)param_1 != 0x25)) && (((int)param_1 != 0x54 && ((int)param_1 != 0x92)))) {
+    if (((((((int)param_1 != 0x3b) && ((int)param_1 != 0x1b)) && ((int)param_1 != 0x29)) &&
+         (((int)param_1 != 0x7f && ((int)param_1 != 0xa4)))) && ((int)param_1 != 0x23)) && ((int)param_1 != 10)) {
       pPVar3 = ghidra::any_singleton();
       if (((int)param_1 < 0x7c) || (0x95 < (int)param_1)) {
         this_00 = (PresentationInterface *)((char *)pPVar3 + 0x2f0);
@@ -1721,7 +1721,7 @@ bool UI_Menu::containsPoint(undefined4 param_2, undefined4 param_3)
   // [seh] local_8 = 1;
   uStack_7 = 0;
   this_00 = (Rect *)(**(code **)(*(int *)this + 0x1b4))
-                              // [cookie] (local_28,___security_cookie ^ (uint)&stack0xfffffffc);
+                              (local_28,___security_cookie ^ (uint)&stack0xfffffffc);
   local_8 = CONCAT31(uStack_7,2);
   bVar1 = (this_00)->containsPoint(*(Vec2 *)&local_18);
   (local_28)->~Rect();

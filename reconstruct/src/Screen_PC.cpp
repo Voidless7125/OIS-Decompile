@@ -251,7 +251,9 @@ void Screen_PC::configure()
   local_1ac = pTVar2;
   ghidra::str::assign((std::string *)&stack0xfffffe2c,"",0);
   pWStack_1e4 = local_19c;
-  pTVar2 = (TextField *)new ((void *)(pTVar2)) TextField(*(undefined4 *)((char *)this + 0xc));
+  pTVar2 = (TextField *)new ((void *)(pTVar2)) TextField(*(ScreenInterface **)((char *)this + 0xc), pWStack_1e4,
+                (bool *)((char *)*(ScreenInterface **)((char *)this + 0xc) + 0x70), local_18c, local_188,
+                (void *)&stack0xfffffe2c);
   // [seh] local_8._0_1_ = 0;
   this->textField = pTVar2;
   (pTVar2)->update();
@@ -355,7 +357,7 @@ bool Screen_PC::onKeyReleased(KeyCode param_1, Event * param_2)
   // [seh] ExceptionList = &local_10;
   this_00 = this->textEngine;
   if (*(int *)((char *)this_00 + 100) == 1) {
-    if (param_1 == 0x1d) {
+    if ((int)param_1 == 0x1d) {
       if (*(uint *)((char *)this_00 + 0x68) <
           (uint)((*(int *)((char *)this_00 + 0xb4) - *(int *)((char *)this_00 + 0xb0)) / 0x18 -
                 *(int *)((char *)this_00 + 0x24))) {
@@ -368,14 +370,14 @@ LAB_005479b0:
       (pSVar3)->playRandomKeyPress(pSVar7);
     }
     else {
-      if (param_1 == 0x1c) {
+      if ((int)param_1 == 0x1c) {
         if (0 < *(int *)((char *)this_00 + 0x68)) {
           *(int *)((char *)this_00 + 0x68) = *(int *)((char *)this_00 + 0x68) + -1;
           (this_00)->renderDocument();
         }
         goto LAB_005479b0;
       }
-      if (((param_1 == 0xa4) || (param_1 == 10)) || (param_1 == 0x23)) {
+      if ((((int)param_1 == 0xa4) || ((int)param_1 == 10)) || ((int)param_1 == 0x23)) {
         (this_00)->finishShowingDocument();
         renderBottomLine();
         goto LAB_005479b0;
@@ -387,7 +389,7 @@ LAB_005479b0:
         // [seh] ExceptionList = local_10;
         return true;
       }
-      if (param_1 != 0x8e) {
+      if ((int)param_1 != 0x8e) {
         // [seh] ExceptionList = local_10;
         return true;
       }
@@ -411,7 +413,7 @@ LAB_005479b0:
       // [seh] ExceptionList = local_10;
       return true;
     }
-    bVar6 = param_1 == 0x8d;
+    bVar6 = (int)param_1 == 0x8d;
   }
   else {
     if (*(int *)((char *)this_00 + 100) != 2) {
@@ -421,7 +423,7 @@ LAB_005479b0:
     }
     if (this->listState == 1) {
       if (this->confirmDelete != (byte)0x0) {
-        if ((((param_1 == 0x17) || (param_1 == 0x2e)) || (param_1 == 7)) || (param_1 == 0x7f)) {
+        if (((((int)param_1 == 0x17) || ((int)param_1 == 0x2e)) || ((int)param_1 == 7)) || ((int)param_1 == 0x7f)) {
           puVar5 = (*(undefined4 **)&this->computerSystem);
           if (puVar5[0x19] != 0) {
             *puVar5 = 0;
@@ -449,7 +451,7 @@ LAB_005479b0:
         // [seh] ExceptionList = local_10;
         return true;
       }
-      if (((param_1 == 0x17) || (param_1 == 0x2e)) || (param_1 == 0x7f)) {
+      if ((((int)param_1 == 0x17) || ((int)param_1 == 0x2e)) || ((int)param_1 == 0x7f)) {
         this->confirmDelete = (byte)0x1;
         renderBottomLine();
         (this->textEngine)->render();
@@ -457,7 +459,7 @@ LAB_005479b0:
         return true;
       }
     }
-    if (param_1 == 0x8c) {
+    if ((int)param_1 == 0x8c) {
       (this_00)->finishShowingList(false);
       this->listState = 0;
 LAB_00547c54:
@@ -468,7 +470,7 @@ LAB_00547c5b:
       (pSVar3)->playRandomKeyPress(pSVar7);
     }
     else {
-      if (param_1 == 0x1d) {
+      if ((int)param_1 == 0x1d) {
         if (((byte *)this_00)[0xc0] == (byte)0x0) {
           *(int *)((char *)this_00 + 0xbc) = *(int *)((char *)this_00 + 0xbc) + 1;
           uVar2 = (*(int *)((char *)this_00 + 0xe0) - *(int *)((char *)this_00 + 0xdc)) / 0x18;
@@ -479,7 +481,7 @@ LAB_00547c5b:
         }
         goto LAB_00547c5b;
       }
-      if (param_1 == 0x1c) {
+      if ((int)param_1 == 0x1c) {
         if (((byte *)this_00)[0xc0] == (byte)0x0) {
           pTVar1 = (TextEngine *)((char *)this_00 + 0xbc);
           *(int *)pTVar1 = *(int *)pTVar1 + -1;
@@ -490,7 +492,7 @@ LAB_00547c5b:
         }
         goto LAB_00547c5b;
       }
-      if ((((param_1 == 0xa4) || (param_1 == 10)) || (param_1 == 0x23)) &&
+      if (((((int)param_1 == 0xa4) || ((int)param_1 == 10)) || ((int)param_1 == 0x23)) &&
          (((byte *)this_00)[0xc0] == (byte)0x0)) {
         this->listState = 0;
         (this_00)->finishShowingList(true);
@@ -502,7 +504,7 @@ LAB_00547c5b:
         // [seh] ExceptionList = local_10;
         return true;
       }
-      if (param_1 != 0x84) {
+      if ((int)param_1 != 0x84) {
         // [seh] ExceptionList = local_10;
         return true;
       }
@@ -512,7 +514,7 @@ LAB_00547c5b:
       (this_01)->renderEmails(*(CommsData **)((char *)g_gameData + 300));
       goto LAB_00547cb1;
     }
-    bVar6 = param_1 == 0x8e;
+    bVar6 = (int)param_1 == 0x8e;
   }
   if (!bVar6) {
     // [seh] ExceptionList = local_10;
@@ -1108,14 +1110,14 @@ LAB_00548a01:
             }
             if (iVar9 != 0) {
               do {
-                iVar5 = toupper((int)(char)pbVar6[iVar7]);
-                local_50[iVar7] = SUB41(iVar5,0);
+                iVar5 = toupper((int)((char *)pbVar6)[iVar7]);
+                ((char *)local_50)[iVar7] = SUB41(iVar5,0);
                 iVar7 = iVar7 + 1;
               } while (iVar7 != iVar9);
             }
             ghidra::str::append((std::string *)local_44,".TXT",4);
             local_a4 = std::_Func_impl_no_alloc<>::vftable;
-            local_a0 = ComputerSystem::doneWithFile;
+            local_a0 = ghidra::member_code(&ComputerSystem::doneWithFile);
             local_4c = abStack_bc;
             // [seh] local_8 = 5;
             uStack_c4 = 0x548bbe;
@@ -1166,7 +1168,7 @@ LAB_005489f1:
               pbVar1 = local_54 + -(int)pbVar6;
               local_54 = pbVar1;
               do {
-                iVar7 = toupper((int)(char)*pbVar6);
+                iVar7 = toupper((int)*(char *)pbVar6);
                 pbVar10 = pbVar10 + 1;
                 pbVar1[(int)pbVar6] = SUB41(iVar7,0);
                 pbVar6 = pbVar6 + 1;
@@ -1480,7 +1482,7 @@ LAB_00549029:
             pvVar3 = local_48[0];
             iVar15 = 0;
             do {
-              pcVar18 = (&PTR_s_TXT_005e017c)[iVar15];
+              pcVar18 = ((char **)&PTR_s_TXT_005e017c)[iVar15];
               local_24 = pcVar18 + 1;
               pcVar10 = pcVar18;
               do {

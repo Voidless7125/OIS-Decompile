@@ -5,9 +5,10 @@
 
 
 // Ghidra: void __thiscall UIText::UIText(UIText *this,int param_1,undefined4 param_2,UIText param_4,void *param_5)
-UIText::UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5)
+UIText::UIText(int param_1, int param_2, std::string hg_pdb_p2, float param_3, bool param_4)
 
 {
+  void * & param_5 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -20,7 +21,7 @@ UIText::UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5)
   nothrow_t *pnVar8;
   std::string *pbVar9;
   uint unaff_EDI;
-  std::string *in_XMM3_Da;
+  float in_XMM3_Da;
   int in_stack_00000020;
   uint in_stack_00000024;
   std::string abStack_68 [8];
@@ -29,6 +30,7 @@ UIText::UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5)
   Size local_3c [4];
   UIText *local_38;
   std::string *local_34;
+  float local_34f;
   void *local_30 [4];
   undefined4 local_20;
   uint local_1c;
@@ -43,7 +45,7 @@ UIText::UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   local_38 = this;
-  local_34 = in_XMM3_Da;
+  local_34f = in_XMM3_Da;
   local_18 = pcVar2;
   new ((Node *)this) cocos2d::Node();
   this->drawBackground = param_4;
@@ -53,9 +55,9 @@ UIText::UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5)
   (*(undefined4 *)&this->backgroundSprite) = 0;
   this->maxWidth = param_1;
   this->lineCount = 0;
-  (*(std::string **)&this->fontSize) = local_34;
-  this->charWidth = (int)((float)local_34 * 5.0);
-  this->lineHeight = (int)((float)local_34 * 7.0);
+  this->fontSize = local_34f;
+  this->charWidth = (int)(local_34f * 5.0);
+  this->lineHeight = (int)(local_34f * 7.0);
   this->height = param_2;
   this->field_0x2a0 = 0;
   this->field_0x2a4 = 0;
@@ -80,7 +82,7 @@ UIText::UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5)
     pbVar10 = (std::string *)local_30;
     // [seh] local_8._0_1_ = 7;
     this_00 = cocos2d::SpriteFrameCache::getInstance();
-    (this_00)->addSpriteFramesWithFile(pbVar10);
+    (this_00)->addSpriteFramesWithFile(*pbVar10);
     // [seh] local_8._0_1_ = 6;
     if (0xf < local_1c) {
       pnVar8 = (nothrow_t *)(local_1c + 1);
@@ -207,14 +209,14 @@ UIText * UIText::create(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2, flo
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uStack_3c = 0x55e75d;
-  pUVar1 = (UIText *)operator_new(0x2f0,&std::nothrow);
+  pUVar1 = (UIText *)operator_new(0x2f0,(nothrow_t *)&std::nothrow);
   // [seh] local_8._0_1_ = 1;
   if (pUVar1 == (UIText *)0x0) {
     this_ = (Ref *)0x0;
   }
   else {
     ghidra::str::ctor(abStack_48,(std::string *)&param_2);
-    this_ = (Ref *)UIText(pUVar1,in_ECX,in_EDX,param_1);
+    this_ = (Ref *)new ((void *)pUVar1) UIText(in_ECX,in_EDX,*(std::string *)abStack_48,hg_pdb_p3,param_1);
   }
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   if (this_ == (Ref *)0x0) {
@@ -264,14 +266,14 @@ UIText * UIText::create(std::string hg_pdb_p0, float hg_pdb_p1, bool hg_pdb_p2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uStack_38 = 0x55e844;
-  pUVar1 = (UIText *)operator_new(0x2f0,&std::nothrow);
+  pUVar1 = (UIText *)operator_new(0x2f0,(nothrow_t *)&std::nothrow);
   // [seh] local_8._0_1_ = 1;
   if (pUVar1 == (UIText *)0x0) {
     this_ = (Ref *)0x0;
   }
   else {
     ghidra::str::ctor(abStack_44,(std::string *)&param_1);
-    this_ = (Ref *)UIText(pUVar1,0xffffffff,0xffffffff,in_CL);
+    this_ = (Ref *)new ((void *)pUVar1) UIText(0xffffffff,0xffffffff,*(std::string *)abStack_44,hg_pdb_p1,(bool)in_CL);
   }
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   if (this_ == (Ref *)0x0) {
@@ -373,67 +375,69 @@ LAB_0055ea34:
 
 
 // Ghidra: void __cdecl UIText::translateColour(char param_1)
-void UIText::translateColour(char param_1)
+Color3B UIText::translateColour(char param_1)
 
 {
   int iVar1;
+  Color3B ret;
   undefined2 *in_ECX;
   char in_DL;
   char unaff_SI;
   
+  in_ECX = (undefined2 *)&ret;
   if (in_DL == 'b') {
     *in_ECX = ((ghidra_u4 *)&colours)->_0_2_;
     *(undefined1 *)(in_ECX + 1) = ((ghidra_u4 *)&colours)->_2_1_;
-    return;
+    return ret;
   }
   if ((byte)(in_DL - 0x31U) < 9) {
     iVar1 = (in_DL + -0x30) * 3;
     *in_ECX = *(undefined2 *)((int)&colours + iVar1);
     *(undefined1 *)(in_ECX + 1) = *(undefined1 *)((int)&colours + iVar1 + 2);
-    return;
+    return ret;
   }
   if (in_DL == '0') {
     *in_ECX = DAT_0065d9f6;
     *(undefined1 *)(in_ECX + 1) = DAT_0065d9f8;
-    return;
+    return ret;
   }
   if (in_DL == '!') {
     *in_ECX = DAT_0065d9f9;
     *(undefined1 *)(in_ECX + 1) = DAT_0065d9fb;
-    return;
+    return ret;
   }
   if (in_DL == '@') {
     *in_ECX = DAT_0065d9fc;
     *(undefined1 *)(in_ECX + 1) = DAT_0065d9fe;
-    return;
+    return ret;
   }
   if (in_DL == '#') {
     *in_ECX = DAT_0065d9ff;
     *(undefined1 *)(in_ECX + 1) = DAT_0065da01;
-    return;
+    return ret;
   }
   if (in_DL == '$') {
     *in_ECX = DAT_0065da02;
     *(undefined1 *)(in_ECX + 1) = DAT_0065da04;
-    return;
+    return ret;
   }
   if (in_DL == '%') {
     *in_ECX = DAT_0065da05;
     *(undefined1 *)(in_ECX + 1) = DAT_0065da07;
-    return;
+    return ret;
   }
   if (in_DL == '^') {
     *in_ECX = DAT_0065da08;
     *(undefined1 *)(in_ECX + 1) = DAT_0065da0a;
-    return;
+    return ret;
   }
   if (in_DL == '&') {
     translateColour(unaff_SI);
-    return;
+    return ret;
   }
   if (in_DL == '*') {
     translateColour(unaff_SI);
-    return;
+    return ret;
   }
   *in_ECX = DAT_0065d9ed;
   *(undefined1 *)(in_ECX + 1) = DAT_0065d9ef;
@@ -766,7 +770,7 @@ int UIText::generateLines(std::vector<std::string> & hg_pdb_p0, std::string hg_p
         local_144[0] = (std::string)0x0;
         ghidra::str::assign(local_144," ",1);
         local_58 = getActualTextWidth(*(std::string *)(local_144), 0.0f);
-        local_5c = (std::string)0x1;
+        *(undefined1 *)&local_5c = 0x1;
         if (local_e8 == pbVar16) {
           ghidra::lib::vector___Emplace_reallocate
                     ((ghidra::vector *)&local_f0,(word *)pbVar16,(word *)local_74);
@@ -1464,7 +1468,7 @@ void UIText::update()
       // [seh] local_8._0_1_ = 2;
       *(undefined ***)pSVar6 = (undefined **)(DummyObject::vftable_for_cocos2d__Node_);
       *(undefined ***)(pSVar6 + 0x278) = (undefined **)(DummyObject::vftable_for_cocos2d__TextureProtocol_);
-      pSVar6->initWithFile((std::string *)local_2c);
+      pSVar6->initWithFile(*(std::string *)local_2c);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       if (0xf < local_18) {
         pnVar17 = (nothrow_t *)(local_18 + 1);
@@ -1530,9 +1534,9 @@ LAB_0055ff9a:
                 local_2d = '\x01';
               }
               else {
-                puVar10 = (undefined2 *)translateColour((char)uVar5);
-                local_38 = *puVar10;
-                local_36 = *(undefined1 *)(puVar10 + 1);
+                Color3B col = translateColour((char)uVar5);
+                local_38 = *(undefined2 *)&col;
+                local_36 = *(undefined1 *)((char *)&col + 2);
                 this_ = local_34;
               }
             }
@@ -1682,7 +1686,7 @@ LAB_0055ff9a:
                   ghidra::str::assign
                             ((std::string *)local_2c,pcVar3,(int)pcVar14 - (int)(pcVar3 + 1));
                   // [seh] local_8 = 3;
-                  this_00 = (Ref *)cocos2d::Sprite::create((std::string *)local_2c);
+                  this_00 = (Ref *)cocos2d::Sprite::create(*(std::string *)local_2c);
                 }
                 // [seh] local_8 = -1;
                 local_44 = this_00;
@@ -1698,7 +1702,7 @@ LAB_0055ff9a:
                 }
                 p_Var21 = s_texParams;
                 this_01 = (Texture2D *)(**(code **)(*(int *)(this_00 + 0x278) + 0xc))();
-                (this_01)->setTexParameters(p_Var21);
+                (this_01)->setTexParameters(*(cocos2d::Texture2D::TexParams *)p_Var21);
                 // [seh] local_8 = 5;
                 (**(code **)(*(int *)this_00 + 0xa0))();
                 pUVar19 = local_34;
@@ -1757,7 +1761,7 @@ LAB_0055ff9a:
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
       ghidra::str::assign((std::string *)local_2c,"white.png",9);
       // [seh] local_8 = 7;
-      pSVar6 = cocos2d::Sprite::create((std::string *)local_2c);
+      pSVar6 = cocos2d::Sprite::create(*(std::string *)local_2c);
       // [seh] local_8 = 0xffffffff;
       this_->backgroundSprite = pSVar6;
       if (0xf < local_18) {

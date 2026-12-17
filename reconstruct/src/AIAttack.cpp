@@ -44,16 +44,17 @@ void AIAttack::runLogic(float param_1)
   undefined4 *puVar9;
   Vec2 *unaff_EDI;
   float fVar10;
-  undefined1 *puVar11;
-  undefined1 *puVar12;
+  float puVar11;
+  float puVar12;
   std::string local_60 [12];
   undefined4 uStack_54;
   float local_30;
   float local_2c;
   SensorData *local_28;
   float local_24;
-  undefined1 *local_20;
+  float local_20;
   undefined4 *local_1c;
+  float local_1cf;
   float local_18;
   char local_11;
   // [seh] void *local_10;
@@ -97,10 +98,10 @@ void AIAttack::runLogic(float param_1)
   local_24 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
   fVar10 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
   // [seh] local_8 = 1;
-  local_20 = (undefined1 *)fVar10;
+  local_20 = fVar10;
   fastDistance(pVVar6,unaff_EDI);
   // [seh] local_8 = 0xffffffff;
-  local_1c = (undefined4 *)fVar10;
+  local_1cf = fVar10;
   bVar5 = (*(ShipModule **)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x20))->validHousedWeaponInSlot(
                      *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x5c));
   if (!bVar5) {
@@ -112,7 +113,7 @@ void AIAttack::runLogic(float param_1)
                "Had an invalid weapon selected Changing over to tube %d",0x37);
     Ship::log(*(std::string *)(&stack0xffffff9c));
   }
-  if ((float)local_1c <= 120.0) {
+  if (local_1cf <= 120.0) {
     local_60[0] = (std::string)0x0;
     ghidra::str::assign(local_60,"",0);
     bVar5 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired(*(std::string *)(local_60));
@@ -127,7 +128,7 @@ void AIAttack::runLogic(float param_1)
   }
   *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x58) = 0;
 LAB_004fc27d:
-  if ((float)local_1c <= this->attackRange) {
+  if (local_1cf <= this->attackRange) {
     pSVar2 = *(Ship **)((char *)this + 0x24);
     bVar5 = (pSVar2)->weaponSpunUp();
     if (bVar5) {
@@ -135,8 +136,8 @@ LAB_004fc27d:
       puVar9 = *(undefined4 **)((char *)pSVar2 + 0x214);
       local_11 = (float)(int)(&fireSolution)[*(int *)(*(int *)((char *)pSVar2 + 0x44) + 0x74)] <=
                  *(float *)((char *)local_28 + 0x128);
-      puVar11 = &DAT_bf800000;
-      local_20 = &DAT_bf800000;
+      puVar11 = -1.0f;
+      local_20 = -1.0f;
       local_1c = puVar8;
       if (puVar9 != puVar8) {
         do {
@@ -149,12 +150,14 @@ LAB_004fc27d:
             pVVar6 = (Vec2 *)(this_00)->getPresumedLocation();
             // [seh] local_8 = CONCAT31(local_8._1_3_,3);
             fVar10 = (pVVar6)->getDistanceSq(*(Vec2 *)&local_30);
-            local_18 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
+            {
+              uint uBits = 0x5f3759df - (*(uint *)&fVar10 >> 1);
+              local_18 = *(float *)&uBits;
+            }
             // [seh] local_8 = 0xffffffff;
-            puVar12 = (undefined1 *)((1.5 - fVar10 * 0.5 * local_18 * local_18) * local_18 * fVar10)
-            ;
+            puVar12 = (1.5 - fVar10 * 0.5 * local_18 * local_18) * local_18 * fVar10;
             puVar8 = local_1c;
-            if (((float)local_20 == -1.0) || (puVar11 = local_20, (float)puVar12 < (float)local_20))
+            if ((local_20 == -1.0) || (puVar11 = local_20, puVar12 < local_20))
             {
               puVar11 = puVar12;
               local_20 = puVar12;
@@ -163,7 +166,7 @@ LAB_004fc27d:
           puVar9 = puVar9 + 1;
         } while (puVar9 != puVar8);
       }
-      if ((((float)puVar11 != -1.0) && ((float)puVar11 < 70.0)) || (local_11 != '\0')) {
+      if (((puVar11 != -1.0) && (puVar11 < 70.0)) || (local_11 != '\0')) {
         local_60[0] = (std::string)0x0;
         ghidra::str::assign(local_60,"",0);
         bVar5 = (*(Ship **)((char *)this + 0x24))->hasWeaponFired(*(std::string *)(local_60));

@@ -848,7 +848,7 @@ LAB_00438320:
                     // WARNING: Subroutine does not return
             ___report_rangecheckfailure();
           }
-          (&stack0xffffffef)[uVar2] = 0;
+          stack0xffffffef[uVar2] = 0;
         }
       }
       uVar5 = uVar5 + 1;

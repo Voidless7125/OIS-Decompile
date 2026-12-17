@@ -260,7 +260,7 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff74[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff70[1] = {0};  // [pseudo] address of an unnamed stack slot
-  piecewise_construct_t pVar1;
+  undefined1 pVar1;
   ShipModule *pSVar2;
   int *piVar3;
   piecewise_construct_t *ppVar4;
@@ -451,10 +451,10 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
     local_40 = (ghidra::lib::_Tree_comp_alloc_t *)((char *)pSVar9 + 0x14c);
     do {
       ppVar4 = *(piecewise_construct_t **)local_40;
-      pVar1 = (*(piecewise_construct_t **)(ppVar4 + 4))[0xd];
+      pVar1 = *(undefined1 *)((char *)(*(piecewise_construct_t **)(ppVar4 + 4)) + 0xd);
       ppVar18 = ppVar4;
       ppVar17 = *(piecewise_construct_t **)(ppVar4 + 4);
-      while (pVar1 == (piecewise_construct_t)0x0) {
+      while (pVar1 == 0) {
         if (*(int *)(ppVar17 + 0x10) < (int)local_3c) {
           ppVar11 = *(piecewise_construct_t **)(ppVar17 + 8);
           ppVar17 = ppVar18;
@@ -464,7 +464,7 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
         }
         ppVar18 = ppVar17;
         ppVar17 = ppVar11;
-        pVar1 = ppVar11[0xd];
+        pVar1 = *(undefined1 *)((char *)ppVar11 + 0xd);
       }
       if ((ppVar18 == ppVar4) || ((int)local_3c < *(int *)(ppVar18 + 0x10))) {
         local_50 = &local_3c;
@@ -707,7 +707,7 @@ void NetworkServer::recheckShipsToSync()
       }
       ghidra::str::ctor
                 (abStack_78,(std::string *)(*(int *)((*(int *)&this_->clientsBegin) + iVar10) + 0x48));
-      startSyncingShip(this_);
+      startSyncingShip(*(std::string *)abStack_78);
 LAB_004240dc:
       iVar10 = (*(int *)&this_->clientsBegin);
       local_18 = (NetworkServer *)((int)local_18 + 1);
@@ -733,9 +733,10 @@ LAB_0042411f:
 
 
 // Ghidra: ShipSyncNode * __thiscall NetworkServer::startSyncingShip(NetworkServer *this,basic_string<> *param_2)
-ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
+ShipSyncNode * NetworkServer::startSyncingShip(std::string hg_pdb_p0)
 
 {
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   AnimationFrames **ppAVar1;
   int iVar2;
   std::string *pbVar3;
@@ -797,7 +798,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   if (pbVar3 != (std::string *)&param_2) {
     pbVar4 = (std::string *)&param_2;
     if (0xf < in_stack_00000018) {
-      pbVar4 = param_2;
+      pbVar4 = (std::string *)param_2;
     }
     ghidra::str::assign(pbVar3,(char *)pbVar4,in_stack_00000014);
   }
@@ -813,7 +814,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 1;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(5, 2, (void *)(*(int *)(pbVar3 + 0x18) + 0x28));
+             new ((void *)((SyncNode *)local_14)) SyncNode(5, SyncVarType{2}, (void *)(*(int *)(pbVar3 + 0x18) + 0x28));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -827,7 +828,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 2;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(6, 2, (void *)(*(int *)(pbVar3 + 0x18) + 0x30));
+             new ((void *)((SyncNode *)local_14)) SyncNode(6, SyncVarType{2}, (void *)(*(int *)(pbVar3 + 0x18) + 0x30));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -841,7 +842,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 3;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(7, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x20));
+             new ((void *)((SyncNode *)local_14)) SyncNode(7, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x20));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -855,7 +856,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 4;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(8, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x48));
+             new ((void *)((SyncNode *)local_14)) SyncNode(8, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x48));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -869,7 +870,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 5;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(9, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x4c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(9, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x4c));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -883,7 +884,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 6;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(10, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x50));
+             new ((void *)((SyncNode *)local_14)) SyncNode(10, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x50));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -897,7 +898,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 7;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0xb, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x54))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0xb, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x54))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -912,7 +913,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 8;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0xc, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x54))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0xc, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x54))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -927,7 +928,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 9;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0xd, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x58))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0xd, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x58))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -942,7 +943,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 10;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0xe, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x60))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0xe, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x60))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -957,7 +958,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0xb;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0xf, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xd4))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0xf, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xd4))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -972,7 +973,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0xc;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x10, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0xd8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x10, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0xd8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -986,7 +987,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0xd;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x12, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0xdc));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x12, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0xdc));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1000,7 +1001,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0xe;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x13, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0xe0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x13, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0xe0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1014,7 +1015,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0xf;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x14, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0xe4));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x14, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0xe4));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1028,7 +1029,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x10;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x15, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xe8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x15, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xe8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1042,7 +1043,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x11;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x16, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xec));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x16, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xec));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1056,7 +1057,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x12;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x17, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xf0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x17, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xf0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1070,7 +1071,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x13;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x18, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0xf4));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x18, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0xf4));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1084,7 +1085,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x14;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x19, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xf8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x19, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xf8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1098,7 +1099,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x15;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1a, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x104));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1a, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x104));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1112,7 +1113,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x16;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1b, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x108));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1b, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x108));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1126,7 +1127,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x17;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1c, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x10c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1c, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x10c));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1140,7 +1141,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x18;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1d, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x118));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1d, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x118));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1154,7 +1155,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x19;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1e, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x11c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1e, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x11c));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1168,7 +1169,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1a;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1f, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x120));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1f, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x120));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1182,7 +1183,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1b;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x20, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x128));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x20, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x128));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1196,7 +1197,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1c;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x21, 1, (void *)(*(int *)(pbVar3 + 0x18) + 300))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x21, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 300))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -1211,7 +1212,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1d;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x22, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x130));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x22, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x130));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1225,7 +1226,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1e;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x23, 2, (void *)(*(int *)(pbVar3 + 0x18) + 0x138));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x23, SyncVarType{2}, (void *)(*(int *)(pbVar3 + 0x18) + 0x138));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1239,7 +1240,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1f;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x24, 2, (void *)(*(int *)(pbVar3 + 0x18) + 0x140));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x24, SyncVarType{2}, (void *)(*(int *)(pbVar3 + 0x18) + 0x140));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1253,7 +1254,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x20;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x25, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x148));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x25, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x148));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1267,7 +1268,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x21;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x26, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x168));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x26, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x168));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1281,7 +1282,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x22;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x27, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x27, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1295,7 +1296,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x23;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x28, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x1bc));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x28, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1bc));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1309,7 +1310,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x24;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x29, 0, (void *)(*(int *)(pbVar3 + 0x18) + 400))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x29, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 400))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -1324,7 +1325,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x25;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x2b, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x198));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x2b, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x198));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1338,7 +1339,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x26;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x2a, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1a8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x2a, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1a8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1352,7 +1353,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x27;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x2c, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1a0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x2c, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1a0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1366,7 +1367,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x28;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x30, 4, (void *)(*(int *)(*(int *)(pbVar3 + 0x18) + 0x40) + 0x34));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x30, SyncVarType{4}, (void *)(*(int *)(*(int *)(pbVar3 + 0x18) + 0x40) + 0x34));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1380,7 +1381,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x29;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x31, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x188));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x31, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x188));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1394,7 +1395,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2a;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x32, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x18c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x32, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x18c));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1408,7 +1409,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2b;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x33, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x33, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1422,7 +1423,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2c;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x34, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b1));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x34, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b1));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1436,7 +1437,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2d;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x35, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xfc));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x35, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xfc));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1450,7 +1451,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2e;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x36, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b2));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x36, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b2));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1464,7 +1465,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2f;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x37, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b4));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x37, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b4));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1478,7 +1479,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x30;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x39, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x39, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1492,7 +1493,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x31;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3a, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3a, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1506,7 +1507,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x32;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3b, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1dc));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3b, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1dc));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1520,7 +1521,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x33;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3c, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3c, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1534,7 +1535,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x34;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3d, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e4));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3d, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e4));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1548,7 +1549,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x35;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3e, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3e, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1562,7 +1563,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x36;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x38, 0, (void *)(*(int *)(pbVar3 + 0x18) + 100))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x38, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 100))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -1577,7 +1578,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x37;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3f, 0, (void *)(*(int *)(pbVar3 + 0x18) + 500))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3f, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 500))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -1592,7 +1593,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x38;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x40, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x15c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x40, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x15c));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1606,7 +1607,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x39;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x41, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x160));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x41, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x160));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1620,68 +1621,68 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3a;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x45, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x100));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x45, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x100));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3b;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x42, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x164));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x42, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x164));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3c;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x43, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1ec));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x43, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1ec));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3d;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x44, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1f0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x44, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1f0));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3e;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x47, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x318));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x47, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x318));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3f;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x48, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x31c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x48, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x31c));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x40;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x49, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d4));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x49, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d4));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x41;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4a, 0, (char *)g_gameLogic + 0x180);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4a, SyncVarType{0}, (char *)g_gameLogic + 0x180);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x42;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4b, 0, (char *)g_gameLogic + 0x184);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4b, SyncVarType{0}, (char *)g_gameLogic + 0x184);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x43;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4c, 0, (char *)g_gameLogic + 0x188);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4c, SyncVarType{0}, (char *)g_gameLogic + 0x188);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x44;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4d, 0, (char *)g_gameLogic + 0x18c);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4d, SyncVarType{0}, (char *)g_gameLogic + 0x18c);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x45;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4e, 0, (char *)g_gameLogic + 400);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4e, SyncVarType{0}, (char *)g_gameLogic + 400);
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   ghidra::lib::vector__push_back((ghidra::vector *)&this->shipSyncNodesBegin,(UIText **)&local_18);
@@ -2837,7 +2838,7 @@ void NetworkServer::runLogic(float param_1)
   void *local_58 [4];
   undefined4 local_48;
   uint local_44;
-  undefined1 local_40 [8];
+  ghidra_u8 local_40;
   int iStack_38;
   int iStack_34;
   ghidra_u4 iStack_30;
@@ -2866,7 +2867,7 @@ void NetworkServer::runLogic(float param_1)
         this_01 = (NetworkData *)
                   CONCAT31((int3)((uint)extraout_ECX_00 >> 8),OISConfiguration::multiDebug);
       }
-      cVar17 = (char)this_01;
+      cVar17 = (char)(int)this_01;
       switch(DAT_0065e558) {
       case 0x13:
         if (cVar17 != '\0') {
@@ -2903,7 +2904,7 @@ LAB_00426dad:
             uVar20 = (uint)DAT_0065e445;
             DAT_0065e445 = DAT_0065e445 + 1;
             RakNet::SystemAddress::ToString
-                      ((SystemAddress *)local_40,true,&DAT_00662760 + (uVar20 & 7) * 0x1c,
+                      ((SystemAddress *)&local_40,true,&DAT_00662760 + (uVar20 & 7) * 0x1c,
                        (char)(uVar20 & 7));
             _printf("%i. %s\n",iVar15 + 1,&DAT_00662760 + (uVar20 & 7) * 0x1c);
           }
@@ -2912,7 +2913,7 @@ LAB_00426dad:
         uVar20 = (uint)DAT_0065e445;
         DAT_0065e445 = DAT_0065e445 + 1;
         iVar15 = (uVar20 & 7) * 0x1c;
-        pcVar28 = &DAT_00662760 + iVar15;
+        pcVar28 = (char *)&DAT_00662760 + iVar15;
         RakNet::SystemAddress::ToString(DAT_0065e55c,true,pcVar28,(char)(uVar20 & 7));
         uStack_98 = uStack_98 & 0xffffff00;
         pcVar18 = pcVar28;
@@ -2953,7 +2954,7 @@ LAB_00426dad:
         pNVar13 = ghidra::any_singleton();
         piVar21 = (*(int **)&pNVar13->rakPeer);
         RakNet::AddressOrGUID::AddressOrGUID
-                  ((AddressOrGUID *)abStack_b0,(RakNetGUID *)(local_40 + 4));
+                  ((AddressOrGUID *)abStack_b0,(RakNetGUID *)((char *)&local_40 + 4));
         (**(code **)(*piVar21 + 0x50))(local_2c,0x15);
         uVar20 = 0;
         local_28.g._0_4_ = *(int *)&DAT_0065e55c[1].field_0x4;
@@ -3324,7 +3325,7 @@ LAB_004278a7:
                       uVar27 = 0;
                       piVar21 = (*(int **)&pNVar16->rakPeer);
                       RakNet::AddressOrGUID::AddressOrGUID
-                                ((AddressOrGUID *)&stack0xffffff4c,(RakNetGUID *)(local_40 + 4));
+                                ((AddressOrGUID *)&stack0xffffff4c,(RakNetGUID *)((char *)&local_40 + 4));
                       (**(code **)(*piVar21 + 0x50))(&local_5d,1,1);
                       *(undefined1 *)(iVar15 + 0x40) = 1;
                       (this_00)->recheckShipsToSync();
@@ -3377,6 +3378,7 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
 
 {
   auto this_ = (decltype(this))this;  // [this-reuse]
+  undefined1 & param_1b = *(undefined1 *)&param_1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffd3c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffd44[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -3569,7 +3571,7 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
           iVar14 = iVar14 + -1;
         } while (iVar14 != 0);
         this_ = local_23c;
-        if ((bVar12) || (param_1._0_1_ != '\0')) {
+        if ((bVar12) || (param_1b != '\0')) {
           pCVar28 = local_220 + (*(int *)&local_23c->clientsBegin);
           if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
             ghidra::Singleton<void>::instance = operator_new(1);
@@ -3663,7 +3665,7 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
           }
           if (cVar24 == '\0') {
 switchD_00427d5c_default:
-            if (param_1._0_1_ != '\0') goto LAB_00427e39;
+            if (param_1b != '\0') goto LAB_00427e39;
           }
           else {
 LAB_00427e39:
@@ -3867,7 +3869,7 @@ LAB_00427e39:
             }
             this_ = local_23c;
             if ((((local_202 != false) || (local_201 != false)) || (local_231 != '\0')) ||
-               (param_1._0_1_ != '\0')) {
+               (param_1b != '\0')) {
               local_230 = (*(RakNetGUID **)&local_23c->clientsBegin);
               local_214 = (RakNetGUID *)0x0;
               if ((*(int *)&local_23c->clientsEnd) - (int)local_230 >> 2 != 0) {
@@ -3877,7 +3879,7 @@ LAB_00427e39:
                   if (*(int *)((int)&pRVar26[4].g + 4) ==
                       *(int *)(*(int *)(local_224 + 0x18) + 0x250)) {
                     local_21c = pRVar26;
-                    if ((local_202 != false) || (param_1._0_1_ != '\0')) {
+                    if ((local_202 != false) || (param_1b != '\0')) {
                       local_210 = pNVar16 + *(int *)(local_224 + 0x1c);
                       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                         ghidra::Singleton<void>::instance = operator_new(1);
@@ -3888,7 +3890,7 @@ LAB_00427e39:
                                  (ShipModule *)*puVar10);
                       pNVar16 = local_208;
                     }
-                    if ((local_201 != false) || (param_1._0_1_ != '\0')) {
+                    if ((local_201 != false) || (param_1b != '\0')) {
                       local_224 = pNVar16 + *(int *)(*(int *)((*(int *)&this_->shipSyncNodesBegin) + iVar29) + 0x1c
                                                     );
                       local_210 = (NetworkData *)((*(int *)&this_->clientsBegin) + (int)local_214 * 4);
@@ -3899,7 +3901,7 @@ LAB_00427e39:
                       ((NetworkData *)&stack0xfffffd3c)->sendSetModuleDetails(**(RakNetGUID **)local_210,
                                  puVar10[1],puVar10[2],(ShipModule *)*puVar10);
                     }
-                    if ((local_231 != '\0') || (pNVar16 = local_208, param_1._0_1_ != '\0')) {
+                    if ((local_231 != '\0') || (pNVar16 = local_208, param_1b != '\0')) {
                       local_210 = (NetworkData *)((*(int *)&this_->clientsBegin) + (int)local_214 * 4);
                       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                         ghidra::Singleton<void>::instance = operator_new(1);
@@ -3994,7 +3996,7 @@ LAB_00427e39:
                                                    *(int *)(*(int *)(pCVar28 + iVar29) + 0x1c)) +
                                           0x58) + (int)local_21c);
                 if ((int)**(float **)(iVar14 + 0x14) == *(int *)(iVar14 + 0x10)) {
-                  if (param_1._0_1_ != '\0') goto LAB_00428733;
+                  if (param_1b != '\0') goto LAB_00428733;
                 }
                 else {
                   *(int *)(iVar14 + 0x10) = (int)**(float **)(iVar14 + 0x14);
@@ -4050,7 +4052,7 @@ LAB_00428733:
                                                    *(int *)(*(int *)((int)pRVar26 + iVar29) + 0x1c))
                                           + 100) + (int)local_21c);
                 if ((int)**(float **)(iVar14 + 0x14) == *(int *)(iVar14 + 0x10)) {
-                  if (param_1._0_1_ != '\0') goto LAB_004288b3;
+                  if (param_1b != '\0') goto LAB_004288b3;
                 }
                 else {
                   *(int *)(iVar14 + 0x10) = (int)**(float **)(iVar14 + 0x14);
@@ -4105,14 +4107,14 @@ LAB_004288b3:
               if (local_220 != (CargoState *)0x0) {
                 do {
                   this_ = local_23c;
-                  if ((*(int *)*(MetaGameAction **)((int)local_224 + pCVar28 * 4) !=
+                  if ((*(int *)*(MetaGameAction **)((int)local_224 + (int)pCVar28 * 4) !=
                        **(int **)(*(int *)(local_210 + (int)pCVar28 * 4) + 4)) ||
-                     (*(float *)(*(MetaGameAction **)((int)local_224 + pCVar28 * 4) + 4) !=
+                     (*(float *)(*(MetaGameAction **)((int)local_224 + (int)pCVar28 * 4) + 4) !=
                       **(float **)(local_210 + (int)pCVar28 * 4))) goto LAB_00428a05;
                   pCVar28 = pCVar28 + 1;
                 } while (pCVar28 < local_220);
               }
-              if (param_1._0_1_ == '\0') goto LAB_00428c0a;
+              if (param_1b == '\0') goto LAB_00428c0a;
             }
             else {
 LAB_00428a05:
@@ -4518,7 +4520,7 @@ LAB_00429147:
                                             (*(int *)(*(int *)((*(int *)&pNVar15->shipSyncNodesBegin) + iVar29) +
                                                      0x34) + (int)local_208 * 4))->checkWaveform();
                     if ((((local_201 != false) || (local_231 != '\0')) || ((bool)local_209)) ||
-                       (param_1._0_1_ != '\0')) {
+                       (param_1b != '\0')) {
                       local_228 = (*(RakNetGUID **)&pNVar15->clientsBegin);
                       local_214 = (RakNetGUID *)0x0;
                       if ((*(int *)&pNVar15->clientsEnd) - (int)local_228 >> 2 != 0) {
@@ -4530,7 +4532,7 @@ LAB_00429147:
                           if ((*(int *)((int)&pRVar26[4].g + 4) ==
                                *(int *)(*(int *)(local_220 + 0x18) + 0x250)) &&
                              (*(char *)((int)&pRVar26[6].g + 1) != '\0')) {
-                            if ((local_201 != false) || (param_1._0_1_ != '\0')) {
+                            if ((local_201 != false) || (param_1b != '\0')) {
                               local_220 = (CargoState *)
                                           (*(int *)(local_220 + 0x34) + (int)local_208 * 4);
                               if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
@@ -4542,7 +4544,7 @@ LAB_00429147:
                               pNVar15 = pNVar19;
                             }
                             pNVar19 = local_23c;
-                            if ((local_231 != '\0') || (param_1._0_1_ != '\0')) {
+                            if ((local_231 != '\0') || (param_1b != '\0')) {
                               local_220 = (CargoState *)
                                           (*(int *)(*(int *)((*(int *)&pNVar15->shipSyncNodesBegin) + iVar29) +
                                                    0x34) + (int)local_208 * 4);
@@ -4556,7 +4558,7 @@ LAB_00429147:
                               pNVar15 = pNVar19;
                             }
                             pNVar19 = local_23c;
-                            if ((local_209 != '\0') || (param_1._0_1_ != '\0')) {
+                            if ((local_209 != '\0') || (param_1b != '\0')) {
                               local_220 = (CargoState *)
                                           (*(int *)(*(int *)((*(int *)&pNVar15->shipSyncNodesBegin) + iVar29) +
                                                    0x34) + (int)local_208 * 4);
@@ -4695,7 +4697,7 @@ LAB_00429a85:
           piVar20 = ghidra::lib::map__operator_x5b_x5d
                               ((ghidra::lib::map_t *)(*(int *)(local_220 + 8) + 0x14c),(int *)local_220);
           if (*piVar20 == *(int *)(local_220 + 4)) {
-            if (param_1._0_1_ != '\0') goto LAB_00429c39;
+            if (param_1b != '\0') goto LAB_00429c39;
           }
           else {
             piVar20 = ghidra::lib::map__operator_x5b_x5d
@@ -4752,7 +4754,7 @@ LAB_00429c39:
         do {
           bVar12 = (*(WeaponState **)
                                (*(int *)(*(int *)(iVar29 + iVar14) + 0x40) + (int)local_214 * 4))->checkState();
-          if ((bVar12) || (param_1._0_1_ != '\0')) {
+          if ((bVar12) || (param_1b != '\0')) {
             iVar14 = (*(int *)&this_->clientsBegin);
             local_218 = (NetworkData *)0x0;
             if ((*(int *)&this_->clientsEnd) - iVar14 >> 2 != 0) {
@@ -4917,7 +4919,7 @@ LAB_0042a237:
     cVar24 = '\x01';
   }
   if (this_->serverInfoField_0x20 == *(int *)((char *)g_gameLogic + 0xa0)) {
-    if ((cVar24 != '\0') || (param_1._0_1_ != '\0')) goto LAB_0042a265;
+    if ((cVar24 != '\0') || (param_1b != '\0')) goto LAB_0042a265;
   }
   else {
     this_->serverInfoField_0x20 = *(int *)((char *)g_gameLogic + 0xa0);
@@ -4951,7 +4953,7 @@ LAB_0042a265:
     }
   }
   bVar12 = ((ServerInfoState *)&this_->serverInfoName)->checkAdvancedDetails();
-  if ((bVar12) || (param_1._0_1_ != '\0')) {
+  if ((bVar12) || (param_1b != '\0')) {
     if (OISConfiguration::multiDebug != false) {
       debugPrint("NETWORK","Server info advanced updated. Sending.");
     }
@@ -5178,7 +5180,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
   }
   ghidra::str::assign((std::string *)local_2c,(char *)((int)puVar8 + 1),uVar5);
   // [seh] local_8._0_1_ = 2;
-  local_50 = local_2c;
+  local_50 = (undefined4 ***)local_2c;
   if (0xf < local_18) {
     local_50 = local_2c[0];
   }
@@ -5210,7 +5212,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
       uStack_a8 = 0x42acb5;
       local_4c = (NetworkServer *)&stack0xffffff6c;
       strUsingArgs((char *)&stack0xffffff6c);
-      local_48 = local_ac;
+      local_48 = (undefined1 *)local_ac;
       // [seh] local_8._0_1_ = 4;
       local_ac[0] = (std::string)0x0;
       ghidra::str::assign(local_ac,"",0);
@@ -5276,7 +5278,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
               param_1[0x43] = 1;
               local_4c = (NetworkServer *)&stack0xffffff6c;
               strUsingArgs((char *)&stack0xffffff6c);
-              local_48 = local_ac;
+              local_48 = (undefined1 *)local_ac;
               // [seh] local_8._0_1_ = 8;
               local_ac[0] = (std::string)0x0;
               ghidra::str::assign(local_ac,"system",6);
