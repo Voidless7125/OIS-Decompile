@@ -2705,7 +2705,7 @@ void TradeLocation::addRandomComponents()
       iVar9 = *(int *)g_gameData;
       local_8 = local_8 + 1;
       iVar6 = rand();
-      iVar9 = **(int **)(*(int *)(char *)g_gameData + (iVar6 % (iVar11 - iVar9 >> 2)) * 4);
+      iVar9 = **(int **)(*(int *)g_gameData + (iVar6 % (iVar11 - iVar9 >> 2)) * 4);
       bVar4 = ghidra::lib::_Traits_equal___x28_x29("OP-LASSLS",9,unaff_EDI,unaff_ESI);
     } while ((bVar4) && (iVar11 = local_c, iVar9 == 0x5d));
     pAVar7 = (AnimationFrames *)operator_new(8);
