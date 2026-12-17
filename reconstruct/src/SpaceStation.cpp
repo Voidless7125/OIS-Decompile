@@ -35,49 +35,49 @@ SpaceStation::SpaceStation(undefined4 param_1, void * param_3)
   new ((void *)((Ship *)this)) Ship(param_1, 9);
   // [seh] local_8._0_1_ = 2;
   // [vtable] *(undefined ***)this = vftable;
-  *(undefined2 *)((char *)this + 0x388) = 0;
-  *(undefined4 *)((char *)this + 0x38c) = 0xffffffff;
+  (*(undefined2 *)&this->field_0x388) = 0;
+  this->field_0x38c = 0xffffffff;
   ghidra::str::ctor(local_3c,(std::string *)&param_3);
   // [seh] local_8._0_1_ = 3;
   pFVar1 = ghidra::any_singleton();
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   pFVar2 = (pFVar1)->getFactionForID(*(std::string *)(local_3c));
-  *(Faction **)((char *)this + 0x390) = pFVar2;
-  *(undefined4 *)((char *)this + 0x394) = 0x50;
-  *(undefined4 *)((char *)this + 0x398) = 0;
-  *(undefined4 *)((char *)this + 0x3ac) = 0;
-  *(undefined4 *)((char *)this + 0x3b0) = 0xf;
-  ((char *)this)[0x39c] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x3b4) = 1;
-  *(undefined4 *)((char *)this + 0x3b8) = 0;
-  *(undefined4 *)((char *)this + 0x3bc) = 0;
-  *(undefined4 *)((char *)this + 0x3c0) = 0;
-  *(undefined4 *)((char *)this + 0x3c4) = 0;
-  *(undefined4 *)((char *)this + 0x3c8) = 0;
-  *(undefined4 *)((char *)this + 0x3cc) = 0;
-  *(undefined4 *)((char *)this + 0x3d0) = 0;
-  *(undefined4 *)((char *)this + 0x3d4) = 0;
-  *(undefined4 *)((char *)this + 0x3d8) = 0;
-  *(undefined4 *)((char *)this + 0x3dc) = 10;
-  *(undefined4 *)((char *)this + 0x3e0) = 0x16;
-  *(undefined4 *)((char *)this + 0x3e4) = 0;
-  *(undefined4 *)((char *)this + 1000) = 0x3c;
-  *(undefined4 *)((char *)this + 0x3ec) = 0;
-  *(undefined4 *)((char *)this + 0x3f0) = 0;
-  *(undefined4 *)((char *)this + 0x3f4) = 0;
-  *(undefined4 *)((char *)this + 0x3f8) = 0;
-  *(undefined4 *)((char *)this + 0x3fc) = 0;
-  *(undefined4 *)((char *)this + 0x400) = 0;
-  *(undefined4 *)((char *)this + 0x404) = 0;
-  *(undefined4 *)((char *)this + 0x408) = 0;
-  *(undefined4 *)((char *)this + 0x40c) = 0;
-  *(undefined4 *)((char *)this + 0x410) = 0;
-  *(undefined4 *)((char *)this + 0x414) = 0;
-  *(undefined4 *)((char *)this + 0x418) = 0;
-  *(undefined4 *)((char *)this + 0x41c) = 0;
-  *(undefined4 *)((char *)this + 0x420) = 0;
-  *(undefined4 *)((char *)this + 0x424) = 0;
-  *(undefined4 *)((char *)this + 0x428) = 0;
+  this->faction = pFVar2;
+  this->field_0x394 = 0x50;
+  (*(undefined4 *)&this->tradeLocation) = 0;
+  (*(undefined4 *)((char *)&this->field_0x39c + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x39c + 0x14)) = 0xf;
+  (*(char *)&this->field_0x39c) = (byte)0x0;
+  this->field_0x3b4 = 1;
+  this->tagPoolBegin = 0;
+  this->tagPoolEnd = 0;
+  this->tagPoolCap = 0;
+  this->dockingRequestsBegin = 0;
+  this->dockingRequestsEnd = 0;
+  this->dockingRequestsCap = 0;
+  this->dockedShipsBegin = 0;
+  this->dockedShipsEnd = 0;
+  this->dockedShipsCap = 0;
+  this->field_0x3dc = 10;
+  this->field_0x3e0 = 0x16;
+  (*(undefined4 *)&this->logSystem) = 0;
+  this->field_0x3e8 = 0x3c;
+  this->extrasBegin = 0;
+  this->extrasEnd = 0;
+  this->extrasCap = 0;
+  this->field_0x3f8 = 0;
+  this->field_0x3fc = 0;
+  this->field_0x400 = 0;
+  this->field_0x404 = 0;
+  this->passengersBegin = 0;
+  this->passengersEnd = 0;
+  this->passengersCap = 0;
+  this->paidShipsBegin = 0;
+  this->paidShipsEnd = 0;
+  this->paidShipsCap = 0;
+  this->existFlagsBegin = 0;
+  this->existFlagsEnd = 0;
+  this->existFlagsCap = 0;
   if (0xf < in_stack_0000001c) {
     pnVar4 = (nothrow_t *)(in_stack_0000001c + 1);
     pvVar3 = param_3;
@@ -109,8 +109,8 @@ void SpaceStation::shipUndocking(Ship * param_1)
   int *piVar6;
   char *pcVar7;
   
-  piVar1 = *(int **)((char *)this + 0x3d4);
-  for (piVar6 = *(int **)((char *)this + 0x3d0); (piVar6 != piVar1 && ((Ship *)*piVar6 != param_1));
+  piVar1 = *(int **)&this->dockedShipsEnd;
+  for (piVar6 = *(int **)&this->dockedShipsBegin; (piVar6 != piVar1 && ((Ship *)*piVar6 != param_1));
       piVar6 = piVar6 + 1) {
   }
   if (piVar6 == piVar1) {
@@ -125,12 +125,12 @@ void SpaceStation::shipUndocking(Ship * param_1)
     pcVar7 = "%s: vessel \'%s\' was NOT listed as docked, but was asked to undock.";
   }
   else {
-    puVar3 = (undefined4 *)ghidra::lib::remove___x28_x29(*(int **)((char *)this + 0x3d0),piVar1);
+    puVar3 = (undefined4 *)ghidra::lib::remove___x28_x29(this->dockedShipsBegin,piVar1);
     piVar6 = (int *)*puVar3;
     if (piVar6 != piVar1) {
-      iVar2 = *(int *)((char *)this + 0x3d4);
+      iVar2 = (*(int *)&this->dockedShipsEnd);
       memmove(piVar6,piVar1,iVar2 - (int)piVar1);
-      *(int *)((char *)this + 0x3d4) = (iVar2 - (int)piVar1) + (int)piVar6;
+      (*(int *)&this->dockedShipsEnd) = (iVar2 - (int)piVar1) + (int)piVar6;
     }
     pSVar5 = param_1 + 8;
     if (0xf < *(uint *)(param_1 + 0x1c)) {
@@ -160,8 +160,8 @@ void SpaceStation::shipDocking(Ship * param_1)
   int *piVar7;
   char *pcVar8;
   
-  piVar7 = *(int **)((char *)this + 0x3d0);
-  piVar1 = *(int **)((char *)this + 0x3d4);
+  piVar7 = *(int **)&this->dockedShipsBegin;
+  piVar1 = *(int **)&this->dockedShipsEnd;
   if (piVar7 != piVar1) {
     do {
       if ((Ship *)*piVar7 == param_1) break;
@@ -180,14 +180,14 @@ void SpaceStation::shipDocking(Ship * param_1)
       goto LAB_0051b8d3;
     }
   }
-  ppAVar2 = *(AnimationFrames ***)((char *)this + 0x3d4);
-  if (*(AnimationFrames ***)((char *)this + 0x3d8) == ppAVar2) {
+  ppAVar2 = (AnimationFrames **)(*(int *)&this->dockedShipsEnd);
+  if (this->dockedShipsCap == ppAVar2) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x3d0),ppAVar2,(AnimationFrames **)&param_1);
+              ((ghidra::vector *)&this->dockedShipsBegin,ppAVar2,(AnimationFrames **)&param_1);
   }
   else {
     *ppAVar2 = (AnimationFrames *)param_1;
-    *(int *)((char *)this + 0x3d4) = *(int *)((char *)this + 0x3d4) + 4;
+    (*(int *)&this->dockedShipsEnd) = (*(int *)&this->dockedShipsEnd) + 4;
   }
   pSVar4 = param_1 + 8;
   if (0xf < *(uint *)(param_1 + 0x1c)) {
@@ -203,7 +203,7 @@ LAB_0051b8d3:
   debugPrint("GAME",pcVar8,pSVar6,pSVar4);
   if (((byte *)pSVar3)[0x234] != (byte)0x0) {
     iVar5 = rand();
-    *(int *)((char *)this + 0x3b4) = iVar5 % 10 + 1;
+    this->field_0x3b4 = iVar5 % 10 + 1;
   }
   return;
 }
@@ -227,7 +227,7 @@ bool SpaceStation::shipHasPaidForUse(std::string hg_pdb_p0)
   bool local_5;
   
   pcVar2 = param_2;
-  uVar1 = (*(int *)((char *)this + 0x418) - *(int *)((char *)this + 0x414)) / 0x18;
+  uVar1 = ((*(int *)&this->paidShipsEnd) - (*(int *)&this->paidShipsBegin)) / 0x18;
   uVar6 = 0;
   if (uVar1 != 0) {
     do {
@@ -275,21 +275,21 @@ bool SpaceStation::requestUndockingClearance(Ship * param_1, bool param_2)
   undefined3 in_stack_00000009;
   
   if (!param_2) {
-    if (*(int *)((char *)this + 0x3dc) == 0) {
+    if (this->field_0x3dc == 0) {
       return true;
     }
-    if ((*(int *)((char *)this + 0x390) != 0) && (0 < (int)*(float *)(*(int *)((char *)this + 0x390) + 0xd0))) {
+    if (((*(int *)&this->faction) != 0) && (0 < (int)*(float *)((*(int *)&this->faction) + 0xd0))) {
       return false;
     }
   }
-  if (*(int *)((char *)this + 0x3dc) != 0) {
+  if (this->field_0x3dc != 0) {
     uVar3 = 0;
-    puVar4 = *(undefined4 **)((char *)this + 0x3c4);
-    uVar5 = *(int *)((char *)this + 0x3c8) - (int)puVar4 >> 2;
+    puVar4 = *(undefined4 **)&this->dockingRequestsBegin;
+    uVar5 = (*(int *)&this->dockingRequestsEnd) - (int)puVar4 >> 2;
     if (uVar5 != 0) {
       do {
         if (*(Ship **)*puVar4 == param_1) {
-          iVar2 = *(int *)(*(int *)((char *)this + 0x3c4) + uVar3 * 4);
+          iVar2 = *(int *)((*(int *)&this->dockingRequestsBegin) + uVar3 * 4);
           if (iVar2 != 0) {
             *(undefined4 *)(iVar2 + 8) = 2;
             return true;
@@ -305,14 +305,14 @@ bool SpaceStation::requestUndockingClearance(Ship * param_1, bool param_2)
   *(Ship **)_param_2 = param_1;
   *(undefined4 *)(_param_2 + 4) = 0;
   *(undefined4 *)(_param_2 + 8) = 2;
-  ppMVar1 = *(MetaGameAction ***)((char *)this + 0x3c8);
-  if (*(MetaGameAction ***)((char *)this + 0x3cc) == ppMVar1) {
+  ppMVar1 = *(MetaGameAction ***)&this->dockingRequestsEnd;
+  if (this->dockingRequestsCap == ppMVar1) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x3c4),ppMVar1,(MetaGameAction **)&param_2);
+              ((ghidra::vector *)&this->dockingRequestsBegin,ppMVar1,(MetaGameAction **)&param_2);
     return true;
   }
   *ppMVar1 = _param_2;
-  *(int *)((char *)this + 0x3c8) = *(int *)((char *)this + 0x3c8) + 4;
+  (*(int *)&this->dockingRequestsEnd) = (*(int *)&this->dockingRequestsEnd) + 4;
   return true;
 }
 
@@ -383,7 +383,7 @@ void SpaceStation::regenerateExtras()
   puVar3 = (undefined1 *)&stack0xfffffffc;
   if (bVar11) {
     ghidra::lib::_Destroy_range___x28_x29((ExtraSpawned *)this,local_24,unaff_EDI);
-    *(undefined4 *)((char *)this + 0x3f0) = *(undefined4 *)((char *)this + 0x3ec);
+    this->extrasEnd = this->extrasBegin;
     ghidra::str::ctor(abStack_cc,(std::string *)((char *)this + 0x68));
     local_78 = (g_gameData)->getStructure(*(std::string *)(abStack_cc), false);
     local_88 = 0;
@@ -402,7 +402,7 @@ void SpaceStation::regenerateExtras()
             if ((*(int *)(iVar5 + 0x3c) == 6) && (*(char *)(iVar5 + 0xfc) != '\0')) {
               local_84 = local_84 + 1;
               iVar5 = *(int *)(iVar5 + 0xf8);
-              if ((((0 < iVar5) || (iVar5 = *(int *)(local_7c + 1000), iVar10 = 0, 0 < iVar5)) &&
+              if ((((0 < iVar5) || (iVar5 = local_7c->field_0x3e8, iVar10 = 0, 0 < iVar5)) &&
                   (iVar10 = iVar5, iVar5 == 100)) || (iVar5 = rand(), iVar5 % 100 < iVar10)) {
                 ghidra::str::ctor
                           (abStack_cc,
@@ -441,10 +441,10 @@ void SpaceStation::regenerateExtras()
                   local_94 = 0xf;
                   local_a8[0] = (void *)((uint)local_a8[0] & 0xffffff00);
                   local_14._0_1_ = 2;
-                  pEVar2 = *(ExtraSpawned **)(local_7c + 0x3f0);
-                  if (*(ExtraSpawned **)(local_7c + 0x3f4) == pEVar2) {
+                  pEVar2 = (*(ExtraSpawned **)&local_7c->extrasEnd);
+                  if ((*(ExtraSpawned **)&local_7c->extrasCap) == pEVar2) {
                     ghidra::lib::vector___Emplace_reallocate
-                              ((ghidra::vector *)(local_7c + 0x3ec),pEVar2,(ExtraSpawned *)&local_58);
+                              ((ghidra::vector *)&local_7c->extrasBegin,pEVar2,(ExtraSpawned *)&local_58);
                     uVar9 = uStack_40;
                   }
                   else {
@@ -458,7 +458,7 @@ void SpaceStation::regenerateExtras()
                     local_54 = (void *)((uint)local_54 & 0xffffff00);
                     *(undefined4 *)(pEVar2 + 0x14) = local_44;
                     *(uint *)(pEVar2 + 0x18) = uStack_40;
-                    *(int *)(local_7c + 0x3f0) = *(int *)(local_7c + 0x3f0) + 0x1c;
+                    (*(int *)&local_7c->extrasEnd) = (*(int *)&local_7c->extrasEnd) + 0x1c;
                     uVar9 = 0xf;
                   }
                   local_14._0_1_ = 0;
@@ -599,19 +599,19 @@ std::string * SpaceStation::getTagFor(std::string hg_pdb_p0)
             iVar12 = 0;
             iVar10 = *(int *)(iVar10 + 0x5cc) - (int)puVar1 >> 2;
             if (iVar10 == 0) {
-              iVar10 = *(int *)((char *)this + 0x3bc) - (int)*(undefined4 **)((char *)this + 0x3b8) >> 2;
+              iVar10 = (*(int *)&this->tagPoolEnd) - (int)(*(int *)&this->tagPoolBegin) >> 2;
               if (iVar10 == 1) {
-                pbVar8 = (std::string *)**(undefined4 **)((char *)this + 0x3b8);
+                pbVar8 = (std::string *)**(undefined4 **)&this->tagPoolBegin;
               }
               else {
                 if (iVar10 == 0) goto LAB_0051c15a;
                 do {
                   if (0x31 < iVar12) break;
-                  iVar10 = *(int *)((char *)this + 0x3bc);
-                  iVar2 = *(int *)((char *)this + 0x3b8);
+                  iVar10 = (*(int *)&this->tagPoolEnd);
+                  iVar2 = (*(int *)&this->tagPoolBegin);
                   iVar9 = rand();
                   pbVar3 = *(std::string **)
-                            (*(int *)((char *)this + 0x3b8) + (iVar9 % (iVar10 - iVar2 >> 2)) * 4);
+                            ((*(int *)&this->tagPoolBegin) + (iVar9 % (iVar10 - iVar2 >> 2)) * 4);
                   iVar10 = rand();
                   pbVar8 = (std::string *)0x0;
                   if (iVar10 % 100 + 1 <= *(int *)(pbVar3 + 0x18)) {
@@ -708,13 +708,13 @@ void SpaceStation::dockShip(Ship * param_1)
     regenerateExtras();
   }
   if ((*(char *)(*(int *)(param_1 + 0x40) + 0x34) == '\0') &&
-     (this_00 = *(LogSystem **)((char *)this + 0x3e4), 0 < (int)this_00)) {
+     (this_00 = this->logSystem, 0 < (int)this_00)) {
     if (((byte *)param_1)[0x234] != (byte)0x0) {
       (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224),(char *)0x3,
                  "`^WARNING`7: Docked without an active iFF signal; `$%dc`7 fine.",this_00);
-      this_00 = *(LogSystem **)((char *)this + 0x3e4);
+      this_00 = this->logSystem;
     }
-    iVar1 = *(int *)((char *)this + 0x390);
+    iVar1 = (*(int *)&this->faction);
     if (iVar1 == 0) {
       debugPrint("ERROR","Tried to add owed amount to station with no faction.");
     }
@@ -722,9 +722,9 @@ void SpaceStation::dockShip(Ship * param_1)
       *(float *)(iVar1 + 0xd0) = (float)(int)this_00 + *(float *)(iVar1 + 0xd0);
     }
   }
-  if ((((byte *)param_1)[0x234] != (byte)0x0) && (*(TradeLocation **)((char *)this + 0x398) != (TradeLocation *)0x0))
+  if ((((byte *)param_1)[0x234] != (byte)0x0) && (this->tradeLocation != (TradeLocation *)0x0))
   {
-    (*(TradeLocation **)((char *)this + 0x398))->resetAndRepopulate();
+    (this->tradeLocation)->resetAndRepopulate();
   }
   return;
 }
@@ -736,7 +736,7 @@ bool SpaceStation::shipHasDockingClearance(Ship * param_1)
 {
   DockingRequest *pDVar1;
   
-  if (*(int *)((char *)this + 0x3dc) != 0) {
+  if (this->field_0x3dc != 0) {
     pDVar1 = getDockingRequest(param_1);
     if ((pDVar1 == (DockingRequest *)0x0) || (*(int *)(pDVar1 + 8) != 0)) {
       return false;
@@ -752,7 +752,7 @@ bool SpaceStation::shipHasUndockingClearance(Ship * param_1)
 {
   DockingRequest *pDVar1;
   
-  if ((*(int *)((char *)this + 0x3dc) != 0) && (*(int *)(*(int *)((char *)this + 0x254) + 0x158) != 3)) {
+  if ((this->field_0x3dc != 0) && (*(int *)(*(int *)((char *)this + 0x254) + 0x158) != 3)) {
     pDVar1 = getDockingRequest(param_1);
     if ((pDVar1 == (DockingRequest *)0x0) || (*(int *)(pDVar1 + 8) != 2)) {
       return false;
@@ -770,12 +770,12 @@ DockingRequest * SpaceStation::getDockingRequest(Ship * param_1)
   uint uVar2;
   uint uVar3;
   
-  if (*(int *)((char *)this + 0x3dc) != 0) {
+  if (this->field_0x3dc != 0) {
     uVar2 = 0;
-    uVar3 = *(int *)((char *)this + 0x3c8) - *(int *)((char *)this + 0x3c4) >> 2;
+    uVar3 = (*(int *)&this->dockingRequestsEnd) - (*(int *)&this->dockingRequestsBegin) >> 2;
     if (uVar3 != 0) {
       do {
-        pDVar1 = *(DockingRequest **)(*(int *)((char *)this + 0x3c4) + uVar2 * 4);
+        pDVar1 = *(DockingRequest **)((*(int *)&this->dockingRequestsBegin) + uVar2 * 4);
         if (*(Ship **)pDVar1 == param_1) {
           return pDVar1;
         }
@@ -822,14 +822,14 @@ void SpaceStation::checkExistState()
   // [seh] local_10 = ExceptionList;
   // [cookie] uStack_28 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  iVar1 = *(int *)((char *)this + 0x424) - *(int *)((char *)this + 0x420) >> 0x1f;
-  if ((*(int *)((char *)this + 0x424) - *(int *)((char *)this + 0x420)) / 0x18 + iVar1 != iVar1) {
+  iVar1 = (*(int *)&this->existFlagsEnd) - (*(int *)&this->existFlagsBegin) >> 0x1f;
+  if (((*(int *)&this->existFlagsEnd) - (*(int *)&this->existFlagsBegin)) / 0x18 + iVar1 != iVar1) {
     uVar5 = 0;
     bVar2 = true;
     local_14 = 0;
     do {
       ghidra::str::ctor
-                (local_40,(std::string *)(local_14 + *(int *)((char *)this + 0x420)));
+                (local_40,(std::string *)(local_14 + (*(int *)&this->existFlagsBegin)));
       // [seh] local_8 = 0;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
@@ -839,7 +839,7 @@ void SpaceStation::checkExistState()
       }
       uVar5 = uVar5 + 1;
       local_14 = local_14 + 0x18;
-    } while (uVar5 < (uint)((*(int *)((char *)this + 0x424) - *(int *)((char *)this + 0x420)) / 0x18));
+    } while (uVar5 < (uint)(((*(int *)&this->existFlagsEnd) - (*(int *)&this->existFlagsBegin)) / 0x18));
     if (bVar2) {
       if (((char *)this)[0x168] == (byte)0x0) {
         // [seh] ExceptionList = local_10;
@@ -875,7 +875,7 @@ void SpaceStation::addAmount(int param_1)
 {
   int iVar1;
   
-  iVar1 = *(int *)((char *)this + 0x390);
+  iVar1 = (*(int *)&this->faction);
   if (iVar1 == 0) {
     debugPrint("ERROR","Tried to add owed amount to station with no faction.",this);
     return;
@@ -911,7 +911,7 @@ void SpaceStation::removeAmount(int param_1)
   // [seh] puStack_c = &DAT_005c42b8;
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
-  iVar1 = *(int *)((char *)this + 0x390);
+  iVar1 = (*(int *)&this->faction);
   if (iVar1 == 0) {
     pcVar8 = "Tried to remove owed amount to station with no faction.";
     pcVar7 = "ERROR";
@@ -923,12 +923,12 @@ void SpaceStation::removeAmount(int param_1)
     }
     // [seh] ExceptionList = &local_10;
     *(float *)(iVar1 + 0xd0) = *(float *)(iVar1 + 0xd0) - (float)param_1;
-    if (*(float *)(*(int *)((char *)this + 0x390) + 0xd0) != 0.0) {
+    if (*(float *)((*(int *)&this->faction) + 0xd0) != 0.0) {
       // [seh] ExceptionList = pvVar5;
       return;
     }
     pFVar3 = (*(Sector **)(g_gameData + 0xd8))->getMainFaction();
-    if (*(Faction **)((char *)this + 0x390) != pFVar3) {
+    if (this->faction != pFVar3) {
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -974,10 +974,10 @@ void SpaceStation::removeAmount(int param_1)
 int SpaceStation::getCurrentAmountOwed()
 
 {
-  if (*(int *)((char *)this + 0x390) == 0) {
+  if ((*(int *)&this->faction) == 0) {
     return 0;
   }
-  return (int)*(float *)(*(int *)((char *)this + 0x390) + 0xd0);
+  return (int)*(float *)((*(int *)&this->faction) + 0xd0);
 }
 
 
@@ -990,10 +990,10 @@ void SpaceStation::clearPassengers()
   uint uVar2;
   undefined4 *puVar3;
   
-  puVar3 = *(undefined4 **)((char *)this + 0x408);
+  puVar3 = *(undefined4 **)&this->passengersBegin;
   uVar2 = 0;
-  uVar1 = (uint)((int)*(undefined4 **)((char *)this + 0x40c) + (3 - (int)puVar3)) >> 2;
-  if (*(undefined4 **)((char *)this + 0x40c) < puVar3) {
+  uVar1 = (uint)((int)this->passengersEnd + (3 - (int)puVar3)) >> 2;
+  if (this->passengersEnd < puVar3) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -1007,7 +1007,7 @@ void SpaceStation::clearPassengers()
       puVar3 = puVar3 + 1;
     } while (uVar2 != uVar1);
   }
-  *(undefined4 *)((char *)this + 0x40c) = *(undefined4 *)((char *)this + 0x408);
+  this->passengersEnd = this->passengersBegin;
   return;
 }
 
@@ -1086,13 +1086,13 @@ void SpaceStation::populatePassengers()
           uStack_60 = 0x51c8f6;
           local_1c = pAVar6;
           debugPrint("WORLD","Passenger \'%s\' is waiting at %s.");
-          ppAVar1 = *(AnimationFrames ***)(pSVar3 + 0x40c);
-          if (*(AnimationFrames ***)(pSVar3 + 0x410) == ppAVar1) {
-            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pSVar3 + 0x408),ppAVar1,&local_1c);
+          ppAVar1 = (AnimationFrames **)(*(int *)&pSVar3->passengersEnd);
+          if (pSVar3->passengersCap == ppAVar1) {
+            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pSVar3->passengersBegin,ppAVar1,&local_1c);
           }
           else {
             *ppAVar1 = pAVar6;
-            *(int *)(pSVar3 + 0x40c) = *(int *)(pSVar3 + 0x40c) + 4;
+            (*(int *)&pSVar3->passengersEnd) = (*(int *)&pSVar3->passengersEnd) + 4;
           }
           uVar5 = uVar5 + 1;
         } while (uVar5 < (uint)((int)local_38 - (int)local_3c >> 2));
@@ -1145,14 +1145,14 @@ void SpaceStation::populatePassengers()
           local_1c = pAVar6;
           debugPrint("WORLD","Passenger \'%s\' is waiting at %s.");
           pcVar14 = (code *)PTR_rand_005cf2d4;
-          ppAVar1 = *(AnimationFrames ***)(pSVar3 + 0x40c);
-          if (*(AnimationFrames ***)(pSVar3 + 0x410) == ppAVar1) {
-            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pSVar3 + 0x408),ppAVar1,&local_28);
+          ppAVar1 = (AnimationFrames **)(*(int *)&pSVar3->passengersEnd);
+          if (pSVar3->passengersCap == ppAVar1) {
+            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pSVar3->passengersBegin,ppAVar1,&local_28);
             pcVar14 = (code *)PTR_rand_005cf2d4;
           }
           else {
             *ppAVar1 = local_18;
-            *(int *)(pSVar3 + 0x40c) = *(int *)(pSVar3 + 0x40c) + 4;
+            (*(int *)&pSVar3->passengersEnd) = (*(int *)&pSVar3->passengersEnd) + 4;
           }
         }
         pPVar11 = local_2c;
