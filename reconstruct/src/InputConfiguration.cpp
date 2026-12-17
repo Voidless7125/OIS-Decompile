@@ -512,7 +512,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x88;
   ghidra::str::ctor(abStack_94,"T");
   // [seh] local_8._0_1_ = 0x87;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x8f, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x8f, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527024;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -526,7 +526,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x8a;
   ghidra::str::ctor(abStack_94,"U");
   // [seh] local_8._0_1_ = 0x89;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x90, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x90, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x52707b;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -540,7 +540,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x8c;
   ghidra::str::ctor(abStack_94,"V");
   // [seh] local_8._0_1_ = 0x8b;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x91, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x91, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x5270d2;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -554,7 +554,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x8e;
   ghidra::str::ctor(abStack_94,"W");
   // [seh] local_8._0_1_ = 0x8d;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x92, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x92, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527129;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -568,7 +568,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x90;
   ghidra::str::ctor(abStack_94,"X");
   // [seh] local_8._0_1_ = 0x8f;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x93, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x93, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527180;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -582,7 +582,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x92;
   ghidra::str::ctor(abStack_94,"Y");
   // [seh] local_8._0_1_ = 0x91;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x94, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x94, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x5271d7;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -596,7 +596,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x94;
   ghidra::str::ctor(abStack_94,"Z");
   // [seh] local_8._0_1_ = 0x93;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x95, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x95, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x52722e;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -610,7 +610,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x96;
   ghidra::str::ctor(abStack_94,"1");
   // [seh] local_8._0_1_ = 0x95;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x4d, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x4d, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527282;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -624,7 +624,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x98;
   ghidra::str::ctor(abStack_94,"2");
   // [seh] local_8._0_1_ = 0x97;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x4e, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x4e, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x5272d6;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -638,7 +638,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x9a;
   ghidra::str::ctor(abStack_94,"3");
   // [seh] local_8._0_1_ = 0x99;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x4f, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x4f, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x52732a;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -652,7 +652,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x9c;
   ghidra::str::ctor(abStack_94,"4");
   // [seh] local_8._0_1_ = 0x9b;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x50, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x50, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x52737e;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -666,7 +666,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0x9e;
   ghidra::str::ctor(abStack_94,"5");
   // [seh] local_8._0_1_ = 0x9d;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x51, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x51, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x5273d2;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -680,7 +680,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xa0;
   ghidra::str::ctor(abStack_94,"6");
   // [seh] local_8._0_1_ = 0x9f;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x52, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x52, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527426;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -694,7 +694,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xa2;
   ghidra::str::ctor(abStack_94,"7");
   // [seh] local_8._0_1_ = 0xa1;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x53, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x53, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x52747a;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -708,7 +708,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xa4;
   ghidra::str::ctor(abStack_94,"8");
   // [seh] local_8._0_1_ = 0xa3;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x54, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x54, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x5274ce;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -722,7 +722,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xa6;
   ghidra::str::ctor(abStack_94,"9");
   // [seh] local_8._0_1_ = 0xa5;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x55, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x55, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527522;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -736,7 +736,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xa8;
   ghidra::str::ctor(abStack_94,"0");
   // [seh] local_8._0_1_ = 0xa7;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x4c, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x4c, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527576;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -750,7 +750,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xaa;
   ghidra::str::ctor(abStack_94,"F1");
   // [seh] local_8._0_1_ = 0xa9;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x2f, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x2f, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x5275ca;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -764,7 +764,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xac;
   ghidra::str::ctor(abStack_94,"F2");
   // [seh] local_8._0_1_ = 0xab;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x30, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x30, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x52761e;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -778,7 +778,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xae;
   ghidra::str::ctor(abStack_94,"F3");
   // [seh] local_8._0_1_ = 0xad;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x31, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x31, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527672;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -792,7 +792,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xb0;
   ghidra::str::ctor(abStack_94,"F4");
   // [seh] local_8._0_1_ = 0xaf;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x32, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x32, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x5276c6;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -806,7 +806,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xb2;
   ghidra::str::ctor(abStack_94,"F5");
   // [seh] local_8._0_1_ = 0xb1;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x33, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x33, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x52771a;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -820,7 +820,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xb4;
   ghidra::str::ctor(abStack_94,"F6");
   // [seh] local_8._0_1_ = 0xb3;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x34, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x34, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x52776e;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -834,7 +834,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xb6;
   ghidra::str::ctor(abStack_94,"F7");
   // [seh] local_8._0_1_ = 0xb5;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x35, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x35, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x5277c2;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -848,7 +848,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xb8;
   ghidra::str::ctor(abStack_94,"F8");
   // [seh] local_8._0_1_ = 0xb7;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x36, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x36, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527816;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -862,7 +862,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xba;
   ghidra::str::ctor(abStack_94,"F9");
   // [seh] local_8._0_1_ = 0xb9;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x37, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x37, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x52786a;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -876,7 +876,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xbc;
   ghidra::str::ctor(abStack_94,"F10");
   // [seh] local_8._0_1_ = 0xbb;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x38, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x38, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x5278be;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -890,7 +890,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xbe;
   ghidra::str::ctor(abStack_94,"F12");
   // [seh] local_8._0_1_ = 0xbd;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x39, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x39, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527912;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -904,7 +904,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xc0;
   ghidra::str::ctor(abStack_94,"F12");
   // [seh] local_8._0_1_ = 0xbf;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x3a, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x3a, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527966;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -918,7 +918,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xc2;
   ghidra::str::ctor(abStack_94,",");
   // [seh] local_8._0_1_ = 0xc1;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x48, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x48, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x5279ba;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -932,7 +932,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xc4;
   ghidra::str::ctor(abStack_94,".");
   // [seh] local_8._0_1_ = 0xc3;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x4a, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x4a, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527a0e;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -946,7 +946,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xc6;
   ghidra::str::ctor(abStack_94,"`a3");
   // [seh] local_8._0_1_ = 0xc5;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x1a, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x1a, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527a62;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -960,7 +960,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 200;
   ghidra::str::ctor(abStack_94,"`a4");
   // [seh] local_8._0_1_ = 199;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x1b, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x1b, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527ab6;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -974,7 +974,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xca;
   ghidra::str::ctor(abStack_94,"`a1");
   // [seh] local_8._0_1_ = 0xc9;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x1c, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x1c, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527b0a;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -988,7 +988,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xcc;
   ghidra::str::ctor(abStack_94,"`a2");
   // [seh] local_8._0_1_ = 0xcb;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x1d, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x1d, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527b5e;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1002,7 +1002,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xce;
   ghidra::str::ctor(abStack_94,";");
   // [seh] local_8._0_1_ = 0xcd;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x57, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x57, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527bb2;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1016,7 +1016,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xd0;
   ghidra::str::ctor(abStack_94,"\'");
   // [seh] local_8._0_1_ = 0xcf;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x43, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x43, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527c06;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1030,7 +1030,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xd2;
   ghidra::str::ctor(abStack_94,"[");
   // [seh] local_8._0_1_ = 0xd1;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x77, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x77, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527c5a;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1044,7 +1044,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xd4;
   ghidra::str::ctor(abStack_94,"]");
   // [seh] local_8._0_1_ = 0xd3;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x79, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x79, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527cae;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1058,7 +1058,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xd6;
   ghidra::str::ctor(abStack_94,"[");
   // [seh] local_8._0_1_ = 0xd5;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x77, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x77, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527d02;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1072,7 +1072,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xd8;
   ghidra::str::ctor(abStack_94,"\\");
   // [seh] local_8._0_1_ = 0xd7;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x78, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x78, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527d56;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1086,7 +1086,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xda;
   ghidra::str::ctor(abStack_94,"/");
   // [seh] local_8._0_1_ = 0xd9;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x4b, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x4b, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527daa;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1100,7 +1100,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xdc;
   ghidra::str::ctor(abStack_94,"-");
   // [seh] local_8._0_1_ = 0xdb;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x49, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x49, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527dfe;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1114,7 +1114,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xde;
   ghidra::str::ctor(abStack_94,"=");
   // [seh] local_8._0_1_ = 0xdd;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x59, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x59, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527e52;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1128,7 +1128,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xe0;
   ghidra::str::ctor(abStack_94,"~");
   // [seh] local_8._0_1_ = 0xdf;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(0x7b, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)0x7b, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527ea6;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1142,7 +1142,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xe2;
   ghidra::str::ctor(abStack_94,"TAB");
   // [seh] local_8._0_1_ = 0xe1;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(8, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)8, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527efa;
   ghidra::lib::vector__push_back(this_01,&local_14);
@@ -1156,7 +1156,7 @@ InputConfiguration::InputConfiguration()
   // [seh] local_8._0_1_ = 0xe4;
   ghidra::str::ctor(abStack_94,"BACK");
   // [seh] local_8._0_1_ = 0xe3;
-  local_14 = (UIText *)new ((void *)(pKVar2)) Key(7, abStack_94[0], abStack_7c[0]);
+  local_14 = (UIText *)new ((void *)(pKVar2)) Key((KeyCode)7, abStack_94[0], abStack_7c[0]);
   // [seh] local_8._0_1_ = 1;
   uStack_6c = 0x527f4e;
   ghidra::lib::vector__push_back(this_01,&local_14);
