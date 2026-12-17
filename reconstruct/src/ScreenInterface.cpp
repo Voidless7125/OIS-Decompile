@@ -805,10 +805,10 @@ LAB_00556916:
         }
         pRVar11 = *(RoomObject **)(*(int *)(*(int *)((char *)pPVar8 + 0x350) + 0xc) + 0x54);
         iVar7 = *(int *)(pRVar11 + iVar18 * 4 + 0x624);
-        iVar1 = *(int *)(pRVar11 + *(int *)(pRVar11 + 0x388) * 4 + 0x624);
+        iVar1 = *(int *)((char *)pRVar11 + *(int *)((char *)pRVar11 + 0x388) * 4 + 0x624);
         *(undefined4 *)(iVar7 + 0x168) = *(undefined4 *)(iVar1 + 0x168);
         *(undefined4 *)(iVar7 + 0x16c) = *(undefined4 *)(iVar1 + 0x16c);
-        *(int *)(pRVar11 + 0x388) = iVar18;
+        *(int *)((char *)pRVar11 + 0x388) = iVar18;
         (pRVar11)->resetScreen(SUB41(pRVar11,0));
         iVar7 = *(int *)((char *)pPVar8 + 0x3a0);
         if ((iVar7 == 0) || (pPVar8->tabletVisible == (byte)0x0)) {
@@ -891,19 +891,19 @@ LAB_00556d82:
                  (pRVar11 = (*(Room **)((char *)pPVar8 + 0x2d4))->getObjectForScreenID(iVar7),
                  pRVar11 == (RoomObject *)0x0)) goto LAB_00556daf;
             }
-            iVar7 = (*(int *)(pRVar11 + 0x398) - *(int *)(pRVar11 + 0x394)) / 0x50;
+            iVar7 = (*(int *)((char *)pRVar11 + 0x398) - *(int *)((char *)pRVar11 + 0x394)) / 0x50;
             if ((*(char *)(*(int *)(pRVar11 + 0x394) + -0x4b + iVar7 * 0x50) != '\0') &&
-               (iVar18 = *(int *)(pRVar11 + 0x388), iVar18 != iVar7 + -1)) {
-              *(undefined2 *)(pRVar11 + 0x3a4) = 1;
+               (iVar18 = *(int *)((char *)pRVar11 + 0x388), iVar18 != iVar7 + -1)) {
+              *(undefined2 *)((char *)pRVar11 + 0x3a4) = 1;
               iVar7 = 0;
               if (*(char *)(*(int *)(pRVar11 + 0x394) + 5 + iVar18 * 0x50) == '\0') {
                 iVar7 = iVar18;
               }
-              *(int *)(pRVar11 + 0x3a0) = iVar7;
-              *(int *)(pRVar11 + 0x388) =
-                   (*(int *)(pRVar11 + 0x398) - *(int *)(pRVar11 + 0x394)) / 0x50 + -1;
+              *(int *)((char *)pRVar11 + 0x3a0) = iVar7;
+              *(int *)((char *)pRVar11 + 0x388) =
+                   (*(int *)((char *)pRVar11 + 0x398) - *(int *)((char *)pRVar11 + 0x394)) / 0x50 + -1;
               RoomObject::resetScreen
-                        (pRVar11,SUB41(*(int *)(pRVar11 + 0x398) - *(int *)(pRVar11 + 0x394),0));
+                        (pRVar11,SUB41(*(int *)((char *)pRVar11 + 0x398) - *(int *)((char *)pRVar11 + 0x394),0));
               (pPVar8)->switchToConsoleID(*(int *)((char *)pPVar8 + 0x348));
               SVar20 = 8;
               goto LAB_00556d98;
@@ -919,10 +919,10 @@ LAB_00556d82:
               if (iVar7 == -1) goto LAB_00556daf;
               pRVar11 = (*(Room **)((char *)pPVar8 + 0x2d4))->getObject(iVar7);
             }
-            iVar7 = *(int *)(pRVar11 + 0x3a0);
-            if (*(int *)(pRVar11 + 0x388) != iVar7) {
-              *(int *)(pRVar11 + 0x388) = iVar7;
-              *(undefined2 *)(pRVar11 + 0x3a4) = 0;
+            iVar7 = *(int *)((char *)pRVar11 + 0x3a0);
+            if (*(int *)((char *)pRVar11 + 0x388) != iVar7) {
+              *(int *)((char *)pRVar11 + 0x388) = iVar7;
+              *(undefined2 *)((char *)pRVar11 + 0x3a4) = 0;
               goto LAB_00556d82;
             }
           }
@@ -1560,10 +1560,10 @@ LAB_00557f34:
           cVar5 = (**(code **)(*(*(int **)&this_->selectedModule) + 0x14))();
           if (cVar5 == '\0') {
             this_01 = this_->selectedModule;
-            if (this_01[99] == (byte)0x0) {
+            if (((byte *)this_01)[99] == (byte)0x0) {
               pfVar9 = (float *)0x3;
             }
-            else if (this_01[0x2c] == (byte)0x0) {
+            else if (((byte *)this_01)[0x2c] == (byte)0x0) {
               pfVar9 = (float *)0x2;
             }
             else {
