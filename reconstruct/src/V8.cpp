@@ -3,6 +3,12 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?readLengthString@SaveHandler@@SA?AV?$basic_string@...@@PAU_iobuf@@@Z returns
+// std::string by value.  Ghidra call sites use the hidden sret pointer as word*/EmailInstance*
+// and steal the 24-byte string object fields, so keep the returned string in a scratch object.
+static word *V8_rls(_iobuf *p) { static std::string s; s = SaveHandler::readLengthString(p); return (word *)&s; }
+static EmailInstance *V8_rlsEmail(_iobuf *p) { return (EmailInstance *)V8_rls(p); }
+
 
 // Ghidra: void __cdecl V8::loadStats(_iobuf *param_1)
 void V8::loadStats(_iobuf * param_1)
@@ -169,7 +175,7 @@ Bounty * V8::readBounty(_iobuf * param_1)
   *(undefined4 *)((int)_DstBuf + 0x44) = 0;
   *(undefined4 *)((int)_DstBuf + 0x48) = 0xf;
   *this_ = (word)0x0;
-  pwVar5 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar5 = V8_rls(p_Var12);
   if (pwVar6 != pwVar5) {
     // [mislabelled-dtor] word::~word(pwVar6);
     uVar7 = *(undefined4 *)(pwVar5 + 4);
@@ -197,7 +203,7 @@ Bounty * V8::readBounty(_iobuf * param_1)
     }
     operator_delete(pvVar10,pnVar11);
   }
-  pwVar6 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar6 = V8_rls(p_Var12);
   if (pwVar9 != pwVar6) {
     // [mislabelled-dtor] word::~word(pwVar9);
     uVar7 = *(undefined4 *)(pwVar6 + 4);
@@ -225,7 +231,7 @@ Bounty * V8::readBounty(_iobuf * param_1)
     }
     operator_delete(pvVar10,pnVar11);
   }
-  pwVar6 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar6 = V8_rls(p_Var12);
   if (this_ != pwVar6) {
     // [mislabelled-dtor] word::~word(this_);
     uVar7 = *(undefined4 *)(pwVar6 + 4);
@@ -260,7 +266,7 @@ Bounty * V8::readBounty(_iobuf * param_1)
   uVar7 = (undefined4)(new ((void *)(this_00)) BountyClass());
   local_14 = 0xffffffff;
   *(undefined4 *)((int)_DstBuf + 0x4c) = uVar7;
-  pwVar6 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar6 = V8_rls(p_Var12);
   iVar1 = *(int *)((int)_DstBuf + 0x4c);
   pwVar9 = (word *)(iVar1 + 0x24);
   if (pwVar9 != pwVar6) {
@@ -290,7 +296,7 @@ Bounty * V8::readBounty(_iobuf * param_1)
     }
     operator_delete(pvVar10,pnVar11);
   }
-  pwVar6 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar6 = V8_rls(p_Var12);
   iVar1 = *(int *)((int)_DstBuf + 0x4c);
   pwVar9 = (word *)(iVar1 + 0x3c);
   if (pwVar9 != pwVar6) {
@@ -320,7 +326,7 @@ Bounty * V8::readBounty(_iobuf * param_1)
     }
     operator_delete(pvVar10,pnVar11);
   }
-  pwVar6 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar6 = V8_rls(p_Var12);
   iVar1 = *(int *)((int)_DstBuf + 0x4c);
   pwVar9 = (word *)(iVar1 + 0x54);
   if (pwVar9 != pwVar6) {
@@ -429,7 +435,7 @@ Contract * V8::readContract(_iobuf * param_1)
   *(ContractClass **)(puVar6 + 0x54) = pCVar7;
   fread(puVar6 + 0x18,4,1,in_ECX);
   fread(puVar6 + 0x1c,4,1,in_ECX);
-  pwVar8 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar8 = V8_rls(p_Var5);
   if ((word *)(puVar6 + 0x20) != pwVar8) {
     // [mislabelled-dtor] word::~word((word *)(puVar6 + 0x20));
     uVar2 = *(undefined4 *)(pwVar8 + 4);
@@ -457,7 +463,7 @@ Contract * V8::readContract(_iobuf * param_1)
     }
     operator_delete(pvVar12,pnVar13);
   }
-  pwVar8 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar8 = V8_rls(p_Var5);
   if (pwVar10 != pwVar8) {
     // [mislabelled-dtor] word::~word(pwVar10);
     uVar2 = *(undefined4 *)(pwVar8 + 4);
@@ -505,7 +511,7 @@ Contract * V8::readContract(_iobuf * param_1)
   fread((void *)(*(int *)(puVar6 + 0x58) + 0x24),4,1,in_ECX);
   fread((void *)(*(int *)(puVar6 + 0x58) + 0x28),4,1,in_ECX);
   fread((void *)(*(int *)(puVar6 + 0x58) + 0x2c),4,1,in_ECX);
-  pwVar8 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar8 = V8_rls(p_Var5);
   pwVar10 = *(word **)(puVar6 + 0x58);
   if (pwVar10 != pwVar8) {
     // [mislabelled-dtor] word::~word(pwVar10);
@@ -534,7 +540,7 @@ Contract * V8::readContract(_iobuf * param_1)
     }
     operator_delete(pvVar12,pnVar13);
   }
-  pwVar10 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar10 = V8_rls(p_Var5);
   iVar1 = *(int *)(puVar6 + 0x58);
   pwVar8 = (word *)(iVar1 + 0x30);
   if (pwVar8 != pwVar10) {
@@ -644,7 +650,7 @@ void V8::loadSpaceStationStates(_iobuf * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+      pwVar4 = V8_rls(p_Var3);
       if ((word *)&local_3c != pwVar4) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
         local_3c = *(void **)pwVar4;
@@ -861,7 +867,7 @@ void V8::loadEmails(_iobuf * param_1)
       _DstBuf = (AnimationFrames *)new ((void *)(local_60)) EmailInstance();
       local_70 = _DstBuf;
       fread(_DstBuf,4,1,in_ECX);
-      local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
+      local_60 = V8_rlsEmail(p_Var6);
       if ((word *)(_DstBuf + 4) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 4));
         uVar3 = *(undefined4 *)((char *)local_60 + 4);
@@ -886,7 +892,7 @@ void V8::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar12,pnVar13);
       }
-      local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
+      local_60 = V8_rlsEmail(p_Var6);
       if ((word *)(_DstBuf + 0x68) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x68));
         uVar3 = *(undefined4 *)((char *)local_60 + 4);
@@ -911,7 +917,7 @@ void V8::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar12,pnVar13);
       }
-      local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
+      local_60 = V8_rlsEmail(p_Var6);
       this_00 = (word *)(_DstBuf + 0x1c);
       if (this_00 != (word *)local_60) {
         // [mislabelled-dtor] word::~word(this_00);
@@ -945,7 +951,7 @@ void V8::loadEmails(_iobuf * param_1)
                   ((std::string *)(_DstBuf + 0x4c),(char *)this_00,*(uint *)(_DstBuf + 0x2c));
       }
       in_ECX = local_6c;
-      local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
+      local_60 = V8_rlsEmail(p_Var6);
       if ((word *)(_DstBuf + 0x34) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x34));
         uVar3 = *(undefined4 *)((char *)local_60 + 4);
@@ -970,7 +976,7 @@ void V8::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar12,pnVar13);
       }
-      local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
+      local_60 = V8_rlsEmail(p_Var6);
       if ((word *)(_DstBuf + 0x80) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x80));
         uVar3 = *(undefined4 *)((char *)local_60 + 4);

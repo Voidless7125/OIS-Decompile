@@ -9477,27 +9477,27 @@ void Ship::getNextWaypointLocation()
 }
 
 
-// Ghidra: void __thiscall Ship::getFinalWaypointLocation(Ship *this)
-void Ship::getFinalWaypointLocation()
+// PDB: ?getFinalWaypointLocation@Ship@@QAE?AVVec2@cocos2d@@XZ
+//    = cocos2d::Vec2 __thiscall Ship::getFinalWaypointLocation()  (by-value sret return)
+// Decompile C Ship.c:9422+: writes the Vec2 through the hidden sret pointer; empty vector -> (-9999,-9999).
+Vec2 Ship::getFinalWaypointLocation()
 
 {
-  undefined4 uVar1;
   int iVar2;
   int iVar3;
-  undefined4 *in_stack_00000004;
+  Vec2 result;
   
   iVar2 = (*(int *)&this->vector1Begin);
   iVar3 = (*(int *)&this->vector1End) - iVar2 >> 5;
   if (iVar3 != 0) {
     iVar3 = iVar3 * 0x20;
-    uVar1 = *(undefined4 *)(iVar3 + -0x14 + iVar2);
-    *in_stack_00000004 = *(undefined4 *)(iVar3 + -0x18 + iVar2);
-    in_stack_00000004[1] = uVar1;
-    return;
+    result.x = *(float *)(iVar3 + -0x18 + iVar2);
+    result.y = *(float *)(iVar3 + -0x14 + iVar2);
+    return result;
   }
-  *in_stack_00000004 = 0xc61c3c00;
-  in_stack_00000004[1] = 0xc61c3c00;
-  return;
+  result.x = -9999.0f;
+  result.y = -9999.0f;
+  return result;
 }
 
 

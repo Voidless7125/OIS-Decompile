@@ -66,7 +66,9 @@ public:
     void setStartBonus(int param_1);
     void setStartLocation(int param_1);
     void reportSmuggler();
-    void reportPirate(undefined4 param_1, void * param_2);
+    // PDB: ?reportPirate@GameLogic@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+    //    = void __thiscall GameLogic::reportPirate(std::string)  (by value; int overload separate)
+    void reportPirate(std::string param_1);
     void reportPirate(int param_1);
     void getCurrentLocalServers();
     void setLocalServer(char * param_2);

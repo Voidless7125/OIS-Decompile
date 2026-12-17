@@ -146,8 +146,11 @@ LAB_0051aa78:
 }
 
 
-// Ghidra: void __thiscall ShipClass::hullStrengthForSection(ShipClass *this,HullLocation param_1)
-void ShipClass::hullStrengthForSection(HullLocation param_1)
+// PDB: ?hullStrengthForSection@ShipClass@@QAE?AUHullStrength@@W4HullLocation@EHullLocation@@@Z
+//    = HullStrength __thiscall ShipClass::hullStrengthForSection(enum EHullLocation::HullLocation)
+// Decompile C ShipClass.c: writes the 12-byte HullStrength through the hidden sret pointer
+// (Ghidra's param_1) after matching the HullLocation argument (its in_stack_00000008).
+HullStrength ShipClass::hullStrengthForSection(HullLocation param_1)
 
 {
   int *piVar1;
@@ -155,7 +158,7 @@ void ShipClass::hullStrengthForSection(HullLocation param_1)
   int *piVar3;
   int iVar4;
   uint uVar5;
-  int in_stack_00000008;
+  char storage[12] = {0};  // [pdb-sret] HullStrength is 12 bytes in the vectors (placeholder is 1 byte)
   
   piVar1 = *(int **)&this->hullStrengthBegin;
   uVar5 = 0;
@@ -164,20 +167,20 @@ void ShipClass::hullStrengthForSection(HullLocation param_1)
   piVar3 = piVar1;
   if (iVar4 != iVar2) {
     do {
-      if (*piVar3 == in_stack_00000008) {
+      if (*piVar3 == *(int *)&param_1) {
         iVar2 = piVar1[uVar5 * 3 + 2];
-        *(undefined8 *)(*(undefined4 *)&param_1) = *(undefined8 *)(piVar1 + uVar5 * 3);
-        *(int *)(*(undefined4 *)&param_1 + 8) = iVar2;
-        return;
+        *(undefined8 *)(storage) = *(undefined8 *)(piVar1 + uVar5 * 3);
+        *(int *)(storage + 8) = iVar2;
+        return *(HullStrength *)storage;
       }
       uVar5 = uVar5 + 1;
       piVar3 = piVar3 + 3;
     } while (uVar5 < (uint)(iVar4 - iVar2));
   }
   iVar2 = piVar1[2];
-  *(undefined8 *)(*(undefined4 *)&param_1) = *(undefined8 *)piVar1;
-  *(int *)(*(undefined4 *)&param_1 + 8) = iVar2;
-  return;
+  *(undefined8 *)(storage) = *(undefined8 *)piVar1;
+  *(int *)(storage + 8) = iVar2;
+  return *(HullStrength *)storage;
 }
 
 

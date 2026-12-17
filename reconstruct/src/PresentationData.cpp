@@ -322,136 +322,137 @@ bool PresentationData::isLocalCommand(int param_1)
 }
 
 
-// Ghidra: void __cdecl PresentationData::getShipCommandFunction(int param_1)
-void PresentationData::getShipCommandFunction(int param_1)
+// PDB: ?getShipCommandFunction@PresentationData@@YA?AV?$function@$$A6A_NPAVShip@@NNN@Z@std@@H@Z
+//    = returns std::function<bool(Ship*,double,double,double)> by value (sret in ECX; int in EDX)
+ghidra::lib::function_t * PresentationData::getShipCommandFunction(int param_1)
 
 {
-  undefined4 *in_ECX;
-  undefined4 in_EDX;
+  undefined4 *in_ECX = (undefined4 *)operator_new(0x28);  // [pdb-sret] hidden return storage (MSVC std::function 0x28 bytes)
+  undefined4 in_EDX = (undefined4)param_1;
   
   switch(in_EDX) {
   case 1:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)PresentationInterface::doToggleRoomObject;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   default:
     in_ECX[9] = 0;
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 8:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)doMoveMapLeft;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 9:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)doMoveMapRight;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 10:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)doMoveMapUp;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xb:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)doMoveMapDown;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)doMapZoomIn;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)doMapZoomOut;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xe:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)doRecenterMapOnShip;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x24:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doToggleMapMode;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xbd:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doNextTrack;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xbe:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doPrevTrack;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xbf:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doPauseTrack;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc0:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doResumeTrack;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc4:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doRoomLeft;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc5:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doRoomRight;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 200:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doTimeSlower;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc9:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doTimeFaster;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xcf:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doSwitchToMenu;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd0:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doConnectToServer;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd1:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doDisconnectFromServer;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd2:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doSendChatMessage;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd3:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doAlterServerSetting;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd4:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doSendServerCommand;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd6:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 1) = (code *)ShipInterface::doSendReadyCommand;
     in_ECX[9] = (undefined4)(in_ECX);
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   }
 }

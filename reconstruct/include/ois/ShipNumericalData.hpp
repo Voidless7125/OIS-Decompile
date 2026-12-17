@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include "ois/ghidra_lib_stubs.hpp"
 
 // M2 batch 3 (wt-1): stateless helper class, sizeof(ShipNumericalData) == 1.
 //
@@ -20,7 +21,9 @@
 // members are declared here and ShipNumericalData.cpp needs no rewrite.
 class ShipNumericalData {
 public:
-    static void getDataFunction(ShipDataType param_1);
+    // PDB: ?getDataFunction@ShipNumericalData@@YA?AV?$function@$$A6ANPAVShip@@H@Z@std@@W4ShipDataType@EShipDataType@@@Z
+    //    = std::function<double(Ship*,int)> by value (sret); returns the sret storage pointer here
+    static ghidra::lib::function_t * getDataFunction(ShipDataType param_1);
     static double getPowerFlow(Ship * param_1, int param_2);
     static double getPowerFlowPercent(Ship * param_1, int param_2);
     static double getPowerLevel(Ship * param_1, int param_2);

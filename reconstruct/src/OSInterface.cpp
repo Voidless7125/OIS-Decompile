@@ -543,22 +543,12 @@ LAB_00591259:
 }
 
 
-// Ghidra: void __cdecl OSInterface::getCorrectedWorldPosition(void)
-void OSInterface::getCorrectedWorldPosition()
+// PDB: ?getCorrectedWorldPosition@OSInterface@@SA?AVVec3@cocos2d@@V23@@Z
+//    = static cocos2d::Vec3 __cdecl OSInterface::getCorrectedWorldPosition(cocos2d::Vec3)
+// Disasm 0x591290-0x5912d8: loads float renderScale (0x6570a8), calls Vec3::operator*(float)
+// on the by-value Vec3 argument (this=&arg; sret + float pushed) and returns the result.
+cocos2d::Vec3 OSInterface::getCorrectedWorldPosition(cocos2d::Vec3 param_1)
 
 {
-  char stack0x00000004[1] = {0};  // [pseudo] address of an unnamed stack slot
-  float in_ECX;
-  // [seh] void *local_10;
-  // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
-  
-  // [seh] puStack_c = &DAT_005ccb89;
-  // [seh] local_10 = ExceptionList;
-  // [seh] ExceptionList = &local_10;
-  // [seh] local_8 = 0;
-  ((Vec3 *)&stack0x00000004)->operator*(in_ECX);
-  ((Vec3 *)&stack0x00000004)->~Vec3();
-  // [seh] ExceptionList = local_10;
-  return;
+  return param_1.operator*(OSInterface::renderScale);
 }

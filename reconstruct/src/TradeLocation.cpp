@@ -1708,8 +1708,9 @@ LAB_0049dccc:
 }
 
 
-// Ghidra: void __thiscall TradeLocation::getCurrentTradeSummary(TradeLocation *this)
-void TradeLocation::getCurrentTradeSummary()
+// PDB: ?getCurrentTradeSummary@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+//    = std::string __thiscall TradeLocation::getCurrentTradeSummary()  (by-value sret return)
+std::string TradeLocation::getCurrentTradeSummary()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1729,7 +1730,8 @@ void TradeLocation::getCurrentTradeSummary()
   nothrow_t *pnVar14;
   uint uVar15;
   undefined4 uVar16;
-  std::string *in_stack_00000004;
+  std::string result;
+  std::string *in_stack_00000004 = &result;
   void *local_30 [5];
   uint local_1c;
   uint local_18;
@@ -1741,9 +1743,6 @@ void TradeLocation::getCurrentTradeSummary()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_18 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
-  *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
-  *in_stack_00000004 = (std::string)0x0;
   // [seh] local_8 = 0;
   bVar3 = true;
   ghidra::str::append(in_stack_00000004,"`%Available:\n\n",0xe);
@@ -1753,7 +1752,7 @@ joined_r0x0049dd7a:
   if (piVar12 == piVar1) {
     // [seh] ExceptionList = local_10;
     // [cookie] __security_check_cookie(local_18 ^ (uint)&stack0xfffffffc);
-    return;
+  return result;
   }
   piVar2 = (int *)*piVar12;
   uVar8 = 0;
@@ -1973,8 +1972,9 @@ LAB_0049e01d:
 }
 
 
-// Ghidra: void __thiscall TradeLocation::getCurrentContractSummary(TradeLocation *this)
-void TradeLocation::getCurrentContractSummary()
+// PDB: ?getCurrentContractSummary@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+//    = std::string __thiscall TradeLocation::getCurrentContractSummary()  (by-value sret return)
+std::string TradeLocation::getCurrentContractSummary()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1992,7 +1992,8 @@ void TradeLocation::getCurrentContractSummary()
   void *pvVar11;
   nothrow_t *pnVar12;
   int *piVar13;
-  std::string *in_stack_00000004;
+  std::string result;
+  std::string *in_stack_00000004 = &result;
   void *local_60 [5];
   uint local_4c;
   void *local_48 [4];
@@ -2010,9 +2011,6 @@ void TradeLocation::getCurrentContractSummary()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_18 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
-  *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
-  *in_stack_00000004 = (std::string)0x0;
   // [seh] local_8._0_1_ = 0;
   // [seh] local_8._1_3_ = 0;
   bVar3 = false;
@@ -2028,7 +2026,7 @@ void TradeLocation::getCurrentContractSummary()
     if (piVar13 == piVar9) {
       // [seh] ExceptionList = local_10;
       // [cookie] __security_check_cookie(local_18 ^ (uint)&stack0xfffffffc);
-      return;
+  return result;
     }
     iVar1 = *piVar13;
     if (!bVar2) {
@@ -2119,8 +2117,9 @@ LAB_0049e40b:
 }
 
 
-// Ghidra: void __thiscall TradeLocation::getCurrentPassengerSummary(TradeLocation *this)
-void TradeLocation::getCurrentPassengerSummary()
+// PDB: ?getCurrentPassengerSummary@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+//    = std::string __thiscall TradeLocation::getCurrentPassengerSummary()  (by-value sret return)
+std::string TradeLocation::getCurrentPassengerSummary()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -2135,7 +2134,8 @@ void TradeLocation::getCurrentPassengerSummary()
   int *piVar8;
   nothrow_t *pnVar9;
   int *piVar10;
-  std::string *in_stack_00000004;
+  std::string result;
+  std::string *in_stack_00000004 = &result;
   void *local_48 [5];
   uint local_34;
   void *local_30 [4];
@@ -2153,9 +2153,6 @@ void TradeLocation::getCurrentPassengerSummary()
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff78,(std::string *)this);
   pSVar4 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff78));
-  *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
-  *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
-  *in_stack_00000004 = (std::string)0x0;
   // [seh] local_8 = 0;
   bVar3 = false;
   piVar8 = *(int **)((char *)pSVar4 + 0x40c);
@@ -2169,7 +2166,7 @@ void TradeLocation::getCurrentPassengerSummary()
     if (piVar10 == piVar8) {
       // [seh] ExceptionList = local_10;
       // [cookie] __security_check_cookie(local_18 ^ (uint)&stack0xfffffffc);
-      return;
+  return result;
     }
     iVar1 = *piVar10;
     if (!bVar2) {

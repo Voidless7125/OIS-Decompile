@@ -950,7 +950,7 @@ LAB_0055b9a4:
                (PresentationInterface *)new ((void *)(this_01)) PresentationInterface();
         }
         // [seh] local_8._0_1_ = 2;
-        (Singleton<PresentationInterface>::instance)->giveEmoteToCharacter();
+        (Singleton<PresentationInterface>::instance)->giveEmoteToCharacter(*(std::string *)(&local_c8), abStack_e0[0]);  // [pdb-sig] two by-value strings per Decompile C TabletManager.c:945-953
         pbVar2 = (*(std::string **)((char *)&this->emoteLines + 0x4));
         if ((*(std::string **)((char *)&this->emoteLines + 0x8)) == pbVar2) {
           ghidra::lib::vector___Emplace_reallocate

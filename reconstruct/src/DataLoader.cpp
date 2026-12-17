@@ -31250,8 +31250,8 @@ LAB_004651c0:
         if (local_40 != (int *)0x0) {
           (**(code **)(*local_40 + 0x10))();
         }
-        iVar12 = PresentationData::getShipCommandFunction((int)pcVar3);
-        iVar12 = *(int *)(iVar12 + 0x24);
+        // [pdb-ret] PresentationData::getShipCommandFunction returns function_t* (std::function sret storage ptr)
+        iVar12 = *(int *)((char *)PresentationData::getShipCommandFunction((int)pcVar3) + 0x24);
         // [seh] local_8._0_1_ = 10;
         if (local_40 != (int *)0x0) {
           (**(code **)(*local_40 + 0x10))();

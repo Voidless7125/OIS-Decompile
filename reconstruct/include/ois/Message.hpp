@@ -23,7 +23,9 @@ public:
     std::string field_0x4c;                    // +0x04c  embedded std::string (buffer +0x4c, size +0x5c, cap +0x60): copy-constructed from third stack string arg (:42-43)
 
     // ---- methods (signatures unchanged from the Ghidra export) -----------------
-    Message(undefined4 param_1, void * param_3);
+    // PDB: ??0Message@@QAE@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@000@Z
+    //    = Message(int, std::string by value, std::string, std::string, std::string)
+    Message(int param_1, std::string param_2, std::string param_3, std::string param_4, std::string param_5);
     Message() {}
 
 };

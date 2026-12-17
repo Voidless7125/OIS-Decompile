@@ -3,6 +3,12 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?readLengthString@SaveHandler@@SA?AV?$basic_string@...@@PAU_iobuf@@@Z returns
+// std::string by value.  Ghidra call sites use the hidden sret pointer as EmailInstance* and
+// steal the 24-byte string object fields, so keep the returned string in a scratch object.
+static word *V7_rls(_iobuf *p) { static std::string s; s = SaveHandler::readLengthString(p); return (word *)&s; }
+static EmailInstance *V7_rlsEmail(_iobuf *p) { return (EmailInstance *)V7_rls(p); }
+
 
 // Ghidra: void __cdecl V7::loadFlags(_iobuf *param_1)
 void V7::loadFlags(_iobuf * param_1)
@@ -556,7 +562,7 @@ void V7::loadEmails(_iobuf * param_1)
       _DstBuf = (AnimationFrames *)new ((void *)(local_60)) EmailInstance();
       local_70 = _DstBuf;
       fread(_DstBuf,4,1,in_ECX);
-      local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
+      local_60 = V7_rlsEmail(p_Var6);
       if ((word *)(_DstBuf + 4) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 4));
         uVar3 = *(undefined4 *)((char *)local_60 + 4);
@@ -581,7 +587,7 @@ void V7::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar12,pnVar13);
       }
-      local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
+      local_60 = V7_rlsEmail(p_Var6);
       if ((word *)(_DstBuf + 0x68) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x68));
         uVar3 = *(undefined4 *)((char *)local_60 + 4);
@@ -606,7 +612,7 @@ void V7::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar12,pnVar13);
       }
-      local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
+      local_60 = V7_rlsEmail(p_Var6);
       this_00 = (word *)(_DstBuf + 0x1c);
       if (this_00 != (word *)local_60) {
         // [mislabelled-dtor] word::~word(this_00);
@@ -640,7 +646,7 @@ void V7::loadEmails(_iobuf * param_1)
                   ((std::string *)(_DstBuf + 0x4c),(char *)this_00,*(uint *)(_DstBuf + 0x2c));
       }
       in_ECX = local_6c;
-      local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
+      local_60 = V7_rlsEmail(p_Var6);
       if ((word *)(_DstBuf + 0x34) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x34));
         uVar3 = *(undefined4 *)((char *)local_60 + 4);
@@ -665,7 +671,7 @@ void V7::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar12,pnVar13);
       }
-      local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
+      local_60 = V7_rlsEmail(p_Var6);
       if ((word *)(_DstBuf + 0x80) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x80));
         uVar3 = *(undefined4 *)((char *)local_60 + 4);

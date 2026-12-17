@@ -6,7 +6,9 @@
 
 class Key {
 public:
-    Key(undefined4 param_1, void * param_3);
+    // PDB: ??0Key@@QAE@W4KeyCode@EventKeyboard@cocos2d@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@1@Z
+    //    = Key(enum cocos2d::EventKeyboard::KeyCode, std::string, std::string)  (two by-value strings)
+    Key(cocos2d::EventKeyboard::KeyCode param_1, std::string param_2, std::string param_3);
     Key() {}
 
 // M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Key.c

@@ -3,6 +3,15 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?getFinalWaypointLocation@Ship@@QAE?AVVec2@cocos2d@@XZ returns Vec2 by value;
+// Ghidra call sites use the hidden sret pointer as Vec2*; scratch keeps it alive across goto labels.
+static Vec2 *shipFinalWaypoint_scratch(Ship *s)
+{
+  static Vec2 v;
+  v = s->getFinalWaypointLocation();
+  return &v;
+}
+
 
 // Ghidra: ShipBehaviour * __thiscall ShipBehaviour::ShipBehaviour(ShipBehaviour *this,Ship *param_1,CraftPurpose param_2)
 ShipBehaviour::ShipBehaviour(Ship * param_1, CraftPurpose param_2)
@@ -392,7 +401,7 @@ void ShipBehaviour::configureShipDesires()
       local_44[0] = (std::string)0x0;
       local_14 = (AITravel *)pAVar4;
       ghidra::str::assign(local_44,"Scan",4);
-      new ((void *)(pAVar4)) AIDesire(1);
+      new ((void *)(pAVar4)) AIDesire(1, local_44[0], this->owner);
       // [seh] local_8 = 0xffffffff;
       *(undefined ***)pAVar4 = (undefined **)(AIScan::vftable);
       *(undefined1 **)((char *)pAVar4 + 0x30) = &DAT_bf800000;
@@ -435,7 +444,7 @@ void ShipBehaviour::configureShipDesires()
         local_34 = 0;
         local_44[0] = (std::string)0x0;
         ghidra::str::assign(local_44,"Hunt",4);
-        new ((void *)(pAVar4)) AIDesire(3);
+        new ((void *)(pAVar4)) AIDesire(3, local_44[0], this->owner);
         *(undefined ***)pAVar4 = (undefined **)(AIHunt::vftable);
         *(undefined4 *)((char *)pAVar4 + 0x30) = 0;
         *(undefined4 *)((char *)pAVar4 + 0x40) = 0;
@@ -450,7 +459,7 @@ void ShipBehaviour::configureShipDesires()
         local_34 = 0;
         local_44[0] = (std::string)0x0;
         ghidra::str::assign(local_44,"Piracy",6);
-        new ((void *)(pAVar4)) AIDesire(4);
+        new ((void *)(pAVar4)) AIDesire(4, local_44[0], this->owner);
         *(undefined ***)pAVar4 = (undefined **)(AIPiracy::vftable);
         *(undefined4 *)((char *)pAVar4 + 0x30) = 0;
         ((byte *)(pAVar4))[0x3c] = 0;
@@ -468,7 +477,7 @@ void ShipBehaviour::configureShipDesires()
         local_34 = 0;
         local_44[0] = (std::string)0x0;
         ghidra::str::assign(local_44,"Scavenge",8);
-        new ((void *)(pAVar4)) AIDesire(5);
+        new ((void *)(pAVar4)) AIDesire(5, local_44[0], this->owner);
         *(undefined ***)pAVar4 = (undefined **)(AIScavenge::vftable);
         *(undefined4 *)((char *)pAVar4 + 0x38) = 0;
       }
@@ -489,7 +498,7 @@ void ShipBehaviour::configureShipDesires()
           local_34 = 0;
           local_44[0] = (std::string)0x0;
           ghidra::str::assign(local_44,"Patrol",6);
-          new ((void *)(pAVar4)) AIDesire(6);
+          new ((void *)(pAVar4)) AIDesire(6, local_44[0], this->owner);
           *(undefined ***)pAVar4 = (undefined **)(AIPatrol::vftable);
           *(undefined4 *)((char *)pAVar4 + 0x3c) = 0;
           *(undefined4 *)((char *)pAVar4 + 0x40) = 0;
@@ -560,7 +569,7 @@ void ShipBehaviour::configureShipDesires()
         local_34 = 0;
         local_44[0] = (std::string)0x0;
         ghidra::str::assign(local_44,"Follow",6);
-        new ((void *)(pAVar4)) AIDesire(7);
+        new ((void *)(pAVar4)) AIDesire(7, local_44[0], this->owner);
         *(undefined ***)pAVar4 = (undefined **)(AIFollow::vftable);
         *(undefined4 *)((char *)pAVar4 + 0x30) = 0;
         *(undefined4 *)((char *)pAVar4 + 0x34) = 0;
@@ -2360,7 +2369,7 @@ LAB_00505f77:
             ghidra::str::ctor
                       ((std::string *)&stack0xffffff68,(std::string *)local_30);
             // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-            bVar7 = Destination::operator==(pDVar21);
+            bVar7 = ((Destination *)&local_38)->operator==(*pDVar21);
             if (bVar7) break;
             pDVar21 = (Destination *)((char *)pDVar21 + 0x24);
           } while (pDVar21 != local_4c);
@@ -2376,7 +2385,7 @@ LAB_00505f77:
                           ((std::string *)&stack0xffffff68,(std::string *)local_30);
                 pDVar6 = local_50;
                 // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-                bVar7 = Destination::operator==(local_50);
+                bVar7 = ((Destination *)&local_38)->operator==(*local_50);
                 pSVar17 = local_48;
                 if (!bVar7) {
                   *(undefined4 *)pDVar21 = *(undefined4 *)pDVar6;
@@ -2789,7 +2798,7 @@ void ShipBehaviour::correctWaypointsToFlyWith(Ship * param_1, FollowMode param_2
         // [seh] ExceptionList = local_10;
         return;
       }
-      this_00 = (Vec2 *)(this_01)->getFinalWaypointLocation();
+      this_00 = shipFinalWaypoint_scratch(this_01);
       // [seh] local_8 = 7;
       goto LAB_00506d30;
     }
@@ -2833,7 +2842,7 @@ LAB_00506c15:
       // [seh] ExceptionList = local_10;
       return;
     }
-    this_00 = (Vec2 *)(this_01)->getFinalWaypointLocation();
+    this_00 = shipFinalWaypoint_scratch(this_01);
     // [seh] local_8 = 10;
     goto LAB_00506d30;
   }
@@ -2899,7 +2908,7 @@ LAB_005066fd:
     // [seh] ExceptionList = local_10;
     return;
   }
-  this_00 = (Vec2 *)(this_01)->getFinalWaypointLocation();
+  this_00 = shipFinalWaypoint_scratch(this_01);
   // [seh] local_8 = 4;
 LAB_00506d30:
   bVar2 = (this_00)->equals(*(Vec2 *)((char *)this_01 + 200));

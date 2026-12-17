@@ -3,6 +3,16 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?describePod@CargoHold@@QAE?AV?$basic_string...@@H_N@Z returns std::string by value;
+// Ghidra call sites read the returned string object fields through a pointer (scratch object
+// keeps it alive across the goto labels in checkCargoItems).
+static undefined4 *describePod_scratch(CargoHold *h, int slot, bool flag)
+{
+  static std::string s;
+  s = h->describePod(slot, flag);
+  return (undefined4 *)&s;
+}
+
 
 // Ghidra: void __thiscall TradeEngine::TradeEngine(TradeEngine *this)
 TradeEngine::TradeEngine()
@@ -936,9 +946,9 @@ LAB_00487130:
   }
   if (((iVar9 != 0) || (bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar4,(uint)unaff_EDI), !bVar2))
      || (((uint *)(iVar12 + iVar15))[7] != 0xffffffff)) goto LAB_0048729b;
-  puVar7 = (undefined4 *)
-           (*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8))->describePod((int)local_5c,
-                      SUB41(local_74,0));
+  // [pdb-ret] describePod returns std::string by value (PDB ?describePod@CargoHold@@QAE?AV?$basic_string...@@H_N@Z)
+  puVar7 = describePod_scratch((*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8)),
+                      (int)local_5c, SUB41(local_74,0));
   // [seh] local_8 = 0;
   if (0xf < (uint)puVar7[5]) {
     puVar7 = (undefined4 *)*puVar7;
@@ -3811,8 +3821,9 @@ bool TradeEngine::currentComponentPurchaseValid(TextEngine * param_1)
 }
 
 
-// Ghidra: bool __thiscall TradeEngine::currentPurchaseValid(TradeEngine *this,Shop param_1,TextEngine *param_2)
-bool TradeEngine::currentPurchaseValid(Shop param_1, TextEngine * param_2)
+// PDB: ?currentPurchaseValid@TradeEngine@@QAE_NW4Shop@EShop@@PAVTextEngine@@@Z
+//    = bool __thiscall TradeEngine::currentPurchaseValid(enum EShop::Shop, TextEngine *)
+bool TradeEngine::currentPurchaseValid(int param_1, TextEngine * param_2)
 
 {
   bool bVar1;
@@ -4300,8 +4311,9 @@ LAB_0048b80e:
 }
 
 
-// Ghidra: bool __thiscall TradeEngine::currentSaleValid(TradeEngine *this,Shop param_1,TextEngine *param_2)
-bool TradeEngine::currentSaleValid(Shop param_1, TextEngine * param_2)
+// PDB: ?currentSaleValid@TradeEngine@@QAE_NW4Shop@EShop@@PAVTextEngine@@@Z
+//    = bool __thiscall TradeEngine::currentSaleValid(enum EShop::Shop, TextEngine *)
+bool TradeEngine::currentSaleValid(int param_1, TextEngine * param_2)
 
 {
   int iVar1;

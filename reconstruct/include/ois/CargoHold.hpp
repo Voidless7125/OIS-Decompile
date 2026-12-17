@@ -18,7 +18,9 @@ public:
     void * componentsEnd;                      // +0x048  std::vector<ShipComponent*> end (+0x44 vector); advanced by 4 [CargoHold.c:27]
     void * componentsCap;                      // +0x04c  std::vector<ShipComponent*> capacity [CargoHold.c:15]
 
-    void describePod(int param_1, bool param_2);
+    // PDB: ?describePod@CargoHold@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H_N@Z
+    //    = std::string __thiscall CargoHold::describePod(int, bool)  (by-value sret return)
+    std::string describePod(int param_1, bool param_2);
     void configureSlots(int param_1, int param_2);
     int totalUnitsFree();
     std::string * describeCargo(bool param_1);

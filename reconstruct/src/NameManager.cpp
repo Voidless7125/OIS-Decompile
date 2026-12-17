@@ -360,8 +360,10 @@ LAB_004a5326:
 }
 
 
-// Ghidra: void __thiscall NameManager::generatePirateName(NameManager *this)
-void NameManager::generatePirateName()
+// PDB: ?generatePirateName@NameManager@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+//    = std::string __thiscall NameManager::generatePirateName()
+// Decompile C NameManager.c: the hidden sret string (Ghidra's in_stack_00000004) is filled in place.
+std::string NameManager::generatePirateName()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -378,7 +380,8 @@ void NameManager::generatePirateName()
   uint uVar10;
   uint unaff_EDI;
   uint uVar11;
-  word *in_stack_00000004;
+  std::string result;
+  word *in_stack_00000004 = (word *)&result;
   int local_40;
   char ***local_2c;
   undefined4 uStack_28;
@@ -501,7 +504,7 @@ LAB_004a5581:
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  return result;
 }
 
 
@@ -975,8 +978,10 @@ void NameManager::addRego(std::string hg_pdb_p0)
 }
 
 
-// Ghidra: void __thiscall NameManager::generateGeneralRego(NameManager *this)
-void NameManager::generateGeneralRego()
+// PDB: ?generateGeneralRego@NameManager@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+//    = std::string __thiscall NameManager::generateGeneralRego()
+// Decompile C NameManager.c: the hidden sret string (Ghidra's in_stack_00000004) is filled in place.
+std::string NameManager::generateGeneralRego()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -988,7 +993,8 @@ void NameManager::generateGeneralRego()
   word *pwVar5;
   void *pvVar6;
   nothrow_t *pnVar7;
-  word *in_stack_00000004;
+  std::string result;
+  word *in_stack_00000004 = (word *)&result;
   std::string abStack_74 [4];
   undefined4 uStack_70;
   void *local_3c [5];
@@ -1049,7 +1055,7 @@ void NameManager::generateGeneralRego()
   addRego(*(std::string *)(abStack_74));
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
-  return;
+  return result;
 }
 
 

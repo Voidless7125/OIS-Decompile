@@ -71,14 +71,11 @@ std::string * AIDesire::describe()
 }
 
 
-// Ghidra: AIDesire * __thiscall AIDesire::AIDesire(AIDesire *this,undefined4 param_1,void *param_3)
-AIDesire::AIDesire(undefined4 param_1, void * param_3)
+// PDB: ??0AIDesire@@QAE@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVShip@@@Z
+//    = AIDesire(int type, std::string name, Ship * ship)
+AIDesire::AIDesire(int param_1, std::string param_3, Ship * param_4)
 
 {
-  void *pvVar1;
-  nothrow_t *pnVar2;
-  uint in_stack_0000001c;
-  undefined4 in_stack_00000020;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -89,22 +86,9 @@ AIDesire::AIDesire(undefined4 param_1, void * param_3)
   // [seh] local_8 = 0;
   this->type = param_1;
   // [vtable] *(undefined ***)this = vftable;
-  ghidra::str::ctor((std::string *)&this->name,(std::string *)&param_3);
-  (*(undefined4 *)&this->ship) = in_stack_00000020;
+  ghidra::str::ctor((std::string *)&this->name,&param_3);
+  this->ship = param_4;
   this->field_0x2c = (byte)0x0;
-  if (0xf < in_stack_0000001c) {
-    pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
-    pvVar1 = param_3;
-    if ((nothrow_t *)0xfff < pnVar2) {
-      pvVar1 = *(void **)((int)param_3 + -4);
-      pnVar2 = (nothrow_t *)(in_stack_0000001c + 0x24);
-      if (0x1f < (uint)((int)param_3 + (-4 - (int)pvVar1))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar1,pnVar2);
-  }
   // [seh] ExceptionList = local_10;
   return;
 }

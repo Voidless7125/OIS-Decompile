@@ -3,6 +3,38 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?describe@SensorData@@QAE?AV?$basic_string...@@_ND@Z returns std::string by value;
+// Ghidra call sites read the returned string object fields via pointer (scratch object keeps
+// it alive across the goto labels in this function).
+static undefined4 *sensorDescribe_scratch(SensorData *s, bool p1, char p2)
+{
+  static std::string str;
+  str = s->describe(p1, p2);
+  return (undefined4 *)&str;
+}
+
+// [pdb-ret] TradeLocation::getCurrent{Trade,Contract,Passenger}Summary return std::string by
+// value; Ghidra call sites treat the hidden sret pointer as char**** (scratch keeps it alive
+// across goto labels).
+static char ****tradelocTradeSummary_scratch(TradeLocation *tl)
+{
+  static std::string s;
+  s = tl->getCurrentTradeSummary();
+  return (char ****)&s;
+}
+static char ****tradelocContractSummary_scratch(TradeLocation *tl)
+{
+  static std::string s;
+  s = tl->getCurrentContractSummary();
+  return (char ****)&s;
+}
+static char ****tradelocPassengerSummary_scratch(TradeLocation *tl)
+{
+  static std::string s;
+  s = tl->getCurrentPassengerSummary();
+  return (char ****)&s;
+}
+
 
 // Ghidra: void __thiscall PrivateCommsManager::reset(PrivateCommsManager *this)
 void PrivateCommsManager::reset()
@@ -2709,8 +2741,8 @@ LAB_00433ae1:
         if (bVar4) {
           bVar4 = ghidra::lib::_Traits_equal___x28_x29("Unknown",7,pcVar6,unaff_EDI);
           if (bVar4) {
-            puVar9 = (undefined4 *)
-                     (*(SensorData **)(local_78 * 4 + *(int *)(iVar1 + 0x214)))->describe(
+            // [pdb-ret] describe returns std::string by value (PDB ?describe@SensorData@@QAE?AV?$basic_string...@@_ND@Z)
+            puVar9 = sensorDescribe_scratch((*(SensorData **)(local_78 * 4 + *(int *)(iVar1 + 0x214))),
                                 SUB41(local_44,0),'\0');
             // [seh] local_8 = 0;
             if (0xf < (uint)puVar9[5]) {
@@ -3321,8 +3353,7 @@ LAB_00434a57:
     *(undefined1 *)ppppcVar9 = 0;
   }
   else {
-    ppppcVar9 = (char ****)
-                (*(TradeLocation **)((char *)local_2a8 + 0x398))->getCurrentTradeSummary();
+    ppppcVar9 = tradelocTradeSummary_scratch((*(TradeLocation **)((char *)local_2a8 + 0x398)));
     local_290 = 1;
     local_29c = 1;
     if ((char ****)&local_54 != ppppcVar9) goto LAB_00434a57;
@@ -3616,8 +3647,7 @@ LAB_004351a9:
     *(undefined1 *)ppppcVar9 = 0;
   }
   else {
-    ppppcVar9 = (char ****)
-                (*(TradeLocation **)((char *)local_2a8 + 0x398))->getCurrentContractSummary();
+    ppppcVar9 = tradelocContractSummary_scratch((*(TradeLocation **)((char *)local_2a8 + 0x398)));
     local_14._0_1_ = 0x2d;
     local_29c = local_290 | 4;
     local_290 = local_29c;
@@ -3703,8 +3733,7 @@ LAB_004351a9:
     ppppcVar9 = local_74;
   }
   else {
-    ppppcVar9 = (char ****)
-                (*(TradeLocation **)((char *)local_2a8 + 0x398))->getCurrentPassengerSummary();
+    ppppcVar9 = tradelocPassengerSummary_scratch((*(TradeLocation **)((char *)local_2a8 + 0x398)));
     local_14._0_1_ = 0x32;
     local_290 = local_290 | 0x10;
     if ((char ****)&local_54 == ppppcVar9) goto LAB_0043542e;

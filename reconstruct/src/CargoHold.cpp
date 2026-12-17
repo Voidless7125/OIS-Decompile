@@ -7,10 +7,14 @@
 static int gco_val(const GoodContainmentOption &v) { return *(const unsigned char *)&v; }
 
 
-// Ghidra: void __thiscall CargoHold::describePod(CargoHold *this,int param_1,bool param_2)
-void CargoHold::describePod(int param_1, bool param_2)
+// PDB: ?describePod@CargoHold@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H_N@Z
+//    = std::string __thiscall CargoHold::describePod(int, bool)
+// Decompile C CargoHold.c: the hidden sret string (Ghidra's param_1) is appended in place;
+// Ghidra spelled the bool flag as in_stack_0000000c and the pod slot as param_2.
+std::string CargoHold::describePod(int param_1, bool param_2)
 
 {
+  std::string result;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   bool bVar2;
@@ -19,8 +23,6 @@ void CargoHold::describePod(int param_1, bool param_2)
   void *pvVar5;
   char *pcVar6;
   nothrow_t *pnVar7;
-  undefined3 in_stack_00000009;
-  char in_stack_0000000c;
   char *pcVar8;
   uint uVar9;
   void *local_30 [5];
@@ -34,12 +36,9 @@ void CargoHold::describePod(int param_1, bool param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_18 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *(undefined1 *)param_1 = 0;
   // [seh] local_8 = 0;
-  if (in_stack_0000000c == '\0') {
-    iVar4 = (int)this->pods[param_2];
+  if (!param_2) {
+    iVar4 = (int)this->pods[param_1];
     iVar3 = 1;
     do {
       if (*(char *)(iVar4 + iVar3) != '\0') {
@@ -48,7 +47,7 @@ void CargoHold::describePod(int param_1, bool param_2)
       }
       iVar3 = iVar3 + 1;
     } while (iVar3 < 3);
-    ghidra::str::append((std::string *)param_1,"`7",2);
+    ghidra::str::append(&result,"`7",2);
   }
   goto LAB_00507205;
   while (iVar3 = iVar3 + 1, iVar3 < 3) {
@@ -58,17 +57,17 @@ LAB_00507164:
       goto LAB_00507188;
     }
   }
-  ghidra::str::append((std::string *)param_1,"`!",2);
+  ghidra::str::append(&result,"`!",2);
   goto LAB_00507205;
   while (iVar4 = iVar4 + 1, iVar4 < 3) {
 LAB_00507250:
-    if (*(char *)((int)this->pods[param_2] + iVar4) == '\0') {
+    if (*(char *)((int)this->pods[param_1] + iVar4) == '\0') {
       bVar2 = true;
       iVar4 = 1;
       do {
-        if (*(char *)(iVar4 + (int)this->pods[param_2]) != '\0') {
+        if (*(char *)(iVar4 + (int)this->pods[param_1]) != '\0') {
           if (!bVar2) {
-            ghidra::str::append((std::string *)param_1,"+",1);
+            ghidra::str::append(&result,"+",1);
           }
           pcVar8 = (char *)(&PTR_s_none_005e16c0)[iVar4];
           bVar2 = false;
@@ -78,7 +77,7 @@ LAB_00507250:
             pcVar6 = pcVar6 + 1;
           } while (cVar1 != '\0');
           ghidra::str::append
-                    ((std::string *)param_1,pcVar8,(int)pcVar6 - (int)(pcVar8 + 1));
+                    (&result,pcVar8,(int)pcVar6 - (int)(pcVar8 + 1));
         }
         iVar4 = iVar4 + 1;
       } while (iVar4 < 3);
@@ -99,7 +98,7 @@ LAB_00507188:
       if (0xf < *(uint *)(pcVar6 + 0x14)) {
         pcVar8 = *(char **)pcVar6;
       }
-      ghidra::str::append((std::string *)param_1,pcVar8,*(uint *)(pcVar6 + 0x10));
+      ghidra::str::append(&result,pcVar8,*(uint *)(pcVar6 + 0x10));
       // [seh] local_8 = local_8 & 0xffffff00;
       if (0xf < local_1c) {
         pnVar7 = (nothrow_t *)(local_1c + 1);
@@ -118,11 +117,11 @@ LAB_00507188:
     }
   }
 LAB_00507205:
-  if (param_2 < 0xe) {
-    if ((int)this->pods[param_2] == 0) goto LAB_005072cc;
+  if (param_1 < 0xe) {
+    if ((int)this->pods[param_1] == 0) goto LAB_005072cc;
     iVar4 = 1;
     do {
-      if (*(char *)((int)this->pods[param_2] + iVar4) != '\0') {
+      if (*(char *)((int)this->pods[param_1] + iVar4) != '\0') {
         iVar4 = 1;
         goto LAB_00507250;
       }
@@ -136,11 +135,11 @@ LAB_00507205:
     pcVar8 = "empty";
   }
 LAB_005072c5:
-  ghidra::str::append((std::string *)param_1,pcVar8,uVar9);
+  ghidra::str::append(&result,pcVar8,uVar9);
 LAB_005072cc:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_18 ^ (uint)&stack0xfffffffc);
-  return;
+  return result;
 }
 
 

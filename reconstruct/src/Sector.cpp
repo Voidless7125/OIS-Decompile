@@ -3,6 +3,23 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] NameManager::generatePirateName/generateGeneralRego return std::string by value
+// (PDB ?generatePirateName@NameManager@@QAE?AV?$basic_string...@@XZ, ?generateGeneralRego@...).
+// Ghidra call sites steal the returned string object fields via word*; keep the result in a
+// scratch object (goto labels in the caller rule out a plain local).
+static word *nameManagerPirate_scratch(NameManager *nm)
+{
+  static std::string s;
+  s = nm->generatePirateName();
+  return (word *)&s;
+}
+static word *nameManagerRego_scratch(NameManager *nm)
+{
+  static std::string s;
+  s = nm->generateGeneralRego();
+  return (word *)&s;
+}
+
 
 // Ghidra: Faction * __thiscall Sector::getMainFaction(Sector *this)
 Faction * Sector::getMainFaction()
@@ -557,25 +574,28 @@ Ship * Sector::getShip(int param_1)
 }
 
 
-// Ghidra: Ship * __thiscall Sector::getShip(Sector *this,char *param_2)
-Ship * Sector::getShip(char * param_2)
+// PDB: ?getShip@Sector@@QAEPAVShip@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+//    = Ship * __thiscall Sector::getShip(std::string)  (by value)
+// Decompile C Sector.c: Ghidra spelled the by-value string as data pointer param_2 plus hidden
+// in_stack size/capacity (in_stack_00000014/18).
+Ship * Sector::getShip(std::string param_2)
 
 {
   int iVar1;
   int iVar2;
   char *pcVar3;
   char *pcVar4;
-  nothrow_t *pnVar5;
   uint unaff_ESI;
   uint uVar6;
   Ship *pSVar7;
   char *unaff_EDI;
   uint uVar8;
   bool bVar9;
-  uint in_stack_00000014;
-  uint in_stack_00000018;
+  uint in_stack_00000014 = (uint)param_2.size();
+  uint in_stack_00000018 = (uint)param_2.capacity();
+  char *param_2_data = (char *)param_2.data();
   
-  pcVar3 = param_2;
+  pcVar3 = param_2_data;
   iVar1 = (*(int *)&this->shipsBegin);
   uVar6 = 0;
   uVar8 = (*(int *)&this->shipsEnd) - iVar1 >> 2;
@@ -602,19 +622,6 @@ Ship * Sector::getShip(char * param_2)
   }
   pSVar7 = (Ship *)0x0;
 LAB_00521679:
-  if (0xf < in_stack_00000018) {
-    pnVar5 = (nothrow_t *)(in_stack_00000018 + 1);
-    pcVar4 = pcVar3;
-    if ((nothrow_t *)0xfff < pnVar5) {
-      pcVar4 = *(char **)(pcVar3 + -4);
-      pnVar5 = (nothrow_t *)(in_stack_00000018 + 0x24);
-      if ((char *)0x1f < pcVar3 + (-4 - (int)pcVar4)) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pcVar4,pnVar5);
-  }
   return pSVar7;
 }
 
@@ -1255,7 +1262,7 @@ void Sector::setNewBounties()
         operator_delete(pvVar15,pnVar17);
       }
       pNVar12 = ghidra::any_singleton();
-      pwVar20 = (word *)(pNVar12)->generatePirateName();
+      pwVar20 = nameManagerPirate_scratch(pNVar12);
       pAVar10 = local_30;
       pwVar22 = (word *)(local_30 + 4);
       if (pwVar22 != pwVar20) {
@@ -1285,7 +1292,7 @@ void Sector::setNewBounties()
         operator_delete(pvVar15,pnVar17);
       }
       pNVar12 = ghidra::any_singleton();
-      pwVar20 = (word *)(pNVar12)->generateGeneralRego();
+      pwVar20 = nameManagerRego_scratch(pNVar12);
       pAVar10 = local_30;
       pwVar22 = (word *)(local_30 + 0x34);
       if (pwVar22 != pwVar20) {
@@ -1397,8 +1404,11 @@ LAB_00522606:
 }
 
 
-// Ghidra: NavPoint * __thiscall Sector::getNavPointNearZoneSet(Sector *this,char *param_2)
-NavPoint * Sector::getNavPointNearZoneSet(char * param_2)
+// PDB: ?getNavPointNearZoneSet@Sector@@QAEPAVNavPoint@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@Z
+//    = NavPoint * __thiscall Sector::getNavPointNearZoneSet(std::string, float)
+// Decompile C Sector.c: Ghidra spelled the by-value string as data pointer param_2 plus hidden
+// in_stack size/capacity (in_stack_00000014/18); float arg arrives in xmm2 (in_XMM2_Da).
+NavPoint * Sector::getNavPointNearZoneSet(std::string param_2, float param_3)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1414,10 +1424,11 @@ NavPoint * Sector::getNavPointNearZoneSet(char * param_2)
   uint unaff_EDI;
   uint uVar10;
   void *pvVar11;
-  float in_XMM2_Da;
+  float in_XMM2_Da = param_3;
   float fVar12;
-  uint in_stack_00000014;
-  uint in_stack_00000018;
+  uint in_stack_00000014 = (uint)param_2.size();
+  uint in_stack_00000018 = (uint)param_2.capacity();
+  char *param_2_data = (char *)param_2.data();
   void *local_30;
   NavPoint *local_2c;
   NavPoint *local_28;
@@ -1458,7 +1469,7 @@ NavPoint * Sector::getNavPointNearZoneSet(char * param_2)
             do {
               pcVar5 = (char *)&param_2;
               if (0xf < in_stack_00000018) {
-                pcVar5 = param_2;
+                pcVar5 = param_2_data;
               }
               bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar5,in_stack_00000014,pcVar4,unaff_EDI);
               if (bVar3) {
@@ -1516,19 +1527,6 @@ NavPoint * Sector::getNavPointNearZoneSet(char * param_2)
       }
       operator_delete(pvVar11,pnVar7);
     }
-  }
-  if (0xf < in_stack_00000018) {
-    pnVar7 = (nothrow_t *)(in_stack_00000018 + 1);
-    pcVar4 = param_2;
-    if ((nothrow_t *)0xfff < pnVar7) {
-      pcVar4 = *(char **)(param_2 + -4);
-      pnVar7 = (nothrow_t *)(in_stack_00000018 + 0x24);
-      if ((char *)0x1f < param_2 + (-4 - (int)pcVar4)) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pcVar4,pnVar7);
   }
   // [seh] ExceptionList = local_10;
   return pNVar8;

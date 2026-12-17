@@ -323,11 +323,14 @@ Vec2 * SensorData::getPresumedLocation()
 }
 
 
-// Ghidra: void __thiscall SensorData::describeDetail(SensorData *this,bool param_1)
-void SensorData::describeDetail(bool param_1)
+// PDB: ?describeDetail@SensorData@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z
+//    = std::string __thiscall SensorData::describeDetail(bool)
+// Decompile C SensorData.c: sret string built through strUsingArgs (Ghidra spelled the hidden
+// return pointer as _param_1).
+std::string SensorData::describeDetail(bool param_1)
 
 {
-  char *_param_1 = (char *)0x0;
+  std::string result;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   float fVar1;
   int iVar2;
@@ -510,7 +513,7 @@ LAB_00509c4d:
   if (0xf < local_30) {
     ppppppuVar9 = (undefined4 ******)local_44[0];
   }
-  strUsingArgs(_param_1,"%s %d (%c%d)",ppppppuVar9,this->id,(int)local_79,
+  strUsingArgs((char *)&result,"%s %d (%c%d)",ppppppuVar9,this->id,(int)local_79,
                this->id);
   if (0xf < local_18) {
     pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -541,15 +544,18 @@ LAB_00509b41:
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  return result;
 }
 
 
-// Ghidra: void __thiscall SensorData::describe(SensorData *this,bool param_1,char param_2)
-void SensorData::describe(bool param_1, char param_2)
+// PDB: ?describe@SensorData@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_ND@Z
+//    = std::string __thiscall SensorData::describe(bool, char)
+// Decompile C SensorData.c: sret string built through strUsingArgs (Ghidra spelled the hidden
+// return pointer as _param_1).
+std::string SensorData::describe(bool param_1, char param_2)
 
 {
-  char *_param_1 = (char *)0x0;
+  std::string result;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   undefined4 ***pppuVar2;
@@ -662,14 +668,14 @@ LAB_00509ebf:
     if (0xf < local_18) {
       ppppuVar5 = (undefined4 ****)local_2c[0];
     }
-    strUsingArgs(_param_1,"%s%d",ppppuVar5,this->id);
+    strUsingArgs((char *)&result,"%s%d",ppppuVar5,this->id);
   }
   else if (param_2 == '\0') {
     ppppuVar5 = local_2c;
     if (0xf < local_18) {
       ppppuVar5 = (undefined4 ****)local_2c[0];
     }
-    strUsingArgs(_param_1,"`%c%s%d",(int)cVar7,ppppuVar5,this->id);
+    strUsingArgs((char *)&result,"`%c%s%d",(int)cVar7,ppppuVar5,this->id);
   }
   else {
     ppppuVar5 = local_44;
@@ -680,7 +686,7 @@ LAB_00509ebf:
     if (0xf < local_18) {
       ppppuVar6 = (undefined4 ****)local_2c[0];
     }
-    strUsingArgs(_param_1,"`%c%s%d: %s",(int)cVar7,ppppuVar6,this->id,ppppuVar5);
+    strUsingArgs((char *)&result,"`%c%s%d: %s",(int)cVar7,ppppuVar6,this->id,ppppuVar5);
   }
   if (0xf < local_30) {
     pnVar8 = (nothrow_t *)(local_30 + 1);
@@ -713,7 +719,7 @@ LAB_00509ebf:
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  return result;
 }
 
 

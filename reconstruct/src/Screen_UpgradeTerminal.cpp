@@ -1485,7 +1485,9 @@ void Screen_UpgradeTerminal::cmd_Pods(bool hg_pdb_p0, std::vector<std::string> h
             ((TextEngine *)this_00)->addLinef((*(char **)&this->textEngine));
           }
           else {
-            pTVar6 = (TextEngine *)(this_00)->describePod((int)local_2c, SUB41(iVar13,0));
+            // [pdb-ret] describePod returns std::string by value (PDB ?describePod@CargoHold@@QAE?AV?$basic_string...@@H_N@Z)
+            std::string pod_1488 = (this_00)->describePod((int)local_2c, SUB41(iVar13,0));
+            pTVar6 = (TextEngine *)&pod_1488;
             // [seh] local_8._0_1_ = 1;
             if (0xf < *(uint *)((char *)pTVar6 + 0x14)) {
               pTVar6 = *(TextEngine **)pTVar6;

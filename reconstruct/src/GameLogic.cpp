@@ -9289,8 +9289,9 @@ LAB_00411af0:
 }
 
 
-// Ghidra: void __thiscall GameLogic::reportPirate(undefined4 param_1,void *param_2)
-void GameLogic::reportPirate(undefined4 param_1, void * param_2)
+// PDB: ?reportPirate@GameLogic@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+//    = void __thiscall GameLogic::reportPirate(std::string)  (by value; int overload is separate)
+void GameLogic::reportPirate(std::string param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -9304,7 +9305,6 @@ void GameLogic::reportPirate(undefined4 param_1, void * param_2)
   void *pvVar8;
   undefined **ppuVar9;
   uint unaff_EDI;
-  uint in_stack_00000018;
   std::string abStack_5c [8];
   undefined4 uStack_54;
   void *local_34 [5];
@@ -9321,7 +9321,7 @@ void GameLogic::reportPirate(undefined4 param_1, void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   local_18 = g_gameLogic;
-  ghidra::str::ctor((std::string *)local_34,(std::string *)&param_2);
+  ghidra::str::ctor((std::string *)local_34,&param_2);
   ppuVar9 = (undefined **)&PTR_s_A_005dfbbc;
   while( true ) {
     pcVar7 = (char *)*ppuVar9;
@@ -9352,19 +9352,6 @@ void GameLogic::reportPirate(undefined4 param_1, void * param_2)
 LAB_00411c65:
       uStack_54 = 0x411c6f;
       debugPrint("GAME",pcVar3);
-      if (0xf < in_stack_00000018) {
-        pnVar6 = (nothrow_t *)(in_stack_00000018 + 1);
-        pvVar8 = param_2;
-        if ((nothrow_t *)0xfff < pnVar6) {
-          pvVar8 = *(void **)((int)param_2 + -4);
-          pnVar6 = (nothrow_t *)(in_stack_00000018 + 0x24);
-          if (0x1f < (uint)((int)param_2 + (-4 - (int)pvVar8))) {
-                    // WARNING: Subroutine does not return
-            _invalid_parameter_noinfo_noreturn();
-          }
-        }
-        operator_delete(pvVar8,pnVar6);
-      }
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -9382,7 +9369,7 @@ LAB_00411c65:
     }
     operator_delete(pvVar8,pnVar6);
   }
-  ghidra::str::ctor(abStack_5c,(std::string *)&param_2);
+  ghidra::str::ctor(abStack_5c,&param_2);
   QVar5 = getQuadrant(*(std::string *)(abStack_5c));
   pcVar3 = *(char **)((char *)&PTR_s_A_005d0180 + QVar5 * 4);
   pcVar7 = pcVar3;

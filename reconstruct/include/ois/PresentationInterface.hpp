@@ -148,7 +148,9 @@ public:
     void switchEmconMode(bool param_1);
     void runCameraLogic(float param_1);
     void runLightLogic(float param_1);
-    void giveEmoteToCharacter(char * param_2);
+    // PDB: ?giveEmoteToCharacter@PresentationInterface@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+    //    = void __thiscall PresentationInterface::giveEmoteToCharacter(std::string, std::string)
+    void giveEmoteToCharacter(std::string param_2, std::string param_3);
     bool talkToCharacter(std::string param_1, int param_2);
     void flicker(int param_1);
     void exitGame();

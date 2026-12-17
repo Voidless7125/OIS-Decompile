@@ -15,7 +15,11 @@
 
 class Destination {
 public:
-    Destination(undefined4 param_2, undefined4 param_3, void * param_4);
+    // PDB: ??0Destination@@QAE@VVec2@cocos2d@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+    //    = Destination(cocos2d::Vec2, std::string)  (both by value)
+    Destination(cocos2d::Vec2 param_2, std::string param_4);
+    // PDB: ??8Destination@@QAE_NU0@@Z = bool __thiscall Destination::operator==(Destination)
+    bool operator==(Destination param_1);
     Destination() {}
 
     float posX;                                // +0x000  destination x coordinate (cocos2d::Vec2 x): ctor stores param_2 (:79); operator== compares it (:20); ctor asserts when x and y are both -9999.0 (:88)

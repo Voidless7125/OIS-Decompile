@@ -34,10 +34,14 @@ void TextField::cleanupRender()
 }
 
 
-// Ghidra: void __thiscall TextField::setText(TextField *this,undefined4 param_1,int param_2,undefined4 *param_4)
-void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
+// PDB: ?setText@TextField@@QAEXHHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+//    = void __thiscall TextField::setText(int, int, std::string)  (string by value)
+// Decompile C TextField.c: Ghidra spelled the by-value string's data pointer param_4 and its
+// length/capacity as hidden in_stack slots.
+void TextField::setText(int param_1, int param_2, std::string param_3)
 
 {
+  undefined4 *param_4 = (undefined4 *)param_3.data();
   char cVar1;
   undefined4 *puVar2;
   nothrow_t *pnVar3;
@@ -45,8 +49,8 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
   int iVar5;
   int iVar6;
   undefined2 uVar7;
-  uint in_stack_0000001c;
-  uint in_stack_00000020;
+  uint in_stack_0000001c = (uint)param_3.size();
+  uint in_stack_00000020 = (uint)param_3.capacity();
   uint local_1c;
   undefined2 local_14;
   undefined1 local_12;

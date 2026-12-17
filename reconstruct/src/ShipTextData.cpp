@@ -6950,7 +6950,9 @@ void ShipTextData::getShipCargoDetails(Ship * param_1, Ship * param_2)
       ghidra::str::append((std::string *)&local_44,"`2Max. : `8nil",0xe);
     }
     else {
-      puVar3 = (undefined4 *)(this_)->describePod((int)local_2c, SUB41(iVar1,0));
+      // [pdb-ret] describePod returns std::string by value (PDB ?describePod@CargoHold@@QAE?AV?$basic_string...@@H_N@Z)
+      std::string pod_6953 = (this_)->describePod((int)local_2c, SUB41(iVar1,0));
+      puVar3 = (undefined4 *)&pod_6953;
       // [seh] local_8._0_1_ = 3;
       if (0xf < (uint)puVar3[5]) {
         puVar3 = (undefined4 *)*puVar3;

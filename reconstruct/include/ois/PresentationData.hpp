@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include "ois/ghidra_lib_stubs.hpp"
 
 class PresentationData {
 public:
@@ -18,7 +19,9 @@ public:
     static bool doRecenterMapOnShip(Ship * param_1, double param_2, double param_3, double param_4);
     static void moveMap(float param_1, float param_2);
     static bool isLocalCommand(int param_1);
-    static void getShipCommandFunction(int param_1);
+    // PDB: ?getShipCommandFunction@PresentationData@@YA?AV?$function@$$A6A_NPAVShip@@NNN@Z@std@@H@Z
+    //    = std::function<bool(Ship*,double,double,double)> by value (sret); returns sret storage ptr
+    static ghidra::lib::function_t * getShipCommandFunction(int param_1);
     static bool m_lockToShip;  // data symbol used as PresentationData::m_lockToShip
     static Vec2 m_mapCenterPoint;  // data symbol used as PresentationData::m_mapCenterPoint
     static int m_mapZoomLevel;  // data symbol used as PresentationData::m_mapZoomLevel

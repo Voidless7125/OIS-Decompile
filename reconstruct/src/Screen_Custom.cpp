@@ -1381,7 +1381,7 @@ ScreenElement * Screen_Custom::renderImage(Widget * param_1)
     uVar7 = *(undefined4 *)((char *)pWVar3 + 0x54);
     uVar6 = *(undefined4 *)((char *)pWVar3 + 0x50);
   }
-  this_00 = (Ref *)new ((void *)(pUVar4)) UI_Image(iVar5, pWVar3, iVar5 + 0x70, *(std::string *)(&uStack_48), uVar6, uVar7);
+  this_00 = (Ref *)new ((void *)(pUVar4)) UI_Image((ScreenInterface *)iVar5, pWVar3, (bool *)(iVar5 + 0x70), *(std::string *)(&uStack_48), (int)uVar6, (float)uVar7);  // [pdb-ctor] UI_Image(ScreenInterface*, Widget&, bool*, std::string, int, float)
   local_20 = 0.0;
   this_00[0x468] = *(Ref *)((char *)pWVar3 + 0x18);
   // [seh] local_8 = 2;

@@ -6,7 +6,9 @@
 
 class SyntheticObjectCargoInstance {
 public:
-    SyntheticObjectCargoInstance(undefined4 param_1, void * param_3);
+    // PDB: ??0SyntheticObjectCargoInstance@@QAE@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+    //    = (int, std::string by value)
+    SyntheticObjectCargoInstance(int param_1, std::string param_3);
     SyntheticObjectCargoInstance() {}
 
 };

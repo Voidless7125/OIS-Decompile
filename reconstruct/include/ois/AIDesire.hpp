@@ -10,7 +10,9 @@ public:
     void removeSensorObject(SensorData * param_1);
     ~AIDesire();
     std::string * describe();
-    AIDesire(undefined4 param_1, void * param_3);
+    // PDB: ??0AIDesire@@QAE@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVShip@@@Z
+    //    = AIDesire(int, std::string by value, Ship*)
+    AIDesire(int param_1, std::string param_3, Ship * param_4);
     AIDesire() {}
 
 // M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/AIDesire.c
