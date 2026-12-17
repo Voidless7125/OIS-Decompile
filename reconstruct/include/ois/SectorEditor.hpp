@@ -10,4 +10,25 @@ public:
     void linkNavPoint(Vec2 param_1);
     void addAsteroid();
     void describeCurrentState();
+
+    // M2 batch 6 (wt-2): real member layout, recovered from Singleton.c:641-656
+    // (`Singleton<SectorEditor>::getInstance`: `operator_new(0x298)`, `cocos2d::Node::Node(this)`,
+    // `SectorEditor::vftable` at +0x00, then stores +0x278..+0x294) and SectorEditor.c
+    // (scalar deleting dtor :8-14 `Node::~Node` + `operator_delete(this,0x298)`).
+    // sizeof == 0x298; first 0x278 bytes are the cocos2d::Node base sub-object (flat pad).
+    // Scan table: .agent/sectoreditor_offsets.md.
+    char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): Node::Node at Singleton.c:644, SectorEditor::vftable at :645; deleting dtor calls cocos2d::Node::~Node and operator_delete(this,0x298)  [Singleton.c:644-645; SectorEditor.c:8-14]
+    Node * parentNode;                         // +0x278  parent node the description UIText attaches to: vtable +0xb0 (position query) and +0x10c (addChild) called in describeCurrentState; zeroed by getInstance, never assigned in this dump  [Singleton.c:646; SectorEditor.c:396, :398]
+    int editMode;                              // +0x27c  sector-editor mode: 1 select, 2 link nav point (set by linkNavPoint), 3 link confirm, 4 add obstacle, 5 add nav point, 6 add spawn/jump point; describeCurrentState switches on it  [Singleton.c:647; SectorEditor.c:115, :281]
+    int field_0x280;                           // +0x280  initialised to -1 by getInstance, never accessed in this dump  [Singleton.c:648]
+    undefined1 field_0x284;                    // +0x284  low byte of the zeroed word at +0x284, never accessed  [Singleton.c:649]
+    undefined1 sectorEditorActive;             // +0x285  editor active flag (0 = off; disable clears it, describeCurrentState releases the UIText and returns); checked across PresentationInterface/UI_NavMap  [Singleton.c:649; SectorEditor.c:24, :267; PresentationInterface.c:1064, :1873, :2080, :2142, :3152; UI_NavMap.c:738, :816, :1561]
+    char pad_0x286[2];                         // +0x286  alignment filler before the float at +0x288  [Singleton.c:649-650]
+    float previewX;                            // +0x288  x coordinate of the next spawned obstacle (copied into StellarObject +0x20 and printed)  [Singleton.c:650; SectorEditor.c:203, :228]
+    float previewY;                            // +0x28c  y coordinate of the next spawned obstacle (copied into StellarObject +0x28 and printed)  [Singleton.c:651; SectorEditor.c:204, :229]
+    UIText * descriptionText;                  // +0x290  status/help UIText: created via UIText::create when null, setText each update, released (vtable +0xb4) when inactive  [Singleton.c:652; SectorEditor.c:267-269, :387-402]
+    EventListener * keyListener;               // +0x294  keyboard EventListener removed from Director's dispatcher (Director+0x58) by disable() and cleared  [Singleton.c:653; SectorEditor.c:27-28]
 };
+
+static_assert(sizeof(SectorEditor) == 0x298,
+              "SectorEditor layout - see .agent/sectoreditor_layout.py");

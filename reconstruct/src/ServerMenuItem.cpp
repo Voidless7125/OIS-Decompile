@@ -30,23 +30,23 @@ ServerMenuItem::ServerMenuItem(undefined4 param_1, void * param_3)
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 2;
-  *(undefined4 *)this = param_1;
-  ghidra::str::ctor((std::string *)((char *)this + 4),(std::string *)&param_3);
-  *(undefined4 *)((char *)this + 0x44) = 0;
+  this->menuItemId = param_1;
+  ghidra::str::ctor((std::string *)&this->label,(std::string *)&param_3);
+  (*(undefined4 *)&this->onSelectProxy) = 0;
   // [seh] local_8._0_1_ = 4;
   if (in_stack_00000044 != (int *)0x0) {
-    uVar2 = (**(code **)*in_stack_00000044)(this + 0x20,uVar1);
-    *(undefined4 *)((char *)this + 0x44) = uVar2;
+    uVar2 = (**(code **)*in_stack_00000044)((ServerMenuItem *)((char *)&this->onSelectStorage),uVar1);
+    (*(undefined4 *)&this->onSelectProxy) = uVar2;
   }
-  *(undefined4 *)((char *)this + 0x6c) = 0;
+  (*(undefined4 *)&this->canEnableProxy) = 0;
   // [seh] local_8._0_1_ = 6;
   if (in_stack_00000070 != (int *)0x0) {
-    uVar2 = (**(code **)*in_stack_00000070)((char *)this + 0x48);
-    *(undefined4 *)((char *)this + 0x6c) = uVar2;
+    uVar2 = (**(code **)*in_stack_00000070)((char *)&this->canEnableStorage);
+    (*(undefined4 *)&this->canEnableProxy) = uVar2;
   }
-  *(undefined4 *)((char *)this + 0x70) = in_stack_00000048;
+  this->value = in_stack_00000048;
   // [seh] local_8._0_1_ = 1;
-  ((char *)this)[0x74] = in_stack_00000074;
+  this->enabled = in_stack_00000074;
   if (0xf < in_stack_0000001c) {
     pnVar4 = (nothrow_t *)(in_stack_0000001c + 1);
     pvVar3 = param_3;

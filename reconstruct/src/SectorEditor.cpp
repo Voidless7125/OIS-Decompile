@@ -10,10 +10,10 @@ void SectorEditor::disable()
 {
   Director *pDVar1;
   
-  ((char *)this)[0x285] = (byte)0x0;
+  this->sectorEditorActive = (byte)0x0;
   pDVar1 = cocos2d::Director::getInstance();
-  (*(EventDispatcher **)(pDVar1 + 0x58))->removeEventListener(*(EventListener **)((char *)this + 0x294));
-  *(undefined4 *)((char *)this + 0x294) = 0;
+  (*(EventDispatcher **)(pDVar1 + 0x58))->removeEventListener(this->keyListener);
+  (*(undefined4 *)&this->keyListener) = 0;
   describeCurrentState();
   return;
 }
@@ -99,7 +99,7 @@ void SectorEditor::linkNavPoint(Vec2 hg_pdb_p0)
       pcVar7 = "Linked waypoint %s #%d to %s #%d";
 LAB_00525cd9:
       debugPrint("DETAIL",pcVar7,puVar8,uVar9,puVar10,uVar11,uVar2);
-      *(undefined4 *)((char *)this + 0x27c) = 2;
+      this->editMode = 2;
       describeCurrentState();
     }
   }
@@ -186,8 +186,8 @@ void SectorEditor::addAsteroid()
     operator_delete(pvVar11,pnVar13);
   }
   this_01 = local_60;
-  *(double *)(pSVar7 + 0x20) = (double)*(float *)(local_60 + 0x288);
-  *(double *)(pSVar7 + 0x28) = (double)*(float *)(local_60 + 0x28c);
+  *(double *)(pSVar7 + 0x20) = (double)local_60->previewX;
+  *(double *)(pSVar7 + 0x28) = (double)local_60->previewY;
   *(undefined4 *)(pSVar7 + 0xac) = 1;
   *(undefined4 *)(pSVar7 + 0xb0) = 0x32;
   (*(Sector **)(pSVar7 + 0x1c))->addStellarObject(pSVar7);
@@ -211,8 +211,8 @@ void SectorEditor::addAsteroid()
     pSVar14 = *(StellarObject **)pSVar14;
   }
   debugPrint("DETAIL","Added asteroid field \'%s\' (density %d) to system \'%s\' at %f, %f",pSVar14,
-             *(undefined4 *)(pSVar7 + 0xb0),puVar9,(double)*(float *)(this_01 + 0x288),
-             (double)*(float *)(this_01 + 0x28c));
+             *(undefined4 *)(pSVar7 + 0xb0),puVar9,(double)this_01->previewX,
+             (double)this_01->previewY);
   *(StellarObject **)(*(int *)(g_gameData + 0xd0) + 0x1a4) = pSVar7;
   (this_01)->describeCurrentState();
   // [cookie] __security_check_cookie(local_44 ^ (uint)auStack_74);
@@ -251,9 +251,9 @@ void SectorEditor::describeCurrentState()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if (((char *)this)[0x285] == (byte)0x0) {
-    if (*(int **)((char *)this + 0x290) != (int *)0x0) {
-      (**(code **)(**(int **)((char *)this + 0x290) + 0xb4))();
+  if (this->sectorEditorActive == (byte)0x0) {
+    if ((*(int **)&this->descriptionText) != (int *)0x0) {
+      (**(code **)(*(*(int **)&this->descriptionText) + 0xb4))();
     }
     goto LAB_00526410;
   }
@@ -265,7 +265,7 @@ void SectorEditor::describeCurrentState()
             ((std::string *)local_44,
              "`7SECTOR EDIT MODE\n`$arrows `8[move map]\n`$left click `8[select object]\n`$space `8[add obstacle]\n`$n `8[add nav point]\n`$r `8[add spawn point]\n`$j `8[add jump point]"
              ,0xa5);
-  iVar1 = *(int *)((char *)this + 0x27c);
+  iVar1 = this->editMode;
   if (iVar1 == 2) {
     if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x2b0) + 4) == 0) {
 LAB_00525fcd:
@@ -371,22 +371,22 @@ LAB_0052615d:
     }
   }
 LAB_00526318:
-  if (*(int *)((char *)this + 0x290) == 0) {
+  if ((*(int *)&this->descriptionText) == 0) {
     ghidra::str::ctor
               ((std::string *)&stack0xffffff8c,(std::string *)local_44);
     pUVar4 = UIText::create(*(std::string *)(&stack0xffffff8c), 0.0f, false);
-    *(UIText **)((char *)this + 0x290) = pUVar4;
+    this->descriptionText = pUVar4;
     // [seh] local_8._0_1_ = 1;
     (**(code **)(*(int *)pUVar4 + 0xa0))();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    iVar1 = **(int **)((char *)this + 0x290);
-    (**(code **)(**(int **)((char *)this + 0x278) + 0xb0))();
+    iVar1 = *(*(int **)&this->descriptionText);
+    (**(code **)(*(*(int **)&this->parentNode) + 0xb0))();
     (**(code **)(iVar1 + 0x48))();
-    (**(code **)(**(int **)((char *)this + 0x278) + 0x10c))();
+    (**(code **)(*(*(int **)&this->parentNode) + 0x10c))();
   }
   ghidra::str::ctor((std::string *)&stack0xffffff8c,(std::string *)local_44)
   ;
-  (*(UIText **)((char *)this + 0x290))->setText(*(std::string *)(&stack0xffffff8c), 1, 0);
+  (this->descriptionText)->setText(*(std::string *)(&stack0xffffff8c), 1, 0);
   if (0xf < local_30) {
     pnVar6 = (nothrow_t *)(local_30 + 1);
     pvVar5 = local_44[0];

@@ -66,14 +66,14 @@ void CharacterAnimationManager::addAnimation(std::string hg_pdb_p0, std::string 
       ghidra::str::ctor(this_01,(std::string *)&stack0x0000001c);
       *(int *)(this_00 + 0x1c) = *(int *)(this_00 + 0x1c) + 0x18;
     }
-    ppAVar1 = *(AnimationFrames ***)((char *)this + 4);
-    if (*(AnimationFrames ***)((char *)this + 8) == ppAVar1) {
+    ppAVar1 = (*(AnimationFrames ***)&this->animationSetsEnd);
+    if ((*(AnimationFrames ***)&this->animationSetsCap) == ppAVar1) {
       uStack_30 = 0x42e679;
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)this,ppAVar1,(AnimationFrames **)&local_14);
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->animationSetsBegin,ppAVar1,(AnimationFrames **)&local_14);
     }
     else {
       *ppAVar1 = (AnimationFrames *)this_00;
-      *(int *)((char *)this + 4) = *(int *)((char *)this + 4) + 4;
+      (*(int *)&this->animationSetsEnd) = (*(int *)&this->animationSetsEnd) + 4;
     }
   }
   else {
@@ -275,9 +275,9 @@ AnimationSet * CharacterAnimationManager::getSet(char * param_2)
   uint in_stack_00000018;
   
   pcVar2 = param_2;
-  iVar1 = *(int *)this;
+  iVar1 = (*(int *)&this->animationSetsBegin);
   uVar6 = 0;
-  uVar8 = *(int *)((char *)this + 4) - iVar1 >> 2;
+  uVar8 = (*(int *)&this->animationSetsEnd) - iVar1 >> 2;
   if (uVar8 != 0) {
     do {
       pcVar4 = (char *)&param_2;
