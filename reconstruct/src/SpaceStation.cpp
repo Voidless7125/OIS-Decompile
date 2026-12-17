@@ -114,8 +114,8 @@ void SpaceStation::shipUndocking(Ship * param_1)
       piVar6 = piVar6 + 1) {
   }
   if (piVar6 == piVar1) {
-    pSVar5 = param_1 + 8;
-    if (0xf < *(uint *)(param_1 + 0x1c)) {
+    pSVar5 = (Ship *)((char *)param_1 + 8);
+    if (0xf < *(uint *)((char *)param_1 + 0x1c)) {
       pSVar5 = *(Ship **)pSVar5;
     }
     pSVar4 = (SpaceStation *)((char *)this + 0x238);
@@ -132,8 +132,8 @@ void SpaceStation::shipUndocking(Ship * param_1)
       memmove(piVar6,piVar1,iVar2 - (int)piVar1);
       (*(int *)&this->dockedShipsEnd) = (iVar2 - (int)piVar1) + (int)piVar6;
     }
-    pSVar5 = param_1 + 8;
-    if (0xf < *(uint *)(param_1 + 0x1c)) {
+    pSVar5 = (Ship *)((char *)param_1 + 8);
+    if (0xf < *(uint *)((char *)param_1 + 0x1c)) {
       pSVar5 = *(Ship **)pSVar5;
     }
     pSVar4 = (SpaceStation *)((char *)this + 0x238);
@@ -168,8 +168,8 @@ void SpaceStation::shipDocking(Ship * param_1)
       piVar7 = piVar7 + 1;
     } while (piVar7 != piVar1);
     if (piVar7 != piVar1) {
-      pSVar4 = param_1 + 8;
-      if (0xf < *(uint *)(param_1 + 0x1c)) {
+      pSVar4 = (Ship *)((char *)param_1 + 8);
+      if (0xf < *(uint *)((char *)param_1 + 0x1c)) {
         pSVar4 = *(Ship **)pSVar4;
       }
       pSVar6 = (SpaceStation *)((char *)this + 0x238);
@@ -189,8 +189,8 @@ void SpaceStation::shipDocking(Ship * param_1)
     *ppAVar2 = (AnimationFrames *)param_1;
     (*(int *)&this->dockedShipsEnd) = (*(int *)&this->dockedShipsEnd) + 4;
   }
-  pSVar4 = param_1 + 8;
-  if (0xf < *(uint *)(param_1 + 0x1c)) {
+  pSVar4 = (Ship *)((char *)param_1 + 8);
+  if (0xf < *(uint *)((char *)param_1 + 0x1c)) {
     pSVar4 = *(Ship **)pSVar4;
   }
   pSVar6 = (SpaceStation *)((char *)this + 0x238);
@@ -707,10 +707,10 @@ void SpaceStation::dockShip(Ship * param_1)
   if (((byte *)param_1)[0x234] != (byte)0x0) {
     regenerateExtras();
   }
-  if ((*(char *)(*(int *)(param_1 + 0x40) + 0x34) == '\0') &&
+  if ((*(char *)(*(int *)((char *)param_1 + 0x40) + 0x34) == '\0') &&
      (this_00 = this->logSystem, 0 < (int)this_00)) {
     if (((byte *)param_1)[0x234] != (byte)0x0) {
-      (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224),(char *)0x3,
+      (this_00)->addLogLine(*(LogPriority *)((char *)param_1 + 0x224),(char *)0x3,
                  "`^WARNING`7: Docked without an active iFF signal; `$%dc`7 fine.",this_00);
       this_00 = this->logSystem;
     }
