@@ -121,7 +121,7 @@ LAB_0055e44c:
   }
   if (*(int *)((char *)this + 0x298) == -1) {
     ghidra::str::ctor(abStack_68,(std::string *)((char *)this + 0x2c0));
-    iVar4 = generateLines(*(std::vector<std::string> *)nullptr, *(std::string *)(abStack_68), 0);
+    iVar4 = generateLines(*(std::vector<std::string> *)((char *)this + 0x2d8), *(std::string *)(abStack_68), 0);
     *(int *)((char *)this + 0x29c) = iVar4;
     *(int *)((char *)this + 0x298) = (int)((float)(iVar4 + -1) + (float)iVar4 * 7.0);
   }
@@ -487,7 +487,7 @@ void UIText::setText(std::string hg_pdb_p0, bool hg_pdb_p1, bool hg_pdb_p2)
   }
   if (*(int *)((char *)this + 0x298) == -1) {
     ghidra::str::ctor(abStack_64,(std::string *)pbVar6);
-    iVar3 = generateLines(*(std::vector<std::string> *)nullptr, *(std::string *)(abStack_64), 0);
+    iVar3 = generateLines(*(std::vector<std::string> *)((char *)this + 0x2d8), *(std::string *)(abStack_64), 0);
     *(int *)((char *)this + 0x29c) = iVar3;
     *(int *)((char *)this + 0x298) = (int)((float)(iVar3 + -1) + (float)iVar3 * 7.0);
   }
@@ -1495,7 +1495,7 @@ LAB_0055ff9a:
     ghidra::str::ctor
               ((std::string *)&stack0xffffff6c,(std::string *)((char *)this_ + 0x2c0));
     pUVar19 = this_ + 0x2d8;
-    iVar7 = generateLines(*(std::vector<std::string> *)nullptr, *(std::string *)(&stack0xffffff6c), 0);
+    iVar7 = generateLines(*(std::vector<std::string> *)((char *)this_ + 0x2d8), *(std::string *)(&stack0xffffff6c), 0);
     *(int *)((char *)this_ + 0x29c) = iVar7;
     local_2d = '\0';
     iVar7 = *(int *)((char *)this_ + 0x2dc) - *(int *)pUVar19 >> 0x1f;
