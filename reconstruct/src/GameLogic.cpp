@@ -1492,7 +1492,7 @@ LAB_004068f3:
           ghidra::Singleton<void>::instance = (FlagManager *)pvVar11;
         }
         // [seh] local_8 = 0xffffffff;
-        (ghidra::Singleton<void>::instance)->setFlag();
+        ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xffffffa0), true);
         iVar25 = iVar25 + 0x18;
         local_1c = local_1c + 1;
         piVar18 = (int *)(*(int *)(g_gameData + 0xcc) + 1000);
@@ -2123,13 +2123,13 @@ void GameLogic::runPlayerDockLogic()
   // [seh] local_8._0_1_ = 1;
   pFVar5 = ghidra::any_singleton();
   // [seh] local_8._0_1_ = 0;
-  (pFVar5)->setFlag(*(std::string *)(local_68), false);
+  (pFVar5)->setFlag(*(std::string *)(local_68), true);
   local_68[0] = (std::string)0x0;
   ghidra::str::assign(local_68,"is_docked",9);
   // [seh] local_8._0_1_ = 2;
   pFVar5 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  (pFVar5)->setFlag(*(std::string *)(local_68), false);
+  (pFVar5)->setFlag(*(std::string *)(local_68), true);
   pPVar1 = *(PassengerInstance **)(g_gameData + 0x128);
   if (pPVar1 != (PassengerInstance *)0x0) {
     iVar10 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x178);
@@ -4060,7 +4060,7 @@ LAB_0040a0b2:
         // [seh] local_8._0_1_ = 8;
         pFVar33 = ghidra::any_singleton();
         // [seh] local_8 = CONCAT31(local_8._1_3_,7);
-        (pFVar33)->setFlag(*(std::string *)(&stack0xffffff44), false);
+        (pFVar33)->setFlag(*(std::string *)(&stack0xffffff44), true);
         // [seh] local_8 = 0xffffffff;
         if (0xf < local_1c) {
           pnVar30 = (nothrow_t *)(local_1c + 1);
@@ -4206,7 +4206,7 @@ LAB_0040a3be:
             ((byte *)(local_44))[0x14] = 0;
           }
           // [seh] local_8 = CONCAT31(local_8._1_3_,9);
-          ((FlagManager *)0)->setFlag(std::string(), false);
+          ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(std::string(), true);
           // [seh] local_8 = 0xffffffff;
           if (0xf < local_1c) {
             pnVar30 = (nothrow_t *)(local_1c + 1);
@@ -4411,7 +4411,7 @@ LAB_0040a9ef:
       ((byte *)(local_50))[0x14] = 0;
     }
     // [seh] local_8 = 0xffffffff;
-    ((FlagManager *)0)->setFlag(std::string(), false);
+    ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(std::string(), true);
   }
   uVar35 = 0;
   pCVar21 = ghidra::any_singleton();
@@ -9965,3 +9965,5 @@ bool GameLogic::canTakeShip()
   // [cookie] uVar3 = __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
   return (bool)uVar3;
 }
+
+

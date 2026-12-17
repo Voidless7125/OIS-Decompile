@@ -1501,7 +1501,7 @@ void TabletManager::performMetaGameAction(MetaGameAction * param_1, CargoHold * 
     // [seh] local_8 = 0;
     pFVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffa4), false);
+    (pFVar5)->setFlag(*(std::string *)(&stack0xffffffa4), true);
     debugPrint("GAME","Set flag \'%s\'");
     // [seh] ExceptionList = local_10;
     return;
@@ -2004,3 +2004,4 @@ LAB_0055ce92:
   // [cookie] __security_check_cookie((uint)local_18 ^ (uint)&stack0xfffffffc);
   return;
 }
+

@@ -1844,7 +1844,7 @@ int UIText::getRealWidthWithoutMacros(std::string hg_pdb_p0)
   uVar7 = 0;
   local_14 = 0;
   ghidra::str::ctor(abStack_4c,(std::string *)&param_1);
-  splitStringBy(*(std::string *)(abStack_4c), 0);
+  splitStringBy(*(std::string *)(abStack_4c), '\n');
   local_18 = (local_20 - local_24) / 0x18;
   if (local_18 != 0) {
     puVar6 = (uint *)(local_24 + 0x10);
@@ -2023,3 +2023,4 @@ void UIText::setOpacity(uchar param_1)
   }
   return;
 }
+

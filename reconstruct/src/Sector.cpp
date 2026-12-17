@@ -295,7 +295,6 @@ void Sector::addStellarObject(StellarObject * param_1)
 StellarObject * Sector::getStellarObjectNear()
 
 {
-  char stack0x00000004[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;
   int iVar3;
@@ -712,7 +711,6 @@ LAB_00521867:
 Ship * Sector::getSpaceStationClosestTo()
 
 {
-  char stack0x00000004[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;
   bool bVar3;
@@ -905,10 +903,9 @@ LAB_00521c5a:
 
 
 // Ghidra: float __thiscall Sector::getSolarRadiationAt(Sector *this)
-float Sector::getSolarRadiationAt()
+float Sector::getSolarRadiationAt(Vec2 hg_pdb_p0)
 
 {
-  char stack0x00000004[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   uint uVar2;
   float10 in_ST0;
@@ -937,7 +934,7 @@ float Sector::getSolarRadiationAt()
         local_20 = (float)*(double *)(iVar1 + 0x20);
         local_1c = (float)*(double *)(iVar1 + 0x28);
         // [seh] local_8 = 1;
-        fVar3 = ((Vec2 *)&stack0x00000004)->getDistanceSq(*(Vec2 *)&local_20);
+        fVar3 = hg_pdb_p0.getDistanceSq(*(Vec2 *)&local_20);
         local_18 = (float)(0x5f3759df - ((uint)fVar3 >> 1));
         fVar3 = (1.5 - fVar3 * 0.5 * local_18 * local_18) * local_18 * fVar3 - 200.0;
         in_ST0 = extraout_ST1;
@@ -1356,7 +1353,6 @@ LAB_005224a8:
 NavPoint * Sector::getNavPointNear()
 
 {
-  char stack0x00000004[1] = {0};  // [pseudo] address of an unnamed stack slot
   float fVar1;
   int iVar2;
   NavPoint *pNVar3;

@@ -995,7 +995,7 @@ LAB_00503bb2:
           // [seh] local_8 = 1;
           pFVar10 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb8), false);
+          (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb8), true);
           pbVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0x118),(std::string *)pbVar1);
           *pbVar11 = true;
           uStack_3c = 0x503d86;
@@ -2898,3 +2898,4 @@ LAB_00506d30:
   // [seh] ExceptionList = local_10;
   return;
 }
+

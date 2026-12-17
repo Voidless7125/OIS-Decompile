@@ -1048,7 +1048,7 @@ LAB_00431dbc:
           // [seh] local_8 = 1;
           pFVar9 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          (pFVar9)->setFlag(*(std::string *)(&stack0xffffff90), false);
+          (pFVar9)->setFlag(*(std::string *)(&stack0xffffff90), true);
         }
         cancelCurrentHail();
       }
@@ -4375,3 +4375,4 @@ LAB_00436379:
   // [cookie] __security_check_cookie(local_18 ^ (uint)&stack0xfffffffc);
   return;
 }
+

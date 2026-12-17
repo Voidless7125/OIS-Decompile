@@ -792,7 +792,7 @@ LAB_0051d8ec:
       // [seh] local_8._0_1_ = 0xd;
       pFVar5 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
-      (pFVar5)->setFlag(*(std::string *)(&stack0xffffff48), false);
+      (pFVar5)->setFlag(*(std::string *)(&stack0xffffff48), true);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_18) {
         pnVar16 = (nothrow_t *)(local_18 + 1);
@@ -847,7 +847,7 @@ LAB_0051ddc7:
       // [seh] local_8._0_1_ = 0xf;
       pFVar5 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,0xe);
-      (pFVar5)->setFlag(*(std::string *)(&stack0xffffff48), false);
+      (pFVar5)->setFlag(*(std::string *)(&stack0xffffff48), true);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_18) {
         pnVar16 = (nothrow_t *)(local_18 + 1);
@@ -1032,7 +1032,7 @@ void Weapon::runLogic(float param_1)
       // [seh] local_8 = 0;
       pFVar5 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar5)->setFlag(*(std::string *)(&stack0xffffffbc), false);
+      (pFVar5)->setFlag(*(std::string *)(&stack0xffffffbc), true);
     }
   }
   runEmissionsLogic(fVar4);
@@ -1368,7 +1368,7 @@ void Weapon::runTravelLogic(float param_1)
             // [seh] local_8 = 4;
             pFVar6 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            (pFVar6)->setFlag(*(std::string *)(abStack_74), false);
+            (pFVar6)->setFlag(*(std::string *)(abStack_74), true);
           }
           ghidra::str::ctor
                     ((std::string *)local_2c,(std::string *)(pSVar5 + 0x5c));
@@ -1383,7 +1383,7 @@ void Weapon::runTravelLogic(float param_1)
           // [seh] local_8._0_1_ = 6;
           pFVar6 = ghidra::any_singleton();
           // [seh] local_8 = CONCAT31(local_8._1_3_,5);
-          (pFVar6)->setFlag(*(std::string *)(abStack_74), false);
+          (pFVar6)->setFlag(*(std::string *)(abStack_74), true);
           uStack_6c = 0x51eae6;
           debugPrint("DETAIL","Scanned stellar object \'%s\' (%s) with a probe.");
           (**(code **)(*(int *)this + 0x10))();
@@ -1576,7 +1576,7 @@ void Weapon::setTarget(GameObject * param_1)
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (pFVar2)->setFlag(*(std::string *)(&uStack_5c), false);
+    (pFVar2)->setFlag(*(std::string *)(&uStack_5c), true);
     if (0xf < local_18) {
       pnVar4 = (nothrow_t *)(local_18 + 1);
       ppppuVar3 = (undefined4 ****)local_2c[0];
@@ -1613,3 +1613,5 @@ void Weapon::unsetTarget()
   debugPrint("AI","%s: Clearing target.",pWVar1);
   return;
 }
+
+

@@ -416,7 +416,7 @@ void PassengerInstance::pickup()
   // [seh] local_8 = 0;
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar2)->setFlag(*(std::string *)(local_3c), false);
+  (pFVar2)->setFlag(*(std::string *)(local_3c), true);
   uStack_30 = 0x485611;
   debugPrint("WORLD","Passenger \'%s\' has boarded player ship.");
   *(PassengerInstance **)(g_gameData + 0x128) = this;
@@ -804,7 +804,7 @@ void PassengerInstance::leave()
         local_14 = 10;
         pFVar7 = ghidra::any_singleton();
         local_14 = 0xffffffff;
-        (pFVar7)->setFlag(*(std::string *)(&stack0xffffff58), false);
+        (pFVar7)->setFlag(*(std::string *)(&stack0xffffff58), true);
         local_78 = local_78 + 1;
         local_74 = local_74 + 0x18;
         piVar13 = (int *)(*(int *)this + 0x24);
@@ -821,3 +821,4 @@ void PassengerInstance::leave()
   // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
   return;
 }
+

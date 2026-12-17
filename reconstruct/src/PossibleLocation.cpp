@@ -39,7 +39,7 @@ PossibleLocation::PossibleLocation(void * param_2)
   local_14 = (MetaGameAction *)this;
   ghidra::str::ctor((std::string *)&stack0xffffffa8,(std::string *)&param_2)
   ;
-  splitStringBy(*(std::string *)(&stack0xffffffa8), 0);
+  splitStringBy(*(std::string *)(&stack0xffffffa8), ', ',');
   local_8 = CONCAT31(uStack_7,3);
   if (1 < (uint)((local_20 - (int)local_24) / 0x18)) {
     pcVar2 = local_24;
@@ -95,3 +95,5 @@ PossibleLocation::PossibleLocation(void * param_2)
   // [seh] ExceptionList = local_10;
   return;
 }
+
+

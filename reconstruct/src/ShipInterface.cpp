@@ -57,7 +57,7 @@ bool ShipInterface::doBurnMainEngine(Ship * param_1, int param_2, int param_3, i
         // [seh] local_8 = 1;
         pFVar3 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        (pFVar3)->setFlag(*(std::string *)(&stack0xffffffc8), false);
+        (pFVar3)->setFlag(*(std::string *)(&stack0xffffffc8), true);
       }
       (param_1)->cancelTravel();
       if (*(int *)(*(int *)(param_1 + 0x40) + 0x10) != 0) {
@@ -441,7 +441,7 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
           // [seh] local_8 = 9;
           pFVar6 = ghidra::any_singleton();
           // [seh] local_8 = 8;
-          (pFVar6)->setFlag(*(std::string *)(&stack0xffffff94), false);
+          (pFVar6)->setFlag(*(std::string *)(&stack0xffffff94), true);
           // [seh] local_8 = 0;
           uVar3 = local_8;
           if (0xf < local_18) {
@@ -492,7 +492,7 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
           // [seh] local_8 = 6;
           pFVar6 = ghidra::any_singleton();
           // [seh] local_8 = 5;
-          (pFVar6)->setFlag(*(std::string *)(&stack0xffffff94), false);
+          (pFVar6)->setFlag(*(std::string *)(&stack0xffffff94), true);
           if (0xf < local_18) {
             pnVar8 = (nothrow_t *)(local_18 + 1);
             pppppppuVar7 = local_2c[0];
@@ -655,7 +655,7 @@ bool ShipInterface::doEngageCourse(Ship * param_1, int param_2, int param_3, int
               // [seh] local_8 = 2;
               pFVar8 = ghidra::any_singleton();
               // [seh] local_8 = 0xffffffff;
-              (pFVar8)->setFlag(*(std::string *)(&stack0xffffffc4), false);
+              (pFVar8)->setFlag(*(std::string *)(&stack0xffffffc4), true);
             }
           }
           soundHigh(pSVar5);
@@ -720,7 +720,7 @@ bool ShipInterface::doFullStop(Ship * param_1, int param_2, int param_3, int par
       // [seh] local_8 = 1;
       pFVar3 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar3)->setFlag(*(std::string *)(&stack0xffffffc4), false);
+      (pFVar3)->setFlag(*(std::string *)(&stack0xffffffc4), true);
     }
     // [seh] ExceptionList = local_10;
     return true;
@@ -1081,7 +1081,7 @@ bool ShipInterface::doActiveEMCONMode(Ship * param_1, int param_2, int param_3, 
     // [seh] local_8 = 0;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar2)->setFlag(*(std::string *)(local_38), false);
+    (pFVar2)->setFlag(*(std::string *)(local_38), true);
     // [seh] ExceptionList = local_10;
     return true;
   }
@@ -2150,7 +2150,7 @@ bool ShipInterface::doEngMoveComponent(Ship * param_1, int param_2, int param_3,
           // [seh] local_8 = 2;
           pFVar8 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          (pFVar8)->setFlag(*(std::string *)(abStack_48), false);
+          (pFVar8)->setFlag(*(std::string *)(abStack_48), true);
           // [seh] ExceptionList = local_10;
           return false;
         }
@@ -2242,7 +2242,7 @@ bool ShipInterface::doEngUnmountComponent(Ship * param_1, int param_2, int param
         // [seh] local_8 = 1;
         pFVar7 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        (pFVar7)->setFlag(*(std::string *)(local_3c), false);
+        (pFVar7)->setFlag(*(std::string *)(local_3c), true);
       }
       *(undefined4 *)(*(int *)(pSVar4 + 0xc) + 4 + param_2 * 4) = 0;
     }
@@ -2426,7 +2426,7 @@ LAB_004e1531:
             // [seh] local_8 = 1;
             pFVar11 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            (pFVar11)->setFlag(*(std::string *)(abStack_54), false);
+            (pFVar11)->setFlag(*(std::string *)(abStack_54), true);
           }
           *(undefined4 *)(piVar16[3] + 4 + param_2 * 4) = 0;
         }
@@ -2455,7 +2455,7 @@ LAB_004e1531:
           // [seh] local_8 = 3;
           pFVar11 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          (pFVar11)->setFlag(*(std::string *)(&stack0xffffffa8), false);
+          (pFVar11)->setFlag(*(std::string *)(&stack0xffffffa8), true);
           // [seh] ExceptionList = local_10;
           return true;
         }
@@ -3016,7 +3016,7 @@ bool ShipInterface::doTutorialJump(Ship * param_1, int param_2, int param_3, int
   // [seh] local_8 = 0;
   pFVar3 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar3)->setFlag(*(std::string *)(&stack0xffffffbc), false);
+  (pFVar3)->setFlag(*(std::string *)(&stack0xffffffbc), true);
   ghidra::str::assign((std::string *)&stack0xffffffbc,"ready_to_jump_in_tutorial",0x19);
   // [seh] local_8 = 1;
   pFVar3 = ghidra::any_singleton();
@@ -4352,7 +4352,7 @@ bool ShipInterface::doSetWeaponTarget(Ship * param_1, int param_2, int param_3, 
       // [seh] local_8._0_1_ = 4;
       pFVar7 = ghidra::any_singleton();
       // [seh] local_8._0_1_ = 3;
-      (pFVar7)->setFlag(*(std::string *)(&uStack_78), false);
+      (pFVar7)->setFlag(*(std::string *)(&uStack_78), true);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
 LAB_004e401f:
       if (0xf < local_18) {
@@ -5746,7 +5746,7 @@ bool ShipInterface::doMooredWreckUnlockCargo(Ship * param_1, int param_2, int pa
     // [seh] local_8._0_1_ = 2;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-    (pFVar3)->setFlag(*(std::string *)(&stack0xffffff8c), false);
+    (pFVar3)->setFlag(*(std::string *)(&stack0xffffff8c), true);
     debugPrint("WORLD","Unlocked magnetic clamps on cargo for %s");
     (this_loc)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)&DAT_00000001);
     iVar9 = -1;
@@ -5836,14 +5836,14 @@ bool ShipInterface::doMooredWreckDownloadData(Ship * param_1, int param_2, int p
     // [seh] local_8._0_1_ = 2;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 1;
-    (pFVar3)->setFlag(*(std::string *)(&stack0xffffff8c), false);
+    (pFVar3)->setFlag(*(std::string *)(&stack0xffffff8c), true);
     ghidra::str::ctor
               ((std::string *)&stack0xffffff8c,
                (std::string *)(*(int *)(param_1 + 0x174) + 0xb0));
     // [seh] local_8._0_1_ = 3;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-    (pFVar3)->setFlag(*(std::string *)(&stack0xffffff8c), false);
+    (pFVar3)->setFlag(*(std::string *)(&stack0xffffff8c), true);
     debugPrint("WORLD","Downloaded data for wreck %s");
     (this_loc)->addLogLine(*(LogPriority *)(param_1 + 0x224), (char *)&DAT_00000001);
     iVar9 = -1;
@@ -7202,7 +7202,7 @@ bool ShipInterface::doConnectModule(Ship * param_1, ShipModule * param_2)
             // [seh] local_8 = 0;
             pFVar3 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            (pFVar3)->setFlag(*(std::string *)(abStack_3c), false);
+            (pFVar3)->setFlag(*(std::string *)(abStack_3c), true);
           }
         }
         iVar6 = -1;
@@ -10895,3 +10895,4 @@ void ShipInterface::soundError(Ship * param_1)
   (this_)->playSound(extraout_var, SVar1, iVar2);
   return;
 }
+

@@ -788,7 +788,7 @@ void CargoHold::addComponent(ShipComponent * param_1)
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (pFVar2)->setFlag(*(std::string *)(abStack_6c), false);
+    (pFVar2)->setFlag(*(std::string *)(abStack_6c), true);
     // [seh] local_8 = 0xffffffff;
     if (0xf < local_1c) {
       pnVar4 = (nothrow_t *)(local_1c + 1);
@@ -953,3 +953,4 @@ LAB_00507f85:
   // [cookie] __security_check_cookie(local_18 ^ (uint)&stack0xfffffffc);
   return;
 }
+

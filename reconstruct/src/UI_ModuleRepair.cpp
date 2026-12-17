@@ -1566,7 +1566,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
   }
   else {
     uStack_44 = 0x573c75;
-    iVar5 = getComponentSlot();
+    iVar5 = getComponentSlot(*(Vec2 *)&param_2);
     if (iVar5 != -1) {
       if (99 < iVar5) {
         (*(ScreenInterface **)((char *)this + 0x278))->clearToolTip();
@@ -1710,7 +1710,7 @@ LAB_00573fd4:
     ((Rect *)&stack0xffffffd8)->~Rect();
     if (!bVar2) {
       if (((byte *)this_02)[0x1c] != (byte)0x0) {
-        iVar4 = getComponentSlot();
+        iVar4 = getComponentSlot(Vec2(param_2, param_3));
         if (iVar4 == -1) {
           if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
             ghidra::any_singleton();
@@ -1813,10 +1813,9 @@ LAB_005740ea:
 
 
 // Ghidra: int __thiscall UI_ModuleRepair::getComponentSlot(UI_ModuleRepair *this)
-int UI_ModuleRepair::getComponentSlot()
+int UI_ModuleRepair::getComponentSlot(Vec2 hg_pdb_p0)
 
 {
-  char stack0x00000004[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   uint uVar2;
   int iVar3;
@@ -1835,7 +1834,7 @@ int UI_ModuleRepair::getComponentSlot()
   if ((*(int *)((char *)this + 0x558) - iVar4) / 0x14 + iVar3 != iVar3) {
     iVar3 = 0;
     do {
-      bVar1 = ((Rect *)(iVar3 + iVar4))->containsPoint(*(Vec2 *)&stack0x00000004);
+      bVar1 = ((Rect *)(iVar3 + iVar4))->containsPoint(hg_pdb_p0);
       if (bVar1) {
         // [seh] ExceptionList = local_10;
         return *(int *)(*(int *)((char *)this + 0x554) + 0x10 + uVar2 * 0x14);
@@ -1912,7 +1911,7 @@ LAB_00574336:
   }
   pUVar9 = this;
   iVar2 = (**(code **)(*(int *)this + 0xb0))();
-  iVar2 = getComponentSlot();
+  iVar2 = getComponentSlot(Vec2(param_4, *(float *)(iVar2 + 4) - param_5));
   if (iVar2 != -1) {
     if (param_1 == 0x65) {
       if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
@@ -1979,7 +1978,7 @@ std::string * UI_ModuleRepair::getDragLook(std::string * param_2, undefined4 par
 LAB_00574545:
   if (*(char *)(iVar1 + 0x1c) != '\0') {
     // [cookie] iVar1 = (**(code **)(*(int *)this + 0xb0))(___security_cookie ^ (uint)&stack0xfffffffc);
-    iVar1 = getComponentSlot();
+    iVar1 = getComponentSlot(Vec2(param_3, *(float *)(iVar1 + 4) - param_4));
     debugPrint("DETAIL","ELEMENT: %d",iVar1);
     if (iVar1 != -1) {
       pSVar2 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(
@@ -2057,7 +2056,7 @@ LAB_005746c5:
   }
   // [seh] ExceptionList = &local_10;
   // [cookie] iVar1 = (**(code **)(*(int *)this + 0xb0))(___security_cookie ^ (uint)&stack0xfffffffc);
-  iVar1 = getComponentSlot();
+  iVar1 = getComponentSlot(Vec2(param_2, *(float *)(iVar1 + 4) - param_3));
   debugPrint("DETAIL","ELEMENT: %d",iVar1);
   // [seh] ExceptionList = local_10;
   return iVar1;

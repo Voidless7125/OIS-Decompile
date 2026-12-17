@@ -9,9 +9,9 @@ public:
     ~UI_SelectTray();
     void cleanupRender();
     void render();
-    void mouseMove(undefined4 param_2, undefined4 param_3);
-    void mouseUp(float param_2, float param_3);
+    void mouseMove(Vec2 param_1);
+    void mouseUp(Vec2 param_1);
     void mouseCancel();
-    bool checkButtonStates(float param_2, float param_3);
+    bool checkButtonStates(Vec2 param_1);
     static undefined4 vftable;  // data symbol used as UI_SelectTray::vftable
 };

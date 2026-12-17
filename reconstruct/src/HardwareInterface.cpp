@@ -237,7 +237,7 @@ void HardwareInterface::runSyncLogic(float param_1)
       ghidra::str::ctor
                 ((std::string *)&uStack_124,(std::string *)(local_80 + *(int *)((char *)this + 0x48)))
       ;
-      splitStringBy(*(std::string *)(&uStack_124), 0);
+      splitStringBy(*(std::string *)(&uStack_124), '=');
       // [seh] local_8 = 0;
       iVar8 = local_9c - local_a0 >> 0x1f;
       iVar10 = (local_9c - local_a0) / 0x18 + iVar8;
@@ -260,7 +260,7 @@ void HardwareInterface::runSyncLogic(float param_1)
       else {
         ghidra::str::ctor
                   ((std::string *)&uStack_124,(std::string *)(local_a0 + 0x18));
-        splitStringBy(*(std::string *)(&uStack_124), 0);
+        splitStringBy(*(std::string *)(&uStack_124), ', ',');
         // [seh] local_8._0_1_ = 1;
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("NIB",3,(char *)pfVar5,(uint)unaff_EDI);
         if (bVar4) {
@@ -545,7 +545,7 @@ void HardwareInterface::runActiveLogic(float param_1)
     local_1c = 0;
     do {
       ghidra::str::ctor(abStack_7c,(std::string *)(local_1c + iVar7));
-      splitStringBy(*(std::string *)(abStack_7c), 0);
+      splitStringBy(*(std::string *)(abStack_7c), '=');
       iVar7 = local_50;
       // [seh] local_8 = 0;
       if (1 < (uint)((local_4c - local_50) / 0x18)) {
@@ -931,3 +931,5 @@ LAB_00417675:
   *(int *)(pHVar7 + 4) = *(int *)pHVar7;
   return;
 }
+
+

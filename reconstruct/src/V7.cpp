@@ -104,7 +104,7 @@ void V7::loadFlags(_iobuf * param_1)
       ghidra::Singleton<void>::instance = pFVar2;
     }
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (ghidra::Singleton<void>::instance)->setFlag();
+    ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xffffff88), true);
     debugPrint("SAVEHANDLER","...loaded flag: %s");
     pbVar7 = pbVar7 + 0x18;
   }
@@ -361,7 +361,7 @@ LAB_004c2ce8:
           ((byte *)(local_7c))[0x14] = 0;
         }
         // [seh] local_8._0_1_ = 8;
-        ((FlagManager *)0)->setFlag(std::string(), false);
+        ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(std::string(), true);
         // [seh] local_8._0_1_ = 2;
         if (0xf < local_18) {
           pnVar15 = (nothrow_t *)(local_18 + 1);
@@ -948,3 +948,4 @@ LAB_004c41d5:
     fread(&local_59,1,1,in_ECX);
   } while( true );
 }
+

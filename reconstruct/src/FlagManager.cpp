@@ -405,7 +405,7 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
             local_14._0_1_ = 4;
             ghidra::str::ctor
                       ((std::string *)&stack0xffffff40,(std::string *)local_3c);
-            setFlag(*(std::string *)(&stack0xffffff40), false);
+            setFlag(*(std::string *)(&stack0xffffff40), true);
             debugPrint("WORLD"," - \'%s\' unset");
             pcStack_bc = "%02d-%02d-%02d %d:%d";
             strUsingArgs((char *)local_84);
@@ -516,7 +516,7 @@ LAB_004a1650:
             ghidra::str::ctor
                       ((std::string *)&stack0xffffff40,
                        (std::string *)(*(int *)((int)param_1 + 0x48) + iVar14));
-            setFlag(*(std::string *)(&stack0xffffff40), false);
+            setFlag(*(std::string *)(&stack0xffffff40), true);
             debugPrint("WORLD"," - \'%s\' set");
             local_8c = local_8c + 1;
             iVar14 = iVar14 + 0x18;
@@ -600,3 +600,5 @@ FlagTimeToSet * FlagManager::addFlagToSet()
   ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)this,ppAVar1,(AnimationFrames **)&local_8);
   return (FlagTimeToSet *)local_8;
 }
+
+

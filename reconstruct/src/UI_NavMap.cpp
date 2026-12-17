@@ -1256,7 +1256,7 @@ LAB_00577548:
 
 
 // Ghidra: void __thiscall UI_NavMap::editorModeClick(UI_NavMap *this)
-void UI_NavMap::editorModeClick()
+void UI_NavMap::editorModeClick(Vec2 hg_pdb_p0)
 
 {
   auto this_ = (decltype(this))this;  // [this-reuse]
@@ -1301,7 +1301,9 @@ void UI_NavMap::editorModeClick()
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   local_18 = this_;
-  worldPositionForPosition(Vec2());
+  Vec2 * wp = worldPositionForPosition(hg_pdb_p0);
+  local_44 = wp->x;
+  local_40 = *(undefined4 *)&wp->y;
   // [seh] local_8._0_1_ = 1;
   pSVar2 = ghidra::any_singleton();
   if (*(int *)(pSVar2 + 0x27c) == 3) {
@@ -1309,7 +1311,7 @@ void UI_NavMap::editorModeClick()
     // [seh] local_8._0_1_ = 2;
     pSVar2 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-    (pSVar2)->linkNavPoint(Vec2());
+    (pSVar2)->linkNavPoint(*wp);
     // [seh] ExceptionList = local_10;
     return;
   }
@@ -1576,7 +1578,7 @@ void UI_NavMap::mouseHoverUpdate(undefined4 param_2, undefined4 param_3)
   *(undefined4 *)((char *)this + 0x4d8) = param_3;
   pSVar3 = ghidra::any_singleton();
   if (((byte *)pSVar3)[0x285] != (byte)0x0) {
-    puVar4 = (undefined4 *)worldPositionForPosition(Vec2());
+    puVar4 = (undefined4 *)worldPositionForPosition(Vec2(*(float *)&param_2, *(float *)&param_3));
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     uVar1 = *puVar4;
     uVar2 = puVar4[1];
@@ -1632,10 +1634,10 @@ void UI_NavMap::mouseUp(undefined4 param_2, undefined4 param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   local_14 = uVar4;
-  iVar5 = (int)(worldPositionForPosition(Vec2()));
+  iVar5 = (int)(worldPositionForPosition(Vec2(*(float *)&param_2, *(float *)&param_3)));
   // [seh] local_8._0_1_ = 1;
   dVar12 = (double)*(float *)(iVar5 + 4);
-  pfVar6 = (float *)worldPositionForPosition(Vec2());
+  pfVar6 = (float *)worldPositionForPosition(Vec2(*(float *)&param_2, *(float *)&param_3));
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   pwVar7 = (word *)strUsingArgs((char *)local_2c,"Loc: %f, %f",(double)*pfVar6,SUB84(dVar12,0),
                                 (int)((ulonglong)dVar12 >> 0x20));
@@ -1671,10 +1673,10 @@ void UI_NavMap::mouseUp(undefined4 param_2, undefined4 param_3)
     if (PresentationData::m_mapZoomLevel != 0) {
       pSVar8 = ghidra::any_singleton();
       if (((byte *)pSVar8)[0x285] != (byte)0x0) {
-        editorModeClick();
+        editorModeClick(Vec2(*(float *)&param_2, *(float *)&param_3));
         goto LAB_00578503;
       }
-      worldPositionForPosition(Vec2());
+      worldPositionForPosition(Vec2(*(float *)&param_2, *(float *)&param_3));
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
       if ((((char *)this)[0x45c] == (byte)0x0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
         if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
@@ -5149,7 +5151,7 @@ LAB_0057eae3:
     goto switchD_0057e793_caseD_8;
   case 0x8b:
     if ((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)) {
-      worldPositionForPosition(Vec2());
+      worldPositionForPosition(Vec2(*(float *)((char *)this + 0x4d4), *(float *)((char *)this + 0x4d8)));
       // [seh] local_8 = 0;
       pbVar3 = (std::string *)
                strUsingArgs((char *)&stack0xffffffd4,"Loc: %f, %f",SUB84((double)in_stack_ffffffcc,0),

@@ -8363,7 +8363,7 @@ bool TradeEngine::deliverContract()
         // [seh] local_8 = 0;
         pFVar7 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        (pFVar7)->setFlag(*(std::string *)(&stack0xffffffbc), false);
+        (pFVar7)->setFlag(*(std::string *)(&stack0xffffffbc), true);
       }
       this_00 = (ContractCargoInstance *)*piVar1;
       this_01 = (GameLogic *)0x0;
@@ -8481,7 +8481,7 @@ bool TradeEngine::takeContract()
   // [seh] local_8 = 0;
   pFVar11 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar11)->setFlag(*(std::string *)(&stack0xffffffac), false);
+  (pFVar11)->setFlag(*(std::string *)(&stack0xffffffac), true);
   *(int *)((char *)this + 0xd4) = (*(int *)(g_gameData + 0x140) - *(int *)(g_gameData + 0x13c) >> 2) + 999;
   // [seh] ExceptionList = local_10;
   return true;
@@ -14339,7 +14339,7 @@ void TradeEngine::performBuyShip()
     // [seh] local_8 = 5;
     pFVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar7)->setFlag(*(std::string *)(&stack0xffffff8c), false);
+    (pFVar7)->setFlag(*(std::string *)(&stack0xffffff8c), true);
     if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 2) {
       ghidra::any_singleton();
       (this_02)->saveGame();
@@ -16169,3 +16169,5 @@ bool TradeEngine::performTakeBounty()
   }
   return false;
 }
+
+

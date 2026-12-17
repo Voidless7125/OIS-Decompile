@@ -75,7 +75,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
       }
       if (param_1 == 4) {
         ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-        splitStringBy(*(std::string *)(abStack_50), 0);
+        splitStringBy(*(std::string *)(abStack_50), ', ',');
         // [seh] local_8 = 2;
         local_14 = local_20[0];
         if (0xf < *(uint *)(local_20[0] + 0x14)) {
@@ -101,7 +101,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
       if (param_1 == 5) {
         uStack_7 = uVar2;
         ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-        splitStringBy(*(std::string *)(abStack_50), 0);
+        splitStringBy(*(std::string *)(abStack_50), ', ',');
         // [seh] local_8 = 3;
         local_14 = local_20[0];
         if (0xf < *(uint *)(local_20[0] + 0x14)) {
@@ -151,7 +151,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
               *(undefined4 *)this = 0xc;
               uStack_7 = uVar2;
               ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-              splitStringBy(*(std::string *)(abStack_50), 0);
+              splitStringBy(*(std::string *)(abStack_50), ', ',');
               // [seh] local_8 = 4;
               pMVar10 = local_20[0] + 0x18;
               if (0xf < *(uint *)(local_20[0] + 0x2c)) {
@@ -188,7 +188,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
               *(undefined4 *)this = 0xb;
               uStack_7 = uVar2;
               ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-              splitStringBy(*(std::string *)(abStack_50), 0);
+              splitStringBy(*(std::string *)(abStack_50), ', ',');
               // [seh] local_8 = 6;
               pMVar10 = local_20[0] + 0x18;
               if (0xf < *(uint *)(local_20[0] + 0x2c)) {
@@ -324,7 +324,7 @@ void MetaGameAction::perform()
     // [seh] local_8 = 0;
     pFVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar7)->setFlag(*(std::string *)(&stack0xffffff88), false);
+    (pFVar7)->setFlag(*(std::string *)(&stack0xffffff88), true);
     debugPrint("GAME","Set flag \'%s\'");
     // [seh] ExceptionList = local_10;
     return;
@@ -707,3 +707,5 @@ LAB_004a457c:
   // [seh] ExceptionList = local_10;
   return;
 }
+
+

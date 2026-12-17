@@ -1027,7 +1027,7 @@ void Screen_PC::cmd_VIEW(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
     goto LAB_00548daa;
   }
   ghidra::str::ctor((std::string *)&stack0xffffff6c,param_3);
-  splitStringBy(*(std::string *)(&stack0xffffff6c), 0);
+  splitStringBy(*(std::string *)(&stack0xffffff6c), '.');
   // [seh] local_8 = 1;
   local_54 = local_64;
   if (0xf < *(uint *)(local_64 + 0x14)) {
@@ -1348,7 +1348,7 @@ void Screen_PC::cmd_DEL(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
     }
     else {
       ghidra::str::ctor(local_70,param_3);
-      splitStringBy(*(std::string *)(local_70), 0);
+      splitStringBy(*(std::string *)(local_70), '.');
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       local_64 = local_30[0];
       if (0xf < *(uint *)(local_30[0] + 0x14)) {
@@ -1675,3 +1675,4 @@ std::string * Screen_PC::getCurrentBootString()
   ghidra::str::assign(in_stack_00000004,"booting",7);
   return in_stack_00000004;
 }
+

@@ -70,7 +70,7 @@ void TerminalEngine::executeCurrentCommand()
     // [seh] local_8 = 0;
     pbVar5 = (std::string *)((char *)this + 0x90);
     ghidra::str::ctor(abStack_90,pbVar5);
-    local_38 = (ghidra::vector *)splitStringBy(*(std::string *)(abStack_90), 0);
+    local_38 = (ghidra::vector *)splitStringBy(*(std::string *)(abStack_90), ' ');
     local_30 = (std::string *)0x0;
     local_34 = (std::string *)0x0;
     if ((ghidra::vector *)&local_44 != local_38) {
@@ -366,3 +366,4 @@ LAB_0042ba69:
                     // WARNING: Subroutine does not return
   std::_Xbad_function_call();
 }
+

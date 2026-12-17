@@ -283,7 +283,7 @@ LAB_0056e45d:
         do {
           pAVar3 = local_38;
           ghidra::str::ctor(abStack_78,(std::string *)((char *)this + 0x438));
-          splitStringBy(*(std::string *)(abStack_78), 0);
+          splitStringBy(*(std::string *)(abStack_78), '.');
           // [seh] local_8 = 0;
           piVar5 = local_50[0] + 6;
           if (0xf < (uint)local_50[0][0xb]) {
@@ -493,3 +493,4 @@ LAB_0056e780:
   // [cookie] __security_check_cookie((uint)local_18 ^ (uint)&stack0xfffffffc);
   return;
 }
+

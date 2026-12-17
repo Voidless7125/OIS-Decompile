@@ -5448,7 +5448,8 @@ LAB_004f3616:
     pSVar7 = (*(SystemManager **)(param_2 + 0x40))->getModule(0xd, true);
     if (pSVar7 != (ShipModule *)0x0) {
       fVar12 = (float)*(double *)(param_2 + 0x30);
-      (*(Sector **)(param_2 + 0x24))->getSolarRadiationAt();
+      (*(Sector **)(param_2 + 0x24))->getSolarRadiationAt(
+        Vec2((float)*(double *)(param_2 + 0x28), fVar12));
       pcVar8 = (char *)strUsingArgs((char *)local_44,"\n`2Solar: `c%.0f%%",(double)(fVar12 * 100.0))
       ;
       // [seh] local_8 = 5;

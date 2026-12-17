@@ -844,7 +844,7 @@ void Contract::performContractCompletion()
       local_14 = 0;
       pFVar1 = ghidra::any_singleton();
       local_14 = 0xffffffff;
-      (pFVar1)->setFlag(*(std::string *)(&stack0xffffff70), false);
+      (pFVar1)->setFlag(*(std::string *)(&stack0xffffff70), true);
       local_5c = local_5c + 1;
       local_58 = (Faction *)((int)local_58 + 0x18);
       iVar8 = *(int *)((char *)this + 0x54);
@@ -1070,7 +1070,7 @@ void Contract::performContractFailure()
       // [seh] local_8 = 0;
       pFVar1 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar1)->setFlag(*(std::string *)(&stack0xffffffb8), false);
+      (pFVar1)->setFlag(*(std::string *)(&stack0xffffffb8), true);
       iVar5 = *(int *)((char *)this + 0x54);
       local_14 = local_14 + 1;
       iVar4 = iVar4 + 0x18;
@@ -1144,3 +1144,4 @@ void Contract::performContractFailure()
   // [seh] ExceptionList = local_10;
   return;
 }
+

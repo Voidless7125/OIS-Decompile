@@ -530,7 +530,7 @@ LAB_00583192:
       new ((Vec2 *)&stack0xffffff08) cocos2d::Vec2((float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28),
                           (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30));
       // [seh] local_8._0_1_ = 0;
-      angleInDegreesFrom(Vec2(), Vec2());
+      angleInDegreesFrom(*(Vec2 *)&stack0xffffff08, *(Vec2 *)&stack0xffffff10);
       pcVar5 = (char *)strUsingArgs((char *)local_8c);
       // [seh] local_8._0_1_ = 0x3d;
       pcVar11 = pcVar5;

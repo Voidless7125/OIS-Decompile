@@ -1082,7 +1082,7 @@ LAB_0053b700:
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff08,
                    (std::string *)(this + *(int *)((char *)this + 0x7c) * 0x18 + 0x104));
-        splitStringBy(*(std::string *)(&stack0xffffff08), 0);
+        splitStringBy(*(std::string *)(&stack0xffffff08), '.');
         local_14._0_1_ = 0x16;
         ghidra::str::ctor((std::string *)local_48,local_54);
         local_14._0_1_ = 0x17;
@@ -3457,3 +3457,4 @@ void RoomObject::setCharacter(std::string hg_pdb_p0, CharacterLocation * hg_pdb_
   // [seh] ExceptionList = local_10;
   return;
 }
+

@@ -21,7 +21,7 @@ public:
     Ship * getShipClosestTo(Vec2 param_1, int param_2);
     Ship * getSpaceStationClosestTo();
     float getAngleToNearestStar(undefined4 param_2, undefined4 param_3);
-    float getSolarRadiationAt();
+    float getSolarRadiationAt(Vec2 param_1);
     void clearBounties();
     void setNewBounties();
     NavPoint * getNavPointNear();

@@ -432,7 +432,7 @@ LAB_004fe1b1:
     // [seh] local_8 = 0;
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar4)->setFlag(*(std::string *)(&stack0xffffff98), false);
+    (pFVar4)->setFlag(*(std::string *)(&stack0xffffff98), true);
     iVar3 = *(int *)((char *)this + 0x3c);
   }
   ghidra::str::ctor
@@ -596,7 +596,7 @@ void AIPatrol::vesselFailedHackingMe(Ship * param_1)
       // [seh] local_8 = 0;
       pFVar3 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar3)->setFlag(*(std::string *)(abStack_38), false);
+      (pFVar3)->setFlag(*(std::string *)(abStack_38), true);
     }
   }
   // [seh] ExceptionList = local_10;
@@ -634,9 +634,10 @@ void AIPatrol::vesselHackedMe(Ship * param_1)
       // [seh] local_8 = 0;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar2)->setFlag();
+      (pFVar2)->setFlag(*(std::string *)(abStack_38), true);
     }
   }
   // [seh] ExceptionList = local_10;
   return;
 }
+

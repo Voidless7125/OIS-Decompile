@@ -225,13 +225,16 @@ void ShipModule::generatePower(float param_1)
     local_10 = 1.0;
     if (*(int *)(*(int *)((char *)this + 8) + 4) == 0xd) {
       local_10 = (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x28);
-      (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt();
+      (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt(
+        Vec2(local_10, (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x30)));
       local_10 = *(float *)(*(int *)((char *)this + 8) + 0x104) * local_10;
     }
     iVar1 = (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent();
     if (0.0 < *(float *)(*(int *)((char *)this + 8) + 200) * ((float)iVar1 / 100.0) * local_10) {
       if (*(int *)(*(int *)((char *)this + 8) + 4) == 0xd) {
-        (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt();
+        (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt(
+          Vec2((float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x28),
+               (float)*(double *)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x30)));
       }
       (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent()
       ;
@@ -442,7 +445,8 @@ float ShipModule::getCurrentGenerationRate()
   
   if (*(int *)(*(int *)((char *)this + 8) + 4) == 0xd) {
     iVar1 = *(int *)(*(int *)((char *)this + 4) + 0x48);
-    (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt();
+    (*(Sector **)(*(int *)(*(int *)((char *)this + 4) + 0x48) + 0x24))->getSolarRadiationAt(
+      Vec2((float)*(double *)(iVar1 + 0x28),(float)*(double *)(iVar1 + 0x30)));
   }
   (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEfficiencyPercent();
   return (float)extraout_ST0;
@@ -790,7 +794,7 @@ void ShipModule::connect(Ship * param_1)
 LAB_004aee10:
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar3)->setFlag(*(std::string *)(local_34), false);
+    (pFVar3)->setFlag(*(std::string *)(local_34), true);
     local_20 = extraout_ECX;
     ppvVar2 = &ExceptionList;
   }
@@ -816,7 +820,7 @@ LAB_004aee10:
     // [seh] local_8 = 5;
     pFVar3 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar3)->setFlag(*(std::string *)(local_34), false);
+    (pFVar3)->setFlag(*(std::string *)(local_34), true);
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -1003,7 +1007,7 @@ LAB_004af02d:
       // [seh] local_8 = 2;
       pFVar10 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), false);
+      (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), true);
     }
     if (((char *)this_)[0x70] == (byte)0x1) {
       ((char *)this_)[0x70] = (byte)0x0;
@@ -1017,7 +1021,7 @@ LAB_004af02d:
       // [seh] local_8 = 0;
       pFVar10 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), false);
+      (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), true);
       local_40 = (Ship *)&stack0xffffff78;
       ghidra::str::assign((std::string *)&stack0xffffff78,"has_rotated",0xb);
       // [seh] local_8 = 1;
@@ -1335,7 +1339,7 @@ LAB_004af5c3:
           // [seh] local_8._0_1_ = 0xe;
           pFVar10 = ghidra::any_singleton();
           // [seh] local_8 = CONCAT31(local_8._1_3_,0xd);
-          (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), false);
+          (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), true);
           // [seh] local_8 = 0xffffffff;
           if (0xf < local_24) {
             pnVar23 = (nothrow_t *)(local_24 + 1);
@@ -1415,7 +1419,7 @@ LAB_004af5c3:
         pSVar26 = (SyntheticObject *)local_4c;
         if (!bVar6) {
           ghidra::str::ctor((std::string *)&stack0xffffff7c,pbVar17);
-          splitStringBy(*(std::string *)(&stack0xffffff7c), 0);
+          splitStringBy(*(std::string *)(&stack0xffffff7c), ':');
           // [seh] local_8 = 0x12;
           iVar9 = (local_58 - (int)local_5c) / 0x18;
           if (iVar9 == 2) {
@@ -1442,7 +1446,7 @@ LAB_004b016d:
                   // [seh] local_8._0_1_ = 0x14;
                   pFVar10 = ghidra::any_singleton();
                   // [seh] local_8 = CONCAT31(local_8._1_3_,0x12);
-                  (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), false);
+                  (pFVar10)->setFlag(*(std::string *)(&stack0xffffff78), true);
                 }
               }
             }
@@ -1539,3 +1543,4 @@ LAB_004b0369:
   // [cookie] fVar27 = (float10)__security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
   return (float)fVar27;
 }
+

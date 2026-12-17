@@ -4,6 +4,7 @@
 // work still to do.  `grep -rn ghidra::lib reconstruct/src` finds every use.
 #pragma once
 #include "ois/ghidra_compat.h"
+#include <functional>
 
 namespace ghidra { namespace lib {
 
@@ -238,13 +239,16 @@ struct _Compressed_pair {
 // parse; they do nothing.
 namespace std {
 
-inline void _Xbad_function_call() {}
+// MSVC's std::_Xbad_function_call raises std::bad_function_call; the old no-op
+// stub swallowed the error path of empty std::function calls.
+[[noreturn]] inline void _Xbad_function_call() { throw std::bad_function_call(); }
 
 template <class... A>
 inline void _Adjust_manually_vector_aligned(A &&...) {}
 
-template <std::size_t N, std::size_t M, class... A>
-inline void _Deallocate(A &&...) {}
+// std::_Deallocate<Align, Overalign>(ptr) is the allocator's operator delete.
+template <std::size_t N, std::size_t M, class T, class... A>
+inline void _Deallocate(T p, A &&...) { ::operator delete((void *)p); }
 
 template <class... A>
 struct _Default_allocator_traits {

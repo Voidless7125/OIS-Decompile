@@ -5201,7 +5201,7 @@ void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pd
   }
   ghidra::str::ctor
             ((std::string *)&stack0xffffff6c,(std::string *)(local_6c[0] + 6));
-  splitStringBy(*(std::string *)(&stack0xffffff6c), 0);
+  splitStringBy(*(std::string *)(&stack0xffffff6c), ' ');
   // [seh] local_8._0_1_ = 3;
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("me",2,in_stack_ffffff6c,in_stack_ffffff70);
   if (bVar1) {
@@ -5408,3 +5408,4 @@ void NetworkServer::forceSessionToBegin()
   // [seh] ExceptionList = local_10;
   return;
 }
+

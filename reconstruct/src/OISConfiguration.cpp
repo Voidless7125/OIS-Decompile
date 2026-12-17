@@ -706,7 +706,7 @@ LAB_004b17b2:
 LAB_004b1800:
       ghidra::str::ctor
                 (abStack_20f0,(std::string *)(local_2070 + local_2064 * 0x18));
-      splitStringBy(*(std::string *)(abStack_20f0), 0);
+      splitStringBy(*(std::string *)(abStack_20f0), '=');
       iVar15 = local_2060;
       // [seh] local_8._0_1_ = 4;
       if ((local_205c - local_2060) / 0x18 == 2) {
@@ -915,7 +915,7 @@ LAB_004b1800:
                         if (bVar4) {
                           ghidra::str::ctor
                                     (abStack_20f0,(std::string *)(iVar15 + 0x18));
-                          splitStringBy(*(std::string *)(abStack_20f0), 0);
+                          splitStringBy(*(std::string *)(abStack_20f0), ', ',');
                           // [seh] local_8._0_1_ = 5;
                           if (1 < (uint)((local_2078 - (int)local_207c) / 0x18)) {
                             local_204c = (InputConfiguration *)local_207c;
@@ -1423,3 +1423,5 @@ LAB_004b338d:
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
   return;
 }
+
+

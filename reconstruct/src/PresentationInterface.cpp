@@ -1292,7 +1292,7 @@ void PresentationInterface::boardDockedVessel(Ship * param_1)
     // [seh] local_8._0_1_ = 1;
     pFVar1 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (pFVar1)->setFlag(*(std::string *)(&stack0xffffff90), false);
+    (pFVar1)->setFlag(*(std::string *)(&stack0xffffff90), true);
     pppuStack_64 = (undefined4 ***)0x52f529;
     pbVar2 = (std::string *)strUsingArgs((char *)local_44);
     ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,pbVar2);
@@ -1316,7 +1316,7 @@ void PresentationInterface::boardDockedVessel(Ship * param_1)
     // [seh] local_8._0_1_ = 2;
     pFVar1 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (pFVar1)->setFlag(*(std::string *)(&stack0xffffff90), false);
+    (pFVar1)->setFlag(*(std::string *)(&stack0xffffff90), true);
     if (0xf < local_18) {
       pnVar5 = (nothrow_t *)(local_18 + 1);
       ppppuVar4 = (undefined4 ****)local_2c[0];
@@ -3112,7 +3112,7 @@ void PresentationInterface::onMouseUp(Event * param_1)
           // [seh] local_8._0_1_ = 1;
           pFVar4 = ghidra::any_singleton();
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
-          (pFVar4)->setFlag(*(std::string *)(&stack0xffffff9c), false);
+          (pFVar4)->setFlag(*(std::string *)(&stack0xffffff9c), true);
         }
         moveToCameraPos(-1,fVar2);
       }
@@ -3513,7 +3513,7 @@ LAB_005329f6:
         // [seh] local_8 = 1;
         pFVar11 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        (pFVar11)->setFlag(*(std::string *)(&stack0xffffff44), false);
+        (pFVar11)->setFlag(*(std::string *)(&stack0xffffff44), true);
       }
     }
     iVar2 = *(int *)(*(int *)((char *)this + 0x34c) + 0x3c);
@@ -4831,3 +4831,4 @@ bool PresentationInterface::hasForcedConversationPending()
   // [seh] ExceptionList = local_10;
   return false;
 }
+

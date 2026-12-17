@@ -2885,7 +2885,7 @@ LAB_004bfa4a:
         ghidra::Singleton<void>::instance = (FlagManager *)pwVar19;
       }
       local_14 = CONCAT31(local_14._1_3_,0xd);
-      (ghidra::Singleton<void>::instance)->setFlag();
+      ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xfffffee0), true);
       if (0xf < local_28) {
         pnVar22 = (nothrow_t *)(local_28 + 1);
         pwVar15 = local_3c[0];

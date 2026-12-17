@@ -406,9 +406,11 @@ LAB_00585757:
 
 
 // Ghidra: void __thiscall UI_SelectTray::mouseMove(UI_SelectTray *this,undefined4 param_2,undefined4 param_3)
-void UI_SelectTray::mouseMove(undefined4 param_2, undefined4 param_3)
+void UI_SelectTray::mouseMove(Vec2 hg_pdb_p0)
 
 {
+  undefined4 param_2 = *(undefined4 *)&hg_pdb_p0.x;
+  undefined4 param_3 = *(undefined4 *)&hg_pdb_p0.y;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   uint uVar2;
@@ -421,7 +423,7 @@ void UI_SelectTray::mouseMove(undefined4 param_2, undefined4 param_3)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  bVar1 = checkButtonStates(param_2,param_3);
+  bVar1 = checkButtonStates(hg_pdb_p0);
   if (bVar1) {
     (**(code **)(*(int *)this + 0x294))(uVar2);
   }
@@ -431,9 +433,11 @@ void UI_SelectTray::mouseMove(undefined4 param_2, undefined4 param_3)
 
 
 // Ghidra: void __thiscall UI_SelectTray::mouseUp(UI_SelectTray *this,float param_2,float param_3)
-void UI_SelectTray::mouseUp(float param_2, float param_3)
+void UI_SelectTray::mouseUp(Vec2 hg_pdb_p0)
 
 {
+  float param_2 = hg_pdb_p0.x;
+  float param_3 = hg_pdb_p0.y;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
   uint uVar2;
@@ -458,7 +462,7 @@ void UI_SelectTray::mouseUp(float param_2, float param_3)
   // [cookie] pcVar6 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  checkButtonStates(param_2,param_3);
+  checkButtonStates(hg_pdb_p0);
   bVar4 = shipDataCanPrev((ShipDataInputType)pcVar6);
   bVar5 = shipDataCanNext((ShipDataInputType)pcVar6);
   if ((((char *)this)[0x468] == (byte)0x0) || (!bVar4)) {
@@ -530,9 +534,11 @@ void UI_SelectTray::mouseCancel()
 
 
 // Ghidra: bool __thiscall UI_SelectTray::checkButtonStates(UI_SelectTray *this,float param_2,float param_3)
-bool UI_SelectTray::checkButtonStates(float param_2, float param_3)
+bool UI_SelectTray::checkButtonStates(Vec2 hg_pdb_p0)
 
 {
+  float param_2 = hg_pdb_p0.x;
+  float param_3 = hg_pdb_p0.y;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;

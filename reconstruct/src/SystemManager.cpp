@@ -361,7 +361,7 @@ LAB_005238ff:
   }
   pFVar6 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar6)->setFlag(*(std::string *)(local_40), false);
+  (pFVar6)->setFlag(*(std::string *)(local_40), true);
 switchD_0052396a_caseD_9:
   if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) != '\0') {
     puVar7 = (undefined4 *)(*(int *)(this_00 + 8) + 0x50);
@@ -373,7 +373,7 @@ switchD_0052396a_caseD_9:
     // [seh] local_8 = 5;
     pFVar6 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar6)->setFlag(*(std::string *)(local_40), false);
+    (pFVar6)->setFlag(*(std::string *)(local_40), true);
   }
   // [seh] ExceptionList = local_10;
   return true;
@@ -930,7 +930,7 @@ void SystemManager::resetHardware(int param_1)
             // [seh] local_8 = 0;
             pFVar5 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
-            (pFVar5)->setFlag(*(std::string *)(local_40), false);
+            (pFVar5)->setFlag(*(std::string *)(local_40), true);
           }
           piVar1 = *(int **)(*(int *)((char *)this + 0x3c) + uVar6 * 4);
           if (*(int *)(piVar1[2] + 4) == 2) {
@@ -1669,3 +1669,5 @@ void SystemManager::damage(HullLocation param_1, float param_2, DamageType param
   newDamage(param_1,param_2,in_stack_fffffff8);
   return;
 }
+
+

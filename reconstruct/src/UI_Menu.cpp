@@ -736,7 +736,7 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
       piVar7 = (int *)0x0;
 LAB_005703cf:
       ghidra::str::ctor(abStack_64,(std::string *)(piVar7 + 0xd));
-      splitStringBy(*(std::string *)(abStack_64), 0);
+      splitStringBy(*(std::string *)(abStack_64), ', ',');
       // [seh] local_8 = 0;
       for (pbVar11 = local_3c; pbVar11 != local_38; pbVar11 = pbVar11 + 0x18) {
         ghidra::str::ctor((std::string *)local_2c,pbVar11);
@@ -812,7 +812,7 @@ void UI_Menu::runTrigger(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_48,(std::string *)&param_2);
-  splitStringBy(*(std::string *)(abStack_48), 0);
+  splitStringBy(*(std::string *)(abStack_48), '=');
   iVar6 = local_20;
   // [seh] local_8._0_1_ = 1;
   bVar3 = ghidra::lib::_Traits_equal___x28_x29("quit",4,(char *)pSVar4,unaff_EDI);
@@ -934,14 +934,14 @@ void UI_Menu::runTrigger(void * param_2)
             // [seh] local_8._0_1_ = 4;
             pFVar10 = ghidra::any_singleton();
             // [seh] local_8._0_1_ = 1;
-            (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
+            (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), true);
             local_14 = (PresentationInterface *)&stack0xffffffb4;
             ghidra::str::assign((std::string *)&stack0xffffffb4,"can_continue_game",0x11)
             ;
             // [seh] local_8._0_1_ = 5;
             pFVar10 = ghidra::any_singleton();
             // [seh] local_8._0_1_ = 1;
-            (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
+            (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), true);
             local_14 = (PresentationInterface *)&stack0xffffffb4;
             ghidra::str::assign
                       ((std::string *)&stack0xffffffb4,"can_confirm_delete_save",0x17);
@@ -954,7 +954,7 @@ void UI_Menu::runTrigger(void * param_2)
         // [seh] local_8._0_1_ = 7;
         pFVar10 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 1;
-        (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
+        (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), true);
         local_14 = (PresentationInterface *)&stack0xffffffb4;
         ghidra::str::assign((std::string *)&stack0xffffffb4,"can_delete_save",0xf);
         // [seh] local_8._0_1_ = 8;
@@ -978,7 +978,7 @@ void UI_Menu::runTrigger(void * param_2)
         // [seh] local_8._0_1_ = 0xb;
         pFVar10 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 1;
-        (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
+        (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), true);
         local_14 = (PresentationInterface *)&stack0xffffffb4;
         ghidra::str::assign((std::string *)&stack0xffffffb4,"can_delete_save",0xf);
         // [seh] local_8._0_1_ = 0xc;
@@ -1073,7 +1073,7 @@ void UI_Menu::clearMenu()
   bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
   if (!bVar2) {
     ghidra::str::ctor(abStack_64,(std::string *)(iVar8 + 0x280));
-    splitStringBy(*(std::string *)(abStack_64), 0);
+    splitStringBy(*(std::string *)(abStack_64), ', ',');
     // [seh] local_8 = 0;
     for (pbVar7 = local_3c; pbVar7 != local_38; pbVar7 = pbVar7 + 0x18) {
       ghidra::str::ctor((std::string *)local_2c,pbVar7);
@@ -1453,7 +1453,7 @@ LAB_00571376:
         ghidra::Singleton<void>::instance = (FlagManager *)pAVar10;
       }
       // [seh] local_8 = CONCAT31(local_8._1_3_,5);
-      (ghidra::Singleton<void>::instance)->setFlag();
+      ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xffffff68), true);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_30) {
         pnVar13 = (nothrow_t *)(local_30 + 1);
@@ -1728,3 +1728,5 @@ bool UI_Menu::containsPoint(undefined4 param_2, undefined4 param_3)
   // [seh] ExceptionList = local_10;
   return bVar1;
 }
+
+

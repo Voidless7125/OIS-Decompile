@@ -765,8 +765,8 @@ double ShipNumericalData::getSolarRadiationPercent(Ship * param_1, int param_2)
     return 0.0;
   }
   fVar1 = (float)*(double *)(param_1 + 0x28);
-  (*(Sector **)(param_1 + 0x24))->getSolarRadiationAt()
-  ;
+  (*(Sector **)(param_1 + 0x24))->getSolarRadiationAt(
+    Vec2(fVar1, (float)*(double *)(param_1 + 0x30)));
   return (double)(fVar1 * 100.0);
 }
 

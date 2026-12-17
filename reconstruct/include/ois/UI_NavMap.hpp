@@ -14,7 +14,7 @@ public:
     void render();
     void renderMiniMap();
     void sectorModeClick(float param_2, float param_3);
-    void editorModeClick();
+    void editorModeClick(Vec2 param_1);
     void mouseHoverUpdate(undefined4 param_2, undefined4 param_3);
     void mouseUp(undefined4 param_2, undefined4 param_3);
     void specialDataCheckFunction(float param_1);

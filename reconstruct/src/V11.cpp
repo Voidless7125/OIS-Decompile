@@ -1029,7 +1029,7 @@ LAB_004c8839:
         local_78[0x14] = (ghidra::vector)0x0;
       }
       // [seh] local_8._0_1_ = 8;
-      ((FlagManager *)0)->setFlag(std::string(), false);
+      ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(std::string(), true);
       // [seh] local_8._0_1_ = 2;
       if (0xf < local_18) {
         pnVar15 = (nothrow_t *)(local_18 + 1);
@@ -1677,3 +1677,4 @@ LAB_004ca01a:
   // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
   return;
 }
+

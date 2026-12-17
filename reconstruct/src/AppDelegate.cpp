@@ -148,7 +148,7 @@ bool AppDelegate::applicationDidFinishLaunching()
   ghidra::str::ctor
             ((std::string *)&stack0xffffff68,
              (std::string *)&OISConfiguration::currentResolutionStr);
-  splitStringBy(*(std::string *)(&stack0xffffff68), 0);
+  splitStringBy(*(std::string *)(&stack0xffffff68), 'x');
   // [seh] local_8 = 2;
   if ((local_6c - (int)local_70) / 0x18 == 2) {
     pcVar5 = local_70;
@@ -371,3 +371,4 @@ void AppDelegate::applicationWillEnterForeground()
   // [seh] ExceptionList = local_10;
   return;
 }
+

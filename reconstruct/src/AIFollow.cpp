@@ -174,7 +174,7 @@ LAB_004fcc50:
   // [seh] local_8 = 1;
   pFVar5 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pFVar5)->setFlag(*(std::string *)(&stack0xffffffc4), false);
+  (pFVar5)->setFlag(*(std::string *)(&stack0xffffffc4), true);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -267,3 +267,4 @@ void AIFollow::leaveState()
   *(undefined4 *)((char *)this + 100) = 0;
   return;
 }
+

@@ -258,9 +258,11 @@ void UI_Selector::specialDataCheckFunction(float param_1)
 
 
 // Ghidra: void __thiscall UI_Selector::mouseMove(UI_Selector *this,undefined4 param_2,undefined4 param_3)
-void UI_Selector::mouseMove(undefined4 param_2, undefined4 param_3)
+void UI_Selector::mouseMove(Vec2 hg_pdb_p0)
 
 {
+  undefined4 param_2 = *(undefined4 *)&hg_pdb_p0.x;
+  undefined4 param_3 = *(undefined4 *)&hg_pdb_p0.y;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   uint uVar2;
@@ -273,7 +275,7 @@ void UI_Selector::mouseMove(undefined4 param_2, undefined4 param_3)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  bVar1 = checkButtonStates(param_2);
+  bVar1 = checkButtonStates(hg_pdb_p0);
   if (bVar1) {
     (**(code **)(*(int *)this + 0x294))(uVar2);
   }
@@ -283,9 +285,11 @@ void UI_Selector::mouseMove(undefined4 param_2, undefined4 param_3)
 
 
 // Ghidra: void __thiscall UI_Selector::mouseUp(UI_Selector *this,undefined4 param_2,undefined4 param_3)
-void UI_Selector::mouseUp(undefined4 param_2, undefined4 param_3)
+void UI_Selector::mouseUp(Vec2 hg_pdb_p0)
 
 {
+  undefined4 param_2 = *(undefined4 *)&hg_pdb_p0.x;
+  undefined4 param_3 = *(undefined4 *)&hg_pdb_p0.y;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;
@@ -303,7 +307,7 @@ void UI_Selector::mouseUp(undefined4 param_2, undefined4 param_3)
   // [cookie] SVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  checkButtonStates(param_2);
+  checkButtonStates(hg_pdb_p0);
   bVar1 = shipDataCanPrev(SVar3);
   bVar2 = shipDataCanNext(SVar3);
   if ((((char *)this)[0x448] == (byte)0x0) || (!bVar1)) {
@@ -337,9 +341,10 @@ void UI_Selector::mouseCancel()
 
 
 // Ghidra: bool __thiscall UI_Selector::checkButtonStates(UI_Selector *this,float param_2)
-bool UI_Selector::checkButtonStates(float param_2)
+bool UI_Selector::checkButtonStates(Vec2 hg_pdb_p0)
 
 {
+  float param_2 = hg_pdb_p0.x;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;

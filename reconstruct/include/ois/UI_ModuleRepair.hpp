@@ -21,7 +21,7 @@ public:
     bool anyScrews();
     void mouseHoverUpdate(undefined4 param_2, float param_3);
     void mouseUp(float param_2, float param_3);
-    int getComponentSlot();
+    int getComponentSlot(Vec2 param_1);
     void dragOnto(int param_1, int param_2, undefined4 param_4, float param_5);
     std::string * getDragLook(std::string * param_2, undefined4 param_3, float param_4);
     int getDragValue(undefined4 param_2, float param_3);

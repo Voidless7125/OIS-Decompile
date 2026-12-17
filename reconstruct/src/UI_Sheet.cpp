@@ -177,8 +177,8 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   if (bVar7) {
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"titles",6);
-    ((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_9c));
-    pvVar11 = (ghidra::vector *)splitStringBy(*(std::string *)(local_9c), 0);
+    std::string * const opt_titles = ((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_9c));
+    pvVar11 = (ghidra::vector *)splitStringBy(*(std::string *)opt_titles, '|');
     if ((ghidra::vector *)((char *)this + 0x480) != pvVar11) {
       ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0x480));
       *(undefined4 *)((char *)this + 0x480) = *(undefined4 *)pvVar11;
@@ -198,8 +198,8 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   if (bVar7) {
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"widths",6);
-    ((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_9c));
-    splitStringBy(*(std::string *)(local_9c), 0);
+    std::string * const opt_widths = ((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_9c));
+    splitStringBy(*(std::string *)opt_widths, '|');
     local_14._0_1_ = 8;
     local_50 = 0;
     if (0 < *(int *)((char *)this + 0x43c)) {
