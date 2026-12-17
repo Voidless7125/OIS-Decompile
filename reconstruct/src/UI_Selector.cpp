@@ -8,29 +8,29 @@
 void UI_Selector::cleanupRender()
 
 {
-  if (*(int **)((char *)this + 0x42c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x42c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x42c) = 0;
+  if ((*(int **)&this->prevButton) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->prevButton) + 0x138))(1);
+    (*(undefined4 *)&this->prevButton) = 0;
   }
-  if (*(int **)((char *)this + 0x430) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x430) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x430) = 0;
+  if ((*(int **)&this->prevButtonLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->prevButtonLabel) + 0x138))(1);
+    (*(undefined4 *)&this->prevButtonLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x434) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x434) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x434) = 0;
+  if ((*(int **)&this->nextButton) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->nextButton) + 0x138))(1);
+    (*(undefined4 *)&this->nextButton) = 0;
   }
-  if (*(int **)((char *)this + 0x438) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x438) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x438) = 0;
+  if ((*(int **)&this->nextButtonLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->nextButtonLabel) + 0x138))(1);
+    (*(undefined4 *)&this->nextButtonLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x43c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x43c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x43c) = 0;
+  if ((*(int **)&this->valueBackground) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->valueBackground) + 0x138))(1);
+    (*(undefined4 *)&this->valueBackground) = 0;
   }
-  if (*(int **)((char *)this + 0x440) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x440) = 0;
+  if ((*(int **)&this->valueLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->valueLabel) + 0x138))(1);
+    (*(undefined4 *)&this->valueLabel) = 0;
   }
   return;
 }
@@ -82,7 +82,7 @@ void UI_Selector::render()
   // [seh] local_8 = (uint)!bVar2;
   pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
   // [seh] local_8 = 0xffffffff;
-  *(Scale9Sprite **)((char *)this + 0x42c) = pSVar5;
+  this->prevButton = pSVar5;
   if (0xf < local_18) {
     pnVar8 = (nothrow_t *)(local_18 + 1);
     pvVar7 = local_2c[0];
@@ -96,10 +96,10 @@ void UI_Selector::render()
   local_38 = 0;
   local_34 = 0;
   // [seh] local_8 = 2;
-  (**(code **)(**(int **)((char *)this + 0x42c) + 0xa0))();
+  (**(code **)(*(*(int **)&this->prevButton) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x42c) + 0x48))();
-  iVar1 = **(int **)((char *)this + 0x42c);
+  (**(code **)(*(*(int **)&this->prevButton) + 0x48))();
+  iVar1 = *(*(int **)&this->prevButton);
   new ((Size *)&local_38) cocos2d::Size(11.0,12.0);
   (**(code **)(iVar1 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
@@ -108,19 +108,19 @@ void UI_Selector::render()
   }
   else {
     uVar9 = 0x37;
-    if (((char *)this)[0x448] != (byte)0x0) {
+    if (this->hoverPrev != (byte)0x0) {
       uVar9 = 0x25;
     }
   }
   strUsingArgs((char *)&stack0xffffff84,"`%c`a3",uVar9);
   pUVar6 = UIText::create(*(std::string *)(&stack0xffffff84), 0.0f, false);
-  *(UIText **)((char *)this + 0x430) = pUVar6;
+  this->prevButtonLabel = pUVar6;
   local_38 = 0x3f000000;
   local_34 = 0x3f000000;
   // [seh] local_8 = 3;
   (**(code **)(*(int *)pUVar6 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x430) + 0x48))();
+  (**(code **)(*(*(int **)&this->prevButtonLabel) + 0x48))();
   (**(code **)(*(int *)this + 0x108))();
   if ((local_2e == '\0') && (local_2d == '\0')) {
     pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
@@ -132,7 +132,7 @@ void UI_Selector::render()
   }
   pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
   // [seh] local_8 = 0xffffffff;
-  *(Scale9Sprite **)((char *)this + 0x43c) = pSVar5;
+  this->valueBackground = pSVar5;
   if (0xf < local_18) {
     pnVar8 = (nothrow_t *)(local_18 + 1);
     pvVar7 = local_2c[0];
@@ -146,30 +146,30 @@ void UI_Selector::render()
   local_38 = 0;
   local_34 = 0;
   // [seh] local_8 = 6;
-  (**(code **)(**(int **)((char *)this + 0x43c) + 0xa0))();
+  (**(code **)(*(*(int **)&this->valueBackground) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x43c) + 0x48))();
-  iVar1 = **(int **)((char *)this + 0x43c);
-  new ((Size *)&local_38) cocos2d::Size((float)*(int *)((char *)this + 0x44c),12.0);
+  (**(code **)(*(*(int **)&this->valueBackground) + 0x48))();
+  iVar1 = *(*(int **)&this->valueBackground);
+  new ((Size *)&local_38) cocos2d::Size((float)this->valueWidth,12.0);
   (**(code **)(iVar1 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
   ghidra::str::ctor
-            ((std::string *)&stack0xffffff84,*(std::string **)((char *)this + 0x444));
+            ((std::string *)&stack0xffffff84,this->valueText);
   pUVar6 = UIText::create(*(std::string *)(&stack0xffffff84), 0.0f, false);
-  *(UIText **)((char *)this + 0x440) = pUVar6;
+  this->valueLabel = pUVar6;
   local_38 = 0x3f000000;
   local_34 = 0x3f000000;
   // [seh] local_8 = 7;
   (**(code **)(*(int *)pUVar6 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x440) + 0x48))();
+  (**(code **)(*(*(int **)&this->valueLabel) + 0x48))();
   (**(code **)(*(int *)this + 0x108))();
   if (local_2e == '\0') {
     pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 9;
     pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
     // [seh] local_8 = 0xffffffff;
-    *(Scale9Sprite **)((char *)this + 0x434) = pSVar5;
+    this->nextButton = pSVar5;
     if (0xf < local_18) {
       pnVar8 = (nothrow_t *)(local_18 + 1);
       pvVar7 = local_2c[0];
@@ -187,7 +187,7 @@ void UI_Selector::render()
     // [seh] local_8 = 8;
     pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
     // [seh] local_8 = 0xffffffff;
-    *(Scale9Sprite **)((char *)this + 0x434) = pSVar5;
+    this->nextButton = pSVar5;
     if (0xf < local_18) {
       pnVar8 = (nothrow_t *)(local_18 + 1);
       pvVar7 = local_2c[0];
@@ -204,29 +204,29 @@ LAB_00584839:
       operator_delete(pvVar7,pnVar8);
     }
     uVar9 = 0x37;
-    if (((char *)this)[0x449] != (byte)0x0) {
+    if (this->hoverNext != (byte)0x0) {
       uVar9 = 0x25;
     }
   }
   local_38 = 0;
   local_34 = 0;
   // [seh] local_8 = 10;
-  (**(code **)(**(int **)((char *)this + 0x434) + 0xa0))();
+  (**(code **)(*(*(int **)&this->nextButton) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x434) + 0x48))();
-  iVar1 = **(int **)((char *)this + 0x434);
+  (**(code **)(*(*(int **)&this->nextButton) + 0x48))();
+  iVar1 = *(*(int **)&this->nextButton);
   new ((Size *)&local_38) cocos2d::Size(11.0,12.0);
   (**(code **)(iVar1 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs((char *)&stack0xffffff84,"`%c`a4",uVar9);
   pUVar6 = UIText::create(*(std::string *)(&stack0xffffff84), 0.0f, false);
-  *(UIText **)((char *)this + 0x438) = pUVar6;
+  this->nextButtonLabel = pUVar6;
   local_38 = 0x3f000000;
   local_34 = 0x3f000000;
   // [seh] local_8 = 0xb;
   (**(code **)(*(int *)pUVar6 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x438) + 0x48))();
+  (**(code **)(*(*(int **)&this->nextButtonLabel) + 0x48))();
   (**(code **)(*(int *)this + 0x108))();
   iVar1 = *(int *)this;
   new (local_40) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
@@ -248,9 +248,9 @@ void UI_Selector::specialDataCheckFunction(float param_1)
   
   UVar1 = (UI_Selector)shipDataCanPrev(unaff_ESI);
   UVar2 = (UI_Selector)shipDataCanNext(unaff_ESI);
-  if ((UVar1 != ((char *)this)[0x428]) || (UVar2 != ((char *)this)[0x429])) {
-    ((char *)this)[0x429] = UVar2;
-    ((char *)this)[0x428] = UVar1;
+  if ((UVar1 != this->canPrev) || (UVar2 != this->canNext)) {
+    this->canNext = UVar2;
+    this->canPrev = UVar1;
     (**(code **)(*(int *)this + 0x294))();
   }
   return;
@@ -310,8 +310,8 @@ void UI_Selector::mouseUp(Vec2 hg_pdb_p0)
   checkButtonStates(hg_pdb_p0);
   bVar1 = shipDataCanPrev(SVar3);
   bVar2 = shipDataCanNext(SVar3);
-  if ((((char *)this)[0x448] == (byte)0x0) || (!bVar1)) {
-    if ((((char *)this)[0x449] == (byte)0x0) || (!bVar2)) goto LAB_00584f74;
+  if ((this->hoverPrev == (byte)0x0) || (!bVar1)) {
+    if ((this->hoverNext == (byte)0x0) || (!bVar2)) goto LAB_00584f74;
     shipDataChangeNext(SVar3);
     SVar5 = 8;
   }
@@ -324,7 +324,7 @@ void UI_Selector::mouseUp(Vec2 hg_pdb_p0)
   this_00 = ghidra::any_singleton();
   (this_00)->playSound(pSVar4, SVar5, iVar6);
 LAB_00584f74:
-  *(undefined2 *)((char *)this + 0x448) = 0;
+  (*(undefined2 *)&this->hoverPrev) = 0;
   (**(code **)(*(int *)this + 0x294))();
   // [seh] ExceptionList = local_10;
   return;
@@ -335,7 +335,7 @@ LAB_00584f74:
 void UI_Selector::mouseCancel()
 
 {
-  *(undefined2 *)((char *)this + 0x448) = 0;
+  (*(undefined2 *)&this->hoverPrev) = 0;
   return;
 }
 
@@ -370,12 +370,12 @@ bool UI_Selector::checkButtonStates(Vec2 hg_pdb_p0)
   if ((bVar2) && ((float)(*(int *)((char *)this + 0x2a0) + -0xb) <= param_2)) {
     UVar3 = (UI_Selector)(param_2 <= (float)*(int *)((char *)this + 0x2a0));
   }
-  if ((UVar5 == ((char *)this)[0x448]) && (UVar3 == ((char *)this)[0x449])) {
+  if ((UVar5 == this->hoverPrev) && (UVar3 == this->hoverNext)) {
     // [seh] ExceptionList = local_10;
     return false;
   }
-  ((char *)this)[0x449] = UVar3;
-  ((char *)this)[0x448] = UVar5;
+  this->hoverNext = UVar3;
+  this->hoverPrev = UVar5;
   // [seh] ExceptionList = local_10;
   return true;
 }

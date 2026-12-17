@@ -25,44 +25,44 @@ UI_SelectTray::~UI_SelectTray()
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  if (*(int **)((char *)this + 0x438) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x438) + 0x138))(1,uVar3);
-    *(undefined4 *)((char *)this + 0x438) = 0;
+  if ((*(int **)&this->prevButton) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->prevButton) + 0x138))(1,uVar3);
+    (*(undefined4 *)&this->prevButton) = 0;
   }
-  if (*(int **)((char *)this + 0x43c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x43c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x43c) = 0;
+  if ((*(int **)&this->prevButtonLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->prevButtonLabel) + 0x138))(1);
+    (*(undefined4 *)&this->prevButtonLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x440) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x440) = 0;
+  if ((*(int **)&this->nextButton) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->nextButton) + 0x138))(1);
+    (*(undefined4 *)&this->nextButton) = 0;
   }
-  if (*(int **)((char *)this + 0x444) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x444) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x444) = 0;
+  if ((*(int **)&this->nextButtonLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->nextButtonLabel) + 0x138))(1);
+    (*(undefined4 *)&this->nextButtonLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x448) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x448) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x448) = 0;
+  if ((*(int **)&this->trayBackground) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->trayBackground) + 0x138))(1);
+    (*(undefined4 *)&this->trayBackground) = 0;
   }
   uVar3 = 0;
-  iVar5 = *(int *)((char *)this + 0x44c);
-  if (*(int *)((char *)this + 0x450) - iVar5 >> 2 != 0) {
+  iVar5 = (*(int *)&this->optionLabelsBegin);
+  if ((*(int *)&this->optionLabelsEnd) - iVar5 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar5 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x44c) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->optionLabelsBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar5 = *(int *)((char *)this + 0x44c);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x450) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->optionLabelsBegin);
+    } while (uVar3 < (uint)((*(int *)&this->optionLabelsEnd) - iVar5 >> 2));
   }
-  *(int *)((char *)this + 0x450) = iVar5;
-  ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0x45c));
-  pvVar2 = *(void **)((char *)this + 0x44c);
+  (*(int *)&this->optionLabelsEnd) = iVar5;
+  ghidra::lib::vector___Tidy((ghidra::vector *)&this->possibleValuesBegin);
+  pvVar2 = this->optionLabelsBegin;
   if (pvVar2 != (void *)0x0) {
-    pnVar6 = (nothrow_t *)(*(int *)((char *)this + 0x454) - (int)pvVar2 & 0xfffffffc);
+    pnVar6 = (nothrow_t *)((*(int *)&this->optionLabelsCap) - (int)pvVar2 & 0xfffffffc);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar6) {
       pvVar4 = *(void **)((int)pvVar2 + -4);
@@ -73,9 +73,9 @@ UI_SelectTray::~UI_SelectTray()
       }
     }
     operator_delete(pvVar4,pnVar6);
-    *(undefined4 *)((char *)this + 0x44c) = 0;
-    *(undefined4 *)((char *)this + 0x450) = 0;
-    *(undefined4 *)((char *)this + 0x454) = 0;
+    (*(undefined4 *)&this->optionLabelsBegin) = 0;
+    (*(undefined4 *)&this->optionLabelsEnd) = 0;
+    (*(undefined4 *)&this->optionLabelsCap) = 0;
   }
   *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
@@ -93,40 +93,40 @@ void UI_SelectTray::cleanupRender()
   int iVar2;
   uint uVar3;
   
-  if (*(int **)((char *)this + 0x438) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x438) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x438) = 0;
+  if ((*(int **)&this->prevButton) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->prevButton) + 0x138))(1);
+    (*(undefined4 *)&this->prevButton) = 0;
   }
-  if (*(int **)((char *)this + 0x43c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x43c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x43c) = 0;
+  if ((*(int **)&this->prevButtonLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->prevButtonLabel) + 0x138))(1);
+    (*(undefined4 *)&this->prevButtonLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x440) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x440) = 0;
+  if ((*(int **)&this->nextButton) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->nextButton) + 0x138))(1);
+    (*(undefined4 *)&this->nextButton) = 0;
   }
-  if (*(int **)((char *)this + 0x444) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x444) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x444) = 0;
+  if ((*(int **)&this->nextButtonLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->nextButtonLabel) + 0x138))(1);
+    (*(undefined4 *)&this->nextButtonLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x448) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x448) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x448) = 0;
+  if ((*(int **)&this->trayBackground) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->trayBackground) + 0x138))(1);
+    (*(undefined4 *)&this->trayBackground) = 0;
   }
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x44c);
-  if (*(int *)((char *)this + 0x450) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->optionLabelsBegin);
+  if ((*(int *)&this->optionLabelsEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x44c) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->optionLabelsBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x44c);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x450) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->optionLabelsBegin);
+    } while (uVar3 < (uint)((*(int *)&this->optionLabelsEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x450) = iVar2;
+  (*(int *)&this->optionLabelsEnd) = iVar2;
   return;
 }
 
@@ -179,27 +179,27 @@ void UI_SelectTray::render()
   local_14 = puVar4;
   (**(code **)(*(int *)this + 0x290))();
   pvVar5 = (ghidra::vector *)getShipCheckDataPossibleValues((ShipDataInputType)puVar4);
-  this_00 = (ghidra::vector *)((char *)this + 0x45c);
+  this_00 = (ghidra::vector *)&this->possibleValuesBegin;
   if (this_00 != pvVar5) {
     ghidra::lib::vector___Tidy(this_00);
     *(undefined4 *)this_00 = *(undefined4 *)pvVar5;
-    *(undefined4 *)((char *)this + 0x460) = *(undefined4 *)(pvVar5 + 4);
-    *(undefined4 *)((char *)this + 0x464) = *(undefined4 *)(pvVar5 + 8);
+    (*(undefined4 *)&this->possibleValuesEnd) = *(undefined4 *)(pvVar5 + 4);
+    (*(undefined4 *)&this->possibleValuesCap) = *(undefined4 *)(pvVar5 + 8);
     *(undefined4 *)pvVar5 = 0;
     *(undefined4 *)(pvVar5 + 4) = 0;
     *(undefined4 *)(pvVar5 + 8) = 0;
   }
   ghidra::lib::vector___Tidy(local_20);
-  *(int *)((char *)this + 0x428) =
+  this->visibleRows =
        (int)(*(int *)((char *)this + 0x2a4) + -6 + (*(int *)((char *)this + 0x2a4) + -6 >> 0x1f & 7U)) >> 3;
-  *(int *)((char *)this + 0x434) = *(int *)((char *)this + 0x2a0) + -0xd;
+  this->panelWidth = *(int *)((char *)this + 0x2a0) + -0xd;
   local_2d = shipDataCanPrev((ShipDataInputType)puVar4);
   local_2e = shipDataCanNext((ShipDataInputType)puVar4);
   pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 0;
   pSVar7 = cocos2d::ui::Scale9Sprite::create(pbVar6);
   // [seh] local_8 = 0xffffffff;
-  *(Scale9Sprite **)((char *)this + 0x448) = pSVar7;
+  this->trayBackground = pSVar7;
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
     pvVar10 = local_2c[0];
@@ -216,25 +216,25 @@ void UI_SelectTray::render()
   local_38 = 0;
   local_34 = (AnimationFrames *)0x0;
   // [seh] local_8 = 1;
-  (**(code **)(**(int **)((char *)this + 0x448) + 0xa0))();
+  (**(code **)(*(*(int **)&this->trayBackground) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x448) + 0x48))();
-  iVar12 = **(int **)((char *)this + 0x448);
-  uVar8 = (uint)(new ((Size *)&local_1c) cocos2d::Size((float)*(int *)((char *)this + 0x434),
+  (**(code **)(*(*(int **)&this->trayBackground) + 0x48))();
+  iVar12 = *(*(int **)&this->trayBackground);
+  uVar8 = (uint)(new ((Size *)&local_1c) cocos2d::Size((float)this->panelWidth,
                               (float)*(int *)((char *)this + 0x2a4)));
   (**(code **)(iVar12 + 0xac))();
-  pcVar15 = *(char **)((char *)this + 0x448);
+  pcVar15 = (*(char **)&this->trayBackground);
   (**(code **)(*(int *)this + 0x10c))();
   iVar12 = *(int *)this_00;
   local_3c = 0;
-  iVar13 = *(int *)((char *)this + 0x460) - iVar12 >> 0x1f;
-  if ((*(int *)((char *)this + 0x460) - iVar12) / 0x18 + iVar13 != iVar13) {
+  iVar13 = (*(int *)&this->possibleValuesEnd) - iVar12 >> 0x1f;
+  if (((*(int *)&this->possibleValuesEnd) - iVar12) / 0x18 + iVar13 != iVar13) {
     iVar13 = 0;
     local_40 = 0;
     do {
-      if ((*(int *)((char *)this + 0x430) <= (int)local_3c) &&
-         ((int)local_3c <= *(int *)((char *)this + 0x428) + *(int *)((char *)this + 0x430))) {
-        pcVar1 = *(char **)((char *)this + 0x458);
+      if ((this->scrollStart <= (int)local_3c) &&
+         ((int)local_3c <= this->visibleRows + this->scrollStart)) {
+        pcVar1 = (*(char **)&this->valueText);
         local_44 = pcVar1;
         if (0xf < *(uint *)(pcVar1 + 0x14)) {
           local_44 = *(char **)pcVar1;
@@ -253,19 +253,19 @@ void UI_SelectTray::render()
         // [seh] puStack_84 = (undefined4 *)0x585689;
         (**(code **)(*(int *)this + 0x108))();
         local_40 = local_40 + 8;
-        ppAVar2 = *(AnimationFrames ***)((char *)this + 0x450);
-        if (*(AnimationFrames ***)((char *)this + 0x454) == ppAVar2) {
-          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x44c),ppAVar2,&local_34);
+        ppAVar2 = (*(AnimationFrames ***)&this->optionLabelsEnd);
+        if ((*(AnimationFrames ***)&this->optionLabelsCap) == ppAVar2) {
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->optionLabelsBegin,ppAVar2,&local_34);
         }
         else {
           *ppAVar2 = (AnimationFrames *)pUVar9;
-          *(int *)((char *)this + 0x450) = *(int *)((char *)this + 0x450) + 4;
+          (*(int *)&this->optionLabelsEnd) = (*(int *)&this->optionLabelsEnd) + 4;
         }
       }
-      iVar12 = *(int *)((char *)this + 0x45c);
+      iVar12 = (*(int *)&this->possibleValuesBegin);
       local_3c = local_3c + 1;
       iVar13 = iVar13 + 0x18;
-    } while (local_3c < (uint)((*(int *)((char *)this + 0x460) - iVar12) / 0x18));
+    } while (local_3c < (uint)(((*(int *)&this->possibleValuesEnd) - iVar12) / 0x18));
   }
   if (local_2d == '\0') {
     pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
@@ -277,7 +277,7 @@ void UI_SelectTray::render()
   }
   pSVar7 = cocos2d::ui::Scale9Sprite::create(pbVar6);
   // [seh] local_8 = 0xffffffff;
-  *(Scale9Sprite **)((char *)this + 0x438) = pSVar7;
+  this->prevButton = pSVar7;
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
     pvVar10 = local_2c[0];
@@ -291,10 +291,10 @@ void UI_SelectTray::render()
   local_1c = 0;
   local_18 = 0x3f800000;
   // [seh] local_8 = 5;
-  (**(code **)(**(int **)((char *)this + 0x438) + 0xa0))();
+  (**(code **)(*(*(int **)&this->prevButton) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x438) + 0x48))();
-  iVar12 = **(int **)((char *)this + 0x438);
+  (**(code **)(*(*(int **)&this->prevButton) + 0x48))();
+  iVar12 = *(*(int **)&this->prevButton);
   // [seh] puStack_84 = (undefined4 *)0x585801;
   new ((Size *)&local_1c) cocos2d::Size(12.0,12.0);
   (**(code **)(iVar12 + 0xac))();
@@ -305,22 +305,22 @@ void UI_SelectTray::render()
   }
   else {
     uVar14 = 0x37;
-    if (((char *)this)[0x468] != (byte)0x0) {
+    if (this->hoverPrev != (byte)0x0) {
       uVar14 = 0x25;
     }
   }
   strUsingArgs((char *)&stack0xffffff68,"`%c`a1",uVar14);
   pUVar9 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
-  *(UIText **)((char *)this + 0x43c) = pUVar9;
+  this->prevButtonLabel = pUVar9;
   local_1c = 0x3f000000;
   local_18 = 0x3f000000;
   // [seh] local_8 = 6;
   // [seh] puStack_84 = &local_1c;
   (**(code **)(*(int *)pUVar9 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  piVar3 = *(int **)((char *)this + 0x438);
-  iVar12 = **(int **)((char *)this + 0x43c);
-  (**(code **)(**(int **)((char *)this + 0x438) + 0x74))();
+  piVar3 = (*(int **)&this->prevButton);
+  iVar12 = *(*(int **)&this->prevButtonLabel);
+  (**(code **)(*(*(int **)&this->prevButton) + 0x74))();
   (**(code **)(*piVar3 + 0x6c))();
   (**(code **)(iVar12 + 0x48))();
   (**(code **)(*(int *)this + 0x108))();
@@ -329,7 +329,7 @@ void UI_SelectTray::render()
     // [seh] local_8 = 8;
     pSVar7 = cocos2d::ui::Scale9Sprite::create(pbVar6);
     // [seh] local_8 = 0xffffffff;
-    *(Scale9Sprite **)((char *)this + 0x440) = pSVar7;
+    this->nextButton = pSVar7;
     if (0xf < local_18) {
       pnVar11 = (nothrow_t *)(local_18 + 1);
       pvVar10 = local_2c[0];
@@ -347,7 +347,7 @@ void UI_SelectTray::render()
     // [seh] local_8 = 7;
     pSVar7 = cocos2d::ui::Scale9Sprite::create(pbVar6);
     // [seh] local_8 = 0xffffffff;
-    *(Scale9Sprite **)((char *)this + 0x440) = pSVar7;
+    this->nextButton = pSVar7;
     if (0xf < local_18) {
       pnVar11 = (nothrow_t *)(local_18 + 1);
       pvVar10 = local_2c[0];
@@ -364,17 +364,17 @@ LAB_00585757:
       operator_delete(pvVar10,pnVar11);
     }
     uVar14 = 0x37;
-    if (((char *)this)[0x469] != (byte)0x0) {
+    if (this->hoverNext != (byte)0x0) {
       uVar14 = 0x25;
     }
   }
   local_1c = 0;
   local_18 = 0;
   // [seh] local_8 = 9;
-  (**(code **)(**(int **)((char *)this + 0x440) + 0xa0))();
+  (**(code **)(*(*(int **)&this->nextButton) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x440) + 0x48))();
-  iVar12 = **(int **)((char *)this + 0x440);
+  (**(code **)(*(*(int **)&this->nextButton) + 0x48))();
+  iVar12 = *(*(int **)&this->nextButton);
   // [seh] puStack_84 = (undefined4 *)0x585a64;
   new ((Size *)&local_1c) cocos2d::Size(12.0,12.0);
   (**(code **)(iVar12 + 0xac))();
@@ -382,16 +382,16 @@ LAB_00585757:
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs((char *)&stack0xffffff68,"`%c`a2",uVar14);
   pUVar9 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
-  *(UIText **)((char *)this + 0x444) = pUVar9;
+  this->nextButtonLabel = pUVar9;
   local_1c = 0x3f000000;
   local_18 = 0x3f000000;
   // [seh] local_8 = 10;
   // [seh] puStack_84 = &local_1c;
   (**(code **)(*(int *)pUVar9 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  piVar3 = *(int **)((char *)this + 0x440);
-  iVar12 = **(int **)((char *)this + 0x444);
-  (**(code **)(**(int **)((char *)this + 0x440) + 0x74))();
+  piVar3 = (*(int **)&this->nextButton);
+  iVar12 = *(*(int **)&this->nextButtonLabel);
+  (**(code **)(*(*(int **)&this->nextButton) + 0x74))();
   (**(code **)(*piVar3 + 0x6c))();
   (**(code **)(iVar12 + 0x48))();
   (**(code **)(*(int *)this + 0x108))();
@@ -465,12 +465,12 @@ void UI_SelectTray::mouseUp(Vec2 hg_pdb_p0)
   checkButtonStates(hg_pdb_p0);
   bVar4 = shipDataCanPrev((ShipDataInputType)pcVar6);
   bVar5 = shipDataCanNext((ShipDataInputType)pcVar6);
-  if ((((char *)this)[0x468] == (byte)0x0) || (!bVar4)) {
-    if ((((char *)this)[0x469] == (byte)0x0) || (!bVar5)) {
-      if (((((param_2 < 2.0) || ((float)(*(int *)((char *)this + 0x46c) + 2) < param_2)) || (param_3 < 3.0))
+  if ((this->hoverPrev == (byte)0x0) || (!bVar4)) {
+    if ((this->hoverNext == (byte)0x0) || (!bVar5)) {
+      if (((((param_2 < 2.0) || ((float)(this->clickWidth + 2) < param_2)) || (param_3 < 3.0))
           || (((float)(*(int *)((char *)this + 0x2a4) + -3) < param_3 ||
               (uVar8 = (uint)((param_3 - 3.0) * 0.125), (int)uVar8 < 0)))) ||
-         ((uint)((*(int *)((char *)this + 0x460) - *(int *)((char *)this + 0x45c)) / 0x18) <= uVar8))
+         ((uint)(((*(int *)&this->possibleValuesEnd) - (*(int *)&this->possibleValuesBegin)) / 0x18) <= uVar8))
       goto LAB_00585d74;
       debugPrint("DETAIL","Clicked on option %d",uVar8);
       shipDataChangeTo((ShipDataInputType)pcVar6,unaff_EDI);
@@ -489,11 +489,11 @@ void UI_SelectTray::mouseUp(Vec2 hg_pdb_p0)
   this_00 = ghidra::any_singleton();
   (this_00)->playSound(pSVar10, SVar11, iVar12);
 LAB_00585d74:
-  if (*(int *)((char *)this + 0x458) != 0) {
+  if ((*(int *)&this->valueText) != 0) {
     uVar9 = 0;
-    uVar8 = (*(int *)((char *)this + 0x460) - *(int *)((char *)this + 0x45c)) / 0x18;
+    uVar8 = ((*(int *)&this->possibleValuesEnd) - (*(int *)&this->possibleValuesBegin)) / 0x18;
     if (uVar8 != 0) {
-      pcVar7 = *(char **)((char *)this + 0x458);
+      pcVar7 = (*(char **)&this->valueText);
       uVar1 = *(uint *)(pcVar7 + 0x14);
       uVar2 = *(uint *)(pcVar7 + 0x10);
       do {
@@ -503,21 +503,21 @@ LAB_00585d74:
         bVar4 = ghidra::lib::_Traits_equal___x28_x29(pcVar7,uVar2,pcVar6,unaff_EDI);
         if (bVar4) {
           if (uVar9 == 0xffffffff) break;
-          iVar12 = *(int *)((char *)this + 0x430);
+          iVar12 = this->scrollStart;
           if (iVar12 <= (int)uVar9) {
-            iVar3 = *(int *)((char *)this + 0x428);
+            iVar3 = this->visibleRows;
             if (((int)uVar9 < iVar3 - iVar12) || ((int)uVar9 < iVar3 + iVar12)) break;
             uVar9 = uVar9 - iVar3;
           }
-          *(uint *)((char *)this + 0x430) = uVar9;
+          this->scrollStart = uVar9;
           break;
         }
-        pcVar7 = *(char **)((char *)this + 0x458);
+        pcVar7 = (*(char **)&this->valueText);
         uVar9 = uVar9 + 1;
       } while (uVar9 < uVar8);
     }
   }
-  *(undefined2 *)((char *)this + 0x468) = 0;
+  (*(undefined2 *)&this->hoverPrev) = 0;
   (**(code **)(*(int *)this + 0x294))();
   // [seh] ExceptionList = local_10;
   return;
@@ -528,7 +528,7 @@ LAB_00585d74:
 void UI_SelectTray::mouseCancel()
 
 {
-  *(undefined2 *)((char *)this + 0x468) = 0;
+  (*(undefined2 *)&this->hoverPrev) = 0;
   return;
 }
 
@@ -566,12 +566,12 @@ bool UI_SelectTray::checkButtonStates(Vec2 hg_pdb_p0)
      ((param_2 < (float)*(int *)((char *)this + 0x2a0) && (param_3 < (float)*(int *)((char *)this + 0x2a4))))) {
     UVar3 = (UI_SelectTray)((float)(*(int *)((char *)this + 0x2a4) + -0xc) <= param_3);
   }
-  if ((UVar5 == ((char *)this)[0x468]) && (UVar3 == ((char *)this)[0x469])) {
+  if ((UVar5 == this->hoverPrev) && (UVar3 == this->hoverNext)) {
     // [seh] ExceptionList = local_10;
     return false;
   }
-  ((char *)this)[0x469] = UVar3;
-  ((char *)this)[0x468] = UVar5;
+  this->hoverNext = UVar3;
+  this->hoverPrev = UVar5;
   // [seh] ExceptionList = local_10;
   return true;
 }
