@@ -61,7 +61,7 @@ ShipModule::ShipModule(ShipModuleClass * param_1)
   *(undefined4 *)((char *)this + 0x7c) = 0xffffffff;
   *(undefined4 *)((char *)this + 0x80) = 0;
   *(undefined4 *)((char *)this + 0x84) = 0xffffffff;
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)((char *)param_1 + 4);
   if (((((iVar1 == 2) || (iVar1 == 3)) || (iVar1 == 4)) || ((iVar1 == 7 || (iVar1 == 9)))) ||
      ((iVar1 == 0xb || ((iVar1 == 8 || (iVar1 == 0xd)))))) {
     ((char *)this)[0x14] = (byte)0x1;
@@ -80,7 +80,7 @@ ShipModule::ShipModule(ShipModuleClass * param_1)
   *(undefined4 *)((char *)this + 0x58) = 0;
   piVar4 = (int *)operator_new(0xa4);
   local_14 = 0;
-  iVar1 = *(int *)(param_1 + 0xd8);
+  iVar1 = *(int *)((char *)param_1 + 0xd8);
   *piVar4 = iVar1;
   if (iVar1 == 0) {
     debugPrint("DETAIL","Unknown component interface instance.",uVar3);
@@ -348,7 +348,7 @@ void ShipModule::removeAllHousedObjects()
   int iVar1;
   ShipModule *pSVar2;
   
-  pSVar2 = this + 0x3c;
+  pSVar2 = (ShipModule *)((char *)this + 0x3c);
   iVar1 = 8;
   do {
     this_00 = *(Weapon **)pSVar2;
@@ -357,7 +357,7 @@ void ShipModule::removeAllHousedObjects()
       operator_delete(this_00,(nothrow_t *)0x428);
     }
     *(undefined4 *)pSVar2 = 0;
-    pSVar2 = pSVar2 + 4;
+    pSVar2 = (ShipModule *)((char *)pSVar2 + 4);
     iVar1 = iVar1 + -1;
   } while (iVar1 != 0);
   return;
@@ -676,7 +676,7 @@ void ShipModule::connect(Ship * param_1)
     // [seh] ExceptionList = &local_10;
     *(ShipModule **)(local_20 + 0x24) = this;
     ppvVar2 = &ExceptionList;
-    if ((*(int *)(pGVar1 + 0xcc) == 0) || (*(int *)(*(int *)(pGVar1 + 0xcc) + 0x70) != 1)) break;
+    if ((*(int *)((char *)pGVar1 + 0xcc) == 0) || (*(int *)(*(int *)((char *)pGVar1 + 0xcc) + 0x70) != 1)) break;
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
     local_34[0] = (std::string)0x0;
@@ -918,7 +918,7 @@ float ShipModule::runLogic(float param_1, Ship * param_2)
   if (*(float *)((char *)this_ + 0x80) <= 0.0) {
     iVar9 = *(int *)((char *)this_ + 0x84);
     pSVar16 = ghidra::any_singleton();
-    for (piVar20 = *(int **)(pSVar16 + 0x2c); piVar20 != *(int **)(pSVar16 + 0x30);
+    for (piVar20 = *(int **)((char *)pSVar16 + 0x2c); piVar20 != *(int **)((char *)pSVar16 + 0x30);
         piVar20 = piVar20 + 1) {
       if (*(int *)(*piVar20 + 0x24) == iVar9) {
         pbVar2 = *(bool **)(*piVar20 + 0x30);
@@ -938,7 +938,7 @@ float ShipModule::runLogic(float param_1, Ship * param_2)
     if (0.0 < fVar29) {
       iVar9 = *(int *)((char *)this_ + 0x84);
       pSVar16 = ghidra::any_singleton();
-      for (piVar20 = *(int **)(pSVar16 + 0x2c); piVar20 != *(int **)(pSVar16 + 0x30);
+      for (piVar20 = *(int **)((char *)pSVar16 + 0x2c); piVar20 != *(int **)((char *)pSVar16 + 0x30);
           piVar20 = piVar20 + 1) {
         if (*(int *)(*piVar20 + 0x24) == iVar9) {
           pbVar2 = *(bool **)(*piVar20 + 0x30);
@@ -1184,7 +1184,7 @@ LAB_004af5c3:
           *(undefined4 *)(iVar18 + 0x3b8) = 0;
         }
         else {
-          *(int *)(iVar18 + 0x3b8) = (int)*(float *)(pSVar13 + 0x128);
+          *(int *)(iVar18 + 0x3b8) = (int)*(float *)((char *)pSVar13 + 0x128);
         }
       }
       pSVar24 = pSVar24 + 4;
@@ -1459,7 +1459,7 @@ LAB_004b016d:
           ghidra::lib::vector___Tidy((ghidra::vector *)&local_5c);
           pSVar26 = *(SyntheticObject **)((int)param_1 + 0x174);
         }
-        iVar9 = *(int *)(pSVar26 + 0xe8);
+        iVar9 = *(int *)((char *)pSVar26 + 0xe8);
         if (iVar9 != 0) {
           iVar18 = 0;
           this_05 = (GameLogic *)(iVar9 + 0xc);
@@ -1467,7 +1467,7 @@ LAB_004b016d:
             if (((-1 < iVar18) && ((*(int *)(iVar9 + 8) < 1 || (iVar18 < *(int *)(iVar9 + 8))))) &&
                (*(int *)this_05 != 0)) goto LAB_004b0257;
             iVar18 = iVar18 + 1;
-            this_05 = this_05 + 4;
+            this_05 = (GameLogic *)((char *)this_05 + 4);
           } while (iVar18 < 0xe);
           (this_05)->removeSyntheticObject(pSVar26);
           pcVar32 = "DETAIL";
