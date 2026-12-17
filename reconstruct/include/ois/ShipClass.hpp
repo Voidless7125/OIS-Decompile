@@ -9,7 +9,9 @@ public:
     ShipClass(VesselType param_1);
     ShipConfiguration * getShipConfiguration(std::string param_1);
     void unpackAndAddConfiguration(std::string param_1);
-    void hullStrengthForSection(HullLocation param_1);
+    // PDB: ?hullStrengthForSection@ShipClass@@QAE?AUHullStrength@@W4HullLocation@EHullLocation@@@Z
+    //    = HullStrength __thiscall ShipClass::hullStrengthForSection(enum EHullLocation::HullLocation)
+    HullStrength hullStrengthForSection(HullLocation param_1);
     bool canBeDockedWith();
     ShipClass() {}
 
