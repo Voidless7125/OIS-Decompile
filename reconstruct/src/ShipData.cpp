@@ -9376,7 +9376,7 @@ bool ShipData::checkPwrCurrentModuleOn(Ship * param_1, undefined4 param_2, void 
         if (*(int *)(iVar1 + 0x10) == param_1->field_0x1e8) {
           if (iVar1 != 0) {
             pSVar3 = (this_)->getModule(param_1->field_0x1e8);
-            SVar7 = pSVar3[99];
+            *(byte *)&SVar7 = ((byte *)pSVar3)[99];
             goto LAB_004d3bd6;
           }
           break;
@@ -9471,7 +9471,7 @@ bool ShipData::checkPwrCurrentModuleEmconOn(Ship * param_1, undefined4 param_2, 
         if (*(int *)(iVar1 + 0x10) == param_1->field_0x1e8) {
           if (iVar1 != 0) {
             pSVar3 = (this_)->getModule(param_1->field_0x1e8);
-            SVar7 = pSVar3[0x14];
+            *(byte *)&SVar7 = ((byte *)pSVar3)[0x14];
             goto LAB_004d3ce6;
           }
           break;
@@ -14871,7 +14871,7 @@ bool ShipData::checkCanBeginDock(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg
     if (in_XMM0_Da <= 0.4) {
       pSVar2 = ((*(Sector **)&param_1->field_0x24))->getSpaceStationClosestTo();
       if (pSVar2 != (Ship *)0x0) {
-        fVar6 = (float)*(double *)(pSVar2 + 0x30);
+        fVar6 = (float)*(double *)((char *)pSVar2 + 0x30);
         // [seh] local_8 = CONCAT31(local_8._1_3_,2);
         fastDistance(pVVar1,unaff_ESI);
         if (fVar6 <= 5.0) {
@@ -14939,7 +14939,7 @@ bool ShipData::checkCannotBeginDock(Ship * param_1, undefined4 param_2, void * p
       bVar5 = true;
       goto LAB_004d9396;
     }
-    fVar6 = (float)*(double *)(pSVar2 + 0x30);
+    fVar6 = (float)*(double *)((char *)pSVar2 + 0x30);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     fastDistance(pVVar1,unaff_ESI);
     if (5.0 < fVar6) {
@@ -15521,7 +15521,7 @@ bool ShipData::checkCanDisconnectFromServer(Ship * hg_pdb_p0, int hg_pdb_p1, std
   if ((bool)bVar1) {
 LAB_004d9d24:
     pNVar4 = ghidra::any_singleton();
-    if (*(int *)(pNVar4 + 0x20) != 0) {
+    if (*(int *)((char *)pNVar4 + 0x20) != 0) {
       bVar2 = true;
       goto LAB_004d9d35;
     }
@@ -15586,7 +15586,7 @@ bool ShipData::checkCannotSendReadyState(undefined4 param_1, undefined4 param_2,
   if ((bool)bVar1) {
 LAB_004d9e24:
     pNVar4 = ghidra::any_singleton();
-    if (*(int *)(pNVar4 + 0x20) == 0) {
+    if (*(int *)((char *)pNVar4 + 0x20) == 0) {
       bVar2 = true;
       goto LAB_004d9e35;
     }
