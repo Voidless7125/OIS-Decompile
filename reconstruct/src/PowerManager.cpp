@@ -98,7 +98,7 @@ void PowerManager::populateListData(ghidra::vector * param_1)
   *(ListData **)(param_1 + 4) = this_01;
   uVar11 = 0;
   fVar19 = 1.0;
-  pGVar17 = g_gameData + 0xd0;
+  pGVar17 = (GameData *)((char *)g_gameData + 0xd0);
   fVar21 = 1.0;
   local_c0 = 1.0;
   local_bc = 1.0;
@@ -388,7 +388,7 @@ LAB_004ac743:
         }
         operator_delete(pvVar14,pnVar16);
       }
-      pGVar17 = g_gameData + 0xd0;
+      pGVar17 = (GameData *)((char *)g_gameData + 0xd0);
       local_20 = 0;
       local_c4 = local_c4 + 1;
       local_1c = 0xf;
@@ -451,7 +451,7 @@ void PowerManager::getDetailInformation()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  iVar8 = *(int *)(g_gameData + 0xd0);
+  iVar8 = *(int *)((char *)g_gameData + 0xd0);
   *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
   *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
   *in_stack_00000004 = (std::string)0x0;
