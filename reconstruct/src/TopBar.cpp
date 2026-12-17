@@ -32,8 +32,8 @@ TopBar::TopBar(bool param_1, bool param_2)
   else {
     GVar2 = ((byte *)g_gameData)[0xd4];
   }
-  *this = (TopBar)GVar2;
-  this->singleLabelMode = (TopBar)param_2;
+  *(byte *)this = GVar2;
+  this->singleLabelMode = param_2;
   (*(undefined2 *)&this->field_0x02) = 0;
   (*(undefined4 *)&this->updateTimer) = 0;
   this->lastTimeCompression = 0;
@@ -343,7 +343,7 @@ void TopBar::resetTabs(int param_1)
               local_48 = local_74;
               if (local_6c != ppvVar3) {
                 if (0xf < *(uint *)(iVar8 + 0x44)) {
-                  ppvVar3 = *ppvVar3;
+                  ppvVar3 = (void **)*ppvVar3;
                 }
                 uStack_9c = 0x56274e;
                 ghidra::str::assign
@@ -402,7 +402,7 @@ LAB_005627e1:
       ppvVar3 = (void **)(iVar4 + 0x30);
       if (local_40 != ppvVar3) {
         if (0xf < *(uint *)(iVar4 + 0x44)) {
-          ppvVar3 = *ppvVar3;
+          ppvVar3 = (void **)*ppvVar3;
         }
         uStack_9c = 0x5625a3;
         ghidra::str::assign
@@ -479,7 +479,7 @@ LAB_005628ac:
     else {
       bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)unaff_EDI,(uint)unaff_ESI);
       if (bVar1) goto LAB_005628ac;
-      bVar1 = std::operator!=<>(unaff_EDI,unaff_ESI);
+      bVar1 = *(std::string *)&this->barTitleText != *(std::string *)(iVar2 + 0x18);
       if (!bVar1) goto LAB_005628ea;
       ghidra::lib::basic_string__operator_x3d
                 ((std::string *)&this->barTitleText,(std::string *)(iVar2 + 0x18));
@@ -644,7 +644,7 @@ void TopBar::render()
   if ((*(int *)&this->roomObject) == 0) goto LAB_00563747;
   pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 0;
-  pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
+  pSVar5 = cocos2d::ui::Scale9Sprite::create(*pbVar4);
   // [seh] local_8 = 0xffffffff;
   if (0xf < local_18) {
     pnVar13 = (nothrow_t *)(local_18 + 1);
@@ -679,7 +679,7 @@ LAB_00562b84:
        (pcVar14 = "%c_SystemBar_HelpIcon.png", *(char *)((*(int *)&this->roomObject) + 0x3a5) != '\0')) {
       pcVar14 = "%c_SystemBar_ExitIcon.png";
     }
-    strUsingArgs((char *)&uStack_174,pcVar14,(int)(char)*this);
+    strUsingArgs((char *)&uStack_174,pcVar14,(int)this->factionChar);
     pSVar6 = loadSprite(*(std::string *)(&uStack_174));
     local_108 = pSVar6;
     (**(code **)(*(int *)pSVar6 + 0x48))();
@@ -754,7 +754,7 @@ LAB_00562b84:
         if (!bVar2) {
           local_34 = 0;
           local_30 = 0xf;
-          local_44[0] = (void *)CONCAT31(local_44[0]._1_3_,bVar2);
+          *(undefined1 *)&local_44[0] = bVar2;
           ghidra::str::assign((std::string *)local_44,"Unknown",7);
           // [seh] local_8 = 3;
           local_dc = 0;
@@ -797,15 +797,16 @@ LAB_00562b84:
           local_118 = 0;
           ghidra::lib::vector___Range_construct_or_tidy((ghidra::vector *)&local_120);
           // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
-          _eh_vector_destructor_iterator_(local_ec,0x18,7,word::~word);
+          _eh_vector_destructor_iterator_(local_ec,0x18,7,
+                     +[](void *p){ ((std::string *)p)->~basic_string(); });
           if (((this->singleLabelMode != (byte)0x0) ||
-              (pbVar4 = ghidra::lib::_Find_unchecked_t
+              (pbVar4 = ghidra::lib::_Find_unchecked___x28_x29
                                   ((std::string *)((*(int *)&this->tabsBegin) + iVar15),pbVar3,
                                    unaff_EDI), pbVar4 != local_11c)) &&
              (ppvVar9 = (void **)((*(int *)&this->tabsBegin) + iVar15), local_44 != ppvVar9)) {
             ppvVar11 = ppvVar9;
             if ((void *)0xf < ppvVar9[5]) {
-              ppvVar11 = *ppvVar9;
+              ppvVar11 = (void **)*ppvVar9;
             }
             ghidra::str::assign
                       ((std::string *)local_44,(char *)ppvVar11,(uint)ppvVar9[4]);
