@@ -468,7 +468,7 @@ void LogSystem::setHistoryItem(int param_1)
         this_00 = *(std::string **)this_00;
       }
       ghidra::str::assign
-                (&ShipData::shipsLogCurrentItem,(char *)this_00,(*(uint *)((char *)&this->historyText + 0x10)));
+                ((std::string *)&ShipData::shipsLogCurrentItem,(char *)this_00,(*(uint *)((char *)&this->historyText + 0x10)));
     }
   }
   return;
