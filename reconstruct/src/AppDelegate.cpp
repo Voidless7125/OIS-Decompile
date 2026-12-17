@@ -84,8 +84,8 @@ bool AppDelegate::applicationDidFinishLaunching()
     this_01 = (ModManager *)operator_new(0xc);
     Singleton<ModManager>::instance = this_01;
     *(undefined4 *)this_01 = 0;
-    *(undefined4 *)(this_01 + 4) = 0;
-    *(undefined4 *)(this_01 + 8) = 0;
+    *(undefined4 *)((char *)this_01 + 4) = 0;
+    *(undefined4 *)((char *)this_01 + 8) = 0;
   }
   (this_01)->initialise();
   pbVar12 = &this_006578b8;

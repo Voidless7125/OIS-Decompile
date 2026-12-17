@@ -182,14 +182,14 @@ LAB_00587c90:
       if (*(int *)(iVar7 + 0x88) - *(int *)(iVar7 + 0x84) >> 2 != 0) {
         do {
           pSVar12 = *(SensorData **)(*(int *)(iVar7 + 0x84) + (int)local_68 * 4);
-          if ((*(int *)(pSVar12 + 0x30) == 0) &&
-             (((iVar1 = *(int *)(pSVar12 + 0x54), iVar1 == 2 || (iVar1 == 0)) || (iVar1 == 1)))) {
+          if ((*(int *)((char *)pSVar12 + 0x30) == 0) &&
+             (((iVar1 = *(int *)((char *)pSVar12 + 0x54), iVar1 == 2 || (iVar1 == 0)) || (iVar1 == 1)))) {
             local_6c = *(SensorData **)(local_70 + 0x1ac);
             local_62 = (SensorSelectionElement)(pSVar12 == local_6c);
             ghidra::str::ctor
-                      ((std::string *)local_48,(std::string *)(pSVar12 + 0x5c));
+                      ((std::string *)local_48,(std::string *)((char *)pSVar12 + 0x5c));
             // [seh] local_8 = 5;
-            iVar7 = *(int *)(pSVar12 + 0x54);
+            iVar7 = *(int *)((char *)pSVar12 + 0x54);
             if (iVar7 == 0) {
               uVar8 = 0x30;
             }
@@ -284,7 +284,7 @@ LAB_00587ef6:
             }
             iVar7 = *(int *)(local_70 + 0x24);
           }
-          local_68 = local_68 + 1;
+          local_68 = (SensorData *)((char *)local_68 + 1);
         } while (local_68 < (SensorData *)(*(int *)(iVar7 + 0x88) - *(int *)(iVar7 + 0x84) >> 2));
       }
     }
@@ -297,7 +297,7 @@ LAB_00587ef6:
         local_68 = (SensorData *)(local_7c - *(int *)pvVar15);
         iVar7 = *(int *)pvVar15 + 0x18;
         do {
-          if (*(SensorData *)(iVar7 + -0x18) != local_6c[-4]) {
+          if (*(SensorData *)(iVar7 + -0x18) != *(SensorData *)((char *)local_6c + -4)) {
 LAB_0058819b:
             pvVar15 = (ghidra::vector *)&local_80->optionsBegin;
             local_61 = 1;
@@ -308,11 +308,11 @@ LAB_0058819b:
           if (0xf < *(uint *)((int)local_68 + iVar7)) {
             pSVar12 = *(SensorData **)local_6c;
           }
-          bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)pSVar12,*(uint *)(local_6c + 0x10),pcVar4,unaff_EDI);
+          bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)pSVar12,*(uint *)((char *)local_6c + 0x10),pcVar4,unaff_EDI);
           if (!bVar2) goto LAB_0058819b;
           iVar7 = iVar7 + 0x1c;
           local_70 = local_70 + 1;
-          local_6c = local_6c + 0x1c;
+          local_6c = (SensorData *)((char *)local_6c + 0x1c);
         } while (local_70 < (uint)(((*(int *)&local_80->optionsEnd) - (*(int *)&local_80->optionsBegin)) / 0x1c)
                 );
       }

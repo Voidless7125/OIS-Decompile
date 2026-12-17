@@ -597,7 +597,7 @@ void OISConfiguration::load()
     if (0 < local_2050) {
       local_2064 = 1;
       do {
-        IVar1 = local_204c[iVar15];
+        IVar1 = *(InputConfiguration *)((char *)local_204c + iVar15);
         if (IVar1 == (byte)0x0) break;
         if ((IVar1 != (byte)0xd) &&
            ((cVar2 == '\0' ||
@@ -616,7 +616,7 @@ void OISConfiguration::load()
             local_202c = (char ****)((uint)local_202c & 0xffffff00);
             do {
               IVar1 = *pIVar11;
-              pIVar11 = pIVar11 + 1;
+              pIVar11 = (InputConfiguration *)((char *)pIVar11 + 1);
             } while (IVar1 != (byte)0x0);
             ghidra::str::assign
                       ((std::string *)&local_202c,(char *)local_2014,
@@ -660,7 +660,7 @@ LAB_004b2a50:
     local_202c = (char ****)((uint)local_202c & 0xffffff00);
     do {
       IVar1 = *pIVar11;
-      pIVar11 = pIVar11 + 1;
+      pIVar11 = (InputConfiguration *)((char *)pIVar11 + 1);
     } while (IVar1 != (byte)0x0);
     ghidra::str::assign
               ((std::string *)&local_202c,(char *)local_2014,(int)pIVar11 - (int)(local_2014 + 1)
@@ -931,8 +931,8 @@ LAB_004b1800:
                             ppppcVar3 = local_202c;
                             // [seh] local_8._0_1_ = 5;
                             uVar10 = 0;
-                            iVar15 = *(int *)(local_204c + 0x18);
-                            if (*(int *)(local_204c + 0x1c) - iVar15 >> 2 != 0) {
+                            iVar15 = *(int *)((char *)local_204c + 0x18);
+                            if (*(int *)((char *)local_204c + 0x1c) - iVar15 >> 2 != 0) {
                               do {
                                 local_2054 = *(KeyCode **)(iVar15 + uVar10 * 4);
                                 pppppcVar8 = &local_202c;
@@ -958,8 +958,8 @@ LAB_004b1800:
                                   goto LAB_004b23c2;
                                 }
                                 uVar10 = uVar10 + 1;
-                              } while (uVar10 < (uint)(*(int *)(local_204c + 0x1c) -
-                                                       *(int *)(local_204c + 0x18) >> 2));
+                              } while (uVar10 < (uint)(*(int *)((char *)local_204c + 0x1c) -
+                                                       *(int *)((char *)local_204c + 0x18) >> 2));
                             }
                             if (0xf < uStack_2018) {
                               pnVar14 = (nothrow_t *)(uStack_2018 + 1);
@@ -1288,8 +1288,8 @@ LAB_004b2c55:
     // [seh] local_8._0_1_ = 0;
     writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     pSVar10 = ghidra::any_singleton();
-    FMOD::ChannelControl::isPlaying(*(bool **)(pSVar10 + 100));
-    FMOD::ChannelControl::setVolume(*(float *)(pSVar10 + 100));
+    FMOD::ChannelControl::isPlaying(*(bool **)((char *)pSVar10 + 100));
+    FMOD::ChannelControl::setVolume(*(float *)((char *)pSVar10 + 100));
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"keysounds",9);
     writeBoolean(nullptr, *(std::string *)(local_84), false, false);
@@ -1354,10 +1354,10 @@ LAB_004b2c55:
         }
         else {
           uVar12 = 0;
-          uVar15 = *(int *)(pIVar11 + 0x1c) - *(int *)(pIVar11 + 0x18) >> 2;
+          uVar15 = *(int *)((char *)pIVar11 + 0x1c) - *(int *)((char *)pIVar11 + 0x18) >> 2;
           if (uVar15 != 0) {
             do {
-              piVar5 = *(int **)(*(int *)(pIVar11 + 0x18) + uVar12 * 4);
+              piVar5 = *(int **)(*(int *)((char *)pIVar11 + 0x18) + uVar12 * 4);
               if (*piVar5 == iVar4) {
                 ghidra::str::ctor
                           ((std::string *)local_2c,(std::string *)(piVar5 + 7));

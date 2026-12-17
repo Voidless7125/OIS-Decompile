@@ -15,10 +15,10 @@ HardwareOutput * HardwareOutput::getInstance()
     pHVar1 = (HardwareOutput *)operator_new(0x14);
     m_instance = (GameLogic *)pHVar1;
     *(byte *)(pHVar1) = 0;
-    *(undefined4 *)(pHVar1 + 4) = 0;
-    *(undefined4 *)(pHVar1 + 8) = 0;
-    *(undefined4 *)(pHVar1 + 0xc) = 0;
-    *(undefined4 *)(pHVar1 + 0x10) = 0;
+    *(undefined4 *)((char *)pHVar1 + 4) = 0;
+    *(undefined4 *)((char *)pHVar1 + 8) = 0;
+    *(undefined4 *)((char *)pHVar1 + 0xc) = 0;
+    *(undefined4 *)((char *)pHVar1 + 0x10) = 0;
   }
   return pHVar1;
 }

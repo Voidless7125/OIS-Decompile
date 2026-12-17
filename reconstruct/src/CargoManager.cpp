@@ -64,10 +64,10 @@ void CargoManager::render(TabletScreenType param_1)
   ghidra::str::append(this_00,"`%Cargo:\n",9);
   bVar1 = false;
   iVar17 = 0;
-  pCVar12 = this_01 + 0xc;
+  pCVar12 = (CargoHold *)((char *)this_01 + 0xc);
   do {
     if ((-1 < iVar17) &&
-       (((*(int *)(this_01 + 8) < 1 || (iVar17 < *(int *)(this_01 + 8))) &&
+       (((*(int *)((char *)this_01 + 8) < 1 || (iVar17 < *(int *)((char *)this_01 + 8))) &&
         (iVar7 = *(int *)pCVar12, iVar7 != 0)))) {
       bVar1 = true;
       if ((*(int *)(iVar7 + 8) < 1) || (*(int *)(iVar7 + 4) < 0)) {
@@ -122,7 +122,7 @@ void CargoManager::render(TabletScreenType param_1)
         if (uVar16 != 0) {
           do {
             piVar4 = (int *)*puVar6;
-            if (*piVar4 == *(int *)(*(int *)(this_01 + 0xc + iVar17 * 4) + 4)) goto LAB_00438438;
+            if (*piVar4 == *(int *)(*(int *)((char *)this_01 + 0xc + iVar17 * 4) + 4)) goto LAB_00438438;
             uVar14 = uVar14 + 1;
             puVar6 = puVar6 + 1;
           } while (uVar14 < uVar16);
@@ -161,7 +161,7 @@ LAB_00438438:
       }
     }
     iVar17 = iVar17 + 1;
-    pCVar12 = pCVar12 + 4;
+    pCVar12 = (CargoHold *)((char *)pCVar12 + 4);
   } while (iVar17 < 0xe);
   if (!bVar1) {
     *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;

@@ -280,16 +280,16 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
     this_->contentWidth = *(undefined4 *)((char *)this_ + 0x2a0);
     this_->contentHeight = *(undefined4 *)((char *)this_ + 0x2a4);
     this_->showScrollButtons = (byte)0x0;
-    this_->visibleRows = *(int *)(local_38 + 0x14) / this_->cellWidth;
-    this_->columnCount = *(int *)(local_38 + 0x10) / this_->cellHeight;
+    this_->visibleRows = *(int *)((char *)local_38 + 0x14) / this_->cellWidth;
+    this_->columnCount = *(int *)((char *)local_38 + 0x10) / this_->cellHeight;
   }
   else {
     iVar9 = this_->cellWidth;
     this_->showScrollButtons = (byte)0x1;
-    iVar11 = (*(int *)(local_38 + 0x10) + -0xd) / iVar9;
+    iVar11 = (*(int *)((char *)local_38 + 0x10) + -0xd) / iVar9;
     this_->columnCount = iVar11;
     iVar2 = this_->cellHeight;
-    iVar12 = *(int *)(local_38 + 0x14) / iVar2;
+    iVar12 = *(int *)((char *)local_38 + 0x14) / iVar2;
     local_3c->visibleRows = iVar12;
     local_3c->contentWidth = (iVar9 + 1) * iVar11 + 1;
     local_3c->contentHeight = (iVar2 + 1) * iVar12 + 1;
@@ -308,7 +308,7 @@ UI_IconTray::UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * par
   if (this_00 != pLVar4) {
     do {
       (this_00)->~ListData();
-      this_00 = this_00 + 0x60;
+      this_00 = (ListData *)((char *)this_00 + 0x60);
     } while (this_00 != pLVar4);
     this_00 = this_->listDataBegin;
   }
@@ -392,16 +392,16 @@ UI_IconTray::~UI_IconTray()
     if (this_00 != pLVar4) {
       do {
         (this_00)->~ListData();
-        this_00 = this_00 + 0x60;
+        this_00 = (ListData *)((char *)this_00 + 0x60);
       } while (this_00 != pLVar4);
       this_00 = this->listDataBegin;
     }
     pnVar3 = (nothrow_t *)((((*(int *)&this->listDataCap) - (int)this_00) / 0x60) * 0x60);
     pLVar4 = this_00;
     if ((nothrow_t *)0xfff < pnVar3) {
-      pLVar4 = *(ListData **)(this_00 + -4);
+      pLVar4 = *(ListData **)((char *)this_00 + -4);
       pnVar3 = pnVar3 + 0x23;
-      if ((ListData *)0x1f < this_00 + (-4 - (int)pLVar4)) {
+      if ((ListData *)0x1f < (ListData *)((char *)this_00 + (-4 - (int)pLVar4))) {
 LAB_0056b920:
                     // WARNING: Subroutine does not return
         _invalid_parameter_noinfo_noreturn();
@@ -1223,7 +1223,7 @@ void UI_IconTray::specialDataCheckFunction(float param_1)
   if (this_00 != pLVar1) {
     do {
       (this_00)->~ListData();
-      this_00 = this_00 + 0x60;
+      this_00 = (ListData *)((char *)this_00 + 0x60);
     } while (this_00 != pLVar1);
     this_00 = this->listDataBegin;
   }

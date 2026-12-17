@@ -458,10 +458,10 @@ void V11::loadPassenger(_iobuf * param_1)
       uVar1 = *(undefined4 *)(pwVar4 + 8);
       uVar2 = *(undefined4 *)(pwVar4 + 0xc);
       *(undefined4 *)local_5c = *(undefined4 *)pwVar4;
-      *(undefined4 *)(local_5c + 4) = uVar5;
-      *(undefined4 *)(local_5c + 8) = uVar1;
-      *(undefined4 *)(local_5c + 0xc) = uVar2;
-      *(undefined8 *)(local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
+      *(undefined4 *)((char *)local_5c + 4) = uVar5;
+      *(undefined4 *)((char *)local_5c + 8) = uVar1;
+      *(undefined4 *)((char *)local_5c + 0xc) = uVar2;
+      *(undefined8 *)((char *)local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
       *(undefined4 *)(pwVar4 + 0x10) = 0;
       *(undefined4 *)(pwVar4 + 0x14) = 0xf;
       *pwVar4 = (word)0x0;
@@ -487,10 +487,10 @@ void V11::loadPassenger(_iobuf * param_1)
       uVar1 = *(undefined4 *)(pwVar4 + 8);
       uVar2 = *(undefined4 *)(pwVar4 + 0xc);
       *(undefined4 *)local_5c = *(undefined4 *)pwVar4;
-      *(undefined4 *)(local_5c + 4) = uVar5;
-      *(undefined4 *)(local_5c + 8) = uVar1;
-      *(undefined4 *)(local_5c + 0xc) = uVar2;
-      *(undefined8 *)(local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
+      *(undefined4 *)((char *)local_5c + 4) = uVar5;
+      *(undefined4 *)((char *)local_5c + 8) = uVar1;
+      *(undefined4 *)((char *)local_5c + 0xc) = uVar2;
+      *(undefined8 *)((char *)local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
       *(undefined4 *)(pwVar4 + 0x10) = 0;
       *(undefined4 *)(pwVar4 + 0x14) = 0xf;
       *pwVar4 = (word)0x0;
@@ -516,10 +516,10 @@ void V11::loadPassenger(_iobuf * param_1)
       uVar1 = *(undefined4 *)(pwVar4 + 8);
       uVar2 = *(undefined4 *)(pwVar4 + 0xc);
       *(undefined4 *)local_5c = *(undefined4 *)pwVar4;
-      *(undefined4 *)(local_5c + 4) = uVar5;
-      *(undefined4 *)(local_5c + 8) = uVar1;
-      *(undefined4 *)(local_5c + 0xc) = uVar2;
-      *(undefined8 *)(local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
+      *(undefined4 *)((char *)local_5c + 4) = uVar5;
+      *(undefined4 *)((char *)local_5c + 8) = uVar1;
+      *(undefined4 *)((char *)local_5c + 0xc) = uVar2;
+      *(undefined8 *)((char *)local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
       *(undefined4 *)(pwVar4 + 0x10) = 0;
       *(undefined4 *)(pwVar4 + 0x14) = 0xf;
       *pwVar4 = (word)0x0;
@@ -545,10 +545,10 @@ void V11::loadPassenger(_iobuf * param_1)
       uVar1 = *(undefined4 *)(pwVar4 + 8);
       uVar2 = *(undefined4 *)(pwVar4 + 0xc);
       *(undefined4 *)local_5c = *(undefined4 *)pwVar4;
-      *(undefined4 *)(local_5c + 4) = uVar5;
-      *(undefined4 *)(local_5c + 8) = uVar1;
-      *(undefined4 *)(local_5c + 0xc) = uVar2;
-      *(undefined8 *)(local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
+      *(undefined4 *)((char *)local_5c + 4) = uVar5;
+      *(undefined4 *)((char *)local_5c + 8) = uVar1;
+      *(undefined4 *)((char *)local_5c + 0xc) = uVar2;
+      *(undefined8 *)((char *)local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
       *(undefined4 *)(pwVar4 + 0x10) = 0;
       *(undefined4 *)(pwVar4 + 0x14) = 0xf;
       *pwVar4 = (word)0x0;
@@ -574,10 +574,10 @@ void V11::loadPassenger(_iobuf * param_1)
       uVar1 = *(undefined4 *)(pwVar4 + 8);
       uVar2 = *(undefined4 *)(pwVar4 + 0xc);
       *(undefined4 *)local_5c = *(undefined4 *)pwVar4;
-      *(undefined4 *)(local_5c + 4) = uVar5;
-      *(undefined4 *)(local_5c + 8) = uVar1;
-      *(undefined4 *)(local_5c + 0xc) = uVar2;
-      *(undefined8 *)(local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
+      *(undefined4 *)((char *)local_5c + 4) = uVar5;
+      *(undefined4 *)((char *)local_5c + 8) = uVar1;
+      *(undefined4 *)((char *)local_5c + 0xc) = uVar2;
+      *(undefined8 *)((char *)local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
       *(undefined4 *)(pwVar4 + 0x10) = 0;
       *(undefined4 *)(pwVar4 + 0x14) = 0xf;
       *pwVar4 = (word)0x0;
@@ -600,7 +600,7 @@ void V11::loadPassenger(_iobuf * param_1)
     local_40 = 0xf;
     local_54 = (void *)((uint)local_54 & 0xffffff00);
     *(word **)(*(int *)(g_gameData + 0x128) + 0xc) = this_00;
-    fread((void *)(*(int *)(pGVar6 + 0x128) + 4),4,1,in_ECX);
+    fread((void *)(*(int *)((char *)pGVar6 + 0x128) + 4),4,1,in_ECX);
     fread((void *)(*(int *)(g_gameData + 0x128) + 0x90),1,1,in_ECX);
     fread((void *)(*(int *)(g_gameData + 0x128) + 0x88),1,1,in_ECX);
     fread((void *)(*(int *)(g_gameData + 0x128) + 0x8c),4,1,in_ECX);
@@ -610,8 +610,8 @@ void V11::loadPassenger(_iobuf * param_1)
     pGVar6 = g_gameData;
 LAB_004c05aa:
     if (local_55 != '\0') {
-      puVar7 = (undefined4 *)(*(int *)(pGVar6 + 0x128) + 0x10);
-      if (0xf < *(uint *)(*(int *)(pGVar6 + 0x128) + 0x24)) {
+      puVar7 = (undefined4 *)(*(int *)((char *)pGVar6 + 0x128) + 0x10);
+      if (0xf < *(uint *)(*(int *)((char *)pGVar6 + 0x128) + 0x24)) {
         puVar7 = (undefined4 *)*puVar7;
       }
       debugPrint("SAVEHANDLER","Loaded onboard passenger %s.",puVar7);
@@ -656,30 +656,30 @@ CargoHold * V11::readCargo(_iobuf * param_1)
   
   local_18 = in_ECX;
   local_10 = (CargoHold *)operator_new(0x50);
-  *(undefined4 *)(local_10 + 4) = 0x18;
-  local_c = local_10 + 0x44;
-  pCVar7 = local_10 + 0xc;
-  pCVar6 = local_10 + 4;
-  *(undefined4 *)(local_10 + 8) = 6;
+  *(undefined4 *)((char *)local_10 + 4) = 0x18;
+  local_c = (CargoHold *)((char *)local_10 + 0x44);
+  pCVar7 = (CargoHold *)((char *)local_10 + 0xc);
+  pCVar6 = (CargoHold *)((char *)local_10 + 4);
+  *(undefined4 *)((char *)local_10 + 8) = 6;
   *(int *)local_c = 0;
-  *(undefined4 *)(local_10 + 0x48) = 0;
-  *(undefined4 *)(local_10 + 0x4c) = 0;
+  *(undefined4 *)((char *)local_10 + 0x48) = 0;
+  *(undefined4 *)((char *)local_10 + 0x4c) = 0;
   pGVar2 = g_gameData;
   *(int *)pCVar7 = 0;
-  *(undefined4 *)(local_10 + 0x10) = 0;
-  *(undefined4 *)(local_10 + 0x14) = 0;
-  *(undefined4 *)(local_10 + 0x18) = 0;
-  *(undefined4 *)(local_10 + 0x1c) = 0;
-  *(undefined4 *)(local_10 + 0x20) = 0;
-  *(undefined4 *)(local_10 + 0x24) = 0;
-  *(undefined4 *)(local_10 + 0x28) = 0;
-  *(undefined4 *)(local_10 + 0x2c) = 0;
-  *(undefined4 *)(local_10 + 0x30) = 0;
-  *(undefined4 *)(local_10 + 0x34) = 0;
-  *(undefined4 *)(local_10 + 0x38) = 0;
-  *(undefined8 *)(local_10 + 0x3c) = 0;
-  (local_10)->configureSlots(*(int *)(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x254) + 0xe8),
-             *(int *)(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x254) + 0xe4));
+  *(undefined4 *)((char *)local_10 + 0x10) = 0;
+  *(undefined4 *)((char *)local_10 + 0x14) = 0;
+  *(undefined4 *)((char *)local_10 + 0x18) = 0;
+  *(undefined4 *)((char *)local_10 + 0x1c) = 0;
+  *(undefined4 *)((char *)local_10 + 0x20) = 0;
+  *(undefined4 *)((char *)local_10 + 0x24) = 0;
+  *(undefined4 *)((char *)local_10 + 0x28) = 0;
+  *(undefined4 *)((char *)local_10 + 0x2c) = 0;
+  *(undefined4 *)((char *)local_10 + 0x30) = 0;
+  *(undefined4 *)((char *)local_10 + 0x34) = 0;
+  *(undefined4 *)((char *)local_10 + 0x38) = 0;
+  *(undefined8 *)((char *)local_10 + 0x3c) = 0;
+  (local_10)->configureSlots(*(int *)(*(int *)(*(int *)((char *)pGVar2 + 0xd0) + 0x254) + 0xe8),
+             *(int *)(*(int *)(*(int *)((char *)pGVar2 + 0xd0) + 0x254) + 0xe4));
   fread(pCVar6,4,1,in_ECX);
   _File = local_18;
   local_14 = 0;
@@ -687,7 +687,7 @@ CargoHold * V11::readCargo(_iobuf * param_1)
   local_24 = 0;
   pCVar6 = local_c;
   if (local_14 < 1) {
-    iVar9 = *(int *)(local_c + 4);
+    iVar9 = *(int *)((char *)local_c + 4);
   }
   else {
     do {
@@ -696,7 +696,7 @@ CargoHold * V11::readCargo(_iobuf * param_1)
       local_30 = (AnimationFrames *)operator_new(8);
       pGVar2 = g_gameData;
       *(undefined4 *)local_30 = 0x42c80000;
-      local_2c = *(int *)(pGVar2 + 4) - *(int *)pGVar2 >> 2;
+      local_2c = *(int *)((char *)pGVar2 + 4) - *(int *)pGVar2 >> 2;
       local_28 = local_1c;
       uVar4 = 0;
       if (local_2c != 0) {
@@ -716,15 +716,15 @@ LAB_004c29e7:
       *(undefined4 *)(local_30 + 4) = uVar3;
       local_20 = local_30;
       fread(local_30,4,1,_File);
-      ppAVar1 = *(AnimationFrames ***)(pCVar6 + 4);
-      if (*(AnimationFrames ***)(pCVar6 + 8) == ppAVar1) {
+      ppAVar1 = *(AnimationFrames ***)((char *)pCVar6 + 4);
+      if (*(AnimationFrames ***)((char *)pCVar6 + 8) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)pCVar6,ppAVar1,&local_30);
       }
       else {
         *ppAVar1 = local_20;
-        *(int *)(pCVar6 + 4) = *(int *)(pCVar6 + 4) + 4;
+        *(int *)((char *)pCVar6 + 4) = *(int *)((char *)pCVar6 + 4) + 4;
       }
-      iVar9 = *(int *)(pCVar6 + 4);
+      iVar9 = *(int *)((char *)pCVar6 + 4);
       local_24 = local_24 + 1;
     } while (local_24 < local_14);
   }
@@ -741,7 +741,7 @@ LAB_004c29e7:
         fread(&local_6,1,1,local_18);
         if (local_6 != '\0') {
           if ((iVar9 < 0) ||
-             (((0 < *(int *)(local_10 + 8) && (*(int *)(local_10 + 8) <= iVar9)) ||
+             (((0 < *(int *)((char *)local_10 + 8) && (*(int *)((char *)local_10 + 8) <= iVar9)) ||
               (*(int *)pCVar7 == 0)))) {
             (local_10)->addPod(iVar9);
           }
@@ -756,7 +756,7 @@ LAB_004c29e7:
       fread((void *)(*(int *)pCVar7 + 8),4,1,_File);
     }
     iVar9 = iVar9 + 1;
-    pCVar7 = pCVar7 + 4;
+    pCVar7 = (CargoHold *)((char *)pCVar7 + 4);
   } while (iVar9 < 0xe);
   debugPrint("SAVEHANDLER","Loaded %d pods",local_c);
   return local_10;
@@ -873,10 +873,10 @@ void V11::loadShips(_iobuf * param_1)
     goto LAB_004c8e04;
   }
   *(undefined8 *)(pSVar5 + 0x28) = local_b4;
-  *(Ship **)(pGVar3 + 0xd0) = pSVar5;
+  *(Ship **)((char *)pGVar3 + 0xd0) = pSVar5;
   *(undefined8 *)(pSVar5 + 0x30) = local_ac;
   pSVar5[0x15c] = local_85;
-  (pSVar5)->setSector(*(int *)(*(int *)(pGVar3 + 0xd0) + 0x20));
+  (pSVar5)->setSector(*(int *)(*(int *)((char *)pGVar3 + 0xd0) + 0x20));
   for (puVar20 = *(undefined4 **)(g_gameData + 0x3c); puVar20 != *(undefined4 **)(g_gameData + 0x40)
       ; puVar20 = puVar20 + 1) {
     piVar13 = (int *)*puVar20;
@@ -975,12 +975,12 @@ LAB_004c8839:
     if (iVar16 != 0) {
       pbVar18 = (std::string *)(iVar16 + 8);
       pSVar9 = ghidra::any_singleton();
-      if ((std::string *)(pSVar9 + 0x14) != pbVar18) {
+      if ((std::string *)((char *)pSVar9 + 0x14) != pbVar18) {
         if (0xf < *(uint *)(iVar16 + 0x1c)) {
           pbVar18 = *(std::string **)pbVar18;
         }
         ghidra::str::assign
-                  ((std::string *)(pSVar9 + 0x14),(char *)pbVar18,*(uint *)(iVar16 + 0x18));
+                  ((std::string *)((char *)pSVar9 + 0x14),(char *)pbVar18,*(uint *)(iVar16 + 0x18));
       }
       strUsingArgs((char *)local_2c);
       // [seh] local_8._0_1_ = 8;
@@ -1053,7 +1053,7 @@ LAB_004c8bf7:
   }
   pGVar3 = g_gameData;
   *(undefined4 *)(this_00 + 0x378) = 0;
-  iVar16 = *(int *)(*(int *)(*(int *)(pGVar3 + 0xd0) + 0x40) + 0x20);
+  iVar16 = *(int *)(*(int *)(*(int *)((char *)pGVar3 + 0xd0) + 0x40) + 0x20);
   if (iVar16 != 0) {
     puVar20 = (undefined4 *)(iVar16 + 0x3c);
     local_8c = (FILE *)0x8;
@@ -1100,7 +1100,7 @@ LAB_004c8bf7:
   pGVar3 = g_gameData;
   *(undefined4 *)(this_00 + 100) = 1;
   ((byte *)(this_00))[0x234] = 1;
-  *(Ship **)(pGVar3 + 0xd0) = this_00;
+  *(Ship **)((char *)pGVar3 + 0xd0) = this_00;
   ShipData::currentlyBoardedShip = *(Ship **)(this_00 + 0x178);
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
 LAB_004c8deb:
@@ -1113,7 +1113,7 @@ LAB_004c8deb:
     }
     if (!bVar21) goto LAB_004c8deb;
   }
-  pGVar3[0xd4] = *(GameData *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0xd0);
+  pGVar3->field_0x0d4 = *(char *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) + 0xd0);
 LAB_004c8e04:
   if (0xf < local_30) {
     pnVar15 = (nothrow_t *)(local_30 + 1);
@@ -1310,10 +1310,10 @@ LAB_004ca070:
       }
       local_bc = *(Contract **)(pSVar8 + 0x398);
       local_b8 = (AnimationFrames *)0x0;
-      local_d0 = *(undefined4 **)(local_bc + 0x94);
+      local_d0 = *(undefined4 **)((char *)local_bc + 0x94);
       pAVar9 = (AnimationFrames *)
-               ((uint)((int)*(undefined4 **)(local_bc + 0x98) + (3 - (int)local_d0)) >> 2);
-      if (*(undefined4 **)(local_bc + 0x98) < local_d0) {
+               ((uint)((int)*(undefined4 **)((char *)local_bc + 0x98) + (3 - (int)local_d0)) >> 2);
+      if (*(undefined4 **)((char *)local_bc + 0x98) < local_d0) {
         pAVar9 = (AnimationFrames *)0x0;
       }
       local_c4 = pAVar9;
@@ -1327,7 +1327,7 @@ LAB_004ca070:
           in_ECX = local_d8;
         } while (local_b8 != pAVar9);
       }
-      *(undefined4 *)(local_bc + 0x98) = *(undefined4 *)(local_bc + 0x94);
+      *(undefined4 *)((char *)local_bc + 0x98) = *(undefined4 *)((char *)local_bc + 0x94);
       local_c0 = 0;
       fread(&local_c0,4,1,in_ECX);
       local_b8 = (AnimationFrames *)0x0;
@@ -1422,8 +1422,8 @@ LAB_004ca070:
           local_bc = (Contract *)operator_new(0xc);
           pSVar8 = local_d4;
           *(ShipModule **)local_bc = pSVar11;
-          *(undefined4 *)(local_bc + 4) = local_e8;
-          *(void **)(local_bc + 8) = local_e0._Placeholder;
+          *(undefined4 *)((char *)local_bc + 4) = local_e8;
+          *(void **)((char *)local_bc + 8) = local_e0._Placeholder;
           iVar2 = *(int *)(local_d4 + 0x398);
           ppAVar4 = *(AnimationFrames ***)(iVar2 + 0x5c);
           if (*(AnimationFrames ***)(iVar2 + 0x60) == ppAVar4) {
@@ -1471,7 +1471,7 @@ LAB_004ca070:
           local_bc = (Contract *)local_ec;
           *puVar12 = 0x42c80000;
           uVar16 = 0;
-          uVar20 = *(int *)(pGVar5 + 4) - *(int *)pGVar5 >> 2;
+          uVar20 = *(int *)((char *)pGVar5 + 4) - *(int *)pGVar5 >> 2;
           if (uVar20 != 0) {
             local_c8 = *(undefined4 **)pGVar5;
             puVar19 = local_c8;
@@ -1492,7 +1492,7 @@ LAB_004c9b7d:
           local_bc = (Contract *)operator_new(8);
           pSVar8 = local_d4;
           *(undefined4 **)local_bc = puVar12;
-          *(undefined4 *)(local_bc + 4) = local_f4;
+          *(undefined4 *)((char *)local_bc + 4) = local_f4;
           *puVar12 = local_f8;
           iVar2 = *(int *)(local_d4 + 0x398);
           ppAVar4 = *(AnimationFrames ***)(iVar2 + 0x68);
@@ -1542,15 +1542,15 @@ LAB_004c9b7d:
           local_14 = CONCAT31(uStack_13,5);
           local_bc = (Contract *)local_c4;
           pNVar14 = ghidra::any_singleton();
-          pbVar15 = *(std::string **)(pNVar14 + 0x88);
-          if (*(std::string **)(pNVar14 + 0x8c) == pbVar15) {
+          pbVar15 = *(std::string **)((char *)pNVar14 + 0x88);
+          if (*(std::string **)((char *)pNVar14 + 0x8c) == pbVar15) {
             ghidra::lib::vector___Emplace_reallocate
-                      ((ghidra::vector *)(pNVar14 + 0x84),(std::string *)pbVar15,
+                      ((ghidra::vector *)((char *)pNVar14 + 0x84),(std::string *)pbVar15,
                        (std::string *)local_6c);
           }
           else {
             ghidra::str::ctor(pbVar15,(std::string *)local_6c);
-            *(int *)(pNVar14 + 0x88) = *(int *)(pNVar14 + 0x88) + 0x18;
+            *(int *)((char *)pNVar14 + 0x88) = *(int *)((char *)pNVar14 + 0x88) + 0x18;
           }
           local_c8 = (undefined4 *)&stack0xfffffedc;
           ghidra::str::ctor

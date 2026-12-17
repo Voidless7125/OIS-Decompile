@@ -408,8 +408,8 @@ void PassengerInstance::pickup()
   // [seh] ExceptionList = &local_10;
   this->pickedUp = (byte)0x1;
   this->pickupTime =
-       *(int *)(pGVar1 + 0x184) +
-       ((*(int *)(pGVar1 + 0x18c) + *(int *)(pGVar1 + 400) * 0xc) * 0x1f + *(int *)(pGVar1 + 0x188))
+       *(int *)((char *)pGVar1 + 0x184) +
+       ((*(int *)((char *)pGVar1 + 0x18c) + *(int *)((char *)pGVar1 + 400) * 0xc) * 0x1f + *(int *)((char *)pGVar1 + 0x188))
        * 0x18;
   local_3c[0] = (std::string)0x0;
   ghidra::str::assign(local_3c,"has_passenger",0xd);

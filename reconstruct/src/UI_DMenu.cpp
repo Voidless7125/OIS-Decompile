@@ -150,7 +150,7 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
     if (this_00 != pLVar2) {
       do {
         (this_00)->~ListData();
-        this_00 = this_00 + 0x60;
+        this_00 = (ListData *)((char *)this_00 + 0x60);
       } while (this_00 != pLVar2);
       this_00 = (*(ListData **)&this->listDataBegin);
     }
@@ -227,16 +227,16 @@ UI_DMenu::~UI_DMenu()
     if (this_00 != pLVar8) {
       do {
         (this_00)->~ListData();
-        this_00 = this_00 + 0x60;
+        this_00 = (ListData *)((char *)this_00 + 0x60);
       } while (this_00 != pLVar8);
       this_00 = (*(ListData **)&this->listDataBegin);
     }
     pnVar6 = (nothrow_t *)((((*(int *)&this->listDataCap) - (int)this_00) / 0x60) * 0x60);
     pLVar8 = this_00;
     if ((nothrow_t *)0xfff < pnVar6) {
-      pLVar8 = *(ListData **)(this_00 + -4);
+      pLVar8 = *(ListData **)((char *)this_00 + -4);
       pnVar6 = pnVar6 + 0x23;
-      if ((ListData *)0x1f < this_00 + (-4 - (int)pLVar8)) goto LAB_00568307;
+      if ((ListData *)0x1f < (ListData *)((char *)this_00 + (-4 - (int)pLVar8))) goto LAB_00568307;
     }
     operator_delete(pLVar8,pnVar6);
     (*(undefined4 *)&this->listDataBegin) = 0;
@@ -627,7 +627,7 @@ void UI_DMenu::specialDataCheckFunction(float param_1)
     if (this_00 != pLVar1) {
       do {
         (this_00)->~ListData();
-        this_00 = this_00 + 0x60;
+        this_00 = (ListData *)((char *)this_00 + 0x60);
       } while (this_00 != pLVar1);
       this_00 = (*(ListData **)&this->listDataBegin);
     }

@@ -192,7 +192,7 @@ void NameManager::loadNames()
     local_18 = (NameManager *)0x0;
     iVar5 = local_24;
     do {
-      pbVar8 = (std::string *)(local_18 + iVar5);
+      pbVar8 = (std::string *)((char *)local_18 + iVar5);
       uStack_50 = 0x4a507b;
       bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
       if (!bVar2) {
@@ -210,7 +210,7 @@ void NameManager::loadNames()
         }
       }
       local_14 = local_14 + 1;
-      local_18 = local_18 + 0x18;
+      local_18 = (NameManager *)((char *)local_18 + 0x18);
     } while (local_14 < (uint)((local_20 - iVar5) / 0x18));
   }
   ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);

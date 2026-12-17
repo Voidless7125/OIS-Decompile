@@ -91,7 +91,7 @@ void PowerManager::populateListData(ghidra::vector * param_1)
   if (this_01 != pLVar2) {
     do {
       (this_01)->~ListData();
-      this_01 = this_01 + 0x60;
+      this_01 = (ListData *)((char *)this_01 + 0x60);
     } while (this_01 != pLVar2);
     this_01 = *(ListData **)param_1;
   }
@@ -1048,8 +1048,8 @@ void PowerManager::getDetailInformation()
   }
   else {
     uVar14 = 0;
-    puVar7 = *(undefined4 **)(*(int *)(*(int *)(pGVar3 + 0xd0) + 0x40) + 0x3c);
-    uVar12 = *(int *)(*(int *)(*(int *)(pGVar3 + 0xd0) + 0x40) + 0x40) - (int)puVar7 >> 2;
+    puVar7 = *(undefined4 **)(*(int *)(*(int *)((char *)pGVar3 + 0xd0) + 0x40) + 0x3c);
+    uVar12 = *(int *)(*(int *)(*(int *)((char *)pGVar3 + 0xd0) + 0x40) + 0x40) - (int)puVar7 >> 2;
     if (uVar12 != 0) {
       do {
         pSVar2 = (ShipModule *)*puVar7;

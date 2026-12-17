@@ -364,7 +364,7 @@ bool Stats::storeStats()
   pGVar10 = g_gameData;
   if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
     do {
-      iVar4 = **(int **)(*(int *)(pGVar10 + 0x3c) + local_64 * 4);
+      iVar4 = **(int **)(*(int *)((char *)pGVar10 + 0x3c) + local_64 * 4);
       if (iVar4 < 1000) {
         strUsingArgs((char *)local_2c,"visited_sector_%d",iVar4);
         // [seh] local_8 = 2;
@@ -406,15 +406,15 @@ LAB_0051fc28:
         pGVar10 = g_gameData;
       }
       local_64 = local_64 + 1;
-    } while (local_64 < (uint)(*(int *)(pGVar10 + 0x40) - *(int *)(pGVar10 + 0x3c) >> 2));
+    } while (local_64 < (uint)(*(int *)((char *)pGVar10 + 0x40) - *(int *)((char *)pGVar10 + 0x3c) >> 2));
   }
   local_68 = 0;
-  if (*(int *)(pGVar10 + 0x40) - *(int *)(pGVar10 + 0x3c) >> 2 != 0) {
+  if (*(int *)((char *)pGVar10 + 0x40) - *(int *)((char *)pGVar10 + 0x3c) >> 2 != 0) {
     do {
-      piVar5 = *(int **)(*(int *)(pGVar10 + 0x3c) + local_68 * 4);
+      piVar5 = *(int **)(*(int *)((char *)pGVar10 + 0x3c) + local_68 * 4);
       if ((*piVar5 < 1000) && (local_64 = 0, piVar5[0x34] - piVar5[0x33] >> 2 != 0)) {
         do {
-          iVar4 = *(int *)(*(int *)(*(int *)(*(int *)(pGVar10 + 0x3c) + local_68 * 4) + 0xcc) +
+          iVar4 = *(int *)(*(int *)(*(int *)(*(int *)((char *)pGVar10 + 0x3c) + local_68 * 4) + 0xcc) +
                           local_64 * 4);
           bVar12 = false;
           if (*(int *)(iVar4 + 0x254) != 0) {
@@ -460,11 +460,11 @@ LAB_0051fc28:
             pGVar10 = g_gameData;
           }
           local_64 = local_64 + 1;
-          iVar4 = *(int *)(*(int *)(pGVar10 + 0x3c) + local_68 * 4);
+          iVar4 = *(int *)(*(int *)((char *)pGVar10 + 0x3c) + local_68 * 4);
         } while (local_64 < (uint)(*(int *)(iVar4 + 0xd0) - *(int *)(iVar4 + 0xcc) >> 2));
       }
       local_68 = local_68 + 1;
-    } while (local_68 < (uint)(*(int *)(pGVar10 + 0x40) - *(int *)(pGVar10 + 0x3c) >> 2));
+    } while (local_68 < (uint)(*(int *)((char *)pGVar10 + 0x40) - *(int *)((char *)pGVar10 + 0x3c) >> 2));
   }
   iVar4 = SteamInternal_ContextInit
                     (&`class_CSteamAPIContext&___cdecl_SteamInternal_ModuleContext(void)'::__l2::
@@ -613,11 +613,11 @@ LAB_00520088:
       if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
         do {
           uVar13 = 0;
-          iVar4 = *(int *)(*(int *)(pGVar9 + 0x3c) + uVar12 * 4);
+          iVar4 = *(int *)(*(int *)((char *)pGVar9 + 0x3c) + uVar12 * 4);
           if (*(int *)(iVar4 + 0xd0) - *(int *)(iVar4 + 0xcc) >> 2 != 0) {
             do {
               bVar14 = false;
-              iVar4 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pGVar9 + 0x3c) + uVar12 * 4) +
+              iVar4 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)((char *)pGVar9 + 0x3c) + uVar12 * 4) +
                                                 0xcc) + uVar13 * 4) + 0x254);
               if (iVar4 != 0) {
                 bVar14 = *(int *)(iVar4 + 0x158) == 1;
@@ -668,11 +668,11 @@ LAB_00520088:
                 pGVar9 = g_gameData;
               }
               uVar13 = uVar13 + 1;
-              iVar4 = *(int *)(*(int *)(pGVar9 + 0x3c) + uVar12 * 4);
+              iVar4 = *(int *)(*(int *)((char *)pGVar9 + 0x3c) + uVar12 * 4);
             } while (uVar13 < (uint)(*(int *)(iVar4 + 0xd0) - *(int *)(iVar4 + 0xcc) >> 2));
           }
           uVar12 = uVar12 + 1;
-        } while (uVar12 < (uint)(*(int *)(pGVar9 + 0x40) - *(int *)(pGVar9 + 0x3c) >> 2));
+        } while (uVar12 < (uint)(*(int *)((char *)pGVar9 + 0x40) - *(int *)((char *)pGVar9 + 0x3c) >> 2));
       }
     }
     else {
