@@ -659,15 +659,15 @@ LAB_0052eae3:
         if (iVar12 == 1) {
           *(undefined1 *)(*(int *)(g_gameData + 0xd0) + 0x318) = 0;
           this_01 = (this_05)->getNearestTowLocation();
-          if (*(int *)(this_01 + 0x24) == *(int *)(*(Ship **)(g_gameData + 0xd0) + 0x24)) {
-            fVar16 = (float)*(double *)(this_01 + 0x30);
+          if (*(int *)((char *)this_01 + 0x24) == *(int *)(*(Ship **)(g_gameData + 0xd0) + 0x24)) {
+            fVar16 = (float)*(double *)((char *)this_01 + 0x30);
             // [seh] local_8 = 1;
             fastDistance(pVVar6,unaff_EDI);
             // [seh] local_8 = 0xffffffff;
             iVar12 = (int)(fVar16 * 2.0 + 1500.0);
           }
           else {
-            (*(Ship **)(g_gameData + 0xd0))->setSector(*(int *)(this_01 + 0x20));
+            (*(Ship **)(g_gameData + 0xd0))->setSector(*(int *)((char *)this_01 + 0x20));
             iVar12 = 5000;
           }
           debugPrint("GAME","Player accrued %d credits in towing fees to %s");
@@ -684,7 +684,7 @@ LAB_0052eae3:
                       ((std::string *)(local_30 + 0x68),(char *)pbVar14,*(uint *)(iVar12 + 0x14))
             ;
           }
-          iVar12 = *(int *)(this_01 + 0x390);
+          iVar12 = *(int *)((char *)this_01 + 0x390);
           pbVar14 = (std::string *)(iVar12 + 0x20);
           if ((std::string *)(local_30 + 4) != pbVar14) {
             if (0xf < *(uint *)(iVar12 + 0x34)) {
@@ -718,7 +718,7 @@ LAB_0052eae3:
           ghidra::str::assign((std::string *)(local_30 + 0x4c),"Contract Complete",0x11);
           pGVar3 = g_gameData;
           local_30[100] = (AnimationFrames)0x0;
-          this_00 = *(ghidra::vector **)(pGVar3 + 300);
+          this_00 = *(ghidra::vector **)((char *)pGVar3 + 300);
           ppAVar1 = *(AnimationFrames ***)(this_00 + 4);
           if (*(AnimationFrames ***)(this_00 + 8) == ppAVar1) {
             ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar1,&local_30);
@@ -783,7 +783,7 @@ LAB_0052eae3:
           pGVar2 = g_gameLogic;
           ((byte *)(g_gameLogic))[0x1c5] = 0;
           ((byte *)(pGVar2))[0xa4] = 0;
-          *(undefined2 *)(pGVar2 + 0x71) = 0x100;
+          *(undefined2 *)((char *)pGVar2 + 0x71) = 0x100;
           ((byte *)(pGVar2))[0x70] = 0;
           ghidra::any_singleton();
           (this_06)->resetGame();
@@ -803,14 +803,14 @@ LAB_0052eae3:
               (pPVar8->screenRoomObject)->resetTopBars(extraout_CL);
             }
             pTVar9 = ghidra::any_singleton();
-            *(undefined4 *)(pTVar9 + 0x24) = 0;
+            *(undefined4 *)((char *)pTVar9 + 0x24) = 0;
             pTVar9 = ghidra::any_singleton();
-            *(undefined4 *)(pTVar9 + 0x1c) = 0;
+            *(undefined4 *)((char *)pTVar9 + 0x1c) = 0;
             pTVar9 = ghidra::any_singleton();
-            *(undefined4 *)(pTVar9 + 0x20) = 0;
+            *(undefined4 *)((char *)pTVar9 + 0x20) = 0;
             pTVar9 = ghidra::any_singleton();
             pSVar17 = ShipData::currentlyBoardedShip;
-            *(undefined4 *)(pTVar9 + 0x10) = 0;
+            *(undefined4 *)((char *)pTVar9 + 0x10) = 0;
             if (((pSVar17 != (Ship *)0x0) && (bVar4 = (pSVar17)->isSpaceStation(), bVar4)) &&
                (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 2)) {
               ghidra::any_singleton();
@@ -830,28 +830,28 @@ LAB_0052eae3:
                 }
                 ghidra::str::assign(pbVar14,(char *)ppcVar10,DAT_006575d8);
               }
-              *(undefined4 *)(pGVar2 + 0xc4) = 2;
-              if ((std::string *)(pGVar2 + 200) != (std::string *)&DAT_00657640) {
+              *(undefined4 *)((char *)pGVar2 + 0xc4) = 2;
+              if ((std::string *)((char *)pGVar2 + 200) != (std::string *)&DAT_00657640) {
                 ppcVar10 = (char **)&DAT_00657640;
                 if (0xf < DAT_00657654) {
                   ppcVar10 = (char **)DAT_00657640;
                 }
                 ghidra::str::assign
-                          ((std::string *)(pGVar2 + 200),(char *)ppcVar10,DAT_00657650);
+                          ((std::string *)((char *)pGVar2 + 200),(char *)ppcVar10,DAT_00657650);
               }
-              *(undefined4 *)(pGVar2 + 0xe0) = 0;
-              if ((std::string *)(pGVar2 + 0xe4) != (std::string *)&firstTimeBonusStr) {
+              *(undefined4 *)((char *)pGVar2 + 0xe0) = 0;
+              if ((std::string *)((char *)pGVar2 + 0xe4) != (std::string *)&firstTimeBonusStr) {
                 ppbVar11 = &firstTimeBonusStr;
                 if (0xf < DAT_0065754c) {
                   ppbVar11 = (std::string **)firstTimeBonusStr;
                 }
                 ghidra::str::assign
-                          ((std::string *)(pGVar2 + 0xe4),(char *)ppbVar11,DAT_00657548);
+                          ((std::string *)((char *)pGVar2 + 0xe4),(char *)ppbVar11,DAT_00657548);
               }
               (pGVar2)->setStartLocation(1);
-              *(undefined2 *)(pGVar2 + 0x11b) = 0x100;
+              *(undefined2 *)((char *)pGVar2 + 0x11b) = 0x100;
               ((byte *)(pGVar2))[0x11d] = 0;
-              *(undefined2 *)(pGVar2 + 0x118) = 0;
+              *(undefined2 *)((char *)pGVar2 + 0x118) = 0;
               ((byte *)(pGVar2))[0x11a] = 0;
               ((byte *)(pGVar2))[0xa4] = 0;
             }
@@ -1052,11 +1052,11 @@ LAB_0052ece2:
         (pHVar14 = HardwareOutput::getInstance(), *pHVar14 != (byte)0x0)))) {
       pHVar14 = HardwareOutput::getInstance();
       uVar19 = 0;
-      if (*(int *)(pHVar14 + 0xc) - *(int *)(pHVar14 + 8) >> 2 != 0) {
+      if (*(int *)((char *)pHVar14 + 0xc) - *(int *)((char *)pHVar14 + 8) >> 2 != 0) {
         do {
-          (*(HardwareInterface **)(*(int *)(pHVar14 + 8) + uVar19 * 4))->runLogic(fVar9);
+          (*(HardwareInterface **)(*(int *)((char *)pHVar14 + 8) + uVar19 * 4))->runLogic(fVar9);
           uVar19 = uVar19 + 1;
-        } while (uVar19 < (uint)(*(int *)(pHVar14 + 0xc) - *(int *)(pHVar14 + 8) >> 2));
+        } while (uVar19 < (uint)(*(int *)((char *)pHVar14 + 0xc) - *(int *)((char *)pHVar14 + 8) >> 2));
       }
     }
     if ((this->shakeTimer <= 0.0) && (iVar18 = *(int *)(g_gameData + 0xd0), iVar18 != 0)) {
@@ -1661,8 +1661,8 @@ void PresentationInterface::showRoom(int param_1)
   (this_)->cleanupCurrentRoom();
   pRVar9 = (_DstBuf_0065d520)->getRoom(param_1);
   this_->currentRoom = pRVar9;
-  pRVar10 = pRVar9 + 0x44;
-  if (0xf < *(uint *)(pRVar9 + 0x58)) {
+  pRVar10 = (Room *)((char *)pRVar9 + 0x44);
+  if (0xf < *(uint *)((char *)pRVar9 + 0x58)) {
     pRVar10 = *(Room **)pRVar10;
   }
   debugPrint("GAME","Displaying room %s",pRVar10);
@@ -1677,16 +1677,16 @@ void PresentationInterface::showRoom(int param_1)
   ((Vec3 *)&local_28)->~Vec3();
   pSVar5 = ShipData::currentlyBoardedShip;
   pRVar10 = this_->currentRoom;
-  (*(undefined8 *)&this_->cameraTarget) = *(undefined8 *)(pRVar10 + 0x80);
-  (*(undefined4 *)((char *)&this_->cameraTarget + 0x8)) = *(undefined4 *)(pRVar10 + 0x88);
+  (*(undefined8 *)&this_->cameraTarget) = *(undefined8 *)((char *)pRVar10 + 0x80);
+  (*(undefined4 *)((char *)&this_->cameraTarget + 0x8)) = *(undefined4 *)((char *)pRVar10 + 0x88);
   (*(undefined4 *)&this_->currentConsoleObject) = 0;
   (*(undefined4 *)&this_->currentConsoleRenderer) = 0;
   this_->currentScreenId = 0xffffffff;
   if ((pSVar5 == (Ship *)0x0) || (((byte *)pSVar5)[0xe4] == (byte)0x0)) {
-    (*(undefined2 *)&this_->currentLightColor) = *(undefined2 *)(pRVar10 + 0x8c);
-    (*(Room *)((char *)&this_->currentLightColor + 0x2)) = pRVar10[0x8e];
-    (*(undefined2 *)&this_->targetLightColor) = *(undefined2 *)(pRVar10 + 0x8c);
-    RVar7 = pRVar10[0x8e];
+    (*(undefined2 *)&this_->currentLightColor) = *(undefined2 *)((char *)pRVar10 + 0x8c);
+    (*(Room *)((char *)&this_->currentLightColor + 0x2)) = *(Room *)((char *)pRVar10 + 0x8e);
+    (*(undefined2 *)&this_->targetLightColor) = *(undefined2 *)((char *)pRVar10 + 0x8c);
+    RVar7 = *(Room *)((char *)pRVar10 + 0x8e);
   }
   else {
     iVar15 = *(int *)(pSVar5 + 0x254);
@@ -1698,37 +1698,37 @@ void PresentationInterface::showRoom(int param_1)
   }
   pPVar16 = (PresentationInterface *)&this_->currentLightColor;
   (*(Room *)((char *)&this_->targetLightColor + 0x2)) = RVar7;
-  if (*(int *)(pRVar10 + 0x38) == -1) {
+  if (*(int *)((char *)pRVar10 + 0x38) == -1) {
     uVar19 = 1;
   }
   else {
-    this_->currentScreenId = *(int *)(pRVar10 + 0x38);
-    pSVar11 = (pRVar10)->getConsole(*(int *)(pRVar10 + 0x38));
+    this_->currentScreenId = *(int *)((char *)pRVar10 + 0x38);
+    pSVar11 = (pRVar10)->getConsole(*(int *)((char *)pRVar10 + 0x38));
     this_->currentConsoleRenderer = pSVar11;
-    pSVar12 = (pRVar10)->getConsoleInterface(*(int *)(pRVar10 + 0x38));
+    pSVar12 = (pRVar10)->getConsoleInterface(*(int *)((char *)pRVar10 + 0x38));
     this_->currentConsoleInterface = pSVar12;
     (*(LogSystem **)(*(int *)(g_gameData + 0xd0) + 0x224))->renderWarning();
     pLVar2 = *(LogSystem **)(*(int *)(g_gameData + 0xd0) + 0x224);
-    *(undefined4 *)(pLVar2 + 0x58) = (*(undefined4 *)&this_->currentConsoleInterface);
-    if (*(int *)(pLVar2 + 0x10) != 0) {
+    *(undefined4 *)((char *)pLVar2 + 0x58) = (*(undefined4 *)&this_->currentConsoleInterface);
+    if (*(int *)((char *)pLVar2 + 0x10) != 0) {
       (pLVar2)->renderWarning();
     }
-    *(undefined4 *)(pLVar2 + 0x58) = 0;
+    *(undefined4 *)((char *)pLVar2 + 0x58) = 0;
     uVar19 = 0;
   }
   (**(code **)(*(*(int **)&this_->cursorSprite) + 0xb4))();
   pGVar6 = g_gameData;
   pRVar10 = this_->currentRoom;
   if ((*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x224) + 0x58) == 0) &&
-     (*(int *)(pRVar10 + 0x3c) != -1)) {
-    pRVar13 = (pRVar10)->getObjectForScreenID(*(int *)(pRVar10 + 0x3c));
+     (*(int *)((char *)pRVar10 + 0x3c) != -1)) {
+    pRVar13 = (pRVar10)->getObjectForScreenID(*(int *)((char *)pRVar10 + 0x3c));
     (this_)->setMessageFocus(pRVar13);
-    pLVar2 = *(LogSystem **)(*(int *)(pGVar6 + 0xd0) + 0x224);
-    *(undefined4 *)(pLVar2 + 0x58) = (*(undefined4 *)&this_->currentConsoleInterface);
-    if (*(int *)(pLVar2 + 0x10) != 0) {
+    pLVar2 = *(LogSystem **)(*(int *)((char *)pGVar6 + 0xd0) + 0x224);
+    *(undefined4 *)((char *)pLVar2 + 0x58) = (*(undefined4 *)&this_->currentConsoleInterface);
+    if (*(int *)((char *)pLVar2 + 0x10) != 0) {
       (pLVar2)->renderWarning();
     }
-    *(undefined4 *)(pLVar2 + 0x58) = 0;
+    *(undefined4 *)((char *)pLVar2 + 0x58) = 0;
   }
   else {
     pRVar13 = (pRVar10)->getObjectForScreenID(this_->currentScreenId);
@@ -1861,43 +1861,43 @@ void PresentationInterface::onKeyPressed(KeyCode param_1, Event * param_2)
   else {
     pSVar6 = ghidra::any_singleton();
     if (((param_1 == 0x1c) || (param_1 == 0x25)) || (param_1 == 0x92)) {
-      iVar2 = *(int *)(pSVar6 + 0x290);
+      iVar2 = *(int *)((char *)pSVar6 + 0x290);
       if (iVar2 != 0) {
-        pSVar1 = pSVar6 + 0x298;
+        pSVar1 = (ServerPresentationInterface *)((char *)pSVar6 + 0x298);
         *(int *)pSVar1 = *(int *)pSVar1 + -1;
         if (*(int *)pSVar1 < 0) {
-          *(int *)(pSVar6 + 0x298) = (*(int *)(iVar2 + 0x20) - *(int *)(iVar2 + 0x1c) >> 2) + -1;
+          *(int *)((char *)pSVar6 + 0x298) = (*(int *)(iVar2 + 0x20) - *(int *)(iVar2 + 0x1c) >> 2) + -1;
           return;
         }
       }
     }
     else if (((param_1 == 0x1d) || (param_1 == 0x2b)) || (param_1 == 0x8e)) {
-      iVar2 = *(int *)(pSVar6 + 0x290);
+      iVar2 = *(int *)((char *)pSVar6 + 0x290);
       if ((iVar2 != 0) &&
-         (*(int *)(pSVar6 + 0x298) = *(int *)(pSVar6 + 0x298) + 1,
-         (uint)(*(int *)(iVar2 + 0x20) - *(int *)(iVar2 + 0x1c) >> 2) <= *(uint *)(pSVar6 + 0x298)))
+         (*(int *)((char *)pSVar6 + 0x298) = *(int *)((char *)pSVar6 + 0x298) + 1,
+         (uint)(*(int *)(iVar2 + 0x20) - *(int *)(iVar2 + 0x1c) >> 2) <= *(uint *)((char *)pSVar6 + 0x298)))
       {
-        *(undefined4 *)(pSVar6 + 0x298) = 0;
+        *(undefined4 *)((char *)pSVar6 + 0x298) = 0;
         return;
       }
     }
     else if ((((param_1 == 0x3b) || (param_1 == 0xa4)) || (param_1 == 10)) || (param_1 == 0x23)) {
-      iVar2 = *(int *)(*(int *)(*(int *)(pSVar6 + 0x290) + 0x1c) + *(int *)(pSVar6 + 0x298) * 4);
+      iVar2 = *(int *)(*(int *)(*(int *)((char *)pSVar6 + 0x290) + 0x1c) + *(int *)((char *)pSVar6 + 0x298) * 4);
       if (((*(int *)(iVar2 + 0x6c) != 0) && (*(char *)(iVar2 + 0x74) != '\0')) &&
          (bVar5 = ghidra::lib::_Func_class__operator_x28_x29
                             ((ghidra::func_class *)(iVar2 + 0x48),*(int *)(iVar2 + 0x70)), !bVar5
          )) {
         return;
       }
-      iVar2 = *(int *)(*(int *)(*(int *)(pSVar6 + 0x290) + 0x1c) + *(int *)(pSVar6 + 0x298) * 4);
+      iVar2 = *(int *)(*(int *)(*(int *)((char *)pSVar6 + 0x290) + 0x1c) + *(int *)((char *)pSVar6 + 0x298) * 4);
       iVar3 = *(int *)(iVar2 + 0x70);
       if (*(int *)(iVar2 + 0x44) != 0) {
         ghidra::lib::_Func_class__operator_x28_x29((ghidra::func_class *)(iVar2 + 0x20),iVar3);
         return;
       }
       if (iVar3 != -1) {
-        *(int *)(pSVar6 + 0x294) = iVar3;
-        *(undefined4 *)(pSVar6 + 0x298) = 0;
+        *(int *)((char *)pSVar6 + 0x294) = iVar3;
+        *(undefined4 *)((char *)pSVar6 + 0x298) = 0;
       }
     }
   }
@@ -1925,14 +1925,14 @@ void PresentationInterface::switchToConsoleID(int param_1)
   pSVar3 = (this_00)->getConsoleInterface(param_1);
   pGVar4 = g_gameData;
   this->currentConsoleInterface = pSVar3;
-  this_01 = *(LogSystem **)(*(int *)(pGVar4 + 0xd0) + 0x224);
-  *(ScreenInterface **)(this_01 + 0x58) = pSVar3;
-  if (*(int *)(this_01 + 0x10) != 0) {
+  this_01 = *(LogSystem **)(*(int *)((char *)pGVar4 + 0xd0) + 0x224);
+  *(ScreenInterface **)((char *)this_01 + 0x58) = pSVar3;
+  if (*(int *)((char *)this_01 + 0x10) != 0) {
     (this_01)->renderWarning();
     pGVar4 = g_gameData;
   }
-  *(undefined4 *)(this_01 + 0x58) = 0;
-  (*(LogSystem **)(*(int *)(pGVar4 + 0xd0) + 0x224))->renderWarning();
+  *(undefined4 *)((char *)this_01 + 0x58) = 0;
+  (*(LogSystem **)(*(int *)((char *)pGVar4 + 0xd0) + 0x224))->renderWarning();
   pRVar2 = (this->currentRoom)->getObjectForScreenID(this->currentScreenId);
   setMessageFocus(pRVar2);
   return;
@@ -2137,8 +2137,8 @@ LAB_00530896:
           this->shiftPressed = (byte)0x0;
         }
         pIVar8 = ghidra::any_singleton();
-        piVar12 = *(int **)(pIVar8 + 0xc);
-        piVar14 = *(int **)(pIVar8 + 0x10);
+        piVar12 = *(int **)((char *)pIVar8 + 0xc);
+        piVar14 = *(int **)((char *)pIVar8 + 0x10);
         if (piVar12 != piVar14) {
           do {
             iVar10 = *piVar12;
@@ -2267,7 +2267,7 @@ void PresentationInterface::resetSpaceStationScreens()
             if (*(int *)(*(int *)(iVar2 + uVar6 * 4) + 0x3c) == 4) {
               iVar5 = 0x624;
               do {
-                iVar2 = *(int *)(iVar5 + *(int *)(*(int *)(*(int *)(*(int *)(pSVar3 + 0x18) +
+                iVar2 = *(int *)(iVar5 + *(int *)(*(int *)(*(int *)(*(int *)((char *)pSVar3 + 0x18) +
                                                                    uVar4 * 4) + 0x90) + uVar6 * 4));
                 if ((iVar2 != 0) && (piVar1 = *(int **)(iVar2 + 300), piVar1 != (int *)0x0)) {
                   (**(code **)(*piVar1 + 0x14))();
@@ -2277,13 +2277,13 @@ void PresentationInterface::resetSpaceStationScreens()
               } while (iVar5 < 0x64c);
             }
             uVar6 = uVar6 + 1;
-            iVar5 = *(int *)(*(int *)(pSVar3 + 0x18) + uVar4 * 4);
+            iVar5 = *(int *)(*(int *)((char *)pSVar3 + 0x18) + uVar4 * 4);
             iVar2 = *(int *)(iVar5 + 0x90);
           } while (uVar6 < (uint)(*(int *)(iVar5 + 0x94) - iVar2 >> 2));
         }
         uVar4 = uVar4 + 1;
-        iVar5 = *(int *)(pSVar3 + 0x18);
-      } while (uVar4 < (uint)(*(int *)(pSVar3 + 0x1c) - iVar5 >> 2));
+        iVar5 = *(int *)((char *)pSVar3 + 0x18);
+      } while (uVar4 < (uint)(*(int *)((char *)pSVar3 + 0x1c) - iVar5 >> 2));
     }
   }
   return;
@@ -2321,14 +2321,14 @@ void PresentationInterface::showTablet(int param_1)
   pGVar3 = g_gameData;
   this->tabletVisible = (byte)0x1;
   this->currentScreenId = 0xffffffff;
-  this_00 = *(LogSystem **)(*(int *)(pGVar3 + 0xd0) + 0x224);
-  *(undefined4 *)(this_00 + 0x58) = (*(undefined4 *)&this->currentConsoleInterface);
-  if (*(int *)(this_00 + 0x10) != 0) {
+  this_00 = *(LogSystem **)(*(int *)((char *)pGVar3 + 0xd0) + 0x224);
+  *(undefined4 *)((char *)this_00 + 0x58) = (*(undefined4 *)&this->currentConsoleInterface);
+  if (*(int *)((char *)this_00 + 0x10) != 0) {
     (this_00)->renderWarning();
     pGVar3 = g_gameData;
   }
-  *(undefined4 *)(this_00 + 0x58) = 0;
-  (*(LogSystem **)(*(int *)(pGVar3 + 0xd0) + 0x224))->renderWarning();
+  *(undefined4 *)((char *)this_00 + 0x58) = 0;
+  (*(LogSystem **)(*(int *)((char *)pGVar3 + 0xd0) + 0x224))->renderWarning();
   if (param_1 == -1) {
     param_1 = 0;
   }
@@ -2377,7 +2377,7 @@ void PresentationInterface::hideTablet(bool param_1)
   RoomObject *pRVar4;
   GameData *pGVar5;
   
-  if ((!param_1) && (pTVar2 = ghidra::any_singleton(), *(int *)(pTVar2 + 0x20) != 0)) {
+  if ((!param_1) && (pTVar2 = ghidra::any_singleton(), *(int *)((char *)pTVar2 + 0x20) != 0)) {
     return;
   }
   ((byte *)(g_gameLogic))[0x73] = 0;
@@ -2386,12 +2386,12 @@ void PresentationInterface::hideTablet(bool param_1)
   iVar1 = *(int *)(this->currentRoom + 0x3c);
   if (iVar1 == -1) {
     this_00 = *(LogSystem **)(*(int *)(g_gameData + 0xd0) + 0x224);
-    *(undefined4 *)(this_00 + 0x58) = 0;
-    if (*(int *)(this_00 + 0x10) != 0) {
+    *(undefined4 *)((char *)this_00 + 0x58) = 0;
+    if (*(int *)((char *)this_00 + 0x10) != 0) {
       (this_00)->renderWarning();
       pGVar5 = g_gameData;
     }
-    *(undefined4 *)(this_00 + 0x58) = 0;
+    *(undefined4 *)((char *)this_00 + 0x58) = 0;
   }
   else {
     pSVar3 = (this->currentRoom)->getConsoleInterface(iVar1);
@@ -2399,7 +2399,7 @@ void PresentationInterface::hideTablet(bool param_1)
     *(ScreenInterface **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x224) + 0x58) = pSVar3;
   }
   ((byte *)(g_gameLogic))[0x73] = 0;
-  iVar1 = *(int *)(*(int *)(pGVar5 + 0xd0) + 0x224);
+  iVar1 = *(int *)(*(int *)((char *)pGVar5 + 0xd0) + 0x224);
   if (*(int **)(iVar1 + 0x34) != (int *)0x0) {
     (**(code **)(**(int **)(iVar1 + 0x34) + 0x138))(1);
     *(undefined4 *)(iVar1 + 0x34) = 0;
@@ -2441,23 +2441,23 @@ void PresentationInterface::hideTabletInstantly()
   (this->screenRoomObject)->resetPosition();
   pGVar5 = g_gameData;
   ((byte *)(g_gameLogic))[0x73] = 0;
-  iVar1 = *(int *)(pGVar5 + 0xd0);
+  iVar1 = *(int *)((char *)pGVar5 + 0xd0);
   if (iVar1 != 0) {
     iVar2 = *(int *)(this->currentRoom + 0x3c);
     if (iVar2 == -1) {
       this_00 = *(LogSystem **)(iVar1 + 0x224);
-      *(undefined4 *)(this_00 + 0x58) = 0;
-      if (*(int *)(this_00 + 0x10) != 0) {
+      *(undefined4 *)((char *)this_00 + 0x58) = 0;
+      if (*(int *)((char *)this_00 + 0x10) != 0) {
         (this_00)->renderWarning();
         pGVar5 = g_gameData;
       }
-      *(undefined4 *)(this_00 + 0x58) = 0;
+      *(undefined4 *)((char *)this_00 + 0x58) = 0;
     }
     else {
       pSVar3 = (this->currentRoom)->getConsoleInterface(iVar2);
       *(ScreenInterface **)(*(int *)(iVar1 + 0x224) + 0x58) = pSVar3;
     }
-    iVar1 = *(int *)(*(int *)(pGVar5 + 0xd0) + 0x224);
+    iVar1 = *(int *)(*(int *)((char *)pGVar5 + 0xd0) + 0x224);
     if (*(int **)(iVar1 + 0x34) != (int *)0x0) {
       (**(code **)(**(int **)(iVar1 + 0x34) + 0x138))(1);
       *(undefined4 *)(iVar1 + 0x34) = 0;
@@ -2572,13 +2572,13 @@ LAB_00531105:
   setMessageFocus(pRVar13);
   pGVar10 = g_gameData;
   this_01 = *(LogSystem **)(*(int *)(g_gameData + 0xd0) + 0x224);
-  *(undefined4 *)(this_01 + 0x58) = (*(undefined4 *)&this->currentConsoleInterface);
-  if (*(int *)(this_01 + 0x10) != 0) {
+  *(undefined4 *)((char *)this_01 + 0x58) = (*(undefined4 *)&this->currentConsoleInterface);
+  if (*(int *)((char *)this_01 + 0x10) != 0) {
     (this_01)->renderWarning();
     pGVar10 = g_gameData;
   }
-  *(undefined4 *)(this_01 + 0x58) = 0;
-  (*(LogSystem **)(*(int *)(pGVar10 + 0xd0) + 0x224))->renderWarning();
+  *(undefined4 *)((char *)this_01 + 0x58) = 0;
+  (*(LogSystem **)(*(int *)((char *)pGVar10 + 0xd0) + 0x224))->renderWarning();
   uVar7 = extraout_CL_00;
 LAB_00531156:
   if (local_c != *(uint *)(this_00 + 0x388)) {
@@ -3435,26 +3435,26 @@ void PresentationInterface::moveToCameraPos(int param_1, float param_2)
   if (param_1 < 0) {
 LAB_005329f6:
     pRVar1 = this->currentRoom;
-    if (*(int *)(pRVar1 + 0x38) != -1) {
+    if (*(int *)((char *)pRVar1 + 0x38) != -1) {
       uStack_ac = (double)CONCAT44(0x532a10,uStack_ac);
-      pRVar10 = (pRVar1)->getObjectForScreenID(*(int *)(pRVar1 + 0x38));
+      pRVar10 = (pRVar1)->getObjectForScreenID(*(int *)((char *)pRVar1 + 0x38));
       this->currentConsoleObject = pRVar10;
-      this->currentScreenId = *(undefined4 *)(pRVar1 + 0x38);
+      this->currentScreenId = *(undefined4 *)((char *)pRVar1 + 0x38);
       uStack_ac = (double)CONCAT44(0x532a29,uStack_ac);
-      pSVar9 = (pRVar1)->getConsole(*(int *)(pRVar1 + 0x38));
+      pSVar9 = (pRVar1)->getConsole(*(int *)((char *)pRVar1 + 0x38));
       this->currentConsoleRenderer = pSVar9;
       uStack_ac = (double)CONCAT44(0x532a39,uStack_ac);
-      pSVar12 = (pRVar1)->getConsoleInterface(*(int *)(pRVar1 + 0x38));
+      pSVar12 = (pRVar1)->getConsoleInterface(*(int *)((char *)pRVar1 + 0x38));
       pGVar14 = g_gameData;
       this->currentConsoleInterface = pSVar12;
-      pLVar4 = *(LogSystem **)(*(int *)(pGVar14 + 0xd0) + 0x224);
-      *(ScreenInterface **)(pLVar4 + 0x58) = pSVar12;
-      if (*(int *)(pLVar4 + 0x10) != 0) {
+      pLVar4 = *(LogSystem **)(*(int *)((char *)pGVar14 + 0xd0) + 0x224);
+      *(ScreenInterface **)((char *)pLVar4 + 0x58) = pSVar12;
+      if (*(int *)((char *)pLVar4 + 0x10) != 0) {
         (pLVar4)->renderWarning();
         pGVar14 = g_gameData;
       }
-      *(undefined4 *)(pLVar4 + 0x58) = 0;
-      (*(LogSystem **)(*(int *)(pGVar14 + 0xd0) + 0x224))->renderWarning();
+      *(undefined4 *)((char *)pLVar4 + 0x58) = 0;
+      (*(LogSystem **)(*(int *)((char *)pGVar14 + 0xd0) + 0x224))->renderWarning();
       goto LAB_00532a7f;
     }
     if (*(int *)(g_gameData + 0xd0) != 0) {
@@ -3470,26 +3470,26 @@ LAB_005329f6:
       pLVar4 = *(LogSystem **)(*(int *)(g_gameData + 0xd0) + 0x224);
       iVar2 = *(int *)(this->currentRoom + 0x3c);
       if (iVar2 == -1) {
-        *(undefined4 *)(pLVar4 + 0x58) = 0;
+        *(undefined4 *)((char *)pLVar4 + 0x58) = 0;
       }
       else {
         uStack_ac = (double)CONCAT44(iVar2,0x532b0f);
         pSVar12 = (this->currentRoom)->getConsoleInterface(iVar2);
-        *(ScreenInterface **)(pLVar4 + 0x58) = pSVar12;
+        *(ScreenInterface **)((char *)pLVar4 + 0x58) = pSVar12;
       }
-      if (*(int *)(pLVar4 + 0x10) != 0) {
+      if (*(int *)((char *)pLVar4 + 0x10) != 0) {
         uStack_ac = (double)CONCAT44(0x532b28,uStack_ac);
         (pLVar4)->renderWarning();
       }
-      *(undefined4 *)(pLVar4 + 0x58) = 0;
+      *(undefined4 *)((char *)pLVar4 + 0x58) = 0;
     }
   }
   else {
     pRVar1 = this->currentRoom;
-    if ((uint)((*(int *)(pRVar1 + 0xa8) - *(int *)(pRVar1 + 0xa4)) / 0x1c) <= (uint)param_1)
+    if ((uint)((*(int *)((char *)pRVar1 + 0xa8) - *(int *)((char *)pRVar1 + 0xa4)) / 0x1c) <= (uint)param_1)
     goto LAB_005329f6;
     iVar8 = param_1 * 0x1c;
-    iVar2 = *(int *)(iVar8 + 0x18 + *(int *)(pRVar1 + 0xa4));
+    iVar2 = *(int *)(iVar8 + 0x18 + *(int *)((char *)pRVar1 + 0xa4));
     this->currentScreenId = iVar2;
     uStack_ac = (double)CONCAT44(0x5325cc,uStack_ac);
     pSVar9 = (pRVar1)->getConsole(iVar2);
@@ -3637,12 +3637,12 @@ LAB_00532767:
     pSVar12 = (this->currentRoom)->getConsoleInterface(this->currentScreenId);
     pGVar14 = g_gameData;
     this->currentConsoleInterface = pSVar12;
-    pLVar4 = *(LogSystem **)(*(int *)(pGVar14 + 0xd0) + 0x224);
-    *(ScreenInterface **)(pLVar4 + 0x58) = pSVar12;
-    if (*(int *)(pLVar4 + 0x10) != 0) {
+    pLVar4 = *(LogSystem **)(*(int *)((char *)pGVar14 + 0xd0) + 0x224);
+    *(ScreenInterface **)((char *)pLVar4 + 0x58) = pSVar12;
+    if (*(int *)((char *)pLVar4 + 0x10) != 0) {
       (pLVar4)->renderWarning();
     }
-    *(undefined4 *)(pLVar4 + 0x58) = 0;
+    *(undefined4 *)((char *)pLVar4 + 0x58) = 0;
 LAB_00532a7f:
     uStack_ac = (double)CONCAT44(0x532a8f,uStack_ac);
     (**(code **)(*(*(int **)&this->cursorSprite) + 0xb4))();
@@ -4575,7 +4575,7 @@ LAB_005340f8:
         iVar9 = *(int *)((*(int *)&this->currentRoom) + 0x90);
         pbVar17 = (std::string *)&stack0x0000001c;
         pCVar6 = ghidra::any_singleton();
-        pbVar7 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(pCVar6 + 0x18),pbVar17);
+        pbVar7 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)pCVar6 + 0x18),pbVar17);
         this_00 = (std::string *)(*(int *)(iVar9 + iVar13) + 200);
         if (this_00 != pbVar7) {
           pbVar14 = pbVar7;
@@ -4685,19 +4685,19 @@ bool PresentationInterface::talkToCharacter(std::string hg_pdb_p0, int hg_pdb_p1
     pCVar1 = ghidra::any_singleton();
     // [seh] local_8 = 2;
     pCVar2 = (pCVar1)->getConversation(*(std::string *)(abStack_58), param_2, uVar9);
-    *(Conversation **)(this_00 + 0x20) = pCVar2;
+    *(Conversation **)((char *)this_00 + 0x20) = pCVar2;
     if (pCVar2 != (Conversation *)0x0) {
       ghidra::str::ctor(abStack_58,(std::string *)(pCVar2 + 4));
       pGVar3 = GameData::getCharacter(*(std::string *)(abStack_58));
-      *(GameCharacter **)(this_00 + 0x10) = pGVar3;
-      if (*(int *)(this_00 + 0x20) != 0) {
+      *(GameCharacter **)((char *)this_00 + 0x10) = pGVar3;
+      if (*(int *)((char *)this_00 + 0x20) != 0) {
         ((byte *)(this_00))[0x18] = 1;
         (this_00)->setElement(0);
-        *(undefined4 *)(this_00 + 0x24) = 0;
-        *(undefined4 *)(this_00 + 4) = 0;
-        *(undefined1 **)(this_00 + 8) = &DAT_bf800000;
+        *(undefined4 *)((char *)this_00 + 0x24) = 0;
+        *(undefined4 *)((char *)this_00 + 4) = 0;
+        *(undefined1 **)((char *)this_00 + 8) = &DAT_bf800000;
         ghidra::any_singleton();
-        pCVar4 = (*(Conversation **)(this_00 + 0x20))->getElement(*(int *)(this_00 + 0x1c));
+        pCVar4 = (*(Conversation **)((char *)this_00 + 0x20))->getElement(*(int *)((char *)this_00 + 0x1c));
         (this_01)->performElementActions(pCVar4);
         // [seh] local_8 = 0;
         if (0xf < local_1c) {
