@@ -10,4 +10,32 @@ public:
     // passed first: `ClientInfo::_scalar_deleting_destructor_(this_, flags)`.
     static void _scalar_deleting_destructor_(ClientInfo * self, uint flags);
 
+// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/ClientInfo.c
+// (1 definition, scalar deleting dtor :14-63) and the inline constructor in
+// NetworkServer::addClientInfo (NetworkServer.c:5162-5184).
+//
+// sizeof(ClientInfo) == 0x70 -- ClientInfo.c:63 `operator_delete(this,(nothrow_t *)0x70)`;
+// NetworkServer.c:5162 `operator_new(0x70)` + inline init :5163-5184.  32-bit MSVC:
+// pointers 4, std::string 0x18 (size +0x10, cap +0x14).  No base class, no vtable.
+// Note: there is no reconstruct/src/ClientInfo.cpp (the class has no standalone TU).
+//
+// 16-byte RakNetGUID at +0x00, three std::strings at +0x10/+0x28/+0x48, dword 0x70000
+// at +0x40 (byte +0x43 flag tested by parseRemoteCommand), int -1 at +0x44, ushort 0
+// at +0x60, zero dwords at +0x64/+0x68, tail pad +0x6c..+0x70 (allocation not memset).
+// Offsets/types/evidence: .agent/clientinfo_offsets.md; asserts in
+// .agent/check_clientinfo_layout.cpp.
+    undefined4 guid[4];                        // +0x000  16-byte RakNet::RakNetGUID (g 8 bytes at +0x00, systemIndex ushort at +0x08, trailing bytes); 4 dwords because reconstructed RakNetGUID is 24 bytes  [NetworkServer.c:5165-5167, :5182-5184, :5251-5252; NetworkData.c:1695-1698]
+    std::string addressString;                 // +0x010  std::string client address/label (size +0x20, cap +0x24): assigned from addClientInfo param_6; freed in dtor  [ClientInfo.c:44-59; NetworkServer.c:5163, :5170, :5185-5190, :5260-5263]
+    std::string name;                          // +0x028  std::string client name (size +0x38, cap +0x3c): printed as recipient in sendMessageToClient debugPrint; freed in dtor  [ClientInfo.c:29-43; NetworkServer.c:5168, :5171; NetworkData.c:1709-1717]
+    undefined4 field_0x40;                     // +0x040  dword initialized 0x70000; byte at +0x43 is a flag set to 1 and tested in NetworkServer::parseRemoteCommand  [NetworkServer.c:5174, :5478, :5501]
+    int field_0x44;                            // +0x044  int initialized -1 (0xffffffff); never read elsewhere in dump  [NetworkServer.c:5175]
+    std::string field_0x48;                    // +0x048  std::string client/system label (size +0x58, cap +0x5c): cleared in ctor, freed in dtor; never assigned in dump  [ClientInfo.c:14-28; NetworkServer.c:5176-5178]
+    undefined2 field_0x60;                     // +0x060  ushort initialized 0 by ctor; never read elsewhere in dump  [NetworkServer.c:5179]
+    char pad_0x62[2];                          // +0x062  alignment filler / no access in dump
+    undefined4 field_0x64;                     // +0x064  dword initialized 0 by ctor; never read/written elsewhere in dump  [NetworkServer.c:5180]
+    undefined4 field_0x68;                     // +0x068  dword initialized 0 by ctor; never read/written elsewhere in dump  [NetworkServer.c:5181]
+    char pad_0x6c[4];                          // +0x06c  allocation tail: operator_new(0x70) not memset; bytes never written in dump
 };
+
+static_assert(sizeof(ClientInfo) == 0x70,
+              "ClientInfo layout - see .agent/clientinfo_layout.py");
