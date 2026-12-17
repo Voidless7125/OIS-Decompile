@@ -17,12 +17,16 @@ class NameManager {
 public:
     void loadNames();
     void generateFreighterName();
-    void generatePirateName();
+    // PDB: ?generatePirateName@NameManager@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+    //    = std::string __thiscall NameManager::generatePirateName()  (by-value sret return)
+    std::string generatePirateName();
     void generatePoliceName();
     static std::vector<std::string> * loadLinesFromFile(std::string param_1);
     void generateBuyableName();
     void addRego(std::string param_1);
-    void generateGeneralRego();
+    // PDB: ?generateGeneralRego@NameManager@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+    //    = std::string __thiscall NameManager::generateGeneralRego()  (by-value sret return)
+    std::string generateGeneralRego();
     static std::string * getLocationForRego(std::string param_1);
     void generatePoliceRego();
     bool regoExists(std::string param_2);  // PDB: QAE_NV?$basic_string... (by value)

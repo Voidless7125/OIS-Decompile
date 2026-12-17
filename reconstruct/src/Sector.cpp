@@ -3,6 +3,23 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] NameManager::generatePirateName/generateGeneralRego return std::string by value
+// (PDB ?generatePirateName@NameManager@@QAE?AV?$basic_string...@@XZ, ?generateGeneralRego@...).
+// Ghidra call sites steal the returned string object fields via word*; keep the result in a
+// scratch object (goto labels in the caller rule out a plain local).
+static word *nameManagerPirate_scratch(NameManager *nm)
+{
+  static std::string s;
+  s = nm->generatePirateName();
+  return (word *)&s;
+}
+static word *nameManagerRego_scratch(NameManager *nm)
+{
+  static std::string s;
+  s = nm->generateGeneralRego();
+  return (word *)&s;
+}
+
 
 // Ghidra: Faction * __thiscall Sector::getMainFaction(Sector *this)
 Faction * Sector::getMainFaction()
@@ -1255,7 +1272,7 @@ void Sector::setNewBounties()
         operator_delete(pvVar15,pnVar17);
       }
       pNVar12 = ghidra::any_singleton();
-      pwVar20 = (word *)(pNVar12)->generatePirateName();
+      pwVar20 = nameManagerPirate_scratch(pNVar12);
       pAVar10 = local_30;
       pwVar22 = (word *)(local_30 + 4);
       if (pwVar22 != pwVar20) {
@@ -1285,7 +1302,7 @@ void Sector::setNewBounties()
         operator_delete(pvVar15,pnVar17);
       }
       pNVar12 = ghidra::any_singleton();
-      pwVar20 = (word *)(pNVar12)->generateGeneralRego();
+      pwVar20 = nameManagerRego_scratch(pNVar12);
       pAVar10 = local_30;
       pwVar22 = (word *)(local_30 + 0x34);
       if (pwVar22 != pwVar20) {
