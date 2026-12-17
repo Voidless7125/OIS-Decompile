@@ -13,4 +13,28 @@ public:
     AIDesire(undefined4 param_1, void * param_3);
     AIDesire() {}
 
+// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/AIDesire.c
+// (6 definitions, 7 receiver offsets 0x04..0x2c) and the subclass ctors/calls.
+//
+// sizeof(AIDesire) == 0x30 -- AIDesire.c:83 `operator_delete(this,(nothrow_t *)&DAT_00000030)`
+// in the vector deleting destructor; AIPatrol (0x5c), AIAttack (0x38) and AIFollow (0x68)
+// all keep AIDesire as a 0x30-byte flat base sub-object at +0x000.
+// 32-bit MSVC: pointers 4, std::string 0x18 (size +0x10, cap +0x14); bool 1.  Polymorphic:
+// vtable pointer at +0x00.
+//
+// void* vftable +0x00; int type +0x04; std::string name +0x08; float priority +0x20;
+// Ship* ship +0x24; GameObject* target +0x28; bool +0x2c.
+// Offsets/types/evidence: .agent/aidesire_offsets.md; asserts in
+// .agent/check_aidesire_layout.cpp.
+    void * vftable;                            // +0x000  vtable pointer: ctor stores vftable, dtor restores it, subclasses overwrite with their own; class has virtual methods and a vector deleting dtor  [AIDesire.c:40, :108, :78-86; ShipBehaviour.c:605]
+    int type;                                  // +0x004  int desire type from ctor param_1 (ShipBehaviour calls 0..7; 0 AITravel ... 7 AIFollow)  [AIDesire.c:107; ShipBehaviour.c:436-604; AITravel.c:202; AIAttack.c:325]
+    std::string name;                          // +0x008  std::string desire name/description (size +0x18, cap +0x1c): ctor copies the by-value string arg ("Follow"), describe() returns a copy, dtor frees  [AIDesire.c:109, :71, :41-58; ShipBehaviour.c:603]
+    float priority;                            // +0x020  float desire priority: written by subclasses (0, 1.0f, 2.0f, 3.0f); never written by AIDesire itself  [AIAttack.c:12, :17, :20; AIFollow.c:72, :86, :117; AIHunt.c:9; AIPiracy.c:207, :258, :266; AIScan.c:42, :142; AIScavenge.c:104, :124]
+    Ship * ship;                               // +0x024  Ship* owning vessel (ctor trailing stack arg); subclasses read it as this+0x24  [AIDesire.c:110; AIFollow.c:73, :75; AIPatrol.c; AIAttack.c]
+    GameObject * target;                       // +0x028  GameObject* target: compared/cleared by removeDesireTarget and removeSensorObject  [AIDesire.c:9-10, :21-24; AIPatrol.c:528-529; AIPiracy.c:878-879; AIScavenge.c:477-478]
+    bool field_0x2c;                           // +0x02c  byte zeroed by ctor; never read or written elsewhere in dump  [AIDesire.c:111]
+    char pad_0x2d[3];                          // +0x02d  alignment filler / no access in dump
 };
+
+static_assert(sizeof(AIDesire) == 0x30,
+              "AIDesire layout - see .agent/aidesire_layout.py");
