@@ -28,8 +28,8 @@ bool PresentationData::checkRoomObjectState(int param_1, int param_2, void * par
   if (param_1 != 0) {
     uVar8 = 0;
     pPVar2 = ghidra::any_singleton();
-    piVar3 = *(int **)(*(int *)(pPVar2 + 0x2d4) + 0x90);
-    uVar5 = *(int *)(*(int *)(pPVar2 + 0x2d4) + 0x94) - (int)piVar3 >> 2;
+    piVar3 = *(int **)(*(int *)((char *)pPVar2 + 0x2d4) + 0x90);
+    uVar5 = *(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x94) - (int)piVar3 >> 2;
     if (uVar5 != 0) {
       do {
         iVar1 = *piVar3;
