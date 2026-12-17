@@ -20,110 +20,110 @@ ShipInstance::ShipInstance(Scenario * param_1)
   // [seh] puStack_c = &DAT_005bf6a3;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
-  *(undefined4 *)((char *)this + 0x14) = 0;
-  *(undefined4 *)((char *)this + 0x18) = 0xf;
-  ((char *)this)[4] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0xf;
-  ((char *)this)[0x1c] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x44) = 0;
-  *(undefined4 *)((char *)this + 0x48) = 0xf;
-  ((char *)this)[0x34] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x4c) = 0;
-  *(undefined4 *)((char *)this + 0x50) = 0;
-  *(undefined4 *)((char *)this + 0x54) = 0;
-  *(undefined4 *)((char *)this + 0x68) = 0;
-  *(undefined4 *)((char *)this + 0x6c) = 0xf;
-  ((char *)this)[0x58] = (byte)0x0;
+  (*(char *)&this->active) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
+  (*(undefined4 *)((char *)&this->name + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->name + 0x14)) = 0xf;
+  (*(char *)&this->name) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->rego + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->rego + 0x14)) = 0xf;
+  (*(char *)&this->rego) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->shipClass + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->shipClass + 0x14)) = 0xf;
+  (*(char *)&this->shipClass) = (byte)0x0;
+  this->locationsBegin = 0;
+  this->locationsEnd = 0;
+  this->locationsCap = 0;
+  (*(undefined4 *)((char *)&this->locationStation + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->locationStation + 0x14)) = 0xf;
+  (*(char *)&this->locationStation) = (byte)0x0;
   // [seh] local_8 = 4;
   uStack_7 = 0;
   _eh_vector_constructor_iterator_
-            (this + 0x70,0xc,8,std::vector<>::ghidra::vector,std::vector<>::~ghidra::vector);
-  ((char *)this)[0xd8] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xec) = 0;
-  *(undefined4 *)((char *)this + 0xf0) = 0;
-  *(undefined4 *)((char *)this + 0xf4) = 0;
-  ((char *)this)[0xf8] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xfc) = 0;
-  *(undefined4 *)((char *)this + 0x100) = 0;
-  *(undefined4 *)((char *)this + 0x104) = 0;
+            ((ShipInstance *)((char *)&this->waypointGroups),0xc,8,std::vector<>::ghidra::vector,std::vector<>::~ghidra::vector);
+  this->duplicateRego = (byte)0x0;
+  this->weaponsBegin = 0;
+  this->weaponsEnd = 0;
+  this->weaponsCap = 0;
+  this->noIff = (byte)0x0;
+  this->podsBegin = 0;
+  this->podsEnd = 0;
+  this->podsCap = 0;
   // [seh] local_8 = 7;
-  *(undefined4 *)((char *)this + 0x108) = 0;
-  *(undefined4 *)((char *)this + 0x10c) = 0;
+  this->map1Head = 0;
+  this->map1Size = 0;
   p_Var1 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_00);
-  *(ghidra::lib::_Tree_node_t **)((char *)this + 0x108) = p_Var1;
-  ((char *)this)[0x115] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x128) = 0;
-  *(undefined4 *)((char *)this + 300) = 0xf;
-  ((char *)this)[0x118] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x140) = 0;
-  *(undefined4 *)((char *)this + 0x144) = 0xf;
-  ((char *)this)[0x130] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x158) = 0;
-  *(undefined4 *)((char *)this + 0x15c) = 0xf;
-  ((char *)this)[0x148] = (byte)0x0;
-  *(undefined2 *)((char *)this + 0x160) = 0;
-  *(undefined4 *)((char *)this + 0x174) = 0;
-  *(undefined4 *)((char *)this + 0x178) = 0xf;
-  ((char *)this)[0x164] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x18c) = 0;
-  *(undefined4 *)((char *)this + 400) = 0xf;
-  ((char *)this)[0x17c] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x1a4) = 0;
-  *(undefined4 *)((char *)this + 0x1a8) = 0xf;
-  ((char *)this)[0x194] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x1bc) = 0;
-  *(undefined4 *)((char *)this + 0x1c0) = 0xf;
-  ((char *)this)[0x1ac] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x1d4) = 0;
-  *(undefined4 *)((char *)this + 0x1d8) = 0xf;
-  ((char *)this)[0x1c4] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x1ec) = 0;
-  *(undefined4 *)((char *)this + 0x1f0) = 0xf;
-  ((char *)this)[0x1dc] = (byte)0x0;
-  *(undefined1 **)((char *)this + 500) = &DAT_bf800000;
-  *(undefined4 *)((char *)this + 0x1f8) = 0;
-  *(undefined4 *)((char *)this + 0x1fc) = 0;
-  *(undefined4 *)((char *)this + 0x200) = 0;
+  (*(ghidra::lib::_Tree_node_t **)&this->map1Head) = p_Var1;
+  this->stealthy = (byte)0x0;
+  (*(undefined4 *)((char *)&this->dockedAt + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->dockedAt + 0x14)) = 0xf;
+  (*(char *)&this->dockedAt) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->formationLeader + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->formationLeader + 0x14)) = 0xf;
+  (*(char *)&this->formationLeader) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->despawnFlag + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->despawnFlag + 0x14)) = 0xf;
+  (*(char *)&this->despawnFlag) = (byte)0x0;
+  (*(undefined2 *)&this->chameleon) = 0;
+  (*(undefined4 *)((char *)&this->attackMessage + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->attackMessage + 0x14)) = 0xf;
+  (*(char *)&this->attackMessage) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->cancelAttackMessage + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->cancelAttackMessage + 0x14)) = 0xf;
+  (*(char *)&this->cancelAttackMessage) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->attackFlag + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->attackFlag + 0x14)) = 0xf;
+  (*(char *)&this->attackFlag) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->cancelAttackFlag + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->cancelAttackFlag + 0x14)) = 0xf;
+  (*(char *)&this->cancelAttackFlag) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->detectPlayerFlag + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->detectPlayerFlag + 0x14)) = 0xf;
+  (*(char *)&this->detectPlayerFlag) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->followPlayerOnFlag + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->followPlayerOnFlag + 0x14)) = 0xf;
+  (*(char *)&this->followPlayerOnFlag) = (byte)0x0;
+  (*(undefined1 **)&this->escortGraceTime) = &DAT_bf800000;
+  this->escortWaypointsBegin = 0;
+  this->escortWaypointsEnd = 0;
+  this->escortWaypointsCap = 0;
   local_8 = CONCAT31(uStack_7,0x12);
-  *(undefined4 *)((char *)this + 0x204) = 0;
-  *(undefined4 *)((char *)this + 0x208) = 0;
+  this->map2Head = 0;
+  this->map2Size = 0;
   p_Var2 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_01);
-  *(ghidra::lib::_Tree_node_t **)((char *)this + 0x204) = p_Var2;
-  *(undefined4 *)((char *)this + 0x21c) = 0;
-  *(undefined4 *)((char *)this + 0x220) = 0xf;
-  ((char *)this)[0x20c] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x224) = 0;
-  *(undefined4 *)((char *)this + 0x228) = 0;
-  *(undefined4 *)((char *)this + 0x22c) = 0;
-  *(undefined4 *)((char *)this + 0x230) = 0;
-  *(undefined4 *)((char *)this + 0x234) = 0;
-  *(undefined4 *)((char *)this + 0x238) = 0;
-  *(undefined4 *)((char *)this + 0x23c) = 0;
-  *(undefined4 *)((char *)this + 0x240) = 0;
-  *(undefined4 *)((char *)this + 0x244) = 0;
-  *(undefined4 *)((char *)this + 0x248) = 0;
-  *(undefined4 *)((char *)this + 0x24c) = 4;
-  *(undefined4 *)((char *)this + 0x250) = 3;
-  *(undefined2 *)((char *)this + 0x254) = 0x100;
-  *(undefined4 *)((char *)this + 600) = 0;
-  *(undefined4 *)((char *)this + 0x25c) = 0;
-  *(undefined4 *)((char *)this + 0x260) = 0;
-  *(undefined4 *)((char *)this + 0x264) = 0;
-  *(undefined4 *)((char *)this + 0x268) = 0;
-  *(undefined4 *)((char *)this + 0x26c) = 0;
-  *(undefined4 *)((char *)this + 0x270) = 0;
-  *(undefined4 *)((char *)this + 0x274) = 0;
-  *(undefined4 *)((char *)this + 0x278) = 0;
-  *(undefined4 *)((char *)this + 0x27c) = 0;
-  *(undefined4 *)((char *)this + 0x280) = 0;
-  *(undefined4 *)((char *)this + 0x284) = 0;
-  *(undefined4 *)((char *)this + 0x288) = 0;
-  *(undefined4 *)((char *)this + 0x28c) = 0;
-  *(undefined4 *)((char *)this + 0x290) = 0;
-  *(Scenario **)((char *)this + 0x294) = param_1;
-  *(undefined4 *)((char *)this + 0xd0) = 0x1010101;
+  (*(ghidra::lib::_Tree_node_t **)&this->map2Head) = p_Var2;
+  (*(undefined4 *)((char *)&this->captain + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->captain + 0x14)) = 0xf;
+  (*(char *)&this->captain) = (byte)0x0;
+  this->field_0x224 = 0;
+  this->field_0x228 = 0;
+  this->field_0x22c = 0;
+  this->field_0x230 = 0;
+  this->field_0x234 = 0;
+  this->field_0x238 = 0;
+  this->field_0x23c = 0;
+  this->field_0x240 = 0;
+  this->field_0x244 = 0;
+  this->look = 0;
+  this->captainStyle = 4;
+  this->captainExperience = 3;
+  (*(undefined2 *)&this->randomiseDestinations) = 0x100;
+  this->field_0x258 = 0;
+  this->field_0x25c = 0;
+  this->field_0x260 = 0;
+  this->field_0x264 = 0;
+  this->field_0x268 = 0;
+  this->field_0x26c = 0;
+  this->requirementsBegin = 0;
+  this->requirementsEnd = 0;
+  this->requirementsCap = 0;
+  (*(undefined4 *)&this->spawnDate) = 0;
+  (*(undefined4 *)((char *)&this->spawnDate + 0x4)) = 0;
+  (*(undefined4 *)((char *)&this->spawnDate + 0x8)) = 0;
+  (*(undefined4 *)((char *)&this->spawnDate + 0xc)) = 0;
+  (*(undefined4 *)((char *)&this->spawnDate + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->spawnDate + 0x14)) = 0;
+  this->scenario = param_1;
+  (*(undefined4 *)&this->difficultyFlags[0]) = 0x1010101;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -154,8 +154,8 @@ bool ShipInstance::readyToSpawn()
     pCVar7 = pCVar1;
   }
   uVar8 = 0;
-  iVar6 = *(int *)((char *)this + 0x270);
-  if (*(int *)((char *)this + 0x274) - iVar6 >> 2 != 0) {
+  iVar6 = (*(int *)&this->requirementsBegin);
+  if ((*(int *)&this->requirementsEnd) - iVar6 >> 2 != 0) {
     do {
       uStack_38 = 0x4ca53f;
       bVar3 = (*(Requirement **)(iVar6 + uVar8 * 4))->checkReq(pCVar7,
@@ -164,32 +164,32 @@ bool ShipInstance::readyToSpawn()
         return false;
       }
       uVar8 = uVar8 + 1;
-      iVar6 = *(int *)((char *)this + 0x270);
-    } while (uVar8 < (uint)(*(int *)((char *)this + 0x274) - iVar6 >> 2));
+      iVar6 = (*(int *)&this->requirementsBegin);
+    } while (uVar8 < (uint)((*(int *)&this->requirementsEnd) - iVar6 >> 2));
   }
-  iVar6 = *(int *)((char *)this + 0x290);
-  if ((((iVar6 != 0) || (*(int *)((char *)this + 0x28c) != 0)) || (*(int *)((char *)this + 0x288) != 0)) ||
-     (((*(int *)((char *)this + 0x284) != 0 || (*(int *)((char *)this + 0x280) != 0)) ||
-      (*(float *)((char *)this + 0x27c) != 0.0)))) {
+  iVar6 = this->spawnDate.year;
+  if ((((iVar6 != 0) || (this->spawnDate.month != 0)) || (this->spawnDate.day != 0)) ||
+     (((this->spawnDate.hour != 0 || (this->spawnDate.minute != 0)) ||
+      ((*(float *)&this->spawnDate.field_0x00) != 0.0)))) {
     iStack_c = (int)((ulonglong)*(undefined8 *)(g_gameLogic + 0x18c) >> 0x20);
     if (iVar6 <= iStack_c) {
       if (iVar6 < iStack_c) {
         return false;
       }
       local_10 = (int)*(undefined8 *)(g_gameLogic + 0x18c);
-      if (*(int *)((char *)this + 0x28c) <= local_10) {
-        if (*(int *)((char *)this + 0x28c) < local_10) {
+      if (this->spawnDate.month <= local_10) {
+        if (this->spawnDate.month < local_10) {
           return false;
         }
-        if (*(int *)((char *)this + 0x288) <= *(int *)(g_gameLogic + 0x188)) {
-          if (*(int *)((char *)this + 0x288) < *(int *)(g_gameLogic + 0x188)) {
+        if (this->spawnDate.day <= *(int *)(g_gameLogic + 0x188)) {
+          if (this->spawnDate.day < *(int *)(g_gameLogic + 0x188)) {
             return false;
           }
-          if (*(int *)((char *)this + 0x284) <= *(int *)(g_gameLogic + 0x184)) {
-            if (*(int *)((char *)this + 0x284) < *(int *)(g_gameLogic + 0x184)) {
+          if (this->spawnDate.hour <= *(int *)(g_gameLogic + 0x184)) {
+            if (this->spawnDate.hour < *(int *)(g_gameLogic + 0x184)) {
               return false;
             }
-            if (*(int *)((char *)this + 0x280) <= *(int *)(g_gameLogic + 0x180)) {
+            if (this->spawnDate.minute <= *(int *)(g_gameLogic + 0x180)) {
               return false;
             }
           }
@@ -197,12 +197,12 @@ bool ShipInstance::readyToSpawn()
       }
     }
   }
-  pbVar2 = *(std::string **)(*(int *)((char *)this + 0x294) + 0x3f8);
-  pbVar4 = ghidra::lib::_Find_unchecked___x28_x29((std::string *)((char *)this + 0x1c),unaff_EDI,unaff_ESI);
+  pbVar2 = *(std::string **)((*(int *)&this->scenario) + 0x3f8);
+  pbVar4 = ghidra::lib::_Find_unchecked___x28_x29((std::string *)&this->rego,unaff_EDI,unaff_ESI);
   if (pbVar4 != pbVar2) {
     return false;
   }
-  ghidra::str::ctor(abStack_44,(std::string *)((char *)this + 0x1c));
+  ghidra::str::ctor(abStack_44,(std::string *)&this->rego);
   pSVar5 = GameData::getShipWithRego(*(std::string *)(abStack_44));
   return pSVar5 == (Ship *)0x0;
 }

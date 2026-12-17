@@ -7,4 +7,18 @@
 class ComponentInterface {
 public:
    static ComponentInterface * getInterface(std::string param_1);
+
+    // M2 batch 5 (wt-2): stateless class, recovered from Decompile C/ois.exe/game/ComponentInterface.c.
+    // The dump has a single definition (the static getInterface, :8-55) and 0 receiver-relative
+    // accesses (scan_generic: "functions: 1, accesses: 0, distinct offsets: 0"); there is no
+    // ctor, dtor, vftable store or virtual call anywhere in the dumps, and no dump allocates
+    // or embeds a ComponentInterface object.  getInterface only walks the namespace-scope
+    // globals `m_interfaces` (ois_globals.hpp:2415, a std::vector<ComponentInterface*>) and
+    // `DAT_0065d60c` (:25,26,34) - they are static data, not instance fields.
+    //
+    // Stateless empty class -> sizeof(ComponentInterface) == 1.
+    // Scan table: .agent/componentinterface_offsets.md.
 };
+
+static_assert(sizeof(ComponentInterface) == 1,
+              "ComponentInterface is stateless - see .agent/componentinterface_offsets.md");

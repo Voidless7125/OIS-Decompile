@@ -9,4 +9,31 @@ public:
     void getLocation();
     void setLocation(Vec2 param_1);
     Quadrant getQuadrant();
+
+    // M2 batch 5 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/GameObject.c
+    // (3 accessors, 6 receiver-relative accesses: double +0x20, double +0x28) plus the
+    // embedded copy inside Ship (Ship.c:116-122, Ship+0x08).  All callers pass
+    // `(GameObject *)(ship + 8)` (GameLogic.c:3992, ShipBehaviour.c:1850, ShipData.c:8695,
+    // Weapon.c:523, NPCShipManager.c:234, PresentationInterface.c:749) so Ship+0x08 ..
+    // Ship+0x3f is the GameObject sub-object.
+    //
+    // sizeof(GameObject) == 0x38: 0x34 bytes of fields + 4 bytes tail padding for the
+    // 8-byte double alignment (MSVC).  Ship's own next field starts at Ship+0x40
+    // (Ship.c:124), matching 0x08 + 0x38.
+    //
+    // No base class and no vftable: none of the 3 methods is virtual, GameObject.c has no
+    // ctor/dtor and Ship stores its own vftable at Ship+0x00.
+    //
+    // Offsets/types/evidence: .agent/gameobject_offsets.md; every member is asserted in
+    // .agent/check_gameobject_layout.cpp (offsetof + sizeof).
+    std::string name;                          // +0x000  std::string object name (Ship's gameObjectName at Ship+0x08): SSO empty in the Ship ctor  [Ship.c:116-118]
+    int field_0x18;                            // +0x018  int, init -1 by Ship ctor (Ship+0x20); never read in GameObject.c  [Ship.c:120]
+    int field_0x1c;                            // +0x01c  int, init 0 by Ship ctor (Ship+0x24)  [Ship.c:121]
+    double positionX;                          // +0x020  double location x (Ship+0x28): getLocation returns (float) it; setLocation stores (double)param_2; getQuadrant tests <= 0.0  [GameObject.c:11,22,36]
+    double positionY;                          // +0x028  double location y (Ship+0x30): getLocation returns (float) it; setLocation stores (double)param_3; getQuadrant tests <= 0.0  [GameObject.c:12,23,37,42]
+    int field_0x30;                            // +0x030  int, init 1 by Ship ctor (Ship+0x38); never read in GameObject.c  [Ship.c:122]
+    char pad_0x34[4];                          // +0x034  4 bytes tail padding (double 8-byte alignment); Ship+0x3c, untouched in Ship.c
 };
+
+static_assert(sizeof(GameObject) == 0x38,
+              "GameObject layout - see .agent/gameobject_offsets.md");

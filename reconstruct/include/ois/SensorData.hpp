@@ -17,4 +17,72 @@ public:
     bool analysed();
     SensorData() {}
 
+    // M2 batch 5 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/SensorData.c
+    // (9 definitions incl. dtor/ctor, 233 receiver-relative accesses -> 58 distinct offsets)
+    // and the ctor SensorData.c:129-201.
+    //
+    // sizeof(SensorData) == 0x138 -- GameLogic.c:7783, NetworkClient.c:581,
+    // NetworkData.c:2312, Ship.c:3021/3543 all `operator_new(0x138)` immediately before
+    // SensorData::SensorData(...); the ctor's last store is +0x130 and +0x134..+0x137 is
+    // untouched tail padding.
+    //
+    // No base class and no vftable (plain data object: id +0x00, doubles at +0x10/+0x18/
+    // +0x20/+0x28, six "Unknown" std::strings +0x48..+0xd7, two std::vectors +0xec/+0xf8,
+    // floats +0x104/+0x108/+0x118/+0x128, ints/flags).
+    //
+    // Offsets/types/evidence: .agent/sensordata_offsets.md; every member is asserted in
+    // .agent/check_sensordata_layout.cpp (offsetof + sizeof).
+    int id;                                    // +0x000  int sensor object id: ctor stores param_2 after logging "New Sensor Object with ID: %d"; describe/describeDetail print it as the %d suffix
+    int field_0x004;                           // +0x004  int, init -1 in ctor
+    undefined2 field_0x008;                    // +0x008  16-bit, init 0 in ctor
+    char pad_0x00a[6];                         // +0x00a  6 bytes alignment filler before the +0x10 double
+    double positionX;                          // +0x010  double position x: getPresumedLocation returns (float)(positionX + 0x104 offset)
+    double positionY;                          // +0x018  double position y: getPresumedLocation returns (float)(positionY + 0x108 offset)
+    double bearing;                            // +0x020  double bearing in degrees: getPresumedLocation converts with 0.017453292519943295 rad and sin/cos; ctor -1.0 (0xbff0000000000000)
+    double errorRadius;                        // +0x028  double position error radius: getPresumedLocation scales it by (1 - accuracy/100); ctor 0
+    int field_0x030;                           // +0x030  int, init 0 in ctor
+    int field_0x034;                           // +0x034  int, init 0 in ctor
+    float field_0x038;                         // +0x038  float, init -1.0f sentinel (&DAT_bf800000)
+    float field_0x03c;                         // +0x03c  float, init -1.0f sentinel
+    int field_0x040;                           // +0x040  int, init 0 in ctor
+    bool field_0x044;                          // +0x044  byte, ctor 1 (low byte of the undefined2 = 1 store; +0x45 is 0)
+    bool identified;                           // +0x045  byte flag: 0 = contact not identified (describeDetail/describe print "Possible"/"?"); non-zero = real type from +0xe0 is shown
+    char pad_0x046[2];                         // +0x046  alignment filler
+    std::string field_0x048;                   // +0x048  std::string, ctor assigns "Unknown"; used by HackEngine.c:222
+    std::string field_0x060;                   // +0x060  std::string, ctor assigns "Unknown"
+    std::string field_0x078;                   // +0x078  std::string, ctor assigns "Unknown"
+    std::string field_0x090;                   // +0x090  std::string, ctor assigns "Unknown"; contact name printed by describe/describeDetail ("unknown" check)
+    std::string field_0x0a8;                   // +0x0a8  std::string, ctor assigns "Unknown"
+    std::string field_0x0c0;                   // +0x0c0  std::string, ctor assigns "Unknown"
+    int field_0x0d8;                           // +0x0d8  int, not written by ctor; describeDetail/describe test it 1/2/3/4 (4 switches the label letter to 'W')
+    int field_0x0dc;                           // +0x0dc  int, ctor 3; describe picks the colour code from 0 ('!'), 1 ('2'), 2 ('@'), else '$'
+    int targetType;                            // +0x0e0  int contact type: 0 ship, 1 possible, 2 transient, 3 countermeasure, 4 debris, 5 beacon, 6 cargo, 7 derelict; drives describe/describeDetail, canBeMooredWith (4/6/7) and isSynthetic (4/5/6/7)
+    int field_0x0e4;                           // +0x0e4  int, init 0 in ctor
+    int field_0x0e8;                           // +0x0e8  int, init 0 in ctor
+    void * vector1Begin;                       // +0x0ec  std::vector begin; dtor runs vector dtor at this+0xec first; init 0
+    void * vector1End;                         // +0x0f0  std::vector end; init 0
+    void * vector1Cap;                         // +0x0f4  std::vector capacity; init 0
+    void * vector2Begin;                       // +0x0f8  std::vector begin; dtor runs vector dtor at this+0xf8 second; init 0
+    void * vector2End;                         // +0x0fc  std::vector end; init 0
+    void * vector2Cap;                         // +0x100  std::vector capacity; init 0
+    float positionOffsetX;                     // +0x104  float position offset x added to positionX by getPresumedLocation
+    float positionOffsetY;                     // +0x108  float position offset y added to positionY by getPresumedLocation
+    int field_0x10c;                           // +0x10c  int, init 0 in ctor
+    undefined2 field_0x110;                    // +0x110  16-bit, init 0 in ctor
+    bool field_0x112;                          // +0x112  byte, init 0 in ctor
+    char pad_0x113[1];                         // +0x113  1 byte never written
+    int field_0x114;                           // +0x114  int, init 0 in ctor
+    float analysisProgress;                    // +0x118  float analysis progress: analysed() returns true iff it is 0.0; describe/describeDetail fall back to "Possible" when non-zero; ctor stores param_3
+    int field_0x11c;                           // +0x11c  int, init -1 in ctor
+    undefined2 field_0x120;                    // +0x120  16-bit, init 0 in ctor
+    bool field_0x122;                          // +0x122  byte, init 0 in ctor
+    char pad_0x123[1];                         // +0x123  1 byte never written
+    int observerId;                            // +0x124  int ctor param_1 (owning/observing ship id)
+    float accuracy;                            // +0x128  float accuracy percent 0..100: ctor 0 (getSolutionString prints "nil"), 100 = exact position (getPresumedLocation returns position+offset), describeDetail thresholds 63/76; getSolutionString formats "%.0f%%"
+    int field_0x12c;                           // +0x12c  int, init -1 in ctor
+    int field_0x130;                           // +0x130  int, init 0 in ctor
+    char pad_0x134[4];                         // +0x134  4 bytes never written or read (tail padding to the 0x138 allocation; no access at +0x134 in any dump)
 };
+
+static_assert(sizeof(SensorData) == 0x138,
+              "SensorData layout - see .agent/sensordata_offsets.md");

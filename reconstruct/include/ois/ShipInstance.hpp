@@ -3,6 +3,8 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include "ois/DateTime.hpp"
+#include <vector>
 
 class ShipInstance {
 public:
@@ -10,4 +12,110 @@ public:
     bool readyToSpawn();
     ShipInstance() {}
 
+    // M2 batch 5 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ShipInstance.c
+    // (2 definitions, 94 receiver-relative-access offsets; ShipInstance.c:20-126 is the whole
+    // ctor) plus DataLoader.c:34719-35800 (scenario ship data keys) and GameLogic.c:3618,3520.
+    //
+    // sizeof(ShipInstance) == 0x298 -- DataLoader.c:34719 `local_c4 = operator_new(0x298);`
+    // then :34721 ShipInstance::ShipInstance(local_c4,pSVar7); AppDelegate.c:267 also
+    // allocates 0x298.  The ctor's last store is Scenario* param_1 at +0x294.
+    //
+    // Layout overview: bool active +0x00, std::string name/rego/shipClass +0x04/+0x1c/+0x34,
+    // vector<Vec2> locations +0x4c, std::string locationStation +0x58, 8 x std::vector<Vec2>
+    // waypointGroups +0x70..+0xcf, 4 difficulty bools +0xd0, ints +0xd4..+0xe8,
+    // vector weapons +0xec, bools +0xf8/+0xf9, vector pods +0xfc, std::map +0x108 (8-byte
+    // MSVC {head,size}), int reward +0x110, bools +0x114/+0x115, ten std::strings
+    // +0x118..+0x20c, float escortGraceTime +0x1f4, vector escortWaypoints +0x1f8, std::map
+    // +0x204, ints +0x224..+0x250 (look/captainStyle/captainExperience enums at +0x248/
+    // +0x24c/+0x250), bools +0x254/+0x255, 12-byte distance delay +0x258, vector<Requirement*>
+    // requirements +0x270, DateTime spawnDate +0x27c (0x18), Scenario* scenario +0x294.
+    //
+    // Types are claimed only where the dump proves them: enums are 4-byte int slots
+    // (placeholder structs in ois_fwd.hpp are 1 byte), std::map is not modelled as
+    // std::map (MSVC 8-byte {head,size} pair -> void* + int), vectors are 3 void* fields.
+    //
+    // Offsets/types/evidence: .agent/shipinstance_offsets.md; every member is asserted in
+    // .agent/check_shipinstance_layout.cpp (offsetof + sizeof).
+    bool active;                               // +0x000  byte flag: ctor 0; DataLoader sets 1 for scenario ships; GameLogic checks `*shipInstance != 0` before readyToSpawn
+    char pad_0x001[3];                         // +0x001  alignment filler
+    std::string name;                          // +0x004  std::string ship name: data key "name"  [DataLoader.c:34746-34749]
+    std::string rego;                          // +0x01c  std::string registration: data key "rego"; used by GameData::getShipWithRego and duplicate-rego check  [DataLoader.c:34811]
+    std::string shipClass;                     // +0x034  std::string ship class identifier: data key "class"  [DataLoader.c:34850]
+    void * locationsBegin;                     // +0x04c  std::vector<Vec2> begin: data key "location" (parsed coords or navpoint positions); init 0
+    void * locationsEnd;                       // +0x050  std::vector<Vec2> end; init 0
+    void * locationsCap;                       // +0x054  std::vector<Vec2> capacity; init 0
+    std::string locationStation;               // +0x058  std::string: station name when the "location" entry is a station instead of coordinates  [DataLoader.c:35093-35094]
+    std::vector<Vec2> waypointGroups[8];       // +0x070  8 std::vector<Vec2> (0xc each, 0x70..0xcf): per-group waypoint lists, index from waypoint syntax (default group 0/1)  [DataLoader.c:35359-35430]
+    bool difficultyFlags[4];                   // +0x0d0  4 bool flags (0xd0..0xd3): one per difficulty mode, set from data key "difficulty"  [DataLoader.c:35273,35292]
+    int team;                                  // +0x0d4  int team (0 = default; data key "team"; scenario asserts if > 2)  [DataLoader.c:35523-35534]
+    bool duplicateRego;                        // +0x0d8  bool: set 1 when another ShipInstance in the scenario has the same rego  [DataLoader.c:34822,34834]
+    bool loopWaypoints;                        // +0x0d9  bool: data key "loopwaypoints"  [DataLoader.c:35441]
+    char pad_0x0da[2];                         // +0x0da  2 bytes never written
+    int angle;                                 // +0x0dc  int start angle: data key "angle"  [DataLoader.c:35305]
+    int sectorId;                              // +0x0e0  int sector id: data key "sectorid" (default = scenario sector +0x60)  [DataLoader.c:34723,34740]
+    int startRadius;                           // +0x0e4  int start radius: data key "startradius"  [DataLoader.c:35471]
+    int mode;                                  // +0x0e8  int mode enum: data key "mode" (values 0,1,2,3,4); GameLogic checks `!= 0`  [DataLoader.c:35480-35513]
+    void * weaponsBegin;                       // +0x0ec  std::vector<std::string> begin: data key "weapons" (splitStringBy list); init 0
+    void * weaponsEnd;                         // +0x0f0  std::vector end; init 0
+    void * weaponsCap;                         // +0x0f4  std::vector capacity; init 0
+    bool noIff;                                // +0x0f8  bool: data key "noiff"  [DataLoader.c:35709]
+    bool startOff;                             // +0x0f9  bool: data key "startoff"  [DataLoader.c:35464]
+    char pad_0x0fa[2];                         // +0x0fa  2 bytes never written
+    void * podsBegin;                          // +0x0fc  std::vector begin: data key "pod" entries; init 0
+    void * podsEnd;                            // +0x100  std::vector end; init 0
+    void * podsCap;                            // +0x104  std::vector capacity; init 0
+    void * map1Head;                           // +0x108  std::map node head (_Myhead): ctor zeroes it then stores _Buyheadnode(this+0x108)  [ShipInstance.c:52-53]
+    int map1Size;                              // +0x10c  std::map _Mysize (MSVC map is an 8-byte {head,size} pair; no std::map type modelled); init 0
+    int reward;                                // +0x110  int reward: data key "reward" (DataLoader writes 0 when the key is absent)  [DataLoader.c:35314,35323]
+    bool target;                               // +0x114  bool: data key "target"  [DataLoader.c:35702]
+    bool stealthy;                             // +0x115  bool: data key "stealthy"  [DataLoader.c:35733]
+    char pad_0x116[2];                         // +0x116  2 bytes never written
+    std::string dockedAt;                      // +0x118  std::string: data key "dockedat"  [DataLoader.c:35744]
+    std::string formationLeader;               // +0x130  std::string: data key "formationleader"  [DataLoader.c:34858]
+    std::string despawnFlag;                   // +0x148  std::string: data key "despawnflag"  [DataLoader.c:34866]
+    bool chameleon;                            // +0x160  bool: data key "chameleon"  [DataLoader.c:35230]
+    bool attackPlayer;                         // +0x161  bool: data key "attackplayer"  [DataLoader.c:35239]
+    char pad_0x162[2];                         // +0x162  2 bytes never written
+    std::string attackMessage;                 // +0x164  std::string: data key "attackmessage"  [DataLoader.c:35256]
+    std::string cancelAttackMessage;           // +0x17c  std::string: data key "cancelattackmessage"  [DataLoader.c:35262]
+    std::string attackFlag;                    // +0x194  std::string: data key "attackflag"  [DataLoader.c:35244]
+    std::string cancelAttackFlag;              // +0x1ac  std::string: data key "cancelattackflag"  [DataLoader.c:35250]
+    std::string detectPlayerFlag;              // +0x1c4  std::string: data key "detectplayerflag"  [DataLoader.c:35545]
+    std::string followPlayerOnFlag;            // +0x1dc  std::string: data key "followplayeronflag"  [DataLoader.c:35219]
+    float escortGraceTime;                     // +0x1f4  float escort grace time, ctor -1.0f sentinel; data key "escortgracetime"  [DataLoader.c:35781]
+    void * escortWaypointsBegin;               // +0x1f8  std::vector begin: data key "escortoport" entries; init 0
+    void * escortWaypointsEnd;                 // +0x1fc  std::vector end; init 0
+    void * escortWaypointsCap;                 // +0x200  std::vector capacity; init 0
+    void * map2Head;                           // +0x204  std::map node head (_Myhead): ctor zeroes then _Buyheadnode(this+0x204); indexed with string keys ("playermessage")  [DataLoader.c:35552-35593]
+    int map2Size;                              // +0x208  std::map _Mysize; init 0
+    std::string captain;                       // +0x20c  std::string captain name: data key "captain"  [DataLoader.c:34734]
+    int field_0x224;                           // +0x224  init 0 in ctor
+    int field_0x228;                           // +0x228  init 0 in ctor
+    int field_0x22c;                           // +0x22c  init 0 in ctor
+    int field_0x230;                           // +0x230  init 0 in ctor
+    int field_0x234;                           // +0x234  init 0 in ctor
+    int field_0x238;                           // +0x238  init 0 in ctor
+    int field_0x23c;                           // +0x23c  init 0 in ctor
+    int field_0x240;                           // +0x240  init 0 in ctor
+    int field_0x244;                           // +0x244  init 0 in ctor
+    int look;                                  // +0x248  ShipLook enum (4-byte; placeholder struct is 1 byte): data key "look"  [DataLoader.c:35700-35727]
+    int captainStyle;                          // +0x24c  CaptainStyle enum (4-byte; placeholder struct is 1 byte): data key "captainstyle" (ctor 4)  [DataLoader.c:34779]
+    int captainExperience;                     // +0x250  CaptainExperience enum (4-byte; placeholder struct is 1 byte): data key "captainexperience" (ctor 3)  [DataLoader.c:34802]
+    bool randomiseDestinations;                // +0x254  bool: data key "randomisedestinations"  [DataLoader.c:35208]
+    bool loopDestinations;                     // +0x255  bool: data key "loopdestinations"  [DataLoader.c:35200]
+    char pad_0x256[2];                         // +0x256  2 bytes never written
+    int field_0x258;                           // +0x258  first dword of the 12-byte "destinationdelaytime" value (DataLoader writes an undefined8 at +0x258 and a dword at +0x260)  [DataLoader.c:35189]
+    int field_0x25c;                           // +0x25c  second dword of the 12-byte destination delay
+    int field_0x260;                           // +0x260  third dword of the 12-byte destination delay
+    int field_0x264;                           // +0x264  init 0 in ctor
+    int field_0x268;                           // +0x268  init 0 in ctor
+    int field_0x26c;                           // +0x26c  init 0 in ctor
+    void * requirementsBegin;                  // +0x270  std::vector<Requirement*> begin: readyToSpawn calls Requirement::checkReq on each; DataLoader pushes Requirement objects; init 0
+    void * requirementsEnd;                    // +0x274  std::vector<Requirement*> end: count = (end-begin)>>2
+    void * requirementsCap;                    // +0x278  std::vector<Requirement*> capacity; init 0
+    DateTime spawnDate;                        // +0x27c  DateTime (0x18 bytes, 0x27c..0x293): DateTime::setFromString(this+0x27c) from the scenario date; readyToSpawn compares it (year +0x290, month +0x28c, day +0x288, hour +0x284, minute +0x280, field_0x00 +0x27c) with g_gameLogic's current date
+    Scenario * scenario;                       // +0x294  Scenario* owning scenario: ctor param_1; readyToSpawn reads scenario+0x3f8 (spawned-registration list)
 };
+
+static_assert(sizeof(ShipInstance) == 0x298,
+              "ShipInstance layout - see .agent/shipinstance_offsets.md");

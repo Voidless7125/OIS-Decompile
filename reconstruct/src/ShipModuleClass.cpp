@@ -35,67 +35,67 @@ ShipModuleClass::ShipModuleClass(undefined4 param_1, undefined4 param_2, void * 
   // [cookie] puVar2 = (undefined1 *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 2;
-  *(undefined4 *)this = param_1;
-  *(undefined4 *)((char *)this + 4) = param_2;
-  ghidra::str::ctor((std::string *)((char *)this + 8),(std::string *)&param_4);
+  this->moduleID = param_1;
+  this->moduleType = param_2;
+  ghidra::str::ctor((std::string *)&this->name,(std::string *)&param_4);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x20),(std::string *)&stack0x00000024);
+            ((std::string *)&this->shortName,(std::string *)&stack0x00000024);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x38),(std::string *)&stack0x0000003c);
-  *(undefined4 *)((char *)this + 0x60) = 0;
-  *(undefined4 *)((char *)this + 100) = 0xf;
-  ((char *)this)[0x50] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x78) = 0;
-  *(undefined4 *)((char *)this + 0x7c) = 0xf;
-  ((char *)this)[0x68] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x80) = 1;
-  *(undefined4 *)((char *)this + 0x84) = 1;
-  *(undefined4 *)((char *)this + 0x88) = in_stack_00000054;
-  *(undefined4 *)((char *)this + 0x8c) = 0;
-  *(undefined4 *)((char *)this + 0x90) = 0;
-  *(undefined4 *)((char *)this + 0xa8) = 0;
-  *(undefined4 *)((char *)this + 0xac) = 0xf;
-  ((char *)this)[0x98] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xb0) = 1;
-  *(undefined4 *)((char *)this + 0xcc) = 0;
-  *(undefined4 *)((char *)this + 0xd0) = 0;
-  *(undefined4 *)((char *)this + 0xd4) = 0;
-  *(undefined4 *)((char *)this + 0xdc) = in_stack_00000058;
-  *(undefined4 *)((char *)this + 0xd8) = 0;
-  *(undefined4 *)((char *)this + 0xe0) = in_stack_0000005c;
-  *(undefined4 *)((char *)this + 0xe4) = 0;
-  *(undefined4 *)((char *)this + 0xe8) = 0;
-  *(undefined4 *)((char *)this + 0xec) = 0;
-  *(undefined4 *)((char *)this + 0xf0) = 0;
-  *(undefined4 *)((char *)this + 0xf4) = 0;
-  *(undefined4 *)((char *)this + 0xf8) = 0;
-  *(undefined4 *)((char *)this + 0xfc) = 0;
-  ((char *)this)[0x100] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x104) = 0;
-  *(undefined4 *)((char *)this + 0x108) = 0;
-  *(undefined4 *)((char *)this + 0x10c) = 0;
-  *(undefined4 *)((char *)this + 0x114) = 0;
-  *(undefined4 *)((char *)this + 0x118) = 0;
-  *(undefined4 *)((char *)this + 0x11c) = 0;
-  *(undefined4 *)((char *)this + 0x120) = 0;
-  *(undefined4 *)((char *)this + 0x124) = 0;
-  *(undefined4 *)((char *)this + 0x128) = 0;
+            ((std::string *)&this->manufacturer,(std::string *)&stack0x0000003c);
+  (*(undefined4 *)((char *)&this->field_0x50 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x50 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x50) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x68 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x68 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x68) = (byte)0x0;
+  this->field_0x80 = 1;
+  this->field_0x84 = 1;
+  this->field_0x88 = in_stack_00000054;
+  this->field_0x8c = 0;
+  this->field_0x90 = 0;
+  (*(undefined4 *)((char *)&this->field_0x98 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x98 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x98) = (byte)0x0;
+  this->field_0xb0 = 1;
+  this->field_0xcc = 0;
+  this->field_0xd0 = 0;
+  this->field_0xd4 = 0;
+  this->field_0xdc = in_stack_00000058;
+  this->componentInterfaceType = 0;
+  this->field_0xe0 = in_stack_0000005c;
+  this->field_0xe4 = 0;
+  this->field_0xe8 = 0;
+  this->field_0xec = 0;
+  this->field_0xf0 = 0;
+  this->field_0xf4 = 0;
+  this->field_0xf8 = 0;
+  this->field_0xfc = 0;
+  this->field_0x100 = (byte)0x0;
+  (*(undefined4 *)&this->field_0x104) = 0;
+  this->field_0x108 = 0;
+  this->field_0x10c = 0;
+  this->field_0x114 = 0;
+  this->field_0x118 = 0;
+  this->field_0x11c = 0;
+  this->moduleConfigsBegin = 0;
+  this->moduleConfigsEnd = 0;
+  this->moduleConfigsCap = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,10);
-  iVar1 = *(int *)((char *)this + 4);
+  iVar1 = this->moduleType;
   if (((iVar1 == 2) || (iVar1 == 9)) || (iVar1 == 0xe)) {
-    ((char *)this)[0x94] = (byte)0x1;
+    this->field_0x94 = (byte)0x1;
   }
   else {
-    ((char *)this)[0x94] = (byte)0x0;
+    this->field_0x94 = (byte)0x0;
   }
   MVar3 = getSlotTypeForModuleType((ModuleType)puVar2);
-  *(ModuleSlotType *)((char *)this + 0x110) = MVar3;
-  *(undefined4 *)((char *)this + 0xc0) = 0;
-  *(undefined4 *)((char *)this + 0xbc) = 0;
-  *(undefined4 *)((char *)this + 0xc4) = 0;
-  *(undefined4 *)((char *)this + 200) = 0;
+  (*(ModuleSlotType *)&this->moduleSlotType) = MVar3;
+  this->field_0xc0 = 0;
+  this->field_0xbc = 0;
+  this->field_0xc4 = 0;
+  this->field_0xc8 = 0;
   if (0xf < in_stack_00000020) {
     pnVar5 = (nothrow_t *)(in_stack_00000020 + 1);
     pvVar4 = param_4;
@@ -191,7 +191,7 @@ ModuleConfiguration * ShipModuleClass::getRandomConfigurationOfType(int param_1)
   int iVar5;
   ModuleConfiguration *pMVar6;
   
-  iVar4 = *(int *)((char *)this + 0x124) - (int)*(undefined4 **)((char *)this + 0x120) >> 2;
+  iVar4 = (*(int *)&this->moduleConfigsEnd) - (int)(*(int *)&this->moduleConfigsBegin) >> 2;
   if (iVar4 != 0) {
     if (iVar4 != 1) {
       iVar4 = 100;
@@ -199,12 +199,12 @@ ModuleConfiguration * ShipModuleClass::getRandomConfigurationOfType(int param_1)
         if (iVar4 < 1) {
           return (ModuleConfiguration *)0x0;
         }
-        iVar2 = *(int *)((char *)this + 0x124);
+        iVar2 = (*(int *)&this->moduleConfigsEnd);
         iVar4 = iVar4 + -1;
-        iVar3 = *(int *)((char *)this + 0x120);
+        iVar3 = (*(int *)&this->moduleConfigsBegin);
         iVar5 = rand();
         pMVar1 = *(ModuleConfiguration **)
-                  (*(int *)((char *)this + 0x120) + (iVar5 % (iVar2 - iVar3 >> 2)) * 4);
+                  ((*(int *)&this->moduleConfigsBegin) + (iVar5 % (iVar2 - iVar3 >> 2)) * 4);
         pMVar6 = (ModuleConfiguration *)0x0;
         if (*(int *)pMVar1 == 0) {
           pMVar6 = pMVar1;
@@ -212,7 +212,7 @@ ModuleConfiguration * ShipModuleClass::getRandomConfigurationOfType(int param_1)
       } while (pMVar6 == (ModuleConfiguration *)0x0);
       return pMVar6;
     }
-    pMVar1 = (ModuleConfiguration *)**(undefined4 **)((char *)this + 0x120);
+    pMVar1 = (ModuleConfiguration *)**(undefined4 **)&this->moduleConfigsBegin;
     if (*(int *)pMVar1 == 0) {
       return pMVar1;
     }
