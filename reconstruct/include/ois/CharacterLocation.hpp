@@ -6,7 +6,29 @@
 
 class CharacterLocation {
 public:
+// M2 batch 6 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/CharacterLocation.c
+// (1 definition, 30 receiver-relative accesses -> 9 distinct offsets), the ctor :50-62 (both strings,
+// the Requirement* vector and the state int initialised in order), `operator_new(0x40)` before each
+// CharacterLocation::CharacterLocation call in DataLoader.c:20284 / :20326 / :20560 / :20655
+// (ctors at :20297, :20337, :20565, :20659) and the field readers RoomObject.c:3446 / :3455
+// (state -> name table, copied to RoomObject+0xe8) and GameData.c:1513 / :1526 (requirement vector).
+//
+// sizeof(CharacterLocation) == 0x40 (64).  No base class, no vtable (plain data class with a
+// parsing ctor; no dtor in this dump).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// Layout: std::string name +0x000, std::string subName +0x018, std::vector<Requirement *>
+// +0x030/+0x034/+0x038, int state +0x03c.
+// Evidence: .agent/characterlocation_offsets.md; asserts in
+// .agent/check_characterlocation_layout.cpp.
+    std::string name;                          // +0x000  embedded std::string (0x18 bytes: buffer +0x00, size +0x10, cap +0x14): cleared by the ctor (:50-52); assigned the 1st comma-separated token of the ctor string when the split yields > 1 part (:70-78); printed as the 1st %s of debugPrint("Unpacked location '%s', '%s'") (:202); the ctor's own `*this = 0` is the SSO byte store
+    std::string subName;                       // +0x018  embedded std::string (0x18 bytes: buffer +0x18, size +0x28, cap +0x2c): cleared by the ctor (:53-56); assigned the 2nd comma-separated token of the ctor string (:79-85); printed as the 2nd %s of debugPrint("Unpacked location '%s', '%s'") (:202)
+    void * requirementsBegin;                  // +0x030  std::vector<Requirement *> begin (4-byte elements): ctor zeroes the triple +0x30/+0x34/+0x38 (:57-59); the ctor pushes a Requirement::Requirement(new 0x40) object (:179-191) for every 3rd-token sub-token that is not a state name; GameData::getCharacterLocationAtSpawnPoint iterates (end-begin)>>2 entries calling Requirement::checkReq (:1513-1526)
+    void * requirementsEnd;                    // +0x034  std::vector<Requirement *> end pointer for +0x30: zeroed by the ctor (:58); advanced +4 on each push (:190) or by _Emplace_reallocate (:186); read by GameData::getCharacterLocationAtSpawnPoint for the size (:1513, :1526)
+    void * requirementsCap;                    // +0x038  std::vector<Requirement *> capacity pointer for +0x30: zeroed by the ctor (:59); compared with end before _Emplace_reallocate (:185); never read otherwise in this dump
+    int state;                                 // +0x03c  character state index 0..3: ctor zeroes it (:62), then when a 3rd-token sub-token matches one of the four names in PTR_s_normal_005e1e2c stores its index (:141-165) or resets to 0 when none matches (:176); RoomObject::setCharacter reads it to pick the state name string (&PTR_s_normal_005e1e80[state]) and copies it to RoomObject+0xe8 (:3446, :3455)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     CharacterLocation(void * param_2);
     CharacterLocation() {}
 
 };
+static_assert(sizeof(CharacterLocation) == 0x40, "sizeof(CharacterLocation)");
