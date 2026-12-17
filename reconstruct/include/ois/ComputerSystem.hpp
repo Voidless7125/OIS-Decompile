@@ -22,7 +22,7 @@ public:
     void selectedArticle(int param_1);
     void renderEmails(CommsData * param_1);
     void renderDraft(CommsData * param_1, int param_2);
-    void renderDrafts(int param_1, std::string * param_3);
+    void renderDrafts(CommsData * param_1, std::string * param_3);  // PDB: ?renderDrafts@ComputerSystem@@QAEXPAVCommsData@@V?$basic_string...@@@Z (CommsData*, std::string)
     void selectedEmail(int param_1);
     void selectedDraft(int param_1);
     void runArticleLogic(float param_1);
