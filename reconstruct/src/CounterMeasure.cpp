@@ -11,10 +11,10 @@ bool CounterMeasure::runLogic(float param_1)
   float fVar1;
   CounterMeasure *pCVar2;
   
-  fVar1 = *(float *)((char *)this + 0xf4);
-  *(float *)((char *)this + 0xf4) = fVar1 - param_1;
+  fVar1 = this->timer;
+  this->timer = fVar1 - param_1;
   if (fVar1 - param_1 <= 0.0) {
-    pCVar2 = this + 8;
+    pCVar2 = (CounterMeasure *)((char *)this + 8);
     if (0xf < *(uint *)((char *)this + 0x1c)) {
       pCVar2 = *(CounterMeasure **)pCVar2;
     }
