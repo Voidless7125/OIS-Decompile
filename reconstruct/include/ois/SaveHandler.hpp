@@ -15,7 +15,7 @@ public:
     void loadGame();
     void saveGame();
     static void writeLengthString(_iobuf * param_1, std::string param_2);
-    static void readLengthString(_iobuf * param_1);
+    static std::string readLengthString(_iobuf * param_1);
     void saveGameV12(_iobuf * param_1);
     void loadGameV12(_iobuf * param_1);
     void loadGameV6(_iobuf * param_1);
