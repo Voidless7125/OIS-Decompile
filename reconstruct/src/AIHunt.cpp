@@ -162,8 +162,8 @@ LAB_004fd190:
     local_1c = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
     local_18 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
     // [seh] local_8 = 0;
-    local_34 = (double)CONCAT44((Vec2 *)(pNVar4 + 8),0x4fd1ff);
-    fVar6 = ((Vec2 *)&local_1c)->getDistanceSq(*(Vec2 *)(pNVar4 + 8));
+    local_34 = (double)CONCAT44((Vec2 *)((char *)pNVar4 + 8),0x4fd1ff);
+    fVar6 = ((Vec2 *)&local_1c)->getDistanceSq(*(Vec2 *)((char *)pNVar4 + 8));
     local_14 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
     fVar6 = (1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14 * fVar6;
   }
@@ -183,8 +183,8 @@ LAB_004fd190:
       local_1c = (float)*(double *)(iVar1 + 0x28);
       local_18 = (float)*(double *)(iVar1 + 0x30);
       // [seh] local_8 = 1;
-      local_34 = (double)CONCAT44((Vec2 *)(pNVar4 + 8),0x4fd0cd);
-      fVar6 = ((Vec2 *)&local_1c)->getDistanceSq(*(Vec2 *)(pNVar4 + 8));
+      local_34 = (double)CONCAT44((Vec2 *)((char *)pNVar4 + 8),0x4fd0cd);
+      fVar6 = ((Vec2 *)&local_1c)->getDistanceSq(*(Vec2 *)((char *)pNVar4 + 8));
       local_14 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
       fVar6 = (1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14 * fVar6;
       uVar3 = 0x71;
