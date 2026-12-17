@@ -1082,7 +1082,7 @@ void NetworkData::unpackSetScenario(Packet_SetScenario * param_1)
     pPVar2 = pPVar2 + 1;
   } while (PVar1 != (Packet_SetScenario)0x0);
   ghidra::str::assign
-            ((std::string *)(g_gameData + 0xb4),(char *)pPVar4,(int)pPVar2 - (int)(param_1 + 2));
+            ((std::string *)((char *)g_gameData + 0xb4),(char *)pPVar4,(int)pPVar2 - (int)(param_1 + 2));
   local_30[0] = (std::string)0x0;
   pPVar2 = pPVar4;
   do {
@@ -1091,7 +1091,7 @@ void NetworkData::unpackSetScenario(Packet_SetScenario * param_1)
   } while (PVar1 != (Packet_SetScenario)0x0);
   ghidra::str::assign(local_30,(char *)pPVar4,(int)pPVar2 - (int)(param_1 + 2));
   pSVar3 = GameData::getScenario(*(std::string *)(local_30));
-  *(Scenario **)(g_gameData + 0xcc) = pSVar3;
+  *(Scenario **)((char *)g_gameData + 0xcc) = pSVar3;
   if (pSVar3 == (Scenario *)0x0) {
     uStack_28 = 0x41ddee;
     debugPrint("ERROR","ERROR: Unknown scenario \'%s\'");
@@ -1293,14 +1293,14 @@ void NetworkData::unpackSetScenarioState(Packet_SetScenarioState * param_1)
 {
   GameData *pGVar1;
   
-  if (*(int *)(g_gameData + 0xcc) == 0) {
+  if (*(int *)((char *)g_gameData + 0xcc) == 0) {
     debugPrint("ERROR","ERROR: Unknown scenario but a scenariostate is trying to be set");
   }
   if (OISConfiguration::multiDebug != false) {
     debugPrint("NETWORK","RECEIVED SET SCENARIO STATE");
   }
   pGVar1 = g_gameData;
-  *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x388) = *(undefined4 *)(param_1 + 1);
+  *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x388) = *(undefined4 *)(param_1 + 1);
   *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x394) = *(undefined4 *)(param_1 + 0xd);
   *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3a0) = *(undefined4 *)(param_1 + 0x19);
   *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3ac) = *(undefined4 *)(param_1 + 0x25);
@@ -1335,7 +1335,7 @@ void NetworkData::unpackSetCargoComponents(Packet_CargoState * param_1)
   int local_18;
   
   uVar8 = 0;
-  iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+  iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
   puVar6 = *(undefined4 **)(iVar1 + 0x44);
   uVar7 = (*(int *)(iVar1 + 0x48) - (int)puVar6) + 3U >> 2;
   if (*(undefined4 **)(iVar1 + 0x48) < puVar6) {
@@ -1384,8 +1384,8 @@ LAB_0041e348:
     if (local_18 == 0) {
       if (OISConfiguration::multiDebug != false) {
         debugPrint("NETWORK","Updated ship component states: %d components in hold",
-                   *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x48) -
-                   *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44) >> 2);
+                   *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x48) -
+                   *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x44) >> 2);
       }
       return;
     }
@@ -1406,8 +1406,8 @@ void NetworkData::unpackSetModuleBasicSettings(Packet_SetModuleBasicSettings * p
     debugPrint("NETWORK","RECEIVED SET MODULEBASICDATA REQUEST");
   }
   uVar4 = 0;
-  iVar1 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-  uVar3 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar1 >> 2;
+  iVar1 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+  uVar3 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40) - iVar1 >> 2;
   if (uVar3 != 0) {
     do {
       iVar2 = *(int *)(iVar1 + uVar4 * 4);
@@ -1457,8 +1457,8 @@ void NetworkData::unpackSetModuleDetails(Packet_SetModuleDetails * param_1)
     debugPrint("NETWORK","RECEIVED SET MODULEDETAILS REQUEST");
   }
   this_00 = (GameData *)0x0;
-  iVar8 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-  pGVar5 = (GameData *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar8 >> 2);
+  iVar8 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+  pGVar5 = (GameData *)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40) - iVar8 >> 2);
   if (pGVar5 != (GameData *)0x0) {
     do {
       pAVar9 = *(AnimationFrames **)(iVar8 + (int)this_00 * 4);
@@ -1495,19 +1495,19 @@ LAB_0041e4ef:
   }
   if (*(int *)(param_1 + 0x11) != *(int *)(pAVar9 + 0x38)) {
     *(int *)(pAVar9 + 0x38) = *(int *)(param_1 + 0x11);
-    pvVar2 = *(void **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40);
+    pvVar2 = *(void **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40);
     local_14 = pvVar2;
     puVar7 = (undefined4 *)
-             ghidra::lib::remove___x28_x29(*(undefined4 *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c),
+             ghidra::lib::remove___x28_x29(*(undefined4 *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c),
                            pvVar2);
     pvVar3 = (void *)*puVar7;
-    iVar8 = *(int *)(g_gameData + 0xd0);
+    iVar8 = *(int *)((char *)g_gameData + 0xd0);
     local_10 = *(int *)(iVar8 + 0x40);
     if (pvVar3 != pvVar2) {
       sVar10 = *(int *)(local_10 + 0x40) - (int)local_14;
       memmove(pvVar3,local_14,sVar10);
       *(size_t *)(local_10 + 0x40) = sVar10 + (int)pvVar3;
-      iVar8 = *(int *)(g_gameData + 0xd0);
+      iVar8 = *(int *)((char *)g_gameData + 0xd0);
     }
     iVar8 = *(int *)(iVar8 + 0x40);
     ppAVar1 = (AnimationFrames **)(*(int *)(iVar8 + 0x3c) + *(int *)(pAVar9 + 0x38) * 4);
@@ -1553,8 +1553,8 @@ void NetworkData::unpackSetComponent(Packet_SetComponent * param_1)
   char *pcVar16;
   
   uVar9 = 0;
-  piVar1 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-  uVar13 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - (int)piVar1 >> 2;
+  piVar1 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+  uVar13 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40) - (int)piVar1 >> 2;
   if (uVar13 != 0) {
     piVar12 = piVar1;
     do {
@@ -1688,8 +1688,8 @@ void NetworkData::unpackSetAddon(Packet_SetAddon * param_1)
   char *pcVar16;
   
   uVar9 = 0;
-  piVar1 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-  uVar13 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - (int)piVar1 >> 2;
+  piVar1 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+  uVar13 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40) - (int)piVar1 >> 2;
   if (uVar13 != 0) {
     piVar12 = piVar1;
     do {
@@ -1829,7 +1829,7 @@ void NetworkData::unpackUpdateSensorDataAdvanced(Packet_UpdateSensorDataAdvanced
   // [cookie] fVar5 = (float)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   pPVar10 = param_1 + 1;
-  param_1 = *(Packet_UpdateSensorDataAdvanced **)(g_gameData + 0xd0);
+  param_1 = *(Packet_UpdateSensorDataAdvanced **)((char *)g_gameData + 0xd0);
   if (*(int *)pPVar10 != -1) {
     uVar6 = 0;
     puVar8 = *(undefined4 **)(param_1 + 0x214);
@@ -1853,7 +1853,7 @@ LAB_0041eb57:
   param_1 = (Packet_UpdateSensorDataAdvanced *)
             new ((SensorData *)param_1) SensorData(*(int *)(pPVar4 + 5),*(int *)(pPVar4 + 1),fVar5);
   // [seh] local_8 = 0xffffffff;
-  iVar2 = *(int *)(g_gameData + 0xd0);
+  iVar2 = *(int *)((char *)g_gameData + 0xd0);
   ppAVar3 = *(AnimationFrames ***)(iVar2 + 0x218);
   if (*(AnimationFrames ***)(iVar2 + 0x21c) == ppAVar3) {
     ghidra::lib::vector___Emplace_reallocate
@@ -1948,8 +1948,8 @@ void NetworkData::unpackUpdateSensorWaveform(Packet_UpdateSensorWaveform * param
   iVar7 = *(int *)(param_1 + 1);
   if (iVar7 != -1) {
     uVar6 = 0;
-    iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x214);
-    uVar5 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x218) - iVar1 >> 2;
+    iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x214);
+    uVar5 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x218) - iVar1 >> 2;
     if (uVar5 != 0) {
       do {
         piVar2 = *(int **)(iVar1 + uVar6 * 4);
@@ -2108,7 +2108,7 @@ void NetworkData::unpackServerAdmin(RakNetGUID param_1, Packet_ServerAdmin * par
           if (uVar3 < 4) {
             OISConfiguration::difficulty = uVar3;
             OISConfiguration::save();
-            *(undefined4 *)(g_gameLogic + 0xa0) = *(undefined4 *)(param_2 + 5);
+            *(undefined4 *)((char *)g_gameLogic + 0xa0) = *(undefined4 *)(param_2 + 5);
             return;
           }
           debugPrint("MULTI","Illegal difficulty: %d",uVar3);
@@ -2300,8 +2300,8 @@ LAB_0041f35a:
       local_1c = 0;
       uStack_18 = 0xf;
       local_2c = (void *)((uint)local_2c & 0xffffff00);
-      piVar2 = *(int **)(*(int *)(g_gameData + 0xcc) + 0x7c);
-      piVar17 = *(int **)(*(int *)(g_gameData + 0xcc) + 0x78);
+      piVar2 = *(int **)(*(int *)((char *)g_gameData + 0xcc) + 0x7c);
+      piVar17 = *(int **)(*(int *)((char *)g_gameData + 0xcc) + 0x78);
       uVar12 = 0xf;
       if (piVar17 != piVar2) {
         do {
@@ -2395,7 +2395,7 @@ LAB_0041f4c5:
     }
     if ((local_2d != false) && (bVar5 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI), !bVar5)) {
       local_3c = 0;
-      iVar3 = *(int *)(g_gameData + 0xcc);
+      iVar3 = *(int *)((char *)g_gameData + 0xcc);
       iVar4 = *(int *)(iVar3 + 0x78);
       iVar11 = *(int *)(iVar3 + 0x7c) - iVar4;
       do {
@@ -2737,17 +2737,17 @@ void NetworkData::unpackWeaponCommand(Packet_WeaponCommand * param_1)
     } while (PVar1 != (Packet_WeaponCommand)0x0);
     ghidra::str::assign(local_30,(char *)(param_1 + 9),(int)pPVar4 - (int)(param_1 + 10));
     pWVar3 = GameData::getWeaponClassWithIdentifier(*(std::string *)(local_30));
-    (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar3, *(int *)(param_1 + 5));
+    (*(Ship **)((char *)g_gameData + 0xd0))->addWeapon(pWVar3, *(int *)(param_1 + 5));
   }
   else if (*(int *)(param_1 + 1) == 1) {
     if (OISConfiguration::multiDebug != false) {
       debugPrint("NETWORK","Removing a weapon from tube \'%d\'");
     }
     pWVar2 = *(Weapon **)
-              (*(int *)(*(int *)(*(Ship **)(g_gameData + 0xd0) + 0x40) + 0x20) + 0x3c +
+              (*(int *)(*(int *)(*(Ship **)((char *)g_gameData + 0xd0) + 0x40) + 0x20) + 0x3c +
               *(int *)(param_1 + 5) * 4);
     if (pWVar2 != (Weapon *)0x0) {
-      (*(Ship **)(g_gameData + 0xd0))->removeWeapon(pWVar2);
+      (*(Ship **)((char *)g_gameData + 0xd0))->removeWeapon(pWVar2);
       return;
     }
     debugPrint("ERROR","Unable to remove weapon.");
@@ -2765,7 +2765,7 @@ void NetworkData::unpackSetHullState(Packet_HullState * param_1)
   bool bVar2;
   
   piVar1 = ghidra::lib::map__operator_x5b_x5d
-                     ((ghidra::lib::map_t *)(*(int *)(g_gameData + 0xd0) + 0x14c),(int *)(param_1 + 1));
+                     ((ghidra::lib::map_t *)(*(int *)((char *)g_gameData + 0xd0) + 0x14c),(int *)(param_1 + 1));
   bVar2 = OISConfiguration::multiDebug != false;
   *piVar1 = *(int *)(param_1 + 5);
   if (bVar2) {
@@ -2797,7 +2797,7 @@ void NetworkData::unpackServerInfoAdvanced(Packet_ServerInfoAdvanced * param_1)
   
   uVar8 = 0;
   pGVar5 = g_gameData;
-  if (*(int *)(g_gameData + 0x248) - *(int *)(g_gameData + 0x244) >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x248) - *(int *)((char *)g_gameData + 0x244) >> 2 != 0) {
     do {
       this_00 = *(ServerUserState **)(*(int *)((char *)pGVar5 + 0x244) + uVar8 * 4);
       if (this_00 != (ServerUserState *)0x0) {
@@ -2852,10 +2852,10 @@ void NetworkData::unpackServerInfoAdvanced(Packet_ServerInfoAdvanced * param_1)
       pbVar4[0x31] = *(std::string *)(local_8 + 0x17);
       pbVar4[0x30] = *(std::string *)(local_8 + 0x16);
       pGVar5 = g_gameData;
-      ppAVar3 = *(AnimationFrames ***)(g_gameData + 0x248);
-      if (*(AnimationFrames ***)(g_gameData + 0x24c) == ppAVar3) {
+      ppAVar3 = *(AnimationFrames ***)((char *)g_gameData + 0x248);
+      if (*(AnimationFrames ***)((char *)g_gameData + 0x24c) == ppAVar3) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)(g_gameData + 0x244),ppAVar3,(AnimationFrames **)&local_10);
+                  ((ghidra::vector *)((char *)g_gameData + 0x244),ppAVar3,(AnimationFrames **)&local_10);
         pGVar5 = g_gameData;
       }
       else {
@@ -2911,10 +2911,10 @@ void NetworkData::unpackServerInfoAdvanced(Packet_ServerInfoAdvanced * param_1)
       ghidra::str::assign(pbVar4 + 0x48,(char *)(pPVar9 + 0x2a),(int)pPVar7 - (int)local_10)
       ;
       pGVar5 = g_gameData;
-      ppAVar3 = *(AnimationFrames ***)(g_gameData + 0x254);
-      if (*(AnimationFrames ***)(g_gameData + 600) == ppAVar3) {
+      ppAVar3 = *(AnimationFrames ***)((char *)g_gameData + 0x254);
+      if (*(AnimationFrames ***)((char *)g_gameData + 600) == ppAVar3) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)(g_gameData + 0x250),ppAVar3,(AnimationFrames **)&local_c);
+                  ((ghidra::vector *)((char *)g_gameData + 0x250),ppAVar3,(AnimationFrames **)&local_c);
         pGVar5 = g_gameData;
       }
       else {
@@ -3187,50 +3187,50 @@ void NetworkData::unpackSyncNumerical(Packet_SyncValueNumerical * param_1)
   bVar3 = OISConfiguration::multiDebug;
   switch(*(undefined4 *)(param_1 + 1)) {
   case 5:
-    *(undefined8 *)(*(int *)(g_gameData + 0xd0) + 0x28) = *(undefined8 *)(param_1 + 5);
+    *(undefined8 *)(*(int *)((char *)g_gameData + 0xd0) + 0x28) = *(undefined8 *)(param_1 + 5);
     if (bVar3) {
       debugPrint("NETWORK","new x pos = %f",*(undefined8 *)(*(int *)((char *)this_00 + 0xd0) + 0x28));
       return;
     }
     break;
   case 6:
-    *(undefined8 *)(*(int *)(g_gameData + 0xd0) + 0x30) = *(undefined8 *)(param_1 + 5);
+    *(undefined8 *)(*(int *)((char *)g_gameData + 0xd0) + 0x30) = *(undefined8 *)(param_1 + 5);
     if (bVar3) {
       debugPrint("NETWORK","new y pos = %f",*(undefined8 *)(*(int *)((char *)this_00 + 0xd0) + 0x28));
       return;
     }
     break;
   case 7:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x20) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x20) = *(undefined4 *)(param_1 + 5);
     pSVar4 = (this_00)->getSectorWithID(*(int *)(param_1 + 5));
     *(Sector **)(*(int *)((char *)this_00 + 0xd0) + 0x24) = pSVar4;
     return;
   case 8:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x48) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x48) = *(undefined4 *)(param_1 + 5);
     return;
   case 9:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x4c) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x4c) = *(undefined4 *)(param_1 + 5);
     return;
   case 10:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x50) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x50) = *(undefined4 *)(param_1 + 5);
     return;
   case 0xb:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x54) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x54) = *(undefined4 *)(param_1 + 5);
     return;
   case 0xc:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x5c) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x5c) = *(undefined4 *)(param_1 + 5);
     return;
   case 0xd:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x58) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x58) = *(undefined4 *)(param_1 + 5);
     return;
   case 0xe:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x60) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x60) = *(undefined4 *)(param_1 + 5);
     return;
   case 0xf:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0xd4) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0xd4) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x10:
-    *(Packet_SyncValueNumerical *)(*(int *)(g_gameData + 0xd0) + 0xd8) = param_1[5];
+    *(Packet_SyncValueNumerical *)(*(int *)((char *)g_gameData + 0xd0) + 0xd8) = param_1[5];
     return;
   default:
     if (OISConfiguration::multiDebug) {
@@ -3238,83 +3238,83 @@ void NetworkData::unpackSyncNumerical(Packet_SyncValueNumerical * param_1)
     }
     break;
   case 0x12:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0xdc) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0xdc) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x13:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0xe0) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0xe0) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x14:
-    *(Packet_SyncValueNumerical *)(*(int *)(g_gameData + 0xd0) + 0xe4) = param_1[5];
+    *(Packet_SyncValueNumerical *)(*(int *)((char *)g_gameData + 0xd0) + 0xe4) = param_1[5];
     uVar9 = *(undefined1 *)(*(int *)((char *)this_00 + 0xd0) + 0xe4);
     this_01 = ghidra::any_singleton();
     (this_01)->switchEmconMode((bool)uVar9);
     return;
   case 0x15:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0xe8) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0xe8) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x16:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0xec) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0xec) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x17:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0xf0) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0xf0) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x18:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0xf4) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0xf4) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x19:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0xf8) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0xf8) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x1a:
-    *(Packet_SyncValueNumerical *)(*(int *)(g_gameData + 0xd0) + 0x104) = param_1[5];
+    *(Packet_SyncValueNumerical *)(*(int *)((char *)g_gameData + 0xd0) + 0x104) = param_1[5];
     return;
   case 0x1b:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x108) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x108) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x1c:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x10c) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x10c) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x1d:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x118) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x118) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x1e:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x11c) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x11c) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x1f:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x120) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x120) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x20:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x128) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x128) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x21:
   case 0x22:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 300) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 300) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x23:
-    *(undefined8 *)(*(int *)(g_gameData + 0xd0) + 0x138) = *(undefined8 *)(param_1 + 5);
+    *(undefined8 *)(*(int *)((char *)g_gameData + 0xd0) + 0x138) = *(undefined8 *)(param_1 + 5);
     return;
   case 0x24:
-    *(undefined8 *)(*(int *)(g_gameData + 0xd0) + 0x140) = *(undefined8 *)(param_1 + 5);
+    *(undefined8 *)(*(int *)((char *)g_gameData + 0xd0) + 0x140) = *(undefined8 *)(param_1 + 5);
     return;
   case 0x25:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x148) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x148) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x26:
-    *(Packet_SyncValueNumerical *)(*(int *)(g_gameData + 0xd0) + 0x168) = param_1[5];
+    *(Packet_SyncValueNumerical *)(*(int *)((char *)g_gameData + 0xd0) + 0x168) = param_1[5];
     return;
   case 0x27:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1b8) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1b8) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x28:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1bc) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1bc) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x29:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 400) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 400) = *(undefined4 *)(param_1 + 5);
     pSVar1 = *(Ship **)((char *)this_00 + 0xd0);
     pSVar5 = (pSVar1)->getSensorData(*(int *)(param_1 + 5));
     *(SensorData **)((char *)pSVar1 + 0x194) = pSVar5;
     return;
   case 0x2a:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a8) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a8) = *(undefined4 *)(param_1 + 5);
     if (*(int *)(param_1 + 5) != -1) {
       iVar6 = *(int *)(*(int *)((char *)this_00 + 0xd0) + 0x24);
       uVar7 = 0;
@@ -3333,13 +3333,13 @@ LAB_00420c62:
     *(int *)(*(int *)((char *)this_00 + 0xd0) + 0x1ac) = iVar6;
     return;
   case 0x2b:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x198) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x198) = *(undefined4 *)(param_1 + 5);
     pSVar1 = *(Ship **)((char *)this_00 + 0xd0);
     pSVar5 = (pSVar1)->getSensorData(*(int *)(param_1 + 5));
     *(SensorData **)((char *)pSVar1 + 0x19c) = pSVar5;
     return;
   case 0x2c:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a0) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a0) = *(undefined4 *)(param_1 + 5);
     if (*(int *)(param_1 + 5) != -1) {
       iVar6 = *(int *)(*(int *)((char *)this_00 + 0xd0) + 0x24);
       uVar7 = 0;
@@ -3361,92 +3361,92 @@ LAB_00420c07:
   case 0x2e:
     break;
   case 0x30:
-    *(Packet_SyncValueNumerical *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x34) = param_1[5]
+    *(Packet_SyncValueNumerical *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x34) = param_1[5]
     ;
     return;
   case 0x31:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x188) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x188) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x32:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x18c) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x18c) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x33:
-    *(Packet_SyncValueNumerical *)(*(int *)(g_gameData + 0xd0) + 0x1b0) = param_1[5];
+    *(Packet_SyncValueNumerical *)(*(int *)((char *)g_gameData + 0xd0) + 0x1b0) = param_1[5];
     return;
   case 0x34:
-    *(Packet_SyncValueNumerical *)(*(int *)(g_gameData + 0xd0) + 0x1b1) = param_1[5];
+    *(Packet_SyncValueNumerical *)(*(int *)((char *)g_gameData + 0xd0) + 0x1b1) = param_1[5];
     return;
   case 0x35:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0xfc) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0xfc) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x36:
-    *(Packet_SyncValueNumerical *)(*(int *)(g_gameData + 0xd0) + 0x1b2) = param_1[5];
+    *(Packet_SyncValueNumerical *)(*(int *)((char *)g_gameData + 0xd0) + 0x1b2) = param_1[5];
     return;
   case 0x37:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1b4) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1b4) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x38:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 100) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 100) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x39:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1d0) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d0) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x3a:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1d8) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d8) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x3b:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1dc) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1dc) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x3c:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1e0) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e0) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x3d:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1e4) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e4) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x3e:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1e8) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e8) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x3f:
-    *(float *)(*(int *)(g_gameData + 0xd0) + 500) = (float)*(int *)(param_1 + 5);
+    *(float *)(*(int *)((char *)g_gameData + 0xd0) + 500) = (float)*(int *)(param_1 + 5);
     return;
   case 0x40:
-    *(Packet_SyncValueNumerical *)(*(int *)(g_gameData + 0xd0) + 0x15c) = param_1[5];
+    *(Packet_SyncValueNumerical *)(*(int *)((char *)g_gameData + 0xd0) + 0x15c) = param_1[5];
     return;
   case 0x41:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x160) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x160) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x43:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1ec) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1ec) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x44:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1f0) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f0) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x45:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x100) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x100) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x47:
-    *(Packet_SyncValueNumerical *)(*(int *)(g_gameData + 0xd0) + 0x318) = param_1[5];
+    *(Packet_SyncValueNumerical *)(*(int *)((char *)g_gameData + 0xd0) + 0x318) = param_1[5];
     return;
   case 0x48:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x31c) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x31c) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x49:
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1d4) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d4) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x4a:
-    *(undefined4 *)(g_gameLogic + 0x180) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)((char *)g_gameLogic + 0x180) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x4b:
-    *(undefined4 *)(g_gameLogic + 0x184) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)((char *)g_gameLogic + 0x184) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x4c:
-    *(undefined4 *)(g_gameLogic + 0x188) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)((char *)g_gameLogic + 0x188) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x4d:
-    *(undefined4 *)(g_gameLogic + 0x18c) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)((char *)g_gameLogic + 0x18c) = *(undefined4 *)(param_1 + 5);
     return;
   case 0x4e:
-    *(undefined4 *)(g_gameLogic + 400) = *(undefined4 *)(param_1 + 5);
+    *(undefined4 *)((char *)g_gameLogic + 400) = *(undefined4 *)(param_1 + 5);
     return;
   }
   return;
