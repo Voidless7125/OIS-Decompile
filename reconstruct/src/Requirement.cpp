@@ -744,7 +744,7 @@ LAB_004a2a7b:
     pRVar15 = (Requirement *)((char *)&this->name);
     uStack_78 = 0x4a2824;
     pSVar10 = Singleton<Stats>::getInstance();
-    ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(pSVar10 + 0x38),(std::string *)pRVar15);
+    ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)pSVar10 + 0x38),(std::string *)pRVar15);
     switch(this->comparison) {
     case 0:
       goto switchD_004a26e4_caseD_0;
