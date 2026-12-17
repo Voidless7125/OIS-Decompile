@@ -34,7 +34,7 @@ LineData::LineData(uchar * param_1)
   bVar3 = true;
   iVar5 = 0;
   do {
-    pLVar4 = this + 0x18;
+    pLVar4 = (LineData *)((char *)this + 0x18);
     LVar1 = *(LineData *)(param_1 + iVar5);
     if (LVar1 == (byte)0x0) {
       // [seh] ExceptionList = local_10;
