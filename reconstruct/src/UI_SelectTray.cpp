@@ -178,7 +178,12 @@ void UI_SelectTray::render()
   // [seh] ExceptionList = &local_10;
   local_14 = puVar4;
   (**(code **)(*(int *)this + 0x290))();
-  pvVar5 = (ghidra::vector *)getShipCheckDataPossibleValues(*(ShipDataInputType *)((char *)this + 0x3f4));
+  // PDB: returns std::vector<std::string> by value (hidden retbuf in ECX, result in EAX;
+  // PDB mangle ?getShipCheckDataPossibleValues@@YA?AV?$vector@...@std@@W4...); Ghidra models the
+  // result as a pointer (same convention as firstWordSeparated). free_functions.hpp still
+  // declares it `void`; shared request filed for the header, cast here as a local workaround.
+  pvVar5 = ((ghidra::vector * (*)(ShipDataInputType))getShipCheckDataPossibleValues)(
+      *(ShipDataInputType *)((char *)this + 0x3f4));
   this_00 = (ghidra::vector *)&this->possibleValuesBegin;
   if (this_00 != pvVar5) {
     ghidra::lib::vector___Tidy(this_00);
