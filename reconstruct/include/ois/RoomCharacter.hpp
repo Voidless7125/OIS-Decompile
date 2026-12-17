@@ -14,4 +14,29 @@ public:
     void setTextures(RoomObject * param_1);
     RoomCharacter() {}
 
+    // Layout (M2 batch 2, verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/RoomCharacter.c (ctor lines 7-91) and
+    // RoomObject.c:394/:3369 `operator_new(0x7c)`; sizeof 0x7c.
+    // No vtable (no virtual functions; ctor does not store one).
+    undefined4 field_0x00;                     // +0x000  zeroed in ctor; never read  [RoomCharacter.c:28]
+    undefined4 field_0x04;                     // +0x004  zeroed in ctor; never read  [RoomCharacter.c:29]
+    undefined4 field_0x08;                     // +0x008  zeroed in ctor; never read  [RoomCharacter.c:30]
+    undefined1 texturesDirty;                  // +0x00c  byte flag (low byte of ctor word 0x0100, init 0); RoomObject.c:3128 checks != 0 -> setTextures then clears  [RoomCharacter.c:31]
+    undefined1 eyesOpen;                       // +0x00d  byte flag (high byte of 0x0100, init 1); == 0 appends "_blink" to the eye texture name  [RoomCharacter.c:31, :971, :1231]
+    undefined1 mouthOpen;                      // +0x00e  byte flag (init 0); == 0 neutral mouth table entry, != 0 "open"  [RoomCharacter.c:32, :437, :951, :1210]
+    char pad_0x0f[1];                          // +0x00f  padding byte (not accessed)
+    float field_0x10;                          // +0x010  initialised -1.0f (&DAT_bf800000); never read  [RoomCharacter.c:33]
+    float field_0x14;                          // +0x014  initialised -1.0f; never read  [RoomCharacter.c:34]
+    int characterClass;                        // +0x018  pointer to the GameCharacter's class definition, *(int *)(gameCharacter + 4); vectors at +0x1c/+0x20, +0x28/+0x2c, +0x34/+0x38; kept int as in the dump  [RoomCharacter.c:44-45; GameCharacter.c:41-42]
+    GameCharacter * gameCharacter;             // +0x01c  GameData::getCharacter(name); map<string,int> at +0x6c, additions vector at +0x60  [RoomCharacter.c:36-37, :210, :895, :939]
+    undefined4 hiddenPartsMapHead;             // +0x020  std::map<std::string,bool> _Myhead (MSVC map = 8-byte {head,size} pair at +0x20/+0x24); _Buyheadnode() in ctor, _Erase/clear + operator[] in renderCharacter  [RoomCharacter.c:38, :41-42, :864-872, :1022]
+    undefined4 hiddenPartsMapSize;             // +0x024  std::map<std::string,bool> _Mysize; reset to 0 when the map is cleared  [RoomCharacter.c:39, :872]
+    undefined4 field_0x28;                     // +0x028  zeroed in ctor; never read  [RoomCharacter.c:43]
+    int additionState[20];                     // +0x02c  20 per-addition int slots (+0x2c..+0x78): ctor sets all -1 then 0 for every addition whose id != -1; never read  [RoomCharacter.c:46-65, :69]
 };
+
+// RoomCharacter is 0x7c bytes: RoomObject.c:394 and :3369 `operator_new(0x7c)`
+// followed by RoomCharacter::RoomCharacter (RoomObject.c:397/:3372); every
+// member is initialised in the ctor dump (RoomCharacter.c:7-91).
+// See .agent/roomcharacter_offsets.md.
+static_assert(sizeof(RoomCharacter) == 0x7c, "RoomCharacter layout: sizeof 0x7c from RoomObject.c:394");
