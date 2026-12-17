@@ -371,7 +371,7 @@ LAB_004378db:
           }
           pMVar8 = local_40;
           DVar3 = param_2;
-          pfVar1 = (float *)pCVar4->addonStates[(int)param_2._unknown_layout];
+          pfVar1 = (float *)pCVar4->addonStates[(int)param_2];
           if ((pfVar1 == (float *)0x0) || (*(int *)((int)pfVar1[1] + 0x80) != 0xb)) {
 LAB_00437997:
             param_2 = param_2 & 0xffffff;
@@ -380,9 +380,9 @@ LAB_00437997:
             param_2 = CONCAT13(1,(undefined3)param_2);
             if (*pfVar1 < (float)*(int *)((int)pfVar1[1] + 0x10)) goto LAB_00437997;
           }
-          iVar6 = (int)pCVar4->components[(int)DVar3._unknown_layout];
+          iVar6 = (int)pCVar4->components[(int)DVar3];
           iVar15 = local_30 / 2;
-          if (param_2._3_1_ == 0) {
+          if ((param_2 & 0xff000000) == 0) {
             iVar15 = local_30;
           }
           iVar15 = (int)((float)iVar15 / *(float *)(*(int *)(iVar6 + 4) + 0x1c));
@@ -393,30 +393,30 @@ LAB_00437997:
               uVar5 = (uVar5 - 1 | 0xfffffffc) + 1;
             }
             iVar15 = uVar5 + 1;
-            iVar6 = (int)local_18->components[(int)DVar3._unknown_layout];
+            iVar6 = (int)local_18->components[(int)DVar3];
           }
           puVar9 = (undefined4 *)(*(int *)(iVar6 + 4) + 0x38);
           if (0xf < *(uint *)(*(int *)(iVar6 + 4) + 0x4c)) {
             puVar9 = (undefined4 *)*puVar9;
           }
           debugPrint("GAME","Component \'%s\' taking %d damage.",puVar9,iVar15);
-          *(float *)local_18->components[(int)DVar3._unknown_layout] =
-               *(float *)local_18->components[(int)DVar3._unknown_layout] - (float)iVar15;
-          if (*(float *)local_18->components[(int)DVar3._unknown_layout] <= 0.0) {
-            *(float *)local_18->components[(int)DVar3._unknown_layout] = 0.0;
+          *(float *)local_18->components[(int)DVar3] =
+               *(float *)local_18->components[(int)DVar3] - (float)iVar15;
+          if (*(float *)local_18->components[(int)DVar3] <= 0.0) {
+            *(float *)local_18->components[(int)DVar3] = 0.0;
           }
-          if (local_18->addonStates[(int)DVar3._unknown_layout] != 0) {
-            iVar6 = *(int *)((int)local_18->addonStates[(int)DVar3._unknown_layout] + 4);
+          if (local_18->addonStates[(int)DVar3] != 0) {
+            iVar6 = *(int *)((int)local_18->addonStates[(int)DVar3] + 4);
             puVar9 = (undefined4 *)(iVar6 + 0x38);
             if (0xf < *(uint *)(iVar6 + 0x4c)) {
               puVar9 = (undefined4 *)*puVar9;
             }
             iVar6 = (iVar15 / 3) * 2;
             debugPrint("GAME","Addon \'%s\' taking %d damage.",puVar9,iVar6);
-            *(float *)local_18->addonStates[(int)DVar3._unknown_layout] =
-                 *(float *)local_18->addonStates[(int)DVar3._unknown_layout] - (float)iVar6;
-            if (*(float *)local_18->addonStates[(int)DVar3._unknown_layout] <= 0.0) {
-              *(float *)local_18->addonStates[(int)DVar3._unknown_layout] = 0.0;
+            *(float *)local_18->addonStates[(int)DVar3] =
+                 *(float *)local_18->addonStates[(int)DVar3] - (float)iVar6;
+            if (*(float *)local_18->addonStates[(int)DVar3] <= 0.0) {
+              *(float *)local_18->addonStates[(int)DVar3] = 0.0;
             }
           }
         }
