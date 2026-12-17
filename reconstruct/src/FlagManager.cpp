@@ -42,8 +42,8 @@ void FlagManager::setFlag(std::string hg_pdb_p0, bool hg_pdb_p1)
   // [seh] local_8 = 0;
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
   if (bVar1) goto LAB_004a1227;
-  if (*(int *)(g_gameData + 0xcc) != 0) {
-    if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x164) == '\0') {
+  if (*(int *)((char *)g_gameData + 0xcc) != 0) {
+    if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x164) == '\0') {
       if ((in_stack_0000001c != '\x01') ||
          (bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI), bVar1)) {
 LAB_004a10ed:
@@ -75,7 +75,7 @@ LAB_004a114c:
         pcVar6 = param_2;
       }
     }
-    if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x164) == '\0') {
+    if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x164) == '\0') {
       iVar9 = 0;
       do {
         pcVar4 = (char *)&param_2;
@@ -100,8 +100,8 @@ LAB_004a114c:
     ghidra::str::ctor(abStack_48,(std::string *)&param_2);
     GameLogic::removeShipOnSettingFlag(*(std::string *)(abStack_48));
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("PASSENGER_FLAG",0xe,pcVar3,unaff_EDI);
-    if ((bVar2) && (*(PassengerInstance **)(g_gameData + 0x128) != (PassengerInstance *)0x0)) {
-      (*(PassengerInstance **)(g_gameData + 0x128))->leaveAngry();
+    if ((bVar2) && (*(PassengerInstance **)((char *)g_gameData + 0x128) != (PassengerInstance *)0x0)) {
+      (*(PassengerInstance **)((char *)g_gameData + 0x128))->leaveAngry();
     }
   }
   pbVar5 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->flagsMapHead,(std::string *)&param_2);
@@ -212,8 +212,8 @@ void FlagManager::reset()
       *(undefined1 **)(puVar2 + 0x10) = &DAT_bf800000;
     } while (uVar6 != uVar7);
   }
-  piVar3 = *(int **)(g_gameData + 100);
-  for (piVar8 = *(int **)(g_gameData + 0x60); piVar8 != piVar3; piVar8 = piVar8 + 1) {
+  piVar3 = *(int **)((char *)g_gameData + 100);
+  for (piVar8 = *(int **)((char *)g_gameData + 0x60); piVar8 != piVar3; piVar8 = piVar8 + 1) {
     uVar6 = 0;
     puVar5 = *(undefined4 **)(*piVar8 + 0x3dc);
     puVar4 = *(undefined4 **)(*piVar8 + 0x3e0);
@@ -343,8 +343,8 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
       if (*(int *)((int)param_1 + 0x40) - iVar14 >> 2 != 0) {
         do {
           bVar6 = (*(Requirement **)(iVar14 + uVar13 * 4))->checkReq(
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           uVar1 = local_44;
           puVar3 = puStack_20;
           if (!bVar6) goto LAB_004a1a3e;
@@ -359,11 +359,11 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
              (*(int *)((int)param_1 + 0x10) != 0)) ||
             ((*(int *)((int)param_1 + 0xc) != 0 || (*(int *)((int)param_1 + 8) != 0)))) ||
            (*(float *)((int)param_1 + 4) != 0.0)) {
-          local_54 = *(void **)(g_gameLogic + 0x17c);
-          iStack_50 = *(int *)(g_gameLogic + 0x180);
-          iStack_4c = *(int *)(g_gameLogic + 0x184);
-          iStack_48 = *(int *)(g_gameLogic + 0x188);
-          uVar1 = *(undefined8 *)(g_gameLogic + 0x18c);
+          local_54 = *(void **)((char *)g_gameLogic + 0x17c);
+          iStack_50 = *(int *)((char *)g_gameLogic + 0x180);
+          iStack_4c = *(int *)((char *)g_gameLogic + 0x184);
+          iStack_48 = *(int *)((char *)g_gameLogic + 0x188);
+          uVar1 = *(undefined8 *)((char *)g_gameLogic + 0x18c);
           local_44._4_4_ = (uint)((ulonglong)uVar1 >> 0x20);
           if ((int)local_44._4_4_ < iVar14) goto LAB_004a1a3e;
           bVar6 = (int)local_44._4_4_ <= iVar14;
@@ -561,7 +561,7 @@ void FlagManager::runLogic(float param_1)
       uVar4 = uVar4 + 1;
     } while (uVar4 != uVar2);
   }
-  iVar1 = *(int *)(g_gameData + 0xcc);
+  iVar1 = *(int *)((char *)g_gameData + 0xcc);
   if (iVar1 != 0) {
     pfVar3 = *(float **)(iVar1 + 0x3dc);
     uVar4 = 0;
