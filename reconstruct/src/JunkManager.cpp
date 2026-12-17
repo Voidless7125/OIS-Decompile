@@ -41,9 +41,9 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
   local_24 = (AnimationFrames **)0x0;
   // [seh] local_8 = 0;
   uVar6 = 0;
-  iVar8 = *(int *)this;
+  iVar8 = (*(int *)&this->junkDefinitions);
   local_18 = this;
-  if (*(int *)((char *)this + 4) - iVar8 >> 2 != 0) {
+  if ((*(int *)((char *)&this->junkDefinitions + 0x4)) - iVar8 >> 2 != 0) {
     do {
       iVar4 = *(int *)(iVar8 + uVar6 * 4);
       if (*(float *)(iVar4 + 0x40) <= 0.0) {
@@ -55,7 +55,7 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
                                 (*(int *)(*(int *)(iVar8 + uVar6 * 4) + 0x10) + uVar10 * 4))->checkReq(
                                *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                                *(BankAccount **)(g_gameData + 0x124));
-            iVar8 = *(int *)local_18;
+            iVar8 = (*(int *)&local_18->junkDefinitions);
             if (!bVar3) {
               local_11 = '\0';
               break;
@@ -72,13 +72,13 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
               ghidra::lib::vector___Emplace_reallocate
                         ((ghidra::vector *)&local_2c,ppAVar7,(AnimationFrames **)(iVar8 + uVar6 * 4));
               local_1c = local_24;
-              iVar8 = *(int *)local_18;
+              iVar8 = (*(int *)&local_18->junkDefinitions);
               ppAVar7 = local_28;
             }
             else {
               *ppAVar7 = pAVar2;
               local_28 = ppAVar7 + 1;
-              iVar8 = *(int *)local_18;
+              iVar8 = (*(int *)&local_18->junkDefinitions);
               ppAVar7 = local_28;
             }
           }
@@ -101,7 +101,7 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
                   }
                 }
                 local_20 = (void *)((int)local_20 + 1);
-                iVar8 = *(int *)local_18;
+                iVar8 = (*(int *)&local_18->junkDefinitions);
                 iVar4 = *(int *)(iVar8 + uVar6 * 4);
               } while (local_20 < (void *)(*(int *)(iVar4 + 0x20) - *(int *)(iVar4 + 0x1c) >> 2));
             }
@@ -109,7 +109,7 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
         }
       }
       uVar6 = uVar6 + 1;
-    } while (uVar6 < (uint)(*(int *)(local_18 + 4) - iVar8 >> 2));
+    } while (uVar6 < (uint)((*(int *)((char *)&local_18->junkDefinitions + 0x4)) - iVar8 >> 2));
     local_20 = local_2c;
   }
   ppAVar1 = local_1c;
@@ -460,14 +460,14 @@ LAB_004a93ad:
                 local_54 = (AnimationFrames *)operator_new(8);
                 *(SyntheticObject **)local_54 = local_2c;
                 *(Sector **)(local_54 + 4) = param_1;
-                ppAVar1 = *(AnimationFrames ***)(local_3c + 0x10);
-                if (*(AnimationFrames ***)(local_3c + 0x14) == ppAVar1) {
+                ppAVar1 = (*(AnimationFrames ***)((char *)&local_3c->spawnedJunk + 0x4));
+                if ((*(AnimationFrames ***)((char *)&local_3c->spawnedJunk + 0x8)) == ppAVar1) {
                   ghidra::lib::vector___Emplace_reallocate
-                            ((ghidra::vector *)(local_3c + 0xc),ppAVar1,&local_54);
+                            ((ghidra::vector *)&local_3c->spawnedJunk,ppAVar1,&local_54);
                 }
                 else {
                   *ppAVar1 = local_54;
-                  *(int *)(local_3c + 0x10) = *(int *)(local_3c + 0x10) + 4;
+                  (*(int *)((char *)&local_3c->spawnedJunk + 0x4)) = (*(int *)((char *)&local_3c->spawnedJunk + 0x4)) + 4;
                 }
                 local_30 = local_30 + 1;
                 // [seh] local_8._0_1_ = 2;
