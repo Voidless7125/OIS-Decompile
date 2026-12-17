@@ -3,6 +3,43 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// Local mirror of the Ghidra xmm partial-write unions (ois_xmm12/ois_xmm16 in
+// ghidra_compat.h lack the _4_8_ / _0_12_ pieces and the ZEXT assignments this
+// function needs).  See shared_requests_wt-1.md.
+struct ShipXmm12 {
+    union {
+        undefined1 _bytes[12];
+        undefined8 _0_8_;
+        undefined4 _0_4_;
+        struct { undefined1 _lead_4_8_[4]; undefined8 _4_8_; };
+    };
+    ShipXmm12() { for (int i = 0; i < 12; ++i) _bytes[i] = 0; }
+    ShipXmm12 &operator=(const ois_xmm12 &o) {
+        for (int i = 0; i < 12; ++i) _bytes[i] = o._bytes[i];
+        return *this;
+    }
+};
+struct ShipXmm16 {
+    union {
+        undefined1 _bytes[16];
+        double _0_8_;
+        double _8_8_;
+        undefined4 _0_4_;
+        ShipXmm12 _0_12_;
+        struct { undefined1 _lead_12_4_[12]; undefined4 _12_4_; };
+    };
+    ShipXmm16() { for (int i = 0; i < 16; ++i) _bytes[i] = 0; }
+    ShipXmm16 &operator=(unsigned long long v) {
+        for (int i = 0; i < 8; ++i) _bytes[i] = (undefined1)(v >> (8 * i));
+        for (int i = 8; i < 16; ++i) _bytes[i] = 0;
+        return *this;
+    }
+    ShipXmm16 &operator=(const ois_xmm16 &o) {
+        for (int i = 0; i < 16; ++i) _bytes[i] = o._bytes[i];
+        return *this;
+    }
+};
+
 
 // Ghidra: bool __thiscall Ship::isSpaceShip(Ship *this)
 bool Ship::isSpaceShip()
@@ -943,7 +980,7 @@ void Ship::setNoFog()
       memset(pvVar2,0,0x300);
       // [seh] local_8 = 0;
       _eh_vector_constructor_iterator_
-                (pvVar2,0xc,0x40,std::vector<>::ghidra::vector,std::vector<>::~ghidra::vector);
+                (pvVar2,0xc,0x40,(void *)0,(void *)0);
       // [seh] local_8 = 0xffffffff;
       piVar3 = ghidra::lib::map__operator_x5b_x5d
                          ((ghidra::lib::map_t *)&this->moduleMapHead,*(int **)(*(int *)((char *)g_gameData + 0x3c) + uVar4 * 4)
@@ -980,7 +1017,7 @@ void Ship::setFullFog()
       memset(this_00,0,0x300);
       // [seh] local_8 = 0;
       _eh_vector_constructor_iterator_
-                (this_00,0xc,0x40,std::vector<>::ghidra::vector,std::vector<>::~ghidra::vector);
+                (this_00,0xc,0x40,(void *)0,(void *)0);
       // [seh] local_8 = 0xffffffff;
       piVar1 = ghidra::lib::map__operator_x5b_x5d
                          ((ghidra::lib::map_t *)&this->moduleMapHead,*(int **)(*(int *)((char *)g_gameData + 0x3c) + uVar2 * 4)
@@ -1056,7 +1093,7 @@ void Ship::removeAllFog()
           ghidra::lib::_Tree__erase(this_00,local_20,local_28,iVar2);
           if (pvVar1 != (void *)0x0) {
             // [seh] local_8 = 0;
-            _eh_vector_destructor_iterator_(pvVar1,0xc,0x40,std::vector<>::~ghidra::vector);
+            _eh_vector_destructor_iterator_(pvVar1,0xc,0x40,(void *)0);
             // [seh] local_8 = 0xffffffff;
             operator_delete(pvVar1,(nothrow_t *)0x300);
           }
@@ -1100,7 +1137,7 @@ double Ship::trueAngleToPosition(Vec2 hg_pdb_p0)
   float & param_2 = hg_pdb_p0.x;
   float10 extraout_ST1;
   
-  __CIatan2(this->positionX - (double)param_2);
+  __CIatan2();
   return (double)extraout_ST1;
 }
 
@@ -1111,7 +1148,7 @@ double Ship::trueAngleToObject(GameObject * param_1)
 {
   float10 extraout_ST1;
   
-  __CIatan2(this->positionX - (double)(float)*(double *)((char *)param_1 + 0x20));
+  __CIatan2();
   return (double)extraout_ST1;
 }
 
@@ -2772,10 +2809,10 @@ Ship * Ship::performSensorScan(float param_1)
   undefined4 uVar22;
   float fVar24;
   double dVar25;
-  undefined1 auVar26 [12];
+  ShipXmm12 auVar26;
   float fVar23;
-  undefined1 auVar27 [12];
-  undefined1 auVar28 [16];
+  ShipXmm12 auVar27;
+  ShipXmm16 auVar28;
   float in_XMM1_Da;
   ghidra::vector local_f8 [12];
   float local_ec;
@@ -8674,6 +8711,7 @@ void Ship::resetBurnVector()
   float fVar2;
   float unaff_EDI;
   float10 fVar3;
+  float10 extraout_ST1;
   undefined4 uVar4;
   double dVar5;
   float fVar6;
@@ -8699,7 +8737,8 @@ void Ship::resetBurnVector()
   if (0x1f < (uint)((*(int *)&this->vector1End) - iVar1)) {
     local_24 = this->positionX - (double)*(float *)(iVar1 + 8);
     local_1c = (double)*(float *)(iVar1 + 0xc) - this->positionY;
-    fVar3 = (float10)__CIatan2();
+    __CIatan2();
+    fVar3 = extraout_ST1;
     local_24 = (double)fVar3;
     dVar5 = (local_24 * 180.0) / 3.141592653589793 - 90.0;
     if (dVar5 < 0.0) {
@@ -8753,6 +8792,7 @@ void Ship::switchTravelState(TravelState param_1)
 {
   int iVar1;
   float10 fVar2;
+  float10 extraout_ST1;
   float fVar3;
   double dVar4;
   std::string abStack_30 [16];
@@ -8776,7 +8816,8 @@ void Ship::switchTravelState(TravelState param_1)
   iVar1 = (*(int *)&this->vector1Begin);
   if ((*(int *)&this->vector1End) - iVar1 >> 5 != 0) {
     uStack_1c = 0x5171ee;
-    fVar2 = (float10)__CIatan2();
+    __CIatan2();
+    fVar2 = extraout_ST1;
     dVar4 = ((double)fVar2 * 180.0) / 3.141592653589793 - 90.0;
     if (dVar4 < 0.0) {
       dVar4 = dVar4 + 360.0;
@@ -9215,7 +9256,7 @@ void Ship::setMotionAngle(float param_1)
   // [seh] local_8 = 1;
   dVar3 = (double)local_1c * 0.017453292519943295;
   dVar2 = dVar3;
-  __libm_sse2_sin_precise(uVar1);
+  __libm_sse2_sin_precise();
   local_1c = (float)(dVar2 * (double)local_14);
   __libm_sse2_cos_precise();
   local_20 = local_1c;
