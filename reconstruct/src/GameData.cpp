@@ -265,7 +265,7 @@ Ship * GameData::getShipWithID(int param_1)
       if (uVar5 != 0) {
         do {
           pSVar2 = *(Ship **)(iVar1 + uVar4 * 4);
-          if (*(int *)(pSVar2 + 0x250) == param_1) {
+          if (*(int *)((char *)pSVar2 + 0x250) == param_1) {
             return pSVar2;
           }
           uVar4 = uVar4 + 1;
