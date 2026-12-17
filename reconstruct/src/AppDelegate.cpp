@@ -328,7 +328,7 @@ void AppDelegate::applicationWillClose()
   // [seh] ExceptionList = &local_10;
   if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     pNVar2 = ghidra::any_singleton();
-    if (*(int *)(pNVar2 + 0x20) != 0) {
+    if (*(int *)((char *)pNVar2 + 0x20) != 0) {
       pNVar2 = ghidra::any_singleton();
       (pNVar2)->disconnectFromServer();
     }
