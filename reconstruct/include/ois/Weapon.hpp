@@ -6,6 +6,70 @@
 
 class Weapon {
 public:
+// M2 rollout #4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Weapon.c
+// (23 definitions, 499 receiver-relative accesses incl. the pWVar20/local_7c Weapon* aliases
+// -> 56 distinct offsets, 35 of them own offsets >= 0x388) and the allocation in Ship.c:4226
+// (`operator_new(0x428)` immediately before `(Ship *)Weapon::Weapon(pWVar3, this, param_1)`).
+//
+// sizeof(Weapon) == 0x428 (1064) -- 32-bit MSVC: pointers 4 bytes, double 8, std::string is
+// 0x18 (size +0x10, cap +0x14).
+//
+// The class derives from Ship: the ctor calls `Ship::Ship((Ship *)this, param_2,
+// *(undefined4 *)(param_2 + 0x1b4))` (Weapon.c:144) and then overwrites the vtable pointer
+// `*(undefined ***)this = vftable` (:145); the dtor ends with `((Ship *)this)->~Ship()`
+// (:76).  The first own member is +0x388, so 0x000..0x388 is the 0x388-byte Ship base
+// sub-object, kept as one pad (flat-header convention: no C++ base class, offsetof works,
+// sizeof is 0x428).  Offsets below 0x388 in Weapon.cpp are inherited Ship fields
+// (gameObjectName +0x08, Sector +0x24, positionX/Y +0x28/+0x30, field_0x40, +0xdc, +0x118,
+// +0x120..+0x130, vector4 +0x214/+0x218, +0x235, +0x238, +0x24c, shipClass +0x254) and
+// keep their raw byte spelling; own members are named below.
+//
+// Types are claimed only where the dump proves them (ctor stores, allocator sizes, dtor
+// frees, NetworkClient.c:826-849 packet fields for the same offsets).  std::vectors are
+// three `void *` fields (begin/end/cap), as in Ship / UI_NavMap.  The two std::strings
+// (+0x3a0, +0x400) keep undefined4-free 0x18-byte members with their sub-offsets
+// (+0x3b0/+0x3b4 and +0x410/+0x414) addressed through the string member.
+// .agent/check_weapon_layout.cpp asserts every offset with offsetof/sizeof;
+// .agent/weapon_offsets.md has the full map (measured read/write counts + evidence).
+    char pad_0x000[904];                       // +0x000  Ship base sub-object (0x388 bytes): Ship::Ship ctor runs first (Weapon.c:144), Weapon vtable stored at +0x000 (:145), dtor calls ((Ship *)this)->~Ship() (:76)
+    WeaponClass * weaponClass;                 // +0x388  WeaponClass; ctor stores param_2  [Weapon.c:146]
+    GameObject * target;                       // +0x38c  target GameObject; setTarget stores param_1, unsetTarget clears; runTravelLogic uses (target - 8) as its Ship*  [Weapon.c:1568]
+    float field_0x390;                         // +0x390  init -9999.0f (0xc61c3c00); goActive snapshots Ship position x  [Weapon.c:148]
+    float field_0x394;                         // +0x394  init -9999.0f; goActive snapshots Ship position y  [Weapon.c:149]
+    char pad_0x398[4];                         // +0x398  no access in this dump
+    Ship * ownerShip;                          // +0x39c  owner ship; ctor stores param_1; alwaysKnown compares with its Ship* arg; detonateWarhead reads ownerShip+0x224 (Ship::logOrComms)  [Weapon.c:152]
+    std::string field_0x3a0;                   // +0x3a0  std::string (size +0x3b0, cap +0x3b4); ctor copies ownerShip+0x238 (Ship::field_0x238); NetworkClient.c:849 assigns from the weapon update packet  [Weapon.c:155]
+    int field_0x3b8;                           // +0x3b8  int; getSolutionString prints it as "%d%%" and picks the colour; NetworkClient.c:827 syncs  [Weapon.c:156]
+    bool spinUpComplete;                       // +0x3bc  byte flag; set 1 when the spin-up timer reaches 0 in runLogic; getSpinUpPercent returns 100 then; NetworkClient.c:828 syncs  [Weapon.c:157]
+    char pad_0x3bd[3];                         // +0x3bd  alignment filler after the spinUpComplete byte
+    float spinUpTimer;                         // +0x3c0  init -1.0f; decremented by dt in runLogic, clamped to 0; getSpinUpPercent = 100 - timer/param*100; NetworkClient.c:829 syncs  [Weapon.c:158]
+    bool field_0x3c4;                          // +0x3c4  byte; NetworkClient.c:830 syncs; runLogic out-of-power self-destruct test; getCurrentCalculatedPowerPercantage  [Weapon.c:159]
+    bool field_0x3c5;                          // +0x3c5  byte; goActive sets 1; destroy detonates the warhead when set and not destroyed; NetworkClient.c:830  [Weapon.c:363]
+    char pad_0x3c6[2];                         // +0x3c6  alignment filler after the two flag bytes
+    int tubeIndex;                             // +0x3c8  int; detonateWarhead logs "Probe from tube %d" / "weapon #%d" with tubeIndex+1  [Weapon.c:160]
+    bool destroyed;                            // +0x3cc  byte; isDestroyed returns it, destroy sets 1  [Weapon.c:161]
+    char pad_0x3cd[3];                         // +0x3cd  alignment filler
+    int state;                                 // +0x3d0  int state: 0 inactive, 1 travelling, 2/3 dispatch to vtable slots +0x2c/+0x28; goActive 1->2; runTravelLogic sets 3; NetworkClient.c:826 syncs  [Weapon.c:162]
+    char pad_0x3d4[4];                         // +0x3d4  no access in this dump
+    int field_0x3d8;                           // +0x3d8  int init 0x19 (25); ctor only  [Weapon.c:163]
+    bool field_0x3dc;                          // +0x3dc  byte; setTarget sets 1; runHomeLogic checks  [Weapon.c:164]
+    char pad_0x3dd[3];                         // +0x3dd  alignment filler
+    int field_0x3e0;                           // +0x3e0  int; ctor 0, no other access in this dump  [Weapon.c:165]
+    void * aimedCMIdsBegin;                    // +0x3e4  std::vector<int> begin: CounterMeasure ids (id at CM+0x44) the percentile check succeeded on  [Weapon.c:166]
+    void * aimedCMIdsEnd;                      // +0x3e8  end pointer for +0x3e4  [Weapon.c:167]
+    void * aimedCMIdsCap;                      // +0x3ec  capacity pointer for +0x3e4; dtor frees with (cap-begin)&~3  [Weapon.c:43]
+    void * failedCMIdsBegin;                   // +0x3f0  std::vector<int> begin: CounterMeasure ids that failed the percentile check ("Ignoring it.")  [Weapon.c:169]
+    void * failedCMIdsEnd;                     // +0x3f4  end pointer for +0x3f0  [Weapon.c:170]
+    void * failedCMIdsCap;                     // +0x3f8  capacity pointer for +0x3f0; dtor frees with (cap-begin)&~3  [Weapon.c:29]
+    bool field_0x3fc;                          // +0x3fc  byte; NetworkClient.c:830 syncs; detonateWarhead/logging guard; runTravelLogic/updateTarget checks  [Weapon.c:172]
+    char pad_0x3fd[3];                         // +0x3fd  alignment filler
+    std::string field_0x400;                   // +0x400  std::string (size +0x410, cap +0x414); updateTarget assigns the target description ("`8none" / "`2%.2f^%.2f" / sensor name); NetworkClient.c:842 assigns  [Weapon.c:173]
+    int field_0x418;                           // +0x418  int; NetworkClient.c:831 syncs from the packet  [Weapon.c:177]
+    float targetDistance;                      // +0x41c  init -1.0f; runLogic -1.0f sentinel with no target position, else distance to the target position Vec2; NetworkClient.c:845 syncs  [Weapon.c:178]
+    int powerPercentage;                       // +0x420  int; runLogic sets current/total power * 100 and self-destructs when 0 and +0x3c4 set; getCurrentCalculatedPowerPercantage returns it; NetworkClient.c:848 syncs  [Weapon.c:179]
+    char pad_0x424[4];                         // +0x424  tail padding up to sizeof(Weapon) == 0x428
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     ~Weapon();
     bool isSpinningUp();
     bool isWeapon();
@@ -32,3 +96,12 @@ public:
     Weapon() {}
 
 };
+
+// ---------------------------------------------------------------------------
+// Layout: sizeof(Weapon) == 0x428 (Ship.c:4226-4228 operator_new(0x428) +
+// `(Ship *)Weapon::Weapon(pWVar3, this, param_1)`); 0x000..0x388 is the Ship
+// base sub-object (Weapon.c:144 `Ship::Ship((Ship *)this, ...)`, :145 vftable
+// store, :76 `((Ship *)this)->~Ship()`; first own member +0x388).  See the
+// member comments above and .agent/weapon_offsets.md for the measured map.
+static_assert(sizeof(Weapon) == 0x428,
+              "Weapon layout - see .agent/weapon_offsets.md");
