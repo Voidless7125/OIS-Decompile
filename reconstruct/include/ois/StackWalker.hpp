@@ -6,6 +6,22 @@
 
 class StackWalker {
 public:
+    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/StackWalker.c (dtor :6-46, LoadModules :51-247,
+    // ShowCallstack :262-523) and OiSStackWalker.c:6-13.  sizeof(StackWalker)
+    // == 0x20 (OiSStackWalker scalar dtor operator_delete(this,0x20) after
+    // StackWalker::~StackWalker; OiSStackWalker adds no fields).  Polymorphic
+    // (vftable +0x000, slots +0x0c/+0x10/+0x14).
+    void * vtablePtr;                          // +0x000  vtable pointer: dtor stores StackWalker::vftable (StackWalker.c:20, OiSStackWalker.c:33); slots +0x0c OnCallstackEntry, +0x10 OnDbgHelpErr, +0x14 OnOutput
+    StackWalkerInternal * internal;            // +0x004  StackWalkerInternal helper (0x44-byte object, operator_delete(internal,0x44) in the dtor): Init called in LoadModules, GetModuleListPSAPI/LoadModule/GetModuleInfo/StackWalk64 via its vtable
+    void * processHandle;                      // +0x008  handle of the process being walked: passed as hProcess to StackWalkerInternal::GetModuleListPSAPI/LoadModule/GetModuleInfo, SymGetSymFromAddr64/SymGetLineFromAddr64 and StackWalk64; read as int in ShowCallstack
+    int processId;                             // +0x00c  DWORD process id field (read into local_644 in LoadModules; the value is unused in the decompiled body, so Ghidra dropped its consumer)
+    int modulesLoaded;                         // +0x010  non-zero once LoadModules() has loaded the module list: LoadModules returns immediately when set and sets it to 1 after SymInitialize/module enumeration; ShowCallstack calls LoadModules only when it is 0
+    char * symSearchPath;                      // +0x014  heap-allocated symbol search path string (free()d and cleared to 0 in the dtor; LoadModules concatenates it first into the _Dst search path buffer when SymBuildPath is set)
+    undefined1 options;                        // +0x018  StackWalkOptions flags byte: bit 0x10 (SymBuildPath) enables building the _Dst symbol search path from current dir, module dir, _NT_SYMBOL_PATH/_NT_ALTERNATE_SYMBOL_PATH/SYSTEMROOT; bit 0x20 (SymUseSymSrv) appends the Microsoft symbol server SRV entry
+    char pad_0x19[3];                          // +0x019  alignment filler before the int at +0x1c
+    int maxRecursion;                          // +0x01c  endless-callstack limit: when >0 and the count of identical repeated stack frames (local_229c) exceeds it, ShowCallstack reports 'StackWalk64-Endless-Callstack!' and stops
+
     ~StackWalker();
     int LoadModules();
     int ShowCallstack(void * param_1, _CONTEXT * param_2, _func_int_void_ptr___uint64_void_ptr_ulong_ulong_ptr_void_ptr * param_3, void * param_4);
@@ -17,3 +33,8 @@ public:
     void OnOutput(char * param_1);
     static undefined4 vftable;  // data symbol used as StackWalker::vftable
 };
+
+// sizeof(StackWalker) == 0x20 -- see .agent/stackwalker_offsets.md; each
+// member is asserted in .agent/check_stackwalker_layout.cpp.
+static_assert(sizeof(StackWalker) == 0x20,
+              "StackWalker layout - see .agent/stackwalker_offsets.md");
