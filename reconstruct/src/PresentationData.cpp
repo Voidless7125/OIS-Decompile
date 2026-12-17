@@ -251,14 +251,14 @@ bool PresentationData::doRecenterMapOnShip(Ship * param_1, double param_2, doubl
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
   if ((double)CONCAT44(param_2._0_4_,in_stack_00000008) != 0.0) {
-    PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
+    PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28);
     m_tabletLockToShip = true;
-    DAT_0065e058 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30);
+    DAT_0065e058 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30);
     return true;
   }
-  PresentationData::m_mapCenterPoint.x = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
+  PresentationData::m_mapCenterPoint.x = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28);
   m_lockToShip = true;
-  DAT_0065e060 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30);
+  DAT_0065e060 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30);
   return true;
 }
 
@@ -272,8 +272,8 @@ void PresentationData::moveMap(float param_1, float param_2)
   if (in_CL == '\0') {
     if (m_lockToShip) {
       m_lockToShip = false;
-      PresentationData::m_mapCenterPoint.x = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
-      DAT_0065e060 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30);
+      PresentationData::m_mapCenterPoint.x = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28);
+      DAT_0065e060 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30);
     }
     PresentationData::m_mapCenterPoint.x = PresentationData::m_mapCenterPoint.x + param_1;
     DAT_0065e060 = DAT_0065e060 + param_2;
@@ -281,8 +281,8 @@ void PresentationData::moveMap(float param_1, float param_2)
   }
   if (m_tabletLockToShip) {
     m_tabletLockToShip = false;
-    PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
-    DAT_0065e058 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30);
+    PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28);
+    DAT_0065e058 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30);
   }
   PresentationData::m_tabletMapCenterPoint.x = PresentationData::m_tabletMapCenterPoint.x + param_1;
   DAT_0065e058 = DAT_0065e058 + param_2;
