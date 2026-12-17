@@ -376,12 +376,12 @@ void V11::loadPassenger(_iobuf * param_1)
   local_24 = p_Var3;
   fread(&local_55,1,1,in_ECX);
   if (local_55 == '\0') {
-    this_ = *(PassengerInstance **)(g_gameData + 0x128);
+    this_ = *(PassengerInstance **)((char *)g_gameData + 0x128);
     if (this_ != (PassengerInstance *)0x0) {
       (this_)->~PassengerInstance();
       operator_delete(this_,(nothrow_t *)0x94);
       pGVar6 = g_gameData;
-      *(undefined4 *)(g_gameData + 0x128) = 0;
+      *(undefined4 *)((char *)g_gameData + 0x128) = 0;
       goto LAB_004c05aa;
     }
   }
@@ -449,9 +449,9 @@ void V11::loadPassenger(_iobuf * param_1)
     uVar5 = (undefined4)(new ((void *)((PassengerInstance *)local_5c)) PassengerInstance((Passenger *)this_00))
     ;
     local_14 = 0xffffffff;
-    *(undefined4 *)(g_gameData + 0x128) = uVar5;
+    *(undefined4 *)((char *)g_gameData + 0x128) = uVar5;
     pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
-    local_5c = (Passenger *)(*(int *)(g_gameData + 0x128) + 0x28);
+    local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x28);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
@@ -480,7 +480,7 @@ void V11::loadPassenger(_iobuf * param_1)
       operator_delete(pvVar8,pnVar9);
     }
     pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
-    local_5c = (Passenger *)(*(int *)(g_gameData + 0x128) + 0x40);
+    local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x40);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
@@ -509,7 +509,7 @@ void V11::loadPassenger(_iobuf * param_1)
       operator_delete(pvVar8,pnVar9);
     }
     pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
-    local_5c = (Passenger *)(*(int *)(g_gameData + 0x128) + 0x10);
+    local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x10);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
@@ -538,7 +538,7 @@ void V11::loadPassenger(_iobuf * param_1)
       operator_delete(pvVar8,pnVar9);
     }
     pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
-    local_5c = (Passenger *)(*(int *)(g_gameData + 0x128) + 0x58);
+    local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x58);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
@@ -567,7 +567,7 @@ void V11::loadPassenger(_iobuf * param_1)
       operator_delete(pvVar8,pnVar9);
     }
     pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
-    local_5c = (Passenger *)(*(int *)(g_gameData + 0x128) + 0x70);
+    local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x70);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
@@ -599,12 +599,12 @@ void V11::loadPassenger(_iobuf * param_1)
     local_44 = 0;
     local_40 = 0xf;
     local_54 = (void *)((uint)local_54 & 0xffffff00);
-    *(word **)(*(int *)(g_gameData + 0x128) + 0xc) = this_00;
+    *(word **)(*(int *)((char *)g_gameData + 0x128) + 0xc) = this_00;
     fread((void *)(*(int *)((char *)pGVar6 + 0x128) + 4),4,1,in_ECX);
-    fread((void *)(*(int *)(g_gameData + 0x128) + 0x90),1,1,in_ECX);
-    fread((void *)(*(int *)(g_gameData + 0x128) + 0x88),1,1,in_ECX);
-    fread((void *)(*(int *)(g_gameData + 0x128) + 0x8c),4,1,in_ECX);
-    fread((void *)(*(int *)(g_gameData + 0x128) + 8),4,1,in_ECX);
+    fread((void *)(*(int *)((char *)g_gameData + 0x128) + 0x90),1,1,in_ECX);
+    fread((void *)(*(int *)((char *)g_gameData + 0x128) + 0x88),1,1,in_ECX);
+    fread((void *)(*(int *)((char *)g_gameData + 0x128) + 0x8c),4,1,in_ECX);
+    fread((void *)(*(int *)((char *)g_gameData + 0x128) + 8),4,1,in_ECX);
     local_5d = 0;
     fread(&local_5d,1,1,in_ECX);
     pGVar6 = g_gameData;
@@ -877,7 +877,7 @@ void V11::loadShips(_iobuf * param_1)
   *(undefined8 *)((char *)pSVar5 + 0x30) = local_ac;
   ((byte *)pSVar5)[0x15c] = local_85;
   (pSVar5)->setSector(*(int *)(*(int *)((char *)pGVar3 + 0xd0) + 0x20));
-  for (puVar20 = *(undefined4 **)(g_gameData + 0x3c); puVar20 != *(undefined4 **)(g_gameData + 0x40)
+  for (puVar20 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar20 != *(undefined4 **)((char *)g_gameData + 0x40)
       ; puVar20 = puVar20 + 1) {
     piVar13 = (int *)*puVar20;
     in_ECX = local_8c;
@@ -885,7 +885,7 @@ void V11::loadShips(_iobuf * param_1)
   }
   piVar13 = (int *)0x0;
 LAB_004c8839:
-  *(int **)(g_gameData + 0xd8) = piVar13;
+  *(int **)((char *)g_gameData + 0xd8) = piVar13;
   if (Singleton<Pather>::instance == (Pather *)0x0) {
     local_78 = (ghidra::vector *)operator_new(0x98);
     // [seh] local_8._0_1_ = 6;
@@ -1080,7 +1080,7 @@ LAB_004c8bf7:
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff20,(std::string *)local_2c);
         pWVar12 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff20));
-        (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar12, (int)pSVar5);
+        (*(Ship **)((char *)g_gameData + 0xd0))->addWeapon(pWVar12, (int)pSVar5);
         debugPrint("SAVEHANDLER","Loaded weapon of class %s into player ship");
         // [seh] local_8._0_1_ = 2;
         if (0xf < local_18) {
@@ -1108,8 +1108,8 @@ LAB_004c8deb:
   }
   else {
     bVar21 = false;
-    if (*(int *)(ShipData::currentlyBoardedShip + 0x254) != 0) {
-      bVar21 = *(int *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0x158) == 1;
+    if (*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) != 0) {
+      bVar21 = *(int *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) + 0x158) == 1;
     }
     if (!bVar21) goto LAB_004c8deb;
   }
@@ -1654,7 +1654,7 @@ LAB_004c9b7d:
       debugPrint("SAVEHANDLER","...loaded %d ships for sale for platform");
       fread(&local_c9,1,1,in_ECX);
       if (local_c9 != '\0') {
-        ((SpaceStation *)pSVar8)->requestUndockingClearance(*(Ship **)(g_gameData + 0xd0),true);
+        ((SpaceStation *)pSVar8)->requestUndockingClearance(*(Ship **)((char *)g_gameData + 0xd0),true);
       }
       local_14 = 0xff;
       uStack_13 = 0xffffff;
