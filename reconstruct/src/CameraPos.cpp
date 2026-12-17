@@ -8,9 +8,9 @@
 CameraPos::~CameraPos()
 
 {
-  ((Vec3 *)((char *)this + 0xc))->~Vec3();
+  ((Vec3 *)&this->target)->~Vec3();
                     // WARNING: Could not recover jumptable at 0x00536a4f. Too many branches
                     // WARNING: Treating indirect jump as call
-  ((Vec3 *)this)->~Vec3();
+  ((Vec3 *)&this->position)->~Vec3();
   return;
 }
