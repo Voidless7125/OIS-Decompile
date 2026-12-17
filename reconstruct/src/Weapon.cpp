@@ -140,7 +140,11 @@ Weapon::Weapon(Ship * param_1, WeaponClass * param_2)
   // [seh] local_8 = iVar3;
   ghidra::str::assign(local_5c,"",0);
   // [seh] local_8 = 0xffffffff;
-  new ((void *)((Ship *)this)) Ship((int)param_2, *(undefined4 *)(param_2 + 0x1b4), &local_5c[0]);
+  // PDB: Ship(strings, ShipClass*, CraftPurpose); disasm 0x51cdfe/0x51ce23: local_5c (empty)
+  // -> gameObjectName, acStack_44 (strUsingArgs) -> field_0x238; arg1 = WeaponClass* param_2.
+  new ((void *)((Ship *)this)) Ship(*(std::string *)local_5c, *(std::string *)acStack_44,
+                                    (ShipClass *)param_2,
+                                    (CraftPurpose)*(undefined4 *)(param_2 + 0x1b4));
   // [vtable] *(undefined ***)this = vftable;
   this->weaponClass = param_2;
   (*(undefined4 *)&this->target) = 0;
@@ -184,8 +188,10 @@ Weapon::Weapon(Ship * param_1, WeaponClass * param_2)
 }
 
 
-// Ghidra: void __thiscall Weapon::getSolutionString(Weapon *this)
-void Weapon::getSolutionString()
+// PDB: ?getSolutionString@Weapon@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+//    = std::string __thiscall Weapon::getSolutionString()  (by-value sret return)
+// Decompile C Weapon.c: hidden sret string (Ghidra in_stack_00000004) built with append.
+std::string Weapon::getSolutionString()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -194,7 +200,8 @@ void Weapon::getSolutionString()
   char *pcVar3;
   void *pvVar4;
   nothrow_t *pnVar5;
-  std::string *in_stack_00000004;
+  std::string result;
+  std::string *in_stack_00000004 = &result;
   char *pcVar6;
   void *local_2c [5];
   uint local_18;
@@ -207,9 +214,7 @@ void Weapon::getSolutionString()
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
-  *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
-  *in_stack_00000004 = (std::string)0x0;
+  ghidra::str::assign(in_stack_00000004,"",0);
   // [seh] local_8 = 0;
   iVar1 = this->field_0x3b8;
   local_14 = uVar2;
@@ -252,7 +257,7 @@ void Weapon::getSolutionString()
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  return result;
 }
 
 

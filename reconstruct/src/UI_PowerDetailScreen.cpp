@@ -52,10 +52,10 @@ void UI_PowerDetailScreen::render()
   // [seh] local_8 = 0;
   local_18 = pUVar3;
   puVar4 = (undefined3 *)new (local_13) cocos2d::Color3B('X',0xa1,'^');
-  piVar5 = (int *)new (pUVar3) UIRectangle(*(undefined4 *)((char *)this + 0x2a0),*(undefined4 *)((char *)this + 0x2a4));
-  // [m3] PDB ??0UIRectangle@@QAE@HHUColor3B@cocos2d@@@Z / disasm 0x564281-0x564293: 3rd arg Color3B goes to setColour;
-  // 2-arg ctor + setColour until UIRectangle.hpp takes the Color3B (shared_requests_wt-8).
-  ((UIRectangle *)piVar5)->setColour(*(Color3B *)puVar4);
+  // PDB ??0UIRectangle@@QAE@HHUColor3B@cocos2d@@@Z / disasm 0x564281-0x564293: 3rd arg Color3B goes to setColour.
+  piVar5 = (int *)new (pUVar3) UIRectangle(*(undefined4 *)((char *)this + 0x2a0),
+                                           *(undefined4 *)((char *)this + 0x2a4),
+                                           *(Color3B *)puVar4);
   (*(int **)&this->detailRect) = piVar5;
   local_1c = 0;
   local_18 = (UIRectangle *)0x0;

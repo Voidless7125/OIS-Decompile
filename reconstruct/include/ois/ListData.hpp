@@ -16,7 +16,11 @@
 
 class ListData {
 public:
-    ListData(undefined4 param_1, void * param_3);
+    // PDB: ??0ListData@@QAE@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0UColor3B@cocos2d@@H_N@Z (0x43b770)
+    //    = ListData::ListData(int, std::string, int, std::string, cocos2d::Color3B, int, bool)
+    // Decompile C/ois.exe/game/ListData.c:4-6 header comment, :23-46 body (stores id, string 1,
+    // +0x1c int, string 2, +0x50 int, Color3B bytes +0x58/+0x5a, default Color3B +0x5b, +0x5e bool).
+    ListData(int param_1, std::string param_2, int param_3, std::string param_4, cocos2d::Color3B param_5, int param_6, bool param_7);
     ~ListData();
     ListData() {}
 

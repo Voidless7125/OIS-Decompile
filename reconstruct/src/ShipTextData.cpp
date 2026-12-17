@@ -3559,6 +3559,7 @@ LAB_004f12c1:
 void ShipTextData::getTubeAdvancedSummary(Ship * param_1, Ship * param_2)
 
 {
+  std::string m3Soln;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   Weapon *this_;
@@ -3746,12 +3747,11 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, Ship * param_2)
       pcVar8 = "`8n/a";
     }
     else {
-      pcVar8 = (char *)(this_)->getSolutionString();
+      // PDB: Weapon::getSolutionString returns std::string by value (wt-8 §13)
+      m3Soln = (this_)->getSolutionString();
+      pcVar8 = (char *)m3Soln.c_str();
       // [seh] local_8._0_1_ = 6;
       bVar4 = true;
-      if (0xf < *(uint *)(pcVar8 + 0x14)) {
-        pcVar8 = *(char **)pcVar8;
-      }
     }
     pbVar6 = (std::string *)strUsingArgs((char *)local_44,"`2Soln.: %s\n",pcVar8);
     // [seh] local_8 = 7;
@@ -10010,7 +10010,7 @@ Ship * ShipTextData::getShopStr(Ship * param_1, Ship * param_2)
     in_ECX = extraout_ECX;
   }
   // [seh] local_8 = 0xffffffff;
-  (in_ECX)->getShopHeader(*(Shop *)&in_stack_0000000c);
+  (in_ECX)->getShopHeader(in_stack_0000000c);
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10094,7 +10094,7 @@ Ship * ShipTextData::getTradeStrTop(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (Singleton<TradeEngine>::instance)->getCurrentTopStr(*(Shop *)&in_stack_0000000c);
+  (Singleton<TradeEngine>::instance)->getCurrentTopStr(in_stack_0000000c);
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10171,7 +10171,7 @@ Ship * ShipTextData::getTradeCommodityIcon(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (Singleton<TradeEngine>::instance)->getCurrentIcon(*(Shop *)&in_stack_0000000c);
+  (Singleton<TradeEngine>::instance)->getCurrentIcon(in_stack_0000000c);
   // [seh] ExceptionList = local_10;
   return param_1;
 }

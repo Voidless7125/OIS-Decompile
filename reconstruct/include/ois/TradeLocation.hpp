@@ -14,7 +14,9 @@ public:
     void soldGood(int param_1, int param_2);
     int goodAmountWire(int param_1);
     bool doesBuyWire(int param_1);
-    void itemiseSaleDetailsWire(int param_1, int param_2);
+    // PDB: ?itemiseSaleDetailsWire@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z
+    //    = std::string __thiscall itemiseSaleDetailsWire(int, int)  (by-value sret return)
+    std::string itemiseSaleDetailsWire(int param_1, int param_2);
     int goodAmount(std::string hg_pdb_p0);
     int goodAmount(int param_1);
     void clearGoods(bool param_1);
@@ -23,7 +25,9 @@ public:
     int goodCost(int param_1, int param_2, bool param_3);
     int singleGoodCostWire(int param_1, bool param_2);
     int goodCostWire(int param_1, int param_2, bool param_3);
-    void itemiseSaleDetails(int param_1, int param_2);
+    // PDB: ?itemiseSaleDetails@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z
+    //    = std::string __thiscall itemiseSaleDetails(int, int)  (by-value sret return)
+    std::string itemiseSaleDetails(int param_1, int param_2);
     // PDB: ?getCurrentTradeSummary@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
     std::string getCurrentTradeSummary();
     void getCurrentBuyPrices();

@@ -4,8 +4,11 @@
 #include "ois/ghidra_lib_stubs.hpp"
 
 
-// Ghidra: ShipModuleClass * __thiscall ShipModuleClass::ShipModuleClass (ShipModuleClass *this,undefined4 param_1,undefined4 param_2,void *param_4)
-ShipModuleClass::ShipModuleClass(undefined4 param_1, undefined4 param_2, void * param_4)
+// PDB: ??0ShipModuleClass@@QAE@HW4ModuleType@EModuleType@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@11HHH@Z
+//    = ShipModuleClass(int, ModuleType, std::string, std::string, std::string, int, int, int)
+// wt-3 R7 (disasm DataLoader::createModule 0x44ae40 call 0x4b0420): [ebp+8] int id,
+// [ebp+0xc] ModuleType, 3 by-value strings, then ui / damagethreshold / destroyedthreshold ints.
+ShipModuleClass::ShipModuleClass(int param_1, ModuleType param_2, std::string param_3, std::string param_4, std::string param_5, int param_6, int param_7, int param_8)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -16,16 +19,6 @@ ShipModuleClass::ShipModuleClass(undefined4 param_1, undefined4 param_2, void * 
   ModuleSlotType MVar3;
   void *pvVar4;
   nothrow_t *pnVar5;
-  undefined4 in_stack_0000001c;
-  uint in_stack_00000020;
-  void *in_stack_00000024;
-  undefined4 in_stack_00000034;
-  uint in_stack_00000038;
-  void *in_stack_0000003c;
-  uint in_stack_00000050;
-  undefined4 in_stack_00000054;
-  undefined4 in_stack_00000058;
-  undefined4 in_stack_0000005c;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -36,14 +29,14 @@ ShipModuleClass::ShipModuleClass(undefined4 param_1, undefined4 param_2, void * 
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 2;
   this->moduleID = param_1;
-  this->moduleType = param_2;
-  ghidra::str::ctor((std::string *)&this->name,(std::string *)&param_4);
+  this->moduleType = (int)param_2;
+  ghidra::str::ctor((std::string *)&this->name,(std::string *)&param_3);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor
-            ((std::string *)&this->shortName,(std::string *)&stack0x00000024);
+            ((std::string *)&this->shortName,(std::string *)&param_4);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor
-            ((std::string *)&this->manufacturer,(std::string *)&stack0x0000003c);
+            ((std::string *)&this->manufacturer,(std::string *)&param_5);
   (*(undefined4 *)((char *)&this->field_0x50 + 0x10)) = 0;
   (*(undefined4 *)((char *)&this->field_0x50 + 0x14)) = 0xf;
   (*(char *)&this->field_0x50) = (byte)0x0;
@@ -52,7 +45,7 @@ ShipModuleClass::ShipModuleClass(undefined4 param_1, undefined4 param_2, void * 
   (*(char *)&this->field_0x68) = (byte)0x0;
   this->field_0x80 = 1;
   this->field_0x84 = 1;
-  this->field_0x88 = in_stack_00000054;
+  this->field_0x88 = param_6;
   this->field_0x8c = 0;
   this->field_0x90 = 0;
   (*(undefined4 *)((char *)&this->field_0x98 + 0x10)) = 0;
@@ -62,9 +55,9 @@ ShipModuleClass::ShipModuleClass(undefined4 param_1, undefined4 param_2, void * 
   this->field_0xcc = 0;
   this->field_0xd0 = 0;
   this->field_0xd4 = 0;
-  this->field_0xdc = in_stack_00000058;
+  this->field_0xdc = param_7;
   this->componentInterfaceType = 0;
-  this->field_0xe0 = in_stack_0000005c;
+  this->field_0xe0 = param_8;
   this->field_0xe4 = 0;
   this->field_0xe8 = 0;
   this->field_0xec = 0;
@@ -96,51 +89,6 @@ ShipModuleClass::ShipModuleClass(undefined4 param_1, undefined4 param_2, void * 
   this->field_0xbc = 0;
   this->field_0xc4 = 0;
   this->field_0xc8 = 0;
-  if (0xf < in_stack_00000020) {
-    pnVar5 = (nothrow_t *)(in_stack_00000020 + 1);
-    pvVar4 = param_4;
-    if ((nothrow_t *)0xfff < pnVar5) {
-      pvVar4 = *(void **)((int)param_4 + -4);
-      pnVar5 = (nothrow_t *)(in_stack_00000020 + 0x24);
-      if (0x1f < (uint)((int)param_4 + (-4 - (int)pvVar4))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar4,pnVar5);
-  }
-  in_stack_0000001c = 0;
-  in_stack_00000020 = 0xf;
-  param_4 = (void *)((uint)param_4 & 0xffffff00);
-  if (0xf < in_stack_00000038) {
-    pnVar5 = (nothrow_t *)(in_stack_00000038 + 1);
-    pvVar4 = in_stack_00000024;
-    if ((nothrow_t *)0xfff < pnVar5) {
-      pvVar4 = *(void **)((int)in_stack_00000024 + -4);
-      pnVar5 = (nothrow_t *)(in_stack_00000038 + 0x24);
-      if (0x1f < (uint)((int)in_stack_00000024 + (-4 - (int)pvVar4))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar4,pnVar5);
-  }
-  in_stack_00000034 = 0;
-  in_stack_00000038 = 0xf;
-  in_stack_00000024 = (void *)((uint)in_stack_00000024 & 0xffffff00);
-  if (0xf < in_stack_00000050) {
-    pnVar5 = (nothrow_t *)(in_stack_00000050 + 1);
-    pvVar4 = in_stack_0000003c;
-    if ((nothrow_t *)0xfff < pnVar5) {
-      pvVar4 = *(void **)((int)in_stack_0000003c + -4);
-      pnVar5 = (nothrow_t *)(in_stack_00000050 + 0x24);
-      if (0x1f < (uint)((int)in_stack_0000003c + (-4 - (int)pvVar4))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar4,pnVar5);
-  }
   // [seh] ExceptionList = local_10;
   return;
 }

@@ -17,7 +17,9 @@
 class Contract {
 public:
     int hoursLeft();
-    void describeThreeLines(bool param_1, bool param_2);
+    // PDB: ?describeThreeLines@Contract@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N0@Z (0x482990)
+    //    = std::string __thiscall Contract::describeThreeLines(bool, bool)  (by-value sret return)
+    std::string describeThreeLines(bool param_1, bool param_2);
     void describeShort();
     void describeShortToVector();
     void performContractCompletion();

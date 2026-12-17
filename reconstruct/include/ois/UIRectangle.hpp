@@ -27,7 +27,8 @@ public:
     char pad_0x28b[5];                         // +0x28b  tail padding to the 0x290 allocation size (UI_PowerScreen.c:336, UIRectangle.c:120); never accessed
 
     // ---- methods (signatures unchanged from the Ghidra export) -----------------
-    UIRectangle(int param_1, int param_2);
+    // PDB: ??0UIRectangle@@QAE@HHUColor3B@cocos2d@@@Z = UIRectangle(int, int, cocos2d::Color3B)
+    UIRectangle(int param_1, int param_2, Color3B param_3);
     void cleanupAll();
     void setColour(Color3B param_1);
     UIRectangle() {}

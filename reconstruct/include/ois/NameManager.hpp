@@ -22,7 +22,9 @@ public:
     std::string generatePirateName();
     void generatePoliceName();
     static std::vector<std::string> * loadLinesFromFile(std::string param_1);
-    void generateBuyableName();
+    // PDB: ?generateBuyableName@NameManager@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+    //    = std::string __thiscall NameManager::generateBuyableName()  (by-value sret return)
+    std::string generateBuyableName();
     void addRego(std::string param_1);
     // PDB: ?generateGeneralRego@NameManager@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
     //    = std::string __thiscall NameManager::generateGeneralRego()  (by-value sret return)

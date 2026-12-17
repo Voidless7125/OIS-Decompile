@@ -1,6 +1,7 @@
 // GENERATED free-function prototypes (Ghidra types; hand-edit as they are understood).
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <map>
 
 float angleInDegreesFrom(Vec2 param_1, Vec2 param_2);
 ComparisonCheckType comparisonFromString(std::string param_1);
@@ -135,7 +136,9 @@ ShipDataCheckType getShipCheckDataType(std::string param_1);
 ShipTextDataType getShipTextDataType(std::string param_1);
 ShipDataInputType getShipDataInputType(std::string param_1);
 void * getShipCheckDataPointer(ShipDataInputType param_1);
-void getShipCheckDataPossibleValues(ShipDataInputType param_1);
+// PDB: ?getShipCheckDataPossibleValues@@YA?AV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@W4ShipDataInputType@EShipDataInputType@@@Z
+//    = std::vector<std::string> __cdecl getShipCheckDataPossibleValues(ShipDataInputType)
+std::vector<std::string> * getShipCheckDataPossibleValues(ShipDataInputType param_1);
 ShipCommand getShipCommandType(std::string param_1);
 CaptainStyle getCaptainStyle(std::string param_1);
 CaptainExperience getCaptainExperience(std::string param_1);
@@ -153,7 +156,9 @@ Quadrant invertQuadrant(Quadrant param_1);
 bool isShipDataType(std::string param_1);
 bool isShipTextDataType(std::string param_1);
 cocos2d::Sprite * loadSprite(std::string param_1);
-void loadMapFromFile(void * param_1);
+// PDB: ?loadMapFromFile@@YA?AV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N@Z
+//    = std::map<std::string, std::string> __cdecl loadMapFromFile(std::string, bool)  (0x593cc0)
+std::map<std::string, std::string> loadMapFromFile(std::string param_1, bool param_2);
 std::vector<std::string> * loadLinesFromFile(std::string param_1);
 void * operator_new(uint param_1);
 void operator_delete(void * param_1, nothrow_t * param_2);

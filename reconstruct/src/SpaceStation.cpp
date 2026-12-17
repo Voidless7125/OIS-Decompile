@@ -4,15 +4,16 @@
 #include "ois/ghidra_lib_stubs.hpp"
 
 
-// Ghidra: SpaceStation * __thiscall SpaceStation::SpaceStation(SpaceStation *this,undefined4 param_1,void *param_3)
-SpaceStation::SpaceStation(undefined4 param_1, void * param_3)
+// PDB: ??0SpaceStation@@QAE@PAVShipClass@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+//    = SpaceStation::SpaceStation(ShipClass *, std::string)  (wt-10 M3b2-3)
+// Decompile C SpaceStation.c:35 passes param_1 (ShipClass*) to Ship ctor; param_2 is the name string.
+SpaceStation::SpaceStation(ShipClass * param_1, std::string param_2)
 
 {
   FictionData *pFVar1;
   Faction *pFVar2;
   void *pvVar3;
   nothrow_t *pnVar4;
-  uint in_stack_0000001c;
   std::string local_54 [12];
   undefined4 uStack_48;
   std::string local_3c [12];
@@ -32,12 +33,15 @@ SpaceStation::SpaceStation(undefined4 param_1, void * param_3)
   local_54[0] = (std::string)0x0;
   ghidra::str::assign(local_54,"",0);
   // [seh] local_8._0_1_ = 0;
-  new ((void *)((Ship *)this)) Ship(param_1, 9);
+  // PDB: Ship(std::string, std::string, ShipClass*, CraftPurpose): first string -> gameObjectName,
+  // second -> field_0x238 (disasm 0x51b51e/0x51b54a both empty temporaries local_54/local_3c).
+  new ((void *)((Ship *)this)) Ship(*(std::string *)local_54, *(std::string *)local_3c,
+                                    param_1, (CraftPurpose)9);
   // [seh] local_8._0_1_ = 2;
   // [vtable] *(undefined ***)this = vftable;
   (*(undefined2 *)&this->field_0x388) = 0;
   this->field_0x38c = 0xffffffff;
-  ghidra::str::ctor(local_3c,(std::string *)&param_3);
+  ghidra::str::ctor(local_3c, &param_2);
   // [seh] local_8._0_1_ = 3;
   pFVar1 = ghidra::any_singleton();
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
@@ -78,20 +82,6 @@ SpaceStation::SpaceStation(undefined4 param_1, void * param_3)
   this->existFlagsBegin = 0;
   this->existFlagsEnd = 0;
   this->existFlagsCap = 0;
-  if (0xf < in_stack_0000001c) {
-    pnVar4 = (nothrow_t *)(in_stack_0000001c + 1);
-    pvVar3 = param_3;
-    if ((nothrow_t *)0xfff < pnVar4) {
-      pvVar3 = *(void **)((int)param_3 + -4);
-      pnVar4 = (nothrow_t *)(in_stack_0000001c + 0x24);
-      if (0x1f < (uint)((int)param_3 + (-4 - (int)pvVar3))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    uStack_30 = 0x51b756;
-    operator_delete(pvVar3,pnVar4);
-  }
   // [seh] ExceptionList = local_10;
   return;
 }

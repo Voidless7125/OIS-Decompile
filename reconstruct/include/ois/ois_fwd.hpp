@@ -448,7 +448,7 @@ typedef int StellarCategory;      // M3 shared: enum (Decompile C types/s.h:824;
 struct SyncVarType { unsigned char _unknown_layout; };
 typedef int SyntheticObjectType;  // M3 shared: enum (Decompile C types/s.h:804; PDB W4SyntheticObjectType@ESyntheticObjectType@@), 4-byte
 struct System { unsigned char _unknown_layout; };
-struct TabletScreenType { unsigned char _unknown_layout; };
+typedef int TabletScreenType;     // M3 batch 2 (wt-10 M3b2-1): enum (Decompile C types/t.h:559; PDB W4TabletScreenType@ETabletScreenType@@), 4-byte
 struct TabletTab { unsigned char _unknown_layout; };
 struct ThrowInfo { unsigned char _unknown_layout; };
 typedef int TravelState;          // M3 shared: enum (Decompile C types/t.h:563; PDB W4TravelState@ETravelState@@), 4-byte

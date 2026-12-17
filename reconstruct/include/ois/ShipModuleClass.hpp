@@ -6,7 +6,10 @@
 
 class ShipModuleClass {
 public:
-    ShipModuleClass(undefined4 param_1, undefined4 param_2, void * param_4);
+    // PDB: ??0ShipModuleClass@@QAE@HW4ModuleType@EModuleType@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@11HHH@Z
+    //    = ShipModuleClass(int, ModuleType, std::string, std::string, std::string, int, int, int)
+    // wt-3 R7: 8-arg ctor; DataLoader.cpp:10698 call site already updated.
+    ShipModuleClass(int param_1, ModuleType param_2, std::string param_3, std::string param_4, std::string param_5, int param_6, int param_7, int param_8);
     static ModuleSlotType getSlotTypeForModuleType(ModuleType param_1);
     ModuleConfiguration * getRandomConfigurationOfType(int param_1);
     ShipModuleClass() {}

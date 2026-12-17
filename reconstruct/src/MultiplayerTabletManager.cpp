@@ -17,15 +17,15 @@ void MultiplayerTabletManager::render(TabletScreenType param_1)
     pMVar1 = (*(MultiplayerTabletManager **)&this->text);
   }
   *(byte *)(pMVar1) = 0;
-  if (param_1._unknown_layout == 4) {
+  if (param_1 == 4) {
     renderStatus();
     return;
   }
-  if (param_1._unknown_layout == 5) {
+  if (param_1 == 5) {
     renderScenario();
     return;
   }
-  if (param_1._unknown_layout == 6) {
+  if (param_1 == 6) {
     this->lineCount = this->lineCount + 1;
     ghidra::str::append((std::string *)&this->text,"chat",4);
   }

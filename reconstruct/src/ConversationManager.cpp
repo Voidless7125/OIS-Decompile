@@ -272,8 +272,10 @@ ConversationOption * ConversationManager::addConversationOption(std::string hg_p
             // [seh] local_8._0_1_ = 2;
             ghidra::str::ctor
                       ((std::string *)&stack0xffffffbc,(std::string *)&stack0x00000028);
+            // PDB: ConversationOption(int, int, std::string, int); disasm 0x438b03 pushes
+            // p3=[ebp+0x28], p2=[ebp+0x24], p4 string, p5=[ebp+0x44] (wt-10 M3b2-2).
             local_14 = (AnimationFrames *)
-                       new ((void *)(pCVar7)) ConversationOption(in_stack_00000024, iVar5, (void *)&stack0xffffffbc);
+                       new ((void *)(pCVar7)) ConversationOption(hg_pdb_p3, hg_pdb_p2, hg_pdb_p4, hg_pdb_p5);
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
             ppAVar3 = *(AnimationFrames ***)(iVar2 + 100);
             if (*(AnimationFrames ***)(iVar2 + 0x68) == ppAVar3) {

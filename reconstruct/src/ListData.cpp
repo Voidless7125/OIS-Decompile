@@ -4,77 +4,26 @@
 #include "ois/ghidra_lib_stubs.hpp"
 
 
-// Ghidra: ListData * __thiscall ListData::ListData(ListData *this,undefined4 param_1,void *param_3)
-ListData::ListData(undefined4 param_1, void * param_3)
-
+// PDB: ??0ListData@@QAE@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0UColor3B@cocos2d@@H_N@Z
+//    = ListData::ListData(int, std::string, int, std::string, cocos2d::Color3B, int, bool)  (0x43b770)
+// Decompile C/ois.exe/game/ListData.c:4-6 header comment, :23-46 body.  The by-value std::string
+// args are param_2/param_4; Color3B param_5 contributes the word at +0x58 and 3rd byte at +0x5a
+// (Ghidra uStack0000003c/LStack0000003e); the trailing temp-string cleanup block disappears.
+ListData::ListData(int param_1, std::string param_2, int param_3, std::string param_4, cocos2d::Color3B param_5, int param_6, bool param_7)
 {
-  char stack0x00000024[1] = {0};  // [pseudo] address of an unnamed stack slot
-  void *pvVar1;
-  nothrow_t *pnVar2;
-  undefined4 in_stack_00000018;
-  uint in_stack_0000001c;
-  undefined4 in_stack_00000020;
-  void *in_stack_00000024;
-  uint in_stack_00000038;
-  undefined2 uStack0000003c;
-  undefined1 LStack0000003e;
-  undefined4 in_stack_00000040;
-  undefined1 in_stack_00000044;
-  // [seh] void *local_10;
-  // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
-  
-  // [seh] puStack_c = &DAT_005b5121;
-  // [seh] local_10 = ExceptionList;
-  // [seh] ExceptionList = &local_10;
-  // [seh] local_8 = 1;
   this->id = param_1;
-  ghidra::str::ctor((std::string *)&this->text,(std::string *)&param_3);
-  // [seh] local_8._0_1_ = 2;
-  this->field_0x1c = in_stack_00000020;
-  ghidra::str::ctor
-            ((std::string *)&this->field_0x20,(std::string *)&stack0x00000024);
+  ghidra::str::ctor(&this->text, &param_2);
+  this->field_0x1c = param_3;
+  ghidra::str::ctor(&this->field_0x20, &param_4);
   (*(undefined4 *)((char *)&this->field_0x38 + 0x10)) = 0;
   (*(undefined4 *)((char *)&this->field_0x38 + 0x14)) = 0xf;
   (*(char *)&this->field_0x38) = (byte)0x0;
-  // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-  this->field_0x50 = in_stack_00000040;
-  this->field_0x58 = uStack0000003c;
+  this->field_0x50 = param_6;
+  this->field_0x58 = *(undefined2 *)&param_5;
   (*(undefined1 **)&this->field_0x54) = &DAT_bf800000;
-  this->field_0x5a = LStack0000003e;
+  this->field_0x5a = *(undefined1 *)((char *)&param_5 + 2);
   new ((Color3B *)&this->color) cocos2d::Color3B();
-  this->field_0x5e = in_stack_00000044;
-  if (0xf < in_stack_0000001c) {
-    pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
-    pvVar1 = param_3;
-    if ((nothrow_t *)0xfff < pnVar2) {
-      pvVar1 = *(void **)((int)param_3 + -4);
-      pnVar2 = (nothrow_t *)(in_stack_0000001c + 0x24);
-      if (0x1f < (uint)((int)param_3 + (-4 - (int)pvVar1))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar1,pnVar2);
-  }
-  in_stack_00000018 = 0;
-  in_stack_0000001c = 0xf;
-  param_3 = (void *)((uint)param_3 & 0xffffff00);
-  if (0xf < in_stack_00000038) {
-    pnVar2 = (nothrow_t *)(in_stack_00000038 + 1);
-    pvVar1 = in_stack_00000024;
-    if ((nothrow_t *)0xfff < pnVar2) {
-      pvVar1 = *(void **)((int)in_stack_00000024 + -4);
-      pnVar2 = (nothrow_t *)(in_stack_00000038 + 0x24);
-      if (0x1f < (uint)((int)in_stack_00000024 + (-4 - (int)pvVar1))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar1,pnVar2);
-  }
-  // [seh] ExceptionList = local_10;
-  return;
+  this->field_0x5e = (undefined1)param_7;
 }
 
 

@@ -4,8 +4,9 @@
 #include "ois/ghidra_lib_stubs.hpp"
 
 
-// Ghidra: void __thiscall Bounty::describeThreeLines(Bounty *this)
-void Bounty::describeThreeLines()
+// PDB: ?describeThreeLines@Bounty@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ (0x4821f0)
+//    = std::string __thiscall Bounty::describeThreeLines()  (by-value sret return)
+std::string Bounty::describeThreeLines()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -16,7 +17,8 @@ void Bounty::describeThreeLines()
   nothrow_t *pnVar5;
   int *piVar6;
   int *piVar7;
-  std::string *in_stack_00000004;
+  std::string result;
+  std::string *in_stack_00000004 = &result;
   void *local_30 [5];
   uint local_1c;
   uint local_18;
@@ -38,9 +40,7 @@ void Bounty::describeThreeLines()
   }
   piVar6 = (int *)0x0;
 LAB_0048224f:
-  *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
-  *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
-  *in_stack_00000004 = (std::string)0x0;
+  ghidra::str::assign(in_stack_00000004,"",0);
   // [seh] local_8 = 0;
   pcVar1 = (char *)strUsingArgs((char *)local_30,"`$Bounty\n",local_18);
   // [seh] local_8 = 1;
@@ -110,5 +110,5 @@ LAB_0048224f:
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_18 ^ (uint)&stack0xfffffffc);
-  return;
+  return result;
 }
