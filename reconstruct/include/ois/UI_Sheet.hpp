@@ -86,10 +86,6 @@ public:
     void mouseMove(float param_2, float param_3);
     void mouseUp(float param_2, float param_3);
     bool keyUp(KeyCode param_1);
-    // Called unqualified from UI_Sheet's own members but never declared in the
-    // Ghidra export (the calls come from an inlined sibling method).
-    void populateListData(undefined4 param_1, undefined4 param_2);
-    bool checkListDataChanged(undefined4 param_1, undefined4 param_2);
     UI_Sheet() {}
 
 };
