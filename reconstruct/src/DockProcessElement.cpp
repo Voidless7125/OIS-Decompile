@@ -13,9 +13,9 @@ DockProcessElement::~DockProcessElement()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  uVar1 = *(uint *)((char *)this + 0x20);
+  uVar1 = (*(uint *)((char *)&this->text + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0xc);
+    pvVar2 = (*(void **)&this->text);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -28,8 +28,8 @@ DockProcessElement::~DockProcessElement()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined4 *)((char *)this + 0x20) = 0xf;
-  ((char *)this)[0xc] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->text + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->text + 0x14)) = 0xf;
+  (*(char *)&this->text) = (byte)0x0;
   return;
 }

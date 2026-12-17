@@ -7,4 +7,13 @@
 class IllegalGood {
 public:
     IllegalGood();
+
+    // M2 batch 8 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/IllegalGood.c
+    // (ctor :9-13), operator_new(0x1c) at DataLoader.c:2807 and fill :2810-2820.
+    // sizeof == 0x1c; no base class, no vtable.  Map: .agent/illegalgood_offsets.md.
+    std::string goodName;                      // +0x000  std::string (size +0x10, cap +0x14) good short name: SSO-empty in ctor (IllegalGood.c:9-11), assigned the first split token of the 'illegalgood' data line (DataLoader.c:2810)
+    Requirement * requirement;                 // +0x018  Requirement* pointer (optional): zeroed by ctor (IllegalGood.c:12); when the line has >1 token, an operator_new(0x40) Requirement is constructed and stored here (DataLoader.c:2813-2820)
 };
+
+static_assert(sizeof(IllegalGood) == 0x1c,
+              "IllegalGood layout - see .agent/illegalgood_layout.py");

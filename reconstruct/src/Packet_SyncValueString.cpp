@@ -13,9 +13,9 @@ Packet_SyncValueString::~Packet_SyncValueString()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  uVar1 = *(uint *)((char *)this + 0x19);
+  uVar1 = (*(uint *)((char *)&this->value + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 5);
+    pvVar2 = (*(void **)&this->value);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -28,8 +28,8 @@ Packet_SyncValueString::~Packet_SyncValueString()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x15) = 0;
-  *(undefined4 *)((char *)this + 0x19) = 0xf;
-  ((char *)this)[5] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->value + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->value + 0x14)) = 0xf;
+  (*(char *)&this->value) = (byte)0x0;
   return;
 }

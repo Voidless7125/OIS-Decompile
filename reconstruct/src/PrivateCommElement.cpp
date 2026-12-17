@@ -13,11 +13,11 @@ PrivateCommElement::~PrivateCommElement()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0x2c));
-  ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0x20));
-  uVar1 = *(uint *)((char *)this + 0x1c);
+  ghidra::lib::vector___Tidy((ghidra::vector *)&this->optionsBegin);
+  ghidra::lib::vector___Tidy((ghidra::vector *)&this->extraListBegin);
+  uVar1 = (*(uint *)((char *)&this->text + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 8);
+    pvVar2 = (*(void **)&this->text);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -30,8 +30,8 @@ PrivateCommElement::~PrivateCommElement()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0xf;
-  ((char *)this)[8] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->text + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->text + 0x14)) = 0xf;
+  (*(char *)&this->text) = (byte)0x0;
   return;
 }
