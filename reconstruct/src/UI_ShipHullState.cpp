@@ -69,7 +69,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     this_00 = ShipData::currentlyBoardedShip;
     if (this->ownedShip != (byte)0x0) {
-      this_00 = *(Ship **)(g_gameData + 0xd0);
+      this_00 = *(Ship **)((char *)g_gameData + 0xd0);
     }
     if (this_00 != (Ship *)0x0) {
       do {
@@ -188,7 +188,7 @@ void UI_ShipHullState::render()
   (**(code **)(*(int *)this + 0x290))();
   this_00 = ShipData::currentlyBoardedShip;
   if (this->ownedShip != (byte)0x0) {
-    this_00 = *(Ship **)(g_gameData + 0xd0);
+    this_00 = *(Ship **)((char *)g_gameData + 0xd0);
   }
   if (this_00 == (Ship *)0x0) goto LAB_0058c726;
   local_60 = 0;
@@ -423,7 +423,7 @@ bool UI_ShipHullState::checkState(float param_1)
   // [seh] ExceptionList = &local_10;
   this_00 = ShipData::currentlyBoardedShip;
   if (this->ownedShip != (byte)0x0) {
-    this_00 = *(Ship **)(g_gameData + 0xd0);
+    this_00 = *(Ship **)((char *)g_gameData + 0xd0);
   }
   local_14 = pcVar3;
   if (this_00 != (Ship *)0x0) {
@@ -528,7 +528,7 @@ void UI_ShipHullState::specialDataCheckFunction(float param_1)
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     this_00 = ShipData::currentlyBoardedShip;
     if (this->ownedShip != (byte)0x0) {
-      this_00 = *(Ship **)(g_gameData + 0xd0);
+      this_00 = *(Ship **)((char *)g_gameData + 0xd0);
     }
     if (this_00 != (Ship *)0x0) {
       HVar5 = 0;
