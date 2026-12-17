@@ -48,8 +48,8 @@ void NameManager::loadNames()
     iVar5 = local_24;
     do {
       if (*(int *)(iVar9 + 0x10 + iVar5) != 0) {
-        pbVar1 = *(std::string **)((char *)this + 4);
-        if (*(std::string **)((char *)this + 8) == pbVar1) {
+        pbVar1 = (*(std::string **)((char *)&this->freighterNames + 0x4));
+        if ((*(std::string **)((char *)&this->freighterNames + 0x8)) == pbVar1) {
           uStack_50 = 0x4a4d27;
           ghidra::lib::vector___Emplace_reallocate
                     ((ghidra::vector *)this,(std::string *)pbVar1,(std::string *)(iVar9 + iVar5));
@@ -57,7 +57,7 @@ void NameManager::loadNames()
         }
         else {
           ghidra::str::ctor(pbVar1,(std::string *)(iVar9 + iVar5));
-          *(int *)((char *)this + 4) = *(int *)((char *)this + 4) + 0x18;
+          (*(int *)((char *)&this->freighterNames + 0x4)) = (*(int *)((char *)&this->freighterNames + 0x4)) + 0x18;
           iVar5 = local_24;
         }
       }
@@ -85,17 +85,17 @@ void NameManager::loadNames()
     iVar5 = local_24;
     do {
       if (*(int *)(iVar9 + 0x10 + iVar5) != 0) {
-        pbVar1 = *(std::string **)((char *)this + 0x1c);
-        if (*(std::string **)((char *)this + 0x20) == pbVar1) {
+        pbVar1 = (*(std::string **)((char *)&this->pirateNames + 0x4));
+        if ((*(std::string **)((char *)&this->pirateNames + 0x8)) == pbVar1) {
           uStack_50 = 0x4a4dfc;
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)((char *)this + 0x18),(std::string *)pbVar1,
+                    ((ghidra::vector *)&this->pirateNames,(std::string *)pbVar1,
                      (std::string *)(iVar9 + iVar5));
           iVar5 = local_24;
         }
         else {
           ghidra::str::ctor(pbVar1,(std::string *)(iVar9 + iVar5));
-          *(int *)((char *)this + 0x1c) = *(int *)((char *)this + 0x1c) + 0x18;
+          (*(int *)((char *)&this->pirateNames + 0x4)) = (*(int *)((char *)&this->pirateNames + 0x4)) + 0x18;
           iVar5 = local_24;
         }
       }
@@ -122,16 +122,16 @@ void NameManager::loadNames()
   if ((local_20 - local_24) / 0x18 + iVar5 != iVar5) {
     iVar5 = 0;
     do {
-      pbVar1 = *(std::string **)((char *)this + 0x34);
-      if (*(std::string **)((char *)this + 0x38) == pbVar1) {
+      pbVar1 = (*(std::string **)((char *)&this->policeNames + 0x4));
+      if ((*(std::string **)((char *)&this->policeNames + 0x8)) == pbVar1) {
         uStack_50 = 0x4a4ed1;
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)((char *)this + 0x30),(std::string *)pbVar1,
+                  ((ghidra::vector *)&this->policeNames,(std::string *)pbVar1,
                    (std::string *)(iVar5 + local_24));
       }
       else {
         ghidra::str::ctor(pbVar1,(std::string *)(iVar5 + local_24));
-        *(int *)((char *)this + 0x34) = *(int *)((char *)this + 0x34) + 0x18;
+        (*(int *)((char *)&this->policeNames + 0x4)) = (*(int *)((char *)&this->policeNames + 0x4)) + 0x18;
       }
       iVar5 = iVar5 + 0x18;
       local_14 = local_14 + 1;
@@ -157,16 +157,16 @@ void NameManager::loadNames()
   if ((local_20 - local_24) / 0x18 + iVar5 != iVar5) {
     iVar5 = 0;
     do {
-      pbVar1 = *(std::string **)(pNVar6 + 0x4c);
-      if (*(std::string **)(pNVar6 + 0x50) == pbVar1) {
+      pbVar1 = (*(std::string **)((char *)&pNVar6->militaryNames + 0x4));
+      if ((*(std::string **)((char *)&pNVar6->militaryNames + 0x8)) == pbVar1) {
         uStack_50 = 0x4a4fa6;
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)(pNVar6 + 0x48),(std::string *)pbVar1,
+                  ((ghidra::vector *)&pNVar6->militaryNames,(std::string *)pbVar1,
                    (std::string *)(local_24 + iVar5));
       }
       else {
         ghidra::str::ctor(pbVar1,(std::string *)(local_24 + iVar5));
-        *(int *)(pNVar6 + 0x4c) = *(int *)(pNVar6 + 0x4c) + 0x18;
+        (*(int *)((char *)&pNVar6->militaryNames + 0x4)) = (*(int *)((char *)&pNVar6->militaryNames + 0x4)) + 0x18;
       }
       iVar5 = iVar5 + 0x18;
       local_14 = local_14 + 1;
@@ -196,16 +196,16 @@ void NameManager::loadNames()
       uStack_50 = 0x4a507b;
       bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
       if (!bVar2) {
-        pbVar1 = *(std::string **)(pNVar7 + 0x7c);
-        if (*(std::string **)(pNVar7 + 0x80) == pbVar1) {
+        pbVar1 = (*(std::string **)((char *)&pNVar7->buyableNames + 0x4));
+        if ((*(std::string **)((char *)&pNVar7->buyableNames + 0x8)) == pbVar1) {
           uStack_50 = 0x4a50a4;
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(pNVar7 + 0x78),(std::string *)pbVar1,pbVar8);
+                    ((ghidra::vector *)&pNVar7->buyableNames,(std::string *)pbVar1,pbVar8);
           iVar5 = local_24;
         }
         else {
           ghidra::str::ctor(pbVar1,pbVar8);
-          *(int *)(pNVar7 + 0x7c) = *(int *)(pNVar7 + 0x7c) + 0x18;
+          (*(int *)((char *)&pNVar7->buyableNames + 0x4)) = (*(int *)((char *)&pNVar7->buyableNames + 0x4)) + 0x18;
           iVar5 = local_24;
         }
       }
@@ -263,11 +263,11 @@ void NameManager::generateFreighterName()
   local_14 = 0;
   local_24 = pcVar6;
   do {
-    iVar1 = *(int *)((char *)this + 4);
-    iVar2 = *(int *)this;
+    iVar1 = (*(int *)((char *)&this->freighterNames + 0x4));
+    iVar2 = (*(int *)&this->freighterNames);
     iVar7 = rand();
     uVar10 = iVar7 % ((iVar1 - iVar2) / 0x18);
-    if (((int)uVar10 < 0) || ((uint)((*(int *)((char *)this + 4) - *(int *)this) / 0x18) <= uVar10)) {
+    if (((int)uVar10 < 0) || ((uint)(((*(int *)((char *)&this->freighterNames + 0x4)) - (*(int *)&this->freighterNames)) / 0x18) <= uVar10)) {
       local_30 = 0;
       uStack_2c = 0xf;
       local_40 = (char ***)((uint)local_40 & 0xffffff00);
@@ -275,7 +275,7 @@ void NameManager::generateFreighterName()
     }
     else {
       ghidra::str::ctor
-                ((std::string *)&local_40,(std::string *)(*(int *)this + uVar10 * 0x18));
+                ((std::string *)&local_40,(std::string *)((*(int *)&this->freighterNames) + uVar10 * 0x18));
     }
     if (in_stack_00000004 == (word *)&local_40) {
       if (0xf < uStack_2c) {
@@ -302,7 +302,7 @@ void NameManager::generateFreighterName()
               ((std::string *)&local_40,(std::string *)in_stack_00000004);
     pppcVar4 = local_40;
     uVar11 = 0;
-    uVar10 = (*(int *)((char *)this + 0x10) - *(int *)((char *)this + 0xc)) / 0x18;
+    uVar10 = ((*(int *)((char *)&this->usedFreighterNames + 0x4)) - (*(int *)&this->usedFreighterNames)) / 0x18;
     if (uVar10 != 0) {
       do {
         ppppcVar8 = &local_40;
@@ -342,15 +342,15 @@ LAB_004a5338:
     bVar3 = true;
 LAB_004a5326:
     if (bVar3) {
-      this_00 = *(std::string **)((char *)this + 0x10);
-      if (*(std::string **)((char *)this + 0x14) == this_00) {
+      this_00 = (*(std::string **)((char *)&this->usedFreighterNames + 0x4));
+      if ((*(std::string **)((char *)&this->usedFreighterNames + 0x8)) == this_00) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)((char *)this + 0xc),(std::string *)this_00,
+                  ((ghidra::vector *)&this->usedFreighterNames,(std::string *)this_00,
                    (std::string *)in_stack_00000004);
       }
       else {
         ghidra::str::ctor(this_00,(std::string *)in_stack_00000004);
-        *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 0x18;
+        (*(int *)((char *)&this->usedFreighterNames + 0x4)) = (*(int *)((char *)&this->usedFreighterNames + 0x4)) + 0x18;
       }
       // [seh] ExceptionList = local_1c;
       // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
@@ -404,12 +404,12 @@ void NameManager::generatePirateName()
   local_14 = pcVar6;
   do {
     if (99 < local_40) break;
-    iVar1 = *(int *)((char *)this + 0x1c);
-    iVar2 = *(int *)((char *)this + 0x18);
+    iVar1 = (*(int *)((char *)&this->pirateNames + 0x4));
+    iVar2 = (*(int *)&this->pirateNames);
     iVar7 = rand();
     uVar10 = iVar7 % ((iVar1 - iVar2) / 0x18);
     if (((int)uVar10 < 0) ||
-       ((uint)((*(int *)((char *)this + 0x1c) - *(int *)((char *)this + 0x18)) / 0x18) <= uVar10)) {
+       ((uint)(((*(int *)((char *)&this->pirateNames + 0x4)) - (*(int *)&this->pirateNames)) / 0x18) <= uVar10)) {
       local_1c = 0;
       uStack_18 = 0xf;
       local_2c = (char ***)((uint)local_2c & 0xffffff00);
@@ -418,7 +418,7 @@ void NameManager::generatePirateName()
     else {
       ghidra::str::ctor
                 ((std::string *)&local_2c,
-                 (std::string *)(*(int *)((char *)this + 0x18) + uVar10 * 0x18));
+                 (std::string *)((*(int *)&this->pirateNames) + uVar10 * 0x18));
     }
     if (in_stack_00000004 == (word *)&local_2c) {
       if (0xf < uStack_18) {
@@ -445,7 +445,7 @@ void NameManager::generatePirateName()
               ((std::string *)&local_2c,(std::string *)in_stack_00000004);
     pppcVar3 = local_2c;
     uVar11 = 0;
-    uVar10 = (*(int *)((char *)this + 0x28) - *(int *)((char *)this + 0x24)) / 0x18;
+    uVar10 = ((*(int *)((char *)&this->usedPirateNames + 0x4)) - (*(int *)&this->usedPirateNames)) / 0x18;
     if (uVar10 != 0) {
       do {
         ppppcVar8 = &local_2c;
@@ -488,15 +488,15 @@ LAB_004a5581:
   } while (!bVar5);
   bVar5 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar6,unaff_EDI);
   if (!bVar5) {
-    this_00 = *(std::string **)((char *)this + 0x28);
-    if (*(std::string **)((char *)this + 0x2c) == this_00) {
+    this_00 = (*(std::string **)((char *)&this->usedPirateNames + 0x4));
+    if ((*(std::string **)((char *)&this->usedPirateNames + 0x8)) == this_00) {
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)((char *)this + 0x24),(std::string *)this_00,
+                ((ghidra::vector *)&this->usedPirateNames,(std::string *)this_00,
                  (std::string *)in_stack_00000004);
     }
     else {
       ghidra::str::ctor(this_00,(std::string *)in_stack_00000004);
-      *(int *)((char *)this + 0x28) = *(int *)((char *)this + 0x28) + 0x18;
+      (*(int *)((char *)&this->usedPirateNames + 0x4)) = (*(int *)((char *)&this->usedPirateNames + 0x4)) + 0x18;
     }
   }
   // [seh] ExceptionList = local_10;
@@ -549,12 +549,12 @@ void NameManager::generatePoliceName()
   local_14 = 0;
   local_24 = pcVar6;
   do {
-    iVar1 = *(int *)((char *)this + 0x34);
-    iVar2 = *(int *)((char *)this + 0x30);
+    iVar1 = (*(int *)((char *)&this->policeNames + 0x4));
+    iVar2 = (*(int *)&this->policeNames);
     iVar7 = rand();
     uVar10 = iVar7 % ((iVar1 - iVar2) / 0x18);
     if (((int)uVar10 < 0) ||
-       ((uint)((*(int *)((char *)this + 0x34) - *(int *)((char *)this + 0x30)) / 0x18) <= uVar10)) {
+       ((uint)(((*(int *)((char *)&this->policeNames + 0x4)) - (*(int *)&this->policeNames)) / 0x18) <= uVar10)) {
       local_30 = 0;
       uStack_2c = 0xf;
       local_40 = (char ***)((uint)local_40 & 0xffffff00);
@@ -563,7 +563,7 @@ void NameManager::generatePoliceName()
     else {
       ghidra::str::ctor
                 ((std::string *)&local_40,
-                 (std::string *)(*(int *)((char *)this + 0x30) + uVar10 * 0x18));
+                 (std::string *)((*(int *)&this->policeNames) + uVar10 * 0x18));
     }
     if (in_stack_00000004 == (word *)&local_40) {
       if (0xf < uStack_2c) {
@@ -590,7 +590,7 @@ void NameManager::generatePoliceName()
               ((std::string *)&local_40,(std::string *)in_stack_00000004);
     pppcVar4 = local_40;
     uVar11 = 0;
-    uVar10 = (*(int *)((char *)this + 0x10) - *(int *)((char *)this + 0xc)) / 0x18;
+    uVar10 = ((*(int *)((char *)&this->usedFreighterNames + 0x4)) - (*(int *)&this->usedFreighterNames)) / 0x18;
     if (uVar10 != 0) {
       do {
         ppppcVar8 = &local_40;
@@ -630,15 +630,15 @@ LAB_004a588b:
     bVar3 = true;
 LAB_004a5879:
     if (bVar3) {
-      this_00 = *(std::string **)((char *)this + 0x40);
-      if (*(std::string **)((char *)this + 0x44) == this_00) {
+      this_00 = (*(std::string **)((char *)&this->usedPoliceNames + 0x4));
+      if ((*(std::string **)((char *)&this->usedPoliceNames + 0x8)) == this_00) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)((char *)this + 0x3c),(std::string *)this_00,
+                  ((ghidra::vector *)&this->usedPoliceNames,(std::string *)this_00,
                    (std::string *)in_stack_00000004);
       }
       else {
         ghidra::str::ctor(this_00,(std::string *)in_stack_00000004);
-        *(int *)((char *)this + 0x40) = *(int *)((char *)this + 0x40) + 0x18;
+        (*(int *)((char *)&this->usedPoliceNames + 0x4)) = (*(int *)((char *)&this->usedPoliceNames + 0x4)) + 0x18;
       }
       // [seh] ExceptionList = local_1c;
       // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
@@ -820,12 +820,12 @@ void NameManager::generateBuyableName()
   iVar9 = 0;
   local_24 = pcVar6;
   do {
-    iVar1 = *(int *)((char *)this + 0x7c);
-    iVar2 = *(int *)((char *)this + 0x78);
+    iVar1 = (*(int *)((char *)&this->buyableNames + 0x4));
+    iVar2 = (*(int *)&this->buyableNames);
     iVar7 = rand();
     uVar11 = iVar7 % ((iVar1 - iVar2) / 0x18);
     if (((int)uVar11 < 0) ||
-       ((uint)((*(int *)((char *)this + 0x7c) - *(int *)((char *)this + 0x78)) / 0x18) <= uVar11)) {
+       ((uint)(((*(int *)((char *)&this->buyableNames + 0x4)) - (*(int *)&this->buyableNames)) / 0x18) <= uVar11)) {
       local_30 = 0;
       uStack_2c = 0xf;
       local_40 = (char ***)((uint)local_40 & 0xffffff00);
@@ -834,7 +834,7 @@ void NameManager::generateBuyableName()
     else {
       ghidra::str::ctor
                 ((std::string *)&local_40,
-                 (std::string *)(*(int *)((char *)this + 0x78) + uVar11 * 0x18));
+                 (std::string *)((*(int *)&this->buyableNames) + uVar11 * 0x18));
     }
     if (in_stack_00000004 == (word *)&local_40) {
       if (0xf < uStack_2c) {
@@ -862,7 +862,7 @@ void NameManager::generateBuyableName()
                 ((std::string *)&local_40,(std::string *)in_stack_00000004);
       pppcVar4 = local_40;
       uVar12 = 0;
-      uVar11 = (*(int *)((char *)this + 0x88) - *(int *)((char *)this + 0x84)) / 0x18;
+      uVar11 = ((*(int *)((char *)&this->usedBuyableNames + 0x4)) - (*(int *)&this->usedBuyableNames)) / 0x18;
       if (uVar11 != 0) {
         do {
           ppppcVar8 = &local_40;
@@ -904,15 +904,15 @@ LAB_004a5f61:
 LAB_004a5f4f:
     iVar9 = iVar9 + 1;
     if (bVar3) {
-      this_00 = *(std::string **)((char *)this + 0x88);
-      if (*(std::string **)((char *)this + 0x8c) == this_00) {
+      this_00 = (*(std::string **)((char *)&this->usedBuyableNames + 0x4));
+      if ((*(std::string **)((char *)&this->usedBuyableNames + 0x8)) == this_00) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)((char *)this + 0x84),(std::string *)this_00,
+                  ((ghidra::vector *)&this->usedBuyableNames,(std::string *)this_00,
                    (std::string *)in_stack_00000004);
       }
       else {
         ghidra::str::ctor(this_00,(std::string *)in_stack_00000004);
-        *(int *)((char *)this + 0x88) = *(int *)((char *)this + 0x88) + 0x18;
+        (*(int *)((char *)&this->usedBuyableNames + 0x4)) = (*(int *)((char *)&this->usedBuyableNames + 0x4)) + 0x18;
       }
       // [seh] ExceptionList = local_1c;
       // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
@@ -945,15 +945,15 @@ void NameManager::addRego(std::string hg_pdb_p0)
   ghidra::str::ctor(abStack_34,(std::string *)&param_2);
   bVar1 = regoExists(this);
   if (!bVar1) {
-    this_00 = *(std::string **)((char *)this + 0x94);
-    if (*(std::string **)((char *)this + 0x98) == this_00) {
+    this_00 = (*(std::string **)((char *)&this->regos + 0x4));
+    if ((*(std::string **)((char *)&this->regos + 0x8)) == this_00) {
       uStack_28 = 0x4a6034;
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)((char *)this + 0x90),(std::string *)this_00,(std::string *)&param_2);
+                ((ghidra::vector *)&this->regos,(std::string *)this_00,(std::string *)&param_2);
     }
     else {
       ghidra::str::ctor(this_00,(std::string *)&param_2);
-      *(int *)((char *)this + 0x94) = *(int *)((char *)this + 0x94) + 0x18;
+      (*(int *)((char *)&this->regos + 0x4)) = (*(int *)((char *)&this->regos + 0x4)) + 0x18;
     }
   }
   if (0xf < in_stack_00000018) {
@@ -1282,7 +1282,7 @@ bool NameManager::regoExists(char * param_2)
   bool local_5;
   
   pcVar2 = param_2;
-  uVar1 = (*(int *)((char *)this + 0x94) - *(int *)((char *)this + 0x90)) / 0x18;
+  uVar1 = ((*(int *)((char *)&this->regos + 0x4)) - (*(int *)&this->regos)) / 0x18;
   uVar6 = 0;
   if (uVar1 != 0) {
     do {
