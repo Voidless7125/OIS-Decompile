@@ -477,9 +477,9 @@ void ShipBehaviour::configureShipDesires()
           // [seh] local_8 = 0xffffffff;
           ghidra::lib::vector__push_back((ghidra::vector *)this_00,(UIText **)&local_14);
           uVar9 = 0;
-          iVar6 = *(int *)(g_gameData + 0x9c);
+          iVar6 = *(int *)((char *)g_gameData + 0x9c);
           pGVar8 = g_gameData;
-          if (*(int *)(g_gameData + 0xa0) - iVar6 >> 2 == 0) {
+          if (*(int *)((char *)g_gameData + 0xa0) - iVar6 >> 2 == 0) {
             // [seh] ExceptionList = local_10;
             return;
           }
@@ -827,7 +827,7 @@ void ShipBehaviour::runLogic(float param_1)
   // [seh] puStack_c = &DAT_005bf7b0;
   // [seh] local_10 = ExceptionList;
   // [cookie] fVar6 = (float)(___security_cookie ^ (uint)&stack0xfffffffc);
-  if ((*(int *)(g_gameData + 0xd0) == 0) && (((byte *)g_gameLogic)[0x70] == (byte)0x0)) {
+  if ((*(int *)((char *)g_gameData + 0xd0) == 0) && (((byte *)g_gameLogic)[0x70] == (byte)0x0)) {
     return;
   }
   iVar8 = (*(int *)&this->desiresEnd);
@@ -999,7 +999,7 @@ LAB_00503bb2:
           pbVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->flagMapHead,(std::string *)pbVar1);
           *pbVar11 = true;
           uStack_3c = 0x503d86;
-          (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000004);
+          (this_00)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)&DAT_00000004);
         }
       }
       ghidra::lib::_Tree_unchecked_const_iterator__operator_x2b_x2b
@@ -1899,8 +1899,8 @@ LAB_005051a1:
                     iVar6 != *(int *)((*(int *)&this_->owner) + 100) &&
                     (pppiVar1[0x38] == (int **)0x0)) &&
                    (bVar4 = (pSVar11)->isSpaceShip(), piVar17 = local_38, bVar4)))))) {
-                piVar18 = *(int **)(extraout_EDX * 0x6c + 0x22c + *(int *)(g_gameData + 0xcc));
-                piVar7 = *(int **)(extraout_EDX * 0x6c + 0x228 + *(int *)(g_gameData + 0xcc));
+                piVar18 = *(int **)(extraout_EDX * 0x6c + 0x22c + *(int *)((char *)g_gameData + 0xcc));
+                piVar7 = *(int **)(extraout_EDX * 0x6c + 0x228 + *(int *)((char *)g_gameData + 0xcc));
                 if (piVar7 != piVar18) {
                   do {
                     if (*piVar7 == iVar6) break;
@@ -1946,7 +1946,7 @@ LAB_005051a1:
             if (bVar4) goto LAB_00505531;
           }
           pGVar2 = g_gameData;
-          pSVar11 = *(Ship **)(g_gameData + 0xd0);
+          pSVar11 = *(Ship **)((char *)g_gameData + 0xd0);
           bVar4 = (this_->owner)->canCurrentlyDetect(pSVar11);
           if ((bVar4) && (this_->attackTarget != pSVar11)) {
             this_->field_0x120 = (byte)0x1;
