@@ -88,6 +88,7 @@ public:
     Widget();
     ~Widget();
     Widget(Widget * param_1);
+    Widget(Widget && param_1);
     void unpackExistFunction(std::string param_1);
     void unpackOptions(std::vector<std::string> param_1, int param_2);
     bool getOptionAsBool(std::string param_1);
