@@ -6,6 +6,31 @@
 
 class StackWalkerInternal {
 public:
+    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/StackWalkerInternal.c (ctor :6-29, Init :31-166,
+    // GetModuleListPSAPI, LoadModule, GetModuleInfo) and StackWalker.c:24-39
+    // (operator_delete(internal,0x44)).  sizeof(StackWalkerInternal) == 0x44,
+    // no vtable.  +0x00 owning StackWalker*, +0x04 HMODULE dbghelp.dll,
+    // +0x08 hProcess, +0x0c strdup'ed search path, +0x10..+0x40 the 13
+    // GetProcAddress-resolved dbghelp entry points (pointers kept as void *).
+    StackWalker * owner;                       // +0x000  owning StackWalker* (ctor param_1); Init calls owner->vtable +0x10 (OnDbgHelpErr) via **(int**)this on SymInitialize/SymGetSearchPath failures and owner vtable +0x04 (OnSymInit) at the end
+    void * dbgHelpModule;                      // +0x004  HMODULE of the loaded dbghelp.dll: LoadLibraryW('.local' path, ProgramFiles\Debugging Tools for Windows (x86)\dbghelp.dll, ...\dbghelp.dll) then plain 'dbghelp.dll'; all GetProcAddress calls use it; FreeLibrary+zero on failure
+    void * processHandle;                      // +0x008  hProcess (ctor param_2): passed to SymInitialize (+0x2c) and SymGetSearchPath (+0x40); passed as param_1 to GetModuleListPSAPI/LoadModule/GetModuleInfo/Sym calls
+    char * symSearchPath;                      // +0x00c  strdup()ed copy of the symbol search path argument when non-null; passed as UserSearchPath to SymInitialize
+    void * symCleanup;                         // +0x010  FARPROC SymCleanup resolved in Init; checked non-null in the all-pointers-present test before SymInitialize
+    void * symFunctionTableAccess64;           // +0x014  FARPROC SymFunctionTableAccess64 resolved in Init; checked non-null before SymInitialize; called by StackWalker ShowCallstack via internal vtable +0x38? (offset in this struct +0x14)
+    void * symGetLineFromAddr64;               // +0x018  FARPROC SymGetLineFromAddr64 resolved in Init; invoked as internal slot +0x18 in StackWalker::ShowCallstack (SymGetLineFromAddr64 call)
+    void * symGetModuleBase64;                 // +0x01c  FARPROC SymGetModuleBase64 resolved in Init; checked non-null before SymInitialize
+    void * symGetModuleInfo64;                 // +0x020  FARPROC SymGetModuleInfo64 resolved in Init; checked non-null in Init and called by GetModuleInfo for V3 (0x688) and V2 (0x248) IMAGEHLP_MODULE64 structs
+    void * symGetOptions;                      // +0x024  FARPROC SymGetOptions resolved in Init; called to read initial options before SymSetOptions(uVar7 | 0x210); checked non-null
+    void * symGetSymFromAddr64;                // +0x028  FARPROC SymGetSymFromAddr64 resolved in Init; checked non-null; called as internal slot +0x28 in StackWalker::ShowCallstack
+    void * symInitialize;                      // +0x02c  FARPROC SymInitialize resolved in Init; called with (processHandle, symSearchPath, 0) and must succeed else OnDbgHelpErr; checked non-null
+    void * symLoadModule64;                    // +0x030  FARPROC SymLoadModule64 resolved in Init; checked non-null before SymInitialize
+    void * symSetOptions;                      // +0x034  FARPROC SymSetOptions resolved in Init; called with SymGetOptions() | 0x210 and its return saved for OnSymInit; checked non-null
+    void * stackWalk64;                        // +0x038  FARPROC StackWalk64 resolved in Init; called as internal slot +0x38 in StackWalker::ShowCallstack (object walk loop); checked non-null
+    void * unDecorateSymbolName;               // +0x03c  FARPROC UnDecorateSymbolName resolved in Init; called as internal slot +0x3c in ShowCallstack (function/line symbol text); checked non-null
+    void * symGetSearchPath;                   // +0x040  FARPROC SymGetSearchPath resolved in Init; called to retrieve the effective search path (0x400 buffer) and report it via OnSymInit; checked non-null
+
     StackWalkerInternal(StackWalker * param_1, void * param_2);
     int Init(char * param_1);
     int GetModuleListPSAPI(void * param_1);
@@ -15,3 +40,8 @@ public:
     StackWalkerInternal() {}
 
 };
+
+// sizeof(StackWalkerInternal) == 0x44 -- see .agent/stackwalkerinternal_offsets.md;
+// each member is asserted in .agent/check_stackwalkerinternal_layout.cpp.
+static_assert(sizeof(StackWalkerInternal) == 0x44,
+              "StackWalkerInternal layout - see .agent/stackwalkerinternal_offsets.md");

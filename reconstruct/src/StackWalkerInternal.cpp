@@ -8,23 +8,23 @@
 StackWalkerInternal::StackWalkerInternal(StackWalker * param_1, void * param_2)
 
 {
-  *(StackWalker **)this = param_1;
-  *(void **)((char *)this + 8) = param_2;
-  *(undefined4 *)((char *)this + 4) = 0;
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0xc) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0;
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined4 *)((char *)this + 0x20) = 0;
-  *(undefined4 *)((char *)this + 0x24) = 0;
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0;
-  *(undefined4 *)((char *)this + 0x40) = 0;
+  this->owner = param_1;
+  this->processHandle = param_2;
+  (*(undefined4 *)&this->dbgHelpModule) = 0;
+  (*(undefined4 *)&this->symCleanup) = 0;
+  (*(undefined4 *)&this->symSearchPath) = 0;
+  (*(undefined4 *)&this->symFunctionTableAccess64) = 0;
+  (*(undefined4 *)&this->symGetLineFromAddr64) = 0;
+  (*(undefined4 *)&this->symGetModuleBase64) = 0;
+  (*(undefined4 *)&this->symGetModuleInfo64) = 0;
+  (*(undefined4 *)&this->symGetOptions) = 0;
+  (*(undefined4 *)&this->symGetSymFromAddr64) = 0;
+  (*(undefined4 *)&this->symInitialize) = 0;
+  (*(undefined4 *)&this->symLoadModule64) = 0;
+  (*(undefined4 *)&this->symSetOptions) = 0;
+  (*(undefined4 *)&this->stackWalk64) = 0;
+  (*(undefined4 *)&this->unDecorateSymbolName) = 0;
+  (*(undefined4 *)&this->symGetSearchPath) = 0;
   return;
 }
 
@@ -54,24 +54,24 @@ int StackWalkerInternal::Init(char * param_1)
   uStack_8 = 0x5950dd;
   // [cookie] local_c = ___security_cookie ^ (uint)&stack0xfffffffc;
   local_2814 = param_1;
-  if (*(int *)this != 0) {
+  if ((*(int *)&this->owner) != 0) {
     DVar1 = GetModuleFileNameW((HMODULE)0x0,local_2810,0x1000);
     if (DVar1 != 0) {
       wcscat_s(local_2810,0x1000,L".local");
       DVar1 = GetFileAttributesW(local_2810);
       param_1 = local_2814;
-      if ((DVar1 == 0xffffffff) && (*(int *)((char *)this + 4) == 0)) {
+      if ((DVar1 == 0xffffffff) && ((*(int *)&this->dbgHelpModule) == 0)) {
         DVar1 = GetEnvironmentVariableW(L"ProgramFiles",local_2810,0x1000);
         if (DVar1 != 0) {
           wcscat_s(local_2810,0x1000,L"\\Debugging Tools for Windows (x86)\\dbghelp.dll");
           DVar1 = GetFileAttributesW(local_2810);
           if (DVar1 != 0xffffffff) {
             pHVar2 = LoadLibraryW(local_2810);
-            *(HMODULE *)((char *)this + 4) = pHVar2;
+            (*(HMODULE *)&this->dbgHelpModule) = pHVar2;
           }
         }
         param_1 = local_2814;
-        if ((*(int *)((char *)this + 4) == 0) &&
+        if (((*(int *)&this->dbgHelpModule) == 0) &&
            (DVar1 = GetEnvironmentVariableW(L"ProgramFiles",local_2810,0x1000), param_1 = local_2814
            , DVar1 != 0)) {
           wcscat_s(local_2810,0x1000,L"\\Debugging Tools for Windows\\dbghelp.dll");
@@ -79,86 +79,86 @@ int StackWalkerInternal::Init(char * param_1)
           param_1 = local_2814;
           if (DVar1 != 0xffffffff) {
             pHVar2 = LoadLibraryW(local_2810);
-            *(HMODULE *)((char *)this + 4) = pHVar2;
+            (*(HMODULE *)&this->dbgHelpModule) = pHVar2;
             param_1 = local_2814;
           }
         }
       }
     }
-    pHVar2 = *(HMODULE *)((char *)this + 4);
+    pHVar2 = (*(HMODULE *)&this->dbgHelpModule);
     if (pHVar2 == (HMODULE)0x0) {
       pHVar2 = LoadLibraryW(L"dbghelp.dll");
-      *(HMODULE *)((char *)this + 4) = pHVar2;
+      (*(HMODULE *)&this->dbgHelpModule) = pHVar2;
       if (pHVar2 == (HMODULE)0x0) goto LAB_00595455;
     }
     pFVar3 = GetProcAddress(pHVar2,"SymInitialize");
-    *(FARPROC *)((char *)this + 0x2c) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"SymCleanup");
-    *(FARPROC *)((char *)this + 0x10) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"StackWalk64");
-    *(FARPROC *)((char *)this + 0x38) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"SymGetOptions");
-    *(FARPROC *)((char *)this + 0x24) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"SymSetOptions");
-    *(FARPROC *)((char *)this + 0x34) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"SymFunctionTableAccess64");
-    *(FARPROC *)((char *)this + 0x14) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"SymGetLineFromAddr64");
-    *(FARPROC *)((char *)this + 0x18) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"SymGetModuleBase64");
-    *(FARPROC *)((char *)this + 0x1c) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"SymGetModuleInfo64");
-    *(FARPROC *)((char *)this + 0x20) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"SymGetSymFromAddr64");
-    *(FARPROC *)((char *)this + 0x28) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"UnDecorateSymbolName");
-    *(FARPROC *)((char *)this + 0x3c) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"SymLoadModule64");
-    *(FARPROC *)((char *)this + 0x30) = pFVar3;
-    pFVar3 = GetProcAddress(*(HMODULE *)((char *)this + 4),"SymGetSearchPath");
-    *(FARPROC *)((char *)this + 0x40) = pFVar3;
-    if ((((((*(int *)((char *)this + 0x10) != 0) && (*(int *)((char *)this + 0x14) != 0)) &&
-          (*(int *)((char *)this + 0x1c) != 0)) &&
-         ((*(int *)((char *)this + 0x20) != 0 && (*(int *)((char *)this + 0x24) != 0)))) &&
-        ((*(int *)((char *)this + 0x28) != 0 &&
-         ((pcVar5 = *(code **)((char *)this + 0x2c), pcVar5 != (code *)0x0 && (*(int *)((char *)this + 0x34) != 0)))
-         ))) && ((*(int *)((char *)this + 0x38) != 0 &&
-                 ((*(int *)((char *)this + 0x3c) != 0 && (*(int *)((char *)this + 0x30) != 0)))))) {
+    (*(FARPROC *)&this->symInitialize) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"SymCleanup");
+    (*(FARPROC *)&this->symCleanup) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"StackWalk64");
+    (*(FARPROC *)&this->stackWalk64) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"SymGetOptions");
+    (*(FARPROC *)&this->symGetOptions) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"SymSetOptions");
+    (*(FARPROC *)&this->symSetOptions) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"SymFunctionTableAccess64");
+    (*(FARPROC *)&this->symFunctionTableAccess64) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"SymGetLineFromAddr64");
+    (*(FARPROC *)&this->symGetLineFromAddr64) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"SymGetModuleBase64");
+    (*(FARPROC *)&this->symGetModuleBase64) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"SymGetModuleInfo64");
+    (*(FARPROC *)&this->symGetModuleInfo64) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"SymGetSymFromAddr64");
+    (*(FARPROC *)&this->symGetSymFromAddr64) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"UnDecorateSymbolName");
+    (*(FARPROC *)&this->unDecorateSymbolName) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"SymLoadModule64");
+    (*(FARPROC *)&this->symLoadModule64) = pFVar3;
+    pFVar3 = GetProcAddress((*(HMODULE *)&this->dbgHelpModule),"SymGetSearchPath");
+    (*(FARPROC *)&this->symGetSearchPath) = pFVar3;
+    if (((((((*(int *)&this->symCleanup) != 0) && ((*(int *)&this->symFunctionTableAccess64) != 0)) &&
+          ((*(int *)&this->symGetModuleBase64) != 0)) &&
+         (((*(int *)&this->symGetModuleInfo64) != 0 && ((*(int *)&this->symGetOptions) != 0)))) &&
+        (((*(int *)&this->symGetSymFromAddr64) != 0 &&
+         ((pcVar5 = (*(code **)&this->symInitialize), pcVar5 != (code *)0x0 && ((*(int *)&this->symSetOptions) != 0)))
+         ))) && (((*(int *)&this->stackWalk64) != 0 &&
+                 (((*(int *)&this->unDecorateSymbolName) != 0 && ((*(int *)&this->symLoadModule64) != 0)))))) {
       if (param_1 != (char *)0x0) {
         pcVar4 = strdup(param_1);  // _strdup -> strdup
-        *(char **)((char *)this + 0xc) = pcVar4;
-        pcVar5 = *(code **)((char *)this + 0x2c);
+        this->symSearchPath = pcVar4;
+        pcVar5 = (*(code **)&this->symInitialize);
       }
-      iVar6 = (*pcVar5)(*(undefined4 *)((char *)this + 8),*(undefined4 *)((char *)this + 0xc),0);
+      iVar6 = (*pcVar5)((*(undefined4 *)&this->processHandle),(*(undefined4 *)&this->symSearchPath),0);
       if (iVar6 == 0) {
         uVar9 = 0;
         uVar8 = 0;
-        iVar6 = **(int **)this;
+        iVar6 = (*(int *)this->owner);
         DVar1 = GetLastError();
         (**(code **)(iVar6 + 0x10))("SymInitialize",DVar1,uVar8,uVar9);
       }
-      uVar7 = (**(code **)((char *)this + 0x24))();
-      local_2814 = (char *)(**(code **)((char *)this + 0x34))(uVar7 | 0x210);
+      uVar7 = (*(*(code **)&this->symGetOptions))();
+      local_2814 = (char *)(*(*(code **)&this->symSetOptions))(uVar7 | 0x210);
       memset(local_810,0,0x400);
-      if ((*(code **)((char *)this + 0x40) != (code *)0x0) &&
-         (iVar6 = (**(code **)((char *)this + 0x40))(*(undefined4 *)((char *)this + 8),local_810,0x400), iVar6 == 0)
+      if (((*(code **)&this->symGetSearchPath) != (code *)0x0) &&
+         (iVar6 = (*(*(code **)&this->symGetSearchPath))((*(undefined4 *)&this->processHandle),local_810,0x400), iVar6 == 0)
          ) {
         uVar9 = 0;
         uVar8 = 0;
-        iVar6 = **(int **)this;
+        iVar6 = (*(int *)this->owner);
         DVar1 = GetLastError();
         (**(code **)(iVar6 + 0x10))("SymGetSearchPath",DVar1,uVar8,uVar9);
       }
       memset(local_410,0,0x400);
       local_2818 = 0x400;
       GetUserNameA(local_410,&local_2818);
-      (**(code **)(**(int **)this + 4))(local_810,local_2814,local_410);
+      (**(code **)((*(int *)this->owner) + 4))(local_810,local_2814,local_410);
       // [cookie] iVar6 = __security_check_cookie(local_c ^ (uint)&stack0xfffffffc);
       return iVar6;
     }
-    FreeLibrary(*(HMODULE *)((char *)this + 4));
-    *(undefined4 *)((char *)this + 4) = 0;
-    *(undefined4 *)((char *)this + 0x10) = 0;
+    FreeLibrary((*(HMODULE *)&this->dbgHelpModule));
+    (*(undefined4 *)&this->dbgHelpModule) = 0;
+    (*(undefined4 *)&this->symCleanup) = 0;
   }
 LAB_00595455:
   // [cookie] iVar6 = __security_check_cookie(local_c ^ (uint)&stack0xfffffffc);
@@ -220,7 +220,7 @@ int StackWalkerInternal::GetModuleListPSAPI(void * param_1)
           uVar3 = (local_20)->LoadModule(param_1,pcVar1,local_10,CONCAT44(local_34,local_38 >> 0x1f),
                              unaff_EDI);
           if (uVar3 != 0) {
-            (**(code **)(**(int **)local_20 + 0x10))("LoadModule",uVar3,0,0);
+            (**(code **)((*(int *)local_20->owner) + 0x10))("LoadModule",uVar3,0,0);
           }
           uVar4 = uVar4 + 1;
           iVar5 = iVar5 + 1;
@@ -258,7 +258,7 @@ int StackWalkerInternal::GetModuleInfo(void * param_1, __uint64 param_2, IMAGEHL
   undefined4 in_stack_00000008;
   
   memset(param_2._4_4_,0,0x688);
-  if (*(int *)((char *)this + 0x20) != 0) {
+  if ((*(int *)&this->symGetModuleInfo64) != 0) {
     *param_2._4_4_ = 0x688;
     _Memory = (undefined4 *)malloc(0x1000);
     if (_Memory == (undefined4 *)0x0) {
@@ -275,7 +275,7 @@ int StackWalkerInternal::GetModuleInfo(void * param_1, __uint64 param_2, IMAGEHL
       puVar3 = puVar3 + 1;
     }
     if (bVar4) {
-      iVar1 = (**(code **)((char *)this + 0x20))(param_1,in_stack_00000008,(undefined4)param_2,_Memory);
+      iVar1 = (*(*(code **)&this->symGetModuleInfo64))(param_1,in_stack_00000008,(undefined4)param_2,_Memory);
       if (iVar1 != 0) {
         puVar2 = _Memory;
         puVar3 = param_2._4_4_;
@@ -299,7 +299,7 @@ int StackWalkerInternal::GetModuleInfo(void * param_1, __uint64 param_2, IMAGEHL
       puVar2 = puVar2 + 1;
       puVar3 = puVar3 + 1;
     }
-    iVar1 = (**(code **)((char *)this + 0x20))(param_1,in_stack_00000008,(undefined4)param_2,_Memory);
+    iVar1 = (*(*(code **)&this->symGetModuleInfo64))(param_1,in_stack_00000008,(undefined4)param_2,_Memory);
     if (iVar1 != 0) {
       puVar2 = _Memory;
       puVar3 = param_2._4_4_;

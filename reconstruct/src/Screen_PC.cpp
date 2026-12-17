@@ -38,30 +38,30 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   ((char *)this)[8] = (byte)0x0;
   *(ScreenInterface **)((char *)this + 0xc) = param_1;
   *(undefined4 *)((char *)this + 0x10) = 0;
-  *(int *)((char *)this + 0x20) = param_2;
+  this->columns = param_2;
   // [vtable] *(undefined ***)this = vftable;
-  ((char *)this)[0x14] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(int *)((char *)this + 0x24) = param_3;
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0;
-  *(undefined4 *)((char *)this + 0x40) = *(undefined4 *)(g_gameLogic + 0xc);
-  *(undefined4 *)((char *)this + 0x44) = 0;
-  *(undefined4 *)((char *)this + 0x48) = 0;
-  *(undefined4 *)((char *)this + 0x4c) = 0;
+  this->confirmDelete = (byte)0x0;
+  this->listState = 0;
+  this->rows = param_3;
+  (*(undefined4 *)&this->textField) = 0;
+  (*(undefined4 *)&this->textEngine) = 0;
+  (*(undefined4 *)&this->terminalEngine) = 0;
+  (*(undefined4 *)&this->linesBegin) = 0;
+  (*(undefined4 *)&this->linesEnd) = 0;
+  (*(undefined4 *)&this->linesCap) = 0;
+  (*(undefined4 *)&this->computerSystem) = *(undefined4 *)(g_gameLogic + 0xc);
+  (*(undefined4 *)&this->commandsBegin) = 0;
+  (*(undefined4 *)&this->commandsEnd) = 0;
+  (*(undefined4 *)&this->commandsCap) = 0;
   // [seh] local_8 = 2;
   uStack_7 = 0;
   uStack_c4 = 0x546e64;
   local_18 = pCVar1;
   ghidra::str::assign((std::string *)(param_1 + 0x30),"Comms",5);
   *(undefined2 *)((char *)this + 7) = 0x101;
-  *(int *)((char *)this + 0x20) = *(int *)((char *)this + 0x20) / 6;
-  *(int *)((char *)this + 0x24) = (int)(*(int *)((char *)this + 0x24) + (*(int *)((char *)this + 0x24) >> 0x1f & 7U)) >> 3;
-  *(undefined4 *)(*(int *)((char *)this + 0x40) + 0x60) = 0x28;
+  this->columns = this->columns / 6;
+  this->rows = (int)(this->rows + (this->rows >> 0x1f & 7U)) >> 3;
+  *(undefined4 *)((*(int *)&this->computerSystem) + 0x60) = 0x28;
   local_d0[0] = (std::string)0x0;
   uStack_dc = 0x546ebd;
   ghidra::str::assign(local_d0,"3.02",4);
@@ -80,14 +80,14 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   // [seh] local_8 = 2;
   paVar2 = (ghidra::lib::allocator_t *)new ((void *)(local_90)) CommsCommand();
   local_8 = CONCAT31(uStack_7,6);
-  if (*(CommsCommand **)((char *)this + 0x4c) == *(CommsCommand **)((char *)this + 0x48)) {
+  if ((*(CommsCommand **)&this->commandsCap) == (*(CommsCommand **)&this->commandsEnd)) {
     uStack_c4 = 0x546f78;
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x44),*(CommsCommand **)((char *)this + 0x48),(CommsCommand *)paVar2);
+              ((ghidra::vector *)&this->commandsBegin,(*(CommsCommand **)&this->commandsEnd),(CommsCommand *)paVar2);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar2,pCVar1,unaff_EDI);
-    *(int *)((char *)this + 0x48) = *(int *)((char *)this + 0x48) + 0x78;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x78;
   }
   // [seh] local_8 = 2;
   (local_90)->~CommsCommand();
@@ -109,14 +109,14 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   // [seh] local_8 = 2;
   paVar2 = (ghidra::lib::allocator_t *)new ((void *)(local_90)) CommsCommand();
   local_8 = CONCAT31(uStack_7,10);
-  if (*(CommsCommand **)((char *)this + 0x4c) == *(CommsCommand **)((char *)this + 0x48)) {
+  if ((*(CommsCommand **)&this->commandsCap) == (*(CommsCommand **)&this->commandsEnd)) {
     uStack_c4 = 0x54706a;
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x44),*(CommsCommand **)((char *)this + 0x48),(CommsCommand *)paVar2);
+              ((ghidra::vector *)&this->commandsBegin,(*(CommsCommand **)&this->commandsEnd),(CommsCommand *)paVar2);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar2,pCVar1,unaff_EDI);
-    *(int *)((char *)this + 0x48) = *(int *)((char *)this + 0x48) + 0x78;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x78;
   }
   // [seh] local_8 = 2;
   (local_90)->~CommsCommand();
@@ -138,14 +138,14 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   // [seh] local_8 = 2;
   paVar2 = (ghidra::lib::allocator_t *)new ((void *)(local_90)) CommsCommand();
   local_8 = CONCAT31(uStack_7,0xe);
-  if (*(CommsCommand **)((char *)this + 0x4c) == *(CommsCommand **)((char *)this + 0x48)) {
+  if ((*(CommsCommand **)&this->commandsCap) == (*(CommsCommand **)&this->commandsEnd)) {
     uStack_c4 = 0x54715c;
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x44),*(CommsCommand **)((char *)this + 0x48),(CommsCommand *)paVar2);
+              ((ghidra::vector *)&this->commandsBegin,(*(CommsCommand **)&this->commandsEnd),(CommsCommand *)paVar2);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar2,pCVar1,unaff_EDI);
-    *(int *)((char *)this + 0x48) = *(int *)((char *)this + 0x48) + 0x78;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x78;
   }
   // [seh] local_8 = 2;
   (local_90)->~CommsCommand();
@@ -167,14 +167,14 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   // [seh] local_8 = 2;
   paVar2 = (ghidra::lib::allocator_t *)new ((void *)(local_90)) CommsCommand();
   local_8 = CONCAT31(uStack_7,0x12);
-  if (*(CommsCommand **)((char *)this + 0x4c) == *(CommsCommand **)((char *)this + 0x48)) {
+  if ((*(CommsCommand **)&this->commandsCap) == (*(CommsCommand **)&this->commandsEnd)) {
     uStack_c4 = 0x54724e;
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x44),*(CommsCommand **)((char *)this + 0x48),(CommsCommand *)paVar2);
+              ((ghidra::vector *)&this->commandsBegin,(*(CommsCommand **)&this->commandsEnd),(CommsCommand *)paVar2);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar2,pCVar1,unaff_EDI);
-    *(int *)((char *)this + 0x48) = *(int *)((char *)this + 0x48) + 0x78;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x78;
   }
   // [seh] local_8 = 2;
   (local_90)->~CommsCommand();
@@ -196,17 +196,17 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   // [seh] local_8 = 2;
   paVar2 = (ghidra::lib::allocator_t *)new ((void *)(local_90)) CommsCommand();
   local_8 = CONCAT31(uStack_7,0x16);
-  if (*(CommsCommand **)((char *)this + 0x4c) == *(CommsCommand **)((char *)this + 0x48)) {
+  if ((*(CommsCommand **)&this->commandsCap) == (*(CommsCommand **)&this->commandsEnd)) {
     uStack_c4 = 0x547340;
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x44),*(CommsCommand **)((char *)this + 0x48),(CommsCommand *)paVar2);
+              ((ghidra::vector *)&this->commandsBegin,(*(CommsCommand **)&this->commandsEnd),(CommsCommand *)paVar2);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar2,pCVar1,unaff_EDI);
-    *(int *)((char *)this + 0x48) = *(int *)((char *)this + 0x48) + 0x78;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x78;
   }
   (local_90)->~CommsCommand();
-  *(Screen_PC **)(*(int *)((char *)this + 0x40) + 4) = this;
+  *(Screen_PC **)((*(int *)&this->computerSystem) + 4) = this;
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_18 ^ (uint)&stack0xfffffffc);
   return;
@@ -241,11 +241,11 @@ void Screen_PC::configure()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)((char *)this + 0x1c) = *(undefined4 *)(g_gameData + 0xd0);
+  (*(undefined4 *)&this->ship) = *(undefined4 *)(g_gameData + 0xd0);
   new ((void *)(local_19c)) Widget();
   // [seh] local_8 = 0;
-  local_18c = *(undefined4 *)((char *)this + 0x20);
-  local_188 = *(undefined4 *)((char *)this + 0x24);
+  local_18c = this->columns;
+  local_188 = this->rows;
   pTVar2 = (TextField *)operator_new(0x15c00);
   // [seh] local_8._0_1_ = 1;
   local_1ac = pTVar2;
@@ -253,18 +253,18 @@ void Screen_PC::configure()
   pWStack_1e4 = local_19c;
   pTVar2 = (TextField *)new ((void *)(pTVar2)) TextField(*(undefined4 *)((char *)this + 0xc));
   // [seh] local_8._0_1_ = 0;
-  *(TextField **)((char *)this + 0x28) = pTVar2;
+  this->textField = pTVar2;
   (pTVar2)->update();
-  (**(code **)(**(int **)((char *)this + 0x28) + 0x2c))();
+  (**(code **)(*(*(int **)&this->textField) + 0x2c))();
   local_1a4 = (code *)0x3f000000;
   local_1a0 = (TerminalEngine *)0x3f000000;
   // [seh] local_8._0_1_ = 2;
-  (**(code **)(**(int **)((char *)this + 0x28) + 0xa0))();
+  (**(code **)(*(*(int **)&this->textField) + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  (**(code **)(**(int **)((char *)this + 0x28) + 0x48))();
-  (*(Ref **)((char *)this + 0x28))->retain();
+  (**(code **)(*(*(int **)&this->textField) + 0x48))();
+  ((*(Ref **)&this->textField))->retain();
   iVar3 = *(int *)((char *)this + 0xc);
-  local_1ac = *(TextField **)((char *)this + 0x28);
+  local_1ac = this->textField;
   ppAVar1 = *(AnimationFrames ***)(iVar3 + 0x194);
   if (*(AnimationFrames ***)(iVar3 + 0x198) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
@@ -274,52 +274,52 @@ void Screen_PC::configure()
     *ppAVar1 = (AnimationFrames *)local_1ac;
     *(int *)(iVar3 + 0x194) = *(int *)(iVar3 + 0x194) + 4;
   }
-  iVar3 = *(int *)((char *)this + 0x30);
+  iVar3 = (*(int *)&this->terminalEngine);
   if (iVar3 == 0) {
     local_1a0 = (TerminalEngine *)operator_new(0xa8);
     iVar3 = (int)(new ((void *)(local_1a0)) TerminalEngine());
-    *(int *)((char *)this + 0x30) = iVar3;
+    (*(int *)&this->terminalEngine) = iVar3;
   }
   local_1a8 = ghidra::member_code(&Screen_PC::executeCommand);
   local_1a0 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(iVar3 + 0x18),(ghidra::lib::_Binder_t *)&local_1a8);
   local_1a4 = ghidra::member_code(&Screen_PC::updateScreenCall);
   local_1a0 = (TerminalEngine *)this;
-  ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x30) + 0x68),(ghidra::lib::_Binder_t *)&local_1a4)
+  ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)((*(int *)&this->terminalEngine) + 0x68),(ghidra::lib::_Binder_t *)&local_1a4)
   ;
   local_1a8 = ghidra::member_code(&Screen_PC::addString);
   local_1a0 = (TerminalEngine *)this;
-  ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x30) + 0x40),(ghidra::lib::_Binder_t *)&local_1a8)
+  ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)((*(int *)&this->terminalEngine) + 0x40),(ghidra::lib::_Binder_t *)&local_1a8)
   ;
-  *(undefined4 *)(*(int *)((char *)this + 0x30) + 4) = *(undefined4 *)((char *)this + 0x20);
-  *(undefined4 *)(*(int *)((char *)this + 0x30) + 8) = *(undefined4 *)((char *)this + 0x24);
-  *(undefined1 *)(*(int *)((char *)this + 0x30) + 0xd) = 1;
-  iVar3 = *(int *)((char *)this + 0x2c);
+  *(undefined4 *)((*(int *)&this->terminalEngine) + 4) = this->columns;
+  *(undefined4 *)((*(int *)&this->terminalEngine) + 8) = this->rows;
+  *(undefined1 *)((*(int *)&this->terminalEngine) + 0xd) = 1;
+  iVar3 = (*(int *)&this->textEngine);
   if (iVar3 == 0) {
     local_1a0 = (TerminalEngine *)operator_new(0x150);
     // [seh] local_8._0_1_ = 3;
     pWStack_1e4 = (Widget *)0x5477f7;
-    iVar3 = (int)(new ((TextEngine *)local_1a0) TextEngine(*(TextField **)((char *)this + 0x28),(int)((char *)this + 0x34),
-                       *(int *)((char *)this + 0x20),*(int *)((char *)this + 0x24),(ghidra::vector *)((char *)this + 0x34)));
+    iVar3 = (int)(new ((TextEngine *)local_1a0) TextEngine(this->textField,(int)&this->linesBegin,
+                       this->columns,this->rows,(ghidra::vector *)&this->linesBegin));
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    *(int *)((char *)this + 0x2c) = iVar3;
+    (*(int *)&this->textEngine) = iVar3;
   }
   local_1a4 = ghidra::member_code(&Screen_PC::renderBottomLine);
-  *(int *)(*(int *)((char *)this + 0x40) + 100) = iVar3;
+  *(int *)((*(int *)&this->computerSystem) + 100) = iVar3;
   local_1a0 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e
-            ((ghidra::lib::function_t *)(*(int *)((char *)this + 0x2c) + 0x128),(ghidra::lib::_Binder_t *)&local_1a4);
+            ((ghidra::lib::function_t *)((*(int *)&this->textEngine) + 0x128),(ghidra::lib::_Binder_t *)&local_1a4);
   renderBottomLine();
   pWStack_1e4 = (Widget *)((uint)pWStack_1e4 & 0xffffff00);
   ghidra::str::assign((std::string *)&pWStack_1e4,"",0);
-  (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(&pWStack_1e4));
+  (this->textEngine)->addLine(*(std::string *)(&pWStack_1e4));
   pWStack_1e4 = (Widget *)((uint)pWStack_1e4 & 0xffffff00);
   ghidra::str::assign((std::string *)&pWStack_1e4,"`!V`%entarii VT-OS v6.22",0x18);
-  (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(&pWStack_1e4));
-  (this_00)->addLinef(*(char **)((char *)this + 0x2c));
-  (*(TextEngine **)((char *)this + 0x2c))->render();
+  (this->textEngine)->addLine(*(std::string *)(&pWStack_1e4));
+  (this_00)->addLinef((*(char **)&this->textEngine));
+  (this->textEngine)->render();
   renderBottomLine();
-  (*(TextEngine **)((char *)this + 0x2c))->render();
+  (this->textEngine)->render();
   (local_19c)->~Widget();
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -353,7 +353,7 @@ bool Screen_PC::onKeyReleased(KeyCode param_1, Event * param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  this_00 = *(TextEngine **)((char *)this + 0x2c);
+  this_00 = this->textEngine;
   if (*(int *)(this_00 + 100) == 1) {
     if (param_1 == 0x1d) {
       if (*(uint *)(this_00 + 0x68) <
@@ -363,7 +363,7 @@ bool Screen_PC::onKeyReleased(KeyCode param_1, Event * param_2)
         (this_00)->renderDocument();
       }
 LAB_005479b0:
-      pSVar7 = *(Ship **)((char *)this + 0x1c);
+      pSVar7 = this->ship;
       pSVar3 = ghidra::any_singleton();
       (pSVar3)->playRandomKeyPress(pSVar7);
     }
@@ -381,7 +381,7 @@ LAB_005479b0:
         goto LAB_005479b0;
       }
     }
-    iVar4 = *(int *)(*(int *)((char *)this + 0x40) + 8);
+    iVar4 = *(int *)((*(int *)&this->computerSystem) + 8);
     if (iVar4 != 1) {
       if (iVar4 != 2) {
         // [seh] ExceptionList = local_10;
@@ -391,17 +391,17 @@ LAB_005479b0:
         // [seh] ExceptionList = local_10;
         return true;
       }
-      iVar4 = *(int *)(*(int *)((char *)this + 0x40) + 0x5c);
+      iVar4 = *(int *)((*(int *)&this->computerSystem) + 0x5c);
       puVar5 = (undefined4 *)(iVar4 + 0x34);
       if (0xf < *(uint *)(iVar4 + 0x48)) {
         puVar5 = (undefined4 *)*puVar5;
       }
       debugPrint("DETAIL","Sending draft: %s",puVar5,uVar2);
-      (*(ComputerSystem **)((char *)this + 0x40))->sendCurrentDraft();
-      pSVar7 = *(Ship **)((char *)this + 0x1c);
+      (this->computerSystem)->sendCurrentDraft();
+      pSVar7 = this->ship;
       pSVar3 = ghidra::any_singleton();
       (pSVar3)->playRandomKeyPress(pSVar7);
-      (*(TextEngine **)((char *)this + 0x2c))->finishShowingDocument();
+      (this->textEngine)->finishShowingDocument();
       renderBottomLine();
       // [seh] ExceptionList = local_10;
       return true;
@@ -415,14 +415,14 @@ LAB_005479b0:
   }
   else {
     if (*(int *)(this_00 + 100) != 2) {
-      bVar6 = (*(TerminalEngine **)((char *)this + 0x30))->keyReleased(param_1);
+      bVar6 = (this->terminalEngine)->keyReleased(param_1);
       // [seh] ExceptionList = local_10;
       return bVar6;
     }
-    if (*(int *)((char *)this + 0x18) == 1) {
-      if (((char *)this)[0x14] != (byte)0x0) {
+    if (this->listState == 1) {
+      if (this->confirmDelete != (byte)0x0) {
         if ((((param_1 == 0x17) || (param_1 == 0x2e)) || (param_1 == 7)) || (param_1 == 0x7f)) {
-          puVar5 = *(undefined4 **)((char *)this + 0x40);
+          puVar5 = (*(undefined4 **)&this->computerSystem);
           if (puVar5[0x19] != 0) {
             *puVar5 = 0;
             iVar4 = *(int *)(**(int **)(g_gameData + 300) +
@@ -436,34 +436,34 @@ LAB_005479b0:
             debugPrint("DETAIL","Deleted email \'%s\'",puVar5,uVar2);
           }
         }
-        ((char *)this)[0x14] = (byte)0x0;
+        this->confirmDelete = (byte)0x0;
         local_24 = 0;
         local_20 = 0;
         local_1c = 0;
         // [seh] local_8 = 0;
-        (*(ComputerSystem **)((char *)this + 0x40))->showEmails();
+        (this->computerSystem)->showEmails();
         // [seh] local_8 = 0xffffffff;
         ghidra::lib::vector___Tidy((ghidra::vector *)&local_24);
         renderBottomLine();
-        (*(TextEngine **)((char *)this + 0x2c))->render();
+        (this->textEngine)->render();
         // [seh] ExceptionList = local_10;
         return true;
       }
       if (((param_1 == 0x17) || (param_1 == 0x2e)) || (param_1 == 0x7f)) {
-        ((char *)this)[0x14] = (byte)0x1;
+        this->confirmDelete = (byte)0x1;
         renderBottomLine();
-        (*(TextEngine **)((char *)this + 0x2c))->render();
+        (this->textEngine)->render();
         // [seh] ExceptionList = local_10;
         return true;
       }
     }
     if (param_1 == 0x8c) {
       (this_00)->finishShowingList(false);
-      *(undefined4 *)((char *)this + 0x18) = 0;
+      this->listState = 0;
 LAB_00547c54:
       renderBottomLine();
 LAB_00547c5b:
-      pSVar7 = *(Ship **)((char *)this + 0x1c);
+      pSVar7 = this->ship;
       pSVar3 = ghidra::any_singleton();
       (pSVar3)->playRandomKeyPress(pSVar7);
     }
@@ -492,13 +492,13 @@ LAB_00547c5b:
       }
       if ((((param_1 == 0xa4) || (param_1 == 10)) || (param_1 == 0x23)) &&
          (((byte *)this_00)[0xc0] == (byte)0x0)) {
-        *(undefined4 *)((char *)this + 0x18) = 0;
+        this->listState = 0;
         (this_00)->finishShowingList(true);
         goto LAB_00547c54;
       }
     }
-    if (*(int *)((char *)this + 0x18) != 1) {
-      if (*(int *)((char *)this + 0x18) != 2) {
+    if (this->listState != 1) {
+      if (this->listState != 2) {
         // [seh] ExceptionList = local_10;
         return true;
       }
@@ -506,8 +506,8 @@ LAB_00547c5b:
         // [seh] ExceptionList = local_10;
         return true;
       }
-      (*(TextEngine **)((char *)this + 0x2c))->finishShowingList(false);
-      this_01 = *(ComputerSystem **)((char *)this + 0x40);
+      (this->textEngine)->finishShowingList(false);
+      this_01 = this->computerSystem;
       *(undefined4 *)(*(int *)(this_01 + 4) + 0x18) = 1;
       (this_01)->renderEmails(*(CommsData **)(g_gameData + 300));
       goto LAB_00547cb1;
@@ -518,10 +518,10 @@ LAB_00547c5b:
     // [seh] ExceptionList = local_10;
     return true;
   }
-  (*(TextEngine **)((char *)this + 0x2c))->finishShowingList(false);
-  (*(ComputerSystem **)((char *)this + 0x40))->showDrafts();
+  (this->textEngine)->finishShowingList(false);
+  (this->computerSystem)->showDrafts();
 LAB_00547cb1:
-  pSVar7 = *(Ship **)((char *)this + 0x1c);
+  pSVar7 = this->ship;
   pSVar3 = ghidra::any_singleton();
   (pSVar3)->playRandomKeyPress(pSVar7);
   // [seh] ExceptionList = local_10;
@@ -538,23 +538,23 @@ void Screen_PC::renderBottomLine()
   undefined4 uStack_20;
   Color3B local_7 [3];
   
-  if (((char *)this)[0x14] != (byte)0x0) {
+  if (this->confirmDelete != (byte)0x0) {
     uStack_20 = 0x547d24;
     new (local_7) cocos2d::Color3B(0x80,0x80,'\0');
     local_2c[0] = (std::string)0x0;
     ghidra::str::assign(local_2c,"`%Press `$D`%EL again to delete email",0x25);
-    (*(TextEngine **)((char *)this + 0x2c))->setBottomText(*(std::string *)(local_2c), Color3B());
+    (this->textEngine)->setBottomText(*(std::string *)(local_2c), Color3B());
     return;
   }
-  if (*(int *)(*(int *)((char *)this + 0x2c) + 100) == 0) {
+  if (*(int *)((*(int *)&this->textEngine) + 100) == 0) {
     uStack_20 = 0x547d7d;
     new (local_7) cocos2d::Color3B('\0','\0',0xff);
-    puVar1 = (undefined4 *)(*(int *)((char *)this + 0x30) + 0x90);
-    if (0xf < *(uint *)(*(int *)((char *)this + 0x30) + 0xa4)) {
+    puVar1 = (undefined4 *)((*(int *)&this->terminalEngine) + 0x90);
+    if (0xf < *(uint *)((*(int *)&this->terminalEngine) + 0xa4)) {
       puVar1 = (undefined4 *)*puVar1;
     }
     strUsingArgs((char *)local_2c,"CMD> `%%%s%c",puVar1,3);
-    (*(TextEngine **)((char *)this + 0x2c))->setBottomText(*(std::string *)(local_2c), Color3B());
+    (this->textEngine)->setBottomText(*(std::string *)(local_2c), Color3B());
   }
   return;
 }
@@ -630,7 +630,7 @@ void Screen_PC::executeCommand(char * param_2)
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"",0);
-  pTVar10 = *(TextEngine **)((char *)this + 0x2c);
+  pTVar10 = this->textEngine;
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(local_80,(std::string *)local_2c);
   (pTVar10)->addLineWithWrap(*(std::string *)(local_80), 0);
@@ -651,12 +651,12 @@ LAB_00547ee6:
     operator_delete(pvVar9,pnVar11);
     pTVar10 = extraout_ECX_00;
   }
-  (pTVar10)->addLinef(*(char **)((char *)this + 0x2c));
+  (pTVar10)->addLinef((*(char **)&this->textEngine));
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"",0);
-  pTVar10 = *(TextEngine **)((char *)this + 0x2c);
+  pTVar10 = this->textEngine;
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor(local_80,(std::string *)local_2c);
   (pTVar10)->addLineWithWrap(*(std::string *)(local_80), 0);
@@ -674,10 +674,10 @@ LAB_00547ee6:
     }
     operator_delete(pvVar9,pnVar11);
   }
-  iVar12 = *(int *)((char *)this + 0x44);
+  iVar12 = (*(int *)&this->commandsBegin);
   local_58 = 0;
-  iVar2 = *(int *)((char *)this + 0x48) - iVar12 >> 0x1f;
-  if ((*(int *)((char *)this + 0x48) - iVar12) / 0x78 + iVar2 != iVar2) {
+  iVar2 = (*(int *)&this->commandsEnd) - iVar12 >> 0x1f;
+  if (((*(int *)&this->commandsEnd) - iVar12) / 0x78 + iVar2 != iVar2) {
     do {
       pcVar8 = (char *)&param_2;
       if (0xf < in_stack_00000018) {
@@ -713,7 +713,7 @@ LAB_0054804f:
       if (bVar4) {
         ghidra::lib::vector__vector(local_20,(ghidra::vector *)&stack0x0000001c);
         // [seh] local_8._0_1_ = 5;
-        piVar1 = *(int **)(*(int *)((char *)this + 0x44) + 0x74 + local_58 * 0x78);
+        piVar1 = *(int **)((*(int *)&this->commandsBegin) + 0x74 + local_58 * 0x78);
         if (piVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
           std::_Xbad_function_call();
@@ -722,9 +722,9 @@ LAB_0054804f:
         ghidra::lib::vector___Tidy(local_20);
         goto LAB_00548223;
       }
-      iVar12 = *(int *)((char *)this + 0x44);
+      iVar12 = (*(int *)&this->commandsBegin);
       local_58 = local_58 + 1;
-    } while (local_58 < (uint)((*(int *)((char *)this + 0x48) - iVar12) / 0x78));
+    } while (local_58 < (uint)(((*(int *)&this->commandsEnd) - iVar12) / 0x78));
   }
   bVar5 = ghidra::lib::_Traits_equal___x28_x29("HELP",4,pcVar6,unaff_EDI);
   pcVar8 = in_stack_0000001c;
@@ -733,23 +733,23 @@ LAB_0054804f:
     if ((in_stack_00000020 - (int)in_stack_0000001c) / 0x18 + iVar2 == iVar2) {
       local_80[0] = (std::string)0x0;
       ghidra::str::assign(local_80,"`!V`%entarii VT-OS `7system help:",0x21);
-      (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_80));
+      (this->textEngine)->addLine(*(std::string *)(local_80));
       local_80[0] = (std::string)0x0;
       ghidra::str::assign(local_80," `%DIR:`7 list files",0x14);
-      (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_80));
+      (this->textEngine)->addLine(*(std::string *)(local_80));
       local_80[0] = (std::string)0x0;
       ghidra::str::assign(local_80," `%VIEW [filename]:`7 view file contents",0x28);
-      (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_80));
+      (this->textEngine)->addLine(*(std::string *)(local_80));
       local_80[0] = (std::string)0x0;
       ghidra::str::assign(local_80," `%type command name to execute it",0x22);
-      (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_80));
-      pTVar10 = *(TextEngine **)((char *)this + 0x2c);
+      (this->textEngine)->addLine(*(std::string *)(local_80));
+      pTVar10 = this->textEngine;
     }
     else {
       uVar13 = 0;
-      iVar2 = *(int *)((char *)this + 0x48) - iVar12 >> 0x1f;
+      iVar2 = (*(int *)&this->commandsEnd) - iVar12 >> 0x1f;
       uVar3 = (undefined1)local_8;
-      if ((*(int *)((char *)this + 0x48) - iVar12) / 0x78 + iVar2 != iVar2) {
+      if (((*(int *)&this->commandsEnd) - iVar12) / 0x78 + iVar2 != iVar2) {
         do {
           pcVar7 = pcVar8;
           if (0xf < *(uint *)(pcVar8 + 0x14)) {
@@ -759,7 +759,7 @@ LAB_0054804f:
           if (bVar5) {
             ghidra::lib::vector__vector(local_20,(ghidra::vector *)&stack0x0000001c);
             // [seh] local_8._0_1_ = 6;
-            piVar1 = *(int **)(*(int *)((char *)this + 0x44) + 0x74 + uVar13 * 0x78);
+            piVar1 = *(int **)((*(int *)&this->commandsBegin) + 0x74 + uVar13 * 0x78);
             if (piVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
               std::_Xbad_function_call();
@@ -767,16 +767,16 @@ LAB_0054804f:
             (**(code **)(*piVar1 + 8))();
             // [seh] local_8._0_1_ = 2;
             ghidra::lib::vector___Tidy(local_20);
-            pTVar10 = *(TextEngine **)((char *)this + 0x2c);
+            pTVar10 = this->textEngine;
             goto LAB_0054821e;
           }
           uVar13 = uVar13 + 1;
           uVar3 = (undefined1)local_8;
-        } while (uVar13 < (uint)((*(int *)((char *)this + 0x48) - iVar12) / 0x78));
+        } while (uVar13 < (uint)(((*(int *)&this->commandsEnd) - iVar12) / 0x78));
       }
 LAB_00548186:
       // [seh] local_8._0_1_ = uVar3;
-      pTVar10 = *(TextEngine **)((char *)this + 0x2c);
+      pTVar10 = this->textEngine;
     }
   }
   else {
@@ -784,7 +784,7 @@ LAB_00548186:
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
     ghidra::str::assign((std::string *)local_2c,"Unknown command.",0x10);
-    pTVar10 = *(TextEngine **)((char *)this + 0x2c);
+    pTVar10 = this->textEngine;
     // [seh] local_8._0_1_ = 7;
     ghidra::str::ctor(local_80,(std::string *)local_2c);
     (pTVar10)->addLineWithWrap(*(std::string *)(local_80), 0);
@@ -803,7 +803,7 @@ LAB_00548186:
       }
     }
     operator_delete(pvVar9,pnVar11);
-    pTVar10 = *(TextEngine **)((char *)this + 0x2c);
+    pTVar10 = this->textEngine;
   }
 LAB_0054821e:
   (pTVar10)->render();
@@ -850,7 +850,7 @@ void Screen_PC::updateScreenCall()
 
 {
   renderBottomLine();
-  (*(TextEngine **)((char *)this + 0x2c))->render();
+  (this->textEngine)->render();
   return;
 }
 
@@ -873,7 +873,7 @@ void Screen_PC::addString(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_34,(std::string *)&param_2);
-  (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(abStack_34));
+  (this->textEngine)->addLine(*(std::string *)(abStack_34));
   if (0xf < in_stack_00000018) {
     pnVar2 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar1 = param_2;
@@ -917,8 +917,8 @@ void Screen_PC::cmd_DIR()
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar7 = *(int *)((char *)this + 0x48);
-  iVar6 = *(int *)((char *)this + 0x44);
+  iVar7 = (*(int *)&this->commandsEnd);
+  iVar6 = (*(int *)&this->commandsBegin);
   local_14 = 0;
   iVar5 = iVar7 - iVar6 >> 0x1f;
   if ((iVar7 - iVar6) / 0x78 + iVar5 != iVar5) {
@@ -937,14 +937,14 @@ void Screen_PC::cmd_DIR()
       if (!bVar8) {
         uVar3 = 0x21;
       }
-      ((TextEngine *)0x21)->addLinef(*(char **)((char *)this + 0x2c)," `%c%s.%s",uVar3,piVar2,pcVar4,uVar1);
-      iVar7 = *(int *)((char *)this + 0x48);
-      iVar6 = *(int *)((char *)this + 0x44);
+      ((TextEngine *)0x21)->addLinef((*(char **)&this->textEngine)," `%c%s.%s",uVar3,piVar2,pcVar4,uVar1);
+      iVar7 = (*(int *)&this->commandsEnd);
+      iVar6 = (*(int *)&this->commandsBegin);
       local_14 = local_14 + 1;
       iVar5 = iVar5 + 0x78;
     } while (local_14 < (uint)((iVar7 - iVar6) / 0x78));
   }
-  (*(ComputerSystem **)((char *)this + 0x40))->renderFiles((iVar7 - iVar6) / 0x78);
+  (this->computerSystem)->renderFiles((iVar7 - iVar6) / 0x78);
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
   // [seh] ExceptionList = local_10;
   return;
@@ -1013,12 +1013,12 @@ void Screen_PC::cmd_VIEW(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
     local_a0 = (code *)0x54863f;
     ghidra::str::assign
               ((std::string *)&stack0xffffff6c,"`3File Viewer v1.89 by Ventarii Corp",0x24);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(&stack0xffffff6c));
+    (this->textEngine)->addLine(*(std::string *)(&stack0xffffff6c));
     local_a0 = (code *)0x548669;
     ghidra::str::assign
               ((std::string *)&stack0xffffff6c,"`3VIEW [filename]`2: view the contents of a file"
                ,0x30);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(&stack0xffffff6c));
+    (this->textEngine)->addLine(*(std::string *)(&stack0xffffff6c));
     goto LAB_00548daa;
   }
   iVar7 = param_4 - (int)param_3 >> 0x1f;
@@ -1036,12 +1036,12 @@ void Screen_PC::cmd_VIEW(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
   ghidra::lib::transform___x28_x29();
   local_45 = '\0';
   local_54 = (std::string *)0x0;
-  iVar7 = *(int *)((char *)this + 0x48) - *(int *)((char *)this + 0x44) >> 0x1f;
+  iVar7 = (*(int *)&this->commandsEnd) - (*(int *)&this->commandsBegin) >> 0x1f;
   pbVar6 = local_64;
-  if ((*(int *)((char *)this + 0x48) - *(int *)((char *)this + 0x44)) / 0x78 + iVar7 == iVar7) {
+  if (((*(int *)&this->commandsEnd) - (*(int *)&this->commandsBegin)) / 0x78 + iVar7 == iVar7) {
 LAB_00548a01:
     local_58 = 0;
-    if (*(int *)(*(int *)((char *)this + 0x40) + 0x78) - *(int *)(*(int *)((char *)this + 0x40) + 0x74) >> 2 != 0) {
+    if (*(int *)((*(int *)&this->computerSystem) + 0x78) - *(int *)((*(int *)&this->computerSystem) + 0x74) >> 2 != 0) {
       do {
         ghidra::str::ctor((std::string *)local_2c,pbVar6);
         // [seh] local_8 = 3;
@@ -1079,7 +1079,7 @@ LAB_00548a01:
         }
         uVar2 = local_58;
         pbVar6 = local_64;
-        local_4c = *(std::string **)(*(int *)((char *)this + 0x40) + 0x74);
+        local_4c = *(std::string **)((*(int *)&this->computerSystem) + 0x74);
         pbVar10 = local_64;
         if (0xf < *(uint *)(local_64 + 0x14)) {
           pbVar10 = *(std::string **)local_64;
@@ -1126,11 +1126,11 @@ LAB_00548a01:
             ghidra::str::ctor
                       (abStack_d4,
                        (std::string *)
-                       (*(int *)(*(int *)(*(int *)((char *)this + 0x40) + 0x74) + local_58 * 4) + 0x1c));
+                       (*(int *)(*(int *)((*(int *)&this->computerSystem) + 0x74) + local_58 * 4) + 0x1c));
             // [seh] local_8 = 4;
-            (*(TextEngine **)((char *)this + 0x2c))->showDocument(*(std::string *)(abStack_bc), *(std::string *)(abStack_d4), std::function<void __cdecl(void)>());
+            (this->textEngine)->showDocument(*(std::string *)(abStack_bc), *(std::string *)(abStack_d4), std::function<void __cdecl(void)>());
             // [seh] local_8 = 3;
-            *(undefined4 *)(*(int *)((char *)this + 0x40) + 8) = 3;
+            *(undefined4 *)((*(int *)&this->computerSystem) + 8) = 3;
             pbVar6 = local_64;
             if (0xf < local_30) {
               pnVar8 = (nothrow_t *)(local_30 + 1);
@@ -1176,13 +1176,13 @@ LAB_005489f1:
             ghidra::str::assign
                       ((std::string *)&stack0xffffff6c,"`3File Viewer v1.89 by Ventarii Corp",
                        0x24);
-            (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(&stack0xffffff6c));
+            (this->textEngine)->addLine(*(std::string *)(&stack0xffffff6c));
             local_a0 = (code *)0x548ce8;
             ghidra::str::assign
                       ((std::string *)&stack0xffffff6c,"`0** IMAGE FILE **",0x12);
-            (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(&stack0xffffff6c));
-            (this_04)->addLinef(*(char **)((char *)this + 0x2c));
-            (this_05)->addLinef(*(char **)((char *)this + 0x2c));
+            (this->textEngine)->addLine(*(std::string *)(&stack0xffffff6c));
+            (this_04)->addLinef((*(char **)&this->textEngine));
+            (this_05)->addLinef((*(char **)&this->textEngine));
             uVar11 = local_58;
             pbVar6 = local_64;
           }
@@ -1201,13 +1201,13 @@ LAB_005489f1:
         }
         local_58 = uVar11 + 1;
       } while (local_58 <
-               (uint)(*(int *)(*(int *)((char *)this + 0x40) + 0x78) -
-                      *(int *)(*(int *)((char *)this + 0x40) + 0x74) >> 2));
+               (uint)(*(int *)((*(int *)&this->computerSystem) + 0x78) -
+                      *(int *)((*(int *)&this->computerSystem) + 0x74) >> 2));
       if (local_45 != '\0') goto LAB_00548da2;
     }
     local_a0 = (code *)0x548d9a;
     ghidra::str::assign((std::string *)&stack0xffffff6c,"`$file not found",0x10);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(&stack0xffffff6c));
+    (this->textEngine)->addLine(*(std::string *)(&stack0xffffff6c));
   }
   else {
     local_58 = 0;
@@ -1227,9 +1227,9 @@ LAB_005489f1:
         pbVar6 = local_64;
         local_50 = *(std::string **)(local_64 + 0x28);
         bVar3 = ghidra::lib::_Traits_equal___x28_x29("EXE",3,pcVar4,unaff_EDI);
-        if (((bVar3) && (*(char *)(*(int *)((char *)this + 0x44) + 0x48 + local_58) != '\0')) ||
+        if (((bVar3) && (*(char *)((*(int *)&this->commandsBegin) + 0x48 + local_58) != '\0')) ||
            ((bVar3 = ghidra::lib::_Traits_equal___x28_x29("COM",3,pcVar4,unaff_EDI), bVar3 &&
-            (*(char *)(*(int *)((char *)this + 0x44) + 0x48 + local_58) == '\0')))) {
+            (*(char *)((*(int *)&this->commandsBegin) + 0x48 + local_58) == '\0')))) {
           local_45 = '\x01';
           ghidra::str::ctor((std::string *)local_2c,pbVar6);
           // [seh] local_8 = 2;
@@ -1245,19 +1245,19 @@ LAB_005489f1:
           ghidra::str::assign
                     ((std::string *)&stack0xffffff6c,"`3File Viewer v1.89 by Ventarii Corp",0x24)
           ;
-          (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(&stack0xffffff6c));
+          (this->textEngine)->addLine(*(std::string *)(&stack0xffffff6c));
           local_a0 = (code *)0x5488f9;
           ghidra::str::assign((std::string *)&stack0xffffff6c,"`0** BINARY FILE **",0x13)
           ;
-          (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(&stack0xffffff6c));
-          (this_00)->addLinef(*(char **)((char *)this + 0x2c));
+          (this->textEngine)->addLine(*(std::string *)(&stack0xffffff6c));
+          (this_00)->addLinef((*(char **)&this->textEngine));
           this_01 = "!APPLICATION";
-          if (*(char *)(*(int *)((char *)this + 0x44) + 0x48 + local_58) == '\0') {
+          if (*(char *)((*(int *)&this->commandsBegin) + 0x48 + local_58) == '\0') {
             this_01 = "0UTILITY";
           }
-          ((TextEngine *)this_01)->addLinef(*(char **)((char *)this + 0x2c));
-          (this_02)->addLinef(*(char **)((char *)this + 0x2c));
-          (this_03)->addLinef(*(char **)((char *)this + 0x2c));
+          ((TextEngine *)this_01)->addLinef((*(char **)&this->textEngine));
+          (this_02)->addLinef((*(char **)&this->textEngine));
+          (this_03)->addLinef((*(char **)&this->textEngine));
           // [seh] local_8 = 1;
           pbVar6 = local_64;
           if (0xf < local_18) {
@@ -1275,7 +1275,7 @@ LAB_005489f1:
       }
       local_54 = local_54 + 1;
       local_58 = local_58 + 0x78;
-    } while (local_54 < (std::string *)((*(int *)((char *)this + 0x48) - *(int *)((char *)this + 0x44)) / 0x78));
+    } while (local_54 < (std::string *)(((*(int *)&this->commandsEnd) - (*(int *)&this->commandsBegin)) / 0x78));
     if (local_45 == '\0') goto LAB_00548a01;
   }
 LAB_00548da2:
@@ -1358,9 +1358,9 @@ void Screen_PC::cmd_DEL(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
       ghidra::lib::transform___x28_x29();
       local_1c = 0;
       bVar2 = false;
-      iVar8 = *(int *)(local_14 + 0x48) - *(int *)(local_14 + 0x44) >> 0x1f;
+      iVar8 = (*(int *)&local_14->commandsEnd) - (*(int *)&local_14->commandsBegin) >> 0x1f;
       pcVar18 = local_30[0];
-      if ((*(int *)(local_14 + 0x48) - *(int *)(local_14 + 0x44)) / 0x78 + iVar8 != iVar8) {
+      if (((*(int *)&local_14->commandsEnd) - (*(int *)&local_14->commandsBegin)) / 0x78 + iVar8 != iVar8) {
         local_18 = 0;
         do {
           pcVar10 = pcVar18;
@@ -1397,22 +1397,22 @@ void Screen_PC::cmd_DEL(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
             local_24 = *(char **)(pcVar18 + 0x28);
             local_64 = (char *)0x548faf;
             bVar6 = ghidra::lib::_Traits_equal___x28_x29("EXE",3,pcVar7,unaff_EDI);
-            if ((!bVar6) || (*(char *)(*(int *)(local_14 + 0x44) + 0x48 + local_18) == '\0')) {
+            if ((!bVar6) || (*(char *)((*(int *)&local_14->commandsBegin) + 0x48 + local_18) == '\0')) {
               local_64 = (char *)0x548fde;
               bVar6 = ghidra::lib::_Traits_equal___x28_x29("COM",3,pcVar7,unaff_EDI);
-              if ((!bVar6) || (*(char *)(*(int *)(local_14 + 0x44) + 0x48 + local_18) != '\0'))
+              if ((!bVar6) || (*(char *)((*(int *)&local_14->commandsBegin) + 0x48 + local_18) != '\0'))
               goto LAB_00549029;
             }
             bVar2 = true;
             local_70[0] = (std::string)0x0;
             ghidra::str::assign(local_70,"`$cannot delete system file",0x1b);
-            (*(TextEngine **)(local_14 + 0x2c))->addLine(*(std::string *)(local_70));
+            (local_14->textEngine)->addLine(*(std::string *)(local_70));
             pcVar18 = local_30[0];
           }
 LAB_00549029:
           local_1c = local_1c + 1;
           local_18 = local_18 + 0x78;
-        } while (local_1c < (uint)((*(int *)(local_14 + 0x48) - *(int *)(local_14 + 0x44)) / 0x78));
+        } while (local_1c < (uint)(((*(int *)&local_14->commandsEnd) - (*(int *)&local_14->commandsBegin)) / 0x78));
       }
       pcVar10 = pcVar18;
       local_20 = (uint *)pcVar18;
@@ -1463,7 +1463,7 @@ LAB_00549029:
         } while (pcVar16 != pcVar10);
       }
       local_20 = (uint *)0x0;
-      iVar8 = *(int *)(local_14 + 0x40);
+      iVar8 = (*(int *)&local_14->computerSystem);
       if (*(int *)(iVar8 + 0x78) - *(int *)(iVar8 + 0x74) >> 2 != 0) {
         do {
           local_1c = (int)local_20 * 4;
@@ -1524,13 +1524,13 @@ LAB_00549221:
             pSVar5 = local_14;
             local_48[0] = (void *)((uint)local_48[0] & 0xffffff00);
             local_34 = 0xf;
-            iVar8 = *(int *)(local_14 + 0x40);
+            iVar8 = (*(int *)&local_14->computerSystem);
             local_38 = 0;
             pcVar18 = local_30[0];
             if (iVar15 == **(int **)(local_1c + *(int *)(iVar8 + 0x74))) {
               local_70[0] = (std::string)0x0;
               ghidra::str::assign(local_70,"`$file is write-protected",0x19);
-              pTVar12 = *(TextEngine **)(pSVar5 + 0x2c);
+              pTVar12 = pSVar5->textEngine;
               goto LAB_0054928f;
             }
           }
@@ -1541,7 +1541,7 @@ LAB_00549221:
       if (!bVar2) {
         local_70[0] = (std::string)0x0;
         ghidra::str::assign(local_70,"`$file not found",0x10);
-        pTVar12 = *(TextEngine **)(pSVar5 + 0x2c);
+        pTVar12 = pSVar5->textEngine;
 LAB_0054928f:
         (pTVar12)->addLine(*(std::string *)(local_70));
       }
@@ -1551,7 +1551,7 @@ LAB_0054928f:
   else {
     local_70[0] = (std::string)0x0;
     ghidra::str::assign(local_70,"`3DEL [filename]`2: delete a file",0x21);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_70));
+    (this->textEngine)->addLine(*(std::string *)(local_70));
   }
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1580,29 +1580,29 @@ void Screen_PC::cmd_News(char param_1)
   // [seh] local_8 = 0;
   if (param_1 == '\0') {
     local_20 = 0x5493d9;
-    (*(ComputerSystem **)((char *)this + 0x40))->showArticles();
+    (this->computerSystem)->showArticles();
   }
   else {
     local_24 = 0;
     local_20 = 0xf;
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"`0NEWS.EXE`3 by Tribalt Precision",0x21);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_34));
+    (this->textEngine)->addLine(*(std::string *)(local_34));
     local_24 = 0;
     local_20 = 0xf;
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"`3Version: 2.86",0xf);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_34));
+    (this->textEngine)->addLine(*(std::string *)(local_34));
     local_24 = 0;
     local_20 = 0xf;
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"`3Usage:",8);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_34));
+    (this->textEngine)->addLine(*(std::string *)(local_34));
     local_24 = 0;
     local_20 = 0xf;
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"`0 NEWS.EXE",0xb);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_34));
+    (this->textEngine)->addLine(*(std::string *)(local_34));
   }
   local_20 = 0x5493e1;
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
@@ -1632,29 +1632,29 @@ void Screen_PC::cmd_Email(char param_1)
   // [seh] local_8 = 0;
   if (param_1 == '\0') {
     local_20 = 0x5494e9;
-    (*(ComputerSystem **)((char *)this + 0x40))->showEmails();
+    (this->computerSystem)->showEmails();
   }
   else {
     local_24 = 0;
     local_20 = 0xf;
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"`0MAIL.EXE`3 by Tribalt Precision",0x21);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_34));
+    (this->textEngine)->addLine(*(std::string *)(local_34));
     local_24 = 0;
     local_20 = 0xf;
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"`3Version: 3.02",0xf);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_34));
+    (this->textEngine)->addLine(*(std::string *)(local_34));
     local_24 = 0;
     local_20 = 0xf;
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"`3Usage:",8);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_34));
+    (this->textEngine)->addLine(*(std::string *)(local_34));
     local_24 = 0;
     local_20 = 0xf;
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"`0 MAIL.EXE",0xb);
-    (*(TextEngine **)((char *)this + 0x2c))->addLine(*(std::string *)(local_34));
+    (this->textEngine)->addLine(*(std::string *)(local_34));
   }
   local_20 = 0x5494f1;
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
