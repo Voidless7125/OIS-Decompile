@@ -390,9 +390,10 @@ LAB_0049c76c:
 
 
 // Ghidra: void __thiscall TradeLocation::addContractGoods(TradeLocation *this,char *param_2)
-void TradeLocation::addContractGoods(char * param_2)
+void TradeLocation::addContractGoods(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_00;
   AnimationFrames **ppAVar1;
@@ -408,7 +409,6 @@ void TradeLocation::addContractGoods(char * param_2)
   uint unaff_EDI;
   uint in_stack_00000014;
   uint in_stack_00000018;
-  int in_stack_0000001c;
   std::string abStack_54 [12];
   undefined4 uStack_48;
   TradeItemInstance *local_1c;
@@ -424,7 +424,7 @@ void TradeLocation::addContractGoods(char * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   local_14 = pDVar4;
-  if (-1 < in_stack_0000001c) {
+  if (-1 < hg_pdb_p1) {
     this_00 = (ghidra::vector *)&this->contractGoods;
     uVar10 = 0;
     if ((*(int *)((char *)&this->contractGoods + 0x4)) - *(int *)this_00 >> 2 != 0) {
@@ -437,13 +437,13 @@ void TradeLocation::addContractGoods(char * param_2)
         bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar5,in_stack_00000014,(char *)pDVar4,unaff_EDI);
         if (bVar3) {
           piVar7 = (int *)(*(int *)(*(int *)this_00 + uVar10 * 4) + 0x10);
-          *piVar7 = *piVar7 + in_stack_0000001c;
+          *piVar7 = *piVar7 + hg_pdb_p1;
           goto LAB_0049c948;
         }
         uVar10 = uVar10 + 1;
       } while (uVar10 < (uint)((*(int *)((char *)&this->contractGoods + 0x4)) - *(int *)this_00 >> 2));
     }
-    iVar2 = in_stack_0000001c;
+    iVar2 = hg_pdb_p1;
     ghidra::str::ctor(abStack_54,(std::string *)&param_2);
     pGVar6 = GameData::getGoodWithShortName(*(std::string *)(abStack_54));
     local_1c = (TradeItemInstance *)operator_new(0x34);
@@ -898,9 +898,10 @@ LAB_0049cf7c:
 
 
 // Ghidra: int __thiscall TradeLocation::goodAmount(TradeLocation *this,char *param_2)
-int TradeLocation::goodAmount(char * param_2)
+int TradeLocation::goodAmount(std::string hg_pdb_p0)
 
 {
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char *pcVar1;
   bool bVar2;
   char *pcVar3;
@@ -2495,7 +2496,7 @@ LAB_0049e9e3:
             uStack_64 = 0x49ea99;
             ghidra::str::ctor
                       ((std::string *)aMStack_5c,(std::string *)local_18);
-            local_24 = avStack_68;
+            local_24 = (undefined1 *)avStack_68;
             // [seh] local_8._0_1_ = 1;
             ghidra::lib::vector__vector(avStack_68,(ghidra::vector *)&local_30);
             // [seh] local_8._0_1_ = 2;
@@ -2601,7 +2602,7 @@ void TradeLocation::restockWithContracts()
         ghidra::str::ctor((std::string *)local_2c,pbVar1);
         // [seh] local_8 = 0;
         ghidra::str::ctor(abStack_54,(std::string *)local_2c);
-        iVar6 = goodAmount(this);
+        iVar6 = goodAmount(*(std::string *)abStack_54);
         // [seh] local_8 = 0xffffffff;
         if ((iVar6 == 0) || (iVar6 < iVar2)) {
           if (0xf < local_18) {
@@ -2622,7 +2623,7 @@ void TradeLocation::restockWithContracts()
                     ((std::string *)&stack0xffffffa8,
                      *(std::string **)(*(int *)(*(int *)((char *)g_gameData + 0x13c) + uVar9 * 4) + 0x58)
                     );
-          addContractGoods(this);
+          addContractGoods(*(std::string *)&stack0xffffffa8, iVar2);
         }
         else {
           if (0xf < local_18) {
@@ -2790,7 +2791,7 @@ void TradeLocation::addRandomModules()
   }
   local_20 = this;
   debugPrint("DETAIL","Populating modules for station %s",pTVar5,
-             // [cookie] ___security_cookie ^ (uint)&stack0xfffffffc);
+             ___security_cookie ^ (uint)&stack0xfffffffc);
   local_18 = 1;
   do {
     if (local_18 != 0xf) {
@@ -3467,7 +3468,7 @@ void TradeLocation::generateShip(ShipSale * param_1)
           iVar9 = rand();
           pSVar22 = *(ShipConfiguration **)
                      (*(int *)((char *)local_34 + 0x184) + (iVar9 % (iVar8 - iVar16 >> 2)) * 4);
-        } while (pSVar22[0x31] == (ShipConfiguration)0x0);
+        } while (((byte *)pSVar22)[0x31] == (byte)0x0);
         pSVar14 = local_34;
         uVar10 = rand();
         uVar10 = uVar10 & 0x80000001;
@@ -3557,7 +3558,7 @@ LAB_0049fba5:
       ghidra::str::ctor((std::string *)&uStack_88,(std::string *)local_48);
       ((Ship *)pSVar14)->addModulesWithConfig(*(std::string *)(&uStack_88));
       pGVar3 = g_gameData;
-      if (pSVar22[0x31] == (ShipConfiguration)0x0) {
+      if (((byte *)pSVar22)[0x31] == (byte)0x0) {
         pbVar23 = (std::string *)(pSVar22 + 0x18);
         if ((std::string *)((char *)pSVar14 + 0x32c) != pbVar23) {
           if (0xf < *(uint *)(pSVar22 + 0x2c)) {
