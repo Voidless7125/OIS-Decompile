@@ -15,9 +15,9 @@ not been validated against a game install.
   `reconstruct/COMPILE_STATUS.md` / `compile_status.json`).
 - **Class layouts recovered** for the large majority of the game's classes
   from the Ghidra dumps: names, offsets, pads covering every byte, and
-  `static_assert(sizeof(...) == N)` in each layout header — about 233 of the
+  `static_assert(sizeof(...) == N)` in most layout headers — about 233 of the
   255 class headers carry a recovered layout or a documented stateless/empty
-  status (210 have `sizeof` asserts, 216 carry `// +0xNNN` comments citing the
+  status (210 have `sizeof` asserts, 217 carry `// +0xNNN` comments citing the
   dump).
 - **Real signatures, singleton and virtual-call typing, and template
   stand-ins** recovered from `ois.pdb` public symbols and call-site
@@ -100,9 +100,11 @@ recovery recipe, MSVC-vs-libstdc++ traps, and rules).
 
 ## Legal note
 
-No game assets — audio, models, textures — are included in this release. Use
-assets from a legally purchased copy of *Objects in Space* (the Steam version
-is the one decompiled here; GOG asset structures may differ). `Decompile C/`
-is raw Ghidra reference output and is not built. This is a community
-reverse-engineering effort; the original game binaries and libraries are used
-as reference material only and remain the property of their respective owners.
+No game assets — audio, models, textures — are extracted into the reconstructed
+tree or used by it. The repository does include the original game archive
+(`Objects in Space.7z`, stored via Git LFS) and the game binaries and libraries
+as reference material only; use assets from a legally purchased copy of
+*Objects in Space* (the Steam version is the one decompiled here; GOG asset
+structures may differ). `Decompile C/` is raw Ghidra reference output and is not
+built. This is a community reverse-engineering effort; the original game
+binaries, archive and libraries remain the property of their respective owners.

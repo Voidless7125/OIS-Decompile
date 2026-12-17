@@ -11,8 +11,8 @@ See **[COMPILE_STATUS.md](COMPILE_STATUS.md)** for the live numbers. In short:
 | | |
 |---|---|
 | Translation units (`src/<Class>.cpp`) | **249 / 249 clean, 0 errors** — `clang -m32` syntax/type check against the cocos2d-x 3.15.1 headers |
-| Class declarations (`include/ois/<Class>.hpp`) | 257 class headers, ~2,450 member functions; **0 errors** |
-| Class layouts | recovered for **~236 classes** — members, offsets, sizes and `static_assert` checks |
+| Class declarations (`include/ois/<Class>.hpp`) | 255 class headers, ~2,450 member functions; **0 errors** |
+| Class layouts | recovered for **~233 classes** — members, offsets, sizes and `static_assert` checks |
 | Does it link / run? | **No.** Nothing here is linked or executed. |
 
 "Compiles" is not "understood": the code still contains placeholders
@@ -24,11 +24,11 @@ things nobody has worked out yet. Cleaning a function means removing those.
 1. **Compilable reconstruction.** The Ghidra bodies were mechanically lowered
    into C++ and every translation unit now passes a 32-bit syntax/type check
    against real cocos2d-x 3.15.1 headers.
-2. **Class layouts.** Member layouts were recovered for ~236 classes from the
+2. **Class layouts.** Member layouts were recovered for ~233 classes from the
    `this + 0xNN` accesses in `Decompile C/ois.exe/game/<Class>.c`, the
    constructor/destructor code and the allocation sizes; stateless classes are
-   marked as such. Each header documents its offsets and enforces its size with
-   `static_assert`.
+   marked as such. Most headers document their offsets, and sized layouts
+   enforce their size with `static_assert`.
 3. **Signatures, vtables and templates.** Parameter types, return types,
    const-ness, virtual tables and template arguments were refined from PDB
    mangled names, call sites and vtable slots.
@@ -71,8 +71,10 @@ libraries). Reconstructing those would be wasted effort — the real source exis
   `scripts/fetch_cocos2d.sh` fetches the pinned commit
   `b5d55295025aa4812d26a703da7eb1b46af13c15`; the prebuilt `libcocos2d.lib` is
   what a real build would link.
-- **RakNet** is statically linked. Its source version is **not yet identified**;
-  that has to be pinned before a link step is possible (open item).
+- **RakNet** is statically linked. Its source is pinned to **4.081** by the
+  evidence in `docs/M4_RESEARCH.md` (inference: the exact patch is not embedded
+  in the binaries); the source tree still has to be obtained before a link step
+  is possible.
 - **MSVC STL / CRT** come from the toolchain.
 
 The decompiled copies stay in `Decompile C/` for reference but are not built.
@@ -100,8 +102,8 @@ in `ghidra_compat.h` unless `OIS_REAL_ABI` is defined).
 3. **Placeholders remain.** Unrecovered library calls (`ghidra::lib::…`),
    unknown register/stack inputs (`[pseudo]` variables) and unidentified
    singletons (`any_singleton()`) are still counted in `COMPILE_STATUS.md`.
-4. **RakNet's source version is unresolved**, so a real link step cannot be
-   configured yet.
+4. **RakNet source is not in the repository** (pinned to 4.081), so a real link
+   step cannot be configured yet.
 5. **Signatures and templates are best effort.** Some parameter types and names,
    const-ness and erased template arguments are still inferred, and MSVC ABI
    details are omitted unless `OIS_REAL_ABI` is defined.
