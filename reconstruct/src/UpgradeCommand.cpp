@@ -27,11 +27,11 @@ UpgradeCommand::UpgradeCommand(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
   ghidra::str::ctor((std::string *)this,(std::string *)&param_2);
-  *(undefined4 *)((char *)this + 0x3c) = 0;
+  (*(undefined4 *)&this->functionImpl) = 0;
   // [seh] local_8._0_1_ = 3;
   if (in_stack_00000040 != (int *)0x0) {
-    uVar2 = (**(code **)*in_stack_00000040)(this + 0x18,uVar1);
-    *(undefined4 *)((char *)this + 0x3c) = uVar2;
+    uVar2 = (**(code **)*in_stack_00000040)((UpgradeCommand *)((char *)&this->functionStorage),uVar1);
+    (*(undefined4 *)&this->functionImpl) = uVar2;
   }
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   if (0xf < in_stack_00000018) {
