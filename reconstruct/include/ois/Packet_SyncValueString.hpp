@@ -4,7 +4,20 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
+#pragma pack(push, 1)
 class Packet_SyncValueString {
 public:
     ~Packet_SyncValueString();
+
+    // M2 batch 8 (wt-2): packed network-packet layout, recovered from
+    // Decompile C/ois.exe/game/Packet_SyncValueString.c:14-31 (dtor: std::string at this+0x05,
+    // size +0x15, cap +0x19); unwind/005b0000.c:3337.  The unaligned string start forces
+    // #pragma pack(1): 5 unknown header bytes + 0x18 std::string -> sizeof == 0x1d.
+    // No base class, no vtable.  Map: .agent/packet_syncvaluestring_offsets.md.
+    char headerBytes[5];                       // +0x000  5 unknown prefix bytes before the string (packet header/opcode/payload id); never accessed as fields in the dump
+    std::string value;                         // +0x005  std::string (MSVC 0x18: buffer +0x05, size +0x15, cap +0x19) payload; destroyed/cleared by ~Packet_SyncValueString (Packet_SyncValueString.c:14-31)
 };
+#pragma pack(pop)
+
+static_assert(sizeof(Packet_SyncValueString) == 0x1d,
+              "Packet_SyncValueString layout - see .agent/packet_syncvaluestring_layout.py");
