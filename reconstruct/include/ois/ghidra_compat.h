@@ -422,8 +422,27 @@ template <class T> inline std::uint32_t SUB84(T v, int i) { return std::uint32_t
 template <class T> inline unsigned long long ZEXT48(T v) { return (unsigned long long)(unsigned int)v; }
 template <class T> inline unsigned long long ZEXT816(T v) { return (unsigned long long)v; }
 
+// 12-byte piece written by ZEXT812 (low 12 bytes of an xmm register).
+// M3 shared (wt-1 §5): added the _4_8_ piece and unsigned long long assignment.
+struct ois_xmm12 {
+    union {
+        undefined1 _bytes[12];
+        undefined8 _0_8_;
+        undefined4 _0_4_;
+        struct { undefined1 _lead_4_8_[4]; undefined8 _4_8_; };
+    };
+    ois_xmm12() { for (int i = 0; i < 12; ++i) _bytes[i] = 0; }
+    ois_xmm12 &operator=(unsigned long long v) {
+        for (int i = 0; i < 8; ++i) _bytes[i] = (undefined1)(v >> (8 * i));
+        for (int i = 8; i < 12; ++i) _bytes[i] = 0;
+        return *this;
+    }
+};
+
 // 16-byte widened value; the reconstructed code only ever writes one of the
 // _N_M_ sub-pieces (whole 16-byte, 12-byte, 8-byte or 4-byte pieces).
+// M3 shared (wt-1 §5): added the _0_12_ piece and unsigned long long assignment
+// (mirrors the ShipXmm12/ShipXmm16 workaround in Ship.cpp).
 struct ois_xmm16 {
     union {
         undefined1 _bytes[16];
@@ -432,21 +451,18 @@ struct ois_xmm16 {
         undefined4 _0_4_;
         undefined2 _0_2_;
         undefined1 _0_1_;
+        ois_xmm12 _0_12_;
         struct {
             undefined1 _xmm_12[12];
             undefined4 _12_4_;
         };
     };
     ois_xmm16() { for (int i = 0; i < 16; ++i) _bytes[i] = 0; }
-};
-// 12-byte piece written by ZEXT812 (low 12 bytes of an xmm register).
-struct ois_xmm12 {
-    union {
-        undefined1 _bytes[12];
-        undefined8 _0_8_;
-        undefined4 _0_4_;
-    };
-    ois_xmm12() { for (int i = 0; i < 12; ++i) _bytes[i] = 0; }
+    ois_xmm16 &operator=(unsigned long long v) {
+        for (int i = 0; i < 8; ++i) _bytes[i] = (undefined1)(v >> (8 * i));
+        for (int i = 8; i < 16; ++i) _bytes[i] = 0;
+        return *this;
+    }
 };
 template <class T> inline ois_xmm16 ZEXT416(T v) { ois_xmm16 r; r._0_4_ = (undefined4)v; return r; }
 template <class T> inline ois_xmm12 ZEXT812(T v) { ois_xmm12 r; r._0_4_ = (undefined4)v; return r; }
