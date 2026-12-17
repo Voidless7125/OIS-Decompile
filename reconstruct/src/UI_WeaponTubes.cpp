@@ -157,7 +157,7 @@ void UI_WeaponTubes::render()
   ghidra_u4 uStack_b4;
   AnimationFrames *pAStack_a8;
   AnimationFrames *pAStack_9c;
-  std::string bVar12;
+  uchar bVar12;
   uchar uVar13;
   uchar uVar14;
   Sprite *local_40;
@@ -247,7 +247,7 @@ void UI_WeaponTubes::render()
           (*(int *)&pUVar10->labelTextsEnd) = (*(int *)&pUVar10->labelTextsEnd) + 4;
         }
         pSVar5 = local_38;
-        if ((local_38 == (Sprite *)0x0) || (*(Ship *)(local_38 + 0x3bc) == (byte)0x0)) {
+        if ((local_38 == (Sprite *)0x0) || (*(byte *)((char *)local_38 + 0x3bc) == (byte)0x0)) {
           pAStack_9c = (AnimationFrames *)0x590050;
           ghidra::str::assign
                     ((std::string *)&stack0xffffff70,"WeaponGlyphs_Power_False.png",0x1c);
@@ -269,7 +269,7 @@ void UI_WeaponTubes::render()
           *ppAVar2 = local_30;
           (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
         }
-        if ((pSVar5 == (Sprite *)0x0) || (*(Ship *)(pSVar5 + 0x3fc) == (byte)0x0)) {
+        if ((pSVar5 == (Sprite *)0x0) || (*(byte *)((char *)pSVar5 + 0x3fc) == (byte)0x0)) {
           pAStack_9c = (AnimationFrames *)((uint)((ghidra_u4 *)&pAStack_9c)->_1_3_ << 8);
           pAStack_a8 = (AnimationFrames *)0x590106;
           ghidra::str::assign
@@ -294,7 +294,7 @@ void UI_WeaponTubes::render()
           *ppAVar2 = local_30;
           (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
         }
-        if ((pSVar5 == (Sprite *)0x0) || (*(Ship *)(pSVar5 + 0x3c5) == (byte)0x0)) {
+        if ((pSVar5 == (Sprite *)0x0) || (*(byte *)((char *)pSVar5 + 0x3c5) == (byte)0x0)) {
           pAStack_a8 = (AnimationFrames *)((uint)((ghidra_u4 *)&pAStack_a8)->_1_3_ << 8);
           uStack_b4 = 0x5901c2;
           ghidra::str::assign
@@ -372,7 +372,7 @@ LAB_005902ef:
                              (int)(((float)iVar7 / 100.0) * 0.5 *
                                   *(float *)(*(int *)(*(int *)(*(int *)(iVar8 + 4) + 0x20) + 8) +
                                             0x108)));
-          local_38 = (Sprite *)(float)iVar8;
+          *(float *)&local_38 = (float)iVar8;
           ghidra::str::assign
                     ((std::string *)&stack0xffffff8c,"WeaponGlyphs_Battery.png",0x18);
           pSVar5 = loadSprite(*(std::string *)(&stack0xffffff8c));
@@ -388,28 +388,28 @@ LAB_005902ef:
             *ppAVar2 = (AnimationFrames *)pSVar5;
             (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
           }
-          if ((float)local_38 == 0.0) {
+          if ((*(float *)&local_38) == 0.0) {
             (**(code **)(*(int *)pSVar5 + 0xb4))();
           }
           else {
-            if (20.0 <= (float)local_38) {
-              if (80.0 <= (float)local_38) {
+            if (20.0 <= (*(float *)&local_38)) {
+              if (80.0 <= (*(float *)&local_38)) {
                 uVar14 = '^';
                 uVar13 = 0xa1;
-                bVar12 = (std::string)0x58;
+                bVar12 = (uchar)0x58;
                 pCVar9 = local_19;
               }
               else {
                 uVar14 = '\0';
                 uVar13 = 0xff;
-                bVar12 = (std::string)0xff;
+                bVar12 = (uchar)0xff;
                 pCVar9 = local_16;
               }
             }
             else {
               uVar14 = '\0';
               uVar13 = '\0';
-              bVar12 = (std::string)0x80;
+              bVar12 = (uchar)0x80;
               pCVar9 = local_13;
             }
             iVar8 = *(int *)pSVar5;
@@ -422,25 +422,25 @@ LAB_005902ef:
           (**(code **)(*(int *)pSVar5 + 0x24))();
           iVar8 = *(int *)pSVar5;
           fVar11 = (float10)(**(code **)(iVar8 + 0x74))();
-          local_40 = (Sprite *)(float)fVar11;
+          *(float *)&local_40 = (float)fVar11;
           (**(code **)(iVar8 + 0x2c))();
-          if (20.0 <= (float)local_38) {
-            if (80.0 <= (float)local_38) {
+          if (20.0 <= (*(float *)&local_38)) {
+            if (80.0 <= (*(float *)&local_38)) {
               uVar14 = '^';
-              bVar12 = (std::string)0xa1;
+              bVar12 = (uchar)0xa1;
               uVar13 = 'X';
               pCVar9 = local_22;
             }
             else {
               uVar14 = '\0';
-              bVar12 = (std::string)0xff;
+              bVar12 = (uchar)0xff;
               uVar13 = 0xff;
               pCVar9 = local_1f;
             }
           }
           else {
             uVar14 = '\0';
-            bVar12 = (std::string)0x0;
+            bVar12 = (uchar)0x0;
             uVar13 = 0x80;
             pCVar9 = local_1c;
           }
@@ -530,7 +530,7 @@ void UI_WeaponTubes::mouseHoverUpdate(float param_2)
       iVar6 = *(int *)(iVar2 + 0x3c + iVar6 * 4);
       if (iVar6 != 0) {
         ghidra::str::ctor
-                  (abStack_3c,(&PTR_s_Player_005e2f70)[*(int *)(*(int *)(iVar6 + 0x44) + 0x70)]);
+                  (abStack_3c,(char *)(&PTR_s_Player_005e2f70)[*(int *)(*(int *)(iVar6 + 0x44) + 0x70)]);
         (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(abStack_3c), Color3B());
         // [seh] ExceptionList = local_10;
         return;
