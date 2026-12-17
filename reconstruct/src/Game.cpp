@@ -34,7 +34,7 @@ bool Game::init()
     // [seh] ExceptionList = local_10;
     return false;
   }
-  if (HardwareOutput::(HardwareOutput *)m_instance == (HardwareOutput *)0x0) {
+  if ((HardwareOutput *)HardwareOutput::m_instance == (HardwareOutput *)0x0) {
     pHVar2 = (HardwareOutput *)operator_new(0x14);
     HardwareOutput::m_instance = (GameLogic *)pHVar2;
     *(byte *)(pHVar2) = 0;
@@ -49,7 +49,7 @@ bool Game::init()
   pGVar4 = g_gameLogic;
   pGVar8 = (GameLogic *)((char *)g_gameLogic + 0x71);
   *(undefined4 *)g_gameLogic = 1;
-  if ((*pGVar8 == (byte)0x0) && (pGVar8 = extraout_ECX, ((byte *)pGVar4)[0x72] == (byte)0x0)) {
+  if ((((byte *)g_gameLogic)[0x71] == (byte)0x0) && (pGVar8 = extraout_ECX, ((byte *)pGVar4)[0x72] == (byte)0x0)) {
 LAB_00402d47:
     if (((byte *)pGVar4)[0x70] == (byte)0x0) goto LAB_00402d57;
   }
@@ -146,24 +146,24 @@ void Game::update(float param_1)
   local_14 = pcVar2;
   if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     this_00 = ghidra::any_singleton();
-    (this_00)->runLogic((float)pcVar2);
+    (this_00)->runLogic(param_1);
   }
   if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
     pSVar3 = ghidra::any_singleton();
     (**(code **)(*(int *)pSVar3 + 0x1e8))(param_1);
     pNVar4 = ghidra::any_singleton();
-    (pNVar4)->runLogic((float)pcVar2);
+    (pNVar4)->runLogic(param_1);
   }
   if (((byte *)g_gameLogic)[0x73] == (byte)0x0) {
     if ((((byte *)g_gameLogic)[0x72] != (byte)0x0) || (((byte *)g_gameLogic)[0x71] != (byte)0x0)) {
-      (g_gameLogic)->runClientLogic((float)pcVar2);
+      (g_gameLogic)->runClientLogic(param_1);
     }
     this_02 = g_gameLogic;
     if ((((byte *)g_gameLogic)[0x72] != (byte)0x0) ||
        ((((byte *)g_gameLogic)[0x70] != (byte)0x0 &&
         (pNVar4 = ghidra::any_singleton(), this_02 = extraout_ECX, *(int *)((char *)pNVar4 + 0x1c) == 3))
        )) {
-      (this_02)->runServerLogic((float)pcVar2);
+      (this_02)->runServerLogic(param_1);
     }
   }
   local_1c = 0;
@@ -187,7 +187,7 @@ void Game::update(float param_1)
         this_01 = ghidra::any_singleton();
         ppppuVar6 = (undefined4 ****)local_2c[0];
         uVar7 = local_18;
-        if (*this_01 != (byte)0x0) {
+        if (this_01->enabled != 0) {
           (this_01)->addSound(6, 0x2d, -1, false, true, 1.0);
           ppppuVar6 = (undefined4 ****)local_2c[0];
           uVar7 = local_18;
