@@ -6848,7 +6848,7 @@ SpaceStation * GameLogic::generateSpaceStation(std::string hg_pdb_p0, std::strin
   pSVar2 = (SpaceStation *)operator_new(0x430);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(abStack_3c,(std::string *)&stack0x00000038);
-  this_ = (Ship *)new ((void *)(pSVar2)) SpaceStation(pSVar1);
+  this_ = (Ship *)new ((void *)(pSVar2)) SpaceStation((undefined4)(int)pSVar1,&abStack_3c[0]);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   if ((std::string *)((char *)this_ + 8) != (std::string *)&param_2) {
     pbVar3 = (std::string *)&param_2;
@@ -6963,7 +6963,7 @@ Ship * GameLogic::generateShip(std::string hg_pdb_p0, std::string hg_pdb_p1, std
   // [seh] local_8._0_1_ = 5;
   ghidra::str::ctor(abStack_5c,(std::string *)&param_4);
   // [seh] local_8._0_1_ = 4;
-  pSVar4 = (Ship *)new ((void *)(pSVar4)) Ship(pSVar3, param_2);
+  pSVar4 = (Ship *)new ((void *)(pSVar4)) Ship((int)pSVar3,param_2,abStack_5c);
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
   (pSVar4)->setSector(param_3);
   uStack_38 = 0x40e3c4;
