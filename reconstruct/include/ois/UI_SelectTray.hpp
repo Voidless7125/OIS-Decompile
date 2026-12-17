@@ -6,6 +6,41 @@
 
 class UI_SelectTray {
 public:
+// M2 batch 2 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_SelectTray.c
+// (8 definitions, 247 receiver-relative accesses -> own offsets 0x428..0x46c) and the factory
+// Screen_Custom.c:2870-2898 (`operator_new(0x470)`, ScreenElement ctor, vftable, zeroed fields
+// +0x428..+0x468, set +0x46c = Widget width - 0x1a, +0x458 = Widget +0x160 string pointer);
+// the deleting dtor frees 0x470 bytes (UI_SelectTray.c:11).
+//
+// sizeof(UI_SelectTray) == 0x470 (1136).  Base is ScreenElement 0x428 (Screen_Custom.c:2874-2877,
+// dtor UI_SelectTray.c:90-92 Widget/Node).  Flat-header pad 0x000..0x428.
+// Layout: visibleRows/scrollStart/panelWidth, three Scale9Sprite* + label UIText* pairs,
+// two pointer triples (UIText labels with +0x138 release; std::string possible values stride
+// 0x18), the Widget+0x160 std::string* value pointer, two hover byte flags and clickWidth.
+// Evidence/access table: .agent/ui_selecttray_offsets.md; asserts in
+// .agent/check_ui_selecttray_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2874-2877, dtor UI_SelectTray.c:90-92
+    int visibleRows;                           // +0x428  number of option rows visible at once: render computes it from embedded Widget height (+0x2a4) as (height - 6) / 8 (:203); render draws a row when scrollStart <= row <= scrollStart + visibleRows (:235-236); mouseUp uses it as the scroll window size (:510-518)
+    undefined4 field_0x42c;                    // +0x42c  factory-initialised dword: zeroed in Screen_Custom.c:2879 and never read or written anywhere else in this dump
+    int scrollStart;                           // +0x430  index of the first value string currently drawn: zeroed by the factory (Screen_Custom.c:2880); render offsets each drawn row by it and tests row - it (:235-236); mouseUp adjusts it when the selected value is outside the window / scrolled (:512, :518)
+    int panelWidth;                            // +0x434  width of the tray background/value panel: render sets it to embedded Widget width (+0x2a0) - 0xd (:205); used for the background sprite size (:223, :233) and the text label width
+    Scale9Sprite * prevButton;                 // +0x438  previous-value arrow background Scale9Sprite: zeroed by the factory (Screen_Custom.c:2882); render creates it (:290), sizes it 12x12, attaches the label; cleanupRender/dtor release it through vtable +0x138 (:38-40, :107-109)
+    UIText * prevButtonLabel;                  // +0x43c  previous-value arrow label UIText ('`%c`a1' glyph): zeroed by the factory (Screen_Custom.c:2883); render creates it (:314) and attaches it to prevButton; cleanupRender/dtor release it (:42-44, :111-113)
+    Scale9Sprite * nextButton;                 // +0x440  next-value arrow background Scale9Sprite: zeroed by the factory (Screen_Custom.c:2884); render creates it in the canNext branches (:332, :350), sizes it 12x12; cleanupRender/dtor release it (:46-48, :115-117)
+    UIText * nextButtonLabel;                  // +0x444  next-value arrow label UIText ('`%c`a2' glyph): zeroed by the factory (Screen_Custom.c:2885); render creates it (:385) and attaches it to nextButton; cleanupRender/dtor release it (:50-52, :119-121)
+    Scale9Sprite * trayBackground;             // +0x448  tray panel background Scale9Sprite: zeroed by the factory (Screen_Custom.c:2886); render creates it first (:212), sizes it to (panelWidth +0x434, Widget height +0x2a4) (:223-227) and positions it; cleanupRender/dtor release it (:54-56, :123-125)
+    void * optionLabelsBegin;                  // +0x44c  std::vector<UIText *> begin: zeroed by the factory (Screen_Custom.c:2887); render pushes one UIText per visible value entering the scroll window (:256-268); cleanupRender/dtor release each pointer via vtable +0x138 and free the block (:49-86, :117-154)
+    void * optionLabelsEnd;                    // +0x450  std::vector<UIText *> end for +0x44c: zeroed by the factory (Screen_Custom.c:2888); advanced by 4 on each push (:272), walked as (end - begin) >> 2 in cleanupRender/dtor (:50, :59, :118, :127)
+    void * optionLabelsCap;                    // +0x454  std::vector<UIText *> capacity for +0x44c: zeroed by the factory (Screen_Custom.c:2889); compared with end before _Emplace_reallocate (:257-258) and used for the freed byte count ((cap - begin) & ~3) (:65, :75)
+    std::string * valueText;                   // +0x458  pointer to the current-value std::string: set by the factory from Widget +0x160 (Screen_Custom.c:2898); render compares its content against every possible value and draws the matching label (:237-247); mouseUp compares it against each entry to find the selected index and scroll it into view (:498-521)
+    void * possibleValuesBegin;                // +0x45c  std::vector<std::string> begin (element stride 0x18): zeroed by the factory (Screen_Custom.c:2890); render steals the vector returned by getShipCheckDataPossibleValues (:182-197, :265-268); mouseUp maps the clicked row to an entry and gets the count as (end - begin)/0x18 (:479-500); dtor tidies it (:72)
+    void * possibleValuesEnd;                  // +0x460  std::vector<std::string> end for +0x45c: zeroed by the factory (Screen_Custom.c:2891); copied with the stolen vector (:186), used as the loop bound (end - begin)/0x18 in render/mouseUp (:240-241, :268, :479, :500)
+    void * possibleValuesCap;                  // +0x464  std::vector<std::string> capacity for +0x45c: zeroed by the factory (Screen_Custom.c:2892); copied with the stolen vector (:187), no other write in this dump
+    undefined1 hoverPrev;                      // +0x468  pointer-over-prev-arrow hover flag: zeroed by the factory (Screen_Custom.c:2893 word store with +0x469); read in render to pick the prev arrow highlight (:318, :377) and in mouseUp for the click action (:474, :526); checkButtonStates reads/writes it (:574, :579); mouseCancel clears the word (:538)
+    undefined1 hoverNext;                      // +0x469  pointer-over-next-arrow hover flag: high byte of the factory's word zero store (Screen_Custom.c:2893); read in render/mouseUp (:367, :377, :475), written by checkButtonStates (:574, :578)
+    char pad_0x46a[2];                         // +0x46a  alignment filler before clickWidth
+    int clickWidth;                            // +0x46c  width of the clickable middle strip: set by the factory to Widget width (+0x10) - 0x1a (Screen_Custom.c:2896); mouseUp rejects clicks where x < 2 or x > clickWidth + 2 (:476); never written in UI_SelectTray.c
+
     ~UI_SelectTray();
     void cleanupRender();
     void render();
@@ -15,3 +50,4 @@ public:
     bool checkButtonStates(Vec2 param_1);
     static undefined4 vftable;  // data symbol used as UI_SelectTray::vftable
 };
+static_assert(sizeof(UI_SelectTray) == 0x470, "sizeof(UI_SelectTray)");
