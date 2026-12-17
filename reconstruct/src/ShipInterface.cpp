@@ -323,7 +323,7 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
   Vec2 *unaff_EDI;
   int iVar10;
   float fVar11;
-  undefined1 *puVar12;
+  float fJumpRange;   // M3 pilot: was undefined1 *puVar12 (Ghidra typed the float slot as a pointer)
   float fVar13;
   undefined4 *******local_68;
   int iStack_64;
@@ -360,13 +360,13 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
   (param_1)->distanceToDecelerateFromFull();
   iVar9 = (int)fVar11;
   if (*(int *)(param_1->field_0x40 + 0x18) == 0) {
-    puVar12 = &DAT_bf800000;
+    fJumpRange = *(float *)&DAT_bf800000;   // -1.0f (DAT_bf800000 = 0xbf800000)
   }
   else {
-    puVar12 = (undefined1 *)
+    fJumpRange = (float)
               (360.0 / *(float *)(*(int *)(*(int *)(param_1->field_0x40 + 0x18) + 8) + 0x104));
   }
-  iVar10 = (int)(float)puVar12;
+  iVar10 = (int)fJumpRange;
   if ((iVar9 == -1) || (iVar10 == -1)) {
     (this_01)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)&DAT_00000002);
     iVar9 = -1;
@@ -376,7 +376,7 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
     goto LAB_004df4c0;
   }
   (param_1)->getSpeed();
-  if (((float)puVar12 == 0.0) &&
+  if ((fJumpRange == 0.0) &&
      ((uint)((*(int *)&param_1->vector1End) - (*(int *)&param_1->vector1Begin)) < 0x20)) {
     iVar9 = iVar9 * 2;
   }
@@ -2952,7 +2952,9 @@ bool ShipInterface::doJmpBeginJump(Ship * param_1, int param_2, int param_3, int
       (param_1)->beginJump(0, Vec2());
       iVar5 = -1;
       pPVar3 = ghidra::any_singleton();
-      (pPVar3)->moveToCameraPos(iVar5, (float)pSVar6);
+      // M3 pilot: float arg from global 0x631508 = 0.15f (disasm 0x4e21af movss xmm2,[0x631508]);
+      // Ghidra showed it as (float)pSVar6 (uninitialised pointer slot).
+      (pPVar3)->moveToCameraPos(iVar5, 0.15f);
       bVar4 = true;
       pPVar3 = ghidra::any_singleton();
       (pPVar3)->switchJumpMode(bVar4);
@@ -4840,7 +4842,9 @@ LAB_004e49df:
         (param_1)->beginJump(0, Vec2());
         iVar14 = -1;
         pPVar4 = ghidra::any_singleton();
-        (pPVar4)->moveToCameraPos(iVar14, (float)pbVar2);
+        // M3 pilot: float arg from global 0x631508 = 0.15f (disasm 0x4e4a75 movss xmm2,[0x631508]);
+        // Ghidra showed it as (float)pbVar2.
+        (pPVar4)->moveToCameraPos(iVar14, 0.15f);
         bVar1 = true;
         pPVar4 = ghidra::any_singleton();
         (pPVar4)->switchJumpMode(bVar1);
@@ -5325,9 +5329,13 @@ bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int pa
     local_24 = (float)*(double *)((char *)local_18 + 0x30);
     // [seh] local_8 = 5;
     fVar5 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_20);
-    local_14 = (Stats *)(0x5f3759df - ((uint)fVar5 >> 1));
-    fVar5 = ((1.5 - fVar5 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 * fVar5) /
-            10.0;
+    // M3 pilot: Quake rsqrt magic-number idiom on float bits (Ghidra typed the slots as
+    // Stats* / SpaceStation* because the stack slots are reused for pointers elsewhere).
+    {
+      uint uBits = 0x5f3759df - (*(uint *)&fVar5 >> 1);
+      float fInv = *(float *)&uBits;
+      fVar5 = ((1.5 - fVar5 * 0.5 * fInv * fInv) * fInv * fVar5) / 10.0;
+    }
     // [seh] local_8 = 0xffffffff;
     if (fVar5 < 30.0) {
       iVar4 = 0;
@@ -5350,10 +5358,12 @@ bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int pa
       local_38 = (float)*(int *)((char *)this_01 + 0x7c);
       local_34 = (float)*(int *)((char *)this_01 + 0x80);
       // [seh] local_8 = 7;
-      local_18 = (SpaceStation *)((Vec2 *)&local_38)->getDistanceSq(*(Vec2 *)&local_30);
-      local_14 = (Stats *)(0x5f3759df - ((uint)local_18 >> 1));
-      fVar5 = (1.5 - (float)local_18 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 *
-              (float)local_18 + 60.0;
+      {
+        float fDistSq = ((Vec2 *)&local_38)->getDistanceSq(*(Vec2 *)&local_30);
+        uint uBits = 0x5f3759df - (*(uint *)&fDistSq >> 1);
+        float fInv = *(float *)&uBits;
+        fVar5 = (1.5 - fDistSq * 0.5 * fInv * fInv) * fInv * fDistSq + 60.0;
+      }
       // [seh] local_8 = 0xffffffff;
       this_01 = extraout_ECX_01;
     }
@@ -6103,6 +6113,7 @@ bool ShipInterface::doJettisonCargo(Ship * param_1, int param_2, int param_3, in
     local_30 = (SyntheticObject *)0x0;
     pSVar7 = local_30;
     if (*(int *)((int)local_3c + 0xa0) - iVar9 >> 2 != 0) {
+      float fInvSqrt = 0.0f;   // M3 pilot: refined rsqrt of the current candidate distance
       uVar15 = 0;
       do {
         iVar9 = *(int *)(iVar9 + uVar15 * 4);
@@ -6111,11 +6122,13 @@ bool ShipInterface::doJettisonCargo(Ship * param_1, int param_2, int param_3, in
         // [seh] local_8._0_1_ = 1;
         // [seh] local_8._1_3_ = 0;
         fVar16 = ((Vec2 *)&local_50)->getDistanceSq(*(Vec2 *)&local_48);
-        local_30 = (SyntheticObject *)(0x5f3759df - ((uint)fVar16 >> 1));
-        local_34 = (undefined1 *)
-                   ((1.5 - fVar16 * 0.5 * (float)local_30 * (float)local_30) * (float)local_30 *
-                   fVar16);
-        if (5.0 < (float)local_34) {
+        // M3 pilot: Quake rsqrt on float bits; Ghidra typed the slots as SyntheticObject* / undefined1*.
+        {
+          uint uBits = 0x5f3759df - (*(uint *)&fVar16 >> 1);
+          float fInv = *(float *)&uBits;
+          fInvSqrt = (1.5 - fVar16 * 0.5 * fInv * fInv) * fInv * fVar16;
+        }
+        if (5.0 < fInvSqrt) {
 LAB_004e645f:
           bVar6 = false;
         }
@@ -6127,10 +6140,12 @@ LAB_004e645f:
             bVar5 = true;
             local_30 = (SyntheticObject *)0x1;
             fVar16 = ((Vec2 *)&local_58)->getDistanceSq(*(Vec2 *)&local_48);
-            local_30 = (SyntheticObject *)(0x5f3759df - ((uint)fVar16 >> 1));
-            if ((float)local_34 <=
-                (1.5 - fVar16 * 0.5 * (float)local_30 * (float)local_30) * (float)local_30 * fVar16)
-            goto LAB_004e645f;
+            {
+              uint uBits = 0x5f3759df - (*(uint *)&fVar16 >> 1);
+              float fInv = *(float *)&uBits;
+              if (fInvSqrt <= (1.5 - fVar16 * 0.5 * fInv * fInv) * fInv * fVar16)
+                goto LAB_004e645f;
+            }
           }
           bVar6 = true;
         }
@@ -6471,10 +6486,11 @@ bool ShipInterface::doJettisonAllCargo(Ship * param_1, int param_2, int param_3,
     dVar10 = (double)(iVar6 % 0x168 + -1) * 0.017453292519943295;
     local_34 = dVar10;
     __libm_sse2_sin_precise();
-    local_28 = (Stats *)(float)(dVar10 * (double)local_24);
+    // M3 pilot: sin result; Ghidra typed this float slot as Stats* (pointer slot reused later).
+    float fSin = (float)(dVar10 * (double)local_24);
     __libm_sse2_cos_precise();
     local_34._4_4_ = (float)(local_34 * (double)local_24);
-    local_34._0_4_ = (float)local_28;
+    local_34._0_4_ = fSin;
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     ((Vec2 *)&local_3c)->operator+(*(Vec2 *)&local_44);
     pbVar8 =(std::string *)&param_1->field_0x238;
@@ -9430,7 +9446,7 @@ bool ShipInterface::doTimeSlower(Ship * param_1, int param_2, int param_3, int p
     return true;
   }
   strUsingArgs(acStack_98,"Time compression: %.0fx",
-               (double)(float)(&timeCompressionScales)[*(int *)((char *)pGVar2 + 100)]);
+               (double)timeCompressionScales[*(int *)((char *)pGVar2 + 100)]);
   GameLogic::setTimeCompressionText(*(std::string *)(acStack_98));
   iVar4 = -1;
   SVar3 = 10;
@@ -9464,7 +9480,7 @@ bool ShipInterface::doTimeFaster(Ship * param_1, int param_2, int param_3, int p
     *(undefined4 *)((char *)pGVar1 + 100) = 2;
     return true;
   }
-  strUsingArgs(acStack_98,"Time compression: %.0fx",(double)(float)(&timeCompressionScales)[iVar3]);
+  strUsingArgs(acStack_98,"Time compression: %.0fx",(double)timeCompressionScales[iVar3]);
   GameLogic::setTimeCompressionText(*(std::string *)(acStack_98));
   iVar3 = -1;
   SVar2 = 10;

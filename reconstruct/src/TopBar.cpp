@@ -489,7 +489,7 @@ LAB_005628ac:
   }
 LAB_005628ea:
   if (((byte *)g_gameLogic)[0x73] == (byte)0x0) {
-    iVar2 = (int)(float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)];
+    iVar2 = (int)timeCompressionScales[*(int *)(g_gameLogic + 100)];
   }
   else {
     iVar2 = -1;
@@ -954,8 +954,8 @@ LAB_005635ea:
   }
   if ((((byte *)g_gameLogic)[0x73] != (byte)0x0) ||
      ((0 < *(int *)(g_gameLogic + 100) &&
-      (((float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] == 2.0 ||
-       ((float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] == 4.0)))))) {
+      ((timeCompressionScales[*(int *)(g_gameLogic + 100)] == 2.0 ||
+       (timeCompressionScales[*(int *)(g_gameLogic + 100)] == 4.0)))))) {
     strUsingArgs((char *)&stack0xfffffea4);
     pSVar6 = loadSprite(*(std::string *)(&stack0xfffffea4));
     local_108 = pSVar6;

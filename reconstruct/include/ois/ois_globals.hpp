@@ -659,7 +659,9 @@ extern undefined DAT_005be042;
 extern undefined DAT_005be068;
 extern undefined DAT_005be0c0;
 extern undefined DAT_005be18b;
-extern float * timeCompressionScales;
+// M3 pilot: float[3] = {1.0, 2.0, 4.0} at VA 0x5d0120 (ois.exe bytes; disasm 0x4e9d50
+// movss xmm0,[ecx*4+0x5d0120]); Ghidra typed the symbol float* and emitted (&sym)[i].
+extern float timeCompressionScales[];
 extern pointer PTR_s_comp_005dfd08;
 extern undefined DAT_005be229;
 extern undefined DAT_005be260;
