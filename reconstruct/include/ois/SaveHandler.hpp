@@ -24,4 +24,17 @@ public:
     void loadGameV9(_iobuf * param_1);
     void loadGameV10(_iobuf * param_1);
     void loadGameV11(_iobuf * param_1);
+
+    // Layout: recovered from the inlined ctor in
+    // Decompile C/ois.exe/game/Singleton.c:556-587 (Singleton<SaveHandler>::getInstance):
+    // `operator_new(0x2c)` (:571), empty std::string at +0x14 (:574-578) and five
+    // SaveMetaData allocations (operator_new(0x108)) stored at +0x00..+0x10 (:579-585).
+    // SaveHandler.c has no literal this+0xNN access -- the slots are indexed dynamically:
+    // `this + *(int *)(g_gameLogic + 0x74) * 4` (:883, :892, :895, :924, local_48 alias
+    // :1536) and `local_80 + param_1 * 4` (:735).
+    // sizeof(SaveHandler) == 0x2c.  Under -m32: ptr 4, std::string 0x18.
+    // No vtable (no virtual functions).
+    SaveMetaData * saveData[5];                // +0x000  five save-slot metadata pointers (SaveMetaData is 0x108 bytes); slot index = g_gameLogic+0x74 / param_1  [Singleton.c:579-585; SaveHandler.c:735, :883, :892, :895, :924, :1536]
+    std::string lastSaveLocation;              // +0x014  std::string (size +0x24, cap +0x28), initialised empty by the singleton ctor; read cross-file as "Last save was aboard %s"  [Singleton.c:574-578; TabletManager.c:234-236]
 };
+static_assert(sizeof(SaveHandler) == 0x2c, "sizeof(SaveHandler)");

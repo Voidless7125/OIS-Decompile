@@ -732,7 +732,7 @@ SaveMetaData * SaveHandler::metadataForSave(int param_1)
     fread(local_84,4,1,_File);
     readLengthString(p_Var2);
     // [seh] local_8._0_1_ = 2;
-    pSVar1 = local_80 + param_1 * 4;
+    pSVar1 = (SaveHandler *)&local_80->saveData[param_1];
     pSVar6 = *(SaveMetaData **)pSVar1;
     this_00 = extraout_ECX;
     if (pSVar6 != (SaveMetaData *)0x0) {
@@ -888,7 +888,7 @@ void SaveHandler::loadGame()
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     debugPrint("SAVEHANDLER","Scenario: %s");
     local_94 = g_gameLogic;
-    pSVar5 = *(SaveMetaData **)(this + *(int *)(g_gameLogic + 0x74) * 4);
+    pSVar5 = this->saveData[*(int *)(g_gameLogic + 0x74)];
     this_00 = extraout_ECX;
     if (pSVar5 != (SaveMetaData *)0x0) {
       (pSVar5)->~SaveMetaData();
@@ -897,10 +897,10 @@ void SaveHandler::loadGame()
     }
     pGVar2 = g_gameLogic;
     pSVar5 = (this_00)->unpackMetaData((_iobuf *)_File);
-    *(SaveMetaData **)(this + *(int *)(pGVar2 + 0x74) * 4) = pSVar5;
+    this->saveData[*(int *)(pGVar2 + 0x74)] = pSVar5;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff40,
-               (std::string *)(*(int *)(this + *(int *)(pGVar2 + 0x74) * 4) + 0x94));
+               (std::string *)((int)this->saveData[*(int *)(pGVar2 + 0x74)] + 0x94));
     ((DateTime *)(g_gameLogic + 0x17c))->setFromString(*(std::string *)(&stack0xffffff40));
     debugPrint("SAVEHANDLER","Save game version %d (OiS Version %s) located in file %s...");
     switch(local_90._Placeholder) {
@@ -929,7 +929,7 @@ void SaveHandler::loadGame()
       debugPrint("SAVEHANDLER","Unknown save version. Cancelling load.");
     }
     fclose(_File);
-    iVar1 = *(int *)(this + *(int *)(g_gameLogic + 0x74) * 4);
+    iVar1 = (int)this->saveData[*(int *)(g_gameLogic + 0x74)];
     pbVar6 = (std::string *)(iVar1 + 0x30);
     if ((std::string *)(*(int *)(g_gameData + 0x124) + 4) != pbVar6) {
       if (0xf < *(uint *)(iVar1 + 0x44)) {
@@ -1541,7 +1541,7 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
   *(AnimationFrames **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44;
   pSVar8 = V12::loadShip((_iobuf *)pbVar7);
   *(Ship **)(g_gameData + 0xd0) = pSVar8;
-  iVar18 = *(int *)(local_48 + *(int *)(g_gameLogic + 0x74) * 4);
+  iVar18 = (int)local_48->saveData[*(int *)(g_gameLogic + 0x74)];
   pbVar15 = (std::string *)(iVar18 + 0x30);
   if ((std::string *)(pSVar8 + 0x80) != pbVar15) {
     if (0xf < *(uint *)(iVar18 + 0x44)) {
