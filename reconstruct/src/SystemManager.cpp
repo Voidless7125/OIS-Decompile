@@ -322,7 +322,7 @@ LAB_005238ff:
   (this_00)->resetDefaultEMCONState();
   switch(*(undefined4 *)(*(int *)((char *)this_00 + 8) + 4)) {
   case 7:
-    if ((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1))
+    if ((*(int *)((char *)g_gameData + 0xcc) == 0) || (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 1))
     goto switchD_0052396a_caseD_9;
     param_1 = local_40;
     *(byte *)&(local_40[0]) = 0;
@@ -913,7 +913,7 @@ void SystemManager::resetHardware(int param_1)
   iVar4 = (*(int *)&this->modules);
   if ((*(int *)((char *)&this->modules + 0x4)) - iVar4 >> 2 != 0) {
     do {
-      if (((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)
+      if (((*(int *)((char *)g_gameData + 0xcc) == 0) || (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 1)
           ) || (*(int *)(*(int *)(*(int *)(iVar4 + uVar6 * 4) + 8) + 4) != 9)) {
         if ((param_1 == 100) || (iVar4 = rand(), iVar4 % 100 + 1 <= param_1)) {
           uStack_34 = 0x52456c;
@@ -934,8 +934,8 @@ void SystemManager::resetHardware(int param_1)
           }
           piVar1 = *(int **)((*(int *)&this->modules) + uVar6 * 4);
           if (*(int *)(piVar1[2] + 4) == 2) {
-            if ((*(int *)(g_gameData + 0xcc) == 0) ||
-               (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)) {
+            if ((*(int *)((char *)g_gameData + 0xcc) == 0) ||
+               (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 1)) {
               iVar4 = rand();
               *(float *)(*(int *)((*(int *)&this->modules) + uVar6 * 4) + 0x5c) =
                    (float)iVar4 / 32767.0;
@@ -1033,7 +1033,7 @@ void SystemManager::runAttritionLogic(float param_1)
   int local_48;
   
   pGVar1 = g_gameData;
-  if ((((((*(int *)&this->ship) != 0) && (iVar2 = *(int *)(g_gameData + 0xcc), iVar2 != 0)) &&
+  if ((((((*(int *)&this->ship) != 0) && (iVar2 = *(int *)((char *)g_gameData + 0xcc), iVar2 != 0)) &&
        (*(int *)(iVar2 + 0x70) == 2)) &&
       ((*(char *)((*(int *)&this->ship) + 0x234) != '\0' && (*(char *)(iVar2 + 0x377) == '\0')))) &&
      (((*(int *)((char *)&this->modules + 0x4)) - (*(int *)&this->modules) >> 2 != 0 &&
