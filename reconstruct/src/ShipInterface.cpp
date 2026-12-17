@@ -426,12 +426,12 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
 ), uVar3 = local_8, pSVar5 != (SyntheticObject *)0x0)) {
           strUsingArgs((char *)local_2c);
           // [seh] local_8 = 8;
-          pppppppuVar7 = local_2c;
+          pppppppuVar7 = (undefined4 *******)local_2c;   // M3 pilot: std::string buffer pointer (Ghidra temp-loss)
           if (0xf < local_18) {
             pppppppuVar7 = local_2c[0];
           }
           iStack_64 = local_1c + (int)pppppppuVar7;
-          local_68 = local_2c;
+          local_68 = (undefined4 *******)local_2c;   // M3 pilot: std::string buffer pointer
           if (0xf < local_18) {
             local_68 = local_2c[0];
           }
@@ -477,12 +477,12 @@ bool ShipInterface::doPlotCourse(Ship * param_1, int param_2, int param_3, int p
            (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
           strUsingArgs((char *)local_2c);
           // [seh] local_8 = 5;
-          pppppppuVar7 = local_2c;
+          pppppppuVar7 = (undefined4 *******)local_2c;   // M3 pilot: std::string buffer pointer (Ghidra temp-loss)
           if (0xf < local_18) {
             pppppppuVar7 = local_2c[0];
           }
           iStack_64 = local_1c + (int)pppppppuVar7;
-          local_68 = local_2c;
+          local_68 = (undefined4 *******)local_2c;   // M3 pilot: std::string buffer pointer
           if (0xf < local_18) {
             local_68 = local_2c[0];
           }
@@ -546,7 +546,9 @@ LAB_004df438:
       if (fVar11 < fVar13) {
 LAB_004df486:
         // [seh] local_8 = uVar3;
-        (param_1)->addWaypoint();
+        // M3 pilot: dropped Vec2 arg from disasm 0x4df470-0x4df488 (pushes Ship+0x1b8, Ship+0x1bc);
+        // PDB ?addWaypoint@Ship@@QAEXVVec2@cocos2d@@@Z (Ship.hpp still has the bogus (undefined4,undefined4) overload).
+        (param_1)->addWaypoint(*(undefined4 *)&param_1->field_0x1b8, *(undefined4 *)&param_1->field_0x1bc);
         soundHigh((Ship *)pVVar4);
         goto LAB_004df4c0;
       }
@@ -1783,7 +1785,8 @@ bool ShipInterface::doTogglePwrCurrentModuleEmcon(Ship * param_1, int param_2, i
 LAB_004e0b54:
   cVar1 = *(char *)(iVar5 + 0x14);
   pSVar4 = (this_)->getModule(iVar2);
-  pSVar4[0x14] = (ShipModule)(cVar1 == '\0');
+  // M3 pilot: byte at ShipModule+0x14 (Ghidra opaque-type index; ShipModule layout not recovered yet).
+  *(undefined1 *)((char *)pSVar4 + 0x14) = (cVar1 == '\0');
   this_00 = ghidra::any_singleton();
   (this_00)->playSound(param_1, (cVar1 != '\0') + 8, -1);
   return true;
@@ -2721,11 +2724,11 @@ bool ShipInterface::doJmpSetJumpDestination(Ship * param_1, int param_2, int par
             QVar3 = ((GameObject *)&param_1->gameObjectName)->getQuadrant();
             this_00 = (*(LogSystem **)&param_1->logOrComms);
             if ((*(Quadrant *)&param_1->field_0x60) == QVar3) {
-              (this_00)->addLogLine((LogPriority)this_00,&DAT_00000001,
+              (this_00)->addLogLine((LogPriority)this_00,(char *)&DAT_00000001,
                          "Jump destination set. In jump quadrant.");
             }
             else {
-              (this_00)->addLogLine((LogPriority)this_00,&DAT_00000002,
+              (this_00)->addLogLine((LogPriority)this_00,(char *)&DAT_00000002,
                          "Jump destination set. Maneuver to quadrant %s.",
                          (&PTR_s_A_005e13d4)[(*(Quadrant *)&param_1->field_0x60)]);
             }
@@ -3045,7 +3048,7 @@ bool ShipInterface::doTutorialJump(Ship * param_1, int param_2, int param_3, int
   puVar5 = (undefined2 *)new (local_13) cocos2d::Color3B(0x80,'\0',0x80);
   *(undefined2 *)((char *)pPVar4 + 0x3cc) = *puVar5;
   *(PresentationInterface *)((char *)pPVar4 + 0x3ce) = *(PresentationInterface *)(puVar5 + 1);
-  bVar1 = ((Color3B *)((char *)pPVar4 + 0x3cf))->operator==((Color3B *)((char *)pPVar4 + 0x3cc));
+  bVar1 = ((Color3B *)((char *)pPVar4 + 0x3cf))->operator==(*(Color3B *)((char *)pPVar4 + 0x3cc));
   if (!bVar1) {
     *(undefined4 *)((char *)pPVar4 + 0x3c4) = 0;
     *(undefined4 *)((char *)pPVar4 + 0x3c8) = 0x40000000;
@@ -3060,7 +3063,9 @@ bool ShipInterface::doTutorialJump(Ship * param_1, int param_2, int param_3, int
          (PresentationInterface *)new ((void *)(pPVar4)) PresentationInterface();
   }
   // [seh] local_8 = 0xffffffff;
-  (Singleton<PresentationInterface>::instance)->addShake();
+  // M3 pilot: dropped args from disasm 0x4e24aa-0x4e24c3: xmm1=[0x6314e0]=0.05f, xmm2=[0x6316ac]=3.5f,
+  // string temp local_40 (PDB ?addShake@PresentationInterface@@QAEXV?$basic_string@...@@MM@Z).
+  (Singleton<PresentationInterface>::instance)->addShake(*(std::string *)local_40, 0.05f, 3.5f);
   debugPrint("WORLD","Began tutorial-mode jump");
   // [seh] ExceptionList = local_10;
   return true;
@@ -3688,7 +3693,8 @@ bool ShipInterface::doViewWire(Ship * param_1, int param_2, int param_3, int par
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
-  Singleton<TradeEngine>::instance[0x128] = (byte)0x1;
+  // M3 pilot: byte store at TradeEngine+0x128 (M2 cross-file leftover: pointer index on real-sized class).
+  *(byte *)((char *)Singleton<TradeEngine>::instance + 0x128) = 1;
   // [seh] ExceptionList = local_10;
   return true;
 }
@@ -3748,7 +3754,9 @@ bool ShipInterface::doDock(Ship * param_1, int param_2, int param_3, int param_4
          (PresentationInterface *)new ((void *)(this_)) PresentationInterface();
   }
   // [seh] local_8 = 0xffffffff;
-  (Singleton<PresentationInterface>::instance)->addShake();
+  // M3 pilot: dropped args from disasm 0x4e32bb-0x4e32d4: xmm1=[0x6314d8]=0.03f, xmm2=[0x631550]=0.8f,
+  // string temp local_3c.
+  (Singleton<PresentationInterface>::instance)->addShake(*(std::string *)local_3c, 0.03f, 0.8f);
   iVar7 = -1;
   SVar6 = 0x29;
   uStack_34 = 0x4e32e3;
@@ -4577,7 +4585,7 @@ bool ShipInterface::doRescindDockingPermission(Ship * param_1, int param_2, int 
       in_ECX = (LogSystem *)CONCAT31((int3)((uint)extraout_ECX_00 >> 8),1);
     }
     pSVar5 = (SpaceStation *)((char *)this_loc + 8);
-    if ((char)in_ECX == '\0') {
+    if ((char)(uint)in_ECX == '\0') {   // M3 pilot: low byte of pointer-sized flag slot
       if (0xf < *(uint *)((char *)this_loc + 0x1c)) {
         pSVar5 = *(SpaceStation **)pSVar5;
       }
@@ -9040,7 +9048,7 @@ bool ShipInterface::doMechanicBuyArmament(Ship * param_1, int param_2, int param
       (*(BankAccount **)(g_gameData + 0x124))->addTransaction(uVar8, 0xffffffe7, *(std::string *)(local_3c));
     }
     else {
-      pcVar3 = (&PTR_s_m10_005dfacc)[param_2];
+      pcVar3 = (char *)(&PTR_s_m10_005dfacc)[param_2];
       local_3c[0] = (std::string)0x0;
       pcVar9 = pcVar3;
       do {
@@ -9501,7 +9509,6 @@ bool ShipInterface::doBeginGame(Ship * param_1, int param_2, int param_3, int pa
 
 {
   bool bVar1;
-  GameLogic GVar2;
   Scenario *pSVar3;
   SaveHandler *this_loc;
   GameLogic *pGVar4;
@@ -9523,9 +9530,9 @@ bool ShipInterface::doBeginGame(Ship * param_1, int param_2, int param_3, int pa
 LAB_004e9f18:
     if (*(int *)((char *)pSVar3 + 0x6c) == 1) {
       ghidra::any_singleton();
-      GVar2 = (GameLogic)(this_00)->saveExists(*(int *)(g_gameLogic + 0x74));
-      pGVar4 = g_gameLogic;
-      g_gameLogic[0x1c5] = GVar2;
+      // M3 pilot: SaveHandler::saveExists returns bool stored in GameLogic byte +0x1c5
+      // (GameLogic.hpp field_0x1c4 comment: byte +0x1c5 read as bool; PDB ?saveExists@SaveHandler@@QAE_NH@Z).
+      ((byte *)g_gameLogic)[0x1c5] = (this_00)->saveExists(*(int *)((char *)g_gameLogic + 0x74));
       goto LAB_004e9efa;
     }
   }
@@ -9821,7 +9828,7 @@ bool ShipInterface::doSendReadyCommand(Ship * param_1, int param_2, int param_3,
   (**(code **)(*piVar1 + 0x50))(&local_8,2,1,3,0);
   iVar5 = -1;
   SVar4 = 0x2c;
-  pNVar2[0x1c] = (NetworkClient)(param_2 == 1);
+  pNVar2->readyState = (param_2 == 1);   // M3 pilot: NetworkClient::readyState +0x1c (NetworkClient.hpp)
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar4, iVar5);
   return true;
@@ -9965,7 +9972,7 @@ bool ShipInterface::doSendServerCommand(Ship * param_1, int param_2, int param_3
         ppvVar14 = (void **)(iVar2 + 0x18);
         if (local_2c != ppvVar14) {
           if (0xf < *(uint *)(iVar2 + 0x2c)) {
-            ppvVar14 = *ppvVar14;
+            ppvVar14 = (void **)*ppvVar14;   // M3 pilot: SSO buffer pointer reload
           }
           uStack_68 = 0x4ea683;
           ghidra::str::assign
