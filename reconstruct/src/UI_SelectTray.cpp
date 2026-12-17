@@ -485,7 +485,7 @@ void UI_SelectTray::mouseUp(Vec2 hg_pdb_p0)
     SVar11 = 9;
   }
   iVar12 = -1;
-  pSVar10 = *(Ship **)(g_gameData + 0xd0);
+  pSVar10 = *(Ship **)((char *)g_gameData + 0xd0);
   this_00 = ghidra::any_singleton();
   (this_00)->playSound(pSVar10, SVar11, iVar12);
 LAB_00585d74:

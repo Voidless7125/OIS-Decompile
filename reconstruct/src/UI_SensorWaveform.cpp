@@ -83,8 +83,8 @@ void UI_SensorWaveform::render()
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))();
-  if ((int *)**(int **)(*(int *)(g_gameData + 0xd0) + 0x40) != (int *)0x0) {
-    cVar3 = (**(code **)(*(int *)**(int **)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x10))();
+  if ((int *)**(int **)(*(int *)((char *)g_gameData + 0xd0) + 0x40) != (int *)0x0) {
+    cVar3 = (**(code **)(*(int *)**(int **)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x10))();
     if (cVar3 != '\0') {
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
       // [seh] local_8 = 0;
@@ -115,7 +115,7 @@ void UI_SensorWaveform::render()
                           (float)(*(int *)((char *)this + 0x2a4) + -8));
       (**(code **)(iVar1 + 0xac))();
       (**(code **)(*(int *)this + 0x108))();
-      if (*(int *)(*(int *)(**(int **)(*(int *)(g_gameData + 0xd0) + 0x40) + 8) + 0xb0) == 1) {
+      if (*(int *)(*(int *)(**(int **)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 8) + 0xb0) == 1) {
         renderAnalog();
       }
       else {
@@ -236,7 +236,7 @@ void UI_SensorWaveform::renderDigital()
     iVar11 = 100;
   }
   uVar8 = 0;
-  iVar9 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x194);
+  iVar9 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x194);
   local_214 = iVar9;
   local_208 = iVar11;
   local_204 = this;
@@ -257,7 +257,7 @@ void UI_SensorWaveform::renderDigital()
   local_20c = (AnimationFrames *)0x41200000;
   // [seh] local_8 = 0;
   local_200 = uVar8;
-  if (*(char *)(*(int *)(g_gameData + 0xd0) + 0x1b1) != '\0') {
+  if (*(char *)(*(int *)((char *)g_gameData + 0xd0) + 0x1b1) != '\0') {
     local_200 = 1;
   }
   if (iVar12 == 1) {
@@ -501,7 +501,7 @@ void UI_SensorWaveform::renderAnalog()
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  iVar9 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x194);
+  iVar9 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x194);
   if (iVar9 != 0) {
     local_34 = 0;
     local_30 = 0x41200000;
@@ -522,7 +522,7 @@ void UI_SensorWaveform::renderAnalog()
     else if ((uint)(*(int *)(iVar9 + 0xf0) - *(int *)(iVar9 + 0xec)) < 8) {
       local_14 = 1;
     }
-    if (*(char *)(*(int *)(g_gameData + 0xd0) + 0x1b1) != '\0') {
+    if (*(char *)(*(int *)((char *)g_gameData + 0xd0) + 0x1b1) != '\0') {
       local_14 = 1;
     }
     iVar8 = 0;

@@ -34,7 +34,7 @@ int AIPiracy::shipWeight(SensorData * param_1)
   // [seh] ExceptionList = &local_10;
   local_14 = 0;
   local_18 = this;
-  if (((*(char *)(*(int *)(g_gameData + 0xcc) + 0xb8) != '\0') ||
+  if (((*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0xb8) != '\0') ||
       (bVar1 = ((GameLogic *)this)->playerHostilePiratesInSector(*(int *)(*(int *)((char *)this + 0x24) + 0x20)), bVar1)) &&
      (*(char *)(*(int *)((char *)param_1 + 0x130) + 0x234) != '\0')) {
     // [seh] ExceptionList = local_10;
@@ -215,7 +215,7 @@ void AIPiracy::recalculateLogic()
         if ((*(int *)((char *)pSVar2 + 0x130) != 0) &&
            (pbVar5 = ghidra::lib::_Find_unchecked___x28_x29((std::string *)((char *)pSVar2 + 0x90),pbVar4,unaff_EDI),
            pSVar7 = local_34, pbVar5 == (*(std::string **)&this->ignoredVesselsEnd))) {
-          if ((*(char *)(*(int *)(g_gameData + 0xcc) + 0xb8) != '\0') ||
+          if ((*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0xb8) != '\0') ||
              (bVar3 = (*(Ship **)((char *)pSVar2 + 0x130))->hasCargo(), bVar3)) {
             local_40 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
             local_3c = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
@@ -702,8 +702,8 @@ LAB_004ff777:
       local_2c[0] = (void *)(uVar20 << 8);
       local_18 = 0xf;
       local_1c = 0;
-      piVar11 = *(int **)(g_gameData + 0x9c);
-      uVar7 = *(int *)(g_gameData + 0xa0) - (int)piVar11 >> 2;
+      piVar11 = *(int **)((char *)g_gameData + 0x9c);
+      uVar7 = *(int *)((char *)g_gameData + 0xa0) - (int)piVar11 >> 2;
       if (uVar7 != 0) {
         do {
           if ((*(char *)(*piVar11 + 0x18) != '\0') &&
@@ -738,7 +738,7 @@ LAB_004ff973:
       ghidra::str::assign(abStack_ac,"XX-XXX",6);
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
       (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3, *(std::string *)(local_94), *(std::string *)(abStack_ac));
-      iVar9 = *(int *)(g_gameData + 0xd0);
+      iVar9 = *(int *)((char *)g_gameData + 0xd0);
       local_5c = (char *)(iVar9 + 0x238);
       if (0xf < *(uint *)(iVar9 + 0x24c)) {
         local_5c = *(char **)local_5c;

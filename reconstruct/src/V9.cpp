@@ -47,7 +47,7 @@ void V9::loadFogOfWarState(_iobuf * param_1)
   // [cookie] uVar4 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = in_ECX;
-  (*(Ship **)(g_gameData + 0xd0))->removeAllFog();
+  (*(Ship **)((char *)g_gameData + 0xd0))->removeAllFog();
   pcVar11 = (code *)PTR_fread_005cf288;
   local_18 = 0;
   fread(&local_18,4,1,in_ECX);
@@ -110,7 +110,7 @@ void V9::loadFogOfWarState(_iobuf * param_1)
         } while (local_2c < 8);
         local_20 = local_20 + 8;
       } while (local_20 < 0x40);
-      local_3c = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(g_gameData + 0xd0) + 0x348);
+      local_3c = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)((char *)g_gameData + 0xd0) + 0x348);
       puVar9 = (undefined4 *)(*(undefined4 **)local_3c)[1];
       cVar2 = *(char *)((int)puVar9 + 0xd);
       puVar10 = *(undefined4 **)local_3c;
@@ -194,7 +194,7 @@ void V9::loadEmails(_iobuf * param_1)
   local_24 = p_Var5;
   pEVar6 = ghidra::any_singleton();
   (pEVar6)->resetState();
-  (*(CommsData **)(g_gameData + 300))->clearState();
+  (*(CommsData **)((char *)g_gameData + 300))->clearState();
   local_5c = 0;
   fread(&local_5c,4,1,in_ECX);
   debugPrint("SAVEHANDLER","Loading %d emails...");
@@ -341,7 +341,7 @@ void V9::loadEmails(_iobuf * param_1)
       fread(pAVar7 + 0x98,4,1,in_ECX);
       fread(pAVar7 + 100,1,1,in_ECX);
       fread(pAVar7 + 0x9c,1,1,in_ECX);
-      this_ = *(ghidra::vector **)(g_gameData + 300);
+      this_ = *(ghidra::vector **)((char *)g_gameData + 300);
       ppAVar1 = *(AnimationFrames ***)((char *)this_ + 4);
       if (*(AnimationFrames ***)((char *)this_ + 8) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate(this_,ppAVar1,&local_68);
@@ -561,7 +561,7 @@ void V9::loadEmails(_iobuf * param_1)
       SaveHandler::readLengthString(p_Var5);
       local_14 = 1;
       pbVar8 = ghidra::lib::map__operator_x5b_x5d
-                         ((ghidra::lib::map_t *)(*(int *)(g_gameData + 300) + 0xc),(std::string *)local_3c);
+                         ((ghidra::lib::map_t *)(*(int *)((char *)g_gameData + 300) + 0xc),(std::string *)local_3c);
       *pbVar8 = true;
       debugPrint("SAVEHANDLER","Loaded read article \'%s\'");
       local_14 = 0xffffffff;
@@ -585,7 +585,7 @@ void V9::loadEmails(_iobuf * param_1)
     do {
       SaveHandler::readLengthString(p_Var5);
       local_14 = 2;
-      iVar14 = *(int *)(g_gameData + 300);
+      iVar14 = *(int *)((char *)g_gameData + 300);
       pbVar13 = *(std::string **)(iVar14 + 0x24);
       if (*(std::string **)(iVar14 + 0x28) == pbVar13) {
         ghidra::lib::vector___Emplace_reallocate
@@ -618,7 +618,7 @@ void V9::loadEmails(_iobuf * param_1)
     do {
       SaveHandler::readLengthString(p_Var5);
       local_14 = 3;
-      iVar14 = *(int *)(g_gameData + 300);
+      iVar14 = *(int *)((char *)g_gameData + 300);
       pbVar13 = *(std::string **)(iVar14 + 0x18);
       if (*(std::string **)(iVar14 + 0x1c) == pbVar13) {
         ghidra::lib::vector___Emplace_reallocate
@@ -631,7 +631,7 @@ void V9::loadEmails(_iobuf * param_1)
       }
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff6c,(std::string *)local_3c);
-      pAVar9 = (*(ComputerSystem **)(g_gameLogic + 0xc))->getArticle(*(std::string *)(&stack0xffffff6c));
+      pAVar9 = (*(ComputerSystem **)((char *)g_gameLogic + 0xc))->getArticle(*(std::string *)(&stack0xffffff6c));
       if (pAVar9 == (Article *)0x0) {
         pcVar15 = "Invalid article \'%s\' to download, ignoring.";
       }
@@ -825,10 +825,10 @@ void V9::loadPlayerContracts(_iobuf * param_1)
       local_54 = V11::readContract(p_Var4);
       pGVar2 = g_gameData;
       if (local_54 != (Contract *)0x0) {
-        ppMVar1 = *(MetaGameAction ***)(g_gameData + 0x140);
-        if (*(MetaGameAction ***)(g_gameData + 0x144) == ppMVar1) {
+        ppMVar1 = *(MetaGameAction ***)((char *)g_gameData + 0x140);
+        if (*(MetaGameAction ***)((char *)g_gameData + 0x144) == ppMVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(g_gameData + 0x13c),ppMVar1,(MetaGameAction **)&local_54);
+                    ((ghidra::vector *)((char *)g_gameData + 0x13c),ppMVar1,(MetaGameAction **)&local_54);
         }
         else {
           *ppMVar1 = (MetaGameAction *)local_54;
@@ -1281,7 +1281,7 @@ void V9::loadShips(_iobuf * param_1)
     pSVar4->positionY = local_ac;
     pSVar4->field_0x15c = local_85;
     (pSVar4)->setSector(*(int *)(*(int *)((char *)pGVar2 + 0xd0) + 0x20));
-    for (puVar5 = *(undefined4 **)(g_gameData + 0x3c); puVar5 != *(undefined4 **)(g_gameData + 0x40)
+    for (puVar5 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar5 != *(undefined4 **)((char *)g_gameData + 0x40)
         ; puVar5 = puVar5 + 1) {
       piVar13 = (int *)*puVar5;
       in_ECX = local_8c;
@@ -1289,7 +1289,7 @@ void V9::loadShips(_iobuf * param_1)
     }
     piVar13 = (int *)0x0;
 LAB_004c75f9:
-    *(int **)(g_gameData + 0xd8) = piVar13;
+    *(int **)((char *)g_gameData + 0xd8) = piVar13;
     if (Singleton<Pather>::instance == (Pather *)0x0) {
       local_78 = (ghidra::vector *)operator_new(0x98);
       // [seh] local_8._0_1_ = 6;
@@ -1484,7 +1484,7 @@ LAB_004c79a7:
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff20,(std::string *)local_2c);
           pWVar12 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff20));
-          (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar12, (int)pSVar4);
+          (*(Ship **)((char *)g_gameData + 0xd0))->addWeapon(pWVar12, (int)pSVar4);
           debugPrint("SAVEHANDLER","Loaded weapon of class %s into player ship");
           // [seh] local_8._0_1_ = 2;
           if (0xf < local_18) {

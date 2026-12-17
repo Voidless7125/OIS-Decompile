@@ -121,7 +121,7 @@ bool SensorManager::keyPressed(KeyCode param_1)
   double in_stack_ffffffcc;
   
   if (((param_1 == 0x1c) || (param_1 == 0x25)) || (param_1 == 0x92)) {
-    this_00 = *(Ship **)(g_gameData + 0xd0);
+    this_00 = *(Ship **)((char *)g_gameData + 0xd0);
     if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(1);
@@ -139,12 +139,12 @@ bool SensorManager::keyPressed(KeyCode param_1)
       if (((param_1 != 0x1b) && (param_1 != 0x29)) && (param_1 != 0x7f)) {
         return false;
       }
-      right(*(Ship **)(g_gameData + 0xd0));
+      right(*(Ship **)((char *)g_gameData + 0xd0));
       return true;
     }
-    left(*(Ship **)(g_gameData + 0xd0));
+    left(*(Ship **)((char *)g_gameData + 0xd0));
     return true;
   }
-  down(*(Ship **)(g_gameData + 0xd0));
+  down(*(Ship **)((char *)g_gameData + 0xd0));
   return true;
 }

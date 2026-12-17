@@ -28,13 +28,13 @@ void Bounty::describeThreeLines()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_18 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  puVar2 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar2 != *(undefined4 **)(g_gameData + 0x40)) {
+  puVar2 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar2 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     do {
       piVar6 = (int *)*puVar2;
       if (*piVar6 == *(int *)((*(int *)&this->bountyClass) + 0x18)) goto LAB_0048224f;
       puVar2 = puVar2 + 1;
-    } while (puVar2 != *(undefined4 **)(g_gameData + 0x40));
+    } while (puVar2 != *(undefined4 **)((char *)g_gameData + 0x40));
   }
   piVar6 = (int *)0x0;
 LAB_0048224f:

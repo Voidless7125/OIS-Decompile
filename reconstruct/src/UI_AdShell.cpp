@@ -89,8 +89,8 @@ void UI_AdShell::specialDataCheckFunction(float param_1)
   iVar3 = this->state;
   if (iVar3 == 0) {
     iVar3 = this->currentAdId;
-    puVar4 = *(undefined4 **)(g_gameData + 0x90);
-    iVar2 = *(int *)(g_gameData + 0x94) - (int)puVar4 >> 2;
+    puVar4 = *(undefined4 **)((char *)g_gameData + 0x90);
+    iVar2 = *(int *)((char *)g_gameData + 0x94) - (int)puVar4 >> 2;
     if (iVar2 == 0) {
       piVar5 = (int *)0x0;
     }

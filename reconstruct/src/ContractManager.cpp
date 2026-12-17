@@ -244,7 +244,7 @@ Contract * ContractManager::generateContract()
     *(undefined4 *)(*(int *)((char *)this_ + 0x58) + 0x24) = *(undefined4 *)(*(int *)((char *)pCVar4 + 0x40) + 4);
     *(undefined4 *)(*(int *)((char *)this_ + 0x58) + 0x28) = **(undefined4 **)((char *)pCVar4 + 0x40);
     *(int *)(*(int *)((char *)this_ + 0x58) + 0x2c) =
-         (int)((float)(&economyDiffMultipler)[*(int *)(g_gameLogic + 0xc4)] *
+         (int)((float)(&economyDiffMultipler)[*(int *)((char *)g_gameLogic + 0xc4)] *
                (float)*(int *)(*(int *)((char *)pCVar4 + 0x40) + 0x20) +
               (float)*(int *)(*(int *)((char *)pCVar4 + 0x40) + 0x20));
     *(float *)((char *)this_ + 0x1c) = (float)*(int *)((char *)pCVar4 + 0x44);

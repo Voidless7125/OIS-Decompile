@@ -300,7 +300,7 @@ void Room::runLogic(float param_1)
       else {
         pSVar10 = ShipData::currentlyBoardedShip;
         if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-          pSVar10 = *(Ship **)(g_gameData + 0xd0);
+          pSVar10 = *(Ship **)((char *)g_gameData + 0xd0);
         }
         local_58[0] = (std::string)0x0;
         ghidra::str::assign(local_58,"",0);
@@ -331,7 +331,7 @@ LAB_00536c84:
       else {
         pSVar10 = ShipData::currentlyBoardedShip;
         if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-          pSVar10 = *(Ship **)(g_gameData + 0xd0);
+          pSVar10 = *(Ship **)((char *)g_gameData + 0xd0);
         }
         local_58[0] = (std::string)0x0;
         ghidra::str::assign(local_58,"",0);
@@ -356,7 +356,7 @@ LAB_00536d67:
       else {
         pSVar10 = ShipData::currentlyBoardedShip;
         if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-          pSVar10 = *(Ship **)(g_gameData + 0xd0);
+          pSVar10 = *(Ship **)((char *)g_gameData + 0xd0);
         }
         local_58[0] = (std::string)0x0;
         ghidra::str::assign(local_58,"",0);

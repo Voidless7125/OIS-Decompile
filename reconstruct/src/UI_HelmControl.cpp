@@ -58,7 +58,7 @@ void UI_HelmControl::render()
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))(local_14);
   pbVar2 = (std::string *)
-           strUsingArgs((char *)local_2c,"%c_Helm_Background.png",(int)(char)g_gameData[0xd4]);
+           strUsingArgs((char *)local_2c,"%c_Helm_Background.png",(int)(char)*(char *)((char *)g_gameData + 0xd4));
   // [seh] local_8 = 0;
   pSVar3 = cocos2d::Sprite::create(pbVar2);
   // [seh] local_8 = 0xffffffff;
@@ -84,7 +84,7 @@ void UI_HelmControl::render()
   (**(code **)(*(*(int **)&this->backgroundSprite) + 0x48))(0x42200000,0x42200000);
   (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->backgroundSprite));
   pbVar2 = (std::string *)
-           strUsingArgs((char *)local_2c,"%c_Helm_Heading.png",(int)(char)g_gameData[0xd4]);
+           strUsingArgs((char *)local_2c,"%c_Helm_Heading.png",(int)(char)*(char *)((char *)g_gameData + 0xd4));
   // [seh] local_8 = 2;
   pSVar3 = cocos2d::Sprite::create(pbVar2);
   // [seh] local_8 = 0xffffffff;
@@ -111,7 +111,7 @@ void UI_HelmControl::render()
   (**(code **)(*(*(int **)&this->headingSprite) + 0xbc))((float)this->shipHeading);
   (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->headingSprite));
   pbVar2 = (std::string *)
-           strUsingArgs((char *)local_2c,"%c_Helm_MoveAngle.png",(int)(char)g_gameData[0xd4]);
+           strUsingArgs((char *)local_2c,"%c_Helm_MoveAngle.png",(int)(char)*(char *)((char *)g_gameData + 0xd4));
   // [seh] local_8 = 4;
   pSVar3 = cocos2d::Sprite::create(pbVar2);
   // [seh] local_8 = 0xffffffff;
@@ -143,7 +143,7 @@ void UI_HelmControl::render()
   }
   (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->moveAngleSprite));
   pbVar2 = (std::string *)
-           strUsingArgs((char *)local_2c,"%c_Helm_Selector.png",(int)(char)g_gameData[0xd4]);
+           strUsingArgs((char *)local_2c,"%c_Helm_Selector.png",(int)(char)*(char *)((char *)g_gameData + 0xd4));
   // [seh] local_8 = 6;
   pSVar3 = cocos2d::Sprite::create(pbVar2);
   // [seh] local_8 = 0xffffffff;
@@ -167,11 +167,11 @@ void UI_HelmControl::render()
   (**(code **)(*(*(int **)&this->selectorSprite) + 0xa0))(&local_3c);
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(*(int **)&this->selectorSprite) + 0x48))(0x42200000,0x42200000);
-  if (*(int *)(g_gameData + 0xd0) == 0) {
+  if (*(int *)((char *)g_gameData + 0xd0) == 0) {
     dVar7 = 0.0;
   }
   else {
-    dVar7 = (double)*(float *)(*(int *)(g_gameData + 0xd0) + 0x128);
+    dVar7 = (double)*(float *)(*(int *)((char *)g_gameData + 0xd0) + 0x128);
   }
   if ((this->selectedHeading == dVar7) || (this->selectedHeading == -1.0)) {
     (**(code **)(*(*(int **)&this->selectorSprite) + 0xb4))(0);
@@ -199,13 +199,13 @@ void UI_HelmControl::specialDataCheckFunction(float param_1)
   double dVar3;
   
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
-    dVar3 = ShipNumericalData::getMotionAngle(*(Ship **)(g_gameData + 0xd0),0);
+    dVar3 = ShipNumericalData::getMotionAngle(*(Ship **)((char *)g_gameData + 0xd0),0);
     dVar1 = PresentationData::m_selectedHeading;
-    if (*(int *)(g_gameData + 0xd0) == 0) {
+    if (*(int *)((char *)g_gameData + 0xd0) == 0) {
       dVar2 = 0.0;
     }
     else {
-      dVar2 = (double)*(float *)(*(int *)(g_gameData + 0xd0) + 0x120);
+      dVar2 = (double)*(float *)(*(int *)((char *)g_gameData + 0xd0) + 0x120);
     }
     if (((dVar3 != this->motionAngle) || (dVar2 != this->shipHeading)) ||
        (PresentationData::m_selectedHeading != this->selectedHeading)) {

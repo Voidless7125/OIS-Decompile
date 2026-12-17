@@ -56,7 +56,7 @@ void V6::loadEmails(_iobuf * param_1)
   local_24 = p_Var7;
   pEVar8 = ghidra::any_singleton();
   (pEVar8)->resetState();
-  (*(CommsData **)(g_gameData + 300))->clearState();
+  (*(CommsData **)((char *)g_gameData + 300))->clearState();
   pcVar16 = (code *)PTR_fread_005cf288;
   local_58 = 0;
   fread(&local_58,4,1,in_ECX);
@@ -215,7 +215,7 @@ void V6::loadEmails(_iobuf * param_1)
       fread(_DstBuf + 0x98,4,1,local_5c);
       fread(_DstBuf + 100,1,1,in_ECX);
       fread(_DstBuf + 0x9c,1,1,in_ECX);
-      this_ = *(ghidra::vector **)(g_gameData + 300);
+      this_ = *(ghidra::vector **)((char *)g_gameData + 300);
       ppAVar1 = *(AnimationFrames ***)((char *)this_ + 4);
       if (*(AnimationFrames ***)((char *)this_ + 8) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate(this_,ppAVar1,&local_68);
@@ -261,7 +261,7 @@ void V6::loadEmails(_iobuf * param_1)
       SaveHandler::readLengthString(p_Var7);
       local_14 = 1;
       pbVar10 = ghidra::lib::map__operator_x5b_x5d
-                          ((ghidra::lib::map_t *)(*(int *)(g_gameData + 300) + 0xc),(std::string *)local_3c);
+                          ((ghidra::lib::map_t *)(*(int *)((char *)g_gameData + 300) + 0xc),(std::string *)local_3c);
       *pbVar10 = true;
       debugPrint("SAVEHANDLER","Loaded read article \'%s\'");
       local_14 = 0xffffffff;
@@ -285,7 +285,7 @@ void V6::loadEmails(_iobuf * param_1)
     do {
       SaveHandler::readLengthString(p_Var7);
       local_14 = 2;
-      iVar2 = *(int *)(g_gameData + 300);
+      iVar2 = *(int *)((char *)g_gameData + 300);
       pbVar3 = *(std::string **)(iVar2 + 0x24);
       if (*(std::string **)(iVar2 + 0x28) == pbVar3) {
         ghidra::lib::vector___Emplace_reallocate
@@ -317,7 +317,7 @@ void V6::loadEmails(_iobuf * param_1)
     do {
       SaveHandler::readLengthString(p_Var7);
       local_14 = 3;
-      iVar15 = *(int *)(g_gameData + 300);
+      iVar15 = *(int *)((char *)g_gameData + 300);
       pbVar3 = *(std::string **)(iVar15 + 0x18);
       if (*(std::string **)(iVar15 + 0x1c) == pbVar3) {
         ghidra::lib::vector___Emplace_reallocate
@@ -329,7 +329,7 @@ void V6::loadEmails(_iobuf * param_1)
       }
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff74,(std::string *)local_3c);
-      pAVar11 = (*(ComputerSystem **)(g_gameLogic + 0xc))->getArticle(*(std::string *)(&stack0xffffff74));
+      pAVar11 = (*(ComputerSystem **)((char *)g_gameLogic + 0xc))->getArticle(*(std::string *)(&stack0xffffff74));
       if (pAVar11 == (Article *)0x0) {
         pcVar17 = "Invalid article \'%s\' to download, ignoring.";
       }

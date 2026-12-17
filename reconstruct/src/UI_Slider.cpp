@@ -109,7 +109,7 @@ void UI_Slider::render()
   new ((Size *)&local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),4.0);
   (**(code **)(iVar3 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
-  iStack_7c = (int)(char)g_gameData[0xd4];
+  iStack_7c = (int)(char)*(char *)((char *)g_gameData + 0xd4);
   pcStack_80 = "%c_Slider_Head.png";
   strUsingArgs((char *)&stack0xffffff88);
   iStack_7c = 0x58ce28;
