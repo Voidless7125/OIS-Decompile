@@ -55,7 +55,7 @@ Email::Email(void * param_2)
   // [seh] local_8._0_1_ = 7;
   ghidra::str::ctor(abStack_8c,(std::string *)&param_2);
   // [seh] local_8._0_1_ = 4;
-  new ((void *)((Message *)this)) Message(extraout_ECX);
+  new ((void *)((Message *)this)) Message((int)extraout_ECX, *(std::string *)(abStack_8c), *(std::string *)(abStack_74), *(std::string *)(abStack_5c), *(std::string *)(abStack_44));  // [pdb-ctor] Message(int, 4 std::strings) per Email.c:47-57
   // [seh] local_8 = CONCAT31(local_8._1_3_,8);
   this->field_0x064 = 0;
   ghidra::str::ctor
