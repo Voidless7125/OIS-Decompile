@@ -195,7 +195,7 @@ void JunkManager::generateJunkForSector(Sector * hg_pdb_p0, Vec2 hg_pdb_p1)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (*(int *)(param_1 + 0xdc) - *(int *)(param_1 + 0xd8) >> 2 != 0) {
+  if (*(int *)((char *)param_1 + 0xdc) - *(int *)((char *)param_1 + 0xd8) >> 2 != 0) {
     piVar16 = (int *)0x0;
     iVar5 = 0;
     local_3c = this;
@@ -205,11 +205,11 @@ LAB_004a917b:
         if (piVar16 == (int *)0x0) goto LAB_004a9236;
         goto LAB_004a9215;
       }
-      iVar14 = *(int *)(param_1 + 0xdc);
-      iVar17 = *(int *)(param_1 + 0xd8);
+      iVar14 = *(int *)((char *)param_1 + 0xdc);
+      iVar17 = *(int *)((char *)param_1 + 0xd8);
       iVar4 = rand();
       uVar12 = 0;
-      piVar16 = *(int **)(*(int *)(param_1 + 0xd8) + (iVar4 % (iVar14 - iVar17 >> 2)) * 4);
+      piVar16 = *(int **)(*(int *)((char *)param_1 + 0xd8) + (iVar4 % (iVar14 - iVar17 >> 2)) * 4);
       iVar14 = piVar16[4];
       if (piVar16[5] - iVar14 >> 2 != 0) {
         do {
@@ -268,7 +268,7 @@ LAB_004a9215:
               local_70 = param_3;
               local_6c = param_4;
               // [seh] local_8._0_1_ = 1;
-              if (*(int *)(param_1 + 0xc4) - *(int *)(param_1 + 0xc0) >> 2 == 0) {
+              if (*(int *)((char *)param_1 + 0xc4) - *(int *)((char *)param_1 + 0xc0) >> 2 == 0) {
                 debugPrint("WORLD","NOTE: No junk spawners for sector \'%s\'");
               }
               else {
@@ -278,10 +278,10 @@ LAB_004a9215:
                     pVVar13 = (Vec2 *)0x0;
                     iVar17 = iVar14 + 1;
                     if (99 < iVar14) goto LAB_004a93ad;
-                    iVar14 = *(int *)(param_1 + 0xc4);
-                    iVar4 = *(int *)(param_1 + 0xc0);
+                    iVar14 = *(int *)((char *)param_1 + 0xc4);
+                    iVar4 = *(int *)((char *)param_1 + 0xc0);
                     iVar6 = rand();
-                    pVVar13 = *(Vec2 **)(*(int *)(param_1 + 0xc0) +
+                    pVVar13 = *(Vec2 **)(*(int *)((char *)param_1 + 0xc0) +
                                         (iVar6 % (iVar14 - iVar4 >> 2)) * 4);
                     iVar14 = iVar17;
                   } while (*(int *)(pVVar13 + 0xc) < iVar5);
@@ -297,8 +297,8 @@ LAB_004a93ad:
                 // [seh] local_8 = CONCAT31(local_8._1_3_,2);
                 debugPrint("WORLD","Spawning junk at location %f, %f...");
                 local_2c = (param_1)->addSyntheticObject((uint)(*(int *)local_18 == 0));
-                *(undefined1 **)(local_2c + 100) = &DAT_42f00000;
-                ((GameObject *)(local_2c + 8))->setLocation(Vec2());
+                *(undefined1 **)((char *)local_2c + 100) = &DAT_42f00000;
+                ((GameObject *)((char *)local_2c + 8))->setLocation(Vec2());
                 local_20 = 0;
                 iVar5 = *(int *)(local_18 + 0x34);
                 if ((iVar5 == 0) && (*(int *)(local_18 + 0x3c) == 0)) {
@@ -372,11 +372,11 @@ LAB_004a93ad:
                     iVar14 = (int)pAVar10 - (int)local_28;
                     iVar5 = rand();
                     pbVar11 = *(std::string **)(pAVar7 + (iVar5 % (iVar14 >> 2)) * 4);
-                    this_00 = *(CargoHold **)(local_2c + 0xe8);
+                    this_00 = *(CargoHold **)((char *)local_2c + 0xe8);
                     local_44 = *(int *)(pbVar11 + 0x2c);
                     local_38 = pbVar11;
                     if ((local_20 < 0) ||
-                       (((0 < *(int *)(this_00 + 8) && (*(int *)(this_00 + 8) <= local_20)) ||
+                       (((0 < *(int *)((char *)this_00 + 8) && (*(int *)((char *)this_00 + 8) <= local_20)) ||
                         (*(int *)(local_1c + (int)this_00) == 0)))) {
                       (this_00)->addPod(local_20);
                     }
@@ -385,7 +385,7 @@ LAB_004a93ad:
                     }
                     ghidra::str::ctor((std::string *)&stack0xffffff58,pbVar11);
                     local_50 = GameData::getGoodWithShortName(*(std::string *)(&stack0xffffff58));
-                    *(undefined4 *)(*(int *)(local_1c + *(int *)(local_2c + 0xe8)) + 4) =
+                    *(undefined4 *)(*(int *)(local_1c + *(int *)((char *)local_2c + 0xe8)) + 4) =
                          *(undefined4 *)local_50;
                     iVar5 = *(int *)(pbVar11 + 0x18);
                     if ((iVar5 == 0) && (*(int *)(pbVar11 + 0x20) == 0)) {
@@ -415,7 +415,7 @@ LAB_004a93ad:
                       iVar17 = local_4c + iVar17;
                     }
                     pAVar7 = local_1c;
-                    *(int *)(*(int *)(local_1c + *(int *)(local_2c + 0xe8)) + 8) = iVar17;
+                    *(int *)(*(int *)(local_1c + *(int *)((char *)local_2c + 0xe8)) + 8) = iVar17;
                     debugPrint("WORLD"," - added %dx %s");
                     local_1c = pAVar7 + 4;
                     local_20 = local_20 + 1;
