@@ -86,7 +86,7 @@ void MenuManager::resetGame()
     this_03 = extraout_ECX_00;
   }
   (this_03)->initialiseClient(false);
-  if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x30e) != '\0') {
+  if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x30e) != '\0') {
     pPVar6 = ghidra::any_singleton();
     local_14 = 0;
     iVar1 = *(int *)((char *)pPVar6 + 0x2d4);
@@ -170,9 +170,9 @@ LAB_0052c28a:
     }
   }
 LAB_0052c43a:
-  if (((*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 2) &&
-      (*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) == 3)) &&
-     (*(int *)(*(int *)(g_gameData + 0xd0) + 0xf8) == 2)) {
+  if (((*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 2) &&
+      (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xd4) == 3)) &&
+     (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xf8) == 2)) {
     ghidra::any_singleton();
     (this_05)->saveGame();
   }
