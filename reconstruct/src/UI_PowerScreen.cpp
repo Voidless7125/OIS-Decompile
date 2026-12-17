@@ -27,46 +27,46 @@ UI_PowerScreen::~UI_PowerScreen()
   // [cookie] pMVar2 = (ModuleRenderData *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+  pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
   local_14 = 0;
-  iVar5 = *(int *)((char *)this + 0x434) - (int)pMVar3 >> 0x1f;
-  if ((*(int *)((char *)this + 0x434) - (int)pMVar3) / 0x38 + iVar5 != iVar5) {
+  iVar5 = (*(int *)&this->moduleRenderDataEnd) - (int)pMVar3 >> 0x1f;
+  if (((*(int *)&this->moduleRenderDataEnd) - (int)pMVar3) / 0x38 + iVar5 != iVar5) {
     iVar5 = 0;
     do {
       if (*(UIRectangle **)(pMVar3 + iVar5) != (UIRectangle *)0x0) {
         (*(UIRectangle **)(pMVar3 + iVar5))->cleanupAll();
-        pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+        pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
       if (*(int **)(pMVar3 + iVar5 + 4) != (int *)0x0) {
         (**(code **)(**(int **)(pMVar3 + iVar5 + 4) + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x430) + 4 + iVar5) = 0;
-        pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+        *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar5) = 0;
+        pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
       if (*(int **)(pMVar3 + iVar5 + 0x20) != (int *)0x0) {
         (**(code **)(**(int **)(pMVar3 + iVar5 + 0x20) + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x430) + 0x20 + iVar5) = 0;
-        pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+        *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x20 + iVar5) = 0;
+        pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
       if (*(int **)(pMVar3 + iVar5 + 0x2c) != (int *)0x0) {
         (**(code **)(**(int **)(pMVar3 + iVar5 + 0x2c) + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x430) + 0x2c + iVar5) = 0;
-        pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+        *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x2c + iVar5) = 0;
+        pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
       if (*(int **)(pMVar3 + iVar5 + 0x30) != (int *)0x0) {
         (**(code **)(**(int **)(pMVar3 + iVar5 + 0x30) + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x430) + 0x30 + iVar5) = 0;
+        *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar5) = 0;
       }
-      pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+      pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       iVar5 = iVar5 + 0x38;
       local_14 = local_14 + 1;
-    } while (local_14 < (uint)((*(int *)((char *)this + 0x434) - (int)pMVar3) / 0x38));
+    } while (local_14 < (uint)(((*(int *)&this->moduleRenderDataEnd) - (int)pMVar3) / 0x38));
   }
   ghidra::lib::_Destroy_range___x28_x29(pMVar3,pMVar2,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x434) = *(undefined4 *)((char *)this + 0x430);
-  if (*(ModuleRenderData **)((char *)this + 0x430) != (ModuleRenderData *)0x0) {
-    ghidra::lib::_Destroy_range___x28_x29(*(ModuleRenderData **)((char *)this + 0x430),pMVar2,unaff_EDI);
-    pvVar1 = *(void **)((char *)this + 0x430);
-    pnVar4 = (nothrow_t *)(((*(int *)((char *)this + 0x438) - (int)pvVar1) / 0x38) * 0x38);
+  (*(undefined4 *)&this->moduleRenderDataEnd) = (*(undefined4 *)&this->moduleRenderDataBegin);
+  if ((*(ModuleRenderData **)&this->moduleRenderDataBegin) != (ModuleRenderData *)0x0) {
+    ghidra::lib::_Destroy_range___x28_x29((*(ModuleRenderData **)&this->moduleRenderDataBegin),pMVar2,unaff_EDI);
+    pvVar1 = this->moduleRenderDataBegin;
+    pnVar4 = (nothrow_t *)((((*(int *)&this->moduleRenderDataCap) - (int)pvVar1) / 0x38) * 0x38);
     pvVar6 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar6 = *(void **)((int)pvVar1 + -4);
@@ -77,9 +77,9 @@ UI_PowerScreen::~UI_PowerScreen()
       }
     }
     operator_delete(pvVar6,pnVar4);
-    *(undefined4 *)((char *)this + 0x430) = 0;
-    *(undefined4 *)((char *)this + 0x434) = 0;
-    *(undefined4 *)((char *)this + 0x438) = 0;
+    (*(undefined4 *)&this->moduleRenderDataBegin) = 0;
+    (*(undefined4 *)&this->moduleRenderDataEnd) = 0;
+    (*(undefined4 *)&this->moduleRenderDataCap) = 0;
   }
   *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
@@ -100,41 +100,41 @@ void UI_PowerScreen::cleanupRender()
   uint local_8;
   
   local_8 = 0;
-  pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
-  iVar2 = *(int *)((char *)this + 0x434) - (int)pMVar1 >> 0x1f;
-  if ((*(int *)((char *)this + 0x434) - (int)pMVar1) / 0x38 + iVar2 != iVar2) {
+  pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
+  iVar2 = (*(int *)&this->moduleRenderDataEnd) - (int)pMVar1 >> 0x1f;
+  if (((*(int *)&this->moduleRenderDataEnd) - (int)pMVar1) / 0x38 + iVar2 != iVar2) {
     iVar2 = 0;
     do {
       if (*(UIRectangle **)(pMVar1 + iVar2) != (UIRectangle *)0x0) {
         (*(UIRectangle **)(pMVar1 + iVar2))->cleanupAll();
-        pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
+        pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
       if (*(int **)(pMVar1 + iVar2 + 4) != (int *)0x0) {
         (**(code **)(**(int **)(pMVar1 + iVar2 + 4) + 0x138))(1);
-        *(undefined4 *)(iVar2 + 4 + *(int *)((char *)this + 0x430)) = 0;
-        pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
+        *(undefined4 *)(iVar2 + 4 + (*(int *)&this->moduleRenderDataBegin)) = 0;
+        pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
       if (*(int **)(pMVar1 + iVar2 + 0x20) != (int *)0x0) {
         (**(code **)(**(int **)(pMVar1 + iVar2 + 0x20) + 0x138))(1);
-        *(undefined4 *)(iVar2 + 0x20 + *(int *)((char *)this + 0x430)) = 0;
-        pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
+        *(undefined4 *)(iVar2 + 0x20 + (*(int *)&this->moduleRenderDataBegin)) = 0;
+        pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
       if (*(int **)(pMVar1 + iVar2 + 0x2c) != (int *)0x0) {
         (**(code **)(**(int **)(pMVar1 + iVar2 + 0x2c) + 0x138))(1);
-        *(undefined4 *)(iVar2 + 0x2c + *(int *)((char *)this + 0x430)) = 0;
-        pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
+        *(undefined4 *)(iVar2 + 0x2c + (*(int *)&this->moduleRenderDataBegin)) = 0;
+        pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
       if (*(int **)(pMVar1 + iVar2 + 0x30) != (int *)0x0) {
         (**(code **)(**(int **)(pMVar1 + iVar2 + 0x30) + 0x138))(1);
-        *(undefined4 *)(iVar2 + 0x30 + *(int *)((char *)this + 0x430)) = 0;
+        *(undefined4 *)(iVar2 + 0x30 + (*(int *)&this->moduleRenderDataBegin)) = 0;
       }
-      pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
+      pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       iVar2 = iVar2 + 0x38;
       local_8 = local_8 + 1;
-    } while (local_8 < (uint)((*(int *)((char *)this + 0x434) - (int)pMVar1) / 0x38));
+    } while (local_8 < (uint)(((*(int *)&this->moduleRenderDataEnd) - (int)pMVar1) / 0x38));
   }
   ghidra::lib::_Destroy_range___x28_x29(pMVar1,unaff_EDI,unaff_ESI);
-  *(undefined4 *)((char *)this + 0x434) = *(undefined4 *)((char *)this + 0x430);
+  (*(undefined4 *)&this->moduleRenderDataEnd) = (*(undefined4 *)&this->moduleRenderDataBegin);
   return;
 }
 
@@ -153,9 +153,9 @@ void UI_PowerScreen::render()
   (**(code **)(*(int *)this + 0x290))();
   iVar4 = 0;
   uVar3 = 0;
-  *(int *)((char *)this + 0x428) = *(int *)((char *)this + 0x2a0) / 6;
+  this->columnWidth = *(int *)((char *)this + 0x2a0) / 6;
   iVar5 = 0;
-  *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x2a4) / 2;
+  this->rowHeight = *(int *)((char *)this + 0x2a4) / 2;
   iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
   if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2 != 0) {
     do {
@@ -259,10 +259,10 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   // [seh] local_1c = ExceptionList;
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
-  iVar5 = *(int *)((char *)this_ + 0x428) * param_2;
+  iVar5 = this_->columnWidth * param_2;
   local_74 = (int *)0x0;
   local_70 = (Sprite *)0x0;
-  iVar6 = (1 - param_3) * *(int *)((char *)this_ + 0x42c);
+  iVar6 = (1 - param_3) * this_->rowHeight;
   local_5c = 0xf00000000;
   local_6c = (void *)((uint)local_6c & 0xffffff00);
   local_54 = (UIText *)0x0;
@@ -356,7 +356,7 @@ LAB_00580dd3:
   }
   fStack_26c = 8.087165e-39;
   pSVar13 = renderEmcon(pUVar21,(bool)SVar17);
-  fStack_26c = (float)(*(int *)(local_204 + 0x428) / 2 + iVar5);
+  fStack_26c = (float)(local_204->columnWidth / 2 + iVar5);
   (**(code **)(*(int *)pSVar13 + 0x48))();
   strUsingArgs((char *)&fStack_284);
   pSVar14 = loadSprite(*(std::string *)(&fStack_284));
@@ -364,8 +364,8 @@ LAB_00580dd3:
   fStack_274 = 8.087434e-39;
   (**(code **)(*(int *)pSVar14 + 0xa0))();
   local_14._0_1_ = 0;
-  fStack_274 = (float)(*(int *)(local_204 + 0x42c) / 3 + iVar6 + 0x10);
-  fStack_278 = (float)(*(int *)(local_204 + 0x428) / 2 + iVar5);
+  fStack_274 = (float)(local_204->rowHeight / 3 + iVar6 + 0x10);
+  fStack_278 = (float)(local_204->columnWidth / 2 + iVar5);
   pSStack_27c = (Sprite *)0x5810d9;
   (**(code **)(*(int *)pSVar14 + 0x48))();
   // [seh] puStack_280 = (undefined4 *)0x5810ed;
@@ -393,8 +393,8 @@ LAB_00580dd3:
   local_14._0_1_ = 6;
   fVar22 = *(float *)(*(int *)(param_1 + 8) + 0xc4);
   if (0.0 < fVar22) {
-    local_1f0 = (int)(*(int *)(pUVar21 + 0x428) + (*(int *)(pUVar21 + 0x428) >> 0x1f & 3U)) >> 2;
-    local_1ec = *(int *)(pUVar21 + 0x42c) + -0x10;
+    local_1f0 = (int)(pUVar21->columnWidth + (pUVar21->columnWidth >> 0x1f & 3U)) >> 2;
+    local_1ec = pUVar21->rowHeight + -0x10;
     local_20c = (undefined4)(operator_new(0x460));
     local_14._0_1_ = 7;
     piVar16 = (int *)new ((UI_StatusBar *)local_20c) UI_StatusBar(*(ScreenInterface **)(pUVar21 + 0x278),
@@ -416,8 +416,8 @@ LAB_00580dd3:
     uVar3 = (undefined1)local_14;
   }
   local_14._0_1_ = uVar3;
-  local_1f0 = (int)(*(int *)(pUVar21 + 0x428) + (*(int *)(pUVar21 + 0x428) >> 0x1f & 3U)) >> 2;
-  local_1ec = *(int *)(pUVar21 + 0x42c) + -0x10;
+  local_1f0 = (int)(pUVar21->columnWidth + (pUVar21->columnWidth >> 0x1f & 3U)) >> 2;
+  local_1ec = pUVar21->rowHeight + -0x10;
   if (((byte *)param_1)[99] == (byte)0x0) {
     fVar22 = 0.0;
     *(byte *)&SVar17 = 0;
@@ -448,7 +448,7 @@ LAB_00581363:
   local_14._0_1_ = 10;
   (**(code **)(*piVar16 + 0xa0))();
   local_14 = CONCAT31(local_14._1_3_,6);
-  (**(code **)(*piVar16 + 0x48))((float)(*(int *)(local_204 + 0x428) + iVar5 + -3));
+  (**(code **)(*piVar16 + 0x48))((float)(local_204->columnWidth + iVar5 + -3));
   puVar9 = (undefined2 *)new ((Color3B *)((int)&local_20c + 1)) cocos2d::Color3B('@','@','@');
   *(undefined2 *)(piVar16 + 0x112) = *puVar9;
   *(undefined1 *)((int)piVar16 + 0x44a) = *(undefined1 *)(puVar9 + 1);
@@ -456,16 +456,16 @@ LAB_00581363:
   (**(code **)(*(int *)local_204 + 0x10c))(piVar16);
   pUVar21 = local_204;
   local_40 = *(ModuleRenderData *)(param_1 + 0x14);
-  pMVar2 = *(ModuleRenderData **)(local_204 + 0x434);
+  pMVar2 = (*(ModuleRenderData **)&local_204->moduleRenderDataEnd);
   local_74 = piVar11;
   local_54 = pUVar15;
   piStack_50 = piVar16;
   pSStack_48 = pSVar14;
   local_44 = pSVar13;
-  if (*(ModuleRenderData **)(local_204 + 0x438) == pMVar2) {
+  if ((*(ModuleRenderData **)&local_204->moduleRenderDataCap) == pMVar2) {
     local_70 = pSVar12;
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(local_204 + 0x430),pMVar2,(ModuleRenderData *)&local_74);
+              ((ghidra::vector *)&local_204->moduleRenderDataBegin,pMVar2,(ModuleRenderData *)&local_74);
   }
   else {
     *(Sprite **)(pMVar2 + 4) = pSVar12;
@@ -478,7 +478,7 @@ LAB_00581363:
     *(Sprite **)(pMVar2 + 0x2c) = pSStack_48;
     *(Sprite **)(pMVar2 + 0x30) = local_44;
     pMVar2[0x34] = local_40;
-    *(int *)(pUVar21 + 0x434) = *(int *)(pUVar21 + 0x434) + 0x38;
+    (*(int *)&pUVar21->moduleRenderDataEnd) = (*(int *)&pUVar21->moduleRenderDataEnd) + 0x38;
   }
   (local_200)->~Widget();
   if (0xf < local_5c._4_4_) {
@@ -617,16 +617,16 @@ LAB_0058164a:
           goto LAB_00581640;
         }
       }
-      bVar3 = ((Color3B *)(*(int *)(*(int *)((char *)this + 0x430) + iVar14) + 0x288))->operator!=(
+      bVar3 = ((Color3B *)(*(int *)((*(int *)&this->moduleRenderDataBegin) + iVar14) + 0x288))->operator!=(
                          (Color3B *)&local_30);
       if (bVar3) {
-        (*(UIRectangle **)(*(int *)((char *)this + 0x430) + iVar14))->setColour(Color3B());
+        (*(UIRectangle **)((*(int *)&this->moduleRenderDataBegin) + iVar14))->setColour(Color3B());
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
       uStack_8c = 0x5816ca;
       strUsingArgs((char *)local_2c);
       // [seh] local_8 = 0;
-      pcVar11 = (char *)(*(int *)((char *)this + 0x430) + 8 + iVar14);
+      pcVar11 = (char *)((*(int *)&this->moduleRenderDataBegin) + 8 + iVar14);
       local_34 = pcVar11;
       if (0xf < *(uint *)(pcVar11 + 0x14)) {
         local_34 = *(char **)pcVar11;
@@ -634,7 +634,7 @@ LAB_0058164a:
       local_38 = (ShipModule *)local_2c[0];
       bVar3 = ghidra::lib::_Traits_equal___x28_x29(local_34,*(uint *)(pcVar11 + 0x10),pcVar4,unaff_EDI);
       if (!bVar3) {
-        iVar13 = *(int *)((char *)this + 0x430);
+        iVar13 = (*(int *)&this->moduleRenderDataBegin);
         pbVar10 = (std::string *)(iVar13 + 8 + iVar14);
         if (pbVar10 != (std::string *)local_2c) {
           pbVar6 = (std::string *)local_2c;
@@ -642,36 +642,36 @@ LAB_0058164a:
             pbVar6 = (std::string *)local_38;
           }
           ghidra::str::assign(pbVar10,(char *)pbVar6,local_1c);
-          iVar13 = *(int *)((char *)this + 0x430);
+          iVar13 = (*(int *)&this->moduleRenderDataBegin);
           local_38 = (ShipModule *)local_2c[0];
         }
-        local_3c = (float)(*(int *)((char *)this + 0x428) * local_40);
+        local_3c = (float)(this->columnWidth * local_40);
         piVar1 = *(int **)(iVar14 + 4 + iVar13);
-        local_34 = (char *)(*(int *)((char *)this + 0x42c) * local_48);
+        local_34 = (char *)(this->rowHeight * local_48);
         if (piVar1 != (int *)0x0) {
           (**(code **)(*piVar1 + 0x138))();
-          *(undefined4 *)(*(int *)((char *)this + 0x430) + 4 + iVar14) = 0;
-          iVar13 = *(int *)((char *)this + 0x430);
+          *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar14) = 0;
+          iVar13 = (*(int *)&this->moduleRenderDataBegin);
         }
         ghidra::str::ctor(abStack_94,(std::string *)(iVar13 + 8 + iVar14));
         pSVar7 = loadSprite(*(std::string *)(abStack_94));
         local_54 = 0x3f000000;
         local_50 = 0x3f000000;
-        *(Sprite **)(*(int *)((char *)this + 0x430) + 4 + iVar14) = pSVar7;
+        *(Sprite **)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar14) = pSVar7;
         // [seh] local_8._0_1_ = 1;
-        (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 4 + iVar14) + 0xa0))();
+        (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar14) + 0xa0))();
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
-        in_XMM0 = ZEXT416((uint)(float)(*(int *)((char *)this + 0x428) / 2 + (int)local_3c));
+        in_XMM0 = ZEXT416((uint)(float)(this->columnWidth / 2 + (int)local_3c));
         uStack_8c = 0x581821;
-        (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 4 + iVar14) + 0x48))();
+        (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar14) + 0x48))();
         iVar14 = local_44;
-        uStack_8c = *(undefined4 *)(*(int *)((char *)this + 0x430) + 4 + local_44);
+        uStack_8c = *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 4 + local_44);
         uStack_90 = 0x581838;
         (**(code **)(*(int *)this + 0x10c))();
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
       if (0.0 < *(float *)(*(int *)(this_00 + 8) + 0xc4)) {
-        piVar1 = *(int **)(*(int *)((char *)this + 0x430) + 0x28 + iVar14);
+        piVar1 = *(int **)((*(int *)&this->moduleRenderDataBegin) + 0x28 + iVar14);
         in_XMM0 = ZEXT416((uint)piVar1[0x10d]);
         fVar17 = (float)(int)(*(float *)(this_00 + 0x5c) /
                              (*(float *)(*(int *)(this_00 + 8) + 0xc4) / 100.0));
@@ -728,32 +728,32 @@ LAB_00581960:
       }
       in_XMM0._0_8_ = (double)fVar17;
       in_XMM0._8_8_ = 0;
-      (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 0x24 + iVar14) + 0x298))();
-      bVar3 = (this_02)->updateEmissionState(*(Sprite **)(*(int *)((char *)this + 0x430) + 0x2c + iVar14),
+      (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 0x24 + iVar14) + 0x298))();
+      bVar3 = (this_02)->updateEmissionState(*(Sprite **)((*(int *)&this->moduleRenderDataBegin) + 0x2c + iVar14),
                                   this_00);
       if (bVar3) {
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
-      if (*(ShipModule *)(*(int *)((char *)this + 0x430) + 0x34 + iVar14) != this_00[0x14]) {
+      if (*(ShipModule *)((*(int *)&this->moduleRenderDataBegin) + 0x34 + iVar14) != this_00[0x14]) {
         puVar8 = (undefined4 *)
-                 (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 0x30 + iVar14) + 0x5c))();
+                 (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar14) + 0x5c))();
         local_5c = *puVar8;
         local_58 = puVar8[1];
         in_XMM0 = ZEXT416(local_58);
         // [seh] local_8._0_1_ = 2;
-        iVar13 = *(int *)((char *)this + 0x430);
+        iVar13 = (*(int *)&this->moduleRenderDataBegin);
         piVar1 = *(int **)(iVar13 + 0x30 + iVar14);
         if (piVar1 != (int *)0x0) {
           (**(code **)(*piVar1 + 0x138))();
-          *(undefined4 *)(*(int *)((char *)this + 0x430) + 0x30 + iVar14) = 0;
-          iVar13 = *(int *)((char *)this + 0x430);
+          *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar14) = 0;
+          iVar13 = (*(int *)&this->moduleRenderDataBegin);
         }
         *(ShipModule *)(iVar13 + 0x34 + iVar14) = this_00[0x14];
-        iVar13 = *(int *)((char *)this + 0x430) + local_44;
+        iVar13 = (*(int *)&this->moduleRenderDataBegin) + local_44;
         pSVar7 = renderEmcon(this,(bool)this_00[0x14]);
         iVar14 = local_44;
         *(Sprite **)(iVar13 + 0x30) = pSVar7;
-        (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 0x30 + local_44) + 0x4c))();
+        (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 0x30 + local_44) + 0x4c))();
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
@@ -922,16 +922,16 @@ void UI_PowerScreen::mouseUp(float param_2, float param_3)
   
   puVar5 = &DAT_005c45e9;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
-  if ((5 < (int)(param_2 / (float)*(int *)((char *)this + 0x428))) ||
-     (1 < (int)(param_3 / (float)*(int *)((char *)this + 0x42c)))) {
+  if ((5 < (int)(param_2 / (float)this->columnWidth)) ||
+     (1 < (int)(param_3 / (float)this->rowHeight))) {
     pvVar4 = ExceptionList;
     // [seh] ExceptionList = &stack0xfffffff0;
     debugPrint("DETAIL","Invalid location for click.");
     // [seh] ExceptionList = pvVar4;
     return;
   }
-  uVar3 = (int)(param_2 / (float)*(int *)((char *)this + 0x428)) +
-          (int)(param_3 / (float)*(int *)((char *)this + 0x42c)) * 6;
+  uVar3 = (int)(param_2 / (float)this->columnWidth) +
+          (int)(param_3 / (float)this->rowHeight) * 6;
   this_00 = *(NetworkData **)(*(int *)(g_gameData + 0xd0) + 0x40);
   puVar1 = (undefined1 *)&stack0xfffffff0;
   pvVar4 = ExceptionList;
@@ -984,10 +984,10 @@ void UI_PowerScreen::mouseHoverUpdate(float param_2, float param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (((int)(param_2 / (float)*(int *)((char *)this + 0x428)) < 6) &&
-     ((int)(param_3 / (float)*(int *)((char *)this + 0x42c)) < 2)) {
-    uVar1 = (int)(param_2 / (float)*(int *)((char *)this + 0x428)) +
-            (int)(param_3 / (float)*(int *)((char *)this + 0x42c)) * 6;
+  if (((int)(param_2 / (float)this->columnWidth) < 6) &&
+     ((int)(param_3 / (float)this->rowHeight) < 2)) {
+    uVar1 = (int)(param_2 / (float)this->columnWidth) +
+            (int)(param_3 / (float)this->rowHeight) * 6;
     iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
     if ((uint)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2) <= uVar1)
     {
