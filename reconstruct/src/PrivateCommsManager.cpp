@@ -13,8 +13,8 @@ void PrivateCommsManager::reset()
   pGVar1 = g_gameData;
   (*(undefined4 *)&this->activeComm) = 0;
   this->uiState = 0;
-  if (*(int *)(pGVar1 + 0xd0) != 0) {
-    *(undefined4 *)(*(int *)(pGVar1 + 0xd0) + 0x374) = 0;
+  if (*(int *)((char *)pGVar1 + 0xd0) != 0) {
+    *(undefined4 *)(*(int *)((char *)pGVar1 + 0xd0) + 0x374) = 0;
   }
   this->connectionEnded = (byte)0x0;
   this->revealSoundTick = 0xffffffff;
@@ -118,7 +118,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
     (pSVar5)->playSound(pSVar8, SVar12, iVar13);
     pGVar2 = g_gameData;
     this->uiState = 3;
-    *(undefined4 *)(*(int *)(pGVar2 + 0xd0) + 0x374) = 0;
+    *(undefined4 *)(*(int *)((char *)pGVar2 + 0xd0) + 0x374) = 0;
     ghidra::any_singleton();
     pCVar6 = (this->currentConversation)->getElement(this->currentElementId);
     (this_02)->performElementActions(pCVar6);
@@ -359,13 +359,13 @@ LAB_00430f76:
   if (bVar1) {
     ghidra::any_singleton();
     uVar5 = 0;
-    if (*(int *)(this_00 + 0x5c) - *(int *)(this_00 + 0x58) >> 2 != 0) {
+    if (*(int *)((char *)this_00 + 0x5c) - *(int *)((char *)this_00 + 0x58) >> 2 != 0) {
       do {
-        (*(MetaGameAction **)(*(int *)(this_00 + 0x58) + uVar5 * 4))->perform();
+        (*(MetaGameAction **)(*(int *)((char *)this_00 + 0x58) + uVar5 * 4))->perform();
         uVar5 = uVar5 + 1;
-      } while (uVar5 < (uint)(*(int *)(this_00 + 0x5c) - *(int *)(this_00 + 0x58) >> 2));
+      } while (uVar5 < (uint)(*(int *)((char *)this_00 + 0x5c) - *(int *)((char *)this_00 + 0x58) >> 2));
     }
-    if (*(int *)(this_00 + 8) < 0) {
+    if (*(int *)((char *)this_00 + 8) < 0) {
       if (*(char *)((*(int *)&this->currentConversation) + 0x1d) != '\0') {
         goBackToList();
         bVar1 = hasValidOptionInCurrentElement();
@@ -379,10 +379,10 @@ LAB_00430f76:
       bVar1 = true;
     }
     else {
-      this->currentElementId = *(int *)(this_00 + 8);
+      this->currentElementId = *(int *)((char *)this_00 + 8);
       iVar9 = firstValidConversationOption();
       this->currentOptionIndex = iVar9;
-      debugPrint("DETAIL","Selected option %d",*(undefined4 *)(this_00 + 8));
+      debugPrint("DETAIL","Selected option %d",*(undefined4 *)((char *)this_00 + 8));
       iVar9 = -1;
       SVar8 = 8;
       pSVar7 = *(Ship **)(g_gameData + 0xd0);
@@ -2348,13 +2348,13 @@ void PrivateCommsManager::renderCurrentConversationElement()
             }
             operator_delete(pvVar12,pnVar15);
           }
-          this_01 = (std::string *)(local_28 + 0x50);
+          this_01 = (std::string *)((char *)local_28 + 0x50);
           local_14 = 0;
           local_10 = 0xf;
           local_24[0] = (void *)((uint)local_24[0] & 0xffffff00);
-          *(undefined4 *)(local_28 + 0x60) = 0;
+          *(undefined4 *)((char *)local_28 + 0x60) = 0;
           pbVar10 = this_01;
-          if (0xf < *(uint *)(local_28 + 100)) {
+          if (0xf < *(uint *)((char *)local_28 + 100)) {
             pbVar10 = *(std::string **)this_01;
           }
           *pbVar10 = (std::string)0x0;
@@ -2390,10 +2390,10 @@ LAB_00433570:
       ghidra::str::append(this_01,"\n",1);
     }
     pcVar11 = "`2[ ] ";
-    if (uVar6 == *(uint *)(local_28 + 0x94)) {
+    if (uVar6 == *(uint *)((char *)local_28 + 0x94)) {
       pcVar11 = "`2[`$*`2] ";
     }
-    ghidra::str::append(this_01,pcVar11,(uint)(uVar6 == *(uint *)(local_28 + 0x94)) * 4 + 6)
+    ghidra::str::append(this_01,pcVar11,(uint)(uVar6 == *(uint *)((char *)local_28 + 0x94)) * 4 + 6)
     ;
     if (local_29 == '\0') {
       pcVar11 = "`8";
@@ -2402,7 +2402,7 @@ LAB_00433625:
     }
     else if ((*(int *)(g_gameData + 0xcc) != 0) &&
             (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
-      if (*(float *)(local_28 + 8) < 0.7) {
+      if (*(float *)((char *)local_28 + 8) < 0.7) {
         pcVar11 = "`%";
       }
       else {
@@ -2553,15 +2553,15 @@ bool PrivateCommsManager::regenerateList()
   pGVar22 = g_gameData;
   *(int *)((char *)local_7c + 4) = *(int *)local_7c;
   local_78 = 0;
-  iVar1 = *(int *)(pGVar22 + 0xd8);
+  iVar1 = *(int *)((char *)pGVar22 + 0xd8);
   iVar12 = *(int *)(iVar1 + 0xcc);
   pPVar18 = local_7c;
   if (*(int *)(iVar1 + 0xd0) - iVar12 >> 2 != 0) {
     do {
       pSVar2 = *(SpaceStation **)(iVar12 + local_78 * 4);
-      if (((*(int *)(*(int *)(pSVar2 + 0x254) + 0x158) == 1) ||
-          (*(int *)(*(int *)(pSVar2 + 0x254) + 0x158) == 3)) &&
-         ((*(int *)(pSVar2 + 0x40) == 0 || (*(char *)(*(int *)(pSVar2 + 0x40) + 0x34) != '\0')))) {
+      if (((*(int *)(*(int *)((char *)pSVar2 + 0x254) + 0x158) == 1) ||
+          (*(int *)(*(int *)((char *)pSVar2 + 0x254) + 0x158) == 3)) &&
+         ((*(int *)((char *)pSVar2 + 0x40) == 0 || (*(char *)(*(int *)((char *)pSVar2 + 0x40) + 0x34) != '\0')))) {
         local_80 = *(AnimationFrames **)pPVar18;
         uVar13 = 0;
         uVar23 = *(int *)((char *)pPVar18 + 4) - (int)local_80 >> 2;
@@ -2598,14 +2598,14 @@ bool PrivateCommsManager::regenerateList()
         *(undefined4 *)(pPVar7 + 0x4c) = 0;
         local_80 = (AnimationFrames *)pPVar7;
         (this_00)->generateSpaceStationComms(pPVar7,pSVar2);
-        pbVar14 = (std::string *)(pSVar2 + 8);
+        pbVar14 = (std::string *)((char *)pSVar2 + 8);
         if (pbVar8 != pbVar14) {
-          if (0xf < *(uint *)(pSVar2 + 0x1c)) {
+          if (0xf < *(uint *)((char *)pSVar2 + 0x1c)) {
             pbVar14 = *(std::string **)pbVar14;
           }
-          ghidra::str::assign(pbVar8,(char *)pbVar14,*(uint *)(pSVar2 + 0x18));
+          ghidra::str::assign(pbVar8,(char *)pbVar14,*(uint *)((char *)pSVar2 + 0x18));
         }
-        *(undefined4 *)(pPVar7 + 4) = *(undefined4 *)(pSVar2 + 0x250);
+        *(undefined4 *)(pPVar7 + 4) = *(undefined4 *)((char *)pSVar2 + 0x250);
         *(SpaceStation **)(pPVar7 + 8) = pSVar2;
         ((byte *)(pPVar7))[1] = 1;
         ghidra::str::assign((std::string *)(pPVar7 + 0x2c),"%7",2);
@@ -2630,10 +2630,10 @@ LAB_00433a3c:
       iVar12 = *(int *)(iVar1 + 0xcc);
     } while (local_78 < (uint)(*(int *)(iVar1 + 0xd0) - iVar12 >> 2));
   }
-  piVar15 = (int *)(*(int *)(pGVar22 + 0xd0) + 0x214);
+  piVar15 = (int *)(*(int *)((char *)pGVar22 + 0xd0) + 0x214);
   local_78 = 0;
   pPVar24 = local_7c;
-  if (*(int *)(*(int *)(pGVar22 + 0xd0) + 0x218) - *piVar15 >> 2 != 0) {
+  if (*(int *)(*(int *)((char *)pGVar22 + 0xd0) + 0x218) - *piVar15 >> 2 != 0) {
     do {
       iVar1 = *(int *)(*piVar15 + local_78 * 4);
       pPVar24 = local_7c;
@@ -2679,7 +2679,7 @@ LAB_00433ae1:
           if (*(int *)(iVar1 + 0x130) != 0) {
             *(int *)(pAVar11 + 4) = *(int *)(iVar1 + 0x124);
             *(int *)(pAVar11 + 8) =
-                 *(int *)(*(int *)(local_78 * 4 + *(int *)(*(int *)(pGVar22 + 0xd0) + 0x214)) +
+                 *(int *)(*(int *)(local_78 * 4 + *(int *)(*(int *)((char *)pGVar22 + 0xd0) + 0x214)) +
                          0x130);
           }
           ppAVar3 = *(AnimationFrames ***)((char *)local_7c + 4);
@@ -2693,7 +2693,7 @@ LAB_00433ae1:
             *(int *)((char *)local_7c + 4) = *(int *)((char *)local_7c + 4) + 4;
           }
         }
-        iVar1 = *(int *)(*(int *)(*(int *)(pGVar22 + 0xd0) + 0x214) + local_78 * 4);
+        iVar1 = *(int *)(*(int *)(*(int *)((char *)pGVar22 + 0xd0) + 0x214) + local_78 * 4);
         pbVar8 = (std::string *)(iVar1 + 0x48);
         if ((std::string *)(pAVar11 + 0xc) != pbVar8) {
           if (0xf < *(uint *)(iVar1 + 0x5c)) {
@@ -2703,7 +2703,7 @@ LAB_00433ae1:
                     ((std::string *)(pAVar11 + 0xc),(char *)pbVar8,*(uint *)(iVar1 + 0x58));
           pGVar22 = g_gameData;
         }
-        iVar1 = *(int *)(pGVar22 + 0xd0);
+        iVar1 = *(int *)((char *)pGVar22 + 0xd0);
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("Unknown",7,pcVar6,unaff_EDI);
         if (bVar4) {
           bVar4 = ghidra::lib::_Traits_equal___x28_x29("Unknown",7,pcVar6,unaff_EDI);
@@ -2820,10 +2820,10 @@ LAB_00433f11:
                      (*(float *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x214) +
                                          local_78 * 4) + 0x40) <= 0.5);
       }
-      piVar15 = (int *)(*(int *)(pGVar22 + 0xd0) + 0x214);
+      piVar15 = (int *)(*(int *)((char *)pGVar22 + 0xd0) + 0x214);
       local_78 = local_78 + 1;
       pPVar18 = local_7c;
-    } while (local_78 < (uint)(*(int *)(*(int *)(pGVar22 + 0xd0) + 0x218) - *piVar15 >> 2));
+    } while (local_78 < (uint)(*(int *)(*(int *)((char *)pGVar22 + 0xd0) + 0x218) - *piVar15 >> 2));
   }
   uVar13 = *(int *)((char *)pPVar24 + 4) - *(int *)pPVar24 >> 2;
   if (uVar13 <= this->listSelectionIndex) {
@@ -2953,13 +2953,13 @@ LAB_0043405c:
   local_64 = 0;
   local_60 = 0xf;
   local_74[0] = (char ***)((uint)local_74[0] & 0xffffff00);
-  if ((*(int *)(param_2 + 0x3dc) == 0) ||
+  if ((*(int *)((char *)param_2 + 0x3dc) == 0) ||
      ((pDVar6 = (param_2)->getDockingRequest(*(Ship **)(g_gameData + 0xd0)),
       pDVar6 != (DockingRequest *)0x0 && (*(int *)(pDVar6 + 8) == 0)))) {
     ghidra::str::append
               ((std::string *)&local_54,"\n\n`#You currently have docking clearance.",0x29);
   }
-  if ((*(int *)(param_2 + 0x390) != 0) && (0 < (int)*(float *)(*(int *)(param_2 + 0x390) + 0xd0))) {
+  if ((*(int *)((char *)param_2 + 0x390) != 0) && (0 < (int)*(float *)(*(int *)((char *)param_2 + 0x390) + 0xd0))) {
     pcVar7 = (char *)strUsingArgs((char *)local_8c);
     local_14._0_1_ = 1;
     pcVar10 = pcVar7;
@@ -2985,7 +2985,7 @@ LAB_0043405c:
     local_78 = 0xf;
     local_8c[0] = (char ***)((uint)local_8c[0] & 0xffffff00);
   }
-  if ((0 < *(int *)(param_2 + 0x3e4)) &&
+  if ((0 < *(int *)((char *)param_2 + 0x3e4)) &&
      (*(char *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x34) == '\0')) {
     pcVar7 = (char *)strUsingArgs((char *)local_74);
     local_14._0_1_ = 2;
@@ -3016,7 +3016,7 @@ LAB_0043405c:
   ghidra::str::assign(local_2e4,"NEEDS_DOCKING_PERMISSION",0x18);
   local_14._0_1_ = 3;
   strUsingArgs((char *)local_2fc,"Request Docking Permission (`$%dc`7)",
-               *(undefined4 *)(param_2 + 0x3dc));
+               *(undefined4 *)((char *)param_2 + 0x3dc));
   local_14._0_1_ = 0;
   new ((void *)((PrivateCommOption *)&local_1e0)) PrivateCommOption(2, 1);
   local_14 = CONCAT31(local_14._1_3_,4);
@@ -3146,23 +3146,23 @@ LAB_0043405c:
     local_2c = local_2c + 0xa8;
   }
   pPVar2 = local_294;
-  this_00 = (ghidra::vector *)(local_294 + 0x44);
-  pPVar1 = *(PrivateCommElement **)(local_294 + 0x48);
+  this_00 = (ghidra::vector *)((char *)local_294 + 0x44);
+  pPVar1 = *(PrivateCommElement **)((char *)local_294 + 0x48);
   local_2a0 = this_00;
-  if (*(PrivateCommElement **)(local_294 + 0x4c) == pPVar1) {
+  if (*(PrivateCommElement **)((char *)local_294 + 0x4c) == pPVar1) {
     ghidra::lib::vector___Emplace_reallocate(this_00,pPVar1,(PrivateCommElement *)&local_5c);
   }
   else {
     *(undefined4 *)pPVar1 = local_5c;
-    *(int *)(pPVar1 + 4) = local_58;
+    *(int *)((char *)pPVar1 + 4) = local_58;
     local_28c = pPVar1;
-    ghidra::str::ctor((std::string *)(pPVar1 + 8),(std::string *)&local_54);
+    ghidra::str::ctor((std::string *)((char *)pPVar1 + 8),(std::string *)&local_54);
     local_14._0_1_ = 0xf;
-    ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x20),(ghidra::vector *)&local_3c);
+    ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x20),(ghidra::vector *)&local_3c);
     local_14._0_1_ = 0x10;
-    ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
+    ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
     local_14 = CONCAT31(local_14._1_3_,0xe);
-    *(int *)(pPVar2 + 0x48) = *(int *)(pPVar2 + 0x48) + 0x38;
+    *(int *)((char *)pPVar2 + 0x48) = *(int *)((char *)pPVar2 + 0x48) + 0x38;
   }
   uStack_2e0 = 0x4346a0;
   pwVar5 = (word *)strUsingArgs((char *)local_74);
@@ -3222,13 +3222,13 @@ LAB_0043405c:
   }
   else {
     *(undefined4 *)pPVar1 = local_5c;
-    *(int *)(pPVar1 + 4) = local_58;
+    *(int *)((char *)pPVar1 + 4) = local_58;
     local_28c = pPVar1;
-    ghidra::str::ctor((std::string *)(pPVar1 + 8),(std::string *)&local_54);
+    ghidra::str::ctor((std::string *)((char *)pPVar1 + 8),(std::string *)&local_54);
     local_14._0_1_ = 0x13;
-    ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x20),(ghidra::vector *)&local_3c);
+    ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x20),(ghidra::vector *)&local_3c);
     local_14._0_1_ = 0x14;
-    ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
+    ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
     local_14._0_1_ = 0xe;
     *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 0x38;
   }
@@ -3290,17 +3290,17 @@ LAB_0043405c:
   }
   else {
     *(undefined4 *)pPVar1 = local_5c;
-    *(int *)(pPVar1 + 4) = local_58;
+    *(int *)((char *)pPVar1 + 4) = local_58;
     local_28c = pPVar1;
-    ghidra::str::ctor((std::string *)(pPVar1 + 8),(std::string *)&local_54);
+    ghidra::str::ctor((std::string *)((char *)pPVar1 + 8),(std::string *)&local_54);
     local_14._0_1_ = 0x17;
-    ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x20),(ghidra::vector *)&local_3c);
+    ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x20),(ghidra::vector *)&local_3c);
     local_14._0_1_ = 0x18;
-    ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
+    ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
     local_14._0_1_ = 0xe;
     *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 0x38;
   }
-  if (*(TradeLocation **)(local_2a8 + 0x398) == (TradeLocation *)0x0) {
+  if (*(TradeLocation **)((char *)local_2a8 + 0x398) == (TradeLocation *)0x0) {
     local_64 = 0;
     local_60 = 0xf;
     local_74[0] = (char ***)((uint)local_74[0] & 0xffffff00);
@@ -3321,7 +3321,7 @@ LAB_00434a57:
   }
   else {
     ppppcVar9 = (char ****)
-                (*(TradeLocation **)(local_2a8 + 0x398))->getCurrentTradeSummary();
+                (*(TradeLocation **)((char *)local_2a8 + 0x398))->getCurrentTradeSummary();
     local_290 = 1;
     local_29c = 1;
     if ((char ****)&local_54 != ppppcVar9) goto LAB_00434a57;
@@ -3369,17 +3369,17 @@ LAB_00434a57:
   }
   else {
     *(undefined4 *)pPVar1 = local_5c;
-    *(int *)(pPVar1 + 4) = local_58;
+    *(int *)((char *)pPVar1 + 4) = local_58;
     local_28c = pPVar1;
-    ghidra::str::ctor((std::string *)(pPVar1 + 8),(std::string *)&local_54);
+    ghidra::str::ctor((std::string *)((char *)pPVar1 + 8),(std::string *)&local_54);
     local_14._0_1_ = 0x1c;
-    ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x20),(ghidra::vector *)&local_3c);
+    ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x20),(ghidra::vector *)&local_3c);
     local_14._0_1_ = 0x1d;
-    ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
+    ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
     local_14._0_1_ = 0xe;
     *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 0x38;
   }
-  if (*(TradeLocation **)(local_2a8 + 0x398) == (TradeLocation *)0x0) {
+  if (*(TradeLocation **)((char *)local_2a8 + 0x398) == (TradeLocation *)0x0) {
     ghidra::str::assign((std::string *)&local_54,"**no commerce available**",0x19);
     pPVar3 = local_2c;
     local_58 = 4;
@@ -3413,20 +3413,20 @@ LAB_00434a57:
     }
     else {
       *(undefined4 *)pPVar1 = local_5c;
-      *(int *)(pPVar1 + 4) = local_58;
+      *(int *)((char *)pPVar1 + 4) = local_58;
       local_28c = pPVar1;
       ghidra::str::ctor
-                ((std::string *)(pPVar1 + 8),(std::string *)&local_54);
+                ((std::string *)((char *)pPVar1 + 8),(std::string *)&local_54);
       local_14._0_1_ = 0x20;
-      ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x20),(ghidra::vector *)&local_3c);
+      ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x20),(ghidra::vector *)&local_3c);
       local_14._0_1_ = 0x21;
-      ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
+      ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
       local_14._0_1_ = 0xe;
       *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 0x38;
     }
   }
   else {
-    (*(TradeLocation **)(local_2a8 + 0x398))->getCurrentBuyPrices();
+    (*(TradeLocation **)((char *)local_2a8 + 0x398))->getCurrentBuyPrices();
     local_14._0_1_ = 0x22;
     local_2b0 = 0;
     local_2ac = 4;
@@ -3492,14 +3492,14 @@ LAB_00434a57:
           }
           else {
             *(undefined4 *)pPVar1 = local_5c;
-            *(int *)(pPVar1 + 4) = local_58;
+            *(int *)((char *)pPVar1 + 4) = local_58;
             local_2a4 = pPVar1;
             ghidra::str::ctor
-                      ((std::string *)(pPVar1 + 8),(std::string *)&local_54);
+                      ((std::string *)((char *)pPVar1 + 8),(std::string *)&local_54);
             local_14._0_1_ = 0x27;
-            ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x20),(ghidra::vector *)&local_3c);
+            ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x20),(ghidra::vector *)&local_3c);
             local_14._0_1_ = 0x28;
-            ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
+            ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
             *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 0x38;
           }
           ppppcVar9 = local_8c;
@@ -3564,14 +3564,14 @@ LAB_00434a57:
       }
       else {
         *(undefined4 *)pPVar1 = local_5c;
-        *(int *)(pPVar1 + 4) = local_58;
+        *(int *)((char *)pPVar1 + 4) = local_58;
         local_2a4 = pPVar1;
         ghidra::str::ctor
-                  ((std::string *)(pPVar1 + 8),(std::string *)&local_54);
+                  ((std::string *)((char *)pPVar1 + 8),(std::string *)&local_54);
         local_14._0_1_ = 0x2b;
-        ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x20),(ghidra::vector *)&local_3c);
+        ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x20),(ghidra::vector *)&local_3c);
         local_14._0_1_ = 0x2c;
-        ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
+        ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
         *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 0x38;
       }
     }
@@ -3595,7 +3595,7 @@ LAB_00434a57:
     local_14._0_1_ = 0xe;
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_2bc);
   }
-  if (*(TradeLocation **)(local_2a8 + 0x398) == (TradeLocation *)0x0) {
+  if (*(TradeLocation **)((char *)local_2a8 + 0x398) == (TradeLocation *)0x0) {
     local_64 = 0;
     local_60 = 0xf;
     local_74[0] = (char ***)((uint)local_74[0] & 0xffffff00);
@@ -3616,7 +3616,7 @@ LAB_004351a9:
   }
   else {
     ppppcVar9 = (char ****)
-                (*(TradeLocation **)(local_2a8 + 0x398))->getCurrentContractSummary();
+                (*(TradeLocation **)((char *)local_2a8 + 0x398))->getCurrentContractSummary();
     local_14._0_1_ = 0x2d;
     local_29c = local_290 | 4;
     local_290 = local_29c;
@@ -3683,17 +3683,17 @@ LAB_004351a9:
   }
   else {
     *(undefined4 *)pPVar1 = local_5c;
-    *(int *)(pPVar1 + 4) = local_58;
+    *(int *)((char *)pPVar1 + 4) = local_58;
     local_2a4 = pPVar1;
-    ghidra::str::ctor((std::string *)(pPVar1 + 8),(std::string *)&local_54);
+    ghidra::str::ctor((std::string *)((char *)pPVar1 + 8),(std::string *)&local_54);
     local_14._0_1_ = 0x30;
-    ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x20),(ghidra::vector *)&local_3c);
+    ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x20),(ghidra::vector *)&local_3c);
     local_14._0_1_ = 0x31;
-    ghidra::lib::vector__vector((ghidra::vector *)(pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
+    ghidra::lib::vector__vector((ghidra::vector *)((char *)pPVar1 + 0x2c),(ghidra::vector *)&pPStack_30);
     local_14._0_1_ = 0xe;
     *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 0x38;
   }
-  if (*(TradeLocation **)(local_2a8 + 0x398) == (TradeLocation *)0x0) {
+  if (*(TradeLocation **)((char *)local_2a8 + 0x398) == (TradeLocation *)0x0) {
     local_64 = 0;
     local_60 = 0xf;
     local_74[0] = (char ***)((uint)local_74[0] & 0xffffff00);
@@ -3703,7 +3703,7 @@ LAB_004351a9:
   }
   else {
     ppppcVar9 = (char ****)
-                (*(TradeLocation **)(local_2a8 + 0x398))->getCurrentPassengerSummary();
+                (*(TradeLocation **)((char *)local_2a8 + 0x398))->getCurrentPassengerSummary();
     local_14._0_1_ = 0x32;
     local_290 = local_290 | 0x10;
     if ((char ****)&local_54 == ppppcVar9) goto LAB_0043542e;
