@@ -147,7 +147,7 @@ void SoundEngine::playSound(Ship * param_1, Sound param_2, int param_3)
   if (*this != (byte)0x0) {
     if ((((byte *)g_gameLogic)[0x71] == (byte)0x0) && (((byte *)g_gameLogic)[0x72] == (byte)0x0)) {
       ghidra::str::ctor
-                ((std::string *)&stack0xffffffd0,(std::string *)(param_1 + 0x238));
+                ((std::string *)&stack0xffffffd0,(std::string *)((char *)param_1 + 0x238));
       // [seh] local_8 = 0;
       pNVar1 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
