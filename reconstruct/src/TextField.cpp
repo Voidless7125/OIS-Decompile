@@ -13,11 +13,11 @@ void TextField::cleanupRender()
   TextField *pTVar3;
   int iVar4;
   
-  if ((!OISConfiguration::alernateTextRendering) && (*(int **)((char *)this + 0x15bfc) != (int *)0x0)) {
-    (**(code **)(**(int **)((char *)this + 0x15bfc) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x15bfc) = 0;
+  if ((!OISConfiguration::alernateTextRendering) && ((*(int **)&this->batchNode) != (int *)0x0)) {
+    (**(code **)(*(*(int **)&this->batchNode) + 0x138))(1);
+    (*(undefined4 *)&this->batchNode) = 0;
   }
-  pTVar3 = this + 0x11d7c;
+  pTVar3 = (TextField *)((char *)&this->glyphSprites);
   iVar4 = 0x50;
   do {
     iVar2 = 0x32;
@@ -58,7 +58,7 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  ((char *)this)[0x428] = (byte)0x1;
+  this->needsUpdate = (byte)0x1;
   new ((Color3B *)&local_14) cocos2d::Color3B('X',0xa1,'^');
   iVar5 = -1;
   local_1c = 0;
@@ -151,7 +151,7 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
       }
       else {
         iVar6 = iVar5 + 1;
-        if (*(int *)((char *)this + 0x42c) <= iVar6) break;
+        if (this->columns <= iVar6) break;
         puVar2 = param_4;
         if (0xf < in_stack_00000020) {
           puVar2 = param_4;
@@ -241,11 +241,11 @@ void TextField::update()
   // [cookie] uVar5 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar5;
-  if ((((char *)this)[0x428] != (byte)0x0) && (*(int *)((char *)this + 0x288) != 0)) {
+  if ((this->needsUpdate != (byte)0x0) && (*(int *)((char *)this + 0x288) != 0)) {
     local_40 = 0;
-    local_4c = this + 0x11d7c;
+    local_4c = (TextField *)((char *)&this->glyphSprites);
     local_44 = 7;
-    pTVar20 = this + 0x719c;
+    pTVar20 = (TextField *)((char *)&this->glyphs);
     local_30 = 0x475f;
     do {
       local_34 = 0;
@@ -315,14 +315,14 @@ void TextField::update()
           // [seh] local_8 = 0xffffffff;
           (**(code **)(**(int **)(this + iVar21 * 4) + 0x25c))(pTVar20 + 1);
           iVar7 = (**(code **)(*(int *)this + 0xb0))();
-          local_60 = (float)(int)((float)local_3c + *(float *)((char *)this + 0x434));
-          local_5c = (float)(int)(*(float *)((char *)this + 0x438) +
+          local_60 = (float)(int)((float)local_3c + this->textOffsetX);
+          local_5c = (float)(int)(this->textOffsetY +
                                  ((*(float *)(iVar7 + 4) - (float)local_44) - (float)local_40));
           // [seh] local_8 = 3;
           (**(code **)(**(int **)(this + iVar21 * 4) + 0x4c))(&local_60);
           // [seh] local_8 = 0xffffffff;
           if (OISConfiguration::alernateTextRendering == false) {
-            iVar7 = **(int **)((char *)this + 0x15bfc);
+            iVar7 = *(*(int **)&this->batchNode);
           }
           else {
             iVar7 = *(int *)this;
@@ -390,8 +390,8 @@ LAB_00561f7c:
             (**(code **)(**(int **)(this + iVar7 * 4 + -16000) + 0xa0))(&local_68);
             // [seh] local_8 = 0xffffffff;
             iVar21 = (**(code **)(*(int *)this + 0xb0))();
-            local_70 = (float)(int)((float)local_3c + *(float *)((char *)this + 0x434));
-            local_6c = (float)(int)(*(float *)((char *)this + 0x438) +
+            local_70 = (float)(int)((float)local_3c + this->textOffsetX);
+            local_6c = (float)(int)(this->textOffsetY +
                                    ((*(float *)(iVar21 + 4) - (float)local_44) - (float)local_40));
             // [seh] local_8 = 6;
             (**(code **)(**(int **)(this + iVar7 * 4 + -16000) + 0x4c))(&local_70);
@@ -417,7 +417,7 @@ LAB_00561f7c:
       pTVar20 = local_50 + 0x230;
       local_44 = local_44 + 7;
     } while (local_30 < 0x56ff);
-    ((char *)this)[0x428] = (byte)0x0;
+    this->needsUpdate = (byte)0x0;
     **(undefined1 **)((char *)this + 0x288) = 1;
     local_50 = pTVar20;
   }
@@ -454,7 +454,7 @@ void TextField::paintBackground(Color3B hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2,
       iVar3 = iVar3 + 1;
     } while (iVar3 < param_5);
   }
-  ((char *)this)[0x428] = (byte)0x1;
+  this->needsUpdate = (byte)0x1;
   **(undefined1 **)((char *)this + 0x288) = 1;
   return;
 }
