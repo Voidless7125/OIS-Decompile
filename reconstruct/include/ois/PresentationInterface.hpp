@@ -135,7 +135,7 @@ public:
     void switchToHelmControlAfterUndocking();
     void moveToRTCommsStation();
     char keycodeToChar(KeyCode param_1, bool param_2, bool param_3);
-    void eventLocationToLocation(EventMouse * param_1);
+    Vec2 eventLocationToLocation(EventMouse * param_1);
     void onMouseMove(Event * param_1);
     void onMouseUp(Event * param_1);
     void onMouseDown(Event * param_1);
