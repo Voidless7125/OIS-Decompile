@@ -23,11 +23,11 @@ Key::Key(undefined4 param_1, void * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
-  *(undefined4 *)this = param_1;
-  ghidra::str::ctor((std::string *)((char *)this + 4),(std::string *)&param_3);
+  this->keyCode = param_1;
+  ghidra::str::ctor((std::string *)&this->label,(std::string *)&param_3);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x1c),(std::string *)&stack0x00000020);
+            ((std::string *)&this->name,(std::string *)&stack0x00000020);
   if (0xf < in_stack_0000001c) {
     pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
     pvVar1 = param_3;
