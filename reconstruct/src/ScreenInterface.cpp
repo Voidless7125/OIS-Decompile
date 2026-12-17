@@ -396,7 +396,7 @@ void ScreenInterface::setMouseCursor(std::string * param_2)
     if (0xf < in_stack_00000018) {
       pbVar2 = param_2;
     }
-    pbVar2 = (std::string *)strUsingArgs((char *)local_2c,pbVar2,(int)(char)g_gameData[0xd4]);
+    pbVar2 = (std::string *)strUsingArgs((char *)local_2c,pbVar2,(int)(char)*(char *)((char *)g_gameData + 0xd4));
     // [seh] local_8._0_1_ = 1;
     pSVar3 = cocos2d::Sprite::create(pbVar2);
     // [seh] local_8._0_1_ = 0;
@@ -821,7 +821,7 @@ LAB_00556916:
         }
         iVar7 = -1;
         SVar20 = 8;
-        pSVar19 = *(Ship **)(g_gameData + 0xd0);
+        pSVar19 = *(Ship **)((char *)g_gameData + 0xd0);
         uStack_44 = 0x556a7b;
         pSVar10 = ghidra::any_singleton();
         uStack_44 = 0x556a82;
@@ -854,7 +854,7 @@ LAB_00556916:
               SVar20 = 8;
 LAB_00556d98:
               iVar7 = -1;
-              pSVar19 = *(Ship **)(g_gameData + 0xd0);
+              pSVar19 = *(Ship **)((char *)g_gameData + 0xd0);
               uStack_44 = 0x556da8;
               pSVar10 = ghidra::any_singleton();
               uStack_44 = 0x556daf;
@@ -1177,8 +1177,8 @@ void ScreenInterface::update(float param_1, bool param_2)
   local_24 = pbVar6;
   puVar3 = &stack0xfffffffc;
   if (((g_gameData == (GameData *)0x0) ||
-      (puVar3 = &stack0xfffffffc, *(int *)(g_gameData + 0xd0) == 0)) ||
-     (puVar3 = &stack0xfffffffc, *(int *)(*(int *)(g_gameData + 0xd0) + 0x40) == 0))
+      (puVar3 = &stack0xfffffffc, *(int *)((char *)g_gameData + 0xd0) == 0)) ||
+     (puVar3 = &stack0xfffffffc, *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) == 0))
   goto LAB_00558eba;
   puVar3 = &stack0xfffffffc;
   if (this_->topBar != (TopBar *)0x0) {
@@ -1189,8 +1189,8 @@ void ScreenInterface::update(float param_1, bool param_2)
   local_80 = this_->moduleSlot;
   if (local_80 != 0) {
     iVar14 = 0;
-    piVar16 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-    piVar1 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40);
+    piVar16 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+    piVar1 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40);
     local_7c = (ConsoleDamage *)((uint)((int)piVar1 + (3 - (int)piVar16)) >> 2);
     if (piVar1 < piVar16) {
       local_7c = (ConsoleDamage *)0x0;
@@ -1231,7 +1231,7 @@ void ScreenInterface::update(float param_1, bool param_2)
     (**(code **)(*piVar16 + 8))();
   }
   if (0x9f < this_->screenWidth) {
-    in_XMM1_Da = *(float *)(g_gameLogic + 0x124);
+    in_XMM1_Da = *(float *)((char *)g_gameLogic + 0x124);
     if (in_XMM1_Da == -1.0) {
       if ((*(int **)&this_->timeCompressionSprite) != (int *)0x0) {
         (**(code **)(*(*(int **)&this_->timeCompressionSprite) + 0xb4))();
@@ -1311,8 +1311,8 @@ void ScreenInterface::update(float param_1, bool param_2)
       (**(code **)((int)local_70 + 0x48))();
     }
     if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
-      local_70 = *(float *)(*(int *)(ShipData::currentlyBoardedShip + 0x224) + 0x4c);
-      iVar15 = *(int *)(*(int *)(ShipData::currentlyBoardedShip + 0x224) + 0x50) - (int)local_70;
+      local_70 = *(float *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x224) + 0x4c);
+      iVar15 = *(int *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x224) + 0x50) - (int)local_70;
       iVar14 = iVar15 >> 0x1f;
       iVar15 = iVar15 / 0x18 + iVar14;
       if (iVar15 == iVar14) {
@@ -1360,7 +1360,7 @@ void ScreenInterface::update(float param_1, bool param_2)
           }
           ghidra::lib::basic_string__operator_x3d
                     ((std::string *)&this_->emergencyText,
-                     *(std::string **)(*(int *)(ShipData::currentlyBoardedShip + 0x224) + 0x4c));
+                     *(std::string **)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x224) + 0x4c));
           strUsingArgs(&stack0xffffff44);
           pUVar7 = UIText::create();
           this_->emergencyLabel = pUVar7;
@@ -1545,7 +1545,7 @@ LAB_00557c99:
   pfVar9 = (float *)0x0;
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
 LAB_00557f34:
-    piVar16 = *(int **)(g_gameData + 0xd0);
+    piVar16 = *(int **)((char *)g_gameData + 0xd0);
     if ((piVar16 == (int *)0x0) ||
        ((((char)piVar16[0x34] != '\0' || (*(int *)((*(int *)&this_->renderer) + 0x10) == 0)) ||
         (*(char *)(*(int *)((*(int *)&this_->renderer) + 0x10) + 0x5d) != '\0')))) {
@@ -1647,10 +1647,10 @@ LAB_005581f9:
   }
   else {
     bVar4 = false;
-    if (*(int *)(ShipData::currentlyBoardedShip + 0x254) != 0) {
-      bVar4 = *(int *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0x158) == 0;
+    if (*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) != 0) {
+      bVar4 = *(int *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) + 0x158) == 0;
     }
-    if ((!bVar4) || (*(int *)(ShipData::currentlyBoardedShip + 0x378) != 1)) goto LAB_00557f34;
+    if ((!bVar4) || (*(int *)((char *)ShipData::currentlyBoardedShip + 0x378) != 1)) goto LAB_00557f34;
     pfVar9 = (float *)0x8;
   }
   if (pfVar9 != (float *)(*(float *)&this_->consoleMode)) {
@@ -1690,7 +1690,7 @@ LAB_005581f9:
     local_75 = (byte)0x0;
     if (iVar14 == 7) {
       if (this_->screenWidth < 0x3d) goto LAB_0055856d;
-      local_70 = *(float *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0x70);
+      local_70 = *(float *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x254) + 0x70);
       bVar4 = ghidra::lib::_Traits_equal___x28_x29("proxima",7,(char *)pbVar6,(uint)unaff_EDI);
       if (bVar4) {
         uVar25 = 0x47;
@@ -1916,7 +1916,7 @@ LAB_005585ae:
       if (this_->topBarNode != (Node *)0x0) {
         cocos2d::Node::visit(this_->topBarNode);
       }
-      if (0.0 < *(float *)(g_gameLogic + 0x124)) {
+      if (0.0 < *(float *)((char *)g_gameLogic + 0x124)) {
         if ((*(Node **)&this_->timeCompressionSprite) != (Node *)0x0) {
           cocos2d::Node::visit((*(Node **)&this_->timeCompressionSprite));
         }
