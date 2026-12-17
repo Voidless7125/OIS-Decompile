@@ -237,8 +237,8 @@ void AIScan::runLogic(float param_1)
       this_00 = *(Requirement **)
                  (*(int *)(uVar12 * 4 + *(int *)(*(int *)(iVar3 + 0x24) + 0x10c)) + 0x18);
       if ((this_00 == (Requirement *)0x0) ||
-         (bVar1 = (this_00)->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124)), bVar1)) {
+         (bVar1 = (this_00)->checkReq(*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124)), bVar1)) {
         ghidra::str::ctor
                   (local_88,*(std::string **)
                              (*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x24) + 0x10c) + uVar12 * 4)
