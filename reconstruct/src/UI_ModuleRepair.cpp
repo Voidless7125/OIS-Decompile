@@ -403,7 +403,7 @@ void UI_ModuleRepair::renderComponent(int param_1, ShipModule * param_2, bool pa
   local_14 = pcVar10;
   ghidra::str::assign((std::string *)local_2c,pcVar18,(int)pcVar13 - (int)local_58);
   // [seh] local_8 = 0;
-  if (*(int *)(*(int *)(g_gameData + 0xd0) + 0x1dc) == local_60) {
+  if (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1dc) == local_60) {
     uVar19 = 0xd;
     pcVar18 = "_Selected.png";
 LAB_005722e7:
@@ -967,13 +967,13 @@ void UI_ModuleRepair::specialDataCheckFunction(float param_1)
   }
   uVar8 = 0;
   bVar6 = false;
-  iVar9 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40);
+  iVar9 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
   iVar1 = *(int *)(iVar9 + 0x3c);
   uVar7 = *(int *)(iVar9 + 0x40) - iVar1 >> 2;
   if (uVar7 != 0) {
     do {
       local_10 = *(int *)(iVar1 + uVar8 * 4);
-      if (*(int *)(local_10 + 0x10) == *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8))
+      if (*(int *)(local_10 + 0x10) == *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d8))
       goto LAB_0057304c;
       uVar8 = uVar8 + 1;
     } while (uVar8 < uVar7);
@@ -1120,7 +1120,7 @@ LAB_0057304c:
     bVar6 = true;
   }
 LAB_005733bb:
-  if (*(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8) != -1) {
+  if (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d8) != -1) {
     iVar9 = 0x54;
     do {
       piVar2 = (int *)this->stateSlotsA[(iVar9 - 0x54) >> 2];
@@ -1212,12 +1212,12 @@ void UI_ModuleRepair::syncAddonAndComponentStates()
   int local_8;
   
   uVar9 = 0;
-  iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40);
+  iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
   piVar2 = *(int **)(iVar1 + 0x3c);
   uVar7 = *(int *)(iVar1 + 0x40) - (int)piVar2 >> 2;
   if (uVar7 != 0) {
     piVar6 = piVar2;
-    while (*(int *)(*piVar6 + 0x10) != *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8)) {
+    while (*(int *)(*piVar6 + 0x10) != *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d8)) {
       uVar9 = uVar9 + 1;
       piVar6 = piVar6 + 1;
       if (uVar7 <= uVar9) {
@@ -1336,7 +1336,7 @@ bool UI_ModuleRepair::runAnimations(float param_1)
   undefined4 uVar12;
   bool local_5;
   
-  iVar6 = *(int *)(g_gameData + 0xd0);
+  iVar6 = *(int *)((char *)g_gameData + 0xd0);
   this_00 = 0;
   local_5 = false;
   iVar7 = *(int *)(*(int *)(iVar6 + 0x40) + 0x3c);
@@ -1485,13 +1485,13 @@ bool UI_ModuleRepair::anyScrews()
   int iVar4;
   
   uVar3 = 0;
-  iVar4 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40);
+  iVar4 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
   iVar2 = *(int *)(iVar4 + 0x3c);
   uVar1 = *(int *)(iVar4 + 0x40) - iVar2 >> 2;
   if (uVar1 != 0) {
     do {
       iVar4 = *(int *)(iVar2 + uVar3 * 4);
-      if (*(int *)(iVar4 + 0x10) == *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8))
+      if (*(int *)(iVar4 + 0x10) == *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d8))
       goto LAB_00573b36;
       uVar3 = uVar3 + 1;
     } while (uVar3 < uVar1);
@@ -1574,8 +1574,8 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
         // [seh] ExceptionList = local_10;
         return;
       }
-      pSVar8 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(
-                          *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8));
+      pSVar8 = (*(SystemManager **)(*(int *)((char *)g_gameData + 0xd0) + 0x40))->getModule(
+                          *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d8));
       local_18 = (char *)(iVar5 * 4);
       pfVar1 = *(float **)(*(int *)((char *)pSVar8 + 0xc) + 4 + (int)local_18);
       if (pfVar1 != (float *)0x0) {
@@ -1671,7 +1671,7 @@ void UI_ModuleRepair::mouseUp(float param_2, float param_3)
   iVar4 = (**(code **)(*(int *)this + 0xb0))();
   uVar7 = 0;
   param_3 = *(float *)(iVar4 + 4) - param_3;
-  pSVar10 = *(Ship **)(g_gameData + 0xd0);
+  pSVar10 = *(Ship **)((char *)g_gameData + 0xd0);
   piVar1 = *(int **)(*(int *)((char *)pSVar10 + 0x40) + 0x3c);
   uVar9 = *(int *)(*(int *)((char *)pSVar10 + 0x40) + 0x40) - (int)piVar1 >> 2;
   if (uVar9 != 0) {
@@ -1736,19 +1736,19 @@ LAB_00573fd4:
             return;
           }
         }
-        ShipInterface::doEngSelectComponent(*(Ship **)(g_gameData + 0xd0),iVar4,0,0);
+        ShipInterface::doEngSelectComponent(*(Ship **)((char *)g_gameData + 0xd0),iVar4,0,0);
         // [seh] ExceptionList = local_10;
         return;
       }
       debugPrint("DETAIL","shield not open");
-      (this_05)->addLogLine(*(LogPriority *)(ShipData::currentlyBoardedShip + 0x224),(char *)0x3,
+      (this_05)->addLogLine(*(LogPriority *)((char *)ShipData::currentlyBoardedShip + 0x224),(char *)0x3,
                  "Close shield first.");
       goto LAB_005740ea;
     }
     bVar2 = (this_03)->anyScrews();
     if (!bVar2) {
       if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
-        ShipInterface::doEngToggleShield(*(Ship **)(g_gameData + 0xd0),0,0,0);
+        ShipInterface::doEngToggleShield(*(Ship **)((char *)g_gameData + 0xd0),0,0,0);
         // [seh] ExceptionList = local_10;
         return;
       }
@@ -1800,7 +1800,7 @@ LAB_00573f22:
       pcVar12 = "Disconnect module from power before unscrewing.";
     }
   }
-  ((LogSystem *)this_02)->addLogLine(*(LogPriority *)(ShipData::currentlyBoardedShip + 0x224),
+  ((LogSystem *)this_02)->addLogLine(*(LogPriority *)((char *)ShipData::currentlyBoardedShip + 0x224),
              (char *)0x3,pcVar12);
 LAB_005740ea:
   iVar4 = -1;
@@ -1879,7 +1879,7 @@ void UI_ModuleRepair::dragOnto(int param_1, int param_2, undefined4 param_4, flo
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uVar5 = 0;
-  pSVar7 = *(Ship **)(g_gameData + 0xd0);
+  pSVar7 = *(Ship **)((char *)g_gameData + 0xd0);
   piVar4 = *(int **)(*(int *)((char *)pSVar7 + 0x40) + 0x3c);
   uVar6 = *(int *)(*(int *)((char *)pSVar7 + 0x40) + 0x40) - (int)piVar4 >> 2;
   if (uVar6 != 0) {
@@ -1904,7 +1904,7 @@ LAB_00574336:
     debugPrint("DETAIL","shield not open");
     iVar2 = -1;
     SVar8 = 10;
-    pSVar7 = *(Ship **)(g_gameData + 0xd0);
+    pSVar7 = *(Ship **)((char *)g_gameData + 0xd0);
     pSVar3 = ghidra::any_singleton();
     (pSVar3)->playSound(pSVar7, SVar8, iVar2);
     // [seh] ExceptionList = local_10;
@@ -1922,7 +1922,7 @@ LAB_00574336:
         // [seh] ExceptionList = local_10;
         return;
       }
-      ShipInterface::doEngMoveComponent(*(Ship **)(g_gameData + 0xd0),iVar2,param_2,0);
+      ShipInterface::doEngMoveComponent(*(Ship **)((char *)g_gameData + 0xd0),iVar2,param_2,0);
     }
     else {
       if (99 < iVar2) {
@@ -1935,7 +1935,7 @@ LAB_00574336:
         // [seh] ExceptionList = local_10;
         return;
       }
-      ShipInterface::doEngMountComponent(*(Ship **)(g_gameData + 0xd0),iVar2,param_2,0);
+      ShipInterface::doEngMountComponent(*(Ship **)((char *)g_gameData + 0xd0),iVar2,param_2,0);
     }
   }
   // [seh] ExceptionList = local_10;
@@ -1963,13 +1963,13 @@ std::string * UI_ModuleRepair::getDragLook(std::string * param_2, undefined4 par
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uVar5 = 0;
-  iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40);
+  iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
   piVar4 = *(int **)(iVar1 + 0x3c);
   uVar6 = *(int *)(iVar1 + 0x40) - (int)piVar4 >> 2;
   if (uVar6 != 0) {
     do {
       iVar1 = *piVar4;
-      if (*(int *)(iVar1 + 0x10) == *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8))
+      if (*(int *)(iVar1 + 0x10) == *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d8))
       goto LAB_00574545;
       uVar5 = uVar5 + 1;
       piVar4 = piVar4 + 1;
@@ -1982,8 +1982,8 @@ LAB_00574545:
     iVar1 = getComponentSlot(Vec2(param_3, *(float *)(iVar1 + 4) - param_4));
     debugPrint("DETAIL","ELEMENT: %d",iVar1);
     if (iVar1 != -1) {
-      pSVar2 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(
-                          *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4));
+      pSVar2 = (*(SystemManager **)(*(int *)((char *)g_gameData + 0xd0) + 0x40))->getModule(
+                          *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e4));
       if (iVar1 < 100) {
         iVar1 = *(int *)(*(int *)((char *)pSVar2 + 0xc) + 4 + iVar1 * 4);
         if (iVar1 != 0) {
@@ -2038,13 +2038,13 @@ int UI_ModuleRepair::getDragValue(undefined4 param_2, float param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] local_8 = 0;
   uVar3 = 0;
-  iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40);
+  iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
   piVar2 = *(int **)(iVar1 + 0x3c);
   uVar4 = *(int *)(iVar1 + 0x40) - (int)piVar2 >> 2;
   if (uVar4 != 0) {
     do {
       iVar1 = *piVar2;
-      if (*(int *)(iVar1 + 0x10) == *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8))
+      if (*(int *)(iVar1 + 0x10) == *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d8))
       goto LAB_005746c5;
       uVar3 = uVar3 + 1;
       piVar2 = piVar2 + 1;
