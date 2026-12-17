@@ -1522,7 +1522,7 @@ LAB_00577eb2:
     *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 0x2b8) = 0;
     *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 700) = 0;
     *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 0x198) = 0xffffffff;
-    if (*(char *)(*(int *)(pGVar6 + 0xd0) + 0x1b0) != '\0') {
+    if (*(char *)(*(int *)((char *)pGVar6 + 0xd0) + 0x1b0) != '\0') {
       *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 0x194) = 0;
       *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 400) = 0xffffffff;
     }
@@ -2227,8 +2227,8 @@ Ship * UI_NavMap::getShipLook(Ship * param_1, bool param_2)
       strUsingArgs((char *)param_1,"%s_HostileMissile%s.png",puVar2,"");
       return param_1;
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
     *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
