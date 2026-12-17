@@ -3,10 +3,37 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class InputConfiguration {
 public:
     InputConfiguration();
     void setOption(ShipCommand param_1, KeyCode param_2);
     void populateInputConfig(ghidra::vector * param_1);
+
+    // Layout: recovered from Decompile C/ois.exe/game/InputConfiguration.c (3 functions,
+    // 45 receiver-relative accesses on InputConfiguration -> 8 own offsets +0x04..+0x20,
+    // plus the +0x00 store written as `*(undefined4 *)this = 0x7b` at :34) and the
+    // allocation `operator_new(0x24)` + `InputConfiguration::InputConfiguration(...)` in
+    // Singleton.c:1022-1024 (also UI_Sheet.c:1239-1240, OISConfiguration.c:1335-1336).
+    //
+    // sizeof(InputConfiguration) == 0x24 (36) -- three 4-byte scalars followed by two
+    // 12-byte std::vector triples (+0x0c/+0x10/+0x14 and +0x18/+0x1c/+0x20); last store is
+    // +0x20, no tail padding.  No vtable (no virtual functions, the ctor stores no vtable).
+    //
+    // The two vectors are std::vector<InputOption *> and std::vector<Key *>: the ctor
+    // pushes 31 InputOption objects (0x28 bytes each, `InputOption::InputOption`) into the
+    // first (:1171-1504) and 48 Key objects (0x34 bytes each, `Key::Key`) into the second
+    // (:70-1162).  setOption walks the first (:1536-1562), populateInputConfig walks both
+    // (:1672-1702); PresentationInterface.c:2168-2170 and OISConfiguration.c:1341-1375 read
+    // them through the singleton.
+    //
+    // Offsets/widths/read-write evidence: .agent/inputconfiguration_offsets.md; every
+    // member is asserted in .agent/check_inputconfiguration_layout.cpp (offsetof + sizeof).
+    KeyCode switchTabsKey;                     // +0x000  key bound to ShipCommand 199 (SWITCH_TABS, string table PTR_s_NONE_005e1a28[199]="SWITCH_TABS"): ctor default 0x7b, setOption stores param_2 when param_1 == 199 (:1591-1592)
+    KeyCode toggleTabletKey;                   // +0x004  key bound to ShipCommand 198 (TOGGLE_TABLET, string table [198]="TOGGLE_TABLET"): ctor default 8 (cocos2d KEY_TAB), setOption stores param_2 when param_1 == 0xc6 (:1590-1597)
+    int field_0x08;                            // +0x008  ctor-only dword: initialised to -1 at :36 and never read or written elsewhere in this dump
+    std::vector<InputOption *> manualCommands; // +0x00c  manual-command bindings: InputOption* vector (begin/end/cap at +0x0c/+0x10/+0x14); 31 entries pushed in the ctor, scanned/rebound by setOption, listed by populateInputConfig
+    std::vector<Key *> keys;                   // +0x018  key-name table: Key* vector (begin/end/cap at +0x18/+0x1c/+0x20); 48 entries (key_a .. key_rightarrow) pushed in the ctor, looked up by key code in populateInputConfig and UI_Sheet.c:1246
 };
+static_assert(sizeof(InputConfiguration) == 0x24, "sizeof(InputConfiguration)");

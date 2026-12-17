@@ -46,4 +46,16 @@ public:
     void unpackAddShip(RakNetGUID param_1, Packet_AddShip * param_2);
     void unpackRunCommand(RakNetGUID param_1, Packet_RunCommand * param_2);
     void unpackSyncNumerical(Packet_SyncValueNumerical * param_1);
+
+    // Layout: NetworkData has NO data members -- sizeof(NetworkData) == 1.
+    // Evidence: its only allocation is the stateless singleton
+    // `Singleton<NetworkData>::getInstance` in Decompile C/ois.exe/game/Singleton.c:283-285
+    // (`if (instance == (NetworkData *)0x0) instance = operator_new(1);`) and the
+    // inlined duplicate in GameLogic.c:1760-1764 (`operator_new(1)` before
+    // `NetworkData::sendMessageToClient()`).  No constructor exists in the dump.
+    // Decompile C/ois.exe/game/NetworkData.c has 40 functions and 0 receiver-relative
+    // (`this + N`) accesses: every method works on globals / packet arguments, so the
+    // `this` pointer is never dereferenced.  No vtable (no virtual functions; a vtable
+    // pointer would make the allocation 4 bytes).  Nothing to rewrite in NetworkData.cpp.
 };
+static_assert(sizeof(NetworkData) == 1, "sizeof(NetworkData)");

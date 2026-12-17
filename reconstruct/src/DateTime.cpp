@@ -74,13 +74,13 @@ void DateTime::setFromString(std::string hg_pdb_p0)
         pcVar2 = *(char **)local_20;
       }
       iVar1 = atoi(pcVar2);
-      *(int *)((char *)this + 8) = iVar1;
+      this->hour = iVar1;
       pcVar2 = local_20 + 0x18;
       if (0xf < *(uint *)(local_20 + 0x2c)) {
         pcVar2 = *(char **)pcVar2;
       }
       iVar1 = atoi(pcVar2);
-      *(int *)((char *)this + 4) = iVar1;
+      this->minute = iVar1;
       ghidra::lib::vector___Tidy((ghidra::vector *)&local_20);
       if (local_30 < 0x10) goto LAB_004b37ac;
       pnVar5 = (nothrow_t *)(local_30 + 1);
@@ -152,19 +152,19 @@ void DateTime::parseDate(void * param_2)
       pcVar2 = *(char **)local_1c;
     }
     iVar1 = atoi(pcVar2);
-    *(int *)((char *)this + 0x14) = iVar1;
+    this->year = iVar1;
     pcVar2 = local_1c + 0x18;
     if (0xf < *(uint *)(local_1c + 0x2c)) {
       pcVar2 = *(char **)pcVar2;
     }
     iVar1 = atoi(pcVar2);
-    *(int *)((char *)this + 0x10) = iVar1 + -1;
+    this->month = iVar1 + -1;
     pcVar2 = local_1c + 0x30;
     if (0xf < *(uint *)(local_1c + 0x44)) {
       pcVar2 = *(char **)pcVar2;
     }
     iVar1 = atoi(pcVar2);
-    *(int *)((char *)this + 0xc) = iVar1;
+    this->day = iVar1;
   }
   ghidra::lib::vector___Tidy((ghidra::vector *)&local_1c);
   if (0xf < in_stack_00000018) {
@@ -212,9 +212,9 @@ void DateTime::decrement(int param_1)
   // [seh] ExceptionList = &local_10;
   local_18 = uVar1;
   debugPrint("DETAIL","Decrementing date/time by %d hours",param_1,uVar1);
-  strUsingArgs((char *)local_30,"%02d-%02d-%02d %d:%d",*(undefined4 *)((char *)this + 0x14),
-               *(undefined4 *)((char *)this + 0x10),*(undefined4 *)((char *)this + 0xc),*(undefined4 *)((char *)this + 8),
-               *(undefined4 *)((char *)this + 4));
+  strUsingArgs((char *)local_30,"%02d-%02d-%02d %d:%d",this->year,
+               this->month,this->day,this->hour,
+               this->minute);
   // [seh] local_8 = 0;
   ppppuVar3 = local_30;
   if (0xf < local_1c) {
@@ -235,31 +235,31 @@ void DateTime::decrement(int param_1)
     }
     operator_delete(ppppuVar3,pnVar5);
   }
-  iVar4 = *(int *)((char *)this + 8);
+  iVar4 = this->hour;
   if (0 < param_1) {
     do {
       param_1 = param_1 + -1;
       iVar4 = iVar4 + -1;
       if (iVar4 < 0) {
-        *(int *)((char *)this + 0xc) = *(int *)((char *)this + 0xc) + -1;
+        this->day = this->day + -1;
         iVar4 = 0x17;
-        if (*(int *)((char *)this + 0xc) < 1) {
-          iVar2 = *(int *)((char *)this + 0x10) + -1;
-          *(int *)((char *)this + 0x10) = iVar2;
+        if (this->day < 1) {
+          iVar2 = this->month + -1;
+          this->month = iVar2;
           if (iVar2 < 0) {
-            *(int *)((char *)this + 0x14) = *(int *)((char *)this + 0x14) + -1;
+            this->year = this->year + -1;
             iVar2 = 0xb;
-            *(undefined4 *)((char *)this + 0x10) = 0xb;
+            this->month = 0xb;
           }
-          *(undefined4 *)((char *)this + 0xc) = *(undefined4 *)(&DAT_005e00e4 + iVar2 * 4);
+          this->day = *(undefined4 *)(&DAT_005e00e4 + iVar2 * 4);
         }
       }
     } while (0 < param_1);
-    *(int *)((char *)this + 8) = iVar4;
+    this->hour = iVar4;
   }
-  strUsingArgs((char *)local_48,"%02d-%02d-%02d %d:%d",*(undefined4 *)((char *)this + 0x14),
-               *(undefined4 *)((char *)this + 0x10),*(undefined4 *)((char *)this + 0xc),iVar4,
-               *(undefined4 *)((char *)this + 4));
+  strUsingArgs((char *)local_48,"%02d-%02d-%02d %d:%d",this->year,
+               this->month,this->day,iVar4,
+               this->minute);
   // [seh] local_8 = 1;
   ppppuVar3 = local_48;
   if (0xf < local_34) {

@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class SystemManager {
 public:
@@ -29,4 +30,43 @@ public:
     void runAttritionLogic(float param_1);
     void newDamage(HullLocation param_1, float param_2, DamageType param_3);
     void damage(HullLocation param_1, float param_2, DamageType param_3);
+
+    // Layout: recovered from Decompile C/ois.exe/game/SystemManager.c (23 functions,
+    // 327 receiver-relative accesses on SystemManager -> 17 offsets +0x04..+0x48, plus
+    // the +0x00 slot read at :433) and the constructor inlined into Ship::Ship in
+    // Decompile C/ois.exe/game/Ship.c:340-381:
+    //   :340 `puVar7 = operator_new(0x4c);`
+    //   :341-353 thirteen dword zero stores (puVar7[0..0xc] = +0x00..+0x30)
+    //   :354 `*(undefined1 *)(puVar7 + 0xd) = 1;`                (+0x34 byte)
+    //   :357 float init from rand()%0x1e + 0x12d, :377 -1.0f     (+0x38)
+    //   :358-360 `puVar7[0xf..0x11] = 0`                         (+0x3c/+0x40/+0x44 vector)
+    //   :380 store at Ship+0x40, :381 `puVar7[0x12] = this;`     (+0x48 Ship*)
+    // sizeof(SystemManager) == 0x4c (76): last member ends at +0x4c, no tail padding.
+    // No vtable (no virtual functions, the inlined ctor stores no vtable).
+    //
+    // The 13 ShipModule* slots +0x00..+0x30 are keyed by module type: removeModule's
+    // switch on `*(int *)(*(int *)(param_1 + 8) + 4)` (:426-519) clears `this+slot`
+    // for types 3,4,5,7,8,9,10,0xb,0xc,0xe,0xf,0x10,0x11.
+    //
+    // Offsets/widths/read-write evidence: .agent/systemmanager_offsets.md; every member
+    // is asserted in .agent/check_systemmanager_layout.cpp (offsetof + sizeof).
+    ShipModule * slotType4;                    // +0x000  cached module of type 4 (0x4): ctor zero, cleared by removeModule case 4 (:432-435)
+    ShipModule * slotType15;                   // +0x004  cached module of type 15 (0xf): ctor zero, cleared by removeModule case 0xf (:491-494)
+    ShipModule * slotType5;                    // +0x008  cached module of type 5: ctor zero, cleared by removeModule case 5 (:437-440)
+    ShipModule * slotType12;                   // +0x00c  cached module of type 12 (0xc): ctor zero, cleared by removeModule case 0xc (:481-484)
+    ShipModule * slotType11;                   // +0x010  cached module of type 11 (0xb): ctor zero, cleared by removeModule case 0xb (:476-479)
+    ShipModule * slotType10;                   // +0x014  cached module of type 10: ctor zero, cleared by removeModule case 10 (:464-474)
+    ShipModule * slotType9;                    // +0x018  cached module of type 9: ctor zero, cleared by removeModule case 9 (:459-462)
+    ShipModule * slotType14;                   // +0x01c  cached module of type 14 (0xe): ctor zero, cleared by removeModule case 0xe (:486-489)
+    ShipModule * slotType8;                    // +0x020  cached module of type 8: ctor zero, cleared by removeModule case 8 (:447-457)
+    ShipModule * slotType7;                    // +0x024  cached module of type 7: ctor zero, cleared by removeModule case 7 (:442-445)
+    ShipModule * slotType3;                    // +0x028  cached module of type 3: ctor zero, cleared by removeModule case 3 (:427-430)
+    ShipModule * slotType17;                   // +0x02c  cached module of type 17 (0x11): ctor zero, cleared by removeModule case 0x11 (:508-517)
+    ShipModule * slotType16;                   // +0x030  cached module of type 16 (0x10): ctor zero, cleared by removeModule case 0x10 (:496-499)
+    undefined1 field_0x34;                     // +0x034  byte set to 1 by the inlined ctor (Ship.c:354); never read or written in SystemManager.c
+    char pad_0x35[3];                          // +0x035  alignment filler before the float at +0x38
+    float attritionTimer;                      // +0x038  attrition countdown in game hours: ctor rand()%0x1e + 0x12d (301..330) or -1.0f (Ship.c:357,377); runAttritionLogic subtracts param_1 (:1058) and re-rolls 0x12d..0x14a (or diceRoll) when it reaches 0 (:1060-1069) before applying attrition to a random module
+    std::vector<ShipModule *> modules;         // +0x03c  connected-module list (begin/end/cap at +0x3c/+0x40/+0x44): addModule appends (:300-306), removeModule erases with std::remove + memmove (:407-420), every power/report function walks it as (end - begin) >> 2
+    Ship * ship;                               // +0x048  owning Ship (stored by the inlined ctor at Ship.c:381): passed to ShipModule::connect/disconnect (:317, :614, :639), used for Ship+0x234 flags and Ship+0x254 (:333, :690, :831, :1054)
 };
+static_assert(sizeof(SystemManager) == 0x4c, "sizeof(SystemManager)");
