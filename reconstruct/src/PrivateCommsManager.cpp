@@ -65,7 +65,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
         return false;
       }
       iVar13 = (this_00)->getNextValidElement();
-      *(int *)(this_00 + 0x24) = iVar13;
+      *(int *)((char *)this_00 + 0x24) = iVar13;
       (this->activeComm)->render((std::string *)&this->elementText, (std::string *)&this->optionText);
       render(true,true);
     }
@@ -435,7 +435,7 @@ void PrivateCommsManager::switchTo(int param_1)
   iVar3 = param_1 * 4;
   this_00 = *(Ship **)(*(int *)(iVar3 + (*(int *)&this->commsBegin)) + 8);
   if (this_00 != (Ship *)0x0) {
-    iVar1 = *(int *)(*(int *)(this_00 + 0x254) + 0x158);
+    iVar1 = *(int *)(*(int *)((char *)this_00 + 0x254) + 0x158);
     if (iVar1 == 1) {
       this->uiState = 1;
       iVar3 = *(int *)(iVar3 + (*(int *)&this->commsBegin));
@@ -949,7 +949,7 @@ LAB_004319fc:
             }
 LAB_00431ab6:
             if ((*(int *)&this->currentConversation) == 0) {
-              (*(undefined4 *)&this->conversationTimeout) = *(undefined4 *)(pCVar5 + 0x24);
+              (*(undefined4 *)&this->conversationTimeout) = *(undefined4 *)((char *)pCVar5 + 0x24);
               this->currentConversation = pCVar5;
             }
             break;
@@ -2581,21 +2581,21 @@ bool PrivateCommsManager::regenerateList()
           } while (uVar13 < uVar23);
         }
         pPVar7 = (PrivateComm *)operator_new(0x50);
-        pbVar8 = (std::string *)(pPVar7 + 0xc);
+        pbVar8 = (std::string *)((char *)pPVar7 + 0xc);
         *(undefined2 *)pPVar7 = 0;
-        *(undefined4 *)(pPVar7 + 4) = 0xffffffff;
-        *(undefined4 *)(pPVar7 + 8) = 0;
-        *(undefined4 *)(pPVar7 + 0x1c) = 0;
-        *(undefined4 *)(pPVar7 + 0x20) = 0xf;
+        *(undefined4 *)((char *)pPVar7 + 4) = 0xffffffff;
+        *(undefined4 *)((char *)pPVar7 + 8) = 0;
+        *(undefined4 *)((char *)pPVar7 + 0x1c) = 0;
+        *(undefined4 *)((char *)pPVar7 + 0x20) = 0xf;
         *pbVar8 = (std::string)0x0;
-        *(undefined4 *)(pPVar7 + 0x24) = 0;
-        *(undefined4 *)(pPVar7 + 0x28) = 0;
-        *(undefined4 *)(pPVar7 + 0x3c) = 0;
-        *(undefined4 *)(pPVar7 + 0x40) = 0xf;
+        *(undefined4 *)((char *)pPVar7 + 0x24) = 0;
+        *(undefined4 *)((char *)pPVar7 + 0x28) = 0;
+        *(undefined4 *)((char *)pPVar7 + 0x3c) = 0;
+        *(undefined4 *)((char *)pPVar7 + 0x40) = 0xf;
         ((byte *)(pPVar7))[0x2c] = 0;
-        *(undefined4 *)(pPVar7 + 0x44) = 0;
-        *(undefined4 *)(pPVar7 + 0x48) = 0;
-        *(undefined4 *)(pPVar7 + 0x4c) = 0;
+        *(undefined4 *)((char *)pPVar7 + 0x44) = 0;
+        *(undefined4 *)((char *)pPVar7 + 0x48) = 0;
+        *(undefined4 *)((char *)pPVar7 + 0x4c) = 0;
         local_80 = (AnimationFrames *)pPVar7;
         (this_00)->generateSpaceStationComms(pPVar7,pSVar2);
         pbVar14 = (std::string *)((char *)pSVar2 + 8);
@@ -2605,10 +2605,10 @@ bool PrivateCommsManager::regenerateList()
           }
           ghidra::str::assign(pbVar8,(char *)pbVar14,*(uint *)((char *)pSVar2 + 0x18));
         }
-        *(undefined4 *)(pPVar7 + 4) = *(undefined4 *)((char *)pSVar2 + 0x250);
-        *(SpaceStation **)(pPVar7 + 8) = pSVar2;
+        *(undefined4 *)((char *)pPVar7 + 4) = *(undefined4 *)((char *)pSVar2 + 0x250);
+        *(SpaceStation **)((char *)pPVar7 + 8) = pSVar2;
         ((byte *)(pPVar7))[1] = 1;
-        ghidra::str::assign((std::string *)(pPVar7 + 0x2c),"%7",2);
+        ghidra::str::assign((std::string *)((char *)pPVar7 + 0x2c),"%7",2);
         ppAVar3 = *(AnimationFrames ***)((char *)local_7c + 4);
         if (*(AnimationFrames ***)((char *)local_7c + 8) == ppAVar3) {
           ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)local_7c,ppAVar3,&local_80);
@@ -2622,7 +2622,7 @@ bool PrivateCommsManager::regenerateList()
         pPVar18 = local_7c;
         if ((*(int *)(g_gameData + 0xcc) != 0) &&
            (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
-          *(AnimationFrames *)(pPVar7 + 1) = (AnimationFrames)0x0;
+          *(AnimationFrames *)((char *)pPVar7 + 1) = (AnimationFrames)0x0;
         }
       }
 LAB_00433a3c:
@@ -2911,7 +2911,7 @@ void PrivateCommsManager::generateSpaceStationComms(PrivateComm * param_1, Space
   local_2a8 = param_2;
   local_29c = 0;
   (param_1)->reset();
-  *(SpaceStation **)(param_1 + 8) = param_2;
+  *(SpaceStation **)((char *)param_1 + 8) = param_2;
   local_5c = 0xffffffff;
   local_58 = -1;
   local_44 = 0xf00000000;
@@ -3031,7 +3031,7 @@ LAB_0043405c:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption((PrivateCommOption *)&local_1e0);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   local_1a8 = 2;
   local_1e0 = 2;
@@ -3050,7 +3050,7 @@ LAB_0043405c:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption((PrivateCommOption *)&local_1e0);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   local_28c = (PrivateCommElement *)local_2e4;
   local_2e4[0] = (std::string)0x0;
@@ -3067,7 +3067,7 @@ LAB_0043405c:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   local_14._0_1_ = 4;
   (local_138)->~PrivateCommOption();
@@ -3086,7 +3086,7 @@ LAB_0043405c:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   local_14._0_1_ = 4;
   (local_138)->~PrivateCommOption();
@@ -3105,7 +3105,7 @@ LAB_0043405c:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   local_14._0_1_ = 4;
   (local_138)->~PrivateCommOption();
@@ -3124,7 +3124,7 @@ LAB_0043405c:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   local_14._0_1_ = 4;
   (local_138)->~PrivateCommOption();
@@ -3143,7 +3143,7 @@ LAB_0043405c:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption(local_288);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   pPVar2 = local_294;
   this_00 = (ghidra::vector *)((char *)local_294 + 0x44);
@@ -3192,7 +3192,7 @@ LAB_0043405c:
   }
   pPVar3 = local_2c;
   local_58 = 1;
-  for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = pPVar8 + 0xa8) {
+  for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = (PrivateCommOption *)((char *)pPVar8 + 0xa8)) {
     (pPVar8)->~PrivateCommOption();
     this_00 = local_2a0;
   }
@@ -3212,7 +3212,7 @@ LAB_0043405c:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   local_14._0_1_ = 0xe;
   (local_138)->~PrivateCommOption();
@@ -3260,7 +3260,7 @@ LAB_0043405c:
   }
   pPVar3 = local_2c;
   local_58 = 2;
-  for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = pPVar8 + 0xa8) {
+  for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = (PrivateCommOption *)((char *)pPVar8 + 0xa8)) {
     (pPVar8)->~PrivateCommOption();
     this_00 = local_2a0;
   }
@@ -3280,7 +3280,7 @@ LAB_0043405c:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   local_14._0_1_ = 0xe;
   (local_138)->~PrivateCommOption();
@@ -3339,7 +3339,7 @@ LAB_00434a57:
   }
   pPVar3 = local_2c;
   local_58 = 3;
-  for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = pPVar8 + 0xa8) {
+  for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = (PrivateCommOption *)((char *)pPVar8 + 0xa8)) {
     (pPVar8)->~PrivateCommOption();
     this_00 = local_2a0;
   }
@@ -3359,7 +3359,7 @@ LAB_00434a57:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   local_14._0_1_ = 0xe;
   (local_138)->~PrivateCommOption();
@@ -3383,7 +3383,7 @@ LAB_00434a57:
     ghidra::str::assign((std::string *)&local_54,"**no commerce available**",0x19);
     pPVar3 = local_2c;
     local_58 = 4;
-    for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = pPVar8 + 0xa8) {
+    for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = (PrivateCommOption *)((char *)pPVar8 + 0xa8)) {
       (pPVar8)->~PrivateCommOption();
       this_00 = local_2a0;
     }
@@ -3403,7 +3403,7 @@ LAB_00434a57:
     }
     else {
       new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-      local_2c = local_2c + 0xa8;
+      local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
     }
     local_14._0_1_ = 0xe;
     (local_138)->~PrivateCommOption();
@@ -3461,7 +3461,7 @@ LAB_00434a57:
           pPVar3 = local_2c;
           iVar4 = local_2ac + 10;
           local_58 = local_2ac;
-          for (pPVar8 = pPStack_30; local_2ac = iVar4, pPVar8 != pPVar3; pPVar8 = pPVar8 + 0xa8) {
+          for (pPVar8 = pPStack_30; local_2ac = iVar4, pPVar8 != pPVar3; pPVar8 = (PrivateCommOption *)((char *)pPVar8 + 0xa8)) {
             (pPVar8)->~PrivateCommOption();
             iVar4 = local_2ac;
             this_00 = local_2a0;
@@ -3482,7 +3482,7 @@ LAB_00434a57:
           }
           else {
             new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-            local_2c = local_2c + 0xa8;
+            local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
           }
           local_14._0_1_ = 0x24;
           (local_138)->~PrivateCommOption();
@@ -3534,7 +3534,7 @@ LAB_00434a57:
       ghidra::str::assign((std::string *)&local_54,(char *)ppppcVar9,local_7c);
       pPVar3 = local_2c;
       local_58 = local_2ac;
-      for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = pPVar8 + 0xa8) {
+      for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = (PrivateCommOption *)((char *)pPVar8 + 0xa8)) {
         (pPVar8)->~PrivateCommOption();
         this_00 = local_2a0;
       }
@@ -3554,7 +3554,7 @@ LAB_00434a57:
       }
       else {
         new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-        local_2c = local_2c + 0xa8;
+        local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
       }
       local_14._0_1_ = 0x23;
       (local_138)->~PrivateCommOption();
@@ -3653,7 +3653,7 @@ LAB_004351a9:
   }
   pPVar3 = local_2c;
   local_58 = 5;
-  for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = pPVar8 + 0xa8) {
+  for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = (PrivateCommOption *)((char *)pPVar8 + 0xa8)) {
     (pPVar8)->~PrivateCommOption();
     this_00 = local_2a0;
   }
@@ -3673,7 +3673,7 @@ LAB_004351a9:
   }
   else {
     new ((void *)(local_2c)) PrivateCommOption(pPVar8);
-    local_2c = local_2c + 0xa8;
+    local_2c = (PrivateCommOption *)((char *)local_2c + 0xa8);
   }
   local_14._0_1_ = 0xe;
   (local_138)->~PrivateCommOption();
@@ -3747,7 +3747,7 @@ LAB_0043542e:
   }
   pPVar3 = local_2c;
   local_58 = 6;
-  for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = pPVar8 + 0xa8) {
+  for (pPVar8 = pPStack_30; pPVar8 != pPVar3; pPVar8 = (PrivateCommOption *)((char *)pPVar8 + 0xa8)) {
     (pPVar8)->~PrivateCommOption();
     this_00 = local_2a0;
   }
@@ -3837,17 +3837,17 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_18 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  pvVar14 = (ghidra::vector *)(param_1 + 0x368);
+  pvVar14 = (ghidra::vector *)((char *)param_1 + 0x368);
   local_4c = (AnimationFrames *)param_1;
-  if ((3 < (uint)(*(int *)(param_1 + 0x36c) - *(int *)pvVar14)) ||
-     (iVar10 = *(int *)(param_1 + 0x44), iVar10 == 0)) goto LAB_00436379;
+  if ((3 < (uint)(*(int *)((char *)param_1 + 0x36c) - *(int *)pvVar14)) ||
+     (iVar10 = *(int *)((char *)param_1 + 0x44), iVar10 == 0)) goto LAB_00436379;
   if (*(int *)(iVar10 + 0x70) == 7) {
-    pFVar2 = (*(Sector **)(param_1 + 0x24))->getMainFaction();
+    pFVar2 = (*(Sector **)((char *)param_1 + 0x24))->getMainFaction();
     if (pFVar2 == (Faction *)0x0) goto LAB_00436379;
     pCVar3 = (Conversation *)operator_new(0xac);
     // [seh] local_8 = 0;
     local_48 = pCVar3;
-    ghidra::str::ctor(local_78,(std::string *)(param_1 + 0x238));
+    ghidra::str::ctor(local_78,(std::string *)((char *)param_1 + 0x238));
     local_50 = (std::string *)new ((void *)(pCVar3)) Conversation();
     // [seh] local_8 = 0xffffffff;
     *(undefined2 *)(local_50 + 0x1c) = 0;
@@ -3914,7 +3914,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     ghidra::str::assign(local_78,"",0);
     local_34 = (std::string *)new ((void *)(pMVar8)) MetaGameAction();
     // [seh] local_8 = 0xffffffff;
-    ghidra::lib::vector__push_back((ghidra::vector *)(local_40 + 0x58),(InputOption **)&local_34);
+    ghidra::lib::vector__push_back((ghidra::vector *)((char *)local_40 + 0x58),(InputOption **)&local_34);
     pRVar7 = (Requirement *)operator_new(0x40);
     // [seh] local_8 = 5;
     local_78[0] = (std::string)0x0;
@@ -3923,7 +3923,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     local_34 = (std::string *)new ((void *)(pRVar7)) Requirement();
     pRVar7 = local_40;
     // [seh] local_8 = 0xffffffff;
-    ghidra::lib::vector__push_back((ghidra::vector *)(local_40 + 100),(InputOption **)&local_34);
+    ghidra::lib::vector__push_back((ghidra::vector *)((char *)local_40 + 100),(InputOption **)&local_34);
     ppAVar11 = *(AnimationFrames ***)(pAVar4 + 100);
     if (*(AnimationFrames ***)(pAVar4 + 0x68) == ppAVar11) {
       ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pAVar4 + 0x60),ppAVar11,&local_3c);
@@ -4007,7 +4007,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     local_34 = (std::string *)new ((void *)(pMVar8)) MetaGameAction();
     pRVar7 = local_40;
     // [seh] local_8 = 0xffffffff;
-    ghidra::lib::vector__push_back((ghidra::vector *)(local_40 + 0x58),(InputOption **)&local_34);
+    ghidra::lib::vector__push_back((ghidra::vector *)((char *)local_40 + 0x58),(InputOption **)&local_34);
     ppAVar11 = *(AnimationFrames ***)(pAVar4 + 100);
     this_00 = (ghidra::vector *)(pAVar4 + 0x60);
     if (*(AnimationFrames ***)(pAVar4 + 0x68) == ppAVar11) {
@@ -4032,7 +4032,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     local_34 = (std::string *)new ((void *)(pMVar8)) MetaGameAction();
     pRVar7 = local_40;
     // [seh] local_8 = 0xffffffff;
-    ghidra::lib::vector__push_back((ghidra::vector *)(local_40 + 0x58),(InputOption **)&local_34);
+    ghidra::lib::vector__push_back((ghidra::vector *)((char *)local_40 + 0x58),(InputOption **)&local_34);
     ppAVar11 = *(AnimationFrames ***)(pAVar4 + 100);
     if (*(AnimationFrames ***)(pAVar4 + 0x68) == ppAVar11) {
       ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar11,&local_3c);
@@ -4056,7 +4056,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     local_34 = (std::string *)new ((void *)(pMVar8)) MetaGameAction();
     pRVar7 = local_40;
     // [seh] local_8 = 0xffffffff;
-    ghidra::lib::vector__push_back((ghidra::vector *)(local_40 + 0x58),(InputOption **)&local_34);
+    ghidra::lib::vector__push_back((ghidra::vector *)((char *)local_40 + 0x58),(InputOption **)&local_34);
     ppAVar11 = *(AnimationFrames ***)(pAVar4 + 100);
     if (*(AnimationFrames ***)(pAVar4 + 0x68) == ppAVar11) {
       ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar11,&local_3c);
@@ -4080,7 +4080,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     local_34 = (std::string *)new ((void *)(pMVar8)) MetaGameAction();
     pRVar7 = local_40;
     // [seh] local_8 = 0xffffffff;
-    ghidra::lib::vector__push_back((ghidra::vector *)(local_40 + 0x58),(InputOption **)&local_34);
+    ghidra::lib::vector__push_back((ghidra::vector *)((char *)local_40 + 0x58),(InputOption **)&local_34);
     ppAVar11 = *(AnimationFrames ***)(pAVar4 + 100);
     if (*(AnimationFrames ***)(pAVar4 + 0x68) == ppAVar11) {
       ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar11,&local_3c);
@@ -4206,7 +4206,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
   if ((iVar10 == 0) || (*(int *)(iVar10 + 0x70) != 1)) goto LAB_00436379;
   pCVar3 = (Conversation *)operator_new(0xac);
   // [seh] local_8 = 0x15;
-  local_48 = (Conversation *)(param_1 + 0x238);
+  local_48 = (Conversation *)((char *)param_1 + 0x238);
   local_38 = (ConversationOption *)pCVar3;
   ghidra::str::ctor(local_78,(std::string *)local_48);
   local_50 = (std::string *)new ((void *)(pCVar3)) Conversation();
@@ -4360,15 +4360,15 @@ switchD_00436183_default:
     *ppAVar11 = local_3c;
     *(int *)(local_34 + 0xa4) = *(int *)(local_34 + 0xa4) + 4;
   }
-  ppAVar11 = *(AnimationFrames ***)(param_1 + 0x36c);
-  if (*(AnimationFrames ***)(param_1 + 0x370) == ppAVar11) {
+  ppAVar11 = *(AnimationFrames ***)((char *)param_1 + 0x36c);
+  if (*(AnimationFrames ***)((char *)param_1 + 0x370) == ppAVar11) {
     ppCVar17 = (Conversation **)&local_50;
 LAB_00436373:
     ghidra::lib::vector___Emplace_reallocate(pvVar14,ppAVar11,(AnimationFrames **)ppCVar17);
   }
   else {
     *ppAVar11 = (AnimationFrames *)pbVar5;
-    *(int *)(param_1 + 0x36c) = *(int *)(param_1 + 0x36c) + 4;
+    *(int *)((char *)param_1 + 0x36c) = *(int *)((char *)param_1 + 0x36c) + 4;
   }
 LAB_00436379:
   // [seh] ExceptionList = local_10;
