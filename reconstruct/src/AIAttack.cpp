@@ -134,15 +134,15 @@ LAB_004fc27d:
       puVar8 = *(undefined4 **)(pSVar2 + 0x218);
       puVar9 = *(undefined4 **)(pSVar2 + 0x214);
       local_11 = (float)(int)(&fireSolution)[*(int *)(*(int *)(pSVar2 + 0x44) + 0x74)] <=
-                 *(float *)(local_28 + 0x128);
+                 *(float *)((char *)local_28 + 0x128);
       puVar11 = &DAT_bf800000;
       local_20 = &DAT_bf800000;
       local_1c = puVar8;
       if (puVar9 != puVar8) {
         do {
           this_00 = (SensorData *)*puVar9;
-          if (((*(int *)(this_00 + 0xe0) == 0) && (*(int *)(this_00 + 0xd8) == 4)) &&
-             (*(float *)(this_00 + 0x38) <= 30.0 && *(float *)(this_00 + 0x38) != 30.0)) {
+          if (((*(int *)((char *)this_00 + 0xe0) == 0) && (*(int *)((char *)this_00 + 0xd8) == 4)) &&
+             (*(float *)((char *)this_00 + 0x38) <= 30.0 && *(float *)((char *)this_00 + 0x38) != 30.0)) {
             local_30 = (float)*(double *)(pSVar2 + 0x28);
             local_2c = (float)*(double *)(pSVar2 + 0x30);
             // [seh] local_8 = 2;
@@ -245,12 +245,12 @@ void AIAttack::enterState()
         // [seh] ExceptionList = local_10;
         return;
       }
-      local_48 = (float)((double)*(float *)(this_00 + 0x104) + *(double *)(this_00 + 0x10));
-      fVar6 = (float)((double)*(float *)(this_00 + 0x108) + *(double *)(this_00 + 0x18));
+      local_48 = (float)((double)*(float *)((char *)this_00 + 0x104) + *(double *)((char *)this_00 + 0x10));
+      fVar6 = (float)((double)*(float *)((char *)this_00 + 0x108) + *(double *)((char *)this_00 + 0x18));
       uStack_4c = 0x4fc67c;
       local_44 = fVar6;
       angleInDegreesFrom(*(Vec2 *)&local_48, Vec2((float)*(double *)(*(int *)((char *)this + 0x24) + 0x28), (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30)));
-      fVar1 = *(float *)(*(int *)(this_00 + 0x130) + 0x120);
+      fVar1 = *(float *)(*(int *)((char *)this_00 + 0x130) + 0x120);
       (this_00)->getPresumedLocation();
       fVar7 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
       // [seh] local_8 = 1;
