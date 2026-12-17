@@ -19,13 +19,13 @@ void NetworkClient::initialise()
   // [seh] puStack_c = &DAT_005b2d32;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (*(int *)((char *)this + 0x30) == 0) {
+  if ((*(int *)&this->peer) == 0) {
     // [cookie] debugPrint("MULTI","NetworkClient() initialising.",___security_cookie ^ (uint)&stack0xfffffffc);
     this_00 = (RakPeer *)operator_new(0x5e0);
     // [seh] local_8 = 0;
     memset(this_00,0,0x5e0);
     uVar1 = RakNet::RakPeer::RakPeer(this_00);
-    *(undefined4 *)((char *)this + 0x30) = uVar1;
+    (*(undefined4 *)&this->peer) = uVar1;
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -100,7 +100,7 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
   char *pcVar3;
   uint uVar4;
   
-  if (*(int *)((char *)this + 0x30) == 0) {
+  if ((*(int *)&this->peer) == 0) {
     initialise();
   }
   ghidra::str::assign((std::string *)(g_gameData + 0x25c),"",0);
@@ -108,8 +108,8 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
   *(undefined2 *)(g_gameLogic + 0x71) = 1;
   strUsingArgs((char *)&stack0xffffffd0);
   addChatLogItem(*(std::string *)(&stack0xffffffd0));
-  if (*(void **)((char *)this + 0x34) != (void *)0x0) {
-    operator_delete(*(void **)((char *)this + 0x34),(nothrow_t *)0x34);
+  if (this->connectPacket != (void *)0x0) {
+    operator_delete(this->connectPacket,(nothrow_t *)0x34);
   }
   puVar1 = (undefined2 *)operator_new(0x34);
   *(undefined1 *)(puVar1 + 0x16) = 1;
@@ -117,8 +117,8 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
   *puVar1 = 0xa609;
   *(undefined1 *)(puVar1 + 1) = 0;
   *(undefined4 *)(puVar1 + 0x18) = 0;
-  *(undefined2 **)((char *)this + 0x34) = puVar1;
-  uVar2 = (**(code **)(**(int **)((char *)this + 0x30) + 4))();
+  (*(undefined2 **)&this->connectPacket) = puVar1;
+  uVar2 = (**(code **)(*(*(int **)&this->peer) + 4))();
   switch(uVar2) {
   case 0:
     debugPrint("MULTI","CLIENT: using port %d");
@@ -168,13 +168,13 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
   ghidra::str::assign((std::string *)&stack0xffffffc0,pcVar3,uVar4);
   addChatLogItem(*(std::string *)(&stack0xffffffc0));
 switchD_0041af99_caseD_2:
-  uVar2 = (**(code **)(**(int **)((char *)this + 0x30) + 0x30))();
+  uVar2 = (**(code **)(*(*(int **)&this->peer) + 0x30))();
   switch(uVar2) {
   case 0:
     uStack_60 = 0x41b09b;
     debugPrint("MULTI","Connecting to %s:%d...");
-    *(undefined4 *)((char *)this + 0x20) = 1;
-    ((char *)this)[0x1c] = (byte)0x0;
+    this->state = 1;
+    this->readyState = (byte)0x0;
     return;
   case 1:
     uVar4 = 0x18;
@@ -203,7 +203,7 @@ switchD_0041af99_caseD_2:
   ghidra::str::assign(abStack_64,pcVar3,uVar4);
   addChatLogItem(*(std::string *)(abStack_64));
 switchD_0041b083_default:
-  ((char *)this)[0x1c] = (byte)0x0;
+  this->readyState = (byte)0x0;
   return;
 }
 
@@ -214,10 +214,10 @@ void NetworkClient::disconnectFromServer()
 {
   GameLogic *pGVar1;
   
-  if (*(int **)((char *)this + 0x30) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x30) + 0x38))(3,0,3);
+  if ((*(int **)&this->peer) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->peer) + 0x38))(3,0,3);
     pGVar1 = g_gameLogic;
-    *(undefined4 *)((char *)this + 0x20) = 0;
+    this->state = 0;
     *(undefined2 *)(pGVar1 + 0x71) = 0x100;
     debugPrint("MULTI","Disconnected from server.");
   }
@@ -312,10 +312,10 @@ void NetworkClient::runLogic(float param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar9 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  if (*(int **)((char *)this_ + 0x30) != (int *)0x0) {
+  if ((*(int **)&this_->peer) != (int *)0x0) {
     local_11 = '\0';
     local_18 = this_;
-    DAT_0065e554 = (NetworkData *)(**(code **)(**(int **)((char *)this_ + 0x30) + 0x5c))();
+    DAT_0065e554 = (NetworkData *)(**(code **)(*(*(int **)&this_->peer) + 0x5c))();
     while (DAT_0065e554 != (NetworkData *)0x0) {
       if (DAT_0065e554 == (NetworkData *)0x0) {
         bVar8 = 0xff;
@@ -333,7 +333,7 @@ void NetworkClient::runLogic(float param_1)
                   ((std::string *)&stack0xffffff80,"Error: ID_REMOTE_SYSTEM_REQUIRES_PUBLIC_KEY",
                    0x2b);
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         debugPrint("ERROR","ID_REMOTE_SYSTEM_REQUIRES_PUBLIC_KEY");
         break;
       case 0xb:
@@ -341,14 +341,14 @@ void NetworkClient::runLogic(float param_1)
                   ((std::string *)&stack0xffffff80,"Error: ID_OUR_SYSTEM_REQUIRES_SECURITY",0x26)
         ;
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         debugPrint("ERROR","ID_OUR_SYSTEM_REQUIRES_SECURITY");
         break;
       case 0xc:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_PUBLIC_KEY_MISMATCH",0x1d);
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         debugPrint("ERROR","ID_PUBLIC_KEY_MISMATCH");
         break;
       default:
@@ -361,7 +361,7 @@ LAB_0041c326:
       case 0x10:
         ghidra::str::assign((std::string *)&stack0xffffff80,"Connected to server.",0x14);
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 2;
+        this_->state = 2;
         debugPrint("MULTI","Connected to server.");
         local_1c = (SystemManager *)&stack0xffffff80;
         ghidra::str::assign((std::string *)&stack0xffffff80,"auto",4);
@@ -405,14 +405,14 @@ LAB_0041c326:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_CONNECTION_ATTEMPT_FAILED",0x23);
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         debugPrint("ERROR","ID_CONNECTION_ATTEMPT_FAILED");
         break;
       case 0x12:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_ALREADY_CONNECTED",0x1b);
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         debugPrint("ERROR","ID_ALREADY_CONNECTED");
         break;
       case 0x14:
@@ -420,21 +420,21 @@ LAB_0041c326:
                   ((std::string *)&stack0xffffff80,"Error: ID_NO_FREE_INCOMING_CONNECTIONS",0x26)
         ;
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         debugPrint("ERROR","ID_NO_FREE_INCOMING_CONNECTIONS");
         break;
       case 0x17:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_CONNECTION_BANNED",0x1b);
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         debugPrint("ERROR","ID_CONNECTION_BANNED");
         break;
       case 0x18:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_INVALID_PASSWORD",0x1a);
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         debugPrint("ERROR","ID_INVALID_PASSWORD");
         break;
       case 0x19:
@@ -442,14 +442,14 @@ LAB_0041c326:
                   ((std::string *)&stack0xffffff80,"Error: ID_INCOMPATIBLE_PROTOCOL_VERSION",0x27
                   );
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         debugPrint("ERROR","ID_INCOMPATIBLE_PROTOCOL_VERSION");
         break;
       case 0x1a:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_IP_RECENTLY_CONNECTED",0x1f);
         addChatLogItem(*(std::string *)(&stack0xffffff80));
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         debugPrint("ERROR","ID_IP_RECENTLY_CONNECTED");
         break;
       case 0x88:
@@ -985,15 +985,15 @@ LAB_0041beac:
         } while (iVar21 != 0);
       }
 LAB_0041c333:
-      (**(code **)(**(int **)((char *)this_ + 0x30) + 0x60))();
-      DAT_0065e554 = (NetworkData *)(**(code **)(**(int **)((char *)this_ + 0x30) + 0x5c))();
+      (**(code **)(*(*(int **)&this_->peer) + 0x60))();
+      DAT_0065e554 = (NetworkData *)(**(code **)(*(*(int **)&this_->peer) + 0x5c))();
     }
-    (**(code **)(**(int **)((char *)this_ + 0x30) + 0x60))();
+    (**(code **)(*(*(int **)&this_->peer) + 0x60))();
     if (local_11 != '\0') {
-      if (*(int **)((char *)this_ + 0x30) != (int *)0x0) {
-        (**(code **)(**(int **)((char *)this_ + 0x30) + 0x38))();
+      if ((*(int **)&this_->peer) != (int *)0x0) {
+        (**(code **)(*(*(int **)&this_->peer) + 0x38))();
         pGVar6 = g_gameLogic;
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        this_->state = 0;
         *(undefined2 *)(pGVar6 + 0x71) = 0x100;
         debugPrint("MULTI","Disconnected from server.");
       }
@@ -1023,19 +1023,19 @@ void NetworkClient::addChatLogItem(std::string hg_pdb_p0)
   // [seh] puStack_c = &DAT_005b2dc8;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  this_00 = (ghidra::vector *)((char *)this + 0x24);
+  this_00 = (ghidra::vector *)&this->chatLogBegin;
   // [seh] local_8 = 0;
-  this_01 = *(std::string **)((char *)this + 0x28);
+  this_01 = (*(std::string **)&this->chatLogEnd);
   local_14 = this;
-  if (*(std::string **)((char *)this + 0x2c) == this_01) {
+  if ((*(std::string **)&this->chatLogCap) == this_01) {
     ghidra::lib::vector___Emplace_reallocate
               (this_00,(std::string *)this_01,(std::string *)&param_2);
   }
   else {
     ghidra::str::ctor(this_01,(std::string *)&param_2);
-    *(int *)((char *)this + 0x28) = *(int *)((char *)this + 0x28) + 0x18;
+    (*(int *)&this->chatLogEnd) = (*(int *)&this->chatLogEnd) + 0x18;
   }
-  if (0x50 < (uint)((*(int *)((char *)this + 0x28) - *(int *)this_00) / 0x18)) {
+  if (0x50 < (uint)(((*(int *)&this->chatLogEnd) - *(int *)this_00) / 0x18)) {
     ghidra::lib::vector__erase(this_00,&local_14,*(undefined4 *)this_00);
   }
   if (0xf < in_stack_00000018) {
