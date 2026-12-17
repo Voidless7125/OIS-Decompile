@@ -354,7 +354,7 @@ struct Alignment { unsigned char _unknown_layout; };
 typedef unsigned char AnimationFrames;
 struct AnimationSet { unsigned char _unknown_layout; };
 struct CallstackEntry { unsigned char _unknown_layout; };
-struct CallstackEntryType { unsigned char _unknown_layout; };
+typedef int CallstackEntryType;   // M3 shared: enum (Decompile C types/c.h:228; PDB W4CallstackEntryType@ECallstackEntryType@@), 4-byte
 struct CaptainExperience { unsigned char _unknown_layout; };
 struct CaptainStyle { unsigned char _unknown_layout; };
 struct CharacterEyeState { unsigned char _unknown_layout; };
@@ -362,39 +362,39 @@ struct CharacterMouthState { unsigned char _unknown_layout; };
 struct CharacterPosition { unsigned char _unknown_layout; };
 struct CommsType { unsigned char _unknown_layout; };
 struct ComparisonCheckType { unsigned char _unknown_layout; };
-struct ComponentCategory { unsigned char _unknown_layout; };
-struct CraftPurpose { unsigned char _unknown_layout; };
+typedef int ComponentCategory;    // M3 shared: enum (Decompile C types/c.h:236; PDB W4ComponentCategory@EComponentCategory@@), 4-byte
+typedef int CraftPurpose;         // M3 shared: enum (Decompile C types/c.h:232; PDB W4CraftPurpose@ECraftPurpose@@), 4-byte
 
-struct DamageAngle { unsigned char _unknown_layout; };
-// Ghidra partial-write alias (_3_1_ = one byte at +0x3).
-struct DamageType { union { unsigned char _unknown_layout;
-    struct { undefined1 _pad3[3]; undefined1 _3_1_; };
-}; };
-struct DifficultyMode { unsigned char _unknown_layout; };
+typedef int DamageAngle;          // M3 shared: enum (Decompile C types/d.h:261; PDB W4DamageAngle@EDamageAngle@@), 4-byte
+typedef int DamageType;           // M3 shared: enum (Decompile C types/d.h:265; PDB W4DamageType@EDamageType@@), 4-byte
+typedef int DifficultyMode;       // M3 shared: enum (Decompile C types/d.h:257; PDB W4DifficultyMode@EDifficultyMode@@), 4-byte
 struct DockingRequest { unsigned char _unknown_layout; };
 struct EmailDraftSet { unsigned char _unknown_layout; };
 
-struct FollowMode { unsigned char _unknown_layout; };
+typedef int FollowMode;           // M3 shared: enum (Decompile C types/f.h:401; PDB W4FollowMode@EFollowMode@@), 4-byte
 struct Good { unsigned char _unknown_layout; };
-struct GoodContainmentOption { unsigned char _unknown_layout; };
+// M3 shared: empty 4-byte enum (Decompile C types/g.h:26).  Must stay a distinct enum
+// type: CargoHold declares both int and GoodContainmentOption overloads (PDB
+// ?amountHeld@CargoHold@@QAEHH@Z and ?amountHeld@CargoHold@@QAEHW4GoodContainmentOption@EGoodContainmentOption@@@Z).
+enum GoodContainmentOption : int {};
 
 struct HazardCategory { unsigned char _unknown_layout; };
-struct HullDamageState { unsigned char _unknown_layout; };
-struct HullLocation { unsigned char _unknown_layout; };
+typedef int HullDamageState;      // M3 shared: enum (Decompile C types/h.h:158; PDB W4HullDamageState@EHullDamageState@@), 4-byte
+typedef int HullLocation;         // M3 shared: enum (Decompile C types/h.h:162; PDB W4HullLocation@EHullLocation@@), 4-byte
 struct IMAGEHLP_MODULE64_V3 { unsigned char _unknown_layout; };
 struct Junk { unsigned char _unknown_layout; };
 struct LPCRITICAL_SECTION { unsigned char _unknown_layout; };
 struct LPVOID { unsigned char _unknown_layout; };
 struct List { unsigned char _unknown_layout; };
 typedef int LogPriority;          // M3 pilot: enum LogPriority (Ghidra types/l.h:277), 4-byte
-struct MeshCategory { unsigned char _unknown_layout; };
+typedef int MeshCategory;        // M3 shared: enum (Decompile C types/m.h:300; PDB W4MeshCategory@EMeshCategory@@), 4-byte
 struct Mod { unsigned char _unknown_layout; };
 struct ModuleConfiguration { unsigned char _unknown_layout; };
 struct ModuleSaleInstance { unsigned char _unknown_layout; };
-struct ModuleSlotType { unsigned char _unknown_layout; };
+typedef int ModuleSlotType;       // M3 shared: enum (Decompile C types/m.h:296; PDB W4ModuleSlotType@EModuleSlotType@@), 4-byte
 typedef int ModuleType;           // M3 pilot: enum ModuleType (Ghidra types/m.h:322), 4-byte
-struct NavPointType { unsigned char _unknown_layout; };
-struct OrbitState { unsigned char _unknown_layout; };
+typedef int NavPointType;         // M3 shared: enum (Decompile C types/n.h:101; PDB W4NavPointType@ENavPointType@@), 4-byte
+typedef int OrbitState;           // M3 shared: enum (Decompile C types/o.h:76; PDB W4OrbitState@EOrbitState@@), 4-byte
 struct OverlaySegment { unsigned char _unknown_layout; };
 struct Packet_AddShip { unsigned char _unknown_layout; };
 struct Packet_CargoState { unsigned char _unknown_layout; };
@@ -428,13 +428,13 @@ struct ScenarioType { unsigned char _unknown_layout; };
 struct ScreenLayout { unsigned char _unknown_layout; };
 struct ScreenType { unsigned char _unknown_layout; };
 struct SharedString { unsigned char _unknown_layout; };
-struct ShipCommand { unsigned char _unknown_layout; };
+typedef int ShipCommand;          // M3 shared: enum (Decompile C types/s.h:808; PDB W4ShipCommand@EShipCommand@@), 4-byte
 struct ShipConfiguration { unsigned char _unknown_layout; };
-struct ShipDataCheckType { unsigned char _unknown_layout; };
-struct ShipDataInputType { unsigned char _unknown_layout; };
-struct ShipDataType { unsigned char _unknown_layout; };
+typedef int ShipDataCheckType;    // M3 shared: enum (Decompile C types/s.h:812; PDB W4ShipDataCheckType@EShipDataCheckType@@), 4-byte
+typedef int ShipDataInputType;    // M3 shared: enum (Decompile C types/s.h:771; PDB W4ShipDataInputType@EShipDataInputType@@), 4-byte
+typedef int ShipDataType;         // M3 shared: enum (Decompile C types/s.h:784; PDB W4ShipDataType@EShipDataType@@), 4-byte
 struct ShipLook { unsigned char _unknown_layout; };
-struct ShipTextDataType { unsigned char _unknown_layout; };
+typedef int ShipTextDataType;     // M3 shared: enum (Decompile C types/s.h:916; PDB W4ShipTextDataType@EShipTextDataType@@), 4-byte
 struct SimpleMutex { unsigned char _unknown_layout; };
 // M3 pilot: Sound is an enum in the Ghidra type dump (Decompile C/ois.exe/types/s.h:820
 // `typedef enum Sound {} Sound;` - enumerators stripped), 4-byte int storage; call sites
@@ -444,18 +444,18 @@ struct SimpleMutex { unsigned char _unknown_layout; };
 typedef int Sound;
 struct SoundSpace { unsigned char _unknown_layout; };
 struct StateModifier { unsigned char _unknown_layout; };
-struct StellarCategory { unsigned char _unknown_layout; };
+typedef int StellarCategory;      // M3 shared: enum (Decompile C types/s.h:824; PDB W4StellarCategory@EStellarCategory@@), 4-byte
 struct SyncVarType { unsigned char _unknown_layout; };
-struct SyntheticObjectType { unsigned char _unknown_layout; };
+typedef int SyntheticObjectType;  // M3 shared: enum (Decompile C types/s.h:804; PDB W4SyntheticObjectType@ESyntheticObjectType@@), 4-byte
 struct System { unsigned char _unknown_layout; };
 struct TabletScreenType { unsigned char _unknown_layout; };
 struct TabletTab { unsigned char _unknown_layout; };
 struct ThrowInfo { unsigned char _unknown_layout; };
-struct TravelState { unsigned char _unknown_layout; };
+typedef int TravelState;          // M3 shared: enum (Decompile C types/t.h:563; PDB W4TravelState@ETravelState@@), 4-byte
 struct TypeDescriptor { unsigned char _unknown_layout; };
 struct UserStatsReceived_t { unsigned char _unknown_layout; };
 struct UserStatsStored_t { unsigned char _unknown_layout; };
-struct VesselType { unsigned char _unknown_layout; };
+typedef int VesselType;           // M3 shared: enum (Decompile C types/v.h:432; PDB W4VesselType@EVesselType@@), 4-byte
 struct Waypoint { unsigned char _unknown_layout; };
 struct WeaponClass { unsigned char _unknown_layout; };
 struct _ { unsigned char _unknown_layout; };
@@ -554,7 +554,8 @@ struct BitStream {
     // the class name and the object passed first; mirror that shape here.
     static void AddBitsAndReallocate(BitStream *self, uint numberOfBitsToWrite);
     static void WriteBits(BitStream *self, const uchar *inByteArray, uint numberOfBitsToWrite, uchar alignBits);
-    static void ReadBits(BitStream *self, uchar *inOutByteArray, uint numberOfBitsToRead, uchar alignBits);
+    // PDB ?ReadBits@BitStream@RakNet@@QAE_NPAEI_N@Z -> bool (DatagramHeaderFormat.cpp:294).
+    static bool ReadBits(BitStream *self, uchar *inOutByteArray, uint numberOfBitsToRead, uchar alignBits);
     // `RakNet::BitStream::ghidra::lib::Write___x28_x29(...)` — the lowerer inserted a
     // bogus nested `ghidra::lib::` step before the recovered member name.
     struct ghidra {
