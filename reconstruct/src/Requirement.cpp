@@ -646,14 +646,14 @@ switchD_004a265a_default:
       }
       else if (iVar9 == 0xe) {
         pGVar12 = (*(Ship **)(g_gameData + 0xd0))->getFinalWaypointObject();
-        if ((pGVar12 != (GameObject *)0x0) && (*(int *)(pGVar12 + 0x30) == 1)) {
-          ((Ship *)(pGVar12 + -8))->isSpaceStation();
+        if ((pGVar12 != (GameObject *)0x0) && (*(int *)((char *)pGVar12 + 0x30) == 1)) {
+          ((Ship *)((char *)pGVar12 + -8))->isSpaceStation();
         }
       }
       else {
         if (iVar9 == 0xc) {
           pGVar12 = (*(Ship **)(g_gameData + 0xd0))->getFinalWaypointObject();
-          if ((pGVar12 == (GameObject *)0x0) || (*(int *)(pGVar12 + 0x30) != 1))
+          if ((pGVar12 == (GameObject *)0x0) || (*(int *)((char *)pGVar12 + 0x30) != 1))
           goto switchD_004a265a_default;
           pRVar15 = (Requirement *)((char *)&this->name);
           if (0xf < (*(uint *)((char *)&this->name + 0x14))) {
@@ -728,8 +728,8 @@ LAB_004a2a7b:
             goto switchD_004a265a_default;
           }
           pGVar12 = (*(Ship **)(g_gameData + 0xd0))->getFinalWaypointObject();
-          if (((pGVar12 == (GameObject *)0x0) || (*(int *)(pGVar12 + 0x30) != 1)) ||
-             ((bVar6 = ((Ship *)(pGVar12 + -8))->isSpaceStation(), !bVar6 ||
+          if (((pGVar12 == (GameObject *)0x0) || (*(int *)((char *)pGVar12 + 0x30) != 1)) ||
+             ((bVar6 = ((Ship *)((char *)pGVar12 + -8))->isSpaceStation(), !bVar6 ||
               (*(int *)(extraout_EDX + 0x390) == 0)))) goto switchD_004a265a_default;
           pRVar15 = (Requirement *)((char *)&this->name);
           if (0xf < (*(uint *)((char *)&this->name + 0x14))) {
