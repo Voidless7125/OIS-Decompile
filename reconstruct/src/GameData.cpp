@@ -332,9 +332,9 @@ SpaceStation * GameData::getSpaceStation(std::string hg_pdb_p0)
       iVar9 = iVar9 + 1;
     } while (iVar9 != iVar12);
   }
-  iVar9 = *(int *)(pGVar1 + 0x3c);
+  iVar9 = *(int *)((char *)pGVar1 + 0x3c);
   local_14 = 0;
-  uVar7 = *(int *)(pGVar1 + 0x40) - iVar9 >> 2;
+  uVar7 = *(int *)((char *)pGVar1 + 0x40) - iVar9 >> 2;
   if (uVar7 != 0) {
     do {
       iVar12 = *(int *)(iVar9 + local_14 * 4);
@@ -436,13 +436,13 @@ Sector * GameData::getSectorOfShip(std::string hg_pdb_p0)
   }
   pcVar4 = param_2;
   local_14 = 0;
-  iVar9 = *(int *)(pGVar1 + 0x3c);
-  uVar7 = *(int *)(pGVar1 + 0x40) - iVar9 >> 2;
+  iVar9 = *(int *)((char *)pGVar1 + 0x3c);
+  uVar7 = *(int *)((char *)pGVar1 + 0x40) - iVar9 >> 2;
   if (uVar7 != 0) {
     do {
       pSVar11 = *(Sector **)(iVar9 + local_14 * 4);
       uVar10 = 0;
-      uVar13 = *(int *)(pSVar11 + 0xd0) - *(int *)(pSVar11 + 0xcc) >> 2;
+      uVar13 = *(int *)((char *)pSVar11 + 0xd0) - *(int *)((char *)pSVar11 + 0xcc) >> 2;
       if (uVar13 != 0) {
         do {
           pcVar6 = (char *)&param_2;
@@ -531,8 +531,8 @@ Ship * GameData::getShipWithRego(std::string hg_pdb_p0)
     } while (iVar10 != iVar13);
   }
   uVar9 = 0;
-  iVar10 = *(int *)(pGVar1 + 0x3c);
-  uVar5 = *(int *)(pGVar1 + 0x40) - iVar10 >> 2;
+  iVar10 = *(int *)((char *)pGVar1 + 0x3c);
+  uVar5 = *(int *)((char *)pGVar1 + 0x40) - iVar10 >> 2;
   if (uVar5 != 0) {
     do {
       iVar13 = *(int *)(iVar10 + uVar9 * 4);
@@ -922,8 +922,8 @@ GameCharacter * GameData::getCharacter(std::string hg_pdb_p0)
       }
       if (bVar3) break;
       uVar10 = uVar10 + 1;
-      iVar7 = *(int *)(pGVar1 + 0x78);
-    } while (uVar10 < (uint)(*(int *)(pGVar1 + 0x7c) - iVar7 >> 2));
+      iVar7 = *(int *)((char *)pGVar1 + 0x78);
+    } while (uVar10 < (uint)(*(int *)((char *)pGVar1 + 0x7c) - iVar7 >> 2));
   }
   if (0xf < in_stack_00000018) {
     pnVar8 = (nothrow_t *)(in_stack_00000018 + 1);
@@ -1017,7 +1017,7 @@ GameCharacter * GameData::getExtraWithTag(std::string hg_pdb_p0, SpaceStation * 
             uVar14 = uVar14 + 1;
             piVar5 = piVar5 + 7;
           } while (uVar14 < (uint)(iVar7 - iVar9));
-          iVar11 = *(int *)(local_1c + 0x78);
+          iVar11 = *(int *)((char *)local_1c + 0x78);
         }
         if (local_14 == ppAVar8) {
           ghidra::lib::vector___Emplace_reallocate
@@ -1034,9 +1034,9 @@ GameCharacter * GameData::getExtraWithTag(std::string hg_pdb_p0, SpaceStation * 
       }
 LAB_004a7a35:
       local_18 = local_18 + 1;
-      iVar9 = *(int *)(local_1c + 0x78);
+      iVar9 = *(int *)((char *)local_1c + 0x78);
       local_20 = iVar9;
-    } while (local_18 < (uint)(*(int *)(local_1c + 0x7c) - iVar9 >> 2));
+    } while (local_18 < (uint)(*(int *)((char *)local_1c + 0x7c) - iVar9 >> 2));
   }
   puVar2 = local_34;
   iVar9 = (int)ppAVar8 - (int)local_34 >> 2;
@@ -1111,8 +1111,8 @@ void GameData::setUniqueObjects(std::string hg_pdb_p0, int hg_pdb_p1, bool hg_pd
   ghidra::str::ctor(abStack_44,(std::string *)&param_4);
   pSVar2 = ((GameData *)0)->getStructure(*(std::string *)(abStack_44), pGVar1);
   local_14 = 0;
-  iVar5 = *(int *)(pSVar2 + 0x18);
-  if (*(int *)(pSVar2 + 0x1c) - iVar5 >> 2 != 0) {
+  iVar5 = *(int *)((char *)pSVar2 + 0x18);
+  if (*(int *)((char *)pSVar2 + 0x1c) - iVar5 >> 2 != 0) {
     do {
       iVar5 = *(int *)(iVar5 + local_14 * 4);
       uVar3 = 0;
@@ -1128,8 +1128,8 @@ void GameData::setUniqueObjects(std::string hg_pdb_p0, int hg_pdb_p1, bool hg_pd
         } while (uVar3 < (uint)(*(int *)(iVar5 + 0x94) - iVar6 >> 2));
       }
       local_14 = local_14 + 1;
-      iVar5 = *(int *)(pSVar2 + 0x18);
-    } while (local_14 < (uint)(*(int *)(pSVar2 + 0x1c) - iVar5 >> 2));
+      iVar5 = *(int *)((char *)pSVar2 + 0x18);
+    } while (local_14 < (uint)(*(int *)((char *)pSVar2 + 0x1c) - iVar5 >> 2));
   }
   if (0xf < in_stack_00000020) {
     pnVar7 = (nothrow_t *)(in_stack_00000020 + 1);
@@ -1260,8 +1260,8 @@ LAB_004a7d0b:
           do {
             uStack_50 = 0x4a7d6a;
             bVar6 = (*(Requirement **)(iVar13 + uVar17 * 4))->checkReq(
-                               *(CargoHold **)(*(int *)(pGVar15 + 0xd0) + 0x1f8),
-                               *(BankAccount **)(pGVar15 + 0x124));
+                               *(CargoHold **)(*(int *)((char *)pGVar15 + 0xd0) + 0x1f8),
+                               *(BankAccount **)((char *)pGVar15 + 0x124));
             pGVar15 = g_gameData;
             if (!bVar6) goto LAB_004a7dd0;
             uVar17 = uVar17 + 1;
@@ -1282,7 +1282,7 @@ LAB_004a7d0b:
       else {
         uStack_50 = 0x4a7cd4;
         bVar6 = ghidra::lib::_Traits_equal___x28_x29("PLAYERSHIP",10,pcVar7,unaff_EDI);
-        if ((bVar6) && (ShipData::currentlyBoardedShip == *(Ship **)(pGVar15 + 0xd0)))
+        if ((bVar6) && (ShipData::currentlyBoardedShip == *(Ship **)((char *)pGVar15 + 0xd0)))
         goto LAB_004a7d0b;
         uStack_50 = 0x4a7d00;
         bVar6 = ghidra::lib::_Traits_equal___x28_x29("ANYSTATION",10,pcVar7,unaff_EDI);
@@ -1351,7 +1351,7 @@ CharacterLocation * GameData::getCharacterLocationAtSpawnPoint(std::string hg_pd
           bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar5,in_stack_00000014,pcVar4,unaff_EDI);
           if ((bVar3) ||
              (((bVar3 = ghidra::lib::_Traits_equal___x28_x29("PLAYERSHIP",10,pcVar4,unaff_EDI), bVar3 &&
-               (ShipData::currentlyBoardedShip == *(Ship **)(pGVar10 + 0xd0))) ||
+               (ShipData::currentlyBoardedShip == *(Ship **)((char *)pGVar10 + 0xd0))) ||
               (bVar3 = ghidra::lib::_Traits_equal___x28_x29("ANYSTATION",10,pcVar4,unaff_EDI), bVar3)))) {
             pcVar5 = (char *)&stack0x0000001c;
             if (0xf < in_stack_00000030) {
@@ -1361,17 +1361,17 @@ CharacterLocation * GameData::getCharacterLocationAtSpawnPoint(std::string hg_pd
             if (bVar3) {
               uVar8 = 0;
               pCVar9 = *(CharacterLocation **)(*(int *)(iVar1 + 0xec) + local_14 * 4);
-              if (*(int *)(pCVar9 + 0x34) - *(int *)(pCVar9 + 0x30) >> 2 != 0) {
+              if (*(int *)((char *)pCVar9 + 0x34) - *(int *)((char *)pCVar9 + 0x30) >> 2 != 0) {
                 do {
                   bVar3 = (*(Requirement **)
                                       (*(int *)(*(int *)(*(int *)(*(int *)(iVar6 + local_18 * 4) +
                                                                  0xec) + local_14 * 4) + 0x30) +
-                                      uVar8 * 4))->checkReq(*(CargoHold **)(*(int *)(pGVar10 + 0xd0) + 0x1f8),
-                                     *(BankAccount **)(pGVar10 + 0x124));
+                                      uVar8 * 4))->checkReq(*(CargoHold **)(*(int *)((char *)pGVar10 + 0xd0) + 0x1f8),
+                                     *(BankAccount **)((char *)pGVar10 + 0x124));
                   pGVar10 = g_gameData;
                   if (!bVar3) goto LAB_004a8065;
                   uVar8 = uVar8 + 1;
-                  iVar6 = *(int *)(pGVar2 + 0x78);
+                  iVar6 = *(int *)((char *)pGVar2 + 0x78);
                   iVar1 = *(int *)(*(int *)(*(int *)(iVar6 + local_18 * 4) + 0xec) + local_14 * 4);
                 } while (uVar8 < (uint)(*(int *)(iVar1 + 0x34) - *(int *)(iVar1 + 0x30) >> 2));
               }
@@ -1380,12 +1380,12 @@ CharacterLocation * GameData::getCharacterLocationAtSpawnPoint(std::string hg_pd
           }
 LAB_004a8065:
           local_14 = local_14 + 1;
-          iVar6 = *(int *)(pGVar2 + 0x78);
+          iVar6 = *(int *)((char *)pGVar2 + 0x78);
           iVar1 = *(int *)(iVar6 + local_18 * 4);
         } while (local_14 < (uint)(*(int *)(iVar1 + 0xf0) - *(int *)(iVar1 + 0xec) >> 2));
       }
       local_18 = local_18 + 1;
-    } while (local_18 < (uint)(*(int *)(pGVar2 + 0x7c) - iVar6 >> 2));
+    } while (local_18 < (uint)(*(int *)((char *)pGVar2 + 0x7c) - iVar6 >> 2));
   }
   pCVar9 = (CharacterLocation *)0x0;
 LAB_004a80af:
@@ -1830,12 +1830,12 @@ StellarObject * GameData::getStellarObjectWithinDistance(int hg_pdb_p0, Vec2 hg_
         param_5 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
         if ((1.5 - fVar5 * 0.5 * param_5 * param_5) * param_5 * fVar5 <= local_14) {
           // [seh] ExceptionList = local_10;
-          return *(StellarObject **)(*(int *)(pGVar1 + 0x30) + uVar4 * 4);
+          return *(StellarObject **)(*(int *)((char *)pGVar1 + 0x30) + uVar4 * 4);
         }
       }
       uVar4 = uVar4 + 1;
-      iVar3 = *(int *)(pGVar1 + 0x30);
-    } while (uVar4 < (uint)(*(int *)(pGVar1 + 0x34) - iVar3 >> 2));
+      iVar3 = *(int *)((char *)pGVar1 + 0x30);
+    } while (uVar4 < (uint)(*(int *)((char *)pGVar1 + 0x34) - iVar3 >> 2));
   }
   // [seh] ExceptionList = local_10;
   return (StellarObject *)0x0;
@@ -1909,11 +1909,11 @@ void GameData::resetStateModifiers()
   uVar3 = 0;
   if (*(int *)(g_gameData + 0xa0) - *(int *)(g_gameData + 0x9c) >> 2 != 0) {
     do {
-      *(undefined1 *)(*(int *)(*(int *)(pGVar2 + 0x9c) + uVar3 * 4) + 0x18) = 0;
+      *(undefined1 *)(*(int *)(*(int *)((char *)pGVar2 + 0x9c) + uVar3 * 4) + 0x18) = 0;
       iVar1 = uVar3 * 4;
       uVar3 = uVar3 + 1;
-      *(undefined1 *)(*(int *)(*(int *)(pGVar2 + 0x9c) + iVar1) + 0x19) = 0;
-    } while (uVar3 < (uint)(*(int *)(pGVar2 + 0xa0) - *(int *)(pGVar2 + 0x9c) >> 2));
+      *(undefined1 *)(*(int *)(*(int *)((char *)pGVar2 + 0x9c) + iVar1) + 0x19) = 0;
+    } while (uVar3 < (uint)(*(int *)((char *)pGVar2 + 0xa0) - *(int *)((char *)pGVar2 + 0x9c) >> 2));
   }
   return;
 }
