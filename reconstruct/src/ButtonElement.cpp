@@ -90,18 +90,18 @@ void ButtonElement::render(int param_1, ghidra::vector * param_2, ghidra::vector
     if (this->pressed == (byte)0x0) {
       ghidra::str::assign((std::string *)local_2c,"MenuButton_Undepressed.png",0x1a);
       // [seh] local_8 = 2;
-      pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create((std::string *)local_2c);
+      pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create(*(std::string *)local_2c);
     }
     else {
       ghidra::str::assign((std::string *)local_2c,"MenuButton_Depressed.png",0x18);
       // [seh] local_8 = 1;
-      pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create((std::string *)local_2c);
+      pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create(*(std::string *)local_2c);
     }
   }
   else {
     pbVar3 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 0;
-    pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create(pbVar3);
+    pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create(*pbVar3);
   }
   // [seh] local_8 = 0xffffffff;
   local_30 = pAVar4;
@@ -125,7 +125,7 @@ void ButtonElement::render(int param_1, ghidra::vector * param_2, ghidra::vector
     *(undefined4 *)(p_Var5 + 8) = 0x812f;
     *(undefined4 *)(p_Var5 + 0xc) = 0x812f;
   }
-  (this_01)->setTexParameters(p_Var5);
+  (this_01)->setTexParameters(*(cocos2d::Texture2D::TexParams *)p_Var5);
   iVar1 = *(int *)pAVar4;
   new ((Size *)&local_3c) cocos2d::Size((*(float *)&this->size),(*(float *)((char *)&this->size + 0x4)));
   (**(code **)(iVar1 + 0xac))();
@@ -151,7 +151,7 @@ void ButtonElement::render(int param_1, ghidra::vector * param_2, ghidra::vector
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
     ghidra::str::assign((std::string *)local_2c,"MenuButton_Selected.png",0x17);
     // [seh] local_8 = 4;
-    pSVar6 = cocos2d::ui::Scale9Sprite::create((std::string *)local_2c);
+    pSVar6 = cocos2d::ui::Scale9Sprite::create(*(std::string *)local_2c);
     // [seh] local_8 = 0xffffffff;
     local_30 = (AnimationFrames *)pSVar6;
     if (0xf < local_18) {

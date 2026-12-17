@@ -101,7 +101,7 @@ public:
     void detectWeaponLaunch(Ship * param_1, Weapon * param_2);
     void forgetPiracyTarget(Ship * param_1);
     void runLogic(float param_1);
-    bool hasSentMessageForFlag(char * param_2);
+    bool hasSentMessageForFlag(std::string param_2);
     void updateSurroundingData();
     void giveTravelTask(GameObject * param_1, bool param_2);
     void merchant_runLogic(float param_1);
@@ -110,6 +110,9 @@ public:
     void runGeneralDestinationLogic(float param_1);
     int getNextTubeWithValidWeapon();
     void correctWaypointsToFlyWith(Ship * param_1, FollowMode param_2);
+    // PDB: ??1<unnamed-type-surrounds>@ShipBehaviour@@QAE@XZ -- destructor of the
+    // anonymous 0x34-byte 'surrounds' sub-object at +0x128 (4 std::vectors + 4 bytes).
+    struct Surrounds { char raw[0x34]; ~Surrounds(); };
     ShipBehaviour() {}
 
 };

@@ -109,7 +109,7 @@ void HardwareInterface::sendElementData(char param_1, int param_2)
 {
   HardwareOutput *pHVar1;
   
-  if (HardwareOutput::(HardwareOutput *)m_instance == (HardwareOutput *)0x0) {
+  if ((HardwareOutput *)HardwareOutput::m_instance == (HardwareOutput *)0x0) {
     pHVar1 = (HardwareOutput *)operator_new(0x14);
     HardwareOutput::m_instance = (GameLogic *)pHVar1;
     *(byte *)(pHVar1) = 0;
@@ -148,10 +148,10 @@ void HardwareInterface::sendLine(char * param_1, ...)
     __stdio_common_vsprintf
               ((uint)*p_Var2 | 1,*(undefined4 *)((int)p_Var2 + 4),puVar5,uVar6,in_stack_00000008);
     if (OISConfiguration::hardwareCRLF == false) {
-      _sprintf(&stack0xffffbee0,"%s%c",acStack_4020,'\n');
+      _sprintf((char *)&stack0xffffbee0,"%s%c",acStack_4020,'\n');
     }
     else {
-      _sprintf(&stack0xffffbee0,"%s%c%c",acStack_4020,'\r','\n');
+      _sprintf((char *)&stack0xffffbee0,"%s%c%c",acStack_4020,'\r','\n');
     }
     pcVar4 = acStack_4110;
     do {
@@ -297,8 +297,10 @@ void HardwareInterface::runSyncLogic(float param_1)
           bVar4 = ghidra::lib::_Traits_equal___x28_x29("CMD",3,(char *)pfVar5,(uint)unaff_EDI);
           if (bVar4) {
             ghidra::str::ctor((std::string *)&uStack_124,local_8c[0]);
-            getShipCommandType(*(std::string *)(&uStack_124));
-            ShipInterface::getShipCommandFunction((ShipCommand)pfVar5);
+            {
+              ShipCommand shipCmd = getShipCommandType(*(std::string *)(&uStack_124));
+              ShipInterface::getShipCommandFunction(shipCmd);
+            }
             local_50 = (ghidra::lib::_Func_impl_no_alloc_t *)0x0;
             // [seh] local_8._0_1_ = 4;
             if (local_d8 != (int *)0x0) {
@@ -603,7 +605,7 @@ void HardwareInterface::runActiveLogic(float param_1)
   }
   ghidra::lib::_Destroy_range___x28_x29(pbVar5,pbVar3,unaff_EDI);
   (*(undefined4 *)((char *)&this->lines + 0x4)) = (*(undefined4 *)&this->lines);
-  updateDataRequests(this,(float)pbVar3);
+  updateDataRequests(*(float *)&local_24);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -891,11 +893,11 @@ LAB_00417675:
   if (iVar3 != 1) {
     if (iVar3 != 2) {
       if (iVar3 == 3) {
-        runActiveLogic(this,(float)unaff_EDI);
+        runActiveLogic(param_1);
       }
       return;
     }
-    runSyncLogic(this,(float)unaff_EDI);
+    runSyncLogic(param_1);
     return;
   }
   local_10 = (*(int *)((char *)&this->lines + 0x4));

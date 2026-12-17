@@ -122,7 +122,7 @@ void HardwareOutput::findPorts()
       }
       else {
         strUsingArgs((char *)&stack0xffffff84,"%S",local_34);
-        addPort(this);
+        addPort(*(std::string *)&stack0xffffff84);
       }
       CloseHandle(hObject);
       // [seh] local_8 = 0xffffffff;
@@ -275,7 +275,8 @@ LAB_004160f8:
 
 
 // Ghidra: void __thiscall HardwareOutput::addPort(HardwareOutput *this,char *param_2)
-void HardwareOutput::addPort(char * param_2)
+// PDB: ?addPort@HardwareOutput@@AAEXV?$basic_string@...@Z (by-value std::string)
+void HardwareOutput::addPort(std::string param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -311,11 +312,7 @@ void HardwareOutput::addPort(char * param_2)
   local_34 = this;
   ghidra::str::assign((std::string *)local_2c,"",0);
   // [seh] local_8._0_1_ = 1;
-  pcVar4 = (char *)&param_2;
-  if (0xf < in_stack_00000018) {
-    pcVar4 = param_2;
-  }
-  ghidra::str::append((std::string *)local_2c,pcVar4,in_stack_00000014);
+  ghidra::str::append((std::string *)local_2c,(char *)param_2.c_str(),(uint)param_2.size());
   pAVar5 = (AnimationFrames *)operator_new(0x8c);
   // [seh] local_8._0_1_ = 2;
   iVar1 = (*(int *)&this->portsEnd);
@@ -388,19 +385,6 @@ void HardwareOutput::addPort(char * param_2)
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  if (0xf < in_stack_00000018) {
-    pnVar7 = (nothrow_t *)(in_stack_00000018 + 1);
-    pcVar4 = param_2;
-    if ((nothrow_t *)0xfff < pnVar7) {
-      pcVar4 = *(char **)(param_2 + -4);
-      pnVar7 = (nothrow_t *)(in_stack_00000018 + 0x24);
-      if ((char *)0x1f < param_2 + (-4 - (int)pcVar4)) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pcVar4,pnVar7);
-  }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;

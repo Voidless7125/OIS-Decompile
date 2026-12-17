@@ -31,7 +31,7 @@ UI_ModuleRepair::UI_ModuleRepair(ScreenInterface * param_1, Widget * param_2, bo
   (*(undefined1 **)&this->coverAnimTimer) = &DAT_bf800000;
   (*(undefined4 *)&this->screwStepAccum) = 0;
   (*(undefined2 *)&this->screwButtonOn) = 0x100;
-  (*(undefined1 **)&this->screwButtonTimer) = &DAT_bf800000;
+  this->screwButtonTimer = -1.0f;
   (*(undefined4 *)&this->moduleBackgroundSprite) = 0;
   (*(undefined4 *)&this->field_0x524) = 0;
   (*(undefined4 *)&this->coverSprite) = 0;
@@ -391,7 +391,7 @@ void UI_ModuleRepair::renderComponent(int param_1, ShipModule * param_2, bool pa
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  pcVar18 = (&PTR_s_Slot_HapNode_005e2134)
+  pcVar18 = (char *)(&PTR_s_Slot_HapNode_005e2134)
             [**(int **)(*(int *)(**(int **)((char *)param_2 + 0xc) + 0x50) + iVar1)];
   local_58 = (AnimationFrames *)(pcVar18 + 1);
   pcVar13 = pcVar18;
@@ -461,7 +461,7 @@ LAB_005722e7:
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     (**(code **)(*(int *)local_48 + 0x4c))();
     pfVar11 = (float *)(**(code **)(*(int *)local_48 + 0xb0))();
-    local_7c = (Node *)*pfVar11;
+    *(float *)&local_7c = *pfVar11;
     iVar12 = (**(code **)(*(int *)local_48 + 0xb0))();
     local_58 = *(AnimationFrames **)(iVar12 + 4);
     (**(code **)(*(int *)this_ + 0x108))();
@@ -556,7 +556,7 @@ LAB_005722e7:
       (*(int *)&this_->animatedSpritesEnd) = (*(int *)&this_->animatedSpritesEnd) + 4;
     }
     pfVar11 = (float *)(**(code **)(*(int *)this_01 + 0xb0))();
-    local_7c = (Node *)*pfVar11;
+    *(float *)&local_7c = *pfVar11;
     iVar12 = (**(code **)(*(int *)this_01 + 0xb0))();
     param_2 = (ShipModule *)local_4c;
   }
@@ -582,7 +582,7 @@ LAB_00572447:
       (*(int *)&this_->componentSpritesEnd) = (*(int *)&this_->componentSpritesEnd) + 4;
     }
     pfVar11 = (float *)(**(code **)(*(int *)local_48 + 0xb0))();
-    local_7c = (Node *)*pfVar11;
+    *(float *)&local_7c = *pfVar11;
     iVar12 = (**(code **)(*(int *)local_48 + 0xb0))();
   }
   local_58 = *(AnimationFrames **)(iVar12 + 4);
@@ -604,25 +604,25 @@ LAB_005727d6:
   new ((Rect *)&local_78) cocos2d::Rect();
   // [seh] local_8 = CONCAT31(local_8._1_3_,9);
   iVar12 = *(int *)(iVar1 + *(int *)(*(int *)(*(int *)((char *)param_2 + 8) + 0xd8) + 0x50));
-  local_78 = *(float *)(iVar12 + 0xc) - (float)local_7c * 0.5;
+  local_78 = *(float *)(iVar12 + 0xc) - (*(float *)&local_7c) * 0.5;
   local_68 = local_60;
   local_4c = (*(AnimationFrames **)&this_->selectableRectsEnd);
-  local_74 = *(float *)(iVar12 + 0x10) - (float)local_58 * 0.5;
-  local_70 = (float)local_7c;
+  local_74 = *(float *)(iVar12 + 0x10) - (*(float *)&local_58) * 0.5;
+  local_70 = (*(float *)&local_7c);
   local_6c = local_58;
   if ((*(Rect **)&this_->selectableRectsCap) == (Rect *)local_4c) {
     ghidra::lib::vector___Emplace_reallocate
               ((ghidra::vector *)&this_->selectableRectsBegin,(Selectable *)local_4c,(Selectable *)&local_78);
   }
   else {
-    new ((Rect *)local_4c) cocos2d::Rect((Rect *)&local_78);
+    new ((Rect *)local_4c) cocos2d::Rect(*(Rect *)&local_78);
     *(int *)(local_4c + 0x10) = local_68;
     (*(int *)&this_->selectableRectsEnd) = (*(int *)&this_->selectableRectsEnd) + 0x14;
   }
   piVar6 = *(int **)((char *)param_2 + 0xc);
   local_68 = local_60 + 100;
   local_78 = *(float *)(*(int *)(iVar1 + *(int *)(*piVar6 + 0x50)) + 0xc) - local_70 * 0.5;
-  local_74 = (float)local_6c * 0.5 + *(float *)(*(int *)(iVar1 + *(int *)(*piVar6 + 0x50)) + 0x10);
+  local_74 = (*(float *)&local_6c) * 0.5 + *(float *)(*(int *)(iVar1 + *(int *)(*piVar6 + 0x50)) + 0x10);
   if (piVar6[local_60 + 0x15] == 0) {
     ghidra::str::assign((std::string *)&stack0xffffff2c,"Addon_Empty.png",0xf);
     local_4c = (AnimationFrames *)loadSprite(*(std::string *)(&stack0xffffff2c));
@@ -662,7 +662,7 @@ LAB_005727d6:
               ((ghidra::vector *)&this_->selectableRectsBegin,(Selectable *)this_00,(Selectable *)&local_78);
   }
   else {
-    new (this_00) cocos2d::Rect((Rect *)&local_78);
+    new (this_00) cocos2d::Rect(*(Rect *)&local_78);
     *(int *)((char *)this_00 + 0x10) = local_68;
     (*(int *)&this_->selectableRectsEnd) = (*(int *)&this_->selectableRectsEnd) + 0x14;
   }
@@ -912,7 +912,7 @@ LAB_00572e9a:
     case 3:
       fStack_48 = (float)(*(int *)((char *)this + 0x2a4) + -0xb);
 LAB_00572f69:
-      pSStack_4c = (Sprite *)(float)(*(int *)((char *)this + 0x2a0) + -10);
+      *(float *)&pSStack_4c = (float)(*(int *)((char *)this + 0x2a0) + -10);
 LAB_00572f7e:
       pcStack_50 = (char *)0x572f85;
       (**(code **)(*(int *)pSVar5 + 0x48))();
@@ -1126,7 +1126,7 @@ LAB_005733bb:
       piVar2 = (int *)this->stateSlotsA[(iVar9 - 0x54) >> 2];
       pfVar3 = *(float **)(*(int *)((*(int *)&this->currentModule) + 0xc) + -0x50 + iVar9);
       if (piVar2 != (int *)0x0) {
-        if (((pfVar3 != (float *)0x0) && (*piVar2 == *(int *)pfVar3[1])) &&
+        if (((pfVar3 != (float *)0x0) && (*piVar2 == *(int *)&pfVar3[1])) &&
            ((float)piVar2[1] == *pfVar3)) goto LAB_00573426;
 LAB_005733ff:
         syncAddonAndComponentStates();
@@ -1139,7 +1139,7 @@ LAB_00573426:
       if (piVar2 == (int *)0x0) {
         if (pfVar3 != (float *)0x0) goto LAB_005733ff;
       }
-      else if (((pfVar3 == (float *)0x0) || (*piVar2 != *(int *)pfVar3[1])) ||
+      else if (((pfVar3 == (float *)0x0) || (*piVar2 != *(int *)&pfVar3[1])) ||
               ((float)piVar2[1] != *pfVar3)) goto LAB_005733ff;
       iVar9 = iVar9 + 4;
     } while (iVar9 < 0xa4);
@@ -1330,7 +1330,7 @@ bool UI_ModuleRepair::runAnimations(float param_1)
   int moduleCount;
   int *piVar8;
   int *piVar9;
-  undefined1 *puVar10;
+  float puVar10;
   float fVar11;
   float in_XMM1_Da;
   undefined4 uVar12;
@@ -1360,32 +1360,32 @@ LAB_005737df:
     this->screwButtonOn = (byte)0x0;
     cVar4 = (**(code **)(*piVar9 + 0x14))();
     if (cVar4 == '\0') {
-      puVar10 = (*(undefined1 **)&this->screwButtonTimer);
-      if ((float)puVar10 == -1.0) {
-        (*(undefined4 *)&this->screwButtonTimer) = 0;
-        puVar10 = (undefined1 *)0x0;
+      puVar10 = this->screwButtonTimer;
+      if (puVar10 == -1.0) {
+        this->screwButtonTimer = 0.0f;
+        puVar10 = 0.0f;
       }
       goto LAB_00573898;
     }
-    (*(undefined1 **)&this->screwButtonTimer) = &DAT_bf800000;
+    this->screwButtonTimer = -1.0f;
   }
   else {
     this->screwButtonOn = (byte)0x1;
     bVar3 = anyScrews();
     if (bVar3) {
-      (*(undefined1 **)&this->screwButtonTimer) = &DAT_bf800000;
-      puVar10 = &DAT_bf800000;
+      this->screwButtonTimer = -1.0f;
+      puVar10 = -1.0f;
     }
     else {
-      puVar10 = (*(undefined1 **)&this->screwButtonTimer);
-      if ((float)puVar10 == -1.0) {
-        (*(undefined4 *)&this->screwButtonTimer) = 0;
-        puVar10 = (undefined1 *)0x0;
+      puVar10 = this->screwButtonTimer;
+      if (puVar10 == -1.0) {
+        this->screwButtonTimer = 0.0f;
+        puVar10 = 0.0f;
       }
     }
 LAB_00573898:
-    if ((float)puVar10 != -1.0) {
-      fVar11 = (float)puVar10 + fVar11;
+    if (puVar10 != -1.0) {
+      fVar11 = puVar10 + fVar11;
       this->screwButtonTimer = fVar11;
       if (fVar11 < 1.0) {
         this->screwButtonBright = (byte)(0.7 <= fVar11);
@@ -1549,7 +1549,7 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
   pSVar6 = (Size *)(**(code **)(*(*(int **)&this->shieldButtonSprite) + 0xb0))();
   pVVar7 = (Vec2 *)(**(code **)(*piVar10 + 0x5c))();
   uStack_44 = 0x573bd0;
-  this_00 = (Rect *)new (local_28) cocos2d::Rect(pVVar7,pSVar6);
+  this_00 = (Rect *)new (local_28) cocos2d::Rect(*pVVar7,*pSVar6);
   // [seh] local_8._0_1_ = 1;
   bVar3 = (this_00)->containsPoint(*(Vec2 *)&param_2);
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -1704,7 +1704,7 @@ LAB_00573fd4:
     piVar1 = (*(int **)&this->shieldButtonSprite);
     pSVar5 = (Size *)(**(code **)(*(*(int **)&this->shieldButtonSprite) + 0xb0))();
     pVVar6 = (Vec2 *)(**(code **)(*piVar1 + 0x5c))();
-    this_00 = (Rect *)new ((Rect *)&stack0xffffffd8) cocos2d::Rect(pVVar6,pSVar5);
+    this_00 = (Rect *)new ((Rect *)&stack0xffffffd8) cocos2d::Rect(*pVVar6,*pSVar5);
     // [seh] local_8._0_1_ = 1;
     bVar2 = (this_00)->containsPoint(*(Vec2 *)&param_2);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;

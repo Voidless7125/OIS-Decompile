@@ -33,7 +33,7 @@ void UI_Border::render()
   pbVar2 = (std::string *)
            strUsingArgs((char *)local_2c,"%c_Border.png",(int)(char)*(char *)((char *)g_gameData + 0xd4));
   // [seh] local_8 = 0;
-  pSVar3 = cocos2d::ui::Scale9Sprite::create(pbVar2);
+  pSVar3 = cocos2d::ui::Scale9Sprite::create(*pbVar2);
   // [seh] local_8 = 0xffffffff;
   this->borderSprite = pSVar3;
   if (0xf < local_18) {

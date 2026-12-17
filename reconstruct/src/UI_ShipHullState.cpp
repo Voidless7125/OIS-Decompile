@@ -31,8 +31,10 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
   // [vtable] *(undefined ***)this = vftable;
   (*(undefined2 *)&this->field_0x428) = 0;
   local_40 = 0x58bf0b;
-  _eh_vector_constructor_iterator_
-            ((UI_ShipHullState *)((char *)&this->sectionNames),0x18,5,std::basic_string<>::std::string,word::~word);
+  // M3: hand-lowered _eh_vector_constructor_iterator_ for std::string sectionNames[5]
+  // (stride 0x18, count 5; Ghidra's ctor/dtor markers `std::basic_string<>::std::string`,
+  // `word::~word` are not valid C++ expressions).
+  for (int iSec = 0; iSec < 5; iSec++) new (&this->sectionNames[iSec]) std::string();
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   pUVar4 = (UI_ShipHullState *)((char *)&this->sectionColors);
   iVar5 = 5;
@@ -77,8 +79,8 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
         if ((HVar3 == 0) || (HVar3 == 5)) {
           *(int *)pUVar4 = 0xff;
         }
-        else if (*pUVar6 == (byte)0x0) {
-          iVar5 = (int)((float)*(int *)pUVar4 - (float)(&HULL_DAMAGE_THROB_SPEED)[HVar3] * 0.0);
+        else if (*(byte *)pUVar6 == (byte)0x0) {
+          iVar5 = (int)((float)*(int *)pUVar4 - (float)HULL_DAMAGE_THROB_SPEED[HVar3] * 0.0);
           *(int *)pUVar4 = iVar5;
           if (iVar5 < 0x41) {
             *(int *)pUVar4 = 0x40;
@@ -86,7 +88,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
           }
         }
         else {
-          iVar5 = (int)((float)(&HULL_DAMAGE_THROB_SPEED)[HVar3] * 0.0 + (float)*(int *)pUVar4);
+          iVar5 = (int)((float)HULL_DAMAGE_THROB_SPEED[HVar3] * 0.0 + (float)*(int *)pUVar4);
           *(int *)pUVar4 = iVar5;
           if (0xfe < iVar5) {
             *(int *)pUVar4 = 0xff;
@@ -450,7 +452,7 @@ bool UI_ShipHullState::checkState(float param_1)
         (**(code **)(**(int **)((char *)local_3c - 0x9c) + 0x23c))();
       }
       pCVar1 = (Color3B *)((int)&hullDamageColour + HVar4 * 3);
-      (local_34)->operator!=(pCVar1);
+      (local_34)->operator!=(*pCVar1);
       *(undefined2 *)local_34 = *(undefined2 *)pCVar1;
       local_34[2] = *(Color3B *)((int)&hullDamageColour + HVar4 * 3 + 2);
       if (this_01 != (UI_ShipHullState *)local_2c) {
@@ -539,7 +541,7 @@ void UI_ShipHullState::specialDataCheckFunction(float param_1)
           *(int *)pUVar4 = 0xff;
         }
         else if (((byte *)this)[HVar5 + 0x4dc] == (byte)0x0) {
-          iVar3 = (int)((float)*(int *)pUVar4 - (float)(&HULL_DAMAGE_THROB_SPEED)[HVar2] * param_1);
+          iVar3 = (int)((float)*(int *)pUVar4 - (float)HULL_DAMAGE_THROB_SPEED[HVar2] * param_1);
           *(int *)pUVar4 = iVar3;
           if (iVar3 < 0x41) {
             *(int *)pUVar4 = 0x40;
@@ -547,7 +549,7 @@ void UI_ShipHullState::specialDataCheckFunction(float param_1)
           }
         }
         else {
-          iVar3 = (int)((float)*(int *)pUVar4 + (float)(&HULL_DAMAGE_THROB_SPEED)[HVar2] * param_1);
+          iVar3 = (int)((float)*(int *)pUVar4 + (float)HULL_DAMAGE_THROB_SPEED[HVar2] * param_1);
           *(int *)pUVar4 = iVar3;
           if (0xfe < iVar3) {
             *(int *)pUVar4 = 0xff;
