@@ -3,6 +3,12 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?readLengthString@SaveHandler@@SA?AV?$basic_string@...@@PAU_iobuf@@@Z returns
+// std::string by value.  Ghidra call sites use the hidden sret pointer as word* and steal the
+// 24-byte string object fields, so keep the returned string in a scratch object and hand out
+// its address (same pattern as V11_readLengthString).
+static word *V6_rls(_iobuf *p) { static std::string s; s = SaveHandler::readLengthString(p); return (word *)&s; }
+
 
 // Ghidra: void __cdecl V6::loadEmails(_iobuf *param_1)
 void V6::loadEmails(_iobuf * param_1)
@@ -68,7 +74,7 @@ void V6::loadEmails(_iobuf * param_1)
       _DstBuf = (AnimationFrames *)new ((void *)((EmailInstance *)local_60)) EmailInstance();
       local_68 = _DstBuf;
       fread(_DstBuf,4,1,in_ECX);
-      pwVar9 = (word *)SaveHandler::readLengthString(p_Var7);
+      pwVar9 = V6_rls(p_Var7);
       if ((word *)(_DstBuf + 4) != pwVar9) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 4));
         uVar4 = *(undefined4 *)(pwVar9 + 4);
@@ -95,7 +101,7 @@ void V6::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar13,pnVar14);
       }
-      pwVar9 = (word *)SaveHandler::readLengthString(p_Var7);
+      pwVar9 = V6_rls(p_Var7);
       if ((word *)(_DstBuf + 0x68) != pwVar9) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x68));
         uVar4 = *(undefined4 *)(pwVar9 + 4);
@@ -122,7 +128,7 @@ void V6::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar13,pnVar14);
       }
-      local_60 = (word *)SaveHandler::readLengthString(p_Var7);
+      local_60 = V6_rls(p_Var7);
       pwVar9 = (word *)(_DstBuf + 0x1c);
       if (pwVar9 != local_60) {
         // [mislabelled-dtor] word::~word(pwVar9);
@@ -157,7 +163,7 @@ void V6::loadEmails(_iobuf * param_1)
         ghidra::str::assign
                   ((std::string *)(_DstBuf + 0x4c),(char *)pwVar9,*(uint *)(_DstBuf + 0x2c));
       }
-      pwVar9 = (word *)SaveHandler::readLengthString(p_Var7);
+      pwVar9 = V6_rls(p_Var7);
       if ((word *)(_DstBuf + 0x34) != pwVar9) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x34));
         uVar4 = *(undefined4 *)(pwVar9 + 4);
@@ -184,7 +190,7 @@ void V6::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar13,pnVar14);
       }
-      pwVar9 = (word *)SaveHandler::readLengthString(p_Var7);
+      pwVar9 = V6_rls(p_Var7);
       if ((word *)(_DstBuf + 0x80) != pwVar9) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x80));
         uVar4 = *(undefined4 *)(pwVar9 + 4);
@@ -513,7 +519,7 @@ void V6::loadStatesActive(_iobuf * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      pwVar2 = (word *)SaveHandler::readLengthString(p_Var1);
+      pwVar2 = V6_rls(p_Var1);
       if ((word *)&local_3c != pwVar2) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
         local_3c = *(void **)pwVar2;
@@ -620,7 +626,7 @@ Bounty * V6::readBounty(_iobuf * param_1)
   *(undefined4 *)((int)_DstBuf + 0x44) = 0;
   *(undefined4 *)((int)_DstBuf + 0x48) = 0xf;
   *this_ = (word)0x0;
-  pwVar5 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar5 = V6_rls(p_Var12);
   if (pwVar6 != pwVar5) {
     // [mislabelled-dtor] word::~word(pwVar6);
     uVar7 = *(undefined4 *)(pwVar5 + 4);
@@ -648,7 +654,7 @@ Bounty * V6::readBounty(_iobuf * param_1)
     }
     operator_delete(pvVar10,pnVar11);
   }
-  pwVar6 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar6 = V6_rls(p_Var12);
   if (pwVar9 != pwVar6) {
     // [mislabelled-dtor] word::~word(pwVar9);
     uVar7 = *(undefined4 *)(pwVar6 + 4);
@@ -676,7 +682,7 @@ Bounty * V6::readBounty(_iobuf * param_1)
     }
     operator_delete(pvVar10,pnVar11);
   }
-  pwVar6 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar6 = V6_rls(p_Var12);
   if (this_ != pwVar6) {
     // [mislabelled-dtor] word::~word(this_);
     uVar7 = *(undefined4 *)(pwVar6 + 4);
@@ -711,7 +717,7 @@ Bounty * V6::readBounty(_iobuf * param_1)
   uVar7 = (undefined4)(new ((void *)(this_00)) BountyClass());
   local_14 = 0xffffffff;
   *(undefined4 *)((int)_DstBuf + 0x4c) = uVar7;
-  pwVar6 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar6 = V6_rls(p_Var12);
   iVar1 = *(int *)((int)_DstBuf + 0x4c);
   pwVar9 = (word *)(iVar1 + 0x24);
   if (pwVar9 != pwVar6) {
@@ -741,7 +747,7 @@ Bounty * V6::readBounty(_iobuf * param_1)
     }
     operator_delete(pvVar10,pnVar11);
   }
-  pwVar6 = (word *)SaveHandler::readLengthString(p_Var12);
+  pwVar6 = V6_rls(p_Var12);
   iVar1 = *(int *)((int)_DstBuf + 0x4c);
   pwVar9 = (word *)(iVar1 + 0x3c);
   if (pwVar9 != pwVar6) {
@@ -842,7 +848,7 @@ void V6::loadSpaceStationStates(_iobuf * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+      pwVar4 = V6_rls(p_Var3);
       if ((word *)&local_3c != pwVar4) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
         local_3c = *(void **)pwVar4;

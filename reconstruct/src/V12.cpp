@@ -3,6 +3,11 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?readLengthString@SaveHandler@@SA?AV?$basic_string@...@@PAU_iobuf@@@Z returns
+// std::string by value.  Ghidra call sites use the hidden sret pointer as word* and steal the
+// 24-byte string object fields, so keep the returned string in a scratch object.
+static word *V12_rls(_iobuf *p) { static std::string s; s = SaveHandler::readLengthString(p); return (word *)&s; }
+
 
 // Ghidra: void __cdecl V12::saveStats(_iobuf *param_1)
 void V12::saveStats(_iobuf * param_1)
@@ -1610,7 +1615,7 @@ void V12::loadSpaceStationStates(_iobuf * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      pwVar6 = (word *)SaveHandler::readLengthString(p_Var5);
+      pwVar6 = V12_rls(p_Var5);
       if ((word *)&local_3c != pwVar6) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
         local_3c = *(void **)pwVar6;
@@ -2677,7 +2682,7 @@ LAB_004bf481:
       local_c4 = (MetaGameAction *)((char *)local_c4 + 1);
     } while ((int)local_c4 < local_e4);
   }
-  local_bc = (word *)SaveHandler::readLengthString(p_Var7);
+  local_bc = V12_rls(p_Var7);
   if ((word *)((char *)pSVar16 + 0x32c) != local_bc) {
     // [mislabelled-dtor] word::~word((word *)((char *)pSVar16 + 0x32c));
     uVar3 = *(undefined4 *)(local_bc + 4);
@@ -2715,7 +2720,7 @@ LAB_004bf863:
     *(undefined4 *)((int)pvVar14 + 0x2c) = 0xf;
     *(undefined1 *)((int)pvVar14 + 0x18) = 0;
     *(void **)((char *)local_c8 + 0x328) = pvVar14;
-    local_bc = (word *)SaveHandler::readLengthString(p_Var7);
+    local_bc = V12_rls(p_Var7);
     pSVar16 = local_c8;
     local_b8 = *(word **)((char *)local_c8 + 0x328);
     if (local_b8 != local_bc) {
@@ -2745,7 +2750,7 @@ LAB_004bf863:
       }
       operator_delete(pwVar15,pnVar22);
     }
-    pwVar15 = (word *)SaveHandler::readLengthString(p_Var7);
+    pwVar15 = V12_rls(p_Var7);
     local_bc = (word *)(*(int *)((char *)pSVar16 + 0x328) + 0x18);
     if (local_bc != pwVar15) {
       // [mislabelled-dtor] word::~word(local_bc);
