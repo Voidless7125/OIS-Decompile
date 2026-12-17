@@ -201,8 +201,10 @@ SensorData::SensorData(int param_1, int param_2, float param_3)
 }
 
 
-// Ghidra: void __thiscall SensorData::getSolutionString(SensorData *this)
-void SensorData::getSolutionString()
+// PDB: ?getSolutionString@SensorData@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+//    = std::string __thiscall SensorData::getSolutionString()  (by-value sret return)
+// Decompile C SensorData.c: hidden sret string (Ghidra in_stack_00000004) built with append.
+std::string SensorData::getSolutionString()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -212,7 +214,8 @@ void SensorData::getSolutionString()
   char *pcVar4;
   void *pvVar5;
   nothrow_t *pnVar6;
-  std::string *in_stack_00000004;
+  std::string result;
+  std::string *in_stack_00000004 = &result;
   void *local_2c [5];
   uint local_18;
   uint local_14;
@@ -224,9 +227,7 @@ void SensorData::getSolutionString()
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
-  *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
-  *in_stack_00000004 = (std::string)0x0;
+  ghidra::str::assign(in_stack_00000004,"",0);
   // [seh] local_8 = 0;
   fVar1 = this->accuracy;
   local_14 = uVar2;
@@ -272,7 +273,7 @@ void SensorData::getSolutionString()
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  return result;
 }
 
 

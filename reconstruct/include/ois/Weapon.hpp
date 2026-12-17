@@ -74,7 +74,9 @@ public:
     bool isSpinningUp();
     bool isWeapon();
     Weapon(Ship * param_1, WeaponClass * param_2);
-    void getSolutionString();
+    // PDB: ?getSolutionString@Weapon@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+    //    = std::string __thiscall Weapon::getSolutionString()  (by-value sret return)
+    std::string getSolutionString();
     bool alwaysKnown(Ship * param_1);
     int getSpinUpPercent(int param_1);
     int getCurrentCalculatedPowerPercantage(int param_1);

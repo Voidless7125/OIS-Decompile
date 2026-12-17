@@ -8,7 +8,9 @@ class SensorData {
 public:
     ~SensorData();
     SensorData(int param_1, int param_2, float param_3);
-    void getSolutionString();
+    // PDB: ?getSolutionString@SensorData@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+    //    = std::string __thiscall SensorData::getSolutionString()  (by-value sret return)
+    std::string getSolutionString();
     Vec2 * getPresumedLocation();
     // PDB: ?describeDetail@SensorData@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z
     //    = std::string __thiscall SensorData::describeDetail(bool)
