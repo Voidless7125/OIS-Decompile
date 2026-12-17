@@ -91,7 +91,7 @@ void UI_Data::render()
     }
     else {
       local_60 = *(word **)((char *)this + 1000);
-      local_64 = *(uint *)(g_gameData + 0xd0);
+      local_64 = *(uint *)((char *)g_gameData + 0xd0);
       if (*(int **)((char *)this + 0x3e4) == (int *)0x0) {
                     // WARNING: Subroutine does not return
         std::_Xbad_function_call();
