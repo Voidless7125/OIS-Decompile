@@ -7,4 +7,33 @@
 class BountyClass {
 public:
     BountyClass();
+
+// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/BountyClass.c
+// (1 definition, ctor :6-36) plus the inline fillers in DataLoader.c:2415-2473 / :2538-2595,
+// Sector.c:1116/1153-1165, BountyManager.c:124-125, V6.c:709-777 and Bounty.c:97.
+//
+// sizeof(BountyClass) == 0x6c -- DataLoader.c:2413 `operator_new(0x6c)` immediately before
+// BountyClass::BountyClass (:2415), same at :2536/:2538, V6.c:709 and V8.c:255; ctor clears
+// through +0x68.  32-bit MSVC: pointers 4, std::string 0x18 (size +0x10, cap +0x14).
+// No base class, no vtable.
+//
+// int identifier +0x00; bool flag +0x04; float timer +0x08; int dice[3] +0x0c;
+// int sectorId +0x18; int captainExperience +0x1c; int captainStyle +0x20;
+// std::strings at +0x24/+0x3c/+0x54 (last two default "stock" / "e10").
+// Offsets/types/evidence: .agent/bountyclass_offsets.md; asserts in
+// .agent/check_bountyclass_layout.cpp.
+    int identifier;                            // +0x000  int unique bounty-class id assigned from s_nextIdentifier++  [BountyClass.c:16-17; V6.c:773]
+    bool field_0x04;                           // +0x004  byte flag (active/taken): zeroed by ctor, cleared on completion, cleared on spawn; save reads 1 byte  [BountyClass.c:18; Sector.c:1116, :1153; BountyManager.c:124; V6.c:776]
+    char pad_0x05[3];                          // +0x005  alignment filler / no access in dump
+    float field_0x08;                          // +0x008  float timer: -1.0f default (DAT_bf800000), 60000.0f (0x4728c000) set on completion; spawn filter requires == -1.0  [BountyClass.c:19; Sector.c:1116; BountyManager.c:125; V6.c:777]
+    int dice[3];                               // +0x00c  int[3] dice roll triple filled from unpackReadableDiceString (12 bytes +0x0c..+0x18), read when spawning  [DataLoader.c:2419-2421; BountyClass.c:20-22; Sector.c:1161-1166]
+    int sectorId;                              // +0x018  int destination sector id (atoi of bounty field; Bounty::describeThreeLines matches Sector ids)  [DataLoader.c:2427; V6.c:774; Bounty.c:97]
+    int captainExperience;                     // +0x01c  CaptainExperience enum (4 bytes; placeholder struct in ois_fwd is 1 byte) from getCaptainExperience  [DataLoader.c:2429-2430; V6.c:772]
+    int captainStyle;                          // +0x020  CaptainStyle enum (4 bytes; placeholder struct in ois_fwd is 1 byte) from getCaptainStyle  [DataLoader.c:2432-2433; V6.c:775]
+    std::string field_0x24;                    // +0x024  std::string bounty data field 5 (size +0x34, cap +0x38); zeroed in ctor, assigned in DataLoader, saved/loaded in V6/V8  [BountyClass.c:23-25; DataLoader.c:2437-2444; V6.c:713-735]
+    std::string field_0x3c;                    // +0x03c  std::string bounty data field 6 (size +0x4c, cap +0x50): "stock" default or second split token  [BountyClass.c:26-28; DataLoader.c:2451-2465; V6.c:743-765]
+    std::string field_0x54;                    // +0x054  std::string bounty data field 7 (size +0x64, cap +0x68): ctor assigns "e10"; filled from DataLoader bounty string  [BountyClass.c:30-33; DataLoader.c:2464-2473]
 };
+
+static_assert(sizeof(BountyClass) == 0x6c,
+              "BountyClass layout - see .agent/bountyclass_layout.py");
