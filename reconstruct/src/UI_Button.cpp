@@ -126,7 +126,7 @@ void UI_Button::render()
           if (0xf < (*(uint *)((char *)&this->buttonText + 0x14))) {
             pUVar10 = *(UI_Button **)pUVar1;
           }
-          this->shortcutChar = pUVar10[local_60];
+          this->shortcutChar = ((char *)pUVar10)[local_60];
           ghidra::str::append((std::string *)local_44,"`%",2);
           local_62 = 1;
           local_61 = 0;
