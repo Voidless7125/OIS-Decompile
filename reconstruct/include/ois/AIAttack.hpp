@@ -6,6 +6,20 @@
 
 class AIAttack {
 public:
+    // Layout (M2 batch 3, wt-4): recovered from Decompile C/ois.exe/game/AIAttack.c
+    // and ShipBehaviour.c:452-454 `operator_new(0x38)` + AIAttack::AIAttack.
+    // sizeof(AIAttack) == 0x38.
+    //
+    // Base: AIDesire (0x30-byte sub-object at +0x000, kept as one flat pad,
+    // flat-header convention: no C++ base class).  Ctor calls
+    // AIDesire::AIDesire((AIDesire *)this,2) at AIAttack.c:322 then stores
+    // AIAttack::vftable (:323); AIDesire's deleting dtor frees 0x30 bytes
+    // (AIDesire.c:83).  Inherited AIDesire offsets +0x20, +0x24 (Ship* ship),
+    // +0x2c (byte) stay raw in AIAttack.cpp.
+    char pad_0x000[0x30];                      // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, string +0x08, Ship* +0x24, GameObject* +0x28, byte +0x2c)
+    float attackRange;                         // +0x030  engage/attack range float: ctor 0; enterState sets 70.0f (pattern 0) or 150.0f (pattern 1); runLogic compares distance to this [AIAttack.c:278]
+    int attackPattern;                         // +0x034  chosen attack pattern/state 0 or 1, set in enterState from target hull sections and read after the random choice [AIAttack.c:224]
+
     void recalculateLogic();
     void runLogic(float param_1);
     void enterState();
@@ -14,3 +28,6 @@ public:
     AIAttack() {}
 
 };
+
+static_assert(sizeof(AIAttack) == 0x38,
+              "AIAttack layout - see .agent/aiattack_offsets.md");

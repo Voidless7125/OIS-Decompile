@@ -23,11 +23,11 @@ Faction * Sector::getMainFaction()
   // [seh] puStack_c = &DAT_005c0178;
   // [seh] local_10 = ExceptionList;
   // [cookie] uStack_1c = ___security_cookie ^ (uint)&stack0xfffffffc;
-  iVar4 = *(int *)((char *)this + 0xe8) - (int)*(std::string **)((char *)this + 0xe4);
+  iVar4 = (*(int *)&this->factionsEnd) - (int)(*(std::string **)&this->factionsBegin);
   iVar1 = iVar4 >> 0x1f;
   if (iVar4 / 0x18 + iVar1 != iVar1) {
     // [seh] ExceptionList = &local_10;
-    ghidra::str::ctor(abStack_34,*(std::string **)((char *)this + 0xe4));
+    ghidra::str::ctor(abStack_34,(*(std::string **)&this->factionsBegin));
     // [seh] local_8 = 0;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
@@ -67,9 +67,9 @@ Zone * Sector::getZone(Vec2 hg_pdb_p0, bool hg_pdb_p1)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   pZVar4 = (Zone *)0x0;
-  iVar3 = *(int *)((char *)this_ + 0x134);
+  iVar3 = (*(int *)&this_->zonesBegin);
   pSVar5 = (Sector *)0x0;
-  if (*(int *)((char *)this_ + 0x138) - iVar3 >> 2 != 0) {
+  if ((*(int *)&this_->zonesEnd) - iVar3 >> 2 != 0) {
     fVar7 = 0.5;
     local_18 = this_;
     do {
@@ -83,7 +83,7 @@ Zone * Sector::getZone(Vec2 hg_pdb_p0, bool hg_pdb_p1)
         this_ = (Sector *)((uint)fVar6 >> 1);
         local_14 = (float)(0x5f3759df - (int)this_);
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
-        iVar3 = *(int *)(local_18 + 0x134);
+        iVar3 = (*(int *)&local_18->zonesBegin);
         if ((1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14 * fVar6 <= *(float *)(iVar1 + 0x38)
            ) {
 LAB_00520d35:
@@ -110,8 +110,8 @@ LAB_00520d35:
         }
       }
       pSVar5 = pSVar5 + 1;
-      iVar3 = *(int *)(local_18 + 0x134);
-      this_ = (Sector *)(*(int *)(local_18 + 0x138) - iVar3 >> 2);
+      iVar3 = (*(int *)&local_18->zonesBegin);
+      this_ = (Sector *)((*(int *)&local_18->zonesEnd) - iVar3 >> 2);
     } while (pSVar5 < this_);
   }
   // [seh] ExceptionList = local_10;
@@ -128,10 +128,10 @@ SyntheticObject * Sector::getSyntheticObjectWithID(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)((char *)this + 0xa0) - *(int *)((char *)this + 0x9c) >> 2;
+  uVar3 = (*(int *)&this->syntheticObjectsEnd) - (*(int *)&this->syntheticObjectsBegin) >> 2;
   if (uVar3 != 0) {
     do {
-      pSVar1 = *(SyntheticObject **)(*(int *)((char *)this + 0x9c) + uVar2 * 4);
+      pSVar1 = *(SyntheticObject **)((*(int *)&this->syntheticObjectsBegin) + uVar2 * 4);
       if (*(int *)(pSVar1 + 0x44) == param_1) {
         return pSVar1;
       }
@@ -168,16 +168,16 @@ SyntheticObject * Sector::addSyntheticObject(int param_1)
     // [seh] local_8 = 0xffffffff;
     *(undefined1 **)(param_1 + 100) = &DAT_bf800000;
     *(Sector **)(param_1 + 0x24) = this;
-    *(undefined4 *)(param_1 + 0x20) = *(undefined4 *)this;
-    ppAVar1 = *(AnimationFrames ***)((char *)this + 0xa0);
-    if (*(AnimationFrames ***)((char *)this + 0xa4) == ppAVar1) {
+    *(undefined4 *)(param_1 + 0x20) = this->sectorID;
+    ppAVar1 = (*(AnimationFrames ***)&this->syntheticObjectsEnd);
+    if ((*(AnimationFrames ***)&this->syntheticObjectsCap) == ppAVar1) {
       uStack_2c = 0x520f08;
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)((char *)this + 0x9c),ppAVar1,(AnimationFrames **)&param_1);
+                ((ghidra::vector *)&this->syntheticObjectsBegin,ppAVar1,(AnimationFrames **)&param_1);
     }
     else {
       *ppAVar1 = (AnimationFrames *)param_1;
-      *(int *)((char *)this + 0xa0) = *(int *)((char *)this + 0xa0) + 4;
+      (*(int *)&this->syntheticObjectsEnd) = (*(int *)&this->syntheticObjectsEnd) + 4;
     }
     // [seh] ExceptionList = local_10;
     return (SyntheticObject *)param_1;
@@ -191,18 +191,18 @@ SyntheticObject * Sector::addSyntheticObject(int param_1)
   // [seh] local_8 = 0xffffffff;
   *(undefined1 **)(pAVar4 + 100) = &DAT_bf800000;
   *(Sector **)(pAVar4 + 0x24) = this;
-  *(undefined4 *)(pAVar4 + 0x20) = *(undefined4 *)this;
-  ppAVar1 = *(AnimationFrames ***)((char *)this + 0xa0);
-  if (*(AnimationFrames ***)((char *)this + 0xa4) != ppAVar1) {
+  *(undefined4 *)(pAVar4 + 0x20) = this->sectorID;
+  ppAVar1 = (*(AnimationFrames ***)&this->syntheticObjectsEnd);
+  if ((*(AnimationFrames ***)&this->syntheticObjectsCap) != ppAVar1) {
     *ppAVar1 = pAVar4;
-    *(int *)((char *)this + 0xa0) = *(int *)((char *)this + 0xa0) + 4;
+    (*(int *)&this->syntheticObjectsEnd) = (*(int *)&this->syntheticObjectsEnd) + 4;
     // [seh] ExceptionList = local_10;
     return (SyntheticObject *)pAVar4;
   }
   uStack_2c = 0x520e90;
   param_1 = (int)pAVar4;
   ghidra::lib::vector___Emplace_reallocate
-            ((ghidra::vector *)((char *)this + 0x9c),ppAVar1,(AnimationFrames **)&param_1);
+            ((ghidra::vector *)&this->syntheticObjectsBegin,ppAVar1,(AnimationFrames **)&param_1);
   // [seh] ExceptionList = local_10;
   return (SyntheticObject *)pAVar4;
 }
@@ -220,10 +220,10 @@ void Sector::removeSyntheticObject(SyntheticObject * param_1)
   uint uVar5;
   uint uVar6;
   
-  puVar4 = *(undefined4 **)((char *)this + 0xcc);
+  puVar4 = (*(undefined4 **)&this->shipsBegin);
   uVar6 = 0;
-  uVar5 = (uint)((int)*(undefined4 **)((char *)this + 0xd0) + (3 - (int)puVar4)) >> 2;
-  if (*(undefined4 **)((char *)this + 0xd0) < puVar4) {
+  uVar5 = (uint)((int)(*(undefined4 **)&this->shipsEnd) + (3 - (int)puVar4)) >> 2;
+  if ((*(undefined4 **)&this->shipsEnd) < puVar4) {
     uVar5 = 0;
   }
   if (uVar5 != 0) {
@@ -244,13 +244,13 @@ void Sector::removeSyntheticObject(SyntheticObject * param_1)
       puVar4 = puVar4 + 1;
     } while (uVar6 != uVar5);
   }
-  pvVar2 = *(void **)((char *)this + 0xa0);
-  puVar4 = (undefined4 *)ghidra::lib::remove___x28_x29(*(undefined4 *)((char *)this + 0x9c),pvVar2);
+  pvVar2 = this->syntheticObjectsEnd;
+  puVar4 = (undefined4 *)ghidra::lib::remove___x28_x29((*(undefined4 *)&this->syntheticObjectsBegin),pvVar2);
   pvVar3 = (void *)*puVar4;
   if (pvVar3 != pvVar2) {
-    iVar1 = *(int *)((char *)this + 0xa0);
+    iVar1 = (*(int *)&this->syntheticObjectsEnd);
     memmove(pvVar3,pvVar2,iVar1 - (int)pvVar2);
-    *(int *)((char *)this + 0xa0) = (iVar1 - (int)pvVar2) + (int)pvVar3;
+    (*(int *)&this->syntheticObjectsEnd) = (iVar1 - (int)pvVar2) + (int)pvVar3;
   }
   if (param_1 != (SyntheticObject *)0x0) {
     (param_1)->~SyntheticObject();
@@ -267,25 +267,25 @@ void Sector::addStellarObject(StellarObject * param_1)
   AnimationFrames **ppAVar1;
   int iVar2;
   
-  ppAVar1 = *(AnimationFrames ***)((char *)this + 0x88);
-  if (*(AnimationFrames ***)((char *)this + 0x8c) == ppAVar1) {
+  ppAVar1 = (*(AnimationFrames ***)&this->stellarObjectsEnd);
+  if ((*(AnimationFrames ***)&this->stellarObjectsCap) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x84),ppAVar1,(AnimationFrames **)&param_1);
+              ((ghidra::vector *)&this->stellarObjectsBegin,ppAVar1,(AnimationFrames **)&param_1);
   }
   else {
     *ppAVar1 = (AnimationFrames *)param_1;
-    *(int *)((char *)this + 0x88) = *(int *)((char *)this + 0x88) + 4;
+    (*(int *)&this->stellarObjectsEnd) = (*(int *)&this->stellarObjectsEnd) + 4;
   }
   iVar2 = *(int *)(param_1 + 0x54);
   if (((iVar2 == 1) || (iVar2 == 2)) || (iVar2 == 0)) {
-    ppAVar1 = *(AnimationFrames ***)((char *)this + 0x94);
-    if (*(AnimationFrames ***)((char *)this + 0x98) != ppAVar1) {
+    ppAVar1 = (*(AnimationFrames ***)&this->stellarObjectsOfTypeEnd);
+    if ((*(AnimationFrames ***)&this->stellarObjectsOfTypeCap) != ppAVar1) {
       *ppAVar1 = (AnimationFrames *)param_1;
-      *(int *)((char *)this + 0x94) = *(int *)((char *)this + 0x94) + 4;
+      (*(int *)&this->stellarObjectsOfTypeEnd) = (*(int *)&this->stellarObjectsOfTypeEnd) + 4;
       return;
     }
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x90),ppAVar1,(AnimationFrames **)&param_1);
+              ((ghidra::vector *)&this->stellarObjectsOfTypeBegin,ppAVar1,(AnimationFrames **)&param_1);
   }
   return;
 }
@@ -322,11 +322,11 @@ StellarObject * Sector::getStellarObjectNear()
   bVar1 = false;
   local_14 = 0.0;
   pSVar5 = (StellarObject *)0x0;
-  iVar3 = *(int *)((char *)this + 0x84);
+  iVar3 = (*(int *)&this->stellarObjectsBegin);
   uVar4 = 0;
   local_1c = in_XMM1_Da;
   local_18 = this;
-  if (*(int *)((char *)this + 0x88) - iVar3 >> 2 != 0) {
+  if ((*(int *)&this->stellarObjectsEnd) - iVar3 >> 2 != 0) {
     do {
       iVar3 = *(int *)(iVar3 + uVar4 * 4);
       local_28 = (float)*(double *)(iVar3 + 0x20);
@@ -358,11 +358,11 @@ LAB_0052121c:
         bVar1 = false;
       }
       if (bVar2) {
-        pSVar5 = *(StellarObject **)(*(int *)(local_18 + 0x84) + uVar4 * 4);
+        pSVar5 = *(StellarObject **)((*(int *)&local_18->stellarObjectsBegin) + uVar4 * 4);
       }
       uVar4 = uVar4 + 1;
-      iVar3 = *(int *)(local_18 + 0x84);
-    } while (uVar4 < (uint)(*(int *)(local_18 + 0x88) - iVar3 >> 2));
+      iVar3 = (*(int *)&local_18->stellarObjectsBegin);
+    } while (uVar4 < (uint)((*(int *)&local_18->stellarObjectsEnd) - iVar3 >> 2));
   }
   // [seh] ExceptionList = local_10;
   return pSVar5;
@@ -417,8 +417,8 @@ void Sector::removeAllWeapons()
   bool bVar4;
   
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0xcc);
-  if (*(int *)((char *)this + 0xd0) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->shipsBegin);
+  if ((*(int *)&this->shipsEnd) - iVar2 >> 2 != 0) {
     do {
       pWVar1 = *(Weapon **)(iVar2 + uVar3 * 4);
       bVar4 = false;
@@ -430,8 +430,8 @@ void Sector::removeAllWeapons()
         removeWeapon(pWVar1);
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0xcc);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0xd0) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->shipsBegin);
+    } while (uVar3 < (uint)((*(int *)&this->shipsEnd) - iVar2 >> 2));
   }
   return;
 }
@@ -452,8 +452,8 @@ void Sector::removeShip(Ship * param_1)
   uint uVar9;
   uint uVar10;
   
-  piVar6 = *(int **)((char *)this + 0xcc);
-  piVar1 = *(int **)((char *)this + 0xd0);
+  piVar6 = (*(int **)&this->shipsBegin);
+  piVar1 = (*(int **)&this->shipsEnd);
   if (piVar6 != piVar1) {
     do {
       iVar2 = *piVar6;
@@ -527,21 +527,21 @@ void Sector::removeShip(Ship * param_1)
       }
       piVar6 = piVar6 + 1;
     } while (piVar6 != piVar1);
-    piVar6 = *(int **)((char *)this + 0xcc);
+    piVar6 = (*(int **)&this->shipsBegin);
   }
-  piVar1 = *(int **)((char *)this + 0xd0);
+  piVar1 = (*(int **)&this->shipsEnd);
   if (piVar6 != piVar1) {
     do {
       if ((Ship *)*piVar6 == param_1) break;
       piVar6 = piVar6 + 1;
     } while (piVar6 != piVar1);
     if (piVar6 != piVar1) {
-      puVar7 = (undefined4 *)ghidra::lib::remove___x28_x29(*(undefined4 *)((char *)this + 0xcc),piVar1);
+      puVar7 = (undefined4 *)ghidra::lib::remove___x28_x29((*(undefined4 *)&this->shipsBegin),piVar1);
       piVar6 = (int *)*puVar7;
       if (piVar6 != piVar1) {
-        iVar2 = *(int *)((char *)this + 0xd0);
+        iVar2 = (*(int *)&this->shipsEnd);
         memmove(piVar6,piVar1,iVar2 - (int)piVar1);
-        *(int *)((char *)this + 0xd0) = (iVar2 - (int)piVar1) + (int)piVar6;
+        (*(int *)&this->shipsEnd) = (iVar2 - (int)piVar1) + (int)piVar6;
       }
     }
   }
@@ -553,7 +553,7 @@ void Sector::removeShip(Ship * param_1)
 Ship * Sector::getShip(int param_1)
 
 {
-  return *(Ship **)(*(int *)((char *)this + 0xcc) + param_1 * 4);
+  return *(Ship **)((*(int *)&this->shipsBegin) + param_1 * 4);
 }
 
 
@@ -576,9 +576,9 @@ Ship * Sector::getShip(char * param_2)
   uint in_stack_00000018;
   
   pcVar3 = param_2;
-  iVar1 = *(int *)((char *)this + 0xcc);
+  iVar1 = (*(int *)&this->shipsBegin);
   uVar6 = 0;
-  uVar8 = *(int *)((char *)this + 0xd0) - iVar1 >> 2;
+  uVar8 = (*(int *)&this->shipsEnd) - iVar1 >> 2;
   if (uVar8 != 0) {
     do {
       bVar9 = false;
@@ -650,14 +650,14 @@ Ship * Sector::getShipClosestTo(Vec2 hg_pdb_p0, int hg_pdb_p1)
   // [seh] local_10 = ExceptionList;
   bVar2 = false;
   bVar1 = false;
-  iVar6 = *(int *)((char *)this + 0xcc);
+  iVar6 = (*(int *)&this->shipsBegin);
   if (param_2 == -1) {
     param_2 = 5;
   }
   uVar7 = 0;
   local_18 = (Ship *)0x0;
   ppvVar4 = &local_10;
-  if (*(int *)((char *)this + 0xd0) - iVar6 >> 2 == 0) {
+  if ((*(int *)&this->shipsEnd) - iVar6 >> 2 == 0) {
     return (Ship *)0x0;
   }
   do {
@@ -694,13 +694,13 @@ LAB_00521867:
         bVar2 = false;
       }
       if (bVar3) {
-        local_18 = *(Ship **)(*(int *)((char *)this + 0xcc) + uVar7 * 4);
+        local_18 = *(Ship **)((*(int *)&this->shipsBegin) + uVar7 * 4);
       }
     }
     uVar7 = uVar7 + 1;
-    iVar6 = *(int *)((char *)this + 0xcc);
+    iVar6 = (*(int *)&this->shipsBegin);
     ppvVar4 = &ExceptionList;
-    if ((uint)(*(int *)((char *)this + 0xd0) - iVar6 >> 2) <= uVar7) {
+    if ((uint)((*(int *)&this->shipsEnd) - iVar6 >> 2) <= uVar7) {
       // [seh] ExceptionList = local_10;
       return local_18;
     }
@@ -740,10 +740,10 @@ Ship * Sector::getSpaceStationClosestTo()
   bVar3 = false;
   bVar2 = false;
   uVar7 = 0;
-  iVar6 = *(int *)((char *)this + 0xcc);
+  iVar6 = (*(int *)&this->shipsBegin);
   local_14 = (Ship *)0x0;
   ppvVar4 = &local_10;
-  if (*(int *)((char *)this + 0xd0) - iVar6 >> 2 == 0) {
+  if ((*(int *)&this->shipsEnd) - iVar6 >> 2 == 0) {
     return (Ship *)0x0;
   }
   do {
@@ -785,7 +785,7 @@ LAB_00521a79:
         bVar3 = false;
       }
       if (bVar8) {
-        local_14 = *(Ship **)(*(int *)((char *)this + 0xcc) + uVar7 * 4);
+        local_14 = *(Ship **)((*(int *)&this->shipsBegin) + uVar7 * 4);
       }
     }
     else {
@@ -801,9 +801,9 @@ LAB_00521a79:
       if (bVar8) goto LAB_0052196b;
     }
     uVar7 = uVar7 + 1;
-    iVar6 = *(int *)((char *)this + 0xcc);
+    iVar6 = (*(int *)&this->shipsBegin);
     ppvVar4 = &ExceptionList;
-    if ((uint)(*(int *)((char *)this + 0xd0) - iVar6 >> 2) <= uVar7) {
+    if ((uint)((*(int *)&this->shipsEnd) - iVar6 >> 2) <= uVar7) {
       // [seh] ExceptionList = local_10;
       return local_14;
     }
@@ -848,9 +848,9 @@ float Sector::getAngleToNearestStar(undefined4 param_2, undefined4 param_3)
   local_18 = 0.0;
   iVar6 = 0;
   uVar7 = 0;
-  iVar5 = *(int *)((char *)this + 0x84);
+  iVar5 = (*(int *)&this->stellarObjectsBegin);
   local_20 = 0;
-  if (*(int *)((char *)this + 0x88) - iVar5 >> 2 != 0) {
+  if ((*(int *)&this->stellarObjectsEnd) - iVar5 >> 2 != 0) {
     do {
       iVar5 = *(int *)(iVar5 + uVar7 * 4);
       if (*(int *)(iVar5 + 0x54) == 1) {
@@ -885,14 +885,14 @@ LAB_00521c5a:
         }
         iVar6 = local_20;
         if (bVar3) {
-          local_20 = *(int *)(*(int *)((char *)this + 0x84) + uVar7 * 4);
+          local_20 = *(int *)((*(int *)&this->stellarObjectsBegin) + uVar7 * 4);
           iVar6 = local_20;
         }
       }
       // [seh] local_8 = 0;
       uVar7 = uVar7 + 1;
-      iVar5 = *(int *)((char *)this + 0x84);
-    } while (uVar7 < (uint)(*(int *)((char *)this + 0x88) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->stellarObjectsBegin);
+    } while (uVar7 < (uint)((*(int *)&this->stellarObjectsEnd) - iVar5 >> 2));
     if (iVar6 != 0) {
       fVar8 = angleInDegreesFrom(Vec2(*(float *)&param_2, *(float *)&param_3), Vec2((float)*(double *)(iVar6 + 0x20), (float)*(double *)(iVar6 + 0x28)));
       // [seh] ExceptionList = local_10;
@@ -927,9 +927,9 @@ float Sector::getSolarRadiationAt(Vec2 hg_pdb_p0)
   // [seh] ExceptionList = &local_10;
   uStack_7 = 0;
   uVar2 = 0;
-  iVar1 = *(int *)((char *)this + 0x84);
+  iVar1 = (*(int *)&this->stellarObjectsBegin);
   local_14 = 0.0;
-  if (*(int *)((char *)this + 0x88) - iVar1 >> 2 != 0) {
+  if ((*(int *)&this->stellarObjectsEnd) - iVar1 >> 2 != 0) {
     do {
       iVar1 = *(int *)(iVar1 + uVar2 * 4);
       if (*(int *)(iVar1 + 0x54) == 1) {
@@ -950,8 +950,8 @@ float Sector::getSolarRadiationAt(Vec2 hg_pdb_p0)
         }
       }
       uVar2 = uVar2 + 1;
-      iVar1 = *(int *)((char *)this + 0x84);
-    } while (uVar2 < (uint)(*(int *)((char *)this + 0x88) - iVar1 >> 2));
+      iVar1 = (*(int *)&this->stellarObjectsBegin);
+    } while (uVar2 < (uint)((*(int *)&this->stellarObjectsEnd) - iVar1 >> 2));
   }
   // [seh] ExceptionList = local_10;
   return (float)in_ST0;
@@ -987,8 +987,8 @@ void Sector::clearBounties()
   // [cookie] pbVar2 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   uVar8 = 0;
-  iVar6 = *(int *)((char *)this + 0x11c);
-  if (*(int *)((char *)this + 0x120) - iVar6 >> 2 != 0) {
+  iVar6 = (*(int *)&this->bountiesBegin);
+  if ((*(int *)&this->bountiesEnd) - iVar6 >> 2 != 0) {
     do {
       ghidra::str::ctor
                 ((std::string *)local_30,(std::string *)(*(int *)(iVar6 + uVar8 * 4) + 4));
@@ -1017,15 +1017,15 @@ void Sector::clearBounties()
         }
         operator_delete(pvVar5,pnVar7);
       }
-      this_00 = *(Bounty **)(*(int *)((char *)this + 0x11c) + uVar8 * 4);
+      this_00 = *(Bounty **)((*(int *)&this->bountiesBegin) + uVar8 * 4);
       if (this_00 != (Bounty *)0x0) {
         Bounty::_scalar_deleting_destructor_(this_00,(uint)this_00);
       }
       uVar8 = uVar8 + 1;
-      iVar6 = *(int *)((char *)this + 0x11c);
-    } while (uVar8 < (uint)(*(int *)((char *)this + 0x120) - iVar6 >> 2));
+      iVar6 = (*(int *)&this->bountiesBegin);
+    } while (uVar8 < (uint)((*(int *)&this->bountiesEnd) - iVar6 >> 2));
   }
-  *(int *)((char *)this + 0x120) = iVar6;
+  (*(int *)&this->bountiesEnd) = iVar6;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -1103,8 +1103,8 @@ void Sector::setNewBounties()
   local_54 = (AnimationFrames **)0x0;
   uVar18 = 0;
   // [seh] local_8 = 0;
-  iVar19 = *(int *)(local_38 + 0x128);
-  if (*(int *)(local_38 + 300) - iVar19 >> 2 != 0) {
+  iVar19 = (*(int *)&local_38->bountyClassesBegin);
+  if ((*(int *)&local_38->bountyClassesEnd) - iVar19 >> 2 != 0) {
     do {
       ppAVar1 = (AnimationFrames **)(iVar19 + uVar18 * 4);
       pAVar10 = *ppAVar1;
@@ -1121,8 +1121,8 @@ void Sector::setNewBounties()
         }
       }
       uVar18 = uVar18 + 1;
-      iVar19 = *(int *)(local_38 + 0x128);
-    } while (uVar18 < (uint)(*(int *)(local_38 + 300) - iVar19 >> 2));
+      iVar19 = (*(int *)&local_38->bountyClassesBegin);
+    } while (uVar18 < (uint)((*(int *)&local_38->bountyClassesEnd) - iVar19 >> 2));
     local_3c = local_5c;
   }
   local_4c = 0;
@@ -1314,23 +1314,23 @@ void Sector::setNewBounties()
         }
         operator_delete(pvVar15,pnVar17);
       }
-      ppAVar1 = *(AnimationFrames ***)(local_38 + 0x120);
-      if (*(AnimationFrames ***)(local_38 + 0x124) == ppAVar1) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(local_38 + 0x11c),ppAVar1,&local_64);
+      ppAVar1 = (*(AnimationFrames ***)&local_38->bountiesEnd);
+      if ((*(AnimationFrames ***)&local_38->bountiesCap) == ppAVar1) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&local_38->bountiesBegin,ppAVar1,&local_64);
       }
       else {
         *ppAVar1 = local_30;
-        *(int *)(local_38 + 0x120) = *(int *)(local_38 + 0x120) + 4;
+        (*(int *)&local_38->bountiesEnd) = (*(int *)&local_38->bountiesEnd) + 4;
       }
       local_4c = local_4c + 1;
     } while (local_4c < local_50);
   }
-  pSVar13 = local_38 + 0x1c;
-  if (0xf < *(uint *)(local_38 + 0x30)) {
+  pSVar13 = (Sector *)((char *)&local_38->name);
+  if (0xf < (*(uint *)((char *)&local_38->name + 0x14))) {
     pSVar13 = *(Sector **)pSVar13;
   }
   debugPrint("WORLD","Have %d bounties available at %s",
-             *(int *)(local_38 + 0x120) - *(int *)(local_38 + 0x11c) >> 2,pSVar13);
+             (*(int *)&local_38->bountiesEnd) - (*(int *)&local_38->bountiesBegin) >> 2,pSVar13);
   if (local_3c != (void *)0x0) {
     pnVar17 = (nothrow_t *)((int)local_44 - (int)local_3c & 0xfffffffc);
     pvVar15 = local_3c;
@@ -1373,8 +1373,8 @@ NavPoint * Sector::getNavPointNear()
   // [seh] local_8 = 0;
   pNVar3 = (NavPoint *)0x0;
   uVar4 = 0;
-  iVar2 = *(int *)((char *)this + 0xa8);
-  if (*(int *)((char *)this + 0xac) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->navPointsBegin);
+  if ((*(int *)&this->navPointsEnd) - iVar2 >> 2 != 0) {
     do {
       fVar5 = ((Vec2 *)(*(int *)(iVar2 + uVar4 * 4) + 8))->getDistanceSq(*(Vec2 *)&stack0x00000004);
       fVar1 = (float)(0x5f3759df - ((uint)fVar5 >> 1));
@@ -1385,12 +1385,12 @@ NavPoint * Sector::getNavPointNear()
           fVar1 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
           if (fVar5 <= (1.5 - fVar6 * 0.5 * fVar1 * fVar1) * fVar1 * fVar6) goto LAB_00522606;
         }
-        pNVar3 = *(NavPoint **)(*(int *)((char *)this + 0xa8) + uVar4 * 4);
+        pNVar3 = *(NavPoint **)((*(int *)&this->navPointsBegin) + uVar4 * 4);
       }
 LAB_00522606:
       uVar4 = uVar4 + 1;
-      iVar2 = *(int *)((char *)this + 0xa8);
-    } while (uVar4 < (uint)(*(int *)((char *)this + 0xac) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->navPointsBegin);
+    } while (uVar4 < (uint)((*(int *)&this->navPointsEnd) - iVar2 >> 2));
   }
   // [seh] ExceptionList = local_10;
   return pNVar3;
@@ -1436,8 +1436,8 @@ NavPoint * Sector::getNavPointNearZoneSet(char * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   pNVar8 = (NavPoint *)0x0;
-  iVar9 = *(int *)((char *)this + 0xa8);
-  local_18 = (float)(*(int *)((char *)this + 0xac) - iVar9);
+  iVar9 = (*(int *)&this->navPointsBegin);
+  local_18 = (float)((*(int *)&this->navPointsEnd) - iVar9);
   if (3 < (uint)local_18) {
     local_1c = (NavPoint *)0x0;
     local_2c = (NavPoint *)0x0;
@@ -1451,10 +1451,10 @@ NavPoint * Sector::getNavPointNearZoneSet(char * param_2)
         iVar9 = *(int *)(iVar9 + local_20 * 4);
         if ((*(int *)(iVar9 + 4) == 0) && (*(int *)(iVar9 + 0x38) != 3)) {
           uVar10 = 0;
-          iVar9 = *(int *)((char *)this + 0x134);
+          iVar9 = (*(int *)&this->zonesBegin);
           local_11 = '\0';
           pNVar8 = local_1c;
-          if (*(int *)((char *)this + 0x138) - iVar9 >> 2 != 0) {
+          if ((*(int *)&this->zonesEnd) - iVar9 >> 2 != 0) {
             do {
               pcVar5 = (char *)&param_2;
               if (0xf < in_stack_00000018) {
@@ -1462,9 +1462,9 @@ NavPoint * Sector::getNavPointNearZoneSet(char * param_2)
               }
               bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar5,in_stack_00000014,pcVar4,unaff_EDI);
               if (bVar3) {
-                fVar12 = ((Vec2 *)(*(int *)(*(int *)((char *)this + 0xa8) + local_20 * 4) + 8))->getDistanceSq(
+                fVar12 = ((Vec2 *)(*(int *)((*(int *)&this->navPointsBegin) + local_20 * 4) + 8))->getDistanceSq(
                                     *(Vec2 *)(*(int *)(iVar9 + uVar10 * 4) + 0xe8));
-                iVar9 = *(int *)((char *)this + 0x134);
+                iVar9 = (*(int *)&this->zonesBegin);
                 local_18 = (float)(0x5f3759df - ((uint)fVar12 >> 1));
                 if ((1.5 - fVar12 * 0.5 * local_18 * local_18) * local_18 * fVar12 <=
                     *(float *)(*(int *)(iVar9 + uVar10 * 4) + 0x38) + in_XMM2_Da) {
@@ -1472,10 +1472,10 @@ NavPoint * Sector::getNavPointNearZoneSet(char * param_2)
                 }
               }
               uVar10 = uVar10 + 1;
-            } while (uVar10 < (uint)(*(int *)((char *)this + 0x138) - iVar9 >> 2));
+            } while (uVar10 < (uint)((*(int *)&this->zonesEnd) - iVar9 >> 2));
             pNVar8 = local_1c;
             if (local_11 != '\0') {
-              ppAVar1 = (AnimationFrames **)(*(int *)((char *)this + 0xa8) + local_20 * 4);
+              ppAVar1 = (AnimationFrames **)((*(int *)&this->navPointsBegin) + local_20 * 4);
               if (local_24 == local_1c) {
                 ghidra::lib::vector___Emplace_reallocate
                           ((ghidra::vector *)&local_30,(AnimationFrames **)local_1c,ppAVar1);
@@ -1493,8 +1493,8 @@ NavPoint * Sector::getNavPointNearZoneSet(char * param_2)
           }
         }
         local_20 = local_20 + 1;
-        iVar9 = *(int *)((char *)this + 0xa8);
-      } while (local_20 < (uint)(*(int *)((char *)this + 0xac) - iVar9 >> 2));
+        iVar9 = (*(int *)&this->navPointsBegin);
+      } while (local_20 < (uint)((*(int *)&this->navPointsEnd) - iVar9 >> 2));
     }
     pvVar2 = local_30;
     iVar9 = (int)pNVar8 - (int)local_30 >> 2;
@@ -1556,15 +1556,15 @@ int Sector::getNavMeshIDClosestTo(undefined4 param_2, undefined4 param_3, char p
   // [seh] local_8 = 0;
   uVar5 = 0xffffffff;
   uVar4 = 0;
-  iVar3 = *(int *)((char *)this + 0xa8);
-  if (*(int *)((char *)this + 0xac) - iVar3 >> 2 != 0) {
+  iVar3 = (*(int *)&this->navPointsBegin);
+  if ((*(int *)&this->navPointsEnd) - iVar3 >> 2 != 0) {
     do {
       iVar3 = *(int *)(iVar3 + uVar4 * 4);
       if ((*(int *)(iVar3 + 4) == 0) && ((param_4 == '\0' || (*(int *)(iVar3 + 0x38) != 3)))) {
         fVar6 = ((Vec2 *)(iVar3 + 8))->getDistanceSq(*(Vec2 *)&param_2);
         fVar1 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
         if (uVar5 != 0xffffffff) {
-          fVar7 = ((Vec2 *)(*(int *)(*(int *)((char *)this + 0xa8) + uVar5 * 4) + 8))->getDistanceSq(
+          fVar7 = ((Vec2 *)(*(int *)((*(int *)&this->navPointsBegin) + uVar5 * 4) + 8))->getDistanceSq(
                              *(Vec2 *)&param_2);
           fVar2 = (float)(0x5f3759df - ((uint)fVar7 >> 1));
           if ((1.5 - fVar7 * 0.5 * fVar2 * fVar2) * fVar2 * fVar7 <=
@@ -1574,8 +1574,8 @@ int Sector::getNavMeshIDClosestTo(undefined4 param_2, undefined4 param_3, char p
       }
 LAB_00522a03:
       uVar4 = uVar4 + 1;
-      iVar3 = *(int *)((char *)this + 0xa8);
-    } while (uVar4 < (uint)(*(int *)((char *)this + 0xac) - iVar3 >> 2));
+      iVar3 = (*(int *)&this->navPointsBegin);
+    } while (uVar4 < (uint)((*(int *)&this->navPointsEnd) - iVar3 >> 2));
   }
   // [seh] ExceptionList = local_10;
   return uVar5;
@@ -1591,10 +1591,10 @@ NavPoint * Sector::getNavPoint(int param_1, NavPointType param_2)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)((char *)this + 0xac) - *(int *)((char *)this + 0xa8) >> 2;
+  uVar3 = (*(int *)&this->navPointsEnd) - (*(int *)&this->navPointsBegin) >> 2;
   if (uVar3 != 0) {
     do {
-      pNVar1 = *(NavPoint **)(*(int *)((char *)this + 0xa8) + uVar2 * 4);
+      pNVar1 = *(NavPoint **)((*(int *)&this->navPointsBegin) + uVar2 * 4);
       if ((*(int *)pNVar1 == param_1) && (*(NavPointType *)(pNVar1 + 4) == param_2)) {
         return pNVar1;
       }
@@ -1614,10 +1614,10 @@ NavPoint * Sector::getNavPoint(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)((char *)this + 0xac) - *(int *)((char *)this + 0xa8) >> 2;
+  uVar3 = (*(int *)&this->navPointsEnd) - (*(int *)&this->navPointsBegin) >> 2;
   if (uVar3 != 0) {
     do {
-      pNVar1 = *(NavPoint **)(*(int *)((char *)this + 0xa8) + uVar2 * 4);
+      pNVar1 = *(NavPoint **)((*(int *)&this->navPointsBegin) + uVar2 * 4);
       if (*(int *)pNVar1 == param_1) {
         return pNVar1;
       }
@@ -1652,8 +1652,8 @@ NavPoint * Sector::getRandomNavPoint(MeshCategory param_1)
   
   // [seh] puStack_c = &DAT_005b4c28;
   // [seh] local_10 = ExceptionList;
-  iVar6 = *(int *)((char *)this + 0xa8);
-  if ((uint)(*(int *)((char *)this + 0xac) - iVar6) < 4) {
+  iVar6 = (*(int *)&this->navPointsBegin);
+  if ((uint)((*(int *)&this->navPointsEnd) - iVar6) < 4) {
     return (NavPoint *)0x0;
   }
   ppAVar5 = (AnimationFrames **)0x0;
@@ -1665,7 +1665,7 @@ NavPoint * Sector::getRandomNavPoint(MeshCategory param_1)
   local_14 = 0;
   // [seh] ExceptionList = &local_10;
   local_18 = this;
-  if (*(int *)((char *)this + 0xac) - iVar6 >> 2 != 0) {
+  if ((*(int *)&this->navPointsEnd) - iVar6 >> 2 != 0) {
     do {
       pAVar1 = *(AnimationFrames **)(iVar6 + local_14 * 4);
       if ((*(int *)(pAVar1 + 4) == 0) && (*(MeshCategory *)(pAVar1 + 0x38) == param_1)) {
@@ -1682,8 +1682,8 @@ NavPoint * Sector::getRandomNavPoint(MeshCategory param_1)
         }
       }
       local_14 = local_14 + 1;
-      iVar6 = *(int *)(local_18 + 0xa8);
-    } while (local_14 < (uint)(*(int *)(local_18 + 0xac) - iVar6 >> 2));
+      iVar6 = (*(int *)&local_18->navPointsBegin);
+    } while (local_14 < (uint)((*(int *)&local_18->navPointsEnd) - iVar6 >> 2));
   }
   pvVar2 = local_24;
   iVar6 = (int)ppAVar5 - (int)local_24 >> 2;
@@ -1741,8 +1741,8 @@ NavPoint * Sector::getRandomNavPointNotNear(MeshCategory hg_pdb_p0, Vec2 hg_pdb_
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   pNVar6 = (NavPoint *)0x0;
-  iVar7 = *(int *)((char *)this + 0xa8);
-  if (3 < (uint)(*(int *)((char *)this + 0xac) - iVar7)) {
+  iVar7 = (*(int *)&this->navPointsBegin);
+  if (3 < (uint)((*(int *)&this->navPointsEnd) - iVar7)) {
     uVar4 = 0;
     local_24 = (NavPoint *)0x0;
     pNVar8 = (NavPoint *)0x0;
@@ -1751,14 +1751,14 @@ NavPoint * Sector::getRandomNavPointNotNear(MeshCategory hg_pdb_p0, Vec2 hg_pdb_
     // [seh] local_8 = 1;
     local_1c = in_XMM3_Da;
     local_18 = this;
-    if (*(int *)((char *)this + 0xac) - iVar7 >> 2 != 0) {
+    if ((*(int *)&this->navPointsEnd) - iVar7 >> 2 != 0) {
       do {
         iVar7 = *(int *)(uVar4 * 4 + iVar7);
         if ((*(int *)(iVar7 + 4) == 0) && (*(int *)(iVar7 + 0x38) == param_1)) {
           fVar10 = ((Vec2 *)(iVar7 + 8))->getDistanceSq(*(Vec2 *)&stack0x00000008);
           local_14 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
           if (local_1c < (1.5 - fVar10 * 0.5 * local_14 * local_14) * local_14 * fVar10) {
-            ppAVar2 = (AnimationFrames **)(*(int *)(local_18 + 0xa8) + uVar4 * 4);
+            ppAVar2 = (AnimationFrames **)((*(int *)&local_18->navPointsBegin) + uVar4 * 4);
             if (pNVar8 == pNVar6) {
               ghidra::lib::vector___Emplace_reallocate
                         ((ghidra::vector *)&local_28,(AnimationFrames **)pNVar6,ppAVar2);
@@ -1773,8 +1773,8 @@ NavPoint * Sector::getRandomNavPointNotNear(MeshCategory hg_pdb_p0, Vec2 hg_pdb_
           }
         }
         uVar4 = uVar4 + 1;
-        iVar7 = *(int *)(local_18 + 0xa8);
-      } while (uVar4 < (uint)(*(int *)(local_18 + 0xac) - iVar7 >> 2));
+        iVar7 = (*(int *)&local_18->navPointsBegin);
+      } while (uVar4 < (uint)((*(int *)&local_18->navPointsEnd) - iVar7 >> 2));
     }
     pvVar1 = local_28;
     iVar7 = (int)pNVar6 - (int)local_28 >> 2;
@@ -1813,10 +1813,10 @@ void Sector::repopulateTradeLocations()
   uint uVar4;
   bool bVar5;
   
-  piVar3 = *(int **)((char *)this + 0xcc);
-  uVar2 = (uint)((int)*(int **)((char *)this + 0xd0) + (3 - (int)piVar3)) >> 2;
+  piVar3 = (*(int **)&this->shipsBegin);
+  uVar2 = (uint)((int)(*(int **)&this->shipsEnd) + (3 - (int)piVar3)) >> 2;
   uVar4 = 0;
-  if (*(int **)((char *)this + 0xd0) < piVar3) {
+  if ((*(int **)&this->shipsEnd) < piVar3) {
     uVar2 = 0;
   }
   if (uVar2 != 0) {

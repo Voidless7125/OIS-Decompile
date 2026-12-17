@@ -36,7 +36,7 @@ void CargoHold::describePod(int param_1, bool param_2)
   *(undefined1 *)param_1 = 0;
   // [seh] local_8 = 0;
   if (in_stack_0000000c == '\0') {
-    iVar4 = *(int *)(this + param_2 * 4 + 0xc);
+    iVar4 = (int)this->pods[param_2];
     iVar3 = 1;
     do {
       if (*(char *)(iVar4 + iVar3) != '\0') {
@@ -59,11 +59,11 @@ LAB_00507164:
   goto LAB_00507205;
   while (iVar4 = iVar4 + 1, iVar4 < 3) {
 LAB_00507250:
-    if (*(char *)(*(int *)(this + param_2 * 4 + 0xc) + iVar4) == '\0') {
+    if (*(char *)((int)this->pods[param_2] + iVar4) == '\0') {
       bVar2 = true;
       iVar4 = 1;
       do {
-        if (*(char *)(iVar4 + *(int *)(this + (param_2 + 3) * 4)) != '\0') {
+        if (*(char *)(iVar4 + (int)this->pods[param_2]) != '\0') {
           if (!bVar2) {
             ghidra::str::append((std::string *)param_1,"+",1);
           }
@@ -116,10 +116,10 @@ LAB_00507188:
   }
 LAB_00507205:
   if (param_2 < 0xe) {
-    if (*(int *)(this + (param_2 + 3) * 4) == 0) goto LAB_005072cc;
+    if ((int)this->pods[param_2] == 0) goto LAB_005072cc;
     iVar4 = 1;
     do {
-      if (*(char *)(*(int *)(this + param_2 * 4 + 0xc) + iVar4) != '\0') {
+      if (*(char *)((int)this->pods[param_2] + iVar4) != '\0') {
         iVar4 = 1;
         goto LAB_00507250;
       }
@@ -147,10 +147,10 @@ void CargoHold::configureSlots(int param_1, int param_2)
 {
   undefined2 *puVar1;
   int iVar2;
-  CargoHold *pCVar3;
+  char *pCVar3;
   
-  *(int *)((char *)this + 8) = param_2;
-  pCVar3 = this + 0xc;
+  this->podLimit = param_2;
+  pCVar3 = (char *)&this->pods[0];
   iVar2 = 0;
   do {
     if (iVar2 < param_1) {
@@ -172,12 +172,12 @@ void CargoHold::configureSlots(int param_1, int param_2)
 int CargoHold::totalUnitsFree()
 
 {
-  CargoHold *pCVar1;
+  char *pCVar1;
   int iVar2;
   int iVar3;
   
   iVar2 = 0;
-  pCVar1 = this + 0x10;
+  pCVar1 = (char *)&this->pods[1];
   iVar3 = 7;
   do {
     if (*(int *)(pCVar1 + -4) != 0) {
@@ -205,7 +205,7 @@ std::string * CargoHold::describeCargo(bool param_1)
   int *piVar4;
   std::string *pbVar5;
   char *pcVar6;
-  CargoHold *pCVar7;
+  char *pCVar7;
   char *pcVar8;
   undefined4 *puVar9;
   uint uVar10;
@@ -215,7 +215,7 @@ std::string * CargoHold::describeCargo(bool param_1)
   char in_stack_00000008;
   
   iVar3 = 0;
-  pCVar7 = this + 0x10;
+  pCVar7 = (char *)&this->pods[1];
   iVar11 = 7;
   do {
     if (*(int *)(pCVar7 + -4) != 0) {
@@ -244,7 +244,7 @@ std::string * CargoHold::describeCargo(bool param_1)
     return _param_1;
   }
   iVar11 = -1;
-  pCVar7 = this + 0xc;
+  pCVar7 = (char *)&this->pods[0];
   iVar3 = 0;
   do {
     iVar2 = *(int *)pCVar7;
@@ -300,7 +300,7 @@ bool CargoHold::addToHold(int param_1, int param_2, int param_3)
   uint uVar3;
   int iVar4;
   undefined4 *puVar5;
-  CargoHold *pCVar6;
+  char *pCVar6;
   uint uVar7;
   int iVar8;
   int *local_c;
@@ -319,7 +319,7 @@ bool CargoHold::addToHold(int param_1, int param_2, int param_3)
   local_c = (int *)0x0;
 LAB_0050751c:
   iVar8 = 0;
-  pCVar6 = this + 0xc;
+  pCVar6 = (char *)&this->pods[0];
   do {
     iVar1 = *(int *)pCVar6;
     if (((iVar1 != 0) &&
@@ -391,17 +391,17 @@ void CargoHold::removeFromHold(Good * param_1, int param_2, int param_3)
   int iVar1;
   int iVar2;
   int iVar3;
-  CargoHold *pCVar4;
+  char *pCVar4;
   int iVar5;
   int iVar6;
   int iVar7;
   
-  pCVar4 = this + 0x44;
+  pCVar4 = (char *)&this->componentsBegin;
   iVar6 = 0xe;
   iVar5 = param_2;
   do {
     if ((-1 < iVar6) &&
-       (((*(int *)((char *)this + 8) < 1 || (iVar6 < *(int *)((char *)this + 8))) &&
+       (((this->podLimit < 1 || (iVar6 < this->podLimit)) &&
         (iVar1 = *(int *)pCVar4, iVar1 != 0)))) {
       iVar2 = *(int *)(iVar1 + 4);
       iVar3 = *(int *)param_1;
@@ -461,13 +461,13 @@ int CargoHold::getPodSellCost(int param_1)
   int iVar2;
   
   if ((-1 < param_1) &&
-     (((*(int *)((char *)this + 8) < 1 || (param_1 < *(int *)((char *)this + 8))) &&
-      (*(int *)(this + param_1 * 4 + 0xc) != 0)))) {
+     (((this->podLimit < 1 || (param_1 < this->podLimit)) &&
+      ((int)this->pods[param_1] != 0)))) {
     iVar2 = 0x32;
     iVar1 = 1;
     do {
       if ((iVar1 == 0) ||
-         ((iVar1 - 1U < 3 && (*(char *)(iVar1 + *(int *)(this + param_1 * 4 + 0xc)) != '\0')))) {
+         ((iVar1 - 1U < 3 && (*(char *)(iVar1 + (int)this->pods[param_1]) != '\0')))) {
         iVar2 = iVar2 + (int)(&goodContainmentOptionCost)[iVar1] / 2;
       }
       iVar1 = iVar1 + 1;
@@ -483,28 +483,28 @@ bool CargoHold::addPod(int param_1)
 
 {
   undefined2 *puVar1;
-  CargoHold *pCVar2;
+  char *pCVar2;
   
   if (param_1 == -1) {
     param_1 = 0;
-    if (0 < *(int *)((char *)this + 8)) {
-      pCVar2 = this + 0xc;
+    if (0 < this->podLimit) {
+      pCVar2 = (char *)&this->pods[0];
       do {
         if (*(int *)pCVar2 == 0) goto LAB_00507820;
         param_1 = param_1 + 1;
         pCVar2 = pCVar2 + 4;
-      } while (param_1 < *(int *)((char *)this + 8));
+      } while (param_1 < this->podLimit);
     }
     param_1 = -1;
   }
 LAB_00507820:
-  if (*(int *)(this + param_1 * 4 + 0xc) == 0) {
+  if ((int)this->pods[param_1] == 0) {
     puVar1 = (undefined2 *)operator_new(0xc);
     *(undefined4 *)(puVar1 + 2) = 0xffffffff;
     *(undefined4 *)(puVar1 + 4) = 0;
     *puVar1 = 0;
     *(undefined1 *)(puVar1 + 1) = 0;
-    *(undefined2 **)(this + param_1 * 4 + 0xc) = puVar1;
+    this->pods[param_1] = puVar1;
     return true;
   }
   return false;
@@ -515,8 +515,8 @@ LAB_00507820:
 bool CargoHold::podExists(int param_1)
 
 {
-  if ((-1 < param_1) && ((*(int *)((char *)this + 8) < 1 || (param_1 < *(int *)((char *)this + 8))))) {
-    return *(int *)(this + param_1 * 4 + 0xc) != 0;
+  if ((-1 < param_1) && ((this->podLimit < 1 || (param_1 < this->podLimit)))) {
+    return (int)this->pods[param_1] != 0;
   }
   return false;
 }
@@ -526,10 +526,10 @@ bool CargoHold::podExists(int param_1)
 void CargoHold::removePod(int param_1)
 
 {
-  if ((-1 < param_1) && ((*(int *)((char *)this + 8) < 1 || (param_1 < *(int *)((char *)this + 8))))) {
-    if (*(void **)(this + param_1 * 4 + 0xc) != (void *)0x0) {
-      operator_delete(*(void **)(this + param_1 * 4 + 0xc),(nothrow_t *)0xc);
-      *(undefined4 *)(this + param_1 * 4 + 0xc) = 0;
+  if ((-1 < param_1) && ((this->podLimit < 1 || (param_1 < this->podLimit)))) {
+    if (this->pods[param_1] != (void *)0x0) {
+      operator_delete(this->pods[param_1],(nothrow_t *)0xc);
+      this->pods[param_1] = 0;
     }
   }
   return;
@@ -541,12 +541,12 @@ void CargoHold::addOption(int param_1, GoodContainmentOption param_2)
 
 {
   if ((param_1 < 0) ||
-     (((0 < *(int *)((char *)this + 8) && (*(int *)((char *)this + 8) <= param_1)) ||
-      (*(int *)(this + param_1 * 4 + 0xc) == 0)))) {
+     (((0 < this->podLimit && (this->podLimit <= param_1)) ||
+      ((int)this->pods[param_1] == 0)))) {
     addPod(param_1);
   }
   if ((param_2 != 0) && (param_2 - 1 < 3)) {
-    *(undefined1 *)(param_2 + *(int *)(this + param_1 * 4 + 0xc)) = 1;
+    *(undefined1 *)(param_2 + (int)this->pods[param_1]) = 1;
   }
   return;
 }
@@ -561,10 +561,10 @@ int CargoHold::amountCanHold(Good * param_1)
   int iVar3;
   int iVar4;
   int iVar5;
-  CargoHold *pCVar6;
+  char *pCVar6;
   
   iVar4 = 0;
-  pCVar6 = this + 0xc;
+  pCVar6 = (char *)&this->pods[0];
   iVar5 = 0xe;
   do {
     iVar3 = *(int *)pCVar6;
@@ -596,16 +596,16 @@ int CargoHold::amountCanHold(GoodContainmentOption param_1)
   int iVar1;
   int iVar2;
   int iVar3;
-  CargoHold *pCVar4;
+  char *pCVar4;
   int local_8;
   
   iVar2 = 0;
-  pCVar4 = this + 0xc;
+  pCVar4 = (char *)&this->pods[0];
   local_8 = 0;
   iVar3 = 0;
   do {
     if (((-1 < iVar3) &&
-        (((iVar2 = local_8, *(int *)((char *)this + 8) < 1 || (iVar3 < *(int *)((char *)this + 8))) &&
+        (((iVar2 = local_8, this->podLimit < 1 || (iVar3 < this->podLimit)) &&
          (iVar1 = *(int *)pCVar4, iVar1 != 0)))) &&
        ((param_1 == 0 || ((param_1 - 1 < 3 && (*(char *)(iVar1 + param_1) != '\0')))))) {
       local_8 = local_8 + (0x14 - *(int *)(iVar1 + 8));
@@ -626,7 +626,7 @@ int CargoHold::totalBaseValue()
   int iVar2;
   undefined4 *puVar3;
   int *piVar4;
-  CargoHold *pCVar5;
+  char *pCVar5;
   uint uVar6;
   uint uVar7;
   int iVar8;
@@ -635,10 +635,10 @@ int CargoHold::totalBaseValue()
   iVar2 = 0;
   local_8 = 0;
   iVar8 = 0;
-  pCVar5 = this + 0xc;
+  pCVar5 = (char *)&this->pods[0];
   do {
     if (((-1 < iVar8) &&
-        (((iVar2 = local_8, *(int *)((char *)this + 8) < 1 || (iVar8 < *(int *)((char *)this + 8))) &&
+        (((iVar2 = local_8, this->podLimit < 1 || (iVar8 < this->podLimit)) &&
          (iVar1 = *(int *)pCVar5, iVar1 != 0)))) &&
        ((*(int *)(iVar1 + 4) != -1 && (*(int *)(iVar1 + 8) != 0)))) {
       uVar6 = 0;
@@ -647,7 +647,7 @@ int CargoHold::totalBaseValue()
       if (uVar7 != 0) {
         do {
           piVar4 = (int *)*puVar3;
-          if (*piVar4 == *(int *)(*(int *)(this + 0xc + iVar8 * 4) + 4)) goto LAB_00507a88;
+          if (*piVar4 == *(int *)(*(int *)((char *)&this->pods[0] + iVar8 * 4) + 4)) goto LAB_00507a88;
           uVar6 = uVar6 + 1;
           puVar3 = puVar3 + 1;
         } while (uVar6 < uVar7);
@@ -672,15 +672,15 @@ int CargoHold::amountHeld(int param_1)
 {
   int iVar1;
   int iVar2;
-  CargoHold *pCVar3;
+  char *pCVar3;
   int iVar4;
   
   iVar4 = 0;
   iVar1 = 0;
-  pCVar3 = this + 0xc;
+  pCVar3 = (char *)&this->pods[0];
   do {
     if ((-1 < iVar1) &&
-       (((*(int *)((char *)this + 8) < 1 || (iVar1 < *(int *)((char *)this + 8))) &&
+       (((this->podLimit < 1 || (iVar1 < this->podLimit)) &&
         (iVar2 = *(int *)pCVar3, iVar2 != 0)))) {
       if (*(int *)(iVar2 + 4) == param_1) {
         iVar2 = *(int *)(iVar2 + 8);
@@ -706,7 +706,7 @@ int CargoHold::amountHeld(GoodContainmentOption param_1)
   undefined4 *puVar3;
   int *piVar4;
   uint uVar5;
-  CargoHold *pCVar6;
+  char *pCVar6;
   uint uVar7;
   int iVar8;
   int local_8;
@@ -714,10 +714,10 @@ int CargoHold::amountHeld(GoodContainmentOption param_1)
   iVar2 = 0;
   local_8 = 0;
   iVar8 = 0;
-  pCVar6 = this + 0xc;
+  pCVar6 = (char *)&this->pods[0];
   do {
     if ((((-1 < iVar8) &&
-         (((iVar2 = local_8, *(int *)((char *)this + 8) < 1 || (iVar8 < *(int *)((char *)this + 8))) &&
+         (((iVar2 = local_8, this->podLimit < 1 || (iVar8 < this->podLimit)) &&
           (iVar1 = *(int *)pCVar6, iVar1 != 0)))) &&
         ((param_1 == 0 || ((param_1 - 1 < 3 && (*(char *)(iVar1 + param_1) != '\0')))))) &&
        (-1 < *(int *)(iVar1 + 4))) {
@@ -727,7 +727,7 @@ int CargoHold::amountHeld(GoodContainmentOption param_1)
       if (uVar7 != 0) {
         do {
           piVar4 = (int *)*puVar3;
-          if (*piVar4 == *(int *)(*(int *)(this + 0xc + iVar8 * 4) + 4)) goto LAB_00507baa;
+          if (*piVar4 == *(int *)(*(int *)((char *)&this->pods[0] + iVar8 * 4) + 4)) goto LAB_00507baa;
           uVar5 = uVar5 + 1;
           puVar3 = puVar3 + 1;
         } while (uVar5 < uVar7);
@@ -807,15 +807,15 @@ void CargoHold::addComponent(ShipComponent * param_1)
     local_1c = 0xf;
     local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
   }
-  ppAVar1 = *(AnimationFrames ***)(local_34 + 0x48);
-  if ((uint)((int)ppAVar1 - *(int *)(local_34 + 0x44) >> 2) < *(uint *)(local_34 + 4)) {
-    if (*(AnimationFrames ***)(local_34 + 0x4c) == ppAVar1) {
+  ppAVar1 = (*(AnimationFrames ***)&local_34->componentsEnd);
+  if ((uint)((int)ppAVar1 - (*(int *)&local_34->componentsBegin) >> 2) < local_34->maxComponents) {
+    if ((*(AnimationFrames ***)&local_34->componentsCap) == ppAVar1) {
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)(local_34 + 0x44),ppAVar1,(AnimationFrames **)&local_38);
+                ((ghidra::vector *)&local_34->componentsBegin,ppAVar1,(AnimationFrames **)&local_38);
     }
     else {
       *ppAVar1 = (AnimationFrames *)param_1;
-      *(int *)(local_34 + 0x48) = *(int *)(local_34 + 0x48) + 4;
+      (*(int *)&local_34->componentsEnd) = (*(int *)&local_34->componentsEnd) + 4;
     }
   }
   else {
@@ -835,9 +835,9 @@ bool CargoHold::hasComponent(int param_1)
   int *piVar2;
   uint uVar3;
   
-  piVar2 = *(int **)((char *)this + 0x44);
+  piVar2 = (*(int **)&this->componentsBegin);
   uVar1 = 0;
-  uVar3 = *(int *)((char *)this + 0x48) - (int)piVar2 >> 2;
+  uVar3 = (*(int *)&this->componentsEnd) - (int)piVar2 >> 2;
   if (uVar3 != 0) {
     do {
       if (**(int **)(*piVar2 + 4) == param_1) {
@@ -884,19 +884,19 @@ void CargoHold::removeComponent(ShipComponent * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_18 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  pvVar1 = *(void **)((char *)this + 0x48);
+  pvVar1 = this->componentsEnd;
   puVar4 = (undefined4 *)ghidra::lib::remove___x28_x29();
   pvVar2 = (void *)*puVar4;
   if (pvVar2 != pvVar1) {
-    iVar11 = *(int *)((char *)this + 0x48);
+    iVar11 = (*(int *)&this->componentsEnd);
     uStack_68 = 0x507e47;
     memmove(pvVar2,pvVar1,iVar11 - (int)pvVar1);
-    *(int *)((char *)this + 0x48) = (iVar11 - (int)pvVar1) + (int)pvVar2;
+    (*(int *)&this->componentsEnd) = (iVar11 - (int)pvVar1) + (int)pvVar2;
   }
   if ((float)*(int *)((int)*(float *)(param_1 + 4) + 0x10) <= *(float *)param_1) {
-    puVar4 = *(undefined4 **)((char *)this + 0x44);
+    puVar4 = (*(undefined4 **)&this->componentsBegin);
     uVar7 = 0;
-    uVar12 = *(int *)((char *)this + 0x48) - (int)puVar4 >> 2;
+    uVar12 = (*(int *)&this->componentsEnd) - (int)puVar4 >> 2;
     if (uVar12 != 0) {
       do {
         fVar3 = ((float *)*puVar4)[1];

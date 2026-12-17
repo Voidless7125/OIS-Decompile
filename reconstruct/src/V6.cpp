@@ -334,12 +334,7 @@ void V6::loadEmails(_iobuf * param_1)
         pcVar17 = "Invalid article \'%s\' to download, ignoring.";
       }
       else {
-        *(undefined4 *)(pAVar11 + 0xa0) = *(undefined4 *)(pAVar11 + 0x88);
-        *(undefined4 *)(pAVar11 + 0xa4) = *(undefined4 *)(pAVar11 + 0x8c);
-        *(undefined4 *)(pAVar11 + 0xa8) = *(undefined4 *)(pAVar11 + 0x90);
-        *(undefined4 *)(pAVar11 + 0xac) = *(undefined4 *)(pAVar11 + 0x94);
-        *(undefined4 *)(pAVar11 + 0xb0) = *(undefined4 *)(pAVar11 + 0x98);
-        *(undefined4 *)(pAVar11 + 0xb4) = *(undefined4 *)(pAVar11 + 0x9c);
+        pAVar11->publishDate = pAVar11->date;
         pcVar17 = "Loaded article downloaded \'%s\'";
       }
       debugPrint("SAVEHANDLER",pcVar17);
