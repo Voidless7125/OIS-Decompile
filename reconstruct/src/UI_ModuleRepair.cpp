@@ -105,13 +105,13 @@ UI_ModuleRepair::UI_ModuleRepair(ScreenInterface * param_1, Widget * param_2, bo
   (*(undefined4 *)&this->stateSlotsB[17]) = 0;
   (*(undefined4 *)&this->stateSlotsB[18]) = 0;
   (*(undefined4 *)&this->stateSlotsB[19]) = 0;
-  iVar3 = *(int *)(*(int *)(pGVar1 + 0xd0) + 0x40);
+  iVar3 = *(int *)(*(int *)((char *)pGVar1 + 0xd0) + 0x40);
   piVar4 = *(int **)(iVar3 + 0x3c);
   uVar2 = *(int *)(iVar3 + 0x40) - (int)piVar4 >> 2;
   if (uVar2 != 0) {
     do {
       iVar3 = *piVar4;
-      if (*(int *)(iVar3 + 0x10) == *(int *)(*(int *)(pGVar1 + 0xd0) + 0x1d8)) goto LAB_00571b9a;
+      if (*(int *)(iVar3 + 0x10) == *(int *)(*(int *)((char *)pGVar1 + 0xd0) + 0x1d8)) goto LAB_00571b9a;
       uVar5 = uVar5 + 1;
       piVar4 = piVar4 + 1;
     } while (uVar5 < uVar2);
@@ -990,7 +990,7 @@ LAB_0057304c:
       UVar13 = *(byte *)(local_10 + 99);
     }
     this->moduleState = UVar13;
-    this->moduleVersion = *(undefined4 *)(*(int *)(pGVar5 + 0xd0) + 0x1dc);
+    this->moduleVersion = *(undefined4 *)(*(int *)((char *)pGVar5 + 0xd0) + 0x1dc);
     if (local_10 == 0) {
       this->screwState[0] = (byte)0x1;
       fVar14 = -2.0;
@@ -1038,7 +1038,7 @@ LAB_0057304c:
     bVar6 = true;
     iVar9 = local_10;
   }
-  iVar1 = *(int *)(pGVar5 + 0xd0);
+  iVar1 = *(int *)((char *)pGVar5 + 0xd0);
   if (iVar9 == 0) {
     *(undefined4 *)(iVar1 + 0x1d8) = 0xffffffff;
     return;
@@ -1059,15 +1059,15 @@ LAB_0057304c:
   if ((*(int *)&this->animatedSpritesEnd) - iVar9 >> 2 != 0) {
     do {
       this_00 = *(UIAnimatedSprite **)(iVar9 + uVar7 * 4);
-      iVar9 = *(int *)(this_00 + 0x290);
+      iVar9 = *(int *)((char *)this_00 + 0x290);
       if (1 < iVar9) {
-        fVar14 = *(float *)(this_00 + 0x29c) + param_1;
-        *(float *)(this_00 + 0x29c) = fVar14;
-        if (*(float *)(this_00 + 0x298) / (float)iVar9 <= fVar14) {
-          *(int *)(this_00 + 0x294) = *(int *)(this_00 + 0x294) + 1;
-          *(float *)(this_00 + 0x29c) = fVar14 - *(float *)(this_00 + 0x298) / (float)iVar9;
-          if (iVar9 <= *(int *)(this_00 + 0x294)) {
-            *(undefined4 *)(this_00 + 0x294) = 0;
+        fVar14 = *(float *)((char *)this_00 + 0x29c) + param_1;
+        *(float *)((char *)this_00 + 0x29c) = fVar14;
+        if (*(float *)((char *)this_00 + 0x298) / (float)iVar9 <= fVar14) {
+          *(int *)((char *)this_00 + 0x294) = *(int *)((char *)this_00 + 0x294) + 1;
+          *(float *)((char *)this_00 + 0x29c) = fVar14 - *(float *)((char *)this_00 + 0x298) / (float)iVar9;
+          if (iVar9 <= *(int *)((char *)this_00 + 0x294)) {
+            *(undefined4 *)((char *)this_00 + 0x294) = 0;
           }
           (this_00)->render();
           bVar4 = true;
