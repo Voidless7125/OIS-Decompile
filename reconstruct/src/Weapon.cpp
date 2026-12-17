@@ -151,7 +151,7 @@ Weapon::Weapon(Ship * param_1, WeaponClass * param_2)
   this->ownerShip = param_1;
   uStack_34 = 0x51ce81;
   ghidra::str::ctor
-            ((std::string *)&this->field_0x3a0,(std::string *)(param_1 + 0x238));
+            ((std::string *)&this->field_0x3a0,(std::string *)((char *)param_1 + 0x238));
   this->field_0x3b8 = 0;
   this->spinUpComplete = (byte)0x0;
   (*(undefined1 **)&this->spinUpTimer) = &DAT_bf800000;
@@ -1334,7 +1334,7 @@ void Weapon::runTravelLogic(float param_1)
       local_30 = (Ship *)(iVar7 + -8);
       bVar10 = (this_00)->canCurrentlyDetect(local_30);
       if (bVar10) {
-        this_01 = (this_00)->getSensorDataForShipID(*(int *)(local_30 + 0x250));
+        this_01 = (this_00)->getSensorDataForShipID(*(int *)((char *)local_30 + 0x250));
         puVar4 = (undefined4 *)(this_01)->getPresumedLocation();
         *(undefined4 *)pVVar1 = *puVar4;
         *(undefined4 *)((char *)this + 0x130) = puVar4[1];
