@@ -31,17 +31,17 @@ Message::Message(undefined4 param_1, void * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 3;
-  *(undefined4 *)this = 0xffffffff;
-  ghidra::str::ctor((std::string *)((char *)this + 4),(std::string *)&param_3);
+  this->id = 0xffffffff;
+  ghidra::str::ctor((std::string *)&this->field_0x04,(std::string *)&param_3);
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x1c),(std::string *)&stack0x00000020);
+            ((std::string *)&this->field_0x1c,(std::string *)&stack0x00000020);
   // [seh] local_8._0_1_ = 5;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x34),(std::string *)&stack0x00000050);
+            ((std::string *)&this->field_0x34,(std::string *)&stack0x00000050);
   // [seh] local_8 = CONCAT31(local_8._1_3_,6);
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x4c),(std::string *)&stack0x00000038);
+            ((std::string *)&this->field_0x4c,(std::string *)&stack0x00000038);
   if (0xf < in_stack_0000001c) {
     pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
     pvVar1 = param_3;
