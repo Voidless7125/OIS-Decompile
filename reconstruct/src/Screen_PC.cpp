@@ -49,7 +49,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   (*(undefined4 *)&this->linesBegin) = 0;
   (*(undefined4 *)&this->linesEnd) = 0;
   (*(undefined4 *)&this->linesCap) = 0;
-  (*(undefined4 *)&this->computerSystem) = *(undefined4 *)(g_gameLogic + 0xc);
+  (*(undefined4 *)&this->computerSystem) = *(undefined4 *)((char *)g_gameLogic + 0xc);
   (*(undefined4 *)&this->commandsBegin) = 0;
   (*(undefined4 *)&this->commandsEnd) = 0;
   (*(undefined4 *)&this->commandsCap) = 0;
@@ -241,7 +241,7 @@ void Screen_PC::configure()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  (*(undefined4 *)&this->ship) = *(undefined4 *)(g_gameData + 0xd0);
+  (*(undefined4 *)&this->ship) = *(undefined4 *)((char *)g_gameData + 0xd0);
   new ((void *)(local_19c)) Widget();
   // [seh] local_8 = 0;
   local_18c = this->columns;
@@ -406,7 +406,7 @@ LAB_005479b0:
       // [seh] ExceptionList = local_10;
       return true;
     }
-    iVar4 = (*(CommsData **)(g_gameData + 300))->getDraftCount();
+    iVar4 = (*(CommsData **)((char *)g_gameData + 300))->getDraftCount();
     if (iVar4 < 1) {
       // [seh] ExceptionList = local_10;
       return true;
@@ -425,7 +425,7 @@ LAB_005479b0:
           puVar5 = (*(undefined4 **)&this->computerSystem);
           if (puVar5[0x19] != 0) {
             *puVar5 = 0;
-            iVar4 = *(int *)(**(int **)(g_gameData + 300) +
+            iVar4 = *(int *)(**(int **)((char *)g_gameData + 300) +
                             *(int *)(puVar5[3] + *(int *)(puVar5[0x19] + 0xbc) * 4) * 4);
             *(undefined1 *)(iVar4 + 0x9c) = 1;
             *(undefined1 *)(iVar4 + 100) = 1;
@@ -509,7 +509,7 @@ LAB_00547c5b:
       (this->textEngine)->finishShowingList(false);
       this_01 = this->computerSystem;
       *(undefined4 *)(*(int *)((char *)this_01 + 4) + 0x18) = 1;
-      (this_01)->renderEmails(*(CommsData **)(g_gameData + 300));
+      (this_01)->renderEmails(*(CommsData **)((char *)g_gameData + 300));
       goto LAB_00547cb1;
     }
     bVar6 = param_1 == 0x8e;
