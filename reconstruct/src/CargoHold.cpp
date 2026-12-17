@@ -2,6 +2,9 @@
 #include "ois/ois.hpp"
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
+// Local workaround pending the shared placeholder-enum fix (see .agent/shared_requests_wt-4.md):
+// GoodContainmentOption is still a 1-byte struct in ois_fwd.hpp, so read the stored value as a byte.
+static int gco_val(const GoodContainmentOption &v) { return *(const unsigned char *)&v; }
 
 
 // Ghidra: void __thiscall CargoHold::describePod(CargoHold *this,int param_1,bool param_2)
@@ -67,7 +70,7 @@ LAB_00507250:
           if (!bVar2) {
             ghidra::str::append((std::string *)param_1,"+",1);
           }
-          pcVar8 = (&PTR_s_none_005e16c0)[iVar4];
+          pcVar8 = (char *)(&PTR_s_none_005e16c0)[iVar4];
           bVar2 = false;
           pcVar6 = pcVar8;
           do {
@@ -379,7 +382,7 @@ void CargoHold::removeFromHold(int param_1, int param_2, int param_3)
   param_1 = (int)pCVar1;
   pGVar2 = (Good *)0x0;
 LAB_00507627:
-  removeFromHold(this,pGVar2,param_2,param_1);
+  this->removeFromHold(pGVar2,param_2,param_1);
   return;
 }
 
@@ -545,8 +548,8 @@ void CargoHold::addOption(int param_1, GoodContainmentOption param_2)
       ((int)this->pods[param_1] == 0)))) {
     addPod(param_1);
   }
-  if ((param_2 != 0) && (param_2 - 1 < 3)) {
-    *(undefined1 *)(param_2 + (int)this->pods[param_1]) = 1;
+  if ((gco_val(param_2) != 0) && (gco_val(param_2) - 1 < 3)) {
+    *(undefined1 *)(gco_val(param_2) + (int)this->pods[param_1]) = 1;
   }
   return;
 }
@@ -607,7 +610,7 @@ int CargoHold::amountCanHold(GoodContainmentOption param_1)
     if (((-1 < iVar3) &&
         (((iVar2 = local_8, this->podLimit < 1 || (iVar3 < this->podLimit)) &&
          (iVar1 = *(int *)pCVar4, iVar1 != 0)))) &&
-       ((param_1 == 0 || ((param_1 - 1 < 3 && (*(char *)(iVar1 + param_1) != '\0')))))) {
+       ((gco_val(param_1) == 0 || ((gco_val(param_1) - 1 < 3 && (*(char *)(iVar1 + gco_val(param_1)) != '\0')))))) {
       local_8 = local_8 + (0x14 - *(int *)(iVar1 + 8));
       iVar2 = local_8;
     }
@@ -719,7 +722,7 @@ int CargoHold::amountHeld(GoodContainmentOption param_1)
     if ((((-1 < iVar8) &&
          (((iVar2 = local_8, this->podLimit < 1 || (iVar8 < this->podLimit)) &&
           (iVar1 = *(int *)pCVar6, iVar1 != 0)))) &&
-        ((param_1 == 0 || ((param_1 - 1 < 3 && (*(char *)(iVar1 + param_1) != '\0')))))) &&
+        ((gco_val(param_1) == 0 || ((gco_val(param_1) - 1 < 3 && (*(char *)(iVar1 + gco_val(param_1)) != '\0')))))) &&
        (-1 < *(int *)(iVar1 + 4))) {
       uVar5 = 0;
       puVar3 = *(undefined4 **)((char *)g_gameData + 0x84);
@@ -734,7 +737,7 @@ int CargoHold::amountHeld(GoodContainmentOption param_1)
       }
       piVar4 = (int *)0x0;
 LAB_00507baa:
-      if (piVar4[0x17] == param_1) {
+      if (piVar4[0x17] == gco_val(param_1)) {
         local_8 = local_8 + *(int *)(iVar1 + 8);
         iVar2 = local_8;
       }

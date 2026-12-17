@@ -143,7 +143,7 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
     }
   }
   (*(undefined4 *)&this->selectedValuePtr) = *(undefined4 *)((char *)this + 0x3f0);
-  bVar3 = checkListDataChanged((ShipDataInputType)puVar4,unaff_EDI);
+  bVar3 = checkListDataChanged((ShipDataInputType)(int)puVar4,unaff_EDI);
   if (bVar3) {
     pLVar2 = (*(ListData **)&this->listDataEnd);
     this_00 = (*(ListData **)&this->listDataBegin);
@@ -155,7 +155,7 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
       this_00 = (*(ListData **)&this->listDataBegin);
     }
     (*(ListData **)&this->listDataEnd) = this_00;
-    populateListData((ShipDataInputType)puVar4,unaff_EDI);
+    populateListData((ShipDataInputType)(int)puVar4,unaff_EDI);
     (**(code **)(*(int *)this + 0x294))();
   }
   pSVar7 = (Size *)new (local_40) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
@@ -424,7 +424,7 @@ void UI_DMenu::render()
           local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
           ghidra::str::assign((std::string *)local_44,"DMenuButton_Depressed.png",0x19);
           // [seh] local_8 = 1;
-          pSVar3 = cocos2d::ui::Scale9Sprite::create((std::string *)local_44);
+          pSVar3 = cocos2d::ui::Scale9Sprite::create(*(std::string *)local_44);
           // [seh] local_8 = 0xffffffff;
           local_60 = pSVar3;
           if (0xf < local_30) {
@@ -453,7 +453,7 @@ LAB_005688e2:
           ghidra::str::assign((std::string *)local_5c,"DMenuButton_Undepressed.png",0x1b)
           ;
           // [seh] local_8 = 2;
-          pSVar3 = cocos2d::ui::Scale9Sprite::create((std::string *)local_5c);
+          pSVar3 = cocos2d::ui::Scale9Sprite::create(*(std::string *)local_5c);
           // [seh] local_8 = 0xffffffff;
           local_60 = pSVar3;
           if (0xf < local_48) {
@@ -477,7 +477,7 @@ LAB_005688e2:
         local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
         ghidra::str::assign((std::string *)local_2c,"DMenuButton_Greyed.png",0x16);
         // [seh] local_8 = 0;
-        pSVar3 = cocos2d::ui::Scale9Sprite::create((std::string *)local_2c);
+        pSVar3 = cocos2d::ui::Scale9Sprite::create(*(std::string *)local_2c);
         // [seh] local_8 = 0xffffffff;
         local_60 = pSVar3;
         if (0xf < local_18) {
@@ -504,7 +504,7 @@ LAB_005688e2:
         *(undefined4 *)(p_Var4 + 8) = 0x812f;
         *(undefined4 *)(p_Var4 + 0xc) = 0x812f;
       }
-      (local_6c)->setTexParameters(p_Var4);
+      (local_6c)->setTexParameters(*(const cocos2d::Texture2D::TexParams *)p_Var4);
       iVar11 = *(int *)pSVar3;
       new (local_84) cocos2d::Size((float)this->buttonWidth,(float)this->buttonHeight);
       (**(code **)(iVar11 + 0xac))();
@@ -563,7 +563,7 @@ LAB_005688e2:
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->buttonRectsBegin,pRVar1,pRVar10);
       }
       else {
-        new (pRVar1) cocos2d::Rect(pRVar10);
+        new (pRVar1) cocos2d::Rect(*pRVar10);
         (*(int *)&this->buttonRectsEnd) = (*(int *)&this->buttonRectsEnd) + 0x10;
       }
       // [seh] local_8 = 0xffffffff;

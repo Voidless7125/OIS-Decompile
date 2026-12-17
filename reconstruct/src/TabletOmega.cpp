@@ -666,7 +666,7 @@ void TabletOmega::renderHeader()
     *(undefined1 *)puVar4 = 0;
     renderTopFrame(this->headerText);
     strUsingArgs((char *)local_a4,"`@O`^m`$e`0g`!a `9O`#S `3v1.01");
-    renderCenterLine((*(undefined4 *)&this->headerText), *(std::string *)(local_a4));
+    renderCenterLine(this->headerText, *(std::string *)(local_a4));
     this_00 = this->headerText;
     pcVar5 = (char *)strUsingArgs((char *)local_74);
     // [seh] local_8 = 0;
@@ -786,7 +786,7 @@ LAB_0055ddd6:
     } while (cVar1 != '\0');
     ghidra::str::assign
               (local_a4,(char *)ppppcVar10,(int)ppppcVar9 - (int)((int)ppppcVar10 + 1));
-    renderCenterLine((*(undefined4 *)&this->headerText), *(std::string *)(local_a4));
+    renderCenterLine(this->headerText, *(std::string *)(local_a4));
     renderBottomFrame(this->headerText);
     if (0xf < local_30) {
       pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -876,7 +876,7 @@ bool TabletOmega::keyPressed(KeyCode param_1)
   int iVar7;
   double in_stack_ffffff8c;
   
-  if (param_1 == 0x1a) {
+  if (param_1 == (KeyCode)0x1a) {
     pTVar1 = (TabletOmega *)((char *)&this->currentTabIndex);
     *(int *)pTVar1 = *(int *)pTVar1 + -1;
     if (*(int *)pTVar1 < 0) {
@@ -884,8 +884,8 @@ bool TabletOmega::keyPressed(KeyCode param_1)
     }
   }
   else {
-    if (param_1 != 0x1b) {
-      if (param_1 != 0x84) {
+    if (param_1 != (KeyCode)0x1b) {
+      if (param_1 != (KeyCode)0x84) {
         pTVar4 = getTab(*(int *)((*(int *)&this->tabIdListBegin) + this->currentTabIndex * 4));
         (**(code **)(**(int **)(pTVar4 + 0x1c) + 8))(param_1);
         return true;

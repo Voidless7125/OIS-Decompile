@@ -41,7 +41,7 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
   char cVar1;
   undefined4 *puVar2;
   nothrow_t *pnVar3;
-  TextField TVar4;
+  undefined1 TVar4;
   int iVar5;
   int iVar6;
   undefined2 uVar7;
@@ -49,7 +49,7 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
   uint in_stack_00000020;
   uint local_1c;
   undefined2 local_14;
-  TextField local_12;
+  undefined1 local_12;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -88,7 +88,7 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
         else if ((byte)(cVar1 - 0x31U) < 9) {
           local_1c = local_1c + 1;
           uVar7 = *(undefined2 *)(&DAT_0065d948 + cVar1 * 3);
-          TVar4 = *(TextField *)(&DAT_0065d94a + cVar1 * 3);
+          TVar4 = *(undefined1 *)(&DAT_0065d94a + cVar1 * 3);
           local_14 = uVar7;
           local_12 = TVar4;
         }
@@ -158,7 +158,7 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
         }
         *(TextField *)((char *)this + (iVar6 + param_2 * 0x50) * 7 + 0x719c) = *(TextField *)((int)puVar2 + local_1c);
         *(undefined2 *)((char *)this + (iVar5 + 0x103c + param_2 * 0x50) * 7) = uVar7;
-        *(TextField *)((char *)this + (iVar5 + 0x103c + param_2 * 0x50) * 7 + 2) = TVar4;
+        *(undefined1 *)((char *)this + (iVar5 + 0x103c + param_2 * 0x50) * 7 + 2) = TVar4;
       }
       local_1c = local_1c + 1;
       iVar5 = iVar6;
@@ -187,7 +187,7 @@ void TextField::update()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
-  TextField TVar1;
+  char TVar1;
   char cVar2;
   char *pcVar3;
   bool bVar4;
@@ -227,6 +227,7 @@ void TextField::update()
   int local_40;
   int local_3c;
   char *local_38;
+  float local_38f;
   int local_34;
   int local_30;
   void *local_2c [4];
@@ -256,14 +257,14 @@ void TextField::update()
       local_48 = local_4c;
       do {
         iVar7 = local_34;
-        TVar1 = *pTVar20;
+        TVar1 = *(char *)pTVar20;
         if ((TVar1 == (byte)0x0) || (TVar1 == (byte)0x20)) {
           if (*(int **)((char *)this + (local_30 + local_34) * 4) != (int *)0x0) {
             (**(code **)(**(int **)((char *)this + (local_30 + local_34) * 4) + 0x138))(1,uVar5);
             *(undefined4 *)((char *)this + (local_30 + iVar7) * 4) = 0;
           }
         }
-        else if (TVar1 != *(TextField *)((char *)pTVar20 - 28000)) {
+        else if (TVar1 != *(char *)((char *)pTVar20 - 28000)) {
           iVar21 = local_34 + local_30;
           if (*(int **)((char *)this + iVar21 * 4) != (int *)0x0) {
             (**(code **)(**(int **)((char *)this + iVar21 * 4) + 0x138))(1);
@@ -273,7 +274,7 @@ void TextField::update()
           local_18 = 0xf;
           local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
           if (OISConfiguration::alernateTextRendering == false) {
-            pcVar3 = (&PTR_s_CHAR_unknown_png_005e2a48)[(char)*pTVar20];
+            pcVar3 = (&PTR_s_CHAR_unknown_png_005e2a48)[*(char *)pTVar20];
             local_38 = pcVar3 + 1;
             pcVar16 = pcVar3;
             do {
@@ -286,7 +287,7 @@ void TextField::update()
             pSVar6 = cocos2d::Sprite::createWithSpriteFrameName(*(std::string *)local_2c);
           }
           else {
-            pcVar3 = (&PTR_s_CHAR_unknown_png_005e27d8)[(char)*pTVar20];
+            pcVar3 = (&PTR_s_CHAR_unknown_png_005e27d8)[*(char *)pTVar20];
             local_38 = pcVar3 + 1;
             pcVar16 = pcVar3;
             do {
@@ -296,7 +297,7 @@ void TextField::update()
             ghidra::str::assign
                       ((std::string *)local_2c,pcVar3,(int)pcVar16 - (int)local_38);
             // [seh] local_8 = 0;
-            pSVar6 = cocos2d::Sprite::create((std::string *)local_2c);
+            pSVar6 = cocos2d::Sprite::create(*(std::string *)local_2c);
           }
           // [seh] local_8 = 0xffffffff;
           *(Sprite **)((char *)this + iVar21 * 4) = pSVar6;
@@ -331,7 +332,7 @@ void TextField::update()
           }
           (**(code **)(iVar7 + 0x10c))(*(undefined4 *)((char *)this + iVar21 * 4));
           iVar7 = local_34;
-          if (*pTVar20 == (byte)0x3) {
+          if (*(char *)pTVar20 == (byte)0x3) {
             uVar22 = 0;
             pDVar8 = cocos2d::DelayTime::create(0.4);
             pFVar9 = cocos2d::FadeOut::create(0.01);
@@ -346,7 +347,7 @@ void TextField::update()
           }
         }
         pCVar14 = (Color3B *)new (local_73) cocos2d::Color3B('\0','\0','\0');
-        bVar4 = ((Color3B *)((char *)pTVar20 + 4))->operator==(pCVar14);
+        bVar4 = ((Color3B *)((char *)pTVar20 + 4))->operator==(*pCVar14);
         if (bVar4) {
           if (*(int **)((char *)this + (local_30 + iVar7) * 4 + -16000) != (int *)0x0) {
             (**(code **)(**(int **)((char *)this + (local_30 + iVar7) * 4 + -16000) + 0xb4))(0);
@@ -361,7 +362,7 @@ void TextField::update()
             local_1c = piVar18;
             ghidra::str::assign((std::string *)local_2c,"white.png",9);
             // [seh] local_8 = 4;
-            pSVar6 = cocos2d::Sprite::create((std::string *)local_2c);
+            pSVar6 = cocos2d::Sprite::create(*(std::string *)local_2c);
             // [seh] local_8 = 0xffffffff;
             *(Sprite **)((char *)this + iVar7 * 4 + -16000) = pSVar6;
             if (0xf < local_18) {
@@ -381,10 +382,10 @@ LAB_00561f7c:
             }
             iVar7 = **(int **)((char *)this + iVar7 * 4 + -16000);
             iVar21 = (**(code **)(iVar7 + 0xb0))();
-            local_38 = *(char **)(iVar21 + 4);
+            local_38f = *(float *)(iVar21 + 4);
             pfVar15 = (float *)(**(code **)(**(int **)((char *)this + (local_30 + local_34) * 4 + -16000) +
                                            0xb0))();
-            (**(code **)(iVar7 + 0x3c))(6.0 / *pfVar15,7.0 / (float)local_38);
+            (**(code **)(iVar7 + 0x3c))(6.0 / *pfVar15,7.0 / local_38f);
             local_68 = 0;
             local_64 = 0;
             iVar7 = local_30 + local_34;
@@ -433,7 +434,7 @@ LAB_00561f7c:
 void TextField::paintBackground(Color3B hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, int hg_pdb_p4)
 
 {
-  undefined4 & param_2 = *(undefined4 *)&hg_pdb_p0;
+  ghidra_u4 & param_2 = *(ghidra_u4 *)&hg_pdb_p0;
   int param_4 = hg_pdb_p2;
   int param_5 = hg_pdb_p3;
   TextField *pTVar1;

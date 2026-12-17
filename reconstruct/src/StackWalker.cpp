@@ -3,6 +3,18 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// Local declaration pending shared free_functions.hpp (see .agent/shared_requests_wt-4.md):
+// Win32 API called from Decompile C StackWalker.c:538.
+BOOL ReadProcessMemory(HANDLE hProcess, LPCVOID lpBaseAddress, void *lpBuffer, SIZE_T nSize, SIZE_T *lpNumberOfBytesRead);
+
+// Local workarounds pending the shared placeholder-enum fix (see .agent/shared_requests_wt-4.md):
+// CallstackEntryType is still a 1-byte struct in ois_fwd.hpp and CallstackEntry models char data
+// (OnCallstackEntry copies/prints 0x400-byte name buffers through it).
+static int cet_val(const CallstackEntryType &v) { return *(const unsigned char *)&v; }
+static bool ce_zero(const CallstackEntry &c) {
+  return __builtin_memcmp(&c, &CallstackEntry(), sizeof(CallstackEntry)) == 0;
+}
+
 
 // Ghidra: void __thiscall StackWalker::~StackWalker(StackWalker *this)
 StackWalker::~StackWalker()
@@ -236,7 +248,7 @@ LAB_00595f58:
       do {
         (local_648)->LoadModule(local_64c,acStack_518,acStack_618,
                    CONCAT44(uStack_620,iStack_624 >> 0x1f),unaff_EDI);
-        pcVar7 = pcVar7 + 1;
+        pcVar7 = (code *)((char *)pcVar7 + 1);
         iVar2 = (*pcVar6)();
         pSVar8 = local_650;
         hLibModule = local_654;
@@ -264,11 +276,11 @@ int StackWalker::myReadProcMem(void * param_1, __uint64 param_2, void * param_3,
   SIZE_T local_8;
   
   if ((code *)DAT_0065e380 == (code *)0x0) {
-    BVar1 = ReadProcessMemory(param_1,in_stack_00000008,param_2._4_4_,(SIZE_T)param_3,&local_8);
+    BVar1 = ReadProcessMemory(param_1,in_stack_00000008,(void *)(undefined4)(param_2 >> 32),(SIZE_T)param_3,&local_8);
     *(SIZE_T *)param_4 = local_8;
     return BVar1;
   }
-  iVar2 = (*DAT_0065e380)(param_1);
+  iVar2 = (*(code *)DAT_0065e380)(param_1);
   return iVar2;
 }
 
@@ -287,45 +299,45 @@ void StackWalker::OnCallstackEntry(CallstackEntryType param_1, CallstackEntry * 
   uint local_8;
   
   // [cookie] local_8 = ___security_cookie ^ (uint)&stack0xfffffffc;
-  if ((param_1 != 2) && (*(int *)param_2 != 0 || *(int *)(param_2 + 4) != 0)) {
+  if ((cet_val(param_1) != 2) && (*(int *)param_2 != 0 || *(int *)(param_2 + 4) != 0)) {
     _Dst = param_2 + 8;
-    if (param_2[8] == (CallstackEntry)0x0) {
+    if (ce_zero(param_2[8])) {
       strcpy_s((char *)_Dst,0x400,"(function-name not available)");
     }
     pCVar1 = param_2 + 0x408;
-    if (param_2[0x408] != (CallstackEntry)0x0) {
+    if (!ce_zero(param_2[0x408])) {
       pCVar3 = pCVar1;
       do {
         CVar2 = *pCVar3;
         pCVar3 = pCVar3 + 1;
-      } while (CVar2 != (CallstackEntry)0x0);
+      } while (!ce_zero(CVar2));
       if ((uint)((int)pCVar3 - (int)(param_2 + 0x409)) < 0x400) {
         strcpy_s((char *)_Dst,0x400,(char *)pCVar1);
       }
       else {
         strncpy_s((char *)_Dst,0x400,(char *)pCVar1,0x400);
-        param_2[0x407] = (CallstackEntry)0x0;
+        param_2[0x407] = CallstackEntry();
       }
     }
     pCVar1 = param_2 + 0x808;
-    if (param_2[0x808] != (CallstackEntry)0x0) {
+    if (!ce_zero(param_2[0x808])) {
       pCVar3 = pCVar1;
       do {
         CVar2 = *pCVar3;
         pCVar3 = pCVar3 + 1;
-      } while (CVar2 != (CallstackEntry)0x0);
+      } while (!ce_zero(CVar2));
       if ((uint)((int)pCVar3 - (int)(param_2 + 0x809)) < 0x400) {
         strcpy_s((char *)_Dst,0x400,(char *)pCVar1);
       }
       else {
         strncpy_s((char *)_Dst,0x400,(char *)pCVar1,0x400);
-        param_2[0x407] = (CallstackEntry)0x0;
+        param_2[0x407] = CallstackEntry();
       }
     }
     pCVar1 = param_2 + 0xc18;
-    if (param_2[0xc18] == (CallstackEntry)0x0) {
+    if (ce_zero(param_2[0xc18])) {
       strcpy_s((char *)pCVar1,0x400,"(filename not available)");
-      if (param_2[0x1020] == (CallstackEntry)0x0) {
+      if (ce_zero(param_2[0x1020])) {
         strcpy_s((char *)(param_2 + 0x1020),0x400,"(module-name not available)");
       }
       _snprintf_s<1024>((char *)local_408,0x400,"%p (%s): %s: %s\n",*(void **)param_2,
@@ -335,7 +347,7 @@ void StackWalker::OnCallstackEntry(CallstackEntryType param_1, CallstackEntry * 
       _snprintf_s<1024>((char *)local_408,0x400,"%s (%d): %s\n",(char *)pCVar1,
                         *(int *)(param_2 + 0xc14),(char *)_Dst);
     }
-    local_408[0] = local_408;
+    local_408[0] = (undefined4 **)(void *)local_408;
     local_9 = 0;
     (**(code **)((*(int *)&this->vtablePtr) + 0x14))();
   }

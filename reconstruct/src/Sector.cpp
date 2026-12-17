@@ -164,7 +164,7 @@ SyntheticObject * Sector::addSyntheticObject(int param_1)
   if (param_1 != 2) {
     param_1 = (int)operator_new(0xf0);
     // [seh] local_8 = 1;
-    param_1 = new ((void *)((SyntheticObject *)param_1)) SyntheticObject(iVar2);
+    param_1 = new ((void *)((SyntheticObject *)param_1)) SyntheticObject((SyntheticObjectType)iVar2);
     // [seh] local_8 = 0xffffffff;
     *(undefined1 **)(param_1 + 100) = &DAT_bf800000;
     *(Sector **)(param_1 + 0x24) = this;
@@ -1200,7 +1200,7 @@ void Sector::setNewBounties()
       iVar19 = (*local_40)();
       if (iVar19 % 100 < 0x2f) {
         iVar19 = (*pcVar6)();
-        pcVar16 = (&PTR_s_Scav_005d07a8)[iVar19 % 0x4c4];
+        pcVar16 = (char *)(&PTR_s_Scav_005d07a8)[iVar19 % 0x4c4];
         pcVar14 = pcVar16;
         do {
           cVar2 = *pcVar14;
@@ -1209,7 +1209,7 @@ void Sector::setNewBounties()
       }
       else {
         iVar19 = (*pcVar6)();
-        pcVar16 = (&PTR_s_Mary_005d1ab8)[iVar19 % 0x10b3];
+        pcVar16 = (char *)(&PTR_s_Mary_005d1ab8)[iVar19 % 0x10b3];
         pcVar14 = pcVar16;
         do {
           cVar2 = *pcVar14;
@@ -1220,7 +1220,7 @@ void Sector::setNewBounties()
                 ((std::string *)&local_2c,pcVar16,(int)pcVar14 - (int)(pcVar16 + 1));
       ghidra::str::append((std::string *)&local_2c," ",1);
       iVar19 = (*pcVar6)();
-      pcVar16 = (&PTR_s_Cardholder_005d5d98)[iVar19 % 0x26f4];
+      pcVar16 = (char *)(&PTR_s_Cardholder_005d5d98)[iVar19 % 0x26f4];
       pcVar14 = pcVar16;
       do {
         cVar2 = *pcVar14;

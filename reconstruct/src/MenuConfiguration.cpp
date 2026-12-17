@@ -543,7 +543,7 @@ LAB_00529723:
       pMVar11 = (Menu *)operator_new(0x378);
       local_14 = 0x27;
       local_54 = local_9c;
-      pcVar5 = (&PTR_s_Testing_005e1d84)[local_70];
+      pcVar5 = (char *)(&PTR_s_Testing_005e1d84)[local_70];
       local_64 = (MetaGameAction *)(pcVar5 + 1);
       *(byte *)&(local_9c[0]) = 0;
       pcVar17 = pcVar5;
@@ -558,7 +558,7 @@ LAB_00529723:
       *(byte *)&(local_b4[0]) = 0;
       ghidra::str::assign((std::string *)local_b4,"",0);
       local_14._0_1_ = 0x29;
-      pcVar5 = (&PTR_s_Testing_005e1d84)[local_70];
+      pcVar5 = (char *)(&PTR_s_Testing_005e1d84)[local_70];
       local_64 = (MetaGameAction *)(pcVar5 + 1);
       pcVar17 = pcVar5;
       do {
@@ -1250,7 +1250,7 @@ void MenuConfiguration::updateWithSinglePlayerScenarioCategories(Menu * param_1)
           uStack_78 = 0x52b3d1;
           strUsingArgs(acStack_68);
           // [seh] local_8._0_1_ = 2;
-          pcVar3 = (&PTR_s_Testing_005e1d84)[iVar10];
+          pcVar3 = (char *)(&PTR_s_Testing_005e1d84)[iVar10];
           local_18 = (MetaGameAction *)(pcVar3 + 1);
           local_80[0] = (std::string)0x0;
           pcVar8 = pcVar3;

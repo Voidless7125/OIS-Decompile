@@ -2,6 +2,11 @@
 #include "ois/ois.hpp"
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
+// Local workaround pending the shared placeholder-enum fix (see .agent/shared_requests_wt-4.md):
+// HullLocation is still a 1-byte struct in ois_fwd.hpp; compare its stored representation.
+static bool hl_eq(const HullLocation &a, const HullLocation &b) {
+  return __builtin_memcmp(&a, &b, sizeof(HullLocation)) == 0;
+}
 
 
 // Ghidra: int __thiscall ShipMechanics::hullRepairCost(ShipMechanics *this,Ship *param_1,HullLocation param_2)
@@ -20,7 +25,7 @@ int ShipMechanics::hullRepairCost(Ship * param_1, HullLocation param_2)
   iVar3 = iVar3 / 0xc + iVar1;
   if (iVar3 != iVar1) {
     do {
-      if (*pHVar2 == param_2) {
+      if (hl_eq(*pHVar2, param_2)) {
         iVar1 = (param_1)->getDamageAmountForHullSection(*pHVar2);
         return iVar1 * 5;
       }

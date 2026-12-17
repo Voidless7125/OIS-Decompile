@@ -64,6 +64,7 @@ void UI_IntroSequence::render()
   char *pcVar7;
   uint uVar8;
   AnimationFrames *local_30;
+  float fVar30;
   void *local_2c [4];
   undefined4 local_1c;
   uint local_18;
@@ -141,7 +142,7 @@ void UI_IntroSequence::render()
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  local_30 = (AnimationFrames *)(1.0 - this->introTimer / 10.0);
+  fVar30 = (float)(1.0 - this->introTimer / 10.0);
   // [seh] local_8 = 1;
   ghidra::str::assign((std::string *)local_2c,"`2Flat Earth Modular BIOS v6.00PG\n",0x22)
   ;
@@ -149,36 +150,36 @@ void UI_IntroSequence::render()
             ((std::string *)local_2c,"(C) 2019 by Flat Earth Games\n\n\n\n",0x20);
   ghidra::str::append
             ((std::string *)local_2c,"Main Processor : PurchaseTech 80386 40Mhz\n\n",0x2b);
-  if ((float)local_30 < 0.4) {
-    if (0.3 <= (float)local_30) {
+  if (fVar30 < 0.4) {
+    if (0.3 <= fVar30) {
       ghidra::str::append
                 ((std::string *)local_2c,"Memory Testing : `04096kB/4096kB OK\n\n",0x25);
       uVar8 = 0x25;
       pcVar7 = "`0PurchaseTech AVOnChip(R) Ver 8.60\n\n";
       goto LAB_0056eb9e;
     }
-    if (0.28 <= (float)local_30) {
+    if (0.28 <= fVar30) {
       ghidra::str::append
                 ((std::string *)local_2c,"Memory Testing : 3072kB/4096kB\n\n",0x20);
       uVar8 = 0x25;
       pcVar7 = "`0PurchaseTech AVOnChip(R) Ver 8.60\n\n";
       goto LAB_0056eb9e;
     }
-    if (0.26 <= (float)local_30) {
+    if (0.26 <= fVar30) {
       ghidra::str::append
                 ((std::string *)local_2c,"Memory Testing : 2048kB/4096kB\n\n",0x20);
       uVar8 = 0x25;
       pcVar7 = "`0PurchaseTech AVOnChip(R) Ver 8.60\n\n";
       goto LAB_0056eb9e;
     }
-    if (0.24 <= (float)local_30) {
+    if (0.24 <= fVar30) {
       ghidra::str::append
                 ((std::string *)local_2c,"Memory Testing : 1024kB/4096kB\n\n",0x20);
       uVar8 = 0x25;
       pcVar7 = "`0PurchaseTech AVOnChip(R) Ver 8.60\n\n";
       goto LAB_0056eb9e;
     }
-    if (0.2 <= (float)local_30) {
+    if (0.2 <= fVar30) {
       uVar8 = 0x1d;
       pcVar7 = "Memory Testing : 0kB/4096kB\n\n";
       goto LAB_0056eb9e;
@@ -325,8 +326,8 @@ bool UI_IntroSequence::keyUp(KeyCode param_1)
 
 {
   if ((-1.0 < this->introTimer) &&
-     ((((param_1 == 6 || (param_1 == 0x3b)) || (param_1 == 10)) ||
-      ((param_1 == 0xa4 || (param_1 == 0x23)))))) {
+     ((((param_1 == (KeyCode)6 || (param_1 == (KeyCode)0x3b)) || (param_1 == (KeyCode)10)) ||
+      ((param_1 == (KeyCode)0xa4 || (param_1 == (KeyCode)0x23)))))) {
     (*(undefined1 **)&this->introTimer) = &DAT_bf800000;
     ((GameLogic *)this)->skipIntroSequence();
     (**(code **)(*(int *)this + 0x294))();

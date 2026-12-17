@@ -37,6 +37,7 @@ public:
     void setExistFunction(std::string param_1);
     ~PrivateCommOption();
     PrivateCommOption(PrivateCommOption * param_1);
+    PrivateCommOption(PrivateCommOption && param_1);   // move ctor: Decompile C PrivateCommOption.c:304-307 (`class PrivateCommOption &&`), PDB ??0PrivateCommOption@@QAE@$$QAV0@@Z
     PrivateCommOption() {}
 
 };
