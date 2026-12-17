@@ -163,7 +163,7 @@ void V7::loadShips(_iobuf * param_1)
   Ship *local_88;
   Weapon *local_84;
   char local_7e;
-  Ship local_7d;
+  byte local_7d;
   Weapon *local_7c;
   undefined4 ***local_78;
   void *local_74 [5];
@@ -330,7 +330,7 @@ LAB_004c2ce8:
         if ((undefined4 ****)(local_1c + (int)local_88) < ppppuVar13) {
           iVar16 = 0;
         }
-        local_78 = ppppuVar13;
+        local_78 = (undefined4 ***)ppppuVar13;
         if (iVar16 != 0) {
           do {
             iVar8 = tolower((int)*(char *)(iVar17 + (int)ppppuVar13));
@@ -398,7 +398,7 @@ LAB_004c306a:
         }
         *(undefined4 *)local_84 = 0;
         local_84 = (Weapon *)((char *)local_84 + 4);
-        local_8c = (FILE *)((int)&local_8c[-1]._tmpfname + 3);
+        local_8c = (FILE *)((char *)local_8c - 1);
       } while (local_8c != (FILE *)0x0);
     }
     (*pcVar18)();
@@ -844,17 +844,17 @@ void V7::loadEmails(_iobuf * param_1)
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pFVar10 = (FILE *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = (EmailManager *)pFVar10;
-        *(undefined1 *)&pFVar10->_ptr = 0;
-        pFVar10->_cnt = 0;
-        pFVar10->_base = (char *)0x0;
-        pFVar10->_flag = 0;
-        pFVar10->_file = 0;
-        pFVar10->_charbuf = 0;
-        pFVar10->_bufsiz = 0;
-        pFVar10->_tmpfname = (char *)0x0;
-        pFVar10[1]._ptr = (char *)0x0;
-        pFVar10[1]._cnt = 0;
-        pFVar10[1]._base = (char *)0x0;
+        *(undefined1 *)((char *)pFVar10 + 0x00) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x04) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x08) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x0c) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x10) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x14) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x18) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x1c) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x20) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x24) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x28) = 0;
         local_6c = pFVar10;
       }
       local_14 = CONCAT31(local_14._1_3_,4);
@@ -902,17 +902,17 @@ void V7::loadEmails(_iobuf * param_1)
     if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
       pFVar10 = (FILE *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = (EmailManager *)pFVar10;
-      *(undefined1 *)&pFVar10->_ptr = 0;
-      pFVar10->_cnt = 0;
-      pFVar10->_base = (char *)0x0;
-      pFVar10->_flag = 0;
-      pFVar10->_file = 0;
-      pFVar10->_charbuf = 0;
-      pFVar10->_bufsiz = 0;
-      pFVar10->_tmpfname = (char *)0x0;
-      pFVar10[1]._ptr = (char *)0x0;
-      pFVar10[1]._cnt = 0;
-      pFVar10[1]._base = (char *)0x0;
+      *(undefined1 *)((char *)pFVar10 + 0x00) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x04) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x08) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x0c) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x10) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x14) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x18) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x1c) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x20) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x24) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x28) = 0;
       local_6c = pFVar10;
     }
     local_14 = CONCAT31(local_14._1_3_,6);
