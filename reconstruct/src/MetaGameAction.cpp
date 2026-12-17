@@ -5,7 +5,7 @@
 
 
 // Ghidra: MetaGameAction * __thiscall MetaGameAction::MetaGameAction(MetaGameAction *this,int param_1,basic_string<> *param_3)
-MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
+MetaGameAction::MetaGameAction(int param_1, std::string param_3)
 
 {
   undefined4 uVar1;
@@ -54,7 +54,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
       if (param_1 == 2) {
         pbVar7 = (std::string *)&param_3;
         if (0xf < in_stack_0000001c) {
-          pbVar7 = param_3;
+          pbVar7 = *(std::string **)&param_3;
         }
         iVar6 = atoi((char *)pbVar7);
         this->actionType = 2;
@@ -65,7 +65,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
       if (param_1 == 3) {
         pbVar7 = (std::string *)&param_3;
         if (0xf < in_stack_0000001c) {
-          pbVar7 = param_3;
+          pbVar7 = *(std::string **)&param_3;
         }
         iVar6 = atoi((char *)pbVar7);
         this->actionType = 3;
@@ -233,7 +233,7 @@ LAB_004a3fe1:
   if (pbVar7 != (std::string *)&param_3) {
     pbVar5 = (std::string *)&param_3;
     if (0xf < in_stack_0000001c) {
-      pbVar5 = param_3;
+      pbVar5 = *(std::string **)&param_3;
     }
     ghidra::str::assign(pbVar7,(char *)pbVar5,in_stack_00000018);
     uVar3 = uStack_7;
@@ -242,11 +242,11 @@ LAB_004a3fec:
   uStack_7 = uVar3;
   if (0xf < in_stack_0000001c) {
     pnVar12 = (nothrow_t *)(in_stack_0000001c + 1);
-    pbVar7 = param_3;
+    pbVar7 = *(std::string **)&param_3;
     if ((nothrow_t *)0xfff < pnVar12) {
-      pbVar7 = *(std::string **)(param_3 + -4);
+      pbVar7 = *(std::string **)((char *)(*(std::string **)&param_3) - 4);
       pnVar12 = (nothrow_t *)(in_stack_0000001c + 0x24);
-      if ((std::string *)0x1f < param_3 + (-4 - (int)pbVar7)) {
+      if ((std::string *)0x1f < (std::string *)((char *)(*(std::string **)&param_3) + (-4 - (int)pbVar7))) {
                     // WARNING: Subroutine does not return
         _invalid_parameter_noinfo_noreturn();
       }

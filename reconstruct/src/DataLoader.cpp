@@ -432,7 +432,7 @@ LAB_0043ecfd:
                         pMVar14 = (MetaGameAction *)operator_new(0x24);
                         // [seh] local_8 = 8;
                         ghidra::str::ctor(abStack_134,(std::string *)local_2c);
-                        local_80 = (MetaGameAction *)new ((void *)(pMVar14)) MetaGameAction(0);
+                        local_80 = (MetaGameAction *)new ((void *)(pMVar14)) MetaGameAction(0, abStack_134[0]);
                         // [seh] local_8 = 6;
                         ppMVar6 = *(MetaGameAction ***)(local_e8 + 4);
                         if (*(MetaGameAction ***)(local_e8 + 8) == ppMVar6) {
@@ -39916,7 +39916,7 @@ LAB_004722f4:
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff6c,(std::string *)((char *)local_4c + *(int *)pvVar9))
         ;
-        local_50 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0);
+        local_50 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0, *(std::string *)&stack0xffffff6c);
         // [seh] local_8 = 0x11;
         ppMVar1 = *(MetaGameAction ***)(this_31 + 4);
         if (*(MetaGameAction ***)(this_31 + 8) == ppMVar1) {
@@ -39957,7 +39957,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0, *(std::string *)&stack0xffffff6c);
     this_31 = local_60;
     // [seh] local_8 = 0xd;
     ppMVar1 = *(MetaGameAction ***)(local_60 + 4);
@@ -40030,7 +40030,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0xe);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0xe, *(std::string *)&stack0xffffff6c);
     this_31 = local_60;
     // [seh] local_8 = 0x14;
     ppMVar1 = *(MetaGameAction ***)(local_60 + 4);
@@ -40103,7 +40103,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0xf);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0xf, *(std::string *)&stack0xffffff6c);
     this_31 = local_60;
     // [seh] local_8 = 0x17;
     ppMVar1 = *(MetaGameAction ***)(local_60 + 4);
@@ -40176,7 +40176,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0x10);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0x10, *(std::string *)&stack0xffffff6c);
     this_31 = local_60;
     // [seh] local_8 = 0x1a;
     ppMVar1 = *(MetaGameAction ***)(local_60 + 4);
@@ -40292,7 +40292,7 @@ LAB_004722f4:
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff6c,(std::string *)((char *)local_4c + *(int *)pvVar9))
         ;
-        local_50 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(1);
+        local_50 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(1, *(std::string *)&stack0xffffff6c);
         // [seh] local_8 = 0x21;
         ppMVar1 = *(MetaGameAction ***)(this_31 + 4);
         if (*(MetaGameAction ***)(this_31 + 8) == ppMVar1) {
@@ -40333,7 +40333,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(1);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(1, *(std::string *)&stack0xffffff6c);
     this_31 = local_60;
     // [seh] local_8 = 0x1d;
     ppMVar1 = *(MetaGameAction ***)(local_60 + 4);
@@ -40449,7 +40449,7 @@ LAB_004722f4:
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff6c,(std::string *)((char *)local_4c + *(int *)pvVar9))
         ;
-        local_50 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(2);
+        local_50 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(2, *(std::string *)&stack0xffffff6c);
         // [seh] local_8 = 0x28;
         ppMVar1 = *(MetaGameAction ***)(this_31 + 4);
         if (*(MetaGameAction ***)(this_31 + 8) == ppMVar1) {
@@ -40490,7 +40490,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(2);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(2, *(std::string *)&stack0xffffff6c);
     // [seh] local_8 = 0x24;
     ppMVar1 = *(MetaGameAction ***)(local_60 + 4);
     if (*(MetaGameAction ***)(local_60 + 8) == ppMVar1) {
@@ -40597,7 +40597,7 @@ LAB_004722f4:
         pbVar5 = ghidra::lib::vector__operator_x5b_x5d(pvVar9,(uint)pMVar7);
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff6c,(std::string *)pbVar5);
-        local_4c = (InputOption *)new ((void *)(pMVar10)) MetaGameAction(3);
+        local_4c = (InputOption *)new ((void *)(pMVar10)) MetaGameAction(3, *(std::string *)&stack0xffffff6c);
         // [seh] local_8 = 0x2f;
         ghidra::lib::vector__push_back((ghidra::vector *)local_60,&local_4c);
         // [seh] local_8 = 0;
@@ -40621,7 +40621,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(3);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(3, *(std::string *)&stack0xffffff6c);
     // [seh] local_8 = 0x2b;
     ppMVar1 = *(MetaGameAction ***)(local_60 + 4);
     if (*(MetaGameAction ***)(local_60 + 8) == ppMVar1) {
@@ -40678,7 +40678,7 @@ LAB_004722f4:
           pbVar5 = ghidra::lib::vector__operator_x5b_x5d(pvVar9,(uint)pMVar7);
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff6c,(std::string *)pbVar5);
-          local_4c = (InputOption *)new ((void *)(pMVar10)) MetaGameAction(9);
+          local_4c = (InputOption *)new ((void *)(pMVar10)) MetaGameAction(9, *(std::string *)&stack0xffffff6c);
           // [seh] local_8 = 0x36;
           ghidra::lib::vector__push_back((ghidra::vector *)local_60,&local_4c);
           // [seh] local_8 = 0;
@@ -40707,7 +40707,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(9);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(9, *(std::string *)&stack0xffffff6c);
     // [seh] local_8 = 0x32;
     ghidra::lib::vector__push_back((ghidra::vector *)local_60,(InputOption **)&local_48);
     // [seh] local_8 = 0;
@@ -40746,7 +40746,7 @@ LAB_004722f4:
           pbVar5 = ghidra::lib::vector__operator_x5b_x5d(pvVar9,(uint)pMVar7);
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff6c,(std::string *)pbVar5);
-          local_4c = (InputOption *)new ((void *)(pMVar10)) MetaGameAction(10);
+          local_4c = (InputOption *)new ((void *)(pMVar10)) MetaGameAction(10, *(std::string *)&stack0xffffff6c);
           // [seh] local_8 = 0x3d;
           ghidra::lib::vector__push_back((ghidra::vector *)local_60,&local_4c);
           // [seh] local_8 = 0;
@@ -40775,7 +40775,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(10);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(10, *(std::string *)&stack0xffffff6c);
     // [seh] local_8 = 0x39;
     ghidra::lib::vector__push_back((ghidra::vector *)local_60,(InputOption **)&local_48);
     // [seh] local_8 = 0;
@@ -40814,7 +40814,7 @@ LAB_004722f4:
           pbVar5 = ghidra::lib::vector__operator_x5b_x5d(pvVar9,(uint)pMVar7);
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff6c,(std::string *)pbVar5);
-          local_4c = (InputOption *)new ((void *)(pMVar10)) MetaGameAction(0xc);
+          local_4c = (InputOption *)new ((void *)(pMVar10)) MetaGameAction(0xc, *(std::string *)&stack0xffffff6c);
           // [seh] local_8 = 0x44;
           ghidra::lib::vector__push_back((ghidra::vector *)local_60,&local_4c);
           // [seh] local_8 = 0;
@@ -40843,7 +40843,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0xc);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0xc, *(std::string *)&stack0xffffff6c);
     // [seh] local_8 = 0x40;
     ghidra::lib::vector__push_back((ghidra::vector *)local_60,(InputOption **)&local_48);
     // [seh] local_8 = 0;
@@ -40882,7 +40882,7 @@ LAB_004722f4:
           pbVar5 = ghidra::lib::vector__operator_x5b_x5d(pvVar9,(uint)pMVar7);
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff6c,(std::string *)pbVar5);
-          local_4c = (InputOption *)new ((void *)(pMVar10)) MetaGameAction(0xb);
+          local_4c = (InputOption *)new ((void *)(pMVar10)) MetaGameAction(0xb, *(std::string *)&stack0xffffff6c);
           // [seh] local_8 = 0x4b;
           ghidra::lib::vector__push_back((ghidra::vector *)local_60,&local_4c);
           // [seh] local_8 = 0;
@@ -40911,7 +40911,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0xb);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar7)) MetaGameAction(0xb, *(std::string *)&stack0xffffff6c);
     // [seh] local_8 = 0x47;
     ghidra::lib::vector__push_back((ghidra::vector *)local_60,(InputOption **)&local_48);
     // [seh] local_8 = 0;
@@ -40935,7 +40935,7 @@ LAB_004722f4:
     pbVar5 = ghidra::lib::map__operator_x5b_x5d(&data,(std::string *)local_2c);
     ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)pbVar5)
     ;
-    local_48 = (MetaGameAction *)new ((void *)(pMVar16)) MetaGameAction(0xd);
+    local_48 = (MetaGameAction *)new ((void *)(pMVar16)) MetaGameAction(0xd, *(std::string *)&stack0xffffff6c);
     // [seh] local_8 = 0x4f;
     ghidra::lib::vector__push_back((ghidra::vector *)local_60,(InputOption **)&local_48);
     // [seh] local_8._0_1_ = 0;
