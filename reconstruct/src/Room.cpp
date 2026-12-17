@@ -21,7 +21,7 @@ bool Room::recheckCharacterRenders()
   if ((*(int *)&this->objectsEnd) - iVar3 >> 2 != 0) {
     do {
       this_00 = *(RoomObject **)(iVar3 + uVar5 * 4);
-      if (*(int *)(this_00 + 0x3c) == 6) {
+      if (*(int *)((char *)this_00 + 0x3c) == 6) {
         bVar1 = (this_00)->spawnPointCheck();
         if (bVar1) {
           (*(RoomObject **)((*(int *)&this->objectsBegin) + uVar5 * 4))->cleanupObject();
@@ -451,7 +451,7 @@ RoomObject * Room::getObjectForScreenID(int param_1)
   if (uVar4 != 0) {
     do {
       pRVar1 = *(RoomObject **)((*(int *)&this->objectsBegin) + uVar3 * 4);
-      iVar2 = *(int *)(pRVar1 + 900);
+      iVar2 = *(int *)((char *)pRVar1 + 900);
       if ((iVar2 != -1) && (iVar2 == param_1)) {
         return pRVar1;
       }
@@ -475,7 +475,7 @@ RoomObject * Room::getObject(int param_1)
   if (uVar3 != 0) {
     do {
       pRVar1 = *(RoomObject **)((*(int *)&this->objectsBegin) + uVar2 * 4);
-      if (*(int *)(pRVar1 + 0x50) == param_1) {
+      if (*(int *)((char *)pRVar1 + 0x50) == param_1) {
         return pRVar1;
       }
       uVar2 = uVar2 + 1;
