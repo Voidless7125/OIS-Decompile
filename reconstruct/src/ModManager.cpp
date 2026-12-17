@@ -2,6 +2,7 @@
 #include "ois/ois.hpp"
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
+#include <map>
 
 
 // Ghidra: void __thiscall ModManager::initialise(ModManager *this)
@@ -92,7 +93,8 @@ LAB_00418614:
           *ppAVar1 = (AnimationFrames *)local_7c;
           (*(int *)&this->modsEnd) = (*(int *)&this->modsEnd) + 4;
         }
-        if (local_7c[0x60] == (Mod)0x0) {
+        // disasm 0x4186c6: cmp byte ptr [eax+0x60], 0 (Mod::enabled byte, cf. GameLogic.cpp:601)
+        if (*(char *)((char *)local_7c + 0x60) == '\0') {
           uStack_ac = 0x4188a2;
           debugPrint("GAME","MOD: %s %s (disabled)");
         }
@@ -348,7 +350,15 @@ LAB_00418a1f:
     *local_80 = (word)0x0;
     local_75 = 1;
     ghidra::str::ctor((std::string *)&uStack_c0,(std::string *)&local_44);
-    loadMapFromFile();
+    // [local workaround] free_functions.hpp declares Ghidra's prototype void loadMapFromFile(void*),
+    // but PDB ?loadMapFromFile@@YA?AV?$map@...@@V?$basic_string...@@_N@Z = std::map<std::string,
+    // std::string> loadMapFromFile(std::string, bool).  Call-site disasm 0x418b65-0x418bc3: 24-byte
+    // string temp at esp (copy-ctor 0x402720 from [ebp-0x40] == &uStack_c0), dl=1 (bool), result map
+    // in [ebp-0x84] == local_88; add esp,0x18.  Shared request filed; call through a matching
+    // function-pointer cast into the Ghidra map object for now.
+    *(std::map<std::string, std::string> *)local_88
+        = ((std::map<std::string, std::string> (*)(std::string, bool))loadMapFromFile)
+              (*(std::string *)&uStack_c0, true);
     // [seh] local_8._0_1_ = 5;
     local_1c = 0;
     local_18 = 0xf;
