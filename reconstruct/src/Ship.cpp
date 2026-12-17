@@ -848,7 +848,7 @@ void Ship::initialiseBehaviour(CraftPurpose param_1, int param_2, int param_3)
 void Ship::log(std::string hg_pdb_p0, ...)
 
 {
-  int param_2 = (int)&hg_pdb_p0;  // [pdb-shim] receiver not in static signature
+  int param_2 = (int)&hg_pdb_p0;  // receiver lost: log() is declared static in header but binary passes Ship* on stack
   char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
