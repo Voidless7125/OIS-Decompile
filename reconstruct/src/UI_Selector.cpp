@@ -320,7 +320,7 @@ void UI_Selector::mouseUp(Vec2 hg_pdb_p0)
     SVar5 = 9;
   }
   iVar6 = -1;
-  pSVar4 = *(Ship **)(g_gameData + 0xd0);
+  pSVar4 = *(Ship **)((char *)g_gameData + 0xd0);
   this_00 = ghidra::any_singleton();
   (this_00)->playSound(pSVar4, SVar5, iVar6);
 LAB_00584f74:
