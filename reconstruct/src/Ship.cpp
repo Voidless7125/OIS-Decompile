@@ -3638,7 +3638,7 @@ LAB_0050ec75:
                       // [seh] local_8._0_1_ = 0x23;
                       pFVar8 = ghidra::any_singleton();
                       // [seh] local_8._0_1_ = 0x21;
-                      bVar20 = (pFVar8)->flagSet(std::string());
+                      bVar20 = (pFVar8)->flagSet(*(std::string *)(&stack0xfffffee0));
                       if (!bVar20) {
                         local_58 = (undefined1 *)&stack0xfffffedc;
                         local_6c = (Ship *)&stack0xfffffedc;
@@ -3692,7 +3692,7 @@ LAB_0050ec75:
                         // [seh] local_8._0_1_ = 0x2a;
                         pFVar8 = ghidra::any_singleton();
                         // [seh] local_8._0_1_ = 0x28;
-                        bVar20 = (pFVar8)->flagSet(std::string());
+                        bVar20 = (pFVar8)->flagSet(*(std::string *)(&stack0xfffffee0));
                         if (!bVar20) {
                           local_58 = (undefined1 *)&stack0xfffffedc;
                           local_a0 = (undefined1 *)&stack0xfffffedc;
