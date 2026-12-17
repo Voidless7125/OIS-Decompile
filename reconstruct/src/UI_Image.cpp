@@ -285,7 +285,7 @@ LAB_0056e45d:
           ghidra::str::ctor(abStack_78,(std::string *)&this->imageName);
           splitStringBy(*(std::string *)(abStack_78), '.');
           // [seh] local_8 = 0;
-          piVar5 = local_50[0] + 6;
+          piVar5 = (int *)(local_50[0] + 6);
           if (0xf < (uint)local_50[0][0xb]) {
             piVar5 = (int *)*piVar5;
           }
