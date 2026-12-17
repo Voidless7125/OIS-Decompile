@@ -28,7 +28,7 @@ Beacon::Beacon(void * param_2)
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   // [vtable] *(undefined ***)this = vftable;
   s_beaconID = s_beaconID + 1;
-  strUsingArgs((char *)((char *)this + 0xf0),"%d",iVar1,uVar2);
+  strUsingArgs((char *)&this->id,"%d",iVar1,uVar2);
   if (0xf < in_stack_00000018) {
     pnVar4 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar3 = param_2;
