@@ -20,9 +20,8 @@ InputCommand::~InputCommand()
   // [seh] local_8 = 0;
   pIVar1 = (*(InputCommand **)&this->functionImpl);
   if (pIVar1 != (InputCommand *)0x0) {
-    (**(code **)(*(int *)pIVar1 + 0x10))
-              // [cookie] (pIVar1 != this + 8,___security_cookie ^ (uint)&stack0xfffffffc);
-    (*(undefined4 *)&this->functionImpl) = 0;
+    (**(code **)(*(int *)pIVar1 + 0x10))(pIVar1 != (InputCommand *)((char *)this + 8));
+    *(undefined4 *)&this->functionImpl = 0;
   }
   // [seh] ExceptionList = local_10;
   return;

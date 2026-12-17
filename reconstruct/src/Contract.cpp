@@ -162,7 +162,7 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
     if ((in_stack_0000000c != '\0') && (*(int *)((char *)pSVar4 + 0x24) != *(int *)((char *)g_gameData + 0xd8))) {
       pbVar5 = (std::string *)strUsingArgs((char *)local_6c);
       local_14 = 4;
-      ghidra::str::append((std::string *)&local_54,pbVar5);
+      ghidra::str::append((std::string *)&local_54,*pbVar5);
       local_14 = 2;
 LAB_00482c64:
       if (0xf < local_58) {
@@ -208,7 +208,7 @@ LAB_00482f01:
         else {
           pbVar5 = (std::string *)strUsingArgs((char *)local_3c);
           local_14 = 6;
-          ghidra::str::append((std::string *)&local_54,pbVar5);
+          ghidra::str::append((std::string *)&local_54,*pbVar5);
           local_14 = 5;
           if (0xf < local_28) {
             pnVar9 = (nothrow_t *)(local_28 + 1);
@@ -231,7 +231,7 @@ LAB_00482f01:
         {
           pbVar5 = (std::string *)strUsingArgs((char *)local_3c);
           local_14 = 7;
-          ghidra::str::append((std::string *)&local_54,pbVar5);
+          ghidra::str::append((std::string *)&local_54,*pbVar5);
           local_14 = 5;
           if (0xf < local_28) {
             pnVar9 = (nothrow_t *)(local_28 + 1);
@@ -276,7 +276,7 @@ LAB_00482f01:
         if (pSVar4 != ShipData::currentlyBoardedShip) {
           pbVar5 = (std::string *)strUsingArgs((char *)local_6c);
           local_14 = 9;
-          ghidra::str::append((std::string *)&local_54,pbVar5);
+          ghidra::str::append((std::string *)&local_54,*pbVar5);
           local_14 = 8;
           goto LAB_00482c64;
         }
@@ -874,7 +874,7 @@ void Contract::performContractCompletion()
       *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
     local_14 = 0xffffffff;
-    local_58 = (ghidra::Singleton<void>::instance)->getFactionForID();
+    local_58 = ((FictionData *)ghidra::Singleton<void>::instance)->getFactionForID(*(std::string *)(&stack0xffffff74));
     (local_58)->modifyState(*(int *)((*(int *)&this->contractClass) + 0x60));
     iVar8 = (*(int *)&this->contractClass);
   }
@@ -1093,7 +1093,7 @@ void Contract::performContractFailure()
       *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
     // [seh] local_8 = 0xffffffff;
-    this_02 = (ghidra::Singleton<void>::instance)->getFactionForID();
+    this_02 = ((FictionData *)ghidra::Singleton<void>::instance)->getFactionForID(*(std::string *)(&local_44));
     (this_02)->modifyState(-*(int *)((*(int *)&this->contractClass) + 100));
   }
   ghidra::str::ctor((std::string *)&local_44,(std::string *)&this->originRego);

@@ -75,8 +75,8 @@ void Screen_TradeTerminal::configure()
   // [seh] local_8._0_1_ = 2;
   (**(code **)(*(*(int **)&this->textField) + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  pCVar6 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
-  pCVar7 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
+  pCVar6 = (Command *)(int)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
+  pCVar7 = (Command *)(int)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
   (**(code **)(*(*(int **)&this->textField) + 0x48))();
   ((*(Ref **)&this->textField))->retain();
   iVar3 = (**(code **)(*(*(int **)&this->textField) + 0xb0))();
@@ -1282,7 +1282,7 @@ void Screen_TradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_p
       *(TextEngine **)(iVar9 + 0x1c) = this_01;
       *(undefined4 *)(iVar9 + 4) = 1;
       pTVar15 = this->textEngine;
-      SVar14 = 0;
+      *(int *)&SVar14 = 0;
       pTVar6 = ghidra::any_singleton();
       bVar2 = (pTVar6)->currentPurchaseValid(SVar14, pTVar15);
       pGVar12 = g_gameData;
@@ -1403,7 +1403,7 @@ LAB_0054e9bc:
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
   }
   uStack_28 = 0x54e9d8;
-  (ghidra::Singleton<void>::instance)->performTrade(0, this->textEngine);
+  ((TradeEngine *)ghidra::Singleton<void>::instance)->performTrade(0, this->textEngine);
   this->transactionGood = 0xffffffff;
 LAB_0054e9df:
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
@@ -1709,7 +1709,7 @@ void Screen_TradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string> hg_
           *(int *)(iVar2 + 0x1c) = iVar5;
           *(undefined4 *)(iVar2 + 4) = 2;
           pTVar10 = this->textEngine;
-          SVar9 = 0;
+          *(int *)&SVar9 = 0;
           pTVar6 = ghidra::any_singleton();
           bVar3 = (pTVar6)->currentSaleValid(SVar9, pTVar10);
           if (bVar3) {
@@ -1767,6 +1767,7 @@ void Screen_TradeTerminal::cmd_Cargo(char param_1)
   nothrow_t *pnVar5;
   int iVar6;
   CargoHold *pCVar7;
+  std::string podResult;
   GoodContainmentOption GVar8;
   void *local_44 [4];
   undefined4 local_34;
@@ -1821,7 +1822,8 @@ void Screen_TradeTerminal::cmd_Cargo(char param_1)
           }
           else {
             ((GameData *)this_00)->getGood(*(int *)(iVar1 + 4));
-            pTVar3 = (TextEngine *)(this_00)->describePod((int)local_2c, SUB41(iVar6,0));
+            podResult = (this_00->*(std::string (CargoHold::*)(int, bool))&CargoHold::describePod)((int)local_2c, SUB41(iVar6,0));
+            pTVar3 = (TextEngine *)&podResult;
             // [seh] local_8._0_1_ = 1;
             if (0xf < *(uint *)((char *)pTVar3 + 0x14)) {
               pTVar3 = *(TextEngine **)pTVar3;
@@ -1856,7 +1858,7 @@ LAB_0054f40a:
       (this->textEngine)->addLine(*(std::string *)(&stack0xffffff88));
     }
     (this->textEngine)->addBlankLine();
-    GVar8 = 1;
+    *(int *)&GVar8 = 1;
     do {
       (this_00)->amountHeld(GVar8);
       iVar6 = (this_00)->amountCanHold(GVar8);
@@ -1865,8 +1867,8 @@ LAB_0054f40a:
         pTVar3 = (TextEngine *)0x38;
       }
       (pTVar3)->addLinef((*(char **)&this->textEngine));
-      GVar8 = GVar8 + 1;
-    } while ((int)GVar8 < 3);
+      *(int *)&GVar8 = *(int *)&GVar8 + 1;
+    } while (*(int *)&GVar8 < 3);
   }
   else {
     ghidra::str::assign

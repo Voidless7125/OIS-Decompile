@@ -120,7 +120,7 @@ bool SensorManager::keyPressed(KeyCode param_1)
   double in_stack_ffffffc4;
   double in_stack_ffffffcc;
   
-  if (((param_1 == 0x1c) || (param_1 == 0x25)) || (param_1 == 0x92)) {
+  if ((((int)param_1 == 0x1c) || ((int)param_1 == 0x25)) || ((int)param_1 == 0x92)) {
     this_00 = *(Ship **)((char *)g_gameData + 0xd0);
     if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
@@ -134,9 +134,9 @@ bool SensorManager::keyPressed(KeyCode param_1)
     (this_00)->selectPrevValidSensorObject();
     return true;
   }
-  if (((param_1 != 0x1d) && (param_1 != 0x2b)) && (param_1 != 0x8e)) {
-    if (((param_1 != 0x1a) && (param_1 != 0x27)) && (param_1 != 0x7c)) {
-      if (((param_1 != 0x1b) && (param_1 != 0x29)) && (param_1 != 0x7f)) {
+  if ((((int)param_1 != 0x1d) && ((int)param_1 != 0x2b)) && ((int)param_1 != 0x8e)) {
+    if ((((int)param_1 != 0x1a) && ((int)param_1 != 0x27)) && ((int)param_1 != 0x7c)) {
+      if ((((int)param_1 != 0x1b) && ((int)param_1 != 0x29)) && ((int)param_1 != 0x7f)) {
         return false;
       }
       right(*(Ship **)((char *)g_gameData + 0xd0));

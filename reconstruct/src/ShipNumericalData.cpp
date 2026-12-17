@@ -13,192 +13,192 @@ void ShipNumericalData::getDataFunction(ShipDataType param_1)
   
   switch(in_EDX) {
   default:
-    in_ECX[1] = returnNothing;
+    in_ECX[1] = (undefined4)(uintptr_t)returnNothing;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 1:
-    in_ECX[1] = getPowerLevel;
+    in_ECX[1] = (undefined4)(uintptr_t)getPowerLevel;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 2:
-    in_ECX[1] = getPowerLevelPercent;
+    in_ECX[1] = (undefined4)(uintptr_t)getPowerLevelPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 3:
-    in_ECX[1] = getPowerFlow;
+    in_ECX[1] = (undefined4)(uintptr_t)getPowerFlow;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 4:
-    in_ECX[1] = getPowerFlowPercent;
+    in_ECX[1] = (undefined4)(uintptr_t)getPowerFlowPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 5:
-    in_ECX[1] = getPowerGeneration;
+    in_ECX[1] = (undefined4)(uintptr_t)getPowerGeneration;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 6:
-    in_ECX[1] = getPowerGenerationPercent;
+    in_ECX[1] = (undefined4)(uintptr_t)getPowerGenerationPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 7:
-    in_ECX[1] = getPowerDrain;
+    in_ECX[1] = (undefined4)(uintptr_t)getPowerDrain;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 8:
-    in_ECX[1] = getPowerDrainPercent;
+    in_ECX[1] = (undefined4)(uintptr_t)getPowerDrainPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 9:
-    in_ECX[1] = getDesiredDirection;
+    in_ECX[1] = (undefined4)(uintptr_t)getDesiredDirection;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 10:
-    in_ECX[1] = getMotionAngle;
+    in_ECX[1] = (undefined4)(uintptr_t)getMotionAngle;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xb:
-    in_ECX[1] = getDirection;
+    in_ECX[1] = (undefined4)(uintptr_t)getDirection;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xc:
-    in_ECX[1] = getCurrentSpeed;
+    in_ECX[1] = (undefined4)(uintptr_t)getCurrentSpeed;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xd:
-    in_ECX[1] = getCurrentSpeedPercent;
+    in_ECX[1] = (undefined4)(uintptr_t)getCurrentSpeedPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xe:
-    in_ECX[1] = getExteriorPressure;
+    in_ECX[1] = (undefined4)(uintptr_t)getExteriorPressure;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xf:
-    in_ECX[1] = getInteriorPressure;
+    in_ECX[1] = (undefined4)(uintptr_t)getInteriorPressure;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x10:
-    in_ECX[1] = getAirlockPressure;
+    in_ECX[1] = (undefined4)(uintptr_t)getAirlockPressure;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x11:
-    in_ECX[1] = getTemperature;
+    in_ECX[1] = (undefined4)(uintptr_t)getTemperature;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x12:
-    in_ECX[1] = getCurrentDistanceToNavObject;
+    in_ECX[1] = (undefined4)(uintptr_t)getCurrentDistanceToNavObject;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x13:
-    in_ECX[1] = getCurrentBearingToNavObject;
+    in_ECX[1] = (undefined4)(uintptr_t)getCurrentBearingToNavObject;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x14:
-    in_ECX[1] = getNebulaDensity;
+    in_ECX[1] = (undefined4)(uintptr_t)getNebulaDensity;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x15:
-    in_ECX[1] = getNebulaDensity;
+    in_ECX[1] = (undefined4)(uintptr_t)getNebulaDensity;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x16:
-    in_ECX[1] = getTubeSelected;
+    in_ECX[1] = (undefined4)(uintptr_t)getTubeSelected;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x17:
-    in_ECX[1] = getAmountOwedToDockedStation;
+    in_ECX[1] = (undefined4)(uintptr_t)getAmountOwedToDockedStation;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x18:
-    in_ECX[1] = getAmountOwedToCommsStation;
+    in_ECX[1] = (undefined4)(uintptr_t)getAmountOwedToCommsStation;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x1a:
-    in_ECX[1] = getCurrentTubeSpinUpPercent;
+    in_ECX[1] = (undefined4)(uintptr_t)getCurrentTubeSpinUpPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x1b:
-    in_ECX[1] = getTubeSpinUpPercent;
+    in_ECX[1] = (undefined4)(uintptr_t)getTubeSpinUpPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x1c:
-    in_ECX[1] = getEngCurrentRepairPercent;
+    in_ECX[1] = (undefined4)(uintptr_t)getEngCurrentRepairPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x1d:
-    in_ECX[1] = getJumpSolution;
+    in_ECX[1] = (undefined4)(uintptr_t)getJumpSolution;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x1e:
-    in_ECX[1] = getMainDrivePowerLevel;
+    in_ECX[1] = (undefined4)(uintptr_t)getMainDrivePowerLevel;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x1f:
-    in_ECX[1] = getHullHeatTemperature;
+    in_ECX[1] = (undefined4)(uintptr_t)getHullHeatTemperature;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x20:
-    in_ECX[1] = getSolarRadiationPercent;
+    in_ECX[1] = (undefined4)(uintptr_t)getSolarRadiationPercent;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x21:
-    in_ECX[1] = getGrappleArmPercentage;
+    in_ECX[1] = (undefined4)(uintptr_t)getGrappleArmPercentage;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x22:
-    in_ECX[1] = getHackPercentage;
+    in_ECX[1] = (undefined4)(uintptr_t)getHackPercentage;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x23:
-    in_ECX[1] = getPendingEmails;
+    in_ECX[1] = (undefined4)(uintptr_t)getPendingEmails;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x24:
-    in_ECX[1] = getUnreadEmails;
+    in_ECX[1] = (undefined4)(uintptr_t)getUnreadEmails;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x25:
-    in_ECX[1] = getReadEmails;
+    in_ECX[1] = (undefined4)(uintptr_t)getReadEmails;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x26:
-    in_ECX[1] = getPlayerCredits;
+    in_ECX[1] = (undefined4)(uintptr_t)getPlayerCredits;
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
@@ -539,7 +539,7 @@ double ShipNumericalData::getCurrentDistanceToNavObject(Ship * param_1, int para
       // [seh] ExceptionList = &local_10;
       local_14 = fVar2;
       // [cookie] fastDistance((Vec2 *)(___security_cookie ^ (uint)&stack0xfffffffc),
-                   (Vec2 *)(float)((double)*(float *)(iVar1 + 0x104) + *(double *)(iVar1 + 0x10)));
+      //              (Vec2 *)(float)((double)*(float *)(iVar1 + 0x104) + *(double *)(iVar1 + 0x10)));
       // [seh] ExceptionList = local_10;
       return (double)fVar2;
     }
@@ -548,7 +548,7 @@ double ShipNumericalData::getCurrentDistanceToNavObject(Ship * param_1, int para
       // [seh] local_8 = 4;
       // [seh] ExceptionList = &local_10;
       // [cookie] fastDistance((Vec2 *)(___security_cookie ^ (uint)&stack0xfffffffc),
-                   (Vec2 *)(float)*(double *)((char *)param_1 + 0x28));
+      //              (Vec2 *)(float)*(double *)((char *)param_1 + 0x28));
       // [seh] ExceptionList = local_10;
       return (double)fVar2;
     }

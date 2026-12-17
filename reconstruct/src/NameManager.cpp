@@ -943,7 +943,7 @@ void NameManager::addRego(std::string hg_pdb_p0)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_34,(std::string *)&param_2);
-  bVar1 = regoExists(this);
+  bVar1 = regoExists(*(std::string *)abStack_34);
   if (!bVar1) {
     this_00 = (*(std::string **)((char *)&this->regos + 0x4));
     if ((*(std::string **)((char *)&this->regos + 0x8)) == this_00) {
@@ -1043,7 +1043,7 @@ void NameManager::generateGeneralRego()
       operator_delete(pvVar6,pnVar7);
     }
     ghidra::str::ctor(abStack_74,(std::string *)in_stack_00000004);
-    bVar4 = regoExists(this);
+    bVar4 = regoExists(*(std::string *)abStack_74);
   } while (bVar4);
   ghidra::str::ctor(abStack_74,(std::string *)in_stack_00000004);
   addRego(*(std::string *)(abStack_74));
@@ -1105,17 +1105,17 @@ std::string * NameManager::getLocationForRego(std::string hg_pdb_p0)
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   iVar8 = 0;
 LAB_004a6254:
-  pcVar7 = (&PTR_s_SL_005dfba0)[iVar8];
+  pcVar7 = ((char **)&PTR_s_SL_005dfba0)[iVar8];
   pcVar6 = pcVar7 + 1;
   do {
     cVar1 = *pcVar7;
     pcVar7 = pcVar7 + 1;
   } while (cVar1 != '\0');
-  bVar3 = ghidra::lib::_Traits_equal_t
-                    ((&PTR_s_SL_005dfba0)[iVar8],(int)pcVar7 - (int)pcVar6,pcVar4,unaff_EDI);
+  bVar3 = ghidra::lib::_Traits_equal___x28_x29
+                    (((char **)&PTR_s_SL_005dfba0)[iVar8],(int)pcVar7 - (int)pcVar6,pcVar4,unaff_EDI);
   uVar5 = local_18;
   if (!bVar3) goto code_r0x004a628e;
-  pcVar4 = (&PTR_s_Ulence_Federation_005dfb88)[iVar8];
+  pcVar4 = (char *)(&PTR_s_Ulence_Federation_005dfb88)[iVar8];
   *(undefined4 *)(param_2 + 0x10) = 0;
   *(undefined4 *)(param_2 + 0x14) = 0xf;
   *param_2 = (std::string)0x0;
@@ -1255,7 +1255,7 @@ void NameManager::generatePoliceRego()
       operator_delete(pvVar6,pnVar7);
     }
     ghidra::str::ctor(abStack_74,(std::string *)in_stack_00000004);
-    bVar4 = regoExists(this);
+    bVar4 = regoExists(*(std::string *)abStack_74);
   } while (bVar4);
   ghidra::str::ctor(abStack_74,(std::string *)in_stack_00000004);
   addRego(*(std::string *)(abStack_74));
@@ -1266,7 +1266,7 @@ void NameManager::generatePoliceRego()
 
 
 // Ghidra: bool __thiscall NameManager::regoExists(NameManager *this,char *param_2)
-bool NameManager::regoExists(char * param_2)
+bool NameManager::regoExists(std::string param_2)
 
 {
   uint uVar1;
@@ -1281,16 +1281,13 @@ bool NameManager::regoExists(char * param_2)
   uint in_stack_00000018;
   bool local_5;
   
-  pcVar2 = param_2;
+  pcVar2 = (char *)param_2.c_str();
   uVar1 = ((*(int *)((char *)&this->regos + 0x4)) - (*(int *)&this->regos)) / 0x18;
   uVar6 = 0;
   if (uVar1 != 0) {
     do {
-      pcVar4 = (char *)&param_2;
-      if (0xf < in_stack_00000018) {
-        pcVar4 = pcVar2;
-      }
-      bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar4,in_stack_00000014,unaff_EDI,unaff_ESI);
+      pcVar4 = (char *)param_2.c_str();
+      bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar4,param_2.size(),unaff_EDI,unaff_ESI);
       if (bVar3) {
         local_5 = true;
         goto LAB_004a65a0;
@@ -1300,18 +1297,5 @@ bool NameManager::regoExists(char * param_2)
   }
   local_5 = false;
 LAB_004a65a0:
-  if (0xf < in_stack_00000018) {
-    pnVar5 = (nothrow_t *)(in_stack_00000018 + 1);
-    pcVar4 = pcVar2;
-    if ((nothrow_t *)0xfff < pnVar5) {
-      pcVar4 = *(char **)(pcVar2 + -4);
-      pnVar5 = (nothrow_t *)(in_stack_00000018 + 0x24);
-      if ((char *)0x1f < pcVar2 + (-4 - (int)pcVar4)) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pcVar4,pnVar5);
-  }
   return local_5;
 }
