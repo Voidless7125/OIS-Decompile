@@ -777,8 +777,10 @@ std::vector<std::string> * NameManager::loadLinesFromFile(std::string hg_pdb_p0)
 }
 
 
-// Ghidra: void __thiscall NameManager::generateBuyableName(NameManager *this)
-void NameManager::generateBuyableName()
+// PDB: ?generateBuyableName@NameManager@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+//    = std::string __thiscall NameManager::generateBuyableName()  (by-value sret return)
+// Decompile C NameManager.c: hidden sret string (Ghidra in_stack_00000004) filled in place.
+std::string NameManager::generateBuyableName()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -797,7 +799,8 @@ void NameManager::generateBuyableName()
   uint uVar11;
   uint unaff_EDI;
   uint uVar12;
-  word *in_stack_00000004;
+  std::string result;
+  word *in_stack_00000004 = (word *)&result;
   char ***local_40;
   undefined4 uStack_3c;
   undefined4 uStack_38;
@@ -919,7 +922,7 @@ LAB_004a5f4f:
       }
       // [seh] ExceptionList = local_1c;
       // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
-      return;
+      return result;
     }
   } while( true );
 }

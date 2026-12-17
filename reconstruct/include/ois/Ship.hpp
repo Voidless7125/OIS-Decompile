@@ -230,7 +230,10 @@ public:
     int getNextSensorID();
     void shipDocking(Ship * param_1);
     bool isJumpGate();
-    Ship(int param_2, int param_3, std::string * param_4);
+    // PDB: ??0Ship@@QAE@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0PAVShipClass@@W4CraftPurpose@ECraftPurpose@@@Z
+    //    = Ship(std::string, std::string, ShipClass *, ECraftPurpose::CraftPurpose)  (MSVC stack order:
+    //      ShipClass*, CraftPurpose first, then the two by-value strings; body mapped to named args below)
+    Ship(std::string param_1, std::string param_2, ShipClass * param_3, CraftPurpose param_4);
     ~Ship();
     void initialiseBehaviour(CraftPurpose param_1, int param_2, int param_3);
     static void log(std::string param_1, ...);

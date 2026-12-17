@@ -6,7 +6,9 @@
 
 class SpaceStation {
 public:
-    SpaceStation(undefined4 param_1, void * param_3);
+    // PDB: ??0SpaceStation@@QAE@PAVShipClass@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+    //    = SpaceStation(ShipClass * param_1, std::string param_2)  (wt-10 M3b2-3)
+    SpaceStation(ShipClass * param_1, std::string param_2);
     void shipUndocking(Ship * param_1);
     void shipDocking(Ship * param_1);
     bool shipHasPaidForUse(std::string param_1);

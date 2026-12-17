@@ -124,8 +124,12 @@ bool Ship::isJumpGate()
 }
 
 
-// Ghidra: Ship * __thiscall Ship::Ship(Ship *this,int param_2,int param_3,basic_string<> *param_4)
-Ship::Ship(int param_2, int param_3, std::string * param_4)
+// PDB: ??0Ship@@QAE@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0PAVShipClass@@W4CraftPurpose@ECraftPurpose@@@Z
+//    = Ship(std::string, std::string, ShipClass *, ECraftPurpose::CraftPurpose)
+// Decompile C Ship.c:251-259: ShipClass* -> shipClass (+0x254), CraftPurpose -> field_0x234;
+// first by-value string -> gameObjectName (+0x08), second -> field_0x238; old param_2/param_3/param_4
+// plus in_stack_* were Ghidra's split of those four args.
+Ship::Ship(std::string param_1, std::string param_2, ShipClass * param_3, CraftPurpose param_4)
 
 {
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -140,11 +144,6 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   int iVar8;
   std::string *pbVar9;
   nothrow_t *pnVar10;
-  uint in_stack_0000001c;
-  uint in_stack_00000020;
-  std::string *in_stack_00000024;
-  uint in_stack_00000034;
-  uint in_stack_00000038;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined1 local_14;
@@ -289,7 +288,7 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   this->vector5End = 0;
   this->vector5Cap = 0;
   this->field_0x235 = (byte)0x1;
-  this->field_0x234 = (param_3 == 0);  // member is a 1-byte bool (Ship.c:252 stores `*(byte *)&param_3 == 0`)
+  this->field_0x234 = (param_4 == 0);  // CraftPurpose enum: Ship.c:252 tests `*(byte *)&param_3 == 0`
   (*(undefined4 *)((char *)&this->field_0x238 + 0x10)) = 0;
   (*(undefined4 *)((char *)&this->field_0x238 + 0x14)) = 0xf;
   (*(char *)&this->field_0x238) = (byte)0x0;  // SSO: empty std::string buffer byte
@@ -297,7 +296,7 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   iVar3 = m_nextIdentifier + 1;
   this->shipID = m_nextIdentifier;
   m_nextIdentifier = iVar3;
-  (*(int *)&this->shipClass) = param_2;
+  (*(int *)&this->shipClass) = (int)param_3;
   (*(undefined4 *)((char *)&this->field_0x258 + 0x10)) = 0;
   (*(undefined4 *)((char *)&this->field_0x258 + 0x14)) = 0xf;
   (*(char *)&this->field_0x258) = (byte)0x0;  // SSO: empty std::string buffer byte
@@ -314,7 +313,7 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   (*(undefined4 *)&this->field_0x2a0) = 0;
   (*(undefined4 *)&this->field_0x2a4) = 0x41b00000;
   (*(undefined4 *)&this->field_0x2a8) = 0;
-  (*(undefined4 *)&this->field_0x2ac) = *(undefined4 *)(param_2 + 0x104);
+  (*(undefined4 *)&this->field_0x2ac) = *(undefined4 *)((char *)param_3 + 0x104);
   this->field_0x2b0 = 0;
   this->field_0x2b4 = 0;
   this->field_0x2b8 = 0;
@@ -363,20 +362,9 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
   this->field_0x37c = 0;
   this->field_0x380 = 0;
   this->field_0x384 = 0;
-  if ((std::string *)&this->gameObjectName != (std::string *)&param_4) {
-    pbVar9 = (std::string *)&param_4;
-    if (0xf < in_stack_00000020) {
-      pbVar9 = param_4;
-    }
-    ghidra::str::assign((std::string *)&this->gameObjectName,(char *)pbVar9,in_stack_0000001c);
-  }
-  if ((std::string *)&this->field_0x238 != (std::string *)&stack0x00000024) {
-    pbVar9 = (std::string *)&stack0x00000024;
-    if (0xf < in_stack_00000038) {
-      pbVar9 = in_stack_00000024;
-    }
-    ghidra::str::assign((std::string *)&this->field_0x238,(char *)pbVar9,in_stack_00000034);
-  }
+  (void)pbVar9;
+  this->gameObjectName = param_1;
+  this->field_0x238 = param_2;
   puVar7 = (undefined4 *)operator_new(0x4c);
   *puVar7 = 0;
   puVar7[1] = 0;
@@ -454,42 +442,13 @@ Ship::Ship(int param_2, int param_3, std::string * param_4)
     ghidra::str::assign
               ((std::string *)&this->className,(char *)pbVar9,*(uint *)(iVar8 + 0xfc));
   }
-  if (param_3 == 0) {
+  if (param_4 == 0) {
     if (((byte *)g_gameLogic)[0x11a] == (byte)0x0) {
       setFullFog();
     }
     else {
       setNoFog();
     }
-  }
-  if (0xf < in_stack_00000020) {
-    pnVar10 = (nothrow_t *)(in_stack_00000020 + 1);
-    pbVar9 = param_4;
-    if ((nothrow_t *)0xfff < pnVar10) {
-      pbVar9 = *(std::string **)(param_4 + -4);
-      pnVar10 = (nothrow_t *)(in_stack_00000020 + 0x24);
-      if ((std::string *)0x1f < param_4 + (-4 - (int)pbVar9)) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pbVar9,pnVar10);
-  }
-  in_stack_0000001c = 0;
-  in_stack_00000020 = 0xf;
-  param_4 = (std::string *)((uint)param_4 & 0xffffff00);
-  if (0xf < in_stack_00000038) {
-    pnVar10 = (nothrow_t *)(in_stack_00000038 + 1);
-    pbVar9 = in_stack_00000024;
-    if ((nothrow_t *)0xfff < pnVar10) {
-      pbVar9 = *(std::string **)(in_stack_00000024 + -4);
-      pnVar10 = (nothrow_t *)(in_stack_00000038 + 0x24);
-      if ((std::string *)0x1f < in_stack_00000024 + (-4 - (int)pbVar9)) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pbVar9,pnVar10);
   }
   // [seh] ExceptionList = local_1c;
   return;
