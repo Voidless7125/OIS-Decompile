@@ -11,4 +11,66 @@ public:
     ModuleConfiguration * getRandomConfigurationOfType(int param_1);
     ShipModuleClass() {}
 
+    // M2 batch 5 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ShipModuleClass.c
+    // (3 definitions, 103 receiver-relative accesses -> 48 distinct offsets) and the ctor
+    // at ShipModuleClass.c:38-98.
+    //
+    // sizeof(ShipModuleClass) == 0x12c -- DataLoader.c:10619 `pSVar5 = operator_new(300);`
+    // immediately before the ctor call at :10689 ShipModuleClass::ShipModuleClass(pSVar5,...).
+    // The ctor writes every field up to +0x128.
+    //
+    // No base class: the ctor has no base ctor call and there is no vftable store (this is a
+    // plain data class; getSlotTypeForModuleType is static).
+    //
+    // Offsets/types/evidence: .agent/shipmoduleclass_offsets.md; every member is asserted in
+    // .agent/check_shipmoduleclass_layout.cpp (offsetof + sizeof).
+    int moduleID;                              // +0x000  sequential module id (DataLoader.c:10669 passes moduleID as first ctor arg); ctor stores param_1  [ShipModuleClass.c:38]
+    int moduleType;                            // +0x004  ModuleType enum; ctor tests 2/9/0xe for the +0x94 flag  [ShipModuleClass.c:39,86-87; TradeLocation.c:2827]
+    std::string name;                          // +0x008  std::string name (first ctor string arg per DataLoader push order)  [ShipModuleClass.c:40]
+    std::string shortName;                     // +0x020  std::string short name (second ctor string arg)  [ShipModuleClass.c:43]
+    std::string manufacturer;                  // +0x038  std::string manufacturer (third ctor string arg)  [ShipModuleClass.c:46]
+    std::string field_0x50;                    // +0x050  std::string, SSO empty in ctor (not a ctor param)  [ShipModuleClass.c:47-49]
+    std::string field_0x68;                    // +0x068  std::string, SSO empty in ctor  [ShipModuleClass.c:50-52]
+    int field_0x80;                            // +0x080  init 1 in ctor
+    int field_0x84;                            // +0x084  init 1 in ctor
+    int field_0x88;                            // +0x088  ctor int arg (in_stack_00000054)  [ShipModuleClass.c:55]
+    int field_0x8c;                            // +0x08c  init 0 in ctor
+    int field_0x90;                            // +0x090  init 0; station module selection requires >= 1  [ShipModuleClass.c:57; TradeLocation.c:2827]
+    bool field_0x94;                           // +0x094  bool: 1 when moduleType is 2/9/0xe else 0  [ShipModuleClass.c:87-92]
+    char pad_0x095[3];                         // +0x095  alignment filler
+    std::string field_0x98;                    // +0x098  std::string, SSO empty in ctor  [ShipModuleClass.c:58-60]
+    int field_0xb0;                            // +0x0b0  init 1 in ctor
+    char pad_0x0b4[8];                         // +0x0b4  no access in this dump (ctor stops at +0xb0, resumes +0xbc)
+    int field_0xbc;                            // +0x0bc  init 0 in ctor
+    int field_0xc0;                            // +0x0c0  init 0 in ctor
+    int field_0xc4;                            // +0x0c4  init 0 in ctor
+    int field_0xc8;                            // +0x0c8  init 0 in ctor (`this + 200`)
+    int field_0xcc;                            // +0x0cc  init 0 in ctor
+    int field_0xd0;                            // +0x0d0  init 0 in ctor
+    int field_0xd4;                            // +0x0d4  init 0 in ctor
+    int componentInterfaceType;                // +0x0d8  component interface type id; init 0, ShipModule ctor reads it (0 = unknown)  [ShipModuleClass.c:66; ShipModule.c:82-86]
+    int field_0xdc;                            // +0x0dc  ctor int arg (in_stack_00000058)  [ShipModuleClass.c:65]
+    int field_0xe0;                            // +0x0e0  ctor int arg (in_stack_0000005c)  [ShipModuleClass.c:67]
+    int field_0xe4;                            // +0x0e4  init 0 in ctor
+    int field_0xe8;                            // +0x0e8  init 0 in ctor
+    int field_0xec;                            // +0x0ec  init 0 in ctor
+    int field_0xf0;                            // +0x0f0  init 0 in ctor
+    int field_0xf4;                            // +0x0f4  init 0 in ctor
+    int field_0xf8;                            // +0x0f8  init 0 in ctor
+    int field_0xfc;                            // +0x0fc  init 0 in ctor
+    bool field_0x100;                          // +0x100  byte, init 0 in ctor
+    char pad_0x101[3];                         // +0x101  alignment filler
+    float field_0x104;                         // +0x104  float; init 0, read as float by Ship::addModulesWithConfig (type 5)  [ShipModuleClass.c:76; Ship.c:2040]
+    int field_0x108;                           // +0x108  init 0 in ctor
+    int field_0x10c;                           // +0x10c  init 0 in ctor
+    int moduleSlotType;                        // +0x110  ModuleSlotType enum (4-byte; placeholder struct is 1 byte) from getSlotTypeForModuleType  [ShipModuleClass.c:94]
+    int field_0x114;                           // +0x114  init 0 in ctor
+    int field_0x118;                           // +0x118  init 0 in ctor
+    int field_0x11c;                           // +0x11c  init 0 in ctor
+    void * moduleConfigsBegin;                 // +0x120  std::vector<ModuleConfiguration*> begin; init 0  [ShipModuleClass.c:82,199-220; Ship.c:2035]
+    void * moduleConfigsEnd;                   // +0x124  std::vector<ModuleConfiguration*> end; count = (end-begin)>>2  [ShipModuleClass.c:83,199]
+    void * moduleConfigsCap;                   // +0x128  std::vector<ModuleConfiguration*> capacity  [ShipModuleClass.c:84; DataLoader.c:10487]
 };
+
+static_assert(sizeof(ShipModuleClass) == 0x12c,
+              "ShipModuleClass layout - see .agent/shipmoduleclass_offsets.md");
