@@ -15,8 +15,8 @@ void Screen_WeaponTerminal::configure()
   int iVar3;
   undefined4 uVar4;
   allocator<Command> *paVar5;
-  Command *pCVar6;
-  Command *pCVar7;
+  float pCVar6;
+  float pCVar7;
   std::string abStack_24c [16];
   undefined4 uStack_23c;
   undefined4 uStack_238;
@@ -64,8 +64,8 @@ void Screen_WeaponTerminal::configure()
   // [seh] local_8._0_1_ = 2;
   (**(code **)(*(*(int **)&this->textField) + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  pCVar6 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
-  pCVar7 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
+  pCVar6 = (float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
+  pCVar7 = (float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
   (**(code **)(*(*(int **)&this->textField) + 0x48))();
   ((*(Ref **)&this->textField))->retain();
   iVar3 = (**(code **)(*(*(int **)&this->textField) + 0xb0))();
@@ -606,7 +606,7 @@ void Screen_WeaponTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg
     (this_00)->addLinef((*(char **)&this->textEngine));
     ppuVar9 = (undefined **)&PTR_s_m10_005e2044;
     do {
-      pcVar2 = *ppuVar9;
+      pcVar2 = (char *)*ppuVar9;
       local_5c = (TextEngine *)((uint)local_5c & 0xffffff00);
       pcVar6 = pcVar2;
       do {
@@ -631,7 +631,7 @@ void Screen_WeaponTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg
           ghidra::str::assign((std::string *)local_2c,"`$",2);
           iVar4 = *(int *)(pWVar3 + 0x194);
         }
-        pcVar2 = (&PTR_s_EXP_005e2054)[iVar4];
+        pcVar2 = (char *)(&PTR_s_EXP_005e2054)[iVar4];
         pcVar6 = pcVar2;
         do {
           cVar1 = *pcVar6;
@@ -776,7 +776,7 @@ void Screen_WeaponTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_
       cmd_Buy(false, std::vector<std::string>());
       goto LAB_005547d7;
     }
-    _param_1 = (int)((WeaponClass *)0x0);
+    _param_1 = (WeaponClass *)0x0;
     ghidra::lib::transform___x28_x29();
     bVar4 = ghidra::lib::_Traits_equal___x28_x29("cm",2,pcVar5,unaff_EDI);
     if (bVar4) {
@@ -809,7 +809,7 @@ LAB_005545fd:
 LAB_005546a4:
       ppuVar10 = (undefined **)&PTR_s_m10_005e2044;
       do {
-        pcVar3 = *ppuVar10;
+        pcVar3 = (char *)*ppuVar10;
         pcVar9 = pcVar3;
         do {
           cVar1 = *pcVar9;
@@ -955,7 +955,7 @@ void Screen_WeaponTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> hg
               iVar5 = *(int *)(pWVar4 + 0x194);
             }
             ghidra::str::append
-                      ((std::string *)local_2c,(&PTR_s_Explosive_005e206c)[iVar5]);
+                      ((std::string *)local_2c,(char *)(&PTR_s_Explosive_005e206c)[iVar5]);
           }
           ghidra::str::assign
                     ((std::string *)&stack0xffffffa8,"`! ** Weapon Details ** ",0x18);
