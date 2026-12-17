@@ -83,7 +83,7 @@ void UI_AdShell::specialDataCheckFunction(float param_1)
   int iVar6;
   int iVar7;
   float fVar8;
-  undefined1 *puVar9;
+  float puVar9;
   
   pGVar1 = g_gameData;
   iVar3 = this->state;
@@ -120,52 +120,52 @@ void UI_AdShell::specialDataCheckFunction(float param_1)
     this->currentAdId = *piVar5;
     (**(code **)(*(int *)this + 0x294))();
     iVar3 = 1;
-    puVar9 = (undefined1 *)0x40400000;
-    (*(undefined4 *)&this->stateTimer) = 0x40400000;
+    puVar9 = 3.0f;
+    this->stateTimer = 3.0f;
     this->state = 1;
   }
   else {
-    puVar9 = (*(undefined1 **)&this->stateTimer);
-    if ((float)puVar9 <= -1.0) goto LAB_005647d0;
+    puVar9 = this->stateTimer;
+    if (puVar9 <= -1.0) goto LAB_005647d0;
   }
-  puVar9 = (undefined1 *)((float)puVar9 - param_1);
-  (*(undefined1 **)&this->stateTimer) = puVar9;
-  if ((float)puVar9 <= 0.0) {
-    (*(undefined1 **)&this->stateTimer) = &DAT_bf800000;
-    puVar9 = &DAT_bf800000;
+  puVar9 = puVar9 - param_1;
+  this->stateTimer = puVar9;
+  if (puVar9 <= 0.0) {
+    this->stateTimer = -1.0f;
+    puVar9 = -1.0f;
   }
 LAB_005647d0:
   if (iVar3 == 1) {
     piVar5 = (*(int **)&this->adSprite);
-    if ((float)puVar9 <= 0.0) {
+    if (puVar9 <= 0.0) {
       this->state = 2;
-      (*(undefined4 *)&this->stateTimer) = 0x41000000;
+      this->stateTimer = 8.0f;
       (**(code **)(*piVar5 + 0x244))(0xff);
       **(undefined1 **)((char *)this + 0x288) = 1;
       return;
     }
-    fVar8 = 1.0 - (float)puVar9 / 3.0;
+    fVar8 = 1.0 - puVar9 / 3.0;
   }
   else {
     if (iVar3 == 2) {
-      if (0.0 < (float)puVar9) {
+      if (0.0 < puVar9) {
         return;
       }
       this->state = 3;
-      (*(undefined4 *)&this->stateTimer) = 0x40400000;
+      this->stateTimer = 3.0f;
       return;
     }
     if (iVar3 != 3) {
       return;
     }
     piVar5 = (*(int **)&this->adSprite);
-    if ((float)puVar9 <= 0.0) {
+    if (puVar9 <= 0.0) {
       this->state = 0;
-      (*(undefined1 **)&this->stateTimer) = &DAT_bf800000;
+      this->stateTimer = -1.0f;
       (**(code **)(*piVar5 + 0x244))(0);
       return;
     }
-    fVar8 = (float)puVar9 / 3.0;
+    fVar8 = puVar9 / 3.0;
   }
   (**(code **)(*piVar5 + 0x244))((int)(fVar8 * 255.0) & 0xff);
   **(undefined1 **)((char *)this + 0x288) = 1;
