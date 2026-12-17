@@ -6,6 +6,77 @@
 
 class UI_Sheet {
 public:
+// M2 rollout #14: real member layout, recovered from Decompile C/ois.exe/game/UI_Sheet.c
+// (10 definitions, 579 receiver-relative accesses on UI_Sheet -> 41 own offsets >= 0x428)
+// plus the allocation in Screen_Custom.c:746 (`local_108 = operator_new(0x4c0);` followed by
+// `UI_Sheet::UI_Sheet(...)` at :748-750) and the deleting dtor at UI_Sheet.c:358
+// (`operator_delete(this,(nothrow_t *)0x4c0)`).
+//
+// sizeof(UI_Sheet) == 0x4c0 (1216) -- 32-bit MSVC: pointers 4 bytes, int 4.  Last ctor store
+// is +0x4bc (field_0x4bc) + 4 = 0x4c0, no tail padding.
+//
+// Base class is ScreenElement (0x428 bytes): the ctor's first call is
+// `ScreenElement::ScreenElement((ScreenElement *)this,param_1,param_2,param_3)` (:84), it then
+// stores its own vtable at +0x000 (:85) and the first own store is +0x428 (:86); the dtor
+// destroys the embedded Widget at +0x290 and cocos2d::Node at +0x000 (:483-485).  0x000..0x428
+// is kept as one pad (flat-header convention: no C++ base class, offsetof works, sizeof is
+// 0x4c0).  Base accesses (< 0x428: vtable slots +0x108/+0x10c/+0x290/+0x294, +0x278
+// ScreenInterface*, +0x284/+0x286 Widget flags, +0x288 dirty byte, +0x2a0/+0x2a4 Widget size,
+// +0x2dc Widget byte, +0x3f0 Widget +0x160 pointer) keep their byte spelling in the .cpp.
+//
+// The class is the multi-column list panel: scroll/cached-count state (+0x428 cachedListCount,
+// +0x42c scrollStart, +0x430..+0x432 scroll-button flags), geometry read from the embedded
+// Widget (+0x434 contentWidth, +0x43c columnCount, +0x440 visibleRows, +0x444 rowHeight),
+// selection cache (+0x44c lastSelectionValue, +0x450 selectionValuePtr), 'titles'/'selecttext'
+// options (+0x454 hasTitles, +0x455 hasSelectText, +0x458 selectText), 'input'/'keymapping'
+// (+0x470 keyMappingInput), and six stride-4 `void *` vector triples (+0x474 int column widths,
+// +0x480 std::string titles, +0x48c 0x60-byte ListData entries, +0x498 UIText labels,
+// +0x4a4 Sprite/Scale9Sprite row strips and buttons, +0x4b0 Scale9Sprite cell backgrounds),
+// plus +0x4bc field_0x4bc (freed in cleanupRender only).
+//
+// Offsets, widths, read/write counts and per-access evidence: .agent/ui_sheet_offsets.md;
+// every member is asserted in .agent/check_ui_sheet_layout.cpp (offsetof + sizeof).
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: cocos2d::Node +0x000, Widget +0x290, own fields to +0x424; ScreenElement.c:96-122)
+    int cachedListCount;                       // +0x428  cached number of list entries: ctor sets -1; render compares it with (list end - begin)/0x60 and, on a mismatch, resets scrollStart to 0 and stores the new count
+    int scrollStart;                           // +0x42c  first list row index currently shown: ctor 0; render computes each row's data index as scrollStart + row - 1 and resets it when the entry count changes; mouseUp adds/subtracts 1 for the scroll arrows and uses it as the selection base; render gates the arrows on scrollStart > 0 and scrollStart + visibleRows < count
+    bool showScrollButtons;                    // +0x430  enables the scroll-arrow buttons: ctor initialises the low byte of an undefined2 store to 1; render draws the up/down Scale9Sprite buttons ('`%c`a1'/'`%c`a2' arrow glyphs) only when it is non-zero; mouseUp takes the pointer-selection path when it is 0 or the pointer is left of contentWidth; never written after the ctor
+    bool hoverUpArrow;                         // +0x431  pointer-hover state of the up-arrow button: mouseMove sets it while the pointer is in the top-right 12px strip; mouseUp scrolls up (scrollStart -= 1) when it is set and clears the word at +0x431; mouseCancel clears it; render picks the highlight colour (0x25 vs 0x37) from it
+    bool hoverDownArrow;                       // +0x432  pointer-hover state of the down-arrow button: mouseMove sets it while the pointer is in the bottom-right 12px strip; mouseUp scrolls down (scrollStart += 1) when it is set; render picks the highlight colour (0x25) from it
+    char pad_0x433[1];                         // +0x433  alignment filler before the int at +0x434
+    int contentWidth;                          // +0x434  usable row width = embedded Widget width (base +0x2a0) - 0xe (14): ctor stores it; column widths are percentages of it; render sizes the row strip sprite to contentWidth / frame width; mouseUp starts the pointer-selection path at contentWidth + 1
+    undefined4 field_0x438;                    // +0x438  ctor-only dword: zeroed at :91 and never read or assigned anywhere else in this dump
+    int columnCount;                           // +0x43c  number of columns: ctor default 1, replaced by atoi("cols" option) when the option string is non-empty and 2 when it is empty; bounds the column-width and per-column sprite loops and the '%c' column-count test in render
+    int visibleRows;                           // +0x440  number of visible rows = embedded Widget height (base +0x2a4) / 0xc, minus 1 when hasSelectText: ctor default 1, recomputed at :313-320; bounds the render row loop, the mouseMove page zones and the mouseUp scroll-arrow tests
+    int rowHeight;                             // +0x444  row pitch in pixels (12): ctor stores 0xc; render offsets each row's y by rowHeight * row and sizes the column background to it; mouseUp derives the clicked row as y / rowHeight
+    undefined2 field_0x448;                    // +0x448  ctor-only word: zeroed at :95 and never read or assigned elsewhere in this dump (two byte flags would fit, but no use proves it)
+    char pad_0x44a[2];                         // +0x44a  alignment filler before the int at +0x44c
+    int lastSelectionValue;                    // +0x44c  cached copy of the currently selected value: ctor stores *selectionValuePtr; specialDataCheckFunction compares it with **selectionValuePtr to detect a change and re-reads it afterwards; render refreshes it at the end
+    int * selectionValuePtr;                   // +0x450  pointer to the selected item's value storage: ctor takes it from the embedded Widget's +0x160 pointer (`*(int **)(this + 0x3f0)`; Widget.hpp field_0x160, the ShipData::getShipCheckDataPointer output); mouseUp writes -1 or the chosen row's value through it; keyUp reads it (-1 means no selection); render compares row values against it
+    bool hasTitles;                            // +0x454  set to 1 when the 'titles' Widget option exists: render uses it to keep row 0 free for the header and skip the title row, mouseUp subtracts 1 from the clicked row
+    bool hasSelectText;                        // +0x455  set to 1 when the 'selecttext' Widget option exists: ctor reduces visibleRows by 1; render draws the selectText line at the top
+    char pad_0x456[2];                         // +0x456  alignment filler before the std::string at +0x458
+    std::string selectText;                    // +0x458  header text shown above the rows in 'selecttext' mode: ctor initialises an empty std::string (first byte 0, size 0 at +0x468, cap 0xf at +0x46c) then copies the 'selecttext' Widget option string (16-byte buffer + size/cap); render passes it to UIText::create; dtor frees the heap buffer when cap > 0xf
+    int keyMappingInput;                       // +0x470  1 when the 'input' Widget option equals "keymapping": keyUp returns true immediately unless it is 1, i.e. only key-mapping sheets handle key presses
+    void * columnWidthsBegin;                  // +0x474  std::vector begin: int column widths in pixels (stride 4); ctor pushes the computed widths (% of contentWidth from the 'widths' option, else contentWidth / columnCount); render adds the entry for each column to the row's x offset
+    void * columnWidthsEnd;                    // +0x478  std::vector end for +0x474: advanced by 4 on each push, compared with the cap at the _Emplace sites
+    void * columnWidthsCap;                    // +0x47c  std::vector capacity for +0x474: compared with end before _Emplace_reallocate
+    void * titleStringsBegin;                  // +0x480  std::vector begin: std::string header labels (element stride 0x18) produced by splitStringBy() on the 'titles' option; render reads the first two entries (begin and begin + 0x18) as the column headers
+    void * titleStringsEnd;                    // +0x484  std::vector end for +0x480: copied with the split vector in the ctor and zeroed with begin/cap; no other write
+    void * titleStringsCap;                    // +0x488  std::vector capacity for +0x480: copied with the split vector in the ctor
+    void * listDataBegin;                      // +0x48c  std::vector begin: ListData entries (element stride 0x60); populated by populateListData, destroyed by the dtor and specialDataCheckFunction with ~ListData() +0x60 steps; render, mouseUp and mouseMove compute the row count and row values from it
+    void * listDataEnd;                        // +0x490  std::vector end for +0x48c: walked by the destroy loops, reset to begin after clearing, used as the upper bound of every (end - begin)/0x60 count
+    void * listDataCap;                        // +0x494  std::vector capacity for +0x48c: used for the dtor's block free size ((cap - begin)/0x60 * 0x60)
+    void * textsBegin;                         // +0x498  std::vector begin: UIText* labels (stride 4); render pushes every UIText::create result here (row labels, '%c' texts, selectText, scroll-arrow glyphs); cleanupRender releases each through vtable +0x138; dtor frees the block
+    void * textsEnd;                           // +0x49c  std::vector end for +0x498: advanced by 4 on each push, compared with the cap at every _Emplace site, walked by cleanupRender
+    void * textsCap;                           // +0x4a0  std::vector capacity for +0x498: compared with end before _Emplace_reallocate and used for the dtor free size
+    void * spritesBegin;                       // +0x4a4  std::vector begin: Sprite*/Scale9Sprite* row and button graphics (stride 4); render pushes the 'white.png' row strip and the 'MenuBorder.png' arrow Scale9Sprites plus the scroll button backgrounds; cleanupRender releases each through vtable +0x138; dtor frees the block
+    void * spritesEnd;                         // +0x4a8  std::vector end for +0x4a4: advanced by 4 on each push, compared with the cap at every _Emplace site, walked by cleanupRender
+    void * spritesCap;                         // +0x4ac  std::vector capacity for +0x4a4: compared with end before _Emplace_reallocate and used for the dtor free size
+    void * cellBackgroundsBegin;               // +0x4b0  std::vector begin: Scale9Sprite* 'MenuBorder.png' column backgrounds (stride 4), one per column per render pass; cleanupRender releases each through vtable +0x138; dtor frees the block
+    void * cellBackgroundsEnd;                 // +0x4b4  std::vector end for +0x4b0: advanced by 4 on each push, compared with the cap at the _Emplace site, walked by cleanupRender
+    void * cellBackgroundsCap;                 // +0x4b8  std::vector capacity for +0x4b0: compared with end before _Emplace_reallocate and used for the dtor free size
+    void * field_0x4bc;                        // +0x4bc  single heap object pointer, ctor 0; cleanupRender releases it through vtable +0x138 and clears it; never assigned anywhere in this dump so the pointee type is unproved
+
     void mouseCancel();
     UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3);
     ~UI_Sheet();
@@ -22,3 +93,4 @@ public:
     UI_Sheet() {}
 
 };
+static_assert(sizeof(UI_Sheet) == 0x4c0, "sizeof(UI_Sheet)");
