@@ -86,8 +86,8 @@ void TabletInterface::render(TabletScreenType param_1)
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
     pSVar8 = *(Ship **)(g_gameData + 0xd0);
   }
-  pSVar7 = pSVar8 + 8;
-  if (0xf < *(uint *)(pSVar8 + 0x1c)) {
+  pSVar7 = (Ship *)((char *)pSVar8 + 8);
+  if (0xf < *(uint *)((char *)pSVar8 + 0x1c)) {
     pSVar7 = *(Ship **)pSVar7;
   }
   pcVar6 = (char *)strUsingArgs((char *)local_2c,"`3    on: `!%s\n",pSVar7);
