@@ -346,11 +346,12 @@ class type_info;
 // Types referenced by Ghidra prototypes that are neither game classes nor cocos2d types.
 // Forward-declared as structs; define them properly when their layout is known.
 struct Alignment { unsigned char _unknown_layout; };
-// Ghidra partial-write aliases (M-byte piece at byte offset N) on the recovered layout.
-struct AnimationFrames { union { unsigned char _unknown_layout;
-    undefined1 _0_1_; undefined2 _0_2_; undefined3 _0_3_; undefined4 _0_4_;
-    struct { undefined1 _pad1[1]; undefined3 _1_3_; };
-}; };
+// Ghidra placeholder for an unrecovered type; in the decompiled code it is
+// used as a raw byte pointer/element (DataLoader.c: operator_new(0xf0) cast to
+// AnimationFrames*, pointer arithmetic local_c4 + 0x14, local_c4[0x34] stores,
+// tolower((char)local_84[i])).  Keep it byte-sized so casts from int and byte
+// assignments are legal, matching the original empty placeholder's size.
+typedef unsigned char AnimationFrames;
 struct AnimationSet { unsigned char _unknown_layout; };
 struct CallstackEntry { unsigned char _unknown_layout; };
 struct CallstackEntryType { unsigned char _unknown_layout; };
