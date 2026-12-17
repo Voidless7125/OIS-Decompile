@@ -156,9 +156,9 @@ void TextField::setText(undefined4 param_1, int param_2, undefined4 * param_4)
         if (0xf < in_stack_00000020) {
           puVar2 = param_4;
         }
-        this[(iVar6 + param_2 * 0x50) * 7 + 0x719c] = *(TextField *)((int)puVar2 + local_1c);
-        *(undefined2 *)(this + (iVar5 + 0x103c + param_2 * 0x50) * 7) = uVar7;
-        (this + (iVar5 + 0x103c + param_2 * 0x50) * 7)[2] = TVar4;
+        *(TextField *)((char *)this + (iVar6 + param_2 * 0x50) * 7 + 0x719c) = *(TextField *)((int)puVar2 + local_1c);
+        *(undefined2 *)((char *)this + (iVar5 + 0x103c + param_2 * 0x50) * 7) = uVar7;
+        *(TextField *)((char *)this + (iVar5 + 0x103c + param_2 * 0x50) * 7 + 2) = TVar4;
       }
       local_1c = local_1c + 1;
       iVar5 = iVar6;
@@ -258,16 +258,16 @@ void TextField::update()
         iVar7 = local_34;
         TVar1 = *pTVar20;
         if ((TVar1 == (byte)0x0) || (TVar1 == (byte)0x20)) {
-          if (*(int **)(this + (local_30 + local_34) * 4) != (int *)0x0) {
-            (**(code **)(**(int **)(this + (local_30 + local_34) * 4) + 0x138))(1,uVar5);
-            *(undefined4 *)(this + (local_30 + iVar7) * 4) = 0;
+          if (*(int **)((char *)this + (local_30 + local_34) * 4) != (int *)0x0) {
+            (**(code **)(**(int **)((char *)this + (local_30 + local_34) * 4) + 0x138))(1,uVar5);
+            *(undefined4 *)((char *)this + (local_30 + iVar7) * 4) = 0;
           }
         }
         else if (TVar1 != *(TextField *)((char *)pTVar20 - 28000)) {
           iVar21 = local_34 + local_30;
-          if (*(int **)(this + iVar21 * 4) != (int *)0x0) {
-            (**(code **)(**(int **)(this + iVar21 * 4) + 0x138))(1);
-            *(undefined4 *)(this + iVar21 * 4) = 0;
+          if (*(int **)((char *)this + iVar21 * 4) != (int *)0x0) {
+            (**(code **)(**(int **)((char *)this + iVar21 * 4) + 0x138))(1);
+            *(undefined4 *)((char *)this + iVar21 * 4) = 0;
           }
           local_1c = (int *)0x0;
           local_18 = 0xf;
@@ -299,7 +299,7 @@ void TextField::update()
             pSVar6 = cocos2d::Sprite::create((std::string *)local_2c);
           }
           // [seh] local_8 = 0xffffffff;
-          *(Sprite **)(this + iVar21 * 4) = pSVar6;
+          *(Sprite **)((char *)this + iVar21 * 4) = pSVar6;
           if (0xf < local_18) {
             pnVar19 = (nothrow_t *)(local_18 + 1);
             pvVar17 = local_2c[0];
@@ -315,13 +315,13 @@ void TextField::update()
           // [seh] local_8 = 2;
           (**(code **)(**(int **)local_48 + 0xa0))(&local_58);
           // [seh] local_8 = 0xffffffff;
-          (**(code **)(**(int **)(this + iVar21 * 4) + 0x25c))((char *)pTVar20 + 1);
+          (**(code **)(**(int **)((char *)this + iVar21 * 4) + 0x25c))((char *)pTVar20 + 1);
           iVar7 = (**(code **)(*(int *)this + 0xb0))();
           local_60 = (float)(int)((float)local_3c + this->textOffsetX);
           local_5c = (float)(int)(this->textOffsetY +
                                  ((*(float *)(iVar7 + 4) - (float)local_44) - (float)local_40));
           // [seh] local_8 = 3;
-          (**(code **)(**(int **)(this + iVar21 * 4) + 0x4c))(&local_60);
+          (**(code **)(**(int **)((char *)this + iVar21 * 4) + 0x4c))(&local_60);
           // [seh] local_8 = 0xffffffff;
           if (OISConfiguration::alernateTextRendering == false) {
             iVar7 = *(*(int **)&this->batchNode);
@@ -329,7 +329,7 @@ void TextField::update()
           else {
             iVar7 = *(int *)this;
           }
-          (**(code **)(iVar7 + 0x10c))(*(undefined4 *)(this + iVar21 * 4));
+          (**(code **)(iVar7 + 0x10c))(*(undefined4 *)((char *)this + iVar21 * 4));
           iVar7 = local_34;
           if (*pTVar20 == (byte)0x3) {
             uVar22 = 0;
@@ -339,7 +339,7 @@ void TextField::update()
             pFVar11 = cocos2d::FadeIn::create(0.01);
             pSVar12 = cocos2d::Sequence::create
                                 ((FiniteTimeAction *)pFVar11,pDVar10,pFVar9,pDVar8,uVar22);
-            iVar7 = **(int **)(this + iVar21 * 4);
+            iVar7 = **(int **)((char *)this + iVar21 * 4);
             pRVar13 = cocos2d::RepeatForever::create((ActionInterval *)pSVar12);
             (**(code **)(iVar7 + 0x1d0))(pRVar13);
             iVar7 = local_34;
@@ -348,13 +348,13 @@ void TextField::update()
         pCVar14 = (Color3B *)new (local_73) cocos2d::Color3B('\0','\0','\0');
         bVar4 = ((Color3B *)((char *)pTVar20 + 4))->operator==(pCVar14);
         if (bVar4) {
-          if (*(int **)(this + (local_30 + iVar7) * 4 + -16000) != (int *)0x0) {
-            (**(code **)(**(int **)(this + (local_30 + iVar7) * 4 + -16000) + 0xb4))(0);
+          if (*(int **)((char *)this + (local_30 + iVar7) * 4 + -16000) != (int *)0x0) {
+            (**(code **)(**(int **)((char *)this + (local_30 + iVar7) * 4 + -16000) + 0xb4))(0);
           }
         }
         else {
           iVar7 = iVar7 + local_30;
-          piVar18 = *(int **)(this + iVar7 * 4 + -16000);
+          piVar18 = *(int **)((char *)this + iVar7 * 4 + -16000);
           if (piVar18 == (int *)0x0) {
             local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
             local_18 = 0xf;
@@ -363,7 +363,7 @@ void TextField::update()
             // [seh] local_8 = 4;
             pSVar6 = cocos2d::Sprite::create((std::string *)local_2c);
             // [seh] local_8 = 0xffffffff;
-            *(Sprite **)(this + iVar7 * 4 + -16000) = pSVar6;
+            *(Sprite **)((char *)this + iVar7 * 4 + -16000) = pSVar6;
             if (0xf < local_18) {
               pnVar19 = (nothrow_t *)(local_18 + 1);
               pvVar17 = local_2c[0];
@@ -379,30 +379,30 @@ LAB_00561f7c:
               }
               operator_delete(pvVar17,pnVar19);
             }
-            iVar7 = **(int **)(this + iVar7 * 4 + -16000);
+            iVar7 = **(int **)((char *)this + iVar7 * 4 + -16000);
             iVar21 = (**(code **)(iVar7 + 0xb0))();
             local_38 = *(char **)(iVar21 + 4);
-            pfVar15 = (float *)(**(code **)(**(int **)(this + (local_30 + local_34) * 4 + -16000) +
+            pfVar15 = (float *)(**(code **)(**(int **)((char *)this + (local_30 + local_34) * 4 + -16000) +
                                            0xb0))();
             (**(code **)(iVar7 + 0x3c))(6.0 / *pfVar15,7.0 / (float)local_38);
             local_68 = 0;
             local_64 = 0;
             iVar7 = local_30 + local_34;
             // [seh] local_8 = 5;
-            (**(code **)(**(int **)(this + iVar7 * 4 + -16000) + 0xa0))(&local_68);
+            (**(code **)(**(int **)((char *)this + iVar7 * 4 + -16000) + 0xa0))(&local_68);
             // [seh] local_8 = 0xffffffff;
             iVar21 = (**(code **)(*(int *)this + 0xb0))();
             local_70 = (float)(int)((float)local_3c + this->textOffsetX);
             local_6c = (float)(int)(this->textOffsetY +
                                    ((*(float *)(iVar21 + 4) - (float)local_44) - (float)local_40));
             // [seh] local_8 = 6;
-            (**(code **)(**(int **)(this + iVar7 * 4 + -16000) + 0x4c))(&local_70);
+            (**(code **)(**(int **)((char *)this + iVar7 * 4 + -16000) + 0x4c))(&local_70);
             // [seh] local_8 = 0xffffffff;
-            (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)(this + iVar7 * 4 + -16000));
-            piVar18 = *(int **)(this + iVar7 * 4 + -16000);
+            (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + iVar7 * 4 + -16000));
+            piVar18 = *(int **)((char *)this + iVar7 * 4 + -16000);
           }
           (**(code **)(*piVar18 + 0x25c))((char *)pTVar20 + 4);
-          (**(code **)(**(int **)(this + iVar7 * 4 + -16000) + 0xb4))(1);
+          (**(code **)(**(int **)((char *)this + iVar7 * 4 + -16000) + 0xb4))(1);
           iVar7 = local_34;
         }
         local_34 = iVar7 + 1;
@@ -445,7 +445,7 @@ void TextField::paintBackground(Color3B hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2,
     do {
       if (param_4 < param_4 + 1) {
         iVar2 = 1;
-        pTVar1 = this + (param_4 * 0x50 + iVar3) * 7 + 0x71a0;
+        pTVar1 = (TextField *)((char *)this + (param_4 * 0x50 + iVar3) * 7 + 0x71a0);
         do {
           *(undefined2 *)pTVar1 = (undefined2)param_2;
           ((byte *)pTVar1)[2] = param_2._2_1_;

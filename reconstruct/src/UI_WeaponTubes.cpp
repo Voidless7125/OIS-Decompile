@@ -465,7 +465,7 @@ LAB_005902ef:
       local_2c = local_2c + 0x1e;
       local_3c = local_3c + 4;
     } while (local_3c < 0x5c);
-    **(undefined1 **)(pUVar10 + 0x288) = 1;
+    **(undefined1 **)((char *)pUVar10 + 0x288) = 1;
   }
   // [seh] ExceptionList = local_10;
   return;

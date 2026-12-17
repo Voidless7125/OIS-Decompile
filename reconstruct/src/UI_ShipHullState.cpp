@@ -73,7 +73,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
     }
     if (this_00 != (Ship *)0x0) {
       do {
-        HVar3 = (this_00)->getDamageStateForHullSection((HullLocation)(pUVar6 + (-0x4dc - (int)this)));
+        HVar3 = (this_00)->getDamageStateForHullSection((HullLocation)((char *)pUVar6 + (-0x4dc - (int)this)));
         if ((HVar3 == 0) || (HVar3 == 5)) {
           *(int *)pUVar4 = 0xff;
         }
@@ -95,7 +95,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
         }
         pUVar6 = (UI_ShipHullState *)((char *)pUVar6 + 1);
         pUVar4 = (UI_ShipHullState *)((char *)pUVar4 + 4);
-      } while ((int)(pUVar6 + (-0x4dc - (int)this)) < 5);
+      } while ((int)((char *)pUVar6 + (-0x4dc - (int)this)) < 5);
     }
     bVar1 = checkState(fVar2);
     if (bVar1) {
@@ -196,8 +196,8 @@ void UI_ShipHullState::render()
   local_70 = (std::string *)&this->sectionNames[0];
   do {
     uVar14 = 0;
-    piVar12 = *(int **)(*(int *)(this_00 + 0x254) + 0x118);
-    iVar8 = *(int *)(*(int *)(this_00 + 0x254) + 0x11c) - (int)piVar12;
+    piVar12 = *(int **)(*(int *)((char *)this_00 + 0x254) + 0x118);
+    iVar8 = *(int *)(*(int *)((char *)this_00 + 0x254) + 0x11c) - (int)piVar12;
     iVar5 = iVar8 >> 0x1f;
     iVar8 = iVar8 / 0xc + iVar5;
     if (iVar8 != iVar5) {
@@ -299,8 +299,8 @@ void UI_ShipHullState::render()
     }
   }
   else {
-    puVar9 = (undefined4 *)(*(int *)(this_00 + 0x254) + 0x60);
-    if (0xf < *(uint *)(*(int *)(this_00 + 0x254) + 0x74)) {
+    puVar9 = (undefined4 *)(*(int *)((char *)this_00 + 0x254) + 0x60);
+    if (0xf < *(uint *)(*(int *)((char *)this_00 + 0x254) + 0x74)) {
       puVar9 = (undefined4 *)*puVar9;
     }
     strUsingArgs((char *)&uStack_a0,"UI_Schematic_%s_selector_%s.png",puVar9,
@@ -433,8 +433,8 @@ bool UI_ShipHullState::checkState(float param_1)
     local_44 = 0;
     do {
       HVar4 = (this_00)->getDamageStateForHullSection(local_44);
-      puVar8 = (undefined4 *)(*(int *)(this_00 + 0x254) + 0x60);
-      if (0xf < *(uint *)(*(int *)(this_00 + 0x254) + 0x74)) {
+      puVar8 = (undefined4 *)(*(int *)((char *)this_00 + 0x254) + 0x60);
+      if (0xf < *(uint *)(*(int *)((char *)this_00 + 0x254) + 0x74)) {
         puVar8 = (undefined4 *)*puVar8;
       }
       strUsingArgs((char *)local_2c,"UI_Schematic_%s_%s.png",puVar8,(&PTR_s_bow_005e2f5c)[local_44])
@@ -538,12 +538,12 @@ void UI_ShipHullState::specialDataCheckFunction(float param_1)
         if ((HVar2 == 0) || (HVar2 == 5)) {
           *(int *)pUVar4 = 0xff;
         }
-        else if (this[HVar5 + 0x4dc] == (byte)0x0) {
+        else if (((byte *)this)[HVar5 + 0x4dc] == (byte)0x0) {
           iVar3 = (int)((float)*(int *)pUVar4 - (float)(&HULL_DAMAGE_THROB_SPEED)[HVar2] * param_1);
           *(int *)pUVar4 = iVar3;
           if (iVar3 < 0x41) {
             *(int *)pUVar4 = 0x40;
-            this[HVar5 + 0x4dc] = (byte)0x1;
+            ((byte *)this)[HVar5 + 0x4dc] = (byte)0x1;
           }
         }
         else {
@@ -551,7 +551,7 @@ void UI_ShipHullState::specialDataCheckFunction(float param_1)
           *(int *)pUVar4 = iVar3;
           if (0xfe < iVar3) {
             *(int *)pUVar4 = 0xff;
-            this[HVar5 + 0x4dc] = (byte)0x0;
+            ((byte *)this)[HVar5 + 0x4dc] = (byte)0x0;
           }
         }
         HVar5 = HVar5 + 1;

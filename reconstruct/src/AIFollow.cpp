@@ -139,9 +139,9 @@ void AIFollow::runLogic(float param_1)
     // [seh] ExceptionList = local_10;
     return;
   }
-  iVar4 = *(int *)(pSVar6 + 0x1c8) - *(int *)(pSVar6 + 0x1c4) >> 5;
+  iVar4 = *(int *)((char *)pSVar6 + 0x1c8) - *(int *)((char *)pSVar6 + 0x1c4) >> 5;
   if (((iVar4 == 0) ||
-      (iVar4 = *(int *)(iVar4 * 0x20 + -0xc + *(int *)(pSVar6 + 0x1c4)), iVar4 == 0)) ||
+      (iVar4 = *(int *)(iVar4 * 0x20 + -0xc + *(int *)((char *)pSVar6 + 0x1c4)), iVar4 == 0)) ||
      (*(int *)(iVar4 + 0x30) != 1)) {
 LAB_004fcc03:
     ghidra::str::ctor(local_38,(std::string *)&this->message);

@@ -145,7 +145,7 @@ void UI_PowerDetailScreen::updateText()
     goto LAB_00580667;
   }
   this_00 = *(ShipModule **)(iVar2 + uVar1 * 4);
-  iVar11 = *(int *)(this_00 + 8);
+  iVar11 = *(int *)((char *)this_00 + 8);
   piVar13 = (int *)(iVar11 + 8);
   if (0xf < *(uint *)(iVar11 + 0x1c)) {
     piVar13 = (int *)*piVar13;
@@ -186,7 +186,7 @@ LAB_0057fb22:
     operator_delete(pvVar16,pnVar17);
   }
   fVar19 = 0.0;
-  fVar20 = *(float *)(*(int *)(this_00 + 8) + 200);
+  fVar20 = *(float *)(*(int *)((char *)this_00 + 8) + 200);
   if (0.0 < fVar20) {
     if (((byte *)this_00)[99] == (byte)0x0) {
       fVar20 = 0.0;
@@ -263,7 +263,7 @@ LAB_0057fb22:
     local_28 = 0xf;
     local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
   }
-  iVar11 = *(int *)(this_00 + 8);
+  iVar11 = *(int *)((char *)this_00 + 8);
   if (*(int *)(iVar11 + 4) == 0xd) {
     iVar11 = *(int *)(g_gameData + 0xd0);
     fVar20 = (float)*(double *)(iVar11 + 0x30);
@@ -306,25 +306,25 @@ LAB_0057fb22:
       }
       operator_delete(pvVar16,pnVar17);
     }
-    iVar11 = *(int *)(this_00 + 8);
+    iVar11 = *(int *)((char *)this_00 + 8);
   }
   fVar20 = *(float *)(iVar11 + 0xc4);
   if (0.0 < fVar20) {
     (this_00)->actualMaxPowerStorage();
     uVar9 = 0x24;
-    if (*(float *)(this_00 + 0x5c) == fVar20) {
+    if (*(float *)((char *)this_00 + 0x5c) == fVar20) {
       uVar9 = 0x25;
     }
     pcVar14 = "";
-    if (fVar20 != *(float *)(*(int *)(this_00 + 8) + 0xc4)) {
+    if (fVar20 != *(float *)(*(int *)((char *)this_00 + 8) + 0xc4)) {
       pcVar14 = " `@**dmg**";
     }
     uVar18 = 0x25;
-    if (fVar20 != *(float *)(*(int *)(this_00 + 8) + 0xc4)) {
+    if (fVar20 != *(float *)(*(int *)((char *)this_00 + 8) + 0xc4)) {
       uVar18 = 0x24;
     }
     pcVar10 = (char *)strUsingArgs((char *)local_3c,"`2Stored: `%c%.2f `2/ `%c%.2f kW%s\n",uVar9,
-                                   (double)*(float *)(this_00 + 0x5c),uVar18,SUB84((double)fVar20,0)
+                                   (double)*(float *)((char *)this_00 + 0x5c),uVar18,SUB84((double)fVar20,0)
                                    ,(int)((ulonglong)(double)fVar20 >> 0x20),pcVar14);
     local_14 = 3;
     pcVar14 = pcVar10;
@@ -346,9 +346,9 @@ LAB_0057fb22:
       }
       operator_delete(pvVar16,pnVar17);
     }
-    iVar11 = *(int *)(this_00 + 8);
+    iVar11 = *(int *)((char *)this_00 + 8);
   }
-  fVar20 = *(float *)(this_00 + 0x78);
+  fVar20 = *(float *)((char *)this_00 + 0x78);
   local_70 = *(undefined4 *)(iVar11 + 0xd0);
   if (0.0 < fVar20) {
     pcVar10 = (char *)strUsingArgs((char *)local_3c,"`2Emission: `$%.2fdBw`2 @ `!%d `2hz\n",
@@ -376,9 +376,9 @@ LAB_0057fb22:
     }
   }
   ghidra::str::append((std::string *)this_01,"\n",1);
-  iVar11 = *(int *)(*(int *)(this_00 + 8) + 0xd4);
+  iVar11 = *(int *)(*(int *)((char *)this_00 + 8) + 0xd4);
   if (iVar11 != 0) {
-    iVar2 = *(int *)(*(int *)(this_00 + 8) + 0xcc);
+    iVar2 = *(int *)(*(int *)((char *)this_00 + 8) + 0xcc);
     if (iVar2 == 0) {
       pcVar10 = (char *)strUsingArgs((char *)local_3c,"`7Poss. Em: %ddBw\n",iVar11);
       local_14 = 6;
@@ -429,7 +429,7 @@ LAB_00580072:
       }
     }
   }
-  iVar11 = *(int *)(this_00 + 8);
+  iVar11 = *(int *)((char *)this_00 + 8);
   if (*(float *)(iVar11 + 0xc0) == 0.0) {
     if (*(float *)(iVar11 + 0xbc) != 0.0) {
       dVar21 = (double)*(float *)(iVar11 + 0xbc);
@@ -507,15 +507,15 @@ LAB_00580218:
       operator_delete(pvVar16,pnVar17);
     }
   }
-  if (*(int *)(*(int *)(this_00 + 8) + 4) == 8) {
+  if (*(int *)(*(int *)((char *)this_00 + 8) + 4) == 8) {
     local_44 = 0;
     local_40 = 0xf;
     local_54[0] = (char ******)((uint)local_54[0] & 0xffffff00);
     local_14 = 10;
     ghidra::str::append((std::string *)local_54,"`7Tubes:     ",0xd);
     local_78 = 0.0;
-    if (0.0 < *(float *)(*(int *)(this_00 + 8) + 0x104)) {
-      pSVar15 = this_00 + 0x3c;
+    if (0.0 < *(float *)(*(int *)((char *)this_00 + 8) + 0x104)) {
+      pSVar15 = (ShipModule *)((char *)this_00 + 0x3c);
       do {
         iVar11 = *(int *)pSVar15;
         uVar18 = 0x20;
@@ -561,63 +561,63 @@ LAB_00580218:
           operator_delete(pvVar16,pnVar17);
         }
         local_78 = (float)((int)local_78 + 1);
-        pSVar15 = pSVar15 + 4;
-      } while ((float)(int)local_78 < *(float *)(*(int *)(this_00 + 8) + 0x104));
+        pSVar15 = (ShipModule *)((char *)pSVar15 + 4);
+      } while ((float)(int)local_78 < *(float *)(*(int *)((char *)this_00 + 8) + 0x104));
     }
     ghidra::str::append((std::string *)local_54,"\n",1);
     if (fVar20 == 0.0) {
       fVar19 = 0.0;
-      if ((*(int *)(this_00 + 0x3c) != 0) &&
-         (fVar22 = *(float *)(*(int *)(this_00 + 0x3c) + 0xdc), 0.0 < fVar22)) {
+      if ((*(int *)((char *)this_00 + 0x3c) != 0) &&
+         (fVar22 = *(float *)(*(int *)((char *)this_00 + 0x3c) + 0xdc), 0.0 < fVar22)) {
         fVar19 = fVar22;
       }
-      iVar11 = *(int *)(this_00 + 0x40);
+      iVar11 = *(int *)((char *)this_00 + 0x40);
       if ((iVar11 != 0) && (fVar19 < *(float *)(iVar11 + 0xdc))) {
         fVar19 = *(float *)(iVar11 + 0xdc);
       }
-      if ((*(int *)(this_00 + 0x44) != 0) &&
-         (fVar22 = *(float *)(*(int *)(this_00 + 0x44) + 0xdc), fVar19 < fVar22)) {
+      if ((*(int *)((char *)this_00 + 0x44) != 0) &&
+         (fVar22 = *(float *)(*(int *)((char *)this_00 + 0x44) + 0xdc), fVar19 < fVar22)) {
         fVar19 = fVar22;
       }
-      if ((*(int *)(this_00 + 0x48) != 0) &&
-         (fVar22 = *(float *)(*(int *)(this_00 + 0x48) + 0xdc), fVar19 < fVar22)) {
+      if ((*(int *)((char *)this_00 + 0x48) != 0) &&
+         (fVar22 = *(float *)(*(int *)((char *)this_00 + 0x48) + 0xdc), fVar19 < fVar22)) {
         fVar19 = fVar22;
       }
-      if ((*(int *)(this_00 + 0x4c) != 0) &&
-         (fVar22 = *(float *)(*(int *)(this_00 + 0x4c) + 0xdc), fVar19 < fVar22)) {
+      if ((*(int *)((char *)this_00 + 0x4c) != 0) &&
+         (fVar22 = *(float *)(*(int *)((char *)this_00 + 0x4c) + 0xdc), fVar19 < fVar22)) {
         fVar19 = fVar22;
       }
-      iVar2 = *(int *)(this_00 + 0x50);
+      iVar2 = *(int *)((char *)this_00 + 0x50);
       if ((iVar2 != 0) && (fVar19 < *(float *)(iVar2 + 0xdc))) {
         fVar19 = *(float *)(iVar2 + 0xdc);
       }
-      iVar3 = *(int *)(this_00 + 0x54);
+      iVar3 = *(int *)((char *)this_00 + 0x54);
       if ((iVar3 != 0) && (fVar19 < *(float *)(iVar3 + 0xdc))) {
         fVar19 = *(float *)(iVar3 + 0xdc);
       }
-      iVar4 = *(int *)(this_00 + 0x58);
+      iVar4 = *(int *)((char *)this_00 + 0x58);
       if ((iVar4 != 0) && (fVar19 < *(float *)(iVar4 + 0xdc))) {
         fVar19 = *(float *)(iVar4 + 0xdc);
       }
       if (fVar20 < fVar19) {
         local_70 = 0;
-        if ((*(int *)(this_00 + 0x3c) != 0) &&
-           (iVar11 = *(int *)(this_00 + 0x40), 0.0 < *(float *)(*(int *)(this_00 + 0x3c) + 0xdc))) {
-          local_70 = *(undefined4 *)(*(int *)(*(int *)(this_00 + 0x3c) + 0x254) + 0xc4);
-          iVar11 = *(int *)(this_00 + 0x40);
+        if ((*(int *)((char *)this_00 + 0x3c) != 0) &&
+           (iVar11 = *(int *)((char *)this_00 + 0x40), 0.0 < *(float *)(*(int *)((char *)this_00 + 0x3c) + 0xdc))) {
+          local_70 = *(undefined4 *)(*(int *)(*(int *)((char *)this_00 + 0x3c) + 0x254) + 0xc4);
+          iVar11 = *(int *)((char *)this_00 + 0x40);
         }
         if ((iVar11 != 0) && (0.0 < *(float *)(iVar11 + 0xdc))) {
           local_70 = *(undefined4 *)(*(int *)(iVar11 + 0x254) + 0xc4);
         }
-        iVar11 = *(int *)(this_00 + 0x44);
+        iVar11 = *(int *)((char *)this_00 + 0x44);
         if ((iVar11 != 0) && (0.0 < *(float *)(iVar11 + 0xdc))) {
           local_70 = *(undefined4 *)(*(int *)(iVar11 + 0x254) + 0xc4);
         }
-        iVar11 = *(int *)(this_00 + 0x48);
+        iVar11 = *(int *)((char *)this_00 + 0x48);
         if ((iVar11 != 0) && (0.0 < *(float *)(iVar11 + 0xdc))) {
           local_70 = *(undefined4 *)(*(int *)(iVar11 + 0x254) + 0xc4);
         }
-        iVar11 = *(int *)(this_00 + 0x4c);
+        iVar11 = *(int *)((char *)this_00 + 0x4c);
         if ((iVar11 != 0) && (0.0 < *(float *)(iVar11 + 0xdc))) {
           local_70 = *(undefined4 *)(*(int *)(iVar11 + 0x254) + 0xc4);
         }

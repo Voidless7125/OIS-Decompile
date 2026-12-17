@@ -617,7 +617,7 @@ LAB_00500955:
     if ((nothrow_t *)0xfff < pnVar11) {
       pLVar9 = *(LogSystem **)(local_2c + -4);
       pnVar11 = (nothrow_t *)(local_1c._4_4_ + 0x24);
-      if ((LogSystem *)0x1f < local_2c + (-4 - (int)pLVar9)) {
+      if ((LogSystem *)0x1f < (LogSystem *)((char *)local_2c + (-4 - (int)pLVar9))) {
 LAB_005004f6:
                     // WARNING: Subroutine does not return
         _invalid_parameter_noinfo_noreturn();

@@ -51,10 +51,10 @@ ConversationElement * ConversationManager::addConversationElement(std::string hg
     pAVar5 = (AnimationFrames *)0x0;
   }
   else {
-    this_00 = (ghidra::vector *)(pCVar4 + 0xa0);
+    this_00 = (ghidra::vector *)((char *)pCVar4 + 0xa0);
     puVar9 = *(undefined4 **)this_00;
     uVar7 = 0;
-    uVar11 = *(int *)(pCVar4 + 0xa4) - (int)puVar9 >> 2;
+    uVar11 = *(int *)((char *)pCVar4 + 0xa4) - (int)puVar9 >> 2;
     if (uVar11 != 0) {
       do {
         if (*(int *)*puVar9 == iVar2) {
@@ -85,14 +85,14 @@ ConversationElement * ConversationManager::addConversationElement(std::string hg
       ghidra::str::assign
                 ((std::string *)(pAVar5 + 0x3c),(char *)pbVar6,in_stack_00000034);
     }
-    ppAVar1 = *(AnimationFrames ***)(pCVar4 + 0xa4);
-    if (*(AnimationFrames ***)(pCVar4 + 0xa8) == ppAVar1) {
+    ppAVar1 = *(AnimationFrames ***)((char *)pCVar4 + 0xa4);
+    if (*(AnimationFrames ***)((char *)pCVar4 + 0xa8) == ppAVar1) {
       ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar1,&local_14);
       pAVar5 = local_14;
     }
     else {
       *ppAVar1 = pAVar5;
-      *(int *)(pCVar4 + 0xa4) = *(int *)(pCVar4 + 0xa4) + 4;
+      *(int *)((char *)pCVar4 + 0xa4) = *(int *)((char *)pCVar4 + 0xa4) + 4;
     }
   }
   if (0xf < in_stack_00000018) {
@@ -167,15 +167,15 @@ void ConversationManager::addConversationReq(std::string hg_pdb_p0, int hg_pdb_p
     ghidra::str::ctor(abStack_3c,(std::string *)&stack0x00000020);
     local_14 = (Requirement *)new ((void *)(pRVar4)) Requirement();
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-    ppMVar1 = *(MetaGameAction ***)(pCVar3 + 0x98);
-    if (*(MetaGameAction ***)(pCVar3 + 0x9c) == ppMVar1) {
+    ppMVar1 = *(MetaGameAction ***)((char *)pCVar3 + 0x98);
+    if (*(MetaGameAction ***)((char *)pCVar3 + 0x9c) == ppMVar1) {
       uStack_30 = 0x43898d;
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)(pCVar3 + 0x94),ppMVar1,(MetaGameAction **)&local_14);
+                ((ghidra::vector *)((char *)pCVar3 + 0x94),ppMVar1,(MetaGameAction **)&local_14);
     }
     else {
       *ppMVar1 = (MetaGameAction *)local_14;
-      *(int *)(pCVar3 + 0x98) = *(int *)(pCVar3 + 0x98) + 4;
+      *(int *)((char *)pCVar3 + 0x98) = *(int *)((char *)pCVar3 + 0x98) + 4;
     }
   }
   if (0xf < in_stack_00000018) {
@@ -260,8 +260,8 @@ ConversationOption * ConversationManager::addConversationOption(std::string hg_p
   iVar5 = in_stack_00000020;
   if (pCVar6 != (Conversation *)0x0) {
     uVar8 = 0;
-    puVar1 = *(undefined4 **)(pCVar6 + 0xa0);
-    uVar12 = *(int *)(pCVar6 + 0xa4) - (int)puVar1 >> 2;
+    puVar1 = *(undefined4 **)((char *)pCVar6 + 0xa0);
+    uVar12 = *(int *)((char *)pCVar6 + 0xa4) - (int)puVar1 >> 2;
     puVar10 = puVar1;
     if (uVar12 != 0) {
       do {
@@ -374,8 +374,8 @@ void ConversationManager::addConversationOptionReq(std::string hg_pdb_p0, int hg
   pCVar4 = getConversation(*(std::string *)(abStack_40), uVar3, 1);
   if (pCVar4 != (Conversation *)0x0) {
     uVar7 = 0;
-    puVar1 = *(undefined4 **)(pCVar4 + 0xa0);
-    uVar11 = *(int *)(pCVar4 + 0xa4) - (int)puVar1 >> 2;
+    puVar1 = *(undefined4 **)((char *)pCVar4 + 0xa0);
+    uVar11 = *(int *)((char *)pCVar4 + 0xa4) - (int)puVar1 >> 2;
     puVar9 = puVar1;
     if (uVar11 != 0) {
       do {
@@ -489,12 +489,12 @@ void ConversationManager::addConversationOptionAction(std::string hg_pdb_p0, int
   }
   else {
     uVar7 = 0;
-    puVar9 = *(undefined4 **)(pCVar4 + 0xa0);
-    uVar11 = *(int *)(pCVar4 + 0xa4) - (int)puVar9 >> 2;
+    puVar9 = *(undefined4 **)((char *)pCVar4 + 0xa0);
+    uVar11 = *(int *)((char *)pCVar4 + 0xa4) - (int)puVar9 >> 2;
     if (uVar11 != 0) {
       do {
         if (*(int *)*puVar9 == iVar3) {
-          this_00 = *(ConversationElement **)(*(int *)(pCVar4 + 0xa0) + uVar7 * 4);
+          this_00 = *(ConversationElement **)(*(int *)((char *)pCVar4 + 0xa0) + uVar7 * 4);
           if (this_00 != (ConversationElement *)0x0) {
             pCVar5 = (this_00)->getOption((int)local_14);
             if (pCVar5 == (ConversationOption *)0x0) {
@@ -606,12 +606,12 @@ void ConversationManager::addConversationElementAction(std::string hg_pdb_p0, in
   }
   else {
     uVar5 = 0;
-    puVar7 = *(undefined4 **)(local_14 + 0xa0);
-    uVar9 = *(int *)(local_14 + 0xa4) - (int)puVar7 >> 2;
+    puVar7 = *(undefined4 **)((char *)local_14 + 0xa0);
+    uVar9 = *(int *)((char *)local_14 + 0xa4) - (int)puVar7 >> 2;
     if (uVar9 != 0) {
       do {
         if (*(int *)*puVar7 == iVar3) {
-          local_14 = *(Conversation **)(*(int *)(local_14 + 0xa0) + uVar5 * 4);
+          local_14 = *(Conversation **)(*(int *)((char *)local_14 + 0xa0) + uVar5 * 4);
           if (local_14 != (Conversation *)0x0) {
             pMVar4 = (MetaGameAction *)operator_new(0x24);
             // [seh] local_8._0_1_ = 2;
@@ -619,13 +619,13 @@ void ConversationManager::addConversationElementAction(std::string hg_pdb_p0, in
             ghidra::str::ctor(abStack_44,(std::string *)&stack0x00000028);
             local_18 = (MetaGameAction *)new ((void *)(pMVar4)) MetaGameAction(in_stack_00000024);
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-            ppMVar1 = *(MetaGameAction ***)(local_14 + 0x58);
-            if (*(MetaGameAction ***)(local_14 + 0x5c) == ppMVar1) {
-              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(local_14 + 0x54),ppMVar1,&local_18);
+            ppMVar1 = *(MetaGameAction ***)((char *)local_14 + 0x58);
+            if (*(MetaGameAction ***)((char *)local_14 + 0x5c) == ppMVar1) {
+              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)local_14 + 0x54),ppMVar1,&local_18);
             }
             else {
               *ppMVar1 = local_18;
-              *(int *)(local_14 + 0x58) = *(int *)(local_14 + 0x58) + 4;
+              *(int *)((char *)local_14 + 0x58) = *(int *)((char *)local_14 + 0x58) + 4;
             }
             goto LAB_00438fa8;
           }

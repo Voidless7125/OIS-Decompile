@@ -887,7 +887,7 @@ LAB_004c2449:
         }
         goto LAB_004c23f3;
       }
-      iVar12 = *(int *)(pSVar5 + 0x398);
+      iVar12 = *(int *)((char *)pSVar5 + 0x398);
       pCVar13 = (Contract *)0x0;
       puVar11 = *(undefined4 **)(iVar12 + 0x94);
       pCVar7 = (Contract *)((uint)((int)*(undefined4 **)(iVar12 + 0x98) + (3 - (int)puVar11)) >> 2);
@@ -914,7 +914,7 @@ LAB_004c2449:
       if (0 < local_58) {
         do {
           local_5c = V8::readContract(p_Var3);
-          iVar1 = *(int *)(local_60 + 0x398);
+          iVar1 = *(int *)((char *)local_60 + 0x398);
           ppMVar2 = *(MetaGameAction ***)(iVar1 + 0x98);
           if (*(MetaGameAction ***)(iVar1 + 0x9c) == ppMVar2) {
             ghidra::lib::vector___Emplace_reallocate
@@ -928,20 +928,20 @@ LAB_004c2449:
         } while (iVar12 < local_58);
       }
       debugPrint("SAVEHANDLER","...loading %d contracts for platform");
-      (*(TradeLocation **)(local_60 + 0x398))->clearGoods(false);
+      (*(TradeLocation **)((char *)local_60 + 0x398))->clearGoods(false);
       uStack_90 = 0x4c22a1;
       fread(&local_58,4,1,in_ECX);
       iVar12 = 0;
       if (0 < local_58) {
         do {
           pTVar6 = V11::readTradeItem(p_Var3);
-          (*(TradeLocation **)(local_60 + 0x398))->addTradeItemInstance(pTVar6, false);
+          (*(TradeLocation **)((char *)local_60 + 0x398))->addTradeItemInstance(pTVar6, false);
           iVar12 = iVar12 + 1;
         } while (iVar12 < local_58);
       }
       debugPrint("SAVEHANDLER","...loading %d trade item instances for platform");
       uVar10 = 0;
-      iVar12 = *(int *)(local_60 + 0x398);
+      iVar12 = *(int *)((char *)local_60 + 0x398);
       if (*(int *)(iVar12 + 0x8c) - *(int *)(iVar12 + 0x88) >> 2 != 0) {
         do {
           *(undefined4 *)(*(int *)(*(int *)(iVar12 + 0x88) + uVar10 * 4) + 0x10) = 0;
@@ -956,7 +956,7 @@ LAB_004c2449:
       if (0 < local_58) {
         do {
           pTVar6 = V11::readTradeItem(p_Var3);
-          (*(TradeLocation **)(local_60 + 0x398))->addTradeItemInstance(pTVar6, true);
+          (*(TradeLocation **)((char *)local_60 + 0x398))->addTradeItemInstance(pTVar6, true);
           iVar12 = iVar12 + 1;
         } while (iVar12 < local_58);
       }
@@ -1092,11 +1092,11 @@ LAB_004c3464:
           pSVar6 = local_38;
           do {
             if (**(int **)pSVar6 == local_34) {
-              uVar5 = *(undefined4 *)(local_38 + uVar7 * 4);
+              uVar5 = *(undefined4 *)((char *)local_38 + uVar7 * 4);
               goto LAB_004c3500;
             }
             uVar7 = uVar7 + 1;
-            pSVar6 = pSVar6 + 4;
+            pSVar6 = (ShipModule *)((char *)pSVar6 + 4);
           } while (uVar7 < uVar11);
         }
         uVar5 = 0;
