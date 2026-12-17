@@ -408,7 +408,7 @@ bool ShipModule::validHousedWeaponInSlot(int param_1)
 
 {
   if ((uint)param_1 < 8) {
-    return *(int *)(this + param_1 * 4 + 0x3c) != 0;
+    return *(int *)((char *)this + param_1 * 4 + 0x3c) != 0;
   }
   return false;
 }
