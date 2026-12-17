@@ -18,8 +18,9 @@ int Contract::hoursLeft()
 }
 
 
-// Ghidra: void __thiscall Contract::describeThreeLines(Contract *this,bool param_1,bool param_2)
-void Contract::describeThreeLines(bool param_1, bool param_2)
+// PDB: ?describeThreeLines@Contract@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N0@Z (0x482990)
+//    = std::string __thiscall Contract::describeThreeLines(bool, bool)  (by-value sret return)
+std::string Contract::describeThreeLines(bool param_1, bool param_2)
 
 {
   std::string _param_1_storage;
@@ -78,9 +79,6 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
     if (!bVar1) {
       cocos2d::log("Assert failed: %s");
     }
-    *(undefined4 *)(_param_1 + 0x10) = 0;
-    *(undefined4 *)(_param_1 + 0x14) = 0xf;
-    *_param_1 = (std::string)0x0;
     ghidra::str::assign(_param_1,"Error: unknown good.",0x14);
     if (0xf < uStack_40) {
       pnVar9 = (nothrow_t *)(uStack_40 + 1);
@@ -324,17 +322,11 @@ LAB_00482c8a:
       }
     }
   }
-  *(undefined4 *)(_param_1 + 0x10) = 0;
-  *(undefined4 *)(_param_1 + 0x14) = 0;
-  *(void **)_param_1 = local_54;
-  *(undefined4 *)(_param_1 + 4) = uStack_50;
-  *(undefined4 *)(_param_1 + 8) = uStack_4c;
-  *(undefined4 *)(_param_1 + 0xc) = uStack_48;
-  *(ulonglong *)(_param_1 + 0x10) = CONCAT44(uStack_40,local_44);
+  *_param_1 = *(std::string *)&local_54;
 LAB_00482ff0:
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
-  return;
+  return *_param_1;
 }
 
 
