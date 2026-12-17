@@ -104,7 +104,7 @@ LAB_004a114c:
       (*(PassengerInstance **)(g_gameData + 0x128))->leaveAngry();
     }
   }
-  pbVar5 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0xc),(std::string *)&param_2);
+  pbVar5 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->flagsMapHead,(std::string *)&param_2);
   *pbVar5 = bVar1;
   pcVar6 = param_2;
   uVar7 = in_stack_00000018;
@@ -145,12 +145,12 @@ bool FlagManager::flagSet(std::string hg_pdb_p0)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0xc),(std::string *)&param_2);
+  pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->flagsMapHead,(std::string *)&param_2);
   if (*pbVar1 == false) {
     uVar4 = 0;
   }
   else {
-    pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0xc),(std::string *)&param_2);
+    pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->flagsMapHead,(std::string *)&param_2);
     uVar4 = *pbVar1;
   }
   if (0xf < in_stack_00000018) {
@@ -191,16 +191,16 @@ void FlagManager::reset()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar1 = *(int *)((char *)this + 0xc);
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)this + 0xc),*(ghidra::lib::_Tree_node_t **)(iVar1 + 4));
+  iVar1 = (*(int *)&this->flagsMapHead);
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)&this->flagsMapHead,*(ghidra::lib::_Tree_node_t **)(iVar1 + 4));
   uVar6 = 0;
-  *(int *)(*(int *)((char *)this + 0xc) + 4) = iVar1;
-  **(int **)((char *)this + 0xc) = iVar1;
-  *(int *)(*(int *)((char *)this + 0xc) + 8) = iVar1;
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  puVar5 = *(undefined4 **)this;
-  uVar7 = (*(int *)((char *)this + 4) - (int)puVar5) + 3U >> 2;
-  if (*(undefined4 **)((char *)this + 4) < puVar5) {
+  *(int *)((*(int *)&this->flagsMapHead) + 4) = iVar1;
+  **(int **)&this->flagsMapHead = iVar1;
+  *(int *)((*(int *)&this->flagsMapHead) + 8) = iVar1;
+  this->flagsMapSize = 0;
+  puVar5 = (*(undefined4 **)&this->flagSetsBegin);
+  uVar7 = ((*(int *)&this->flagSetsEnd) - (int)puVar5) + 3U >> 2;
+  if ((*(undefined4 **)&this->flagSetsEnd) < puVar5) {
     uVar7 = 0;
   }
   if (uVar7 != 0) {
@@ -548,10 +548,10 @@ void FlagManager::runLogic(float param_1)
   FlagTimeToSet *unaff_EDI;
   uint uVar4;
   
-  pfVar3 = *(float **)this;
-  uVar2 = (*(int *)((char *)this + 4) - (int)pfVar3) + 3U >> 2;
+  pfVar3 = (*(float **)&this->flagSetsBegin);
+  uVar2 = ((*(int *)&this->flagSetsEnd) - (int)pfVar3) + 3U >> 2;
   uVar4 = 0;
-  if (*(float **)((char *)this + 4) < pfVar3) {
+  if ((*(float **)&this->flagSetsEnd) < pfVar3) {
     uVar2 = 0;
   }
   if (uVar2 != 0) {
@@ -591,13 +591,13 @@ FlagTimeToSet * FlagManager::addFlagToSet()
   local_8 = this;
   local_8 = (FlagManager *)operator_new(0x54);
   local_8 = (FlagManager *)new ((void *)((FlagTimeToSet *)local_8)) FlagTimeToSet();
-  ppAVar1 = *(AnimationFrames ***)((char *)this + 4);
-  if (*(AnimationFrames ***)((char *)this + 8) != ppAVar1) {
+  ppAVar1 = (*(AnimationFrames ***)&this->flagSetsEnd);
+  if ((*(AnimationFrames ***)&this->flagSetsCap) != ppAVar1) {
     *ppAVar1 = (AnimationFrames *)local_8;
-    *(int *)((char *)this + 4) = *(int *)((char *)this + 4) + 4;
+    (*(int *)&this->flagSetsEnd) = (*(int *)&this->flagSetsEnd) + 4;
     return (FlagTimeToSet *)local_8;
   }
-  ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)this,ppAVar1,(AnimationFrames **)&local_8);
+  ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->flagSetsBegin,ppAVar1,(AnimationFrames **)&local_8);
   return (FlagTimeToSet *)local_8;
 }
 
