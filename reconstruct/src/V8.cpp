@@ -90,12 +90,12 @@ void V8::loadStats(_iobuf * param_1)
       }
       pfVar3 = ghidra::lib::map__operator_x5b_x5d
                          ((ghidra::lib::map_t *)&Singleton<Stats>::instance->customStatsMap_head,(std::string *)local_2c);
-      *pfVar3 = (float)local_30;
+      *pfVar3 = *(float *)&local_30;
       ppppuVar4 = local_2c;
       if (0xf < local_18) {
         ppppuVar4 = (undefined4 ****)local_2c[0];
       }
-      debugPrint("SAVEHANDLER","  Stat: %s, %f",ppppuVar4,(double)(float)local_30);
+      debugPrint("SAVEHANDLER","  Stat: %s, %f",ppppuVar4,(double)*(float *)&local_30);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_18) {
         pnVar5 = (nothrow_t *)(local_18 + 1);
@@ -1153,17 +1153,18 @@ void V8::loadEmails(_iobuf * param_1)
       if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
         pFVar10 = (FILE *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = (EmailManager *)pFVar10;
-        *(undefined1 *)&pFVar10->_ptr = 0;
-        pFVar10->_cnt = 0;
-        pFVar10->_base = (char *)0x0;
-        pFVar10->_flag = 0;
-        pFVar10->_file = 0;
-        pFVar10->_charbuf = 0;
-        pFVar10->_bufsiz = 0;
-        pFVar10->_tmpfname = (char *)0x0;
-        pFVar10[1]._ptr = (char *)0x0;
-        pFVar10[1]._cnt = 0;
-        pFVar10[1]._base = (char *)0x0;
+        // MSVC _iobuf layout (Ghidra FILE fields; glibc _IO_FILE lacks them): same stores by offset.
+        *(undefined1 *)(char *)pFVar10 = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x4) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x8) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0xc) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x10) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x14) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x18) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x1c) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x20) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x24) = 0;
+        *(undefined4 *)((char *)pFVar10 + 0x28) = 0;
         local_6c = pFVar10;
       }
       local_14 = CONCAT31(local_14._1_3_,4);
@@ -1214,17 +1215,18 @@ void V8::loadEmails(_iobuf * param_1)
     if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
       pFVar10 = (FILE *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = (EmailManager *)pFVar10;
-      *(undefined1 *)&pFVar10->_ptr = 0;
-      pFVar10->_cnt = 0;
-      pFVar10->_base = (char *)0x0;
-      pFVar10->_flag = 0;
-      pFVar10->_file = 0;
-      pFVar10->_charbuf = 0;
-      pFVar10->_bufsiz = 0;
-      pFVar10->_tmpfname = (char *)0x0;
-      pFVar10[1]._ptr = (char *)0x0;
-      pFVar10[1]._cnt = 0;
-      pFVar10[1]._base = (char *)0x0;
+      // MSVC _iobuf layout (Ghidra FILE fields; glibc _IO_FILE lacks them): same stores by offset.
+      *(undefined1 *)(char *)pFVar10 = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x4) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x8) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0xc) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x10) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x14) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x18) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x1c) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x20) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x24) = 0;
+      *(undefined4 *)((char *)pFVar10 + 0x28) = 0;
       local_6c = pFVar10;
     }
     local_14 = CONCAT31(local_14._1_3_,6);
@@ -1306,7 +1308,7 @@ void V8::loadShips(_iobuf * param_1)
   Ship *local_8c;
   FILE *local_88;
   char local_82;
-  Ship local_81;
+  bool local_81;
   Ship *local_80;
   undefined4 ****local_7c;
   Weapon *local_78;
@@ -1475,7 +1477,7 @@ LAB_004c5da8:
         if ((undefined4 *****)(local_1c + (int)local_8c) < pppppuVar14) {
           iVar17 = 0;
         }
-        local_7c = pppppuVar14;
+        local_7c = (undefined4 ****)pppppuVar14;
         if (iVar17 != 0) {
           do {
             iVar9 = tolower((int)*(char *)(iVar6 + (int)pppppuVar14));
@@ -1495,11 +1497,11 @@ LAB_004c5da8:
           *(undefined4 *)((char *)local_78 + 8) = 0;
           pFVar1 = (FILE *)((char *)local_78 + 0xc);
           // [seh] local_8._0_1_ = 0xb;
-          pFVar1->_ptr = (char *)0x0;
+          *(char **)(char *)pFVar1 = (char *)0x0;
           *(undefined4 *)((char *)local_78 + 0x10) = 0;
           local_88 = pFVar1;
           p_Var10 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_00);
-          pFVar1->_ptr = (char *)p_Var10;
+          *(char **)(char *)pFVar1 = (char *)p_Var10;
           ghidra::Singleton<void>::instance = (FlagManager *)local_78;
           *(undefined4 *)((char *)local_78 + 0x24) = 0;
           *(undefined4 *)((char *)local_78 + 0x28) = 0xf;
@@ -1534,14 +1536,14 @@ LAB_004c611d:
     iVar17 = *(int *)(*(int *)(*(int *)((char *)pGVar2 + 0xd0) + 0x40) + 0x20);
     if (iVar17 != 0) {
       local_88 = (FILE *)(iVar17 + 0x3c);
-      local_7c = (undefined4 *****)0x8;
+      local_7c = (undefined4 ****)0x8;
       do {
         local_78 = *(Weapon **)local_88;
         if (local_78 != (Weapon *)0x0) {
           (local_78)->~Weapon();
           operator_delete(local_78,(nothrow_t *)0x428);
         }
-        local_88->_ptr = 0;
+        *(void **)(char *)local_88 = 0;
         local_88 = (FILE *)((int)local_88 + 4);
         local_7c = (undefined4 ****)((int)local_7c - 1);
       } while ((undefined4 *****)local_7c != (undefined4 *****)0x0);
