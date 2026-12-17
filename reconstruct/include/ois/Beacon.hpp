@@ -8,7 +8,7 @@ class Beacon {
 public:
 // M2 batch 6 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Beacon.c
 // (1 definition, 1 access -> +0xf0) and the ctor Beacon.c:7-44.  sizeof(Beacon) == 0x108 --
-// Sector.c:153-160 `operator_new(0x108)` immediately before Beacon::Beacon(pBVar3).
+// Sector.c:181 `operator_new(0x108)` immediately before Beacon::Beacon(pBVar3).
 // Derives from SyntheticObject: ctor runs `new ((SyntheticObject *)this) SyntheticObject(2)`
 // (Beacon.c:23) and SyntheticObject's ctor writes through +0xe8 with size 0xf0
 // (SyntheticObject.c:19-69); Beacon's own field at +0xf0 is a std::string formatted with

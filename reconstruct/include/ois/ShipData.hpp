@@ -359,7 +359,7 @@ public:
 // not part of the instance layout, so sizeof(ShipData) == 1.
 //
 // The 569 `param_1 + 0xNN` accesses in ShipData.cpp are therefore fields of
-// **Ship** (sizeof 0x388: GameLogic.c:6966 `operator_new(0x388)` then
+// **Ship** (sizeof 0x388: GameLogic.c:6960 `operator_new(0x388)` then
 // `(Ship *)Ship::Ship(...)`), and its 21 `this`/`this_` sites (25 occurrences) are locals Ghidra
 // named `this` (SpaceStation, SystemManager, ShipModule, Weapon, TradeEngine),
 // not a ShipData receiver.  Offsets, widths, read/write counts and per-access

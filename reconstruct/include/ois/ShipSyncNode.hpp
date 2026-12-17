@@ -9,7 +9,7 @@ public:
     ~ShipSyncNode();
 
     // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ShipSyncNode.c
-    // (dtor :6-118) and NetworkServer::startSyncingShip (:775 `operator_new(0x6c)` + inlined ctor
+    // (dtor :6-118) and NetworkServer::startSyncingShip (:765 `operator_new(0x6c)` + inlined ctor
     // :776-796, failure path :800 `operator_delete(...,0x6c)`).  sizeof == 0x6c, no base.
     // std::string rego +0x00, Ship* +0x18, six std::vector heads +0x1c..+0x60 (4 bytes per
     // head, void* like the other layouts), Ship* mirror +0x64, CargoState* +0x68.
