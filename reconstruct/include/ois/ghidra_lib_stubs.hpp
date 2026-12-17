@@ -47,6 +47,10 @@ struct _Traits_equal_t {
   unsigned char _opaque[16];
   // Ghidra constructs these as ordinary values in some functions.
   template <class... B> _Traits_equal_t(B &&...) {}
+  // The real function is std::_Traits_equal<char>(...) -> bool (Decompile C std/std.c:142-145;
+  // PDB ??$_Traits_equal@U?$char_traits@D@std@@@std@@YA_NQBDI0I@Z); call sites assign the
+  // result to bool (DataLoader.cpp:373,9281,...; Requirement.cpp:678; ScreenInterface.cpp:1814).
+  operator bool() const { return true; }
 };
 struct _Tree_t {
   unsigned char _opaque[16];
@@ -276,3 +280,19 @@ namespace ghidra { namespace lib {
 struct bool____cdecl_____Ship__int_std__basic_string_t_ { unsigned char _opaque[16]; };
 struct class_std__basic_string_t____cdecl_____Ship__int_ { unsigned char _opaque[16]; };
 }}  // namespace ghidra::lib
+
+// ---- Steamworks CCallback<> vtable placeholder (wt-3 R5) --------------------
+// Stats.cpp (Decompile C Stats.c:38,45) stores `CCallback<>::vftable` after the
+// lowerer erased the template arguments of CCallback<Stats,UserStatsReceived_t,0x44d> /
+// CCallback<Stats,UserStatsStored_t,0x44e> (PDB ??1?$CCallback@VStats@@UUserStatsReceived_t@@$0A@@@QAE@XZ).
+// Same stand-in shape as std::_Func_impl_no_alloc<>::vftable above; converts to any
+// pointer or 32-bit integer slot.
+template <class... A>
+struct CCallback {
+  struct vftable_t {
+    template <class T> operator T *() const { return (T *)0; }
+    operator unsigned int() const { return 0u; }
+  };
+  // Declared, never defined - as with the other placeholders.
+  static vftable_t vftable;
+};
