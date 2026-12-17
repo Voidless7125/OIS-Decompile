@@ -114,7 +114,7 @@ void AIFollow::runLogic(float param_1)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   pSVar6 = this->targetShip;
-  if (((pSVar6 == (Ship *)0x0) && (pSVar2 = *(Ship **)(g_gameData + 0xd0), pSVar2 != (Ship *)0x0))
+  if (((pSVar6 == (Ship *)0x0) && (pSVar2 = *(Ship **)((char *)g_gameData + 0xd0), pSVar2 != (Ship *)0x0))
      && (bVar3 = (*(Ship **)((char *)this + 0x24))->canDetectPlayerShip(), bVar3)) {
     this->targetShip = pSVar2;
     pSVar6 = pSVar2;
