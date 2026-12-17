@@ -223,16 +223,16 @@ void V7::loadShips(_iobuf * param_1)
     debugPrint("SAVEHANDLER","ERROR - Invalid ship type in save game, \'%s\'");
   }
   else {
-    *(undefined8 *)((char *)this_ + 0x28) = local_b4;
+    this_->positionX = local_b4;
     *(Ship **)(pGVar2 + 0xd0) = this_;
-    *(undefined8 *)((char *)this_ + 0x30) = local_ac;
-    ((char *)this_)[0x15c] = local_7d;
+    this_->positionY = local_ac;
+    this_->field_0x15c = local_7d;
     (this_)->setSector(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x20));
     for (puVar4 = *(undefined4 **)(g_gameData + 0x3c); puVar4 != *(undefined4 **)(g_gameData + 0x40)
         ; puVar4 = puVar4 + 1) {
       piVar11 = (int *)*puVar4;
       in_ECX = local_8c;
-      if (*piVar11 == *(int *)((char *)this_ + 0x20)) goto LAB_004c2ce8;
+      if (*piVar11 == this_->field_0x20) goto LAB_004c2ce8;
     }
     piVar11 = (int *)0x0;
 LAB_004c2ce8:
@@ -246,7 +246,7 @@ LAB_004c2ce8:
     (Singleton<Pather>::instance)->resetSector();
     fread(&local_90,4,1,in_ECX);
     if (0 < local_90) {
-      local_88 = this_ + 0x14c;
+      local_88 = (Ship *)&this_->sensorMapHead;
       iVar16 = 0;
       do {
         fread(&local_78,4,1,in_ECX);
@@ -287,24 +287,24 @@ LAB_004c2ce8:
       do {
         iVar16 = -1;
         pSVar6 = V6::readShipModule(p_Var20);
-        (*(SystemManager **)((char *)this_ + 0x40))->addModule(pSVar6, iVar16);
+        (*(SystemManager **)&this_->field_0x40)->addModule(pSVar6, iVar16);
         local_78 = (undefined4 ***)((int)local_78 + 1);
         p_Var20 = extraout_ECX_00;
       } while ((int)local_78 < local_98);
     }
-    *(undefined1 *)(*(int *)((char *)this_ + 0x40) + 0x34) = 0;
+    *(undefined1 *)(this_->field_0x40 + 0x34) = 0;
     local_7c = (Weapon *)GameData::getShipWithinDistance(0, Vec2(), 0.0f, nullptr, false);
     if (local_7c == (Weapon *)0x0) {
-      (**(code **)(**(int **)((char *)this_ + 0x178) + 4))();
-      *(undefined4 *)((char *)this_ + 0x178) = 0;
-      *(undefined4 *)((char *)this_ + 0xf8) = 0;
-      *(undefined4 *)((char *)this_ + 0xd4) = 0;
-      *(undefined4 *)((char *)this_ + 0x2c0) = 0;
-      *(undefined4 *)((char *)this_ + 0x2c4) = 0;
+      (**(code **)(**(int **)&this_->dockTarget + 4))();
+      (*(undefined4 *)&this_->dockTarget) = 0;
+      this_->field_0xf8 = 0;
+      this_->field_0x0d4 = 0;
+      this_->travelState = 0;
+      this_->field_0x2c4 = 0;
     }
     else {
       (this_)->setDocked((Ship *)local_7c, false, false);
-      iVar16 = *(int *)((char *)this_ + 0x178);
+      iVar16 = (*(int *)&this_->dockTarget);
       if (iVar16 != 0) {
         pbVar12 = (std::string *)(iVar16 + 8);
         pSVar7 = ghidra::any_singleton();
@@ -385,7 +385,7 @@ LAB_004c306a:
       }
     }
     pGVar2 = g_gameData;
-    *(undefined4 *)((char *)this_ + 0x378) = 0;
+    this_->field_0x378 = 0;
     iVar16 = *(int *)(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x40) + 0x20);
     if (iVar16 != 0) {
       local_84 = (Weapon *)(iVar16 + 0x3c);
@@ -431,12 +431,12 @@ LAB_004c306a:
       } while ((int)local_78 < local_9c);
     }
     pGVar2 = g_gameData;
-    *(undefined4 *)((char *)this_ + 100) = 1;
-    *(byte *)((char *)this_ + 0x234) = 1;
+    this_->field_0x64 = 1;
+    this_->field_0x234 = 1;
     *(Ship **)(pGVar2 + 0xd0) = this_;
     ShipData::currentlyBoardedShip = this_;
-    if (*(Ship **)((char *)this_ + 0x178) != (Ship *)0x0) {
-      ShipData::currentlyBoardedShip = *(Ship **)((char *)this_ + 0x178);
+    if ((*(Ship **)&this_->dockTarget) != (Ship *)0x0) {
+      ShipData::currentlyBoardedShip = (*(Ship **)&this_->dockTarget);
     }
   }
   if (0xf < local_30) {
@@ -811,11 +811,7 @@ void V7::loadEmails(_iobuf * param_1)
         pcVar15 = "Error: invalid article \'%s\'";
       }
       else {
-        *(undefined4 *)(pAVar9 + 0xa0) = *(undefined4 *)(pAVar9 + 0x88);
-        *(undefined4 *)(pAVar9 + 0xa4) = *(undefined4 *)(pAVar9 + 0x8c);
-        *(undefined4 *)(pAVar9 + 0xa8) = *(undefined4 *)(pAVar9 + 0x90);
-        *(undefined4 *)(pAVar9 + 0xac) = *(undefined4 *)(pAVar9 + 0x94);
-        *(undefined8 *)(pAVar9 + 0xb0) = *(undefined8 *)(pAVar9 + 0x98);
+        pAVar9->publishDate = pAVar9->date;
         pcVar15 = "Loaded article downloaded \'%s\'";
       }
       debugPrint("SAVEHANDLER",pcVar15);

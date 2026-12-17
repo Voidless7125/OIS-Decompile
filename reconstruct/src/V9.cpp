@@ -636,11 +636,7 @@ void V9::loadEmails(_iobuf * param_1)
         pcVar15 = "Invalid article \'%s\' to download, ignoring.";
       }
       else {
-        *(undefined4 *)(pAVar9 + 0xa0) = *(undefined4 *)(pAVar9 + 0x88);
-        *(undefined4 *)(pAVar9 + 0xa4) = *(undefined4 *)(pAVar9 + 0x8c);
-        *(undefined4 *)(pAVar9 + 0xa8) = *(undefined4 *)(pAVar9 + 0x90);
-        *(undefined4 *)(pAVar9 + 0xac) = *(undefined4 *)(pAVar9 + 0x94);
-        *(undefined8 *)(pAVar9 + 0xb0) = *(undefined8 *)(pAVar9 + 0x98);
+        pAVar9->publishDate = pAVar9->date;
         pcVar15 = "Loaded article downloaded \'%s\'";
       }
       debugPrint("SAVEHANDLER",pcVar15);
@@ -1218,7 +1214,7 @@ void V9::loadShips(_iobuf * param_1)
   int local_90;
   FILE *local_8c;
   char local_86;
-  Ship local_85;
+  char local_85;
   ghidra::vector *local_84;
   Ship *local_80;
   ghidra::vector *local_7c;
@@ -1280,16 +1276,16 @@ void V9::loadShips(_iobuf * param_1)
     debugPrint("SAVEHANDLER","ERROR - Invalid ship type in save game, \'%s\'");
   }
   else {
-    *(undefined8 *)(pSVar4 + 0x28) = local_b4;
+    pSVar4->positionX = local_b4;
     *(Ship **)(pGVar2 + 0xd0) = pSVar4;
-    *(undefined8 *)(pSVar4 + 0x30) = local_ac;
-    pSVar4[0x15c] = local_85;
+    pSVar4->positionY = local_ac;
+    pSVar4->field_0x15c = local_85;
     (pSVar4)->setSector(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x20));
     for (puVar5 = *(undefined4 **)(g_gameData + 0x3c); puVar5 != *(undefined4 **)(g_gameData + 0x40)
         ; puVar5 = puVar5 + 1) {
       piVar13 = (int *)*puVar5;
       in_ECX = local_8c;
-      if (*piVar13 == *(int *)(pSVar4 + 0x20)) goto LAB_004c75f9;
+      if (*piVar13 == pSVar4->field_0x20) goto LAB_004c75f9;
     }
     piVar13 = (int *)0x0;
 LAB_004c75f9:
@@ -1303,7 +1299,7 @@ LAB_004c75f9:
     (Singleton<Pather>::instance)->resetSector();
     fread(&local_90,4,1,in_ECX);
     if (0 < local_90) {
-      local_84 = (ghidra::vector *)(pSVar4 + 0x14c);
+      local_84 = (ghidra::vector *)&pSVar4->sensorMapHead;
       iVar17 = 0;
       do {
         fread(&local_7c,4,1,in_ECX);
@@ -1320,7 +1316,7 @@ LAB_004c75f9:
     local_7c = (ghidra::vector *)0x0;
     this_00 = pSVar4;
     if (0 < local_94) {
-      local_78 = (ghidra::vector *)(pSVar4 + 0x228);
+      local_78 = (ghidra::vector *)&pSVar4->vector5Begin;
       do {
         pCVar6 = (ConsoleDamage *)operator_new(0x28);
         // [seh] local_8._0_1_ = 7;
@@ -1335,14 +1331,14 @@ LAB_004c75f9:
         fread(pvVar7 + 0x18,4,1,in_ECX);
         uStack_108 = 0x4c7738;
         fread(pvVar7 + 0x1c,4,1,in_ECX);
-        ppMVar1 = *(MetaGameAction ***)(pSVar4 + 0x22c);
-        if (*(MetaGameAction ***)(pSVar4 + 0x230) == ppMVar1) {
+        ppMVar1 = (*(MetaGameAction ***)&pSVar4->vector5End);
+        if ((*(MetaGameAction ***)&pSVar4->vector5Cap) == ppMVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(pSVar4 + 0x228),ppMVar1,(MetaGameAction **)&local_84);
+                    ((ghidra::vector *)&pSVar4->vector5Begin,ppMVar1,(MetaGameAction **)&local_84);
         }
         else {
           *ppMVar1 = (MetaGameAction *)pvVar7;
-          *(int *)(pSVar4 + 0x22c) = *(int *)(pSVar4 + 0x22c) + 4;
+          (*(int *)&pSVar4->vector5End) = (*(int *)&pSVar4->vector5End) + 4;
         }
         debugPrint("SAVEHANDLER","  Console damage loaded for: %s");
         local_7c = local_7c + 1;
@@ -1357,29 +1353,29 @@ LAB_004c75f9:
       do {
         iVar17 = -1;
         pSVar8 = V8::readShipModule(p_Var22);
-        (*(SystemManager **)(this_00 + 0x40))->addModule(pSVar8, iVar17);
+        (*(SystemManager **)&this_00->field_0x40)->addModule(pSVar8, iVar17);
         local_7c = local_7c + 1;
         p_Var22 = extraout_ECX_00;
       } while ((int)local_7c < local_98);
     }
-    if (*(int *)(*(int *)(this_00 + 0x24) + 0x118) == 2) {
-      *(undefined1 *)(*(int *)(this_00 + 0x40) + 0x34) = 0;
+    if ((*(int *)(this_00->field_0x24 + 0x118)) == 2) {
+      *(undefined1 *)(this_00->field_0x40 + 0x34) = 0;
     }
     else {
-      *(undefined1 *)(*(int *)(this_00 + 0x40) + 0x34) = 1;
+      *(undefined1 *)(this_00->field_0x40 + 0x34) = 1;
     }
     local_78 = (ghidra::vector *)GameData::getShipWithinDistance(0, Vec2(), 0.0f, nullptr, false);
     if (local_78 == (ghidra::vector *)0x0) {
-      (**(code **)(**(int **)(this_00 + 0x178) + 4))();
-      *(undefined4 *)(this_00 + 0x178) = 0;
-      *(undefined4 *)(this_00 + 0xf8) = 0;
-      *(undefined4 *)(this_00 + 0xd4) = 0;
-      *(undefined4 *)(this_00 + 0x2c0) = 0;
-      *(undefined4 *)(this_00 + 0x2c4) = 0;
+      (**(code **)(**(int **)&this_00->dockTarget + 4))();
+      (*(undefined4 *)&this_00->dockTarget) = 0;
+      this_00->field_0xf8 = 0;
+      this_00->field_0x0d4 = 0;
+      this_00->travelState = 0;
+      this_00->field_0x2c4 = 0;
     }
     else {
       (this_00)->setDocked((Ship *)local_78, false, false);
-      iVar17 = *(int *)(this_00 + 0x178);
+      iVar17 = (*(int *)&this_00->dockTarget);
       if (iVar17 != 0) {
         pbVar14 = (std::string *)(iVar17 + 8);
         pSVar9 = ghidra::any_singleton();
@@ -1460,7 +1456,7 @@ LAB_004c79a7:
       }
     }
     pGVar2 = g_gameData;
-    *(undefined4 *)(this_00 + 0x378) = 0;
+    this_00->field_0x378 = 0;
     iVar17 = *(int *)(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x40) + 0x20);
     if (iVar17 != 0) {
       local_8c = (FILE *)(iVar17 + 0x3c);
@@ -1506,14 +1502,14 @@ LAB_004c79a7:
       } while ((int)local_80 < local_9c);
     }
     pGVar2 = g_gameData;
-    *(undefined4 *)(this_00 + 100) = 1;
-    ((byte *)(this_00))[0x234] = 1;
+    this_00->field_0x64 = 1;
+    this_00->field_0x234 = 1;
     *(Ship **)(pGVar2 + 0xd0) = this_00;
-    ShipData::currentlyBoardedShip = *(Ship **)(this_00 + 0x178);
+    ShipData::currentlyBoardedShip = (*(Ship **)&this_00->dockTarget);
     if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
       bVar20 = false;
-      if (*(int *)(ShipData::currentlyBoardedShip + 0x254) != 0) {
-        bVar20 = *(int *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0x158) == 1;
+      if (ShipData::currentlyBoardedShip->shipClass != (ShipClass *)0x0) {
+        bVar20 = *(int *)((char *)ShipData::currentlyBoardedShip->shipClass + 0x158) == 1;
       }
       if (bVar20) goto LAB_004c7ba9;
     }

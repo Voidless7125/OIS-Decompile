@@ -36,7 +36,7 @@ void AIPatrol::doneAtLocation()
   // [seh] puStack_c = &DAT_005c1f72;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  iVar1 = *(int *)((char *)this_ + 0x3c);
+  iVar1 = (*(int *)&this_->sensorData);
   local_1c = this_;
   if (iVar1 == 0) {
     iVar1 = *(int *)((char *)this_ + 0x24);
@@ -125,9 +125,9 @@ LAB_004fd909:
 void AIPatrol::enterState()
 
 {
-  ((char *)this)[0x30] = (byte)0x0;
+  this->field_0x30 = (byte)0x0;
   *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x58) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0;
+  (*(undefined4 *)&this->sensorData) = 0;
   return;
 }
 
@@ -136,7 +136,7 @@ void AIPatrol::enterState()
 void AIPatrol::leaveState()
 
 {
-  *(undefined4 *)((char *)this + 0x3c) = 0;
+  (*(undefined4 *)&this->sensorData) = 0;
   *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x58) = 0;
   return;
 }
@@ -239,9 +239,9 @@ void AIPatrol::runLogic(float param_1)
       puVar8 = puVar8 + 1;
     } while (puVar8 != local_24);
   }
-  if ((pZVar10 != *(Zone **)((char *)this + 0x34)) || (*(float *)((char *)this + 0x38) != (float)puVar12)) {
-    *(undefined1 **)((char *)this + 0x38) = puVar12;
-    *(Zone **)((char *)this + 0x34) = pZVar10;
+  if ((pZVar10 != this->zone) || (this->field_0x38 != (float)puVar12)) {
+    (*(undefined1 **)&this->field_0x38) = puVar12;
+    this->zone = pZVar10;
   }
   iVar7 = *(int *)((char *)this + 0x24);
   if (*(char *)(*(int *)(iVar7 + 0x40) + 0x34) == '\0') {
@@ -283,7 +283,7 @@ void AIPatrol::runLogic(float param_1)
       iVar1 = *(int *)(iVar7 + 0x1c4);
       iVar7 = *(int *)(iVar7 + 0x1c8) - iVar1 >> 5;
       if (((iVar7 != 0) && (iVar7 = iVar7 * 0x20, iVar1 + -0x20 + iVar7 != 0)) &&
-         (bVar4 = ((Vec2 *)(iVar7 + iVar1 + -0x18))->equals(*(Vec2 *)((char *)this + 0x48)),
+         (bVar4 = ((Vec2 *)(iVar7 + iVar1 + -0x18))->equals(this->waypointPosition),
          bVar4)) {
         // [seh] ExceptionList = local_10;
         return;
@@ -306,11 +306,11 @@ void AIPatrol::runLogic(float param_1)
           }
           local_28 = (float)*(double *)(this_01 + 0x28);
           local_24 = (undefined4 *)(float)*(double *)(this_01 + 0x30);
-          *(float *)((char *)this + 0x40) = local_28;
-          *(undefined4 **)((char *)this + 0x44) = local_24;
+          this->field_0x40 = local_28;
+          (*(undefined4 **)&this->field_0x44) = local_24;
           iVar7 = *(int *)(*(int *)(this_01 + 0x44) + 0x34);
-          *(undefined4 *)((char *)this + 0x48) = *(undefined4 *)(iVar7 + 8);
-          *(undefined4 *)((char *)this + 0x4c) = *(undefined4 *)(iVar7 + 0xc);
+          (*(undefined4 *)&this->waypointPosition) = *(undefined4 *)(iVar7 + 8);
+          (*(undefined4 *)((char *)&this->waypointPosition + 0x4)) = *(undefined4 *)(iVar7 + 0xc);
         }
       }
       else {
@@ -321,13 +321,13 @@ void AIPatrol::runLogic(float param_1)
       }
     }
   }
-  if (*(int *)((char *)this + 0x3c) != 0) {
-    if (*(float *)(*(int *)((char *)this + 0x3c) + 0x40) <= 0.5) {
+  if ((*(int *)&this->sensorData) != 0) {
+    if (*(float *)((*(int *)&this->sensorData) + 0x40) <= 0.5) {
       runZoneBreachLogic(this,(float)pcVar5);
       // [seh] ExceptionList = local_10;
       return;
     }
-    *(undefined4 *)((char *)this + 0x3c) = 0;
+    (*(undefined4 *)&this->sensorData) = 0;
     // [seh] ExceptionList = local_10;
     return;
   }
@@ -337,7 +337,7 @@ void AIPatrol::runLogic(float param_1)
   {
     while ((iVar7 = *(int *)(*(int *)(*(int *)(*(int *)(iVar7 + 0x44) + 0x150) + uVar9 * 4) + 0x130)
            , iVar7 != 0 && (*(char *)(iVar7 + 0x234) != '\0'))) {
-      iVar7 = *(int *)((char *)this + 0x34);
+      iVar7 = (*(int *)&this->zone);
       bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
       if (bVar4) break;
       local_24 = (undefined4 *)local_58;
@@ -355,7 +355,7 @@ void AIPatrol::runLogic(float param_1)
         return;
       }
     }
-    *(undefined4 *)((char *)this + 0x3c) =
+    (*(undefined4 *)&this->sensorData) =
          *(undefined4 *)(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x150) + uVar9 * 4);
   }
   // [seh] ExceptionList = local_10;
@@ -404,17 +404,17 @@ void AIPatrol::runZoneBreachLogic(float param_1)
     iVar3 = (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44))->getNextTubeWithValidWeapon();
     *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x5c) = iVar3;
   }
-  if (*(float *)(*(int *)((char *)this + 0x34) + 0x38) + 60.0 < *(float *)((char *)this + 0x38)) goto LAB_004fe2d8;
+  if (*(float *)((*(int *)&this->zone) + 0x38) + 60.0 < this->field_0x38) goto LAB_004fe2d8;
   ghidra::str::ctor
-            (local_64,(std::string *)(*(int *)(*(int *)((char *)this + 0x3c) + 0x130) + 0x238));
+            (local_64,(std::string *)(*(int *)((*(int *)&this->sensorData) + 0x130) + 0x238));
   bVar1 = hasBeenWarned(this);
   if (bVar1) goto LAB_004fe2d8;
-  if ((*(int *)((char *)this + 0x34) == 0) || (*(char *)(*(int *)((char *)this + 0x34) + 0x74) == '\0')) {
+  if (((*(int *)&this->zone) == 0) || (*(char *)((*(int *)&this->zone) + 0x74) == '\0')) {
     ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
     this_02 = extraout_ECX_00;
 LAB_004fe1b1:
     uStack_5c = 0x4fe1c7;
-    (this_02)->addLogLine(*(LogPriority *)(*(int *)(*(int *)((char *)this + 0x3c) + 0x130) + 0x224),
+    (this_02)->addLogLine(*(LogPriority *)(*(int *)((*(int *)&this->sensorData) + 0x130) + 0x224),
                (char *)&DAT_00000004);
   }
   else {
@@ -422,18 +422,18 @@ LAB_004fe1b1:
     this_02 = extraout_ECX;
     if (!bVar1) goto LAB_004fe1b1;
   }
-  iVar3 = *(int *)((char *)this + 0x3c);
+  iVar3 = (*(int *)&this->sensorData);
   if (*(char *)(*(int *)(iVar3 + 0x130) + 0x234) != '\0') {
     uStack_5c = 0x4fe1fc;
     debugPrint("GAME","Zone breached by player, flag \'%s\' being set");
     local_14 = (undefined1 *)&stack0xffffff98;
     ghidra::str::ctor
-              ((std::string *)&stack0xffffff98,(std::string *)(*(int *)((char *)this + 0x34) + 0x90));
+              ((std::string *)&stack0xffffff98,(std::string *)((*(int *)&this->zone) + 0x90));
     // [seh] local_8 = 0;
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
     (pFVar4)->setFlag(*(std::string *)(&stack0xffffff98), true);
-    iVar3 = *(int *)((char *)this + 0x3c);
+    iVar3 = (*(int *)&this->sensorData);
   }
   ghidra::str::ctor
             ((std::string *)local_3c,(std::string *)(*(int *)(iVar3 + 0x130) + 0x238));
@@ -441,14 +441,14 @@ LAB_004fe1b1:
   ghidra::str::ctor(local_64,(std::string *)local_3c);
   bVar1 = hasBeenWarned(this);
   if (!bVar1) {
-    this_00 = *(std::string **)((char *)this + 0x54);
-    if (*(std::string **)((char *)this + 0x58) == this_00) {
+    this_00 = (*(std::string **)&this->warnedZonesEnd);
+    if ((*(std::string **)&this->warnedZonesCap) == this_00) {
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)((char *)this + 0x50),(std::string *)this_00,(std::string *)local_3c);
+                ((ghidra::vector *)&this->warnedZonesBegin,(std::string *)this_00,(std::string *)local_3c);
     }
     else {
       ghidra::str::ctor(this_00,(std::string *)local_3c);
-      *(int *)((char *)this + 0x54) = *(int *)((char *)this + 0x54) + 0x18;
+      (*(int *)&this->warnedZonesEnd) = (*(int *)&this->warnedZonesEnd) + 0x18;
     }
   }
   // [seh] local_8 = 0xffffffff;
@@ -469,10 +469,10 @@ LAB_004fe1b1:
     (*(Ship **)((char *)this + 0x24))->cancelAutopilot();
   }
 LAB_004fe2d8:
-  if (*(float *)((char *)this + 0x38) <= *(float *)(*(int *)((char *)this + 0x34) + 0x38)) {
-    if (*(char *)(*(int *)((char *)this + 0x34) + 0x75) == '\0') {
+  if (this->field_0x38 <= *(float *)((*(int *)&this->zone) + 0x38)) {
+    if (*(char *)((*(int *)&this->zone) + 0x75) == '\0') {
       *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x40) =
-           *(undefined4 *)(*(int *)((char *)this + 0x3c) + 0x130);
+           *(undefined4 *)((*(int *)&this->sensorData) + 0x130);
     }
     else {
       this_01 = *(Ship **)((char *)this + 0x24);
@@ -486,7 +486,7 @@ LAB_004fe2d8:
       *(undefined1 *)(iVar3 + 0x58) = 0;
       local_1c = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
       local_18 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
-      iVar3 = *(int *)((char *)this + 0x3c);
+      iVar3 = (*(int *)&this->sensorData);
       local_24 = (float)((double)*(float *)(iVar3 + 0x104) + *(double *)(iVar3 + 0x10));
       local_20 = (float)((double)*(float *)(iVar3 + 0x108) + *(double *)(iVar3 + 0x18));
       // [seh] local_8 = 3;
@@ -502,8 +502,8 @@ LAB_004fe2d8:
         (*(Weapon **)
                            (*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x20) + 0x3c +
                            *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x5c) * 4))->setTarget((GameObject *)
-                          (-(uint)(*(int *)(*(int *)((char *)this + 0x3c) + 0x130) != 0) &
-                          *(int *)(*(int *)((char *)this + 0x3c) + 0x130) + 8U));
+                          (-(uint)(*(int *)((*(int *)&this->sensorData) + 0x130) != 0) &
+                          *(int *)((*(int *)&this->sensorData) + 0x130) + 8U));
         (*(Ship **)((char *)this + 0x24))->fireWeapon(*(int *)(*(int *)(*(Ship **)((char *)this + 0x24) + 0x44) + 0x5c));
         // [seh] ExceptionList = local_10;
         return;
@@ -521,9 +521,9 @@ void AIPatrol::removeDesireTarget(GameObject * param_1)
 {
   int iVar1;
   
-  if (((*(int *)((char *)this + 0x3c) != 0) && (iVar1 = *(int *)(*(int *)((char *)this + 0x3c) + 0x130), iVar1 != 0)
+  if ((((*(int *)&this->sensorData) != 0) && (iVar1 = *(int *)((*(int *)&this->sensorData) + 0x130), iVar1 != 0)
       ) && ((GameObject *)(iVar1 + 8) == param_1)) {
-    *(undefined4 *)((char *)this + 0x3c) = 0;
+    (*(undefined4 *)&this->sensorData) = 0;
   }
   if (*(GameObject **)((char *)this + 0x28) == param_1) {
     *(undefined4 *)((char *)this + 0x28) = 0;
@@ -544,7 +544,7 @@ bool AIPatrol::hasBeenWarned(void * param_2)
   std::string *unaff_ESI;
   uint in_stack_00000018;
   
-  pbVar1 = *(std::string **)((char *)this + 0x54);
+  pbVar1 = (*(std::string **)&this->warnedZonesEnd);
   pbVar2 = ghidra::lib::_Find_unchecked___x28_x29((std::string *)&param_2,unaff_ESI,unaff_EBX);
   if (0xf < in_stack_00000018) {
     pnVar4 = (nothrow_t *)(in_stack_00000018 + 1);
@@ -583,7 +583,7 @@ void AIPatrol::vesselFailedHackingMe(Ship * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar2 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  if (*(int *)((char *)this + 0x34) != 0) {
+  if ((*(int *)&this->zone) != 0) {
     uStack_28 = 0x4fe56b;
     debugPrint("GAME","Vessel tried and failed to hack me.");
     uStack_28 = 0x4fe58c;
@@ -592,7 +592,7 @@ void AIPatrol::vesselFailedHackingMe(Ship * param_1)
       uStack_28 = 0x4fe5a2;
       debugPrint("GAME","Setting flag.");
       ghidra::str::ctor
-                (abStack_38,(std::string *)(*(int *)((char *)this + 0x34) + 0x44));
+                (abStack_38,(std::string *)((*(int *)&this->zone) + 0x44));
       // [seh] local_8 = 0;
       pFVar3 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
@@ -622,7 +622,7 @@ void AIPatrol::vesselHackedMe(Ship * param_1)
   // [seh] puStack_c = &DAT_005c0178;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (*(int *)((char *)this + 0x34) != 0) {
+  if ((*(int *)&this->zone) != 0) {
     uStack_28 = 0x4fe638;
     bVar1 = ghidra::lib::_Traits_equal_t
                       // [cookie] ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_ESI);
@@ -630,7 +630,7 @@ void AIPatrol::vesselHackedMe(Ship * param_1)
       uStack_28 = 0x4fe64e;
       debugPrint("GAME","Hacked a vessel patrolling a zone, setting a flag.");
       ghidra::str::ctor
-                (abStack_38,(std::string *)(*(int *)((char *)this + 0x34) + 0x5c));
+                (abStack_38,(std::string *)((*(int *)&this->zone) + 0x5c));
       // [seh] local_8 = 0;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;

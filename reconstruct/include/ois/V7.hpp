@@ -10,3 +10,32 @@ public:
     static void loadShips(_iobuf * param_1);
     static void loadEmails(_iobuf * param_1);
 };
+
+// ---------------------------------------------------------------------------
+// Layout (M2 batch 2, wt-4): V7 has NO instance data members.
+//
+// Decompile C/ois.exe/game/V7.c (941 lines) defines 3 static `__cdecl`
+// functions that load the V7 save-game section (loadFlags, loadShips,
+// loadEmails).  No `V7 *this` receiver, no constructor, no destructor, no
+// vtable, no operator_new of the class and no `(V7 *)` cast in the dump; no V7
+// data symbol in ois.exe/globals.c.  The operator_new calls allocate other
+// objects (FlagManager 0x30, Pather 0x98, ConsoleDamage 0x28, EmailInstance
+// 0xa0, EmailManager 0x2c, Weapon 0x428).  Static storage is not part of the
+// instance layout, so sizeof(V7) == 1 (same family as ShipData/V8).
+//
+// The offsets in V7.cpp are fields of other recovered classes reached through
+// typed locals (rewritten in this pass, see .agent/v7_offsets.md):
+//   * loadShips: the `Ship *this_` local from GameLogic::generateShip()
+//     (V7.c:212) reads/writes 14 Ship fields, 0x20..0x378, all inside the
+//     0x388 Ship layout: field_0x20, positionX, positionY, field_0x40,
+//     field_0x64, field_0x0d4, field_0xf8, sensorMapHead, field_0x15c,
+//     dockTarget, field_0x234, travelState, field_0x2c4, field_0x378;
+//   * loadEmails: `Article *pAVar9` (ComputerSystem::getArticle) copies the
+//     0x18-byte DateTime at date (+0x88) into publishDate (+0xa0) - both
+//     Article members (Article.hpp, sizeof 0xf0).
+// Everything else in V7.cpp (ConsoleDamage +0x18..+0x24, EmailInstance
+// +0x04..+0x9c, Email +0x65/+0x98/+0x64, FlagManager/EmailManager raw blocks,
+// _IO_FILE, ghidra::vector locals) belongs to classes without a recovered
+// layout and stays raw.
+static_assert(sizeof(V7) == 1,
+              "V7 is stateless - see .agent/v7_offsets.md");

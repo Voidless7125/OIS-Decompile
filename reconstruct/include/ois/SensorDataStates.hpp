@@ -9,4 +9,80 @@ public:
     bool checkWaveform();
     bool checkAdvancedDetails();
     ~SensorDataStates();
+
+// M2 batch 2 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/SensorDataStates.c
+// (3 definitions, 237 receiver-relative accesses) and the inlined constructor in
+// NetworkServer.c:2634-2693.
+//
+// sizeof(SensorDataStates) == 0x148 -- NetworkServer.c:2634 `operator_new(0x148)` +
+// `memset(local_8,0,0x148)` and NetworkServer.c:5089-5090 `SensorDataStates::~SensorDataStates(...)`
+// followed by `operator_delete(pRVar26,(nothrow_t *)0x148)`.  32-bit MSVC: pointers 4 bytes,
+// double 8, std::string 0x18 (size +0x10, cap +0x14), std::vector 0xc (begin/end/cap as void*).
+//
+// checkAdvancedDetails() mirrors a source SensorData object (this->sensorData at +0x00):
+// its six std::strings (+0x4c..+0xdb) are copied from SensorData+0x48/+0x60/+0x78/+0x90/+0xa8/+0xc0,
+// the ints/doubles at +0x08/+0x28/+0x30/+0xdc..+0xe4/+0xfc..+0x104/+0x140 from the
+// matching SensorData fields (:130-319).  checkWaveform() maintains four float/int vectors
+// at +0x10c/+0x118/+0x124/+0x130 from SensorData+0xec/+0xf8 (:23-104); the destructor frees
+// all four plus the six strings (:335-484).  Bytes +0xf4..+0xfb and +0x108..+0x10a are
+// one-byte flags synced from SensorData (:257-319).
+//
+// Offsets/types/evidence: .agent/sensordatastates_offsets.md; every member is asserted in
+// .agent/check_sensordatastates_layout.cpp (offsetof + sizeof).
+    SensorData * sensorData;                   // +0x000  source SensorData*; `*(int *)this` dereferenced for all source reads; NetworkServer.c:2673 stores param_2 [SensorDataStates.c:20]
+    undefined4 field_0x04;                     // +0x004  copied from SensorData+0x00 in the inlined ctor; never read in this dump
+    int field_0x08;                            // +0x008  compared/copied with SensorData+0x124 [SensorDataStates.c:130]
+    char pad_0x0c[4];                          // +0x00c  alignment filler / no access in dump
+    undefined8 field_0x10;                     // +0x010  8-byte copy from SensorData+0x10 in ctor; never read in this dump
+    undefined8 field_0x18;                     // +0x018  8-byte copy from SensorData+0x18 in ctor; never read in this dump
+    char pad_0x20[8];                          // +0x020  no access in dump (memset zeroed in ctor)
+    double field_0x28;                         // +0x028  compared/copied with SensorData+0x28 [SensorDataStates.c:177]
+    double field_0x30;                         // +0x030  compared/copied with SensorData+0x20 [SensorDataStates.c:181]
+    undefined4 field_0x38;                     // +0x038  4-byte copy from SensorData+0x30 in ctor
+    undefined4 field_0x3c;                     // +0x03c  4-byte copy from SensorData+0x34 in ctor
+    undefined4 field_0x40;                     // +0x040  4-byte copy from SensorData+0x38 in ctor
+    undefined4 field_0x44;                     // +0x044  4-byte copy from SensorData+0x3c in ctor
+    undefined4 field_0x48;                     // +0x048  4-byte copy from SensorData+0x40 in ctor
+    std::string field_0x4c;                    // +0x04c  std::string synced from SensorData+0x48; dtor frees +0x5c/+0x60 [SensorDataStates.c:142]
+    std::string field_0x64;                    // +0x064  std::string synced from SensorData+0x60; dtor frees +0x74/+0x78 [SensorDataStates.c:168]
+    std::string field_0x7c;                    // +0x07c  std::string synced from SensorData+0x78; dtor frees +0x8c/+0x90 [SensorDataStates.c:194]
+    std::string field_0x94;                    // +0x094  std::string synced from SensorData+0x90; dtor frees +0xa4/+0xa8 [SensorDataStates.c:212]
+    std::string field_0xac;                    // +0x0ac  std::string synced from SensorData+0xa8; dtor frees +0xbc/+0xc0 [SensorDataStates.c:230]
+    std::string field_0xc4;                    // +0x0c4  std::string synced from SensorData+0xc0; dtor frees +0xd4/+0xd8 [SensorDataStates.c:248]
+    int field_0xdc;                            // +0x0dc  copied from SensorData+0xe0 [SensorDataStates.c:265]
+    int field_0xe0;                            // +0x0e0  copied from SensorData+0xe4 [SensorDataStates.c:151]
+    int field_0xe4;                            // +0x0e4  copied from SensorData+0xe8 [SensorDataStates.c:155]
+    char pad_0x0e8[4];                         // +0x0e8  no access in dump (memset zeroed in ctor)
+    undefined4 field_0xec;                     // +0x0ec  zeroed in the inlined ctor at NetworkServer.c:2655; never read in this dump
+    undefined4 field_0xf0;                     // +0x0f0  zeroed in the inlined ctor at NetworkServer.c:2656; never read in this dump
+    bool field_0xf4;                           // +0x0f4  byte synced from SensorData+0x10c [SensorDataStates.c:273]
+    bool field_0xf5;                           // +0x0f5  byte synced from SensorData+0x10f [SensorDataStates.c:277]
+    bool field_0xf6;                           // +0x0f6  byte synced from SensorData+0x10e [SensorDataStates.c:281]
+    bool field_0xf7;                           // +0x0f7  byte synced from SensorData+0x10d [SensorDataStates.c:285]
+    bool field_0xf8;                           // +0x0f8  byte synced from SensorData+0x110 [SensorDataStates.c:289]
+    bool field_0xf9;                           // +0x0f9  byte synced from SensorData+0x111 [SensorDataStates.c:297]
+    bool field_0xfa;                           // +0x0fa  byte synced from SensorData+0x112 [SensorDataStates.c:293]
+    bool field_0xfb;                           // +0x0fb  byte synced from SensorData+0x45 [SensorDataStates.c:257]
+    int field_0xfc;                            // +0x0fc  copied from SensorData+0x11c [SensorDataStates.c:269]
+    int field_0x100;                           // +0x100  copied from SensorData+0xd8 [SensorDataStates.c:301]
+    int field_0x104;                           // +0x104  copied from SensorData+0xdc [SensorDataStates.c:261]
+    bool field_0x108;                          // +0x108  byte synced from SensorData+0x120 [SensorDataStates.c:309]
+    bool field_0x109;                          // +0x109  byte synced from SensorData+0x121 [SensorDataStates.c:313]
+    bool field_0x10a;                          // +0x10a  byte synced from SensorData+0x122 [SensorDataStates.c:317]
+    char pad_0x10b[1];                         // +0x10b  alignment filler / no access in dump
+    void * waveformValuesBegin;                // +0x10c  std::vector begin (float copy of SensorData+0xec second field); dtor range [SensorDataStates.c:23]
+    void * waveformValuesEnd;                  // +0x110  std::vector end; incremented by 4 in checkWaveform [SensorDataStates.c:65]
+    void * waveformValuesCap;                  // +0x114  std::vector capacity [SensorDataStates.c:60]
+    void * waveformKeysBegin;                  // +0x118  std::vector begin (int copy of SensorData+0xec first field) [SensorDataStates.c:29]
+    void * waveformKeysEnd;                    // +0x11c  std::vector end; incremented by 4 [SensorDataStates.c:74]
+    void * waveformKeysCap;                    // +0x120  std::vector capacity [SensorDataStates.c:69]
+    void * advancedValuesBegin;                // +0x124  std::vector begin (float copy of SensorData+0xf8 second field) [SensorDataStates.c:25]
+    void * advancedValuesEnd;                  // +0x128  std::vector end; incremented by 4 [SensorDataStates.c:95]
+    void * advancedValuesCap;                  // +0x12c  std::vector capacity (300 decimal in dump) [SensorDataStates.c:90]
+    void * advancedKeysBegin;                  // +0x130  std::vector begin (int copy of SensorData+0xf8 first field) [SensorDataStates.c:39]
+    void * advancedKeysEnd;                    // +0x134  std::vector end; incremented by 4 [SensorDataStates.c:104]
+    void * advancedKeysCap;                    // +0x138  std::vector capacity [SensorDataStates.c:99]
+    char pad_0x13c[4];                         // +0x13c  no access in dump (memset zeroed in ctor)
+    int field_0x140;                           // +0x140  copied from SensorData+0x12c [SensorDataStates.c:305]
+    char pad_0x144[4];                         // +0x144  tail padding / no access in dump
 };
