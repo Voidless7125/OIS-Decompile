@@ -114,7 +114,7 @@ void PrivateCommOption::setActionFunction(std::string hg_pdb_p0)
   if (!bVar1) {
     ghidra::str::ctor(abStack_6c,(std::string *)&param_2);
     getShipCommandType(*(std::string *)(abStack_6c));
-    pfVar3 = (ghidra::lib::function_t *)ShipInterface::getShipCommandFunction((ShipCommand)pcVar8);
+    pfVar3 = (ghidra::lib::function_t *)ShipInterface::getShipCommandFunction((ShipCommand)(int)pcVar8);
     // [seh] local_8._0_1_ = 1;
     ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)&this->actionFunctionStorage[0],pfVar3);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
@@ -182,7 +182,7 @@ void PrivateCommOption::setExistFunction(std::string hg_pdb_p0)
   if (!bVar1) {
     ghidra::str::ctor(abStack_6c,(std::string *)&param_2);
     getShipCheckDataType(*(std::string *)(abStack_6c));
-    pfVar3 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)pcVar8);
+    pfVar3 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)(int)pcVar8);
     // [seh] local_8._0_1_ = 1;
     ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)&this->existFunctionStorage[0],pfVar3);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
