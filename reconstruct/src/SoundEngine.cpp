@@ -18,15 +18,15 @@ void SoundEngine::shutdown()
   
   debugPrint("GAME","Shutting down sound engine");
   removeAllSounds();
-  if (*(int *)((char *)this + 0x6c) != 0) {
+  if ((*(int *)&this->system) != 0) {
     FMOD::System::release();
-    *(undefined4 *)((char *)this + 0x6c) = 0;
+    (*(undefined4 *)&this->system) = 0;
   }
-  puVar1 = *(undefined4 **)((char *)this + 0x5c);
-  puVar7 = *(undefined4 **)((char *)this + 0x58);
+  puVar1 = (*(undefined4 **)((char *)&this->playlist + 0x4));
+  puVar7 = (*(undefined4 **)&this->playlist);
   do {
     if (puVar7 == puVar1) {
-      *(undefined4 *)((char *)this + 0x5c) = *(undefined4 *)((char *)this + 0x58);
+      (*(undefined4 *)((char *)&this->playlist + 0x4)) = (*(undefined4 *)&this->playlist);
       removeAllSounds();
       return;
     }
@@ -98,23 +98,23 @@ void SoundEngine::removeAllSounds()
   uint uVar3;
   
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x2c);
-  if (*(int *)((char *)this + 0x30) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->sounds);
+  if ((*(int *)((char *)&this->sounds + 0x4)) - iVar2 >> 2 != 0) {
     do {
       iVar1 = *(int *)(iVar2 + uVar3 * 4);
       if ((*(int *)(iVar1 + 0x34) != 0) && (*(int *)(iVar1 + 0x30) != 0)) {
         FMOD::ChannelControl::stop();
-        iVar2 = *(int *)((char *)this + 0x2c);
+        iVar2 = (*(int *)&this->sounds);
       }
       this_00 = *(SoundLet **)(iVar2 + uVar3 * 4);
       if (this_00 != (SoundLet *)0x0) {
         SoundLet::_scalar_deleting_destructor_(this_00,(uint)this_00);
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x2c);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x30) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->sounds);
+    } while (uVar3 < (uint)((*(int *)((char *)&this->sounds + 0x4)) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x30) = iVar2;
+  (*(int *)((char *)&this->sounds + 0x4)) = iVar2;
   return;
 }
 
@@ -155,7 +155,7 @@ void SoundEngine::playSound(Ship * param_1, Sound param_2, int param_3)
       // [seh] ExceptionList = local_10;
       return;
     }
-    if (param_1 == *(Ship **)((char *)this + 0x24)) {
+    if (param_1 == this->focusShip) {
       addSound(6,param_2,param_3,false,true,1.0);
     }
   }
@@ -173,10 +173,10 @@ void SoundEngine::pauseSound(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)((char *)this + 0x30) - *(int *)((char *)this + 0x2c) >> 2;
+  uVar3 = (*(int *)((char *)&this->sounds + 0x4)) - (*(int *)&this->sounds) >> 2;
   if (uVar3 != 0) {
     while( true ) {
-      pcVar1 = *(char **)(*(int *)((char *)this + 0x2c) + uVar2 * 4);
+      pcVar1 = *(char **)((*(int *)&this->sounds) + uVar2 * 4);
       if (*(int *)(pcVar1 + 0x24) == param_1) break;
       uVar2 = uVar2 + 1;
       if (uVar3 <= uVar2) {
@@ -204,9 +204,9 @@ void SoundEngine::unpauseSound(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)((char *)this + 0x30) - *(int *)((char *)this + 0x2c) >> 2;
+  uVar3 = (*(int *)((char *)&this->sounds + 0x4)) - (*(int *)&this->sounds) >> 2;
   if (uVar3 != 0) {
-    while (puVar1 = *(undefined1 **)(*(int *)((char *)this + 0x2c) + uVar2 * 4),
+    while (puVar1 = *(undefined1 **)((*(int *)&this->sounds) + uVar2 * 4),
           *(int *)(puVar1 + 0x24) != param_1) {
       uVar2 = uVar2 + 1;
       if (uVar3 <= uVar2) {
@@ -233,28 +233,28 @@ void SoundEngine::setSoundSpace(SoundSpace * param_1)
   uint uVar2;
   
   uVar2 = 0;
-  *(SoundSpace **)((char *)this + 0x28) = param_1;
-  iVar1 = *(int *)((char *)this + 0x2c);
-  if (*(int *)((char *)this + 0x30) - iVar1 >> 2 != 0) {
+  this->soundSpace = param_1;
+  iVar1 = (*(int *)&this->sounds);
+  if ((*(int *)((char *)&this->sounds + 0x4)) - iVar1 >> 2 != 0) {
     do {
-      if (*(int *)((char *)this + 0x28) == 0) {
+      if ((*(int *)&this->soundSpace) == 0) {
         *(undefined4 *)(*(int *)(iVar1 + uVar2 * 4) + 0x1c) = 0;
-        iVar1 = *(int *)((char *)this + 0x2c);
+        iVar1 = (*(int *)&this->sounds);
       }
       iVar1 = *(int *)(iVar1 + uVar2 * 4);
       *(undefined4 *)(iVar1 + 0x28) = *(undefined4 *)(iVar1 + 0x1c);
-      iVar1 = *(int *)(*(int *)((char *)this + 0x2c) + uVar2 * 4);
-      if ((*(int *)(iVar1 + 0x2c) != 0) && (*(int *)((char *)this + 0x28) != 0)) {
+      iVar1 = *(int *)((*(int *)&this->sounds) + uVar2 * 4);
+      if ((*(int *)(iVar1 + 0x2c) != 0) && ((*(int *)&this->soundSpace) != 0)) {
         *(float *)(iVar1 + 0x28) =
-             *(float *)(*(int *)((char *)this + 0x28) + *(int *)(iVar1 + 0x2c) * 4) *
+             *(float *)((*(int *)&this->soundSpace) + *(int *)(iVar1 + 0x2c) * 4) *
              *(float *)(iVar1 + 0x28);
       }
       if ((*(int *)(iVar1 + 0x34) != 0) && (*(float *)(iVar1 + 0x30) != 0.0)) {
         FMOD::ChannelControl::setVolume(*(float *)(iVar1 + 0x30));
       }
       uVar2 = uVar2 + 1;
-      iVar1 = *(int *)((char *)this + 0x2c);
-    } while (uVar2 < (uint)(*(int *)((char *)this + 0x30) - iVar1 >> 2));
+      iVar1 = (*(int *)&this->sounds);
+    } while (uVar2 < (uint)((*(int *)((char *)&this->sounds + 0x4)) - iVar1 >> 2));
   }
   return;
 }
@@ -267,24 +267,24 @@ void SoundEngine::resumeTrack()
   char local_6;
   char local_5;
   
-  if (*(bool **)((char *)this + 100) != (bool *)0x0) {
-    FMOD::ChannelControl::getPaused(*(bool **)((char *)this + 100));
+  if ((*(bool **)&this->musicChannel) != (bool *)0x0) {
+    FMOD::ChannelControl::getPaused((*(bool **)&this->musicChannel));
     local_6 = (char)((uint)this >> 0x10);
     if (local_6 != '\0') {
-      FMOD::ChannelControl::setPaused(SUB41(*(undefined4 *)((char *)this + 100),0));
-      ((char *)this)[0x44] = (byte)0x1;
+      FMOD::ChannelControl::setPaused(SUB41((*(undefined4 *)&this->musicChannel),0));
+      this->musicActive = (byte)0x1;
       return;
     }
   }
-  ((char *)this)[0x44] = (byte)0x1;
-  if (*(bool **)((char *)this + 100) != (bool *)0x0) {
-    FMOD::ChannelControl::isPlaying(*(bool **)((char *)this + 100));
-    if (*(int *)((char *)this + 100) != 0) {
+  this->musicActive = (byte)0x1;
+  if ((*(bool **)&this->musicChannel) != (bool *)0x0) {
+    FMOD::ChannelControl::isPlaying((*(bool **)&this->musicChannel));
+    if ((*(int *)&this->musicChannel) != 0) {
       local_5 = (char)((uint)this >> 0x18);
       if (local_5 != '\0') {
         return;
       }
-      FMOD::ChannelControl::setPaused(SUB41(*(int *)((char *)this + 100),0));
+      FMOD::ChannelControl::setPaused(SUB41((*(int *)&this->musicChannel),0));
       return;
     }
   }
@@ -335,25 +335,25 @@ void SoundEngine::playNewTrack()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  this_00 = (ghidra::vector *)((char *)this + 0x4c);
+  this_00 = (ghidra::vector *)&this->shuffleQueue;
   local_34 = this;
-  if ((uint)(*(int *)((char *)this + 0x50) - *(int *)this_00) < 4) {
+  if ((uint)((*(int *)((char *)&this->shuffleQueue + 0x4)) - *(int *)this_00) < 4) {
     debugPrint("GAME","Shuffling music tracks...");
-    ghidra::lib::vector__vector((ghidra::vector *)&local_44,(ghidra::vector *)((char *)this + 0x58));
+    ghidra::lib::vector__vector((ghidra::vector *)&local_44,(ghidra::vector *)&this->playlist);
     // [seh] local_8 = 0;
     iVar6 = local_40;
     for (iVar3 = local_40 - local_44; iVar3 >> 2 != 0; iVar3 = iVar6 - iVar3) {
       iVar12 = iVar6 - local_44;
       iVar4 = rand();
       iVar3 = local_44;
-      ppAVar1 = *(AnimationFrames ***)((char *)this + 0x50);
+      ppAVar1 = (*(AnimationFrames ***)((char *)&this->shuffleQueue + 0x4));
       local_30 = *(AnimationFrames **)(local_44 + (iVar4 % (iVar12 >> 2)) * 4);
-      if (*(AnimationFrames ***)((char *)this + 0x54) == ppAVar1) {
+      if ((*(AnimationFrames ***)((char *)&this->shuffleQueue + 0x8)) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar1,&local_30);
       }
       else {
         *ppAVar1 = local_30;
-        *(int *)((char *)this + 0x50) = *(int *)((char *)this + 0x50) + 4;
+        (*(int *)((char *)&this->shuffleQueue + 0x4)) = (*(int *)((char *)&this->shuffleQueue + 0x4)) + 4;
       }
       piVar5 = (int *)ghidra::lib::remove___x28_x29();
       iVar4 = *piVar5;
@@ -366,11 +366,11 @@ void SoundEngine::playNewTrack()
     ghidra::lib::vector___x7evector((ghidra::vector *)&local_44);
   }
   pSVar15 = local_34;
-  if (*(int *)(local_34 + 100) != 0) {
+  if ((*(int *)&local_34->musicChannel) != 0) {
     FMOD::ChannelControl::stop();
   }
   ((byte *)(pSVar15))[0x44] = 1;
-  uVar13 = *(int *)((char *)this + 0x50) - (int)*(undefined4 **)this_00 >> 2;
+  uVar13 = (*(int *)((char *)&this->shuffleQueue + 0x4)) - (int)*(undefined4 **)this_00 >> 2;
   if (uVar13 < 2) {
     uVar7 = **(undefined4 **)this_00;
   }
@@ -378,27 +378,27 @@ void SoundEngine::playNewTrack()
     iVar6 = rand();
     uVar7 = *(undefined4 *)(*(int *)this_00 + (iVar6 % (int)uVar13) * 4);
   }
-  *(undefined4 *)(pSVar15 + 0x48) = uVar7;
-  local_30 = *(AnimationFrames **)(pSVar15 + 0x50);
+  (*(undefined4 *)&pSVar15->currentTrack) = uVar7;
+  local_30 = (*(AnimationFrames **)((char *)&pSVar15->shuffleQueue + 0x4));
   puVar8 = (undefined4 *)ghidra::lib::remove___x28_x29();
   pAVar2 = (AnimationFrames *)*puVar8;
   if (pAVar2 != local_30) {
-    sVar14 = *(int *)(pSVar15 + 0x50) - (int)local_30;
+    sVar14 = (*(int *)((char *)&pSVar15->shuffleQueue + 0x4)) - (int)local_30;
     memmove(pAVar2,local_30,sVar14);
-    *(AnimationFrames **)(local_34 + 0x50) = pAVar2 + sVar14;
+    (*(AnimationFrames **)((char *)&local_34->shuffleQueue + 0x4)) = pAVar2 + sVar14;
     pSVar15 = local_34;
   }
   debugPrint("GAME","Playing new track: %s by %s");
   ppSVar17 = (Sound **)0x0;
   pFVar16 = (FMOD_CREATESOUNDEXINFO *)0x0;
-  ghidra::str::ctor(abStack_78,*(std::string **)(pSVar15 + 0x48));
+  ghidra::str::ctor(abStack_78,(*(std::string **)&pSVar15->currentTrack));
   puVar8 = (undefined4 *)OSInterface::getSoundLocationForAsset(*(std::string *)(abStack_78));
   // [seh] local_8 = 1;
   if (0xf < (uint)puVar8[5]) {
     puVar8 = (undefined4 *)*puVar8;
   }
   uStack_6c = 0x55a13d;
-  FVar9 = FMOD::System::createSound(*(char **)(pSVar15 + 0x6c),(uint)puVar8,pFVar16,ppSVar17);
+  FVar9 = FMOD::System::createSound((*(char **)&pSVar15->system),(uint)puVar8,pFVar16,ppSVar17);
   // [seh] local_8 = 0xffffffff;
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
@@ -421,10 +421,10 @@ void SoundEngine::playNewTrack()
   }
   uStack_6c = 0x55a1c7;
   FVar9 = FMOD::System::playSound
-                    (*(Sound **)(pSVar15 + 0x6c),*(ChannelGroup **)(pSVar15 + 0x68),false,
+                    ((*(Sound **)&pSVar15->system),pSVar15->channelGroup,false,
                      (Channel **)0x0);
   if (FVar9 == 0) {
-    FMOD::ChannelControl::setVolume(*(float *)(pSVar15 + 100));
+    FMOD::ChannelControl::setVolume((*(float *)&pSVar15->musicChannel));
   }
   else {
     debugPrint("ERROR","failed to play music %s");
@@ -444,16 +444,16 @@ void SoundEngine::resetSoundVolume()
   uint uVar3;
   
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x2c);
-  if (*(int *)((char *)this + 0x30) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->sounds);
+  if ((*(int *)((char *)&this->sounds + 0x4)) - iVar2 >> 2 != 0) {
     do {
       iVar2 = *(int *)(iVar2 + uVar3 * 4);
       if ((*(int *)(iVar2 + 0x34) != 0) && (fVar1 = *(float *)(iVar2 + 0x30), fVar1 != 0.0)) {
         FMOD::ChannelControl::setVolume(fVar1);
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x2c);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x30) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->sounds);
+    } while (uVar3 < (uint)((*(int *)((char *)&this->sounds + 0x4)) - iVar2 >> 2));
   }
   return;
 }
@@ -463,8 +463,8 @@ void SoundEngine::resetSoundVolume()
 void SoundEngine::setMusicVolume(float param_1)
 
 {
-  FMOD::ChannelControl::isPlaying(*(bool **)((char *)this + 100));
-  FMOD::ChannelControl::setVolume(*(float *)((char *)this + 100));
+  FMOD::ChannelControl::isPlaying((*(bool **)&this->musicChannel));
+  FMOD::ChannelControl::setVolume((*(float *)&this->musicChannel));
   return;
 }
 
@@ -516,10 +516,10 @@ void SoundEngine::runLogic(float param_1)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar5;
   if (*(int *)(g_gameData + 0xd0) == 0) goto LAB_0055a6ee;
-  if (*(int *)((char *)this + 0x48) == 0) {
-    pSVar7 = this + 0xc;
-    *(undefined4 *)((char *)this + 0x1c) = 0;
-    if (0xf < *(uint *)((char *)this + 0x20)) {
+  if ((*(int *)&this->currentTrack) == 0) {
+    pSVar7 = (SoundEngine *)((char *)&this->musicLabel);
+    (*(undefined4 *)((char *)&this->musicLabel + 0x10)) = 0;
+    if (0xf < (*(uint *)((char *)&this->musicLabel + 0x14))) {
       pSVar7 = *(SoundEngine **)pSVar7;
     }
     *(byte *)(pSVar7) = 0;
@@ -529,7 +529,7 @@ void SoundEngine::runLogic(float param_1)
     local_18 = 0xf;
     local_2c[0] = (std::string *)((uint)local_2c[0] & 0xffffff00);
     // [seh] local_8 = 0;
-    if ((((char *)this)[0x44] == (byte)0x0) || (*(char *)(*(int *)(g_gameData + 0xd0) + 0xe4) != '\0'))
+    if ((this->musicActive == (byte)0x0) || (*(char *)(*(int *)(g_gameData + 0xd0) + 0xe4) != '\0'))
     {
       pcVar17 = "`8";
     }
@@ -537,13 +537,13 @@ void SoundEngine::runLogic(float param_1)
       pcVar17 = "`%";
     }
     ghidra::str::append((std::string *)local_2c,pcVar17,2);
-    iVar14 = *(int *)((char *)this + 0x48);
+    iVar14 = (*(int *)&this->currentTrack);
     pcVar17 = (char *)(iVar14 + 0x30);
     if (0xf < *(uint *)(iVar14 + 0x44)) {
       pcVar17 = *(char **)(iVar14 + 0x30);
     }
     ghidra::str::append((std::string *)local_2c,pcVar17,*(uint *)(iVar14 + 0x40));
-    if ((((char *)this)[0x44] == (byte)0x0) || (*(char *)(*(int *)(g_gameData + 0xd0) + 0xe4) != '\0'))
+    if ((this->musicActive == (byte)0x0) || (*(char *)(*(int *)(g_gameData + 0xd0) + 0xe4) != '\0'))
     {
       uVar18 = 3;
       pcVar17 = " - ";
@@ -553,40 +553,40 @@ void SoundEngine::runLogic(float param_1)
       pcVar17 = " `7- `!";
     }
     ghidra::str::append((std::string *)local_2c,pcVar17,uVar18);
-    iVar14 = *(int *)((char *)this + 0x48);
+    iVar14 = (*(int *)&this->currentTrack);
     pcVar17 = (char *)(iVar14 + 0x18);
     if (0xf < *(uint *)(iVar14 + 0x2c)) {
       pcVar17 = *(char **)(iVar14 + 0x18);
     }
     ghidra::str::append((std::string *)local_2c,pcVar17,*(uint *)(iVar14 + 0x28));
-    if (*(int *)(*(int *)((char *)this + 0x48) + 0x40) + 3 + *(int *)(*(int *)((char *)this + 0x48) + 0x28) < 0xe) {
-      if ((std::string *)((char *)this + 0xc) != (std::string *)local_2c) {
+    if (*(int *)((*(int *)&this->currentTrack) + 0x40) + 3 + *(int *)((*(int *)&this->currentTrack) + 0x28) < 0xe) {
+      if ((std::string *)&this->musicLabel != (std::string *)local_2c) {
         pbVar6 = (std::string *)local_2c;
         if (0xf < local_18) {
           pbVar6 = local_2c[0];
         }
-        ghidra::str::assign((std::string *)((char *)this + 0xc),(char *)pbVar6,local_1c);
+        ghidra::str::assign((std::string *)&this->musicLabel,(char *)pbVar6,local_1c);
       }
     }
     else {
-      fVar1 = *(float *)((char *)this + 8);
-      *(float *)((char *)this + 8) = fVar1 - in_XMM1_Da;
+      fVar1 = this->marqueeTimer;
+      this->marqueeTimer = fVar1 - in_XMM1_Da;
       if (fVar1 - in_XMM1_Da <= 0.0) {
-        *(int *)((char *)this + 4) = *(int *)((char *)this + 4) + 1;
-        *(undefined4 *)((char *)this + 8) = 0x3e800000;
-        if (local_1c <= *(uint *)((char *)this + 4)) {
-          *(undefined4 *)((char *)this + 4) = 0;
-          *(undefined4 *)((char *)this + 8) = 0x41200000;
+        this->marqueePosition = this->marqueePosition + 1;
+        (*(undefined4 *)&this->marqueeTimer) = 0x3e800000;
+        if (local_1c <= this->marqueePosition) {
+          this->marqueePosition = 0;
+          (*(undefined4 *)&this->marqueeTimer) = 0x41200000;
         }
       }
     }
-    pSVar7 = this + 0xc;
+    pSVar7 = (SoundEngine *)((char *)&this->musicLabel);
     local_50 = 0;
     local_4c = 0;
     local_45 = '\0';
-    *(undefined4 *)((char *)this + 0x1c) = 0;
-    if (0xf < *(uint *)((char *)this + 0x20)) {
-      pSVar7 = *(SoundEngine **)((char *)this + 0xc);
+    (*(undefined4 *)((char *)&this->musicLabel + 0x10)) = 0;
+    if (0xf < (*(uint *)((char *)&this->musicLabel + 0x14))) {
+      pSVar7 = (*(SoundEngine **)&this->musicLabel);
     }
     *(byte *)(pSVar7) = 0;
     uVar16 = 0;
@@ -610,7 +610,7 @@ void SoundEngine::runLogic(float param_1)
             goto LAB_0055a519;
           }
           iVar14 = local_50 + 1;
-          bVar4 = *(int *)((char *)this + 4) <= local_50;
+          bVar4 = this->marqueePosition <= local_50;
           local_50 = iVar14;
           if ((bVar4) && ((int)local_4c < 0xe)) {
             local_4c = local_4c + 1;
@@ -637,7 +637,7 @@ LAB_0055a519:
             pcVar12 = *(char **)pcVar17;
           }
           ghidra::str::append
-                    ((std::string *)((char *)this + 0xc),pcVar12,*(uint *)(pcVar17 + 0x10));
+                    ((std::string *)&this->musicLabel,pcVar12,*(uint *)(pcVar17 + 0x10));
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
           pbVar6 = local_2c[0];
           uVar18 = local_18;
@@ -673,61 +673,61 @@ LAB_0055a59a:
       operator_delete(pbVar8,pnVar15);
     }
   }
-  if (((char *)this)[0x44] != (byte)0x0) {
-    if (*(int *)((char *)this + 0x48) != 0) {
-      if ((*(bool **)((char *)this + 100) == (bool *)0x0) ||
-         (FMOD::ChannelControl::isPlaying(*(bool **)((char *)this + 100)), local_45 == '\0')) {
-        *(undefined4 *)((char *)this + 0x48) = 0;
+  if (this->musicActive != (byte)0x0) {
+    if ((*(int *)&this->currentTrack) != 0) {
+      if (((*(bool **)&this->musicChannel) == (bool *)0x0) ||
+         (FMOD::ChannelControl::isPlaying((*(bool **)&this->musicChannel)), local_45 == '\0')) {
+        (*(undefined4 *)&this->currentTrack) = 0;
       }
-      if (*(int *)((char *)this + 0x48) != 0) goto LAB_0055a5f9;
+      if ((*(int *)&this->currentTrack) != 0) goto LAB_0055a5f9;
     }
     playNewTrack();
   }
 LAB_0055a5f9:
   uVar18 = 0;
-  iVar14 = *(int *)((char *)this + 0x2c);
-  if (*(int *)((char *)this + 0x30) - iVar14 >> 2 != 0) {
+  iVar14 = (*(int *)&this->sounds);
+  if ((*(int *)((char *)&this->sounds + 0x4)) - iVar14 >> 2 != 0) {
     do {
       iVar14 = *(int *)(uVar18 * 4 + iVar14);
       if ((*(char *)(iVar14 + 0x20) == '\0') &&
          ((FVar9 = FMOD::ChannelControl::isPlaying(*(bool **)(iVar14 + 0x30)), FVar9 != 0 ||
           (local_45 == '\0')))) {
-        ppAVar2 = *(AnimationFrames ***)((char *)this + 0x3c);
-        ppAVar10 = (AnimationFrames **)(*(int *)((char *)this + 0x2c) + uVar18 * 4);
-        if (*(AnimationFrames ***)((char *)this + 0x40) == ppAVar2) {
-          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x38),ppAVar2,ppAVar10);
+        ppAVar2 = (*(AnimationFrames ***)((char *)&this->finishedSounds + 0x4));
+        ppAVar10 = (AnimationFrames **)((*(int *)&this->sounds) + uVar18 * 4);
+        if ((*(AnimationFrames ***)((char *)&this->finishedSounds + 0x8)) == ppAVar2) {
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->finishedSounds,ppAVar2,ppAVar10);
         }
         else {
           *ppAVar2 = *ppAVar10;
-          *(int *)((char *)this + 0x3c) = *(int *)((char *)this + 0x3c) + 4;
+          (*(int *)((char *)&this->finishedSounds + 0x4)) = (*(int *)((char *)&this->finishedSounds + 0x4)) + 4;
         }
       }
       uVar18 = uVar18 + 1;
-      iVar14 = *(int *)((char *)this + 0x2c);
-    } while (uVar18 < (uint)(*(int *)((char *)this + 0x30) - iVar14 >> 2));
+      iVar14 = (*(int *)&this->sounds);
+    } while (uVar18 < (uint)((*(int *)((char *)&this->sounds + 0x4)) - iVar14 >> 2));
   }
-  iVar14 = *(int *)((char *)this + 0x38);
-  if (*(int *)((char *)this + 0x3c) - iVar14 >> 2 != 0) {
+  iVar14 = (*(int *)&this->finishedSounds);
+  if ((*(int *)((char *)&this->finishedSounds + 0x4)) - iVar14 >> 2 != 0) {
     local_4c = 0;
     do {
       this_00 = *(SoundLet **)(iVar14 + local_4c * 4);
-      pvVar13 = *(void **)((char *)this + 0x30);
-      puVar11 = (undefined4 *)ghidra::lib::remove___x28_x29(*(undefined4 *)((char *)this + 0x2c),pvVar13,uVar5);
+      pvVar13 = (*(void **)((char *)&this->sounds + 0x4));
+      puVar11 = (undefined4 *)ghidra::lib::remove___x28_x29((*(undefined4 *)&this->sounds),pvVar13,uVar5);
       pvVar3 = (void *)*puVar11;
       uVar18 = extraout_ECX;
       if (pvVar3 != pvVar13) {
-        iVar14 = *(int *)((char *)this + 0x30);
+        iVar14 = (*(int *)((char *)&this->sounds + 0x4));
         memmove(pvVar3,pvVar13,iVar14 - (int)pvVar13);
-        *(int *)((char *)this + 0x30) = (iVar14 - (int)pvVar13) + (int)pvVar3;
+        (*(int *)((char *)&this->sounds + 0x4)) = (iVar14 - (int)pvVar13) + (int)pvVar3;
         uVar18 = extraout_ECX_00;
       }
       if (this_00 != (SoundLet *)0x0) {
         SoundLet::_scalar_deleting_destructor_(this_00,uVar18);
       }
       local_4c = local_4c + 1;
-      iVar14 = *(int *)((char *)this + 0x38);
-    } while (local_4c < (uint)(*(int *)((char *)this + 0x3c) - iVar14 >> 2));
-    *(int *)((char *)this + 0x3c) = iVar14;
+      iVar14 = (*(int *)&this->finishedSounds);
+    } while (local_4c < (uint)((*(int *)((char *)&this->finishedSounds + 0x4)) - iVar14 >> 2));
+    (*(int *)((char *)&this->finishedSounds + 0x4)) = iVar14;
   }
   FMOD::System::update();
 LAB_0055a6ee:
