@@ -1501,7 +1501,7 @@ std::string * UI_IconTray::getDragLook(std::string * param_2, float param_3, flo
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if (((this->dragCommand != 0) &&
-      (iVar1 = *(int *)(g_gameData + 0xd0), *(int *)(iVar1 + 0xd4) == 3)) &&
+      (iVar1 = *(int *)((char *)g_gameData + 0xd0), *(int *)(iVar1 + 0xd4) == 3)) &&
      (*(int *)(iVar1 + 0xf8) == 2)) {
     iVar3 = (int)param_3;
     if ((iVar3 < 0) || (*(int *)((char *)this + 0x2a0) < iVar3)) {
@@ -1548,7 +1548,7 @@ int UI_IconTray::getDragValue(float param_2, float param_3)
   int iVar3;
   
   if (((this->dragCommand == 0) ||
-      (iVar1 = *(int *)(g_gameData + 0xd0), *(int *)(iVar1 + 0xd4) != 3)) ||
+      (iVar1 = *(int *)((char *)g_gameData + 0xd0), *(int *)(iVar1 + 0xd4) != 3)) ||
      (*(int *)(iVar1 + 0xf8) != 2)) {
     iVar2 = -1;
   }
@@ -1601,8 +1601,8 @@ void UI_IconTray::dragOnto(undefined4 param_1, int param_2, float param_4, float
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   local_14 = uVar1;
-  if (((this->dragCommand != 0) && (*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) == 3)) &&
-     (*(int *)(*(int *)(g_gameData + 0xd0) + 0xf8) == 2)) {
+  if (((this->dragCommand != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xd4) == 3)) &&
+     (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xf8) == 2)) {
     local_40 = (int)param_4;
     if ((local_40 < 0) || (*(int *)((char *)this + 0x2a0) < local_40)) {
       local_40 = -1;
@@ -1623,7 +1623,7 @@ void UI_IconTray::dragOnto(undefined4 param_1, int param_2, float param_4, float
     // [seh] local_8._0_1_ = 1;
     if (local_18 != (ghidra::lib::function_t *)0x0) {
       local_58 = (double)param_2;
-      local_40 = *(int *)(g_gameData + 0xd0);
+      local_40 = *(int *)((char *)g_gameData + 0xd0);
       local_50[0] = (double)iVar2;
       local_50[1] = 0.0;
       (**(code **)(*(int *)local_18 + 8))(&local_40,&local_58,local_50,local_50 + 1,uVar1);
