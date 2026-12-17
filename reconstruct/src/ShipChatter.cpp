@@ -32,13 +32,13 @@ void ShipChatter::runLogic(float param_1)
   // [seh] puStack_c = &DAT_005c4080;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if ((*(int *)((char *)this + 0x2c) - *(int *)((char *)this + 0x28) >> 2 != 0) &&
-     (fVar1 = *(float *)((char *)this + 0x24), *(float *)((char *)this + 0x24) = fVar1 - in_XMM1_Da,
+  if ((((char *)this->messagesEnd - (char *)this->messagesBegin) >> 2 != 0) &&
+     (fVar1 = this->messageTimer, this->messageTimer = fVar1 - in_XMM1_Da,
      fVar1 - in_XMM1_Da <= 0.0)) {
     iVar3 = rand();
-    *(float *)((char *)this + 0x24) = (float)(iVar3 % 6 + 5);
+    this->messageTimer = (float)(iVar3 % 6 + 5);
     getCurrentTransmissionQuality();
-    this_00 = (LiveMessage *)**(undefined4 **)((char *)this + 0x28);
+    this_00 = (LiveMessage *)*(undefined4 *)this->messagesBegin;
     uStack_54 = 0x51a2d9;
     ghidra::str::ctor(abStack_4c,(std::string *)(this_00 + 0x38));
     // [seh] local_8 = 0;
@@ -48,8 +48,8 @@ void ShipChatter::runLogic(float param_1)
     pCVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
     (pCVar4)->addLiveMessage(CommsType(), *(std::string *)(abStack_4c), *(std::string *)(abStack_64), 0);
-    puVar2 = *(undefined4 **)((char *)this + 0x2c);
-    puVar8 = *(undefined4 **)((char *)this + 0x28);
+    puVar2 = (undefined4 *)this->messagesEnd;
+    puVar8 = (undefined4 *)this->messagesBegin;
     pSVar6 = extraout_ECX;
     if (puVar8 != puVar2) {
       do {
@@ -75,10 +75,10 @@ void ShipChatter::runLogic(float param_1)
           } while (pSVar6 != pSVar7);
         }
         if (puVar8 != puVar2) {
-          iVar3 = *(int *)((char *)this + 0x2c);
+          iVar3 = (int)this->messagesEnd;
           uStack_40 = 0x51a368;
           memmove(puVar8,puVar2,iVar3 - (int)puVar2);
-          *(int *)((char *)this + 0x2c) = (iVar3 - (int)puVar2) + (int)puVar8;
+          (*(int *)&this->messagesEnd) = (iVar3 - (int)puVar2) + (int)puVar8;
           pSVar6 = this;
         }
       }
@@ -109,8 +109,8 @@ int ShipChatter::getCurrentTransmissionQuality()
   // [seh] ExceptionList = &local_10;
   local_18 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
   local_14 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30);
-  local_20 = (float)*(double *)(*(int *)this + 0x28);
-  local_1c = (float)*(double *)(*(int *)this + 0x30);
+  local_20 = (float)*(double *)((*(int *)&this->ship) + 0x28);
+  local_1c = (float)*(double *)((*(int *)&this->ship) + 0x30);
   // [seh] local_8 = 1;
   fVar2 = ((Vec2 *)&local_20)->getDistanceSq(*(Vec2 *)&local_18);
   fVar1 = (float)(0x5f3759df - ((uint)fVar2 >> 1));
@@ -179,17 +179,17 @@ void ShipChatter::addMessage(int hg_pdb_p0, std::string hg_pdb_p1, std::string h
   iVar4 = getCurrentTransmissionQuality();
   *(int *)(this_01 + 0x34) = iVar4;
   (this_01)->generateRealMessage();
-  ppAVar1 = *(AnimationFrames ***)((char *)this + 0x2c);
-  if (*(AnimationFrames ***)((char *)this + 0x30) == ppAVar1) {
+  ppAVar1 = (AnimationFrames **)this->messagesEnd;
+  if ((AnimationFrames **)this->messagesCap == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x28),ppAVar1,(AnimationFrames **)&local_14);
+              ((ghidra::vector *)&this->messagesBegin,ppAVar1,(AnimationFrames **)&local_14);
   }
   else {
     *ppAVar1 = (AnimationFrames *)this_01;
-    *(int *)((char *)this + 0x2c) = *(int *)((char *)this + 0x2c) + 4;
+    (*(int *)&this->messagesEnd) = (*(int *)&this->messagesEnd) + 4;
   }
-  if ((*(int *)((char *)this + 0x2c) - *(int *)((char *)this + 0x28) & 0xfffffffcU) == 4) {
-    *(undefined4 *)((char *)this + 0x24) = 0;
+  if ((((int)this->messagesEnd - (int)this->messagesBegin) & 0xfffffffcU) == 4) {
+    (*(undefined4 *)&this->messageTimer) = 0;
   }
   if (0xf < in_stack_0000001c) {
     pnVar5 = (nothrow_t *)(in_stack_0000001c + 1);
