@@ -137,9 +137,9 @@ void AIScavenge::enterState()
   int iVar1;
   
   this_00 = *(Ship **)((char *)this + 0x24);
-  if (*(int *)(this_00 + 0xd4) == 1) {
+  if (*(int *)((char *)this_00 + 0xd4) == 1) {
     (this_00)->clearWaypointFlags();
-    *(undefined4 *)(this_00 + 0x1c8) = *(undefined4 *)(this_00 + 0x1c4);
+    *(undefined4 *)((char *)this_00 + 0x1c8) = *(undefined4 *)((char *)this_00 + 0x1c4);
     iVar1 = *(int *)((char *)this + 0x24);
     *(undefined4 *)(iVar1 + 0xd4) = 0;
     *(undefined4 *)(iVar1 + 0x2c0) = 0;
@@ -161,9 +161,9 @@ void AIScavenge::leaveState()
   this_00 = *(Ship **)((char *)this + 0x24);
   this->targetWarned = (byte)0x0;
   (*(undefined4 *)&this->targetWreck) = 0;
-  if (*(int *)(this_00 + 0xd4) == 1) {
+  if (*(int *)((char *)this_00 + 0xd4) == 1) {
     (this_00)->clearWaypointFlags();
-    *(undefined4 *)(this_00 + 0x1c8) = *(undefined4 *)(this_00 + 0x1c4);
+    *(undefined4 *)((char *)this_00 + 0x1c8) = *(undefined4 *)((char *)this_00 + 0x1c4);
     iVar1 = *(int *)((char *)this + 0x24);
     *(undefined4 *)(iVar1 + 0xd4) = 0;
     *(undefined4 *)(iVar1 + 0x2c0) = 0;
@@ -313,7 +313,7 @@ void AIScavenge::runLogic(float param_1)
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
   pSVar7 = *(Ship **)((char *)this + 0x24);
-  if ((((byte *)pSVar7)[0x2ec] != (byte)0x0) || (*(int *)(pSVar7 + 0xd4) == 1)) goto LAB_00501bc1;
+  if ((((byte *)pSVar7)[0x2ec] != (byte)0x0) || (*(int *)((char *)pSVar7 + 0xd4) == 1)) goto LAB_00501bc1;
   fVar16 = 5.0;
   if (5.0 < (1.5 - fVar17 * 0.5 * local_48 * local_48) * local_48 * fVar17) {
     randomPositionWithinRadius(Vec2(), 0.0f);
@@ -321,7 +321,7 @@ void AIScavenge::runLogic(float param_1)
     // [seh] local_8._0_1_ = 0xb;
     // [seh] local_8._1_3_ = 0;
     (pSVar7)->clearWaypointFlags();
-    *(undefined4 *)(pSVar7 + 0x1c8) = *(undefined4 *)(pSVar7 + 0x1c4);
+    *(undefined4 *)((char *)pSVar7 + 0x1c8) = *(undefined4 *)((char *)pSVar7 + 0x1c4);
     (pSVar7)->mapCourseTo();
     goto LAB_00501bc1;
   }
@@ -400,8 +400,8 @@ LAB_00501a0e:
     bVar1 = false;
   }
   else {
-    local_4c = (float)*(double *)(pSVar7 + 0x28);
-    fVar17 = (float)*(double *)(pSVar7 + 0x30);
+    local_4c = (float)*(double *)((char *)pSVar7 + 0x28);
+    fVar17 = (float)*(double *)((char *)pSVar7 + 0x30);
     // [seh] local_8 = 8;
     local_50 = (undefined1 *)0x3;
     local_48 = fVar17;
@@ -425,7 +425,7 @@ LAB_00501a0e:
     (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3, *(std::string *)(local_84), *(std::string *)(local_9c));
     if (((byte *)pSVar7)[0x234] != (byte)0x0) {
       uStack_7c = 0x501aaf;
-      (this_02)->addLogLine(*(LogPriority *)(pSVar7 + 0x224), (char *)&DAT_00000004);
+      (this_02)->addLogLine(*(LogPriority *)((char *)pSVar7 + 0x224), (char *)&DAT_00000004);
     }
     if (0xf < local_18) {
       pnVar11 = (nothrow_t *)(local_18 + 1);
