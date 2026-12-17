@@ -254,7 +254,8 @@ wire protocol constant.
      `Singleton.c:125-132`), i.e. the game expects `sizeof(RakPeer) == 0x5e0`.
    - Network calls use `RakPeerInterface` vtable slots: `+4` for `Startup`,
      `+0x1c` for `SetMaximumIncomingConnections`, `+0x30` for `Connect`, `+0x38`
-     for `Shutdown` in `NetworkClient.c` (`:99`, `:121`, `:167`, `:212`).
+     for `Shutdown` in `NetworkClient.c` (`:118`, `:168`, `:216`; `+0x1c` is in
+     `Game.c:111`).
 
 ### 2.3 What to pin for a rebuild
 
@@ -485,14 +486,14 @@ Key exact citations:
   `:909`, `:953`.
 - `Decompile C/ois.exe/RakNet/RakPeer.c:1221,3245,3384,4348,4442,4511,4525`;
   `RakPeer.h:19,55,58,80,81,84,85`.
-- `Decompile C/ois.exe/game/NetworkClient.c:16-25,99,121,165-230`;
+- `Decompile C/ois.exe/game/NetworkClient.c:16-25,118,168,216,165-230`;
   `Decompile C/ois.exe/game/Game.c:100-115`;
   `Decompile C/ois.exe/game/OISConfiguration.c:728-749`.
 - `reconstruct/include/ois/ghidra_compat.h:228-239`;
   `reconstruct/include/ois/ghidra_lib_stubs.hpp` (67 function-template
   declarations, 2 `static vftable` declarations);
   `reconstruct/include/ois/ois_globals.hpp` (2,430 externs);
-  `reconstruct/include/ois/free_functions.hpp` (300 prototype lines).
+  `reconstruct/include/ois/free_functions.hpp` (307 prototype lines, 298 ending with `;`).
 - `reconstruct/include/ois/ois_fwd.hpp:543-655` (RakNet placeholder types),
   `:691-720` (FMOD namespace placeholders).
 - `reconstruct/COMPILE_STATUS.md` (249/249 clean, 0 errors; 7,452

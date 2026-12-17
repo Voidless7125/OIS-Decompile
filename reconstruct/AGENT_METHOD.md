@@ -40,7 +40,7 @@ has the state and the to-do list; `PLAN.md` has the project ground rules.
 |---|---|
 | `Decompile C/ois.exe/game/<Class>.c` + `.h`, `types/*.h`, `globals.c`, `RakNet/`, `cocos2d/`, `std/`, `DataStructures/`, `functions/` | The Ghidra export: every function body, offset access, stack slot, call argument the original analysis saw. Server side is under `Decompile C/ois_server.exe/`. This is the primary evidence for layouts and control flow. |
 | `ois.pdb` (client only) | Public symbols with full MSVC manglings (~4,965 game member/static functions, plus RakNet/CRT/Winsock types). Good for exact signatures, const-ness, static-vs-member, return types, hidden (sret) arguments. It does **not** contain game class layouts or game enum enumerators. `llvm-pdbutil dump -publics` / `dump -types` (v18 was used). |
-| `pdb_work/` scratch artefacts (`.agent/`, git-excluded) | `sigs.json` (precomputed signatures for callees whose arguments Ghidra dropped), `pdb_funcs.json` (mangled game names), `callsite_ctx.py` (PDB symbol → VA → scan `.text` for `E8` calls → enclosing function + preceding instructions; needs `pefile` + `capstone`). Recreate from `ois.pdb` as needed; not part of the release. |
+| `pdb_work/` scratch artefacts (kept outside the tracked tree) | `sigs.json` (precomputed signatures for callees whose arguments Ghidra dropped), `pdb_funcs.json` (mangled game names), `callsite_ctx.py` (PDB symbol → VA → scan `.text` for `E8` calls → enclosing function + preceding instructions; needs `pefile` + `capstone`). Recreate from `ois.pdb` as needed; not part of the release. |
 | Repository binaries (`ois.exe`, `ois_server.exe`, DLLs, `libcocos2d.lib`) | Version/import checks, and raw disassembly when the PDB has no symbol. |
 | Code comments already in the tree | `// +0xNNN` field comments with `[File.c:LINE]` citations in headers; `// [pdb]` / `// [arg]` notes where a signature or argument was recovered; `static_assert(sizeof(...) == N)` in layout headers. These are the evidence that survives in the release. |
 
@@ -143,7 +143,7 @@ Rules for the layout block:
 
 ### Step 5 — verify with throwaway asserts
 
-Write a scratch translation unit (keep it under `.agent/`, not in the tree):
+Write a scratch translation unit (keep it outside the tracked tree):
 
 ```cpp
 #include "ois/Foo.hpp"
@@ -326,7 +326,7 @@ Cases handled with this method that are worth recognising:
 - `Singleton<void>::instance->method()`: the class is named by the adjacent
   inlined init check `if (instance == (X *)0) { … new (p) X(); }`. Retype the
   deref to `Singleton<X>::instance` (the script pattern is
-  `.agent/si_singleton_fix.py` from the pilot). At the pilot stage 63 such
+  a helper script used during the pilot). At the pilot stage 63 such
   sites existed across 17 files.
 - `setFlag` on `(FlagManager *)0`: a real singleton in `ecx`.
 
