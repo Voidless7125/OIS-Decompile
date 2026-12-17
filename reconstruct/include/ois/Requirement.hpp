@@ -6,6 +6,27 @@
 
 class Requirement {
 public:
+// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Requirement.c
+// (3 definitions, 97 receiver-relative accesses -> 9 distinct offsets) and the scalar deleting
+// destructor `operator_delete(this,(nothrow_t *)&DAT_00000040)` (Requirement.c:49).
+//
+// sizeof(Requirement) == 0x40; no base class (the dtor only destroys the two MSVC std::string
+// members at +0x08 and +0x20 and never resets a base vftable).  Under -m32 an MSVC
+// std::string is 0x18 bytes (buffer +0x00, size +0x10, capacity +0x14), hence size at +0x18
+// and +0x30 -> the dump's +0x18/+0x1c and +0x30/+0x34 accesses.
+// The +0x00 field is always spelled `*(T *)this` (no offset), so the scanner sees it only
+// via the base==0 path; +0x04 is ComparisonCheckType (4-byte enum, not the 1-byte placeholder
+// struct in ois_fwd.hpp), kept as int with the casts left in place.
+// .agent/check_requirement_layout.cpp asserts every offset; .agent/requirement_offsets.md
+// has the map.
+    int type;                                  // +0x000  int requirement kind parsed from the '<op><name><value>' string in the ctor: 1 has-name, 2 has-module, 3 money, 4 cargo, 5 free-weapon-slot, 6/7/8/9/10 skills/standing, 0xb headingtoneareststarbase, 0xc headingto, 0xd default, 0xe headingtostarbase, 0xf check; switch in checkReq [Requirement.c:79, :295]
+    int comparison;                            // +0x004  ComparisonCheckType (4-byte enum) comparison operator parsed by comparisonFromString(); compared/switched in checkReq; 0/1 set directly for the has-name cases [Requirement.c:63, :324]
+    std::string name;                          // +0x008  std::string (MSVC 0x18: buffer, size +0x18, cap +0x1c) first operand: requirement/target name, lowercased then uppercased in the ctor, compared with _Traits_equal in checkReq [Requirement.c:62]
+    std::string value;                         // +0x020  std::string (MSVC 0x18: buffer, size +0x30, cap +0x34) second operand (comparison value), constructed from the ctor's std::string argument [Requirement.c:119]
+    int valueInt;                              // +0x038  int numeric value parsed with atoi/strtol from the value string (money, cargo amount, skill level); 0 for string comparisons [Requirement.c:71, :471]
+    int itemId;                                // +0x03c  int Good id: first dword of the Good* record pGVar12 taken from g_gameData goods for item/equipment requirements; passed to CargoHold::amountHeld in checkReq [Requirement.c:121, :463, :815]
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     Requirement(undefined4 * param_2);
     bool checkReq(CargoHold * param_1, BankAccount * param_2);
     // MSVC scalar deleting destructor, called as a free function with the object
