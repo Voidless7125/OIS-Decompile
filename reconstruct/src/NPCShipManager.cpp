@@ -297,12 +297,12 @@ LAB_004a9ce2:
         pCVar2 = *(CargoHold **)((char *)param_1 + 0x1f8);
         iVar3 = local_24[0x17];
         if (((iVar6 < 0) || ((0 < *(int *)((char *)pCVar2 + 8) && (*(int *)((char *)pCVar2 + 8) <= iVar6)))) ||
-           (*(int *)(pCVar2 + iVar5) == 0)) {
+           (*(int *)((char *)pCVar2 + iVar5) == 0)) {
           (pCVar2)->addPod(iVar6);
         }
         iVar9 = iVar12;
         if ((iVar3 != 0) && (iVar3 - 1U < 3)) {
-          *(undefined1 *)(iVar3 + *(int *)(pCVar2 + iVar5)) = 1;
+          *(undefined1 *)(iVar3 + *(int *)((char *)pCVar2 + iVar5)) = 1;
         }
 LAB_004a9da2:
         *(undefined4 *)(*(int *)(*(int *)((char *)param_1 + 0x1f8) + iVar5) + 8) = 0x14;
@@ -313,12 +313,12 @@ LAB_004a9da2:
         pCVar2 = *(CargoHold **)((char *)param_1 + 0x1f8);
         if ((iVar6 < 0) ||
            (((0 < *(int *)((char *)pCVar2 + 8) && (*(int *)((char *)pCVar2 + 8) <= iVar6)) ||
-            (*(int *)(pCVar2 + iVar5) == 0)))) {
+            (*(int *)((char *)pCVar2 + iVar5) == 0)))) {
           (pCVar2)->addPod(iVar6);
         }
         iVar9 = iVar1;
         if ((iVar3 != 0) && (iVar3 - 1U < 3)) {
-          *(undefined1 *)(iVar3 + *(int *)(pCVar2 + iVar5)) = 1;
+          *(undefined1 *)(iVar3 + *(int *)((char *)pCVar2 + iVar5)) = 1;
         }
         goto LAB_004a9da2;
       }
@@ -1588,7 +1588,7 @@ void NPCShipManager::runSectorLogic(int param_1)
     local_4c = (*(NPCShipManager **)&this->sectorInfosBegin);
     iVar19 = 0;
     uVar17 = 0;
-    pNVar5 = local_4c + iVar11;
+    pNVar5 = (NPCShipManager *)((char *)local_4c + iVar11);
     piVar7 = *(int **)(*(int *)((char *)pNVar5 + 4) + 0xcc);
     piVar12 = *(int **)(*(int *)((char *)pNVar5 + 4) + 0xd0);
     uVar16 = (uint)((int)piVar12 + (3 - (int)piVar7)) >> 2;
@@ -1612,13 +1612,13 @@ void NPCShipManager::runSectorLogic(int param_1)
     local_48 = *(int **)(*(int *)(g_gameData + 0xcc) + 0xb4);
     if (local_48 == (int *)0xffffffff) {
       local_4c = (*(NPCShipManager **)&this->sectorInfosBegin);
-      local_48 = (&SM_PirateCount)[*(int *)(local_4c + iVar11 + 8)];
+      local_48 = (&SM_PirateCount)[*(int *)((char *)local_4c + iVar11 + 8)];
     }
     uVar17 = 0;
     iVar19 = 0;
-    pNVar5 = *(NPCShipManager **)(*(int *)(local_4c + iVar11 + 4) + 0xcc);
-    pNVar2 = *(NPCShipManager **)(*(int *)(local_4c + iVar11 + 4) + 0xd0);
-    uVar16 = (uint)(pNVar2 + (3 - (int)pNVar5)) >> 2;
+    pNVar5 = *(NPCShipManager **)(*(int *)((char *)local_4c + iVar11 + 4) + 0xcc);
+    pNVar2 = *(NPCShipManager **)(*(int *)((char *)local_4c + iVar11 + 4) + 0xd0);
+    uVar16 = (uint)((char *)pNVar2 + (3 - (int)pNVar5)) >> 2;
     if (pNVar2 < pNVar5) {
       uVar16 = 0;
     }
@@ -1633,7 +1633,7 @@ void NPCShipManager::runSectorLogic(int param_1)
       } while (uVar17 != uVar16);
     }
     if (iVar19 < (int)local_48) {
-      (pNVar5)->generateNewPirateVessel(*(int *)(local_4c + iVar11));
+      (pNVar5)->generateNewPirateVessel(*(int *)((char *)local_4c + iVar11));
     }
     piVar7 = *(int **)(g_gameData + 0x9c);
     iVar19 = *(int *)(g_gameData + 0xa0) - (int)piVar7 >> 2;
