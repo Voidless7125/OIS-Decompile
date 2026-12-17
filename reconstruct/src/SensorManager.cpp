@@ -73,10 +73,10 @@ void SensorManager::left(Ship * param_1)
     return;
   }
   iVar1 = 0;
-  if (-1 < *(int *)(param_1 + 0xfc) + -1) {
-    iVar1 = *(int *)(param_1 + 0xfc) + -1;
+  if (-1 < *(int *)((char *)param_1 + 0xfc) + -1) {
+    iVar1 = *(int *)((char *)param_1 + 0xfc) + -1;
   }
-  *(int *)(param_1 + 0xfc) = iVar1;
+  *(int *)((char *)param_1 + 0xfc) = iVar1;
   return;
 }
 
@@ -101,11 +101,11 @@ void SensorManager::right(Ship * param_1)
                (double)CONCAT44(param_1,unaff_retaddr),in_stack_00000008);
     return;
   }
-  iVar1 = *(int *)(param_1 + 0xfc) + 1;
+  iVar1 = *(int *)((char *)param_1 + 0xfc) + 1;
   if (3 < iVar1) {
     iVar1 = 3;
   }
-  *(int *)(param_1 + 0xfc) = iVar1;
+  *(int *)((char *)param_1 + 0xfc) = iVar1;
   return;
 }
 
