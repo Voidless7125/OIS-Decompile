@@ -45,7 +45,7 @@ void HackEngine::failHack(Ship * param_1)
   debugPrint("DETAIL","%s: Detected a ship trying to hack us. Determining response.");
   if ((iVar7 == 0) || (this_00 = *(LogSystem **)(iVar7 + 0x44), this_00 == (LogSystem *)0x0))
   goto LAB_005082a2;
-  iVar8 = *(int *)(this_00 + 0x70);
+  iVar8 = *(int *)((char *)this_00 + 0x70);
   if (iVar8 == 2) {
     uStack_58 = 0x5080fa;
     debugPrint("DETAIL","%s: Attacking this ship.");
@@ -55,16 +55,16 @@ void HackEngine::failHack(Ship * param_1)
   }
   else {
     if (iVar8 == 1) {
-      iVar8 = *(int *)(this_00 + 0x38);
+      iVar8 = *(int *)((char *)this_00 + 0x38);
       if (((iVar8 != 0) &&
           (this_00 = *(LogSystem **)(iVar8 + 0x24), this_00 != *(LogSystem **)(iVar8 + 0x1c))) &&
          (-1 < (int)this_00)) {
         uStack_58 = 0x50813c;
         debugPrint("DETAIL","%s: I\'ve been outed as a smuggler! Attacking this ship.");
         this_00 = *(LogSystem **)(iVar7 + 0x44);
-        if (*(char *)(*(int *)(this_00 + 0x38) + 0x28) != '\0') {
+        if (*(char *)(*(int *)((char *)this_00 + 0x38) + 0x28) != '\0') {
           *(undefined4 *)(iVar7 + 100) = 3;
-          *(undefined4 *)(this_00 + 0x70) = 2;
+          *(undefined4 *)((char *)this_00 + 0x70) = 2;
           iVar8 = *(int *)(iVar7 + 0x44);
           *(Ship **)(iVar8 + 0x40) = param_1;
           *(undefined1 **)(iVar8 + 0x44) = &DAT_42f00000;
@@ -220,12 +220,12 @@ void HackEngine::performHack(Ship * param_1, CommsData * param_2, BankAccount * 
     goto LAB_005091ce;
   }
   pbVar13 = (std::string *)(this_00 + 8);
-  if ((std::string *)(this_02 + 0x48) != pbVar13) {
+  if ((std::string *)((char *)this_02 + 0x48) != pbVar13) {
     if (0xf < *(uint *)(this_00 + 0x1c)) {
       pbVar13 = *(std::string **)pbVar13;
     }
     ghidra::str::assign
-              ((std::string *)(this_02 + 0x48),(char *)pbVar13,*(uint *)(this_00 + 0x18));
+              ((std::string *)((char *)this_02 + 0x48),(char *)pbVar13,*(uint *)(this_00 + 0x18));
   }
   pcVar24 = *(char **)(this_00 + 0x254);
   if (0xf < *(uint *)(pcVar24 + 0x14)) {
@@ -237,15 +237,15 @@ void HackEngine::performHack(Ship * param_1, CommsData * param_2, BankAccount * 
     pcVar16 = pcVar16 + 1;
   } while (cVar8 != '\0');
   ghidra::str::assign
-            ((std::string *)(this_02 + 0x60),pcVar24,(int)pcVar16 - (int)(pcVar24 + 1));
+            ((std::string *)((char *)this_02 + 0x60),pcVar24,(int)pcVar16 - (int)(pcVar24 + 1));
   pbVar13 = (std::string *)(this_00 + 0x238);
-  if ((std::string *)(this_02 + 0x90) != pbVar13) {
+  if ((std::string *)((char *)this_02 + 0x90) != pbVar13) {
     pbVar9 = pbVar13;
     if (0xf < *(uint *)(this_00 + 0x24c)) {
       pbVar9 = *(std::string **)pbVar13;
     }
     ghidra::str::assign
-              ((std::string *)(this_02 + 0x90),(char *)pbVar9,*(uint *)(this_00 + 0x248));
+              ((std::string *)((char *)this_02 + 0x90),(char *)pbVar9,*(uint *)(this_00 + 0x248));
   }
   (this_02)->describe(SUB41(local_2c,0), '\0');
   // [seh] local_8 = 0;
@@ -733,8 +733,8 @@ LAB_00508a9e:
     uStack_f4 = 0x509028;
     ghidra::str::ctor(abStack_ec,(std::string *)local_74);
     // [seh] local_8._0_1_ = 0x19;
-    pBVar22 = param_3 + 4;
-    if (0xf < *(uint *)(param_3 + 0x18)) {
+    pBVar22 = (BankAccount *)((char *)param_3 + 4);
+    if (0xf < *(uint *)((char *)param_3 + 0x18)) {
       pBVar22 = *(BankAccount **)pBVar22;
     }
     uStack_f4 = 0;
@@ -742,10 +742,10 @@ LAB_00508a9e:
     pBVar19 = pBVar22;
     do {
       BVar1 = *pBVar19;
-      pBVar19 = pBVar19 + 1;
+      pBVar19 = (BankAccount *)((char *)pBVar19 + 1);
     } while (BVar1 != (byte)0x0);
     uStack_110 = 0x509072;
-    ghidra::str::assign(abStack_104,(char *)pBVar22,(int)pBVar19 - (int)(pBVar22 + 1));
+    ghidra::str::assign(abStack_104,(char *)pBVar22,(int)pBVar19 - (int)((char *)pBVar22 + 1));
     // [seh] local_8._0_1_ = 0x1a;
     abStack_11c[0] = (std::string)0x0;
     ghidra::str::assign(abStack_11c,"LOCALHOST",9);
@@ -757,16 +757,16 @@ LAB_00508a9e:
       pEVar15 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar15;
       *(byte *)(pEVar15) = 0;
-      *(undefined4 *)(pEVar15 + 4) = 0;
-      *(undefined4 *)(pEVar15 + 8) = 0;
-      *(undefined4 *)(pEVar15 + 0xc) = 0;
-      *(undefined4 *)(pEVar15 + 0x10) = 0;
-      *(undefined4 *)(pEVar15 + 0x14) = 0;
-      *(undefined4 *)(pEVar15 + 0x18) = 0;
-      *(undefined4 *)(pEVar15 + 0x1c) = 0;
-      *(undefined4 *)(pEVar15 + 0x20) = 0;
-      *(undefined4 *)(pEVar15 + 0x24) = 0;
-      *(undefined4 *)(pEVar15 + 0x28) = 0;
+      *(undefined4 *)((char *)pEVar15 + 4) = 0;
+      *(undefined4 *)((char *)pEVar15 + 8) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0xc) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x10) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x14) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x18) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x1c) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x20) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x24) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x28) = 0;
       pEVar15 = extraout_ECX_00;
     }
     (pEVar15)->sendEmail(param_2, pEVar14);
