@@ -352,7 +352,7 @@ LAB_00580dd3:
     *(byte *)&SVar17 = 0;
   }
   else {
-    SVar17 = pSVar8[0x14];
+    SVar17 = *(ShipModule *)((char *)pSVar8 + 0x14);
   }
   fStack_26c = 8.087165e-39;
   pSVar13 = renderEmcon(pUVar21,(bool)SVar17);
@@ -372,7 +372,7 @@ LAB_00580dd3:
   pSStack_27c = pSVar14;
   (**(code **)(*(int *)local_204 + 0x10c))();
   ghidra::str::ctor
-            ((std::string *)&stack0xfffffd6c,(std::string *)(*(int *)(param_1 + 8) + 0x20));
+            ((std::string *)&stack0xfffffd6c,(std::string *)(*(int *)((char *)param_1 + 8) + 0x20));
   fVar23 = 8.087647e-39;
   pUVar15 = UIText::create(*(std::string *)(&stack0xfffffd6c), 0.0f, false);
   local_210 = 0x3f000000;
@@ -391,7 +391,7 @@ LAB_00580dd3:
   local_14._0_1_ = 6;
   uVar3 = (undefined1)local_14;
   local_14._0_1_ = 6;
-  fVar22 = *(float *)(*(int *)(param_1 + 8) + 0xc4);
+  fVar22 = *(float *)(*(int *)((char *)param_1 + 8) + 0xc4);
   if (0.0 < fVar22) {
     local_1f0 = (int)(pUVar21->columnWidth + (pUVar21->columnWidth >> 0x1f & 3U)) >> 2;
     local_1ec = pUVar21->rowHeight + -0x10;
@@ -424,20 +424,20 @@ LAB_00580dd3:
   }
   else {
     (param_1)->getCurrentGenerationRate();
-    SVar17 = param_1[99];
+    SVar17 = *(ShipModule *)((char *)param_1 + 99);
   }
   if (SVar17 == (byte)0x0) {
     fVar23 = 0.0;
   }
   else {
-    fVar23 = *(float *)(*(int *)(param_1 + 8) + 200);
+    fVar23 = *(float *)(*(int *)((char *)param_1 + 8) + 200);
   }
   if (fVar23 < fVar22) {
     if (SVar17 == (byte)0x0) goto LAB_00581363;
-    fVar22 = *(float *)(*(int *)(param_1 + 8) + 200);
+    fVar22 = *(float *)(*(int *)((char *)param_1 + 8) + 200);
   }
   if ((fVar22 == 0.0) && (SVar17 != (byte)0x0)) {
-    (*(ComponentInterfaceInstance **)(param_1 + 0xc))->getPowerModifier();
+    (*(ComponentInterfaceInstance **)((char *)param_1 + 0xc))->getPowerModifier();
   }
 LAB_00581363:
   local_20c = (undefined4)(operator_new(0x458));
@@ -670,11 +670,11 @@ LAB_0058164a:
         (**(code **)(*(int *)this + 0x10c))();
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
-      if (0.0 < *(float *)(*(int *)(this_00 + 8) + 0xc4)) {
+      if (0.0 < *(float *)(*(int *)((char *)this_00 + 8) + 0xc4)) {
         piVar1 = *(int **)((*(int *)&this->moduleRenderDataBegin) + 0x28 + iVar14);
         in_XMM0 = ZEXT416((uint)piVar1[0x10d]);
-        fVar17 = (float)(int)(*(float *)(this_00 + 0x5c) /
-                             (*(float *)(*(int *)(this_00 + 8) + 0xc4) / 100.0));
+        fVar17 = (float)(int)(*(float *)((char *)this_00 + 0x5c) /
+                             (*(float *)(*(int *)((char *)this_00 + 8) + 0xc4) / 100.0));
         if ((float)piVar1[0x10d] != fVar17) {
           piVar1[0x10d] = (int)fVar17;
           (**(code **)(*piVar1 + 0x294))();
@@ -688,12 +688,12 @@ LAB_0058164a:
       else {
         (this_00)->getCurrentGenerationRate();
         fVar17 = in_XMM0._0_4_;
-        SVar9 = this_00[99];
+        SVar9 = *(ShipModule *)((char *)this_00 + 99);
         if (SVar9 == (byte)0x0) {
           fVar15 = 0.0;
         }
         else {
-          fVar15 = *(float *)(*(int *)(this_00 + 8) + 200);
+          fVar15 = *(float *)(*(int *)((char *)this_00 + 8) + 200);
         }
       }
       if (fVar17 <= fVar15) {
@@ -701,16 +701,16 @@ LAB_005818e8:
         if (fVar17 == 0.0) {
           if (SVar9 == (byte)0x0) goto LAB_005818f5;
           if (((byte *)this_00)[0x62] == (byte)0x0) {
-            local_3c = *(float *)(*(int *)(this_00 + 8) + 0xc0);
+            local_3c = *(float *)(*(int *)((char *)this_00 + 8) + 0xc0);
             auVar16 = ZEXT416((uint)local_3c);
-            (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
+            (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
             fVar17 = auVar16._0_4_ * local_3c + local_3c;
           }
           else {
-            local_34 = (char *)((float)*(int *)(this_00 + 100) / 100.0);
-            local_3c = *(float *)(*(int *)(this_00 + 8) + 0xbc);
+            local_34 = (char *)((float)*(int *)((char *)this_00 + 100) / 100.0);
+            local_3c = *(float *)(*(int *)((char *)this_00 + 8) + 0xbc);
             auVar16 = ZEXT416((uint)local_3c);
-            (*(ComponentInterfaceInstance **)(this_00 + 0xc))->getPowerModifier();
+            (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
             fVar17 = (auVar16._0_4_ * local_3c + local_3c) * (float)local_34;
           }
           goto LAB_00581960;
@@ -718,7 +718,7 @@ LAB_005818e8:
       }
       else {
         if (SVar9 != (byte)0x0) {
-          fVar17 = *(float *)(*(int *)(this_00 + 8) + 200);
+          fVar17 = *(float *)(*(int *)((char *)this_00 + 8) + 200);
           goto LAB_005818e8;
         }
 LAB_005818f5:
@@ -734,7 +734,7 @@ LAB_00581960:
       if (bVar3) {
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
-      if (*(ShipModule *)((*(int *)&this->moduleRenderDataBegin) + 0x34 + iVar14) != this_00[0x14]) {
+      if (*(ShipModule *)((*(int *)&this->moduleRenderDataBegin) + 0x34 + iVar14) != *(ShipModule *)((char *)this_00 + 0x14)) {
         puVar8 = (undefined4 *)
                  (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar14) + 0x5c))();
         local_5c = *puVar8;
@@ -748,9 +748,9 @@ LAB_00581960:
           *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar14) = 0;
           iVar13 = (*(int *)&this->moduleRenderDataBegin);
         }
-        *(ShipModule *)(iVar13 + 0x34 + iVar14) = this_00[0x14];
+        *(ShipModule *)(iVar13 + 0x34 + iVar14) = *(ShipModule *)((char *)this_00 + 0x14);
         iVar13 = (*(int *)&this->moduleRenderDataBegin) + local_44;
-        pSVar7 = renderEmcon(this,(bool)this_00[0x14]);
+        pSVar7 = renderEmcon(this,(bool)*(ShipModule *)((char *)this_00 + 0x14));
         iVar14 = local_44;
         *(Sprite **)(iVar13 + 0x30) = pSVar7;
         (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 0x30 + local_44) + 0x4c))();
@@ -837,15 +837,15 @@ LAB_00581c90:
     return true;
   }
   if (((byte *)param_2)[0x62] == (byte)0x0) {
-    iVar2 = *(int *)(*(int *)(param_2 + 8) + 0xd4);
-    (*(ComponentInterfaceInstance **)(param_2 + 0xc))->getEmissionsModifier();
+    iVar2 = *(int *)(*(int *)((char *)param_2 + 8) + 0xd4);
+    (*(ComponentInterfaceInstance **)((char *)param_2 + 0xc))->getEmissionsModifier();
     fVar8 = (float)iVar2;
     param_1 = (Sprite *)(in_XMM0_Da * fVar8 + fVar8);
   }
   else {
-    pSVar1 = param_2 + 0xc;
-    iVar2 = *(int *)(*(int *)(param_2 + 8) + 0xcc);
-    pSVar7 = (ShipModule *)((float)*(int *)(param_2 + 100) / 100.0);
+    pSVar1 = (ShipModule *)((char *)param_2 + 0xc);
+    iVar2 = *(int *)(*(int *)((char *)param_2 + 8) + 0xcc);
+    pSVar7 = (ShipModule *)((float)*(int *)((char *)param_2 + 100) / 100.0);
     param_2 = pSVar7;
     (*(ComponentInterfaceInstance **)pSVar1)->getEmissionsModifier();
     fVar8 = (float)iVar2;
