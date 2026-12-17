@@ -18,7 +18,7 @@ Room * Structure::getRoom(int param_1)
   if (uVar3 != 0) {
     do {
       pRVar1 = *(Room **)((*(int *)&this_->roomsBegin) + uVar2 * 4);
-      if (*(int *)(pRVar1 + 0x1c) == param_1) {
+      if (*(int *)((char *)pRVar1 + 0x1c) == param_1) {
         return pRVar1;
       }
       uVar2 = uVar2 + 1;
