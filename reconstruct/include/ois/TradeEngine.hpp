@@ -67,7 +67,9 @@ public:
     TradeEngine();
     TradeLocation * getTradeLocation(std::string param_1, bool param_2);
     void repopulateCurrentContracts();
-    void getShopHeader(Shop param_1);
+    // PDB: ?getShopHeader@TradeEngine@@QAE?AV?$basic_string...@@W4Shop@EShop@@@Z
+    //    = std::string __thiscall getShopHeader(enum EShop::Shop)  (by-value sret return; enum is 4-byte int)
+    std::string getShopHeader(int param_1);
     void populateCargoItems(ghidra::vector * param_1, bool param_2);
     bool checkCargoItems(ghidra::vector * param_1, bool param_2);
     void populateCargoComponentItems(ghidra::vector * param_1);
@@ -98,12 +100,16 @@ public:
     //    = bool __thiscall currentSaleValid(enum EShop::Shop, TextEngine*)
     bool currentSaleValid(int param_1, TextEngine * param_2);
     int maxCanAffordForCurrentTrade(int param_1);   // M3 pilot: EShop::Shop enum (PDB QAEHW4Shop@EShop@@@Z), 4-byte value not the Shop class
-    int maxForCurrentTrade(Shop param_1);
-    void selectRightSide(Shop param_1);
-    void selectLeftSide(Shop param_1);
+    int maxForCurrentTrade(int param_1);    // PDB: QAEHW4Shop@EShop@@@Z (EShop::Shop enum)
+    void selectRightSide(int param_1);      // PDB: QAEXW4Shop@EShop@@@Z (EShop::Shop enum)
+    void selectLeftSide(int param_1);       // PDB: QAEXW4Shop@EShop@@@Z (EShop::Shop enum)
     int getBestAmountToSellOf(int param_1);
-    void getCurrentTopStr(Shop param_1);
-    Shop getCurrentIcon(Shop param_1);
+    // PDB: ?getCurrentTopStr@TradeEngine@@QAE?AV?$basic_string...@@W4Shop@EShop@@@Z
+    //    = std::string __thiscall getCurrentTopStr(enum EShop::Shop)  (by-value sret return)
+    std::string getCurrentTopStr(int param_1);
+    // PDB: ?getCurrentIcon@TradeEngine@@QAE?AV?$basic_string...@@W4Shop@EShop@@@Z
+    //    = std::string __thiscall getCurrentIcon(enum EShop::Shop)  (by-value sret return, NOT the Shop class)
+    std::string getCurrentIcon(int param_1);
     void performCommodityTrade(TextEngine * param_1);
     void performBlackMarketTrade(TextEngine * param_1);
     void performComponentTrade(TextEngine * param_1);
