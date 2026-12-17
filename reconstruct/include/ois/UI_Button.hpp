@@ -6,9 +6,41 @@
 
 class UI_Button {
 public:
+// M2 batch 4 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Button.c
+// (5 definitions, 109 receiver-relative accesses -> 12 distinct own offsets >= 0x428) and the
+// factory Screen_Custom.c:1047-1072 (`operator_new(0x460)`, ScreenElement ctor, vftable,
+// +0x428/+0x42c copied from Widget +0x10/+0x14, byte mode flag +0x430, embedded std::string
+// +0x434..+0x448, two zeroed bytes +0x44c/+0x44d, UIText* +0x45c and three zeroed Sprite*
+// +0x450/+0x454/+0x458) plus the vector deleting dtor UI_Button.c:74
+// (`operator_delete(this, 0x460)`).
+//
+// sizeof(UI_Button) == 0x460 (1120).  32-bit MSVC: pointers 4 bytes, std::string 0x18, int 4.
+// Base is ScreenElement 0x428 (Screen_Custom.c:1055-1061; dtor UI_Button.c:70-72 resets
+// ScreenElement::vftable and destroys Widget at +0x290 / Node at +0x000). Flat-header pad
+// 0x000..0x428.  Accesses below 0x428 (vtable slots +0x108/+0x10c/+0x290, ScreenElement +0x27c
+// byte and +0x284 enable flag, dirty byte +0x288, cross-reference callback +0x390/+0x3b4) are
+// inherited ScreenElement fields.
+// Own layout: width/height ints, mode byte, caption std::string, value/shortcut bytes, the
+// left/middle/right 4-px slice Sprite*, and the caption UIText*.
+// Evidence: .agent/ui_button_offsets.md; asserts in .agent/check_ui_button_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, enabled byte +0x284, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:1055-1061, dtor UI_Button.c:70-72
+    int buttonWidth;                           // +0x428  button width: factory copies it from Widget +0x10 (Screen_Custom.c:1062); render uses it as the width of the Size passed to the widget-size virtual (+0xac) (:436-439); never written in UI_Button.c
+    int buttonHeight;                          // +0x42c  button height: factory copies it from Widget +0x14 (Screen_Custom.c:1059); render uses it as the height of all three 4-px texture slices (Rect :235, :291, :349, :404, :413, :426) and of the final Size (:436-439); never written in UI_Button.c
+    undefined1 greyed;                         // +0x430  greyed/disabled-mode flag: factory stores renderButton's bool param_2 here (Screen_Custom.c:1063) and its inverse into ScreenElement +0x284 (:1069); when nonzero render takes the fixed-texture branch (:392-431, '%c_Button_Greyed.png' :428) instead of the text/state branch (:212-391), and keyUp refuses to fire the callback (:474, :490)
+    char pad_0x431[3];                         // +0x431  alignment filler before the embedded std::string
+    std::string buttonText;                    // +0x434  button caption string: factory copy-constructs it from the Widget's std::string at +0x1c (Screen_Custom.c:1064-1065); dtor frees the heap buffer when capacity (+0x448) > 0xf and resets len +0x444 = 0 / cap +0x448 = 0xf / first byte +0x434 = 0 (:52-69); render walks its characters (len +0x444, cap +0x448, data +0x434 or heap ptr) looking for '&' (:159-211)
+    undefined1 value;                          // +0x44c  button value/pressed state byte: factory zeroes the word at +0x44c (Screen_Custom.c:1066, also clears +0x44d); setValue compares and stores (param_1 != 0.0) here and re-renders on change (:9-12); render picks the normal or pressed texture sets from it (:224, :280, :338)
+    undefined1 shortcutChar;                   // +0x44d  keyboard-shortcut character: high byte of the factory's word zero at +0x44c (Screen_Custom.c:1066); render stores the caption character that follows '&' here (:184); keyUp compares it with the pressed key code (:475) and only runs the callback on a match (:489)
+    char pad_0x44e[2];                         // +0x44e  alignment filler before the sprite pointers
+    Sprite * leftSprite;                       // +0x450  left 4-px button slice sprite: zeroed by the factory (Screen_Custom.c:1070); render loads it for the Rect (0,0,4,buttonHeight) segment (:225-240, :406-409) and places it through vtable +0x48 (:278, :410); cleanupRender and the dtor release it (:96-102, :42-51)
+    Sprite * middleSprite;                     // +0x454  middle 4-px button slice sprite: zeroed by the factory (Screen_Custom.c:1071); render loads it for the Rect (4,0,4,buttonHeight) segment (:281-296, :416-419), sets its vertical flip +0x24 (:335-336, :422-423) and places it (:333, :420); cleanupRender and the dtor release it (:96-102, :42-51)
+    Sprite * rightSprite;                      // +0x458  right 4-px button slice sprite: zeroed by the factory (Screen_Custom.c:1072); render loads it for the Rect (8,0,4,buttonHeight) segment (:338-355, :425-431) and places it through vtable +0x48 (:434); cleanupRender and the dtor release it (:96-102, :42-51)
+    UIText * textLabel;                        // +0x45c  button caption UIText: zeroed by the factory (Screen_Custom.c:1067); render creates it from the caption string (:215-216, :394-395), sets its scale/position through vtable +0xa0/+0x48 (:219-222, :398-401) and parents it (:223, :402); cleanupRender and the dtor release it (:89-92, :38-41)
+
     void setValue(double param_1);
     void cleanupRender();
     void render();
     bool keyUp(KeyCode param_1);
     static undefined4 vftable;  // data symbol used as UI_Button::vftable
 };
+static_assert(sizeof(UI_Button) == 0x460, "sizeof(UI_Button)");
