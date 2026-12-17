@@ -16,8 +16,8 @@ public:
     void cleanupRender();
     static int generateLines(std::vector<std::string> & param_1, std::string param_2, int param_3);
     void update();
-   static  static int getRealWidthWithoutMacros(std::string param_1);
-   static  static std::string * getTextWithoutMacros(std::string param_1);
+   static int getRealWidthWithoutMacros(std::string param_1);
+   static std::string * getTextWithoutMacros(std::string param_1);
     static int getActualTextWidth(std::string param_1, float param_2);
     void setOpacity(uchar param_1);
     UIText() {}

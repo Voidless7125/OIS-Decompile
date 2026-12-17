@@ -7,13 +7,13 @@
 class OSInterface {
 public:
     static void initialiseOSFunctions();
-   static  static std::string * getSoundLocationForAsset(std::string param_1);
-   static  static std::string * getLocationForAsset(std::string param_1);
+   static std::string * getSoundLocationForAsset(std::string param_1);
+   static std::string * getLocationForAsset(std::string param_1);
     static unsigned char * getDataFromFile(std::string param_1, long & param_2, bool param_3);
     static void getBaseDirectory();
     static void getModDirectory();
     static void getSaveDirectory();
-   static  static std::vector<std::string> * listFiles(std::string param_1);
+   static std::vector<std::string> * listFiles(std::string param_1);
     static void getCorrectedWorldPosition();
     static float cameraScale;  // data symbol used as OSInterface::cameraScale
     static Size designSize;  // data symbol used as OSInterface::designSize

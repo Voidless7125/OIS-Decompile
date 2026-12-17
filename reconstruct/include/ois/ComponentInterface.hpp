@@ -6,5 +6,5 @@
 
 class ComponentInterface {
 public:
-   static  static ComponentInterface * getInterface(std::string param_1);
+   static ComponentInterface * getInterface(std::string param_1);
 };
