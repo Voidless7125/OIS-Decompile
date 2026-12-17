@@ -273,7 +273,7 @@ ConversationOption * ConversationManager::addConversationOption(std::string hg_p
             ghidra::str::ctor
                       ((std::string *)&stack0xffffffbc,(std::string *)&stack0x00000028);
             local_14 = (AnimationFrames *)
-                       new ((void *)(pCVar7)) ConversationOption(in_stack_00000024, iVar5);
+                       new ((void *)(pCVar7)) ConversationOption(in_stack_00000024, iVar5, (void *)&stack0xffffffbc);
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
             ppAVar3 = *(AnimationFrames ***)(iVar2 + 100);
             if (*(AnimationFrames ***)(iVar2 + 0x68) == ppAVar3) {
