@@ -515,7 +515,7 @@ void SoundEngine::runLogic(float param_1)
   // [cookie] uVar5 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar5;
-  if (*(int *)(g_gameData + 0xd0) == 0) goto LAB_0055a6ee;
+  if (*(int *)((char *)g_gameData + 0xd0) == 0) goto LAB_0055a6ee;
   if ((*(int *)&this->currentTrack) == 0) {
     pSVar7 = (SoundEngine *)((char *)&this->musicLabel);
     (*(undefined4 *)((char *)&this->musicLabel + 0x10)) = 0;
@@ -529,7 +529,7 @@ void SoundEngine::runLogic(float param_1)
     local_18 = 0xf;
     local_2c[0] = (std::string *)((uint)local_2c[0] & 0xffffff00);
     // [seh] local_8 = 0;
-    if ((this->musicActive == (byte)0x0) || (*(char *)(*(int *)(g_gameData + 0xd0) + 0xe4) != '\0'))
+    if ((this->musicActive == (byte)0x0) || (*(char *)(*(int *)((char *)g_gameData + 0xd0) + 0xe4) != '\0'))
     {
       pcVar17 = "`8";
     }
@@ -543,7 +543,7 @@ void SoundEngine::runLogic(float param_1)
       pcVar17 = *(char **)(iVar14 + 0x30);
     }
     ghidra::str::append((std::string *)local_2c,pcVar17,*(uint *)(iVar14 + 0x40));
-    if ((this->musicActive == (byte)0x0) || (*(char *)(*(int *)(g_gameData + 0xd0) + 0xe4) != '\0'))
+    if ((this->musicActive == (byte)0x0) || (*(char *)(*(int *)((char *)g_gameData + 0xd0) + 0xe4) != '\0'))
     {
       uVar18 = 3;
       pcVar17 = " - ";

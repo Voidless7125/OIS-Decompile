@@ -123,8 +123,8 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
       }
       bVar2 = (*(Requirement **)
                           (*(int *)(*(int *)(local_214 + *(int *)(pFVar4 + 0xc)) + 0x30) +
-                          uVar13 * 4))->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                         *(BankAccount **)(g_gameData + 0x124));
+                          uVar13 * 4))->checkReq(*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                         *(BankAccount **)((char *)g_gameData + 0x124));
       pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
       if (!bVar2) break;
       uVar13 = uVar13 + 1;
@@ -173,7 +173,7 @@ LAB_0043ba76:
       pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
     }
   }
-  if (*(int *)(g_gameData + 0x128) == 0) {
+  if (*(int *)((char *)g_gameData + 0x128) == 0) {
     local_214 = (undefined1 *)&local_254;
     local_254 = local_254 & 0xffffff00;
     uStack_260 = 0x43bbf7;
@@ -194,10 +194,10 @@ LAB_0043bc17:
     ghidra::str::assign((std::string *)local_3c,"PASSENGER\n",10);
     local_14._0_1_ = 3;
     local_14._1_3_ = 0;
-    if (*(int *)(g_gameData + 0x128) != 0) {
+    if (*(int *)((char *)g_gameData + 0x128) != 0) {
       ghidra::str::ctor
                 ((std::string *)&local_254,
-                 (std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
+                 (std::string *)(*(int *)(*(int *)((char *)g_gameData + 0x128) + 0xc) + 0x18));
       GameData::getSpaceStation(*(std::string *)(&local_254));
       pcVar7 = (char *)strUsingArgs((char *)local_84);
       local_14._0_1_ = 4;
@@ -260,9 +260,9 @@ LAB_0043bcd1:
     local_28 = 0xf;
     local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
   }
-  pGVar10 = g_gameData + 0x13c;
+  pGVar10 = (GameData *)((char *)g_gameData + 0x13c);
   local_210 = 0;
-  if (*(int *)(g_gameData + 0x140) - *(int *)pGVar10 >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x140) - *(int *)pGVar10 >> 2 != 0) {
     do {
       local_44 = 0;
       uStack_40 = 0xf;
@@ -327,12 +327,12 @@ LAB_0043bcd1:
         operator_delete(pvVar11,pnVar12);
       }
       local_210 = uVar13 + 1;
-      pGVar10 = g_gameData + 0x13c;
-    } while (local_210 < (uint)(*(int *)(g_gameData + 0x140) - *(int *)pGVar10 >> 2));
+      pGVar10 = (GameData *)((char *)g_gameData + 0x13c);
+    } while (local_210 < (uint)(*(int *)((char *)g_gameData + 0x140) - *(int *)pGVar10 >> 2));
   }
-  pGVar10 = g_gameData + 0x130;
+  pGVar10 = (GameData *)((char *)g_gameData + 0x130);
   local_214 = (undefined1 *)0x0;
-  if (*(int *)(g_gameData + 0x134) - *(int *)pGVar10 >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x134) - *(int *)pGVar10 >> 2 != 0) {
     do {
       local_5c = 0;
       uStack_58 = 0xf;
@@ -396,8 +396,8 @@ LAB_0043bcd1:
         operator_delete(pvVar11,pnVar12);
       }
       local_214 = puVar1 + 1;
-      pGVar10 = g_gameData + 0x130;
-    } while (local_214 < (undefined1 *)(*(int *)(g_gameData + 0x134) - *(int *)pGVar10 >> 2));
+      pGVar10 = (GameData *)((char *)g_gameData + 0x130);
+    } while (local_214 < (undefined1 *)(*(int *)((char *)g_gameData + 0x134) - *(int *)pGVar10 >> 2));
   }
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
@@ -470,7 +470,7 @@ void NotesManager::getSelectedNotesText()
     }
     if ((int)uVar11 < 2000) {
       if ((int)uVar11 < 1000) {
-        if ((uint)(*(int *)(g_gameData + 0x140) - *(int *)(g_gameData + 0x13c) >> 2) <= uVar11) {
+        if ((uint)(*(int *)((char *)g_gameData + 0x140) - *(int *)((char *)g_gameData + 0x13c) >> 2) <= uVar11) {
           this->selectedNote = -1;
           *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
           *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
@@ -487,7 +487,7 @@ void NotesManager::getSelectedNotesText()
           }
           goto LAB_0043c386;
         }
-        this_00 = *(Contract **)(*(int *)(g_gameData + 0x13c) + uVar11 * 4);
+        this_00 = *(Contract **)(*(int *)((char *)g_gameData + 0x13c) + uVar11 * 4);
         ghidra::str::ctor
                   (abStack_74,(std::string *)(*(int *)((char *)this_00 + 0x54) + 0x48));
         // [seh] local_8._0_1_ = 0xc;
@@ -659,7 +659,7 @@ void NotesManager::getSelectedNotesText()
         local_1c = 0;
         local_18 = 0xf;
         local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-        iVar8 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountCanHold(
+        iVar8 = (*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8))->amountCanHold(
                            *(GoodContainmentOption *)(pGVar7 + 0x5c));
         if (iVar8 < *(int *)(*(int *)((char *)this_00 + 0x58) + 0x18)) {
           uVar11 = 5;
@@ -673,7 +673,7 @@ void NotesManager::getSelectedNotesText()
         ghidra::str::append((std::string *)&local_44,"`7Jump : ",9);
         if ((*(int *)(*(int *)((char *)this_00 + 0x54) + 0x18) == 1) ||
            (*(int *)(*(int *)((char *)this_00 + 0x54) + 0x18) == 2)) {
-          if (*(int *)((char *)local_48 + 0x24) == *(int *)(g_gameData + 0xd8)) {
+          if (*(int *)((char *)local_48 + 0x24) == *(int *)((char *)g_gameData + 0xd8)) {
             pcVar3 = "`0no\n";
             uVar11 = 5;
           }
@@ -682,7 +682,7 @@ void NotesManager::getSelectedNotesText()
             uVar11 = 6;
           }
         }
-        else if (*(int *)((char *)local_50 + 0x24) == *(int *)(g_gameData + 0xd8)) {
+        else if (*(int *)((char *)local_50 + 0x24) == *(int *)((char *)g_gameData + 0xd8)) {
           uVar11 = 5;
           pcVar3 = "`0no\n";
         }
@@ -692,13 +692,13 @@ void NotesManager::getSelectedNotesText()
         }
       }
       else {
-        if (*(int *)(g_gameData + 0x128) != 0) {
+        if (*(int *)((char *)g_gameData + 0x128) != 0) {
           ghidra::str::ctor
-                    (abStack_74,*(std::string **)(*(int *)(g_gameData + 0x128) + 0xc));
+                    (abStack_74,*(std::string **)(*(int *)((char *)g_gameData + 0x128) + 0xc));
           GameData::getSpaceStation(*(std::string *)(abStack_74));
           ghidra::str::ctor
                     (abStack_74,
-                     (std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
+                     (std::string *)(*(int *)(*(int *)((char *)g_gameData + 0x128) + 0xc) + 0x18));
           pSVar5 = GameData::getSpaceStation(*(std::string *)(abStack_74));
           pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8._0_1_ = 7;
@@ -754,7 +754,7 @@ void NotesManager::getSelectedNotesText()
           local_1c = 0;
           local_18 = 0xf;
           local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-          if (*(int *)((char *)pSVar5 + 0x24) == *(int *)(g_gameData + 0xd8)) {
+          if (*(int *)((char *)pSVar5 + 0x24) == *(int *)((char *)g_gameData + 0xd8)) {
             ghidra::str::append
                       ((std::string *)&local_44,"`%Sector: `#[this sector]\n",0x1a);
           }
@@ -794,7 +794,7 @@ LAB_0043cecb:
       ghidra::str::append((std::string *)&local_44,pcVar3,uVar11);
     }
     else {
-      if ((uint)(*(int *)(g_gameData + 0x134) - *(int *)(g_gameData + 0x130) >> 2) <= uVar11 - 2000)
+      if ((uint)(*(int *)((char *)g_gameData + 0x134) - *(int *)((char *)g_gameData + 0x130) >> 2) <= uVar11 - 2000)
       {
         this->selectedNote = -1;
         *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
@@ -816,7 +816,7 @@ LAB_0043c386:
         operator_delete(pvVar9,pnVar10);
         goto LAB_0043ceef;
       }
-      iVar8 = *(int *)(*(int *)(g_gameData + 0x130) + -8000 + uVar11 * 4);
+      iVar8 = *(int *)(*(int *)((char *)g_gameData + 0x130) + -8000 + uVar11 * 4);
       ghidra::str::ctor
                 (abStack_74,(std::string *)(*(int *)(iVar8 + 0x4c) + 0x24));
       GameData::getShipClassWithIdentifier(*(std::string *)(abStack_74));

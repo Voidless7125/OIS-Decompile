@@ -107,8 +107,8 @@ int ShipChatter::getCurrentTransmissionQuality()
   // [seh] puStack_c = &DAT_005c40b2;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  local_18 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
-  local_14 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30);
+  local_18 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28);
+  local_14 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30);
   local_20 = (float)*(double *)((*(int *)&this->ship) + 0x28);
   local_1c = (float)*(double *)((*(int *)&this->ship) + 0x30);
   // [seh] local_8 = 1;

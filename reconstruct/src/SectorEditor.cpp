@@ -46,10 +46,10 @@ void SectorEditor::linkNavPoint(Vec2 hg_pdb_p0)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  this_01 = (*(Sector **)(*(int *)(g_gameData + 0xd0) + 0x24))->getNavPointNear();
+  this_01 = (*(Sector **)(*(int *)((char *)g_gameData + 0xd0) + 0x24))->getNavPointNear();
   pGVar6 = g_gameData;
   if (this_01 != (NavPoint *)0x0) {
-    this_00 = *(NavPoint **)(*(int *)(g_gameData + 0xd0) + 0x2b0);
+    this_00 = *(NavPoint **)(*(int *)((char *)g_gameData + 0xd0) + 0x2b0);
     if (*(int *)((char *)this_01 + 4) == *(int *)((char *)this_00 + 4)) {
       piVar3 = *(int **)((char *)this_00 + 0x28);
       uVar4 = 0;
@@ -142,10 +142,10 @@ void SectorEditor::addAsteroid()
   pGVar6 = g_gameData;
   iVar10 = -1;
   uVar12 = 0;
-  uVar15 = *(int *)(g_gameData + 0x34) - *(int *)(g_gameData + 0x30) >> 2;
+  uVar15 = *(int *)((char *)g_gameData + 0x34) - *(int *)((char *)g_gameData + 0x30) >> 2;
   if (uVar15 != 0) {
     do {
-      iVar1 = *(int *)(*(int *)(*(int *)(g_gameData + 0x30) + uVar12 * 4) + 0x38);
+      iVar1 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0x30) + uVar12 * 4) + 0x38);
       if (iVar10 < iVar1) {
         iVar10 = iVar1;
       }
@@ -192,10 +192,10 @@ void SectorEditor::addAsteroid()
   *(undefined4 *)((char *)pSVar7 + 0xb0) = 0x32;
   (*(Sector **)((char *)pSVar7 + 0x1c))->addStellarObject(pSVar7);
   pGVar6 = g_gameData;
-  ppAVar2 = *(AnimationFrames ***)(g_gameData + 0x34);
-  if (*(AnimationFrames ***)(g_gameData + 0x38) == ppAVar2) {
+  ppAVar2 = *(AnimationFrames ***)((char *)g_gameData + 0x34);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x38) == ppAVar2) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(g_gameData + 0x30),ppAVar2,(AnimationFrames **)&local_64);
+              ((ghidra::vector *)((char *)g_gameData + 0x30),ppAVar2,(AnimationFrames **)&local_64);
     pSVar7 = local_64;
   }
   else {
@@ -213,7 +213,7 @@ void SectorEditor::addAsteroid()
   debugPrint("DETAIL","Added asteroid field \'%s\' (density %d) to system \'%s\' at %f, %f",pSVar14,
              *(undefined4 *)((char *)pSVar7 + 0xb0),puVar9,(double)this_01->previewX,
              (double)this_01->previewY);
-  *(StellarObject **)(*(int *)(g_gameData + 0xd0) + 0x1a4) = pSVar7;
+  *(StellarObject **)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) = pSVar7;
   (this_01)->describeCurrentState();
   // [cookie] __security_check_cookie(local_44 ^ (uint)auStack_74);
   return;
@@ -267,7 +267,7 @@ void SectorEditor::describeCurrentState()
              ,0xa5);
   iVar1 = this->editMode;
   if (iVar1 == 2) {
-    if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x2b0) + 4) == 0) {
+    if (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x2b0) + 4) == 0) {
 LAB_00525fcd:
       pbVar3 = (std::string *)strUsingArgs((char *)local_2c);
     }
@@ -289,7 +289,7 @@ LAB_00525fd9:
   }
   else {
     if (iVar1 == 1) {
-      iVar1 = *(int *)(g_gameData + 0xd0);
+      iVar1 = *(int *)((char *)g_gameData + 0xd0);
       if (*(int *)(iVar1 + 0x1a4) == 0) {
         if ((*(int *)(iVar1 + 0x19c) == 0) || (*(int *)(*(int *)(iVar1 + 0x19c) + 0x130) == 0)) {
           if (*(int *)(iVar1 + 0x2b0) == 0) {
@@ -314,9 +314,9 @@ LAB_00525fd9:
                 ((std::string *)local_44,"`8Click to toggle link with other nav point",0x2b);
     }
     else {
-      iVar2 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4);
+      iVar2 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4);
       if (iVar2 == 0) {
-        iVar2 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x19c);
+        iVar2 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x19c);
         if ((iVar2 == 0) || (*(int *)(iVar2 + 0x130) == 0)) {
           if ((iVar1 == 4) || (iVar1 == 5)) goto LAB_00525fcd;
           if (iVar1 != 6) goto LAB_00526318;
@@ -361,7 +361,7 @@ LAB_0052615d:
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-      iVar1 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x54);
+      iVar1 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) + 0x54);
       if ((iVar1 == 3) || (iVar1 == 4)) {
         ghidra::str::append
                   ((std::string *)local_44,

@@ -85,8 +85,8 @@ void MultiplayerTabletManager::renderStatus()
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar4 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  iVar11 = *(int *)(*(int *)(g_gameData + 0xcc) + 0x388 +
-                   *(int *)(*(int *)(g_gameData + 0xd0) + 100) * 4);
+  iVar11 = *(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x388 +
+                   *(int *)(*(int *)((char *)g_gameData + 0xd0) + 100) * 4);
   this->lineCount = this->lineCount + 1;
   local_14 = pcVar4;
   pcVar5 = (char *)strUsingArgs((char *)local_44);
@@ -122,7 +122,7 @@ LAB_0043afdc:
   // [seh] local_8._0_1_ = 1;
   // [seh] local_8._1_3_ = 0;
   ghidra::str::ctor
-            ((std::string *)&uStack_9c,(std::string *)(*(int *)(g_gameData + 0xcc) + 0x48));
+            ((std::string *)&uStack_9c,(std::string *)(*(int *)((char *)g_gameData + 0xcc) + 0x48));
   UIText::generateLines(*(std::vector<std::string> *)(&local_70), *(std::string *)(&uStack_9c), 0xb4);
   local_60 = 0;
   local_64 = (local_6c - (int)local_70) / 0x18;
@@ -188,7 +188,7 @@ LAB_0043afdc:
   ghidra::str::append((std::string *)&this->text,"\n",1);
   this->lineCount = this->lineCount + 1;
   ghidra::str::append((std::string *)&this->text,"\n",1);
-  if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 3) {
+  if (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 3) {
     bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar4,unaff_EDI);
     this->lineCount = this->lineCount + 1;
     if (bVar3) {
@@ -233,15 +233,15 @@ LAB_0043afdc:
   this->lineCount = this->lineCount + 1;
   ghidra::str::append((std::string *)&this->text,pcVar10,uVar12);
   iVar11 = 0;
-  if (*(int *)(*(int *)(g_gameData + 0xd0) + 100) == 1) {
+  if (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 100) == 1) {
     iVar11 = 2;
   }
-  else if (*(int *)(*(int *)(g_gameData + 0xd0) + 100) == 2) {
+  else if (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 100) == 2) {
     iVar11 = 1;
   }
-  if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x316) != '\0') {
+  if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x316) != '\0') {
     if (iVar11 != 0) {
-      if (0 < *(int *)(*(int *)(g_gameData + 0xcc) + 0x3b8 + iVar11 * 4)) {
+      if (0 < *(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x3b8 + iVar11 * 4)) {
         this->lineCount = this->lineCount + 1;
         uStack_9c = 0x43b2f7;
         pcVar4 = (char *)strUsingArgs((char *)local_2c);
@@ -270,7 +270,7 @@ LAB_0043afdc:
         local_18 = 0xf;
         local_2c[0] = (char ***)((uint)local_2c[0] & 0xffffff00);
       }
-      if (0 < *(int *)(*(int *)(g_gameData + 0xcc) + 0x394 + iVar11 * 4)) {
+      if (0 < *(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x394 + iVar11 * 4)) {
         this->lineCount = this->lineCount + 1;
         uStack_9c = 0x43b3b0;
         pcVar4 = (char *)strUsingArgs((char *)local_5c);
@@ -300,8 +300,8 @@ LAB_0043afdc:
         local_5c[0] = (void *)((uint)local_5c[0] & 0xffffff00);
       }
     }
-    if (0 < *(int *)(*(int *)(g_gameData + 0xcc) + 0x3b8 +
-                    *(int *)(*(int *)(g_gameData + 0xd0) + 100) * 4)) {
+    if (0 < *(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x3b8 +
+                    *(int *)(*(int *)((char *)g_gameData + 0xd0) + 100) * 4)) {
       this->lineCount = this->lineCount + 1;
       uStack_9c = 0x43b47f;
       pcVar4 = (char *)strUsingArgs((char *)local_44);
@@ -329,8 +329,8 @@ LAB_0043afdc:
       local_30 = 0xf;
       local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
     }
-    if (0 < *(int *)(*(int *)(g_gameData + 0xcc) + 0x394 +
-                    *(int *)(*(int *)(g_gameData + 0xd0) + 100) * 4)) {
+    if (0 < *(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x394 +
+                    *(int *)(*(int *)((char *)g_gameData + 0xd0) + 100) * 4)) {
       this->lineCount = this->lineCount + 1;
       uStack_9c = 0x43b545;
       pcVar4 = (char *)strUsingArgs((char *)local_5c);

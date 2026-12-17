@@ -329,8 +329,8 @@ void ComputerSystem::sendCurrentDraft()
   if (*(int *)(iVar7 + 0x68) - *(int *)(iVar7 + 100) >> 2 != 0) {
     do {
       bVar4 = (*(Requirement **)(*(int *)(iVar7 + 100) + uVar10 * 4))->checkReq(
-                         *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                         *(BankAccount **)(g_gameData + 0x124));
+                         *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                         *(BankAccount **)((char *)g_gameData + 0x124));
       if (!bVar4) {
         debugPrint("ERROR",
                    "Attempting to send a draft, but the draft requirements are not met somehow.");
@@ -352,7 +352,7 @@ void ComputerSystem::sendCurrentDraft()
                              *(int *)((*(int *)&this->currentDraft) + 0x70) >> 2));
   }
   debugPrint("GAME","Performed actions...");
-  iVar7 = *(int *)(g_gameData + 300);
+  iVar7 = *(int *)((char *)g_gameData + 300);
   pbVar9 = *(std::string **)(iVar7 + 0x24);
   if (*(std::string **)(iVar7 + 0x28) == pbVar9) {
     ghidra::lib::vector___Emplace_reallocate
@@ -411,7 +411,7 @@ void ComputerSystem::sendCurrentDraft()
     ghidra::str::assign
               ((std::string *)(pAVar5 + 0x68),(char *)pbVar9,*(uint *)(iVar7 + 0x2c));
   }
-  iVar7 = *(int *)(g_gameData + 0x124);
+  iVar7 = *(int *)((char *)g_gameData + 0x124);
   pbVar9 = (std::string *)(iVar7 + 4);
   if ((std::string *)(pAVar5 + 4) != pbVar9) {
     if (0xf < *(uint *)(iVar7 + 0x18)) {
@@ -488,7 +488,7 @@ void ComputerSystem::sendCurrentDraft()
   ghidra::str::assign(local_78,"play",4);
   // [seh] local_8 = 0xffffffff;
   Analytics::logEvent(*(std::string *)(&stack0xffffffb8), *(std::string *)(local_60), *(std::string *)(local_78), 0.0f);
-  iVar7 = *(int *)(g_gameData + 0xd0);
+  iVar7 = *(int *)((char *)g_gameData + 0xd0);
   if (iVar7 != 0) {
     if ((*(int *)(iVar7 + 0xd4) == 3) && (*(int *)(iVar7 + 0xf8) == 2)) {
       bVar4 = true;
@@ -530,7 +530,7 @@ void ComputerSystem::showDrafts()
   local_14 = 0xf;
   local_28[0] = (std::string)0x0;
   ghidra::str::assign(local_28,"",0);
-  renderDrafts(this,*(undefined4 *)(g_gameData + 300));
+  renderDrafts(this,*(undefined4 *)((char *)g_gameData + 300));
   this->viewMode = 0;
   return;
 }
@@ -553,7 +553,7 @@ void ComputerSystem::showEmails()
 
 {
   *(undefined4 *)((*(int *)&this->screenPc) + 0x18) = 1;
-  renderEmails(*(CommsData **)(g_gameData + 300));
+  renderEmails(*(CommsData **)((char *)g_gameData + 300));
   return;
 }
 
@@ -573,7 +573,7 @@ void ComputerSystem::showArticles()
 
 {
   *(undefined4 *)((*(int *)&this->screenPc) + 0x18) = 3;
-  renderArticles(*(CommsData **)(g_gameData + 300));
+  renderArticles(*(CommsData **)((char *)g_gameData + 300));
   return;
 }
 
@@ -1284,7 +1284,7 @@ void ComputerSystem::selectedArticle(int param_1)
 
 {
   this->selectedIndex = param_1;
-  renderArticle(*(CommsData **)(g_gameData + 300),*(int *)((*(int *)&this->articleIndicesBegin) + param_1 * 4)
+  renderArticle(*(CommsData **)((char *)g_gameData + 300),*(int *)((*(int *)&this->articleIndicesBegin) + param_1 * 4)
                );
   return;
 }
@@ -1523,8 +1523,8 @@ void ComputerSystem::renderDraft(CommsData * param_1, int param_2)
         if (*(int *)(iVar2 + 0x4c) - iVar9 >> 2 != 0) {
           do {
             bVar4 = (*(Requirement **)(iVar9 + uVar14 * 4))->checkReq(
-                               *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                               *(BankAccount **)(g_gameData + 0x124));
+                               *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                               *(BankAccount **)((char *)g_gameData + 0x124));
             if (!bVar4) goto LAB_004b5cdd;
             uVar14 = uVar14 + 1;
             iVar9 = *(int *)(iVar2 + 0x48);
@@ -1540,8 +1540,8 @@ void ComputerSystem::renderDraft(CommsData * param_1, int param_2)
               do {
                 bVar4 = (*(Requirement **)
                                     (*(int *)(*(int *)(iVar9 + uVar14 * 4) + 100) + uVar15 * 4))->checkReq(
-                                   *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                                   *(BankAccount **)(g_gameData + 0x124));
+                                   *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                                   *(BankAccount **)((char *)g_gameData + 0x124));
                 if (!bVar4) goto LAB_004b5ccd;
                 iVar9 = *(int *)(iVar2 + 0x54);
                 uVar15 = uVar15 + 1;
@@ -1870,8 +1870,8 @@ LAB_004b646a:
       if (*(int *)((char *)pEVar1 + 0x4c) - iVar12 >> 2 != 0) {
         do {
           bVar6 = (*(Requirement **)(iVar12 + (int)local_34 * 4))->checkReq(
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           pEVar9 = (EmailManager *)ghidra::Singleton<void>::instance;
           if (!bVar6) goto LAB_004b630d;
           iVar12 = *(int *)((char *)pEVar1 + 0x48);
@@ -1890,8 +1890,8 @@ LAB_004b646a:
           if (*(int *)(*piVar14 + 0x68) - *(int *)(*piVar14 + 100) >> 2 != 0) {
             do {
               bVar6 = (*(Requirement **)(*(int *)(*piVar14 + 100) + uVar16 * 4))->checkReq(
-                                 *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                                 *(BankAccount **)(g_gameData + 0x124));
+                                 *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                                 *(BankAccount **)((char *)g_gameData + 0x124));
               if (!bVar6) {
                 cVar7 = '\0';
                 break;
@@ -1960,11 +1960,11 @@ void ComputerSystem::selectedEmail(int param_1)
 
 {
   if (param_1 == -1) {
-    renderEmails(*(CommsData **)(g_gameData + 300));
+    renderEmails(*(CommsData **)((char *)g_gameData + 300));
     return;
   }
   this->selectedIndex = param_1;
-  renderEmail(*(CommsData **)(g_gameData + 300),*(int *)((*(int *)&this->emailIndicesBegin) + param_1 * 4));
+  renderEmail(*(CommsData **)((char *)g_gameData + 300),*(int *)((*(int *)&this->emailIndicesBegin) + param_1 * 4));
   return;
 }
 
@@ -1979,11 +1979,11 @@ void ComputerSystem::selectedDraft(int param_1)
   if (param_1 == -1) {
     local_28[0] = (std::string)0x0;
     ghidra::str::assign(local_28,"",0);
-    renderDrafts(this,*(undefined4 *)(g_gameData + 300));
+    renderDrafts(this,*(undefined4 *)((char *)g_gameData + 300));
     return;
   }
   uStack_1c = 0x4b654e;
-  renderDraft(*(CommsData **)(g_gameData + 300),param_1);
+  renderDraft(*(CommsData **)((char *)g_gameData + 300),param_1);
   return;
 }
 
@@ -1995,7 +1995,7 @@ void ComputerSystem::runArticleLogic(float param_1)
   uint uVar1;
   float unaff_EDI;
   
-  if ((*(int *)(g_gameData + 0xd0) != 0) &&
+  if ((*(int *)((char *)g_gameData + 0xd0) != 0) &&
      (uVar1 = 0, (*(int *)&this->articlesEnd) - (*(int *)&this->articlesBegin) >> 2 != 0)) {
     do {
       (*(Article **)((*(int *)&this->articlesBegin) + uVar1 * 4))->runLogic(unaff_EDI);
@@ -2037,18 +2037,18 @@ void ComputerSystem::syncArticles(CommsData * hg_pdb_p0, int hg_pdb_p1, Vec2 hg_
   // [seh] local_10 = ExceptionList;
   // [cookie] pbVar3 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] local_8 = 0;
-  puVar4 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar4 != *(undefined4 **)(g_gameData + 0x40)) {
+  puVar4 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar4 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     while (*(int *)*puVar4 != param_2) {
       puVar4 = puVar4 + 1;
-      if (puVar4 == *(undefined4 **)(g_gameData + 0x40)) {
+      if (puVar4 == *(undefined4 **)((char *)g_gameData + 0x40)) {
         return;
       }
     }
-    if ((*(int *)(g_gameData + 0xd0) != 0) &&
+    if ((*(int *)((char *)g_gameData + 0xd0) != 0) &&
        ((ExceptionList = &local_10, pSVar5 = ((Sector *)0)->getShipClosestTo(Vec2(), 0), pSVar5 != (Ship *)0x0 ||
-        ((*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) == 3 &&
-         (*(int *)(*(int *)(g_gameData + 0xd0) + 0xf8) == 2)))))) {
+        ((*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xd4) == 3 &&
+         (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xf8) == 2)))))) {
       iVar8 = (*(int *)&this->articlesBegin);
       local_14 = 0;
       param_2 = 0;

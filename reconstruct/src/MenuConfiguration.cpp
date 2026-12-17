@@ -620,9 +620,9 @@ LAB_00529723:
       local_14 = 0xffffffff;
       uStack_90 = 0x52a33c;
       ghidra::str::assign((std::string *)((char *)pMVar12 + 0x280),"selectscenario=",0xf);
-      puVar6 = *(undefined4 **)(g_gameData + 100);
+      puVar6 = *(undefined4 **)((char *)g_gameData + 100);
       pMVar14 = (MenuManager *)ghidra::Singleton<void>::instance;
-      for (puVar21 = *(undefined4 **)(g_gameData + 0x60); ghidra::Singleton<void>::instance = pMVar14,
+      for (puVar21 = *(undefined4 **)((char *)g_gameData + 0x60); ghidra::Singleton<void>::instance = pMVar14,
           puVar21 != puVar6; puVar21 = puVar21 + 1) {
         pbVar7 = (std::string *)*puVar21;
         if (*(int *)(pbVar7 + 0x68) == local_70) {
@@ -945,7 +945,7 @@ LAB_00529723:
       pMVar14 = ghidra::any_singleton();
       ghidra::lib::vector__push_back((ghidra::vector *)(pMVar14 + 4),(UIText **)&local_58);
       pGVar8 = g_gameData;
-      if (*(int *)(g_gameData + 0x154) == -1) {
+      if (*(int *)((char *)g_gameData + 0x154) == -1) {
         bVar9 = ghidra::lib::basic_string___Equal(&OISConfiguration::lastVersionPlayed,"");
         if ((bVar9) || (bVar9 = std::operator!=<>(pbVar10,unaff_EDI), bVar9)) {
           pMVar14 = ghidra::any_singleton();
@@ -957,7 +957,7 @@ LAB_00529723:
       else {
         pMVar14 = ghidra::any_singleton();
         *(undefined4 *)pMVar14 = *(undefined4 *)((char *)pGVar8 + 0x154);
-        *(undefined4 *)(g_gameData + 0x154) = 0xffffffff;
+        *(undefined4 *)((char *)g_gameData + 0x154) = 0xffffffff;
       }
       // [seh] ExceptionList = local_1c;
       // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
@@ -971,7 +971,7 @@ LAB_00529723:
 bool MenuConfiguration::saveSlotIsSelected(void * param_1)
 
 {
-  if ((*(int *)(g_gameLogic + 0x74) != -1) && (*(int *)(g_gameLogic + 0x74) == *(int *)param_1)) {
+  if ((*(int *)((char *)g_gameLogic + 0x74) != -1) && (*(int *)((char *)g_gameLogic + 0x74) == *(int *)param_1)) {
     return true;
   }
   return false;
@@ -1222,10 +1222,10 @@ void MenuConfiguration::updateWithSinglePlayerScenarioCategories(Menu * param_1)
   do {
     if ((iVar10 != 7) && (iVar10 != 0)) {
       pMVar9 = (MetaGameAction *)0x0;
-      piVar11 = *(int **)(g_gameData + 0x60);
+      piVar11 = *(int **)((char *)g_gameData + 0x60);
       local_18 = (MetaGameAction *)
-                 ((uint)((int)*(int **)(g_gameData + 100) + (3 - (int)piVar11)) >> 2);
-      if (*(int **)(g_gameData + 100) < piVar11) {
+                 ((uint)((int)*(int **)((char *)g_gameData + 100) + (3 - (int)piVar11)) >> 2);
+      if (*(int **)((char *)g_gameData + 100) < piVar11) {
         local_18 = (MetaGameAction *)0x0;
       }
       iVar5 = 0;
@@ -1297,10 +1297,10 @@ bool MenuConfiguration::scenarioIsSelected(void * param_1)
   char *unaff_ESI;
   GameData *pGVar2;
   
-  pGVar2 = g_gameData + 0xb4;
-  if (0xf < *(uint *)(g_gameData + 200)) {
-    pGVar2 = *(GameData **)(g_gameData + 0xb4);
+  pGVar2 = (GameData *)((char *)g_gameData + 0xb4);
+  if (0xf < *(uint *)((char *)g_gameData + 200)) {
+    pGVar2 = *(GameData **)((char *)g_gameData + 0xb4);
   }
-  bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pGVar2,*(uint *)(g_gameData + 0xc4),unaff_ESI,unaff_EBP);
+  bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pGVar2,*(uint *)((char *)g_gameData + 0xc4),unaff_ESI,unaff_EBP);
   return bVar1;
 }

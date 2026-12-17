@@ -104,8 +104,8 @@ bool ServerInfoState::checkAdvancedDetails()
   bVar9 = false;
   pbVar29 = (std::string *)0x0;
   local_60 = (char *)0x0;
-  piVar19 = *(int **)(*(int *)(g_gameData + 0xcc) + 0x78);
-  local_68 = (AnimationFrames *)(*(int *)(*(int *)(g_gameData + 0xcc) + 0x7c) - (int)piVar19 >> 2);
+  piVar19 = *(int **)(*(int *)((char *)g_gameData + 0xcc) + 0x78);
+  local_68 = (AnimationFrames *)(*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x7c) - (int)piVar19 >> 2);
   pcVar22 = (char *)0x0;
   if (local_68 != (AnimationFrames *)0x0) {
     do {
@@ -135,7 +135,7 @@ bool ServerInfoState::checkAdvancedDetails()
   if (*(int *)((char *)pNVar14 + 0x40) - *(int *)((char *)pNVar14 + 0x3c) >> 2 ==
       (int)(*(uint *)(local_6c + 4) - *(uint *)local_6c) >> 2) {
     local_64 = (AnimationFrames *)0x0;
-    local_74 = *(std::string **)(g_gameData + 0xcc);
+    local_74 = *(std::string **)((char *)g_gameData + 0xcc);
     iVar1 = *(int *)(local_74 + 0x78);
     if (*(int *)(local_74 + 0x7c) - iVar1 >> 2 != 0) {
       pbVar29 = (std::string *)0x0;
@@ -278,8 +278,8 @@ LAB_00422c1b:
     }
     (*(undefined4 *)&this->shipsEnd) = *(undefined4 *)this_01;
     local_60 = (char *)0x0;
-    piVar19 = (int *)(*(int *)(g_gameData + 0xcc) + 0x78);
-    if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x7c) - *piVar19 >> 2 != 0) {
+    piVar19 = (int *)(*(int *)((char *)g_gameData + 0xcc) + 0x78);
+    if (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x7c) - *piVar19 >> 2 != 0) {
       do {
         if (*(int *)(*(int *)(*piVar19 + (int)local_60 * 4) + 0xe8) == 0) {
           local_64 = (AnimationFrames *)operator_new(0x68);
@@ -341,14 +341,14 @@ LAB_00422c1b:
           pbVar29 = (std::string *)(local_64 + 0x48);
           ghidra::str::assign(pbVar29,"",0);
           pGVar20 = g_gameData;
-          iVar1 = *(int *)(*(int *)(*(int *)(g_gameData + 0xcc) + 0x78) + (int)local_60 * 4);
+          iVar1 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x78) + (int)local_60 * 4);
           *(int *)(local_64 + 0x60) = (*(int *)(iVar1 + 0xf0) - *(int *)(iVar1 + 0xec)) / 0x18;
           iVar1 = *(int *)(*(int *)(*(int *)((char *)pGVar20 + 0xcc) + 0x78) + (int)local_60 * 4);
           iVar21 = *(int *)(iVar1 + 0x234) - *(int *)(iVar1 + 0x230);
           iVar1 = iVar21 >> 0x1f;
           if (iVar21 / 0x18 + iVar1 != iVar1) {
             ghidra::str::assign(pbVar29,"`%",2);
-            iVar1 = *(int *)(*(int *)(*(int *)(g_gameData + 0xcc) + 0x78) + (int)local_60 * 4);
+            iVar1 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x78) + (int)local_60 * 4);
             pbVar27 = *(std::string **)(iVar1 + 0x224);
             local_74 = *(std::string **)(iVar1 + 0x228);
             if (pbVar27 != local_74) {
@@ -397,7 +397,7 @@ LAB_00422c1b:
                 pbVar27 = pbVar27 + 0x18;
               } while (pbVar27 != local_74);
             }
-            iVar1 = *(int *)(*(int *)(*(int *)(g_gameData + 0xcc) + 0x78) + (int)local_60 * 4);
+            iVar1 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x78) + (int)local_60 * 4);
             pbVar4 = *(std::string **)(iVar1 + 0x234);
             for (pbVar28 = *(std::string **)(iVar1 + 0x230); pbVar28 != pbVar4;
                 pbVar28 = pbVar28 + 0x18) {
@@ -454,8 +454,8 @@ LAB_00422c1b:
           }
         }
         local_60 = local_60 + 1;
-        piVar19 = (int *)(*(int *)(g_gameData + 0xcc) + 0x78);
-      } while (local_60 < (char *)(*(int *)(*(int *)(g_gameData + 0xcc) + 0x7c) - *piVar19 >> 2));
+        piVar19 = (int *)(*(int *)((char *)g_gameData + 0xcc) + 0x78);
+      } while (local_60 < (char *)(*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x7c) - *piVar19 >> 2));
     }
     pbVar29 = (std::string *)0x0;
     local_68 = (AnimationFrames *)0x0;

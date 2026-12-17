@@ -1661,27 +1661,27 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x41;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4a, 0, g_gameLogic + 0x180);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4a, 0, (char *)g_gameLogic + 0x180);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x42;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4b, 0, g_gameLogic + 0x184);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4b, 0, (char *)g_gameLogic + 0x184);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x43;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4c, 0, g_gameLogic + 0x188);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4c, 0, (char *)g_gameLogic + 0x188);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x44;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4d, 0, g_gameLogic + 0x18c);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4d, 0, (char *)g_gameLogic + 0x18c);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x45;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4e, 0, g_gameLogic + 400);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4e, 0, (char *)g_gameLogic + 400);
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
   ghidra::lib::vector__push_back((ghidra::vector *)&this->shipSyncNodesBegin,(UIText **)&local_18);
@@ -2947,7 +2947,7 @@ LAB_00426dad:
         }
         local_2c[0] = 0x8b;
         ghidra::str::ctor
-                  ((std::string *)&uStack_98,*(std::string **)(g_gameData + 0xcc));
+                  ((std::string *)&uStack_98,*(std::string **)((char *)g_gameData + 0xcc));
         safeStrCpy(nullptr, *(std::string *)(&uStack_98), 0);
         ghidra::any_singleton();
         pNVar13 = ghidra::any_singleton();
@@ -2987,7 +2987,7 @@ LAB_00426f9b:
         memset(puVar14,0,0x3c);
         pGVar11 = g_gameData;
         bVar25 = OISConfiguration::multiDebug != false;
-        *puVar14 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x388);
+        *puVar14 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x388);
         puVar14[3] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x394);
         puVar14[6] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3a0);
         puVar14[9] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3ac);
@@ -3575,21 +3575,21 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
             ghidra::Singleton<void>::instance = operator_new(1);
           }
           local_60 = 0x8c;
-          local_5f = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x388);
-          local_53 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x394);
-          local_47 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3a0);
-          local_3b = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3ac);
-          local_2f = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3b8);
-          local_5b = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x38c);
-          local_4f = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x398);
-          local_43 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3a4);
-          local_37 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3b0);
-          local_2b = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3bc);
-          local_57 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x390);
-          local_4b = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x39c);
-          local_3f = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3a8);
-          local_33 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3b4);
-          local_27 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3c0);
+          local_5f = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x388);
+          local_53 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x394);
+          local_47 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3a0);
+          local_3b = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3ac);
+          local_2f = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3b8);
+          local_5b = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x38c);
+          local_4f = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x398);
+          local_43 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3a4);
+          local_37 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3b0);
+          local_2b = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3bc);
+          local_57 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x390);
+          local_4b = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x39c);
+          local_3f = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3a8);
+          local_33 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3b4);
+          local_27 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3c0);
           piVar20 = *(int **)pCVar28;
           local_29c.g._0_4_ = *piVar20;
           local_29c.g._4_4_ = piVar20[1];
@@ -4916,11 +4916,11 @@ LAB_0042a237:
     this_->serverInfoField_0x1c = pNVar15->field_0x28;
     cVar24 = '\x01';
   }
-  if (this_->serverInfoField_0x20 == *(int *)(g_gameLogic + 0xa0)) {
+  if (this_->serverInfoField_0x20 == *(int *)((char *)g_gameLogic + 0xa0)) {
     if ((cVar24 != '\0') || (param_1._0_1_ != '\0')) goto LAB_0042a265;
   }
   else {
-    this_->serverInfoField_0x20 = *(int *)(g_gameLogic + 0xa0);
+    this_->serverInfoField_0x20 = *(int *)((char *)g_gameLogic + 0xa0);
 LAB_0042a265:
     if (OISConfiguration::multiDebug != false) {
       debugPrint("NETWORK","Server info basic updated. Sending.");

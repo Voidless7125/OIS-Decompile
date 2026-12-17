@@ -58,7 +58,7 @@ void CargoManager::render(TabletScreenType param_1)
     pbVar3 = *(std::string **)this_00;
   }
   *pbVar3 = (std::string)0x0;
-  this_01 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+  this_01 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
   *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
   local_14 = uVar2;
   ghidra::str::append(this_00,"`%Cargo:\n",9);
@@ -117,8 +117,8 @@ void CargoManager::render(TabletScreenType param_1)
       }
       else {
         uVar14 = 0;
-        puVar6 = *(undefined4 **)(g_gameData + 0x84);
-        uVar16 = *(int *)(g_gameData + 0x88) - (int)puVar6 >> 2;
+        puVar6 = *(undefined4 **)((char *)g_gameData + 0x84);
+        uVar16 = *(int *)((char *)g_gameData + 0x88) - (int)puVar6 >> 2;
         if (uVar16 != 0) {
           do {
             piVar4 = (int *)*puVar6;
