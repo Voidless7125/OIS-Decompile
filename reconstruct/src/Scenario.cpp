@@ -3,6 +3,56 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// Scenario::<unnamed-type-teamDetails> helper type: 4 embedded strings (0x00..0x5f) +
+// std::vector<int> (0x60..0x68), stride 0x6c; ctor/dtor from Scenario.c:147-260.
+static void teamDetails_freeString(char *p, int bufOff, int sizeOff, int capOff) {
+  uint uVar2 = *(uint *)(p + capOff);
+  if (0xf < uVar2) {
+    void *pv1 = *(void **)(p + bufOff);
+    nothrow_t *pn4 = (nothrow_t *)(uVar2 + 1);
+    void *pv3 = pv1;
+    if ((nothrow_t *)0xfff < pn4) {
+      pv3 = *(void **)((int)pv1 + -4);
+      pn4 = (nothrow_t *)(uVar2 + 0x24);
+      if (0x1f < (uint)((int)pv1 + (-4 - (int)pv3))) _invalid_parameter_noinfo_noreturn();
+    }
+    operator_delete(pv3, pn4);
+  }
+  *(undefined4 *)(p + sizeOff) = 0;
+  *(undefined4 *)(p + capOff) = 0xf;
+  p[bufOff] = 0;
+}
+static void *teamDetails_ctor(void *self) {
+  char *p = (char *)self;
+  *(undefined4 *)(p + 0x10) = 0; *(undefined4 *)(p + 0x14) = 0xf; p[0] = 0;
+  *(undefined4 *)(p + 0x28) = 0; *(undefined4 *)(p + 0x2c) = 0xf; p[0x18] = 0;
+  *(undefined4 *)(p + 0x40) = 0; *(undefined4 *)(p + 0x44) = 0xf; p[0x30] = 0;
+  *(undefined4 *)(p + 0x58) = 0; *(undefined4 *)(p + 0x5c) = 0xf; p[0x48] = 0;
+  *(undefined4 *)(p + 0x60) = 0; *(undefined4 *)(p + 0x64) = 0; *(undefined4 *)(p + 0x68) = 0;
+  return self;
+}
+static void teamDetails_dtor(void *self) {
+  char *p = (char *)self;
+  void *pv1 = *(void **)(p + 0x60);
+  if (pv1 != (void *)0x0) {
+    nothrow_t *pn4 = (nothrow_t *)(*(int *)(p + 0x68) - (int)pv1 & 0xfffffffc);
+    void *pv3 = pv1;
+    if ((nothrow_t *)0xfff < pn4) {
+      pv3 = *(void **)((int)pv1 + -4);
+      pn4 = pn4 + 0x23;
+      if (0x1f < (uint)((int)pv1 + (-4 - (int)pv3))) _invalid_parameter_noinfo_noreturn();
+    }
+    operator_delete(pv3, pn4);
+    *(undefined4 *)(p + 0x60) = 0;
+    *(undefined4 *)(p + 0x64) = 0;
+    *(undefined4 *)(p + 0x68) = 0;
+  }
+  teamDetails_freeString(p, 0x48, 0x58, 0x5c);
+  teamDetails_freeString(p, 0x30, 0x40, 0x44);
+  teamDetails_freeString(p, 0x18, 0x28, 0x2c);
+  teamDetails_freeString(p, 0x00, 0x10, 0x14);
+}
+
 
 // Ghidra: Scenario * __thiscall Scenario::Scenario(Scenario *this)
 Scenario::Scenario()
@@ -75,7 +125,7 @@ Scenario::Scenario()
   (*(undefined4 *)((char *)&this->failureText + 0x14)) = 0xf;
   (*(char *)&this->failureText) = (byte)0x0;
   // [seh] local_8 = 0xb;
-  _eh_vector_constructor_iterator_((Scenario *)((char *)&this->teamDetailsRaw),0x6c,3,<>::<>,<>::~<>);
+  _eh_vector_constructor_iterator_((char *)&this->teamDetailsRaw,0x6c,3,teamDetails_ctor,teamDetails_dtor);
   this->forceIff = (byte)0x0;
   (*(undefined4 *)&this->showWeapons) = 0x10000;
   this->field_0x312 = (byte)0x0;
@@ -152,7 +202,7 @@ void Scenario::checkCompletionStates()
 
 {
   char stack0xffffffbc[1] = {0};  // [pseudo] address of an unnamed stack slot
-  Scenario SVar1;
+  byte SVar1;
   bool bVar2;
   Ship *this_00;
   FlagManager *pFVar3;
