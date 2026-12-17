@@ -322,7 +322,7 @@ AIAttack::AIAttack(Ship * param_1)
   local_14 = 0xf;
   local_28[0] = (std::string)0x0;
   ghidra::str::assign(local_28,"Attack",6);
-  new ((void *)((AIDesire *)this)) AIDesire(2);
+  new ((void *)((AIDesire *)this)) AIDesire(2, local_28[0], param_1);  // [pdb-ctor] AIDesire(int, std::string, Ship*)
   // [vtable] *(undefined ***)this = vftable;
   (*(undefined4 *)&this->attackRange) = 0;
   ((char *)this)[0x2c] = (byte)0x1;
