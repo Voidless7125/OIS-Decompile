@@ -450,7 +450,7 @@ void NotesManager::getSelectedNotesText()
   local_44 = (void *)((uint)local_44 & 0xffffff00);
   // [seh] local_8._0_1_ = 0;
   // [seh] local_8._1_3_ = 0;
-  uVar11 = *(uint *)this;
+  uVar11 = this->selectedNote;
   if (uVar11 == 0xffffffff) {
     ghidra::str::assign
               ((std::string *)&local_44,
@@ -471,7 +471,7 @@ void NotesManager::getSelectedNotesText()
     if ((int)uVar11 < 2000) {
       if ((int)uVar11 < 1000) {
         if ((uint)(*(int *)(g_gameData + 0x140) - *(int *)(g_gameData + 0x13c) >> 2) <= uVar11) {
-          *(undefined4 *)this = 0xffffffff;
+          this->selectedNote = -1;
           *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
           *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
           *in_stack_00000004 = (std::string)0x0;
@@ -796,7 +796,7 @@ LAB_0043cecb:
     else {
       if ((uint)(*(int *)(g_gameData + 0x134) - *(int *)(g_gameData + 0x130) >> 2) <= uVar11 - 2000)
       {
-        *(undefined4 *)this = 0xffffffff;
+        this->selectedNote = -1;
         *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
         *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
         *in_stack_00000004 = (std::string)0x0;
