@@ -137,7 +137,7 @@ void ServerPresentationInterface::renderOutlines()
   local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_3c,"E_Border.png",0xc);
   // [seh] local_8 = 0;
-  pSVar3 = cocos2d::ui::Scale9Sprite::create((std::string *)local_3c);
+  pSVar3 = cocos2d::ui::Scale9Sprite::create(*(std::string *)local_3c);
   // [seh] local_8 = 0xffffffff;
   if (0xf < local_28) {
     pnVar8 = (nothrow_t *)(local_28 + 1);
@@ -169,7 +169,7 @@ void ServerPresentationInterface::renderOutlines()
   local_24 = 0x2600;
   local_1c = 0x812f;
   local_18 = (AnimationFrames *)0x812f;
-  (pTVar4)->setTexParameters((_TexParams *)&local_24);
+  (pTVar4)->setTexParameters(*(cocos2d::Texture2D::_TexParams *)&local_24);
   (**(code **)(*(int *)pSVar3 + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   ppAVar2 = *(AnimationFrames ***)(this_00 + 4);
@@ -186,7 +186,7 @@ void ServerPresentationInterface::renderOutlines()
   local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_3c,"E_Border.png",0xc);
   // [seh] local_8 = 2;
-  pSVar3 = cocos2d::ui::Scale9Sprite::create((std::string *)local_3c);
+  pSVar3 = cocos2d::ui::Scale9Sprite::create(*(std::string *)local_3c);
   // [seh] local_8 = 0xffffffff;
   if (0xf < local_28) {
     pnVar8 = (nothrow_t *)(local_28 + 1);
@@ -218,7 +218,7 @@ void ServerPresentationInterface::renderOutlines()
   local_24 = 0x2600;
   local_1c = 0x812f;
   local_18 = (AnimationFrames *)0x812f;
-  (pTVar4)->setTexParameters((_TexParams *)&local_24);
+  (pTVar4)->setTexParameters(*(cocos2d::Texture2D::_TexParams *)&local_24);
   (**(code **)(*(int *)pSVar3 + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   ppAVar2 = *(AnimationFrames ***)(this_00 + 4);
@@ -636,7 +636,7 @@ void ServerPresentationInterface::configureMenus()
   local_28 = (ServerMenu *)pSVar6;
   ghidra::str::assign(local_c4,"Change Scenario",0xf);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-  local_20 = (AnimationFrames *)new ((void *)(pSVar6)) ServerMenuItem(0);
+  local_20 = (AnimationFrames *)new ((void *)(pSVar6)) ServerMenuItem(0, *(std::string *)local_c4, (void *)local_88, (int)uStack_84, (void *)0x0, false);
   this_00 = (ghidra::vector *)(pAVar5 + 0x1c);
   // [seh] local_8 = 0xffffffff;
   ppAVar2 = *(AnimationFrames ***)(pAVar5 + 0x20);
@@ -659,7 +659,7 @@ void ServerPresentationInterface::configureMenus()
   local_c4[0] = (std::string)0x0;
   ghidra::str::assign(local_c4,"Change Difficulty",0x11);
   // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-  local_20 = (AnimationFrames *)new ((void *)(pSVar6)) ServerMenuItem(1);
+  local_20 = (AnimationFrames *)new ((void *)(pSVar6)) ServerMenuItem(1, *(std::string *)local_c4, (void *)local_88, (int)uStack_84, (void *)0x0, false);
   // [seh] local_8 = 0xffffffff;
   ppAVar2 = *(AnimationFrames ***)(pAVar5 + 0x20);
   if (*(AnimationFrames ***)(pAVar5 + 0x24) == ppAVar2) {
@@ -685,7 +685,7 @@ void ServerPresentationInterface::configureMenus()
   local_c4[0] = (std::string)0x0;
   ghidra::str::assign(local_c4,"Force Start",0xb);
   // [seh] local_8 = CONCAT31(local_8._1_3_,7);
-  local_20 = (AnimationFrames *)new ((void *)(pSVar6)) ServerMenuItem(1);
+  local_20 = (AnimationFrames *)new ((void *)(pSVar6)) ServerMenuItem(1, *(std::string *)local_c4, (void *)local_88, (int)uStack_84, (void *)0x0, false);
   // [seh] local_8 = 0xffffffff;
   ppAVar2 = *(AnimationFrames ***)(pAVar5 + 0x20);
   if (*(AnimationFrames ***)(pAVar5 + 0x24) == ppAVar2) {
@@ -711,7 +711,7 @@ void ServerPresentationInterface::configureMenus()
   local_c4[0] = (std::string)0x0;
   ghidra::str::assign(local_c4,"Quit",4);
   // [seh] local_8 = CONCAT31(local_8._1_3_,10);
-  local_20 = (AnimationFrames *)new ((void *)(pSVar6)) ServerMenuItem(2);
+  local_20 = (AnimationFrames *)new ((void *)(pSVar6)) ServerMenuItem(2, *(std::string *)local_c4, (void *)local_88, (int)uStack_84, (void *)0x0, false);
   // [seh] local_8 = 0xffffffff;
   ppAVar2 = *(AnimationFrames ***)(pAVar5 + 0x20);
   if (*(AnimationFrames ***)(pAVar5 + 0x24) == ppAVar2) {
@@ -765,7 +765,7 @@ void ServerPresentationInterface::configureMenus()
                   (local_c4,(std::string *)
                             (*(int *)(*(int *)((char *)g_gameData + 0x60) + uVar9 * 4) + 0x18));
         // [seh] local_8 = CONCAT31(local_8._1_3_,0xe);
-        local_28 = (ServerMenu *)new ((void *)(pSVar6)) ServerMenuItem(local_1c);
+        local_28 = (ServerMenu *)new ((void *)(pSVar6)) ServerMenuItem((int)local_1c, *(std::string *)local_c4, (void *)local_88, (int)uStack_84, (void *)&local_80, true);
         local_1c = (AnimationFrames *)((int)local_1c + 1);
         // [seh] local_8 = 0xffffffff;
         ppAVar2 = *(AnimationFrames ***)(local_20 + 0x20);
@@ -794,7 +794,7 @@ void ServerPresentationInterface::configureMenus()
   local_c4[0] = (std::string)0x0;
   ghidra::str::assign(local_c4,"Back",4);
   // [seh] local_8 = CONCAT31(local_8._1_3_,0x11);
-  local_28 = (ServerMenu *)new ((void *)(pSVar6)) ServerMenuItem(local_1c);
+  local_28 = (ServerMenu *)new ((void *)(pSVar6)) ServerMenuItem((int)local_1c, *(std::string *)local_c4, (void *)local_88, (int)uStack_84, (void *)0x0, false);
   // [seh] local_8 = 0xffffffff;
   ppAVar2 = *(AnimationFrames ***)(local_20 + 0x20);
   if (*(AnimationFrames ***)(local_20 + 0x24) == ppAVar2) {
@@ -839,7 +839,7 @@ void ServerPresentationInterface::configureMenus()
     local_98 = pSVar3;
     // [seh] local_8._0_1_ = 0x17;
     // [seh] local_8._1_3_ = 0;
-    pcVar7 = (&PTR_s_Easy_005e1da4)[iVar10];
+    pcVar7 = (char *)(&PTR_s_Easy_005e1da4)[iVar10];
     local_28 = (ServerMenu *)(pcVar7 + 1);
     local_b4 = 0;
     local_b0 = 0xf;
@@ -849,10 +849,10 @@ void ServerPresentationInterface::configureMenus()
       pcVar7 = pcVar7 + 1;
     } while (cVar1 != '\0');
     uStack_84 = iVar10;
-    ghidra::str::assign(local_c4,(&PTR_s_Easy_005e1da4)[iVar10],(int)pcVar7 - (int)local_28)
+    ghidra::str::assign(local_c4,(char *)(&PTR_s_Easy_005e1da4)[iVar10],(int)pcVar7 - (int)local_28)
     ;
     // [seh] local_8 = CONCAT31(local_8._1_3_,0x15);
-    local_28 = (ServerMenu *)new ((void *)((ServerMenuItem *)local_20)) ServerMenuItem(iVar10);
+    local_28 = (ServerMenu *)new ((void *)((ServerMenuItem *)local_20)) ServerMenuItem(iVar10, *(std::string *)local_c4, (void *)local_88, (int)uStack_84, (void *)&local_80, false);
     // [seh] local_8 = 0xffffffff;
     ppAVar2 = *(AnimationFrames ***)(pAVar5 + 0x20);
     if (*(AnimationFrames ***)(pAVar5 + 0x24) == ppAVar2) {
@@ -876,7 +876,7 @@ void ServerPresentationInterface::configureMenus()
   local_c4[0] = (std::string)0x0;
   ghidra::str::assign(local_c4,"Back",4);
   // [seh] local_8 = CONCAT31(local_8._1_3_,0x18);
-  local_28 = (ServerMenu *)new ((void *)(pSVar6)) ServerMenuItem(4);
+  local_28 = (ServerMenu *)new ((void *)(pSVar6)) ServerMenuItem(4, *(std::string *)local_c4, (void *)local_88, (int)uStack_84, (void *)0x0, false);
   // [seh] local_8 = 0xffffffff;
   ppAVar2 = *(AnimationFrames ***)(pAVar5 + 0x20);
   if (*(AnimationFrames ***)(pAVar5 + 0x24) == ppAVar2) {
