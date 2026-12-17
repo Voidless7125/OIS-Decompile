@@ -538,12 +538,12 @@ void UI_ShipHullState::specialDataCheckFunction(float param_1)
         if ((HVar2 == 0) || (HVar2 == 5)) {
           *(int *)pUVar4 = 0xff;
         }
-        else if (this[HVar5 + 0x4dc] == (byte)0x0) {
+        else if (((byte *)this)[HVar5 + 0x4dc] == (byte)0x0) {
           iVar3 = (int)((float)*(int *)pUVar4 - (float)(&HULL_DAMAGE_THROB_SPEED)[HVar2] * param_1);
           *(int *)pUVar4 = iVar3;
           if (iVar3 < 0x41) {
             *(int *)pUVar4 = 0x40;
-            this[HVar5 + 0x4dc] = (byte)0x1;
+            ((byte *)this)[HVar5 + 0x4dc] = (byte)0x1;
           }
         }
         else {
@@ -551,7 +551,7 @@ void UI_ShipHullState::specialDataCheckFunction(float param_1)
           *(int *)pUVar4 = iVar3;
           if (0xfe < iVar3) {
             *(int *)pUVar4 = 0xff;
-            this[HVar5 + 0x4dc] = (byte)0x0;
+            ((byte *)this)[HVar5 + 0x4dc] = (byte)0x0;
           }
         }
         HVar5 = HVar5 + 1;
