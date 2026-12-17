@@ -370,7 +370,7 @@ LAB_00565cdb:
     local_6c = (UI_Button *)&stack0xffffff40;
     new ((Rect *)&stack0xffffff40) cocos2d::Rect(8.0,0.0,4.0,(float)this->buttonHeight);
     // [seh] local_8._0_1_ = 6;
-    strUsingArgs((char *)&uStack_d8,"%c_Button_Greyed.png",(int)(char)g_gameData[0xd4]);
+    strUsingArgs((char *)&uStack_d8,"%c_Button_Greyed.png",(int)(char)((byte *)g_gameData)[0xd4]);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     pSVar4 = loadSprite(*(std::string *)(&uStack_d8));
     this->rightSprite = pSVar4;
@@ -433,7 +433,7 @@ bool UI_Button::keyUp(KeyCode param_1)
     if (this->shortcutChar == UVar3) {
       if ((*(int *)((char *)this + 0x3b4) != 0) && (this->greyed == (byte)0x0)) {
         ghidra::lib::_Func_class__operator_x28_x29
-                  ((ghidra::func_class *)((char *)this + 0x390),*(Ship **)(g_gameData + 0xd0),
+                  ((ghidra::func_class *)((char *)this + 0x390),*(Ship **)((char *)g_gameData + 0xd0),
                    (double)((ulonglong)unaff_ESI << 0x20),in_stack_ffffff84,in_stack_ffffff8c);
       }
       return true;
