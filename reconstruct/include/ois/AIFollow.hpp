@@ -12,4 +12,42 @@ public:
     void enterState();
     void leaveState();
     static undefined4 vftable;  // data symbol used as AIFollow::vftable
+
+// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/AIFollow.c
+// (6 definitions, 9 receiver offsets: 0x20/0x24 are inherited AIDesire fields, 7 own
+// offsets >= 0x30) and the inline constructor in ShipBehaviour.c:599-615.
+//
+// sizeof(AIFollow) == 0x68 -- AIFollow.c:36 `operator_delete(this,(nothrow_t *)0x68)` in
+// the scalar deleting destructor; ShipBehaviour.c:599 `operator_new(0x68)` followed by
+// AIDesire::AIDesire(pAVar4,7) (:604), AIFollow::vftable (:605) and inline init :606-615.
+// 32-bit MSVC: pointers 4, std::string 0x18 (size +0x10, cap +0x14).
+//
+// Base: AIDesire (0x30-byte sub-object at +0x000, one flat pad).  Evidence: ctor call
+// AIDesire::AIDesire(pAVar4,7) (ShipBehaviour.c:604) stores AIDesire::vftable at +0x00,
+// int +0x04, std::string +0x08, float priority +0x20, Ship* +0x24, GameObject* +0x28 and
+// byte +0x2c (AIDesire.c:107-111); AIDesire dtor is called on this (AIFollow.c:34);
+// AIDesire's vector deleting dtor deletes 0x30 bytes (AIDesire.c:83); AIFollow's first own
+// field is +0x30 (ShipBehaviour.c:606).  Inherited offsets +0x20, +0x24, +0x2c stay raw
+// in AIFollow.cpp.
+//
+// Own fields: zeroed dwords +0x30/+0x34/+0x38/+0x3c; bool state flag +0x40 (set to 1 via
+// undefined2 store in enterState); float delay/threshold +0x44 (ctor 30.0f, enterState
+// overrides from config); std::string message +0x48; float timer +0x60; Ship* targetShip
+// +0x64.
+// Offsets/types/evidence: .agent/aifollow_offsets.md; asserts in
+// .agent/check_aifollow_layout.cpp.
+    char pad_0x000[48];                        // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, string +0x08, float +0x20, Ship* +0x24, GameObject* +0x28, byte +0x2c); AIDesire::AIDesire(pAVar4,7) runs first (ShipBehaviour.c:604), deleting dtor size 0x30 (AIDesire.c:83)
+    undefined4 field_0x30;                     // +0x030  dword zeroed by the inline ctor; never accessed in dump  [ShipBehaviour.c:606]
+    undefined4 field_0x34;                     // +0x034  dword zeroed by the inline ctor; never accessed in dump  [ShipBehaviour.c:607]
+    undefined4 field_0x38;                     // +0x038  dword zeroed by the inline ctor; never accessed in dump  [ShipBehaviour.c:608]
+    undefined4 field_0x3c;                     // +0x03c  dword zeroed by the inline ctor; never accessed in dump  [ShipBehaviour.c:609]
+    bool field_0x40;                           // +0x040  byte state flag: 0 in ctor, runLogic skips when 0, enterState sets 1 (undefined2 store), clears in enterState start  [ShipBehaviour.c:610; AIFollow.c:157, :259, :275]
+    char pad_0x41[3];                          // +0x041  alignment filler / no access in dump
+    float field_0x44;                          // +0x044  float delay/threshold: ctor 30.0f (0x41f00000), enterState overrides from config +500 when != -1.0; runLogic compares accumulated time  [ShipBehaviour.c:611; AIFollow.c:163, :278]
+    std::string message;                       // +0x048  std::string log message (size +0x58, cap +0x5c): recalculateLogic assigns flag text, runLogic logs it, dtor frees  [AIFollow.c:17-33, :109-115, :182; ShipBehaviour.c:612-614]
+    float field_0x60;                          // +0x060  float timer accumulated by runLogic (param_1 added each call); zeroed by enterState  [AIFollow.c:161-162, :280]
+    Ship * targetShip;                         // +0x064  Ship* followed vessel (printed as this+100): set from g_gameData+0xd0, compared/cleared in removeDesireTarget/leaveState, written to ship+900 in enterState  [AIFollow.c:15, :87, :151-155, :223-225, :256, :299, :304; ShipBehaviour.c:615]
 };
+
+static_assert(sizeof(AIFollow) == 0x68,
+              "AIFollow layout - see .agent/aifollow_layout.py");

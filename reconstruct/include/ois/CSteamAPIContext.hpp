@@ -7,4 +7,42 @@
 class CSteamAPIContext {
 public:
     bool Init();
+
+// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/CSteamAPIContext.c
+// (1 definition, Init, field offsets 0x00..0x50) and functions/s.c:554-581
+// (SteamInternal_OnContextInit zeroes all 21 dwords +0x00..+0x50 before calling Init).
+//
+// sizeof(CSteamAPIContext) == 0x54 = 21 pointer-sized interface slots.  There is no
+// operator_new / ctor / dtor for the context in the dump: it is the Steamworks SDK
+// module context living in static memory, so the size comes from the zero-init store
+// range (functions/s.c:557-577 writes +0x00..+0x50 = 21 dwords) and Init writing every
+// one of those slots (+0x00..+0x50).  32-bit MSVC: pointers 4 bytes; no base class, no
+// vtable (all vtables invoked in Init belong to the created interfaces).
+//
+// Each slot holds the ISteam* interface created with the version string shown.
+// Every member is asserted in .agent/check_csteamapicontext_layout.cpp.
+    void * steamClient;                        // +0x000  ISteamClient*: SteamInternal_CreateInterface("SteamClient017") [CSteamAPIContext.c:17-18]
+    void * steamUser;                          // +0x004  ISteamUser*: SteamClient->GetISteamUser(uVar1,iVar2,"SteamUser019") [CSteamAPIContext.c:20-21]
+    void * steamFriends;                       // +0x008  ISteamFriends*: SteamClient +0x20("SteamFriends015") [CSteamAPIContext.c:23-24]
+    void * steamUtils;                         // +0x00c  ISteamUtils*: SteamClient +0x24("SteamUtils009") [CSteamAPIContext.c:26-27]
+    void * steamMatchmaking;                   // +0x010  ISteamMatchmaking*: SteamClient +0x28("SteamMatchMaking009") [CSteamAPIContext.c:29-30]
+    void * steamUserStats;                     // +0x014  ISteamUserStats*: SteamClient +0x34("STEAMUSERSTATS_INTERFACE_VERSION011") [CSteamAPIContext.c:36-38]
+    void * steamApps;                          // +0x018  ISteamApps*: SteamClient +0x3c("STEAMAPPS_INTERFACE_VERSION008") [CSteamAPIContext.c:40-42]
+    void * steamMatchmakingServers;            // +0x01c  ISteamMatchmakingServers*: SteamClient +0x2c("SteamMatchMakingServers002") [CSteamAPIContext.c:32-34]
+    void * steamNetworking;                    // +0x020  ISteamNetworking*: SteamClient +0x40("SteamNetworking005") [CSteamAPIContext.c:44-45]
+    void * steamRemoteStorage;                 // +0x024  ISteamRemoteStorage*: SteamClient +0x44("STEAMREMOTESTORAGE_INTERFACE_VERSION014") [CSteamAPIContext.c:47-49]
+    void * steamScreenshots;                   // +0x028  ISteamScreenshots*: SteamClient +0x48("STEAMSCREENSHOTS_INTERFACE_VERSION003") [CSteamAPIContext.c:51-53]
+    void * steamHTTP;                          // +0x02c  ISteamHTTP*: SteamClient +0x5c("STEAMHTTP_INTERFACE_VERSION002") [CSteamAPIContext.c:55-57]
+    void * steamController;                    // +0x030  ISteamController*: SteamClient +100/0x64("SteamController006") [CSteamAPIContext.c:59-61]
+    void * steamUGC;                           // +0x034  ISteamUGC*: SteamClient +0x68("STEAMUGC_INTERFACE_VERSION010") [CSteamAPIContext.c:63-65]
+    void * steamAppList;                       // +0x038  ISteamAppList*: SteamClient +0x6c("STEAMAPPLIST_INTERFACE_VERSION001") [CSteamAPIContext.c:67-69]
+    void * steamMusic;                         // +0x03c  ISteamMusic*: SteamClient +0x70("STEAMMUSIC_INTERFACE_VERSION001") [CSteamAPIContext.c:71-73]
+    void * steamMusicRemote;                   // +0x040  ISteamMusicRemote*: SteamClient +0x74("STEAMMUSICREMOTE_INTERFACE_VERSION001") [CSteamAPIContext.c:75-78]
+    void * steamHTMLSurface;                   // +0x044  ISteamHTMLSurface*: SteamClient +0x78("STEAMHTMLSURFACE_INTERFACE_VERSION_004") [CSteamAPIContext.c:80-83]
+    void * steamInventory;                     // +0x048  ISteamInventory*: SteamClient +0x88("STEAMINVENTORY_INTERFACE_V002") [CSteamAPIContext.c:85-88]
+    void * steamVideo;                         // +0x04c  ISteamVideo*: SteamClient +0x8c("STEAMVIDEO_INTERFACE_V002") [CSteamAPIContext.c:90-93]
+    void * steamParentalSettings;              // +0x050  ISteamParentalSettings*: SteamClient +0x90("STEAMPARENTALSETTINGS_INTERFACE_VERSION001") [CSteamAPIContext.c:95-99]
 };
+
+static_assert(sizeof(CSteamAPIContext) == 0x54,
+              "CSteamAPIContext layout - see .agent/csteamapicontext_layout.py");

@@ -11,4 +11,25 @@ public:
     // passed first: `Bounty::_scalar_deleting_destructor_(this_, flags)`.
     static void _scalar_deleting_destructor_(Bounty * self, uint flags);
 
+// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Bounty.c
+// (2 definitions: scalar deleting dtor :14-63, describeThreeLines :97/:153) and the
+// construction in Sector::setNewBounties (Sector.c:1148-1330) and save loader (V6.c:607-706).
+//
+// sizeof(Bounty) == 0x54 -- Bounty.c:63 `operator_delete(this,(nothrow_t *)0x54)`;
+// Sector.c:1148-1150 `operator_new(0x54)` + `memset(pAVar10,0,0x54)`; V6.c:607-608
+// `operator_new(0x54)` + memset.  32-bit MSVC: pointers 4, std::string 0x18 (size +0x10,
+// cap +0x14).  No base class, no vtable.
+//
+// int reward +0x00; std::string captainName +0x04; std::string title +0x1c;
+// std::string rego +0x34; BountyClass* bountyClass +0x4c; int sectorId +0x50.
+// Offsets/types/evidence: .agent/bounty_offsets.md; asserts in .agent/check_bounty_layout.cpp.
+    int reward;                                // +0x000  int credit reward: describeThreeLines prints it as "Reward: `$%dc"; rolled in setNewBounties  [Bounty.c:153; Sector.c:1186; V6.c:706]
+    std::string captainName;                   // +0x004  std::string pirate captain name (size +0x14, cap +0x18) from NameManager::generatePirateName; dtor frees  [Bounty.c:44-62; Sector.c:1265-1279; V6.c:621-635]
+    std::string title;                         // +0x01c  std::string bounty title/epithet (size +0x2c, cap +0x30): random name + " " + Cardholder word; dtor frees  [Bounty.c:29-43; Sector.c:1237-1251; V6.c:649-666]
+    std::string rego;                          // +0x034  std::string ship registration (size +0x44, cap +0x48) from NameManager::generateGeneralRego; dtor frees  [Bounty.c:14-28; Sector.c:1295-1305; V6.c:677-697]
+    BountyClass * bountyClass;                 // +0x04c  BountyClass* template: describeThreeLines reads its sectorId (+0x18), completion clears flag (+4) and sets timer (+8)  [Bounty.c:97; Sector.c:1160; BountyManager.c:124-125; V6.c:711-712]
+    int sectorId;                              // +0x050  int owning Sector id (completion finds Sector by it); loaded from save, not written elsewhere in dump  [BountyManager.c:54; V6.c:705]
 };
+
+static_assert(sizeof(Bounty) == 0x54,
+              "Bounty layout - see .agent/bounty_layout.py");

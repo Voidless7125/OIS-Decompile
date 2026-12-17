@@ -7,4 +7,56 @@
 class ContractClass {
 public:
     ~ContractClass();
+
+// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/ContractClass.c
+// (1 definition, dtor, 14 receiver offsets 0x00..0x8c) and the inlined constructor in
+// DataLoader::createContract (DataLoader.c:25621-26768, keys type/takefrom/from/to/good/
+// timelimit/faction/successgain/failurepenalty/factiontier/onwire/usagedelay/spawnchance/
+// timebonuslimit/timebonus/req/flagoncomplete/flagonfailure).
+//
+// sizeof(ContractClass) == 0xac -- DataLoader.c:25621 `operator_new(0xac)` + init stores
+// :25623-25661 through +0xa8; object pushed into TradeLocation+0xa0 (:26768) and read as
+// ContractClass* in ContractManager::getContractClassForIdentifier (ContractManager.c:388).
+// 32-bit MSVC: pointers 4, std::string 0x18 (size +0x10, cap +0x14), std::vector 0xc, bool 1.
+// No base class, no vtable (non-virtual dtor).
+//
+// Three std::strings at +0x00/+0x28/+0x48; Good* +0x40; int +0x18/+0x44/+0x60/+0x64/+0x68/
+// +0x94/+0xa0/+0xa4/+0xa8; float +0x9c; bool bytes +0x6c/+0x98; four vector triples:
+// vector<std::string> at +0x1c (to-list, stride 0x18), vector<Requirement*> at +0x70
+// (dtor deletes each element), vector<std::string> at +0x7c and +0x88 (flag lists).
+// Offsets/types/evidence: .agent/contractclass_offsets.md; asserts in
+// .agent/check_contractclass_layout.cpp.
+    std::string id;                            // +0x000  std::string contract-class identifier/name (size +0x10, cap +0x14): strUsingArgs in DataLoader, copied to Contract+0x00, freed in dtor  [DataLoader.c:25663-25683; ContractManager.c:471-476; ContractClass.c:79-97]
+    int type;                                  // +0x018  contract type 0/1/2 (takefrom/from-to mode)  [DataLoader.c:25699, :25752; ContractManager.c:478-515]
+    void * toListBegin;                        // +0x01c  std::vector<std::string> begin: "to" destination list (element 0x18); _Tidy in dtor  [DataLoader.c:25633, :25903, :25934; ContractManager.c:483-485; ContractClass.c:78]
+    void * toListEnd;                          // +0x020  std::vector<std::string> end; advanced by 0x18 per string  [DataLoader.c:25904, :25937; ContractManager.c:483-485]
+    void * toListCap;                          // +0x024  std::vector<std::string> capacity  [DataLoader.c:25902]
+    std::string from;                          // +0x028  std::string origin/"from" (size +0x38, cap +0x3c); freed in dtor  [DataLoader.c:25645, :25960; ContractClass.c:63-77]
+    Good * good;                               // +0x040  Good* contract cargo good (name string at Good+8, ints at +0/+4/+0x20); never released by dtor  [DataLoader.c:25639, :26274, :26283; ContractManager.c:556-565]
+    int timeLimit;                             // +0x044  contract time limit in hours (-1 default = none)  [DataLoader.c:25633, :26359, :26373; ContractManager.c:565]
+    std::string faction;                       // +0x048  std::string faction name (size +0x58, cap +0x5c); freed in dtor  [DataLoader.c:25646, :26205; ContractClass.c:48-62]
+    int successGain;                           // +0x060  "successgain" gain; zeroed in ctor  [DataLoader.c:25638, :26745]
+    int failurePenalty;                        // +0x064  "failurepenalty" penalty; zeroed in ctor  [DataLoader.c:25639, :26758]
+    int factionTier;                           // +0x068  "factiontier", default 1  [DataLoader.c:25640, :26402]
+    bool field_0x6c;                           // +0x06c  byte flag zeroed in ctor; never read/written elsewhere in dump  [DataLoader.c:25641]
+    char pad_0x6d[3];                          // +0x06d  alignment filler / no access in dump
+    void * requirementsBegin;                  // +0x070  std::vector<Requirement*> begin (elements 4 bytes); dtor deletes each Requirement then frees vector  [DataLoader.c:25641, :26467, :26497; ContractClass.c:17-47]
+    void * requirementsEnd;                    // +0x074  std::vector<Requirement*> end; incremented by 4 per Requirement*  [ContractClass.c:18, :31; DataLoader.c:26494]
+    void * requirementsCap;                    // +0x078  std::vector<Requirement*> capacity; freed in dtor after element loop  [ContractClass.c:36-46; DataLoader.c:26466]
+    void * flagsOnCompleteBegin;               // +0x07c  std::vector<std::string> begin: "flagoncomplete" flag list (element 0x18); only _Tidy'd in dtor  [DataLoader.c:25644, :26573, :26603; ContractClass.c:33]
+    void * flagsOnCompleteEnd;                 // +0x080  std::vector<std::string> end; advanced by 0x18 per string  [DataLoader.c:26579]
+    void * flagsOnCompleteCap;                 // +0x084  std::vector<std::string> capacity  [DataLoader.c:26571]
+    void * flagsOnFailureBegin;                // +0x088  std::vector<std::string> begin: "flagonfailure" flag list (element 0x18); only _Tidy'd in dtor  [DataLoader.c:25646, :26691, :26696; ContractClass.c:32]
+    void * flagsOnFailureEnd;                  // +0x08c  std::vector<std::string> end; advanced by 0x18 per string  [DataLoader.c:26697]
+    void * flagsOnFailureCap;                  // +0x090  std::vector<std::string> capacity  [DataLoader.c:26689]
+    int spawnChance;                           // +0x094  "spawnchance" percentage, default 100  [DataLoader.c:25655, :26128]
+    bool onWire;                               // +0x098  "onwire" flag byte  [DataLoader.c:25656, :26035]
+    char pad_0x99[3];                          // +0x099  alignment filler / no access in dump
+    float usageDelay;                          // +0x09c  "usagedelay" float delay  [DataLoader.c:25656, :26073]
+    int timeBonusLimit;                        // +0x0a0  "timebonuslimit" int  [DataLoader.c:25657, :26153]
+    int timeBonus;                             // +0x0a4  "timebonus" int  [DataLoader.c:25658, :26178]
+    int field_0xa8;                            // +0x0a8  dword zeroed in ctor; never read/written elsewhere in dump  [DataLoader.c:25659]
 };
+
+static_assert(sizeof(ContractClass) == 0xac,
+              "ContractClass layout - see .agent/contractclass_layout.py");
