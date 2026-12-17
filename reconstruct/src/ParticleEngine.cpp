@@ -64,9 +64,12 @@ void ParticleEngine::runlogic(float param_1)
       local_20 = (int *)iVar7;
       pVVar2 = (Vec3 *)new (local_5c) cocos2d::Vec3(0.0,-800.0,0.0);
       // [seh] local_8._0_1_ = 1;
-      (pVVar2)->operator*((float)local_50);
+      // [cocos-sig] Vec3::operator*(float) returns Vec3 by value (Vec3.inl:155); sret = local_50, float arg = param_1 (disasm 0x52c5b3-0x52c5c8)
+      *(Vec3 *)local_50 = (pVVar2)->operator*(param_1);
       // [seh] local_8._0_1_ = 2;
-      puVar3 = (undefined8 *)((Vec3 *)(iVar7 + 0x278))->operator+(local_44);
+      // [cocos-sig] Vec3::operator+(const Vec3&) returns Vec3 by value (Vec3.inl:122); sret = local_44, arg = local_50 (disasm 0x52c5ce-0x52c5dd)
+      *(Vec3 *)local_44 = ((Vec3 *)(iVar7 + 0x278))->operator+(*(Vec3 *)local_50);
+      puVar3 = (undefined8 *)local_44;
       *(undefined8 *)(iVar7 + 0x278) = *puVar3;
       *(undefined4 *)(iVar7 + 0x280) = *(undefined4 *)(puVar3 + 1);
       (local_44)->~Vec3();
@@ -76,10 +79,13 @@ void ParticleEngine::runlogic(float param_1)
       if (*(float *)(iVar7 + 0x27c) <= -400.0 && *(float *)(iVar7 + 0x27c) != -400.0) {
         *(undefined4 *)(iVar7 + 0x27c) = 0xc3c80000;
       }
-      ((Vec3 *)(iVar7 + 0x278))->operator*((float)local_74);
+      // [cocos-sig] Vec3::operator*(float): sret = local_74, float arg = param_1 (disasm 0x52c632-0x52c647)
+      *(Vec3 *)local_74 = ((Vec3 *)(iVar7 + 0x278))->operator*(param_1);
       // [seh] local_8._0_1_ = 3;
       pVVar2 = (Vec3 *)(iVar7 + 0x290);
-      puVar3 = (undefined8 *)(pVVar2)->operator+(local_68);
+      // [cocos-sig] Vec3::operator+(const Vec3&): sret = local_68, arg = local_74 (disasm 0x52c64d-0x52c65e)
+      *(Vec3 *)local_68 = (pVVar2)->operator+(*(Vec3 *)local_74);
+      puVar3 = (undefined8 *)local_68;
       *(undefined8 *)pVVar2 = *puVar3;
       *(undefined4 *)(iVar7 + 0x298) = *(undefined4 *)(puVar3 + 1);
       (local_68)->~Vec3();
