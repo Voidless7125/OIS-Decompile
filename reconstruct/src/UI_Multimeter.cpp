@@ -67,7 +67,7 @@ void UI_Multimeter::render()
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))();
-  local_14 = *(undefined4 *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0x70);
+  local_14 = *(undefined4 *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) + 0x70);
   // [seh] puStack_3c = (undefined4 *)0x574d50;
   bVar2 = ghidra::lib::_Traits_equal___x28_x29("enceladus",9,pcVar3,unaff_EDI);
   if (bVar2) {
@@ -179,12 +179,12 @@ void UI_Multimeter::specialDataCheckFunction(float param_1)
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
     return;
   }
-  iVar2 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8);
+  iVar2 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d8);
   if (iVar2 == -1) {
     return;
   }
   pSStack_20 = (Sprite *)0x57501c;
-  pSVar1 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(iVar2);
+  pSVar1 = (*(SystemManager **)(*(int *)((char *)g_gameData + 0xd0) + 0x40))->getModule(iVar2);
   if (pSVar1 == (ShipModule *)0x0) {
     return;
   }

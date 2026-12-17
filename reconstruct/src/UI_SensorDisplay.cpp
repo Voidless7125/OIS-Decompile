@@ -247,7 +247,7 @@ void UI_SensorDisplay::getText()
   // [cookie] pcVar6 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_e0 = in_stack_00000004;
-  pSVar1 = *(Ship **)(g_gameData + 0xd0);
+  pSVar1 = *(Ship **)((char *)g_gameData + 0xd0);
   local_d8 = pSVar1;
   local_14 = pcVar6;
   if (pSVar1 == (Ship *)0x0) {

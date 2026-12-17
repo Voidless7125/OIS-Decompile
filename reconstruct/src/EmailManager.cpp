@@ -246,7 +246,7 @@ void EmailManager::sendEmail(CommsData * param_1, Email * param_2)
   std::string *this_02;
   EmailManager *local_8;
   
-  if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) == '\0') {
+  if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x74) == '\0') {
     ((byte *)(param_2))[0x65] = 1;
     local_8 = this;
     local_8 = (EmailManager *)operator_new(0xa0);
@@ -300,7 +300,7 @@ void EmailManager::sendEmail(CommsData * param_1, Email * param_2)
       ghidra::str::assign
                 ((std::string *)(pAVar4 + 0x80),(char *)pbVar5,*(uint *)((char *)param_2 + 0xb0));
     }
-    iVar1 = *(int *)(g_gameData + 0x124);
+    iVar1 = *(int *)((char *)g_gameData + 0x124);
     pcVar7 = (char *)(iVar1 + 4);
     if (0xf < *(uint *)(iVar1 + 0x18)) {
       pcVar7 = *(char **)(iVar1 + 4);
@@ -311,7 +311,7 @@ void EmailManager::sendEmail(CommsData * param_1, Email * param_2)
       if (0xf < *(uint *)(pAVar4 + 0x7c)) {
         pAVar6 = *(AnimationFrames **)pAVar6;
       }
-      (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001,
+      (this_00)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001,
                  "Email sent to %s",pAVar6);
       if (0xf < *(uint *)(pAVar4 + 0x30)) {
         this_02 = *(std::string **)this_02;
@@ -376,7 +376,7 @@ void EmailManager::getEmailStateText()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if (*(int *)(g_gameData + 0xd0) == 0) {
+  if (*(int *)((char *)g_gameData + 0xd0) == 0) {
     *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
     *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
     *in_stack_00000004 = (std::string)0x0;
@@ -388,7 +388,7 @@ void EmailManager::getEmailStateText()
     local_44 = local_44 & 0xffffff00;
     // [seh] local_8 = 0;
     uStack_7 = 0;
-    piVar1 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x1c);
+    piVar1 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x1c);
     if ((piVar1 == (int *)0x0) || (cVar4 = (**(code **)(*piVar1 + 0x10))(0,local_14), cVar4 == '\0')
        ) {
       ghidra::str::append((std::string *)&local_44,"`$NO COMMS",10);
@@ -596,7 +596,7 @@ void EmailManager::runLogic(CommsData * param_1, float param_2, bool param_3)
       }
       iVar4 = DAT_0065830c;
       if (param_2._0_1_ != '\0') {
-        if ((*(int *)(g_gameData + 0xd0) != 0) && (uVar8 = 0, iVar5 - iVar6 >> 2 != 0)) {
+        if ((*(int *)((char *)g_gameData + 0xd0) != 0) && (uVar8 = 0, iVar5 - iVar6 >> 2 != 0)) {
           do {
             iVar4 = *(int *)(iVar6 + uVar8 * 4);
             if ((*(char *)(iVar4 + 0x65) == '\0') && (*(float *)(iVar4 + 0x98) == -1.0)) {
@@ -606,8 +606,8 @@ void EmailManager::runLogic(CommsData * param_1, float param_2, bool param_3)
                 do {
                   bVar1 = (*(Requirement **)
                                       (*(int *)(*(int *)(iVar6 + uVar8 * 4) + 0x80) + uVar7 * 4))->checkReq(
-                                     *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                                     *(BankAccount **)(g_gameData + 0x124));
+                                     *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                                     *(BankAccount **)((char *)g_gameData + 0x124));
                   iVar6 = (*(int *)&this->emails);
                   uVar7 = uVar7 + 1;
                   local_2d = local_2d & -bVar1;
@@ -669,7 +669,7 @@ int EmailManager::getUnsentEmailCount()
   int iVar3;
   uint uVar4;
   
-  if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) == '\0') {
+  if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x74) == '\0') {
     iVar3 = 0;
     if (((byte *)g_gameLogic)[0x11b] == (byte)0x0) {
       uVar2 = 0;
@@ -698,10 +698,10 @@ int EmailManager::getUnreadEmailCount()
   int iVar2;
   int iVar3;
   
-  if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) == '\0') {
+  if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x74) == '\0') {
     iVar3 = 0;
-    piVar1 = (int *)**(int **)(g_gameData + 300);
-    for (iVar2 = (*(int **)(g_gameData + 300))[1] - (int)piVar1 >> 2; iVar2 != 0; iVar2 = iVar2 + -1
+    piVar1 = (int *)**(int **)((char *)g_gameData + 300);
+    for (iVar2 = (*(int **)((char *)g_gameData + 300))[1] - (int)piVar1 >> 2; iVar2 != 0; iVar2 = iVar2 + -1
         ) {
       if ((*(char *)(*piVar1 + 100) == '\0') && (*(char *)(*piVar1 + 0x9c) == '\0')) {
         iVar3 = iVar3 + 1;
@@ -729,11 +729,11 @@ int EmailManager::getUnreadNewsArticleCount()
   uint local_8;
   
   // [cookie] local_8 = ___security_cookie ^ (uint)&stack0xfffffffc;
-  if (*(int *)(g_gameData + 300) == 0) {
+  if (*(int *)((char *)g_gameData + 300) == 0) {
     // [cookie] iVar2 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
     return iVar2;
   }
-  puVar1 = *(undefined4 **)(*(int *)(g_gameData + 300) + 0xc);
+  puVar1 = *(undefined4 **)(*(int *)((char *)g_gameData + 300) + 0xc);
   local_28 = (undefined4 *)*puVar1;
   do {
     if (local_28 == puVar1) {
@@ -780,7 +780,7 @@ int EmailManager::getDraftCount()
   int local_14;
   uint local_10;
   
-  if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) != '\0') {
+  if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x74) != '\0') {
     return 0;
   }
   iVar7 = (*(int *)&this->draftSets);
@@ -789,7 +789,7 @@ int EmailManager::getDraftCount()
   iVar6 = 0;
   if ((*(int *)((char *)&this->draftSets + 0x4)) - iVar7 >> 2 != 0) {
     do {
-      pbVar1 = *(std::string **)(*(int *)(g_gameData + 300) + 0x24);
+      pbVar1 = *(std::string **)(*(int *)((char *)g_gameData + 300) + 0x24);
       pbVar4 = ghidra::lib::_Find_unchecked_t
                          (*(std::string **)(iVar7 + local_10 * 4),unaff_EDI,unaff_ESI);
       if (pbVar4 == pbVar1) {
@@ -800,8 +800,8 @@ int EmailManager::getDraftCount()
         if (*(int *)(iVar7 + 0x4c) - iVar6 >> 2 != 0) {
           do {
             bVar2 = (*(Requirement **)(iVar6 + uVar8 * 4))->checkReq(
-                               *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                               *(BankAccount **)(g_gameData + 0x124));
+                               *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                               *(BankAccount **)((char *)g_gameData + 0x124));
             if (!bVar2) goto LAB_0043aa88;
             uVar8 = uVar8 + 1;
             iVar6 = *(int *)(iVar7 + 0x48);
@@ -818,8 +818,8 @@ int EmailManager::getDraftCount()
               do {
                 bVar3 = (*(Requirement **)
                                     (*(int *)(*(int *)(iVar6 + uVar8 * 4) + 100) + uVar9 * 4))->checkReq(
-                                   *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                                   *(BankAccount **)(g_gameData + 0x124));
+                                   *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                                   *(BankAccount **)((char *)g_gameData + 0x124));
                 if (!bVar3) {
                   bVar2 = false;
                   break;
@@ -879,7 +879,7 @@ void EmailManager::syncEmails(CommsData * param_1)
   // [cookie] uVar4 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_18 = uVar4;
-  if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) != '\0') goto LAB_0043ac83;
+  if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x74) != '\0') goto LAB_0043ac83;
   local_34 = (undefined4 ***)(undefined4 ****)0x0;
   local_20 = 0;
   local_1c = 0xf;
@@ -1006,10 +1006,10 @@ void EmailManager::addCustomEmail(std::string hg_pdb_p0, std::string hg_pdb_p1, 
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 2;
   local_14 = this;
-  if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) == '\0') {
+  if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x74) == '\0') {
     local_14 = (EmailManager *)operator_new(0xa0);
     pAVar3 = (AnimationFrames *)new ((void *)((EmailInstance *)local_14)) EmailInstance();
-    iVar1 = *(int *)(g_gameData + 0x124);
+    iVar1 = *(int *)((char *)g_gameData + 0x124);
     pbVar4 = (std::string *)(iVar1 + 4);
     local_14 = (EmailManager *)pAVar3;
     if ((std::string *)(pAVar3 + 0x68) != pbVar4) {

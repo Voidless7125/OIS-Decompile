@@ -316,7 +316,7 @@ void MetaGameAction::perform()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   iVar12 = this->actionType;
-  pBVar1 = *(BankAccount **)(g_gameData + 0x124);
+  pBVar1 = *(BankAccount **)((char *)g_gameData + 0x124);
   if (iVar12 == 0) {
     local_1c = (ShipComponent *)&stack0xffffff88;
     ghidra::str::ctor
@@ -368,8 +368,8 @@ void MetaGameAction::perform()
       (this_00)->getAccess();
       debugPrint("GAME","Gave player license for faction %s");
       ghidra::any_singleton();
-      local_1c = *(ShipComponent **)(g_gameData + 0x40);
-      local_14 = *(int **)(g_gameData + 0x3c);
+      local_1c = *(ShipComponent **)((char *)g_gameData + 0x40);
+      local_14 = *(int **)((char *)g_gameData + 0x3c);
       if ((ShipComponent *)local_14 != local_1c) {
         do {
           uVar23 = 0;
@@ -414,18 +414,18 @@ void MetaGameAction::perform()
     }
   }
   else if (iVar12 == 6) {
-    if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20) != 0) {
+    if (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20) != 0) {
       iVar12 = -1;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff88,(std::string *)&this->argument);
       pWVar9 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff88));
-      (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar9, iVar12);
+      (*(Ship **)((char *)g_gameData + 0xd0))->addWeapon(pWVar9, iVar12);
       // [seh] ExceptionList = local_10;
       return;
     }
   }
   else if (iVar12 == 7) {
-    iVar12 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+    iVar12 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
     iVar18 = *(int *)(iVar12 + 0x48) - *(int *)(iVar12 + 0x44) >> 2;
     if (*(int *)(iVar12 + 4) != iVar18 && -1 < *(int *)(iVar12 + 4) - iVar18) {
       pSVar10 = (ShipComponent *)operator_new(8);
@@ -469,7 +469,7 @@ LAB_004a445e:
         pMVar24 = *(MetaGameAction **)pMVar24;
       }
       iVar12 = atoi((char *)pMVar24);
-      pCVar3 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+      pCVar3 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
       bVar6 = (pCVar3)->hasComponent(iVar12);
       if (bVar6) {
         (pCVar3)->removeComponent(*(ShipComponent **)(*(int *)((char *)pCVar3 + 0x44) + iVar12 * 4))
@@ -484,12 +484,12 @@ LAB_004a445e:
     }
     if (iVar12 == 4) {
       uVar23 = 0;
-      puVar21 = *(undefined4 **)(g_gameData + 0x84);
-      uVar26 = *(int *)(g_gameData + 0x88) - (int)puVar21 >> 2;
+      puVar21 = *(undefined4 **)((char *)g_gameData + 0x84);
+      uVar26 = *(int *)((char *)g_gameData + 0x88) - (int)puVar21 >> 2;
       if (uVar26 != 0) {
         do {
           if (*(int *)*puVar21 == this->goodType) {
-            pGVar19 = *(Good **)(*(int *)(g_gameData + 0x84) + uVar23 * 4);
+            pGVar19 = *(Good **)(*(int *)((char *)g_gameData + 0x84) + uVar23 * 4);
             goto LAB_004a457c;
           }
           uVar23 = uVar23 + 1;
@@ -499,7 +499,7 @@ LAB_004a445e:
       pGVar19 = (Good *)0x0;
 LAB_004a457c:
       iVar12 = this->amount;
-      pCVar3 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+      pCVar3 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
       iVar18 = (pCVar3)->amountCanHold(pGVar19);
       if (iVar12 <= iVar18) {
         (pCVar3)->addToHold(this->goodType, iVar12, extraout_ECX);
@@ -512,7 +512,7 @@ LAB_004a457c:
       return;
     }
     if (iVar12 == 5) {
-      (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->removeFromHold(this->goodType,
+      (*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8))->removeFromHold(this->goodType,
                  this->amount,(int)this);
       debugPrint("GAME","Removed %dx cargo of type \'%d\' from player hold");
       // [seh] ExceptionList = local_10;
@@ -565,7 +565,7 @@ LAB_004a457c:
       return;
     }
     if (iVar12 == 0xd) {
-      bVar6 = (*(Ship **)(g_gameData + 0xd0))->isDocked();
+      bVar6 = (*(Ship **)((char *)g_gameData + 0xd0))->isDocked();
       if ((bVar6) && (*(int *)(extraout_ECX_00 + 0x178) != 0)) {
         local_1c = (ShipComponent *)&stack0xffffff8c;
         ghidra::str::ctor
@@ -655,7 +655,7 @@ LAB_004a457c:
         }
         atoi((char *)pMVar24);
         rand();
-        (**(code **)(**(int **)(g_gameData + 0xd0) + 0xc))();
+        (**(code **)(**(int **)((char *)g_gameData + 0xd0) + 0xc))();
         debugPrint("GAME","Damaged Player Ship with %d physical damage.");
         // [seh] ExceptionList = local_10;
         return;
@@ -686,7 +686,7 @@ LAB_004a457c:
         // [seh] local_8 = 0x11;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff8c,(std::string *)local_4c);
-        pSVar17 = (*(Sector **)(*(int *)(g_gameData + 0xd0) + 0x24))->getShip();
+        pSVar17 = (*(Sector **)(*(int *)((char *)g_gameData + 0xd0) + 0x24))->getShip();
         (**(code **)**(undefined4 **)((char *)pSVar17 + 0x44))();
         if (0xf < local_38) {
           pnVar22 = (nothrow_t *)(local_38 + 1);

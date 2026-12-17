@@ -208,8 +208,8 @@ void UI_EngPanel::render()
   // [seh] ExceptionList = &local_10;
   local_8c = this;
   (**(code **)(*(int *)this + 0x290))();
-  local_84 = (undefined4)(*(AnimationFrames **)(*(int *)(g_gameData + 0xd0) + 0x254));
-  local_a0 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40);
+  local_84 = (undefined4)(*(AnimationFrames **)(*(int *)((char *)g_gameData + 0xd0) + 0x254));
+  local_a0 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
   strUsingArgs((char *)local_74);
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff24,(std::string *)local_74)
@@ -232,7 +232,7 @@ void UI_EngPanel::render()
   do {
     pAVar14 = local_78;
     pAVar15 = (AnimationFrames *)0x0;
-    local_90 = *(Ship **)(g_gameData + 0xd0);
+    local_90 = *(Ship **)((char *)g_gameData + 0xd0);
     piVar13 = *(int **)(*(int *)((char *)local_90 + 0x254) + 0x118);
     local_7c = (AnimationFrames *)
                ((*(int *)(*(int *)((char *)local_90 + 0x254) + 0x11c) - (int)piVar13) / 0xc);
@@ -304,7 +304,7 @@ void UI_EngPanel::render()
       piVar13 = (int *)0x0;
 LAB_005694e4:
       local_84 = (undefined4)(pAVar14);
-      HVar6 = (*(Ship **)(g_gameData + 0xd0))->getDamageStateForHullSection(*(HullLocation *)(pAVar14 + 0xc));
+      HVar6 = (*(Ship **)((char *)g_gameData + 0xd0))->getDamageStateForHullSection(*(HullLocation *)(pAVar14 + 0xc));
       if (HVar6 != 5) {
         local_7c = (AnimationFrames *)0x0;
         local_34 = 0xf00000000;
@@ -336,7 +336,7 @@ LAB_005694e4:
         local_48 = 0xf;
         local_5c[0] = (void *)((uint)local_5c[0] & 0xffffff00);
         if ((*(int *)(local_84 + 8) == -1) ||
-           (*(int *)(local_84 + 8) != *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4))) {
+           (*(int *)(local_84 + 8) != *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e4))) {
           if (piVar13 != (int *)0x0) {
             local_1c = 0;
             local_18 = 0xf;
@@ -477,7 +477,7 @@ LAB_005697df:
       local_84 = (undefined4)(pAVar14);
     } while (pAVar14 != local_94);
   }
-  iVar1 = *(int *)(g_gameData + 0xd0);
+  iVar1 = *(int *)((char *)g_gameData + 0xd0);
   if ((*(int *)(iVar1 + 0xd4) == 3) && (*(int *)(iVar1 + 0xf8) == 2)) {
     bVar18 = true;
   }
@@ -585,7 +585,7 @@ LAB_00569c52:
     }
   }
   **(undefined1 **)((char *)pUVar17 + 0x288) = 1;
-  pUVar17->selectedModuleSlot = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4);
+  pUVar17->selectedModuleSlot = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e4);
   if (0xf < local_60) {
     pnVar12 = (nothrow_t *)(local_60 + 1);
     pvVar10 = local_74[0];
@@ -632,7 +632,7 @@ void UI_EngPanel::mouseUp(float param_2, float param_3)
   // [seh] ExceptionList = &stack0xfffffff0;
   iVar2 = (**(code **)(*(int *)this + 0xb0))();
   param_3 = *(float *)(iVar2 + 4) - param_3;
-  pSVar4 = *(Ship **)(g_gameData + 0xd0);
+  pSVar4 = *(Ship **)((char *)g_gameData + 0xd0);
   iVar2 = *(int *)(*(int *)((char *)pSVar4 + 0x254) + 0x13c);
   iVar6 = *(int *)(*(int *)((char *)pSVar4 + 0x254) + 0x140);
   if (iVar2 != iVar6) {
@@ -657,7 +657,7 @@ void UI_EngPanel::mouseUp(float param_2, float param_3)
     if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
       pSVar4 = ShipData::currentlyBoardedShip;
       if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-        pSVar4 = *(Ship **)(g_gameData + 0xd0);
+        pSVar4 = *(Ship **)((char *)g_gameData + 0xd0);
       }
       iVar6 = *(int *)(iVar2 + 8);
       if (*(int *)((char *)pSVar4 + 0x1e4) == iVar6) {
@@ -722,7 +722,7 @@ void UI_EngPanel::mouseHoverUpdate(float param_2, float param_3)
   // [seh] local_8 = 0;
   iVar5 = (**(code **)(*(int *)this + 0xb0))();
   param_3 = *(float *)(iVar5 + 4) - param_3;
-  iVar5 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x254);
+  iVar5 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x254);
   puVar8 = *(undefined4 **)(iVar5 + 0x13c);
   while( true ) {
     if (puVar8 == *(undefined4 **)(iVar5 + 0x140)) {
@@ -747,7 +747,7 @@ void UI_EngPanel::mouseHoverUpdate(float param_2, float param_3)
        (param_3 <= (float)(int)(&moduleSlotHeightLookup)[iVar1] + (float)puVar8[5])) break;
     puVar8 = puVar8 + 6;
   }
-  pSVar6 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(puVar8[2]);
+  pSVar6 = (*(SystemManager **)(*(int *)((char *)g_gameData + 0xd0) + 0x40))->getModule(puVar8[2]);
   if (pSVar6 == (ShipModule *)0x0) {
     puVar9 = (undefined *)*puVar8;
     piVar7 = (int *)(&PTR_s_Computer_005e2cb8)[iVar1];
@@ -791,7 +791,7 @@ void UI_EngPanel::specialDataCheckFunction(float param_1)
 
 {
   if ((ShipData::currentlyBoardedShip != (Ship *)0x0) &&
-     (this->selectedModuleSlot != *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4))) {
+     (this->selectedModuleSlot != *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e4))) {
     (**(code **)(*(int *)this + 0x294))();
   }
   return;
@@ -815,19 +815,19 @@ std::string * UI_EngPanel::getDragLook(std::string * param_2, float param_3, flo
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1))
-      && (*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) == 3)) &&
-     (*(int *)(*(int *)(g_gameData + 0xd0) + 0xf8) == 2)) {
+  if ((((*(int *)((char *)g_gameData + 0xcc) == 0) || (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 1))
+      && (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xd4) == 3)) &&
+     (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xf8) == 2)) {
     // [cookie] iVar2 = (**(code **)(*(int *)this + 0xb0))(___security_cookie ^ (uint)&stack0xfffffffc);
     param_4 = *(float *)(iVar2 + 4) - param_4;
-    iVar2 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x254);
+    iVar2 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x254);
     for (iVar4 = *(int *)(iVar2 + 0x13c); iVar4 != *(int *)(iVar2 + 0x140); iVar4 = iVar4 + 0x18) {
       if (((*(float *)(iVar4 + 0x10) <= param_3) &&
           (iVar1 = *(int *)(iVar4 + 4),
           param_3 <= (float)(int)(&moduleSlotWidthLookup)[iVar1] + *(float *)(iVar4 + 0x10))) &&
          ((*(float *)(iVar4 + 0x14) <= param_4 &&
           (param_4 <= (float)(int)(&moduleSlotHeightLookup)[iVar1] + *(float *)(iVar4 + 0x14))))) {
-        pSVar3 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(
+        pSVar3 = (*(SystemManager **)(*(int *)((char *)g_gameData + 0xd0) + 0x40))->getModule(
                             *(int *)(iVar4 + 8));
         if (pSVar3 != (ShipModule *)0x0) {
           strUsingArgs((char *)param_2,"EngModule_%s.png",(&PTR_s_comp_005e2cc8)[iVar1]);
@@ -863,12 +863,12 @@ int UI_EngPanel::getDragValue(float param_2, float param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1))
-      && (*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) == 3)) &&
-     (*(int *)(*(int *)(g_gameData + 0xd0) + 0xf8) == 2)) {
+  if ((((*(int *)((char *)g_gameData + 0xcc) == 0) || (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 1))
+      && (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xd4) == 3)) &&
+     (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xf8) == 2)) {
     // [cookie] iVar1 = (**(code **)(*(int *)this + 0xb0))(___security_cookie ^ (uint)&stack0xfffffffc);
     param_3 = *(float *)(iVar1 + 4) - param_3;
-    iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x254);
+    iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x254);
     iVar3 = *(int *)(iVar1 + 0x13c);
     while( true ) {
       if (iVar3 == *(int *)(iVar1 + 0x140)) {
@@ -885,7 +885,7 @@ int UI_EngPanel::getDragValue(float param_2, float param_3)
       iVar3 = iVar3 + 0x18;
     }
     iVar1 = *(int *)(iVar3 + 8);
-    pSVar2 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->getModule(iVar1)
+    pSVar2 = (*(SystemManager **)(*(int *)((char *)g_gameData + 0xd0) + 0x40))->getModule(iVar1)
     ;
     if (pSVar2 != (ShipModule *)0x0) {
       // [seh] ExceptionList = local_10;
@@ -919,8 +919,8 @@ void UI_EngPanel::dragOnto(int param_1, int param_2, float param_4, float param_
   
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   pvVar7 = ExceptionList;
-  if ((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)) {
-    pSVar4 = *(Ship **)(g_gameData + 0xd0);
+  if ((*(int *)((char *)g_gameData + 0xcc) == 0) || (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 1)) {
+    pSVar4 = *(Ship **)((char *)g_gameData + 0xd0);
     if ((*(int *)((char *)pSVar4 + 0xd4) == 3) && (*(int *)((char *)pSVar4 + 0xf8) == 2)) {
       bVar5 = true;
     }
@@ -939,7 +939,7 @@ void UI_EngPanel::dragOnto(int param_1, int param_2, float param_4, float param_
           // [seh] ExceptionList = &stack0xfffffff0;
           iVar3 = (**(code **)(*(int *)this + 0xb0))();
           param_5 = *(float *)(iVar3 + 4) - param_5;
-          pSVar4 = *(Ship **)(g_gameData + 0xd0);
+          pSVar4 = *(Ship **)((char *)g_gameData + 0xd0);
           for (this_01 = *(NetworkData **)(*(int *)((char *)pSVar4 + 0x254) + 0x13c); puVar1 = (undefined1 *)ExceptionList
               , this_01 != *(NetworkData **)(*(int *)((char *)pSVar4 + 0x254) + 0x140);
               this_01 = this_01 + 0x18) {

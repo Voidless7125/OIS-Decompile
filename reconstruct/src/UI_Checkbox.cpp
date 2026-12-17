@@ -60,10 +60,10 @@ void UI_Checkbox::render()
   cVar6 = '8';
   if (((char *)this)[0x27c] != (byte)0x0) {
     if (*this->boundValue == '\0') {
-      cVar6 = *(char *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0xd4);
+      cVar6 = *(char *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) + 0xd4);
     }
     else {
-      cVar6 = *(char *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0xd5);
+      cVar6 = *(char *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) + 0xd5);
     }
   }
   pUVar3 = (UI_Checkbox *)((char *)this + 0x2ac);

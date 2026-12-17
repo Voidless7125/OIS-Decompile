@@ -548,8 +548,8 @@ bool Requirement::checkReq(CargoHold * param_1, BankAccount * param_2)
     if (this->comparison == 0) {
       uStack_78 = 0x4a2535;
       bVar6 = ghidra::lib::_Traits_equal___x28_x29("PLAYERSHIP",10,(char *)pbVar8,(uint)unaff_EDI);
-      if ((((!bVar6) && (*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) == 3)) &&
-          (*(int *)(*(int *)(g_gameData + 0xd0) + 0xf8) == 2)) &&
+      if ((((!bVar6) && (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xd4) == 3)) &&
+          (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xf8) == 2)) &&
          (ShipData::currentlyBoardedShip != (Ship *)0x0)) {
         std::operator!=<>(pbVar8,unaff_EDI);
       }
@@ -560,7 +560,7 @@ bool Requirement::checkReq(CargoHold * param_1, BankAccount * param_2)
       uVar3 = (*(uint *)((char *)&this->name + 0x10));
       uStack_78 = 0x4a25c2;
       bVar6 = ghidra::lib::_Traits_equal___x28_x29("PLAYERSHIP",10,(char *)pbVar8,(uint)unaff_EDI);
-      if (((!bVar6) && (bVar6 = (*(Ship **)(g_gameData + 0xd0))->isDocked(), !bVar6)) &&
+      if (((!bVar6) && (bVar6 = (*(Ship **)((char *)g_gameData + 0xd0))->isDocked(), !bVar6)) &&
          (ShipData::currentlyBoardedShip != (Ship *)0x0)) {
         if (0xf < uVar2) {
           pRVar15 = *(Requirement **)pRVar15;
@@ -610,7 +610,7 @@ switchD_004a265a_default:
       goto switchD_004a265a_default;
     }
     if (iVar9 == 5) {
-      this_00 = *(ShipModule **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20);
+      this_00 = *(ShipModule **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20);
       if (this_00 != (ShipModule *)0x0) {
         (this_00)->getFreeHousingSlots();
       }
@@ -623,7 +623,7 @@ switchD_004a265a_default:
         pRVar15 = *(Requirement **)pRVar15;
       }
       iVar9 = atoi((char *)pRVar15);
-      (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->hasComponent(iVar9);
+      (*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8))->hasComponent(iVar9);
       goto switchD_004a265a_default;
     }
     if (iVar9 == 9) {
@@ -632,27 +632,27 @@ switchD_004a265a_default:
         pRVar15 = *(Requirement **)pRVar15;
       }
       iVar9 = atoi((char *)pRVar15);
-      (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->hasComponent(iVar9);
+      (*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8))->hasComponent(iVar9);
       goto switchD_004a265a_default;
     }
     if (iVar9 != 10) {
       if (iVar9 == 0xb) {
         uStack_78 = 1;
         uStack_7c = 0x4a2884;
-        pSVar11 = (*(Sector **)(g_gameData + 0xd8))->getShipClosestTo(Vec2(), 0);
+        pSVar11 = (*(Sector **)((char *)g_gameData + 0xd8))->getShipClosestTo(Vec2(), 0);
         if (pSVar11 != (Ship *)0x0) {
-          (*(Ship **)(g_gameData + 0xd0))->getFinalWaypointObject();
+          (*(Ship **)((char *)g_gameData + 0xd0))->getFinalWaypointObject();
         }
       }
       else if (iVar9 == 0xe) {
-        pGVar12 = (*(Ship **)(g_gameData + 0xd0))->getFinalWaypointObject();
+        pGVar12 = (*(Ship **)((char *)g_gameData + 0xd0))->getFinalWaypointObject();
         if ((pGVar12 != (GameObject *)0x0) && (*(int *)((char *)pGVar12 + 0x30) == 1)) {
           ((Ship *)((char *)pGVar12 + -8))->isSpaceStation();
         }
       }
       else {
         if (iVar9 == 0xc) {
-          pGVar12 = (*(Ship **)(g_gameData + 0xd0))->getFinalWaypointObject();
+          pGVar12 = (*(Ship **)((char *)g_gameData + 0xd0))->getFinalWaypointObject();
           if ((pGVar12 == (GameObject *)0x0) || (*(int *)((char *)pGVar12 + 0x30) != 1))
           goto switchD_004a265a_default;
           pRVar15 = (Requirement *)((char *)&this->name);
@@ -719,7 +719,7 @@ LAB_004a2a7b:
               // [seh] local_8 = 0;
               local_84[0] = (std::string)0x0;
               ghidra::str::assign(local_84,"",0);
-              ghidra::lib::_Func_class__operator_x28_x29(local_3c,*(undefined4 *)(g_gameData + 0xd0),0);
+              ghidra::lib::_Func_class__operator_x28_x29(local_3c,*(undefined4 *)((char *)g_gameData + 0xd0),0);
               // [seh] local_8 = 1;
               if (local_18 != (int *)0x0) {
                 (**(code **)(*local_18 + 0x10))();
@@ -727,7 +727,7 @@ LAB_004a2a7b:
             }
             goto switchD_004a265a_default;
           }
-          pGVar12 = (*(Ship **)(g_gameData + 0xd0))->getFinalWaypointObject();
+          pGVar12 = (*(Ship **)((char *)g_gameData + 0xd0))->getFinalWaypointObject();
           if (((pGVar12 == (GameObject *)0x0) || (*(int *)((char *)pGVar12 + 0x30) != 1)) ||
              ((bVar6 = ((Ship *)((char *)pGVar12 + -8))->isSpaceStation(), !bVar6 ||
               (*(int *)(extraout_EDX + 0x390) == 0)))) goto switchD_004a265a_default;

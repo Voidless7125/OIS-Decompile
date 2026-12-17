@@ -207,7 +207,7 @@ Ship * GameData::getShipWithinDistance(int hg_pdb_p0, Vec2 hg_pdb_p1, float hg_p
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   uStack_7 = 0;
-  for (puVar2 = *(undefined4 **)(g_gameData + 0x3c); puVar2 != *(undefined4 **)(g_gameData + 0x40);
+  for (puVar2 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar2 != *(undefined4 **)((char *)g_gameData + 0x40);
       puVar2 = puVar2 + 1) {
     piVar4 = (int *)*puVar2;
     if (*piVar4 == param_1) goto LAB_004a6d65;
@@ -254,9 +254,9 @@ Ship * GameData::getShipWithID(int param_1)
   int *piVar6;
   uint uVar7;
   
-  piVar6 = *(int **)(g_gameData + 0x3c);
+  piVar6 = *(int **)((char *)g_gameData + 0x3c);
   uVar7 = 0;
-  uVar3 = *(int *)(g_gameData + 0x40) - (int)piVar6 >> 2;
+  uVar3 = *(int *)((char *)g_gameData + 0x40) - (int)piVar6 >> 2;
   if (uVar3 != 0) {
     do {
       uVar4 = 0;
@@ -612,8 +612,8 @@ Sector * GameData::getSectorWithShortName(std::string hg_pdb_p0)
   uint in_stack_00000018;
   
   pcVar2 = param_2;
-  puVar1 = *(undefined4 **)(g_gameData + 0x40);
-  for (puVar7 = *(undefined4 **)(g_gameData + 0x3c); puVar7 != puVar1; puVar7 = puVar7 + 1) {
+  puVar1 = *(undefined4 **)((char *)g_gameData + 0x40);
+  for (puVar7 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar7 != puVar1; puVar7 = puVar7 + 1) {
     pSVar6 = (Sector *)*puVar7;
     pcVar4 = (char *)&param_2;
     if (0xf < in_stack_00000018) {
@@ -650,10 +650,10 @@ HazardCategory * GameData::getNebulaHazardCategory(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)(g_gameData + 0x58) - *(int *)(g_gameData + 0x54) >> 2;
+  uVar3 = *(int *)((char *)g_gameData + 0x58) - *(int *)((char *)g_gameData + 0x54) >> 2;
   if (uVar3 != 0) {
     do {
-      pHVar1 = *(HazardCategory **)(*(int *)(g_gameData + 0x54) + uVar2 * 4);
+      pHVar1 = *(HazardCategory **)(*(int *)((char *)g_gameData + 0x54) + uVar2 * 4);
       if ((*(int *)(pHVar1 + 0x20) == param_1) && (*(int *)pHVar1 == 2)) {
         return pHVar1;
       }
@@ -673,10 +673,10 @@ HazardCategory * GameData::getAsteroidHazardCategory(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)(g_gameData + 0x58) - *(int *)(g_gameData + 0x54) >> 2;
+  uVar3 = *(int *)((char *)g_gameData + 0x58) - *(int *)((char *)g_gameData + 0x54) >> 2;
   if (uVar3 != 0) {
     do {
-      pHVar1 = *(HazardCategory **)(*(int *)(g_gameData + 0x54) + uVar2 * 4);
+      pHVar1 = *(HazardCategory **)(*(int *)((char *)g_gameData + 0x54) + uVar2 * 4);
       if ((*(int *)(pHVar1 + 0x20) == param_1) && (*(int *)pHVar1 == 1)) {
         return pHVar1;
       }
@@ -897,9 +897,9 @@ GameCharacter * GameData::getCharacter(std::string hg_pdb_p0)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uVar10 = 0;
-  iVar7 = *(int *)(g_gameData + 0x78);
+  iVar7 = *(int *)((char *)g_gameData + 0x78);
   local_14 = pcVar4;
-  if (*(int *)(g_gameData + 0x7c) - iVar7 >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x7c) - iVar7 >> 2 != 0) {
     do {
       ghidra::str::ctor
                 ((std::string *)local_2c,(std::string *)(*(int *)(iVar7 + uVar10 * 4) + 0xf8))
@@ -994,9 +994,9 @@ GameCharacter * GameData::getExtraWithTag(std::string hg_pdb_p0, SpaceStation * 
   local_14 = (AnimationFrames **)0x0;
   local_2c = (AnimationFrames **)0x0;
   // [seh] local_8 = 1;
-  iVar9 = *(int *)(g_gameData + 0x78);
+  iVar9 = *(int *)((char *)g_gameData + 0x78);
   local_18 = 0;
-  if (*(int *)(g_gameData + 0x7c) - iVar9 >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x7c) - iVar9 >> 2 != 0) {
     do {
       local_28 = local_18 * 4;
       local_24 = *(int *)(iVar9 + local_28);
@@ -1192,8 +1192,8 @@ GameCharacter * GameData::getCharacterAtSpawnPoint(std::string hg_pdb_p0, std::s
   // [seh] local_8 = 1;
   pGVar16 = (GameCharacter *)0x0;
   local_14 = (GameCharacter *)0x0;
-  piVar12 = *(int **)(g_gameData + 0x78);
-  piVar1 = *(int **)(g_gameData + 0x7c);
+  piVar12 = *(int **)((char *)g_gameData + 0x78);
+  piVar1 = *(int **)((char *)g_gameData + 0x7c);
   ppvVar5 = &local_10;
   // [seh] local_10 = ExceptionList;
   pGVar4 = local_14;
@@ -1335,9 +1335,9 @@ CharacterLocation * GameData::getCharacterLocationAtSpawnPoint(std::string hg_pd
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
   local_18 = 0;
-  iVar6 = *(int *)(g_gameData + 0x78);
+  iVar6 = *(int *)((char *)g_gameData + 0x78);
   pGVar10 = g_gameData;
-  if (*(int *)(g_gameData + 0x7c) - iVar6 >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x7c) - iVar6 >> 2 != 0) {
     do {
       iVar1 = *(int *)(iVar6 + local_18 * 4);
       local_14 = 0;
@@ -1442,9 +1442,9 @@ ShipModuleClass * GameData::getModuleClassWithIdentifier(std::string hg_pdb_p0)
   uint in_stack_00000018;
   
   pcVar2 = param_2;
-  iVar1 = *(int *)(g_gameData + 0xc);
+  iVar1 = *(int *)((char *)g_gameData + 0xc);
   uVar6 = 0;
-  uVar8 = *(int *)(g_gameData + 0x10) - iVar1 >> 2;
+  uVar8 = *(int *)((char *)g_gameData + 0x10) - iVar1 >> 2;
   if (uVar8 != 0) {
     do {
       pcVar4 = (char *)&param_2;
@@ -1497,9 +1497,9 @@ ShipClass * GameData::getShipClassWithIdentifier(std::string hg_pdb_p0)
   uint in_stack_00000018;
   
   pcVar2 = param_2;
-  iVar1 = *(int *)(g_gameData + 0x18);
+  iVar1 = *(int *)((char *)g_gameData + 0x18);
   uVar6 = 0;
-  uVar8 = *(int *)(g_gameData + 0x1c) - iVar1 >> 2;
+  uVar8 = *(int *)((char *)g_gameData + 0x1c) - iVar1 >> 2;
   if (uVar8 != 0) {
     do {
       pcVar4 = (char *)&param_2;
@@ -1552,9 +1552,9 @@ WeaponClass * GameData::getWeaponClassWithIdentifier(std::string hg_pdb_p0)
   uint in_stack_00000018;
   
   pcVar2 = param_2;
-  iVar1 = *(int *)(g_gameData + 0x24);
+  iVar1 = *(int *)((char *)g_gameData + 0x24);
   uVar6 = 0;
-  uVar8 = *(int *)(g_gameData + 0x28) - iVar1 >> 2;
+  uVar8 = *(int *)((char *)g_gameData + 0x28) - iVar1 >> 2;
   if (uVar8 != 0) {
     do {
       pcVar4 = (char *)&param_2;
@@ -1607,9 +1607,9 @@ ScreenLayout * GameData::getScreenLayout(std::string hg_pdb_p0)
   uint in_stack_00000018;
   
   pcVar2 = param_2;
-  iVar1 = *(int *)(g_gameData + 0x48);
+  iVar1 = *(int *)((char *)g_gameData + 0x48);
   uVar6 = 0;
-  uVar8 = *(int *)(g_gameData + 0x4c) - iVar1 >> 2;
+  uVar8 = *(int *)((char *)g_gameData + 0x4c) - iVar1 >> 2;
   if (uVar8 != 0) {
     do {
       pcVar4 = (char *)&param_2;
@@ -1663,8 +1663,8 @@ Scenario * GameData::getScenario(std::string hg_pdb_p0)
   
   pcVar2 = param_2;
   uVar7 = 0;
-  iVar1 = *(int *)(g_gameData + 0x60);
-  uVar6 = *(int *)(g_gameData + 100) - iVar1 >> 2;
+  iVar1 = *(int *)((char *)g_gameData + 0x60);
+  uVar6 = *(int *)((char *)g_gameData + 100) - iVar1 >> 2;
   if (uVar6 != 0) {
     do {
       pcVar4 = (char *)&param_2;
@@ -1718,9 +1718,9 @@ Good * GameData::getGoodWithShortName(std::string hg_pdb_p0)
   uint in_stack_00000018;
   uint local_8;
   
-  iVar1 = *(int *)(g_gameData + 0x84);
+  iVar1 = *(int *)((char *)g_gameData + 0x84);
   local_8 = 0;
-  uVar5 = *(int *)(g_gameData + 0x88) - iVar1 >> 2;
+  uVar5 = *(int *)((char *)g_gameData + 0x88) - iVar1 >> 2;
   if (uVar5 != 0) {
     do {
       uVar9 = 0;
@@ -1736,7 +1736,7 @@ Good * GameData::getGoodWithShortName(std::string hg_pdb_p0)
           }
           bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar4,in_stack_00000014,unaff_EDI,unaff_ESI);
           if (bVar3) {
-            pGVar8 = *(Good **)(*(int *)(g_gameData + 0x84) + local_8 * 4);
+            pGVar8 = *(Good **)(*(int *)((char *)g_gameData + 0x84) + local_8 * 4);
             goto LAB_004a856c;
           }
           uVar9 = uVar9 + 1;
@@ -1773,10 +1773,10 @@ Good * GameData::getGood(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)(g_gameData + 0x88) - *(int *)(g_gameData + 0x84) >> 2;
+  uVar3 = *(int *)((char *)g_gameData + 0x88) - *(int *)((char *)g_gameData + 0x84) >> 2;
   if (uVar3 != 0) {
     do {
-      pGVar1 = *(Good **)(*(int *)(g_gameData + 0x84) + uVar2 * 4);
+      pGVar1 = *(Good **)(*(int *)((char *)g_gameData + 0x84) + uVar2 * 4);
       if (*(int *)pGVar1 == param_1) {
         return pGVar1;
       }
@@ -1814,8 +1814,8 @@ StellarObject * GameData::getStellarObjectWithinDistance(int hg_pdb_p0, Vec2 hg_
   // [seh] ExceptionList = &local_10;
   uStack_7 = 0;
   uVar4 = 0;
-  iVar3 = *(int *)(g_gameData + 0x30);
-  if (*(int *)(g_gameData + 0x34) - iVar3 >> 2 != 0) {
+  iVar3 = *(int *)((char *)g_gameData + 0x30);
+  if (*(int *)((char *)g_gameData + 0x34) - iVar3 >> 2 != 0) {
     cVar2 = param_5._0_1_;
     local_14 = in_XMM3_Da;
     do {
@@ -1862,8 +1862,8 @@ StateModifier * GameData::getStateModifier(std::string hg_pdb_p0)
   
   pcVar2 = param_2;
   uVar7 = 0;
-  iVar1 = *(int *)(g_gameData + 0x9c);
-  uVar6 = *(int *)(g_gameData + 0xa0) - iVar1 >> 2;
+  iVar1 = *(int *)((char *)g_gameData + 0x9c);
+  uVar6 = *(int *)((char *)g_gameData + 0xa0) - iVar1 >> 2;
   if (uVar6 != 0) {
     do {
       pcVar4 = (char *)&param_2;
@@ -1907,7 +1907,7 @@ void GameData::resetStateModifiers()
   
   pGVar2 = g_gameData;
   uVar3 = 0;
-  if (*(int *)(g_gameData + 0xa0) - *(int *)(g_gameData + 0x9c) >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0xa0) - *(int *)((char *)g_gameData + 0x9c) >> 2 != 0) {
     do {
       *(undefined1 *)(*(int *)(*(int *)((char *)pGVar2 + 0x9c) + uVar3 * 4) + 0x18) = 0;
       iVar1 = uVar3 * 4;

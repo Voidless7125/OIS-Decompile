@@ -156,8 +156,8 @@ void UI_PowerScreen::render()
   this->columnWidth = *(int *)((char *)this + 0x2a0) / 6;
   iVar5 = 0;
   this->rowHeight = *(int *)((char *)this + 0x2a4) / 2;
-  iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-  if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2 != 0) {
+  iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+  if (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2 != 0) {
     do {
       renderModule(*(ShipModule **)(iVar2 + uVar3 * 4),iVar4,iVar5);
       iVar4 = iVar4 + 1;
@@ -167,8 +167,8 @@ void UI_PowerScreen::render()
         if (iVar5 == 2) break;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-    } while (uVar3 < (uint)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >>
+      iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+    } while (uVar3 < (uint)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >>
                            2));
   }
   **(undefined1 **)((char *)this + 0x288) = 1;
@@ -275,14 +275,14 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   local_204 = this_;
   new ((Color3B *)&local_208) cocos2d::Color3B('X',0xa1,'^');
   uVar18 = 0;
-  iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40);
+  iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
   piVar11 = *(int **)(iVar1 + 0x3c);
   uVar7 = *(int *)(iVar1 + 0x40) - (int)piVar11 >> 2;
   piVar16 = piVar11;
   if (uVar7 != 0) {
     do {
       this_ = local_204;
-      if (*(int *)(*piVar16 + 0x10) == *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e8)) {
+      if (*(int *)(*piVar16 + 0x10) == *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e8)) {
         pSVar8 = (ShipModule *)piVar11[uVar18];
         goto LAB_00580d7d;
       }
@@ -565,7 +565,7 @@ void UI_PowerScreen::updateRender()
   // [seh] ExceptionList = &local_10;
   local_40 = 0;
   local_4c = 0;
-  local_34 = *(char **)(g_gameData + 0xd0);
+  local_34 = *(char **)((char *)g_gameData + 0xd0);
   local_14 = pcVar4;
   if (*(int *)(*(int *)(local_34 + 0x40) + 0x40) - *(int *)(*(int *)(local_34 + 0x40) + 0x3c) >> 2
       != 0) {
@@ -793,7 +793,7 @@ LAB_00581af8:
       }
       local_44 = iVar14 + 0x38;
       local_4c = local_4c + 1;
-      local_34 = *(char **)(g_gameData + 0xd0);
+      local_34 = *(char **)((char *)g_gameData + 0xd0);
     } while (local_4c <
              (uint)(*(int *)(*(int *)(local_34 + 0x40) + 0x40) -
                     *(int *)(*(int *)(local_34 + 0x40) + 0x3c) >> 2));
@@ -932,7 +932,7 @@ void UI_PowerScreen::mouseUp(float param_2, float param_3)
   }
   uVar3 = (int)(param_2 / (float)this->columnWidth) +
           (int)(param_3 / (float)this->rowHeight) * 6;
-  this_00 = *(NetworkData **)(*(int *)(g_gameData + 0xd0) + 0x40);
+  this_00 = *(NetworkData **)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
   puVar1 = (undefined1 *)&stack0xfffffff0;
   pvVar4 = ExceptionList;
   if ((uint)(*(int *)(this_00 + 0x40) - *(int *)(this_00 + 0x3c) >> 2) <= uVar3) {
@@ -954,7 +954,7 @@ void UI_PowerScreen::mouseUp(float param_2, float param_3)
     // [seh] ExceptionList = pvVar4;
     return;
   }
-  ShipInterface::doPwrSelectModule(*(Ship **)(g_gameData + 0xd0),uVar3,0,0);
+  ShipInterface::doPwrSelectModule(*(Ship **)((char *)g_gameData + 0xd0),uVar3,0,0);
   updateRender();
   // [seh] ExceptionList = pvVar4;
   return;
@@ -988,8 +988,8 @@ void UI_PowerScreen::mouseHoverUpdate(float param_2, float param_3)
      ((int)(param_3 / (float)this->rowHeight) < 2)) {
     uVar1 = (int)(param_2 / (float)this->columnWidth) +
             (int)(param_3 / (float)this->rowHeight) * 6;
-    iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-    if ((uint)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2) <= uVar1)
+    iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+    if ((uint)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2) <= uVar1)
     {
       (*(ScreenInterface **)((char *)this + 0x278))->clearToolTip();
       // [seh] ExceptionList = local_10;
@@ -1062,13 +1062,13 @@ Sprite * UI_PowerScreen::renderEmcon(bool param_1)
   bVar7 = !param_1;
   if (bVar7) {
     puVar3 = (undefined4 *)
-             strUsingArgs((char *)local_3c,"%c_Power_EmConIcon_Off.png",(int)(char)g_gameData[0xd4],
+             strUsingArgs((char *)local_3c,"%c_Power_EmConIcon_Off.png",(int)(char)((char *)g_gameData)[0xd4],
                           local_24);
   }
   else {
     // [seh] puStack_20 = &stack0xfffffffc;
     puVar3 = (undefined4 *)
-             strUsingArgs((char *)local_54,"%c_Power_EmConIcon_On.png",(int)(char)g_gameData[0xd4],
+             strUsingArgs((char *)local_54,"%c_Power_EmConIcon_On.png",(int)(char)((char *)g_gameData)[0xd4],
                           local_24);
   }
   local_14 = (uint)bVar7;

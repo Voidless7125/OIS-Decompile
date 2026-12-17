@@ -675,8 +675,8 @@ void TradeLocation::itemiseSaleDetailsWire(int param_1, int param_2)
   // [cookie] uVar4 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
   uVar14 = 0;
-  puVar10 = *(undefined4 **)(g_gameData + 0x84);
-  uVar5 = *(int *)(g_gameData + 0x88) - (int)puVar10 >> 2;
+  puVar10 = *(undefined4 **)((char *)g_gameData + 0x84);
+  uVar5 = *(int *)((char *)g_gameData + 0x88) - (int)puVar10 >> 2;
   if (uVar5 != 0) {
     do {
       local_68 = (int *)*puVar10;
@@ -1062,8 +1062,8 @@ int TradeLocation::singleBaseGoodCost(int param_1, bool param_2)
           return piVar1[0xc];
         }
         uVar3 = 0;
-        puVar6 = *(undefined4 **)(g_gameData + 0x84);
-        uVar5 = *(int *)(g_gameData + 0x88) - (int)puVar6 >> 2;
+        puVar6 = *(undefined4 **)((char *)g_gameData + 0x84);
+        uVar5 = *(int *)((char *)g_gameData + 0x88) - (int)puVar6 >> 2;
         if (uVar5 != 0) goto LAB_0049d250;
         goto LAB_0049d25e;
       }
@@ -1122,8 +1122,8 @@ int TradeLocation::singleGoodCost(int param_1, bool param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   uVar7 = 0;
-  puVar6 = *(undefined4 **)(g_gameData + 0x84);
-  uVar9 = *(int *)(g_gameData + 0x88) - (int)puVar6 >> 2;
+  puVar6 = *(undefined4 **)((char *)g_gameData + 0x84);
+  uVar9 = *(int *)((char *)g_gameData + 0x88) - (int)puVar6 >> 2;
   if (uVar9 != 0) {
     do {
       piVar1 = (int *)*puVar6;
@@ -1229,8 +1229,8 @@ int TradeLocation::goodCost(int param_1, int param_2, bool param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   uVar12 = 0;
-  puVar10 = *(undefined4 **)(g_gameData + 0x84);
-  uVar7 = *(int *)(g_gameData + 0x88) - (int)puVar10 >> 2;
+  puVar10 = *(undefined4 **)((char *)g_gameData + 0x84);
+  uVar7 = *(int *)((char *)g_gameData + 0x88) - (int)puVar10 >> 2;
   if (uVar7 != 0) {
     do {
       piVar3 = (int *)*puVar10;
@@ -1523,8 +1523,8 @@ void TradeLocation::itemiseSaleDetails(int param_1, int param_2)
   // [seh] ExceptionList = &local_1c;
   uVar11 = 0;
   local_68 = in_stack_0000000c;
-  puVar8 = *(undefined4 **)(g_gameData + 0x84);
-  uVar3 = *(int *)(g_gameData + 0x88) - (int)puVar8 >> 2;
+  puVar8 = *(undefined4 **)((char *)g_gameData + 0x84);
+  uVar3 = *(int *)((char *)g_gameData + 0x88) - (int)puVar8 >> 2;
   if (uVar3 != 0) {
     do {
       local_70 = (int *)*puVar8;
@@ -1747,8 +1747,8 @@ void TradeLocation::getCurrentTradeSummary()
   // [seh] local_8 = 0;
   bVar3 = true;
   ghidra::str::append(in_stack_00000004,"`%Available:\n\n",0xe);
-  piVar12 = *(int **)(g_gameData + 0x84);
-  piVar1 = *(int **)(g_gameData + 0x88);
+  piVar12 = *(int **)((char *)g_gameData + 0x84);
+  piVar1 = *(int **)((char *)g_gameData + 0x88);
 joined_r0x0049dd7a:
   if (piVar12 == piVar1) {
     // [seh] ExceptionList = local_10;
@@ -1788,8 +1788,8 @@ LAB_0049ddd8:
     iVar6 = *piVar2;
     iVar4 = singleGoodCost(iVar6,false);
     uVar8 = 0;
-    puVar9 = *(undefined4 **)(g_gameData + 0x84);
-    uVar15 = *(int *)(g_gameData + 0x88) - (int)puVar9 >> 2;
+    puVar9 = *(undefined4 **)((char *)g_gameData + 0x84);
+    uVar15 = *(int *)((char *)g_gameData + 0x88) - (int)puVar9 >> 2;
     if (uVar15 != 0) {
       do {
         piVar5 = (int *)*puVar9;
@@ -1887,8 +1887,8 @@ void TradeLocation::getCurrentBuyPrices()
   *(undefined4 *)(in_stack_00000004 + 4) = 0;
   *(undefined4 *)(in_stack_00000004 + 8) = 0;
   local_14 = 0;
-  piVar16 = *(int **)(g_gameData + 0x84);
-  piVar1 = *(int **)(g_gameData + 0x88);
+  piVar16 = *(int **)((char *)g_gameData + 0x84);
+  piVar1 = *(int **)((char *)g_gameData + 0x88);
   local_24 = uVar8;
   do {
     if (piVar16 == piVar1) {
@@ -1903,8 +1903,8 @@ void TradeLocation::getCurrentBuyPrices()
       iVar9 = singleBaseGoodCost(iVar3,extraout_CL);
       iVar10 = singleGoodCost(iVar3,true);
       uVar17 = 0;
-      puVar11 = *(undefined4 **)(g_gameData + 0x84);
-      uVar19 = *(int *)(g_gameData + 0x88) - (int)puVar11 >> 2;
+      puVar11 = *(undefined4 **)((char *)g_gameData + 0x84);
+      uVar19 = *(int *)((char *)g_gameData + 0x88) - (int)puVar11 >> 2;
       if (uVar19 != 0) {
         do {
           piVar13 = (int *)*puVar11;
@@ -2047,7 +2047,7 @@ void TradeLocation::getCurrentContractSummary()
       ghidra::str::append(in_stack_00000004,"[invalid contract]",0x12);
     }
     else {
-      if (*(int *)((char *)pSVar7 + 0x24) != *(int *)(g_gameData + 0xd8)) {
+      if (*(int *)((char *)pSVar7 + 0x24) != *(int *)((char *)g_gameData + 0xd8)) {
         strUsingArgs((char *)local_60);
         // [seh] local_8._0_1_ = 1;
         // [seh] local_8._1_3_ = 0;
@@ -2178,7 +2178,7 @@ void TradeLocation::getCurrentPassengerSummary()
     ghidra::str::ctor
               ((std::string *)&stack0xffffff78,(std::string *)(*(int *)(iVar1 + 0xc) + 0x18));
     pSVar4 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff78));
-    if (*(int *)((char *)pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8)) {
+    if (*(int *)((char *)pSVar4 + 0x24) != *(int *)((char *)g_gameData + 0xd8)) {
       strUsingArgs((char *)local_48);
       // [seh] local_8 = 1;
       bVar3 = true;
@@ -2250,8 +2250,8 @@ bool TradeLocation::doesBuy(int param_1)
   // [cookie] uStack_24 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   uVar6 = 0;
-  puVar4 = *(undefined4 **)(g_gameData + 0x84);
-  uVar3 = *(int *)(g_gameData + 0x88) - (int)puVar4 >> 2;
+  puVar4 = *(undefined4 **)((char *)g_gameData + 0x84);
+  uVar3 = *(int *)((char *)g_gameData + 0x88) - (int)puVar4 >> 2;
   if (uVar3 != 0) {
     do {
       piVar1 = (int *)*puVar4;
@@ -2589,8 +2589,8 @@ void TradeLocation::restockWithContracts()
   // [cookie] pcVar4 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   uVar9 = 0;
-  pGVar10 = g_gameData + 0x13c;
-  if (*(int *)(g_gameData + 0x140) - *(int *)pGVar10 >> 2 != 0) {
+  pGVar10 = (GameData *)((char *)g_gameData + 0x13c);
+  if (*(int *)((char *)g_gameData + 0x140) - *(int *)pGVar10 >> 2 != 0) {
     do {
       pTVar5 = this;
       if (0xf < (*(uint *)((char *)&this->name + 0x14))) {
@@ -2623,7 +2623,7 @@ void TradeLocation::restockWithContracts()
           local_1c = 0;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffffa8,
-                     *(std::string **)(*(int *)(*(int *)(g_gameData + 0x13c) + uVar9 * 4) + 0x58)
+                     *(std::string **)(*(int *)(*(int *)((char *)g_gameData + 0x13c) + uVar9 * 4) + 0x58)
                     );
           addContractGoods(this);
         }
@@ -2649,8 +2649,8 @@ LAB_0049ed2d:
         }
       }
       uVar9 = uVar9 + 1;
-      pGVar10 = g_gameData + 0x13c;
-    } while (uVar9 < (uint)(*(int *)(g_gameData + 0x140) - *(int *)pGVar10 >> 2));
+      pGVar10 = (GameData *)((char *)g_gameData + 0x13c);
+    } while (uVar9 < (uint)(*(int *)((char *)g_gameData + 0x140) - *(int *)pGVar10 >> 2));
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -2701,7 +2701,7 @@ void TradeLocation::addRandomComponents()
       if ((99 < local_8) && (local_10 <= iVar11)) {
         return;
       }
-      iVar11 = *(int *)(g_gameData + 4);
+      iVar11 = *(int *)((char *)g_gameData + 4);
       iVar9 = *(int *)g_gameData;
       local_8 = local_8 + 1;
       iVar6 = rand();
@@ -3385,11 +3385,11 @@ void TradeLocation::generateShip(ShipSale * param_1)
     local_54 = (AnimationFrames **)0x0;
     local_50 = (AnimationFrames **)0x0;
     // [seh] local_8._0_1_ = 1;
-    local_44 = *(Ship **)(g_gameData + 0x18);
+    local_44 = *(Ship **)((char *)g_gameData + 0x18);
     local_34 = (ShipClass *)0x0;
-    local_38 = (ShipClass *)((uint)(*(Ship **)(g_gameData + 0x1c) + (3 - (int)local_44)) >> 2);
+    local_38 = (ShipClass *)((uint)(*(Ship **)((char *)g_gameData + 0x1c) + (3 - (int)local_44)) >> 2);
     local_48 = (AnimationFrames *)0x0;
-    if (*(Ship **)(g_gameData + 0x1c) < local_44) {
+    if (*(Ship **)((char *)g_gameData + 0x1c) < local_44) {
       local_38 = (ShipClass *)0x0;
     }
     if (local_38 != (ShipClass *)0x0) {

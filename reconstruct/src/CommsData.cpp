@@ -131,8 +131,8 @@ int CommsData::getDraftCount()
       if (*(int *)(iVar2 + 0x4c) - iVar6 >> 2 != 0) {
         do {
           bVar3 = (*(Requirement **)(iVar6 + uVar9 * 4))->checkReq(
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           pEVar4 = (EmailManager *)ghidra::Singleton<void>::instance;
           if (!bVar3) goto LAB_004b3d97;
           uVar9 = uVar9 + 1;
@@ -150,8 +150,8 @@ int CommsData::getDraftCount()
           if (*(int *)(iVar6 + 0x68) - iVar7 >> 2 != 0) {
             do {
               bVar3 = (*(Requirement **)(iVar7 + uVar10 * 4))->checkReq(
-                                 *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                                 *(BankAccount **)(g_gameData + 0x124));
+                                 *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                                 *(BankAccount **)((char *)g_gameData + 0x124));
               if (!bVar3) goto LAB_004b3d7d;
               uVar10 = uVar10 + 1;
               iVar6 = *(int *)(*(int *)(iVar2 + 0x54) + uVar9 * 4);

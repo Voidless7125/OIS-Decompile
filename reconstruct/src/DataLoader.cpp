@@ -575,7 +575,7 @@ LAB_0043f14b:
   uStack_130 = 0x43f1fd;
   debugPrint("GAME","Article file: %s, %s");
   if (local_98 != 0) {
-    iVar29 = *(int *)(g_gameLogic + 0xc);
+    iVar29 = *(int *)((char *)g_gameLogic + 0xc);
     ppAVar7 = *(AnimationFrames ***)(iVar29 + 0x6c);
     if (*(AnimationFrames ***)(iVar29 + 0x70) == ppAVar7) {
       ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(iVar29 + 0x68),ppAVar7,&local_c4);
@@ -2041,10 +2041,10 @@ LAB_00440715:
   local_34 = 0;
   local_30 = 0xf;
   local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
-  ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x40);
-  if (*(AnimationFrames ***)(g_gameData + 0x44) == ppAVar1) {
+  ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x40);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x44) == ppAVar1) {
     uStack_b0 = 0x440c78;
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x3c),ppAVar1,&local_78);
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x3c),ppAVar1,&local_78);
     this_ = local_78;
   }
   else {
@@ -3010,7 +3010,7 @@ void DataLoader::createGameState()
     pbVar4 = *(std::string **)pbVar4;
   }
   iVar5 = atoi((char *)pbVar4);
-  for (puVar11 = *(undefined4 **)(g_gameData + 0x3c); puVar11 != *(undefined4 **)(g_gameData + 0x40)
+  for (puVar11 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar11 != *(undefined4 **)((char *)g_gameData + 0x40)
       ; puVar11 = puVar11 + 1) {
     piVar6 = (int *)*puVar11;
     if (*piVar6 == iVar5) goto LAB_00441fb1;
@@ -3298,10 +3298,10 @@ LAB_00441fb1:
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
   }
   pGVar2 = g_gameData;
-  ppAVar1 = *(AnimationFrames ***)(g_gameData + 0xa0);
-  if (*(AnimationFrames ***)(g_gameData + 0xa4) == ppAVar1) {
+  ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0xa0);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0xa4) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(g_gameData + 0x9c),ppAVar1,(AnimationFrames **)&local_50);
+              ((ghidra::vector *)((char *)g_gameData + 0x9c),ppAVar1,(AnimationFrames **)&local_50);
   }
   else {
     *ppAVar1 = (AnimationFrames *)this_;
@@ -3607,9 +3607,9 @@ LAB_004426ce:
     local_30 = (Requirement *)&DAT_0000000f;
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
   }
-  piVar12 = *(int **)(g_gameData + 0x3c);
+  piVar12 = *(int **)((char *)g_gameData + 0x3c);
   do {
-    if (piVar12 == *(int **)(g_gameData + 0x40)) {
+    if (piVar12 == *(int **)((char *)g_gameData + 0x40)) {
       bVar4 = cc_assert_script_compatible("ERROR: invalid sector");
       if (!bVar4) {
         uStack_90 = 0x442939;
@@ -3689,13 +3689,13 @@ void DataLoader::createPlanet()
   objectID = objectID + 1;
   this_ = (std::string *)new ((void *)(local_64)) StellarObject(iVar11, 0);
   *(int *)((char *)this_ + 0x18) = currentItem;
-  puVar14 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar14 != *(undefined4 **)(g_gameData + 0x40)) {
+  puVar14 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar14 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     do {
       piVar9 = (int *)*puVar14;
       if (*piVar9 == *(int *)((char *)this_ + 0x18)) goto LAB_00442c04;
       puVar14 = puVar14 + 1;
-    } while (puVar14 != *(undefined4 **)(g_gameData + 0x40));
+    } while (puVar14 != *(undefined4 **)((char *)g_gameData + 0x40));
   }
   piVar9 = (int *)0x0;
 LAB_00442c04:
@@ -4121,9 +4121,9 @@ LAB_004434dc:
         }
       }
       pGVar5 = g_gameData;
-      ppAVar3 = *(AnimationFrames ***)(g_gameData + 0x34);
-      if (*(AnimationFrames ***)(g_gameData + 0x38) == ppAVar3) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x30),ppAVar3,&local_60);
+      ppAVar3 = *(AnimationFrames ***)((char *)g_gameData + 0x34);
+      if (*(AnimationFrames ***)((char *)g_gameData + 0x38) == ppAVar3) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x30),ppAVar3,&local_60);
       }
       else {
         *ppAVar3 = pAVar6;
@@ -4176,13 +4176,13 @@ void DataLoader::createTextMarker()
   objectID = objectID + 1;
   this_ = (std::string *)new ((void *)(local_48)) StellarObject(iVar5, 5);
   *(int *)((char *)this_ + 0x18) = currentItem;
-  puVar8 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar8 != *(undefined4 **)(g_gameData + 0x40)) {
+  puVar8 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar8 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     do {
       piVar3 = (int *)*puVar8;
       if (*piVar3 == *(int *)((char *)this_ + 0x18)) goto LAB_00443613;
       puVar8 = puVar8 + 1;
-    } while (puVar8 != *(undefined4 **)(g_gameData + 0x40));
+    } while (puVar8 != *(undefined4 **)((char *)g_gameData + 0x40));
   }
   piVar3 = (int *)0x0;
 LAB_00443613:
@@ -4322,10 +4322,10 @@ LAB_00443613:
   local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
   (*(Sector **)((char *)this_ + 0x1c))->addStellarObject((StellarObject *)this_);
   pGVar2 = g_gameData;
-  ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x34);
-  if (*(AnimationFrames ***)(g_gameData + 0x38) == ppAVar1) {
+  ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x34);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x38) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(g_gameData + 0x30),ppAVar1,(AnimationFrames **)&local_48);
+              ((ghidra::vector *)((char *)g_gameData + 0x30),ppAVar1,(AnimationFrames **)&local_48);
   }
   else {
     *ppAVar1 = (AnimationFrames *)this_;
@@ -4375,13 +4375,13 @@ void DataLoader::createNebula()
   objectID = objectID + 1;
   pSVar3 = (StellarObject *)new ((void *)(local_48)) StellarObject(iVar6, 4);
   *(int *)((char *)pSVar3 + 0x18) = currentItem;
-  puVar9 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar9 != *(undefined4 **)(g_gameData + 0x40)) {
+  puVar9 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar9 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     do {
       piVar4 = (int *)*puVar9;
       if (*piVar4 == *(int *)((char *)pSVar3 + 0x18)) goto LAB_004439c3;
       puVar9 = puVar9 + 1;
-    } while (puVar9 != *(undefined4 **)(g_gameData + 0x40));
+    } while (puVar9 != *(undefined4 **)((char *)g_gameData + 0x40));
   }
   piVar4 = (int *)0x0;
 LAB_004439c3:
@@ -4577,10 +4577,10 @@ LAB_004439c3:
   }
   (*(Sector **)((char *)pSVar3 + 0x1c))->addStellarObject(pSVar3);
   pGVar2 = g_gameData;
-  ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x34);
-  if (*(AnimationFrames ***)(g_gameData + 0x38) == ppAVar1) {
+  ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x34);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x38) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(g_gameData + 0x30),ppAVar1,(AnimationFrames **)&local_48);
+              ((ghidra::vector *)((char *)g_gameData + 0x30),ppAVar1,(AnimationFrames **)&local_48);
   }
   else {
     *ppAVar1 = (AnimationFrames *)pSVar3;
@@ -4630,13 +4630,13 @@ void DataLoader::createAsteroidField()
   objectID = objectID + 1;
   pSVar3 = (StellarObject *)new ((void *)(local_48)) StellarObject(iVar6, 3);
   *(int *)((char *)pSVar3 + 0x18) = currentItem;
-  puVar9 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar9 != *(undefined4 **)(g_gameData + 0x40)) {
+  puVar9 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar9 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     do {
       piVar4 = (int *)*puVar9;
       if (*piVar4 == *(int *)((char *)pSVar3 + 0x18)) goto LAB_00443ec3;
       puVar9 = puVar9 + 1;
-    } while (puVar9 != *(undefined4 **)(g_gameData + 0x40));
+    } while (puVar9 != *(undefined4 **)((char *)g_gameData + 0x40));
   }
   piVar4 = (int *)0x0;
 LAB_00443ec3:
@@ -4803,10 +4803,10 @@ LAB_00443ec3:
   local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
   (*(Sector **)((char *)pSVar3 + 0x1c))->addStellarObject(pSVar3);
   pGVar2 = g_gameData;
-  ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x34);
-  if (*(AnimationFrames ***)(g_gameData + 0x38) == ppAVar1) {
+  ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x34);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x38) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(g_gameData + 0x30),ppAVar1,(AnimationFrames **)&local_48);
+              ((ghidra::vector *)((char *)g_gameData + 0x30),ppAVar1,(AnimationFrames **)&local_48);
   }
   else {
     *ppAVar1 = (AnimationFrames *)pSVar3;
@@ -4883,13 +4883,13 @@ void DataLoader::createMoon()
   objectID = objectID + 1;
   pbVar8 = (std::string *)new ((void *)(local_c4)) StellarObject(iVar19, 2);
   *(int *)(pbVar8 + 0x18) = currentItem;
-  puVar15 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar15 != *(undefined4 **)(g_gameData + 0x40)) {
+  puVar15 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar15 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     do {
       piVar9 = (int *)*puVar15;
       if (*piVar9 == *(int *)(pbVar8 + 0x18)) goto LAB_0044430f;
       puVar15 = puVar15 + 1;
-    } while (puVar15 != *(undefined4 **)(g_gameData + 0x40));
+    } while (puVar15 != *(undefined4 **)((char *)g_gameData + 0x40));
   }
   piVar9 = (int *)0x0;
 LAB_0044430f:
@@ -5014,7 +5014,7 @@ LAB_0044438e:
   ghidra::str::ctor((std::string *)local_44,(std::string *)pbVar10);
   ppppcVar13 = local_44[0];
   uVar18 = 0;
-  if (*(int *)(g_gameData + 0x34) - *(int *)(g_gameData + 0x30) >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x34) - *(int *)((char *)g_gameData + 0x30) >> 2 != 0) {
     do {
       pppppcVar11 = local_44;
       if (0xf < local_30) {
@@ -5022,7 +5022,7 @@ LAB_0044438e:
       }
       bVar6 = ghidra::lib::_Traits_equal___x28_x29((char *)pppppcVar11,local_34,pcVar7,unaff_EDI);
       if (bVar6) {
-        iVar19 = *(int *)(*(int *)(g_gameData + 0x30) + uVar18 * 4);
+        iVar19 = *(int *)(*(int *)((char *)g_gameData + 0x30) + uVar18 * 4);
         if (0xf < local_30) {
           pnVar16 = (nothrow_t *)(local_30 + 1);
           pppppcVar11 = (char *****)ppppcVar13;
@@ -5039,7 +5039,7 @@ LAB_0044438e:
         goto LAB_0044465a;
       }
       uVar18 = uVar18 + 1;
-    } while (uVar18 < (uint)(*(int *)(g_gameData + 0x34) - *(int *)(g_gameData + 0x30) >> 2));
+    } while (uVar18 < (uint)(*(int *)((char *)g_gameData + 0x34) - *(int *)((char *)g_gameData + 0x30) >> 2));
   }
   if (0xf < local_30) {
     pnVar16 = (nothrow_t *)(local_30 + 1);
@@ -5517,10 +5517,10 @@ LAB_004450e5:
       }
     }
     pGVar5 = g_gameData;
-    ppAVar3 = *(AnimationFrames ***)(g_gameData + 0x34);
-    if (*(AnimationFrames ***)(g_gameData + 0x38) == ppAVar3) {
+    ppAVar3 = *(AnimationFrames ***)((char *)g_gameData + 0x34);
+    if (*(AnimationFrames ***)((char *)g_gameData + 0x38) == ppAVar3) {
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)(g_gameData + 0x30),ppAVar3,(AnimationFrames **)&local_c4);
+                ((ghidra::vector *)((char *)g_gameData + 0x30),ppAVar3,(AnimationFrames **)&local_c4);
     }
     else {
       *ppAVar3 = (AnimationFrames *)pbVar8;
@@ -7834,7 +7834,7 @@ void DataLoader::createJumpPoint()
   local_34 = 0;
   local_30 = 0xf;
   local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
-  for (puVar7 = *(undefined4 **)(g_gameData + 0x3c); puVar7 != *(undefined4 **)(g_gameData + 0x40);
+  for (puVar7 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar7 != *(undefined4 **)((char *)g_gameData + 0x40);
       puVar7 = puVar7 + 1) {
     piVar5 = (int *)*puVar7;
     if (*piVar5 == currentItem) goto LAB_00447c43;
@@ -8052,7 +8052,7 @@ void DataLoader::createSpawnPoint()
   local_34 = 0;
   local_30 = 0xf;
   local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
-  for (puVar7 = *(undefined4 **)(g_gameData + 0x3c); puVar7 != *(undefined4 **)(g_gameData + 0x40);
+  for (puVar7 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar7 != *(undefined4 **)((char *)g_gameData + 0x40);
       puVar7 = puVar7 + 1) {
     piVar5 = (int *)*puVar7;
     if (*piVar5 == currentItem) goto LAB_0044806f;
@@ -8140,7 +8140,7 @@ void DataLoader::createZone()
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  for (puVar12 = *(undefined4 **)(g_gameData + 0x3c); puVar12 != *(undefined4 **)(g_gameData + 0x40)
+  for (puVar12 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar12 != *(undefined4 **)((char *)g_gameData + 0x40)
       ; puVar12 = puVar12 + 1) {
     local_88 = (int *)*puVar12;
     if (*local_88 == currentItem) goto LAB_00448120;
@@ -8190,8 +8190,8 @@ LAB_004481a4:
       pbVar4 = *(std::string **)pbVar4;
     }
     iVar17 = atoi((char *)pbVar4);
-    for (puVar12 = *(undefined4 **)(g_gameData + 0x3c);
-        puVar12 != *(undefined4 **)(g_gameData + 0x40); puVar12 = puVar12 + 1) {
+    for (puVar12 = *(undefined4 **)((char *)g_gameData + 0x3c);
+        puVar12 != *(undefined4 **)((char *)g_gameData + 0x40); puVar12 = puVar12 + 1) {
       local_88 = (int *)*puVar12;
       if (*local_88 == iVar17) goto LAB_00448231;
     }
@@ -9642,8 +9642,8 @@ LAB_00449cf8:
     if (bVar8) {
       pAVar10[0x34] = (AnimationFrames)0x1;
     }
-    for (puVar17 = *(undefined4 **)(g_gameData + 0x3c);
-        puVar17 != *(undefined4 **)(g_gameData + 0x40); puVar17 = puVar17 + 1) {
+    for (puVar17 = *(undefined4 **)((char *)g_gameData + 0x3c);
+        puVar17 != *(undefined4 **)((char *)g_gameData + 0x40); puVar17 = puVar17 + 1) {
       piVar15 = (int *)*puVar17;
       if (*piVar15 == currentItem) goto LAB_00449e21;
     }
@@ -9735,13 +9735,13 @@ void DataLoader::createStar()
   objectID = objectID + 1;
   this_ = (std::string *)new ((void *)(local_4c)) StellarObject(iVar10, 1);
   *(int *)((char *)this_ + 0x18) = currentItem;
-  puVar13 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar13 != *(undefined4 **)(g_gameData + 0x40)) {
+  puVar13 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar13 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     do {
       piVar8 = (int *)*puVar13;
       if (*piVar8 == *(int *)((char *)this_ + 0x18)) goto LAB_00449f54;
       puVar13 = puVar13 + 1;
-    } while (puVar13 != *(undefined4 **)(g_gameData + 0x40));
+    } while (puVar13 != *(undefined4 **)((char *)g_gameData + 0x40));
   }
   piVar8 = (int *)0x0;
 LAB_00449f54:
@@ -10023,10 +10023,10 @@ LAB_0044a4d8:
     }
   }
   pGVar5 = g_gameData;
-  ppAVar3 = *(AnimationFrames ***)(g_gameData + 0x34);
-  if (*(AnimationFrames ***)(g_gameData + 0x38) == ppAVar3) {
+  ppAVar3 = *(AnimationFrames ***)((char *)g_gameData + 0x34);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x38) == ppAVar3) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(g_gameData + 0x30),ppAVar3,(AnimationFrames **)&local_4c);
+              ((ghidra::vector *)((char *)g_gameData + 0x30),ppAVar3,(AnimationFrames **)&local_4c);
   }
   else {
     *ppAVar3 = (AnimationFrames *)this_;
@@ -10330,7 +10330,7 @@ LAB_0044a96e:
         local_1c = (MetaGameAction *)atoi(pcVar5);
         if (pMVar7 != (MetaGameAction *)0xffffffff) {
           uVar11 = 0;
-          uVar16 = *(int *)(g_gameData + 4) - *(int *)g_gameData >> 2;
+          uVar16 = *(int *)((char *)g_gameData + 4) - *(int *)g_gameData >> 2;
           if (uVar16 != 0) {
             local_24 = *(MetaGameAction **)g_gameData;
             pMVar8 = local_24;
@@ -10391,7 +10391,7 @@ LAB_0044ad82:
           local_24 = pMVar7;
           if (pMVar7 != (MetaGameAction *)0xffffffff) {
             uVar11 = 0;
-            uVar16 = *(int *)(g_gameData + 4) - *(int *)g_gameData >> 2;
+            uVar16 = *(int *)((char *)g_gameData + 4) - *(int *)g_gameData >> 2;
             if (uVar16 != 0) {
               local_14 = *(MetaGameAction **)g_gameData;
               pMVar8 = local_14;
@@ -10435,7 +10435,7 @@ LAB_0044ad41:
           local_24 = pMVar7;
           if (pMVar7 != (MetaGameAction *)0xffffffff) {
             uVar11 = 0;
-            uVar16 = *(int *)(g_gameData + 4) - *(int *)g_gameData >> 2;
+            uVar16 = *(int *)((char *)g_gameData + 4) - *(int *)g_gameData >> 2;
             if (uVar16 != 0) {
               local_14 = *(MetaGameAction **)g_gameData;
               pMVar8 = local_14;
@@ -11854,7 +11854,7 @@ LAB_0044cbff:
     *(float *)((char *)pUVar6 + 0x10c) = (float)iVar16;
     // [mislabelled-dtor] word::~word((word *)local_bc);
   }
-  ghidra::lib::vector__push_back((ghidra::vector *)(g_gameData + 0xc),&local_cc);
+  ghidra::lib::vector__push_back((ghidra::vector *)((char *)g_gameData + 0xc),&local_cc);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
   return;
@@ -12229,10 +12229,10 @@ void DataLoader::createHazard()
   local_4c = 0;
   local_48 = 0xf;
   local_5c[0] = (void *)((uint)local_5c[0] & 0xffffff00);
-  ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x58);
-  if (*(AnimationFrames ***)(g_gameData + 0x5c) == ppAVar1) {
+  ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x58);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x5c) == ppAVar1) {
     uStack_80 = 0x44d522;
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x54),ppAVar1,&local_64);
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x54),ppAVar1,&local_64);
   }
   else {
     *ppAVar1 = pAVar6;
@@ -12338,8 +12338,8 @@ void DataLoader::createGood()
     }
     operator_delete(pvVar15,pnVar16);
   }
-  if (*(int *)(g_gameLogic + 0x50) < *(int *)pAVar6) {
-    *(int *)(g_gameLogic + 0x50) = *(int *)pAVar6;
+  if (*(int *)((char *)g_gameLogic + 0x50) < *(int *)pAVar6) {
+    *(int *)((char *)g_gameLogic + 0x50) = *(int *)pAVar6;
   }
   local_1c = 0;
   local_18 = 0xf;
@@ -12664,9 +12664,9 @@ LAB_0044d83b:
     local_34 = 0;
     local_30 = 0xf;
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
-    ppAVar2 = *(AnimationFrames ***)(g_gameData + 0x88);
-    if (*(AnimationFrames ***)(g_gameData + 0x8c) == ppAVar2) {
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x84),ppAVar2,&local_58);
+    ppAVar2 = *(AnimationFrames ***)((char *)g_gameData + 0x88);
+    if (*(AnimationFrames ***)((char *)g_gameData + 0x8c) == ppAVar2) {
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x84),ppAVar2,&local_58);
     }
     else {
       *ppAVar2 = pAVar6;
@@ -16118,7 +16118,7 @@ LAB_004501cc:
     // [seh] local_8 = 0xffffffff;
     // [mislabelled-dtor] word::~word((word *)local_44);
   }
-  ghidra::lib::vector__push_back((ghidra::vector *)(g_gameData + 0x18),(UIText **)&local_70);
+  ghidra::lib::vector__push_back((ghidra::vector *)((char *)g_gameData + 0x18),(UIText **)&local_70);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
   return;
@@ -17946,8 +17946,8 @@ LAB_004547ed:
     pAVar8[0x2e] = (AnimationFrames)0x0;
   }
   pGVar4 = g_gameData;
-  ppAVar3 = *(AnimationFrames ***)(g_gameData + 4);
-  if (*(AnimationFrames ***)(g_gameData + 8) == ppAVar3) {
+  ppAVar3 = *(AnimationFrames ***)((char *)g_gameData + 4);
+  if (*(AnimationFrames ***)((char *)g_gameData + 8) == ppAVar3) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)g_gameData,ppAVar3,&local_7c);
   }
   else {
@@ -18722,10 +18722,10 @@ LAB_00455874:
           ghidra::str::assign(pbVar4,(char *)pbVar10,*(uint *)(local_68[0] + 0x10));
         }
         pGVar3 = g_gameData;
-        ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x94);
-        if (*(AnimationFrames ***)(g_gameData + 0x98) == ppAVar1) {
+        ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x94);
+        if (*(AnimationFrames ***)((char *)g_gameData + 0x98) == ppAVar1) {
           uStack_80 = 0x455bc4;
-          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x90),ppAVar1,&local_4c);
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x90),ppAVar1,&local_4c);
         }
         else {
           *ppAVar1 = pAVar5;
@@ -18784,10 +18784,10 @@ LAB_00455874:
       ghidra::str::assign(pbVar4,(char *)pbVar10,*(uint *)(local_5c[0] + 0x10));
     }
     pGVar3 = g_gameData;
-    ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x94);
-    if (*(AnimationFrames ***)(g_gameData + 0x98) == ppAVar1) {
+    ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x94);
+    if (*(AnimationFrames ***)((char *)g_gameData + 0x98) == ppAVar1) {
       uStack_80 = 0x4559aa;
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x90),ppAVar1,&local_48);
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x90),ppAVar1,&local_48);
     }
     else {
       *ppAVar1 = pAVar5;
@@ -19813,10 +19813,10 @@ LAB_00456517:
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
   }
   pGVar4 = g_gameData;
-  ppAVar3 = *(AnimationFrames ***)(g_gameData + 0x70);
-  if (*(AnimationFrames ***)(g_gameData + 0x74) == ppAVar3) {
+  ppAVar3 = *(AnimationFrames ***)((char *)g_gameData + 0x70);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x74) == ppAVar3) {
     uStack_8c = 0x456dd3;
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x6c),ppAVar3,&local_70);
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x6c),ppAVar3,&local_70);
   }
   else {
     *ppAVar3 = pAVar5;
@@ -20106,10 +20106,10 @@ LAB_00456fd4:
   iVar21 = atoi((char *)pbVar9);
   pAVar22 = local_84;
   uVar20 = 0;
-  uVar10 = *(int *)(g_gameData + 0x70) - *(int *)(g_gameData + 0x6c) >> 2;
+  uVar10 = *(int *)((char *)g_gameData + 0x70) - *(int *)((char *)g_gameData + 0x6c) >> 2;
   if (uVar10 != 0) {
     do {
-      piVar11 = *(int **)(*(int *)(g_gameData + 0x6c) + uVar20 * 4);
+      piVar11 = *(int **)(*(int *)((char *)g_gameData + 0x6c) + uVar20 * 4);
       if (*piVar11 == iVar21) goto LAB_00457294;
       uVar20 = uVar20 + 1;
     } while (uVar20 < uVar10);
@@ -21099,9 +21099,9 @@ LAB_00457294:
   local_4c = 0;
   local_48 = 0xf;
   local_5c[0] = (void *)((uint)local_5c[0] & 0xffffff00);
-  ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x7c);
-  if (*(AnimationFrames ***)(g_gameData + 0x80) == ppAVar1) {
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x78),ppAVar1,&local_98);
+  ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x7c);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x80) == ppAVar1) {
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x78),ppAVar1,&local_98);
   }
   else {
     *ppAVar1 = local_84;
@@ -27433,10 +27433,10 @@ LAB_0045fda4:
     local_44 = (AnimationFrames *)((uint)local_44 & 0xffffff00);
   }
   pGVar4 = g_gameData;
-  ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x28);
-  if (*(AnimationFrames ***)(g_gameData + 0x2c) == ppAVar1) {
+  ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x28);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x2c) == ppAVar1) {
     uStack_b4 = 0x46092c;
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x24),ppAVar1,&local_70);
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x24),ppAVar1,&local_70);
     this_ = (std::string *)local_70;
   }
   else {
@@ -32751,11 +32751,11 @@ LAB_00467681:
   ghidra::str::assign(local_f0,"menu",4);
   checkAndCreateWidget(nullptr, *(std::string *)(local_f0));
   pGVar4 = g_gameData;
-  ppAVar3 = *(AnimationFrames ***)(g_gameData + 0x4c);
-  if (*(AnimationFrames ***)(g_gameData + 0x50) == ppAVar3) {
+  ppAVar3 = *(AnimationFrames ***)((char *)g_gameData + 0x4c);
+  if (*(AnimationFrames ***)((char *)g_gameData + 0x50) == ppAVar3) {
     uStack_e4 = 0x467c2b;
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(g_gameData + 0x48),ppAVar3,(AnimationFrames **)&local_c8);
+              ((ghidra::vector *)((char *)g_gameData + 0x48),ppAVar3,(AnimationFrames **)&local_c8);
   }
   else {
     *ppAVar3 = (AnimationFrames *)this_;
@@ -34137,7 +34137,7 @@ LAB_004697a4:
     // [seh] local_8 = 0xffffffff;
     ghidra::lib::vector___x7evector((ghidra::vector *)local_80);
   }
-  ghidra::lib::vector__push_back((ghidra::vector *)(g_gameData + 0x60),(UIText **)&local_94);
+  ghidra::lib::vector__push_back((ghidra::vector *)((char *)g_gameData + 0x60),(UIText **)&local_94);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
   return;
@@ -34507,13 +34507,13 @@ LAB_0046aeb9:
       ghidra::lib::vector___Tidy((ghidra::vector *)&local_80);
       goto LAB_0046aed8;
     }
-    puVar7 = *(undefined4 **)(g_gameData + 0x3c);
-    if (puVar7 != *(undefined4 **)(g_gameData + 0x40)) {
+    puVar7 = *(undefined4 **)((char *)g_gameData + 0x3c);
+    if (puVar7 != *(undefined4 **)((char *)g_gameData + 0x40)) {
       do {
         this_ = (Sector *)*puVar7;
         if (*(int *)this_ == *(int *)(local_70 + 0xe0)) goto LAB_0046adb7;
         puVar7 = puVar7 + 1;
-      } while (puVar7 != *(undefined4 **)(g_gameData + 0x40));
+      } while (puVar7 != *(undefined4 **)((char *)g_gameData + 0x40));
     }
     this_ = (Sector *)0x0;
 LAB_0046adb7:
@@ -37881,7 +37881,7 @@ LAB_0046f849:
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (undefined1 *)((uint)local_2c[0] & 0xffffff00);
-  iVar21 = *(int *)(g_gameData + 0x124);
+  iVar21 = *(int *)((char *)g_gameData + 0x124);
   pbVar10 = (std::string *)(iVar21 + 4);
   if ((std::string *)(local_b8 + 0x68) != pbVar10) {
     if (0xf < *(uint *)(iVar21 + 0x18)) {

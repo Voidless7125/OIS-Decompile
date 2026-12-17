@@ -566,7 +566,7 @@ void HardwareInterface::runActiveLogic(float param_1)
             do {
               if ((*(int *)(iVar7 + iVar6) == local_20) && (*(float *)(iVar7 + 0x30 + iVar6) == 0.0)
                  ) {
-                local_24 = *(undefined4 *)(g_gameData + 0xd0);
+                local_24 = *(undefined4 *)((char *)g_gameData + 0xd0);
                 local_44 = 0;
                 local_3c = 0;
                 local_34 = 0;
@@ -701,7 +701,7 @@ LAB_004173cf:
         ghidra::str::assign((std::string *)&stack0xffffffb4,"",0);
         bVar4 = ghidra::lib::_Func_class__operator_x28_x29
                           ((ghidra::func_class *)(*(int *)((*(int *)&this->dataRequests) + iVar8) + 8),
-                           *(undefined4 *)(g_gameData + 0xd0),0);
+                           *(undefined4 *)((char *)g_gameData + 0xd0),0);
         if (((double)bVar4 != *(double *)(*(int *)(iVar8 + (*(int *)&this->dataRequests)) + 0x60)) ||
            (bVar3)) {
           *(double *)(*(int *)(iVar8 + (*(int *)&this->dataRequests)) + 0x60) = (double)bVar4;
@@ -743,7 +743,7 @@ void HardwareInterface::forceUpdateDataRequests()
       iVar4 = *piVar2;
       if (iVar4 == 1) {
         local_8 = 0;
-        local_14 = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_14);
+        local_14 = (double)CONCAT44(*(undefined4 *)((char *)g_gameData + 0xd0),(undefined4)local_14);
         if ((int *)piVar2[0x15] == (int *)0x0) {
 LAB_00417599:
                     // WARNING: Subroutine does not return
@@ -763,7 +763,7 @@ LAB_00417599:
       }
       else if (iVar4 == 2) {
         local_14 = (double)((ulonglong)local_14 & 0xffffffff);
-        local_8 = *(undefined4 *)(g_gameData + 0xd0);
+        local_8 = *(undefined4 *)((char *)g_gameData + 0xd0);
         if ((int *)piVar2[0x15] == (int *)0x0) goto LAB_00417599;
         puStack_28 = (undefined4 *)((int)&local_14 + 4);
         puStack_2c = &local_8;
@@ -783,7 +783,7 @@ LAB_00417599:
         ghidra::str::assign((std::string *)&pcStack_3c,"",0);
         bVar3 = ghidra::lib::_Func_class__operator_x28_x29
                           ((ghidra::func_class *)(*(int *)((*(int *)&this->dataRequests) + iVar1) + 8),
-                           *(undefined4 *)(g_gameData + 0xd0),0);
+                           *(undefined4 *)((char *)g_gameData + 0xd0),0);
         puStack_28 = (undefined4 *)0x30;
         *(double *)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x60) = (double)bVar3;
         if (*(double *)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x60) != 0.0) {

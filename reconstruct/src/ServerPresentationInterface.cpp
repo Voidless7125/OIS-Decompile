@@ -741,10 +741,10 @@ void ServerPresentationInterface::configureMenus()
   pSVar3 = local_14;
   // [seh] local_8 = 0xffffffff;
   uVar9 = 0;
-  pGVar8 = g_gameData + 0x60;
+  pGVar8 = (GameData *)((char *)g_gameData + 0x60);
   local_1c = (AnimationFrames *)0x0;
   local_18 = local_20;
-  if (*(int *)(g_gameData + 100) - *(int *)pGVar8 >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 100) - *(int *)pGVar8 >> 2 != 0) {
     do {
       iVar10 = *(int *)(uVar9 * 4 + *(int *)pGVar8);
       if ((*(int *)(iVar10 + 0x6c) == 3) && (*(int *)(iVar10 + 0x68) != 0)) {
@@ -763,7 +763,7 @@ void ServerPresentationInterface::configureMenus()
         uStack_84 = uVar9;
         ghidra::str::ctor
                   (local_c4,(std::string *)
-                            (*(int *)(*(int *)(g_gameData + 0x60) + uVar9 * 4) + 0x18));
+                            (*(int *)(*(int *)((char *)g_gameData + 0x60) + uVar9 * 4) + 0x18));
         // [seh] local_8 = CONCAT31(local_8._1_3_,0xe);
         local_28 = (ServerMenu *)new ((void *)(pSVar6)) ServerMenuItem(local_1c);
         local_1c = (AnimationFrames *)((int)local_1c + 1);
@@ -780,9 +780,9 @@ void ServerPresentationInterface::configureMenus()
         }
       }
       uVar9 = uVar9 + 1;
-      pGVar8 = g_gameData + 0x60;
+      pGVar8 = (GameData *)((char *)g_gameData + 0x60);
       this_01 = local_24;
-    } while (uVar9 < (uint)(*(int *)(g_gameData + 100) - *(int *)pGVar8 >> 2));
+    } while (uVar9 < (uint)(*(int *)((char *)g_gameData + 100) - *(int *)pGVar8 >> 2));
   }
   pSVar6 = (ServerMenuItem *)operator_new(0x78);
   uStack_84 = 0;
@@ -1074,14 +1074,14 @@ void ServerPresentationInterface::setScenario(int param_1)
   std::string *pbVar1;
   std::string *pbVar2;
   
-  pbVar1 = *(std::string **)(*(int *)(g_gameData + 0x60) + param_1 * 4);
-  if ((std::string *)(g_gameData + 0xb4) != pbVar1) {
+  pbVar1 = *(std::string **)(*(int *)((char *)g_gameData + 0x60) + param_1 * 4);
+  if ((std::string *)((char *)g_gameData + 0xb4) != pbVar1) {
     pbVar2 = pbVar1;
     if (0xf < *(uint *)(pbVar1 + 0x14)) {
       pbVar2 = *(std::string **)pbVar1;
     }
     ghidra::str::assign
-              ((std::string *)(g_gameData + 0xb4),(char *)pbVar2,*(uint *)(pbVar1 + 0x10));
+              ((std::string *)((char *)g_gameData + 0xb4),(char *)pbVar2,*(uint *)(pbVar1 + 0x10));
   }
   this->selectedItem = 0;
   this->currentMenuId = 0;
@@ -1093,7 +1093,7 @@ void ServerPresentationInterface::setScenario(int param_1)
 bool ServerPresentationInterface::difficultySelected(int param_1)
 
 {
-  return param_1 == *(int *)(g_gameLogic + 0xa0);
+  return param_1 == *(int *)((char *)g_gameLogic + 0xa0);
 }
 
 
@@ -1101,7 +1101,7 @@ bool ServerPresentationInterface::difficultySelected(int param_1)
 void ServerPresentationInterface::setDifficulty(int param_1)
 
 {
-  *(int *)(g_gameLogic + 0xa0) = param_1;
+  *(int *)((char *)g_gameLogic + 0xa0) = param_1;
   this->currentMenuId = 0;
   this->selectedItem = 0;
   return;

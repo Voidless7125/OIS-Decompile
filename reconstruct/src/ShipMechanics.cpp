@@ -75,7 +75,7 @@ void ShipMechanics::performHullRepairAll(Ship * param_1)
   local_8 = this;
   iVar1 = getRepairPoints(param_1);
   if (iVar1 != 0) {
-    pGVar5 = g_gameData + 0xd0;
+    pGVar5 = (GameData *)((char *)g_gameData + 0xd0);
     param_1 = (Ship *)0x0;
     iVar1 = *(int *)pGVar5;
     iVar3 = *(int *)(*(int *)(iVar1 + 0x254) + 0x11c) - *(int *)(*(int *)(iVar1 + 0x254) + 0x118);
@@ -86,7 +86,7 @@ void ShipMechanics::performHullRepairAll(Ship * param_1)
         local_8 = *(ShipMechanics **)(iVar4 + *(int *)(*(int *)(iVar1 + 0x254) + 0x118));
         piVar2 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(*(int *)pGVar5 + 0x14c),(int *)&local_8);
         iVar4 = iVar4 + 0xc;
-        pGVar5 = g_gameData + 0xd0;
+        pGVar5 = (GameData *)((char *)g_gameData + 0xd0);
         param_1 = (Ship *)((char *)param_1 + 1);
         *piVar2 = 0;
         iVar1 = *(int *)pGVar5;
