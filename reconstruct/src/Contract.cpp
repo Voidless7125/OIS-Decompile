@@ -12,9 +12,9 @@ int Contract::hoursLeft()
     return -1;
   }
   return (int)(this->endHour -
-              ((float)(*(int *)(g_gameLogic + 0x184) +
-                      ((*(int *)(g_gameLogic + 0x18c) + *(int *)(g_gameLogic + 400) * 0xc) * 0x1f +
-                      *(int *)(g_gameLogic + 0x188)) * 0x18) - this->startHour));
+              ((float)(*(int *)((char *)g_gameLogic + 0x184) +
+                      ((*(int *)((char *)g_gameLogic + 0x18c) + *(int *)((char *)g_gameLogic + 400) * 0xc) * 0x1f +
+                      *(int *)((char *)g_gameLogic + 0x188)) * 0x18) - this->startHour));
 }
 
 
@@ -159,7 +159,7 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
       local_58 = 0xf;
       local_6c[0] = (void *)((uint)local_6c[0] & 0xffffff00);
     }
-    if ((in_stack_0000000c != '\0') && (*(int *)((char *)pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8))) {
+    if ((in_stack_0000000c != '\0') && (*(int *)((char *)pSVar4 + 0x24) != *(int *)((char *)g_gameData + 0xd8))) {
       pbVar5 = (std::string *)strUsingArgs((char *)local_6c);
       local_14 = 4;
       ghidra::str::append((std::string *)&local_54,pbVar5);
@@ -227,7 +227,7 @@ LAB_00482f01:
           local_28 = 0xf;
           local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
         }
-        if ((in_stack_0000000c != '\0') && (*(int *)((char *)pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8)))
+        if ((in_stack_0000000c != '\0') && (*(int *)((char *)pSVar4 + 0x24) != *(int *)((char *)g_gameData + 0xd8)))
         {
           pbVar5 = (std::string *)strUsingArgs((char *)local_3c);
           local_14 = 7;
@@ -852,9 +852,9 @@ void Contract::performContractCompletion()
   }
   if (0 < this->bonus) {
     ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Bonus",0xe);
-    (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
+    (*(BankAccount **)((char *)g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
     local_60 = this->bonus;
-    (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
+    (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
     iVar8 = (*(int *)&this->contractClass);
   }
   local_58 = (Faction *)0x0;
@@ -886,16 +886,16 @@ void Contract::performContractCompletion()
     else {
       iVar5 = *(int *)(iVar8 + 0xa4);
       iVar4 = (int)(this->endHour -
-                   ((float)(*(int *)(g_gameLogic + 0x184) +
-                           ((*(int *)(g_gameLogic + 0x18c) + *(int *)(g_gameLogic + 400) * 0xc) *
-                            0x1f + *(int *)(g_gameLogic + 0x188)) * 0x18) - this->startHour)
+                   ((float)(*(int *)((char *)g_gameLogic + 0x184) +
+                           ((*(int *)((char *)g_gameLogic + 0x18c) + *(int *)((char *)g_gameLogic + 400) * 0xc) *
+                            0x1f + *(int *)((char *)g_gameLogic + 0x188)) * 0x18) - this->startHour)
                    );
     }
     if (*(int *)(iVar8 + 0x44) <= iVar4) {
       local_60 = local_60 + iVar5;
       ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Time Bonus",0x13);
-      (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
-      (this_02)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
+      (*(BankAccount **)((char *)g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
+      (this_02)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
     }
   }
   ghidra::str::ctor
@@ -985,7 +985,7 @@ LAB_00483c91:
   }
   local_14._0_1_ = 2;
   (pEVar3)->addCustomEmail(std::string(), std::string(), std::string());
-  (this_03)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000001)
+  (this_03)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224), (char *)&DAT_00000001)
   ;
   debugPrint("GAME","Contract completed; flags and rewards set/given.");
   ghidra::str::assign((std::string *)&stack0xffffff74,"contracts_completed",0x13);
@@ -1127,7 +1127,7 @@ void Contract::performContractFailure()
   }
   // [seh] local_8 = 0xffffffff;
   (pEVar2)->addCustomEmail(std::string(), std::string(), std::string());
-  (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000002)
+  (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224), (char *)&DAT_00000002)
   ;
   local_44 = 0x484151;
   debugPrint("GAME","Contract failed; flags and rewards set/given.");
