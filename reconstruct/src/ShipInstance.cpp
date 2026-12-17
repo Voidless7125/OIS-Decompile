@@ -39,7 +39,7 @@ ShipInstance::ShipInstance(Scenario * param_1)
   // [seh] local_8 = 4;
   uStack_7 = 0;
   _eh_vector_constructor_iterator_
-            ((ShipInstance *)((char *)&this->waypointGroups),0xc,8,std::vector<>::ghidra::vector,std::vector<>::~ghidra::vector);
+            ((ShipInstance *)((char *)&this->waypointGroups),0xc,8,&ghidra::lib::vector__vector<ghidra::vector *>,&ghidra::lib::vector___x7evector<ghidra::vector *>);
   this->duplicateRego = (byte)0x0;
   this->weaponsBegin = 0;
   this->weaponsEnd = 0;
