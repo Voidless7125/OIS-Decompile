@@ -2113,7 +2113,7 @@ void Screen_UpgradeTerminal::cmd_Confirm(char param_1)
         pSVar1 = *(ShipModule **)
                   (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c) + iVar5 * 4);
         iVar4 = (pSVar1)->getValue();
-        iVar5 = *(int *)(pSVar1 + 8);
+        iVar5 = *(int *)((char *)pSVar1 + 8);
         pTVar7 = (TextEngine *)(iVar5 + 8);
         if (0xf < *(uint *)(iVar5 + 0x1c)) {
           pTVar7 = *(TextEngine **)pTVar7;
@@ -2321,9 +2321,9 @@ void Screen_UpgradeTerminal::cmd_Modules(char param_1)
           uVar3 = 0x40;
         }
         local_2c = 0x5531e4;
-        iVar2 = (*(ComponentInterfaceInstance **)(this_00 + 0xc))->damagePercent();
-        puVar4 = (undefined4 *)(*(int *)(this_00 + 8) + 8);
-        if (0xf < *(uint *)(*(int *)(this_00 + 8) + 0x1c)) {
+        iVar2 = (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->damagePercent();
+        puVar4 = (undefined4 *)(*(int *)((char *)this_00 + 8) + 8);
+        if (0xf < *(uint *)(*(int *)((char *)this_00 + 8) + 0x1c)) {
           puVar4 = (undefined4 *)*puVar4;
         }
         _param_1 = _param_1 + 1;
