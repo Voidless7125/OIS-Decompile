@@ -13,9 +13,9 @@ Shop::~Shop()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  uVar1 = *(uint *)((char *)this + 0x3c);
+  uVar1 = (*(uint *)((char *)&this->field_0x028 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x28);
+    pvVar2 = (*(void **)&this->field_0x028);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -28,8 +28,8 @@ Shop::~Shop()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0xf;
-  ((char *)this)[0x28] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x028 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x028 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x028) = (byte)0x0;
   return;
 }
