@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class TextEngine {
 public:
@@ -22,6 +23,49 @@ public:
     void addLine(std::string param_1);
     void addLinef(char * param_1, ...);
     void setBottomText(std::string param_1, Color3B param_2);
+
+    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/TextEngine.c (48 distinct offsets, full in-place ctor
+    // at :16-74) and the allocations `operator_new(0x150)` immediately before
+    // TextEngine::TextEngine in Screen_PC.c:357, Screen_Terminal.c:155,
+    // Screen_RTComms.c:97, Screen_ContractTerminal.c:157, Screen_TradeTerminal.c:169,
+    // Screen_UpgradeTerminal.c:181, Screen_WeaponTerminal.c:157.
+    // sizeof(TextEngine) == 0x150.  Under -m32: ptr 4, std::string 0x18, std::vector 0x0c,
+    // std::function 0x28 (_Myimpl pointer at +0x24), Color3B 3 bytes.
+    // No vtable, no base class.  Struct is engine + two string/vector pairs (document
+    // and list views) + three std::function callbacks.
+    TextField * textField;                     // +0x000  TextField widget driven by this engine: ctor stores param_1; render clears it and calls TextField::setText/paintBackground/update  [TextEngine.c:24, :687, :1241-1300, :2083]
+    bool ownsLines;                            // +0x004  1 when the engine allocated its own line vector (param_5 == 0); ctor stores (param_5 == 0) as a byte  [TextEngine.c:25-26, :67-72]
+    char pad_0x05[3];                          // +0x005  alignment filler before the pointer at +0x08
+    std::vector<std::string> * lines;          // +0x008  caller's line list (param_5), or the 0xc-byte vector the ctor allocates when it is null; all addLine/addBlankLine output goes here and finishShowing* copy the staging buffer (+0x0c) back into it  [TextEngine.c:26, :67-72, :139, :606-621, :1008-1017, :1172-1184]
+    std::vector<std::string> lineBuffer;       // +0x00c  staging lines (begin +0x0c / end +0x10 / cap +0x14, element 0x18): showDocument/showList fill it, finishShowingDocument/finishShowingList assign it into *lines and clear it (end = begin)  [TextEngine.c:27-29, :139, :615-621, :1009, :1017, :1177-1184]
+    undefined4 field_0x18;                     // +0x018  ctor-only dword zeroed at :31; never read or written in this dump  [TextEngine.c:31]
+    int maxLines;                              // +0x01c  maximum number of lines kept in *lines (ctor 100): addLineWithWrap trims excess lines from the front  [TextEngine.c:32, :1918, :1942]
+    int width;                                 // +0x020  visible text width in columns (ctor param_3): showDocument crops/wraps to it, renderDocument/addLine/addLineWithWrap pass it, render subtracts 1, showList subtracts 7  [TextEngine.c:30, :192, :333, :383, :687, :955, :1269-1280, :2047]
+    int height;                                // +0x024  visible number of rows (ctor param_4): render/renderDocument/renderList clamp row loops to it minus 1, renderDocumentFooter tests it against the line count  [TextEngine.c:33, :673, :761, :1093, :1255-1257]
+    bool hasTitle;                             // +0x028  low byte of the ctor word 0 at +0x28: render reserves a top row and draws title (+0x2c) when set; never written in this dump  [TextEngine.c:34, :1256, :1263]
+    bool hasBottomText;                        // +0x029  high byte of the ctor word 0 at +0x29: setBottomText sets it to 1 for a non-empty string and 0 for ""; render draws bottomText (+0x44) on the last row  [TextEngine.c:34, :1260, :1275, :1293, :2134, :2148]
+    char pad_0x2a[2];                          // +0x02a  alignment filler before the std::string at +0x2c
+    std::string title;                         // +0x02c  title/header std::string (buffer +0x2c, size +0x3c, cap +0x40): ctor clears it; render copies it into the TextField top row when hasTitle is set; no writer in this dump  [TextEngine.c:35-37, :1264-1265]
+    std::string bottomText;                    // +0x044  bottom status string (buffer +0x44, size +0x54, cap +0x58): setBottomText assigns it (empty clears), render prints it on the last row when hasBottomText is set  [TextEngine.c:38-40, :1276-1277, :2131-2148]
+    Color3B titleColor;                        // +0x05c  Color3B (3 bytes) background colour of the title row: ctor Color3B(0,0,0); render reads it for TextField::paintBackground of the title  [TextEngine.c:43, :1270-1272]
+    Color3B bottomColor;                       // +0x05f  Color3B (3 bytes) colour of the bottom row: ctor Color3B(0,0,0); setBottomText replaces it with its param_2; render reads it for TextField::paintBackground  [TextEngine.c:44, :1281-1282, :2128-2129]
+    char pad_0x62[2];                          // +0x062  alignment filler before the int at +0x64
+    int mode;                                  // +0x064  display mode: 0 none, 1 document (showDocument), 2 list (showList); finishShowingDocument/finishShowingList reset it to 0  [TextEngine.c:45, :153, :607, :940, :1185]
+    int scrollStart;                           // +0x068  first document line shown: reset to 0 by showDocument/finishShowingDocument; renderDocument starts its line loop at it  [TextEngine.c:46, :155, :608, :672-674]
+    char pad_0x6c[4];                          // +0x06c  no access in this dump (4 bytes before the std::function at +0x70)
+    char field_0x070[0x28];                    // +0x070  std::function<void()> storage (0x28 bytes, _Myimpl at +0x94; raw bytes because libstdc++ std::function is 0x10): showDocument assigns the incoming callback; finishShowingDocument invokes it (vtable slot 8) then deletes the impl (slot 0x10) and clears +0x94  [TextEngine.c:47, :143, :626-633]
+    std::string documentFooter;                // +0x098  document footer std::string (buffer +0x98, size +0xa8, cap +0xac): showDocument assigns the second string, finishShowingDocument clears it, renderDocumentFooter formats the page footer into it  [TextEngine.c:48-50, :144, :609, :758-792]
+    std::vector<std::string> documentLines;    // +0x0b0  document lines (begin +0xb0 / end +0xb4 / cap +0xb8, element 0x18): showDocument pushes wrapped lines, renderDocument walks height-1 entries from scrollStart, renderDocumentFooter counts them, finishShowingDocument clears it  [TextEngine.c:51-54, :154-157, :209-216, :334-341, :409-416, :606, :674-684, :761]
+    int listSelection;                         // +0x0bc  selected list entry (-1 keeps it; stored only when != -1); renderList uses it, finishShowingList sets it to -1 when the list was empty, passes it to listFinishedCallback, then resets it to 0  [TextEngine.c:54, :938, :1095, :1187-1190, :1204]
+    bool listEmpty;                            // +0x0c0  1 when the list passed to showList had no entries: showList sets it and copies the empty-list message into +0xc4; renderList/render/finishShowingList branch on it  [TextEngine.c:943, :953, :1105-1119, :1186]
+    char pad_0xc1[3];                          // +0x0c1  alignment filler before the std::string at +0xc4
+    std::string emptyListText;                 // +0x0c4  empty-list message (buffer +0xc4, size +0xd4, cap +0xd8): showList copies it when listEmpty is set; ctor clears it  [TextEngine.c:55-57, :944-949]
+    std::vector<std::string> listLines;        // +0x0dc  list entries (begin +0xdc / end +0xe0 / cap +0xe4, element 0x18): showList assigns the incoming list (cropping lines wider than width-7), renderList walks it, finishShowingList clears it  [TextEngine.c:58-60, :925, :941-942, :957-1006, :1091-1111, :1171]
+    std::string listFooter;                    // +0x0e8  list bottom/hint string (buffer +0xe8, size +0xf8, cap +0xfc): showList assigns param_6, finishShowingList clears it  [TextEngine.c:61-63, :930-935, :1205]
+    char field_0x100[0x28];                    // +0x100  std::function<void(int)> storage (0x28 bytes, _Myimpl at +0x124): showList assigns it; finishShowingList invokes it with listSelection (slot 8), deletes the impl (slot 0x10) and clears +0x124  [TextEngine.c:64, :924, :1191-1200]
+    char field_0x128[0x28];                    // +0x128  std::function<void()> storage (0x28 bytes, _Myimpl at +0x14c): assigned cross-file in Screen_PC.c:369 to renderBottomLine; finishShowingDocument and finishShowingList invoke it (slot 8)  [TextEngine.c:65, :622-623, :1206-1207; Screen_PC.c:369]
     TextEngine() {}
 
 };
+static_assert(sizeof(TextEngine) == 0x150, "sizeof(TextEngine)");
