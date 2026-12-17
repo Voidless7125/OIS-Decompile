@@ -95,24 +95,24 @@ bool WeaponState::checkState()
       this->state = *(int *)(iVar8 + 0x3d0);
       bVar4 = true;
     }
-    if (this->spinUpComplete != *(WeaponState *)(iVar8 + 0x3bc)) {
-      this->spinUpComplete = *(WeaponState *)(iVar8 + 0x3bc);
+    if (this->spinUpComplete != *(char *)(iVar8 + 0x3bc)) {
+      this->spinUpComplete = *(char *)(iVar8 + 0x3bc);
       bVar4 = true;
     }
     if (this->spinUpTimer != *(float *)(iVar8 + 0x3c0)) {
       this->spinUpTimer = *(float *)(iVar8 + 0x3c0);
       bVar4 = true;
     }
-    if (this->field_0x70 != *(WeaponState *)(iVar8 + 0x3c4)) {
-      this->field_0x70 = *(WeaponState *)(iVar8 + 0x3c4);
+    if (this->field_0x70 != *(char *)(iVar8 + 0x3c4)) {
+      this->field_0x70 = *(char *)(iVar8 + 0x3c4);
       bVar4 = true;
     }
-    if (this->field_0x71 != *(WeaponState *)(iVar8 + 0x3c5)) {
-      this->field_0x71 = *(WeaponState *)(iVar8 + 0x3c5);
+    if (this->field_0x71 != *(char *)(iVar8 + 0x3c5)) {
+      this->field_0x71 = *(char *)(iVar8 + 0x3c5);
       bVar4 = true;
     }
-    if (this->field_0x72 != *(WeaponState *)(iVar8 + 0x3fc)) {
-      this->field_0x72 = *(WeaponState *)(iVar8 + 0x3fc);
+    if (this->field_0x72 != *(char *)(iVar8 + 0x3fc)) {
+      this->field_0x72 = *(char *)(iVar8 + 0x3fc);
       bVar4 = true;
     }
     if (this->field_0x74 != *(float *)(iVar8 + 0x418)) {
