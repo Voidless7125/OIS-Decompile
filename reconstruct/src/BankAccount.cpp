@@ -53,7 +53,7 @@ bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pd
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
   local_14 = 0;
-  if (*(int *)((char *)this + 0x1c) + param_2 < 0) {
+  if (this->balance + param_2 < 0) {
     local_4d = 0;
     // [seh] puStack_20 = &stack0xfffffffc;
   }
@@ -122,10 +122,10 @@ bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pd
     ghidra::str::assign(local_d0,"commerce",8);
     local_14._0_1_ = 0;
     Analytics::logEvent(std::string(), *(std::string *)(local_b8), *(std::string *)(local_d0), 0.0f);
-    *(int *)((char *)this + 0x1c) = *(int *)((char *)this + 0x1c) + param_2;
+    this->balance = this->balance + param_2;
     ghidra::str::ctor((std::string *)local_78,(std::string *)&param_4);
-    local_40 = *(undefined4 *)((char *)this + 0x1c);
-    local_48 = *(undefined4 *)this;
+    local_40 = this->balance;
+    local_48 = this->accountNumber;
     local_14._0_1_ = 9;
     local_4c = 0xffffffff;
     local_44 = param_2;
@@ -149,11 +149,11 @@ bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pd
     local_64 = 0xf;
     local_78[0] = (void *)((uint)local_78[0] & 0xffffff00);
     local_14 = CONCAT31(local_14._1_3_,10);
-    pBVar1 = *(BankTransaction **)((char *)this + 0x24);
-    if (*(BankTransaction **)((char *)this + 0x28) == pBVar1) {
+    pBVar1 = this->transactionsEnd;
+    if (this->transactionsCap == pBVar1) {
       local_90 = 0x481cac;
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)((char *)this + 0x20),pBVar1,(BankTransaction *)&local_4c);
+                ((ghidra::vector *)&this->transactionsBegin,pBVar1,(BankTransaction *)&local_4c);
       if (0xf < uStack_28) {
         pnVar4 = (nothrow_t *)(uStack_28 + 1);
         pvVar3 = local_3c;
@@ -181,7 +181,7 @@ bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pd
       *(undefined4 *)(pBVar1 + 0x18) = uStack_34;
       *(undefined4 *)(pBVar1 + 0x1c) = uStack_30;
       *(ulonglong *)(pBVar1 + 0x20) = CONCAT44(uStack_28,local_2c);
-      *(int *)((char *)this + 0x24) = *(int *)((char *)this + 0x24) + 0x28;
+      (*(int *)&this->transactionsEnd) = (*(int *)&this->transactionsEnd) + 0x28;
     }
     local_4d = 1;
   }

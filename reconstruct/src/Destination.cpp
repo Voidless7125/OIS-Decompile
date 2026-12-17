@@ -31,28 +31,28 @@ Destination::Destination(undefined4 param_2, undefined4 param_3, void * param_4)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar5 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)this = param_2;
-  *(undefined4 *)((char *)this + 4) = param_3;
+  (*(undefined4 *)&this->posX) = param_2;
+  (*(undefined4 *)&this->posY) = param_3;
   // [seh] local_8 = 2;
   uStack_7 = 0;
-  this_00 = (std::string *)((char *)this + 8);
+  this_00 = (std::string *)&this->name;
   local_14 = uVar5;
   ghidra::str::ctor(this_00,(std::string *)&param_4);
   local_8 = CONCAT31(uStack_7,3);
-  ((char *)this)[0x20] = (byte)0x0;
-  if ((*(float *)this == -9999.0) && (*(float *)((char *)this + 4) == -9999.0)) {
+  this->hasPrefix = (byte)0x0;
+  if ((this->posX == -9999.0) && (this->posY == -9999.0)) {
     bVar4 = cc_assert_script_compatible("Invalid destination for ship.");
     if (!bVar4) {
       cocos2d::log("Assert failed: %s","Invalid destination for ship.",uVar5);
     }
   }
-  if (2 < *(uint *)((char *)this + 0x18)) {
+  if (2 < (*(uint *)((char *)&this->name + 0x10))) {
     pbVar6 = this_00;
-    if (0xf < *(uint *)((char *)this + 0x1c)) {
+    if (0xf < (*(uint *)((char *)&this->name + 0x14))) {
       pbVar6 = *(std::string **)this_00;
     }
     if (*pbVar6 == (std::string)0x21) {
-      ((char *)this)[0x20] = (byte)0x1;
+      this->hasPrefix = (byte)0x1;
       pbVar6 = (std::string *)ghidra::lib::basic_string__substr(this_00,(uint)local_2c,1);
       if (this_00 != pbVar6) {
         // [mislabelled-dtor] word::~word((word *)this_00);
@@ -60,10 +60,10 @@ Destination::Destination(undefined4 param_2, undefined4 param_3, void * param_4)
         uVar2 = *(undefined4 *)(pbVar6 + 8);
         uVar3 = *(undefined4 *)(pbVar6 + 0xc);
         *(undefined4 *)this_00 = *(undefined4 *)pbVar6;
-        *(undefined4 *)((char *)this + 0xc) = uVar1;
-        *(undefined4 *)((char *)this + 0x10) = uVar2;
-        *(undefined4 *)((char *)this + 0x14) = uVar3;
-        *(undefined8 *)((char *)this + 0x18) = *(undefined8 *)(pbVar6 + 0x10);
+        (*(undefined4 *)((char *)&this->name + 0x4)) = uVar1;
+        (*(undefined4 *)((char *)&this->name + 0x8)) = uVar2;
+        (*(undefined4 *)((char *)&this->name + 0xc)) = uVar3;
+        (*(undefined8 *)((char *)&this->name + 0x10)) = *(undefined8 *)(pbVar6 + 0x10);
         *(undefined4 *)(pbVar6 + 0x10) = 0;
         *(undefined4 *)(pbVar6 + 0x14) = 0xf;
         *pbVar6 = (std::string)0x0;

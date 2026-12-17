@@ -13,9 +13,9 @@ PassengerInstance::~PassengerInstance()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  uVar1 = *(uint *)((char *)this + 0x84);
+  uVar1 = (*(uint *)((char *)&this->language + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x70);
+    pvVar2 = (*(void **)&this->language);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -25,12 +25,12 @@ PassengerInstance::~PassengerInstance()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x80) = 0;
-  *(undefined4 *)((char *)this + 0x84) = 0xf;
-  ((char *)this)[0x70] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x6c);
+  (*(undefined4 *)((char *)&this->language + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->language + 0x14)) = 0xf;
+  (*(char *)&this->language) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->shortName + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x58);
+    pvVar2 = (*(void **)&this->shortName);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -40,12 +40,12 @@ PassengerInstance::~PassengerInstance()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x68) = 0;
-  *(undefined4 *)((char *)this + 0x6c) = 0xf;
-  ((char *)this)[0x58] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x54);
+  (*(undefined4 *)((char *)&this->shortName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->shortName + 0x14)) = 0xf;
+  (*(char *)&this->shortName) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->cardholderName + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x40);
+    pvVar2 = (*(void **)&this->cardholderName);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -55,12 +55,12 @@ PassengerInstance::~PassengerInstance()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x50) = 0;
-  *(undefined4 *)((char *)this + 0x54) = 0xf;
-  ((char *)this)[0x40] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x3c);
+  (*(undefined4 *)((char *)&this->cardholderName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->cardholderName + 0x14)) = 0xf;
+  (*(char *)&this->cardholderName) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->namePrefix + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x28);
+    pvVar2 = (*(void **)&this->namePrefix);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -70,12 +70,12 @@ PassengerInstance::~PassengerInstance()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0xf;
-  ((char *)this)[0x28] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x24);
+  (*(undefined4 *)((char *)&this->namePrefix + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->namePrefix + 0x14)) = 0xf;
+  (*(char *)&this->namePrefix) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->displayName + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x10);
+    pvVar2 = (*(void **)&this->displayName);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -89,9 +89,9 @@ LAB_00406fb4:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x20) = 0;
-  *(undefined4 *)((char *)this + 0x24) = 0xf;
-  ((char *)this)[0x10] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->displayName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->displayName + 0x14)) = 0xf;
+  (*(char *)&this->displayName) = (byte)0x0;
   return;
 }
 
@@ -138,30 +138,30 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
   // [seh] local_1c = ExceptionList;
   // [cookie] pDVar9 = (Dice *)(___security_cookie ^ (uint)&stack0xfffffff0);
   // [seh] ExceptionList = &local_1c;
-  *(undefined4 *)this = 0;
-  *(Passenger **)((char *)this + 0xc) = param_1;
-  *(undefined4 *)((char *)this + 0x20) = 0;
-  *(undefined4 *)((char *)this + 0x24) = 0xf;
-  ((char *)this)[0x10] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0xf;
-  ((char *)this)[0x28] = (byte)0x0;
-  pwVar13 = (word *)((char *)this + 0x40);
-  *(undefined4 *)((char *)this + 0x50) = 0;
-  *(undefined4 *)((char *)this + 0x54) = 0xf;
+  this->selectedRequirement = 0;
+  this->passenger = param_1;
+  (*(undefined4 *)((char *)&this->displayName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->displayName + 0x14)) = 0xf;
+  (*(char *)&this->displayName) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->namePrefix + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->namePrefix + 0x14)) = 0xf;
+  (*(char *)&this->namePrefix) = (byte)0x0;
+  pwVar13 = (word *)&this->cardholderName;
+  (*(undefined4 *)((char *)&this->cardholderName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->cardholderName + 0x14)) = 0xf;
   *pwVar13 = (word)0x0;
-  *(undefined4 *)((char *)this + 0x68) = 0;
-  *(undefined4 *)((char *)this + 0x6c) = 0xf;
-  ((char *)this)[0x58] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x80) = 0;
-  *(undefined4 *)((char *)this + 0x84) = 0xf;
-  ((char *)this)[0x70] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->shortName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->shortName + 0x14)) = 0xf;
+  (*(char *)&this->shortName) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->language + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->language + 0x14)) = 0xf;
+  (*(char *)&this->language) = (byte)0x0;
   local_14 = 4;
-  ((char *)this)[0x88] = (byte)0x0;
-  ((char *)this)[0x90] = (byte)0x0;
+  this->pickedUp = (byte)0x0;
+  this->field_0x090 = (byte)0x0;
   local_24 = pDVar9;
   iVar10 = diceRoll(pDVar9);
-  *(int *)((char *)this + 8) = iVar10 * 2;
+  this->fare = iVar10 * 2;
   iVar10 = rand();
   pwVar11 = (word *)strUsingArgs((char *)local_3c,"%s",(&PTR_s_Cardholder_005d5d98)[iVar10 % 0x26f4]
                                 );
@@ -171,10 +171,10 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
     uVar4 = *(undefined4 *)(pwVar11 + 8);
     uVar5 = *(undefined4 *)(pwVar11 + 0xc);
     *(undefined4 *)pwVar13 = *(undefined4 *)pwVar11;
-    *(undefined4 *)((char *)this + 0x44) = uVar3;
-    *(undefined4 *)((char *)this + 0x48) = uVar4;
-    *(undefined4 *)((char *)this + 0x4c) = uVar5;
-    *(undefined8 *)((char *)this + 0x50) = *(undefined8 *)(pwVar11 + 0x10);
+    (*(undefined4 *)((char *)&this->cardholderName + 0x4)) = uVar3;
+    (*(undefined4 *)((char *)&this->cardholderName + 0x8)) = uVar4;
+    (*(undefined4 *)((char *)&this->cardholderName + 0xc)) = uVar5;
+    (*(undefined8 *)((char *)&this->cardholderName + 0x10)) = *(undefined8 *)(pwVar11 + 0x10);
     *(undefined4 *)(pwVar11 + 0x10) = 0;
     *(undefined4 *)(pwVar11 + 0x14) = 0xf;
     *pwVar11 = (word)0x0;
@@ -194,7 +194,7 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
   }
   iVar10 = rand();
   if (iVar10 % 100 < 0x2f) {
-    *(undefined4 *)((char *)this + 4) = 1;
+    this->passengerType = 1;
     iVar10 = rand();
     pcVar20 = (&PTR_s_Scav_005d07a8)[iVar10 % 0x4c4];
     pcVar14 = pcVar20;
@@ -205,7 +205,7 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
     uVar15 = (int)pcVar14 - (int)(pcVar20 + 1);
   }
   else {
-    *(undefined4 *)((char *)this + 4) = 0;
+    this->passengerType = 0;
     iVar10 = rand();
     pcVar20 = (&PTR_s_Mary_005d1ab8)[iVar10 % 0x10b3];
     pcVar14 = pcVar20;
@@ -215,26 +215,26 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
     } while (cVar1 != '\0');
     uVar15 = (int)pcVar14 - (int)(pcVar20 + 1);
   }
-  ghidra::str::assign((std::string *)((char *)this + 0x28),pcVar20,uVar15);
+  ghidra::str::assign((std::string *)&this->namePrefix,pcVar20,uVar15);
   pwVar11 = pwVar13;
-  if (0xf < *(uint *)((char *)this + 0x54)) {
+  if (0xf < (*(uint *)((char *)&this->cardholderName + 0x14))) {
     pwVar11 = *(word **)pwVar13;
   }
-  pPVar12 = this + 0x28;
-  if (0xf < *(uint *)((char *)this + 0x3c)) {
-    pPVar12 = *(PassengerInstance **)((char *)this + 0x28);
+  pPVar12 = (PassengerInstance *)((char *)&this->namePrefix);
+  if (0xf < (*(uint *)((char *)&this->namePrefix + 0x14))) {
+    pPVar12 = (*(PassengerInstance **)&this->namePrefix);
   }
   pwVar11 = (word *)strUsingArgs((char *)local_3c,"%s %s",pPVar12,pwVar11);
-  if ((word *)((char *)this + 0x10) != pwVar11) {
-    // [mislabelled-dtor] word::~word((word *)((char *)this + 0x10));
+  if ((word *)&this->displayName != pwVar11) {
+    // [mislabelled-dtor] word::~word((word *)&this->displayName);
     uVar3 = *(undefined4 *)(pwVar11 + 4);
     uVar4 = *(undefined4 *)(pwVar11 + 8);
     uVar5 = *(undefined4 *)(pwVar11 + 0xc);
-    *(undefined4 *)((char *)this + 0x10) = *(undefined4 *)pwVar11;
-    *(undefined4 *)((char *)this + 0x14) = uVar3;
-    *(undefined4 *)((char *)this + 0x18) = uVar4;
-    *(undefined4 *)((char *)this + 0x1c) = uVar5;
-    *(undefined8 *)((char *)this + 0x20) = *(undefined8 *)(pwVar11 + 0x10);
+    (*(undefined4 *)&this->displayName) = *(undefined4 *)pwVar11;
+    (*(undefined4 *)((char *)&this->displayName + 0x4)) = uVar3;
+    (*(undefined4 *)((char *)&this->displayName + 0x8)) = uVar4;
+    (*(undefined4 *)((char *)&this->displayName + 0xc)) = uVar5;
+    (*(undefined8 *)((char *)&this->displayName + 0x10)) = *(undefined8 *)(pwVar11 + 0x10);
     *(undefined4 *)(pwVar11 + 0x10) = 0;
     *(undefined4 *)(pwVar11 + 0x14) = 0xf;
     *pwVar11 = (word)0x0;
@@ -252,24 +252,24 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
     }
     operator_delete(pvVar16,pnVar18);
   }
-  if (0xf < *(uint *)((char *)this + 0x54)) {
+  if (0xf < (*(uint *)((char *)&this->cardholderName + 0x14))) {
     pwVar13 = *(word **)pwVar13;
   }
-  pPVar12 = this + 0x28;
-  if (0xf < *(uint *)((char *)this + 0x3c)) {
+  pPVar12 = (PassengerInstance *)((char *)&this->namePrefix);
+  if (0xf < (*(uint *)((char *)&this->namePrefix + 0x14))) {
     pPVar12 = *(PassengerInstance **)pPVar12;
   }
   pwVar13 = (word *)strUsingArgs((char *)local_3c,"%c. %s",(int)(char)*pPVar12,pwVar13);
-  if ((word *)((char *)this + 0x58) != pwVar13) {
-    // [mislabelled-dtor] word::~word((word *)((char *)this + 0x58));
+  if ((word *)&this->shortName != pwVar13) {
+    // [mislabelled-dtor] word::~word((word *)&this->shortName);
     uVar3 = *(undefined4 *)(pwVar13 + 4);
     uVar4 = *(undefined4 *)(pwVar13 + 8);
     uVar5 = *(undefined4 *)(pwVar13 + 0xc);
-    *(undefined4 *)((char *)this + 0x58) = *(undefined4 *)pwVar13;
-    *(undefined4 *)((char *)this + 0x5c) = uVar3;
-    *(undefined4 *)((char *)this + 0x60) = uVar4;
-    *(undefined4 *)((char *)this + 100) = uVar5;
-    *(undefined8 *)((char *)this + 0x68) = *(undefined8 *)(pwVar13 + 0x10);
+    (*(undefined4 *)&this->shortName) = *(undefined4 *)pwVar13;
+    (*(undefined4 *)((char *)&this->shortName + 0x4)) = uVar3;
+    (*(undefined4 *)((char *)&this->shortName + 0x8)) = uVar4;
+    (*(undefined4 *)((char *)&this->shortName + 0xc)) = uVar5;
+    (*(undefined8 *)((char *)&this->shortName + 0x10)) = *(undefined8 *)(pwVar13 + 0x10);
     *(undefined4 *)(pwVar13 + 0x10) = 0;
     *(undefined4 *)(pwVar13 + 0x14) = 0xf;
     *pwVar13 = (word)0x0;
@@ -313,8 +313,8 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
     uVar15 = 9;
     pcVar20 = "portugese";
   }
-  ghidra::str::assign((std::string *)((char *)this + 0x70),pcVar20,uVar15);
-  iVar10 = *(int *)((char *)this + 0xc);
+  ghidra::str::assign((std::string *)&this->language,pcVar20,uVar15);
+  iVar10 = (*(int *)&this->passenger);
   if (*(int *)(iVar10 + 0x50) - *(int *)(iVar10 + 0x4c) >> 2 != 0) {
     local_48 = 0;
     do {
@@ -327,7 +327,7 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
                               (*(int *)(*(int *)(*(int *)(iVar10 + 0x4c) + local_48 * 4) + 0x18) +
                               uVar15 * 4))->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
                              *(BankAccount **)(g_gameData + 0x124));
-          iVar10 = *(int *)((char *)this + 0xc);
+          iVar10 = (*(int *)&this->passenger);
           if (!bVar7) {
             bVar6 = false;
             break;
@@ -357,7 +357,7 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
           local_4c = local_4c + 1;
         } while (local_4c < (uint)((*(int *)(iVar10 + 0x44) - *(int *)(iVar10 + 0x40)) / 0x18));
       }
-      iVar10 = *(int *)((char *)this + 0xc);
+      iVar10 = (*(int *)&this->passenger);
       iVar2 = *(int *)(*(int *)(iVar10 + 0x4c) + local_48 * 4);
       iVar19 = *(int *)(iVar2 + 0x44) - *(int *)(iVar2 + 0x40);
       iVar17 = iVar19 >> 0x1f;
@@ -367,16 +367,16 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
       if ((*(int *)(iVar2 + 0x58) != -1) &&
          (*(int *)(iVar2 + 0x58) <
           (((*(int *)(g_gameLogic + 0x18c) + *(int *)(g_gameLogic + 400) * 0xc) * 0x1f +
-           *(int *)(g_gameLogic + 0x188)) * 0x18 - *(int *)((char *)this + 0x8c)) +
+           *(int *)(g_gameLogic + 0x188)) * 0x18 - this->pickupTime) +
           *(int *)(g_gameLogic + 0x184))) {
         bVar6 = false;
       }
       if ((bVar6) && (bVar7)) {
         iVar17 = rand();
-        iVar10 = *(int *)((char *)this + 0xc);
+        iVar10 = (*(int *)&this->passenger);
         iVar2 = *(int *)(*(int *)(iVar10 + 0x4c) + local_48 * 4);
         if (iVar17 % 100 + 1 <= *(int *)(iVar2 + 0x30)) {
-          *(int *)this = iVar2;
+          this->selectedRequirement = iVar2;
           break;
         }
       }
@@ -406,8 +406,8 @@ void PassengerInstance::pickup()
   // [seh] puStack_c = &DAT_005bb148;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  ((char *)this)[0x88] = (byte)0x1;
-  *(int *)((char *)this + 0x8c) =
+  this->pickedUp = (byte)0x1;
+  this->pickupTime =
        *(int *)(pGVar1 + 0x184) +
        ((*(int *)(pGVar1 + 0x18c) + *(int *)(pGVar1 + 400) * 0xc) * 0x1f + *(int *)(pGVar1 + 0x188))
        * 0x18;
@@ -497,7 +497,7 @@ void PassengerInstance::leaveAngry()
   uStack_80 = 0x4857a8;
   ghidra::str::assign(local_74,"Departing",9);
   // [seh] local_8._0_1_ = 2;
-  ghidra::str::ctor(abStack_8c,(std::string *)((char *)this + 0x10));
+  ghidra::str::ctor(abStack_8c,(std::string *)&this->displayName);
   // [seh] local_8._0_1_ = 3;
   pEVar2 = ghidra::any_singleton();
   // [seh] local_8._0_1_ = 0;
@@ -580,9 +580,9 @@ void PassengerInstance::leave()
   // [seh] local_1c = ExceptionList;
   // [cookie] pDVar3 = (Dice *)(___security_cookie ^ (uint)&stack0xfffffff0);
   // [seh] ExceptionList = &local_1c;
-  pbVar1 = (std::string *)((char *)this + 0x10);
+  pbVar1 = (std::string *)&this->displayName;
   this_00 = (LogSystem *)pbVar1;
-  if (0xf < *(uint *)((char *)this + 0x24)) {
+  if (0xf < (*(uint *)((char *)&this->displayName + 0x14))) {
     this_00 = *(LogSystem **)pbVar1;
   }
   uStack_a0 = 0x4858ce;
@@ -595,7 +595,7 @@ void PassengerInstance::leave()
   uStack_a0 = 0x485925;
   (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000001)
   ;
-  if (*(int *)this == 0) {
+  if (this->selectedRequirement == 0) {
     local_30 = 0;
     local_2c = 0xf;
     local_40[0] = (void *)((uint)local_40[0] & 0xffffff00);
@@ -707,7 +707,7 @@ void PassengerInstance::leave()
   }
   else {
     debugPrint("WORLD","Passenger just delivered has a quirk, \'%s\'.");
-    if ((*(int *)(*(int *)this + 0x4c) == 0) && (*(int *)(*(int *)this + 0x54) == 0)) {
+    if ((*(int *)(this->selectedRequirement + 0x4c) == 0) && (*(int *)(this->selectedRequirement + 0x54) == 0)) {
       bVar2 = true;
     }
     else {
@@ -771,13 +771,13 @@ void PassengerInstance::leave()
       debugPrint("WORLD","(Modifying bonus amount by %f\'");
     }
     debugPrint("WORLD","Player getting a %d credit bonus.");
-    iVar5 = *(int *)this;
+    iVar5 = this->selectedRequirement;
     iVar11 = (*(int *)(iVar5 + 0x38) - *(int *)(iVar5 + 0x34)) / 0x18;
     if (iVar11 != 0) {
       iVar5 = rand();
       ghidra::str::ctor
                 (local_bc,(std::string *)
-                          (*(int *)(*(int *)this + 0x34) + (iVar5 % iVar11) * 0x18));
+                          (*(int *)(this->selectedRequirement + 0x34) + (iVar5 % iVar11) * 0x18));
       uStack_c8 = 0x485ba6;
       ShipData::stringWithVars(*(std::string *)(local_bc), nullptr, nullptr, 0);
       local_14 = 7;
@@ -785,12 +785,12 @@ void PassengerInstance::leave()
       uStack_c8 = 0x485bd2;
       ghidra::str::assign(local_bc,"Thanks!",7);
       local_14._0_1_ = 8;
-      ghidra::str::ctor(abStack_d4,(std::string *)((char *)this + 0x10));
+      ghidra::str::ctor(abStack_d4,(std::string *)&this->displayName);
       local_14 = CONCAT31(local_14._1_3_,9);
       pEVar6 = ghidra::any_singleton();
       local_14 = 0xffffffff;
       (pEVar6)->addCustomEmail(std::string(), *(std::string *)(local_bc), *(std::string *)(abStack_d4));
-      iVar5 = *(int *)this;
+      iVar5 = this->selectedRequirement;
     }
     piVar13 = (int *)(iVar5 + 0x24);
     local_78 = 0;
@@ -807,8 +807,8 @@ void PassengerInstance::leave()
         (pFVar7)->setFlag(*(std::string *)(&stack0xffffff58), true);
         local_78 = local_78 + 1;
         local_74 = local_74 + 0x18;
-        piVar13 = (int *)(*(int *)this + 0x24);
-      } while (local_78 < (uint)((*(int *)(*(int *)this + 0x28) - *piVar13) / 0x18));
+        piVar13 = (int *)(this->selectedRequirement + 0x24);
+      } while (local_78 < (uint)((*(int *)(this->selectedRequirement + 0x28) - *piVar13) / 0x18));
     }
   }
   uStack_b4 = 0x485ef3;

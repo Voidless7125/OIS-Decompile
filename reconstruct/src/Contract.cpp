@@ -8,13 +8,13 @@
 int Contract::hoursLeft()
 
 {
-  if (*(float *)((char *)this + 0x18) == -1.0) {
+  if (this->startHour == -1.0) {
     return -1;
   }
-  return (int)(*(float *)((char *)this + 0x1c) -
+  return (int)(this->endHour -
               ((float)(*(int *)(g_gameLogic + 0x184) +
                       ((*(int *)(g_gameLogic + 0x18c) + *(int *)(g_gameLogic + 400) * 0xc) * 0x1f +
-                      *(int *)(g_gameLogic + 0x188)) * 0x18) - *(float *)((char *)this + 0x18)));
+                      *(int *)(g_gameLogic + 0x188)) * 0x18) - this->startHour));
 }
 
 
@@ -70,7 +70,7 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
   local_54 = (void *)((uint)local_54 & 0xffffff00);
   local_14 = 0;
   uStack_13 = 0;
-  ghidra::str::ctor(abStack_9c,*(std::string **)((char *)this + 0x58));
+  ghidra::str::ctor(abStack_9c,(*(std::string **)&this->cargoInstance));
   pGVar2 = GameData::getGoodWithShortName(*(std::string *)(abStack_9c));
   if (pGVar2 == (Good *)0x0) {
     debugPrint("ERROR","Unknown good type \'%s\'");
@@ -119,8 +119,8 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
     }
     operator_delete(pvVar8,pnVar9);
   }
-  if (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 1) {
-    ghidra::str::ctor(abStack_9c,(std::string *)((char *)this + 0x20));
+  if (*(int *)((*(int *)&this->contractClass) + 0x18) == 1) {
+    ghidra::str::ctor(abStack_9c,(std::string *)&this->destinationRego);
     pSVar4 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
     if (pSVar4 == (Ship *)0x0) {
       uVar11 = 0x1d;
@@ -195,8 +195,8 @@ LAB_00482f01:
     }
   }
   else {
-    if (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 2) {
-      ghidra::str::ctor(abStack_9c,(std::string *)((char *)this + 0x20));
+    if (*(int *)((*(int *)&this->contractClass) + 0x18) == 2) {
+      ghidra::str::ctor(abStack_9c,(std::string *)&this->destinationRego);
       pSVar4 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
       if (pSVar4 != (Ship *)0x0) {
         uStack_98 = 0x482d19;
@@ -267,7 +267,7 @@ LAB_00482f01:
       pcVar10 = "Error: Unknown destination.\n";
     }
     else {
-      ghidra::str::ctor(abStack_9c,(std::string *)((char *)this + 0x38));
+      ghidra::str::ctor(abStack_9c,(std::string *)&this->originRego);
       pSVar4 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
       if (pSVar4 != (Ship *)0x0) {
         uStack_98 = 0x482eab;
@@ -291,7 +291,7 @@ LAB_00482f14:
   }
 LAB_00482f1c:
   if (in_stack_0000000c == '\0') {
-    ghidra::str::ctor(abStack_9c,(std::string *)(*(int *)((char *)this + 0x54) + 0x48))
+    ghidra::str::ctor(abStack_9c,(std::string *)((*(int *)&this->contractClass) + 0x48))
     ;
     local_14 = 10;
     pFVar6 = ghidra::any_singleton();
@@ -374,7 +374,7 @@ void Contract::describeShort()
   *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
   *in_stack_00000004 = (word)0x0;
   // [seh] local_8 = 0;
-  ghidra::str::ctor(abStack_60,*(std::string **)((char *)this + 0x58));
+  ghidra::str::ctor(abStack_60,(*(std::string **)&this->cargoInstance));
   pGVar5 = GameData::getGoodWithShortName(*(std::string *)(abStack_60));
   if (pGVar5 == (Good *)0x0) {
     debugPrint("ERROR","Unknown good: \'%s\'");
@@ -409,7 +409,7 @@ void Contract::describeShort()
     operator_delete(pvVar10,pnVar11);
   }
   ghidra::str::append((std::string *)in_stack_00000004," ",1);
-  if ((*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 0) || (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 2)
+  if ((*(int *)((*(int *)&this->contractClass) + 0x18) == 0) || (*(int *)((*(int *)&this->contractClass) + 0x18) == 2)
      ) {
     pcVar7 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 1;
@@ -433,7 +433,7 @@ void Contract::describeShort()
       }
       operator_delete(pvVar10,pnVar11);
     }
-    ghidra::str::ctor(abStack_60,(std::string *)((char *)this + 0x38));
+    ghidra::str::ctor(abStack_60,(std::string *)&this->originRego);
     pSVar8 = GameData::getShipWithRego(*(std::string *)(abStack_60));
     if (pSVar8 == ShipData::currentlyBoardedShip) {
       uVar13 = 8;
@@ -464,9 +464,9 @@ void Contract::describeShort()
   }
   ghidra::str::append((std::string *)in_stack_00000004,pcVar12,uVar13);
   ghidra::str::append((std::string *)in_stack_00000004," `2to `7",8);
-  if ((*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 1) || (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 2)
+  if ((*(int *)((*(int *)&this->contractClass) + 0x18) == 1) || (*(int *)((*(int *)&this->contractClass) + 0x18) == 2)
      ) {
-    ghidra::str::ctor(abStack_60,(std::string *)((char *)this + 0x20));
+    ghidra::str::ctor(abStack_60,(std::string *)&this->destinationRego);
     pSVar9 = GameData::getShipWithRego(*(std::string *)(abStack_60));
     pSVar8 = pSVar9 + 8;
     if (0xf < *(uint *)(pSVar9 + 0x1c)) {
@@ -535,7 +535,7 @@ void Contract::describeShortToVector()
   *(undefined4 *)(in_stack_00000004 + 4) = 0;
   *(undefined4 *)(in_stack_00000004 + 8) = 0;
   // [seh] local_8 = 0;
-  ghidra::str::ctor(abStack_5c,*(std::string **)((char *)this + 0x58));
+  ghidra::str::ctor(abStack_5c,(*(std::string **)&this->cargoInstance));
   pGVar5 = GameData::getGoodWithShortName(*(std::string *)(abStack_5c));
   if (pGVar5 == (Good *)0x0) {
     debugPrint("ERROR","Unknown good: \'%s\'");
@@ -612,7 +612,7 @@ void Contract::describeShortToVector()
     }
     operator_delete(pvVar10,pnVar11);
   }
-  if ((*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 0) || (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 2)
+  if ((*(int *)((*(int *)&this->contractClass) + 0x18) == 0) || (*(int *)((*(int *)&this->contractClass) + 0x18) == 2)
      ) {
     pbVar8 = (std::string *)strUsingArgs((char *)&local_2c);
     // [seh] local_8 = 3;
@@ -631,7 +631,7 @@ void Contract::describeShortToVector()
       }
       operator_delete(pvVar10,pnVar11);
     }
-    ghidra::str::ctor(abStack_5c,(std::string *)((char *)this + 0x38));
+    ghidra::str::ctor(abStack_5c,(std::string *)&this->originRego);
     pSVar7 = GameData::getShipWithRego(*(std::string *)(abStack_5c));
     pbVar8 = *(std::string **)(in_stack_00000004 + 4);
     if (*(std::string **)(in_stack_00000004 + 8) == pbVar8) {
@@ -665,7 +665,7 @@ void Contract::describeShortToVector()
       operator_delete(pvVar10,pnVar11);
     }
   }
-  iVar9 = *(int *)((char *)this + 0x54);
+  iVar9 = (*(int *)&this->contractClass);
   if ((*(int *)(iVar9 + 0x18) == 1) || (*(int *)(iVar9 + 0x18) == 2)) {
     local_1c = 0;
     uStack_18 = 0xf;
@@ -702,7 +702,7 @@ void Contract::describeShortToVector()
       }
       operator_delete(pvVar10,pnVar11);
     }
-    ghidra::str::ctor(abStack_5c,(std::string *)((char *)this + 0x20));
+    ghidra::str::ctor(abStack_5c,(std::string *)&this->destinationRego);
     pSVar7 = GameData::getShipWithRego(*(std::string *)(abStack_5c));
     pbVar8 = *(std::string **)(in_stack_00000004 + 4);
     if (*(std::string **)(in_stack_00000004 + 8) == pbVar8) {
@@ -713,7 +713,7 @@ void Contract::describeShortToVector()
       ghidra::str::ctor(pbVar8,(std::string *)(pSVar7 + 8));
       *(int *)(in_stack_00000004 + 4) = *(int *)(in_stack_00000004 + 4) + 0x18;
     }
-    ghidra::str::ctor(abStack_5c,(std::string *)((char *)this + 0x20));
+    ghidra::str::ctor(abStack_5c,(std::string *)&this->destinationRego);
     GameData::getSectorOfShip(*(std::string *)(abStack_5c));
     pbVar8 = (std::string *)strUsingArgs((char *)&local_2c);
     // [seh] local_8 = 6;
@@ -732,7 +732,7 @@ void Contract::describeShortToVector()
       }
       operator_delete(pvVar10,pnVar11);
     }
-    iVar9 = *(int *)((char *)this + 0x54);
+    iVar9 = (*(int *)&this->contractClass);
   }
   if (0 < *(int *)(iVar9 + 0x44)) {
     iVar9 = hoursLeft();
@@ -829,7 +829,7 @@ void Contract::performContractCompletion()
   // [seh] local_1c = ExceptionList;
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
-  iVar8 = *(int *)((char *)this + 0x54);
+  iVar8 = (*(int *)&this->contractClass);
   local_5c = 0;
   local_60 = 0;
   iVar4 = *(int *)(iVar8 + 0x80) - *(int *)(iVar8 + 0x7c);
@@ -847,15 +847,15 @@ void Contract::performContractCompletion()
       (pFVar1)->setFlag(*(std::string *)(&stack0xffffff70), true);
       local_5c = local_5c + 1;
       local_58 = (Faction *)((int)local_58 + 0x18);
-      iVar8 = *(int *)((char *)this + 0x54);
+      iVar8 = (*(int *)&this->contractClass);
     } while (local_5c < (uint)((*(int *)(iVar8 + 0x80) - *(int *)(iVar8 + 0x7c)) / 0x18));
   }
-  if (0 < *(int *)((char *)this + 0x50)) {
+  if (0 < this->bonus) {
     ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Bonus",0xe);
     (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
-    local_60 = *(int *)((char *)this + 0x50);
+    local_60 = this->bonus;
     (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
-    iVar8 = *(int *)((char *)this + 0x54);
+    iVar8 = (*(int *)&this->contractClass);
   }
   local_58 = (Faction *)0x0;
   if (0 < *(int *)(iVar8 + 0x60)) {
@@ -875,20 +875,20 @@ void Contract::performContractCompletion()
     }
     local_14 = 0xffffffff;
     local_58 = (ghidra::Singleton<void>::instance)->getFactionForID();
-    (local_58)->modifyState(*(int *)(*(int *)((char *)this + 0x54) + 0x60));
-    iVar8 = *(int *)((char *)this + 0x54);
+    (local_58)->modifyState(*(int *)((*(int *)&this->contractClass) + 0x60));
+    iVar8 = (*(int *)&this->contractClass);
   }
   iVar5 = *(int *)(iVar8 + 0xa4);
   if (0 < iVar5) {
-    if (*(float *)((char *)this + 0x18) == -1.0) {
+    if (this->startHour == -1.0) {
       iVar4 = -1;
     }
     else {
       iVar5 = *(int *)(iVar8 + 0xa4);
-      iVar4 = (int)(*(float *)((char *)this + 0x1c) -
+      iVar4 = (int)(this->endHour -
                    ((float)(*(int *)(g_gameLogic + 0x184) +
                            ((*(int *)(g_gameLogic + 0x18c) + *(int *)(g_gameLogic + 400) * 0xc) *
-                            0x1f + *(int *)(g_gameLogic + 0x188)) * 0x18) - *(float *)((char *)this + 0x18))
+                            0x1f + *(int *)(g_gameLogic + 0x188)) * 0x18) - this->startHour)
                    );
     }
     if (*(int *)(iVar8 + 0x44) <= iVar4) {
@@ -899,10 +899,10 @@ void Contract::performContractCompletion()
     }
   }
   ghidra::str::ctor
-            ((std::string *)&stack0xffffff74,(std::string *)((char *)this + 0x38));
+            ((std::string *)&stack0xffffff74,(std::string *)&this->originRego);
   GameData::getShipWithRego(*(std::string *)(&stack0xffffff74));
   ghidra::str::ctor
-            ((std::string *)&stack0xffffff74,(std::string *)((char *)this + 0x20));
+            ((std::string *)&stack0xffffff74,(std::string *)&this->destinationRego);
   GameData::getShipWithRego(*(std::string *)(&stack0xffffff74));
   local_2c = 0xf00000000;
   local_3c = (void *)((uint)local_3c & 0xffffff00);
@@ -1057,7 +1057,7 @@ void Contract::performContractFailure()
     ghidra::Singleton<void>::instance = operator_new(1);
   }
   ContractManager::m_contractNumber = -1;
-  iVar5 = *(int *)((char *)this + 0x54);
+  iVar5 = (*(int *)&this->contractClass);
   local_14 = 0;
   iVar3 = *(int *)(iVar5 + 0x8c) - *(int *)(iVar5 + 0x88);
   iVar4 = iVar3 >> 0x1f;
@@ -1071,7 +1071,7 @@ void Contract::performContractFailure()
       pFVar1 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
       (pFVar1)->setFlag(*(std::string *)(&stack0xffffffb8), true);
-      iVar5 = *(int *)((char *)this + 0x54);
+      iVar5 = (*(int *)&this->contractClass);
       local_14 = local_14 + 1;
       iVar4 = iVar4 + 0x18;
     } while (local_14 < (uint)((*(int *)(iVar5 + 0x8c) - *(int *)(iVar5 + 0x88)) / 0x18));
@@ -1094,11 +1094,11 @@ void Contract::performContractFailure()
     }
     // [seh] local_8 = 0xffffffff;
     this_02 = (ghidra::Singleton<void>::instance)->getFactionForID();
-    (this_02)->modifyState(-*(int *)(*(int *)((char *)this + 0x54) + 100));
+    (this_02)->modifyState(-*(int *)((*(int *)&this->contractClass) + 100));
   }
-  ghidra::str::ctor((std::string *)&local_44,(std::string *)((char *)this + 0x38));
+  ghidra::str::ctor((std::string *)&local_44,(std::string *)&this->originRego);
   GameData::getShipWithRego(*(std::string *)(&local_44));
-  ghidra::str::ctor((std::string *)&local_44,(std::string *)((char *)this + 0x20));
+  ghidra::str::ctor((std::string *)&local_44,(std::string *)&this->destinationRego);
   GameData::getShipWithRego(*(std::string *)(&local_44));
   local_5c = 0x484070;
   strUsingArgs((char *)&local_44);
