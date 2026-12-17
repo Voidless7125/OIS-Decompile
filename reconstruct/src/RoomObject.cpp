@@ -349,10 +349,10 @@ bool RoomObject::spawnPointCheck()
     local_2c[0] = (char *****)((uint)local_2c[0] & 0xffffff00);
     // [seh] local_8 = 0;
     if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-      pbVar15 = (std::string *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x174) + 0x80);
+      pbVar15 = (std::string *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x174) + 0x80);
     }
     else {
-      pbVar15 = (std::string *)(ShipData::currentlyBoardedShip + 0x238);
+      pbVar15 = (std::string *)((char *)ShipData::currentlyBoardedShip + 0x238);
     }
     ghidra::str::ctor(local_6c,&this->field_0x58);
     // [seh] local_8._0_1_ = 1;
@@ -368,10 +368,10 @@ LAB_0053a430:
       if (((byte *)pGVar8)[9] == (byte)0x0) {
         if (((byte *)pGVar8)[8] == (byte)0x0) {
           if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-            pbVar15 = (std::string *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x174) + 0x80);
+            pbVar15 = (std::string *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x174) + 0x80);
           }
           else {
-            pbVar15 = (std::string *)(ShipData::currentlyBoardedShip + 0x238);
+            pbVar15 = (std::string *)((char *)ShipData::currentlyBoardedShip + 0x238);
           }
           ghidra::str::ctor(local_6c,(std::string *)(pGVar8 + 0xf8));
           // [seh] local_8 = 3;
@@ -432,9 +432,9 @@ LAB_0053a256:
     // [seh] local_8 = 0xffffffff;
     uStack_60 = 0x53a272;
     bVar5 = ghidra::lib::_Traits_equal___x28_x29("playership_spawn_cabin",0x16,pcVar7,unaff_EDI);
-    if ((bVar5) && (*(int *)(g_gameData + 0x128) != 0)) {
+    if ((bVar5) && (*(int *)((char *)g_gameData + 0x128) != 0)) {
       local_6c[0] = (std::string)0x0;
-      if (*(int *)(*(int *)(g_gameData + 0x128) + 4) == 1) {
+      if (*(int *)(*(int *)((char *)g_gameData + 0x128) + 4) == 1) {
         uVar17 = 0xd;
         pcVar16 = "malepassenger";
       }
@@ -449,8 +449,8 @@ LAB_0053a256:
     }
     if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
       bVar5 = false;
-      if (*(int *)(ShipData::currentlyBoardedShip + 0x254) != 0) {
-        bVar5 = *(int *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0x158) == 1;
+      if (*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) != 0) {
+        bVar5 = *(int *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) + 0x158) == 1;
       }
       if (bVar5) {
         ghidra::str::ctor
@@ -458,8 +458,8 @@ LAB_0053a256:
         uVar17 = local_18;
         pppppcVar4 = local_2c[0];
         local_38 = 0;
-        iVar2 = *(int *)(ShipData::currentlyBoardedShip + 0x3ec);
-        iVar13 = *(int *)(ShipData::currentlyBoardedShip + 0x3f0) - iVar2;
+        iVar2 = *(int *)((char *)ShipData::currentlyBoardedShip + 0x3ec);
+        iVar13 = *(int *)((char *)ShipData::currentlyBoardedShip + 0x3f0) - iVar2;
         iVar3 = iVar13 >> 0x1f;
         if (iVar13 / 0x1c + iVar3 != iVar3) {
           do {
@@ -489,8 +489,8 @@ LAB_0053a256:
             }
             local_38 = local_38 + 1;
           } while (local_38 <
-                   (uint)((*(int *)(ShipData::currentlyBoardedShip + 0x3f0) -
-                          *(int *)(ShipData::currentlyBoardedShip + 0x3ec)) / 0x1c));
+                   (uint)((*(int *)((char *)ShipData::currentlyBoardedShip + 0x3f0) -
+                          *(int *)((char *)ShipData::currentlyBoardedShip + 0x3ec)) / 0x1c));
         }
         if (0xf < local_18) {
           pnVar14 = (nothrow_t *)(local_18 + 1);
@@ -2072,7 +2072,7 @@ void RoomObject::recheckValidScreens()
       local_7c = 0;
       local_8c[0] = (std::string)0x0;
       ghidra::str::assign(local_8c,"",0);
-      local_60 = ghidra::lib::_Func_class__operator_x28_x29(local_3c,*(undefined4 *)(g_gameData + 0xd0),0);
+      local_60 = ghidra::lib::_Func_class__operator_x28_x29(local_3c,*(undefined4 *)((char *)g_gameData + 0xd0),0);
     }
     // [seh] local_8 = 0xffffffff;
     ((ScreenData *)&local_64)->~ScreenData();
@@ -2337,13 +2337,13 @@ LAB_0053d049:
     uStack_6c = 0x53d0c7;
     operator_delete(pvVar10,pnVar9);
   }
-  if ((((bVar4) && (piVar1 = *(int **)(g_gameData + 0x128), piVar1 != (int *)0x0)) && (*piVar1 != 0)
+  if ((((bVar4) && (piVar1 = *(int **)((char *)g_gameData + 0x128), piVar1 != (int *)0x0)) && (*piVar1 != 0)
       ) && (((char)piVar1[0x24] == '\0' && (-1 < *(int *)(*piVar1 + 0x5c))))) {
     local_78[0] = (std::string)0x0;
     ghidra::str::assign(local_78,"passenger",9);
     // [seh] local_8 = 2;
     uVar12 = 0;
-    uVar11 = *(undefined4 *)(**(int **)(g_gameData + 0x128) + 0x5c);
+    uVar11 = *(undefined4 *)(**(int **)((char *)g_gameData + 0x128) + 0x5c);
     pCVar7 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
     (pCVar7)->getConversation(*(std::string *)(local_78), uVar11, uVar12);
@@ -2637,7 +2637,7 @@ void RoomObject::movePosition()
     if (SVar8 != 0) {
       pSVar3 = ShipData::currentlyBoardedShip;
       if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-        pSVar3 = *(Ship **)(g_gameData + 0xd0);
+        pSVar3 = *(Ship **)((char *)g_gameData + 0xd0);
       }
       iVar9 = -1;
       pSVar2 = ghidra::any_singleton();
@@ -2650,7 +2650,7 @@ void RoomObject::movePosition()
     if (SVar8 != 0) {
       pSVar3 = ShipData::currentlyBoardedShip;
       if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-        pSVar3 = *(Ship **)(g_gameData + 0xd0);
+        pSVar3 = *(Ship **)((char *)g_gameData + 0xd0);
       }
       iVar9 = -1;
       pSVar2 = ghidra::any_singleton();
@@ -2665,7 +2665,7 @@ void RoomObject::movePosition()
   this->isOpen = RVar6;
   pGVar1 = g_gameData;
   if (this->airlockSide == 1) {
-    *(byte *)(*(int *)(g_gameData + 0xd0) + 0x280) = (byte)RVar6 ^ 1;
+    *(byte *)(*(int *)((char *)g_gameData + 0xd0) + 0x280) = (byte)RVar6 ^ 1;
     iVar9 = *(int *)((char *)pGVar1 + 0xd0);
     piVar5 = (int *)(iVar9 + 8);
     if (0xf < *(uint *)(iVar9 + 0x1c)) {
@@ -2679,7 +2679,7 @@ void RoomObject::movePosition()
   }
   else {
     if (this->airlockSide != 2) goto LAB_0053d9b6;
-    *(byte *)(*(int *)(g_gameData + 0xd0) + 0x281) = (byte)RVar6 ^ 1;
+    *(byte *)(*(int *)((char *)g_gameData + 0xd0) + 0x281) = (byte)RVar6 ^ 1;
     iVar9 = *(int *)((char *)pGVar1 + 0xd0);
     piVar5 = (int *)(iVar9 + 8);
     if (0xf < *(uint *)(iVar9 + 0x1c)) {
@@ -2780,7 +2780,7 @@ void RoomObject::recheckTabs()
           ghidra::str::assign(local_34,"",0);
           bVar1 = ghidra::lib::_Func_class__operator_x28_x29
                             ((ghidra::func_class *)((*(int *)&this->screenDataBegin) + 0x28 + iVar3),
-                             *(undefined4 *)(g_gameData + 0xd0),0);
+                             *(undefined4 *)((char *)g_gameData + 0xd0),0);
           if (bVar1 != (bool)*(char *)(iVar3 + 4 + (*(int *)&this->screenDataBegin))) {
             *(bool *)(iVar3 + 4 + (*(int *)&this->screenDataBegin)) = bVar1;
           }

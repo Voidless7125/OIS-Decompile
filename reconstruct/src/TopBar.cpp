@@ -10,7 +10,7 @@ TopBar::TopBar(bool param_1, bool param_2)
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
-  GameData GVar2;
+  byte GVar2;
   uint uVar3;
   Node *this_00;
   bool bVar4;
@@ -30,7 +30,7 @@ TopBar::TopBar(bool param_1, bool param_2)
     *(byte *)&GVar2 = 84;
   }
   else {
-    GVar2 = g_gameData[0xd4];
+    GVar2 = ((byte *)g_gameData)[0xd4];
   }
   *this = (TopBar)GVar2;
   this->singleLabelMode = (TopBar)param_2;
@@ -326,7 +326,7 @@ void TopBar::resetTabs(int param_1)
               bVar2 = ghidra::lib::_Func_class__operator_x28_x29
                                 ((ghidra::func_class *)
                                  (*(int *)((*(int *)&this->roomObject) + 0x394) + 0x28 + iVar4),
-                                 *(undefined4 *)(g_gameData + 0xd0),0);
+                                 *(undefined4 *)((char *)g_gameData + 0xd0),0);
               if (!bVar2) goto LAB_005627e1;
             }
             if (*(char *)(iVar4 + 5 + *(int *)((*(int *)&this->roomObject) + 0x394)) == '\0') {
@@ -468,8 +468,8 @@ void TopBar::runLogic(float param_1)
   }
   fVar6 = in_XMM1_Da;
   if ((*(int *)&this->roomObject) != 0) {
-    if (((*(int *)(g_gameData + 0xd0) == 0) ||
-        (iVar2 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x224), iVar2 == 0)) ||
+    if (((*(int *)((char *)g_gameData + 0xd0) == 0) ||
+        (iVar2 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x224), iVar2 == 0)) ||
        (iVar2 = *(int *)(iVar2 + 0x10), iVar2 == 0)) {
 LAB_005628ac:
       bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)unaff_EDI,(uint)unaff_ESI);
@@ -489,7 +489,7 @@ LAB_005628ac:
   }
 LAB_005628ea:
   if (((byte *)g_gameLogic)[0x73] == (byte)0x0) {
-    iVar2 = (int)(float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)];
+    iVar2 = (int)(float)(&timeCompressionScales)[*(int *)((char *)g_gameLogic + 100)];
   }
   else {
     iVar2 = -1;
@@ -904,7 +904,7 @@ LAB_005635ea:
       }
     }
   }
-  else if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 2) {
+  else if (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 2) {
     strUsingArgs((char *)local_2c);
     // [seh] local_8 = 0xf;
     strUsingArgs((char *)local_104);
@@ -953,9 +953,9 @@ LAB_005635ea:
     }
   }
   if ((((byte *)g_gameLogic)[0x73] != (byte)0x0) ||
-     ((0 < *(int *)(g_gameLogic + 100) &&
-      (((float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] == 2.0 ||
-       ((float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] == 4.0)))))) {
+     ((0 < *(int *)((char *)g_gameLogic + 100) &&
+      (((float)(&timeCompressionScales)[*(int *)((char *)g_gameLogic + 100)] == 2.0 ||
+       ((float)(&timeCompressionScales)[*(int *)((char *)g_gameLogic + 100)] == 4.0)))))) {
     strUsingArgs((char *)&stack0xfffffea4);
     pSVar6 = loadSprite(*(std::string *)(&stack0xfffffea4));
     local_108 = pSVar6;

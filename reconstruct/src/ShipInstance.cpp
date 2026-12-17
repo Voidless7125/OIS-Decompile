@@ -149,8 +149,8 @@ bool ShipInstance::readyToSpawn()
   int iStack_c;
   
   pCVar7 = (CargoHold *)0x0;
-  if ((*(int *)(g_gameData + 0xd0) != 0) &&
-     (pCVar1 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8), pCVar1 != (CargoHold *)0x0)) {
+  if ((*(int *)((char *)g_gameData + 0xd0) != 0) &&
+     (pCVar1 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8), pCVar1 != (CargoHold *)0x0)) {
     pCVar7 = pCVar1;
   }
   uVar8 = 0;
@@ -159,7 +159,7 @@ bool ShipInstance::readyToSpawn()
     do {
       uStack_38 = 0x4ca53f;
       bVar3 = (*(Requirement **)(iVar6 + uVar8 * 4))->checkReq(pCVar7,
-                         *(BankAccount **)(g_gameData + 0x124));
+                         *(BankAccount **)((char *)g_gameData + 0x124));
       if (!bVar3) {
         return false;
       }
@@ -171,25 +171,25 @@ bool ShipInstance::readyToSpawn()
   if ((((iVar6 != 0) || (this->spawnDate.month != 0)) || (this->spawnDate.day != 0)) ||
      (((this->spawnDate.hour != 0 || (this->spawnDate.minute != 0)) ||
       ((*(float *)&this->spawnDate.field_0x00) != 0.0)))) {
-    iStack_c = (int)((ulonglong)*(undefined8 *)(g_gameLogic + 0x18c) >> 0x20);
+    iStack_c = (int)((ulonglong)*(undefined8 *)((char *)g_gameLogic + 0x18c) >> 0x20);
     if (iVar6 <= iStack_c) {
       if (iVar6 < iStack_c) {
         return false;
       }
-      local_10 = (int)*(undefined8 *)(g_gameLogic + 0x18c);
+      local_10 = (int)*(undefined8 *)((char *)g_gameLogic + 0x18c);
       if (this->spawnDate.month <= local_10) {
         if (this->spawnDate.month < local_10) {
           return false;
         }
-        if (this->spawnDate.day <= *(int *)(g_gameLogic + 0x188)) {
-          if (this->spawnDate.day < *(int *)(g_gameLogic + 0x188)) {
+        if (this->spawnDate.day <= *(int *)((char *)g_gameLogic + 0x188)) {
+          if (this->spawnDate.day < *(int *)((char *)g_gameLogic + 0x188)) {
             return false;
           }
-          if (this->spawnDate.hour <= *(int *)(g_gameLogic + 0x184)) {
-            if (this->spawnDate.hour < *(int *)(g_gameLogic + 0x184)) {
+          if (this->spawnDate.hour <= *(int *)((char *)g_gameLogic + 0x184)) {
+            if (this->spawnDate.hour < *(int *)((char *)g_gameLogic + 0x184)) {
               return false;
             }
-            if (this->spawnDate.minute <= *(int *)(g_gameLogic + 0x180)) {
+            if (this->spawnDate.minute <= *(int *)((char *)g_gameLogic + 0x180)) {
               return false;
             }
           }

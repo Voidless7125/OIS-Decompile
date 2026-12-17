@@ -583,7 +583,7 @@ bool ShipData::checkValidTravelTargetSelected(Ship * hg_pdb_p0, int hg_pdb_p1, s
   // [seh] local_8 = 0;
   uStack_7 = 0;
   if (param_1 == 0) goto LAB_004cbcac;
-  if ((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
+  if ((*(int *)((char *)g_gameData + 0xcc) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) {
     local_58 = (undefined4 *******)((uint)local_58 & 0xffffff00);
     ghidra::str::assign((std::string *)&local_58,"only_plot_to_beacons",0x14);
     // [seh] local_8 = 1;
@@ -1007,7 +1007,7 @@ bool ShipData::checkNotDockedOrMultiplayerOrTutorial(Ship * param_1, undefined4 
   uint in_stack_00000020;
   
   if (((param_1 == 0) || (((byte *)g_gameLogic)[0x71] != (byte)0x0)) ||
-     ((*(int *)(g_gameData + 0xcc) != 0 && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)))) {
+     ((*(int *)((char *)g_gameData + 0xcc) != 0 && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)))) {
     bVar3 = false;
   }
   else {
@@ -2619,7 +2619,7 @@ bool ShipData::checkCanRepairHullAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::s
         this_ = extraout_ECX_00;
       }
       iVar2 = (this_)->getRepairPoints(param_1);
-      if ((0 < iVar2 * 5) && (iVar2 * 5 <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))) {
+      if ((0 < iVar2 * 5) && (iVar2 * 5 <= *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c))) {
         bVar1 = true;
         goto LAB_004cda13;
       }
@@ -2679,7 +2679,7 @@ bool ShipData::checkCannotRepairHullAtDepot(Ship * param_1, undefined4 param_2, 
         this_ = extraout_ECX_00;
       }
       iVar2 = (this_)->getRepairPoints(param_1);
-      if ((iVar2 * 5 == 0) || (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < iVar2 * 5)) {
+      if ((iVar2 * 5 == 0) || (*(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < iVar2 * 5)) {
         bVar1 = true;
         goto LAB_004cdb03;
       }
@@ -2739,7 +2739,7 @@ bool ShipData::checkCanRepairModulesAtDepot(Ship * param_1, undefined4 param_2, 
         this_ = extraout_ECX_00;
       }
       iVar2 = (this_)->moduleRepairCost(param_1);
-      if ((0 < iVar2) && (iVar2 <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))) {
+      if ((0 < iVar2) && (iVar2 <= *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c))) {
         bVar1 = true;
         goto LAB_004cdbf1;
       }
@@ -2799,7 +2799,7 @@ bool ShipData::checkCannotRepairModulesAtDepot(Ship * param_1, undefined4 param_
         this_ = extraout_ECX_00;
       }
       iVar2 = (this_)->moduleRepairCost(param_1);
-      if ((iVar2 == 0) || (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < iVar2)) {
+      if ((iVar2 == 0) || (*(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < iVar2)) {
         bVar1 = true;
         goto LAB_004cdce1;
       }
@@ -2888,7 +2888,7 @@ bool ShipData::checkCanRearmAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string
           uStack_44 = 0x4cde2a;
           operator_delete(pvVar3,pnVar5);
         }
-        bVar1 = 0x4f < *(int *)(*(int *)(g_gameData + 0x124) + 0x1c);
+        bVar1 = 0x4f < *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c);
         goto LAB_004cde43;
       }
     }
@@ -2974,7 +2974,7 @@ bool ShipData::checkCannotRearmAtDepot(Ship * param_1, undefined4 param_2, void 
           uStack_44 = 0x4cdf8e;
           operator_delete(pvVar3,pnVar5);
         }
-        bVar1 = *(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < 0x50;
+        bVar1 = *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < 0x50;
       }
       else {
         bVar1 = true;
@@ -3031,7 +3031,7 @@ bool ShipData::checkCanBuyCMAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string
     if (((bVar2) && (iVar1 = *(int *)(param_1->field_0x40 + 8), iVar1 != 0)) &&
        ((float)*(int *)(iVar1 + 0x68) < *(float *)(*(int *)(iVar1 + 8) + 0x104))) {
       ghidra::any_singleton();
-      bVar2 = 0x18 < *(int *)(*(int *)(g_gameData + 0x124) + 0x1c);
+      bVar2 = 0x18 < *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c);
       goto LAB_004ce08d;
     }
   }
@@ -3087,7 +3087,7 @@ bool ShipData::checkCannotBuyCMAtDepot(Ship * param_1, undefined4 param_2, void 
       }
       else {
         ghidra::any_singleton();
-        bVar2 = *(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < 0x19;
+        bVar2 = *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < 0x19;
       }
       goto LAB_004ce181;
     }
@@ -3235,7 +3235,7 @@ bool ShipData::checkHasUndockingPermission(Ship * param_1, undefined4 param_2, v
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if (param_1 != (Ship *)0x0) {
-    if ((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
+    if ((*(int *)((char *)g_gameData + 0xcc) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) {
       local_38[0] = (std::string)0x0;
       ghidra::str::assign(local_38,"ready_to_disembark_station",0x1a);
       // [seh] local_8._0_1_ = 1;
@@ -3246,7 +3246,7 @@ bool ShipData::checkHasUndockingPermission(Ship * param_1, undefined4 param_2, v
     }
     if (((((((byte *)g_gameLogic)[0x11d] != (byte)0x0) ||
           (*(char *)((*(int *)&param_1->shipClass) + 0xe0) == '\0')) ||
-         (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) &&
+         (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) &&
         ((this_loc = (*(SpaceStation **)&param_1->dockTarget), this_loc != (SpaceStation *)0x0 &&
          (((iVar1 = *(int *)(*(int *)((char *)this_loc + 0x254) + 0x158), iVar1 == 1 || (iVar1 == 2)) ||
           (iVar1 == 3)))))) &&
@@ -3293,7 +3293,7 @@ bool ShipData::checkNeedsUndockingPermission(Ship * hg_pdb_p0, int hg_pdb_p1, st
   if (((param_1 != (Ship *)0x0) &&
       (((((byte *)g_gameLogic)[0x11d] != (byte)0x0 ||
         (*(char *)((*(int *)&param_1->shipClass) + 0xe0) == '\0')) ||
-       (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)))) &&
+       (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)))) &&
      ((this_loc = (*(SpaceStation **)&param_1->dockTarget), this_loc != (SpaceStation *)0x0 &&
       (((iVar1 = *(int *)(*(int *)((char *)this_loc + 0x254) + 0x158), iVar1 == 1 || (iVar1 == 2)) ||
        (iVar1 == 3)))))) {
@@ -3536,7 +3536,7 @@ bool ShipData::checkCanUndock(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pd
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if (param_1 != (Ship *)0x0) {
-    if ((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
+    if ((*(int *)((char *)g_gameData + 0xcc) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) {
       local_38[0] = (std::string)0x0;
       ghidra::str::assign(local_38,"ready_to_disembark_station",0x1a);
       // [seh] local_8._0_1_ = 1;
@@ -3600,7 +3600,7 @@ bool ShipData::checkDockedButCannotUndock(Ship * param_1, undefined4 param_2, vo
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if (param_1 != 0) {
-    if ((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
+    if ((*(int *)((char *)g_gameData + 0xcc) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) {
       local_34[0] = (std::string)0x0;
       ghidra::str::assign(local_34,"ready_to_disembark_station",0x1a);
       // [seh] local_8._0_1_ = 1;
@@ -3683,7 +3683,7 @@ bool ShipData::checkSelectedNavObjectCanCommunicate(Ship * param_1, undefined4 p
   uint in_stack_00000020;
   
   if ((((param_1 == 0) ||
-       (((*(int *)(g_gameData + 0xcc) != 0 && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
+       (((*(int *)((char *)g_gameData + 0xcc) != 0 && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1))
         || (((byte *)g_gameLogic)[0x72] == (byte)0x0)))) ||
       ((iVar1 = param_1->field_0x19c, iVar1 == 0 || (*(int *)(iVar1 + 0x130) == 0)))) ||
      ((*(char *)(*(int *)(*(int *)(iVar1 + 0x130) + 0x40) + 0x34) == '\0' &&
@@ -3763,7 +3763,7 @@ bool ShipData::checkOwesMoneyToDockedStationAndCanPay(Ship * param_1, undefined4
           ((iVar1 == 2 || (iVar1 == 3)))))) &&
      ((*(int *)((char *)this_loc + 0x390) != 0 && (0 < (int)*(float *)(*(int *)((char *)this_loc + 0x390) + 0xd0))))) {
     iVar1 = (this_loc)->getCurrentAmountOwed();
-    if (iVar1 <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c)) {
+    if (iVar1 <= *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c)) {
       bVar4 = true;
       goto LAB_004cebf2;
     }
@@ -3803,7 +3803,7 @@ bool ShipData::checkOwesMoneyToDockedStationAndCannotPay(Ship * param_1, undefin
           ((iVar1 == 2 || (iVar1 == 3)))))) &&
      ((*(int *)((char *)this_loc + 0x390) != 0 && (0 < (int)*(float *)(*(int *)((char *)this_loc + 0x390) + 0xd0))))) {
     iVar1 = (this_loc)->getCurrentAmountOwed();
-    if (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < iVar1) {
+    if (*(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < iVar1) {
       bVar4 = true;
       goto LAB_004cec92;
     }
@@ -3898,8 +3898,8 @@ bool ShipData::checkCanJumpInTutorial(Ship * hg_pdb_p0, int hg_pdb_p1, std::stri
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (((param_1 != 0) && (*(int *)(g_gameData + 0xcc) != 0)) &&
-     (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
+  if (((param_1 != 0) && (*(int *)((char *)g_gameData + 0xcc) != 0)) &&
+     (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) {
     local_34[0] = (std::string)0x0;
     ghidra::str::assign(local_34,"ready_to_jump_in_tutorial",0x19);
     // [seh] local_8._0_1_ = 1;
@@ -3951,8 +3951,8 @@ bool ShipData::checkCanDetectCassandraInTutorial(int param_1, undefined4 param_2
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (((param_1 != 0) && (*(int *)(g_gameData + 0xcc) != 0)) &&
-     (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
+  if (((param_1 != 0) && (*(int *)((char *)g_gameData + 0xcc) != 0)) &&
+     (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) {
     local_30[0] = (std::string)0x0;
     ghidra::str::assign(local_30,"tutorial_jumped",0xf);
     // [seh] local_8._0_1_ = 1;
@@ -4097,7 +4097,7 @@ bool ShipData::checkAutoPilotEngaged(Ship * hg_pdb_p0, int hg_pdb_p1, std::strin
   uint in_stack_00000020;
   
   if ((param_1 == 0) ||
-     ((*(int *)(g_gameData + 0xcc) != 0 && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)))) {
+     ((*(int *)((char *)g_gameData + 0xcc) != 0 && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)))) {
     bVar3 = false;
   }
   else {
@@ -4296,7 +4296,7 @@ bool ShipData::checkCanRotate(Ship * param_1, undefined4 param_2, void * param_3
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if ((param_1 != 0) &&
-     (((*(int *)(g_gameData + 0xcc) == 0 || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)) &&
+     (((*(int *)((char *)g_gameData + 0xcc) == 0 || (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 1)) &&
       (piVar1 = *(int **)(param_1->field_0x40 + 0x18), piVar1 != (int *)0x0)))) {
     // [cookie] cVar2 = (**(code **)(*piVar1 + 0x10))(0,___security_cookie ^ (uint)&stack0xfffffffc);
     if (((cVar2 != '\0') && (PresentationData::m_selectedHeading != -1.0)) &&
@@ -11044,7 +11044,7 @@ bool ShipData::checkCommerceTermCannotPurchaseLicense(int param_1, undefined4 pa
       iVar4 = 0;
 LAB_004d54e0:
       if ((*(char *)(iVar4 + 0xe0) != '\0') ||
-         (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < *(int *)(iVar4 + 0xcc))) {
+         (*(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < *(int *)(iVar4 + 0xcc))) {
         bVar8 = true;
         goto LAB_004d550a;
       }
@@ -11298,8 +11298,8 @@ bool ShipData::checkCommerceTermCannotDeliverContract(int param_1, undefined4 pa
     if ((((*(int *)((char *)ghidra::Singleton<void>::instance + 0xcc) == 3) &&
          (999 < *(int *)((char *)ghidra::Singleton<void>::instance + 0xd4))) &&
         (uVar1 = *(int *)((char *)ghidra::Singleton<void>::instance + 0xd4) - 1000, -1 < (int)uVar1)) &&
-       (uVar1 < (uint)(*(int *)(g_gameData + 0x140) - *(int *)(g_gameData + 0x13c) >> 2))) {
-      iVar2 = *(int *)(*(int *)(g_gameData + 0x13c) + uVar1 * 4);
+       (uVar1 < (uint)(*(int *)((char *)g_gameData + 0x140) - *(int *)((char *)g_gameData + 0x13c) >> 2))) {
+      iVar2 = *(int *)(*(int *)((char *)g_gameData + 0x13c) + uVar1 * 4);
       bVar3 = std::operator!=<>(pbVar4,unaff_ESI);
       if (bVar3) {
         bVar3 = true;
@@ -11311,7 +11311,7 @@ bool ShipData::checkCommerceTermCannotDeliverContract(int param_1, undefined4 pa
           bVar3 = 0 < *(int *)(*(int *)(iVar2 + 0x58) + 0x1c);
         }
         else {
-          iVar6 = (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar5);
+          iVar6 = (*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8))->amountHeld(*(int *)pGVar5);
           bVar3 = iVar6 < *(int *)(*(int *)(iVar2 + 0x58) + 0x1c);
         }
       }
@@ -11422,7 +11422,7 @@ bool ShipData::checkCommerceTermCannotTakeContract(int param_1, undefined4 param
       else if (*(int *)((char *)ghidra::Singleton<void>::instance + 0xd4) < 1000) {
         bVar2 = (ghidra::Singleton<void>::instance)->canTakeCurrentContract();
         if (bVar2) {
-          iVar1 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398);
+          iVar1 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x178) + 0x398);
           bVar2 = (uint)(*(int *)(iVar1 + 0x98) - *(int *)(iVar1 + 0x94) >> 2) <=
                   *(uint *)((char *)pTVar3 + 0xd4);
         }
@@ -11490,7 +11490,7 @@ bool ShipData::checkCommerceTermCanTakePassenger(int param_1, undefined4 param_2
       if (*(int *)((char *)ghidra::Singleton<void>::instance + 0xd8) == -1) {
         bVar1 = false;
       }
-      else if (*(char *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0xe0) == '\0') {
+      else if (*(char *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x254) + 0xe0) == '\0') {
         bVar1 = (in_ECX)->hasPassenger();
         bVar1 = !bVar1;
       }
@@ -11554,7 +11554,7 @@ bool ShipData::checkCommerceTermCannotTakePassenger(int param_1, undefined4 para
       if (*(int *)((char *)ghidra::Singleton<void>::instance + 0xd8) == -1) {
         bVar1 = false;
       }
-      else if (*(char *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0xe0) == '\0') {
+      else if (*(char *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x254) + 0xe0) == '\0') {
         bVar1 = (in_ECX)->hasPassenger();
       }
       else {
@@ -11921,12 +11921,12 @@ bool ShipData::checkCommerceTermRepaymentInvalid(int param_1, undefined4 param_2
       }
       else {
         if ((*(int *)((char *)ghidra::Singleton<void>::instance + 0xe0) != 0) &&
-           (*(int *)((char *)ghidra::Singleton<void>::instance + 0xe0) <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))
+           (*(int *)((char *)ghidra::Singleton<void>::instance + 0xe0) <= *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c))
            ) {
           iVar6 = *(int *)((char *)ghidra::Singleton<void>::instance + 0xdc);
           this_ = ghidra::any_singleton();
           pFVar2 = (this_)->getFactionForNumber(iVar6);
-          if ((*(int *)((char *)pTVar1 + 0xe0) <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c)) &&
+          if ((*(int *)((char *)pTVar1 + 0xe0) <= *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c)) &&
              (*(int *)((char *)pTVar1 + 0xe0) <= (int)*(float *)((char *)pFVar2 + 0xd0))) {
             bVar5 = false;
             goto LAB_004d628c;
@@ -12135,7 +12135,7 @@ bool ShipData::checkMechanicCanRepair(int param_1, undefined4 param_2, void * pa
           ghidra::Singleton<void>::instance = operator_new(1);
           in_ECX = extraout_ECX_00;
         }
-        iVar2 = (in_ECX)->getRepairPoints(*(Ship **)(g_gameData + 0xd0));
+        iVar2 = (in_ECX)->getRepairPoints(*(Ship **)((char *)g_gameData + 0xd0));
         iVar2 = iVar2 * 5;
       }
       else {
@@ -12144,9 +12144,9 @@ bool ShipData::checkMechanicCanRepair(int param_1, undefined4 param_2, void * pa
           HVar3 = *(HullLocation *)((char *)pTVar1 + 0x110);
           in_ECX = extraout_ECX_01;
         }
-        iVar2 = (in_ECX)->hullRepairCost(*(Ship **)(g_gameData + 0xd0), HVar3);
+        iVar2 = (in_ECX)->hullRepairCost(*(Ship **)((char *)g_gameData + 0xd0), HVar3);
       }
-      if ((iVar2 != 0) && (iVar2 <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))) {
+      if ((iVar2 != 0) && (iVar2 <= *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c))) {
         bVar6 = true;
         goto LAB_004d65fc;
       }
@@ -12214,7 +12214,7 @@ bool ShipData::checkMechanicCannotRepair(int param_1, undefined4 param_2, void *
         ghidra::Singleton<void>::instance = operator_new(1);
         in_ECX = extraout_ECX_00;
       }
-      iVar2 = (in_ECX)->getRepairPoints(*(Ship **)(g_gameData + 0xd0));
+      iVar2 = (in_ECX)->getRepairPoints(*(Ship **)((char *)g_gameData + 0xd0));
       iVar2 = iVar2 * 5;
     }
     else {
@@ -12223,9 +12223,9 @@ bool ShipData::checkMechanicCannotRepair(int param_1, undefined4 param_2, void *
         HVar3 = *(HullLocation *)((char *)pTVar1 + 0x110);
         in_ECX = extraout_ECX_01;
       }
-      iVar2 = (in_ECX)->hullRepairCost(*(Ship **)(g_gameData + 0xd0), HVar3);
+      iVar2 = (in_ECX)->hullRepairCost(*(Ship **)((char *)g_gameData + 0xd0), HVar3);
     }
-    if ((iVar2 == 0) || (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < iVar2)) {
+    if ((iVar2 == 0) || (*(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < iVar2)) {
       bVar6 = true;
       goto LAB_004d674f;
     }
@@ -12277,9 +12277,9 @@ bool ShipData::checkMechanicCanBuyPod(Ship * hg_pdb_p0, int hg_pdb_p1, std::stri
     }
     if ((((*(int *)((char *)ghidra::Singleton<void>::instance + 0x10c) == 2) &&
          (*(int *)((char *)ghidra::Singleton<void>::instance + 0x114) != -1)) &&
-        (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0xc +
+        (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0xc +
                  *(int *)((char *)ghidra::Singleton<void>::instance + 0x114) * 4) == 0)) &&
-       (99 < *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))) {
+       (99 < *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c))) {
       bVar3 = true;
       goto LAB_004d6838;
     }
@@ -12329,9 +12329,9 @@ bool ShipData::checkMechanicCannotBuyPod(int param_1, undefined4 param_2, void *
     }
     if ((*(int *)((char *)ghidra::Singleton<void>::instance + 0x10c) == 2) &&
        (*(int *)((char *)ghidra::Singleton<void>::instance + 0x114) != -1)) {
-      if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0xc +
+      if (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0xc +
                   *(int *)((char *)ghidra::Singleton<void>::instance + 0x114) * 4) == 0) {
-        bVar3 = *(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < 100;
+        bVar3 = *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < 100;
       }
       else {
         bVar3 = true;
@@ -12386,7 +12386,7 @@ bool ShipData::checkMechanicCanSellPod(Ship * hg_pdb_p0, int hg_pdb_p1, std::str
     }
     if (((*(int *)((char *)ghidra::Singleton<void>::instance + 0x10c) == 2) &&
         (*(int *)((char *)ghidra::Singleton<void>::instance + 0x114) != -1)) &&
-       (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0xc +
+       (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0xc +
                 *(int *)((char *)ghidra::Singleton<void>::instance + 0x114) * 4) != 0)) {
       bVar3 = true;
       goto LAB_004d69fb;
@@ -12437,7 +12437,7 @@ bool ShipData::checkMechanicCannotSellPod(int param_1, undefined4 param_2, void 
     }
     if ((*(int *)((char *)ghidra::Singleton<void>::instance + 0x10c) == 2) &&
        (*(int *)((char *)ghidra::Singleton<void>::instance + 0x114) != -1)) {
-      bVar3 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0xc +
+      bVar3 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0xc +
                       *(int *)((char *)ghidra::Singleton<void>::instance + 0x114) * 4) == 0;
       goto LAB_004d6ada;
     }
@@ -12540,7 +12540,7 @@ bool ShipData::checkMechanicCannotUpgradePod(int param_1, GoodContainmentOption 
     if ((*(int *)((char *)ghidra::Singleton<void>::instance + 0x10c) == 2) &&
        (*(int *)((char *)ghidra::Singleton<void>::instance + 0x114) != -1)) {
       this_ = *(CargoPod **)
-              (*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0xc +
+              (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0xc +
               *(int *)((char *)ghidra::Singleton<void>::instance + 0x114) * 4);
       if (this_ == (CargoPod *)0x0) {
         bVar2 = true;
@@ -12662,12 +12662,12 @@ bool ShipData::checkMechanicCannotBuyModule(int param_1, undefined4 param_2, voi
       }
       else if (ghidra::Singleton<void>::instance[0x109] == (byte)0x0) {
         puVar1 = *(undefined4 **)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x398) + 0x58)
+                  (*(int *)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x178) + 0x398) + 0x58)
                   + *(int *)((char *)ghidra::Singleton<void>::instance + 0x118) * 4);
-        bVar2 = (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->canAddModule(
+        bVar2 = (*(SystemManager **)(*(int *)((char *)g_gameData + 0xd0) + 0x40))->canAddModule(
                            (ShipModule *)*puVar1);
         if (bVar2) {
-          bVar2 = *(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < (int)puVar1[1];
+          bVar2 = *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < (int)puVar1[1];
         }
         else {
           bVar2 = true;
@@ -12920,12 +12920,12 @@ bool ShipData::checkShipCannotBuy(int param_1, undefined4 param_2, void * param_
     }
     pTVar2 = (TradeEngine *)ghidra::Singleton<void>::instance;
     if (*(int *)((char *)ghidra::Singleton<void>::instance + 0xf8) != -1) {
-      iVar4 = *(int *)(*(int *)(*(Ship **)(g_gameData + 0xd0) + 0x178) + 0x398);
-      iVar3 = (*(Ship **)(g_gameData + 0xd0))->getValue();
+      iVar4 = *(int *)(*(int *)(*(Ship **)((char *)g_gameData + 0xd0) + 0x178) + 0x398);
+      iVar3 = (*(Ship **)((char *)g_gameData + 0xd0))->getValue();
       fVar1 = *(float *)(iVar4 + 0x48);
       iVar4 = (*(Ship **)(*(int *)(iVar4 + 0x3c) + *(int *)((char *)pTVar2 + 0xf8) * 4))->getValue();
       iVar4 = iVar4 - (int)(fVar1 * (float)iVar3);
-      if ((-1 < iVar4) && (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < iVar4)) {
+      if ((-1 < iVar4) && (*(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < iVar4)) {
         bVar7 = true;
         goto LAB_004d729d;
       }
@@ -13050,7 +13050,7 @@ bool ShipData::checkMechanicCannotBuyArmament(Ship * param_1, int param_2, void 
           ghidra::str::ctor(abStack_3c,(&PTR_s_m10_005dfacc)[param_2]);
           pWVar5 = GameData::getWeaponClassWithIdentifier(*(std::string *)(abStack_3c));
           if ((pWVar5 != (WeaponClass *)0x0) &&
-             (*(int *)(pWVar5 + 0x1a0) <= *(int *)(*(int *)(g_gameData + 0x124) + 0x1c))) {
+             (*(int *)(pWVar5 + 0x1a0) <= *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c))) {
             bVar8 = false;
             goto LAB_004d7509;
           }
@@ -13060,14 +13060,14 @@ LAB_004d7507:
       bVar8 = true;
       goto LAB_004d7509;
     }
-    piVar1 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 8);
+    piVar1 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 8);
     if (piVar1 != (int *)0x0) {
       cVar3 = (**(code **)(*piVar1 + 0x18))();
       if (cVar3 == '\0') {
-        iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 8);
+        iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 8);
         if ((float)*(int *)(iVar2 + 0x68) < *(float *)(*(int *)(iVar2 + 8) + 0x104)) {
           ghidra::any_singleton();
-          bVar8 = *(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < 0x19;
+          bVar8 = *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < 0x19;
           goto LAB_004d7509;
         }
         goto LAB_004d7507;
@@ -13517,8 +13517,8 @@ bool ShipData::checkShouldShowCargoScreen(Ship * param_1, undefined4 param_2, vo
     ghidra::str::assign(local_34,"",0);
     bVar1 = checkIsInFreeSpace(nullptr, 0, *(std::string *)(local_34));
     if ((bVar1) &&
-       ((*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 2 ||
-        (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 3)))) {
+       ((*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 2 ||
+        (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 3)))) {
       bVar1 = true;
       goto LAB_004d7c92;
     }
@@ -15088,9 +15088,9 @@ bool ShipData::checkMenuCanBeginGame(undefined4 param_1, undefined4 param_2, voi
     // [seh] local_8 = 0;
     bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
     if (bVar1) {
-      if (*(int *)(g_gameLogic + 0x74) != -1) {
+      if (*(int *)((char *)g_gameLogic + 0x74) != -1) {
         ghidra::any_singleton();
-        bVar1 = (this_loc)->saveExists(*(int *)(g_gameLogic + 0x74));
+        bVar1 = (this_loc)->saveExists(*(int *)((char *)g_gameLogic + 0x74));
         if (!bVar1) {
           bVar1 = true;
           goto LAB_004d9639;
@@ -15163,9 +15163,9 @@ bool ShipData::checkMenuCanBeginStory(undefined4 param_1, undefined4 param_2, vo
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
-    if ((bVar1) && (*(int *)(g_gameLogic + 0x74) != -1)) {
+    if ((bVar1) && (*(int *)((char *)g_gameLogic + 0x74) != -1)) {
       ghidra::any_singleton();
-      bVar1 = (this_loc)->saveExists(*(int *)(g_gameLogic + 0x74));
+      bVar1 = (this_loc)->saveExists(*(int *)((char *)g_gameLogic + 0x74));
       if (!bVar1) {
         bVar1 = true;
         goto LAB_004d9760;
@@ -15218,9 +15218,9 @@ bool ShipData::checkMenuCanDeleteSave(undefined4 param_1, undefined4 param_2, vo
   uStack_28 = 0x4d9807;
   // [cookie] bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EBX)
   ;
-  if ((!bVar1) && (*(int *)(g_gameLogic + 0x74) != -1)) {
+  if ((!bVar1) && (*(int *)((char *)g_gameLogic + 0x74) != -1)) {
     ghidra::any_singleton();
-    bVar1 = (this_loc)->saveExists(*(int *)(g_gameLogic + 0x74));
+    bVar1 = (this_loc)->saveExists(*(int *)((char *)g_gameLogic + 0x74));
     if ((bVar1) && (((byte *)g_gameLogic)[0x1c4] == (byte)0x0)) {
       local_34[0] = (std::string)0x0;
       ghidra::str::assign(local_34,"starting_new_game",0x11);
@@ -15275,9 +15275,9 @@ bool ShipData::checkMenuCanConfirmDelete(undefined4 param_1, undefined4 param_2,
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (*(int *)(g_gameLogic + 0x74) != -1) {
+  if (*(int *)((char *)g_gameLogic + 0x74) != -1) {
     ghidra::any_singleton();
-    bVar1 = (this_loc)->saveExists(*(int *)(g_gameLogic + 0x74));
+    bVar1 = (this_loc)->saveExists(*(int *)((char *)g_gameLogic + 0x74));
     if ((bVar1) && (((byte *)g_gameLogic)[0x1c4] != (byte)0x0)) {
       local_34[0] = (std::string)0x0;
       ghidra::str::assign(local_34,"starting_new_game",0x11);
@@ -15745,7 +15745,7 @@ bool ShipData::checkCanSendChatMessage(Ship * hg_pdb_p0, int hg_pdb_p1, std::str
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
-  if ((bVar1) && (*(int *)(g_gameData + 0x200) != 0)) {
+  if ((bVar1) && (*(int *)((char *)g_gameData + 0x200) != 0)) {
     bVar1 = true;
   }
   else {
@@ -15795,7 +15795,7 @@ bool ShipData::checkCannotSendChatMessage(undefined4 param_1, undefined4 param_2
   pFVar2 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   bVar1 = (pFVar2)->flagSet(*(std::string *)(local_34));
-  if ((bVar1) && (*(int *)(g_gameData + 0x200) == 0)) {
+  if ((bVar1) && (*(int *)((char *)g_gameData + 0x200) == 0)) {
     bVar1 = true;
   }
   else {

@@ -67,7 +67,7 @@ bool UI_SensorSelect::renderDesiredText()
   // [seh] local_8 = 0;
   uStack_7 = 0;
   this->selectedIndex = 0xffffffff;
-  uVar11 = *(uint *)(g_gameData + 0xd0);
+  uVar11 = *(uint *)((char *)g_gameData + 0xd0);
   local_80 = this;
   local_70 = uVar11;
   local_14 = pcVar4;

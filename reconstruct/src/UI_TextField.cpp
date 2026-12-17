@@ -90,7 +90,7 @@ UI_TextField::UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * p
   ((Node *)this)->setContentSize(*pSVar3);
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     local_34 = *(undefined4 *)((char *)this + 1000);
-    local_38 = *(undefined4 *)(g_gameData + 0xd0);
+    local_38 = *(undefined4 *)((char *)g_gameData + 0xd0);
     if (*(int **)((char *)this + 0x3e4) == (int *)0x0) {
                     // WARNING: Subroutine does not return
       std::_Xbad_function_call();
@@ -307,7 +307,7 @@ void UI_TextField::render()
   this->field_0x42c =
        (int)(*(int *)((char *)this + 0x2a4) + -4 + (*(int *)((char *)this + 0x2a4) + -4 >> 0x1f & 7U)) >> 3;
   local_50 = *(uint *)((char *)this + 1000);
-  local_48 = *(undefined4 *)(g_gameData + 0xd0);
+  local_48 = *(undefined4 *)((char *)g_gameData + 0xd0);
   if (*(int **)((char *)this + 0x3e4) == (int *)0x0) {
                     // WARNING: Subroutine does not return
     std::_Xbad_function_call();
@@ -609,7 +609,7 @@ void UI_TextField::specialDataCheckFunction(float param_1)
   local_18 = pcVar2;
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     local_34 = *(undefined4 *)((char *)this + 1000);
-    local_38 = *(undefined4 *)(g_gameData + 0xd0);
+    local_38 = *(undefined4 *)((char *)g_gameData + 0xd0);
     if (*(int **)((char *)this + 0x3e4) == (int *)0x0) {
                     // WARNING: Subroutine does not return
       std::_Xbad_function_call();
@@ -772,7 +772,7 @@ void UI_TextField::resetButtonsValid()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  local_30 = *(undefined4 *)(g_gameData + 0xd0);
+  local_30 = *(undefined4 *)((char *)g_gameData + 0xd0);
   if (*(int **)((char *)this + 0x3e4) == (int *)0x0) {
                     // WARNING: Subroutine does not return
     std::_Xbad_function_call();

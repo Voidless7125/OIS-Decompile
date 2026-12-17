@@ -860,7 +860,7 @@ void ShipTextData::getEngComponentData(Ship * param_1, Ship * param_2)
   if (uVar13 == 0xffffffff) {
     ghidra::str::assign((std::string *)&local_5c,"",0);
 LAB_004edffb:
-    if ((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)) {
+    if ((*(int *)((char *)g_gameData + 0xcc) == 0) || (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 1)) {
       pcVar10 = "`&Comp.: `7empty\n";
       uVar4 = 0x11;
     }
@@ -903,8 +903,8 @@ LAB_004edffb:
     else {
       uVar13 = uVar13 - 100;
       if (((int)uVar13 < 0) ||
-         (iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44),
-         (uint)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x48) - iVar2 >> 2) <=
+         (iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x44),
+         (uint)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x48) - iVar2 >> 2) <=
          uVar13)) {
         pfVar14 = (float *)0x0;
         ghidra::str::assign((std::string *)&local_5c,"`&Slot : `7n/a\n",0xf);
@@ -1388,8 +1388,8 @@ void ShipTextData::getComponentInfo(Ship * param_1, Ship * param_2)
     local_18 = 0xf;
     local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
     if (((-1 < (int)uVar11) &&
-        (iVar1 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44),
-        uVar11 < (uint)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x48) - iVar1 >> 2)
+        (iVar1 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x44),
+        uVar11 < (uint)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x48) - iVar1 >> 2)
         )) && (pfVar2 = *(float **)(iVar1 + uVar11 * 4), pfVar2 != (float *)0x0)) {
       fVar3 = pfVar2[1];
       piVar6 = (int *)((int)fVar3 + 0x38);
@@ -1616,7 +1616,7 @@ Ship * ShipTextData::getJmpDestination(Ship * param_1, Ship * param_2)
     ghidra::str::assign((std::string *)param_1,"`2Dst: `8none",0xd);
     return param_1;
   }
-  for (puVar3 = *(undefined4 **)(g_gameData + 0x3c); puVar3 != *(undefined4 **)(g_gameData + 0x40);
+  for (puVar3 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar3 != *(undefined4 **)((char *)g_gameData + 0x40);
       puVar3 = puVar3 + 1) {
     piVar1 = (int *)*puVar3;
     if (*piVar1 == param_2->field_0x50) goto LAB_004eedcf;
@@ -5144,8 +5144,8 @@ void ShipTextData::getJumpgateState(Ship * param_1, Ship * param_2)
     local_2c = (void *)((uint)local_2c & 0xffffff00);
     // [seh] local_8 = 0;
     uStack_7 = 0;
-    piVar7 = *(int **)(g_gameData + 0x3c);
-    if (piVar7 == *(int **)(g_gameData + 0x40)) {
+    piVar7 = *(int **)((char *)g_gameData + 0x3c);
+    if (piVar7 == *(int **)((char *)g_gameData + 0x40)) {
 LAB_004f3080:
       *(undefined4 *)((char *)param_1 + 0x10) = 0;
       *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
@@ -5168,7 +5168,7 @@ LAB_004f3080:
     else {
       while (piVar2 = (int *)*piVar7, *piVar2 != *(int *)((char *)pSVar1 + 0x38c)) {
         piVar7 = piVar7 + 1;
-        if (piVar7 == *(int **)(g_gameData + 0x40)) goto LAB_004f3080;
+        if (piVar7 == *(int **)((char *)g_gameData + 0x40)) goto LAB_004f3080;
       }
       uStack_70 = 0x4f30f2;
       pcVar5 = (char *)strUsingArgs((char *)local_44);
@@ -7177,11 +7177,11 @@ void ShipTextData::getDepotState(Ship * param_1, Ship * param_2)
     }
     iVar4 = (pSVar7)->getRepairPoints(param_2);
     uVar6 = 0x38;
-    if (0 < *(int *)(*(int *)(g_gameData + 0x124) + 0x1c)) {
+    if (0 < *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c)) {
       uVar6 = 0x24;
     }
     pcVar3 = (char *)strUsingArgs((char *)local_2c,"`2Credits : `%c%d`$c\n",uVar6,
-                                  *(int *)(*(int *)(g_gameData + 0x124) + 0x1c));
+                                  *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c));
     // [seh] local_8._0_1_ = 2;
     pcVar5 = pcVar3;
     if (0xf < *(uint *)(pcVar3 + 0x14)) {
@@ -10531,7 +10531,7 @@ Ship * ShipTextData::getSelectedPodIcon(Ship * param_1, Ship * param_2)
     }
     if ((*(int *)((char *)ghidra::Singleton<void>::instance + 0x10c) == 2) &&
        (*(int *)((char *)ghidra::Singleton<void>::instance + 0x114) != -1)) {
-      iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0xc +
+      iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0xc +
                       *(int *)((char *)ghidra::Singleton<void>::instance + 0x114) * 4);
       if (iVar2 == 0) {
         uVar5 = 0x11;
@@ -10851,7 +10851,7 @@ Ship * ShipTextData::getGameOverText(Ship * param_1, Ship * param_2)
 
 {
   ghidra::str::ctor
-            ((std::string *)param_1,(std::string *)(g_gameData + 0x158));
+            ((std::string *)param_1,(std::string *)((char *)g_gameData + 0x158));
   return param_1;
 }
 
@@ -10986,12 +10986,12 @@ void ShipTextData::getSelectedScenarioStr(Ship * param_1, Ship * param_2)
   // [seh] local_8 = 0;
   local_14 = pcVar2;
   if (((byte *)g_gameLogic)[0xa4] == (byte)0x0) {
-    pbVar9 = (std::string *)(g_gameData + 0xb4);
+    pbVar9 = (std::string *)((char *)g_gameData + 0xb4);
     bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
     if (!bVar1) {
       ghidra::str::ctor(abStack_88,pbVar9);
       pSVar3 = GameData::getScenario(*(std::string *)(abStack_88));
-      if ((*(int *)(g_gameLogic + 0x74) == -1) || (*(int *)((char *)pSVar3 + 0x6c) != 1)) {
+      if ((*(int *)((char *)g_gameLogic + 0x74) == -1) || (*(int *)((char *)pSVar3 + 0x6c) != 1)) {
 LAB_004fa738:
         pSVar7 = (Scenario *)((char *)pSVar3 + 0x48);
         if (0xf < *(uint *)((char *)pSVar3 + 0x5c)) {
@@ -11098,9 +11098,9 @@ LAB_004fa738:
       }
       else {
         ghidra::any_singleton();
-        bVar1 = (this_00)->saveExists(*(int *)(g_gameLogic + 0x74));
+        bVar1 = (this_00)->saveExists(*(int *)((char *)g_gameLogic + 0x74));
         if (!bVar1) goto LAB_004fa738;
-        iVar10 = *(int *)(g_gameLogic + 0x74);
+        iVar10 = *(int *)((char *)g_gameLogic + 0x74);
         this_ = ghidra::any_singleton();
         pSVar4 = (this_)->metadataForSave(iVar10);
         if (*(int *)((char *)pSVar4 + 0x100) < 10) {
@@ -11932,7 +11932,7 @@ Ship * ShipTextData::getLocalServerStr(Ship * param_1, Ship * param_2)
 
 {
   ghidra::str::ctor
-            ((std::string *)param_1,(std::string *)(g_gameLogic + 0x164));
+            ((std::string *)param_1,(std::string *)((char *)g_gameLogic + 0x164));
   return param_1;
 }
 
@@ -11991,14 +11991,14 @@ void ShipTextData::getCurrentServerDetails(Ship * param_1, Ship * param_2)
   local_14 = pcVar5;
   if ((((byte *)g_gameLogic)[0x71] != (byte)0x0) &&
      (pNVar6 = ghidra::any_singleton(), *(int *)((char *)pNVar6 + 0x20) != 0)) {
-    pbVar16 = (std::string *)(g_gameData + 0x25c);
+    pbVar16 = (std::string *)((char *)g_gameData + 0x25c);
     bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
     if (!bVar3) {
       ghidra::str::ctor(abStack_a0,pbVar16);
       UIText::getTextWithoutMacros(*(std::string *)(abStack_a0));
       // [seh] local_8 = 1;
-      piVar1 = *(int **)(g_gameData + 0x254);
-      for (piVar13 = *(int **)(g_gameData + 0x250); piVar13 != piVar1; piVar13 = piVar13 + 1) {
+      piVar1 = *(int **)((char *)g_gameData + 0x254);
+      for (piVar13 = *(int **)((char *)g_gameData + 0x250); piVar13 != piVar1; piVar13 = piVar13 + 1) {
         iVar2 = *piVar13;
         ppppcVar8 = local_5c;
         if (0xf < local_48) {
@@ -12102,9 +12102,9 @@ void ShipTextData::getCurrentServerDetails(Ship * param_1, Ship * param_2)
           bVar3 = false;
           ghidra::str::append((std::string *)&local_2c,"`%Crew : ",9);
           local_6c = 0;
-          piVar15 = *(int **)(g_gameData + 0x244);
-          uVar10 = (uint)((int)*(int **)(g_gameData + 0x248) + (3 - (int)piVar15)) >> 2;
-          if (*(int **)(g_gameData + 0x248) < piVar15) {
+          piVar15 = *(int **)((char *)g_gameData + 0x244);
+          uVar10 = (uint)((int)*(int **)((char *)g_gameData + 0x248) + (3 - (int)piVar15)) >> 2;
+          if (*(int **)((char *)g_gameData + 0x248) < piVar15) {
             uVar10 = 0;
           }
           if (uVar10 == 0) {
@@ -12170,8 +12170,8 @@ LAB_004fbb6c:
       }
       bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
       if (bVar3) {
-        piVar1 = *(int **)(g_gameData + 0x248);
-        for (piVar13 = *(int **)(g_gameData + 0x244); piVar13 != piVar1; piVar13 = piVar13 + 1) {
+        piVar1 = *(int **)((char *)g_gameData + 0x248);
+        for (piVar13 = *(int **)((char *)g_gameData + 0x244); piVar13 != piVar1; piVar13 = piVar13 + 1) {
           iVar2 = *piVar13;
           ppppcVar8 = local_5c;
           if (0xf < local_48) {

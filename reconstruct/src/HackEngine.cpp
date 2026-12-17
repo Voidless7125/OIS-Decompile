@@ -501,18 +501,18 @@ LAB_00508a96:
     ghidra::str::append((std::string *)local_5c,pcVar24,uVar23);
 LAB_00508a9e:
     uVar23 = 0;
-    piVar17 = (int *)(*(int *)(g_gameData + 0xd8) + 0x10c);
-    if (*(int *)(*(int *)(g_gameData + 0xd8) + 0x110) - *piVar17 >> 2 != 0) {
+    piVar17 = (int *)(*(int *)((char *)g_gameData + 0xd8) + 0x10c);
+    if (*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0x110) - *piVar17 >> 2 != 0) {
       do {
         this_01 = *(Requirement **)(*(int *)(uVar23 * 4 + *piVar17) + 0x18);
         if ((this_01 == (Requirement *)0x0) ||
-           (bVar7 = (this_01)->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                               *(BankAccount **)(g_gameData + 0x124)), bVar7)) {
+           (bVar7 = (this_01)->checkReq(*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                               *(BankAccount **)((char *)g_gameData + 0x124)), bVar7)) {
           uStack_c4 = 0x508b0f;
           ghidra::str::ctor
                     ((std::string *)&pcStack_bc,
                      *(std::string **)
-                      (*(int *)(*(int *)(g_gameData + 0xd8) + 0x10c) + uVar23 * 4));
+                      (*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0x10c) + uVar23 * 4));
           pGVar10 = GameData::getGoodWithShortName(*(std::string *)(&pcStack_bc));
           if ((pGVar10 != (Good *)0x0) &&
              ((*(CargoHold **)((char *)this_00 + 0x1f8) != (CargoHold *)0x0 &&
@@ -522,12 +522,12 @@ LAB_00508a9e:
                       ((std::string *)local_5c,
                        "WARNING: Discrepancy between listed cargo in IFF transponder, and signature from the cargo pods. Signature indicates cargo listed as contraband in this sector. Vessel may be a smugger.\n"
                        ,0xb9);
-            if ((std::string *)(g_gameLogic + 0x1ac) != pbVar13) {
+            if ((std::string *)((char *)g_gameLogic + 0x1ac) != pbVar13) {
               if (0xf < *(uint *)((char *)this_00 + 0x24c)) {
                 pbVar13 = *(std::string **)pbVar13;
               }
               ghidra::str::assign
-                        ((std::string *)(g_gameLogic + 0x1ac),(char *)pbVar13,
+                        ((std::string *)((char *)g_gameLogic + 0x1ac),(char *)pbVar13,
                          *(uint *)((char *)this_00 + 0x248));
             }
             iStack_b8 = 0x508be8;
@@ -536,8 +536,8 @@ LAB_00508a9e:
           }
         }
         uVar23 = uVar23 + 1;
-        piVar17 = (int *)(*(int *)(g_gameData + 0xd8) + 0x10c);
-      } while (uVar23 < (uint)(*(int *)(*(int *)(g_gameData + 0xd8) + 0x110) - *piVar17 >> 2));
+        piVar17 = (int *)(*(int *)((char *)g_gameData + 0xd8) + 0x10c);
+      } while (uVar23 < (uint)(*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0x110) - *piVar17 >> 2));
     }
     ghidra::str::append((std::string *)local_5c,"\n",1);
     ghidra::str::append((std::string *)local_5c,"- GENERAL -\n",0xc);
@@ -683,10 +683,10 @@ LAB_00508a9e:
         }
         else {
           uVar23 = 0;
-          uVar21 = *(int *)(g_gameData + 0x88) - *(int *)(g_gameData + 0x84) >> 2;
+          uVar21 = *(int *)((char *)g_gameData + 0x88) - *(int *)((char *)g_gameData + 0x84) >> 2;
           if (uVar21 != 0) {
             do {
-              if (**(int **)(*(int *)(g_gameData + 0x84) + uVar23 * 4) ==
+              if (**(int **)(*(int *)((char *)g_gameData + 0x84) + uVar23 * 4) ==
                   *(int *)(*(int *)(iVar5 + iVar12) + 4)) break;
               uVar23 = uVar23 + 1;
             } while (uVar23 < uVar21);

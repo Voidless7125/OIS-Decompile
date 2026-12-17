@@ -52,7 +52,7 @@ std::string * UI_ComponentStorage::getDragLook(std::string * param_2, undefined4
     // [seh] ExceptionList = local_10;
     return param_2;
   }
-  iVar2 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44) +
+  iVar2 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x44) +
                            iVar2 * 4) + 4);
   puVar3 = (undefined4 *)(iVar2 + 0x68);
   if (0xf < *(uint *)(iVar2 + 0x7c)) {
@@ -111,7 +111,7 @@ void UI_ComponentStorage::dragOnto(undefined4 param_1_00, int param_1, int param
   uVar9 = 0;
   pvVar7 = ExceptionList;
   if ((param_1 == 0x65) && (param_2 != -1)) {
-    pSVar1 = *(Ship **)(g_gameData + 0xd0);
+    pSVar1 = *(Ship **)((char *)g_gameData + 0xd0);
     iVar2 = *(int *)((char *)pSVar1 + 0x1f8);
     if ((uint)(*(int *)(iVar2 + 0x48) - *(int *)(iVar2 + 0x44) >> 2) < *(uint *)(iVar2 + 4)) {
       if (99 < param_2) {
@@ -180,9 +180,9 @@ void UI_ComponentStorage::specialDataCheckFunction(float param_1)
     this_00 = (ghidra::vector *)&this->componentDataBegin;
     iVar5 = *(int *)this_00;
     local_14 = (AnimationFrames *)((*(int *)&this->componentDataEnd) - iVar5 >> 2);
-    local_10 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44);
+    local_10 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x44);
     local_c = (AnimationFrames *)
-              (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x48) - local_10 >> 2);
+              (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x48) - local_10 >> 2);
     if (local_14 == local_c) {
       pAVar3 = (AnimationFrames *)0x0;
       if (local_c == (AnimationFrames *)0x0) {
@@ -192,7 +192,7 @@ void UI_ComponentStorage::specialDataCheckFunction(float param_1)
              *piVar1 == **(int **)(*(int *)(local_10 + (int)pAVar3 * 4) + 4) &&
              ((float)piVar1[1] ==
               **(float **)
-                (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44) + (int)pAVar3 * 4)))
+                (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x44) + (int)pAVar3 * 4)))
             ) {
         pAVar3 = pAVar3 + 1;
         if (local_c <= pAVar3) {
@@ -210,8 +210,8 @@ void UI_ComponentStorage::specialDataCheckFunction(float param_1)
     }
     uVar6 = 0;
     (*(int *)&local_8->componentDataEnd) = iVar5;
-    if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x48) -
-        *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44) >> 2 != 0) {
+    if (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x48) -
+        *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x44) >> 2 != 0) {
       do {
         local_14 = (AnimationFrames *)operator_new(8);
         pGVar4 = g_gameData;
@@ -289,7 +289,7 @@ void UI_ComponentStorage::render()
   }
   local_1c = uVar9;
   iVar5 = this->gridRows;
-  iVar7 = *(int *)(g_gameData + 0xd0);
+  iVar7 = *(int *)((char *)g_gameData + 0xd0);
   uVar8 = *(uint *)(iVar7 + 0x1e0);
   uVar9 = uVar8;
   if ((int)uVar8 < (int)(this->gridColumns * iVar5 + uVar8)) {
@@ -382,7 +382,7 @@ void UI_ComponentStorage::render()
       }
       uVar8 = uVar8 + 1;
       iVar5 = this->gridRows;
-      iVar7 = *(int *)(g_gameData + 0xd0);
+      iVar7 = *(int *)((char *)g_gameData + 0xd0);
       uVar9 = *(uint *)(iVar7 + 0x1e0);
     } while ((int)uVar8 < (int)(this->gridColumns * iVar5 + uVar9));
   }
@@ -442,7 +442,7 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
     }
   }
   else {
-    pSVar1 = *(Ship **)(g_gameData + 0xd0);
+    pSVar1 = *(Ship **)((char *)g_gameData + 0xd0);
     pNVar5 = *(NetworkData **)((char *)pSVar1 + 0x1f8);
     if ((NetworkData *)(*(int *)(pNVar5 + 0x48) - *(int *)(pNVar5 + 0x44) >> 2) <=
         pNVar6 + *(int *)((char *)pSVar1 + 0x1e0)) {
@@ -468,7 +468,7 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
     if (bVar2) {
       if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         uStack_38 = 0x567282;
-        ShipInterface::doSelectComponent(*(Ship **)(g_gameData + 0xd0),(int)pNVar6,0,0);
+        ShipInterface::doSelectComponent(*(Ship **)((char *)g_gameData + 0xd0),(int)pNVar6,0,0);
         // [seh] ExceptionList = local_10;
         return;
       }
@@ -479,7 +479,7 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
     }
     if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
       uStack_38 = 0x5672d4;
-      ShipInterface::doEngSelectComponent(*(Ship **)(g_gameData + 0xd0),(int)(pNVar6 + 100),0,0);
+      ShipInterface::doEngSelectComponent(*(Ship **)((char *)g_gameData + 0xd0),(int)(pNVar6 + 100),0,0);
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -512,10 +512,10 @@ int UI_ComponentStorage::getElement(float param_2, float param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   // [cookie] iVar2 = (**(code **)(*(int *)this + 0xb0))(___security_cookie ^ (uint)&stack0xfffffffc);
-  iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+  iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
   uVar3 = ((int)((float)this->gridRows - (*(float *)(iVar2 + 4) - param_3) / 40.0) -
           (int)(param_2 / -40.0) * this->gridRows) +
-          *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e0);
+          *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e0);
   if ((uint)(*(int *)(iVar1 + 0x48) - *(int *)(iVar1 + 0x44) >> 2) <= uVar3) {
     uVar3 = 0xffffffff;
   }

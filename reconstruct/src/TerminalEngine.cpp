@@ -253,7 +253,7 @@ LAB_0042b78d:
   }
   pSVar6 = ShipData::currentlyBoardedShip;
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-    pSVar6 = *(Ship **)(g_gameData + 0xd0);
+    pSVar6 = *(Ship **)((char *)g_gameData + 0xd0);
   }
   this_00 = ghidra::any_singleton();
   (this_00)->playRandomKeyPress(pSVar6);

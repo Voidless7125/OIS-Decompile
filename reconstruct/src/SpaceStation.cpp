@@ -927,13 +927,13 @@ void SpaceStation::removeAmount(int param_1)
       // [seh] ExceptionList = pvVar5;
       return;
     }
-    pFVar3 = (*(Sector **)(g_gameData + 0xd8))->getMainFaction();
+    pFVar3 = (*(Sector **)((char *)g_gameData + 0xd8))->getMainFaction();
     if (this->faction != pFVar3) {
       // [seh] ExceptionList = local_10;
       return;
     }
     ghidra::str::ctor
-              ((std::string *)local_30,(std::string *)(*(int *)(g_gameData + 0xd0) + 0x238));
+              ((std::string *)local_30,(std::string *)(*(int *)((char *)g_gameData + 0xd0) + 0x238));
     // [seh] local_8 = 0;
     pAVar4 = ghidra::any_singleton();
     this_00 = (ghidra::lib::_Tree_t *)((char *)pAVar4 + 0x14);

@@ -137,9 +137,9 @@ void UI_PowerDetailScreen::updateText()
   // [seh] local_1c = ExceptionList;
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
-  uVar1 = *(uint *)(*(int *)(g_gameData + 0xd0) + 0x1e8);
+  uVar1 = *(uint *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e8);
   if ((uVar1 == 0xffffffff) ||
-     (iVar11 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40), iVar2 = *(int *)(iVar11 + 0x3c),
+     (iVar11 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40), iVar2 = *(int *)(iVar11 + 0x3c),
      (uint)(*(int *)(iVar11 + 0x40) - iVar2 >> 2) <= uVar1)) {
     ghidra::str::assign((std::string *)&this->detailText,"",0);
     goto LAB_00580667;
@@ -265,7 +265,7 @@ LAB_0057fb22:
   }
   iVar11 = *(int *)((char *)this_00 + 8);
   if (*(int *)(iVar11 + 4) == 0xd) {
-    iVar11 = *(int *)(g_gameData + 0xd0);
+    iVar11 = *(int *)((char *)g_gameData + 0xd0);
     fVar20 = (float)*(double *)(iVar11 + 0x30);
     (*(Sector **)(iVar11 + 0x24))->getSolarRadiationAt(
       Vec2((float)*(double *)(iVar11 + 0x28), fVar20));
