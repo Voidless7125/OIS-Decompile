@@ -183,19 +183,19 @@ bool TerminalEngine::keyReleased(KeyCode param_1)
   // [seh] ExceptionList = &local_10;
   local_2d = '\0';
   if ((*(int *)&this->lines) != 0) {
-    if ((((param_1 == 0xa4) || (param_1 == 0x23)) || (param_1 == 10)) || (param_1 == 0x3b)) {
+    if (((((int)param_1 == 0xa4) || ((int)param_1 == 0x23)) || ((int)param_1 == 10)) || ((int)param_1 == 0x3b)) {
       renderNextChunkOfFile();
     }
     goto LAB_0042b8a3;
   }
-  if (((param_1 == 0xa4) || (param_1 == 0x23)) || (param_1 == 10)) {
+  if ((((int)param_1 == 0xa4) || ((int)param_1 == 0x23)) || ((int)param_1 == 10)) {
     executeCurrentCommand();
     ghidra::str::assign((std::string *)&this->inputBuffer,"",0);
 LAB_0042b78d:
     local_2d = '\x01';
   }
   else {
-    if (((param_1 == 7) || (param_1 == 0x17)) || (param_1 == 0x2e)) {
+    if ((((int)param_1 == 7) || ((int)param_1 == 0x17)) || ((int)param_1 == 0x2e)) {
       pbVar1 = (std::string *)&this->inputBuffer;
       if ((*(int *)((char *)&this->inputBuffer + 0x10)) != 0) {
         pbVar4 = pbVar1;
@@ -218,7 +218,7 @@ LAB_0042b78d:
          (PresentationInterface *)new ((void *)(local_34)) PresentationInterface();
     // [seh] local_8 = 0xffffffff;
   }
-  cVar2 = (ghidra::Singleton<void>::instance)->keycodeToChar(param_1,(bool)this->field_0xc,(bool)this->field_0xd);
+  cVar2 = (Singleton<PresentationInterface>::instance)->keycodeToChar(param_1,(bool)this->field_0xc,(bool)this->field_0xd);
   if (cVar2 == '\0') {
     if (local_2d == '\0') goto LAB_0042b8a3;
   }
