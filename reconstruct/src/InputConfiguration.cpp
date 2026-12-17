@@ -32,17 +32,17 @@ InputConfiguration::InputConfiguration()
   // [seh] puStack_c = &DAT_005c5786;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  this_00 = (ghidra::vector *)((char *)this + 0xc);
-  *(undefined4 *)this = 0x7b;
-  *(undefined4 *)((char *)this + 4) = 8;
-  *(undefined4 *)((char *)this + 8) = 0xffffffff;
-  *(undefined4 *)this_00 = 0;
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0;
-  this_01 = (ghidra::vector *)((char *)this + 0x18);
-  *(undefined4 *)this_01 = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined4 *)((char *)this + 0x20) = 0;
+  this_00 = (ghidra::vector *)&this->manualCommands;
+  (*(undefined4 *)&this->switchTabsKey) = 0x7b;
+  (*(undefined4 *)&this->toggleTabletKey) = 8;
+  this->field_0x08 = 0xffffffff;
+  (*(undefined4 *)&this->manualCommands) = 0;
+  (*(undefined4 *)((char *)&this->manualCommands + 0x4)) = 0;
+  (*(undefined4 *)((char *)&this->manualCommands + 0x8)) = 0;
+  this_01 = (ghidra::vector *)&this->keys;
+  (*(undefined4 *)&this->keys) = 0;
+  (*(undefined4 *)((char *)&this->keys + 0x4)) = 0;
+  (*(undefined4 *)((char *)&this->keys + 0x8)) = 0;
   // [seh] local_8._0_1_ = 1;
   // [seh] local_8._1_3_ = 0;
   uStack_6c = 0x526641;
@@ -1532,9 +1532,9 @@ void InputConfiguration::setOption(ShipCommand param_1, KeyCode param_2)
   // [seh] puStack_c = &DAT_005c57bf;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  iVar8 = *(int *)((char *)this + 0x10);
-  this_00 = (ghidra::vector *)((char *)this + 0xc);
-  iVar5 = *(int *)this_00;
+  iVar8 = (*(int *)((char *)&this->manualCommands + 0x4));
+  this_00 = (ghidra::vector *)&this->manualCommands;
+  iVar5 = (*(int *)&this->manualCommands);
   uVar9 = 0;
   if (iVar8 - iVar5 >> 2 != 0) {
     do {
@@ -1542,9 +1542,9 @@ void InputConfiguration::setOption(ShipCommand param_1, KeyCode param_2)
       if (*(KeyCode *)(iVar8 + 0x1c) == param_2) {
         *(undefined4 *)(iVar8 + 0x1c) = 0;
       }
-      iVar8 = *(int *)((char *)this + 0x10);
+      iVar8 = (*(int *)((char *)&this->manualCommands + 0x4));
       uVar9 = uVar9 + 1;
-      iVar5 = *(int *)this_00;
+      iVar5 = (*(int *)&this->manualCommands);
     } while (uVar9 < (uint)(iVar8 - iVar5 >> 2));
   }
   uVar9 = 0;
@@ -1557,8 +1557,8 @@ void InputConfiguration::setOption(ShipCommand param_1, KeyCode param_2)
         *(KeyCode *)(iVar8 + 0x1c) = param_2;
       }
       uVar9 = uVar9 + 1;
-      iVar5 = *(int *)this_00;
-    } while (uVar9 < (uint)(*(int *)((char *)this + 0x10) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->manualCommands);
+    } while (uVar9 < (uint)((*(int *)((char *)&this->manualCommands + 0x4)) - iVar5 >> 2));
     if (bVar3) goto LAB_005288a4;
   }
   pIVar6 = (InputOption *)operator_new(0x28);
@@ -1575,25 +1575,25 @@ void InputConfiguration::setOption(ShipCommand param_1, KeyCode param_2)
   param_2 = new ((void *)(pIVar6)) InputOption();
   // [seh] local_8 = 0xffffffff;
   *(byte *)(param_2 + 0x18) = 1;
-  ppMVar2 = *(MetaGameAction ***)((char *)this + 0x10);
-  if (*(MetaGameAction ***)((char *)this + 0x14) == ppMVar2) {
+  ppMVar2 = (*(MetaGameAction ***)((char *)&this->manualCommands + 0x4));
+  if ((*(MetaGameAction ***)((char *)&this->manualCommands + 0x8)) == ppMVar2) {
     ghidra::lib::vector___Emplace_reallocate(this_00,ppMVar2,(MetaGameAction **)&param_2);
   }
   else {
     *ppMVar2 = (MetaGameAction *)param_2;
-    *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 4;
+    (*(int *)((char *)&this->manualCommands + 0x4)) = (*(int *)((char *)&this->manualCommands + 0x4)) + 4;
   }
   local_3c = 0x5288a1;
   debugPrint("DETAIL","Set manual command to execute \'%s\'");
 LAB_005288a4:
   if (param_1 != 0xc6) {
     if (param_1 == 199) {
-      *(KeyCode *)this = KVar4;
+      this->switchTabsKey = KVar4;
     }
     // [seh] ExceptionList = local_10;
     return;
   }
-  *(KeyCode *)((char *)this + 4) = KVar4;
+  this->toggleTabletKey = KVar4;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -1653,10 +1653,10 @@ void InputConfiguration::populateInputConfig(ghidra::vector * param_1)
     this_00 = *(ListData **)param_1;
   }
   *(ListData **)(param_1 + 4) = this_00;
-  iVar4 = *(int *)(local_7c + 0xc);
+  iVar4 = (*(int *)&local_7c->manualCommands);
   local_80 = 0;
   pcVar9 = (code *)PTR_Color3B_005cf468;
-  if (*(int *)(local_7c + 0x10) - iVar4 >> 2 != 0) {
+  if ((*(int *)((char *)&local_7c->manualCommands + 0x4)) - iVar4 >> 2 != 0) {
     do {
       local_9c = local_80 * 4;
       iVar4 = *(int *)(*(int *)(local_9c + iVar4) + 0x1c);
@@ -1668,8 +1668,8 @@ void InputConfiguration::populateInputConfig(ghidra::vector * param_1)
       }
       else {
         uVar5 = 0;
-        piVar3 = *(int **)(local_7c + 0x18);
-        uVar8 = *(int *)(local_7c + 0x1c) - (int)piVar3 >> 2;
+        piVar3 = (*(int **)&local_7c->keys);
+        uVar8 = (*(int *)((char *)&local_7c->keys + 0x4)) - (int)piVar3 >> 2;
         if (uVar8 != 0) {
           do {
             if (*(int *)*piVar3 == iVar4) {
@@ -1692,7 +1692,7 @@ LAB_00528a02:
       // [seh] local_8 = 0;
       ghidra::str::ctor
                 ((std::string *)local_b8,
-                 *(std::string **)(*(int *)(local_7c + 0xc) + local_9c));
+                 *(std::string **)((*(int *)&local_7c->manualCommands) + local_9c));
       uVar5 = local_80;
       local_78 = local_80;
       local_64 = 0;
@@ -1749,8 +1749,8 @@ LAB_00528b97:
       // [seh] local_8 = 0xffffffff;
       ((ListData *)&local_78)->~ListData();
       local_80 = uVar5 + 1;
-      iVar4 = *(int *)(local_7c + 0xc);
-    } while (local_80 < (uint)(*(int *)(local_7c + 0x10) - iVar4 >> 2));
+      iVar4 = (*(int *)&local_7c->manualCommands);
+    } while (local_80 < (uint)((*(int *)((char *)&local_7c->manualCommands + 0x4)) - iVar4 >> 2));
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_18 ^ (uint)&stack0xfffffffc);
