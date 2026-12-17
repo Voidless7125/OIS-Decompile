@@ -229,7 +229,7 @@ void AIScavenge::runLogic(float param_1)
   iVar13 = (*(int *)&this->targetWreck);
   local_14 = pVVar2;
   if (iVar13 == 0) goto LAB_00501bc1;
-  if ((*(int *)(*(int *)(g_gameData + 0xd0) + 0x174) == iVar13) && (this->targetWarned == (byte)0x0))
+  if ((*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x174) == iVar13) && (this->targetWarned == (byte)0x0))
   {
     this->targetWarned = (byte)0x1;
     local_84[0] = (std::string)0x0;
@@ -277,7 +277,7 @@ void AIScavenge::runLogic(float param_1)
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     (*(ShipChatter **)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x3c))->addMessage(3, *(std::string *)(local_84), *(std::string *)(local_9c));
     pGVar14 = g_gameData;
-    iVar13 = *(int *)(g_gameData + 0xd0);
+    iVar13 = *(int *)((char *)g_gameData + 0xd0);
     pcVar3 = (char *)(iVar13 + 0x238);
     if (0xf < *(uint *)(iVar13 + 0x24c)) {
       pcVar3 = *(char **)pcVar3;
@@ -358,8 +358,8 @@ void AIScavenge::runLogic(float param_1)
       }
       else {
         uVar12 = 0;
-        puVar9 = *(undefined4 **)(g_gameData + 0x84);
-        uVar15 = *(int *)(g_gameData + 0x88) - (int)puVar9 >> 2;
+        puVar9 = *(undefined4 **)((char *)g_gameData + 0x84);
+        uVar15 = *(int *)((char *)g_gameData + 0x88) - (int)puVar9 >> 2;
         if (uVar15 != 0) {
           local_50 = *(undefined1 **)(*(int *)((int)local_48 + iVar13) + 4);
           do {
