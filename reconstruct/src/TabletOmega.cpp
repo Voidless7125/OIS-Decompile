@@ -890,7 +890,7 @@ bool TabletOmega::keyPressed(KeyCode param_1)
         (**(code **)(**(int **)(pTVar4 + 0x1c) + 8))(param_1);
         return true;
       }
-      pSVar5 = *(Ship **)(g_gameData + 0xd0);
+      pSVar5 = *(Ship **)((char *)g_gameData + 0xd0);
       if (ShipData::currentlyBoardedShip != pSVar5) {
         return true;
       }
@@ -921,12 +921,12 @@ bool TabletOmega::keyPressed(KeyCode param_1)
   render(SUB41(this,0));
   iVar7 = -1;
   SVar6 = 8;
-  pSVar5 = *(Ship **)(g_gameData + 0xd0);
+  pSVar5 = *(Ship **)((char *)g_gameData + 0xd0);
   pSVar3 = ghidra::any_singleton();
   (pSVar3)->playSound(pSVar5, SVar6, iVar7);
   pSVar5 = ShipData::currentlyBoardedShip;
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-    pSVar5 = *(Ship **)(g_gameData + 0xd0);
+    pSVar5 = *(Ship **)((char *)g_gameData + 0xd0);
   }
   pSVar3 = ghidra::any_singleton();
   if (OISConfiguration::keySounds == false) {
