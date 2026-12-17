@@ -16,12 +16,12 @@ TradeItemInstance::TradeItemInstance(int param_1)
   
   pGVar1 = g_gameData;
   uVar4 = 0;
-  *(undefined4 *)this = 0;
-  *(undefined4 *)((char *)this + 4) = 0;
-  *(undefined4 *)((char *)this + 8) = 0;
-  *(undefined4 *)((char *)this + 0xc) = 0;
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(int *)((char *)this + 0x14) = param_1;
+  (*(undefined4 *)&this->itemData) = 0;
+  this->field_0x04 = 0;
+  this->field_0x08 = 0;
+  this->field_0x0c = 0;
+  this->field_0x10 = 0;
+  this->definitionIndex = param_1;
   puVar2 = *(undefined4 **)(pGVar1 + 0x84);
   uVar3 = *(int *)(pGVar1 + 0x88) - (int)puVar2 >> 2;
   if (uVar3 != 0) {
@@ -34,7 +34,7 @@ TradeItemInstance::TradeItemInstance(int param_1)
   }
   piVar5 = (int *)0x0;
 LAB_0049bcc1:
-  ghidra::str::ctor((std::string *)((char *)this + 0x18),(std::string *)piVar5[7]);
-  *(undefined4 *)((char *)this + 0x30) = 0xffffffff;
+  ghidra::str::ctor((std::string *)&this->name,(std::string *)piVar5[7]);
+  this->field_0x30 = 0xffffffff;
   return;
 }
