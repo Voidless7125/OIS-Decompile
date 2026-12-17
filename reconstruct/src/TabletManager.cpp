@@ -763,7 +763,7 @@ void TabletManager::getTranslateString()
       ppvVar8 = (void **)(iVar11 + 0x10);
       if (local_74 != ppvVar8) {
         if (0xf < *(uint *)(iVar11 + 0x24)) {
-          ppvVar8 = *ppvVar8;
+          ppvVar8 = (void **)*ppvVar8;
         }
         ghidra::str::assign
                   ((std::string *)local_74,(char *)ppvVar8,*(uint *)(iVar11 + 0x20));
@@ -781,7 +781,7 @@ LAB_0055b705:
     ppvVar8 = (void **)(iVar17 + 0xc);
     if (local_74 != ppvVar8) {
       if (0xf < *(uint *)(iVar17 + 0x20)) {
-        ppvVar8 = *ppvVar8;
+        ppvVar8 = (void **)*ppvVar8;
       }
       ghidra::str::assign
                 ((std::string *)local_74,(char *)ppvVar8,*(uint *)(iVar17 + 0x1c));
@@ -922,7 +922,7 @@ LAB_0055b9a4:
       if (0xf < *(uint *)(pbVar22 + 0x14)) {
         pbVar12 = *(std::string **)pbVar22;
       }
-      if (*pbVar12 == (std::string)0x23) {
+      if (*(char *)pbVar12 == 0x23) {
         pbVar2 = (*(std::string **)((char *)&this->emoteLines + 0x4));
         pbVar13 = ghidra::lib::_Find_unchecked___x28_x29(pbVar22,pbVar7,unaff_EDI);
         if (pbVar13 != pbVar2) goto LAB_0055b9a4;
@@ -950,7 +950,7 @@ LAB_0055b9a4:
                (PresentationInterface *)new ((void *)(this_01)) PresentationInterface();
         }
         // [seh] local_8._0_1_ = 2;
-        (ghidra::Singleton<void>::instance)->giveEmoteToCharacter();
+        (Singleton<PresentationInterface>::instance)->giveEmoteToCharacter();
         pbVar2 = (*(std::string **)((char *)&this->emoteLines + 0x4));
         if ((*(std::string **)((char *)&this->emoteLines + 0x8)) == pbVar2) {
           ghidra::lib::vector___Emplace_reallocate
@@ -1191,7 +1191,7 @@ void TabletManager::selectElement()
           fVar12 = 4.0;
           iVar13 = **(int **)(*(int *)((char *)pPVar3 + 0x34c) + 0x3dc);
           uStack_30 = 0x55bfc1;
-          pRVar4 = cocos2d::RotateTo::create(1.4,(Vec3 *)(*(int *)((char *)pPVar3 + 0x34c) + 0x40));
+          pRVar4 = cocos2d::RotateTo::create(1.4,*(Vec3 *)(*(int *)((char *)pPVar3 + 0x34c) + 0x40));
           cocos2d::EaseInOut::create((ActionInterval *)pRVar4,fVar12);
           (**(code **)(iVar13 + 0x1d0))();
         }
@@ -1409,7 +1409,7 @@ bool TabletManager::keyPressed(KeyCode param_1)
   int iVar5;
   
   if (((*(int *)&this->conversation) != 0) && (this->translateIndex == -1)) {
-    switch(param_1) {
+    switch((int)param_1) {
     case 10:
     case 0x23:
     case 0xa4:
