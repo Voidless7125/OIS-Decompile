@@ -51,7 +51,7 @@ Destination::Destination(undefined4 param_2, undefined4 param_3, void * param_4)
     if (0xf < (*(uint *)((char *)&this->name + 0x14))) {
       pbVar6 = *(std::string **)this_00;
     }
-    if (*pbVar6 == (std::string)0x21) {
+    if (*(char *)pbVar6 == 0x21) {
       this->hasPrefix = (byte)0x1;
       pbVar6 = (std::string *)ghidra::lib::basic_string__substr(this_00,(uint)local_2c,1);
       if (this_00 != pbVar6) {
