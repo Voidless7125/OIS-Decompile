@@ -8,4 +8,19 @@ class OiSStackWalker {
 public:
     ~OiSStackWalker();
     void OnOutput(char * param_1);
+
+// M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/OiSStackWalker.c
+// (scalar deleting dtor :6-14, dtor :19-58, OnOutput :63-74) and StackWalker.hpp.
+//
+// sizeof(OiSStackWalker) == 0x20 -- OiSStackWalker.c:9 calls StackWalker::~StackWalker
+// and :11 `operator_delete(this,(nothrow_t *)0x20)`.  Base: StackWalker 0x20-byte
+// sub-object at +0x000 (flat pad; StackWalker.hpp already records its full layout and
+// sizeof 0x20).  OiSStackWalker adds no fields; its dtor/OnOutput touch only inherited
+// +0x04 (internal) and +0x14 (symSearchPath), kept raw like other flat-base layouts.
+// Offsets/types/evidence: .agent/oisstackwalker_offsets.md; asserts in
+// .agent/check_oisstackwalker_layout.cpp.
+    char pad_0x000[32];                        // +0x000  StackWalker base sub-object (0x20 bytes: vtable +0x00, internal +0x04, processHandle +0x08, processId +0x0c, modulesLoaded +0x10, symSearchPath +0x14, options +0x18, maxRecursion +0x1c); OiSStackWalker adds no fields
 };
+
+static_assert(sizeof(OiSStackWalker) == 0x20,
+              "OiSStackWalker layout - see .agent/oisstackwalker_layout.py");
