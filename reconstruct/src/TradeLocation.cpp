@@ -337,7 +337,7 @@ void TradeLocation::addTradeItemInstance(TradeItemInstance * param_1, bool param
           if (pTVar2 != pTVar6) {
             iVar1 = (*(int *)((char *)&this->wantedGoods + 0x4));
             memmove(pTVar2,pTVar6,iVar1 - (int)pTVar6);
-            (*(TradeLocation **)((char *)&this->wantedGoods + 0x4)) = pTVar2 + (iVar1 - (int)pTVar6);
+            (*(TradeLocation **)((char *)&this->wantedGoods + 0x4)) = (TradeLocation *)((char *)pTVar2 + (iVar1 - (int)pTVar6));
             pTVar6 = this;
           }
 LAB_0049c76c:
@@ -368,7 +368,7 @@ LAB_0049c76c:
           if (pTVar3 != pTVar6) {
             iVar1 = (*(int *)((char *)&this->goodsInStock + 0x4));
             memmove(pTVar3,pTVar6,iVar1 - (int)pTVar6);
-            (*(TradeLocation **)((char *)&this->goodsInStock + 0x4)) = pTVar3 + (iVar1 - (int)pTVar6);
+            (*(TradeLocation **)((char *)&this->goodsInStock + 0x4)) = (TradeLocation *)((char *)pTVar3 + (iVar1 - (int)pTVar6));
             pTVar6 = this;
             this_01 = pTVar2;
           }
@@ -3229,9 +3229,9 @@ LAB_0049f746:
                 pnVar9 = (nothrow_t *)((int)local_28 - (int)local_1c & 0xfffffffc);
                 pMVar8 = local_1c;
                 if ((nothrow_t *)0xfff < pnVar9) {
-                  pMVar8 = *(MetaGameAction **)(local_1c + -4);
+                  pMVar8 = *(MetaGameAction **)((char *)local_1c - 4);
                   pnVar9 = pnVar9 + 0x23;
-                  if ((MetaGameAction *)0x1f < local_1c + (-4 - (int)pMVar8)) goto LAB_0049f854;
+                  if ((MetaGameAction *)0x1f < (MetaGameAction *)((char *)local_1c + (-4 - (int)pMVar8))) goto LAB_0049f854;
                 }
                 operator_delete(pMVar8,pnVar9);
                 local_4c = (MetaGameAction *)0x0;
