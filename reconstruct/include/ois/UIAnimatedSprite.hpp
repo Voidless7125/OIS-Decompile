@@ -6,6 +6,40 @@
 
 class UIAnimatedSprite {
 public:
+// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UIAnimatedSprite.c
+// (2 definitions, 74 receiver-relative accesses -> 10 distinct offsets, 9 own 0x278..0x2b0) and
+// the factory UI_ModuleRepair.c:594-614 (`operator_new(0x2b8)` :594, Node::Node :601, vftable
+// :603, std::string +0x278 from the module name (+ "_Damaged"/"_Destroyed") :572-588/:599-605,
+// frameCount +0x290 = *(module+0x30) :606, frameIndex +0x294 = 0 :607, +0x298 = *(module+0x34)
+// :608, +0x29c/+0x2a0 zero :609-610, currentSprite +0x2a4 zero :611, frames vector
+// +0x2a8..+0x2b0 zero :612-614) plus the vector deleting dtor UIAnimatedSprite.c:79
+// `operator_delete(this, 0x2b8)`.
+//
+// sizeof(UIAnimatedSprite) == 0x2b8 (696).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// No ScreenElement base: the class derives directly from cocos2d::Node 0x278 (Node::Node call at
+// UI_ModuleRepair.c:601, dtor UIAnimatedSprite.c:77 `cocos2d::Node::~Node(this)`; own vftable
+// stored at :603 and reset at :25). Flat-header pad 0x000..0x278. The access at +0x10c is a Node
+// vtable slot, not a field.
+// Own layout: baseName std::string +0x278, frameCount int +0x290, frameIndex int +0x294,
+// unused +0x298/+0x29c/+0x2a0, currentSprite Sprite* +0x2a4, std::vector<Sprite*> frames
+// +0x2a8/+0x2ac/+0x2b0, tail pad +0x2b4.
+// Evidence: .agent/uianimatedsprite_offsets.md; asserts in
+// .agent/check_uianimatedsprite_layout.cpp.
+    char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): factory Node::Node UI_ModuleRepair.c:601, dtor UIAnimatedSprite.c:77; vtable slot +0x10c is a code call, not a field
+    std::string baseName;                      // +0x278  embedded std::string (0x18 bytes: buffer +0x278, size +0x288, cap +0x28c): sprite base name; factory copies the module name (+ "_Damaged"/"_Destroyed" suffix) into it (UI_ModuleRepair.c:572-588, :599-605); render uses it (or its heap pointer when cap > 0xf) as the "%s_%02d.png" format argument for frame 0..frameCount-1 (:120-124); dtor frees the heap buffer when cap > 0xf and resets len/cap/first byte (:58-76)
+    int frameCount;                            // +0x290  number of animation frames: factory stores *(module-definition+0x30) (UI_ModuleRepair.c:596, :606); render loads that many numbered frames when the frame vector is still empty (:118-138)
+    int frameIndex;                            // +0x294  index of the displayed frame: factory stores 0 (UI_ModuleRepair.c:607); render indexes the frame vector with it (:141) and shows that Sprite (:142-159); never changed in this dump
+    undefined4 field_0x298;                    // +0x298  untyped module-data value: factory stores *(module-definition+0x34) here (UI_ModuleRepair.c:598, :608); never read or written in UIAnimatedSprite.c itself
+    undefined4 field_0x29c;                    // +0x29c  zeroed by the factory (UI_ModuleRepair.c:609); never read or written elsewhere in this dump
+    undefined4 field_0x2a0;                    // +0x2a0  zeroed by the factory (UI_ModuleRepair.c:610); never read or written elsewhere in this dump
+    Sprite * currentSprite;                    // +0x2a4  currently displayed frame Sprite: factory zeroes it (UI_ModuleRepair.c:611); render stores frame vector[frameIndex] here (:141-142) and reads its texture-size virtual +0xb0 and display virtuals +0xa0/+0x48 (:144-157); released via vtable slot +0x134 and zeroed at the start of render (:112-115) and in the dtor (:26-29)
+    void * frameBegin;                         // +0x2a8  std::vector<Sprite*> begin (4-byte elements): factory zeroes it (UI_ModuleRepair.c:612); render loads and retains each "%s_%02d.png" frame (:124-136) and reuses the vector when non-empty (:118); dtor autoreleases each element (:30-43), resets end = begin (:43) and frees the block (:44-57)
+    void * frameEnd;                           // +0x2ac  end pointer of the std::vector<Sprite*> at +0x2a8: factory zeroes it (UI_ModuleRepair.c:613); render tests whether it is < 4 bytes past begin (:118) and advances it +4 per pushed frame (:128-135); dtor computes (end - begin) >> 2 for the autorelease loop and resets it to begin (:32-43); zeroed by dtor (:55)
+    void * frameCap;                           // +0x2b0  capacity pointer of the std::vector<Sprite*> at +0x2a8: factory zeroes it (UI_ModuleRepair.c:614); compared with end before _Emplace_reallocate (:129); dtor frees block size (cap - begin) & ~3 (:46) and zeroes it (:56)
+    char pad_0x2b4[4];                         // +0x2b4  tail padding to sizeof(UIAnimatedSprite) == 0x2b8
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void render();
     static undefined4 vftable;  // data symbol used as UIAnimatedSprite::vftable
 };
+static_assert(sizeof(UIAnimatedSprite) == 0x2b8, "sizeof(UIAnimatedSprite)");
