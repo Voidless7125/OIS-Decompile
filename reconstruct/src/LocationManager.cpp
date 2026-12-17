@@ -70,8 +70,8 @@ LAB_00404470:
         do {
           bVar3 = (*(Requirement **)
                               (*(int *)(*(int *)(iVar7 + uVar2 * 4) + 8) + uVar9 * 4))->checkReq(
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           uVar9 = uVar9 + 1;
           local_11 = local_11 & -bVar3;
           iVar7 = *(int *)((char *)this + 4);
