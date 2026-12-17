@@ -6,8 +6,36 @@
 
 class UI_Multimeter {
 public:
+// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Multimeter.c
+// (4 definitions, 135 receiver-relative accesses -> 11 distinct offsets, 8 own 0x428..0x444) and
+// the factory Screen_Custom.c:453-468 (widget type 0x12: `operator_new(0x448)` :453,
+// ScreenElement ctor :455-457, vftable :459, Sprite* +0x428..+0x438 zeroed :460-464, floats
+// +0x43c/+0x440 = -86.0f (0xc2ac0000) :466-467, byte +0x444 = 0 :468) plus the scalar deleting
+// dtor UI_Multimeter.c:44 `operator_delete(this, 0x448)`.
+//
+// sizeof(UI_Multimeter) == 0x448 (1096).  32-bit MSVC: pointers 4 bytes, float 4.
+// Base is ScreenElement 0x428 (dtor :40-42 resets ScreenElement::vftable and destroys Widget at
+// +0x290 / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots
+// +0x108/+0x10c/+0x290, dirty byte +0x288, Widget at +0x290) are inherited ScreenElement fields.
+// Own layout: five Sprite* +0x428..+0x438 (background, indicator, indicator base, border,
+// status light), indicatorAngle float +0x43c, targetAngle float +0x440, lightIsGreen bool +0x444,
+// tail pad +0x445.
+// Evidence: .agent/ui_multimeter_offsets.md; asserts in .agent/check_ui_multimeter_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288); factory Screen_Custom.c:455-457, dtor UI_Multimeter.c:40-42
+    Sprite * backgroundSprite;                 // +0x428  meter background Sprite: loaded in render from "Enceladus_Multimeter_Background.png" / "Proxima_Multimeter_Background.png" / "Remora_Multimeter_Background.png" / "Ventarii_Multimeter_Background.png" depending on the ship name (:114-144), attached through virtual +0x108 (:146); used for its texture size (virtual +0xb0) to centre the indicator/base/border (:163, :181) and to set the content size (:198-200); released/zeroed by cleanupRender (:56-59) and the dtor (:20-23)
+    Sprite * indicatorSprite;                  // +0x42c  needle Sprite ("Ventarii_Multimeter_Indicator.png", :150-153): scaled 1.0 (:154-159), positioned and rotated by its virtual +0xbc with indicatorAngle (:168-169) in render and specialDataCheckFunction (:275); released/zeroed by cleanupRender (:60-63) and the dtor (:24-27)
+    Sprite * indicatorBaseSprite;              // +0x430  indicator base Sprite ("Ventarii_Multimeter_Indicator_Base.png", :173-176), positioned and attached in render (:177-188); released/zeroed by cleanupRender (:64-67) and the dtor (:28-31)
+    Sprite * borderSprite;                     // +0x434  bezel Sprite ("Ventarii_Multimeter_Border.png", :191-193), attached at z-order 3 (:194-195); released/zeroed by cleanupRender (:68-71) and the dtor (:32-35)
+    Sprite * lightSprite;                      // +0x438  red/green status light Sprite: recreated by specialDataCheckFunction from "Ventarii_Multimeter_RedLight.png" when efficiency is 0 or "Ventarii_Multimeter_GreenLight.png" otherwise (:278-308), attached through virtual +0x108 (:309-310); released/zeroed by cleanupRender (:72-75) and the dtor (:36-39)
+    float indicatorAngle;                      // +0x43c  current needle angle in degrees: factory initialises it to -86.0f (0xc2ac0000, Screen_Custom.c:466); specialDataCheckFunction moves it toward targetAngle by param_1 * 90.0 per second, clamping at the target (:249-273), and applies it to indicatorSprite virtual +0xbc (:275); render reads it for the same rotation (:168)
+    float targetAngle;                         // +0x440  target needle angle: factory initialises it to -86.0f (Screen_Custom.c:467); specialDataCheckFunction computes it from the selected module's efficiency percentage ((eff/2 clamped to 100)/100 * 172.0 - 86.0, :236-242), adds rand() jitter when unchanged (:244-246) and stores it (:248)
+    bool lightIsGreen;                         // +0x444  status-light state: factory zeroes it (Screen_Custom.c:468); specialDataCheckFunction sets it to 0 for the red light (efficiency 0, :282) or 1 for the green light (:295) and only reloads lightSprite when the state changes (:279-301)
+    char pad_0x445[3];                         // +0x445  tail padding to sizeof(UI_Multimeter) == 0x448
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
     static undefined4 vftable;  // data symbol used as UI_Multimeter::vftable
 };
+static_assert(sizeof(UI_Multimeter) == 0x448, "sizeof(UI_Multimeter)");

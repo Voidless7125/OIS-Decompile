@@ -6,9 +6,36 @@
 
 class UI_NewsTicker {
 public:
+// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_NewsTicker.c
+// (5 definitions, 105 receiver-relative accesses -> 11 distinct offsets, 7 own 0x428..0x440) and
+// the factory Screen_Custom.c:1691-1704 (`renderNewsTicker`: `operator_new(0x448)` :1691,
+// ScreenElement ctor :1694-1696, vftable :1697, float +0x428 and two 12-byte vector triples
+// +0x42c..+0x434 / +0x438..+0x440 all zeroed :1698-1704) plus the scalar deleting dtor
+// UI_NewsTicker.c:11 `operator_delete(this, 0x448)`.
+//
+// sizeof(UI_NewsTicker) == 0x448 (1096).  32-bit MSVC: pointers 4 bytes, float 4.
+// Base is ScreenElement 0x428 (dtor :99-101 resets ScreenElement::vftable and destroys Widget at
+// +0x290 / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots
+// +0x10c/+0x290, ScreenInterface* +0x278, dirty byte +0x288, Widget at +0x290) are inherited
+// ScreenElement fields.
+// Own layout: scrollX float +0x428, label std::vector<UIText*> +0x42c..+0x434, second (unused)
+// label std::vector<UIText*> +0x438..+0x440, tail pad +0x444.
+// Evidence: .agent/ui_newsticker_offsets.md; asserts in .agent/check_ui_newsticker_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288); factory Screen_Custom.c:1694-1696, dtor UI_NewsTicker.c:99-101
+    float scrollX;                             // +0x428  horizontal scroll offset of the ticker text: render initialises it from the ScreenInterface width (+0x68, :221); specialDataCheckFunction subtracts param_1 * 24.0 (24 px/s, :267), wraps it to the screen width when it falls below -textWidth (:268-273) and applies it through the first label's virtual +0x68 setPositionX (:274)
+    void * labelBegin;                         // +0x42c  std::vector<UIText*> begin (4-byte elements): factory zeroes it (Screen_Custom.c:1699); render pushes the created UIText (:228-236); cleanupRender and the dtor release each element through vtable +0x138 (:117-129, :54-66), reset end = begin (:52, :143) and the dtor frees the block (:81-98); specialDataCheckFunction tests end != begin (:266) and reads the first label (:268)
+    void * labelEnd;                           // +0x430  end pointer of the std::vector<UIText*> at +0x42c: factory zeroes it (Screen_Custom.c:1700); render compares it with cap before _Emplace_reallocate and advances it +4 (:228-236); cleanupRender/dtor count entries with (end - begin) >> 2 and reset it to begin (:52, :143); dtor frees block size (cap - begin) & ~3 (:83) and zeroes it (:95)
+    void * labelCap;                           // +0x434  capacity pointer of the std::vector<UIText*> at +0x42c: factory zeroes it (Screen_Custom.c:1701); compared with end before _Emplace_reallocate (:229); dtor frees block size (cap - begin) & ~3 (:83) and zeroes it (:97)
+    void * altLabelBegin;                      // +0x438  std::vector<UIText*> begin (4-byte elements), second ticker label vector: factory zeroes it (Screen_Custom.c:1702); cleanupRender and the dtor release each element through vtable +0x138 (:40-50, :117-128), reset end = begin (:52, :129) and the dtor frees the block (:67-80); never populated in this dump
+    void * altLabelEnd;                        // +0x43c  end pointer of the std::vector<UIText*> at +0x438: factory zeroes it (Screen_Custom.c:1703); cleanupRender/dtor count entries with (end - begin) >> 2 and reset it to begin (:41-52, :118-129); dtor frees block size (cap - begin) & ~3 (:69) and zeroes it (:78)
+    void * altLabelCap;                        // +0x440  capacity pointer of the std::vector<UIText*> at +0x438: factory zeroes it (Screen_Custom.c:1704); dtor frees block size (cap - begin) & ~3 (:69) and zeroes it (:79); never otherwise read in this dump
+    char pad_0x444[4];                         // +0x444  tail padding to sizeof(UI_NewsTicker) == 0x448
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     ~UI_NewsTicker();
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
     static undefined4 vftable;  // data symbol used as UI_NewsTicker::vftable
 };
+static_assert(sizeof(UI_NewsTicker) == 0x448, "sizeof(UI_NewsTicker)");

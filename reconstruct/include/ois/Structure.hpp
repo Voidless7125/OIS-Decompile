@@ -6,5 +6,23 @@
 
 class Structure {
 public:
+// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/Structure.c
+// (1 definition, 8 receiver-relative accesses -> 3 distinct offsets, plus the string buffer read
+// at offset 0) and the inline construction in GameData::getStructure (GameData.c:903
+// `operator_new(0x24)`, std::string copy-ctor at +0x00 :907-908, vector triple +0x18/+0x1c/+0x20
+// zeroed :909-911); DataLoader::createRoom pushes Room* entries into the vector
+// (DataLoader.c:44585-44592).
+//
+// sizeof(Structure) == 0x24 (36).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// No vtable, no base class.  Layout: name std::string +0x000 (buffer +0x00, size +0x10,
+// cap +0x14), std::vector<Room*> rooms +0x18/+0x1c/+0x20.
+// Evidence: .agent/structure_offsets.md; asserts in .agent/check_structure_layout.cpp.
+    std::string name;                          // +0x000  embedded std::string (0x18 bytes: buffer +0x00, size +0x10, cap +0x14): structure name; copy-constructed from the getStructure argument (GameData.c:907-908); getRoom tests the capacity byte +0x14 > 0xf (:24) and passes the heap buffer when so (:25) to debugPrint "Unknown room %d in structure %s" (:27)
+    void * roomsBegin;                         // +0x018  std::vector<Room*> begin (4-byte elements): zeroed by the inline ctor (GameData.c:909); DataLoader::createRoom pushes each new Room (:44585-44592); getRoom computes (end - begin) >> 2 for the entry count (:14) and indexes it (:17)
+    void * roomsEnd;                           // +0x01c  end pointer of the std::vector<Room*> at +0x18: zeroed by the inline ctor (GameData.c:910); DataLoader::createRoom compares it with cap before _Emplace_reallocate and advances it +4 (:44587-44592); getRoom computes its size against begin (:14)
+    void * roomsCap;                           // +0x020  capacity pointer of the std::vector<Room*> at +0x18: zeroed by the inline ctor (GameData.c:911); compared with end before _Emplace_reallocate (DataLoader.c:44587); no other use in this dump
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     Room * getRoom(int param_1);
 };
+static_assert(sizeof(Structure) == 0x24, "sizeof(Structure)");

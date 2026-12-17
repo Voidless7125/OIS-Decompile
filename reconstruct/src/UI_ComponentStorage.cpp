@@ -12,15 +12,15 @@ void UI_ComponentStorage::cleanupRender()
   uint uVar2;
   
   uVar2 = 0;
-  iVar1 = *(int *)((char *)this + 0x444);
-  if (*(int *)((char *)this + 0x448) - iVar1 >> 2 != 0) {
+  iVar1 = (*(int *)&this->traySpriteBegin);
+  if ((*(int *)&this->traySpriteEnd) - iVar1 >> 2 != 0) {
     do {
-      (**(code **)(**(int **)(*(int *)((char *)this + 0x444) + uVar2 * 4) + 0x138))(1);
+      (**(code **)(**(int **)((*(int *)&this->traySpriteBegin) + uVar2 * 4) + 0x138))(1);
       uVar2 = uVar2 + 1;
-      iVar1 = *(int *)((char *)this + 0x444);
-    } while (uVar2 < (uint)(*(int *)((char *)this + 0x448) - iVar1 >> 2));
+      iVar1 = (*(int *)&this->traySpriteBegin);
+    } while (uVar2 < (uint)((*(int *)&this->traySpriteEnd) - iVar1 >> 2));
   }
-  *(int *)((char *)this + 0x448) = iVar1;
+  (*(int *)&this->traySpriteEnd) = iVar1;
   return;
 }
 
@@ -173,13 +173,13 @@ void UI_ComponentStorage::specialDataCheckFunction(float param_1)
   
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     local_8 = this;
-    if (*(int *)((char *)this + 0x434) != **(int **)((char *)this + 0x438)) {
-      *(int *)((char *)this + 0x434) = **(int **)((char *)this + 0x438);
+    if (this->cachedSelection != *this->selectedComponent) {
+      this->cachedSelection = *this->selectedComponent;
       (**(code **)(*(int *)this + 0x294))();
     }
-    this_00 = (ghidra::vector *)((char *)this + 0x428);
+    this_00 = (ghidra::vector *)&this->componentDataBegin;
     iVar5 = *(int *)this_00;
-    local_14 = (AnimationFrames *)(*(int *)((char *)this + 0x42c) - iVar5 >> 2);
+    local_14 = (AnimationFrames *)((*(int *)&this->componentDataEnd) - iVar5 >> 2);
     local_10 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44);
     local_c = (AnimationFrames *)
               (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x48) - local_10 >> 2);
@@ -206,10 +206,10 @@ void UI_ComponentStorage::specialDataCheckFunction(float param_1)
         operator_delete(*(void **)(*(int *)this_00 + uVar6 * 4),(nothrow_t *)0x8);
         uVar6 = uVar6 + 1;
         iVar5 = *(int *)this_00;
-      } while (uVar6 < (uint)(*(int *)((char *)this + 0x42c) - iVar5 >> 2));
+      } while (uVar6 < (uint)((*(int *)&this->componentDataEnd) - iVar5 >> 2));
     }
     uVar6 = 0;
-    *(int *)(local_8 + 0x42c) = iVar5;
+    (*(int *)&local_8->componentDataEnd) = iVar5;
     if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x48) -
         *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44) >> 2 != 0) {
       do {
@@ -223,14 +223,14 @@ void UI_ComponentStorage::specialDataCheckFunction(float param_1)
         *(undefined4 *)(local_14 + 4) =
              **(undefined4 **)
                (*(int *)(*(int *)(*(int *)(pGVar4 + 0xd0) + 0x1f8) + 0x44) + uVar6 * 4);
-        ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);
-        if (*(AnimationFrames ***)((char *)this + 0x430) == ppAVar2) {
+        ppAVar2 = (*(AnimationFrames ***)&this->componentDataEnd);
+        if ((*(AnimationFrames ***)&this->componentDataCap) == ppAVar2) {
           ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,&local_14);
           pGVar4 = g_gameData;
         }
         else {
           *ppAVar2 = local_14;
-          *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
+          (*(int *)&this->componentDataEnd) = (*(int *)&this->componentDataEnd) + 4;
         }
         uVar6 = uVar6 + 1;
       } while (uVar6 < (uint)(*(int *)(*(int *)(*(int *)(pGVar4 + 0xd0) + 0x1f8) + 0x48) -
@@ -277,22 +277,22 @@ void UI_ComponentStorage::render()
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))();
   local_1c = 0xffffffff;
-  *(int *)((char *)this + 0x43c) = *(int *)((char *)this + 0x2a0) / 0x28;
-  *(int *)((char *)this + 0x440) = *(int *)((char *)this + 0x2a4) / 0x28;
+  this->gridColumns = *(int *)((char *)this + 0x2a0) / 0x28;
+  this->gridRows = *(int *)((char *)this + 0x2a4) / 0x28;
   uStack_78 = 0x566d11;
   ghidra::str::assign((std::string *)&stack0xffffff94,"invmode",7);
   bVar4 = ((Widget *)((char *)this + 0x290))->getOptionAsBool(*(std::string *)(&stack0xffffff94));
-  uVar8 = **(uint **)((char *)this + 0x438);
+  uVar8 = *(*(uint **)&this->selectedComponent);
   uVar9 = uVar8;
   if ((!bVar4) && (uVar9 = local_1c, 99 < (int)uVar8)) {
     uVar9 = uVar8 - 100;
   }
   local_1c = uVar9;
-  iVar5 = *(int *)((char *)this + 0x440);
+  iVar5 = this->gridRows;
   iVar7 = *(int *)(g_gameData + 0xd0);
   uVar8 = *(uint *)(iVar7 + 0x1e0);
   uVar9 = uVar8;
-  if ((int)uVar8 < (int)(*(int *)((char *)this + 0x43c) * iVar5 + uVar8)) {
+  if ((int)uVar8 < (int)(this->gridColumns * iVar5 + uVar8)) {
     do {
       iVar1 = *(int *)(*(int *)(iVar7 + 0x1f8) + 0x44);
       if ((uint)(*(int *)(*(int *)(iVar7 + 0x1f8) + 0x48) - iVar1 >> 2) <= uVar8) break;
@@ -323,15 +323,15 @@ void UI_ComponentStorage::render()
       local_28 = local_28 * 0x28;
       (**(code **)(*(int *)pAVar3 + 0x48))();
       (**(code **)(*(int *)this + 0x108))();
-      ppAVar2 = *(AnimationFrames ***)((char *)this + 0x448);
-      this_00 = (ghidra::vector *)((char *)this + 0x444);
+      ppAVar2 = (*(AnimationFrames ***)&this->traySpriteEnd);
+      this_00 = (ghidra::vector *)&this->traySpriteBegin;
       local_2c = pAVar3;
-      if (*(AnimationFrames ***)((char *)this + 0x44c) == ppAVar2) {
+      if ((*(AnimationFrames ***)&this->traySpriteCap) == ppAVar2) {
         ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,&local_2c);
       }
       else {
         *ppAVar2 = local_18;
-        *(int *)((char *)this + 0x448) = *(int *)((char *)this + 0x448) + 4;
+        (*(int *)&this->traySpriteEnd) = (*(int *)&this->traySpriteEnd) + 4;
       }
       if (uVar8 == local_1c) {
         uStack_80 = uStack_80 & 0xffffff00;
@@ -346,14 +346,14 @@ void UI_ComponentStorage::render()
         pAStack_7c = local_18;
         uStack_80 = 0x566f70;
         (**(code **)(*(int *)this + 0x108))();
-        ppAVar2 = *(AnimationFrames ***)((char *)this + 0x448);
+        ppAVar2 = (*(AnimationFrames ***)&this->traySpriteEnd);
         local_2c = local_18;
-        if (*(AnimationFrames ***)((char *)this + 0x44c) == ppAVar2) {
+        if ((*(AnimationFrames ***)&this->traySpriteCap) == ppAVar2) {
           ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,&local_2c);
         }
         else {
           *ppAVar2 = local_18;
-          *(int *)((char *)this + 0x448) = *(int *)((char *)this + 0x448) + 4;
+          (*(int *)&this->traySpriteEnd) = (*(int *)&this->traySpriteEnd) + 4;
         }
       }
       puVar6 = (undefined4 *)((int)local_20[1] + 0x68);
@@ -371,20 +371,20 @@ void UI_ComponentStorage::render()
       pAStack_7c = local_18;
       uStack_80 = 0x567038;
       (**(code **)(*(int *)this + 0x108))();
-      ppAVar2 = *(AnimationFrames ***)((char *)this + 0x448);
+      ppAVar2 = (*(AnimationFrames ***)&this->traySpriteEnd);
       local_2c = local_18;
-      if (*(AnimationFrames ***)((char *)this + 0x44c) == ppAVar2) {
+      if ((*(AnimationFrames ***)&this->traySpriteCap) == ppAVar2) {
         ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,&local_2c);
       }
       else {
         *ppAVar2 = local_18;
-        *(int *)((char *)this + 0x448) = *(int *)((char *)this + 0x448) + 4;
+        (*(int *)&this->traySpriteEnd) = (*(int *)&this->traySpriteEnd) + 4;
       }
       uVar8 = uVar8 + 1;
-      iVar5 = *(int *)((char *)this + 0x440);
+      iVar5 = this->gridRows;
       iVar7 = *(int *)(g_gameData + 0xd0);
       uVar9 = *(uint *)(iVar7 + 0x1e0);
-    } while ((int)uVar8 < (int)(*(int *)((char *)this + 0x43c) * iVar5 + uVar9));
+    } while ((int)uVar8 < (int)(this->gridColumns * iVar5 + uVar9));
   }
   iVar5 = *(int *)this;
   new (local_24) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
@@ -428,10 +428,10 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
   // [seh] local_8 = 0;
   pUVar8 = this;
   iVar4 = (**(code **)(*(int *)this + 0xb0))();
-  iVar7 = *(int *)((char *)this + 0x440);
+  iVar7 = this->gridRows;
   pNVar5 = (NetworkData *)(int)((float)iVar7 - (*(float *)(iVar4 + 4) - param_3) / 40.0);
   pNVar6 = pNVar5 + iVar7 * (int)(param_2 / 40.0);
-  if (((int)pNVar6 < 0) || (*(int *)((char *)this + 0x43c) * iVar7 <= (int)pNVar6)) {
+  if (((int)pNVar6 < 0) || (this->gridColumns * iVar7 <= (int)pNVar6)) {
     if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
       // [seh] ExceptionList = local_10;
       return;
@@ -513,8 +513,8 @@ int UI_ComponentStorage::getElement(float param_2, float param_3)
   // [seh] local_8 = 0;
   // [cookie] iVar2 = (**(code **)(*(int *)this + 0xb0))(___security_cookie ^ (uint)&stack0xfffffffc);
   iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8);
-  uVar3 = ((int)((float)*(int *)((char *)this + 0x440) - (*(float *)(iVar2 + 4) - param_3) / 40.0) -
-          (int)(param_2 / -40.0) * *(int *)((char *)this + 0x440)) +
+  uVar3 = ((int)((float)this->gridRows - (*(float *)(iVar2 + 4) - param_3) / 40.0) -
+          (int)(param_2 / -40.0) * this->gridRows) +
           *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e0);
   if ((uint)(*(int *)(iVar1 + 0x48) - *(int *)(iVar1 + 0x44) >> 2) <= uVar3) {
     uVar3 = 0xffffffff;

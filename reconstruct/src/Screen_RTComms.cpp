@@ -37,12 +37,12 @@ void Screen_RTComms::configure()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)((char *)this + 0x14) = 0x35;
-  *(undefined4 *)((char *)this + 0x18) = 0x1e;
+  this->width = 0x35;
+  this->height = 0x1e;
   new ((void *)(local_1b4)) Widget();
   // [seh] local_8 = 0;
-  local_1a4 = *(undefined4 *)((char *)this + 0x14);
-  local_1a0 = *(undefined4 *)((char *)this + 0x18);
+  local_1a4 = this->width;
+  local_1a0 = this->height;
   pTVar2 = (TextField *)operator_new(0x15c00);
   // [seh] local_8._0_1_ = 1;
   local_1b8 = (undefined4)((AnimationFrames *)pTVar2);
@@ -51,16 +51,16 @@ void Screen_RTComms::configure()
   pWStack_1f8 = local_1b4;
   pTVar2 = (TextField *)new ((void *)(pTVar2)) TextField();
   // [seh] local_8._0_1_ = 0;
-  *(TextField **)((char *)this + 0x1c) = pTVar2;
+  this->textField = pTVar2;
   (pTVar2)->update();
-  (**(code **)(**(int **)((char *)this + 0x1c) + 0x2c))();
+  (**(code **)(*(*(int **)&this->textField) + 0x2c))();
   // [seh] local_8._0_1_ = 2;
-  (**(code **)(**(int **)((char *)this + 0x1c) + 0xa0))();
+  (**(code **)(*(*(int **)&this->textField) + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  (**(code **)(**(int **)((char *)this + 0x1c) + 0x48))();
-  (*(Ref **)((char *)this + 0x1c))->retain();
+  (**(code **)(*(*(int **)&this->textField) + 0x48))();
+  ((*(Ref **)&this->textField))->retain();
   iVar7 = *(int *)((char *)this + 0xc);
-  local_1b8 = (undefined4)(*(AnimationFrames **)((char *)this + 0x1c));
+  local_1b8 = (undefined4)((*(AnimationFrames **)&this->textField));
   ppAVar1 = *(AnimationFrames ***)(iVar7 + 0x194);
   if (*(AnimationFrames ***)(iVar7 + 0x198) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
@@ -73,11 +73,11 @@ void Screen_RTComms::configure()
   this_00 = (TextEngine *)operator_new(0x150);
   // [seh] local_8._0_1_ = 3;
   pWStack_1f8 = (Widget *)0x54a0a0;
-  uVar3 = (undefined4)(new (this_00) TextEngine(*(TextField **)((char *)this + 0x1c),(int)((char *)this + 0x24),*(int *)((char *)this + 0x14),
-                     *(int *)((char *)this + 0x18),(ghidra::vector *)((char *)this + 0x24)));
+  uVar3 = (undefined4)(new (this_00) TextEngine(this->textField,(int)&this->linesBegin,this->width,
+                     this->height,(ghidra::vector *)&this->linesBegin));
   pCVar4 = (CommsManager *)ghidra::Singleton<void>::instance;
   // [seh] local_8._0_1_ = 0;
-  *(undefined4 *)((char *)this + 0x20) = uVar3;
+  (*(undefined4 *)&this->textEngine) = uVar3;
   if (pCVar4 == (CommsManager *)0x0) {
     pCVar4 = (CommsManager *)operator_new(0x20);
     ghidra::Singleton<void>::instance = pCVar4;
@@ -88,7 +88,7 @@ void Screen_RTComms::configure()
     *(undefined4 *)(pCVar4 + 0x14) = 0;
     *(undefined4 *)(pCVar4 + 0x18) = 0;
     *(undefined4 *)(pCVar4 + 0x1c) = 0;
-    uVar3 = *(undefined4 *)((char *)this + 0x20);
+    uVar3 = (*(undefined4 *)&this->textEngine);
   }
   *(undefined4 *)(pCVar4 + 0x10) = uVar3;
   local_1c = 0;
@@ -132,8 +132,8 @@ void Screen_RTComms::configure()
     *(undefined4 *)(pCVar4 + 0x18) = 0;
     *(undefined4 *)(pCVar4 + 0x1c) = 0;
   }
-  *(undefined4 *)(pCVar4 + 4) = *(undefined4 *)((char *)this + 0x14);
-  *(undefined4 *)(pCVar4 + 8) = *(undefined4 *)((char *)this + 0x18);
+  *(undefined4 *)(pCVar4 + 4) = this->width;
+  *(undefined4 *)(pCVar4 + 8) = this->height;
   ((byte *)(pCVar4))[0xc] = 1;
   (local_1b4)->~Widget();
   // [seh] ExceptionList = local_10;
@@ -178,7 +178,7 @@ void Screen_RTComms::update(float param_1)
       return;
     }
   }
-  this_00 = *(TextEngine **)((char *)this + 0x20);
+  this_00 = this->textEngine;
   puVar1 = *(undefined4 **)(this_00 + 8);
   uStack_1c = 0x54a2a7;
   ghidra::lib::_Destroy_range___x28_x29(pbVar4,unaff_EDI,unaff_ESI);
@@ -201,8 +201,8 @@ void Screen_RTComms::update(float param_1)
   uStack_1c = 0;
   abStack_2c[0] = (std::string)0x0;
   ghidra::str::assign(abStack_2c,pcVar5,uVar6);
-  (*(TextEngine **)((char *)this + 0x20))->addLine(*(std::string *)(abStack_2c));
-  (*(TextEngine **)((char *)this + 0x20))->render();
+  (this->textEngine)->addLine(*(std::string *)(abStack_2c));
+  (this->textEngine)->render();
   return;
 }
 
@@ -320,7 +320,7 @@ void Screen_RTComms::render()
       iVar5 = *(int *)(pCVar4 + 0x14);
     } while (uVar8 < (uint)(*(int *)(pCVar4 + 0x18) - iVar5 >> 2));
   }
-  (*(TextEngine **)(local_14 + 0x20))->render();
+  (local_14->textEngine)->render();
   // [seh] ExceptionList = local_10;
   return;
 }
