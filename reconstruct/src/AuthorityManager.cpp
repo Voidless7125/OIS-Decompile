@@ -158,7 +158,7 @@ void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
     debugPrint("ERROR","Belligerant reported who no longer exists.");
   }
   else {
-    pSVar7 = pSVar1 + 8;
+    pSVar7 = (Ship *)((char *)pSVar1 + 8);
     uStack_44 = 0x4a8bda;
     debugPrint("GAME","Belligerant reported: %s / %s");
     piVar2 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->belligerentsMapHead,(std::string *)&param_3);
@@ -166,10 +166,10 @@ void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
     if ((((byte *)pSVar1)[0x234] != (byte)0x0) && (*(char *)(*(int *)(pSVar1 + 0x40) + 0x34) != '\0')) {
       local_14 = (Faction *)0x0;
       ghidra::str::ctor
-                (local_48,(std::string *)(*(int *)(pSVar1 + 0x24) + 0xf0));
+                (local_48,(std::string *)(*(int *)((char *)pSVar1 + 0x24) + 0xf0));
       this_00 = GameData::getSpaceStation(*(std::string *)(local_48));
       if (this_00 != (SpaceStation *)0x0) {
-        local_14 = (*(Sector **)(pSVar1 + 0x24))->getMainFaction();
+        local_14 = (*(Sector **)((char *)pSVar1 + 0x24))->getMainFaction();
         if (param_2 == '\0') {
           iVar8 = 1000;
         }
@@ -194,11 +194,11 @@ void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
       // [seh] local_8._0_1_ = 0;
       Analytics::logEvent(*(std::string *)(&stack0xffffffb4), *(std::string *)(&stack0xffffff9c), *(std::string *)(&stack0xffffff84), 0.0f);
       if (param_2 == '\0') {
-        // [seh] puStack_58 = (undefined4 *)(*(int *)(pSVar1 + 0x24) + 0x1c);
-        if (0xf < *(uint *)(*(int *)(pSVar1 + 0x24) + 0x30)) {
+        // [seh] puStack_58 = (undefined4 *)(*(int *)((char *)pSVar1 + 0x24) + 0x1c);
+        if (0xf < *(uint *)(*(int *)((char *)pSVar1 + 0x24) + 0x30)) {
           // [seh] puStack_58 = (undefined4 *)*puStack_58;
         }
-        if (0xf < *(uint *)(pSVar1 + 0x1c)) {
+        if (0xf < *(uint *)((char *)pSVar1 + 0x1c)) {
           pSVar7 = *(Ship **)pSVar7;
         }
         local_60 = 
@@ -214,11 +214,11 @@ void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
         // [seh] local_8._0_1_ = 9;
       }
       else {
-        // [seh] puStack_58 = (undefined4 *)(*(int *)(pSVar1 + 0x24) + 0x1c);
-        if (0xf < *(uint *)(*(int *)(pSVar1 + 0x24) + 0x30)) {
+        // [seh] puStack_58 = (undefined4 *)(*(int *)((char *)pSVar1 + 0x24) + 0x1c);
+        if (0xf < *(uint *)(*(int *)((char *)pSVar1 + 0x24) + 0x30)) {
           // [seh] puStack_58 = (undefined4 *)*puStack_58;
         }
-        if (0xf < *(uint *)(pSVar1 + 0x1c)) {
+        if (0xf < *(uint *)((char *)pSVar1 + 0x1c)) {
           pSVar7 = *(Ship **)pSVar7;
         }
         local_60 = 
