@@ -1543,12 +1543,12 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
   *(Ship **)(g_gameData + 0xd0) = pSVar8;
   iVar18 = (int)local_48->saveData[*(int *)(g_gameLogic + 0x74)];
   pbVar15 = (std::string *)(iVar18 + 0x30);
-  if ((std::string *)(pSVar8 + 0x80) != pbVar15) {
+  if ((std::string *)((char *)pSVar8 + 0x80) != pbVar15) {
     if (0xf < *(uint *)(iVar18 + 0x44)) {
       pbVar15 = *(std::string **)pbVar15;
     }
     ghidra::str::assign
-              ((std::string *)(pSVar8 + 0x80),(char *)pbVar15,*(uint *)(iVar18 + 0x40));
+              ((std::string *)((char *)pSVar8 + 0x80),(char *)pbVar15,*(uint *)(iVar18 + 0x40));
   }
   fread(&_DstBuf_0065d514,4,1,(FILE *)param_1);
   fread(&_DstBuf_0065d520,4,1,(FILE *)param_1);
