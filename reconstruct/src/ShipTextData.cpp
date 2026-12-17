@@ -639,7 +639,7 @@ Ship * ShipTextData::getDesiredOrbit(Ship * param_1, Ship * param_2)
   iVar2 = param_2->field_0xf0;
   *(undefined4 *)((char *)param_1 + 0x10) = 0;
   *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
-  pcVar3 = (&PTR_s_Standard_005e0d74)[iVar2];
+  pcVar3 = (char *)(&PTR_s_Standard_005e0d74)[iVar2];
   *(byte *)(param_1) = 0;
   pcVar4 = pcVar3;
   do {
@@ -670,7 +670,7 @@ Ship * ShipTextData::getOrbit(Ship * param_1, Ship * param_2)
   iVar2 = param_2->field_0xe8;
   *(undefined4 *)((char *)param_1 + 0x10) = 0;
   *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
-  pcVar3 = (&PTR_s_Standard_005e0d74)[iVar2];
+  pcVar3 = (char *)(&PTR_s_Standard_005e0d74)[iVar2];
   *(byte *)(param_1) = 0;
   pcVar4 = pcVar3;
   do {
@@ -6176,7 +6176,7 @@ Ship * ShipTextData::getCommsEmailState(Ship * param_1, Ship * param_2)
     this_ = ghidra::any_singleton();
     iVar2 = (this_)->getUnsentEmailCount();
     strUsingArgs((char *)param_1,"`2E. Queue : `%c%d",
-                 (uint)(*pEVar1 == (byte)0x0) * 2 + 0x30,iVar2);
+                 (uint)(pEVar1->blinkFlag == 0) * 2 + 0x30,iVar2);
     return param_1;
   }
   *(undefined4 *)((char *)param_1 + 0x10) = 0;
@@ -6240,7 +6240,7 @@ void ShipTextData::getMooringState(Ship * param_1, Ship * param_2)
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
-      pcVar5 = (&PTR_s_Debris_005e19b0)[*(int *)(param_2->field_0x174 + 0x60)];
+      pcVar5 = (char *)(&PTR_s_Debris_005e19b0)[*(int *)(param_2->field_0x174 + 0x60)];
       pcVar4 = pcVar5;
       do {
         cVar1 = *pcVar4;
@@ -8208,7 +8208,7 @@ void ShipTextData::getSensorSummary(Ship * param_1, Ship * param_2)
   GameObject *pGVar12;
   float fVar13;
   double dVar14;
-  undefined1 auVar15 [16];
+  ois_xmm16 auVar15;
   float fVar16;
   float local_e8;
   float local_e4;
@@ -9273,9 +9273,9 @@ void ShipTextData::getSensorAdditional(Ship * param_1, Ship * param_2)
           operator_delete(pvVar13,pnVar14);
         }
         local_fc = (float)*(double *)((char *)pGVar1 + 0x20);
-        local_f8 = (Ship *)(float)*(double *)((char *)pGVar1 + 0x28);
+        *(float *)&local_f8 = (float)*(double *)((char *)pGVar1 + 0x28);
         local_f4 = (float)*(double *)((char *)pSVar3 + 0x28);
-        local_f0 = (Ship *)(float)*(double *)((char *)pSVar3 + 0x30);
+        *(float *)&local_f0 = (float)*(double *)((char *)pSVar3 + 0x30);
         // [seh] local_8._0_1_ = 0x17;
         fVar17 = ((Vec2 *)&local_f4)->getDistance(*(Vec2 *)&local_fc);
         pcVar15 = (char *)strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar17);
@@ -9875,7 +9875,7 @@ Ship * ShipTextData::getCargoViewText(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getCargoViewText();
+  (Singleton<TradeEngine>::instance)->getCargoViewText();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10090,7 +10090,7 @@ Ship * ShipTextData::getTradeStrTop(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getCurrentTopStr((Shop)param_1);
+  (Singleton<TradeEngine>::instance)->getCurrentTopStr((Shop)param_1);
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10166,7 +10166,7 @@ Ship * ShipTextData::getTradeCommodityIcon(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getCurrentIcon((Shop)param_1);
+  (Singleton<TradeEngine>::instance)->getCurrentIcon((Shop)param_1);
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10199,7 +10199,7 @@ Ship * ShipTextData::getCompanyStr(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getCompanyStr();
+  (Singleton<TradeEngine>::instance)->getCompanyStr();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10232,7 +10232,7 @@ Ship * ShipTextData::getLoanStr(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getLoanStr();
+  (Singleton<TradeEngine>::instance)->getLoanStr();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10265,7 +10265,7 @@ Ship * ShipTextData::getContractStr(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getContractStr();
+  (Singleton<TradeEngine>::instance)->getContractStr();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10298,7 +10298,7 @@ Ship * ShipTextData::getBountyStr(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getBountyStr();
+  (Singleton<TradeEngine>::instance)->getBountyStr();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10331,7 +10331,7 @@ Ship * ShipTextData::getPassengerInfo(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getPassengerInfo();
+  (Singleton<TradeEngine>::instance)->getPassengerInfo();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10400,7 +10400,7 @@ Ship * ShipTextData::getMechanicPodStatusStr(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getPodStatus();
+  (Singleton<TradeEngine>::instance)->getPodStatus();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10433,7 +10433,7 @@ Ship * ShipTextData::getMechanicModuleStatusStr(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getModuleStatus();
+  (Singleton<TradeEngine>::instance)->getModuleStatus();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10466,7 +10466,7 @@ Ship * ShipTextData::getMechanicHullSectionStatusStr(Ship * param_1, Ship * para
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getHullSectionStatus();
+  (Singleton<TradeEngine>::instance)->getHullSectionStatus();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10499,7 +10499,7 @@ Ship * ShipTextData::getMechanicArmamentStatusStr(Ship * param_1, Ship * param_2
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getArmamentStatus();
+  (Singleton<TradeEngine>::instance)->getArmamentStatus();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -10609,7 +10609,7 @@ Ship * ShipTextData::getShipSelectedText(Ship * param_1, Ship * param_2)
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getShipSelectedText();
+  (Singleton<TradeEngine>::instance)->getShipSelectedText();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
@@ -11006,7 +11006,7 @@ LAB_004fa738:
                       ((std::string *)&local_44,"`!Scenario never completed",0x1a);
           }
           else {
-            printFloatAsMinsAndSeconds((float)pcVar2);
+            printFloatAsMinsAndSeconds(*(float *)&pcVar2);
             // [seh] local_8._0_1_ = 0xe;
             uStack_80 = 0x4fa7b4;
             pcVar5 = (char *)strUsingArgs((char *)local_2c);
@@ -11492,6 +11492,9 @@ void ShipTextData::getWaypointETA(Ship * param_1, Ship * param_2)
   float local_50;
   Ship *local_4c;
   undefined1 *local_48;
+  float local_48f;
+  float local_4cf;
+  float local_54f;
   void *local_44 [5];
   uint local_30;
   uint local_2c;
@@ -11509,42 +11512,43 @@ void ShipTextData::getWaypointETA(Ship * param_1, Ship * param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  local_4c = param_1;
   local_54 = param_1;
   local_14 = uVar2;
   if ((param_2 != 0) && (param_2->field_0x0d4 == 1)) {
     if ((*(int *)&param_2->vector1End) - (*(int *)&param_2->vector1Begin) >> 5 == 0) {
-      local_48 = &DAT_bf800000;
+      local_48f = -1.0f;
     }
     else {
       local_50 = (float)param_2->positionX;
-      local_4c = (Ship *)(float)param_2->positionY;
+      local_4cf = (float)param_2->positionY;
       // [seh] local_8 = 0;
-      local_4c = (Ship *)((Vec2 *)((*(int *)&param_2->vector1Begin) + 8))->getDistanceSq(*(Vec2 *)&local_50);
-      fVar3 = (float)(0x5f3759df - ((uint)local_4c >> 1));
-      local_48 = (undefined1 *)
-                 ((1.5 - (float)local_4c * 0.5 * fVar3 * fVar3) * fVar3 * (float)local_4c);
+      local_4cf = ((Vec2 *)((*(int *)&param_2->vector1Begin) + 8))->getDistanceSq(*(Vec2 *)&local_50);
+      {
+        uint uBits = 0x5f3759df - (*(uint *)&local_4cf >> 1);
+        fVar3 = *(float *)&uBits;
+      }
+      local_48f = (1.5 - local_4cf * 0.5 * fVar3 * fVar3) * fVar3 * local_4cf;
     }
     fVar3 = 0.0;
-    if (0.0 < (float)local_48) {
+    if (0.0 < local_48f) {
       local_1c = 0;
       uStack_18 = 0xf;
       local_2c = local_2c & 0xffffff00;
       // [seh] local_8._0_1_ = 1;
       // [seh] local_8._1_3_ = 0;
       param_2->getSpeed();
-      local_48 = (undefined1 *)((float)local_48 / fVar3);
+      local_48f = local_48f / fVar3;
       param_2->getSpeed();
       if (fVar3 == 0.0) {
         ghidra::str::assign((std::string *)&local_2c,"`7WP ETA: `8n/a",0xf);
       }
-      else if (2.0 <= (float)local_48) {
-        if (120.0 <= (float)local_48) {
+      else if (2.0 <= local_48f) {
+        if (120.0 <= local_48f) {
           pbVar4 = (std::string *)
                    strUsingArgs((char *)local_44,"`7WP ETA: ~%dm %.0fs",
-                                (int)((float)local_48 / 60.0),
-                                (double)((float)local_48 -
-                                        (float)((int)((float)local_48 / 60.0) * 0x3c)),uVar2);
+                                (int)(local_48f / 60.0),
+                                (double)(local_48f -
+                                        (float)((int)(local_48f / 60.0) * 0x3c)),uVar2);
         }
         else {
           pbVar4 = (std::string *)strUsingArgs((char *)local_44);
@@ -11567,7 +11571,7 @@ void ShipTextData::getWaypointETA(Ship * param_1, Ship * param_2)
       if (1 < (uint)((*(int *)&param_2->vector1End) - (*(int *)&param_2->vector1Begin) >> 5)) {
         ghidra::str::append((std::string *)&local_2c,"\n",1);
         iVar8 = (*(int *)&param_2->vector1Begin);
-        local_48 = (undefined1 *)0x0;
+        local_48f = 0.0f;
         if ((*(int *)&param_2->vector1End) - iVar8 >> 5 != 0) {
           uVar2 = 0;
           do {
@@ -11583,32 +11587,34 @@ void ShipTextData::getWaypointETA(Ship * param_1, Ship * param_2)
                                  *(Vec2 *)(iVar8 + 8 + uVar2 * 0x20));
             }
             uVar2 = uVar2 + 1;
-            local_4c = (Ship *)(0x5f3759df - ((uint)fVar3 >> 1));
+            {
+              uint uBits = 0x5f3759df - (*(uint *)&fVar3 >> 1);
+              local_4cf = *(float *)&uBits;
+            }
             iVar8 = (*(int *)&param_2->vector1Begin);
-            local_48 = (undefined1 *)
-                       ((1.5 - fVar3 * 0.5 * (float)local_4c * (float)local_4c) * (float)local_4c *
-                        fVar3 + (float)local_48);
+            local_48f = (1.5 - fVar3 * 0.5 * local_4cf * local_4cf) * local_4cf *
+                        fVar3 + local_48f;
             param_1 = local_54;
           } while (uVar2 < (uint)((*(int *)&param_2->vector1End) - iVar8 >> 5));
         }
         local_5c = 0.0;
         local_58 = 0.0;
         // [seh] local_8._0_1_ = 3;
-        local_54 = (Ship *)((Vec2 *)&param_2->field_0x118)->getDistance(*(Vec2 *)&local_5c);
-        local_48 = (undefined1 *)((float)local_48 / (float)local_54);
+        local_54f = ((Vec2 *)&param_2->field_0x118)->getDistance(*(Vec2 *)&local_5c);
+        local_48f = local_48f / local_54f;
         local_5c = 0.0;
         local_58 = 0.0;
         // [seh] local_8._0_1_ = 4;
-        local_54 = (Ship *)((Vec2 *)&param_2->field_0x118)->getDistance(*(Vec2 *)&local_5c);
+        local_54f = ((Vec2 *)&param_2->field_0x118)->getDistance(*(Vec2 *)&local_5c);
         // [seh] local_8._0_1_ = 1;
         uVar1 = (undefined1)local_8;
         // [seh] local_8._0_1_ = 1;
-        if ((float)local_54 == 0.0) {
+        if (local_54f == 0.0) {
           ghidra::str::assign((std::string *)&local_2c,"`7Dest ETA: `8n/a",0x11);
         }
-        else if (2.0 <= (float)local_48) {
-          if (120.0 <= (float)local_48) {
-            fVar3 = (float)local_48 - (float)((int)(float)(int)((float)local_48 / 60.0) * 0x3c);
+        else if (2.0 <= local_48f) {
+          if (120.0 <= local_48f) {
+            fVar3 = local_48f - (float)((int)(float)(int)(local_48f / 60.0) * 0x3c);
             if (0.0 <= fVar3) {
               if (60.0 <= fVar3) {
                 fVar3 = 59.0;
@@ -11619,7 +11625,7 @@ void ShipTextData::getWaypointETA(Ship * param_1, Ship * param_2)
             }
             // [seh] local_8._0_1_ = uVar1;
             pcVar5 = (char *)strUsingArgs((char *)local_44,"`7Dest ETA: ~%.0fm %.0fs",
-                                          (double)(int)((float)local_48 / 60.0),(double)fVar3);
+                                          (double)(int)(local_48f / 60.0),(double)fVar3);
             // [seh] local_8._0_1_ = 6;
             pcVar7 = pcVar5;
             if (0xf < *(uint *)(pcVar5 + 0x14)) {
