@@ -484,7 +484,7 @@ Ship::~Ship()
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this_ = vftable;
-  pSVar3 = this_ + 8;
+  pSVar3 = (Ship *)((char *)this_ + 8);
   if (0xf < *(uint *)((char *)this_ + 0x1c)) {
     pSVar3 = *(Ship **)((char *)this_ + 8);
   }
@@ -3474,7 +3474,7 @@ LAB_0050ec75:
         fVar23 = local_3c;
         iVar6 = *(int *)(*(int *)(iVar6 + 0x9c) + (int)local_3c * 4);
         if (*(char *)(iVar6 + 0x40) == '\0') {
-          local_40 = this_ + 8;
+          local_40 = (Ship *)((char *)this_ + 8);
           local_8c = (float)*(double *)((char *)this_ + 0x28);
           local_88 = (float)*(double *)((char *)this_ + 0x30);
           local_38 = (undefined1 *)((uint)local_38 | 0x6000);
