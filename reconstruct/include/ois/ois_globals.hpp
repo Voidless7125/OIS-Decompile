@@ -290,8 +290,8 @@ extern undefined DAT_005b3ef0;
 extern undefined DAT_005b3f30;
 extern undefined DAT_005b3f60;
 extern undefined DAT_005b3fc5;
-extern pointer PTR_s_normal_005e1e2c;
-extern pointer PTR_s_drunk_005e1e30;
+extern char *PTR_s_normal_005e1e2c;   // M3 shared (wt-8 req 3): char* table (CharacterLocation.c:96-146)
+extern char *PTR_s_drunk_005e1e30;    // M3 shared (wt-8 req 3): char* table
 extern undefined DAT_005b3ff0;
 extern int DAT_006576d0;
 extern uint DAT_006576d4;
@@ -327,7 +327,9 @@ extern undefined DAT_005b4b3c;
 extern undefined DAT_005b4b68;
 extern undefined DAT_005b4b98;
 extern undefined DAT_005b4bd3;
-extern int DAT_0065d60c;
+// M3 shared (wt-2 req 12): DataLoader.c:17061 compares with DAT_0065d610
+// (ComponentInterface**), dereferences *DAT_0065d60c = local_64 and increments it.
+extern ComponentInterface ** DAT_0065d60c;
 extern undefined DAT_005b4c01;
 extern undefined DAT_005b4c28;
 extern undefined DAT_005b4c70;
@@ -1545,7 +1547,9 @@ extern undefined DAT_005c1f72;
 extern undefined DAT_005c1fb3;
 extern undefined DAT_005c1ff2;
 extern undefined DAT_005c204d;
-extern float * piracyDistance;
+// M3 shared (wt-5 req 4): float table at 0x5e1610 indexed by ship+0x44->+0x74
+// (disasm AIPiracy::runApproachTargetLogic 0x4ff7cb, AIScavenge.cpp:409).
+extern float piracyDistance[];
 extern undefined DAT_005c208a;
 extern int * minEngagementDistance;
 extern undefined DAT_005c20c2;
@@ -1817,7 +1821,8 @@ extern undefined DAT_005c6c3a;
 extern undefined * PTR_s_Head_005e1e48;
 extern undefined DAT_005c6ca8;
 extern undefined DAT_005c6ce8;
-extern pointer PTR_s_standing_005e1e60;
+// M3 shared (wt-9 req 2): table of char* indexed by animationState (RoomObject.c:407,3428)
+extern char *PTR_s_standing_005e1e60[];
 extern undefined DAT_005c6f74;
 extern undefined DAT_005c6fbf;
 extern undefined DAT_005c703f;
@@ -1837,7 +1842,8 @@ extern undefined DAT_005c7408;
 extern undefined DAT_005c7477;
 extern undefined DAT_005c74bf;
 extern undefined DAT_005c74ff;
-extern undefined * PTR_s_normal_005e1e80;
+// M3 shared (wt-9 req 2): char* table indexed by *(int*)(param_2+0x3c) (RoomObject.c:3431)
+extern char *PTR_s_normal_005e1e80;
 extern undefined DAT_005c7540;
 extern undefined DAT_005c7560;
 extern undefined DAT_005c7580;
