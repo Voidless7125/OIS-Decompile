@@ -121,7 +121,7 @@ void ScreenElement::setActive(bool param_1)
 {
   undefined3 in_stack_00000005;
   
-  this->active = (ScreenElement)param_1;
+  this->active = (undefined1)param_1;
   (**(code **)(*(int *)this + 0xb4))(param_1);
   *(*(undefined1 **)&this->dirtyFlagPtr) = 1;
   return;
@@ -146,7 +146,7 @@ bool ScreenElement::containsPoint()
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   this_00 = (Rect *)(**(code **)(*(int *)this + 0x1b4))
-                              // [cookie] (local_20,___security_cookie ^ (uint)&stack0xfffffffc);
+                              (local_20,___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   bVar1 = (this_00)->containsPoint(*(Vec2 *)&stack0x00000004);
   (local_20)->~Rect();
