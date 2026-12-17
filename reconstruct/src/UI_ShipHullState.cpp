@@ -29,46 +29,46 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
   new ((void *)((ScreenElement *)this)) ScreenElement(param_1, param_2, param_3);
   // [seh] local_8 = 0;
   // [vtable] *(undefined ***)this = vftable;
-  *(undefined2 *)((char *)this + 0x428) = 0;
+  (*(undefined2 *)&this->field_0x428) = 0;
   local_40 = 0x58bf0b;
   _eh_vector_constructor_iterator_
-            (this + 0x440,0x18,5,std::basic_string<>::std::string,word::~word);
+            ((UI_ShipHullState *)((char *)&this->sectionNames),0x18,5,std::basic_string<>::std::string,word::~word);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-  pUVar4 = this + 0x4b8;
+  pUVar4 = (UI_ShipHullState *)((char *)&this->sectionColors);
   iVar5 = 5;
   do {
     new ((Color3B *)pUVar4) cocos2d::Color3B();
     pUVar4 = pUVar4 + 3;
     iVar5 = iVar5 + -1;
   } while (iVar5 != 0);
-  *(undefined4 *)((char *)this + 0x4e4) = 0;
-  *(undefined4 *)((char *)this + 0x4e8) = 0;
-  *(undefined4 *)((char *)this + 0x4ec) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x4f0) = 0;
+  (*(undefined4 *)&this->selectedSectionSprite) = 0;
+  (*(undefined4 *)&this->throbTimer) = 0;
+  this->selectedSection = 0xffffffff;
+  (*(undefined4 *)&this->statusLabel) = 0;
   local_40 = local_40 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_40,"ownedship",9);
   bVar1 = ((Widget *)((char *)this + 0x290))->getOptionAsBool(*(std::string *)(&local_40));
   if (bVar1) {
-    ((char *)this)[0x429] = (byte)0x1;
+    this->ownedShip = (byte)0x1;
   }
-  *(undefined4 *)((char *)this + 0x42c) = 0;
-  pUVar4 = this + 0x4c8;
-  *(undefined4 *)((char *)this + 0x430) = 0;
-  pUVar6 = this + 0x4dc;
-  *(undefined4 *)((char *)this + 0x434) = 0;
-  *(undefined4 *)((char *)this + 0x438) = 0;
-  *(undefined4 *)((char *)this + 0x43c) = 0;
+  (*(undefined4 *)&this->sectionSprites[0]) = 0;
+  pUVar4 = (UI_ShipHullState *)((char *)&this->sectionAlpha);
+  (*(undefined4 *)&this->sectionSprites[1]) = 0;
+  pUVar6 = (UI_ShipHullState *)((char *)&this->sectionThrobFlags);
+  (*(undefined4 *)&this->sectionSprites[2]) = 0;
+  (*(undefined4 *)&this->sectionSprites[3]) = 0;
+  (*(undefined4 *)&this->sectionSprites[4]) = 0;
   *(int *)pUVar4 = 0xff;
-  *(undefined4 *)((char *)this + 0x4cc) = 0xff;
-  *(undefined4 *)((char *)this + 0x4d0) = 0xff;
-  *(undefined4 *)((char *)this + 0x4d4) = 0xff;
-  *(undefined4 *)((char *)this + 0x4d8) = 0xff;
+  this->sectionAlpha[1] = 0xff;
+  this->sectionAlpha[2] = 0xff;
+  this->sectionAlpha[3] = 0xff;
+  this->sectionAlpha[4] = 0xff;
   *(undefined4 *)pUVar6 = 0;
-  ((char *)this)[0x4e0] = (byte)0x0;
+  this->sectionThrobFlags[4] = (byte)0x0;
   checkState(fVar2);
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     this_00 = ShipData::currentlyBoardedShip;
-    if (((char *)this)[0x429] != (byte)0x0) {
+    if (this->ownedShip != (byte)0x0) {
       this_00 = *(Ship **)(g_gameData + 0xd0);
     }
     if (this_00 != (Ship *)0x0) {
@@ -114,11 +114,11 @@ void UI_ShipHullState::cleanupRender()
   UI_ShipHullState *pUVar1;
   int iVar2;
   
-  if (*(int **)((char *)this + 0x4e4) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x4e4) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x4e4) = 0;
+  if ((*(int **)&this->selectedSectionSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->selectedSectionSprite) + 0x138))(1);
+    (*(undefined4 *)&this->selectedSectionSprite) = 0;
   }
-  pUVar1 = this + 0x42c;
+  pUVar1 = (UI_ShipHullState *)((char *)&this->sectionSprites);
   iVar2 = 5;
   do {
     if (*(int **)pUVar1 != (int *)0x0) {
@@ -128,9 +128,9 @@ void UI_ShipHullState::cleanupRender()
     pUVar1 = pUVar1 + 4;
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);
-  if (*(int **)((char *)this + 0x4f0) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x4f0) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x4f0) = 0;
+  if ((*(int **)&this->statusLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->statusLabel) + 0x138))(1);
+    (*(undefined4 *)&this->statusLabel) = 0;
   }
   return;
 }
@@ -187,13 +187,13 @@ void UI_ShipHullState::render()
   local_14 = pcVar2;
   (**(code **)(*(int *)this + 0x290))();
   this_00 = ShipData::currentlyBoardedShip;
-  if (((char *)this)[0x429] != (byte)0x0) {
+  if (this->ownedShip != (byte)0x0) {
     this_00 = *(Ship **)(g_gameData + 0xd0);
   }
   if (this_00 == (Ship *)0x0) goto LAB_0058c726;
   local_60 = 0;
-  local_68 = this + 0x42c;
-  local_70 = (std::string *)((char *)this + 0x440);
+  local_68 = (UI_ShipHullState *)((char *)&this->sectionSprites);
+  local_70 = (std::string *)&this->sectionNames[0];
   do {
     uVar14 = 0;
     piVar12 = *(int **)(*(int *)(this_00 + 0x254) + 0x118);
@@ -228,7 +228,7 @@ void UI_ShipHullState::render()
   local_34 = 0xf00000000;
   local_44 = (char ***)((uint)local_44 & 0xffffff00);
   // [seh] local_8 = 0;
-  if (*(int *)((char *)this + 0x4ec) == -1) {
+  if (this->selectedSection == -1) {
     iVar5 = (this_00)->getHullDamagePercent();
     if (iVar5 < 4) {
       uVar14 = 9;
@@ -304,14 +304,14 @@ void UI_ShipHullState::render()
       puVar9 = (undefined4 *)*puVar9;
     }
     strUsingArgs((char *)&uStack_a0,"UI_Schematic_%s_selector_%s.png",puVar9,
-                 (&PTR_s_bow_005e2f5c)[*(int *)((char *)this + 0x4ec)]);
+                 (&PTR_s_bow_005e2f5c)[this->selectedSection]);
     pSVar3 = loadSprite(*(std::string *)(&uStack_a0));
-    *(Sprite **)((char *)this + 0x4e4) = pSVar3;
+    this->selectedSectionSprite = pSVar3;
     iVar5 = *(int *)pSVar3;
     new ((Color3B *)((int)&local_60 + 1)) cocos2d::Color3B(0xff,0xff,0xff);
     (**(code **)(iVar5 + 0x25c))();
     (**(code **)(*(int *)this + 0x108))();
-    (this_00)->getDamageStateForHullSection(*(HullLocation *)((char *)this + 0x4ec));
+    (this_00)->getDamageStateForHullSection((*(HullLocation *)&this->selectedSection));
     uStack_9c = 0x58c41c;
     pwVar4 = (word *)strUsingArgs((char *)local_5c);
     if ((word *)&local_44 != pwVar4) {
@@ -341,16 +341,16 @@ LAB_0058c61c:
     }
   }
   ppppcVar13 = (char ****)local_44;
-  if (*(int *)((char *)this + 0x4f0) == 0) {
+  if ((*(int *)&this->statusLabel) == 0) {
 LAB_0058c66c:
     ghidra::str::ctor((std::string *)&uStack_a0,(std::string *)&local_44);
     pUVar7 = UIText::create(*(std::string *)(&uStack_a0), 0.0f, false);
-    *(UIText **)((char *)this + 0x4f0) = pUVar7;
+    this->statusLabel = pUVar7;
     // [seh] local_8._0_1_ = 2;
     (**(code **)(*(int *)pUVar7 + 0xa0))();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (**(code **)(**(int **)((char *)this + 0x4f0) + 0x48))();
-    uStack_9c = *(undefined4 *)((char *)this + 0x4f0);
+    (**(code **)(*(*(int **)&this->statusLabel) + 0x48))();
+    uStack_9c = (*(undefined4 *)&this->statusLabel);
     uStack_a0 = 0x58c6e5;
     (**(code **)(*(int *)this + 0x108))();
     ppppcVar13 = (char ****)local_44;
@@ -422,14 +422,14 @@ bool UI_ShipHullState::checkState(float param_1)
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   this_00 = ShipData::currentlyBoardedShip;
-  if (((char *)this)[0x429] != (byte)0x0) {
+  if (this->ownedShip != (byte)0x0) {
     this_00 = *(Ship **)(g_gameData + 0xd0);
   }
   local_14 = pcVar3;
   if (this_00 != (Ship *)0x0) {
-    local_34 = (Color3B *)((char *)this + 0x4b8);
-    this_01 = this + 0x440;
-    local_3c = this + 0x4c8;
+    local_34 = (Color3B *)&this->sectionColors[0];
+    this_01 = (UI_ShipHullState *)((char *)&this->sectionNames);
+    local_3c = (UI_ShipHullState *)((char *)&this->sectionAlpha);
     local_44 = 0;
     do {
       HVar4 = (this_00)->getDamageStateForHullSection(local_44);
@@ -480,12 +480,12 @@ bool UI_ShipHullState::checkState(float param_1)
       local_44 = local_44 + 1;
       local_34 = local_34 + 3;
     } while ((int)local_44 < 5);
-    fVar12 = *(float *)((char *)this + 0x4e8) - in_XMM1_Da;
-    *(float *)((char *)this + 0x4e8) = fVar12;
+    fVar12 = this->throbTimer - in_XMM1_Da;
+    this->throbTimer = fVar12;
     if (0.0 >= fVar12) {
-      *(undefined4 *)((char *)this + 0x4e8) = 0x40800000;
+      (*(undefined4 *)&this->throbTimer) = 0x40800000;
     }
-    iVar7 = *(int *)((char *)this + 0x4ec);
+    iVar7 = this->selectedSection;
     if (iVar7 == -1) {
       iVar11 = 4;
     }
@@ -495,16 +495,16 @@ bool UI_ShipHullState::checkState(float param_1)
     }
     do {
       HVar6 = iVar7 + 1;
-      *(HullLocation *)((char *)this + 0x4ec) = HVar6;
+      (*(HullLocation *)&this->selectedSection) = HVar6;
       if (4 < (int)HVar6) {
-        *(undefined4 *)((char *)this + 0x4ec) = 0;
+        this->selectedSection = 0;
         HVar6 = 0;
       }
       iVar7 = (this_00)->getDamageAmountForHullSection(HVar6);
       if (0 < iVar7) goto LAB_0058c9cb;
-      iVar7 = *(int *)((char *)this + 0x4ec);
+      iVar7 = this->selectedSection;
     } while (iVar7 != iVar11);
-    *(undefined4 *)((char *)this + 0x4ec) = 0xffffffff;
+    this->selectedSection = 0xffffffff;
   }
 LAB_0058c9cb:
   // [seh] ExceptionList = local_10;
@@ -527,12 +527,12 @@ void UI_ShipHullState::specialDataCheckFunction(float param_1)
   
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     this_00 = ShipData::currentlyBoardedShip;
-    if (((char *)this)[0x429] != (byte)0x0) {
+    if (this->ownedShip != (byte)0x0) {
       this_00 = *(Ship **)(g_gameData + 0xd0);
     }
     if (this_00 != (Ship *)0x0) {
       HVar5 = 0;
-      pUVar4 = this + 0x4c8;
+      pUVar4 = (UI_ShipHullState *)((char *)&this->sectionAlpha);
       do {
         HVar2 = (this_00)->getDamageStateForHullSection(HVar5);
         if ((HVar2 == 0) || (HVar2 == 5)) {

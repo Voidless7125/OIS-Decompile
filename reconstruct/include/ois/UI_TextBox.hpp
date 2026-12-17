@@ -4,8 +4,38 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
+// M2 batch 3 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_TextBox.c
+// (8 definitions, 104 receiver-relative accesses -> own offsets 0x428..0x448) and the factory
+// Screen_Custom.c:2478-2542 (`operator_new(0x450)`, ScreenElement ctor, UI_TextBox vftable, own
+// fields, Widget +0x160 -> textValue, Widget +0x174 -> maxLength); the deleting dtor frees 0x450
+// bytes (UI_TextBox.c:32).
+//
+// sizeof(UI_TextBox) == 0x450 (1104).  Base is ScreenElement 0x428: factory Screen_Custom.c:2505
+// calls ScreenElement::ScreenElement and stores UI_TextBox::vftable at :2509; dtor resets
+// ScreenElement::vftable, destroys Widget (+0x290) / Node (UI_TextBox.c:28-30).  0x000..0x428 is
+// kept as one flat pad.  Accesses below 0x428 (+0x288 dirty ptr, +0x290 Widget, +0x2a0/+0x2a4 size,
+// +0x3f4, +0x418) are inherited ScreenElement fields and keep their raw spelling.
+//
+// Layout: flag byte, UIText* label, Scale9Sprite* background, noLoseFocus byte, maxLength int,
+// Widget-width-derived int, caretVisible byte + caret timer float, Widget+0x160 std::string*.
+// Evidence: .agent/ui_textbox_offsets.md; asserts in .agent/check_ui_textbox_layout.cpp.
 class UI_TextBox {
 public:
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes); factory Screen_Custom.c:2501-2509, dtor UI_TextBox.c:28-30
+    undefined1 readOnly;                       // +0x428  greyed/input-disabled flag: factory zeroes it (Screen_Custom.c:2510); render picks the greyed label/background when nonzero (:155-198); keyDown/keyUp ignore input when nonzero (:345, :462)
+    char pad_0x429[3];                         // +0x429  alignment filler before pointers
+    UIText * textLabel;                        // +0x42c  embedded UIText label: factory zeroes (Screen_Custom.c:2511); cleanupRender/dtor release via vtable +0x138 (:20-27, :44-51); render recreates it (:166, :205)
+    Scale9Sprite * background;                 // +0x430  background Scale9Sprite: factory zeroes (Screen_Custom.c:2512); render creates it from %c_TextBox_Selected/Unselected/Greyed.png (:174-182, :213-217) and sizes it to Widget content size (:238-245); cleanupRender/dtor release via vtable +0x138 (:20-23, :44-47)
+    undefined1 noLoseFocus;                    // +0x434  set to 1 when Widget option 'nolosefocus' is true (Screen_Custom.c:2513, :2520-2524); keyUp checks it == 0 before releasing focus on Enter/Esc (:464)
+    char pad_0x435[3];                         // +0x435  alignment filler before int
+    uint maxLength;                            // +0x438  max text length: factory initialises to 8 then overwrites from Widget +0x174 (Screen_Custom.c:2514, :2537); render compares string size against it (:157); keyDown refuses append when size >= maxLength (:402)
+    int field_0x43c;                           // +0x43c  width from Widget width (+0x10) - 4 (Screen_Custom.c:2517); never read inside UI_TextBox.c
+    undefined1 caretVisible;                   // +0x440  blinking-caret visibility: factory sets 1 then toggles (Screen_Custom.c:2516, :2538-2542); render includes cursor glyph only when nonzero (:156); specialDataCheckFunction toggles when caretTimer expires (:273-278); giveFocus sets 1 (:290)
+    char pad_0x441[3];                         // +0x441  alignment filler before float
+    float caretTimer;                          // +0x444  caret blink countdown: factory 1.0f (Screen_Custom.c:2518); specialDataCheckFunction decrements by delta, resets 1.0f and toggles caretVisible when <= 0 (:274-278); giveFocus resets 1.0f (:289)
+    std::string * textValue;                   // +0x448  pointer to current text std::string: factory sets from Widget +0x160 (Screen_Custom.c:2519, :2536); render copies through it (:99-111); keyDown appends/erases through it (:346-405)
+    char pad_0x44c[4];                         // +0x44c  tail padding to sizeof(UI_TextBox) == 0x450 (no access in dump)
+
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
@@ -15,3 +45,4 @@ public:
     bool keyUp(KeyCode param_1);
     static undefined4 vftable;  // data symbol used as UI_TextBox::vftable
 };
+static_assert(sizeof(UI_TextBox) == 0x450, "sizeof(UI_TextBox)");

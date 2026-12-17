@@ -4,8 +4,48 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
+// M2 batch 3 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_TextField.c
+// (12 definitions, 346 receiver-relative accesses -> own offsets 0x428..0x490) and the factory
+// Screen_Custom.c:562 (`operator_new(0x498)` and UI_TextField::UI_TextField with ScreenElement
+// ctor, vftable and own fields); the deleting dtor frees 0x498 bytes (UI_TextField.c:145).
+//
+// sizeof(UI_TextField) == 0x498 (1176).  Base is ScreenElement 0x428: ctor UI_TextField.c:54
+// calls ScreenElement::ScreenElement and stores vftable (:56); dtor resets ScreenElement::vftable,
+// destroys Widget (+0x290) / Node (:228-230).  0x000..0x428 is kept as one flat pad.  Accesses
+// below 0x428 (+0x284/+0x286, +0x288 dirty ptr, +0x290 Widget, +0x2a0/+0x2a4 size, +0x3e4/+0x3e8
+// data-input function/state) are inherited ScreenElement fields and keep their raw spelling.
+//
+// Layout: two flags, scroll/bookkeeping ints, two embedded std::string buffers (0x18 each),
+// six Scale9Sprite*/UIText* widgets (up/down arrow bg+label, background, text label), line
+// counts, four scroll-button bytes and the Widget-width-derived int.  Evidence:
+// .agent/ui_textfield_offsets.md; asserts in .agent/check_ui_textfield_layout.cpp.
 class UI_TextField {
 public:
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes); ctor UI_TextField.c:54-56, dtor :228-230, factory Screen_Custom.c:556-562
+    undefined1 stickToBottom;                  // +0x428  zeroed by ctor word store at +0x428, or set to 1 together with followBottom (word 0x101) when Widget option 'sticktobottom' is true (:57, :80-85); render auto-scrolls to the end only when both bytes are nonzero (:337) and recomputes followBottom when nonzero (:570-571)
+    undefined1 followBottom;                   // +0x429  high byte of the ctor word at +0x428; set by the 'sticktobottom' option (:84), re-evaluated in render as (canScrollDown == 0) (:571), cleared by mouseUp when the user scrolls (:725, :738); render requires it alongside stickToBottom for auto-scroll (:337)
+    char pad_0x42a[2];                         // +0x42a  alignment filler before ints
+    int field_0x42c;                           // +0x42c  ctor zeroes it (:58); render computes (Widget height +0x2a4 - 4) / 8 into it (:320-321); never read inside UI_TextField.c
+    int field_0x430;                           // +0x430  ctor zeroes it (:59); never read or written elsewhere in UI_TextField.c
+    int scrollStart;                           // +0x434  first displayed line index: ctor zeroes (:60); reset to 0 when text changes (:109, :641); render sets it on auto-scroll (:342) and gates the per-line append (:456-457); mouseUp adjusts it for the scroll buttons (:720-739); resetButtonsValid tests > 0 for canScrollUp (:805)
+    int boxWidth;                              // +0x438  text box width: ctor zeroes (:61); render sets Widget width (+0x2a0) - 0xd (:318), uses it as button sprite width (:372) and for the button hit zones (:842-851)
+    std::string currentText;                   // +0x43c  embedded std::string (0x18 bytes +0x43c..+0x454: data +0x43c, size +0x44c, cap +0x450): ctor initialises (:55, :62-64); ~UI_TextField resets/frees (:209-227); compared against generated data-input text (:103-113, :634-649); render copies the generated lines into it (:483-488)
+    std::string renderedText;                  // +0x454  embedded std::string (0x18 bytes +0x454..+0x46c: data +0x454, size +0x464, cap +0x468): ctor initialises (:65-67); ~UI_TextField resets/frees (:194-208); render clears it and appends only the visible lines (:445-465) and passes it to UIText::create (:490-492)
+    Scale9Sprite * scrollUpButtonBg;           // +0x46c  scroll-up arrow background Scale9Sprite: ctor zeroes (:70); render creates it (:384-386), sizes it 12x12 and positions it (:397-408); dtor/cleanupRender release via vtable +0x138 (:170-173, :241-244)
+    UIText * scrollUpButtonLabel;              // +0x470  scroll-up arrow glyph UIText: ctor zeroes (:71); render creates it from '`%c`a1' (:409-420) and places it beside the button (:428-437); dtor/cleanupRender release (:174-177, :245-248)
+    Scale9Sprite * scrollDownButtonBg;         // +0x474  scroll-down arrow background Scale9Sprite: ctor zeroes (:72); render creates it (:509-511), sizes it 12x12 (:534-542); dtor/cleanupRender release (:178-181, :249-252)
+    UIText * scrollDownButtonLabel;            // +0x478  scroll-down arrow glyph UIText: ctor zeroes (:73); render creates it from '`%c`a2' (:543-545) and places it beside the button (:553-562); dtor/cleanupRender release (:182-185, :253-256)
+    Scale9Sprite * background;                 // +0x47c  text box background Scale9Sprite: ctor zeroes (:74); render creates it (:347-349), sets size to (boxWidth, Widget height) and parents it (:365-375); dtor/cleanupRender release (:186-189, :257-260)
+    UIText * textLabel;                        // +0x480  rendered text UIText: ctor zeroes (:75); render creates it from renderedText (:490-493) and parents it (:494-500); dtor/cleanupRender release (:190-193, :261-264)
+    int totalLines;                            // +0x484  total generated line count: ctor zeroes (:76); resetButtonsValid stores (end-begin)/0x18 (:795-802); mouseUp clamps scrollStart (:735-736)
+    int visibleLines;                          // +0x488  visible lines per page: ctor zeroes (:77); resetButtonsValid stores (Widget height +0x2a4 - 2) / 8 (:803-804); render subtracts it for auto-scroll (:338) and uses it as the per-page window (:457); mouseUp clamps (:735-736)
+    undefined1 canScrollUp;                    // +0x48c  scroll-up enabled flag: ctor zeroes (:78); resetButtonsValid stores (scrollStart > 0) (:805); render picks the arrow colour/asset (:376-383, :409-417); updatePressedStates requires it for an up-button press (:842)
+    undefined1 canScrollDown;                  // +0x48d  scroll-down enabled flag: ctor zeroes (:78); resetButtonsValid stores (totalLines - scrollStart > visibleLines) (:806-813); render uses it for the down-arrow asset/colour and recomputes followBottom (:501-530, :571); updatePressedStates requires it for a down-button press (:850)
+    undefined1 pressedScrollUp;                // +0x48e  scroll-up button pressed flag: ctor word-zeroed with pressedScrollDown (:78); updatePressedStates sets it over the up button rect (:842-849); render highlights the up glyph (:414); mouseUp scrolls up one line and clears it (:714-727); mouseCancel clears the word (:753)
+    undefined1 pressedScrollDown;              // +0x48f  scroll-down button pressed flag: high byte of the ctor word store (:78); updatePressedStates sets it over the down button rect (:850-857); render highlights the down glyph (:527); mouseUp scrolls down one line and clears it (:728-740); mouseCancel clears the word (:753)
+    int field_0x490;                           // +0x490  ctor stores Widget width (+0x10) - 0x1a (:79); never read inside UI_TextField.c
+    char pad_0x494[4];                         // +0x494  tail padding to sizeof(UI_TextField) == 0x498 (no access in dump)
+
     void cleanup();
     UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * param_3);
     ~UI_TextField();
@@ -20,3 +60,4 @@ public:
     UI_TextField() {}
 
 };
+static_assert(sizeof(UI_TextField) == 0x498, "sizeof(UI_TextField)");

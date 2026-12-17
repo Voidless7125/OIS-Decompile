@@ -52,36 +52,36 @@ UI_TextField::UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * p
   local_3c = this;
   local_18 = pcVar2;
   new ((void *)((ScreenElement *)this)) ScreenElement(param_1, param_2, param_3);
-  pUVar4 = this + 0x43c;
+  pUVar4 = (UI_TextField *)((char *)&this->currentText);
   // [vtable] *(undefined ***)this = vftable;
-  *(undefined2 *)((char *)this + 0x428) = 0;
-  *(undefined4 *)((char *)this + 0x42c) = 0;
-  *(undefined4 *)((char *)this + 0x430) = 0;
-  *(undefined4 *)((char *)this + 0x434) = 0;
-  *(undefined4 *)((char *)this + 0x438) = 0;
-  *(undefined4 *)((char *)this + 0x44c) = 0;
-  *(undefined4 *)((char *)this + 0x450) = 0xf;
+  (*(undefined2 *)&this->stickToBottom) = 0;
+  this->field_0x42c = 0;
+  this->field_0x430 = 0;
+  this->scrollStart = 0;
+  this->boxWidth = 0;
+  (*(undefined4 *)((char *)&this->currentText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->currentText + 0x14)) = 0xf;
   *(byte *)(pUVar4) = 0;
-  *(undefined4 *)((char *)this + 0x464) = 0;
-  *(undefined4 *)((char *)this + 0x468) = 0xf;
-  ((char *)this)[0x454] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->renderedText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->renderedText + 0x14)) = 0xf;
+  (*(char *)&this->renderedText) = (byte)0x0;
   // [seh] local_8._0_1_ = 2;
   // [seh] local_8._1_3_ = 0;
-  *(undefined4 *)((char *)this + 0x46c) = 0;
-  *(undefined4 *)((char *)this + 0x470) = 0;
-  *(undefined4 *)((char *)this + 0x474) = 0;
-  *(undefined4 *)((char *)this + 0x478) = 0;
-  *(undefined4 *)((char *)this + 0x47c) = 0;
-  *(undefined4 *)((char *)this + 0x480) = 0;
-  *(undefined4 *)((char *)this + 0x484) = 0;
-  *(undefined4 *)((char *)this + 0x488) = 0;
-  *(undefined4 *)((char *)this + 0x48c) = 0;
-  *(int *)((char *)this + 0x490) = *(int *)(param_2 + 0x10) + -0x1a;
+  (*(undefined4 *)&this->scrollUpButtonBg) = 0;
+  (*(undefined4 *)&this->scrollUpButtonLabel) = 0;
+  (*(undefined4 *)&this->scrollDownButtonBg) = 0;
+  (*(undefined4 *)&this->scrollDownButtonLabel) = 0;
+  (*(undefined4 *)&this->background) = 0;
+  (*(undefined4 *)&this->textLabel) = 0;
+  this->totalLines = 0;
+  this->visibleLines = 0;
+  (*(undefined4 *)&this->canScrollUp) = 0;
+  this->field_0x490 = *(int *)(param_2 + 0x10) + -0x1a;
   local_70[0] = (std::string)0x0;
   ghidra::str::assign(local_70,"sticktobottom",0xd);
   bVar1 = (param_2)->getOptionAsBool(*(std::string *)(local_70));
   if (bVar1) {
-    *(undefined2 *)((char *)this + 0x428) = 0x101;
+    (*(undefined2 *)&this->stickToBottom) = 0x101;
   }
   ((char *)this)[0x284] = (byte)0x1;
   ((char *)this)[0x286] = (byte)0x1;
@@ -100,13 +100,13 @@ UI_TextField::UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * p
     uVar6 = local_1c;
     pvVar7 = local_30;
     // [seh] local_8._0_1_ = 3;
-    if (0xf < *(uint *)((char *)this + 0x450)) {
+    if (0xf < (*(uint *)((char *)&this->currentText + 0x14))) {
       pUVar4 = *(UI_TextField **)pUVar4;
     }
-    bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pUVar4,*(uint *)((char *)this + 0x44c),pcVar2,unaff_EDI);
+    bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pUVar4,(*(uint *)((char *)&this->currentText + 0x10)),pcVar2,unaff_EDI);
     if (!bVar1) {
-      if (((char *)this)[0x428] == (byte)0x0) {
-        *(undefined4 *)((char *)this + 0x434) = 0;
+      if (this->stickToBottom == (byte)0x0) {
+        this->scrollStart = 0;
       }
       else {
         resetButtonsValid();
@@ -154,33 +154,33 @@ UI_TextField::~UI_TextField()
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  if (*(int **)((char *)this + 0x46c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x46c) + 0x138))(1,uVar2);
-    *(undefined4 *)((char *)this + 0x46c) = 0;
+  if ((*(int **)&this->scrollUpButtonBg) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->scrollUpButtonBg) + 0x138))(1,uVar2);
+    (*(undefined4 *)&this->scrollUpButtonBg) = 0;
   }
-  if (*(int **)((char *)this + 0x470) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x470) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x470) = 0;
+  if ((*(int **)&this->scrollUpButtonLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->scrollUpButtonLabel) + 0x138))(1);
+    (*(undefined4 *)&this->scrollUpButtonLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x474) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x474) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x474) = 0;
+  if ((*(int **)&this->scrollDownButtonBg) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->scrollDownButtonBg) + 0x138))(1);
+    (*(undefined4 *)&this->scrollDownButtonBg) = 0;
   }
-  if (*(int **)((char *)this + 0x478) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x478) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x478) = 0;
+  if ((*(int **)&this->scrollDownButtonLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->scrollDownButtonLabel) + 0x138))(1);
+    (*(undefined4 *)&this->scrollDownButtonLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x47c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x47c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x47c) = 0;
+  if ((*(int **)&this->background) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->background) + 0x138))(1);
+    (*(undefined4 *)&this->background) = 0;
   }
-  if (*(int **)((char *)this + 0x480) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x480) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x480) = 0;
+  if ((*(int **)&this->textLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->textLabel) + 0x138))(1);
+    (*(undefined4 *)&this->textLabel) = 0;
   }
-  uVar2 = *(uint *)((char *)this + 0x468);
+  uVar2 = (*(uint *)((char *)&this->renderedText + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x454);
+    pvVar1 = (*(void **)&this->renderedText);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -190,12 +190,12 @@ UI_TextField::~UI_TextField()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x464) = 0;
-  *(undefined4 *)((char *)this + 0x468) = 0xf;
-  ((char *)this)[0x454] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x450);
+  (*(undefined4 *)((char *)&this->renderedText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->renderedText + 0x14)) = 0xf;
+  (*(char *)&this->renderedText) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->currentText + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x43c);
+    pvVar1 = (*(void **)&this->currentText);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -209,9 +209,9 @@ LAB_0058ec1e:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x44c) = 0;
-  *(undefined4 *)((char *)this + 0x450) = 0xf;
-  ((char *)this)[0x43c] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->currentText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->currentText + 0x14)) = 0xf;
+  (*(char *)&this->currentText) = (byte)0x0;
   *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
   ((Node *)this)->~Node();
@@ -224,29 +224,29 @@ LAB_0058ec1e:
 void UI_TextField::cleanupRender()
 
 {
-  if (*(int **)((char *)this + 0x46c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x46c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x46c) = 0;
+  if ((*(int **)&this->scrollUpButtonBg) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->scrollUpButtonBg) + 0x138))(1);
+    (*(undefined4 *)&this->scrollUpButtonBg) = 0;
   }
-  if (*(int **)((char *)this + 0x470) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x470) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x470) = 0;
+  if ((*(int **)&this->scrollUpButtonLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->scrollUpButtonLabel) + 0x138))(1);
+    (*(undefined4 *)&this->scrollUpButtonLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x474) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x474) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x474) = 0;
+  if ((*(int **)&this->scrollDownButtonBg) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->scrollDownButtonBg) + 0x138))(1);
+    (*(undefined4 *)&this->scrollDownButtonBg) = 0;
   }
-  if (*(int **)((char *)this + 0x478) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x478) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x478) = 0;
+  if ((*(int **)&this->scrollDownButtonLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->scrollDownButtonLabel) + 0x138))(1);
+    (*(undefined4 *)&this->scrollDownButtonLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x47c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x47c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x47c) = 0;
+  if ((*(int **)&this->background) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->background) + 0x138))(1);
+    (*(undefined4 *)&this->background) = 0;
   }
-  if (*(int **)((char *)this + 0x480) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x480) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x480) = 0;
+  if ((*(int **)&this->textLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->textLabel) + 0x138))(1);
+    (*(undefined4 *)&this->textLabel) = 0;
   }
   return;
 }
@@ -302,9 +302,9 @@ void UI_TextField::render()
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))();
-  *(int *)((char *)this + 0x438) = *(int *)((char *)this + 0x2a0) + -0xd;
+  this->boxWidth = *(int *)((char *)this + 0x2a0) + -0xd;
   resetButtonsValid();
-  *(int *)((char *)this + 0x42c) =
+  this->field_0x42c =
        (int)(*(int *)((char *)this + 0x2a4) + -4 + (*(int *)((char *)this + 0x2a4) + -4 >> 0x1f & 7U)) >> 3;
   local_50 = *(uint *)((char *)this + 1000);
   local_48 = *(undefined4 *)(g_gameData + 0xd0);
@@ -320,20 +320,20 @@ void UI_TextField::render()
   // [seh] local_8._1_3_ = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff68,(std::string *)local_44)
   ;
-  UIText::generateLines(*(std::vector<std::string> *)(&local_64), *(std::string *)(&stack0xffffff68), *(int *)((char *)this + 0x438) - 2);
-  if ((((char *)this)[0x428] != (byte)0x0) && (((char *)this)[0x429] != (byte)0x0)) {
-    iVar2 = (local_60 - local_64) / 0x18 - *(int *)((char *)this + 0x488);
+  UIText::generateLines(*(std::vector<std::string> *)(&local_64), *(std::string *)(&stack0xffffff68), this->boxWidth - 2);
+  if ((this->stickToBottom != (byte)0x0) && (this->followBottom != (byte)0x0)) {
+    iVar2 = (local_60 - local_64) / 0x18 - this->visibleLines;
     if (iVar2 < 0) {
       iVar2 = 0;
     }
-    *(int *)((char *)this + 0x434) = iVar2;
+    this->scrollStart = iVar2;
   }
   resetButtonsValid();
   pbVar3 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8._0_1_ = 2;
   pSVar4 = cocos2d::ui::Scale9Sprite::create(pbVar3);
   // [seh] local_8._0_1_ = 1;
-  *(Scale9Sprite **)((char *)this + 0x47c) = pSVar4;
+  this->background = pSVar4;
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
     pvVar10 = local_2c[0];
@@ -352,15 +352,15 @@ LAB_0058ee6c:
   local_4c = 0;
   local_48 = 0;
   // [seh] local_8._0_1_ = 3;
-  (**(code **)(**(int **)((char *)this + 0x47c) + 0xa0))();
+  (**(code **)(*(*(int **)&this->background) + 0xa0))();
   // [seh] local_8._0_1_ = 1;
-  (**(code **)(**(int **)((char *)this + 0x47c) + 0x48))();
-  iVar2 = **(int **)((char *)this + 0x47c);
-  new ((Size *)&local_58) cocos2d::Size((float)*(int *)((char *)this + 0x438),(float)*(int *)((char *)this + 0x2a4))
+  (**(code **)(*(*(int **)&this->background) + 0x48))();
+  iVar2 = *(*(int **)&this->background);
+  new ((Size *)&local_58) cocos2d::Size((float)this->boxWidth,(float)*(int *)((char *)this + 0x2a4))
   ;
   (**(code **)(iVar2 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
-  if (((char *)this)[0x48c] == (byte)0x0) {
+  if (this->canScrollUp == (byte)0x0) {
     pbVar3 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8._0_1_ = 5;
   }
@@ -370,7 +370,7 @@ LAB_0058ee6c:
   }
   pSVar4 = cocos2d::ui::Scale9Sprite::create(pbVar3);
   // [seh] local_8._0_1_ = 1;
-  *(Scale9Sprite **)((char *)this + 0x46c) = pSVar4;
+  this->scrollUpButtonBg = pSVar4;
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
     pvVar10 = local_2c[0];
@@ -384,27 +384,27 @@ LAB_0058ee6c:
   local_4c = 0;
   local_48 = 0x3f800000;
   // [seh] local_8._0_1_ = 6;
-  (**(code **)(**(int **)((char *)this + 0x46c) + 0xa0))();
+  (**(code **)(*(*(int **)&this->scrollUpButtonBg) + 0xa0))();
   // [seh] local_8._0_1_ = 1;
-  (**(code **)(**(int **)((char *)this + 0x46c) + 0x48))();
-  iVar2 = **(int **)((char *)this + 0x46c);
+  (**(code **)(*(*(int **)&this->scrollUpButtonBg) + 0x48))();
+  iVar2 = *(*(int **)&this->scrollUpButtonBg);
   // [seh] puStack_ac = (undefined4 *)0x58f022;
   new ((Size *)&local_58) cocos2d::Size(12.0,12.0);
   (**(code **)(iVar2 + 0xac))();
   // [seh] puStack_ac = (undefined4 *)0x58f03f;
   (**(code **)(*(int *)this + 0x10c))();
-  if (((char *)this)[0x48c] == (byte)0x0) {
+  if (this->canScrollUp == (byte)0x0) {
     uVar13 = 0x38;
   }
   else {
     uVar13 = 0x37;
-    if (((char *)this)[0x48e] != (byte)0x0) {
+    if (this->pressedScrollUp != (byte)0x0) {
       uVar13 = 0x25;
     }
   }
   strUsingArgs(acStack_c0,"`%c`a1",uVar13);
   pUVar5 = UIText::create(*(std::string *)(acStack_c0), 0.0f, false);
-  *(UIText **)((char *)this + 0x470) = pUVar5;
+  this->scrollUpButtonLabel = pUVar5;
   local_4c = 0x3f000000;
   local_48 = 0x3f000000;
   // [seh] local_8._0_1_ = 7;
@@ -412,10 +412,10 @@ LAB_0058ee6c:
   fStack_b0 = 8.167862e-39;
   (**(code **)(*(int *)pUVar5 + 0xa0))();
   // [seh] local_8._0_1_ = 1;
-  piVar1 = *(int **)((char *)this + 0x46c);
-  iVar2 = **(int **)((char *)this + 0x470);
+  piVar1 = (*(int **)&this->scrollUpButtonBg);
+  iVar2 = *(*(int **)&this->scrollUpButtonLabel);
   fStack_b0 = 8.167908e-39;
-  fVar14 = (float10)(**(code **)(**(int **)((char *)this + 0x46c) + 0x74))();
+  fVar14 = (float10)(**(code **)(*(*(int **)&this->scrollUpButtonBg) + 0x74))();
   fStack_b0 = (float)(fVar14 - (float10)6.0);
   fStack_b4 = 8.167935e-39;
   fVar14 = (float10)(**(code **)(*piVar1 + 0x6c))();
@@ -423,16 +423,16 @@ LAB_0058ee6c:
   uStack_b8 = 0x58f0f4;
   (**(code **)(iVar2 + 0x48))();
   uStack_b8 = 1;
-  uStack_bc = *(undefined4 *)((char *)this + 0x470);
+  uStack_bc = (*(undefined4 *)&this->scrollUpButtonLabel);
   acStack_c0[0] = '\x06';
   acStack_c0[1] = -0xf;
   acStack_c0[2] = 'X';
   acStack_c0[3] = '\0';
   (**(code **)(*(int *)this + 0x108))();
-  pUVar8 = this + 0x454;
-  *(undefined4 *)((char *)this + 0x464) = 0;
-  if (0xf < *(uint *)((char *)this + 0x468)) {
-    pUVar8 = *(UI_TextField **)((char *)this + 0x454);
+  pUVar8 = (UI_TextField *)((char *)&this->renderedText);
+  (*(undefined4 *)((char *)&this->renderedText + 0x10)) = 0;
+  if (0xf < (*(uint *)((char *)&this->renderedText + 0x14))) {
+    pUVar8 = (*(UI_TextField **)&this->renderedText);
   }
   *(byte *)(pUVar8) = 0;
   uVar12 = 0;
@@ -440,8 +440,8 @@ LAB_0058ee6c:
   local_50 = uVar7;
   if (uVar7 != 0) {
     do {
-      if ((*(int *)((char *)this + 0x434) <= (int)uVar12) &&
-         (uVar7 = local_50, (int)uVar12 < *(int *)((char *)this + 0x488) + *(int *)((char *)this + 0x434))) {
+      if ((this->scrollStart <= (int)uVar12) &&
+         (uVar7 = local_50, (int)uVar12 < this->visibleLines + this->scrollStart)) {
         pcVar6 = (char *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 8;
         pcVar9 = pcVar6;
@@ -449,7 +449,7 @@ LAB_0058ee6c:
           pcVar9 = *(char **)pcVar6;
         }
         ghidra::str::append
-                  ((std::string *)((char *)this + 0x454),pcVar9,*(uint *)(pcVar6 + 0x10));
+                  ((std::string *)&this->renderedText,pcVar9,*(uint *)(pcVar6 + 0x10));
         // [seh] local_8._0_1_ = 1;
         uVar7 = local_50;
         if (0xf < local_18) {
@@ -467,25 +467,25 @@ LAB_0058ee6c:
       uVar12 = uVar12 + 1;
     } while (uVar12 < uVar7);
   }
-  if ((std::string *)((char *)this + 0x43c) != (std::string *)local_44) {
+  if ((std::string *)&this->currentText != (std::string *)local_44) {
     pbVar3 = (std::string *)local_44;
     if (0xf < local_30) {
       pbVar3 = local_44[0];
     }
-    ghidra::str::assign((std::string *)((char *)this + 0x43c),(char *)pbVar3,local_34);
+    ghidra::str::assign((std::string *)&this->currentText,(char *)pbVar3,local_34);
   }
   ghidra::str::ctor
-            ((std::string *)&stack0xffffff68,(std::string *)((char *)this + 0x454));
+            ((std::string *)&stack0xffffff68,(std::string *)&this->renderedText);
   pUVar5 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
-  *(UIText **)((char *)this + 0x480) = pUVar5;
+  this->textLabel = pUVar5;
   local_4c = 0;
   local_48 = 0x3f800000;
   // [seh] local_8._0_1_ = 9;
   (**(code **)(*(int *)pUVar5 + 0xa0))();
   // [seh] local_8._0_1_ = 1;
-  (**(code **)(**(int **)((char *)this + 0x480) + 0x48))();
+  (**(code **)(*(*(int **)&this->textLabel) + 0x48))();
   (**(code **)(*(int *)this + 0x108))();
-  if (((char *)this)[0x48d] == (byte)0x0) {
+  if (this->canScrollDown == (byte)0x0) {
     pbVar3 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8._0_1_ = 0xb;
   }
@@ -495,7 +495,7 @@ LAB_0058ee6c:
   }
   pSVar4 = cocos2d::ui::Scale9Sprite::create(pbVar3);
   // [seh] local_8._0_1_ = 1;
-  *(Scale9Sprite **)((char *)this + 0x474) = pSVar4;
+  this->scrollDownButtonBg = pSVar4;
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
     pvVar10 = local_2c[0];
@@ -506,22 +506,22 @@ LAB_0058ee6c:
     }
     operator_delete(pvVar10,pnVar11);
   }
-  if (((char *)this)[0x48d] == (byte)0x0) {
+  if (this->canScrollDown == (byte)0x0) {
     uVar13 = 0x38;
   }
   else {
     uVar13 = 0x37;
-    if (((char *)this)[0x48f] != (byte)0x0) {
+    if (this->pressedScrollDown != (byte)0x0) {
       uVar13 = 0x25;
     }
   }
   local_4c = 0;
   local_48 = 0;
   // [seh] local_8._0_1_ = 0xc;
-  (**(code **)(**(int **)((char *)this + 0x474) + 0xa0))();
+  (**(code **)(*(*(int **)&this->scrollDownButtonBg) + 0xa0))();
   // [seh] local_8._0_1_ = 1;
-  (**(code **)(**(int **)((char *)this + 0x474) + 0x48))();
-  iVar2 = **(int **)((char *)this + 0x474);
+  (**(code **)(*(*(int **)&this->scrollDownButtonBg) + 0x48))();
+  iVar2 = *(*(int **)&this->scrollDownButtonBg);
   // [seh] puStack_ac = (undefined4 *)0x58f3d7;
   new ((Size *)&local_58) cocos2d::Size(12.0,12.0);
   (**(code **)(iVar2 + 0xac))();
@@ -529,7 +529,7 @@ LAB_0058ee6c:
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs(acStack_c0,"`%c`a2",uVar13);
   pUVar5 = UIText::create(*(std::string *)(acStack_c0), 0.0f, false);
-  *(UIText **)((char *)this + 0x478) = pUVar5;
+  this->scrollDownButtonLabel = pUVar5;
   local_58 = 0x3f000000;
   local_54 = 0x3f000000;
   // [seh] local_8._0_1_ = 0xd;
@@ -537,10 +537,10 @@ LAB_0058ee6c:
   fStack_b0 = 8.169144e-39;
   (**(code **)(*(int *)pUVar5 + 0xa0))();
   // [seh] local_8._0_1_ = 1;
-  piVar1 = *(int **)((char *)this + 0x474);
-  iVar2 = **(int **)((char *)this + 0x478);
+  piVar1 = (*(int **)&this->scrollDownButtonBg);
+  iVar2 = *(*(int **)&this->scrollDownButtonLabel);
   fStack_b0 = 8.16919e-39;
-  fVar14 = (float10)(**(code **)(**(int **)((char *)this + 0x474) + 0x74))();
+  fVar14 = (float10)(**(code **)(*(*(int **)&this->scrollDownButtonBg) + 0x74))();
   fStack_b0 = (float)(fVar14 + (float10)6.0);
   fStack_b4 = 8.169217e-39;
   fVar14 = (float10)(**(code **)(*piVar1 + 0x6c))();
@@ -548,14 +548,14 @@ LAB_0058ee6c:
   uStack_b8 = 0x58f487;
   (**(code **)(iVar2 + 0x48))();
   uStack_b8 = 1;
-  uStack_bc = *(undefined4 *)((char *)this + 0x478);
+  uStack_bc = (*(undefined4 *)&this->scrollDownButtonLabel);
   acStack_c0[0] = -0x67;
   acStack_c0[1] = -0xc;
   acStack_c0[2] = 'X';
   acStack_c0[3] = '\0';
   (**(code **)(*(int *)this + 0x108))();
-  if (((char *)this)[0x428] != (byte)0x0) {
-    ((char *)this)[0x429] = (UI_TextField)(((char *)this)[0x48d] == (byte)0x0);
+  if (this->stickToBottom != (byte)0x0) {
+    this->followBottom = (UI_TextField)(this->canScrollDown == (byte)0x0);
   }
   **(undefined1 **)((char *)this + 0x288) = 1;
   ghidra::lib::vector___Tidy((ghidra::vector *)&local_64);
@@ -618,14 +618,14 @@ void UI_TextField::specialDataCheckFunction(float param_1)
     uVar5 = local_1c;
     pvVar6 = local_30[0];
     // [seh] local_8 = 0;
-    pUVar4 = this + 0x43c;
-    if (0xf < *(uint *)((char *)this + 0x450)) {
-      pUVar4 = *(UI_TextField **)((char *)this + 0x43c);
+    pUVar4 = (UI_TextField *)((char *)&this->currentText);
+    if (0xf < (*(uint *)((char *)&this->currentText + 0x14))) {
+      pUVar4 = (*(UI_TextField **)&this->currentText);
     }
-    bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pUVar4,*(uint *)((char *)this + 0x44c),pcVar2,unaff_EDI);
+    bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pUVar4,(*(uint *)((char *)&this->currentText + 0x10)),pcVar2,unaff_EDI);
     if (!bVar1) {
-      if (((char *)this)[0x428] == (byte)0x0) {
-        *(undefined4 *)((char *)this + 0x434) = 0;
+      if (this->stickToBottom == (byte)0x0) {
+        this->scrollStart = 0;
       }
       else {
         resetButtonsValid();
@@ -698,34 +698,34 @@ void UI_TextField::mouseUp(undefined4 param_2, undefined4 param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   updatePressedStates(param_2,param_3);
-  if (((char *)this)[0x48e] != (byte)0x0) {
+  if (this->pressedScrollUp != (byte)0x0) {
     iVar6 = -1;
     SVar5 = 9;
     pSVar4 = ShipData::currentlyBoardedShip;
     pSVar3 = ghidra::any_singleton();
     (pSVar3)->playSound(pSVar4, SVar5, iVar6);
-    pUVar1 = this + 0x434;
+    pUVar1 = (UI_TextField *)((char *)&this->scrollStart);
     *(int *)pUVar1 = *(int *)pUVar1 + -1;
     if (*(int *)pUVar1 < 0) {
-      *(undefined4 *)((char *)this + 0x434) = 0;
+      this->scrollStart = 0;
     }
-    ((char *)this)[0x429] = (byte)0x0;
+    this->followBottom = (byte)0x0;
     (**(code **)(*(int *)this + 0x294))(uVar2);
   }
-  if (((char *)this)[0x48f] != (byte)0x0) {
+  if (this->pressedScrollDown != (byte)0x0) {
     iVar6 = -1;
     SVar5 = 8;
     pSVar4 = ShipData::currentlyBoardedShip;
     pSVar3 = ghidra::any_singleton();
     (pSVar3)->playSound(pSVar4, SVar5, iVar6);
-    *(int *)((char *)this + 0x434) = *(int *)((char *)this + 0x434) + 1;
-    if (*(int *)((char *)this + 0x484) - *(int *)((char *)this + 0x488) <= *(int *)((char *)this + 0x434)) {
-      *(int *)((char *)this + 0x434) = *(int *)((char *)this + 0x484) - *(int *)((char *)this + 0x488);
+    this->scrollStart = this->scrollStart + 1;
+    if (this->totalLines - this->visibleLines <= this->scrollStart) {
+      this->scrollStart = this->totalLines - this->visibleLines;
     }
-    ((char *)this)[0x429] = (byte)0x0;
+    this->followBottom = (byte)0x0;
     (**(code **)(*(int *)this + 0x294))();
   }
-  *(undefined2 *)((char *)this + 0x48e) = 0;
+  (*(undefined2 *)&this->pressedScrollUp) = 0;
   (**(code **)(*(int *)this + 0x294))();
   // [seh] ExceptionList = local_10;
   return;
@@ -736,7 +736,7 @@ void UI_TextField::mouseUp(undefined4 param_2, undefined4 param_3)
 void UI_TextField::mouseCancel()
 
 {
-  *(undefined2 *)((char *)this + 0x48e) = 0;
+  (*(undefined2 *)&this->pressedScrollUp) = 0;
                     // WARNING: Could not recover jumptable at 0x0058f7cb. Too many branches
                     // WARNING: Treating indirect jump as call
   (**(code **)(*(int *)this + 0x294))();
@@ -783,20 +783,20 @@ void UI_TextField::resetButtonsValid()
   local_34 = 0;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_70,(std::string *)local_2c);
-  UIText::generateLines(*(std::vector<std::string> *)(&local_3c), *(std::string *)(abStack_70), *(int *)((char *)this + 0x438) - 2);
+  UIText::generateLines(*(std::vector<std::string> *)(&local_3c), *(std::string *)(abStack_70), this->boxWidth - 2);
   uVar5 = (local_38 - local_3c) / 0x18;
-  *(uint *)((char *)this + 0x484) = uVar5;
+  this->totalLines = uVar5;
   uVar2 = (int)(*(int *)((char *)this + 0x2a4) + -2 + (*(int *)((char *)this + 0x2a4) + -2 >> 0x1f & 7U)) >> 3;
-  *(uint *)((char *)this + 0x488) = uVar2;
-  ((char *)this)[0x48c] = (UI_TextField)(0 < *(int *)((char *)this + 0x434));
+  this->visibleLines = uVar2;
+  this->canScrollUp = (UI_TextField)(0 < this->scrollStart);
   if (uVar2 < uVar5) {
-    uVar5 = uVar5 - *(int *)((char *)this + 0x434);
+    uVar5 = uVar5 - this->scrollStart;
     UVar1 = (UI_TextField)(uVar5 != uVar2 && -1 < (int)(uVar5 - uVar2));
   }
   else {
     *(byte *)&UVar1 = 0;
   }
-  ((char *)this)[0x48d] = UVar1;
+  this->canScrollDown = UVar1;
   ghidra::lib::vector___Tidy((ghidra::vector *)&local_3c);
   if (0xf < local_18) {
     pnVar4 = (nothrow_t *)(local_18 + 1);
@@ -824,21 +824,21 @@ void UI_TextField::updatePressedStates(float param_2, float param_3)
 {
   UI_TextField UVar1;
   
-  if ((((((char *)this)[0x48c] == (byte)0x0) || (param_2 < (float)(*(int *)((char *)this + 0x438) + 1))) ||
-      ((float)(*(int *)((char *)this + 0x438) + 0xd) < param_2)) || ((param_3 < 0.0 || (12.0 < param_3)))) {
+  if ((((this->canScrollUp == (byte)0x0) || (param_2 < (float)(this->boxWidth + 1))) ||
+      ((float)(this->boxWidth + 0xd) < param_2)) || ((param_3 < 0.0 || (12.0 < param_3)))) {
     *(byte *)&UVar1 = 0;
   }
   else {
     *(byte *)&UVar1 = 1;
   }
-  ((char *)this)[0x48e] = UVar1;
-  if (((((char *)this)[0x48d] != (byte)0x0) && ((float)(*(int *)((char *)this + 0x438) + 1) <= param_2)) &&
-     ((param_2 <= (float)(*(int *)((char *)this + 0x438) + 0xd) &&
+  this->pressedScrollUp = UVar1;
+  if (((this->canScrollDown != (byte)0x0) && ((float)(this->boxWidth + 1) <= param_2)) &&
+     ((param_2 <= (float)(this->boxWidth + 0xd) &&
       (((float)(*(int *)((char *)this + 0x2a4) + -0xc) <= param_3 &&
        (param_3 <= (float)*(int *)((char *)this + 0x2a4))))))) {
-    ((char *)this)[0x48f] = (byte)0x1;
+    this->pressedScrollDown = (byte)0x1;
     return;
   }
-  ((char *)this)[0x48f] = (byte)0x0;
+  this->pressedScrollDown = (byte)0x0;
   return;
 }
