@@ -232,11 +232,11 @@ public:
     static bool checkSubmenuCredits(int param_1, undefined4 param_2, void * param_3);
     static bool checkSubmenuGameOver(int param_1, undefined4 param_2, void * param_3);
     static bool checkHasPurchase(int param_1, int param_2, void * param_3);
-    static bool checkValidPurchase(int param_1, Shop param_2, void * param_3);
-    static bool checkInvalidPurchase(int param_1, Shop param_2, void * param_3);
+    static bool checkValidPurchase(int param_1, int param_2, void * param_3);
+    static bool checkInvalidPurchase(int param_1, int param_2, void * param_3);
     static bool checkHasSale(int param_1, int param_2, void * param_3);
-    static bool checkValidSale(int param_1, Shop param_2, void * param_3);
-    static bool checkInvalidSale(int param_1, Shop param_2, void * param_3);
+    static bool checkValidSale(int param_1, int param_2, void * param_3);
+    static bool checkInvalidSale(int param_1, int param_2, void * param_3);
     static bool checkHasPurchaseOrSale(int param_1, int param_2, void * param_3);
     static bool checkCommerceAtMenu(int param_1, undefined4 param_2, void * param_3);
     static bool checkCommerceNotAtMenu(int param_1, undefined4 param_2, void * param_3);
