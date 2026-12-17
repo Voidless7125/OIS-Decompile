@@ -5166,7 +5166,7 @@ LAB_004f3080:
       }
     }
     else {
-      while (piVar2 = (int *)*piVar7, *piVar2 != *(int *)(pSVar1 + 0x38c)) {
+      while (piVar2 = (int *)*piVar7, *piVar2 != *(int *)((char *)pSVar1 + 0x38c)) {
         piVar7 = piVar7 + 1;
         if (piVar7 == *(int **)(g_gameData + 0x40)) goto LAB_004f3080;
       }
@@ -7665,10 +7665,10 @@ Ship * ShipTextData::getInfopediaArticleDetails(Ship * param_1, Ship * param_2)
   Infopedia *pIVar1;
   
   pIVar1 = Singleton<Infopedia>::getInstance();
-  if (*(int *)(pIVar1 + 0x34) != 0) {
+  if (*(int *)((char *)pIVar1 + 0x34) != 0) {
     pIVar1 = Singleton<Infopedia>::getInstance();
     ghidra::str::ctor
-              ((std::string *)param_1,(std::string *)(*(int *)(pIVar1 + 0x34) + 0x54));
+              ((std::string *)param_1,(std::string *)(*(int *)((char *)pIVar1 + 0x34) + 0x54));
     return param_1;
   }
   *(undefined4 *)((char *)param_1 + 0x10) = 0;
@@ -8276,10 +8276,10 @@ void ShipTextData::getSensorSummary(Ship * param_1, Ship * param_2)
   }
   this_ = (*(SensorData **)&param_2->field_0x194);
   if (this_ == (SensorData *)0x0) {
-    iVar1 = *(int *)(pGVar12 + 0x54);
+    iVar1 = *(int *)((char *)pGVar12 + 0x54);
     if (iVar1 == 0) {
       pGVar7 = pGVar12;
-      if (0xf < *(uint *)(pGVar12 + 0x14)) {
+      if (0xf < *(uint *)((char *)pGVar12 + 0x14)) {
         pGVar7 = *(GameObject **)pGVar12;
       }
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Planet `7%s\n",pGVar7,uVar3);
@@ -8304,7 +8304,7 @@ void ShipTextData::getSensorSummary(Ship * param_1, Ship * param_2)
         operator_delete(pvVar10,pnVar11);
       }
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Cat.: `7%s\n",
-                                    (&PTR_s_Telluric_005e15a8)[*(int *)(pGVar12 + 200)],uVar3);
+                                    (&PTR_s_Telluric_005e15a8)[*(int *)((char *)pGVar12 + 200)],uVar3);
       // [seh] local_8 = 0x1e;
       pcVar9 = pcVar5;
       if (0xf < *(uint *)(pcVar5 + 0x14)) {
@@ -8358,7 +8358,7 @@ void ShipTextData::getSensorSummary(Ship * param_1, Ship * param_2)
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_5c);
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Pop.: `0%0.1fk\n",
-                                    (double)*(float *)(pGVar12 + 0xc0));
+                                    (double)*(float *)((char *)pGVar12 + 0xc0));
       // [seh] local_8 = 0x21;
       pcVar9 = pcVar5;
       if (0xf < *(uint *)(pcVar5 + 0x14)) {
@@ -8387,8 +8387,8 @@ void ShipTextData::getSensorSummary(Ship * param_1, Ship * param_2)
       ghidra::str::append((std::string *)&local_44,pcVar9,*(uint *)(pcVar5 + 0x10));
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
-      new ((Vec2 *)&local_e0) cocos2d::Vec2((float)*(double *)(pGVar12 + 0x20),
-                          (float)*(double *)(pGVar12 + 0x28));
+      new ((Vec2 *)&local_e0) cocos2d::Vec2((float)*(double *)((char *)pGVar12 + 0x20),
+                          (float)*(double *)((char *)pGVar12 + 0x28));
       // [seh] local_8 = 0x24;
       new ((Vec2 *)&local_e8) cocos2d::Vec2((float)*(double *)(pSVar2 + 0x28),
                           (float)*(double *)(pSVar2 + 0x30));
@@ -8407,7 +8407,7 @@ LAB_004f7951:
       ((Vec2 *)&local_e0)->~Vec2();
     }
     else if (iVar1 == 1) {
-      if (0xf < *(uint *)(pGVar12 + 0x14)) {
+      if (0xf < *(uint *)((char *)pGVar12 + 0x14)) {
         pGVar12 = *(GameObject **)pGVar12;
       }
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`$Star `%%%s\n",pGVar12,uVar3);
@@ -8421,7 +8421,7 @@ LAB_004f7951:
     }
     else if (iVar1 == 2) {
       pGVar7 = pGVar12;
-      if (0xf < *(uint *)(pGVar12 + 0x14)) {
+      if (0xf < *(uint *)((char *)pGVar12 + 0x14)) {
         pGVar7 = *(GameObject **)pGVar12;
       }
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c,"`2Moon: `7%s\n",pGVar7,uVar3);
@@ -8429,7 +8429,7 @@ LAB_004f7951:
       ghidra::str::append((std::string *)&local_44,pbVar4);
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
-      piVar8 = *(int **)(pGVar12 + 0x58);
+      piVar8 = *(int **)((char *)pGVar12 + 0x58);
       if (0xf < (uint)piVar8[5]) {
         piVar8 = (int *)*piVar8;
       }
@@ -8451,7 +8451,7 @@ LAB_004f7951:
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_a4);
       pbVar4 = (std::string *)
-               strUsingArgs((char *)local_2c,"`2Pop.: `0%0.1fk\n",(double)*(float *)(pGVar12 + 0xc0)
+               strUsingArgs((char *)local_2c,"`2Pop.: `0%0.1fk\n",(double)*(float *)((char *)pGVar12 + 0xc0)
                            );
       // [seh] local_8 = 0x2c;
       ghidra::str::append((std::string *)&local_44,pbVar4);
@@ -8469,8 +8469,8 @@ LAB_004f7951:
       ghidra::str::append((std::string *)&local_44,pbVar4);
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
-      new ((Vec2 *)&local_e0) cocos2d::Vec2((float)*(double *)(pGVar12 + 0x20),
-                          (float)*(double *)(pGVar12 + 0x28));
+      new ((Vec2 *)&local_e0) cocos2d::Vec2((float)*(double *)((char *)pGVar12 + 0x20),
+                          (float)*(double *)((char *)pGVar12 + 0x28));
       // [seh] local_8 = 0x2f;
       new ((Vec2 *)&local_e8) cocos2d::Vec2((float)*(double *)(pSVar2 + 0x28),
                           (float)*(double *)(pSVar2 + 0x30));
@@ -9131,7 +9131,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, Ship * param_2)
   if ((pGVar1 != (GameObject *)0x0) || (param_2->field_0x194 != 0)) {
     iVar2 = param_2->field_0x194;
     if (iVar2 == 0) {
-      iVar2 = *(int *)(pGVar1 + 0x54);
+      iVar2 = *(int *)((char *)pGVar1 + 0x54);
       if (iVar2 == 0) {
         pcVar15 = (char *)strUsingArgs((char *)local_2c,"`2Planet `7%s\n");
         // [seh] local_8._0_1_ = 0xf;
@@ -9213,7 +9213,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, Ship * param_2)
           operator_delete(pppppppuVar11,pnVar14);
         }
         pcVar15 = (char *)strUsingArgs((char *)local_2c,"`2Pop.: `0%0fk\n",
-                                       (double)*(float *)(pGVar1 + 0xc0));
+                                       (double)*(float *)((char *)pGVar1 + 0xc0));
         // [seh] local_8._0_1_ = 0x13;
         pcVar6 = pcVar15;
         if (0xf < *(uint *)(pcVar15 + 0x14)) {
@@ -9272,8 +9272,8 @@ void ShipTextData::getSensorAdditional(Ship * param_1, Ship * param_2)
           }
           operator_delete(pvVar13,pnVar14);
         }
-        local_fc = (float)*(double *)(pGVar1 + 0x20);
-        local_f8 = (Ship *)(float)*(double *)(pGVar1 + 0x28);
+        local_fc = (float)*(double *)((char *)pGVar1 + 0x20);
+        local_f8 = (Ship *)(float)*(double *)((char *)pGVar1 + 0x28);
         local_f4 = (float)*(double *)(pSVar3 + 0x28);
         local_f0 = (Ship *)(float)*(double *)(pSVar3 + 0x30);
         // [seh] local_8._0_1_ = 0x17;
@@ -9358,7 +9358,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, Ship * param_2)
             }
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_2c,"`2Pop.: `0%0fk\n",
-                                  (double)*(float *)(pGVar1 + 0xc0));
+                                  (double)*(float *)((char *)pGVar1 + 0xc0));
             // [seh] local_8._0_1_ = 0x1e;
             ghidra::str::append((std::string *)&local_44,pbVar7);
             // [seh] local_8._0_1_ = 0;
@@ -9395,8 +9395,8 @@ void ShipTextData::getSensorAdditional(Ship * param_1, Ship * param_2)
             ghidra::str::append((std::string *)&local_44,pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_2c);
-            new ((Vec2 *)&local_f4) cocos2d::Vec2((float)*(double *)(pGVar1 + 0x20),
-                                (float)*(double *)(pGVar1 + 0x28));
+            new ((Vec2 *)&local_f4) cocos2d::Vec2((float)*(double *)((char *)pGVar1 + 0x20),
+                                (float)*(double *)((char *)pGVar1 + 0x28));
             // [seh] local_8._0_1_ = 0x21;
             new ((Vec2 *)&local_fc) cocos2d::Vec2((float)*(double *)(pSVar3 + 0x28),
                                 (float)*(double *)(pSVar3 + 0x30));
@@ -9938,7 +9938,7 @@ Ship * ShipTextData::getMusicPlayer(Ship * param_1, Ship * param_2)
     return param_1;
   }
   pSVar1 = ghidra::any_singleton();
-  ghidra::str::ctor((std::string *)param_1,(std::string *)(pSVar1 + 0xc));
+  ghidra::str::ctor((std::string *)param_1,(std::string *)((char *)pSVar1 + 0xc));
   return param_1;
 }
 
@@ -10991,17 +10991,17 @@ void ShipTextData::getSelectedScenarioStr(Ship * param_1, Ship * param_2)
     if (!bVar1) {
       ghidra::str::ctor(abStack_88,pbVar9);
       pSVar3 = GameData::getScenario(*(std::string *)(abStack_88));
-      if ((*(int *)(g_gameLogic + 0x74) == -1) || (*(int *)(pSVar3 + 0x6c) != 1)) {
+      if ((*(int *)(g_gameLogic + 0x74) == -1) || (*(int *)((char *)pSVar3 + 0x6c) != 1)) {
 LAB_004fa738:
-        pSVar7 = pSVar3 + 0x48;
-        if (0xf < *(uint *)(pSVar3 + 0x5c)) {
-          pSVar7 = *(Scenario **)(pSVar3 + 0x48);
+        pSVar7 = (Scenario *)((char *)pSVar3 + 0x48);
+        if (0xf < *(uint *)((char *)pSVar3 + 0x5c)) {
+          pSVar7 = *(Scenario **)((char *)pSVar3 + 0x48);
         }
         ghidra::str::append
-                  ((std::string *)&local_44,(char *)pSVar7,*(uint *)(pSVar3 + 0x58));
+                  ((std::string *)&local_44,(char *)pSVar7,*(uint *)((char *)pSVar3 + 0x58));
         ghidra::str::append((std::string *)&local_44,"\n\n",2);
-        if ((*(int *)(pSVar3 + 0x6c) == 2) && (*(int *)(pSVar3 + 0x68) != 0)) {
-          if (*(float *)(pSVar3 + 0x3c4) == -1.0) {
+        if ((*(int *)((char *)pSVar3 + 0x6c) == 2) && (*(int *)((char *)pSVar3 + 0x68) != 0)) {
+          if (*(float *)((char *)pSVar3 + 0x3c4) == -1.0) {
             ghidra::str::append
                       ((std::string *)&local_44,"`!Scenario never completed",0x1a);
           }
@@ -11103,7 +11103,7 @@ LAB_004fa738:
         iVar10 = *(int *)(g_gameLogic + 0x74);
         this_ = ghidra::any_singleton();
         pSVar4 = (this_)->metadataForSave(iVar10);
-        if (*(int *)(pSVar4 + 0x100) < 10) {
+        if (*(int *)((char *)pSVar4 + 0x100) < 10) {
           ghidra::str::append
                     ((std::string *)&local_44,
                      "`$Note: This update changes the balance of a lot of engineering components. Your ships from old save games may handle differently than you expect.\n\n"
@@ -11163,7 +11163,7 @@ LAB_004fa738:
           }
           operator_delete(pvVar6,pnVar8);
         }
-        ghidra::str::ctor(abStack_88,(std::string *)(pSVar4 + 100));
+        ghidra::str::ctor(abStack_88,(std::string *)((char *)pSVar4 + 100));
         GameData::getShipClassWithIdentifier(*(std::string *)(abStack_88));
         uStack_80 = 0x4fa2ee;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
@@ -11273,9 +11273,9 @@ LAB_004fa738:
           }
           operator_delete(pvVar6,pnVar8);
         }
-        ghidra::str::ctor(abStack_88,(std::string *)(pSVar4 + 0xc4));
+        ghidra::str::ctor(abStack_88,(std::string *)((char *)pSVar4 + 0xc4));
         GameData::getSpaceStation(*(std::string *)(abStack_88));
-        (g_gameData)->getSectorWithID(*(int *)(pSVar4 + 0x104));
+        (g_gameData)->getSectorWithID(*(int *)((char *)pSVar4 + 0x104));
         uStack_80 = 0x4fa5a2;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 10;
