@@ -285,10 +285,10 @@ void AIScavenge::runLogic(float param_1)
     bVar1 = ghidra::lib::_Traits_equal___x28_x29(pcVar3,*(uint *)(iVar13 + 0x248),(char *)pVVar2,(uint)unaff_EDI);
     if (bVar1) {
       uStack_7c = 0x501664;
-      (this_01)->addLogLine(*(LogPriority *)(*(int *)(pGVar14 + 0xd0) + 0x224),(char *)&DAT_00000004);
+      (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)pGVar14 + 0xd0) + 0x224),(char *)&DAT_00000004);
       pGVar14 = g_gameData;
     }
-    (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44))->forgetPiracyTarget(*(Ship **)(pGVar14 + 0xd0));
+    (*(ShipBehaviour **)(*(int *)((char *)this + 0x24) + 0x44))->forgetPiracyTarget(*(Ship **)((char *)pGVar14 + 0xd0));
     // [seh] local_8._0_1_ = 0xff;
     // [seh] local_8._1_3_ = 0xffffff;
     if (0xf < local_18) {
@@ -467,7 +467,7 @@ void AIScavenge::removeDesireTarget(GameObject * param_1)
   
   if (((((*(int *)&this->targetWreck) != 0) &&
        (iVar1 = *(int *)((*(int *)&this->targetWreck) + 0x44), iVar1 != -1)) &&
-      (*(int *)(param_1 + 0x30) == 2)) && (*(int *)(param_1 + 0x3c) == iVar1)) {
+      (*(int *)((char *)param_1 + 0x30) == 2)) && (*(int *)((char *)param_1 + 0x3c) == iVar1)) {
     (*(undefined4 *)&this->targetWreck) = 0;
   }
   if (*(GameObject **)((char *)this + 0x28) == param_1) {
