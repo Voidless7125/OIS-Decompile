@@ -81,7 +81,7 @@ void MenuConfiguration::configureMenus()
   local_14._0_1_ = 2;
   ghidra::str::assign((std::string *)&stack0xffffff30,"",0);
   local_14 = (uint)local_14._1_3_ << 8;
-  pMVar12 = (MetaGameAction *)new ((void *)(pMVar11)) Menu(0);
+  pMVar12 = (MetaGameAction *)new ((void *)(pMVar11)) Menu(0, (void *)stack0xffffff30);
   local_14 = 0xffffffff;
   local_30 = 0;
   p_Stack_2c = (ghidra::func_class *)0xf;
@@ -371,7 +371,7 @@ LAB_00529723:
   local_14._0_1_ = 0x1e;
   ghidra::str::assign((std::string *)&stack0xffffff30,"Story",5);
   local_14 = CONCAT31(local_14._1_3_,0x1c);
-  pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(1);
+  pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(1, (void *)stack0xffffff30);
   local_50 = std::_Func_impl_no_alloc<>::vftable;
   p_Stack_2c = (ghidra::func_class *)&local_50;
   local_4c = (code *)updateWithSaveSlots;
@@ -464,7 +464,7 @@ LAB_00529723:
   local_14._0_1_ = 0x24;
   ghidra::str::assign((std::string *)&stack0xffffff30,"Scenarios",9);
   local_14 = CONCAT31(local_14._1_3_,0x22);
-  pMVar12 = (MetaGameAction *)new ((void *)(pMVar11)) Menu(2);
+  pMVar12 = (MetaGameAction *)new ((void *)(pMVar11)) Menu(2, (void *)stack0xffffff30);
   local_14 = 0xffffffff;
   local_30 = 0;
   p_Stack_2c = (ghidra::func_class *)0xf;
@@ -568,7 +568,7 @@ LAB_00529723:
       ghidra::str::assign
                 ((std::string *)&stack0xffffff30,pcVar5,(int)pcVar17 - (int)local_64);
       local_14 = CONCAT31(local_14._1_3_,0x27);
-      pMVar12 = (MetaGameAction *)new ((void *)(pMVar11)) Menu(local_70 + 0x14);
+      pMVar12 = (MetaGameAction *)new ((void *)(pMVar11)) Menu(local_70 + 0x14, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_30 = 0;
       p_Stack_2c = (ghidra::func_class *)0xf;
@@ -698,7 +698,7 @@ LAB_00529723:
       local_14._0_1_ = 0x31;
       ghidra::str::assign((std::string *)&stack0xffffff30,"LAN",3);
       local_14 = CONCAT31(local_14._1_3_,0x2f);
-      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(3);
+      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(3, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_30 = 0;
       p_Stack_2c = (ghidra::func_class *)0xf;
@@ -740,7 +740,7 @@ LAB_00529723:
       local_14._0_1_ = 0x35;
       ghidra::str::ctor((std::string *)&stack0xffffff30,"Options");
       local_14 = CONCAT31(local_14._1_3_,0x33);
-      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(4);
+      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(4, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_58 = (MetaGameAction *)pAVar15;
       ghidra::str::ctor((std::string *)&local_40,"submenu_options");
@@ -760,7 +760,7 @@ LAB_00529723:
       local_14._0_1_ = 0x39;
       ghidra::str::ctor((std::string *)&stack0xffffff30,"Input Configuration");
       local_14 = CONCAT31(local_14._1_3_,0x37);
-      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(5);
+      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(5, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_58 = (MetaGameAction *)pAVar15;
       ghidra::str::ctor((std::string *)&local_40,"submenu_input");
@@ -780,7 +780,7 @@ LAB_00529723:
       local_14._0_1_ = 0x3d;
       ghidra::str::ctor((std::string *)&stack0xffffff30,"Quit?");
       local_14 = CONCAT31(local_14._1_3_,0x3b);
-      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(6);
+      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(6, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_58 = (MetaGameAction *)pAVar15;
       pMVar13 = (MenuItem *)operator_new(0x68);
@@ -821,7 +821,7 @@ LAB_00529723:
       local_14._0_1_ = 0x46;
       ghidra::str::ctor((std::string *)&stack0xffffff30,"News");
       local_14 = CONCAT31(local_14._1_3_,0x44);
-      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(7);
+      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(7, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_58 = (MetaGameAction *)pAVar15;
       ghidra::str::ctor((std::string *)&local_40,"submenu_news");
@@ -843,7 +843,7 @@ LAB_00529723:
       local_14._0_1_ = 0x4a;
       ghidra::str::ctor((std::string *)&stack0xffffff30,"Credits");
       local_14 = CONCAT31(local_14._1_3_,0x48);
-      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(8);
+      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(8, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_58 = (MetaGameAction *)pAVar15;
       ghidra::str::ctor((std::string *)&local_40,"submenu_credits");
@@ -865,7 +865,7 @@ LAB_00529723:
       local_14._0_1_ = 0x4e;
       ghidra::str::ctor((std::string *)&stack0xffffff30,"Results");
       local_14 = CONCAT31(local_14._1_3_,0x4c);
-      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(9);
+      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(9, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_58 = (MetaGameAction *)pAVar15;
       ghidra::str::ctor((std::string *)&local_40,"submenu_gameover");
@@ -887,7 +887,7 @@ LAB_00529723:
       local_14._0_1_ = 0x52;
       ghidra::str::ctor((std::string *)&stack0xffffff30,"Manual Connection");
       local_14 = CONCAT31(local_14._1_3_,0x50);
-      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(0xb);
+      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(0xb, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_58 = (MetaGameAction *)pAVar15;
       ghidra::str::ctor((std::string *)&local_40,"submenu_manualconnection");
@@ -909,7 +909,7 @@ LAB_00529723:
       local_14._0_1_ = 0x56;
       ghidra::str::ctor((std::string *)&stack0xffffff30,"Multiplayer - Chat");
       local_14 = CONCAT31(local_14._1_3_,0x54);
-      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(0xc);
+      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(0xc, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_58 = (MetaGameAction *)pAVar15;
       ghidra::str::ctor((std::string *)&local_40,"submenu_multichat");
@@ -932,7 +932,7 @@ LAB_00529723:
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff30,"Multiplayer - Options");
       local_14 = CONCAT31(local_14._1_3_,0x58);
-      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(0xd);
+      pAVar15 = (AnimationFrames *)new ((void *)(pMVar11)) Menu(0xd, (void *)stack0xffffff30);
       local_14 = 0xffffffff;
       local_58 = (MetaGameAction *)pAVar15;
       ghidra::str::ctor((std::string *)&local_40,"submenu_multioptions");
@@ -947,7 +947,7 @@ LAB_00529723:
       pGVar8 = g_gameData;
       if (*(int *)((char *)g_gameData + 0x154) == -1) {
         bVar9 = ghidra::lib::basic_string___Equal(&OISConfiguration::lastVersionPlayed,"");
-        if ((bVar9) || (bVar9 = std::operator!=<>(pbVar10,unaff_EDI), bVar9)) {
+        if ((bVar9) || (bVar9 = std::operator!=<>(*(std::string *)&OISConfiguration::lastVersionPlayed,"1.0.8"), bVar9)) {
           pMVar14 = ghidra::any_singleton();
           *(undefined4 *)pMVar14 = 7;
           ghidra::lib::basic_string__operator_x3d(&OISConfiguration::lastVersionPlayed,"1.0.8");
@@ -1062,7 +1062,7 @@ void MenuConfiguration::updateWithSaveSlots(Menu * param_1)
       ghidra::str::assign(local_80,"[no save]",9);
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
     }
-    local_18 = (MetaGameAction *)new ((void *)(pMVar4)) MenuItem(iVar5);
+    local_18 = (MetaGameAction *)new ((void *)(pMVar4)) MenuItem(iVar5, (void *)local_80);
     // [seh] local_8 = 0xffffffff;
     ppMVar1 = *(MetaGameAction ***)((char *)param_1 + 800);
     if (*(MetaGameAction ***)((char *)param_1 + 0x324) == ppMVar1) {
@@ -1140,7 +1140,7 @@ void MenuConfiguration::updateWithMultiplayerOptions(Menu * param_1)
     local_70[0] = (std::string)0x0;
     ghidra::str::assign(local_70,"Chat",4);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    param_1 = (Menu *)new ((void *)(pMVar4)) MenuItem(2);
+    param_1 = (Menu *)new ((void *)(pMVar4)) MenuItem(2, (void *)local_70);
     // [seh] local_8 = 0xffffffff;
     ppMVar1 = *(MetaGameAction ***)((char *)pMVar2 + 800);
     if (*(MetaGameAction ***)((char *)pMVar2 + 0x324) == ppMVar1) {
@@ -1167,7 +1167,7 @@ void MenuConfiguration::updateWithMultiplayerOptions(Menu * param_1)
     uVar5 = 3;
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
   }
-  param_1 = (Menu *)new ((void *)(pMVar4)) MenuItem(uVar5);
+  param_1 = (Menu *)new ((void *)(pMVar4)) MenuItem(uVar5, (void *)local_70);
   // [seh] local_8 = 0xffffffff;
   ppMVar1 = *(MetaGameAction ***)((char *)pMVar2 + 800);
   if (*(MetaGameAction ***)((char *)pMVar2 + 0x324) != ppMVar1) {
@@ -1261,7 +1261,7 @@ void MenuConfiguration::updateWithSinglePlayerScenarioCategories(Menu * param_1)
           ghidra::str::assign(local_80,pcVar3,(int)pcVar8 - (int)local_18);
           iVar5 = local_14;
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
-          local_18 = (MetaGameAction *)new ((void *)(pMVar7)) MenuItem(local_14);
+          local_18 = (MetaGameAction *)new ((void *)(pMVar7)) MenuItem(local_14, (void *)local_80);
           local_14 = iVar5 + 1;
           // [seh] local_8 = 0xffffffff;
           ((byte *)(local_18))[100] = 1;
