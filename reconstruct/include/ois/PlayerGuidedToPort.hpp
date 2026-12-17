@@ -9,4 +9,19 @@ public:
     PlayerGuidedToPort(void * param_2);
     PlayerGuidedToPort() {}
 
+// M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/PlayerGuidedToPort.c
+// (ctor :8-61) and DataLoader.c:35644-35662 / :35680-35690.
+//
+// sizeof(PlayerGuidedToPort) == 0x30 -- two consecutive MSVC std::string members at
+// +0x00 and +0x18 (each 0x18 bytes: buffer/size/cap), constructed by the ctor; no other
+// fields.  Objects are pushed into the ShipInstance escortWaypoints vector at +0x1f8
+// (DataLoader.c:35660-35662, :35688-35690; ShipInstance.hpp +0x1f8).  No base class,
+// no vtable.
+// Offsets/types/evidence: .agent/playerguidedtoport_offsets.md; asserts in
+// .agent/check_playerguidedtoport_layout.cpp.
+    std::string field_0x00;                    // +0x000  std::string first entry (buffer +0x00, size +0x10, cap +0x14): ctor constructs it from the first ctor string arg  [PlayerGuidedToPort.c:26]
+    std::string field_0x18;                    // +0x018  std::string second entry (buffer +0x18, size +0x28, cap +0x2c): ctor constructs it from the second ctor string arg  [PlayerGuidedToPort.c:28-29]
 };
+
+static_assert(sizeof(PlayerGuidedToPort) == 0x30,
+              "PlayerGuidedToPort layout - see .agent/playerguidedtoport_layout.py");

@@ -23,10 +23,10 @@ PlayerGuidedToPort::PlayerGuidedToPort(void * param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
-  ghidra::str::ctor((std::string *)this,(std::string *)&param_2);
+  ghidra::str::ctor((std::string *)&this->field_0x00,(std::string *)&param_2);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x18),(std::string *)&stack0x0000001c);
+            ((std::string *)&this->field_0x18,(std::string *)&stack0x0000001c);
   if (0xf < in_stack_00000018) {
     pnVar2 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar1 = param_2;
