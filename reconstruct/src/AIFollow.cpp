@@ -49,7 +49,7 @@ void AIFollow::recalculateLogic()
       pGVar3 = g_gameData;
       if (bVar4) {
         *(undefined4 *)((char *)this + 0x20) = 0x40000000;
-        (*(undefined4 *)&this->targetShip) = *(undefined4 *)(pGVar3 + 0xd0);
+        (*(undefined4 *)&this->targetShip) = *(undefined4 *)((char *)pGVar3 + 0xd0);
       }
     }
     iVar1 = *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x124);
