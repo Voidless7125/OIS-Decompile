@@ -551,7 +551,7 @@ bool Requirement::checkReq(CargoHold * param_1, BankAccount * param_2)
       if ((((!bVar6) && (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xd4) == 3)) &&
           (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xf8) == 2)) &&
          (ShipData::currentlyBoardedShip != (Ship *)0x0)) {
-        std::operator!=<>(pbVar8,unaff_EDI);
+        std::operator!=<>(*(std::string *)((char *)ShipData::currentlyBoardedShip + 0x238),this->name);
       }
     }
     else if (this->comparison == 1) {
