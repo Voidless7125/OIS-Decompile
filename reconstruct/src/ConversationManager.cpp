@@ -704,9 +704,9 @@ Conversation * ConversationManager::getConversation(std::string hg_pdb_p0, int h
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar7 = *(int *)((char *)this + 0x3c);
+  iVar7 = (*(int *)&this->conversationsBegin);
   local_18 = 0;
-  if (*(int *)((char *)this + 0x40) - iVar7 >> 2 != 0) {
+  if ((*(int *)&this->conversationsEnd) - iVar7 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar7 + local_18 * 4);
       if ((*piVar1 == param_2) || (param_2 == -1)) {
@@ -730,7 +730,7 @@ Conversation * ConversationManager::getConversation(std::string hg_pdb_p0, int h
                   local_11 = local_11 & -bVar2;
                 }
                 uVar9 = uVar9 + 1;
-                iVar7 = *(int *)((char *)this + 0x3c);
+                iVar7 = (*(int *)&this->conversationsBegin);
                 iVar5 = *(int *)(iVar7 + local_18 * 4);
               } while (uVar9 < (uint)(*(int *)(iVar5 + 0x98) - *(int *)(iVar5 + 0x94) >> 2));
             }
@@ -747,7 +747,7 @@ Conversation * ConversationManager::getConversation(std::string hg_pdb_p0, int h
                   local_11 = 1;
                 }
                 uVar9 = uVar9 + 1;
-                iVar7 = *(int *)((char *)this + 0x3c);
+                iVar7 = (*(int *)&this->conversationsBegin);
                 iVar5 = *(int *)(iVar7 + local_18 * 4);
               } while (uVar9 < (uint)(*(int *)(iVar5 + 0x98) - *(int *)(iVar5 + 0x94) >> 2));
             }
@@ -759,7 +759,7 @@ Conversation * ConversationManager::getConversation(std::string hg_pdb_p0, int h
         }
       }
       local_18 = local_18 + 1;
-    } while (local_18 < (uint)(*(int *)((char *)this + 0x40) - iVar7 >> 2));
+    } while (local_18 < (uint)((*(int *)&this->conversationsEnd) - iVar7 >> 2));
   }
   pCVar8 = (Conversation *)0x0;
 LAB_004391fc:
@@ -809,9 +809,9 @@ int ConversationManager::hasConversationToForce(std::string hg_pdb_p0)
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar8 = *(int *)((char *)this + 0x3c);
+  iVar8 = (*(int *)&this->conversationsBegin);
   local_14 = 0;
-  if (*(int *)((char *)this + 0x40) - iVar8 >> 2 != 0) {
+  if ((*(int *)&this->conversationsEnd) - iVar8 >> 2 != 0) {
     do {
       iVar1 = *(int *)(iVar8 + local_14 * 4);
       if (*(char *)(iVar1 + 0x1e) != '\0') {
@@ -833,7 +833,7 @@ int ConversationManager::hasConversationToForce(std::string hg_pdb_p0)
                                    *(BankAccount **)(g_gameData + 0x124));
                 uVar9 = uVar9 + 1;
                 bVar7 = bVar7 & -bVar2;
-                iVar8 = *(int *)((char *)this + 0x3c);
+                iVar8 = (*(int *)&this->conversationsBegin);
                 iVar1 = *(int *)(iVar8 + local_14 * 4);
               } while (uVar9 < (uint)(*(int *)(iVar1 + 0x98) - *(int *)(iVar1 + 0x94) >> 2));
             }
@@ -851,7 +851,7 @@ int ConversationManager::hasConversationToForce(std::string hg_pdb_p0)
                   bVar7 = 1;
                 }
                 uVar9 = uVar9 + 1;
-                iVar8 = *(int *)((char *)this + 0x3c);
+                iVar8 = (*(int *)&this->conversationsBegin);
                 iVar1 = *(int *)(iVar8 + local_14 * 4);
               } while (uVar9 < (uint)(*(int *)(iVar1 + 0x98) - *(int *)(iVar1 + 0x94) >> 2));
             }
@@ -863,7 +863,7 @@ int ConversationManager::hasConversationToForce(std::string hg_pdb_p0)
         }
       }
       local_14 = local_14 + 1;
-    } while (local_14 < (uint)(*(int *)((char *)this + 0x40) - iVar8 >> 2));
+    } while (local_14 < (uint)((*(int *)&this->conversationsEnd) - iVar8 >> 2));
   }
   iVar8 = -1;
 LAB_00439476:
