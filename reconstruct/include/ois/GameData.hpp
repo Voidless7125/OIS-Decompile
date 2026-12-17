@@ -6,6 +6,117 @@
 
 class GameData {
 public:
+// M2 batch 6 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/GameData.c
+// (27 definitions, 342 receiver-relative accesses -> 110 distinct offsets) and the ctor
+// GameData.c:7-179.  sizeof(GameData) == 0x278 -- unnamed/00400000.c:119-122
+// `operator_new(0x278)` immediately before `GameData::GameData(this)` (stored in
+// Singleton<GameData>::instance / g_gameData).  No vtable, no base class.
+//
+// The first 0xb4 bytes are a series of std::vector triples (begin/end/cap as three void*
+// fields; MSVC vector is 12 bytes) for every class/object table, then std::string scenario
+// (+0xb4, copied from OISConfiguration::scenario), Scenario* +0xcc, Ship* +0xd0, byte +0xd4,
+// Sector* +0xd8, three std::strings (+0xdc/+0xf4/+0x10c), BankAccount* +0x124,
+// PassengerInstance* +0x128, CommsData* +0x12c (operator_new(0x2c) in the ctor), four more
+// vectors (+0x130/+0x13c/+0x148/+0x1e4/+0x244/+0x250), strings at +0x158/+0x17c/+0x194/
+// +0x1ac/+0x1cc/+0x1f0/+0x208/+0x220/+0x25c and scalar fields +0x154/+0x178/+0x238..0x240/
+// +0x274.  Cross-dump uses of g_gameData (GameLogic/DataLoader/SaveHandler/NetworkClient/
+// ShipInterface/ShipTextData) are cited per field where they name a role not visible from
+// GameData.c (which mostly goes through `g_gameData`, not `this`).
+// Offsets/types/evidence: .agent/gamedata_offsets.md; asserts in
+// .agent/check_gamedata_layout.cpp.
+    void * componentClassesBegin;              // +0x000  std::vector<ComponentClass*> begin; built by DataLoader::createComponentClass [DataLoader.c:17948-17953], scanned by V12 [V12.c:2139]
+    void * componentClassesEnd;                // +0x004  std::vector<ComponentClass*> end; count = (end-begin)>>2 [V12.c:2139]
+    void * componentClassesCap;                // +0x008  std::vector<ComponentClass*> capacity; push checked against +0x08 [DataLoader.c:17950]
+    void * moduleClassesBegin;                 // +0x00c  std::vector<ShipModuleClass*> begin; getModuleClassWithIdentifier iterates it [GameData.c:1597-1599]
+    void * moduleClassesEnd;                   // +0x010  std::vector<ShipModuleClass*> end (+0x0c vector) [GameData.c:1599]
+    void * moduleClassesCap;                   // +0x014  std::vector<ShipModuleClass*> capacity [GameData.c:1599]
+    void * shipClassesBegin;                   // +0x018  std::vector<ShipClass*> begin; getShipClassWithIdentifier iterates it [GameData.c:1653-1655]
+    void * shipClassesEnd;                     // +0x01c  std::vector<ShipClass*> end (+0x18 vector) [GameData.c:1655]
+    void * shipClassesCap;                     // +0x020  std::vector<ShipClass*> capacity [GameData.c:1655]
+    void * weaponClassesBegin;                 // +0x024  std::vector<WeaponClass*> begin; getWeaponClassWithIdentifier iterates it [GameData.c:1709-1711]
+    void * weaponClassesEnd;                   // +0x028  std::vector<WeaponClass*> end (+0x24 vector) [GameData.c:1711]
+    void * weaponClassesCap;                   // +0x02c  std::vector<WeaponClass*> capacity [DataLoader.c:27430-27435]
+    void * stellarObjectsBegin;                // +0x030  std::vector<StellarObject*> begin; elements have id at +0x38 [SectorEditor.c:159-162; GameData.c:1976]
+    void * stellarObjectsEnd;                  // +0x034  std::vector<StellarObject*> end (+0x30 vector) [SectorEditor.c:159, :210]
+    void * stellarObjectsCap;                  // +0x038  std::vector<StellarObject*> capacity; pushed by DataLoader::createSector [DataLoader.c:4124]
+    void * sectorsBegin;                       // +0x03c  std::vector<Sector*> begin; getSectorWithID/getSectorWithShortName iterate it [GameData.c:727-729, :753]
+    void * sectorsEnd;                         // +0x040  std::vector<Sector*> end (+0x3c vector) [GameData.c:729, :753]
+    void * sectorsCap;                         // +0x044  std::vector<Sector*> capacity; pushed by createSector [DataLoader.c:2043]
+    void * screenLayoutsBegin;                 // +0x048  std::vector<ScreenLayout*> begin; getScreenLayout iterates it [GameData.c:1765-1767]
+    void * screenLayoutsEnd;                   // +0x04c  std::vector<ScreenLayout*> end (+0x48 vector) [GameData.c:1767]
+    void * screenLayoutsCap;                   // +0x050  std::vector<ScreenLayout*> capacity; pushed by createScreen [DataLoader.c:32749]
+    void * hazardCategoriesBegin;              // +0x054  std::vector<HazardCategory*> begin; getNebula/AsteroidHazardCategory iterate [GameData.c:798-800]
+    void * hazardCategoriesEnd;                // +0x058  std::vector<HazardCategory*> end (+0x54 vector) [GameData.c:798]
+    void * hazardCategoriesCap;                // +0x05c  std::vector<HazardCategory*> capacity; pushed by createHazard [DataLoader.c:12230]
+    void * scenariosBegin;                     // +0x060  std::vector<Scenario*> begin; getScenario iterates it [GameData.c:1809-1812; FlagManager.c:215]
+    void * scenariosEnd;                       // +0x064  std::vector<Scenario*> end (+0x60 vector) [GameData.c:1810; FlagManager.c:214]
+    void * scenariosCap;                       // +0x068  std::vector<Scenario*> capacity [GameData.c:1810]
+    void * characterClassesBegin;              // +0x06c  std::vector<CharacterClass*> begin; built by DataLoader::createCharacterClass [DataLoader.c:19817-19820, :20113]
+    void * characterClassesEnd;                // +0x070  std::vector<CharacterClass*> end (+0x6c vector) [DataLoader.c:19817]
+    void * characterClassesCap;                // +0x074  std::vector<CharacterClass*> capacity [DataLoader.c:19818]
+    void * charactersBegin;                    // +0x078  std::vector<GameCharacter*> begin; getCharacter/getExtraWithTag iterate strings at element+0xf8 [GameData.c:1046-1048, :1167]
+    void * charactersEnd;                      // +0x07c  std::vector<GameCharacter*> end (+0x78 vector) [GameData.c:1048, :1072]
+    void * charactersCap;                      // +0x080  std::vector<GameCharacter*> capacity; pushed by createCharacter [DataLoader.c:21104]
+    void * goodsBegin;                         // +0x084  std::vector<Good*> begin; getGoodWithShortName iterates it [GameData.c:1871-1873]
+    void * goodsEnd;                           // +0x088  std::vector<Good*> end (+0x84 vector) [GameData.c:1871; HackEngine.c:686]
+    void * goodsCap;                           // +0x08c  std::vector<Good*> capacity; pushed by createGood [DataLoader.c:12665]
+    void * adsBegin;                           // +0x090  std::vector<Ad*> begin; UI_AdShell picks random advert from it [UI_AdShell.c:159-160; DataLoader.c:18727-18731]
+    void * adsEnd;                             // +0x094  std::vector<Ad*> end (+0x90 vector) [UI_AdShell.c:160]
+    void * adsCap;                             // +0x098  std::vector<Ad*> capacity; pushed by createAds [DataLoader.c:18727, :18791]
+    void * stateModifiersBegin;                // +0x09c  std::vector<StateModifier*> begin; resetStateModifiers iterates it [GameData.c:2073-2077]
+    void * stateModifiersEnd;                  // +0x0a0  std::vector<StateModifier*> end (+0x9c vector) [GameData.c:2077]
+    void * stateModifiersCap;                  // +0x0a4  std::vector<StateModifier*> capacity; pushed by createGameState [DataLoader.c:3300]
+    void * structuresBegin;                    // +0x0a8  std::vector<Structure*> begin; getStructure searches/creates entries here [GameData.c:868-872, :927-936]
+    void * structuresEnd;                      // +0x0ac  std::vector<Structure*> end (+0xa8 vector) [GameData.c:872, :927]
+    void * structuresCap;                      // +0x0b0  std::vector<Structure*> capacity [GameData.c:929]
+    std::string scenario;                      // +0x0b4  std::string (size +0xc4, cap +0xc8); ctor assigns OISConfiguration::scenario [GameData.c:71-72, :169-175; Game.c:57; MenuConfiguration.c:1301-1304]
+    Scenario * activeScenario;                 // +0x0cc  Scenario* parsed scenario; GameLogic stores getScenario result [GameLogic.c:1314; FlagManager.c:42; AIPiracy.c:34]
+    Ship * playerShip;                         // +0x0d0  Ship* player ship; read for cargoHold (+0x1f8), +0x80 name, +0x254, compared to ShipData::currentlyBoardedShip [GameData.c:1411, :1433; LocationManager.c:72]
+    undefined1 field_0x0d4;                    // +0x0d4  byte initialised 0x43 ('C') by ctor; overwritten by GameLogic on ship change [GameData.c:76; GameLogic.c:4324]
+    char pad_0x0d5[3];                         // +0x0d5  3 unexplained bytes between byte +0xd4 and sector pointer at +0xd8
+    Sector * currentSector;                    // +0x0d8  Sector* current sector: GameLogic iterates ships at +0xcc/+0xd0, synthetic objects +0x9c, bounties +0x11c [GameLogic.c:390-392; Contract.c:228]
+    std::string field_0x0dc;                   // +0x0dc  std::string (size +0xec, cap +0xf0) initialised empty by ctor; no other access in the dumps
+    std::string playerName;                    // +0x0f4  std::string (size +0x104, cap +0x108) player/bank-account owner name; copied to/from BankAccount+4 and player ship+0x80 [ShipInterface.c:5114-5130; SaveHandler.c:936-943]
+    std::string playerShipName;                // +0x10c  std::string (size +0x11c, cap +0x120) current player ship name/rego; copied from/to player ship+8 [GameLogic.c:4323-4335; ShipInterface.c:5132-5146; SaveHandler.c:945-952]
+    BankAccount * bankAccount;                 // +0x124  BankAccount* player account from BankEngine::openAccount [GameData.c:103, :1412; LocationManager.c:73]
+    PassengerInstance * passenger;             // +0x128  PassengerInstance* current passenger, 0 when none [FlagManager.c:100-101; GameLogic.c:1217-1221]
+    CommsData * commsData;                     // +0x12c  CommsData* allocated operator_new(0x2c) in ctor; cleared by GameLogic/V6..V9 [GameData.c:105-120; GameLogic.c:1098, :1299]
+    void * bountiesBegin;                      // +0x130  std::vector<Bounty*> begin; loaded/saved by SaveHandler, processed by NPCShipManager [SaveHandler.c:1569-1570; NPCShipManager.c:1690]
+    void * bountiesEnd;                        // +0x134  std::vector<Bounty*> end (+0x130 vector) [SaveHandler.c:1569; NotesManager.c:334]
+    void * bountiesCap;                        // +0x138  std::vector<Bounty*> capacity [SaveHandler.c:1569]
+    void * contractsBegin;                     // +0x13c  std::vector<Contract*> begin; contract terminal lists/removes player contracts [Screen_ContractTerminal.c:1103-1109, :1431]
+    void * contractsEnd;                       // +0x140  std::vector<Contract*> end (+0x13c vector) [Screen_ContractTerminal.c:1103]
+    void * contractsCap;                       // +0x144  std::vector<Contract*> capacity [Screen_ContractTerminal.c:1431]
+    void * savedStringsBegin;                  // +0x148  std::vector<std::string> begin (element 0x18); SaveHandler reads/writes length-prefixed strings [SaveHandler.c:1399, :1602; GameLogic.c:2253]
+    void * savedStringsEnd;                    // +0x14c  std::vector<std::string> end (+0x148 vector); reset to begin on load [SaveHandler.c:1600; GameLogic.c:2253]
+    void * savedStringsCap;                    // +0x150  std::vector<std::string> capacity [SaveHandler.c:1601]
+    int field_0x154;                           // +0x154  int initialised -1; PresentationInterface sets 9 when leaving game [GameData.c:130; PresentationInterface.c:876]
+    std::string obituaryText;                  // +0x158  std::string (size +0x168, cap +0x16c) scenario obituary text appended by GameLogic [GameLogic.c:2048-2052; ShipTextData.c:11005]
+    char pad_0x170[8];                         // +0x170  8 uninitialised bytes before the int at +0x178
+    int field_0x178;                           // +0x178  int sector id compared with current sector's id [GameLogic.c:8967]
+    std::string field_0x17c;                   // +0x17c  std::string (size +0x18c, cap +0x190); news-report template text (ship class part) [GameLogic.c:9016-9018]
+    std::string field_0x194;                   // +0x194  std::string (size +0x1a4, cap +0x1a8); news-report template text [GameLogic.c:9012-9014]
+    std::string field_0x1ac;                   // +0x1ac  std::string (size +0x1bc, cap +0x1c0); news-report template text [GameLogic.c:9007-9009]
+    char pad_0x1c4[8];                         // +0x1c4  8 uninitialised bytes between string +0x1ac and string +0x1cc
+    std::string field_0x1cc;                   // +0x1cc  std::string (size +0x1dc, cap +0x1e0); ship/news suffix string assigned by Ship damage logic [Ship.c:5254; GameLogic.c:9294-9296]
+    void * hullDamageSectionsBegin;            // +0x1e4  std::vector<int> begin; Ship records hull sections with >99 damage [Ship.c:5237-5240]
+    void * hullDamageSectionsEnd;              // +0x1e8  std::vector<int> end (+0x1e4 vector), reset to begin before scan [Ship.c:5230, :5237]
+    void * hullDamageSectionsCap;              // +0x1ec  std::vector<int> capacity [Ship.c:5238]
+    std::string field_0x1f0;                   // +0x1f0  std::string (size +0x200, cap +0x204) [ShipInterface.c:9962-9969]
+    std::string serverName;                    // +0x208  std::string (size +0x218, cap +0x21c) server name received by NetworkClient [NetworkClient.c:902]
+    std::string serverMessage;                 // +0x220  std::string (size +0x230, cap +0x234) server MOTD string received by NetworkClient [NetworkClient.c:917-921]
+    undefined4 field_0x238;                    // +0x238  dword from server info packet [NetworkClient.c:906]; ctor does not initialise it
+    undefined4 field_0x23c;                    // +0x23c  dword from server info packet [NetworkClient.c:907]; ctor does not initialise it
+    undefined4 field_0x240;                    // +0x240  dword from server info packet [NetworkClient.c:917]
+    void * field_0x244Begin;                   // +0x244  std::vector<...> begin; saved/loaded by NetworkData [NetworkData.c:3284, :3342]
+    void * field_0x244End;                     // +0x248  std::vector<...> end (+0x244 vector) [NetworkData.c:3284]
+    void * field_0x244Cap;                     // +0x24c  std::vector<...> capacity [NetworkData.c:3340]
+    void * field_0x250Begin;                   // +0x250  std::vector<...> begin; saved/loaded by NetworkData and read by ship UI [NetworkData.c:3401; ShipTextData.c:12164]
+    void * field_0x250End;                     // +0x254  std::vector<...> end (+0x250 vector) [ShipTextData.c:12163]
+    void * field_0x250Cap;                     // +0x258  std::vector<...> capacity [NetworkData.c:3399]
+    std::string field_0x25c;                   // +0x25c  std::string (size +0x26c, cap +0x270) cleared by NetworkClient on connect [NetworkClient.c:103]
+    int field_0x274;                           // +0x274  int initialised 0, reset to -1 by NetworkClient [GameData.c:168; NetworkClient.c:104]
+
     GameData();
     static Ship * getShipWithinDistance(int param_1, Vec2 param_2, float param_3, Ship * param_4, bool param_5);
     Ship * getShipWithID(int param_1);
@@ -35,3 +146,6 @@ public:
     void resetStateModifiers();
     static int s_nextAdID;  // data symbol used as GameData::s_nextAdID
 };
+
+static_assert(sizeof(GameData) == 0x278,
+              "GameData layout - see .agent/gamedata_offsets.md");

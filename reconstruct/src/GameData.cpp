@@ -24,67 +24,67 @@ GameData::GameData()
   // [seh] puStack_c = &DAT_005bd775;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)this = 0;
-  *(undefined4 *)((char *)this + 4) = 0;
-  *(undefined4 *)((char *)this + 8) = 0;
-  *(undefined4 *)((char *)this + 0xc) = 0;
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0;
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined4 *)((char *)this + 0x20) = 0;
-  *(undefined4 *)((char *)this + 0x24) = 0;
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0;
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0;
-  *(undefined4 *)((char *)this + 0x48) = 0;
-  *(undefined4 *)((char *)this + 0x4c) = 0;
-  *(undefined4 *)((char *)this + 0x50) = 0;
-  *(undefined4 *)((char *)this + 0x54) = 0;
-  *(undefined4 *)((char *)this + 0x58) = 0;
-  *(undefined4 *)((char *)this + 0x5c) = 0;
-  *(undefined4 *)((char *)this + 0x60) = 0;
-  *(undefined4 *)((char *)this + 100) = 0;
-  *(undefined4 *)((char *)this + 0x68) = 0;
-  *(undefined4 *)((char *)this + 0x6c) = 0;
-  *(undefined4 *)((char *)this + 0x70) = 0;
-  *(undefined4 *)((char *)this + 0x74) = 0;
-  *(undefined4 *)((char *)this + 0x78) = 0;
-  *(undefined4 *)((char *)this + 0x7c) = 0;
-  *(undefined4 *)((char *)this + 0x80) = 0;
-  *(undefined4 *)((char *)this + 0x84) = 0;
-  *(undefined4 *)((char *)this + 0x88) = 0;
-  *(undefined4 *)((char *)this + 0x8c) = 0;
-  *(undefined4 *)((char *)this + 0x90) = 0;
-  *(undefined4 *)((char *)this + 0x94) = 0;
-  *(undefined4 *)((char *)this + 0x98) = 0;
-  *(undefined4 *)((char *)this + 0x9c) = 0;
-  *(undefined4 *)((char *)this + 0xa0) = 0;
-  *(undefined4 *)((char *)this + 0xa4) = 0;
-  *(undefined4 *)((char *)this + 0xa8) = 0;
-  *(undefined4 *)((char *)this + 0xac) = 0;
-  *(undefined4 *)((char *)this + 0xb0) = 0;
-  *(undefined4 *)((char *)this + 0xc4) = 0;
-  *(undefined4 *)((char *)this + 200) = 0xf;
-  ((char *)this)[0xb4] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xcc) = 0;
-  *(undefined4 *)((char *)this + 0xd0) = 0;
-  ((char *)this)[0xd4] = (byte)0x43;
-  *(undefined4 *)((char *)this + 0xd8) = 0;
-  *(undefined4 *)((char *)this + 0xec) = 0;
-  *(undefined4 *)((char *)this + 0xf0) = 0xf;
-  ((char *)this)[0xdc] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x104) = 0;
-  *(undefined4 *)((char *)this + 0x108) = 0xf;
-  ((char *)this)[0xf4] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x11c) = 0;
-  *(undefined4 *)((char *)this + 0x120) = 0xf;
-  ((char *)this)[0x10c] = (byte)0x0;
+  (*(undefined4 *)&this->componentClassesBegin) = 0;
+  (*(undefined4 *)&this->componentClassesEnd) = 0;
+  (*(undefined4 *)&this->componentClassesCap) = 0;
+  (*(undefined4 *)&this->moduleClassesBegin) = 0;
+  (*(undefined4 *)&this->moduleClassesEnd) = 0;
+  (*(undefined4 *)&this->moduleClassesCap) = 0;
+  (*(undefined4 *)&this->shipClassesBegin) = 0;
+  (*(undefined4 *)&this->shipClassesEnd) = 0;
+  (*(undefined4 *)&this->shipClassesCap) = 0;
+  (*(undefined4 *)&this->weaponClassesBegin) = 0;
+  (*(undefined4 *)&this->weaponClassesEnd) = 0;
+  (*(undefined4 *)&this->weaponClassesCap) = 0;
+  (*(undefined4 *)&this->stellarObjectsBegin) = 0;
+  (*(undefined4 *)&this->stellarObjectsEnd) = 0;
+  (*(undefined4 *)&this->stellarObjectsCap) = 0;
+  (*(undefined4 *)&this->sectorsBegin) = 0;
+  (*(undefined4 *)&this->sectorsEnd) = 0;
+  (*(undefined4 *)&this->sectorsCap) = 0;
+  (*(undefined4 *)&this->screenLayoutsBegin) = 0;
+  (*(undefined4 *)&this->screenLayoutsEnd) = 0;
+  (*(undefined4 *)&this->screenLayoutsCap) = 0;
+  (*(undefined4 *)&this->hazardCategoriesBegin) = 0;
+  (*(undefined4 *)&this->hazardCategoriesEnd) = 0;
+  (*(undefined4 *)&this->hazardCategoriesCap) = 0;
+  (*(undefined4 *)&this->scenariosBegin) = 0;
+  (*(undefined4 *)&this->scenariosEnd) = 0;
+  (*(undefined4 *)&this->scenariosCap) = 0;
+  (*(undefined4 *)&this->characterClassesBegin) = 0;
+  (*(undefined4 *)&this->characterClassesEnd) = 0;
+  (*(undefined4 *)&this->characterClassesCap) = 0;
+  (*(undefined4 *)&this->charactersBegin) = 0;
+  (*(undefined4 *)&this->charactersEnd) = 0;
+  (*(undefined4 *)&this->charactersCap) = 0;
+  (*(undefined4 *)&this->goodsBegin) = 0;
+  (*(undefined4 *)&this->goodsEnd) = 0;
+  (*(undefined4 *)&this->goodsCap) = 0;
+  (*(undefined4 *)&this->adsBegin) = 0;
+  (*(undefined4 *)&this->adsEnd) = 0;
+  (*(undefined4 *)&this->adsCap) = 0;
+  (*(undefined4 *)&this->stateModifiersBegin) = 0;
+  (*(undefined4 *)&this->stateModifiersEnd) = 0;
+  (*(undefined4 *)&this->stateModifiersCap) = 0;
+  (*(undefined4 *)&this->structuresBegin) = 0;
+  (*(undefined4 *)&this->structuresEnd) = 0;
+  (*(undefined4 *)&this->structuresCap) = 0;
+  (*(undefined4 *)((char *)&this->scenario + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->scenario + 0x14)) = 0xf;
+  (*(char *)&this->scenario) = (byte)0x0;
+  (*(undefined4 *)&this->activeScenario) = 0;
+  (*(undefined4 *)&this->playerShip) = 0;
+  this->field_0x0d4 = (byte)0x43;
+  (*(undefined4 *)&this->currentSector) = 0;
+  (*(undefined4 *)((char *)&this->field_0x0dc + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x0dc + 0x14)) = 0xf;
+  (*(char *)&this->field_0x0dc) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->playerName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->playerName + 0x14)) = 0xf;
+  (*(char *)&this->playerName) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->playerShipName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->playerShipName + 0x14)) = 0xf;
+  (*(char *)&this->playerShipName) = (byte)0x0;
   // [seh] local_8 = 0x12;
   uStack_7 = 0;
   local_38 = 0;
@@ -101,8 +101,8 @@ GameData::GameData()
   }
   // [seh] local_8 = 0x12;
   pBVar2 = (pBVar1)->openAccount(std::string(), 0);
-  *(BankAccount **)((char *)this + 0x124) = pBVar2;
-  *(undefined4 *)((char *)this + 0x128) = 0;
+  this->bankAccount = pBVar2;
+  (*(undefined4 *)&this->passenger) = 0;
   puVar3 = (undefined4 *)operator_new(0x2c);
   *puVar3 = 0;
   puVar3[1] = 0;
@@ -118,62 +118,62 @@ GameData::GameData()
   puVar3[8] = 0;
   puVar3[9] = 0;
   puVar3[10] = 0;
-  *(undefined4 **)((char *)this + 300) = puVar3;
-  *(undefined4 *)((char *)this + 0x130) = 0;
-  *(undefined4 *)((char *)this + 0x134) = 0;
-  *(undefined4 *)((char *)this + 0x138) = 0;
-  *(undefined4 *)((char *)this + 0x13c) = 0;
-  *(undefined4 *)((char *)this + 0x140) = 0;
-  *(undefined4 *)((char *)this + 0x144) = 0;
-  *(undefined4 *)((char *)this + 0x148) = 0;
-  *(undefined4 *)((char *)this + 0x14c) = 0;
-  *(undefined4 *)((char *)this + 0x150) = 0;
-  *(undefined4 *)((char *)this + 0x154) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x168) = 0;
-  *(undefined4 *)((char *)this + 0x16c) = 0xf;
-  ((char *)this)[0x158] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x18c) = 0;
-  *(undefined4 *)((char *)this + 400) = 0xf;
-  ((char *)this)[0x17c] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x1a4) = 0;
-  *(undefined4 *)((char *)this + 0x1a8) = 0xf;
-  ((char *)this)[0x194] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x1bc) = 0;
-  *(undefined4 *)((char *)this + 0x1c0) = 0xf;
-  ((char *)this)[0x1ac] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x1dc) = 0;
-  *(undefined4 *)((char *)this + 0x1e0) = 0xf;
-  ((char *)this)[0x1cc] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x1e4) = 0;
-  *(undefined4 *)((char *)this + 0x1e8) = 0;
-  *(undefined4 *)((char *)this + 0x1ec) = 0;
-  *(undefined4 *)((char *)this + 0x200) = 0;
-  *(undefined4 *)((char *)this + 0x204) = 0xf;
-  ((char *)this)[0x1f0] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x218) = 0;
-  *(undefined4 *)((char *)this + 0x21c) = 0xf;
-  ((char *)this)[0x208] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x230) = 0;
-  *(undefined4 *)((char *)this + 0x234) = 0xf;
-  ((char *)this)[0x220] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x244) = 0;
-  *(undefined4 *)((char *)this + 0x248) = 0;
-  *(undefined4 *)((char *)this + 0x24c) = 0;
-  *(undefined4 *)((char *)this + 0x250) = 0;
-  *(undefined4 *)((char *)this + 0x254) = 0;
-  *(undefined4 *)((char *)this + 600) = 0;
-  *(undefined4 *)((char *)this + 0x26c) = 0;
-  *(undefined4 *)((char *)this + 0x270) = 0xf;
-  ((char *)this)[0x25c] = (byte)0x0;
+  (*(undefined4 **)&this->commsData) = puVar3;
+  (*(undefined4 *)&this->bountiesBegin) = 0;
+  (*(undefined4 *)&this->bountiesEnd) = 0;
+  (*(undefined4 *)&this->bountiesCap) = 0;
+  (*(undefined4 *)&this->contractsBegin) = 0;
+  (*(undefined4 *)&this->contractsEnd) = 0;
+  (*(undefined4 *)&this->contractsCap) = 0;
+  (*(undefined4 *)&this->savedStringsBegin) = 0;
+  (*(undefined4 *)&this->savedStringsEnd) = 0;
+  (*(undefined4 *)&this->savedStringsCap) = 0;
+  this->field_0x154 = 0xffffffff;
+  (*(undefined4 *)((char *)&this->obituaryText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->obituaryText + 0x14)) = 0xf;
+  (*(char *)&this->obituaryText) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x17c + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x17c + 0x14)) = 0xf;
+  (*(char *)&this->field_0x17c) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x194 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x194 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x194) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x1ac + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x1ac + 0x14)) = 0xf;
+  (*(char *)&this->field_0x1ac) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x1cc + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x1cc + 0x14)) = 0xf;
+  (*(char *)&this->field_0x1cc) = (byte)0x0;
+  (*(undefined4 *)&this->hullDamageSectionsBegin) = 0;
+  (*(undefined4 *)&this->hullDamageSectionsEnd) = 0;
+  (*(undefined4 *)&this->hullDamageSectionsCap) = 0;
+  (*(undefined4 *)((char *)&this->field_0x1f0 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x1f0 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x1f0) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->serverName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->serverName + 0x14)) = 0xf;
+  (*(char *)&this->serverName) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->serverMessage + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->serverMessage + 0x14)) = 0xf;
+  (*(char *)&this->serverMessage) = (byte)0x0;
+  (*(undefined4 *)&this->field_0x244Begin) = 0;
+  (*(undefined4 *)&this->field_0x244End) = 0;
+  (*(undefined4 *)&this->field_0x244Cap) = 0;
+  (*(undefined4 *)&this->field_0x250Begin) = 0;
+  (*(undefined4 *)&this->field_0x250End) = 0;
+  (*(undefined4 *)&this->field_0x250Cap) = 0;
+  (*(undefined4 *)((char *)&this->field_0x25c + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x25c + 0x14)) = 0xf;
+  (*(char *)&this->field_0x25c) = (byte)0x0;
   local_8 = CONCAT31(uStack_7,0x1d);
-  *(undefined4 *)((char *)this + 0x274) = 0;
-  if ((std::string *)((char *)this + 0xb4) != (std::string *)&OISConfiguration::scenario) {
+  this->field_0x274 = 0;
+  if ((std::string *)&this->scenario != (std::string *)&OISConfiguration::scenario) {
     pbVar5 = (std::string *)&OISConfiguration::scenario;
     if (0xf < DAT_006577ac) {
       pbVar5 = (std::string *)(char *)&scenario;
     }
     local_38 = 0x4a6aec;
-    ghidra::str::assign((std::string *)((char *)this + 0xb4),(char *)pbVar5,DAT_006577a8);
+    ghidra::str::assign((std::string *)&this->scenario,(char *)pbVar5,DAT_006577a8);
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -582,9 +582,9 @@ Sector * GameData::getSectorWithID(int param_1)
 {
   undefined4 *puVar1;
   
-  puVar1 = *(undefined4 **)((char *)this + 0x3c);
+  puVar1 = (*(undefined4 **)&this->sectorsBegin);
   while( true ) {
-    if (puVar1 == *(undefined4 **)((char *)this + 0x40)) {
+    if (puVar1 == (*(undefined4 **)&this->sectorsEnd)) {
       return (Sector *)0x0;
     }
     if (*(int *)*puVar1 == param_1) break;
@@ -720,11 +720,11 @@ Structure * GameData::getStructure(std::string hg_pdb_p0, bool hg_pdb_p1)
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  this_00 = (ghidra::vector *)((char *)this + 0xa8);
+  this_00 = (ghidra::vector *)&this->structuresBegin;
   // [seh] local_8 = 0;
   uVar9 = 0;
   pbVar5 = *(std::string **)this_00;
-  if (*(int *)((char *)this + 0xac) - (int)pbVar5 >> 2 != 0) {
+  if ((*(int *)&this->structuresEnd) - (int)pbVar5 >> 2 != 0) {
     do {
       pcVar4 = (char *)&param_3;
       if (0xf < in_stack_0000001c) {
@@ -739,7 +739,7 @@ Structure * GameData::getStructure(std::string hg_pdb_p0, bool hg_pdb_p1)
       uVar9 = uVar9 + 1;
       pbVar5 = local_18[0] + 4;
       local_18[0] = pbVar5;
-    } while (uVar9 < (uint)(*(int *)((char *)this + 0xac) - *(int *)this_00 >> 2));
+    } while (uVar9 < (uint)((*(int *)&this->structuresEnd) - *(int *)this_00 >> 2));
   }
   if (param_2 == '\0') {
     pcVar3 = (char *)&param_3;
@@ -779,16 +779,16 @@ Structure * GameData::getStructure(std::string hg_pdb_p0, bool hg_pdb_p1)
       operator_delete(pvVar6,pnVar7);
     }
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    ppAVar1 = *(AnimationFrames ***)((char *)this + 0xac);
+    ppAVar1 = (*(AnimationFrames ***)&this->structuresEnd);
     local_18[0] = pbVar5;
-    if (*(AnimationFrames ***)((char *)this + 0xb0) == ppAVar1) {
+    if ((*(AnimationFrames ***)&this->structuresCap) == ppAVar1) {
       ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar1,(AnimationFrames **)local_18);
       pcVar8 = param_3;
       pbVar5 = local_18[0];
     }
     else {
       *ppAVar1 = (AnimationFrames *)pbVar5;
-      *(int *)((char *)this + 0xac) = *(int *)((char *)this + 0xac) + 4;
+      (*(int *)&this->structuresEnd) = (*(int *)&this->structuresEnd) + 4;
       pcVar8 = param_3;
     }
   }
