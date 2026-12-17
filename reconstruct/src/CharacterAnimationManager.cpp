@@ -34,7 +34,7 @@ void CharacterAnimationManager::addAnimation(std::string hg_pdb_p0, std::string 
   // [seh] local_8 = 1;
   local_14 = (std::string *)this;
   ghidra::str::ctor(abStack_3c,(std::string *)&param_2);
-  pAVar2 = getSet(this);
+  pAVar2 = getSet(hg_pdb_p0);
   if (pAVar2 == (AnimationSet *)0x0) {
     this_00 = (std::string *)operator_new(0x24);
     pbVar3 = (std::string *)0x0;
@@ -163,7 +163,7 @@ std::string * CharacterAnimationManager::getRandomAnimation(std::string hg_pdb_p
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_40,(std::string *)&param_3);
-  pAVar5 = getSet(this);
+  pAVar5 = getSet(hg_pdb_p0);
   if (pAVar5 == (AnimationSet *)0x0) {
     bVar3 = cc_assert_script_compatible("INVALID ANIMATION");
     if (!bVar3) {
@@ -258,33 +258,25 @@ LAB_0042e7ad:
 
 
 // Ghidra: AnimationSet * __thiscall CharacterAnimationManager::getSet(CharacterAnimationManager *this,char *param_2)
-AnimationSet * CharacterAnimationManager::getSet(char * param_2)
+AnimationSet * CharacterAnimationManager::getSet(std::string param_2)
 
 {
   int iVar1;
-  char *pcVar2;
   bool bVar3;
   char *pcVar4;
-  nothrow_t *pnVar5;
   uint unaff_ESI;
   uint uVar6;
   AnimationSet *pAVar7;
   char *unaff_EDI;
   uint uVar8;
-  uint in_stack_00000014;
-  uint in_stack_00000018;
   
-  pcVar2 = param_2;
   iVar1 = (*(int *)&this->animationSetsBegin);
   uVar6 = 0;
   uVar8 = (*(int *)&this->animationSetsEnd) - iVar1 >> 2;
   if (uVar8 != 0) {
     do {
-      pcVar4 = (char *)&param_2;
-      if (0xf < in_stack_00000018) {
-        pcVar4 = pcVar2;
-      }
-      bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar4,in_stack_00000014,unaff_EDI,unaff_ESI);
+      pcVar4 = (char *)param_2.c_str();
+      bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar4,(int)param_2.size(),unaff_EDI,unaff_ESI);
       if (bVar3) {
         pAVar7 = *(AnimationSet **)(iVar1 + uVar6 * 4);
         goto LAB_0042e9a4;
@@ -294,18 +286,5 @@ AnimationSet * CharacterAnimationManager::getSet(char * param_2)
   }
   pAVar7 = (AnimationSet *)0x0;
 LAB_0042e9a4:
-  if (0xf < in_stack_00000018) {
-    pnVar5 = (nothrow_t *)(in_stack_00000018 + 1);
-    pcVar4 = pcVar2;
-    if ((nothrow_t *)0xfff < pnVar5) {
-      pcVar4 = *(char **)(pcVar2 + -4);
-      pnVar5 = (nothrow_t *)(in_stack_00000018 + 0x24);
-      if ((char *)0x1f < pcVar2 + (-4 - (int)pcVar4)) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pcVar4,pnVar5);
-  }
   return pAVar7;
 }
