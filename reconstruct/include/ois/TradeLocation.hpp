@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class TradeLocation {
 public:
@@ -38,4 +39,25 @@ public:
     void clearShipsForSale();
     void regenerateShipsForSale();
     void generateShip(ShipSale * param_1);
+
+    // Layout: recovered from Decompile C/ois.exe/game/TradeLocation.c (37 distinct offsets,
+    // dtor :6-301, all 30 methods) and the inlined ctor in
+    // Decompile C/ois.exe/game/TradeEngine.c:194-233 `operator_new(0xac)` in
+    // TradeEngine::getTradeLocation.
+    // sizeof(TradeLocation) == 0xac.  Under -m32: std::string 0x18, std::vector 0x0c, float 4.
+    // No vtable (no virtual functions; +0x00 is the name string's buffer).
+    std::string name;                          // +0x000  station name; ctor copies the getTradeLocation() string, restockWithContracts compares it, addRandomModules prints it  [TradeEngine.c:199; TradeLocation.c:2612-2616, :2808-2812]
+    std::string field_0x18;                    // +0x018  second std::string (size +0x28, cap +0x2c); ctor inits empty, dtor destroys; no other access in this dump  [TradeEngine.c:200-202; TradeLocation.c:267-281]
+    std::vector<ShipSale *> shipSales;         // +0x030  ShipSale* pool (begin/end/cap +0x30/+0x34/+0x38); regenerateShipsForSale walks it and feeds each to generateShip  [TradeLocation.c:3156, :3166-3167, :3299; TradeEngine.c:203-205]
+    std::vector<Ship *> shipsForSale;          // +0x03c  generated ships on sale (+0x3c/+0x40/+0x44); generateShip pushes Ship*, clearShipsForSale destroys them  [TradeLocation.c:3091, :3097-3100, :3698-3705]
+    float priceMultiplier;                     // +0x048  float init 0x3f19999a (0.6f); not accessed by any TradeLocation method in this dump  [TradeEngine.c:209]
+    std::vector<ContractManager *> contractManagers; // +0x04c  ContractManager* (element size 0xe4) walked by populateContracts to generate contracts  [TradeLocation.c:91-108, :2468-2541; TradeEngine.c:210-212]
+    std::vector<void *> modulesForSale;        // +0x058  0x0c-byte {ShipModule *module, int value, int configId} entries pushed by addRandomModules  [TradeLocation.c:2845-2866, :2925-2940; TradeEngine.c:213-215]
+    std::vector<void *> componentsForSale;     // +0x064  8-byte {int *valueRecord, int componentId} entries pushed by addRandomComponents  [TradeLocation.c:2728-2766, :2760-2766; TradeEngine.c:216-218]
+    std::vector<TradeItemInstance *> goodsInStock; // +0x070  station stock scanned by removeGoods/soldGood/goodAmount(int)/clearGoods(false); addTradeItemInstance(false) pushes  [TradeLocation.c:353-374, :518-535, :976-987, :1026-1040]
+    std::vector<TradeItemInstance *> contractGoods; // +0x07c  contract goods: addContractGoods pushes 0x34-byte TradeItemInstance, goodAmount(char*) matches by name  [TradeLocation.c:428-481, :925-987, :1038-1043]
+    std::vector<TradeItemInstance *> wantedGoods; // +0x088  demand-side goods: addTradeItemInstance(true), goodAmountWire, doesBuyWire, clearGoods(true)  [TradeLocation.c:324-339, :561-566, :586-615, :1014-1023]
+    std::vector<Contract *> contracts;         // +0x094  Contract* pushed by populateContracts, destroyed by clearContracts, listed by getCurrentContractSummary  [TradeLocation.c:2513-2518, :2405-2424, :2034-2039]
+    std::vector<ContractClass *> contractClasses; // +0x0a0  ContractClass* (element size 0xac); only the dtor touches it (destroys elements, zeros triple)  [TradeLocation.c:109-139; TradeEngine.c:230-232]
 };
+static_assert(sizeof(TradeLocation) == 0xac, "sizeof(TradeLocation)");

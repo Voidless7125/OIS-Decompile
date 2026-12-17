@@ -22,9 +22,9 @@ TradeLocation::~TradeLocation()
   uint local_8;
   
   uVar6 = 0;
-  puVar8 = *(undefined4 **)((char *)this + 0x70);
-  uVar4 = (*(int *)((char *)this + 0x74) - (int)puVar8) + 3U >> 2;
-  if (*(undefined4 **)((char *)this + 0x74) < puVar8) {
+  puVar8 = (*(undefined4 **)&this->goodsInStock);
+  uVar4 = ((*(int *)((char *)&this->goodsInStock + 0x4)) - (int)puVar8) + 3U >> 2;
+  if ((*(undefined4 **)((char *)&this->goodsInStock + 0x4)) < puVar8) {
     uVar4 = 0;
   }
   if (uVar4 != 0) {
@@ -37,9 +37,9 @@ TradeLocation::~TradeLocation()
       puVar8 = puVar8 + 1;
     } while (uVar6 != uVar4);
   }
-  *(undefined4 *)((char *)this + 0x74) = *(undefined4 *)((char *)this + 0x70);
-  puVar8 = *(undefined4 **)((char *)this + 0x80);
-  for (puVar7 = *(undefined4 **)((char *)this + 0x7c); puVar7 != puVar8; puVar7 = puVar7 + 1) {
+  (*(undefined4 *)((char *)&this->goodsInStock + 0x4)) = (*(undefined4 *)&this->goodsInStock);
+  puVar8 = (*(undefined4 **)((char *)&this->contractGoods + 0x4));
+  for (puVar7 = (*(undefined4 **)&this->contractGoods); puVar7 != puVar8; puVar7 = puVar7 + 1) {
     puVar1 = (undefined4 *)*puVar7;
     if (puVar1 != (undefined4 *)0x0) {
       if ((void *)*puVar1 != (void *)0x0) {
@@ -63,9 +63,9 @@ TradeLocation::~TradeLocation()
       operator_delete(puVar1,(nothrow_t *)0x34);
     }
   }
-  *(undefined4 *)((char *)this + 0x80) = *(undefined4 *)((char *)this + 0x7c);
-  puVar8 = *(undefined4 **)((char *)this + 0x8c);
-  for (puVar7 = *(undefined4 **)((char *)this + 0x88); puVar7 != puVar8; puVar7 = puVar7 + 1) {
+  (*(undefined4 *)((char *)&this->contractGoods + 0x4)) = (*(undefined4 *)&this->contractGoods);
+  puVar8 = (*(undefined4 **)((char *)&this->wantedGoods + 0x4));
+  for (puVar7 = (*(undefined4 **)&this->wantedGoods); puVar7 != puVar8; puVar7 = puVar7 + 1) {
     puVar1 = (undefined4 *)*puVar7;
     if (puVar1 != (undefined4 *)0x0) {
       if ((void *)*puVar1 != (void *)0x0) {
@@ -89,11 +89,11 @@ TradeLocation::~TradeLocation()
       operator_delete(puVar1,(nothrow_t *)0x34);
     }
   }
-  *(undefined4 *)((char *)this + 0x8c) = *(undefined4 *)((char *)this + 0x88);
-  puVar8 = *(undefined4 **)((char *)this + 0x4c);
+  (*(undefined4 *)((char *)&this->wantedGoods + 0x4)) = (*(undefined4 *)&this->wantedGoods);
+  puVar8 = (*(undefined4 **)&this->contractManagers);
   local_8 = 0;
-  uVar4 = (*(int *)((char *)this + 0x50) - (int)puVar8) + 3U >> 2;
-  if (*(undefined4 **)((char *)this + 0x50) < puVar8) {
+  uVar4 = ((*(int *)((char *)&this->contractManagers + 0x4)) - (int)puVar8) + 3U >> 2;
+  if ((*(undefined4 **)((char *)&this->contractManagers + 0x4)) < puVar8) {
     uVar4 = 0;
   }
   if (uVar4 != 0) {
@@ -107,11 +107,11 @@ TradeLocation::~TradeLocation()
       puVar8 = puVar8 + 1;
     } while (local_8 != uVar4);
   }
-  *(undefined4 *)((char *)this + 0x50) = *(undefined4 *)((char *)this + 0x4c);
-  puVar8 = *(undefined4 **)((char *)this + 0xa0);
+  (*(undefined4 *)((char *)&this->contractManagers + 0x4)) = (*(undefined4 *)&this->contractManagers);
+  puVar8 = (*(undefined4 **)&this->contractClasses);
   local_8 = 0;
-  uVar4 = (uint)((int)*(undefined4 **)((char *)this + 0xa4) + (3 - (int)puVar8)) >> 2;
-  if (*(undefined4 **)((char *)this + 0xa4) < puVar8) {
+  uVar4 = (uint)((int)(*(undefined4 **)((char *)&this->contractClasses + 0x4)) + (3 - (int)puVar8)) >> 2;
+  if ((*(undefined4 **)((char *)&this->contractClasses + 0x4)) < puVar8) {
     uVar4 = 0;
   }
   if (uVar4 != 0) {
@@ -125,10 +125,10 @@ TradeLocation::~TradeLocation()
       puVar8 = puVar8 + 1;
     } while (local_8 != uVar4);
   }
-  *(undefined4 *)((char *)this + 0xa4) = *(undefined4 *)((char *)this + 0xa0);
-  pvVar2 = *(void **)((char *)this + 0xa0);
+  (*(undefined4 *)((char *)&this->contractClasses + 0x4)) = (*(undefined4 *)&this->contractClasses);
+  pvVar2 = (*(void **)&this->contractClasses);
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0xa8) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)((char *)&this->contractClasses + 0x8)) - (int)pvVar2 & 0xfffffffc);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar2 + -4);
@@ -136,13 +136,13 @@ TradeLocation::~TradeLocation()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar3))) goto LAB_0049c2cf;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0xa0) = 0;
-    *(undefined4 *)((char *)this + 0xa4) = 0;
-    *(undefined4 *)((char *)this + 0xa8) = 0;
+    (*(undefined4 *)&this->contractClasses) = 0;
+    (*(undefined4 *)((char *)&this->contractClasses + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->contractClasses + 0x8)) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x94);
+  pvVar2 = (*(void **)&this->contracts);
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x9c) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)((char *)&this->contracts + 0x8)) - (int)pvVar2 & 0xfffffffc);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar2 + -4);
@@ -150,13 +150,13 @@ TradeLocation::~TradeLocation()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar3))) goto LAB_0049c2cf;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x94) = 0;
-    *(undefined4 *)((char *)this + 0x98) = 0;
-    *(undefined4 *)((char *)this + 0x9c) = 0;
+    (*(undefined4 *)&this->contracts) = 0;
+    (*(undefined4 *)((char *)&this->contracts + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->contracts + 0x8)) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x88);
+  pvVar2 = (*(void **)&this->wantedGoods);
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x90) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)((char *)&this->wantedGoods + 0x8)) - (int)pvVar2 & 0xfffffffc);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar2 + -4);
@@ -164,13 +164,13 @@ TradeLocation::~TradeLocation()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar3))) goto LAB_0049c2cf;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x88) = 0;
-    *(undefined4 *)((char *)this + 0x8c) = 0;
-    *(undefined4 *)((char *)this + 0x90) = 0;
+    (*(undefined4 *)&this->wantedGoods) = 0;
+    (*(undefined4 *)((char *)&this->wantedGoods + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->wantedGoods + 0x8)) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x7c);
+  pvVar2 = (*(void **)&this->contractGoods);
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x84) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)((char *)&this->contractGoods + 0x8)) - (int)pvVar2 & 0xfffffffc);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar2 + -4);
@@ -178,13 +178,13 @@ TradeLocation::~TradeLocation()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar3))) goto LAB_0049c2cf;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x7c) = 0;
-    *(undefined4 *)((char *)this + 0x80) = 0;
-    *(undefined4 *)((char *)this + 0x84) = 0;
+    (*(undefined4 *)&this->contractGoods) = 0;
+    (*(undefined4 *)((char *)&this->contractGoods + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->contractGoods + 0x8)) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x70);
+  pvVar2 = (*(void **)&this->goodsInStock);
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x78) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)((char *)&this->goodsInStock + 0x8)) - (int)pvVar2 & 0xfffffffc);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar2 + -4);
@@ -192,13 +192,13 @@ TradeLocation::~TradeLocation()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar3))) goto LAB_0049c2cf;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x70) = 0;
-    *(undefined4 *)((char *)this + 0x74) = 0;
-    *(undefined4 *)((char *)this + 0x78) = 0;
+    (*(undefined4 *)&this->goodsInStock) = 0;
+    (*(undefined4 *)((char *)&this->goodsInStock + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->goodsInStock + 0x8)) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 100);
+  pvVar2 = (*(void **)&this->componentsForSale);
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x6c) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)((char *)&this->componentsForSale + 0x8)) - (int)pvVar2 & 0xfffffffc);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar2 + -4);
@@ -206,13 +206,13 @@ TradeLocation::~TradeLocation()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar3))) goto LAB_0049c2cf;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 100) = 0;
-    *(undefined4 *)((char *)this + 0x68) = 0;
-    *(undefined4 *)((char *)this + 0x6c) = 0;
+    (*(undefined4 *)&this->componentsForSale) = 0;
+    (*(undefined4 *)((char *)&this->componentsForSale + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->componentsForSale + 0x8)) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x58);
+  pvVar2 = (*(void **)&this->modulesForSale);
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x60) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)((char *)&this->modulesForSale + 0x8)) - (int)pvVar2 & 0xfffffffc);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar2 + -4);
@@ -220,13 +220,13 @@ TradeLocation::~TradeLocation()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar3))) goto LAB_0049c2cf;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x58) = 0;
-    *(undefined4 *)((char *)this + 0x5c) = 0;
-    *(undefined4 *)((char *)this + 0x60) = 0;
+    (*(undefined4 *)&this->modulesForSale) = 0;
+    (*(undefined4 *)((char *)&this->modulesForSale + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->modulesForSale + 0x8)) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x4c);
+  pvVar2 = (*(void **)&this->contractManagers);
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x54) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)((char *)&this->contractManagers + 0x8)) - (int)pvVar2 & 0xfffffffc);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar2 + -4);
@@ -234,13 +234,13 @@ TradeLocation::~TradeLocation()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar3))) goto LAB_0049c2cf;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x4c) = 0;
-    *(undefined4 *)((char *)this + 0x50) = 0;
-    *(undefined4 *)((char *)this + 0x54) = 0;
+    (*(undefined4 *)&this->contractManagers) = 0;
+    (*(undefined4 *)((char *)&this->contractManagers + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->contractManagers + 0x8)) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x3c);
+  pvVar2 = (*(void **)&this->shipsForSale);
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x44) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)((char *)&this->shipsForSale + 0x8)) - (int)pvVar2 & 0xfffffffc);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar2 + -4);
@@ -248,13 +248,13 @@ TradeLocation::~TradeLocation()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar3))) goto LAB_0049c2cf;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x3c) = 0;
-    *(undefined4 *)((char *)this + 0x40) = 0;
-    *(undefined4 *)((char *)this + 0x44) = 0;
+    (*(undefined4 *)&this->shipsForSale) = 0;
+    (*(undefined4 *)((char *)&this->shipsForSale + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->shipsForSale + 0x8)) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x30);
+  pvVar2 = (*(void **)&this->shipSales);
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x38) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)((char *)&this->shipSales + 0x8)) - (int)pvVar2 & 0xfffffffc);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar2 + -4);
@@ -262,13 +262,13 @@ TradeLocation::~TradeLocation()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar3))) goto LAB_0049c2cf;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x30) = 0;
-    *(undefined4 *)((char *)this + 0x34) = 0;
-    *(undefined4 *)((char *)this + 0x38) = 0;
+    (*(undefined4 *)&this->shipSales) = 0;
+    (*(undefined4 *)((char *)&this->shipSales + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->shipSales + 0x8)) = 0;
   }
-  uVar4 = *(uint *)((char *)this + 0x2c);
+  uVar4 = (*(uint *)((char *)&this->field_0x18 + 0x14));
   if (0xf < uVar4) {
-    pvVar2 = *(void **)((char *)this + 0x18);
+    pvVar2 = (*(void **)&this->field_0x18);
     pnVar5 = (nothrow_t *)(uVar4 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -278,12 +278,12 @@ TradeLocation::~TradeLocation()
     }
     operator_delete(pvVar3,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0xf;
-  ((char *)this)[0x18] = (byte)0x0;
-  uVar4 = *(uint *)((char *)this + 0x14);
+  (*(undefined4 *)((char *)&this->field_0x18 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x18 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x18) = (byte)0x0;
+  uVar4 = (*(uint *)((char *)&this->name + 0x14));
   if (0xf < uVar4) {
-    pvVar2 = *(void **)this;
+    pvVar2 = (*(void * *)&this->name);
     pnVar5 = (nothrow_t *)(uVar4 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -297,9 +297,9 @@ LAB_0049c2cf:
     }
     operator_delete(pvVar3,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
+  (*(undefined4 *)((char *)&this->name + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->name + 0x14)) = 0xf;
+  (*(char *)&this->name) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   return;
 }
 
@@ -322,22 +322,22 @@ void TradeLocation::addTradeItemInstance(TradeItemInstance * param_1, bool param
   undefined3 in_stack_00000009;
   
   if (param_2) {
-    iVar1 = *(int *)((char *)this + 0x88);
-    this_01 = this + 0x88;
+    iVar1 = (*(int *)&this->wantedGoods);
+    this_01 = (TradeLocation *)((char *)&this->wantedGoods);
     uVar7 = 0;
-    uVar8 = *(int *)((char *)this + 0x8c) - iVar1 >> 2;
+    uVar8 = (*(int *)((char *)&this->wantedGoods + 0x4)) - iVar1 >> 2;
     if (uVar8 != 0) {
       do {
         this_00 = *(TradeItemInstance **)(iVar1 + uVar7 * 4);
         if (*(int *)(this_00 + 0x14) == *(int *)(param_1 + 0x14)) {
-          pTVar6 = *(TradeLocation **)((char *)this + 0x8c);
+          pTVar6 = (*(TradeLocation **)((char *)&this->wantedGoods + 0x4));
           _param_2 = this_00;
           puVar5 = (undefined4 *)ghidra::lib::remove___x28_x29(iVar1,pTVar6);
           pTVar2 = (TradeLocation *)*puVar5;
           if (pTVar2 != pTVar6) {
-            iVar1 = *(int *)((char *)this + 0x8c);
+            iVar1 = (*(int *)((char *)&this->wantedGoods + 0x4));
             memmove(pTVar2,pTVar6,iVar1 - (int)pTVar6);
-            *(TradeLocation **)((char *)this + 0x8c) = pTVar2 + (iVar1 - (int)pTVar6);
+            (*(TradeLocation **)((char *)&this->wantedGoods + 0x4)) = pTVar2 + (iVar1 - (int)pTVar6);
             pTVar6 = this;
           }
 LAB_0049c76c:
@@ -351,24 +351,24 @@ LAB_0049c76c:
     }
   }
   else {
-    pTVar2 = this + 0x70;
+    pTVar2 = (TradeLocation *)((char *)&this->goodsInStock);
     iVar1 = *(int *)pTVar2;
     uVar7 = 0;
-    uVar8 = *(int *)((char *)this + 0x74) - iVar1 >> 2;
+    uVar8 = (*(int *)((char *)&this->goodsInStock + 0x4)) - iVar1 >> 2;
     this_01 = pTVar2;
     if (uVar8 != 0) {
       do {
         this_00 = *(TradeItemInstance **)(iVar1 + uVar7 * 4);
-        this_01 = this + 0x70;
+        this_01 = (TradeLocation *)((char *)&this->goodsInStock);
         if (*(int *)(this_00 + 0x14) == *(int *)(param_1 + 0x14)) {
-          pTVar6 = *(TradeLocation **)((char *)this + 0x74);
+          pTVar6 = (*(TradeLocation **)((char *)&this->goodsInStock + 0x4));
           _param_2 = this_00;
           puVar5 = (undefined4 *)ghidra::lib::remove___x28_x29(iVar1,pTVar6);
           pTVar3 = (TradeLocation *)*puVar5;
           if (pTVar3 != pTVar6) {
-            iVar1 = *(int *)((char *)this + 0x74);
+            iVar1 = (*(int *)((char *)&this->goodsInStock + 0x4));
             memmove(pTVar3,pTVar6,iVar1 - (int)pTVar6);
-            *(TradeLocation **)((char *)this + 0x74) = pTVar3 + (iVar1 - (int)pTVar6);
+            (*(TradeLocation **)((char *)&this->goodsInStock + 0x4)) = pTVar3 + (iVar1 - (int)pTVar6);
             pTVar6 = this;
             this_01 = pTVar2;
           }
@@ -425,9 +425,9 @@ void TradeLocation::addContractGoods(char * param_2)
   // [seh] local_8 = 0;
   local_14 = pDVar4;
   if (-1 < in_stack_0000001c) {
-    this_00 = (ghidra::vector *)((char *)this + 0x7c);
+    this_00 = (ghidra::vector *)&this->contractGoods;
     uVar10 = 0;
-    if (*(int *)((char *)this + 0x80) - *(int *)this_00 >> 2 != 0) {
+    if ((*(int *)((char *)&this->contractGoods + 0x4)) - *(int *)this_00 >> 2 != 0) {
       do {
         pcVar5 = (char *)&param_2;
         if (0xf < in_stack_00000018) {
@@ -441,7 +441,7 @@ void TradeLocation::addContractGoods(char * param_2)
           goto LAB_0049c948;
         }
         uVar10 = uVar10 + 1;
-      } while (uVar10 < (uint)(*(int *)((char *)this + 0x80) - *(int *)this_00 >> 2));
+      } while (uVar10 < (uint)((*(int *)((char *)&this->contractGoods + 0x4)) - *(int *)this_00 >> 2));
     }
     iVar2 = in_stack_0000001c;
     ghidra::str::ctor(abStack_54,(std::string *)&param_2);
@@ -471,14 +471,14 @@ void TradeLocation::addContractGoods(char * param_2)
     piVar7[9] = iVar8;
     *(int **)local_18 = piVar7;
     *(int *)(local_18 + 0x10) = iVar2;
-    ppAVar1 = *(AnimationFrames ***)((char *)this + 0x80);
-    if (*(AnimationFrames ***)((char *)this + 0x84) == ppAVar1) {
+    ppAVar1 = (*(AnimationFrames ***)((char *)&this->contractGoods + 0x4));
+    if ((*(AnimationFrames ***)((char *)&this->contractGoods + 0x8)) == ppAVar1) {
       uStack_48 = 0x49c948;
       ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar1,(AnimationFrames **)&local_1c);
     }
     else {
       *ppAVar1 = local_18;
-      *(int *)((char *)this + 0x80) = *(int *)((char *)this + 0x80) + 4;
+      (*(int *)((char *)&this->contractGoods + 0x4)) = (*(int *)((char *)&this->contractGoods + 0x4)) + 4;
     }
   }
 LAB_0049c948:
@@ -514,9 +514,9 @@ void TradeLocation::removeGoods(int param_1, int param_2)
   
   if (-1 < param_2) {
     uVar3 = 0;
-    uVar5 = *(int *)((char *)this + 0x74) - *(int *)((char *)this + 0x70) >> 2;
+    uVar5 = (*(int *)((char *)&this->goodsInStock + 0x4)) - (*(int *)&this->goodsInStock) >> 2;
     if (uVar5 != 0) {
-      while (iVar4 = *(int *)(*(int *)((char *)this + 0x70) + uVar3 * 4), *(int *)(iVar4 + 0x14) != param_1)
+      while (iVar4 = *(int *)((*(int *)&this->goodsInStock) + uVar3 * 4), *(int *)(iVar4 + 0x14) != param_1)
       {
         uVar3 = uVar3 + 1;
         if (uVar5 <= uVar3) {
@@ -525,11 +525,11 @@ void TradeLocation::removeGoods(int param_1, int param_2)
       }
       piVar1 = (int *)(iVar4 + 0x10);
       *piVar1 = *piVar1 - param_2;
-      iVar4 = *(int *)((char *)this + 0x70);
+      iVar4 = (*(int *)&this->goodsInStock);
       iVar2 = *(int *)(iVar4 + uVar3 * 4);
       if (*(int *)(iVar2 + 0x10) < 0) {
         *(undefined4 *)(iVar2 + 0x10) = 0;
-        iVar4 = *(int *)((char *)this + 0x70);
+        iVar4 = (*(int *)&this->goodsInStock);
       }
       *(undefined4 *)(*(int *)(uVar3 * 4 + iVar4) + 0x30) = 0xffffffff;
     }
@@ -547,18 +547,18 @@ void TradeLocation::soldGood(int param_1, int param_2)
   uint uVar3;
   
   uVar1 = 0;
-  uVar3 = *(int *)((char *)this + 0x74) - *(int *)((char *)this + 0x70) >> 2;
+  uVar3 = (*(int *)((char *)&this->goodsInStock + 0x4)) - (*(int *)&this->goodsInStock) >> 2;
   if (uVar3 != 0) {
     do {
-      piVar2 = *(int **)(*(int *)((char *)this + 0x70) + uVar1 * 4);
+      piVar2 = *(int **)((*(int *)&this->goodsInStock) + uVar1 * 4);
       if (piVar2[5] == param_1) goto LAB_0049ca68;
       uVar1 = uVar1 + 1;
     } while (uVar1 < uVar3);
   }
   uVar1 = 0;
-  uVar3 = *(int *)((char *)this + 0x8c) - *(int *)((char *)this + 0x88) >> 2;
+  uVar3 = (*(int *)((char *)&this->wantedGoods + 0x4)) - (*(int *)&this->wantedGoods) >> 2;
   if (uVar3 != 0) {
-    while (piVar2 = *(int **)(*(int *)((char *)this + 0x88) + uVar1 * 4), piVar2[5] != param_1) {
+    while (piVar2 = *(int **)((*(int *)&this->wantedGoods) + uVar1 * 4), piVar2[5] != param_1) {
       uVar1 = uVar1 + 1;
       if (uVar3 <= uVar1) {
         return;
@@ -580,10 +580,10 @@ int TradeLocation::goodAmountWire(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)((char *)this + 0x8c) - *(int *)((char *)this + 0x88) >> 2;
+  uVar3 = (*(int *)((char *)&this->wantedGoods + 0x4)) - (*(int *)&this->wantedGoods) >> 2;
   if (uVar3 != 0) {
     do {
-      iVar1 = *(int *)(*(int *)((char *)this + 0x88) + uVar2 * 4);
+      iVar1 = *(int *)((*(int *)&this->wantedGoods) + uVar2 * 4);
       if (*(int *)(iVar1 + 0x14) == param_1) {
         return *(int *)(iVar1 + 0x10);
       }
@@ -605,10 +605,10 @@ bool TradeLocation::doesBuyWire(int param_1)
   int iVar5;
   
   uVar3 = 0;
-  uVar4 = *(int *)((char *)this + 0x8c) - *(int *)((char *)this + 0x88) >> 2;
+  uVar4 = (*(int *)((char *)&this->wantedGoods + 0x4)) - (*(int *)&this->wantedGoods) >> 2;
   if (uVar4 != 0) {
     do {
-      piVar1 = *(int **)(*(int *)((char *)this + 0x88) + uVar3 * 4);
+      piVar1 = *(int **)((*(int *)&this->wantedGoods) + uVar3 * 4);
       if (piVar1[5] == param_1) {
         piVar1 = (int *)*piVar1;
         iVar2 = piVar1[7];
@@ -694,8 +694,8 @@ LAB_0049cbb8:
   uVar5 = 0;
   local_14 = 0;
   uStack_13 = 0;
-  piVar9 = *(int **)((char *)this + 0x88);
-  uVar14 = *(int *)((char *)this + 0x8c) - (int)piVar9 >> 2;
+  piVar9 = (*(int **)&this->wantedGoods);
+  uVar14 = (*(int *)((char *)&this->wantedGoods + 0x4)) - (int)piVar9 >> 2;
   local_24 = uVar4;
   if (uVar14 != 0) {
     do {
@@ -916,8 +916,8 @@ int TradeLocation::goodAmount(char * param_2)
   
   pcVar1 = param_2;
   uVar5 = 0;
-  local_8 = *(int *)((char *)this + 0x7c);
-  uVar7 = *(int *)((char *)this + 0x80) - local_8 >> 2;
+  local_8 = (*(int *)&this->contractGoods);
+  uVar7 = (*(int *)((char *)&this->contractGoods + 0x4)) - local_8 >> 2;
   if (uVar7 != 0) {
     do {
       pcVar3 = (char *)&param_2;
@@ -929,9 +929,9 @@ int TradeLocation::goodAmount(char * param_2)
       uVar5 = uVar5 + 1;
     } while (uVar5 < uVar7);
   }
-  local_8 = *(int *)((char *)this + 0x70);
+  local_8 = (*(int *)&this->goodsInStock);
   uVar5 = 0;
-  uVar7 = *(int *)((char *)this + 0x74) - local_8 >> 2;
+  uVar7 = (*(int *)((char *)&this->goodsInStock + 0x4)) - local_8 >> 2;
   if (uVar7 != 0) {
     do {
       pcVar3 = (char *)&param_2;
@@ -974,19 +974,19 @@ int TradeLocation::goodAmount(int param_1)
   uint uVar3;
   
   uVar1 = 0;
-  uVar3 = *(int *)((char *)this + 0x80) - *(int *)((char *)this + 0x7c) >> 2;
+  uVar3 = (*(int *)((char *)&this->contractGoods + 0x4)) - (*(int *)&this->contractGoods) >> 2;
   if (uVar3 != 0) {
     do {
-      iVar2 = *(int *)(*(int *)((char *)this + 0x7c) + uVar1 * 4);
+      iVar2 = *(int *)((*(int *)&this->contractGoods) + uVar1 * 4);
       if (*(int *)(iVar2 + 0x14) == param_1) goto LAB_0049d0f6;
       uVar1 = uVar1 + 1;
     } while (uVar1 < uVar3);
   }
   uVar1 = 0;
-  uVar3 = *(int *)((char *)this + 0x74) - *(int *)((char *)this + 0x70) >> 2;
+  uVar3 = (*(int *)((char *)&this->goodsInStock + 0x4)) - (*(int *)&this->goodsInStock) >> 2;
   if (uVar3 != 0) {
     do {
-      iVar2 = *(int *)(*(int *)((char *)this + 0x70) + uVar1 * 4);
+      iVar2 = *(int *)((*(int *)&this->goodsInStock) + uVar1 * 4);
       if (*(int *)(iVar2 + 0x14) == param_1) {
 LAB_0049d0f6:
         return *(int *)(iVar2 + 0x10);
@@ -1007,33 +1007,33 @@ void TradeLocation::clearGoods(bool param_1)
   
   uVar2 = 0;
   if (param_1) {
-    if (*(int *)((char *)this + 0x8c) - *(int *)((char *)this + 0x88) >> 2 != 0) {
+    if ((*(int *)((char *)&this->wantedGoods + 0x4)) - (*(int *)&this->wantedGoods) >> 2 != 0) {
       do {
-        *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x88) + uVar2 * 4) + 0x10) = 0;
+        *(undefined4 *)(*(int *)((*(int *)&this->wantedGoods) + uVar2 * 4) + 0x10) = 0;
         iVar1 = uVar2 * 4;
         uVar2 = uVar2 + 1;
-        *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x88) + iVar1) + 0x30) = 0xffffffff;
-      } while (uVar2 < (uint)(*(int *)((char *)this + 0x8c) - *(int *)((char *)this + 0x88) >> 2));
+        *(undefined4 *)(*(int *)((*(int *)&this->wantedGoods) + iVar1) + 0x30) = 0xffffffff;
+      } while (uVar2 < (uint)((*(int *)((char *)&this->wantedGoods + 0x4)) - (*(int *)&this->wantedGoods) >> 2));
       return;
     }
   }
   else {
-    if (*(int *)((char *)this + 0x74) - *(int *)((char *)this + 0x70) >> 2 != 0) {
+    if ((*(int *)((char *)&this->goodsInStock + 0x4)) - (*(int *)&this->goodsInStock) >> 2 != 0) {
       do {
-        *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x70) + uVar2 * 4) + 0x10) = 0;
+        *(undefined4 *)(*(int *)((*(int *)&this->goodsInStock) + uVar2 * 4) + 0x10) = 0;
         iVar1 = uVar2 * 4;
         uVar2 = uVar2 + 1;
-        *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x70) + iVar1) + 0x30) = 0xffffffff;
-      } while (uVar2 < (uint)(*(int *)((char *)this + 0x74) - *(int *)((char *)this + 0x70) >> 2));
+        *(undefined4 *)(*(int *)((*(int *)&this->goodsInStock) + iVar1) + 0x30) = 0xffffffff;
+      } while (uVar2 < (uint)((*(int *)((char *)&this->goodsInStock + 0x4)) - (*(int *)&this->goodsInStock) >> 2));
     }
     uVar2 = 0;
-    if (*(int *)((char *)this + 0x80) - *(int *)((char *)this + 0x7c) >> 2 != 0) {
+    if ((*(int *)((char *)&this->contractGoods + 0x4)) - (*(int *)&this->contractGoods) >> 2 != 0) {
       do {
-        *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x7c) + uVar2 * 4) + 0x10) = 0;
+        *(undefined4 *)(*(int *)((*(int *)&this->contractGoods) + uVar2 * 4) + 0x10) = 0;
         iVar1 = uVar2 * 4;
         uVar2 = uVar2 + 1;
-        *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x7c) + iVar1) + 0x30) = 0xffffffff;
-      } while (uVar2 < (uint)(*(int *)((char *)this + 0x80) - *(int *)((char *)this + 0x7c) >> 2));
+        *(undefined4 *)(*(int *)((*(int *)&this->contractGoods) + iVar1) + 0x30) = 0xffffffff;
+      } while (uVar2 < (uint)((*(int *)((char *)&this->contractGoods + 0x4)) - (*(int *)&this->contractGoods) >> 2));
     }
   }
   return;
@@ -1053,10 +1053,10 @@ int TradeLocation::singleBaseGoodCost(int param_1, bool param_2)
   int iVar7;
   
   uVar3 = 0;
-  uVar5 = *(int *)((char *)this + 0x74) - *(int *)((char *)this + 0x70) >> 2;
+  uVar5 = (*(int *)((char *)&this->goodsInStock + 0x4)) - (*(int *)&this->goodsInStock) >> 2;
   if (uVar5 != 0) {
     do {
-      piVar1 = *(int **)(*(int *)((char *)this + 0x70) + uVar3 * 4);
+      piVar1 = *(int **)((*(int *)&this->goodsInStock) + uVar3 * 4);
       if (piVar1[5] == param_1) {
         if (piVar1[0xc] != -1) {
           return piVar1[0xc];
@@ -1150,10 +1150,10 @@ LAB_0049d300:
   }
   if (iVar2 == -1) {
     pGVar3 = (GameData *)0x0;
-    this_00 = (GameData *)(*(int *)((char *)this + 0x74) - *(int *)((char *)this + 0x70) >> 2);
+    this_00 = (GameData *)((*(int *)((char *)&this->goodsInStock + 0x4)) - (*(int *)&this->goodsInStock) >> 2);
     if (this_00 != (GameData *)0x0) {
       do {
-        piVar1 = *(int **)(*(int *)((char *)this + 0x70) + (int)pGVar3 * 4);
+        piVar1 = *(int **)((*(int *)&this->goodsInStock) + (int)pGVar3 * 4);
         if (piVar1[5] == param_1) {
           if (piVar1[0xc] != -1) {
             // [seh] ExceptionList = local_10;
@@ -1257,8 +1257,8 @@ LAB_0049d490:
   }
   if (iVar4 == -1) {
     pGVar8 = (GameData *)0x0;
-    piVar3 = *(int **)((char *)this + 0x70);
-    pGVar11 = (GameData *)(*(int *)((char *)this + 0x74) - (int)piVar3 >> 2);
+    piVar3 = (*(int **)&this->goodsInStock);
+    pGVar11 = (GameData *)((*(int *)((char *)&this->goodsInStock + 0x4)) - (int)piVar3 >> 2);
     if (pGVar11 != (GameData *)0x0) {
       do {
         if (*(int *)(piVar3[(int)pGVar8] + 0x14) == param_1) {
@@ -1352,10 +1352,10 @@ int TradeLocation::singleGoodCostWire(int param_1, bool param_2)
   uint uVar6;
   
   uVar3 = 0;
-  uVar6 = *(int *)((char *)this + 0x8c) - *(int *)((char *)this + 0x88) >> 2;
+  uVar6 = (*(int *)((char *)&this->wantedGoods + 0x4)) - (*(int *)&this->wantedGoods) >> 2;
   if (uVar6 != 0) {
     do {
-      piVar1 = *(int **)(*(int *)((char *)this + 0x88) + uVar3 * 4);
+      piVar1 = *(int **)((*(int *)&this->wantedGoods) + uVar3 * 4);
       if (piVar1[5] == param_1) {
         if (piVar1[0xc] != -1) {
           return piVar1[0xc];
@@ -1404,10 +1404,10 @@ int TradeLocation::goodCostWire(int param_1, int param_2, bool param_3)
   uVar3 = 0;
   iVar8 = 0;
   if (!param_3) {
-    uVar5 = *(int *)((char *)this + 0x8c) - *(int *)((char *)this + 0x88) >> 2;
+    uVar5 = (*(int *)((char *)&this->wantedGoods + 0x4)) - (*(int *)&this->wantedGoods) >> 2;
     if (uVar5 != 0) {
       do {
-        piVar1 = *(int **)(*(int *)((char *)this + 0x88) + uVar3 * 4);
+        piVar1 = *(int **)((*(int *)&this->wantedGoods) + uVar3 * 4);
         if (piVar1[5] == param_1) {
           if (piVar1 == (int *)0x0) {
             return 0;
@@ -1448,10 +1448,10 @@ int TradeLocation::goodCostWire(int param_1, int param_2, bool param_3)
     }
     return 0;
   }
-  uVar5 = *(int *)((char *)this + 0x8c) - *(int *)((char *)this + 0x88) >> 2;
+  uVar5 = (*(int *)((char *)&this->wantedGoods + 0x4)) - (*(int *)&this->wantedGoods) >> 2;
   if (uVar5 != 0) {
     do {
-      piVar1 = *(int **)(*(int *)((char *)this + 0x88) + uVar3 * 4);
+      piVar1 = *(int **)((*(int *)&this->wantedGoods) + uVar3 * 4);
       if (piVar1[5] == param_1) {
         iVar8 = piVar1[0xc];
         if (iVar8 == -1) {
@@ -1550,8 +1550,8 @@ LAB_0049d8b6:
     uVar3 = 0;
     local_14._0_1_ = 1;
     local_14._1_3_ = 0;
-    piVar5 = *(int **)((char *)this + 0x70);
-    uVar11 = *(int *)((char *)this + 0x74) - (int)piVar5 >> 2;
+    piVar5 = (*(int **)&this->goodsInStock);
+    uVar11 = (*(int *)((char *)&this->goodsInStock + 0x4)) - (int)piVar5 >> 2;
     if (uVar11 != 0) {
       do {
         piVar1 = (int *)*piVar5;
@@ -1757,8 +1757,8 @@ joined_r0x0049dd7a:
   }
   piVar2 = (int *)*piVar12;
   uVar8 = 0;
-  piVar5 = *(int **)((char *)this + 0x7c);
-  uVar15 = *(int *)((char *)this + 0x80) - (int)piVar5 >> 2;
+  piVar5 = (*(int **)&this->contractGoods);
+  uVar15 = (*(int *)((char *)&this->contractGoods + 0x4)) - (int)piVar5 >> 2;
   if (uVar15 != 0) {
     do {
       iVar13 = *piVar5;
@@ -1768,8 +1768,8 @@ joined_r0x0049dd7a:
     } while (uVar8 < uVar15);
   }
   uVar8 = 0;
-  piVar5 = *(int **)((char *)this + 0x70);
-  uVar15 = *(int *)((char *)this + 0x74) - (int)piVar5 >> 2;
+  piVar5 = (*(int **)&this->goodsInStock);
+  uVar15 = (*(int *)((char *)&this->goodsInStock + 0x4)) - (int)piVar5 >> 2;
   if (uVar15 != 0) {
     do {
       iVar13 = *piVar5;
@@ -2016,13 +2016,13 @@ void TradeLocation::getCurrentContractSummary()
   // [seh] local_8._0_1_ = 0;
   // [seh] local_8._1_3_ = 0;
   bVar3 = false;
-  piVar9 = *(int **)((char *)this + 0x98);
-  if ((uint)((int)piVar9 - *(int *)((char *)this + 0x94)) < 4) {
+  piVar9 = (*(int **)((char *)&this->contracts + 0x4));
+  if ((uint)((int)piVar9 - (*(int *)&this->contracts)) < 4) {
     ghidra::str::append
               (in_stack_00000004,"`7No contracts available to you at present.",0x2b);
-    piVar9 = *(int **)((char *)this + 0x98);
+    piVar9 = (*(int **)((char *)&this->contracts + 0x4));
   }
-  piVar13 = *(int **)((char *)this + 0x94);
+  piVar13 = (*(int **)&this->contracts);
   bVar2 = true;
   do {
     if (piVar13 == piVar9) {
@@ -2273,8 +2273,8 @@ LAB_0049e6b7:
     return true;
   }
   uVar3 = 0;
-  piVar1 = *(int **)((char *)this + 0x70);
-  uVar6 = *(int *)((char *)this + 0x74) - (int)piVar1 >> 2;
+  piVar1 = (*(int **)&this->goodsInStock);
+  uVar6 = (*(int *)((char *)&this->goodsInStock + 0x4)) - (int)piVar1 >> 2;
   if (uVar6 != 0) {
     do {
       if (((int *)*piVar1)[5] == param_1) {
@@ -2311,9 +2311,9 @@ void TradeLocation::resetAndRepopulate()
   
   clearGoods(false);
   (this_00)->clearGoods(true);
-  iVar2 = *(int *)((char *)this + 0x70);
+  iVar2 = (*(int *)&this->goodsInStock);
   local_c = 0;
-  if (*(int *)((char *)this + 0x74) - iVar2 >> 2 != 0) {
+  if ((*(int *)((char *)&this->goodsInStock + 0x4)) - iVar2 >> 2 != 0) {
     do {
       iVar1 = *(int *)(local_c * 4 + iVar2);
       iVar4 = *(int *)(iVar1 + 4);
@@ -2327,18 +2327,18 @@ void TradeLocation::resetAndRepopulate()
             iVar5 = iVar5 + iVar2 % iVar1 + 1;
             iVar4 = iVar4 + -1;
           } while (iVar4 != 0);
-          iVar2 = *(int *)((char *)this + 0x70);
+          iVar2 = (*(int *)&this->goodsInStock);
         }
         iVar3 = iVar3 + iVar5;
       }
       *(int *)(*(int *)(local_c * 4 + iVar2) + 0x10) = iVar3;
-      iVar2 = *(int *)((char *)this + 0x70);
+      iVar2 = (*(int *)&this->goodsInStock);
       local_c = local_c + 1;
-    } while (local_c < (uint)(*(int *)((char *)this + 0x74) - iVar2 >> 2));
+    } while (local_c < (uint)((*(int *)((char *)&this->goodsInStock + 0x4)) - iVar2 >> 2));
   }
-  iVar2 = *(int *)((char *)this + 0x88);
+  iVar2 = (*(int *)&this->wantedGoods);
   local_8 = 0;
-  if (*(int *)((char *)this + 0x8c) - iVar2 >> 2 != 0) {
+  if ((*(int *)((char *)&this->wantedGoods + 0x4)) - iVar2 >> 2 != 0) {
     do {
       iVar1 = *(int *)(local_8 * 4 + iVar2);
       iVar4 = *(int *)(iVar1 + 4);
@@ -2352,14 +2352,14 @@ void TradeLocation::resetAndRepopulate()
             iVar5 = iVar5 + iVar2 % iVar1 + 1;
             iVar4 = iVar4 + -1;
           } while (iVar4 != 0);
-          iVar2 = *(int *)((char *)this + 0x88);
+          iVar2 = (*(int *)&this->wantedGoods);
         }
         iVar3 = iVar3 + iVar5;
       }
       *(int *)(*(int *)(local_8 * 4 + iVar2) + 0x10) = iVar3;
-      iVar2 = *(int *)((char *)this + 0x88);
+      iVar2 = (*(int *)&this->wantedGoods);
       local_8 = local_8 + 1;
-    } while (local_8 < (uint)(*(int *)((char *)this + 0x8c) - iVar2 >> 2));
+    } while (local_8 < (uint)((*(int *)((char *)&this->wantedGoods + 0x4)) - iVar2 >> 2));
   }
   clearContracts();
   populateContracts();
@@ -2388,10 +2388,10 @@ void TradeLocation::clearContracts()
   undefined4 *puVar2;
   uint uVar3;
   
-  puVar2 = *(undefined4 **)((char *)this + 0x94);
-  uVar1 = (uint)((int)*(undefined4 **)((char *)this + 0x98) + (3 - (int)puVar2)) >> 2;
+  puVar2 = (*(undefined4 **)&this->contracts);
+  uVar1 = (uint)((int)(*(undefined4 **)((char *)&this->contracts + 0x4)) + (3 - (int)puVar2)) >> 2;
   uVar3 = 0;
-  if (*(undefined4 **)((char *)this + 0x98) < puVar2) {
+  if ((*(undefined4 **)((char *)&this->contracts + 0x4)) < puVar2) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -2404,7 +2404,7 @@ void TradeLocation::clearContracts()
       puVar2 = puVar2 + 1;
     } while (uVar3 != uVar1);
   }
-  *(undefined4 *)((char *)this + 0x98) = *(undefined4 *)((char *)this + 0x94);
+  (*(undefined4 *)((char *)&this->contracts + 0x4)) = (*(undefined4 *)&this->contracts);
   return;
 }
 
@@ -2448,10 +2448,10 @@ void TradeLocation::populateContracts()
   // [seh] local_10 = ExceptionList;
   // [cookie] pDVar6 = (Dice *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  iVar9 = *(int *)((char *)this + 0x4c);
+  iVar9 = (*(int *)&this->contractManagers);
   local_14 = (ContractManager *)0x0;
   local_18 = this;
-  if (*(int *)((char *)this + 0x50) - iVar9 >> 2 != 0) {
+  if ((*(int *)((char *)&this->contractManagers + 0x4)) - iVar9 >> 2 != 0) {
     do {
       iVar11 = *(int *)((int)local_14 * 4 + iVar9);
       local_1c = (Contract *)((int)local_14 * 4 + iVar9);
@@ -2502,7 +2502,7 @@ LAB_0049e9e3:
             // [seh] local_8._0_1_ = 1;
             ghidra::lib::vector__vector(avStack_68,(ghidra::vector *)&local_30);
             // [seh] local_8._0_1_ = 2;
-            iVar2 = *(int *)(pTVar5 + 0x4c);
+            iVar2 = (*(int *)&pTVar5->contractManagers);
             iVar1 = (int)local_14 * 4;
             pCVar8 = local_14;
             if (ghidra::Singleton<void>::instance == (ContractManager *)0x0) {
@@ -2515,14 +2515,14 @@ LAB_0049e9e3:
               iVar11 = iVar11 + 1;
             }
             else {
-              ppMVar3 = *(MetaGameAction ***)(local_18 + 0x98);
-              if (*(MetaGameAction ***)(local_18 + 0x9c) == ppMVar3) {
+              ppMVar3 = (*(MetaGameAction ***)((char *)&local_18->contracts + 0x4));
+              if ((*(MetaGameAction ***)((char *)&local_18->contracts + 0x8)) == ppMVar3) {
                 ghidra::lib::vector___Emplace_reallocate
-                          ((ghidra::vector *)(local_18 + 0x94),ppMVar3,(MetaGameAction **)&local_1c);
+                          ((ghidra::vector *)&local_18->contracts,ppMVar3,(MetaGameAction **)&local_1c);
               }
               else {
                 *ppMVar3 = (MetaGameAction *)local_1c;
-                *(int *)(local_18 + 0x98) = *(int *)(local_18 + 0x98) + 4;
+                (*(int *)((char *)&local_18->contracts + 0x4)) = (*(int *)((char *)&local_18->contracts + 0x4)) + 4;
               }
               pbVar4 = local_2c;
               if (local_28 == local_2c) {
@@ -2549,8 +2549,8 @@ LAB_0049e9e3:
         }
       }
       local_14 = local_14 + 1;
-      iVar9 = *(int *)(local_18 + 0x4c);
-    } while (local_14 < (ContractManager *)(*(int *)(local_18 + 0x50) - iVar9 >> 2));
+      iVar9 = (*(int *)&local_18->contractManagers);
+    } while (local_14 < (ContractManager *)((*(int *)((char *)&local_18->contractManagers + 0x4)) - iVar9 >> 2));
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -2593,11 +2593,11 @@ void TradeLocation::restockWithContracts()
   if (*(int *)(g_gameData + 0x140) - *(int *)pGVar10 >> 2 != 0) {
     do {
       pTVar5 = this;
-      if (0xf < *(uint *)((char *)this + 0x14)) {
-        pTVar5 = *(TradeLocation **)this;
+      if (0xf < (*(uint *)((char *)&this->name + 0x14))) {
+        pTVar5 = (*(TradeLocation * *)&this->name);
       }
       uStack_48 = 0x49ec07;
-      bVar3 = ghidra::lib::_Traits_equal___x28_x29((char *)pTVar5,*(uint *)((char *)this + 0x10),pcVar4,unaff_EDI);
+      bVar3 = ghidra::lib::_Traits_equal___x28_x29((char *)pTVar5,(*(uint *)((char *)&this->name + 0x10)),pcVar4,unaff_EDI);
       if (bVar3) {
         pbVar1 = *(std::string **)(*(int *)(*(int *)pGVar10 + uVar9 * 4) + 0x58);
         iVar2 = *(int *)(pbVar1 + 0x18);
@@ -2740,13 +2740,13 @@ LAB_0049ee22:
       uVar1 = *(undefined4 *)(*(int *)(pAVar7 + 4) + 0x20);
       *(AnimationFrames **)local_18 = pAVar7;
       *(undefined4 *)(local_18 + 4) = uVar1;
-      ppAVar2 = *(AnimationFrames ***)(local_14 + 0x68);
-      if (*(AnimationFrames ***)(local_14 + 0x6c) == ppAVar2) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(local_14 + 100),ppAVar2,&local_18);
+      ppAVar2 = (*(AnimationFrames ***)((char *)&local_14->componentsForSale + 0x4));
+      if ((*(AnimationFrames ***)((char *)&local_14->componentsForSale + 0x8)) == ppAVar2) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&local_14->componentsForSale,ppAVar2,&local_18);
       }
       else {
         *ppAVar2 = local_18;
-        *(int *)(local_14 + 0x68) = *(int *)(local_14 + 0x68) + 4;
+        (*(int *)((char *)&local_14->componentsForSale + 0x4)) = (*(int *)((char *)&local_14->componentsForSale + 0x4)) + 4;
       }
     }
   } while( true );
@@ -2788,8 +2788,8 @@ void TradeLocation::addRandomModules()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   pTVar5 = this;
-  if (0xf < *(uint *)((char *)this + 0x14)) {
-    pTVar5 = *(TradeLocation **)this;
+  if (0xf < (*(uint *)((char *)&this->name + 0x14))) {
+    pTVar5 = (*(TradeLocation * *)&this->name);
   }
   local_20 = this;
   debugPrint("DETAIL","Populating modules for station %s",pTVar5,
@@ -2837,13 +2837,13 @@ void TradeLocation::addRandomModules()
           iVar15 = (*(ComponentInterfaceInstance **)(pSVar7 + 0xc))->getComponentCount();
           debugPrint("DETAIL","Populating module %s with config %s: value %d, with %d components.",
                      puVar14,(&PTR_s___Brand_New_005dfb70)[*(int *)local_1c],local_24,iVar15);
-          ppAVar2 = *(AnimationFrames ***)(local_20 + 0x5c);
-          if (*(AnimationFrames ***)(local_20 + 0x60) == ppAVar2) {
-            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(local_20 + 0x58),ppAVar2,&local_14);
+          ppAVar2 = (*(AnimationFrames ***)((char *)&local_20->modulesForSale + 0x4));
+          if ((*(AnimationFrames ***)((char *)&local_20->modulesForSale + 0x8)) == ppAVar2) {
+            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&local_20->modulesForSale,ppAVar2,&local_14);
           }
           else {
             *ppAVar2 = pAVar9;
-            *(int *)(local_20 + 0x5c) = *(int *)(local_20 + 0x5c) + 4;
+            (*(int *)((char *)&local_20->modulesForSale + 0x4)) = (*(int *)((char *)&local_20->modulesForSale + 0x4)) + 4;
           }
         }
         rand();
@@ -2906,16 +2906,16 @@ LAB_0049f173:
               *(undefined4 *)(local_24 + 8) = 1;
 LAB_0049f1fb:
               *(ShipModule **)local_24 = pSVar7;
-              ppAVar2 = *(AnimationFrames ***)(local_20 + 0x5c);
-              if (*(AnimationFrames ***)(local_20 + 0x60) == ppAVar2) {
+              ppAVar2 = (*(AnimationFrames ***)((char *)&local_20->modulesForSale + 0x4));
+              if ((*(AnimationFrames ***)((char *)&local_20->modulesForSale + 0x8)) == ppAVar2) {
                 ghidra::lib::vector___Emplace_reallocate
-                          ((ghidra::vector *)(local_20 + 0x58),ppAVar2,&local_24);
+                          ((ghidra::vector *)&local_20->modulesForSale,ppAVar2,&local_24);
                 local_14 = local_14 + 1;
                 pAVar9 = local_14;
               }
               else {
                 *ppAVar2 = local_24;
-                *(int *)(local_20 + 0x5c) = *(int *)(local_20 + 0x5c) + 4;
+                (*(int *)((char *)&local_20->modulesForSale + 0x4)) = (*(int *)((char *)&local_20->modulesForSale + 0x4)) + 4;
                 local_14 = local_14 + 1;
                 pAVar9 = local_14;
               }
@@ -3021,8 +3021,8 @@ void TradeLocation::clearShipsForSale()
   // [cookie] pbVar3 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   uVar11 = 0;
-  iVar8 = *(int *)((char *)this + 0x3c);
-  if (*(int *)((char *)this + 0x40) - iVar8 >> 2 != 0) {
+  iVar8 = (*(int *)&this->shipsForSale);
+  if ((*(int *)((char *)&this->shipsForSale + 0x4)) - iVar8 >> 2 != 0) {
     do {
       iVar8 = *(int *)(iVar8 + uVar11 * 4);
       pcVar9 = (char *)(iVar8 + 8);
@@ -3064,16 +3064,16 @@ void TradeLocation::clearShipsForSale()
         }
         operator_delete(pvVar7,pnVar10);
       }
-      this_00 = *(Ship **)(*(int *)((char *)this + 0x3c) + uVar11 * 4);
+      this_00 = *(Ship **)((*(int *)&this->shipsForSale) + uVar11 * 4);
       if (this_00 != (Ship *)0x0) {
         (this_00)->~Ship();
         operator_delete(this_00,(nothrow_t *)0x388);
       }
       uVar11 = uVar11 + 1;
-      iVar8 = *(int *)((char *)this + 0x3c);
-    } while (uVar11 < (uint)(*(int *)((char *)this + 0x40) - iVar8 >> 2));
+      iVar8 = (*(int *)&this->shipsForSale);
+    } while (uVar11 < (uint)((*(int *)((char *)&this->shipsForSale + 0x4)) - iVar8 >> 2));
   }
-  *(int *)((char *)this + 0x40) = iVar8;
+  (*(int *)((char *)&this->shipsForSale + 0x4)) = iVar8;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -3130,16 +3130,16 @@ void TradeLocation::regenerateShipsForSale()
   // [seh] ExceptionList = &local_10;
   local_14 = this_;
   (this_)->clearShipsForSale();
-  if (3 < (uint)(*(int *)((char *)this_ + 0x34) - *(int *)((char *)this_ + 0x30))) {
+  if (3 < (uint)((*(int *)((char *)&this_->shipSales + 0x4)) - (*(int *)&this_->shipSales))) {
     pTVar6 = this_;
-    if (0xf < *(uint *)((char *)this_ + 0x14)) {
-      pTVar6 = *(TradeLocation **)this_;
+    if (0xf < (*(uint *)((char *)&this_->name + 0x14))) {
+      pTVar6 = (*(TradeLocation * *)&this_->name);
     }
     debugPrint("WORLD","Cleared ships for sale at %s, generating fresh ones.",pTVar6,uVar5);
-    iVar15 = *(int *)((char *)this_ + 0x30);
+    iVar15 = (*(int *)&this_->shipSales);
     local_30 = 0;
     local_18 = 0;
-    if (*(int *)((char *)this_ + 0x34) - iVar15 >> 2 != 0) {
+    if ((*(int *)((char *)&this_->shipSales + 0x4)) - iVar15 >> 2 != 0) {
       do {
         piVar1 = *(int **)(local_18 * 4 + iVar15);
         iVar15 = *piVar1;
@@ -3165,7 +3165,7 @@ void TradeLocation::regenerateShipsForSale()
             local_24 = (AnimationFrames **)0x0;
             local_38 = (AnimationFrames **)0x0;
             // [seh] local_8 = 0;
-            uVar17 = *(uint *)(local_14 + 0x30);
+            uVar17 = (*(uint *)&local_14->shipSales);
             iVar15 = *(int *)(uVar17 + local_18 * 4);
             local_28 = (MetaGameAction **)(*(int *)(iVar15 + 0x10) - *(int *)(iVar15 + 0xc));
             if (local_2c < (uint)((int)local_28 >> 2)) {
@@ -3181,7 +3181,7 @@ void TradeLocation::regenerateShipsForSale()
               // [seh] local_8._1_3_ = 0;
               if (local_2c != 0) {
                 do {
-                  iVar15 = *(int *)(*(int *)(local_14 + 0x30) + local_18 * 4);
+                  iVar15 = *(int *)((*(int *)&local_14->shipSales) + local_18 * 4);
                   iVar2 = *(int *)(iVar15 + 0x10);
                   iVar15 = *(int *)(iVar15 + 0xc);
                   iVar18 = rand();
@@ -3194,7 +3194,7 @@ void TradeLocation::regenerateShipsForSale()
                     }
                   }
                   ppAVar10 = (AnimationFrames **)
-                             (*(int *)(*(int *)(local_18 * 4 + *(int *)(local_14 + 0x30)) + 0xc) +
+                             (*(int *)(*(int *)(local_18 * 4 + (*(int *)&local_14->shipSales)) + 0xc) +
                              (int)pMVar11 * 4);
                   if (local_24 == ppAVar19) {
                     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&local_40,ppAVar19,ppAVar10);
@@ -3258,7 +3258,7 @@ LAB_0049f746:
                     local_3c = local_3c + 1;
                   }
                   uVar16 = uVar16 + 1;
-                  uVar17 = *(uint *)(local_14 + 0x30);
+                  uVar17 = (*(uint *)&local_14->shipSales);
                   iVar15 = *(int *)(uVar17 + local_18 * 4);
                   pvVar13 = local_40;
                   ppAVar19 = local_3c;
@@ -3299,9 +3299,9 @@ LAB_0049f854:
             }
           }
         }
-        iVar15 = *(int *)((char *)this_ + 0x30);
+        iVar15 = (*(int *)&this_->shipSales);
         local_18 = local_18 + 1;
-      } while (local_18 < (uint)(*(int *)((char *)this_ + 0x34) - iVar15 >> 2));
+      } while (local_18 < (uint)((*(int *)((char *)&this_->shipSales + 0x4)) - iVar15 >> 2));
     }
     debugPrint("WORLD","Generated %d ships.",local_30,uVar5);
   }
@@ -3670,14 +3670,14 @@ LAB_0049fce2:
         ((Ship *)local_34)->generateSaleDescription(local_40, local_3c);
       }
       *(ShipSale **)(pSVar14 + 0x328) = local_4c;
-      ppAVar20 = *(AnimationFrames ***)((char *)this + 0x40);
-      if (*(AnimationFrames ***)((char *)this + 0x44) == ppAVar20) {
+      ppAVar20 = (*(AnimationFrames ***)((char *)&this->shipsForSale + 0x4));
+      if ((*(AnimationFrames ***)((char *)&this->shipsForSale + 0x8)) == ppAVar20) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)((char *)this + 0x3c),ppAVar20,(AnimationFrames **)&local_44);
+                  ((ghidra::vector *)&this->shipsForSale,ppAVar20,(AnimationFrames **)&local_44);
       }
       else {
         *ppAVar20 = (AnimationFrames *)pSVar14;
-        *(int *)((char *)this + 0x40) = *(int *)((char *)this + 0x40) + 4;
+        (*(int *)((char *)&this->shipsForSale + 0x4)) = (*(int *)((char *)&this->shipsForSale + 0x4)) + 4;
       }
       uStack_88 = 0x49fe8d;
       debugPrint("WORLD","Generated ship: %s, %s-class, configuration %s");

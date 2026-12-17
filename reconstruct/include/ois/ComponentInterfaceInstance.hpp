@@ -15,4 +15,17 @@ public:
     int getEfficiencyPercent();
     float getEmissionsModifier();
     float getPowerModifier();
+
+    // Layout: recovered from Decompile C/ois.exe/game/ComponentInterfaceInstance.c
+    // (9 methods; literal this+0x04..+0x54 plus dynamic `this + i*4 + 4` / `this + i*4 + 0x54`
+    // array indexing) and the inlined ctor in Decompile C/ois.exe/game/ShipModule.c:80-133
+    // (`operator_new(0xa4)` in ShipModule::ShipModule; stored at ShipModule+0xc).
+    // sizeof(ComponentInterfaceInstance) == 0xa4.  Under -m32: ptr 4.
+    // No vtable (no virtual functions).
+    // The scan's 0x50/0x54 hits are offsets on *(int *)this (ComponentInterface+0x50
+    // component vector), not fields of this class.
+    ComponentInterface * componentInterface;    // +0x000  ComponentInterface* definition object (from ShipModuleClass+0xd8); its +0x50/+0x54 vector is walked by setActive/damagePercent  [ShipModule.c:80-82; DataLoader.c:11255, :11288; ComponentInterfaceInstance.c:145-148, :178-181, :312-323]
+    void * components[20];                     // +0x004  20 component-state pointers (+0x04..+0x53), each an 8-byte {float value=100.0f, Component* definition}; filled by applyConfiguration from ModuleConfiguration+0x1c/+0x20  [ShipModule.c:83-105; ComponentInterfaceInstance.c:15-43, :67-93, :189-205]
+    void * addonStates[20];                    // +0x054  20 addon-state pointers (+0x54..+0xa3), same 8-byte blocks; filled from ModuleConfiguration+0x34/+0x38, damaged as "Addon '%s'"  [ShipModule.c:106-125; ComponentInterfaceInstance.c:98-129, :381-426, :556-599]
 };
+static_assert(sizeof(ComponentInterfaceInstance) == 0xa4, "sizeof(ComponentInterfaceInstance)");
