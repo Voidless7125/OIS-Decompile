@@ -1,8 +1,8 @@
 # reconstruct/ — turning the Ghidra dump into compilable C++
 
 `Decompile C/` is a raw Ghidra export: pseudo-C that cannot be compiled. This
-directory is the start of the *real* source tree. Read this before expecting a
-build.
+directory is the *real* source tree built from it. Read this before expecting a
+build: the code type-checks, but it is not linked or executed.
 
 ## Where things stand
 
@@ -10,20 +10,39 @@ See **[COMPILE_STATUS.md](COMPILE_STATUS.md)** for the live numbers. In short:
 
 | | |
 |---|---|
-| Class declarations (`include/ois/<Class>.hpp`) | 250 classes, ~2,450 member functions; **compile with 0 errors** against the real cocos2d-x 3.15.1 headers |
-| Function bodies (`src/<Class>.cpp`) | 2,423 bodies mechanically lowered; **most still have errors** (24 of 249 files clean) |
+| Translation units (`src/<Class>.cpp`) | **249 / 249 clean, 0 errors** — `clang -m32` syntax/type check against the cocos2d-x 3.15.1 headers |
+| Class declarations (`include/ois/<Class>.hpp`) | 257 class headers, ~2,450 member functions; **0 errors** |
+| Class layouts | recovered for **~236 classes** — members, offsets, sizes and `static_assert` checks |
 | Does it link / run? | **No.** Nothing here is linked or executed. |
 
-"Compiles" is not "understood": the status file also counts the placeholders
+"Compiles" is not "understood": the code still contains placeholders
 (`ghidra::lib::…`, `[pseudo]` variables, `any_singleton()`) that stand in for
 things nobody has worked out yet. Cleaning a function means removing those.
+
+## Phases
+
+1. **Compilable reconstruction.** The Ghidra bodies were mechanically lowered
+   into C++ and every translation unit now passes a 32-bit syntax/type check
+   against real cocos2d-x 3.15.1 headers.
+2. **Class layouts.** Member layouts were recovered for ~236 classes from the
+   `this + 0xNN` accesses in `Decompile C/ois.exe/game/<Class>.c`, the
+   constructor/destructor code and the allocation sizes; stateless classes are
+   marked as such. Each header documents its offsets and enforces its size with
+   `static_assert`.
+3. **Signatures, vtables and templates.** Parameter types, return types,
+   const-ness, virtual tables and template arguments were refined from PDB
+   mangled names, call sites and vtable slots.
+4. **Link research — theory only.** The libraries the original binary was
+   linked against are identified in outline, but no link step has been run.
+5. **Behavioural validation — not started.** Nothing has been run against a
+   real game install.
 
 ## Layout
 
 ```
 include/ois/ghidra_compat.h      primitive types + Ghidra p-code helpers (CONCAT44, SUB41, ...)
 include/ois/ois_fwd.hpp          forward declarations, `using cocos2d::X;`
-include/ois/<Class>.hpp          one class declaration each (methods only; layouts unknown)
+include/ois/<Class>.hpp          one class declaration each, with recovered member layouts where known
 include/ois/ois_globals.hpp      extern declarations for the DAT_/global symbols
 include/ois/free_functions.hpp   free-function prototypes
 include/ois/ghidra_lib_stubs.hpp declared-never-defined stand-ins for erased library templates
@@ -39,7 +58,8 @@ without `--force`. It applies the rules documented in `scripts/ghidra_lower.py`
 (commenting out MSVC SEH/stack-cookie scaffolding, turning `this + 0x24` into a
 byte offset, `Class::method(obj, …)` into `obj->method(…)`, and so on). Each
 rule is conservative and every removed line stays in the file as a
-`// [rule] …` comment.
+`// [rule] …` comment. Layouts, signatures, vtables and template arguments were
+then recovered by reading the dump and the PDB, and recorded in the headers.
 
 ## Engine and library code is *not* reconstructed
 
@@ -71,14 +91,17 @@ check is `-fsyntax-only` on a **Linux** host; it says nothing about MSVC
 specifics, and the original is 32-bit MSVC ABI (calling conventions are erased
 in `ghidra_compat.h` unless `OIS_REAL_ABI` is defined).
 
-## What is still unknown (the real work)
+## What is not done
 
-1. **Member layouts.** 240 of the game's classes are empty placeholders —
-   `ois.pdb` only describes RakNet/CRT/Winsock types, not the game's own. Fields
-   must be recovered from how the code uses offsets (`*(int *)(this + 0x24)`).
-   This unblocks most remaining errors.
-2. **Virtual tables and inheritance.**
-3. **Template arguments** erased by Ghidra (`std::map<>`, `std::vector<>`).
-4. **Real parameter types/names and const-ness** for every function.
-5. **Verifying behaviour.** Even a fully compiling tree must be tested against
-   a real game install; nothing here has been.
+1. **No linking or build.** Headers and bodies type-check, but nothing is
+   compiled to objects, linked into a binary, or run.
+2. **No runtime validation.** Behaviour has not been compared with a real game
+   install.
+3. **Placeholders remain.** Unrecovered library calls (`ghidra::lib::…`),
+   unknown register/stack inputs (`[pseudo]` variables) and unidentified
+   singletons (`any_singleton()`) are still counted in `COMPILE_STATUS.md`.
+4. **RakNet's source version is unresolved**, so a real link step cannot be
+   configured yet.
+5. **Signatures and templates are best effort.** Some parameter types and names,
+   const-ness and erased template arguments are still inferred, and MSVC ABI
+   details are omitted unless `OIS_REAL_ABI` is defined.
