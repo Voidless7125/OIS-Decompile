@@ -573,6 +573,7 @@ void SensorData::describe(bool param_1, char param_2)
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
+  // [ghidra_u4] local_2c[0]._2_2_ is a 2-byte piece of the first 4-byte slot of the std::string SSO buffer; pointer elements have no _2_2_ member (ghidra_compat.h:324 union ghidra_u4)
   pppuVar2 = local_2c[0];
   // [seh] puStack_c = &DAT_005c2f60;
   // [seh] local_10 = ExceptionList;
@@ -586,27 +587,27 @@ void SensorData::describe(bool param_1, char param_2)
   local_30 = 0xf;
   local_44[0] = (undefined4 ***)((uint)local_44[0] & 0xffffff00);
   // [seh] local_8 = 1;
-  local_2c[0]._2_2_ = SUB42(pppuVar2,2);
+  (*(ghidra_u4 *)&local_2c[0])._2_2_ = SUB42(pppuVar2,2);
   if (this->identified == (byte)0x0) {
     local_1c = 1;
-    local_2c[0] = (undefined4 ***)CONCAT22(local_2c[0]._2_2_,0x50);
+    local_2c[0] = (undefined4 ***)CONCAT22((*(ghidra_u4 *)&local_2c[0])._2_2_,0x50);
     ghidra::str::assign((std::string *)local_44,"?",1);
   }
   else {
     iVar1 = this->targetType;
     if (iVar1 == 2) {
       local_1c = 1;
-      local_2c[0] = (undefined4 ***)CONCAT22(local_2c[0]._2_2_,0x54);
+      local_2c[0] = (undefined4 ***)CONCAT22((*(ghidra_u4 *)&local_2c[0])._2_2_,0x54);
       ghidra::str::assign((std::string *)local_44,"?",1);
     }
     else if (iVar1 == 1) {
-      local_2c[0] = (undefined4 ***)CONCAT22(local_2c[0]._2_2_,0x50);
+      local_2c[0] = (undefined4 ***)CONCAT22((*(ghidra_u4 *)&local_2c[0])._2_2_,0x50);
       local_1c = iVar1;
       ghidra::str::assign((std::string *)local_44,"?",1);
     }
     else if (iVar1 == 0) {
       local_1c = 1;
-      local_2c[0] = (undefined4 ***)CONCAT22(local_2c[0]._2_2_,0x53);
+      local_2c[0] = (undefined4 ***)CONCAT22((*(ghidra_u4 *)&local_2c[0])._2_2_,0x53);
       bVar4 = ghidra::lib::_Traits_equal___x28_x29("unknown",7,local_14,unaff_EDI);
       if (bVar4) {
         ghidra::str::assign((std::string *)local_44,"?",1);
