@@ -233,9 +233,9 @@ void UI_EngPanel::render()
     pAVar14 = local_78;
     pAVar15 = (AnimationFrames *)0x0;
     local_90 = *(Ship **)(g_gameData + 0xd0);
-    piVar13 = *(int **)(*(int *)(local_90 + 0x254) + 0x118);
+    piVar13 = *(int **)(*(int *)((char *)local_90 + 0x254) + 0x118);
     local_7c = (AnimationFrames *)
-               ((*(int *)(*(int *)(local_90 + 0x254) + 0x11c) - (int)piVar13) / 0xc);
+               ((*(int *)(*(int *)((char *)local_90 + 0x254) + 0x11c) - (int)piVar13) / 0xc);
     pvVar16 = local_98;
     if (local_7c != (AnimationFrames *)0x0) {
       do {
@@ -633,8 +633,8 @@ void UI_EngPanel::mouseUp(float param_2, float param_3)
   iVar2 = (**(code **)(*(int *)this + 0xb0))();
   param_3 = *(float *)(iVar2 + 4) - param_3;
   pSVar4 = *(Ship **)(g_gameData + 0xd0);
-  iVar2 = *(int *)(*(int *)(pSVar4 + 0x254) + 0x13c);
-  iVar6 = *(int *)(*(int *)(pSVar4 + 0x254) + 0x140);
+  iVar2 = *(int *)(*(int *)((char *)pSVar4 + 0x254) + 0x13c);
+  iVar6 = *(int *)(*(int *)((char *)pSVar4 + 0x254) + 0x140);
   if (iVar2 != iVar6) {
     while( true ) {
       if ((((*(float *)(iVar2 + 0x10) <= param_2) &&
@@ -660,12 +660,12 @@ void UI_EngPanel::mouseUp(float param_2, float param_3)
         pSVar4 = *(Ship **)(g_gameData + 0xd0);
       }
       iVar6 = *(int *)(iVar2 + 8);
-      if (*(int *)(pSVar4 + 0x1e4) == iVar6) {
-        *(undefined4 *)(pSVar4 + 0x1e4) = 0xffffffff;
+      if (*(int *)((char *)pSVar4 + 0x1e4) == iVar6) {
+        *(undefined4 *)((char *)pSVar4 + 0x1e4) = 0xffffffff;
         iVar6 = -1;
       }
       else {
-        *(int *)(pSVar4 + 0x1e4) = iVar6;
+        *(int *)((char *)pSVar4 + 0x1e4) = iVar6;
       }
       iVar7 = -1;
       if (iVar6 == -1) {
@@ -756,8 +756,8 @@ void UI_EngPanel::mouseHoverUpdate(float param_2, float param_3)
   else {
     cVar3 = (**(code **)(*(int *)pSVar6 + 0x14))();
     if (cVar3 == '\0') {
-      puVar8 = (undefined4 *)(*(int *)(pSVar6 + 8) + 8);
-      if (0xf < *(uint *)(*(int *)(pSVar6 + 8) + 0x1c)) {
+      puVar8 = (undefined4 *)(*(int *)((char *)pSVar6 + 8) + 8);
+      if (0xf < *(uint *)(*(int *)((char *)pSVar6 + 8) + 0x1c)) {
         puVar8 = (undefined4 *)*puVar8;
       }
       cVar3 = (**(code **)(*(int *)pSVar6 + 0x18))();
@@ -766,12 +766,12 @@ void UI_EngPanel::mouseHoverUpdate(float param_2, float param_3)
         pcVar4 = "";
       }
       strUsingArgs(acStack_44,"%s %s%s",puVar8,
-                   (&PTR_s_Unknown_005e2d20)[*(int *)(*(int *)(pSVar6 + 8) + 4)],pcVar4);
+                   (&PTR_s_Unknown_005e2d20)[*(int *)(*(int *)((char *)pSVar6 + 8) + 4)],pcVar4);
       (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(acStack_44), Color3B());
       // [seh] ExceptionList = local_10;
       return;
     }
-    iVar5 = *(int *)(pSVar6 + 8);
+    iVar5 = *(int *)((char *)pSVar6 + 8);
     piVar7 = (int *)(iVar5 + 8);
     if (0xf < *(uint *)(iVar5 + 0x1c)) {
       piVar7 = (int *)*piVar7;
@@ -921,14 +921,14 @@ void UI_EngPanel::dragOnto(int param_1, int param_2, float param_4, float param_
   pvVar7 = ExceptionList;
   if ((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)) {
     pSVar4 = *(Ship **)(g_gameData + 0xd0);
-    if ((*(int *)(pSVar4 + 0xd4) == 3) && (*(int *)(pSVar4 + 0xf8) == 2)) {
+    if ((*(int *)((char *)pSVar4 + 0xd4) == 3) && (*(int *)((char *)pSVar4 + 0xf8) == 2)) {
       bVar5 = true;
     }
     else {
       bVar5 = false;
     }
-    if ((bVar5) && (*(int *)(pSVar4 + 0x178) != 0)) {
-      iVar3 = *(int *)(*(int *)(pSVar4 + 0x178) + 0x254);
+    if ((bVar5) && (*(int *)((char *)pSVar4 + 0x178) != 0)) {
+      iVar3 = *(int *)(*(int *)((char *)pSVar4 + 0x178) + 0x254);
       bVar5 = false;
       if (iVar3 != 0) {
         bVar5 = *(int *)(iVar3 + 0x158) == 1;
@@ -940,8 +940,8 @@ void UI_EngPanel::dragOnto(int param_1, int param_2, float param_4, float param_
           iVar3 = (**(code **)(*(int *)this + 0xb0))();
           param_5 = *(float *)(iVar3 + 4) - param_5;
           pSVar4 = *(Ship **)(g_gameData + 0xd0);
-          for (this_01 = *(NetworkData **)(*(int *)(pSVar4 + 0x254) + 0x13c); puVar1 = (undefined1 *)ExceptionList
-              , this_01 != *(NetworkData **)(*(int *)(pSVar4 + 0x254) + 0x140);
+          for (this_01 = *(NetworkData **)(*(int *)((char *)pSVar4 + 0x254) + 0x13c); puVar1 = (undefined1 *)ExceptionList
+              , this_01 != *(NetworkData **)(*(int *)((char *)pSVar4 + 0x254) + 0x140);
               this_01 = this_01 + 0x18) {
             if ((((*(float *)(this_01 + 0x10) <= param_4) &&
                  (param_4 <=
