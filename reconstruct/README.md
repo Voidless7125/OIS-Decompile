@@ -72,7 +72,7 @@ libraries). Reconstructing those would be wasted effort — the real source exis
   `b5d55295025aa4812d26a703da7eb1b46af13c15`; the prebuilt `libcocos2d.lib` is
   what a real build would link.
 - **RakNet** is statically linked. Its source is pinned to **4.081** by the
-  evidence in `docs/M4_RESEARCH.md` (inference: the exact patch is not embedded
+  evidence in `docs/LINK_RESEARCH.md` (inference: the exact patch is not embedded
   in the binaries); the source tree still has to be obtained before a link step
   is possible.
 - **MSVC STL / CRT** come from the toolchain.

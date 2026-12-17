@@ -4,7 +4,7 @@
 This file is the operational handoff: what state the tree is in, what is
 verified, what is *not* done, where the evidence lives, and how to continue.
 `NOTES.md` at the repository root is the append-only engineering log with every
-measurement; `PLAN.md` holds the ground rules; `docs/M4_RESEARCH.md` holds the
+measurement; `PLAN.md` holds the ground rules; `docs/LINK_RESEARCH.md` holds the
 link research (theory only).
 
 ## State at a glance
@@ -17,7 +17,7 @@ link research (theory only).
 | Recovered class layouts | about 233 of the 255 class headers carry a recovered layout or a documented empty/stateless status: 210 have `static_assert(sizeof(...) == N)`, 217 carry `// +0xNNN` comments with dump citations, 21 are recorded as stateless/empty. 22 have neither (see residuals). |
 | Cross-file offset cleanup | done: byte-offset accesses on sized classes were rewritten to named members or to the byte-explicit `(char *)p + 0xNN` form (including global class pointers such as `g_gameData` / `g_gameLogic`) |
 | Placeholders remaining | 7,452 `ghidra::lib::` uses (87 distinct names, 157 files), 1,494 `[pseudo]` locals (173 files), 1,255 `any_singleton()` calls (87 files), 1,298 `Singleton<void>` references, 2,430 `extern` data declarations in `ois_globals.hpp` (2,018 referenced from `src`), 300 free-function prototypes (47 `FUN_*`) |
-| Linked / built? | **No.** No link target exists; nothing has been built, linked or executed. Link research is theory only (`docs/M4_RESEARCH.md`). |
+| Linked / built? | **No.** No link target exists; nothing has been built, linked or executed. Link research is theory only (`docs/LINK_RESEARCH.md`). |
 | Runtime behaviour verified? | **No.** Behavioural validation has not started. |
 
 **"Compiles" is not "understood".** A clean check means the syntax and the
@@ -64,7 +64,7 @@ The work is described below in four phases.
 4. **Link research (theory only).** Identified the statically linked RakNet
    version, recorded the original toolchain and dependencies, listed missing
    link inputs and expected unresolved-external categories. **No MSVC
-   configure, compile or link was attempted.** See `docs/M4_RESEARCH.md`.
+   configure, compile or link was attempted.** See `docs/LINK_RESEARCH.md`.
 
 ## What is done, in more detail
 
@@ -119,7 +119,7 @@ The work is described below in four phases.
 2. **Linking / building.** No link target exists. `CMakeLists.txt` only defines
    an OBJECT `-fsyntax-only` target (clang, 32-bit Linux); the real build is
    MSVC v141 x86 `/MD` against the prebuilt DLL import libraries and the
-   missing dependency artifacts. Read `docs/M4_RESEARCH.md` before starting.
+   missing dependency artifacts. Read `docs/LINK_RESEARCH.md` before starting.
 3. **Runtime validation.** Not started (needs a legally owned game
    installation and an x86 Windows runtime; nothing in the tree has been run).
 4. **Renaming Ghidra symbols.** `FUN_*`, `DAT_*` and parameter names have not
@@ -241,7 +241,7 @@ python3 scripts/compile_check.py --cocos third_party/cocos2d-x reconstruct/src/S
 4. Work through the residuals above (layout of `MenuManager`, `Ship::log`
    receiver, the ~70 empty default constructors, `[pseudo]` locals, missing
    member bodies).
-5. For linking: follow `docs/M4_RESEARCH.md` — MSVC v141 x86 `/MD`, Windows SDK
+5. For linking: follow `docs/LINK_RESEARCH.md` — MSVC v141 x86 `/MD`, Windows SDK
    10.0.17134, cocos2d-x 3.15.1 headers, RakNet 4.081 source, `fmod.lib` +
    headers (FMOD 1.4.1 build 55123), `steam_api.lib` + headers (client only),
    and a link target. Fix layouts/ABI against MSVC before calling it linked.

@@ -401,6 +401,6 @@ python3 scripts/compile_check.py --cocos third_party/cocos2d-x --write-status
 - That placeholders behave like the original code. Every `ghidra::lib::` call,
   `any_singleton()`, `[pseudo]` local and untyped global is an open semantic
   question.
-- That the tree links. For that, read `docs/M4_RESEARCH.md` and expect the
+- That the tree links. For that, read `docs/LINK_RESEARCH.md` and expect the
   placeholder families in `AGENT_HANDOFF.md` to surface as unresolved
   externals first.

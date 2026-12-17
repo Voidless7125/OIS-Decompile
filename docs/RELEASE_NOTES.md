@@ -23,7 +23,7 @@ not been validated against a game install.
   stand-ins** recovered from `ois.pdb` public symbols and call-site
   disassembly, including the by-value `std::string` / class arguments and
   boolean flags that Ghidra had dropped.
-- **Link research** in `docs/M4_RESEARCH.md`: the statically linked RakNet is
+- **Link research** in `docs/LINK_RESEARCH.md`: the statically linked RakNet is
   pinned to **4.081**, the original toolchain is identified, and the missing
   dependency artifacts plus expected unresolved-external categories are
   catalogued. That document is **theory only — no link attempt was made**.
@@ -35,7 +35,7 @@ not been validated against a game install.
 | 1 — Compilable reconstruction | Bootstrapped class declarations and function bodies from the Ghidra export, then lowered Ghidra idioms through the compatibility layer: p-code helpers, stack-slot aliases, SEH/stack-cookie scaffolding, `this+0xNN` offsets, C-style casts, qualified constructor calls → placement `new`, bitfield unions, `undefinedN` locals. | 24/249 TUs clean / 21,278 errors → 88/249 / 3,951 |
 | 2 — Class layouts and cross-file offsets | Recovered member layouts from `Decompile C/` dumps (offsets, `sizeof` from allocation/deallocation sites or stride, named members + pads, `static_assert(sizeof)`, throwaway `offsetof` asserts); rewrote offset accesses to named members; replaced placeholder enums with 4-byte enum types; made remaining byte offsets on sized classes explicit (`(char *)p + 0xNN`) across all files, including global class pointers (`g_gameData`, `g_gameLogic`, …), so a grown `sizeof` no longer rescales offsets. | 93/249 / 3,779 |
 | 3 — Signatures, vtables, templates | Recovered parameter lists and return types from the PDB and disassembly: dropped by-value arguments, bool flags, delimiters, float constants; typed `Singleton<void>::instance` derefs; `std::function` slots as raw `char[0x28]`; stand-ins for erased `std` internals; shared-header signature fixes across all callers. | **249/249 / 0 errors** (full check run twice at completion) |
-| 4 — Link research (theory only) | Identified RakNet 4.081, the MSVC v141 x86 / Windows SDK 10.0.17134 toolchain, dependency versions, missing link inputs and expected unresolved externals. No build or link was attempted. | `docs/M4_RESEARCH.md` |
+| 4 — Link research (theory only) | Identified RakNet 4.081, the MSVC v141 x86 / Windows SDK 10.0.17134 toolchain, dependency versions, missing link inputs and expected unresolved externals. No build or link was attempted. | `docs/LINK_RESEARCH.md` |
 
 ## What "clean" means — and what it does not
 
@@ -89,7 +89,7 @@ python3 scripts/compile_check.py --cocos third_party/cocos2d-x reconstruct/src/S
    headers (`scripts/fetch_cocos2d.sh`), the RakNet 4.081 source tree,
    `fmod.lib` + headers (FMOD **1.4.1 build 55123**), and `steam_api.lib` +
    headers (client only). Check layouts, vtables and CRT/ODR consistency before
-   calling it linked. `docs/M4_RESEARCH.md` has the full prerequisites list
+   calling it linked. `docs/LINK_RESEARCH.md` has the full prerequisites list
    and expected blocker categories (theory only — no link was attempted).
 3. **Behavioural validation.** Test logic paths against a legally owned game
    installation; only rename Ghidra symbols when behaviour is verified.
