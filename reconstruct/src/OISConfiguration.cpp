@@ -19,7 +19,7 @@ void OISConfiguration::configure()
   
   // [cookie] local_8 = ___security_cookie ^ (uint)&stack0xfffffffc;
   this_ = ghidra::any_singleton();
-  ghidra::str::assign((std::string *)this_,"Objects in Space",0x10);
+  ghidra::str::assign(&this_->serverName,"Objects in Space",0x10);
   DAT_0065d764 = (Resolution *)&validResolutions;
   memset(&local_e4,0,0xdc);
   iModeNum = 0;
@@ -767,7 +767,7 @@ LAB_004b1800:
               pNVar17 = *(NetworkServer **)pNVar17;
             }
             ghidra::str::assign
-                      ((std::string *)this_,(char *)pNVar17,*(uint *)(iVar15 + 0x28));
+                      (&this_->serverName,(char *)pNVar17,*(uint *)(iVar15 + 0x28));
           }
           ghidra::any_singleton();
           pcVar19 = "Configuration::servername = \'%s\'";

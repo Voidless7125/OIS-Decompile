@@ -6,6 +6,14 @@
 
 class OISConfiguration {
 public:
+    // Stateless class: all six methods are static (__cdecl in the dump) and all
+    // persistent state lives in the file-scope data symbols declared below.
+    // Decompile C/ois.exe/game/OISConfiguration.c has no `this + 0xNN` accesses,
+    // no constructor/destructor and no operator_new for an OISConfiguration
+    // instance, so there are no instance fields to recover.  The
+    // Singleton<>::getInstance() receiver in configure()/load() is another
+    // singleton (the "servername" config key writes NetworkServer::serverName
+    // at offset +0x00); its offset-0 accesses are rewritten in the .cpp.
     static void configure();
     static void setOptimalResolution();
     static void setRes();

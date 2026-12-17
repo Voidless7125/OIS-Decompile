@@ -28,4 +28,40 @@ public:
     void removeClientInfo(RakNetGUID param_1);
     static void parseRemoteCommand(ClientInfo * param_1, std::string param_2);
     void forceSessionToBegin();
+
+    // Layout: recovered from Decompile C/ois.exe/game/NetworkServer.c and the fully
+    // inlined constructor in Decompile C/ois.exe/game/Singleton.c:98-139
+    // (`operator_new(0x98)` in Singleton<NetworkServer>::getInstance).
+    // sizeof(NetworkServer) == 0x98.  +0x54..+0x8f is the embedded ServerInfoState
+    // (sizeof 0x3c; ServerInfoState.hpp has no layout yet, so its fields are spelled
+    // out here with ServerInfoState-relative offsets in the comments).
+    std::string serverName;                    // +0x000  std::string (size +0x10, cap +0x14); ctor assigns "Objects Server"  [Singleton.c:100-104]
+    float field_0x18;                          // +0x018  init -1.0f; countdown (set to 8.0f, counted down in runLogic)  [Singleton.c:105; NetworkServer.c:3335-3339, :3417]
+    int field_0x1c;                            // +0x01c  state (init 0; runLogic checks ==1 and sets 3)  [Singleton.c:106; NetworkServer.c:3310, :3343]
+    float field_0x20;                          // +0x020  timer accumulator; runLogic adds dt and subtracts 1/12  [Singleton.c:107; NetworkServer.c:3302-3305]
+    int field_0x24;                            // +0x024  init -1; compared against -1 in runLogic/runSyncCheck  [Singleton.c:108; NetworkServer.c:2910, :3584]
+    undefined4 field_0x28;                     // +0x028  init 0; cached into ServerInfoState +0x1c (this+0x70) and compared in runSyncCheck  [Singleton.c:109; NetworkServer.c:2331, :4986-4988]
+    undefined4 field_0x2c;                     // +0x02c  init 0 only  [Singleton.c:110]
+    undefined4 field_0x30;                     // +0x030  init 0 only  [Singleton.c:111]
+    undefined4 field_0x34;                     // +0x034  init 0 only  [Singleton.c:112]
+    undefined4 field_0x38;                     // +0x038  init 0 only  [Singleton.c:113]
+    void * clientsBegin;                       // +0x03c  std::vector<ClientInfo*> begin; iterated in sendSound/sendLog/shipHasConnectedClient  [Singleton.c:114; NetworkServer.c:24, :150]
+    void * clientsEnd;                         // +0x040  std::vector<ClientInfo*> end for +0x3c  [Singleton.c:115; NetworkServer.c:24, :154]
+    void * clientsCap;                         // +0x044  std::vector<ClientInfo*> capacity for +0x3c  [Singleton.c:116; NetworkServer.c:5194]
+    void * shipSyncNodesBegin;                 // +0x048  std::vector<ShipSyncNode*> begin; recheckShipsToSync iterates, startSyncingShip pushes  [Singleton.c:117; NetworkServer.c:572, :1730]
+    void * shipSyncNodesEnd;                   // +0x04c  std::vector<ShipSyncNode*> end for +0x48  [Singleton.c:118; NetworkServer.c:574, :637]
+    void * shipSyncNodesCap;                   // +0x050  std::vector<ShipSyncNode*> capacity for +0x48  [Singleton.c:119]
+    std::string serverInfoName;                // +0x054  embedded ServerInfoState +0x00: std::string (size +0x64, cap +0x68), empty in ctor; filled from serverName  [Singleton.c:121-125; NetworkServer.c:2319-2325]
+    int serverInfoClientCount;                 // +0x06c  embedded ServerInfoState +0x18: cached client count (clientsEnd - clientsBegin) >> 2  [NetworkServer.c:2330, :4979]
+    int serverInfoField_0x1c;                  // +0x070  embedded ServerInfoState +0x1c: cached copy of this+0x28  [NetworkServer.c:2331, :4986-4988]
+    int serverInfoField_0x20;                  // +0x074  embedded ServerInfoState +0x20: cached copy of GameLogic::field_0xa0  [NetworkServer.c:4991-4995]
+    void * serverInfoVec1Begin;                // +0x078  embedded ServerInfoState +0x24: std::vector begin (copied to NetworkData in runSyncCheck)  [NetworkServer.c:2375-2383, :3067, :5009]
+    void * serverInfoVec1End;                  // +0x07c  embedded ServerInfoState +0x28: std::vector end for +0x78  [NetworkServer.c:2375-2383]
+    void * serverInfoVec1Cap;                  // +0x080  embedded ServerInfoState +0x2c: std::vector capacity for +0x78  [NetworkServer.c:2376]
+    void * serverInfoVec2Begin;                // +0x084  embedded ServerInfoState +0x30: std::vector begin (second vector, copied to NetworkData)  [NetworkServer.c:2480-2487, :3069, :5002]
+    void * serverInfoVec2End;                  // +0x088  embedded ServerInfoState +0x34: std::vector end for +0x84  [NetworkServer.c:2480-2487]
+    void * serverInfoVec2Cap;                  // +0x08c  embedded ServerInfoState +0x38: std::vector capacity for +0x84  [NetworkServer.c:2481]
+    RakPeer * rakPeer;                         // +0x090  RakPeer allocated in ctor (operator_new(0x5e0)); all sends go through its vtable  [Singleton.c:129-137; NetworkServer.c:2911]
+    undefined4 field_0x94;                     // +0x094  init 0 only  [Singleton.c:138]
 };
+static_assert(sizeof(NetworkServer) == 0x98, "sizeof(NetworkServer)");
