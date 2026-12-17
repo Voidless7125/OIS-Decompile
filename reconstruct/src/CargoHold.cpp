@@ -266,8 +266,8 @@ std::string * CargoHold::describeCargo(bool param_1)
     pCVar7 = pCVar7 + 4;
   } while (iVar3 < 0xe);
   uVar10 = 0;
-  puVar9 = *(undefined4 **)(g_gameData + 0x84);
-  uVar12 = *(int *)(g_gameData + 0x88) - (int)puVar9 >> 2;
+  puVar9 = *(undefined4 **)((char *)g_gameData + 0x84);
+  uVar12 = *(int *)((char *)g_gameData + 0x88) - (int)puVar9 >> 2;
   if (uVar12 != 0) {
     do {
       piVar4 = (int *)*puVar9;
@@ -306,8 +306,8 @@ bool CargoHold::addToHold(int param_1, int param_2, int param_3)
   int *local_c;
   
   uVar7 = 0;
-  puVar5 = *(undefined4 **)(g_gameData + 0x84);
-  uVar3 = *(int *)(g_gameData + 0x88) - (int)puVar5 >> 2;
+  puVar5 = *(undefined4 **)((char *)g_gameData + 0x84);
+  uVar3 = *(int *)((char *)g_gameData + 0x88) - (int)puVar5 >> 2;
   if (uVar3 != 0) {
     do {
       local_c = (int *)*puVar5;
@@ -364,8 +364,8 @@ void CargoHold::removeFromHold(int param_1, int param_2, int param_3)
   uint uVar5;
   
   uVar4 = 0;
-  puVar3 = *(undefined4 **)(g_gameData + 0x84);
-  uVar5 = *(int *)(g_gameData + 0x88) - (int)puVar3 >> 2;
+  puVar3 = *(undefined4 **)((char *)g_gameData + 0x84);
+  uVar5 = *(int *)((char *)g_gameData + 0x88) - (int)puVar3 >> 2;
   pCVar1 = this;
   if (uVar5 != 0) {
     do {
@@ -642,8 +642,8 @@ int CargoHold::totalBaseValue()
          (iVar1 = *(int *)pCVar5, iVar1 != 0)))) &&
        ((*(int *)(iVar1 + 4) != -1 && (*(int *)(iVar1 + 8) != 0)))) {
       uVar6 = 0;
-      puVar3 = *(undefined4 **)(g_gameData + 0x84);
-      uVar7 = *(int *)(g_gameData + 0x88) - (int)puVar3 >> 2;
+      puVar3 = *(undefined4 **)((char *)g_gameData + 0x84);
+      uVar7 = *(int *)((char *)g_gameData + 0x88) - (int)puVar3 >> 2;
       if (uVar7 != 0) {
         do {
           piVar4 = (int *)*puVar3;
@@ -722,8 +722,8 @@ int CargoHold::amountHeld(GoodContainmentOption param_1)
         ((param_1 == 0 || ((param_1 - 1 < 3 && (*(char *)(iVar1 + param_1) != '\0')))))) &&
        (-1 < *(int *)(iVar1 + 4))) {
       uVar5 = 0;
-      puVar3 = *(undefined4 **)(g_gameData + 0x84);
-      uVar7 = *(int *)(g_gameData + 0x88) - (int)puVar3 >> 2;
+      puVar3 = *(undefined4 **)((char *)g_gameData + 0x84);
+      uVar7 = *(int *)((char *)g_gameData + 0x88) - (int)puVar3 >> 2;
       if (uVar7 != 0) {
         do {
           piVar4 = (int *)*puVar3;
@@ -777,8 +777,8 @@ void CargoHold::addComponent(ShipComponent * param_1)
   local_38 = param_1;
   local_34 = this;
   if ((((float)*(int *)(*(int *)(param_1 + 4) + 0x10) <= *(float *)param_1) &&
-      (*(int *)(g_gameData + 0xd0) != 0)) &&
-     (this == *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8))) {
+      (*(int *)((char *)g_gameData + 0xd0) != 0)) &&
+     (this == *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8))) {
     uStack_60 = 0x507c77;
     strUsingArgs((char *)local_30);
     // [seh] local_8 = 0;
