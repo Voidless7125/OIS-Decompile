@@ -86,7 +86,7 @@ void UI_Checkbox::render()
   new (local_20) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar1 + 0xac))();
   this->lastEnabled = ((char *)this)[0x27c];
-  this->lastValue = *(*(UI_Checkbox **)&this->boundValue);
+  this->lastValue = *(undefined1 *)this->boundValue;
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;
   return;
@@ -97,7 +97,7 @@ void UI_Checkbox::render()
 void UI_Checkbox::specialDataCheckFunction(float param_1)
 
 {
-  if ((((char *)this)[0x27c] != this->lastEnabled) || (this->lastValue != *(*(UI_Checkbox **)&this->boundValue))) {
+  if ((((char *)this)[0x27c] != this->lastEnabled) || (this->lastValue != *(undefined1 *)this->boundValue)) {
     (**(code **)(*(int *)this + 0x294))();
   }
   return;
