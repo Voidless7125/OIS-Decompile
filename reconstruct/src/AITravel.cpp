@@ -75,7 +75,7 @@ void AITravel::runLogic(float param_1)
     if (*(int *)(pSVar8 + 0xd4) == 1) {
       iVar6 = *(int *)(pSVar8 + 0x1c8) - *(int *)(pSVar8 + 0x1c4) >> 5;
       if ((iVar6 != 0) && (iVar6 * 0x20 + -0x20 + *(int *)(pSVar8 + 0x1c4) != 0)) {
-        pAVar11 = this + 0x38;
+        pAVar11 = (AITravel *)((char *)&this->destination);
         local_40 = 0x501f74;
         pWVar7 = (pSVar8)->getFinalWaypoint();
         local_40 = 0x501f7d;
@@ -116,10 +116,10 @@ void AITravel::runLogic(float param_1)
     (*(Ship **)((char *)this + 0x24))->travelTo(*(NavPoint **)(*(int *)(*(Ship **)((char *)this + 0x24) + 0x44) + 0x34));
     iVar6 = *(int *)((char *)this + 0x24);
     dVar1 = *(double *)(iVar6 + 0x30);
-    *(float *)((char *)this + 0x30) = (float)*(double *)(iVar6 + 0x28);
-    *(float *)((char *)this + 0x34) = (float)dVar1;
+    (*(float *)&this->transitStart) = (float)*(double *)(iVar6 + 0x28);
+    (*(float *)((char *)&this->transitStart + 0x4)) = (float)dVar1;
     iVar6 = *(int *)(*(int *)(iVar6 + 0x44) + 0x34);
-    *(undefined4 *)((char *)this + 0x38) = *(undefined4 *)(iVar6 + 8);
+    (*(undefined4 *)&this->destination) = *(undefined4 *)(iVar6 + 8);
     fVar9 = *(float *)(iVar6 + 0xc);
   }
   else {
@@ -175,12 +175,12 @@ void AITravel::runLogic(float param_1)
       pSVar8 = *(Ship **)((char *)this + 0x24);
     }
     dVar1 = *(double *)(pSVar8 + 0x30);
-    *(float *)((char *)this + 0x30) = (float)*(double *)(pSVar8 + 0x28);
-    *(float *)((char *)this + 0x34) = (float)dVar1;
+    (*(float *)&this->transitStart) = (float)*(double *)(pSVar8 + 0x28);
+    (*(float *)((char *)&this->transitStart + 0x4)) = (float)dVar1;
     fVar9 = (float)*(double *)(*(int *)(*(int *)(pSVar8 + 0x44) + 0x10) + 0x28);
-    *(float *)((char *)this + 0x38) = (float)*(double *)(*(int *)(*(int *)(pSVar8 + 0x44) + 0x10) + 0x20);
+    (*(float *)&this->destination) = (float)*(double *)(*(int *)(*(int *)(pSVar8 + 0x44) + 0x10) + 0x20);
   }
-  *(float *)((char *)this + 0x3c) = fVar9;
+  (*(float *)((char *)&this->destination + 0x4)) = fVar9;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -202,9 +202,9 @@ AITravel::AITravel(Ship * param_1)
   ghidra::str::assign(local_28,"Travel",6);
   new ((void *)((AIDesire *)this)) AIDesire(0);
   // [vtable] *(undefined ***)this = vftable;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0;
+  (*(undefined4 *)&this->transitStart) = 0;
+  (*(undefined4 *)((char *)&this->transitStart + 0x4)) = 0;
+  (*(undefined4 *)&this->destination) = 0;
+  (*(undefined4 *)((char *)&this->destination + 0x4)) = 0;
   return;
 }
