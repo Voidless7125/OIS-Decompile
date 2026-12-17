@@ -7,4 +7,20 @@
 class ServerShipState {
 public:
     ~ServerShipState();
+
+    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ServerShipState.c
+    // (dtor :6-79) plus NetworkData.c:3301 `operator_delete(this_01,(nothrow_t *)0x68)`,
+    // operator_new(0x68) at NetworkData.c:3347 / ServerInfoState.c:281, fills at
+    // ServerInfoState.c:281-345 & NetworkData.c:3338-3390, sends at NetworkData.c:840-870.
+    // sizeof == 0x68, no base.  Four std::strings +0x00/+0x18/+0x30/+0x48 then two ints.
+    // Scan table: .agent/servershipstate_offsets.md.
+    std::string shipName;                      // +0x000  std::string; ctor SSO-empty (size +0x10, cap +0x14); from Ship+0x04 name and packet string  [NetworkData.c:3348-3360, :366-374; ServerInfoState.c:281-296]
+    std::string rego;                          // +0x018  std::string; from Ship+0x1c (rego) and packet string  [NetworkData.c:3348, :3384-3387; ServerInfoState.c:281-302]
+    std::string shipClass;                     // +0x030  std::string; from Ship+0x34 (class name) and packet string  [NetworkData.c:3349, :3391-3396; ServerInfoState.c:281-305]
+    std::string modules;                       // +0x048  std::string; built module list text or empty; from packet string  [NetworkData.c:3351-3352, :3397-3404; ServerInfoState.c:281-345]
+    int moduleCount;                           // +0x060  int module slot count = (Ship+0xf0 - Ship+0xec)/0x18; packet word +0x22c  [NetworkData.c:3380, :3419-3422; ServerInfoState.c:343]
+    int field_0x64;                            // +0x064  int mirror of Ship+0xd4; packet word +0x230  [NetworkData.c:3378, :3415-3418; ServerInfoState.c:297-299]
 };
+
+static_assert(sizeof(ServerShipState) == 0x68,
+              "ServerShipState layout - see .agent/servershipstate_layout.py");
