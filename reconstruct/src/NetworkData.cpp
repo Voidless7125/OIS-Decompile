@@ -161,13 +161,13 @@ void NetworkData::sendSync(RakNetGUID param_1, SyncNode * param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if (*(int *)(param_2 + 4) == 3) {
+  if (*(int *)((char *)param_2 + 4) == 3) {
     local_2f = 0;
     local_2b = 0xf;
     local_3f[0] = (void *)((uint)local_3f[0] & 0xffffff00);
     // [seh] local_8 = 0;
     local_43 = *(undefined4 *)param_2;
-    ppvVar3 = *(void ***)(param_2 + 8);
+    ppvVar3 = *(void ***)((char *)param_2 + 8);
     local_44 = 0x8f;
     if (local_3f != ppvVar3) {
       ppvVar6 = ppvVar3;
@@ -186,7 +186,7 @@ void NetworkData::sendSync(RakNetGUID param_1, SyncNode * param_2)
     local_24._12_4_ = param_1._12_4_;
     ghidra::any_singleton();
     pNVar5 = ghidra::any_singleton();
-    piVar4 = *(int **)(pNVar5 + 0x90);
+    piVar4 = *(int **)((char *)pNVar5 + 0x90);
     RakNet::AddressOrGUID::AddressOrGUID(&AStack_8c,&local_24);
     (**(code **)(*piVar4 + 0x50))(&local_44,0x1d,1,3,0);
     if (0xf < local_2b) {
@@ -206,28 +206,28 @@ void NetworkData::sendSync(RakNetGUID param_1, SyncNode * param_2)
   else {
     local_24.g._0_4_ = CONCAT31((int3)*(undefined4 *)param_2,0x8e);
     local_24.g._4_1_ = (undefined1)((uint)*(undefined4 *)param_2 >> 0x18);
-    switch(*(int *)(param_2 + 4)) {
+    switch(*(int *)((char *)param_2 + 4)) {
     case 0:
-      uVar1 = **(undefined4 **)(param_2 + 8);
+      uVar1 = **(undefined4 **)((char *)param_2 + 8);
       local_24.g._5_1_ = (undefined1)uVar1;
       local_24.g._6_2_ = (undefined2)((uint)uVar1 >> 8);
       local_24.systemIndex._0_1_ = (undefined1)((uint)uVar1 >> 0x18);
       break;
     case 1:
-      uVar1 = **(undefined4 **)(param_2 + 8);
+      uVar1 = **(undefined4 **)((char *)param_2 + 8);
       local_24.g._5_1_ = (undefined1)uVar1;
       local_24.g._6_2_ = (undefined2)((uint)uVar1 >> 8);
       local_24.systemIndex._0_1_ = (undefined1)((uint)uVar1 >> 0x18);
       break;
     case 2:
-      uVar2 = **(undefined8 **)(param_2 + 8);
+      uVar2 = **(undefined8 **)((char *)param_2 + 8);
       local_24.g._5_1_ = (undefined1)uVar2;
       local_24.g._6_2_ = (undefined2)((ulonglong)uVar2 >> 8);
       local_24._8_4_ = SUB84((ulonglong)uVar2 >> 0x18,0);
       local_24._12_1_ = SUB81((ulonglong)uVar2 >> 0x38,0);
       break;
     case 4:
-      local_24.g._5_1_ = **(undefined1 **)(param_2 + 8);
+      local_24.g._5_1_ = **(undefined1 **)((char *)param_2 + 8);
     }
     local_54.g._0_4_ = (undefined4)param_1.g;
     local_54.g._4_4_ = param_1.g._4_4_;
@@ -236,7 +236,7 @@ void NetworkData::sendSync(RakNetGUID param_1, SyncNode * param_2)
     local_54._12_4_ = param_1._12_4_;
     ghidra::any_singleton();
     pNVar5 = ghidra::any_singleton();
-    piVar4 = *(int **)(pNVar5 + 0x90);
+    piVar4 = *(int **)((char *)pNVar5 + 0x90);
     RakNet::AddressOrGUID::AddressOrGUID(&AStack_8c,&local_54);
     (**(code **)(*piVar4 + 0x50))(&local_24,0xd,1,3,0);
   }
@@ -296,7 +296,7 @@ void NetworkData::sendSetModuleBasicSettings(RakNetGUID param_1, int param_2, in
   pNVar1 = ghidra::any_singleton();
   uStack_48 = 0;
   uStack_4c = 0;
-  piVar2 = *(int **)(pNVar1 + 0x90);
+  piVar2 = *(int **)((char *)pNVar1 + 0x90);
   RakNet::AddressOrGUID::AddressOrGUID(&AStack_74,&local_38);
   (**(code **)(*piVar2 + 0x50))(&local_28,0x1d,1,3,0);
   uVar5 = 0;
@@ -306,10 +306,10 @@ void NetworkData::sendSetModuleBasicSettings(RakNetGUID param_1, int param_2, in
   local_38._10_2_ = param_1._10_2_;
   local_38._12_4_ = param_1._12_4_;
   pNVar1 = ghidra::any_singleton();
-  uVar4 = *(int *)(pNVar1 + 0x40) - *(int *)(pNVar1 + 0x3c) >> 2;
+  uVar4 = *(int *)((char *)pNVar1 + 0x40) - *(int *)((char *)pNVar1 + 0x3c) >> 2;
   if (uVar4 != 0) {
     do {
-      piVar2 = *(int **)(*(int *)(pNVar1 + 0x3c) + uVar5 * 4);
+      piVar2 = *(int **)(*(int *)((char *)pNVar1 + 0x3c) + uVar5 * 4);
       if ((*piVar2 == (int)local_38.g) && (piVar2[1] == local_38.g._4_4_)) goto LAB_0041ce16;
       uVar5 = uVar5 + 1;
     } while (uVar5 < uVar4);
@@ -390,7 +390,7 @@ void NetworkData::sendSetModuleDetails(RakNetGUID param_1, int param_2, int para
   pNVar1 = ghidra::any_singleton();
   uStack_54 = 0;
   uStack_58 = 0;
-  piVar2 = *(int **)(pNVar1 + 0x90);
+  piVar2 = *(int **)((char *)pNVar1 + 0x90);
   RakNet::AddressOrGUID::AddressOrGUID(&AStack_80,&local_44);
   (**(code **)(*piVar2 + 0x50))(&local_34,0x29,1,3,0);
   uVar5 = 0;
@@ -400,10 +400,10 @@ void NetworkData::sendSetModuleDetails(RakNetGUID param_1, int param_2, int para
   local_44._10_2_ = param_1._10_2_;
   local_44._12_4_ = param_1._12_4_;
   pNVar1 = ghidra::any_singleton();
-  uVar4 = *(int *)(pNVar1 + 0x40) - *(int *)(pNVar1 + 0x3c) >> 2;
+  uVar4 = *(int *)((char *)pNVar1 + 0x40) - *(int *)((char *)pNVar1 + 0x3c) >> 2;
   if (uVar4 != 0) {
     do {
-      piVar2 = *(int **)(*(int *)(pNVar1 + 0x3c) + uVar5 * 4);
+      piVar2 = *(int **)(*(int *)((char *)pNVar1 + 0x3c) + uVar5 * 4);
       if ((*piVar2 == (int)local_44.g) && (piVar2[1] == local_44.g._4_4_)) goto LAB_0041cf56;
       uVar5 = uVar5 + 1;
     } while (uVar5 < uVar4);
@@ -474,7 +474,7 @@ void NetworkData::sendSetComponent(RakNetGUID param_1, ShipModule * param_2, int
   pNVar2 = ghidra::any_singleton();
   uStack_48 = 0;
   uStack_4c = 0;
-  piVar3 = *(int **)(pNVar2 + 0x90);
+  piVar3 = *(int **)((char *)pNVar2 + 0x90);
   RakNet::AddressOrGUID::AddressOrGUID(&AStack_74,&local_38);
   (**(code **)(*piVar3 + 0x50))(&local_20,0x15,1,3,0);
   uVar7 = 0;
@@ -484,8 +484,8 @@ void NetworkData::sendSetComponent(RakNetGUID param_1, ShipModule * param_2, int
   local_38._10_2_ = param_1._10_2_;
   local_38._12_4_ = param_1._12_4_;
   pNVar2 = ghidra::any_singleton();
-  local_24 = *(int *)(pNVar2 + 0x3c);
-  uVar5 = *(int *)(pNVar2 + 0x40) - local_24 >> 2;
+  local_24 = *(int *)((char *)pNVar2 + 0x3c);
+  uVar5 = *(int *)((char *)pNVar2 + 0x40) - local_24 >> 2;
   if (uVar5 != 0) {
     do {
       piVar3 = *(int **)(local_24 + uVar7 * 4);
@@ -558,7 +558,7 @@ void NetworkData::sendSetAddon(RakNetGUID param_1, ShipModule * param_2, int par
   pNVar3 = ghidra::any_singleton();
   uStack_38 = 0;
   uStack_3c = 0;
-  piVar2 = *(int **)(pNVar3 + 0x90);
+  piVar2 = *(int **)((char *)pNVar3 + 0x90);
   RakNet::AddressOrGUID::AddressOrGUID(&AStack_64,&local_30);
   (**(code **)(*piVar2 + 0x50))(&local_20,0x15,1,3,0);
   // [cookie] __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
@@ -594,21 +594,21 @@ void NetworkData::sendUpdateSensorDataBasic(RakNetGUID param_1, SensorData * par
   RakNetGUID local_14;
   
   local_58 = 0x94;
-  local_4f = *(undefined4 *)(param_2 + 0x10);
-  uStack_4b = *(undefined4 *)(param_2 + 0x14);
-  uStack_47 = *(undefined4 *)(param_2 + 0x18);
-  uStack_43 = *(undefined4 *)(param_2 + 0x1c);
+  local_4f = *(undefined4 *)((char *)param_2 + 0x10);
+  uStack_4b = *(undefined4 *)((char *)param_2 + 0x14);
+  uStack_47 = *(undefined4 *)((char *)param_2 + 0x18);
+  uStack_43 = *(undefined4 *)((char *)param_2 + 0x1c);
   local_57 = *(undefined4 *)param_2;
-  local_3b = *(undefined4 *)(param_2 + 0x30);
-  local_3f = *(undefined4 *)(param_2 + 0x118);
-  local_1f = *(undefined4 *)(param_2 + 0x104);
-  local_37 = *(undefined4 *)(param_2 + 0x34);
-  uStack_33 = *(undefined4 *)(param_2 + 0x38);
-  uStack_2f = *(undefined4 *)(param_2 + 0x3c);
-  uStack_2b = *(undefined4 *)(param_2 + 0x40);
-  local_1b = *(undefined4 *)(param_2 + 0x108);
-  local_23 = *(undefined4 *)(param_2 + 0x114);
-  local_27 = *(undefined4 *)(param_2 + 0x128);
+  local_3b = *(undefined4 *)((char *)param_2 + 0x30);
+  local_3f = *(undefined4 *)((char *)param_2 + 0x118);
+  local_1f = *(undefined4 *)((char *)param_2 + 0x104);
+  local_37 = *(undefined4 *)((char *)param_2 + 0x34);
+  uStack_33 = *(undefined4 *)((char *)param_2 + 0x38);
+  uStack_2f = *(undefined4 *)((char *)param_2 + 0x3c);
+  uStack_2b = *(undefined4 *)((char *)param_2 + 0x40);
+  local_1b = *(undefined4 *)((char *)param_2 + 0x108);
+  local_23 = *(undefined4 *)((char *)param_2 + 0x114);
+  local_27 = *(undefined4 *)((char *)param_2 + 0x128);
   local_14.g._0_4_ = (undefined4)param_1.g;
   local_14.g._4_4_ = param_1.g._4_4_;
   local_14.systemIndex = param_1.systemIndex;
@@ -620,7 +620,7 @@ void NetworkData::sendUpdateSensorDataBasic(RakNetGUID param_1, SensorData * par
   pNVar2 = ghidra::any_singleton();
   uStack_60 = 0;
   uStack_64 = 0;
-  piVar1 = *(int **)(pNVar2 + 0x90);
+  piVar1 = *(int **)((char *)pNVar2 + 0x90);
   RakNet::AddressOrGUID::AddressOrGUID(&AStack_8c,&local_14);
   (**(code **)(*piVar1 + 0x50))(&local_58,0x41,1,3,0);
   return;
@@ -672,36 +672,36 @@ void NetworkData::sendUpdateSensorDataAdvanced(RakNetGUID param_1, SensorData * 
   local_b7 = *(undefined4 *)param_2;
   uStack_100._0_1_ = (<>)0x7;
   uStack_100._1_3_ = 0x41d7;
-  ghidra::str::ctor(abStack_f8,(std::string *)(param_2 + 0x48));
+  ghidra::str::ctor(abStack_f8,(std::string *)((char *)param_2 + 0x48));
   safeStrCpy(nullptr, *(std::string *)(abStack_f8), 0);
   uStack_100._0_1_ = (<>)0x20;
   uStack_100._1_3_ = 0x41d7;
-  ghidra::str::ctor(abStack_f8,(std::string *)(param_2 + 0x60));
+  ghidra::str::ctor(abStack_f8,(std::string *)((char *)param_2 + 0x60));
   safeStrCpy(nullptr, *(std::string *)(abStack_f8), 0);
   uStack_100._0_1_ = (<>)0x3c;
   uStack_100._1_3_ = 0x41d7;
-  ghidra::str::ctor(abStack_f8,(std::string *)(param_2 + 0x90));
+  ghidra::str::ctor(abStack_f8,(std::string *)((char *)param_2 + 0x90));
   safeStrCpy(nullptr, *(std::string *)(abStack_f8), 0);
-  local_53 = *(undefined4 *)(param_2 + 0xe0);
-  local_4f = *(undefined4 *)(param_2 + 0xe4);
-  local_4b = *(undefined4 *)(param_2 + 0xe8);
-  local_37 = param_2[0x10c];
-  local_36 = param_2[0x10f];
-  local_35 = param_2[0x10d];
-  local_47 = *(undefined4 *)(param_2 + 0x20);
-  uStack_43 = *(undefined4 *)(param_2 + 0x24);
-  uStack_3f = *(undefined4 *)(param_2 + 0x28);
-  uStack_3b = *(undefined4 *)(param_2 + 0x2c);
-  local_34 = param_2[0x10e];
-  local_32 = param_2[0x112];
-  local_33 = param_2[0x110];
-  local_31 = param_2[0x111];
-  local_2c = *(undefined4 *)(param_2 + 0x11c);
-  local_24 = *(undefined4 *)(param_2 + 0xd8);
-  local_20 = *(undefined4 *)(param_2 + 300);
-  local_28 = *(undefined4 *)(param_2 + 0xdc);
-  local_2d = param_2[0x45];
-  local_b3 = *(undefined4 *)(param_2 + 0x124);
+  local_53 = *(undefined4 *)((char *)param_2 + 0xe0);
+  local_4f = *(undefined4 *)((char *)param_2 + 0xe4);
+  local_4b = *(undefined4 *)((char *)param_2 + 0xe8);
+  local_37 = *(SensorData *)((char *)param_2 + 0x10c);
+  local_36 = *(SensorData *)((char *)param_2 + 0x10f);
+  local_35 = *(SensorData *)((char *)param_2 + 0x10d);
+  local_47 = *(undefined4 *)((char *)param_2 + 0x20);
+  uStack_43 = *(undefined4 *)((char *)param_2 + 0x24);
+  uStack_3f = *(undefined4 *)((char *)param_2 + 0x28);
+  uStack_3b = *(undefined4 *)((char *)param_2 + 0x2c);
+  local_34 = *(SensorData *)((char *)param_2 + 0x10e);
+  local_32 = *(SensorData *)((char *)param_2 + 0x112);
+  local_33 = *(SensorData *)((char *)param_2 + 0x110);
+  local_31 = *(SensorData *)((char *)param_2 + 0x111);
+  local_2c = *(undefined4 *)((char *)param_2 + 0x11c);
+  local_24 = *(undefined4 *)((char *)param_2 + 0xd8);
+  local_20 = *(undefined4 *)((char *)param_2 + 300);
+  local_28 = *(undefined4 *)((char *)param_2 + 0xdc);
+  local_2d = *(SensorData *)((char *)param_2 + 0x45);
+  local_b3 = *(undefined4 *)((char *)param_2 + 0x124);
   if (OISConfiguration::multiDebug != false) {
     uStack_f4 = 0x41d84f;
     debugPrint("NETWORK","Packed Advanced: %d/ %s");
@@ -716,7 +716,7 @@ void NetworkData::sendUpdateSensorDataAdvanced(RakNetGUID param_1, SensorData * 
   local_d0._12_4_ = param_1._12_4_;
   ghidra::any_singleton();
   pNVar2 = ghidra::any_singleton();
-  piVar1 = *(int **)(pNVar2 + 0x90);
+  piVar1 = *(int **)((char *)pNVar2 + 0x90);
   uStack_118 = 0x41d8a0;
   RakNet::AddressOrGUID::AddressOrGUID((AddressOrGUID *)&stack0xfffffef0,&local_d0);
   uStack_118 = 3;
@@ -759,7 +759,7 @@ void NetworkData::sendUpdateSensorWaveform(RakNetGUID param_1, SensorData * para
   local_14b[6] = 0;
   local_14b[7] = 0;
   local_153 = *(undefined4 *)param_2;
-  uVar5 = *(int *)(param_2 + 0xf0) - *(int *)(param_2 + 0xec) >> 3;
+  uVar5 = *(int *)((char *)param_2 + 0xf0) - *(int *)((char *)param_2 + 0xec) >> 3;
   local_14b[8] = 0;
   local_14b[9] = 0;
   local_14b[10] = 0;
@@ -835,18 +835,18 @@ void NetworkData::sendUpdateSensorWaveform(RakNetGUID param_1, SensorData * para
   if (uVar5 != 0) {
     do {
       if (0x13 < (int)uVar4) break;
-      iVar1 = *(int *)(param_2 + 0xec);
+      iVar1 = *(int *)((char *)param_2 + 0xec);
       local_14b[uVar4] = *(undefined4 *)(iVar1 + 4 + uVar4 * 8);
       local_14b[uVar4 + 0x14] = *(undefined4 *)(iVar1 + uVar4 * 8);
       uVar4 = uVar4 + 1;
     } while (uVar4 < uVar5);
   }
   uVar4 = 0;
-  uVar5 = *(int *)(param_2 + 0xfc) - *(int *)(param_2 + 0xf8) >> 3;
+  uVar5 = *(int *)((char *)param_2 + 0xfc) - *(int *)((char *)param_2 + 0xf8) >> 3;
   if (uVar5 != 0) {
     do {
       if (0x13 < (int)uVar4) break;
-      iVar1 = *(int *)(param_2 + 0xf8);
+      iVar1 = *(int *)((char *)param_2 + 0xf8);
       local_14b[uVar4 + 0x28] = *(undefined4 *)(iVar1 + 4 + uVar4 * 8);
       local_14b[uVar4 + 0x3c] = *(undefined4 *)(iVar1 + uVar4 * 8);
       uVar4 = uVar4 + 1;
@@ -863,7 +863,7 @@ void NetworkData::sendUpdateSensorWaveform(RakNetGUID param_1, SensorData * para
   pNVar3 = ghidra::any_singleton();
   uStack_170 = 0;
   uStack_174 = 0;
-  piVar2 = *(int **)(pNVar3 + 0x90);
+  piVar2 = *(int **)((char *)pNVar3 + 0x90);
   RakNet::AddressOrGUID::AddressOrGUID(&AStack_19c,&local_164);
   (**(code **)(*piVar2 + 0x50))(&local_154,0x149,1,3,0);
   // [cookie] __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
@@ -900,18 +900,18 @@ void NetworkData::sendLog(RakNetGUID param_1, LogLine * param_2)
   
   // [cookie] local_14 = ___security_cookie ^ (uint)auStack_118;
   local_100 = 0x98;
-  local_1f = *(undefined4 *)(param_2 + 0x30);
-  pbVar3 = (std::string *)(param_2 + 0x18);
+  local_1f = *(undefined4 *)((char *)param_2 + 0x30);
+  pbVar3 = (std::string *)((char *)param_2 + 0x18);
   uStack_140._0_1_ = (<>)0x7c;
   uStack_140._1_3_ = 0x41da;
   ghidra::str::ctor(abStack_138,pbVar3);
   safeStrCpy(nullptr, *(std::string *)(abStack_138), 0);
   local_ff = *(undefined4 *)param_2;
-  local_fb = *(undefined4 *)(param_2 + 4);
-  local_f7 = *(undefined4 *)(param_2 + 8);
-  local_f3 = *(undefined4 *)(param_2 + 0xc);
-  local_ef = *(undefined4 *)(param_2 + 0x10);
-  local_eb = *(undefined4 *)(param_2 + 0x14);
+  local_fb = *(undefined4 *)((char *)param_2 + 4);
+  local_f7 = *(undefined4 *)((char *)param_2 + 8);
+  local_f3 = *(undefined4 *)((char *)param_2 + 0xc);
+  local_ef = *(undefined4 *)((char *)param_2 + 0x10);
+  local_eb = *(undefined4 *)((char *)param_2 + 0x14);
   local_110.g._0_4_ = (undefined4)param_1.g;
   local_110.g._4_4_ = param_1.g._4_4_;
   local_110.systemIndex = param_1.systemIndex;
@@ -923,14 +923,14 @@ void NetworkData::sendLog(RakNetGUID param_1, LogLine * param_2)
   pNVar2 = ghidra::any_singleton();
   uStack_124 = 0;
   uStack_128 = 0;
-  piVar1 = *(int **)(pNVar2 + 0x90);
+  piVar1 = *(int **)((char *)pNVar2 + 0x90);
   uStack_158 = 0x41dae2;
   RakNet::AddressOrGUID::AddressOrGUID((AddressOrGUID *)&stack0xfffffeb0,&local_110);
   uStack_158 = 3;
   uStack_15c = 1;
   (**(code **)(*piVar1 + 0x50))(&local_100,0xe5);
   if (OISConfiguration::multiDebug != false) {
-    if (0xf < *(uint *)(param_2 + 0x2c)) {
+    if (0xf < *(uint *)((char *)param_2 + 0x2c)) {
       pbVar3 = *(std::string **)pbVar3;
     }
     debugPrint("NETWORK","Sent message \'%s\' to client",pbVar3);
@@ -1042,7 +1042,7 @@ void NetworkData::sendPresentationCommand(RakNetGUID param_1, int param_2, float
   pNVar2 = ghidra::any_singleton();
   uStack_54 = 0;
   uStack_58 = 0;
-  piVar1 = *(int **)(pNVar2 + 0x90);
+  piVar1 = *(int **)((char *)pNVar2 + 0x90);
   fStack_88 = 6.048486e-39;
   RakNet::AddressOrGUID::AddressOrGUID(&AStack_80,&local_40);
   fStack_88 = 4.2039e-45;
@@ -1147,22 +1147,22 @@ void NetworkData::sendChatLineFromServer(std::string hg_pdb_p0, std::string hg_p
   safeStrCpy(nullptr, *(std::string *)(local_ec), 0);
   uVar6 = 0;
   pNVar3 = ghidra::any_singleton();
-  if (*(int *)(pNVar3 + 0x40) - *(int *)(pNVar3 + 0x3c) >> 2 != 0) {
+  if (*(int *)((char *)pNVar3 + 0x40) - *(int *)((char *)pNVar3 + 0x3c) >> 2 != 0) {
     do {
       pNVar3 = ghidra::any_singleton();
-      puVar1 = *(undefined4 **)(*(int *)(pNVar3 + 0x3c) + uVar6 * 4);
+      puVar1 = *(undefined4 **)(*(int *)((char *)pNVar3 + 0x3c) + uVar6 * 4);
       local_c8.g._0_4_ = *puVar1;
       local_c8.g._4_4_ = puVar1[1];
       local_c8._8_4_ = puVar1[2];
       local_c8._12_4_ = puVar1[3];
       ghidra::any_singleton();
       pNVar3 = ghidra::any_singleton();
-      piVar2 = *(int **)(pNVar3 + 0x90);
+      piVar2 = *(int **)((char *)pNVar3 + 0x90);
       RakNet::AddressOrGUID::AddressOrGUID((AddressOrGUID *)&stack0xfffffefc,&local_c8);
       (**(code **)(*piVar2 + 0x50))(local_b4,0x9f,1,3,0);
       uVar6 = uVar6 + 1;
       pNVar3 = ghidra::any_singleton();
-    } while (uVar6 < (uint)(*(int *)(pNVar3 + 0x40) - *(int *)(pNVar3 + 0x3c) >> 2));
+    } while (uVar6 < (uint)(*(int *)((char *)pNVar3 + 0x40) - *(int *)((char *)pNVar3 + 0x3c) >> 2));
   }
   if (OISConfiguration::multiDebug != false) {
     uStack_e4._0_2_ = 0xdf40;
@@ -1254,7 +1254,7 @@ void NetworkData::sendMessageToClient(ClientInfo * hg_pdb_p0, std::string hg_pdb
   pNVar1 = ghidra::any_singleton();
   local_d8 = 0;
   local_dc = 0;
-  piVar3 = *(int **)(pNVar1 + 0x90);
+  piVar3 = *(int **)((char *)pNVar1 + 0x90);
   RakNet::AddressOrGUID::AddressOrGUID((AddressOrGUID *)&stack0xfffffefc,&local_c8);
   (**(code **)(*piVar3 + 0x50))(local_b4,0x9f,1,3,0);
   if (OISConfiguration::multiDebug != false) {
@@ -1301,20 +1301,20 @@ void NetworkData::unpackSetScenarioState(Packet_SetScenarioState * param_1)
   }
   pGVar1 = g_gameData;
   *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x388) = *(undefined4 *)(param_1 + 1);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x394) = *(undefined4 *)(param_1 + 0xd);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x3a0) = *(undefined4 *)(param_1 + 0x19);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x3ac) = *(undefined4 *)(param_1 + 0x25);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x3b8) = *(undefined4 *)(param_1 + 0x31);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x38c) = *(undefined4 *)(param_1 + 5);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x398) = *(undefined4 *)(param_1 + 0x11);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x3a4) = *(undefined4 *)(param_1 + 0x1d);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x3b0) = *(undefined4 *)(param_1 + 0x29);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x3bc) = *(undefined4 *)(param_1 + 0x35);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x390) = *(undefined4 *)(param_1 + 9);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x39c) = *(undefined4 *)(param_1 + 0x15);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x3a8) = *(undefined4 *)(param_1 + 0x21);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x3b4) = *(undefined4 *)(param_1 + 0x2d);
-  *(undefined4 *)(*(int *)(pGVar1 + 0xcc) + 0x3c0) = *(undefined4 *)(param_1 + 0x39);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x394) = *(undefined4 *)(param_1 + 0xd);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3a0) = *(undefined4 *)(param_1 + 0x19);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3ac) = *(undefined4 *)(param_1 + 0x25);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3b8) = *(undefined4 *)(param_1 + 0x31);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x38c) = *(undefined4 *)(param_1 + 5);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x398) = *(undefined4 *)(param_1 + 0x11);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3a4) = *(undefined4 *)(param_1 + 0x1d);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3b0) = *(undefined4 *)(param_1 + 0x29);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3bc) = *(undefined4 *)(param_1 + 0x35);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x390) = *(undefined4 *)(param_1 + 9);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x39c) = *(undefined4 *)(param_1 + 0x15);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3a8) = *(undefined4 *)(param_1 + 0x21);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3b4) = *(undefined4 *)(param_1 + 0x2d);
+  *(undefined4 *)(*(int *)((char *)pGVar1 + 0xcc) + 0x3c0) = *(undefined4 *)(param_1 + 0x39);
   return;
 }
 
@@ -1361,7 +1361,7 @@ void NetworkData::unpackSetCargoComponents(Packet_CargoState * param_1)
       uVar7 = 0;
       *(undefined4 *)pSVar4 = 0x42c80000;
       pGVar3 = g_gameData;
-      uVar8 = *(int *)(pGVar2 + 4) - *(int *)pGVar2 >> 2;
+      uVar8 = *(int *)((char *)pGVar2 + 4) - *(int *)pGVar2 >> 2;
       if (uVar8 != 0) {
         puVar6 = *(undefined4 **)pGVar2;
         do {
@@ -1377,7 +1377,7 @@ void NetworkData::unpackSetCargoComponents(Packet_CargoState * param_1)
 LAB_0041e348:
       *(undefined4 *)(pSVar4 + 4) = uVar5;
       *(int *)pSVar4 = *(int *)(pPVar9 + 0x50);
-      (*(CargoHold **)(*(int *)(pGVar3 + 0xd0) + 0x1f8))->addComponent(pSVar4);
+      (*(CargoHold **)(*(int *)((char *)pGVar3 + 0xd0) + 0x1f8))->addComponent(pSVar4);
     }
     pPVar9 = pPVar9 + 4;
     local_18 = local_18 + -1;
@@ -1463,7 +1463,7 @@ void NetworkData::unpackSetModuleDetails(Packet_SetModuleDetails * param_1)
     do {
       pAVar9 = *(AnimationFrames **)(iVar8 + (int)this_00 * 4);
       if (*(int *)(pAVar9 + 0x10) == *(int *)(param_1 + 5)) goto LAB_0041e4ef;
-      this_00 = this_00 + 1;
+      this_00 = (GameData *)((char *)this_00 + 1);
     } while (this_00 < pGVar5);
   }
   pAVar9 = (AnimationFrames *)0x0;
@@ -1612,7 +1612,7 @@ LAB_0041e6ba:
       iVar7 = *(int *)(param_1 + 0xd);
       *puVar6 = 0x42c80000;
       uVar9 = 0;
-      uVar13 = *(int *)(pGVar5 + 4) - *(int *)pGVar5 >> 2;
+      uVar13 = *(int *)((char *)pGVar5 + 4) - *(int *)pGVar5 >> 2;
       if (uVar13 != 0) {
         puVar10 = *(undefined4 **)pGVar5;
         do {
@@ -1747,7 +1747,7 @@ LAB_0041e8fa:
       iVar7 = *(int *)(param_1 + 0xd);
       *puVar6 = 0x42c80000;
       uVar9 = 0;
-      uVar13 = *(int *)(pGVar5 + 4) - *(int *)pGVar5 >> 2;
+      uVar13 = *(int *)((char *)pGVar5 + 4) - *(int *)pGVar5 >> 2;
       if (uVar13 != 0) {
         puVar10 = *(undefined4 **)pGVar5;
         do {
@@ -2039,10 +2039,10 @@ void NetworkData::unpackDataRequest(RakNetGUID param_1, Packet_DataRequest * par
   }
   uVar3 = 0;
   pNVar1 = ghidra::any_singleton();
-  uVar2 = *(int *)(pNVar1 + 0x40) - *(int *)(pNVar1 + 0x3c) >> 2;
+  uVar2 = *(int *)((char *)pNVar1 + 0x40) - *(int *)((char *)pNVar1 + 0x3c) >> 2;
   if (uVar2 != 0) {
     do {
-      this_00 = *(RakNetGUID **)(*(int *)(pNVar1 + 0x3c) + uVar3 * 4);
+      this_00 = *(RakNetGUID **)(*(int *)((char *)pNVar1 + 0x3c) + uVar3 * 4);
       if (((int)this_00->g == (int)param_1.g) && (*(int *)((int)&this_00->g + 4) == param_1.g._4_4_)
          ) {
         if (this_00 != (RakNetGUID *)0x0) {
@@ -2094,10 +2094,10 @@ void NetworkData::unpackServerAdmin(RakNetGUID param_1, Packet_ServerAdmin * par
   
   uVar4 = 0;
   pNVar2 = ghidra::any_singleton();
-  uVar3 = *(int *)(pNVar2 + 0x40) - *(int *)(pNVar2 + 0x3c) >> 2;
+  uVar3 = *(int *)((char *)pNVar2 + 0x40) - *(int *)((char *)pNVar2 + 0x3c) >> 2;
   if (uVar3 != 0) {
     do {
-      piVar1 = *(int **)(*(int *)(pNVar2 + 0x3c) + uVar4 * 4);
+      piVar1 = *(int **)(*(int *)((char *)pNVar2 + 0x3c) + uVar4 * 4);
       if ((*piVar1 == (int)param_1.g) && (piVar1[1] == param_1.g._4_4_)) {
         if (piVar1 != (int *)0x0) {
           if (*(int *)(param_2 + 1) != 0) {
@@ -2148,8 +2148,8 @@ void NetworkData::unpackSetGoLiveState(RakNetGUID param_1, Packet_SetGoLiveState
   // [seh] ExceptionList = &local_10;
   pNVar2 = ghidra::any_singleton();
   uVar4 = 0;
-  piVar5 = *(int **)(pNVar2 + 0x3c);
-  uVar3 = *(int *)(pNVar2 + 0x40) - (int)piVar5 >> 2;
+  piVar5 = *(int **)((char *)pNVar2 + 0x3c);
+  uVar3 = *(int *)((char *)pNVar2 + 0x40) - (int)piVar5 >> 2;
   if (uVar3 != 0) {
     do {
       piVar6 = (int *)*piVar5;
@@ -2166,8 +2166,8 @@ LAB_0041f170:
   }
   *(Packet_SetGoLiveState *)((int)piVar6 + 0x41) = param_2[1];
   pNVar2 = ghidra::any_singleton();
-  piVar1 = *(int **)(pNVar2 + 0x40);
-  for (piVar5 = *(int **)(pNVar2 + 0x3c); piVar5 != piVar1; piVar5 = piVar5 + 1) {
+  piVar1 = *(int **)((char *)pNVar2 + 0x40);
+  for (piVar5 = *(int **)((char *)pNVar2 + 0x3c); piVar5 != piVar1; piVar5 = piVar5 + 1) {
     if ((*(int *)*piVar5 == (int)param_1.g) && (((int *)*piVar5)[1] == param_1.g._4_4_)) {
       local_4c[0] = (std::string)0x0;
       if (*(char *)((int)piVar6 + 0x41) == '\0') {
@@ -2252,8 +2252,8 @@ void NetworkData::unpackSetClientInfo(RakNetGUID param_1, Packet_SetClientInfo *
   }
   pNVar8 = ghidra::any_singleton();
   uVar12 = 0;
-  piVar2 = *(int **)(pNVar8 + 0x3c);
-  uVar19 = *(int *)(pNVar8 + 0x40) - (int)piVar2 >> 2;
+  piVar2 = *(int **)((char *)pNVar8 + 0x3c);
+  uVar19 = *(int *)((char *)pNVar8 + 0x40) - (int)piVar2 >> 2;
   piVar17 = piVar2;
   if (uVar19 == 0) {
 LAB_0041f35a:
@@ -2624,8 +2624,8 @@ void NetworkData::unpackReceiveMessageFromClient(RakNetGUID param_1, Packet_Send
   uStack_18 = param_1._12_4_;
   pNVar4 = ghidra::any_singleton();
   uVar6 = 0;
-  piVar2 = *(int **)(pNVar4 + 0x3c);
-  uVar10 = *(int *)(pNVar4 + 0x40) - (int)piVar2 >> 2;
+  piVar2 = *(int **)((char *)pNVar4 + 0x3c);
+  uVar10 = *(int *)((char *)pNVar4 + 0x40) - (int)piVar2 >> 2;
   piVar9 = piVar2;
   if (uVar10 != 0) {
     do {
@@ -2799,28 +2799,28 @@ void NetworkData::unpackServerInfoAdvanced(Packet_ServerInfoAdvanced * param_1)
   pGVar5 = g_gameData;
   if (*(int *)(g_gameData + 0x248) - *(int *)(g_gameData + 0x244) >> 2 != 0) {
     do {
-      this_00 = *(ServerUserState **)(*(int *)(pGVar5 + 0x244) + uVar8 * 4);
+      this_00 = *(ServerUserState **)(*(int *)((char *)pGVar5 + 0x244) + uVar8 * 4);
       if (this_00 != (ServerUserState *)0x0) {
         ServerUserState::_scalar_deleting_destructor_(this_00,(uint)this_00);
         pGVar5 = g_gameData;
       }
       uVar8 = uVar8 + 1;
-    } while (uVar8 < (uint)(*(int *)(pGVar5 + 0x248) - *(int *)(pGVar5 + 0x244) >> 2));
+    } while (uVar8 < (uint)(*(int *)((char *)pGVar5 + 0x248) - *(int *)((char *)pGVar5 + 0x244) >> 2));
   }
   uVar8 = 0;
-  *(undefined4 *)(pGVar5 + 0x248) = *(undefined4 *)(pGVar5 + 0x244);
-  if (*(int *)(pGVar5 + 0x254) - *(int *)(pGVar5 + 0x250) >> 2 != 0) {
+  *(undefined4 *)((char *)pGVar5 + 0x248) = *(undefined4 *)((char *)pGVar5 + 0x244);
+  if (*(int *)((char *)pGVar5 + 0x254) - *(int *)((char *)pGVar5 + 0x250) >> 2 != 0) {
     do {
-      this_01 = *(ServerShipState **)(*(int *)(pGVar5 + 0x250) + uVar8 * 4);
+      this_01 = *(ServerShipState **)(*(int *)((char *)pGVar5 + 0x250) + uVar8 * 4);
       if (this_01 != (ServerShipState *)0x0) {
         (this_01)->~ServerShipState();
         operator_delete(this_01,(nothrow_t *)0x68);
         pGVar5 = g_gameData;
       }
       uVar8 = uVar8 + 1;
-    } while (uVar8 < (uint)(*(int *)(pGVar5 + 0x254) - *(int *)(pGVar5 + 0x250) >> 2));
+    } while (uVar8 < (uint)(*(int *)((char *)pGVar5 + 0x254) - *(int *)((char *)pGVar5 + 0x250) >> 2));
   }
-  *(undefined4 *)(pGVar5 + 0x254) = *(undefined4 *)(pGVar5 + 0x250);
+  *(undefined4 *)((char *)pGVar5 + 0x254) = *(undefined4 *)((char *)pGVar5 + 0x250);
   pPVar6 = param_1 + 0x11a1;
   pPVar9 = param_1 + 1;
   param_1 = (Packet_ServerInfoAdvanced *)0x8;
@@ -2860,7 +2860,7 @@ void NetworkData::unpackServerInfoAdvanced(Packet_ServerInfoAdvanced * param_1)
       }
       else {
         *ppAVar3 = (AnimationFrames *)pbVar4;
-        pGVar1 = pGVar5 + 0x248;
+        pGVar1 = (GameData *)((char *)pGVar5 + 0x248);
         *(int *)pGVar1 = *(int *)pGVar1 + 4;
       }
     }
@@ -2919,7 +2919,7 @@ void NetworkData::unpackServerInfoAdvanced(Packet_ServerInfoAdvanced * param_1)
       }
       else {
         *ppAVar3 = (AnimationFrames *)pbVar4;
-        pGVar1 = pGVar5 + 0x254;
+        pGVar1 = (GameData *)((char *)pGVar5 + 0x254);
         *(int *)pGVar1 = *(int *)pGVar1 + 4;
       }
     }
@@ -2930,8 +2930,8 @@ void NetworkData::unpackServerInfoAdvanced(Packet_ServerInfoAdvanced * param_1)
   if (OISConfiguration::multiDebug != false) {
     local_8 = pPVar6;
     debugPrint("NETWORK","Advanced server info updated: %d users, %d ships",
-               *(int *)(pGVar5 + 0x248) - *(int *)(pGVar5 + 0x244) >> 2,
-               *(int *)(pGVar5 + 0x254) - *(int *)(pGVar5 + 0x250) >> 2);
+               *(int *)((char *)pGVar5 + 0x248) - *(int *)((char *)pGVar5 + 0x244) >> 2,
+               *(int *)((char *)pGVar5 + 0x254) - *(int *)((char *)pGVar5 + 0x250) >> 2);
   }
   return;
 }
@@ -3002,8 +3002,8 @@ void NetworkData::unpackAddShip(RakNetGUID param_1, Packet_AddShip * param_2)
   pGVar2 = g_gameData;
   bVar5 = OISConfiguration::multiDebug != false;
   *(undefined4 *)(pSVar3 + 0x378) = 0;
-  *(undefined4 *)(pGVar2 + 0xd8) = *(undefined4 *)(pSVar3 + 0x24);
-  *(Ship **)(pGVar2 + 0xd0) = pSVar3;
+  *(undefined4 *)((char *)pGVar2 + 0xd8) = *(undefined4 *)(pSVar3 + 0x24);
+  *(Ship **)((char *)pGVar2 + 0xd0) = pSVar3;
   if (bVar5) {
     debugPrint("NETWORK","Added ship \'%s\' to sector \'%s\' for player.");
   }
@@ -3109,8 +3109,8 @@ void NetworkData::unpackRunCommand(RakNetGUID param_1, Packet_RunCommand * param
     uStack_18 = param_1._12_4_;
     pNVar6 = ghidra::any_singleton();
     uVar11 = 0;
-    piVar9 = *(int **)(pNVar6 + 0x3c);
-    uVar7 = *(int *)(pNVar6 + 0x40) - (int)piVar9 >> 2;
+    piVar9 = *(int **)((char *)pNVar6 + 0x3c);
+    uVar7 = *(int *)((char *)pNVar6 + 0x40) - (int)piVar9 >> 2;
     if (uVar7 != 0) {
       do {
         piVar2 = (int *)*piVar9;
@@ -3119,7 +3119,7 @@ void NetworkData::unpackRunCommand(RakNetGUID param_1, Packet_RunCommand * param
             uVar13 = 0x4205de;
             pPVar14 = param_2;
             pNVar6 = ghidra::any_singleton();
-            if (*(int *)(pNVar6 + 0x1c) == 3) {
+            if (*(int *)((char *)pNVar6 + 0x1c) == 3) {
               if (OISConfiguration::multiDebug != false) {
                 in_stack_ffffff8c = *(undefined4 *)(param_2 + 0xd);
                 in_stack_ffffff90 = *(undefined4 *)(param_2 + 0x11);
@@ -3189,21 +3189,21 @@ void NetworkData::unpackSyncNumerical(Packet_SyncValueNumerical * param_1)
   case 5:
     *(undefined8 *)(*(int *)(g_gameData + 0xd0) + 0x28) = *(undefined8 *)(param_1 + 5);
     if (bVar3) {
-      debugPrint("NETWORK","new x pos = %f",*(undefined8 *)(*(int *)(this_00 + 0xd0) + 0x28));
+      debugPrint("NETWORK","new x pos = %f",*(undefined8 *)(*(int *)((char *)this_00 + 0xd0) + 0x28));
       return;
     }
     break;
   case 6:
     *(undefined8 *)(*(int *)(g_gameData + 0xd0) + 0x30) = *(undefined8 *)(param_1 + 5);
     if (bVar3) {
-      debugPrint("NETWORK","new y pos = %f",*(undefined8 *)(*(int *)(this_00 + 0xd0) + 0x28));
+      debugPrint("NETWORK","new y pos = %f",*(undefined8 *)(*(int *)((char *)this_00 + 0xd0) + 0x28));
       return;
     }
     break;
   case 7:
     *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x20) = *(undefined4 *)(param_1 + 5);
     pSVar4 = (this_00)->getSectorWithID(*(int *)(param_1 + 5));
-    *(Sector **)(*(int *)(this_00 + 0xd0) + 0x24) = pSVar4;
+    *(Sector **)(*(int *)((char *)this_00 + 0xd0) + 0x24) = pSVar4;
     return;
   case 8:
     *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x48) = *(undefined4 *)(param_1 + 5);
@@ -3245,7 +3245,7 @@ void NetworkData::unpackSyncNumerical(Packet_SyncValueNumerical * param_1)
     return;
   case 0x14:
     *(Packet_SyncValueNumerical *)(*(int *)(g_gameData + 0xd0) + 0xe4) = param_1[5];
-    uVar9 = *(undefined1 *)(*(int *)(this_00 + 0xd0) + 0xe4);
+    uVar9 = *(undefined1 *)(*(int *)((char *)this_00 + 0xd0) + 0xe4);
     this_01 = ghidra::any_singleton();
     (this_01)->switchEmconMode((bool)uVar9);
     return;
@@ -3309,14 +3309,14 @@ void NetworkData::unpackSyncNumerical(Packet_SyncValueNumerical * param_1)
     return;
   case 0x29:
     *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 400) = *(undefined4 *)(param_1 + 5);
-    pSVar1 = *(Ship **)(this_00 + 0xd0);
+    pSVar1 = *(Ship **)((char *)this_00 + 0xd0);
     pSVar5 = (pSVar1)->getSensorData(*(int *)(param_1 + 5));
     *(SensorData **)(pSVar1 + 0x194) = pSVar5;
     return;
   case 0x2a:
     *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a8) = *(undefined4 *)(param_1 + 5);
     if (*(int *)(param_1 + 5) != -1) {
-      iVar6 = *(int *)(*(int *)(this_00 + 0xd0) + 0x24);
+      iVar6 = *(int *)(*(int *)((char *)this_00 + 0xd0) + 0x24);
       uVar7 = 0;
       iVar2 = *(int *)(iVar6 + 0x84);
       uVar8 = *(int *)(iVar6 + 0x88) - iVar2 >> 2;
@@ -3330,18 +3330,18 @@ void NetworkData::unpackSyncNumerical(Packet_SyncValueNumerical * param_1)
     }
     iVar6 = 0;
 LAB_00420c62:
-    *(int *)(*(int *)(this_00 + 0xd0) + 0x1ac) = iVar6;
+    *(int *)(*(int *)((char *)this_00 + 0xd0) + 0x1ac) = iVar6;
     return;
   case 0x2b:
     *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x198) = *(undefined4 *)(param_1 + 5);
-    pSVar1 = *(Ship **)(this_00 + 0xd0);
+    pSVar1 = *(Ship **)((char *)this_00 + 0xd0);
     pSVar5 = (pSVar1)->getSensorData(*(int *)(param_1 + 5));
     *(SensorData **)(pSVar1 + 0x19c) = pSVar5;
     return;
   case 0x2c:
     *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a0) = *(undefined4 *)(param_1 + 5);
     if (*(int *)(param_1 + 5) != -1) {
-      iVar6 = *(int *)(*(int *)(this_00 + 0xd0) + 0x24);
+      iVar6 = *(int *)(*(int *)((char *)this_00 + 0xd0) + 0x24);
       uVar7 = 0;
       iVar2 = *(int *)(iVar6 + 0x84);
       uVar8 = *(int *)(iVar6 + 0x88) - iVar2 >> 2;
@@ -3355,7 +3355,7 @@ LAB_00420c62:
     }
     iVar6 = 0;
 LAB_00420c07:
-    *(int *)(*(int *)(this_00 + 0xd0) + 0x1a4) = iVar6;
+    *(int *)(*(int *)((char *)this_00 + 0xd0) + 0x1a4) = iVar6;
     return;
   case 0x2d:
   case 0x2e:

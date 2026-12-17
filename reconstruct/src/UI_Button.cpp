@@ -34,7 +34,7 @@ void UI_Button::cleanupRender()
       (**(code **)(**(int **)pUVar1 + 0x138))(1);
     }
     *(int *)pUVar1 = 0;
-    pUVar1 = pUVar1 + 4;
+    pUVar1 = (UI_Button *)((char *)pUVar1 + 4);
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);
   return;
@@ -423,9 +423,9 @@ bool UI_Button::keyUp(KeyCode param_1)
       UVar3 = (UI_Button)((char)local_44[0] + -0x1b);
     }
     else {
-      this_00 = pPVar1 + 0x2f0;
+      this_00 = (PresentationInterface *)((char *)pPVar1 + 0x2f0);
       if (((byte *)pPVar1)[0x2f8] == (byte)0x0) {
-        this_00 = pPVar1 + 0x2e8;
+        this_00 = (PresentationInterface *)((char *)pPVar1 + 0x2e8);
       }
       pUVar2 = (UI_Button *)ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)this_00,local_44);
       UVar3 = *pUVar2;

@@ -76,7 +76,7 @@ UI_TextField::UI_TextField(ScreenInterface * param_1, Widget * param_2, bool * p
   this->totalLines = 0;
   this->visibleLines = 0;
   (*(undefined4 *)&this->canScrollUp) = 0;
-  this->field_0x490 = *(int *)(param_2 + 0x10) + -0x1a;
+  this->field_0x490 = *(int *)((char *)param_2 + 0x10) + -0x1a;
   local_70[0] = (std::string)0x0;
   ghidra::str::assign(local_70,"sticktobottom",0xd);
   bVar1 = (param_2)->getOptionAsBool(*(std::string *)(local_70));

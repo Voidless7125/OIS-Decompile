@@ -50,20 +50,20 @@ void SectorEditor::linkNavPoint(Vec2 hg_pdb_p0)
   pGVar6 = g_gameData;
   if (this_01 != (NavPoint *)0x0) {
     this_00 = *(NavPoint **)(*(int *)(g_gameData + 0xd0) + 0x2b0);
-    if (*(int *)(this_01 + 4) == *(int *)(this_00 + 4)) {
-      piVar3 = *(int **)(this_00 + 0x28);
+    if (*(int *)((char *)this_01 + 4) == *(int *)((char *)this_00 + 4)) {
+      piVar3 = *(int **)((char *)this_00 + 0x28);
       uVar4 = 0;
-      uVar5 = *(int *)(this_00 + 0x2c) - (int)piVar3 >> 2;
+      uVar5 = *(int *)((char *)this_00 + 0x2c) - (int)piVar3 >> 2;
       if (uVar5 != 0) {
         do {
           if (*piVar3 == *(int *)this_01) {
             (this_00)->removeAdjacentNavpoint(*(int *)this_01);
-            (this_01)->removeAdjacentNavpoint(**(int **)(*(int *)(pGVar6 + 0xd0) + 0x2b0));
+            (this_01)->removeAdjacentNavpoint(**(int **)(*(int *)((char *)pGVar6 + 0xd0) + 0x2b0));
             uVar11 = *(undefined4 *)this_01;
-            puVar10 = (&PTR_s_Nav_Mesh_005e1a10)[*(int *)(this_01 + 4)];
-            uVar9 = **(undefined4 **)(*(int *)(pGVar6 + 0xd0) + 0x2b0);
+            puVar10 = (&PTR_s_Nav_Mesh_005e1a10)[*(int *)((char *)this_01 + 4)];
+            uVar9 = **(undefined4 **)(*(int *)((char *)pGVar6 + 0xd0) + 0x2b0);
             puVar8 = (&PTR_s_Nav_Mesh_005e1a10)
-                     [(*(undefined4 **)(*(int *)(pGVar6 + 0xd0) + 0x2b0))[1]];
+                     [(*(undefined4 **)(*(int *)((char *)pGVar6 + 0xd0) + 0x2b0))[1]];
             pcVar7 = "Unlinked waypoint %s #%d to %s #%d";
             goto LAB_00525cd9;
           }
@@ -71,31 +71,31 @@ void SectorEditor::linkNavPoint(Vec2 hg_pdb_p0)
           piVar3 = piVar3 + 1;
         } while (uVar4 < uVar5);
       }
-      ppMVar1 = *(MetaGameAction ***)(this_00 + 0x2c);
-      if (*(MetaGameAction ***)(this_00 + 0x30) == ppMVar1) {
+      ppMVar1 = *(MetaGameAction ***)((char *)this_00 + 0x2c);
+      if (*(MetaGameAction ***)((char *)this_00 + 0x30) == ppMVar1) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)(this_00 + 0x28),ppMVar1,(MetaGameAction **)this_01);
+                  ((ghidra::vector *)((char *)this_00 + 0x28),ppMVar1,(MetaGameAction **)this_01);
         pGVar6 = g_gameData;
       }
       else {
         *ppMVar1 = *(MetaGameAction **)this_01;
-        *(int *)(this_00 + 0x2c) = *(int *)(this_00 + 0x2c) + 4;
+        *(int *)((char *)this_00 + 0x2c) = *(int *)((char *)this_00 + 0x2c) + 4;
       }
-      ppMVar1 = *(MetaGameAction ***)(this_01 + 0x2c);
-      if (*(MetaGameAction ***)(this_01 + 0x30) == ppMVar1) {
+      ppMVar1 = *(MetaGameAction ***)((char *)this_01 + 0x2c);
+      if (*(MetaGameAction ***)((char *)this_01 + 0x30) == ppMVar1) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)(this_01 + 0x28),ppMVar1,
-                   *(MetaGameAction ***)(*(int *)(pGVar6 + 0xd0) + 0x2b0));
+                  ((ghidra::vector *)((char *)this_01 + 0x28),ppMVar1,
+                   *(MetaGameAction ***)(*(int *)((char *)pGVar6 + 0xd0) + 0x2b0));
         pGVar6 = g_gameData;
       }
       else {
-        *ppMVar1 = **(MetaGameAction ***)(*(int *)(pGVar6 + 0xd0) + 0x2b0);
-        *(int *)(this_01 + 0x2c) = *(int *)(this_01 + 0x2c) + 4;
+        *ppMVar1 = **(MetaGameAction ***)(*(int *)((char *)pGVar6 + 0xd0) + 0x2b0);
+        *(int *)((char *)this_01 + 0x2c) = *(int *)((char *)this_01 + 0x2c) + 4;
       }
       uVar11 = *(undefined4 *)this_01;
-      puVar10 = (&PTR_s_Nav_Mesh_005e1a10)[*(int *)(this_01 + 4)];
-      uVar9 = **(undefined4 **)(*(int *)(pGVar6 + 0xd0) + 0x2b0);
-      puVar8 = (&PTR_s_Nav_Mesh_005e1a10)[(*(undefined4 **)(*(int *)(pGVar6 + 0xd0) + 0x2b0))[1]];
+      puVar10 = (&PTR_s_Nav_Mesh_005e1a10)[*(int *)((char *)this_01 + 4)];
+      uVar9 = **(undefined4 **)(*(int *)((char *)pGVar6 + 0xd0) + 0x2b0);
+      puVar8 = (&PTR_s_Nav_Mesh_005e1a10)[(*(undefined4 **)(*(int *)((char *)pGVar6 + 0xd0) + 0x2b0))[1]];
       pcVar7 = "Linked waypoint %s #%d to %s #%d";
 LAB_00525cd9:
       debugPrint("DETAIL",pcVar7,puVar8,uVar9,puVar10,uVar11,uVar2);
@@ -153,21 +153,21 @@ void SectorEditor::addAsteroid()
     } while (uVar12 < uVar15);
   }
   pSVar7 = (StellarObject *)new ((void *)(local_64)) StellarObject(iVar10 + 1, 3);
-  *(undefined4 *)(pSVar7 + 0x18) = **(undefined4 **)(pGVar6 + 0xd8);
-  *(undefined4 *)(pSVar7 + 0x1c) = *(undefined4 *)(pGVar6 + 0xd8);
+  *(undefined4 *)((char *)pSVar7 + 0x18) = **(undefined4 **)((char *)pGVar6 + 0xd8);
+  *(undefined4 *)((char *)pSVar7 + 0x1c) = *(undefined4 *)((char *)pGVar6 + 0xd8);
   local_64 = pSVar7;
   pwVar8 = (word *)strUsingArgs((char *)local_5c,"obstacle%d");
-  this_00 = (word *)(pSVar7 + 0x3c);
+  this_00 = (word *)((char *)pSVar7 + 0x3c);
   if (this_00 != pwVar8) {
     // [mislabelled-dtor] word::~word(this_00);
     uVar3 = *(undefined4 *)(pwVar8 + 4);
     uVar4 = *(undefined4 *)(pwVar8 + 8);
     uVar5 = *(undefined4 *)(pwVar8 + 0xc);
     *(undefined4 *)this_00 = *(undefined4 *)pwVar8;
-    *(undefined4 *)(pSVar7 + 0x40) = uVar3;
-    *(undefined4 *)(pSVar7 + 0x44) = uVar4;
-    *(undefined4 *)(pSVar7 + 0x48) = uVar5;
-    *(undefined8 *)(pSVar7 + 0x4c) = *(undefined8 *)(pwVar8 + 0x10);
+    *(undefined4 *)((char *)pSVar7 + 0x40) = uVar3;
+    *(undefined4 *)((char *)pSVar7 + 0x44) = uVar4;
+    *(undefined4 *)((char *)pSVar7 + 0x48) = uVar5;
+    *(undefined8 *)((char *)pSVar7 + 0x4c) = *(undefined8 *)(pwVar8 + 0x10);
     *(undefined4 *)(pwVar8 + 0x10) = 0;
     *(undefined4 *)(pwVar8 + 0x14) = 0xf;
     *pwVar8 = (word)0x0;
@@ -186,11 +186,11 @@ void SectorEditor::addAsteroid()
     operator_delete(pvVar11,pnVar13);
   }
   this_01 = local_60;
-  *(double *)(pSVar7 + 0x20) = (double)local_60->previewX;
-  *(double *)(pSVar7 + 0x28) = (double)local_60->previewY;
-  *(undefined4 *)(pSVar7 + 0xac) = 1;
-  *(undefined4 *)(pSVar7 + 0xb0) = 0x32;
-  (*(Sector **)(pSVar7 + 0x1c))->addStellarObject(pSVar7);
+  *(double *)((char *)pSVar7 + 0x20) = (double)local_60->previewX;
+  *(double *)((char *)pSVar7 + 0x28) = (double)local_60->previewY;
+  *(undefined4 *)((char *)pSVar7 + 0xac) = 1;
+  *(undefined4 *)((char *)pSVar7 + 0xb0) = 0x32;
+  (*(Sector **)((char *)pSVar7 + 0x1c))->addStellarObject(pSVar7);
   pGVar6 = g_gameData;
   ppAVar2 = *(AnimationFrames ***)(g_gameData + 0x34);
   if (*(AnimationFrames ***)(g_gameData + 0x38) == ppAVar2) {
@@ -200,18 +200,18 @@ void SectorEditor::addAsteroid()
   }
   else {
     *ppAVar2 = (AnimationFrames *)pSVar7;
-    *(int *)(pGVar6 + 0x34) = *(int *)(pGVar6 + 0x34) + 4;
+    *(int *)((char *)pGVar6 + 0x34) = *(int *)((char *)pGVar6 + 0x34) + 4;
   }
-  puVar9 = (undefined4 *)(*(int *)(pSVar7 + 0x1c) + 0x1c);
-  if (0xf < *(uint *)(*(int *)(pSVar7 + 0x1c) + 0x30)) {
+  puVar9 = (undefined4 *)(*(int *)((char *)pSVar7 + 0x1c) + 0x1c);
+  if (0xf < *(uint *)(*(int *)((char *)pSVar7 + 0x1c) + 0x30)) {
     puVar9 = (undefined4 *)*puVar9;
   }
-  pSVar14 = pSVar7 + 0x3c;
-  if (0xf < *(uint *)(pSVar7 + 0x50)) {
+  pSVar14 = (StellarObject *)((char *)pSVar7 + 0x3c);
+  if (0xf < *(uint *)((char *)pSVar7 + 0x50)) {
     pSVar14 = *(StellarObject **)pSVar14;
   }
   debugPrint("DETAIL","Added asteroid field \'%s\' (density %d) to system \'%s\' at %f, %f",pSVar14,
-             *(undefined4 *)(pSVar7 + 0xb0),puVar9,(double)this_01->previewX,
+             *(undefined4 *)((char *)pSVar7 + 0xb0),puVar9,(double)this_01->previewX,
              (double)this_01->previewY);
   *(StellarObject **)(*(int *)(g_gameData + 0xd0) + 0x1a4) = pSVar7;
   (this_01)->describeCurrentState();

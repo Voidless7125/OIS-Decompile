@@ -218,11 +218,11 @@ void UI_ComponentStorage::specialDataCheckFunction(float param_1)
         *(undefined8 *)local_14 = 0;
         *(undefined4 *)local_14 =
              **(undefined4 **)
-               (*(int *)(*(int *)(*(int *)(*(int *)(pGVar4 + 0xd0) + 0x1f8) + 0x44) + uVar6 * 4) + 4
+               (*(int *)(*(int *)(*(int *)(*(int *)((char *)pGVar4 + 0xd0) + 0x1f8) + 0x44) + uVar6 * 4) + 4
                );
         *(undefined4 *)(local_14 + 4) =
              **(undefined4 **)
-               (*(int *)(*(int *)(*(int *)(pGVar4 + 0xd0) + 0x1f8) + 0x44) + uVar6 * 4);
+               (*(int *)(*(int *)(*(int *)((char *)pGVar4 + 0xd0) + 0x1f8) + 0x44) + uVar6 * 4);
         ppAVar2 = (*(AnimationFrames ***)&this->componentDataEnd);
         if ((*(AnimationFrames ***)&this->componentDataCap) == ppAVar2) {
           ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,&local_14);
@@ -233,8 +233,8 @@ void UI_ComponentStorage::specialDataCheckFunction(float param_1)
           (*(int *)&this->componentDataEnd) = (*(int *)&this->componentDataEnd) + 4;
         }
         uVar6 = uVar6 + 1;
-      } while (uVar6 < (uint)(*(int *)(*(int *)(*(int *)(pGVar4 + 0xd0) + 0x1f8) + 0x48) -
-                              *(int *)(*(int *)(*(int *)(pGVar4 + 0xd0) + 0x1f8) + 0x44) >> 2));
+      } while (uVar6 < (uint)(*(int *)(*(int *)(*(int *)((char *)pGVar4 + 0xd0) + 0x1f8) + 0x48) -
+                              *(int *)(*(int *)(*(int *)((char *)pGVar4 + 0xd0) + 0x1f8) + 0x44) >> 2));
     }
     (**(code **)(*(int *)local_8 + 0x294))();
   }

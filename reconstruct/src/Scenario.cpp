@@ -354,8 +354,8 @@ void Scenario::messageScenarioState()
             bVar2 = (pNVar5)->shipHasConnectedClient(*(std::string *)(abStack_7c));
             if ((bVar2) &&
                (pLVar1 = *(LogSystem **)(uVar10 * 4 + *(int *)(*(int *)(g_gameData + 0xd8) + 0xcc)),
-               *(int *)(pLVar1 + 100) == local_48)) {
-              (pLVar1)->addLogLine(*(LogPriority *)(pLVar1 + 0x224),(char *)(local_4c * 2 + 1));
+               *(int *)((char *)pLVar1 + 100) == local_48)) {
+              (pLVar1)->addLogLine(*(LogPriority *)((char *)pLVar1 + 0x224),(char *)(local_4c * 2 + 1));
               uStack_78 = 0x4cb1d7;
               debugPrint("DETAIL","Adding message for %s: \'%s\'");
             }
@@ -367,8 +367,8 @@ void Scenario::messageScenarioState()
       }
       else {
         pLVar1 = *(LogSystem **)(g_gameData + 0xd0);
-        if (*(int *)(pLVar1 + 100) == local_48) {
-          (pLVar1)->addLogLine(*(LogPriority *)(pLVar1 + 0x224), (char *)0x3);
+        if (*(int *)((char *)pLVar1 + 100) == local_48) {
+          (pLVar1)->addLogLine(*(LogPriority *)((char *)pLVar1 + 0x224), (char *)0x3);
           pvVar7 = local_2c;
         }
       }

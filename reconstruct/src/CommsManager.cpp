@@ -66,18 +66,18 @@ void CommsManager::addLiveMessage(CommsType hg_pdb_p0, std::string hg_pdb_p1, st
   local_14 = this;
   this_00 = (LiveMessage *)operator_new(0x50);
   memset(this_00,0,0x50);
-  pbVar4 = (std::string *)(this_00 + 4);
-  *(undefined4 *)(this_00 + 0x14) = 0;
-  pbVar3 = (std::string *)(this_00 + 0x38);
-  *(undefined4 *)(this_00 + 0x18) = 0xf;
+  pbVar4 = (std::string *)((char *)this_00 + 4);
+  *(undefined4 *)((char *)this_00 + 0x14) = 0;
+  pbVar3 = (std::string *)((char *)this_00 + 0x38);
+  *(undefined4 *)((char *)this_00 + 0x18) = 0xf;
   *pbVar4 = (std::string)0x0;
-  *(undefined4 *)(this_00 + 0x2c) = 0;
-  *(undefined4 *)(this_00 + 0x30) = 0xf;
+  *(undefined4 *)((char *)this_00 + 0x2c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x30) = 0xf;
   ((byte *)(this_00))[0x1c] = 0;
-  *(undefined4 *)(this_00 + 0x48) = 0;
-  *(undefined4 *)(this_00 + 0x4c) = 0xf;
+  *(undefined4 *)((char *)this_00 + 0x48) = 0;
+  *(undefined4 *)((char *)this_00 + 0x4c) = 0xf;
   *pbVar3 = (std::string)0x0;
-  *(undefined4 *)(this_00 + 0x34) = in_stack_00000038;
+  *(undefined4 *)((char *)this_00 + 0x34) = in_stack_00000038;
   local_14 = (CommsManager *)this_00;
   if (pbVar3 != (std::string *)&stack0x00000020) {
     pbVar2 = (std::string *)&stack0x00000020;

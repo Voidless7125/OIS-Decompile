@@ -813,7 +813,7 @@ void Screen_UpgradeTerminal::reset()
   std::string *unaff_EDI;
   
   this_00 = this->textEngine;
-  puVar1 = *(undefined4 **)(this_00 + 8);
+  puVar1 = *(undefined4 **)((char *)this_00 + 8);
   ghidra::lib::_Destroy_range___x28_x29((std::string *)this,unaff_EDI,unaff_ESI);
   puVar1[1] = *puVar1;
   (this_00)->render();
@@ -879,35 +879,35 @@ void Screen_UpgradeTerminal::describeModule(ModuleSaleInstance * param_1)
   (pTVar5)->addLinef((*(char **)&this->textEngine), "`3Comp. Ct.: `7%d`8/`7%d", iVar3, pTVar5);
   (this->textEngine)->addBlankLine();
   pTVar5 = *(TextEngine **)(*(int *)param_1 + 8);
-  switch(*(undefined4 *)(pTVar5 + 4)) {
+  switch(*(undefined4 *)((char *)pTVar5 + 4)) {
   case 1:
-    (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Boot Time: `#%ds",*(undefined4 *)(pTVar5 + 0x8c));
+    (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Boot Time: `#%ds",*(undefined4 *)((char *)pTVar5 + 0x8c));
     dVar6 = (double)*(float *)(*(int *)(*(int *)param_1 + 8) + 200);
     pcVar7 = "`3Pwr Gen. : `$%.0f";
     pTVar5 = extraout_ECX_02;
     goto LAB_00550f95;
   case 2:
-    dVar6 = (double)*(float *)(pTVar5 + 0xc4);
+    dVar6 = (double)*(float *)((char *)pTVar5 + 0xc4);
     pcVar7 = "`3Pwr Strge: `$%.0f";
     goto LAB_00550f95;
   case 3:
-    dVar6 = (double)*(float *)(pTVar5 + 0x108);
+    dVar6 = (double)*(float *)((char *)pTVar5 + 0x108);
     pcVar7 = "`3Plot Time: `!%.0fs";
     break;
   case 4:
-    iVar4 = (int)(*(float *)(pTVar5 + 0xe4) * 100.0 - 100.0);
+    iVar4 = (int)(*(float *)((char *)pTVar5 + 0xe4) * 100.0 - 100.0);
     pTVar5 = (TextEngine *)((uint)(iVar4 < 100) * 2 + 0x2b);
     (pTVar5)->addLinef((*(char **)&this->textEngine), "`3Sensitv. : `!%c%d%%", pTVar5, iVar4);
     pTVar5 = *(TextEngine **)(*(int *)param_1 + 8);
     (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Analysis : `!~%ds",
-               ((*(int *)(pTVar5 + 0xf8) + 1) / 2) * *(int *)(pTVar5 + 0xf4) +
-               *(int *)(pTVar5 + 0xfc));
+               ((*(int *)((char *)pTVar5 + 0xf8) + 1) / 2) * *(int *)((char *)pTVar5 + 0xf4) +
+               *(int *)((char *)pTVar5 + 0xfc));
     uVar8 = *(undefined4 *)(*(int *)(*(int *)param_1 + 8) + 0x8c);
     pTVar5 = extraout_ECX_05;
     goto LAB_005510f9;
   case 5:
     (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Tubes    : `$%.0f",
-               (double)*(float *)(pTVar5 + 0x104));
+               (double)*(float *)((char *)pTVar5 + 0x104));
     dVar6 = (double)*(float *)(*(int *)(*(int *)param_1 + 8) + 0x108);
     pcVar7 = "`3Reload   : `!%.0fs";
     pTVar5 = extraout_ECX;
@@ -920,25 +920,25 @@ LAB_00550f95:
   default:
     goto switchD_00550f76_caseD_6;
   case 7:
-    uVar8 = *(undefined4 *)(pTVar5 + 0x8c);
+    uVar8 = *(undefined4 *)((char *)pTVar5 + 0x8c);
 LAB_005510f9:
     (pTVar5)->addLinef((*(char **)&this->textEngine), "`3Boot Time: `#%ds", uVar8);
     pTVar5 = extraout_ECX_04;
     goto LAB_00551333;
   case 8:
     (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Tubes    : `!%.0fs",
-               (double)*(float *)(pTVar5 + 0x104));
+               (double)*(float *)((char *)pTVar5 + 0x104));
     dVar6 = (double)*(float *)(*(int *)(*(int *)param_1 + 8) + 0x108);
     pcVar7 = "`3Spinup   : `!%.0fs";
     pTVar5 = extraout_ECX_06;
     break;
   case 9:
-    dVar6 = (double)*(float *)(pTVar5 + 0x104);
+    dVar6 = (double)*(float *)((char *)pTVar5 + 0x104);
     pcVar7 = "`3Rotation : `!%.0f^/s";
     break;
   case 10:
     (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Spinup Tm: `!%.0fs",
-               (double)*(float *)(pTVar5 + 0x108));
+               (double)*(float *)((char *)pTVar5 + 0x108));
     (this_07)->addLinef((*(char **)&this->textEngine),"`3Calc Time: `!%.0fs",
                (double)*(float *)(*(int *)(*(int *)param_1 + 8) + 0x10c));
     dVar6 = (double)*(float *)(*(int *)(*(int *)param_1 + 8) + 0x104) * 0.5;
@@ -946,13 +946,13 @@ LAB_005510f9:
     pTVar5 = extraout_ECX_08;
     break;
   case 0xb:
-    dVar6 = (double)*(float *)(pTVar5 + 0x104);
+    dVar6 = (double)*(float *)((char *)pTVar5 + 0x104);
     pcVar7 = "`3Thrust   : `@%.0fgm/s";
     break;
   case 0xc:
     (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Hit Chce : `!%d%%",
-               (int)((float)(((*(int *)(pTVar5 + 0xec) + 1) / 2) * *(int *)(pTVar5 + 0xe8) +
-                            *(int *)(pTVar5 + 0xf0)) * 100.0 - 100.0));
+               (int)((float)(((*(int *)((char *)pTVar5 + 0xec) + 1) / 2) * *(int *)((char *)pTVar5 + 0xe8) +
+                            *(int *)((char *)pTVar5 + 0xf0)) * 100.0 - 100.0));
     (this_06)->addLinef((*(char **)&this->textEngine),"`3Reload Tm: `!%.0fs",
                (double)*(float *)(*(int *)(*(int *)param_1 + 8) + 0x108));
     dVar6 = (double)*(float *)(*(int *)(*(int *)param_1 + 8) + 0x104);
@@ -960,13 +960,13 @@ LAB_005510f9:
     pTVar5 = extraout_ECX_07;
     break;
   case 0xe:
-    (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Boot Time: `#%ds",*(undefined4 *)(pTVar5 + 0x8c));
+    (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Boot Time: `#%ds",*(undefined4 *)((char *)pTVar5 + 0x8c));
     fVar1 = *(float *)(*(int *)(*(int *)param_1 + 8) + 0x104);
     pcVar7 = "`3Sync Time: `!%.0fs";
     pTVar5 = extraout_ECX_00;
     goto LAB_00551036;
   case 0xf:
-    (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Boot Time: `#%ds",*(undefined4 *)(pTVar5 + 0x8c));
+    (pTVar5)->addLinef((*(char **)&this->textEngine),"`3Boot Time: `#%ds",*(undefined4 *)((char *)pTVar5 + 0x8c));
     (this_05)->addLinef((*(char **)&this->textEngine),"`3Range    : `!%.0fs",
                (double)*(float *)(*(int *)(*(int *)param_1 + 8) + 0x104));
     fVar1 = *(float *)(*(int *)(*(int *)param_1 + 8) + 0x108);
@@ -1474,18 +1474,18 @@ void Screen_UpgradeTerminal::cmd_Pods(bool hg_pdb_p0, std::vector<std::string> h
       (this->textEngine)->addLine(*(std::string *)(&local_58));
       iVar13 = 0;
       this_00 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
-      pCVar11 = this_00 + 0xc;
+      pCVar11 = (CargoHold *)((char *)this_00 + 0xc);
       do {
         if (iVar13 < *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0xe4)) {
           if ((iVar13 < 0) ||
-             (((0 < *(int *)(this_00 + 8) && (*(int *)(this_00 + 8) <= iVar13)) ||
+             (((0 < *(int *)((char *)this_00 + 8) && (*(int *)((char *)this_00 + 8) <= iVar13)) ||
               (*(int *)pCVar11 == 0)))) {
             ((TextEngine *)this_00)->addLinef((*(char **)&this->textEngine));
           }
           else {
             pTVar6 = (TextEngine *)(this_00)->describePod((int)local_2c, SUB41(iVar13,0));
             // [seh] local_8._0_1_ = 1;
-            if (0xf < *(uint *)(pTVar6 + 0x14)) {
+            if (0xf < *(uint *)((char *)pTVar6 + 0x14)) {
               pTVar6 = *(TextEngine **)pTVar6;
             }
             local_58 = 0x551f3f;
@@ -1507,7 +1507,7 @@ void Screen_UpgradeTerminal::cmd_Pods(bool hg_pdb_p0, std::vector<std::string> h
           }
         }
         iVar13 = iVar13 + 1;
-        pCVar11 = pCVar11 + 4;
+        pCVar11 = (CargoHold *)((char *)pCVar11 + 4);
       } while (iVar13 < 0xe);
       goto LAB_0055236e;
     }
@@ -1741,7 +1741,7 @@ void Screen_UpgradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg
             bVar3 = ghidra::lib::_Traits_equal___x28_x29(pcVar11,param_3[10],pcVar4,unaff_EDI);
             if (bVar3) {
               pTVar6 = ghidra::any_singleton();
-              iVar5 = *(int *)(pTVar6 + 0x11c);
+              iVar5 = *(int *)((char *)pTVar6 + 0x11c);
               *(uint *)(iVar5 + 0x5c) = local_34;
               *(undefined4 *)(iVar5 + 0x60) = 1;
               *(undefined4 *)(iVar5 + 0x48) = 1;
@@ -1811,7 +1811,7 @@ LAB_00552710:
         bVar3 = (pTVar6)->currentComponentPurchaseValid(this->textEngine);
         if (!bVar3) {
           pTVar6 = ghidra::any_singleton();
-          *(undefined4 *)(*(int *)(pTVar6 + 0x11c) + 0x48) = 0;
+          *(undefined4 *)(*(int *)((char *)pTVar6 + 0x11c) + 0x48) = 0;
           goto LAB_00552987;
         }
         (*(undefined2 *)&this->isSell) = 0;
@@ -1884,7 +1884,7 @@ LAB_005527fe:
                 iVar7 = iVar8;
               }
               iVar5 = iVar5 + -1;
-              pCVar12 = pCVar12 + 8;
+              pCVar12 = (CargoHold *)((char *)pCVar12 + 8);
             } while (iVar5 != 0);
             if (iVar7 == 0) {
               local_60[0] = (std::string)0x0;
@@ -2014,7 +2014,7 @@ LAB_00552b0b:
         iVar4 = iVar4 + 1;
         this_00 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
         if ((iVar4 < 0) ||
-           (((0 < *(int *)(this_00 + 8) && (*(int *)(this_00 + 8) <= iVar4)) ||
+           (((0 < *(int *)((char *)this_00 + 8) && (*(int *)((char *)this_00 + 8) <= iVar4)) ||
             (*(int *)(this_00 + iVar4 * 4 + 0xc) == 0)))) {
           uVar5 = 0x1f;
           pcVar2 = "`$Error:`3 no pod in this slot.";

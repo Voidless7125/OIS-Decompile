@@ -17,7 +17,7 @@ Menu * MenuManager::getMenu(int param_1)
   if (uVar3 != 0) {
     do {
       pMVar1 = *(Menu **)(*(int *)((char *)this + 4) + uVar2 * 4);
-      if (*(int *)(pMVar1 + 0x278) == param_1) {
+      if (*(int *)((char *)pMVar1 + 0x278) == param_1) {
         return pMVar1;
       }
       uVar2 = uVar2 + 1;
@@ -89,7 +89,7 @@ void MenuManager::resetGame()
   if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x30e) != '\0') {
     pPVar6 = ghidra::any_singleton();
     local_14 = 0;
-    iVar1 = *(int *)(pPVar6 + 0x2d4);
+    iVar1 = *(int *)((char *)pPVar6 + 0x2d4);
     iVar8 = *(int *)(iVar1 + 0x90);
     if (*(int *)(iVar1 + 0x94) - iVar8 >> 2 != 0) {
       do {

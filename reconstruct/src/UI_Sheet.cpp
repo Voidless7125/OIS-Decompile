@@ -332,7 +332,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
     if (this_00 != pLVar3) {
       do {
         (this_00)->~ListData();
-        this_00 = this_00 + 0x60;
+        this_00 = (ListData *)((char *)this_00 + 0x60);
       } while (this_00 != pLVar3);
       this_00 = (*(ListData **)&this->listDataBegin);
     }
@@ -418,7 +418,7 @@ UI_Sheet::~UI_Sheet()
     if (this_00 != pLVar5) {
       do {
         (this_00)->~ListData();
-        this_00 = this_00 + 0x60;
+        this_00 = (ListData *)((char *)this_00 + 0x60);
       } while (this_00 != pLVar5);
       this_00 = (*(ListData **)&this->listDataBegin);
     }
@@ -1058,7 +1058,7 @@ void UI_Sheet::specialDataCheckFunction(float param_1)
   if (this_00 != pLVar1) {
     do {
       (this_00)->~ListData();
-      this_00 = this_00 + 0x60;
+      this_00 = (ListData *)((char *)this_00 + 0x60);
     } while (this_00 != pLVar1);
     this_00 = (*(ListData **)&this->listDataBegin);
   }
@@ -1237,7 +1237,7 @@ bool UI_Sheet::keyUp(KeyCode param_1)
         if (*(KeyCode *)*puVar3 == param_1) {
           iVar10 = *this->selectionValuePtr;
           pIVar2 = ghidra::any_singleton();
-          SVar9 = *(ShipCommand *)(*(int *)(*(int *)(pIVar2 + 0xc) + iVar10 * 4) + 0x24);
+          SVar9 = *(ShipCommand *)(*(int *)(*(int *)((char *)pIVar2 + 0xc) + iVar10 * 4) + 0x24);
           pIVar2 = ghidra::any_singleton();
           (pIVar2)->setOption(SVar9, param_1);
           OISConfiguration::save();
@@ -1251,19 +1251,19 @@ bool UI_Sheet::keyUp(KeyCode param_1)
     if (param_1 == 6) {
       iVar10 = *this->selectionValuePtr;
       pIVar2 = ghidra::any_singleton();
-      iVar10 = *(int *)(*(int *)(*(int *)(pIVar2 + 0xc) + iVar10 * 4) + 0x24);
+      iVar10 = *(int *)(*(int *)(*(int *)((char *)pIVar2 + 0xc) + iVar10 * 4) + 0x24);
       pIVar2 = ghidra::any_singleton();
       uVar4 = 0;
-      iVar6 = *(int *)(pIVar2 + 0xc);
-      if (*(int *)(pIVar2 + 0x10) - iVar6 >> 2 != 0) {
+      iVar6 = *(int *)((char *)pIVar2 + 0xc);
+      if (*(int *)((char *)pIVar2 + 0x10) - iVar6 >> 2 != 0) {
         do {
           iVar6 = *(int *)(iVar6 + uVar4 * 4);
           if (*(int *)(iVar6 + 0x24) == iVar10) {
             *(undefined4 *)(iVar6 + 0x1c) = 0;
           }
           uVar4 = uVar4 + 1;
-          iVar6 = *(int *)(pIVar2 + 0xc);
-        } while (uVar4 < (uint)(*(int *)(pIVar2 + 0x10) - iVar6 >> 2));
+          iVar6 = *(int *)((char *)pIVar2 + 0xc);
+        } while (uVar4 < (uint)(*(int *)((char *)pIVar2 + 0x10) - iVar6 >> 2));
       }
       OISConfiguration::save();
       SVar8 = 8;

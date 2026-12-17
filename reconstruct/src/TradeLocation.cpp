@@ -329,7 +329,7 @@ void TradeLocation::addTradeItemInstance(TradeItemInstance * param_1, bool param
     if (uVar8 != 0) {
       do {
         this_00 = *(TradeItemInstance **)(iVar1 + uVar7 * 4);
-        if (*(int *)(this_00 + 0x14) == *(int *)(param_1 + 0x14)) {
+        if (*(int *)((char *)this_00 + 0x14) == *(int *)((char *)param_1 + 0x14)) {
           pTVar6 = (*(TradeLocation **)((char *)&this->wantedGoods + 0x4));
           _param_2 = this_00;
           puVar5 = (undefined4 *)ghidra::lib::remove___x28_x29(iVar1,pTVar6);
@@ -360,7 +360,7 @@ LAB_0049c76c:
       do {
         this_00 = *(TradeItemInstance **)(iVar1 + uVar7 * 4);
         this_01 = (TradeLocation *)((char *)&this->goodsInStock);
-        if (*(int *)(this_00 + 0x14) == *(int *)(param_1 + 0x14)) {
+        if (*(int *)((char *)this_00 + 0x14) == *(int *)((char *)param_1 + 0x14)) {
           pTVar6 = (*(TradeLocation **)((char *)&this->goodsInStock + 0x4));
           _param_2 = this_00;
           puVar5 = (undefined4 *)ghidra::lib::remove___x28_x29(iVar1,pTVar6);
@@ -378,13 +378,13 @@ LAB_0049c76c:
       } while (uVar7 < uVar8);
     }
   }
-  ppAVar4 = *(AnimationFrames ***)(this_01 + 4);
-  if (*(AnimationFrames ***)(this_01 + 8) == ppAVar4) {
+  ppAVar4 = *(AnimationFrames ***)((char *)this_01 + 4);
+  if (*(AnimationFrames ***)((char *)this_01 + 8) == ppAVar4) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)this_01,ppAVar4,(AnimationFrames **)&param_1);
     return;
   }
   *ppAVar4 = (AnimationFrames *)param_1;
-  *(int *)(this_01 + 4) = *(int *)(this_01 + 4) + 4;
+  *(int *)((char *)this_01 + 4) = *(int *)((char *)this_01 + 4) + 4;
   return;
 }
 
@@ -450,8 +450,8 @@ void TradeLocation::addContractGoods(char * param_2)
     // [seh] local_8._0_1_ = 1;
     local_1c = (TradeItemInstance *)new ((void *)(local_1c)) TradeItemInstance(*(int *)pGVar6);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    *(undefined8 *)(local_1c + 4) = 0x100000001;
-    *(undefined4 *)(local_1c + 0xc) = 1;
+    *(undefined8 *)((char *)local_1c + 4) = 0x100000001;
+    *(undefined4 *)((char *)local_1c + 0xc) = 1;
     local_18 = (AnimationFrames *)local_1c;
     piVar7 = (int *)operator_new(0x2c);
     piVar7[2] = 1;
@@ -1188,7 +1188,7 @@ LAB_0049d300:
           // [seh] ExceptionList = local_10;
           return (iVar8 - iVar2 / 2) * piVar1[1] + *piVar1;
         }
-        pGVar3 = pGVar3 + 1;
+        pGVar3 = (GameData *)((char *)pGVar3 + 1);
       } while (pGVar3 < this_00);
     }
     iVar2 = -1;
@@ -1269,7 +1269,7 @@ LAB_0049d490:
           }
           break;
         }
-        pGVar8 = pGVar8 + 1;
+        pGVar8 = (GameData *)((char *)pGVar8 + 1);
       } while (pGVar8 < pGVar11);
     }
     iVar4 = 0;
@@ -1319,7 +1319,7 @@ LAB_0049d490:
             // [seh] ExceptionList = local_10;
             return iVar4;
           }
-          pGVar8 = pGVar8 + 1;
+          pGVar8 = (GameData *)((char *)pGVar8 + 1);
           piVar3 = piVar3 + 1;
         } while (pGVar8 < pGVar11);
       }
@@ -2047,7 +2047,7 @@ void TradeLocation::getCurrentContractSummary()
       ghidra::str::append(in_stack_00000004,"[invalid contract]",0x12);
     }
     else {
-      if (*(int *)(pSVar7 + 0x24) != *(int *)(g_gameData + 0xd8)) {
+      if (*(int *)((char *)pSVar7 + 0x24) != *(int *)(g_gameData + 0xd8)) {
         strUsingArgs((char *)local_60);
         // [seh] local_8._0_1_ = 1;
         // [seh] local_8._1_3_ = 0;
@@ -2158,12 +2158,12 @@ void TradeLocation::getCurrentPassengerSummary()
   *in_stack_00000004 = (std::string)0x0;
   // [seh] local_8 = 0;
   bVar3 = false;
-  piVar8 = *(int **)(pSVar4 + 0x40c);
-  if ((uint)((int)piVar8 - *(int *)(pSVar4 + 0x408)) < 4) {
+  piVar8 = *(int **)((char *)pSVar4 + 0x40c);
+  if ((uint)((int)piVar8 - *(int *)((char *)pSVar4 + 0x408)) < 4) {
     ghidra::str::append(in_stack_00000004,"`7No passengers waiting at this station.",0x28);
-    piVar8 = *(int **)(pSVar4 + 0x40c);
+    piVar8 = *(int **)((char *)pSVar4 + 0x40c);
   }
-  piVar10 = *(int **)(pSVar4 + 0x408);
+  piVar10 = *(int **)((char *)pSVar4 + 0x408);
   bVar2 = true;
   do {
     if (piVar10 == piVar8) {
@@ -2178,7 +2178,7 @@ void TradeLocation::getCurrentPassengerSummary()
     ghidra::str::ctor
               ((std::string *)&stack0xffffff78,(std::string *)(*(int *)(iVar1 + 0xc) + 0x18));
     pSVar4 = GameData::getSpaceStation(*(std::string *)(&stack0xffffff78));
-    if (*(int *)(pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8)) {
+    if (*(int *)((char *)pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8)) {
       strUsingArgs((char *)local_48);
       // [seh] local_8 = 1;
       bVar3 = true;
@@ -2528,11 +2528,11 @@ LAB_0049e9e3:
               if (local_28 == local_2c) {
                 ghidra::lib::vector___Emplace_reallocate
                           ((ghidra::vector *)&local_30,(std::string *)local_2c,
-                           *(std::string **)(local_1c + 0x54));
+                           *(std::string **)((char *)local_1c + 0x54));
                 iVar9 = iVar9 + 1;
               }
               else {
-                ghidra::str::ctor(local_2c,*(std::string **)(local_1c + 0x54));
+                ghidra::str::ctor(local_2c,*(std::string **)((char *)local_1c + 0x54));
                 local_2c = pbVar4 + 0x18;
                 iVar9 = iVar9 + 1;
               }
@@ -2712,7 +2712,7 @@ void TradeLocation::addRandomComponents()
     pGVar3 = g_gameData;
     uVar5 = 0;
     *(undefined4 *)pAVar7 = 0x42c80000;
-    uVar10 = *(int *)(pGVar3 + 4) - *(int *)pGVar3 >> 2;
+    uVar10 = *(int *)((char *)pGVar3 + 4) - *(int *)pGVar3 >> 2;
     local_18 = pAVar7;
     if (uVar10 != 0) {
       local_18 = *(AnimationFrames **)pGVar3;
@@ -2801,13 +2801,13 @@ void TradeLocation::addRandomModules()
       local_1c = g_gameData;
       do {
         if (iVar15 < 1) goto LAB_0049f26c;
-        iVar8 = *(int *)(local_1c + 0x10);
+        iVar8 = *(int *)((char *)local_1c + 0x10);
         iVar15 = iVar15 + -1;
-        iVar12 = *(int *)(local_1c + 0xc);
+        iVar12 = *(int *)((char *)local_1c + 0xc);
         iVar6 = rand();
         pSVar1 = *(ShipModuleClass **)
-                  (*(int *)(local_1c + 0xc) + (iVar6 % ((iVar8 - iVar12 >> 2) + -1)) * 4);
-      } while ((*(int *)(pSVar1 + 4) != local_18) || (*(int *)(pSVar1 + 0x90) < 1));
+                  (*(int *)((char *)local_1c + 0xc) + (iVar6 % ((iVar8 - iVar12 >> 2) + -1)) * 4);
+      } while ((*(int *)((char *)pSVar1 + 4) != local_18) || (*(int *)((char *)pSVar1 + 0x90) < 1));
       if (pSVar1 != (ShipModuleClass *)0x0) {
         pSVar7 = (ShipModule *)operator_new(0x88);
         // [seh] local_8 = 0;
@@ -2923,8 +2923,8 @@ LAB_0049f1fb:
           }
           else {
             local_1c = *(GameData **)(pSVar7 + 8);
-            puVar14 = *(undefined4 **)(local_1c + 0x120);
-            iVar8 = *(int *)(local_1c + 0x124) - (int)puVar14 >> 2;
+            puVar14 = *(undefined4 **)((char *)local_1c + 0x120);
+            iVar8 = *(int *)((char *)local_1c + 0x124) - (int)puVar14 >> 2;
             if (iVar8 != 0) {
               if (iVar8 == 1) {
                 pMVar10 = (ModuleConfiguration *)*puVar14;
@@ -2938,9 +2938,9 @@ LAB_0049f1fb:
                   pSVar7 = (ShipModule *)local_24;
                   if (iVar8 < 1) break;
                   iVar8 = iVar8 + -1;
-                  iVar6 = *(int *)(local_1c + 0x124) - (int)puVar14;
+                  iVar6 = *(int *)((char *)local_1c + 0x124) - (int)puVar14;
                   iVar12 = rand();
-                  puVar14 = *(undefined4 **)(local_1c + 0x120);
+                  puVar14 = *(undefined4 **)((char *)local_1c + 0x120);
                   pMVar10 = (ModuleConfiguration *)puVar14[iVar12 % (iVar6 >> 2)];
                   pSVar7 = (ShipModule *)local_24;
                 } while (*(int *)pMVar10 == 0);
@@ -3042,14 +3042,14 @@ void TradeLocation::clearShipsForSale()
       // [seh] local_8 = 0;
       local_14 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      pbVar2 = *(std::string **)(local_14 + 0x88);
-      puVar5 = (undefined4 *)ghidra::lib::remove___x28_x29(*(undefined4 *)(local_14 + 0x84),pbVar2);
+      pbVar2 = *(std::string **)((char *)local_14 + 0x88);
+      puVar5 = (undefined4 *)ghidra::lib::remove___x28_x29(*(undefined4 *)((char *)local_14 + 0x84),pbVar2);
       pbVar12 = (std::string *)*puVar5;
       if (pbVar12 != pbVar2) {
         pbVar6 = ghidra::lib::_Move_unchecked___x28_x29(pbVar12,pbVar3,unaff_EDI);
         ghidra::lib::_Destroy_range_t
                   ((std::string *)pbVar12,(std::string *)pbVar3,(ghidra::lib::allocator_t *)unaff_EDI);
-        *(std::string **)(local_14 + 0x88) = pbVar6;
+        *(std::string **)((char *)local_14 + 0x88) = pbVar6;
       }
       if (0xf < local_20) {
         pnVar10 = (nothrow_t *)(local_20 + 1);
@@ -3187,7 +3187,7 @@ void TradeLocation::regenerateShipsForSale()
                   iVar18 = rand();
                   pMVar11 = (MetaGameAction *)(iVar18 % (iVar2 - iVar15 >> 2));
                   for (pMVar8 = local_1c; local_34 = pMVar11, pMVar8 != (MetaGameAction *)ppMVar12;
-                      pMVar8 = pMVar8 + 4) {
+                      pMVar8 = (MetaGameAction *)((char *)pMVar8 + 4)) {
                     if (*(MetaGameAction **)pMVar8 == pMVar11) {
                       if (pMVar8 != (MetaGameAction *)ppMVar12) goto LAB_0049f746;
                       break;
@@ -3372,10 +3372,10 @@ void TradeLocation::generateShip(ShipSale * param_1)
   local_1c = 0xf;
   local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
   // [seh] local_8 = 0;
-  uVar10 = *(uint *)(param_1 + 0x14);
+  uVar10 = *(uint *)((char *)param_1 + 0x14);
   local_40 = 0;
   local_3c = 0;
-  uVar1 = *(uint *)(param_1 + 0x10);
+  uVar1 = *(uint *)((char *)param_1 + 0x10);
   bVar6 = ghidra::lib::_Traits_equal___x28_x29("secondhand",10,local_18,unaff_EDI);
   pSVar4 = local_4c;
   if (bVar6) {
@@ -3411,7 +3411,7 @@ void TradeLocation::generateShip(ShipSale * param_1)
             break;
           }
         }
-        local_34 = local_34 + 1;
+        local_34 = (ShipClass *)((char *)local_34 + 1);
         local_44 = local_44 + 4;
       } while (local_34 != local_38);
     }
@@ -3452,24 +3452,24 @@ void TradeLocation::generateShip(ShipSale * param_1)
         operator_delete(pvVar26,pnVar21);
       }
       if (local_34 != (ShipClass *)0x0) {
-        pSVar14 = local_34 + 0x60;
+        pSVar14 = (ShipClass *)((char *)local_34 + 0x60);
         if ((ShipClass *)local_30 != pSVar14) {
-          if (0xf < *(uint *)(local_34 + 0x74)) {
+          if (0xf < *(uint *)((char *)local_34 + 0x74)) {
             pSVar14 = *(ShipClass **)pSVar14;
           }
           ghidra::str::assign
-                    ((std::string *)local_30,(char *)pSVar14,*(uint *)(local_34 + 0x70));
+                    ((std::string *)local_30,(char *)pSVar14,*(uint *)((char *)local_34 + 0x70));
         }
         iVar25 = 100;
         do {
           pSVar22 = (ShipConfiguration *)0x0;
           if (iVar25 < 1) break;
-          iVar8 = *(int *)(local_34 + 0x188);
+          iVar8 = *(int *)((char *)local_34 + 0x188);
           iVar25 = iVar25 + 1;
-          iVar16 = *(int *)(local_34 + 0x184);
+          iVar16 = *(int *)((char *)local_34 + 0x184);
           iVar9 = rand();
           pSVar22 = *(ShipConfiguration **)
-                     (*(int *)(local_34 + 0x184) + (iVar9 % (iVar8 - iVar16 >> 2)) * 4);
+                     (*(int *)((char *)local_34 + 0x184) + (iVar9 % (iVar8 - iVar16 >> 2)) * 4);
         } while (pSVar22[0x31] == (ShipConfiguration)0x0);
         pSVar14 = local_34;
         uVar10 = rand();
@@ -3538,7 +3538,7 @@ void TradeLocation::generateShip(ShipSale * param_1)
     pSVar14 = GameData::getShipClassWithIdentifier(*(std::string *)(&uStack_88));
     local_34 = pSVar14;
     ghidra::str::ctor
-              ((std::string *)&uStack_88,(std::string *)(pSVar4 + 0x18));
+              ((std::string *)&uStack_88,(std::string *)((char *)pSVar4 + 0x18));
     pSVar22 = (pSVar14)->getShipConfiguration(*(std::string *)(&uStack_88));
 LAB_0049fba5:
     if (pSVar14 != (ShipClass *)0x0) {
@@ -3554,7 +3554,7 @@ LAB_0049fba5:
       // [seh] local_8._0_1_ = 2;
       pSVar14 = (ShipClass *)new ((void *)(pSVar12)) Ship(local_34, 9);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      local_48 = (AnimationFrames *)(local_4c + 0x18);
+      local_48 = (AnimationFrames *)((char *)local_4c + 0x18);
       local_44 = (Ship *)pSVar14;
       local_34 = pSVar14;
       ghidra::str::ctor((std::string *)&uStack_88,(std::string *)local_48);
@@ -3562,12 +3562,12 @@ LAB_0049fba5:
       pGVar3 = g_gameData;
       if (pSVar22[0x31] == (ShipConfiguration)0x0) {
         pbVar23 = (std::string *)(pSVar22 + 0x18);
-        if ((std::string *)(pSVar14 + 0x32c) != pbVar23) {
+        if ((std::string *)((char *)pSVar14 + 0x32c) != pbVar23) {
           if (0xf < *(uint *)(pSVar22 + 0x2c)) {
             pbVar23 = *(std::string **)pbVar23;
           }
           ghidra::str::assign
-                    ((std::string *)(pSVar14 + 0x32c),(char *)pbVar23,*(uint *)(pSVar22 + 0x28));
+                    ((std::string *)((char *)pSVar14 + 0x32c),(char *)pbVar23,*(uint *)(pSVar22 + 0x28));
         }
       }
       else {
@@ -3576,13 +3576,13 @@ LAB_0049fba5:
           do {
             pSVar14 = local_34;
             if (iVar25 < 1) goto LAB_0049fca9;
-            iVar8 = *(int *)(pGVar3 + 0x10);
+            iVar8 = *(int *)((char *)pGVar3 + 0x10);
             iVar25 = iVar25 + -1;
-            iVar16 = *(int *)(pGVar3 + 0xc);
+            iVar16 = *(int *)((char *)pGVar3 + 0xc);
             iVar9 = rand();
             pSVar2 = *(ShipModuleClass **)
-                      (*(int *)(pGVar3 + 0xc) + (iVar9 % (iVar8 - iVar16 >> 2)) * 4);
-          } while (*(ModuleType *)(pSVar2 + 4) != local_40);
+                      (*(int *)((char *)pGVar3 + 0xc) + (iVar9 % (iVar8 - iVar16 >> 2)) * 4);
+          } while (*(ModuleType *)((char *)pSVar2 + 4) != local_40);
           pSVar14 = local_34;
           if (pSVar2 != (ShipModuleClass *)0x0) {
             local_38 = (ShipClass *)operator_new(0x88);
@@ -3594,16 +3594,16 @@ LAB_0049fba5:
               local_40 = 0;
             }
             else {
-              (*(SystemManager **)(local_34 + 0x40))->addModule(pSVar15, -1);
+              (*(SystemManager **)((char *)local_34 + 0x40))->addModule(pSVar15, -1);
             }
           }
         }
 LAB_0049fca9:
         pSVar5 = local_34;
         if (local_3c != 0) {
-          this_00 = *(SystemManager **)(pSVar14 + 0x40);
-          for (puVar18 = *(undefined4 **)(this_00 + 0x3c);
-              puVar18 != *(undefined4 **)(this_00 + 0x40); puVar18 = puVar18 + 1) {
+          this_00 = *(SystemManager **)((char *)pSVar14 + 0x40);
+          for (puVar18 = *(undefined4 **)((char *)this_00 + 0x3c);
+              puVar18 != *(undefined4 **)((char *)this_00 + 0x40); puVar18 = puVar18 + 1) {
             pSVar15 = (ShipModule *)*puVar18;
             if (*(ModuleType *)(*(int *)(pSVar15 + 8) + 4) == local_3c) {
               (this_00)->removeModule(pSVar15);
@@ -3634,11 +3634,11 @@ LAB_0049fce2:
             iVar8 = iVar8 + 1 + iVar16 % 6;
             iVar25 = iVar25 + -1;
           } while (iVar25 != 0);
-          piVar17 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(local_34 + 0x14c),(int *)&local_38);
+          piVar17 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)local_34 + 0x14c),(int *)&local_38);
           *piVar17 = iVar8;
         }
-        local_38 = *(ShipClass **)(*(int *)(pSVar14 + 0x40) + 0x40);
-        pSVar14 = *(ShipClass **)(*(int *)(pSVar14 + 0x40) + 0x3c);
+        local_38 = *(ShipClass **)(*(int *)((char *)pSVar14 + 0x40) + 0x40);
+        pSVar14 = *(ShipClass **)(*(int *)((char *)pSVar14 + 0x40) + 0x3c);
         if (pSVar14 != local_38) {
           do {
             piVar17 = *(int **)pSVar14;
@@ -3663,13 +3663,13 @@ LAB_0049fce2:
                 piVar17[0x17] = (int)fVar27;
               }
             }
-            pSVar14 = pSVar14 + 4;
+            pSVar14 = (ShipClass *)((char *)pSVar14 + 4);
           } while (pSVar14 != local_38);
         }
         pSVar14 = local_34;
         ((Ship *)local_34)->generateSaleDescription(local_40, local_3c);
       }
-      *(ShipSale **)(pSVar14 + 0x328) = local_4c;
+      *(ShipSale **)((char *)pSVar14 + 0x328) = local_4c;
       ppAVar20 = (*(AnimationFrames ***)((char *)&this->shipsForSale + 0x4));
       if ((*(AnimationFrames ***)((char *)&this->shipsForSale + 0x8)) == ppAVar20) {
         ghidra::lib::vector___Emplace_reallocate

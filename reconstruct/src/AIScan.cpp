@@ -472,8 +472,8 @@ LAB_0050085a:
       ghidra::str::assign((std::string *)&stack0xffffff44,"play",4);
       // [seh] local_8._0_1_ = 6;
       Analytics::logEvent(*(std::string *)(&stack0xffffff74), *(std::string *)(&stack0xffffff5c), *(std::string *)(&stack0xffffff44), 0.0f);
-      local_54 = (Stats *)(local_4c + 0x20);
-      if (0xf < *(uint *)(local_4c + 0x34)) {
+      local_54 = (Stats *)((char *)local_4c + 0x20);
+      if (0xf < *(uint *)((char *)local_4c + 0x34)) {
         local_54 = *(Stats **)local_54;
       }
       pGStack_98 = (Good *)((*(int *)&this->scanTarget) + 8);
@@ -496,7 +496,7 @@ LAB_0050085a:
       local_54 = aSStack_b8;
       // [seh] local_8._0_1_ = 0xf;
       ghidra::str::ctor
-                ((std::string *)aSStack_b8,(std::string *)(local_4c + 0x20));
+                ((std::string *)aSStack_b8,(std::string *)((char *)local_4c + 0x20));
       // [seh] local_8._0_1_ = 0x10;
       pEVar6 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
@@ -521,14 +521,14 @@ LAB_00500955:
       local_50 = GameData::getSpaceStation(*(std::string *)(local_88));
       local_54 = (Stats *)((*(int *)&this->scanTarget) + 0x238);
       pAVar7 = ghidra::any_singleton();
-      this_01 = *(std::string **)(pAVar7 + 0xc);
-      if (*(std::string **)(pAVar7 + 0x10) == this_01) {
+      this_01 = *(std::string **)((char *)pAVar7 + 0xc);
+      if (*(std::string **)((char *)pAVar7 + 0x10) == this_01) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)(pAVar7 + 8),(std::string *)this_01,(std::string *)local_54);
+                  ((ghidra::vector *)((char *)pAVar7 + 8),(std::string *)this_01,(std::string *)local_54);
       }
       else {
         ghidra::str::ctor(this_01,(std::string *)local_54);
-        *(int *)(pAVar7 + 0xc) = *(int *)(pAVar7 + 0xc) + 0x18;
+        *(int *)((char *)pAVar7 + 0xc) = *(int *)((char *)pAVar7 + 0xc) + 0x18;
       }
       pSVar5 = local_50;
       iVar3 = (*(int *)&this->scanTarget);
@@ -566,8 +566,8 @@ LAB_00500955:
         ghidra::str::assign((std::string *)&stack0xffffff44,"play",4);
         // [seh] local_8._0_1_ = 6;
         Analytics::logEvent(*(std::string *)(&stack0xffffff74), *(std::string *)(&stack0xffffff5c), *(std::string *)(&stack0xffffff44), 0.0f);
-        local_54 = (Stats *)(local_4c + 0x20);
-        if (0xf < *(uint *)(local_4c + 0x34)) {
+        local_54 = (Stats *)((char *)local_4c + 0x20);
+        if (0xf < *(uint *)((char *)local_4c + 0x34)) {
           local_54 = *(Stats **)local_54;
         }
         pGStack_98 = local_64 + 4;
@@ -590,7 +590,7 @@ LAB_00500955:
         ghidra::str::assign((std::string *)&local_a0,"SMUGGLING FINE",0xe);
         // [seh] local_8._0_1_ = 0x17;
         ghidra::str::ctor
-                  ((std::string *)aSStack_b8,(std::string *)(local_4c + 0x20));
+                  ((std::string *)aSStack_b8,(std::string *)((char *)local_4c + 0x20));
         // [seh] local_8._0_1_ = 0x18;
         pEVar6 = ghidra::any_singleton();
         // [seh] local_8 = CONCAT31(local_8._1_3_,6);
@@ -738,7 +738,7 @@ LAB_00500f53:
   this_00 = (*(LogSystem **)&this->scanTarget);
   if (((byte *)this_00)[0x234] != (byte)0x0) {
     uStack_6c = 0x500fe7;
-    (this_00)->addLogLine(*(LogPriority *)(this_00 + 0x224), (char *)&DAT_00000002);
+    (this_00)->addLogLine(*(LogPriority *)((char *)this_00 + 0x224), (char *)&DAT_00000002);
   }
   if (0xf < local_1c._4_4_) {
     pnVar4 = (nothrow_t *)(local_1c._4_4_ + 1);
