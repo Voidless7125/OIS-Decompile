@@ -33,3 +33,43 @@ public:
     static bool m_talkMode;  // data symbol used as PresentationData::m_talkMode
     static undefined4 m_talkingTo;  // data symbol used as PresentationData::m_talkingTo
 };
+
+// ---------------------------------------------------------------------------
+// Layout (M2 batch 2, verified 2026-12-17): PresentationData has NO instance data members.
+//
+// Decompile C/ois.exe/game/PresentationData.c (478 lines) defines 13 functions,
+// every one `__cdecl PresentationData::...` with no receiver parameter
+// (PresentationData.h); all 13 mangled names in ois.pdb are `@@YA` (static
+// free functions): checkRoomObjectState, checkHasSelectedDirection,
+// checkNavMapLockedToShip, doMoveMapLeft/Right/Up/Down, doMapZoomIn/Out,
+// doRecenterMapOnShip, moveMap, isLocalCommand, getShipCommandFunction.
+// There is no constructor, no destructor, no vtable, no `operator_new` for the
+// class and no `(PresentationData *)` cast or receiver local in the dump.
+// `.agent/scan_generic.py PresentationData` -> 0 accesses / 0 offsets.
+//
+// The 13 *static data* symbols declared above live in static storage in
+// ois.exe/globals.c (NOT part of the instance layout):
+//   m_mapZoomLevel            int            [globals.c:872]
+//   m_tabletMapZoomLevel      int            [globals.c:873]
+//   m_selectedHeading         double         [globals.c:879]
+//   m_tabletHeader            std::string    [globals.c:1639]
+//   m_tabletScreen            std::string    [globals.c:1641]
+//   m_tabletFooter            std::string    [globals.c:1642]
+//   m_mapCenterPoint          Vec2           [globals.c:1750]
+//   m_lockToShip              bool           [globals.c:1751]
+//   m_tabletLockToShip        bool           [globals.c:1857]
+//   m_tabletMapCenterPoint    Vec2           [globals.c:1859]
+//   m_talkingTo               std::string    [globals.c:1891]
+//   m_talkMode                bool           [globals.c:1893]
+//   m_tabletMapSelectedSector int            [globals.c:2239]
+// Consumers in other dumps use the qualified form `PresentationData::m_...`
+// (UI_HelmControl.c:221, PresentationInterface.c:814-815, ShipData.c:4455,
+// ShipTextData.c:9947, UI_NavMap.c:124, Ship.c:6862); the static members
+// declared above keep those references resolving through this header.  (The
+// string-typed ones, m_tabletHeader/Screen/Footer and m_talkingTo, keep the
+// M1 placeholder type `undefined4` in this header; globals.c types them
+// basic_string<char,...>.)
+//
+// Stateless empty class -> sizeof(PresentationData) == 1.
+static_assert(sizeof(PresentationData) == 1,
+              "PresentationData is stateless - see .agent/presentationdata_offsets.md");

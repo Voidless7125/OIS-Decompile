@@ -17,4 +17,42 @@ public:
     RoomObject * getObject(int param_1);
     RoomObject * getObjectClickedOn(Vec2 param_1);
     std::string * getObjectTooltipText(Vec2 param_1);
+
+    // Layout (M2 batch 2, verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/Room.c and DataLoader.c:43616-44585;
+    // sizeof 0xb0 (operator_new(0xb0) in DataLoader::createRoom + inlined ctor).
+    // Types: float 4, int 4, pointer 4, std::string 0x18 (size +0x10, cap +0x14),
+    // Vec2 8, Vec3 12, Color3B 3.
+    float field_0x00;                          // +0x000  1.0f; no key in createRoom, no access in Room.c  [DataLoader.c:43625]
+    float soundEngine;                         // +0x004  sound volume, key "sound_engine", default 1.0f  [DataLoader.c:43626, :44540]
+    float soundPower;                          // +0x008  sound volume, key "sound_power", default 1.0f  [DataLoader.c:43627, :44458]
+    float soundComputers;                      // +0x00c  sound volume, key "sound_computers", default 1.0f  [DataLoader.c:43628, :44499]
+    float soundAircon;                         // +0x010  sound volume, key "sound_aircon", default 1.0f  [DataLoader.c:43629, :44417]
+    float soundComms;                          // +0x014  sound volume, key "sound_comms", default 1.0f  [DataLoader.c:43630, :44581]
+    float field_0x18;                          // +0x018  1.0f; no key in createRoom, no access in Room.c  [DataLoader.c:43631]
+    int roomId;                                // +0x01c  room id, key "roomid" (atoi), default 0  [DataLoader.c:43632, :43678]
+    std::string shipId;                        // +0x020  std::string, key "shipid" (size +0x30, cap +0x34)  [DataLoader.c:43624, :43633-43634, :43696]
+    int screenInWide;                          // +0x038  int, key "screeninwide" (atoi), default -1  [DataLoader.c:43637, :43835]
+    int messageScreenInWide;                   // +0x03c  int, key "messagescreeninwide" (atoi), default -1  [DataLoader.c:43638, :43887]
+    float lightLevel;                          // +0x040  ambient-light intensity, key "lightlevel", default -1.0f = none; render: != -1.0 -> BaseLight::setIntensity  [DataLoader.c:43639, :44376; Room.c:150-155]
+    std::string name;                          // +0x044  std::string, key "name" (size +0x54, cap +0x58)  [DataLoader.c:43636, :43640-43641, :43744]
+    std::string shortName;                     // +0x05c  std::string, key "shortname" (size +0x6c, cap +0x70)  [DataLoader.c:43643-43645, :43771]
+    Vec3 cameraPos;                            // +0x074  camera position Vec3 (x/y/z at +0x74/+0x78/+0x7c), keys "cameraposx/y/z"; copied to PresentationInterface+0x3b4 (Vec3)  [DataLoader.c:43651, :43940/:43993/:44046; Room.c:184-188; PresentationInterface.c:135, :1692]
+    Vec3 cameraRot;                            // +0x080  camera rotation Vec3 (x/y/z at +0x80/+0x84/+0x88), keys "camerarotx/y/z"; no access in Room.c  [DataLoader.c:43654, :44099/:44152/:44206]
+    Color3B ambientColor;                      // +0x08c  ambient light colour Color3B (r/g/b), keys "r"/"g"/"b", default white 0xff,0xff,0xff; address passed to AmbientLight vtable slot +0x25c  [DataLoader.c:43657, :44248/:44291/:44334; Room.c:155-156]
+    char pad_0x8f[1];                          // +0x08f  alignment filler before the pointer-aligned vector at +0x90
+    void * objectsBegin;                       // +0x090  std::vector<RoomObject*> begin; `vector<>` cast at Room.c:243, 4-byte elements  [DataLoader.c:43658; Room.c:18-19, :236-244]
+    void * objectsEnd;                         // +0x094  std::vector<RoomObject*> end; count = (end - begin) >> 2  [DataLoader.c:43659; Room.c:19, :239]
+    void * objectsCap;                         // +0x098  std::vector<RoomObject*> capacity; compared with objectsEnd before _Emplace_reallocate  [DataLoader.c:43660; Room.c:237]
+    AmbientLight * ambientLight;               // +0x09c  cocos2d::AmbientLight*: created in render, addChild'd to roomNode, setIntensity(lightLevel), colour slot +0x25c(this+0x8c); cleanupRoom calls slot +0x138(1) (removeFromParentAndCleanup) and clears it  [DataLoader.c:43662; Room.c:152-156, :208-210]
+    Node * roomNode;                           // +0x0a0  cocos2d::Node*: render stores its stack pointer arg here (Ghidra typed that arg `float param_1`), calls slot +0x10c (addChild) with ambientLight, passes it as parent to RoomObject::render  [DataLoader.c:43663; Room.c:27-28, :82-83, :138-139, :156-157, :315-316, :344, :371]
+    void * cameraPositionsBegin;               // +0x0a4  std::vector<CameraPos> begin (element 0x1c = 28: two Vec3 + one dword); render clears it and emplaces one CameraPos per interactive RoomObject  [DataLoader.c:43664; Room.c:83-91, :116-127]
+    void * cameraPositionsEnd;                 // +0x0a8  std::vector<CameraPos> end; advanced by 0x1c per element  [DataLoader.c:43665; Room.c:83, :95, :115-116, :126-127]
+    void * cameraPositionsCap;                 // +0x0ac  std::vector<CameraPos> capacity  [DataLoader.c:43666; Room.c:116]
 };
+
+// Room is 0xb0 bytes: DataLoader.c:43616 `operator_new(0xb0)` in
+// DataLoader::createRoom followed by the inlined constructor
+// (DataLoader.c:43617-43667).  No vtable (no virtual functions, no ctor/dtor
+// symbols in ois.pdb).  See .agent/room_offsets.md.
+static_assert(sizeof(Room) == 0xb0, "Room layout: sizeof 0xb0 from DataLoader.c:43616");
