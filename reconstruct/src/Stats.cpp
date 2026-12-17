@@ -362,7 +362,7 @@ bool Stats::storeStats()
   } while ((int)ppuVar11 < 0x5e196c);
   local_64 = 0;
   pGVar10 = g_gameData;
-  if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x40) - *(int *)((char *)g_gameData + 0x3c) >> 2 != 0) {
     do {
       iVar4 = **(int **)(*(int *)((char *)pGVar10 + 0x3c) + local_64 * 4);
       if (iVar4 < 1000) {
@@ -560,7 +560,7 @@ void Stats::onUserStatsReceived(UserStatsReceived_t * param_1)
         ppuVar11 = ppuVar11 + 1;
       } while ((int)ppuVar11 < 0x5e196c);
       uVar12 = 0;
-      if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
+      if (*(int *)((char *)g_gameData + 0x40) - *(int *)((char *)g_gameData + 0x3c) >> 2 != 0) {
         do {
           strUsingArgs((char *)local_30);
           // [seh] local_8 = 1;
@@ -606,11 +606,11 @@ LAB_00520088:
           local_20 = 0;
           local_1c = 0xf;
           local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
-        } while (uVar12 < (uint)(*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2));
+        } while (uVar12 < (uint)(*(int *)((char *)g_gameData + 0x40) - *(int *)((char *)g_gameData + 0x3c) >> 2));
       }
       uVar12 = 0;
       pGVar9 = g_gameData;
-      if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
+      if (*(int *)((char *)g_gameData + 0x40) - *(int *)((char *)g_gameData + 0x3c) >> 2 != 0) {
         do {
           uVar13 = 0;
           iVar4 = *(int *)(*(int *)((char *)pGVar9 + 0x3c) + uVar12 * 4);
