@@ -217,7 +217,7 @@ LAB_004ac173:
       // [seh] local_8._0_1_ = 3;
       ghidra::str::ctor(abStack_140,(std::string *)local_30);
       // [seh] local_8._0_1_ = 0;
-      new ((void *)(local_90)) ListData(*(undefined4 *)((char *)this_00 + 0x10));
+      new ((void *)(local_90)) ListData(*(undefined4 *)((char *)this_00 + 0x10), *(std::string *)&abStack_140, -1, *(std::string *)&local_124, *(Color3B *)&local_ac, -999, false);
       // [seh] local_8 = CONCAT31(local_8._1_3_,4);
       (this_00)->getCurrentGenerationRate();
       fVar21 = 0.0;
