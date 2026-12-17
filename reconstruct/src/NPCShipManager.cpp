@@ -267,8 +267,8 @@ void NPCShipManager::setFreighterDestination(Ship * param_1, SpaceStation * para
     local_28 = 1;
   }
   uVar8 = 0;
-  puVar10 = *(undefined4 **)(g_gameData + 0x84);
-  uVar7 = *(int *)(g_gameData + 0x88) - (int)puVar10 >> 2;
+  puVar10 = *(undefined4 **)((char *)g_gameData + 0x84);
+  uVar7 = *(int *)((char *)g_gameData + 0x88) - (int)puVar10 >> 2;
   if (uVar7 != 0) {
     do {
       local_24 = (int *)puVar10[uVar8];
@@ -403,7 +403,7 @@ void NPCShipManager::generateNewPoliceVessel(int param_1)
   pNVar3 = ghidra::any_singleton();
   (pNVar3)->generatePoliceRego();
   // [seh] local_8._0_1_ = 2;
-  for (puVar7 = *(undefined4 **)(g_gameData + 0x3c); puVar7 != *(undefined4 **)(g_gameData + 0x40);
+  for (puVar7 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar7 != *(undefined4 **)((char *)g_gameData + 0x40);
       puVar7 = puVar7 + 1) {
     this_00 = (Sector *)*puVar7;
     if (*(int *)this_00 == param_1) goto LAB_004a9eef;
@@ -582,14 +582,14 @@ Ship * NPCShipManager::generateNewMilitaryVessel(int param_1)
   // [seh] local_8._0_1_ = 1;
   pNVar3 = ghidra::any_singleton();
   (pNVar3)->generatePoliceRego();
-  for (puVar4 = *(undefined4 **)(g_gameData + 0x3c); puVar4 != *(undefined4 **)(g_gameData + 0x40);
+  for (puVar4 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar4 != *(undefined4 **)((char *)g_gameData + 0x40);
       puVar4 = puVar4 + 1) {
     pSVar9 = (Sector *)*puVar4;
     if (*(int *)pSVar9 == param_1) goto LAB_004aa25f;
   }
   pSVar9 = (Sector *)0x0;
 LAB_004aa25f:
-  if (*(int *)(g_gameData + 0xd0) == 0) {
+  if (*(int *)((char *)g_gameData + 0xd0) == 0) {
     // [seh] local_8 = 4;
   }
   else {
@@ -761,14 +761,14 @@ Ship * NPCShipManager::generateNewPirateVessel(int param_1)
   // [seh] local_8._0_1_ = 2;
   this_00 = ghidra::any_singleton();
   (this_00)->generateGeneralRego();
-  for (puVar1 = *(undefined4 **)(g_gameData + 0x3c); puVar1 != *(undefined4 **)(g_gameData + 0x40);
+  for (puVar1 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar1 != *(undefined4 **)((char *)g_gameData + 0x40);
       puVar1 = puVar1 + 1) {
     pSVar7 = (Sector *)*puVar1;
     if (*(int *)pSVar7 == param_1) goto LAB_004aa663;
   }
   pSVar7 = (Sector *)0x0;
 LAB_004aa663:
-  if (*(int *)(g_gameData + 0xd0) == 0) {
+  if (*(int *)((char *)g_gameData + 0xd0) == 0) {
     // [seh] local_8 = 5;
   }
   else {
@@ -777,7 +777,7 @@ LAB_004aa663:
   uStack_b0 = 0x4aa6d6;
   pNVar2 = (pSVar7)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
   if (pNVar2 == (NavPoint *)0x0) {
-    if (*(int *)(g_gameData + 0xd0) == 0) {
+    if (*(int *)((char *)g_gameData + 0xd0) == 0) {
       // [seh] local_8 = 7;
     }
     else {
@@ -786,7 +786,7 @@ LAB_004aa663:
     uStack_b0 = 0x4aa76b;
     pNVar2 = (pSVar7)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
     if (pNVar2 != (NavPoint *)0x0) goto LAB_004aa811;
-    if (*(int *)(g_gameData + 0xd0) == 0) {
+    if (*(int *)((char *)g_gameData + 0xd0) == 0) {
       // [seh] local_8 = 9;
     }
     else {
@@ -944,20 +944,20 @@ Ship * NPCShipManager::generateVesselFromBounty(Bounty * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar4 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  puVar6 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar6 != *(undefined4 **)(g_gameData + 0x40)) {
+  puVar6 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar6 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     do {
       pSVar9 = (Sector *)*puVar6;
       if (*(int *)pSVar9 == *(int *)(*(int *)((char *)param_1 + 0x4c) + 0x18)) goto LAB_004aaad7;
       puVar6 = puVar6 + 1;
-    } while (puVar6 != *(undefined4 **)(g_gameData + 0x40));
+    } while (puVar6 != *(undefined4 **)((char *)g_gameData + 0x40));
   }
   pSVar9 = (Sector *)0x0;
 LAB_004aaad7:
   // [seh] local_8 = (uint)(*(int *)(g_gameData + 0xd0) == 0);
   local_18 = (pSVar9)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
   if (local_18 == (NavPoint *)0x0) {
-    if (*(int *)(g_gameData + 0xd0) == 0) {
+    if (*(int *)((char *)g_gameData + 0xd0) == 0) {
       // [seh] local_8 = 3;
     }
     else {
@@ -965,7 +965,7 @@ LAB_004aaad7:
     }
     local_18 = (pSVar9)->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
     if (local_18 == (NavPoint *)0x0) {
-      if (*(int *)(g_gameData + 0xd0) == 0) {
+      if (*(int *)((char *)g_gameData + 0xd0) == 0) {
         // [seh] local_8 = 5;
       }
       else {
@@ -1067,7 +1067,7 @@ SpaceStation * NPCShipManager::getRandomSpaceStation(int param_1, Ship * param_2
   // [seh] puStack_c = &DAT_005bdd58;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  for (puVar5 = *(undefined4 **)(g_gameData + 0x3c); puVar5 != *(undefined4 **)(g_gameData + 0x40);
+  for (puVar5 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar5 != *(undefined4 **)((char *)g_gameData + 0x40);
       puVar5 = puVar5 + 1) {
     piVar9 = (int *)*puVar5;
     if (*piVar9 == param_1) goto LAB_004aaedf;
@@ -1562,7 +1562,7 @@ void NPCShipManager::runSectorLogic(int param_1)
   int *local_48;
   SpaceStation *pSVar13;
   
-  if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x312) != '\0') {
+  if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x312) != '\0') {
     uVar17 = 0;
     iVar18 = 0;
     iVar11 = param_1 * 0xc;
@@ -1609,7 +1609,7 @@ void NPCShipManager::runSectorLogic(int param_1)
       (local_4c)->generateNewPoliceVessel(*(int *)pNVar5);
       local_4c = (*(NPCShipManager **)&this->sectorInfosBegin);
     }
-    local_48 = *(int **)(*(int *)(g_gameData + 0xcc) + 0xb4);
+    local_48 = *(int **)(*(int *)((char *)g_gameData + 0xcc) + 0xb4);
     if (local_48 == (int *)0xffffffff) {
       local_4c = (*(NPCShipManager **)&this->sectorInfosBegin);
       local_48 = (&SM_PirateCount)[*(int *)((char *)local_4c + iVar11 + 8)];
@@ -1635,13 +1635,13 @@ void NPCShipManager::runSectorLogic(int param_1)
     if (iVar19 < (int)local_48) {
       (pNVar5)->generateNewPirateVessel(*(int *)((char *)local_4c + iVar11));
     }
-    piVar7 = *(int **)(g_gameData + 0x9c);
-    iVar19 = *(int *)(g_gameData + 0xa0) - (int)piVar7 >> 2;
+    piVar7 = *(int **)((char *)g_gameData + 0x9c);
+    iVar19 = *(int *)((char *)g_gameData + 0xa0) - (int)piVar7 >> 2;
     piVar12 = (int *)0x0;
     if (iVar19 != 0) {
       do {
         iVar18 = *piVar7;
-        if (((*(int *)(iVar18 + 0x1c) == *(int *)(g_gameData + 0xd8)) &&
+        if (((*(int *)(iVar18 + 0x1c) == *(int *)((char *)g_gameData + 0xd8)) &&
             (*(char *)(iVar18 + 0x18) != '\0')) && ((int)piVar12 < (int)*(int **)(iVar18 + 0x58))) {
           piVar12 = *(int **)(iVar18 + 0x58);
         }
@@ -1676,17 +1676,17 @@ void NPCShipManager::runSectorLogic(int param_1)
     }
     uVar16 = 0;
     pGVar15 = g_gameData;
-    if (*(int *)(g_gameData + 0x134) - *(int *)(g_gameData + 0x130) >> 2 != 0) {
+    if (*(int *)((char *)g_gameData + 0x134) - *(int *)((char *)g_gameData + 0x130) >> 2 != 0) {
       do {
         iVar19 = *(int *)(*(int *)((char *)pGVar15 + 0x130) + uVar16 * 4);
         if (*(int *)(*(int *)(iVar19 + 0x4c) + 0x18) == **(int **)((char *)pGVar15 + 0xd8)) {
           uStack_a0 = 0x4ab987;
           ghidra::str::ctor(abStack_98,(std::string *)(iVar19 + 0x34));
-          pSVar6 = (*(Sector **)(g_gameData + 0xd8))->getShip();
+          pSVar6 = (*(Sector **)((char *)g_gameData + 0xd8))->getShip();
           pGVar15 = g_gameData;
           if (pSVar6 == (Ship *)0x0) {
             debugPrint("WORLD","Spawning a bounty here.");
-            (this_00)->generateVesselFromBounty(*(Bounty **)(*(int *)(g_gameData + 0x130) + uVar16 * 4));
+            (this_00)->generateVesselFromBounty(*(Bounty **)(*(int *)((char *)g_gameData + 0x130) + uVar16 * 4));
             pGVar15 = g_gameData;
           }
         }
@@ -1914,7 +1914,7 @@ void NPCShipManager::runPoliceVesselLogic(Ship * param_1)
         }
       }
     }
-    ghidra::str::assign((std::string *)(g_gameLogic + 0x194),"",0);
+    ghidra::str::assign((std::string *)((char *)g_gameLogic + 0x194),"",0);
   }
   if (pNVar13 == (NavPoint *)0x0) {
     debugPrint("WARNING","Unable to generate valid waypoint within 20gms of %s");
