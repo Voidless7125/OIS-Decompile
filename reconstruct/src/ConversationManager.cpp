@@ -388,14 +388,14 @@ void ConversationManager::addConversationOptionReq(std::string hg_pdb_p0, int hg
             ghidra::str::ctor(abStack_40,(std::string *)&stack0x00000028);
             local_14 = (MetaGameAction *)new ((void *)(pRVar6)) Requirement();
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-            ppMVar2 = *(MetaGameAction ***)(pCVar5 + 0x68);
-            if (*(MetaGameAction ***)(pCVar5 + 0x6c) == ppMVar2) {
+            ppMVar2 = *(MetaGameAction ***)((char *)pCVar5 + 0x68);
+            if (*(MetaGameAction ***)((char *)pCVar5 + 0x6c) == ppMVar2) {
               uStack_34 = 0x438c94;
-              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pCVar5 + 100),ppMVar2,&local_14);
+              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)pCVar5 + 100),ppMVar2,&local_14);
             }
             else {
               *ppMVar2 = local_14;
-              *(int *)(pCVar5 + 0x68) = *(int *)(pCVar5 + 0x68) + 4;
+              *(int *)((char *)pCVar5 + 0x68) = *(int *)((char *)pCVar5 + 0x68) + 4;
             }
           }
           break;
@@ -507,13 +507,13 @@ void ConversationManager::addConversationOptionAction(std::string hg_pdb_p0, int
             ghidra::str::ctor(abStack_40,(std::string *)&stack0x0000002c);
             local_14 = (MetaGameAction *)new ((void *)(pMVar6)) MetaGameAction(in_stack_00000028);
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-            ppMVar1 = *(MetaGameAction ***)(pCVar5 + 0x5c);
-            if (*(MetaGameAction ***)(pCVar5 + 0x60) == ppMVar1) {
-              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pCVar5 + 0x58),ppMVar1,&local_14);
+            ppMVar1 = *(MetaGameAction ***)((char *)pCVar5 + 0x5c);
+            if (*(MetaGameAction ***)((char *)pCVar5 + 0x60) == ppMVar1) {
+              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)pCVar5 + 0x58),ppMVar1,&local_14);
             }
             else {
               *ppMVar1 = local_14;
-              *(int *)(pCVar5 + 0x5c) = *(int *)(pCVar5 + 0x5c) + 4;
+              *(int *)((char *)pCVar5 + 0x5c) = *(int *)((char *)pCVar5 + 0x5c) + 4;
             }
             goto LAB_00438de2;
           }
@@ -901,11 +901,11 @@ void ConversationManager::performElementActions(ConversationElement * param_1)
   uint uVar1;
   
   if ((param_1 != (ConversationElement *)0x0) &&
-     (uVar1 = 0, *(int *)(param_1 + 0x58) - *(int *)(param_1 + 0x54) >> 2 != 0)) {
+     (uVar1 = 0, *(int *)((char *)param_1 + 0x58) - *(int *)((char *)param_1 + 0x54) >> 2 != 0)) {
     do {
-      (*(MetaGameAction **)(*(int *)(param_1 + 0x54) + uVar1 * 4))->perform();
+      (*(MetaGameAction **)(*(int *)((char *)param_1 + 0x54) + uVar1 * 4))->perform();
       uVar1 = uVar1 + 1;
-    } while (uVar1 < (uint)(*(int *)(param_1 + 0x58) - *(int *)(param_1 + 0x54) >> 2));
+    } while (uVar1 < (uint)(*(int *)((char *)param_1 + 0x58) - *(int *)((char *)param_1 + 0x54) >> 2));
   }
   return;
 }
