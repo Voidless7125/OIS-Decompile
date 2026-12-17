@@ -8,24 +8,24 @@
 ConversationElement::ConversationElement(int param_1, int param_2)
 
 {
-  *(int *)this = param_2;
-  *(int *)((char *)this + 4) = param_1;
-  ((char *)this)[8] = (byte)0x1;
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined4 *)((char *)this + 0x20) = 0xf;
-  ((char *)this)[0xc] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined4 *)((char *)this + 0x38) = 0xf;
-  ((char *)this)[0x24] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x4c) = 0;
-  *(undefined4 *)((char *)this + 0x50) = 0xf;
-  ((char *)this)[0x3c] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x54) = 0;
-  *(undefined4 *)((char *)this + 0x58) = 0;
-  *(undefined4 *)((char *)this + 0x5c) = 0;
-  *(undefined4 *)((char *)this + 0x60) = 0;
-  *(undefined4 *)((char *)this + 100) = 0;
-  *(undefined4 *)((char *)this + 0x68) = 0;
+  this->id = param_2;
+  this->field_0x04 = param_1;
+  this->field_0x08 = (byte)0x1;
+  (*(undefined4 *)((char *)&this->field_0x0c + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x0c + 0x14)) = 0xf;
+  (*(char *)&this->field_0x0c) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x24 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x24 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x24) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->text + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->text + 0x14)) = 0xf;
+  (*(char *)&this->text) = (byte)0x0;
+  (*(undefined4 *)&this->unknownListBegin) = 0;
+  (*(undefined4 *)&this->unknownListEnd) = 0;
+  (*(undefined4 *)&this->unknownListCap) = 0;
+  (*(undefined4 *)&this->optionsBegin) = 0;
+  (*(undefined4 *)&this->optionsEnd) = 0;
+  (*(undefined4 *)&this->optionsCap) = 0;
   return;
 }
 
@@ -39,10 +39,10 @@ ConversationOption * ConversationElement::getOption(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)((char *)this + 100) - *(int *)((char *)this + 0x60) >> 2;
+  uVar3 = (*(int *)&this->optionsEnd) - (*(int *)&this->optionsBegin) >> 2;
   if (uVar3 != 0) {
     do {
-      pCVar1 = *(ConversationOption **)(*(int *)((char *)this + 0x60) + uVar2 * 4);
+      pCVar1 = *(ConversationOption **)((*(int *)&this->optionsBegin) + uVar2 * 4);
       if (*(int *)pCVar1 == param_1) {
         return pCVar1;
       }

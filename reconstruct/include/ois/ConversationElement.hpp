@@ -10,4 +10,34 @@ public:
     ConversationOption * getOption(int param_1);
     ConversationElement() {}
 
+// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/ConversationElement.c
+// (2 definitions, 17 offsets: ctor :10-28 and getOption :43-51).
+//
+// sizeof(ConversationElement) == 0x6c -- ConversationManager.c:75 `operator_new(0x6c)`
+// immediately before the ConversationElement ctor (:76), and PrivateCommsManager.c:3878,
+// :3998, :4136, :4188, :4239 `operator_new(0x6c)` before the same ctor.  32-bit MSVC:
+// pointers 4, std::string 0x18 (size +0x10, cap +0x14).  No base class, no vtable.
+//
+// int id +0x00; int field_0x04 +0x04 (second ctor arg); bool +0x08 (set 1); three
+// std::strings at +0x0c/+0x24/+0x3c (only +0x3c is assigned by callers, text); an
+// unknown vector-like triple at +0x54/+0x58/+0x5c cleared in the ctor; vector of
+// ConversationOption* at +0x60/+0x64/+0x68 (getOption walks it with stride 4).
+// Offsets/types/evidence: .agent/conversationelement_offsets.md; asserts in
+// .agent/check_conversationelement_layout.cpp.
+    int id;                                    // +0x000  int conversation-element id (ctor param_2; duplicate-id check compares it, getOption matches option id against it)  [ConversationElement.c:10; ConversationManager.c:60; PrivateCommsManager.c:3880]
+    int field_0x04;                            // +0x004  int second ctor arg param_1 (0 in all PrivateCommsManager callers; previous element pointer pAVar5 in ConversationManager.c:76)  [ConversationElement.c:11; ConversationManager.c:76; PrivateCommsManager.c:3880, :4000, :4138, :4190]
+    bool field_0x08;                           // +0x008  byte flag set to 1 by the ctor; never read in dump  [ConversationElement.c:12]
+    char pad_0x09[3];                          // +0x009  alignment filler / no access in dump
+    std::string field_0x0c;                    // +0x00c  std::string (size +0x1c, cap +0x20) cleared in ctor; never assigned elsewhere in dump  [ConversationElement.c:13-15]
+    std::string field_0x24;                    // +0x024  std::string (size +0x34, cap +0x38) cleared in ctor; never assigned elsewhere in dump  [ConversationElement.c:16-18]
+    std::string text;                          // +0x03c  std::string element text (size +0x4c, cap +0x50); assigned by callers  [ConversationElement.c:19-21; ConversationManager.c:78-83; PrivateCommsManager.c:3885]
+    void * unknownListBegin;                   // +0x054  std::vector-like triple begin, cleared in ctor (element type unknown); never accessed elsewhere in dump  [ConversationElement.c:22]
+    void * unknownListEnd;                     // +0x058  std::vector-like triple end, cleared in ctor; never accessed elsewhere in dump  [ConversationElement.c:23]
+    void * unknownListCap;                     // +0x05c  std::vector-like triple capacity, cleared in ctor; never accessed elsewhere in dump  [ConversationElement.c:24]
+    void * optionsBegin;                       // +0x060  std::vector<ConversationOption*> begin (elements 4 bytes): getOption walks it and compares each option's first int with the requested id  [ConversationElement.c:43-51; ConversationManager.c:279-286]
+    void * optionsEnd;                         // +0x064  std::vector<ConversationOption*> end; advanced by 4 per option  [ConversationElement.c:43; ConversationManager.c:286]
+    void * optionsCap;                         // +0x068  std::vector<ConversationOption*> capacity  [ConversationElement.c:27; ConversationManager.c:280]
 };
+
+static_assert(sizeof(ConversationElement) == 0x6c,
+              "ConversationElement layout - see .agent/conversationelement_layout.py");
