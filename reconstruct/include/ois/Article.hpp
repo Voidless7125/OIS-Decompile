@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include "ois/DateTime.hpp"
 #include <vector>
 
 class Article {
@@ -21,8 +22,8 @@ public:
     float delay;                               // +0x68  "delay"; copied into publishTimer
     std::string nameKey;                       // +0x6c  map key in ComputerSystem::renderArticle (0x18)
     int importance;                            // +0x84  "importance": low/medium/high -> 0..2
-    undefined1 date[0x18];                     // +0x88  DateTime "date" (DateTime layout not recovered yet)
-    undefined1 publishDate[0x18];              // +0xa0  DateTime copy of date, decremented (see above)
+    DateTime date;                             // +0x88  "date" (DateTime, sizeof 0x18: Article.c:76-80 copies 0x18 bytes to publishDate; DataLoader.c:208 `local_e0 = local_c4 + 0x88` passed to DateTime::setFromString at :404)
+    DateTime publishDate;                      // +0xa0  copy of date, decremented in runLogic by relativeTime hours (Article.c:81-82 `DateTime::decrement((DateTime *)(this + 0xa0),*(int *)(this + 0xb8))`)
     int relativeTime;                          // +0xb8  "relativetime", default -1
     std::string publication;                   // +0xbc  "publication" (0x18)
     std::vector<Requirement *> requirements;   // +0xd4  "req" entries (0xc)
