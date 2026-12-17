@@ -338,9 +338,10 @@ public:
     static std::string * replaceSubstring(std::string param_1, std::string param_2, std::string param_3);
     static std::string * stringWithVars(std::string param_1, Ship * param_2, Ship * param_3, int param_4);
     static Ship * currentlyBoardedShip;  // data symbol used as ShipData::currentlyBoardedShip
-    static undefined4 privateComms;  // data symbol used as ShipData::privateComms
-    static undefined4 rtComms;  // data symbol used as ShipData::rtComms
-    static undefined4 shipsLogCurrentItem;  // data symbol used as ShipData::shipsLogCurrentItem
+    // wt-8 §15 / ois_globals.hpp:2458-2461, Decompile C LogSystem.c:465-468: all three statics are std::string
+    static std::string privateComms;  // data symbol used as ShipData::privateComms
+    static std::string rtComms;  // data symbol used as ShipData::rtComms
+    static std::string shipsLogCurrentItem;  // data symbol used as ShipData::shipsLogCurrentItem
 };
 
 // ---------------------------------------------------------------------------

@@ -463,7 +463,7 @@ void LogSystem::setHistoryItem(int param_1)
       }
       ghidra::str::assign(this_00,(char *)pbVar4,*(uint *)(pbVar1 + 0x10));
     }
-    if ((*(char *)((*(int *)&this->ship) + 0x234) != '\0') && ((undefined4 *)this_00 != &ShipData::shipsLogCurrentItem)) {
+    if ((*(char *)((*(int *)&this->ship) + 0x234) != '\0') && ((undefined4 *)this_00 != (undefined4 *)&ShipData::shipsLogCurrentItem)) {
       if (0xf < (*(uint *)((char *)&this->historyText + 0x14))) {
         this_00 = *(std::string **)this_00;
       }
