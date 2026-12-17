@@ -285,11 +285,16 @@ LAB_004a9215:
                                         (iVar6 % (iVar14 - iVar4 >> 2)) * 4);
                     iVar14 = iVar17;
                   } while (*(int *)(pVVar13 + 0xc) < iVar5);
-                  local_40 = (AnimationFrames *)
-                             ((Vec2 *)&local_70)->getDistanceSq(*pVVar13);
-                  local_2c = (SyntheticObject *)(0x5f3759df - ((uint)local_40 >> 1));
-                } while ((1.5 - (float)local_40 * 0.5 * (float)local_2c * (float)local_2c) *
-                         (float)local_2c * (float)local_40 < 100.0);
+                  // M3: Quake rsqrt magic-number idiom on float bits (Ghidra typed the
+                  // slots as AnimationFrames* / SyntheticObject* because the stack slots
+                  // are reused for pointers elsewhere).
+                  {
+                    float fDistSq = ((Vec2 *)&local_70)->getDistanceSq(*pVVar13);
+                    uint uBits = 0x5f3759df - (*(uint *)&fDistSq >> 1);
+                    float fInv = *(float *)&uBits;
+                    if ((1.5 - fDistSq * 0.5 * fInv * fInv) * fInv * fDistSq >= 100.0) break;
+                  }
+                } while (true);
 LAB_004a93ad:
                 // [seh] local_8 = (uint)local_8._1_3_ << 8;
                 if (pVVar13 == (Vec2 *)0x0) goto LAB_004a977e;
