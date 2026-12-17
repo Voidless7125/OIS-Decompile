@@ -167,16 +167,16 @@ UI_ModuleRepair::~UI_ModuleRepair()
     if (this_00 != pRVar4) {
       do {
         (this_00)->~Rect();
-        this_00 = this_00 + 0x14;
+        this_00 = (Rect *)((char *)this_00 + 0x14);
       } while (this_00 != pRVar4);
       this_00 = (*(Rect **)&this->selectableRectsBegin);
     }
     pnVar3 = (nothrow_t *)((((*(int *)&this->selectableRectsCap) - (int)this_00) / 0x14) * 0x14);
     pRVar4 = this_00;
     if ((nothrow_t *)0xfff < pnVar3) {
-      pRVar4 = *(Rect **)(this_00 + -4);
+      pRVar4 = *(Rect **)((char *)this_00 - 4);
       pnVar3 = pnVar3 + 0x23;
-      if ((Rect *)0x1f < this_00 + (-4 - (int)pRVar4)) goto LAB_00571e52;
+      if ((Rect *)0x1f < (Rect *)((char *)this_00 + (-4 - (int)pRVar4))) goto LAB_00571e52;
     }
     operator_delete(pRVar4,pnVar3);
     (*(undefined4 *)&this->selectableRectsBegin) = 0;
@@ -663,7 +663,7 @@ LAB_005727d6:
   }
   else {
     new (this_00) cocos2d::Rect((Rect *)&local_78);
-    *(int *)(this_00 + 0x10) = local_68;
+    *(int *)((char *)this_00 + 0x10) = local_68;
     (*(int *)&this_->selectableRectsEnd) = (*(int *)&this_->selectableRectsEnd) + 0x14;
   }
   ((Rect *)&local_78)->~Rect();
@@ -796,7 +796,7 @@ void UI_ModuleRepair::render()
   if (this_00 != pRVar2) {
     do {
       (this_00)->~Rect();
-      this_00 = this_00 + 0x14;
+      this_00 = (Rect *)((char *)this_00 + 0x14);
     } while (this_00 != pRVar2);
     this_00 = (*(Rect **)&this->selectableRectsBegin);
   }
