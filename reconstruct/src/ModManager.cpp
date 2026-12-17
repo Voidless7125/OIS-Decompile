@@ -350,15 +350,10 @@ LAB_00418a1f:
     *local_80 = (word)0x0;
     local_75 = 1;
     ghidra::str::ctor((std::string *)&uStack_c0,(std::string *)&local_44);
-    // [local workaround] free_functions.hpp declares Ghidra's prototype void loadMapFromFile(void*),
-    // but PDB ?loadMapFromFile@@YA?AV?$map@...@@V?$basic_string...@@_N@Z = std::map<std::string,
-    // std::string> loadMapFromFile(std::string, bool).  Call-site disasm 0x418b65-0x418bc3: 24-byte
-    // string temp at esp (copy-ctor 0x402720 from [ebp-0x40] == &uStack_c0), dl=1 (bool), result map
-    // in [ebp-0x84] == local_88; add esp,0x18.  Shared request filed; call through a matching
-    // function-pointer cast into the Ghidra map object for now.
+    // free_functions.hpp now declares the PDB signature std::map<std::string, std::string>
+    // loadMapFromFile(std::string, bool) (wt-9 §11).
     *(std::map<std::string, std::string> *)local_88
-        = ((std::map<std::string, std::string> (*)(std::string, bool))loadMapFromFile)
-              (*(std::string *)&uStack_c0, true);
+        = loadMapFromFile(*(std::string *)&uStack_c0, true);
     // [seh] local_8._0_1_ = 5;
     local_1c = 0;
     local_18 = 0xf;
