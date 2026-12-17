@@ -338,6 +338,9 @@ int FindNextFileW(HANDLE findFile, void *findData);
 int FindClose(HANDLE findFile);
 BOOL GetVersionExA(LPOSVERSIONINFOA versionInfo);   // OSVERSIONINFOA * (cast arg)
 BOOL GetVersionExW(LPOSVERSIONINFOW versionInfo);
+// StackWalker.cpp:279 (Decompile C StackWalker.c:538); LPVOID is not typedef'ed
+// in ghidra_compat.h, so the buffer parameter stays void *.
+BOOL ReadProcessMemory(HANDLE hProcess, LPCVOID lpBaseAddress, void *lpBuffer, SIZE_T nSize, SIZE_T *lpNumberOfBytesRead);
 
 // ---- UI list callbacks Ghidra flattened into free functions ----------------
 // Called unqualified from UI_DMenu/UI_IconTray with a ShipDataInputType and a
