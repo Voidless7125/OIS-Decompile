@@ -1382,7 +1382,7 @@ LAB_00551d28:
       if ((-1 < (int)uVar1) &&
          (this_00 = *(TextEngine **)(iVar2 + 100),
          uVar1 < (uint)(*(int *)(iVar2 + 0x68) - (int)this_00 >> 2))) {
-        iVar2 = *(int *)(this_00 + uVar1 * 4);
+        iVar2 = *(int *)((char *)this_00 + uVar1 * 4);
         (this_00)->addLinef((*(char **)&this->textEngine));
         (this_01)->addLinef((*(char **)&this->textEngine));
         (this_02)->addLinef((*(char **)&this->textEngine));
@@ -2015,12 +2015,12 @@ LAB_00552b0b:
         this_00 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
         if ((iVar4 < 0) ||
            (((0 < *(int *)((char *)this_00 + 8) && (*(int *)((char *)this_00 + 8) <= iVar4)) ||
-            (*(int *)(this_00 + iVar4 * 4 + 0xc) == 0)))) {
+            (*(int *)((char *)this_00 + iVar4 * 4 + 0xc) == 0)))) {
           uVar5 = 0x1f;
           pcVar2 = "`$Error:`3 no pod in this slot.";
         }
         else {
-          if (*(int *)(*(int *)(this_00 + iVar4 * 4 + 0xc) + 8) < 1) {
+          if (*(int *)(*(int *)((char *)this_00 + iVar4 * 4 + 0xc) + 8) < 1) {
             iVar3 = (this_00)->getPodSellCost(iVar4);
             local_38[0] = (std::string)0x0;
             ghidra::str::assign(local_38,"Pod",3);
