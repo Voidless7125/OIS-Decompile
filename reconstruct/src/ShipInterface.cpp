@@ -633,7 +633,7 @@ bool ShipInterface::doEngageCourse(Ship * param_1, int param_2, int param_3, int
                (double)((1.5 - fVar10 * 0.5 * fVar6 * fVar6) * fVar6 * fVar10);
           pLVar9 = (*(LogSystem **)&param_1->vector1Begin);
           iVar7 = (*(int *)&param_1->vector1End) - (int)pLVar9 >> 5;
-          if ((iVar7 == 0) || (*(int *)(pLVar9 + iVar7 * 0x20 + -0xc) == 0)) {
+          if ((iVar7 == 0) || (*(int *)((char *)pLVar9 + iVar7 * 0x20 + -0xc) == 0)) {
             (pLVar9)->addLogLine((*(LogPriority *)&param_1->logOrComms), (char *)0x0);
           }
           else {
