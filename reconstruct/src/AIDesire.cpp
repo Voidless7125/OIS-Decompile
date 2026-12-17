@@ -21,7 +21,7 @@ void AIDesire::removeSensorObject(SensorData * param_1)
 {
   if (((*(int *)&this->target) != 0) &&
      ((*(uint *)&this->target) ==
-      (-(uint)(*(int *)(param_1 + 0x130) != 0) & *(int *)(param_1 + 0x130) + 8U))) {
+      (-(uint)(*(int *)((char *)param_1 + 0x130) != 0) & *(int *)((char *)param_1 + 0x130) + 8U))) {
     (*(undefined4 *)&this->target) = 0;
   }
   return;

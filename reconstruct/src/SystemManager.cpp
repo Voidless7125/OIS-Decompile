@@ -923,7 +923,7 @@ void SystemManager::resetHardware(int param_1)
           *(undefined1 *)(iVar4 + 0x2c) = 0;
           *(undefined1 *)(iVar4 + 99) = 1;
           *(undefined4 *)(iVar4 + 0x24) = 0;
-          if (((*(int *)(pGVar2 + 0xcc) != 0) && (*(int *)(*(int *)(pGVar2 + 0xcc) + 0x70) == 1)) &&
+          if (((*(int *)((char *)pGVar2 + 0xcc) != 0) && (*(int *)(*(int *)((char *)pGVar2 + 0xcc) + 0x70) == 1)) &&
              (*(int *)(*(int *)(iVar4 + 8) + 4) == 7)) {
             local_40[0] = (std::string)0x0;
             ghidra::str::assign(local_40,"helm_connected",0xe);
@@ -1039,8 +1039,8 @@ void SystemManager::runAttritionLogic(float param_1)
      (((*(int *)((char *)&this->modules + 0x4)) - (*(int *)&this->modules) >> 2 != 0 &&
       (fVar10 = this->attritionTimer, this->attritionTimer = fVar10 - in_XMM1_Da,
       fVar10 - in_XMM1_Da <= 0.0)))) {
-    if ((*(int *)(*(int *)(pGVar1 + 0xcc) + 0x378) == 0) &&
-       (*(int *)(*(int *)(pGVar1 + 0xcc) + 0x380) == 0)) {
+    if ((*(int *)(*(int *)((char *)pGVar1 + 0xcc) + 0x378) == 0) &&
+       (*(int *)(*(int *)((char *)pGVar1 + 0xcc) + 0x380) == 0)) {
       iVar2 = rand();
       iVar2 = iVar2 % 0x1e + 0x12d;
     }
@@ -1217,12 +1217,12 @@ void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType pa
     iVar5 = (*(int *)&this_->ship);
     local_3c = (MetaGameAction *)param_1;
     pMVar17 = *(MetaGameAction **)(iVar5 + 0x14c);
-    pMVar8 = *(MetaGameAction **)(pMVar17 + 4);
+    pMVar8 = *(MetaGameAction **)((char *)pMVar17 + 4);
     pMVar18 = pMVar17;
-    if (((byte *)(*(MetaGameAction **)(pMVar17 + 4)))[0xd] == (byte)0x0) {
+    if (((byte *)(*(MetaGameAction **)((char *)pMVar17 + 4)))[0xd] == (byte)0x0) {
       do {
-        if (*(int *)(pMVar8 + 0x10) < (int)param_1) {
-          pMVar9 = *(MetaGameAction **)(pMVar8 + 8);
+        if (*(int *)((char *)pMVar8 + 0x10) < (int)param_1) {
+          pMVar9 = *(MetaGameAction **)((char *)pMVar8 + 8);
         }
         else {
           pMVar9 = *(MetaGameAction **)pMVar8;
@@ -1230,7 +1230,7 @@ void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType pa
         }
         pMVar8 = pMVar9;
       } while (((byte *)pMVar9)[0xd] == (byte)0x0);
-      if ((pMVar18 == pMVar17) || ((int)param_1 < *(int *)(pMVar18 + 0x10))) goto LAB_00524be2;
+      if ((pMVar18 == pMVar17) || ((int)param_1 < *(int *)((char *)pMVar18 + 0x10))) goto LAB_00524be2;
     }
     else {
 LAB_00524be2:
@@ -1247,7 +1247,7 @@ LAB_00524be2:
     if (0xf < *(uint *)((*(int *)&this_->ship) + 0x1c)) {
       puVar12 = (undefined4 *)*puVar12;
     }
-    debugPrint("GAME","%s: Hull damage: %d/%d",puVar12,*(MetaGameAction **)(pMVar18 + 0x14),local_5c
+    debugPrint("GAME","%s: Hull damage: %d/%d",puVar12,*(MetaGameAction **)((char *)pMVar18 + 0x14),local_5c
               );
     local_3c = (MetaGameAction *)param_1;
     piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
@@ -1400,13 +1400,13 @@ LAB_00524dde:
           }
           else {
             *(AnimationFrames **)local_28 = *ppAVar1;
-            local_54 = local_28 + 4;
+            local_54 = (MetaGameAction *)((char *)local_28 + 4);
             local_28 = local_54;
           }
         }
       }
       local_3c = (*(MetaGameAction **)&this_->modules);
-      local_30 = local_30 + 1;
+      local_30 = (MetaGameAction *)((char *)local_30 + 1);
     } while (local_30 < (MetaGameAction *)((*(int *)((char *)&this_->modules + 0x4)) - (int)local_3c >> 2));
     local_2c = (int *)local_58;
     local_20 = local_4c;
@@ -1524,7 +1524,7 @@ LAB_00524dde:
             }
             else {
               *(MetaGameAction **)pMVar17 = local_3c;
-              local_60 = pMVar17 + 4;
+              local_60 = (MetaGameAction *)((char *)pMVar17 + 4);
             }
             pMVar17 = local_60;
             piVar4 = (int *)ghidra::lib::remove___x28_x29(pvVar15,ppMVar21);
@@ -1553,7 +1553,7 @@ LAB_00524dde:
             if (0xf < *(uint *)((*(int *)&local_18->ship) + 0x1c)) {
               puVar13 = (undefined4 *)*puVar13;
             }
-            local_3c = local_3c + 1;
+            local_3c = (MetaGameAction *)((char *)local_3c + 1);
             debugPrint("GAME","%s: (module %d) damaging module \'%s\' for %d points of %s damage",
                        puVar13,local_3c,puVar12,local_24,(&PTR_s_Nominal_005e19c8)[(int)param_2]);
             ((ComponentInterfaceInstance *)piVar4[3])->damage(iVar14,(DamageType)param_2);

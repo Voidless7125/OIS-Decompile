@@ -242,7 +242,7 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   int *piStack_4c;
   Sprite *pSStack_48;
   Sprite *local_44;
-  ModuleRenderData local_40;
+  undefined4 local_40;
   void *local_3c;
   undefined4 uStack_38;
   undefined4 uStack_34;
@@ -270,7 +270,7 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   piStack_4c = (int *)0x0;
   pSStack_48 = (Sprite *)0x0;
   local_44 = (Sprite *)0x0;
-  *(byte *)&local_40 = 0;
+  local_40 = 0;
   local_14 = 0;
   local_204 = this_;
   new ((Color3B *)&local_208) cocos2d::Color3B('X',0xa1,'^');
@@ -397,8 +397,8 @@ LAB_00580dd3:
     local_1ec = pUVar21->rowHeight + -0x10;
     local_20c = (undefined4)(operator_new(0x460));
     local_14._0_1_ = 7;
-    piVar16 = (int *)new ((UI_StatusBar *)local_20c) UI_StatusBar(*(ScreenInterface **)(pUVar21 + 0x278),
-                                local_200,*(bool **)(pUVar21 + 0x288),fVar23,100.0,local_1f0,
+    piVar16 = (int *)new ((UI_StatusBar *)local_20c) UI_StatusBar(*(ScreenInterface **)((char *)pUVar21 + 0x278),
+                                local_200,*(bool **)((char *)pUVar21 + 0x288),fVar23,100.0,local_1f0,
                                 local_1ec);
     local_210 = 0;
     local_20c = (undefined4)((UI_BDBar *)0x0);
@@ -442,7 +442,7 @@ LAB_00580dd3:
 LAB_00581363:
   local_20c = (undefined4)(operator_new(0x458));
   local_14._0_1_ = 9;
-  piVar16 = (int *)new ((void *)(local_20c)) UI_BDBar(*(ScreenInterface **)(pUVar21 + 0x278), local_200, *(bool **)(pUVar21 + 0x288), extraout_ECX, local_1f0, local_1ec);
+  piVar16 = (int *)new ((void *)(local_20c)) UI_BDBar(*(ScreenInterface **)((char *)pUVar21 + 0x278), local_200, *(bool **)((char *)pUVar21 + 0x288), extraout_ECX, local_1f0, local_1ec);
   local_210 = 0x3f800000;
   local_20c = (undefined4)((UI_BDBar *)0x0);
   local_14._0_1_ = 10;
@@ -455,7 +455,7 @@ LAB_00581363:
   (**(code **)(*piVar16 + 0x294))();
   (**(code **)(*(int *)local_204 + 0x10c))(piVar16);
   pUVar21 = local_204;
-  local_40 = *(ModuleRenderData *)(param_1 + 0x14);
+  local_40 = *(undefined4 *)((char *)param_1 + 0x14);
   pMVar2 = (*(ModuleRenderData **)&local_204->moduleRenderDataEnd);
   local_74 = piVar11;
   local_54 = pUVar15;
@@ -468,16 +468,16 @@ LAB_00581363:
               ((ghidra::vector *)&local_204->moduleRenderDataBegin,pMVar2,(ModuleRenderData *)&local_74);
   }
   else {
-    *(Sprite **)(pMVar2 + 4) = pSVar12;
+    *(Sprite **)((char *)pMVar2 + 4) = pSVar12;
     *(int **)pMVar2 = piVar11;
     local_70 = pSVar12;
-    ghidra::str::ctor((std::string *)(pMVar2 + 8),(std::string *)&local_6c);
-    *(UIText **)(pMVar2 + 0x20) = local_54;
-    *(int **)(pMVar2 + 0x24) = piStack_50;
-    *(int **)(pMVar2 + 0x28) = piStack_4c;
-    *(Sprite **)(pMVar2 + 0x2c) = pSStack_48;
-    *(Sprite **)(pMVar2 + 0x30) = local_44;
-    pMVar2[0x34] = local_40;
+    ghidra::str::ctor((std::string *)((char *)pMVar2 + 8),(std::string *)&local_6c);
+    *(UIText **)((char *)pMVar2 + 0x20) = local_54;
+    *(int **)((char *)pMVar2 + 0x24) = piStack_50;
+    *(int **)((char *)pMVar2 + 0x28) = piStack_4c;
+    *(Sprite **)((char *)pMVar2 + 0x2c) = pSStack_48;
+    *(Sprite **)((char *)pMVar2 + 0x30) = local_44;
+    pMVar2->field_0x34 = local_40;
     (*(int *)&pUVar21->moduleRenderDataEnd) = (*(int *)&pUVar21->moduleRenderDataEnd) + 0x38;
   }
   (local_200)->~Widget();

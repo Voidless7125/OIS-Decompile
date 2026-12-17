@@ -20,7 +20,7 @@ void UI_SensorWaveform::cleanupRender()
       (**(code **)(**(int **)pUVar3 + 0x138))(1);
       *(int *)pUVar3 = 0;
     }
-    pUVar3 = pUVar3 + 4;
+    pUVar3 = (UI_SensorWaveform *)((char *)pUVar3 + 4);
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);
   uVar4 = 0;
@@ -322,7 +322,7 @@ LAB_00589584:
           uVar4 = uVar4 + 1;
         } while (uVar4 < uVar10);
       }
-      iVar11 = *(int *)(local_204 + 0x2a4);
+      iVar11 = *(int *)((char *)local_204 + 0x2a4);
       local_1e8 = local_1e4;
       if ((char)local_200 == '\0') {
         uVar4 = rand();

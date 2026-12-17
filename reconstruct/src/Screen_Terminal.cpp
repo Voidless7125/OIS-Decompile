@@ -680,11 +680,11 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
               pTVar7 = *(TextEngine **)(*(int *)(*(int *)(iVar1 + 0x40) + 0x3c) + uVar8 * 4);
               if (((byte *)pTVar7)[99] != (byte)0x0) {
                 if (((byte *)pTVar7)[0x62] == (byte)0x0) {
-                  (*(ComponentInterfaceInstance **)(pTVar7 + 0xc))->getPowerModifier();
+                  (*(ComponentInterfaceInstance **)((char *)pTVar7 + 0xc))->getPowerModifier();
                   pTVar7 = extraout_ECX_00;
                 }
                 else {
-                  (*(ComponentInterfaceInstance **)(pTVar7 + 0xc))->getPowerModifier();
+                  (*(ComponentInterfaceInstance **)((char *)pTVar7 + 0xc))->getPowerModifier();
                   pTVar7 = extraout_ECX;
                 }
               }
@@ -709,7 +709,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
           if ((((byte *)pSVar4)[99] != (byte)0x0) &&
              ((pSVar4)->getCurrentGenerationRate(), 0.0 < in_XMM0._0_4_)) {
             pTVar7 = *(TextEngine **)(iVar1 + 0x40);
-            pSVar4 = *(ShipModule **)(*(int *)(pTVar7 + 0x3c) + uVar8 * 4);
+            pSVar4 = *(ShipModule **)(*(int *)((char *)pTVar7 + 0x3c) + uVar8 * 4);
             if (((byte *)pSVar4)[99] == (byte)0x0) {
               in_XMM0 = ZEXT816(0);
             }
@@ -731,16 +731,16 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
     if (bVar5) {
       pTVar7 = *(TextEngine **)(iVar1 + 0x40);
       uVar8 = 0;
-      if (*(int *)(pTVar7 + 0x40) - *(int *)(pTVar7 + 0x3c) >> 2 != 0) {
+      if (*(int *)((char *)pTVar7 + 0x40) - *(int *)((char *)pTVar7 + 0x3c) >> 2 != 0) {
         do {
-          if (0.0 < *(float *)(*(int *)(*(int *)(*(int *)(pTVar7 + 0x3c) + uVar8 * 4) + 8) + 0xc4))
+          if (0.0 < *(float *)(*(int *)(*(int *)(*(int *)((char *)pTVar7 + 0x3c) + uVar8 * 4) + 8) + 0xc4))
           {
             local_3c = "`%%%s`2: storing `$%.2fmw`2/`$%.2fmw";
             (pTVar7)->addLinef((*(char **)&this->textEngine));
             pTVar7 = *(TextEngine **)(iVar1 + 0x40);
           }
           uVar8 = uVar8 + 1;
-        } while (uVar8 < (uint)(*(int *)(pTVar7 + 0x40) - *(int *)(pTVar7 + 0x3c) >> 2));
+        } while (uVar8 < (uint)(*(int *)((char *)pTVar7 + 0x40) - *(int *)((char *)pTVar7 + 0x3c) >> 2));
       }
       ((SystemManager *)pTVar7)->getCurrentPowerPercentage();
       (*(SystemManager **)(iVar1 + 0x40))->totalPossiblePower();
@@ -806,7 +806,7 @@ void Screen_Terminal::cmd_Inv(char param_1)
         if (this_00 == (CargoPod *)0x0) {
           ((TextEngine *)local_60)->addLinef((*(char **)&this->textEngine));
         }
-        else if ((*(int *)(this_00 + 8) < 1) || (*(int *)(this_00 + 4) == -1)) {
+        else if ((*(int *)((char *)this_00 + 8) < 1) || (*(int *)((char *)this_00 + 4) == -1)) {
           (this_00)->describeAddons();
           // [seh] local_8._0_1_ = 3;
           (this_02)->addLinef((*(char **)&this->textEngine));
@@ -825,7 +825,7 @@ void Screen_Terminal::cmd_Inv(char param_1)
           local_5c = (void *)((uint)local_5c & 0xffffff00);
         }
         else {
-          pGVar2 = (local_60)->getGood(*(int *)(this_00 + 4));
+          pGVar2 = (local_60)->getGood(*(int *)((char *)this_00 + 4));
           if (pGVar2 == (Good *)0x0) {
             (this_00)->describeAddons();
             // [seh] local_8._0_1_ = 2;
@@ -847,7 +847,7 @@ void Screen_Terminal::cmd_Inv(char param_1)
           else {
             pTVar3 = (TextEngine *)(this_00)->describeAddons();
             // [seh] local_8._0_1_ = 1;
-            if (0xf < *(uint *)(pTVar3 + 0x14)) {
+            if (0xf < *(uint *)((char *)pTVar3 + 0x14)) {
               pTVar3 = *(TextEngine **)pTVar3;
             }
             (pTVar3)->addLinef((*(char **)&this->textEngine));
@@ -871,18 +871,18 @@ LAB_0054ba81:
           }
         }
       }
-      local_60 = local_60 + 4;
+      local_60 = (GameData *)((char *)local_60 + 4);
       iVar8 = iVar8 + 1;
     } while (iVar8 < 0xf);
     pTVar3 = (TextEngine *)0x0;
     iVar8 = 7;
     piVar7 = (int *)(*(int *)((*(int *)&this->ship) + 0x1f8) + 0x10);
     do {
-      pTVar4 = pTVar3 + 0x14;
+      pTVar4 = (TextEngine *)((char *)pTVar3 + 0x14);
       if (piVar7[-1] == 0) {
         pTVar4 = pTVar3;
       }
-      pTVar3 = pTVar4 + 0x14;
+      pTVar3 = (TextEngine *)((char *)pTVar4 + 0x14);
       if (*piVar7 == 0) {
         pTVar3 = pTVar4;
       }
@@ -1171,7 +1171,7 @@ void Screen_Terminal::cmd_Module(bool hg_pdb_p0, std::vector<std::string> hg_pdb
           (this_01)->addLinef((*(char **)&this->textEngine));
           piVar6 = (int *)piVar1[3];
           pTVar5 = (TextEngine *)*piVar6;
-          if (*(int *)(pTVar5 + 0x54) - *(int *)(pTVar5 + 0x50) >> 2 != 0) {
+          if (*(int *)((char *)pTVar5 + 0x54) - *(int *)((char *)pTVar5 + 0x50) >> 2 != 0) {
             iVar4 = 0;
             pTVar8 = (TextEngine *)&DAT_00000001;
             do {
@@ -1207,7 +1207,7 @@ void Screen_Terminal::cmd_Module(bool hg_pdb_p0, std::vector<std::string> hg_pdb
               piVar6 = (int *)piVar1[3];
               pTVar5 = (TextEngine *)(*(int *)(*piVar6 + 0x54) - *(int *)(*piVar6 + 0x50) >> 2);
               bVar9 = pTVar8 < pTVar5;
-              pTVar8 = pTVar8 + 1;
+              pTVar8 = (TextEngine *)((char *)pTVar8 + 1);
             } while (bVar9);
           }
         }

@@ -210,7 +210,7 @@ void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
         local_60 = (char *)((uint)local_60 & 0xffffff00);
         ghidra::str::assign((std::string *)&local_60,"BELLIGERANCY FINE",0x11);
         // [seh] local_8._0_1_ = 8;
-        ghidra::str::ctor(abStack_78,(std::string *)(local_14 + 0x20));
+        ghidra::str::ctor(abStack_78,(std::string *)((char *)local_14 + 0x20));
         // [seh] local_8._0_1_ = 9;
       }
       else {
@@ -230,7 +230,7 @@ void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
         local_60 = (char *)((uint)local_60 & 0xffffff00);
         ghidra::str::assign((std::string *)&local_60,"PIRACY FINE",0xb);
         // [seh] local_8._0_1_ = 5;
-        ghidra::str::ctor(abStack_78,(std::string *)(local_14 + 0x20));
+        ghidra::str::ctor(abStack_78,(std::string *)((char *)local_14 + 0x20));
         // [seh] local_8._0_1_ = 6;
       }
       pEVar4 = ghidra::any_singleton();

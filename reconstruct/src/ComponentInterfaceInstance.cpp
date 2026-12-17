@@ -71,7 +71,7 @@ void ComponentInterfaceInstance::applyConfiguration(ModuleConfiguration * param_
         iVar6 = *(int *)(*(int *)(param_1 + 0x1c) + iVar1);
         uVar5 = 0;
         *puVar3 = 0x42c80000;
-        uVar9 = *(int *)(pGVar2 + 4) - *(int *)pGVar2 >> 2;
+        uVar9 = *(int *)((char *)pGVar2 + 4) - *(int *)pGVar2 >> 2;
         if (uVar9 != 0) {
           puVar7 = *(undefined4 **)pGVar2;
           do {
@@ -105,7 +105,7 @@ LAB_004374cf:
         iVar6 = *(int *)(*(int *)(param_1 + 0x34) + uVar5 * 4);
         uVar9 = 0;
         *puVar3 = 0x42c80000;
-        uVar8 = *(int *)(pGVar2 + 4) - *(int *)pGVar2 >> 2;
+        uVar8 = *(int *)((char *)pGVar2 + 4) - *(int *)pGVar2 >> 2;
         if (uVar8 != 0) {
           puVar7 = *(undefined4 **)pGVar2;
           do {
@@ -330,7 +330,7 @@ LAB_004378db:
                     if (pMVar8 == pMVar10) goto LAB_004378db;
                     break;
                   }
-                  pMVar8 = pMVar8 + 4;
+                  pMVar8 = (MetaGameAction *)((char *)pMVar8 + 4);
                   pMVar13 = pMVar14;
                   fVar2 = fVar16;
                 } while (pMVar8 != pMVar10);
@@ -340,7 +340,7 @@ LAB_004378db:
           local_24 = fVar2;
           pCVar4 = local_18;
           pMVar8 = local_1c;
-          pMVar14 = pMVar14 + 1;
+          pMVar14 = (MetaGameAction *)((char *)pMVar14 + 1);
           pMVar12 = pMVar13;
         } while ((int)pMVar14 < 0x14);
         param_2 = (DamageType)pMVar13;
@@ -367,7 +367,7 @@ LAB_004378db:
           }
           else {
             *(MetaGameAction **)pMVar10 = pMVar13;
-            local_40 = pMVar10 + 4;
+            local_40 = (MetaGameAction *)((char *)pMVar10 + 4);
           }
           pMVar8 = local_40;
           DVar3 = param_2;
@@ -426,7 +426,7 @@ LAB_00437997:
         pnVar11 = (nothrow_t *)((int)local_20 - (int)local_1c & 0xfffffffc);
         pMVar10 = local_1c;
         if ((nothrow_t *)0xfff < pnVar11) {
-          pMVar10 = *(MetaGameAction **)(local_1c + -4);
+          pMVar10 = *(MetaGameAction **)((char *)local_1c + -4);
           pnVar11 = pnVar11 + 0x23;
           if ((MetaGameAction *)0x1f < local_1c + (-4 - (int)pMVar10)) {
                     // WARNING: Subroutine does not return

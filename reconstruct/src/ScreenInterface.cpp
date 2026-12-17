@@ -794,30 +794,30 @@ LAB_00556916:
     if (((char)local_18 != '\0') && (local_20._0_1_ != '\0')) {
       if (-1 < iVar18) {
         pPVar8 = ghidra::any_singleton();
-        if (*(int *)(pPVar8 + 0x350) == 0) {
+        if (*(int *)((char *)pPVar8 + 0x350) == 0) {
           // [seh] ExceptionList = local_10;
           return;
         }
-        if ((*(int *)(pPVar8 + 0x34c) != 0) &&
-           (*(int *)(*(int *)(pPVar8 + 0x34c) + 0x388) == iVar18)) {
+        if ((*(int *)((char *)pPVar8 + 0x34c) != 0) &&
+           (*(int *)(*(int *)((char *)pPVar8 + 0x34c) + 0x388) == iVar18)) {
           // [seh] ExceptionList = local_10;
           return;
         }
-        pRVar11 = *(RoomObject **)(*(int *)(*(int *)(pPVar8 + 0x350) + 0xc) + 0x54);
+        pRVar11 = *(RoomObject **)(*(int *)(*(int *)((char *)pPVar8 + 0x350) + 0xc) + 0x54);
         iVar7 = *(int *)(pRVar11 + iVar18 * 4 + 0x624);
         iVar1 = *(int *)(pRVar11 + *(int *)(pRVar11 + 0x388) * 4 + 0x624);
         *(undefined4 *)(iVar7 + 0x168) = *(undefined4 *)(iVar1 + 0x168);
         *(undefined4 *)(iVar7 + 0x16c) = *(undefined4 *)(iVar1 + 0x16c);
         *(int *)(pRVar11 + 0x388) = iVar18;
         (pRVar11)->resetScreen(SUB41(pRVar11,0));
-        iVar7 = *(int *)(pPVar8 + 0x3a0);
-        if ((iVar7 == 0) || (pPVar8[0x39d] == (byte)0x0)) {
-          (pPVar8)->switchToConsoleID(*(int *)(pPVar8 + 0x348));
+        iVar7 = *(int *)((char *)pPVar8 + 0x3a0);
+        if ((iVar7 == 0) || (pPVar8->tabletVisible == (byte)0x0)) {
+          (pPVar8)->switchToConsoleID(*(int *)((char *)pPVar8 + 0x348));
         }
         else {
           iVar7 = *(int *)(iVar7 + 0x624 + *(int *)(iVar7 + 0x388) * 4);
-          *(int *)(pPVar8 + 0x354) = iVar7;
-          *(undefined4 *)(pPVar8 + 0x350) = *(undefined4 *)(iVar7 + 300);
+          *(int *)((char *)pPVar8 + 0x354) = iVar7;
+          *(undefined4 *)((char *)pPVar8 + 0x350) = *(undefined4 *)(iVar7 + 300);
         }
         iVar7 = -1;
         SVar20 = 8;
@@ -834,23 +834,23 @@ LAB_00556916:
         if (iVar7 != 0) {
           if ((*(char *)(iVar7 + 0x3a4) == '\0') && (*(char *)(iVar7 + 0x3a5) == '\0')) {
             pPVar8 = ghidra::any_singleton();
-            if ((((*(int *)(pPVar8 + 0x350) != 0) && (iVar7 = *(int *)(pPVar8 + 0x34c), iVar7 != 0))
+            if ((((*(int *)((char *)pPVar8 + 0x350) != 0) && (iVar7 = *(int *)((char *)pPVar8 + 0x34c), iVar7 != 0))
                 && (iVar18 = (*(int *)(iVar7 + 0x398) - *(int *)(iVar7 + 0x394)) / 0x50,
                    *(char *)(*(int *)(iVar7 + 0x394) + -0x4b + iVar18 * 0x50) != '\0')) &&
                (*(int *)(iVar7 + 0x388) != iVar18 + -2)) {
               *(undefined1 *)(iVar7 + 0x3a4) = 0;
-              *(undefined1 *)(*(int *)(pPVar8 + 0x34c) + 0x3a5) = 1;
-              iVar7 = *(int *)(pPVar8 + 0x34c);
+              *(undefined1 *)(*(int *)((char *)pPVar8 + 0x34c) + 0x3a5) = 1;
+              iVar7 = *(int *)((char *)pPVar8 + 0x34c);
               iVar18 = 0;
               if (*(char *)(*(int *)(iVar7 + 0x394) + 5 + *(int *)(iVar7 + 0x388) * 0x50) == '\0') {
                 iVar18 = *(int *)(iVar7 + 0x388);
               }
               *(int *)(iVar7 + 0x3a0) = iVar18;
-              iVar7 = *(int *)(pPVar8 + 0x34c);
+              iVar7 = *(int *)((char *)pPVar8 + 0x34c);
               iVar18 = *(int *)(iVar7 + 0x398) - *(int *)(iVar7 + 0x394);
               *(int *)(iVar7 + 0x388) = iVar18 / 0x50 + -2;
-              (*(RoomObject **)(pPVar8 + 0x34c))->resetScreen(SUB41(iVar18,0));
-              (pPVar8)->switchToConsoleID(*(int *)(pPVar8 + 0x348));
+              (*(RoomObject **)((char *)pPVar8 + 0x34c))->resetScreen(SUB41(iVar18,0));
+              (pPVar8)->switchToConsoleID(*(int *)((char *)pPVar8 + 0x348));
               SVar20 = 8;
 LAB_00556d98:
               iVar7 = -1;
@@ -863,17 +863,17 @@ LAB_00556d98:
           }
           else {
             pPVar8 = ghidra::any_singleton();
-            if ((*(int *)(pPVar8 + 0x350) != 0) &&
-               ((iVar7 = *(int *)(pPVar8 + 0x34c), iVar7 != 0 &&
+            if ((*(int *)((char *)pPVar8 + 0x350) != 0) &&
+               ((iVar7 = *(int *)((char *)pPVar8 + 0x34c), iVar7 != 0 &&
                 (*(int *)(iVar7 + 0x388) != *(int *)(iVar7 + 0x3a0))))) {
               *(undefined1 *)(iVar7 + 0x3a4) = 0;
-              *(undefined1 *)(*(int *)(pPVar8 + 0x34c) + 0x3a5) = 0;
-              iVar7 = *(int *)(pPVar8 + 0x34c);
+              *(undefined1 *)(*(int *)((char *)pPVar8 + 0x34c) + 0x3a5) = 0;
+              iVar7 = *(int *)((char *)pPVar8 + 0x34c);
               *(undefined4 *)(iVar7 + 0x388) = *(undefined4 *)(iVar7 + 0x3a0);
-              pRVar11 = *(RoomObject **)(pPVar8 + 0x34c);
+              pRVar11 = *(RoomObject **)((char *)pPVar8 + 0x34c);
 LAB_00556d82:
               (pRVar11)->resetScreen(SUB41(iVar7,0));
-              (pPVar8)->switchToConsoleID(*(int *)(pPVar8 + 0x348));
+              (pPVar8)->switchToConsoleID(*(int *)((char *)pPVar8 + 0x348));
               SVar20 = 9;
               goto LAB_00556d98;
             }
@@ -883,12 +883,12 @@ LAB_00556d82:
       else if ((iVar18 == -2) && (iVar7 = *(int *)((*(int *)&this->topBar) + 0x60), iVar7 != 0)) {
         if ((*(char *)(iVar7 + 0x3a4) == '\0') && (*(char *)(iVar7 + 0x3a5) == '\0')) {
           pPVar8 = ghidra::any_singleton();
-          if (*(int *)(pPVar8 + 0x350) != 0) {
-            pRVar11 = *(RoomObject **)(pPVar8 + 0x34c);
+          if (*(int *)((char *)pPVar8 + 0x350) != 0) {
+            pRVar11 = *(RoomObject **)((char *)pPVar8 + 0x34c);
             if (pRVar11 == (RoomObject *)0x0) {
-              iVar7 = *(int *)(*(Room **)(pPVar8 + 0x2d4) + 0x38);
+              iVar7 = *(int *)(*(Room **)((char *)pPVar8 + 0x2d4) + 0x38);
               if ((iVar7 == -1) ||
-                 (pRVar11 = (*(Room **)(pPVar8 + 0x2d4))->getObjectForScreenID(iVar7),
+                 (pRVar11 = (*(Room **)((char *)pPVar8 + 0x2d4))->getObjectForScreenID(iVar7),
                  pRVar11 == (RoomObject *)0x0)) goto LAB_00556daf;
             }
             iVar7 = (*(int *)(pRVar11 + 0x398) - *(int *)(pRVar11 + 0x394)) / 0x50;
@@ -904,7 +904,7 @@ LAB_00556d82:
                    (*(int *)(pRVar11 + 0x398) - *(int *)(pRVar11 + 0x394)) / 0x50 + -1;
               RoomObject::resetScreen
                         (pRVar11,SUB41(*(int *)(pRVar11 + 0x398) - *(int *)(pRVar11 + 0x394),0));
-              (pPVar8)->switchToConsoleID(*(int *)(pPVar8 + 0x348));
+              (pPVar8)->switchToConsoleID(*(int *)((char *)pPVar8 + 0x348));
               SVar20 = 8;
               goto LAB_00556d98;
             }
@@ -912,12 +912,12 @@ LAB_00556d82:
         }
         else {
           pPVar8 = ghidra::any_singleton();
-          if (*(int *)(pPVar8 + 0x350) != 0) {
-            pRVar11 = *(RoomObject **)(pPVar8 + 0x34c);
+          if (*(int *)((char *)pPVar8 + 0x350) != 0) {
+            pRVar11 = *(RoomObject **)((char *)pPVar8 + 0x34c);
             if (pRVar11 == (RoomObject *)0x0) {
-              iVar7 = *(int *)(*(Room **)(pPVar8 + 0x2d4) + 0x38);
+              iVar7 = *(int *)(*(Room **)((char *)pPVar8 + 0x2d4) + 0x38);
               if (iVar7 == -1) goto LAB_00556daf;
-              pRVar11 = (*(Room **)(pPVar8 + 0x2d4))->getObject(iVar7);
+              pRVar11 = (*(Room **)((char *)pPVar8 + 0x2d4))->getObject(iVar7);
             }
             iVar7 = *(int *)(pRVar11 + 0x3a0);
             if (*(int *)(pRVar11 + 0x388) != iVar7) {
@@ -954,14 +954,14 @@ LAB_00556daf:
   }
   else {
     if ((pSVar12 != pSVar15) && (pSVar15 != (ScreenElement *)0x0)) {
-      if (pSVar15[0x286] != (byte)0x0) {
+      if (pSVar15->field_0x286 != (byte)0x0) {
         (**(code **)(*(int *)pSVar15 + 0x2b4))();
         (**(code **)(*(*(int **)&this->hoveredElement) + 0x2ac))();
         pSVar15 = this->hoveredElement;
       }
       (**(code **)(*(int *)pSVar15 + 0x298))();
     }
-    if ((pSVar12[0x285] != (byte)0x0) &&
+    if ((pSVar12->field_0x285 != (byte)0x0) &&
        (local_18 = local_18 & 0xff, this->mouseIsDown != (byte)0x0)) {
       local_18 = 1;
     }
@@ -974,7 +974,7 @@ LAB_00556daf:
     local_24 = local_14 - *pfVar13;
     local_14 = local_24;
     iVar7 = (**(code **)(*(int *)pSVar12 + 0x5c))();
-    local_20 = (float)*(int *)(pSVar12 + 0x2a4) + (fVar16 - *(float *)(iVar7 + 4));
+    local_20 = (float)*(int *)((char *)pSVar12 + 0x2a4) + (fVar16 - *(float *)(iVar7 + 4));
     local_1c = local_20;
     if (this->mouseIsDown != (byte)0x0) {
       (**(code **)(*(int *)pSVar12 + 0x2a4))();
@@ -985,7 +985,7 @@ LAB_00556daf:
        (cVar4 = (**(code **)(*(*(int **)&this->selectedModule) + 0x10))(), cVar4 != '\0')) {
       if ((char)local_18 == '\0') {
         if (param_1) {
-          if (pSVar12[0x286] != (byte)0x0) {
+          if (pSVar12->field_0x286 != (byte)0x0) {
             (**(code **)(*(int *)pSVar12 + 0x2a4))();
           }
           (**(code **)(*(int *)pSVar12 + 0x298))();
@@ -994,8 +994,8 @@ LAB_00556daf:
       else {
         bVar3 = false;
         if ((this->dragID == -1) || (fastDistance(pVVar5,unaff_EDI), fVar16 <= 4.0)) {
-          if ((pSVar12[0x287] == (byte)0x0) || (pSVar12[0x27c] == (byte)0x0)) {
-            if ((pSVar12[0x286] == (byte)0x0) || (pSVar12[0x27c] == (byte)0x0)) {
+          if ((pSVar12->field_0x287 == (byte)0x0) || (pSVar12->active == (byte)0x0)) {
+            if ((pSVar12->field_0x286 == (byte)0x0) || (pSVar12->active == (byte)0x0)) {
               uStack_44 = 0x557047;
               (**(code **)(*(*(int **)&this->renderer) + 0x2c))();
             }
@@ -1011,7 +1011,7 @@ LAB_00556daf:
               (**(code **)(*(*(int **)&this->selectedElement) + 0x294))();
             }
             this->selectedElement = pSVar12;
-            pSVar12[0x418] = (byte)0x1;
+            pSVar12->selected = (byte)0x1;
             (**(code **)(*(*(int **)&this->selectedElement) + 700))();
             (**(code **)(*(*(int **)&this->selectedElement) + 0x294))();
             bVar3 = true;
@@ -1205,7 +1205,7 @@ void ScreenInterface::update(float param_1, bool param_2)
            ((iVar14 = iVar15, *(char *)(iVar15 + 99) == '\0' && (*(char *)(iVar2 + 99) != '\0')))) {
           iVar14 = iVar2;
         }
-        pCVar21 = pCVar21 + 1;
+        pCVar21 = (ConsoleDamage *)((char *)pCVar21 + 1);
         piVar16 = piVar16 + 1;
         iVar15 = iVar14;
         this_ = local_8c;
@@ -1458,7 +1458,7 @@ LAB_00557c99:
     clearToolTip(this_);
   }
   else {
-    local_75 = pSVar10[0x2dc];
+    local_75 = *(byte *)((char *)pSVar10 + 0x2dc);
     if (local_75 == (byte)0x0) {
       bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar6,(uint)unaff_EDI);
       if (bVar4) {
@@ -1466,7 +1466,7 @@ LAB_00557c99:
       }
       else {
         ghidra::str::ctor
-                  ((std::string *)&stack0xffffff40,(std::string *)(pSVar10 + 0x2c4));
+                  ((std::string *)&stack0xffffff40,(std::string *)((char *)pSVar10 + 0x2c4));
         setToolTip(this_);
       }
     }
@@ -1739,7 +1739,7 @@ LAB_005581f9:
                 iVar14 = *(int *)(local_80 + 8);
               }
               iVar15 = iVar15 + 0x20;
-              local_7c = local_7c + 1;
+              local_7c = (ConsoleDamage *)((char *)local_7c + 1);
               this_ = local_8c;
             } while (local_7c <
                      (ConsoleDamage *)(*(int *)(iVar14 + 0x118) - *(int *)(iVar14 + 0x114) >> 5));
@@ -1884,7 +1884,7 @@ LAB_005585ae:
           if (pNVar11[0x419] == (Node)0x0) {
             cocos2d::Node::visit(pNVar11);
           }
-          local_7c = local_7c + 1;
+          local_7c = (ConsoleDamage *)((char *)local_7c + 1);
           iVar14 = (*(int *)&this_->elementsBegin);
         } while (local_7c < (ConsoleDamage *)((*(int *)&this_->elementsEnd) - iVar14 >> 2));
       }
@@ -1900,7 +1900,7 @@ LAB_005585ae:
             (**(code **)(*(*(int **)&this_->hullCrackSprite) + 0x138))();
             (*(undefined4 *)&this_->hullCrackSprite) = 0;
           }
-          strUsingArgs(&stack0xffffff34,"UI_SmallCrack%d.png",*(int *)(local_7c + 0x20) + 1);
+          strUsingArgs(&stack0xffffff34,"UI_SmallCrack%d.png",*(int *)((char *)local_7c + 0x20) + 1);
           pSVar13 = loadSprite();
           this_->hullCrackSprite = pSVar13;
           (**(code **)(*(int *)pSVar13 + 0x2c))();

@@ -405,7 +405,7 @@ void MetaGameAction::perform()
     }
   }
   else if (iVar12 == 3) {
-    if (this->amount <= *(int *)(pBVar1 + 0x1c)) {
+    if (this->amount <= *(int *)((char *)pBVar1 + 0x1c)) {
       ghidra::str::assign((std::string *)&stack0xffffff8c,"Transfer",8);
       (pBVar1)->addTransaction(0, 0, *(std::string *)(&stack0xffffff8c));
       debugPrint("GAME","Took %d credits from player.");
@@ -440,7 +440,7 @@ void MetaGameAction::perform()
       uVar23 = 0;
       *(undefined4 *)pSVar10 = 0x42c80000;
       pGVar5 = g_gameData;
-      uVar26 = *(int *)(pGVar4 + 4) - *(int *)pGVar4 >> 2;
+      uVar26 = *(int *)((char *)pGVar4 + 4) - *(int *)pGVar4 >> 2;
       if (uVar26 != 0) {
         local_14 = *(int **)pGVar4;
         puVar21 = local_14;
@@ -456,7 +456,7 @@ void MetaGameAction::perform()
       uVar11 = 0;
 LAB_004a445e:
       *(undefined4 *)(pSVar10 + 4) = uVar11;
-      (*(CargoHold **)(*(int *)(pGVar5 + 0xd0) + 0x1f8))->addComponent(pSVar10);
+      (*(CargoHold **)(*(int *)((char *)pGVar5 + 0xd0) + 0x1f8))->addComponent(pSVar10);
       debugPrint("GAME","gave player component of type \'%s\'");
       // [seh] ExceptionList = local_10;
       return;
@@ -472,7 +472,7 @@ LAB_004a445e:
       pCVar3 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
       bVar6 = (pCVar3)->hasComponent(iVar12);
       if (bVar6) {
-        (pCVar3)->removeComponent(*(ShipComponent **)(*(int *)(pCVar3 + 0x44) + iVar12 * 4))
+        (pCVar3)->removeComponent(*(ShipComponent **)(*(int *)((char *)pCVar3 + 0x44) + iVar12 * 4))
         ;
         debugPrint("GAME","took component of type \'%d\' from player");
         // [seh] ExceptionList = local_10;

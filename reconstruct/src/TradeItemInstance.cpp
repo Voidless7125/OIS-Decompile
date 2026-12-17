@@ -22,8 +22,8 @@ TradeItemInstance::TradeItemInstance(int param_1)
   this->field_0x0c = 0;
   this->field_0x10 = 0;
   this->definitionIndex = param_1;
-  puVar2 = *(undefined4 **)(pGVar1 + 0x84);
-  uVar3 = *(int *)(pGVar1 + 0x88) - (int)puVar2 >> 2;
+  puVar2 = *(undefined4 **)((char *)pGVar1 + 0x84);
+  uVar3 = *(int *)((char *)pGVar1 + 0x88) - (int)puVar2 >> 2;
   if (uVar3 != 0) {
     do {
       piVar5 = (int *)*puVar2;

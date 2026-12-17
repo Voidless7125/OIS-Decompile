@@ -82,21 +82,21 @@ void Screen_RTComms::configure()
     pCVar4 = (CommsManager *)operator_new(0x20);
     ghidra::Singleton<void>::instance = pCVar4;
     *(undefined ***)pCVar4 = (undefined **)(CommsManager::vftable);
-    *(undefined4 *)(pCVar4 + 4) = 0x50;
-    *(undefined4 *)(pCVar4 + 8) = 0x28;
+    *(undefined4 *)((char *)pCVar4 + 4) = 0x50;
+    *(undefined4 *)((char *)pCVar4 + 8) = 0x28;
     ((byte *)(pCVar4))[0xc] = 0;
-    *(undefined4 *)(pCVar4 + 0x14) = 0;
-    *(undefined4 *)(pCVar4 + 0x18) = 0;
-    *(undefined4 *)(pCVar4 + 0x1c) = 0;
+    *(undefined4 *)((char *)pCVar4 + 0x14) = 0;
+    *(undefined4 *)((char *)pCVar4 + 0x18) = 0;
+    *(undefined4 *)((char *)pCVar4 + 0x1c) = 0;
     uVar3 = (*(undefined4 *)&this->textEngine);
   }
-  *(undefined4 *)(pCVar4 + 0x10) = uVar3;
+  *(undefined4 *)((char *)pCVar4 + 0x10) = uVar3;
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"`%RTCOMMS v1.10",0xf);
   // [seh] local_8._0_1_ = 4;
-  iVar7 = *(int *)(pCVar4 + 4) - local_1c;
+  iVar7 = *(int *)((char *)pCVar4 + 4) - local_1c;
   if (0 < iVar7) {
     do {
       ghidra::str::append((std::string *)local_2c," ",1);
@@ -105,7 +105,7 @@ void Screen_RTComms::configure()
   }
   new ((Color3B *)((int)&local_1b8 + 1)) cocos2d::Color3B('\0','\0',0xff);
   ghidra::str::ctor((std::string *)&uStack_1fc,(std::string *)local_2c);
-  (*(TextEngine **)(pCVar4 + 0x10))->setBottomText(*(std::string *)(&uStack_1fc), Color3B());
+  (*(TextEngine **)((char *)pCVar4 + 0x10))->setBottomText(*(std::string *)(&uStack_1fc), Color3B());
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
@@ -125,15 +125,15 @@ void Screen_RTComms::configure()
     pCVar4 = (CommsManager *)operator_new(0x20);
     ghidra::Singleton<void>::instance = pCVar4;
     *(undefined ***)pCVar4 = (undefined **)(CommsManager::vftable);
-    *(undefined4 *)(pCVar4 + 4) = 0x50;
-    *(undefined4 *)(pCVar4 + 8) = 0x28;
+    *(undefined4 *)((char *)pCVar4 + 4) = 0x50;
+    *(undefined4 *)((char *)pCVar4 + 8) = 0x28;
     ((byte *)(pCVar4))[0xc] = 0;
-    *(undefined4 *)(pCVar4 + 0x14) = 0;
-    *(undefined4 *)(pCVar4 + 0x18) = 0;
-    *(undefined4 *)(pCVar4 + 0x1c) = 0;
+    *(undefined4 *)((char *)pCVar4 + 0x14) = 0;
+    *(undefined4 *)((char *)pCVar4 + 0x18) = 0;
+    *(undefined4 *)((char *)pCVar4 + 0x1c) = 0;
   }
-  *(undefined4 *)(pCVar4 + 4) = this->width;
-  *(undefined4 *)(pCVar4 + 8) = this->height;
+  *(undefined4 *)((char *)pCVar4 + 4) = this->width;
+  *(undefined4 *)((char *)pCVar4 + 8) = this->height;
   ((byte *)(pCVar4))[0xc] = 1;
   (local_1b4)->~Widget();
   // [seh] ExceptionList = local_10;
@@ -179,7 +179,7 @@ void Screen_RTComms::update(float param_1)
     }
   }
   this_00 = this->textEngine;
-  puVar1 = *(undefined4 **)(this_00 + 8);
+  puVar1 = *(undefined4 **)((char *)this_00 + 8);
   uStack_1c = 0x54a2a7;
   ghidra::lib::_Destroy_range___x28_x29(pbVar4,unaff_EDI,unaff_ESI);
   puVar1[1] = *puVar1;
@@ -227,12 +227,12 @@ bool Screen_RTComms::onKeyReleased(KeyCode param_1, Event * param_2)
     pCVar1 = (CommsManager *)operator_new(0x20);
     ghidra::Singleton<void>::instance = pCVar1;
     *(undefined ***)pCVar1 = (undefined **)(CommsManager::vftable);
-    *(undefined4 *)(pCVar1 + 4) = 0x50;
-    *(undefined4 *)(pCVar1 + 8) = 0x28;
+    *(undefined4 *)((char *)pCVar1 + 4) = 0x50;
+    *(undefined4 *)((char *)pCVar1 + 8) = 0x28;
     ((byte *)(pCVar1))[0xc] = 0;
-    *(undefined4 *)(pCVar1 + 0x14) = 0;
-    *(undefined4 *)(pCVar1 + 0x18) = 0;
-    *(undefined4 *)(pCVar1 + 0x1c) = 0;
+    *(undefined4 *)((char *)pCVar1 + 0x14) = 0;
+    *(undefined4 *)((char *)pCVar1 + 0x18) = 0;
+    *(undefined4 *)((char *)pCVar1 + 0x1c) = 0;
     this_ = (Screen_RTComms *)pCVar1;
   }
   (*(code *)**(undefined4 **)pCVar1)(param_1,this_);
@@ -277,27 +277,27 @@ void Screen_RTComms::render()
     pCVar4 = (CommsManager *)operator_new(0x20);
     ghidra::Singleton<void>::instance = pCVar4;
     *(undefined ***)pCVar4 = (undefined **)(CommsManager::vftable);
-    *(undefined4 *)(pCVar4 + 4) = 0x50;
-    *(undefined4 *)(pCVar4 + 8) = 0x28;
+    *(undefined4 *)((char *)pCVar4 + 4) = 0x50;
+    *(undefined4 *)((char *)pCVar4 + 8) = 0x28;
     ((byte *)(pCVar4))[0xc] = 0;
-    *(undefined4 *)(pCVar4 + 0x14) = 0;
-    *(undefined4 *)(pCVar4 + 0x18) = 0;
-    *(undefined4 *)(pCVar4 + 0x1c) = 0;
+    *(undefined4 *)((char *)pCVar4 + 0x14) = 0;
+    *(undefined4 *)((char *)pCVar4 + 0x18) = 0;
+    *(undefined4 *)((char *)pCVar4 + 0x1c) = 0;
     this_ = (Screen_RTComms *)extraout_ECX;
     local_18 = pCVar4;
   }
-  pTVar1 = *(TextEngine **)(pCVar4 + 0x10);
-  puVar2 = *(undefined4 **)(pTVar1 + 8);
+  pTVar1 = *(TextEngine **)((char *)pCVar4 + 0x10);
+  puVar2 = *(undefined4 **)((char *)pTVar1 + 8);
   ghidra::lib::_Destroy_range___x28_x29((std::string *)this_,pbVar3,unaff_EDI);
   puVar2[1] = *puVar2;
   (pTVar1)->render();
   uVar8 = 0;
-  iVar5 = *(int *)(pCVar4 + 0x14);
-  if (*(int *)(pCVar4 + 0x18) - iVar5 >> 2 != 0) {
+  iVar5 = *(int *)((char *)pCVar4 + 0x14);
+  if (*(int *)((char *)pCVar4 + 0x18) - iVar5 >> 2 != 0) {
     do {
       ghidra::str::ctor
                 ((std::string *)local_30,(std::string *)(*(int *)(iVar5 + uVar8 * 4) + 0x1c));
-      pTVar1 = *(TextEngine **)(pCVar4 + 0x10);
+      pTVar1 = *(TextEngine **)((char *)pCVar4 + 0x10);
       // [seh] local_8 = 0;
       ghidra::str::ctor(abStack_58,(std::string *)local_30);
       (pTVar1)->addLineWithWrap(*(std::string *)(abStack_58), 0);
@@ -317,8 +317,8 @@ void Screen_RTComms::render()
         operator_delete(pvVar6,pnVar7);
       }
       uVar8 = uVar8 + 1;
-      iVar5 = *(int *)(pCVar4 + 0x14);
-    } while (uVar8 < (uint)(*(int *)(pCVar4 + 0x18) - iVar5 >> 2));
+      iVar5 = *(int *)((char *)pCVar4 + 0x14);
+    } while (uVar8 < (uint)(*(int *)((char *)pCVar4 + 0x18) - iVar5 >> 2));
   }
   (local_14->textEngine)->render();
   // [seh] ExceptionList = local_10;

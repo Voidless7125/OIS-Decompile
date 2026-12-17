@@ -584,7 +584,7 @@ LAB_00569c52:
       }
     }
   }
-  **(undefined1 **)(pUVar17 + 0x288) = 1;
+  **(undefined1 **)((char *)pUVar17 + 0x288) = 1;
   pUVar17->selectedModuleSlot = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4);
   if (0xf < local_60) {
     pnVar12 = (nothrow_t *)(local_60 + 1);
