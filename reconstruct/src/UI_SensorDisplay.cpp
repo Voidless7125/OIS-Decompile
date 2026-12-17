@@ -409,7 +409,7 @@ LAB_00587a38:
             local_90 = 0xf;
             local_a4[0] = (word)0x0;
             // [seh] local_8._0_1_ = 2;
-            if (*(char *)(*(int *)(local_d8 + 0x194) + 0x45) == '\0') {
+            if (*(char *)(*(int *)((char *)local_d8 + 0x194) + 0x45) == '\0') {
 LAB_005866c0:
               pcVar6 = "`2Type: `$Unknown\n";
               uVar18 = 0x12;
@@ -417,7 +417,7 @@ LAB_005866c7:
               ghidra::str::append((std::string *)&local_2c,pcVar6,uVar18);
             }
             else {
-              iVar3 = *(int *)(*(int *)(local_d8 + 0x194) + 0xe0);
+              iVar3 = *(int *)(*(int *)((char *)local_d8 + 0x194) + 0xe0);
               if (iVar3 == 5) {
                 uVar18 = 0x11;
                 pcVar6 = "`2Type: `$Beacon\n";
