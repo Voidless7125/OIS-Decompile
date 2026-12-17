@@ -200,7 +200,7 @@ AITravel::AITravel(Ship * param_1)
   local_14 = 0xf;
   local_28[0] = (std::string)0x0;
   ghidra::str::assign(local_28,"Travel",6);
-  new ((void *)((AIDesire *)this)) AIDesire(0);
+  new ((void *)((AIDesire *)this)) AIDesire(0, (void *)local_28);
   // [vtable] *(undefined ***)this = vftable;
   (*(undefined4 *)&this->transitStart) = 0;
   (*(undefined4 *)((char *)&this->transitStart + 0x4)) = 0;
