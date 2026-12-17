@@ -25,7 +25,7 @@ public:
     void generateGeneralRego();
     static std::string * getLocationForRego(std::string param_1);
     void generatePoliceRego();
-    bool regoExists(char * param_2);
+    bool regoExists(std::string param_2);  // PDB: QAE_NV?$basic_string... (by value)
 
     std::vector<std::string> freighterNames;       // +0x000  freighter name pool loaded from freighter_names.txt (begin +0x00 / end +0x04 / cap +0x08); loadNames skips empty lines, generateFreighterName picks a random entry  [Singleton.c:739-741; NameManager.c:48-59, :263-275]
     std::vector<std::string> usedFreighterNames;   // +0x00c  freighter names already handed out (begin +0x0c / end +0x10 / cap +0x14): generateFreighterName retries until the picked name is not present, then appends it; generatePoliceName also compares against this vector  [Singleton.c:742-744; NameManager.c:302-350, :591-612]
