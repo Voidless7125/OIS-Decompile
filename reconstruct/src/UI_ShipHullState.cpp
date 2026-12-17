@@ -73,7 +73,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
     }
     if (this_00 != (Ship *)0x0) {
       do {
-        HVar3 = (this_00)->getDamageStateForHullSection((HullLocation)(pUVar6 + (-0x4dc - (int)this)));
+        HVar3 = (this_00)->getDamageStateForHullSection((HullLocation)((char *)pUVar6 + (-0x4dc - (int)this)));
         if ((HVar3 == 0) || (HVar3 == 5)) {
           *(int *)pUVar4 = 0xff;
         }
@@ -95,7 +95,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
         }
         pUVar6 = (UI_ShipHullState *)((char *)pUVar6 + 1);
         pUVar4 = (UI_ShipHullState *)((char *)pUVar4 + 4);
-      } while ((int)(pUVar6 + (-0x4dc - (int)this)) < 5);
+      } while ((int)((char *)pUVar6 + (-0x4dc - (int)this)) < 5);
     }
     bVar1 = checkState(fVar2);
     if (bVar1) {
