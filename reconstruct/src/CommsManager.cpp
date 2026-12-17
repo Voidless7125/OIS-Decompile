@@ -13,10 +13,10 @@ void CommsManager::reset()
   undefined4 *puVar2;
   uint uVar3;
   
-  puVar2 = *(undefined4 **)((char *)this + 0x14);
-  uVar1 = (*(int *)((char *)this + 0x18) - (int)puVar2) + 3U >> 2;
+  puVar2 = (*(undefined4 **)&this->messagesBegin);
+  uVar1 = ((*(int *)&this->messagesEnd) - (int)puVar2) + 3U >> 2;
   uVar3 = 0;
-  if (*(undefined4 **)((char *)this + 0x18) < puVar2) {
+  if ((*(undefined4 **)&this->messagesEnd) < puVar2) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -29,8 +29,8 @@ void CommsManager::reset()
       puVar2 = puVar2 + 1;
     } while (uVar3 != uVar1);
   }
-  *(undefined4 *)((char *)this + 0x18) = *(undefined4 *)((char *)this + 0x14);
-  ((char *)this)[0xc] = (byte)0x1;
+  (*(undefined4 *)&this->messagesEnd) = (*(undefined4 *)&this->messagesBegin);
+  this->dirty = (byte)0x1;
   return;
 }
 
@@ -95,16 +95,16 @@ void CommsManager::addLiveMessage(CommsType hg_pdb_p0, std::string hg_pdb_p1, st
   }
   *(undefined4 *)this_00 = param_1;
   (this_00)->generateRealMessage();
-  ppAVar1 = *(AnimationFrames ***)((char *)this + 0x18);
-  if (*(AnimationFrames ***)((char *)this + 0x1c) == ppAVar1) {
+  ppAVar1 = (*(AnimationFrames ***)&this->messagesEnd);
+  if ((*(AnimationFrames ***)&this->messagesCap) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x14),ppAVar1,(AnimationFrames **)&local_14);
+              ((ghidra::vector *)&this->messagesBegin,ppAVar1,(AnimationFrames **)&local_14);
   }
   else {
     *ppAVar1 = (AnimationFrames *)this_00;
-    *(int *)((char *)this + 0x18) = *(int *)((char *)this + 0x18) + 4;
+    (*(int *)&this->messagesEnd) = (*(int *)&this->messagesEnd) + 4;
   }
-  ((char *)this)[0xc] = (byte)0x1;
+  this->dirty = (byte)0x1;
   if (0xf < in_stack_0000001c) {
     pnVar5 = (nothrow_t *)(in_stack_0000001c + 1);
     pbVar4 = param_3;
