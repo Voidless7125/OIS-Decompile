@@ -6,6 +6,34 @@
 
 class UI_Selector {
 public:
+// M2 batch 2 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Selector.c
+// (8 definitions, 151 receiver-relative accesses -> own offsets 0x428..0x44c) and the factory
+// Screen_Custom.c:2777-2798 (`operator_new(0x450)`, ScreenElement ctor, vftable, zeroed fields
+// +0x428..+0x449, +0x444 = Widget +0x160 string pointer, +0x44c = Widget width - 0x18);
+// the scalar deleting dtor frees 0x450 bytes (UI_Selector.c:48).
+//
+// sizeof(UI_Selector) == 0x450 (1104).  Base is ScreenElement 0x428 (Screen_Custom.c:2781-2785,
+// dtor UI_Selector.c:44-46 Widget/Node).  Flat-header pad 0x000..0x428.
+// Layout: cached canPrev/canNext bytes, prev and next Scale9Sprite*/UIText* pairs, value
+// background/label pair, the Widget+0x160 std::string* value pointer, hover byte flags and
+// valueWidth.  Evidence: .agent/ui_selector_offsets.md; asserts in
+// .agent/check_ui_selector_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2781-2785, dtor UI_Selector.c:44-46
+    undefined1 canPrev;                        // +0x428  cached shipDataCanPrev() result: zeroed by the factory (Screen_Custom.c:2786 word store), refreshed by specialDataCheckFunction (:296-302) and by the factory before the first virtual call (Screen_Custom.c:2799-2805); render uses it to pick the prev-button glyph (:147-165)
+    undefined1 canNext;                        // +0x429  cached shipDataCanNext() result: high byte of the factory's word zero store (Screen_Custom.c:2786), refreshed by specialDataCheckFunction (:296-302) and the factory (Screen_Custom.c:2801-2805); render uses it to pick the next-button glyph (:202-238)
+    char pad_0x42a[2];                         // +0x42a  alignment filler before the pointers at +0x42c
+    Scale9Sprite * prevButton;                 // +0x42c  previous-value arrow background Scale9Sprite: zeroed by the factory (Screen_Custom.c:2787); render creates it (:133), sets its size/position, calls vtable +0xa0/+0x48 and attaches the arrow label; cleanupRender/factory dtor release it via vtable +0x138 (:20-22, :60-62)
+    UIText * prevButtonLabel;                  // +0x430  previous-value arrow label UIText (the '`%c`a3' glyph): zeroed by the factory (Screen_Custom.c:2788); render creates it from the canPrev/hover colour (:147-165) and releases it through vtable +0x138 in cleanupRender/dtor (:24-26, :64-66)
+    Scale9Sprite * nextButton;                 // +0x434  next-value arrow background Scale9Sprite: zeroed by the factory (Screen_Custom.c:2789); render creates it in the canNext branch (:220/:238), calls vtable +0xa0/+0x48 and attaches the label; cleanupRender/dtor release it (:28-30, :68-70)
+    UIText * nextButtonLabel;                  // +0x438  next-value arrow label UIText: zeroed by the factory (Screen_Custom.c:2790); render creates it (:271-277); released through vtable +0x138 in cleanupRender/dtor (:32-34, :72-74)
+    Scale9Sprite * valueBackground;            // +0x43c  current-value background Scale9Sprite: zeroed by the factory (Screen_Custom.c:2791); render creates it (:183), sizes it to (valueWidth at +0x44c, 12.0) (:201), places it and calls vtable +0xa0/+0x48; cleanupRender/dtor release it (:36-38, :76-78)
+    UIText * valueLabel;                       // +0x440  current-value text UIText: zeroed by the factory (Screen_Custom.c:2792); render copies the string pointed to by +0x444 and creates the label (:205-213); cleanupRender/dtor release it (:40-42, :80-82)
+    std::string * valueText;                   // +0x444  pointer to the current-value std::string: set by the factory from Widget +0x160 (Screen_Custom.c:2798); render copies the string through it into the label (:205); never written inside UI_Selector.c
+    undefined1 hoverPrev;                      // +0x448  pointer-over-prev-arrow hover flag: zeroed by the factory (Screen_Custom.c:2793 word store with +0x449); checkButtonStates compares and stores it (:373, :378), mouseUp/mouseCancel clear the word (:372, :384), render picks the highlight colour from it (:159, :178)
+    undefined1 hoverNext;                      // +0x449  pointer-over-next-arrow hover flag: high byte of the factory's word zero store (Screen_Custom.c:2793); checkButtonStates compares and stores it (:373, :377), mouseUp/mouseCancel clear the word (:372, :384), render uses it for the next arrow colour (:255)
+    char pad_0x44a[2];                         // +0x44a  alignment filler before valueWidth
+    int valueWidth;                            // +0x44c  width of the current-value box: set by the factory to Widget width (+0x10) - 0x18 (Screen_Custom.c:2796); render uses it as the width of the value background sprite (:201); never written in UI_Selector.c
+
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
@@ -15,3 +43,4 @@ public:
     bool checkButtonStates(Vec2 param_1);
     static undefined4 vftable;  // data symbol used as UI_Selector::vftable
 };
+static_assert(sizeof(UI_Selector) == 0x450, "sizeof(UI_Selector)");
