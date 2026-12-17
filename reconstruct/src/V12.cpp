@@ -783,7 +783,7 @@ void V12::saveFlags(_iobuf * param_1)
     do {
       pbVar4 = (std::string *)(iVar5 + 0x10);
       if (*(char *)(iVar5 + 0x28) != '\0') {
-        local_20 = local_5c;
+        local_20 = (undefined1 *)local_5c;
         local_5c[0] = (std::string)0x0;
         uStack_68 = 0x4bbd14;
         ghidra::str::assign(local_5c,"can_detect",10);
@@ -1487,7 +1487,7 @@ void V12::saveSpaceStationStates(_iobuf * param_1)
       if (local_38 != (FILE *)0x0) {
         do {
           saveShip(p_Var2,(Ship *)unaff_EDI);
-          local_28 = (FILE *)((int)&local_28->_ptr + 1);
+          local_28 = (FILE *)((int)local_28 + 1);
         } while (local_28 != local_38);
       }
       uVar13 = local_20;
@@ -2653,7 +2653,7 @@ LAB_004bf481:
   if (0 < local_e4) {
     do {
       fread(&local_bd,1,1,in_ECX);
-      if (local_bd != (byte)0x0) {
+      if (*(byte *)&local_bd != (byte)0x0) {
         SaveHandler::readLengthString(p_Var7);
         local_14._0_1_ = 0xb;
         pMVar11 = local_c4;
