@@ -7,4 +7,31 @@
 class NavPoint {
 public:
     void removeAdjacentNavpoint(int param_1);
+
+// M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/NavPoint.c
+// (removeAdjacentNavpoint :6-23), DataLoader::createNavpoint (DataLoader.c:9222-9642),
+// Sector/SectorEditor/UI_NavMap accesses.
+//
+// sizeof(NavPoint) == 0x3c -- DataLoader.c:9222 `operator_new(0x3c)`; createNavpoint
+// initialises +0x00..+0x38 (:9224-9235) and sets the byte +0x34 (:9641) and +0x38
+// (:9600).  No base class, no vtable.  32-bit MSVC: Vec2 8, std::string 0x18.
+//
+// int id +0x00; int type (NavPointType) +0x04; Vec2 position +0x08 (x +0x08, y +0x0c);
+// std::string +0x10 (init-only, size +0x20, cap +0x24); vector<int> adjacent ids
+// +0x28/+0x2c/+0x30; bool linkToStation +0x34; pad +0x35..+0x37; int meshType +0x38.
+// Offsets/types/evidence: .agent/navpoint_offsets.md; asserts in
+// .agent/check_navpoint_layout.cpp.
+    int id;                                    // +0x000  navpoint id parsed from data key "id" with atoi; SectorEditor/UI_NavMap compare it and debugPrint prints it  [DataLoader.c:9239-9246; SectorEditor.c:71-74; Sector.c:1610]
+    int type;                                  // +0x004  NavPointType (4-byte slot; placeholder struct is 1 byte): index from data key "type" PTR_s_navmesh lookup  [DataLoader.c:9266-9319; Sector.c:1610; SectorEditor.c:76; UI_NavMap.c:3815]
+    Vec2 position;                             // +0x008  cocos2d::Vec2 position (x +0x08 from "locationx", y +0x0c from "locationy"); used for distance queries and courses  [DataLoader.c:9337-9369; Sector.c:1381, :1473; Ship.c:9800-9802]
+    std::string field_0x10;                    // +0x010  std::string (buffer +0x10, size +0x20, cap +0x24) cleared by createNavpoint; never assigned or read in dump  [DataLoader.c:9227-9231]
+    void * adjacentBegin;                      // +0x028  std::vector<int> adjacent navpoint ids begin (elements 4 bytes, atoi of "adjacent" entries)  [DataLoader.c:9224-9232, :9456-9471, :9496-9502; NavPoint.c:14-20; SectorEditor.c:67-106]
+    void * adjacentEnd;                        // +0x02c  std::vector<int> adjacent ids end; advanced by 4 per push, compacted by removeAdjacentNavpoint  [NavPoint.c:14-20; SectorEditor.c:69, :95, :106]
+    void * adjacentCap;                        // +0x030  std::vector<int> adjacent ids capacity; checked before emplace_reallocate  [DataLoader.c:9233, :9466, :9497; SectorEditor.c:88, :98]
+    bool linkToStation;                        // +0x034  byte flag set to 1 when data key "linktostation" equals "true"; UI_NavMap editor skips drawing the navmesh sprite when 0  [DataLoader.c:9619-9642; UI_NavMap.c:3730]
+    char pad_0x35[3];                          // +0x035  alignment filler / never written
+    int meshType;                              // +0x038  navmesh type from data key "meshtype" (PTR_s_normal lookup, 0..5); getNavMeshIDClosestTo skips ==3  [DataLoader.c:9522-9600; Sector.c:1579; UI_NavMap.c:3731-3768]
 };
+
+static_assert(sizeof(NavPoint) == 0x3c,
+              "NavPoint layout - see .agent/navpoint_layout.py");
