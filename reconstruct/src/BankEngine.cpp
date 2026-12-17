@@ -62,11 +62,11 @@ LAB_00481de6:
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
       *(int *)local_18 = iVar4;
       ghidra::str::ctor
-                ((std::string *)(local_18 + 4),(std::string *)local_34);
-      *(int *)(pBVar3 + 0x1c) = 0;
-      *(int *)(pBVar3 + 0x20) = 0;
-      *(int *)(pBVar3 + 0x24) = 0;
-      *(int *)(pBVar3 + 0x28) = 0;
+                ((std::string *)((char *)local_18 + 4),(std::string *)local_34);
+      *(int *)((char *)pBVar3 + 0x1c) = 0;
+      *(int *)((char *)pBVar3 + 0x20) = 0;
+      *(int *)((char *)pBVar3 + 0x24) = 0;
+      *(int *)((char *)pBVar3 + 0x28) = 0;
       if (0xf < local_20) {
         pnVar8 = (nothrow_t *)(local_20 + 1);
         pvVar6 = local_34[0];
@@ -80,7 +80,7 @@ LAB_00481de6:
         }
         operator_delete(pvVar6,pnVar8);
       }
-      *(int *)(pBVar3 + 0x1c) = in_stack_0000001c;
+      *(int *)((char *)pBVar3 + 0x1c) = in_stack_0000001c;
       if (0xf < in_stack_00000018) {
         pnVar8 = (nothrow_t *)(in_stack_00000018 + 1);
         pvVar6 = param_2;
