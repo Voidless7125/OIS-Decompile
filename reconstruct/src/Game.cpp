@@ -63,9 +63,9 @@ LAB_00402d47:
       // [seh] local_8 = 0xffffffff;
     }
     pPVar3 = (PresentationInterface *)ghidra::Singleton<void>::instance;
-    *(PresentationInterface **)((char *)this + 0x290) = (PresentationInterface *)ghidra::Singleton<void>::instance;
+    this->presentationInterface = (PresentationInterface *)ghidra::Singleton<void>::instance;
     *(Game **)(pPVar3 + 0x404) = this;
-    (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x290));
+    (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->presentationInterface));
     pGVar4 = g_gameLogic;
     pGVar8 = extraout_ECX_00;
     if (((byte *)g_gameLogic)[0x72] == (byte)0x0) goto LAB_00402d47;
@@ -80,7 +80,7 @@ LAB_00402d57:
   }
   if (((byte *)pGVar4)[0x70] != (byte)0x0) {
     pSVar5 = ghidra::any_singleton();
-    *(ServerPresentationInterface **)((char *)this + 0x294) = pSVar5;
+    this->serverPresentationInterface = pSVar5;
     (**(code **)(*(int *)this + 0x10c))(pSVar5);
     this_01 = ghidra::any_singleton();
     if (*(void **)(this_01 + 0x94) != (void *)0x0) {
