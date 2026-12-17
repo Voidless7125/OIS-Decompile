@@ -314,13 +314,13 @@ bool UI_TextBox::keyDown(KeyCode param_1)
   // [seh] local_8 = 0;
   if (((param_1 == 0xa4) || (param_1 == 0x23)) || (param_1 == 10)) {
     if (*(int *)((char *)this + 0x3f4) == 5) {
-      ShipInterface::doSendChatMessage(*(Ship **)(g_gameData + 0xd0),0,0,0);
+      ShipInterface::doSendChatMessage(*(Ship **)((char *)g_gameData + 0xd0),0,0,0);
     }
 LAB_0058e647:
     (**(code **)(*(int *)this + 0x294))();
     pSVar8 = ShipData::currentlyBoardedShip;
     if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-      pSVar8 = *(Ship **)(g_gameData + 0xd0);
+      pSVar8 = *(Ship **)((char *)g_gameData + 0xd0);
     }
     this_00 = ghidra::any_singleton();
     (this_00)->playRandomKeyPress(pSVar8);
