@@ -6,8 +6,40 @@
 
 class ConversationOption {
 public:
+// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/ConversationOption.c
+// (2 definitions, 41 receiver-relative accesses -> 16 distinct offsets), the ctor
+// ConversationOption.c:23-40, ConversationManager.c:271 `pCVar7 = operator_new(0x70);`
+// before ConversationOption::ConversationOption (:277), and the members written by
+// DataLoader::createConversationOption (mouthstate +0x0c, eyestate +0x24,
+// requirementsareoptional +0x54) plus ConversationManager::addConversationOptionAction
+// (actions vector +0x58..+0x60) / addConversationOptionReq (requirements vector +0x64..+0x6c).
+//
+// sizeof(ConversationOption) == 0x70 (112).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// No base class, no vtable.  Layout: optionID int +0x00, two untyped ints +0x04/+0x08,
+// mouthState std::string +0x0c, eyeState std::string +0x24, text std::string +0x3c,
+// requirementsAreOptional byte +0x54, std::vector<MetaGameAction*> +0x58..+0x60,
+// std::vector<Requirement*> +0x64..+0x6c.
+// Evidence: .agent/conversationoption_offsets.md; asserts in
+// .agent/check_conversationoption_layout.cpp.
+    int optionID;                              // +0x000  option id (1st ctor int arg, :23): ConversationElement::getOption compares it with the requested id (ConversationElement.c:47)
+    undefined4 field_0x04;                     // +0x004  2nd ctor int arg (:24); never read in this dump
+    undefined4 field_0x08;                     // +0x008  3rd ctor int arg, stored from in_stack_00000024 (:25); never read in this dump
+    std::string mouthState;                    // +0x00c  embedded std::string (buffer +0x0c, size +0x1c, cap +0x20) initialised empty (:26-28); map key "mouthstate" (DataLoader.c:24048-24056); never read in this dump
+    std::string eyeState;                      // +0x024  embedded std::string (buffer +0x24, size +0x34, cap +0x38) initialised empty (:29-31); map key "eyestate" (DataLoader.c:24022-24039); never read in this dump
+    std::string text;                          // +0x03c  embedded std::string (buffer +0x3c, size +0x4c, cap +0x50): copy-constructed from the ctor string argument (ghidra::str::ctor at :33)
+    undefined1 requirementsAreOptional;        // +0x054  byte flag: ctor 0 (:34); map key "requirementsareoptional" sets it to 1 (DataLoader.c:24071-24083); checkReq (:75-96) switches between AND (0) and OR (1) requirement checking
+    char pad_0x055[3];                         // +0x055  alignment padding before the action vector at +0x58
+    void * actionsBegin;                       // +0x058  std::vector<MetaGameAction*> begin (stride 4): ctor zeroes it (:35); ConversationManager::addConversationOptionAction pushes new MetaGameAction (ConversationManager.c:526)
+    void * actionsEnd;                         // +0x05c  end pointer of the std::vector<MetaGameAction*> at +0x58: ctor zeroes it (:36); advanced +4 per pushed action (ConversationManager.c:533)
+    void * actionsCap;                         // +0x060  capacity pointer of the std::vector<MetaGameAction*> at +0x58: ctor zeroes it (:37); compared with end before _Emplace_reallocate (ConversationManager.c:526)
+    void * requirementsBegin;                  // +0x064  std::vector<Requirement*> begin (stride 4): ctor zeroes it (:38); ConversationManager::addConversationOptionReq pushes new Requirement (ConversationManager.c:397); checkReq (:73-94) calls Requirement::checkReq on each
+    void * requirementsEnd;                    // +0x068  end pointer of the std::vector<Requirement*> at +0x64: ctor zeroes it (:39); advanced +4 per requirement (ConversationManager.c:402); checkReq computes (end - begin) >> 2 (:74, :83)
+    void * requirementsCap;                    // +0x06c  capacity pointer of the std::vector<Requirement*> at +0x64: ctor zeroes it (:40); compared with end before _Emplace_reallocate (ConversationManager.c:396)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     ConversationOption(undefined4 param_1, undefined4 param_2, void * param_4);
     bool checkReq(CargoHold * param_1, BankAccount * param_2);
     ConversationOption() {}
 
 };
+static_assert(sizeof(ConversationOption) == 0x70, "sizeof(ConversationOption)");

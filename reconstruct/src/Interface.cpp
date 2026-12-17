@@ -13,9 +13,9 @@ Interface::~Interface()
   nothrow_t *pnVar3;
   
   // [vtable] *(undefined ***)this = vftable;
-  pvVar1 = *(void **)((char *)this + 0xc);
+  pvVar1 = this->elementsBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar3 = (nothrow_t *)(*(int *)((char *)this + 0x14) - (int)pvVar1 & 0xfffffffc);
+    pnVar3 = (nothrow_t *)((*(int *)&this->elementsCap) - (int)pvVar1 & 0xfffffffc);
     pvVar2 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar3) {
       pvVar2 = *(void **)((int)pvVar1 + -4);
@@ -26,9 +26,9 @@ Interface::~Interface()
       }
     }
     operator_delete(pvVar2,pnVar3);
-    *(undefined4 *)((char *)this + 0xc) = 0;
-    *(undefined4 *)((char *)this + 0x10) = 0;
-    *(undefined4 *)((char *)this + 0x14) = 0;
+    (*(undefined4 *)&this->elementsBegin) = 0;
+    (*(undefined4 *)&this->elementsEnd) = 0;
+    (*(undefined4 *)&this->elementsCap) = 0;
   }
   return;
 }

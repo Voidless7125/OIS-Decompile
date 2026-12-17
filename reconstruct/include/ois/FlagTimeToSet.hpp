@@ -3,8 +3,36 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include "ois/DateTime.hpp"
 
 class FlagTimeToSet {
 public:
+// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/FlagTimeToSet.c
+// (1 definition, 33 receiver-relative accesses -> 17 distinct offsets), the ctor
+// FlagTimeToSet.c:9-26 and the allocation sites FlagManager.c:593
+// (`operator_new(0x54)` in addFlagToSet) and DataLoader.c:36708/:36740/:36910/:37072/:37109
+// (`operator_new(0x54)` before FlagTimeToSet::FlagTimeToSet).
+//
+// sizeof(FlagTimeToSet) == 0x54 (84).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// No base class, no vtable.  Layout: word flag bytes +0x00, embedded DateTime 0x18 at +0x04
+// (DataLoader.c:36935 DateTime::setFromString((DateTime *)(pAVar8 + 4))), delayHours float
+// +0x1c, countdown float +0x20 (init -1.0f), command std::string +0x24, std::vector<Requirement*>
+// +0x3c..+0x44, std::vector<std::string> flags +0x48..+0x50.
+// Evidence: .agent/flagtimetoset_offsets.md; asserts in .agent/check_flagtimetoset_layout.cpp.
+    undefined2 field_0x00;                     // +0x000  two flag bytes: ctor zeroes the word (:9); FlagManager.c:364/:385 tests byte +0x00 (armed/counting), :368/:396 tests byte +0x01 (fired/done) and sets it to 1 at :522
+    char pad_0x002[2];                         // +0x002  alignment padding before the embedded DateTime at +0x04
+    DateTime date;                             // +0x004  embedded DateTime (0x18 bytes: field_0x00 +0x04, minute +0x08, hour +0x0c, day +0x10, month +0x14, year +0x18): ctor zeroes all six dwords (:10-15); DataLoader.c:36935 DateTime::setFromString((DateTime *)(pAVar8 + 4)); FlagManager.c:355-383 compares the date against g_gameLogic's current date when the timer is not running
+    float delayHours;                          // +0x01c  delay in in-game hours: ctor 0 (:16); DataLoader.c:36954 stores the parsed float; FlagManager.c:376-380 sets countdown (+0x20) = delayHours * 60 * 60 when > 0
+    float countdown;                           // +0x020  countdown seconds (init -1.0f = &DAT_bf800000 at :17): FlagManager.c:355 <0 means idle, :384/:481-483 decrements by dt*24 and fires when <= 0, :392/:485 resets to -1.0f; float confirmed by *(float*)(param_1+0x20) reads/writes
+    std::string command;                       // +0x024  embedded std::string (buffer +0x24, size +0x34, cap +0x38) initialised empty (:18-20); never read in this dump (no access at +0x24..+0x3b in FlagManager.c)
+    void * requirementsBegin;                  // +0x03c  std::vector<Requirement*> begin (stride 4): ctor zeroes it (:21); DataLoader.c:36797-36805 pushes Requirement* entries; FlagManager.c:340-352 iterates Requirement::checkReq
+    void * requirementsEnd;                    // +0x040  end pointer of the std::vector<Requirement*> at +0x3c: ctor zeroes it (:22); advanced +4 per requirement (DataLoader.c:36805); FlagManager.c:342 computes (end - begin) >> 2
+    void * requirementsCap;                    // +0x044  capacity pointer of the std::vector<Requirement*> at +0x3c: ctor zeroes it (:23); compared with end before _Emplace_reallocate (DataLoader.c:36802)
+    void * flagsBegin;                         // +0x048  std::vector<std::string> begin (element 0x18): ctor zeroes it (:24-26 start); DataLoader.c:36928 pushes flag strings; FlagManager.c:494-514 walks it and calls setFlag on each element
+    void * flagsEnd;                           // +0x04c  end pointer of the std::vector<std::string> at +0x48: ctor zeroes it (:25); advanced +0x18 per pushed string (DataLoader.c:36930); FlagManager.c:499-514 computes (end - begin)/0x18
+    void * flagsCap;                           // +0x050  capacity pointer of the std::vector<std::string> at +0x48: ctor zeroes it (:26); compared with end before _Emplace_reallocate (DataLoader.c:36927)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     FlagTimeToSet();
 };
+static_assert(sizeof(FlagTimeToSet) == 0x54, "sizeof(FlagTimeToSet)");

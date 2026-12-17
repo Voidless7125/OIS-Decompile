@@ -8,7 +8,7 @@
 bool ComponentClass::isAddon()
 
 {
-  if ((*(int *)((char *)this + 0x80) != 10) && (*(int *)((char *)this + 0x80) != 0xb)) {
+  if ((this->classType != 10) && (this->classType != 0xb)) {
     return false;
   }
   return true;

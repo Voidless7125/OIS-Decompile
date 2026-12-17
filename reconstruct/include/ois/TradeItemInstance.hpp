@@ -6,6 +6,28 @@
 
 class TradeItemInstance {
 public:
+// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/TradeItemInstance.c
+// (2 definitions, 22 receiver-relative accesses -> 9 distinct offsets 0x04..0x30), the ctor
+// TradeItemInstance.c:18-37, the scalar deleting dtor :53-74 (`operator_delete(this,(nothrow_t *)0x34)`
+// at :74), plus operator_new(0x34) at TradeLocation.c:449 and the inline readTradeItem init at
+// V11.c:25-69 (which zeroes +0x00..+0x14, sets +0x14, the string +0x18 and int -1 at +0x30).
+//
+// sizeof(TradeItemInstance) == 0x34 (52).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// No base class, no vtable (the scalar deleting dtor is a free function).  Layout:
+// itemData void* +0x00 (0x2c-byte heap block), five dwords +0x04..+0x14 (the last is the
+// definition index), name std::string +0x18, int +0x30 (init -1).
+// Evidence: .agent/tradeiteminstance_offsets.md; asserts in
+// .agent/check_tradeiteminstance_layout.cpp.
+    void * itemData;                           // +0x000  pointer to a heap block of 0x2c bytes: V11.c:71-83 allocates it when null, :84-94 freads 11 dwords into it; TradeLocation.c:455-466 fills the same 0x2c structure; dtor frees it with operator_delete(..., 0x2c) (:53-55)
+    int field_0x04;                            // +0x004  dword initialised 0 (:19); fread by V11.c:67 and written 1 by TradeLocation.c:453 (low dword of the 0x100000001 store)
+    int field_0x08;                            // +0x008  dword initialised 0 (:20); fread by V11.c:68 and written 1 by TradeLocation.c:453 (high dword of the 0x100000001 store)
+    int field_0x0c;                            // +0x00c  dword initialised 0 (:21); fread by V11.c:69 and written 1 by TradeLocation.c:454
+    int field_0x10;                            // +0x010  dword initialised 0 (:22); fread by V11.c:37; dword access
+    int definitionIndex;                       // +0x014  item definition index (ctor arg param_1, :23): fread by V11.c:36; TradeLocation::addTradeItemInstance compares it to find duplicate entries (TradeLocation.c:331, :362)
+    std::string name;                          // +0x018  embedded std::string (buffer +0x18, size +0x28, cap +0x2c): copy-constructed from item definition +0x1c (:36); saved/loaded by V11.c:38-57; freed by the dtor (:56-70)
+    int field_0x30;                            // +0x030  dword initialised -1 in the ctor (:37) and fread by V11.c:66 after the string; reset to -1 after loading station trade data (V11.c:1364); never read in this dump
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     TradeItemInstance(int param_1);
     // MSVC scalar deleting destructor, called as a free function with the object
     // passed first: `TradeItemInstance::_scalar_deleting_destructor_(this_, flags)`.
@@ -14,3 +36,4 @@ public:
     TradeItemInstance() {}
 
 };
+static_assert(sizeof(TradeItemInstance) == 0x34, "sizeof(TradeItemInstance)");
