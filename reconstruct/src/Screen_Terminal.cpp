@@ -15,8 +15,8 @@ void Screen_Terminal::configure()
   int iVar3;
   undefined4 uVar4;
   allocator<Command> *paVar5;
-  Command *pCVar6;
-  Command *pCVar7;
+  float pCVar6;
+  float pCVar7;
   std::string abStack_24c [16];
   undefined4 uStack_23c;
   undefined **ppuStack_234;
@@ -64,8 +64,8 @@ void Screen_Terminal::configure()
   // [seh] local_8._0_1_ = 2;
   (**(code **)(*(*(int **)&this->textField) + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  pCVar6 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
-  pCVar7 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
+  pCVar6 = (float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
+  pCVar7 = (float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
   (**(code **)(*(*(int **)&this->textField) + 0x48))();
   ((*(Ref **)&this->textField))->retain();
   iVar3 = (**(code **)(*(*(int **)&this->textField) + 0xb0))();
@@ -640,7 +640,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
   uint uVar8;
   uint unaff_EDI;
   float fVar9;
-  undefined1 in_XMM0 [16];
+  ois_xmm16 in_XMM0;
   float fVar10;
   char *local_3c;
   // [seh] void *local_10;
@@ -711,7 +711,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
             pTVar7 = *(TextEngine **)(iVar1 + 0x40);
             pSVar4 = *(ShipModule **)(*(int *)((char *)pTVar7 + 0x3c) + uVar8 * 4);
             if (((byte *)pSVar4)[99] == (byte)0x0) {
-              in_XMM0 = ZEXT816(0);
+              in_XMM0 = ZEXT416(0);
             }
             else {
               (pSVar4)->getCurrentGenerationRate();
