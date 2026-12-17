@@ -690,9 +690,9 @@ LAB_004c4a8f:
       }
       local_64 = *(Contract **)(pSVar5 + 0x398);
       uVar12 = 0;
-      puVar10 = *(undefined4 **)(local_64 + 0x94);
-      uVar7 = (uint)((int)*(undefined4 **)(local_64 + 0x98) + (3 - (int)puVar10)) >> 2;
-      if (*(undefined4 **)(local_64 + 0x98) < puVar10) {
+      puVar10 = *(undefined4 **)((char *)local_64 + 0x94);
+      uVar7 = (uint)((int)*(undefined4 **)((char *)local_64 + 0x98) + (3 - (int)puVar10)) >> 2;
+      if (*(undefined4 **)((char *)local_64 + 0x98) < puVar10) {
         uVar7 = 0;
       }
       local_60 = uVar7;
@@ -707,7 +707,7 @@ LAB_004c4a8f:
           puVar10 = puVar10 + 1;
         } while (uVar12 != uVar7);
       }
-      *(undefined4 *)(local_64 + 0x98) = *(undefined4 *)(local_64 + 0x94);
+      *(undefined4 *)((char *)local_64 + 0x98) = *(undefined4 *)((char *)local_64 + 0x94);
       local_58 = 0;
       uStack_90 = 0x4c4874;
       fread(&local_58,4,1,local_5c);
@@ -825,8 +825,8 @@ void V8::loadEmails(_iobuf * param_1)
   AnimationFrames *local_70;
   FILE *local_6c;
   int local_68;
-  Email local_62;
-  Email local_61;
+  undefined1 local_62;
+  undefined1 local_61;
   EmailInstance *local_60;
   char local_59;
   int local_58;
@@ -864,16 +864,16 @@ void V8::loadEmails(_iobuf * param_1)
       local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
       if ((word *)(_DstBuf + 4) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 4));
-        uVar3 = *(undefined4 *)(local_60 + 4);
-        uVar4 = *(undefined4 *)(local_60 + 8);
-        uVar5 = *(undefined4 *)(local_60 + 0xc);
+        uVar3 = *(undefined4 *)((char *)local_60 + 4);
+        uVar4 = *(undefined4 *)((char *)local_60 + 8);
+        uVar5 = *(undefined4 *)((char *)local_60 + 0xc);
         *(undefined4 *)(_DstBuf + 4) = *(undefined4 *)local_60;
         *(undefined4 *)(_DstBuf + 8) = uVar3;
         *(undefined4 *)(_DstBuf + 0xc) = uVar4;
         *(undefined4 *)(_DstBuf + 0x10) = uVar5;
-        *(undefined8 *)(_DstBuf + 0x14) = *(undefined8 *)(local_60 + 0x10);
-        *(undefined4 *)(local_60 + 0x10) = 0;
-        *(undefined4 *)(local_60 + 0x14) = 0xf;
+        *(undefined8 *)(_DstBuf + 0x14) = *(undefined8 *)((char *)local_60 + 0x10);
+        *(undefined4 *)((char *)local_60 + 0x10) = 0;
+        *(undefined4 *)((char *)local_60 + 0x14) = 0xf;
         *(byte *)(local_60) = 0;
       }
       if (0xf < local_28) {
@@ -889,16 +889,16 @@ void V8::loadEmails(_iobuf * param_1)
       local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
       if ((word *)(_DstBuf + 0x68) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x68));
-        uVar3 = *(undefined4 *)(local_60 + 4);
-        uVar4 = *(undefined4 *)(local_60 + 8);
-        uVar5 = *(undefined4 *)(local_60 + 0xc);
+        uVar3 = *(undefined4 *)((char *)local_60 + 4);
+        uVar4 = *(undefined4 *)((char *)local_60 + 8);
+        uVar5 = *(undefined4 *)((char *)local_60 + 0xc);
         *(undefined4 *)(_DstBuf + 0x68) = *(undefined4 *)local_60;
         *(undefined4 *)(_DstBuf + 0x6c) = uVar3;
         *(undefined4 *)(_DstBuf + 0x70) = uVar4;
         *(undefined4 *)(_DstBuf + 0x74) = uVar5;
-        *(undefined8 *)(_DstBuf + 0x78) = *(undefined8 *)(local_60 + 0x10);
-        *(undefined4 *)(local_60 + 0x10) = 0;
-        *(undefined4 *)(local_60 + 0x14) = 0xf;
+        *(undefined8 *)(_DstBuf + 0x78) = *(undefined8 *)((char *)local_60 + 0x10);
+        *(undefined4 *)((char *)local_60 + 0x10) = 0;
+        *(undefined4 *)((char *)local_60 + 0x14) = 0xf;
         *(byte *)(local_60) = 0;
       }
       if (0xf < local_28) {
@@ -915,16 +915,16 @@ void V8::loadEmails(_iobuf * param_1)
       this_00 = (word *)(_DstBuf + 0x1c);
       if (this_00 != (word *)local_60) {
         // [mislabelled-dtor] word::~word(this_00);
-        uVar3 = *(undefined4 *)(local_60 + 4);
-        uVar4 = *(undefined4 *)(local_60 + 8);
-        uVar5 = *(undefined4 *)(local_60 + 0xc);
+        uVar3 = *(undefined4 *)((char *)local_60 + 4);
+        uVar4 = *(undefined4 *)((char *)local_60 + 8);
+        uVar5 = *(undefined4 *)((char *)local_60 + 0xc);
         *(undefined4 *)this_00 = *(undefined4 *)local_60;
         *(undefined4 *)(_DstBuf + 0x20) = uVar3;
         *(undefined4 *)(_DstBuf + 0x24) = uVar4;
         *(undefined4 *)(_DstBuf + 0x28) = uVar5;
-        *(undefined8 *)(_DstBuf + 0x2c) = *(undefined8 *)(local_60 + 0x10);
-        *(undefined4 *)(local_60 + 0x10) = 0;
-        *(undefined4 *)(local_60 + 0x14) = 0xf;
+        *(undefined8 *)(_DstBuf + 0x2c) = *(undefined8 *)((char *)local_60 + 0x10);
+        *(undefined4 *)((char *)local_60 + 0x10) = 0;
+        *(undefined4 *)((char *)local_60 + 0x14) = 0xf;
         *(byte *)(local_60) = 0;
       }
       if (0xf < local_28) {
@@ -948,16 +948,16 @@ void V8::loadEmails(_iobuf * param_1)
       local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
       if ((word *)(_DstBuf + 0x34) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x34));
-        uVar3 = *(undefined4 *)(local_60 + 4);
-        uVar4 = *(undefined4 *)(local_60 + 8);
-        uVar5 = *(undefined4 *)(local_60 + 0xc);
+        uVar3 = *(undefined4 *)((char *)local_60 + 4);
+        uVar4 = *(undefined4 *)((char *)local_60 + 8);
+        uVar5 = *(undefined4 *)((char *)local_60 + 0xc);
         *(undefined4 *)(_DstBuf + 0x34) = *(undefined4 *)local_60;
         *(undefined4 *)(_DstBuf + 0x38) = uVar3;
         *(undefined4 *)(_DstBuf + 0x3c) = uVar4;
         *(undefined4 *)(_DstBuf + 0x40) = uVar5;
-        *(undefined8 *)(_DstBuf + 0x44) = *(undefined8 *)(local_60 + 0x10);
-        *(undefined4 *)(local_60 + 0x10) = 0;
-        *(undefined4 *)(local_60 + 0x14) = 0xf;
+        *(undefined8 *)(_DstBuf + 0x44) = *(undefined8 *)((char *)local_60 + 0x10);
+        *(undefined4 *)((char *)local_60 + 0x10) = 0;
+        *(undefined4 *)((char *)local_60 + 0x14) = 0xf;
         *(byte *)(local_60) = 0;
       }
       if (0xf < local_28) {
@@ -973,16 +973,16 @@ void V8::loadEmails(_iobuf * param_1)
       local_60 = (EmailInstance *)SaveHandler::readLengthString(p_Var6);
       if ((word *)(_DstBuf + 0x80) != (word *)local_60) {
         // [mislabelled-dtor] word::~word((word *)(_DstBuf + 0x80));
-        uVar3 = *(undefined4 *)(local_60 + 4);
-        uVar4 = *(undefined4 *)(local_60 + 8);
-        uVar5 = *(undefined4 *)(local_60 + 0xc);
+        uVar3 = *(undefined4 *)((char *)local_60 + 4);
+        uVar4 = *(undefined4 *)((char *)local_60 + 8);
+        uVar5 = *(undefined4 *)((char *)local_60 + 0xc);
         *(undefined4 *)(_DstBuf + 0x80) = *(undefined4 *)local_60;
         *(undefined4 *)(_DstBuf + 0x84) = uVar3;
         *(undefined4 *)(_DstBuf + 0x88) = uVar4;
         *(undefined4 *)(_DstBuf + 0x8c) = uVar5;
-        *(undefined8 *)(_DstBuf + 0x90) = *(undefined8 *)(local_60 + 0x10);
-        *(undefined4 *)(local_60 + 0x10) = 0;
-        *(undefined4 *)(local_60 + 0x14) = 0xf;
+        *(undefined8 *)(_DstBuf + 0x90) = *(undefined8 *)((char *)local_60 + 0x10);
+        *(undefined4 *)((char *)local_60 + 0x10) = 0;
+        *(undefined4 *)((char *)local_60 + 0x14) = 0xf;
         *(byte *)(local_60) = 0;
       }
       if (0xf < local_28) {
@@ -1017,16 +1017,16 @@ void V8::loadEmails(_iobuf * param_1)
         pEVar7 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar7;
         *(byte *)(pEVar7) = 0;
-        *(undefined4 *)(pEVar7 + 4) = 0;
-        *(undefined4 *)(pEVar7 + 8) = 0;
-        *(undefined4 *)(pEVar7 + 0xc) = 0;
-        *(undefined4 *)(pEVar7 + 0x10) = 0;
-        *(undefined4 *)(pEVar7 + 0x14) = 0;
-        *(undefined4 *)(pEVar7 + 0x18) = 0;
-        *(undefined4 *)(pEVar7 + 0x1c) = 0;
-        *(undefined4 *)(pEVar7 + 0x20) = 0;
-        *(undefined4 *)(pEVar7 + 0x24) = 0;
-        *(undefined4 *)(pEVar7 + 0x28) = 0;
+        *(undefined4 *)((char *)pEVar7 + 4) = 0;
+        *(undefined4 *)((char *)pEVar7 + 8) = 0;
+        *(undefined4 *)((char *)pEVar7 + 0xc) = 0;
+        *(undefined4 *)((char *)pEVar7 + 0x10) = 0;
+        *(undefined4 *)((char *)pEVar7 + 0x14) = 0;
+        *(undefined4 *)((char *)pEVar7 + 0x18) = 0;
+        *(undefined4 *)((char *)pEVar7 + 0x1c) = 0;
+        *(undefined4 *)((char *)pEVar7 + 0x20) = 0;
+        *(undefined4 *)((char *)pEVar7 + 0x24) = 0;
+        *(undefined4 *)((char *)pEVar7 + 0x28) = 0;
         local_60 = (EmailInstance *)pEVar7;
       }
       local_14 = 0xffffffff;
@@ -1173,8 +1173,8 @@ void V8::loadEmails(_iobuf * param_1)
         pcVar15 = "ERROR";
       }
       else {
-        *(undefined2 *)(pEVar11 + 100) = 0x100;
-        *(undefined4 *)(pEVar11 + 0x98) = 0;
+        *(undefined2 *)((char *)pEVar11 + 100) = 0x100;
+        *(undefined4 *)((char *)pEVar11 + 0x98) = 0;
         pcVar16 = "Email \'%s\' marked as sent";
         pcVar15 = "SAVEHANDLER";
       }
@@ -1233,9 +1233,9 @@ void V8::loadEmails(_iobuf * param_1)
       debugPrint("ERROR","ERROR: invalid email \'%s\' loaded");
     }
     else {
-      *(undefined4 *)(pEVar11 + 0x98) = local_74;
-      pEVar11[100] = local_62;
-      pEVar11[0x65] = local_61;
+      *(undefined4 *)((char *)pEVar11 + 0x98) = local_74;
+      *(undefined1 *)((char *)pEVar11 + 0x64) = local_62;
+      *(undefined1 *)((char *)pEVar11 + 0x65) = local_61;
       debugPrint("SAVEHANDLER","Set email %s with RTF states (%f, %s, %s)");
     }
     local_14 = 0xffffffff;
@@ -1368,10 +1368,10 @@ void V8::loadShips(_iobuf * param_1)
   }
   else {
     this_->positionX = local_b4;
-    *(Ship **)(pGVar2 + 0xd0) = this_;
+    *(Ship **)((char *)pGVar2 + 0xd0) = this_;
     this_->positionY = local_ac;
     this_->field_0x15c = local_81;
-    (this_)->setSector(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x20));
+    (this_)->setSector(*(int *)(*(int *)((char *)pGVar2 + 0xd0) + 0x20));
     for (puVar4 = *(undefined4 **)(g_gameData + 0x3c); puVar4 != *(undefined4 **)(g_gameData + 0x40)
         ; puVar4 = puVar4 + 1) {
       piVar12 = (int *)*puVar4;
@@ -1453,12 +1453,12 @@ LAB_004c5da8:
       if (iVar17 != 0) {
         pbVar13 = (std::string *)(iVar17 + 8);
         pSVar8 = ghidra::any_singleton();
-        if ((std::string *)(pSVar8 + 0x14) != pbVar13) {
+        if ((std::string *)((char *)pSVar8 + 0x14) != pbVar13) {
           if (0xf < *(uint *)(iVar17 + 0x1c)) {
             pbVar13 = *(std::string **)pbVar13;
           }
           ghidra::str::assign
-                    ((std::string *)(pSVar8 + 0x14),(char *)pbVar13,*(uint *)(iVar17 + 0x18));
+                    ((std::string *)((char *)pSVar8 + 0x14),(char *)pbVar13,*(uint *)(iVar17 + 0x18));
         }
         strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 8;
@@ -1491,18 +1491,18 @@ LAB_004c5da8:
         if (ghidra::Singleton<void>::instance == (FlagManager *)0x0) {
           local_78 = (Weapon *)operator_new(0x30);
           *(undefined4 *)local_78 = 0;
-          *(undefined4 *)(local_78 + 4) = 0;
-          *(undefined4 *)(local_78 + 8) = 0;
-          pFVar1 = (FILE *)(local_78 + 0xc);
+          *(undefined4 *)((char *)local_78 + 4) = 0;
+          *(undefined4 *)((char *)local_78 + 8) = 0;
+          pFVar1 = (FILE *)((char *)local_78 + 0xc);
           // [seh] local_8._0_1_ = 0xb;
           pFVar1->_ptr = (char *)0x0;
-          *(undefined4 *)(local_78 + 0x10) = 0;
+          *(undefined4 *)((char *)local_78 + 0x10) = 0;
           local_88 = pFVar1;
           p_Var10 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_00);
           pFVar1->_ptr = (char *)p_Var10;
           ghidra::Singleton<void>::instance = (FlagManager *)local_78;
-          *(undefined4 *)(local_78 + 0x24) = 0;
-          *(undefined4 *)(local_78 + 0x28) = 0xf;
+          *(undefined4 *)((char *)local_78 + 0x24) = 0;
+          *(undefined4 *)((char *)local_78 + 0x28) = 0xf;
           ((byte *)(local_78))[0x14] = 0;
         }
         // [seh] local_8._0_1_ = 8;
@@ -1531,7 +1531,7 @@ LAB_004c611d:
     }
     pGVar2 = g_gameData;
     this_->field_0x378 = 0;
-    iVar17 = *(int *)(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x40) + 0x20);
+    iVar17 = *(int *)(*(int *)(*(int *)((char *)pGVar2 + 0xd0) + 0x40) + 0x20);
     if (iVar17 != 0) {
       local_88 = (FILE *)(iVar17 + 0x3c);
       local_7c = (undefined4 *****)0x8;
@@ -1578,7 +1578,7 @@ LAB_004c611d:
     pGVar2 = g_gameData;
     this_->field_0x64 = 1;
     this_->field_0x234 = (byte)0x1;
-    *(Ship **)(pGVar2 + 0xd0) = this_;
+    *(Ship **)((char *)pGVar2 + 0xd0) = this_;
     ShipData::currentlyBoardedShip = this_;
     if ((*(Ship **)&this_->dockTarget) != (Ship *)0x0) {
       ShipData::currentlyBoardedShip = (*(Ship **)&this_->dockTarget);
@@ -1703,7 +1703,7 @@ ShipModule * V8::readShipModule(_iobuf * param_1)
         uVar6 = 0;
         *local_44 = 0x42c80000;
         pcVar11 = (code *)PTR_fread_005cf288;
-        uVar10 = *(int *)(pGVar1 + 4) - *(int *)pGVar1 >> 2;
+        uVar10 = *(int *)((char *)pGVar1 + 4) - *(int *)pGVar1 >> 2;
         if (uVar10 != 0) {
           local_40 = *(undefined4 **)pGVar1;
           puVar8 = local_40;
@@ -1734,7 +1734,7 @@ LAB_004c651a:
         uVar6 = 0;
         *local_44 = 0x42c80000;
         pcVar11 = (code *)PTR_fread_005cf288;
-        uVar10 = *(int *)(pGVar1 + 4) - *(int *)pGVar1 >> 2;
+        uVar10 = *(int *)((char *)pGVar1 + 4) - *(int *)pGVar1 >> 2;
         if (uVar10 != 0) {
           local_38 = *(ShipModule **)pGVar1;
           pSVar5 = local_38;
