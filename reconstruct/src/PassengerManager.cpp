@@ -54,8 +54,8 @@ std::vector<Passenger *> * PassengerManager::getValidPassengersForLocation(std::
           iVar5 = *(int *)(*(int *)(iVar1 + iVar7) + 0x40);
           do {
             (*(Requirement **)(iVar5 + uVar8 * 4))->checkReq(
-                       *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                       *(BankAccount **)(g_gameData + 0x124));
+                       *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                       *(BankAccount **)((char *)g_gameData + 0x124));
             uVar8 = uVar8 + 1;
             iVar7 = *(int *)this;
             iVar5 = *(int *)(*(int *)(iVar7 + iVar1) + 0x40);
