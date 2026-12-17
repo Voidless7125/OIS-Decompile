@@ -1092,7 +1092,7 @@ LAB_004c3464:
           pSVar6 = local_38;
           do {
             if (**(int **)pSVar6 == local_34) {
-              uVar5 = *(undefined4 *)(local_38 + uVar7 * 4);
+              uVar5 = *(undefined4 *)((char *)local_38 + uVar7 * 4);
               goto LAB_004c3500;
             }
             uVar7 = uVar7 + 1;
