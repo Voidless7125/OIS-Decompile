@@ -10,13 +10,13 @@ public:
     std::string * getRandomAnimation(std::string param_1, std::string param_2);
     AnimationSet * getSet(std::string param_2);
 
-    // M2 batch 6 (wt-2): real member layout, recovered from Singleton.c:966-985
+    // Member layout recovered from Singleton.c:966-985
     // (`Singleton<CharacterAnimationManager>::getInstance`: `operator_new(0x20)` + eight
     // zeroed dwords, then `_Buyheadnode` stored at +0x18) and CharacterAnimationManager.c
     // (vector<AnimationSet*> at +0x00/+0x04/+0x08).  sizeof == 0x20; no vtable/ctor/dtor.
     // +0x0c..+0x14 is an unused vector-shaped triple; +0x18/+0x1c is an MSVC std::map
     // {head,size} pair (8 bytes, not libstdc++ std::map).
-    // Scan table: .agent/characteranimationmanager_offsets.md.
+    // Scan table: the per-member offset comments.
     void * animationSetsBegin;                 // +0x000  std::vector<AnimationSet*> begin: addAnimation pushes new AnimationSets (0x24 bytes: std::string key +0x00, std::vector<std::string> +0x18), getSet/getRandomAnimation walk it  [Singleton.c:968; CharacterAnimationManager.c:69, :278]
     void * animationSetsEnd;                   // +0x004  std::vector<AnimationSet*> end pointer  [Singleton.c:969; CharacterAnimationManager.c:69, :76, :280]
     void * animationSetsCap;                   // +0x008  std::vector<AnimationSet*> capacity; compared with end before reallocate  [Singleton.c:970; CharacterAnimationManager.c:70]
@@ -28,4 +28,4 @@ public:
 };
 
 static_assert(sizeof(CharacterAnimationManager) == 0x20,
-              "CharacterAnimationManager layout - see .agent/characteranimationmanager_layout.py");
+              "CharacterAnimationManager layout - see the comments in this header");

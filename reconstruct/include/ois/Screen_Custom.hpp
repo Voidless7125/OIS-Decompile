@@ -6,7 +6,7 @@
 
 class Screen_Custom {
 public:
-// M2 rollout #10: real member layout, recovered from Decompile C/ois.exe/game/Screen_Custom.c
+// Member layout recovered from Decompile C/ois.exe/game/Screen_Custom.c
 // (33 definitions, 609 receiver-relative accesses incl. the Screen_Custom* local aliases
 // pSVar6/local_14 in renderButton and pSVar6/local_18 in renderText -> 6 distinct own offsets
 // >= 0x14) and the inline allocation in ScreenInterface.c:292-311
@@ -26,8 +26,8 @@ public:
 // ((char *)this + 0xc / [4] / [6] / [7]).
 //
 // Offsets +0x014..+0x028 come from `this + 0xNN` / `this[0xNN]` accesses in Screen_Custom.c
-// (plus the ScreenInterface.c:297 allocation store at +0x15).  .agent/check_screen_custom_layout.cpp
-// asserts each one with offsetof/sizeof; .agent/screen_custom_offsets.md has the full map
+// (plus the ScreenInterface.c:297 allocation store at +0x15).  the static_asserts in this header
+// asserts each one with offsetof/sizeof; the per-member offset comments have the full map
 // (measured read/write counts + evidence).  Types are claimed only where the dump proves
 // them: +0x018 is a Ref*/ScreenElement* returned by the element factories (vtable
 // +0x2c4/+0x2c8 called on it), +0x020/+0x024/+0x028 are a std::vector<double> triple
@@ -79,6 +79,6 @@ public:
 
 // sizeof(Screen_Custom) == 0x2c -- ScreenInterface.c:292 operator_new(0x2c) + Screen_Custom::vftable;
 // Screen_Custom.c:33 operator_delete(this,0x2c).  Offsets, widths and per-access evidence:
-// .agent/screen_custom_offsets.md; every member is asserted in .agent/check_screen_custom_layout.cpp.
+// the per-member offset comments; every member is asserted in the static_asserts in this header.
 static_assert(sizeof(Screen_Custom) == 0x2c,
-              "Screen_Custom layout - see .agent/screen_custom_offsets.md");
+              "Screen_Custom layout - see the comments in this header");

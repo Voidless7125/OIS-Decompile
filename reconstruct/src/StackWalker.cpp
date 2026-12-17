@@ -3,11 +3,11 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
-// Local declaration pending shared free_functions.hpp (see .agent/shared_requests_wt-4.md):
+// Local declaration pending shared free_functions.hpp:
 // Win32 API called from Decompile C StackWalker.c:538.
 BOOL ReadProcessMemory(HANDLE hProcess, LPCVOID lpBaseAddress, void *lpBuffer, SIZE_T nSize, SIZE_T *lpNumberOfBytesRead);
 
-// Local workarounds pending the shared placeholder-enum fix (see .agent/shared_requests_wt-4.md):
+// Local workarounds pending the shared placeholder-enum fix:
 // CallstackEntryType is still a 1-byte struct in ois_fwd.hpp and CallstackEntry models char data
 // (OnCallstackEntry copies/prints 0x400-byte name buffers through it).
 static int cet_val(const CallstackEntryType &v) { return *(const unsigned char *)&v; }

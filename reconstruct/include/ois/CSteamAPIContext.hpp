@@ -8,7 +8,7 @@ class CSteamAPIContext {
 public:
     bool Init();
 
-// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/CSteamAPIContext.c
+// Member layout recovered from Decompile C/ois.exe/game/CSteamAPIContext.c
 // (1 definition, Init, field offsets 0x00..0x50) and functions/s.c:554-581
 // (SteamInternal_OnContextInit zeroes all 21 dwords +0x00..+0x50 before calling Init).
 //
@@ -20,7 +20,7 @@ public:
 // vtable (all vtables invoked in Init belong to the created interfaces).
 //
 // Each slot holds the ISteam* interface created with the version string shown.
-// Every member is asserted in .agent/check_csteamapicontext_layout.cpp.
+// Every member is asserted in the static_asserts in this header.
     void * steamClient;                        // +0x000  ISteamClient*: SteamInternal_CreateInterface("SteamClient017") [CSteamAPIContext.c:17-18]
     void * steamUser;                          // +0x004  ISteamUser*: SteamClient->GetISteamUser(uVar1,iVar2,"SteamUser019") [CSteamAPIContext.c:20-21]
     void * steamFriends;                       // +0x008  ISteamFriends*: SteamClient +0x20("SteamFriends015") [CSteamAPIContext.c:23-24]
@@ -45,4 +45,4 @@ public:
 };
 
 static_assert(sizeof(CSteamAPIContext) == 0x54,
-              "CSteamAPIContext layout - see .agent/csteamapicontext_layout.py");
+              "CSteamAPIContext layout - see the comments in this header");

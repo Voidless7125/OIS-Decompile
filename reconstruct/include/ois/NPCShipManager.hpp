@@ -18,7 +18,7 @@ public:
     void runSectorLogic(int param_1);
     void runPoliceVesselLogic(Ship * param_1);
 
-    // Layout (M2 batch 2, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/Singleton.c:704 (operator_new(0x20) + zeroing of
     // +0x00..+0x1c), the inlined getInstance in GameLogic.c:1361-1368 and the
     // member accesses in NPCShipManager.c; sizeof 0x20.
@@ -38,7 +38,6 @@ public:
 // inlined copy at GameLogic.c:1361) followed by byte 0 at +0x00, seven dword
 // zero stores at +0x04..+0x1c and NPCShipManager::reset().  The 0x2c-byte
 // route objects allocated in reset are NOT NPCShipManager members (Ghidra
-// types their local `NPCShipManager *local_8`); the codemod rewrites only
-// `this`.  See .agent/npcshipmanager_offsets.md.
+// types their local `NPCShipManager *local_8`); only `this` receiver accesses are rewritten.  See the per-member offset comments.
 static_assert(sizeof(NPCShipManager) == 0x20,
               "NPCShipManager layout: sizeof 0x20 from Singleton.c:704");

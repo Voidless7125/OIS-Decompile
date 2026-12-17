@@ -13,7 +13,7 @@ public:
 
     LogLine() {}
 
-// M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/LogLine.c
+// Member layout recovered from Decompile C/ois.exe/game/LogLine.c
 // (ctor :7-47, scalar deleting dtor :52-80) and callers LogSystem.c:300 / NetworkClient.c:695.
 //
 // sizeof(LogLine) == 0x34 -- LogLine.c:78 `operator_delete(this,(nothrow_t *)0x34)`;
@@ -23,8 +23,8 @@ public:
 // Six timestamp ints +0x00..+0x14 copied from g_gameLogic's clock fields (year +0x190,
 // month +0x18c, day +0x188, hour +0x184, minute +0x180, int cast of clockAccumulator
 // +0x17c); std::string message +0x18 (size +0x28, cap +0x2c); int priority +0x30.
-// Offsets/types/evidence: .agent/logline_offsets.md; asserts in
-// .agent/check_logline_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     int year;                                  // +0x000  log timestamp year: copied from g_gameLogic+0x190 (GameLogic::year)  [LogLine.c:26; GameLogic.hpp year +0x190; NetworkData.c:1340]
     int month;                                 // +0x004  log timestamp month: copied from g_gameLogic+0x18c (GameLogic::month)  [LogLine.c:27; GameLogic.hpp month +0x18c; NetworkData.c:1341]
     int day;                                   // +0x008  log timestamp day: copied from g_gameLogic+0x188 (GameLogic::day)  [LogLine.c:28; GameLogic.hpp day +0x188; NetworkData.c:1342]
@@ -36,4 +36,4 @@ public:
 };
 
 static_assert(sizeof(LogLine) == 0x34,
-              "LogLine layout - see .agent/logline_layout.py");
+              "LogLine layout - see the comments in this header");

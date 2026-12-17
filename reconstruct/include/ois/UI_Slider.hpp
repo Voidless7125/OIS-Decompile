@@ -6,7 +6,7 @@
 
 class UI_Slider {
 public:
-// M2 batch 4 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Slider.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_Slider.c
 // (6 definitions, 151 receiver-relative accesses -> 10 distinct own offsets >= 0x428) and the
 // factory Screen_Custom.c:2400-2435 (`operator_new(0x458)`, ScreenElement ctor, vftable,
 // +0x428 = 1, +0x42c..+0x43c zeroed widgets, +0x440 zeroed then = Widget +0x160 int*, +0x444 =
@@ -20,7 +20,7 @@ public:
 // enable word, dirty byte +0x288, Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
 // Own layout: label flag, three UIText labels, track Scale9Sprite*, head Sprite*, the Widget-
 // bound int* value pointer, cached last value, min/max value ints, factory-only int and tail pad.
-// Evidence: .agent/ui_slider_offsets.md; asserts in .agent/check_ui_slider_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, enabled word +0x284, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2404-2410, dtor UI_Slider.c:40-42
     undefined1 showLabels;                     // +0x428  show-labels flag: factory sets it to 1 (Screen_Custom.c:2411); render creates the min/max/value UIText labels only when nonzero (:162), so the label pointers at +0x42c/+0x430/+0x434 stay null otherwise
     char pad_0x429[3];                         // +0x429  alignment filler before the label pointers

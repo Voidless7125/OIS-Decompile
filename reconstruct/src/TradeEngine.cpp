@@ -589,7 +589,7 @@ LAB_00486da6:
       }
       strUsingArgs((char *)local_1dc,"%s_Detail.png",piVar11);
       // [seh] local_8 = 0xffffffff;
-      // PDB: ListData(int, std::string, int, std::string, cocos2d::Color3B, int, bool) (wt-6 §6).
+      // PDB: ListData(int, std::string, int, std::string, cocos2d::Color3B, int, bool).
       // Disasm 0x486e90: (id=local_15c, text=local_1dc "%s_Detail.png", -1? no: pod+8,
       //   local_1c0=good name, Color3B local_158, -999, local_16c=param_2)
       paVar3 = (allocator<ListData> *)new ((void *)(local_14c)) ListData((int)local_15c, *(std::string *)local_1dc,
@@ -4145,7 +4145,7 @@ LAB_0048b37b:
         pcVar20 = "`7Price here is `@below`7 market average. Sale is `@not `7recommended.\n\n";
       }
       ghidra::str::append((std::string *)local_30,pcVar20,uVar12);
-      // PDB: itemiseSaleDetails returns std::string by value (wt-1 §7)
+      // PDB: itemiseSaleDetails returns std::string by value
       ghidra::str::append((std::string *)local_30,
                 (this_00)->itemiseSaleDetails((int)local_48, *(int *)pGVar1));
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
@@ -4333,7 +4333,7 @@ bool TradeEngine::currentBlackMarketSaleValid(TextEngine * param_1)
           }
           ghidra::str::assign((std::string *)local_30,pcVar10,uVar11);
           uStack_78 = 0x48b8e1;
-          // PDB: itemiseSaleDetailsWire returns std::string by value (wt-1 §7)
+          // PDB: itemiseSaleDetailsWire returns std::string by value
           ghidra::str::append((std::string *)local_30,
                    (this_00)->itemiseSaleDetailsWire((int)local_48, *(int *)pGVar3));
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -7765,7 +7765,7 @@ void TradeEngine::populateContracts(ghidra::vector * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      // PDB: describeThreeLines returns std::string by value (wt-1 §8)
+      // PDB: describeThreeLines returns std::string by value
       *(std::string *)&local_3c = (*(Contract **)(*(int *)pGVar6 + local_d4 * 4))->describeThreeLines(SUB41(local_6c,0),
                                   SUB41(pGVar6,0));
       if (0xf < local_58) {
@@ -7833,7 +7833,7 @@ void TradeEngine::populateContracts(ghidra::vector * param_1)
       uStack_40 = 0xf;
       local_54 = (void *)((uint)local_54 & 0xffffff00);
       local_14 = 3;
-      // PDB: describeThreeLines returns std::string by value (wt-1 §8)
+      // PDB: describeThreeLines returns std::string by value
       *(std::string *)&local_54 = (*(Contract **)(iVar7 + local_d4 * 4))->describeThreeLines(SUB41(local_6c,0),
                                   SUB41(iVar7,0));
       if (0xf < local_58) {

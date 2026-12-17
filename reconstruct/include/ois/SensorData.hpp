@@ -23,7 +23,7 @@ public:
     bool analysed();
     SensorData() {}
 
-    // M2 batch 5 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/SensorData.c
+    // Member layout recovered from Decompile C/ois.exe/game/SensorData.c
     // (9 definitions incl. dtor/ctor, 233 receiver-relative accesses -> 58 distinct offsets)
     // and the ctor SensorData.c:129-201.
     //
@@ -36,8 +36,8 @@ public:
     // +0x20/+0x28, six "Unknown" std::strings +0x48..+0xd7, two std::vectors +0xec/+0xf8,
     // floats +0x104/+0x108/+0x118/+0x128, ints/flags).
     //
-    // Offsets/types/evidence: .agent/sensordata_offsets.md; every member is asserted in
-    // .agent/check_sensordata_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     int id;                                    // +0x000  int sensor object id: ctor stores param_2 after logging "New Sensor Object with ID: %d"; describe/describeDetail print it as the %d suffix
     int field_0x004;                           // +0x004  int, init -1 in ctor
     undefined2 field_0x008;                    // +0x008  16-bit, init 0 in ctor
@@ -91,4 +91,4 @@ public:
 };
 
 static_assert(sizeof(SensorData) == 0x138,
-              "SensorData layout - see .agent/sensordata_offsets.md");
+              "SensorData layout - see the comments in this header");

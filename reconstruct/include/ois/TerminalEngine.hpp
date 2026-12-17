@@ -6,7 +6,7 @@
 
 class TerminalEngine {
 public:
-    // Layout (M2 batch 3, wt-4): recovered from Decompile C/ois.exe/game/TerminalEngine.c
+    // Layout: recovered from Decompile C/ois.exe/game/TerminalEngine.c
     // and Screen_* configure (operator_new(0xa8) + TerminalEngine::TerminalEngine,
     // Screen_PC.c:337-339; dtor operator_delete(this, 0xa8) at TerminalEngine.c:427).
     // sizeof(TerminalEngine) == 0xa8.  Three MSVC std::function<> blocks at
@@ -40,4 +40,4 @@ public:
 };
 
 static_assert(sizeof(TerminalEngine) == 0xa8,
-              "TerminalEngine layout - see .agent/terminalengine_offsets.md");
+              "TerminalEngine layout - see the comments in this header");

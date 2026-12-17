@@ -106,7 +106,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 rollout #4, wt-4): ShipTextData has NO instance data members.
+// Layout: ShipTextData has NO instance data members.
 //
 // The Ghidra export (Decompile C/ois.exe/game/ShipTextData.c, 12,467 lines) is
 // a static-only helper class: 97 definitions, every one `__cdecl` and static
@@ -114,7 +114,7 @@ public:
 // no constructor, no destructor, no vtable, no `operator_new` for the class and
 // no `(ShipTextData *)` cast in the dump; no data symbols in ois.exe/globals.c.
 // Static storage is not part of the instance layout, so sizeof(ShipTextData) == 1
-// (same family as ShipData, rollout #4 of the previous batch).
+// (same family as ShipData).
 //
 // On disk (ois.pdb public symbols) the 96 callbacks are
 //   `?<name>@ShipTextData@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVShip@@H@Z`
@@ -132,8 +132,8 @@ public:
 // ShipTextData.c:554, :551-552); its accesses are byte arithmetic in the .cpp.
 //
 // Offsets, widths, read/write counts and per-access evidence:
-// .agent/shiptextdata_offsets.md.  Do not add instance members without
-// re-running .agent/shiptextdata_layout.py --check: the .cpp addresses Ship
+// the per-member offset comments.  Do not add instance members without
+// re-running the layout check: the .cpp addresses Ship
 // fields through `param_2-><name>`.
 static_assert(sizeof(ShipTextData) == 1,
-              "ShipTextData is stateless - see .agent/shiptextdata_offsets.md");
+              "ShipTextData is stateless - see the comments in this header");

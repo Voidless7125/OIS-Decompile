@@ -12,15 +12,15 @@ public:
     static bool triggerValid(std::string param_1);
     Menu() {}
 
-    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/Menu.c
+    // Member layout recovered from Decompile C/ois.exe/game/Menu.c
     // (ctor :6-100, dtor :110-276, removeAllItems :279-306) and the allocations in
     // MenuConfiguration.c:75 etc (`operator_new(0x378)` before Menu::Menu) plus Menu.c:100
     // `operator_delete(this,(nothrow_t *)0x378)`.  sizeof == 0x378.
     // Base: cocos2d::Node 0x278 flat pad (ctor :26 Node::Node, :30 vftable, dtor :276
     // Node::~Node).  Own fields start at +0x278.  The two 0x28-byte MSVC std::functions at
     // +0x328 (+0x34c proxy) and +0x350 (+0x374 proxy) are modelled as raw 0x24-byte storage
-    // + proxy pointer.  Scan table: .agent/menu_offsets.md (offset 0x10 reported by the
-    // generic scanner is the std::function vtable slot on pMVar1, not a Menu field).
+    // + proxy pointer.  Scan table: the per-member offset comments (the offset 0x10 hit reported by the
+    // offset scan is the std::function vtable slot on pMVar1, not a Menu field).
     char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes; vptr overwritten by Menu vftable at :30)
     int menuId;                                // +0x278  int menu id (param_1); matched by MenuManager::getMenu/triggerValid, selected in UI_Menu  [Menu.c:31, :355; MenuManager.c:18; MenuConfiguration.c:88]
     undefined4 backMenuId;                     // +0x27c  int, ctor second int arg (in_stack_00000020); UI_Menu navigates to this menu id on back when != -1  [Menu.c:33; UI_Menu.c:700-702, :1374-1376]
@@ -43,4 +43,4 @@ public:
 };
 
 static_assert(sizeof(Menu) == 0x378,
-              "Menu layout - see .agent/menu_layout.py");
+              "Menu layout - see the comments in this header");

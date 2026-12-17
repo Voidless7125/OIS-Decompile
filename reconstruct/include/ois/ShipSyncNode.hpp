@@ -8,12 +8,12 @@ class ShipSyncNode {
 public:
     ~ShipSyncNode();
 
-    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ShipSyncNode.c
+    // Member layout recovered from Decompile C/ois.exe/game/ShipSyncNode.c
     // (dtor :6-118) and NetworkServer::startSyncingShip (:765 `operator_new(0x6c)` + inlined ctor
     // :776-796, failure path :800 `operator_delete(...,0x6c)`).  sizeof == 0x6c, no base.
     // std::string rego +0x00, Ship* +0x18, six std::vector heads +0x1c..+0x60 (4 bytes per
     // head, void* like the other layouts), Ship* mirror +0x64, CargoState* +0x68.
-    // Scan table: .agent/shipsyncnode_offsets.md.
+    // Scan table: the per-member offset comments.
     std::string rego;                          // +0x000  std::string; ctor SSO-empty (size +0x10, cap +0x14), assign()'d from startSyncingShip string arg (ship rego)  [NetworkServer.c:776-778, :799-805; ShipSyncNode.c:104-118]
     Ship * ship;                               // +0x018  Ship* from GameData::getShipWithRego; null destroys the node; six sync helpers use it  [NetworkServer.c:798, :2049, :2069, :2249, :2541]
     void * modulesBegin;                       // +0x01c  std::vector<ShipModuleState*> begin: startSyncingModuleState pushes 0x70-byte state objects  [NetworkServer.c:2146-2154; ShipSyncNode.c:75-96]
@@ -39,4 +39,4 @@ public:
 };
 
 static_assert(sizeof(ShipSyncNode) == 0x6c,
-              "ShipSyncNode layout - see .agent/shipsyncnode_layout.py");
+              "ShipSyncNode layout - see the comments in this header");

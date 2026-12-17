@@ -256,7 +256,7 @@ int StackWalkerInternal::GetModuleInfo(void * param_1, __uint64 param_2, ::IMAGE
   undefined4 *puVar3;
   bool bVar4;
   undefined4 in_stack_00000008;
-  // [m3] Ghidra's pModuleInfo (high piece of the __uint64) is the 3rd argument: the module-info struct pointer
+  // [lowered] Ghidra's pModuleInfo (high piece of the __uint64) is the 3rd argument: the module-info struct pointer
   // (disasm 0x5958d9 mov esi,[ebp+0x14]=param_3; memset/rep movsd use esi; PDB ?GetModuleInfo@StackWalkerInternal@@QAEHPAX_KPAUIMAGEHLP_MODULE64_V3@1@@Z)
   undefined4 *pModuleInfo = (undefined4 *)param_3;
   

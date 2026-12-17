@@ -6,7 +6,7 @@
 
 class UI_ComponentStorage {
 public:
-// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_ComponentStorage.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_ComponentStorage.c
 // (9 definitions, 135 receiver-relative accesses -> 17 distinct offsets, 10 own 0x428..0x44c) and
 // the factory Screen_Custom.c:1234-1268 (`renderComponentStorage`: `operator_new(0x450)` :1234,
 // ScreenElement ctor :1238-1240, vftable :1241, vector triples +0x428..+0x430 / +0x444..+0x44c
@@ -22,8 +22,8 @@ public:
 // Own layout: component-data std::vector<> (+0x428..+0x430), cachedSelection int +0x434,
 // selectedComponent int* +0x438, gridColumns/gridRows ints +0x43c/+0x440, tray-sprite
 // std::vector<Sprite*> (+0x444..+0x44c).
-// Evidence: .agent/ui_componentstorage_offsets.md; asserts in
-// .agent/check_ui_componentstorage_layout.cpp.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:1238-1240, dtor UI_ComponentStorage.c:68-70
     void * componentDataBegin;                 // +0x428  std::vector<> begin (4-byte elements, each pointing to an 8-byte {value,ptr} pair): factory zeroes it (Screen_Custom.c:1242); dtor frees the block (:50-64) and zeroes the triple (:64-66); specialDataCheckFunction walks it via vector<> alias this_00 (:260-262) and rebuilds it: deletes the old 8-byte entries (:284-290), resets end = begin (:292) and pushes operator_new(8) pairs (:296-314)
     void * componentDataEnd;                   // +0x42c  end pointer of the std::vector<> at +0x428: factory zeroes it (Screen_Custom.c:1243); dtor computes the freed block size (cap - begin) & ~3 (:52) and zeroes it (:65); specialDataCheckFunction computes (end - begin) >> 2 for the entry count (:262, :289), resets it to begin (:292) and advances it +4 per pushed entry (:306-313)

@@ -6,7 +6,7 @@
 
 class Weapon {
 public:
-// M2 rollout #4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Weapon.c
+// Member layout recovered from Decompile C/ois.exe/game/Weapon.c
 // (23 definitions, 499 receiver-relative accesses incl. the pWVar20/local_7c Weapon* aliases
 // -> 56 distinct offsets, 35 of them own offsets >= 0x388) and the allocation in Ship.c:4226
 // (`operator_new(0x428)` immediately before `(Ship *)Weapon::Weapon(pWVar3, this, param_1)`).
@@ -29,8 +29,8 @@ public:
 // three `void *` fields (begin/end/cap), as in Ship / UI_NavMap.  The two std::strings
 // (+0x3a0, +0x400) keep undefined4-free 0x18-byte members with their sub-offsets
 // (+0x3b0/+0x3b4 and +0x410/+0x414) addressed through the string member.
-// .agent/check_weapon_layout.cpp asserts every offset with offsetof/sizeof;
-// .agent/weapon_offsets.md has the full map (measured read/write counts + evidence).
+// The static_asserts in this header check every offset with offsetof/sizeof;
+// the per-member offset comments have the full map (measured read/write counts + evidence).
     char pad_0x000[904];                       // +0x000  Ship base sub-object (0x388 bytes): Ship::Ship ctor runs first (Weapon.c:144), Weapon vtable stored at +0x000 (:145), dtor calls ((Ship *)this)->~Ship() (:76)
     WeaponClass * weaponClass;                 // +0x388  WeaponClass; ctor stores param_2  [Weapon.c:146]
     GameObject * target;                       // +0x38c  target GameObject; setTarget stores param_1, unsetTarget clears; runTravelLogic uses (target - 8) as its Ship*  [Weapon.c:1568]
@@ -104,6 +104,6 @@ public:
 // `(Ship *)Weapon::Weapon(pWVar3, this, param_1)`); 0x000..0x388 is the Ship
 // base sub-object (Weapon.c:144 `Ship::Ship((Ship *)this, ...)`, :145 vftable
 // store, :76 `((Ship *)this)->~Ship()`; first own member +0x388).  See the
-// member comments above and .agent/weapon_offsets.md for the measured map.
+// member comments above and the per-member offset comments for the measured map.
 static_assert(sizeof(Weapon) == 0x428,
-              "Weapon layout - see .agent/weapon_offsets.md");
+              "Weapon layout - see the comments in this header");

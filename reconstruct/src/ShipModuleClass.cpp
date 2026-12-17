@@ -6,7 +6,7 @@
 
 // PDB: ??0ShipModuleClass@@QAE@HW4ModuleType@EModuleType@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@11HHH@Z
 //    = ShipModuleClass(int, ModuleType, std::string, std::string, std::string, int, int, int)
-// wt-3 R7 (disasm DataLoader::createModule 0x44ae40 call 0x4b0420): [ebp+8] int id,
+// Disasm DataLoader::createModule 0x44ae40 call 0x4b0420): [ebp+8] int id,
 // [ebp+0xc] ModuleType, 3 by-value strings, then ui / damagethreshold / destroyedthreshold ints.
 ShipModuleClass::ShipModuleClass(int param_1, ModuleType param_2, std::string param_3, std::string param_4, std::string param_5, int param_6, int param_7, int param_8)
 

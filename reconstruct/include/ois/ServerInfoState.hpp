@@ -9,13 +9,13 @@ public:
     ~ServerInfoState();
     bool checkAdvancedDetails();
 
-    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ServerInfoState.c
+    // Member layout recovered from Decompile C/ois.exe/game/ServerInfoState.c
     // (dtor :6-35, checkAdvancedDetails :38-571) and NetworkServer.c:5025 which embeds it at
     // NetworkServer+0x54 (`(ServerInfoState *)(this + 0x54)`).  updateServerInfoBasic /
     // startSyncingServerInfoState write the same fields (NetworkServer.c:2318-2387, :2480-2489,
     // :4968-4996); NetworkServer's next own field is at +0x90, hence sizeof == 0x3c.
     // std::string name +0x00, ints +0x18/+0x1c/+0x20, vectors ships +0x24 and users +0x30.
-    // Scan table: .agent/serverinfostate_offsets.md.
+    // Scan table: the per-member offset comments.
     std::string name;                          // +0x000  std::string server name (size +0x10, cap +0x14); copied from NetworkServer name string  [ServerInfoState.c:18-35; NetworkServer.c:2318-2322, :4970-4980; NetworkData.c:721-735]
     int clientCount;                           // +0x018  int connected client count = (NetworkServer+0x40 - +0x3c)>>2  [NetworkServer.c:2323, :4968-4972; ServerInfoState.c:122-133]
     int field_0x1c;                            // +0x01c  int copied from NetworkServer+0x28  [NetworkServer.c:2324, :4974-4979]
@@ -29,4 +29,4 @@ public:
 };
 
 static_assert(sizeof(ServerInfoState) == 0x3c,
-              "ServerInfoState layout - see .agent/serverinfostate_layout.py");
+              "ServerInfoState layout - see the comments in this header");

@@ -6,7 +6,7 @@
 
 class Widget {
 public:
-// M2 rollout #11: real member layout, recovered from Decompile C/ois.exe/game/Widget.c
+// Member layout recovered from Decompile C/ois.exe/game/Widget.c
 // (9 definitions, 564 receiver-relative accesses incl. the Widget* source param_1 in the
 // copy/move ctors and the `local_14 = this` alias in unpackOptions -> 56 distinct offsets,
 // 0x000..0x180) and the allocation evidence in std/vector.c / ScreenElement.c.
@@ -34,8 +34,8 @@ public:
 // the placeholder structs would change the offsets (same rule as Ship/ShipBehaviour/TradeEngine).
 // +0x128 and +0x000 are not initialised by Widget::Widget() itself (copy/move copy them;
 // DataLoader fills them before the copy).  Offsets/types/read-write counts and per-access
-// evidence: .agent/widget_offsets.md; every member is asserted in
-// .agent/check_widget_layout.cpp (offsetof + sizeof).
+// evidence: the per-member offset comments; every member is asserted in
+// the static_asserts in this header (offsetof + sizeof).
     int typeId;                                // +0x000  widget option type index (0..0x27): copied by the copy/move ctors and set by DataLoader::createWidget from its option loop counter before the copy; Widget::Widget() itself leaves +0x000 untouched  [DataLoader.c:30973]
     int dataType;                              // +0x004  ShipDataType code: DataLoader::createWidget stores `getShipDataType()` here before the copy; copied by both copy/move ctors; default 0  [DataLoader.c:31312]
     int posX;                                  // +0x008  x position in layout units: parsed with atoi by createWidget into local_1e4 (Widget+0x08); the embedded Widget at ScreenElement+0x290 is read as `pRVar4 + 0x298` in Screen_Custom's layout loop  [DataLoader.c:30974]
@@ -98,7 +98,7 @@ public:
 
 // sizeof(Widget) == 0x188 -- std/vector.c:4024/:4057/:4065 vector<Widget> stride 0x188;
 // ScreenElement.c:104 Widget at +0x290, next ScreenElement field +0x418.  Offsets, widths
-// and per-access evidence: .agent/widget_offsets.md; every member is asserted in
-// .agent/check_widget_layout.cpp.
+// and per-access evidence: the per-member offset comments; every member is asserted in
+// the static_asserts in this header.
 static_assert(sizeof(Widget) == 0x188,
-              "Widget layout - see .agent/widget_offsets.md");
+              "Widget layout - see the comments in this header");

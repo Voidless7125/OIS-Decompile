@@ -6,7 +6,7 @@
 
 class PrivateComm {
 public:
-// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/PrivateComm.c
+// Member layout recovered from Decompile C/ois.exe/game/PrivateComm.c
 // (8 definitions, 180 receiver accesses -> 13 distinct offsets) and the allocation
 // `pPVar7 = operator_new(0x50)` with inline initialisation of every field in
 // PrivateCommsManager.c:2603-2618 (repeated :2679ff); dtor frees the element vector, the
@@ -17,7 +17,7 @@ public:
 // std::string +0x0c (size +0x1c, cap +0x20), currentOption int +0x24, currentElement int
 // +0x28, glyph std::string +0x2c (size +0x3c, cap +0x40), std::vector<PrivateCommElement>
 // +0x44/+0x48/+0x4c (element stride 0x38).
-// .agent/check_privatecomm_layout.cpp asserts every offset; .agent/privatecomm_offsets.md
+// The static_asserts in this header check every offset; the per-member offset comments
 // has the map.
     undefined1 field0x00;                      // +0x000  byte always written as 0 together with +0x01 (`*(undefined2 *)pPVar7 = 0`); never read in the dumps [PrivateCommsManager.c:2605]
     undefined1 active;                         // +0x001  byte 'active source' flag: set to 1 for station comms and cleared in reset/when the player is docked; tested by the manager and reset [PrivateCommsManager.c:2630, :2645; PrivateComm.c:15]

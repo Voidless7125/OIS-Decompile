@@ -6,7 +6,7 @@
 
 class ButtonElement {
 public:
-// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/ButtonElement.c
+// Member layout recovered from Decompile C/ois.exe/game/ButtonElement.c
 // (2 definitions, 30 receiver accesses -> 12 distinct offsets) and the allocations
 // `operator_new(0x3c)` followed by ButtonElement::ButtonElement in UI_Menu.c:1273/1277,
 // :1312/1317, :1341/1346, :1400/1404.
@@ -16,7 +16,7 @@ public:
 // byte +0x34; ButtonElement.c:22-30).  Under -m32 an MSVC std::string is 0x18 bytes, so
 // the member at +0x0c spans +0x0c..+0x24 (size +0x1c, cap +0x20; the dump's +0x18 byte
 // writes are the string buffer's first char).
-// .agent/check_buttonelement_layout.cpp asserts every offset; .agent/buttonelement_offsets.md
+// The static_asserts in this header check every offset; the per-member offset comments
 // has the map.
     int actionId;                              // +0x000  int button command id passed to the ctor; UI_Menu::triggerButton switches on it (-2 = special case) [ButtonElement.c:22; UI_Menu.c:698]
     undefined1 pressed;                        // +0x004  byte depressed/pressed flag: selects the MenuButton_Depressed.png vs Undepressed texture in render, set by the menu hit test and tested in UI_Menu before triggerButton [ButtonElement.c:23, :90; UI_Menu.c:596]

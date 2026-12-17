@@ -6,7 +6,7 @@
 
 class CharacterLocation {
 public:
-// M2 batch 6 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/CharacterLocation.c
+// Member layout recovered from Decompile C/ois.exe/game/CharacterLocation.c
 // (1 definition, 30 receiver-relative accesses -> 9 distinct offsets), the ctor :50-62 (both strings,
 // the Requirement* vector and the state int initialised in order), `operator_new(0x40)` before each
 // CharacterLocation::CharacterLocation call in DataLoader.c:20284 / :20326 / :20560 / :20655
@@ -17,8 +17,8 @@ public:
 // parsing ctor; no dtor in this dump).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
 // Layout: std::string name +0x000, std::string subName +0x018, std::vector<Requirement *>
 // +0x030/+0x034/+0x038, int state +0x03c.
-// Evidence: .agent/characterlocation_offsets.md; asserts in
-// .agent/check_characterlocation_layout.cpp.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     std::string name;                          // +0x000  embedded std::string (0x18 bytes: buffer +0x00, size +0x10, cap +0x14): cleared by the ctor (:50-52); assigned the 1st comma-separated token of the ctor string when the split yields > 1 part (:70-78); printed as the 1st %s of debugPrint("Unpacked location '%s', '%s'") (:202); the ctor's own `*this = 0` is the SSO byte store
     std::string subName;                       // +0x018  embedded std::string (0x18 bytes: buffer +0x18, size +0x28, cap +0x2c): cleared by the ctor (:53-56); assigned the 2nd comma-separated token of the ctor string (:79-85); printed as the 2nd %s of debugPrint("Unpacked location '%s', '%s'") (:202)
     void * requirementsBegin;                  // +0x030  std::vector<Requirement *> begin (4-byte elements): ctor zeroes the triple +0x30/+0x34/+0x38 (:57-59); the ctor pushes a Requirement::Requirement(new 0x40) object (:179-191) for every 3rd-token sub-token that is not a state name; GameData::getCharacterLocationAtSpawnPoint iterates (end-begin)>>2 entries calling Requirement::checkReq (:1513-1526)

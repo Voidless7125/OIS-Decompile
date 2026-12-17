@@ -6,7 +6,7 @@
 
 class UI_WeaponTubes {
 public:
-// M2 batch 2 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_WeaponTubes.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_WeaponTubes.c
 // (7 definitions, 164 receiver-relative accesses -> own offsets 0x428..0x43c) and the factory
 // Screen_Custom.c:1336-1348 (`operator_new(0x440)`, ScreenElement ctor, vftable, zeroed vector
 // triples at +0x428/+0x434); the deleting dtor frees 0x440 bytes (UI_WeaponTubes.c:11).
@@ -15,7 +15,7 @@ public:
 // (Screen_Custom.c:1339-1342, dtor UI_WeaponTubes.c:99-101 Widget/Node).  Flat-header pad
 // 0x000..0x428.  Two std::vector triples: +0x428 holds loaded tube Sprites (4-byte elements),
 // +0x434 holds UIText labels (4-byte elements); both are released through vtable +0x138.
-// Evidence: .agent/ui_weapontubes_offsets.md; asserts in .agent/check_ui_weapontubes_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); factory Screen_Custom.c:1339-1342, dtor UI_WeaponTubes.c:99-101
     void * tubeSpritesBegin;                   // +0x428  std::vector<Sprite *> begin: zeroed by the factory (Screen_Custom.c:1343); render pushes loaded tube sprites here (:198-215, :224-230, :264-270, :288-295, :315-322, :359-365, :382-389, :451-459); dtor/cleanupRender release each via vtable +0x138 and free the block (:40-95, :106-151)
     void * tubeSpritesEnd;                     // +0x42c  std::vector<Sprite *> end for +0x428: zeroed by the factory (Screen_Custom.c:1344); advanced by 4 per pushed sprite (:207, :230, :270, :295, :322, :365, :389, :459), walked as (end - begin) >> 2 in cleanupRender/dtor (:41, :50, :107, :116)

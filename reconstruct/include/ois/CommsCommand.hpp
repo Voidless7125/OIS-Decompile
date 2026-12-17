@@ -6,7 +6,7 @@
 
 class CommsCommand {
 public:
-// M2 batch 6 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/CommsCommand.c
+// Member layout recovered from Decompile C/ois.exe/game/CommsCommand.c
 // (2 definitions, 38 receiver-relative accesses -> 11 distinct own offsets 0x000..0x074), the ctor
 // :37-50 (three strings, bool flag, std::function storage + _Myimpl), the dtor :125-179 and the
 // consumer Screen_PC.c (ctor build :63-206 with vector stride 0x78 at :88/:117/:146/:175/:204,
@@ -18,7 +18,7 @@ public:
 // Layout: std::string name +0x000 ("MAIL"), std::string publisher +0x018 ("Tribalt Precision"),
 // std::string version +0x030 ("3.02"), bool executable +0x048, std::function storage +0x050
 // (0x24 bytes) + _Myimpl +0x074.
-// Evidence: .agent/commscommand_offsets.md; asserts in .agent/check_commscommand_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     std::string name;                          // +0x000  embedded std::string (0x18 bytes: buffer +0x00, size +0x10, cap +0x14): command/file name; ctor copies its 1st string parameter here (:37, Screen_PC.c:77 "MAIL"); render prints it as the command filename (" `%c%s.%s") :996-1010) and the file viewer uses it (:1102-1157); the dtor frees the heap buffer when cap > 0xf and clears the string (:161-179)
     std::string publisher;                     // +0x018  embedded std::string (0x18 bytes: buffer +0x18, size +0x28, cap +0x2c): 2nd string parameter of the ctor (:39-40), which Screen_PC.c fills with the vendor name "Tribalt Precision" (Screen_PC.c:69, :98); freed/cleared by the dtor when cap > 0xf (:146-160)
     std::string version;                       // +0x030  embedded std::string (0x18 bytes: buffer +0x30, size +0x40, cap +0x44): 3rd string parameter of the ctor (:42-43), which Screen_PC.c fills with the version string "3.02" (Screen_PC.c:65, :94, :123); freed/cleared by the dtor when cap > 0xf (:131-145)

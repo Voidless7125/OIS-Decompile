@@ -10,13 +10,13 @@ public:
     // passed first: `ServerUserState::_scalar_deleting_destructor_(this_, flags)`.
     static void _scalar_deleting_destructor_(ServerUserState * self, uint flags);
 
-    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ServerUserState.c
+    // Member layout recovered from Decompile C/ois.exe/game/ServerUserState.c
     // (scalar deleting dtor :8-50, `operator_delete(this,(nothrow_t *)0x34)` at :48) and the
     // allocations/fills NetworkData.c:3312-3333 (`operator_new(0x34)` + memset(0x34)),
     // ServerInfoState.c:480-521.  sizeof == 0x34, no base; there is no
     // reconstruct/src/ServerUserState.cpp (the class is used via the scalar deleting dtor only).
     // std::string name +0x00, std::string shipName +0x18, bytes +0x30/+0x31, pad +0x32[2].
-    // Scan table: .agent/serveruserstate_offsets.md.
+    // Scan table: the per-member offset comments.
     std::string name;                          // +0x000  std::string player/user name (size +0x10, cap +0x14); from user+0x28 string / packet  [ServerUserState.c:20-37; NetworkData.c:3312-3333; ServerInfoState.c:480-503]
     std::string shipName;                      // +0x018  std::string ship name (size +0x28, cap +0x2c); from user+0x238 or empty / packet  [ServerUserState.c:13-40; NetworkData.c:3315-3321, :3334-3336; ServerInfoState.c:500-520]
     char field_0x30;                           // +0x030  byte flag copied from NetworkClient user+0x42  [ServerInfoState.c:510-511; NetworkData.c:3320-3323]
@@ -25,4 +25,4 @@ public:
 };
 
 static_assert(sizeof(ServerUserState) == 0x34,
-              "ServerUserState layout - see .agent/serveruserstate_layout.py");
+              "ServerUserState layout - see the comments in this header");

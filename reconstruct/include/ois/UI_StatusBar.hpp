@@ -6,7 +6,7 @@
 
 class UI_StatusBar {
 public:
-// M2 batch 5 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_StatusBar.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_StatusBar.c
 // (4 definitions, 123 receiver-relative accesses -> 21 distinct own offsets 0x428..0x45a), the ctor
 // UI_StatusBar.c:21-52 (ScreenElement::ScreenElement :28, barWidth param :29, vftable :30, +0x428/+0x42c
 // zeroed :31-32, value 4.0f :33, maxValue :34, barHeight :35, BLACK/RED/YELLOW/GREEN Color3B :36-49,
@@ -20,7 +20,7 @@ public:
 // +0x108/+0x10c/+0x290/+0x294, dirty byte +0x288) are inherited ScreenElement fields.
 // Own layout: two white.png Sprite* (background, value fill), inverted byte, float value/maxValue, int
 // barWidth/barHeight, and three threshold-selected colors with their two int thresholds.
-// Evidence: .agent/ui_statusbar_offsets.md; asserts in .agent/check_ui_statusbar_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); ctor UI_StatusBar.c:28, dtor :79-81
     Sprite * backgroundSprite;                 // +0x428  background Sprite: ctor zeroes it (:31); render creates it with Sprite::create("white.png") (:129-139), scales it to barWidth/barHeight (:153-160), sets backgroundColor (+0x444) via vtable +0x25c (:161), anchors it (:162-166) and adds it through virtual +0x108 (:167); released/zeroed by the dtor (:71-74)
     Sprite * valueSprite;                      // +0x42c  value fill Sprite: ctor zeroes it (:32); render creates it with Sprite::create("white.png") (:179-187), scales it by value (+0x434) / maxValue (+0x438) along the bar axis (:201-223), moves it (:224), anchors it (:225-229), attaches it through virtual +0x10c (:230) and colors it highColor/midColor/lowColor by percentage (:231-241); released/zeroed by the dtor (:75-78)

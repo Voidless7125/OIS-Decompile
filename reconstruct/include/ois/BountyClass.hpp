@@ -8,7 +8,7 @@ class BountyClass {
 public:
     BountyClass();
 
-// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/BountyClass.c
+// Member layout recovered from Decompile C/ois.exe/game/BountyClass.c
 // (1 definition, ctor :6-36) plus the inline fillers in DataLoader.c:2415-2473 / :2538-2595,
 // Sector.c:1116/1153-1165, BountyManager.c:124-125, V6.c:709-777 and Bounty.c:97.
 //
@@ -20,8 +20,8 @@ public:
 // int identifier +0x00; bool flag +0x04; float timer +0x08; int dice[3] +0x0c;
 // int sectorId +0x18; int captainExperience +0x1c; int captainStyle +0x20;
 // std::strings at +0x24/+0x3c/+0x54 (last two default "stock" / "e10").
-// Offsets/types/evidence: .agent/bountyclass_offsets.md; asserts in
-// .agent/check_bountyclass_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     int identifier;                            // +0x000  int unique bounty-class id assigned from s_nextIdentifier++  [BountyClass.c:16-17; V6.c:773]
     bool field_0x04;                           // +0x004  byte flag (active/taken): zeroed by ctor, cleared on completion, cleared on spawn; save reads 1 byte  [BountyClass.c:18; Sector.c:1116, :1153; BountyManager.c:124; V6.c:776]
     char pad_0x05[3];                          // +0x005  alignment filler / no access in dump
@@ -36,4 +36,4 @@ public:
 };
 
 static_assert(sizeof(BountyClass) == 0x6c,
-              "BountyClass layout - see .agent/bountyclass_layout.py");
+              "BountyClass layout - see the comments in this header");

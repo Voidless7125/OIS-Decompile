@@ -48,8 +48,8 @@ public:
     // switch on `*(int *)(*(int *)(param_1 + 8) + 4)` (:426-519) clears `this+slot`
     // for types 3,4,5,7,8,9,10,0xb,0xc,0xe,0xf,0x10,0x11.
     //
-    // Offsets/widths/read-write evidence: .agent/systemmanager_offsets.md; every member
-    // is asserted in .agent/check_systemmanager_layout.cpp (offsetof + sizeof).
+    // Offsets/widths/read-write evidence: the per-member offset comments; every member
+    // is asserted in the static_asserts in this header (offsetof + sizeof).
     ShipModule * slotType4;                    // +0x000  cached module of type 4 (0x4): ctor zero, cleared by removeModule case 4 (:432-435)
     ShipModule * slotType15;                   // +0x004  cached module of type 15 (0xf): ctor zero, cleared by removeModule case 0xf (:491-494)
     ShipModule * slotType5;                    // +0x008  cached module of type 5: ctor zero, cleared by removeModule case 5 (:437-440)

@@ -338,14 +338,14 @@ public:
     static std::string * replaceSubstring(std::string param_1, std::string param_2, std::string param_3);
     static std::string * stringWithVars(std::string param_1, Ship * param_2, Ship * param_3, int param_4);
     static Ship * currentlyBoardedShip;  // data symbol used as ShipData::currentlyBoardedShip
-    // wt-8 §15 / ois_globals.hpp:2458-2461, Decompile C LogSystem.c:465-468: all three statics are std::string
+    // ois_globals.hpp:2458-2461, Decompile C LogSystem.c:465-468: all three statics are std::string
     static std::string privateComms;  // data symbol used as ShipData::privateComms
     static std::string rtComms;  // data symbol used as ShipData::rtComms
     static std::string shipsLogCurrentItem;  // data symbol used as ShipData::shipsLogCurrentItem
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 rollout #4, verified 2026-12-16): ShipData has NO instance data members.
+// Layout (verified 2026-12-16): ShipData has NO instance data members.
 //
 // The Ghidra export (Decompile C/ois.exe/game/ShipData.c, 18,121 lines, 327
 // function definitions) is a static-only helper class.  No definition takes a
@@ -367,9 +367,9 @@ public:
 // `(Ship *)Ship::Ship(...)`), and its 21 `this`/`this_` sites (25 occurrences) are locals Ghidra
 // named `this` (SpaceStation, SystemManager, ShipModule, Weapon, TradeEngine),
 // not a ShipData receiver.  Offsets, widths, read/write counts and per-access
-// evidence: .agent/shipdata_offsets.md.
+// evidence: the per-member offset comments.
 //
-// Do not add instance members here without re-running .agent/shipdata_scan.py:
+// Do not add instance members here without re-scanning the `this + 0xNN` accesses in ShipData.c:
 // the .cpp addresses Ship fields through `param_1-><name>`.
 static_assert(sizeof(ShipData) == 1,
-              "ShipData is stateless - see .agent/shipdata_offsets.md");
+              "ShipData is stateless - see the comments in this header");

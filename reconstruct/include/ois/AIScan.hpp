@@ -13,7 +13,7 @@ public:
     std::string * describe();
     static undefined4 vftable;  // data symbol used as AIScan::vftable
 
-    // M2 batch 4 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/AIScan.c
+    // Member layout recovered from Decompile C/ois.exe/game/AIScan.c
     // (6 definitions, 128 receiver-relative accesses -> 4 distinct offsets: 0x20/0x24 are
     // inherited AIDesire fields, 2 own offsets 0x30/0x34).
     //
@@ -28,12 +28,12 @@ public:
     // (AIDesire.c:83).  Inherited AIDesire offsets +0x20 (int field_0x20) and +0x24 (Ship* ship)
     // stay raw in AIScan.cpp.
     //
-    // Offsets/types/evidence: .agent/aiscan_offsets.md; every member is asserted in
-    // .agent/check_aiscan_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x30];                      // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, std::string +0x08, Ship* +0x24, GameObject* +0x28, byte +0x2c)
     float scanTimer;                           // +0x030  scan progress timer: ctor 0xbf800000 (-1.0f), enterState 10.0f (0x41200000), runLogic subtracts delta [AIScan.c:222]
     Ship * scanTarget;                         // +0x034  target Ship* being scanned (0 = none); stored from SensorData+0x130 in recalculateLogic, dereferenced +0x40/+0x44/+0x1f8/+0x224/+0x238 in runLogic [AIScan.c:130]
 };
 
 static_assert(sizeof(AIScan) == 0x38,
-              "AIScan layout - see .agent/aiscan_offsets.md");
+              "AIScan layout - see the comments in this header");

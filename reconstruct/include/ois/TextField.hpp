@@ -16,7 +16,7 @@ static_assert(sizeof(TextFieldGlyph) == 7, "sizeof(TextFieldGlyph)");
 
 class TextField {
 public:
-// M2 batch 2 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/TextField.c
+// Member layout recovered from Decompile C/ois.exe/game/TextField.c
 // (6 definitions, 95 receiver-relative accesses -> own offsets 0x428..0x15bfc) and the
 // allocations Screen_PC.c:307 (`operator_new(0x15c00)`) and Screen_ContractTerminal.c:112 /
 // Screen_Terminal.c:114 etc.; the deleting dtor frees 0x15c00 bytes (TextField.c:261).
@@ -32,8 +32,8 @@ public:
 // Ctor layout: +0x428 byte flag, +0x42c param_4 (columns), +0x430 param_5 (rows), +0x434/+0x438
 // zero floats, then two 4000x7-byte glyph tables (:71-91), then two 4000-pointer Sprite tables
 // zeroed by the nested 0x50 x 0x32 loops (:141-152), then the SpriteBatchNode* at +0x15bfc.
-// Offsets/access evidence: .agent/textfield_offsets.md; every member asserted in
-// .agent/check_textfield_layout.cpp (offsetof + sizeof).
+// Offsets/access evidence: the per-member offset comments; every member asserted in
+// the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278); ctor TextField.c:63-64, dtor :257-259
     undefined1 needsUpdate;                    // +0x428  dirty/active flag: set to 1 by the ctor (:65), setText (:326) and paintBackground (:722); cleared to 0 at the end of update (:420); update only runs when it and the base dirty flag (+0x288) are nonzero (:509)
     char pad_0x429[3];                         // +0x429  alignment filler before columns

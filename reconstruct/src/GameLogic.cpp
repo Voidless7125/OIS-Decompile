@@ -3,7 +3,7 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
-// M3: Ghidra enum placeholders (CraftPurpose / ComponentCategory / MeshCategory /
+// Ghidra enum placeholders (CraftPurpose / ComponentCategory / MeshCategory /
 // OrbitState) are 1-byte structs in ois_fwd.hpp; PDB mangles them as 4-byte enums
 // (W4...).  Read/write their value through a zero-extended int copy until the
 // shared header is typedef'd to int.
@@ -6848,7 +6848,7 @@ SpaceStation * GameLogic::generateSpaceStation(std::string hg_pdb_p0, std::strin
   pSVar2 = (SpaceStation *)operator_new(0x430);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(abStack_3c,(std::string *)&stack0x00000038);
-  // PDB: SpaceStation(ShipClass*, std::string) (wt-10 M3b2-3); abStack_3c is the prepared name.
+  // PDB: SpaceStation(ShipClass*, std::string); abStack_3c is the prepared name.
   this_ = (Ship *)new ((void *)(pSVar2)) SpaceStation(pSVar1, *(std::string *)abStack_3c);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   if ((std::string *)((char *)this_ + 8) != (std::string *)&param_2) {

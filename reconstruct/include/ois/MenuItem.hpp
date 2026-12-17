@@ -10,11 +10,11 @@ public:
     MenuItem(undefined4 param_1, void * param_3);
     MenuItem() {}
 
-    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/MenuItem.c
+    // Member layout recovered from Decompile C/ois.exe/game/MenuItem.c
     // (ctor :85-130, dtor :6-80), Menu.c:158/:298 `operator_delete(...,0x68)` and the
     // MenuConfiguration.c allocations `operator_new(0x68)` before MenuItem::MenuItem.
     // sizeof == 0x68, no base.  int id +0x00, four std::strings +0x04/+0x1c/+0x34/+0x4c,
-    // byte flag +0x64, tail pad +0x65[3].  Scan table: .agent/menuitem_offsets.md.
+    // byte flag +0x64, tail pad +0x65[3].  Scan table: the per-member offset comments.
     int id;                                    // +0x000  int id/type (param_1); matched against the clicked button id; save-slot index in MenuConfiguration  [MenuItem.c:97; Menu.c:154-156; UI_Menu.c:749]
     std::string label;                         // +0x004  std::string label (size +0x14, cap +0x18); first ctor string arg; copied into ButtonElement text  [MenuItem.c:98; UI_Menu.c:1276]
     std::string field_0x1c;                    // +0x01c  std::string (size +0x2c, cap +0x30); third ctor string arg; empty in MenuConfiguration  [MenuItem.c:100-101]
@@ -25,4 +25,4 @@ public:
 };
 
 static_assert(sizeof(MenuItem) == 0x68,
-              "MenuItem layout - see .agent/menuitem_layout.py");
+              "MenuItem layout - see the comments in this header");

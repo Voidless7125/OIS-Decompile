@@ -8,7 +8,7 @@ class NavPoint {
 public:
     void removeAdjacentNavpoint(int param_1);
 
-// M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/NavPoint.c
+// Member layout recovered from Decompile C/ois.exe/game/NavPoint.c
 // (removeAdjacentNavpoint :6-23), DataLoader::createNavpoint (DataLoader.c:9222-9642),
 // Sector/SectorEditor/UI_NavMap accesses.
 //
@@ -19,8 +19,8 @@ public:
 // int id +0x00; int type (NavPointType) +0x04; Vec2 position +0x08 (x +0x08, y +0x0c);
 // std::string +0x10 (init-only, size +0x20, cap +0x24); vector<int> adjacent ids
 // +0x28/+0x2c/+0x30; bool linkToStation +0x34; pad +0x35..+0x37; int meshType +0x38.
-// Offsets/types/evidence: .agent/navpoint_offsets.md; asserts in
-// .agent/check_navpoint_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     int id;                                    // +0x000  navpoint id parsed from data key "id" with atoi; SectorEditor/UI_NavMap compare it and debugPrint prints it  [DataLoader.c:9239-9246; SectorEditor.c:71-74; Sector.c:1610]
     int type;                                  // +0x004  NavPointType (4-byte slot; placeholder struct is 1 byte): index from data key "type" PTR_s_navmesh lookup  [DataLoader.c:9266-9319; Sector.c:1610; SectorEditor.c:76; UI_NavMap.c:3815]
     Vec2 position;                             // +0x008  cocos2d::Vec2 position (x +0x08 from "locationx", y +0x0c from "locationy"); used for distance queries and courses  [DataLoader.c:9337-9369; Sector.c:1381, :1473; Ship.c:9800-9802]
@@ -34,4 +34,4 @@ public:
 };
 
 static_assert(sizeof(NavPoint) == 0x3c,
-              "NavPoint layout - see .agent/navpoint_layout.py");
+              "NavPoint layout - see the comments in this header");

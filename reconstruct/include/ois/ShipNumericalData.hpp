@@ -5,7 +5,7 @@
 #include "ois/ois_fwd.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
-// M2 batch 3 (wt-1): stateless helper class, sizeof(ShipNumericalData) == 1.
+// stateless helper class, sizeof(ShipNumericalData) == 1.
 //
 // Evidence: Decompile C/ois.exe/game/ShipNumericalData.c defines 38 functions and every one is
 // static (no `this` parameter): getDataFunction (a switch filling a std::function-like

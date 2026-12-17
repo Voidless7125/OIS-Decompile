@@ -85,7 +85,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 batch 2, verified 2026-12-17): DataLoader has NO instance data members.
+// Layout (verified 2026-12-17): DataLoader has NO instance data members.
 //
 // The Ghidra export (Decompile C/ois.exe/game/DataLoader.c, 47,030 lines, 76
 // function definitions) is a static-only helper class: every function is
@@ -94,14 +94,14 @@ public:
 // constructor, no destructor, no vtable, no `operator_new` whose result is
 // constructed as a DataLoader, and no `(DataLoader *)` cast or `DataLoader *`
 // receiver local in any of the 555 dump files.
-// `.agent/dataloader_scan.py --type DataLoader` -> "0 accesses, 0 distinct offsets".
+// A `this + 0xNN` offset scan of the class -> "0 accesses, 0 distinct offsets".
 //
 // The offsets present in DataLoader.c belong to the other classes whose typed
 // locals Ghidra printed as `this` / `this_NN` here (basic_string<>, _Tree<>,
 // vector<>, map<>, AnimationFrames, ShipClass, Scenario, Sector, Widget, Room,
 // ...) and to `param_1`, the function's first argument (std::string,
 // vector<ShipChatter_Element *>*, LocationManager *, uchar *).
-// See .agent/dataloader_offsets.md for the full scan table.
+// See the per-member offset comments for the full scan table.
 //
 // Three *static data* symbols live in static storage and are NOT part of the
 // instance layout (declared as namespace-scope externs in ois_globals.hpp, so
@@ -114,4 +114,4 @@ public:
 //
 // Stateless empty class -> sizeof(DataLoader) == 1.
 static_assert(sizeof(DataLoader) == 1,
-              "DataLoader is stateless - see .agent/dataloader_offsets.md");
+              "DataLoader is stateless - see the comments in this header");

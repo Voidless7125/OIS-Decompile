@@ -28,8 +28,8 @@ public:
     // (:1672-1702); PresentationInterface.c:2168-2170 and OISConfiguration.c:1341-1375 read
     // them through the singleton.
     //
-    // Offsets/widths/read-write evidence: .agent/inputconfiguration_offsets.md; every
-    // member is asserted in .agent/check_inputconfiguration_layout.cpp (offsetof + sizeof).
+    // Offsets/widths/read-write evidence: the per-member offset comments; every
+    // member is asserted in the static_asserts in this header (offsetof + sizeof).
     KeyCode switchTabsKey;                     // +0x000  key bound to ShipCommand 199 (SWITCH_TABS, string table PTR_s_NONE_005e1a28[199]="SWITCH_TABS"): ctor default 0x7b, setOption stores param_2 when param_1 == 199 (:1591-1592)
     KeyCode toggleTabletKey;                   // +0x004  key bound to ShipCommand 198 (TOGGLE_TABLET, string table [198]="TOGGLE_TABLET"): ctor default 8 (cocos2d KEY_TAB), setOption stores param_2 when param_1 == 0xc6 (:1590-1597)
     int field_0x08;                            // +0x008  ctor-only dword: initialised to -1 at :36 and never read or written elsewhere in this dump

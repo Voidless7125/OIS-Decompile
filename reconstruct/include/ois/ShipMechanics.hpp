@@ -12,7 +12,7 @@ public:
     void itemiseHullRepairCost(Ship * param_1, TextEngine * param_2);
     int moduleRepairCost(Ship * param_1);
 
-    // M2 batch 5 (wt-2): stateless singleton, recovered from Decompile C/ois.exe/game/ShipMechanics.c.
+    // Stateless singleton, recovered from Decompile C/ois.exe/game/ShipMechanics.c.
     // 5 definitions, all of them methods whose `this` is ShipMechanics*, yet 0 receiver-relative
     // accesses (scan_generic: "functions: 5, accesses: 0, distinct offsets: 0"): every field
     // read goes through param_1 (Ship*: shipClass +0x254, field_0x40, ...).  There is no ctor,
@@ -23,8 +23,8 @@ public:
     // Callers also pass unrelated pointers (Screen_UpgradeTerminal.c:1364 passes g_gameData
     // cast to ShipMechanics*), confirming the class has no instance state.
     //
-    // Scan table: .agent/shipmechanics_offsets.md.
+    // Scan table: the per-member offset comments.
 };
 
 static_assert(sizeof(ShipMechanics) == 1,
-              "ShipMechanics is stateless - see .agent/shipmechanics_offsets.md");
+              "ShipMechanics is stateless - see the comments in this header");

@@ -6,7 +6,7 @@
 
 class StackWalker {
 public:
-    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/StackWalker.c (dtor :6-46, LoadModules :51-247,
     // ShowCallstack :262-523) and OiSStackWalker.c:6-13.  sizeof(StackWalker)
     // == 0x20 (OiSStackWalker scalar dtor operator_delete(this,0x20) after
@@ -34,7 +34,7 @@ public:
     static undefined4 vftable;  // data symbol used as StackWalker::vftable
 };
 
-// sizeof(StackWalker) == 0x20 -- see .agent/stackwalker_offsets.md; each
-// member is asserted in .agent/check_stackwalker_layout.cpp.
+// sizeof(StackWalker) == 0x20 -- see the per-member offset comments; each
+// member is asserted in the static_asserts in this header.
 static_assert(sizeof(StackWalker) == 0x20,
-              "StackWalker layout - see .agent/stackwalker_offsets.md");
+              "StackWalker layout - see the comments in this header");

@@ -423,7 +423,7 @@ template <class T> inline unsigned long long ZEXT48(T v) { return (unsigned long
 template <class T> inline unsigned long long ZEXT816(T v) { return (unsigned long long)v; }
 
 // 12-byte piece written by ZEXT812 (low 12 bytes of an xmm register).
-// M3 shared (wt-1 §5): added the _4_8_ piece and unsigned long long assignment.
+// Added the _4_8_ piece and unsigned long long assignment.
 struct ois_xmm12 {
     union {
         undefined1 _bytes[12];
@@ -441,7 +441,7 @@ struct ois_xmm12 {
 
 // 16-byte widened value; the reconstructed code only ever writes one of the
 // _N_M_ sub-pieces (whole 16-byte, 12-byte, 8-byte or 4-byte pieces).
-// M3 shared (wt-1 §5): added the _0_12_ piece and unsigned long long assignment
+// Added the _0_12_ piece and unsigned long long assignment
 // (mirrors the ShipXmm12/ShipXmm16 workaround in Ship.cpp).
 struct ois_xmm16 {
     union {

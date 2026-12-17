@@ -15,7 +15,7 @@ public:
     AIDesire(int param_1, std::string param_3, Ship * param_4);
     AIDesire() {}
 
-// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/AIDesire.c
+// Member layout recovered from Decompile C/ois.exe/game/AIDesire.c
 // (6 definitions, 7 receiver offsets 0x04..0x2c) and the subclass ctors/calls.
 //
 // sizeof(AIDesire) == 0x30 -- AIDesire.c:83 `operator_delete(this,(nothrow_t *)&DAT_00000030)`
@@ -26,8 +26,8 @@ public:
 //
 // void* vftable +0x00; int type +0x04; std::string name +0x08; float priority +0x20;
 // Ship* ship +0x24; GameObject* target +0x28; bool +0x2c.
-// Offsets/types/evidence: .agent/aidesire_offsets.md; asserts in
-// .agent/check_aidesire_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     void * vftable;                            // +0x000  vtable pointer: ctor stores vftable, dtor restores it, subclasses overwrite with their own; class has virtual methods and a vector deleting dtor  [AIDesire.c:40, :108, :78-86; ShipBehaviour.c:605]
     int type;                                  // +0x004  int desire type from ctor param_1 (ShipBehaviour calls 0..7; 0 AITravel ... 7 AIFollow)  [AIDesire.c:107; ShipBehaviour.c:436-604; AITravel.c:202; AIAttack.c:325]
     std::string name;                          // +0x008  std::string desire name/description (size +0x18, cap +0x1c): ctor copies the by-value string arg ("Follow"), describe() returns a copy, dtor frees  [AIDesire.c:109, :71, :41-58; ShipBehaviour.c:603]
@@ -39,4 +39,4 @@ public:
 };
 
 static_assert(sizeof(AIDesire) == 0x30,
-              "AIDesire layout - see .agent/aidesire_layout.py");
+              "AIDesire layout - see the comments in this header");

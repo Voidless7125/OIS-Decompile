@@ -13,7 +13,7 @@ public:
     bool keyPressed(KeyCode param_1);
     static undefined4 vftable;  // data symbol used as SensorManager::vftable
 
-    // Layout (M2 batch 3, verified 2026-12-17): stateless singleton, only a vtable
+    // Layout (verified 2026-12-17): stateless singleton, only a vtable
     // pointer.  Allocations: ShipInterface.c:8332, :8357, :8390, :8423 and
     // DataLoader.c:32611 `operator_new(4)` immediately followed by
     // `*(undefined ***)instance = SensorManager::vftable`; sizeof(SensorManager) == 4.

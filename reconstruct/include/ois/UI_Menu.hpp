@@ -6,7 +6,7 @@
 
 class UI_Menu {
 public:
-// M2 rollout #13: real member layout, recovered from Decompile C/ois.exe/game/UI_Menu.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_Menu.c
 // (22 definitions, 466 receiver-relative accesses on UI_Menu -> 20 own offsets >= 0x428)
 // plus the allocation in Screen_Custom.c:606 (`local_104 = operator_new(0x478);` followed by
 // `UI_Menu::UI_Menu(...)` at :608-610) and the deleting dtor at UI_Menu.c:120
@@ -30,8 +30,8 @@ public:
 // +0x45c unused triple, +0x468 ButtonElement buttons) as `void *` begin/end/cap fields, and
 // +0x474 currentMenu (Menu *).
 //
-// Offsets, widths, read/write counts and per-access evidence: .agent/ui_menu_offsets.md;
-// every member is asserted in .agent/check_ui_menu_layout.cpp (offsetof + sizeof).
+// Offsets, widths, read/write counts and per-access evidence: the per-member offset comments;
+// every member is asserted in the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: cocos2d::Node +0x000, Widget +0x290, own fields to +0x424; ScreenElement.c:96-122)
     bool needsRefresh;                         // +0x428  one-shot flag: set to 1 by the constructor; specialDataCheckFunction clears it and then calls the virtual at vtable +0x294 (refresh/layout); never set again in this dump
     char pad_0x429[3];                         // +0x429  alignment filler before the int at +0x42c
@@ -83,7 +83,7 @@ public:
 // sizeof(UI_Menu) == 0x478 -- Screen_Custom.c:606 operator_new(0x478) +
 // UI_Menu::UI_Menu; UI_Menu.c:120 operator_delete(this,0x478).
 // Base ScreenElement 0x428 (UI_Menu.c:29-32, dtor :270-271).  Offsets, widths and
-// per-access evidence: .agent/ui_menu_offsets.md; every member is asserted in
-// .agent/check_ui_menu_layout.cpp.
+// per-access evidence: the per-member offset comments; every member is asserted in
+// the static_asserts in this header.
 static_assert(sizeof(UI_Menu) == 0x478,
-              "UI_Menu layout - see .agent/ui_menu_offsets.md");
+              "UI_Menu layout - see the comments in this header");

@@ -9,10 +9,10 @@ public:
     ~PathContext();
     void reset();
 
-    // M2 batch 8 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/PathContext.c
+    // Member layout recovered from Decompile C/ois.exe/game/PathContext.c
     // (dtor :20-23, reset :40-67) and Pather::calculatePath param_1 accesses (Pather.c:472-799);
     // embedded in Pather at +0x50..+0x74 (Pather.hpp).  sizeof == 0x24; no base class, no vtable.
-    // Map: .agent/pathcontext_offsets.md; Pather.hpp asserts the enclosing offsets.
+    // Map: the per-member offset comments; Pather.hpp asserts the enclosing offsets.
     int startNodeIndex;                        // +0x000  int start node index: compared with param_1+4 in calculatePath (Pather.c:472); set from request[0] in runLogic (see Pather.hpp +0x050)
     int targetNodeIndex;                       // +0x004  int target node index: compared with popped node +4 and node-array lookups in calculatePath (Pather.c:483,:749,:773; Pather.hpp +0x054)
     int pathParam;                             // +0x008  int extra request value copied from request[3]; no explicit read in Pather.c (Pather.hpp +0x058)
@@ -25,4 +25,4 @@ public:
 };
 
 static_assert(sizeof(PathContext) == 0x24,
-              "PathContext layout - see .agent/pathcontext_layout.py");
+              "PathContext layout - see the comments in this header");

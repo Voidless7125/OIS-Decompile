@@ -24,8 +24,8 @@ public:
     // "%02d-%02d-%02d %d:%d" format in decrement (:215-217, :260-262) which prints
     // year (+0x14), month (+0x10), day (+0x0c), hour (+0x08), minute (+0x04).
     //
-    // Offsets/widths/read-write evidence: .agent/datetime_offsets.md; every member is
-    // asserted in .agent/check_datetime_layout.cpp (offsetof + sizeof).
+    // Offsets/widths/read-write evidence: the per-member offset comments; every member is
+    // asserted in the static_asserts in this header (offsetof + sizeof).
     undefined4 field_0x00;                     // +0x000  never accessed by DateTime.c: zeroed on allocation only (DataLoader.c:41524 `*(undefined4 *)local_60 = 0;`); meaning unproved
     int minute;                                // +0x004  minutes: second colon-separated token of the "HH:MM" part in setFromString (:81), 5th arg of both strUsingArgs calls (:217, :262)
     int hour;                                  // +0x008  hours: first colon-separated token of the "HH:MM" part in setFromString (:75), 4th strUsingArgs arg (:216, :261); read at :238, decremented/wrapped to 0x17 at :242-245, stored back at :258

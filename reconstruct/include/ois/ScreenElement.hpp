@@ -7,7 +7,7 @@
 
 class ScreenElement {
 public:
-// M2 batch 5 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/ScreenElement.c
+// Member layout recovered from Decompile C/ois.exe/game/ScreenElement.c
 // (12 definitions, 29 receiver-relative accesses -> 10 distinct offsets: 0x278..0x420 plus the vtable
 // calls +0xb4/+0x1b4 inside the Node sub-object), the ctor ScreenElement.c:90-108 (Node::Node :90,
 // ScreenInterface* :98, vftable :99, byte +0x27c :100, -1 +0x280 :101, dword zero +0x284 :102,
@@ -22,7 +22,7 @@ public:
 // ints +0x41c/+0x420 and a 4-byte tail pad.  The +0x284..+0x287 flag bytes are set by the individual
 // UI_* factories in Screen_Custom.c (and UI_*.c) and read by ScreenInterface::onMouseMove; their names
 // here are descriptive only.
-// Evidence: .agent/screenelement_offsets.md; asserts in .agent/check_screenelement_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): ctor :90 Node::Node, dtor :120/:135 Node::~Node; vtable slots +0xb4 (setActive :150) and +0x1b4 (containsPoint :172) are code calls, not fields
     ScreenInterface * screenInterface;         // +0x278  owning ScreenInterface pointer: ctor stores param_1 (:98); ScreenInterface.c:1286 and every UI_* factory pass their ScreenInterface* here
     undefined1 active;                         // +0x27c  active flag: ctor sets 1 (:100); setActive stores param_1 (:149); ScreenInterface.c:1348-1349 only selects/forwards clicks when non-zero

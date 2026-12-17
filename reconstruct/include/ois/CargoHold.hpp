@@ -47,4 +47,4 @@ public:
 };
 
 static_assert(sizeof(CargoHold) == 0x50,
-              "CargoHold layout - see .agent/cargohold_offsets.md");
+              "CargoHold layout - see the comments in this header");

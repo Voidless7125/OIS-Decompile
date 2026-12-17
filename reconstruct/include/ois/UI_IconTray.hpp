@@ -6,7 +6,7 @@
 
 class UI_IconTray {
 public:
-// M2 rollout #4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/UI_IconTray.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_IconTray.c
 // (14 definitions, 637 receiver-relative accesses incl. the this_/local_3c/local_34/local_40/pUVar22
 // UI_IconTray* aliases -> 49 distinct offsets, 35 of them own offsets >= 0x428) and the allocation
 // in Screen_Custom.c:640 (`operator_new(0x4a0)` + `UI_IconTray::UI_IconTray(local_fc, ...)`).
@@ -28,8 +28,8 @@ public:
 // render, each released via vtable +0x138 in cleanupRender); the ListData vector is at +0x468 (0x60-byte
 // elements, destructed one by one in the dtor).  shipCommand (+0x45c) is typed `int` because the
 // ShipCommand placeholder in ois_fwd.hpp is 1 byte while the dump stores a 4-byte enum there.
-// .agent/check_ui_icontray_layout.cpp asserts every offset with offsetof/sizeof;
-// .agent/ui_icontray_offsets.md has the measured map (read/write counts + evidence).
+// The static_asserts in this header check every offset with offsetof/sizeof;
+// the per-member offset comments have the measured map (read/write counts + evidence).
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); ctor runs first (UI_IconTray.c:53), vftable stored at +0x000 (:54), dtor destroys Widget/Node (:429-431)
     int cachedListCount;                       // +0x428  cached number of ListData entries: ctor -1 (:56); render compares with (listDataEnd-listDataBegin)/0x60, resets scrollStart and stores it on mismatch (:578-581)
     int scrollStart;                           // +0x42c  first visible grid row: ctor 0 (:57); reset when the list changes (:580); mouseUp +-1 for the scroll arrows (:1455, :1461); index math (scrollStart+row)*columnCount+col (:1288, :1431, :1535, :1586, :1638)
@@ -93,6 +93,6 @@ public:
 // UI_IconTray::UI_IconTray(local_fc, ...)); 0x000..0x428 is the ScreenElement base
 // sub-object (UI_IconTray.c:53 ScreenElement ctor call, :54 vftable store, :429-431
 // dtor; ScreenElement.c:122 operator_delete(this, 0x428)); first own member +0x428.
-// See the member comments above and .agent/ui_icontray_offsets.md for the measured map.
+// See the member comments above and the per-member offset comments for the measured map.
 static_assert(sizeof(UI_IconTray) == 0x4a0,
-              "UI_IconTray layout - see .agent/ui_icontray_offsets.md");
+              "UI_IconTray layout - see the comments in this header");

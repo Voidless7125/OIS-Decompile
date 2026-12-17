@@ -7,7 +7,7 @@
 class SpaceStation {
 public:
     // PDB: ??0SpaceStation@@QAE@PAVShipClass@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
-    //    = SpaceStation(ShipClass * param_1, std::string param_2)  (wt-10 M3b2-3)
+    //    = SpaceStation(ShipClass * param_1, std::string param_2)
     SpaceStation(ShipClass * param_1, std::string param_2);
     void shipUndocking(Ship * param_1);
     void shipDocking(Ship * param_1);
@@ -28,7 +28,7 @@ public:
     void populatePassengers();
     SpaceStation() {}
 
-    // M2 batch 5 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/SpaceStation.c
+    // Member layout recovered from Decompile C/ois.exe/game/SpaceStation.c
     // (18 definitions, 255 receiver-relative accesses -> 43 distinct offsets; 5 of them are
     // inherited Ship offsets < 0x388 and keep their raw spelling in SpaceStation.cpp) and the
     // ctor SpaceStation.c:35-80.
@@ -50,8 +50,8 @@ public:
     // paidShips +0x414, existFlags +0x420.  Only `faction`, `tradeLocation`, `logSystem`
     // and the vector groups carry semantic names; unknown ints keep field_0xNN.
     //
-    // Offsets/types/evidence: .agent/spacestation_offsets.md; every member is asserted in
-    // .agent/check_spacestation_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x388];                     // +0x000  Ship base sub-object (0x388 bytes): Ship::Ship((Ship *)this,param_1,9) at :35, SpaceStation vftable stored at +0x000 (:37)
     bool field_0x388;                          // +0x388  byte, ctor 0 (written as undefined2 0 together with +0x389); never read in this dump  [SpaceStation.c:38]
     bool field_0x389;                          // +0x389  byte, ctor 0 (high byte of the :38 store); GameLogic's station picker rejects stations with it set  [GameLogic.c:509]
@@ -95,4 +95,4 @@ public:
 };
 
 static_assert(sizeof(SpaceStation) == 0x430,
-              "SpaceStation layout - see .agent/spacestation_offsets.md");
+              "SpaceStation layout - see the comments in this header");

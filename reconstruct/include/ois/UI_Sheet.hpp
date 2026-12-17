@@ -6,7 +6,7 @@
 
 class UI_Sheet {
 public:
-// M2 rollout #14: real member layout, recovered from Decompile C/ois.exe/game/UI_Sheet.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_Sheet.c
 // (10 definitions, 579 receiver-relative accesses on UI_Sheet -> 41 own offsets >= 0x428)
 // plus the allocation in Screen_Custom.c:746 (`local_108 = operator_new(0x4c0);` followed by
 // `UI_Sheet::UI_Sheet(...)` at :748-750) and the deleting dtor at UI_Sheet.c:358
@@ -34,8 +34,8 @@ public:
 // +0x4a4 Sprite/Scale9Sprite row strips and buttons, +0x4b0 Scale9Sprite cell backgrounds),
 // plus +0x4bc field_0x4bc (freed in cleanupRender only).
 //
-// Offsets, widths, read/write counts and per-access evidence: .agent/ui_sheet_offsets.md;
-// every member is asserted in .agent/check_ui_sheet_layout.cpp (offsetof + sizeof).
+// Offsets, widths, read/write counts and per-access evidence: the per-member offset comments;
+// every member is asserted in the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: cocos2d::Node +0x000, Widget +0x290, own fields to +0x424; ScreenElement.c:96-122)
     int cachedListCount;                       // +0x428  cached number of list entries: ctor sets -1; render compares it with (list end - begin)/0x60 and, on a mismatch, resets scrollStart to 0 and stores the new count
     int scrollStart;                           // +0x42c  first list row index currently shown: ctor 0; render computes each row's data index as scrollStart + row - 1 and resets it when the entry count changes; mouseUp adds/subtracts 1 for the scroll arrows and uses it as the selection base; render gates the arrows on scrollStart > 0 and scrollStart + visibleRows < count

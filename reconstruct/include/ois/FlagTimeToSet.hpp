@@ -7,7 +7,7 @@
 
 class FlagTimeToSet {
 public:
-// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/FlagTimeToSet.c
+// Member layout recovered from Decompile C/ois.exe/game/FlagTimeToSet.c
 // (1 definition, 33 receiver-relative accesses -> 17 distinct offsets), the ctor
 // FlagTimeToSet.c:9-26 and the allocation sites FlagManager.c:593
 // (`operator_new(0x54)` in addFlagToSet) and DataLoader.c:36708/:36740/:36910/:37072/:37109
@@ -18,7 +18,7 @@ public:
 // (DataLoader.c:36935 DateTime::setFromString((DateTime *)(pAVar8 + 4))), delayHours float
 // +0x1c, countdown float +0x20 (init -1.0f), command std::string +0x24, std::vector<Requirement*>
 // +0x3c..+0x44, std::vector<std::string> flags +0x48..+0x50.
-// Evidence: .agent/flagtimetoset_offsets.md; asserts in .agent/check_flagtimetoset_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     undefined2 field_0x00;                     // +0x000  two flag bytes: ctor zeroes the word (:9); FlagManager.c:364/:385 tests byte +0x00 (armed/counting), :368/:396 tests byte +0x01 (fired/done) and sets it to 1 at :522
     char pad_0x002[2];                         // +0x002  alignment padding before the embedded DateTime at +0x04
     DateTime date;                             // +0x004  embedded DateTime (0x18 bytes: field_0x00 +0x04, minute +0x08, hour +0x0c, day +0x10, month +0x14, year +0x18): ctor zeroes all six dwords (:10-15); DataLoader.c:36935 DateTime::setFromString((DateTime *)(pAVar8 + 4)); FlagManager.c:355-383 compares the date against g_gameLogic's current date when the timer is not running

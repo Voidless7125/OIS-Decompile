@@ -17,7 +17,7 @@ public:
     void vesselHackedMe(Ship * param_1);
     static undefined4 vftable;  // data symbol used as AIPatrol::vftable
 
-// M2 batch 2 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/AIPatrol.c
+// Member layout recovered from Decompile C/ois.exe/game/AIPatrol.c
 // (9 definitions, 177 receiver-relative accesses -> 13 distinct offsets: 0x24/0x28 are
 // inherited AIDesire fields, 11 own offsets >= 0x30) and the allocation in
 // ShipBehaviour.c:528-544.
@@ -37,8 +37,8 @@ public:
 // Own fields: bool +0x30; Zone* zone +0x34; float +0x38; SensorData* sensorData +0x3c;
 // floats +0x40/+0x44; Vec2 waypointPosition +0x48 (x +0x48, y +0x4c); std::vector of
 // std::string warnedZones at +0x50/+0x54/+0x58 (begin/end/cap as void*).
-// Offsets/types/evidence: .agent/aipatrol_offsets.md; every member is asserted in
-// .agent/check_aipatrol_layout.cpp (offsetof + sizeof).
+// Offsets/types/evidence: the per-member offset comments; every member is asserted in
+// the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[48];                        // +0x000  AIDesire base sub-object (0x30 bytes): AIDesire::AIDesire(pAVar4,6) runs first (ShipBehaviour.c:533), AIPatrol::vftable stored at +0x000 (:534), AIDesire deleting dtor size 0x30 (AIDesire.c:83); first own field +0x30
     bool field_0x30;                           // +0x030  byte zeroed in enterState [AIPatrol.c:124]
     char pad_0x31[3];                          // +0x031  alignment filler / no access in dump

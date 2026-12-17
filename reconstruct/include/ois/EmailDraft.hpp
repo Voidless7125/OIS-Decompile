@@ -6,7 +6,7 @@
 
 class EmailDraft {
 public:
-// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/EmailDraft.c
+// Member layout recovered from Decompile C/ois.exe/game/EmailDraft.c
 // (1 definition, 56 receiver-relative accesses -> 18 distinct offsets 0x04..0x78) and the
 // inline construction in DataLoader::createDraft (DataLoader.c:39554 `operator_new(0x7c)`,
 // field initialisation :39561-39582: pointer 0, four std::strings +0x04/+0x1c/+0x34/+0x4c,
@@ -17,8 +17,8 @@ public:
 // No base class, no own vtable.  Layout: owning EmailDraftSet* +0x00, field_0x04 std::string,
 // to std::string +0x1c ("to" map key), subject +0x34 ("subject"), body +0x4c ("body"),
 // std::vector<Requirement*> +0x64..+0x6c ("req" entries), std::vector<MetaGameAction*>
-// +0x70..+0x78 (setflag/actions).  Evidence: .agent/emaildraft_offsets.md; asserts in
-// .agent/check_emaildraft_layout.cpp.
+// +0x70..+0x78 (setflag/actions).  Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     EmailDraftSet * draftSet;                  // +0x000  owning EmailDraftSet* (just forward pointer; init 0 at DataLoader.c:39561; assigned in createDraft at :40950; ComputerSystem.c:367-394 walks back to the set's description/vector)
     std::string field_0x04;                    // +0x004  embedded std::string (buffer +0x04, size +0x14, cap +0x18) initialised empty at DataLoader.c:39562-39564 then assigned the strUsingArgs result (:39583-39592); never read in this dump
     std::string to;                            // +0x01c  embedded std::string (buffer +0x1c, size +0x2c, cap +0x30): map key "to" (DataLoader.c:39646-39658); copied into EmailInstance +0x68 in ComputerSystem.c:409-414; freed by the dtor (:72-86)

@@ -6,7 +6,7 @@
 
 class UI_SensorWaveform {
 public:
-// M2 batch 4 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_SensorWaveform.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_SensorWaveform.c
 // (7 definitions, 123 receiver-relative accesses -> 7 distinct own offsets >= 0x428) and the
 // factory Screen_Custom.c:1862-1880 (`operator_new(0x448)`, ScreenElement ctor, vftable, eight
 // zeroed dwords at +0x428..+0x444) plus the deleting dtor UI_SensorWaveform.c:76
@@ -20,8 +20,8 @@ public:
 // Own layout: a std::vector<Sprite *> triple (+0x428/+0x42c/+0x430), three waveform axis label
 // UIText* (+0x434..+0x43c, created in render's 3-iteration loop), the background Scale9Sprite*
 // (+0x440) and the refresh countdown float (+0x444).
-// Evidence: .agent/ui_sensorwaveform_offsets.md; asserts in
-// .agent/check_ui_sensorwaveform_layout.cpp.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:1869-1872, dtor UI_SensorWaveform.c:72-74
     void * spritesBegin;                       // +0x428  std::vector<Sprite *> begin (stored as three plain void* words): zeroed by the factory (Screen_Custom.c:1873); sprites pushed by renderPeak (:234-241) and renderDigital (:635-642), walked/released by cleanupRender (:104-116) and the deleting dtor (:38-71, cap +0x430 freed :57-67)
     void * spritesEnd;                         // +0x42c  std::vector<Sprite *> end: zeroed by the factory (Screen_Custom.c:1874); advanced by the renderPeak (:237) / renderDigital (:641) push fast paths, counted against begin in the dtor (:39,:48) and cleanupRender (:105,:114)

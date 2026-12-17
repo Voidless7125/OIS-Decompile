@@ -6,7 +6,7 @@
 
 class UI_SensorSelect {
 public:
-// M2 batch 4 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_SensorSelect.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_SensorSelect.c
 // (4 definitions, 66 receiver-relative accesses -> 5 distinct own offsets >= 0x428) and the
 // factory Screen_Custom.c:501-513 (`operator_new(0x440)`, ScreenElement ctor, vftable,
 // +0x428/+0x42c zeroed, +0x430 = 0xffffffff, three zeroed vector words +0x434/+0x438/+0x43c)
@@ -19,7 +19,7 @@ public:
 // Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
 // Own layout: background Scale9Sprite*, list UIText*, selected entry index, and a
 // std::vector<SensorSelectionElement> triple (element stride 0x1c).
-// Evidence: .agent/ui_sensorselect_offsets.md; asserts in .agent/check_ui_sensorselect_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:504-507, dtor UI_SensorSelect.c:29-31
     Scale9Sprite * background;                 // +0x428  screen background Scale9Sprite: zeroed by the factory (Screen_Custom.c:508); render creates it from strUsingArgs (:407-411), sizes it to the Widget size (:432-434) and parents it (:435/:510-511); the dtor releases it through vtable +0x138 (:20-23)
     UIText * textLabel;                        // +0x42c  sensor list text UIText: zeroed by the factory (Screen_Custom.c:509); render builds the list string, creates it with UIText::create(0) (:499-500), sets its position through vtable +0xa0/+0x48 (:504-506) and parents it (:507); the dtor releases it (:24-27)

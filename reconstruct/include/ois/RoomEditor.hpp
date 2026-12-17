@@ -9,12 +9,12 @@ public:
     void describeCurrentState();
     void setLightObjectsVisible(bool param_1);
 
-    // M2 batch 6 (wt-2): real member layout, recovered from Singleton.c:676-690
+    // Member layout recovered from Singleton.c:676-690
     // (`Singleton<RoomEditor>::getInstance`: `operator_new(0x290)`, `cocos2d::Node::Node(this)`,
     // `RoomEditor::vftable` at +0x00, then zero stores at +0x278..+0x28c) and RoomEditor.c
     // (deleting dtor :8-14 `Node::~Node` + `operator_delete(this,0x290)`).
     // sizeof == 0x290; first 0x278 bytes are the cocos2d::Node base sub-object (flat pad).
-    // Scan table: .agent/roomeditor_offsets.md (scanner's bare +0x10c hit is the vtable slot
+    // Scan table: the per-member offset comments (the offset scan's bare +0x10c hit is the vtable slot
     // on `*(int *)this`, not a field).
     char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): Node::Node at Singleton.c:679, RoomEditor::vftable at :680; deleting dtor calls cocos2d::Node::~Node(this) and operator_delete(this,0x290)  [Singleton.c:679-680; RoomEditor.c:8-14]
     undefined1 roomEditorActive;               // +0x278  editor mode flag (0 = off); describeCurrentState builds labels only when set  [Singleton.c:681 `*(undefined2 *)(this + 0x278) = 0`; RoomEditor.c:77; GameLogic.c:935; PresentationInterface.c:1063, :1872, :2079]
@@ -27,4 +27,4 @@ public:
 };
 
 static_assert(sizeof(RoomEditor) == 0x290,
-              "RoomEditor layout - see .agent/roomeditor_layout.py");
+              "RoomEditor layout - see the comments in this header");

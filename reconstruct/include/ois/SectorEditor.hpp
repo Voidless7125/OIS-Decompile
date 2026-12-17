@@ -11,12 +11,12 @@ public:
     void addAsteroid();
     void describeCurrentState();
 
-    // M2 batch 6 (wt-2): real member layout, recovered from Singleton.c:641-656
+    // Member layout recovered from Singleton.c:641-656
     // (`Singleton<SectorEditor>::getInstance`: `operator_new(0x298)`, `cocos2d::Node::Node(this)`,
     // `SectorEditor::vftable` at +0x00, then stores +0x278..+0x294) and SectorEditor.c
     // (scalar deleting dtor :8-14 `Node::~Node` + `operator_delete(this,0x298)`).
     // sizeof == 0x298; first 0x278 bytes are the cocos2d::Node base sub-object (flat pad).
-    // Scan table: .agent/sectoreditor_offsets.md.
+    // Scan table: the per-member offset comments.
     char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): Node::Node at Singleton.c:644, SectorEditor::vftable at :645; deleting dtor calls cocos2d::Node::~Node and operator_delete(this,0x298)  [Singleton.c:644-645; SectorEditor.c:8-14]
     Node * parentNode;                         // +0x278  parent node the description UIText attaches to: vtable +0xb0 (position query) and +0x10c (addChild) called in describeCurrentState; zeroed by getInstance, never assigned in this dump  [Singleton.c:646; SectorEditor.c:396, :398]
     int editMode;                              // +0x27c  sector-editor mode: 1 select, 2 link nav point (set by linkNavPoint), 3 link confirm, 4 add obstacle, 5 add nav point, 6 add spawn/jump point; describeCurrentState switches on it  [Singleton.c:647; SectorEditor.c:115, :281]
@@ -31,4 +31,4 @@ public:
 };
 
 static_assert(sizeof(SectorEditor) == 0x298,
-              "SectorEditor layout - see .agent/sectoreditor_layout.py");
+              "SectorEditor layout - see the comments in this header");

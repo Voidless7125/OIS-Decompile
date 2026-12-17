@@ -51,7 +51,7 @@ void V10::loadStatesActive(_iobuf * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      // [shared-req] SaveHandler.hpp:18 declares readLengthString void; PDB ?readLengthString@SaveHandler@@SA?AV?$basic_string...@@PAU_iobuf@@@Z returns std::string by value (sret) -> local function-pointer cast workaround (shared_requests_wt-3.md R2)
+      // [workaround] SaveHandler.hpp:18 declares readLengthString void; PDB ?readLengthString@SaveHandler@@SA?AV?$basic_string...@@PAU_iobuf@@@Z returns std::string by value (sret) -> local function-pointer cast workaround
       pwVar2 = (word *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var1);
       if ((word *)&local_3c != pwVar2) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
@@ -172,7 +172,7 @@ void V10::loadSpaceStationStates(_iobuf * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      // [shared-req] R2: readLengthString returns std::string by value in PDB, declared void in SaveHandler.hpp:18
+      // [workaround] readLengthString returns std::string by value in PDB, declared void in SaveHandler.hpp:18
       pwVar4 = (word *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var3);
       if ((word *)&local_3c != pwVar4) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);

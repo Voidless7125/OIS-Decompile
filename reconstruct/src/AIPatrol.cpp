@@ -43,7 +43,7 @@ void AIPatrol::doneAtLocation()
     iVar3 = *(int *)(iVar1 + 0x44);
     local_48 = 0x4fd989;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29
-                      ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);  // [m3] args were inside the // [cookie] comment; return any_value -> bool (wt-6 NameManager convention)
+                      ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);  // [lowered] args were inside the // [cookie] comment; return any_value -> bool (NameManager convention)
     if (bVar2) {
       pNVar5 = (*(Sector **)(iVar1 + 0x24))->getRandomNavPoint(MeshCategory{0});  // [enum] PDB ?getRandomNavPoint@Sector@@QAEPAVNavPoint@@W4MeshCategory@EMeshCategory@@@Z
       if (pNVar5 == (NavPoint *)0x0) {
@@ -66,7 +66,7 @@ void AIPatrol::doneAtLocation()
     }
     else {
       ghidra::str::ctor(local_54,(std::string *)(iVar3 + 0x14));
-      // [shared-req R6] Sector.hpp:83 declares getNavPointNearZoneSet(char*); PDB ?getNavPointNearZoneSet@Sector@@QAEPAVNavPoint@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@Z = (std::string, float)
+      // [workaround] Sector.hpp:83 declares getNavPointNearZoneSet(char*); PDB ?getNavPointNearZoneSet@Sector@@QAEPAVNavPoint@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@Z = (std::string, float)
       // disasm 0x4fd990-0x4fd9a9: string copy of esi (zone name) pushed, float xmm2 = [0x6316fc] = 20.0f
       pNVar5 = ((*(Sector **)(*(int *)((char *)this_ + 0x24) + 0x24))->*(NavPoint *(Sector::*)(std::string, float))&Sector::getNavPointNearZoneSet)(*(std::string *)(local_54), 20.0f);
       if (pNVar5 == (NavPoint *)0x0) {
@@ -325,7 +325,7 @@ void AIPatrol::runLogic(float param_1)
   }
   if ((*(int *)&this->sensorData) != 0) {
     if (*(float *)((*(int *)&this->sensorData) + 0x40) <= 0.5) {
-      runZoneBreachLogic(param_1);  // [m3] member call (this implicit); float arg = param_1
+      runZoneBreachLogic(param_1);  // [lowered] member call (this implicit); float arg = param_1
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -627,7 +627,7 @@ void AIPatrol::vesselHackedMe(Ship * param_1)
   if ((*(int *)&this->zone) != 0) {
     uStack_28 = 0x4fe638;
     bVar1 = ghidra::lib::_Traits_equal___x28_x29
-                      ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_ESI);  // [m3] args were inside the // [cookie] comment
+                      ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_ESI);  // [lowered] args were inside the // [cookie] comment
     if (!bVar1) {
       uStack_28 = 0x4fe64e;
       debugPrint("GAME","Hacked a vessel patrolling a zone, setting a flag.");

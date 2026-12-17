@@ -1682,7 +1682,7 @@ void NPCShipManager::runSectorLogic(int param_1)
         if (*(int *)(*(int *)(iVar19 + 0x4c) + 0x18) == **(int **)((char *)pGVar15 + 0xd8)) {
           uStack_a0 = 0x4ab987;
           ghidra::str::ctor(abStack_98,(std::string *)(iVar19 + 0x34));
-          // [shared-req R4] Sector.hpp:75 declares the string overload as getShip(char *), PDB is getShip(std::string) by value; the std::string constructed above (abStack_98, ctor at 0x4ab982) is the argument (call 0x4ab993 this=ecx, std::string at [esp])
+          // [workaround] Sector.hpp:75 declares the string overload as getShip(char *), PDB is getShip(std::string) by value; the std::string constructed above (abStack_98, ctor at 0x4ab982) is the argument (call 0x4ab993 this=ecx, std::string at [esp])
           pSVar6 = (*(Sector **)((char *)g_gameData + 0xd8))->getShip((char *)abStack_98);
           pGVar15 = g_gameData;
           if (pSVar6 == (Ship *)0x0) {

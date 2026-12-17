@@ -6,7 +6,7 @@
 
 class UI_HelmControl {
 public:
-// M2 batch 4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/UI_HelmControl.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_HelmControl.c
 // (5 definitions, 124 receiver-relative accesses -> 11 distinct offsets, 7 own >= 0x428) and
 // the deleting destructor `operator_delete(this,(nothrow_t *)0x450)` (UI_HelmControl.c:40).
 //
@@ -20,7 +20,7 @@ public:
 // Own fields: four Sprite* (background, heading, move-angle, selector) created in render and
 // released via vtable +0x138 in cleanupRender/dtor, then three doubles (motionAngle,
 // shipHeading, selectedHeading) compared/updated in specialDataCheckFunction.
-// .agent/check_ui_helmcontrol_layout.cpp asserts every offset; .agent/ui_helmcontrol_offsets.md
+// The static_asserts in this header check every offset; the per-member offset comments
 // has the map.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290); dtor resets ScreenElement::vftable and destroys Widget/Node (UI_HelmControl.c:36-38)
     Sprite * backgroundSprite;                 // +0x428  Sprite created by cocos2d::Sprite::create("%c_Helm_Background.png") in render; scale 0.5, setScale 40.0, added via vtable +0x10c; released by cleanupRender/dtor (vtable +0x138) [UI_HelmControl.c:106]

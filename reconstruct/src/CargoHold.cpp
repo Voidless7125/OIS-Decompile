@@ -2,7 +2,7 @@
 #include "ois/ois.hpp"
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
-// Local workaround pending the shared placeholder-enum fix (see .agent/shared_requests_wt-4.md):
+// Local workaround pending the shared placeholder-enum fix:
 // GoodContainmentOption is still a 1-byte struct in ois_fwd.hpp, so read the stored value as a byte.
 static int gco_val(const GoodContainmentOption &v) { return *(const unsigned char *)&v; }
 

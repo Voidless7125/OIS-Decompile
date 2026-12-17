@@ -4,7 +4,7 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
-// M2 batch 3 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_TextField.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_TextField.c
 // (12 definitions, 346 receiver-relative accesses -> own offsets 0x428..0x490) and the factory
 // Screen_Custom.c:562 (`operator_new(0x498)` and UI_TextField::UI_TextField with ScreenElement
 // ctor, vftable and own fields); the deleting dtor frees 0x498 bytes (UI_TextField.c:145).
@@ -18,7 +18,7 @@
 // Layout: two flags, scroll/bookkeeping ints, two embedded std::string buffers (0x18 each),
 // six Scale9Sprite*/UIText* widgets (up/down arrow bg+label, background, text label), line
 // counts, four scroll-button bytes and the Widget-width-derived int.  Evidence:
-// .agent/ui_textfield_offsets.md; asserts in .agent/check_ui_textfield_layout.cpp.
+// the per-member offset comments; checked by the static_asserts in this header.
 class UI_TextField {
 public:
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes); ctor UI_TextField.c:54-56, dtor :228-230, factory Screen_Custom.c:556-562

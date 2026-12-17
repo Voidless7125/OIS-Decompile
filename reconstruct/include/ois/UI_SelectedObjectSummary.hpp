@@ -6,7 +6,7 @@
 
 class UI_SelectedObjectSummary {
 public:
-// M2 batch 4 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_SelectedObjectSummary.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_SelectedObjectSummary.c
 // (4 definitions, 117 receiver-relative accesses -> 8 distinct own offsets >= 0x428) and the
 // factory Screen_Custom.c:2023-2039 (`operator_new(0x458)`, ScreenElement ctor, vftable, embedded
 // std::string at +0x428..+0x43c with the placeholder text assigned, +0x440 = UIText*, four
@@ -20,8 +20,8 @@ public:
 // Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
 // Own layout: the rendered summary std::string (+0x428), its label UIText* (+0x440) and four
 // corner Sprite* (+0x444..+0x450), then 4 bytes of tail padding.
-// Evidence: .agent/ui_selectedobjectsummary_offsets.md; asserts in
-// .agent/check_ui_selectedobjectsummary_layout.cpp.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2026-2029, dtor UI_SelectedObjectSummary.c:63-65
     std::string summaryText;                   // +0x428  summary text built by specialDataCheckFunction and copied into the label: factory constructs it (capptr +0x43c = 0xf, len +0x438 = 0, first byte +0x428 = 0 at Screen_Custom.c:2030-2032) and assigns the placeholder "`%Object: thing\nStuff: 2^" (:2039); render copies it into the label string (:138); dtor releases the heap buffer when capacity > 0xf and resets to empty (:45-62)
     UIText * textLabel;                        // +0x440  summary text UIText: zeroed by the factory (Screen_Custom.c:2034); render creates it (UIText::create :141-142), sets it up through vtable +0xa0/+0x48 (:148-153) and parents it to the layer (:156); cleanupRender and the dtor release it through vtable +0x138 (:95-98, :41-44)

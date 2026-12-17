@@ -4,7 +4,7 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
-// M2 batch 3 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_ShipHullState.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_ShipHullState.c
 // (6 definitions, 126 receiver-relative accesses -> own offsets 0x428..0x4f0) and the factory
 // Screen_Custom.c:1764-1792 (`operator_new(0x4f8)` twice, ScreenElement ctor, UI_ShipHullState
 // vftable, own fields); the deleting dtor frees 0x4f8 bytes (UI_ShipHullState.c:153).
@@ -16,7 +16,7 @@
 // Layout: two flag bytes, five hull-section Sprite* slots, five std::string asset names, five
 // Color3B damage colours, five int alpha/throb values, five byte throb flags, the selection
 // Sprite*, the throb timer, the selected HullLocation and the status UIText*.  Evidence:
-// .agent/ui_shiphullstate_offsets.md; asserts in .agent/check_ui_shiphullstate_layout.cpp.
+// the per-member offset comments; checked by the static_asserts in this header.
 class UI_ShipHullState {
 public:
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); ctor UI_ShipHullState.c:29, dtor :150-151, factory Screen_Custom.c:1764-1792

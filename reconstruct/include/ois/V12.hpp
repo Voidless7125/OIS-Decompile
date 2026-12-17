@@ -28,7 +28,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 batch 4, wt-4): V12 has NO instance data members.
+// Layout: V12 has NO instance data members.
 //
 // Decompile C/ois.exe/game/V12.c (3,257 lines) defines 19 static `__cdecl`
 // save/load functions (saveStats :6, saveFogOfWarState :120, saveEmails :181,
@@ -47,4 +47,4 @@ public:
 // V12.cpp has 0 receiver-relative V12 accesses, so no raw access is rewritten
 // (the `_iobuf` offsets are fields of FILE / saved objects, not of V12).
 static_assert(sizeof(V12) == 1,
-              "V12 is stateless - see .agent/v12_layout.py");
+              "V12 is stateless - see the comments in this header");

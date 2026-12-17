@@ -10,7 +10,7 @@ public:
     void setLocation(Vec2 param_1);
     Quadrant getQuadrant();
 
-    // M2 batch 5 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/GameObject.c
+    // Member layout recovered from Decompile C/ois.exe/game/GameObject.c
     // (3 accessors, 6 receiver-relative accesses: double +0x20, double +0x28) plus the
     // embedded copy inside Ship (Ship.c:116-122, Ship+0x08).  All callers pass
     // `(GameObject *)(ship + 8)` (GameLogic.c:3992, ShipBehaviour.c:1850, ShipData.c:8695,
@@ -24,8 +24,8 @@ public:
     // No base class and no vftable: none of the 3 methods is virtual, GameObject.c has no
     // ctor/dtor and Ship stores its own vftable at Ship+0x00.
     //
-    // Offsets/types/evidence: .agent/gameobject_offsets.md; every member is asserted in
-    // .agent/check_gameobject_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     std::string name;                          // +0x000  std::string object name (Ship's gameObjectName at Ship+0x08): SSO empty in the Ship ctor  [Ship.c:116-118]
     int field_0x18;                            // +0x018  int, init -1 by Ship ctor (Ship+0x20); never read in GameObject.c  [Ship.c:120]
     int field_0x1c;                            // +0x01c  int, init 0 by Ship ctor (Ship+0x24)  [Ship.c:121]
@@ -36,4 +36,4 @@ public:
 };
 
 static_assert(sizeof(GameObject) == 0x38,
-              "GameObject layout - see .agent/gameobject_offsets.md");
+              "GameObject layout - see the comments in this header");

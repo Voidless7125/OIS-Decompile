@@ -6,7 +6,7 @@
 
 class UI_SensorDisplay {
 public:
-    // Layout (M2 batch 3, wt-4): recovered from Decompile C/ois.exe/game/UI_SensorDisplay.c
+    // Layout: recovered from Decompile C/ois.exe/game/UI_SensorDisplay.c
     // and Screen_Custom::renderSensorDisplay (inlined ctor, operator_new(0x468) at
     // Screen_Custom.c:1946, ScreenElement ctor :1948, UI_SensorDisplay::vftable :1949,
     // own fields zeroed :1950-1956; dtor operator_delete(this, 0x468) at UI_SensorDisplay.c:74).
@@ -34,4 +34,4 @@ public:
 };
 
 static_assert(sizeof(UI_SensorDisplay) == 0x468,
-              "UI_SensorDisplay layout - see .agent/ui_sensordisplay_offsets.md");
+              "UI_SensorDisplay layout - see the comments in this header");

@@ -8,13 +8,13 @@ class ShipModuleClass {
 public:
     // PDB: ??0ShipModuleClass@@QAE@HW4ModuleType@EModuleType@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@11HHH@Z
     //    = ShipModuleClass(int, ModuleType, std::string, std::string, std::string, int, int, int)
-    // wt-3 R7: 8-arg ctor; DataLoader.cpp:10698 call site already updated.
+    // 8-arg ctor; DataLoader.cpp:10698 call site already updated.
     ShipModuleClass(int param_1, ModuleType param_2, std::string param_3, std::string param_4, std::string param_5, int param_6, int param_7, int param_8);
     static ModuleSlotType getSlotTypeForModuleType(ModuleType param_1);
     ModuleConfiguration * getRandomConfigurationOfType(int param_1);
     ShipModuleClass() {}
 
-    // M2 batch 5 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ShipModuleClass.c
+    // Member layout recovered from Decompile C/ois.exe/game/ShipModuleClass.c
     // (3 definitions, 103 receiver-relative accesses -> 48 distinct offsets) and the ctor
     // at ShipModuleClass.c:38-98.
     //
@@ -25,8 +25,8 @@ public:
     // No base class: the ctor has no base ctor call and there is no vftable store (this is a
     // plain data class; getSlotTypeForModuleType is static).
     //
-    // Offsets/types/evidence: .agent/shipmoduleclass_offsets.md; every member is asserted in
-    // .agent/check_shipmoduleclass_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     int moduleID;                              // +0x000  sequential module id (DataLoader.c:10669 passes moduleID as first ctor arg); ctor stores param_1  [ShipModuleClass.c:38]
     int moduleType;                            // +0x004  ModuleType enum; ctor tests 2/9/0xe for the +0x94 flag  [ShipModuleClass.c:39,86-87; TradeLocation.c:2827]
     std::string name;                          // +0x008  std::string name (first ctor string arg per DataLoader push order)  [ShipModuleClass.c:40]
@@ -76,4 +76,4 @@ public:
 };
 
 static_assert(sizeof(ShipModuleClass) == 0x12c,
-              "ShipModuleClass layout - see .agent/shipmoduleclass_offsets.md");
+              "ShipModuleClass layout - see the comments in this header");

@@ -35,14 +35,14 @@ Stats::Stats()
   // [seh] ExceptionList = &local_10;
   ((char *)this)[4] = (byte)0x0;
   *(undefined4 *)((char *)this + 8) = 0;
-  // [vtable] *(undefined ***)this = CCallback<>::vftable;  // [shared-req R5] CCallback<> template vtable has no reconstruction placeholder (lowered name lost template args); see ghidra_lib_stubs.hpp _Func_impl_no_alloc stub
+  // [vtable] *(undefined ***)this = CCallback<>::vftable;  // [workaround] CCallback<> template vtable has no reconstruction placeholder (lowered name lost template args); see ghidra_lib_stubs.hpp _Func_impl_no_alloc stub
   *(Stats **)((char *)this + 0xc) = this;
   *(code **)((char *)this + 0x10) = ghidra::member_code(&Stats::onUserStatsReceived);
   SteamAPI_RegisterCallback(this,0x44d,local_14);
   // [seh] local_8 = 0;
   ((char *)this)[0x18] = (byte)0x0;
   *(undefined4 *)((char *)this + 0x1c) = 0;
-  // [vtable] *(undefined ***)((char *)this + 0x14) = CCallback<>::vftable;  // [shared-req R5] CCallback<> vtable placeholder
+  // [vtable] *(undefined ***)((char *)this + 0x14) = CCallback<>::vftable;  // [workaround] CCallback<> vtable placeholder
   *(Stats **)((char *)this + 0x20) = this;
   *(code **)((char *)this + 0x24) = ghidra::member_code(&Stats::onUserStatsStored);
   SteamAPI_RegisterCallback((char *)this + 0x14,0x44e);

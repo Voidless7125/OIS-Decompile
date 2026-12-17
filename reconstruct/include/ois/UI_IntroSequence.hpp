@@ -4,7 +4,7 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
-// M2 batch 3 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_IntroSequence.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_IntroSequence.c
 // (5 definitions, 134 receiver-relative accesses -> own offsets 0x428..0x44c) and the factory
 // Screen_Custom.c:1492-1541 (`operator_new(0x450)` at :1513, ScreenElement ctor :1516-1518,
 // UI_IntroSequence vftable :1519, zeroed vector triples +0x428..+0x43c :1520-1525, stage/timer
@@ -16,7 +16,7 @@
 //
 // Layout: two pointer triples (std::vector<UIText*> texts, std::vector<Sprite*> logo sprites),
 // two float timers, logoStage int and logoSubStage int.  Evidence:
-// .agent/ui_introsequence_offsets.md; asserts in .agent/check_ui_introsequence_layout.cpp.
+// the per-member offset comments; checked by the static_asserts in this header.
 class UI_IntroSequence {
 public:
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes); factory Screen_Custom.c:1513-1519, dtor UI_IntroSequence.c:44-54

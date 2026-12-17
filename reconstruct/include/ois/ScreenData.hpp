@@ -6,7 +6,7 @@
 
 class ScreenData {
 public:
-// M2 batch 6 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/ScreenData.c
+// Member layout recovered from Decompile C/ois.exe/game/ScreenData.c
 // (3 definitions, 51 receiver-relative accesses -> 9 distinct own offsets 0x000..0x04c) plus the
 // consumers DataLoader.c:45825-46096 (ScreenData ctors + vector pushes at DataLoader+0x394) and
 // RoomObject.c:2029-2078 recheckValidScreens (element stride `puVar3 + 0x14` dwords :2054-2055,
@@ -18,7 +18,7 @@ public:
 // (0x24 inline storage + 4-byte _Myimpl pointer, cf. PrivateCommOption.hpp).
 // Layout: int type +0x000, valid byte +0x004, flag byte +0x005, width +0x008, height +0x00c,
 // layoutName std::string +0x010, checkFunction std::function storage +0x028 / impl +0x04c.
-// Evidence: .agent/screendata_offsets.md; asserts in .agent/check_screendata_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     int type;                                  // +0x000  screen type (ScreenType enum; ctor sets 1 :9, DataLoader overwrites with 0 for a named layout or a 0..8 index from the screen-name comparison loop :45854-45863, :45977-45986): 0 = named ScreenLayout looked up by layoutName, otherwise passed to ScreenInterface ctor as ScreenType [ScreenData.c:9, :84; RoomObject.c:2196-2197, :2208-2209; DataLoader.c:45854]
     bool valid;                                // +0x004  screen-valid flag: ctor sets it to 1 (via the word store at +4 :10); RoomObject::recheckValidScreens recomputes it from the checkFunction predicate (:2793-2797) and nextValidScreen/renderAllScreens skip the screen when it is 0 [ScreenData.c:10, :85; RoomObject.c:2105, :2134, :2796-2797]
     undefined1 flag_0x005;                     // +0x005  second screen flag byte: ctor leaves it 0 (word store at +4 :10); DataLoader sets it to 1 for the generated default log43/help43/log169/help169 entries (:46074); nextValidScreen and renderCurrentScreen skip an entry unless this byte is 0 (:2105-2106, :2382-2383) [ScreenData.c:10, :86; RoomObject.c:2106, :2382; DataLoader.c:46074]

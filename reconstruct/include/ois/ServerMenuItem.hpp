@@ -8,11 +8,11 @@ class ServerMenuItem {
 public:
     // PDB: ??0ServerMenuItem@@QAE@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$function@$$A6AXH@Z@2@HV?$function@$$A6A_NH@Z@2@_N@Z
     //    = ServerMenuItem(int, std::string, std::function<void(int)>, int, std::function<bool(int)>, bool)
-    // std::function args modelled as void* proxy/impl pointers (wt-6 §7).
+    // std::function args modelled as void* proxy/impl pointers.
     ServerMenuItem(undefined4 param_1, std::string param_2, void * param_3, int param_4, void * param_5, bool param_6);
     ServerMenuItem() {}
 
-    // M2 batch 6 (wt-2): real member layout, recovered from ServerMenuItem.c:28-50 and the
+    // Member layout recovered from ServerMenuItem.c:28-50 and the
     // allocations in ServerPresentationInterface.c:643, :667, :689, :715, :767, :803, :847, :885
     // (`operator_new(0x78)` before ServerMenuItem::ServerMenuItem).  sizeof == 0x78, no base.
     // Fields: int id +0x00, std::string label +0x04 (0x18), pad +0x1c[4],
@@ -20,7 +20,7 @@ public:
     // +0x44), std::function<bool(int)> at +0x48 (storage + proxy +0x6c), int value +0x70,
     // char enabled +0x74, tail pad +0x75[3].  The std::functions are MSVC 0x28 bytes each,
     // so they are modelled as raw storage + pointer (not libstdc++ std::function).
-    // Scan table: .agent/servermenuitem_offsets.md.
+    // Scan table: the per-member offset comments.
     undefined4 menuItemId;                     // +0x000  menu item id/type (ctor param_1: 0 Change Scenario, 1 Change Difficulty, 2.., 4)  [ServerMenuItem.c:29; ServerPresentationInterface.c:655, :678, :704, :730]
     std::string label;                         // +0x004  menu item label text (MSVC std::string 0x18: buffer, size +0x14, cap +0x18); copy-constructed from ctor string  [ServerMenuItem.c:30; ServerPresentationInterface.c:650-655]
     char pad_0x01c[4];                         // +0x01c  padding before the std::function storage at +0x20  [ServerMenuItem.c:30-31]
@@ -34,4 +34,4 @@ public:
 };
 
 static_assert(sizeof(ServerMenuItem) == 0x78,
-              "ServerMenuItem layout - see .agent/servermenuitem_layout.py");
+              "ServerMenuItem layout - see the comments in this header");

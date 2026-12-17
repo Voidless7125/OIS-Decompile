@@ -219,7 +219,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 rollout #2, verified 2026-12-16): ShipInterface has NO data members.
+// Layout (verified 2026-12-16): ShipInterface has NO data members.
 //
 // The Ghidra export declares the 206 static functions above and defines 171 of
 // them (Decompile C/ois.exe/game/ShipInterface.c).  Not one of them has a
@@ -237,9 +237,9 @@ public:
 // locals that Ghidra named `this` (declared SpaceStation, ShipModule, Weapon,
 // SensorData, ... and reassigned inside the body), not a ShipInterface
 // receiver.  Offsets, widths, read/write counts and per-access evidence:
-// .agent/shipinterface_offsets.md.
+// the per-member offset comments.
 //
 // Do not add members here without re-running that scan: the class is used only
 // statically, and the .cpp treats the recovered receivers as raw byte offsets.
 static_assert(sizeof(ShipInterface) == 1,
-              "ShipInterface is stateless - see .agent/shipinterface_offsets.md");
+              "ShipInterface is stateless - see the comments in this header");

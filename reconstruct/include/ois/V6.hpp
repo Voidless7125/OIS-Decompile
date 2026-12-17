@@ -14,7 +14,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 batch 3, wt-4): V6 has NO instance data members.
+// Layout: V6 has NO instance data members.
 //
 // Decompile C/ois.exe/game/V6.c (1,125 lines) defines 5 static `__cdecl`
 // functions loading the V6 save-game section (loadEmails, loadStatesActive,
@@ -27,7 +27,7 @@ public:
 // instance layout, so sizeof(V6) == 1 (same family as V7/V8/V9).
 //
 // The offsets in V6.cpp belong to other classes reached through typed locals
-// (see .agent/v6_offsets.md):
+// (see the per-member offset comments):
 //   * loadEmails: `Article *pAVar11` (ComputerSystem::getArticle) copies the
 //     0x18-byte DateTime at date (+0x88) into publishDate (+0xa0) - both
 //     Article members (Article.hpp, sizeof 0xf0), rewritten to
@@ -37,4 +37,4 @@ public:
 //     Bounty/BountyClass/ShipModule/TradeLocation/Contract/EmailInstance/
 //     EmailManager blocks also stay raw (layouts unrecovered).
 static_assert(sizeof(V6) == 1,
-              "V6 is stateless - see .agent/v6_offsets.md");
+              "V6 is stateless - see the comments in this header");

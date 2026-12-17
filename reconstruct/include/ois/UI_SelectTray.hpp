@@ -6,7 +6,7 @@
 
 class UI_SelectTray {
 public:
-// M2 batch 2 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_SelectTray.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_SelectTray.c
 // (8 definitions, 247 receiver-relative accesses -> own offsets 0x428..0x46c) and the factory
 // Screen_Custom.c:2870-2898 (`operator_new(0x470)`, ScreenElement ctor, vftable, zeroed fields
 // +0x428..+0x468, set +0x46c = Widget width - 0x1a, +0x458 = Widget +0x160 string pointer);
@@ -17,8 +17,8 @@ public:
 // Layout: visibleRows/scrollStart/panelWidth, three Scale9Sprite* + label UIText* pairs,
 // two pointer triples (UIText labels with +0x138 release; std::string possible values stride
 // 0x18), the Widget+0x160 std::string* value pointer, two hover byte flags and clickWidth.
-// Evidence/access table: .agent/ui_selecttray_offsets.md; asserts in
-// .agent/check_ui_selecttray_layout.cpp.
+// Evidence/access table: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2874-2877, dtor UI_SelectTray.c:90-92
     int visibleRows;                           // +0x428  number of option rows visible at once: render computes it from embedded Widget height (+0x2a4) as (height - 6) / 8 (:203); render draws a row when scrollStart <= row <= scrollStart + visibleRows (:235-236); mouseUp uses it as the scroll window size (:510-518)
     undefined4 field_0x42c;                    // +0x42c  factory-initialised dword: zeroed in Screen_Custom.c:2879 and never read or written anywhere else in this dump

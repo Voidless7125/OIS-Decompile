@@ -6,7 +6,7 @@
 
 class ConversationOption {
 public:
-// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/ConversationOption.c
+// Member layout recovered from Decompile C/ois.exe/game/ConversationOption.c
 // (2 definitions, 41 receiver-relative accesses -> 16 distinct offsets), the ctor
 // ConversationOption.c:23-40, ConversationManager.c:271 `pCVar7 = operator_new(0x70);`
 // before ConversationOption::ConversationOption (:277), and the members written by
@@ -19,8 +19,8 @@ public:
 // mouthState std::string +0x0c, eyeState std::string +0x24, text std::string +0x3c,
 // requirementsAreOptional byte +0x54, std::vector<MetaGameAction*> +0x58..+0x60,
 // std::vector<Requirement*> +0x64..+0x6c.
-// Evidence: .agent/conversationoption_offsets.md; asserts in
-// .agent/check_conversationoption_layout.cpp.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     int optionID;                              // +0x000  option id (1st ctor int arg, :23): ConversationElement::getOption compares it with the requested id (ConversationElement.c:47)
     undefined4 field_0x04;                     // +0x004  2nd ctor int arg (:24); never read in this dump
     undefined4 field_0x08;                     // +0x008  3rd ctor int arg, stored from in_stack_00000024 (:25); never read in this dump
@@ -38,7 +38,7 @@ public:
 
     // ---- methods (signatures unchanged from the Ghidra export) -----------------
     // PDB: ??0ConversationOption@@QAE@HHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
-    //    = ConversationOption(int, int, std::string, int)  (wt-10 M3b2-2)
+    //    = ConversationOption(int, int, std::string, int)
     ConversationOption(int param_1, int param_2, std::string param_3, int param_4);
     bool checkReq(CargoHold * param_1, BankAccount * param_2);
     ConversationOption() {}

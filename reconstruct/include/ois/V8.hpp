@@ -16,7 +16,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 rollout #4, wt-4): V8 has NO instance data members.
+// Layout: V8 has NO instance data members.
 //
 // Decompile C/ois.exe/game/V8.c (1,766 lines) defines 7 static `__cdecl`
 // functions that (de)serialise the V8 save-game section (loadStats, readBounty,
@@ -28,7 +28,7 @@ public:
 // the instance layout, so sizeof(V8) == 1 (same family as ShipData/ShipTextData).
 //
 // The offsets in V8.cpp are fields of other recovered classes reached through
-// typed locals (rewritten in this pass, see .agent/v8_offsets.md):
+// typed locals (rewritten in this pass, see the per-member offset comments):
 //   * loadShips: the `Ship *this_` local from GameLogic::generateShip()
 //     (V8.c:1352) reads/writes 14 Ship fields, 0x20..0x378, all inside the
 //     0x388 Ship layout: field_0x20, positionX, positionY, field_0x40,
@@ -40,4 +40,4 @@ public:
 // Everything else in V8.cpp (Bounty/Contract/Email/ShipModule raw buffers,
 // _IO_FILE, ghidra::vector locals) is not a V8 field and stays raw.
 static_assert(sizeof(V8) == 1,
-              "V8 is stateless - see .agent/v8_offsets.md");
+              "V8 is stateless - see the comments in this header");

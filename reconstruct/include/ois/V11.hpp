@@ -15,7 +15,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 batch 3, wt-2): V11 has NO instance data members.
+// Layout: V11 has NO instance data members.
 //
 // Decompile C/ois.exe/game/V11.c (1,670 lines) defines 6 static `__cdecl`
 // functions that (de)serialise the V11 save-game section: readTradeItem,
@@ -28,9 +28,9 @@ public:
 // Passenger, 0x50 CargoHold, ...).  Static storage is not part of the instance
 // layout, so sizeof(V11) == 1 (same family as V7/V8/V9).
 //
-// .agent/scan_generic.py V11 -> 0 accesses / 0 offsets.  The 17 compile errors
+// A `this + 0xNN` offset scan of V11 -> 0 accesses / 0 offsets.  The 17 compile errors
 // in V11.cpp are all unrelated to the class layout (raw `word *` casts of void
 // fread results, a ghidra::vector local and _IO_FILE::_tmpfname), so no
-// codemod is needed; see .agent/v11_offsets.md.
+// code rewrite is needed; see the per-member offset comments.
 static_assert(sizeof(V11) == 1,
-              "V11 is stateless - see .agent/v11_offsets.md");
+              "V11 is stateless - see the comments in this header");

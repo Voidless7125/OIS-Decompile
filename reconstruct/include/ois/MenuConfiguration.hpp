@@ -15,7 +15,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 batch 2, wt-4): MenuConfiguration has NO instance data members.
+// Layout: MenuConfiguration has NO instance data members.
 //
 // Decompile C/ois.exe/game/MenuConfiguration.c (1,306 lines) defines 6 static
 // `__cdecl` functions (configureMenus :6, saveSlotIsSelected :967,
@@ -38,4 +38,4 @@ public:
 //   * MenuManager singleton (sizeof 0x10): +0x04/+0x08/+0x0c vector;
 //   * g_gameLogic +0x74, g_gameData +0x60/+0xb4/+0xc4/+100 (game globals).
 static_assert(sizeof(MenuConfiguration) == 1,
-              "MenuConfiguration is stateless - see .agent/menuconfiguration_offsets.md");
+              "MenuConfiguration is stateless - see the comments in this header");

@@ -5,7 +5,7 @@
 
 
 // PDB: ??0SpaceStation@@QAE@PAVShipClass@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
-//    = SpaceStation::SpaceStation(ShipClass *, std::string)  (wt-10 M3b2-3)
+//    = SpaceStation::SpaceStation(ShipClass *, std::string)
 // Decompile C SpaceStation.c:35 passes param_1 (ShipClass*) to Ship ctor; param_2 is the name string.
 SpaceStation::SpaceStation(ShipClass * param_1, std::string param_2)
 

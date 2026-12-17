@@ -6,7 +6,7 @@
 
 class ParticleEngine {
 public:
-// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/ParticleEngine.c
+// Member layout recovered from Decompile C/ois.exe/game/ParticleEngine.c
 // (2 definitions, 30 receiver accesses -> 3 distinct offsets) and the allocation
 // `operator_new(0x288)` with inline construction (Node::Node, ParticleEngine::vftable,
 // +0x278/+0x27c/+0x280 zeroed) in PresentationInterface.c:120-126; dtor
@@ -17,7 +17,7 @@ public:
 // (flat-header convention: no C++ base class).  Own members are only the std::vector<Particle*>
 // triple at +0x278/+0x27c/+0x280; the Particle records themselves (stride 0x2a8, own fields
 // +0x278 Vec3 position, +0x290 Vec3, +0x29c sprite) are a different struct, not this class.
-// .agent/check_particleengine_layout.cpp asserts every offset; .agent/particleengine_offsets.md
+// The static_asserts in this header check every offset; the per-member offset comments
 // has the map.
     char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): Node::Node at PresentationInterface.c:122, vftable stored at :123; dtor calls cocos2d::Node::~Node(this) (ParticleEngine.c:29)
     void * particleBegin;                      // +0x278  std::vector<Particle*> begin: dtor frees the buffer (operator_delete) and truncates to null; runlogic indexes particles by i*4 [ParticleEngine.c:13, :84]

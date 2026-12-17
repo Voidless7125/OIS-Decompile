@@ -16,7 +16,7 @@ public:
     void performMetaGameAction(MetaGameAction * param_1, CargoHold * param_2, BankAccount * param_3);
     void setElement(int param_1);
 
-    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/TabletManager.c (16 raw offsets, all 8 methods) and the
     // inlined singleton ctor in Decompile C/ois.exe/game/Singleton.c:381-401:
     // `operator_new(0x4c)`, vftable at +0x00, -1 at +0x04, byte 0 at +0x18,

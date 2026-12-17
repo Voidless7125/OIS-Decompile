@@ -17,7 +17,7 @@ public:
     void runLogic(float param_1);
     static undefined4 vftable;  // data symbol used as HardwareInterface::vftable
 
-    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/HardwareInterface.c (22 own offsets 0x18..0x88) and the
     // inlined ctor in HardwareOutput::addPort (HardwareOutput.c:318 `operator_new(0x8c)`,
     // :324-348 member init, :366-373 pushed into the port vector).

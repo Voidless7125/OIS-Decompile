@@ -45,7 +45,7 @@ DataRequest::DataRequest(std::string param_1, int param_2, int param_3)
     ghidra::str::ctor(abStack_6c,&param_1);
     // [pdb-ret] getShipCheckDataType(std::string) returns ShipDataCheckType by value (free_functions.hpp:134; PDB ?getShipCheckDataType@@YA?AW4ShipDataCheckType@EShipDataCheckType@@V...@@Z); Ghidra dropped the return value and reused the cookie-typed puVar9
     ShipDataCheckType checkType = getShipCheckDataType(*(std::string *)(abStack_6c));
-    // [shared-req] ShipData.hpp:334 declares getCheckFunction as returning void; PDB ?getCheckFunction@ShipData@@YA?AV?$function...@@W4ShipDataCheckType... says it returns std::function by value (sret) -> local function-pointer cast workaround (shared_requests_wt-3.md)
+    // [workaround] ShipData.hpp:334 declares getCheckFunction as returning void; PDB ?getCheckFunction@ShipData@@YA?AV?$function...@@W4ShipDataCheckType... says it returns std::function by value (sret) -> local function-pointer cast workaround
     pfVar3 = ((ghidra::lib::function_t *(*)(ShipDataCheckType))ShipData::getCheckFunction)(checkType);
     // [seh] local_8 = 3;
     ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)&this->checkFunctionStorage[0],pfVar3);
@@ -77,7 +77,7 @@ DataRequest::DataRequest(std::string param_1, int param_2, int param_3)
     ghidra::str::ctor(abStack_6c,&param_1);
     // [pdb-ret] getShipDataType(std::string) returns ShipDataType by value (free_functions.hpp:133; PDB ?getShipDataType@@YA?AW4ShipDataType@EShipDataType@@V...@@Z)
     ShipDataType dataType = getShipDataType(*(std::string *)(abStack_6c));
-    // [shared-req] ShipNumericalData.hpp:23 declares getDataFunction as returning void; PDB ?getDataFunction@ShipNumericalData@@YA?AV?$function...@@W4ShipDataType... says it returns std::function by value (sret) -> local function-pointer cast workaround (shared_requests_wt-3.md)
+    // [workaround] ShipNumericalData.hpp:23 declares getDataFunction as returning void; PDB ?getDataFunction@ShipNumericalData@@YA?AV?$function...@@W4ShipDataType... says it returns std::function by value (sret) -> local function-pointer cast workaround
     pfVar3 = ((ghidra::lib::function_t *(*)(ShipDataType))ShipNumericalData::getDataFunction)(dataType);
     // [seh] local_8 = 5;
     ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)&this->dataFunctionStorage[0],pfVar3);

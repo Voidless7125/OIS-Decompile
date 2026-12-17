@@ -6,7 +6,7 @@
 
 class UI_SystemBar {
 public:
-// M2 batch 5 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_SystemBar.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_SystemBar.c
 // (2 definitions, 27 receiver-relative accesses -> 2 distinct own offsets 0x428/+0x42c) and the factory
 // Screen_Custom.c:2698-2707 (renderSystemBar: `this_00 = operator_new(0x430);` at :2698,
 // ScreenElement::ScreenElement :2701-2703, vftable stored :2705, +0x428/+0x42c zeroed :2706-2707) plus the
@@ -18,7 +18,7 @@ public:
 // byte +0x288, Widget content size +0x2a0/+0x2a4) are inherited ScreenElement fields.
 // Own layout: one unused pointer-like field (+0x428, only released by the dtor) and the Scale9Sprite
 // (+0x42c) created by render from "%c_MenuBar.png".
-// Evidence: .agent/ui_systembar_offsets.md; asserts in .agent/check_ui_systembar_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2701-2703, dtor UI_SystemBar.c:28-30
     undefined4 field_0x428;                    // +0x428  unused pointer-like field: zeroed by the factory (Screen_Custom.c:2706); the scalar deleting dtor releases it through vtable slot +0x138 when non-null (:20-22), the same sequence as +0x42c; never read in render and never assigned in this dump
     Scale9Sprite * menuBarSprite;              // +0x42c  bar Scale9Sprite: zeroed by the factory (Screen_Custom.c:2707); render creates it with Scale9Sprite::create(strUsingArgs("%c_MenuBar.png", g_gameData[0xd4])) (:62-69), sizes it to the Widget content size (+0x2a0,+0x2a4) through vtable +0xac (:83-85) and attaches it via virtual +0x10c (:86); released/zeroed by the dtor (:24-26)

@@ -6,7 +6,7 @@
 
 class MultiplayerTabletManager {
 public:
-// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/MultiplayerTabletManager.c
+// Member layout recovered from Decompile C/ois.exe/game/MultiplayerTabletManager.c
 // (4 definitions, 101 receiver accesses -> 8 distinct offsets) and the creator in TabletOmega.c:78-90:
 // `operator_new(0x3c)` + `memset(pMVar2,0,0x3c)` + field init (+0x04 = 0x50, +0x08 = 0x20,
 // +0x0c = +0x08 - 8 = 0x18, byte +0x14 = 0, +0x18/+0x1c/+0x20 = 0, string +0x24 with size +0x34 = 0
@@ -15,8 +15,8 @@ public:
 // sizeof(MultiplayerTabletManager) == 0x3c; polymorphic with own vftable at +0x00 (virtual
 // render/keyHit), no base sub-object.  Sibling of CargoManager (:41) and TabletInterface (:60),
 // which share the same 0x3c init block; not related to TabletManager (0x4c).
-// .agent/check_multiplayertabletmanager_layout.cpp asserts every offset;
-// .agent/multiplayertabletmanager_offsets.md has the map.
+// The static_asserts in this header check every offset;
+// the per-member offset comments have the map.
     void * vtable;                             // +0x000  vtable pointer (MultiplayerTabletManager::vftable stored at TabletOmega.c:89); class is polymorphic with virtual render/keyHit [TabletOmega.c:89]
     int field0x04;                             // +0x004  int initialised to 0x50 (80) by the TabletOmega ctor; never accessed in this dump [TabletOmega.c:79]
     int field0x08;                             // +0x008  int initialised to 0x20 (32) by the TabletOmega ctor; never accessed in this dump [TabletOmega.c:80]

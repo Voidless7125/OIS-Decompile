@@ -6,7 +6,7 @@
 
 class UI_DMenu {
 public:
-// M2 batch 4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/UI_DMenu.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_DMenu.c
 // (10 definitions, 269 receiver-relative accesses -> 29 distinct offsets, 17 own >= 0x428)
 // and the vector deleting destructor `operator_delete(this,(nothrow_t *)0x470)` (:175).
 //
@@ -26,7 +26,7 @@ public:
 // 'spacing' Widget options), int* selectedValuePtr (+0x44c, from ScreenElement +0x3f0),
 // pressedButtonIndex (+0x450, -1), std::vector<cocos2d::Rect> (+0x454) and
 // std::vector<ListData> (+0x460) plus a 4-byte tail pad.
-// .agent/check_ui_dmenu_layout.cpp asserts every offset; .agent/ui_dmenu_offsets.md has the map.
+// The static_asserts in this header check every offset; the per-member offset comments have the map.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290); ctor runs ScreenElement ctor first (UI_DMenu.c:42), vftable stored at +0x000 (:43), dtor destroys Widget/Node (:311-313)
     void * textNodesBegin;                     // +0x428  std::vector<UIText*> begin: ctor 0 (:44); render creates a UIText per list row and appends it via _Emplace_reallocate (:540-566); dtor/cleanupRender release each through vtable +0x138 (:221-234, :342-355)
     void * textNodesEnd;                       // +0x42c  std::vector<UIText*> end pointer for +0x428: ctor 0 (:45); render append (:558-566); dtor/cleanupRender count (end-begin)>>2 (:223, :344)

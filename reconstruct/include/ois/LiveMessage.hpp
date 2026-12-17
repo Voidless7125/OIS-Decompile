@@ -6,7 +6,7 @@
 
 class LiveMessage {
 public:
-// M2 batch 6 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/LiveMessage.c
+// Member layout recovered from Decompile C/ois.exe/game/LiveMessage.c
 // (2 definitions, 58 receiver-relative accesses -> 10 distinct own offsets 0x000..0x04c), the
 // scalar deleting dtor `operator_delete(this, (nothrow_t *)0x50)` (:240) and the two allocation
 // sites `operator_new(0x50)` + memset 0x50 in CommsManager.c:66-67 (addLiveMessage) and
@@ -16,7 +16,7 @@ public:
 // deleting dtor is a free function).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
 // Layout: commsType (ECommsType) +0x000, name std::string +0x004, message std::string +0x01c,
 // quality int +0x034, sourceText std::string +0x038.
-// Evidence: .agent/livemessage_offsets.md; asserts in .agent/check_livemessage_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     int commsType;                             // +0x000  CommsType (ECommsType::CommsType enum) stored as a dword: written from addLiveMessage's 1st parameter (CommsManager.c:95) or ShipChatter's param_1 (ShipChatter.c:163); used to index the format control-character tables DAT_005d06c0 / DAT_005d06c4 in generateRealMessage [LiveMessage.c:47, :93, :122]
     std::string name;                          // +0x004  embedded std::string (0x18 bytes: buffer +0x04, size +0x14, cap +0x18): sender/name string; generateRealMessage formats the message header with strUsingArgs("`%c%s: ", controlChar, name) (:43-48) and the dtor frees the heap buffer when cap > 0xf (:221-239); assigned from addLiveMessage's 2nd string parameter (CommsManager.c:88-94) or ShipChatter's param_3 (ShipChatter.c:165-171) [LiveMessage.c:43-46, :221-223, :239]
     std::string message;                       // +0x01c  embedded std::string (0x18 bytes: buffer +0x1c, size +0x2c, cap +0x30): the generated real message; cleared at the start (:36-42) then built with append: header + name (:54), the full source text when quality == 100 (:76), or per-character random-garbled / clean characters (:100-101, :129-130, :153-154); freed by the dtor (:206-220) [LiveMessage.c:36-42, :54, :206-220]

@@ -96,4 +96,4 @@ public:
 };
 
 static_assert(sizeof(Sector) == 0x140,
-              "Sector layout - see .agent/sector_offsets.md");
+              "Sector layout - see the comments in this header");
