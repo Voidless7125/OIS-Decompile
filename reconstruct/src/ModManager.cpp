@@ -83,14 +83,14 @@ LAB_00418614:
         debugPrint("GAME","Invalid mod: %s");
       }
       else {
-        ppAVar1 = *(AnimationFrames ***)((char *)this + 4);
-        if (*(AnimationFrames ***)((char *)this + 8) == ppAVar1) {
+        ppAVar1 = (*(AnimationFrames ***)&this->modsEnd);
+        if ((*(AnimationFrames ***)&this->modsCap) == ppAVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)this,ppAVar1,(AnimationFrames **)&local_7c);
+                    ((ghidra::vector *)&this->modsBegin,ppAVar1,(AnimationFrames **)&local_7c);
         }
         else {
           *ppAVar1 = (AnimationFrames *)local_7c;
-          *(int *)((char *)this + 4) = *(int *)((char *)this + 4) + 4;
+          (*(int *)&this->modsEnd) = (*(int *)&this->modsEnd) + 4;
         }
         if (local_7c[0x60] == (Mod)0x0) {
           uStack_ac = 0x4188a2;

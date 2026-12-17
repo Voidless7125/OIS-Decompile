@@ -28,22 +28,22 @@ ListData::ListData(undefined4 param_1, void * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
-  *(undefined4 *)this = param_1;
-  ghidra::str::ctor((std::string *)((char *)this + 4),(std::string *)&param_3);
+  this->id = param_1;
+  ghidra::str::ctor((std::string *)&this->text,(std::string *)&param_3);
   // [seh] local_8._0_1_ = 2;
-  *(undefined4 *)((char *)this + 0x1c) = in_stack_00000020;
+  this->field_0x1c = in_stack_00000020;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x20),(std::string *)&stack0x00000024);
-  *(undefined4 *)((char *)this + 0x48) = 0;
-  *(undefined4 *)((char *)this + 0x4c) = 0xf;
-  ((char *)this)[0x38] = (byte)0x0;
+            ((std::string *)&this->field_0x20,(std::string *)&stack0x00000024);
+  (*(undefined4 *)((char *)&this->field_0x38 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x38 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x38) = (byte)0x0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-  *(undefined4 *)((char *)this + 0x50) = in_stack_00000040;
-  *(undefined2 *)((char *)this + 0x58) = uStack0000003c;
-  *(undefined1 **)((char *)this + 0x54) = &DAT_bf800000;
-  ((char *)this)[0x5a] = LStack0000003e;
-  new ((Color3B *)((char *)this + 0x5b)) cocos2d::Color3B();
-  ((char *)this)[0x5e] = in_stack_00000044;
+  this->field_0x50 = in_stack_00000040;
+  this->field_0x58 = uStack0000003c;
+  (*(undefined1 **)&this->field_0x54) = &DAT_bf800000;
+  this->field_0x5a = LStack0000003e;
+  new ((Color3B *)&this->color) cocos2d::Color3B();
+  this->field_0x5e = in_stack_00000044;
   if (0xf < in_stack_0000001c) {
     pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
     pvVar1 = param_3;
@@ -87,9 +87,9 @@ ListData::~ListData()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  uVar1 = *(uint *)((char *)this + 0x4c);
+  uVar1 = (*(uint *)((char *)&this->field_0x38 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x38);
+    pvVar2 = (*(void **)&this->field_0x38);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -99,12 +99,12 @@ ListData::~ListData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x48) = 0;
-  *(undefined4 *)((char *)this + 0x4c) = 0xf;
-  ((char *)this)[0x38] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x34);
+  (*(undefined4 *)((char *)&this->field_0x38 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x38 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x38) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x20 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x20);
+    pvVar2 = (*(void **)&this->field_0x20);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -114,12 +114,12 @@ ListData::~ListData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0xf;
-  ((char *)this)[0x20] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x18);
+  (*(undefined4 *)((char *)&this->field_0x20 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x20 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x20) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->text + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 4);
+    pvVar2 = (*(void **)&this->text);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -133,8 +133,8 @@ LAB_0043c24f:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x14) = 0;
-  *(undefined4 *)((char *)this + 0x18) = 0xf;
-  ((char *)this)[4] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->text + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->text + 0x14)) = 0xf;
+  (*(char *)&this->text) = (byte)0x0;
   return;
 }
