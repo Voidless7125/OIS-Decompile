@@ -72,4 +72,80 @@ public:
     void setLocalServer(char * param_2);
     void getCurrentPlayersAndShips();
     bool canTakeShip();
+
+    // Layout: recovered from Decompile C/ois.exe/game/GameLogic.c (ctor :6-336)
+    // and Decompile C/ois.exe/unnamed/00400000.c:97 `operator_new(0x1d0)` + GameLogic::GameLogic(this).
+    // sizeof(GameLogic) == 0x1d0.  Under -m32: ptr 4, double 8, std::string 0x18.
+    undefined4 field_0x00;                     // +0x000  init 0; scenario completion state (completeMultiplayerScenario stores 3)  [GameLogic.c:51]
+    bool field_0x04;                           // +0x004  byte flag init 0; initialiseScenario sets 1 (word 0x100 init sets byte +5)  [GameLogic.c:52]
+    bool field_0x05;                           // +0x005  byte flag init 1; initialiseClient clears  [GameLogic.c:52, :993]
+    Color3B field_0x06;                        // +0x006  3-byte colour; spawnShip copies 3 bytes from the ShipInstance (+0xd1..+0xd3)  [GameLogic.c:54, :4310]
+    char pad_0x009[3];                         // +0x009  alignment filler before the pointer at +0x00c
+    ComputerSystem * computerSystem;           // +0x00c  the 0x80-byte ComputerSystem allocated in the ctor; syncArticles is called through it  [GameLogic.c:55, :102, :4395]
+    undefined4 field_0x10;                     // +0x010  init 0 only (no read in this dump)  [GameLogic.c:103]
+    undefined4 field_0x14;                     // +0x014  init 0 only (no read in this dump)  [GameLogic.c:104]
+    undefined4 field_0x18;                     // +0x018  init 0 only (no read in this dump)  [GameLogic.c:105]
+    void * componentFilters[10];               // +0x01c  10 filter pointers, each a lazily allocated 0x3c-byte struct (two strings + vector)  [GameLogic.c:250-259, :7168, :7244]
+    int highestComponentFilter;                // +0x044  high-water index of componentFilters[]  [GameLogic.c:108, :7166, :7219]
+    undefined4 field_0x48;                     // +0x048  std::map<> head (_Myhead of the 8-byte MSVC {head,size} pair with +0x4c)  [GameLogic.c:107-113]
+    undefined4 field_0x4c;                     // +0x04c  std::map<> size (_Mysize of the pair at +0x48)  [GameLogic.c:110]
+    undefined4 field_0x50;                     // +0x050  init 0 only  [GameLogic.c:114]
+    int waypointSetSelection[3];               // +0x054  per-team waypoint-set selections (3 teams)  [GameLogic.c:1434, :1452, :1457]
+    undefined2 field_0x60;                     // +0x060  2-byte zero clear  [GameLogic.c:115]
+    bool field_0x62;                           // +0x062  init 1; gates runTimeLogic  [GameLogic.c:116, :5350]
+    char pad_0x063[1];                         // +0x063  alignment filler
+    undefined4 field_0x64;                     // +0x064  init 0 only  [GameLogic.c:117]
+    undefined4 field_0x68;                     // +0x068  init 0 only  [GameLogic.c:118]
+    undefined4 field_0x6c;                     // +0x06c  init 0 only  [GameLogic.c:119]
+    undefined4 field_0x70;                     // +0x070  packed flags dword: bytes +0x70, +0x71, +0x72 are read as bools; init 0x10000 sets byte +0x72  [GameLogic.c:120, :787, :996, :1318]
+    undefined4 field_0x74;                     // +0x074  init 0 only  [GameLogic.c:121]
+    bool field_0x78;                           // +0x078  init 1; cleared by skipIntroSequence / checked in initialiseClient  [GameLogic.c:122, :946, :8972]
+    char pad_0x079[15];                        // +0x079  unaccounted bytes
+    undefined4 field_0x88;                     // +0x088  init -1 only  [GameLogic.c:123]
+    bool field_0x8c;                           // +0x08c  init 0 only  [GameLogic.c:124]
+    char pad_0x08d[3];                         // +0x08d  alignment filler
+    undefined4 field_0x90;                     // +0x090  init -1 only  [GameLogic.c:125]
+    bool field_0x94;                           // +0x094  init 0 only  [GameLogic.c:126]
+    char pad_0x095[3];                         // +0x095  alignment filler
+    undefined4 field_0x98;                     // +0x098  init 0 only  [GameLogic.c:127]
+    undefined4 field_0x9c;                     // +0x09c  init 2 only  [GameLogic.c:128]
+    undefined4 field_0xa0;                     // +0x0a0  init 1; compared against ServerInfoState's cached copy (NetworkServer +0x74) in runSyncCheck  [GameLogic.c:129; NetworkServer.c:4991]
+    bool field_0xa4;                           // +0x0a4  init 0 only  [GameLogic.c:130]
+    char pad_0x0a5[3];                         // +0x0a5  alignment filler
+    int combatDifficulty;                      // +0x0a8  combat difficulty index (init 2), written by setCombatDifficulty  [GameLogic.c:219, :9582]
+    std::string combatDifficultyName;          // +0x0ac  std::string (size +0xbc, cap +0xc0); copied from combatDiffStr[] by setCombatDifficulty  [GameLogic.c:131-133, :225, :9586]
+    int economyDifficulty;                     // +0x0c4  economy difficulty index (init 2), written by setEconomyDifficulty  [GameLogic.c:235, :9603]
+    std::string economyDifficultyName;         // +0x0c8  std::string (size +0xd8, cap +0xdc); copied from economyDiffStr[] by setEconomyDifficulty  [GameLogic.c:134-137, :9607]
+    int startBonus;                            // +0x0e0  starting bonus index (init 0), written by setStartBonus  [GameLogic.c:227, :9624]
+    std::string startBonusName;                // +0x0e4  std::string (size +0xf4, cap +0xf8); copied from firstTimeBonusStr[] by setStartBonus  [GameLogic.c:138-141, :233, :9628]
+    int startLocation;                         // +0x0fc  start location index (init 1); keys startLocationMap[] in spawnShip, written by setStartLocation  [GameLogic.c:243, :3965, :9650]
+    std::string startLocationName;             // +0x100  std::string (size +0x110, cap +0x114); ctor assigns "Leo", setStartLocation resets to "Random"/name  [GameLogic.c:142-144, :244, :9653]
+    undefined4 field_0x118;                    // +0x118  init 0; byte +0x11b read as bool in addSyntheticInstances  [GameLogic.c:145, :2237]
+    undefined2 field_0x11c;                    // +0x11c  word init 1; byte +0x11d toggled by setStartLocation  [GameLogic.c:146, :9654, :9657]
+    bool field_0x11e;                          // +0x11e  init 0 only  [GameLogic.c:147]
+    char pad_0x11f[1];                         // +0x11f  alignment filler
+    undefined4 field_0x120;                    // +0x120  init 0 only  [GameLogic.c:148]
+    float timeCompressionTimer;                // +0x124  float timer init -1.0f; set to 3.0f by setTimeCompressionText, counted down in runClientLogic  [GameLogic.c:149, :5986-5988, :9006]
+    std::string timeCompressionText;           // +0x128  std::string (size +0x138, cap +0x13c); written by setTimeCompressionText  [GameLogic.c:150-154, :8997]
+    undefined2 field_0x140;                    // +0x140  2-byte zero clear  [GameLogic.c:153]
+    bool field_0x142;                          // +0x142  init 0 only  [GameLogic.c:154]
+    char pad_0x143[1];                         // +0x143  alignment filler
+    undefined4 field_0x144;                    // +0x144  init -1 only  [GameLogic.c:155]
+    undefined4 field_0x148;                    // +0x148  init -1 only  [GameLogic.c:156]
+    std::string field_0x14c;                   // +0x14c  std::string (size +0x15c, cap +0x160); init empty, no other access in this dump  [GameLogic.c:157-159]
+    std::string field_0x164;                   // +0x164  std::string (size +0x174, cap +0x178); init empty, no other access in this dump  [GameLogic.c:160-162]
+    float clockAccumulator;                    // +0x17c  accumulated clock float; runTimeLogic adds dt*24 and wraps at 60  [GameLogic.c:163, :5351-5355]
+    int minute;                                // +0x180  clock minute (init 50; wraps above 59)  [GameLogic.c:164, :217, :5354-5358]
+    int hour;                                  // +0x184  clock hour (init 4; wraps above 23)  [GameLogic.c:165, :216, :5357-5360]
+    int day;                                   // +0x188  clock day (init 3; wraps against the month-length table)  [GameLogic.c:166, :215, :5361-5364]
+    int month;                                 // +0x18c  clock month index (init 9; wraps above 11)  [GameLogic.c:167, :214, :5363-5374]
+    int year;                                  // +0x190  clock year offset (init 0x2c=44); printed as first %02d  [GameLogic.c:168, :213, :5377]
+    std::string reportedPirateQuadrant;        // +0x194  std::string (size +0x1a4, cap +0x1a8); reportPirate stores the quadrant letter here  [GameLogic.c:169-171, :9452, :10009]
+    std::string field_0x1ac;                   // +0x1ac  std::string (size +0x1bc, cap +0x1c0); reportSmuggler copies/clears it via g_gameLogic+0x1ac  [GameLogic.c:172-174, :9179]
+    undefined2 field_0x1c4;                    // +0x1c4  word init 0; byte +0x1c5 read as bool by initialiseClient/spawnShip  [GameLogic.c:176, :790, :3916]
+    bool field_0x1c6;                          // +0x1c6  init 0 only  [GameLogic.c:177]
+    char pad_0x1c7[1];                         // +0x1c7  alignment filler
+    undefined4 field_0x1c8;                    // +0x1c8  init 0 only  [GameLogic.c:178]
+    undefined4 field_0x1cc;                    // +0x1cc  init 0 only  [GameLogic.c:179]
 };
+static_assert(sizeof(GameLogic) == 0x1d0, "sizeof(GameLogic)");
