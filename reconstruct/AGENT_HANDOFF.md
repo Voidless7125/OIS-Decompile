@@ -26,8 +26,7 @@ those placeholders stand in for — erased STL template arguments, untyped
 singletons, unrecovered globals and free functions, unknown register/stack
 inputs — are still unresolved. The counts above are the to-do list.
 
-The work was tracked internally as four phases (M1–M4); the descriptive names
-below are the ones used in the release notes.
+The work is described below in four phases.
 
 ## The four phases
 
