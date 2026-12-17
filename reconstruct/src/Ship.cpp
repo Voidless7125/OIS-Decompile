@@ -5440,10 +5440,10 @@ void Ship::damageConsole()
         do {
           local_30 = (PresentationInterface *)*piVar7;
           iVar1 = uVar11 * 4;
-          if ((*(char *)(*(int *)(local_30 + iVar1) + 0xfe) != '\0') &&
+          if ((*(char *)(*(int *)((char *)local_30 + iVar1) + 0xfe) != '\0') &&
              (bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI), !bVar4)) {
             ghidra::str::ctor
-                      (abStack_6c,(std::string *)(*(int *)(local_30 + iVar1) + 0x58));
+                      (abStack_6c,(std::string *)(*(int *)((char *)local_30 + iVar1) + 0x58));
             local_30 = (PresentationInterface *)getConsoleDamage(*(std::string *)(abStack_6c));
             pMVar3 = local_34;
             if (local_30 == (PresentationInterface *)0x0) break;
@@ -7656,7 +7656,7 @@ LAB_0051562d:
         }
         do {
           local_30 = *(MetaGameAction **)(iVar5 + 0xcc);
-          iVar5 = *(int *)(local_30 + uVar6 * 4);
+          iVar5 = *(int *)((char *)local_30 + uVar6 * 4);
           if ((*(int *)(*(int *)(iVar5 + 0x254) + 0x158) == 0) &&
              (*(char *)(*(int *)(iVar5 + 0x40) + 0x34) == '\0')) {
             if (((float)local_50 == -1.0) && ((float)local_4c == -1.0)) {
@@ -7668,8 +7668,8 @@ LAB_005154fa:
               local_5c = (undefined1 *)(float)*(double *)(iVar5 + 0x30);
               local_44 = (float)this->positionX;
               local_40 = (MetaGameAction *)(float)this->positionY;
-              local_58 = (float)*(double *)(*(int *)(local_30 + uVar6 * 4) + 0x28);
-              pMVar20 = (MetaGameAction *)(float)*(double *)(*(int *)(local_30 + uVar6 * 4) + 0x30);
+              local_58 = (float)*(double *)(*(int *)((char *)local_30 + uVar6 * 4) + 0x28);
+              pMVar20 = (MetaGameAction *)(float)*(double *)(*(int *)((char *)local_30 + uVar6 * 4) + 0x30);
               // [seh] local_8 = 3;
               local_34 = (MetaGameAction *)((uint)pMVar15 | 7);
               local_54 = pMVar20;
@@ -8015,7 +8015,7 @@ LAB_00515779:
     local_3c = pMVar20;
     if (pMVar20 != (MetaGameAction *)0x0) {
       do {
-        if (*(int *)(pMVar15 + (int)local_40 * 4) != -1) {
+        if (*(int *)((char *)pMVar15 + (int)local_40 * 4) != -1) {
           puVar12 = (undefined1 *)0x0;
           puVar9 = (*(undefined4 **)&this->vector4Begin);
           local_5c = (undefined1 *)((*(int *)&this->vector4End) - (int)puVar9 >> 2);
@@ -8058,7 +8058,7 @@ LAB_00515eb9:
       if ((nothrow_t *)0xfff < pnVar13) {
         pMVar20 = *(MetaGameAction **)(pMVar15 + -4);
         pnVar13 = pnVar13 + 0x23;
-        if ((MetaGameAction *)0x1f < pMVar15 + (-4 - (int)pMVar20)) {
+        if ((MetaGameAction *)0x1f < (MetaGameAction *)((char *)pMVar15 + (-4 - (int)pMVar20))) {
 LAB_00515f8f:
                     // WARNING: Subroutine does not return
           _invalid_parameter_noinfo_noreturn();
@@ -9843,7 +9843,7 @@ void Ship::executeCourse(int param_1, int param_2)
         }
       }
       local_14 = local_14 + -1;
-      pPVar10 = pPVar10 + -0xc;
+      pPVar10 = (Pather *)((char *)pPVar10 + -0xc);
     } while (-1 < local_14);
     debugPrint("DETAIL","Pather: Finished removing requests.");
   }
@@ -9871,7 +9871,7 @@ void Ship::executeCourse(int param_1, int param_2)
   if (this->field_0x234 != (byte)0x0) {
     iVar11 = 0x18;
   }
-  this_00 = (ghidra::vector *)(pPVar10 + iVar11);
+  this_00 = (ghidra::vector *)((char *)pPVar10 + iVar11);
   ppMVar8 = *(MetaGameAction ***)(this_00 + 4);
   if (((int)ppMVar8 - *(int *)this_00 & 0xfffffffcU) == 0x40) {
     debugPrint("DETAIL","Pather: Maximum queued path requests exceeded",uVar4);
@@ -9879,7 +9879,7 @@ void Ship::executeCourse(int param_1, int param_2)
     if (param_1._3_1_ != '\0') {
       iVar11 = 0x1c;
     }
-    ppMVar8 = *(MetaGameAction ***)(pPVar10 + iVar11);
+    ppMVar8 = *(MetaGameAction ***)((char *)pPVar10 + iVar11);
   }
   param_1 = (int)pSVar9;
   if (*(MetaGameAction ***)(this_00 + 8) == ppMVar8) {
