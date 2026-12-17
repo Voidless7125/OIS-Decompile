@@ -1516,7 +1516,7 @@ LAB_004b0257:
   }
   if (((char *)this_)[0x60] != (byte)0x0) {
     if ((*(int *)((char *)this_ + 0x84) != -1) && (((char *)this_)[0x62] != (byte)0x0)) {
-      *(float *)((char *)this_ + 0x80) = (float)(&timeCompressionScales)[*(int *)((char *)g_gameLogic + 100)] * 0.2;
+      *(float *)((char *)this_ + 0x80) = timeCompressionScales[*(int *)((char *)g_gameLogic + 100)] * 0.2;
     }
     if (((((char *)this_)[0x60] != (byte)0x0) && (0.0 < *(float *)((char *)this_ + 0x6c))) &&
        (local_50 = *(float *)((char *)this_ + 0x6c) - local_50, *(float *)((char *)this_ + 0x6c) = local_50,

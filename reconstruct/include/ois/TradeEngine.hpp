@@ -93,7 +93,7 @@ public:
     bool currentCommoditySaleValid(TextEngine * param_1);
     bool currentBlackMarketSaleValid(TextEngine * param_1);
     bool currentSaleValid(Shop param_1, TextEngine * param_2);
-    int maxCanAffordForCurrentTrade(Shop param_1);
+    int maxCanAffordForCurrentTrade(int param_1);   // M3 pilot: EShop::Shop enum (PDB QAEHW4Shop@EShop@@@Z), 4-byte value not the Shop class
     int maxForCurrentTrade(Shop param_1);
     void selectRightSide(Shop param_1);
     void selectLeftSide(Shop param_1);
@@ -103,7 +103,7 @@ public:
     void performCommodityTrade(TextEngine * param_1);
     void performBlackMarketTrade(TextEngine * param_1);
     void performComponentTrade(TextEngine * param_1);
-    void performTrade(Shop param_1, TextEngine * param_2);
+    void performTrade(int param_1, TextEngine * param_2);   // M3 pilot: EShop::Shop enum (PDB QAEXW4Shop@EShop@@PAVTextEngine@@@Z)
     int getMaxLoanSize();
     void populateCommerceMenu(ghidra::vector * param_1);
     void populateCompanies(ghidra::vector * param_1);

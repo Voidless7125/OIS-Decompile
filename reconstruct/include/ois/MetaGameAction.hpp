@@ -17,7 +17,10 @@
 
 class MetaGameAction {
 public:
-    MetaGameAction(int param_1, std::string * param_3);
+    // PDB: ??0MetaGameAction@@QAE@W40EMetaGameAction@@V?$basic_string@...@Z
+    // -- action type + std::string BY VALUE (Ghidra showed the by-value
+    // param as `basic_string<> *` and dropped it from call sites).
+    MetaGameAction(int param_1, std::string param_3);
     void perform();
     MetaGameAction() {}
 

@@ -2554,7 +2554,7 @@ void Ship::runPassiveSensorLogic(float param_1)
       if ((((char *)this_)[0x234] != (byte)0x0) &&
          (iVar2 = *(int *)(*(int *)((char *)this_ + 0x214) + uVar5 * 4), *(int *)(iVar2 + 0x130) != 0)) {
         if (*(float *)(iVar2 + 0x40) <
-            (float)(&timeCompressionScales)[*(int *)((char *)g_gameLogic + 100)] * 0.25) {
+            timeCompressionScales[*(int *)((char *)g_gameLogic + 100)] * 0.25) {
           if (*(char *)(iVar2 + 0x44) == '\0') {
             pppuStack_9c = (undefined4 ***)0x50d742;
             strUsingArgs((char *)local_44);
@@ -8937,7 +8937,7 @@ void Ship::runMotionLogic(float param_1)
   this->field_0x138 = (double)local_20;
   if (iVar8 != 1) {
     if (iVar8 == 2) {
-      fVar7 = (float)(&timeCompressionScales)[*(int *)((char *)g_gameLogic + 100)] * 0.5;
+      fVar7 = timeCompressionScales[*(int *)((char *)g_gameLogic + 100)] * 0.5;
       if ((local_14 < local_1c - fVar7) || (fVar9 = fVar7 + local_1c, fVar9 < local_14)) {
         fVar9 = this->field_0x2cc;
         fVar2 = this->field_0x120;
@@ -8994,8 +8994,8 @@ void Ship::runMotionLogic(float param_1)
           fVar7 = fVar7 - 360.0;
         }
         fVar9 = this->field_0x120;
-        if ((fVar9 < fVar7 - (float)(&timeCompressionScales)[*(int *)((char *)g_gameLogic + 100)] * 0.5) ||
-           ((float)(&timeCompressionScales)[*(int *)((char *)g_gameLogic + 100)] * 0.5 + fVar7 < fVar9)) {
+        if ((fVar9 < fVar7 - timeCompressionScales[*(int *)((char *)g_gameLogic + 100)] * 0.5) ||
+           (timeCompressionScales[*(int *)((char *)g_gameLogic + 100)] * 0.5 + fVar7 < fVar9)) {
           rotateTo(this,(float)pVVar6);
         }
         else {

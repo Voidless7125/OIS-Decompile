@@ -4331,7 +4331,7 @@ bool TradeEngine::currentSaleValid(Shop param_1, TextEngine * param_2)
 
 
 // Ghidra: int __thiscall TradeEngine::maxCanAffordForCurrentTrade(TradeEngine *this,Shop param_1)
-int TradeEngine::maxCanAffordForCurrentTrade(Shop param_1)
+int TradeEngine::maxCanAffordForCurrentTrade(int param_1)
 
 {
   TradeLocation *this_00;
@@ -6676,7 +6676,7 @@ LAB_0048eea8:
 
 
 // Ghidra: void __thiscall TradeEngine::performTrade(TradeEngine *this,Shop param_1,TextEngine *param_2)
-void TradeEngine::performTrade(Shop param_1, TextEngine * param_2)
+void TradeEngine::performTrade(int param_1, TextEngine * param_2)
 
 {
   SaveHandler *this_00;
