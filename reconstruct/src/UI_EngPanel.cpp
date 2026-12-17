@@ -442,7 +442,7 @@ LAB_005697df:
           // [seh] local_8 = CONCAT31(local_8._1_3_,2);
           iVar1 = *(int *)pAVar14;
           iVar7 = (**(code **)(*(int *)local_90 + 0xb0))();
-          local_88 = (AnimationFrames *)(*(float *)(iVar7 + 4) / 3.0);
+          *(float *)&local_88 = *(float *)(iVar7 + 4) / 3.0;
           local_9c = *(Ship **)(local_84 + 0x14);
           (**(code **)(*(int *)local_90 + 0xb0))();
           (**(code **)(iVar1 + 0x48))();
@@ -505,7 +505,7 @@ LAB_005697df:
         local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
         ghidra::str::assign((std::string *)local_2c,"ToolTip.png",0xb);
         // [seh] local_8._0_1_ = 7;
-        pSVar8 = cocos2d::ui::Scale9Sprite::create((std::string *)local_2c);
+        pSVar8 = cocos2d::ui::Scale9Sprite::create(*(std::string *)local_2c);
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
         local_78 = (AnimationFrames *)pSVar8;
         if (0xf < local_18) {
@@ -545,7 +545,7 @@ LAB_00569c52:
           *(undefined4 *)(p_Var9 + 8) = 0x812f;
           *(undefined4 *)(p_Var9 + 0xc) = 0x812f;
         }
-        ((Texture2D *)local_94)->setTexParameters(p_Var9);
+        ((Texture2D *)local_94)->setTexParameters(*(cocos2d::Texture2D::_TexParams *)p_Var9);
         iVar1 = *(int *)pAVar14;
         new ((Size *)&local_a8) cocos2d::Size(160.0,27.0);
         (**(code **)(iVar1 + 0xac))();
