@@ -282,20 +282,20 @@ void RoomEditor::setLightObjectsVisible(bool param_1)
   
   uVar3 = 0;
   pPVar2 = ghidra::any_singleton();
-  if (*(int *)(*(int *)(pPVar2 + 0x2d4) + 0x94) - *(int *)(*(int *)(pPVar2 + 0x2d4) + 0x90) >> 2 !=
+  if (*(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x94) - *(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x90) >> 2 !=
       0) {
     do {
       pPVar2 = ghidra::any_singleton();
-      iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(pPVar2 + 0x2d4) + 0x90) + uVar3 * 4) + 0x3c);
+      iVar1 = *(int *)(*(int *)(*(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x90) + uVar3 * 4) + 0x3c);
       if (((iVar1 == 3) || (iVar1 == 1)) || (iVar1 == 2)) {
         pPVar2 = ghidra::any_singleton();
-        (**(code **)(**(int **)(*(int *)(*(int *)(*(int *)(pPVar2 + 0x2d4) + 0x90) + uVar3 * 4) +
+        (**(code **)(**(int **)(*(int *)(*(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x90) + uVar3 * 4) +
                                1000) + 0xb4))(0);
       }
       uVar3 = uVar3 + 1;
       pPVar2 = ghidra::any_singleton();
-    } while (uVar3 < (uint)(*(int *)(*(int *)(pPVar2 + 0x2d4) + 0x94) -
-                            *(int *)(*(int *)(pPVar2 + 0x2d4) + 0x90) >> 2));
+    } while (uVar3 < (uint)(*(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x94) -
+                            *(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x90) >> 2));
   }
   return;
 }
