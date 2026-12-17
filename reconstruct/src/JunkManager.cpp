@@ -53,8 +53,8 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
           do {
             bVar3 = (*(Requirement **)
                                 (*(int *)(*(int *)(iVar8 + uVar6 * 4) + 0x10) + uVar10 * 4))->checkReq(
-                               *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                               *(BankAccount **)(g_gameData + 0x124));
+                               *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                               *(BankAccount **)((char *)g_gameData + 0x124));
             iVar8 = (*(int *)&local_18->junkDefinitions);
             if (!bVar3) {
               local_11 = '\0';
@@ -214,8 +214,8 @@ LAB_004a917b:
       if (piVar16[5] - iVar14 >> 2 != 0) {
         do {
           bVar3 = (*(Requirement **)(iVar14 + uVar12 * 4))->checkReq(
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           if (!bVar3) {
             piVar16 = (int *)0x0;
             iVar5 = iVar5 + 1;
