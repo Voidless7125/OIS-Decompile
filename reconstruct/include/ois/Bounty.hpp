@@ -6,7 +6,9 @@
 
 class Bounty {
 public:
-    void describeThreeLines();
+    // PDB: ?describeThreeLines@Bounty@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ (0x4821f0)
+    //    = std::string __thiscall Bounty::describeThreeLines()  (by-value sret return)
+    std::string describeThreeLines();
     // MSVC scalar deleting destructor, called as a free function with the object
     // passed first: `Bounty::_scalar_deleting_destructor_(this_, flags)`.
     static void _scalar_deleting_destructor_(Bounty * self, uint flags);
