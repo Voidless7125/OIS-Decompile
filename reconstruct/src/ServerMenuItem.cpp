@@ -20,7 +20,7 @@ ServerMenuItem::ServerMenuItem(undefined4 param_1, void * param_3)
   int *in_stack_00000044;
   undefined4 in_stack_00000048;
   int *in_stack_00000070;
-  ServerMenuItem in_stack_00000074;
+  bool in_stack_00000074;  // PDB ctor sig ??0ServerMenuItem@@QAE@H...V?$function@$$A6A_NH@Z@2@_N@Z: 6th arg is bool (Ghidra mis-typed the stack slot as ServerMenuItem; ServerMenuItem.c:3-6 header)
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;

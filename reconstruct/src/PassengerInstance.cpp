@@ -113,7 +113,7 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
   Dice *pDVar9;
   int iVar10;
   word *pwVar11;
-  PassengerInstance *pPVar12;
+  char *pPVar12;  // M3: points at std::string data (namePrefix); deref'd as char at :262, passed to %s/%c. [PassengerInstance.c:19 Ghidra type]
   word *pwVar13;
   char *pcVar14;
   uint uVar15;
@@ -196,7 +196,7 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
   if (iVar10 % 100 < 0x2f) {
     this->passengerType = 1;
     iVar10 = rand();
-    pcVar20 = (&PTR_s_Scav_005d07a8)[iVar10 % 0x4c4];
+    pcVar20 = (char *)(&PTR_s_Scav_005d07a8)[iVar10 % 0x4c4];  // [C9] PTR_s_* global is declared undefined * (ois_globals.hpp:519), elements are char*
     pcVar14 = pcVar20;
     do {
       cVar1 = *pcVar14;
@@ -207,7 +207,7 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
   else {
     this->passengerType = 0;
     iVar10 = rand();
-    pcVar20 = (&PTR_s_Mary_005d1ab8)[iVar10 % 0x10b3];
+    pcVar20 = (char *)(&PTR_s_Mary_005d1ab8)[iVar10 % 0x10b3];  // [C9] PTR_s_* global is declared undefined * (ois_globals.hpp:520), elements are char*
     pcVar14 = pcVar20;
     do {
       cVar1 = *pcVar14;
@@ -220,9 +220,9 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
   if (0xf < (*(uint *)((char *)&this->cardholderName + 0x14))) {
     pwVar11 = *(word **)pwVar13;
   }
-  pPVar12 = (PassengerInstance *)((char *)&this->namePrefix);
+  pPVar12 = (char *)&this->namePrefix;
   if (0xf < (*(uint *)((char *)&this->namePrefix + 0x14))) {
-    pPVar12 = (*(PassengerInstance **)&this->namePrefix);
+    pPVar12 = *(char **)&this->namePrefix;
   }
   pwVar11 = (word *)strUsingArgs((char *)local_3c,"%s %s",pPVar12,pwVar11);
   if ((word *)&this->displayName != pwVar11) {
@@ -255,9 +255,9 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
   if (0xf < (*(uint *)((char *)&this->cardholderName + 0x14))) {
     pwVar13 = *(word **)pwVar13;
   }
-  pPVar12 = (PassengerInstance *)((char *)&this->namePrefix);
+  pPVar12 = (char *)&this->namePrefix;
   if (0xf < (*(uint *)((char *)&this->namePrefix + 0x14))) {
-    pPVar12 = *(PassengerInstance **)pPVar12;
+    pPVar12 = *(char **)pPVar12;
   }
   pwVar13 = (word *)strUsingArgs((char *)local_3c,"%c. %s",(int)(char)*pPVar12,pwVar13);
   if ((word *)&this->shortName != pwVar13) {

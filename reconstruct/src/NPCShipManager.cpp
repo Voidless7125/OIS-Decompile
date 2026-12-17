@@ -92,7 +92,7 @@ void NPCShipManager::generateNewFreighter(int param_1)
   this_00 = GameLogic::generateShip(*(std::string *)(&local_a0), *(std::string *)(abStack_b8), *(std::string *)(abStack_d0), 0, 0, *(std::string *)(abStack_e8));
   this_01 = (ShipBehaviour *)operator_new(0x164);
   // [seh] local_8._0_1_ = 7;
-  iVar3 = new ((void *)(this_01)) ShipBehaviour(this_00, 1);
+  iVar3 = (int)new ((void *)(this_01)) ShipBehaviour(this_00, CraftPurpose{1});  // [enum] PDB ??0ShipBehaviour@@QAE@PAVShip@@W4CraftPurpose@ECraftPurpose@@@Z (ois_fwd.hpp:366 placeholder -> aggregate init); (int) cast as in Ship.cpp:808 for the int receiver
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   *(int *)((char *)this_00 + 0x44) = iVar3;
   *(undefined4 *)(iVar3 + 0x74) = 3;
@@ -410,7 +410,7 @@ void NPCShipManager::generateNewPoliceVessel(int param_1)
   }
   this_00 = (Sector *)0x0;
 LAB_004a9eef:
-  pNVar4 = (this_00)->getRandomNavPoint(0);
+  pNVar4 = (this_00)->getRandomNavPoint(MeshCategory{0});  // [enum] PDB ?getRandomNavPoint@Sector@@QAEPAVNavPoint@@W4MeshCategory@EMeshCategory@@@Z (Sector.hpp:87; ois_fwd.hpp:390)
   if (pNVar4 != (NavPoint *)0x0) {
     local_98 = local_98 & 0xffffff00;
     ghidra::str::assign((std::string *)&local_98,"stock",5);
@@ -426,7 +426,7 @@ LAB_004a9eef:
     this_01 = GameLogic::generateShip(*(std::string *)(&local_98), *(std::string *)(abStack_b0), *(std::string *)(abStack_c8), 0, 0, *(std::string *)(abStack_e0));
     this_02 = (ShipBehaviour *)operator_new(0x164);
     // [seh] local_8._0_1_ = 7;
-    iVar5 = new ((void *)(this_02)) ShipBehaviour(this_01, 7);
+    iVar5 = (int)new ((void *)(this_02)) ShipBehaviour(this_01, CraftPurpose{7});  // [enum] PDB ??0ShipBehaviour@@QAE@PAVShip@@W4CraftPurpose@ECraftPurpose@@@Z
     // [seh] local_8._0_1_ = 2;
     *(int *)((char *)this_01 + 0x44) = iVar5;
     *(undefined4 *)(iVar5 + 0x74) = 3;
@@ -612,7 +612,7 @@ LAB_004aa25f:
     pSVar8 = GameLogic::generateShip(*(std::string *)(&local_98), *(std::string *)(abStack_b0), *(std::string *)(abStack_c8), 0, 0, *(std::string *)(abStack_e0));
     this_00 = (ShipBehaviour *)operator_new(0x164);
     // [seh] local_8._0_1_ = 9;
-    iVar6 = new ((void *)(this_00)) ShipBehaviour(pSVar8, 8);
+    iVar6 = (int)new ((void *)(this_00)) ShipBehaviour(pSVar8, CraftPurpose{8});  // [enum] PDB ??0ShipBehaviour@@QAE@PAVShip@@W4CraftPurpose@ECraftPurpose@@@Z
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     *(int *)((char *)pSVar8 + 0x44) = iVar6;
     *(undefined4 *)(iVar6 + 0x74) = 3;
@@ -812,7 +812,7 @@ LAB_004aa811:
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
       pSVar3 = GameLogic::generateShip(*(std::string *)(abStack_b8), *(std::string *)(abStack_d0), *(std::string *)(abStack_e8), 0, 0, *(std::string *)(abStack_100));
       uStack_b0 = 0x4aa893;
-      (pSVar3)->initialiseBehaviour(2, 4, 3);
+      (pSVar3)->initialiseBehaviour(CraftPurpose{2}, 4, 3);  // [enum] PDB ?initialiseBehaviour@Ship@@QAEXW4CraftPurpose@ECraftPurpose@@HH@Z (Ship.hpp:235)
       *(undefined4 *)((char *)pSVar3 + 100) = 3;
       *(double *)((char *)pSVar3 + 0x28) = (double)*(float *)((char *)pNVar2 + 8);
       *(double *)((char *)pSVar3 + 0x30) = (double)*(float *)((char *)pNVar2 + 0xc);
@@ -996,7 +996,7 @@ LAB_004aaad7:
   ghidra::str::ctor(abStack_a0,(std::string *)((char *)param_1 + 4));
   // [seh] local_8 = 0xffffffff;
   this_00 = GameLogic::generateShip(std::string(), *(std::string *)(abStack_70), *(std::string *)(abStack_88), 0, 0, *(std::string *)(abStack_a0));
-  (this_00)->initialiseBehaviour(2, 3, 3);
+  (this_00)->initialiseBehaviour(CraftPurpose{2}, 3, 3);  // [enum] PDB ?initialiseBehaviour@Ship@@QAEXW4CraftPurpose@ECraftPurpose@@HH@Z (Ship.hpp:235)
   if (this_00 == (Ship *)0x0) {
     uStack_54 = 0x4aad50;
     debugPrint("ERROR","Unable to create bounty: %s, %s");
@@ -1682,7 +1682,8 @@ void NPCShipManager::runSectorLogic(int param_1)
         if (*(int *)(*(int *)(iVar19 + 0x4c) + 0x18) == **(int **)((char *)pGVar15 + 0xd8)) {
           uStack_a0 = 0x4ab987;
           ghidra::str::ctor(abStack_98,(std::string *)(iVar19 + 0x34));
-          pSVar6 = (*(Sector **)((char *)g_gameData + 0xd8))->getShip();
+          // [shared-req R4] Sector.hpp:75 declares the string overload as getShip(char *), PDB is getShip(std::string) by value; the std::string constructed above (abStack_98, ctor at 0x4ab982) is the argument (call 0x4ab993 this=ecx, std::string at [esp])
+          pSVar6 = (*(Sector **)((char *)g_gameData + 0xd8))->getShip((char *)abStack_98);
           pGVar15 = g_gameData;
           if (pSVar6 == (Ship *)0x0) {
             debugPrint("WORLD","Spawning a bounty here.");
@@ -1932,7 +1933,8 @@ LAB_004abec8:
   }
   else {
     local_24 = (float)*(double *)(*(int *)(iVar8 + 0x6c) + 0x28);
-    local_20 = (NavPoint *)(float)*(double *)(*(int *)(iVar8 + 0x6c) + 0x30);
+    *(float *)&local_20 = (float)*(double *)(*(int *)(iVar8 + 0x6c) + 0x30);  // [float-ptr] Vec2.y float stored in the local_20 slot (disasm 0x4abe3d-0x4abe4f movss [ebp-0x1c]); Ghidra typed the slot NavPoint*
+    // local_24/local_20 form the Vec2 at [ebp-0x20] read by getDistanceSq at 0x4abe5f
     // [seh] local_8 = 1;
     local_28 = (NavPoint *)&DAT_00000001;
     fVar17 = ((Vec2 *)&local_24)->getDistanceSq(*(Vec2 *)(*(int *)(iVar8 + 0x34) + 8));

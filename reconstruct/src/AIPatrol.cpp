@@ -42,10 +42,10 @@ void AIPatrol::doneAtLocation()
     iVar1 = *(int *)((char *)this_ + 0x24);
     iVar3 = *(int *)(iVar1 + 0x44);
     local_48 = 0x4fd989;
-    bVar2 = ghidra::lib::_Traits_equal_t
-                      // [cookie] ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
+    bVar2 = ghidra::lib::_Traits_equal___x28_x29
+                      ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);  // [m3] args were inside the // [cookie] comment; return any_value -> bool (wt-6 NameManager convention)
     if (bVar2) {
-      pNVar5 = (*(Sector **)(iVar1 + 0x24))->getRandomNavPoint(0);
+      pNVar5 = (*(Sector **)(iVar1 + 0x24))->getRandomNavPoint(MeshCategory{0});  // [enum] PDB ?getRandomNavPoint@Sector@@QAEPAVNavPoint@@W4MeshCategory@EMeshCategory@@@Z
       if (pNVar5 == (NavPoint *)0x0) {
         // [seh] ExceptionList = local_10;
         return;
@@ -53,7 +53,7 @@ void AIPatrol::doneAtLocation()
       local_2c = (float)*(double *)(*(int *)((char *)this_ + 0x24) + 0x28);
       local_28 = (float)*(double *)(*(int *)((char *)this_ + 0x24) + 0x30);
       // [seh] local_8 = 1;
-      local_1c = (AIPatrol *)cocos2d::Vec2::getDistanceSq((Vec2 *)&local_2c,(Vec2 *)((char *)pNVar5 + 8));
+      *(float *)&local_1c = ((Vec2 *)&local_2c)->getDistanceSq(*(Vec2 *)((char *)pNVar5 + 8));  // [float-slot] Vec2::getDistanceSq is a const member (this=local_2c); Ghidra stored the float in the local_1c slot
       local_14 = (float)(0x5f3759df - ((uint)local_1c >> 1));
       local_4c = 0;
       local_48 = 0xf;
@@ -61,12 +61,14 @@ void AIPatrol::doneAtLocation()
                 ((std::string *)&stack0xffffffa4,
                  "Travelling around the map on military patrol. Distance to my selected waypoint: %fGms"
                  ,0x55);
-      Ship::log();
+      Ship::log(*(std::string *)(&stack0xffffffa4));  // [arg] Ship::log(std::string,...) (Ship.hpp:236); Ghidra dropped the prepared string arg
       // [seh] local_8 = 0xffffffff;
     }
     else {
       ghidra::str::ctor(local_54,(std::string *)(iVar3 + 0x14));
-      pNVar5 = (*(Sector **)(*(int *)((char *)this_ + 0x24) + 0x24))->getNavPointNearZoneSet();
+      // [shared-req R6] Sector.hpp:83 declares getNavPointNearZoneSet(char*); PDB ?getNavPointNearZoneSet@Sector@@QAEPAVNavPoint@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@Z = (std::string, float)
+      // disasm 0x4fd990-0x4fd9a9: string copy of esi (zone name) pushed, float xmm2 = [0x6316fc] = 20.0f
+      pNVar5 = ((*(Sector **)(*(int *)((char *)this_ + 0x24) + 0x24))->*(NavPoint *(Sector::*)(std::string, float))&Sector::getNavPointNearZoneSet)(*(std::string *)(local_54), 20.0f);
       if (pNVar5 == (NavPoint *)0x0) {
         // [seh] ExceptionList = local_10;
         return;
@@ -74,7 +76,7 @@ void AIPatrol::doneAtLocation()
       local_54[0] = (std::string)0x0;
       ghidra::str::assign
                 (local_54,"Preparing to head to a new waypoint near our patrol zone.",0x39);
-      Ship::log();
+      Ship::log(*(std::string *)(local_54));  // [arg] dropped prepared string (Ship.hpp:236)
     }
   }
   else {
@@ -222,10 +224,10 @@ void AIPatrol::runLogic(float param_1)
             local_18 = (Zone *)(0x5f3759df - (int)this_00);
             // [seh] local_8 = 0xffffffff;
             uVar11 = ZEXT48(local_1c);
-            puVar12 = (undefined1 *)
-                      ((1.5 - local_20 * 0.5 * (float)local_18 * (float)local_18) * (float)local_18
-                      * local_20);
-            if (((float)local_1c == -1.0) || (pZVar10 = local_14, (float)puVar12 < (float)local_1c))
+            *(float *)&puVar12 = (float)
+                      ((1.5 - local_20 * 0.5 * (*(float *)&local_18) * (*(float *)&local_18)) * (*(float *)&local_18)
+                      * local_20);  // [float-slot] local_18 is a float in a Zone* slot (0x5f3759df rsqrt y); float result stored in the puVar12 slot
+            if (((*(float *)&local_1c) == -1.0) || (pZVar10 = local_14, (*(float *)&puVar12) < (*(float *)&local_1c)))  // [float-slot]
             {
               uVar11 = ZEXT48(puVar12);
               local_14 = pZVar3;
@@ -239,7 +241,7 @@ void AIPatrol::runLogic(float param_1)
       puVar8 = puVar8 + 1;
     } while (puVar8 != local_24);
   }
-  if ((pZVar10 != this->zone) || (this->field_0x38 != (float)puVar12)) {
+  if ((pZVar10 != this->zone) || (this->field_0x38 != (*(float *)&puVar12))) {  // [float-slot]
     (*(undefined1 **)&this->field_0x38) = puVar12;
     this->zone = pZVar10;
   }
@@ -261,9 +263,9 @@ void AIPatrol::runLogic(float param_1)
     local_30 = 0.0;
     local_2c = 0.0;
     // [seh] local_8 = 1;
-    local_24 = (undefined4 *)((Vec2 *)(iVar7 + 0x118))->getDistance(*(Vec2 *)&local_30);
+    *(float *)&local_24 = ((Vec2 *)(iVar7 + 0x118))->getDistance(*(Vec2 *)&local_30);  // [float-slot]
     // [seh] local_8 = 0xffffffff;
-    if ((0.0 < (float)local_24) && (*(int *)(*(Ship **)((char *)this + 0x24) + 0xd4) != 1)) {
+    if ((0.0 < (*(float *)&local_24)) && (*(int *)(*(Ship **)((char *)this + 0x24) + 0xd4) != 1)) {  // [float-slot]
       (*(Ship **)((char *)this + 0x24))->allStop();
     }
   }
@@ -273,12 +275,12 @@ void AIPatrol::runLogic(float param_1)
     local_30 = (float)*(double *)(iVar7 + 0x28);
     local_2c = (float)*(double *)(iVar7 + 0x30);
     // [seh] local_8 = 2;
-    local_24 = (undefined4 *)((Vec2 *)(iVar1 + 8))->getDistanceSq(*(Vec2 *)&local_30);
-    local_18 = (Zone *)(0x5f3759df - ((uint)local_24 >> 1));
+    *(float *)&local_24 = ((Vec2 *)(iVar1 + 8))->getDistanceSq(*(Vec2 *)&local_30);  // [float-slot]
+    local_18 = (Zone *)(0x5f3759df - ((*(uint *)&local_24) >> 1));  // [float-slot] rsqrt bit idiom
     // [seh] local_8 = 0xffffffff;
     iVar7 = *(int *)((char *)this + 0x24);
-    fVar13 = (1.5 - (float)local_24 * 0.5 * (float)local_18 * (float)local_18) * (float)local_18 *
-             (float)local_24;
+    fVar13 = (1.5 - (*(float *)&local_24) * 0.5 * (*(float *)&local_18) * (*(float *)&local_18)) * (*(float *)&local_18) *
+             (*(float *)&local_24);  // [float-slot]
     if (*(int *)(iVar7 + 0xd4) == 1) {
       iVar1 = *(int *)(iVar7 + 0x1c4);
       iVar7 = *(int *)(iVar7 + 0x1c8) - iVar1 >> 5;
@@ -305,7 +307,7 @@ void AIPatrol::runLogic(float param_1)
             this_01 = *(Ship **)((char *)this + 0x24);
           }
           local_28 = (float)*(double *)((char *)this_01 + 0x28);
-          local_24 = (undefined4 *)(float)*(double *)((char *)this_01 + 0x30);
+          *(float *)&local_24 = (float)*(double *)((char *)this_01 + 0x30);  // [float-slot]
           this->field_0x40 = local_28;
           (*(undefined4 **)&this->field_0x44) = local_24;
           iVar7 = *(int *)(*(int *)((char *)this_01 + 0x44) + 0x34);
@@ -323,7 +325,7 @@ void AIPatrol::runLogic(float param_1)
   }
   if ((*(int *)&this->sensorData) != 0) {
     if (*(float *)((*(int *)&this->sensorData) + 0x40) <= 0.5) {
-      runZoneBreachLogic(this,(float)pcVar5);
+      runZoneBreachLogic(param_1);  // [m3] member call (this implicit); float arg = param_1
       // [seh] ExceptionList = local_10;
       return;
     }
@@ -493,7 +495,7 @@ LAB_004fe2d8:
       fVar7 = ((Vec2 *)&local_24)->getDistanceSq(*(Vec2 *)&local_1c);
       local_14 = (undefined1 *)(0x5f3759df - ((uint)fVar7 >> 1));
       // [seh] local_8 = 0xffffffff;
-      if ((1.5 - fVar7 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 * fVar7 <= 100.0
+      if ((1.5 - fVar7 * 0.5 * (*(float *)&local_14) * (*(float *)&local_14)) * (*(float *)&local_14) * fVar7 <= 100.0  // [float-slot] local_14 is the rsqrt float in an undefined1* slot
          ) {
         local_64[0] = (std::string)0x0;
         ghidra::str::assign
@@ -624,8 +626,8 @@ void AIPatrol::vesselHackedMe(Ship * param_1)
   // [seh] ExceptionList = &local_10;
   if ((*(int *)&this->zone) != 0) {
     uStack_28 = 0x4fe638;
-    bVar1 = ghidra::lib::_Traits_equal_t
-                      // [cookie] ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_ESI);
+    bVar1 = ghidra::lib::_Traits_equal___x28_x29
+                      ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_ESI);  // [m3] args were inside the // [cookie] comment
     if (!bVar1) {
       uStack_28 = 0x4fe64e;
       debugPrint("GAME","Hacked a vessel patrolling a zone, setting a flag.");

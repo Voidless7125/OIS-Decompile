@@ -15,8 +15,8 @@ void Screen_ContractTerminal::configure()
   int iVar3;
   undefined4 uVar4;
   allocator<Command> *paVar5;
-  Command *pCVar6;
-  Command *pCVar7;
+  float pCVar6;  // [m3] float coords for the TextField vtable call below (disasm 0x53eed8-0x53eef9: cvtdq2ps + two float args); Ghidra typed them Command*
+  float pCVar7;
   std::string abStack_24c [16];
   undefined4 uStack_23c;
   undefined4 uStack_238;
@@ -64,8 +64,8 @@ void Screen_ContractTerminal::configure()
   // [seh] local_8._0_1_ = 2;
   (**(code **)(*(*(int **)&this->textField) + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  pCVar6 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
-  pCVar7 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
+  pCVar6 = (float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
+  pCVar7 = (float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
   (**(code **)(*(*(int **)&this->textField) + 0x48))();
   ((*(Ref **)&this->textField))->retain();
   iVar3 = (**(code **)(*(*(int **)&this->textField) + 0xb0))();
@@ -305,7 +305,7 @@ void Screen_ContractTerminal::cmd_Cargo(char param_1)
   nothrow_t *pnVar5;
   int iVar6;
   CargoHold *pCVar7;
-  GoodContainmentOption GVar8;
+  int GVar8;  // [m3] loop index 1..2 over GoodContainmentOption values; placeholder struct has no arithmetic/casts (ois_fwd.hpp:379)
   void *local_44 [4];
   undefined4 local_34;
   uint local_30;
@@ -359,7 +359,7 @@ void Screen_ContractTerminal::cmd_Cargo(char param_1)
           }
           else {
             ((GameData *)this_00)->getGood(*(int *)(iVar1 + 4));
-            pTVar3 = (TextEngine *)(this_00)->describePod((int)local_2c, SUB41(iVar6,0));
+            pTVar3 = (TextEngine *)(this_00->*(std::string *(CargoHold::*)(int, bool))&CargoHold::describePod)((int)local_2c, SUB41(iVar6,0));  // [shared-req R3] CargoHold.hpp:21 declares describePod void; PDB returns std::string by value (sret) -> local member-fn-pointer cast
             // [seh] local_8._0_1_ = 1;
             if (0xf < *(uint *)((char *)pTVar3 + 0x14)) {
               pTVar3 = *(TextEngine **)pTVar3;
@@ -396,15 +396,15 @@ LAB_0053f89a:
     (this->textEngine)->addBlankLine();
     GVar8 = 1;
     do {
-      (this_00)->amountHeld(GVar8);
-      iVar6 = (this_00)->amountCanHold(GVar8);
+      (this_00)->amountHeld(*(GoodContainmentOption *)&GVar8);  // enum overload (CargoHold.hpp:37; PDB ?amountHeld@CargoHold@@QAEHW4GoodContainmentOption@EGoodContainmentOption@@@Z)
+      iVar6 = (this_00)->amountCanHold(*(GoodContainmentOption *)&GVar8);  // enum overload (CargoHold.hpp:34; PDB ?amountCanHold@CargoHold@@QAEHW4GoodContainmentOption@...@Z)
       pTVar3 = (TextEngine *)0x25;
       if (iVar6 == 0) {
         pTVar3 = (TextEngine *)0x38;
       }
       (pTVar3)->addLinef((*(char **)&this->textEngine));
       GVar8 = GVar8 + 1;
-    } while ((int)GVar8 < 3);
+    } while (GVar8 < 3);
   }
   else {
     ghidra::str::assign
@@ -1308,7 +1308,7 @@ void Screen_ContractTerminal::cmd_Take(bool hg_pdb_p0, std::vector<std::string> 
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((char)param_1 == '\0') {
+  if ((char)(int)param_1 == '\0') {  // [m3] Ghidra pointer->char truncation cast; keep low byte via int
     iVar2 = param_4 - (int)param_3 >> 0x1f;
     if ((param_4 - (int)param_3) / 0x18 + iVar2 == iVar2) {
       uStack_3c = 0x540b78;

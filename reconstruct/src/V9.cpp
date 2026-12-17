@@ -62,7 +62,7 @@ void V9::loadFogOfWarState(_iobuf * param_1)
       memset(pvVar5,0,0x300);
       // [seh] local_8 = 0;
       _eh_vector_constructor_iterator_
-                (pvVar5,0xc,0x40,std::vector<>::ghidra::vector,std::vector<>::~ghidra::vector);
+                (pvVar5,0xc,0x40,&ghidra::lib::vector__vector<ghidra::vector *>,&ghidra::lib::vector___x7evector<ghidra::vector *>);  // [stub] std::vector<>::ghidra::vector/~vector lowered name -> ghidra::lib stubs (wt-4/wt-7 convention)
       // [seh] local_8 = 0xffffffff;
       local_20 = 0;
       do {
@@ -205,7 +205,7 @@ void V9::loadEmails(_iobuf * param_1)
       pAVar7 = (AnimationFrames *)new ((void *)(local_58)) EmailInstance();
       local_68 = pAVar7;
       fread(pAVar7,4,1,in_ECX);
-      local_58 = (EmailInstance *)SaveHandler::readLengthString(p_Var5);
+      local_58 = (EmailInstance *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var5);  // [shared-req R2] readLengthString returns std::string by value per PDB, declared void in SaveHandler.hpp:18
       if ((word *)(pAVar7 + 4) != (word *)local_58) {
         // [mislabelled-dtor] word::~word((word *)(pAVar7 + 4));
         uVar2 = *(undefined4 *)((char *)local_58 + 4);
@@ -230,7 +230,7 @@ void V9::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar11,pnVar12);
       }
-      local_58 = (EmailInstance *)SaveHandler::readLengthString(p_Var5);
+      local_58 = (EmailInstance *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var5);
       if ((word *)(pAVar7 + 0x68) != (word *)local_58) {
         // [mislabelled-dtor] word::~word((word *)(pAVar7 + 0x68));
         uVar2 = *(undefined4 *)((char *)local_58 + 4);
@@ -255,7 +255,7 @@ void V9::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar11,pnVar12);
       }
-      local_58 = (EmailInstance *)SaveHandler::readLengthString(p_Var5);
+      local_58 = (EmailInstance *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var5);
       if ((word *)(pAVar7 + 0x1c) != (word *)local_58) {
         // [mislabelled-dtor] word::~word((word *)(pAVar7 + 0x1c));
         uVar2 = *(undefined4 *)((char *)local_58 + 4);
@@ -288,7 +288,7 @@ void V9::loadEmails(_iobuf * param_1)
         ghidra::str::assign
                   ((std::string *)(pAVar7 + 0x4c),(char *)pbVar13,*(uint *)(pAVar7 + 0x2c));
       }
-      local_58 = (EmailInstance *)SaveHandler::readLengthString(p_Var5);
+      local_58 = (EmailInstance *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var5);
       if ((word *)(pAVar7 + 0x34) != (word *)local_58) {
         // [mislabelled-dtor] word::~word((word *)(pAVar7 + 0x34));
         uVar2 = *(undefined4 *)((char *)local_58 + 4);
@@ -313,7 +313,7 @@ void V9::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar11,pnVar12);
       }
-      local_58 = (EmailInstance *)SaveHandler::readLengthString(p_Var5);
+      local_58 = (EmailInstance *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var5);
       if ((word *)(pAVar7 + 0x80) != (word *)local_58) {
         // [mislabelled-dtor] word::~word((word *)(pAVar7 + 0x80));
         uVar2 = *(undefined4 *)((char *)local_58 + 4);
@@ -388,7 +388,7 @@ void V9::loadEmails(_iobuf * param_1)
       pAVar7 = (AnimationFrames *)new ((void *)(local_58)) EmailInstance();
       local_64 = pAVar7;
       fread(pAVar7,4,1,in_ECX);
-      local_58 = (EmailInstance *)SaveHandler::readLengthString(p_Var5);
+      local_58 = (EmailInstance *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var5);
       if ((word *)(pAVar7 + 4) != (word *)local_58) {
         // [mislabelled-dtor] word::~word((word *)(pAVar7 + 4));
         uVar2 = *(undefined4 *)((char *)local_58 + 4);
@@ -413,7 +413,7 @@ void V9::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar11,pnVar12);
       }
-      local_58 = (EmailInstance *)SaveHandler::readLengthString(p_Var5);
+      local_58 = (EmailInstance *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var5);
       if ((word *)(pAVar7 + 0x68) != (word *)local_58) {
         // [mislabelled-dtor] word::~word((word *)(pAVar7 + 0x68));
         uVar2 = *(undefined4 *)((char *)local_58 + 4);
@@ -438,7 +438,7 @@ void V9::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar11,pnVar12);
       }
-      local_58 = (EmailInstance *)SaveHandler::readLengthString(p_Var5);
+      local_58 = (EmailInstance *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var5);
       if ((word *)(pAVar7 + 0x1c) != (word *)local_58) {
         // [mislabelled-dtor] word::~word((word *)(pAVar7 + 0x1c));
         uVar2 = *(undefined4 *)((char *)local_58 + 4);
@@ -471,7 +471,7 @@ void V9::loadEmails(_iobuf * param_1)
         ghidra::str::assign
                   ((std::string *)(pAVar7 + 0x4c),(char *)pbVar13,*(uint *)(pAVar7 + 0x2c));
       }
-      local_58 = (EmailInstance *)SaveHandler::readLengthString(p_Var5);
+      local_58 = (EmailInstance *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var5);
       if ((word *)(pAVar7 + 0x34) != (word *)local_58) {
         // [mislabelled-dtor] word::~word((word *)(pAVar7 + 0x34));
         uVar2 = *(undefined4 *)((char *)local_58 + 4);
@@ -496,7 +496,7 @@ void V9::loadEmails(_iobuf * param_1)
         }
         operator_delete(pvVar11,pnVar12);
       }
-      local_58 = (EmailInstance *)SaveHandler::readLengthString(p_Var5);
+      local_58 = (EmailInstance *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var5);
       if ((word *)(pAVar7 + 0x80) != (word *)local_58) {
         // [mislabelled-dtor] word::~word((word *)(pAVar7 + 0x80));
         uVar2 = *(undefined4 *)((char *)local_58 + 4);
@@ -1016,7 +1016,7 @@ void V9::loadSpaceStationStates(_iobuf * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+      pwVar4 = (word *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var3);
       if ((word *)&local_3c != pwVar4) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
         local_3c = *(void **)pwVar4;
@@ -1397,15 +1397,15 @@ LAB_004c75f9:
           pvVar7 = local_2c[0];
         }
         iVar18 = 0;
-        iVar17 = (int)(local_84 + local_1c) - (int)pvVar7;
-        if (local_84 + local_1c < pvVar7) {
+        iVar17 = (int)((char *)local_84 + local_1c) - (int)pvVar7;  // [m3] char* byte offset, not ghidra::vector* (12-byte) scaling
+        if ((char *)local_84 + local_1c < (char *)pvVar7) {
           iVar17 = 0;
         }
         local_7c = pvVar7;
         if (iVar17 != 0) {
           do {
-            iVar10 = tolower((int)(char)pvVar7[iVar18]);
-            local_84[iVar18] = SUB41(iVar10,0);
+            iVar10 = tolower((int)(char)((char *)pvVar7)[iVar18]);  // [m3] pvVar7/local_84 are char* (Ghidra vector<>* placeholder; V9.c:1394-1402 indexes bytes)
+            ((char *)local_84)[iVar18] = SUB41(iVar10,0);
             iVar18 = iVar18 + 1;
             this_00 = local_80;
           } while (iVar18 != iVar17);
@@ -1429,7 +1429,7 @@ LAB_004c75f9:
           ghidra::Singleton<void>::instance = (FlagManager *)local_78;
           *(undefined4 *)(local_78 + 0x24) = 0;
           *(undefined4 *)(local_78 + 0x28) = 0xf;
-          local_78[0x14] = (ghidra::vector)0x0;
+          local_78[0x14] = ghidra::vector{};  // [m3] Ghidra (vector<>)0x0 -> value-initialised placeholder
         }
         // [seh] local_8._0_1_ = 8;
         ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xffffff20), true);
@@ -1467,7 +1467,7 @@ LAB_004c79a7:
           ((Weapon *)local_78)->~Weapon();
           operator_delete(local_78,(nothrow_t *)0x428);
         }
-        local_8c->_ptr = 0;
+        *(undefined4 *)(char *)local_8c = 0;  // [iobuf] MSVC _iobuf._ptr at offset 0; glibc _IO_FILE has no _ptr (wt-4 V8 convention)
         local_8c = (FILE *)((int)local_8c + 4);
         local_7c = local_7c + -1;
       } while (local_7c != (ghidra::vector *)0x0);
