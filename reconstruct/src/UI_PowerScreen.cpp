@@ -33,27 +33,27 @@ UI_PowerScreen::~UI_PowerScreen()
   if (((*(int *)&this->moduleRenderDataEnd) - (int)pMVar3) / 0x38 + iVar5 != iVar5) {
     iVar5 = 0;
     do {
-      if (*(UIRectangle **)(pMVar3 + iVar5) != (UIRectangle *)0x0) {
-        (*(UIRectangle **)(pMVar3 + iVar5))->cleanupAll();
+      if (*(UIRectangle **)((char *)pMVar3 + iVar5) != (UIRectangle *)0x0) {
+        (*(UIRectangle **)((char *)pMVar3 + iVar5))->cleanupAll();
         pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar3 + iVar5 + 4) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar3 + iVar5 + 4) + 0x138))(1);
+      if (*(int **)((char *)pMVar3 + iVar5 + 4) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar3 + iVar5 + 4) + 0x138))(1);
         *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar5) = 0;
         pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar3 + iVar5 + 0x20) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar3 + iVar5 + 0x20) + 0x138))(1);
+      if (*(int **)((char *)pMVar3 + iVar5 + 0x20) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar3 + iVar5 + 0x20) + 0x138))(1);
         *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x20 + iVar5) = 0;
         pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar3 + iVar5 + 0x2c) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar3 + iVar5 + 0x2c) + 0x138))(1);
+      if (*(int **)((char *)pMVar3 + iVar5 + 0x2c) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar3 + iVar5 + 0x2c) + 0x138))(1);
         *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x2c + iVar5) = 0;
         pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar3 + iVar5 + 0x30) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar3 + iVar5 + 0x30) + 0x138))(1);
+      if (*(int **)((char *)pMVar3 + iVar5 + 0x30) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar3 + iVar5 + 0x30) + 0x138))(1);
         *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar5) = 0;
       }
       pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
@@ -105,27 +105,27 @@ void UI_PowerScreen::cleanupRender()
   if (((*(int *)&this->moduleRenderDataEnd) - (int)pMVar1) / 0x38 + iVar2 != iVar2) {
     iVar2 = 0;
     do {
-      if (*(UIRectangle **)(pMVar1 + iVar2) != (UIRectangle *)0x0) {
-        (*(UIRectangle **)(pMVar1 + iVar2))->cleanupAll();
+      if (*(UIRectangle **)((char *)pMVar1 + iVar2) != (UIRectangle *)0x0) {
+        (*(UIRectangle **)((char *)pMVar1 + iVar2))->cleanupAll();
         pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar1 + iVar2 + 4) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar1 + iVar2 + 4) + 0x138))(1);
+      if (*(int **)((char *)pMVar1 + iVar2 + 4) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar1 + iVar2 + 4) + 0x138))(1);
         *(undefined4 *)(iVar2 + 4 + (*(int *)&this->moduleRenderDataBegin)) = 0;
         pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar1 + iVar2 + 0x20) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar1 + iVar2 + 0x20) + 0x138))(1);
+      if (*(int **)((char *)pMVar1 + iVar2 + 0x20) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar1 + iVar2 + 0x20) + 0x138))(1);
         *(undefined4 *)(iVar2 + 0x20 + (*(int *)&this->moduleRenderDataBegin)) = 0;
         pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar1 + iVar2 + 0x2c) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar1 + iVar2 + 0x2c) + 0x138))(1);
+      if (*(int **)((char *)pMVar1 + iVar2 + 0x2c) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar1 + iVar2 + 0x2c) + 0x138))(1);
         *(undefined4 *)(iVar2 + 0x2c + (*(int *)&this->moduleRenderDataBegin)) = 0;
         pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar1 + iVar2 + 0x30) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar1 + iVar2 + 0x30) + 0x138))(1);
+      if (*(int **)((char *)pMVar1 + iVar2 + 0x30) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar1 + iVar2 + 0x30) + 0x138))(1);
         *(undefined4 *)(iVar2 + 0x30 + (*(int *)&this->moduleRenderDataBegin)) = 0;
       }
       pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
@@ -768,7 +768,7 @@ LAB_00581960:
             if ((nothrow_t *)0xfff < pnVar12) {
               pbVar10 = *(std::string **)(local_38 + -4);
               pnVar12 = (nothrow_t *)(local_18 + 0x24);
-              if ((std::string *)0x1f < (std::string *)(local_38 + (-4 - (int)pbVar10)))
+              if ((std::string *)0x1f < (std::string *)((char *)local_38 + (-4 - (int)pbVar10)))
               goto LAB_00581af8;
             }
             operator_delete(pbVar10,pnVar12);
@@ -783,7 +783,7 @@ LAB_00581960:
         if ((nothrow_t *)0xfff < pnVar12) {
           pbVar10 = *(std::string **)(local_38 + -4);
           pnVar12 = (nothrow_t *)(local_18 + 0x24);
-          if ((std::string *)0x1f < (std::string *)(local_38 + (-4 - (int)pbVar10))) {
+          if ((std::string *)0x1f < (std::string *)((char *)local_38 + (-4 - (int)pbVar10))) {
 LAB_00581af8:
                     // WARNING: Subroutine does not return
             _invalid_parameter_noinfo_noreturn();
