@@ -10,11 +10,11 @@ void MultiplayerTabletManager::render(TabletScreenType param_1)
 {
   MultiplayerTabletManager *pMVar1;
   
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  pMVar1 = this + 0x24;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  if (0xf < *(uint *)((char *)this + 0x38)) {
-    pMVar1 = *(MultiplayerTabletManager **)((char *)this + 0x24);
+  this->lineCount = 0;
+  pMVar1 = (MultiplayerTabletManager *)((char *)&this->text);
+  (*(undefined4 *)((char *)&this->text + 0x10)) = 0;
+  if (0xf < (*(uint *)((char *)&this->text + 0x14))) {
+    pMVar1 = (*(MultiplayerTabletManager **)&this->text);
   }
   *(byte *)(pMVar1) = 0;
   if (param_1 == 4) {
@@ -26,8 +26,8 @@ void MultiplayerTabletManager::render(TabletScreenType param_1)
     return;
   }
   if (param_1 == 6) {
-    *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
-    ghidra::str::append((std::string *)((char *)this + 0x24),"chat",4);
+    this->lineCount = this->lineCount + 1;
+    ghidra::str::append((std::string *)&this->text,"chat",4);
   }
   return;
 }
@@ -87,7 +87,7 @@ void MultiplayerTabletManager::renderStatus()
   // [seh] ExceptionList = &local_10;
   iVar11 = *(int *)(*(int *)(g_gameData + 0xcc) + 0x388 +
                    *(int *)(*(int *)(g_gameData + 0xd0) + 100) * 4);
-  *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
+  this->lineCount = this->lineCount + 1;
   local_14 = pcVar4;
   pcVar5 = (char *)strUsingArgs((char *)local_44);
   // [seh] local_8 = 0;
@@ -95,7 +95,7 @@ void MultiplayerTabletManager::renderStatus()
   if (0xf < *(uint *)(pcVar5 + 0x14)) {
     pcVar10 = *(char **)pcVar5;
   }
-  ghidra::str::append((std::string *)((char *)this + 0x24),pcVar10,*(uint *)(pcVar5 + 0x10));
+  ghidra::str::append((std::string *)&this->text,pcVar10,*(uint *)(pcVar5 + 0x10));
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
   if (0xf < local_30) {
@@ -114,8 +114,8 @@ LAB_0043afdc:
     }
     operator_delete(pvVar8,pnVar9);
   }
-  *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
-  ghidra::str::append((std::string *)((char *)this + 0x24),"\n",1);
+  this->lineCount = this->lineCount + 1;
+  ghidra::str::append((std::string *)&this->text,"\n",1);
   local_70 = (char *)0x0;
   local_6c = 0;
   local_68 = 0;
@@ -129,7 +129,7 @@ LAB_0043afdc:
   pcVar10 = local_70;
   if (local_64 != 0) {
     do {
-      *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
+      this->lineCount = this->lineCount + 1;
       uVar12 = *(uint *)(pcVar10 + 0x10);
       if (uVar12 != 0) {
         uVar1 = *(uint *)(pcVar10 + 0x14);
@@ -155,7 +155,7 @@ LAB_0043afdc:
           if (0xf < local_18) {
             ppppcVar6 = (char ****)local_2c[0];
           }
-          ghidra::str::append((std::string *)((char *)this + 0x24),(char *)ppppcVar6,local_1c);
+          ghidra::str::append((std::string *)&this->text,(char *)ppppcVar6,local_1c);
           // [seh] local_8._0_1_ = 1;
           uVar2 = (undefined1)local_8;
           // [seh] local_8._0_1_ = 1;
@@ -176,23 +176,23 @@ LAB_0043afdc:
           if (0xf < uVar1) {
             pcVar5 = *(char **)pcVar10;
           }
-          ghidra::str::append((std::string *)((char *)this + 0x24),pcVar5,uVar12);
+          ghidra::str::append((std::string *)&this->text,pcVar5,uVar12);
         }
       }
-      ghidra::str::append((std::string *)((char *)this + 0x24),"\n",1);
+      ghidra::str::append((std::string *)&this->text,"\n",1);
       pcVar10 = pcVar10 + 0x18;
       local_60 = local_60 + 1;
     } while (local_60 < local_64);
   }
-  *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
-  ghidra::str::append((std::string *)((char *)this + 0x24),"\n",1);
-  *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
-  ghidra::str::append((std::string *)((char *)this + 0x24),"\n",1);
+  this->lineCount = this->lineCount + 1;
+  ghidra::str::append((std::string *)&this->text,"\n",1);
+  this->lineCount = this->lineCount + 1;
+  ghidra::str::append((std::string *)&this->text,"\n",1);
   if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 3) {
     bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar4,unaff_EDI);
-    *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
+    this->lineCount = this->lineCount + 1;
     if (bVar3) {
-      ghidra::str::append((std::string *)((char *)this + 0x24),"`3Goal: `%Combat\n",0x11);
+      ghidra::str::append((std::string *)&this->text,"`3Goal: `%Combat\n",0x11);
     }
     else {
       pcVar4 = (char *)strUsingArgs((char *)local_44);
@@ -201,7 +201,7 @@ LAB_0043afdc:
       if (0xf < *(uint *)(pcVar4 + 0x14)) {
         pcVar10 = *(char **)pcVar4;
       }
-      ghidra::str::append((std::string *)((char *)this + 0x24),pcVar10,*(uint *)(pcVar4 + 0x10));
+      ghidra::str::append((std::string *)&this->text,pcVar10,*(uint *)(pcVar4 + 0x10));
       // [seh] local_8._0_1_ = 1;
       if (0xf < local_30) {
         pnVar9 = (nothrow_t *)(local_30 + 1);
@@ -230,8 +230,8 @@ LAB_0043afdc:
     uVar12 = 0x17;
     pcVar10 = "`!Status: `$Incomplete\n";
   }
-  *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
-  ghidra::str::append((std::string *)((char *)this + 0x24),pcVar10,uVar12);
+  this->lineCount = this->lineCount + 1;
+  ghidra::str::append((std::string *)&this->text,pcVar10,uVar12);
   iVar11 = 0;
   if (*(int *)(*(int *)(g_gameData + 0xd0) + 100) == 1) {
     iVar11 = 2;
@@ -242,7 +242,7 @@ LAB_0043afdc:
   if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x316) != '\0') {
     if (iVar11 != 0) {
       if (0 < *(int *)(*(int *)(g_gameData + 0xcc) + 0x3b8 + iVar11 * 4)) {
-        *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
+        this->lineCount = this->lineCount + 1;
         uStack_9c = 0x43b2f7;
         pcVar4 = (char *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 4;
@@ -251,7 +251,7 @@ LAB_0043afdc:
           pcVar10 = *(char **)pcVar4;
         }
         ghidra::str::append
-                  ((std::string *)((char *)this + 0x24),pcVar10,*(uint *)(pcVar4 + 0x10));
+                  ((std::string *)&this->text,pcVar10,*(uint *)(pcVar4 + 0x10));
         // [seh] local_8._0_1_ = 1;
         if (0xf < local_18) {
           pnVar9 = (nothrow_t *)(local_18 + 1);
@@ -271,7 +271,7 @@ LAB_0043afdc:
         local_2c[0] = (char ***)((uint)local_2c[0] & 0xffffff00);
       }
       if (0 < *(int *)(*(int *)(g_gameData + 0xcc) + 0x394 + iVar11 * 4)) {
-        *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
+        this->lineCount = this->lineCount + 1;
         uStack_9c = 0x43b3b0;
         pcVar4 = (char *)strUsingArgs((char *)local_5c);
         // [seh] local_8._0_1_ = 5;
@@ -280,7 +280,7 @@ LAB_0043afdc:
           pcVar10 = *(char **)pcVar4;
         }
         ghidra::str::append
-                  ((std::string *)((char *)this + 0x24),pcVar10,*(uint *)(pcVar4 + 0x10));
+                  ((std::string *)&this->text,pcVar10,*(uint *)(pcVar4 + 0x10));
         // [seh] local_8._0_1_ = 1;
         if (0xf < local_48) {
           pnVar9 = (nothrow_t *)(local_48 + 1);
@@ -302,7 +302,7 @@ LAB_0043afdc:
     }
     if (0 < *(int *)(*(int *)(g_gameData + 0xcc) + 0x3b8 +
                     *(int *)(*(int *)(g_gameData + 0xd0) + 100) * 4)) {
-      *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
+      this->lineCount = this->lineCount + 1;
       uStack_9c = 0x43b47f;
       pcVar4 = (char *)strUsingArgs((char *)local_44);
       // [seh] local_8._0_1_ = 6;
@@ -310,7 +310,7 @@ LAB_0043afdc:
       if (0xf < *(uint *)(pcVar4 + 0x14)) {
         pcVar10 = *(char **)pcVar4;
       }
-      ghidra::str::append((std::string *)((char *)this + 0x24),pcVar10,*(uint *)(pcVar4 + 0x10));
+      ghidra::str::append((std::string *)&this->text,pcVar10,*(uint *)(pcVar4 + 0x10));
       // [seh] local_8._0_1_ = 1;
       if (0xf < local_30) {
         pnVar9 = (nothrow_t *)(local_30 + 1);
@@ -331,7 +331,7 @@ LAB_0043afdc:
     }
     if (0 < *(int *)(*(int *)(g_gameData + 0xcc) + 0x394 +
                     *(int *)(*(int *)(g_gameData + 0xd0) + 100) * 4)) {
-      *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
+      this->lineCount = this->lineCount + 1;
       uStack_9c = 0x43b545;
       pcVar4 = (char *)strUsingArgs((char *)local_5c);
       // [seh] local_8._0_1_ = 7;
@@ -339,7 +339,7 @@ LAB_0043afdc:
       if (0xf < *(uint *)(pcVar4 + 0x14)) {
         pcVar10 = *(char **)pcVar4;
       }
-      ghidra::str::append((std::string *)((char *)this + 0x24),pcVar10,*(uint *)(pcVar4 + 0x10));
+      ghidra::str::append((std::string *)&this->text,pcVar10,*(uint *)(pcVar4 + 0x10));
       // [seh] local_8._0_1_ = 1;
       if (0xf < local_48) {
         pnVar9 = (nothrow_t *)(local_48 + 1);
@@ -356,11 +356,11 @@ LAB_0043afdc:
       }
     }
   }
-  *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
-  ghidra::str::append((std::string *)((char *)this + 0x24),"\n",1);
-  *(int *)((char *)this + 0x10) = *(int *)((char *)this + 0x10) + 1;
+  this->lineCount = this->lineCount + 1;
+  ghidra::str::append((std::string *)&this->text,"\n",1);
+  this->lineCount = this->lineCount + 1;
   ghidra::str::append
-            ((std::string *)((char *)this + 0x24),"`![`3press `$tab`3 to close tablet`!]",0x25);
+            ((std::string *)&this->text,"`![`3press `$tab`3 to close tablet`!]",0x25);
   ghidra::lib::vector___Tidy((ghidra::vector *)&local_70);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
@@ -400,15 +400,15 @@ void MultiplayerTabletManager::renderScenario()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  ((char *)this)[0x14] = (byte)0x1;
+  this->scenarioFlag = (byte)0x1;
   local_34 = this;
   ghidra::lib::_Destroy_range___x28_x29((std::string *)this,local_14,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x1c) = *(undefined4 *)((char *)this + 0x18);
-  if (((char *)this)[0x14] != (byte)0x0) {
-    this_00 = (std::string *)((char *)this + 0x24);
-    *(undefined4 *)((char *)this + 0x34) = 0;
+  (*(undefined4 *)&this->linesEnd) = (*(undefined4 *)&this->linesBegin);
+  if (this->scenarioFlag != (byte)0x0) {
+    this_00 = (std::string *)&this->text;
+    (*(undefined4 *)((char *)&this->text + 0x10)) = 0;
     pbVar1 = this_00;
-    if (0xf < *(uint *)((char *)this + 0x38)) {
+    if (0xf < (*(uint *)((char *)&this->text + 0x14))) {
       pbVar1 = *(std::string **)this_00;
     }
     *pbVar1 = (std::string)0x0;
@@ -416,12 +416,12 @@ void MultiplayerTabletManager::renderScenario()
     local_3c = 0;
     local_38 = 0;
     // [seh] local_8 = 0;
-    local_30 = (*(int *)((char *)this + 0x1c) - *(int *)((char *)this + 0x18)) / 0x18;
-    iVar7 = local_30 - *(int *)((char *)this + 0xc);
+    local_30 = ((*(int *)&this->linesEnd) - (*(int *)&this->linesBegin)) / 0x18;
+    iVar7 = local_30 - this->startLine;
     if (iVar7 < local_30) {
       iVar8 = iVar7 * 0x18;
       do {
-        puVar2 = (undefined4 *)(*(int *)(local_34 + 0x18) + iVar8);
+        puVar2 = (undefined4 *)((*(int *)&local_34->linesBegin) + iVar8);
         if (0xf < (uint)puVar2[5]) {
           puVar2 = (undefined4 *)*puVar2;
         }

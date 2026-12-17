@@ -6,6 +6,33 @@
 
 class ButtonElement {
 public:
+// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/ButtonElement.c
+// (2 definitions, 30 receiver accesses -> 12 distinct offsets) and the allocations
+// `operator_new(0x3c)` followed by ButtonElement::ButtonElement in UI_Menu.c:1273/1277,
+// :1312/1317, :1341/1346, :1400/1404.
+//
+// sizeof(ButtonElement) == 0x3c (60); no base class, no vtable (render is a plain method).
+// The ctor zeroes every field (+4, byte +8, string +0xc, +0x24, +0x28, Size +0x2c,
+// byte +0x34; ButtonElement.c:22-30).  Under -m32 an MSVC std::string is 0x18 bytes, so
+// the member at +0x0c spans +0x0c..+0x24 (size +0x1c, cap +0x20; the dump's +0x18 byte
+// writes are the string buffer's first char).
+// .agent/check_buttonelement_layout.cpp asserts every offset; .agent/buttonelement_offsets.md
+// has the map.
+    int actionId;                              // +0x000  int button command id passed to the ctor; UI_Menu::triggerButton switches on it (-2 = special case) [ButtonElement.c:22; UI_Menu.c:698]
+    undefined1 pressed;                        // +0x004  byte depressed/pressed flag: selects the MenuButton_Depressed.png vs Undepressed texture in render, set by the menu hit test and tested in UI_Menu before triggerButton [ButtonElement.c:23, :90; UI_Menu.c:596]
+    undefined1 selected;                       // +0x005  byte selected flag: when non-zero render also creates the MenuButton_Selected.png sprite [ButtonElement.c:151]
+    undefined1 glyphFlag;                      // +0x006  byte glyph selector: render picks caption glyph char 0x25 ('%') when non-zero, else 0x37 ('7') / 0x38 ('8') [ButtonElement.c:203]
+    undefined1 customTexture;                  // +0x007  byte custom texture flag: when non-zero render builds the sprite texture path from the +0x0c string with strUsingArgs instead of the MenuButton_*.png defaults; also forces glyph 0x38 [ButtonElement.c:89, :114]
+    undefined1 flag;                           // +0x008  byte flag zeroed by the ctor; UI_Menu sets it to 1 on the scenario list buttons [ButtonElement.c:24; UI_Menu.c:1285]
+    char pad_0x009[3];                         // +0x009  padding before the std::string member (4-byte aligned at +0x0c)
+    std::string text;                          // +0x00c  std::string (MSVC 0x18: buffer, size +0x1c, cap +0x20) button label (or the texture path when customTexture is set); printed with the '`%c%s' caption format in render [ButtonElement.c:25]
+    float field0x24;                           // +0x024  float zeroed by the ctor; UI_Menu stores 6.0f (0x40c00000) on the scenario buttons; never read in this dump [ButtonElement.c:26; UI_Menu.c:1279, :1406]
+    float field0x28;                           // +0x028  float zeroed by the ctor; UI_Menu stores 19.0f (0x41980000) or the row y offset; read in render as the first argument of the UIText vtable+0xb0 call [ButtonElement.c:27, :206; UI_Menu.c:1280, :1407]
+    Vec2 size;                                 // +0x02c  cocos2d::Size (float width +0x2c, float height +0x30; same 2-float shape as Vec2) zeroed by the ctor, assigned in UI_Menu, used as Sprite content size (vtable+0xac) in render [ButtonElement.c:28; UI_Menu.c:1282]
+    undefined1 flag2;                          // +0x034  byte zeroed by the ctor, never read in this dump [ButtonElement.c:30]
+    char pad_0x035[7];                         // +0x035  tail padding to sizeof 0x3c
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     ButtonElement(undefined4 param_1, void * param_3);
     void render(int param_1, ghidra::vector * param_2, ghidra::vector * param_3, Node * param_4);
     ButtonElement() {}

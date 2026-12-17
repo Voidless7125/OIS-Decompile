@@ -6,6 +6,26 @@
 
 class ParticleEngine {
 public:
+// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/ParticleEngine.c
+// (2 definitions, 30 receiver accesses -> 3 distinct offsets) and the allocation
+// `operator_new(0x288)` with inline construction (Node::Node, ParticleEngine::vftable,
+// +0x278/+0x27c/+0x280 zeroed) in PresentationInterface.c:120-126; dtor
+// `operator_delete(this,(nothrow_t *)0x288)` (ParticleEngine.c:31).
+//
+// sizeof(ParticleEngine) == 0x288.  Derives from cocos2d::Node (0x278 bytes: Node::Node runs
+// first, dtor calls cocos2d::Node::~Node(this), ParticleEngine.c:29), kept as one pad
+// (flat-header convention: no C++ base class).  Own members are only the std::vector<Particle*>
+// triple at +0x278/+0x27c/+0x280; the Particle records themselves (stride 0x2a8, own fields
+// +0x278 Vec3 position, +0x290 Vec3, +0x29c sprite) are a different struct, not this class.
+// .agent/check_particleengine_layout.cpp asserts every offset; .agent/particleengine_offsets.md
+// has the map.
+    char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): Node::Node at PresentationInterface.c:122, vftable stored at :123; dtor calls cocos2d::Node::~Node(this) (ParticleEngine.c:29)
+    void * particleBegin;                      // +0x278  std::vector<Particle*> begin: dtor frees the buffer (operator_delete) and truncates to null; runlogic indexes particles by i*4 [ParticleEngine.c:13, :84]
+    void * particleEnd;                        // +0x27c  std::vector<Particle*> end pointer: count (end-begin)>>2; runlogic removes finished particles with a compacting loop + memmove and updates end [ParticleEngine.c:73, :85, :166]
+    void * particleCap;                        // +0x280  std::vector<Particle*> capacity pointer: dtor computes (cap-begin)&~3 as the allocated size [ParticleEngine.c:14, :21]
+    char pad_0x284[4];                         // +0x284  tail padding to sizeof 0x288 (operator_delete(this,0x288))
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void runlogic(float param_1);
     static undefined4 vftable;  // data symbol used as ParticleEngine::vftable
 };

@@ -6,6 +6,29 @@
 
 class NetworkClient {
 public:
+// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/NetworkClient.c
+// (6 definitions, 81 receiver accesses -> 7 distinct offsets) and Singleton<NetworkClient>::getInstance
+// (Singleton.c:13-24): `operator_new(0x38)` + inline initialisation of every field (string +0x00
+// with size +0x10 / cap +0x14 / first byte 0, int +0x18 = -1, byte +0x1c = 0, ints +0x20..+0x34 = 0).
+//
+// sizeof(NetworkClient) == 0x38; no base class, no vtable (plain singleton).
+// Under -m32 an MSVC std::string is 0x18 bytes, so +0x00..+0x18 is one string member (never
+// touched in the dump), +0x24..+0x30 is std::vector<std::string> (stride 0x18, trimmed to
+// 0x50 entries by addChatLogItem), +0x30 RakPeer*, +0x34 the connection packet block.
+// .agent/check_networkclient_layout.cpp asserts every offset; .agent/networkclient_offsets.md
+// has the map.
+    std::string unusedString;                  // +0x000  std::string (MSVC 0x18: buffer, size +0x10, cap +0x14) zero-initialised by Singleton<>::getInstance; never read or written in the NetworkClient dump [Singleton.c:17-19]
+    int field0x18;                             // +0x018  int initialised to -1 (0xffffffff) by Singleton<>::getInstance; never accessed in the NetworkClient dump [Singleton.c:20]
+    undefined1 readyState;                     // +0x01c  byte ready flag: set to (param_2 == 1) by ShipInterface::doSendReadyCommand and cleared on connect/disconnect; tested by ShipData::checkCanSendReadyStateToServer / checkCanRemoveReadyStateFromServer [ShipInterface.c:10026; ShipData.c:16118, :16170; NetworkClient.c:174, :203]
+    char pad_0x01d[3];                         // +0x01d  padding before the 4-byte int at +0x20
+    int state;                                 // +0x020  int connection state machine: 0 disconnected, 1 connecting, 2 connected (set on packet 0x10 'Connected to server.'); tested by ShipInterface/ShipData and driven by runLogic [NetworkClient.c:173, :218, :331-447]
+    void * chatLogBegin;                       // +0x024  std::vector<std::string> chat log begin (stride 0x18): addChatLogItem appends and trims to 0x50 entries with vector::erase; ShipTextData::getMultiplayerChat iterates it [NetworkClient.c:1034-1048]
+    void * chatLogEnd;                         // +0x028  std::vector<std::string> chat log end pointer; count (end-begin)/0x18 [NetworkClient.c:1036-1046; ShipTextData.c:11648]
+    void * chatLogCap;                         // +0x02c  std::vector<std::string> chat log capacity pointer: compared with end to decide whether the next string needs a reallocation [NetworkClient.c:1038]
+    void * peer;                               // +0x030  RakNet::RakPeer * created lazily by initialise() with operator_new(0x5e0) + memset + RakPeer::RakPeer; all network calls go through its virtual interface [NetworkClient.c:19-25]
+    void * connectPacket;                      // +0x034  void * heap block (operator_new(0x34)) built by connectToServer: id 0xa609, count 2, byte flags; the previous block is operator_delete'd before reallocating [NetworkClient.c:108-117]
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void initialise();
     static bool validServer(std::string param_1, std::string param_2);
     void connectToServer(char * param_1, int param_2);
