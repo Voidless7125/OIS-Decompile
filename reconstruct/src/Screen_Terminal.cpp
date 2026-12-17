@@ -41,7 +41,7 @@ void Screen_Terminal::configure()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  (*(undefined4 *)&this->ship) = *(undefined4 *)(g_gameData + 0xd0);
+  (*(undefined4 *)&this->ship) = *(undefined4 *)((char *)g_gameData + 0xd0);
   this->terminalWidth = 0x2a;
   this->terminalHeight = 0x18;
   new ((void *)(local_1dc)) Widget();
@@ -654,7 +654,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
   // [seh] local_8 = 0;
   if ((param_1 == '\0') &&
      (iVar1 = param_4 - param_3 >> 0x1f, (param_4 - param_3) / 0x18 + iVar1 != iVar1)) {
-    iVar1 = *(int *)(g_gameData + 0xd0);
+    iVar1 = *(int *)((char *)g_gameData + 0xd0);
     bVar5 = ghidra::lib::_Traits_equal___x28_x29("DRAIN",5,pcVar6,unaff_EDI);
     if (bVar5) {
       uVar8 = 0;
@@ -1337,7 +1337,7 @@ void Screen_Terminal::cmd_Rotate(char param_1, char * param_3, int param_4)
       PresentationData::m_selectedHeading = (double)(int)uVar2;
       pSVar3 = ShipData::currentlyBoardedShip;
       if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-        pSVar3 = *(Ship **)(g_gameData + 0xd0);
+        pSVar3 = *(Ship **)((char *)g_gameData + 0xd0);
       }
       uStack_30 = 0x54c45f;
       ShipInterface::doRotateTo(pSVar3,0,0,0);
@@ -1389,7 +1389,7 @@ void Screen_Terminal::cmd_Burn(char param_1, int param_3, int param_4)
     if (bVar2) {
       pSVar4 = ShipData::currentlyBoardedShip;
       if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-        pSVar4 = *(Ship **)(g_gameData + 0xd0);
+        pSVar4 = *(Ship **)((char *)g_gameData + 0xd0);
       }
       uStack_34 = 0x54c569;
       ShipInterface::doBurnMainEngine(pSVar4,0,0,0);
@@ -1399,7 +1399,7 @@ void Screen_Terminal::cmd_Burn(char param_1, int param_3, int param_4)
     if (bVar2) {
       pSVar4 = ShipData::currentlyBoardedShip;
       if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-        pSVar4 = *(Ship **)(g_gameData + 0xd0);
+        pSVar4 = *(Ship **)((char *)g_gameData + 0xd0);
       }
       uStack_34 = 0x54c5ae;
       ShipInterface::doStopMainEngine(pSVar4,0,0,0);
