@@ -809,7 +809,7 @@ ScreenElement * Screen_Custom::renderPercentileBar(Widget * param_1)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   local_20 = (double)(ulonglong)(uint)local_20;
-  local_24 = *(float *)(g_gameData + 0xd0);
+  local_24 = *(float *)((char *)g_gameData + 0xd0);
   if (*(int **)((char *)param_1 + 0xac) == (int *)0x0) {
                     // WARNING: Subroutine does not return
     std::_Xbad_function_call();
@@ -897,7 +897,7 @@ ScreenElement * Screen_Custom::renderBDBar(Widget * param_1)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   local_20 = (double)(ulonglong)(uint)local_20;
-  local_24 = *(float *)(g_gameData + 0xd0);
+  local_24 = *(float *)((char *)g_gameData + 0xd0);
   if (*(int **)((char *)param_1 + 0xac) == (int *)0x0) {
                     // WARNING: Subroutine does not return
     std::_Xbad_function_call();
@@ -1191,10 +1191,10 @@ ScreenElement * Screen_Custom::renderComponentStorage(Widget * param_1)
   ghidra::str::assign((std::string *)&local_48,"invmode",7);
   bVar4 = (pWVar3)->getOptionAsBool(*(std::string *)(&local_48));
   if (bVar4) {
-    iVar5 = *(int *)(g_gameData + 0xd0) + 0x1d4;
+    iVar5 = *(int *)((char *)g_gameData + 0xd0) + 0x1d4;
   }
   else {
-    iVar5 = *(int *)(g_gameData + 0xd0) + 0x1dc;
+    iVar5 = *(int *)((char *)g_gameData + 0xd0) + 0x1dc;
   }
   *(int *)((char *)this_00 + 0x438) = iVar5;
   ((byte *)(this_00))[0x286] = 1;
@@ -2091,7 +2091,7 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
     local_28 = (double)CONCAT44(this_00,(undefined4)local_28);
     // [seh] local_8 = 0;
     local_1c = 0;
-    local_20 = *(undefined4 *)(g_gameData + 0xd0);
+    local_20 = *(undefined4 *)((char *)g_gameData + 0xd0);
     if (*(int **)((char *)pWVar1 + 0xac) == (int *)0x0) {
                     // WARNING: Subroutine does not return
       std::_Xbad_function_call();
@@ -2157,7 +2157,7 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
   else {
     pWVar1 = (Widget *)((char *)param_1 + 0xac);
     param_1 = (Widget *)0x0;
-    local_20 = *(undefined4 *)(g_gameData + 0xd0);
+    local_20 = *(undefined4 *)((char *)g_gameData + 0xd0);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       std::_Xbad_function_call();
@@ -2898,7 +2898,7 @@ void Screen_Custom::clickOnObject(int param_1)
         // [seh] ExceptionList = local_10;
         return;
       }
-      param_1 = *(int *)(g_gameData + 0xd0);
+      param_1 = *(int *)((char *)g_gameData + 0xd0);
       local_18 = (double)*(int *)(iVar5 + 300 + iVar1);
       local_20 = 0;
       piVar3 = *(int **)(iVar5 + 0x124 + iVar1);
@@ -2910,7 +2910,7 @@ void Screen_Custom::clickOnObject(int param_1)
       pdVar4 = &local_18;
     }
     else {
-      param_1 = *(int *)(g_gameData + 0xd0);
+      param_1 = *(int *)((char *)g_gameData + 0xd0);
       local_20 = 0;
       local_18 = 0.0;
       piVar3 = *(int **)(iVar5 + 0x124 + iVar1);
@@ -2950,7 +2950,7 @@ void Screen_Custom::updateExistence(Widget * param_1, int param_2)
   if (*(int *)((char *)param_1 + 0xf4) != 0) {
     ghidra::str::ctor(abStack_2c,(std::string *)((char *)param_1 + 0xb8));
     bVar5 = ghidra::lib::_Func_class__operator_x28_x29
-                      ((ghidra::func_class *)((char *)pWVar4 + 0xd0),*(undefined4 *)(g_gameData + 0xd0),
+                      ((ghidra::func_class *)((char *)pWVar4 + 0xd0),*(undefined4 *)((char *)g_gameData + 0xd0),
                        *(undefined4 *)((char *)pWVar4 + 0xb4));
     if (((byte *)pWVar4)[0xb1] != (byte)0x0) {
       bVar5 = !bVar5;
@@ -2960,7 +2960,7 @@ void Screen_Custom::updateExistence(Widget * param_1, int param_2)
   switch(*(undefined4 *)((char *)param_1 + 0x80)) {
   case 0:
     pWVar1 = (Widget *)((char *)param_1 + 0x7c);
-    local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
+    local_c = (double)CONCAT44(*(undefined4 *)((char *)g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x546318;
@@ -2980,7 +2980,7 @@ void Screen_Custom::updateExistence(Widget * param_1, int param_2)
     goto LAB_0054634c;
   case 1:
     pWVar1 = (Widget *)((char *)param_1 + 0x7c);
-    local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
+    local_c = (double)CONCAT44(*(undefined4 *)((char *)g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x546377;
@@ -3002,7 +3002,7 @@ LAB_0054634c:
     break;
   case 2:
     pWVar1 = (Widget *)((char *)param_1 + 0x7c);
-    local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
+    local_c = (double)CONCAT44(*(undefined4 *)((char *)g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x5463cf;
@@ -3019,7 +3019,7 @@ LAB_0054634c:
     break;
   case 3:
     pWVar1 = (Widget *)((char *)param_1 + 0x7c);
-    local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
+    local_c = (double)CONCAT44(*(undefined4 *)((char *)g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x54641e;
@@ -3036,7 +3036,7 @@ LAB_0054634c:
     break;
   case 4:
     pWVar1 = (Widget *)((char *)param_1 + 0x7c);
-    local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
+    local_c = (double)CONCAT44(*(undefined4 *)((char *)g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x546471;
@@ -3053,7 +3053,7 @@ LAB_0054634c:
     goto LAB_005464e1;
   case 5:
     pWVar1 = (Widget *)((char *)param_1 + 0x7c);
-    local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
+    local_c = (double)CONCAT44(*(undefined4 *)((char *)g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x5464ba;
@@ -3123,7 +3123,7 @@ void Screen_Custom::update(float param_1)
       if (*(char *)(*(int *)(iVar7 + 100) + 0xb0 + iVar4) == '\0') {
         piVar2 = *(int **)(*(int *)(iVar7 + 100) + 0xac + iVar4);
         if (piVar2 != (int *)0x0) {
-          auStack_44[0] = *(undefined4 *)(g_gameData + 0xd0);
+          auStack_44[0] = *(undefined4 *)((char *)g_gameData + 0xd0);
           fVar8 = (float10)(**(code **)(*piVar2 + 8))(auStack_44);
           dVar1 = (double)fVar8;
           if ((this->forceRefresh != (byte)0x0) ||
