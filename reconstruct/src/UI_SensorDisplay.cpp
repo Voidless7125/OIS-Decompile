@@ -8,17 +8,17 @@
 void UI_SensorDisplay::cleanupRender()
 
 {
-  if (*(int **)((char *)this + 0x440) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x440) = 0;
+  if ((*(int **)&this->field_0x440) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->field_0x440) + 0x138))(1);
+    (*(undefined4 *)&this->field_0x440) = 0;
   }
-  if (*(int **)((char *)this + 0x444) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x444) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x444) = 0;
+  if ((*(int **)&this->background) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->background) + 0x138))(1);
+    (*(undefined4 *)&this->background) = 0;
   }
-  if (*(int **)((char *)this + 0x460) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x460) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x460) = 0;
+  if ((*(int **)&this->textLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->textLabel) + 0x138))(1);
+    (*(undefined4 *)&this->textLabel) = 0;
   }
   return;
 }
@@ -63,7 +63,7 @@ void UI_SensorDisplay::render()
   // [seh] puStack_5c = (undefined4 *)0x5861fd;
   pSVar3 = cocos2d::ui::Scale9Sprite::create(pbVar2);
   // [seh] local_8 = 0xffffffff;
-  *(Scale9Sprite **)((char *)this + 0x444) = pSVar3;
+  this->background = pSVar3;
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     pvVar5 = local_2c[0];
@@ -80,20 +80,20 @@ void UI_SensorDisplay::render()
   local_34 = 0;
   local_30 = 0;
   // [seh] local_8 = 1;
-  (**(code **)(**(int **)((char *)this + 0x444) + 0xa0))();
+  (**(code **)(*(*(int **)&this->background) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  iVar1 = **(int **)((char *)this + 0x444);
+  iVar1 = *(*(int **)&this->background);
   new ((Size *)&local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4))
   ;
   (**(code **)(iVar1 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
   iVar1 = *(int *)this;
-  (**(code **)(**(int **)((char *)this + 0x444) + 0xb0))();
+  (**(code **)(*(*(int **)&this->background) + 0xb0))();
   // [seh] puStack_5c = (undefined4 *)0x5862dc;
   (**(code **)(iVar1 + 0xac))();
-  ghidra::str::ctor(abStack_70,(std::string *)((char *)this + 0x448));
+  ghidra::str::ctor(abStack_70,(std::string *)&this->text);
   pUVar4 = UIText::create(*(std::string *)(abStack_70), 0.0f, false);
-  *(UIText **)((char *)this + 0x460) = pUVar4;
+  this->textLabel = pUVar4;
   local_3c = 0;
   local_38 = 0;
   // [seh] local_8 = 2;
@@ -104,8 +104,8 @@ void UI_SensorDisplay::render()
   uStack_60 = 0x40000000;
   uStack_64 = 0x40000000;
   uStack_68 = 0x58635e;
-  (**(code **)(**(int **)((char *)this + 0x460) + 0x48))();
-  uStack_68 = *(undefined4 *)((char *)this + 0x460);
+  (**(code **)(*(*(int **)&this->textLabel) + 0x48))();
+  uStack_68 = (*(undefined4 *)&this->textLabel);
   uStack_6c = 0x58636e;
   (**(code **)(*(int *)this + 0x10c))();
   **(undefined1 **)((char *)this + 0x288) = 1;
@@ -145,13 +145,13 @@ void UI_SensorDisplay::specialDataCheckFunction(float param_1)
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
     getText();
     pbVar5 = local_2c[0];
-    pbVar6 = (std::string *)((char *)this + 0x448);
+    pbVar6 = (std::string *)&this->text;
     // [seh] local_8 = 0;
     pbVar3 = pbVar6;
-    if (0xf < *(uint *)((char *)this + 0x45c)) {
+    if (0xf < (*(uint *)((char *)&this->text + 0x14))) {
       pbVar3 = *(std::string **)pbVar6;
     }
-    bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar3,*(uint *)((char *)this + 0x458),pcVar2,unaff_EDI);
+    bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar3,(*(uint *)((char *)&this->text + 0x10)),pcVar2,unaff_EDI);
     if (!bVar1) {
       if (pbVar6 != (std::string *)local_2c) {
         pbVar3 = (std::string *)local_2c;
