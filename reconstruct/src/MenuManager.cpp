@@ -94,12 +94,12 @@ void MenuManager::resetGame()
     if (*(int *)(iVar1 + 0x94) - iVar8 >> 2 != 0) {
       do {
         this_00 = *(RoomObject **)(iVar8 + local_14 * 4);
-        if (*(int *)(this_00 + *(int *)(this_00 + 0x388) * 4 + 0x624) != 0) {
+        if (*(int *)((char *)this_00 + *(int *)((char *)this_00 + 0x388) * 4 + 0x624) != 0) {
           local_34 = 0x52c1ee;
           bVar3 = ghidra::lib::_Traits_equal___x28_x29("c_weapons2",10,pcVar4,unaff_EDI);
           if (!bVar3) {
             iVar8 = 0;
-            pRVar9 = this_00 + 0x624;
+            pRVar9 = (RoomObject *)((char *)this_00 + 0x624);
             do {
               iVar2 = *(int *)pRVar9;
               if ((((iVar2 != 0) && (*(int *)(iVar2 + 0x128) == 0)) && (*(int *)(iVar2 + 300) != 0))
@@ -114,7 +114,7 @@ void MenuManager::resetGame()
                 }
               }
               iVar8 = iVar8 + 1;
-              pRVar9 = pRVar9 + 4;
+              pRVar9 = (RoomObject *)((char *)pRVar9 + 4);
             } while (iVar8 < 10);
           }
         }
