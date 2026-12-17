@@ -229,13 +229,13 @@ void ComputerSystem::renderArticle(CommsData * param_1, int param_2)
                  (std::string *)(*(int *)((char *)param_1 + 0x14) + param_2 * 0x18));
       pAVar1 = getArticle(*(std::string *)(&local_94));
       uVar8 = 0;
-      if (*(int *)(pAVar1 + 0xe4) - *(int *)(pAVar1 + 0xe0) >> 2 != 0) {
+      if (*(int *)((char *)pAVar1 + 0xe4) - *(int *)((char *)pAVar1 + 0xe0) >> 2 != 0) {
         do {
-          (*(MetaGameAction **)(*(int *)(pAVar1 + 0xe0) + uVar8 * 4))->perform();
+          (*(MetaGameAction **)(*(int *)((char *)pAVar1 + 0xe0) + uVar8 * 4))->perform();
           uVar8 = uVar8 + 1;
-        } while (uVar8 < (uint)(*(int *)(pAVar1 + 0xe4) - *(int *)(pAVar1 + 0xe0) >> 2));
+        } while (uVar8 < (uint)(*(int *)((char *)pAVar1 + 0xe4) - *(int *)((char *)pAVar1 + 0xe0) >> 2));
       }
-      pbVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)param_1 + 0xc),(std::string *)(pAVar1 + 0x6c));
+      pbVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)param_1 + 0xc),(std::string *)((char *)pAVar1 + 0x6c));
       *pbVar4 = true;
       local_94 = local_94 & 0xffffff00;
       ghidra::str::assign((std::string *)&local_94,"articles_read",0xd);
@@ -386,7 +386,7 @@ void ComputerSystem::sendCurrentDraft()
             *piVar11 = *piVar6;
             piVar11 = piVar11 + 1;
           }
-          pSVar8 = pSVar8 + 1;
+          pSVar8 = (Stats *)((char *)pSVar8 + 1);
           piVar6 = piVar6 + 1;
         } while (pSVar8 != local_14);
       }
@@ -2154,14 +2154,14 @@ void ComputerSystem::renderFiles(int param_1)
           pTVar3 = local_30[0];
         }
         iVar7 = 0;
-        iVar6 = (int)(pTVar4 + local_20) - (int)pTVar3;
-        if (pTVar4 + local_20 < pTVar3) {
+        iVar6 = (int)((char *)pTVar4 + local_20) - (int)pTVar3;
+        if ((char *)pTVar4 + local_20 < (char *)pTVar3) {
           iVar6 = 0;
         }
         if (iVar6 != 0) {
           do {
-            iVar2 = toupper((int)(char)pTVar3[iVar7]);
-            pTVar4[iVar7] = SUB41(iVar2,0);
+            iVar2 = toupper((int)(char)((char *)pTVar3)[iVar7]);
+            ((char *)pTVar4)[iVar7] = SUB41(iVar2,0);
             iVar7 = iVar7 + 1;
           } while (iVar7 != iVar6);
         }
@@ -2176,9 +2176,9 @@ void ComputerSystem::renderFiles(int param_1)
           pnVar5 = (nothrow_t *)(local_1c + 1);
           pTVar4 = local_30[0];
           if ((nothrow_t *)0xfff < pnVar5) {
-            pTVar4 = *(TextEngine **)(local_30[0] + -4);
+            pTVar4 = *(TextEngine **)((char *)local_30[0] - 4);
             pnVar5 = (nothrow_t *)(local_1c + 0x24);
-            if ((TextEngine *)0x1f < local_30[0] + (-4 - (int)pTVar4)) {
+            if ((TextEngine *)0x1f < (TextEngine *)((char *)local_30[0] + (-4 - (int)pTVar4))) {
                     // WARNING: Subroutine does not return
               _invalid_parameter_noinfo_noreturn();
             }
