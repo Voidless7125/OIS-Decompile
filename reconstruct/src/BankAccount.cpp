@@ -75,7 +75,7 @@ bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pd
     }
     local_9c[0] = (std::string)0x0;
     if (param_2 < 1) {
-      local_5c = local_9c;
+      local_5c = (undefined1 *)local_9c;
       ghidra::str::assign(local_9c,"money_spent",0xb);
       local_14._0_1_ = 5;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
@@ -97,7 +97,7 @@ bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pd
       local_14._0_1_ = 8;
     }
     else {
-      local_58 = local_9c;
+      local_58 = (undefined1 *)local_9c;
       ghidra::str::assign(local_9c,"money_made",10);
       local_14._0_1_ = 1;
       if (Singleton<Stats>::instance == (Stats *)0x0) {
@@ -111,7 +111,7 @@ bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pd
       local_90 = 0;
       uStack_ac = 0x481ad8;
       ghidra::str::assign((std::string *)&stack0xffffff60,"",0);
-      local_58 = local_b8;
+      local_58 = (undefined1 *)local_b8;
       local_14._0_1_ = 3;
       local_b8[0] = (std::string)0x0;
       uStack_c4 = 0x481b01;
