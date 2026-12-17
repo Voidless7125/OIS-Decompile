@@ -6,6 +6,45 @@
 
 class TabletOmega {
 public:
+// M2 batch 4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/TabletOmega.c
+// (10 definitions, 168 receiver-relative accesses -> 19 distinct offsets) and the allocation
+// in GameLogic.c:4661 (`operator_new(0x5c)` immediately before `TabletOmega::TabletOmega(this_01)`).
+//
+// sizeof(TabletOmega) == 0x5c (92) -- 32-bit MSVC: vptr 4, pointers 4, std::string 0x18
+// (size +0x10, cap +0x14), std::vector is three 4-byte pointers (begin/end/cap).
+// No base class: the ctor stores its own vftable at +0x000 (TabletOmega.c:25) and never
+// calls a base ctor.
+//
+// +0x008 is the low byte (0x33 = '3') and +0x009 the high byte (0x21 = '!') of the ctor's
+// undefined2 store 0x2133 (:27); renderTopFrame/renderBottomFrame format +0x008 as the `%c
+// colour macro.  +0x024/+0x028/+0x02c are heap std::string* (header, last-rendered cache,
+// footer); +0x030 is a vector of tab ids (int), +0x03c a vector of TabletTab*; +0x048, +0x050
+// and +0x054 are 0x3c-byte MetaGameAction-sized allocations that get the CargoManager,
+// TabletInterface and MultiplayerTabletManager vtables respectively.
+// .agent/check_tabletomega_layout.cpp asserts every offset with offsetof/sizeof;
+// .agent/tabletomega_offsets.md has the full map.  Codemod: .agent/codemod.py TabletOmega.
+    char pad_0x000[4];                         // +0x000  vtable pointer stored by the ctor (TabletOmega.c:25); no base class ctor call
+    int currentTabIndex;                       // +0x004  selected tab index: ctor 0 (:26, :128); keyPressed 0x1a decrements with wrap (:885-889), 0x1b increments with wrap (:923-926); render/getTab index the id vector with it (:567, :894)
+    char frameColorCode;                       // +0x008  low byte (0x33 = '3') of the ctor's undefined2 store 0x2133 (:27); renderTopFrame/renderBottomFrame format it as the first `%c colour macro (:159, :220)
+    char field_0x009;                          // +0x009  high byte (0x21 = '!') of the ctor's undefined2 store 0x2133 (:27); never read individually in this dump
+    char pad_0x00a[2];                         // +0x00a  alignment filler before the std::string frameText
+    std::string frameText;                     // +0x00c  std::string scratch frame buffer (buffer +0x0c, size +0x1c, cap +0x20): ctor empties it (buffer byte 0 :30, size 0 :28, cap 0xf :29); render rebuilds the whole tab text here (:553-610)
+    std::string * headerText;                  // +0x024  heap std::string * (allocated elsewhere) holding the rendered header frame: ctor 0 (:31); renderHeader clears and rebuilds it (:662-704)
+    std::string * lastHeaderText;              // +0x028  heap std::string * cache of the last rendered header text: ctor 0 (:32); render compares it with frameText and rewrites it on mismatch (:553, :590-611)
+    std::string * footerText;                  // +0x02c  heap std::string * holding the rendered footer frame: ctor 0 (:33); renderFooter clears and rebuilds it (:822-836)
+    void * tabIdListBegin;                     // +0x030  std::vector<int> begin: ctor 0 (:34) then pushes 0, 1, 2 via vector<>::_Emplace_reallocate (:97-127); render/renderHeader/keyPressed index it for the active tab id (:567, :722, :894)
+    void * tabIdListEnd;                       // +0x034  std::vector<int> end pointer for +0x030: ctor 0 (:35); ctor appends ids (:98, :105, :116, :126); count = (end-begin)>>2 (:563, :711, :852, :924)
+    void * tabIdListCap;                       // +0x038  std::vector<int> capacity pointer for +0x030: ctor 0 (:36); reallocate growth checks (:99, :110, :120)
+    void * tabsBegin;                          // +0x03c  std::vector<TabletTab*> begin: ctor 0 (:37); Tab objects looked up by id in render/renderHeader/getTab (:566, :717, :855)
+    void * tabsEnd;                            // +0x040  std::vector<TabletTab*> end pointer for +0x03c: ctor 0 (:38); count = (end-begin)>>2 (:563, :718, :852)
+    void * tabsCap;                            // +0x044  std::vector<TabletTab*> capacity pointer for +0x03c: ctor 0 (:39); no other access in this dump
+    CargoManager * cargoManager;               // +0x048  heap MetaGameAction-sized (0x3c) object with CargoManager::vftable: ctor allocates/memsets it and stores here (:41-56)
+    int * selectedActionId;                    // +0x04c  heap int (operator_new(4)) initialised to -1 (:57-59); no other access in this dump
+    TabletInterface * tabletInterface;         // +0x050  heap MetaGameAction-sized (0x3c) object with TabletInterface::vftable: ctor allocates/memsets it and stores here (:60-75)
+    MultiplayerTabletManager * multiplayerTabletManager; // +0x054  heap MetaGameAction-sized (0x3c) object with MultiplayerTabletManager::vftable: ctor allocates/memsets it and stores here (:76-91)
+    ConversationManager * conversationManager; // +0x058  Singleton<>::getInstance() result: ctor stores it and writes its limits (+4 = 0x1f, +8 = 0x18) (:92-96)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     TabletOmega();
     void renderTopFrame(std::string * param_1);
     void renderBottomFrame(std::string * param_1);
