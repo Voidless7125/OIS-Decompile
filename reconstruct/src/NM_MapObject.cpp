@@ -19,15 +19,15 @@ NM_MapObject::NM_MapObject(undefined4 param_1, void * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  ghidra::str::ctor((std::string *)this,(std::string *)&param_3);
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined4 *)((char *)this + 0x20) = 0;
-  *(undefined4 *)((char *)this + 0x24) = 0;
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = param_1;
+  ghidra::str::ctor((std::string *)&this->name,(std::string *)&param_3);
+  this->field_0x18 = 0;
+  this->field_0x1c = 0;
+  (*(undefined4 *)&this->sprite) = 0;
+  (*(undefined4 *)&this->overlaySprite) = 0;
+  (*(undefined4 *)&this->coneSprite) = 0;
+  this->field_0x2c = 0;
+  (*(undefined4 *)&this->labelText) = 0;
+  (*(undefined4 *)&this->object) = param_1;
   if (0xf < in_stack_0000001c) {
     pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
     pvVar1 = param_3;

@@ -9,4 +9,28 @@ public:
     NM_MapObject(undefined4 param_1, void * param_3);
     NM_MapObject() {}
 
+// M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/NM_MapObject.c
+// (ctor :7-46) and the UI_NavMap.c map-object rendering code.
+//
+// sizeof(NM_MapObject) == 0x38 -- UI_NavMap.c:2819, :3144, :3451, :3483
+// `operator_new(0x38)` immediately before NM_MapObject::NM_MapObject.
+// No base class, no vtable.  32-bit MSVC: pointers 4, std::string 0x18.
+//
+// std::string name +0x00; three zeroed dwords +0x18/+0x1c/+0x2c; Sprite* +0x20
+// (main icon), +0x24 (editor centre marker), +0x28 (detection cone); UIText*
+// +0x30 (label); GameObject* +0x34 (ctor param_1, source object).
+// Offsets/types/evidence: .agent/nm_mapobject_offsets.md; asserts in
+// .agent/check_nm_mapobject_layout.cpp.
+    std::string name;                          // +0x000  std::string label/name (buffer +0x00, size +0x10, cap +0x14): ctor constructs it from param_3; UI_NavMap passes label text and later copies it to load the sprite  [NM_MapObject.c:22; UI_NavMap.c:2816-2820, :2828-2833]
+    undefined4 field_0x18;                     // +0x018  dword zeroed by ctor; never accessed elsewhere in dump  [NM_MapObject.c:23]
+    undefined4 field_0x1c;                     // +0x01c  dword zeroed by ctor; never accessed elsewhere in dump  [NM_MapObject.c:24]
+    Sprite * sprite;                           // +0x020  main icon Sprite*: loadSprite() stored here; used for setPosition/color/visibility calls  [NM_MapObject.c:25; UI_NavMap.c:2827-2849, :2976-2990, :3508-3525]
+    Sprite * overlaySprite;                    // +0x024  secondary Sprite* (NavMap_EditorCenterMarker.png) shown for sector-editor centre markers  [NM_MapObject.c:26; UI_NavMap.c:3026-3053, :3521-3524]
+    Sprite * coneSprite;                       // +0x028  detection-cone Sprite* (beaconcone.png): stored and scaled/rotated/coloured by renderDetectionCone  [NM_MapObject.c:27; UI_NavMap.c:2556-2675, :2976-3003]
+    undefined4 field_0x2c;                     // +0x02c  dword zeroed by ctor; never accessed elsewhere in dump  [NM_MapObject.c:28]
+    UIText * labelText;                        // +0x030  label UIText* created with UIText::create(); positioned and added to the UI node  [NM_MapObject.c:29; UI_NavMap.c:2904-2913, :2943-2952, :3461-3468]
+    GameObject * object;                       // +0x034  source GameObject* ctor param_1 (Ghidra comment: class GameObject *); UI_NavMap passes ship+8 (embedded GameObject) or 0 and reads object+0x20 (positionX)  [NM_MapObject.c:30; UI_NavMap.c:2820, :3465]
 };
+
+static_assert(sizeof(NM_MapObject) == 0x38,
+              "NM_MapObject layout - see .agent/nm_mapobject_layout.py");
