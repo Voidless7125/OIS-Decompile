@@ -881,10 +881,10 @@ double ShipNumericalData::getReadEmails(Ship * param_1, int param_2)
     return 0.0;
   }
   ghidra::any_singleton();
-  if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x74) == '\0') {
-    piVar1 = (int *)**(int **)(g_gameData + 300);
+  if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x74) == '\0') {
+    piVar1 = (int *)**(int **)((char *)g_gameData + 300);
     iVar3 = 0;
-    for (iVar5 = (*(int **)(g_gameData + 300))[1] - (int)piVar1 >> 2; iVar5 != 0; iVar5 = iVar5 + -1
+    for (iVar5 = (*(int **)((char *)g_gameData + 300))[1] - (int)piVar1 >> 2; iVar5 != 0; iVar5 = iVar5 + -1
         ) {
       iVar2 = *piVar1;
       piVar1 = piVar1 + 1;
@@ -923,8 +923,8 @@ double ShipNumericalData::getPlayerCredits(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  if (*(int *)(g_gameData + 0x124) != 0) {
-    return (double)*(int *)(*(int *)(g_gameData + 0x124) + 0x1c);
+  if (*(int *)((char *)g_gameData + 0x124) != 0) {
+    return (double)*(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c);
   }
   return 0.0;
 }
