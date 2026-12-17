@@ -541,7 +541,7 @@ LAB_005688e2:
       pSVar3 = local_60;
       uStack_c8 = 1;
       pAStack_cc = (AnimationFrames *)local_60;
-      builtin_strncpy(acStack_d0,"ӇV",4);
+      builtin_strncpy(acStack_d0,"\xd3\x87V",4);
       (**(code **)(*(int *)this + 0x108))();
       ppAVar2 = (*(AnimationFrames ***)&this->textNodesEnd);
       if ((*(AnimationFrames ***)&this->textNodesCap) == ppAVar2) {

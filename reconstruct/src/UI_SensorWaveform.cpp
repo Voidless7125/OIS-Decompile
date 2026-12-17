@@ -159,7 +159,7 @@ void UI_SensorWaveform::render()
         }
         uStack_8c = 2;
         uStack_90 = *(undefined4 *)(this + (int)fVar10 * 4 + 0x434);
-        builtin_strncpy(acStack_94,"֓X",4);
+        builtin_strncpy(acStack_94,"\xd6\x93X",4);
         (**(code **)(*(int *)this + 0x108))();
         local_30 = (float)((int)fVar10 + 1);
       } while ((int)local_30 < 3);
