@@ -139,7 +139,7 @@ void UI_SelectedObjectSummary::render()
   acStack_64[3] = '?';
   (**(code **)(*(*(int **)&this->cornerSprite2) + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
-  strUsingArgs(&stack0xffffff7c,"%c_BrokenCorner_BottomRight.png",(int)(char)g_gameData[0xd4]);
+  strUsingArgs(&stack0xffffff7c,"%c_BrokenCorner_BottomRight.png",(int)(char)((byte *)g_gameData)[0xd4]);
   pSVar3 = loadSprite(*(std::string *)(&stack0xffffff7c));
   this->cornerSprite3 = pSVar3;
   local_18 = 0x3f800000;
@@ -270,8 +270,8 @@ void UI_SelectedObjectSummary::specialDataCheckFunction(float param_1)
     local_4c = 0;
     local_48 = 0xf;
     local_5c[0] = (void *)((uint)local_5c[0] & 0xffffff00);
-    iVar13 = *(int *)(*(int *)(g_gameData + 0xd8) + 0xe8) -
-             *(int *)(*(int *)(g_gameData + 0xd8) + 0xe4);
+    iVar13 = *(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xe8) -
+             *(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xe4);
     iVar20 = iVar13 >> 0x1f;
     if (iVar13 / 0x18 + iVar20 == iVar20) {
       ghidra::str::append((std::string *)local_2c,"`2  Affil. : `7none",0x13);
@@ -279,8 +279,8 @@ void UI_SelectedObjectSummary::specialDataCheckFunction(float param_1)
     else {
       ghidra::str::append((std::string *)local_2c,"`2  Affil. : ",0xd);
       uVar18 = 0;
-      piVar22 = (int *)(*(int *)(g_gameData + 0xd8) + 0xe4);
-      iVar13 = *(int *)(*(int *)(g_gameData + 0xd8) + 0xe8) - *piVar22;
+      piVar22 = (int *)(*(int *)((char *)g_gameData + 0xd8) + 0xe4);
+      iVar13 = *(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xe8) - *piVar22;
       iVar20 = iVar13 >> 0x1f;
       if (iVar13 / 0x18 + iVar20 != iVar20) {
         iVar20 = 0;
@@ -308,16 +308,16 @@ void UI_SelectedObjectSummary::specialDataCheckFunction(float param_1)
                     ((std::string *)local_2c,(char *)pFVar19,(int)pFVar8 - (int)((char *)pFVar19 + 1));
           uVar18 = uVar18 + 1;
           iVar20 = iVar20 + 0x18;
-          piVar22 = (int *)(*(int *)(g_gameData + 0xd8) + 0xe4);
-        } while (uVar18 < (uint)((*(int *)(*(int *)(g_gameData + 0xd8) + 0xe8) - *piVar22) / 0x18));
+          piVar22 = (int *)(*(int *)((char *)g_gameData + 0xd8) + 0xe4);
+        } while (uVar18 < (uint)((*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xe8) - *piVar22) / 0x18));
       }
     }
     ghidra::str::append((std::string *)local_2c,"\n",1);
-    if (*(int *)(*(int *)(g_gameData + 0xd0) + 0x1d0) != -1) {
-      for (puVar6 = *(undefined4 **)(g_gameData + 0x3c);
-          puVar6 != *(undefined4 **)(g_gameData + 0x40); puVar6 = puVar6 + 1) {
+    if (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d0) != -1) {
+      for (puVar6 = *(undefined4 **)((char *)g_gameData + 0x3c);
+          puVar6 != *(undefined4 **)((char *)g_gameData + 0x40); puVar6 = puVar6 + 1) {
         piVar22 = (int *)*puVar6;
-        if (*piVar22 == *(int *)(*(int *)(g_gameData + 0xd0) + 0x1d0)) goto LAB_00582d0f;
+        if (*piVar22 == *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1d0)) goto LAB_00582d0f;
       }
       piVar22 = (int *)0x0;
 LAB_00582d0f:
@@ -346,8 +346,8 @@ LAB_00582d0f:
       local_4c = 0;
       local_48 = 0xf;
       local_5c[0] = (void *)((uint)local_5c[0] & 0xffffff00);
-      piVar14 = *(int **)(*(int *)(g_gameData + 0xd8) + 0xcc);
-      uVar21 = *(int *)(*(int *)(g_gameData + 0xd8) + 0xd0) - (int)piVar14 >> 2;
+      piVar14 = *(int **)(*(int *)((char *)g_gameData + 0xd8) + 0xcc);
+      uVar21 = *(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xd0) - (int)piVar14 >> 2;
       if (uVar21 != 0) {
         do {
           if ((*(int *)(*(int *)(*piVar14 + 0x254) + 0x158) == 2) &&
@@ -401,15 +401,15 @@ LAB_00582dea:
         }
       }
       ghidra::str::append((std::string *)local_2c,"\n",1);
-      local_c8 = (undefined1 *)(float)*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x24) + 0x80);
-      local_cc = (float)*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x24) + 0x7c);
+      local_c8 = (undefined1 *)(float)*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x24) + 0x80);
+      local_cc = (float)*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x24) + 0x7c);
       local_d4 = (float)piVar22[0x20];
       local_d8 = (float)piVar22[0x1f];
       // [seh] local_8._0_1_ = 6;
       fVar24 = ((Vec2 *)&local_d8)->getDistanceSq(*(Vec2 *)&local_cc);
       fVar9 = (float)(0x5f3759df - ((uint)fVar24 >> 1));
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      piVar22 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x14);
+      piVar22 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x14);
       local_c0 = (undefined1 *)((1.5 - fVar24 * 0.5 * fVar9 * fVar9) * fVar9 * fVar24);
       if (piVar22 != (int *)0x0) {
         (**(code **)(*piVar22 + 0x10))();
@@ -448,9 +448,9 @@ LAB_00582dea:
     }
   }
   else {
-    this_00 = *(SensorData **)(*(int *)(g_gameData + 0xd0) + 0x19c);
+    this_00 = *(SensorData **)(*(int *)((char *)g_gameData + 0xd0) + 0x19c);
     if (this_00 == (SensorData *)0x0) {
-      iVar20 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4);
+      iVar20 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4);
       if (iVar20 == 0) {
         ghidra::str::assign((std::string *)local_2c,"`8no object selected\n",0x15);
         goto LAB_005844c3;
@@ -524,11 +524,11 @@ LAB_00583192:
         // [mislabelled-dtor] word::~word((word *)local_a4);
       }
       local_c8 = (undefined1 *)&stack0xffffff10;
-      new ((Vec2 *)&stack0xffffff10) cocos2d::Vec2((float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x20),
-                          (float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x28));
+      new ((Vec2 *)&stack0xffffff10) cocos2d::Vec2((float)*(double *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) + 0x20),
+                          (float)*(double *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) + 0x28));
       // [seh] local_8._0_1_ = 0x3c;
-      new ((Vec2 *)&stack0xffffff08) cocos2d::Vec2((float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28),
-                          (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30));
+      new ((Vec2 *)&stack0xffffff08) cocos2d::Vec2((float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28),
+                          (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30));
       // [seh] local_8._0_1_ = 0;
       angleInDegreesFrom(*(Vec2 *)&stack0xffffff08, *(Vec2 *)&stack0xffffff10);
       pcVar5 = (char *)strUsingArgs((char *)local_8c);
@@ -540,11 +540,11 @@ LAB_00583192:
       ghidra::str::append((std::string *)local_2c,pcVar11,*(uint *)(pcVar5 + 0x10));
       // [seh] local_8._0_1_ = 0;
       // [mislabelled-dtor] word::~word((word *)local_8c);
-      new ((Vec2 *)&local_cc) cocos2d::Vec2((float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x20),
-                          (float)*(double *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1a4) + 0x28));
+      new ((Vec2 *)&local_cc) cocos2d::Vec2((float)*(double *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) + 0x20),
+                          (float)*(double *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) + 0x28));
       // [seh] local_8._0_1_ = 0x3e;
-      new ((Vec2 *)&local_d8) cocos2d::Vec2((float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28),
-                          (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30));
+      new ((Vec2 *)&local_d8) cocos2d::Vec2((float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28),
+                          (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30));
       // [seh] local_8._0_1_ = 0x3f;
       ((Vec2 *)&local_d8)->getDistance(*(Vec2 *)&local_cc);
       pcVar5 = (char *)strUsingArgs((char *)local_8c);
