@@ -28,4 +28,43 @@ public:
     void runArticleLogic(float param_1);
     void syncArticles(CommsData * param_1, int param_2, Vec2 param_3);
     void renderFiles(int param_1);
+
+    // M2 batch 4 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ComputerSystem.c
+    // (22 definitions, 255 receiver-relative accesses -> 22 distinct offsets 0x00..0x78) and the
+    // inlined ComputerSystem constructor in the GameLogic constructor
+    // (Decompile C/ois.exe/game/GameLogic.c:55-86): `pGVar1 = operator_new(0x80);` (:55), the
+    // pointer stored at GameLogic+0x0c (:102).
+    //
+    // sizeof(ComputerSystem) == 0x80 (128).  No base class, no vtable, no ctor/dtor in
+    // ComputerSystem.c.  GameLogic+0x0c holds the ComputerSystem* (GameLogic.hpp:84); Screen_PC
+    // ctor stores itself back at ComputerSystem+0x04 (Screen_PC.c:207) and sets +0x60 = 40
+    // (Screen_PC.c:62).
+    //
+    // Offsets/types/evidence: .agent/computersystem_offsets.md; every member is asserted in
+    // .agent/check_computersystem_layout.cpp (offsetof + sizeof).
+    int selectedIndex;                         // +0x000  selected list row index, ctor -1; set by selectedArticle/selectedEmail [GameLogic.c:62; ComputerSystem.c:1293,1979]
+    Screen_PC * screenPc;                      // +0x004  back-pointer to owning Screen_PC; its +0x18 listState is set to 2/1/3/0 by showDrafts/showEmails/showArticles/doneWithFile [Screen_PC.c:207; ComputerSystem.c:529,558,580,591]
+    int viewMode;                              // +0x008  0 = list, 1 = email open, 2 = draft open; renderEmail/renderDraft set, doneWith* clear [ComputerSystem.c:893,1660,535]
+    void * emailIndicesBegin;                  // +0x00c  std::vector<int> visible email row indices begin; renderEmails fills, selectedEmail indexes [ComputerSystem.c:1359,1980]
+    void * emailIndicesEnd;                    // +0x010  std::vector<int> emailIndices end (reset to begin in renderEmails, +4 per push) [ComputerSystem.c:1361,1374]
+    void * emailIndicesCap;                    // +0x014  std::vector<int> emailIndices capacity [ComputerSystem.c:1368]
+    Email * currentEmail;                      // +0x018  currently opened Email*; renderEmail stores it, doneWithEmail clears [ComputerSystem.c:703,548]
+    std::string field_0x1c;                    // +0x01c  std::string (size +0x2c, cap +0x30) assigned from renderDrafts param_3; not read elsewhere [ComputerSystem.c:1742-1747]
+    void * articleIndicesBegin;                // +0x034  std::vector<int> visible article row indices begin; renderArticles fills, selectedArticle indexes [ComputerSystem.c:1196,1294]
+    void * articleIndicesEnd;                  // +0x038  std::vector<int> articleIndices end (reset to begin, +4 per push) [ComputerSystem.c:1196,1211]
+    void * articleIndicesCap;                  // +0x03c  std::vector<int> articleIndices capacity [ComputerSystem.c:1205]
+    Article * currentArticle;                  // +0x040  currently displayed Article* (getArticle result) [ComputerSystem.c:53,102,218]
+    std::string documentText;                  // +0x044  std::string document body (size +0x54, cap +0x58); composed in renderArticle/renderEmail/renderDraft [ComputerSystem.c:52,702,1562]
+    EmailDraft * currentDraft;                 // +0x05c  selected EmailDraft* (size 0x7c); sendCurrentDraft sends+deletes, doneWithDraft clears [ComputerSystem.c:319,460-466,515]
+    int linesPerPage;                          // +0x060  int ctor -1; Screen_PC ctor sets 0x28 (40); never read in ComputerSystem.c [GameLogic.c:79; Screen_PC.c:62]
+    TextEngine * textEngine;                   // +0x064  TextEngine* used by all render* methods; null check at each start [ComputerSystem.c:44,1348,2150]
+    void * articlesBegin;                      // +0x068  std::vector<Article*> articles begin; getArticle/getMostRecentArticles/runArticleLogic/syncArticles [ComputerSystem.c:617,973,2014,2065]
+    void * articlesEnd;                        // +0x06c  std::vector<Article*> articles end; count = (end-begin)>>2 [ComputerSystem.c:619,976,2014,2068]
+    void * articlesCap;                        // +0x070  std::vector<Article*> articles capacity; ctor only [GameLogic.c:83]
+    void * filesBegin;                         // +0x074  std::vector<DataFile*> file list begin (records: +0 int name index, +4 std::string name); renderFiles [ComputerSystem.c:2153,2187,2210]
+    void * filesEnd;                           // +0x078  std::vector<DataFile*> files end; count = (end-begin)>>2 [ComputerSystem.c:2155,2204]
+    void * filesCap;                           // +0x07c  std::vector<DataFile*> files capacity; ctor only [GameLogic.c:86]
 };
+
+static_assert(sizeof(ComputerSystem) == 0x80,
+              "ComputerSystem layout - see .agent/computersystem_offsets.md");
