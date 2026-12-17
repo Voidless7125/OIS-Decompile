@@ -9,4 +9,26 @@ public:
     ServerMenuItem(undefined4 param_1, void * param_3);
     ServerMenuItem() {}
 
+    // M2 batch 6 (wt-2): real member layout, recovered from ServerMenuItem.c:28-50 and the
+    // allocations in ServerPresentationInterface.c:643, :667, :689, :715, :767, :803, :847, :885
+    // (`operator_new(0x78)` before ServerMenuItem::ServerMenuItem).  sizeof == 0x78, no base.
+    // Fields: int id +0x00, std::string label +0x04 (0x18), pad +0x1c[4],
+    // std::function<void(int)> at +0x20 (opaque 0x24-byte callable storage + proxy pointer
+    // +0x44), std::function<bool(int)> at +0x48 (storage + proxy +0x6c), int value +0x70,
+    // char enabled +0x74, tail pad +0x75[3].  The std::functions are MSVC 0x28 bytes each,
+    // so they are modelled as raw storage + pointer (not libstdc++ std::function).
+    // Scan table: .agent/servermenuitem_offsets.md.
+    undefined4 menuItemId;                     // +0x000  menu item id/type (ctor param_1: 0 Change Scenario, 1 Change Difficulty, 2.., 4)  [ServerMenuItem.c:29; ServerPresentationInterface.c:655, :678, :704, :730]
+    std::string label;                         // +0x004  menu item label text (MSVC std::string 0x18: buffer, size +0x14, cap +0x18); copy-constructed from ctor string  [ServerMenuItem.c:30; ServerPresentationInterface.c:650-655]
+    char pad_0x01c[4];                         // +0x01c  padding before the std::function storage at +0x20  [ServerMenuItem.c:30-31]
+    char onSelectStorage[0x24];                // +0x020  MSVC std::function<void(int)> callable storage (0x24 bytes, +0x20..+0x44): ctor copy-constructs callable here  [ServerMenuItem.c:36-37]
+    void * onSelectProxy;                      // +0x044  MSVC std::function<void(int)> proxy/manager pointer returned by the callable copy  [ServerMenuItem.c:31, :33-34, :37-38]
+    char canEnableStorage[0x24];               // +0x048  MSVC std::function<bool(int)> callable storage (0x24 bytes, +0x48..+0x6c): ctor copy-constructs callable here  [ServerMenuItem.c:43-44]
+    void * canEnableProxy;                     // +0x06c  MSVC std::function<bool(int)> proxy/manager pointer returned by the callable copy  [ServerMenuItem.c:39, :42-43, :45]
+    int value;                                 // +0x070  integer callback argument (4th ctor argument)  [ServerMenuItem.c:46]
+    char enabled;                              // +0x074  bool flag (6th ctor argument); kept char so the existing assignment diagnostic is unchanged  [ServerMenuItem.c:47]
+    char pad_0x075[3];                         // +0x075  tail padding to sizeof 0x78  [ServerPresentationInterface.c:643 operator_new(0x78)]
 };
+
+static_assert(sizeof(ServerMenuItem) == 0x78,
+              "ServerMenuItem layout - see .agent/servermenuitem_layout.py");
