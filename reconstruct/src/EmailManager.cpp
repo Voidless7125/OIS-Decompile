@@ -595,7 +595,7 @@ void EmailManager::runLogic(CommsData * param_1, float param_2, bool param_3)
         } while (uVar8 < (uint)(iVar5 - iVar6 >> 2));
       }
       iVar4 = DAT_0065830c;
-      if (param_2._0_1_ != '\0') {
+      if (param_3) {
         if ((*(int *)((char *)g_gameData + 0xd0) != 0) && (uVar8 = 0, iVar5 - iVar6 >> 2 != 0)) {
           do {
             iVar4 = *(int *)(iVar6 + uVar8 * 4);
@@ -647,7 +647,7 @@ LAB_0043a6bc:
             (iVar4 = getUnsentEmailCount(), DAT_0065830c != -1)) &&
            ((DAT_0065830c < iVar4 &&
             (((DAT_0065830c != 0 && (iVar4 != 0)) &&
-             (this_00 = ghidra::any_singleton(), *this_00 != (byte)0x0)))))) {
+             (this_00 = ghidra::any_singleton(), this_00 != (SoundEngine *)0x0)))))) {
           (this_00)->addSound(6, 0x31, -1, false, true, 1.0);
         }
       }
@@ -790,7 +790,7 @@ int EmailManager::getDraftCount()
   if ((*(int *)((char *)&this->draftSets + 0x4)) - iVar7 >> 2 != 0) {
     do {
       pbVar1 = *(std::string **)(*(int *)((char *)g_gameData + 300) + 0x24);
-      pbVar4 = ghidra::lib::_Find_unchecked_t
+      pbVar4 = ghidra::lib::_Find_unchecked___x28_x29
                          (*(std::string **)(iVar7 + local_10 * 4),unaff_EDI,unaff_ESI);
       if (pbVar4 == pbVar1) {
         pEVar5 = ghidra::any_singleton();
@@ -942,7 +942,7 @@ void EmailManager::syncEmails(CommsData * param_1)
   iVar1 = *(int *)((char *)pGVar3 + 0xcc);
   if ((iVar1 == 0) || (*(int *)(iVar1 + 0x70) != 1)) {
     if (local_34 == (undefined4 ***)&DAT_00000001) {
-      local_34 = local_30;
+      local_34 = (undefined4 ***)(void *)local_30;
       if (0xf < local_1c) {
         local_34 = local_30[0];
       }
