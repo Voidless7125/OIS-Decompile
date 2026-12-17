@@ -26,3 +26,25 @@ public:
     static void writeShipModule(_iobuf * param_1, ShipModule * param_2);
     static ShipModule * readShipModule(_iobuf * param_1);
 };
+
+// ---------------------------------------------------------------------------
+// Layout (M2 batch 4, wt-4): V12 has NO instance data members.
+//
+// Decompile C/ois.exe/game/V12.c (3,257 lines) defines 19 static `__cdecl`
+// save/load functions (saveStats :6, saveFogOfWarState :120, saveEmails :181,
+// saveFlags :744, saveFactionStates :834, savePlayerContracts :960,
+// loadPlayerContracts :1050, writeBounty :1254, saveSpaceStationStates :1295,
+// loadSpaceStationStates :1536, writeTradeItem :1930, writeContract :1962,
+// writeCargo :1995, readCargo :2058, saveShip :2239, loadShip :2416,
+// savePassenger :2988, writeShipModule :3045, readShipModule :3104) that
+// serialise/deserialise the V12 save format through a `_iobuf *param_1`.
+// No `V12 *this` receiver, no constructor/destructor/vtable, no operator_new of
+// V12 and no `(V12 *)` cast in the dump; no V12 data symbol in ois.exe/globals.c.
+// The 46 operator_new calls in V12.c (41 with constant sizes) allocate saved
+// objects (Ship 0x164, CargoHold 0x50, ShipModule 0x2c/0x28/0x30/0x98, ...);
+// none is a V12.
+// Static storage is not part of the instance layout, so sizeof(V12) == 1.
+// V12.cpp has 0 receiver-relative V12 accesses, so no raw access is rewritten
+// (the `_iobuf` offsets are fields of FILE / saved objects, not of V12).
+static_assert(sizeof(V12) == 1,
+              "V12 is stateless - see .agent/v12_layout.py");
