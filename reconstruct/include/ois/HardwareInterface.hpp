@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class HardwareInterface {
 public:
@@ -15,4 +16,28 @@ public:
     void forceUpdateDataRequests();
     void runLogic(float param_1);
     static undefined4 vftable;  // data symbol used as HardwareInterface::vftable
+
+    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/HardwareInterface.c (22 own offsets 0x18..0x88) and the
+    // inlined ctor in HardwareOutput::addPort (HardwareOutput.c:318 `operator_new(0x8c)`,
+    // :324-348 member init, :366-373 pushed into the port vector).
+    // sizeof(HardwareInterface) == 0x8c.  Under -m32: ptr 4, std::string 0x18,
+    // std::vector 0x0c, InputCommand 0x38.  Base class is Interface (0x18 bytes): inline
+    // ctor stores the vftable at HardwareOutput.c:330 and zeroes Interface's fields, dtor
+    // resets Interface::vftable and frees its vector at HardwareInterface.c:81-98;
+    // 0x000..0x018 is one flat pad.  Scan hits +0x000/+0x002/+0x004 are false positives
+    // (local_c[0] and Interface vtable slot 4); +0x0c/+0x10/+0x14 are Interface's vector.
+    char pad_0x000[0x18];                      // +0x000  Interface base sub-object (0x18 bytes: vtable +0x00, map pair +0x04/+0x08, vector +0x0c/+0x10/+0x14); HardwareOutput.c:324-330, HardwareInterface.c:81-98
+    std::string portName;                      // +0x018  COM port name std::string (buffer +0x18, size +0x28, cap +0x2c): addPort builds it and the inline ctor copy-constructs it; dtor frees the heap buffer when cap > 0xf  [HardwareOutput.c:326-331; HardwareInterface.c:68-80]
+    std::string lineBuffer;                    // +0x030  receive line assembly std::string (buffer +0x30, size +0x40, cap +0x44): runLogic appends every non-'\r' char (push_back), pushes it into lines on '\n' and clears it; dtor frees the buffer  [HardwareOutput.c:332-335; HardwareInterface.c:51-66, :863-887]
+    std::vector<std::string> lines;            // +0x048  received lines (begin +0x48 / end +0x4c / cap +0x50, element 0x18): runLogic pushes completed lines, runSyncLogic walks and parses 'NIB'/'NIN'/'NIF'/'CMD'/'ACT'/'DBG', runLogic erases the consumed 451 marker, dtor calls _Tidy  [HardwareOutput.c:336-339; HardwareInterface.c:50-53, :232-240, :860-933]
+    std::vector<InputCommand> commands;        // +0x054  queued ship commands (begin +0x54 / end +0x58 / cap +0x5c, element 0x38): runSyncLogic pushes 'CMD' entries (id + std::function), updateDataRequests/forceUpdateDataRequests consume them, dtor destroys each element and frees the block  [HardwareOutput.c:340-345; HardwareInterface.c:35-45, :360-368]
+    float syncTimer;                           // +0x060  float sync poll timer: runSyncLogic accumulates the frame delta and, when above 5.0, resets to 0 and calls vtable slot 4 (sendLine); ctor 0  [HardwareOutput.c:343; HardwareInterface.c:224-231]
+    int state;                                 // +0x064  port protocol state: 1 = line/command mode (runLogic parses 451), 2 = SYNC (runSyncLogic), 3 = ACTIVE (runActiveLogic); runSyncLogic sets 3 on 'ACT', ctor sets 1  [HardwareOutput.c:344; HardwareInterface.c:251, :317-325, :851-891, :915-921]
+    std::vector<DataRequest *> dataRequests;   // +0x068  DataRequest* pool (begin +0x68 / end +0x6c / cap +0x70, stride 4): runSyncLogic pushes new DataRequest ('NIB'/'NIN'/'NIF'), updateDataRequests walks them, dtor frees the block  [HardwareOutput.c:345-347; HardwareInterface.c:21-32, :277-285, :392-401, :435-445, :456-466]
+    int portIndex;                             // +0x074  index of this port in HardwareOutput's port vector (ctor stores (portsEnd - portsBegin) / 4 before the push); printed in the 'Port %d' HARDWARE debugPrint messages  [HardwareOutput.c:322, :347, :366-372; HardwareInterface.c:854, :950]
+    HANDLE hCom;                               // +0x078  Win32 COM port handle: opened by HardwareOutput::addPort; WriteFile in sendLine, ClearCommError/ReadFile in runLogic, CloseHandle + clear in the dtor  [HardwareInterface.c:17-19, :162, :684, :825-834, :844]
+    char comStat[12];                          // +0x07c  COMSTAT buffer (12 bytes, +0x7c..+0x87) passed as LPCOMSTAT to ClearCommError; cbInQue at +0x80 is read as the available-byte count in runLogic  [HardwareInterface.c:169-170, :827-828, :847-848]
+    undefined4 comErrors;                      // +0x088  DWORD error mask passed as LPDWORD to ClearCommError (at +0x88); never read directly in this dump  [HardwareInterface.c:828, :847]
 };
+static_assert(sizeof(HardwareInterface) == 0x8c, "sizeof(HardwareInterface)");

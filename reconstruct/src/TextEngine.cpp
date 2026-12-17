@@ -65,12 +65,12 @@ void TextEngine::showDocument(std::string hg_pdb_p0, std::string hg_pdb_p1, std:
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 2;
   local_14 = pbVar4;
-  if (this + 0xc != *(TextEngine **)((char *)this + 8)) {
+  if ((TextEngine *)((char *)&this->lineBuffer) != (*(TextEngine **)&this->lines)) {
     uStack_c4 = 0x42c017;
     ghidra::lib::vector___Assign_range();
   }
-  ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 0x70),(ghidra::lib::function_t *)&stack0x00000034);
-  this_01 = (std::string *)((char *)this + 0x98);
+  ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)&this->field_0x070,(ghidra::lib::function_t *)&stack0x00000034);
+  this_01 = (std::string *)&this->documentFooter;
   if (this_01 != (std::string *)&stack0x0000001c) {
     pbVar5 = (std::string *)&stack0x0000001c;
     if (0xf < in_stack_00000030) {
@@ -79,11 +79,11 @@ void TextEngine::showDocument(std::string hg_pdb_p0, std::string hg_pdb_p1, std:
     ghidra::str::assign(this_01,(char *)pbVar5,in_stack_0000002c);
     this_01 = extraout_ECX;
   }
-  *(undefined4 *)((char *)this + 100) = 1;
-  this_00 = (ghidra::vector *)((char *)this + 0xb0);
-  *(undefined4 *)((char *)this + 0x68) = 0;
+  this->mode = 1;
+  this_00 = (ghidra::vector *)&this->documentLines;
+  this->scrollStart = 0;
   ghidra::lib::_Destroy_range___x28_x29(this_01,pbVar4,unaff_EDI);
-  *(undefined4 *)((char *)this + 0xb4) = *(undefined4 *)this_00;
+  (*(undefined4 *)((char *)&this->documentLines + 0x4)) = *(undefined4 *)this_00;
   bVar1 = false;
   bVar2 = false;
   local_4c = 0;
@@ -118,7 +118,7 @@ LAB_0042c505:
           *(char *)ppppcVar9 = '\0';
         }
         bVar3 = false;
-        if ((uint)(iVar14 + 1 + local_1c) < *(uint *)((char *)this + 0x20)) {
+        if ((uint)(iVar14 + 1 + local_1c) < this->width) {
           ppppuVar8 = local_2c;
           if (0xf < local_18) {
             ppppuVar8 = (undefined4 ****)local_2c[0];
@@ -135,14 +135,14 @@ LAB_0042c505:
         else {
           bVar3 = true;
         }
-        pbVar4 = *(std::string **)((char *)this + 0xb4);
-        if (*(std::string **)((char *)this + 0xb8) == pbVar4) {
+        pbVar4 = (*(std::string **)((char *)&this->documentLines + 0x4));
+        if ((*(std::string **)((char *)&this->documentLines + 0x8)) == pbVar4) {
           ghidra::lib::vector___Emplace_reallocate
                     (this_00,(std::string *)pbVar4,(std::string *)local_2c);
         }
         else {
           ghidra::str::ctor(pbVar4,(std::string *)local_2c);
-          *(int *)((char *)this + 0xb4) = *(int *)((char *)this + 0xb4) + 0x18;
+          (*(int *)((char *)&this->documentLines + 0x4)) = (*(int *)((char *)&this->documentLines + 0x4)) + 0x18;
         }
         local_1c = 0;
         ppppuVar8 = local_2c;
@@ -259,15 +259,15 @@ LAB_0042c250:
                 puVar7 = param_2;
               }
               if (*(char *)((int)puVar7 + uVar15) == ' ') {
-                if (*(int *)((char *)this + 0x20) <= iVar14 + iVar12) {
-                  pbVar4 = *(std::string **)((char *)this + 0xb4);
-                  if (*(std::string **)((char *)this + 0xb8) == pbVar4) {
+                if (this->width <= iVar14 + iVar12) {
+                  pbVar4 = (*(std::string **)((char *)&this->documentLines + 0x4));
+                  if ((*(std::string **)((char *)&this->documentLines + 0x8)) == pbVar4) {
                     ghidra::lib::vector___Emplace_reallocate
                               (this_00,(std::string *)pbVar4,(std::string *)local_2c);
                   }
                   else {
                     ghidra::str::ctor(pbVar4,(std::string *)local_2c);
-                    *(int *)((char *)this + 0xb4) = *(int *)((char *)this + 0xb4) + 0x18;
+                    (*(int *)((char *)&this->documentLines + 0x4)) = (*(int *)((char *)&this->documentLines + 0x4)) + 0x18;
                   }
                   local_1c = 0;
                   ppppuVar8 = local_2c;
@@ -309,7 +309,7 @@ LAB_0042c250:
                 iVar12 = local_94;
               }
               else {
-                if (iVar12 + 1 + iVar14 < *(int *)((char *)this + 0x20)) {
+                if (iVar12 + 1 + iVar14 < this->width) {
                   uStack_c4 = 0x42c499;
                   pcVar6 = (char *)strUsingArgs((char *)local_74);
                   // [seh] local_8._0_1_ = 8;
@@ -335,14 +335,14 @@ LAB_0042c250:
                   local_74[0] = (void *)((uint)local_74[0] & 0xffffff00);
                   goto LAB_0042c250;
                 }
-                pbVar4 = *(std::string **)((char *)this + 0xb4);
-                if (*(std::string **)((char *)this + 0xb8) == pbVar4) {
+                pbVar4 = (*(std::string **)((char *)&this->documentLines + 0x4));
+                if ((*(std::string **)((char *)&this->documentLines + 0x8)) == pbVar4) {
                   ghidra::lib::vector___Emplace_reallocate
                             (this_00,(std::string *)pbVar4,(std::string *)local_2c);
                 }
                 else {
                   ghidra::str::ctor(pbVar4,(std::string *)local_2c);
-                  *(int *)((char *)this + 0xb4) = *(int *)((char *)this + 0xb4) + 0x18;
+                  (*(int *)((char *)&this->documentLines + 0x4)) = (*(int *)((char *)&this->documentLines + 0x4)) + 0x18;
                 }
                 local_1c = 0;
                 ppppuVar8 = local_2c;
@@ -395,14 +395,14 @@ LAB_0042c250:
       ghidra::str::append((std::string *)local_2c,(char *)ppppcVar9,local_34);
     }
     if (local_1c != 0) {
-      pbVar4 = *(std::string **)((char *)this + 0xb4);
-      if (*(std::string **)((char *)this + 0xb8) == pbVar4) {
+      pbVar4 = (*(std::string **)((char *)&this->documentLines + 0x4));
+      if ((*(std::string **)((char *)&this->documentLines + 0x8)) == pbVar4) {
         ghidra::lib::vector___Emplace_reallocate
                   (this_00,(std::string *)pbVar4,(std::string *)local_2c);
       }
       else {
         ghidra::str::ctor(pbVar4,(std::string *)local_2c);
-        *(int *)((char *)this + 0xb4) = *(int *)((char *)this + 0xb4) + 0x18;
+        (*(int *)((char *)&this->documentLines + 0x4)) = (*(int *)((char *)&this->documentLines + 0x4)) + 0x18;
       }
       local_1c = 0;
       ppppuVar8 = local_2c;
@@ -532,34 +532,34 @@ void TextEngine::finishShowingDocument()
   // [cookie] pbVar4 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   ghidra::lib::_Destroy_range___x28_x29((std::string *)this,pbVar4,unaff_EDI);
-  *(undefined4 *)((char *)this + 0xb4) = *(undefined4 *)((char *)this + 0xb0);
-  *(undefined4 *)((char *)this + 100) = 0;
-  *(undefined4 *)((char *)this + 0x68) = 0;
-  ghidra::str::assign((std::string *)((char *)this + 0x98),"",0);
-  puVar2 = *(undefined4 **)((char *)this + 8);
+  (*(undefined4 *)((char *)&this->documentLines + 0x4)) = (*(undefined4 *)&this->documentLines);
+  this->mode = 0;
+  this->scrollStart = 0;
+  ghidra::str::assign((std::string *)&this->documentFooter,"",0);
+  puVar2 = (*(undefined4 **)&this->lines);
   ghidra::lib::_Destroy_range___x28_x29(extraout_ECX,pbVar4,unaff_EDI);
   puVar2[1] = *puVar2;
   render();
-  pvVar5 = *(ghidra::vector **)((char *)this + 8);
-  pvVar1 = (ghidra::vector *)((char *)this + 0xc);
+  pvVar5 = (*(ghidra::vector **)&this->lines);
+  pvVar1 = (ghidra::vector *)&this->lineBuffer;
   if (pvVar5 != pvVar1) {
-    ghidra::lib::vector___Assign_range(pvVar5,*(undefined4 *)pvVar1,*(undefined4 *)((char *)this + 0x10),this);
+    ghidra::lib::vector___Assign_range(pvVar5,*(undefined4 *)pvVar1,(*(undefined4 *)((char *)&this->lineBuffer + 0x4)),this);
     pvVar5 = (ghidra::vector *)extraout_ECX_00;
   }
   ghidra::lib::_Destroy_range___x28_x29((std::string *)pvVar5,pbVar4,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x10) = *(undefined4 *)pvVar1;
-  if (*(int **)((char *)this + 0x14c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x14c) + 8))();
+  (*(undefined4 *)((char *)&this->lineBuffer + 0x4)) = *(undefined4 *)pvVar1;
+  if ((*(int **)((char *)&this->field_0x128 + 0x24)) != (int *)0x0) {
+    (**(code **)(*(*(int **)((char *)&this->field_0x128 + 0x24)) + 8))();
   }
   render();
-  if (*(int **)((char *)this + 0x94) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x94) + 8))();
+  if ((*(int **)((char *)&this->field_0x070 + 0x24)) != (int *)0x0) {
+    (**(code **)(*(*(int **)((char *)&this->field_0x070 + 0x24)) + 8))();
   }
   // [seh] local_8 = 0;
-  pTVar3 = *(TextEngine **)((char *)this + 0x94);
+  pTVar3 = (*(TextEngine **)((char *)&this->field_0x070 + 0x24));
   if (pTVar3 != (TextEngine *)0x0) {
-    (**(code **)(*(int *)pTVar3 + 0x10))(pTVar3 != this + 0x70);
-    *(undefined4 *)((char *)this + 0x94) = 0;
+    (**(code **)(*(int *)pTVar3 + 0x10))(pTVar3 != (TextEngine *)((char *)&this->field_0x070));
+    (*(undefined4 *)((char *)&this->field_0x070 + 0x24)) = 0;
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -592,15 +592,15 @@ void TextEngine::renderDocument()
   // [seh] puStack_c = &DAT_005b3cf8;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  puVar1 = *(undefined4 **)((char *)this + 8);
+  puVar1 = (*(undefined4 **)&this->lines);
   ghidra::lib::_Destroy_range_t
             // [cookie] ((std::string *)this,(std::string *)(___security_cookie ^ (uint)&stack0xfffffffc),
              unaff_EDI);
   puVar1[1] = *puVar1;
   render();
-  iVar5 = *(int *)((char *)this + 0x68);
-  iVar4 = *(int *)((char *)this + 0x24) + -1;
-  local_1c = (*(int *)((char *)this + 0xb4) - *(int *)((char *)this + 0xb0)) / 0x18;
+  iVar5 = this->scrollStart;
+  iVar4 = this->height + -1;
+  local_1c = ((*(int *)((char *)&this->documentLines + 0x4)) - (*(int *)&this->documentLines)) / 0x18;
   if ((uint)(iVar5 + iVar4) <= local_1c) {
     local_1c = iVar5 + iVar4;
   }
@@ -610,7 +610,7 @@ void TextEngine::renderDocument()
     local_18 = iVar5 * 0x18;
     do {
       ghidra::str::ctor
-                ((std::string *)local_3c,(std::string *)(*(int *)((char *)this + 0xb0) + local_18));
+                ((std::string *)local_3c,(std::string *)((*(int *)&this->documentLines) + local_18));
       // [seh] local_8 = 0;
       ghidra::str::ctor(abStack_64,(std::string *)local_3c);
       addLineWithWrap(*(std::string *)(abStack_64), 0);
@@ -685,16 +685,16 @@ void TextEngine::renderDocumentFooter()
   // [seh] local_1c = ExceptionList;
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
-  pwVar2 = (word *)((char *)this + 0x98);
+  pwVar2 = (word *)&this->documentFooter;
   strUsingArgs((char *)&local_54);
   local_14 = 0;
-  if (*(int *)((char *)this + 0x24) - 1U < (uint)((*(int *)((char *)this + 0xb4) - *(int *)((char *)this + 0xb0)) / 0x18)) {
-    if (0xf < *(uint *)((char *)this + 0xa8)) {
+  if (this->height - 1U < (uint)(((*(int *)((char *)&this->documentLines + 0x4)) - (*(int *)&this->documentLines)) / 0x18)) {
+    if (0xf < (*(uint *)((char *)&this->documentFooter + 0x10))) {
       local_2c = 0;
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       pwVar1 = pwVar2;
-      if (0xf < *(uint *)((char *)this + 0xac)) {
+      if (0xf < (*(uint *)((char *)&this->documentFooter + 0x14))) {
         pwVar1 = *(word **)pwVar2;
       }
       ghidra::str::assign((std::string *)&local_3c,(char *)pwVar1,0xf);
@@ -716,10 +716,10 @@ void TextEngine::renderDocumentFooter()
       else {
         // [mislabelled-dtor] word::~word(pwVar2);
         *(void **)pwVar2 = local_3c;
-        *(undefined4 *)((char *)this + 0x9c) = uStack_38;
-        *(undefined4 *)((char *)this + 0xa0) = uStack_34;
-        *(undefined4 *)((char *)this + 0xa4) = uStack_30;
-        *(ulonglong *)((char *)this + 0xa8) = CONCAT44(uStack_28,local_2c);
+        (*(undefined4 *)((char *)&this->documentFooter + 0x4)) = uStack_38;
+        (*(undefined4 *)((char *)&this->documentFooter + 0x8)) = uStack_34;
+        (*(undefined4 *)((char *)&this->documentFooter + 0xc)) = uStack_30;
+        (*(ulonglong *)((char *)&this->documentFooter + 0x10)) = CONCAT44(uStack_28,local_2c);
       }
     }
     pwVar2 = (word *)strUsingArgs((char *)&local_3c);
@@ -821,11 +821,11 @@ void TextEngine::renderList()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  this_00 = (TextEngine *)(*(int *)((char *)this + 0xe0) - *(int *)((char *)this + 0xdc));
+  this_00 = (TextEngine *)((*(int *)((char *)&this->listLines + 0x4)) - (*(int *)&this->listLines));
   uVar7 = 0;
-  uVar5 = *(int *)((char *)this + 0x24) - 1;
+  uVar5 = this->height - 1;
   if (uVar5 < (uint)((int)this_00 / 0x18)) {
-    this_00 = *(TextEngine **)((char *)this + 0xbc);
+    this_00 = (*(TextEngine **)&this->listSelection);
     uVar1 = uVar5;
     while ((int)uVar1 <= (int)this_00) {
       uVar1 = uVar7 + uVar5 * 2;
@@ -835,13 +835,13 @@ void TextEngine::renderList()
   iVar6 = uVar5 + uVar7;
   *(byte *)&TVar2 = 0;
   local_30 = iVar6;
-  if (((char *)this)[0xc0] != (byte)0x0) {
+  if (this->listEmpty != (byte)0x0) {
     addLinef(this_00,(char *)this);
-    TVar2 = ((char *)this)[0xc0];
+    TVar2 = this->listEmpty;
   }
   if ((int)uVar7 < (int)(iVar6 - (uint)(TVar2 != (byte)0x0))) {
     do {
-      if (uVar7 < (uint)((*(int *)((char *)this + 0xe0) - *(int *)((char *)this + 0xdc)) / 0x18)) {
+      if (uVar7 < (uint)(((*(int *)((char *)&this->listLines + 0x4)) - (*(int *)&this->listLines)) / 0x18)) {
         uStack_58 = 0x42d21d;
         addLinef((TextEngine *)" ",(char *)this);
       }
@@ -849,7 +849,7 @@ void TextEngine::renderList()
         addBlankLine();
       }
       uVar7 = uVar7 + 1;
-    } while ((int)uVar7 < (int)(local_30 - (uint)(((char *)this)[0xc0] != (byte)0x0)));
+    } while ((int)uVar7 < (int)(local_30 - (uint)(this->listEmpty != (byte)0x0)));
   }
   strUsingArgs((char *)local_2c);
   // [seh] local_8 = 0;
@@ -902,43 +902,43 @@ void TextEngine::finishShowingList(bool param_1)
   // [seh] ExceptionList = &local_10;
   pTVar5 = this;
   ghidra::lib::_Destroy_range___x28_x29((std::string *)this,pbVar3,unaff_EDI);
-  *(undefined4 *)((char *)this + 0xe0) = *(undefined4 *)((char *)this + 0xdc);
-  puVar2 = *(undefined4 **)((char *)this + 8);
+  (*(undefined4 *)((char *)&this->listLines + 0x4)) = (*(undefined4 *)&this->listLines);
+  puVar2 = (*(undefined4 **)&this->lines);
   ghidra::lib::_Destroy_range___x28_x29((std::string *)pTVar5,pbVar3,unaff_EDI);
   puVar2[1] = *puVar2;
   render();
-  pvVar4 = *(ghidra::vector **)((char *)this + 8);
-  pvVar1 = (ghidra::vector *)((char *)this + 0xc);
+  pvVar4 = (*(ghidra::vector **)&this->lines);
+  pvVar1 = (ghidra::vector *)&this->lineBuffer;
   if (pvVar4 != pvVar1) {
     ghidra::lib::vector___Assign_range
-              (pvVar4,*(undefined4 *)pvVar1,*(undefined4 *)((char *)this + 0x10),_param_1);
+              (pvVar4,*(undefined4 *)pvVar1,(*(undefined4 *)((char *)&this->lineBuffer + 0x4)),_param_1);
     pvVar4 = (ghidra::vector *)extraout_ECX;
   }
   ghidra::lib::_Destroy_range___x28_x29((std::string *)pvVar4,pbVar3,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x10) = *(undefined4 *)pvVar1;
-  *(undefined4 *)((char *)this + 100) = 0;
-  if (((char *)this)[0xc0] != (byte)0x0) {
-    *(undefined4 *)((char *)this + 0xbc) = 0xffffffff;
+  (*(undefined4 *)((char *)&this->lineBuffer + 0x4)) = *(undefined4 *)pvVar1;
+  this->mode = 0;
+  if (this->listEmpty != (byte)0x0) {
+    this->listSelection = 0xffffffff;
   }
   if (param_1 != false) {
-    _param_1 = *(undefined4 *)((char *)this + 0xbc);
-    if (*(int **)((char *)this + 0x124) == (int *)0x0) {
+    _param_1 = this->listSelection;
+    if ((*(int **)((char *)&this->field_0x100 + 0x24)) == (int *)0x0) {
                     // WARNING: Subroutine does not return
       std::_Xbad_function_call();
     }
-    (**(code **)(**(int **)((char *)this + 0x124) + 8))(&param_1);
+    (**(code **)(*(*(int **)((char *)&this->field_0x100 + 0x24)) + 8))(&param_1);
     // [seh] local_8 = 0;
-    pTVar5 = *(TextEngine **)((char *)this + 0x124);
+    pTVar5 = (*(TextEngine **)((char *)&this->field_0x100 + 0x24));
     if (pTVar5 != (TextEngine *)0x0) {
-      (**(code **)(*(int *)pTVar5 + 0x10))(pTVar5 != this + 0x100);
-      *(undefined4 *)((char *)this + 0x124) = 0;
+      (**(code **)((*(int *)&pTVar5->textField) + 0x10))(pTVar5 != (TextEngine *)((char *)&this->field_0x100));
+      (*(undefined4 *)((char *)&this->field_0x100 + 0x24)) = 0;
     }
     // [seh] local_8 = 0xffffffff;
   }
-  *(undefined4 *)((char *)this + 0xbc) = 0;
-  ghidra::str::assign((std::string *)((char *)this + 0xe8),"",0);
-  if (*(int **)((char *)this + 0x14c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x14c) + 8))();
+  this->listSelection = 0;
+  ghidra::str::assign((std::string *)&this->listFooter,"",0);
+  if ((*(int **)((char *)&this->field_0x128 + 0x24)) != (int *)0x0) {
+    (**(code **)(*(*(int **)((char *)&this->field_0x128 + 0x24)) + 8))();
   }
   render();
   // [seh] ExceptionList = local_10;
@@ -970,7 +970,7 @@ void TextEngine::render()
   int iStack_20;
   
   iVar5 = 0x50;
-  iVar6 = *(int *)this;
+  iVar6 = (*(int *)&this->textField);
   puVar4 = (undefined1 *)(iVar6 + 0x43c);
   do {
     iVar3 = 0x32;
@@ -985,57 +985,57 @@ void TextEngine::render()
     iVar5 = iVar5 + -1;
   } while (iVar5 != 0);
   *(undefined1 *)(iVar6 + 0x428) = 1;
-  iStack_20 = *(int *)((char *)this + 0x24) + -1;
-  if (((char *)this)[0x28] == (byte)0x0) {
-    iStack_20 = *(int *)((char *)this + 0x24);
+  iStack_20 = this->height + -1;
+  if (this->hasTitle == (byte)0x0) {
+    iStack_20 = this->height;
   }
   iVar6 = iStack_20 + -1;
-  if (((char *)this)[0x29] == (byte)0x0) {
+  if (this->hasBottomText == (byte)0x0) {
     iVar6 = iStack_20;
   }
-  if (((char *)this)[0x28] != (byte)0x0) {
+  if (this->hasTitle != (byte)0x0) {
     ghidra::str::ctor
-              ((std::string *)&uStack_34,(std::string *)((char *)this + 0x2c));
-    (*(TextField **)this)->setText(*(std::string *)(&uStack_34), false, false);
+              ((std::string *)&uStack_34,(std::string *)&this->title);
+    (this->textField)->setText(*(std::string *)(&uStack_34), false, false);
     iStack_20 = extraout_ECX_00;
   }
-  iStack_24 = *(int *)((char *)this + 0x20) + -1;
-  local_30 = *(undefined2 *)((char *)this + 0x5c);
+  iStack_24 = this->width + -1;
+  local_30 = (*(undefined2 *)&this->titleColor);
   iStack_28 = 0;
-  local_2e = ((char *)this)[0x5e];
+  local_2e = (*(byte *)((char *)&this->titleColor + 0x2));
   uStack_34 = 0x42d500;
-  (*(TextField **)this)->paintBackground(Color3B(), 0, 0, 0, 0);
-  if (((char *)this)[0x29] != (byte)0x0) {
+  (this->textField)->paintBackground(Color3B(), 0, 0, 0, 0);
+  if (this->hasBottomText != (byte)0x0) {
     ghidra::str::ctor
-              ((std::string *)&uStack_34,(std::string *)((char *)this + 0x44));
-    (*(TextField **)this)->setText(*(std::string *)(&uStack_34), false, false);
+              ((std::string *)&uStack_34,(std::string *)&this->bottomText);
+    (this->textField)->setText(*(std::string *)(&uStack_34), false, false);
   }
-  iStack_24 = *(int *)((char *)this + 0x20) + -1;
-  local_30 = *(undefined2 *)((char *)this + 0x5f);
-  local_2e = ((char *)this)[0x61];
+  iStack_24 = this->width + -1;
+  local_30 = (*(undefined2 *)&this->bottomColor);
+  local_2e = (*(byte *)((char *)&this->bottomColor + 0x2));
   uStack_34 = 0x42d53d;
   iStack_28 = iVar6;
-  (*(TextField **)this)->paintBackground(Color3B(), 0, 0, 0, 0);
+  (this->textField)->paintBackground(Color3B(), 0, 0, 0, 0);
   uVar8 = 0;
   if (0 < iVar6) {
     do {
-      iVar5 = **(int **)((char *)this + 8);
-      uVar1 = ((*(int **)((char *)this + 8))[1] - iVar5) / 0x18;
+      iVar5 = *(*(int **)&this->lines);
+      uVar1 = (((*(int **)&this->lines))[1] - iVar5) / 0x18;
       if (uVar8 < uVar1) {
         uVar7 = uVar8 + 1;
-        if (((char *)this)[0x29] == (byte)0x0) {
+        if (this->hasBottomText == (byte)0x0) {
           uVar7 = uVar8;
         }
         ghidra::str::ctor
                   ((std::string *)&uStack_34,
                    (std::string *)(iVar5 + ((uVar1 - uVar8) + -1) * 0x18));
-        (*(TextField **)this)->setText(*(std::string *)(&uStack_34), false, false);
+        (this->textField)->setText(*(std::string *)(&uStack_34), false, false);
       }
       uVar8 = uVar8 + 1;
     } while ((int)uVar8 < iVar6);
   }
   iStack_20 = 0x42d5a3;
-  (*(TextField **)this)->update();
+  (this->textField)->update();
   return;
 }
 
@@ -1264,7 +1264,7 @@ void TextEngine::addLineWithWrap(std::string hg_pdb_p0, int hg_pdb_p1)
                      ghidra::str::ctor
                                ((std::string *)local_60,(std::string *)local_48);
             // [seh] local_8 = 3;
-            ghidra::lib::vector__push_back(*(ghidra::vector **)((char *)this + 8),pbVar7);
+            ghidra::lib::vector__push_back((*(ghidra::vector **)&this->lines),pbVar7);
             // [seh] local_8 = 2;
             uVar4 = local_8;
             // [seh] local_8 = 2;
@@ -1436,7 +1436,7 @@ LAB_0042d952:
                 uStack_9c = 0x42dbba;
                 ghidra::str::assign((std::string *)local_60,"",0);
                 // [seh] local_8 = 6;
-                ghidra::lib::vector__push_back(*(ghidra::vector **)((char *)this + 8),(std::string *)local_60);
+                ghidra::lib::vector__push_back((*(ghidra::vector **)&this->lines),(std::string *)local_60);
                 // [seh] local_8 = 2;
                 if (0xf < local_4c) {
                   pnVar13 = (nothrow_t *)(local_4c + 1);
@@ -1457,7 +1457,7 @@ LAB_0042d952:
                            ghidra::str::ctor
                                      ((std::string *)local_60,(std::string *)local_48);
                   // [seh] local_8 = 4;
-                  ghidra::lib::vector__push_back(*(ghidra::vector **)((char *)this + 8),pbVar7);
+                  ghidra::lib::vector__push_back((*(ghidra::vector **)&this->lines),pbVar7);
                   // [seh] local_8 = 2;
                   if (0xf < local_4c) {
                     pnVar13 = (nothrow_t *)(local_4c + 1);
@@ -1472,7 +1472,7 @@ LAB_0042d952:
                     uStack_9c = 0x42dad3;
                     operator_delete(ppppuVar8,pnVar13);
                   }
-                  pvVar1 = *(ghidra::vector **)((char *)this + 8);
+                  pvVar1 = (*(ghidra::vector **)&this->lines);
                   pbVar7 = *(std::string **)(pvVar1 + 4);
                   if (*(std::string **)(pvVar1 + 8) == pbVar7) {
                     uStack_9c = 0x42dafa;
@@ -1496,7 +1496,7 @@ LAB_0042d952:
                            ghidra::str::ctor
                                      ((std::string *)local_60,(std::string *)local_48);
                   // [seh] local_8 = 5;
-                  ghidra::lib::vector__push_back(*(ghidra::vector **)((char *)this + 8),pbVar7);
+                  ghidra::lib::vector__push_back((*(ghidra::vector **)&this->lines),pbVar7);
                   // [seh] local_8 = 2;
                   if (0xf < local_4c) {
                     pnVar13 = (nothrow_t *)(local_4c + 1);
@@ -1551,7 +1551,7 @@ LAB_0042dc2e:
                    ghidra::str::ctor
                              ((std::string *)local_60,(std::string *)local_48);
           // [seh] local_8 = 7;
-          ghidra::lib::vector__push_back(*(ghidra::vector **)((char *)this + 8),pbVar7);
+          ghidra::lib::vector__push_back((*(ghidra::vector **)&this->lines),pbVar7);
           // [seh] local_8 = 2;
           if (0xf < local_4c) {
             pnVar13 = (nothrow_t *)(local_4c + 1);
@@ -1587,7 +1587,7 @@ LAB_0042dc94:
         }
       }
       if (local_38 != 0) {
-        pvVar1 = *(ghidra::vector **)((char *)this + 8);
+        pvVar1 = (*(ghidra::vector **)&this->lines);
         pbVar7 = *(std::string **)(pvVar1 + 4);
         if (*(std::string **)(pvVar1 + 8) == pbVar7) {
           uStack_9c = 0x42dd01;
@@ -1633,7 +1633,7 @@ LAB_0042dc94:
     }
   }
   else {
-    pvVar1 = *(ghidra::vector **)((char *)this + 8);
+    pvVar1 = (*(ghidra::vector **)&this->lines);
     pbVar7 = *(std::string **)(pvVar1 + 4);
     if (*(std::string **)(pvVar1 + 8) == pbVar7) {
       uStack_9c = 0x42de71;
@@ -1645,9 +1645,9 @@ LAB_0042dc94:
       *(int *)(pvVar1 + 4) = *(int *)(pvVar1 + 4) + 0x18;
     }
   }
-  piVar17 = *(int **)((char *)this + 8);
+  piVar17 = (*(int **)&this->lines);
   pbVar15 = (std::string *)*piVar17;
-  if (*(uint *)((char *)this + 0x1c) < (uint)((piVar17[1] - (int)pbVar15) / 0x18)) {
+  if (this->maxLines < (uint)((piVar17[1] - (int)pbVar15) / 0x18)) {
     do {
       ghidra::lib::_Move_unchecked___x28_x29(pbVar15,pbVar6,unaff_EDI);
       iVar16 = piVar17[1];
@@ -1669,9 +1669,9 @@ LAB_0042dc94:
       *(undefined4 *)(iVar16 + -4) = 0xf;
       *(undefined1 *)(iVar16 + -0x18) = 0;
       piVar17[1] = piVar17[1] + -0x18;
-      piVar17 = *(int **)((char *)this + 8);
+      piVar17 = (*(int **)&this->lines);
       pbVar15 = (std::string *)*piVar17;
-    } while (*(uint *)((char *)this + 0x1c) < (uint)((piVar17[1] - (int)pbVar15) / 0x18));
+    } while (this->maxLines < (uint)((piVar17[1] - (int)pbVar15) / 0x18));
   }
   if (0xf < in_stack_0000001c) {
     pnVar13 = (nothrow_t *)(in_stack_0000001c + 1);
@@ -1724,7 +1724,7 @@ void TextEngine::addBlankLine()
   uStack_28 = 0xf;
   local_3c = (void *)((uint)local_3c & 0xffffff00);
   local_14 = 0;
-  this_00 = *(ghidra::vector **)((char *)this + 8);
+  this_00 = (*(ghidra::vector **)&this->lines);
   pbVar1 = *(std::string **)(this_00 + 4);
   if (*(std::string **)(this_00 + 8) == pbVar1) {
     ghidra::lib::vector___Emplace_reallocate(this_00,pbVar1,(std::string *)&local_3c);
@@ -1857,13 +1857,13 @@ void TextEngine::setBottomText(std::string hg_pdb_p0, Color3B hg_pdb_p1)
   // [cookie] pcVar2 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  *(undefined2 *)((char *)this + 0x5f) = uStack0000001c;
-  ((char *)this)[0x61] = TStack0000001e;
+  (*(undefined2 *)&this->bottomColor) = uStack0000001c;
+  (*(byte *)((char *)&this->bottomColor + 0x2)) = TStack0000001e;
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
-  pbVar7 = (std::string *)((char *)this + 0x44);
+  pbVar7 = (std::string *)&this->bottomText;
   if (bVar1) {
     ghidra::str::assign(pbVar7,"",0);
-    ((char *)this)[0x29] = (byte)0x0;
+    this->hasBottomText = (byte)0x0;
     uVar5 = in_stack_00000018;
     pbVar6 = param_2;
   }
@@ -1877,7 +1877,7 @@ void TextEngine::setBottomText(std::string hg_pdb_p0, Color3B hg_pdb_p1)
       uVar5 = in_stack_00000018;
       pbVar6 = param_2;
     }
-    ((char *)this)[0x29] = (byte)0x1;
+    this->hasBottomText = (byte)0x1;
   }
   if (0xf < uVar5) {
     pnVar4 = (nothrow_t *)(uVar5 + 1);
