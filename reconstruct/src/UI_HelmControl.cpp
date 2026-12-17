@@ -8,21 +8,21 @@
 void UI_HelmControl::cleanupRender()
 
 {
-  if (*(int **)((char *)this + 0x428) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x428) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x428) = 0;
+  if ((*(int **)&this->backgroundSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->backgroundSprite) + 0x138))(1);
+    (*(undefined4 *)&this->backgroundSprite) = 0;
   }
-  if (*(int **)((char *)this + 0x42c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x42c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x42c) = 0;
+  if ((*(int **)&this->headingSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->headingSprite) + 0x138))(1);
+    (*(undefined4 *)&this->headingSprite) = 0;
   }
-  if (*(int **)((char *)this + 0x430) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x430) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x430) = 0;
+  if ((*(int **)&this->moveAngleSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->moveAngleSprite) + 0x138))(1);
+    (*(undefined4 *)&this->moveAngleSprite) = 0;
   }
-  if (*(int **)((char *)this + 0x434) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x434) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x434) = 0;
+  if ((*(int **)&this->selectorSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->selectorSprite) + 0x138))(1);
+    (*(undefined4 *)&this->selectorSprite) = 0;
   }
   return;
 }
@@ -62,7 +62,7 @@ void UI_HelmControl::render()
   // [seh] local_8 = 0;
   pSVar3 = cocos2d::Sprite::create(pbVar2);
   // [seh] local_8 = 0xffffffff;
-  *(Sprite **)((char *)this + 0x428) = pSVar3;
+  this->backgroundSprite = pSVar3;
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     pvVar5 = local_2c[0];
@@ -79,16 +79,16 @@ void UI_HelmControl::render()
   local_34 = 0x3f000000;
   local_30 = 0x3f000000;
   // [seh] local_8 = 1;
-  (**(code **)(**(int **)((char *)this + 0x428) + 0xa0))(&local_34);
+  (**(code **)(*(*(int **)&this->backgroundSprite) + 0xa0))(&local_34);
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x428) + 0x48))(0x42200000,0x42200000);
-  (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x428));
+  (**(code **)(*(*(int **)&this->backgroundSprite) + 0x48))(0x42200000,0x42200000);
+  (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->backgroundSprite));
   pbVar2 = (std::string *)
            strUsingArgs((char *)local_2c,"%c_Helm_Heading.png",(int)(char)g_gameData[0xd4]);
   // [seh] local_8 = 2;
   pSVar3 = cocos2d::Sprite::create(pbVar2);
   // [seh] local_8 = 0xffffffff;
-  *(Sprite **)((char *)this + 0x42c) = pSVar3;
+  this->headingSprite = pSVar3;
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     pvVar5 = local_2c[0];
@@ -105,17 +105,17 @@ void UI_HelmControl::render()
   local_34 = 0x3f000000;
   local_30 = 0x3f000000;
   // [seh] local_8 = 3;
-  (**(code **)(**(int **)((char *)this + 0x42c) + 0xa0))(&local_34);
+  (**(code **)(*(*(int **)&this->headingSprite) + 0xa0))(&local_34);
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x42c) + 0x48))(0x42200000,0x42200000);
-  (**(code **)(**(int **)((char *)this + 0x42c) + 0xbc))((float)*(double *)((char *)this + 0x440));
-  (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x42c));
+  (**(code **)(*(*(int **)&this->headingSprite) + 0x48))(0x42200000,0x42200000);
+  (**(code **)(*(*(int **)&this->headingSprite) + 0xbc))((float)this->shipHeading);
+  (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->headingSprite));
   pbVar2 = (std::string *)
            strUsingArgs((char *)local_2c,"%c_Helm_MoveAngle.png",(int)(char)g_gameData[0xd4]);
   // [seh] local_8 = 4;
   pSVar3 = cocos2d::Sprite::create(pbVar2);
   // [seh] local_8 = 0xffffffff;
-  *(Sprite **)((char *)this + 0x430) = pSVar3;
+  this->moveAngleSprite = pSVar3;
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     pvVar5 = local_2c[0];
@@ -132,22 +132,22 @@ void UI_HelmControl::render()
   local_34 = 0x3f000000;
   local_30 = 0x3f000000;
   // [seh] local_8 = 5;
-  (**(code **)(**(int **)((char *)this + 0x430) + 0xa0))(&local_34);
+  (**(code **)(*(*(int **)&this->moveAngleSprite) + 0xa0))(&local_34);
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x430) + 0x48))(0x42200000,0x42200000);
-  if (*(double *)((char *)this + 0x438) == -1.0) {
-    (**(code **)(**(int **)((char *)this + 0x430) + 0xb4))(0);
+  (**(code **)(*(*(int **)&this->moveAngleSprite) + 0x48))(0x42200000,0x42200000);
+  if (this->motionAngle == -1.0) {
+    (**(code **)(*(*(int **)&this->moveAngleSprite) + 0xb4))(0);
   }
   else {
-    (**(code **)(**(int **)((char *)this + 0x430) + 0xbc))((float)*(double *)((char *)this + 0x438));
+    (**(code **)(*(*(int **)&this->moveAngleSprite) + 0xbc))((float)this->motionAngle);
   }
-  (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x430));
+  (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->moveAngleSprite));
   pbVar2 = (std::string *)
            strUsingArgs((char *)local_2c,"%c_Helm_Selector.png",(int)(char)g_gameData[0xd4]);
   // [seh] local_8 = 6;
   pSVar3 = cocos2d::Sprite::create(pbVar2);
   // [seh] local_8 = 0xffffffff;
-  *(Sprite **)((char *)this + 0x434) = pSVar3;
+  this->selectorSprite = pSVar3;
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     pvVar5 = local_2c[0];
@@ -164,24 +164,24 @@ void UI_HelmControl::render()
   local_3c = 0x3f000000;
   local_38 = 0x3f000000;
   // [seh] local_8 = 7;
-  (**(code **)(**(int **)((char *)this + 0x434) + 0xa0))(&local_3c);
+  (**(code **)(*(*(int **)&this->selectorSprite) + 0xa0))(&local_3c);
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x434) + 0x48))(0x42200000,0x42200000);
+  (**(code **)(*(*(int **)&this->selectorSprite) + 0x48))(0x42200000,0x42200000);
   if (*(int *)(g_gameData + 0xd0) == 0) {
     dVar7 = 0.0;
   }
   else {
     dVar7 = (double)*(float *)(*(int *)(g_gameData + 0xd0) + 0x128);
   }
-  if ((*(double *)((char *)this + 0x448) == dVar7) || (*(double *)((char *)this + 0x448) == -1.0)) {
-    (**(code **)(**(int **)((char *)this + 0x434) + 0xb4))(0);
+  if ((this->selectedHeading == dVar7) || (this->selectedHeading == -1.0)) {
+    (**(code **)(*(*(int **)&this->selectorSprite) + 0xb4))(0);
   }
   else {
-    (**(code **)(**(int **)((char *)this + 0x434) + 0xbc))((float)PresentationData::m_selectedHeading);
+    (**(code **)(*(*(int **)&this->selectorSprite) + 0xbc))((float)PresentationData::m_selectedHeading);
   }
-  (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x434));
+  (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->selectorSprite));
   iVar1 = *(int *)this;
-  uVar4 = (**(code **)(**(int **)((char *)this + 0x428) + 0xb0))();
+  uVar4 = (**(code **)(*(*(int **)&this->backgroundSprite) + 0xb0))();
   (**(code **)(iVar1 + 0xac))(uVar4);
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;
@@ -207,11 +207,11 @@ void UI_HelmControl::specialDataCheckFunction(float param_1)
     else {
       dVar2 = (double)*(float *)(*(int *)(g_gameData + 0xd0) + 0x120);
     }
-    if (((dVar3 != *(double *)((char *)this + 0x438)) || (dVar2 != *(double *)((char *)this + 0x440))) ||
-       (PresentationData::m_selectedHeading != *(double *)((char *)this + 0x448))) {
-      *(double *)((char *)this + 0x440) = dVar2;
-      *(double *)((char *)this + 0x438) = dVar3;
-      *(double *)((char *)this + 0x448) = dVar1;
+    if (((dVar3 != this->motionAngle) || (dVar2 != this->shipHeading)) ||
+       (PresentationData::m_selectedHeading != this->selectedHeading)) {
+      this->shipHeading = dVar2;
+      this->motionAngle = dVar3;
+      this->selectedHeading = dVar1;
       (**(code **)(*(int *)this + 0x294))();
     }
   }
