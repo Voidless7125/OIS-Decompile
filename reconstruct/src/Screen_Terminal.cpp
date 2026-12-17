@@ -41,13 +41,13 @@ void Screen_Terminal::configure()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)((char *)this + 0x14) = *(undefined4 *)(g_gameData + 0xd0);
-  *(undefined4 *)((char *)this + 0x18) = 0x2a;
-  *(undefined4 *)((char *)this + 0x1c) = 0x18;
+  (*(undefined4 *)&this->ship) = *(undefined4 *)(g_gameData + 0xd0);
+  this->terminalWidth = 0x2a;
+  this->terminalHeight = 0x18;
   new ((void *)(local_1dc)) Widget();
   // [seh] local_8 = 0;
-  local_1cc = *(undefined4 *)((char *)this + 0x18);
-  local_1c8 = *(undefined4 *)((char *)this + 0x1c);
+  local_1cc = this->terminalWidth;
+  local_1c8 = this->terminalHeight;
   pTVar2 = (TextField *)operator_new(0x15c00);
   // [seh] local_8._0_1_ = 1;
   local_1e0 = (undefined4)((AnimationFrames *)pTVar2);
@@ -56,25 +56,25 @@ void Screen_Terminal::configure()
   uStack_22c = 0x54a6a4;
   pTVar2 = (TextField *)new ((void *)(pTVar2)) TextField();
   // [seh] local_8._0_1_ = 0;
-  *(TextField **)((char *)this + 0x20) = pTVar2;
+  this->textField = pTVar2;
   (pTVar2)->update();
-  (**(code **)(**(int **)((char *)this + 0x20) + 0x2c))();
+  (**(code **)(*(*(int **)&this->textField) + 0x2c))();
   local_1e8 = (code *)0x3f000000;
   local_1e4 = (TerminalEngine *)0x3f000000;
   // [seh] local_8._0_1_ = 2;
-  (**(code **)(**(int **)((char *)this + 0x20) + 0xa0))();
+  (**(code **)(*(*(int **)&this->textField) + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   pCVar6 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x6c) / 2 + 6);
   pCVar7 = (Command *)(float)(*(int *)(*(int *)((char *)this + 0xc) + 0x68) / 2);
-  (**(code **)(**(int **)((char *)this + 0x20) + 0x48))();
-  (*(Ref **)((char *)this + 0x20))->retain();
-  iVar3 = (**(code **)(**(int **)((char *)this + 0x20) + 0xb0))();
+  (**(code **)(*(*(int **)&this->textField) + 0x48))();
+  ((*(Ref **)&this->textField))->retain();
+  iVar3 = (**(code **)(*(*(int **)&this->textField) + 0xb0))();
   local_1e0 = (undefined4)(*(AnimationFrames **)(iVar3 + 4));
-  (**(code **)(**(int **)((char *)this + 0x20) + 0xb0))();
+  (**(code **)(*(*(int **)&this->textField) + 0xb0))();
   pSStack_228 = (Screen_Terminal *)0x54a785;
   debugPrint("DETAIL","Text field = %f, %f");
   iVar3 = *(int *)((char *)this + 0xc);
-  local_1e0 = (undefined4)(*(AnimationFrames **)((char *)this + 0x20));
+  local_1e0 = (undefined4)((*(AnimationFrames **)&this->textField));
   ppAVar1 = *(AnimationFrames ***)(iVar3 + 0x194);
   if (*(AnimationFrames ***)(iVar3 + 0x198) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
@@ -86,24 +86,24 @@ void Screen_Terminal::configure()
   }
   local_1e4 = (TerminalEngine *)operator_new(0xa8);
   iVar3 = (int)(new ((void *)(local_1e4)) TerminalEngine());
-  *(int *)((char *)this + 0x28) = iVar3;
+  (*(int *)&this->terminalEngine) = iVar3;
   local_1ec = ghidra::member_code(&Screen_Terminal::executeCommand);
   local_1e4 = (TerminalEngine *)this;
   ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(iVar3 + 0x18),(ghidra::lib::_Binder_t *)&local_1ec);
   local_1e8 = ghidra::member_code(&Screen_Terminal::updateScreenCall);
   local_1e4 = (TerminalEngine *)this;
-  ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)(*(int *)((char *)this + 0x28) + 0x68),(ghidra::lib::_Binder_t *)&local_1e8)
+  ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)((*(int *)&this->terminalEngine) + 0x68),(ghidra::lib::_Binder_t *)&local_1e8)
   ;
-  *(undefined1 *)(*(int *)((char *)this + 0x28) + 0xd) = 1;
+  *(undefined1 *)((*(int *)&this->terminalEngine) + 0xd) = 1;
   local_1e4 = (TerminalEngine *)operator_new(0x150);
   // [seh] local_8._0_1_ = 3;
-  uVar4 = (undefined4)(new ((TextEngine *)local_1e4) TextEngine(*(TextField **)((char *)this + 0x20),(int)((char *)this + 0x38),
-                     *(int *)((char *)this + 0x18),*(int *)((char *)this + 0x1c),(ghidra::vector *)((char *)this + 0x38)));
+  uVar4 = (undefined4)(new ((TextEngine *)local_1e4) TextEngine(this->textField,(int)&this->lineListBegin,
+                     this->terminalWidth,this->terminalHeight,(ghidra::vector *)&this->lineListBegin));
   // [seh] local_8._0_1_ = 0;
-  *(undefined4 *)((char *)this + 0x24) = uVar4;
+  (*(undefined4 *)&this->textEngine) = uVar4;
   new ((Color3B *)((int)&local_1e0 + 1)) cocos2d::Color3B('\0','\0',0xff);
-  pcStack_230 = (code *)(*(int *)((char *)this + 0x28) + 0x90);
-  if (0xf < *(uint *)(*(int *)((char *)this + 0x28) + 0xa4)) {
+  pcStack_230 = (code *)((*(int *)&this->terminalEngine) + 0x90);
+  if (0xf < *(uint *)((*(int *)&this->terminalEngine) + 0xa4)) {
     pcStack_230 = *(code **)pcStack_230;
   }
   uStack_22c = 3;
@@ -111,7 +111,7 @@ void Screen_Terminal::configure()
   uStack_23c = 0x54a897;
   strUsingArgs((char *)&pSStack_228);
   uStack_22c = 0x54a8a2;
-  (*(TextEngine **)((char *)this + 0x24))->setBottomText(*(std::string *)(&pSStack_228), Color3B());
+  (this->textEngine)->setBottomText(*(std::string *)(&pSStack_228), Color3B());
   local_1e4 = (TerminalEngine *)&ppuStack_234;
   ppuStack_234 = std::_Func_impl_no_alloc<>::vftable;
   pcStack_230 = ghidra::member_code(&Screen_Terminal::cmd_Status);
@@ -124,13 +124,13 @@ void Screen_Terminal::configure()
   // [seh] local_8._0_1_ = 0;
   paVar5 = (allocator<Command> *)new ((void *)(local_54)) UpgradeCommand();
   // [seh] local_8 = CONCAT31(local_8._1_3_,5);
-  if (*(WeaponCommand **)((char *)this + 0x34) == *(WeaponCommand **)((char *)this + 0x30)) {
+  if ((*(WeaponCommand **)&this->commandsCap) == (*(WeaponCommand **)&this->commandsEnd)) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x2c),*(WeaponCommand **)((char *)this + 0x30),(WeaponCommand *)paVar5);
+              ((ghidra::vector *)&this->commandsBegin,(*(WeaponCommand **)&this->commandsEnd),(WeaponCommand *)paVar5);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar5,pCVar7,pCVar6);
-    *(int *)((char *)this + 0x30) = *(int *)((char *)this + 0x30) + 0x40;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x40;
   }
   ((Command *)local_54)->~Command();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
@@ -145,13 +145,13 @@ void Screen_Terminal::configure()
   // [seh] local_8._0_1_ = 0;
   paVar5 = (allocator<Command> *)new ((void *)(local_54)) UpgradeCommand();
   // [seh] local_8 = CONCAT31(local_8._1_3_,7);
-  if (*(WeaponCommand **)((char *)this + 0x34) == *(WeaponCommand **)((char *)this + 0x30)) {
+  if ((*(WeaponCommand **)&this->commandsCap) == (*(WeaponCommand **)&this->commandsEnd)) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x2c),*(WeaponCommand **)((char *)this + 0x30),(WeaponCommand *)paVar5);
+              ((ghidra::vector *)&this->commandsBegin,(*(WeaponCommand **)&this->commandsEnd),(WeaponCommand *)paVar5);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar5,pCVar7,pCVar6);
-    *(int *)((char *)this + 0x30) = *(int *)((char *)this + 0x30) + 0x40;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x40;
   }
   ((Command *)local_54)->~Command();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
@@ -166,13 +166,13 @@ void Screen_Terminal::configure()
   // [seh] local_8._0_1_ = 0;
   paVar5 = (allocator<Command> *)new ((void *)(local_54)) UpgradeCommand();
   // [seh] local_8 = CONCAT31(local_8._1_3_,9);
-  if (*(WeaponCommand **)((char *)this + 0x34) == *(WeaponCommand **)((char *)this + 0x30)) {
+  if ((*(WeaponCommand **)&this->commandsCap) == (*(WeaponCommand **)&this->commandsEnd)) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x2c),*(WeaponCommand **)((char *)this + 0x30),(WeaponCommand *)paVar5);
+              ((ghidra::vector *)&this->commandsBegin,(*(WeaponCommand **)&this->commandsEnd),(WeaponCommand *)paVar5);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar5,pCVar7,pCVar6);
-    *(int *)((char *)this + 0x30) = *(int *)((char *)this + 0x30) + 0x40;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x40;
   }
   ((Command *)local_54)->~Command();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
@@ -187,13 +187,13 @@ void Screen_Terminal::configure()
   // [seh] local_8._0_1_ = 0;
   paVar5 = (allocator<Command> *)new ((void *)(local_54)) UpgradeCommand();
   // [seh] local_8 = CONCAT31(local_8._1_3_,0xb);
-  if (*(WeaponCommand **)((char *)this + 0x34) == *(WeaponCommand **)((char *)this + 0x30)) {
+  if ((*(WeaponCommand **)&this->commandsCap) == (*(WeaponCommand **)&this->commandsEnd)) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x2c),*(WeaponCommand **)((char *)this + 0x30),(WeaponCommand *)paVar5);
+              ((ghidra::vector *)&this->commandsBegin,(*(WeaponCommand **)&this->commandsEnd),(WeaponCommand *)paVar5);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar5,pCVar7,pCVar6);
-    *(int *)((char *)this + 0x30) = *(int *)((char *)this + 0x30) + 0x40;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x40;
   }
   ((Command *)local_54)->~Command();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
@@ -208,13 +208,13 @@ void Screen_Terminal::configure()
   // [seh] local_8._0_1_ = 0;
   paVar5 = (allocator<Command> *)new ((void *)(local_54)) UpgradeCommand();
   // [seh] local_8 = CONCAT31(local_8._1_3_,0xd);
-  if (*(WeaponCommand **)((char *)this + 0x34) == *(WeaponCommand **)((char *)this + 0x30)) {
+  if ((*(WeaponCommand **)&this->commandsCap) == (*(WeaponCommand **)&this->commandsEnd)) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x2c),*(WeaponCommand **)((char *)this + 0x30),(WeaponCommand *)paVar5);
+              ((ghidra::vector *)&this->commandsBegin,(*(WeaponCommand **)&this->commandsEnd),(WeaponCommand *)paVar5);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar5,pCVar7,pCVar6);
-    *(int *)((char *)this + 0x30) = *(int *)((char *)this + 0x30) + 0x40;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x40;
   }
   ((Command *)local_54)->~Command();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
@@ -229,13 +229,13 @@ void Screen_Terminal::configure()
   // [seh] local_8._0_1_ = 0;
   paVar5 = (allocator<Command> *)new ((void *)(local_54)) UpgradeCommand();
   // [seh] local_8 = CONCAT31(local_8._1_3_,0xf);
-  if (*(WeaponCommand **)((char *)this + 0x34) == *(WeaponCommand **)((char *)this + 0x30)) {
+  if ((*(WeaponCommand **)&this->commandsCap) == (*(WeaponCommand **)&this->commandsEnd)) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x2c),*(WeaponCommand **)((char *)this + 0x30),(WeaponCommand *)paVar5);
+              ((ghidra::vector *)&this->commandsBegin,(*(WeaponCommand **)&this->commandsEnd),(WeaponCommand *)paVar5);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar5,pCVar7,pCVar6);
-    *(int *)((char *)this + 0x30) = *(int *)((char *)this + 0x30) + 0x40;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x40;
   }
   ((Command *)local_54)->~Command();
   local_1e4 = (TerminalEngine *)&ppuStack_234;
@@ -250,13 +250,13 @@ void Screen_Terminal::configure()
   // [seh] local_8._0_1_ = 0;
   paVar5 = (allocator<Command> *)new ((void *)(local_54)) UpgradeCommand();
   // [seh] local_8 = CONCAT31(local_8._1_3_,0x11);
-  if (*(WeaponCommand **)((char *)this + 0x34) == *(WeaponCommand **)((char *)this + 0x30)) {
+  if ((*(WeaponCommand **)&this->commandsCap) == (*(WeaponCommand **)&this->commandsEnd)) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this + 0x2c),*(WeaponCommand **)((char *)this + 0x30),(WeaponCommand *)paVar5);
+              ((ghidra::vector *)&this->commandsBegin,(*(WeaponCommand **)&this->commandsEnd),(WeaponCommand *)paVar5);
   }
   else {
     ghidra::lib::_Default_allocator_traits__construct(paVar5,pCVar7,pCVar6);
-    *(int *)((char *)this + 0x30) = *(int *)((char *)this + 0x30) + 0x40;
+    (*(int *)&this->commandsEnd) = (*(int *)&this->commandsEnd) + 0x40;
   }
   // [seh] local_8 = local_8 & 0xffffff00;
   ((Command *)local_54)->~Command();
@@ -274,7 +274,7 @@ bool Screen_Terminal::onKeyReleased(KeyCode param_1, Event * param_2)
 {
   bool bVar1;
   
-  bVar1 = (*(TerminalEngine **)((char *)this + 0x28))->keyReleased(param_1);
+  bVar1 = (this->terminalEngine)->keyReleased(param_1);
   return bVar1;
 }
 
@@ -352,7 +352,7 @@ void Screen_Terminal::executeCommand(char * param_2)
   local_3c = 0xf;
   local_50[0] = (void *)((uint)local_50[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_50,"",0);
-  pTVar9 = *(TextEngine **)((char *)this + 0x24);
+  pTVar9 = this->textEngine;
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
   (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
@@ -373,12 +373,12 @@ void Screen_Terminal::executeCommand(char * param_2)
     pTVar9 = extraout_ECX_00;
   }
   uStack_74 = 0x54ae40;
-  (pTVar9)->addLinef(*(char **)((char *)this + 0x24));
+  (pTVar9)->addLinef((*(char **)&this->textEngine));
   local_40 = 0;
   local_3c = 0xf;
   local_50[0] = (void *)((uint)local_50[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_50,"",0);
-  pTVar9 = *(TextEngine **)((char *)this + 0x24);
+  pTVar9 = this->textEngine;
   // [seh] local_8._0_1_ = 4;
   ghidra::str::ctor(abStack_7c,(std::string *)local_50);
   (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
@@ -397,8 +397,8 @@ void Screen_Terminal::executeCommand(char * param_2)
     operator_delete(pvVar10,pnVar11);
   }
   uVar14 = 0;
-  iVar13 = *(int *)((char *)this + 0x30);
-  local_38 = *(int *)(local_34 + 0x2c);
+  iVar13 = (*(int *)&this->commandsEnd);
+  local_38 = (*(int *)&local_34->commandsBegin);
   if (iVar13 - local_38 >> 6 != 0) {
     do {
       pcVar8 = (char *)&param_2;
@@ -410,7 +410,7 @@ void Screen_Terminal::executeCommand(char * param_2)
         ghidra::lib::vector__vector(local_44,(ghidra::vector *)&stack0x0000001c);
         local_30 = 0;
         // [seh] local_8 = CONCAT31(local_8._1_3_,5);
-        piVar1 = *(int **)(uVar14 * 0x40 + *(int *)(local_34 + 0x2c) + 0x3c);
+        piVar1 = *(int **)(uVar14 * 0x40 + (*(int *)&local_34->commandsBegin) + 0x3c);
         if (piVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
           std::_Xbad_function_call();
@@ -420,7 +420,7 @@ void Screen_Terminal::executeCommand(char * param_2)
         goto LAB_0054b05a;
       }
       uVar14 = uVar14 + 1;
-      iVar13 = *(int *)(local_34 + 0x30);
+      iVar13 = (*(int *)&local_34->commandsEnd);
     } while (uVar14 < (uint)(iVar13 - local_38 >> 6));
   }
   pSVar4 = local_34;
@@ -430,7 +430,7 @@ void Screen_Terminal::executeCommand(char * param_2)
     iVar2 = in_stack_00000020 - (int)in_stack_0000001c >> 0x1f;
     if ((in_stack_00000020 - (int)in_stack_0000001c) / 0x18 + iVar2 == iVar2) {
       (pSVar4)->showCommandList();
-      pTVar9 = *(TextEngine **)(local_34 + 0x24);
+      pTVar9 = local_34->textEngine;
     }
     else {
       uVar14 = 0;
@@ -447,7 +447,7 @@ void Screen_Terminal::executeCommand(char * param_2)
           pSVar4 = local_34;
           local_30 = 1;
           // [seh] local_8._0_1_ = 6;
-          piVar1 = *(int **)(uVar14 * 0x40 + *(int *)(local_34 + 0x2c) + 0x3c);
+          piVar1 = *(int **)(uVar14 * 0x40 + (*(int *)&local_34->commandsBegin) + 0x3c);
           if (piVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
             std::_Xbad_function_call();
@@ -455,13 +455,13 @@ void Screen_Terminal::executeCommand(char * param_2)
           (**(code **)(*piVar1 + 8))();
           // [seh] local_8 = CONCAT31(local_8._1_3_,2);
           ghidra::lib::vector___Tidy(local_44);
-          pTVar9 = *(TextEngine **)(pSVar4 + 0x24);
+          pTVar9 = pSVar4->textEngine;
           goto LAB_0054b055;
         }
         uVar14 = uVar14 + 1;
         uVar12 = *(uint *)(in_stack_0000001c + 0x10);
-      } while (uVar14 < (uint)(*(int *)(local_34 + 0x30) - iVar3 >> 6));
-      pTVar9 = *(TextEngine **)(local_34 + 0x24);
+      } while (uVar14 < (uint)((*(int *)&local_34->commandsEnd) - iVar3 >> 6));
+      pTVar9 = local_34->textEngine;
     }
   }
   else {
@@ -469,7 +469,7 @@ void Screen_Terminal::executeCommand(char * param_2)
     local_3c = 0xf;
     local_50[0] = (void *)((uint)local_50[0] & 0xffffff00);
     ghidra::str::assign((std::string *)local_50,"Unknown command.",0x10);
-    pTVar9 = *(TextEngine **)(pSVar4 + 0x24);
+    pTVar9 = pSVar4->textEngine;
     // [seh] local_8._0_1_ = 7;
     ghidra::str::ctor(abStack_7c,(std::string *)local_50);
     (pTVar9)->addLineWithWrap(*(std::string *)(abStack_7c), 0);
@@ -488,7 +488,7 @@ void Screen_Terminal::executeCommand(char * param_2)
       operator_delete(pvVar10,pnVar11);
     }
 LAB_0054b11b:
-    pTVar9 = *(TextEngine **)(local_34 + 0x24);
+    pTVar9 = local_34->textEngine;
   }
 LAB_0054b055:
   (pTVar9)->render();
@@ -541,13 +541,13 @@ void Screen_Terminal::updateScreenCall()
   
   uStack_20 = 0x54b1cb;
   new (local_7) cocos2d::Color3B('\0','\0',0xff);
-  puVar1 = (undefined4 *)(*(int *)((char *)this + 0x28) + 0x90);
-  if (0xf < *(uint *)(*(int *)((char *)this + 0x28) + 0xa4)) {
+  puVar1 = (undefined4 *)((*(int *)&this->terminalEngine) + 0x90);
+  if (0xf < *(uint *)((*(int *)&this->terminalEngine) + 0xa4)) {
     puVar1 = (undefined4 *)*puVar1;
   }
   strUsingArgs(acStack_2c,"SYS> `%%%s%c",puVar1,3);
-  (*(TextEngine **)((char *)this + 0x24))->setBottomText(*(std::string *)(acStack_2c), Color3B());
-  (*(TextEngine **)((char *)this + 0x24))->render();
+  (this->textEngine)->setBottomText(*(std::string *)(acStack_2c), Color3B());
+  (this->textEngine)->render();
   return;
 }
 
@@ -575,20 +575,20 @@ void Screen_Terminal::cmd_Status(char param_1)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if (param_1 == '\0') {
-    ((TextEngine *)this)->addLinef(*(char **)((char *)this + 0x24));
-    (this_01)->addLinef(*(char **)((char *)this + 0x24));
-    (this_02)->addLinef(*(char **)((char *)this + 0x24));
-    (*(SystemManager **)(*(int *)((char *)this + 0x14) + 0x40))->totalPowerGeneration();
-    (*(SystemManager **)(*(int *)((char *)this + 0x14) + 0x40))->totalPowerGeneration();
-    (this_03)->addLinef(*(char **)((char *)this + 0x24));
-    (*(SystemManager **)(*(int *)((char *)this + 0x14) + 0x40))->totalPossiblePower();
-    (*(SystemManager **)(*(int *)((char *)this + 0x14) + 0x40))->totalCurrentPower();
-    (this_04)->addLinef(*(char **)((char *)this + 0x24));
-    this_00 = *(SystemManager **)(*(int *)((char *)this + 0x14) + 0x40);
+    ((TextEngine *)this)->addLinef((*(char **)&this->textEngine));
+    (this_01)->addLinef((*(char **)&this->textEngine));
+    (this_02)->addLinef((*(char **)&this->textEngine));
+    (*(SystemManager **)((*(int *)&this->ship) + 0x40))->totalPowerGeneration();
+    (*(SystemManager **)((*(int *)&this->ship) + 0x40))->totalPowerGeneration();
+    (this_03)->addLinef((*(char **)&this->textEngine));
+    (*(SystemManager **)((*(int *)&this->ship) + 0x40))->totalPossiblePower();
+    (*(SystemManager **)((*(int *)&this->ship) + 0x40))->totalCurrentPower();
+    (this_04)->addLinef((*(char **)&this->textEngine));
+    this_00 = *(SystemManager **)((*(int *)&this->ship) + 0x40);
     (this_00)->totalPowerDrain();
     (this_00)->totalPowerGeneration();
-    (this_05)->addLinef(*(char **)((char *)this + 0x24));
-    switch(*(undefined4 *)(*(int *)((char *)this + 0x14) + 0xd4)) {
+    (this_05)->addLinef((*(char **)&this->textEngine));
+    switch(*(undefined4 *)((*(int *)&this->ship) + 0xd4)) {
     case 0:
       uVar2 = 0x20;
       pcVar1 = "Current Status: `%Manual Control";
@@ -614,7 +614,7 @@ void Screen_Terminal::cmd_Status(char param_1)
     pcVar1 = "`3STATUS`2: display ship system summary";
   }
   ghidra::str::assign((std::string *)&stack0xffffffcc,pcVar1,uVar2);
-  (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(&stack0xffffffcc));
+  (this->textEngine)->addLine(*(std::string *)(&stack0xffffffcc));
 switchD_0054b390_default:
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
   // [seh] ExceptionList = local_10;
@@ -661,7 +661,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
       if (*(int *)(*(int *)(iVar1 + 0x40) + 0x40) - *(int *)(*(int *)(iVar1 + 0x40) + 0x3c) >> 2 !=
           0) {
         do {
-          iVar2 = *(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x14) + 0x40) + 0x3c) + uVar8 * 4);
+          iVar2 = *(int *)(*(int *)(*(int *)((*(int *)&this->ship) + 0x40) + 0x3c) + uVar8 * 4);
           if (*(char *)(iVar2 + 99) != '\0') {
             if (*(char *)(iVar2 + 0x62) == '\0') {
               fVar10 = *(float *)(*(int *)(iVar2 + 8) + 0xc0);
@@ -689,7 +689,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
                 }
               }
               local_3c = (char *)0x54b5fc;
-              (pTVar7)->addLinef(*(char **)((char *)this + 0x24));
+              (pTVar7)->addLinef((*(char **)&this->textEngine));
             }
           }
           uVar8 = uVar8 + 1;
@@ -705,7 +705,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
           0) {
         do {
           pSVar4 = *(ShipModule **)
-                    (*(int *)(*(int *)(*(int *)((char *)this + 0x14) + 0x40) + 0x3c) + uVar8 * 4);
+                    (*(int *)(*(int *)((*(int *)&this->ship) + 0x40) + 0x3c) + uVar8 * 4);
           if ((((byte *)pSVar4)[99] != (byte)0x0) &&
              ((pSVar4)->getCurrentGenerationRate(), 0.0 < in_XMM0._0_4_)) {
             pTVar7 = *(TextEngine **)(iVar1 + 0x40);
@@ -719,7 +719,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
             }
             in_XMM0._0_8_ = (double)in_XMM0._0_4_;
             local_3c = (char *)0x54b6be;
-            (pTVar7)->addLinef(*(char **)((char *)this + 0x24));
+            (pTVar7)->addLinef((*(char **)&this->textEngine));
           }
           uVar8 = uVar8 + 1;
         } while (uVar8 < (uint)(*(int *)(*(int *)(iVar1 + 0x40) + 0x40) -
@@ -736,7 +736,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
           if (0.0 < *(float *)(*(int *)(*(int *)(*(int *)(pTVar7 + 0x3c) + uVar8 * 4) + 8) + 0xc4))
           {
             local_3c = "`%%%s`2: storing `$%.2fmw`2/`$%.2fmw";
-            (pTVar7)->addLinef(*(char **)((char *)this + 0x24));
+            (pTVar7)->addLinef((*(char **)&this->textEngine));
             pTVar7 = *(TextEngine **)(iVar1 + 0x40);
           }
           uVar8 = uVar8 + 1;
@@ -746,7 +746,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
       (*(SystemManager **)(iVar1 + 0x40))->totalPossiblePower();
       (*(SystemManager **)(iVar1 + 0x40))->totalCurrentPower();
       local_3c = "`2Total power: `$%.2fmw`2/`$%.2fmw (%d%%)";
-      (this_00)->addLinef(*(char **)((char *)this + 0x24));
+      (this_00)->addLinef((*(char **)&this->textEngine));
       goto LAB_0054b7dd;
     }
   }
@@ -755,7 +755,7 @@ void Screen_Terminal::cmd_Power(char param_1, int param_3, int param_4)
             ((std::string *)&local_3c,
              "`3POWER`2 (DRAIN,GEN,STORE): display power storage, or items currently draining or generating power"
              ,99);
-  (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(&local_3c));
+  (this->textEngine)->addLine(*(std::string *)(&local_3c));
 LAB_0054b7dd:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -801,15 +801,15 @@ void Screen_Terminal::cmd_Inv(char param_1)
     local_60 = (GameData *)0xc;
     iVar8 = 1;
     do {
-      if (iVar8 + -1 < *(int *)(*(int *)(*(int *)((char *)this + 0x14) + 0x1f8) + 8)) {
-        this_00 = *(CargoPod **)(local_60 + *(int *)(*(int *)((char *)this + 0x14) + 0x1f8));
+      if (iVar8 + -1 < *(int *)(*(int *)((*(int *)&this->ship) + 0x1f8) + 8)) {
+        this_00 = *(CargoPod **)(local_60 + *(int *)((*(int *)&this->ship) + 0x1f8));
         if (this_00 == (CargoPod *)0x0) {
-          ((TextEngine *)local_60)->addLinef(*(char **)((char *)this + 0x24));
+          ((TextEngine *)local_60)->addLinef((*(char **)&this->textEngine));
         }
         else if ((*(int *)(this_00 + 8) < 1) || (*(int *)(this_00 + 4) == -1)) {
           (this_00)->describeAddons();
           // [seh] local_8._0_1_ = 3;
-          (this_02)->addLinef(*(char **)((char *)this + 0x24));
+          (this_02)->addLinef((*(char **)&this->textEngine));
           // [seh] local_8 = (uint)local_8._1_3_ << 8;
           if (0xf < local_48) {
             pnVar6 = (nothrow_t *)(local_48 + 1);
@@ -829,7 +829,7 @@ void Screen_Terminal::cmd_Inv(char param_1)
           if (pGVar2 == (Good *)0x0) {
             (this_00)->describeAddons();
             // [seh] local_8._0_1_ = 2;
-            (this_01)->addLinef(*(char **)((char *)this + 0x24));
+            (this_01)->addLinef((*(char **)&this->textEngine));
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
             if (0xf < local_30) {
               pnVar6 = (nothrow_t *)(local_30 + 1);
@@ -850,7 +850,7 @@ void Screen_Terminal::cmd_Inv(char param_1)
             if (0xf < *(uint *)(pTVar3 + 0x14)) {
               pTVar3 = *(TextEngine **)pTVar3;
             }
-            (pTVar3)->addLinef(*(char **)((char *)this + 0x24));
+            (pTVar3)->addLinef((*(char **)&this->textEngine));
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
             if (0xf < local_18) {
               pnVar6 = (nothrow_t *)(local_18 + 1);
@@ -876,7 +876,7 @@ LAB_0054ba81:
     } while (iVar8 < 0xf);
     pTVar3 = (TextEngine *)0x0;
     iVar8 = 7;
-    piVar7 = (int *)(*(int *)(*(int *)((char *)this + 0x14) + 0x1f8) + 0x10);
+    piVar7 = (int *)(*(int *)((*(int *)&this->ship) + 0x1f8) + 0x10);
     do {
       pTVar4 = pTVar3 + 0x14;
       if (piVar7[-1] == 0) {
@@ -889,12 +889,12 @@ LAB_0054ba81:
       iVar8 = iVar8 + -1;
       piVar7 = piVar7 + 2;
     } while (iVar8 != 0);
-    (pTVar3)->addLinef(*(char **)((char *)this + 0x24));
+    (pTVar3)->addLinef((*(char **)&this->textEngine));
   }
   else {
     ghidra::str::assign
               ((std::string *)&stack0xffffff70,"`3INV`2: display ship\'s hold contents",0x25);
-    (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(&stack0xffffff70));
+    (this->textEngine)->addLine(*(std::string *)(&stack0xffffff70));
   }
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
   // [seh] ExceptionList = local_10;
@@ -941,7 +941,7 @@ void Screen_Terminal::cmd_Modules(char param_1)
   // [seh] local_8 = 0;
   uStack_7 = 0;
   if (param_1 == '\0') {
-    iVar3 = *(int *)((char *)this + 0x14);
+    iVar3 = (*(int *)&this->ship);
     local_60 = 0;
     if (*(int *)(*(int *)(iVar3 + 0x40) + 0x40) - *(int *)(*(int *)(iVar3 + 0x40) + 0x3c) >> 2 != 0)
     {
@@ -950,15 +950,15 @@ void Screen_Terminal::cmd_Modules(char param_1)
         local_60 = local_60 + 1;
         local_90 = 0x54bbe1;
         (*(TextEngine **)(*(int *)(*(int *)(*(int *)(iVar3 + 0x40) + 0x3c) + iVar1) + 8))->addLinef(
-                   *(char **)((char *)this + 0x24));
+                   (*(char **)&this->textEngine));
         local_34 = 0;
         local_30 = 0xf;
         local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
         // [seh] local_8 = 1;
-        cVar2 = (**(code **)(**(int **)(iVar1 + *(int *)(*(int *)(*(int *)((char *)this + 0x14) + 0x40) +
+        cVar2 = (**(code **)(**(int **)(iVar1 + *(int *)(*(int *)((*(int *)&this->ship) + 0x40) +
                                                         0x3c)) + 0x14))();
         if (cVar2 == '\0') {
-          iVar3 = *(int *)(iVar1 + *(int *)(*(int *)(*(int *)((char *)this + 0x14) + 0x40) + 0x3c));
+          iVar3 = *(int *)(iVar1 + *(int *)(*(int *)((*(int *)&this->ship) + 0x40) + 0x3c));
           if (*(char *)(iVar3 + 99) == '\0') {
             ghidra::str::append((std::string *)local_44," `2(`7disconnected`2)",0x15);
           }
@@ -1025,7 +1025,7 @@ LAB_0054bcb5:
               operator_delete(pvVar5,pnVar6);
             }
             (*(ComponentInterfaceInstance **)
-                        (*(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x14) + 0x40) + 0x3c) + iVar1) +
+                        (*(int *)(*(int *)(*(int *)((*(int *)&this->ship) + 0x40) + 0x3c) + iVar1) +
                         0xc))->getEfficiencyPercent();
             pcVar4 = (char *)strUsingArgs((char *)local_5c);
             // [seh] local_8 = 4;
@@ -1051,7 +1051,7 @@ LAB_0054bcb5:
           ghidra::str::append((std::string *)local_44," `2(`@nonfunctional`2)",0x16);
         }
         ghidra::str::ctor((std::string *)&local_90,(std::string *)local_44);
-        (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(&local_90));
+        (this->textEngine)->addLine(*(std::string *)(&local_90));
         // [seh] local_8 = 0;
         if (0xf < local_30) {
           pnVar6 = (nothrow_t *)(local_30 + 1);
@@ -1067,7 +1067,7 @@ LAB_0054be59:
           }
           operator_delete(pvVar5,pnVar6);
         }
-        iVar3 = *(int *)((char *)this + 0x14);
+        iVar3 = (*(int *)&this->ship);
       } while (local_60 <
                (uint)(*(int *)(*(int *)(iVar3 + 0x40) + 0x40) -
                       *(int *)(*(int *)(iVar3 + 0x40) + 0x3c) >> 2));
@@ -1077,7 +1077,7 @@ LAB_0054be59:
     local_90 = local_90 & 0xffffff00;
     ghidra::str::assign
               ((std::string *)&local_90,"`3MODULES`2: itemise all ship modules",0x25);
-    (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(&local_90));
+    (this->textEngine)->addLine(*(std::string *)(&local_90));
   }
   ghidra::lib::vector___Tidy((ghidra::vector *)&stack0x00000008);
   // [seh] ExceptionList = local_10;
@@ -1131,24 +1131,24 @@ void Screen_Terminal::cmd_Module(bool hg_pdb_p0, std::vector<std::string> hg_pdb
       iVar4 = atoi(pcVar10);
       uVar7 = iVar4 - 1;
       if (((int)uVar7 < 0) ||
-         (pTVar5 = *(TextEngine **)(*(int *)(*(int *)((char *)this + 0x14) + 0x40) + 0x3c),
-         (uint)(*(int *)(*(int *)(*(int *)((char *)this + 0x14) + 0x40) + 0x40) - (int)pTVar5 >> 2) <= uVar7
+         (pTVar5 = *(TextEngine **)(*(int *)((*(int *)&this->ship) + 0x40) + 0x3c),
+         (uint)(*(int *)(*(int *)((*(int *)&this->ship) + 0x40) + 0x40) - (int)pTVar5 >> 2) <= uVar7
          )) {
         local_3c = (uint)local_3c._1_3_ << 8;
         ghidra::str::assign
                   ((std::string *)&local_3c,"`$Error: invalid module number",0x1e);
-        (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(&local_3c));
+        (this->textEngine)->addLine(*(std::string *)(&local_3c));
       }
       else {
         piVar1 = *(int **)(pTVar5 + uVar7 * 4);
         if (piVar1 == (int *)0x0) {
           local_3c = (uint)local_3c._1_3_ << 8;
           ghidra::str::assign((std::string *)&local_3c,"`7**empty**",0xb);
-          (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(&local_3c));
+          (this->textEngine)->addLine(*(std::string *)(&local_3c));
         }
         else {
-          (pTVar5)->addLinef(*(char **)((char *)this + 0x24));
-          (this_00)->addLinef(*(char **)((char *)this + 0x24));
+          (pTVar5)->addLinef((*(char **)&this->textEngine));
+          (this_00)->addLinef((*(char **)&this->textEngine));
           cVar3 = (**(code **)(*piVar1 + 0x14))();
           if (cVar3 == '\0') {
             if (*(char *)((int)piVar1 + 99) == '\0') {
@@ -1166,9 +1166,9 @@ void Screen_Terminal::cmd_Module(bool hg_pdb_p0, std::vector<std::string> hg_pdb
           }
           local_3c = local_3c & 0xffffff00;
           ghidra::str::assign((std::string *)&local_3c,pcVar10,uVar7);
-          (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(&local_3c));
+          (this->textEngine)->addLine(*(std::string *)(&local_3c));
           ((ComponentInterfaceInstance *)piVar1[3])->getEfficiencyPercent();
-          (this_01)->addLinef(*(char **)((char *)this + 0x24));
+          (this_01)->addLinef((*(char **)&this->textEngine));
           piVar6 = (int *)piVar1[3];
           pTVar5 = (TextEngine *)*piVar6;
           if (*(int *)(pTVar5 + 0x54) - *(int *)(pTVar5 + 0x50) >> 2 != 0) {
@@ -1178,30 +1178,30 @@ void Screen_Terminal::cmd_Module(bool hg_pdb_p0, std::vector<std::string> hg_pdb
               iVar2 = *(int *)(iVar4 + 4 + (int)piVar6);
               if (*(char *)((int)piVar1 + 99) == '\0') {
                 if (iVar2 == 0) {
-                  (pTVar5)->addLinef(*(char **)((char *)this + 0x24));
+                  (pTVar5)->addLinef((*(char **)&this->textEngine));
                   pTVar5 = extraout_ECX_02;
                 }
                 else {
                   local_3c = 0x54c0b8;
-                  (pTVar5)->addLinef(*(char **)((char *)this + 0x24));
+                  (pTVar5)->addLinef((*(char **)&this->textEngine));
                   pTVar5 = extraout_ECX_01;
                 }
                 iVar2 = *(int *)(iVar4 + 0x54 + piVar1[3]);
               }
               else {
                 if (iVar2 == 0) {
-                  (pTVar5)->addLinef(*(char **)((char *)this + 0x24));
+                  (pTVar5)->addLinef((*(char **)&this->textEngine));
                   pTVar5 = extraout_ECX_00;
                 }
                 else {
                   local_3c = 0x54c033;
-                  (pTVar5)->addLinef(*(char **)((char *)this + 0x24));
+                  (pTVar5)->addLinef((*(char **)&this->textEngine));
                   pTVar5 = extraout_ECX;
                 }
                 iVar2 = *(int *)(iVar4 + 0x54 + piVar1[3]);
               }
               if (iVar2 != 0) {
-                (pTVar5)->addLinef(*(char **)((char *)this + 0x24));
+                (pTVar5)->addLinef((*(char **)&this->textEngine));
               }
               iVar4 = iVar4 + 4;
               piVar6 = (int *)piVar1[3];
@@ -1219,7 +1219,7 @@ void Screen_Terminal::cmd_Module(bool hg_pdb_p0, std::vector<std::string> hg_pdb
     ghidra::str::assign
               ((std::string *)&local_3c,
                "`3MODULE`2 [module number]: show details about a ship module",0x3c);
-    (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(&local_3c));
+    (this->textEngine)->addLine(*(std::string *)(&local_3c));
   }
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
@@ -1250,19 +1250,19 @@ void Screen_Terminal::showCommandList()
   // [seh] ExceptionList = &local_10;
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"",0);
-  (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(local_58));
+  (this->textEngine)->addLine(*(std::string *)(local_58));
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"`%SysTerm 1.0.8 `7(c) by Purchase Tech",0x26);
-  (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(local_58));
+  (this->textEngine)->addLine(*(std::string *)(local_58));
   local_58[0] = (std::string)0x0;
   ghidra::str::assign(local_58,"`0Valid commands:",0x11);
-  (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(local_58));
+  (this->textEngine)->addLine(*(std::string *)(local_58));
   local_14 = 0;
-  if (*(int *)((char *)this + 0x30) - *(int *)((char *)this + 0x2c) >> 6 != 0) {
+  if ((*(int *)&this->commandsEnd) - (*(int *)&this->commandsBegin) >> 6 != 0) {
     do {
       uStack_50 = 0x54c2af;
       strUsingArgs((char *)local_30);
-      pTVar1 = *(TextEngine **)((char *)this + 0x24);
+      pTVar1 = this->textEngine;
       // [seh] local_8 = 0;
       ghidra::str::ctor(local_58,(std::string *)local_30);
       (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
@@ -1278,13 +1278,13 @@ void Screen_Terminal::showCommandList()
         operator_delete(pvVar2,pnVar3);
       }
       local_14 = local_14 + 1;
-    } while (local_14 < (uint)(*(int *)((char *)this + 0x30) - *(int *)((char *)this + 0x2c) >> 6));
+    } while (local_14 < (uint)((*(int *)&this->commandsEnd) - (*(int *)&this->commandsBegin) >> 6));
   }
   local_20 = 0;
   local_1c = 0xf;
   local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_30,"`3HELP",6);
-  pTVar1 = *(TextEngine **)((char *)this + 0x24);
+  pTVar1 = this->textEngine;
   // [seh] local_8 = 1;
   ghidra::str::ctor(local_58,(std::string *)local_30);
   (pTVar1)->addLineWithWrap(*(std::string *)(local_58), 0);
@@ -1355,7 +1355,7 @@ LAB_0054c483:
   local_34[0] = (std::string)0x0;
   ghidra::str::assign(local_34,pcVar4,uVar2);
 LAB_0054c4a5:
-  (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(local_34));
+  (this->textEngine)->addLine(*(std::string *)(local_34));
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
   return;
@@ -1408,7 +1408,7 @@ void Screen_Terminal::cmd_Burn(char param_1, int param_3, int param_4)
   }
   local_38[0] = (std::string)0x0;
   ghidra::str::assign(local_38,"`3BURN`2 [on/off]: enable or disable main drive",0x2f);
-  (*(TextEngine **)((char *)this + 0x24))->addLine(*(std::string *)(local_38));
+  (this->textEngine)->addLine(*(std::string *)(local_38));
 LAB_0054c5dd:
   ghidra::lib::vector___Tidy((ghidra::vector *)&param_3);
   // [seh] ExceptionList = local_10;
