@@ -1,7 +1,7 @@
 {
  "clean": 89,
  "total": 249,
- "errors": 3823,
+ "errors": 3820,
  "per_file": {
   "AIAttack.cpp": 11,
   "AIDesire.cpp": 0,
@@ -60,7 +60,7 @@
   "Email.cpp": 1,
   "EmailDraft.cpp": 0,
   "EmailInstance.cpp": 0,
-  "EmailManager.cpp": 9,
+  "EmailManager.cpp": 6,
   "ExtraSpawned.cpp": 0,
   "Faction.cpp": 1,
   "FictionData.cpp": 0,
