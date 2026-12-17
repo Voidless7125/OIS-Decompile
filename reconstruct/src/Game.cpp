@@ -43,11 +43,11 @@ bool Game::init()
     *(undefined4 *)((char *)pHVar2 + 0xc) = 0;
     *(undefined4 *)((char *)pHVar2 + 0x10) = 0;
   }
-  this_00 = (std::string *)(g_gameData + 0xb4);
+  this_00 = (std::string *)((char *)g_gameData + 0xb4);
   ((byte *)(g_gameLogic))[0x72] = 1;
   ghidra::str::assign(this_00,"mainmenu",8);
   pGVar4 = g_gameLogic;
-  pGVar8 = g_gameLogic + 0x71;
+  pGVar8 = (GameLogic *)((char *)g_gameLogic + 0x71);
   *(undefined4 *)g_gameLogic = 1;
   if ((*pGVar8 == (byte)0x0) && (pGVar8 = extraout_ECX, ((byte *)pGVar4)[0x72] == (byte)0x0)) {
 LAB_00402d47:
@@ -170,19 +170,19 @@ void Game::update(float param_1)
   local_18 = 0xf;
   local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
   // [seh] local_8 = 0;
-  if (0 < *(int *)(g_gameLogic + 100)) {
+  if (0 < *(int *)((char *)g_gameLogic + 100)) {
     bVar1 = (g_gameLogic)->safeForTimeCompression((std::string *)local_2c);
     uVar7 = local_18;
     ppppuVar6 = (undefined4 ****)local_2c[0];
     if (!bVar1) {
-      *(undefined4 *)(g_gameLogic + 100) = 0;
+      *(undefined4 *)((char *)g_gameLogic + 100) = 0;
       bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
       if (!bVar1) {
         ppppuVar5 = local_2c;
         if (0xf < uVar7) {
           ppppuVar5 = ppppuVar6;
         }
-        (this_03)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000004,"%s",
+        (this_03)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)&DAT_00000004,"%s",
                    ppppuVar5);
         this_01 = ghidra::any_singleton();
         ppppuVar6 = (undefined4 ****)local_2c[0];
