@@ -7,100 +7,133 @@
 class ShipTextData {
 public:
     static ghidra::func_class * getTextDataFunction(ShipTextDataType param_1);
-    static Ship * getCopyrightText(Ship * param_1, int param_2);
-    static Ship * getVersionNotes(Ship * param_1, int param_2);
-    static Ship * returnNoString(Ship * param_1, int param_2);
-    static Ship * getShipName(Ship * param_1, int param_2);
-    static Ship * getOwnshipCorpLogo(Ship * param_1, int param_2);
-    static Ship * getDesiredOrbit(Ship * param_1, int param_2);
-    static Ship * getOrbit(Ship * param_1, int param_2);
-    static void getEngComponentFilename(Ship * param_1, int param_2);
-    static void getEngAddonFilename(Ship * param_1, int param_2);
-    static void getEngComponentData(Ship * param_1, int param_2);
-    static void getEngAddonData(Ship * param_1, int param_2);
-    static void getComponentInfo(Ship * param_1, int param_2);
-    static void getEngModuleName(Ship * param_1, int param_2);
-    static Ship * getJmpDestination(Ship * param_1, int param_2);
-    static Ship * getJmpSolState(Ship * param_1, int param_2);
-    static Ship * getJmpSpinState(Ship * param_1, int param_2);
-    static void getHullCondition(Ship * param_1, int param_2);
-    static void getEngComponentRepair(Ship * param_1, int param_2);
-    static void getEngModuleRepair(Ship * param_1, int param_2);
-    static void getEngModuleStats(Ship * param_1, int param_2);
-    static void getEngModuleData(Ship * param_1, int param_2);
-    static void getEngineeringSummary(Ship * param_1, int param_2);
-    static void getStealthRating(Ship * param_1, int param_2);
-    static void getTubeSummary(Ship * param_1, int param_2);
-    static void getTubeAdvancedSummary(Ship * param_1, int param_2);
-    static Ship * getSSName(Ship * param_1, int param_2);
-    static void getSSDockingBayString(Ship * param_1, int param_2);
-    static void getSSDockingPermit(Ship * param_1, int param_2);
-    static void getSSRegistration(Ship * param_1, int param_2);
-    static void getSSChangeDetails(Ship * param_1, int param_2);
-    static void getDockingProcessString(Ship * param_1, int param_2);
-    static void getUndockingProcessString(Ship * param_1, int param_2);
-    static void getJumpgateState(Ship * param_1, int param_2);
-    static Ship * getRTCommsScreen(Ship * param_1, int param_2);
-    static Ship * getPrivateCommsScreen(Ship * param_1, int param_2);
-    static void getSpaceReadings(Ship * param_1, int param_2);
-    static void getSensorWaveformSummary(Ship * param_1, int param_2);
-    static void getSensorFilterState(Ship * param_1, int param_2);
-    static void getCMState(Ship * param_1, int param_2);
-    static void getCommsSyncData(Ship * param_1, int param_2);
-    static Ship * getCommsSyncState(Ship * param_1, int param_2);
-    static Ship * getCommsDamageState(Ship * param_1, int param_2);
-    static Ship * getCommsModel(Ship * param_1, int param_2);
-    static Ship * getCommsEmailState(Ship * param_1, int param_2);
-    static void getMooringState(Ship * param_1, int param_2);
-    static void getMooredObjectState(Ship * param_1, int param_2);
-    static void getMooredCargoState(Ship * param_1, int param_2);
-    static void getShipCargoState(Ship * param_1, int param_2);
-    static void getShipCargoDetails(Ship * param_1, int param_2);
-    static void getDepotState(Ship * param_1, int param_2);
-    static void getCassandraDetails(Ship * param_1, int param_2);
-    static void getRemoraDockDetails(Ship * param_1, int param_2);
-    static Ship * getInfopediaArticleDetails(Ship * param_1, int param_2);
-    static void getCassandraDockingBay(Ship * param_1, int param_2);
-    static void getMooredCargoDetails(Ship * param_1, int param_2);
-    static void getPDSState(Ship * param_1, int param_2);
-    static void getSensorSummary(Ship * param_1, int param_2);
-    static void getSensorAdditional(Ship * param_1, int param_2);
-    static Ship * getTabletSummary(Ship * param_1, int param_2);
-    static Ship * getTabletTranslate(Ship * param_1, int param_2);
-    static Ship * getTabletNotes(Ship * param_1, int param_2);
-    static Ship * getOmegaTabletHeader(Ship * param_1, int param_2);
-    static Ship * getCargoViewText(Ship * param_1, int param_2);
-    static Ship * getEmailStateText(Ship * param_1, int param_2);
-    static Ship * getPlayerNote(Ship * param_1, int param_2);
-    static Ship * getMusicPlayer(Ship * param_1, int param_2);
-    static Ship * getOmegaTabletScreen(Ship * param_1, int param_2);
-    static Ship * getOmegaTabletFooter(Ship * param_1, int param_2);
-    static Ship * getShopStr(Ship * param_1, int param_2);
-    static Ship * getTradeStrBottom(Ship * param_1, int param_2);
-    static Ship * getTradeStrTop(Ship * param_1, int param_2);
-    static Ship * getTradeStrFull(Ship * param_1, int param_2);
-    static Ship * getTradeCommodityIcon(Ship * param_1, int param_2);
-    static Ship * getCompanyStr(Ship * param_1, int param_2);
-    static Ship * getLoanStr(Ship * param_1, int param_2);
-    static Ship * getContractStr(Ship * param_1, int param_2);
-    static Ship * getBountyStr(Ship * param_1, int param_2);
-    static Ship * getPassengerInfo(Ship * param_1, int param_2);
-    static Ship * getMechanicStatusStr(Ship * param_1, int param_2);
-    static Ship * getMechanicPodStatusStr(Ship * param_1, int param_2);
-    static Ship * getMechanicModuleStatusStr(Ship * param_1, int param_2);
-    static Ship * getMechanicHullSectionStatusStr(Ship * param_1, int param_2);
-    static Ship * getMechanicArmamentStatusStr(Ship * param_1, int param_2);
-    static Ship * getSelectedPodIcon(Ship * param_1, int param_2);
-    static Ship * getShipSelectedText(Ship * param_1, int param_2);
-    static void getWreckStatusText(Ship * param_1, int param_2);
-    static Ship * getCredits(Ship * param_1, int param_2);
-    static Ship * getGameOverText(Ship * param_1, int param_2);
-    static void getLogStr(Ship * param_1, int param_2);
-    static void getSelectedScenarioStr(Ship * param_1, int param_2);
-    static Ship * getPowerRoomDetail(Ship * param_1, int param_2);
-    static Ship * getMultiplayerChat(Ship * param_1, int param_2);
-    static void getWaypointETA(Ship * param_1, int param_2);
-    static void getNavCurrentState(Ship * param_1, int param_2);
-    static Ship * getLocalServerStr(Ship * param_1, int param_2);
-    static void getCurrentServerDetails(Ship * param_1, int param_2);
+    static Ship * getCopyrightText(Ship * param_1, Ship * param_2);
+    static Ship * getVersionNotes(Ship * param_1, Ship * param_2);
+    static Ship * returnNoString(Ship * param_1, Ship * param_2);
+    static Ship * getShipName(Ship * param_1, Ship * param_2);
+    static Ship * getOwnshipCorpLogo(Ship * param_1, Ship * param_2);
+    static Ship * getDesiredOrbit(Ship * param_1, Ship * param_2);
+    static Ship * getOrbit(Ship * param_1, Ship * param_2);
+    static void getEngComponentFilename(Ship * param_1, Ship * param_2);
+    static void getEngAddonFilename(Ship * param_1, Ship * param_2);
+    static void getEngComponentData(Ship * param_1, Ship * param_2);
+    static void getEngAddonData(Ship * param_1, Ship * param_2);
+    static void getComponentInfo(Ship * param_1, Ship * param_2);
+    static void getEngModuleName(Ship * param_1, Ship * param_2);
+    static Ship * getJmpDestination(Ship * param_1, Ship * param_2);
+    static Ship * getJmpSolState(Ship * param_1, Ship * param_2);
+    static Ship * getJmpSpinState(Ship * param_1, Ship * param_2);
+    static void getHullCondition(Ship * param_1, Ship * param_2);
+    static void getEngComponentRepair(Ship * param_1, Ship * param_2);
+    static void getEngModuleRepair(Ship * param_1, Ship * param_2);
+    static void getEngModuleStats(Ship * param_1, Ship * param_2);
+    static void getEngModuleData(Ship * param_1, Ship * param_2);
+    static void getEngineeringSummary(Ship * param_1, Ship * param_2);
+    static void getStealthRating(Ship * param_1, Ship * param_2);
+    static void getTubeSummary(Ship * param_1, Ship * param_2);
+    static void getTubeAdvancedSummary(Ship * param_1, Ship * param_2);
+    static Ship * getSSName(Ship * param_1, Ship * param_2);
+    static void getSSDockingBayString(Ship * param_1, Ship * param_2);
+    static void getSSDockingPermit(Ship * param_1, Ship * param_2);
+    static void getSSRegistration(Ship * param_1, Ship * param_2);
+    static void getSSChangeDetails(Ship * param_1, Ship * param_2);
+    static void getDockingProcessString(Ship * param_1, Ship * param_2);
+    static void getUndockingProcessString(Ship * param_1, Ship * param_2);
+    static void getJumpgateState(Ship * param_1, Ship * param_2);
+    static Ship * getRTCommsScreen(Ship * param_1, Ship * param_2);
+    static Ship * getPrivateCommsScreen(Ship * param_1, Ship * param_2);
+    static void getSpaceReadings(Ship * param_1, Ship * param_2);
+    static void getSensorWaveformSummary(Ship * param_1, Ship * param_2);
+    static void getSensorFilterState(Ship * param_1, Ship * param_2);
+    static void getCMState(Ship * param_1, Ship * param_2);
+    static void getCommsSyncData(Ship * param_1, Ship * param_2);
+    static Ship * getCommsSyncState(Ship * param_1, Ship * param_2);
+    static Ship * getCommsDamageState(Ship * param_1, Ship * param_2);
+    static Ship * getCommsModel(Ship * param_1, Ship * param_2);
+    static Ship * getCommsEmailState(Ship * param_1, Ship * param_2);
+    static void getMooringState(Ship * param_1, Ship * param_2);
+    static void getMooredObjectState(Ship * param_1, Ship * param_2);
+    static void getMooredCargoState(Ship * param_1, Ship * param_2);
+    static void getShipCargoState(Ship * param_1, Ship * param_2);
+    static void getShipCargoDetails(Ship * param_1, Ship * param_2);
+    static void getDepotState(Ship * param_1, Ship * param_2);
+    static void getCassandraDetails(Ship * param_1, Ship * param_2);
+    static void getRemoraDockDetails(Ship * param_1, Ship * param_2);
+    static Ship * getInfopediaArticleDetails(Ship * param_1, Ship * param_2);
+    static void getCassandraDockingBay(Ship * param_1, Ship * param_2);
+    static void getMooredCargoDetails(Ship * param_1, Ship * param_2);
+    static void getPDSState(Ship * param_1, Ship * param_2);
+    static void getSensorSummary(Ship * param_1, Ship * param_2);
+    static void getSensorAdditional(Ship * param_1, Ship * param_2);
+    static Ship * getTabletSummary(Ship * param_1, Ship * param_2);
+    static Ship * getTabletTranslate(Ship * param_1, Ship * param_2);
+    static Ship * getTabletNotes(Ship * param_1, Ship * param_2);
+    static Ship * getOmegaTabletHeader(Ship * param_1, Ship * param_2);
+    static Ship * getCargoViewText(Ship * param_1, Ship * param_2);
+    static Ship * getEmailStateText(Ship * param_1, Ship * param_2);
+    static Ship * getPlayerNote(Ship * param_1, Ship * param_2);
+    static Ship * getMusicPlayer(Ship * param_1, Ship * param_2);
+    static Ship * getOmegaTabletScreen(Ship * param_1, Ship * param_2);
+    static Ship * getOmegaTabletFooter(Ship * param_1, Ship * param_2);
+    static Ship * getShopStr(Ship * param_1, Ship * param_2);
+    static Ship * getTradeStrBottom(Ship * param_1, Ship * param_2);
+    static Ship * getTradeStrTop(Ship * param_1, Ship * param_2);
+    static Ship * getTradeStrFull(Ship * param_1, Ship * param_2);
+    static Ship * getTradeCommodityIcon(Ship * param_1, Ship * param_2);
+    static Ship * getCompanyStr(Ship * param_1, Ship * param_2);
+    static Ship * getLoanStr(Ship * param_1, Ship * param_2);
+    static Ship * getContractStr(Ship * param_1, Ship * param_2);
+    static Ship * getBountyStr(Ship * param_1, Ship * param_2);
+    static Ship * getPassengerInfo(Ship * param_1, Ship * param_2);
+    static Ship * getMechanicStatusStr(Ship * param_1, Ship * param_2);
+    static Ship * getMechanicPodStatusStr(Ship * param_1, Ship * param_2);
+    static Ship * getMechanicModuleStatusStr(Ship * param_1, Ship * param_2);
+    static Ship * getMechanicHullSectionStatusStr(Ship * param_1, Ship * param_2);
+    static Ship * getMechanicArmamentStatusStr(Ship * param_1, Ship * param_2);
+    static Ship * getSelectedPodIcon(Ship * param_1, Ship * param_2);
+    static Ship * getShipSelectedText(Ship * param_1, Ship * param_2);
+    static void getWreckStatusText(Ship * param_1, Ship * param_2);
+    static Ship * getCredits(Ship * param_1, Ship * param_2);
+    static Ship * getGameOverText(Ship * param_1, Ship * param_2);
+    static void getLogStr(Ship * param_1, Ship * param_2);
+    static void getSelectedScenarioStr(Ship * param_1, Ship * param_2);
+    static Ship * getPowerRoomDetail(Ship * param_1, Ship * param_2);
+    static Ship * getMultiplayerChat(Ship * param_1, Ship * param_2);
+    static void getWaypointETA(Ship * param_1, Ship * param_2);
+    static void getNavCurrentState(Ship * param_1, Ship * param_2);
+    static Ship * getLocalServerStr(Ship * param_1, Ship * param_2);
+    static void getCurrentServerDetails(Ship * param_1, Ship * param_2);
 };
+
+// ---------------------------------------------------------------------------
+// Layout (M2 rollout #4, wt-4): ShipTextData has NO instance data members.
+//
+// The Ghidra export (Decompile C/ois.exe/game/ShipTextData.c, 12,467 lines) is
+// a static-only helper class: 97 definitions, every one `__cdecl` and static
+// (getTextDataFunction + 96 text callbacks); no `ShipTextData *this` receiver,
+// no constructor, no destructor, no vtable, no `operator_new` for the class and
+// no `(ShipTextData *)` cast in the dump; no data symbols in ois.exe/globals.c.
+// Static storage is not part of the instance layout, so sizeof(ShipTextData) == 1
+// (same family as ShipData, rollout #4 of the previous batch).
+//
+// On disk (ois.pdb public symbols) the 96 callbacks are
+//   `?<name>@ShipTextData@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVShip@@H@Z`
+// i.e. `static std::string <name>(Ship *, int)`; getTextDataFunction is
+//   `?getTextDataFunction@ShipTextData@@YA?AV?$function@$$A6A?AV?$basic_string@...@@PAVShip@@H@Z@std@@W4ShipTextDataType@EShipTextDataType@@@Z`.
+// MSVC returns the std::string through a hidden first pointer, which Ghidra
+// lists as `param_1` (still typed `Ship *` here to match the rest of the dump
+// and keep unrelated diagnostics unchanged); the real first C++ argument is
+// Ghidra's `param_2`, typed `int`, retyped `Ship *` in this pass: 432 accesses
+// over 47 distinct offsets, 0x8..0x278, every one inside Ship's 0x388 layout
+// (GameLogic.c:6966 `operator_new(0x388)`), and the dump itself passes
+// `(Ship *)param_2` at ShipTextData.c:1758, :4369, :4954, :5124, :7258, :7319.
+// `param_1` is the 0x18-byte MSVC std::string slot: size at +0x10, capacity at
+// +0x14 (`std::basic_string<>::assign((basic_string<> *)param_1,...)`,
+// ShipTextData.c:554, :551-552); its accesses are byte arithmetic in the .cpp.
+//
+// Offsets, widths, read/write counts and per-access evidence:
+// .agent/shiptextdata_offsets.md.  Do not add instance members without
+// re-running .agent/shiptextdata_layout.py --check: the .cpp addresses Ship
+// fields through `param_2-><name>`.
+static_assert(sizeof(ShipTextData) == 1,
+              "ShipTextData is stateless - see .agent/shiptextdata_offsets.md");
