@@ -361,7 +361,7 @@ LAB_004c2ce8:
           ((byte *)(local_7c))[0x14] = 0;
         }
         // [seh] local_8._0_1_ = 8;
-        ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(std::string(), true);
+        ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xffffff20), true);
         // [seh] local_8._0_1_ = 2;
         if (0xf < local_18) {
           pnVar15 = (nothrow_t *)(local_18 + 1);

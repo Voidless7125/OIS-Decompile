@@ -3068,7 +3068,7 @@ LAB_0050de85:
                   // [seh] local_8._0_1_ = 5;
                   pFVar8 = ghidra::any_singleton();
                   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-                  (pFVar8)->setFlag(std::string(), true);
+                  (pFVar8)->setFlag(*(std::string *)(&stack0xfffffedc), true);
                   // [seh] local_8 = 6;
                   // [mislabelled-dtor] word::~word((word *)local_2c);
                   // [seh] local_8 = 0xffffffff;
@@ -3119,7 +3119,7 @@ LAB_0050de85:
                   // [seh] local_8._0_1_ = 9;
                   pFVar8 = ghidra::any_singleton();
                   // [seh] local_8 = CONCAT31(local_8._1_3_,7);
-                  (pFVar8)->setFlag(std::string(), true);
+                  (pFVar8)->setFlag(*(std::string *)(&stack0xfffffedc), true);
                   // [seh] local_8 = 10;
                   // [mislabelled-dtor] word::~word((word *)local_2c);
                   // [seh] local_8 = 0xffffffff;
@@ -3525,7 +3525,7 @@ LAB_0050ec75:
                 // [seh] local_8._0_1_ = 0x1b;
                 pFVar8 = ghidra::any_singleton();
                 // [seh] local_8 = CONCAT31(local_8._1_3_,0x19);
-                (pFVar8)->setFlag(std::string(), true);
+                (pFVar8)->setFlag(*(std::string *)(&stack0xfffffedc), true);
                 // [seh] local_8 = 0x1c;
                 // [mislabelled-dtor] word::~word((word *)local_2c);
                 this_ = local_60;
@@ -3649,7 +3649,7 @@ LAB_0050ec75:
                         // [seh] local_8._0_1_ = 0x25;
                         pFVar8 = ghidra::any_singleton();
                         // [seh] local_8 = CONCAT31(local_8._1_3_,0x21);
-                        (pFVar8)->setFlag(std::string(), true);
+                        (pFVar8)->setFlag(*(std::string *)(&stack0xfffffedc), true);
                         debugPrint("DETAIL",
                                    "Set flag as required for this_ synthetic object as we are close enough and can detect it"
                                   );
@@ -3703,7 +3703,7 @@ LAB_0050ec75:
                           // [seh] local_8._0_1_ = 0x2c;
                           pFVar8 = ghidra::any_singleton();
                           // [seh] local_8 = CONCAT31(local_8._1_3_,0x28);
-                          (pFVar8)->setFlag(std::string(), true);
+                          (pFVar8)->setFlag(*(std::string *)(&stack0xfffffedc), true);
                           debugPrint("DETAIL",
                                      "Set flag as required for this_ synthetic object as the solution is at full"
                                     );

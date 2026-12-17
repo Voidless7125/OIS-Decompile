@@ -4206,7 +4206,7 @@ LAB_0040a3be:
             ((byte *)(local_44))[0x14] = 0;
           }
           // [seh] local_8 = CONCAT31(local_8._1_3_,9);
-          ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(std::string(), true);
+          ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xffffff44), true);
           // [seh] local_8 = 0xffffffff;
           if (0xf < local_1c) {
             pnVar30 = (nothrow_t *)(local_1c + 1);
@@ -4411,7 +4411,7 @@ LAB_0040a9ef:
       ((byte *)(local_50))[0x14] = 0;
     }
     // [seh] local_8 = 0xffffffff;
-    ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(std::string(), true);
+    ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xffffff44), true);
   }
   uVar35 = 0;
   pCVar21 = ghidra::any_singleton();
