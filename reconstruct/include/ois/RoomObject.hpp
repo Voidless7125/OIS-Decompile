@@ -171,8 +171,11 @@ public:
     bool spawnPointCheck();
     void updateRotationForCamera();
     void render(Node * param_1);
-    void setMesh(bool param_2, Texture2D * param_3, char * param_4);
-    void setMesh(bool param_2, void * param_3);
+    // PDB overloads:
+    // ?setMesh@RoomObject@@QAEXV?$basic_string...@@_NPAVTexture2D@cocos2d@@@Z (std::string, bool, Texture2D*)
+    // ?setMesh@RoomObject@@QAEXV?$basic_string...@@_N0@Z                      (std::string, bool, std::string)
+    void setMesh(std::string param_2, bool param_3, Texture2D * param_4);
+    void setMesh(std::string param_2, bool param_3, std::string param_4);
     void runAnimation();
     void animationDoneCallback();
     void switchToScreen(int param_1);

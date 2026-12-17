@@ -1471,7 +1471,7 @@ LAB_0053b364:
 
 
 // Ghidra: void __thiscall RoomObject::setMesh(RoomObject *this,bool param_2,Texture2D *param_3,char *param_4)
-void RoomObject::setMesh(bool param_2, Texture2D * param_3, char * param_4)
+void RoomObject::setMesh(std::string param_1, bool param_2, Texture2D * param_3)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1510,11 +1510,8 @@ void RoomObject::setMesh(bool param_2, Texture2D * param_3, char * param_4)
     if (0 < lVar3) {
       do {
         (this->meshSprite)->getMeshByIndex(iVar6);
-        pcVar4 = (char *)&param_4;
-        if (0xf < in_stack_00000020) {
-          pcVar4 = param_4;
-        }
-        bVar1 = ghidra::lib::_Traits_equal___x28_x29(pcVar4,in_stack_0000001c,pcVar2,unaff_EDI);
+        pcVar4 = (char *)param_1.c_str();
+        bVar1 = ghidra::lib::_Traits_equal___x28_x29(pcVar4,param_1.size(),pcVar2,unaff_EDI);
         if (bVar1) {
           this_00 = (this->meshSprite)->getMeshByIndex(iVar6);
           if (this_00 != (Mesh *)0x0) {
@@ -1545,19 +1542,6 @@ void RoomObject::setMesh(bool param_2, Texture2D * param_3, char * param_4)
   }
   debugPrint("ERROR",pcVar2);
 LAB_0053c076:
-  if (0xf < in_stack_00000020) {
-    pnVar5 = (nothrow_t *)(in_stack_00000020 + 1);
-    pcVar2 = param_4;
-    if ((nothrow_t *)0xfff < pnVar5) {
-      pcVar2 = *(char **)(param_4 + -4);
-      pnVar5 = (nothrow_t *)(in_stack_00000020 + 0x24);
-      if ((char *)0x1f < param_4 + (-4 - (int)pcVar2)) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pcVar2,pnVar5);
-  }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
   return;
@@ -1565,7 +1549,7 @@ LAB_0053c076:
 
 
 // Ghidra: void __thiscall RoomObject::setMesh(RoomObject *this,bool param_2,void *param_3)
-void RoomObject::setMesh(bool param_2, void * param_3)
+void RoomObject::setMesh(std::string param_1, bool param_2, std::string param_3)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1600,7 +1584,7 @@ void RoomObject::setMesh(bool param_2, void * param_3)
     debugPrint("ERROR","unknown model");
   }
   else {
-    this_00 = (this->meshSprite)->getMeshByName(*(std::string *)&param_3);
+    this_00 = (this->meshSprite)->getMeshByName(param_1);
     if (this_00 == (Mesh *)0x0) {
       debugPrint("ERROR","unknown mesh");
     }
@@ -1612,7 +1596,7 @@ void RoomObject::setMesh(bool param_2, void * param_3)
       if (param_2 != false) {
         bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_ESI);
         if (!bVar1) {
-          (this_00)->setTexture(*(std::string *)&stack0x00000020);
+          (this_00)->setTexture(param_3);
         }
         this_01 = (this_00)->getTexture();
         local_24 = 0x2600;
@@ -1622,35 +1606,6 @@ void RoomObject::setMesh(bool param_2, void * param_3)
         (this_01)->setTexParameters((cocos2d::Texture2D::TexParams *)&local_28);
       }
     }
-  }
-  if (0xf < in_stack_0000001c) {
-    pnVar4 = (nothrow_t *)(in_stack_0000001c + 1);
-    pvVar3 = param_3;
-    if ((nothrow_t *)0xfff < pnVar4) {
-      pvVar3 = *(void **)((int)param_3 + -4);
-      pnVar4 = (nothrow_t *)(in_stack_0000001c + 0x24);
-      if (0x1f < (uint)((int)param_3 + (-4 - (int)pvVar3))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar3,pnVar4);
-  }
-  in_stack_00000018 = 0;
-  in_stack_0000001c = 0xf;
-  param_3 = (void *)((uint)param_3 & 0xffffff00);
-  if (0xf < in_stack_00000034) {
-    pnVar4 = (nothrow_t *)(in_stack_00000034 + 1);
-    pvVar3 = in_stack_00000020;
-    if ((nothrow_t *)0xfff < pnVar4) {
-      pvVar3 = *(void **)((int)in_stack_00000020 + -4);
-      pnVar4 = (nothrow_t *)(in_stack_00000034 + 0x24);
-      if (0x1f < (uint)((int)in_stack_00000020 + (-4 - (int)pvVar3))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar3,pnVar4);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_18 ^ (uint)&stack0xfffffffc);

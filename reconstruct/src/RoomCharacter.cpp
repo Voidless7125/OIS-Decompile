@@ -828,6 +828,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
   bool bVar2;
   char *pcVar3;
   Sprite *pSVar4;
+  Texture2D *pTVarMeshTex;
   bool *pbVar5;
   char *pcVar6;
   char *pcVar7;
@@ -921,7 +922,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
         }
         ghidra::str::ctor(abStack_98,(std::string *)local_48);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-        (param_1)->setMesh(1);
+        (param_1)->setMesh(*(std::string *)abStack_98, true, *(std::string *)abStack_80);
       }
       else {
         local_20 = 0;
@@ -976,9 +977,9 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
         pSVar4 = (param_1)->getTextureElement(*(std::string *)(abStack_80));
         ghidra::str::ctor(abStack_80,(std::string *)local_48);
         // [seh] local_8._0_1_ = 3;
-        (**(code **)(*(int *)(pSVar4 + 0x278) + 0xc))();
+        pTVarMeshTex = (Texture2D *)(**(code **)(*(int *)(pSVar4 + 0x278) + 0xc))();
         // [seh] local_8._0_1_ = 2;
-        (param_1)->setMesh();
+        (param_1)->setMesh(*(std::string *)abStack_80, true, pTVarMeshTex);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
         if (0xf < local_1c) {
           pnVar10 = (nothrow_t *)(local_1c + 1);
@@ -1241,7 +1242,7 @@ void RoomCharacter::setTextures(RoomObject * param_1)
       // [seh] local_8._0_1_ = 2;
       uVar7 = (**(code **)(*(int *)(pSVar6 + 0x278) + 0xc))();
       // [seh] local_8._0_1_ = 1;
-      (pRVar14)->setMesh(local_50, uVar7);
+      (pRVar14)->setMesh(*(std::string *)local_48, (bool)local_50, (Texture2D *)uVar7);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       if (0xf < local_1c) {
         pnVar13 = (nothrow_t *)(local_1c + 1);
