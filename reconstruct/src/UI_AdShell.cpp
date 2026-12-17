@@ -103,10 +103,10 @@ void UI_AdShell::specialDataCheckFunction(float param_1)
       do {
         if (99 < iVar2) break;
         iVar6 = 0;
-        iVar7 = *(int *)(pGVar1 + 0x94) - (int)puVar4 >> 2;
+        iVar7 = *(int *)((char *)pGVar1 + 0x94) - (int)puVar4 >> 2;
         if (0 < iVar7) {
           iVar6 = rand();
-          puVar4 = *(undefined4 **)(pGVar1 + 0x90);
+          puVar4 = *(undefined4 **)((char *)pGVar1 + 0x90);
           iVar6 = iVar6 % iVar7 + 1;
         }
         piVar5 = (int *)0x0;
