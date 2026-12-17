@@ -166,8 +166,8 @@ void ShipClass::hullStrengthForSection(HullLocation param_1)
     do {
       if (*piVar3 == in_stack_00000008) {
         iVar2 = piVar1[uVar5 * 3 + 2];
-        *(undefined8 *)param_1 = *(undefined8 *)(piVar1 + uVar5 * 3);
-        *(int *)(param_1 + 8) = iVar2;
+        *(undefined8 *)(*(undefined4 *)&param_1) = *(undefined8 *)(piVar1 + uVar5 * 3);
+        *(int *)(*(undefined4 *)&param_1 + 8) = iVar2;
         return;
       }
       uVar5 = uVar5 + 1;
@@ -175,8 +175,8 @@ void ShipClass::hullStrengthForSection(HullLocation param_1)
     } while (uVar5 < (uint)(iVar4 - iVar2));
   }
   iVar2 = piVar1[2];
-  *(undefined8 *)param_1 = *(undefined8 *)piVar1;
-  *(int *)(param_1 + 8) = iVar2;
+  *(undefined8 *)(*(undefined4 *)&param_1) = *(undefined8 *)piVar1;
+  *(int *)(*(undefined4 *)&param_1 + 8) = iVar2;
   return;
 }
 

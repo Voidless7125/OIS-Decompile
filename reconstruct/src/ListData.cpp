@@ -17,9 +17,9 @@ ListData::ListData(undefined4 param_1, void * param_3)
   void *in_stack_00000024;
   uint in_stack_00000038;
   undefined2 uStack0000003c;
-  ListData LStack0000003e;
+  undefined1 LStack0000003e;
   undefined4 in_stack_00000040;
-  ListData in_stack_00000044;
+  undefined1 in_stack_00000044;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;

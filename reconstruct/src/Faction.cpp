@@ -226,7 +226,7 @@ void Faction::getAccess()
   bVar2 = ghidra::lib::_Traits_equal___x28_x29("NIL",3,pcVar3,unaff_EDI);
   if (!bVar2) {
     local_2c = 0xf00000000;
-    local_3c = (void *)CONCAT31(local_3c._1_3_,bVar2);
+    local_3c = (void *)(((uint)local_3c & 0xffffff00) | (uint)(byte)bVar2);
     local_14 = 4;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
     if (bVar2) {

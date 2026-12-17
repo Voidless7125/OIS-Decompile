@@ -80,7 +80,7 @@ void UI_Selector::render()
     pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
   }
   // [seh] local_8 = (uint)!bVar2;
-  pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
+  pSVar5 = cocos2d::ui::Scale9Sprite::create(*pbVar4);
   // [seh] local_8 = 0xffffffff;
   this->prevButton = pSVar5;
   if (0xf < local_18) {
@@ -130,7 +130,7 @@ void UI_Selector::render()
     pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 5;
   }
-  pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
+  pSVar5 = cocos2d::ui::Scale9Sprite::create(*pbVar4);
   // [seh] local_8 = 0xffffffff;
   this->valueBackground = pSVar5;
   if (0xf < local_18) {
@@ -167,7 +167,7 @@ void UI_Selector::render()
   if (local_2e == '\0') {
     pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 9;
-    pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
+    pSVar5 = cocos2d::ui::Scale9Sprite::create(*pbVar4);
     // [seh] local_8 = 0xffffffff;
     this->nextButton = pSVar5;
     if (0xf < local_18) {
@@ -185,7 +185,7 @@ void UI_Selector::render()
   else {
     pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 8;
-    pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
+    pSVar5 = cocos2d::ui::Scale9Sprite::create(*pbVar4);
     // [seh] local_8 = 0xffffffff;
     this->nextButton = pSVar5;
     if (0xf < local_18) {
@@ -242,12 +242,12 @@ LAB_00584839:
 void UI_Selector::specialDataCheckFunction(float param_1)
 
 {
-  UI_Selector UVar1;
-  UI_Selector UVar2;
+  byte UVar1;
+  byte UVar2;
   ShipDataInputType unaff_ESI;
   
-  UVar1 = (UI_Selector)shipDataCanPrev(unaff_ESI);
-  UVar2 = (UI_Selector)shipDataCanNext(unaff_ESI);
+  UVar1 = shipDataCanPrev(unaff_ESI);
+  UVar2 = shipDataCanNext(unaff_ESI);
   if ((UVar1 != this->canPrev) || (UVar2 != this->canNext)) {
     this->canNext = UVar2;
     this->canPrev = UVar1;
@@ -348,9 +348,9 @@ bool UI_Selector::checkButtonStates(Vec2 hg_pdb_p0)
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;
-  UI_Selector UVar3;
+  byte UVar3;
   undefined1 *puVar4;
-  UI_Selector UVar5;
+  byte UVar5;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -368,7 +368,7 @@ bool UI_Selector::checkButtonStates(Vec2 hg_pdb_p0)
   }
   *(byte *)&UVar3 = 0;
   if ((bVar2) && ((float)(*(int *)((char *)this + 0x2a0) + -0xb) <= param_2)) {
-    UVar3 = (UI_Selector)(param_2 <= (float)*(int *)((char *)this + 0x2a0));
+    UVar3 = (byte)(param_2 <= (float)*(int *)((char *)this + 0x2a0));
   }
   if ((UVar5 == this->hoverPrev) && (UVar3 == this->hoverNext)) {
     // [seh] ExceptionList = local_10;
