@@ -251,54 +251,54 @@ void EmailManager::sendEmail(CommsData * param_1, Email * param_2)
     local_8 = this;
     local_8 = (EmailManager *)operator_new(0xa0);
     pAVar4 = (AnimationFrames *)new ((void *)((EmailInstance *)local_8)) EmailInstance();
-    pbVar5 = (std::string *)(param_2 + 0x68);
+    pbVar5 = (std::string *)((char *)param_2 + 0x68);
     local_8 = (EmailManager *)pAVar4;
     if ((std::string *)(pAVar4 + 0x68) != pbVar5) {
-      if (0xf < *(uint *)(param_2 + 0x7c)) {
+      if (0xf < *(uint *)((char *)param_2 + 0x7c)) {
         pbVar5 = *(std::string **)pbVar5;
       }
       ghidra::str::assign
-                ((std::string *)(pAVar4 + 0x68),(char *)pbVar5,*(uint *)(param_2 + 0x78));
+                ((std::string *)(pAVar4 + 0x68),(char *)pbVar5,*(uint *)((char *)param_2 + 0x78));
     }
-    pbVar5 = (std::string *)(param_2 + 4);
+    pbVar5 = (std::string *)((char *)param_2 + 4);
     this_01 = (std::string *)(pAVar4 + 4);
     if (this_01 != pbVar5) {
-      if (0xf < *(uint *)(param_2 + 0x18)) {
+      if (0xf < *(uint *)((char *)param_2 + 0x18)) {
         pbVar5 = *(std::string **)pbVar5;
       }
-      ghidra::str::assign(this_01,(char *)pbVar5,*(uint *)(param_2 + 0x14));
+      ghidra::str::assign(this_01,(char *)pbVar5,*(uint *)((char *)param_2 + 0x14));
     }
-    pbVar5 = (std::string *)(param_2 + 0x1c);
+    pbVar5 = (std::string *)((char *)param_2 + 0x1c);
     this_02 = (std::string *)(pAVar4 + 0x1c);
     if (this_02 != pbVar5) {
-      if (0xf < *(uint *)(param_2 + 0x30)) {
+      if (0xf < *(uint *)((char *)param_2 + 0x30)) {
         pbVar5 = *(std::string **)pbVar5;
       }
-      ghidra::str::assign(this_02,(char *)pbVar5,*(uint *)(param_2 + 0x2c));
+      ghidra::str::assign(this_02,(char *)pbVar5,*(uint *)((char *)param_2 + 0x2c));
     }
-    pbVar5 = (std::string *)(param_2 + 0x4c);
+    pbVar5 = (std::string *)((char *)param_2 + 0x4c);
     if ((std::string *)(pAVar4 + 0x4c) != pbVar5) {
-      if (0xf < *(uint *)(param_2 + 0x60)) {
+      if (0xf < *(uint *)((char *)param_2 + 0x60)) {
         pbVar5 = *(std::string **)pbVar5;
       }
       ghidra::str::assign
-                ((std::string *)(pAVar4 + 0x4c),(char *)pbVar5,*(uint *)(param_2 + 0x5c));
+                ((std::string *)(pAVar4 + 0x4c),(char *)pbVar5,*(uint *)((char *)param_2 + 0x5c));
     }
-    pbVar5 = (std::string *)(param_2 + 0x34);
+    pbVar5 = (std::string *)((char *)param_2 + 0x34);
     if ((std::string *)(pAVar4 + 0x34) != pbVar5) {
-      if (0xf < *(uint *)(param_2 + 0x48)) {
+      if (0xf < *(uint *)((char *)param_2 + 0x48)) {
         pbVar5 = *(std::string **)pbVar5;
       }
       ghidra::str::assign
-                ((std::string *)(pAVar4 + 0x34),(char *)pbVar5,*(uint *)(param_2 + 0x44));
+                ((std::string *)(pAVar4 + 0x34),(char *)pbVar5,*(uint *)((char *)param_2 + 0x44));
     }
-    pbVar5 = (std::string *)(param_2 + 0xa0);
+    pbVar5 = (std::string *)((char *)param_2 + 0xa0);
     if ((std::string *)(pAVar4 + 0x80) != pbVar5) {
-      if (0xf < *(uint *)(param_2 + 0xb4)) {
+      if (0xf < *(uint *)((char *)param_2 + 0xb4)) {
         pbVar5 = *(std::string **)pbVar5;
       }
       ghidra::str::assign
-                ((std::string *)(pAVar4 + 0x80),(char *)pbVar5,*(uint *)(param_2 + 0xb0));
+                ((std::string *)(pAVar4 + 0x80),(char *)pbVar5,*(uint *)((char *)param_2 + 0xb0));
     }
     iVar1 = *(int *)(g_gameData + 0x124);
     pcVar7 = (char *)(iVar1 + 4);
@@ -321,10 +321,10 @@ void EmailManager::sendEmail(CommsData * param_1, Email * param_2)
       }
       debugPrint("WORLD","Email sent to player from %s: %s",this_01,this_02);
     }
-    ppAVar2 = *(AnimationFrames ***)(param_1 + 4);
-    if (*(AnimationFrames ***)(param_1 + 8) != ppAVar2) {
+    ppAVar2 = *(AnimationFrames ***)((char *)param_1 + 4);
+    if (*(AnimationFrames ***)((char *)param_1 + 8) != ppAVar2) {
       *ppAVar2 = pAVar4;
-      *(int *)(param_1 + 4) = *(int *)(param_1 + 4) + 4;
+      *(int *)((char *)param_1 + 4) = *(int *)((char *)param_1 + 4) + 4;
       return;
     }
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)param_1,ppAVar2,(AnimationFrames **)&local_8);
@@ -795,7 +795,7 @@ int EmailManager::getDraftCount()
       if (pbVar4 == pbVar1) {
         pEVar5 = ghidra::any_singleton();
         uVar8 = 0;
-        iVar7 = *(int *)(*(int *)(pEVar5 + 0x20) + local_10 * 4);
+        iVar7 = *(int *)(*(int *)((char *)pEVar5 + 0x20) + local_10 * 4);
         iVar6 = *(int *)(iVar7 + 0x48);
         if (*(int *)(iVar7 + 0x4c) - iVar6 >> 2 != 0) {
           do {
@@ -890,7 +890,7 @@ void EmailManager::syncEmails(CommsData * param_1)
     this_00 = (*(EmailManager **)&this->emails);
     if ((*(int *)((char *)&this->emails + 0x4)) - (int)this_00 >> 2 != 0) {
       do {
-        iVar1 = *(int *)(this_00 + uVar7 * 4);
+        iVar1 = *(int *)((char *)this_00 + uVar7 * 4);
         if ((*(char *)(iVar1 + 0x65) == '\0') && (*(char *)(iVar1 + 100) != '\0')) {
           *(undefined1 *)(iVar1 + 100) = 0;
           (this_00)->sendEmail(param_1,*(Email **)((*(int *)&this->emails) + uVar7 * 4));
@@ -914,14 +914,14 @@ void EmailManager::syncEmails(CommsData * param_1)
   this_01 = (*(LogSystem **)&this->queuedEmails);
   if ((*(int *)((char *)&this->queuedEmails + 0x4)) - (int)this_01 >> 2 != 0) {
     do {
-      ppAVar2 = *(AnimationFrames ***)(param_1 + 4);
-      if (*(AnimationFrames ***)(param_1 + 8) == ppAVar2) {
+      ppAVar2 = *(AnimationFrames ***)((char *)param_1 + 4);
+      if (*(AnimationFrames ***)((char *)param_1 + 8) == ppAVar2) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)param_1,ppAVar2,(AnimationFrames **)(this_01 + uVar7 * 4));
+                  ((ghidra::vector *)param_1,ppAVar2,(AnimationFrames **)((char *)this_01 + uVar7 * 4));
       }
       else {
-        *ppAVar2 = *(AnimationFrames **)(this_01 + uVar7 * 4);
-        *(int *)(param_1 + 4) = *(int *)(param_1 + 4) + 4;
+        *ppAVar2 = *(AnimationFrames **)((char *)this_01 + uVar7 * 4);
+        *(int *)((char *)param_1 + 4) = *(int *)((char *)param_1 + 4) + 4;
       }
       iVar1 = *(int *)((*(int *)&this->queuedEmails) + uVar7 * 4);
       ppppuVar5 = (undefined4 ****)(iVar1 + 4);
@@ -939,7 +939,7 @@ void EmailManager::syncEmails(CommsData * param_1)
   }
   pGVar3 = g_gameData;
   (*(LogSystem **)((char *)&this->queuedEmails + 0x4)) = this_01;
-  iVar1 = *(int *)(pGVar3 + 0xcc);
+  iVar1 = *(int *)((char *)pGVar3 + 0xcc);
   if ((iVar1 == 0) || (*(int *)(iVar1 + 0x70) != 1)) {
     if (local_34 == (undefined4 ***)&DAT_00000001) {
       local_34 = local_30;
@@ -952,7 +952,7 @@ void EmailManager::syncEmails(CommsData * param_1)
       if ((int)local_34 < 2) goto LAB_0043ac4d;
       pcVar8 = "%d emails received";
     }
-    (this_01)->addLogLine(*(LogPriority *)(*(int *)(pGVar3 + 0xd0) + 0x224),(char *)&DAT_00000001,pcVar8,
+    (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)pGVar3 + 0xd0) + 0x224),(char *)&DAT_00000001,pcVar8,
                local_34,uVar4);
   }
 LAB_0043ac4d:
