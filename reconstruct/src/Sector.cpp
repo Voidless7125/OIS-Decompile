@@ -229,16 +229,16 @@ void Sector::removeSyntheticObject(SyntheticObject * param_1)
   if (uVar5 != 0) {
     do {
       this_00 = (Ship *)*puVar4;
-      if ((*(int *)(this_00 + 0x194) != 0) &&
-         ((((iVar1 = *(int *)(*(int *)(this_00 + 0x194) + 0xe0), iVar1 == 5 || (iVar1 == 6)) ||
+      if ((*(int *)((char *)this_00 + 0x194) != 0) &&
+         ((((iVar1 = *(int *)(*(int *)((char *)this_00 + 0x194) + 0xe0), iVar1 == 5 || (iVar1 == 6)) ||
            (iVar1 == 4)) || (iVar1 == 7)))) {
-        *(undefined4 *)(this_00 + 0x194) = 0;
-        *(undefined4 *)(this_00 + 400) = 0xffffffff;
+        *(undefined4 *)((char *)this_00 + 0x194) = 0;
+        *(undefined4 *)((char *)this_00 + 400) = 0xffffffff;
       }
       (this_00)->removeSensorDataForSyntheticID(*(int *)((char *)param_1 + 0x44));
-      if ((*(SyntheticObject **)(this_00 + 0x174) != (SyntheticObject *)0x0) &&
-         (*(SyntheticObject **)(this_00 + 0x174) == param_1)) {
-        *(undefined4 *)(this_00 + 0x174) = 0;
+      if ((*(SyntheticObject **)((char *)this_00 + 0x174) != (SyntheticObject *)0x0) &&
+         (*(SyntheticObject **)((char *)this_00 + 0x174) == param_1)) {
+        *(undefined4 *)((char *)this_00 + 0x174) = 0;
       }
       uVar6 = uVar6 + 1;
       puVar4 = puVar4 + 1;
@@ -389,7 +389,7 @@ void Sector::removeWeapon(Weapon * param_1)
   this_00 = *(Ship **)((char *)param_1 + 0x39c);
   if (this_00 != (Ship *)0x0) {
     if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
-      ghidra::str::ctor(abStack_38,(std::string *)(this_00 + 0x238));
+      ghidra::str::ctor(abStack_38,(std::string *)((char *)this_00 + 0x238));
       // [seh] local_8 = 0;
       pWVar2 = param_1;
       pNVar1 = ghidra::any_singleton();
@@ -493,7 +493,7 @@ void Sector::removeShip(Ship * param_1)
           else {
             uVar10 = 0;
             do {
-              (**(code **)(*(int *)*puVar7 + 0x18))(param_1 + 8);
+              (**(code **)(*(int *)*puVar7 + 0x18))((char *)param_1 + 8);
               puVar7 = puVar7 + 1;
               uVar10 = uVar10 + 1;
             } while (uVar10 != uVar9);
@@ -508,8 +508,8 @@ void Sector::removeShip(Ship * param_1)
       if (*(char *)(iVar2 + 0x234) != '\0') {
         if ((*(int *)(iVar2 + 0x194) != 0) &&
            (*(Ship **)(*(int *)(iVar2 + 0x194) + 0x130) == param_1)) {
-          *(undefined4 *)(param_1 + 0x194) = 0;
-          *(undefined4 *)(param_1 + 400) = 0xffffffff;
+          *(undefined4 *)((char *)param_1 + 0x194) = 0;
+          *(undefined4 *)((char *)param_1 + 400) = 0xffffffff;
         }
         if ((*(int *)(iVar2 + 0x19c) != 0) &&
            (*(Ship **)(*(int *)(iVar2 + 0x19c) + 0x130) == param_1)) {
@@ -672,8 +672,8 @@ LAB_00521867:
         iVar6 = *(int *)(iVar6 + uVar7 * 4);
         local_30 = (float)*(double *)(iVar6 + 0x28);
         local_2c = (float)*(double *)(iVar6 + 0x30);
-        local_38 = (float)*(double *)(local_18 + 0x28);
-        local_34 = (float)*(double *)(local_18 + 0x30);
+        local_38 = (float)*(double *)((char *)local_18 + 0x28);
+        local_34 = (float)*(double *)((char *)local_18 + 0x30);
         // [seh] local_8 = 2;
         bVar2 = true;
         bVar1 = true;
@@ -763,8 +763,8 @@ LAB_00521a79:
       else {
         local_2c = (float)*(double *)(iVar6 + 0x28);
         local_28 = (float)*(double *)(iVar6 + 0x30);
-        local_34 = (float)*(double *)(local_14 + 0x28);
-        local_30 = (float)*(double *)(local_14 + 0x30);
+        local_34 = (float)*(double *)((char *)local_14 + 0x28);
+        local_30 = (float)*(double *)((char *)local_14 + 0x30);
         // [seh] local_8 = 2;
         bVar3 = true;
         bVar2 = true;
