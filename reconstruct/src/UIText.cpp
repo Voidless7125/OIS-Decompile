@@ -46,31 +46,31 @@ UIText::UIText(int param_1, undefined4 param_2, UIText param_4, void * param_5)
   local_34 = in_XMM3_Da;
   local_18 = pcVar2;
   new ((Node *)this) cocos2d::Node();
-  ((char *)this)[0x27c] = param_4;
+  this->drawBackground = param_4;
   // [vtable] *(undefined ***)this = vftable;
-  *(undefined4 *)((char *)this + 0x278) = 0;
-  *(undefined2 *)((char *)this + 0x27d) = 0x101;
-  *(undefined4 *)((char *)this + 0x280) = 0;
-  *(int *)((char *)this + 0x294) = param_1;
-  *(undefined4 *)((char *)this + 0x29c) = 0;
-  *(std::string **)((char *)this + 0x28c) = local_34;
-  *(int *)((char *)this + 0x284) = (int)((float)local_34 * 5.0);
-  *(int *)((char *)this + 0x288) = (int)((float)local_34 * 7.0);
-  *(undefined4 *)((char *)this + 0x298) = param_2;
-  *(undefined4 *)((char *)this + 0x2a0) = 0;
-  *(undefined4 *)((char *)this + 0x2a4) = 0;
-  *(undefined4 *)((char *)this + 0x2b8) = 0;
-  *(undefined4 *)((char *)this + 700) = 0xf;
-  ((char *)this)[0x2a8] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x2d0) = 0;
-  *(undefined4 *)((char *)this + 0x2d4) = 0xf;
-  ((char *)this)[0x2c0] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x2d8) = 0;
-  *(undefined4 *)((char *)this + 0x2dc) = 0;
-  *(undefined4 *)((char *)this + 0x2e0) = 0;
-  *(undefined4 *)((char *)this + 0x2e4) = 0;
-  *(undefined4 *)((char *)this + 0x2e8) = 0;
-  *(undefined4 *)((char *)this + 0x2ec) = 0;
+  this->screenInterface = 0;
+  (*(undefined2 *)&this->field_0x27d) = 0x101;
+  (*(undefined4 *)&this->backgroundSprite) = 0;
+  this->maxWidth = param_1;
+  this->lineCount = 0;
+  (*(std::string **)&this->fontSize) = local_34;
+  this->charWidth = (int)((float)local_34 * 5.0);
+  this->lineHeight = (int)((float)local_34 * 7.0);
+  this->height = param_2;
+  this->field_0x2a0 = 0;
+  this->field_0x2a4 = 0;
+  (*(undefined4 *)((char *)&this->field_0x2a8 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x2a8 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x2a8) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->text + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->text + 0x14)) = 0xf;
+  (*(char *)&this->text) = (byte)0x0;
+  (*(undefined4 *)&this->lines) = 0;
+  (*(undefined4 *)((char *)&this->lines + 0x4)) = 0;
+  (*(undefined4 *)((char *)&this->lines + 0x8)) = 0;
+  (*(undefined4 *)&this->sprites) = 0;
+  (*(undefined4 *)((char *)&this->sprites + 0x4)) = 0;
+  (*(undefined4 *)((char *)&this->sprites + 0x8)) = 0;
   // [seh] local_8._0_1_ = 6;
   if (m_loadedPlist == false) {
     local_20 = 0;
@@ -112,28 +112,28 @@ LAB_0055e44c:
   if ((param_1 == -1) && (in_stack_00000020 != 0)) {
     ghidra::str::ctor(abStack_68,(std::string *)&param_5);
     iVar4 = getActualTextWidth(*(std::string *)(abStack_68), 0.0f);
-    *(int *)((char *)this + 0x294) = iVar4 + 2;
+    this->maxWidth = iVar4 + 2;
   }
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
   if (!bVar1) {
     ghidra::str::ctor(abStack_68,(std::string *)&param_5);
     setText(*(std::string *)(abStack_68), 0, 0);
   }
-  if (*(int *)((char *)this + 0x298) == -1) {
-    ghidra::str::ctor(abStack_68,(std::string *)((char *)this + 0x2c0));
-    iVar4 = generateLines(*(std::vector<std::string> *)((char *)this + 0x2d8), *(std::string *)(abStack_68), *(int *)((char *)this + 0x294));
-    *(int *)((char *)this + 0x29c) = iVar4;
-    *(int *)((char *)this + 0x298) = (int)((float)(iVar4 + -1) + (float)iVar4 * 7.0);
+  if (this->height == -1) {
+    ghidra::str::ctor(abStack_68,(std::string *)&this->text);
+    iVar4 = generateLines((*(std::vector<std::string> *)&this->lines), *(std::string *)(abStack_68), this->maxWidth);
+    this->lineCount = iVar4;
+    this->height = (int)((float)(iVar4 + -1) + (float)iVar4 * 7.0);
   }
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
   if (!bVar1) {
     update();
   }
-  iVar4 = *(int *)((char *)this + 0x294);
+  iVar4 = this->maxWidth;
   if (iVar4 == -1) {
-    local_34 = *(std::string **)((char *)this + 0x2dc);
+    local_34 = (*(std::string **)((char *)&this->lines + 0x4));
     iVar4 = 0;
-    pbVar9 = *(std::string **)((char *)this + 0x2d8);
+    pbVar9 = (*(std::string **)&this->lines);
     if (pbVar9 != local_34) {
       do {
         ghidra::str::ctor((std::string *)local_30,pbVar9);
@@ -157,10 +157,10 @@ LAB_0055e44c:
         pbVar9 = pbVar9 + 0x18;
       } while (pbVar9 != local_34);
     }
-    iVar5 = *(int *)((char *)this + 0x298);
+    iVar5 = this->height;
   }
   else {
-    iVar5 = *(int *)((char *)this + 0x298);
+    iVar5 = this->height;
   }
   pSVar6 = (Size *)new (local_3c) cocos2d::Size((float)iVar4,(float)iVar5);
   ((Node *)this)->setContentSize(*pSVar6);
@@ -317,9 +317,9 @@ UIText::~UIText()
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
   cleanupRender();
-  pvVar1 = *(void **)((char *)this + 0x2e4);
+  pvVar1 = (*(void **)&this->sprites);
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x2ec) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)((char *)&this->sprites + 0x8)) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -327,14 +327,14 @@ UIText::~UIText()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_0055ea34;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x2e4) = 0;
-    *(undefined4 *)((char *)this + 0x2e8) = 0;
-    *(undefined4 *)((char *)this + 0x2ec) = 0;
+    (*(undefined4 *)&this->sprites) = 0;
+    (*(undefined4 *)((char *)&this->sprites + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->sprites + 0x8)) = 0;
   }
-  ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0x2d8));
-  uVar2 = *(uint *)((char *)this + 0x2d4);
+  ghidra::lib::vector___Tidy((ghidra::vector *)&this->lines);
+  uVar2 = (*(uint *)((char *)&this->text + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x2c0);
+    pvVar1 = (*(void **)&this->text);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -344,12 +344,12 @@ UIText::~UIText()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x2d0) = 0;
-  *(undefined4 *)((char *)this + 0x2d4) = 0xf;
-  ((char *)this)[0x2c0] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 700);
+  (*(undefined4 *)((char *)&this->text + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->text + 0x14)) = 0xf;
+  (*(char *)&this->text) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->field_0x2a8 + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x2a8);
+    pvVar1 = (*(void **)&this->field_0x2a8);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -363,9 +363,9 @@ LAB_0055ea34:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x2b8) = 0;
-  *(undefined4 *)((char *)this + 700) = 0xf;
-  ((char *)this)[0x2a8] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x2a8 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x2a8 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x2a8) = (byte)0x0;
   ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
@@ -474,9 +474,9 @@ void UIText::setText(std::string hg_pdb_p0, bool hg_pdb_p1, bool hg_pdb_p2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  pbVar6 = (std::string *)((char *)this + 0x2c0);
+  pbVar6 = (std::string *)&this->text;
   // [seh] local_8 = 0;
-  ((char *)this)[0x27e] = (byte)0x1;
+  this->needsUpdate = (byte)0x1;
   if (pbVar6 != (std::string *)&param_4) {
     pbVar2 = (std::string *)&param_4;
     if (0xf < in_stack_00000020) {
@@ -485,23 +485,23 @@ void UIText::setText(std::string hg_pdb_p0, bool hg_pdb_p1, bool hg_pdb_p2)
     uStack_58 = 0x55ebeb;
     ghidra::str::assign(pbVar6,(char *)pbVar2,in_stack_0000001c);
   }
-  if (*(int *)((char *)this + 0x298) == -1) {
+  if (this->height == -1) {
     ghidra::str::ctor(abStack_64,(std::string *)pbVar6);
-    iVar3 = generateLines(*(std::vector<std::string> *)((char *)this + 0x2d8), *(std::string *)(abStack_64), *(int *)((char *)this + 0x294));
-    *(int *)((char *)this + 0x29c) = iVar3;
-    *(int *)((char *)this + 0x298) = (int)((float)(iVar3 + -1) + (float)iVar3 * 7.0);
+    iVar3 = generateLines((*(std::vector<std::string> *)&this->lines), *(std::string *)(abStack_64), this->maxWidth);
+    this->lineCount = iVar3;
+    this->height = (int)((float)(iVar3 + -1) + (float)iVar3 * 7.0);
   }
   if (param_3 != '\0') {
-    *(undefined4 *)((char *)this + 0x294) = 0xffffffff;
+    this->maxWidth = 0xffffffff;
   }
   if (param_2 != '\0') {
     update();
   }
-  iVar3 = *(int *)((char *)this + 0x294);
+  iVar3 = this->maxWidth;
   if (iVar3 == -1) {
-    local_30 = *(std::string **)((char *)this + 0x2dc);
+    local_30 = (*(std::string **)((char *)&this->lines + 0x4));
     iVar3 = 0;
-    pbVar8 = *(std::string **)((char *)this + 0x2d8);
+    pbVar8 = (*(std::string **)&this->lines);
     if (pbVar8 != local_30) {
       do {
         ghidra::str::ctor((std::string *)local_2c,pbVar8);
@@ -526,10 +526,10 @@ void UIText::setText(std::string hg_pdb_p0, bool hg_pdb_p1, bool hg_pdb_p2)
         pbVar8 = pbVar8 + 0x18;
       } while (pbVar8 != local_30);
     }
-    iVar4 = *(int *)((char *)this + 0x298);
+    iVar4 = this->height;
   }
   else {
-    iVar4 = *(int *)((char *)this + 0x298);
+    iVar4 = this->height;
   }
   iVar1 = *(int *)this;
   uStack_58 = 0x55ed36;
@@ -576,22 +576,22 @@ void UIText::cleanupRender()
   uint uVar2;
   
   uVar2 = 0;
-  iVar1 = *(int *)((char *)this + 0x2e4);
-  if (*(int *)((char *)this + 0x2e8) - iVar1 >> 2 != 0) {
+  iVar1 = (*(int *)&this->sprites);
+  if ((*(int *)((char *)&this->sprites + 0x4)) - iVar1 >> 2 != 0) {
     do {
       if (uVar2 == 0x10) {
         *(undefined4 *)(iVar1 + 0x40) = 0;
       }
       else {
         (*(Ref **)(iVar1 + uVar2 * 4))->autorelease();
-        (**(code **)(**(int **)(*(int *)((char *)this + 0x2e4) + uVar2 * 4) + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x2e4) + uVar2 * 4) = 0;
+        (**(code **)(**(int **)((*(int *)&this->sprites) + uVar2 * 4) + 0x138))(1);
+        *(undefined4 *)((*(int *)&this->sprites) + uVar2 * 4) = 0;
       }
       uVar2 = uVar2 + 1;
-      iVar1 = *(int *)((char *)this + 0x2e4);
-    } while (uVar2 < (uint)(*(int *)((char *)this + 0x2e8) - iVar1 >> 2));
+      iVar1 = (*(int *)&this->sprites);
+    } while (uVar2 < (uint)((*(int *)((char *)&this->sprites + 0x4)) - iVar1 >> 2));
   }
-  *(int *)((char *)this + 0x2e8) = iVar1;
+  (*(int *)((char *)&this->sprites + 0x4)) = iVar1;
   return;
 }
 
@@ -1450,7 +1450,7 @@ void UIText::update()
   // [seh] ExceptionList = &local_10;
   local_34 = this_;
   local_14 = uVar5;
-  if (((char *)this_)[0x27e] != (byte)0x0) {
+  if (this_->needsUpdate != (byte)0x0) {
     if (DAT_0065e440 == (AnimationFrames *)0x0) {
       pSVar6 = (Sprite *)operator_new(0x468);
       // [seh] local_8 = 0;
@@ -1493,24 +1493,24 @@ LAB_0055ff9a:
     local_36 = DAT_0065d9ef;
     fStack_9c = 7.897858e-39;
     ghidra::str::ctor
-              ((std::string *)&stack0xffffff6c,(std::string *)((char *)this_ + 0x2c0));
-    pUVar19 = this_ + 0x2d8;
-    iVar7 = generateLines(*(std::vector<std::string> *)((char *)this_ + 0x2d8), *(std::string *)(&stack0xffffff6c), *(int *)((char *)this_ + 0x294));
-    *(int *)((char *)this_ + 0x29c) = iVar7;
+              ((std::string *)&stack0xffffff6c,(std::string *)&this_->text);
+    pUVar19 = (UIText *)((char *)&this_->lines);
+    iVar7 = generateLines((*(std::vector<std::string> *)&this_->lines), *(std::string *)(&stack0xffffff6c), this_->maxWidth);
+    this_->lineCount = iVar7;
     local_2d = '\0';
-    iVar7 = *(int *)((char *)this_ + 0x2dc) - *(int *)pUVar19 >> 0x1f;
-    if ((*(int *)((char *)this_ + 0x2dc) - *(int *)pUVar19) / 0x18 + iVar7 != iVar7) {
+    iVar7 = (*(int *)((char *)&this_->lines + 0x4)) - *(int *)pUVar19 >> 0x1f;
+    if (((*(int *)((char *)&this_->lines + 0x4)) - *(int *)pUVar19) / 0x18 + iVar7 != iVar7) {
       local_40 = 0;
       pSVar6 = (Sprite *)0x0;
       do {
         iVar8 = (**(code **)(*(int *)this_ + 0xb0))();
         local_3c = pSVar6 + 1;
         uVar18 = 0;
-        iVar7 = *(int *)((char *)this_ + 0x2d8);
+        iVar7 = (*(int *)&this_->lines);
         puVar9 = (undefined4 *)(local_40 + iVar7);
         iVar20 = 0;
         local_48 = 0;
-        local_4c = (*(float *)(iVar8 + 4) - (float)(*(int *)((char *)this_ + 0x288) * (int)local_3c)) -
+        local_4c = (*(float *)(iVar8 + 4) - (float)(this_->lineHeight * (int)local_3c)) -
                    (float)(int)pSVar6;
         if (puVar9[4] != 0) {
           do {
@@ -1709,48 +1709,48 @@ LAB_0055ff9a:
                 (**(code **)(*(int *)this_00 + 0x4c))();
                 // [seh] local_8 = 0xffffffff;
                 (this_00)->retain();
-                ppAVar16 = *(AnimationFrames ***)(pUVar19 + 0x2e8);
-                this_02 = (ghidra::vector *)(pUVar19 + 0x2e4);
+                ppAVar16 = (*(AnimationFrames ***)((char *)&pUVar19->sprites + 0x4));
+                this_02 = (ghidra::vector *)&pUVar19->sprites;
                 if ((int)ppAVar16 - *(int *)this_02 >> 2 == 0x10) {
                   local_54 = DAT_0065e440;
-                  if (*(AnimationFrames ***)(pUVar19 + 0x2ec) == ppAVar16) {
+                  if ((*(AnimationFrames ***)((char *)&pUVar19->sprites + 0x8)) == ppAVar16) {
                     ghidra::lib::vector___Emplace_reallocate(this_02,ppAVar16,&local_54);
                   }
                   else {
                     *ppAVar16 = DAT_0065e440;
-                    *(int *)(pUVar19 + 0x2e8) = *(int *)(pUVar19 + 0x2e8) + 4;
+                    (*(int *)((char *)&pUVar19->sprites + 0x4)) = (*(int *)((char *)&pUVar19->sprites + 0x4)) + 4;
                   }
-                  ppAVar16 = *(AnimationFrames ***)(pUVar19 + 0x2e8);
+                  ppAVar16 = (*(AnimationFrames ***)((char *)&pUVar19->sprites + 0x4));
                 }
-                if (*(AnimationFrames ***)(pUVar19 + 0x2ec) == ppAVar16) {
+                if ((*(AnimationFrames ***)((char *)&pUVar19->sprites + 0x8)) == ppAVar16) {
                   ghidra::lib::vector___Emplace_reallocate
                             (this_02,ppAVar16,(AnimationFrames **)&local_44);
                 }
                 else {
                   *ppAVar16 = (AnimationFrames *)this_00;
-                  *(int *)(pUVar19 + 0x2e8) = *(int *)(pUVar19 + 0x2e8) + 4;
+                  (*(int *)((char *)&pUVar19->sprites + 0x4)) = (*(int *)((char *)&pUVar19->sprites + 0x4)) + 4;
                 }
                 this_ = local_34;
                 (**(code **)(*(int *)local_34 + 0x10c))();
                 iVar20 = local_48;
               }
-              iVar20 = iVar20 + 1 + *(int *)((char *)this_ + 0x284);
+              iVar20 = iVar20 + 1 + this_->charWidth;
               local_48 = iVar20;
             }
             uVar18 = uVar18 + 1;
-            iVar7 = *(int *)((char *)this_ + 0x2d8);
+            iVar7 = (*(int *)&this_->lines);
             puVar9 = (undefined4 *)(local_40 + iVar7);
           } while (uVar18 < (uint)puVar9[4]);
         }
         local_40 = local_40 + 0x18;
         pSVar6 = local_3c;
-      } while (local_3c < (Sprite *)((*(int *)((char *)this_ + 0x2dc) - iVar7) / 0x18));
-      pUVar19 = this_ + 0x2d8;
+      } while (local_3c < (Sprite *)(((*(int *)((char *)&this_->lines + 0x4)) - iVar7) / 0x18));
+      pUVar19 = (UIText *)((char *)&this_->lines);
     }
-    if (((char *)this_)[0x27c] != (byte)0x0) {
-      if (*(int **)((char *)this_ + 0x280) != (int *)0x0) {
-        (**(code **)(**(int **)((char *)this_ + 0x280) + 0x138))();
-        *(int *)((char *)this_ + 0x280) = 0;
+    if (this_->drawBackground != (byte)0x0) {
+      if ((*(int **)&this_->backgroundSprite) != (int *)0x0) {
+        (**(code **)(*(*(int **)&this_->backgroundSprite) + 0x138))();
+        (*(int *)&this_->backgroundSprite) = 0;
       }
       local_1c = 0;
       local_18 = 0xf;
@@ -1759,7 +1759,7 @@ LAB_0055ff9a:
       // [seh] local_8 = 7;
       pSVar6 = cocos2d::Sprite::create((std::string *)local_2c);
       // [seh] local_8 = 0xffffffff;
-      *(Sprite **)((char *)this_ + 0x280) = pSVar6;
+      this_->backgroundSprite = pSVar6;
       if (0xf < local_18) {
         pnVar17 = (nothrow_t *)(local_18 + 1);
         pvVar15 = local_2c[0];
@@ -1774,21 +1774,21 @@ LAB_0055ff9a:
         operator_delete(pvVar15,pnVar17);
       }
       (**(code **)(*(int *)this_ + 0x108))();
-      (**(code **)(**(int **)((char *)this_ + 0x280) + 0x25c))();
-      (**(code **)(**(int **)((char *)this_ + 0x280) + 0x244))();
+      (**(code **)(*(*(int **)&this_->backgroundSprite) + 0x25c))();
+      (**(code **)(*(*(int **)&this_->backgroundSprite) + 0x244))();
       local_50 = 0;
       local_4c = 0.0;
       // [seh] local_8 = 8;
-      (**(code **)(**(int **)((char *)this_ + 0x280) + 0xa0))();
+      (**(code **)(*(*(int **)&this_->backgroundSprite) + 0xa0))();
       // [seh] local_8 = 0xffffffff;
       fStack_9c = 7.899718e-39;
-      (**(code **)(**(int **)((char *)this_ + 0x280) + 0x48))();
-      ghidra::str::ctor(abStack_b0,(std::string *)((char *)this_ + 0x2c0));
+      (**(code **)(*(*(int **)&this_->backgroundSprite) + 0x48))();
+      ghidra::str::ctor(abStack_b0,(std::string *)&this_->text);
       iVar7 = getActualTextWidth(*(std::string *)(abStack_b0), 0.0f);
-      if (*(int *)((char *)this_ + 0x294) < iVar7) {
-        iVar7 = *(int *)((char *)this_ + 0x294);
+      if (this_->maxWidth < iVar7) {
+        iVar7 = this_->maxWidth;
       }
-      iVar20 = **(int **)((char *)this_ + 0x280);
+      iVar20 = *(*(int **)&this_->backgroundSprite);
       fStack_9c = 7.899802e-39;
       pfVar11 = (float *)(**(code **)(iVar20 + 0xb0))();
       pUVar4 = local_34;
@@ -1796,7 +1796,7 @@ LAB_0055ff9a:
       fStack_a0 = 7.899847e-39;
       (**(code **)(iVar20 + 0x24))();
       iVar20 = (*(int *)(pUVar19 + 4) - *(int *)pUVar19) / 0x18;
-      iVar7 = **(int **)(pUVar4 + 0x280);
+      iVar7 = *(*(int **)&pUVar4->backgroundSprite);
       fStack_a0 = 7.899948e-39;
       iVar8 = (**(code **)(iVar7 + 0xb0))();
       this_ = local_34;
@@ -1805,7 +1805,7 @@ LAB_0055ff9a:
       uStack_a4 = 0x5605f5;
       (**(code **)(iVar7 + 0x2c))();
     }
-    ((char *)this_)[0x27e] = (byte)0x0;
+    this_->needsUpdate = (byte)0x0;
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -2015,11 +2015,11 @@ void UIText::setOpacity(uchar param_1)
   undefined3 in_stack_00000005;
   
   uVar1 = 0;
-  if (*(int *)((char *)this + 0x2e8) - *(int *)((char *)this + 0x2e4) >> 2 != 0) {
+  if ((*(int *)((char *)&this->sprites + 0x4)) - (*(int *)&this->sprites) >> 2 != 0) {
     do {
-      (**(code **)(**(int **)(*(int *)((char *)this + 0x2e4) + uVar1 * 4) + 0x244))(param_1);
+      (**(code **)(**(int **)((*(int *)&this->sprites) + uVar1 * 4) + 0x244))(param_1);
       uVar1 = uVar1 + 1;
-    } while (uVar1 < (uint)(*(int *)((char *)this + 0x2e8) - *(int *)((char *)this + 0x2e4) >> 2));
+    } while (uVar1 < (uint)((*(int *)((char *)&this->sprites + 0x4)) - (*(int *)&this->sprites) >> 2));
   }
   return;
 }

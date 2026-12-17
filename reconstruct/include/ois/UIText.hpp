@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class UIText {
 public:
@@ -20,6 +21,39 @@ public:
    static std::string * getTextWithoutMacros(std::string param_1);
     static int getActualTextWidth(std::string param_1, float param_2);
     void setOpacity(uchar param_1);
+
+    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/UIText.c (29 own offsets 0x278..0x2ec, 8 methods with a
+    // typed `this`) plus the allocations in both create() overloads (UIText.c:222, :280
+    // `operator_new(0x2f0,&std::nothrow)`) and the deleting dtor (:192
+    // `operator_delete(this, 0x2f0)`).
+    // sizeof(UIText) == 0x2f0.  Under -m32: ptr 4, std::string 0x18, std::vector 0x0c.
+    // Base class is cocos2d::Node (0x278 bytes): ctor calls Node::Node (:47) and stores
+    // the vftable at +0x00 (:49); first own field +0x278 (:50); dtor calls Node::~Node (:386).
+    // 0x000..0x278 is one flat pad (no C++ base, offsetof works).  Node vtable slots
+    // +0x004/+0x0b0/+0x108/+0x10c in the scan are std::string/Node virtual calls on
+    // `*(int *)this`, not UIText fields.
+    char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): Node::Node ctor at UIText.c:47, vftable stored at :49, Node::~Node at :386
+    void * screenInterface;                    // +0x278  pointer field initialised to 0 by the ctor and never read or written again in this dump (same slot as ScreenElement::screenInterface)  [UIText.c:50]
+    bool drawBackground;                       // +0x27c  ctor stores the 5th create() bool argument (param_4); update draws the white background Sprite (+0x280) only when it is non-zero  [UIText.c:48, :1765-1800]
+    bool field_0x27d;                          // +0x27d  low byte of the ctor word 0x0101 at +0x27d: initialised to 1 and never accessed again in this dump  [UIText.c:51]
+    bool needsUpdate;                          // +0x27e  high byte of the ctor word 0x0101: set to 1 by setText (and the ctor), update reruns the whole layout while it is set and clears it at the end  [UIText.c:51, :492, :1468, :1823]
+    char pad_0x27f[1];                         // +0x27f  alignment filler before the pointer at +0x280
+    Sprite * backgroundSprite;                 // +0x280  white.png Sprite* drawn behind the text when drawBackground is set: update releases the old one (vtable +0x138) and clears it, creates a new Sprite::create("white.png") and sets its size/colour/position through vtable slots  [UIText.c:52, :1766-1768, :1777-1806]
+    int charWidth;                             // +0x284  horizontal character advance = (int)(fontSize * 5.0): ctor stores it; update advances the pen by 1 + charWidth per drawn glyph  [UIText.c:56, :1752]
+    int lineHeight;                            // +0x288  line height = (int)(fontSize * 7.0): ctor stores it; update offsets each line row by lineHeight * row index  [UIText.c:57, :1528]
+    float fontSize;                            // +0x28c  font scale float (create() 4th parameter, passed in XMM3): ctor stores it and derives charWidth/lineHeight from it; never read again in this dump  [UIText.c:55-57]
+    char pad_0x290[4];                         // +0x290  no access in this dump (4 bytes between fontSize and maxWidth)
+    int maxWidth;                              // +0x294  maximum text width, ctor stores param_1 (-1 = auto): when -1 the ctor and setText replace it with getActualTextWidth() + 2; setText resets it to -1 when the wrapping flag is set; update clamps the background sprite width to it; ctor runs update only when the stored value != -1  [UIText.c:53, :114, :131, :508, :513, :1803-1804]
+    int height;                                // +0x298  text block height, ctor stores param_2 (-1 = auto): when -1 the ctor/setText compute (lineCount - 1) + lineCount * 7.0; setText passes it to Size::Size with the measured width; ctor tests it == -1 to decide whether to call update  [UIText.c:58, :121-125, :159, :501-505, :542-545]
+    int lineCount;                             // +0x29c  number of wrapped lines: ctor/setText store generateLines() result, update stores it again before laying out the lines  [UIText.c:54, :124, :504, :1514]
+    undefined4 field_0x2a0;                    // +0x2a0  ctor-only dword zeroed at :59; never read or written in this dump  [UIText.c:59]
+    undefined4 field_0x2a4;                    // +0x2a4  ctor-only dword zeroed at :60; never read or written in this dump  [UIText.c:60]
+    std::string field_0x2a8;                   // +0x2a8  second std::string (buffer +0x2a8, size +0x2b8, cap +0x2bc): initialised empty by the ctor and only destroyed by the dtor (frees the heap buffer when cap > 0xf); no read or assignment in this dump  [UIText.c:61-63, :364-366, :380-382]
+    std::string text;                          // +0x2c0  current text std::string (buffer +0x2c0, size +0x2d0, cap +0x2d4): ctor clears it, setText assigns the incoming text to it, update copies it into generateLines and measures it with getActualTextWidth, dtor frees the buffer  [UIText.c:64-66, :122, :349-351, :361-365, :490, :1511, :1801]
+    std::vector<std::string> lines;            // +0x2d8  wrapped lines (begin +0x2d8 / end +0x2dc / cap +0x2e0, element 0x18): generateLines fills it from text, setText walks it to measure the widest line, update walks it to render every glyph, dtor calls _Tidy on it  [UIText.c:67-69, :133-135, :348, :515-517, :1512-1517, :1756-1762]
+    std::vector<Sprite *> sprites;             // +0x2e4  drawn glyph sprites (begin +0x2e4 / end +0x2e8 / cap +0x2ec, stride 4): update pushes one Sprite per visible character, cleanupRender releases each (vtable +0x138) and sets end = begin, setOpacity applies vtable slot 0x244 to every entry, dtor frees the block  [UIText.c:70-72, :334-346, :594-609, :1727-1746, :2038-2042]
     UIText() {}
 
 };
+static_assert(sizeof(UIText) == 0x2f0, "sizeof(UIText)");
