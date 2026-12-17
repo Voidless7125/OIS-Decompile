@@ -33,59 +33,59 @@ TopBar::TopBar(bool param_1, bool param_2)
     GVar2 = g_gameData[0xd4];
   }
   *this = (TopBar)GVar2;
-  ((char *)this)[1] = (TopBar)param_2;
-  *(undefined2 *)((char *)this + 2) = 0;
-  *(undefined4 *)((char *)this + 4) = 0;
-  *(undefined4 *)((char *)this + 8) = 0;
-  *(undefined4 *)((char *)this + 0xc) = 0;
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x24) = 0;
-  *(undefined4 *)((char *)this + 0x28) = 0xf;
-  ((char *)this)[0x14] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0;
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0;
-  *(undefined4 *)((char *)this + 0x48) = 0;
-  *(undefined4 *)((char *)this + 0x4c) = 0;
-  *(undefined4 *)((char *)this + 0x50) = 0;
-  *(undefined4 *)((char *)this + 0x54) = 0;
-  *(undefined4 *)((char *)this + 0x58) = 0xc;
-  *(undefined4 *)((char *)this + 0x5c) = 0xfffffffd;
-  *(undefined4 *)((char *)this + 0x60) = 0;
-  *(undefined4 *)((char *)this + 100) = 0;
-  *(undefined4 *)((char *)this + 0x68) = 0;
-  *(undefined4 *)((char *)this + 0x6c) = 0;
-  *(undefined4 *)((char *)this + 0x70) = 0;
+  this->singleLabelMode = (TopBar)param_2;
+  (*(undefined2 *)&this->field_0x02) = 0;
+  (*(undefined4 *)&this->updateTimer) = 0;
+  this->lastTimeCompression = 0;
+  this->contentWidth = 0;
+  this->field_0x10 = 0;
+  (*(undefined4 *)((char *)&this->barTitleText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->barTitleText + 0x14)) = 0xf;
+  (*(char *)&this->barTitleText) = (byte)0x0;
+  (*(undefined4 *)&this->rootNode) = 0;
+  (*(undefined4 *)&this->iconSpritesBegin) = 0;
+  (*(undefined4 *)&this->iconSpritesEnd) = 0;
+  (*(undefined4 *)&this->iconSpritesCap) = 0;
+  (*(undefined4 *)&this->refListBegin) = 0;
+  (*(undefined4 *)&this->refListEnd) = 0;
+  (*(undefined4 *)&this->refListCap) = 0;
+  (*(undefined4 *)&this->labelTextsBegin) = 0;
+  (*(undefined4 *)&this->labelTextsEnd) = 0;
+  (*(undefined4 *)&this->labelTextsCap) = 0;
+  this->barHeight = 0;
+  this->barWidth = 0xc;
+  this->field_0x5c = 0xfffffffd;
+  (*(undefined4 *)&this->roomObject) = 0;
+  (*(undefined4 *)&this->statusLabel) = 0;
+  (*(undefined4 *)&this->tabsBegin) = 0;
+  (*(undefined4 *)&this->tabsEnd) = 0;
+  (*(undefined4 *)&this->tabsCap) = 0;
   // [seh] local_8 = 4;
   uStack_7 = 0;
   bVar4 = OISConfiguration::alwaysShowMenu != false;
-  *(undefined4 *)((char *)this + 0x74) = 2;
-  *(undefined4 *)((char *)this + 0x78) = 0x41400000;
-  *(undefined4 *)((char *)this + 0x7c) = 0x3fb33333;
-  *(undefined4 *)((char *)this + 0x80) = 0xffffffff;
-  ((char *)this)[0x84] = (byte)0x0;
+  this->animState = 2;
+  (*(undefined4 *)&this->animOffset) = 0x41400000;
+  (*(undefined4 *)&this->animTimer) = 0x3fb33333;
+  this->field_0x80 = 0xffffffff;
+  this->field_0x84 = (byte)0x0;
   if ((bVar4) ||
-     ((((iVar1 = *(int *)((char *)this + 0x60), iVar1 != 0 &&
+     ((((iVar1 = (*(int *)&this->roomObject), iVar1 != 0 &&
         (iVar1 = *(int *)(iVar1 + 0x624 + *(int *)(iVar1 + 0x388) * 4), iVar1 != 0)) &&
        (iVar1 = *(int *)(iVar1 + 300), iVar1 != 0)) && (*(char *)(iVar1 + 6) != '\0')))) {
-    *(undefined4 *)((char *)this + 0x78) = 0;
-    *(undefined4 *)((char *)this + 0x74) = 3;
+    (*(undefined4 *)&this->animOffset) = 0;
+    this->animState = 3;
   }
-  if (*(int *)((char *)this + 0x2c) == 0) {
+  if ((*(int *)&this->rootNode) == 0) {
     local_14 = this;
     this_00 = cocos2d::Node::create();
-    *(Node **)((char *)this + 0x2c) = this_00;
+    this->rootNode = this_00;
     ((Ref *)this_00)->retain();
     local_1c = 0x3f000000;
     local_18 = 0x3f000000;
     // [seh] local_8 = 5;
-    (**(code **)(**(int **)((char *)this + 0x2c) + 0xa0))(&local_1c,uVar3);
+    (**(code **)(*(*(int **)&this->rootNode) + 0xa0))(&local_1c,uVar3);
     local_8 = CONCAT31(uStack_7,4);
-    (**(code **)(**(int **)((char *)this + 0x2c) + 0x2c))(&DAT_bf800000);
+    (**(code **)(*(*(int **)&this->rootNode) + 0x2c))(&DAT_bf800000);
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -115,15 +115,15 @@ TopBar::~TopBar()
   // [seh] ExceptionList = &local_10;
   cleanupRender();
   ghidra::lib::_Destroy_range___x28_x29(extraout_ECX,pSVar3,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x6c) = *(undefined4 *)((char *)this + 0x68);
-  if (*(Ref **)((char *)this + 0x2c) != (Ref *)0x0) {
-    (*(Ref **)((char *)this + 0x2c))->autorelease();
-    *(undefined4 *)((char *)this + 0x2c) = 0;
+  (*(undefined4 *)&this->tabsEnd) = (*(undefined4 *)&this->tabsBegin);
+  if ((*(Ref **)&this->rootNode) != (Ref *)0x0) {
+    ((*(Ref **)&this->rootNode))->autorelease();
+    (*(undefined4 *)&this->rootNode) = 0;
   }
-  if (*(ScreenTab **)((char *)this + 0x68) != (ScreenTab *)0x0) {
-    ghidra::lib::_Destroy_range___x28_x29(*(ScreenTab **)((char *)this + 0x68),pSVar3,unaff_EDI);
-    pvVar1 = *(void **)((char *)this + 0x68);
-    pnVar5 = (nothrow_t *)(((*(int *)((char *)this + 0x70) - (int)pvVar1) / 0x2c) * 0x2c);
+  if ((*(ScreenTab **)&this->tabsBegin) != (ScreenTab *)0x0) {
+    ghidra::lib::_Destroy_range___x28_x29((*(ScreenTab **)&this->tabsBegin),pSVar3,unaff_EDI);
+    pvVar1 = this->tabsBegin;
+    pnVar5 = (nothrow_t *)((((*(int *)&this->tabsCap) - (int)pvVar1) / 0x2c) * 0x2c);
     pvVar4 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar4 = *(void **)((int)pvVar1 + -4);
@@ -131,13 +131,13 @@ TopBar::~TopBar()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar4))) goto LAB_005623e3;
     }
     operator_delete(pvVar4,pnVar5);
-    *(undefined4 *)((char *)this + 0x68) = 0;
-    *(undefined4 *)((char *)this + 0x6c) = 0;
-    *(undefined4 *)((char *)this + 0x70) = 0;
+    (*(undefined4 *)&this->tabsBegin) = 0;
+    (*(undefined4 *)&this->tabsEnd) = 0;
+    (*(undefined4 *)&this->tabsCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x48);
+  pvVar1 = this->labelTextsBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x50) - (int)pvVar1 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)&this->labelTextsCap) - (int)pvVar1 & 0xfffffffc);
     pvVar4 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar4 = *(void **)((int)pvVar1 + -4);
@@ -145,13 +145,13 @@ TopBar::~TopBar()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar4))) goto LAB_005623e3;
     }
     operator_delete(pvVar4,pnVar5);
-    *(undefined4 *)((char *)this + 0x48) = 0;
-    *(undefined4 *)((char *)this + 0x4c) = 0;
-    *(undefined4 *)((char *)this + 0x50) = 0;
+    (*(undefined4 *)&this->labelTextsBegin) = 0;
+    (*(undefined4 *)&this->labelTextsEnd) = 0;
+    (*(undefined4 *)&this->labelTextsCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x3c);
+  pvVar1 = this->refListBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x44) - (int)pvVar1 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)&this->refListCap) - (int)pvVar1 & 0xfffffffc);
     pvVar4 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar4 = *(void **)((int)pvVar1 + -4);
@@ -159,13 +159,13 @@ TopBar::~TopBar()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar4))) goto LAB_005623e3;
     }
     operator_delete(pvVar4,pnVar5);
-    *(undefined4 *)((char *)this + 0x3c) = 0;
-    *(undefined4 *)((char *)this + 0x40) = 0;
-    *(undefined4 *)((char *)this + 0x44) = 0;
+    (*(undefined4 *)&this->refListBegin) = 0;
+    (*(undefined4 *)&this->refListEnd) = 0;
+    (*(undefined4 *)&this->refListCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x30);
+  pvVar1 = this->iconSpritesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x38) - (int)pvVar1 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)&this->iconSpritesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar4 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar4 = *(void **)((int)pvVar1 + -4);
@@ -173,13 +173,13 @@ TopBar::~TopBar()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar4))) goto LAB_005623e3;
     }
     operator_delete(pvVar4,pnVar5);
-    *(undefined4 *)((char *)this + 0x30) = 0;
-    *(undefined4 *)((char *)this + 0x34) = 0;
-    *(undefined4 *)((char *)this + 0x38) = 0;
+    (*(undefined4 *)&this->iconSpritesBegin) = 0;
+    (*(undefined4 *)&this->iconSpritesEnd) = 0;
+    (*(undefined4 *)&this->iconSpritesCap) = 0;
   }
-  uVar2 = *(uint *)((char *)this + 0x28);
+  uVar2 = (*(uint *)((char *)&this->barTitleText + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x14);
+    pvVar1 = (*(void **)&this->barTitleText);
     pnVar5 = (nothrow_t *)(uVar2 + 1);
     pvVar4 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -193,9 +193,9 @@ LAB_005623e3:
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x24) = 0;
-  *(undefined4 *)((char *)this + 0x28) = 0xf;
-  ((char *)this)[0x14] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->barTitleText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->barTitleText + 0x14)) = 0xf;
+  (*(char *)&this->barTitleText) = (byte)0x0;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -210,50 +210,50 @@ void TopBar::cleanupRender()
   uint uVar3;
   
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x30);
-  if (*(int *)((char *)this + 0x34) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->iconSpritesBegin);
+  if ((*(int *)&this->iconSpritesEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x30) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->iconSpritesBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x30);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x34) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->iconSpritesBegin);
+    } while (uVar3 < (uint)((*(int *)&this->iconSpritesEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x34) = iVar2;
+  (*(int *)&this->iconSpritesEnd) = iVar2;
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x3c);
-  if (*(int *)((char *)this + 0x40) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->refListBegin);
+  if ((*(int *)&this->refListEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x3c) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->refListBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x3c);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x40) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->refListBegin);
+    } while (uVar3 < (uint)((*(int *)&this->refListEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x40) = iVar2;
+  (*(int *)&this->refListEnd) = iVar2;
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x48);
-  if (*(int *)((char *)this + 0x4c) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->labelTextsBegin);
+  if ((*(int *)&this->labelTextsEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x48) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->labelTextsBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x48);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x4c) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->labelTextsBegin);
+    } while (uVar3 < (uint)((*(int *)&this->labelTextsEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x4c) = iVar2;
-  if (*(int **)((char *)this + 100) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 100) + 0x138))(1);
-    *(undefined4 *)((char *)this + 100) = 0;
+  (*(int *)&this->labelTextsEnd) = iVar2;
+  if ((*(int **)&this->statusLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->statusLabel) + 0x138))(1);
+    (*(undefined4 *)&this->statusLabel) = 0;
   }
   return;
 }
@@ -304,14 +304,14 @@ void TopBar::resetTabs(int param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = (ScreenTab *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  if (*(int *)((char *)this + 0x60) != 0) {
-    this_00 = (ghidra::vector *)((char *)this + 0x68);
+  if ((*(int *)&this->roomObject) != 0) {
+    this_00 = (ghidra::vector *)&this->tabsBegin;
     ghidra::lib::_Destroy_range___x28_x29((ScreenTab *)this,local_14,unaff_EDI);
     pbVar7 = *(std::string **)this_00;
-    *(std::string **)((char *)this + 0x6c) = pbVar7;
-    iVar4 = *(int *)(*(int *)((char *)this + 0x60) + 0x394);
+    (*(std::string **)&this->tabsEnd) = pbVar7;
+    iVar4 = *(int *)((*(int *)&this->roomObject) + 0x394);
     if (*(char *)(iVar4 + 5 + param_1 * 0x50) == '\0') {
-      iVar8 = *(int *)((char *)this + 0x60);
+      iVar8 = (*(int *)&this->roomObject);
       local_74 = 0;
       iVar4 = *(int *)(iVar8 + 0x398) - iVar4;
       iVar1 = iVar4 >> 0x1f;
@@ -325,11 +325,11 @@ void TopBar::resetTabs(int param_1)
               ghidra::str::assign(local_a8,"",0);
               bVar2 = ghidra::lib::_Func_class__operator_x28_x29
                                 ((ghidra::func_class *)
-                                 (*(int *)(*(int *)((char *)this + 0x60) + 0x394) + 0x28 + iVar4),
+                                 (*(int *)((*(int *)&this->roomObject) + 0x394) + 0x28 + iVar4),
                                  *(undefined4 *)(g_gameData + 0xd0),0);
               if (!bVar2) goto LAB_005627e1;
             }
-            if (*(char *)(iVar4 + 5 + *(int *)(*(int *)((char *)this + 0x60) + 0x394)) == '\0') {
+            if (*(char *)(iVar4 + 5 + *(int *)((*(int *)&this->roomObject) + 0x394)) == '\0') {
               local_5c = 0;
               local_58 = 0xf;
               local_6c[0] = (void *)((uint)local_6c[0] & 0xffffff00);
@@ -338,7 +338,7 @@ void TopBar::resetTabs(int param_1)
               local_4c = 0;
               local_44 = &DAT_bf800000;
               // [seh] local_8 = 1;
-              iVar8 = *(int *)(local_70 + *(int *)((char *)this + 0x60));
+              iVar8 = *(int *)(local_70 + (*(int *)&this->roomObject));
               ppvVar3 = (void **)(iVar8 + 0x30);
               local_48 = local_74;
               if (local_6c != ppvVar3) {
@@ -349,9 +349,9 @@ void TopBar::resetTabs(int param_1)
                 ghidra::str::assign
                           ((std::string *)local_6c,(char *)ppvVar3,*(uint *)(iVar8 + 0x40));
               }
-              pbVar7 = *(std::string **)((char *)this + 0x6c);
+              pbVar7 = (*(std::string **)&this->tabsEnd);
               local_54 = CONCAT11(local_54._1_1_,local_74 == param_1);
-              if (*(std::string **)((char *)this + 0x70) == pbVar7) {
+              if ((*(std::string **)&this->tabsCap) == pbVar7) {
                 uStack_9c = 0x5627a6;
                 ghidra::lib::vector___Emplace_reallocate
                           (this_00,(ScreenTab *)pbVar7,(ScreenTab *)local_6c);
@@ -364,7 +364,7 @@ void TopBar::resetTabs(int param_1)
                 *(undefined4 *)(pbVar7 + 0x20) = local_4c;
                 *(uint *)(pbVar7 + 0x24) = local_48;
                 *(undefined1 **)(pbVar7 + 0x28) = local_44;
-                *(int *)((char *)this + 0x6c) = *(int *)((char *)this + 0x6c) + 0x2c;
+                (*(int *)&this->tabsEnd) = (*(int *)&this->tabsEnd) + 0x2c;
               }
               // [seh] local_8 = 0xffffffff;
               if (0xf < local_58) {
@@ -384,7 +384,7 @@ LAB_005627e1:
           iVar4 = iVar4 + 0x50;
           local_74 = local_74 + 1;
           local_70 = local_70 + 4;
-          iVar8 = *(int *)((char *)this + 0x60);
+          iVar8 = (*(int *)&this->roomObject);
         } while (local_74 < (uint)((*(int *)(iVar8 + 0x398) - *(int *)(iVar8 + 0x394)) / 0x50));
       }
     }
@@ -398,7 +398,7 @@ LAB_005627e1:
       local_18 = &DAT_bf800000;
       // [seh] local_8 = 0;
       local_1c = param_1;
-      iVar4 = *(int *)(*(int *)((char *)this + 0x60) + 0x624 + param_1 * 4);
+      iVar4 = *(int *)((*(int *)&this->roomObject) + 0x624 + param_1 * 4);
       ppvVar3 = (void **)(iVar4 + 0x30);
       if (local_40 != ppvVar3) {
         if (0xf < *(uint *)(iVar4 + 0x44)) {
@@ -407,10 +407,10 @@ LAB_005627e1:
         uStack_9c = 0x5625a3;
         ghidra::str::assign
                   ((std::string *)local_40,(char *)ppvVar3,*(uint *)(iVar4 + 0x40));
-        pbVar7 = *(std::string **)((char *)this + 0x6c);
+        pbVar7 = (*(std::string **)&this->tabsEnd);
       }
       local_28 = CONCAT11(local_28._1_1_,1);
-      if (*(std::string **)((char *)this + 0x70) == pbVar7) {
+      if ((*(std::string **)&this->tabsCap) == pbVar7) {
         uStack_9c = 0x5625f0;
         ghidra::lib::vector___Emplace_reallocate(this_00,(ScreenTab *)pbVar7,(ScreenTab *)local_40);
       }
@@ -422,7 +422,7 @@ LAB_005627e1:
         *(undefined4 *)(pbVar7 + 0x20) = local_20;
         *(int *)(pbVar7 + 0x24) = local_1c;
         *(undefined1 **)(pbVar7 + 0x28) = local_18;
-        *(int *)((char *)this + 0x6c) = *(int *)((char *)this + 0x6c) + 0x2c;
+        (*(int *)&this->tabsEnd) = (*(int *)&this->tabsEnd) + 0x2c;
       }
       if (0xf < local_2c) {
         pnVar6 = (nothrow_t *)(local_2c + 1);
@@ -462,19 +462,19 @@ void TopBar::runLogic(float param_1)
   float fVar6;
   float fVar7;
   
-  if (((char *)this)[1] != (byte)0x0) {
+  if (this->singleLabelMode != (byte)0x0) {
     render();
     return;
   }
   fVar6 = in_XMM1_Da;
-  if (*(int *)((char *)this + 0x60) != 0) {
+  if ((*(int *)&this->roomObject) != 0) {
     if (((*(int *)(g_gameData + 0xd0) == 0) ||
         (iVar2 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x224), iVar2 == 0)) ||
        (iVar2 = *(int *)(iVar2 + 0x10), iVar2 == 0)) {
 LAB_005628ac:
       bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)unaff_EDI,(uint)unaff_ESI);
       if (bVar1) goto LAB_005628ea;
-      ghidra::str::assign((std::string *)((char *)this + 0x14),"",0);
+      ghidra::str::assign((std::string *)&this->barTitleText,"",0);
     }
     else {
       bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)unaff_EDI,(uint)unaff_ESI);
@@ -482,7 +482,7 @@ LAB_005628ac:
       bVar1 = std::operator!=<>(unaff_EDI,unaff_ESI);
       if (!bVar1) goto LAB_005628ea;
       ghidra::lib::basic_string__operator_x3d
-                ((std::string *)((char *)this + 0x14),(std::string *)(iVar2 + 0x18));
+                ((std::string *)&this->barTitleText,(std::string *)(iVar2 + 0x18));
     }
     render();
     fVar6 = in_XMM1_Da;
@@ -494,60 +494,60 @@ LAB_005628ea:
   else {
     iVar2 = -1;
   }
-  if (iVar2 == *(int *)((char *)this + 8)) {
-    fVar5 = *(float *)((char *)this + 4);
+  if (iVar2 == this->lastTimeCompression) {
+    fVar5 = this->updateTimer;
     if (fVar5 <= 0.0) goto LAB_00562954;
   }
   else {
-    *(int *)((char *)this + 8) = iVar2;
+    this->lastTimeCompression = iVar2;
     render();
     fVar5 = 2.0;
-    *(undefined4 *)((char *)this + 4) = 0x40000000;
+    (*(undefined4 *)&this->updateTimer) = 0x40000000;
     fVar6 = in_XMM1_Da;
   }
   fVar5 = fVar5 - fVar6;
-  *(float *)((char *)this + 4) = fVar5;
+  this->updateTimer = fVar5;
   if (fVar5 < 0.0) {
-    *(undefined4 *)((char *)this + 4) = 0;
+    (*(undefined4 *)&this->updateTimer) = 0;
     fVar5 = 0.0;
   }
 LAB_00562954:
   fVar7 = 0.0;
-  if (((((char *)this)[0x84] != (byte)0x0) || (((char *)this)[3] != (byte)0x0)) ||
+  if (((this->field_0x84 != (byte)0x0) || (this->field_0x03 != (byte)0x0)) ||
      ((bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)unaff_EDI,(uint)unaff_ESI), !bVar1 ||
       (fVar7 < fVar5)))) {
-    iVar2 = *(int *)((char *)this + 0x74);
+    iVar2 = this->animState;
     if (((iVar2 == 2) || (iVar2 == 0)) || ((iVar2 == 1 || (iVar2 == 4)))) {
-      *(undefined4 *)((char *)this + 0x74) = 1;
-      fVar6 = *(float *)((char *)this + 0x78) - fVar6 * 128.0;
-      *(float *)((char *)this + 0x78) = fVar6;
+      this->animState = 1;
+      fVar6 = this->animOffset - fVar6 * 128.0;
+      this->animOffset = fVar6;
       if (fVar6 <= fVar7) {
-        *(undefined4 *)((char *)this + 0x78) = 0;
-        *(undefined4 *)((char *)this + 0x74) = 2;
-        *(undefined4 *)((char *)this + 0x7c) = 0x3fb33333;
+        (*(undefined4 *)&this->animOffset) = 0;
+        this->animState = 2;
+        (*(undefined4 *)&this->animTimer) = 0x3fb33333;
       }
-      iVar2 = **(int **)((char *)this + 0x2c);
+      iVar2 = *(*(int **)&this->rootNode);
       iVar3 = (**(code **)(iVar2 + 0xb0))();
       fVar6 = *(float *)(iVar3 + 4);
-      fVar5 = *(float *)((char *)this + 0x78);
-      pfVar4 = (float *)(**(code **)(**(int **)((char *)this + 0x2c) + 0xb0))();
+      fVar5 = this->animOffset;
+      pfVar4 = (float *)(**(code **)(*(*(int **)&this->rootNode) + 0xb0))();
       (**(code **)(iVar2 + 0x48))(*pfVar4 * 0.5,fVar6 * 0.5 - fVar5);
     }
-    else if ((iVar2 == 3) && (*(float *)((char *)this + 0x78) != fVar7)) {
-      *(undefined4 *)((char *)this + 0x78) = 0;
+    else if ((iVar2 == 3) && (this->animOffset != fVar7)) {
+      (*(undefined4 *)&this->animOffset) = 0;
       updateBarPosition();
       return;
     }
     return;
   }
-  iVar2 = *(int *)((char *)this + 0x74);
+  iVar2 = this->animState;
   if (iVar2 != 1) {
     if (iVar2 == 4) {
-      fVar6 = fVar6 * 128.0 + *(float *)((char *)this + 0x78);
-      *(float *)((char *)this + 0x78) = fVar6;
+      fVar6 = fVar6 * 128.0 + this->animOffset;
+      this->animOffset = fVar6;
       if (12.0 <= fVar6) {
-        *(undefined4 *)((char *)this + 0x78) = 0x41400000;
-        *(undefined4 *)((char *)this + 0x74) = 0;
+        (*(undefined4 *)&this->animOffset) = 0x41400000;
+        this->animState = 0;
       }
       updateBarPosition();
       return;
@@ -555,14 +555,14 @@ LAB_00562954:
     if (iVar2 != 2) {
       return;
     }
-    fVar5 = *(float *)((char *)this + 0x7c);
-    *(float *)((char *)this + 0x7c) = fVar5 - fVar6;
+    fVar5 = this->animTimer;
+    this->animTimer = fVar5 - fVar6;
     if (fVar7 < fVar5 - fVar6) {
       return;
     }
-    *(undefined4 *)((char *)this + 0x7c) = 0;
+    (*(undefined4 *)&this->animTimer) = 0;
   }
-  *(undefined4 *)((char *)this + 0x74) = 4;
+  this->animState = 4;
   return;
 }
 
@@ -641,7 +641,7 @@ void TopBar::render()
   // [seh] ExceptionList = &local_10;
   local_14 = pbVar3;
   cleanupRender();
-  if (*(int *)((char *)this + 0x60) == 0) goto LAB_00563747;
+  if ((*(int *)&this->roomObject) == 0) goto LAB_00563747;
   pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 0;
   pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
@@ -665,7 +665,7 @@ LAB_00562b84:
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   iVar15 = *(int *)pSVar5;
-  new ((Size *)&local_110) cocos2d::Size((float)*(int *)((char *)this + 0x54),(float)*(int *)((char *)this + 0x58));
+  new ((Size *)&local_110) cocos2d::Size((float)this->barHeight,(float)this->barWidth);
   (**(code **)(iVar15 + 0xac))();
   local_110 = 0;
   local_10c = 0;
@@ -673,35 +673,35 @@ LAB_00562b84:
   (**(code **)(*(int *)pSVar5 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)pSVar5 + 0x48))();
-  (**(code **)(**(int **)((char *)this + 0x2c) + 0x108))();
-  if (((char *)this)[1] == (byte)0x0) {
-    if ((*(char *)(*(int *)((char *)this + 0x60) + 0x3a4) != '\0') ||
-       (pcVar14 = "%c_SystemBar_HelpIcon.png", *(char *)(*(int *)((char *)this + 0x60) + 0x3a5) != '\0')) {
+  (**(code **)(*(*(int **)&this->rootNode) + 0x108))();
+  if (this->singleLabelMode == (byte)0x0) {
+    if ((*(char *)((*(int *)&this->roomObject) + 0x3a4) != '\0') ||
+       (pcVar14 = "%c_SystemBar_HelpIcon.png", *(char *)((*(int *)&this->roomObject) + 0x3a5) != '\0')) {
       pcVar14 = "%c_SystemBar_ExitIcon.png";
     }
     strUsingArgs((char *)&uStack_174,pcVar14,(int)(char)*this);
     pSVar6 = loadSprite(*(std::string *)(&uStack_174));
     local_108 = pSVar6;
     (**(code **)(*(int *)pSVar6 + 0x48))();
-    ppAVar1 = *(AnimationFrames ***)((char *)this + 0x34);
-    if (*(AnimationFrames ***)((char *)this + 0x38) == ppAVar1) {
+    ppAVar1 = (*(AnimationFrames ***)&this->iconSpritesEnd);
+    if ((*(AnimationFrames ***)&this->iconSpritesCap) == ppAVar1) {
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)((char *)this + 0x30),ppAVar1,(AnimationFrames **)&local_108);
+                ((ghidra::vector *)&this->iconSpritesBegin,ppAVar1,(AnimationFrames **)&local_108);
     }
     else {
       *ppAVar1 = (AnimationFrames *)pSVar6;
-      *(int *)((char *)this + 0x34) = *(int *)((char *)this + 0x34) + 4;
+      (*(int *)&this->iconSpritesEnd) = (*(int *)&this->iconSpritesEnd) + 4;
     }
-    (**(code **)(**(int **)((char *)this + 0x2c) + 0x108))();
+    (**(code **)(*(*(int **)&this->rootNode) + 0x108))();
   }
-  (**(code **)(**(int **)((char *)this + 0x2c) + 0x48))();
-  iVar15 = **(int **)((char *)this + 0x2c);
-  new (local_130) cocos2d::Size((float)*(int *)((char *)this + 0x54),(float)*(int *)((char *)this + 0x58));
+  (**(code **)(*(*(int **)&this->rootNode) + 0x48))();
+  iVar15 = *(*(int **)&this->rootNode);
+  new (local_130) cocos2d::Size((float)this->barHeight,(float)this->barWidth);
   (**(code **)(iVar15 + 0xac))();
-  *(undefined4 *)((char *)this + 0xc) = 0;
-  if (*(char *)(*(int *)((char *)this + 0x60) + 0x3a4) == '\0') {
-    iVar15 = *(int *)((char *)this + 0x6c) - *(int *)((char *)this + 0x68) >> 0x1f;
-    iVar10 = (*(int *)((char *)this + 0x6c) - *(int *)((char *)this + 0x68)) / 0x2c + iVar15;
+  this->contentWidth = 0;
+  if (*(char *)((*(int *)&this->roomObject) + 0x3a4) == '\0') {
+    iVar15 = (*(int *)&this->tabsEnd) - (*(int *)&this->tabsBegin) >> 0x1f;
+    iVar10 = ((*(int *)&this->tabsEnd) - (*(int *)&this->tabsBegin)) / 0x2c + iVar15;
     if (iVar10 - iVar15 == 1) {
       strUsingArgs((char *)local_2c);
       // [seh] local_8 = 2;
@@ -711,19 +711,19 @@ LAB_00562b84:
         pUVar7 = UIText::create(*(std::string *)(&stack0xfffffea4), 0.0f, false);
         local_108 = (Sprite *)pUVar7;
         (**(code **)(*(int *)pUVar7 + 0x48))();
-        (**(code **)(**(int **)((char *)this + 0x2c) + 0x108))();
-        ppAVar1 = *(AnimationFrames ***)((char *)this + 0x4c);
-        if (*(AnimationFrames ***)((char *)this + 0x50) == ppAVar1) {
+        (**(code **)(*(*(int **)&this->rootNode) + 0x108))();
+        ppAVar1 = (*(AnimationFrames ***)&this->labelTextsEnd);
+        if ((*(AnimationFrames ***)&this->labelTextsCap) == ppAVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)((char *)this + 0x48),ppAVar1,(AnimationFrames **)&local_108);
+                    ((ghidra::vector *)&this->labelTextsBegin,ppAVar1,(AnimationFrames **)&local_108);
           pUVar7 = (UIText *)local_108;
         }
         else {
           *ppAVar1 = (AnimationFrames *)pUVar7;
-          *(int *)((char *)this + 0x4c) = *(int *)((char *)this + 0x4c) + 4;
+          (*(int *)&this->labelTextsEnd) = (*(int *)&this->labelTextsEnd) + 4;
         }
         pfVar8 = (float *)(**(code **)(*(int *)pUVar7 + 0xb0))();
-        *(int *)((char *)this + 0xc) = (int)(*pfVar8 + 2.0);
+        this->contentWidth = (int)(*pfVar8 + 2.0);
       }
       else {
         bVar2 = cc_assert_script_compatible("Very big string error.");
@@ -798,11 +798,11 @@ LAB_00562b84:
           ghidra::lib::vector___Range_construct_or_tidy((ghidra::vector *)&local_120);
           // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
           _eh_vector_destructor_iterator_(local_ec,0x18,7,word::~word);
-          if (((((char *)this)[1] != (byte)0x0) ||
+          if (((this->singleLabelMode != (byte)0x0) ||
               (pbVar4 = ghidra::lib::_Find_unchecked_t
-                                  ((std::string *)(*(int *)((char *)this + 0x68) + iVar15),pbVar3,
+                                  ((std::string *)((*(int *)&this->tabsBegin) + iVar15),pbVar3,
                                    unaff_EDI), pbVar4 != local_11c)) &&
-             (ppvVar9 = (void **)(*(int *)((char *)this + 0x68) + iVar15), local_44 != ppvVar9)) {
+             (ppvVar9 = (void **)((*(int *)&this->tabsBegin) + iVar15), local_44 != ppvVar9)) {
             ppvVar11 = ppvVar9;
             if ((void *)0xf < ppvVar9[5]) {
               ppvVar11 = *ppvVar9;
@@ -815,21 +815,21 @@ LAB_00562b84:
           pSVar6 = loadSprite(*(std::string *)(&stack0xfffffea4));
           local_108 = pSVar6;
           (**(code **)(*(int *)pSVar6 + 0x48))();
-          *(int *)(iVar15 + 0x1c + *(int *)((char *)this + 0x68)) = local_114;
-          *(undefined4 *)(iVar15 + 0x20 + *(int *)((char *)this + 0x68)) = 0xb;
-          ppAVar1 = *(AnimationFrames ***)((char *)this + 0x34);
-          if (*(AnimationFrames ***)((char *)this + 0x38) == ppAVar1) {
+          *(int *)(iVar15 + 0x1c + (*(int *)&this->tabsBegin)) = local_114;
+          *(undefined4 *)(iVar15 + 0x20 + (*(int *)&this->tabsBegin)) = 0xb;
+          ppAVar1 = (*(AnimationFrames ***)&this->iconSpritesEnd);
+          if ((*(AnimationFrames ***)&this->iconSpritesCap) == ppAVar1) {
             ghidra::lib::vector___Emplace_reallocate
-                      ((ghidra::vector *)((char *)this + 0x30),ppAVar1,(AnimationFrames **)&local_108);
+                      ((ghidra::vector *)&this->iconSpritesBegin,ppAVar1,(AnimationFrames **)&local_108);
           }
           else {
             *ppAVar1 = (AnimationFrames *)pSVar6;
-            *(int *)((char *)this + 0x34) = *(int *)((char *)this + 0x34) + 4;
+            (*(int *)&this->iconSpritesEnd) = (*(int *)&this->iconSpritesEnd) + 4;
           }
-          (**(code **)(**(int **)((char *)this + 0x2c) + 0x108))();
-          *(int *)((char *)this + 0xc) =
-               *(int *)(iVar15 + 0x20 + *(int *)((char *)this + 0x68)) +
-               *(int *)(iVar15 + 0x1c + *(int *)((char *)this + 0x68));
+          (**(code **)(*(*(int **)&this->rootNode) + 0x108))();
+          this->contentWidth =
+               *(int *)(iVar15 + 0x20 + (*(int *)&this->tabsBegin)) +
+               *(int *)(iVar15 + 0x1c + (*(int *)&this->tabsBegin));
           ghidra::lib::vector___Tidy((ghidra::vector *)&local_120);
           // [seh] local_8 = 0xffffffff;
           if (0xf < local_30) {
@@ -846,7 +846,7 @@ LAB_00562b84:
         iVar15 = iVar15 + 0x2c;
         local_10c = local_10c + 1;
         local_114 = local_114 + 0xb;
-      } while (local_10c < (uint)((*(int *)((char *)this + 0x6c) - *(int *)((char *)this + 0x68)) / 0x2c));
+      } while (local_10c < (uint)(((*(int *)&this->tabsEnd) - (*(int *)&this->tabsBegin)) / 0x2c));
     }
   }
   else {
@@ -854,38 +854,38 @@ LAB_00562b84:
     pUVar7 = UIText::create(*(std::string *)(&stack0xfffffea4), 0.0f, false);
     local_108 = (Sprite *)pUVar7;
     (**(code **)(*(int *)pUVar7 + 0x48))();
-    (**(code **)(**(int **)((char *)this + 0x2c) + 0x108))();
-    ppAVar1 = *(AnimationFrames ***)((char *)this + 0x4c);
-    if (*(AnimationFrames ***)((char *)this + 0x50) == ppAVar1) {
+    (**(code **)(*(*(int **)&this->rootNode) + 0x108))();
+    ppAVar1 = (*(AnimationFrames ***)&this->labelTextsEnd);
+    if ((*(AnimationFrames ***)&this->labelTextsCap) == ppAVar1) {
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)((char *)this + 0x48),ppAVar1,(AnimationFrames **)&local_108);
+                ((ghidra::vector *)&this->labelTextsBegin,ppAVar1,(AnimationFrames **)&local_108);
       pUVar7 = (UIText *)local_108;
     }
     else {
       *ppAVar1 = (AnimationFrames *)pUVar7;
-      *(int *)((char *)this + 0x4c) = *(int *)((char *)this + 0x4c) + 4;
+      (*(int *)&this->labelTextsEnd) = (*(int *)&this->labelTextsEnd) + 4;
     }
     pfVar8 = (float *)(**(code **)(*(int *)pUVar7 + 0xb0))();
-    *(int *)((char *)this + 0xc) = (int)(*pfVar8 + 2.0);
+    this->contentWidth = (int)(*pfVar8 + 2.0);
   }
-  if (((char *)this)[1] == (byte)0x0) {
+  if (this->singleLabelMode == (byte)0x0) {
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar3,(uint)unaff_EDI);
     if (!bVar2) {
       ghidra::str::ctor
-                ((std::string *)local_2c,(std::string *)((char *)this + 0x14));
+                ((std::string *)local_2c,(std::string *)&this->barTitleText);
       // [seh] local_8 = 0xd;
       ghidra::str::ctor((std::string *)&uStack_174,(std::string *)local_2c);
       strWithMaxLength(*(std::string *)(&uStack_174), 0);
       pUVar7 = UIText::create(*(std::string *)(&uStack_174), 0.0f, false);
-      *(UIText **)((char *)this + 100) = pUVar7;
+      this->statusLabel = pUVar7;
       ((Ref *)pUVar7)->retain();
       local_110 = 0x3f000000;
       local_10c = 0;
       // [seh] local_8._0_1_ = 0xe;
-      (**(code **)(**(int **)((char *)this + 100) + 0xa0))();
+      (**(code **)(*(*(int **)&this->statusLabel) + 0xa0))();
       // [seh] local_8 = CONCAT31(local_8._1_3_,0xd);
-      (**(code **)(**(int **)((char *)this + 100) + 0x48))();
-      (**(code **)(**(int **)((char *)this + 0x2c) + 0x108))();
+      (**(code **)(*(*(int **)&this->statusLabel) + 0x48))();
+      (**(code **)(*(*(int **)&this->rootNode) + 0x108))();
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_18) {
         pnVar13 = (nothrow_t *)(local_18 + 1);
@@ -928,15 +928,15 @@ LAB_005635ea:
     ghidra::str::ctor((std::string *)&uStack_174,(std::string *)local_104);
     strWithMaxLength(*(std::string *)(&uStack_174), 0);
     pUVar7 = UIText::create(*(std::string *)(&uStack_174), 0.0f, false);
-    *(UIText **)((char *)this + 100) = pUVar7;
+    this->statusLabel = pUVar7;
     ((Ref *)pUVar7)->retain();
     local_128 = 0x3f000000;
     local_124 = 0;
     // [seh] local_8._0_1_ = 0x12;
-    (**(code **)(**(int **)((char *)this + 100) + 0xa0))();
+    (**(code **)(*(*(int **)&this->statusLabel) + 0xa0))();
     // [seh] local_8 = CONCAT31(local_8._1_3_,0x11);
-    (**(code **)(**(int **)((char *)this + 100) + 0x48))();
-    (**(code **)(**(int **)((char *)this + 0x2c) + 0x108))();
+    (**(code **)(*(*(int **)&this->statusLabel) + 0x48))();
+    (**(code **)(*(*(int **)&this->rootNode) + 0x108))();
     // [seh] local_8 = 0xffffffff;
     if (0xf < local_f0) {
       pnVar13 = (nothrow_t *)(local_f0 + 1);
@@ -961,25 +961,25 @@ LAB_005635ea:
     local_108 = pSVar6;
     if (pSVar6 != (Sprite *)0x0) {
       (**(code **)(*(int *)pSVar6 + 0x48))();
-      ppAVar1 = *(AnimationFrames ***)((char *)this + 0x34);
-      if (*(AnimationFrames ***)((char *)this + 0x38) == ppAVar1) {
+      ppAVar1 = (*(AnimationFrames ***)&this->iconSpritesEnd);
+      if ((*(AnimationFrames ***)&this->iconSpritesCap) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)((char *)this + 0x30),ppAVar1,(AnimationFrames **)&local_108);
+                  ((ghidra::vector *)&this->iconSpritesBegin,ppAVar1,(AnimationFrames **)&local_108);
       }
       else {
         *ppAVar1 = (AnimationFrames *)pSVar6;
-        *(int *)((char *)this + 0x34) = *(int *)((char *)this + 0x34) + 4;
+        (*(int *)&this->iconSpritesEnd) = (*(int *)&this->iconSpritesEnd) + 4;
       }
-      (**(code **)(**(int **)((char *)this + 0x2c) + 0x108))();
+      (**(code **)(*(*(int **)&this->rootNode) + 0x108))();
     }
   }
-  *(int *)((char *)this + 0xc) = *(int *)((char *)this + 0xc) + 2;
-  *(int *)((char *)this + 0x10) = (*(int *)((char *)this + 0x54) - *(int *)((char *)this + 0xc)) + -0xc;
-  iVar15 = **(int **)((char *)this + 0x2c);
+  this->contentWidth = this->contentWidth + 2;
+  this->field_0x10 = (this->barHeight - this->contentWidth) + -0xc;
+  iVar15 = *(*(int **)&this->rootNode);
   iVar10 = (**(code **)(iVar15 + 0xb0))();
   local_10c = *(uint *)(iVar10 + 4);
-  local_114 = *(int *)((char *)this + 0x78);
-  (**(code **)(**(int **)((char *)this + 0x2c) + 0xb0))();
+  local_114 = (*(int *)&this->animOffset);
+  (**(code **)(*(*(int **)&this->rootNode) + 0xb0))();
   (**(code **)(iVar15 + 0x48))();
 LAB_00563747:
   // [seh] ExceptionList = local_10;
@@ -998,11 +998,11 @@ void TopBar::updateBarPosition()
   int iVar4;
   float *pfVar5;
   
-  iVar3 = **(int **)((char *)this + 0x2c);
+  iVar3 = *(*(int **)&this->rootNode);
   iVar4 = (**(code **)(iVar3 + 0xb0))();
   fVar1 = *(float *)(iVar4 + 4);
-  fVar2 = *(float *)((char *)this + 0x78);
-  pfVar5 = (float *)(**(code **)(**(int **)((char *)this + 0x2c) + 0xb0))();
+  fVar2 = this->animOffset;
+  pfVar5 = (float *)(**(code **)(*(*(int **)&this->rootNode) + 0xb0))();
   (**(code **)(iVar3 + 0x48))(*pfVar5 * 0.5,fVar1 * 0.5 - fVar2);
   return;
 }
