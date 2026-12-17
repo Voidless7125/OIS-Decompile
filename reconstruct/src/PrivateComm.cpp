@@ -20,7 +20,7 @@ void PrivateComm::reset()
   if (this_00 != pPVar1) {
     do {
       (this_00)->~PrivateCommElement();
-      this_00 = this_00 + 0x38;
+      this_00 = (PrivateCommElement *)((char *)this_00 + 0x38);
     } while (this_00 != pPVar1);
     (*(undefined4 *)&this->elementEnd) = (*(undefined4 *)&this->elementBegin);
     return;
@@ -469,14 +469,14 @@ PrivateComm::~PrivateComm()
     if (this_00 != pPVar5) {
       do {
         (this_00)->~PrivateCommElement();
-        this_00 = this_00 + 0x38;
+        this_00 = (PrivateCommElement *)((char *)this_00 + 0x38);
       } while (this_00 != pPVar5);
       this_00 = (*(PrivateCommElement **)&this->elementBegin);
     }
     pnVar4 = (nothrow_t *)((((*(int *)&this->elementCap) - (int)this_00) / 0x38) * 0x38);
     pPVar5 = this_00;
     if ((nothrow_t *)0xfff < pnVar4) {
-      pPVar5 = *(PrivateCommElement **)(this_00 + -4);
+      pPVar5 = *(PrivateCommElement **)((char *)this_00 - 4);
       pnVar4 = pnVar4 + 0x23;
       if ((PrivateCommElement *)0x1f < this_00 + (-4 - (int)pPVar5)) goto LAB_0043381d;
     }

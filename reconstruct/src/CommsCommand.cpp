@@ -125,7 +125,7 @@ CommsCommand::~CommsCommand()
   pCVar1 = (*(CommsCommand **)&this->funcImpl);
   if (pCVar1 != (CommsCommand *)0x0) {
     (**(code **)(*(int *)pCVar1 + 0x10))((CommsCommand *)((char *)&this->funcStorage));
-    // [cookie] (pCVar1 != this + 0x50,___security_cookie ^ (uint)&stack0xfffffffc);
+    // [cookie] (pCVar1 != (char *)this + 0x50,___security_cookie ^ (uint)&stack0xfffffffc);
     (*(undefined4 *)&this->funcImpl) = 0;
   }
   uVar2 = (*(uint *)((char *)&this->version + 0x14));

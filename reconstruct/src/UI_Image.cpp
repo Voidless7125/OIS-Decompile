@@ -173,7 +173,7 @@ void UI_Image::render()
   if (3 < (uint)(iVar5 - (*(int *)&this_->frameSpritesBegin))) {
     local_14 = *(int **)((*(int *)&this_->frameSpritesBegin) + this_->currentFrame * 4);
     (*(int **)&this_->currentSprite) = local_14;
-    local_18 = *(UI_Image **)(pUVar7 + 0x10);
+    local_18 = *(UI_Image **)((char *)pUVar7 + 0x10);
     bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
     if ((!bVar1) && (bVar1 = ghidra::lib::_Traits_equal___x28_x29(".png",4,pcVar2,unaff_EDI), !bVar1)) {
       local_20 = 0x3f000000;

@@ -140,7 +140,7 @@ void UIRectangle::setColour(Color3B hg_pdb_p0)
     if (*(int **)pUVar1 != (int *)0x0) {
       (**(code **)(**(int **)pUVar1 + 0x25c))(&param_2);
     }
-    pUVar1 = pUVar1 + 4;
+    pUVar1 = (UIRectangle *)((char *)pUVar1 + 4);
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);
   (*(undefined2 *)&this->colour) = (undefined2)param_2;

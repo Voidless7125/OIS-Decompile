@@ -357,9 +357,9 @@ LAB_0058e647:
       }
     }
     else {
-      this_01 = pPVar5 + 0x2f0;
+      this_01 = (PresentationInterface *)((char *)pPVar5 + 0x2f0);
       if (((byte *)pPVar5)[0x2f8] == (byte)0x0) {
-        this_01 = pPVar5 + 0x2e8;
+        this_01 = (PresentationInterface *)((char *)pPVar5 + 0x2e8);
       }
       pcVar6 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)this_01,&local_48);
       cVar11 = *pcVar6;
@@ -426,8 +426,8 @@ bool UI_TextBox::keyUp(KeyCode param_1)
   if ((this->readOnly == (byte)0x0) && (((char *)this)[0x418] != (byte)0x0)) {
     if (((param_1 == 0xa4) || ((param_1 == 0x23 || (param_1 == 10)))) &&
        ((this->noLoseFocus == (byte)0x0 &&
-        ((((pPVar3 = ghidra::any_singleton(), *(int *)(pPVar3 + 0x350) != 0 &&
-           (iVar1 = *(int *)(pPVar3 + 0x354), iVar1 != 0)) &&
+        ((((pPVar3 = ghidra::any_singleton(), *(int *)((char *)pPVar3 + 0x350) != 0 &&
+           (iVar1 = *(int *)((char *)pPVar3 + 0x354), iVar1 != 0)) &&
           (iVar2 = *(int *)(iVar1 + 0x164), iVar2 != 0)) && (*(char *)(iVar2 + 0x418) != '\0'))))))
     {
       *(undefined1 *)(iVar2 + 0x418) = 0;

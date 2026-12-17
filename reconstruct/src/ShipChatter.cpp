@@ -40,9 +40,9 @@ void ShipChatter::runLogic(float param_1)
     getCurrentTransmissionQuality();
     this_00 = (LiveMessage *)*(undefined4 *)this->messagesBegin;
     uStack_54 = 0x51a2d9;
-    ghidra::str::ctor(abStack_4c,(std::string *)(this_00 + 0x38));
+    ghidra::str::ctor(abStack_4c,(std::string *)((char *)this_00 + 0x38));
     // [seh] local_8 = 0;
-    ghidra::str::ctor(abStack_64,(std::string *)(this_00 + 4));
+    ghidra::str::ctor(abStack_64,(std::string *)((char *)this_00 + 4));
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
     uVar9 = *(undefined4 *)this_00;
     pCVar4 = ghidra::any_singleton();
@@ -70,7 +70,7 @@ void ShipChatter::runLogic(float param_1)
               *puVar8 = (undefined4)((LiveMessage *)*puVar5);
               puVar8 = puVar8 + 1;
             }
-            pSVar6 = pSVar6 + 1;
+            pSVar6 = (ShipChatter *)((char *)pSVar6 + 1);
             puVar5 = puVar5 + 1;
           } while (pSVar6 != pSVar7);
         }
@@ -149,16 +149,16 @@ void ShipChatter::addMessage(int hg_pdb_p0, std::string hg_pdb_p1, std::string h
   // [seh] local_8 = 1;
   this_01 = (LiveMessage *)operator_new(0x50);
   memset(this_01,0,0x50);
-  pbVar3 = (std::string *)(this_01 + 4);
-  *(undefined4 *)(this_01 + 0x14) = 0;
-  this_00 = (std::string *)(this_01 + 0x38);
-  *(undefined4 *)(this_01 + 0x18) = 0xf;
+  pbVar3 = (std::string *)((char *)this_01 + 4);
+  *(undefined4 *)((char *)this_01 + 0x14) = 0;
+  this_00 = (std::string *)((char *)this_01 + 0x38);
+  *(undefined4 *)((char *)this_01 + 0x18) = 0xf;
   *pbVar3 = (std::string)0x0;
-  *(undefined4 *)(this_01 + 0x2c) = 0;
-  *(undefined4 *)(this_01 + 0x30) = 0xf;
+  *(undefined4 *)((char *)this_01 + 0x2c) = 0;
+  *(undefined4 *)((char *)this_01 + 0x30) = 0xf;
   ((byte *)(this_01))[0x1c] = 0;
-  *(undefined4 *)(this_01 + 0x48) = 0;
-  *(undefined4 *)(this_01 + 0x4c) = 0xf;
+  *(undefined4 *)((char *)this_01 + 0x48) = 0;
+  *(undefined4 *)((char *)this_01 + 0x4c) = 0xf;
   *this_00 = (std::string)0x0;
   *(undefined4 *)this_01 = param_1;
   local_14 = this_01;
@@ -177,7 +177,7 @@ void ShipChatter::addMessage(int hg_pdb_p0, std::string hg_pdb_p1, std::string h
     ghidra::str::assign(this_00,(char *)pbVar3,in_stack_00000030);
   }
   iVar4 = getCurrentTransmissionQuality();
-  *(int *)(this_01 + 0x34) = iVar4;
+  *(int *)((char *)this_01 + 0x34) = iVar4;
   (this_01)->generateRealMessage();
   ppAVar1 = (AnimationFrames **)this->messagesEnd;
   if ((AnimationFrames **)this->messagesCap == ppAVar1) {

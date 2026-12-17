@@ -185,8 +185,8 @@ LAB_005369d1:
   local_28 = (*(undefined8 *)&pRVar10->cameraPos);
   uVar3 = (*(undefined4 *)((char *)&pRVar10->cameraPos + 0x8));
   pPVar6 = ghidra::any_singleton();
-  *(undefined8 *)(pPVar6 + 0x3b4) = local_28;
-  *(undefined4 *)(pPVar6 + 0x3bc) = uVar3;
+  *(undefined8 *)((char *)pPVar6 + 0x3b4) = local_28;
+  *(undefined4 *)((char *)pPVar6 + 0x3bc) = uVar3;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -553,7 +553,7 @@ RoomObject * Room::getObjectClickedOn(Vec2 hg_pdb_p0)
   // [seh] local_8 = CONCAT31(local_8._1_3_,6);
   local_14 = (Ray *)0x1;
   pPVar5 = ghidra::any_singleton();
-  local_14 = (Ray *)new (this_00) cocos2d::Ray((Vec3 *)(pPVar5 + 0x2fc),pVVar4);
+  local_14 = (Ray *)new (this_00) cocos2d::Ray((Vec3 *)((char *)pPVar5 + 0x2fc),pVVar4);
   // [seh] local_8 = 4;
   (local_5c)->~Vec3();
   uVar8 = 0;
@@ -668,7 +668,7 @@ std::string * Room::getObjectTooltipText(Vec2 hg_pdb_p0)
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
     local_1c = 2;
     pPVar5 = ghidra::any_singleton();
-    local_18 = (Ray *)new (this_) cocos2d::Ray((Vec3 *)(pPVar5 + 0x2fc),pVVar4);
+    local_18 = (Ray *)new (this_) cocos2d::Ray((Vec3 *)((char *)pPVar5 + 0x2fc),pVVar4);
     pcVar11 = (code *)(~Vec3_exref);
     // [seh] local_8 = 4;
     (local_60)->~Vec3();

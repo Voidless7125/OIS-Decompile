@@ -57,7 +57,7 @@ Screen_PC::Screen_PC(ScreenInterface * param_1, int param_2, int param_3)
   uStack_7 = 0;
   uStack_c4 = 0x546e64;
   local_18 = pCVar1;
-  ghidra::str::assign((std::string *)(param_1 + 0x30),"Comms",5);
+  ghidra::str::assign((std::string *)((char *)param_1 + 0x30),"Comms",5);
   *(undefined2 *)((char *)this + 7) = 0x101;
   this->columns = this->columns / 6;
   this->rows = (int)(this->rows + (this->rows >> 0x1f & 7U)) >> 3;
@@ -354,12 +354,12 @@ bool Screen_PC::onKeyReleased(KeyCode param_1, Event * param_2)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   this_00 = this->textEngine;
-  if (*(int *)(this_00 + 100) == 1) {
+  if (*(int *)((char *)this_00 + 100) == 1) {
     if (param_1 == 0x1d) {
-      if (*(uint *)(this_00 + 0x68) <
-          (uint)((*(int *)(this_00 + 0xb4) - *(int *)(this_00 + 0xb0)) / 0x18 -
-                *(int *)(this_00 + 0x24))) {
-        *(uint *)(this_00 + 0x68) = *(uint *)(this_00 + 0x68) + 1;
+      if (*(uint *)((char *)this_00 + 0x68) <
+          (uint)((*(int *)((char *)this_00 + 0xb4) - *(int *)((char *)this_00 + 0xb0)) / 0x18 -
+                *(int *)((char *)this_00 + 0x24))) {
+        *(uint *)((char *)this_00 + 0x68) = *(uint *)((char *)this_00 + 0x68) + 1;
         (this_00)->renderDocument();
       }
 LAB_005479b0:
@@ -369,8 +369,8 @@ LAB_005479b0:
     }
     else {
       if (param_1 == 0x1c) {
-        if (0 < *(int *)(this_00 + 0x68)) {
-          *(int *)(this_00 + 0x68) = *(int *)(this_00 + 0x68) + -1;
+        if (0 < *(int *)((char *)this_00 + 0x68)) {
+          *(int *)((char *)this_00 + 0x68) = *(int *)((char *)this_00 + 0x68) + -1;
           (this_00)->renderDocument();
         }
         goto LAB_005479b0;
@@ -414,7 +414,7 @@ LAB_005479b0:
     bVar6 = param_1 == 0x8d;
   }
   else {
-    if (*(int *)(this_00 + 100) != 2) {
+    if (*(int *)((char *)this_00 + 100) != 2) {
       bVar6 = (this->terminalEngine)->keyReleased(param_1);
       // [seh] ExceptionList = local_10;
       return bVar6;
@@ -470,10 +470,10 @@ LAB_00547c5b:
     else {
       if (param_1 == 0x1d) {
         if (((byte *)this_00)[0xc0] == (byte)0x0) {
-          *(int *)(this_00 + 0xbc) = *(int *)(this_00 + 0xbc) + 1;
-          uVar2 = (*(int *)(this_00 + 0xe0) - *(int *)(this_00 + 0xdc)) / 0x18;
-          if (uVar2 <= *(uint *)(this_00 + 0xbc)) {
-            *(uint *)(this_00 + 0xbc) = uVar2 - 1;
+          *(int *)((char *)this_00 + 0xbc) = *(int *)((char *)this_00 + 0xbc) + 1;
+          uVar2 = (*(int *)((char *)this_00 + 0xe0) - *(int *)((char *)this_00 + 0xdc)) / 0x18;
+          if (uVar2 <= *(uint *)((char *)this_00 + 0xbc)) {
+            *(uint *)((char *)this_00 + 0xbc) = uVar2 - 1;
           }
           (this_00)->renderList();
         }
@@ -481,10 +481,10 @@ LAB_00547c5b:
       }
       if (param_1 == 0x1c) {
         if (((byte *)this_00)[0xc0] == (byte)0x0) {
-          pTVar1 = this_00 + 0xbc;
+          pTVar1 = (TextEngine *)((char *)this_00 + 0xbc);
           *(int *)pTVar1 = *(int *)pTVar1 + -1;
           if (*(int *)pTVar1 < 0) {
-            *(undefined4 *)(this_00 + 0xbc) = 0;
+            *(undefined4 *)((char *)this_00 + 0xbc) = 0;
           }
           (this_00)->renderList();
         }
@@ -508,7 +508,7 @@ LAB_00547c5b:
       }
       (this->textEngine)->finishShowingList(false);
       this_01 = this->computerSystem;
-      *(undefined4 *)(*(int *)(this_01 + 4) + 0x18) = 1;
+      *(undefined4 *)(*(int *)((char *)this_01 + 4) + 0x18) = 1;
       (this_01)->renderEmails(*(CommsData **)(g_gameData + 300));
       goto LAB_00547cb1;
     }

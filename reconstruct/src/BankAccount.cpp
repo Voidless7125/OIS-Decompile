@@ -171,16 +171,16 @@ bool BankAccount::addTransaction(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pd
     }
     else {
       *(undefined4 *)pBVar1 = local_4c;
-      *(undefined4 *)(pBVar1 + 4) = local_48;
-      *(int *)(pBVar1 + 8) = local_44;
-      *(undefined4 *)(pBVar1 + 0xc) = local_40;
-      *(undefined4 *)(pBVar1 + 0x20) = 0;
-      *(undefined4 *)(pBVar1 + 0x24) = 0;
-      *(void **)(pBVar1 + 0x10) = local_3c;
-      *(undefined4 *)(pBVar1 + 0x14) = uStack_38;
-      *(undefined4 *)(pBVar1 + 0x18) = uStack_34;
-      *(undefined4 *)(pBVar1 + 0x1c) = uStack_30;
-      *(ulonglong *)(pBVar1 + 0x20) = CONCAT44(uStack_28,local_2c);
+      *(undefined4 *)((char *)pBVar1 + 4) = local_48;
+      *(int *)((char *)pBVar1 + 8) = local_44;
+      *(undefined4 *)((char *)pBVar1 + 0xc) = local_40;
+      *(undefined4 *)((char *)pBVar1 + 0x20) = 0;
+      *(undefined4 *)((char *)pBVar1 + 0x24) = 0;
+      *(void **)((char *)pBVar1 + 0x10) = local_3c;
+      *(undefined4 *)((char *)pBVar1 + 0x14) = uStack_38;
+      *(undefined4 *)((char *)pBVar1 + 0x18) = uStack_34;
+      *(undefined4 *)((char *)pBVar1 + 0x1c) = uStack_30;
+      *(ulonglong *)((char *)pBVar1 + 0x20) = CONCAT44(uStack_28,local_2c);
       (*(int *)&this->transactionsEnd) = (*(int *)&this->transactionsEnd) + 0x28;
     }
     local_4d = 1;

@@ -468,8 +468,8 @@ LAB_0051d47d:
           else {
             local_84 = (float)*(double *)((char *)this + 0x28);
             local_80 = (float)*(double *)((char *)this + 0x30);
-            local_8c = (float)*(double *)(pCVar14 + 0x28);
-            local_88 = (float)*(double *)(pCVar14 + 0x30);
+            local_8c = (float)*(double *)((char *)pCVar14 + 0x28);
+            local_88 = (float)*(double *)((char *)pCVar14 + 0x30);
             local_64 = (float)*(double *)(iVar19 + 0x28);
             local_60 = (float)*(double *)(iVar19 + 0x30);
             // [seh] local_8 = 3;
@@ -512,7 +512,7 @@ LAB_0051d47d:
       local_50 = fVar17;
       if (pCVar14 != (CounterMeasure *)0x0) {
         debugPrint("AI","%s: detected a target: %s");
-        setTarget((GameObject *)(pCVar14 + 8));
+        setTarget((GameObject *)((char *)pCVar14 + 8));
       }
     }
   }
@@ -547,8 +547,8 @@ LAB_0051d66f:
     else {
       local_64 = (float)*(double *)((char *)this + 0x28);
       local_60 = (float)*(double *)((char *)this + 0x30);
-      local_74 = (float)*(double *)(local_5c + 0x28);
-      local_70 = (float)*(double *)(local_5c + 0x30);
+      local_74 = (float)*(double *)((char *)local_5c + 0x28);
+      local_70 = (float)*(double *)((char *)local_5c + 0x30);
       // [seh] local_8 = 6;
       fVar17 = 6.72623e-44;
       local_50 = 6.72623e-44;
@@ -556,7 +556,7 @@ LAB_0051d66f:
       local_48 = (CounterMeasure *)((Vec2 *)&local_74)->getDistanceSq(*(Vec2 *)&local_64)
       ;
       local_58 = (float)(0x5f3759df - ((uint)local_48 >> 1));
-      if (*(float *)(local_5c + 100) <
+      if (*(float *)((char *)local_5c + 100) <
           (1.5 - (float)local_48 * 0.5 * local_58 * local_58) * local_58 * (float)local_48)
       goto LAB_0051d66f;
       bVar21 = true;
@@ -571,7 +571,7 @@ LAB_0051d66f:
       local_50 = fVar17;
     }
     if (bVar21) {
-      fVar22 = (float)*(double *)(local_5c + 0x30);
+      fVar22 = (float)*(double *)((char *)local_5c + 0x30);
       uVar24 = 0;
       ((Ship *)this)->trueAngleToPosition(Vec2());
       dVar26 = (double)CONCAT44(uVar24,fVar22) - (double)*(float *)((char *)this + 0x120);
@@ -588,7 +588,7 @@ LAB_0051d783:
         piVar8 = (*(int **)&pWVar20->failedCMIdsBegin);
         if (piVar8 != piVar9) {
           do {
-            if (*piVar8 == *(int *)(local_5c + 0x44)) break;
+            if (*piVar8 == *(int *)((char *)local_5c + 0x44)) break;
             piVar8 = piVar8 + 1;
           } while (piVar8 != piVar9);
           if (piVar8 != piVar9) goto LAB_0051d8ec;
@@ -597,11 +597,11 @@ LAB_0051d783:
         local_48 = (CounterMeasure *)(iVar12 % 100 + 1);
         local_b4 = (Weapon *)0x51d7e1;
         debugPrint("AI","%s: CM percentile check: %d vs %d");
-        if (*(int *)(local_5c + 0xf0) < (int)local_48) {
+        if (*(int *)((char *)local_5c + 0xf0) < (int)local_48) {
           if (0xf < *(uint *)((char *)this + 0x1c)) {
             pWVar15 = *(Weapon **)pWVar15;
           }
-          local_68 = local_5c + 0x44;
+          local_68 = (CounterMeasure *)((char *)local_5c + 0x44);
           local_b4 = pWVar15;
           debugPrint("AI","%s: CM #%d at %f, %f has failed. Ignoring it.");
           ppMVar1 = (*(MetaGameAction ***)&pWVar20->failedCMIdsEnd);
@@ -618,43 +618,43 @@ LAB_0051d783:
         if (0xf < *(uint *)((char *)this + 0x1c)) {
           pWVar15 = *(Weapon **)pWVar15;
         }
-        local_48 = local_5c + 0x44;
+        local_48 = (CounterMeasure *)((char *)local_5c + 0x44);
         local_b4 = pWVar15;
         debugPrint("AI","%s: CM #%d at %f, %f has succeeded. Aiming for it instead.");
-        local_6c = (float)*(double *)(local_5c + 0x28);
-        local_68 = (CounterMeasure *)(float)*(double *)(local_5c + 0x30);
+        local_6c = (float)*(double *)((char *)local_5c + 0x28);
+        local_68 = (CounterMeasure *)(float)*(double *)((char *)local_5c + 0x30);
         *(float *)((char *)pWVar20 + 300) = local_6c;
         *(CounterMeasure **)((char *)pWVar20 + 0x130) = local_68;
         ppMVar1 = (*(MetaGameAction ***)&pWVar20->aimedCMIdsEnd);
         if ((*(MetaGameAction ***)&pWVar20->aimedCMIdsCap) == ppMVar1) {
           ghidra::lib::vector___Emplace_reallocate
                     ((ghidra::vector *)&pWVar20->aimedCMIdsBegin,ppMVar1,(MetaGameAction **)local_48);
-          dVar26 = *(double *)(local_5c + 0x28);
-          uVar24 = (undefined4)*(undefined8 *)(local_5c + 0x30);
-          uVar25 = (undefined4)((ulonglong)*(undefined8 *)(local_5c + 0x30) >> 0x20);
+          dVar26 = *(double *)((char *)local_5c + 0x28);
+          uVar24 = (undefined4)*(undefined8 *)((char *)local_5c + 0x30);
+          uVar25 = (undefined4)((ulonglong)*(undefined8 *)((char *)local_5c + 0x30) >> 0x20);
         }
         else {
-          *ppMVar1 = *(MetaGameAction **)(local_5c + 0x44);
+          *ppMVar1 = *(MetaGameAction **)((char *)local_5c + 0x44);
           (*(int *)&pWVar20->aimedCMIdsEnd) = (*(int *)&pWVar20->aimedCMIdsEnd) + 4;
-          dVar26 = *(double *)(local_5c + 0x28);
-          uVar24 = (undefined4)*(undefined8 *)(local_5c + 0x30);
-          uVar25 = (undefined4)((ulonglong)*(undefined8 *)(local_5c + 0x30) >> 0x20);
+          dVar26 = *(double *)((char *)local_5c + 0x28);
+          uVar24 = (undefined4)*(undefined8 *)((char *)local_5c + 0x30);
+          uVar25 = (undefined4)((ulonglong)*(undefined8 *)((char *)local_5c + 0x30) >> 0x20);
         }
       }
       else {
         do {
-          if (*piVar8 == *(int *)(local_5c + 0x44)) break;
+          if (*piVar8 == *(int *)((char *)local_5c + 0x44)) break;
           piVar8 = piVar8 + 1;
         } while (piVar8 != piVar9);
         fVar17 = local_50;
         pWVar20 = local_7c;
         if (piVar8 == piVar9) goto LAB_0051d783;
-        dVar26 = *(double *)(local_5c + 0x30);
-        *(float *)((char *)local_7c + 300) = (float)*(double *)(local_5c + 0x28);
+        dVar26 = *(double *)((char *)local_5c + 0x30);
+        *(float *)((char *)local_7c + 300) = (float)*(double *)((char *)local_5c + 0x28);
         *(float *)((char *)local_7c + 0x130) = (float)dVar26;
-        dVar26 = *(double *)(local_5c + 0x28);
-        uVar24 = (undefined4)*(undefined8 *)(local_5c + 0x30);
-        uVar25 = (undefined4)((ulonglong)*(undefined8 *)(local_5c + 0x30) >> 0x20);
+        dVar26 = *(double *)((char *)local_5c + 0x28);
+        uVar24 = (undefined4)*(undefined8 *)((char *)local_5c + 0x30);
+        uVar25 = (undefined4)((ulonglong)*(undefined8 *)((char *)local_5c + 0x30) >> 0x20);
       }
 LAB_0051daf0:
       local_4c = (float)dVar26;
@@ -756,7 +756,7 @@ LAB_0051d8ec:
   if (local_48 != (CounterMeasure *)0x0) {
     debugPrint("AI","%s: Triggering explosive due to proximity to %s");
     pCVar14 = local_48;
-    if (*(Ship *)(local_48 + 0x234) != (byte)0x0) {
+    if (*(Ship *)((char *)local_48 + 0x234) != (byte)0x0) {
       local_48 = (CounterMeasure *)&local_b4;
       local_b4 = (Weapon *)((uint)local_b4 & 0xffffff00);
       ghidra::str::assign((std::string *)&local_b4,"hit_by_torp",0xb);
@@ -808,7 +808,7 @@ LAB_0051d8ec:
         operator_delete(ppppcVar13,pnVar16);
       }
     }
-    iVar12 = *(int *)(pCVar14 + 0x254);
+    iVar12 = *(int *)((char *)pCVar14 + 0x254);
     bVar21 = false;
     if (iVar12 != 0) {
       bVar21 = *(int *)(iVar12 + 0x158) == 0;
@@ -875,8 +875,8 @@ LAB_0051ddc7:
   if (local_5c != (CounterMeasure *)0x0) {
     local_64 = (float)*(double *)((char *)pWVar20 + 0x28);
     local_60 = (float)*(double *)((char *)pWVar20 + 0x30);
-    local_74 = (float)*(double *)(local_5c + 0x28);
-    local_70 = (float)*(double *)(local_5c + 0x30);
+    local_74 = (float)*(double *)((char *)local_5c + 0x28);
+    local_70 = (float)*(double *)((char *)local_5c + 0x30);
     // [seh] local_8 = 0x11;
     local_54 = (char ***)((uint)fVar17 | 0xc0);
     local_48 = (CounterMeasure *)((Vec2 *)&local_74)->getDistanceSq(*(Vec2 *)&local_64);
@@ -956,7 +956,7 @@ void Weapon::detonateWarhead()
                    "Probe from tube %d in scanning position.",this->tubeIndex + 1);
         return;
       }
-      if (0xf < *(uint *)(pSVar2 + 0x14)) {
+      if (0xf < *(uint *)((char *)pSVar2 + 0x14)) {
         pSVar2 = *(StellarObject **)pSVar2;
       }
       (this_00)->addLogLine(*(LogPriority *)((*(int *)&this->ownerShip) + 0x224),(char *)&DAT_00000002,
@@ -966,7 +966,7 @@ void Weapon::detonateWarhead()
     iVar1 = this->tubeIndex;
     pcVar4 = "Battery dead on probe #%d, contact lost.";
   }
-  (this_02)->addLogLine(*(LogPriority *)(this_02 + 0x224), (char *)&DAT_00000002, pcVar4, iVar1 + 1);
+  (this_02)->addLogLine(*(LogPriority *)((char *)this_02 + 0x224), (char *)&DAT_00000002, pcVar4, iVar1 + 1);
   return;
 }
 
@@ -1023,7 +1023,7 @@ void Weapon::runLogic(float param_1)
      pGVar2 = g_gameData, fVar6 <= 0.0)) {
     (*(undefined4 *)&this->spinUpTimer) = 0;
     this->spinUpComplete = (byte)0x1;
-    if (((*(int *)(pGVar2 + 0xcc) != 0) && (*(int *)(*(int *)(pGVar2 + 0xcc) + 0x70) == 1)) &&
+    if (((*(int *)((char *)pGVar2 + 0xcc) != 0) && (*(int *)(*(int *)((char *)pGVar2 + 0xcc) + 0x70) == 1)) &&
        (*(char *)(*(int *)(*(int *)((char *)this + 0x40) + 0x48) + 0x234) != '\0')) {
       local_14 = (undefined1 *)&stack0xffffffbc;
       local_34 = 0;
@@ -1081,7 +1081,7 @@ LAB_0051e40d:
   local_30 = 0x51e467;
   ((Ship *)this)->runLogic(param_1);
   this_00 = *(SystemManager **)((char *)this + 0x40);
-  iVar1 = *(int *)(*(int *)(this_00 + 0x48) + 0x254);
+  iVar1 = *(int *)(*(int *)((char *)this_00 + 0x48) + 0x254);
   bVar3 = false;
   if (iVar1 != 0) {
     bVar3 = *(int *)(iVar1 + 0x158) == 1;
@@ -1202,11 +1202,11 @@ LAB_0051e643:
             bVar5 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar6,unaff_EDI);
             if (bVar5) goto LAB_0051e643;
             ghidra::str::append
-                      ((std::string *)local_3c,(std::string *)(pSVar7 + 0x60));
+                      ((std::string *)local_3c,(std::string *)((char *)pSVar7 + 0x60));
           }
           else {
             ghidra::str::append
-                      ((std::string *)local_3c,(std::string *)(pSVar7 + 0x48));
+                      ((std::string *)local_3c,(std::string *)((char *)pSVar7 + 0x48));
           }
         }
         local_54[0] = local_3c[0];
@@ -1364,14 +1364,14 @@ void Weapon::runTravelLogic(float param_1)
           bVar10 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pVVar2,(uint)unaff_EDI);
           if (!bVar10) {
             local_34 = abStack_74;
-            ghidra::str::ctor(abStack_74,(std::string *)(pSVar5 + 0x74));
+            ghidra::str::ctor(abStack_74,(std::string *)((char *)pSVar5 + 0x74));
             // [seh] local_8 = 4;
             pFVar6 = ghidra::any_singleton();
             // [seh] local_8 = 0xffffffff;
             (pFVar6)->setFlag(*(std::string *)(abStack_74), true);
           }
           ghidra::str::ctor
-                    ((std::string *)local_2c,(std::string *)(pSVar5 + 0x5c));
+                    ((std::string *)local_2c,(std::string *)((char *)pSVar5 + 0x5c));
           // [seh] local_8 = 5;
           ghidra::lib::transform___x28_x29();
           ppppuVar8 = local_2c;
@@ -1552,8 +1552,8 @@ void Weapon::setTarget(GameObject * param_1)
   // [seh] ExceptionList = &local_10;
   this->field_0x3dc = (byte)0x1;
   this->target = param_1;
-  dVar1 = *(double *)(param_1 + 0x28);
-  *(float *)((char *)this + 300) = (float)*(double *)(param_1 + 0x20);
+  dVar1 = *(double *)((char *)param_1 + 0x28);
+  *(float *)((char *)this + 300) = (float)*(double *)((char *)param_1 + 0x20);
   *(float *)((char *)this + 0x130) = (float)dVar1;
   iStack_54 = 0x51eee4;
   debugPrint("AI","%s: Targeting %s");

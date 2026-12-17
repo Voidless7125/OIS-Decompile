@@ -497,9 +497,9 @@ void UI_Menu::specialDataCheckFunction(float param_1)
       this_00 = ghidra::any_singleton();
       pMVar2 = (this_00)->getMenu(iVar5);
       this->currentMenu = pMVar2;
-      if (*(int **)(pMVar2 + 0x34c) != (int *)0x0) {
+      if (*(int **)((char *)pMVar2 + 0x34c) != (int *)0x0) {
         apMStack_c[0] = pMVar2;
-        (**(code **)(**(int **)(pMVar2 + 0x34c) + 8))(apMStack_c);
+        (**(code **)(**(int **)((char *)pMVar2 + 0x34c) + 8))(apMStack_c);
       }
       changedMenu();
       this->selectedIndex = 0;
@@ -843,13 +843,13 @@ void UI_Menu::runTrigger(void * param_2)
     this_01 = ghidra::any_singleton();
     pMVar7 = (this_01)->getMenu(iVar6);
     this->currentMenu = pMVar7;
-    if (*(int *)(pMVar7 + 0x34c) != 0) {
+    if (*(int *)((char *)pMVar7 + 0x34c) != 0) {
       local_14 = (PresentationInterface *)pMVar7;
-      if (*(int **)(pMVar7 + 0x34c) == (int *)0x0) {
+      if (*(int **)((char *)pMVar7 + 0x34c) == (int *)0x0) {
                     // WARNING: Subroutine does not return
         std::_Xbad_function_call();
       }
-      (**(code **)(**(int **)(pMVar7 + 0x34c) + 8))();
+      (**(code **)(**(int **)((char *)pMVar7 + 0x34c) + 8))();
     }
     changedMenu();
     this->selectedIndex = 0;
@@ -906,7 +906,7 @@ void UI_Menu::runTrigger(void * param_2)
     if (bVar3) {
       ghidra::str::ctor(abStack_48,(std::string *)(g_gameData + 0xb4));
       pSVar8 = GameData::getScenario(*(std::string *)(abStack_48));
-      if ((pSVar8 == (Scenario *)0x0) || (*(int *)(pSVar8 + 0x6c) != 2)) {
+      if ((pSVar8 == (Scenario *)0x0) || (*(int *)((char *)pSVar8 + 0x6c) != 2)) {
         for (puVar9 = *(undefined4 **)(g_gameData + 0x60);
             puVar9 != *(undefined4 **)(g_gameData + 100); puVar9 = puVar9 + 1) {
           if (*(int *)((std::string *)*puVar9 + 0x6c) == 2) {
@@ -918,8 +918,8 @@ void UI_Menu::runTrigger(void * param_2)
       }
       pGVar2 = g_gameLogic;
       ((byte *)(g_gameLogic))[0x1c4] = 0;
-      if (*(int *)(pSVar8 + 0x6c) == 1) {
-        if (*(int *)(pGVar2 + 0x74) != -1) {
+      if (*(int *)((char *)pSVar8 + 0x6c) == 1) {
+        if (*(int *)((char *)pGVar2 + 0x74) != -1) {
           ghidra::any_singleton();
           bVar3 = (this_02)->saveExists(*(int *)(g_gameLogic + 0x74));
           if (bVar3) {
@@ -1640,9 +1640,9 @@ bool UI_Menu::keyUp(KeyCode param_1)
          ((param_1 != 0x7f && (param_1 != 0xa4)))) && (param_1 != 0x23)) && (param_1 != 10)) {
       pPVar3 = ghidra::any_singleton();
       if (((int)param_1 < 0x7c) || (0x95 < (int)param_1)) {
-        this_00 = pPVar3 + 0x2f0;
+        this_00 = (PresentationInterface *)((char *)pPVar3 + 0x2f0);
         if (((byte *)pPVar3)[0x2f8] == (byte)0x0) {
-          this_00 = pPVar3 + 0x2e8;
+          this_00 = (PresentationInterface *)((char *)pPVar3 + 0x2e8);
         }
         ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)this_00,&param_1);
       }

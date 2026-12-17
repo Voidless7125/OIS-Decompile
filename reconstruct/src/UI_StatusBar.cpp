@@ -168,7 +168,7 @@ void UI_StatusBar::render()
     }
   }
   (**(code **)(*(*(int **)&pUVar3->valueSprite) + 0x25c))(pUVar10);
-  **(undefined1 **)(pUVar3 + 0x288) = 1;
+  **(undefined1 **)((char *)pUVar3 + 0x288) = 1;
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;

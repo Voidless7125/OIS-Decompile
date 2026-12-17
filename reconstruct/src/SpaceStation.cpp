@@ -118,7 +118,7 @@ void SpaceStation::shipUndocking(Ship * param_1)
     if (0xf < *(uint *)(param_1 + 0x1c)) {
       pSVar5 = *(Ship **)pSVar5;
     }
-    pSVar4 = this + 0x238;
+    pSVar4 = (SpaceStation *)((char *)this + 0x238);
     if (0xf < *(uint *)((char *)this + 0x24c)) {
       pSVar4 = *(SpaceStation **)pSVar4;
     }
@@ -136,7 +136,7 @@ void SpaceStation::shipUndocking(Ship * param_1)
     if (0xf < *(uint *)(param_1 + 0x1c)) {
       pSVar5 = *(Ship **)pSVar5;
     }
-    pSVar4 = this + 0x238;
+    pSVar4 = (SpaceStation *)((char *)this + 0x238);
     if (0xf < *(uint *)((char *)this + 0x24c)) {
       pSVar4 = *(SpaceStation **)pSVar4;
     }
@@ -172,7 +172,7 @@ void SpaceStation::shipDocking(Ship * param_1)
       if (0xf < *(uint *)(param_1 + 0x1c)) {
         pSVar4 = *(Ship **)pSVar4;
       }
-      pSVar6 = this + 0x238;
+      pSVar6 = (SpaceStation *)((char *)this + 0x238);
       if (0xf < *(uint *)((char *)this + 0x24c)) {
         pSVar6 = *(SpaceStation **)pSVar6;
       }
@@ -193,7 +193,7 @@ void SpaceStation::shipDocking(Ship * param_1)
   if (0xf < *(uint *)(param_1 + 0x1c)) {
     pSVar4 = *(Ship **)pSVar4;
   }
-  pSVar6 = this + 0x238;
+  pSVar6 = (SpaceStation *)((char *)this + 0x238);
   if (0xf < *(uint *)((char *)this + 0x24c)) {
     pSVar6 = *(SpaceStation **)pSVar6;
   }
@@ -303,8 +303,8 @@ bool SpaceStation::requestUndockingClearance(Ship * param_1, bool param_2)
   }
   _param_2 = (MetaGameAction *)operator_new(0xc);
   *(Ship **)_param_2 = param_1;
-  *(undefined4 *)(_param_2 + 4) = 0;
-  *(undefined4 *)(_param_2 + 8) = 2;
+  *(undefined4 *)((char *)_param_2 + 4) = 0;
+  *(undefined4 *)((char *)_param_2 + 8) = 2;
   ppMVar1 = *(MetaGameAction ***)&this->dockingRequestsEnd;
   if (this->dockingRequestsCap == ppMVar1) {
     ghidra::lib::vector___Emplace_reallocate
@@ -388,9 +388,9 @@ void SpaceStation::regenerateExtras()
     local_78 = (g_gameData)->getStructure(*(std::string *)(abStack_cc), false);
     local_88 = 0;
     local_84 = 0;
-    iVar5 = *(int *)(local_78 + 0x18);
+    iVar5 = *(int *)((char *)local_78 + 0x18);
     local_74 = 0;
-    if (*(int *)(local_78 + 0x1c) - iVar5 >> 2 != 0) {
+    if (*(int *)((char *)local_78 + 0x1c) - iVar5 >> 2 != 0) {
       do {
         iVar1 = *(int *)(iVar5 + local_74 * 4);
         iVar10 = local_74 * 4;
@@ -407,7 +407,7 @@ void SpaceStation::regenerateExtras()
                 ghidra::str::ctor
                           (abStack_cc,
                            (std::string *)
-                           (*(int *)(*(int *)(*(int *)(*(int *)(local_78 + 0x18) + local_74 * 4) +
+                           (*(int *)(*(int *)(*(int *)(*(int *)((char *)local_78 + 0x18) + local_74 * 4) +
                                              0x90) + iVar1) + 0x58));
                 getTagFor(*(std::string *)(abStack_cc));
                 local_14 = 0;
@@ -418,7 +418,7 @@ void SpaceStation::regenerateExtras()
                   ghidra::str::ctor
                             ((std::string *)local_a8,
                              (std::string *)
-                             (*(int *)(*(int *)(*(int *)(*(int *)(local_78 + 0x18) + local_74 * 4) +
+                             (*(int *)(*(int *)(*(int *)(*(int *)((char *)local_78 + 0x18) + local_74 * 4) +
                                                0x90) + iVar1) + 0x58));
                   local_14._0_1_ = 1;
                   local_58 = pGVar6;
@@ -449,15 +449,15 @@ void SpaceStation::regenerateExtras()
                   }
                   else {
                     *(GameCharacter **)pEVar2 = local_58;
-                    *(undefined4 *)(pEVar2 + 0x14) = 0;
-                    *(undefined4 *)(pEVar2 + 0x18) = 0;
-                    *(void **)(pEVar2 + 4) = local_54;
-                    *(undefined4 *)(pEVar2 + 8) = uStack_50;
-                    *(undefined4 *)(pEVar2 + 0xc) = uStack_4c;
-                    *(undefined4 *)(pEVar2 + 0x10) = uStack_48;
+                    *(undefined4 *)((char *)pEVar2 + 0x14) = 0;
+                    *(undefined4 *)((char *)pEVar2 + 0x18) = 0;
+                    *(void **)((char *)pEVar2 + 4) = local_54;
+                    *(undefined4 *)((char *)pEVar2 + 8) = uStack_50;
+                    *(undefined4 *)((char *)pEVar2 + 0xc) = uStack_4c;
+                    *(undefined4 *)((char *)pEVar2 + 0x10) = uStack_48;
                     local_54 = (void *)((uint)local_54 & 0xffffff00);
-                    *(undefined4 *)(pEVar2 + 0x14) = local_44;
-                    *(uint *)(pEVar2 + 0x18) = uStack_40;
+                    *(undefined4 *)((char *)pEVar2 + 0x14) = local_44;
+                    *(uint *)((char *)pEVar2 + 0x18) = uStack_40;
                     (*(int *)&local_7c->extrasEnd) = (*(int *)&local_7c->extrasEnd) + 0x1c;
                     uVar9 = 0xf;
                   }
@@ -520,14 +520,14 @@ LAB_0051bf1b:
               }
             }
             local_80 = local_80 + 1;
-            iVar5 = *(int *)(local_78 + 0x18);
+            iVar5 = *(int *)((char *)local_78 + 0x18);
             iVar10 = local_74 * 4;
           } while (local_80 <
                    (uint)(*(int *)(*(int *)(iVar5 + iVar10) + 0x94) -
                           *(int *)(*(int *)(iVar5 + iVar10) + 0x90) >> 2));
         }
         local_74 = local_74 + 1;
-      } while (local_74 < (uint)(*(int *)(local_78 + 0x1c) - iVar5 >> 2));
+      } while (local_74 < (uint)(*(int *)((char *)local_78 + 0x1c) - iVar5 >> 2));
     }
     uStack_c8 = 0x51befa;
     debugPrint("DETAIL","Generated %d extras at %d spawn points");
@@ -579,8 +579,8 @@ std::string * SpaceStation::getTagFor(std::string hg_pdb_p0)
   ghidra::str::ctor(abStack_48,(std::string *)((char *)this + 0x68));
   pSVar6 = (g_gameData)->getStructure(*(std::string *)(abStack_48), 0);
   local_14 = 0;
-  iVar10 = *(int *)(pSVar6 + 0x18);
-  if (*(int *)(pSVar6 + 0x1c) - iVar10 >> 2 != 0) {
+  iVar10 = *(int *)((char *)pSVar6 + 0x18);
+  if (*(int *)((char *)pSVar6 + 0x1c) - iVar10 >> 2 != 0) {
     do {
       iVar12 = *(int *)(iVar10 + local_14 * 4);
       local_1c = 0;
@@ -627,13 +627,13 @@ std::string * SpaceStation::getTagFor(std::string hg_pdb_p0)
             else {
               do {
                 if (0x31 < iVar12) break;
-                iVar10 = *(int *)(*(int *)(*(int *)(*(int *)(pSVar6 + 0x18) + local_14 * 4) + 0x90)
+                iVar10 = *(int *)(*(int *)(*(int *)(*(int *)((char *)pSVar6 + 0x18) + local_14 * 4) + 0x90)
                                  + local_1c * 4);
                 iVar2 = *(int *)(iVar10 + 0x5cc);
                 iVar10 = *(int *)(iVar10 + 0x5c8);
                 iVar9 = rand();
                 pbVar3 = *(std::string **)
-                          (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pSVar6 + 0x18) +
+                          (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)((char *)pSVar6 + 0x18) +
                                                               local_14 * 4) + 0x90) + local_1c * 4)
                                    + 0x5c8) + (iVar9 % (iVar2 - iVar10 >> 2)) * 4);
                 iVar10 = rand();
@@ -666,12 +666,12 @@ std::string * SpaceStation::getTagFor(std::string hg_pdb_p0)
           }
 LAB_0051c15a:
           local_1c = local_1c + 1;
-          iVar10 = *(int *)(pSVar6 + 0x18);
+          iVar10 = *(int *)((char *)pSVar6 + 0x18);
           iVar12 = *(int *)(iVar10 + local_14 * 4);
         } while (local_1c < (uint)(*(int *)(iVar12 + 0x94) - *(int *)(iVar12 + 0x90) >> 2));
       }
       local_14 = local_14 + 1;
-    } while (local_14 < (uint)(*(int *)(pSVar6 + 0x1c) - iVar10 >> 2));
+    } while (local_14 < (uint)(*(int *)((char *)pSVar6 + 0x1c) - iVar10 >> 2));
   }
   *(undefined4 *)(param_2 + 0x10) = 0;
   *(undefined4 *)(param_2 + 0x14) = 0xf;
@@ -936,7 +936,7 @@ void SpaceStation::removeAmount(int param_1)
               ((std::string *)local_30,(std::string *)(*(int *)(g_gameData + 0xd0) + 0x238));
     // [seh] local_8 = 0;
     pAVar4 = ghidra::any_singleton();
-    this_00 = (ghidra::lib::_Tree_t *)(pAVar4 + 0x14);
+    this_00 = (ghidra::lib::_Tree_t *)((char *)pAVar4 + 0x14);
     // [seh] local_8 = 1;
     iVar1 = *(int *)this_00;
     ghidra::lib::_Tree___Erase(this_00,*(ghidra::lib::_Tree_node_t **)(iVar1 + 4));
@@ -944,7 +944,7 @@ void SpaceStation::removeAmount(int param_1)
     **(int **)this_00 = iVar1;
     // [seh] local_8 = 0xffffffff;
     *(int *)(*(int *)this_00 + 8) = iVar1;
-    *(undefined4 *)(pAVar4 + 0x18) = 0;
+    *(undefined4 *)((char *)pAVar4 + 0x18) = 0;
     if (0xf < local_1c) {
       pnVar6 = (nothrow_t *)(local_1c + 1);
       pvVar5 = local_30[0];
@@ -1100,7 +1100,7 @@ void SpaceStation::populatePassengers()
     }
     else {
       do {
-        local_2c = pPVar11 + 1;
+        local_2c = (PassengerInstance *)((char *)pPVar11 + 1);
         if (99 < (int)pPVar11) break;
         iVar13 = (int)local_38 - (int)local_3c;
         iVar7 = (*pcVar14)();
@@ -1108,7 +1108,7 @@ void SpaceStation::populatePassengers()
         local_24 = pPVar2;
         iVar7 = (*pcVar14)();
         pAVar6 = local_1c;
-        if (iVar7 % 100 < *(int *)(pPVar2 + 0x3c)) {
+        if (iVar7 % 100 < *(int *)((char *)pPVar2 + 0x3c)) {
           local_30 = (PassengerInstance *)operator_new(0x94);
           // [seh] local_8._0_1_ = 3;
           local_28 = (AnimationFrames *)new ((void *)(local_30)) PassengerInstance(pPVar2);

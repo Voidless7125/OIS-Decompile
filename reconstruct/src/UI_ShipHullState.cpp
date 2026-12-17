@@ -38,7 +38,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
   iVar5 = 5;
   do {
     new ((Color3B *)pUVar4) cocos2d::Color3B();
-    pUVar4 = pUVar4 + 3;
+    pUVar4 = (UI_ShipHullState *)((char *)pUVar4 + 3);
     iVar5 = iVar5 + -1;
   } while (iVar5 != 0);
   (*(undefined4 *)&this->selectedSectionSprite) = 0;
@@ -93,8 +93,8 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
             *(byte *)(pUVar6) = 0;
           }
         }
-        pUVar6 = pUVar6 + 1;
-        pUVar4 = pUVar4 + 4;
+        pUVar6 = (UI_ShipHullState *)((char *)pUVar6 + 1);
+        pUVar4 = (UI_ShipHullState *)((char *)pUVar4 + 4);
       } while ((int)(pUVar6 + (-0x4dc - (int)this)) < 5);
     }
     bVar1 = checkState(fVar2);
@@ -125,7 +125,7 @@ void UI_ShipHullState::cleanupRender()
       (**(code **)(**(int **)pUVar1 + 0x138))(1);
       *(int *)pUVar1 = 0;
     }
-    pUVar1 = pUVar1 + 4;
+    pUVar1 = (UI_ShipHullState *)((char *)pUVar1 + 4);
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);
   if ((*(int **)&this->statusLabel) != (int *)0x0) {
@@ -221,7 +221,7 @@ void UI_ShipHullState::render()
         piVar12 = piVar12 + 3;
       } while (uVar14 < (uint)(iVar8 - iVar5));
     }
-    local_68 = local_68 + 4;
+    local_68 = (UI_ShipHullState *)((char *)local_68 + 4);
     local_60 = local_60 + 1;
     local_70 = local_70 + 0x18;
   } while (local_60 < 5);
@@ -446,8 +446,8 @@ bool UI_ShipHullState::checkState(float param_1)
         pbVar5 = local_2c[0];
       }
       ghidra::lib::_Traits_equal___x28_x29((char *)pbVar5,local_1c,pcVar3,unaff_EDI);
-      if (*(int **)(local_3c + -0x9c) != (int *)0x0) {
-        (**(code **)(**(int **)(local_3c + -0x9c) + 0x23c))();
+      if (*(int **)((char *)local_3c - 0x9c) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)local_3c - 0x9c) + 0x23c))();
       }
       pCVar1 = (Color3B *)((int)&hullDamageColour + HVar4 * 3);
       (local_34)->operator!=(pCVar1);
@@ -475,8 +475,8 @@ bool UI_ShipHullState::checkState(float param_1)
         }
         operator_delete(pbVar5,pnVar9);
       }
-      this_01 = this_01 + 0x18;
-      local_3c = local_3c + 4;
+      this_01 = (UI_ShipHullState *)((char *)this_01 + 0x18);
+      local_3c = (UI_ShipHullState *)((char *)local_3c + 4);
       local_44 = local_44 + 1;
       local_34 = local_34 + 3;
     } while ((int)local_44 < 5);
@@ -555,7 +555,7 @@ void UI_ShipHullState::specialDataCheckFunction(float param_1)
           }
         }
         HVar5 = HVar5 + 1;
-        pUVar4 = pUVar4 + 4;
+        pUVar4 = (UI_ShipHullState *)((char *)pUVar4 + 4);
       } while ((int)HVar5 < 5);
     }
     bVar1 = checkState(unaff_EDI);

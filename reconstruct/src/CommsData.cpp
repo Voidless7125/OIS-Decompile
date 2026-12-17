@@ -90,18 +90,18 @@ int CommsData::getDraftCount()
       pEVar4 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar4;
       *(byte *)(pEVar4) = 0;
-      *(undefined4 *)(pEVar4 + 4) = 0;
-      *(undefined4 *)(pEVar4 + 8) = 0;
-      *(undefined4 *)(pEVar4 + 0xc) = 0;
-      *(undefined4 *)(pEVar4 + 0x10) = 0;
-      *(undefined4 *)(pEVar4 + 0x14) = 0;
-      *(undefined4 *)(pEVar4 + 0x18) = 0;
-      *(undefined4 *)(pEVar4 + 0x1c) = 0;
-      *(undefined4 *)(pEVar4 + 0x20) = 0;
-      *(undefined4 *)(pEVar4 + 0x24) = 0;
-      *(undefined4 *)(pEVar4 + 0x28) = 0;
+      *(undefined4 *)((char *)pEVar4 + 4) = 0;
+      *(undefined4 *)((char *)pEVar4 + 8) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0xc) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x10) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x14) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x18) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x1c) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x20) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x24) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x28) = 0;
     }
-    if ((uint)(*(int *)(pEVar4 + 0x24) - *(int *)(pEVar4 + 0x20) >> 2) <= uVar8) {
+    if ((uint)(*(int *)((char *)pEVar4 + 0x24) - *(int *)((char *)pEVar4 + 0x20) >> 2) <= uVar8) {
       return local_10;
     }
     pbVar1 = (*(std::string **)&this->stringsEnd);
@@ -109,24 +109,24 @@ int CommsData::getDraftCount()
       pEVar4 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar4;
       *(byte *)(pEVar4) = 0;
-      *(undefined4 *)(pEVar4 + 4) = 0;
-      *(undefined4 *)(pEVar4 + 8) = 0;
-      *(undefined4 *)(pEVar4 + 0xc) = 0;
-      *(undefined4 *)(pEVar4 + 0x10) = 0;
-      *(undefined4 *)(pEVar4 + 0x14) = 0;
-      *(undefined4 *)(pEVar4 + 0x18) = 0;
-      *(undefined4 *)(pEVar4 + 0x1c) = 0;
-      *(undefined4 *)(pEVar4 + 0x20) = 0;
-      *(undefined4 *)(pEVar4 + 0x24) = 0;
-      *(undefined4 *)(pEVar4 + 0x28) = 0;
+      *(undefined4 *)((char *)pEVar4 + 4) = 0;
+      *(undefined4 *)((char *)pEVar4 + 8) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0xc) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x10) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x14) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x18) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x1c) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x20) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x24) = 0;
+      *(undefined4 *)((char *)pEVar4 + 0x28) = 0;
     }
     pbVar5 = ghidra::lib::_Find_unchecked_t
-                       (*(std::string **)(*(int *)(pEVar4 + 0x20) + uVar8 * 4),unaff_EDI,
+                       (*(std::string **)(*(int *)((char *)pEVar4 + 0x20) + uVar8 * 4),unaff_EDI,
                         unaff_ESI);
     if (pbVar5 == pbVar1) {
       pEVar4 = ghidra::any_singleton();
       uVar9 = 0;
-      iVar2 = *(int *)(*(int *)(pEVar4 + 0x20) + uVar8 * 4);
+      iVar2 = *(int *)(*(int *)((char *)pEVar4 + 0x20) + uVar8 * 4);
       iVar6 = *(int *)(iVar2 + 0x48);
       if (*(int *)(iVar2 + 0x4c) - iVar6 >> 2 != 0) {
         do {

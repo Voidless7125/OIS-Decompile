@@ -604,16 +604,16 @@ void Screen_Custom::configureElements()
         // [seh] local_8 = 0x23;
         if (this->layoutShiftFlag == (byte)0x0) {
           puVar7 = (undefined4 *)
-                   new (local_140) cocos2d::Vec2((float)*(int *)(pWVar9 + 8),
-                                       (float)(*(int *)(pWVar9 + 0x14) + *(int *)(pWVar9 + 0xc)));
+                   new (local_140) cocos2d::Vec2((float)*(int *)((char *)pWVar9 + 8),
+                                       (float)(*(int *)((char *)pWVar9 + 0x14) + *(int *)((char *)pWVar9 + 0xc)));
           local_30 = *puVar7;
           pVVar12 = local_140;
         }
         else {
           puVar7 = (undefined4 *)
-                   new (local_138) cocos2d::Vec2((float)*(int *)(pWVar9 + 8),
-                                       (float)(*(int *)(pWVar9 + 0xc) +
-                                              *(int *)(pWVar9 + 0x14) + 0xc));
+                   new (local_138) cocos2d::Vec2((float)*(int *)((char *)pWVar9 + 8),
+                                       (float)(*(int *)((char *)pWVar9 + 0xc) +
+                                              *(int *)((char *)pWVar9 + 0x14) + 0xc));
           local_30 = *puVar7;
           pVVar12 = local_138;
         }
@@ -751,7 +751,7 @@ LAB_0054226c:
                0x280) = local_28;
       iVar5 = *(int *)((char *)this + 0x10);
       pWVar9 = (Widget *)(*(int *)(iVar5 + 100) + iVar14);
-      if ((*(int *)(pWVar9 + 0x7c) != 0) || (*(int *)(pWVar9 + 0xf4) != 0)) {
+      if ((*(int *)((char *)pWVar9 + 0x7c) != 0) || (*(int *)((char *)pWVar9 + 0xf4) != 0)) {
         updateExistence(pWVar9,local_28);
         iVar5 = *(int *)((char *)this + 0x10);
       }
@@ -810,11 +810,11 @@ ScreenElement * Screen_Custom::renderPercentileBar(Widget * param_1)
   // [seh] ExceptionList = &local_10;
   local_20 = (double)(ulonglong)(uint)local_20;
   local_24 = *(float *)(g_gameData + 0xd0);
-  if (*(int **)(param_1 + 0xac) == (int *)0x0) {
+  if (*(int **)((char *)param_1 + 0xac) == (int *)0x0) {
                     // WARNING: Subroutine does not return
     std::_Xbad_function_call();
   }
-  fVar6 = (float10)(**(code **)(**(int **)(param_1 + 0xac) + 8))
+  fVar6 = (float10)(**(code **)(**(int **)((char *)param_1 + 0xac) + 8))
                              (&local_24,(int)&local_20 + 4,
                               // [cookie] ___security_cookie ^ (uint)&stack0xfffffffc);
   local_20 = (double)fVar6;
@@ -822,7 +822,7 @@ ScreenElement * Screen_Custom::renderPercentileBar(Widget * param_1)
   // [seh] local_8 = 0;
   this_00 = (Ref *)new ((UI_StatusBar *)param_1) UI_StatusBar(*(ScreenInterface **)((char *)this + 0xc),pWVar3,
                               (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70),in_stack_ffffffb0,
-                              100.0,*(int *)(pWVar3 + 0x10),*(int *)(pWVar3 + 0x14));
+                              100.0,*(int *)((char *)pWVar3 + 0x10),*(int *)((char *)pWVar3 + 0x14));
   // [seh] local_8 = 0xffffffff;
   puVar4 = (undefined2 *)
            new ((Color3B *)((int)&param_1 + 1)) cocos2d::Color3B('\x18','\x18','\x18');
@@ -898,18 +898,18 @@ ScreenElement * Screen_Custom::renderBDBar(Widget * param_1)
   // [seh] ExceptionList = &local_10;
   local_20 = (double)(ulonglong)(uint)local_20;
   local_24 = *(float *)(g_gameData + 0xd0);
-  if (*(int **)(param_1 + 0xac) == (int *)0x0) {
+  if (*(int **)((char *)param_1 + 0xac) == (int *)0x0) {
                     // WARNING: Subroutine does not return
     std::_Xbad_function_call();
   }
-  fVar7 = (float10)(**(code **)(**(int **)(param_1 + 0xac) + 8))
+  fVar7 = (float10)(**(code **)(**(int **)((char *)param_1 + 0xac) + 8))
                              (&local_24,(int)&local_20 + 4,
                               // [cookie] ___security_cookie ^ (uint)&stack0xfffffffc);
   local_20 = (double)fVar7;
   param_1 = (Widget *)operator_new(0x458);
   // [seh] local_8 = 0;
   pSVar1 = *(ScreenInterface **)((char *)this + 0xc);
-  this_00 = (Ref *)new ((void *)((UI_BDBar *)param_1)) UI_BDBar(pSVar1, pWVar4, (bool *)(pSVar1 + 0x70), (float)pSVar1, *(int *)(pWVar4 + 0x10), *(int *)(pWVar4 + 0x14))
+  this_00 = (Ref *)new ((void *)((UI_BDBar *)param_1)) UI_BDBar(pSVar1, pWVar4, (bool *)((char *)pSVar1 + 0x70), (float)pSVar1, *(int *)((char *)pWVar4 + 0x10), *(int *)((char *)pWVar4 + 0x14))
   ;
   // [seh] local_8 = 0xffffffff;
   puVar5 = (undefined2 *)
@@ -991,29 +991,29 @@ ScreenElement * Screen_Custom::renderButton(Widget * param_1, bool param_2)
   local_14 = this;
   local_1c._4_4_ = (undefined4)(operator_new(0x460));
   // [seh] local_8 = 0;
-  uVar1 = *(undefined4 *)(param_1 + 0x14);
-  uVar2 = *(undefined4 *)(param_1 + 0x10);
-  ghidra::str::ctor((std::string *)local_34,(std::string *)(param_1 + 0x1c))
+  uVar1 = *(undefined4 *)((char *)param_1 + 0x14);
+  uVar2 = *(undefined4 *)((char *)param_1 + 0x10);
+  ghidra::str::ctor((std::string *)local_34,(std::string *)((char *)param_1 + 0x1c))
   ;
   this_00 = (ScreenElement *)(local_1c._4_4_);
   // [seh] local_8._0_1_ = 1;
   new ((void *)(local_1c._4_4_)) ScreenElement(*(ScreenInterface **)((char *)local_14 + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)local_14 + 0xc) + 0x70));
   // [seh] local_8._0_1_ = 2;
-  *(undefined4 *)(this_00 + 0x42c) = uVar1;
+  *(undefined4 *)((char *)this_00 + 0x42c) = uVar1;
   bVar5 = param_2;
   *(undefined ***)this_00 = (undefined **)(UI_Button::vftable);
-  *(undefined4 *)(this_00 + 0x428) = uVar2;
-  this_00[0x430] = (ScreenElement)param_2;
+  *(undefined4 *)((char *)this_00 + 0x428) = uVar2;
+  *(ScreenElement *)((char *)this_00 + 0x430) = (ScreenElement)param_2;
   ghidra::str::ctor
-            ((std::string *)(this_00 + 0x434),(std::string *)local_34);
-  *(undefined2 *)(this_00 + 0x44c) = 0;
-  *(undefined4 *)(this_00 + 0x45c) = 0;
+            ((std::string *)((char *)this_00 + 0x434),(std::string *)local_34);
+  *(undefined2 *)((char *)this_00 + 0x44c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x45c) = 0;
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  this_00[0x284] = (ScreenElement)(bVar5 == false);
-  *(undefined4 *)(this_00 + 0x450) = 0;
-  *(undefined4 *)(this_00 + 0x454) = 0;
-  *(undefined4 *)(this_00 + 0x458) = 0;
+  *(ScreenElement *)((char *)this_00 + 0x284) = (ScreenElement)(bVar5 == false);
+  *(undefined4 *)((char *)this_00 + 0x450) = 0;
+  *(undefined4 *)((char *)this_00 + 0x454) = 0;
+  *(undefined4 *)((char *)this_00 + 0x458) = 0;
   if (0xf < local_20) {
     pnVar9 = (nothrow_t *)(local_20 + 1);
     pvVar8 = local_34[0];
@@ -1035,12 +1035,12 @@ ScreenElement * Screen_Custom::renderButton(Widget * param_1, bool param_2)
   (**(code **)(*(int *)this_00 + 0xa0))(&local_1c);
   pSVar6 = local_14;
   if (local_14->layoutShiftFlag == (byte)0x0) {
-    iVar7 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar7 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar7 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar7 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_1c = (double)CONCAT44((float)iVar7,(float)*(int *)(this_00 + 0x298));
+  local_1c = (double)CONCAT44((float)iVar7,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_1c);
   // [seh] local_8 = 0xffffffff;
@@ -1099,27 +1099,27 @@ ScreenElement * Screen_Custom::renderEngPanel(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_EngPanel::vftable);
-  *(undefined4 *)(this_00 + 0x428) = 0xffffffff;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x434) = 0;
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0;
-  *(undefined4 *)(this_00 + 0x440) = 0;
+  *(undefined4 *)((char *)this_00 + 0x428) = 0xffffffff;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x434) = 0;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x440) = 0;
   ((byte *)(this_00))[0x2dc] = 1;
   ((byte *)(this_00))[0x286] = 1;
   ((byte *)(this_00))[0x284] = 1;
-  *(undefined4 *)(this_00 + 0x41c) = 200;
+  *(undefined4 *)((char *)this_00 + 0x41c) = 200;
   local_20 = 0.0;
   // [seh] local_8 = 1;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20,uVar3);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar4 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar4 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar4 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar4 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar4,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar4,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -1179,13 +1179,13 @@ ScreenElement * Screen_Custom::renderComponentStorage(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_ComponentStorage::vftable);
-  *(undefined4 *)(this_00 + 0x428) = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x434) = 0xffffffff;
-  *(undefined4 *)(this_00 + 0x444) = 0;
-  *(undefined4 *)(this_00 + 0x448) = 0;
-  *(undefined4 *)(this_00 + 0x44c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x428) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x434) = 0xffffffff;
+  *(undefined4 *)((char *)this_00 + 0x444) = 0;
+  *(undefined4 *)((char *)this_00 + 0x448) = 0;
+  *(undefined4 *)((char *)this_00 + 0x44c) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
   local_48 = local_48 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_48,"invmode",7);
@@ -1196,26 +1196,26 @@ ScreenElement * Screen_Custom::renderComponentStorage(Widget * param_1)
   else {
     iVar5 = *(int *)(g_gameData + 0xd0) + 0x1dc;
   }
-  *(int *)(this_00 + 0x438) = iVar5;
+  *(int *)((char *)this_00 + 0x438) = iVar5;
   ((byte *)(this_00))[0x286] = 1;
   ((byte *)(this_00))[0x284] = 1;
   local_48 = local_48 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_48,"nodrag",6);
   bVar4 = (pWVar3)->getOptionAsBool(*(std::string *)(&local_48));
   if (!bVar4) {
-    *(undefined4 *)(this_00 + 0x41c) = 100;
+    *(undefined4 *)((char *)this_00 + 0x41c) = 100;
   }
   ((UI_ComponentStorage *)this_00)->specialDataCheckFunction(0.0);
   local_20 = 0.0;
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0xa0))();
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar5 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar5 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar5 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar5 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 5;
   (**(code **)(*(int *)this_00 + 0x4c))();
   // [seh] local_8 = 0xffffffff;
@@ -1279,12 +1279,12 @@ ScreenElement * Screen_Custom::renderWeaponTubes(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_WeaponTubes::vftable);
-  *(undefined4 *)(this_00 + 0x428) = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x434) = 0;
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x428) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x434) = 0;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
   bVar6 = ShipData::currentlyBoardedShip != (Ship *)0x0;
   ((byte *)(this_00))[0x2dc] = 1;
@@ -1293,19 +1293,19 @@ ScreenElement * Screen_Custom::renderWeaponTubes(Widget * param_1)
   if (bVar6) {
     (**(code **)(*(int *)this_00 + 0x294))(uVar3);
   }
-  pSVar4 = (Size *)new (local_28) cocos2d::Size((float)*(int *)(this_00 + 0x2a0),
-                                       (float)*(int *)(this_00 + 0x2a4));
+  pSVar4 = (Size *)new (local_28) cocos2d::Size((float)*(int *)((char *)this_00 + 0x2a0),
+                                       (float)*(int *)((char *)this_00 + 0x2a4));
   ((Node *)this_00)->setContentSize(*pSVar4);
   local_20 = 0.0;
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar5 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar5 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar5 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar5 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 5;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -1361,12 +1361,12 @@ ScreenElement * Screen_Custom::renderImage(Widget * param_1)
   // [seh] puStack_c = &DAT_005c7e36;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (*(int *)(param_1 + 0x50) < 2) {
+  if (*(int *)((char *)param_1 + 0x50) < 2) {
     pUVar4 = (UI_Image *)operator_new(0x498);
     // [seh] local_8 = 1;
     param_1 = (Widget *)pUVar4;
     ghidra::str::ctor
-              ((std::string *)&uStack_48,(std::string *)(pWVar3 + 0x1c));
+              ((std::string *)&uStack_48,(std::string *)((char *)pWVar3 + 0x1c));
     iVar5 = *(int *)((char *)this + 0xc);
     uVar7 = 0;
     uVar6 = 1;
@@ -1376,14 +1376,14 @@ ScreenElement * Screen_Custom::renderImage(Widget * param_1)
     // [seh] local_8 = 0;
     param_1 = (Widget *)pUVar4;
     ghidra::str::ctor
-              ((std::string *)&uStack_48,(std::string *)(pWVar3 + 0x1c));
+              ((std::string *)&uStack_48,(std::string *)((char *)pWVar3 + 0x1c));
     iVar5 = *(int *)((char *)this + 0xc);
-    uVar7 = *(undefined4 *)(pWVar3 + 0x54);
-    uVar6 = *(undefined4 *)(pWVar3 + 0x50);
+    uVar7 = *(undefined4 *)((char *)pWVar3 + 0x54);
+    uVar6 = *(undefined4 *)((char *)pWVar3 + 0x50);
   }
   this_00 = (Ref *)new ((void *)(pUVar4)) UI_Image(iVar5, pWVar3, iVar5 + 0x70, uVar6, uVar7);
   local_20 = 0.0;
-  this_00[0x468] = *(Ref *)(pWVar3 + 0x18);
+  this_00[0x468] = *(Ref *)((char *)pWVar3 + 0x18);
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0xa0))();
   if (this->layoutShiftFlag == (byte)0x0) {
@@ -1453,41 +1453,41 @@ ScreenElement * Screen_Custom::renderIntroSequence(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_IntroSequence::vftable);
-  *(undefined4 *)(this_00 + 0x428) = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x434) = 0;
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x428) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x434) = 0;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0;
   pGVar3 = g_gameLogic;
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
   if ((OISConfiguration::skipIntro == false) && (((byte *)g_gameLogic)[0x78] != (byte)0x0)) {
-    *(undefined4 *)(this_00 + 0x448) = 1;
-    *(undefined4 *)(this_00 + 0x44c) = 0;
-    *(undefined4 *)(this_00 + 0x440) = 0x3fc00000;
-    *(undefined4 *)(this_00 + 0x444) = 0x3fc00000;
+    *(undefined4 *)((char *)this_00 + 0x448) = 1;
+    *(undefined4 *)((char *)this_00 + 0x44c) = 0;
+    *(undefined4 *)((char *)this_00 + 0x440) = 0x3fc00000;
+    *(undefined4 *)((char *)this_00 + 0x444) = 0x3fc00000;
     ((byte *)(pGVar3))[5] = 1;
   }
   else {
-    *(undefined4 *)(this_00 + 0x448) = 4;
-    *(undefined4 *)(this_00 + 0x44c) = 0;
-    *(undefined1 **)(this_00 + 0x440) = &DAT_bf800000;
-    *(undefined1 **)(this_00 + 0x444) = &DAT_bf800000;
+    *(undefined4 *)((char *)this_00 + 0x448) = 4;
+    *(undefined4 *)((char *)this_00 + 0x44c) = 0;
+    *(undefined1 **)((char *)this_00 + 0x440) = &DAT_bf800000;
+    *(undefined1 **)((char *)this_00 + 0x444) = &DAT_bf800000;
   }
   ((UI_IntroSequence *)this_00)->specialDataCheckFunction(0.0);
-  pSVar4 = (Size *)new (local_28) cocos2d::Size((float)*(int *)(this_00 + 0x2a0),
-                                       (float)*(int *)(this_00 + 0x2a4));
+  pSVar4 = (Size *)new (local_28) cocos2d::Size((float)*(int *)((char *)this_00 + 0x2a0),
+                                       (float)*(int *)((char *)this_00 + 0x2a4));
   ((Node *)this_00)->setContentSize(*pSVar4);
   local_20 = 0.0;
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar5 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar5 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar5 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar5 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 5;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -1545,27 +1545,27 @@ ScreenElement * Screen_Custom::renderAdShell(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_AdShell::vftable);
-  *(undefined4 *)(this_00 + 0x428) = 0xffffffff;
-  *(undefined1 **)(this_00 + 0x42c) = &DAT_bf800000;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0;
-  *(undefined4 *)(this_00 + 0x440) = 0;
+  *(undefined4 *)((char *)this_00 + 0x428) = 0xffffffff;
+  *(undefined1 **)((char *)this_00 + 0x42c) = &DAT_bf800000;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x440) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   ((UI_AdShell *)this_00)->specialDataCheckFunction(0.0);
-  pSVar3 = (Size *)new (local_28) cocos2d::Size((float)*(int *)(this_00 + 0x2a0),
-                                       (float)*(int *)(this_00 + 0x2a4));
+  pSVar3 = (Size *)new (local_28) cocos2d::Size((float)*(int *)((char *)this_00 + 0x2a0),
+                                       (float)*(int *)((char *)this_00 + 0x2a4));
   ((Node *)this_00)->setContentSize(*pSVar3);
   local_20 = 0.0;
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar4 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar4 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar4 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar4 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar4,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar4,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -1628,38 +1628,38 @@ ScreenElement * Screen_Custom::renderNewsTicker(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_NewsTicker::vftable);
-  *(undefined4 *)(this_00 + 0x428) = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x434) = 0;
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0;
-  *(undefined4 *)(this_00 + 0x440) = 0;
+  *(undefined4 *)((char *)this_00 + 0x428) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x434) = 0;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x440) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-  if (*(int *)(this_00 + 0x430) - *(int *)(this_00 + 0x42c) >> 2 != 0) {
-    *(float *)(this_00 + 0x428) = *(float *)(this_00 + 0x428) - 0.0;
-    pfVar4 = (float *)(**(code **)(*(int *)**(undefined4 **)(this_00 + 0x42c) + 0xb0))(uVar3);
-    fVar7 = *(float *)(this_00 + 0x428);
+  if (*(int *)((char *)this_00 + 0x430) - *(int *)((char *)this_00 + 0x42c) >> 2 != 0) {
+    *(float *)((char *)this_00 + 0x428) = *(float *)((char *)this_00 + 0x428) - 0.0;
+    pfVar4 = (float *)(**(code **)(*(int *)**(undefined4 **)((char *)this_00 + 0x42c) + 0xb0))(uVar3);
+    fVar7 = *(float *)((char *)this_00 + 0x428);
     if (fVar7 < 0.0 - *pfVar4) {
-      fVar7 = (float)*(int *)(*(int *)(this_00 + 0x278) + 0x68);
-      *(float *)(this_00 + 0x428) = fVar7;
+      fVar7 = (float)*(int *)(*(int *)((char *)this_00 + 0x278) + 0x68);
+      *(float *)((char *)this_00 + 0x428) = fVar7;
     }
-    (**(code **)(*(int *)**(undefined4 **)(this_00 + 0x42c) + 0x68))((float)(int)fVar7);
-    **(undefined1 **)(this_00 + 0x288) = 1;
+    (**(code **)(*(int *)**(undefined4 **)((char *)this_00 + 0x42c) + 0x68))((float)(int)fVar7);
+    **(undefined1 **)((char *)this_00 + 0x288) = 1;
   }
-  pSVar5 = (Size *)new (local_28) cocos2d::Size((float)*(int *)(this_00 + 0x2a0),
-                                       (float)*(int *)(this_00 + 0x2a4));
+  pSVar5 = (Size *)new (local_28) cocos2d::Size((float)*(int *)((char *)this_00 + 0x2a0),
+                                       (float)*(int *)((char *)this_00 + 0x2a4));
   ((Node *)this_00)->setContentSize(*pSVar5);
   local_20 = 0.0;
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar6 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar6 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar6 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar6 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar6,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar6,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 5;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -1714,7 +1714,7 @@ ScreenElement * Screen_Custom::renderShipHullState(Widget * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar4 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  iVar5 = *(int *)(param_1 + 0x50);
+  iVar5 = *(int *)((char *)param_1 + 0x50);
   if (iVar5 < 2) {
     param_1 = (Widget *)operator_new(0x4f8);
   }
@@ -1725,7 +1725,7 @@ ScreenElement * Screen_Custom::renderShipHullState(Widget * param_1)
   this_00 = (Ref *)new ((UI_ShipHullState *)param_1) UI_ShipHullState(*(ScreenInterface **)((char *)this + 0xc),pWVar3,
                               (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   local_20 = 0.0;
-  this_00[0x428] = *(Ref *)(pWVar3 + 0x18);
+  this_00[0x428] = *(Ref *)((char *)pWVar3 + 0x18);
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20,uVar4);
   if (this->layoutShiftFlag == (byte)0x0) {
@@ -1789,7 +1789,7 @@ ScreenElement * Screen_Custom::renderSensorWaveform(Widget * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar4 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  iVar5 = *(int *)(param_1 + 0x50);
+  iVar5 = *(int *)((char *)param_1 + 0x50);
   if (iVar5 < 2) {
     this_00 = (ScreenElement *)operator_new(0x448);
   }
@@ -1801,24 +1801,24 @@ ScreenElement * Screen_Custom::renderSensorWaveform(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),pWVar3,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_SensorWaveform::vftable);
-  *(undefined4 *)(this_00 + 0x428) = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x440) = 0;
-  *(undefined4 *)(this_00 + 0x444) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0;
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x434) = 0;
+  *(undefined4 *)((char *)this_00 + 0x428) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x440) = 0;
+  *(undefined4 *)((char *)this_00 + 0x444) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x434) = 0;
   local_20 = 0.0;
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20,uVar4);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar5 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar5 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar5 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar5 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -1877,25 +1877,25 @@ ScreenElement * Screen_Custom::renderSensorDisplay(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_SensorDisplay::vftable);
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0xf;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0xf;
   ((byte *)(this_00))[0x428] = 0;
-  *(undefined4 *)(this_00 + 0x440) = 0;
-  *(undefined4 *)(this_00 + 0x444) = 0;
-  *(undefined4 *)(this_00 + 0x458) = 0;
-  *(undefined4 *)(this_00 + 0x45c) = 0xf;
+  *(undefined4 *)((char *)this_00 + 0x440) = 0;
+  *(undefined4 *)((char *)this_00 + 0x444) = 0;
+  *(undefined4 *)((char *)this_00 + 0x458) = 0;
+  *(undefined4 *)((char *)this_00 + 0x45c) = 0xf;
   ((byte *)(this_00))[0x448] = 0;
-  *(undefined4 *)(this_00 + 0x460) = 0;
+  *(undefined4 *)((char *)this_00 + 0x460) = 0;
   local_20 = 0.0;
   // [seh] local_8 = 1;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20,uVar3);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar4 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar4 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar4 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar4 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar4,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar4,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -1954,27 +1954,27 @@ ScreenElement * Screen_Custom::renderSelectedObjectSummary(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_SelectedObjectSummary::vftable);
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0xf;
-  *(std::string *)(this_00 + 0x428) = (std::string)0x0;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0xf;
+  *(std::string *)((char *)this_00 + 0x428) = (std::string)0x0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  *(undefined4 *)(this_00 + 0x440) = 0;
-  *(undefined4 *)(this_00 + 0x444) = 0;
-  *(undefined4 *)(this_00 + 0x448) = 0;
-  *(undefined4 *)(this_00 + 0x44c) = 0;
-  *(undefined4 *)(this_00 + 0x450) = 0;
-  ghidra::str::assign((std::string *)(this_00 + 0x428),"`%Object: thing\nStuff: 2^",0x19)
+  *(undefined4 *)((char *)this_00 + 0x440) = 0;
+  *(undefined4 *)((char *)this_00 + 0x444) = 0;
+  *(undefined4 *)((char *)this_00 + 0x448) = 0;
+  *(undefined4 *)((char *)this_00 + 0x44c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x450) = 0;
+  ghidra::str::assign((std::string *)((char *)this_00 + 0x428),"`%Object: thing\nStuff: 2^",0x19)
   ;
   local_20 = 0.0;
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20,uVar3);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar4 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar4 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar4 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar4 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar4,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar4,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -2045,29 +2045,29 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
   // [cookie] uVar7 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_18 = this;
-  if (*(int *)(param_1 + 0xac) == 0) {
+  if (*(int *)((char *)param_1 + 0xac) == 0) {
     this_00 = (ScreenElement *)operator_new(0x478);
     local_28 = (double)CONCAT44(this_00,(undefined4)local_28);
     // [seh] local_8 = 3;
-    uVar2 = *(undefined4 *)(pWVar1 + 0x14);
-    uVar3 = *(undefined4 *)(pWVar1 + 0x10);
+    uVar2 = *(undefined4 *)((char *)pWVar1 + 0x14);
+    uVar3 = *(undefined4 *)((char *)pWVar1 + 0x10);
     ghidra::str::ctor
-              ((std::string *)local_58,(std::string *)(param_1 + 0x1c));
+              ((std::string *)local_58,(std::string *)((char *)param_1 + 0x1c));
     // [seh] local_8._0_1_ = 4;
     new (this_00) ScreenElement(*(ScreenInterface **)((char *)local_18 + 0xc),param_1,
                (bool *)(*(ScreenInterface **)((char *)local_18 + 0xc) + 0x70));
     // [seh] local_8._0_1_ = 5;
     *(undefined ***)this_00 = (undefined **)(UI_Text::vftable);
     ((byte *)(this_00))[0x428] = 1;
-    *(undefined4 *)(this_00 + 0x42c) = uVar3;
-    *(undefined4 *)(this_00 + 0x430) = uVar2;
+    *(undefined4 *)((char *)this_00 + 0x42c) = uVar3;
+    *(undefined4 *)((char *)this_00 + 0x430) = uVar2;
     ghidra::str::ctor
-              ((std::string *)(this_00 + 0x434),(std::string *)local_58);
-    *(undefined4 *)(this_00 + 0x45c) = 0;
-    *(undefined4 *)(this_00 + 0x460) = 0xf;
+              ((std::string *)((char *)this_00 + 0x434),(std::string *)local_58);
+    *(undefined4 *)((char *)this_00 + 0x45c) = 0;
+    *(undefined4 *)((char *)this_00 + 0x460) = 0xf;
     ((byte *)(this_00))[0x44c] = 0;
-    *(undefined8 *)(this_00 + 0x468) = 0x4010000000000000;
-    *(undefined4 *)(this_00 + 0x470) = 0;
+    *(undefined8 *)((char *)this_00 + 0x468) = 0x4010000000000000;
+    *(undefined4 *)((char *)this_00 + 0x470) = 0;
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
     if (0xf < local_44) {
       pnVar10 = (nothrow_t *)(local_44 + 1);
@@ -2092,30 +2092,30 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
     // [seh] local_8 = 0;
     local_1c = 0;
     local_20 = *(undefined4 *)(g_gameData + 0xd0);
-    if (*(int **)(pWVar1 + 0xac) == (int *)0x0) {
+    if (*(int **)((char *)pWVar1 + 0xac) == (int *)0x0) {
                     // WARNING: Subroutine does not return
       std::_Xbad_function_call();
     }
-    (**(code **)(**(int **)(pWVar1 + 0xac) + 8))(&local_20,&local_1c,uVar7);
-    uVar2 = *(undefined4 *)(pWVar1 + 0x14);
-    uVar3 = *(undefined4 *)(pWVar1 + 0x10);
+    (**(code **)(**(int **)((char *)pWVar1 + 0xac) + 8))(&local_20,&local_1c,uVar7);
+    uVar2 = *(undefined4 *)((char *)pWVar1 + 0x14);
+    uVar3 = *(undefined4 *)((char *)pWVar1 + 0x10);
     ghidra::str::ctor
-              ((std::string *)local_40,(std::string *)(param_1 + 0x1c));
+              ((std::string *)local_40,(std::string *)((char *)param_1 + 0x1c));
     // [seh] local_8._0_1_ = 1;
     new (this_00) ScreenElement(*(ScreenInterface **)((char *)local_18 + 0xc),param_1,
                (bool *)(*(ScreenInterface **)((char *)local_18 + 0xc) + 0x70));
     // [seh] local_8._0_1_ = 2;
     *(undefined ***)this_00 = (undefined **)(UI_Text::vftable);
     ((byte *)(this_00))[0x428] = 0;
-    *(undefined4 *)(this_00 + 0x42c) = uVar3;
-    *(undefined4 *)(this_00 + 0x430) = uVar2;
+    *(undefined4 *)((char *)this_00 + 0x42c) = uVar3;
+    *(undefined4 *)((char *)this_00 + 0x430) = uVar2;
     ghidra::str::ctor
-              ((std::string *)(this_00 + 0x434),(std::string *)local_40);
-    *(undefined4 *)(this_00 + 0x45c) = 0;
-    *(undefined4 *)(this_00 + 0x460) = 0xf;
+              ((std::string *)((char *)this_00 + 0x434),(std::string *)local_40);
+    *(undefined4 *)((char *)this_00 + 0x45c) = 0;
+    *(undefined4 *)((char *)this_00 + 0x460) = 0xf;
     ((byte *)(this_00))[0x44c] = 0;
-    *(undefined8 *)(this_00 + 0x468) = 0x4010000000000000;
-    *(undefined4 *)(this_00 + 0x470) = 0;
+    *(undefined8 *)((char *)this_00 + 0x468) = 0x4010000000000000;
+    *(undefined4 *)((char *)this_00 + 0x470) = 0;
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     if (0xf < local_2c) {
       pnVar10 = (nothrow_t *)(local_2c + 1);
@@ -2139,23 +2139,23 @@ ScreenElement * Screen_Custom::renderText(Widget * param_1)
   (**(code **)(*(int *)this_00 + 0xa0))(&local_28);
   pSVar6 = local_18;
   if (local_18->layoutShiftFlag == (byte)0x0) {
-    iVar8 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar8 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar8 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar8 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_28 = (double)CONCAT44((float)iVar8,(float)*(int *)(this_00 + 0x298));
+  local_28 = (double)CONCAT44((float)iVar8,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 7;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_28);
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
   ((Ref *)this_00)->retain();
-  if (*(int *)(param_1 + 0xac) == 0) {
+  if (*(int *)((char *)param_1 + 0xac) == 0) {
     local_28 = 0.0;
   }
   else {
-    pWVar1 = param_1 + 0xac;
+    pWVar1 = (Widget *)((char *)param_1 + 0xac);
     param_1 = (Widget *)0x0;
     local_20 = *(undefined4 *)(g_gameData + 0xd0);
     if (*(int **)pWVar1 == (int *)0x0) {
@@ -2230,11 +2230,11 @@ ScreenElement * Screen_Custom::renderHelmControl(Widget * param_1)
   *(undefined ***)this_00 = (undefined **)(UI_HelmControl::vftable);
   ((byte *)(this_00))[0x284] = 1;
   ((byte *)(this_00))[0x286] = 1;
-  *(undefined4 *)(this_00 + 0x428) = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x434) = 0;
-  iVar7 = *(int *)(pGVar4 + 0xd0);
+  *(undefined4 *)((char *)this_00 + 0x428) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x434) = 0;
+  iVar7 = *(int *)((char *)pGVar4 + 0xd0);
   if (((iVar7 == 0) || (piVar1 = *(int **)(*(int *)(iVar7 + 0x40) + 0x24), piVar1 == (int *)0x0)) ||
      (cVar5 = (**(code **)(*piVar1 + 0x10))(0,uVar6), cVar5 == '\0')) {
     dVar9 = 0.0;
@@ -2249,23 +2249,23 @@ ScreenElement * Screen_Custom::renderHelmControl(Widget * param_1)
   }
   pGVar4 = g_gameData;
   dVar10 = 0.0;
-  *(double *)(this_00 + 0x438) = dVar9;
+  *(double *)((char *)this_00 + 0x438) = dVar9;
   dVar9 = PresentationData::m_selectedHeading;
-  if (*(int *)(pGVar4 + 0xd0) != 0) {
-    dVar10 = (double)*(float *)(*(int *)(pGVar4 + 0xd0) + 0x120);
+  if (*(int *)((char *)pGVar4 + 0xd0) != 0) {
+    dVar10 = (double)*(float *)(*(int *)((char *)pGVar4 + 0xd0) + 0x120);
   }
-  *(double *)(this_00 + 0x440) = dVar10;
-  *(double *)(this_00 + 0x448) = dVar9;
+  *(double *)((char *)this_00 + 0x440) = dVar10;
+  *(double *)((char *)this_00 + 0x448) = dVar9;
   local_1c = 0.0;
   local_18 = (ScreenElement *)0x0;
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_1c);
-  local_1c = (float)*(int *)(this_00 + 0x298);
+  local_1c = (float)*(int *)((char *)this_00 + 0x298);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar7 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar7 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar7 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar7 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
   local_18 = (ScreenElement *)(float)iVar7;
   // [seh] local_8 = 3;
@@ -2329,43 +2329,43 @@ ScreenElement * Screen_Custom::renderSlider(Widget * param_1)
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   bVar7 = ShipData::currentlyBoardedShip != (Ship *)0x0;
-  *(undefined4 *)(this_00 + 0x440) = 0;
+  *(undefined4 *)((char *)this_00 + 0x440) = 0;
   *(undefined ***)this_00 = (undefined **)(UI_Slider::vftable);
   ((byte *)(this_00))[0x428] = 1;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x434) = 0;
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0;
-  *(undefined4 *)(this_00 + 0x444) = 0xffffffff;
-  *(undefined4 *)(this_00 + 0x448) = 0;
-  *(undefined4 *)(this_00 + 0x44c) = 100;
-  *(undefined4 *)(this_00 + 0x450) = 1;
-  *(undefined2 *)(this_00 + 0x284) = 0x101;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x434) = 0;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x444) = 0xffffffff;
+  *(undefined4 *)((char *)this_00 + 0x448) = 0;
+  *(undefined4 *)((char *)this_00 + 0x44c) = 100;
+  *(undefined4 *)((char *)this_00 + 0x450) = 1;
+  *(undefined2 *)((char *)this_00 + 0x284) = 0x101;
   ((byte *)(this_00))[0x286] = 1;
-  piVar1 = *(int **)(pWVar4 + 0x160);
-  *(int **)(this_00 + 0x440) = piVar1;
+  piVar1 = *(int **)((char *)pWVar4 + 0x160);
+  *(int **)((char *)this_00 + 0x440) = piVar1;
   if (bVar7) {
     if ((piVar1 == (int *)0x0) || (*piVar1 == -1)) {
       iVar6 = shipDataMax((ShipDataInputType)puVar5);
-      if (*(int *)(this_00 + 0x44c) == iVar6) goto LAB_005455b6;
+      if (*(int *)((char *)this_00 + 0x44c) == iVar6) goto LAB_005455b6;
     }
     (**(code **)(*(int *)this_00 + 0x294))();
   }
 LAB_005455b6:
-  *(undefined4 *)(this_00 + 0x448) = 0;
+  *(undefined4 *)((char *)this_00 + 0x448) = 0;
   iVar6 = shipDataMax((ShipDataInputType)puVar5);
-  *(int *)(this_00 + 0x44c) = iVar6;
+  *(int *)((char *)this_00 + 0x44c) = iVar6;
   local_20 = 0.0;
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar6 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar6 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar6 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar6 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar6,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar6,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -2429,45 +2429,45 @@ ScreenElement * Screen_Custom::renderTextBox(Widget * param_1)
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   *(undefined ***)this_00 = (undefined **)(UI_TextBox::vftable);
   ((byte *)(this_00))[0x428] = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
   ((byte *)(this_00))[0x434] = 0;
-  *(undefined4 *)(this_00 + 0x438) = 8;
-  iVar6 = *(int *)(pWVar4 + 0x10);
+  *(undefined4 *)((char *)this_00 + 0x438) = 8;
+  iVar6 = *(int *)((char *)pWVar4 + 0x10);
   ((byte *)(this_00))[0x440] = 1;
-  *(int *)(this_00 + 0x43c) = iVar6 + -4;
-  *(undefined4 *)(this_00 + 0x444) = 0x3f800000;
-  *(undefined4 *)(this_00 + 0x448) = 0;
+  *(int *)((char *)this_00 + 0x43c) = iVar6 + -4;
+  *(undefined4 *)((char *)this_00 + 0x444) = 0x3f800000;
+  *(undefined4 *)((char *)this_00 + 0x448) = 0;
   local_48 = local_48 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_48,"nolosefocus",0xb);
-  bVar5 = ((Widget *)(this_00 + 0x290))->getOptionAsBool(*(std::string *)(&local_48));
+  bVar5 = ((Widget *)((char *)this_00 + 0x290))->getOptionAsBool(*(std::string *)(&local_48));
   if (bVar5) {
     ((byte *)(this_00))[0x434] = 1;
   }
   bVar5 = ShipData::currentlyBoardedShip != (Ship *)0x0;
   ((byte *)(this_00))[0x287] = 1;
   if (((bVar5) && (((byte *)this_00)[0x418] != (byte)0x0)) &&
-     (fVar1 = *(float *)(this_00 + 0x444), *(float *)(this_00 + 0x444) = fVar1 - 0.0,
+     (fVar1 = *(float *)((char *)this_00 + 0x444), *(float *)((char *)this_00 + 0x444) = fVar1 - 0.0,
      fVar1 - 0.0 <= 0.0)) {
-    *(undefined4 *)(this_00 + 0x444) = 0x3f800000;
-    this_00[0x440] = (ScreenElement)(this_00[0x440] == (byte)0x0);
+    *(undefined4 *)((char *)this_00 + 0x444) = 0x3f800000;
+    *(ScreenElement *)((char *)this_00 + 0x440) = (ScreenElement)(*(ScreenElement *)((char *)this_00 + 0x440) == (byte)0x0);
     (**(code **)(*(int *)this_00 + 0x294))();
   }
   local_20 = 0.0;
-  *(undefined4 *)(this_00 + 0x448) = *(undefined4 *)(param_1 + 0x160);
-  *(undefined4 *)(this_00 + 0x438) = *(undefined4 *)(param_1 + 0x174);
+  *(undefined4 *)((char *)this_00 + 0x448) = *(undefined4 *)((char *)param_1 + 0x160);
+  *(undefined4 *)((char *)this_00 + 0x438) = *(undefined4 *)((char *)param_1 + 0x174);
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)this_00 + 0x2c))();
   (**(code **)(*(int *)this_00 + 0x294))();
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar6 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar6 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar6 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar6 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar6,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar6,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0x4c))();
   // [seh] local_8 = 0xffffffff;
@@ -2530,24 +2530,24 @@ ScreenElement * Screen_Custom::renderCheckbox(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_Checkbox::vftable);
-  *(undefined4 *)(this_00 + 0x428) = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x45c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x428) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x45c) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   ((byte *)(this_00))[0x284] = 1;
   ((byte *)(this_00))[0x286] = 1;
-  iVar7 = *(int *)(pWVar4 + 0x160);
-  *(int *)(this_00 + 0x434) = iVar7;
+  iVar7 = *(int *)((char *)pWVar4 + 0x160);
+  *(int *)((char *)this_00 + 0x434) = iVar7;
   if (iVar7 == 0) {
     bVar5 = cc_assert_script_compatible("ERROR: invalid data pointer");
     if (!bVar5) {
       cocos2d::log("Assert failed: %s","ERROR: invalid data pointer",uVar6);
     }
   }
-  this_00[0x431] = this_00[0x27c];
-  SVar1 = **(ScreenElement **)(this_00 + 0x434);
-  this_00[0x430] = SVar1;
-  if (SVar1 != **(ScreenElement **)(this_00 + 0x434)) {
+  *(ScreenElement *)((char *)this_00 + 0x431) = *(ScreenElement *)((char *)this_00 + 0x27c);
+  SVar1 = **(ScreenElement **)((char *)this_00 + 0x434);
+  *(ScreenElement *)((char *)this_00 + 0x430) = SVar1;
+  if (SVar1 != **(ScreenElement **)((char *)this_00 + 0x434)) {
     (**(code **)(*(int *)this_00 + 0x294))();
   }
   local_20 = 0.0;
@@ -2557,12 +2557,12 @@ ScreenElement * Screen_Custom::renderCheckbox(Widget * param_1)
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar7 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar7 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar7 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar7 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar7,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar7,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 4;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -2622,10 +2622,10 @@ ScreenElement * Screen_Custom::renderSystemBar(Widget * param_1)
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   *(undefined ***)this_00 = (undefined **)(UI_SystemBar::vftable);
-  *(undefined4 *)(this_00 + 0x428) = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  pSVar4 = (Size *)new (local_28) cocos2d::Size((float)*(int *)(this_00 + 0x2a0),
-                                       (float)*(int *)(this_00 + 0x2a4));
+  *(undefined4 *)((char *)this_00 + 0x428) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  pSVar4 = (Size *)new (local_28) cocos2d::Size((float)*(int *)((char *)this_00 + 0x2a0),
+                                       (float)*(int *)((char *)this_00 + 0x2a4));
   ((Node *)this_00)->setContentSize(*pSVar4);
   local_20 = 0.0;
   // [seh] local_8 = 2;
@@ -2634,12 +2634,12 @@ ScreenElement * Screen_Custom::renderSystemBar(Widget * param_1)
   (**(code **)(*(int *)this_00 + 0x2c))(&DAT_bf800000);
   (**(code **)(*(int *)this_00 + 0x294))();
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar5 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar5 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar5 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar5 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -2701,37 +2701,37 @@ ScreenElement * Screen_Custom::renderSelector(Widget * param_1)
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   *(undefined ***)this_00 = (undefined **)(UI_Selector::vftable);
-  *(undefined2 *)(this_00 + 0x428) = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x434) = 0;
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0;
-  *(undefined4 *)(this_00 + 0x440) = 0;
-  *(undefined2 *)(this_00 + 0x448) = 0;
-  iVar7 = *(int *)(pWVar3 + 0x10);
+  *(undefined2 *)((char *)this_00 + 0x428) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x434) = 0;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x440) = 0;
+  *(undefined2 *)((char *)this_00 + 0x448) = 0;
+  iVar7 = *(int *)((char *)pWVar3 + 0x10);
   ((byte *)(this_00))[0x284] = 1;
-  *(int *)(this_00 + 0x44c) = iVar7 + -0x18;
+  *(int *)((char *)this_00 + 0x44c) = iVar7 + -0x18;
   ((byte *)(this_00))[0x286] = 1;
-  *(undefined4 *)(this_00 + 0x444) = *(undefined4 *)(pWVar3 + 0x160);
+  *(undefined4 *)((char *)this_00 + 0x444) = *(undefined4 *)((char *)pWVar3 + 0x160);
   bVar4 = shipDataCanPrev((ShipDataInputType)puVar6);
   param_1 = (Widget *)CONCAT13(bVar4,((ghidra_u4 *)&param_1)->_0_3_);
   SVar5 = (ScreenElement)shipDataCanNext((ShipDataInputType)puVar6);
-  if ((((ghidra_u4 *)&param_1)->_3_1_ != this_00[0x428]) || (SVar5 != this_00[0x429])) {
-    this_00[0x429] = SVar5;
-    this_00[0x428] = ((ghidra_u4 *)&param_1)->_3_1_;
+  if ((((ghidra_u4 *)&param_1)->_3_1_ != *(ScreenElement *)((char *)this_00 + 0x428)) || (SVar5 != *(ScreenElement *)((char *)this_00 + 0x429))) {
+    *(ScreenElement *)((char *)this_00 + 0x429) = SVar5;
+    *(ScreenElement *)((char *)this_00 + 0x428) = ((ghidra_u4 *)&param_1)->_3_1_;
     (**(code **)(*(int *)this_00 + 0x294))();
   }
   local_20 = 0.0;
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar7 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar7 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar7 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar7 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar7,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar7,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 3;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -2792,37 +2792,37 @@ ScreenElement * Screen_Custom::renderSelectTray(Widget * param_1)
   new (this_00) ScreenElement(*(ScreenInterface **)((char *)this + 0xc),param_1,
              (bool *)(*(ScreenInterface **)((char *)this + 0xc) + 0x70));
   *(undefined ***)this_00 = (undefined **)(UI_SelectTray::vftable);
-  *(undefined4 *)(this_00 + 0x428) = 0;
-  *(undefined4 *)(this_00 + 0x42c) = 0;
-  *(undefined4 *)(this_00 + 0x430) = 0;
-  *(undefined4 *)(this_00 + 0x434) = 0;
-  *(undefined4 *)(this_00 + 0x438) = 0;
-  *(undefined4 *)(this_00 + 0x43c) = 0;
-  *(undefined4 *)(this_00 + 0x440) = 0;
-  *(undefined4 *)(this_00 + 0x444) = 0;
-  *(undefined4 *)(this_00 + 0x448) = 0;
-  *(undefined4 *)(this_00 + 0x44c) = 0;
-  *(undefined4 *)(this_00 + 0x450) = 0;
-  *(undefined4 *)(this_00 + 0x454) = 0;
-  *(undefined4 *)(this_00 + 0x45c) = 0;
-  *(undefined4 *)(this_00 + 0x460) = 0;
-  *(undefined4 *)(this_00 + 0x464) = 0;
-  *(undefined2 *)(this_00 + 0x468) = 0;
-  iVar5 = *(int *)(pWVar3 + 0x10);
+  *(undefined4 *)((char *)this_00 + 0x428) = 0;
+  *(undefined4 *)((char *)this_00 + 0x42c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x430) = 0;
+  *(undefined4 *)((char *)this_00 + 0x434) = 0;
+  *(undefined4 *)((char *)this_00 + 0x438) = 0;
+  *(undefined4 *)((char *)this_00 + 0x43c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x440) = 0;
+  *(undefined4 *)((char *)this_00 + 0x444) = 0;
+  *(undefined4 *)((char *)this_00 + 0x448) = 0;
+  *(undefined4 *)((char *)this_00 + 0x44c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x450) = 0;
+  *(undefined4 *)((char *)this_00 + 0x454) = 0;
+  *(undefined4 *)((char *)this_00 + 0x45c) = 0;
+  *(undefined4 *)((char *)this_00 + 0x460) = 0;
+  *(undefined4 *)((char *)this_00 + 0x464) = 0;
+  *(undefined2 *)((char *)this_00 + 0x468) = 0;
+  iVar5 = *(int *)((char *)pWVar3 + 0x10);
   ((byte *)(this_00))[0x284] = 1;
-  *(int *)(this_00 + 0x46c) = iVar5 + -0x1a;
+  *(int *)((char *)this_00 + 0x46c) = iVar5 + -0x1a;
   ((byte *)(this_00))[0x286] = 1;
-  *(undefined4 *)(this_00 + 0x458) = *(undefined4 *)(pWVar3 + 0x160);
+  *(undefined4 *)((char *)this_00 + 0x458) = *(undefined4 *)((char *)pWVar3 + 0x160);
   local_20 = 0.0;
   // [seh] local_8 = 1;
   (**(code **)(*(int *)this_00 + 0xa0))(&local_20,uVar4);
   if (this->layoutShiftFlag == (byte)0x0) {
-    iVar5 = *(int *)(this_00 + 0x2a4) + *(int *)(this_00 + 0x29c);
+    iVar5 = *(int *)((char *)this_00 + 0x2a4) + *(int *)((char *)this_00 + 0x29c);
   }
   else {
-    iVar5 = *(int *)(this_00 + 0x29c) + 0xc + *(int *)(this_00 + 0x2a4);
+    iVar5 = *(int *)((char *)this_00 + 0x29c) + 0xc + *(int *)((char *)this_00 + 0x2a4);
   }
-  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)(this_00 + 0x298));
+  local_20 = (double)CONCAT44((float)iVar5,(float)*(int *)((char *)this_00 + 0x298));
   // [seh] local_8 = 2;
   (**(code **)(*(int *)this_00 + 0x4c))(&local_20);
   // [seh] local_8 = 0xffffffff;
@@ -2947,53 +2947,53 @@ void Screen_Custom::updateExistence(Widget * param_1, int param_2)
   
   pWVar4 = param_1;
   bVar5 = false;
-  if (*(int *)(param_1 + 0xf4) != 0) {
-    ghidra::str::ctor(abStack_2c,(std::string *)(param_1 + 0xb8));
+  if (*(int *)((char *)param_1 + 0xf4) != 0) {
+    ghidra::str::ctor(abStack_2c,(std::string *)((char *)param_1 + 0xb8));
     bVar5 = ghidra::lib::_Func_class__operator_x28_x29
-                      ((ghidra::func_class *)(pWVar4 + 0xd0),*(undefined4 *)(g_gameData + 0xd0),
-                       *(undefined4 *)(pWVar4 + 0xb4));
+                      ((ghidra::func_class *)((char *)pWVar4 + 0xd0),*(undefined4 *)(g_gameData + 0xd0),
+                       *(undefined4 *)((char *)pWVar4 + 0xb4));
     if (((byte *)pWVar4)[0xb1] != (byte)0x0) {
       bVar5 = !bVar5;
     }
     goto switchD_005462ed_default;
   }
-  switch(*(undefined4 *)(param_1 + 0x80)) {
+  switch(*(undefined4 *)((char *)param_1 + 0x80)) {
   case 0:
-    pWVar1 = param_1 + 0x7c;
+    pWVar1 = (Widget *)((char *)param_1 + 0x7c);
     local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x546318;
-      param_1 = *(Widget **)(param_1 + 0xb4);
+      param_1 = *(Widget **)((char *)param_1 + 0xb4);
       std::_Xbad_function_call();
     }
     ppWStack_18 = &param_1;
     iStack_1c = (int)&local_c + 4;
     uStack_20 = 0x546327;
-    param_1 = *(Widget **)(param_1 + 0xb4);
+    param_1 = *(Widget **)((char *)param_1 + 0xb4);
     fVar6 = (float10)(**(code **)(**(int **)pWVar1 + 8))();
     local_c = (double)fVar6;
-    if (local_c == (double)*(int *)(pWVar4 + 0x84)) {
+    if (local_c == (double)*(int *)((char *)pWVar4 + 0x84)) {
       bVar5 = true;
       break;
     }
     goto LAB_0054634c;
   case 1:
-    pWVar1 = param_1 + 0x7c;
+    pWVar1 = (Widget *)((char *)param_1 + 0x7c);
     local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x546377;
-      param_1 = *(Widget **)(param_1 + 0xb4);
+      param_1 = *(Widget **)((char *)param_1 + 0xb4);
       std::_Xbad_function_call();
     }
     ppWStack_18 = &param_1;
     iStack_1c = (int)&local_c + 4;
     uStack_20 = 0x546386;
-    param_1 = *(Widget **)(param_1 + 0xb4);
+    param_1 = *(Widget **)((char *)param_1 + 0xb4);
     fVar6 = (float10)(**(code **)(**(int **)pWVar1 + 8))();
     local_c = (double)fVar6;
-    if (local_c != (double)*(int *)(pWVar4 + 0x84)) {
+    if (local_c != (double)*(int *)((char *)pWVar4 + 0x84)) {
       bVar5 = true;
       break;
     }
@@ -3001,72 +3001,72 @@ LAB_0054634c:
     bVar5 = false;
     break;
   case 2:
-    pWVar1 = param_1 + 0x7c;
+    pWVar1 = (Widget *)((char *)param_1 + 0x7c);
     local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x5463cf;
-      param_1 = *(Widget **)(param_1 + 0xb4);
+      param_1 = *(Widget **)((char *)param_1 + 0xb4);
       std::_Xbad_function_call();
     }
     ppWStack_18 = &param_1;
     iStack_1c = (int)&local_c + 4;
     uStack_20 = 0x5463de;
-    param_1 = *(Widget **)(param_1 + 0xb4);
+    param_1 = *(Widget **)((char *)param_1 + 0xb4);
     fVar6 = (float10)(**(code **)(**(int **)pWVar1 + 8))();
     local_c = (double)fVar6;
-    bVar5 = local_c < (double)*(int *)(pWVar4 + 0x84);
+    bVar5 = local_c < (double)*(int *)((char *)pWVar4 + 0x84);
     break;
   case 3:
-    pWVar1 = param_1 + 0x7c;
+    pWVar1 = (Widget *)((char *)param_1 + 0x7c);
     local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x54641e;
-      param_1 = *(Widget **)(param_1 + 0xb4);
+      param_1 = *(Widget **)((char *)param_1 + 0xb4);
       std::_Xbad_function_call();
     }
     ppWStack_18 = &param_1;
     iStack_1c = (int)&local_c + 4;
     uStack_20 = 0x54642d;
-    param_1 = *(Widget **)(param_1 + 0xb4);
+    param_1 = *(Widget **)((char *)param_1 + 0xb4);
     fVar6 = (float10)(**(code **)(**(int **)pWVar1 + 8))();
     local_c = (double)fVar6;
-    bVar5 = (double)*(int *)(pWVar4 + 0x84) < local_c;
+    bVar5 = (double)*(int *)((char *)pWVar4 + 0x84) < local_c;
     break;
   case 4:
-    pWVar1 = param_1 + 0x7c;
+    pWVar1 = (Widget *)((char *)param_1 + 0x7c);
     local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x546471;
-      param_1 = *(Widget **)(param_1 + 0xb4);
+      param_1 = *(Widget **)((char *)param_1 + 0xb4);
       std::_Xbad_function_call();
     }
     ppWStack_18 = &param_1;
     iStack_1c = (int)&local_c + 4;
     uStack_20 = 0x546480;
-    param_1 = *(Widget **)(param_1 + 0xb4);
+    param_1 = *(Widget **)((char *)param_1 + 0xb4);
     fVar6 = (float10)(**(code **)(**(int **)pWVar1 + 8))();
     local_c = (double)fVar6;
-    bVar5 = (double)*(int *)(pWVar4 + 0x84) < local_c;
+    bVar5 = (double)*(int *)((char *)pWVar4 + 0x84) < local_c;
     goto LAB_005464e1;
   case 5:
-    pWVar1 = param_1 + 0x7c;
+    pWVar1 = (Widget *)((char *)param_1 + 0x7c);
     local_c = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_c);
     if (*(int **)pWVar1 == (int *)0x0) {
                     // WARNING: Subroutine does not return
       ppWStack_18 = (Widget **)0x5464ba;
-      param_1 = *(Widget **)(param_1 + 0xb4);
+      param_1 = *(Widget **)((char *)param_1 + 0xb4);
       std::_Xbad_function_call();
     }
     ppWStack_18 = &param_1;
     iStack_1c = (int)&local_c + 4;
     uStack_20 = 0x5464c9;
-    param_1 = *(Widget **)(param_1 + 0xb4);
+    param_1 = *(Widget **)((char *)param_1 + 0xb4);
     fVar6 = (float10)(**(code **)(**(int **)pWVar1 + 8))();
     local_c = (double)fVar6;
-    bVar5 = local_c < (double)*(int *)(pWVar4 + 0x84);
+    bVar5 = local_c < (double)*(int *)((char *)pWVar4 + 0x84);
 LAB_005464e1:
     bVar5 = !bVar5;
   }
@@ -3116,7 +3116,7 @@ void Screen_Custom::update(float param_1)
     iVar4 = 0;
     do {
       pWVar3 = (Widget *)(*(int *)(iVar7 + 100) + iVar4);
-      if ((*(int *)(pWVar3 + 0xf4) != 0) || (*(int *)(pWVar3 + 0x7c) != 0)) {
+      if ((*(int *)((char *)pWVar3 + 0xf4) != 0) || (*(int *)((char *)pWVar3 + 0x7c) != 0)) {
         updateExistence(pWVar3,uVar6);
         iVar7 = *(int *)((char *)this + 0x10);
       }

@@ -46,10 +46,10 @@ Pather::Pather()
     do {
       local_18 = (MetaGameAction *)operator_new(0x18);
       *(undefined4 *)local_18 = 0;
-      *(undefined4 *)(local_18 + 4) = 0;
-      *(undefined4 *)(local_18 + 8) = 0;
-      *(undefined4 *)(local_18 + 0xc) = 0;
-      *(undefined8 *)(local_18 + 0x10) = 0;
+      *(undefined4 *)((char *)local_18 + 4) = 0;
+      *(undefined4 *)((char *)local_18 + 8) = 0;
+      *(undefined4 *)((char *)local_18 + 0xc) = 0;
+      *(undefined8 *)((char *)local_18 + 0x10) = 0;
       ppMVar3 = (*(MetaGameAction ***)&this->nodePoolEnd);
       if ((*(MetaGameAction ***)&this->nodePoolCap) == ppMVar3) {
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)pvVar1,ppMVar3,&local_18);
@@ -102,10 +102,10 @@ Pather::Pather()
     do {
       local_18 = (MetaGameAction *)operator_new(0x18);
       *(undefined4 *)local_18 = 0;
-      *(undefined4 *)(local_18 + 4) = 0;
-      *(undefined4 *)(local_18 + 8) = 0;
-      *(undefined4 *)(local_18 + 0xc) = 0;
-      *(undefined8 *)(local_18 + 0x10) = 0;
+      *(undefined4 *)((char *)local_18 + 4) = 0;
+      *(undefined4 *)((char *)local_18 + 8) = 0;
+      *(undefined4 *)((char *)local_18 + 0xc) = 0;
+      *(undefined8 *)((char *)local_18 + 0x10) = 0;
       ppMVar3 = (*(MetaGameAction ***)&pPVar5->pathNodePoolEnd);
       if ((*(MetaGameAction ***)&pPVar5->pathNodePoolCap) == ppMVar3) {
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)pvVar1,ppMVar3,&local_18);
@@ -409,24 +409,24 @@ PathNode * Pather::calculatePath(PathContext * param_1, uint param_2, bool param
   // [seh] ExceptionList = &local_10;
   local_20 = this_;
   // [cookie] debugPrint("DETAIL","Pather: Calculating path.",___security_cookie ^ (uint)&stack0xfffffffc);
-  if (*(int *)param_1 == *(int *)(param_1 + 4)) {
+  if (*(int *)param_1 == *(int *)((char *)param_1 + 4)) {
     // [seh] ExceptionList = local_10;
-    return *(PathNode **)(**(int **)(param_1 + 0x14) + 0x10);
+    return *(PathNode **)(**(int **)((char *)param_1 + 0x14) + 0x10);
   }
-  local_28 = param_1 + 0x14;
+  local_28 = (PathContext *)((char *)param_1 + 0x14);
   local_2c = 0;
-  iVar10 = *(int *)(param_1 + 0x18);
+  iVar10 = *(int *)((char *)param_1 + 0x18);
   while (iVar10 != 0) {
-    iVar10 = **(int **)(param_1 + 0x14);
+    iVar10 = **(int **)((char *)param_1 + 0x14);
     iVar12 = *(int *)(iVar10 + 0x10);
-    *(int *)(param_1 + 0x10) = iVar12;
-    if (*(int *)(iVar12 + 4) == *(int *)(param_1 + 4)) {
+    *(int *)((char *)param_1 + 0x10) = iVar12;
+    if (*(int *)(iVar12 + 4) == *(int *)((char *)param_1 + 4)) {
       this_->searchBudgetUsed = this_->searchBudgetUsed + local_2c;
-      *(uint *)(param_1 + 0x1c) = *(int *)(param_1 + 0x1c) + local_2c;
+      *(uint *)((char *)param_1 + 0x1c) = *(int *)((char *)param_1 + 0x1c) + local_2c;
       debugPrint("DETAIL","Pather: request completed in %u iterations",
-                 *(undefined4 *)(param_1 + 0x1c));
+                 *(undefined4 *)((char *)param_1 + 0x1c));
       // [seh] ExceptionList = local_10;
-      return *(PathNode **)(param_1 + 0x10);
+      return *(PathNode **)((char *)param_1 + 0x10);
     }
     if (*(char *)((int)*(int **)(iVar10 + 8) + 0xd) == '\0') {
       piVar2 = (int *)**(int **)(iVar10 + 8);
@@ -446,13 +446,13 @@ PathNode * Pather::calculatePath(PathContext * param_1, uint param_2, bool param
         iVar5 = *(int *)(iVar5 + 4);
       }
     }
-    p_Var7 = ghidra::lib::_Tree_val___Extract((ghidra::lib::_Tree_val_t *)(param_1 + 0x14),iVar10);
+    p_Var7 = ghidra::lib::_Tree_val___Extract((ghidra::lib::_Tree_val_t *)((char *)param_1 + 0x14),iVar10);
     operator_delete(p_Var7,(nothrow_t *)0x14);
     pPVar19 = (Pather *)((char *)&this_->openListBegin);
-    *(undefined4 *)(*(int *)(param_1 + 0x10) + 0x14) = 2;
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x10) + 0x14) = 2;
     iVar10 = *(int *)pPVar19;
     (*(int *)&this_->openListEnd) = iVar10;
-    iVar12 = *(int *)(*(int *)(param_1 + 0x10) + 4);
+    iVar12 = *(int *)(*(int *)((char *)param_1 + 0x10) + 4);
     if ((iVar12 < 0) || (local_20->pathNodeCount <= iVar12)) {
       bVar4 = false;
     }
@@ -475,7 +475,7 @@ PathNode * Pather::calculatePath(PathContext * param_1, uint param_2, bool param
           if (pMVar8 != (MetaGameAction *)0x0) {
             do {
               if (*(int *)*puVar17 == *(int *)(iVar12 + local_1c * 4)) goto LAB_00591c61;
-              local_24 = local_24 + 1;
+              local_24 = (MetaGameAction *)((char *)local_24 + 1);
               puVar17 = puVar17 + 1;
             } while (local_24 < pMVar8);
           }
@@ -521,8 +521,8 @@ LAB_00591c61:
               Singleton<Pather>::instance = pPVar9;
             }
             pPVar19 = local_18;
-            if (((iVar10 < *(int *)(pPVar9 + 0x74)) &&
-                (iVar10 = *(int *)(*(int *)(param_1 + 0x20) + iVar10 * 4), iVar10 != 0)) &&
+            if (((iVar10 < *(int *)((char *)pPVar9 + 0x74)) &&
+                (iVar10 = *(int *)(*(int *)((char *)param_1 + 0x20) + iVar10 * 4), iVar10 != 0)) &&
                (*(int *)(iVar10 + 0x14) == 2)) goto LAB_0059208b;
           }
           iVar10 = *(int *)(iVar12 + uVar16 * 4);
@@ -535,7 +535,7 @@ LAB_00591c61:
           if (bVar4) {
             iVar10 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd8) + 0xa8) + iVar10 * 4);
             if (*(int *)(iVar10 + 4) == 0) {
-              switch(*(undefined4 *)(param_1 + 0xc)) {
+              switch(*(undefined4 *)((char *)param_1 + 0xc)) {
               case 0:
                 iVar10 = *(int *)(iVar10 + 0x38);
                 if (iVar10 == 0) goto switchD_00591d95_caseD_3;
@@ -603,7 +603,7 @@ switchD_00591d95_caseD_3:
             fVar20 = 0.0;
           }
           iVar10 = *(int *)(iVar12 + uVar16 * 4);
-          local_24 = (MetaGameAction *)(*(float *)(*(int *)(param_1 + 0x10) + 8) + fVar20);
+          local_24 = (MetaGameAction *)(*(float *)(*(int *)((char *)param_1 + 0x10) + 8) + fVar20);
           if (-1 < iVar10) {
             if (pPVar9 == (Pather *)0x0) {
               local_3c = (Pather *)operator_new(0x98);
@@ -612,8 +612,8 @@ switchD_00591d95_caseD_3:
               // [seh] local_8 = 0xffffffff;
               Singleton<Pather>::instance = pPVar9;
             }
-            if (((iVar10 < *(int *)(pPVar9 + 0x74)) &&
-                (pPVar11 = *(PathNode **)(*(int *)(param_1 + 0x20) + iVar10 * 4), uVar16 = local_1c,
+            if (((iVar10 < *(int *)((char *)pPVar9 + 0x74)) &&
+                (pPVar11 = *(PathNode **)(*(int *)((char *)param_1 + 0x20) + iVar10 * 4), uVar16 = local_1c,
                 pPVar11 != (PathNode *)0x0)) && (*(int *)(pPVar11 + 0x14) == 1)) {
               local_34 = pPVar11;
               if ((float)local_24 < *(float *)(pPVar11 + 8)) {
@@ -685,15 +685,15 @@ switchD_00591d95_caseD_3:
                                                        *(int *)((*(int *)&this_->openListBegin) + local_1c * 4) * 4
                                                        ) + 8))->getDistanceSq(
                                       *(Vec2 *)(*(int *)(*(int *)(iVar10 + 0xa8) +
-                                                       *(int *)(param_1 + 4) * 4) + 8));
+                                                       *(int *)((char *)param_1 + 4) * 4) + 8));
                 local_24 = (MetaGameAction *)(0x5f3759df - ((uint)local_30 >> 1));
                 fVar20 = (1.5 - local_30 * 0.5 * (float)local_24 * (float)local_24) *
                          (float)local_24 * local_30;
                 *(float *)(pPVar11 + 0xc) = fVar20;
                 *(float *)(pPVar11 + 0x10) = *(float *)(pPVar11 + 8) * fVar20;
-                *(undefined4 *)pPVar11 = *(undefined4 *)(param_1 + 0x10);
+                *(undefined4 *)pPVar11 = *(undefined4 *)((char *)param_1 + 0x10);
                 ghidra::lib::_Tree___Insert_nohint
-                          ((ghidra::lib::_Tree_t *)(param_1 + 0x14),local_4c,0,&local_34,param_1);
+                          ((ghidra::lib::_Tree_t *)((char *)param_1 + 0x14),local_4c,0,&local_34,param_1);
                 pPVar9 = Singleton<Pather>::instance;
                 uVar16 = local_1c;
               }
@@ -705,21 +705,21 @@ switchD_00591d95_caseD_3:
           pGVar6 = g_gameData;
           iVar10 = *(int *)pPVar19;
           *(MetaGameAction **)(pPVar11 + 8) = local_24;
-          fVar20 = ((Vec2 *)(*(int *)(*(int *)(*(int *)(pGVar6 + 0xd8) + 0xa8) +
+          fVar20 = ((Vec2 *)(*(int *)(*(int *)(*(int *)((char *)pGVar6 + 0xd8) + 0xa8) +
                                                *(int *)(iVar10 + uVar16 * 4) * 4) + 8))->getDistanceSq(
-                              *(Vec2 *)(*(int *)(*(int *)(*(int *)(pGVar6 + 0xd8) + 0xa8) +
-                                               *(int *)(param_1 + 4) * 4) + 8));
+                              *(Vec2 *)(*(int *)(*(int *)(*(int *)((char *)pGVar6 + 0xd8) + 0xa8) +
+                                               *(int *)((char *)param_1 + 4) * 4) + 8));
           local_24 = (MetaGameAction *)(0x5f3759df - ((uint)fVar20 >> 1));
           fVar20 = (1.5 - fVar20 * 0.5 * (float)local_24 * (float)local_24) * (float)local_24 *
                    fVar20;
           *(float *)(pPVar11 + 0xc) = fVar20;
           *(float *)(pPVar11 + 0x10) = *(float *)(pPVar11 + 8) * fVar20;
-          *(undefined4 *)pPVar11 = *(undefined4 *)(param_1 + 0x10);
+          *(undefined4 *)pPVar11 = *(undefined4 *)((char *)param_1 + 0x10);
           *(undefined4 *)(pPVar11 + 0x14) = 1;
-          *(PathNode **)(*(int *)(param_1 + 0x20) + *(int *)(pPVar11 + 4) * 4) = pPVar11;
+          *(PathNode **)(*(int *)((char *)param_1 + 0x20) + *(int *)(pPVar11 + 4) * 4) = pPVar11;
           local_34 = pPVar11;
           ghidra::lib::_Tree___Insert_hint
-                    ((ghidra::lib::_Tree_t *)(param_1 + 0x14),local_44,*(undefined4 *)(param_1 + 0x14),&local_34,
+                    ((ghidra::lib::_Tree_t *)((char *)param_1 + 0x14),local_44,*(undefined4 *)((char *)param_1 + 0x14),&local_34,
                      param_1);
           pPVar9 = Singleton<Pather>::instance;
         }
@@ -731,10 +731,10 @@ LAB_0059208b:
     local_2c = local_2c + 1;
     this_ = local_20;
     if (param_2 < local_2c) break;
-    iVar10 = *(int *)(param_1 + 0x18);
+    iVar10 = *(int *)((char *)param_1 + 0x18);
   }
   this_->searchBudgetUsed = this_->searchBudgetUsed + local_2c;
-  *(uint *)(param_1 + 0x1c) = *(int *)(param_1 + 0x1c) + local_2c;
+  *(uint *)((char *)param_1 + 0x1c) = *(int *)((char *)param_1 + 0x1c) + local_2c;
   debugPrint("DETAIL","Pather: failed to calculate after %d iterations",local_2c);
   // [seh] ExceptionList = local_10;
   return (PathNode *)0x0;

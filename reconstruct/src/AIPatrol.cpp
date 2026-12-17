@@ -53,7 +53,7 @@ void AIPatrol::doneAtLocation()
       local_2c = (float)*(double *)(*(int *)((char *)this_ + 0x24) + 0x28);
       local_28 = (float)*(double *)(*(int *)((char *)this_ + 0x24) + 0x30);
       // [seh] local_8 = 1;
-      local_1c = (AIPatrol *)cocos2d::Vec2::getDistanceSq((Vec2 *)&local_2c,(Vec2 *)(pNVar5 + 8));
+      local_1c = (AIPatrol *)cocos2d::Vec2::getDistanceSq((Vec2 *)&local_2c,(Vec2 *)((char *)pNVar5 + 8));
       local_14 = (float)(0x5f3759df - ((uint)local_1c >> 1));
       local_4c = 0;
       local_48 = 0xf;
@@ -93,7 +93,7 @@ void AIPatrol::doneAtLocation()
           local_14 = (float)(0x5f3759df - ((uint)local_18 >> 1));
           local_18 = (1.5 - local_18 * 0.5 * local_14 * local_14) * local_14 * local_18;
           if (pNVar5 != (NavPoint *)0x0) {
-            fVar6 = ((Vec2 *)(pNVar5 + 8))->getDistanceSq(*(Vec2 *)&local_24);
+            fVar6 = ((Vec2 *)((char *)pNVar5 + 8))->getDistanceSq(*(Vec2 *)&local_24);
             local_14 = (float)(0x5f3759df - ((uint)fVar6 >> 1));
             if ((1.5 - fVar6 * 0.5 * local_14 * local_14) * local_14 * fVar6 <= local_18)
             goto LAB_004fd909;
@@ -205,11 +205,11 @@ void AIPatrol::runLogic(float param_1)
         this_00 = extraout_ECX_00;
         pZVar10 = local_14;
         if (!bVar4) {
-          pZVar10 = local_18 + 4;
-          if (0xf < *(uint *)(local_18 + 0x18)) {
-            pZVar10 = *(Zone **)(local_18 + 4);
+          pZVar10 = (Zone *)((char *)local_18 + 4);
+          if (0xf < *(uint *)((char *)local_18 + 0x18)) {
+            pZVar10 = *(Zone **)((char *)local_18 + 4);
           }
-          bVar4 = ghidra::lib::_Traits_equal___x28_x29((char *)pZVar10,*(uint *)(local_18 + 0x14),pcVar5,unaff_EDI);
+          bVar4 = ghidra::lib::_Traits_equal___x28_x29((char *)pZVar10,*(uint *)((char *)local_18 + 0x14),pcVar5,unaff_EDI);
           pZVar3 = local_18;
           this_00 = extraout_ECX_01;
           pZVar10 = local_14;
@@ -217,7 +217,7 @@ void AIPatrol::runLogic(float param_1)
             local_30 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
             local_2c = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
             // [seh] local_8 = 0;
-            local_20 = ((Vec2 *)(local_18 + 0xe8))->getDistanceSq(*(Vec2 *)&local_30);
+            local_20 = ((Vec2 *)((char *)local_18 + 0xe8))->getDistanceSq(*(Vec2 *)&local_30);
             this_00 = (GameLogic *)((uint)local_20 >> 1);
             local_18 = (Zone *)(0x5f3759df - (int)this_00);
             // [seh] local_8 = 0xffffffff;
