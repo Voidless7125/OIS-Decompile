@@ -353,7 +353,7 @@ void Pather::resetSector()
   (*(undefined4 *)&this->currentRequest) = 0;
   ((PathContext *)&this->pathStartNodeIndex)->reset();
   this->pathNodeCount =
-       *(int *)(*(int *)(g_gameData + 0xd8) + 0xac) - *(int *)(*(int *)(g_gameData + 0xd8) + 0xa8)
+       *(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xac) - *(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xa8)
        >> 2;
   // [seh] ExceptionList = local_10;
   return;
@@ -461,7 +461,7 @@ PathNode * Pather::calculatePath(PathContext * param_1, uint param_2, bool param
     }
     local_18 = pPVar19;
     if ((bVar4) &&
-       (local_30 = *(float *)(*(int *)(*(int *)(g_gameData + 0xd8) + 0xa8) + iVar12 * 4),
+       (local_30 = *(float *)(*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xa8) + iVar12 * 4),
        *(int *)((int)local_30 + 4) == 0)) {
       iVar12 = *(int *)((int)local_30 + 0x28);
       local_1c = 0;
@@ -469,9 +469,9 @@ PathNode * Pather::calculatePath(PathContext * param_1, uint param_2, bool param
         do {
           pPVar19 = local_18;
           local_24 = (MetaGameAction *)0x0;
-          puVar17 = *(undefined4 **)(*(int *)(g_gameData + 0xd8) + 0xa8);
+          puVar17 = *(undefined4 **)(*(int *)((char *)g_gameData + 0xd8) + 0xa8);
           pMVar8 = (MetaGameAction *)
-                   (*(int *)(*(int *)(g_gameData + 0xd8) + 0xac) - (int)puVar17 >> 2);
+                   (*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xac) - (int)puVar17 >> 2);
           if (pMVar8 != (MetaGameAction *)0x0) {
             do {
               if (*(int *)*puVar17 == *(int *)(iVar12 + local_1c * 4)) goto LAB_00591c61;
@@ -533,7 +533,7 @@ LAB_00591c61:
             bVar4 = true;
           }
           if (bVar4) {
-            iVar10 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd8) + 0xa8) + iVar10 * 4);
+            iVar10 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xa8) + iVar10 * 4);
             if (*(int *)(iVar10 + 4) == 0) {
               switch(*(undefined4 *)((char *)param_1 + 0xc)) {
               case 0:
@@ -679,7 +679,7 @@ switchD_00591d95_caseD_3:
                 }
                 ghidra::lib::_Tree__erase((ghidra::lib::_Tree_t *)local_28,local_40,puVar18,puVar17);
                 pPVar19 = local_18;
-                iVar10 = *(int *)(g_gameData + 0xd8);
+                iVar10 = *(int *)((char *)g_gameData + 0xd8);
                 *(MetaGameAction **)(pPVar11 + 8) = local_24;
                 local_30 = ((Vec2 *)(*(int *)(*(int *)(iVar10 + 0xa8) +
                                                        *(int *)((*(int *)&this_->openListBegin) + local_1c * 4) * 4
