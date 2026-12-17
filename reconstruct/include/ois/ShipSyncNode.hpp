@@ -7,4 +7,36 @@
 class ShipSyncNode {
 public:
     ~ShipSyncNode();
+
+    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ShipSyncNode.c
+    // (dtor :6-118) and NetworkServer::startSyncingShip (:775 `operator_new(0x6c)` + inlined ctor
+    // :776-796, failure path :800 `operator_delete(...,0x6c)`).  sizeof == 0x6c, no base.
+    // std::string rego +0x00, Ship* +0x18, six std::vector heads +0x1c..+0x60 (4 bytes per
+    // head, void* like the other layouts), Ship* mirror +0x64, CargoState* +0x68.
+    // Scan table: .agent/shipsyncnode_offsets.md.
+    std::string rego;                          // +0x000  std::string; ctor SSO-empty (size +0x10, cap +0x14), assign()'d from startSyncingShip string arg (ship rego)  [NetworkServer.c:776-778, :799-805; ShipSyncNode.c:104-118]
+    Ship * ship;                               // +0x018  Ship* from GameData::getShipWithRego; null destroys the node; six sync helpers use it  [NetworkServer.c:798, :2049, :2069, :2249, :2541]
+    void * modulesBegin;                       // +0x01c  std::vector<ShipModuleState*> begin: startSyncingModuleState pushes 0x70-byte state objects  [NetworkServer.c:2146-2154; ShipSyncNode.c:75-96]
+    void * modulesEnd;                         // +0x020  std::vector<ShipModuleState*> end for +0x1c; advanced by 4  [NetworkServer.c:2146-2154; ShipSyncNode.c:81]
+    void * modulesCap;                         // +0x024  std::vector<ShipModuleState*> capacity for +0x1c  [NetworkServer.c:2147; ShipSyncNode.c:86]
+    void * syncNodesBegin;                     // +0x028  std::vector<SyncNode*> begin: startSyncingShip pushes operator_new(0x40) SyncNode objects  [NetworkServer.c:807-813, :821-827; ShipSyncNode.c:61-72]
+    void * syncNodesEnd;                       // +0x02c  std::vector<SyncNode*> end for +0x28; advanced by 4  [NetworkServer.c:809-813; ShipSyncNode.c:72]
+    void * syncNodesCap;                       // +0x030  std::vector<SyncNode*> capacity for +0x28  [NetworkServer.c:810; ShipSyncNode.c:67]
+    void * waypointStatesBegin;                // +0x034  std::vector<WaypointState*> begin  [NetworkServer.c:2819-2825; ShipSyncNode.c:47-58]
+    void * waypointStatesEnd;                  // +0x038  std::vector<WaypointState*> end for +0x34; advanced by 4  [NetworkServer.c:2819-2825; ShipSyncNode.c:53]
+    void * waypointStatesCap;                  // +0x03c  std::vector<WaypointState*> capacity for +0x34  [NetworkServer.c:2820; ShipSyncNode.c:58]
+    void * weaponStatesBegin;                  // +0x040  std::vector<WeaponState*> begin: startSyncingWeapon pushes operator_new(0x7c) WeaponState objects  [NetworkServer.c:2589-2596; ShipSyncNode.c:33-44]
+    void * weaponStatesEnd;                    // +0x044  std::vector<WeaponState*> end for +0x40; advanced by 4  [NetworkServer.c:2589-2596; ShipSyncNode.c:39]
+    void * weaponStatesCap;                    // +0x048  std::vector<WeaponState*> capacity for +0x40  [NetworkServer.c:2590; ShipSyncNode.c:44]
+    void * hullStatesBegin;                    // +0x04c  std::vector<HullState*> begin: startSyncingHullState pushes operator_new(0xc) objects  [NetworkServer.c:2254-2261; ShipSyncNode.c:19-30]
+    void * hullStatesEnd;                      // +0x050  std::vector<HullState*> end for +0x4c; advanced by 4  [NetworkServer.c:2254-2261; ShipSyncNode.c:25]
+    void * hullStatesCap;                      // +0x054  std::vector<HullState*> capacity for +0x4c  [NetworkServer.c:2255; ShipSyncNode.c:30]
+    void * sensorStatesBegin;                  // +0x058  std::vector<SensorDataState*> begin: startSyncingSensorDataState pushes operator_new(0x148) state objects  [NetworkServer.c:2600-2700; ShipSyncNode.c:7-16]
+    void * sensorStatesEnd;                    // +0x05c  std::vector<SensorDataState*> end for +0x58; dtor mask &~7 implies 8-byte-aligned elements  [ShipSyncNode.c:7-16]
+    void * sensorStatesCap;                    // +0x060  std::vector<SensorDataState*> capacity for +0x58  [ShipSyncNode.c:8-16]
+    Ship * waypointShip;                       // +0x064  Ship* copied from +0x18 by startSyncingWaypoints  [NetworkServer.c:2069-2070]
+    CargoState * cargoState;                   // +0x068  CargoState* allocated operator_new(0x10) by startSyncingCargoState; slot [3] = ship  [NetworkServer.c:2044-2047]
 };
+
+static_assert(sizeof(ShipSyncNode) == 0x6c,
+              "ShipSyncNode layout - see .agent/shipsyncnode_layout.py");

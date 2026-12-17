@@ -10,4 +10,17 @@ public:
     ~ServerMenu();
     ServerMenu() {}
 
+    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ServerMenu.c
+    // (ctor :9-46, dtor :52-144) and ServerPresentationInterface.c:625/:632/:639
+    // (`operator_delete(...,0x28)` / `operator_new(0x28)` before ServerMenu::ServerMenu).
+    // sizeof == 0x28, no base.  std::string title +0x00, int menuId +0x18,
+    // std::vector<ServerMenuItem*> at +0x1c..+0x27.  Scan table: .agent/servermenu_offsets.md.
+    std::string title;                         // +0x000  std::string menu title (size +0x10, cap +0x14), copy of ctor string arg  [ServerMenu.c:20-37; ServerPresentationInterface.c:635-639]
+    int menuId;                                // +0x018  int menu id (second ctor arg); renderServerMenu matches ServerPresentationInterface+0x294  [ServerMenu.c:23; ServerPresentationInterface.c:959]
+    void * itemsBegin;                         // +0x01c  std::vector<ServerMenuItem*> begin: configureMenus pushes operator_new(0x78) items  [ServerMenu.c:24, :64-130; ServerPresentationInterface.c:640-935]
+    void * itemsEnd;                           // +0x020  std::vector<ServerMenuItem*> end for +0x1c; advanced by 4  [ServerMenu.c:25, :65; ServerPresentationInterface.c:644-647, :959]
+    void * itemsCap;                           // +0x024  std::vector<ServerMenuItem*> capacity for +0x1c  [ServerMenu.c:26, :71; ServerPresentationInterface.c:645]
 };
+
+static_assert(sizeof(ServerMenu) == 0x28,
+              "ServerMenu layout - see .agent/servermenu_layout.py");

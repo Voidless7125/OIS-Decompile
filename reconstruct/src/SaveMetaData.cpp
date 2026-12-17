@@ -8,42 +8,42 @@
 SaveMetaData::SaveMetaData()
 
 {
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0xf;
-  ((char *)this)[0x18] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0xf;
-  ((char *)this)[0x30] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x48) = 0;
-  *(undefined4 *)((char *)this + 0x5c) = 0;
-  *(undefined4 *)((char *)this + 0x60) = 0xf;
-  ((char *)this)[0x4c] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x74) = 0;
-  *(undefined4 *)((char *)this + 0x78) = 0xf;
-  ((char *)this)[100] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x8c) = 0;
-  *(undefined4 *)((char *)this + 0x90) = 0xf;
-  ((char *)this)[0x7c] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xa4) = 0;
-  *(undefined4 *)((char *)this + 0xa8) = 0xf;
-  ((char *)this)[0x94] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xbc) = 0;
-  *(undefined4 *)((char *)this + 0xc0) = 0xf;
-  ((char *)this)[0xac] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xd4) = 0;
-  *(undefined4 *)((char *)this + 0xd8) = 0xf;
-  ((char *)this)[0xc4] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xec) = 0;
-  *(undefined4 *)((char *)this + 0xf0) = 0xf;
-  ((char *)this)[0xdc] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xf4) = 2;
-  *(undefined4 *)((char *)this + 0xf8) = 2;
-  ((char *)this)[0xfc] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x100) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x104) = 0;
+  (*(undefined4 *)((char *)&this->field_0x00 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x00 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x00) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
+  (*(undefined4 *)((char *)&this->field_0x18 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x18 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x18) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x30 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x30 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x30) = (byte)0x0;
+  this->field_0x48 = 0;
+  (*(undefined4 *)((char *)&this->field_0x4c + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x4c + 0x14)) = 0xf;
+  (*(char *)&this->field_0x4c) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x64 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x64 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x64) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x7c + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x7c + 0x14)) = 0xf;
+  (*(char *)&this->field_0x7c) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x94 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x94 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x94) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0xac + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0xac + 0x14)) = 0xf;
+  (*(char *)&this->field_0xac) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0xc4 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0xc4 + 0x14)) = 0xf;
+  (*(char *)&this->field_0xc4) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0xdc + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0xdc + 0x14)) = 0xf;
+  (*(char *)&this->field_0xdc) = (byte)0x0;
+  this->field_0xf4 = 2;
+  this->field_0xf8 = 2;
+  (*(byte *)&this->field_0xfc) = (byte)0x0;
+  this->field_0x100 = 0xffffffff;
+  this->field_0x104 = 0;
   return;
 }
 
@@ -57,9 +57,9 @@ SaveMetaData::~SaveMetaData()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  uVar1 = *(uint *)((char *)this + 0xf0);
+  uVar1 = (*(uint *)((char *)&this->field_0xdc + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0xdc);
+    pvVar2 = (*(void **)&this->field_0xdc);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -69,12 +69,12 @@ SaveMetaData::~SaveMetaData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0xec) = 0;
-  *(undefined4 *)((char *)this + 0xf0) = 0xf;
-  ((char *)this)[0xdc] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0xd8);
+  (*(undefined4 *)((char *)&this->field_0xdc + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0xdc + 0x14)) = 0xf;
+  (*(char *)&this->field_0xdc) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0xc4 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0xc4);
+    pvVar2 = (*(void **)&this->field_0xc4);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -84,12 +84,12 @@ SaveMetaData::~SaveMetaData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0xd4) = 0;
-  *(undefined4 *)((char *)this + 0xd8) = 0xf;
-  ((char *)this)[0xc4] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0xc0);
+  (*(undefined4 *)((char *)&this->field_0xc4 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0xc4 + 0x14)) = 0xf;
+  (*(char *)&this->field_0xc4) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0xac + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0xac);
+    pvVar2 = (*(void **)&this->field_0xac);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -99,12 +99,12 @@ SaveMetaData::~SaveMetaData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0xbc) = 0;
-  *(undefined4 *)((char *)this + 0xc0) = 0xf;
-  ((char *)this)[0xac] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0xa8);
+  (*(undefined4 *)((char *)&this->field_0xac + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0xac + 0x14)) = 0xf;
+  (*(char *)&this->field_0xac) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x94 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x94);
+    pvVar2 = (*(void **)&this->field_0x94);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -114,12 +114,12 @@ SaveMetaData::~SaveMetaData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0xa4) = 0;
-  *(undefined4 *)((char *)this + 0xa8) = 0xf;
-  ((char *)this)[0x94] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x90);
+  (*(undefined4 *)((char *)&this->field_0x94 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x94 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x94) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x7c + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x7c);
+    pvVar2 = (*(void **)&this->field_0x7c);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -129,12 +129,12 @@ SaveMetaData::~SaveMetaData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x8c) = 0;
-  *(undefined4 *)((char *)this + 0x90) = 0xf;
-  ((char *)this)[0x7c] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x78);
+  (*(undefined4 *)((char *)&this->field_0x7c + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x7c + 0x14)) = 0xf;
+  (*(char *)&this->field_0x7c) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x64 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 100);
+    pvVar2 = (*(void **)&this->field_0x64);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -144,12 +144,12 @@ SaveMetaData::~SaveMetaData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x74) = 0;
-  *(undefined4 *)((char *)this + 0x78) = 0xf;
-  ((char *)this)[100] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x60);
+  (*(undefined4 *)((char *)&this->field_0x64 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x64 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x64) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x4c + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x4c);
+    pvVar2 = (*(void **)&this->field_0x4c);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -159,12 +159,12 @@ SaveMetaData::~SaveMetaData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x5c) = 0;
-  *(undefined4 *)((char *)this + 0x60) = 0xf;
-  ((char *)this)[0x4c] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x44);
+  (*(undefined4 *)((char *)&this->field_0x4c + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x4c + 0x14)) = 0xf;
+  (*(char *)&this->field_0x4c) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x30 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x30);
+    pvVar2 = (*(void **)&this->field_0x30);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -174,12 +174,12 @@ SaveMetaData::~SaveMetaData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0xf;
-  ((char *)this)[0x30] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x2c);
+  (*(undefined4 *)((char *)&this->field_0x30 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x30 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x30) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x18 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x18);
+    pvVar2 = (*(void **)&this->field_0x18);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -189,12 +189,12 @@ SaveMetaData::~SaveMetaData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0xf;
-  ((char *)this)[0x18] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x14);
+  (*(undefined4 *)((char *)&this->field_0x18 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x18 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x18) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x00 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)this;
+    pvVar2 = (*(void * *)&this->field_0x00);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -208,8 +208,8 @@ LAB_004b719c:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
+  (*(undefined4 *)((char *)&this->field_0x00 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x00 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x00) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   return;
 }
