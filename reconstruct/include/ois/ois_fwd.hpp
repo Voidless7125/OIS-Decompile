@@ -435,7 +435,12 @@ struct ShipDataType { unsigned char _unknown_layout; };
 struct ShipLook { unsigned char _unknown_layout; };
 struct ShipTextDataType { unsigned char _unknown_layout; };
 struct SimpleMutex { unsigned char _unknown_layout; };
-struct Sound { unsigned char _unknown_layout; };
+// M3 pilot: Sound is an enum in the Ghidra type dump (Decompile C/ois.exe/types/s.h:820
+// `typedef enum Sound {} Sound;` - enumerators stripped), 4-byte int storage; call sites
+// assign integer values (0..47 observed across reconstruct/src, e.g. 8/9/10/24/43/44/45
+// in ShipInterface.cpp).  Typed as int (same convention as the 4-byte enum fields in the
+// class headers) until enumerator names are recovered.
+typedef int Sound;
 struct SoundSpace { unsigned char _unknown_layout; };
 struct StateModifier { unsigned char _unknown_layout; };
 struct StellarCategory { unsigned char _unknown_layout; };
