@@ -32,7 +32,7 @@ void Bounty::describeThreeLines()
   if (puVar2 != *(undefined4 **)(g_gameData + 0x40)) {
     do {
       piVar6 = (int *)*puVar2;
-      if (*piVar6 == *(int *)(*(int *)((char *)this + 0x4c) + 0x18)) goto LAB_0048224f;
+      if (*piVar6 == *(int *)((*(int *)&this->bountyClass) + 0x18)) goto LAB_0048224f;
       puVar2 = puVar2 + 1;
     } while (puVar2 != *(undefined4 **)(g_gameData + 0x40));
   }
@@ -88,7 +88,7 @@ LAB_0048224f:
     }
     operator_delete(pvVar4,pnVar5);
   }
-  pcVar1 = (char *)strUsingArgs((char *)local_30,"Reward: `$%dc",*(undefined4 *)this);
+  pcVar1 = (char *)strUsingArgs((char *)local_30,"Reward: `$%dc",this->reward);
   // [seh] local_8 = 3;
   pcVar3 = pcVar1;
   if (0xf < *(uint *)(pcVar1 + 0x14)) {
