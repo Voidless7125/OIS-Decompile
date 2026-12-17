@@ -12,3 +12,35 @@ public:
     static void loadSpaceStationStates(_iobuf * param_1);
     static void loadShips(_iobuf * param_1);
 };
+
+// ---------------------------------------------------------------------------
+// Layout (M2 batch 2, wt-4): V9 has NO instance data members.
+//
+// Decompile C/ois.exe/game/V9.c (1,561 lines) defines 5 static `__cdecl`
+// functions that load the V9 save-game section (loadFogOfWarState, loadEmails,
+// loadPlayerContracts, loadSpaceStationStates, loadShips).  No `V9 *this`
+// receiver, no constructor, no destructor, no vtable, no operator_new of the
+// class and no `(V9 *)` cast in the dump; no V9 data symbol in
+// ois.exe/globals.c.  The operator_new calls allocate other objects (fog array
+// 0x300, fog entry 0x14, FlagManager 0x30, Pather 0x98, EmailInstance 0xa0,
+// EmailManager 0x2c, ConsoleDamage 0x28, Weapon 0x428).  Static storage is not
+// part of the instance layout, so sizeof(V9) == 1 (same family as V7/V8).
+//
+// The offsets in V9.cpp are fields of other recovered classes reached through
+// typed locals (rewritten in this pass, see .agent/v9_offsets.md):
+//   * loadShips: `Ship *pSVar4` from GameLogic::generateShip() (V9.c:1224) and
+//     its `Ship *this_00` alias (:1305), plus the global
+//     `ShipData::currentlyBoardedShip` -> 20 Ship fields 0x20..0x378 (all inside
+//     Ship's 0x388 layout): field_0x20, field_0x24, positionX, positionY,
+//     field_0x40, field_0x64, field_0x0d4, field_0xf8, sensorMapHead,
+//     field_0x158, field_0x15c, dockTarget, vector5Begin/End/Cap, field_0x234,
+//     shipClass, travelState, field_0x2c4, field_0x378;
+//   * loadEmails: `Article *pAVar9` (ComputerSystem::getArticle) copies the
+//     0x18-byte DateTime at date (+0x88) into publishDate (+0xa0) - both
+//     Article members (Article.hpp, sizeof 0xf0).
+// `pSVar5` in loadSpaceStationStates is a Ship* whose +0x398 is a SpaceStation
+// extension beyond the unrecovered SpaceStation layout and stays raw; the
+// EmailInstance/Email/ConsoleDamage/FlagManager/EmailManager/TradeLocation/
+// Contract blocks also stay raw.
+static_assert(sizeof(V9) == 1,
+              "V9 is stateless - see .agent/v9_offsets.md");
