@@ -3,6 +3,15 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// Local workaround: SaveHandler::readLengthString is declared void in
+// SaveHandler.hpp, but PDB ?readLengthString@SaveHandler@@SA?AV?$basic_string...@@PAU_iobuf@@@Z
+// returns std::string by value (sret) and every caller here uses that pointer.
+static std::string *V11_readLengthString(_iobuf *p) {
+  static std::string tmp;
+  tmp = ((std::string (*)(_iobuf *))&SaveHandler::readLengthString)(p);
+  return &tmp;
+}
+
 
 // Ghidra: TradeItemInstance * __cdecl V11::readTradeItem(_iobuf *param_1)
 TradeItemInstance * V11::readTradeItem(_iobuf * param_1)
@@ -38,7 +47,7 @@ TradeItemInstance * V11::readTradeItem(_iobuf * param_1)
   piVar4[0xc] = -1;
   fread(piVar4 + 5,4,1,in_ECX);
   fread(piVar4 + 4,4,1,in_ECX);
-  pwVar5 = (word *)SaveHandler::readLengthString((_iobuf *)unaff_EDI);
+  pwVar5 = (word *)V11_readLengthString((_iobuf *)unaff_EDI);
   if ((word *)(piVar4 + 6) != pwVar5) {
     // [mislabelled-dtor] word::~word((word *)(piVar4 + 6));
     iVar1 = *(int *)(pwVar5 + 4);
@@ -180,7 +189,7 @@ Contract * V11::readContract(_iobuf * param_1)
   }
   fread(pbVar6 + 0x18,4,1,in_ECX);
   fread(pbVar6 + 0x1c,4,1,in_ECX);
-  pwVar9 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar9 = (word *)V11_readLengthString(p_Var5);
   if ((word *)(pbVar6 + 0x20) != pwVar9) {
     // [mislabelled-dtor] word::~word((word *)(pbVar6 + 0x20));
     uVar2 = *(undefined4 *)(pwVar9 + 4);
@@ -208,7 +217,7 @@ Contract * V11::readContract(_iobuf * param_1)
     }
     operator_delete(pvVar13,pnVar14);
   }
-  pwVar9 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar9 = (word *)V11_readLengthString(p_Var5);
   if (pwVar11 != pwVar9) {
     // [mislabelled-dtor] word::~word(pwVar11);
     uVar2 = *(undefined4 *)(pwVar9 + 4);
@@ -256,7 +265,7 @@ Contract * V11::readContract(_iobuf * param_1)
   fread((void *)(*(int *)(pbVar6 + 0x58) + 0x24),4,1,in_ECX);
   fread((void *)(*(int *)(pbVar6 + 0x58) + 0x28),4,1,in_ECX);
   fread((void *)(*(int *)(pbVar6 + 0x58) + 0x2c),4,1,in_ECX);
-  pwVar9 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar9 = (word *)V11_readLengthString(p_Var5);
   pwVar11 = *(word **)(pbVar6 + 0x58);
   if (pwVar11 != pwVar9) {
     // [mislabelled-dtor] word::~word(pwVar11);
@@ -285,7 +294,7 @@ Contract * V11::readContract(_iobuf * param_1)
     }
     operator_delete(pvVar13,pnVar14);
   }
-  pwVar11 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar11 = (word *)V11_readLengthString(p_Var5);
   iVar1 = *(int *)(pbVar6 + 0x58);
   pwVar9 = (word *)(iVar1 + 0x30);
   if (pwVar9 != pwVar11) {
@@ -388,7 +397,7 @@ void V11::loadPassenger(_iobuf * param_1)
   else {
     local_5c = (Passenger *)operator_new(0x58);
     this_00 = (word *)new ((void *)(local_5c)) Passenger();
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
     if (this_00 != pwVar4) {
       // [mislabelled-dtor] word::~word(this_00);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
@@ -416,7 +425,7 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
     if (this_00 + 0x18 != pwVar4) {
       // [mislabelled-dtor] word::~word(this_00 + 0x18);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
@@ -450,7 +459,7 @@ void V11::loadPassenger(_iobuf * param_1)
     ;
     local_14 = 0xffffffff;
     *(undefined4 *)((char *)g_gameData + 0x128) = uVar5;
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
     local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x28);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
@@ -479,7 +488,7 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
     local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x40);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
@@ -508,7 +517,7 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
     local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x10);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
@@ -537,7 +546,7 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
     local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x58);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
@@ -566,7 +575,7 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
     local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x70);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
@@ -1000,8 +1009,8 @@ LAB_004c8839:
       local_7c = pvVar7;
       if (iVar16 != 0) {
         do {
-          iVar10 = tolower((int)(char)pvVar7[iVar19]);
-          local_84[iVar19] = SUB41(iVar10,0);
+          iVar10 = tolower((int)(char)((char *)pvVar7)[iVar19]);
+          ((char *)local_84)[iVar19] = SUB41(iVar10,0);
           iVar19 = iVar19 + 1;
           this_00 = local_80;
           in_ECX = local_8c;
@@ -1026,7 +1035,7 @@ LAB_004c8839:
         ghidra::Singleton<void>::instance = (FlagManager *)local_78;
         *(undefined4 *)(local_78 + 0x24) = 0;
         *(undefined4 *)(local_78 + 0x28) = 0xf;
-        local_78[0x14] = (ghidra::vector)0x0;
+        *(undefined4 *)((char *)local_78 + 0x14) = 0;
       }
       // [seh] local_8._0_1_ = 8;
       ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xffffff20), true);
@@ -1065,7 +1074,7 @@ LAB_004c8bf7:
       }
       *puVar20 = 0;
       puVar20 = puVar20 + 1;
-      local_8c = (FILE *)((int)&local_8c[-1]._tmpfname + 3);
+      local_8c = (FILE *)((int)local_8c - 1);
     } while (local_8c != (FILE *)0x0);
   }
   fread(&local_9c,4,1,in_ECX);
@@ -1262,7 +1271,7 @@ void V11::loadSpaceStationStates(_iobuf * param_1)
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
       uStack_13 = 0;
-      pwVar7 = (word *)SaveHandler::readLengthString(p_Var6);
+      pwVar7 = (word *)V11_readLengthString(p_Var6);
       if ((word *)&local_3c != pwVar7) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
         local_3c = *(void **)pwVar7;
