@@ -6,7 +6,10 @@
 
 class ServerMenuItem {
 public:
-    ServerMenuItem(undefined4 param_1, void * param_3);
+    // PDB: ??0ServerMenuItem@@QAE@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$function@$$A6AXH@Z@2@HV?$function@$$A6A_NH@Z@2@_N@Z
+    //    = ServerMenuItem(int, std::string, std::function<void(int)>, int, std::function<bool(int)>, bool)
+    // std::function args modelled as void* proxy/impl pointers (wt-6 §7).
+    ServerMenuItem(undefined4 param_1, std::string param_2, void * param_3, int param_4, void * param_5, bool param_6);
     ServerMenuItem() {}
 
     // M2 batch 6 (wt-2): real member layout, recovered from ServerMenuItem.c:28-50 and the
