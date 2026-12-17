@@ -57,20 +57,20 @@ Email::Email(void * param_2)
   // [seh] local_8._0_1_ = 4;
   new ((void *)((Message *)this)) Message(extraout_ECX);
   // [seh] local_8 = CONCAT31(local_8._1_3_,8);
-  *(undefined2 *)((char *)this + 100) = 0;
+  this->field_0x064 = 0;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x68),(std::string *)&stack0x0000001c);
-  *(undefined4 *)((char *)this + 0x80) = 0;
-  *(undefined4 *)((char *)this + 0x84) = 0;
-  *(undefined4 *)((char *)this + 0x88) = 0;
-  *(undefined4 *)((char *)this + 0x8c) = 0;
-  *(undefined4 *)((char *)this + 0x90) = 0;
-  *(undefined4 *)((char *)this + 0x94) = 0;
-  *(undefined1 **)((char *)this + 0x98) = &DAT_bf800000;
-  *(undefined4 *)((char *)this + 0x9c) = 0;
-  *(undefined4 *)((char *)this + 0xb0) = 0;
-  *(undefined4 *)((char *)this + 0xb4) = 0xf;
-  ((char *)this)[0xa0] = (byte)0x0;
+            ((std::string *)&this->field_0x068,(std::string *)&stack0x0000001c);
+  this->field_0x080 = 0;
+  this->field_0x084 = 0;
+  this->field_0x088 = 0;
+  this->field_0x08c = 0;
+  this->field_0x090 = 0;
+  this->field_0x094 = 0;
+  (*(undefined1 **)&this->timeToRead) = &DAT_bf800000;
+  this->field_0x09c = 0;
+  (*(undefined4 *)((char *)&this->field_0x0a0 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x0a0 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x0a0) = (byte)0x0;
   if (0xf < in_stack_00000018) {
     pnVar2 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar1 = param_2;
