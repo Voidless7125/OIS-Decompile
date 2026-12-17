@@ -6,6 +6,38 @@
 
 class UI_BDBar {
 public:
+// M2 batch 5 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_BDBar.c
+// (5 definitions, 186 receiver-relative accesses -> 15 distinct own offsets 0x428..0x450), the ctor
+// UI_BDBar.c:21-97 (ScreenElement::ScreenElement :47, vftable :49, +0x428..+0x430 zeroed :50-52, flag
+// +0x434 = 1 :53, value 4.0f :54, max 1.0f :55, width/height params :56-57, three Color3B colors :58-66,
+// inverted flag :93) and the factory Screen_Custom.c:962-974 (`param_1 = operator_new(0x458);` at :962,
+// UI_BDBar::UI_BDBar :965-966, backgroundColor overwritten :973-974) plus the scalar deleting dtor
+// UI_BDBar.c:132 (`operator_delete(this, 0x458)`).
+//
+// sizeof(UI_BDBar) == 0x458 (1112).  32-bit MSVC: pointers 4 bytes, float 4, Color3B 3.
+// Base is ScreenElement 0x428 (ctor :47, dtor :128-130 resets ScreenElement::vftable and destroys
+// Widget at +0x290 / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots
+// +0x108/+0x10c/+0x290/+0x294, ScreenInterface* dirty byte +0x288, Widget size +0x298/+0x29c/+0x2a4)
+// are inherited ScreenElement fields.
+// Own layout: three white.png Sprite* (background, value fill, track), the value-change byte, the
+// orientation byte, float value/max, int width/height and three Color3B colors.
+// Evidence: .agent/ui_bdbar_offsets.md; asserts in .agent/check_ui_bdbar_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); ctor UI_BDBar.c:47, dtor :128-130
+    Sprite * backgroundSprite;                 // +0x428  full-size background Sprite: ctor zeroes it (:50); render creates it with Sprite::create("white.png") (:204-210), scales it to the bar size (:224-230), sets backgroundColor (+0x448) via vtable +0x25c (:232), anchors it (:233-236) and adds it through virtual +0x108 (:238); released/zeroed by cleanupRender (:144-147) and the dtor (:116-119)
+    Sprite * valueSprite;                      // +0x42c  value fill Sprite: ctor zeroes it (:51); render creates it with Sprite::create("white.png") (:298-302), scales it by |value| (+0x438) / maxValue (+0x43c) along the bar axis (:316-356), moves it to the bar edge (:332-333, :355-356), colors it negativeColor (+0x44e) or positiveColor (+0x44b) (:363-376), attaches it through virtual +0x10c (:379) and shows it only when value != 0 (:380); released/zeroed by cleanupRender (:148-151) and the dtor (:120-123)
+    Sprite * trackSprite;                      // +0x430  inner track highlight Sprite: ctor zeroes it (:52); render creates it with Sprite::create("white.png") (:244-246), scales it to the bar width (or height when inverted) (:260-271), sets the gray 0x40 Color3B (:272-274), centers it (:275-276) and adds it through virtual +0x108 (:282); released/zeroed by cleanupRender (:152-155) and the dtor (:124-127)
+    undefined1 dirtyFlag;                      // +0x434  value-change flag: ctor initialises it to 1 (:53); setValue clears it (:10) and re-renders whenever it is non-zero or the value differs (:9-11); never read in render
+    undefined1 inverted;                       // +0x435  bar orientation flag: ctor stores (param_6 < param_5) (:93); render picks the vertical (non-zero) or horizontal branch for the track, value-sprite scale/position and color choice (:260, :322, :346)
+    char pad_0x436[2];                         // +0x436  alignment filler before the floats
+    float value;                               // +0x438  current displayed value: ctor stores 4.0f (0x40800000) (:54); setValue stores (float)(int)param_1 (:9-11); render takes |value| for the fill scale (:316-318) and tests == 0 for the visible toggle (:380)
+    float maxValue;                            // +0x43c  value at which the bar is full (max level): ctor stores 1.0f (0x3f800000) (:55) and overwrites it with atof(Widget option "maxlevel") when present (:67-78); render divides value by it and bails out when == 0.0 (:202, :325, :331, :353)
+    int barWidth;                              // +0x440  bar width in pixels: ctor stores param_5 (:56); render uses it for the sprite scales, centering offsets and fill geometry (:224, :227, :262, :276, :326, :348)
+    int barHeight;                             // +0x444  bar height in pixels: ctor stores param_6 (:57); render uses it for the sprite scales, centering offsets and fill geometry (:224, :268, :276, :320, :333, :356)
+    Color3B backgroundColor;                   // +0x448  3-byte background color: ctor copies BLACK (:58-60); factory overwrites it with Color3B(0x18,0x18,0x18) (Screen_Custom.c:970-973); passed to the background sprite's setColor virtual +0x25c (:232)
+    Color3B positiveColor;                     // +0x44b  3-byte positive-value color: ctor copies GREEN (:61-63, written as 1099 = 0x44b); render selects it for value >= 0 (:372-373, :376)
+    Color3B negativeColor;                     // +0x44e  3-byte negative-value color: ctor copies RED (:64-66); render selects it for value < 0 (:365, :376)
+    char pad_0x451[7];                         // +0x451  tail padding to sizeof(UI_BDBar) == 0x458
+
     void setValue(double param_1);
     UI_BDBar(ScreenInterface * param_1, Widget * param_2, bool * param_3, float param_4, int param_5, int param_6);
     void cleanupRender();
@@ -13,3 +45,4 @@ public:
     UI_BDBar() {}
 
 };
+static_assert(sizeof(UI_BDBar) == 0x458, "sizeof(UI_BDBar)");

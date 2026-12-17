@@ -24,7 +24,7 @@ void ScreenElement::mouseDown()
 bool ScreenElement::canDrag()
 
 {
-  return *(int *)((char *)this + 0x41c) != -1;
+  return this->dragID != -1;
 }
 
 
@@ -32,7 +32,7 @@ bool ScreenElement::canDrag()
 int ScreenElement::getDragID()
 
 {
-  return *(int *)((char *)this + 0x41c);
+  return this->dragID;
 }
 
 
@@ -61,7 +61,7 @@ std::string * ScreenElement::getDragLook(undefined4 param_1, std::string * param
 int ScreenElement::getDragValue()
 
 {
-  return *(int *)((char *)this + 0x420);
+  return this->dragValue;
 }
 
 
@@ -87,16 +87,16 @@ ScreenElement::ScreenElement(ScreenInterface * param_1, Widget * param_2, bool *
   // [seh] ExceptionList = &local_10;
   new ((Node *)this) cocos2d::Node();
   // [seh] local_8 = 0;
-  *(ScreenInterface **)((char *)this + 0x278) = param_1;
+  this->screenInterface = param_1;
   // [vtable] *(undefined ***)this = vftable;
-  ((char *)this)[0x27c] = (byte)0x1;
-  *(undefined4 *)((char *)this + 0x280) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x284) = 0;
-  *(bool **)((char *)this + 0x288) = param_3;
-  new ((void *)((Widget *)((char *)this + 0x290))) Widget(param_2);
-  *(undefined2 *)((char *)this + 0x418) = 0;
-  *(undefined4 *)((char *)this + 0x41c) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x420) = 0;
+  this->active = (byte)0x1;
+  this->field_0x280 = 0xffffffff;
+  (*(undefined4 *)&this->enabled) = 0;
+  this->dirtyFlagPtr = param_3;
+  new ((void *)((Widget *)&this->widget)) Widget(param_2);
+  (*(undefined2 *)&this->selected) = 0;
+  this->dragID = 0xffffffff;
+  this->dragValue = 0;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -107,7 +107,7 @@ ScreenElement::~ScreenElement()
 
 {
   // [vtable] *(undefined ***)this = vftable;
-  ((Widget *)((char *)this + 0x290))->~Widget();
+  ((Widget *)&this->widget)->~Widget();
                     // WARNING: Could not recover jumptable at 0x00555167. Too many branches
                     // WARNING: Treating indirect jump as call
   ((Node *)this)->~Node();
@@ -121,9 +121,9 @@ void ScreenElement::setActive(bool param_1)
 {
   undefined3 in_stack_00000005;
   
-  ((char *)this)[0x27c] = (ScreenElement)param_1;
+  this->active = (ScreenElement)param_1;
   (**(code **)(*(int *)this + 0xb4))(param_1);
-  **(undefined1 **)((char *)this + 0x288) = 1;
+  *(*(undefined1 **)&this->dirtyFlagPtr) = 1;
   return;
 }
 

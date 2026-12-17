@@ -3,9 +3,45 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include "ois/Widget.hpp"
 
 class ScreenElement {
 public:
+// M2 batch 5 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/ScreenElement.c
+// (12 definitions, 29 receiver-relative accesses -> 10 distinct offsets: 0x278..0x420 plus the vtable
+// calls +0xb4/+0x1b4 inside the Node sub-object), the ctor ScreenElement.c:90-108 (Node::Node :90,
+// ScreenInterface* :98, vftable :99, byte +0x27c :100, -1 +0x280 :101, dword zero +0x284 :102,
+// bool* +0x288 :103, embedded Widget at +0x290 :104, word zero +0x418 :105, -1 +0x41c :106, 0 +0x420
+// :107), the dtor (:115-138, Widget::~Widget at +0x290 :119/:134, operator_delete(this, 0x428) :123)
+// and Screen_* factories passing ScreenInterface*/Widget*/bool* to this ctor.
+//
+// sizeof(ScreenElement) == 0x428 (1064).  32-bit MSVC: pointers 4 bytes, Widget 0x188, Node 0x278.
+// Layout: cocos2d::Node base sub-object 0x000..0x278 (pad), own fields 0x278..0x28b (ScreenInterface*,
+// active byte, unused -1 int, enabled byte, three per-element flag bytes at +0x285..+0x287, dirty
+// bool*), embedded Widget 0x290..0x418 (0x188 bytes), then selected/onTop bytes +0x418/+0x419, drag
+// ints +0x41c/+0x420 and a 4-byte tail pad.  The +0x284..+0x287 flag bytes are set by the individual
+// UI_* factories in Screen_Custom.c (and UI_*.c) and read by ScreenInterface::onMouseMove; their names
+// here are descriptive only.
+// Evidence: .agent/screenelement_offsets.md; asserts in .agent/check_screenelement_layout.cpp.
+    char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): ctor :90 Node::Node, dtor :120/:135 Node::~Node; vtable slots +0xb4 (setActive :150) and +0x1b4 (containsPoint :172) are code calls, not fields
+    ScreenInterface * screenInterface;         // +0x278  owning ScreenInterface pointer: ctor stores param_1 (:98); ScreenInterface.c:1286 and every UI_* factory pass their ScreenInterface* here
+    undefined1 active;                         // +0x27c  active flag: ctor sets 1 (:100); setActive stores param_1 (:149); ScreenInterface.c:1348-1349 only selects/forwards clicks when non-zero
+    char pad_0x27d[3];                         // +0x27d  alignment filler before the int at +0x280
+    int field_0x280;                           // +0x280  ctor stores -1 (0xffffffff) (:101); never read or written again in this dump
+    undefined1 enabled;                        // +0x284  low byte of the ctor dword zero at +0x284 (:102); factories set it to 1 or to the inverted greyed flag (Screen_Custom.c:322, :1069, :1168; UI_Button.hpp calls it the enabled byte)
+    undefined1 field_0x285;                    // +0x285  second byte of the ctor dword zero at +0x284; read by ScreenInterface::onMouseMove (:1315): when non-zero and this+0x15c is set it sets the hover flag
+    undefined1 field_0x286;                    // +0x286  third byte of the ctor dword zero at +0x284; factories set it to 1 on most interactive elements (Screen_Custom.c:323, :1167, :1260; UI_Menu.c:55, UI_Sheet.c:123, UI_NavMap.c:85, ...); ScreenInterface.c:1290/:1308 call the hover-exit virtuals when set, :1339/:1349 call the hover-update virtual when set
+    undefined1 field_0x287;                    // +0x287  fourth byte of the ctor dword zero at +0x284; Screen_Custom.c:2527 sets it to 1 (UI_Checkbox factory); ScreenInterface.c:1348 selects the element when it and active (+0x27c) are both non-zero
+    bool * dirtyFlagPtr;                       // +0x288  pointer to the ScreenInterface dirty byte (param_3, +0x70 of the ScreenInterface): ctor stores param_3 (:103); setActive writes 1 through it (:151)
+    char pad_0x28c[4];                         // +0x28c  alignment filler before the embedded Widget at +0x290
+    Widget widget;                             // +0x290  embedded Widget description (0x188 bytes, +0x290..+0x418): ctor copy-constructs it from param_2 (:104 Widget::Widget(this+0x290, param_2)); dtor calls Widget::~Widget on it (:119, :134); UI_* classes read its width/height at +0x2a0/+0x2a4
+    undefined1 selected;                       // +0x418  low byte of the ctor word zero at +0x418 (:105); ScreenInterface sets it to 1 on the selected element (:1365) and clears it on deselect (:1299, :1360, :1380; UI_TextBox.c:469); UI_Checkbox factory tests it (Screen_Custom.c:2528)
+    undefined1 onTop;                          // +0x419  high byte of the ctor word zero at +0x418 (:105); Screen_Custom.c:278 sets it to 1 on the element that must render last; ScreenInterface.c:2221/:2232 visit elements with it set after the others
+    char pad_0x41a[2];                         // +0x41a  alignment filler before the drag ints
+    int dragID;                                // +0x41c  drag target id: ctor stores -1 (:106); canDrag returns dragID != -1 (:27) and getDragID returns it (:36)
+    int dragValue;                             // +0x420  drag value: ctor stores 0 (:107); getDragValue returns it (:68)
+    char pad_0x424[4];                         // +0x424  tail padding to sizeof(ScreenElement) == 0x428
+
     bool keyUp(KeyCode param_1);
     void mouseDown();
     bool canDrag();
@@ -21,3 +57,4 @@ public:
     ScreenElement() {}
 
 };
+static_assert(sizeof(ScreenElement) == 0x428, "sizeof(ScreenElement)");

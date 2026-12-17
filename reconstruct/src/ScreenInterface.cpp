@@ -24,61 +24,61 @@ ScreenInterface::~ScreenInterface()
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
   cleanupScreen();
-  if (*(int **)((char *)this + 0x120) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x120) + 0x138))(1,uVar2);
-    (*(Ref **)((char *)this + 0x120))->autorelease();
-    *(undefined4 *)((char *)this + 0x120) = 0;
+  if ((*(int **)&this->screenTexture) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->screenTexture) + 0x138))(1,uVar2);
+    ((*(Ref **)&this->screenTexture))->autorelease();
+    (*(undefined4 *)&this->screenTexture) = 0;
   }
-  if (*(int **)((char *)this + 0xe8) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0xe8) + 0x138))(1);
-    (*(Ref **)((char *)this + 0xe8))->autorelease();
-    *(undefined4 *)((char *)this + 0xe8) = 0;
+  if ((*(int **)&this->cursorSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->cursorSprite) + 0x138))(1);
+    ((*(Ref **)&this->cursorSprite))->autorelease();
+    (*(undefined4 *)&this->cursorSprite) = 0;
   }
-  if (*(int **)((char *)this + 0xf4) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0xf4) + 0x138))(1);
-    (*(Ref **)((char *)this + 0xf4))->autorelease();
-    *(undefined4 *)((char *)this + 0xf4) = 0;
+  if ((*(int **)&this->tooltipNode) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->tooltipNode) + 0x138))(1);
+    ((*(Ref **)&this->tooltipNode))->autorelease();
+    (*(undefined4 *)&this->tooltipNode) = 0;
   }
-  if (*(int **)((char *)this + 0x154) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x154) + 0x138))(1);
-    (*(Ref **)((char *)this + 0x154))->autorelease();
-    *(undefined4 *)((char *)this + 0x154) = 0;
+  if ((*(int **)&this->warningSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->warningSprite) + 0x138))(1);
+    ((*(Ref **)&this->warningSprite))->autorelease();
+    (*(undefined4 *)&this->warningSprite) = 0;
   }
-  if (*(int **)((char *)this + 0x158) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x158) + 0x138))(1);
-    (*(Ref **)((char *)this + 0x158))->autorelease();
-    *(undefined4 *)((char *)this + 0x158) = 0;
+  if ((*(int **)&this->hullCrackSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->hullCrackSprite) + 0x138))(1);
+    ((*(Ref **)&this->hullCrackSprite))->autorelease();
+    (*(undefined4 *)&this->hullCrackSprite) = 0;
   }
-  if (*(int **)((char *)this + 300) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 300) + 0x10))();
-    if (*(undefined4 **)((char *)this + 300) != (undefined4 *)0x0) {
-      (**(code **)**(undefined4 **)((char *)this + 300))(1);
+  if ((*(int **)&this->renderer) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->renderer) + 0x10))();
+    if ((*(undefined4 **)&this->renderer) != (undefined4 *)0x0) {
+      (**(code **)*(*(undefined4 **)&this->renderer))(1);
     }
-    *(undefined4 *)((char *)this + 300) = 0;
+    (*(undefined4 *)&this->renderer) = 0;
   }
-  if (*(int **)((char *)this + 0xec) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0xec) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0xec) = 0;
+  if ((*(int **)&this->tooltipLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->tooltipLabel) + 0x138))(1);
+    (*(undefined4 *)&this->tooltipLabel) = 0;
   }
-  if (*(int **)((char *)this + 0xf0) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0xf0) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0xf0) = 0;
+  if ((*(int **)&this->tooltipBackground) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->tooltipBackground) + 0x138))(1);
+    (*(undefined4 *)&this->tooltipBackground) = 0;
   }
-  if (*(int **)((char *)this + 0xf4) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0xf4) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0xf4) = 0;
+  if ((*(int **)&this->tooltipNode) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->tooltipNode) + 0x138))(1);
+    (*(undefined4 *)&this->tooltipNode) = 0;
   }
-  if (*(int **)((char *)this + 0x28) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x28) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x28) = 0;
+  if ((*(int **)&this->timeCompressionLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->timeCompressionLabel) + 0x138))(1);
+    (*(undefined4 *)&this->timeCompressionLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x2c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x2c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x2c) = 0;
+  if ((*(int **)&this->timeCompressionSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->timeCompressionSprite) + 0x138))(1);
+    (*(undefined4 *)&this->timeCompressionSprite) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 400);
+  pvVar1 = this->elementsBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x198) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)&this->elementsCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -86,13 +86,13 @@ ScreenInterface::~ScreenInterface()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_00555ecb;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 400) = 0;
-    *(undefined4 *)((char *)this + 0x194) = 0;
-    *(undefined4 *)((char *)this + 0x198) = 0;
+    (*(undefined4 *)&this->elementsBegin) = 0;
+    (*(undefined4 *)&this->elementsEnd) = 0;
+    (*(undefined4 *)&this->elementsCap) = 0;
   }
-  uVar2 = *(uint *)((char *)this + 0x144);
+  uVar2 = (*(uint *)((char *)&this->consoleText + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x130);
+    pvVar1 = (*(void **)&this->consoleText);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -102,12 +102,12 @@ ScreenInterface::~ScreenInterface()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x140) = 0;
-  *(undefined4 *)((char *)this + 0x144) = 0xf;
-  ((char *)this)[0x130] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x110);
+  (*(undefined4 *)((char *)&this->consoleText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->consoleText + 0x14)) = 0xf;
+  (*(char *)&this->consoleText) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->tooltipText + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0xfc);
+    pvVar1 = (*(void **)&this->tooltipText);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -117,12 +117,12 @@ ScreenInterface::~ScreenInterface()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x10c) = 0;
-  *(undefined4 *)((char *)this + 0x110) = 0xf;
-  ((char *)this)[0xfc] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0xe4);
+  (*(undefined4 *)((char *)&this->tooltipText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->tooltipText + 0x14)) = 0xf;
+  (*(char *)&this->tooltipText) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->cursorCurrentName + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0xd0);
+    pvVar1 = (*(void **)&this->cursorCurrentName);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -132,12 +132,12 @@ ScreenInterface::~ScreenInterface()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0xe0) = 0;
-  *(undefined4 *)((char *)this + 0xe4) = 0xf;
-  ((char *)this)[0xd0] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0xcc);
+  (*(undefined4 *)((char *)&this->cursorCurrentName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->cursorCurrentName + 0x14)) = 0xf;
+  (*(char *)&this->cursorCurrentName) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->cursorDefaultName + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0xb8);
+    pvVar1 = (*(void **)&this->cursorDefaultName);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -147,12 +147,12 @@ ScreenInterface::~ScreenInterface()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 200) = 0;
-  *(undefined4 *)((char *)this + 0xcc) = 0xf;
-  ((char *)this)[0xb8] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0xb4);
+  (*(undefined4 *)((char *)&this->cursorDefaultName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->cursorDefaultName + 0x14)) = 0xf;
+  (*(char *)&this->cursorDefaultName) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->cursorOverrideName + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0xa0);
+    pvVar1 = (*(void **)&this->cursorOverrideName);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -162,13 +162,13 @@ ScreenInterface::~ScreenInterface()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0xb0) = 0;
-  *(undefined4 *)((char *)this + 0xb4) = 0xf;
-  ((char *)this)[0xa0] = (byte)0x0;
-  ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0x94));
-  uVar2 = *(uint *)((char *)this + 0x88);
+  (*(undefined4 *)((char *)&this->cursorOverrideName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->cursorOverrideName + 0x14)) = 0xf;
+  (*(char *)&this->cursorOverrideName) = (byte)0x0;
+  ghidra::lib::vector___Tidy((ghidra::vector *)&this->cursorRegionsBegin);
+  uVar2 = (*(uint *)((char *)&this->dragOverlayName + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x74);
+    pvVar1 = (*(void **)&this->dragOverlayName);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -178,12 +178,12 @@ ScreenInterface::~ScreenInterface()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x84) = 0;
-  *(undefined4 *)((char *)this + 0x88) = 0xf;
-  ((char *)this)[0x74] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x44);
+  (*(undefined4 *)((char *)&this->dragOverlayName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->dragOverlayName + 0x14)) = 0xf;
+  (*(char *)&this->dragOverlayName) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->screenName + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x30);
+    pvVar1 = (*(void **)&this->screenName);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -193,12 +193,12 @@ ScreenInterface::~ScreenInterface()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0xf;
-  ((char *)this)[0x30] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x18);
+  (*(undefined4 *)((char *)&this->screenName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->screenName + 0x14)) = 0xf;
+  (*(char *)&this->screenName) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->emergencyText + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 4);
+    pvVar1 = (*(void **)&this->emergencyText);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -212,9 +212,9 @@ LAB_00555ecb:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x14) = 0;
-  *(undefined4 *)((char *)this + 0x18) = 0xf;
-  ((char *)this)[4] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->emergencyText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->emergencyText + 0x14)) = 0xf;
+  (*(char *)&this->emergencyText) = (byte)0x0;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -254,18 +254,18 @@ void ScreenInterface::setToolTip(std::string hg_pdb_p0, Color3B hg_pdb_p1)
                     ((char *)pbVar2,in_stack_00000014,
                      // [cookie] (char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
   if (!bVar1) {
-    ((char *)this)[0x114] = (byte)0x1;
-    if ((std::string *)((char *)this + 0xfc) != (std::string *)&param_2) {
+    this->tooltipPending = (byte)0x1;
+    if ((std::string *)&this->tooltipText != (std::string *)&param_2) {
       pbVar2 = (std::string *)&param_2;
       if (0xf < uVar4) {
         pbVar2 = pbVar5;
       }
-      ghidra::str::assign((std::string *)((char *)this + 0xfc),(char *)pbVar2,in_stack_00000014);
+      ghidra::str::assign((std::string *)&this->tooltipText,(char *)pbVar2,in_stack_00000014);
       uVar4 = in_stack_00000018;
       pbVar5 = param_2;
     }
-    *(undefined2 *)((char *)this + 0xf8) = uStack0000001c;
-    ((char *)this)[0xfa] = SStack0000001e;
+    (*(undefined2 *)&this->tooltipColor) = uStack0000001c;
+    (*(byte *)((char *)&this->tooltipColor + 0x2)) = SStack0000001e;
   }
   if (0xf < uVar4) {
     pnVar3 = (nothrow_t *)(uVar4 + 1);
@@ -294,11 +294,11 @@ void ScreenInterface::clearToolTip()
   ScreenInterface *pSVar2;
   uint unaff_retaddr;
   
-  pSVar2 = this + 0xfc;
+  pSVar2 = (ScreenInterface *)((char *)&this->tooltipText);
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,unaff_ESI,unaff_retaddr);
   if (!bVar1) {
-    *(undefined4 *)((char *)this + 0x10c) = 0;
-    if (0xf < *(uint *)((char *)this + 0x110)) {
+    (*(undefined4 *)((char *)&this->tooltipText + 0x10)) = 0;
+    if (0xf < (*(uint *)((char *)&this->tooltipText + 0x14))) {
       pSVar2 = *(ScreenInterface **)pSVar2;
     }
     *pSVar2 = (byte)0x0;
@@ -316,35 +316,35 @@ void ScreenInterface::cleanupScreen()
   int iVar2;
   uint uVar3;
   
-  if (*(Ref **)((char *)this + 0xf0) != (Ref *)0x0) {
-    cocos2d::Ref::autorelease(*(Ref **)((char *)this + 0xf0));
-    *(undefined4 *)((char *)this + 0xf0) = 0;
+  if ((*(Ref **)&this->tooltipBackground) != (Ref *)0x0) {
+    cocos2d::Ref::autorelease((*(Ref **)&this->tooltipBackground));
+    (*(undefined4 *)&this->tooltipBackground) = 0;
   }
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 400);
-  if (*(int *)((char *)this + 0x194) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->elementsBegin);
+  if ((*(int *)&this->elementsEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x290))();
-        cocos2d::Ref::autorelease(*(Ref **)(*(int *)((char *)this + 400) + uVar3 * 4));
-        (**(code **)(**(int **)(*(int *)((char *)this + 400) + uVar3 * 4) + 0x19c))();
-        piVar1 = *(int **)(*(int *)((char *)this + 400) + uVar3 * 4);
+        cocos2d::Ref::autorelease(*(Ref **)((*(int *)&this->elementsBegin) + uVar3 * 4));
+        (**(code **)(**(int **)((*(int *)&this->elementsBegin) + uVar3 * 4) + 0x19c))();
+        piVar1 = *(int **)((*(int *)&this->elementsBegin) + uVar3 * 4);
         if (piVar1 != (int *)0x0) {
           (**(code **)(*piVar1 + 0x138))(1);
-          *(undefined4 *)(*(int *)((char *)this + 400) + uVar3 * 4) = 0;
+          *(undefined4 *)((*(int *)&this->elementsBegin) + uVar3 * 4) = 0;
         }
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 400);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x194) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->elementsBegin);
+    } while (uVar3 < (uint)((*(int *)&this->elementsEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x194) = iVar2;
-  this_00 = *(TopBar **)((char *)this + 0x17c);
+  (*(int *)&this->elementsEnd) = iVar2;
+  this_00 = this->topBar;
   if (this_00 != (TopBar *)0x0) {
     (this_00)->~TopBar();
     operator_delete(this_00,(nothrow_t *)0x88);
-    *(undefined4 *)((char *)this + 0x17c) = 0;
+    (*(undefined4 *)&this->topBar) = 0;
   }
   return;
 }
@@ -377,19 +377,19 @@ void ScreenInterface::setMouseCursor(std::string * param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  pbVar5 = (std::string *)((char *)this + 0xd0);
+  pbVar5 = (std::string *)&this->cursorCurrentName;
   // [seh] local_8 = 0;
   pbVar2 = pbVar5;
-  if (0xf < *(uint *)((char *)this + 0xe4)) {
+  if (0xf < (*(uint *)((char *)&this->cursorCurrentName + 0x14))) {
     pbVar2 = *(std::string **)pbVar5;
   }
-  bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar2,*(uint *)((char *)this + 0xe0),local_14,unaff_EDI);
+  bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar2,(*(uint *)((char *)&this->cursorCurrentName + 0x10)),local_14,unaff_EDI);
   if (!bVar1) {
-    if (*(Ref **)((char *)this + 0xe8) != (Ref *)0x0) {
-      cocos2d::Ref::autorelease(*(Ref **)((char *)this + 0xe8));
-      if (*(int **)((char *)this + 0xe8) != (int *)0x0) {
-        (**(code **)(**(int **)((char *)this + 0xe8) + 0x138))(1);
-        *(undefined4 *)((char *)this + 0xe8) = 0;
+    if ((*(Ref **)&this->cursorSprite) != (Ref *)0x0) {
+      cocos2d::Ref::autorelease((*(Ref **)&this->cursorSprite));
+      if ((*(int **)&this->cursorSprite) != (int *)0x0) {
+        (**(code **)(*(*(int **)&this->cursorSprite) + 0x138))(1);
+        (*(undefined4 *)&this->cursorSprite) = 0;
       }
     }
     pbVar2 = (std::string *)&param_2;
@@ -400,7 +400,7 @@ void ScreenInterface::setMouseCursor(std::string * param_2)
     // [seh] local_8._0_1_ = 1;
     pSVar3 = cocos2d::Sprite::create(pbVar2);
     // [seh] local_8._0_1_ = 0;
-    *(Sprite **)((char *)this + 0xe8) = pSVar3;
+    this->cursorSprite = pSVar3;
     if (0xf < local_18) {
       pnVar6 = (nothrow_t *)(local_18 + 1);
       pvVar4 = local_2c[0];
@@ -417,11 +417,11 @@ void ScreenInterface::setMouseCursor(std::string * param_2)
     local_34 = 0;
     local_30 = 0x3f800000;
     // [seh] local_8._0_1_ = 2;
-    (**(code **)(**(int **)((char *)this + 0xe8) + 0xa0))(&local_34);
+    (**(code **)(*(*(int **)&this->cursorSprite) + 0xa0))(&local_34);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (**(code **)(**(int **)((char *)this + 0xe8) + 0x2c))(&DAT_bf800000);
-    (**(code **)(**(int **)((char *)this + 0xe8) + 0x4c))((char *)this + 0x168);
-    cocos2d::Ref::retain(*(Ref **)((char *)this + 0xe8));
+    (**(code **)(*(*(int **)&this->cursorSprite) + 0x2c))(&DAT_bf800000);
+    (**(code **)(*(*(int **)&this->cursorSprite) + 0x4c))((char *)&this->mouseX);
+    cocos2d::Ref::retain((*(Ref **)&this->cursorSprite));
     if (pbVar5 != (std::string *)&param_2) {
       pbVar2 = (std::string *)&param_2;
       if (0xf < in_stack_00000018) {
@@ -474,11 +474,11 @@ void ScreenInterface::setMouseOverlay(void * param_2)
   // [cookie] pcVar2 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (*(Ref **)((char *)this + 0x118) != (Ref *)0x0) {
-    cocos2d::Ref::autorelease(*(Ref **)((char *)this + 0x118));
-    if (*(int **)((char *)this + 0x118) != (int *)0x0) {
-      (**(code **)(**(int **)((char *)this + 0x118) + 0x138))(1);
-      *(undefined4 *)((char *)this + 0x118) = 0;
+  if ((*(Ref **)&this->mouseOverlaySprite) != (Ref *)0x0) {
+    cocos2d::Ref::autorelease((*(Ref **)&this->mouseOverlaySprite));
+    if ((*(int **)&this->mouseOverlaySprite) != (int *)0x0) {
+      (**(code **)(*(*(int **)&this->mouseOverlaySprite) + 0x138))(1);
+      (*(undefined4 *)&this->mouseOverlaySprite) = 0;
     }
   }
   uVar5 = in_stack_00000018;
@@ -486,15 +486,15 @@ void ScreenInterface::setMouseOverlay(void * param_2)
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
   if (!bVar1) {
     pSVar3 = cocos2d::Sprite::create((std::string *)&param_2);
-    *(Sprite **)((char *)this + 0x118) = pSVar3;
+    this->mouseOverlaySprite = pSVar3;
     local_18 = 0;
     local_14 = 0x3f800000;
     // [seh] local_8._0_1_ = 1;
     (**(code **)(*(int *)pSVar3 + 0xa0))(&local_18);
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
-    (**(code **)(**(int **)((char *)this + 0x118) + 0x2c))(&DAT_bf800000);
-    (**(code **)(**(int **)((char *)this + 0x118) + 0x4c))((char *)this + 0x168);
-    cocos2d::Ref::retain(*(Ref **)((char *)this + 0x118));
+    (**(code **)(*(*(int **)&this->mouseOverlaySprite) + 0x2c))(&DAT_bf800000);
+    (**(code **)(*(*(int **)&this->mouseOverlaySprite) + 0x4c))((char *)&this->mouseX);
+    cocos2d::Ref::retain((*(Ref **)&this->mouseOverlaySprite));
     uVar5 = in_stack_00000018;
     pvVar6 = param_2;
   }
@@ -537,29 +537,29 @@ void ScreenInterface::updateMouseCursor()
   // [seh] puStack_c = &DAT_005c3eb9;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  pSVar2 = this + 0xa0;
+  pSVar2 = (ScreenInterface *)((char *)&this->cursorOverrideName);
   // [seh] local_8 = 0;
   uStack_30 = 0x55643e;
   // [cookie] bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI)
   ;
   if (bVar1) {
-    iVar4 = *(int *)((char *)this + 0x94);
+    iVar4 = (*(int *)&this->cursorRegionsBegin);
     local_14 = 0;
-    iVar3 = *(int *)((char *)this + 0x98) - iVar4 >> 0x1f;
-    if ((*(int *)((char *)this + 0x98) - iVar4) / 0x28 + iVar3 != iVar3) {
+    iVar3 = (*(int *)&this->cursorRegionsEnd) - iVar4 >> 0x1f;
+    if (((*(int *)&this->cursorRegionsEnd) - iVar4) / 0x28 + iVar3 != iVar3) {
       iVar3 = 0;
       do {
         bVar1 = cocos2d::Rect::containsPoint((Rect *)(iVar3 + iVar4),(Vec2 *)&stack0x00000004);
         if (bVar1) {
-          pSVar2 = (ScreenInterface *)(*(int *)((char *)this + 0x94) + local_14 * 0x28 + 0x10);
+          pSVar2 = (ScreenInterface *)((*(int *)&this->cursorRegionsBegin) + local_14 * 0x28 + 0x10);
           goto LAB_005564bc;
         }
-        iVar4 = *(int *)((char *)this + 0x94);
+        iVar4 = (*(int *)&this->cursorRegionsBegin);
         iVar3 = iVar3 + 0x28;
         local_14 = local_14 + 1;
-      } while (local_14 < (uint)((*(int *)((char *)this + 0x98) - iVar4) / 0x28));
+      } while (local_14 < (uint)(((*(int *)&this->cursorRegionsEnd) - iVar4) / 0x28));
     }
-    pSVar2 = this + 0xb8;
+    pSVar2 = (ScreenInterface *)((char *)&this->cursorDefaultName);
   }
 LAB_005564bc:
   ghidra::str::ctor(abStack_3c,(std::string *)pSVar2);
@@ -581,8 +581,8 @@ void ScreenInterface::onMouseMove(float param_2, float param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  *(float *)((char *)this + 0x168) = (float)*(int *)((char *)this + 0x68) * param_2;
-  *(float *)((char *)this + 0x16c) = (float)*(int *)((char *)this + 0x6c) * param_3;
+  this->mouseX = (float)this->screenWidth * param_2;
+  this->mouseY = (float)this->screenHeight * param_3;
   updateMousePosition(this,false,false);
   // [seh] ExceptionList = local_10;
   return;
@@ -601,10 +601,10 @@ void ScreenInterface::onMouseUp(float param_2, float param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  *(float *)((char *)this + 0x168) = (float)*(int *)((char *)this + 0x68) * param_2;
-  *(float *)((char *)this + 0x16c) = (float)*(int *)((char *)this + 0x6c) * param_3;
+  this->mouseX = (float)this->screenWidth * param_2;
+  this->mouseY = (float)this->screenHeight * param_3;
   updateMousePosition(this,true,true);
-  ((char *)this)[0x15c] = (byte)0x0;
+  this->mouseIsDown = (byte)0x0;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -635,24 +635,24 @@ void ScreenInterface::onMouseDown(float param_2, float param_3)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  piVar1 = *(int **)((char *)this + 0x160);
-  *(float *)((char *)this + 0x168) = (float)*(int *)((char *)this + 0x68) * param_2;
-  *(float *)((char *)this + 0x16c) = (float)*(int *)((char *)this + 0x6c) * param_3;
+  piVar1 = (*(int **)&this->hoveredElement);
+  this->mouseX = (float)this->screenWidth * param_2;
+  this->mouseY = (float)this->screenHeight * param_3;
   if ((piVar1 != (int *)0x0) && (piVar1[0x107] != -1)) {
-    *(undefined4 *)((char *)this + 0x58) = *(undefined4 *)((char *)this + 0x168);
-    *(undefined4 *)((char *)this + 0x5c) = *(undefined4 *)((char *)this + 0x16c);
+    (*(undefined4 *)&this->dragStartX) = (*(undefined4 *)&this->mouseX);
+    (*(undefined4 *)&this->dragStartY) = (*(undefined4 *)&this->mouseY);
     // [seh] local_8 = 1;
     (**(code **)(*piVar1 + 0x5c))();
-    (**(code **)(**(int **)((char *)this + 0x160) + 0x5c))();
+    (**(code **)(*(*(int **)&this->hoveredElement) + 0x5c))();
     ppvStack_58 = (void **)0x5566ef;
-    iVar2 = (**(code **)(**(int **)((char *)this + 0x160) + 0x2dc))();
-    *(int *)((char *)this + 0x90) = iVar2;
+    iVar2 = (**(code **)(*(*(int **)&this->hoveredElement) + 0x2dc))();
+    this->dragTarget = iVar2;
     if (iVar2 != -1) {
       ppvStack_58 = local_2c;
-      *(undefined4 *)((char *)this + 0x8c) = *(undefined4 *)(*(int *)((char *)this + 0x160) + 0x41c);
+      this->dragID = *(undefined4 *)((*(int *)&this->hoveredElement) + 0x41c);
       uStack_5c = 0x55673a;
-      pbVar3 = (std::string *)(**(code **)(**(int **)((char *)this + 0x160) + 0x2d8))();
-      ghidra::lib::basic_string__operator_x3d((std::string *)((char *)this + 0x74),pbVar3);
+      pbVar3 = (std::string *)(**(code **)(*(*(int **)&this->hoveredElement) + 0x2d8))();
+      ghidra::lib::basic_string__operator_x3d((std::string *)&this->dragOverlayName,pbVar3);
       if (0xf < local_18) {
         pnVar5 = (nothrow_t *)(local_18 + 1);
         pvVar4 = local_2c[0];
@@ -667,14 +667,14 @@ void ScreenInterface::onMouseDown(float param_2, float param_3)
         ppvStack_58 = (void **)0x556778;
         operator_delete(pvVar4,pnVar5);
       }
-      ghidra::str::ctor(abStack_64,(std::string *)((char *)this + 0x74));
+      ghidra::str::ctor(abStack_64,(std::string *)&this->dragOverlayName);
       setMouseOverlay(this);
     }
     // [seh] local_8 = local_8 & 0xffffff00;
   }
   ppvStack_58 = (void **)0x55679c;
   updateMousePosition(this,true,false);
-  ((char *)this)[0x15c] = (byte)0x1;
+  this->mouseIsDown = (byte)0x1;
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;
@@ -724,8 +724,8 @@ void ScreenInterface::updateMousePosition(bool param_1, bool param_2)
   // [cookie] pVVar5 = (Vec2 *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_18 = CONCAT31((int3)((uint)ExceptionList >> 8),param_2);
-  if ((*(int *)((char *)this + 0x17c) != 0) && (((char *)this)[0x51] != (byte)0x0)) {
-    piVar9 = *(int **)(*(int *)((char *)this + 0x17c) + 0x2c);
+  if (((*(int *)&this->topBar) != 0) && (this->layoutShiftFlag != (byte)0x0)) {
+    piVar9 = *(int **)((*(int *)&this->topBar) + 0x2c);
     if (piVar9 == (int *)0x0) {
       cocos2d::Size::Size((Size *)&local_24,0.0,0.0);
     }
@@ -734,10 +734,10 @@ void ScreenInterface::updateMousePosition(bool param_1, bool param_2)
       cocos2d::Size::Size((Size *)&local_24,pSVar6);
     }
     iVar7 = (int)local_20;
-    local_20 = (float)(uint)(*(float *)((char *)this + 0x16c) <= (float)iVar7);
-    *(bool *)(*(int *)((char *)this + 0x17c) + 0x84) = *(float *)((char *)this + 0x16c) <= (float)iVar7;
-    iVar18 = (int)*(float *)((char *)this + 0x168);
-    iVar7 = *(int *)((char *)this + 0x17c);
+    local_20 = (float)(uint)(this->mouseY <= (float)iVar7);
+    *(bool *)((*(int *)&this->topBar) + 0x84) = this->mouseY <= (float)iVar7;
+    iVar18 = (int)this->mouseX;
+    iVar7 = (*(int *)&this->topBar);
     if (*(int *)(iVar7 + 0x54) + -0xb < iVar18) {
       iVar18 = -2;
 LAB_005569ed:
@@ -788,7 +788,7 @@ LAB_005568e8:
       if (*(int *)(iVar7 + 0x80) == -1) goto LAB_005569ed;
       *(undefined4 *)(iVar7 + 0x80) = 0xffffffff;
 LAB_0055690b:
-      (*(TopBar **)((char *)this + 0x17c))->render();
+      (this->topBar)->render();
     }
 LAB_00556916:
     if (((char)local_18 != '\0') && (local_20._0_1_ != '\0')) {
@@ -830,7 +830,7 @@ LAB_00556916:
         return;
       }
       if (iVar18 == -1) {
-        iVar7 = *(int *)(*(int *)((char *)this + 0x17c) + 0x60);
+        iVar7 = *(int *)((*(int *)&this->topBar) + 0x60);
         if (iVar7 != 0) {
           if ((*(char *)(iVar7 + 0x3a4) == '\0') && (*(char *)(iVar7 + 0x3a5) == '\0')) {
             pPVar8 = ghidra::any_singleton();
@@ -880,7 +880,7 @@ LAB_00556d82:
           }
         }
       }
-      else if ((iVar18 == -2) && (iVar7 = *(int *)(*(int *)((char *)this + 0x17c) + 0x60), iVar7 != 0)) {
+      else if ((iVar18 == -2) && (iVar7 = *(int *)((*(int *)&this->topBar) + 0x60), iVar7 != 0)) {
         if ((*(char *)(iVar7 + 0x3a4) == '\0') && (*(char *)(iVar7 + 0x3a5) == '\0')) {
           pPVar8 = ghidra::any_singleton();
           if (*(int *)(pPVar8 + 0x350) != 0) {
@@ -932,23 +932,23 @@ LAB_00556d82:
   }
 LAB_00556daf:
   pSVar12 = getElementAtPosition(this);
-  pSVar15 = *(ScreenElement **)((char *)this + 0x160);
+  pSVar15 = this->hoveredElement;
   if (pSVar12 == (ScreenElement *)0x0) {
     if (pSVar15 != (ScreenElement *)0x0) {
       (**(code **)(*(int *)pSVar15 + 0x298))();
-      if (*(char *)((int)*(int **)((char *)this + 0x160) + 0x286) != '\0') {
-        (**(code **)(**(int **)((char *)this + 0x160) + 0x2b4))();
-        (**(code **)(**(int **)((char *)this + 0x160) + 0x2ac))();
+      if (*(char *)((int)(*(int **)&this->hoveredElement) + 0x286) != '\0') {
+        (**(code **)(*(*(int **)&this->hoveredElement) + 0x2b4))();
+        (**(code **)(*(*(int **)&this->hoveredElement) + 0x2ac))();
       }
     }
     cVar4 = (char)local_18;
     if (cVar4 == '\0') goto LAB_00557207;
-    if (*(int *)((char *)this + 0x164) != 0) {
+    if ((*(int *)&this->selectedElement) != 0) {
       debugPrint("DETAIL","De-select an element in this screen.");
-      *(undefined1 *)(*(int *)((char *)this + 0x164) + 0x418) = 0;
-      (**(code **)(**(int **)((char *)this + 0x164) + 0x2c0))();
-      (**(code **)(**(int **)((char *)this + 0x164) + 0x294))();
-      *(undefined4 *)((char *)this + 0x164) = 0;
+      *(undefined1 *)((*(int *)&this->selectedElement) + 0x418) = 0;
+      (**(code **)(*(*(int **)&this->selectedElement) + 0x2c0))();
+      (**(code **)(*(*(int **)&this->selectedElement) + 0x294))();
+      (*(undefined4 *)&this->selectedElement) = 0;
       goto LAB_005571b0;
     }
   }
@@ -956,17 +956,17 @@ LAB_00556daf:
     if ((pSVar12 != pSVar15) && (pSVar15 != (ScreenElement *)0x0)) {
       if (pSVar15[0x286] != (byte)0x0) {
         (**(code **)(*(int *)pSVar15 + 0x2b4))();
-        (**(code **)(**(int **)((char *)this + 0x160) + 0x2ac))();
-        pSVar15 = *(ScreenElement **)((char *)this + 0x160);
+        (**(code **)(*(*(int **)&this->hoveredElement) + 0x2ac))();
+        pSVar15 = this->hoveredElement;
       }
       (**(code **)(*(int *)pSVar15 + 0x298))();
     }
     if ((pSVar12[0x285] != (byte)0x0) &&
-       (local_18 = local_18 & 0xff, ((char *)this)[0x15c] != (byte)0x0)) {
+       (local_18 = local_18 & 0xff, this->mouseIsDown != (byte)0x0)) {
       local_18 = 1;
     }
-    local_24 = *(float *)((char *)this + 0x168);
-    fVar16 = *(float *)((char *)this + 0x16c);
+    local_24 = this->mouseX;
+    fVar16 = this->mouseY;
     // [seh] local_8 = 0;
     local_20 = fVar16;
     local_14 = local_24;
@@ -976,13 +976,13 @@ LAB_00556daf:
     iVar7 = (**(code **)(*(int *)pSVar12 + 0x5c))();
     local_20 = (float)*(int *)(pSVar12 + 0x2a4) + (fVar16 - *(float *)(iVar7 + 4));
     local_1c = local_20;
-    if (((char *)this)[0x15c] != (byte)0x0) {
+    if (this->mouseIsDown != (byte)0x0) {
       (**(code **)(*(int *)pSVar12 + 0x2a4))();
     }
     fVar16 = local_14;
     (**(code **)(*(int *)pSVar12 + 0x2b0))();
-    if ((*(int **)((char *)this + 0x188) == (int *)0x0) ||
-       (cVar4 = (**(code **)(**(int **)((char *)this + 0x188) + 0x10))(), cVar4 != '\0')) {
+    if (((*(int **)&this->selectedModule) == (int *)0x0) ||
+       (cVar4 = (**(code **)(*(*(int **)&this->selectedModule) + 0x10))(), cVar4 != '\0')) {
       if ((char)local_18 == '\0') {
         if (param_1) {
           if (pSVar12[0x286] != (byte)0x0) {
@@ -993,11 +993,11 @@ LAB_00556daf:
       }
       else {
         bVar3 = false;
-        if ((*(int *)((char *)this + 0x8c) == -1) || (fastDistance(pVVar5,unaff_EDI), fVar16 <= 4.0)) {
+        if ((this->dragID == -1) || (fastDistance(pVVar5,unaff_EDI), fVar16 <= 4.0)) {
           if ((pSVar12[0x287] == (byte)0x0) || (pSVar12[0x27c] == (byte)0x0)) {
             if ((pSVar12[0x286] == (byte)0x0) || (pSVar12[0x27c] == (byte)0x0)) {
               uStack_44 = 0x557047;
-              (**(code **)(**(int **)((char *)this + 300) + 0x2c))();
+              (**(code **)(*(*(int **)&this->renderer) + 0x2c))();
             }
             else {
               (**(code **)(*(int *)pSVar12 + 0x2a8))();
@@ -1005,31 +1005,31 @@ LAB_00556daf:
           }
           else {
             debugPrint("DETAIL","Selected UI element");
-            if (*(int *)((char *)this + 0x164) != 0) {
-              *(undefined1 *)(*(int *)((char *)this + 0x164) + 0x418) = 0;
-              (**(code **)(**(int **)((char *)this + 0x164) + 0x2c0))();
-              (**(code **)(**(int **)((char *)this + 0x164) + 0x294))();
+            if ((*(int *)&this->selectedElement) != 0) {
+              *(undefined1 *)((*(int *)&this->selectedElement) + 0x418) = 0;
+              (**(code **)(*(*(int **)&this->selectedElement) + 0x2c0))();
+              (**(code **)(*(*(int **)&this->selectedElement) + 0x294))();
             }
-            *(ScreenElement **)((char *)this + 0x164) = pSVar12;
+            this->selectedElement = pSVar12;
             pSVar12[0x418] = (byte)0x1;
-            (**(code **)(**(int **)((char *)this + 0x164) + 700))();
-            (**(code **)(**(int **)((char *)this + 0x164) + 0x294))();
+            (**(code **)(*(*(int **)&this->selectedElement) + 700))();
+            (**(code **)(*(*(int **)&this->selectedElement) + 0x294))();
             bVar3 = true;
           }
         }
         else {
-          uStack_44 = *(undefined4 *)((char *)this + 0x8c);
+          uStack_44 = this->dragID;
           uStack_4c = CONCAT44(0x556f63,(undefined4)uStack_4c);
           (**(code **)(*(int *)pSVar12 + 0x2e4))();
         }
         uStack_4c = 0;
         (**(code **)(*(int *)pSVar12 + 0x298))();
-        if ((!bVar3) && (*(int *)((char *)this + 0x164) != 0)) {
+        if ((!bVar3) && ((*(int *)&this->selectedElement) != 0)) {
           debugPrint("DETAIL","De-select an element in this screen.");
-          *(undefined1 *)(*(int *)((char *)this + 0x164) + 0x418) = 0;
-          (**(code **)(**(int **)((char *)this + 0x164) + 0x2c0))();
-          (**(code **)(**(int **)((char *)this + 0x164) + 0x294))();
-          *(undefined4 *)((char *)this + 0x164) = 0;
+          *(undefined1 *)((*(int *)&this->selectedElement) + 0x418) = 0;
+          (**(code **)(*(*(int **)&this->selectedElement) + 0x2c0))();
+          (**(code **)(*(*(int **)&this->selectedElement) + 0x294))();
+          (*(undefined4 *)&this->selectedElement) = 0;
           // [seh] local_8 = 0xffffffff;
           goto LAB_005571b0;
         }
@@ -1040,16 +1040,16 @@ LAB_005571b0:
     cVar4 = (char)local_18;
   }
   if (cVar4 != '\0') {
-    ghidra::str::assign((std::string *)((char *)this + 0x74),"",0);
+    ghidra::str::assign((std::string *)&this->dragOverlayName,"",0);
     uStack_4c = uStack_4c & 0xffffffffffffff00;
     ghidra::str::assign((std::string *)&uStack_4c,"",0);
     setMouseOverlay(this);
-    *(undefined4 *)((char *)this + 0x8c) = 0xffffffff;
-    *(undefined4 *)((char *)this + 0x90) = 0xffffffff;
-    ((char *)this)[0x70] = (byte)0x1;
+    this->dragID = 0xffffffff;
+    this->dragTarget = 0xffffffff;
+    this->needsRedraw = (byte)0x1;
   }
 LAB_00557207:
-  *(ScreenElement **)((char *)this + 0x160) = pSVar12;
+  this->hoveredElement = pSVar12;
   updateMouseCursor(this);
   // [seh] ExceptionList = local_10;
   return;
@@ -1076,19 +1076,19 @@ ScreenElement * ScreenInterface::getElementAtPosition(undefined4 param_2, undefi
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uVar5 = 0;
-  iVar4 = *(int *)((char *)this + 400);
-  if (*(int *)((char *)this + 0x194) - iVar4 >> 2 != 0) {
+  iVar4 = (*(int *)&this->elementsBegin);
+  if ((*(int *)&this->elementsEnd) - iVar4 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar4 + uVar5 * 4);
       if (((((char)piVar1[0xa1] != '\0') || (*(char *)((int)piVar1 + 0x287) != '\0')) &&
           ((char)piVar1[0x9f] != '\0')) &&
          (cVar2 = (**(code **)(*piVar1 + 0x2e8))(param_2,param_3,uVar3), cVar2 != '\0')) {
         // [seh] ExceptionList = local_10;
-        return *(ScreenElement **)(*(int *)((char *)this + 400) + uVar5 * 4);
+        return *(ScreenElement **)((*(int *)&this->elementsBegin) + uVar5 * 4);
       }
       uVar5 = uVar5 + 1;
-      iVar4 = *(int *)((char *)this + 400);
-    } while (uVar5 < (uint)(*(int *)((char *)this + 0x194) - iVar4 >> 2));
+      iVar4 = (*(int *)&this->elementsBegin);
+    } while (uVar5 < (uint)((*(int *)&this->elementsEnd) - iVar4 >> 2));
   }
   // [seh] ExceptionList = local_10;
   return (ScreenElement *)0x0;
@@ -1181,12 +1181,12 @@ void ScreenInterface::update(float param_1, bool param_2)
      (puVar3 = &stack0xfffffffc, *(int *)(*(int *)(g_gameData + 0xd0) + 0x40) == 0))
   goto LAB_00558eba;
   puVar3 = &stack0xfffffffc;
-  if (*(TopBar **)((char *)this_ + 0x17c) != (TopBar *)0x0) {
-    (*(TopBar **)((char *)this_ + 0x17c))->runLogic((float)pbVar6);
+  if (this_->topBar != (TopBar *)0x0) {
+    (this_->topBar)->runLogic((float)pbVar6);
     puVar3 = puStack_20;
   }
   // [seh] puStack_20 = puVar3;
-  local_80 = *(int *)((char *)this_ + 0x184);
+  local_80 = this_->moduleSlot;
   if (local_80 != 0) {
     iVar14 = 0;
     piVar16 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
@@ -1211,52 +1211,52 @@ void ScreenInterface::update(float param_1, bool param_2)
         this_ = local_8c;
       } while (pCVar21 != local_7c);
     }
-    if ((*(int *)((char *)this_ + 0x188) == 0) || (*(int *)((char *)this_ + 0x188) != iVar14)) {
-      *(int *)((char *)this_ + 0x188) = iVar14;
+    if (((*(int *)&this_->selectedModule) == 0) || ((*(int *)&this_->selectedModule) != iVar14)) {
+      (*(int *)&this_->selectedModule) = iVar14;
     }
   }
-  if (*(int *)((char *)this_ + 0x120) == 0) {
-    this_02 = cocos2d::RenderTexture::create(*(int *)((char *)this_ + 0x68),*(int *)((char *)this_ + 0x6c));
-    *(RenderTexture **)((char *)this_ + 0x120) = this_02;
+  if ((*(int *)&this_->screenTexture) == 0) {
+    this_02 = cocos2d::RenderTexture::create(this_->screenWidth,this_->screenHeight);
+    this_->screenTexture = this_02;
     cocos2d::Ref::retain((Ref *)this_02);
   }
-  piVar16 = *(int **)((char *)this_ + 300);
+  piVar16 = (*(int **)&this_->renderer);
   if (((char)piVar16[1] != '\0') &&
-     ((in_XMM1_Da = *(float *)((char *)this_ + 0x168), in_XMM1_Da != *(float *)((char *)this_ + 0x170) ||
-      (in_XMM1_Da = *(float *)((char *)this_ + 0x16c), in_XMM1_Da != *(float *)((char *)this_ + 0x174))))) {
-    ((char *)this_)[0x70] = (byte)0x1;
+     ((in_XMM1_Da = this_->mouseX, in_XMM1_Da != this_->lastMouseX ||
+      (in_XMM1_Da = this_->mouseY, in_XMM1_Da != this_->lastMouseY)))) {
+    this_->needsRedraw = (byte)0x1;
   }
   if (piVar16 != (int *)0x0) {
     in_XMM1_Da = local_84;
     (**(code **)(*piVar16 + 8))();
   }
-  if (0x9f < *(int *)((char *)this_ + 0x68)) {
+  if (0x9f < this_->screenWidth) {
     in_XMM1_Da = *(float *)(g_gameLogic + 0x124);
     if (in_XMM1_Da == -1.0) {
-      if (*(int **)((char *)this_ + 0x2c) != (int *)0x0) {
-        (**(code **)(**(int **)((char *)this_ + 0x2c) + 0xb4))();
+      if ((*(int **)&this_->timeCompressionSprite) != (int *)0x0) {
+        (**(code **)(*(*(int **)&this_->timeCompressionSprite) + 0xb4))();
       }
     }
     else {
-      if (*(int **)((char *)this_ + 0x28) != (int *)0x0) {
-        (**(code **)(**(int **)((char *)this_ + 0x28) + 0x138))();
-        *(undefined4 *)((char *)this_ + 0x28) = 0;
+      if ((*(int **)&this_->timeCompressionLabel) != (int *)0x0) {
+        (**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0x138))();
+        (*(undefined4 *)&this_->timeCompressionLabel) = 0;
       }
-      if (*(Ref **)((char *)this_ + 0x2c) != (Ref *)0x0) {
-        cocos2d::Ref::autorelease(*(Ref **)((char *)this_ + 0x2c));
-        *(undefined4 *)((char *)this_ + 0x2c) = 0;
+      if ((*(Ref **)&this_->timeCompressionSprite) != (Ref *)0x0) {
+        cocos2d::Ref::autorelease((*(Ref **)&this_->timeCompressionSprite));
+        (*(undefined4 *)&this_->timeCompressionSprite) = 0;
       }
       strUsingArgs(&stack0xffffff44);
       pUVar7 = UIText::create();
-      *(UIText **)((char *)this_ + 0x28) = pUVar7;
+      this_->timeCompressionLabel = pUVar7;
       (**(code **)(*(int *)pUVar7 + 0x2c))();
-      cocos2d::Ref::retain(*(Ref **)((char *)this_ + 0x28));
+      cocos2d::Ref::retain((*(Ref **)&this_->timeCompressionLabel));
       local_74 = 0x3f800000;
       local_70 = 1.0;
       local_14 = 0;
-      (**(code **)(**(int **)((char *)this_ + 0x28) + 0xa0))();
+      (**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0xa0))();
       local_14 = 0xffffffff;
-      (**(code **)(**(int **)((char *)this_ + 0x28) + 0x48))();
+      (**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0x48))();
       local_2c = (int *)0x0;
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
@@ -1264,7 +1264,7 @@ void ScreenInterface::update(float param_1, bool param_2)
       local_14 = 1;
       pSVar8 = cocos2d::ui::Scale9Sprite::create((std::string *)&local_3c);
       local_14 = 0xffffffff;
-      *(Scale9Sprite **)((char *)this_ + 0x2c) = pSVar8;
+      this_->timeCompressionSprite = pSVar8;
       if (0xf < uStack_28) {
         pnVar18 = (nothrow_t *)(uStack_28 + 1);
         pvVar17 = local_3c;
@@ -1278,30 +1278,30 @@ void ScreenInterface::update(float param_1, bool param_2)
         }
         operator_delete(pvVar17,pnVar18);
       }
-      cocos2d::Ref::retain(*(Ref **)((char *)this_ + 0x2c));
-      iVar14 = **(int **)((char *)this_ + 0x2c);
+      cocos2d::Ref::retain((*(Ref **)&this_->timeCompressionSprite));
+      iVar14 = *(*(int **)&this_->timeCompressionSprite);
       pTVar22 = (Texture2D *)
                 cocos2d::Color3B::Color3B((Color3B *)((int)&local_80 + 1),0x8f,0xc2,0xff);
       (**(code **)(iVar14 + 0x25c))();
-      (**(code **)(*(int *)(*(int *)((char *)this_ + 0x2c) + 0x278) + 0xc))();
+      (**(code **)(*(int *)((*(int *)&this_->timeCompressionSprite) + 0x278) + 0xc))();
       setTexParams(pTVar22);
-      iVar14 = **(int **)((char *)this_ + 0x2c);
-      iVar15 = (**(code **)(**(int **)((char *)this_ + 0x28) + 0xb0))();
+      iVar14 = *(*(int **)&this_->timeCompressionSprite);
+      iVar15 = (**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0xb0))();
       local_7c = *(ConsoleDamage **)(iVar15 + 4);
-      pfVar9 = (float *)(**(code **)(**(int **)((char *)this_ + 0x28) + 0xb0))();
+      pfVar9 = (float *)(**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0xb0))();
       cocos2d::Size::Size((Size *)&local_74,*pfVar9 + 4.0,(float)local_7c + 4.0);
       (**(code **)(iVar14 + 0xac))();
       local_74 = 0x3f000000;
       local_70 = 0.5;
       local_14 = 2;
-      (**(code **)(**(int **)((char *)this_ + 0x2c) + 0xa0))();
+      (**(code **)(*(*(int **)&this_->timeCompressionSprite) + 0xa0))();
       local_14 = 0xffffffff;
-      local_70 = (float)**(int **)((char *)this_ + 0x2c);
-      iVar14 = (**(code **)(**(int **)((char *)this_ + 0x28) + 0xb0))();
+      local_70 = (float)*(*(int **)&this_->timeCompressionSprite);
+      iVar14 = (**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0xb0))();
       local_7c = *(ConsoleDamage **)(iVar14 + 4);
-      iVar14 = **(int **)((char *)this_ + 0x28);
+      iVar14 = *(*(int **)&this_->timeCompressionLabel);
       local_80 = iVar14;
-      local_90 = (float *)(**(code **)(**(int **)((char *)this_ + 0x28) + 0xb0))();
+      local_90 = (float *)(**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0xb0))();
       (**(code **)(iVar14 + 0x74))();
       local_7c = (ConsoleDamage *)((float)local_7c * 0.5);
       (**(code **)(iVar14 + 0x6c))();
@@ -1317,28 +1317,28 @@ void ScreenInterface::update(float param_1, bool param_2)
       iVar15 = iVar15 / 0x18 + iVar14;
       if (iVar15 == iVar14) {
         if (iVar15 == iVar14) {
-          pSVar19 = this_ + 4;
+          pSVar19 = (ScreenInterface *)((char *)&this_->emergencyText);
           bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar6,(uint)unaff_EDI);
           if (!bVar4) {
-            *(undefined4 *)((char *)this_ + 0x14) = 0;
-            if (0xf < *(uint *)((char *)this_ + 0x18)) {
+            (*(undefined4 *)((char *)&this_->emergencyText + 0x10)) = 0;
+            if (0xf < (*(uint *)((char *)&this_->emergencyText + 0x14))) {
               pSVar19 = *(ScreenInterface **)pSVar19;
             }
             *pSVar19 = (byte)0x0;
-            if (*(Ref **)((char *)this_ + 0x24) != (Ref *)0x0) {
-              cocos2d::Ref::autorelease(*(Ref **)((char *)this_ + 0x24));
-              if (*(int **)((char *)this_ + 0x24) != (int *)0x0) {
-                (**(code **)(**(int **)((char *)this_ + 0x24) + 0x138))();
-                *(undefined4 *)((char *)this_ + 0x24) = 0;
+            if ((*(Ref **)&this_->emergencyLabel) != (Ref *)0x0) {
+              cocos2d::Ref::autorelease((*(Ref **)&this_->emergencyLabel));
+              if ((*(int **)&this_->emergencyLabel) != (int *)0x0) {
+                (**(code **)(*(*(int **)&this_->emergencyLabel) + 0x138))();
+                (*(undefined4 *)&this_->emergencyLabel) = 0;
               }
             }
-            if (*(Ref **)((char *)this_ + 0x1c) != (Ref *)0x0) {
-              cocos2d::Ref::autorelease(*(Ref **)((char *)this_ + 0x1c));
-              *(undefined4 *)((char *)this_ + 0x1c) = 0;
+            if ((*(Ref **)&this_->emergencyBorderSprite) != (Ref *)0x0) {
+              cocos2d::Ref::autorelease((*(Ref **)&this_->emergencyBorderSprite));
+              (*(undefined4 *)&this_->emergencyBorderSprite) = 0;
             }
-            if (*(Ref **)((char *)this_ + 0x20) != (Ref *)0x0) {
-              cocos2d::Ref::autorelease(*(Ref **)((char *)this_ + 0x20));
-              *(undefined4 *)((char *)this_ + 0x20) = 0;
+            if ((*(Ref **)&this_->emergencyBorderDimSprite) != (Ref *)0x0) {
+              cocos2d::Ref::autorelease((*(Ref **)&this_->emergencyBorderDimSprite));
+              (*(undefined4 *)&this_->emergencyBorderDimSprite) = 0;
             }
           }
         }
@@ -1346,33 +1346,33 @@ void ScreenInterface::update(float param_1, bool param_2)
       else {
         bVar4 = std::operator!=<>(pbVar6,unaff_EDI);
         if (bVar4) {
-          if (*(int **)((char *)this_ + 0x24) != (int *)0x0) {
-            (**(code **)(**(int **)((char *)this_ + 0x24) + 0x138))();
-            *(undefined4 *)((char *)this_ + 0x24) = 0;
+          if ((*(int **)&this_->emergencyLabel) != (int *)0x0) {
+            (**(code **)(*(*(int **)&this_->emergencyLabel) + 0x138))();
+            (*(undefined4 *)&this_->emergencyLabel) = 0;
           }
-          if (*(Ref **)((char *)this_ + 0x1c) != (Ref *)0x0) {
-            cocos2d::Ref::autorelease(*(Ref **)((char *)this_ + 0x1c));
-            *(undefined4 *)((char *)this_ + 0x1c) = 0;
+          if ((*(Ref **)&this_->emergencyBorderSprite) != (Ref *)0x0) {
+            cocos2d::Ref::autorelease((*(Ref **)&this_->emergencyBorderSprite));
+            (*(undefined4 *)&this_->emergencyBorderSprite) = 0;
           }
-          if (*(Ref **)((char *)this_ + 0x20) != (Ref *)0x0) {
-            cocos2d::Ref::autorelease(*(Ref **)((char *)this_ + 0x20));
-            *(undefined4 *)((char *)this_ + 0x20) = 0;
+          if ((*(Ref **)&this_->emergencyBorderDimSprite) != (Ref *)0x0) {
+            cocos2d::Ref::autorelease((*(Ref **)&this_->emergencyBorderDimSprite));
+            (*(undefined4 *)&this_->emergencyBorderDimSprite) = 0;
           }
           ghidra::lib::basic_string__operator_x3d
-                    ((std::string *)((char *)this_ + 4),
+                    ((std::string *)&this_->emergencyText,
                      *(std::string **)(*(int *)(ShipData::currentlyBoardedShip + 0x224) + 0x4c));
           strUsingArgs(&stack0xffffff44);
           pUVar7 = UIText::create();
-          *(UIText **)((char *)this_ + 0x24) = pUVar7;
+          this_->emergencyLabel = pUVar7;
           (**(code **)(*(int *)pUVar7 + 0x2c))();
-          cocos2d::Ref::retain(*(Ref **)((char *)this_ + 0x24));
+          cocos2d::Ref::retain((*(Ref **)&this_->emergencyLabel));
           local_74 = 0x3f000000;
           local_70 = 0.5;
           local_14 = 3;
-          (**(code **)(**(int **)((char *)this_ + 0x24) + 0xa0))();
+          (**(code **)(*(*(int **)&this_->emergencyLabel) + 0xa0))();
           local_14 = 0xffffffff;
-          pTVar22 = (Texture2D *)(float)(*(int *)((char *)this_ + 0x68) / 2);
-          (**(code **)(**(int **)((char *)this_ + 0x24) + 0x48))();
+          pTVar22 = (Texture2D *)(float)(this_->screenWidth / 2);
+          (**(code **)(*(*(int **)&this_->emergencyLabel) + 0x48))();
           local_2c = (int *)0x0;
           uStack_28 = 0xf;
           local_3c = (void *)((uint)local_3c & 0xffffff00);
@@ -1380,7 +1380,7 @@ void ScreenInterface::update(float param_1, bool param_2)
           local_14 = 4;
           pSVar8 = cocos2d::ui::Scale9Sprite::create((std::string *)&local_3c);
           local_14 = 0xffffffff;
-          *(Scale9Sprite **)((char *)this_ + 0x1c) = pSVar8;
+          this_->emergencyBorderSprite = pSVar8;
           if (0xf < uStack_28) {
             pnVar18 = (nothrow_t *)(uStack_28 + 1);
             pvVar17 = local_3c;
@@ -1394,22 +1394,22 @@ void ScreenInterface::update(float param_1, bool param_2)
             }
             operator_delete(pvVar17,pnVar18);
           }
-          cocos2d::Ref::retain(*(Ref **)((char *)this_ + 0x1c));
-          (**(code **)(*(int *)(*(int *)((char *)this_ + 0x1c) + 0x278) + 0xc))();
+          cocos2d::Ref::retain((*(Ref **)&this_->emergencyBorderSprite));
+          (**(code **)(*(int *)((*(int *)&this_->emergencyBorderSprite) + 0x278) + 0xc))();
           setTexParams(pTVar22);
-          iVar14 = **(int **)((char *)this_ + 0x1c);
-          iVar15 = (**(code **)(**(int **)((char *)this_ + 0x24) + 0xb0))();
+          iVar14 = *(*(int **)&this_->emergencyBorderSprite);
+          iVar15 = (**(code **)(*(*(int **)&this_->emergencyLabel) + 0xb0))();
           local_70 = *(float *)(iVar15 + 4);
-          pfVar9 = (float *)(**(code **)(**(int **)((char *)this_ + 0x24) + 0xb0))();
+          pfVar9 = (float *)(**(code **)(*(*(int **)&this_->emergencyLabel) + 0xb0))();
           cocos2d::Size::Size(local_94,*pfVar9 + 12.0,local_70 + 12.0);
           (**(code **)(iVar14 + 0xac))();
           local_74 = 0x3f000000;
           local_70 = 0.5;
           local_14 = 5;
-          (**(code **)(**(int **)((char *)this_ + 0x1c) + 0xa0))();
+          (**(code **)(*(*(int **)&this_->emergencyBorderSprite) + 0xa0))();
           local_14 = 0xffffffff;
-          pTVar22 = (Texture2D *)(float)(*(int *)((char *)this_ + 0x68) / 2);
-          (**(code **)(**(int **)((char *)this_ + 0x1c) + 0x48))();
+          pTVar22 = (Texture2D *)(float)(this_->screenWidth / 2);
+          (**(code **)(*(*(int **)&this_->emergencyBorderSprite) + 0x48))();
           local_2c = (int *)0x0;
           uStack_28 = 0xf;
           local_3c = (void *)((uint)local_3c & 0xffffff00);
@@ -1417,7 +1417,7 @@ void ScreenInterface::update(float param_1, bool param_2)
           local_14 = 6;
           pSVar8 = cocos2d::ui::Scale9Sprite::create((std::string *)&local_3c);
           local_14 = 0xffffffff;
-          *(Scale9Sprite **)((char *)this_ + 0x20) = pSVar8;
+          this_->emergencyBorderDimSprite = pSVar8;
           if (0xf < uStack_28) {
             pnVar18 = (nothrow_t *)(uStack_28 + 1);
             pvVar17 = local_3c;
@@ -1431,23 +1431,23 @@ void ScreenInterface::update(float param_1, bool param_2)
             }
             operator_delete(pvVar17,pnVar18);
           }
-          cocos2d::Ref::retain(*(Ref **)((char *)this_ + 0x20));
-          (**(code **)(*(int *)(*(int *)((char *)this_ + 0x20) + 0x278) + 0xc))();
+          cocos2d::Ref::retain((*(Ref **)&this_->emergencyBorderDimSprite));
+          (**(code **)(*(int *)((*(int *)&this_->emergencyBorderDimSprite) + 0x278) + 0xc))();
           setTexParams(pTVar22);
-          iVar14 = **(int **)((char *)this_ + 0x20);
-          iVar15 = (**(code **)(**(int **)((char *)this_ + 0x24) + 0xb0))();
+          iVar14 = *(*(int **)&this_->emergencyBorderDimSprite);
+          iVar15 = (**(code **)(*(*(int **)&this_->emergencyLabel) + 0xb0))();
           local_70 = *(float *)(iVar15 + 4);
-          pfVar9 = (float *)(**(code **)(**(int **)((char *)this_ + 0x24) + 0xb0))();
+          pfVar9 = (float *)(**(code **)(*(*(int **)&this_->emergencyLabel) + 0xb0))();
           cocos2d::Size::Size(local_94,*pfVar9 + 12.0,local_70 + 12.0);
           (**(code **)(iVar14 + 0xac))();
           local_74 = 0x3f000000;
           local_70 = 0.5;
           local_14 = 7;
-          (**(code **)(**(int **)((char *)this_ + 0x20) + 0xa0))();
+          (**(code **)(*(*(int **)&this_->emergencyBorderDimSprite) + 0xa0))();
           local_14 = 0xffffffff;
-          in_XMM1_Da = (float)(*(int *)((char *)this_ + 0x68) / 2);
-          (**(code **)(**(int **)((char *)this_ + 0x20) + 0x48))
-                    (in_XMM1_Da,(float)(*(int *)((char *)this_ + 0x6c) / 3));
+          in_XMM1_Da = (float)(this_->screenWidth / 2);
+          (**(code **)(*(*(int **)&this_->emergencyBorderDimSprite) + 0x48))
+                    (in_XMM1_Da,(float)(this_->screenHeight / 3));
         }
       }
     }
@@ -1471,22 +1471,22 @@ LAB_00557c99:
       }
     }
   }
-  if ((((char *)this_)[0x114] != (byte)0x0) && (OISConfiguration::tooltips != false)) {
-    if (*(int *)((char *)this_ + 0xec) == 0) {
+  if ((this_->tooltipPending != (byte)0x0) && (OISConfiguration::tooltips != false)) {
+    if ((*(int *)&this_->tooltipLabel) == 0) {
       ghidra::str::ctor
-                ((std::string *)&stack0xffffff44,(std::string *)((char *)this_ + 0xfc));
+                ((std::string *)&stack0xffffff44,(std::string *)&this_->tooltipText);
       pUVar7 = UIText::create();
       pcVar20 = retain_exref;
-      *(UIText **)((char *)this_ + 0xec) = pUVar7;
+      this_->tooltipLabel = pUVar7;
       cocos2d::Ref::retain((Ref *)pUVar7);
     }
     else {
       ghidra::str::ctor
-                ((std::string *)&stack0xffffff44,(std::string *)((char *)this_ + 0xfc));
-      (*(UIText **)((char *)this_ + 0xec))->setText();
+                ((std::string *)&stack0xffffff44,(std::string *)&this_->tooltipText);
+      (this_->tooltipLabel)->setText();
       pcVar20 = retain_exref;
     }
-    piVar16 = *(int **)((char *)this_ + 0xf0);
+    piVar16 = (*(int **)&this_->tooltipBackground);
     if (piVar16 == (int *)0x0) {
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       uStack_28 = 0xf;
@@ -1495,7 +1495,7 @@ LAB_00557c99:
       local_14 = 8;
       pSVar8 = cocos2d::ui::Scale9Sprite::create((std::string *)&local_3c);
       local_14 = 0xffffffff;
-      *(Scale9Sprite **)((char *)this_ + 0xf0) = pSVar8;
+      this_->tooltipBackground = pSVar8;
       if (0xf < uStack_28) {
         pnVar18 = (nothrow_t *)(uStack_28 + 1);
         pvVar17 = local_3c;
@@ -1510,56 +1510,56 @@ LAB_00557c99:
         operator_delete(pvVar17,pnVar18);
       }
       (*pcVar20)();
-      (**(code **)(**(int **)((char *)this_ + 0xf0) + 0x10c))();
-      piVar16 = *(int **)((char *)this_ + 0xf0);
+      (**(code **)(*(*(int **)&this_->tooltipBackground) + 0x10c))();
+      piVar16 = (*(int **)&this_->tooltipBackground);
     }
-    if (*(int *)((char *)this_ + 0xf4) == 0) {
+    if ((*(int *)&this_->tooltipNode) == 0) {
       pNVar11 = cocos2d::Node::create();
-      *(Node **)((char *)this_ + 0xf4) = pNVar11;
+      this_->tooltipNode = pNVar11;
       (*pcVar20)();
-      (**(code **)(**(int **)((char *)this_ + 0xf4) + 0x10c))();
-      piVar16 = *(int **)((char *)this_ + 0xf0);
+      (**(code **)(*(*(int **)&this_->tooltipNode) + 0x10c))();
+      piVar16 = (*(int **)&this_->tooltipBackground);
     }
     (**(code **)(*piVar16 + 0x25c))();
-    iVar14 = **(int **)((char *)this_ + 0xf0);
-    iVar15 = (**(code **)(**(int **)((char *)this_ + 0xec) + 0xb0))();
+    iVar14 = *(*(int **)&this_->tooltipBackground);
+    iVar15 = (**(code **)(*(*(int **)&this_->tooltipLabel) + 0xb0))();
     local_70 = *(float *)(iVar15 + 4);
-    pfVar9 = (float *)(**(code **)(**(int **)((char *)this_ + 0xec) + 0xb0))();
+    pfVar9 = (float *)(**(code **)(*(*(int **)&this_->tooltipLabel) + 0xb0))();
     in_XMM1_Da = *pfVar9 + 4.0;
     cocos2d::Size::Size(local_94,in_XMM1_Da,local_70 + 4.0);
     (**(code **)(iVar14 + 0xac))();
     local_74 = 0;
     local_70 = 0.0;
     local_14 = 9;
-    (**(code **)(**(int **)((char *)this_ + 0xec) + 0xa0))();
+    (**(code **)(*(*(int **)&this_->tooltipLabel) + 0xa0))();
     local_14 = 0xffffffff;
-    (**(code **)(**(int **)((char *)this_ + 0xec) + 0x48))();
+    (**(code **)(*(*(int **)&this_->tooltipLabel) + 0x48))();
     local_74 = 0x3f000000;
     local_70 = 0.5;
     local_14 = 10;
-    (**(code **)(**(int **)((char *)this_ + 0xf4) + 0xa0))();
+    (**(code **)(*(*(int **)&this_->tooltipNode) + 0xa0))();
     local_14 = 0xffffffff;
-    (**(code **)(**(int **)((char *)this_ + 0xf4) + 0x2c))();
-    ((char *)this_)[0x114] = (byte)0x0;
+    (**(code **)(*(*(int **)&this_->tooltipNode) + 0x2c))();
+    this_->tooltipPending = (byte)0x0;
   }
   pfVar9 = (float *)0x0;
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
 LAB_00557f34:
     piVar16 = *(int **)(g_gameData + 0xd0);
     if ((piVar16 == (int *)0x0) ||
-       ((((char)piVar16[0x34] != '\0' || (*(int *)(*(int *)((char *)this_ + 300) + 0x10) == 0)) ||
-        (*(char *)(*(int *)(*(int *)((char *)this_ + 300) + 0x10) + 0x5d) != '\0')))) {
-      if (*(int *)((char *)this_ + 0x184) != 0) {
+       ((((char)piVar16[0x34] != '\0' || (*(int *)((*(int *)&this_->renderer) + 0x10) == 0)) ||
+        (*(char *)(*(int *)((*(int *)&this_->renderer) + 0x10) + 0x5d) != '\0')))) {
+      if (this_->moduleSlot != 0) {
         if ((piVar16 == (int *)0x0) || (cVar5 = (**(code **)(*piVar16 + 0x20))(), cVar5 != '\0')) {
           pfVar9 = (float *)0x9;
         }
-        else if (*(int **)((char *)this_ + 0x188) == (int *)0x0) {
+        else if ((*(int **)&this_->selectedModule) == (int *)0x0) {
           pfVar9 = (float *)0x4;
         }
         else {
-          cVar5 = (**(code **)(**(int **)((char *)this_ + 0x188) + 0x14))();
+          cVar5 = (**(code **)(*(*(int **)&this_->selectedModule) + 0x14))();
           if (cVar5 == '\0') {
-            this_01 = *(ShipModule **)((char *)this_ + 0x188);
+            this_01 = this_->selectedModule;
             if (this_01[99] == (byte)0x0) {
               pfVar9 = (float *)0x3;
             }
@@ -1568,66 +1568,66 @@ LAB_00557f34:
             }
             else {
               (this_01)->getCurrentPowerDrain();
-              if ((in_XMM1_Da <= 0.0) || (*(char *)(*(int *)((char *)this_ + 0x188) + 0x60) != '\0')) {
-                cVar5 = (**(code **)(**(int **)((char *)this_ + 0x188) + 0x18))();
+              if ((in_XMM1_Da <= 0.0) || (*(char *)((*(int *)&this_->selectedModule) + 0x60) != '\0')) {
+                cVar5 = (**(code **)(*(*(int **)&this_->selectedModule) + 0x18))();
                 if (cVar5 != '\0') {
-                  fVar23 = *(float *)((char *)this_ + 0x48);
+                  fVar23 = this_->flashTimer;
                   local_90 = (float *)0x1;
-                  *(float *)((char *)this_ + 0x48) = fVar23 - local_84;
+                  this_->flashTimer = fVar23 - local_84;
                   if (fVar23 - local_84 <= 0.0) {
-                    iVar14 = *(int *)((char *)this_ + 0x4c);
-                    *(int *)((char *)this_ + 0x4c) = iVar14 + 1;
+                    iVar14 = this_->flashStep;
+                    this_->flashStep = iVar14 + 1;
                     if (2 < iVar14 + 1) {
-                      *(undefined4 *)((char *)this_ + 0x4c) = 0;
+                      this_->flashStep = 0;
                     }
                     strUsingArgs(&stack0xffffff44);
                     pSVar13 = loadSprite();
-                    *(Sprite **)((char *)this_ + 0x154) = pSVar13;
-                    local_70 = (float)*(int *)((char *)this_ + 0x6c);
+                    this_->warningSprite = pSVar13;
+                    local_70 = (float)this_->screenHeight;
                     iVar14 = *(int *)pSVar13;
                     (**(code **)(iVar14 + 0xb0))();
                     (**(code **)(iVar14 + 0x2c))();
-                    iVar14 = **(int **)((char *)this_ + 0x154);
+                    iVar14 = *(*(int **)&this_->warningSprite);
                     (**(code **)(iVar14 + 0xb0))();
                     (**(code **)(iVar14 + 0x2c))();
                     this_ = local_8c;
                     local_74 = 0x3f000000;
                     local_70 = 0.5;
                     local_14 = 0xb;
-                    (**(code **)(**(int **)(local_8c + 0x154) + 0xa0))();
+                    (**(code **)(*(*(int **)&local_8c->warningSprite) + 0xa0))();
                     local_14 = 0xffffffff;
-                    iVar14 = **(int **)((char *)this_ + 0x154);
+                    iVar14 = *(*(int **)&this_->warningSprite);
                     iVar15 = (**(code **)(iVar14 + 0xb0))();
                     local_70 = *(float *)(iVar15 + 4);
-                    (**(code **)(**(int **)((char *)this_ + 0x154) + 0xb0))();
+                    (**(code **)(*(*(int **)&this_->warningSprite) + 0xb0))();
                     (**(code **)(iVar14 + 0x48))();
-                    cocos2d::Ref::retain(*(Ref **)((char *)this_ + 0x154));
-                    *(undefined4 *)((char *)this_ + 0x48) = 0x3dcccccd;
+                    cocos2d::Ref::retain((*(Ref **)&this_->warningSprite));
+                    (*(undefined4 *)&this_->flashTimer) = 0x3dcccccd;
                   }
                   pfVar9 = local_90;
-                  if (((char *)this_)[0x14c] == (byte)0x0) {
+                  if (this_->pulseDirection == (byte)0x0) {
                     fVar23 = 40.0;
                   }
                   else {
                     fVar23 = -40.0;
                   }
-                  fVar23 = fVar23 * local_84 + *(float *)((char *)this_ + 0x150);
-                  *(float *)((char *)this_ + 0x150) = fVar23;
+                  fVar23 = fVar23 * local_84 + this_->pulseValue;
+                  this_->pulseValue = fVar23;
                   if (64.0 <= fVar23) {
                     if (255.0 < fVar23) {
-                      *(undefined4 *)((char *)this_ + 0x150) = 0x437f0000;
+                      (*(undefined4 *)&this_->pulseValue) = 0x437f0000;
                       goto LAB_005581f9;
                     }
                   }
                   else {
-                    *(undefined4 *)((char *)this_ + 0x150) = 0x42800000;
+                    (*(undefined4 *)&this_->pulseValue) = 0x42800000;
 LAB_005581f9:
-                    ((char *)this_)[0x14c] = (ScreenInterface)(((char *)this_)[0x14c] == (byte)0x0);
+                    this_->pulseDirection = (ScreenInterface)(this_->pulseDirection == (byte)0x0);
                   }
-                  if (*(int **)((char *)this_ + 0x154) != (int *)0x0) {
-                    (**(code **)(**(int **)((char *)this_ + 0x154) + 0x244))();
+                  if ((*(int **)&this_->warningSprite) != (int *)0x0) {
+                    (**(code **)(*(*(int **)&this_->warningSprite) + 0x244))();
                   }
-                  ((char *)this_)[0x70] = (byte)0x1;
+                  this_->needsRedraw = (byte)0x1;
                 }
               }
               else {
@@ -1653,12 +1653,12 @@ LAB_005581f9:
     if ((!bVar4) || (*(int *)(ShipData::currentlyBoardedShip + 0x378) != 1)) goto LAB_00557f34;
     pfVar9 = (float *)0x8;
   }
-  if (pfVar9 != (float *)*(float *)((char *)this_ + 0x124)) {
-    ((char *)this_)[0x70] = (byte)0x1;
-    *(float **)((char *)this_ + 0x124) = pfVar9;
-    if ((pfVar9 != (float *)0x1) && (*(int **)((char *)this_ + 0x154) != (int *)0x0)) {
-      (**(code **)(**(int **)((char *)this_ + 0x154) + 0x138))();
-      *(undefined4 *)((char *)this_ + 0x154) = 0;
+  if (pfVar9 != (float *)(*(float *)&this_->consoleMode)) {
+    this_->needsRedraw = (byte)0x1;
+    (*(float **)&this_->consoleMode) = pfVar9;
+    if ((pfVar9 != (float *)0x1) && ((*(int **)&this_->warningSprite) != (int *)0x0)) {
+      (**(code **)(*(*(int **)&this_->warningSprite) + 0x138))();
+      (*(undefined4 *)&this_->warningSprite) = 0;
     }
   }
   local_44 = 0;
@@ -1667,16 +1667,16 @@ LAB_005581f9:
   local_14 = 0xc;
   local_75 = (byte)0x1;
   if (pfVar9 == (float *)0x9) {
-    fVar23 = *(float *)((char *)this_ + 0x48);
+    fVar23 = this_->flashTimer;
     local_75 = (byte)0x0;
-    *(float *)((char *)this_ + 0x48) = fVar23 - local_84;
+    this_->flashTimer = fVar23 - local_84;
     if (fVar23 - local_84 <= 0.0) {
-      *(undefined4 *)((char *)this_ + 0x48) = 0x3e4ccccd;
-      ((char *)this_)[0x50] = (ScreenInterface)(((char *)this_)[0x50] == (byte)0x0);
+      (*(undefined4 *)&this_->flashTimer) = 0x3e4ccccd;
+      this_->blinkToggle = (ScreenInterface)(this_->blinkToggle == (byte)0x0);
     }
-    if (0x3c < *(int *)((char *)this_ + 0x68)) {
+    if (0x3c < this_->screenWidth) {
       uVar25 = 0x1e;
-      if (((char *)this_)[0x50] == (byte)0x0) {
+      if (this_->blinkToggle == (byte)0x0) {
         pcVar24 = "`$** EMERGENCY: HULL BREACH **";
       }
       else {
@@ -1686,10 +1686,10 @@ LAB_005581f9:
     }
   }
   else if ((pfVar9 != (float *)0x0) && (pfVar9 != (float *)0x1)) {
-    iVar14 = *(int *)((char *)this_ + 0x124);
+    iVar14 = this_->consoleMode;
     local_75 = (byte)0x0;
     if (iVar14 == 7) {
-      if (*(int *)((char *)this_ + 0x68) < 0x3d) goto LAB_0055856d;
+      if (this_->screenWidth < 0x3d) goto LAB_0055856d;
       local_70 = *(float *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0x70);
       bVar4 = ghidra::lib::_Traits_equal___x28_x29("proxima",7,(char *)pbVar6,(uint)unaff_EDI);
       if (bVar4) {
@@ -1709,7 +1709,7 @@ LAB_005581f9:
       }
     }
     else if (iVar14 == 2) {
-      local_80 = *(int *)((char *)this_ + 0x188);
+      local_80 = (*(int *)&this_->selectedModule);
       if (local_80 != 0) {
         if (*(char *)(local_80 + 0x2c) == '\0') {
           local_5c = (int *)0x0;
@@ -1806,29 +1806,29 @@ LAB_00558568:
     ghidra::str::append((std::string *)local_54,pcVar24,uVar25);
   }
 LAB_0055856d:
-  this_00 = (std::string *)((char *)this_ + 0x130);
+  this_00 = (std::string *)&this_->consoleText;
   pbVar12 = this_00;
-  if (0xf < *(uint *)((char *)this_ + 0x144)) {
+  if (0xf < (*(uint *)((char *)&this_->consoleText + 0x14))) {
     pbVar12 = *(std::string **)this_00;
   }
   bVar4 = ghidra::lib::_Traits_equal_t
-                    ((char *)pbVar12,*(uint *)((char *)this_ + 0x140),(char *)pbVar6,(uint)unaff_EDI);
+                    ((char *)pbVar12,(*(uint *)((char *)&this_->consoleText + 0x10)),(char *)pbVar6,(uint)unaff_EDI);
   if (bVar4) {
-    if (((char *)this_)[0x70] != (byte)0x0) goto LAB_005585ae;
+    if (this_->needsRedraw != (byte)0x0) goto LAB_005585ae;
   }
   else {
-    ((char *)this_)[0x70] = (byte)0x1;
+    this_->needsRedraw = (byte)0x1;
 LAB_005585ae:
     uVar25 = 0;
     pcVar24 = (char *)0x0;
-    (**(code **)(**(int **)((char *)this_ + 0x120) + 0x2a0))();
+    (**(code **)(*(*(int **)&this_->screenTexture) + 0x2a0))();
     if (local_75 == (byte)0x0) {
       pbVar6 = this_00;
-      if (0xf < *(uint *)((char *)this_ + 0x144)) {
+      if (0xf < (*(uint *)((char *)&this_->consoleText + 0x14))) {
         pbVar6 = *(std::string **)this_00;
       }
-      bVar4 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar6,*(uint *)((char *)this_ + 0x140),pcVar24,uVar25);
-      if ((!bVar4) || (pNVar11 = *(Node **)((char *)this_ + 0x148), pNVar11 == (Node *)0x0)) {
+      bVar4 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar6,(*(uint *)((char *)&this_->consoleText + 0x10)),pcVar24,uVar25);
+      if ((!bVar4) || (pNVar11 = (*(Node **)&this_->consoleLabel), pNVar11 == (Node *)0x0)) {
         if (this_00 != (std::string *)local_54) {
           pbVar6 = (std::string *)local_54;
           if (0xf < local_40) {
@@ -1836,173 +1836,173 @@ LAB_005585ae:
           }
           ghidra::str::assign(this_00,(char *)pbVar6,local_44);
         }
-        if (*(int **)((char *)this_ + 0x148) != (int *)0x0) {
-          (**(code **)(**(int **)((char *)this_ + 0x148) + 0x138))();
-          *(undefined4 *)((char *)this_ + 0x148) = 0;
+        if ((*(int **)&this_->consoleLabel) != (int *)0x0) {
+          (**(code **)(*(*(int **)&this_->consoleLabel) + 0x138))();
+          (*(undefined4 *)&this_->consoleLabel) = 0;
         }
         pNVar11 = (Node *)0x0;
-        if ((0xa0 < *(int *)((char *)this_ + 0x68)) && (0x28 < *(int *)((char *)this_ + 0x6c))) {
+        if ((0xa0 < this_->screenWidth) && (0x28 < this_->screenHeight)) {
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff34,(std::string *)local_54);
           pUVar7 = UIText::create(0);
-          *(UIText **)((char *)this_ + 0x148) = pUVar7;
+          this_->consoleLabel = pUVar7;
           iVar14 = *(int *)pUVar7;
           iVar15 = (**(code **)(iVar14 + 0xb0))();
           local_70 = *(float *)(iVar15 + 4);
-          (**(code **)(**(int **)((char *)this_ + 0x148) + 0xb0))();
+          (**(code **)(*(*(int **)&this_->consoleLabel) + 0xb0))();
           (**(code **)(iVar14 + 0x48))();
-          (**(code **)(**(int **)((char *)this_ + 0x148) + 0x2c))();
+          (**(code **)(*(*(int **)&this_->consoleLabel) + 0x2c))();
           local_88 = 0x3f000000;
           local_84 = 0.5;
           local_14._0_1_ = 0x14;
-          (**(code **)(**(int **)((char *)this_ + 0x148) + 0xa0))();
+          (**(code **)(*(*(int **)&this_->consoleLabel) + 0xa0))();
           local_14 = CONCAT31(local_14._1_3_,0xc);
-          cocos2d::Ref::retain(*(Ref **)((char *)this_ + 0x148));
-          pNVar11 = *(Node **)((char *)this_ + 0x148);
+          cocos2d::Ref::retain((*(Ref **)&this_->consoleLabel));
+          pNVar11 = (*(Node **)&this_->consoleLabel);
         }
         if (pNVar11 == (Node *)0x0) goto LAB_00558e46;
       }
       cocos2d::Node::visit(pNVar11);
     }
     else {
-      iVar14 = *(int *)((char *)this_ + 400);
+      iVar14 = (*(int *)&this_->elementsBegin);
       local_7c = (ConsoleDamage *)0x0;
-      if (*(int *)((char *)this_ + 0x194) - iVar14 >> 2 != 0) {
+      if ((*(int *)&this_->elementsEnd) - iVar14 >> 2 != 0) {
         do {
           pNVar11 = *(Node **)(iVar14 + (int)local_7c * 4);
           if (pNVar11[0x419] != (Node)0x0) {
             cocos2d::Node::visit(pNVar11);
           }
           local_7c = (ConsoleDamage *)((int)local_7c + 1);
-          iVar14 = *(int *)((char *)this_ + 400);
-        } while (local_7c < (uint)(*(int *)((char *)this_ + 0x194) - iVar14 >> 2));
+          iVar14 = (*(int *)&this_->elementsBegin);
+        } while (local_7c < (uint)((*(int *)&this_->elementsEnd) - iVar14 >> 2));
       }
       local_7c = (ConsoleDamage *)0x0;
-      if (*(int *)((char *)this_ + 0x194) - iVar14 >> 2 != 0) {
+      if ((*(int *)&this_->elementsEnd) - iVar14 >> 2 != 0) {
         do {
           pNVar11 = *(Node **)(iVar14 + (int)local_7c * 4);
           if (pNVar11[0x419] == (Node)0x0) {
             cocos2d::Node::visit(pNVar11);
           }
           local_7c = local_7c + 1;
-          iVar14 = *(int *)((char *)this_ + 400);
-        } while (local_7c < (ConsoleDamage *)(*(int *)((char *)this_ + 0x194) - iVar14 >> 2));
+          iVar14 = (*(int *)&this_->elementsBegin);
+        } while (local_7c < (ConsoleDamage *)((*(int *)&this_->elementsEnd) - iVar14 >> 2));
       }
-      if (((*(char *)(*(int *)((char *)this_ + 0x18c) + 0xfe) != '\0') &&
+      if (((*(char *)((*(int *)&this_->roomObject) + 0xfe) != '\0') &&
           (bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar24,uVar25), !bVar4)) &&
          (ShipData::currentlyBoardedShip != (Ship *)0x0)) {
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff34,
-                   (std::string *)(*(int *)((char *)this_ + 0x18c) + 0x58));
+                   (std::string *)((*(int *)&this_->roomObject) + 0x58));
         local_7c = (ShipData::currentlyBoardedShip)->getConsoleDamage();
         if (local_7c != (ConsoleDamage *)0x0) {
-          if (*(int **)((char *)this_ + 0x158) != (int *)0x0) {
-            (**(code **)(**(int **)((char *)this_ + 0x158) + 0x138))();
-            *(undefined4 *)((char *)this_ + 0x158) = 0;
+          if ((*(int **)&this_->hullCrackSprite) != (int *)0x0) {
+            (**(code **)(*(*(int **)&this_->hullCrackSprite) + 0x138))();
+            (*(undefined4 *)&this_->hullCrackSprite) = 0;
           }
           strUsingArgs(&stack0xffffff34,"UI_SmallCrack%d.png",*(int *)(local_7c + 0x20) + 1);
           pSVar13 = loadSprite();
-          *(Sprite **)((char *)this_ + 0x158) = pSVar13;
+          this_->hullCrackSprite = pSVar13;
           (**(code **)(*(int *)pSVar13 + 0x2c))();
-          cocos2d::Ref::retain(*(Ref **)((char *)this_ + 0x158));
+          cocos2d::Ref::retain((*(Ref **)&this_->hullCrackSprite));
           local_74 = 0x3f000000;
           local_70 = 0.5;
           local_14._0_1_ = 0xf;
-          (**(code **)(**(int **)((char *)this_ + 0x158) + 0xa0))();
+          (**(code **)(*(*(int **)&this_->hullCrackSprite) + 0xa0))();
           local_14 = CONCAT31(local_14._1_3_,0xc);
-          (**(code **)(**(int **)((char *)this_ + 0x158) + 0x48))();
+          (**(code **)(*(*(int **)&this_->hullCrackSprite) + 0x48))();
         }
       }
-      if (*(Node **)((char *)this_ + 0x19c) != (Node *)0x0) {
-        cocos2d::Node::visit(*(Node **)((char *)this_ + 0x19c));
+      if (this_->topBarNode != (Node *)0x0) {
+        cocos2d::Node::visit(this_->topBarNode);
       }
       if (0.0 < *(float *)(g_gameLogic + 0x124)) {
-        if (*(Node **)((char *)this_ + 0x2c) != (Node *)0x0) {
-          cocos2d::Node::visit(*(Node **)((char *)this_ + 0x2c));
+        if ((*(Node **)&this_->timeCompressionSprite) != (Node *)0x0) {
+          cocos2d::Node::visit((*(Node **)&this_->timeCompressionSprite));
         }
-        if (*(Node **)((char *)this_ + 0x28) != (Node *)0x0) {
-          cocos2d::Node::visit(*(Node **)((char *)this_ + 0x28));
+        if ((*(Node **)&this_->timeCompressionLabel) != (Node *)0x0) {
+          cocos2d::Node::visit((*(Node **)&this_->timeCompressionLabel));
         }
       }
       pcVar20 = visit_exref;
-      if ((*(char *)(*(int *)((char *)this_ + 300) + 4) != '\0') &&
-         (*(char *)(*(int *)((char *)this_ + 300) + 5) == '\0')) {
-        (**(code **)(**(int **)((char *)this_ + 0xe8) + 0x48))();
-        cocos2d::Node::visit(*(Node **)((char *)this_ + 0xe8));
-        if ((*(float *)((char *)this_ + 0x168) == *(float *)((char *)this_ + 0x170)) &&
-           (*(float *)((char *)this_ + 0x16c) == *(float *)((char *)this_ + 0x174))) {
-          *(float *)((char *)this_ + 0x178) = *(float *)((char *)this_ + 0x178) + local_84;
+      if ((*(char *)((*(int *)&this_->renderer) + 4) != '\0') &&
+         (*(char *)((*(int *)&this_->renderer) + 5) == '\0')) {
+        (**(code **)(*(*(int **)&this_->cursorSprite) + 0x48))();
+        cocos2d::Node::visit((*(Node **)&this_->cursorSprite));
+        if ((this_->mouseX == this_->lastMouseX) &&
+           (this_->mouseY == this_->lastMouseY)) {
+          this_->tooltipTimer = this_->tooltipTimer + local_84;
         }
         else {
-          *(undefined4 *)((char *)this_ + 0x178) = 0;
+          (*(undefined4 *)&this_->tooltipTimer) = 0;
         }
-        *(undefined4 *)((char *)this_ + 0x170) = *(undefined4 *)((char *)this_ + 0x168);
-        *(undefined4 *)((char *)this_ + 0x174) = *(undefined4 *)((char *)this_ + 0x16c);
-        if (*(int **)((char *)this_ + 0x118) != (int *)0x0) {
-          iVar14 = **(int **)((char *)this_ + 0x118);
-          iVar15 = (**(code **)(**(int **)((char *)this_ + 0xe8) + 0xb0))();
+        (*(undefined4 *)&this_->lastMouseX) = (*(undefined4 *)&this_->mouseX);
+        (*(undefined4 *)&this_->lastMouseY) = (*(undefined4 *)&this_->mouseY);
+        if ((*(int **)&this_->mouseOverlaySprite) != (int *)0x0) {
+          iVar14 = *(*(int **)&this_->mouseOverlaySprite);
+          iVar15 = (**(code **)(*(*(int **)&this_->cursorSprite) + 0xb0))();
           local_70 = *(float *)(iVar15 + 4);
-          local_90 = *(float **)((char *)this_ + 0x16c);
-          (**(code **)(**(int **)((char *)this_ + 0xe8) + 0xb0))();
+          local_90 = (*(float **)&this_->mouseY);
+          (**(code **)(*(*(int **)&this_->cursorSprite) + 0xb0))();
           (**(code **)(iVar14 + 0x48))();
-          cocos2d::Node::visit(*(Node **)((char *)this_ + 0x118));
+          cocos2d::Node::visit((*(Node **)&this_->mouseOverlaySprite));
         }
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar24,uVar25);
         pcVar20 = visit_exref;
         if ((!bVar4) && (OISConfiguration::tooltips != false)) {
-          pfVar9 = (float *)(**(code **)(**(int **)((char *)this_ + 0xec) + 0xb0))();
-          local_84 = (float)*(int *)((char *)this_ + 0x6c);
-          if (*(float *)((char *)this_ + 0x168) < (float)(*(int *)((char *)this_ + 0x68) - (int)*pfVar9)) {
-            iVar14 = (**(code **)(**(int **)((char *)this_ + 0xe8) + 0xb0))();
+          pfVar9 = (float *)(**(code **)(*(*(int **)&this_->tooltipLabel) + 0xb0))();
+          local_84 = (float)this_->screenHeight;
+          if (this_->mouseX < (float)(this_->screenWidth - (int)*pfVar9)) {
+            iVar14 = (**(code **)(*(*(int **)&this_->cursorSprite) + 0xb0))();
             local_84 = local_84 - *(float *)(iVar14 + 4);
-            iVar14 = (**(code **)(**(int **)((char *)this_ + 0xf0) + 0xb0))();
+            iVar14 = (**(code **)(*(*(int **)&this_->tooltipBackground) + 0xb0))();
             local_74 = 0;
-            if (*(float *)((char *)this_ + 0x16c) < local_84 - *(float *)(iVar14 + 4)) {
+            if (this_->mouseY < local_84 - *(float *)(iVar14 + 4)) {
               local_70 = 1.0;
               local_14._0_1_ = 0x13;
-              (**(code **)(**(int **)((char *)this_ + 0xf0) + 0xa0))();
+              (**(code **)(*(*(int **)&this_->tooltipBackground) + 0xa0))();
               local_14 = CONCAT31(local_14._1_3_,0xc);
-              iVar14 = **(int **)((char *)this_ + 0xf4);
-              iVar15 = (**(code **)(**(int **)((char *)this_ + 0xe8) + 0xb0))();
+              iVar14 = *(*(int **)&this_->tooltipNode);
+              iVar15 = (**(code **)(*(*(int **)&this_->cursorSprite) + 0xb0))();
               local_70 = *(float *)(iVar15 + 4);
-              local_90 = *(float **)((char *)this_ + 0x16c);
-              (**(code **)(**(int **)((char *)this_ + 0xe8) + 0xb0))();
+              local_90 = (*(float **)&this_->mouseY);
+              (**(code **)(*(*(int **)&this_->cursorSprite) + 0xb0))();
             }
             else {
               local_70 = 0.0;
               local_14._0_1_ = 0x12;
-              (**(code **)(**(int **)((char *)this_ + 0xf0) + 0xa0))();
+              (**(code **)(*(*(int **)&this_->tooltipBackground) + 0xa0))();
               local_14 = CONCAT31(local_14._1_3_,0xc);
-              local_70 = *(float *)((char *)this_ + 0x16c);
-              iVar14 = **(int **)((char *)this_ + 0xf4);
-              (**(code **)(**(int **)((char *)this_ + 0xe8) + 0xb0))();
+              local_70 = this_->mouseY;
+              iVar14 = *(*(int **)&this_->tooltipNode);
+              (**(code **)(*(*(int **)&this_->cursorSprite) + 0xb0))();
             }
 LAB_00558c26:
             (**(code **)(iVar14 + 0x48))();
           }
           else {
-            iVar14 = (**(code **)(**(int **)((char *)this_ + 0xe8) + 0xb0))();
+            iVar14 = (**(code **)(*(*(int **)&this_->cursorSprite) + 0xb0))();
             local_84 = local_84 - *(float *)(iVar14 + 4);
-            iVar14 = (**(code **)(**(int **)((char *)this_ + 0xf0) + 0xb0))();
+            iVar14 = (**(code **)(*(*(int **)&this_->tooltipBackground) + 0xb0))();
             local_74 = 0x3f800000;
-            if (*(float *)((char *)this_ + 0x16c) < local_84 - *(float *)(iVar14 + 4)) {
+            if (this_->mouseY < local_84 - *(float *)(iVar14 + 4)) {
               local_70 = 1.0;
               local_14._0_1_ = 0x11;
-              (**(code **)(**(int **)((char *)this_ + 0xf0) + 0xa0))();
+              (**(code **)(*(*(int **)&this_->tooltipBackground) + 0xa0))();
               local_14 = CONCAT31(local_14._1_3_,0xc);
-              iVar14 = **(int **)((char *)this_ + 0xf4);
-              (**(code **)(**(int **)((char *)this_ + 0xe8) + 0xb0))();
+              iVar14 = *(*(int **)&this_->tooltipNode);
+              (**(code **)(*(*(int **)&this_->cursorSprite) + 0xb0))();
               goto LAB_00558c26;
             }
             local_70 = 0.0;
             local_14._0_1_ = 0x10;
-            (**(code **)(**(int **)((char *)this_ + 0xf0) + 0xa0))();
+            (**(code **)(*(*(int **)&this_->tooltipBackground) + 0xa0))();
             local_14 = CONCAT31(local_14._1_3_,0xc);
-            (**(code **)(**(int **)((char *)this_ + 0xf4) + 0x48))();
+            (**(code **)(*(*(int **)&this_->tooltipNode) + 0x48))();
           }
           pcVar20 = visit_exref;
-          if (1.2 <= *(float *)((char *)this_ + 0x178)) {
-            cocos2d::Node::visit(*(Node **)((char *)this_ + 0xf4));
+          if (1.2 <= this_->tooltipTimer) {
+            cocos2d::Node::visit(this_->tooltipNode);
           }
         }
       }
@@ -2011,19 +2011,19 @@ LAB_00558c26:
         (*pcVar20)();
         (*pcVar20)();
       }
-      if (*(int *)((char *)this_ + 0x154) != 0) {
+      if ((*(int *)&this_->warningSprite) != 0) {
         (*pcVar20)();
       }
-      if (*(int *)((char *)this_ + 0x158) != 0) {
+      if ((*(int *)&this_->hullCrackSprite) != 0) {
         (*pcVar20)();
       }
     }
 LAB_00558e46:
-    (**(code **)(**(int **)((char *)this_ + 0x120) + 0x2a4))();
+    (**(code **)(*(*(int **)&this_->screenTexture) + 0x2a4))();
     pTVar22 = (Texture2D *)
-              (**(code **)(*(int *)(*(int *)(*(int *)((char *)this_ + 0x120) + 0x2ec) + 0x278) + 0xc))();
-    cocos2d::Sprite3D::setTexture(*(Sprite3D **)((char *)this_ + 0x11c),pTVar22);
-    *(undefined2 *)((char *)this_ + 0x70) = 0;
+              (**(code **)(*(int *)(*(int *)((*(int *)&this_->screenTexture) + 0x2ec) + 0x278) + 0xc))();
+    cocos2d::Sprite3D::setTexture(this_->screenSprite,pTVar22);
+    (*(undefined2 *)&this_->needsRedraw) = 0;
   }
   puVar3 = puStack_20;
   if (0xf < local_40) {
