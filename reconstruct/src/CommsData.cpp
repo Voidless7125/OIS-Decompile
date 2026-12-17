@@ -120,7 +120,7 @@ int CommsData::getDraftCount()
       *(undefined4 *)((char *)pEVar4 + 0x24) = 0;
       *(undefined4 *)((char *)pEVar4 + 0x28) = 0;
     }
-    pbVar5 = ghidra::lib::_Find_unchecked_t
+    pbVar5 = ghidra::lib::_Find_unchecked___x28_x29
                        (*(std::string **)(*(int *)((char *)pEVar4 + 0x20) + uVar8 * 4),unaff_EDI,
                         unaff_ESI);
     if (pbVar5 == pbVar1) {
