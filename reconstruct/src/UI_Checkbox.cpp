@@ -8,13 +8,13 @@
 void UI_Checkbox::cleanupRender()
 
 {
-  if (*(int **)((char *)this + 0x428) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x428) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x428) = 0;
+  if ((*(int **)&this->checkboxSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->checkboxSprite) + 0x138))(1);
+    (*(undefined4 *)&this->checkboxSprite) = 0;
   }
-  if (*(int **)((char *)this + 0x42c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x42c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x42c) = 0;
+  if ((*(int **)&this->textLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->textLabel) + 0x138))(1);
+    (*(undefined4 *)&this->textLabel) = 0;
   }
   return;
 }
@@ -49,17 +49,17 @@ void UI_Checkbox::render()
   }
   else {
     pcVar5 = "%c_Checkbox_Filled.png";
-    if (**(char **)((char *)this + 0x434) == '\0') {
+    if (*this->boundValue == '\0') {
       pcVar5 = "%c_Checkbox.png";
     }
   }
   strUsingArgs((char *)&stack0xffffffb8,pcVar5);
   pSVar2 = loadSprite(*(std::string *)(&stack0xffffffb8));
-  *(Sprite **)((char *)this + 0x428) = pSVar2;
+  this->checkboxSprite = pSVar2;
   (**(code **)(*(int *)this + 0x10c))();
   cVar6 = '8';
   if (((char *)this)[0x27c] != (byte)0x0) {
-    if (**(char **)((char *)this + 0x434) == '\0') {
+    if (*this->boundValue == '\0') {
       cVar6 = *(char *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0xd4);
     }
     else {
@@ -72,21 +72,21 @@ void UI_Checkbox::render()
   }
   strUsingArgs((char *)&stack0xffffffb4,"`%c%s",(int)cVar6,pUVar3);
   pUVar4 = UIText::create(*(std::string *)(&stack0xffffffb4), 0.0f, false);
-  *(UIText **)((char *)this + 0x42c) = pUVar4;
+  this->textLabel = pUVar4;
   local_18 = 0;
   local_14 = 0x3f000000;
   // [seh] local_8 = 0;
   (**(code **)(*(int *)pUVar4 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  iVar1 = **(int **)((char *)this + 0x42c);
-  (**(code **)(**(int **)((char *)this + 0x428) + 0xb0))();
+  iVar1 = *(*(int **)&this->textLabel);
+  (**(code **)(*(*(int **)&this->checkboxSprite) + 0xb0))();
   (**(code **)(iVar1 + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   iVar1 = *(int *)this;
   new (local_20) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
   (**(code **)(iVar1 + 0xac))();
-  ((char *)this)[0x431] = ((char *)this)[0x27c];
-  ((char *)this)[0x430] = **(UI_Checkbox **)((char *)this + 0x434);
+  this->lastEnabled = ((char *)this)[0x27c];
+  this->lastValue = *(*(UI_Checkbox **)&this->boundValue);
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;
   return;
@@ -97,7 +97,7 @@ void UI_Checkbox::render()
 void UI_Checkbox::specialDataCheckFunction(float param_1)
 
 {
-  if ((((char *)this)[0x27c] != ((char *)this)[0x431]) || (((char *)this)[0x430] != **(UI_Checkbox **)((char *)this + 0x434))) {
+  if ((((char *)this)[0x27c] != this->lastEnabled) || (this->lastValue != *(*(UI_Checkbox **)&this->boundValue))) {
     (**(code **)(*(int *)this + 0x294))();
   }
   return;
@@ -119,7 +119,7 @@ void UI_Checkbox::mouseUp()
   // [cookie] SVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  **(char **)((char *)this + 0x434) = **(char **)((char *)this + 0x434) == '\0';
+  *this->boundValue = *this->boundValue == '\0';
   (**(code **)(*(int *)this + 0x294))();
   runDataInputSync(SVar1);
   // [seh] ExceptionList = local_10;
