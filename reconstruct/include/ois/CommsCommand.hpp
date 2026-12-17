@@ -6,8 +6,31 @@
 
 class CommsCommand {
 public:
+// M2 batch 6 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/CommsCommand.c
+// (2 definitions, 38 receiver-relative accesses -> 11 distinct own offsets 0x000..0x074), the ctor
+// :37-50 (three strings, bool flag, std::function storage + _Myimpl), the dtor :125-179 and the
+// consumer Screen_PC.c (ctor build :63-206 with vector stride 0x78 at :88/:117/:146/:175/:204,
+// local_90[120] :24; render reads name :996-1010, executable :1001-1008, handler impl :780-785 /
+// :826-830; dtor walk :245-250 divides by 0x78).
+//
+// sizeof(CommsCommand) == 0x78 (120).  No base class, no vtable.  32-bit MSVC: pointers 4 bytes,
+// std::string 0x18, std::function 0x28 (0x24 inline storage + 4-byte _Myimpl pointer).
+// Layout: std::string name +0x000 ("MAIL"), std::string publisher +0x018 ("Tribalt Precision"),
+// std::string version +0x030 ("3.02"), bool executable +0x048, std::function storage +0x050
+// (0x24 bytes) + _Myimpl +0x074.
+// Evidence: .agent/commscommand_offsets.md; asserts in .agent/check_commscommand_layout.cpp.
+    std::string name;                          // +0x000  embedded std::string (0x18 bytes: buffer +0x00, size +0x10, cap +0x14): command/file name; ctor copies its 1st string parameter here (:37, Screen_PC.c:77 "MAIL"); render prints it as the command filename (" `%c%s.%s") :996-1010) and the file viewer uses it (:1102-1157); the dtor frees the heap buffer when cap > 0xf and clears the string (:161-179)
+    std::string publisher;                     // +0x018  embedded std::string (0x18 bytes: buffer +0x18, size +0x28, cap +0x2c): 2nd string parameter of the ctor (:39-40), which Screen_PC.c fills with the vendor name "Tribalt Precision" (Screen_PC.c:69, :98); freed/cleared by the dtor when cap > 0xf (:146-160)
+    std::string version;                       // +0x030  embedded std::string (0x18 bytes: buffer +0x30, size +0x40, cap +0x44): 3rd string parameter of the ctor (:42-43), which Screen_PC.c fills with the version string "3.02" (Screen_PC.c:65, :94, :123); freed/cleared by the dtor when cap > 0xf (:131-145)
+    bool executable;                           // +0x048  executable flag byte (ctor's bool parameter :44; the Screen_PC.c ctor pushes 1 for the built-in commands, disasm 0x546ef0 `push 1`): render picks the file extension "EXE" when non-zero and "COM" when zero (Screen_PC.c:1001-1008) and the file viewer picks "!APPLICATION" vs "0UTILITY" (Screen_PC.c:1325-1327, :1470-1473)
+    char pad_0x049[7];                         // +0x049  alignment filler before the std::function storage at +0x50
+    undefined4 funcStorage[9];                 // +0x050  inline storage of the std::function<void(bool, std::vector<std::string>)> handler (0x24 bytes); the ctor clones the source handler's impl through its vtable slot 0 into this storage (:47-49); Screen_PC::render invokes it (or throws _Xbad_function_call when +0x74 is null) (Screen_PC.c:780-785, :826-830); the dtor calls impl vtable slot +0x10 with `impl != &this->funcStorage` (:125-130)
+    void * funcImpl;                           // +0x074  std::function _Myimpl pointer of the handler: zeroed by the ctor (:45); set to the clone returned by the source impl's vtable slot 0 (:47-49); tested non-null before invoking the handler (Screen_PC.c:780-784, :826-829); the dtor calls its vtable slot +0x10 with `impl != &this->funcStorage` and zeroes the pointer (:125-130)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     CommsCommand(void * param_2);
     ~CommsCommand();
     CommsCommand() {}
 
 };
+static_assert(sizeof(CommsCommand) == 0x78, "sizeof(CommsCommand)");

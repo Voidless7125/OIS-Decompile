@@ -6,6 +6,40 @@
 
 class UI_Image {
 public:
+// M2 batch 6 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Image.c
+// (7 definitions, 203 receiver-relative accesses -> 30 distinct offsets, 15 own 0x428..0x494), the
+// ctor :29-45 (every own field initialised), the vector deleting dtor :69-79 (operator_delete
+// 0x498 :76, frees the three strings, frame vector and Sprite :100-170) and the factory
+// Screen_Custom.c:1427-1448 (`operator_new(0x498)`, UI_Image::UI_Image :1446, +0x468 copied from
+// Widget+0x18 :1448).
+//
+// sizeof(UI_Image) == 0x498 (1176).  32-bit MSVC: pointers 4 bytes, float 4, std::string 0x18.
+// Base is ScreenElement 0x428 (dtor :168-170 resets ScreenElement::vftable and destroys Widget at
+// +0x290 / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots
+// +0x10c/+0x290/+0x294, dirty byte +0x288, Widget content size +0x2a0/+0x2a4, Widget text map
+// +0x3f8, Widget function pointer +0x3e4, ScreenElement flag +0x2e0) are inherited ScreenElement
+// fields. Own layout: frameCount +0x428, frameDuration float +0x42c, frameTimer float +0x430,
+// currentFrame int +0x434, imageName std::string +0x438, formatString std::string +0x450,
+// flag byte +0x468, currentSprite Sprite* +0x46c, unused +0x470, cachedImageName std::string +0x474,
+// std::vector<Sprite*> frameSprites +0x48c/+0x490/+0x494.
+// Evidence: .agent/ui_image_offsets.md; asserts in .agent/check_ui_image_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); ctor UI_Image.c:27, dtor :168-170
+    int frameCount;                            // +0x428  number of animation frames (ctor param_5 :29; factory passes widget+0x50 or constant 1, Screen_Custom.c:1434, :1444): cacheFrames loads one frame when < 2 (:313) and loops frameCount numbered frames ("%s%d.%s") when > 0 (:357-421); specialDataCheckFunction divides frameDuration by it (:553) and only animates when > 1 (:551)
+    float frameDuration;                       // +0x42c  total animation duration in seconds (ctor param_6 :31; factory passes widget+0x54 or 0.0, Screen_Custom.c:1433, :1443): specialDataCheckFunction computes the per-frame interval frameDuration / frameCount (:553) and wraps the timer on it (:555-557)
+    float frameTimer;                          // +0x430  animation timer accumulator: ctor zeroes it (:32); specialDataCheckFunction adds the frame delta (:552, :554), wraps by subtracting the per-frame interval (:557) and resets it to 0 when the image name changes (:533)
+    int currentFrame;                          // +0x434  index of the current frame: ctor zeroes it (:33); render indexes the frame vector with it (:249); specialDataCheckFunction resets it on name change (:532), increments it on each timer wrap (:556) and wraps it to 0 at the vector size (:558-561)
+    std::string imageName;                     // +0x438  embedded std::string (0x18 bytes: buffer +0x438, size +0x448, cap +0x44c): current image name / sprite path template; ctor copies param_7 into it (:34); cacheFrames copies it into abStack_78 for loadSprite (:314, :360); render compares it with _Traits_equal (:218-224) to decide whether to drop the cached frames; specialDataCheckFunction rewrites it from the strUsingArgs format when the widget text changes (:514-531); dtor frees the heap buffer (:149-167)
+    std::string formatString;                  // +0x450  embedded std::string (0x18 bytes: buffer +0x450, size +0x460, cap +0x464): format pattern for the image name (ctor param_7 :36); specialDataCheckFunction passes it (or its heap pointer) to strUsingArgs as the format string (:490-498); dtor frees the heap buffer (:134-148)
+    bool flag_0x468;                           // +0x468  byte flag initialised to 0 by the ctor (:37) and overwritten by the factory from Widget+0x18 (Widget::field_0x018, Screen_Custom.c:1448); never read in UI_Image.c itself
+    char pad_0x469[3];                         // +0x469  alignment filler before the Sprite pointer at +0x46c
+    Sprite * currentSprite;                    // +0x46c  currently displayed frame Sprite: ctor zeroes it (:38); render stores the frame vector entry here (:249-250), reads its texture-rect virtual +0xa0 and sets its position +0x48 and displays it via node virtual +0x10c (:257-261); cleanupRender/ctor dtor release it through vtable slot +0x138 (autorelease, arg 1) and zero it (:101-104, :181-184)
+    undefined4 field_0x470;                    // +0x470  zeroed by the ctor (:39); never read or written elsewhere in this dump (unused placeholder)
+    std::string cachedImageName;               // +0x474  embedded std::string (0x18 bytes: buffer +0x474, size +0x484, cap +0x488): cleared by the ctor (:40-42); cacheFrames assigns imageName into it (:425-431); freed by the dtor (:119-133); never read in this dump
+    void * frameSpritesBegin;                  // +0x48c  std::vector<Sprite *> begin (4-byte elements): ctor zeroes the triple +0x48c/+0x490/+0x494 (:43-45); cacheFrames push_back/_Emplace_reallocate the loaded Sprite* frames (:345-353, :408-416); render iterates it to autorelease the old frames and resets end = begin (:225-241), then reads the entry at currentFrame (:249); specialDataCheckFunction computes (end-begin)>>2 (:558); dtor frees the block (:105-118)
+    void * frameSpritesEnd;                    // +0x490  std::vector<Sprite *> end pointer for +0x48c: zeroed by the ctor (:44); advanced +4 per pushed frame (:352, :416); render resets it to begin (:241) and compares against begin to see whether the vector is empty (< 4 bytes :243-248); specialDataCheckFunction computes its size (:558); dtor zeroes it (:116)
+    void * frameSpritesCap;                    // +0x494  std::vector<Sprite *> capacity pointer for +0x48c: zeroed by the ctor (:45); compared with end before _Emplace_reallocate (:346, :409) and used by the dtor to compute the freed block size (cap-begin)&~3 (:107); zeroed by the dtor (:117)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     UI_Image(ScreenInterface * param_1, Widget * param_2, bool * param_3, undefined4 param_5, undefined4 param_6, void * param_7);
     ~UI_Image();
     void cleanupRender();
@@ -15,3 +49,4 @@ public:
     UI_Image() {}
 
 };
+static_assert(sizeof(UI_Image) == 0x498, "sizeof(UI_Image)");
