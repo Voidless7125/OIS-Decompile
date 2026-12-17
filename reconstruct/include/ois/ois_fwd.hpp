@@ -386,13 +386,13 @@ struct Junk { unsigned char _unknown_layout; };
 struct LPCRITICAL_SECTION { unsigned char _unknown_layout; };
 struct LPVOID { unsigned char _unknown_layout; };
 struct List { unsigned char _unknown_layout; };
-struct LogPriority { unsigned char _unknown_layout; };
+typedef int LogPriority;          // M3 pilot: enum LogPriority (Ghidra types/l.h:277), 4-byte
 struct MeshCategory { unsigned char _unknown_layout; };
 struct Mod { unsigned char _unknown_layout; };
 struct ModuleConfiguration { unsigned char _unknown_layout; };
 struct ModuleSaleInstance { unsigned char _unknown_layout; };
 struct ModuleSlotType { unsigned char _unknown_layout; };
-struct ModuleType { unsigned char _unknown_layout; };
+typedef int ModuleType;           // M3 pilot: enum ModuleType (Ghidra types/m.h:322), 4-byte
 struct NavPointType { unsigned char _unknown_layout; };
 struct OrbitState { unsigned char _unknown_layout; };
 struct OverlaySegment { unsigned char _unknown_layout; };
@@ -421,7 +421,7 @@ struct PathNode { unsigned char _unknown_layout; };
 // (`Pool<PathNode>::TakeObject((Pool<PathNode> *)(pPVar + 0x84))`), not the
 // template itself; the pool object is always reached through a raw offset.
 template <class T> struct Pool { static T *TakeObject(Pool<T> *pool); };
-struct Quadrant { unsigned char _unknown_layout; };
+typedef int Quadrant;             // M3 pilot: enum Quadrant (Ghidra types/q.h:89), 4-byte
 struct Resolution { unsigned char _unknown_layout; };
 struct ScenarioCategory { unsigned char _unknown_layout; };
 struct ScenarioType { unsigned char _unknown_layout; };
@@ -436,7 +436,12 @@ struct ShipDataType { unsigned char _unknown_layout; };
 struct ShipLook { unsigned char _unknown_layout; };
 struct ShipTextDataType { unsigned char _unknown_layout; };
 struct SimpleMutex { unsigned char _unknown_layout; };
-struct Sound { unsigned char _unknown_layout; };
+// M3 pilot: Sound is an enum in the Ghidra type dump (Decompile C/ois.exe/types/s.h:820
+// `typedef enum Sound {} Sound;` - enumerators stripped), 4-byte int storage; call sites
+// assign integer values (0..47 observed across reconstruct/src, e.g. 8/9/10/24/43/44/45
+// in ShipInterface.cpp).  Typed as int (same convention as the 4-byte enum fields in the
+// class headers) until enumerator names are recovered.
+typedef int Sound;
 struct SoundSpace { unsigned char _unknown_layout; };
 struct StateModifier { unsigned char _unknown_layout; };
 struct StellarCategory { unsigned char _unknown_layout; };
