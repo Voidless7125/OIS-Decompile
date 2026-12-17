@@ -1795,7 +1795,7 @@ LAB_0055ff9a:
       fStack_9c = (float)(iVar7 + 2) / *pfVar11;
       fStack_a0 = 7.899847e-39;
       (**(code **)(iVar20 + 0x24))();
-      iVar20 = (*(int *)(pUVar19 + 4) - *(int *)pUVar19) / 0x18;
+      iVar20 = (*(int *)((char *)pUVar19 + 4) - *(int *)pUVar19) / 0x18;
       iVar7 = *(*(int **)&pUVar4->backgroundSprite);
       fStack_a0 = 7.899948e-39;
       iVar8 = (**(code **)(iVar7 + 0xb0))();
