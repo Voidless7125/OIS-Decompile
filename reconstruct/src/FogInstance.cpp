@@ -86,7 +86,7 @@ void FogInstance::resetFog()
         fVar9 = ((Vec2 *)&local_3c)->getDistanceSq(*(Vec2 *)&local_4c);
         local_14 = (FogInstance *)(0x5f3759df - ((uint)fVar9 >> 1));
         // [seh] local_8._0_1_ = 0;
-        if ((1.5 - fVar9 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 * fVar9 <
+        if ((1.5 - fVar9 * 0.5 * (float)(int)local_14 * (float)(int)local_14) * (float)(int)local_14 * fVar9 <
             600.0) {
           local_34 = local_3c;
           local_30 = local_38;
