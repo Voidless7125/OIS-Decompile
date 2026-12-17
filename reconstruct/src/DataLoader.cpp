@@ -30742,9 +30742,9 @@ void DataLoader::configureWidgetExistValues(Widget * hg_pdb_p0, std::string hg_p
     pnVar9 = (nothrow_t *)(in_stack_00000018 + 1);
     pbVar5 = param_1;
     if ((nothrow_t *)0xfff < pnVar9) {
-      pbVar5 = *(std::string **)(param_1 + -4);
+      pbVar5 = *(std::string **)((char *)param_1 - 4);
       pnVar9 = (nothrow_t *)(in_stack_00000018 + 0x24);
-      if ((std::string *)0x1f < param_1 + (-4 - (int)pbVar5)) {
+      if ((std::string *)0x1f < (std::string *)((char *)param_1 + (-4 - (int)pbVar5))) {
                     // WARNING: Subroutine does not return
         _invalid_parameter_noinfo_noreturn();
       }
@@ -32297,7 +32297,7 @@ LAB_004669f7:
         ghidra::str::assign((std::string *)local_2c,"cursor",6);
         // [seh] local_8 = 0x17;
         pvVar11 = ghidra::lib::map__operator_x5b_x5d(this_02,(std::string *)local_2c);
-        ghidra::str::ctor(local_f0,(std::string *)(local_c0 + *(int *)pvVar11))
+        ghidra::str::ctor(local_f0,(std::string *)((char *)local_c0 + *(int *)pvVar11))
         ;
         splitStringBy(*(std::string *)(local_f0), ',');
         // [seh] local_8._0_1_ = 0x19;
@@ -32364,7 +32364,7 @@ LAB_004669f7:
           new (pRVar1) cocos2d::Rect((Rect *)&local_6c);
           // [seh] local_8 = CONCAT31(local_8._1_3_,0x1b);
           ghidra::str::ctor
-                    ((std::string *)(pRVar1 + 0x10),(std::string *)local_5c);
+                    ((std::string *)((char *)pRVar1 + 0x10),(std::string *)local_5c);
           *(int *)((char *)this_ + 0x74) = *(int *)((char *)this_ + 0x74) + 0x28;
         }
         // [seh] local_8._0_1_ = 0x19;
@@ -32387,7 +32387,7 @@ LAB_004669f7:
         // [seh] local_8._1_3_ = 0xffffff;
         ghidra::lib::vector___Tidy((ghidra::vector *)&local_38);
         local_c4 = local_c4 + 1;
-        local_c0 = local_c0 + 0x18;
+        local_c0 = (Rect *)((char *)local_c0 + 0x18);
       } while( true );
     }
   }
@@ -32467,7 +32467,7 @@ LAB_004669f7:
       new (pRVar1) cocos2d::Rect((Rect *)&local_94);
       // [seh] local_8 = CONCAT31(local_8._1_3_,0x15);
       ghidra::str::ctor
-                ((std::string *)(pRVar1 + 0x10),(std::string *)local_84);
+                ((std::string *)((char *)pRVar1 + 0x10),(std::string *)local_84);
       *(int *)((char *)this_ + 0x74) = *(int *)((char *)this_ + 0x74) + 0x28;
     }
     ((MouseCursor *)&local_94)->~MouseCursor();
@@ -36371,7 +36371,7 @@ LAB_0046dda4:
         // [seh] local_8 = 6;
         pvVar3 = ghidra::lib::map__operator_x5b_x5d(this_01,(std::string *)local_2c);
         ghidra::str::ctor
-                  ((std::string *)local_44,(std::string *)(pSVar11 + *(int *)pvVar3));
+                  ((std::string *)local_44,(std::string *)((char *)pSVar11 + *(int *)pvVar3));
         // [seh] local_8 = CONCAT31(local_8._1_3_,8);
         if (0xf < local_18) {
           pnVar7 = (nothrow_t *)(local_18 + 1);
@@ -36433,9 +36433,9 @@ LAB_0046dda4:
           pppuStack_8c = (undefined4 ***)0x46e16e;
           operator_delete(ppppuVar6,pnVar7);
         }
-        pSVar8 = local_60 + 1;
+        pSVar8 = (Stats *)((char *)local_60 + 1);
         local_34 = 0;
-        pSVar11 = local_68 + 0x18;
+        pSVar11 = (Stats *)((char *)local_68 + 0x18);
         local_30 = 0xf;
         local_44[0] = (undefined4 ***)((uint)local_44[0] & 0xffffff00);
       } while( true );
