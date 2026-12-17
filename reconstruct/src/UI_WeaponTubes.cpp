@@ -27,36 +27,36 @@ UI_WeaponTubes::~UI_WeaponTubes()
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
   uVar7 = 0;
-  iVar5 = *(int *)((char *)this + 0x428);
-  if (*(int *)((char *)this + 0x42c) - iVar5 >> 2 != 0) {
+  iVar5 = (*(int *)&this->tubeSpritesBegin);
+  if ((*(int *)&this->tubeSpritesEnd) - iVar5 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar5 + uVar7 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1,uVar3);
-        *(undefined4 *)(*(int *)((char *)this + 0x428) + uVar7 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->tubeSpritesBegin) + uVar7 * 4) = 0;
       }
       uVar7 = uVar7 + 1;
-      iVar5 = *(int *)((char *)this + 0x428);
-    } while (uVar7 < (uint)(*(int *)((char *)this + 0x42c) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->tubeSpritesBegin);
+    } while (uVar7 < (uint)((*(int *)&this->tubeSpritesEnd) - iVar5 >> 2));
   }
-  *(int *)((char *)this + 0x42c) = iVar5;
+  (*(int *)&this->tubeSpritesEnd) = iVar5;
   uVar3 = 0;
-  iVar5 = *(int *)((char *)this + 0x434);
-  if (*(int *)((char *)this + 0x438) - iVar5 >> 2 != 0) {
+  iVar5 = (*(int *)&this->labelTextsBegin);
+  if ((*(int *)&this->labelTextsEnd) - iVar5 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar5 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x434) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->labelTextsBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar5 = *(int *)((char *)this + 0x434);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x438) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->labelTextsBegin);
+    } while (uVar3 < (uint)((*(int *)&this->labelTextsEnd) - iVar5 >> 2));
   }
-  *(int *)((char *)this + 0x438) = iVar5;
-  pvVar2 = *(void **)((char *)this + 0x434);
+  (*(int *)&this->labelTextsEnd) = iVar5;
+  pvVar2 = this->labelTextsBegin;
   if (pvVar2 != (void *)0x0) {
-    pnVar6 = (nothrow_t *)(*(int *)((char *)this + 0x43c) - (int)pvVar2 & 0xfffffffc);
+    pnVar6 = (nothrow_t *)((*(int *)&this->labelTextsCap) - (int)pvVar2 & 0xfffffffc);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar6) {
       pvVar4 = *(void **)((int)pvVar2 + -4);
@@ -64,13 +64,13 @@ UI_WeaponTubes::~UI_WeaponTubes()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar4))) goto LAB_0058fbea;
     }
     operator_delete(pvVar4,pnVar6);
-    *(undefined4 *)((char *)this + 0x434) = 0;
-    *(undefined4 *)((char *)this + 0x438) = 0;
-    *(undefined4 *)((char *)this + 0x43c) = 0;
+    (*(undefined4 *)&this->labelTextsBegin) = 0;
+    (*(undefined4 *)&this->labelTextsEnd) = 0;
+    (*(undefined4 *)&this->labelTextsCap) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x428);
+  pvVar2 = this->tubeSpritesBegin;
   if (pvVar2 != (void *)0x0) {
-    pnVar6 = (nothrow_t *)(*(int *)((char *)this + 0x430) - (int)pvVar2 & 0xfffffffc);
+    pnVar6 = (nothrow_t *)((*(int *)&this->tubeSpritesCap) - (int)pvVar2 & 0xfffffffc);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar6) {
       pvVar4 = *(void **)((int)pvVar2 + -4);
@@ -82,9 +82,9 @@ LAB_0058fbea:
       }
     }
     operator_delete(pvVar4,pnVar6);
-    *(undefined4 *)((char *)this + 0x428) = 0;
-    *(undefined4 *)((char *)this + 0x42c) = 0;
-    *(undefined4 *)((char *)this + 0x430) = 0;
+    (*(undefined4 *)&this->tubeSpritesBegin) = 0;
+    (*(undefined4 *)&this->tubeSpritesEnd) = 0;
+    (*(undefined4 *)&this->tubeSpritesCap) = 0;
   }
   *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
@@ -103,33 +103,33 @@ void UI_WeaponTubes::cleanupRender()
   uint uVar3;
   
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x428);
-  if (*(int *)((char *)this + 0x42c) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->tubeSpritesBegin);
+  if ((*(int *)&this->tubeSpritesEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x428) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->tubeSpritesBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x428);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x42c) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->tubeSpritesBegin);
+    } while (uVar3 < (uint)((*(int *)&this->tubeSpritesEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x42c) = iVar2;
+  (*(int *)&this->tubeSpritesEnd) = iVar2;
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x434);
-  if (*(int *)((char *)this + 0x438) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->labelTextsBegin);
+  if ((*(int *)&this->labelTextsEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x434) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->labelTextsBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x434);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x438) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->labelTextsBegin);
+    } while (uVar3 < (uint)((*(int *)&this->labelTextsEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x438) = iVar2;
+  (*(int *)&this->labelTextsEnd) = iVar2;
   return;
 }
 
@@ -187,7 +187,7 @@ void UI_WeaponTubes::render()
   if (((piVar1 != (int *)0x0) && (cVar3 = (**(code **)(*piVar1 + 0x10))(), cVar3 != '\0')) &&
      (cVar3 = (**(code **)(**(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20) + 0x1c))
                         (), cVar3 != '\0')) {
-    this_00 = (ghidra::vector *)((char *)this + 0x428);
+    this_00 = (ghidra::vector *)&this->tubeSpritesBegin;
     local_2c = 0xf;
     local_34 = 0;
     local_3c = 0x3c;
@@ -197,14 +197,14 @@ void UI_WeaponTubes::render()
       pSVar5 = loadSprite(*(std::string *)(&stack0xffffff8c));
       (**(code **)(*(int *)pSVar5 + 0x48))();
       (**(code **)(*(int *)pUVar10 + 0x10c))();
-      ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);
-      if (*(AnimationFrames ***)((char *)this + 0x430) == ppAVar2) {
+      ppAVar2 = (*(AnimationFrames ***)&this->tubeSpritesEnd);
+      if ((*(AnimationFrames ***)&this->tubeSpritesCap) == ppAVar2) {
         local_38 = pSVar5;
         ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,(AnimationFrames **)&local_38);
       }
       else {
         *ppAVar2 = (AnimationFrames *)pSVar5;
-        *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
+        (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
       }
       iVar8 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20);
       local_38 = *(Sprite **)(local_3c + iVar8);
@@ -221,13 +221,13 @@ void UI_WeaponTubes::render()
         }
         (**(code **)(*(int *)local_30 + 0x48))();
         (**(code **)(*(int *)pUVar10 + 0x10c))();
-        ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);
-        if (*(AnimationFrames ***)((char *)this + 0x430) == ppAVar2) {
+        ppAVar2 = (*(AnimationFrames ***)&this->tubeSpritesEnd);
+        if ((*(AnimationFrames ***)&this->tubeSpritesCap) == ppAVar2) {
           ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,&local_30);
         }
         else {
           *ppAVar2 = local_30;
-          *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
+          (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
         }
         strUsingArgs((char *)&stack0xffffff80);
         pUVar6 = UIText::create(*(std::string *)(&stack0xffffff80), 0.0f, false);
@@ -238,13 +238,13 @@ void UI_WeaponTubes::render()
         (**(code **)(*(int *)pUVar6 + 0x48))();
         pUVar10 = local_28;
         (**(code **)(*(int *)local_28 + 0x10c))();
-        ppAVar2 = *(AnimationFrames ***)(pUVar10 + 0x438);
-        if (*(AnimationFrames ***)(pUVar10 + 0x43c) == ppAVar2) {
-          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pUVar10 + 0x434),ppAVar2,&local_30);
+        ppAVar2 = (*(AnimationFrames ***)&pUVar10->labelTextsEnd);
+        if ((*(AnimationFrames ***)&pUVar10->labelTextsCap) == ppAVar2) {
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pUVar10->labelTextsBegin,ppAVar2,&local_30);
         }
         else {
           *ppAVar2 = local_30;
-          *(int *)(pUVar10 + 0x438) = *(int *)(pUVar10 + 0x438) + 4;
+          (*(int *)&pUVar10->labelTextsEnd) = (*(int *)&pUVar10->labelTextsEnd) + 4;
         }
         pSVar5 = local_38;
         if ((local_38 == (Sprite *)0x0) || (*(Ship *)(local_38 + 0x3bc) == (byte)0x0)) {
@@ -261,13 +261,13 @@ void UI_WeaponTubes::render()
         }
         (**(code **)(*(int *)local_30 + 0x48))();
         (**(code **)(*(int *)local_28 + 0x10c))();
-        ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);
-        if (*(AnimationFrames ***)((char *)this + 0x430) == ppAVar2) {
+        ppAVar2 = (*(AnimationFrames ***)&this->tubeSpritesEnd);
+        if ((*(AnimationFrames ***)&this->tubeSpritesCap) == ppAVar2) {
           ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,&local_30);
         }
         else {
           *ppAVar2 = local_30;
-          *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
+          (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
         }
         if ((pSVar5 == (Sprite *)0x0) || (*(Ship *)(pSVar5 + 0x3fc) == (byte)0x0)) {
           pAStack_9c = (AnimationFrames *)((uint)((ghidra_u4 *)&pAStack_9c)->_1_3_ << 8);
@@ -285,14 +285,14 @@ void UI_WeaponTubes::render()
         }
         (**(code **)(*(int *)local_30 + 0x48))();
         (**(code **)(*(int *)local_28 + 0x10c))();
-        ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);
-        if (*(AnimationFrames ***)((char *)this + 0x430) == ppAVar2) {
+        ppAVar2 = (*(AnimationFrames ***)&this->tubeSpritesEnd);
+        if ((*(AnimationFrames ***)&this->tubeSpritesCap) == ppAVar2) {
           pAStack_9c = (AnimationFrames *)0x590165;
           ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,&local_30);
         }
         else {
           *ppAVar2 = local_30;
-          *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
+          (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
         }
         if ((pSVar5 == (Sprite *)0x0) || (*(Ship *)(pSVar5 + 0x3c5) == (byte)0x0)) {
           pAStack_a8 = (AnimationFrames *)((uint)((ghidra_u4 *)&pAStack_a8)->_1_3_ << 8);
@@ -312,14 +312,14 @@ void UI_WeaponTubes::render()
         (**(code **)(*(int *)local_30 + 0x48))();
         pAStack_9c = local_30;
         (**(code **)(*(int *)local_28 + 0x10c))();
-        ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);
-        if (*(AnimationFrames ***)((char *)this + 0x430) == ppAVar2) {
+        ppAVar2 = (*(AnimationFrames ***)&this->tubeSpritesEnd);
+        if ((*(AnimationFrames ***)&this->tubeSpritesCap) == ppAVar2) {
           pAStack_a8 = (AnimationFrames *)0x59021f;
           ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,&local_30);
         }
         else {
           *ppAVar2 = local_30;
-          *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
+          (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
         }
         if (pSVar5 == (Sprite *)0x0) {
           uStack_b4 = (uint)uStack_b4._1_3_ << 8;
@@ -356,13 +356,13 @@ LAB_005902ef:
         (**(code **)(*(int *)local_30 + 0x48))();
         pAStack_a8 = local_30;
         (**(code **)(*(int *)local_28 + 0x10c))();
-        ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);
-        if (*(AnimationFrames ***)((char *)this + 0x430) == ppAVar2) {
+        ppAVar2 = (*(AnimationFrames ***)&this->tubeSpritesEnd);
+        if ((*(AnimationFrames ***)&this->tubeSpritesCap) == ppAVar2) {
           ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,&local_30);
         }
         else {
           *ppAVar2 = local_30;
-          *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
+          (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
         }
         pUVar10 = local_28;
         if (pSVar5 != (Sprite *)0x0) {
@@ -379,14 +379,14 @@ LAB_005902ef:
           local_30 = (AnimationFrames *)pSVar5;
           (**(code **)(*(int *)pSVar5 + 0x48))();
           (**(code **)(*(int *)local_28 + 0x10c))();
-          ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);
+          ppAVar2 = (*(AnimationFrames ***)&this->tubeSpritesEnd);
           local_40 = pSVar5;
-          if (*(AnimationFrames ***)((char *)this + 0x430) == ppAVar2) {
+          if ((*(AnimationFrames ***)&this->tubeSpritesCap) == ppAVar2) {
             ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,(AnimationFrames **)&local_40);
           }
           else {
             *ppAVar2 = (AnimationFrames *)pSVar5;
-            *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
+            (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
           }
           if ((float)local_38 == 0.0) {
             (**(code **)(*(int *)pSVar5 + 0xb4))();
@@ -448,15 +448,15 @@ LAB_005902ef:
           new (pCVar9) cocos2d::Color3B(uVar13,(uchar)bVar12,uVar14);
           (**(code **)(iVar8 + 0x25c))();
           (**(code **)(*(int *)local_28 + 0x10c))();
-          ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);
+          ppAVar2 = (*(AnimationFrames ***)&this->tubeSpritesEnd);
           local_40 = pSVar5;
-          if (*(AnimationFrames ***)((char *)this + 0x430) == ppAVar2) {
+          if ((*(AnimationFrames ***)&this->tubeSpritesCap) == ppAVar2) {
             ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar2,(AnimationFrames **)&local_40);
             pUVar10 = local_28;
           }
           else {
             *ppAVar2 = (AnimationFrames *)pSVar5;
-            *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
+            (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
             pUVar10 = local_28;
           }
         }
