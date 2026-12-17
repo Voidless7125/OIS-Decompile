@@ -181,7 +181,8 @@ SyntheticObject * Sector::addSyntheticObject(int param_1)
   if (param_1 != 2) {
     param_1 = (int)operator_new(0xf0);
     // [seh] local_8 = 1;
-    param_1 = new ((void *)((SyntheticObject *)param_1)) SyntheticObject((SyntheticObjectType)iVar2);
+    // ctor returns this in eax (Decompile C Sector.c:163); param_1 is an int holding the pointer
+    param_1 = (int)new ((void *)((SyntheticObject *)param_1)) SyntheticObject((SyntheticObjectType)iVar2);
     // [seh] local_8 = 0xffffffff;
     *(undefined1 **)(param_1 + 100) = &DAT_bf800000;
     *(Sector **)(param_1 + 0x24) = this;
