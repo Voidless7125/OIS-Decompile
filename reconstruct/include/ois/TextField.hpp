@@ -49,7 +49,9 @@ public:
 
     TextField(ScreenInterface * param_1, Widget * param_2, bool * param_3, int param_4, int param_5, void * param_7);
     void cleanupRender();
-    void setText(undefined4 param_1, int param_2, undefined4 * param_4);
+    // PDB: ?setText@TextField@@QAEXHHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+    //    = void __thiscall TextField::setText(int, int, std::string)  (string by value)
+    void setText(int param_1, int param_2, std::string param_3);
     void update();
     void paintBackground(Color3B param_1, int param_2, int param_3, int param_4, int param_5);
     TextField() {}
