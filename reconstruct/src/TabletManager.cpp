@@ -734,7 +734,7 @@ void TabletManager::getTranslateString()
   // [seh] local_10 = ExceptionList;
   // [cookie] pbVar7 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  iVar11 = *(int *)((char *)this + 0x20);
+  iVar11 = (*(int *)&this->conversation);
   bVar6 = false;
   local_14 = pbVar7;
   if (iVar11 == 0) {
@@ -785,7 +785,7 @@ LAB_0055b705:
       }
       ghidra::str::assign
                 ((std::string *)local_74,(char *)ppvVar8,*(uint *)(iVar17 + 0x1c));
-      iVar11 = *(int *)((char *)this + 0x20);
+      iVar11 = (*(int *)&this->conversation);
     }
     ppvVar8 = (void **)(*(int *)(iVar11 + 0x8c) + 0x24);
 LAB_0055b674:
@@ -798,14 +798,14 @@ LAB_0055b674:
       goto LAB_0055b705;
     }
   }
-  if (*(char *)(*(int *)(*(int *)((char *)this + 0x20) + 0x8c) + 0x44) == '\0') {
+  if (*(char *)(*(int *)((*(int *)&this->conversation) + 0x8c) + 0x44) == '\0') {
 LAB_0055b780:
     bVar4 = false;
   }
   else {
     ghidra::str::ctor
               ((std::string *)local_44,
-               (std::string *)(*(int *)(*(int *)((char *)this + 0x20) + 0x8c) + 0xf8));
+               (std::string *)(*(int *)((*(int *)&this->conversation) + 0x8c) + 0xf8));
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
     bVar6 = true;
     uStack_d8 = 0x55b75e;
@@ -883,12 +883,12 @@ LAB_0055b7be:
   }
   ghidra::str::append((std::string *)&local_2c,"\n`7",3);
   uVar16 = 0;
-  puVar1 = *(undefined4 **)(*(int *)((char *)this + 0x20) + 0xa0);
-  uVar21 = *(int *)(*(int *)((char *)this + 0x20) + 0xa4) - (int)puVar1 >> 2;
+  puVar1 = *(undefined4 **)((*(int *)&this->conversation) + 0xa0);
+  uVar21 = *(int *)((*(int *)&this->conversation) + 0xa4) - (int)puVar1 >> 2;
   if (uVar21 != 0) {
     puVar20 = puVar1;
     do {
-      if (*(int *)*puVar20 == *(int *)((char *)this + 0x1c)) {
+      if (*(int *)*puVar20 == this->currentElementId) {
         iVar11 = puVar1[uVar16];
         goto LAB_0055b919;
       }
@@ -901,13 +901,13 @@ LAB_0055b919:
   iVar17 = 0;
   local_84 = 0;
   while( true ) {
-    uVar16 = *(uint *)((char *)this + 4);
+    uVar16 = this->translateIndex;
     uVar21 = uVar16;
     if (uVar16 == 0xffffffff) {
-      uVar21 = (*(int *)((char *)this + 0x38) - *(int *)((char *)this + 0x34)) / 0x18;
+      uVar21 = ((*(int *)((char *)&this->lines + 0x4)) - (*(int *)&this->lines)) / 0x18;
     }
     if (uVar21 <= local_84) break;
-    iVar18 = *(int *)((char *)this + 0x34);
+    iVar18 = (*(int *)&this->lines);
     pbVar22 = (std::string *)(iVar17 + iVar18);
     uVar16 = *(uint *)(pbVar22 + 0x10);
     bVar6 = ghidra::lib::_Traits_equal___x28_x29("\n",1,(char *)pbVar7,(uint)unaff_EDI);
@@ -923,7 +923,7 @@ LAB_0055b9a4:
         pbVar12 = *(std::string **)pbVar22;
       }
       if (*pbVar12 == (std::string)0x23) {
-        pbVar2 = *(std::string **)((char *)this + 0x44);
+        pbVar2 = (*(std::string **)((char *)&this->emoteLines + 0x4));
         pbVar13 = ghidra::lib::_Find_unchecked___x28_x29(pbVar22,pbVar7,unaff_EDI);
         if (pbVar13 != pbVar2) goto LAB_0055b9a4;
         local_c8 = local_c8 & 0xffffff00;
@@ -941,7 +941,7 @@ LAB_0055b9a4:
         ghidra::str::assign((std::string *)&local_c8,(char *)(pbVar22 + 1),uVar16);
         // [seh] local_8._0_1_ = 7;
         ghidra::str::ctor
-                  (abStack_e0,(std::string *)(*(int *)(*(int *)((char *)this + 0x20) + 0x8c) + 0xf8));
+                  (abStack_e0,(std::string *)(*(int *)((*(int *)&this->conversation) + 0x8c) + 0xf8));
         // [seh] local_8._0_1_ = 8;
         if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
           this_01 = (PresentationInterface *)operator_new(0x418);
@@ -951,18 +951,18 @@ LAB_0055b9a4:
         }
         // [seh] local_8._0_1_ = 2;
         (ghidra::Singleton<void>::instance)->giveEmoteToCharacter();
-        pbVar2 = *(std::string **)((char *)this + 0x44);
-        if (*(std::string **)((char *)this + 0x48) == pbVar2) {
+        pbVar2 = (*(std::string **)((char *)&this->emoteLines + 0x4));
+        if ((*(std::string **)((char *)&this->emoteLines + 0x8)) == pbVar2) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)((char *)this + 0x40),(std::string *)pbVar2,
-                     (std::string *)(*(int *)((char *)this + 0x34) + iVar17));
+                    ((ghidra::vector *)&this->emoteLines,(std::string *)pbVar2,
+                     (std::string *)((*(int *)&this->lines) + iVar17));
           local_84 = local_84 + 1;
           iVar17 = iVar17 + 0x18;
         }
         else {
           ghidra::str::ctor
-                    (pbVar2,(std::string *)(*(int *)((char *)this + 0x34) + iVar17));
-          *(int *)((char *)this + 0x44) = *(int *)((char *)this + 0x44) + 0x18;
+                    (pbVar2,(std::string *)((*(int *)&this->lines) + iVar17));
+          (*(int *)((char *)&this->emoteLines + 0x4)) = (*(int *)((char *)&this->emoteLines + 0x4)) + 0x18;
           local_84 = local_84 + 1;
           iVar17 = iVar17 + 0x18;
         }
@@ -970,7 +970,7 @@ LAB_0055b9a4:
       else {
         if (0 < (int)local_84) {
           ghidra::str::append((std::string *)&local_2c," ",1);
-          iVar18 = *(int *)((char *)this + 0x34);
+          iVar18 = (*(int *)&this->lines);
         }
         pcVar10 = (char *)(iVar17 + iVar18);
         pcVar14 = pcVar10;
@@ -984,8 +984,8 @@ LAB_0055b9a4:
     }
   }
   if ((uVar16 != 0xffffffff) &&
-     (local_84 < (uint)((*(int *)((char *)this + 0x38) - *(int *)((char *)this + 0x34)) / 0x18))) {
-    if (0.6 < *(float *)((char *)this + 0xc)) {
+     (local_84 < (uint)(((*(int *)((char *)&this->lines + 0x4)) - (*(int *)&this->lines)) / 0x18))) {
+    if (0.6 < this->tickTimer) {
       pcVar14 = (char *)strUsingArgs((char *)local_44);
       // [seh] local_8._0_1_ = 0xb;
       uVar16 = *(uint *)(pcVar14 + 0x14);
@@ -1013,11 +1013,11 @@ LAB_0055b9a4:
     }
   }
   ghidra::str::append((std::string *)&local_2c,"\n\n",2);
-  if (*(int *)((char *)this + 4) == -1) {
-    this_00 = (ghidra::vector *)((char *)this + 0x28);
+  if (this->translateIndex == -1) {
+    this_00 = (ghidra::vector *)&this->options;
     iVar17 = *(int *)this_00;
     uVar16 = 0;
-    *(int *)((char *)this + 0x2c) = iVar17;
+    (*(int *)((char *)&this->options + 0x4)) = iVar17;
     iVar18 = *(int *)(iVar11 + 0x60);
     if (*(int *)(iVar11 + 100) - iVar18 >> 2 != 0) {
       do {
@@ -1026,19 +1026,19 @@ LAB_0055b9a4:
                            *(BankAccount **)(g_gameData + 0x124));
         if (bVar6) {
           ppAVar15 = (AnimationFrames **)(*(int *)(iVar11 + 0x60) + uVar16 * 4);
-          ppAVar3 = *(AnimationFrames ***)((char *)this + 0x2c);
-          if (*(AnimationFrames ***)((char *)this + 0x30) == ppAVar3) {
+          ppAVar3 = (*(AnimationFrames ***)((char *)&this->options + 0x4));
+          if ((*(AnimationFrames ***)((char *)&this->options + 0x8)) == ppAVar3) {
             ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar3,ppAVar15);
           }
           else {
             *ppAVar3 = *ppAVar15;
-            *(int *)((char *)this + 0x2c) = *(int *)((char *)this + 0x2c) + 4;
+            (*(int *)((char *)&this->options + 0x4)) = (*(int *)((char *)&this->options + 0x4)) + 4;
           }
         }
         uVar16 = uVar16 + 1;
         iVar18 = *(int *)(iVar11 + 0x60);
       } while (uVar16 < (uint)(*(int *)(iVar11 + 100) - iVar18 >> 2));
-      iVar17 = *(int *)((char *)this + 0x2c);
+      iVar17 = (*(int *)((char *)&this->options + 0x4));
     }
     uVar16 = 0;
     if (iVar17 - *(int *)this_00 >> 2 != 0) {
@@ -1066,7 +1066,7 @@ LAB_0055b9a4:
           operator_delete(pvVar23,pnVar19);
         }
         uVar16 = uVar16 + 1;
-      } while (uVar16 < (uint)(*(int *)((char *)this + 0x2c) - *(int *)this_00 >> 2));
+      } while (uVar16 < (uint)((*(int *)((char *)&this->options + 0x4)) - *(int *)this_00 >> 2));
     }
   }
   pvVar23 = local_2c;
@@ -1155,9 +1155,9 @@ void TabletManager::selectElement()
   TabletManager *local_10;
   int local_c;
   
-  if (*(int *)((char *)this + 0x20) != 0) {
-    local_10 = *(TabletManager **)((char *)this + 0x28);
-    if ((*(int *)((char *)this + 0x2c) - (int)local_10 & 0xfffffffcU) == 0) {
+  if ((*(int *)&this->conversation) != 0) {
+    local_10 = (*(TabletManager **)&this->options);
+    if (((*(int *)((char *)&this->options + 0x4)) - (int)local_10 & 0xfffffffcU) == 0) {
       debugPrint("ERROR","No options for current element.");
       uStack_30 = 0x55bee5;
       bVar2 = cc_assert_script_compatible("No options for current element.");
@@ -1167,7 +1167,7 @@ void TabletManager::selectElement()
       }
     }
     else {
-      local_c = *(int *)((char *)this + 0x24);
+      local_c = this->selectedOption;
       iVar13 = *(int *)(local_10 + local_c * 4);
       if ((iVar13 != 0) && (uVar9 = 0, *(int *)(iVar13 + 0x5c) - *(int *)(iVar13 + 0x58) >> 2 != 0))
       {
@@ -1178,8 +1178,8 @@ void TabletManager::selectElement()
           uVar9 = uVar9 + 1;
           local_10 = extraout_ECX;
         } while (uVar9 < (uint)(*(int *)(iVar13 + 0x5c) - *(int *)(iVar13 + 0x58) >> 2));
-        local_c = *(int *)((char *)this + 0x24);
-        local_10 = *(TabletManager **)((char *)this + 0x28);
+        local_c = this->selectedOption;
+        local_10 = (*(TabletManager **)&this->options);
       }
       iVar13 = *(int *)(local_10 + local_c * 4);
       iVar1 = *(int *)(iVar13 + 8);
@@ -1213,36 +1213,36 @@ void TabletManager::selectElement()
         if (!bVar2) {
           ghidra::str::ctor(abStack_38,(std::string *)(iVar13 + 0x24));
           CVar5 = getCharacterEyeState(*(std::string *)(abStack_38));
-          *(CharacterEyeState *)(*(int *)((char *)this + 0x10) + 0x58) = CVar5;
-          local_c = *(int *)((char *)this + 0x24);
-          local_10 = *(TabletManager **)((char *)this + 0x28);
+          *(CharacterEyeState *)((*(int *)&this->character) + 0x58) = CVar5;
+          local_c = this->selectedOption;
+          local_10 = (*(TabletManager **)&this->options);
         }
         bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,unaff_EDI,unaff_ESI);
         if (!bVar2) {
           ghidra::str::ctor
                     (abStack_38,(std::string *)(*(int *)(local_10 + local_c * 4) + 0xc));
           CVar6 = getCharacterMouthState(*(std::string *)(abStack_38));
-          *(CharacterMouthState *)(*(int *)((char *)this + 0x10) + 0x54) = CVar6;
-          local_c = *(int *)((char *)this + 0x24);
-          local_10 = *(TabletManager **)((char *)this + 0x28);
+          *(CharacterMouthState *)((*(int *)&this->character) + 0x54) = CVar6;
+          local_c = this->selectedOption;
+          local_10 = (*(TabletManager **)&this->options);
         }
         setElement(*(int *)(*(int *)(local_10 + local_c * 4) + 8));
-        *(undefined4 *)((char *)this + 0x24) = 0;
+        this->selectedOption = 0;
         uStack_30 = 0x55c101;
         debugPrint("GAME","Going to element %d");
         uVar9 = 0;
-        iVar13 = *(int *)(*(int *)((char *)this + 0x20) + 0xa0);
-        uVar8 = *(int *)(*(int *)((char *)this + 0x20) + 0xa4) - iVar13 >> 2;
+        iVar13 = *(int *)((*(int *)&this->conversation) + 0xa0);
+        uVar8 = *(int *)((*(int *)&this->conversation) + 0xa4) - iVar13 >> 2;
         if (uVar8 != 0) {
           do {
-            if (**(int **)(iVar13 + uVar9 * 4) == *(int *)((char *)this + 0x1c)) break;
+            if (**(int **)(iVar13 + uVar9 * 4) == this->currentElementId) break;
             uVar9 = uVar9 + 1;
           } while (uVar9 < uVar8);
         }
         uStack_30 = 0x55c14a;
         debugPrint("GAME","Element text = %s");
         ghidra::any_singleton();
-        pCVar7 = (*(Conversation **)((char *)this + 0x20))->getElement(*(int *)((char *)this + 0x1c));
+        pCVar7 = (this->conversation)->getElement(this->currentElementId);
         (this_01)->performElementActions(pCVar7);
       }
       iVar13 = -1;
@@ -1277,22 +1277,22 @@ void TabletManager::runLogic(float param_1)
   uint local_8;
   
   // [cookie] local_8 = ___security_cookie ^ (uint)&stack0xfffffffc;
-  if (*(int *)((char *)this + 0x20) == 0) goto LAB_0055c3e3;
-  fVar7 = in_XMM1_Da + *(float *)((char *)this + 0xc);
-  *(float *)((char *)this + 0xc) = fVar7;
+  if ((*(int *)&this->conversation) == 0) goto LAB_0055c3e3;
+  fVar7 = in_XMM1_Da + this->tickTimer;
+  this->tickTimer = fVar7;
   if (1.0 <= fVar7) {
-    *(float *)((char *)this + 0xc) = fVar7 - 1.0;
+    this->tickTimer = fVar7 - 1.0;
   }
-  iVar2 = *(int *)((char *)this + 0x10);
+  iVar2 = (*(int *)&this->character);
   if ((iVar2 != 0) && (*(char *)(iVar2 + 10) != '\0')) {
     *(undefined1 *)(iVar2 + 10) = 0;
   }
-  if (*(int *)((char *)this + 4) < 0) goto LAB_0055c3e3;
-  fVar7 = *(float *)((char *)this + 8);
+  if (this->translateIndex < 0) goto LAB_0055c3e3;
+  fVar7 = this->lineTimer;
   if (fVar7 == -1.0) {
     ghidra::str::ctor
               ((std::string *)local_20,
-               (std::string *)(*(int *)((char *)this + 0x34) + *(int *)((char *)this + 4) * 0x18));
+               (std::string *)((*(int *)&this->lines) + this->translateIndex * 0x18));
     uVar5 = local_c;
     pppuVar1 = local_20[0];
     ppppuVar4 = local_20;
@@ -1322,7 +1322,7 @@ LAB_0055c278:
       iVar2 = rand();
       fVar7 = (float)(iVar2 % 5) / 50.0;
     }
-    *(float *)((char *)this + 8) = fVar7;
+    this->lineTimer = fVar7;
     if (0xf < uVar5) {
       pnVar6 = (nothrow_t *)(uVar5 + 1);
       ppppuVar4 = (undefined4 ****)pppuVar1;
@@ -1332,14 +1332,14 @@ LAB_0055c278:
         if (0x1f < (uint)((int)pppuVar1 + (-4 - (int)ppppuVar4))) goto LAB_0055c3c2;
       }
       operator_delete(ppppuVar4,pnVar6);
-      fVar7 = *(float *)((char *)this + 8);
+      fVar7 = this->lineTimer;
     }
   }
-  *(float *)((char *)this + 8) = fVar7 - in_XMM1_Da;
+  this->lineTimer = fVar7 - in_XMM1_Da;
   if (fVar7 - in_XMM1_Da < 0.0) {
     ghidra::str::ctor
               ((std::string *)local_20,
-               (std::string *)(*(int *)((char *)this + 0x34) + *(int *)((char *)this + 4) * 0x18));
+               (std::string *)((*(int *)&this->lines) + this->translateIndex * 0x18));
     ppppuVar4 = local_20;
     if (0xf < local_c) {
       ppppuVar4 = (undefined4 ****)local_20[0];
@@ -1367,11 +1367,11 @@ LAB_0055c350:
       iVar2 = rand();
       fVar7 = (float)(iVar2 % 5) / 50.0;
     }
-    *(float *)((char *)this + 8) = fVar7;
-    *(int *)((char *)this + 4) = *(int *)((char *)this + 4) + 1;
-    if ((uint)((*(int *)((char *)this + 0x38) - *(int *)((char *)this + 0x34)) / 0x18) <= *(uint *)((char *)this + 4)) {
-      *(undefined4 *)((char *)this + 4) = 0xffffffff;
-      *(undefined1 **)((char *)this + 8) = &DAT_bf800000;
+    this->lineTimer = fVar7;
+    this->translateIndex = this->translateIndex + 1;
+    if ((uint)(((*(int *)((char *)&this->lines + 0x4)) - (*(int *)&this->lines)) / 0x18) <= this->translateIndex) {
+      this->translateIndex = 0xffffffff;
+      (*(undefined1 **)&this->lineTimer) = &DAT_bf800000;
     }
     if (0xf < local_c) {
       pnVar6 = (nothrow_t *)(local_c + 1);
@@ -1388,7 +1388,7 @@ LAB_0055c3c2:
       operator_delete(ppppuVar4,pnVar6);
     }
   }
-  iVar2 = *(int *)((char *)this + 0x10);
+  iVar2 = (*(int *)&this->character);
   if ((iVar2 != 0) && (*(char *)(iVar2 + 10) == '\0')) {
     *(undefined1 *)(iVar2 + 10) = 1;
   }
@@ -1408,7 +1408,7 @@ bool TabletManager::keyPressed(KeyCode param_1)
   Sound SVar4;
   int iVar5;
   
-  if ((*(int *)((char *)this + 0x20) != 0) && (*(int *)((char *)this + 4) == -1)) {
+  if (((*(int *)&this->conversation) != 0) && (this->translateIndex == -1)) {
     switch(param_1) {
     case 10:
     case 0x23:
@@ -1417,10 +1417,10 @@ bool TabletManager::keyPressed(KeyCode param_1)
       return true;
     case 0x1c:
     case 0x25:
-      pTVar1 = this + 0x24;
+      pTVar1 = (TabletManager *)((char *)&this->selectedOption);
       *(int *)pTVar1 = *(int *)pTVar1 + -1;
       if (*(int *)pTVar1 < 0) {
-        *(int *)((char *)this + 0x24) = (*(int *)((char *)this + 0x2c) - *(int *)((char *)this + 0x28) >> 2) + -1;
+        this->selectedOption = ((*(int *)((char *)&this->options + 0x4)) - (*(int *)&this->options) >> 2) + -1;
       }
       iVar5 = -1;
       SVar4 = 8;
@@ -1430,9 +1430,9 @@ bool TabletManager::keyPressed(KeyCode param_1)
       return true;
     case 0x1d:
     case 0x2b:
-      *(int *)((char *)this + 0x24) = *(int *)((char *)this + 0x24) + 1;
-      if ((uint)(*(int *)((char *)this + 0x2c) - *(int *)((char *)this + 0x28) >> 2) <= *(uint *)((char *)this + 0x24)) {
-        *(undefined4 *)((char *)this + 0x24) = 0;
+      this->selectedOption = this->selectedOption + 1;
+      if ((uint)((*(int *)((char *)&this->options + 0x4)) - (*(int *)&this->options) >> 2) <= this->selectedOption) {
+        this->selectedOption = 0;
       }
       iVar5 = -1;
       SVar4 = 8;
@@ -1818,19 +1818,19 @@ void TabletManager::setElement(int param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] pbVar3 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  this_00 = (ghidra::vector *)((char *)this + 0x34);
-  *(int *)((char *)this + 0x1c) = param_1;
-  *(undefined4 *)((char *)this + 4) = 0;
-  *(undefined1 **)((char *)this + 8) = &DAT_bf800000;
+  this_00 = (ghidra::vector *)&this->lines;
+  this->currentElementId = param_1;
+  this->translateIndex = 0;
+  (*(undefined1 **)&this->lineTimer) = &DAT_bf800000;
   pTVar15 = this;
   local_18 = pbVar3;
   ghidra::lib::_Destroy_range___x28_x29((std::string *)this,pbVar3,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x38) = *(undefined4 *)this_00;
+  (*(undefined4 *)((char *)&this->lines + 0x4)) = *(undefined4 *)this_00;
   ghidra::lib::_Destroy_range___x28_x29((std::string *)pTVar15,pbVar3,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x44) = *(undefined4 *)((char *)this + 0x40);
+  (*(undefined4 *)((char *)&this->emoteLines + 0x4)) = (*(undefined4 *)&this->emoteLines);
   uVar9 = 0;
-  piVar4 = *(int **)(*(int *)((char *)this + 0x20) + 0xa0);
-  uVar13 = *(int *)(*(int *)((char *)this + 0x20) + 0xa4) - (int)piVar4 >> 2;
+  piVar4 = *(int **)((*(int *)&this->conversation) + 0xa0);
+  uVar13 = *(int *)((*(int *)&this->conversation) + 0xa4) - (int)piVar4 >> 2;
   if (uVar13 != 0) {
     do {
       piVar1 = (int *)*piVar4;
@@ -1841,14 +1841,14 @@ void TabletManager::setElement(int param_1)
             ghidra::str::ctor
                       ((std::string *)&uStack_80,(std::string *)(piVar1 + 9));
             CVar5 = getCharacterEyeState(*(std::string *)(&uStack_80));
-            *(CharacterEyeState *)(*(int *)((char *)this + 0x10) + 0x58) = CVar5;
+            *(CharacterEyeState *)((*(int *)&this->character) + 0x58) = CVar5;
           }
           bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar3,(uint)unaff_EDI);
           if (!bVar2) {
             ghidra::str::ctor
                       ((std::string *)&uStack_80,(std::string *)(piVar1 + 3));
             CVar6 = getCharacterMouthState(*(std::string *)(&uStack_80));
-            *(CharacterMouthState *)(*(int *)((char *)this + 0x10) + 0x54) = CVar6;
+            *(CharacterMouthState *)((*(int *)&this->character) + 0x54) = CVar6;
           }
           local_20 = 0;
           local_1c = 0xf;
@@ -1882,14 +1882,14 @@ LAB_0055cf60:
     if (*(char *)((int)piVar10 + uVar9) == ' ') {
 LAB_0055d0cf:
       if (local_20 != 0) {
-        pbVar3 = *(std::string **)((char *)this + 0x38);
-        if (*(std::string **)((char *)this + 0x3c) == pbVar3) {
+        pbVar3 = (*(std::string **)((char *)&this->lines + 0x4));
+        if ((*(std::string **)((char *)&this->lines + 0x8)) == pbVar3) {
           ghidra::lib::vector___Emplace_reallocate
                     (this_00,(std::string *)pbVar3,(std::string *)local_30);
         }
         else {
           ghidra::str::ctor(pbVar3,(std::string *)local_30);
-          *(int *)((char *)this + 0x38) = *(int *)((char *)this + 0x38) + 0x18;
+          (*(int *)((char *)&this->lines + 0x4)) = (*(int *)((char *)&this->lines + 0x4)) + 0x18;
         }
         local_20 = 0;
         ppppuVar7 = local_30;
@@ -1911,14 +1911,14 @@ LAB_0055d0cf:
       }
       if (*(char *)((int)piVar10 + uVar9) == '\n') {
         if (local_20 != 0) {
-          pbVar3 = *(std::string **)((char *)this + 0x38);
-          if (*(std::string **)((char *)this + 0x3c) == pbVar3) {
+          pbVar3 = (*(std::string **)((char *)&this->lines + 0x4));
+          if ((*(std::string **)((char *)&this->lines + 0x8)) == pbVar3) {
             ghidra::lib::vector___Emplace_reallocate
                       (this_00,(std::string *)pbVar3,(std::string *)local_30);
           }
           else {
             ghidra::str::ctor(pbVar3,(std::string *)local_30);
-            *(int *)((char *)this + 0x38) = *(int *)((char *)this + 0x38) + 0x18;
+            (*(int *)((char *)&this->lines + 0x4)) = (*(int *)((char *)&this->lines + 0x4)) + 0x18;
           }
           local_20 = 0;
           ppppuVar7 = local_30;
@@ -1975,14 +1975,14 @@ LAB_0055d0cf:
     uVar9 = uVar9 + 1;
   } while (uVar9 < (uint)piVar1[0x13]);
   if (local_20 != 0) {
-    pbVar3 = *(std::string **)((char *)this + 0x38);
-    if (*(std::string **)((char *)this + 0x3c) == pbVar3) {
+    pbVar3 = (*(std::string **)((char *)&this->lines + 0x4));
+    if ((*(std::string **)((char *)&this->lines + 0x8)) == pbVar3) {
       ghidra::lib::vector___Emplace_reallocate
                 (this_00,(std::string *)pbVar3,(std::string *)local_30);
     }
     else {
       ghidra::str::ctor(pbVar3,(std::string *)local_30);
-      *(int *)((char *)this + 0x38) = *(int *)((char *)this + 0x38) + 0x18;
+      (*(int *)((char *)&this->lines + 0x4)) = (*(int *)((char *)&this->lines + 0x4)) + 0x18;
     }
   }
   if (0xf < local_1c) {

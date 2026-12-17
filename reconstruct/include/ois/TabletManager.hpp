@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class TabletManager {
 public:
@@ -14,4 +15,29 @@ public:
     bool keyPressed(KeyCode param_1);
     void performMetaGameAction(MetaGameAction * param_1, CargoHold * param_2, BankAccount * param_3);
     void setElement(int param_1);
+
+    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/TabletManager.c (16 raw offsets, all 8 methods) and the
+    // inlined singleton ctor in Decompile C/ois.exe/game/Singleton.c:381-401:
+    // `operator_new(0x4c)`, vftable at +0x00, -1 at +0x04, byte 0 at +0x18,
+    // -1 at +0x1c and zeroed dwords at +0x0c/+0x10/+0x14/+0x20/+0x28..+0x48.
+    // Cross-file evidence in PresentationInterface.c:4749-4760 (talkToCharacter).
+    // sizeof(TabletManager) == 0x4c.  Under -m32: ptr 4, std::string 0x18, std::vector 0x0c.
+    // Polymorphic (vftable; MultiplayerTabletManager derives from it, TabletOmega.c:89).
+    // +0x08 (lineTimer) and +0x24 (selectedOption) are not initialised by the ctor.
+    void * vtable;                             // +0x000  vtable pointer stored by the singleton ctor; class is polymorphic (virtual keyPressed, MultiplayerTabletManager derives from it)  [Singleton.c:384; PresentationInterface.c:4757]
+    int translateIndex;                        // +0x004  current translation line index into lines (+0x34, stride 0x18), init -1; getTranslateString returns early when == -1 / < 0 and indexes lines[translateIndex]; runLogic increments it, wraps to -1 at end and resets the timer; keyPressed only handles input while it is -1; setElement/talkToCharacter reset it to 0  [Singleton.c:385; TabletManager.c:904, :1016, :1293-1298, :1374-1376, :1415, :1828; PresentationInterface.c:4760]
+    float lineTimer;                           // +0x008  float per-line countdown timer, -1.0f = unset (stored as &DAT_bf800000): setElement and talkToCharacter reset it to -1.0f; runLogic reloads a random 0.5..2.5 s value (or 0.005..0.1 for normal endings) when it is -1.0f, counts it down and advances translateIndex when it drops below 0  [TabletManager.c:1294, :1328, :1338-1341, :1373-1377, :1830; PresentationInterface.c:4759]
+    float tickTimer;                           // +0x00c  float 1-second wrap timer, ctor 0; runLogic adds the frame delta and subtracts 1.0 once >= 1.0; getTranslateString compares it with 0.6  [Singleton.c:386; TabletManager.c:988, :1284-1287]
+    GameCharacter * character;                 // +0x010  GameCharacter* of the person being talked to: talkToCharacter stores GameData::getCharacter(); selectElement/setElement write the eye state at +0x58 and mouth state at +0x54; runLogic toggles the animation flag byte at +0x0a  [PresentationInterface.c:4754; TabletManager.c:1216, :1225, :1289-1290, :1394-1395, :1844, :1851]
+    undefined4 field_0x14;                     // +0x014  ctor-only dword, zeroed at Singleton.c:387; never read or written in this dump  [Singleton.c:387]
+    bool talking;                              // +0x018  1 while a conversation is active: talkToCharacter sets it to 1 before calling setElement; low byte of the ctor's byte store 0  [Singleton.c:390; PresentationInterface.c:4756]
+    char pad_0x19[3];                          // +0x019  alignment filler before the int at +0x1c
+    int currentElementId;                      // +0x01c  id of the current ConversationElement, init -1; setElement stores its parameter; getTranslateString/selectElement compare conversation element ids against it and pass it to Conversation::getElement  [Singleton.c:391; TabletManager.c:891, :1241, :1244-1245, :1825]
+    Conversation * conversation;               // +0x020  active Conversation*, ctor 0; talkToCharacter stores ConversationManager::getConversation(); every method guards on it being non-null and reads its element vector (+0xa0/+0xa4) and text (+0x8c/+0x98...)  [Singleton.c:392; PresentationInterface.c:4749; TabletManager.c:737, :801-808, :886-887, :1158-1160, :1234-1235]
+    int selectedOption;                        // +0x024  index of the highlighted option in options (+0x28); read by selectElement (option = options[selectedOption]), reset to 0 there and by talkToCharacter, wrapped by keyPressed around the option count  [TabletManager.c:1170, :1181, :1217, :1226, :1230, :1420-1435; PresentationInterface.c:4758]
+    std::vector<ConversationOption *> options; // +0x028  ConversationOption* pool (begin +0x28 / end +0x2c / cap +0x30, stride 4): getTranslateString clears it (end = begin) and pushes every ConversationOption* of conversation->options that passes checkReq; selectElement indexes it with selectedOption; keyPressed uses (end - begin) / 4 as the option count  [TabletManager.c:1017-1070, :1159-1162, :1423-1434]
+    std::vector<std::string> lines;            // +0x034  std::vector<std::string> (begin +0x34 / end +0x38 / cap +0x3c, element 0x18): the wrapped text lines of the current conversation element; getTranslateString walks them and text-appends each, runLogic indexes lines[translateIndex] to pick the random delay from a character's last char, setElement clears it (end = begin)  [TabletManager.c:907-910, :958-964, :973-987, :1298, :1345, :1372-1375, :1828-1835]
+    std::vector<std::string> emoteLines;       // +0x040  std::vector<std::string> (begin +0x40 / end +0x44 / cap +0x48, element 0x18): lines starting with '#' are cut at the first space and pushed here by getTranslateString (then given as an emote to the PresentationInterface); setElement clears it (end = begin)  [TabletManager.c:926, :954-965, :1836-1837, :1892-1928]
 };
+static_assert(sizeof(TabletManager) == 0x4c, "sizeof(TabletManager)");
