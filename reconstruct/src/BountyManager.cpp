@@ -57,7 +57,7 @@ void BountyManager::completeBounty(Bounty * param_1)
   if (puVar6 != *(undefined4 **)(g_gameData + 0x40)) {
     do {
       this_00 = (Sector *)*puVar6;
-      if (*(int *)this_00 == *(int *)(param_1 + 0x50)) goto LAB_00482556;
+      if (*(int *)this_00 == *(int *)((char *)param_1 + 0x50)) goto LAB_00482556;
       puVar6 = puVar6 + 1;
     } while (puVar6 != *(undefined4 **)(g_gameData + 0x40));
   }
@@ -74,7 +74,7 @@ LAB_00482556:
   }
   else {
     ppvVar4 = (void **)ghidra::str::ctor
-                                 ((std::string *)local_44,(std::string *)(pFVar3 + 0x20));
+                                 ((std::string *)local_44,(std::string *)((char *)pFVar3 + 0x20));
   }
   // [seh] local_8 = (uint)bVar10;
   local_9c = 0x4825eb;
@@ -127,8 +127,8 @@ LAB_00482556:
     local_30 = 0xf;
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
   }
-  *(undefined1 *)(*(int *)(param_1 + 0x4c) + 4) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 0x4c) + 8) = 0x4728c000;
+  *(undefined1 *)(*(int *)((char *)param_1 + 0x4c) + 4) = 0;
+  *(undefined4 *)(*(int *)((char *)param_1 + 0x4c) + 8) = 0x4728c000;
   pvVar7 = *(void **)(g_gameData + 0x134);
   puVar6 = (undefined4 *)ghidra::lib::remove___x28_x29();
   pvVar1 = (void *)*puVar6;
