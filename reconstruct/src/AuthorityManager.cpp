@@ -26,7 +26,7 @@ bool AuthorityManager::shipHasBeenScanned(std::string hg_pdb_p0)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)local_28,(std::string *)&param_2);
-  uVar1 = ghidra::lib::_Tree__count((ghidra::lib::_Tree_t *)this,(std::string *)local_28);
+  uVar1 = ghidra::lib::_Tree__count((ghidra::lib::_Tree_t *)&this->scannedShipsMapHead,(std::string *)local_28);
   if (uVar1 == 0) {
     if (0xf < local_14) {
       pnVar3 = (nothrow_t *)(local_14 + 1);
@@ -97,7 +97,7 @@ void AuthorityManager::haveScannedShip(std::string hg_pdb_p0)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  pfVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)this,(std::string *)&param_2);
+  pfVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->scannedShipsMapHead,(std::string *)&param_2);
   *pfVar1 = 180.0;
   if (0xf < in_stack_00000018) {
     pnVar3 = (nothrow_t *)(in_stack_00000018 + 1);
@@ -161,7 +161,7 @@ void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
     pSVar7 = pSVar1 + 8;
     uStack_44 = 0x4a8bda;
     debugPrint("GAME","Belligerant reported: %s / %s");
-    piVar2 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0x14),(std::string *)&param_3);
+    piVar2 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->belligerentsMapHead,(std::string *)&param_3);
     *piVar2 = 1;
     if ((((byte *)pSVar1)[0x234] != (byte)0x0) && (*(char *)(*(int *)(pSVar1 + 0x40) + 0x34) != '\0')) {
       local_14 = (Faction *)0x0;
