@@ -6,6 +6,71 @@
 
 class UI_IconTray {
 public:
+// M2 rollout #4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/UI_IconTray.c
+// (14 definitions, 637 receiver-relative accesses incl. the this_/local_3c/local_34/local_40/pUVar22
+// UI_IconTray* aliases -> 49 distinct offsets, 35 of them own offsets >= 0x428) and the allocation
+// in Screen_Custom.c:640 (`operator_new(0x4a0)` + `UI_IconTray::UI_IconTray(local_fc, ...)`).
+//
+// sizeof(UI_IconTray) == 0x4a0 (1184) -- 32-bit MSVC: pointers 4 bytes, ListData is 0x60 bytes
+// (element stride used in render/dtor), std::vector is 3 pointers (begin/end/cap).
+//
+// The class derives from ScreenElement: the ctor calls `ScreenElement::ScreenElement((ScreenElement *)this,
+// param_1, param_2, param_3)` (UI_IconTray.c:53) and then `*(undefined ***)this = vftable` (:54); the dtor
+// resets ScreenElement::vftable, calls `Widget::~Widget((Widget *)(this + 0x290))` and
+// `cocos2d::Node::~Node(this)` (:429-431); ScreenElement.c:122 `operator_delete(this,(nothrow_t *)0x428)`.
+// The first own member is +0x428, so 0x000..0x427 is the 0x428-byte ScreenElement base sub-object,
+// kept as one pad (flat-header convention: no C++ base class, offsetof works, sizeof is 0x4a0).
+// Offsets below 0x428 in UI_IconTray.cpp are inherited ScreenElement fields (ScreenInterface* +0x278,
+// Widget sub-object +0x290, node content size +0x2a0/+0x2a4, list pointer +0x3f0, flag bytes
+// +0x284/+0x286/+0x2dc, +0x41c) and keep their raw byte spelling.
+//
+// The three `std::vector` members at +0x474/+0x480/+0x48c hold 4-byte node/sprite pointers (pushed in
+// render, each released via vtable +0x138 in cleanupRender); the ListData vector is at +0x468 (0x60-byte
+// elements, destructed one by one in the dtor).  shipCommand (+0x45c) is typed `int` because the
+// ShipCommand placeholder in ois_fwd.hpp is 1 byte while the dump stores a 4-byte enum there.
+// .agent/check_ui_icontray_layout.cpp asserts every offset with offsetof/sizeof;
+// .agent/ui_icontray_offsets.md has the measured map (read/write counts + evidence).
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); ctor runs first (UI_IconTray.c:53), vftable stored at +0x000 (:54), dtor destroys Widget/Node (:429-431)
+    int cachedListCount;                       // +0x428  cached number of ListData entries: ctor -1 (:56); render compares with (listDataEnd-listDataBegin)/0x60, resets scrollStart and stores it on mismatch (:578-581)
+    int scrollStart;                           // +0x42c  first visible grid row: ctor 0 (:57); reset when the list changes (:580); mouseUp +-1 for the scroll arrows (:1455, :1461); index math (scrollStart+row)*columnCount+col (:1288, :1431, :1535, :1586, :1638)
+    bool showScrollButtons;                    // +0x430  low byte of the ctor's undefined2 store = 1 (:58); 0 when the 'noscroll' Widget option is set (:279, :285); render skips the scroll arrows (:1025) and mouseUp takes the pointer-selection path (:1416)
+    bool hoverUpArrow;                         // +0x431  high byte of that word: hover state of the up-arrow strip (mouseMove :1368, :1384; render highlight :1071; mouseUp scrolls -1 :1451 and clears the word :1465)
+    bool hoverDownArrow;                       // +0x432  hover state of the down-arrow strip: ctor 0 (:59); mouseMove (:1369, :1385); render (:1157); mouseUp scrolls +1 (:1452)
+    char pad_0x433[1];                         // +0x433  alignment filler before contentWidth
+    int contentWidth;                          // +0x434  grid pixel width: (cellWidth+1)*columnCount+1 (:291), or the node width when noscroll (:277); render reads it (:597); mouseUp hit test (:1416)
+    int contentHeight;                         // +0x438  grid pixel height: (cellHeight+1)*visibleRows+1 (:292), or the node height when noscroll (:278); never read in this dump
+    int columnCount;                           // +0x43c  columns: ctor 1; scroll branch (nodeWidth-13)/cellWidth (:286); noscroll branch divides nodeWidth by [0x448] (:281, Ghidra's byte-view register swap); render loops (:605, :643, :1018), canNext (:1477), mouseMove (:1371)
+    int visibleRows;                           // +0x440  rows: ctor 1; scroll branch nodeHeight/cellHeight (:289); noscroll branch divides nodeHeight by [0x444] (:280, same byte-view swap); render (:606, :1019), canNext (:1479)
+    int cellWidth;                             // +0x444  cell width, 0x20 default, overridden by the 'cellwidth' Widget option (:64, :104); layout math (:612, :684) and hit-test divisor (:1279, :1418, :1524)
+    int cellHeight;                            // +0x448  cell height, 0x20 default, overridden by the 'cellheight' Widget option (:65, :133); layout math (:614, :684); hit-test divisor (:1286, :1427, :1531)
+    int iconWidth;                             // +0x44c  target icon frame width, 0x20 default, copied from cellWidth when the option is present (:66, :118, :162); render compares the loaded frame size (:802)
+    int iconHeight;                            // +0x450  target icon frame height, 0x20 default, copied from cellHeight (:67, :147, :190); render compares (:804) and scales to it (:809-839)
+    bool showText;                             // +0x454  'showtext' Widget option: ctor clears the word (:68), option sets the byte (:214); render draws text labels (:731); mouseHoverUpdate disables tooltips when 0 (:1273)
+    bool bottomCentreText;                     // +0x455  'bottomcentretext' Widget option (:247); render text placement (:735)
+    bool centreText;                           // +0x456  ctor 0 (:69); 'centretext' Widget option (:236); render (:736)
+    bool field_0x457;                          // +0x457  byte; render :617 checks it before drawing the white.png base sprite path; never written in this dump
+    bool honourShipColours;                    // +0x458  'honourshipcolours' Widget option: ctor clears the word (:70), option sets the byte (:258); render recolours the base sprite (:592)
+    bool centreIcon;                           // +0x459  'centreicon' Widget option (:225); render centres the icon when 0 (:800)
+    char pad_0x45a[2];                         // +0x45a  alignment filler before dragCommand
+    int dragCommand;                           // +0x45c  ShipCommand enum (4 bytes; typed int - ShipCommand in ois_fwd.hpp is a 1-byte placeholder): ctor 0 (:71), 'draghook' option stores getShipCommandType() (:270); getDragLook :1518, getDragValue :1566, dragOnto :1622
+    int lastSelectionValue;                    // +0x460  cached selected id: ctor takes *selectionValuePtr (:298); render refreshes it from *selectionValuePtr (:1209); specialDataCheckFunction compares (:1228)
+    int * selectionValuePtr;                   // +0x464  int * to the selected value (from ScreenElement +0x3f0, :296); render (:653, :1209, :1228) and mouseUp (:1441, :1444) read/write the id through it
+    ListData * listDataBegin;                  // +0x468  std::vector<ListData> begin (0x60-byte element stride): ctor 0 (:73); populateListData fills it; render count (:579); dtor destructs each ListData and frees (:400-422)
+    ListData * listDataEnd;                    // +0x46c  std::vector<ListData> end pointer for +0x468 (:74, :303, :312, :402-423)
+    ListData * listDataCap;                    // +0x470  std::vector<ListData> capacity pointer for +0x468; dtor frees ((cap-begin)/0x60)*0x60 bytes (:75, :410, :424)
+    void * textsBegin;                         // +0x474  std::vector<UIText*> begin: text labels created in render via UIText::create (:779-786, :899-918); cleanupRender releases each via vtable +0x138 (:472-484)
+    void * textsEnd;                           // +0x478  end pointer for +0x474 (:77, :473, :482, :484, :779-786)
+    void * textsCap;                           // +0x47c  capacity pointer for +0x474; dtor frees (:78, :388-398)
+    void * spritesBegin;                       // +0x480  std::vector<Sprite*> begin: white.png tile sprites loaded in render (:634, :724, :779-786); cleanupRender releases each (:444-456)
+    void * spritesEnd;                         // +0x484  end pointer for +0x480 (:80, :445, :454, :456, :632-638)
+    void * spritesCap;                         // +0x488  capacity pointer for +0x480; dtor frees (:81, :374-384)
+    void * borderSpritesBegin;                 // +0x48c  std::vector<Scale9Sprite*> begin: GeneralBorder.png selection frames created in render (:699-705); cleanupRender releases each (:458-470)
+    void * borderSpritesEnd;                   // +0x490  end pointer for +0x48c (:83, :459, :468, :470, :699-705)
+    void * borderSpritesCap;                   // +0x494  capacity pointer for +0x48c; dtor frees (:84, :360-370)
+    Sprite * baseSprite;                       // +0x498  Sprite *: render stores loadSprite("white.png") (:86, :586) and calls its vtable; cleanupRender releases it (:485-487); ctor cleanup (:358-368)
+    char pad_0x49c[4];                         // +0x49c  tail padding up to sizeof(UI_IconTray) == 0x4a0
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     UI_IconTray(ScreenInterface * param_1, Widget * param_2, bool * param_3);
     ~UI_IconTray();
     void cleanupRender();
@@ -22,3 +87,12 @@ public:
     UI_IconTray() {}
 
 };
+
+// ---------------------------------------------------------------------------
+// Layout: sizeof(UI_IconTray) == 0x4a0 (Screen_Custom.c:640-642 operator_new(0x4a0) +
+// UI_IconTray::UI_IconTray(local_fc, ...)); 0x000..0x428 is the ScreenElement base
+// sub-object (UI_IconTray.c:53 ScreenElement ctor call, :54 vftable store, :429-431
+// dtor; ScreenElement.c:122 operator_delete(this, 0x428)); first own member +0x428.
+// See the member comments above and .agent/ui_icontray_offsets.md for the measured map.
+static_assert(sizeof(UI_IconTray) == 0x4a0,
+              "UI_IconTray layout - see .agent/ui_icontray_offsets.md");
