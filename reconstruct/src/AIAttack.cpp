@@ -127,7 +127,7 @@ void AIAttack::runLogic(float param_1)
   }
   *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x58) = 0;
 LAB_004fc27d:
-  if ((float)local_1c <= *(float *)((char *)this + 0x30)) {
+  if ((float)local_1c <= this->attackRange) {
     pSVar2 = *(Ship **)((char *)this + 0x24);
     bVar5 = (pSVar2)->weaponSpunUp();
     if (bVar5) {
@@ -221,7 +221,7 @@ void AIAttack::enterState()
   local_54[0] = (std::string)0x0;
   ghidra::str::assign(local_54,"Entering combat with target \'%s\'",0x20);
   Ship::log(*(std::string *)(local_54));
-  *(undefined4 *)((char *)this + 0x34) = 0;
+  this->attackPattern = 0;
   iVar2 = *(int *)(*(Ship **)((char *)this + 0x24) + 0x44);
   if (((*(int *)(iVar2 + 0x70) != 7) && (*(int *)(iVar2 + 0x70) != 8)) &&
      (*(int *)(iVar2 + 0x74) != 3)) {
@@ -233,7 +233,7 @@ void AIAttack::enterState()
         bVar5 = (uVar4 - 1 | 0xfffffffe) == 0xffffffff;
       }
       if (bVar5) {
-        *(undefined4 *)((char *)this + 0x34) = 0;
+        this->attackPattern = 0;
         goto LAB_004fc71c;
       }
     }
@@ -257,28 +257,28 @@ void AIAttack::enterState()
       fastDistance(pVVar3,unaff_EDI);
       // [seh] local_8 = 0xffffffff;
       if (fVar7 <= 60.0) {
-        *(undefined4 *)((char *)this + 0x34) = 0;
+        this->attackPattern = 0;
         goto LAB_004fc71c;
       }
       if ((int)(fVar1 - (float)(int)fVar6) - 0x5aU < 0xb5) {
-        *(undefined4 *)((char *)this + 0x34) = 0;
+        this->attackPattern = 0;
         goto LAB_004fc71c;
       }
     }
   }
-  *(undefined4 *)((char *)this + 0x34) = 1;
+  this->attackPattern = 1;
 LAB_004fc71c:
   local_44 = 0.0;
   local_54[0] = (std::string)0x0;
   ghidra::str::assign(local_54,"Attack pattern chosen: %s",0x19);
   Ship::log(*(std::string *)(local_54));
   iVar2 = *(int *)((char *)this + 0x24);
-  if (*(int *)((char *)this + 0x34) == 0) {
-    *(undefined1 **)((char *)this + 0x30) = &DAT_428c0000;
+  if (this->attackPattern == 0) {
+    (*(undefined1 **)&this->attackRange) = &DAT_428c0000;
     *(undefined4 *)(iVar2 + 0x380) = *(undefined4 *)(*(int *)(iVar2 + 0x44) + 0x40);
   }
   else {
-    *(undefined4 *)((char *)this + 0x30) = 0x43160000;
+    (*(undefined4 *)&this->attackRange) = 0x43160000;
     *(undefined4 *)(iVar2 + 900) = *(undefined4 *)(*(int *)(iVar2 + 0x44) + 0x40);
   }
   *(undefined4 *)(iVar2 + 200) = 0xc61c3c00;
@@ -321,7 +321,7 @@ AIAttack::AIAttack(Ship * param_1)
   ghidra::str::assign(local_28,"Attack",6);
   new ((void *)((AIDesire *)this)) AIDesire(2);
   // [vtable] *(undefined ***)this = vftable;
-  *(undefined4 *)((char *)this + 0x30) = 0;
+  (*(undefined4 *)&this->attackRange) = 0;
   ((char *)this)[0x2c] = (byte)0x1;
   return;
 }
