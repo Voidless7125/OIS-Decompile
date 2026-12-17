@@ -537,7 +537,7 @@ LAB_004a457c:
       // [seh] local_8 = 4;
       pSVar13 = Singleton<Stats>::getInstance();
       // [seh] local_8 = 5;
-      pfVar14 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(pSVar13 + 0x38),(std::string *)local_34);
+      pfVar14 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)pSVar13 + 0x38),(std::string *)local_34);
       // [seh] local_8 = 0xffffffff;
       *pfVar14 = *pfVar14 + (float)local_1c;
       if (0xf < local_20) {
@@ -687,7 +687,7 @@ LAB_004a457c:
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff8c,(std::string *)local_4c);
         pSVar17 = (*(Sector **)(*(int *)(g_gameData + 0xd0) + 0x24))->getShip();
-        (**(code **)**(undefined4 **)(pSVar17 + 0x44))();
+        (**(code **)**(undefined4 **)((char *)pSVar17 + 0x44))();
         if (0xf < local_38) {
           pnVar22 = (nothrow_t *)(local_38 + 1);
           pvVar20 = local_4c[0];
