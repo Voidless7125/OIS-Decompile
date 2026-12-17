@@ -56,15 +56,15 @@ void RoomEditor::describeCurrentState()
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_60 = this;
-  if (*(int **)((char *)this + 0x284) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x284) + 0x138))();
-    *(undefined4 *)((char *)this + 0x284) = 0;
+  if ((*(int **)&this->objectLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->objectLabel) + 0x138))();
+    (*(undefined4 *)&this->objectLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x288) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x288) + 0x138))();
-    *(undefined4 *)((char *)this + 0x288) = 0;
+  if ((*(int **)&this->cameraLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->cameraLabel) + 0x138))();
+    (*(undefined4 *)&this->cameraLabel) = 0;
   }
-  if (((char *)this)[0x278] != (byte)0x0) {
+  if (this->roomEditorActive != (byte)0x0) {
     pPVar2 = ghidra::any_singleton();
     (**(code **)(*(int *)pPVar2 + 0x7c))();
     // [seh] local_8 = 0;
@@ -110,7 +110,7 @@ void RoomEditor::describeCurrentState()
                        (*pbVar8,*(std::string *)local_44,18.0,*(Size *)PTR_ZERO_005cf4bc,0,0);
     pRVar1 = local_60;
     // [seh] local_8._0_1_ = 5;
-    *(Label **)(local_60 + 0x288) = pLVar9;
+    local_60->cameraLabel = pLVar9;
     if (0xf < local_18) {
       pnVar12 = (nothrow_t *)(local_18 + 1);
       pvVar11 = local_2c[0];
@@ -148,22 +148,22 @@ void RoomEditor::describeCurrentState()
     local_64 = 0;
     local_60 = (RoomEditor *)0x0;
     // [seh] local_8._0_1_ = 7;
-    (**(code **)(**(int **)(pRVar1 + 0x288) + 0xa0))(&local_64);
+    (**(code **)(*(*(int **)&pRVar1->cameraLabel) + 0xa0))(&local_64);
     // [seh] local_8._0_1_ = 0;
-    (**(code **)(**(int **)(pRVar1 + 0x288) + 0x48))(0x41200000,0x42200000);
-    (**(code **)(*(int *)pRVar1 + 0x10c))(*(int *)(pRVar1 + 0x288));
-    if (*(int *)(pRVar1 + 0x280) != 0) {
+    (**(code **)(*(*(int **)&pRVar1->cameraLabel) + 0x48))(0x41200000,0x42200000);
+    (**(code **)(*(int *)pRVar1 + 0x10c))((*(int *)&pRVar1->cameraLabel));
+    if ((*(int *)&pRVar1->selectedObject) != 0) {
       local_34 = 0;
       local_30 = 0xf;
       local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
       ghidra::str::assign((std::string *)local_44,"Arial",5);
       // [seh] local_8._0_1_ = 8;
-      puVar10 = (undefined4 *)(*(RoomObject **)(pRVar1 + 0x280))->describe();
+      puVar10 = (undefined4 *)(pRVar1->selectedObject)->describe();
       // [seh] local_8._0_1_ = 9;
       if (0xf < (uint)puVar10[5]) {
         puVar10 = (undefined4 *)*puVar10;
       }
-      iVar5 = *(int *)(pRVar1 + 0x280);
+      iVar5 = (*(int *)&pRVar1->selectedObject);
       pbVar8 = (std::string *)
                strUsingArgs((char *)local_2c,
                             "%s at %f, %f, %f, (rot %f, %f, %f )(quat %f, %f, %f, %f)",puVar10,
@@ -188,7 +188,7 @@ void RoomEditor::describeCurrentState()
       pLVar9 = cocos2d::Label::createWithSystemFont
                          (*pbVar8,*(std::string *)local_44,18.0,*(Size *)PTR_ZERO_005cf4bc,0,0);
       // [seh] local_8._0_1_ = 9;
-      *(Label **)(pRVar1 + 0x284) = pLVar9;
+      pRVar1->objectLabel = pLVar9;
       if (0xf < local_18) {
         pnVar12 = (nothrow_t *)(local_18 + 1);
         pvVar11 = local_2c[0];
@@ -236,18 +236,18 @@ void RoomEditor::describeCurrentState()
         }
         operator_delete(pvVar11,pnVar12);
       }
-      debugPrint("DETAIL","Outer angle: %f",(double)*(float *)(*(int *)(pRVar1 + 0x280) + 0x3b4));
+      debugPrint("DETAIL","Outer angle: %f",(double)*(float *)((*(int *)&pRVar1->selectedObject) + 0x3b4));
       local_64 = 0;
       local_60 = (RoomEditor *)0x0;
       // [seh] local_8._0_1_ = 0xb;
       puVar10 = &local_64;
-      (**(code **)(**(int **)(pRVar1 + 0x284) + 0xa0))();
+      (**(code **)(*(*(int **)&pRVar1->objectLabel) + 0xa0))();
       // [seh] local_8._0_1_ = 0;
       uVar14 = CONCAT44(puVar10,0x42dc0000);
       uVar13 = 0x41200000;
-      (**(code **)(**(int **)(pRVar1 + 0x284) + 0x48))();
-      (**(code **)(*(int *)pRVar1 + 0x10c))(*(int *)(pRVar1 + 0x284),uVar13,uVar14);
-      (*(RoomObject **)(pRVar1 + 0x280))->describe();
+      (**(code **)(*(*(int **)&pRVar1->objectLabel) + 0x48))();
+      (**(code **)(*(int *)pRVar1 + 0x10c))((*(int *)&pRVar1->objectLabel),uVar13,uVar14);
+      (pRVar1->selectedObject)->describe();
       // [seh] local_8._0_1_ = 0xc;
       debugPrint("DETAIL","selected %s");
       if (0xf < local_18) {
