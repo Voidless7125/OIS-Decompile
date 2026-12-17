@@ -52,8 +52,10 @@ void UI_PowerDetailScreen::render()
   // [seh] local_8 = 0;
   local_18 = pUVar3;
   puVar4 = (undefined3 *)new (local_13) cocos2d::Color3B('X',0xa1,'^');
-  piVar5 = (int *)new (pUVar3) UIRectangle(*(undefined4 *)((char *)this + 0x2a0),*(undefined4 *)((char *)this + 0x2a4),
-                             CONCAT13(extraout_var,*puVar4));
+  piVar5 = (int *)new (pUVar3) UIRectangle(*(undefined4 *)((char *)this + 0x2a0),*(undefined4 *)((char *)this + 0x2a4));
+  // [m3] PDB ??0UIRectangle@@QAE@HHUColor3B@cocos2d@@@Z / disasm 0x564281-0x564293: 3rd arg Color3B goes to setColour;
+  // 2-arg ctor + setColour until UIRectangle.hpp takes the Color3B (shared_requests_wt-8).
+  ((UIRectangle *)piVar5)->setColour(*(Color3B *)puVar4);
   (*(int **)&this->detailRect) = piVar5;
   local_1c = 0;
   local_18 = (UIRectangle *)0x0;
@@ -732,13 +734,13 @@ void UI_PowerDetailScreen::updateRender()
     uStack_38 = 0x58078f;
     bVar2 = ghidra::lib::_Traits_equal_t
                       (pcVar4,*(uint *)(iVar1 + 0x2d0),
-                       // [cookie] (char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
+                       (char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
     if (bVar2) {
       // [seh] ExceptionList = local_10;
       return;
     }
     ghidra::str::ctor(abStack_44,(std::string *)&this->detailText);
-    (this->detailLabel)->setText(1, 0);
+    (this->detailLabel)->setText(*(std::string *)(abStack_44), 1, 0);
   }
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;

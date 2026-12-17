@@ -9,13 +9,13 @@ class TradeLocation {
 public:
     ~TradeLocation();
     void addTradeItemInstance(TradeItemInstance * param_1, bool param_2);
-    void addContractGoods(char * param_2);
+    void addContractGoods(std::string hg_pdb_p0, int hg_pdb_p1);
     void removeGoods(int param_1, int param_2);
     void soldGood(int param_1, int param_2);
     int goodAmountWire(int param_1);
     bool doesBuyWire(int param_1);
     void itemiseSaleDetailsWire(int param_1, int param_2);
-    int goodAmount(char * param_2);
+    int goodAmount(std::string hg_pdb_p0);
     int goodAmount(int param_1);
     void clearGoods(bool param_1);
     int singleBaseGoodCost(int param_1, bool param_2);
