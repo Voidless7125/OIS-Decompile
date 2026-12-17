@@ -72,9 +72,9 @@ void AITravel::runLogic(float param_1)
     // [seh] local_8 = 0xffffffff;
     pSVar8 = *(Ship **)((char *)this + 0x24);
     fVar9 = (1.5 - local_14 * fVar10 * 0.5 * local_14) * local_14;
-    if (*(int *)(pSVar8 + 0xd4) == 1) {
-      iVar6 = *(int *)(pSVar8 + 0x1c8) - *(int *)(pSVar8 + 0x1c4) >> 5;
-      if ((iVar6 != 0) && (iVar6 * 0x20 + -0x20 + *(int *)(pSVar8 + 0x1c4) != 0)) {
+    if (*(int *)((char *)pSVar8 + 0xd4) == 1) {
+      iVar6 = *(int *)((char *)pSVar8 + 0x1c8) - *(int *)((char *)pSVar8 + 0x1c4) >> 5;
+      if ((iVar6 != 0) && (iVar6 * 0x20 + -0x20 + *(int *)((char *)pSVar8 + 0x1c4) != 0)) {
         pAVar11 = (AITravel *)((char *)&this->destination);
         local_40 = 0x501f74;
         pWVar7 = (pSVar8)->getFinalWaypoint();
@@ -165,20 +165,20 @@ void AITravel::runLogic(float param_1)
     ghidra::str::assign(local_54,"Beginning transit to %s",0x17);
     Ship::log(*(std::string *)(local_54));
     pSVar8 = *(Ship **)((char *)this + 0x24);
-    iVar6 = *(int *)(*(int *)(pSVar8 + 0x44) + 0x10);
+    iVar6 = *(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x10);
     if (iVar6 != 0) {
       (pSVar8)->clearWaypointFlags();
-      *(undefined4 *)(pSVar8 + 0x1c8) = *(undefined4 *)(pSVar8 + 0x1c4);
-      *(int *)(*(int *)(pSVar8 + 0x44) + 0x10) = iVar6;
+      *(undefined4 *)((char *)pSVar8 + 0x1c8) = *(undefined4 *)((char *)pSVar8 + 0x1c4);
+      *(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x10) = iVar6;
       local_40 = 0x501e4a;
       (pSVar8)->mapCourseTo((Ship *)(iVar6 + -8));
       pSVar8 = *(Ship **)((char *)this + 0x24);
     }
-    dVar1 = *(double *)(pSVar8 + 0x30);
-    (*(float *)&this->transitStart) = (float)*(double *)(pSVar8 + 0x28);
+    dVar1 = *(double *)((char *)pSVar8 + 0x30);
+    (*(float *)&this->transitStart) = (float)*(double *)((char *)pSVar8 + 0x28);
     (*(float *)((char *)&this->transitStart + 0x4)) = (float)dVar1;
-    fVar9 = (float)*(double *)(*(int *)(*(int *)(pSVar8 + 0x44) + 0x10) + 0x28);
-    (*(float *)&this->destination) = (float)*(double *)(*(int *)(*(int *)(pSVar8 + 0x44) + 0x10) + 0x20);
+    fVar9 = (float)*(double *)(*(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x10) + 0x28);
+    (*(float *)&this->destination) = (float)*(double *)(*(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x10) + 0x20);
   }
   (*(float *)((char *)&this->destination + 0x4)) = fVar9;
   // [seh] ExceptionList = local_10;
