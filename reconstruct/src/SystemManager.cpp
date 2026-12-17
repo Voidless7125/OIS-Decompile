@@ -18,9 +18,9 @@ void SystemManager::generatePower(float param_1)
   float local_8;
   
   uVar5 = 0;
-  iVar4 = *(int *)((char *)this + 0x3c);
+  iVar4 = (*(int *)&this->modules);
   local_8 = in_XMM1_Da;
-  if (*(int *)((char *)this + 0x40) - iVar4 >> 2 == 0) {
+  if ((*(int *)((char *)&this->modules + 0x4)) - iVar4 >> 2 == 0) {
     return;
   }
   do {
@@ -47,8 +47,8 @@ void SystemManager::generatePower(float param_1)
       }
     }
     uVar5 = uVar5 + 1;
-    iVar4 = *(int *)((char *)this + 0x3c);
-  } while (uVar5 < (uint)(*(int *)((char *)this + 0x40) - iVar4 >> 2));
+    iVar4 = (*(int *)&this->modules);
+  } while (uVar5 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar4 >> 2));
   return;
 }
 
@@ -85,8 +85,8 @@ bool SystemManager::drawPower(float param_1)
   totalCurrentPower();
   if (in_XMM1_Da <= in_XMM0_Da) {
     uVar8 = 0;
-    iVar2 = *(int *)((char *)this + 0x3c);
-    if (*(int *)((char *)this + 0x40) - iVar2 >> 2 != 0) {
+    iVar2 = (*(int *)&this->modules);
+    if ((*(int *)((char *)&this->modules + 0x4)) - iVar2 >> 2 != 0) {
       do {
         iVar3 = *(int *)(iVar2 + uVar8 * 4);
         if (((*(int *)(iVar3 + 8) != 0) && (0.0 < *(float *)(*(int *)(iVar3 + 8) + 0xc4))) &&
@@ -100,7 +100,7 @@ bool SystemManager::drawPower(float param_1)
           *(undefined4 *)(iVar3 + 0x5c) = 0;
         }
         uVar8 = uVar8 + 1;
-      } while (uVar8 < (uint)(*(int *)((char *)this + 0x40) - iVar2 >> 2));
+      } while (uVar8 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar2 >> 2));
     }
     puVar6 = (undefined4 *)
              cocos2d::StringUtils::format
@@ -165,9 +165,9 @@ ShipModule * SystemManager::addEmptyModule(int hg_pdb_p0, std::string hg_pdb_p1)
   local_14 = this;
   debugPrint("DETAIL","Setting up empty module into slot %d, module %s");
   this_00 = local_14;
-  piVar1 = *(int **)((char *)this + 0x3c);
+  piVar1 = (*(int **)&this->modules);
   uVar4 = 0;
-  uVar8 = *(int *)((char *)this + 0x40) - (int)piVar1 >> 2;
+  uVar8 = (*(int *)((char *)&this->modules + 0x4)) - (int)piVar1 >> 2;
   piVar6 = piVar1;
   if (uVar8 != 0) {
     do {
@@ -247,8 +247,8 @@ bool SystemManager::addModule(ShipModule * param_1, int param_2)
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005c4be0;
   // [seh] local_10 = ExceptionList;
-  piVar1 = *(int **)((char *)this + 0x40);
-  piVar4 = *(int **)((char *)this + 0x3c);
+  piVar1 = (*(int **)((char *)&this->modules + 0x4));
+  piVar4 = (*(int **)&this->modules);
   if (piVar4 != piVar1) {
     do {
       if ((ShipModule *)*piVar4 == param_1) break;
@@ -275,8 +275,8 @@ LAB_00523875:
     return false;
   }
   if (-1 < *(int *)(this_00 + 0x10)) {
-    piVar1 = *(int **)((char *)this + 0x40);
-    piVar4 = *(int **)((char *)this + 0x3c);
+    piVar1 = (*(int **)((char *)&this->modules + 0x4));
+    piVar4 = (*(int **)&this->modules);
     if (piVar4 != piVar1) {
       do {
         if ((ShipModule *)*piVar4 == this_00) break;
@@ -289,21 +289,21 @@ LAB_00523875:
     }
   }
   *(int *)(this_00 + 0x10) = iVar3;
-  piVar1 = *(int **)((char *)this + 0x3c);
-  piVar4 = *(int **)((char *)this + 0x40);
+  piVar1 = (*(int **)&this->modules);
+  piVar4 = (*(int **)((char *)&this->modules + 0x4));
   piVar5 = piVar1;
   if (piVar1 == piVar4) {
 LAB_005238ff:
     *(int *)(this_00 + 0x38) = (int)piVar4 - (int)piVar1 >> 2;
-    ppAVar2 = *(AnimationFrames ***)((char *)this + 0x40);
-    if (*(AnimationFrames ***)((char *)this + 0x44) == ppAVar2) {
+    ppAVar2 = (*(AnimationFrames ***)((char *)&this->modules + 0x4));
+    if ((*(AnimationFrames ***)((char *)&this->modules + 0x8)) == ppAVar2) {
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)((char *)this + 0x3c),ppAVar2,(AnimationFrames **)&param_1);
+                ((ghidra::vector *)&this->modules,ppAVar2,(AnimationFrames **)&param_1);
       this_00 = param_1;
     }
     else {
       *ppAVar2 = (AnimationFrames *)this_00;
-      *(int *)((char *)this + 0x40) = *(int *)((char *)this + 0x40) + 4;
+      (*(int *)((char *)&this->modules + 0x4)) = (*(int *)((char *)&this->modules + 0x4)) + 4;
     }
   }
   else {
@@ -314,7 +314,7 @@ LAB_005238ff:
     if (piVar5 == piVar4) goto LAB_005238ff;
   }
   ((byte *)(this_00))[99] = 0;
-  (this_00)->connect(*(Ship **)((char *)this + 0x48));
+  (this_00)->connect(this->ship);
   *(undefined1 **)(this_00 + 0x24) = &DAT_bf800000;
   ((byte *)(this_00))[0x2c] = 1;
   *(undefined4 *)(this_00 + 0x28) = 100;
@@ -330,7 +330,7 @@ LAB_005238ff:
     // [seh] local_8 = 1;
     break;
   case 8:
-    if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
+    if (*(char *)((*(int *)&this->ship) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
     param_1 = local_40;
     *(byte *)&(local_40[0]) = 0;
     ghidra::str::assign((std::string *)local_40,"has_weapon_launcher",0x13);
@@ -339,21 +339,21 @@ LAB_005238ff:
   default:
     goto switchD_0052396a_caseD_9;
   case 10:
-    if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
+    if (*(char *)((*(int *)&this->ship) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
     param_1 = local_40;
     *(byte *)&(local_40[0]) = 0;
     ghidra::str::assign((std::string *)local_40,"has_jump_drive",0xe);
     // [seh] local_8 = 0;
     break;
   case 0x10:
-    if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
+    if (*(char *)((*(int *)&this->ship) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
     param_1 = local_40;
     *(byte *)&(local_40[0]) = 0;
     ghidra::str::assign((std::string *)local_40,"has_hacking_module",0x12);
     // [seh] local_8 = 3;
     break;
   case 0x11:
-    if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
+    if (*(char *)((*(int *)&this->ship) + 0x234) == '\0') goto switchD_0052396a_caseD_9;
     param_1 = local_40;
     *(byte *)&(local_40[0]) = 0;
     ghidra::str::assign((std::string *)local_40,"has_grappler",0xc);
@@ -363,7 +363,7 @@ LAB_005238ff:
   // [seh] local_8 = 0xffffffff;
   (pFVar6)->setFlag(*(std::string *)(local_40), true);
 switchD_0052396a_caseD_9:
-  if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) != '\0') {
+  if (*(char *)((*(int *)&this->ship) + 0x234) != '\0') {
     puVar7 = (undefined4 *)(*(int *)(this_00 + 8) + 0x50);
     if (0xf < *(uint *)(*(int *)(this_00 + 8) + 100)) {
       puVar7 = (undefined4 *)*puVar7;
@@ -404,8 +404,8 @@ void SystemManager::removeModule(ShipModule * param_1)
   if (*(int *)(param_1 + 0x10) != -1) {
     *(undefined4 *)(param_1 + 0x10) = 0xffffffff;
   }
-  piVar6 = *(int **)((char *)this + 0x3c);
-  piVar1 = *(int **)((char *)this + 0x40);
+  piVar6 = (*(int **)&this->modules);
+  piVar1 = (*(int **)((char *)&this->modules + 0x4));
   if (piVar6 != piVar1) {
     do {
       if ((ShipModule *)*piVar6 == param_1) break;
@@ -415,9 +415,9 @@ void SystemManager::removeModule(ShipModule * param_1)
       puVar3 = (undefined4 *)ghidra::lib::remove___x28_x29();
       piVar6 = (int *)*puVar3;
       if (piVar6 != piVar1) {
-        iVar2 = *(int *)((char *)this + 0x40);
+        iVar2 = (*(int *)((char *)&this->modules + 0x4));
         memmove(piVar6,piVar1,iVar2 - (int)piVar1);
-        *(int *)((char *)this + 0x40) = (iVar2 - (int)piVar1) + (int)piVar6;
+        (*(int *)((char *)&this->modules + 0x4)) = (iVar2 - (int)piVar1) + (int)piVar6;
       }
     }
   }
@@ -425,79 +425,79 @@ void SystemManager::removeModule(ShipModule * param_1)
   debugPrint("DETAIL","%s: Disconnected module \'%s\'");
   switch(*(undefined4 *)(*(int *)(param_1 + 8) + 4)) {
   case 3:
-    if (param_1 == *(ShipModule **)((char *)this + 0x28)) {
-      *(undefined4 *)((char *)this + 0x28) = 0;
+    if (param_1 == this->slotType3) {
+      (*(undefined4 *)&this->slotType3) = 0;
     }
     break;
   case 4:
-    if (param_1 == *(ShipModule **)this) {
-      *(undefined4 *)this = 0;
+    if (param_1 == this->slotType4) {
+      (*(undefined4 *)&this->slotType4) = 0;
     }
     break;
   case 5:
-    if (param_1 == *(ShipModule **)((char *)this + 8)) {
-      *(undefined4 *)((char *)this + 8) = 0;
+    if (param_1 == this->slotType5) {
+      (*(undefined4 *)&this->slotType5) = 0;
     }
     break;
   case 7:
-    if (param_1 == *(ShipModule **)((char *)this + 0x24)) {
-      *(undefined4 *)((char *)this + 0x24) = 0;
+    if (param_1 == this->slotType7) {
+      (*(undefined4 *)&this->slotType7) = 0;
     }
     break;
   case 8:
-    if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) != '\0') {
+    if (*(char *)((*(int *)&this->ship) + 0x234) != '\0') {
       ghidra::str::assign((std::string *)&stack0xffffffbc,"has_weapon_launcher",0x13);
       // [seh] local_8 = 1;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
       (pFVar4)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     }
-    if (param_1 == *(ShipModule **)((char *)this + 0x20)) {
-      *(undefined4 *)((char *)this + 0x20) = 0;
+    if (param_1 == this->slotType8) {
+      (*(undefined4 *)&this->slotType8) = 0;
     }
     break;
   case 9:
-    if (param_1 == *(ShipModule **)((char *)this + 0x18)) {
-      *(undefined4 *)((char *)this + 0x18) = 0;
+    if (param_1 == this->slotType9) {
+      (*(undefined4 *)&this->slotType9) = 0;
     }
     break;
   case 10:
-    if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) != '\0') {
+    if (*(char *)((*(int *)&this->ship) + 0x234) != '\0') {
       ghidra::str::assign((std::string *)&stack0xffffffbc,"has_jump_drive",0xe);
       // [seh] local_8 = 0;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
       (pFVar4)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     }
-    if (param_1 == *(ShipModule **)((char *)this + 0x14)) {
-      *(undefined4 *)((char *)this + 0x14) = 0;
+    if (param_1 == this->slotType10) {
+      (*(undefined4 *)&this->slotType10) = 0;
     }
     break;
   case 0xb:
-    if (param_1 == *(ShipModule **)((char *)this + 0x10)) {
-      *(undefined4 *)((char *)this + 0x10) = 0;
+    if (param_1 == this->slotType11) {
+      (*(undefined4 *)&this->slotType11) = 0;
     }
     break;
   case 0xc:
-    if (param_1 == *(ShipModule **)((char *)this + 0xc)) {
-      *(undefined4 *)((char *)this + 0xc) = 0;
+    if (param_1 == this->slotType12) {
+      (*(undefined4 *)&this->slotType12) = 0;
     }
     break;
   case 0xe:
-    if (param_1 == *(ShipModule **)((char *)this + 0x1c)) {
-      *(undefined4 *)((char *)this + 0x1c) = 0;
+    if (param_1 == this->slotType14) {
+      (*(undefined4 *)&this->slotType14) = 0;
     }
     break;
   case 0xf:
-    if (param_1 == *(ShipModule **)((char *)this + 4)) {
-      *(undefined4 *)((char *)this + 4) = 0;
+    if (param_1 == this->slotType15) {
+      (*(undefined4 *)&this->slotType15) = 0;
     }
     break;
   case 0x10:
-    if (param_1 == *(ShipModule **)((char *)this + 0x30)) {
-      *(undefined4 *)((char *)this + 0x30) = 0;
+    if (param_1 == this->slotType16) {
+      (*(undefined4 *)&this->slotType16) = 0;
     }
-    if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) != '\0') {
+    if (*(char *)((*(int *)&this->ship) + 0x234) != '\0') {
       ghidra::str::assign((std::string *)&stack0xffffffbc,"has_hacking_module",0x12);
       // [seh] local_8 = 2;
       pFVar4 = ghidra::any_singleton();
@@ -506,18 +506,18 @@ void SystemManager::removeModule(ShipModule * param_1)
     }
     break;
   case 0x11:
-    if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) != '\0') {
+    if (*(char *)((*(int *)&this->ship) + 0x234) != '\0') {
       ghidra::str::assign((std::string *)&stack0xffffffbc,"has_grappler",0xc);
       // [seh] local_8 = 3;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
       (pFVar4)->setFlag(*(std::string *)(&stack0xffffffbc), false);
     }
-    if (param_1 == *(ShipModule **)((char *)this + 0x2c)) {
-      *(undefined4 *)((char *)this + 0x2c) = 0;
+    if (param_1 == this->slotType17) {
+      (*(undefined4 *)&this->slotType17) = 0;
     }
   }
-  if (*(char *)(*(int *)((char *)this + 0x48) + 0x234) != '\0') {
+  if (*(char *)((*(int *)&this->ship) + 0x234) != '\0') {
     puVar3 = (undefined4 *)(*(int *)(param_1 + 8) + 0x50);
     if (0xf < *(uint *)(*(int *)(param_1 + 8) + 100)) {
       puVar3 = (undefined4 *)*puVar3;
@@ -530,7 +530,7 @@ void SystemManager::removeModule(ShipModule * param_1)
   }
   if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
     ghidra::str::ctor
-              (abStack_40,(std::string *)(*(int *)((char *)this + 0x48) + 0x238));
+              (abStack_40,(std::string *)((*(int *)&this->ship) + 0x238));
     // [seh] local_8 = 5;
     pNVar5 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
@@ -549,8 +549,8 @@ bool SystemManager::canAddModule(ShipModule * param_1)
   int iVar2;
   int *piVar3;
   
-  piVar1 = *(int **)((char *)this + 0x40);
-  piVar3 = *(int **)((char *)this + 0x3c);
+  piVar1 = (*(int **)((char *)&this->modules + 0x4));
+  piVar3 = (*(int **)&this->modules);
   if (piVar3 != piVar1) {
     do {
       if ((ShipModule *)*piVar3 == param_1) break;
@@ -575,19 +575,19 @@ ShipModule * SystemManager::getModule(ModuleType param_1, bool param_2)
   uint uVar4;
   
   uVar4 = 0;
-  iVar3 = *(int *)((char *)this + 0x3c);
-  if (*(int *)((char *)this + 0x40) - iVar3 >> 2 != 0) {
+  iVar3 = (*(int *)&this->modules);
+  if ((*(int *)((char *)&this->modules + 0x4)) - iVar3 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar3 + uVar4 * 4);
       if ((*(ModuleType *)(piVar1[2] + 4) == param_1) &&
          ((!param_2 ||
           ((*(char *)((int)piVar1 + 99) != '\0' &&
            (cVar2 = (**(code **)(*piVar1 + 0x10))(0), cVar2 != '\0')))))) {
-        return *(ShipModule **)(*(int *)((char *)this + 0x3c) + uVar4 * 4);
+        return *(ShipModule **)((*(int *)&this->modules) + uVar4 * 4);
       }
       uVar4 = uVar4 + 1;
-      iVar3 = *(int *)((char *)this + 0x3c);
-    } while (uVar4 < (uint)(*(int *)((char *)this + 0x40) - iVar3 >> 2));
+      iVar3 = (*(int *)&this->modules);
+    } while (uVar4 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar3 >> 2));
   }
   return (ShipModule *)0x0;
 }
@@ -602,16 +602,16 @@ void SystemManager::connectModulesOfType(ModuleType param_1)
   uint uVar2;
   
   uVar2 = 0;
-  iVar1 = *(int *)((char *)this + 0x3c);
-  if (*(int *)((char *)this + 0x40) - iVar1 >> 2 != 0) {
+  iVar1 = (*(int *)&this->modules);
+  if ((*(int *)((char *)&this->modules + 0x4)) - iVar1 >> 2 != 0) {
     do {
       this_00 = *(ShipModule **)(iVar1 + uVar2 * 4);
       if (*(int *)(*(int *)(this_00 + 8) + 4) == 1) {
-        (this_00)->connect(*(Ship **)((char *)this + 0x48));
+        (this_00)->connect(this->ship);
       }
       uVar2 = uVar2 + 1;
-      iVar1 = *(int *)((char *)this + 0x3c);
-    } while (uVar2 < (uint)(*(int *)((char *)this + 0x40) - iVar1 >> 2));
+      iVar1 = (*(int *)&this->modules);
+    } while (uVar2 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar1 >> 2));
   }
   return;
 }
@@ -626,16 +626,16 @@ void SystemManager::disconnectModulesOfType(ModuleType param_1)
   uint uVar2;
   
   uVar2 = 0;
-  iVar1 = *(int *)((char *)this + 0x3c);
-  if (*(int *)((char *)this + 0x40) - iVar1 >> 2 != 0) {
+  iVar1 = (*(int *)&this->modules);
+  if ((*(int *)((char *)&this->modules + 0x4)) - iVar1 >> 2 != 0) {
     do {
       this_00 = *(ShipModule **)(iVar1 + uVar2 * 4);
       if (*(int *)(*(int *)(this_00 + 8) + 4) == 1) {
-        (this_00)->disconnect(*(Ship **)((char *)this + 0x48));
+        (this_00)->disconnect(this->ship);
       }
       uVar2 = uVar2 + 1;
-      iVar1 = *(int *)((char *)this + 0x3c);
-    } while (uVar2 < (uint)(*(int *)((char *)this + 0x40) - iVar1 >> 2));
+      iVar1 = (*(int *)&this->modules);
+    } while (uVar2 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar1 >> 2));
   }
   return;
 }
@@ -650,10 +650,10 @@ ShipModule * SystemManager::getModule(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2;
+  uVar3 = (*(int *)((char *)&this->modules + 0x4)) - (*(int *)&this->modules) >> 2;
   if (uVar3 != 0) {
     do {
-      pSVar1 = *(ShipModule **)(*(int *)((char *)this + 0x3c) + uVar2 * 4);
+      pSVar1 = *(ShipModule **)((*(int *)&this->modules) + uVar2 * 4);
       if (*(int *)(pSVar1 + 0x10) == param_1) {
         return pSVar1;
       }
@@ -680,15 +680,15 @@ int SystemManager::getSlotForType(ModuleType param_1)
   if (param_1 != 0xffffffff) {
     MVar3 = ShipModuleClass::getSlotTypeForModuleType(unaff_EDI);
     param_1 = 0;
-    iVar1 = *(int *)(*(int *)((char *)this + 0x48) + 0x254);
+    iVar1 = *(int *)((*(int *)&this->ship) + 0x254);
     piVar6 = *(int **)(iVar1 + 0x13c);
     MVar2 = (*(int *)(iVar1 + 0x140) - (int)piVar6) / 0x18;
     if (MVar2 != 0) {
       do {
         if (piVar6[1] == MVar3) {
           uVar5 = 0;
-          piVar4 = *(int **)((char *)this + 0x3c);
-          uVar7 = *(int *)((char *)this + 0x40) - (int)piVar4 >> 2;
+          piVar4 = (*(int **)&this->modules);
+          uVar7 = (*(int *)((char *)&this->modules + 0x4)) - (int)piVar4 >> 2;
           if (uVar7 == 0) {
 LAB_00524147:
             return *(int *)(*(int *)(iVar1 + 0x13c) + param_1 * 0x18);
@@ -722,8 +722,8 @@ float SystemManager::getMaxBatteryStorage()
   float10 extraout_ST0_00;
   
   uVar4 = 0;
-  iVar3 = *(int *)((char *)this + 0x3c);
-  if (*(int *)((char *)this + 0x40) - iVar3 >> 2 != 0) {
+  iVar3 = (*(int *)&this->modules);
+  if ((*(int *)((char *)&this->modules + 0x4)) - iVar3 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar3 + uVar4 * 4);
       if ((((piVar1[2] != 0) && (0.0 < *(float *)(piVar1[2] + 0xc4))) &&
@@ -733,8 +733,8 @@ float SystemManager::getMaxBatteryStorage()
         in_ST0 = extraout_ST0_00;
       }
       uVar4 = uVar4 + 1;
-      iVar3 = *(int *)((char *)this + 0x3c);
-    } while (uVar4 < (uint)(*(int *)((char *)this + 0x40) - iVar3 >> 2));
+      iVar3 = (*(int *)&this->modules);
+    } while (uVar4 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar3 >> 2));
   }
   return (float)in_ST0;
 }
@@ -753,14 +753,14 @@ float SystemManager::getMaxTheoreticalPowerGeneration()
   
   uVar2 = 0;
   local_8 = 0.0;
-  iVar1 = *(int *)((char *)this + 0x3c);
-  if (*(int *)((char *)this + 0x40) - iVar1 >> 2 != 0) {
+  iVar1 = (*(int *)&this->modules);
+  if ((*(int *)((char *)&this->modules + 0x4)) - iVar1 >> 2 != 0) {
     do {
       fVar3 = local_8;
       fVar4 = (*(ShipModule **)(iVar1 + uVar2 * 4))->getCurrentGenerationRate();
       in_ST0 = (float10)fVar4;
       if (0.0 < fVar3) {
-        iVar1 = *(int *)(*(int *)((char *)this + 0x3c) + uVar2 * 4);
+        iVar1 = *(int *)((*(int *)&this->modules) + uVar2 * 4);
         if (*(char *)(iVar1 + 99) == '\0') {
           local_8 = local_8 + 0.0;
         }
@@ -769,8 +769,8 @@ float SystemManager::getMaxTheoreticalPowerGeneration()
         }
       }
       uVar2 = uVar2 + 1;
-      iVar1 = *(int *)((char *)this + 0x3c);
-    } while (uVar2 < (uint)(*(int *)((char *)this + 0x40) - iVar1 >> 2));
+      iVar1 = (*(int *)&this->modules);
+    } while (uVar2 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar1 >> 2));
   }
   return (float)in_ST0;
 }
@@ -788,8 +788,8 @@ ShipModule * SystemManager::getBattery(int param_1)
   int iVar6;
   
   uVar2 = 0;
-  piVar4 = *(int **)((char *)this + 0x3c);
-  uVar3 = *(int *)((char *)this + 0x40) - (int)piVar4 >> 2;
+  piVar4 = (*(int **)&this->modules);
+  uVar3 = (*(int *)((char *)&this->modules + 0x4)) - (int)piVar4 >> 2;
   iVar5 = 0;
   if (uVar3 != 0) {
     do {
@@ -817,7 +817,7 @@ int SystemManager::getCurrentPowerPercentage()
   float in_XMM0_Da;
   float fVar3;
   
-  iVar1 = *(int *)(*(int *)((char *)this + 0x48) + 0x254);
+  iVar1 = *(int *)((*(int *)&this->ship) + 0x254);
   bVar2 = false;
   if (iVar1 != 0) {
     bVar2 = *(int *)(iVar1 + 0x158) == 1;
@@ -847,7 +847,7 @@ float SystemManager::totalCurrentPower()
   float10 in_ST0;
   
   uVar1 = 0;
-  uVar2 = *(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2;
+  uVar2 = (*(int *)((char *)&this->modules + 0x4)) - (*(int *)&this->modules) >> 2;
   if (uVar2 != 0) {
     do {
       uVar1 = uVar1 + 1;
@@ -871,8 +871,8 @@ float SystemManager::totalPossiblePower()
   float10 extraout_ST0_00;
   
   uVar4 = 0;
-  iVar3 = *(int *)((char *)this + 0x3c);
-  if (*(int *)((char *)this + 0x40) - iVar3 >> 2 != 0) {
+  iVar3 = (*(int *)&this->modules);
+  if ((*(int *)((char *)&this->modules + 0x4)) - iVar3 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar3 + uVar4 * 4);
       if (((piVar1[2] != 0) && (0.0 < *(float *)(piVar1[2] + 0xc4))) &&
@@ -881,8 +881,8 @@ float SystemManager::totalPossiblePower()
         in_ST0 = extraout_ST0_00;
       }
       uVar4 = uVar4 + 1;
-      iVar3 = *(int *)((char *)this + 0x3c);
-    } while (uVar4 < (uint)(*(int *)((char *)this + 0x40) - iVar3 >> 2));
+      iVar3 = (*(int *)&this->modules);
+    } while (uVar4 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar3 >> 2));
   }
   return (float)in_ST0;
 }
@@ -910,8 +910,8 @@ void SystemManager::resetHardware(int param_1)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   uVar6 = 0;
-  iVar4 = *(int *)((char *)this + 0x3c);
-  if (*(int *)((char *)this + 0x40) - iVar4 >> 2 != 0) {
+  iVar4 = (*(int *)&this->modules);
+  if ((*(int *)((char *)&this->modules + 0x4)) - iVar4 >> 2 != 0) {
     do {
       if (((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)
           ) || (*(int *)(*(int *)(*(int *)(iVar4 + uVar6 * 4) + 8) + 4) != 9)) {
@@ -919,7 +919,7 @@ void SystemManager::resetHardware(int param_1)
           uStack_34 = 0x52456c;
           debugPrint("DETAIL"," resetting %s");
           pGVar2 = g_gameData;
-          iVar4 = *(int *)(*(int *)((char *)this + 0x3c) + uVar6 * 4);
+          iVar4 = *(int *)((*(int *)&this->modules) + uVar6 * 4);
           *(undefined1 *)(iVar4 + 0x2c) = 0;
           *(undefined1 *)(iVar4 + 99) = 1;
           *(undefined4 *)(iVar4 + 0x24) = 0;
@@ -932,12 +932,12 @@ void SystemManager::resetHardware(int param_1)
             // [seh] local_8 = 0xffffffff;
             (pFVar5)->setFlag(*(std::string *)(local_40), true);
           }
-          piVar1 = *(int **)(*(int *)((char *)this + 0x3c) + uVar6 * 4);
+          piVar1 = *(int **)((*(int *)&this->modules) + uVar6 * 4);
           if (*(int *)(piVar1[2] + 4) == 2) {
             if ((*(int *)(g_gameData + 0xcc) == 0) ||
                (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)) {
               iVar4 = rand();
-              *(float *)(*(int *)(*(int *)((char *)this + 0x3c) + uVar6 * 4) + 0x5c) =
+              *(float *)(*(int *)((*(int *)&this->modules) + uVar6 * 4) + 0x5c) =
                    (float)iVar4 / 32767.0;
             }
             else {
@@ -949,7 +949,7 @@ void SystemManager::resetHardware(int param_1)
                 iVar4 = ((ComponentInterfaceInstance *)piVar1[3])->getEfficiencyPercent();
                 fVar7 = *(float *)(piVar1[2] + 0xc4) * ((float)iVar4 / 100.0);
               }
-              *(float *)(*(int *)(*(int *)((char *)this + 0x3c) + uVar6 * 4) + 0x5c) = fVar7 / 3.0;
+              *(float *)(*(int *)((*(int *)&this->modules) + uVar6 * 4) + 0x5c) = fVar7 / 3.0;
             }
           }
         }
@@ -959,8 +959,8 @@ void SystemManager::resetHardware(int param_1)
         }
       }
       uVar6 = uVar6 + 1;
-      iVar4 = *(int *)((char *)this + 0x3c);
-    } while (uVar6 < (uint)(*(int *)((char *)this + 0x40) - iVar4 >> 2));
+      iVar4 = (*(int *)&this->modules);
+    } while (uVar6 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar4 >> 2));
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -976,7 +976,7 @@ float SystemManager::totalPowerDrain()
   float10 in_ST0;
   
   uVar1 = 0;
-  uVar2 = *(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2;
+  uVar2 = (*(int *)((char *)&this->modules + 0x4)) - (*(int *)&this->modules) >> 2;
   if (uVar2 == 0) {
     return (float)in_ST0;
   }
@@ -998,8 +998,8 @@ float SystemManager::totalPowerGeneration()
   float fVar3;
   
   uVar2 = 0;
-  iVar1 = *(int *)((char *)this + 0x3c);
-  if (*(int *)((char *)this + 0x40) - iVar1 >> 2 != 0) {
+  iVar1 = (*(int *)&this->modules);
+  if ((*(int *)((char *)&this->modules + 0x4)) - iVar1 >> 2 != 0) {
     do {
       this_00 = *(ShipModule **)(iVar1 + uVar2 * 4);
       if (((byte *)this_00)[99] != (byte)0x0) {
@@ -1007,8 +1007,8 @@ float SystemManager::totalPowerGeneration()
         in_ST0 = (float10)fVar3;
       }
       uVar2 = uVar2 + 1;
-      iVar1 = *(int *)((char *)this + 0x3c);
-    } while (uVar2 < (uint)(*(int *)((char *)this + 0x40) - iVar1 >> 2));
+      iVar1 = (*(int *)&this->modules);
+    } while (uVar2 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar1 >> 2));
   }
   return (float)in_ST0;
 }
@@ -1033,11 +1033,11 @@ void SystemManager::runAttritionLogic(float param_1)
   int local_48;
   
   pGVar1 = g_gameData;
-  if (((((*(int *)((char *)this + 0x48) != 0) && (iVar2 = *(int *)(g_gameData + 0xcc), iVar2 != 0)) &&
+  if ((((((*(int *)&this->ship) != 0) && (iVar2 = *(int *)(g_gameData + 0xcc), iVar2 != 0)) &&
        (*(int *)(iVar2 + 0x70) == 2)) &&
-      ((*(char *)(*(int *)((char *)this + 0x48) + 0x234) != '\0' && (*(char *)(iVar2 + 0x377) == '\0')))) &&
-     ((*(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2 != 0 &&
-      (fVar10 = *(float *)((char *)this + 0x38), *(float *)((char *)this + 0x38) = fVar10 - in_XMM1_Da,
+      ((*(char *)((*(int *)&this->ship) + 0x234) != '\0' && (*(char *)(iVar2 + 0x377) == '\0')))) &&
+     (((*(int *)((char *)&this->modules + 0x4)) - (*(int *)&this->modules) >> 2 != 0 &&
+      (fVar10 = this->attritionTimer, this->attritionTimer = fVar10 - in_XMM1_Da,
       fVar10 - in_XMM1_Da <= 0.0)))) {
     if ((*(int *)(*(int *)(pGVar1 + 0xcc) + 0x378) == 0) &&
        (*(int *)(*(int *)(pGVar1 + 0xcc) + 0x380) == 0)) {
@@ -1048,12 +1048,12 @@ void SystemManager::runAttritionLogic(float param_1)
       iVar2 = diceRoll(unaff_EDI);
     }
     iVar7 = 0;
-    *(float *)((char *)this + 0x38) = (float)iVar2;
-    iVar2 = *(int *)((char *)this + 0x3c);
-    iVar8 = *(int *)((char *)this + 0x40) - iVar2 >> 2;
+    this->attritionTimer = (float)iVar2;
+    iVar2 = (*(int *)&this->modules);
+    iVar8 = (*(int *)((char *)&this->modules + 0x4)) - iVar2 >> 2;
     if (0 < iVar8) {
       iVar7 = rand();
-      iVar2 = *(int *)((char *)this + 0x3c);
+      iVar2 = (*(int *)&this->modules);
       iVar7 = iVar7 % iVar8 + 1;
     }
     iVar2 = *(int *)(iVar2 + -4 + iVar7 * 4);
@@ -1200,21 +1200,21 @@ void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType pa
   local_18 = this_;
   if ((((param_2 == 0.0) || (param_2 == 2.8026e-45)) || (param_2 == 5.60519e-45)) ||
      (param_2 == 7.00649e-45)) {
-    iVar5 = *(int *)((char *)this_ + 0x48);
+    iVar5 = (*(int *)&this_->ship);
     (*(ShipClass **)(iVar5 + 0x254))->hullStrengthForSection((HullLocation)&local_64);
     local_3c = (MetaGameAction *)param_1;
     piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(iVar5 + 0x14c),(int *)&local_3c);
     *piVar4 = (int)((float)*piVar4 + (float)local_30);
     local_3c = (MetaGameAction *)param_1;
-    piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(*(int *)((char *)this_ + 0x48) + 0x14c),(int *)&local_3c);
+    piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
     pMVar17 = local_5c;
     if ((int)local_5c < *piVar4) {
       local_3c = (MetaGameAction *)param_1;
       puVar6 = (uint *)ghidra::lib::map__operator_x5b_x5d
-                                 ((ghidra::lib::map_t *)(*(int *)((char *)this_ + 0x48) + 0x14c),(int *)&local_3c);
+                                 ((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
       *puVar6 = (uint)pMVar17;
     }
-    iVar5 = *(int *)((char *)this_ + 0x48);
+    iVar5 = (*(int *)&this_->ship);
     local_3c = (MetaGameAction *)param_1;
     pMVar17 = *(MetaGameAction **)(iVar5 + 0x14c);
     pMVar8 = *(MetaGameAction **)(pMVar17 + 4);
@@ -1243,34 +1243,34 @@ LAB_00524be2:
       pMVar18 = local_38;
     }
     pMVar17 = local_5c;
-    puVar12 = (undefined4 *)(*(int *)((char *)this_ + 0x48) + 8);
-    if (0xf < *(uint *)(*(int *)((char *)this_ + 0x48) + 0x1c)) {
+    puVar12 = (undefined4 *)((*(int *)&this_->ship) + 8);
+    if (0xf < *(uint *)((*(int *)&this_->ship) + 0x1c)) {
       puVar12 = (undefined4 *)*puVar12;
     }
     debugPrint("GAME","%s: Hull damage: %d/%d",puVar12,*(MetaGameAction **)(pMVar18 + 0x14),local_5c
               );
     local_3c = (MetaGameAction *)param_1;
-    piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(*(int *)((char *)this_ + 0x48) + 0x14c),(int *)&local_3c);
+    piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
     bVar22 = SBORROW4(*piVar4,(int)pMVar17);
     iVar5 = *piVar4 - (int)pMVar17;
   }
   else {
-    iVar5 = *(int *)((char *)this_ + 0x48);
+    iVar5 = (*(int *)&this_->ship);
     (*(ShipClass **)(iVar5 + 0x254))->hullStrengthForSection((HullLocation)&local_64);
     local_3c = (MetaGameAction *)param_1;
     piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(iVar5 + 0x14c),(int *)&local_3c);
     iVar5 = rand();
     *piVar4 = *piVar4 + iVar5 % 6 + 1;
     local_3c = (MetaGameAction *)param_1;
-    piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(*(int *)((char *)this_ + 0x48) + 0x14c),(int *)&local_3c);
+    piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
     pMVar17 = local_5c;
     if ((int)local_5c < *piVar4) {
       local_3c = (MetaGameAction *)param_1;
       puVar6 = (uint *)ghidra::lib::map__operator_x5b_x5d
-                                 ((ghidra::lib::map_t *)(*(int *)((char *)this_ + 0x48) + 0x14c),(int *)&local_3c);
+                                 ((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
       *puVar6 = (uint)pMVar17;
     }
-    iVar5 = *(int *)((char *)this_ + 0x48);
+    iVar5 = (*(int *)&this_->ship);
     piVar4 = (int *)(iVar5 + 8);
     local_3c = (MetaGameAction *)param_1;
     if (0xf < *(uint *)(iVar5 + 0x1c)) {
@@ -1279,7 +1279,7 @@ LAB_00524be2:
     piVar7 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(iVar5 + 0x14c),(int *)&local_3c);
     debugPrint("GAME","%s: Hull damage: %d/%d",piVar4,*piVar7,local_5c);
     local_3c = (MetaGameAction *)param_1;
-    piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(*(int *)((char *)this_ + 0x48) + 0x14c),(int *)&local_3c);
+    piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
     bVar22 = SBORROW4(*piVar4,(int)local_5c);
     iVar5 = *piVar4 - (int)local_5c;
   }
@@ -1332,15 +1332,15 @@ LAB_00524be2:
   local_1c = HVar11;
 switchD_00524c84_default:
   if ((cVar3 == '\0') || (param_2 == 1.4013e-45)) {
-    puVar12 = (undefined4 *)(*(int *)((char *)this_ + 0x48) + 8);
-    if (0xf < *(uint *)(*(int *)((char *)this_ + 0x48) + 0x1c)) {
+    puVar12 = (undefined4 *)((*(int *)&this_->ship) + 8);
+    if (0xf < *(uint *)((*(int *)&this_->ship) + 0x1c)) {
       puVar12 = (undefined4 *)*puVar12;
     }
     debugPrint("GAME","%s: Damaging %d modules.",puVar12,local_1c);
   }
   else {
-    puVar12 = (undefined4 *)(*(int *)((char *)this_ + 0x48) + 8);
-    if (0xf < *(uint *)(*(int *)((char *)this_ + 0x48) + 0x1c)) {
+    puVar12 = (undefined4 *)((*(int *)&this_->ship) + 8);
+    if (0xf < *(uint *)((*(int *)&this_->ship) + 0x1c)) {
       puVar12 = (undefined4 *)*puVar12;
     }
     debugPrint("GAME","%s: Removing ALL modules.",puVar12);
@@ -1352,15 +1352,15 @@ switchD_00524c84_default:
   local_34 = (MetaGameAction **)0x0;
   local_44 = (MetaGameAction **)0x0;
   // [seh] local_8._0_1_ = 2;
-  local_3c = *(MetaGameAction **)((char *)this_ + 0x3c);
+  local_3c = (*(MetaGameAction **)&this_->modules);
   fVar23 = (float)local_30 + (float)local_30;
   local_30 = (MetaGameAction *)0x0;
   local_24 = (int)fVar23;
-  if (*(int *)((char *)this_ + 0x40) - (int)local_3c >> 2 != 0) {
+  if ((*(int *)((char *)&this_->modules + 0x4)) - (int)local_3c >> 2 != 0) {
     do {
       uVar19 = 0;
-      local_2c = *(int **)(*(int *)(*(int *)((char *)this_ + 0x48) + 0x254) + 0x13c);
-      iVar14 = *(int *)(*(int *)(*(int *)((char *)this_ + 0x48) + 0x254) + 0x140) - (int)local_2c;
+      local_2c = *(int **)(*(int *)((*(int *)&this_->ship) + 0x254) + 0x13c);
+      iVar14 = *(int *)(*(int *)((*(int *)&this_->ship) + 0x254) + 0x140) - (int)local_2c;
       iVar5 = iVar14 >> 0x1f;
       iVar14 = iVar14 / 0x18 + iVar5;
       if (iVar14 != iVar5) {
@@ -1390,7 +1390,7 @@ LAB_00524dde:
         ppMVar21 = local_48;
         local_30 = pMVar17;
         if (local_11 != '\0') {
-          ppAVar1 = (AnimationFrames **)(*(int *)(local_18 + 0x3c) + (int)local_30 * 4);
+          ppAVar1 = (AnimationFrames **)((*(int *)&local_18->modules) + (int)local_30 * 4);
           if (local_38 == local_28) {
             ghidra::lib::vector___Emplace_reallocate
                       ((ghidra::vector *)&local_58,(AnimationFrames **)local_28,ppAVar1);
@@ -1405,15 +1405,15 @@ LAB_00524dde:
           }
         }
       }
-      local_3c = *(MetaGameAction **)((char *)this_ + 0x3c);
+      local_3c = (*(MetaGameAction **)&this_->modules);
       local_30 = local_30 + 1;
-    } while (local_30 < (MetaGameAction *)(*(int *)((char *)this_ + 0x40) - (int)local_3c >> 2));
+    } while (local_30 < (MetaGameAction *)((*(int *)((char *)&this_->modules + 0x4)) - (int)local_3c >> 2));
     local_2c = (int *)local_58;
     local_20 = local_4c;
   }
-  puVar12 = (undefined4 *)(*(int *)((char *)this_ + 0x48) + 8);
+  puVar12 = (undefined4 *)((*(int *)&this_->ship) + 8);
   HVar11 = (int)ppMVar21 - (int)local_20 >> 2;
-  if (0xf < *(uint *)(*(int *)((char *)this_ + 0x48) + 0x1c)) {
+  if (0xf < *(uint *)((*(int *)&this_->ship) + 0x1c)) {
     puVar12 = (undefined4 *)*puVar12;
   }
   local_4c = local_20;
@@ -1436,13 +1436,13 @@ LAB_00524dde:
         iVar5 = iVar5 % (int)HVar11 + 1;
       }
       pMVar17 = local_3c;
-      piVar4 = *(int **)(*(int *)((char *)this_ + 0x3c) + *(int *)((int)local_20 + iVar5 * 4 + -4) * 4);
+      piVar4 = *(int **)((*(int *)&this_->modules) + *(int *)((int)local_20 + iVar5 * 4 + -4) * 4);
       puVar12 = (undefined4 *)(piVar4[2] + 8);
       if (0xf < *(uint *)(piVar4[2] + 0x1c)) {
         puVar12 = (undefined4 *)*puVar12;
       }
-      puVar13 = (undefined4 *)(*(int *)((char *)this_ + 0x48) + 8);
-      if (0xf < *(uint *)(*(int *)((char *)this_ + 0x48) + 0x1c)) {
+      puVar13 = (undefined4 *)((*(int *)&this_->ship) + 8);
+      if (0xf < *(uint *)((*(int *)&this_->ship) + 0x1c)) {
         puVar13 = (undefined4 *)*puVar13;
       }
       debugPrint("GAME",
@@ -1472,13 +1472,13 @@ LAB_00524dde:
         if (HVar11 != 0) {
           do {
             this_01 = local_18;
-            piVar4 = *(int **)(*(int *)((char *)this_ + 0x3c) + *(int *)((int)local_20 + param_1 * 4) * 4);
+            piVar4 = *(int **)((*(int *)&this_->modules) + *(int *)((int)local_20 + param_1 * 4) * 4);
             puVar12 = (undefined4 *)(piVar4[2] + 8);
             if (0xf < *(uint *)(piVar4[2] + 0x1c)) {
               puVar12 = (undefined4 *)*puVar12;
             }
-            puVar13 = (undefined4 *)(*(int *)(local_18 + 0x48) + 8);
-            if (0xf < *(uint *)(*(int *)(local_18 + 0x48) + 0x1c)) {
+            puVar13 = (undefined4 *)((*(int *)&local_18->ship) + 8);
+            if (0xf < *(uint *)((*(int *)&local_18->ship) + 0x1c)) {
               puVar13 = (undefined4 *)*puVar13;
             }
             debugPrint("GAME","%s: damaging module \'%s\' for %d points of %s damage",puVar13,
@@ -1544,13 +1544,13 @@ LAB_00524dde:
           local_3c = (MetaGameAction *)0x0;
           do {
             iVar14 = local_24;
-            piVar4 = *(int **)(*(int *)((char *)this_ + 0x3c) + *(int *)(param_1 + (int)local_3c * 4) * 4);
+            piVar4 = *(int **)((*(int *)&this_->modules) + *(int *)(param_1 + (int)local_3c * 4) * 4);
             puVar12 = (undefined4 *)(piVar4[2] + 8);
             if (0xf < *(uint *)(piVar4[2] + 0x1c)) {
               puVar12 = (undefined4 *)*puVar12;
             }
-            puVar13 = (undefined4 *)(*(int *)(local_18 + 0x48) + 8);
-            if (0xf < *(uint *)(*(int *)(local_18 + 0x48) + 0x1c)) {
+            puVar13 = (undefined4 *)((*(int *)&local_18->ship) + 8);
+            if (0xf < *(uint *)((*(int *)&local_18->ship) + 0x1c)) {
               puVar13 = (undefined4 *)*puVar13;
             }
             local_3c = local_3c + 1;
@@ -1597,14 +1597,14 @@ LAB_00524dde:
       }
       iVar14 = local_24;
       this_00 = *(ShipModule **)
-                 (*(int *)((char *)this_ + 0x3c) + *(int *)((int)local_20 + iVar5 * 4 + -4) * 4);
+                 ((*(int *)&this_->modules) + *(int *)((int)local_20 + iVar5 * 4 + -4) * 4);
       iVar5 = *(int *)(this_00 + 8);
       puVar12 = (undefined4 *)(iVar5 + 8);
       if (0xf < *(uint *)(iVar5 + 0x1c)) {
         puVar12 = (undefined4 *)*puVar12;
       }
-      puVar13 = (undefined4 *)(*(int *)((char *)this_ + 0x48) + 8);
-      if (0xf < *(uint *)(*(int *)((char *)this_ + 0x48) + 0x1c)) {
+      puVar13 = (undefined4 *)((*(int *)&this_->ship) + 8);
+      if (0xf < *(uint *)((*(int *)&this_->ship) + 0x1c)) {
         puVar13 = (undefined4 *)*puVar13;
       }
       debugPrint("GAME","%s: damaging module \'%s\' for %d points of %s damage",puVar13,puVar12,
@@ -1614,8 +1614,8 @@ LAB_00524dde:
       goto LAB_005252f4;
     }
   }
-  puVar12 = (undefined4 *)(*(int *)((char *)this_ + 0x48) + 8);
-  if (0xf < *(uint *)(*(int *)((char *)this_ + 0x48) + 0x1c)) {
+  puVar12 = (undefined4 *)((*(int *)&this_->ship) + 8);
+  if (0xf < *(uint *)((*(int *)&this_->ship) + 0x1c)) {
     puVar12 = (undefined4 *)*puVar12;
   }
   debugPrint("GAME","%s: no modules in the right palce to damage from this_.",puVar12);
