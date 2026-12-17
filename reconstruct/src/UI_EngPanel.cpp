@@ -27,36 +27,36 @@ UI_EngPanel::~UI_EngPanel()
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
   uVar7 = 0;
-  iVar5 = *(int *)((char *)this + 0x42c);
-  if (*(int *)((char *)this + 0x430) - iVar5 >> 2 != 0) {
+  iVar5 = (*(int *)&this->textsBegin);
+  if ((*(int *)&this->textsEnd) - iVar5 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar5 + uVar7 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1,uVar3);
-        *(undefined4 *)(*(int *)((char *)this + 0x42c) + uVar7 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->textsBegin) + uVar7 * 4) = 0;
       }
       uVar7 = uVar7 + 1;
-      iVar5 = *(int *)((char *)this + 0x42c);
-    } while (uVar7 < (uint)(*(int *)((char *)this + 0x430) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->textsBegin);
+    } while (uVar7 < (uint)((*(int *)&this->textsEnd) - iVar5 >> 2));
   }
-  *(int *)((char *)this + 0x430) = iVar5;
+  (*(int *)&this->textsEnd) = iVar5;
   uVar3 = 0;
-  iVar5 = *(int *)((char *)this + 0x438);
-  if (*(int *)((char *)this + 0x43c) - iVar5 >> 2 != 0) {
+  iVar5 = (*(int *)&this->spritesBegin);
+  if ((*(int *)&this->spritesEnd) - iVar5 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar5 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x438) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->spritesBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar5 = *(int *)((char *)this + 0x438);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x43c) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->spritesBegin);
+    } while (uVar3 < (uint)((*(int *)&this->spritesEnd) - iVar5 >> 2));
   }
-  *(int *)((char *)this + 0x43c) = iVar5;
-  pvVar2 = *(void **)((char *)this + 0x438);
+  (*(int *)&this->spritesEnd) = iVar5;
+  pvVar2 = this->spritesBegin;
   if (pvVar2 != (void *)0x0) {
-    pnVar6 = (nothrow_t *)(*(int *)((char *)this + 0x440) - (int)pvVar2 & 0xfffffffc);
+    pnVar6 = (nothrow_t *)((*(int *)&this->spritesCap) - (int)pvVar2 & 0xfffffffc);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar6) {
       pvVar4 = *(void **)((int)pvVar2 + -4);
@@ -64,13 +64,13 @@ UI_EngPanel::~UI_EngPanel()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar4))) goto LAB_0056921a;
     }
     operator_delete(pvVar4,pnVar6);
-    *(undefined4 *)((char *)this + 0x438) = 0;
-    *(undefined4 *)((char *)this + 0x43c) = 0;
-    *(undefined4 *)((char *)this + 0x440) = 0;
+    (*(undefined4 *)&this->spritesBegin) = 0;
+    (*(undefined4 *)&this->spritesEnd) = 0;
+    (*(undefined4 *)&this->spritesCap) = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x42c);
+  pvVar2 = this->textsBegin;
   if (pvVar2 != (void *)0x0) {
-    pnVar6 = (nothrow_t *)(*(int *)((char *)this + 0x434) - (int)pvVar2 & 0xfffffffc);
+    pnVar6 = (nothrow_t *)((*(int *)&this->textsCap) - (int)pvVar2 & 0xfffffffc);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar6) {
       pvVar4 = *(void **)((int)pvVar2 + -4);
@@ -82,9 +82,9 @@ LAB_0056921a:
       }
     }
     operator_delete(pvVar4,pnVar6);
-    *(undefined4 *)((char *)this + 0x42c) = 0;
-    *(undefined4 *)((char *)this + 0x430) = 0;
-    *(undefined4 *)((char *)this + 0x434) = 0;
+    (*(undefined4 *)&this->textsBegin) = 0;
+    (*(undefined4 *)&this->textsEnd) = 0;
+    (*(undefined4 *)&this->textsCap) = 0;
   }
   *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
@@ -103,33 +103,33 @@ void UI_EngPanel::cleanupRender()
   uint uVar3;
   
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x42c);
-  if (*(int *)((char *)this + 0x430) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->textsBegin);
+  if ((*(int *)&this->textsEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x42c) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->textsBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x42c);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x430) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->textsBegin);
+    } while (uVar3 < (uint)((*(int *)&this->textsEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x430) = iVar2;
+  (*(int *)&this->textsEnd) = iVar2;
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0x438);
-  if (*(int *)((char *)this + 0x43c) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->spritesBegin);
+  if ((*(int *)&this->spritesEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x438) + uVar3 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->spritesBegin) + uVar3 * 4) = 0;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)((char *)this + 0x438);
-    } while (uVar3 < (uint)(*(int *)((char *)this + 0x43c) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->spritesBegin);
+    } while (uVar3 < (uint)((*(int *)&this->spritesEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x43c) = iVar2;
+  (*(int *)&this->spritesEnd) = iVar2;
   return;
 }
 
@@ -218,14 +218,14 @@ void UI_EngPanel::render()
   iVar1 = *(int *)this;
   (**(code **)(*(int *)local_80 + 0xb0))();
   (**(code **)(iVar1 + 0xac))();
-  ppAVar2 = *(AnimationFrames ***)((char *)this + 0x43c);
-  local_98 = (ghidra::vector *)((char *)this + 0x438);
-  if (*(AnimationFrames ***)((char *)this + 0x440) == ppAVar2) {
+  ppAVar2 = (*(AnimationFrames ***)&this->spritesEnd);
+  local_98 = (ghidra::vector *)&this->spritesBegin;
+  if ((*(AnimationFrames ***)&this->spritesCap) == ppAVar2) {
     ghidra::lib::vector___Emplace_reallocate(local_98,ppAVar2,(AnimationFrames **)&local_80);
   }
   else {
     *ppAVar2 = (AnimationFrames *)local_80;
-    *(int *)((char *)this + 0x43c) = *(int *)((char *)this + 0x43c) + 4;
+    (*(int *)&this->spritesEnd) = (*(int *)&this->spritesEnd) + 4;
   }
   (**(code **)(*(int *)this + 0x10c))();
   local_78 = (AnimationFrames *)0x0;
@@ -423,13 +423,13 @@ LAB_005697df:
           (**(code **)(*(int *)local_90 + 0xb0))();
           (**(code **)(iVar1 + 0x48))();
           pUVar17 = local_8c;
-          ppAVar2 = *(AnimationFrames ***)(local_8c + 0x430);
-          if (*(AnimationFrames ***)(local_8c + 0x434) == ppAVar2) {
-            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(local_8c + 0x42c),ppAVar2,&local_78);
+          ppAVar2 = (*(AnimationFrames ***)&local_8c->textsEnd);
+          if ((*(AnimationFrames ***)&local_8c->textsCap) == ppAVar2) {
+            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&local_8c->textsBegin,ppAVar2,&local_78);
           }
           else {
             *ppAVar2 = local_78;
-            *(int *)(local_8c + 0x430) = *(int *)(local_8c + 0x430) + 4;
+            (*(int *)&local_8c->textsEnd) = (*(int *)&local_8c->textsEnd) + 4;
           }
           (**(code **)(*(int *)pUVar17 + 0x108))();
         }
@@ -568,16 +568,16 @@ LAB_00569c52:
         (**(code **)(*(int *)local_78 + 0x74))();
         (**(code **)(*(int *)local_78 + 0x6c))();
         (**(code **)(iVar1 + 0x48))();
-        ppAVar2 = *(AnimationFrames ***)(pUVar17 + 0x430);
-        if (*(AnimationFrames ***)(pUVar17 + 0x434) == ppAVar2) {
+        ppAVar2 = (*(AnimationFrames ***)&pUVar17->textsEnd);
+        if ((*(AnimationFrames ***)&pUVar17->textsCap) == ppAVar2) {
           uStack_f8 = 0x569e47;
-          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pUVar17 + 0x42c),ppAVar2,&local_7c);
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pUVar17->textsBegin,ppAVar2,&local_7c);
           uStack_f8 = 0x569e56;
           (**(code **)(*(int *)pUVar17 + 0x108))();
         }
         else {
           *ppAVar2 = local_7c;
-          *(int *)(pUVar17 + 0x430) = *(int *)(pUVar17 + 0x430) + 4;
+          (*(int *)&pUVar17->textsEnd) = (*(int *)&pUVar17->textsEnd) + 4;
           uStack_f8 = 0x569e3b;
           (**(code **)(*(int *)pUVar17 + 0x108))();
         }
@@ -585,7 +585,7 @@ LAB_00569c52:
     }
   }
   **(undefined1 **)(pUVar17 + 0x288) = 1;
-  *(int *)(pUVar17 + 0x428) = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4);
+  pUVar17->selectedModuleSlot = *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4);
   if (0xf < local_60) {
     pnVar12 = (nothrow_t *)(local_60 + 1);
     pvVar10 = local_74[0];
@@ -791,7 +791,7 @@ void UI_EngPanel::specialDataCheckFunction(float param_1)
 
 {
   if ((ShipData::currentlyBoardedShip != (Ship *)0x0) &&
-     (*(int *)((char *)this + 0x428) != *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4))) {
+     (this->selectedModuleSlot != *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e4))) {
     (**(code **)(*(int *)this + 0x294))();
   }
   return;
