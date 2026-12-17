@@ -625,10 +625,14 @@ bool TradeLocation::doesBuyWire(int param_1)
 }
 
 
-// Ghidra: void __thiscall TradeLocation::itemiseSaleDetailsWire(TradeLocation *this,int param_1,int param_2)
-void TradeLocation::itemiseSaleDetailsWire(int param_1, int param_2)
+// PDB: ?itemiseSaleDetailsWire@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z
+//    = std::string __thiscall TradeLocation::itemiseSaleDetailsWire(int, int)
+// Decompile C TradeLocation.c: old param_1 was the hidden sret string buffer; first real int arg is
+// old param_2 (renamed param_1), second is Ghidra in_stack_0000000c (renamed param_2).
+std::string TradeLocation::itemiseSaleDetailsWire(int param_1, int param_2)
 
 {
+  std::string result;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
@@ -650,7 +654,6 @@ void TradeLocation::itemiseSaleDetailsWire(int param_1, int param_2)
   int iVar17;
   int iVar18;
   int iVar19;
-  int in_stack_0000000c;
   int local_6c;
   int *local_68;
   int local_58;
@@ -680,7 +683,7 @@ void TradeLocation::itemiseSaleDetailsWire(int param_1, int param_2)
   if (uVar5 != 0) {
     do {
       local_68 = (int *)*puVar10;
-      if (*local_68 == param_2) goto LAB_0049cbb8;
+      if (*local_68 == param_1) goto LAB_0049cbb8;
       uVar14 = uVar14 + 1;
       puVar10 = puVar10 + 1;
     } while (uVar14 < uVar5);
@@ -700,14 +703,14 @@ LAB_0049cbb8:
   if (uVar14 != 0) {
     do {
       piVar2 = (int *)*piVar9;
-      if (piVar2[5] == param_2) {
+      if (piVar2[5] == param_1) {
         if (piVar2 != (int *)0x0) {
           local_58 = 0;
           iVar18 = *(int *)(*piVar2 + 0x24);
           iVar8 = -1;
           // [seh] puStack_20 = &stack0xfffffffc;
           puVar3 = (undefined1 *)&stack0xfffffffc;
-          if (0 < in_stack_0000000c) goto LAB_0049cc98;
+          if (0 < param_2) goto LAB_0049cc98;
           goto LAB_0049cee8;
         }
         break;
@@ -717,10 +720,7 @@ LAB_0049cbb8:
     } while (uVar5 < uVar14);
   }
   debugPrint("WORLD","No valid cost for this item.");
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *(undefined1 *)param_1 = 0;
-  ghidra::str::assign((std::string *)param_1,"",0);
+  ghidra::str::assign(&result,"",0);
   if (0xf < uStack_28) {
     pnVar15 = (nothrow_t *)(uStack_28 + 1);
     pvVar13 = local_3c;
@@ -808,7 +808,7 @@ LAB_0049cc98:
       local_58 = 1;
     }
     local_6c = local_6c + iVar17;
-    in_stack_0000000c = in_stack_0000000c + -1;
+    param_2 = param_2 + -1;
     iVar8 = iVar18 + -1;
     iVar18 = 0;
     if (-1 < iVar8) {
@@ -816,7 +816,7 @@ LAB_0049cc98:
     }
     iVar8 = iVar19;
     puVar3 = puStack_20;
-  } while (0 < in_stack_0000000c);
+  } while (0 < param_2);
   if (0 < local_58) {
     iVar18 = *(int *)(*piVar2 + 0x1c) / 5;
     if ((double)iVar11 < (double)iVar18 * 2.5) {
@@ -883,17 +883,11 @@ LAB_0049cee8:
     }
     operator_delete(pvVar13,pnVar15);
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
-  *(void **)param_1 = local_3c;
-  *(undefined4 *)(param_1 + 4) = uStack_38;
-  *(undefined4 *)(param_1 + 8) = uStack_34;
-  *(undefined4 *)(param_1 + 0xc) = uStack_30;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_28,local_2c);
+  result = *(std::string *)&local_3c;
 LAB_0049cf7c:
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
-  return;
+  return result;
 }
 
 
@@ -1475,10 +1469,14 @@ LAB_0049d730:
 }
 
 
-// Ghidra: void __thiscall TradeLocation::itemiseSaleDetails(TradeLocation *this,int param_1,int param_2)
-void TradeLocation::itemiseSaleDetails(int param_1, int param_2)
+// PDB: ?itemiseSaleDetails@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z
+//    = std::string __thiscall TradeLocation::itemiseSaleDetails(int, int)
+// Decompile C TradeLocation.c: old param_1 was the hidden sret string buffer; first real int arg is
+// old param_2 (renamed param_1), second is Ghidra in_stack_0000000c (renamed param_2).
+std::string TradeLocation::itemiseSaleDetails(int param_1, int param_2)
 
 {
+  std::string result;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff5c[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1496,7 +1494,6 @@ void TradeLocation::itemiseSaleDetails(int param_1, int param_2)
   nothrow_t *pnVar12;
   int iVar13;
   int iVar14;
-  int in_stack_0000000c;
   std::string abStack_bc [16];
   undefined4 uStack_ac;
   int *local_70;
@@ -1523,13 +1520,13 @@ void TradeLocation::itemiseSaleDetails(int param_1, int param_2)
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
   uVar11 = 0;
-  local_68 = in_stack_0000000c;
+  local_68 = param_2;
   puVar8 = *(undefined4 **)((char *)g_gameData + 0x84);
   uVar3 = *(int *)((char *)g_gameData + 0x88) - (int)puVar8 >> 2;
   if (uVar3 != 0) {
     do {
       local_70 = (int *)*puVar8;
-      if (*local_70 == param_2) goto LAB_0049d8b6;
+      if (*local_70 == param_1) goto LAB_0049d8b6;
       uVar11 = uVar11 + 1;
       puVar8 = puVar8 + 1;
     } while (uVar11 < uVar3);
@@ -1556,12 +1553,12 @@ LAB_0049d8b6:
     if (uVar11 != 0) {
       do {
         piVar1 = (int *)*piVar5;
-        if (piVar1[5] == param_2) {
+        if (piVar1[5] == param_1) {
           if (piVar1 != (int *)0x0) {
             iVar14 = -1;
             local_64 = 0;
             iVar4 = *(int *)(*piVar1 + 0x24);
-            if (0 < in_stack_0000000c) goto LAB_0049d9e4;
+            if (0 < param_2) goto LAB_0049d9e4;
             goto LAB_0049dc38;
           }
           break;
@@ -1570,10 +1567,7 @@ LAB_0049d8b6:
         piVar5 = piVar5 + 1;
       } while (uVar3 < uVar11);
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *(undefined1 *)param_1 = 0;
-    ghidra::str::assign((std::string *)param_1,"",0);
+    ghidra::str::assign(&result,"",0);
     if (0xf < uStack_28) {
       pnVar12 = (nothrow_t *)(uStack_28 + 1);
       pvVar10 = local_3c;
@@ -1589,7 +1583,7 @@ LAB_0049d8b6:
     }
   }
   else {
-    strUsingArgs((char *)param_1);
+    strUsingArgs((char *)&result);
   }
   goto LAB_0049dccc;
 LAB_0049d9e4:
@@ -1695,17 +1689,11 @@ LAB_0049dc38:
     }
     operator_delete(pvVar10,pnVar12);
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
-  *(void **)param_1 = local_3c;
-  *(undefined4 *)(param_1 + 4) = uStack_38;
-  *(undefined4 *)(param_1 + 8) = uStack_34;
-  *(undefined4 *)(param_1 + 0xc) = uStack_30;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_28,local_2c);
+  result = *(std::string *)&local_3c;
 LAB_0049dccc:
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
-  return;
+  return result;
 }
 
 
@@ -3312,6 +3300,8 @@ LAB_0049f854:
 void TradeLocation::generateShip(ShipSale * param_1)
 
 {
+  std::string m3Rego;
+  std::string m3Buyable;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
   ShipModuleClass *pSVar2;
@@ -3545,12 +3535,14 @@ LAB_0049fba5:
       // [seh] local_8._0_1_ = 2;
       local_38 = (ShipClass *)pSVar12;
       pNVar13 = ghidra::any_singleton();
-      (pNVar13)->generateGeneralRego();
+      m3Rego = (pNVar13)->generateGeneralRego();
       // [seh] local_8._0_1_ = 3;
       pNVar13 = ghidra::any_singleton();
-      (pNVar13)->generateBuyableName();
+      m3Buyable = (pNVar13)->generateBuyableName();
       // [seh] local_8._0_1_ = 2;
-      pSVar14 = (ShipClass *)new ((void *)(pSVar12)) Ship(local_34, 9);
+      // PDB: Ship(strings, ShipClass*, CraftPurpose); disasm 0x49fba5: generateBuyableName
+      // result is the lower slot (gameObjectName), generateGeneralRego the second (field_0x238).
+      pSVar14 = (ShipClass *)new ((void *)(pSVar12)) Ship(m3Buyable, m3Rego, local_34, (CraftPurpose)9);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       local_48 = (AnimationFrames *)((char *)local_4c + 0x18);
       local_44 = (Ship *)pSVar14;
