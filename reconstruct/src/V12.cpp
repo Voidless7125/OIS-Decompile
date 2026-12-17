@@ -2203,7 +2203,9 @@ LAB_004beac6:
       } while (iVar9 < 3);
       fread((void *)(*(int *)local_50 + 4),4,1,local_44);
       fread((void *)(*(int *)pCVar2 + 8),4,1,local_44);
-      puVar4 = (undefined4 *)(local_48)->describePod((int)local_3c, SUB41(iVar10,0));
+      // [pdb-ret] describePod returns std::string by value (PDB ?describePod@CargoHold@@QAE?AV?$basic_string...@@H_N@Z)
+      std::string pod_2201 = (local_48)->describePod((int)local_3c, SUB41(iVar10,0));
+      puVar4 = (undefined4 *)&pod_2201;
       local_14 = 0;
       if (0xf < (uint)puVar4[5]) {
         puVar4 = (undefined4 *)*puVar4;
