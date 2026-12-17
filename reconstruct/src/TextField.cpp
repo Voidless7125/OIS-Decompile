@@ -24,10 +24,10 @@ void TextField::cleanupRender()
     pTVar1 = pTVar3;
     do {
       *(undefined4 *)pTVar1 = 0;
-      pTVar1 = pTVar1 + 0x140;
+      pTVar1 = (TextField *)((char *)pTVar1 + 0x140);
       iVar2 = iVar2 + -1;
     } while (iVar2 != 0);
-    pTVar3 = pTVar3 + 4;
+    pTVar3 = (TextField *)((char *)pTVar3 + 4);
     iVar4 = iVar4 + -1;
   } while (iVar4 != 0);
   return;
@@ -206,6 +206,8 @@ void TextField::update()
   void *pvVar17;
   int *piVar18;
   nothrow_t *pnVar19;
+  // [note] TVar1/pTVar20 (and local_50/local_4c/local_48 below) walk the glyph-cell / glyph-sprite
+  // arrays; Ghidra typed them TextField* -- raw offsets stay byte-explicit via (char *) casts.
   TextField *pTVar20;
   int iVar21;
   undefined4 uVar22;
@@ -261,7 +263,7 @@ void TextField::update()
             *(undefined4 *)(this + (local_30 + iVar7) * 4) = 0;
           }
         }
-        else if (TVar1 != pTVar20[-28000]) {
+        else if (TVar1 != *(TextField *)((char *)pTVar20 - 28000)) {
           iVar21 = local_34 + local_30;
           if (*(int **)(this + iVar21 * 4) != (int *)0x0) {
             (**(code **)(**(int **)(this + iVar21 * 4) + 0x138))(1);
@@ -313,7 +315,7 @@ void TextField::update()
           // [seh] local_8 = 2;
           (**(code **)(**(int **)local_48 + 0xa0))(&local_58);
           // [seh] local_8 = 0xffffffff;
-          (**(code **)(**(int **)(this + iVar21 * 4) + 0x25c))(pTVar20 + 1);
+          (**(code **)(**(int **)(this + iVar21 * 4) + 0x25c))((char *)pTVar20 + 1);
           iVar7 = (**(code **)(*(int *)this + 0xb0))();
           local_60 = (float)(int)((float)local_3c + this->textOffsetX);
           local_5c = (float)(int)(this->textOffsetY +
@@ -344,7 +346,7 @@ void TextField::update()
           }
         }
         pCVar14 = (Color3B *)new (local_73) cocos2d::Color3B('\0','\0','\0');
-        bVar4 = ((Color3B *)(pTVar20 + 4))->operator==(pCVar14);
+        bVar4 = ((Color3B *)((char *)pTVar20 + 4))->operator==(pCVar14);
         if (bVar4) {
           if (*(int **)(this + (local_30 + iVar7) * 4 + -16000) != (int *)0x0) {
             (**(code **)(**(int **)(this + (local_30 + iVar7) * 4 + -16000) + 0xb4))(0);
@@ -399,22 +401,22 @@ LAB_00561f7c:
             (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)(this + iVar7 * 4 + -16000));
             piVar18 = *(int **)(this + iVar7 * 4 + -16000);
           }
-          (**(code **)(*piVar18 + 0x25c))(pTVar20 + 4);
+          (**(code **)(*piVar18 + 0x25c))((char *)pTVar20 + 4);
           (**(code **)(**(int **)(this + iVar7 * 4 + -16000) + 0xb4))(1);
           iVar7 = local_34;
         }
         local_34 = iVar7 + 1;
-        local_48 = local_48 + 4;
+        local_48 = (TextField *)((char *)local_48 + 4);
         local_3c = local_3c + 6;
-        *(undefined4 *)(pTVar20 + -28000) = *(undefined4 *)pTVar20;
-        *(undefined2 *)(pTVar20 + -0x6d5c) = *(undefined2 *)(pTVar20 + 4);
-        pTVar20[-0x6d5a] = pTVar20[6];
-        pTVar20 = pTVar20 + 7;
+        *(undefined4 *)((char *)pTVar20 - 28000) = *(undefined4 *)pTVar20;
+        *(undefined2 *)((char *)pTVar20 - 0x6d5c) = *(undefined2 *)((char *)pTVar20 + 4);
+        *((byte *)pTVar20 - 0x6d5a) = *((byte *)pTVar20 + 6);
+        pTVar20 = (TextField *)((char *)pTVar20 + 7);
       } while (local_3c < 0x1e0);
       local_30 = local_30 + 0x50;
-      local_4c = local_4c + 0x140;
+      local_4c = (TextField *)((char *)local_4c + 0x140);
       local_40 = local_40 + 1;
-      pTVar20 = local_50 + 0x230;
+      pTVar20 = (TextField *)((char *)local_50 + 0x230);
       local_44 = local_44 + 7;
     } while (local_30 < 0x56ff);
     this->needsUpdate = (byte)0x0;
@@ -446,9 +448,9 @@ void TextField::paintBackground(Color3B hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2,
         pTVar1 = this + (param_4 * 0x50 + iVar3) * 7 + 0x71a0;
         do {
           *(undefined2 *)pTVar1 = (undefined2)param_2;
-          pTVar1[2] = param_2._2_1_;
+          ((byte *)pTVar1)[2] = param_2._2_1_;
           iVar2 = iVar2 + -1;
-          pTVar1 = pTVar1 + 0x230;
+          pTVar1 = (TextField *)((char *)pTVar1 + 0x230);
         } while (iVar2 != 0);
       }
       iVar3 = iVar3 + 1;
