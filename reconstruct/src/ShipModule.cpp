@@ -602,7 +602,7 @@ void ShipModule::disconnect(Ship * param_1)
     this_00 = ghidra::any_singleton();
     (this_00)->pauseSound(iVar2);
   }
-  if (((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) &&
+  if (((*(int *)((char *)g_gameData + 0xcc) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) &&
      (*(int *)(*(int *)((char *)this + 8) + 4) == 7)) {
     local_3c[0] = (std::string)0x0;
     ghidra::str::assign(local_3c,"helm_connected",0xe);
@@ -811,7 +811,7 @@ LAB_004aee10:
     local_20 = (ShipModule *)0x4aee51;
     (this_00)->unpauseSound(iVar4);
   }
-  if (((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) &&
+  if (((*(int *)((char *)g_gameData + 0xcc) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) &&
      (*(int *)(*(int *)((char *)this + 8) + 4) == 7)) {
     local_24 = 0;
     local_20 = (ShipModule *)0xf;
@@ -1000,7 +1000,7 @@ LAB_004af02d:
     iVar9 = *(int *)((char *)this_ + 8);
   }
   if (((char *)this_)[0x62] == (byte)0x0) {
-    if ((((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
+    if ((((*(int *)((char *)g_gameData + 0xcc) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1))
         && (*(int *)(iVar9 + 4) == 9)) && (((char *)this_)[0x70] != (byte)0x0)) {
       local_40 = (Ship *)&stack0xffffff78;
       ghidra::str::assign((std::string *)&stack0xffffff78,"is_rotating",0xb);
@@ -1014,7 +1014,7 @@ LAB_004af02d:
     }
   }
   else {
-    if (((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
+    if (((*(int *)((char *)g_gameData + 0xcc) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1))
        && ((*(int *)(iVar9 + 4) == 9 && (((char *)this_)[0x70] == (byte)0x0)))) {
       local_40 = (Ship *)&stack0xffffff78;
       ghidra::str::assign((std::string *)&stack0xffffff78,"is_rotating",0xb);
@@ -1308,8 +1308,8 @@ LAB_004af5c3:
           Singleton<HackEngine>::instance = (HackEngine *)operator_new(1);
           pHVar22 = extraout_ECX_00;
         }
-        (pHVar22)->performHack((Ship *)param_1,*(CommsData **)(g_gameData + 300),
-                   *(BankAccount **)(g_gameData + 0x124));
+        (pHVar22)->performHack((Ship *)param_1,*(CommsData **)((char *)g_gameData + 300),
+                   *(BankAccount **)((char *)g_gameData + 0x124));
         if (*(char *)(*(int *)(*(int *)((char *)this_ + 4) + 0x48) + 0x234) != '\0') {
           local_18 = (undefined1 *)&stack0xffffff7c;
           ghidra::str::assign((std::string *)&stack0xffffff7c,"ships_hacked",0xc);
@@ -1516,7 +1516,7 @@ LAB_004b0257:
   }
   if (((char *)this_)[0x60] != (byte)0x0) {
     if ((*(int *)((char *)this_ + 0x84) != -1) && (((char *)this_)[0x62] != (byte)0x0)) {
-      *(float *)((char *)this_ + 0x80) = (float)(&timeCompressionScales)[*(int *)(g_gameLogic + 100)] * 0.2;
+      *(float *)((char *)this_ + 0x80) = (float)(&timeCompressionScales)[*(int *)((char *)g_gameLogic + 100)] * 0.2;
     }
     if (((((char *)this_)[0x60] != (byte)0x0) && (0.0 < *(float *)((char *)this_ + 0x6c))) &&
        (local_50 = *(float *)((char *)this_ + 0x6c) - local_50, *(float *)((char *)this_ + 0x6c) = local_50,
