@@ -65,7 +65,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   int local_4c;
   undefined4 local_48;
   MetaGameAction *pMStack_44;
-  std::string local_3d;
+  bool local_3d;
   void *local_3c;
   int local_30 [2];
   uint local_28;
@@ -128,7 +128,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   uStack_90 = 0x58a190;
   ghidra::str::assign(local_84,"cols",4);
   ((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_84));
-  local_3d = (std::string)ghidra::lib::_Traits_equal___x28_x29("",0,pcVar8,(uint)unaff_EDI);
+  local_3d = (bool)ghidra::lib::_Traits_equal___x28_x29("",0,pcVar8,(uint)unaff_EDI);
   if (0xf < local_28) {
     pnVar16 = (nothrow_t *)(local_28 + 1);
     pvVar15 = local_3c;
@@ -142,9 +142,8 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
     }
     operator_delete(pvVar15,pnVar16);
   }
-  if (local_3d == (std::string)0x0) {
+  if (!local_3d) {
     uStack_90 = 0x58a220;
-    local_84[0] = local_3d;
     ghidra::str::assign(local_84,"cols",4);
     pcVar9 = (char *)((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_84));
     if (0xf < *(uint *)(pcVar9 + 0x14)) {
@@ -294,7 +293,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
     uStack_90 = 0x58a5fe;
     ghidra::str::assign(local_84,"input",5);
     ((Widget *)((char *)this + 0x290))->getOption(*(std::string *)(local_84));
-    local_3d = (std::string)ghidra::lib::_Traits_equal___x28_x29("keymapping",10,pcVar8,(uint)unaff_EDI);
+    local_3d = (bool)ghidra::lib::_Traits_equal___x28_x29("keymapping",10,pcVar8,(uint)unaff_EDI);
     if (0xf < local_28) {
       pnVar16 = (nothrow_t *)(local_28 + 1);
       pvVar15 = local_3c;
@@ -308,7 +307,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
       }
       operator_delete(pvVar15,pnVar16);
     }
-    if (local_3d != (std::string)0x0) {
+    if (local_3d) {
       this->keyMappingInput = 1;
     }
   }
@@ -326,7 +325,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   iVar10 = *piVar2;
   this->lastSelectionValue = iVar10;
   if ((iVar10 != *piVar2) ||
-     (bVar7 = checkListDataChanged((ShipDataInputType)pcVar8,unaff_EDI), bVar7)) {
+     (bVar7 = checkListDataChanged(*(ShipDataInputType *)((char *)this + 0x3f4),(ghidra::vector *)&this->listDataBegin), bVar7)) {
     pLVar3 = (*(ListData **)&this->listDataEnd);
     this_00 = (*(ListData **)&this->listDataBegin);
     if (this_00 != pLVar3) {
@@ -337,7 +336,7 @@ UI_Sheet::UI_Sheet(ScreenInterface * param_1, Widget * param_2, bool * param_3)
       this_00 = (*(ListData **)&this->listDataBegin);
     }
     (*(ListData **)&this->listDataEnd) = this_00;
-    populateListData((ShipDataInputType)pcVar8,unaff_EDI);
+    populateListData(*(ShipDataInputType *)((char *)this + 0x3f4),(ghidra::vector *)&this->listDataBegin);
     (**(code **)(*(int *)this + 0x294))();
     this->lastSelectionValue = *(*(undefined4 **)&this->selectionValuePtr);
   }
@@ -554,7 +553,7 @@ void UI_Sheet::render()
   undefined4 ****ppppuVar11;
   UIText *pUVar12;
   std::string *pbVar13;
-  void **ppvVar14;
+  void *ppvVar14;
   int iVar15;
   undefined4 ****ppppuVar16;
   void *pvVar17;
@@ -676,7 +675,7 @@ void UI_Sheet::render()
           local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
           ghidra::str::assign((std::string *)local_2c,"MenuBorder.png",0xe);
           // [seh] local_8 = 1;
-          pSVar9 = cocos2d::ui::Scale9Sprite::create((std::string *)local_2c);
+          pSVar9 = cocos2d::ui::Scale9Sprite::create(*(std::string *)local_2c);
           // [seh] local_8 = 0xffffffff;
           local_80 = pSVar9;
           if (0xf < local_18) {
@@ -735,7 +734,7 @@ void UI_Sheet::render()
           ;
           ppvVar10 = (*(void ***)&this_->titleStringsBegin);
         }
-        ppppuVar11 = ppvVar10 (undefined4 ****)+ 6;
+        ppppuVar11 = (undefined4 ****)(ppvVar10 + 6);
         if (local_44 != ppppuVar11) {
           if ((void *)0xf < ppvVar10[0xb]) {
             ppppuVar11 = (undefined4 ****)*ppppuVar11;
@@ -881,7 +880,7 @@ void UI_Sheet::render()
       pbVar13 = (std::string *)strUsingArgs((char *)local_2c);
       // [seh] local_8 = 9;
     }
-    pSVar9 = cocos2d::ui::Scale9Sprite::create(pbVar13);
+    pSVar9 = cocos2d::ui::Scale9Sprite::create(*pbVar13);
     // [seh] local_8 = 0xffffffff;
     local_60 = (AnimationFrames *)pSVar9;
     if (0xf < local_18) {
@@ -960,7 +959,7 @@ void UI_Sheet::render()
       pbVar13 = (std::string *)strUsingArgs((char *)local_2c);
       // [seh] local_8 = 0xd;
     }
-    pSVar9 = cocos2d::ui::Scale9Sprite::create(pbVar13);
+    pSVar9 = cocos2d::ui::Scale9Sprite::create(*pbVar13);
     // [seh] local_8 = 0xffffffff;
     local_60 = (AnimationFrames *)pSVar9;
     if (0xf < local_18) {
@@ -1050,7 +1049,7 @@ void UI_Sheet::specialDataCheckFunction(float param_1)
   ShipDataInputType unaff_EDI;
   
   if ((this->lastSelectionValue == *this->selectionValuePtr) &&
-     (bVar2 = checkListDataChanged(unaff_EDI,unaff_ESI), !bVar2)) {
+     (bVar2 = checkListDataChanged(*(ShipDataInputType *)((char *)this + 0x3f4),(ghidra::vector *)&this->listDataBegin), !bVar2)) {
     return;
   }
   pLVar1 = (*(ListData **)&this->listDataEnd);
@@ -1063,7 +1062,7 @@ void UI_Sheet::specialDataCheckFunction(float param_1)
     this_00 = (*(ListData **)&this->listDataBegin);
   }
   (*(ListData **)&this->listDataEnd) = this_00;
-  populateListData(unaff_EDI,unaff_ESI);
+  populateListData(*(ShipDataInputType *)((char *)this + 0x3f4),(ghidra::vector *)&this->listDataBegin);
   (**(code **)(*(int *)this + 0x294))();
   this->lastSelectionValue = *(*(undefined4 **)&this->selectionValuePtr);
   return;
@@ -1228,7 +1227,7 @@ bool UI_Sheet::keyUp(KeyCode param_1)
     ghidra::Singleton<void>::instance = (InputConfiguration *)new ((void *)(pIVar2)) InputConfiguration();
   }
   // [seh] local_8 = 0xffffffff;
-  if (param_1 != 0) {
+  if ((int)param_1 != 0) {
     uVar4 = 0;
     puVar3 = *(undefined4 **)((char *)ghidra::Singleton<void>::instance + 0x18);
     uVar5 = *(int *)((char *)ghidra::Singleton<void>::instance + 0x1c) - (int)puVar3 >> 2;
@@ -1248,7 +1247,7 @@ bool UI_Sheet::keyUp(KeyCode param_1)
         puVar3 = puVar3 + 1;
       } while (uVar4 < uVar5);
     }
-    if (param_1 == 6) {
+    if ((int)param_1 == 6) {
       iVar10 = *this->selectionValuePtr;
       pIVar2 = ghidra::any_singleton();
       iVar10 = *(int *)(*(int *)(*(int *)((char *)pIVar2 + 0xc) + iVar10 * 4) + 0x24);

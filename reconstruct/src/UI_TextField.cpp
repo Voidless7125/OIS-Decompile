@@ -331,7 +331,7 @@ void UI_TextField::render()
   resetButtonsValid();
   pbVar3 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8._0_1_ = 2;
-  pSVar4 = cocos2d::ui::Scale9Sprite::create(pbVar3);
+  pSVar4 = cocos2d::ui::Scale9Sprite::create(*pbVar3);
   // [seh] local_8._0_1_ = 1;
   this->background = pSVar4;
   if (0xf < local_18) {
@@ -368,7 +368,7 @@ LAB_0058ee6c:
     pbVar3 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8._0_1_ = 4;
   }
-  pSVar4 = cocos2d::ui::Scale9Sprite::create(pbVar3);
+  pSVar4 = cocos2d::ui::Scale9Sprite::create(*pbVar3);
   // [seh] local_8._0_1_ = 1;
   this->scrollUpButtonBg = pSVar4;
   if (0xf < local_18) {
@@ -493,7 +493,7 @@ LAB_0058ee6c:
     pbVar3 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8._0_1_ = 10;
   }
-  pSVar4 = cocos2d::ui::Scale9Sprite::create(pbVar3);
+  pSVar4 = cocos2d::ui::Scale9Sprite::create(*pbVar3);
   // [seh] local_8._0_1_ = 1;
   this->scrollDownButtonBg = pSVar4;
   if (0xf < local_18) {
@@ -555,7 +555,7 @@ LAB_0058ee6c:
   acStack_c0[3] = '\0';
   (**(code **)(*(int *)this + 0x108))();
   if (this->stickToBottom != (byte)0x0) {
-    this->followBottom = (UI_TextField)(this->canScrollDown == (byte)0x0);
+    this->followBottom = (this->canScrollDown == (byte)0x0);
   }
   **(undefined1 **)((char *)this + 0x288) = 1;
   ghidra::lib::vector___Tidy((ghidra::vector *)&local_64);
@@ -749,7 +749,7 @@ void UI_TextField::resetButtonsValid()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
-  UI_TextField UVar1;
+  bool UVar1;
   uint uVar2;
   void *pvVar3;
   nothrow_t *pnVar4;
@@ -788,10 +788,10 @@ void UI_TextField::resetButtonsValid()
   this->totalLines = uVar5;
   uVar2 = (int)(*(int *)((char *)this + 0x2a4) + -2 + (*(int *)((char *)this + 0x2a4) + -2 >> 0x1f & 7U)) >> 3;
   this->visibleLines = uVar2;
-  this->canScrollUp = (UI_TextField)(0 < this->scrollStart);
+  this->canScrollUp = (0 < this->scrollStart);
   if (uVar2 < uVar5) {
     uVar5 = uVar5 - this->scrollStart;
-    UVar1 = (UI_TextField)(uVar5 != uVar2 && -1 < (int)(uVar5 - uVar2));
+    UVar1 = (uVar5 != uVar2 && -1 < (int)(uVar5 - uVar2));
   }
   else {
     *(byte *)&UVar1 = 0;
@@ -822,7 +822,7 @@ void UI_TextField::resetButtonsValid()
 void UI_TextField::updatePressedStates(float param_2, float param_3)
 
 {
-  UI_TextField UVar1;
+  bool UVar1;
   
   if ((((this->canScrollUp == (byte)0x0) || (param_2 < (float)(this->boxWidth + 1))) ||
       ((float)(this->boxWidth + 0xd) < param_2)) || ((param_3 < 0.0 || (12.0 < param_3)))) {

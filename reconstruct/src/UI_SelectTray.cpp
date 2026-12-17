@@ -178,7 +178,7 @@ void UI_SelectTray::render()
   // [seh] ExceptionList = &local_10;
   local_14 = puVar4;
   (**(code **)(*(int *)this + 0x290))();
-  pvVar5 = (ghidra::vector *)getShipCheckDataPossibleValues((ShipDataInputType)puVar4);
+  pvVar5 = (ghidra::vector *)getShipCheckDataPossibleValues(*(ShipDataInputType *)((char *)this + 0x3f4));
   this_00 = (ghidra::vector *)&this->possibleValuesBegin;
   if (this_00 != pvVar5) {
     ghidra::lib::vector___Tidy(this_00);
@@ -193,11 +193,11 @@ void UI_SelectTray::render()
   this->visibleRows =
        (int)(*(int *)((char *)this + 0x2a4) + -6 + (*(int *)((char *)this + 0x2a4) + -6 >> 0x1f & 7U)) >> 3;
   this->panelWidth = *(int *)((char *)this + 0x2a0) + -0xd;
-  local_2d = shipDataCanPrev((ShipDataInputType)puVar4);
-  local_2e = shipDataCanNext((ShipDataInputType)puVar4);
+  local_2d = shipDataCanPrev(*(ShipDataInputType *)((char *)this + 0x3f4));
+  local_2e = shipDataCanNext(*(ShipDataInputType *)((char *)this + 0x3f4));
   pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 0;
-  pSVar7 = cocos2d::ui::Scale9Sprite::create(pbVar6);
+  pSVar7 = cocos2d::ui::Scale9Sprite::create(*pbVar6);
   // [seh] local_8 = 0xffffffff;
   this->trayBackground = pSVar7;
   if (0xf < local_18) {
@@ -275,7 +275,7 @@ void UI_SelectTray::render()
     pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 3;
   }
-  pSVar7 = cocos2d::ui::Scale9Sprite::create(pbVar6);
+  pSVar7 = cocos2d::ui::Scale9Sprite::create(*pbVar6);
   // [seh] local_8 = 0xffffffff;
   this->prevButton = pSVar7;
   if (0xf < local_18) {
@@ -327,7 +327,7 @@ void UI_SelectTray::render()
   if (local_2e == '\0') {
     pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 8;
-    pSVar7 = cocos2d::ui::Scale9Sprite::create(pbVar6);
+    pSVar7 = cocos2d::ui::Scale9Sprite::create(*pbVar6);
     // [seh] local_8 = 0xffffffff;
     this->nextButton = pSVar7;
     if (0xf < local_18) {
@@ -345,7 +345,7 @@ void UI_SelectTray::render()
   else {
     pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 7;
-    pSVar7 = cocos2d::ui::Scale9Sprite::create(pbVar6);
+    pSVar7 = cocos2d::ui::Scale9Sprite::create(*pbVar6);
     // [seh] local_8 = 0xffffffff;
     this->nextButton = pSVar7;
     if (0xf < local_18) {
@@ -463,8 +463,8 @@ void UI_SelectTray::mouseUp(Vec2 hg_pdb_p0)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   checkButtonStates(hg_pdb_p0);
-  bVar4 = shipDataCanPrev((ShipDataInputType)pcVar6);
-  bVar5 = shipDataCanNext((ShipDataInputType)pcVar6);
+  bVar4 = shipDataCanPrev(*(ShipDataInputType *)((char *)this + 0x3f4));
+  bVar5 = shipDataCanNext(*(ShipDataInputType *)((char *)this + 0x3f4));
   if ((this->hoverPrev == (byte)0x0) || (!bVar4)) {
     if ((this->hoverNext == (byte)0x0) || (!bVar5)) {
       if (((((param_2 < 2.0) || ((float)(this->clickWidth + 2) < param_2)) || (param_3 < 3.0))
@@ -473,15 +473,15 @@ void UI_SelectTray::mouseUp(Vec2 hg_pdb_p0)
          ((uint)(((*(int *)&this->possibleValuesEnd) - (*(int *)&this->possibleValuesBegin)) / 0x18) <= uVar8))
       goto LAB_00585d74;
       debugPrint("DETAIL","Clicked on option %d",uVar8);
-      shipDataChangeTo((ShipDataInputType)pcVar6,unaff_EDI);
+      shipDataChangeTo(*(ShipDataInputType *)((char *)this + 0x3f4),unaff_EDI);
     }
     else {
-      shipDataChangeNext((ShipDataInputType)pcVar6);
+      shipDataChangeNext(*(ShipDataInputType *)((char *)this + 0x3f4));
     }
     SVar11 = 8;
   }
   else {
-    shipDataChangePrev((ShipDataInputType)pcVar6);
+    shipDataChangePrev(*(ShipDataInputType *)((char *)this + 0x3f4));
     SVar11 = 9;
   }
   iVar12 = -1;
@@ -542,9 +542,9 @@ bool UI_SelectTray::checkButtonStates(Vec2 hg_pdb_p0)
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;
-  UI_SelectTray UVar3;
+  bool UVar3;
   undefined1 *puVar4;
-  UI_SelectTray UVar5;
+  bool UVar5;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -554,17 +554,17 @@ bool UI_SelectTray::checkButtonStates(Vec2 hg_pdb_p0)
   // [cookie] puVar4 = (undefined1 *)((uint)___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  bVar1 = shipDataCanPrev((ShipDataInputType)puVar4);
-  bVar2 = shipDataCanNext((ShipDataInputType)puVar4);
+  bVar1 = shipDataCanPrev(*(ShipDataInputType *)((char *)this + 0x3f4));
+  bVar2 = shipDataCanNext(*(ShipDataInputType *)((char *)this + 0x3f4));
   *(byte *)&UVar5 = 0;
   if ((((bVar1) && ((float)(*(int *)((char *)this + 0x2a0) + -0xc) <= param_2)) &&
       (param_2 < (float)*(int *)((char *)this + 0x2a0))) && (param_3 < 12.0)) {
-    UVar5 = (UI_SelectTray)(0.0 <= param_3);
+    UVar5 = (0.0 <= param_3);
   }
   *(byte *)&UVar3 = 0;
   if (((bVar2) && ((float)(*(int *)((char *)this + 0x2a0) + -0xc) <= param_2)) &&
      ((param_2 < (float)*(int *)((char *)this + 0x2a0) && (param_3 < (float)*(int *)((char *)this + 0x2a4))))) {
-    UVar3 = (UI_SelectTray)((float)(*(int *)((char *)this + 0x2a4) + -0xc) <= param_3);
+    UVar3 = ((float)(*(int *)((char *)this + 0x2a4) + -0xc) <= param_3);
   }
   if ((UVar5 == this->hoverPrev) && (UVar3 == this->hoverNext)) {
     // [seh] ExceptionList = local_10;

@@ -59,7 +59,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
   }
   iVar13 = this->uiState;
   if (iVar13 == 1) {
-    if (param_1 == 0x1d) {
+    if ((int)param_1 == 0x1d) {
       this_00 = this->activeComm;
       if (this_00 == (PrivateComm *)0x0) {
         return false;
@@ -69,7 +69,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
       (this->activeComm)->render((std::string *)&this->elementText, (std::string *)&this->optionText);
       render(true,true);
     }
-    else if (param_1 == 0x1c) {
+    else if ((int)param_1 == 0x1c) {
       if (this->activeComm == (PrivateComm *)0x0) {
         return false;
       }
@@ -78,7 +78,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
       render(true,true);
     }
     else {
-      if (((param_1 != 0x3b) && (param_1 != 0xa4)) && (param_1 != 0x23)) {
+      if ((((int)param_1 != 0x3b) && ((int)param_1 != 0xa4)) && ((int)param_1 != 0x23)) {
         return false;
       }
       iVar13 = (this->activeComm)->selectElement();
@@ -100,7 +100,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
     goto LAB_00430e77;
   }
   if (iVar13 == 2) {
-    if (((param_1 != 0x3b) && (param_1 != 0xa4)) && (param_1 != 0x23)) {
+    if ((((int)param_1 != 0x3b) && ((int)param_1 != 0xa4)) && ((int)param_1 != 0x23)) {
       return false;
     }
     if ((*(int *)&this->currentConversation) == 0) {
@@ -128,7 +128,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
     goto LAB_00430e77;
   }
   if (iVar13 == 0) {
-    if (param_1 == 0x1d) {
+    if ((int)param_1 == 0x1d) {
       this->listSelectionIndex = this->listSelectionIndex + 1;
       if ((uint)((*(int *)&this->commsEnd) - (*(int *)&this->commsBegin) >> 2) <= (*(uint *)&this->listSelectionIndex)) {
         (*(undefined4 *)&this->listSelectionIndex) = 0;
@@ -137,8 +137,8 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
       }
     }
     else {
-      if (param_1 != 0x1c) {
-        if (((param_1 == 0x3b) || (param_1 == 0xa4)) || (param_1 == 0x23)) {
+      if ((int)param_1 != 0x1c) {
+        if ((((int)param_1 == 0x3b) || ((int)param_1 == 0xa4)) || ((int)param_1 == 0x23)) {
           if (((*(int *)((char *)g_gameData + 0xd0) == 0) ||
               (piVar11 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x1c),
               piVar11 == (int *)0x0)) ||
@@ -154,7 +154,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
           render(false,true);
           goto LAB_00430e77;
         }
-        bVar3 = param_1 == 7;
+        bVar3 = (int)param_1 == 7;
 LAB_00430bd7:
         if (!bVar3) {
           return false;
@@ -175,8 +175,8 @@ LAB_00430bd7:
       return false;
     }
     if (this->connectionEnded != (byte)0x0) {
-      if (((param_1 != 7) && (param_1 != 0x3b)) && (param_1 != 0xa4)) {
-        bVar3 = param_1 == 0x23;
+      if ((((int)param_1 != 7) && ((int)param_1 != 0x3b)) && ((int)param_1 != 0xa4)) {
+        bVar3 = (int)param_1 == 0x23;
         goto LAB_00430bd7;
       }
 LAB_00430bdd:
@@ -190,7 +190,7 @@ LAB_00430bdd:
       goBackToList();
       goto LAB_00430e77;
     }
-    if (param_1 == 0x1d) {
+    if ((int)param_1 == 0x1d) {
       uVar7 = 0;
       uVar9 = *(int *)(iVar13 + 0xa4) - *(int *)(iVar13 + 0xa0) >> 2;
       if (uVar9 != 0) {
@@ -228,8 +228,8 @@ LAB_00430d0f:
       }
     }
     else {
-      if (param_1 != 0x1c) {
-        if (((param_1 != 0x3b) && (param_1 != 0xa4)) && (param_1 != 0x23)) {
+      if ((int)param_1 != 0x1c) {
+        if ((((int)param_1 != 0x3b) && ((int)param_1 != 0xa4)) && ((int)param_1 != 0x23)) {
           return false;
         }
         activateCurrentConversationElement();
@@ -451,9 +451,10 @@ void PrivateCommsManager::switchTo(int param_1)
       pCVar4 = (this_00)->getConversation(in_stack_ffffffe8, in_stack_ffffffec);
       this->currentConversation = pCVar4;
       pbVar2 = *(std::string **)(*(int *)(*(int *)((*(int *)&this->commsBegin) + iVar3) + 8) + 0x360);
-      pbVar5 = ghidra::lib::_Find_unchecked_t
-                         ((std::string *)(*(int *)((char *)g_gameData + 0xd0) + 0x238),unaff_EDI,
-                          unaff_ESI);
+      pbVar5 = std::find<std::string *, std::string>(
+                         *(std::string **)(*(int *)(*(int *)((*(int *)&this->commsBegin) + iVar3) + 8) + 0x35c),
+                         *(std::string **)(*(int *)(*(int *)((*(int *)&this->commsBegin) + iVar3) + 8) + 0x360),
+                         *(std::string *)(*(int *)((char *)g_gameData + 0xd0) + 0x238));
       if (pbVar5 != pbVar2) {
         (*(undefined4 *)&this->currentConversation) = 0;
         pCVar4 = (Conversation *)0x0;
@@ -1013,7 +1014,7 @@ LAB_00431a93:
   if (((fVar14 < 0.7) && (0.7 <= fVar15)) && (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x374) != 0)) {
     if (((*(int *)&this->currentConversation) == 0) || (*(char *)((*(int *)&this->currentConversation) + 0x1d) == '\0')) {
       pSVar8 = ghidra::any_singleton();
-      if (*pSVar8 != (byte)0x0) {
+      if (pSVar8 != (SoundEngine *)0x0) {
         (pSVar8)->addSound(6, 0x27, -1, false, true, 1.0);
       }
     }
@@ -1058,11 +1059,11 @@ LAB_00431dbc:
   }
   if (0.0 < this->secureTimer) {
     if (this->uiState == 1) {
-      bVar3 = runSecureSpaceStationBBSLogic(this,(float)pcVar4);
+      bVar3 = runSecureSpaceStationBBSLogic(param_1);
     }
     else {
       if (this->uiState != 3) goto LAB_00431e04;
-      bVar3 = runSecureShipHailLogic(this,(float)pcVar4);
+      bVar3 = runSecureShipHailLogic(param_1);
     }
     if (bVar3 != false) goto LAB_00431ea9;
   }
@@ -1080,10 +1081,10 @@ LAB_00431e04:
   }
   if (this->revealTimer != -1.0) {
     if (this->uiState == 1) {
-      renderComm(this,(float)pcVar4);
+      renderComm(param_1);
     }
     else if (this->uiState == 3) {
-      renderConversation(this,(float)pcVar4);
+      renderConversation(param_1);
     }
   }
 LAB_00431ea9:
@@ -1235,7 +1236,7 @@ void PrivateCommsManager::renderConversation(float param_1)
       this->revealSoundTick = (int)this->revealTimer;
       iVar16 = rand();
       pSVar3 = ghidra::any_singleton();
-      if (*pSVar3 != (byte)0x0) {
+      if (pSVar3 != (SoundEngine *)0x0) {
         (pSVar3)->addSound(6, 7, iVar16 % 3 + 1, false, true, 1.0);
       }
     }
@@ -1410,7 +1411,7 @@ void PrivateCommsManager::renderComm(float param_1)
       this->revealSoundTick = (int)this->revealTimer;
       iVar16 = rand();
       pSVar1 = ghidra::any_singleton();
-      if (*pSVar1 != (byte)0x0) {
+      if (pSVar1 != (SoundEngine *)0x0) {
         (pSVar1)->addSound(6, 7, iVar16 % 3 + 1, false, true, 1.0);
       }
     }
@@ -1700,7 +1701,7 @@ void PrivateCommsManager::render(bool param_1, bool param_2)
       }
       pbVar6 = (std::string *)strUsingArgs((char *)local_44,"`2Source  : `!INTERCOM\n",puVar5);
       // [seh] local_8._0_1_ = 1;
-      ghidra::str::append(pbVar15,pbVar6);
+      ghidra::str::append(pbVar15,*pbVar6);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       if (0xf < local_30) {
         pnVar13 = (nothrow_t *)(local_30 + 1);
@@ -1735,7 +1736,7 @@ void PrivateCommsManager::render(bool param_1, bool param_2)
       ghidra::str::append(pbVar15,"`2ID      : `!PASSENGER CABIN\n",0x1e);
       pbVar6 = (std::string *)strUsingArgs((char *)local_2c,"`2Encrypt.: `$pby-1");
       // [seh] local_8 = 2;
-      ghidra::str::append(pbVar15,pbVar6);
+      ghidra::str::append(pbVar15,*pbVar6);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_18) {
         pnVar13 = (nothrow_t *)(local_18 + 1);
@@ -1812,7 +1813,7 @@ LAB_004330f7:
                    strUsingArgs((char *)local_2c,"\n\n               `2From: `%c%s",uVar14,piVar10,
                                 uVar2);
           // [seh] local_8 = 0x10;
-          ghidra::str::append(pbVar15,pbVar6);
+          ghidra::str::append(pbVar15,*pbVar6);
           // [seh] local_8 = 0xffffffff;
           if (0xf < local_18) {
             pnVar13 = (nothrow_t *)(local_18 + 1);
@@ -1831,7 +1832,7 @@ LAB_004330f7:
           pbVar6 = (std::string *)
                    strUsingArgs((char *)local_2c,"\n               `2Rego: `0%s",puVar5);
           // [seh] local_8 = 0x11;
-          ghidra::str::append(pbVar15,pbVar6);
+          ghidra::str::append(pbVar15,*pbVar6);
           // [seh] local_8 = 0xffffffff;
           if (0xf < local_18) {
             pnVar13 = (nothrow_t *)(local_18 + 1);
@@ -1850,7 +1851,7 @@ LAB_004330f7:
           pbVar6 = (std::string *)
                    strUsingArgs((char *)local_5c,"\n               `2Cls.: `0%s",piVar10);
           // [seh] local_8 = 0x12;
-          ghidra::str::append(pbVar15,pbVar6);
+          ghidra::str::append(pbVar15,*pbVar6);
           // [seh] local_8 = 0xffffffff;
           if (0xf < local_48) {
             pnVar13 = (nothrow_t *)(local_48 + 1);
@@ -1896,7 +1897,7 @@ LAB_004330f7:
         }
         pbVar6 = (std::string *)strUsingArgs((char *)local_44,"`2Source  : `!%s\n",ppppuVar9);
         // [seh] local_8._0_1_ = 0xd;
-        ghidra::str::append(pbVar15,pbVar6);
+        ghidra::str::append(pbVar15,*pbVar6);
         // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
         if (0xf < local_30) {
           pnVar13 = (nothrow_t *)(local_30 + 1);
@@ -1936,7 +1937,7 @@ LAB_004330f7:
                  strUsingArgs((char *)local_2c,"`2ID      : `%c%s\n",(uint)(iVar1 == 0) * 8 + 0x30,
                               pcVar7);
         // [seh] local_8 = 0xe;
-        ghidra::str::append(pbVar15,pbVar6);
+        ghidra::str::append(pbVar15,*pbVar6);
         // [seh] local_8 = 0xffffffff;
         if (0xf < local_18) {
           pnVar13 = (nothrow_t *)(local_18 + 1);
@@ -1958,7 +1959,7 @@ LAB_004330f7:
         // [seh] local_8 = 0xb;
       }
 LAB_00432c41:
-      ghidra::str::append(pbVar15,pbVar6);
+      ghidra::str::append(pbVar15,*pbVar6);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_18) {
         pnVar13 = (nothrow_t *)(local_18 + 1);
@@ -1984,7 +1985,7 @@ LAB_00432c82:
         }
         pbVar6 = (std::string *)strUsingArgs((char *)local_44,"`2Source  : `!%s\n",puVar5);
         // [seh] local_8._0_1_ = 9;
-        ghidra::str::append(pbVar15,pbVar6);
+        ghidra::str::append(pbVar15,*pbVar6);
         // [seh] local_8 = CONCAT31(local_8._1_3_,8);
         if (0xf < local_30) {
           pnVar13 = (nothrow_t *)(local_30 + 1);
@@ -2039,7 +2040,7 @@ LAB_00432c82:
       }
       pbVar6 = (std::string *)strUsingArgs((char *)local_44,"`2Source  : `!INTERCOM\n",puVar5);
       // [seh] local_8._0_1_ = 7;
-      ghidra::str::append(pbVar15,pbVar6);
+      ghidra::str::append(pbVar15,*pbVar6);
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
       if (0xf < local_30) {
         pnVar13 = (nothrow_t *)(local_30 + 1);
@@ -2089,7 +2090,7 @@ LAB_00432c82:
         puVar5 = (undefined4 *)*puVar5;
       }
       *(undefined1 *)puVar5 = 0;
-      ghidra::str::append(this->outputText,(std::string *)pbVar15);
+      ghidra::str::append(this->outputText,*pbVar15);
       ghidra::str::append(this->outputText,"\n\n",2);
       (*(undefined4 *)&this->revealTimer) = 0;
       if (*(char *)((*(int *)&this->currentConversation) + 0x1d) == '\0') {
@@ -3466,7 +3467,7 @@ LAB_00434a57:
             iVar4 = local_2ac;
             this_00 = local_2a0;
           }
-          local_298 = local_2e4;
+          local_298 = (undefined1 *)local_2e4;
           local_2e4[0] = (std::string)0x0;
           uStack_2f0 = 0x434e6b;
           local_2c = pPStack_30;
@@ -3851,7 +3852,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     local_50 = (std::string *)new ((void *)(pCVar3)) Conversation();
     // [seh] local_8 = 0xffffffff;
     *(undefined2 *)(local_50 + 0x1c) = 0;
-    local_50[0x28] = (std::string)0x1;
+    *(undefined1 *)((char *)local_50 + 0x28) = 1;
     local_48 = (Conversation *)local_50;
     local_34 = (std::string *)operator_new(0x6c);
     pAVar4 = (AnimationFrames *)
@@ -4212,7 +4213,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
   local_50 = (std::string *)new ((void *)(pCVar3)) Conversation();
   // [seh] local_8 = 0xffffffff;
   *(undefined2 *)(local_50 + 0x1c) = 0;
-  local_50[0x28] = (std::string)0x1;
+  *(undefined1 *)((char *)local_50 + 0x28) = 1;
   local_34 = local_50;
   local_38 = (ConversationOption *)operator_new(0x6c);
   pAVar4 = (AnimationFrames *)
