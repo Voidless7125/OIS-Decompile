@@ -8,4 +8,13 @@ class PowerManager {
 public:
     void populateListData(ghidra::vector * param_1);
     void getDetailInformation();
+
+    // Layout (M2 batch 2, verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/Singleton.c and PowerManager.c; sizeof 0x4.
+    int selectedModuleId;                      // +0x00  selected ShipModule id (matches ShipModule+0x10); -1 = none.  Singleton<PowerManager>::getInstance() does operator_new(4) and *p = 0xffffffff [Singleton.c:272-274, ShipTextData.c:11548-11549, GameLogic.c:5944-5946]; GameLogic.c:5950-5951 syncs it from *(int *)(ship+0x1e8); functions/r.c:227 writes it back to ship+0x1e8; PowerManager.c:463/1060 compare it with -1 and ShipModule+0x10.  No `this+0x` access exists in PowerManager.c itself.
 };
+
+// PowerManager is a Singleton with a single 4-byte int field (operator_new(4) in
+// Singleton.c:272 and the inlined getInstance bodies at ShipTextData.c:11548,
+// GameLogic.c:5944); see .agent/powermanager_offsets.md.
+static_assert(sizeof(PowerManager) == 4, "PowerManager layout: one int at +0x00");
