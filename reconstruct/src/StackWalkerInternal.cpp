@@ -247,7 +247,7 @@ int StackWalkerInternal::GetModuleListPSAPI(void * param_1)
 
 
 // Ghidra: int __thiscall StackWalkerInternal::GetModuleInfo (StackWalkerInternal *this,void *param_1,__uint64 param_2,IMAGEHLP_MODULE64_V3 *param_3)
-int StackWalkerInternal::GetModuleInfo(void * param_1, __uint64 param_2, IMAGEHLP_MODULE64_V3 * param_3)
+int StackWalkerInternal::GetModuleInfo(void * param_1, __uint64 param_2, ::IMAGEHLP_MODULE64_V3 * param_3)  // ::IMAGEHLP_MODULE64_V3: StackWalkerInternal.hpp's `static undefined4 IMAGEHLP_MODULE64_V3` member shadows the global struct (ois_fwd.hpp:384)
 
 {
   undefined4 *_Memory;
@@ -256,18 +256,20 @@ int StackWalkerInternal::GetModuleInfo(void * param_1, __uint64 param_2, IMAGEHL
   undefined4 *puVar3;
   bool bVar4;
   undefined4 in_stack_00000008;
+  // [m3] Ghidra's pModuleInfo (high piece of the __uint64) is the 3rd argument: the module-info struct pointer
+  // (disasm 0x5958d9 mov esi,[ebp+0x14]=param_3; memset/rep movsd use esi; PDB ?GetModuleInfo@StackWalkerInternal@@QAEHPAX_KPAUIMAGEHLP_MODULE64_V3@1@@Z)
+  undefined4 *pModuleInfo = (undefined4 *)param_3;
   
-  memset(param_2._4_4_,0,0x688);
+  memset(pModuleInfo,0,0x688);
   if ((*(int *)&this->symGetModuleInfo64) != 0) {
-    *param_2._4_4_ = 0x688;
+    *pModuleInfo = 0x688;
     _Memory = (undefined4 *)malloc(0x1000);
     if (_Memory == (undefined4 *)0x0) {
       SetLastError(8);
       return 0;
     }
-    bVar4 = `public:_int___thiscall_StackWalkerInternal::GetModuleInfo(void*,unsigned___int64,StackWalkerInternal::IMAGEHLP_MODULE64_V3*)'
-            ::__l2::s_useV3Version != false;
-    puVar2 = param_2._4_4_;
+    bVar4 = s_useV3Version != false;
+    puVar2 = pModuleInfo;
     puVar3 = _Memory;
     for (iVar1 = 0x1a2; iVar1 != 0; iVar1 = iVar1 + -1) {
       *puVar3 = *puVar2;
@@ -278,21 +280,20 @@ int StackWalkerInternal::GetModuleInfo(void * param_1, __uint64 param_2, IMAGEHL
       iVar1 = (*(*(code **)&this->symGetModuleInfo64))(param_1,in_stack_00000008,(undefined4)param_2,_Memory);
       if (iVar1 != 0) {
         puVar2 = _Memory;
-        puVar3 = param_2._4_4_;
+        puVar3 = pModuleInfo;
         for (iVar1 = 0x1a2; iVar1 != 0; iVar1 = iVar1 + -1) {
           *puVar3 = *puVar2;
           puVar2 = puVar2 + 1;
           puVar3 = puVar3 + 1;
         }
-        *param_2._4_4_ = 0x688;
+        *pModuleInfo = 0x688;
         free(_Memory);
         return 1;
       }
-      `public:_int___thiscall_StackWalkerInternal::GetModuleInfo(void*,unsigned___int64,StackWalkerInternal::IMAGEHLP_MODULE64_V3*)'
-      ::__l2::s_useV3Version = false;
+      s_useV3Version = false;
     }
-    *param_2._4_4_ = 0x248;
-    puVar2 = param_2._4_4_;
+    *pModuleInfo = 0x248;
+    puVar2 = pModuleInfo;
     puVar3 = _Memory;
     for (iVar1 = 0x92; iVar1 != 0; iVar1 = iVar1 + -1) {
       *puVar3 = *puVar2;
@@ -302,13 +303,13 @@ int StackWalkerInternal::GetModuleInfo(void * param_1, __uint64 param_2, IMAGEHL
     iVar1 = (*(*(code **)&this->symGetModuleInfo64))(param_1,in_stack_00000008,(undefined4)param_2,_Memory);
     if (iVar1 != 0) {
       puVar2 = _Memory;
-      puVar3 = param_2._4_4_;
+      puVar3 = pModuleInfo;
       for (iVar1 = 0x92; iVar1 != 0; iVar1 = iVar1 + -1) {
         *puVar3 = *puVar2;
         puVar2 = puVar2 + 1;
         puVar3 = puVar3 + 1;
       }
-      *param_2._4_4_ = 0x248;
+      *pModuleInfo = 0x248;
       free(_Memory);
       return 1;
     }
