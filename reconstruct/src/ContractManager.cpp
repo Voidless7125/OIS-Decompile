@@ -41,7 +41,7 @@ ContractClass * ContractManager::getContractClassForIdentifier(std::string hg_pd
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       ghidra::Singleton<void>::instance = pTVar4;
     }
-    if ((uint)(*(int *)(pTVar4 + 4) - *(int *)pTVar4 >> 2) <= uVar7) {
+    if ((uint)(*(int *)((char *)pTVar4 + 4) - *(int *)pTVar4 >> 2) <= uVar7) {
       pCVar8 = (ContractClass *)0x0;
 LAB_004849af:
       if (0xf < in_stack_00000018) {
@@ -154,20 +154,20 @@ Contract * ContractManager::generateContract()
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pDVar3,unaff_EDI);
     if ((!bVar2) && (this_ != (std::string *)pCVar4)) {
       pCVar5 = pCVar4;
-      if (0xf < *(uint *)(pCVar4 + 0x14)) {
+      if (0xf < *(uint *)((char *)pCVar4 + 0x14)) {
         pCVar5 = *(ContractClass **)pCVar4;
       }
       uStack_38 = 0x484b0e;
-      ghidra::str::assign(this_,(char *)pCVar5,*(uint *)(pCVar4 + 0x10));
+      ghidra::str::assign(this_,(char *)pCVar5,*(uint *)((char *)pCVar4 + 0x10));
     }
     *(ContractClass **)((char *)this_ + 0x54) = pCVar4;
-    iVar9 = *(int *)(pCVar4 + 0x18);
+    iVar9 = *(int *)((char *)pCVar4 + 0x18);
     if (iVar9 == 1) {
-      iVar9 = *(int *)(pCVar4 + 0x20);
-      iVar1 = *(int *)(pCVar4 + 0x1c);
+      iVar9 = *(int *)((char *)pCVar4 + 0x20);
+      iVar1 = *(int *)((char *)pCVar4 + 0x1c);
       iVar6 = rand();
       pbVar10 = (std::string *)
-                (*(int *)(pCVar4 + 0x1c) + (iVar6 % ((iVar9 - iVar1) / 0x18)) * 0x18);
+                (*(int *)((char *)pCVar4 + 0x1c) + (iVar6 % ((iVar9 - iVar1) / 0x18)) * 0x18);
       if (this_ + 0x20 != pbVar10) {
         pbVar8 = pbVar10;
         if (0xf < *(uint *)(pbVar10 + 0x14)) {
@@ -196,20 +196,20 @@ Contract * ContractManager::generateContract()
       bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar8,in_stack_00000024,(char *)pDVar3,unaff_EDI);
       if (bVar2) {
         ghidra::lib::basic_string__operator_x3d(pbVar10,(std::string *)&stack0x00000014);
-        iVar9 = *(int *)(pCVar4 + 0x20);
-        iVar1 = *(int *)(pCVar4 + 0x1c);
+        iVar9 = *(int *)((char *)pCVar4 + 0x20);
+        iVar1 = *(int *)((char *)pCVar4 + 0x1c);
         iVar6 = rand();
         pbVar7 = (std::string *)
-                 (*(int *)(pCVar4 + 0x1c) + (iVar6 % ((iVar9 - iVar1) / 0x18)) * 0x18);
+                 (*(int *)((char *)pCVar4 + 0x1c) + (iVar6 % ((iVar9 - iVar1) / 0x18)) * 0x18);
       }
       else {
-        iVar9 = *(int *)(pCVar4 + 0x20);
-        iVar1 = *(int *)(pCVar4 + 0x1c);
+        iVar9 = *(int *)((char *)pCVar4 + 0x20);
+        iVar1 = *(int *)((char *)pCVar4 + 0x1c);
         iVar6 = rand();
         ghidra::lib::basic_string__operator_x3d
                   (this_ + 0x38,
                    (std::string *)
-                   (*(int *)(pCVar4 + 0x1c) + (iVar6 % ((iVar9 - iVar1) / 0x18)) * 0x18));
+                   (*(int *)((char *)pCVar4 + 0x1c) + (iVar6 % ((iVar9 - iVar1) / 0x18)) * 0x18));
         pbVar7 = (std::string *)&stack0x00000014;
       }
       ghidra::lib::basic_string__operator_x3d(this_ + 0x20,pbVar7);
@@ -228,7 +228,7 @@ Contract * ContractManager::generateContract()
     *(undefined4 *)(pbVar8 + 0x44) = 0xf;
     pbVar8[0x30] = (std::string)0x0;
     *(std::string **)((char *)this_ + 0x58) = pbVar8;
-    iVar9 = *(int *)(pCVar4 + 0x40);
+    iVar9 = *(int *)((char *)pCVar4 + 0x40);
     pbVar10 = (std::string *)(iVar9 + 8);
     if (pbVar8 != pbVar10) {
       if (0xf < *(uint *)(iVar9 + 0x1c)) {
@@ -241,13 +241,13 @@ Contract * ContractManager::generateContract()
     *(int *)(*(int *)((char *)this_ + 0x58) + 0x18) = iVar9;
     *(undefined4 *)(*(int *)((char *)this_ + 0x58) + 0x1c) = *(undefined4 *)(*(int *)((char *)this_ + 0x58) + 0x18);
     *(undefined4 *)(*(int *)((char *)this_ + 0x58) + 0x20) = *(undefined4 *)(*(int *)((char *)this_ + 0x58) + 0x18);
-    *(undefined4 *)(*(int *)((char *)this_ + 0x58) + 0x24) = *(undefined4 *)(*(int *)(pCVar4 + 0x40) + 4);
-    *(undefined4 *)(*(int *)((char *)this_ + 0x58) + 0x28) = **(undefined4 **)(pCVar4 + 0x40);
+    *(undefined4 *)(*(int *)((char *)this_ + 0x58) + 0x24) = *(undefined4 *)(*(int *)((char *)pCVar4 + 0x40) + 4);
+    *(undefined4 *)(*(int *)((char *)this_ + 0x58) + 0x28) = **(undefined4 **)((char *)pCVar4 + 0x40);
     *(int *)(*(int *)((char *)this_ + 0x58) + 0x2c) =
          (int)((float)(&economyDiffMultipler)[*(int *)(g_gameLogic + 0xc4)] *
-               (float)*(int *)(*(int *)(pCVar4 + 0x40) + 0x20) +
-              (float)*(int *)(*(int *)(pCVar4 + 0x40) + 0x20));
-    *(float *)((char *)this_ + 0x1c) = (float)*(int *)(pCVar4 + 0x44);
+               (float)*(int *)(*(int *)((char *)pCVar4 + 0x40) + 0x20) +
+              (float)*(int *)(*(int *)((char *)pCVar4 + 0x40) + 0x20));
+    *(float *)((char *)this_ + 0x1c) = (float)*(int *)((char *)pCVar4 + 0x44);
   }
   if (0xf < in_stack_00000028) {
     pnVar11 = (nothrow_t *)(in_stack_00000028 + 1);
