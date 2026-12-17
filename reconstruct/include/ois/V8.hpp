@@ -14,3 +14,30 @@ public:
     static void loadShips(_iobuf * param_1);
     static ShipModule * readShipModule(_iobuf * param_1);
 };
+
+// ---------------------------------------------------------------------------
+// Layout (M2 rollout #4, wt-4): V8 has NO instance data members.
+//
+// Decompile C/ois.exe/game/V8.c (1,766 lines) defines 7 static `__cdecl`
+// functions that (de)serialise the V8 save-game section (loadStats, readBounty,
+// readContract, loadSpaceStationStates, loadEmails, loadShips, readShipModule).
+// No `V8 *this` receiver, no constructor, no destructor, no vtable, no
+// operator_new of the class and no `(V8 *)` cast in the dump; no V8 data symbol
+// in ois.exe/globals.c.  The 21 operator_new calls allocate other objects
+// (Bounty 0x54, Contract 0x5c, Stats 0x58, ...).  Static storage is not part of
+// the instance layout, so sizeof(V8) == 1 (same family as ShipData/ShipTextData).
+//
+// The offsets in V8.cpp are fields of other recovered classes reached through
+// typed locals (rewritten in this pass, see .agent/v8_offsets.md):
+//   * loadShips: the `Ship *this_` local from GameLogic::generateShip()
+//     (V8.c:1352) reads/writes 14 Ship fields, 0x20..0x378, all inside the
+//     0x388 Ship layout: field_0x20, positionX, positionY, field_0x40,
+//     field_0x64, field_0x0d4, field_0xf8, sensorMapHead, field_0x15c,
+//     dockTarget, field_0x234, travelState, field_0x2c4, field_0x378;
+//   * loadStats: `Singleton<Stats>::instance + 0x28..0x3c` and `pSVar2 + 0x3c`
+//     are 6 Stats fields (Stats.hpp, sizeof 0x58): field_0x28..field_0x34
+//     (fread targets), customStatsMap_head (+0x38), customStatsMap_size (+0x3c).
+// Everything else in V8.cpp (Bounty/Contract/Email/ShipModule raw buffers,
+// _IO_FILE, ghidra::vector locals) is not a V8 field and stays raw.
+static_assert(sizeof(V8) == 1,
+              "V8 is stateless - see .agent/v8_offsets.md");
