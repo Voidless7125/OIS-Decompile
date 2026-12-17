@@ -6,9 +6,34 @@
 
 class Screen_RTComms {
 public:
+// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/Screen_RTComms.c
+// (6 definitions, 68 receiver-relative accesses -> 6 distinct offsets, 5 own 0x14..0x24) and the
+// factory ScreenInterface.c:228-239 (screen type 7: `operator_new(0x30)` :229; Screen_Renderer
+// base fields +0x04/+0x08 byte/+0x0c = ScreenInterface* +0x10 set :230-233; vftable :234; own
+// fields +0x1c/+0x20/+0x24/+0x28/+0x2c zeroed :235-239) plus the scalar deleting dtor
+// Screen_RTComms.c:25 `operator_delete(this, (nothrow_t *)&DAT_00000030)`.
+//
+// sizeof(Screen_RTComms) == 0x30 (48).  32-bit MSVC: pointers 4 bytes.
+// Base is Screen_Renderer 0x14 (dtor :23 resets Screen_Renderer::vftable; Screen_Renderer.c dtor
+// `operator_delete(this, 0x14)`). Flat-header pad 0x000..0x014: vtable +0x00, +0x04, byte +0x08,
+// ScreenInterface* +0x0c, +0x10 are inherited Screen_Renderer fields (factory ScreenInterface.c:
+// 230-233). Own layout: width int +0x14, height int +0x18, textField TextField* +0x1c,
+// textEngine TextEngine* +0x20, lines std::vector<std::string> +0x24/+0x28/+0x2c.
+// Evidence: .agent/screen_rtcomms_offsets.md; asserts in .agent/check_screen_rtcomms_layout.cpp.
+    char pad_0x000[0x14];                      // +0x000  Screen_Renderer base sub-object (0x14 bytes: vtable +0x00, +0x04, byte +0x08, ScreenInterface* +0x0c, +0x10); factory ScreenInterface.c:230-233, dtor Screen_RTComms.c:23
+    int width;                                 // +0x014  text viewport width in columns: configure sets it to 0x35 (53, :64), copies it into the local Widget's width (:68) and into the CommsManager (:160); passed to TextEngine::TextEngine as its width argument (:101) and to TextEngine::setBottomText padding (:124); CommsManager reads it back (:160)
+    int height;                                // +0x018  text viewport height in rows: configure sets it to 0x1e (30, :65), copies it into the local Widget's height (:69) and into the CommsManager (:161); passed to TextEngine::TextEngine as its height argument (:102)
+    TextField * textField;                     // +0x01c  TextField widget created with operator_new(0x15c00) in configure (:70, :76), stored here (:78), updated (:79), positioned/attached and retained (:80-85); released through cocos2d::Ref::autorelease and zeroed by the dtor (:18-21); passes it to TextEngine (:101)
+    TextEngine * textEngine;                   // +0x020  TextEngine created with operator_new(0x150) in configure (:97, :100-102), stored here (:105) and registered in the CommsManager (:118); update/render drive it: clear lines, TextEngine::render (:207-212, :317-321), TextEngine::addLine for the comms status errors (:230) and TextEngine::addLineWithWrap for the queued messages (:331), then render again (:351)
+    void * linesBegin;                         // +0x024  std::vector<std::string> begin (0x18-byte elements), the line buffer handed to TextEngine as its lines vector: configured zeroed by the factory (ScreenInterface.c:237), passed as the last TextEngine ctor argument (:102); TextEngine fills it; dtor tidies it (`std::vector<>::_Tidy`, :22)
+    void * linesEnd;                           // +0x028  end pointer of the std::vector<std::string> at +0x24: zeroed by the factory (ScreenInterface.c:238); only used through the vector passed to TextEngine (:102) and _Tidy (:22)
+    void * linesCap;                           // +0x02c  capacity pointer of the std::vector<std::string> at +0x24: zeroed by the factory (ScreenInterface.c:239); only used through the vector passed to TextEngine (:102) and _Tidy (:22)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void configure();
     void update(float param_1);
     bool onKeyPressed(KeyCode param_1, Event * param_2);
     bool onKeyReleased(KeyCode param_1, Event * param_2);
     void render();
 };
+static_assert(sizeof(Screen_RTComms) == 0x30, "sizeof(Screen_RTComms)");
