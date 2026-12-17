@@ -25,7 +25,7 @@ void AppDelegate::initGLContextAttrs()
   uStack_14 = 8;
   local_10 = 0x18;
   local_c = 8;
-  cocos2d::GLView::setGLContextAttrs((GLContextAttrs *)&local_20);
+  cocos2d::GLView::setGLContextAttrs(*(GLContextAttrs *)&local_20);
   // [cookie] __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
   return;
 }
@@ -180,7 +180,7 @@ bool AppDelegate::applicationDidFinishLaunching()
       // [seh] local_8._0_1_ = 4;
       new ((Rect *)&stack0xffffff68) cocos2d::Rect(0.0,0.0,(float)OISConfiguration::displayWidth,
                           (float)OISConfiguration::displayHeight);
-      this_03 = cocos2d::GLViewImpl::createWithRect(local_44);
+      this_03 = cocos2d::GLViewImpl::createWithRect(*(std::string *)local_44,*(Rect *)&stack0xffffff68,1.0f,false);
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
       if (0xf < local_30) {
         pnVar10 = (nothrow_t *)(local_30 + 1);
@@ -207,7 +207,7 @@ bool AppDelegate::applicationDidFinishLaunching()
       // [seh] local_8._0_1_ = 3;
       new ((Rect *)&stack0xffffff68) cocos2d::Rect(0.0,0.0,(float)OISConfiguration::displayWidth,
                           (float)OISConfiguration::displayHeight);
-      this_03 = cocos2d::GLViewImpl::createWithRect(local_2c);
+      this_03 = cocos2d::GLViewImpl::createWithRect(*(std::string *)local_2c,*(Rect *)&stack0xffffff68,1.0f,false);
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
       if (0xf < local_18) {
         pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -232,7 +232,7 @@ bool AppDelegate::applicationDidFinishLaunching()
     DAT_0065db64 = 720.0;
     OSInterface::designSize.width = 1280.0;
     (this_00)->setOpenGLView((GLView *)this_03);
-    pcVar5 = (char *)glGetString();
+    pcVar5 = (char *)glGetString(0x1f01);
     ghidra::str::ctor((std::string *)local_5c,pcVar5);
     // [seh] local_8._0_1_ = 5;
     (**(code **)(*(int *)this_03 + 0x50))();
@@ -249,11 +249,11 @@ bool AppDelegate::applicationDidFinishLaunching()
     pfVar7 = (float *)(**(code **)(*(int *)this_03 + 0x20))();
     debugPrint("GAME","Render scale = %f (%f / %f)",(double)OSInterface::renderScale,(double)*pfVar7
               );
-    this_00[0x91] = (Director)0x0;
+    *(byte *)((char *)this_00 + 0x91) = 0;
     (this_00)->setAnimationInterval(0.016666668);
     (this_05)->createWorld();
     pSVar8 = cocos2d::Scene::create();
-    this_04 = (Layer *)operator_new(0x298,&std::nothrow);
+    this_04 = (Layer *)operator_new(0x298,(nothrow_t *)&std::nothrow);
     local_64 = (double)CONCAT44(this_04,(undefined4)local_64);
     // [seh] local_8._0_1_ = 6;
     if (this_04 == (Layer *)0x0) {
