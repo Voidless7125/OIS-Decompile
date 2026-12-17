@@ -6,7 +6,7 @@
 
 // M2 batch 3 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_ShipHullState.c
 // (6 definitions, 126 receiver-relative accesses -> own offsets 0x428..0x4f0) and the factory
-// Screen_Custom.c:1719-1728 (`operator_new(0x4f8)` twice, ScreenElement ctor, UI_ShipHullState
+// Screen_Custom.c:1764-1792 (`operator_new(0x4f8)` twice, ScreenElement ctor, UI_ShipHullState
 // vftable, own fields); the deleting dtor frees 0x4f8 bytes (UI_ShipHullState.c:153).
 //
 // sizeof(UI_ShipHullState) == 0x4f8 (1272).  Base is ScreenElement 0x428: ctor calls
@@ -19,8 +19,8 @@
 // .agent/ui_shiphullstate_offsets.md; asserts in .agent/check_ui_shiphullstate_layout.cpp.
 class UI_ShipHullState {
 public:
-    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); ctor UI_ShipHullState.c:29, dtor :150-151, factory Screen_Custom.c:1719-1728
-    undefined1 field_0x428;                    // +0x428  zeroed by the ctor's word store at +0x428 (:32); overwritten by the factory from Widget +0x18 (Screen_Custom.c:1728); never read in UI_ShipHullState.c
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); ctor UI_ShipHullState.c:29, dtor :150-151, factory Screen_Custom.c:1764-1792
+    undefined1 field_0x428;                    // +0x428  zeroed by the ctor's word store at +0x428 (:32); overwritten by the factory from Widget +0x18 (Screen_Custom.c:1796); never read in UI_ShipHullState.c
     undefined1 ownedShip;                      // +0x429  set to 1 when the embedded Widget option 'ownedship' is true (:49-53); selects the owner ship (g_gameData +0xd0) instead of ShipData::currentlyBoardedShip in ctor/render/checkState/specialDataCheckFunction (:71, :241, :476, :582)
     char pad_0x42a[2];                         // +0x42a  alignment filler before the five pointer slots
     Sprite * sectionSprites[5];                // +0x42c  five hull-section Sprite* slots (stride 4 = 0x14): ctor zeroes all five (:54-60); dtor/cleanupRender release each via vtable +0x138 (:136-145, :173-182); render stores loadSprite() per section (:259) and parents it (:260-268)
