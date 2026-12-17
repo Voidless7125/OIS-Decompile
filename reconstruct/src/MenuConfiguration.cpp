@@ -1108,7 +1108,7 @@ void MenuConfiguration::updateWithMultiplayerOptions(Menu * param_1)
   this_ = (ghidra::vector *)((char *)param_1 + 0x31c);
   *(undefined4 *)((char *)param_1 + 800) = *(undefined4 *)this_;
   pNVar3 = ghidra::any_singleton();
-  if (*(int *)(pNVar3 + 0x20) == 0) {
+  if (*(int *)((char *)pNVar3 + 0x20) == 0) {
     pMVar4 = (MenuItem *)operator_new(0x68);
     // [seh] local_8 = 6;
     local_40[0] = (std::string)0x0;

@@ -2886,7 +2886,7 @@ void RoomObject::runLogic(float param_1)
     this->field_0xf4 = fVar16 - param_1;
     if (fVar16 - param_1 <= 0.0) {
       if (pCVar7 != (Conversation *)0x0) {
-        pCVar20 = pCVar7 + 0x44;
+        pCVar20 = (Conversation *)((char *)pCVar7 + 0x44);
         bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
         if (!bVar3) {
           pCVar8 = ghidra::any_singleton();
@@ -3368,14 +3368,14 @@ void RoomObject::setCharacter(std::string hg_pdb_p0, CharacterLocation * hg_pdb_
     uStack_3c = 0x53e7ed;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
     if (!bVar2) {
-      ghidra::str::ctor(abStack_48,(std::string *)(pCVar7 + 0x74));
+      ghidra::str::ctor(abStack_48,(std::string *)((char *)pCVar7 + 0x74));
       CVar8 = getCharacterEyeState(*(std::string *)(abStack_48));
       *(CharacterEyeState *)(*(int *)((*(int *)&this->character) + 0x1c) + 0x58) = CVar8;
     }
     uStack_3c = 0x53e82f;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
     if (!bVar2) {
-      ghidra::str::ctor(abStack_48,(std::string *)(pCVar7 + 0x5c));
+      ghidra::str::ctor(abStack_48,(std::string *)((char *)pCVar7 + 0x5c));
       CVar9 = getCharacterMouthState(*(std::string *)(abStack_48));
       *(CharacterMouthState *)(*(int *)((*(int *)&this->character) + 0x1c) + 0x54) = CVar9;
     }

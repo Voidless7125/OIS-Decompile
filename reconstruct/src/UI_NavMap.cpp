@@ -1522,7 +1522,7 @@ LAB_00577eb2:
     *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 0x2b8) = 0;
     *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 700) = 0;
     *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 0x198) = 0xffffffff;
-    if (*(char *)(*(int *)(pGVar6 + 0xd0) + 0x1b0) != '\0') {
+    if (*(char *)(*(int *)((char *)pGVar6 + 0xd0) + 0x1b0) != '\0') {
       *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 0x194) = 0;
       *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 400) = 0xffffffff;
     }
@@ -1545,7 +1545,7 @@ LAB_00577eb2:
   }
   pSVar1 = *(Ship **)(g_gameData + 0xd0);
   (pSVar1)->clearWaypointFlags();
-  *(undefined4 *)(pSVar1 + 0x1c8) = *(undefined4 *)(pSVar1 + 0x1c4);
+  *(undefined4 *)((char *)pSVar1 + 0x1c8) = *(undefined4 *)((char *)pSVar1 + 0x1c4);
   (**(code **)(*(int *)this_ + 0x294))();
   pSVar2 = ghidra::any_singleton();
   if (((byte *)pSVar2)[0x285] != (byte)0x0) {
@@ -2227,8 +2227,8 @@ Ship * UI_NavMap::getShipLook(Ship * param_1, bool param_2)
       strUsingArgs((char *)param_1,"%s_HostileMissile%s.png",puVar2,"");
       return param_1;
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
     *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
@@ -3110,8 +3110,8 @@ void UI_NavMap::renderCraft(Ship * param_1, SensorData * param_2, float param_3)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_30 = 0;
-  if ((*(int *)(*(int *)(param_1 + 0x254) + 0x158) != 0) &&
-     (*(int *)(*(int *)(param_1 + 0x254) + 0x158) != 4)) {
+  if ((*(int *)(*(int *)((char *)param_1 + 0x254) + 0x158) != 0) &&
+     (*(int *)(*(int *)((char *)param_1 + 0x254) + 0x158) != 4)) {
     local_30 = 1;
   }
   if (param_1 == *(Ship **)(g_gameData + 0xd0)) {
@@ -3153,7 +3153,7 @@ void UI_NavMap::renderCraft(Ship * param_1, SensorData * param_2, float param_3)
     (**(code **)(**(int **)(pbVar6 + 0x20) + 0x4c))();
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     (**(code **)(**(int **)(pbVar6 + 0x20) + 0xb4))();
-    if (*(int *)(*(int *)(param_1 + 0x254) + 0x158) == 0) {
+    if (*(int *)(*(int *)((char *)param_1 + 0x254) + 0x158) == 0) {
       iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x28) + 8);
       puVar11 = (undefined4 *)(iVar1 + 0x98);
       if (0xf < *(uint *)(iVar1 + 0xac)) {
@@ -3185,7 +3185,7 @@ void UI_NavMap::renderCraft(Ship * param_1, SensorData * param_2, float param_3)
       pUVar14 = local_40;
       if (*(char *)(*(int *)(g_gameData + 0xd0) + 0x234) != '\0') {
         (**(code **)(**(int **)(pbVar6 + 0x28) + 0x244))();
-        fVar15 = *(float *)(param_1 + 0x120);
+        fVar15 = *(float *)((char *)param_1 + 0x120);
         (**(code **)(**(int **)(pbVar6 + 0x28) + 0xbc))();
         pUVar14 = local_40;
       }

@@ -159,7 +159,7 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
       local_58 = 0xf;
       local_6c[0] = (void *)((uint)local_6c[0] & 0xffffff00);
     }
-    if ((in_stack_0000000c != '\0') && (*(int *)(pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8))) {
+    if ((in_stack_0000000c != '\0') && (*(int *)((char *)pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8))) {
       pbVar5 = (std::string *)strUsingArgs((char *)local_6c);
       local_14 = 4;
       ghidra::str::append((std::string *)&local_54,pbVar5);
@@ -227,7 +227,7 @@ LAB_00482f01:
           local_28 = 0xf;
           local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
         }
-        if ((in_stack_0000000c != '\0') && (*(int *)(pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8)))
+        if ((in_stack_0000000c != '\0') && (*(int *)((char *)pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8)))
         {
           pbVar5 = (std::string *)strUsingArgs((char *)local_3c);
           local_14 = 7;
@@ -440,14 +440,14 @@ void Contract::describeShort()
       pcVar12 = "`2[here]";
     }
     else {
-      pSVar9 = pSVar8 + 8;
-      if (0xf < *(uint *)(pSVar8 + 0x1c)) {
-        pSVar9 = *(Ship **)(pSVar8 + 8);
+      pSVar9 = (Ship *)((char *)pSVar8 + 8);
+      if (0xf < *(uint *)((char *)pSVar8 + 0x1c)) {
+        pSVar9 = *(Ship **)((char *)pSVar8 + 8);
       }
       ghidra::str::append
-                ((std::string *)in_stack_00000004,(char *)pSVar9,*(uint *)(pSVar8 + 0x18));
+                ((std::string *)in_stack_00000004,(char *)pSVar9,*(uint *)((char *)pSVar8 + 0x18));
       ghidra::str::append((std::string *)in_stack_00000004,"`2 (`!",6);
-      iVar1 = *(int *)(pSVar8 + 0x24);
+      iVar1 = *(int *)((char *)pSVar8 + 0x24);
       pcVar12 = (char *)(iVar1 + 0x1c);
       if (0xf < *(uint *)(iVar1 + 0x30)) {
         pcVar12 = *(char **)(iVar1 + 0x1c);
@@ -468,14 +468,14 @@ void Contract::describeShort()
      ) {
     ghidra::str::ctor(abStack_60,(std::string *)&this->destinationRego);
     pSVar9 = GameData::getShipWithRego(*(std::string *)(abStack_60));
-    pSVar8 = pSVar9 + 8;
-    if (0xf < *(uint *)(pSVar9 + 0x1c)) {
-      pSVar8 = *(Ship **)(pSVar9 + 8);
+    pSVar8 = (Ship *)((char *)pSVar9 + 8);
+    if (0xf < *(uint *)((char *)pSVar9 + 0x1c)) {
+      pSVar8 = *(Ship **)((char *)pSVar9 + 8);
     }
     ghidra::str::append
-              ((std::string *)in_stack_00000004,(char *)pSVar8,*(uint *)(pSVar9 + 0x18));
+              ((std::string *)in_stack_00000004,(char *)pSVar8,*(uint *)((char *)pSVar9 + 0x18));
     ghidra::str::append((std::string *)in_stack_00000004,"`2 (`!",6);
-    iVar1 = *(int *)(pSVar9 + 0x24);
+    iVar1 = *(int *)((char *)pSVar9 + 0x24);
     pcVar12 = (char *)(iVar1 + 0x1c);
     if (0xf < *(uint *)(iVar1 + 0x30)) {
       pcVar12 = *(char **)(iVar1 + 0x1c);
@@ -636,10 +636,10 @@ void Contract::describeShortToVector()
     pbVar8 = *(std::string **)(in_stack_00000004 + 4);
     if (*(std::string **)(in_stack_00000004 + 8) == pbVar8) {
       ghidra::lib::vector___Emplace_reallocate
-                (in_stack_00000004,(std::string *)pbVar8,(std::string *)(pSVar7 + 8));
+                (in_stack_00000004,(std::string *)pbVar8,(std::string *)((char *)pSVar7 + 8));
     }
     else {
-      ghidra::str::ctor(pbVar8,(std::string *)(pSVar7 + 8));
+      ghidra::str::ctor(pbVar8,(std::string *)((char *)pSVar7 + 8));
       *(int *)(in_stack_00000004 + 4) = *(int *)(in_stack_00000004 + 4) + 0x18;
     }
   }
@@ -707,10 +707,10 @@ void Contract::describeShortToVector()
     pbVar8 = *(std::string **)(in_stack_00000004 + 4);
     if (*(std::string **)(in_stack_00000004 + 8) == pbVar8) {
       ghidra::lib::vector___Emplace_reallocate
-                (in_stack_00000004,(std::string *)pbVar8,(std::string *)(pSVar7 + 8));
+                (in_stack_00000004,(std::string *)pbVar8,(std::string *)((char *)pSVar7 + 8));
     }
     else {
-      ghidra::str::ctor(pbVar8,(std::string *)(pSVar7 + 8));
+      ghidra::str::ctor(pbVar8,(std::string *)((char *)pSVar7 + 8));
       *(int *)(in_stack_00000004 + 4) = *(int *)(in_stack_00000004 + 4) + 0x18;
     }
     ghidra::str::ctor(abStack_5c,(std::string *)&this->destinationRego);

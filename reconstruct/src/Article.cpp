@@ -57,7 +57,7 @@ bool Article::runLogic(float param_1)
   bVar1 = readyToPublish(false);
   if ((bVar1) && (*(float *)((char *)this + 100) == -1.0)) {
     fVar3 = *(float *)((char *)this + 0x68);
-    pAVar2 = this + 0x1c;
+    pAVar2 = (Article *)((char *)this + 0x1c);
     *(float *)((char *)this + 100) = fVar3;
     if (fVar3 == 0.0) {
       debugPrint("DETAIL","Article \'%s\' ready to publish now");
