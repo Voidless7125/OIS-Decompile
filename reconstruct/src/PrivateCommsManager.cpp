@@ -52,7 +52,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
   if (this->revealTimer != -1.0) {
     iVar13 = -1;
     SVar12 = 10;
-    pSVar8 = *(Ship **)(g_gameData + 0xd0);
+    pSVar8 = *(Ship **)((char *)g_gameData + 0xd0);
     pSVar5 = ghidra::any_singleton();
     (pSVar5)->playSound(pSVar8, SVar12, iVar13);
     return true;
@@ -113,7 +113,7 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
     }
     iVar13 = -1;
     SVar12 = 8;
-    pSVar8 = *(Ship **)(g_gameData + 0xd0);
+    pSVar8 = *(Ship **)((char *)g_gameData + 0xd0);
     pSVar5 = ghidra::any_singleton();
     (pSVar5)->playSound(pSVar8, SVar12, iVar13);
     pGVar2 = g_gameData;
@@ -139,8 +139,8 @@ bool PrivateCommsManager::keyPressed(KeyCode param_1)
     else {
       if (param_1 != 0x1c) {
         if (((param_1 == 0x3b) || (param_1 == 0xa4)) || (param_1 == 0x23)) {
-          if (((*(int *)(g_gameData + 0xd0) == 0) ||
-              (piVar11 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x1c),
+          if (((*(int *)((char *)g_gameData + 0xd0) == 0) ||
+              (piVar11 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x1c),
               piVar11 == (int *)0x0)) ||
              ((cVar4 = (**(code **)(*piVar11 + 0x10))(0), cVar4 == '\0' ||
               ((this->listSelectionIndex < 0 ||
@@ -221,8 +221,8 @@ LAB_00430d0f:
             iVar10 = piVar11[0x18];
           }
           bVar3 = (*(ConversationOption **)(iVar10 + uVar7 * 4))->checkReq(
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           if (bVar3) break;
         }
       }
@@ -262,8 +262,8 @@ LAB_00430dde:
             this->currentOptionIndex = iVar10;
           }
           bVar3 = (*(ConversationOption **)(piVar11[0x18] + iVar10 * 4))->checkReq(
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           if (bVar3) break;
         }
       }
@@ -273,7 +273,7 @@ LAB_00430dde:
 LAB_00430e77:
   pSVar8 = ShipData::currentlyBoardedShip;
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-    pSVar8 = *(Ship **)(g_gameData + 0xd0);
+    pSVar8 = *(Ship **)((char *)g_gameData + 0xd0);
   }
   pSVar5 = ghidra::any_singleton();
   (pSVar5)->playRandomKeyPress(pSVar8);
@@ -308,8 +308,8 @@ LAB_00430ee3:
   if (piVar5[0x19] - iVar3 >> 2 != 0) {
     do {
       bVar1 = (*(ConversationOption **)(iVar3 + uVar2 * 4))->checkReq(
-                         *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                         *(BankAccount **)(g_gameData + 0x124));
+                         *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                         *(BankAccount **)((char *)g_gameData + 0x124));
       if (bVar1) {
         return uVar2;
       }
@@ -354,8 +354,8 @@ LAB_00430f76:
     debugPrint("WARNING","Invalid conversation option selected in pComms");
     return;
   }
-  bVar1 = (this_00)->checkReq(*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                     *(BankAccount **)(g_gameData + 0x124));
+  bVar1 = (this_00)->checkReq(*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                     *(BankAccount **)((char *)g_gameData + 0x124));
   if (bVar1) {
     ghidra::any_singleton();
     uVar5 = 0;
@@ -385,7 +385,7 @@ LAB_00430f76:
       debugPrint("DETAIL","Selected option %d",*(undefined4 *)((char *)this_00 + 8));
       iVar9 = -1;
       SVar8 = 8;
-      pSVar7 = *(Ship **)(g_gameData + 0xd0);
+      pSVar7 = *(Ship **)((char *)g_gameData + 0xd0);
       pSVar3 = ghidra::any_singleton();
       (pSVar3)->playSound(pSVar7, SVar8, iVar9);
       (*(undefined4 *)&this->revealTimer) = 0;
@@ -402,11 +402,11 @@ LAB_00430f76:
     debugPrint("DETAIL","Option invalid.");
     iVar9 = -1;
     SVar8 = 10;
-    pSVar7 = *(Ship **)(g_gameData + 0xd0);
+    pSVar7 = *(Ship **)((char *)g_gameData + 0xd0);
     pSVar3 = ghidra::any_singleton();
     (pSVar3)->playSound(pSVar7, SVar8, iVar9);
-    if ((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
-      ((LogSystem *)g_gameData)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),
+    if ((*(int *)((char *)g_gameData + 0xcc) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) {
+      ((LogSystem *)g_gameData)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),
                  (char *)&DAT_00000002,"You must complete a task before proceeding.");
       return;
     }
@@ -452,7 +452,7 @@ void PrivateCommsManager::switchTo(int param_1)
       this->currentConversation = pCVar4;
       pbVar2 = *(std::string **)(*(int *)(*(int *)((*(int *)&this->commsBegin) + iVar3) + 8) + 0x360);
       pbVar5 = ghidra::lib::_Find_unchecked_t
-                         ((std::string *)(*(int *)(g_gameData + 0xd0) + 0x238),unaff_EDI,
+                         ((std::string *)(*(int *)((char *)g_gameData + 0xd0) + 0x238),unaff_EDI,
                           unaff_ESI);
       if (pbVar5 != pbVar2) {
         (*(undefined4 *)&this->currentConversation) = 0;
@@ -489,7 +489,7 @@ void PrivateCommsManager::switchTo(int param_1)
 void PrivateCommsManager::cancelCurrentHail()
 
 {
-  *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x374) = 0;
+  *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x374) = 0;
   this->connectionEnded = (byte)0x0;
   (*(undefined4 *)&this->uiState) = 0;
   (*(undefined4 *)&this->activeComm) = 0;
@@ -900,7 +900,7 @@ void PrivateCommsManager::runLogic(float param_1)
   // [cookie] pcVar4 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar4;
-  if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 0) goto LAB_00431ea9;
+  if (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 0) goto LAB_00431ea9;
   if ((((0.0 <= this->autoCloseTimer) &&
        (fVar14 = this->autoCloseTimer - in_XMM1_Da, this->autoCloseTimer = fVar14,
        fVar14 <= 0.0)) &&
@@ -910,14 +910,14 @@ void PrivateCommsManager::runLogic(float param_1)
     goBackToList();
   }
   if ((this->uiState == 0) || (this->uiState == 1)) {
-    if (*(int *)(*(int *)(g_gameData + 0xd0) + 0xd4) != 3) {
-      iVar17 = *(int *)(g_gameData + 0xd8);
+    if (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xd4) != 3) {
+      iVar17 = *(int *)((char *)g_gameData + 0xd8);
       local_40 = 0;
       if (*(int *)(iVar17 + 0xd0) - *(int *)(iVar17 + 0xcc) >> 2 != 0) {
         do {
-          iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0xf8);
+          iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0xf8);
           if ((((iVar1 == 1) || (iVar1 == 2)) || (iVar1 == 3)) ||
-             (piVar6 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x1c),
+             (piVar6 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x1c),
              piVar6 == (int *)0x0)) {
 LAB_004319fc:
             local_3c = false;
@@ -930,13 +930,13 @@ LAB_004319fc:
           pCVar5 = (*(Ship **)(*(int *)(iVar17 + 0xcc) + local_40 * 4))->getForcedConversation(local_3c);
           if (pCVar5 != (Conversation *)0x0) {
             iVar1 = *(int *)(*(int *)(iVar17 + 0xcc) + local_40 * 4);
-            if (iVar1 != *(int *)(g_gameData + 0xd0)) {
+            if (iVar1 != *(int *)((char *)g_gameData + 0xd0)) {
               piVar6 = *(int **)(iVar1 + 0x214);
               uVar10 = 0;
               uVar13 = *(int *)(iVar1 + 0x218) - (int)piVar6 >> 2;
               if (uVar13 != 0) {
                 do {
-                  if (*(int *)(*piVar6 + 0x130) == *(int *)(g_gameData + 0xd0)) {
+                  if (*(int *)(*piVar6 + 0x130) == *(int *)((char *)g_gameData + 0xd0)) {
                     if (*(float *)(*piVar6 + 0x40) <= 0.5) goto LAB_00431ab6;
                     break;
                   }
@@ -968,11 +968,11 @@ LAB_00431a93:
         this->partnerShip = pSVar7;
       }
       else {
-        pSVar7 = *(Ship **)(g_gameData + 0xd0);
+        pSVar7 = *(Ship **)((char *)g_gameData + 0xd0);
         this->partnerShip = pSVar7;
       }
       if (pSVar7 != (Ship *)0x0) {
-        *(Ship **)(*(int *)(g_gameData + 0xd0) + 0x374) = pSVar7;
+        *(Ship **)(*(int *)((char *)g_gameData + 0xd0) + 0x374) = pSVar7;
         this->currentElementId = 0;
         this->currentOptionIndex = 0;
         (*(undefined4 *)&this->hailTimer) = 0;
@@ -983,10 +983,10 @@ LAB_00431a93:
         // [seh] local_8 = 0;
         ghidra::lib::transform___x28_x29();
         if (*(char *)((*(int *)&this->currentConversation) + 0x1d) == '\0') {
-          (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)0x3);
+          (this_00)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)0x3);
         }
         else {
-          (this_00)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)0x3);
+          (this_00)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)0x3);
         }
         debugPrint("DETAIL","HAILING PLAYER");
         if (0xf < local_18) {
@@ -1010,7 +1010,7 @@ LAB_00431a93:
   fVar14 = this->hailTimer;
   fVar15 = fVar14 + in_XMM1_Da;
   this->hailTimer = fVar15;
-  if (((fVar14 < 0.7) && (0.7 <= fVar15)) && (*(int *)(*(int *)(g_gameData + 0xd0) + 0x374) != 0)) {
+  if (((fVar14 < 0.7) && (0.7 <= fVar15)) && (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x374) != 0)) {
     if (((*(int *)&this->currentConversation) == 0) || (*(char *)((*(int *)&this->currentConversation) + 0x1d) == '\0')) {
       pSVar8 = ghidra::any_singleton();
       if (*pSVar8 != (byte)0x0) {
@@ -1067,7 +1067,7 @@ LAB_00431dbc:
     if (bVar3 != false) goto LAB_00431ea9;
   }
 LAB_00431e04:
-  if ((((*(int *)(g_gameData + 0xcc) != 0) && (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1))
+  if ((((*(int *)((char *)g_gameData + 0xcc) != 0) && (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1))
       && (this->noValidOption != (byte)0x0)) &&
      (bVar3 = hasValidOptionInCurrentElement(), bVar3)) {
     this->noValidOption = (byte)0x0;
@@ -1076,7 +1076,7 @@ LAB_00431e04:
     SVar16 = 0x26;
     pSVar8 = ghidra::any_singleton();
     (pSVar8)->playSound(SVar16, iVar17);
-    (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
+    (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
   }
   if (this->revealTimer != -1.0) {
     if (this->uiState == 1) {
@@ -1296,7 +1296,7 @@ void PrivateCommsManager::renderConversation(float param_1)
     else {
       SVar14 = 8;
     }
-    pSVar12 = *(Ship **)(g_gameData + 0xd0);
+    pSVar12 = *(Ship **)((char *)g_gameData + 0xd0);
     pSVar3 = ghidra::any_singleton();
     (pSVar3)->playSound(pSVar12, SVar14, iVar16);
     (*(undefined1 **)&this->revealTimer) = &DAT_bf800000;
@@ -1466,7 +1466,7 @@ void PrivateCommsManager::renderComm(float param_1)
   else {
     iVar16 = -1;
     SVar14 = 8;
-    pSVar13 = *(Ship **)(g_gameData + 0xd0);
+    pSVar13 = *(Ship **)((char *)g_gameData + 0xd0);
     pSVar1 = ghidra::any_singleton();
     (pSVar1)->playSound(pSVar13, SVar14, iVar16);
     (*(undefined1 **)&this->revealTimer) = &DAT_bf800000;
@@ -1779,7 +1779,7 @@ LAB_004330f7:
   else {
     if (iVar1 != 3) {
       if (iVar1 == 2) {
-        if ((*(int *)&this->partnerShip) == *(int *)(g_gameData + 0xd0)) {
+        if ((*(int *)&this->partnerShip) == *(int *)((char *)g_gameData + 0xd0)) {
           if (this->hailTimer < 0.7) {
             pcVar7 = "\n\n\n                  `@** INTERCOM **";
           }
@@ -2162,8 +2162,8 @@ void PrivateCommsManager::renderList()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if ((*(int *)(g_gameData + 0xd0) != 0) &&
-     (piVar1 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x1c), piVar1 != (int *)0x0)
+  if ((*(int *)((char *)g_gameData + 0xd0) != 0) &&
+     (piVar1 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x1c), piVar1 != (int *)0x0)
      ) {
     cVar2 = (**(code **)(*piVar1 + 0x10))(0,local_14);
     if (cVar2 != '\0') {
@@ -2383,8 +2383,8 @@ LAB_00433488:
   return;
 LAB_00433570:
   local_29 = (*(ConversationOption **)(iVar13 + uVar6 * 4))->checkReq(
-                        *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                        *(BankAccount **)(g_gameData + 0x124));
+                        *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                        *(BankAccount **)((char *)g_gameData + 0x124));
   if (((bool)local_29) || ((char)piVar1[2] == '\0')) {
     if (uVar6 != 0) {
       ghidra::str::append(this_01,"\n",1);
@@ -2400,8 +2400,8 @@ LAB_00433570:
 LAB_00433625:
       ghidra::str::append(this_01,pcVar11,2);
     }
-    else if ((*(int *)(g_gameData + 0xcc) != 0) &&
-            (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
+    else if ((*(int *)((char *)g_gameData + 0xcc) != 0) &&
+            (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) {
       if (*(float *)((char *)local_28 + 8) < 0.7) {
         pcVar11 = "`%";
       }
@@ -2455,8 +2455,8 @@ bool PrivateCommsManager::hasValidOptionInCurrentElement()
           }
           do {
             bVar2 = (*(ConversationOption **)(iVar5 + uVar3 * 4))->checkReq(
-                               *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                               *(BankAccount **)(g_gameData + 0x124));
+                               *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                               *(BankAccount **)((char *)g_gameData + 0x124));
             if (bVar2) {
               return true;
             }
@@ -2620,8 +2620,8 @@ bool PrivateCommsManager::regenerateList()
         }
         pGVar22 = g_gameData;
         pPVar18 = local_7c;
-        if ((*(int *)(g_gameData + 0xcc) != 0) &&
-           (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) == 1)) {
+        if ((*(int *)((char *)g_gameData + 0xcc) != 0) &&
+           (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) == 1)) {
           *(AnimationFrames *)((char *)pPVar7 + 1) = (AnimationFrames)0x0;
         }
       }
@@ -2675,7 +2675,7 @@ LAB_00433ae1:
           ghidra::str::assign((std::string *)(pAVar11 + 0x2c),"!8",2);
           pPVar24 = local_7c;
           pGVar22 = g_gameData;
-          iVar1 = *(int *)(local_78 * 4 + *(int *)(*(int *)(g_gameData + 0xd0) + 0x214));
+          iVar1 = *(int *)(local_78 * 4 + *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x214));
           if (*(int *)(iVar1 + 0x130) != 0) {
             *(int *)(pAVar11 + 4) = *(int *)(iVar1 + 0x124);
             *(int *)(pAVar11 + 8) =
@@ -2817,7 +2817,7 @@ LAB_00433f11:
         }
         pGVar22 = g_gameData;
         pAVar11[1] = (AnimationFrames)
-                     (*(float *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x214) +
+                     (*(float *)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x214) +
                                          local_78 * 4) + 0x40) <= 0.5);
       }
       piVar15 = (int *)(*(int *)((char *)pGVar22 + 0xd0) + 0x214);
@@ -2954,7 +2954,7 @@ LAB_0043405c:
   local_60 = 0xf;
   local_74[0] = (char ***)((uint)local_74[0] & 0xffffff00);
   if ((*(int *)((char *)param_2 + 0x3dc) == 0) ||
-     ((pDVar6 = (param_2)->getDockingRequest(*(Ship **)(g_gameData + 0xd0)),
+     ((pDVar6 = (param_2)->getDockingRequest(*(Ship **)((char *)g_gameData + 0xd0)),
       pDVar6 != (DockingRequest *)0x0 && (*(int *)(pDVar6 + 8) == 0)))) {
     ghidra::str::append
               ((std::string *)&local_54,"\n\n`#You currently have docking clearance.",0x29);
@@ -2986,7 +2986,7 @@ LAB_0043405c:
     local_8c[0] = (char ***)((uint)local_8c[0] & 0xffffff00);
   }
   if ((0 < *(int *)((char *)param_2 + 0x3e4)) &&
-     (*(char *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x34) == '\0')) {
+     (*(char *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x34) == '\0')) {
     pcVar7 = (char *)strUsingArgs((char *)local_74);
     local_14._0_1_ = 2;
     pcVar10 = pcVar7;
