@@ -126,7 +126,7 @@ void UI_SensorWaveform::render()
         fVar10 = local_30;
         strUsingArgs(acStack_94,"`0%d",(&WAVEFORM_DESCRIPTORS)[(int)local_30]);
         pUVar6 = UIText::create(*(std::string *)(acStack_94), 0.0f, false);
-        *(UIText **)(this + (int)fVar10 * 4 + 0x434) = pUVar6;
+        *(UIText **)((char *)this + (int)fVar10 * 4 + 0x434) = pUVar6;
         if (fVar10 == 0.0) {
           // [seh] local_8 = 2;
           (**(code **)(*(int *)pUVar6 + 0xa0))();
@@ -150,7 +150,7 @@ void UI_SensorWaveform::render()
           (**(code **)(*(int *)pUVar6 + 0xa0))();
           // [seh] local_8 = 0xffffffff;
           iVar1 = *(int *)((char *)this + 0x2a0);
-          iVar2 = **(int **)(this + (int)fVar10 * 4 + 0x434);
+          iVar2 = **(int **)((char *)this + (int)fVar10 * 4 + 0x434);
           pfVar7 = (float *)(**(code **)(iVar2 + 0xb0))();
           fVar10 = local_30;
           fStack_88 = (float)(iVar1 / 2) - *pfVar7 * 0.5;
@@ -158,7 +158,7 @@ void UI_SensorWaveform::render()
           (**(code **)(iVar2 + 0x48))();
         }
         uStack_8c = 2;
-        uStack_90 = *(undefined4 *)(this + (int)fVar10 * 4 + 0x434);
+        uStack_90 = *(undefined4 *)((char *)this + (int)fVar10 * 4 + 0x434);
         builtin_strncpy(acStack_94,"\xd6\x93X",4);
         (**(code **)(*(int *)this + 0x108))();
         local_30 = (float)((int)fVar10 + 1);
