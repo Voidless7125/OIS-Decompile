@@ -1660,8 +1660,8 @@ void Screen_ContractTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> 
       else {
         ghidra::str::ctor(local_40,(std::string *)(iVar2 + 0x20));
         pSVar8 = GameData::getShipWithRego(*(std::string *)(local_40));
-        pTVar9 = (TextEngine *)(*(int *)(pSVar8 + 0x24) + 0x1c);
-        if (0xf < *(uint *)(*(int *)(pSVar8 + 0x24) + 0x30)) {
+        pTVar9 = (TextEngine *)(*(int *)((char *)pSVar8 + 0x24) + 0x1c);
+        if (0xf < *(uint *)(*(int *)((char *)pSVar8 + 0x24) + 0x30)) {
           pTVar9 = *(TextEngine **)pTVar9;
         }
         uStack_3c = 0x541580;
