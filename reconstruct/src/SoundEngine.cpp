@@ -123,7 +123,7 @@ void SoundEngine::removeAllSounds()
 void SoundEngine::playSound(Sound param_1, int param_2)
 
 {
-  if (*this != (byte)0x0) {
+  if (this->enabled != (byte)0x0) {
     addSound(6,param_1,param_2,false,true,1.0);
   }
   return;
@@ -144,7 +144,7 @@ void SoundEngine::playSound(Ship * param_1, Sound param_2, int param_3)
   // [seh] puStack_c = &DAT_005b2198;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (*this != (byte)0x0) {
+  if (this->enabled != (byte)0x0) {
     if ((((byte *)g_gameLogic)[0x71] == (byte)0x0) && (((byte *)g_gameLogic)[0x72] == (byte)0x0)) {
       ghidra::str::ctor
                 ((std::string *)&stack0xffffffd0,(std::string *)((char *)param_1 + 0x238));
@@ -216,7 +216,7 @@ void SoundEngine::unpauseSound(int param_1)
     if ((puVar1 != (undefined1 *)0x0) && (*(int *)(puVar1 + 0x34) != 0)) {
       FMOD::ChannelControl::getPaused(*(bool **)(puVar1 + 0x30));
       *puVar1 = 0;
-      if ((param_1._3_1_ != '\0') && (*(int *)(puVar1 + 0x30) != 0)) {
+      if ((SUB41(param_1,3) != '\0') && (*(int *)(puVar1 + 0x30) != 0)) {
         FMOD::ChannelControl::setPaused(SUB41(*(int *)(puVar1 + 0x30),0));
       }
     }
@@ -599,13 +599,13 @@ void SoundEngine::runLogic(float param_1)
           if (0xf < uVar18) {
             pbVar8 = pbVar6;
           }
-          if (pbVar8[uVar16] == (std::string)0x60) {
+          if (((char *)pbVar8)[uVar16] == 0x60) {
             local_45 = '\x01';
             pbVar8 = (std::string *)local_2c;
             if (0xf < uVar18) {
               pbVar8 = pbVar6;
             }
-            pcVar17 = (char *)strUsingArgs((char *)local_44,"%c",(int)(char)pbVar8[uVar16]);
+            pcVar17 = (char *)strUsingArgs((char *)local_44,"%c",(int)((char *)pbVar8)[uVar16]);
             // [seh] local_8._0_1_ = 2;
             goto LAB_0055a519;
           }
@@ -618,7 +618,7 @@ void SoundEngine::runLogic(float param_1)
             if (0xf < uVar18) {
               pbVar8 = pbVar6;
             }
-            pcVar17 = (char *)strUsingArgs((char *)local_44,"%c",(int)(char)pbVar8[uVar16]);
+            pcVar17 = (char *)strUsingArgs((char *)local_44,"%c",(int)((char *)pbVar8)[uVar16]);
             // [seh] local_8._0_1_ = 3;
             goto LAB_0055a519;
           }
@@ -629,7 +629,7 @@ void SoundEngine::runLogic(float param_1)
           if (0xf < uVar18) {
             pbVar8 = pbVar6;
           }
-          pcVar17 = (char *)strUsingArgs((char *)local_44,"%c",(int)(char)pbVar8[uVar16]);
+          pcVar17 = (char *)strUsingArgs((char *)local_44,"%c",(int)((char *)pbVar8)[uVar16]);
           // [seh] local_8._0_1_ = 1;
 LAB_0055a519:
           pcVar12 = pcVar17;
@@ -750,7 +750,7 @@ void SoundEngine::playRandomKeyPress(Ship * param_1)
       addSound(0,0xd,iVar1,false,true,1.0);
       return;
     }
-    playSound(this,param_1,0xd,iVar1);
+    playSound(param_1,(Sound)0xd,iVar1);
   }
   return;
 }
