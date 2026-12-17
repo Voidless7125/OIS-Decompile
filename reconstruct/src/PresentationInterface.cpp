@@ -124,9 +124,9 @@ PresentationInterface::PresentationInterface()
     local_14 = (undefined4)((PresentationInterface *)this_00);
     new ((Node *)this_00) cocos2d::Node();
     *(undefined ***)this_00 = (undefined **)(ParticleEngine::vftable);
-    *(undefined4 *)(this_00 + 0x278) = 0;
-    *(undefined4 *)(this_00 + 0x27c) = 0;
-    *(undefined4 *)(this_00 + 0x280) = 0;
+    *(undefined4 *)((char *)this_00 + 0x278) = 0;
+    *(undefined4 *)((char *)this_00 + 0x27c) = 0;
+    *(undefined4 *)((char *)this_00 + 0x280) = 0;
     ghidra::Singleton<void>::instance = this_00;
   }
   // [seh] local_8._0_1_ = 0xb;
