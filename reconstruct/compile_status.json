@@ -1,7 +1,7 @@
 {
  "clean": 88,
  "total": 249,
- "errors": 3884,
+ "errors": 3883,
  "per_file": {
   "AIAttack.cpp": 11,
   "AIDesire.cpp": 0,
@@ -70,7 +70,7 @@
   "Game.cpp": 10,
   "GameCharacter.cpp": 0,
   "GameData.cpp": 1,
-  "GameLogic.cpp": 124,
+  "GameLogic.cpp": 123,
   "GameObject.cpp": 3,
   "HackEngine.cpp": 3,
   "HardwareInterface.cpp": 12,
