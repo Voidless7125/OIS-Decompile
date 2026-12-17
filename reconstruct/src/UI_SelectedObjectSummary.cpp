@@ -3,6 +3,15 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?describeDetail@SensorData@@QAE?AV?$basic_string...@@_N@Z returns std::string by
+// value; scratch keeps the returned object alive across the goto labels in this function.
+static char *sensorDescribeDetail_scratch(SensorData *s, bool p1)
+{
+  static std::string str;
+  str = s->describeDetail(p1);
+  return (char *)&str;
+}
+
 
 // Ghidra: void __thiscall UI_SelectedObjectSummary::cleanupRender(UI_SelectedObjectSummary *this)
 void UI_SelectedObjectSummary::cleanupRender()
@@ -561,7 +570,8 @@ LAB_00583192:
     }
     else {
       ghidra::str::append((std::string *)local_2c,"`2Sns.: ",8);
-      pcVar5 = (char *)(this_00)->describeDetail((bool)SUB41(local_44,0));
+      // [pdb-ret] describeDetail returns std::string by value (PDB ?describeDetail@SensorData@@QAE?AV?$basic_string...@@_N@Z)
+      pcVar5 = sensorDescribeDetail_scratch(this_00, (bool)SUB41(local_44,0));
       // [seh] local_8._0_1_ = 9;
       pcVar11 = pcVar5;
       if (0xf < *(uint *)(pcVar5 + 0x14)) {

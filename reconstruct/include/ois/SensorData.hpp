@@ -10,8 +10,12 @@ public:
     SensorData(int param_1, int param_2, float param_3);
     void getSolutionString();
     Vec2 * getPresumedLocation();
-    void describeDetail(bool param_1);
-    void describe(bool param_1, char param_2);
+    // PDB: ?describeDetail@SensorData@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z
+    //    = std::string __thiscall SensorData::describeDetail(bool)
+    std::string describeDetail(bool param_1);
+    // PDB: ?describe@SensorData@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_ND@Z
+    //    = std::string __thiscall SensorData::describe(bool, char)
+    std::string describe(bool param_1, char param_2);
     bool canBeMooredWith();
     bool isSynthetic();
     bool analysed();

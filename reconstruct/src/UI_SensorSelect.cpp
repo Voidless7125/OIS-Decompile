@@ -95,7 +95,9 @@ LAB_00587c90:
             local_68 = *(SensorData **)(uVar11 + 0x194);
             local_6c = *(SensorData **)(iVar7 + uVar14 * 4);
             *(bool *)&local_62 = (local_68 == local_6c);
-            puVar5 = (undefined4 *)(local_6c)->describe(SUB41(local_60,0), '\x01');
+            // [pdb-ret] describe returns std::string by value (PDB ?describe@SensorData@@QAE?AV?$basic_string...@@_ND@Z)
+            std::string desc_98 = (local_6c)->describe(SUB41(local_60,0), '\x01');
+            puVar5 = (undefined4 *)&desc_98;
             // [seh] local_8 = 2;
             if (0xf < (uint)puVar5[5]) {
               puVar5 = (undefined4 *)*puVar5;

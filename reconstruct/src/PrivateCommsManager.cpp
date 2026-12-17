@@ -3,6 +3,16 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// [pdb-ret] ?describe@SensorData@@QAE?AV?$basic_string...@@_ND@Z returns std::string by value;
+// Ghidra call sites read the returned string object fields via pointer (scratch object keeps
+// it alive across the goto labels in this function).
+static undefined4 *sensorDescribe_scratch(SensorData *s, bool p1, char p2)
+{
+  static std::string str;
+  str = s->describe(p1, p2);
+  return (undefined4 *)&str;
+}
+
 
 // Ghidra: void __thiscall PrivateCommsManager::reset(PrivateCommsManager *this)
 void PrivateCommsManager::reset()
@@ -2709,8 +2719,8 @@ LAB_00433ae1:
         if (bVar4) {
           bVar4 = ghidra::lib::_Traits_equal___x28_x29("Unknown",7,pcVar6,unaff_EDI);
           if (bVar4) {
-            puVar9 = (undefined4 *)
-                     (*(SensorData **)(local_78 * 4 + *(int *)(iVar1 + 0x214)))->describe(
+            // [pdb-ret] describe returns std::string by value (PDB ?describe@SensorData@@QAE?AV?$basic_string...@@_ND@Z)
+            puVar9 = sensorDescribe_scratch((*(SensorData **)(local_78 * 4 + *(int *)(iVar1 + 0x214))),
                                 SUB41(local_44,0),'\0');
             // [seh] local_8 = 0;
             if (0xf < (uint)puVar9[5]) {
