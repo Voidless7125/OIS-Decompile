@@ -38,10 +38,10 @@ bool Game::init()
     pHVar2 = (HardwareOutput *)operator_new(0x14);
     HardwareOutput::m_instance = (GameLogic *)pHVar2;
     *(byte *)(pHVar2) = 0;
-    *(undefined4 *)(pHVar2 + 4) = 0;
-    *(undefined4 *)(pHVar2 + 8) = 0;
-    *(undefined4 *)(pHVar2 + 0xc) = 0;
-    *(undefined4 *)(pHVar2 + 0x10) = 0;
+    *(undefined4 *)((char *)pHVar2 + 4) = 0;
+    *(undefined4 *)((char *)pHVar2 + 8) = 0;
+    *(undefined4 *)((char *)pHVar2 + 0xc) = 0;
+    *(undefined4 *)((char *)pHVar2 + 0x10) = 0;
   }
   this_00 = (std::string *)(g_gameData + 0xb4);
   ((byte *)(g_gameLogic))[0x72] = 1;
@@ -64,7 +64,7 @@ LAB_00402d47:
     }
     pPVar3 = (PresentationInterface *)ghidra::Singleton<void>::instance;
     this->presentationInterface = (PresentationInterface *)ghidra::Singleton<void>::instance;
-    *(Game **)(pPVar3 + 0x404) = this;
+    *(Game **)((char *)pPVar3 + 0x404) = this;
     (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->presentationInterface));
     pGVar4 = g_gameLogic;
     pGVar8 = extraout_ECX_00;
@@ -83,26 +83,26 @@ LAB_00402d57:
     this->serverPresentationInterface = pSVar5;
     (**(code **)(*(int *)this + 0x10c))(pSVar5);
     this_01 = ghidra::any_singleton();
-    if (*(void **)(this_01 + 0x94) != (void *)0x0) {
-      operator_delete(*(void **)(this_01 + 0x94),(nothrow_t *)0x34);
+    if (*(void **)((char *)this_01 + 0x94) != (void *)0x0) {
+      operator_delete(*(void **)((char *)this_01 + 0x94),(nothrow_t *)0x34);
     }
     puVar6 = (undefined2 *)operator_new(0x34);
     *(undefined1 *)(puVar6 + 0x16) = 1;
     *(undefined1 *)(puVar6 + 1) = 0;
     *(undefined4 *)(puVar6 + 0x18) = 0;
     *(undefined4 *)(puVar6 + 0x11) = 2;
-    *(undefined2 **)(this_01 + 0x94) = puVar6;
+    *(undefined2 **)((char *)this_01 + 0x94) = puVar6;
     *puVar6 = 0xa608;
-    *(undefined2 *)(*(int *)(this_01 + 0x94) + 0x22) = 2;
-    iVar7 = (**(code **)(**(int **)(this_01 + 0x90) + 4))
-                      (*(undefined4 *)(this_01 + 0x28),*(undefined4 *)(this_01 + 0x94),1,0xfffe7961)
+    *(undefined2 *)(*(int *)((char *)this_01 + 0x94) + 0x22) = 2;
+    iVar7 = (**(code **)(**(int **)((char *)this_01 + 0x90) + 4))
+                      (*(undefined4 *)((char *)this_01 + 0x28),*(undefined4 *)((char *)this_01 + 0x94),1,0xfffe7961)
     ;
-    (**(code **)(**(int **)(this_01 + 0x90) + 0x1c))(*(undefined2 *)(this_01 + 0x28));
+    (**(code **)(**(int **)((char *)this_01 + 0x90) + 0x1c))(*(undefined2 *)((char *)this_01 + 0x28));
     if (iVar7 == 0) {
       debugPrint("MULTI","SERVER: Listening on port %d",0xa608);
     }
-    *(undefined4 *)(this_01 + 0x24) = 0xa608;
-    *(undefined4 *)(this_01 + 0x1c) = 1;
+    *(undefined4 *)((char *)this_01 + 0x24) = 0xa608;
+    *(undefined4 *)((char *)this_01 + 0x1c) = 1;
     (this_01)->startSyncingServerInfoState();
   }
   ((Node *)this)->scheduleUpdate();
@@ -161,7 +161,7 @@ void Game::update(float param_1)
     this_02 = g_gameLogic;
     if ((((byte *)g_gameLogic)[0x72] != (byte)0x0) ||
        ((((byte *)g_gameLogic)[0x70] != (byte)0x0 &&
-        (pNVar4 = ghidra::any_singleton(), this_02 = extraout_ECX, *(int *)(pNVar4 + 0x1c) == 3))
+        (pNVar4 = ghidra::any_singleton(), this_02 = extraout_ECX, *(int *)((char *)pNVar4 + 0x1c) == 3))
        )) {
       (this_02)->runServerLogic((float)pcVar2);
     }
