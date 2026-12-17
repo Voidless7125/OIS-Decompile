@@ -24,10 +24,13 @@ public:
     int singleGoodCostWire(int param_1, bool param_2);
     int goodCostWire(int param_1, int param_2, bool param_3);
     void itemiseSaleDetails(int param_1, int param_2);
-    void getCurrentTradeSummary();
+    // PDB: ?getCurrentTradeSummary@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+    std::string getCurrentTradeSummary();
     void getCurrentBuyPrices();
-    void getCurrentContractSummary();
-    void getCurrentPassengerSummary();
+    // PDB: ?getCurrentContractSummary@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+    std::string getCurrentContractSummary();
+    // PDB: ?getCurrentPassengerSummary@TradeLocation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+    std::string getCurrentPassengerSummary();
     bool doesBuy(int param_1);
     void resetAndRepopulate();
     void resetContracts();

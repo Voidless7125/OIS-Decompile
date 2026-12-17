@@ -13,6 +13,28 @@ static undefined4 *sensorDescribe_scratch(SensorData *s, bool p1, char p2)
   return (undefined4 *)&str;
 }
 
+// [pdb-ret] TradeLocation::getCurrent{Trade,Contract,Passenger}Summary return std::string by
+// value; Ghidra call sites treat the hidden sret pointer as char**** (scratch keeps it alive
+// across goto labels).
+static char ****tradelocTradeSummary_scratch(TradeLocation *tl)
+{
+  static std::string s;
+  s = tl->getCurrentTradeSummary();
+  return (char ****)&s;
+}
+static char ****tradelocContractSummary_scratch(TradeLocation *tl)
+{
+  static std::string s;
+  s = tl->getCurrentContractSummary();
+  return (char ****)&s;
+}
+static char ****tradelocPassengerSummary_scratch(TradeLocation *tl)
+{
+  static std::string s;
+  s = tl->getCurrentPassengerSummary();
+  return (char ****)&s;
+}
+
 
 // Ghidra: void __thiscall PrivateCommsManager::reset(PrivateCommsManager *this)
 void PrivateCommsManager::reset()
@@ -3331,8 +3353,7 @@ LAB_00434a57:
     *(undefined1 *)ppppcVar9 = 0;
   }
   else {
-    ppppcVar9 = (char ****)
-                (*(TradeLocation **)((char *)local_2a8 + 0x398))->getCurrentTradeSummary();
+    ppppcVar9 = tradelocTradeSummary_scratch((*(TradeLocation **)((char *)local_2a8 + 0x398)));
     local_290 = 1;
     local_29c = 1;
     if ((char ****)&local_54 != ppppcVar9) goto LAB_00434a57;
@@ -3626,8 +3647,7 @@ LAB_004351a9:
     *(undefined1 *)ppppcVar9 = 0;
   }
   else {
-    ppppcVar9 = (char ****)
-                (*(TradeLocation **)((char *)local_2a8 + 0x398))->getCurrentContractSummary();
+    ppppcVar9 = tradelocContractSummary_scratch((*(TradeLocation **)((char *)local_2a8 + 0x398)));
     local_14._0_1_ = 0x2d;
     local_29c = local_290 | 4;
     local_290 = local_29c;
@@ -3713,8 +3733,7 @@ LAB_004351a9:
     ppppcVar9 = local_74;
   }
   else {
-    ppppcVar9 = (char ****)
-                (*(TradeLocation **)((char *)local_2a8 + 0x398))->getCurrentPassengerSummary();
+    ppppcVar9 = tradelocPassengerSummary_scratch((*(TradeLocation **)((char *)local_2a8 + 0x398)));
     local_14._0_1_ = 0x32;
     local_290 = local_290 | 0x10;
     if ((char ****)&local_54 == ppppcVar9) goto LAB_0043542e;
