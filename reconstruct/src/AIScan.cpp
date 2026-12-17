@@ -185,6 +185,10 @@ void AIScan::runLogic(float param_1)
   undefined1 *local_5c;
   float local_58;
   Stats *local_54;
+  float fShipPos[2];
+  float fTargetPos[2];
+  uint uBits;
+  float fInv;
   SpaceStation *local_50;
   Faction *local_4c;
   char local_46;
@@ -216,15 +220,16 @@ void AIScan::runLogic(float param_1)
   iVar3 = (*(int *)&this->scanTarget);
   local_14 = pcVar2;
   if (iVar3 == 0) goto LAB_00500d8b;
-  local_60 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
-  local_5c = (undefined1 *)(float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
-  local_58 = (float)*(double *)(iVar3 + 0x28);
-  local_54 = (Stats *)(float)*(double *)(iVar3 + 0x30);
+  fShipPos[0] = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
+  fShipPos[1] = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
+  fTargetPos[0] = (float)*(double *)(iVar3 + 0x28);
+  fTargetPos[1] = (float)*(double *)(iVar3 + 0x30);
   // [seh] local_8 = 1;
-  fVar13 = ((Vec2 *)&local_58)->getDistanceSq(*(Vec2 *)&local_60);
-  local_4c = (Faction *)(0x5f3759df - ((uint)fVar13 >> 1));
+  fVar13 = ((Vec2 *)fTargetPos)->getDistanceSq(*(Vec2 *)fShipPos);
+  uBits = 0x5f3759df - ((uint)fVar13 >> 1);
+  fInv = *(float *)&uBits;
   // [seh] local_8 = 0xffffffff;
-  if ((25.0 <= (1.5 - fVar13 * 0.5 * (float)local_4c * (float)local_4c) * (float)local_4c * fVar13)
+  if ((25.0 <= (1.5 - fVar13 * 0.5 * fInv * fInv) * fInv * fVar13)
      || (fVar13 = this->scanTimer, this->scanTimer = fVar13 - param_1,
         0.0 < fVar13 - param_1)) goto LAB_00500d8b;
   iVar3 = *(int *)((char *)this + 0x24);
@@ -308,7 +313,7 @@ void AIScan::runLogic(float param_1)
         }
         operator_delete(pvVar10,pnVar11);
       }
-      local_5c = local_88;
+      local_5c = (undefined1 *)local_88;
       ghidra::str::ctor(local_88,(std::string *)&local_2c);
       // [seh] local_8._0_1_ = 9;
       ghidra::str::ctor
@@ -341,7 +346,7 @@ LAB_00500c0e:
       }
       operator_delete(pvVar10,pnVar11);
     }
-    local_5c = local_88;
+    local_5c = (undefined1 *)local_88;
     ghidra::str::ctor(local_88,(std::string *)&local_2c);
     // [seh] local_8._0_1_ = 0x1a;
     ghidra::str::ctor
@@ -354,7 +359,7 @@ LAB_00500c0e:
       (this_02)->addLogLine(*(LogPriority *)(iVar3 + 0x224), (char *)0x3);
       iVar3 = (*(int *)&this->scanTarget);
     }
-    local_5c = local_88;
+    local_5c = (undefined1 *)local_88;
     ghidra::str::ctor(local_88,(std::string *)(iVar3 + 0x238));
     // [seh] local_8._0_1_ = 0x1b;
     pAVar7 = ghidra::any_singleton();
@@ -487,7 +492,7 @@ LAB_0050085a:
       local_a0 = 
       "You were detected travelling in %s without your IFF active, %s. A fine of %d credits has been issued. Please pay this fine at %s, or the nearest %s facility, as soon as possible.\n\nInterest will accrue on this fine if not paid promptly."
       ;
-      local_5c = local_88;
+      local_5c = (undefined1 *)local_88;
       strUsingArgs((char *)local_88);
       local_50 = (SpaceStation *)&local_a0;
       // [seh] local_8._0_1_ = 0xe;
@@ -503,7 +508,7 @@ LAB_0050085a:
       (pEVar6)->addCustomEmail(std::string(), *(std::string *)(&local_a0), *(std::string *)(aSStack_b8));
       iVar3 = (*(int *)&this->scanTarget);
     }
-    local_5c = local_88;
+    local_5c = (undefined1 *)local_88;
     ghidra::str::ctor(local_88,(std::string *)(iVar3 + 0x238));
     // [seh] local_8._0_1_ = 0x11;
     pAVar7 = ghidra::any_singleton();
@@ -544,7 +549,7 @@ LAB_00500955:
         }
         uStack_80 = 0x500a0d;
         (pLVar9)->addLogLine(*(LogPriority *)(iVar3 + 0x224), (char *)0x3);
-        local_5c = local_88;
+        local_5c = (undefined1 *)local_88;
         local_88[0] = (std::string)0x0;
         ghidra::str::assign(local_88,"fines_received",0xe);
         // [seh] local_8._0_1_ = 0x12;
@@ -582,7 +587,7 @@ LAB_00500955:
         local_a0 = 
         "You were detected travelling in %s while carrying a controlled substance, %s. A fine of %d credits has been issued. Please pay this fine at %s, or the nearest %s facility, as soon as possible.\n\nInterest will accrue on this fine if not paid promptly."
         ;
-        local_5c = local_88;
+        local_5c = (undefined1 *)local_88;
         strUsingArgs((char *)local_88);
         local_50 = (SpaceStation *)&local_a0;
         // [seh] local_8._0_1_ = 0x16;
@@ -597,7 +602,7 @@ LAB_00500955:
         (pEVar6)->addCustomEmail(std::string(), *(std::string *)(&local_a0), *(std::string *)(aSStack_b8));
         iVar3 = (*(int *)&this->scanTarget);
       }
-      local_5c = local_88;
+      local_5c = (undefined1 *)local_88;
       ghidra::str::ctor(local_88,(std::string *)(iVar3 + 0x238));
       // [seh] local_8._0_1_ = 0x19;
       pAVar7 = ghidra::any_singleton();

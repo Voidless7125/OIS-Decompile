@@ -83,7 +83,7 @@ void UI_Slider::render()
   }
   pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 0;
-  pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
+  pSVar5 = cocos2d::ui::Scale9Sprite::create(*pbVar4);
   // [seh] local_8 = 0xffffffff;
   this->trackBackground = pSVar5;
   if (0xf < local_18) {
@@ -209,7 +209,7 @@ void UI_Slider::mouseMove(undefined4 param_2, undefined4 param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   (**(code **)(*(int *)this + 0x2a8))
-            // [cookie] (param_2,param_3,___security_cookie ^ (uint)&stack0xfffffffc,this);
+            (param_2,param_3,___security_cookie ^ (uint)&stack0xfffffffc,this);
   // [seh] ExceptionList = local_10;
   return;
 }

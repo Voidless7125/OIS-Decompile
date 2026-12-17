@@ -593,8 +593,7 @@ void TextEngine::renderDocument()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   puVar1 = (*(undefined4 **)&this->lines);
-  ghidra::lib::_Destroy_range_t
-            // [cookie] ((std::string *)this,(std::string *)(___security_cookie ^ (uint)&stack0xfffffffc),
+  ghidra::lib::_Destroy_range_t((std::string *)this,(std::string *)(___security_cookie ^ (uint)&stack0xfffffffc),
              unaff_EDI);
   puVar1[1] = *puVar1;
   render();
@@ -799,7 +798,7 @@ void TextEngine::renderList()
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
-  TextEngine TVar2;
+  undefined1 TVar2;
   TextEngine *this_00;
   void *pvVar3;
   nothrow_t *pnVar4;
@@ -836,14 +835,15 @@ void TextEngine::renderList()
   *(byte *)&TVar2 = 0;
   local_30 = iVar6;
   if (this->listEmpty != (byte)0x0) {
-    addLinef(this_00,(char *)this);
+    addLinef("`3%s", this->emptyListText.c_str());
     TVar2 = this->listEmpty;
   }
   if ((int)uVar7 < (int)(iVar6 - (uint)(TVar2 != (byte)0x0))) {
     do {
       if (uVar7 < (uint)(((*(int *)((char *)&this->listLines + 0x4)) - (*(int *)&this->listLines)) / 0x18)) {
         uStack_58 = 0x42d21d;
-        addLinef((TextEngine *)" ",(char *)this);
+        const char *pSelMarker = (this->listSelection == (int)uVar7) ? "`0*`3" : " ";
+        addLinef("`3[%s] `7%s", pSelMarker, this->listLines[uVar7].c_str());
       }
       else {
         addBlankLine();
@@ -964,7 +964,7 @@ void TextEngine::render()
   uint uVar8;
   undefined4 uStack_34;
   undefined2 local_30;
-  TextEngine local_2e;
+  undefined1 local_2e;
   int iStack_28;
   int iStack_24;
   int iStack_20;
@@ -996,7 +996,7 @@ void TextEngine::render()
   if (this->hasTitle != (byte)0x0) {
     ghidra::str::ctor
               ((std::string *)&uStack_34,(std::string *)&this->title);
-    (this->textField)->setText(*(std::string *)(&uStack_34), false, false);
+    (this->textField)->setText(false, false, *(std::string *)(&uStack_34));
     iStack_20 = extraout_ECX_00;
   }
   iStack_24 = this->width + -1;
@@ -1008,7 +1008,7 @@ void TextEngine::render()
   if (this->hasBottomText != (byte)0x0) {
     ghidra::str::ctor
               ((std::string *)&uStack_34,(std::string *)&this->bottomText);
-    (this->textField)->setText(*(std::string *)(&uStack_34), false, false);
+    (this->textField)->setText(false, false, *(std::string *)(&uStack_34));
   }
   iStack_24 = this->width + -1;
   local_30 = (*(undefined2 *)&this->bottomColor);
@@ -1029,7 +1029,7 @@ void TextEngine::render()
         ghidra::str::ctor
                   ((std::string *)&uStack_34,
                    (std::string *)(iVar5 + ((uVar1 - uVar8) + -1) * 0x18));
-        (this->textField)->setText(*(std::string *)(&uStack_34), false, false);
+        (this->textField)->setText(false, false, *(std::string *)(&uStack_34));
       }
       uVar8 = uVar8 + 1;
     } while ((int)uVar8 < iVar6);
@@ -1845,7 +1845,7 @@ void TextEngine::setBottomText(std::string hg_pdb_p0, Color3B hg_pdb_p1)
   uint in_stack_00000014;
   uint in_stack_00000018;
   undefined2 uStack0000001c;
-  TextEngine TStack0000001e;
+  undefined1 TStack0000001e;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;

@@ -88,7 +88,7 @@ void UI_SensorWaveform::render()
     if (cVar3 != '\0') {
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
       // [seh] local_8 = 0;
-      pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
+      pSVar5 = cocos2d::ui::Scale9Sprite::create(*pbVar4);
       // [seh] local_8 = 0xffffffff;
       this->background = pSVar5;
       if (0xf < local_18) {
@@ -196,7 +196,7 @@ void UI_SensorWaveform::renderDigital()
   int iVar11;
   int iVar12;
   uchar uVar13;
-  std::string bVar14;
+  char bVar14;
   uchar uVar15;
   Color3B local_229 [3];
   Color3B local_226 [3];
@@ -374,27 +374,27 @@ LAB_00589584:
           if (local_1e8 < local_1f8 / 2) {
             if (local_1e8 < local_1f4) {
               uVar15 = '%';
-              bVar14 = (std::string)0x78;
+              bVar14 = (char)0x78;
               uVar13 = '\x19';
               this_00 = (Color3B *)((int)&local_1fc + 1);
             }
             else {
               uVar15 = '9';
-              bVar14 = (std::string)0xa2;
+              bVar14 = (char)0xa2;
               uVar13 = '\x1d';
               this_00 = local_229;
             }
           }
           else {
             uVar15 = 'Z';
-            bVar14 = (std::string)0xd7;
+            bVar14 = (char)0xd7;
             uVar13 = '\x1c';
             this_00 = local_226;
           }
         }
         else {
           uVar15 = 0x80;
-          bVar14 = (std::string)0xff;
+          bVar14 = (char)0xff;
           uVar13 = '\0';
           this_00 = local_223;
         }
@@ -404,14 +404,14 @@ LAB_00589921:
       else {
         if (local_1f0 <= local_1e8) {
           uVar15 = 0xff;
-          bVar14 = (std::string)0xff;
+          bVar14 = (char)0xff;
           uVar13 = 0xff;
           this_00 = local_217;
           goto LAB_00589921;
         }
         if (local_1f8 / 2 <= local_1e8) {
           uVar15 = 0xc0;
-          bVar14 = (std::string)0xc0;
+          bVar14 = (char)0xc0;
           uVar13 = 0xc0;
           this_00 = local_21a;
           goto LAB_00589921;
@@ -419,13 +419,13 @@ LAB_00589921:
         iVar11 = *(int *)pSVar7;
         if (local_1e8 < local_1f4) {
           uVar15 = '@';
-          bVar14 = (std::string)0x40;
+          bVar14 = (char)0x40;
           uVar13 = '@';
           this_00 = local_220;
         }
         else {
           uVar15 = 0x80;
-          bVar14 = (std::string)0x80;
+          bVar14 = (char)0x80;
           uVar13 = 0x80;
           this_00 = local_21d;
         }

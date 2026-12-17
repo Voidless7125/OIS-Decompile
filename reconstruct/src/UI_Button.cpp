@@ -8,8 +8,8 @@
 void UI_Button::setValue(double param_1)
 
 {
-  if ((UI_Button)(param_1 != 0.0) != this->value) {
-    this->value = (UI_Button)(param_1 != 0.0);
+  if ((undefined1)(param_1 != 0.0) != this->value) {
+    this->value = (undefined1)(param_1 != 0.0);
     (**(code **)(*(int *)this + 0x294))();
   }
   return;
@@ -409,7 +409,7 @@ bool UI_Button::keyUp(KeyCode param_1)
   PresentationInterface *pPVar1;
   UI_Button *pUVar2;
   PresentationInterface *this_00;
-  UI_Button UVar3;
+  undefined1 UVar3;
   uint unaff_ESI;
   double in_stack_ffffff84;
   double in_stack_ffffff8c;
@@ -419,8 +419,8 @@ bool UI_Button::keyUp(KeyCode param_1)
      (this->shortcutChar != (byte)0x0)) {
     local_44[0] = param_1;
     pPVar1 = ghidra::any_singleton();
-    if (local_44[0] - 0x7c < 0x1a) {
-      UVar3 = (UI_Button)((char)local_44[0] + -0x1b);
+    if ((int)local_44[0] - 0x7c < 0x1a) {
+      UVar3 = (undefined1)((char)local_44[0] + -0x1b);
     }
     else {
       this_00 = (PresentationInterface *)((char *)pPVar1 + 0x2f0);
@@ -428,7 +428,7 @@ bool UI_Button::keyUp(KeyCode param_1)
         this_00 = (PresentationInterface *)((char *)pPVar1 + 0x2e8);
       }
       pUVar2 = (UI_Button *)ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)this_00,local_44);
-      UVar3 = *pUVar2;
+      UVar3 = *(undefined1 *)pUVar2;
     }
     if (this->shortcutChar == UVar3) {
       if ((*(int *)((char *)this + 0x3b4) != 0) && (this->greyed == (byte)0x0)) {

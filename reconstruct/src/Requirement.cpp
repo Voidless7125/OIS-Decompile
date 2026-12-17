@@ -249,8 +249,8 @@ LAB_004a1df6:
   }
   if (iVar15 != 0) {
     do {
-      iVar8 = tolower((int)(char)pbVar16[iVar21]);
-      pbVar9[iVar21] = SUB41(iVar8,0);
+      iVar8 = tolower((int)((char *)pbVar16)[iVar21]);
+      ((char *)pbVar9)[iVar21] = SUB41(iVar8,0);
       iVar21 = iVar21 + 1;
     } while (iVar21 != iVar15);
   }
@@ -281,8 +281,8 @@ LAB_004a1df6:
     }
     if (iVar15 != 0) {
       do {
-        iVar8 = toupper((int)(char)pbVar13[iVar21]);
-        local_80[iVar21] = SUB41(iVar8,0);
+        iVar8 = toupper((int)((char *)pbVar13)[iVar21]);
+        ((char *)local_80)[iVar21] = SUB41(iVar8,0);
         iVar21 = iVar21 + 1;
       } while (iVar21 != iVar15);
     }
@@ -668,7 +668,7 @@ switchD_004a265a_default:
               pvVar5 = local_5c[0];
               iVar9 = 0;
               do {
-                pcVar4 = (&PTR_s_NONE_005e0828)[iVar9];
+                pcVar4 = ((char **)&PTR_s_NONE_005e0828)[iVar9];
                 pcVar14 = pcVar4;
                 do {
                   cVar1 = *pcVar14;
