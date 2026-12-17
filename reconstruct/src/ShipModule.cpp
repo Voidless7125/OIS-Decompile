@@ -540,58 +540,58 @@ void ShipModule::disconnect(Ship * param_1)
   // [seh] ExceptionList = &local_10;
   switch(*(undefined4 *)(*(int *)((char *)this + 8) + 4)) {
   case 3:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x28) = 0;
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 0x28) = 0;
     break;
   case 4:
-    **(undefined4 **)(param_1 + 0x40) = 0;
+    **(undefined4 **)((char *)param_1 + 0x40) = 0;
     break;
   case 5:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 8) = 0;
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 8) = 0;
     break;
   case 7:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x24) = 0;
-    if (*(int *)(param_1 + 0xd4) == 1) {
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 0x24) = 0;
+    if (*(int *)((char *)param_1 + 0xd4) == 1) {
       (param_1)->cancelAutopilot();
     }
     break;
   case 8:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x20) = 0;
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 0x20) = 0;
     break;
   case 9:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x18) = 0;
-    if (*(int *)(param_1 + 0xd4) == 1) {
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 0x18) = 0;
+    if (*(int *)((char *)param_1 + 0xd4) == 1) {
       (param_1)->cancelAutopilot();
     }
     break;
   case 10:
-    if (-1.0 < *(float *)(param_1 + 0x58)) {
+    if (-1.0 < *(float *)((char *)param_1 + 0x58)) {
       debugPrint("GAME","Jump drive lost power - discharging.");
       (param_1)->dischargeJumpDrive();
     }
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x14) = 0;
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 0x14) = 0;
     break;
   case 0xb:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x10) = 0;
-    if (*(int *)(param_1 + 0xd4) == 1) {
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 0x10) = 0;
+    if (*(int *)((char *)param_1 + 0xd4) == 1) {
       (param_1)->cancelAutopilot();
     }
     break;
   case 0xc:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0xc) = 0;
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 0xc) = 0;
     break;
   case 0xe:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x1c) = 0;
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 0x1c) = 0;
     break;
   case 0xf:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 4) = 0;
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 4) = 0;
     break;
   case 0x10:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x30) = 0;
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 0x30) = 0;
     break;
   case 0x11:
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x2c) = 0;
+    *(undefined4 *)(*(int *)((char *)param_1 + 0x40) + 0x2c) = 0;
   }
-  if ((*(int *)(*(int *)((char *)this + 8) + 4) == 10) && (*(float *)(param_1 + 0x58) != -1.0)) {
+  if ((*(int *)(*(int *)((char *)this + 8) + 4) == 10) && (*(float *)((char *)param_1 + 0x58) != -1.0)) {
     uStack_34 = 0x4aea5b;
     ShipInterface::doJmpDischargeJumpDrive(param_1,1,0,0);
   }
@@ -641,40 +641,40 @@ void ShipModule::connect(Ship * param_1)
   ppvVar2 = &local_10;
   switch(*(undefined4 *)(*(int *)((char *)this + 8) + 4)) {
   case 3:
-    local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x28);
+    local_20 = *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0x28);
     if ((local_20 != (ShipModule *)0x0) && (local_20 != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x28) = this;
+    *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0x28) = this;
     ppvVar2 = &ExceptionList;
     break;
   case 4:
-    local_20 = (ShipModule *)**(int **)(param_1 + 0x40);
+    local_20 = (ShipModule *)**(int **)((char *)param_1 + 0x40);
     if ((local_20 != (ShipModule *)0x0) && (local_20 != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    **(int **)(param_1 + 0x40) = (int)this;
+    **(int **)((char *)param_1 + 0x40) = (int)this;
     ppvVar2 = &ExceptionList;
     break;
   case 5:
-    local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 8);
+    local_20 = *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 8);
     if ((local_20 != (ShipModule *)0x0) && (local_20 != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(*(int *)(param_1 + 0x40) + 8) = this;
+    *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 8) = this;
     ppvVar2 = &ExceptionList;
     break;
   case 7:
-    local_20 = *(ShipModule **)(param_1 + 0x40);
-    if ((*(ShipModule **)(local_20 + 0x24) != (ShipModule *)0x0) &&
-       (*(ShipModule **)(local_20 + 0x24) != this)) {
+    local_20 = *(ShipModule **)((char *)param_1 + 0x40);
+    if ((*(ShipModule **)((char *)local_20 + 0x24) != (ShipModule *)0x0) &&
+       (*(ShipModule **)((char *)local_20 + 0x24) != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(local_20 + 0x24) = this;
+    *(ShipModule **)((char *)local_20 + 0x24) = this;
     ppvVar2 = &ExceptionList;
     if ((*(int *)((char *)pGVar1 + 0xcc) == 0) || (*(int *)(*(int *)((char *)pGVar1 + 0xcc) + 0x70) != 1)) break;
     local_24 = 0;
@@ -684,13 +684,13 @@ void ShipModule::connect(Ship * param_1)
     // [seh] local_8 = 1;
     goto LAB_004aee10;
   case 8:
-    local_20 = *(ShipModule **)(param_1 + 0x40);
-    if ((*(ShipModule **)(local_20 + 0x20) != (ShipModule *)0x0) &&
-       (*(ShipModule **)(local_20 + 0x20) != this)) {
+    local_20 = *(ShipModule **)((char *)param_1 + 0x40);
+    if ((*(ShipModule **)((char *)local_20 + 0x20) != (ShipModule *)0x0) &&
+       (*(ShipModule **)((char *)local_20 + 0x20) != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(local_20 + 0x20) = this;
+    *(ShipModule **)((char *)local_20 + 0x20) = this;
     ppvVar2 = &ExceptionList;
     if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
@@ -700,22 +700,22 @@ void ShipModule::connect(Ship * param_1)
     // [seh] local_8 = 2;
     goto LAB_004aee10;
   case 9:
-    local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x18);
+    local_20 = *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0x18);
     if ((local_20 != (ShipModule *)0x0) && (local_20 != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x18) = this;
+    *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0x18) = this;
     ppvVar2 = &ExceptionList;
     break;
   case 10:
-    local_20 = *(ShipModule **)(param_1 + 0x40);
-    if ((*(ShipModule **)(local_20 + 0x14) != (ShipModule *)0x0) &&
-       (*(ShipModule **)(local_20 + 0x14) != this)) {
+    local_20 = *(ShipModule **)((char *)param_1 + 0x40);
+    if ((*(ShipModule **)((char *)local_20 + 0x14) != (ShipModule *)0x0) &&
+       (*(ShipModule **)((char *)local_20 + 0x14) != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(local_20 + 0x14) = this;
+    *(ShipModule **)((char *)local_20 + 0x14) = this;
     ppvVar2 = &ExceptionList;
     if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
@@ -725,49 +725,49 @@ void ShipModule::connect(Ship * param_1)
     // [seh] local_8 = 0;
     goto LAB_004aee10;
   case 0xb:
-    local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x10);
+    local_20 = *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0x10);
     if ((local_20 != (ShipModule *)0x0) && (local_20 != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x10) = this;
+    *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0x10) = this;
     ppvVar2 = &ExceptionList;
     break;
   case 0xc:
-    local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0xc);
+    local_20 = *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0xc);
     if ((local_20 != (ShipModule *)0x0) && (local_20 != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(*(int *)(param_1 + 0x40) + 0xc) = this;
+    *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0xc) = this;
     ppvVar2 = &ExceptionList;
     break;
   case 0xe:
-    local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x1c);
+    local_20 = *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0x1c);
     if ((local_20 != (ShipModule *)0x0) && (local_20 != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x1c) = this;
+    *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0x1c) = this;
     ppvVar2 = &ExceptionList;
     break;
   case 0xf:
-    local_20 = *(ShipModule **)(*(int *)(param_1 + 0x40) + 4);
+    local_20 = *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 4);
     if ((local_20 != (ShipModule *)0x0) && (local_20 != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(*(int *)(param_1 + 0x40) + 4) = this;
+    *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 4) = this;
     ppvVar2 = &ExceptionList;
     break;
   case 0x10:
-    local_20 = *(ShipModule **)(param_1 + 0x40);
-    if ((*(ShipModule **)(local_20 + 0x30) != (ShipModule *)0x0) &&
-       (*(ShipModule **)(local_20 + 0x30) != this)) {
+    local_20 = *(ShipModule **)((char *)param_1 + 0x40);
+    if ((*(ShipModule **)((char *)local_20 + 0x30) != (ShipModule *)0x0) &&
+       (*(ShipModule **)((char *)local_20 + 0x30) != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(local_20 + 0x30) = this;
+    *(ShipModule **)((char *)local_20 + 0x30) = this;
     ppvVar2 = &ExceptionList;
     if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
@@ -777,13 +777,13 @@ void ShipModule::connect(Ship * param_1)
     // [seh] local_8 = 3;
     goto LAB_004aee10;
   case 0x11:
-    local_20 = *(ShipModule **)(param_1 + 0x40);
-    if ((*(ShipModule **)(local_20 + 0x2c) != (ShipModule *)0x0) &&
-       (*(ShipModule **)(local_20 + 0x2c) != this)) {
+    local_20 = *(ShipModule **)((char *)param_1 + 0x40);
+    if ((*(ShipModule **)((char *)local_20 + 0x2c) != (ShipModule *)0x0) &&
+       (*(ShipModule **)((char *)local_20 + 0x2c) != this)) {
       return;
     }
     // [seh] ExceptionList = &local_10;
-    *(ShipModule **)(local_20 + 0x2c) = this;
+    *(ShipModule **)((char *)local_20 + 0x2c) = this;
     ppvVar2 = &ExceptionList;
     if (((byte *)param_1)[0x234] == (byte)0x0) break;
     local_24 = 0;
@@ -1173,7 +1173,7 @@ LAB_004af5c3:
   }
   if ((*(int *)(*(int *)((char *)this_ + 8) + 4) == 8) &&
      (cVar5 = (**(code **)(*(int *)this_ + 0x10))(), cVar5 != '\0')) {
-    pSVar24 = this_ + 0x3c;
+    pSVar24 = (ShipModule *)((char *)this_ + 0x3c);
     iVar9 = 8;
     do {
       iVar18 = *(int *)pSVar24;
@@ -1187,7 +1187,7 @@ LAB_004af5c3:
           *(int *)(iVar18 + 0x3b8) = (int)*(float *)((char *)pSVar13 + 0x128);
         }
       }
-      pSVar24 = pSVar24 + 4;
+      pSVar24 = (ShipModule *)((char *)pSVar24 + 4);
       iVar9 = iVar9 + -1;
       this_ = local_44;
       param_1 = (float)local_4c;
@@ -1204,8 +1204,8 @@ LAB_004af5c3:
     if (local_40 != (Ship *)0x0) {
       local_18 = (undefined1 *)(float)*(double *)((int)param_1 + 0x30);
       local_20 = CONCAT44((float)*(double *)((int)param_1 + 0x28),(undefined4)local_20);
-      local_48 = (float)*(double *)(local_40 + 0x28);
-      local_44 = (ShipModule *)(float)*(double *)(local_40 + 0x30);
+      local_48 = (float)*(double *)((char *)local_40 + 0x28);
+      local_44 = (ShipModule *)(float)*(double *)((char *)local_40 + 0x30);
       // [seh] local_8 = 5;
       fastDistance(pVVar7,unaff_EDI);
       // [seh] local_8 = 0xffffffff;
@@ -1414,7 +1414,7 @@ LAB_004af5c3:
         Analytics::logEvent(*(std::string *)(&stack0xffffff78), *(std::string *)(aSStack_a0), *(std::string *)(abStack_b8), 0.0f);
         debugPrint("DETAIL","Transfered %dx goodID %d from moored object to ship");
         local_4c = *(Ship **)((int)param_1 + 0x174);
-        pbVar17 = (std::string *)(local_4c + 0x98);
+        pbVar17 = (std::string *)((char *)local_4c + 0x98);
         bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pVVar7,(uint)unaff_EDI);
         pSVar26 = (SyntheticObject *)local_4c;
         if (!bVar6) {
