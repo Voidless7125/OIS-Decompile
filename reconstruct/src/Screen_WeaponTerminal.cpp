@@ -460,7 +460,7 @@ void Screen_WeaponTerminal::renderWelcomeMessage()
   std::string local_30 [8];
   undefined4 uStack_28;
   
-  iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x178);
+  iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x178);
   if ((iVar1 != 0) && (*(int *)(*(int *)(iVar1 + 0x254) + 0x158) == 1)) {
     uStack_28 = 0x553f4a;
     ((TextEngine *)this)->addLinef((*(char **)&this->textEngine));
@@ -698,7 +698,7 @@ void Screen_WeaponTerminal::cmd_Inventory()
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   local_3c = local_3c & 0xffffff00;
-  if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20) == 0) {
+  if (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20) == 0) {
     ghidra::str::assign((std::string *)&local_3c,"`@ ** ERROR: No weapons module",0x1e);
     (this->textEngine)->addLine(*(std::string *)(&local_3c));
   }
@@ -708,7 +708,7 @@ void Screen_WeaponTerminal::cmd_Inventory()
     iVar1 = 0;
     iVar2 = 0x3c;
     do {
-      this_00 = *(TextEngine **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20);
+      this_00 = *(TextEngine **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20);
       if ((float)iVar1 < *(float *)(*(int *)((char *)this_00 + 8) + 0x104)) {
         if (*(int *)((char *)this_00 + iVar2) == 0) {
           (this_00)->addLinef((*(char **)&this->textEngine));
@@ -720,10 +720,10 @@ void Screen_WeaponTerminal::cmd_Inventory()
       iVar2 = iVar2 + 4;
       iVar1 = iVar1 + 1;
     } while (iVar2 < 0x5c);
-    if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 8) != 0) {
+    if (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 8) != 0) {
       (this->textEngine)->addBlankLine();
       local_3c = 0x5544c0;
-      (*(TextEngine **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 8))->addLinef(
+      (*(TextEngine **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 8))->addLinef(
                  (*(char **)&this->textEngine));
     }
   }
@@ -780,13 +780,13 @@ void Screen_WeaponTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_
     ghidra::lib::transform___x28_x29();
     bVar4 = ghidra::lib::_Traits_equal___x28_x29("cm",2,pcVar5,unaff_EDI);
     if (bVar4) {
-      if (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < 0x32) {
+      if (*(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < 0x32) {
 LAB_005545fd:
         uVar11 = 0x1d;
         pcVar5 = "`$ ** Not enough money to buy";
       }
       else {
-        iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 8);
+        iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 8);
         if (iVar2 == 0) {
           uVar11 = 0x14;
           pcVar5 = "`$ ** No CM launcher";
@@ -796,7 +796,7 @@ LAB_005545fd:
             *(int *)(iVar2 + 0x68) = *(int *)(iVar2 + 0x68) + 1;
             local_40[0] = (std::string)0x0;
             ghidra::str::assign(local_40,"CM",2);
-            (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_40));
+            (*(BankAccount **)((char *)g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_40));
             (this_00)->addLinef((*(char **)&this->textEngine));
             goto LAB_005546a4;
           }
@@ -834,9 +834,9 @@ LAB_005546a4:
         pcVar5 = "`$ ** Unknown weapon";
       }
       else {
-        if (*(int *)(*(int *)(g_gameData + 0x124) + 0x1c) < *(int *)(_param_1 + 0x1a0))
+        if (*(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c) < *(int *)(_param_1 + 0x1a0))
         goto LAB_005545fd;
-        iVar2 = *(int *)(*(int *)(*(Ship **)(g_gameData + 0xd0) + 0x40) + 0x20);
+        iVar2 = *(int *)(*(int *)(*(Ship **)((char *)g_gameData + 0xd0) + 0x40) + 0x20);
         if (iVar2 == 0) {
           uVar11 = 0x16;
           pcVar5 = "`$ ** No weapon system";
@@ -846,9 +846,9 @@ LAB_005546a4:
           piVar6 = (int *)(iVar2 + 0x3c);
           do {
             if (((float)iVar7 < *(float *)(*(int *)(iVar2 + 8) + 0x104)) && (*piVar6 == 0)) {
-              (*(Ship **)(g_gameData + 0xd0))->addWeapon(_param_1, -1);
+              (*(Ship **)((char *)g_gameData + 0xd0))->addWeapon(_param_1, -1);
               ghidra::str::ctor(local_40,(std::string *)_param_1);
-              (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_40));
+              (*(BankAccount **)((char *)g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(local_40));
               uStack_3c = 0x55483a;
               (this_01)->addLinef((*(char **)&this->textEngine));
               goto LAB_005547d7;
