@@ -3051,7 +3051,7 @@ LAB_0043405c:
   strUsingArgs((char *)local_2fc,"Request Docking Permission (`$%dc`7)",
                *(undefined4 *)((char *)param_2 + 0x3dc));
   local_14._0_1_ = 0;
-  new ((void *)((PrivateCommOption *)&local_1e0)) PrivateCommOption(2, 1);
+  new ((void *)((PrivateCommOption *)&local_1e0)) PrivateCommOption(2, 1, (void *)local_2fc);
   local_14 = CONCAT31(local_14._1_3_,4);
   local_2e4[0] = (std::string)0x0;
   uStack_2f0 = 0x43424d;
@@ -3093,7 +3093,7 @@ LAB_0043405c:
   local_2fc[0] = (std::string)0x0;
   ghidra::str::assign(local_2fc,"View Current Goods for Sale",0x1b);
   local_14._0_1_ = 4;
-  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 3);
+  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 3, (void *)local_2fc);
   local_14 = CONCAT31(local_14._1_3_,6);
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3112,7 +3112,7 @@ LAB_0043405c:
   local_2fc[0] = (std::string)0x0;
   ghidra::str::assign(local_2fc,"View Current Buy Prices",0x17);
   local_14._0_1_ = 4;
-  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 4);
+  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 4, (void *)local_2fc);
   local_14 = CONCAT31(local_14._1_3_,8);
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3131,7 +3131,7 @@ LAB_0043405c:
   local_2fc[0] = (std::string)0x0;
   ghidra::str::assign(local_2fc,"View Current Contracts",0x16);
   local_14._0_1_ = 4;
-  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 5);
+  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 5, (void *)local_2fc);
   local_14 = CONCAT31(local_14._1_3_,10);
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3150,7 +3150,7 @@ LAB_0043405c:
   local_2fc[0] = (std::string)0x0;
   ghidra::str::assign(local_2fc,"View Current Passengers",0x17);
   local_14._0_1_ = 4;
-  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 6);
+  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 6, (void *)local_2fc);
   local_14 = CONCAT31(local_14._1_3_,0xc);
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3169,7 +3169,7 @@ LAB_0043405c:
   local_2fc[0] = (std::string)0x0;
   ghidra::str::assign(local_2fc,"Disconnect",10);
   local_14._0_1_ = 4;
-  new ((void *)(local_288)) PrivateCommOption(1, 6);
+  new ((void *)(local_288)) PrivateCommOption(1, 6, (void *)local_2fc);
   local_14 = CONCAT31(local_14._1_3_,0xe);
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,local_288);
@@ -3238,7 +3238,7 @@ LAB_0043405c:
   local_2fc[0] = (std::string)0x0;
   ghidra::str::assign(local_2fc,"back",4);
   local_14._0_1_ = 0xe;
-  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0);
+  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0, (void *)local_2fc);
   local_14 = CONCAT31(local_14._1_3_,0x12);
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3306,7 +3306,7 @@ LAB_0043405c:
   local_2fc[0] = (std::string)0x0;
   ghidra::str::assign(local_2fc,"back",4);
   local_14._0_1_ = 0xe;
-  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0);
+  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0, (void *)local_2fc);
   local_14 = CONCAT31(local_14._1_3_,0x16);
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3384,7 +3384,7 @@ LAB_00434a57:
   local_2fc[0] = (std::string)0x0;
   ghidra::str::assign(local_2fc,"back",4);
   local_14._0_1_ = 0xe;
-  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0);
+  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0, (void *)local_2fc);
   local_14 = CONCAT31(local_14._1_3_,0x1b);
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3428,7 +3428,7 @@ LAB_00434a57:
     local_2fc[0] = (std::string)0x0;
     ghidra::str::assign(local_2fc,"back",4);
     local_14._0_1_ = 0xe;
-    pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0);
+    pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0, (void *)local_2fc);
     local_14 = CONCAT31(local_14._1_3_,0x1f);
     if (local_28 == local_2c) {
       ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3507,7 +3507,7 @@ LAB_00434a57:
           local_2fc[0] = (std::string)0x0;
           ghidra::str::assign(local_2fc,"next",4);
           local_14._0_1_ = 0x24;
-          pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, local_2ac);
+          pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, local_2ac, (void *)local_2fc);
           local_14 = CONCAT31(local_14._1_3_,0x26);
           if (local_28 == local_2c) {
             ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3579,7 +3579,7 @@ LAB_00434a57:
       local_2fc[0] = (std::string)0x0;
       ghidra::str::assign(local_2fc,"done",4);
       local_14._0_1_ = 0x23;
-      pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0);
+      pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0, (void *)local_2fc);
       local_14 = CONCAT31(local_14._1_3_,0x2a);
       if (local_28 == local_2c) {
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3697,7 +3697,7 @@ LAB_004351a9:
   local_2fc[0] = (std::string)0x0;
   ghidra::str::assign(local_2fc,"back",4);
   local_14._0_1_ = 0xe;
-  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0);
+  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0, (void *)local_2fc);
   local_14 = CONCAT31(local_14._1_3_,0x2f);
   if (local_28 == local_2c) {
     ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pPStack_30,local_2c,pPVar8);
@@ -3789,7 +3789,7 @@ LAB_0043542e:
   local_14._0_1_ = 0x33;
   ghidra::str::ctor(local_2fc,"back");
   local_14._0_1_ = 0xe;
-  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0);
+  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0, (void *)local_2fc);
   local_14._0_1_ = 0x34;
   ghidra::lib::vector__push_back((ghidra::vector *)&pPStack_30,pPVar8);
   local_14._0_1_ = 0xe;
@@ -3806,7 +3806,7 @@ LAB_0043542e:
   local_14._0_1_ = 0x35;
   ghidra::str::ctor(local_2fc,"back");
   local_14._0_1_ = 0xe;
-  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0);
+  pPVar8 = (PrivateCommOption *)new ((void *)(local_138)) PrivateCommOption(0, 0, (void *)local_2fc);
   local_14._0_1_ = 0x36;
   ghidra::lib::vector__push_back((ghidra::vector *)&pPStack_30,pPVar8);
   local_14 = CONCAT31(local_14._1_3_,0xe);
@@ -3907,7 +3907,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     ghidra::str::assign
               ((std::string *)&stack0xffffff84,"I have detected a vessel engaging in piracy.",
                0x2c);
-    pAVar4 = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(0, 0);
+    pAVar4 = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(0, 0, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     local_3c = pAVar4;
     local_34 = (std::string *)pAVar4;
@@ -3934,7 +3934,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     ghidra::str::assign
               ((std::string *)&stack0xffffff84,
                "I have sensor evidence of a merchant smuggling illegal goods.",0x3d);
-    local_40 = (Requirement *)new ((void *)(pCVar6)) ConversationOption(1, 0);
+    local_40 = (Requirement *)new ((void *)(pCVar6)) ConversationOption(1, 0, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     local_3c = (AnimationFrames *)local_40;
     pMVar8 = (MetaGameAction *)operator_new(0x24);
@@ -3983,7 +3983,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     }
     local_38 = pCVar6;
     ghidra::str::assign((std::string *)&stack0xffffff84,pcVar16,uVar9);
-    local_3c = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(2, 0);
+    local_3c = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(2, 0, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     ppAVar11 = *(AnimationFrames ***)(pAVar4 + 100);
     if (*(AnimationFrames ***)(pAVar4 + 0x68) == ppAVar11) {
@@ -4026,7 +4026,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     // [seh] local_8 = 8;
     local_38 = pCVar6;
     ghidra::str::assign((std::string *)&stack0xffffff84,"Quadrant A",10);
-    local_40 = (Requirement *)new ((void *)(pCVar6)) ConversationOption(0, 1);
+    local_40 = (Requirement *)new ((void *)(pCVar6)) ConversationOption(0, 1, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     local_3c = (AnimationFrames *)local_40;
     pMVar8 = (MetaGameAction *)operator_new(0x24);
@@ -4051,7 +4051,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     // [seh] local_8 = 10;
     local_38 = pCVar6;
     ghidra::str::assign((std::string *)&stack0xffffff84,"Quadrant B",10);
-    local_40 = (Requirement *)new ((void *)(pCVar6)) ConversationOption(1, 1);
+    local_40 = (Requirement *)new ((void *)(pCVar6)) ConversationOption(1, 1, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     local_3c = (AnimationFrames *)local_40;
     pMVar8 = (MetaGameAction *)operator_new(0x24);
@@ -4075,7 +4075,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     // [seh] local_8 = 0xc;
     local_38 = pCVar6;
     ghidra::str::assign((std::string *)&stack0xffffff84,"Quadrant C",10);
-    local_40 = (Requirement *)new ((void *)(pCVar6)) ConversationOption(2, 1);
+    local_40 = (Requirement *)new ((void *)(pCVar6)) ConversationOption(2, 1, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     local_3c = (AnimationFrames *)local_40;
     pMVar8 = (MetaGameAction *)operator_new(0x24);
@@ -4099,7 +4099,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     // [seh] local_8 = 0xe;
     local_38 = pCVar6;
     ghidra::str::assign((std::string *)&stack0xffffff84,"Quadrant D",10);
-    local_40 = (Requirement *)new ((void *)(pCVar6)) ConversationOption(3, 1);
+    local_40 = (Requirement *)new ((void *)(pCVar6)) ConversationOption(3, 1, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     local_3c = (AnimationFrames *)local_40;
     pMVar8 = (MetaGameAction *)operator_new(0x24);
@@ -4123,7 +4123,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     // [seh] local_8 = 0x10;
     local_38 = pCVar6;
     ghidra::str::assign((std::string *)&stack0xffffff84,"Never mind. Sorry.",0x12);
-    local_3c = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(4, 1);
+    local_3c = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(4, 1, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     ppAVar11 = *(AnimationFrames ***)(pAVar4 + 100);
     if (*(AnimationFrames ***)(pAVar4 + 0x68) == ppAVar11) {
@@ -4168,14 +4168,14 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     }
     local_38 = pCVar6;
     ghidra::str::assign((std::string *)&stack0xffffff84,pcVar16,uVar9);
-    new ((void *)(pCVar6)) ConversationOption(0, 2);
+    new ((void *)(pCVar6)) ConversationOption(0, 2, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     pCVar6 = (ConversationOption *)operator_new(0x70);
     // [seh] local_8 = 0x13;
     local_38 = pCVar6;
     ghidra::str::assign
               ((std::string *)&stack0xffffff84,"Just doing my civic duty, sir!",0x1e);
-    local_3c = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(1, 2);
+    local_3c = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(1, 2, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     ppAVar11 = *(AnimationFrames ***)(pAVar4 + 100);
     if (*(AnimationFrames ***)(pAVar4 + 0x68) == ppAVar11) {
@@ -4205,7 +4205,7 @@ void PrivateCommsManager::generateShipComms(Ship * param_1)
     // [seh] local_8 = 0x14;
     local_38 = pCVar6;
     ghidra::str::assign((std::string *)&stack0xffffff84,"Thank you.",10);
-    local_3c = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(0, 3);
+    local_3c = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(0, 3, (void *)&stack0xffffff84);
     // [seh] local_8 = 0xffffffff;
     ppAVar11 = *(AnimationFrames ***)(pAVar4 + 100);
     if (*(AnimationFrames ***)(pAVar4 + 0x68) == ppAVar11) {
@@ -4322,7 +4322,7 @@ switchD_00436183_default:
   local_38 = pCVar6;
   ghidra::str::assign
             ((std::string *)&stack0xffffff84,"Drop your cargo or be fired upon.",0x21);
-  pAVar4 = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(0, 0);
+  pAVar4 = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(0, 0, (void *)&stack0xffffff84);
   // [seh] local_8 = 0xffffffff;
   local_4c = pAVar4;
   local_44 = pAVar4;
@@ -4371,7 +4371,7 @@ switchD_00436183_default:
   }
   local_38 = pCVar6;
   ghidra::str::assign((std::string *)&stack0xffffff84,pcVar16,uVar9);
-  local_44 = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(2, 0);
+  local_44 = (AnimationFrames *)new ((void *)(pCVar6)) ConversationOption(2, 0, (void *)&stack0xffffff84);
   // [seh] local_8 = 0xffffffff;
   ppAVar11 = *(AnimationFrames ***)(pAVar4 + 100);
   if (*(AnimationFrames ***)(pAVar4 + 0x68) == ppAVar11) {
