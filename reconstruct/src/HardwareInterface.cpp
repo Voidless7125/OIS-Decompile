@@ -274,7 +274,7 @@ void HardwareInterface::runSyncLogic(float param_1)
           }
           uVar11 = 0;
           iVar8 = atoi((char *)pbVar7);
-          local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(iVar8, uVar11);
+          local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(*(std::string *)(&uStack_124), iVar8, uVar11);
           // [seh] local_8 = CONCAT31(local_8._1_3_,1);
           ppAVar2 = (*(AnimationFrames ***)((char *)&this->dataRequests + 0x4));
           if ((*(AnimationFrames ***)((char *)&this->dataRequests + 0x8)) == ppAVar2) {
@@ -410,7 +410,7 @@ LAB_00416c50:
               }
               uVar11 = 1;
               iVar8 = atoi((char *)pbVar7);
-              local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(iVar8, uVar11);
+              local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(*(std::string *)(&uStack_124), iVar8, uVar11);
               // [seh] local_8 = CONCAT31(local_8._1_3_,1);
               ppAVar2 = (*(AnimationFrames ***)((char *)&this->dataRequests + 0x4));
               if ((*(AnimationFrames ***)((char *)&this->dataRequests + 0x8)) == ppAVar2) {
@@ -448,7 +448,7 @@ LAB_00416c50:
               }
               uVar11 = 2;
               iVar8 = atoi((char *)pbVar7);
-              local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(iVar8, uVar11);
+              local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(*(std::string *)(&uStack_124), iVar8, uVar11);
               // [seh] local_8 = CONCAT31(local_8._1_3_,1);
               ppAVar2 = (*(AnimationFrames ***)((char *)&this->dataRequests + 0x4));
               if ((*(AnimationFrames ***)((char *)&this->dataRequests + 0x8)) == ppAVar2) {

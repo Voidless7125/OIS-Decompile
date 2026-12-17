@@ -15,7 +15,9 @@
 
 class DataRequest {
 public:
-    DataRequest(undefined4 param_2, int param_3, void * param_4);
+    // PDB: ??0DataRequest@@QAE@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HW4RequestType@ERequestType@@@Z
+    //    = DataRequest(std::string by value, int identifier, enum ERequestType::RequestType); int for the enum
+    DataRequest(std::string param_1, int param_2, int param_3);
     DataRequest() {}
 
     int requestType;                           // +0x000  request kind: 0 = ship check (boolean) function from ShipData::getCheckFunction, 1/2 = numerical data from ShipNumericalData::getDataFunction (ctor stores param_3 at *this and branches; HardwareInterface.c:648, :666, :685 dispatch on *piVar2)  [DataRequest.c:33, :42-95; HardwareInterface.c:648-685]
