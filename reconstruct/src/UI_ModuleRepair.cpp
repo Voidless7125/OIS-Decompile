@@ -23,88 +23,88 @@ UI_ModuleRepair::UI_ModuleRepair(ScreenInterface * param_1, Widget * param_2, bo
   // [seh] ExceptionList = &local_10;
   new ((void *)((ScreenElement *)this)) ScreenElement(param_1, param_2, param_3);
   // [vtable] *(undefined ***)this = vftable;
-  *(undefined4 *)((char *)this + 0x428) = 0;
-  *(undefined4 *)((char *)this + 0x42c) = 0xffffffff;
-  ((char *)this)[0x430] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x438) = 0xffffffff;
-  *(undefined2 *)((char *)this + 0x4dc) = 1;
-  *(undefined1 **)((char *)this + 0x4e0) = &DAT_bf800000;
-  *(undefined4 *)((char *)this + 0x4e4) = 0;
-  *(undefined2 *)((char *)this + 0x518) = 0x100;
-  *(undefined1 **)((char *)this + 0x51c) = &DAT_bf800000;
-  *(undefined4 *)((char *)this + 0x520) = 0;
-  *(undefined4 *)((char *)this + 0x524) = 0;
-  *(undefined4 *)((char *)this + 0x528) = 0;
-  *(undefined4 *)((char *)this + 0x52c) = 0;
-  *(undefined4 *)((char *)this + 0x530) = 0;
-  *(undefined4 *)((char *)this + 0x534) = 0;
-  *(undefined4 *)((char *)this + 0x538) = 0;
-  *(undefined4 *)((char *)this + 0x53c) = 0;
-  *(undefined4 *)((char *)this + 0x540) = 0;
-  *(undefined4 *)((char *)this + 0x544) = 0;
-  *(undefined4 *)((char *)this + 0x548) = 0;
-  *(undefined4 *)((char *)this + 0x54c) = 0;
-  *(undefined4 *)((char *)this + 0x550) = 0;
-  *(undefined4 *)((char *)this + 0x554) = 0;
-  *(undefined4 *)((char *)this + 0x558) = 0;
-  *(undefined4 *)((char *)this + 0x55c) = 0;
+  (*(undefined4 *)&this->currentModule) = 0;
+  this->moduleVersion = 0xffffffff;
+  this->moduleState = (byte)0x0;
+  this->moduleActiveState = 0xffffffff;
+  (*(undefined2 *)&this->moduleAlive) = 1;
+  (*(undefined1 **)&this->coverAnimTimer) = &DAT_bf800000;
+  (*(undefined4 *)&this->screwStepAccum) = 0;
+  (*(undefined2 *)&this->screwButtonOn) = 0x100;
+  (*(undefined1 **)&this->screwButtonTimer) = &DAT_bf800000;
+  (*(undefined4 *)&this->moduleBackgroundSprite) = 0;
+  (*(undefined4 *)&this->field_0x524) = 0;
+  (*(undefined4 *)&this->coverSprite) = 0;
+  (*(undefined4 *)&this->shieldButtonSprite) = 0;
+  (*(undefined4 *)&this->componentSpritesBegin) = 0;
+  (*(undefined4 *)&this->componentSpritesEnd) = 0;
+  (*(undefined4 *)&this->componentSpritesCap) = 0;
+  (*(undefined4 *)&this->lineSpritesBegin) = 0;
+  (*(undefined4 *)&this->lineSpritesEnd) = 0;
+  (*(undefined4 *)&this->lineSpritesCap) = 0;
+  (*(undefined4 *)&this->animatedSpritesBegin) = 0;
+  (*(undefined4 *)&this->animatedSpritesEnd) = 0;
+  (*(undefined4 *)&this->animatedSpritesCap) = 0;
+  (*(undefined4 *)&this->selectableRectsBegin) = 0;
+  (*(undefined4 *)&this->selectableRectsEnd) = 0;
+  (*(undefined4 *)&this->selectableRectsCap) = 0;
   // [seh] local_8 = 4;
   ((char *)this)[0x2dc] = (byte)0x1;
   pGVar1 = g_gameData;
   uVar5 = 0;
-  *(undefined4 *)((char *)this + 0x4f8) = 0;
-  *(undefined4 *)((char *)this + 0x4fc) = 0;
-  *(undefined4 *)((char *)this + 0x500) = 0;
-  *(undefined4 *)((char *)this + 0x504) = 0;
-  *(undefined4 *)((char *)this + 0x4e8) = 0xc0000000;
-  *(undefined4 *)((char *)this + 0x4ec) = 0xc0000000;
-  *(undefined4 *)((char *)this + 0x4f0) = 0xc0000000;
-  *(undefined4 *)((char *)this + 0x4f4) = 0xc0000000;
-  *(undefined4 *)((char *)this + 0x431) = 0x1010101;
-  *(undefined4 *)((char *)this + 0x508) = 0;
-  *(undefined4 *)((char *)this + 0x50c) = 0;
-  *(undefined4 *)((char *)this + 0x510) = 0;
-  *(undefined4 *)((char *)this + 0x514) = 0;
-  *(undefined4 *)((char *)this + 0x43c) = 0;
-  *(undefined4 *)((char *)this + 0x440) = 0;
-  *(undefined4 *)((char *)this + 0x444) = 0;
-  *(undefined4 *)((char *)this + 0x448) = 0;
-  *(undefined4 *)((char *)this + 0x44c) = 0;
-  *(undefined4 *)((char *)this + 0x450) = 0;
-  *(undefined4 *)((char *)this + 0x454) = 0;
-  *(undefined4 *)((char *)this + 0x458) = 0;
-  *(undefined4 *)((char *)this + 0x45c) = 0;
-  *(undefined4 *)((char *)this + 0x460) = 0;
-  *(undefined4 *)((char *)this + 0x464) = 0;
-  *(undefined4 *)((char *)this + 0x468) = 0;
-  *(undefined4 *)((char *)this + 0x46c) = 0;
-  *(undefined4 *)((char *)this + 0x470) = 0;
-  *(undefined4 *)((char *)this + 0x474) = 0;
-  *(undefined4 *)((char *)this + 0x478) = 0;
-  *(undefined4 *)((char *)this + 0x47c) = 0;
-  *(undefined4 *)((char *)this + 0x480) = 0;
-  *(undefined4 *)((char *)this + 0x484) = 0;
-  *(undefined4 *)((char *)this + 0x488) = 0;
-  *(undefined4 *)((char *)this + 0x48c) = 0;
-  *(undefined4 *)((char *)this + 0x490) = 0;
-  *(undefined4 *)((char *)this + 0x494) = 0;
-  *(undefined4 *)((char *)this + 0x498) = 0;
-  *(undefined4 *)((char *)this + 0x49c) = 0;
-  *(undefined4 *)((char *)this + 0x4a0) = 0;
-  *(undefined4 *)((char *)this + 0x4a4) = 0;
-  *(undefined4 *)((char *)this + 0x4a8) = 0;
-  *(undefined4 *)((char *)this + 0x4ac) = 0;
-  *(undefined4 *)((char *)this + 0x4b0) = 0;
-  *(undefined4 *)((char *)this + 0x4b4) = 0;
-  *(undefined4 *)((char *)this + 0x4b8) = 0;
-  *(undefined4 *)((char *)this + 0x4bc) = 0;
-  *(undefined4 *)((char *)this + 0x4c0) = 0;
-  *(undefined4 *)((char *)this + 0x4c4) = 0;
-  *(undefined4 *)((char *)this + 0x4c8) = 0;
-  *(undefined4 *)((char *)this + 0x4cc) = 0;
-  *(undefined4 *)((char *)this + 0x4d0) = 0;
-  *(undefined4 *)((char *)this + 0x4d4) = 0;
-  *(undefined4 *)((char *)this + 0x4d8) = 0;
+  this->screwTurnCount[0] = 0;
+  this->screwTurnCount[1] = 0;
+  this->screwTurnCount[2] = 0;
+  this->screwTurnCount[3] = 0;
+  (*(undefined4 *)&this->screwAngle[0]) = 0xc0000000;
+  (*(undefined4 *)&this->screwAngle[1]) = 0xc0000000;
+  (*(undefined4 *)&this->screwAngle[2]) = 0xc0000000;
+  (*(undefined4 *)&this->screwAngle[3]) = 0xc0000000;
+  (*(undefined4 *)&this->screwState[0]) = 0x1010101;
+  (*(undefined4 *)&this->screwSprites[0]) = 0;
+  (*(undefined4 *)&this->screwSprites[1]) = 0;
+  (*(undefined4 *)&this->screwSprites[2]) = 0;
+  (*(undefined4 *)&this->screwSprites[3]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[0]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[1]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[2]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[3]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[4]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[5]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[6]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[7]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[8]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[9]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[10]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[11]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[12]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[13]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[14]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[15]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[16]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[17]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[18]) = 0;
+  (*(undefined4 *)&this->stateSlotsA[19]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[0]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[1]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[2]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[3]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[4]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[5]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[6]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[7]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[8]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[9]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[10]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[11]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[12]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[13]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[14]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[15]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[16]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[17]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[18]) = 0;
+  (*(undefined4 *)&this->stateSlotsB[19]) = 0;
   iVar3 = *(int *)(*(int *)(pGVar1 + 0xd0) + 0x40);
   piVar4 = *(int **)(iVar3 + 0x3c);
   uVar2 = *(int *)(iVar3 + 0x40) - (int)piVar4 >> 2;
@@ -118,18 +118,18 @@ UI_ModuleRepair::UI_ModuleRepair(ScreenInterface * param_1, Widget * param_2, bo
   }
   iVar3 = 0;
 LAB_00571b9a:
-  *(int *)((char *)this + 0x428) = iVar3;
+  (*(int *)&this->currentModule) = iVar3;
   if (iVar3 != 0) {
-    ((char *)this)[0x430] = *(UI_ModuleRepair *)(iVar3 + 99);
-    *(undefined4 *)((char *)this + 0x42c) = 0xffffffff;
+    this->moduleState = *(byte *)(iVar3 + 99);
+    this->moduleVersion = 0xffffffff;
   }
   iVar3 = 0;
   do {
-    if (*(int *)((char *)this + 0x428) == 0) {
-      ((byte *)(this))[iVar3 + 0x431] = 1;
+    if ((*(int *)&this->currentModule) == 0) {
+      this->screwState[iVar3] = true;
     }
     else {
-      this[iVar3 + 0x431] = *(UI_ModuleRepair *)(*(int *)((char *)this + 0x428) + 0x1e + iVar3);
+      this->screwState[iVar3] = *(byte *)((*(int *)&this->currentModule) + 0x1e + iVar3);
     }
     iVar3 = iVar3 + 1;
   } while (iVar3 < 4);
@@ -161,17 +161,17 @@ UI_ModuleRepair::~UI_ModuleRepair()
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
   cleanupRender();
-  this_00 = *(Rect **)((char *)this + 0x554);
+  this_00 = (*(Rect **)&this->selectableRectsBegin);
   if (this_00 != (Rect *)0x0) {
-    pRVar4 = *(Rect **)((char *)this + 0x558);
+    pRVar4 = (*(Rect **)&this->selectableRectsEnd);
     if (this_00 != pRVar4) {
       do {
         (this_00)->~Rect();
         this_00 = this_00 + 0x14;
       } while (this_00 != pRVar4);
-      this_00 = *(Rect **)((char *)this + 0x554);
+      this_00 = (*(Rect **)&this->selectableRectsBegin);
     }
-    pnVar3 = (nothrow_t *)(((*(int *)((char *)this + 0x55c) - (int)this_00) / 0x14) * 0x14);
+    pnVar3 = (nothrow_t *)((((*(int *)&this->selectableRectsCap) - (int)this_00) / 0x14) * 0x14);
     pRVar4 = this_00;
     if ((nothrow_t *)0xfff < pnVar3) {
       pRVar4 = *(Rect **)(this_00 + -4);
@@ -179,13 +179,13 @@ UI_ModuleRepair::~UI_ModuleRepair()
       if ((Rect *)0x1f < this_00 + (-4 - (int)pRVar4)) goto LAB_00571e52;
     }
     operator_delete(pRVar4,pnVar3);
-    *(undefined4 *)((char *)this + 0x554) = 0;
-    *(undefined4 *)((char *)this + 0x558) = 0;
-    *(undefined4 *)((char *)this + 0x55c) = 0;
+    (*(undefined4 *)&this->selectableRectsBegin) = 0;
+    (*(undefined4 *)&this->selectableRectsEnd) = 0;
+    (*(undefined4 *)&this->selectableRectsCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x548);
+  pvVar1 = this->animatedSpritesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar3 = (nothrow_t *)(*(int *)((char *)this + 0x550) - (int)pvVar1 & 0xfffffffc);
+    pnVar3 = (nothrow_t *)((*(int *)&this->animatedSpritesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar2 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar3) {
       pvVar2 = *(void **)((int)pvVar1 + -4);
@@ -193,13 +193,13 @@ UI_ModuleRepair::~UI_ModuleRepair()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar2))) goto LAB_00571e52;
     }
     operator_delete(pvVar2,pnVar3);
-    *(undefined4 *)((char *)this + 0x548) = 0;
-    *(undefined4 *)((char *)this + 0x54c) = 0;
-    *(undefined4 *)((char *)this + 0x550) = 0;
+    (*(undefined4 *)&this->animatedSpritesBegin) = 0;
+    (*(undefined4 *)&this->animatedSpritesEnd) = 0;
+    (*(undefined4 *)&this->animatedSpritesCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x53c);
+  pvVar1 = this->lineSpritesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar3 = (nothrow_t *)(*(int *)((char *)this + 0x544) - (int)pvVar1 & 0xfffffffc);
+    pnVar3 = (nothrow_t *)((*(int *)&this->lineSpritesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar2 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar3) {
       pvVar2 = *(void **)((int)pvVar1 + -4);
@@ -207,13 +207,13 @@ UI_ModuleRepair::~UI_ModuleRepair()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar2))) goto LAB_00571e52;
     }
     operator_delete(pvVar2,pnVar3);
-    *(undefined4 *)((char *)this + 0x53c) = 0;
-    *(undefined4 *)((char *)this + 0x540) = 0;
-    *(undefined4 *)((char *)this + 0x544) = 0;
+    (*(undefined4 *)&this->lineSpritesBegin) = 0;
+    (*(undefined4 *)&this->lineSpritesEnd) = 0;
+    (*(undefined4 *)&this->lineSpritesCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x530);
+  pvVar1 = this->componentSpritesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar3 = (nothrow_t *)(*(int *)((char *)this + 0x538) - (int)pvVar1 & 0xfffffffc);
+    pnVar3 = (nothrow_t *)((*(int *)&this->componentSpritesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar2 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar3) {
       pvVar2 = *(void **)((int)pvVar1 + -4);
@@ -225,9 +225,9 @@ LAB_00571e52:
       }
     }
     operator_delete(pvVar2,pnVar3);
-    *(undefined4 *)((char *)this + 0x530) = 0;
-    *(undefined4 *)((char *)this + 0x534) = 0;
-    *(undefined4 *)((char *)this + 0x538) = 0;
+    (*(undefined4 *)&this->componentSpritesBegin) = 0;
+    (*(undefined4 *)&this->componentSpritesEnd) = 0;
+    (*(undefined4 *)&this->componentSpritesCap) = 0;
   }
   *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
@@ -246,12 +246,12 @@ void UI_ModuleRepair::cleanupRender()
   uint uVar2;
   undefined4 *puVar3;
   int iVar4;
-  UI_ModuleRepair *pUVar5;
+  char *pUVar5;
   
   uVar2 = 0;
-  puVar3 = *(undefined4 **)((char *)this + 0x530);
-  uVar1 = (uint)((int)*(undefined4 **)((char *)this + 0x534) + (3 - (int)puVar3)) >> 2;
-  if (*(undefined4 **)((char *)this + 0x534) < puVar3) {
+  puVar3 = (*(undefined4 **)&this->componentSpritesBegin);
+  uVar1 = (uint)((int)(*(undefined4 **)&this->componentSpritesEnd) + (3 - (int)puVar3)) >> 2;
+  if ((*(undefined4 **)&this->componentSpritesEnd) < puVar3) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -261,11 +261,11 @@ void UI_ModuleRepair::cleanupRender()
       puVar3 = puVar3 + 1;
     } while (uVar2 != uVar1);
   }
-  *(undefined4 *)((char *)this + 0x534) = *(undefined4 *)((char *)this + 0x530);
+  (*(undefined4 *)&this->componentSpritesEnd) = (*(undefined4 *)&this->componentSpritesBegin);
   uVar2 = 0;
-  puVar3 = *(undefined4 **)((char *)this + 0x53c);
-  uVar1 = (uint)((int)*(undefined4 **)((char *)this + 0x540) + (3 - (int)puVar3)) >> 2;
-  if (*(undefined4 **)((char *)this + 0x540) < puVar3) {
+  puVar3 = (*(undefined4 **)&this->lineSpritesBegin);
+  uVar1 = (uint)((int)(*(undefined4 **)&this->lineSpritesEnd) + (3 - (int)puVar3)) >> 2;
+  if ((*(undefined4 **)&this->lineSpritesEnd) < puVar3) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -275,10 +275,10 @@ void UI_ModuleRepair::cleanupRender()
       puVar3 = puVar3 + 1;
     } while (uVar2 != uVar1);
   }
-  *(undefined4 *)((char *)this + 0x540) = *(undefined4 *)((char *)this + 0x53c);
-  puVar3 = *(undefined4 **)((char *)this + 0x548);
-  uVar1 = (uint)((int)*(undefined4 **)((char *)this + 0x54c) + (3 - (int)puVar3)) >> 2;
-  if (*(undefined4 **)((char *)this + 0x54c) < puVar3) {
+  (*(undefined4 *)&this->lineSpritesEnd) = (*(undefined4 *)&this->lineSpritesBegin);
+  puVar3 = (*(undefined4 **)&this->animatedSpritesBegin);
+  uVar1 = (uint)((int)(*(undefined4 **)&this->animatedSpritesEnd) + (3 - (int)puVar3)) >> 2;
+  if ((*(undefined4 **)&this->animatedSpritesEnd) < puVar3) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -291,8 +291,8 @@ void UI_ModuleRepair::cleanupRender()
       puVar3 = puVar3 + 1;
     } while (uVar2 != uVar1);
   }
-  pUVar5 = this + 0x508;
-  *(undefined4 *)((char *)this + 0x54c) = *(undefined4 *)((char *)this + 0x548);
+  pUVar5 = ((char *)&this->screwSprites[0]);
+  (*(undefined4 *)&this->animatedSpritesEnd) = (*(undefined4 *)&this->animatedSpritesBegin);
   iVar4 = 4;
   do {
     if (*(int **)pUVar5 != (int *)0x0) {
@@ -302,21 +302,21 @@ void UI_ModuleRepair::cleanupRender()
     pUVar5 = pUVar5 + 4;
     iVar4 = iVar4 + -1;
   } while (iVar4 != 0);
-  if (*(int **)((char *)this + 0x520) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x520) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x520) = 0;
+  if ((*(int **)&this->moduleBackgroundSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->moduleBackgroundSprite) + 0x138))(1);
+    (*(undefined4 *)&this->moduleBackgroundSprite) = 0;
   }
-  if (*(int **)((char *)this + 0x524) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x524) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x524) = 0;
+  if ((*(int **)&this->field_0x524) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->field_0x524) + 0x138))(1);
+    (*(undefined4 *)&this->field_0x524) = 0;
   }
-  if (*(int **)((char *)this + 0x528) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x528) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x528) = 0;
+  if ((*(int **)&this->coverSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->coverSprite) + 0x138))(1);
+    (*(undefined4 *)&this->coverSprite) = 0;
   }
-  if (*(int **)((char *)this + 0x52c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x52c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x52c) = 0;
+  if ((*(int **)&this->shieldButtonSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->shieldButtonSprite) + 0x138))(1);
+    (*(undefined4 *)&this->shieldButtonSprite) = 0;
   }
   return;
 }
@@ -440,14 +440,14 @@ LAB_005722e7:
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     (**(code **)(*(int *)local_48 + 0x4c))();
     (**(code **)(*(int *)this_ + 0x108))();
-    ppAVar3 = *(AnimationFrames ***)((char *)this_ + 0x534);
+    ppAVar3 = (*(AnimationFrames ***)&this_->componentSpritesEnd);
     local_58 = local_48;
-    if (*(AnimationFrames ***)((char *)this_ + 0x538) == ppAVar3) {
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this_ + 0x530),ppAVar3,&local_58);
+    if ((*(AnimationFrames ***)&this_->componentSpritesCap) == ppAVar3) {
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this_->componentSpritesBegin,ppAVar3,&local_58);
     }
     else {
       *ppAVar3 = local_48;
-      *(int *)((char *)this_ + 0x534) = *(int *)((char *)this_ + 0x534) + 4;
+      (*(int *)&this_->componentSpritesEnd) = (*(int *)&this_->componentSpritesEnd) + 4;
     }
   }
   iVar12 = *(int *)(iVar1 + 4 + *(int *)(param_2 + 0xc));
@@ -465,14 +465,14 @@ LAB_005722e7:
     iVar12 = (**(code **)(*(int *)local_48 + 0xb0))();
     local_58 = *(AnimationFrames **)(iVar12 + 4);
     (**(code **)(*(int *)this_ + 0x108))();
-    ppAVar3 = *(AnimationFrames ***)((char *)this_ + 0x534);
+    ppAVar3 = (*(AnimationFrames ***)&this_->componentSpritesEnd);
     local_4c = local_48;
-    if (*(AnimationFrames ***)((char *)this_ + 0x538) == ppAVar3) {
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this_ + 0x530),ppAVar3,&local_4c);
+    if ((*(AnimationFrames ***)&this_->componentSpritesCap) == ppAVar3) {
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this_->componentSpritesBegin,ppAVar3,&local_4c);
     }
     else {
       *ppAVar3 = local_48;
-      *(int *)((char *)this_ + 0x534) = *(int *)((char *)this_ + 0x534) + 4;
+      (*(int *)&this_->componentSpritesEnd) = (*(int *)&this_->componentSpritesEnd) + 4;
     }
     goto LAB_005727d6;
   }
@@ -546,14 +546,14 @@ LAB_005722e7:
     (**(code **)(*(int *)this_01 + 0x4c))();
     this_ = local_84;
     (**(code **)(*(int *)local_84 + 0x108))();
-    ppAVar3 = *(AnimationFrames ***)((char *)this_ + 0x54c);
-    if (*(AnimationFrames ***)((char *)this_ + 0x550) == ppAVar3) {
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this_ + 0x548),ppAVar3,&local_58);
+    ppAVar3 = (*(AnimationFrames ***)&this_->animatedSpritesEnd);
+    if ((*(AnimationFrames ***)&this_->animatedSpritesCap) == ppAVar3) {
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this_->animatedSpritesBegin,ppAVar3,&local_58);
       this_01 = (Node *)local_58;
     }
     else {
       *ppAVar3 = (AnimationFrames *)this_01;
-      *(int *)((char *)this_ + 0x54c) = *(int *)((char *)this_ + 0x54c) + 4;
+      (*(int *)&this_->animatedSpritesEnd) = (*(int *)&this_->animatedSpritesEnd) + 4;
     }
     pfVar11 = (float *)(**(code **)(*(int *)this_01 + 0xb0))();
     local_7c = (Node *)*pfVar11;
@@ -572,14 +572,14 @@ LAB_00572447:
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     (**(code **)(*(int *)local_48 + 0x4c))();
     (**(code **)(*(int *)this_ + 0x108))();
-    ppAVar3 = *(AnimationFrames ***)((char *)this_ + 0x534);
+    ppAVar3 = (*(AnimationFrames ***)&this_->componentSpritesEnd);
     local_4c = local_48;
-    if (*(AnimationFrames ***)((char *)this_ + 0x538) == ppAVar3) {
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this_ + 0x530),ppAVar3,&local_4c);
+    if ((*(AnimationFrames ***)&this_->componentSpritesCap) == ppAVar3) {
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this_->componentSpritesBegin,ppAVar3,&local_4c);
     }
     else {
       *ppAVar3 = local_48;
-      *(int *)((char *)this_ + 0x534) = *(int *)((char *)this_ + 0x534) + 4;
+      (*(int *)&this_->componentSpritesEnd) = (*(int *)&this_->componentSpritesEnd) + 4;
     }
     pfVar11 = (float *)(**(code **)(*(int *)local_48 + 0xb0))();
     local_7c = (Node *)*pfVar11;
@@ -606,18 +606,18 @@ LAB_005727d6:
   iVar12 = *(int *)(iVar1 + *(int *)(*(int *)(*(int *)(param_2 + 8) + 0xd8) + 0x50));
   local_78 = *(float *)(iVar12 + 0xc) - (float)local_7c * 0.5;
   local_68 = local_60;
-  local_4c = *(AnimationFrames **)((char *)this_ + 0x558);
+  local_4c = (*(AnimationFrames **)&this_->selectableRectsEnd);
   local_74 = *(float *)(iVar12 + 0x10) - (float)local_58 * 0.5;
   local_70 = (float)local_7c;
   local_6c = local_58;
-  if (*(Rect **)((char *)this_ + 0x55c) == (Rect *)local_4c) {
+  if ((*(Rect **)&this_->selectableRectsCap) == (Rect *)local_4c) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this_ + 0x554),(Selectable *)local_4c,(Selectable *)&local_78);
+              ((ghidra::vector *)&this_->selectableRectsBegin,(Selectable *)local_4c,(Selectable *)&local_78);
   }
   else {
     new ((Rect *)local_4c) cocos2d::Rect((Rect *)&local_78);
     *(int *)(local_4c + 0x10) = local_68;
-    *(int *)((char *)this_ + 0x558) = *(int *)((char *)this_ + 0x558) + 0x14;
+    (*(int *)&this_->selectableRectsEnd) = (*(int *)&this_->selectableRectsEnd) + 0x14;
   }
   piVar6 = *(int **)(param_2 + 0xc);
   local_68 = local_60 + 100;
@@ -646,25 +646,25 @@ LAB_005727d6:
   (**(code **)(*(int *)local_4c + 0x48))();
   pUVar7 = local_84;
   (**(code **)(*(int *)local_84 + 0x108))();
-  ppAVar3 = *(AnimationFrames ***)(pUVar7 + 0x534);
+  ppAVar3 = (*(AnimationFrames ***)&pUVar7->componentSpritesEnd);
   local_4c = pAVar8;
-  if (*(AnimationFrames ***)(pUVar7 + 0x538) == ppAVar3) {
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pUVar7 + 0x530),ppAVar3,&local_4c);
+  if ((*(AnimationFrames ***)&pUVar7->componentSpritesCap) == ppAVar3) {
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pUVar7->componentSpritesBegin,ppAVar3,&local_4c);
   }
   else {
     *ppAVar3 = pAVar8;
-    *(int *)(pUVar7 + 0x534) = *(int *)(pUVar7 + 0x534) + 4;
+    (*(int *)&pUVar7->componentSpritesEnd) = (*(int *)&pUVar7->componentSpritesEnd) + 4;
   }
-  this_00 = *(Rect **)((char *)this_ + 0x558);
+  this_00 = (*(Rect **)&this_->selectableRectsEnd);
   local_6c = (AnimationFrames *)0x41f00000;
-  if (*(Rect **)((char *)this_ + 0x55c) == this_00) {
+  if ((*(Rect **)&this_->selectableRectsCap) == this_00) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)((char *)this_ + 0x554),(Selectable *)this_00,(Selectable *)&local_78);
+              ((ghidra::vector *)&this_->selectableRectsBegin,(Selectable *)this_00,(Selectable *)&local_78);
   }
   else {
     new (this_00) cocos2d::Rect((Rect *)&local_78);
     *(int *)(this_00 + 0x10) = local_68;
-    *(int *)((char *)this_ + 0x558) = *(int *)((char *)this_ + 0x558) + 0x14;
+    (*(int *)&this_->selectableRectsEnd) = (*(int *)&this_->selectableRectsEnd) + 0x14;
   }
   ((Rect *)&local_78)->~Rect();
   if (0xf < local_18) {
@@ -704,10 +704,10 @@ void UI_ModuleRepair::renderButton()
   float local_20;
   undefined4 local_1c;
   
-  if (*(int *)((char *)this + 0x520) != 0) {
-    if (((char *)this)[0x518] == (byte)0x0) {
+  if ((*(int *)&this->moduleBackgroundSprite) != 0) {
+    if (this->screwButtonOn == (byte)0x0) {
       pcVar5 = "ShieldSwitch_Off_Bright.png";
-      if (((char *)this)[0x519] == (byte)0x0) {
+      if (this->screwButtonBright == (byte)0x0) {
         pcVar5 = "ShieldSwitch_Off.png";
       }
       local_20 = 0.0;
@@ -720,17 +720,17 @@ void UI_ModuleRepair::renderButton()
       } while (cVar1 != '\0');
       ghidra::str::assign(local_30,pcVar5,(int)pcVar4 - (int)(pcVar5 + 1));
       pSVar2 = loadSprite(*(std::string *)(local_30));
-      *(Sprite **)((char *)this + 0x52c) = pSVar2;
+      this->shieldButtonSprite = pSVar2;
       iVar6 = *(int *)pSVar2;
       local_1c = 0x572b80;
-      pfVar3 = (float *)(**(code **)(**(int **)((char *)this + 0x520) + 0xb0))();
+      pfVar3 = (float *)(**(code **)(*(*(int **)&this->moduleBackgroundSprite) + 0xb0))();
       fVar7 = *pfVar3;
       local_1c = 0x572b98;
-      pfVar3 = (float *)(**(code **)(**(int **)((char *)this + 0x52c) + 0xb0))();
+      pfVar3 = (float *)(**(code **)(*(*(int **)&this->shieldButtonSprite) + 0xb0))();
     }
     else {
       pcVar5 = "ShieldSwitch_On_Bright.png";
-      if (((char *)this)[0x519] == (byte)0x0) {
+      if (this->screwButtonBright == (byte)0x0) {
         pcVar5 = "ShieldSwitch_On.png";
       }
       local_20 = 0.0;
@@ -743,20 +743,20 @@ void UI_ModuleRepair::renderButton()
       } while (cVar1 != '\0');
       ghidra::str::assign(local_30,pcVar5,(int)pcVar4 - (int)(pcVar5 + 1));
       pSVar2 = loadSprite(*(std::string *)(local_30));
-      *(Sprite **)((char *)this + 0x52c) = pSVar2;
+      this->shieldButtonSprite = pSVar2;
       iVar6 = *(int *)pSVar2;
       local_1c = 0x572b02;
-      pfVar3 = (float *)(**(code **)(**(int **)((char *)this + 0x520) + 0xb0))();
+      pfVar3 = (float *)(**(code **)(*(*(int **)&this->moduleBackgroundSprite) + 0xb0))();
       fVar7 = *pfVar3;
       local_1c = 0x572b1a;
-      pfVar3 = (float *)(**(code **)(**(int **)((char *)this + 0x52c) + 0xb0))();
+      pfVar3 = (float *)(**(code **)(*(*(int **)&this->shieldButtonSprite) + 0xb0))();
     }
     local_1c = 0x40400000;
     local_20 = fVar7 * 0.5 - *pfVar3 * 0.5;
     uStack_24 = 0x572bcf;
     (**(code **)(iVar6 + 0x48))();
     uStack_24 = 0xe;
-    uStack_28 = *(undefined4 *)((char *)this + 0x52c);
+    uStack_28 = (*(undefined4 *)&this->shieldButtonSprite);
     uStack_2c = 0x572be1;
     (**(code **)(*(int *)this + 0x108))();
   }
@@ -791,21 +791,21 @@ void UI_ModuleRepair::render()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))();
-  pRVar2 = *(Rect **)((char *)this + 0x558);
-  this_00 = *(Rect **)((char *)this + 0x554);
+  pRVar2 = (*(Rect **)&this->selectableRectsEnd);
+  this_00 = (*(Rect **)&this->selectableRectsBegin);
   if (this_00 != pRVar2) {
     do {
       (this_00)->~Rect();
       this_00 = this_00 + 0x14;
     } while (this_00 != pRVar2);
-    this_00 = *(Rect **)((char *)this + 0x554);
+    this_00 = (*(Rect **)&this->selectableRectsBegin);
   }
-  *(Rect **)((char *)this + 0x558) = this_00;
-  if (*(int *)((char *)this + 0x428) == 0) {
+  (*(Rect **)&this->selectableRectsEnd) = this_00;
+  if ((*(int *)&this->currentModule) == 0) {
     // [seh] ExceptionList = local_10;
     return;
   }
-  pSStack_4c = (Sprite *)**(undefined4 **)(*(int *)((char *)this + 0x428) + 0xc);
+  pSStack_4c = (Sprite *)**(undefined4 **)((*(int *)&this->currentModule) + 0xc);
   if (0xf < *(uint *)((int)pSStack_4c + 0x14)) {
     pSStack_4c = *(Sprite **)pSStack_4c;
   }
@@ -813,24 +813,24 @@ void UI_ModuleRepair::render()
   strUsingArgs((char *)&fStack_48);
   pSStack_4c = (Sprite *)0x572c81;
   pSVar5 = loadSprite(*(std::string *)(&fStack_48));
-  *(Sprite **)((char *)this + 0x520) = pSVar5;
+  this->moduleBackgroundSprite = pSVar5;
   (**(code **)(*(int *)this + 0x108))();
-  pSVar6 = *(ShipModule **)((char *)this + 0x428);
+  pSVar6 = this->currentModule;
   local_14 = 0;
   if (*(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x60) -
       *(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x5c) >> 2 != 0) {
     do {
-      (*(ComponentInterfaceInstance **)(*(int *)((char *)this + 0x428) + 0xc))->setActive(
-                 *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x428) + 8) + 0xd8) +
+      (*(ComponentInterfaceInstance **)((*(int *)&this->currentModule) + 0xc))->setActive(
+                 *(int *)(*(int *)(*(int *)(*(int *)(*(int *)((*(int *)&this->currentModule) + 8) + 0xd8) +
                                            0x5c) + local_14 * 4) + 0x10));
       puVar3 = *(undefined4 **)
-                (*(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x428) + 8) + 0xd8) + 0x5c) +
+                (*(int *)(*(int *)(*(int *)((*(int *)&this->currentModule) + 8) + 0xd8) + 0x5c) +
                 local_14 * 4);
       pSStack_4c = (Sprite *)*puVar3;
       fStack_48 = (float)puVar3[1];
       pcStack_50 = (char *)0x572d2b;
       renderLine(Vec2(), Vec2(), false);
-      pSVar6 = *(ShipModule **)((char *)this + 0x428);
+      pSVar6 = this->currentModule;
       local_14 = local_14 + 1;
     } while (local_14 <
              (uint)(*(int *)(*(int *)(*(int *)(pSVar6 + 8) + 0xd8) + 0x60) -
@@ -851,7 +851,7 @@ void UI_ModuleRepair::render()
       }
       fStack_48 = 8.006047e-39;
       renderComponent(uVar7,pSVar6,bVar4);
-      pSVar6 = *(ShipModule **)((char *)this + 0x428);
+      pSVar6 = this->currentModule;
       uVar7 = uVar7 + 1;
     } while (uVar7 < (uint)(*(int *)(**(int **)(pSVar6 + 0xc) + 0x54) -
                             *(int *)(**(int **)(pSVar6 + 0xc) + 0x50) >> 2));
@@ -859,17 +859,17 @@ void UI_ModuleRepair::render()
   pcStack_50 = (char *)((uint)pcStack_50 & 0xffffff00);
   ghidra::str::assign((std::string *)&pcStack_50,"ComponentBackground_Border.png",0x1e);
   pSVar5 = loadSprite(*(std::string *)(&pcStack_50));
-  *(Sprite **)((char *)this + 0x528) = pSVar5;
+  this->coverSprite = pSVar5;
   (**(code **)(*(int *)this + 0x108))();
   renderButton();
-  fVar1 = *(float *)((char *)this + 0x4e0);
-  if (*(char *)(*(int *)((char *)this + 0x428) + 0x1c) == '\0') {
+  fVar1 = this->coverAnimTimer;
+  if (*(char *)((*(int *)&this->currentModule) + 0x1c) == '\0') {
     if (fVar1 != -2.0) goto LAB_00572e48;
-    *(undefined1 **)((char *)this + 0x4e0) = &DAT_bf800000;
+    (*(undefined1 **)&this->coverAnimTimer) = &DAT_bf800000;
   }
   else {
     if (fVar1 == -1.0) {
-      *(undefined4 *)((char *)this + 0x4e0) = 0xc0000000;
+      (*(undefined4 *)&this->coverAnimTimer) = 0xc0000000;
       goto LAB_00572e9a;
     }
 LAB_00572e48:
@@ -879,9 +879,9 @@ LAB_00572e48:
   ghidra::str::assign
             ((std::string *)&stack0xffffffa8,"ComponentBackground_Glass.png",0x1d);
   pSVar5 = loadSprite(*(std::string *)(&stack0xffffffa8));
-  *(Sprite **)((char *)this + 0x528) = pSVar5;
+  this->coverSprite = pSVar5;
   setCoverState();
-  fStack_48 = *(float *)((char *)this + 0x528);
+  fStack_48 = (*(float *)&this->coverSprite);
   pSStack_4c = (Sprite *)0x572e9a;
   (**(code **)(*(int *)this + 0x108))();
 LAB_00572e9a:
@@ -917,7 +917,7 @@ LAB_00572f7e:
       pcStack_50 = (char *)0x572f85;
       (**(code **)(*(int *)pSVar5 + 0x48))();
     }
-    *(Sprite **)(this + iVar8 * 4 + 0x508) = pSVar5;
+    this->screwSprites[iVar8] = pSVar5;
     fStack_48 = 1.96182e-44;
     pcStack_50 = (char *)0x572f99;
     pSStack_4c = pSVar5;
@@ -927,7 +927,7 @@ LAB_00572f7e:
       setScrewState();
       **(undefined1 **)((char *)this + 0x288) = 1;
       iVar8 = *(int *)this;
-      (**(code **)(**(int **)((char *)this + 0x520) + 0xb0))();
+      (**(code **)(*(*(int **)&this->moduleBackgroundSprite) + 0xb0))();
       fStack_48 = 8.006834e-39;
       (**(code **)(iVar8 + 0xac))();
       // [seh] ExceptionList = local_10;
@@ -951,11 +951,11 @@ void UI_ModuleRepair::specialDataCheckFunction(float param_1)
   uint uVar7;
   uint uVar8;
   int iVar9;
-  UI_ModuleRepair *pUVar10;
-  UI_ModuleRepair *pUVar11;
+  char *pUVar10;
+  char *pUVar11;
   float unaff_EDI;
-  UI_ModuleRepair *pUVar12;
-  UI_ModuleRepair UVar13;
+  char *pUVar12;
+  undefined1 UVar13;
   float fVar14;
   undefined4 uVar15;
   int local_10;
@@ -980,61 +980,61 @@ void UI_ModuleRepair::specialDataCheckFunction(float param_1)
   }
   local_10 = 0;
 LAB_0057304c:
-  iVar9 = *(int *)((char *)this + 0x428);
+  iVar9 = (*(int *)&this->currentModule);
   if (local_10 != iVar9) {
-    *(int *)((char *)this + 0x428) = local_10;
+    (*(int *)&this->currentModule) = local_10;
     if (local_10 == 0) {
       *(byte *)&UVar13 = 0;
     }
     else {
-      UVar13 = *(UI_ModuleRepair *)(local_10 + 99);
+      UVar13 = *(byte *)(local_10 + 99);
     }
-    ((char *)this)[0x430] = UVar13;
-    *(undefined4 *)((char *)this + 0x42c) = *(undefined4 *)(*(int *)(pGVar5 + 0xd0) + 0x1dc);
+    this->moduleState = UVar13;
+    this->moduleVersion = *(undefined4 *)(*(int *)(pGVar5 + 0xd0) + 0x1dc);
     if (local_10 == 0) {
-      ((char *)this)[0x431] = (byte)0x1;
+      this->screwState[0] = (byte)0x1;
       fVar14 = -2.0;
     }
     else {
-      ((char *)this)[0x431] = *(UI_ModuleRepair *)(local_10 + 0x1e);
+      this->screwState[0] = *(byte *)(local_10 + 0x1e);
       fVar14 = (float)(int)((*(char *)(local_10 + 0x1e) == '\0') - 2);
     }
-    *(float *)((char *)this + 0x4e8) = fVar14;
+    this->screwAngle[0] = fVar14;
     if (local_10 == 0) {
-      ((char *)this)[0x432] = (byte)0x1;
+      this->screwState[1] = (byte)0x1;
       fVar14 = -2.0;
     }
     else {
-      ((char *)this)[0x432] = *(UI_ModuleRepair *)(local_10 + 0x1f);
+      this->screwState[1] = *(byte *)(local_10 + 0x1f);
       fVar14 = (float)(int)((*(char *)(local_10 + 0x1f) == '\0') - 2);
     }
-    *(float *)((char *)this + 0x4ec) = fVar14;
+    this->screwAngle[1] = fVar14;
     if (local_10 == 0) {
-      ((char *)this)[0x433] = (byte)0x1;
+      this->screwState[2] = (byte)0x1;
       fVar14 = -2.0;
     }
     else {
-      ((char *)this)[0x433] = *(UI_ModuleRepair *)(local_10 + 0x20);
+      this->screwState[2] = *(byte *)(local_10 + 0x20);
       fVar14 = (float)(int)((*(char *)(local_10 + 0x20) == '\0') - 2);
     }
-    *(float *)((char *)this + 0x4f0) = fVar14;
+    this->screwAngle[2] = fVar14;
     if (local_10 == 0) {
-      ((char *)this)[0x434] = (byte)0x1;
+      this->screwState[3] = (byte)0x1;
       fVar14 = -2.0;
     }
     else {
-      ((char *)this)[0x434] = *(UI_ModuleRepair *)(local_10 + 0x21);
+      this->screwState[3] = *(byte *)(local_10 + 0x21);
       fVar14 = (float)(int)((*(char *)(local_10 + 0x21) == '\0') - 2);
     }
-    *(float *)((char *)this + 0x4f4) = fVar14;
+    this->screwAngle[3] = fVar14;
     if (local_10 == 0) {
       *(byte *)&UVar13 = 1;
     }
     else {
-      UVar13 = (UI_ModuleRepair)(*(char *)(local_10 + 0x1c) == '\0');
+      UVar13 = (byte)(*(char *)(local_10 + 0x1c) == '\0');
     }
-    ((char *)this)[0x4dc] = UVar13;
-    *(undefined4 *)((char *)this + 0x438) = 0xffffffff;
+    this->moduleAlive = UVar13;
+    this->moduleActiveState = 0xffffffff;
     bVar6 = true;
     iVar9 = local_10;
   }
@@ -1044,19 +1044,19 @@ LAB_0057304c:
     return;
   }
   iVar1 = *(int *)(iVar1 + 0x1dc);
-  if (*(int *)((char *)this + 0x42c) != iVar1) {
-    *(int *)((char *)this + 0x42c) = iVar1;
+  if (this->moduleVersion != iVar1) {
+    this->moduleVersion = iVar1;
     bVar6 = true;
   }
-  if (((char *)this)[0x430] != *(UI_ModuleRepair *)(iVar9 + 99)) {
-    ((char *)this)[0x430] = *(UI_ModuleRepair *)(iVar9 + 99);
+  if (this->moduleState != *(byte *)(iVar9 + 99)) {
+    this->moduleState = *(byte *)(iVar9 + 99);
     (**(code **)(*(int *)this + 0x294))();
     return;
   }
   uVar7 = 0;
-  iVar9 = *(int *)((char *)this + 0x548);
+  iVar9 = (*(int *)&this->animatedSpritesBegin);
   bVar4 = false;
-  if (*(int *)((char *)this + 0x54c) - iVar9 >> 2 != 0) {
+  if ((*(int *)&this->animatedSpritesEnd) - iVar9 >> 2 != 0) {
     do {
       this_00 = *(UIAnimatedSprite **)(iVar9 + uVar7 * 4);
       iVar9 = *(int *)(this_00 + 0x290);
@@ -1074,12 +1074,12 @@ LAB_0057304c:
         }
       }
       uVar7 = uVar7 + 1;
-      iVar9 = *(int *)((char *)this + 0x548);
-    } while (uVar7 < (uint)(*(int *)((char *)this + 0x54c) - iVar9 >> 2));
+      iVar9 = (*(int *)&this->animatedSpritesBegin);
+    } while (uVar7 < (uint)((*(int *)&this->animatedSpritesEnd) - iVar9 >> 2));
   }
-  pUVar11 = this + 0x431;
-  pUVar10 = (UI_ModuleRepair *)(local_10 + 0x1e);
-  pUVar12 = this + 0x4e8;
+  pUVar11 = ((char *)&this->screwState[0]);
+  pUVar10 = (char *)(local_10 + 0x1e);
+  pUVar12 = ((char *)&this->screwAngle[0]);
   local_c = 4;
   do {
     uVar15 = 0x43b40000;
@@ -1096,26 +1096,26 @@ LAB_0057304c:
     pUVar11 = pUVar11 + 1;
     local_c = local_c + -1;
   } while (local_c != 0);
-  iVar9 = *(int *)((char *)this + 0x438);
+  iVar9 = this->moduleActiveState;
   if (iVar9 == -1) {
-    *(uint *)((char *)this + 0x438) = (uint)(*(char *)(local_10 + 0x1c) != '\0');
+    this->moduleActiveState = (uint)(*(char *)(local_10 + 0x1c) != '\0');
   }
   else {
     if (iVar9 == 0) {
       if (*(char *)(local_10 + 0x1c) == '\0') goto LAB_005733bb;
-      *(undefined4 *)((char *)this + 0x438) = 1;
-      if (*(float *)((char *)this + 0x4e0) == -1.0) {
-        *(undefined4 *)((char *)this + 0x4e0) = 0;
+      this->moduleActiveState = 1;
+      if (this->coverAnimTimer == -1.0) {
+        (*(undefined4 *)&this->coverAnimTimer) = 0;
       }
-      *(undefined2 *)((char *)this + 0x4dc) = 0;
+      (*(undefined2 *)&this->moduleAlive) = 0;
     }
     else {
       if ((iVar9 != 1) || (*(char *)(local_10 + 0x1c) != '\0')) goto LAB_005733bb;
-      if (*(float *)((char *)this + 0x4e0) == -2.0) {
-        *(undefined4 *)((char *)this + 0x4e0) = 0;
+      if (this->coverAnimTimer == -2.0) {
+        (*(undefined4 *)&this->coverAnimTimer) = 0;
       }
-      *(undefined2 *)((char *)this + 0x4dc) = 0x101;
-      *(undefined4 *)((char *)this + 0x438) = 0;
+      (*(undefined2 *)&this->moduleAlive) = 0x101;
+      this->moduleActiveState = 0;
     }
     bVar6 = true;
   }
@@ -1123,8 +1123,8 @@ LAB_005733bb:
   if (*(int *)(*(int *)(g_gameData + 0xd0) + 0x1d8) != -1) {
     iVar9 = 0x54;
     do {
-      piVar2 = *(int **)(this + iVar9 + 1000);
-      pfVar3 = *(float **)(*(int *)(*(int *)((char *)this + 0x428) + 0xc) + -0x50 + iVar9);
+      piVar2 = (int *)this->stateSlotsA[(iVar9 - 0x54) >> 2];
+      pfVar3 = *(float **)(*(int *)((*(int *)&this->currentModule) + 0xc) + -0x50 + iVar9);
       if (piVar2 != (int *)0x0) {
         if (((pfVar3 != (float *)0x0) && (*piVar2 == *(int *)pfVar3[1])) &&
            ((float)piVar2[1] == *pfVar3)) goto LAB_00573426;
@@ -1134,8 +1134,8 @@ LAB_005733ff:
       }
       if (pfVar3 != (float *)0x0) goto LAB_005733ff;
 LAB_00573426:
-      piVar2 = *(int **)(this + iVar9 + 0x438);
-      pfVar3 = *(float **)(*(int *)(*(int *)((char *)this + 0x428) + 0xc) + iVar9);
+      piVar2 = (int *)this->stateSlotsB[(iVar9 - 0x54) >> 2];
+      pfVar3 = *(float **)(*(int *)((*(int *)&this->currentModule) + 0xc) + iVar9);
       if (piVar2 == (int *)0x0) {
         if (pfVar3 != (float *)0x0) goto LAB_005733ff;
       }
@@ -1162,11 +1162,11 @@ void UI_ModuleRepair::setScrewState()
 {
   code *pcVar1;
   int *piVar2;
-  UI_ModuleRepair *pUVar3;
+  char *pUVar3;
   int iVar4;
   int iVar5;
   
-  pUVar3 = this + 0x508;
+  pUVar3 = ((char *)&this->screwSprites[0]);
   iVar4 = 4;
   do {
     if (*(int **)pUVar3 != (int *)0x0) {
@@ -1207,7 +1207,7 @@ void UI_ModuleRepair::syncAddonAndComponentStates()
   undefined8 *puVar5;
   int *piVar6;
   uint uVar7;
-  UI_ModuleRepair *pUVar8;
+  char *pUVar8;
   uint uVar9;
   int local_8;
   
@@ -1229,7 +1229,7 @@ void UI_ModuleRepair::syncAddonAndComponentStates()
       iVar4 = -0x438 - (int)this;
       local_8 = 0x14;
       iVar3 = -(int)this;
-      pUVar8 = this + 0x48c;
+      pUVar8 = ((char *)&this->stateSlotsB[0]);
       do {
         if (*(void **)(pUVar8 + -0x50) != (void *)0x0) {
           operator_delete(*(void **)(pUVar8 + -0x50),(nothrow_t *)0x8);
@@ -1276,38 +1276,38 @@ void UI_ModuleRepair::setCoverState()
   int *piVar4;
   float fVar5;
   
-  if (*(float *)((char *)this + 0x4e0) == -1.0) {
-    (**(code **)(**(int **)((char *)this + 0x528) + 0x48))(0,0);
+  if (this->coverAnimTimer == -1.0) {
+    (**(code **)(*(*(int **)&this->coverSprite) + 0x48))(0,0);
     return;
   }
-  iVar2 = **(int **)((char *)this + 0x528);
-  if (*(float *)((char *)this + 0x4e0) != -2.0) {
+  iVar2 = *(*(int **)&this->coverSprite);
+  if (this->coverAnimTimer != -2.0) {
     pcVar1 = *(code **)(iVar2 + 0xb0);
-    if (((char *)this)[0x4dd] == (byte)0x0) {
+    if (this->coverTargetState == (byte)0x0) {
       iVar2 = (*pcVar1)();
-      fVar5 = *(float *)((char *)this + 0x4e0);
-      piVar4 = *(int **)((char *)this + 0x528);
+      fVar5 = this->coverAnimTimer;
+      piVar4 = (*(int **)&this->coverSprite);
       if (*(float *)(iVar2 + 4) <= fVar5) {
-        *(undefined4 *)((char *)this + 0x4e0) = 0xc0000000;
+        (*(undefined4 *)&this->coverAnimTimer) = 0xc0000000;
         (**(code **)(*piVar4 + 0xb4))(0);
         return;
       }
     }
     else {
       iVar2 = (*pcVar1)();
-      piVar4 = *(int **)((char *)this + 0x528);
-      if (*(float *)((char *)this + 0x4e0) < *(float *)(iVar2 + 4)) {
+      piVar4 = (*(int **)&this->coverSprite);
+      if (this->coverAnimTimer < *(float *)(iVar2 + 4)) {
         iVar2 = *piVar4;
         iVar3 = (**(code **)(iVar2 + 0xb0))();
-        (**(code **)(iVar2 + 0x48))(0,*(float *)(iVar3 + 4) - *(float *)((char *)this + 0x4e0));
-        (**(code **)(**(int **)((char *)this + 0x528) + 0xb4))(1);
+        (**(code **)(iVar2 + 0x48))(0,*(float *)(iVar3 + 4) - this->coverAnimTimer);
+        (**(code **)(*(*(int **)&this->coverSprite) + 0xb4))(1);
         return;
       }
-      *(undefined1 **)((char *)this + 0x4e0) = &DAT_bf800000;
+      (*(undefined1 **)&this->coverAnimTimer) = &DAT_bf800000;
       fVar5 = 0.0;
     }
     (**(code **)(*piVar4 + 0x48))(0,fVar5);
-    (**(code **)(**(int **)((char *)this + 0x528) + 0xb4))(1);
+    (**(code **)(*(*(int **)&this->coverSprite) + 0xb4))(1);
     return;
   }
   (**(code **)(iVar2 + 0xb4))(0);
@@ -1319,14 +1319,15 @@ void UI_ModuleRepair::setCoverState()
 bool UI_ModuleRepair::runAnimations(float param_1)
 
 {
-  UI_ModuleRepair UVar1;
-  UI_ModuleRepair UVar2;
+  undefined1 UVar1;
+  undefined1 UVar2;
   bool bVar3;
   char cVar4;
-  UI_ModuleRepair *pUVar5;
+  char *pUVar5;
   int iVar6;
   int iVar7;
-  UI_ModuleRepair *this_00;
+  int this_00;
+  int moduleCount;
   int *piVar8;
   int *piVar9;
   undefined1 *puVar10;
@@ -1336,106 +1337,106 @@ bool UI_ModuleRepair::runAnimations(float param_1)
   bool local_5;
   
   iVar6 = *(int *)(g_gameData + 0xd0);
-  this_00 = (UI_ModuleRepair *)0x0;
+  this_00 = 0;
   local_5 = false;
   iVar7 = *(int *)(*(int *)(iVar6 + 0x40) + 0x3c);
-  pUVar5 = (UI_ModuleRepair *)(*(int *)(*(int *)(iVar6 + 0x40) + 0x40) - iVar7 >> 2);
-  if (pUVar5 != (UI_ModuleRepair *)0x0) {
+  moduleCount = (*(int *)(*(int *)(iVar6 + 0x40) + 0x40) - iVar7 >> 2);
+  if (moduleCount != 0) {
     do {
       piVar9 = *(int **)(iVar7 + (int)this_00 * 4);
       if (piVar9[4] == *(int *)(iVar6 + 0x1d8)) goto LAB_005737df;
       this_00 = this_00 + 1;
-    } while (this_00 < pUVar5);
+    } while (this_00 < moduleCount);
   }
   piVar9 = (int *)0x0;
 LAB_005737df:
   if ((*(int *)(iVar6 + 0x1d8) == -1) || (piVar9 == (int *)0x0)) {
     return false;
   }
-  UVar1 = ((char *)this)[0x518];
-  UVar2 = ((char *)this)[0x519];
+  UVar1 = this->screwButtonOn;
+  UVar2 = this->screwButtonBright;
   fVar11 = in_XMM1_Da;
-  if (((char *)this)[0x4dc] == (byte)0x0) {
-    ((char *)this)[0x518] = (byte)0x0;
+  if (this->moduleAlive == (byte)0x0) {
+    this->screwButtonOn = (byte)0x0;
     cVar4 = (**(code **)(*piVar9 + 0x14))();
     if (cVar4 == '\0') {
-      puVar10 = *(undefined1 **)((char *)this + 0x51c);
+      puVar10 = (*(undefined1 **)&this->screwButtonTimer);
       if ((float)puVar10 == -1.0) {
-        *(undefined4 *)((char *)this + 0x51c) = 0;
+        (*(undefined4 *)&this->screwButtonTimer) = 0;
         puVar10 = (undefined1 *)0x0;
       }
       goto LAB_00573898;
     }
-    *(undefined1 **)((char *)this + 0x51c) = &DAT_bf800000;
+    (*(undefined1 **)&this->screwButtonTimer) = &DAT_bf800000;
   }
   else {
-    ((char *)this)[0x518] = (byte)0x1;
-    bVar3 = (this_00)->anyScrews();
+    this->screwButtonOn = (byte)0x1;
+    bVar3 = anyScrews();
     if (bVar3) {
-      *(undefined1 **)((char *)this + 0x51c) = &DAT_bf800000;
+      (*(undefined1 **)&this->screwButtonTimer) = &DAT_bf800000;
       puVar10 = &DAT_bf800000;
     }
     else {
-      puVar10 = *(undefined1 **)((char *)this + 0x51c);
+      puVar10 = (*(undefined1 **)&this->screwButtonTimer);
       if ((float)puVar10 == -1.0) {
-        *(undefined4 *)((char *)this + 0x51c) = 0;
+        (*(undefined4 *)&this->screwButtonTimer) = 0;
         puVar10 = (undefined1 *)0x0;
       }
     }
 LAB_00573898:
     if ((float)puVar10 != -1.0) {
       fVar11 = (float)puVar10 + fVar11;
-      *(float *)((char *)this + 0x51c) = fVar11;
+      this->screwButtonTimer = fVar11;
       if (fVar11 < 1.0) {
-        ((char *)this)[0x519] = (UI_ModuleRepair)(0.7 <= fVar11);
+        this->screwButtonBright = (byte)(0.7 <= fVar11);
       }
       else {
-        ((char *)this)[0x519] = (byte)0x0;
-        *(float *)((char *)this + 0x51c) = fVar11 - 1.0;
+        this->screwButtonBright = (byte)0x0;
+        this->screwButtonTimer = fVar11 - 1.0;
       }
     }
   }
-  if ((UVar1 != ((char *)this)[0x518]) || (UVar2 != ((char *)this)[0x519])) {
+  if ((UVar1 != this->screwButtonOn) || (UVar2 != this->screwButtonBright)) {
     local_5 = true;
     renderButton();
   }
-  if (*(float *)((char *)this + 0x4e0) < 0.0) goto LAB_00573a14;
-  *(float *)((char *)this + 0x4e0) = in_XMM1_Da * 600.0 + *(float *)((char *)this + 0x4e0);
-  if (((char *)this)[0x4dd] == (byte)0x0) {
-    iVar6 = (**(code **)(**(int **)((char *)this + 0x528) + 0xb0))();
-    fVar11 = *(float *)((char *)this + 0x4e0);
-    piVar8 = *(int **)((char *)this + 0x528);
+  if (this->coverAnimTimer < 0.0) goto LAB_00573a14;
+  this->coverAnimTimer = in_XMM1_Da * 600.0 + this->coverAnimTimer;
+  if (this->coverTargetState == (byte)0x0) {
+    iVar6 = (**(code **)(*(*(int **)&this->coverSprite) + 0xb0))();
+    fVar11 = this->coverAnimTimer;
+    piVar8 = (*(int **)&this->coverSprite);
     if (fVar11 < *(float *)(iVar6 + 4)) goto LAB_005739e2;
-    *(undefined4 *)((char *)this + 0x4e0) = 0xc0000000;
+    (*(undefined4 *)&this->coverAnimTimer) = 0xc0000000;
     uVar12 = 0;
   }
   else {
-    iVar6 = (**(code **)(**(int **)((char *)this + 0x528) + 0xb0))();
-    piVar8 = *(int **)((char *)this + 0x528);
-    if (*(float *)((char *)this + 0x4e0) < *(float *)(iVar6 + 4)) {
+    iVar6 = (**(code **)(*(*(int **)&this->coverSprite) + 0xb0))();
+    piVar8 = (*(int **)&this->coverSprite);
+    if (this->coverAnimTimer < *(float *)(iVar6 + 4)) {
       iVar6 = *piVar8;
       iVar7 = (**(code **)(iVar6 + 0xb0))();
-      (**(code **)(iVar6 + 0x48))(0,*(float *)(iVar7 + 4) - *(float *)((char *)this + 0x4e0));
+      (**(code **)(iVar6 + 0x48))(0,*(float *)(iVar7 + 4) - this->coverAnimTimer);
     }
     else {
-      *(undefined1 **)((char *)this + 0x4e0) = &DAT_bf800000;
+      (*(undefined1 **)&this->coverAnimTimer) = &DAT_bf800000;
       fVar11 = 0.0;
 LAB_005739e2:
       (**(code **)(*piVar8 + 0x48))(0,fVar11);
     }
-    piVar8 = *(int **)((char *)this + 0x528);
+    piVar8 = (*(int **)&this->coverSprite);
     uVar12 = 1;
   }
   (**(code **)(*piVar8 + 0xb4))(uVar12);
   setCoverState();
   local_5 = true;
 LAB_00573a14:
-  fVar11 = *(float *)((char *)this + 0x4e4) + in_XMM1_Da;
-  *(float *)((char *)this + 0x4e4) = fVar11;
+  fVar11 = this->screwStepAccum + in_XMM1_Da;
+  this->screwStepAccum = fVar11;
   if (0.025 <= fVar11) {
-    pUVar5 = this + 0x4e8;
+    pUVar5 = ((char *)&this->screwAngle[0]);
     iVar6 = 0;
-    *(float *)((char *)this + 0x4e4) = fVar11 - 0.025;
+    this->screwStepAccum = fVar11 - 0.025;
     do {
       fVar11 = *(float *)pUVar5;
       if ((fVar11 != -2.0) && (fVar11 != -1.0)) {
@@ -1543,9 +1544,9 @@ void UI_ModuleRepair::mouseHoverUpdate(undefined4 param_2, float param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   iVar5 = (**(code **)(*(int *)this + 0xb0))();
-  piVar10 = *(int **)((char *)this + 0x52c);
+  piVar10 = (*(int **)&this->shieldButtonSprite);
   param_3 = *(float *)(iVar5 + 4) - param_3;
-  pSVar6 = (Size *)(**(code **)(**(int **)((char *)this + 0x52c) + 0xb0))();
+  pSVar6 = (Size *)(**(code **)(*(*(int **)&this->shieldButtonSprite) + 0xb0))();
   pVVar7 = (Vec2 *)(**(code **)(*piVar10 + 0x5c))();
   uStack_44 = 0x573bd0;
   this_00 = (Rect *)new (local_28) cocos2d::Rect(pVVar7,pSVar6);
@@ -1700,8 +1701,8 @@ LAB_00573ed6:
       goto LAB_00573f22;
     }
 LAB_00573fd4:
-    piVar1 = *(int **)((char *)this + 0x52c);
-    pSVar5 = (Size *)(**(code **)(**(int **)((char *)this + 0x52c) + 0xb0))();
+    piVar1 = (*(int **)&this->shieldButtonSprite);
+    pSVar5 = (Size *)(**(code **)(*(*(int **)&this->shieldButtonSprite) + 0xb0))();
     pVVar6 = (Vec2 *)(**(code **)(*piVar1 + 0x5c))();
     this_00 = (Rect *)new ((Rect *)&stack0xffffffd8) cocos2d::Rect(pVVar6,pSVar5);
     // [seh] local_8._0_1_ = 1;
@@ -1774,7 +1775,7 @@ LAB_00573fd4:
       iVar4 = 1;
     }
 LAB_00573f22:
-    if (((char *)this)[0x4dc] == (byte)0x0) {
+    if (this->moduleAlive == (byte)0x0) {
       pcVar12 = "Close shield first.";
     }
     else {
@@ -1829,20 +1830,20 @@ int UI_ModuleRepair::getComponentSlot(Vec2 hg_pdb_p0)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uVar2 = 0;
-  iVar4 = *(int *)((char *)this + 0x554);
-  iVar3 = *(int *)((char *)this + 0x558) - iVar4 >> 0x1f;
-  if ((*(int *)((char *)this + 0x558) - iVar4) / 0x14 + iVar3 != iVar3) {
+  iVar4 = (*(int *)&this->selectableRectsBegin);
+  iVar3 = (*(int *)&this->selectableRectsEnd) - iVar4 >> 0x1f;
+  if (((*(int *)&this->selectableRectsEnd) - iVar4) / 0x14 + iVar3 != iVar3) {
     iVar3 = 0;
     do {
       bVar1 = ((Rect *)(iVar3 + iVar4))->containsPoint(hg_pdb_p0);
       if (bVar1) {
         // [seh] ExceptionList = local_10;
-        return *(int *)(*(int *)((char *)this + 0x554) + 0x10 + uVar2 * 0x14);
+        return *(int *)((*(int *)&this->selectableRectsBegin) + 0x10 + uVar2 * 0x14);
       }
       uVar2 = uVar2 + 1;
-      iVar4 = *(int *)((char *)this + 0x554);
+      iVar4 = (*(int *)&this->selectableRectsBegin);
       iVar3 = iVar3 + 0x14;
-    } while (uVar2 < (uint)((*(int *)((char *)this + 0x558) - iVar4) / 0x14));
+    } while (uVar2 < (uint)(((*(int *)&this->selectableRectsEnd) - iVar4) / 0x14));
   }
   // [seh] ExceptionList = local_10;
   return -1;

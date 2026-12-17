@@ -16,45 +16,45 @@ Widget::Widget()
   // [seh] puStack_c = &DAT_005b5397;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)((char *)this + 4) = 0;
-  ((char *)this)[0x18] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0xf;
-  ((char *)this)[0x1c] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x44) = 0;
-  *(undefined4 *)((char *)this + 0x48) = 0xf;
-  ((char *)this)[0x34] = (byte)0x0;
-  ((char *)this)[0x4c] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x50) = 1;
-  *(undefined4 *)((char *)this + 0x54) = 0;
-  *(undefined4 *)((char *)this + 0x7c) = 0;
-  *(undefined4 *)((char *)this + 0x80) = 0;
-  *(undefined4 *)((char *)this + 0x84) = 0;
-  *(undefined4 *)((char *)this + 0xac) = 0;
-  *(undefined2 *)((char *)this + 0xb0) = 0;
-  *(undefined4 *)((char *)this + 0xb4) = 0;
-  *(undefined4 *)((char *)this + 200) = 0;
-  *(undefined4 *)((char *)this + 0xcc) = 0xf;
-  ((char *)this)[0xb8] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xf4) = 0;
-  ((char *)this)[0xf8] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x124) = 0;
-  *(undefined4 *)((char *)this + 300) = 0;
-  *(undefined4 *)((char *)this + 0x154) = 0;
+  this->dataType = 0;
+  this->field_0x018 = (byte)0x0;
+  (*(undefined4 *)((char *)&this->labelText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->labelText + 0x14)) = 0xf;
+  (*(char *)&this->labelText) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->tooltipText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->tooltipText + 0x14)) = 0xf;
+  (*(char *)&this->tooltipText) = (byte)0x0;
+  this->field_0x04c = (byte)0x0;
+  this->valueInt = 1;
+  (*(undefined4 *)&this->valueFloat) = 0;
+  (*(undefined4 *)&this->dataFunctionManager) = 0;
+  this->field_0x080 = 0;
+  this->field_0x084 = 0;
+  (*(undefined4 *)&this->field_0x0ac) = 0;
+  (*(undefined2 *)&this->field_0x0b0) = 0;
+  this->field_0x0b4 = 0;
+  (*(undefined4 *)((char *)&this->existFunctionName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->existFunctionName + 0x14)) = 0xf;
+  (*(char *)&this->existFunctionName) = (byte)0x0;
+  (*(undefined4 *)&this->checkFunctionManager) = 0;
+  this->field_0x0f8 = (byte)0x0;
+  (*(undefined4 *)&this->field_0x124) = 0;
+  this->field_0x12c = 0;
+  (*(undefined4 *)&this->textFunctionManager) = 0;
   // [seh] local_8 = 7;
-  *(undefined4 *)((char *)this + 0x158) = 0;
-  *(undefined4 *)((char *)this + 0x15c) = 99;
-  *(undefined4 *)((char *)this + 0x160) = 0;
-  *(undefined4 *)((char *)this + 0x164) = 0x43;
-  *(undefined4 *)((char *)this + 0x168) = 0;
-  *(undefined4 *)((char *)this + 0x16c) = 0;
+  this->field_0x158 = 0;
+  this->field_0x15c = 99;
+  (*(undefined4 *)&this->field_0x160) = 0;
+  this->field_0x164 = 0x43;
+  (*(undefined4 *)&this->optionsHead) = 0;
+  this->optionsCount = 0;
   p_Var1 = ghidra::lib::_Tree_comp_alloc___Buyheadnode((ghidra::lib::_Tree_comp_alloc_t *)this);
-  *(ghidra::lib::_Tree_node_t **)((char *)this + 0x168) = p_Var1;
-  ((char *)this)[0x170] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x174) = 0;
-  *(undefined4 *)((char *)this + 0x178) = 0;
-  *(undefined4 *)((char *)this + 0x17c) = 0;
-  *(undefined4 *)((char *)this + 0x180) = 0;
+  (*(ghidra::lib::_Tree_node_t **)&this->optionsHead) = p_Var1;
+  this->field_0x170 = (byte)0x0;
+  this->field_0x174 = 0;
+  this->field_0x178 = 0;
+  this->field_0x17c = 0;
+  this->field_0x180 = 0;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -81,31 +81,31 @@ Widget::~Widget()
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = this;
-  ghidra::lib::_Tree__erase((ghidra::lib::_Tree_t *)((char *)this + 0x168),&local_14,**(undefined4 **)((char *)this + 0x168),
-                      *(undefined4 **)((char *)this + 0x168));
-  operator_delete(*(void **)((char *)this + 0x168),(nothrow_t *)&DAT_00000040);
+  ghidra::lib::_Tree__erase((ghidra::lib::_Tree_t *)&this->optionsHead,&local_14,*(*(undefined4 **)&this->optionsHead),
+                      (*(undefined4 **)&this->optionsHead));
+  operator_delete(this->optionsHead,(nothrow_t *)&DAT_00000040);
   // [seh] local_8 = 0;
-  pWVar1 = *(Widget **)((char *)this + 0x154);
+  pWVar1 = (*(Widget **)&this->textFunctionManager);
   if (pWVar1 != (Widget *)0x0) {
-    (**(code **)(*(int *)pWVar1 + 0x10))(pWVar1 != this + 0x130,uVar3);
-    *(undefined4 *)((char *)this + 0x154) = 0;
+    (**(code **)(*(int *)pWVar1 + 0x10))(pWVar1 != (Widget *)((char *)&this->textFunctionStorage),uVar3);
+    (*(undefined4 *)&this->textFunctionManager) = 0;
   }
   // [seh] local_8 = 1;
-  pWVar1 = *(Widget **)((char *)this + 0x124);
+  pWVar1 = (*(Widget **)&this->field_0x124);
   if (pWVar1 != (Widget *)0x0) {
-    (**(code **)(*(int *)pWVar1 + 0x10))(pWVar1 != this + 0x100);
-    *(undefined4 *)((char *)this + 0x124) = 0;
+    (**(code **)(*(int *)pWVar1 + 0x10))(pWVar1 != (Widget *)((char *)&this->field_0x100));
+    (*(undefined4 *)&this->field_0x124) = 0;
   }
   // [seh] local_8 = 2;
-  pWVar1 = *(Widget **)((char *)this + 0xf4);
+  pWVar1 = (*(Widget **)&this->checkFunctionManager);
   if (pWVar1 != (Widget *)0x0) {
-    (**(code **)(*(int *)pWVar1 + 0x10))(pWVar1 != this + 0xd0);
-    *(undefined4 *)((char *)this + 0xf4) = 0;
+    (**(code **)(*(int *)pWVar1 + 0x10))(pWVar1 != (Widget *)((char *)&this->checkFunctionStorage));
+    (*(undefined4 *)&this->checkFunctionManager) = 0;
   }
   // [seh] local_8 = 0xffffffff;
-  uVar3 = *(uint *)((char *)this + 0xcc);
+  uVar3 = (*(uint *)((char *)&this->existFunctionName + 0x14));
   if (0xf < uVar3) {
-    pvVar2 = *(void **)((char *)this + 0xb8);
+    pvVar2 = (*(void **)&this->existFunctionName);
     pnVar5 = (nothrow_t *)(uVar3 + 1);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -115,24 +115,24 @@ Widget::~Widget()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 200) = 0;
-  *(undefined4 *)((char *)this + 0xcc) = 0xf;
-  ((char *)this)[0xb8] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->existFunctionName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->existFunctionName + 0x14)) = 0xf;
+  (*(char *)&this->existFunctionName) = (byte)0x0;
   // [seh] local_8 = 3;
-  pWVar1 = *(Widget **)((char *)this + 0xac);
+  pWVar1 = (*(Widget **)&this->field_0x0ac);
   if (pWVar1 != (Widget *)0x0) {
-    (**(code **)(*(int *)pWVar1 + 0x10))(pWVar1 != this + 0x88);
-    *(undefined4 *)((char *)this + 0xac) = 0;
+    (**(code **)(*(int *)pWVar1 + 0x10))(pWVar1 != (Widget *)((char *)&this->field_0x088));
+    (*(undefined4 *)&this->field_0x0ac) = 0;
   }
   // [seh] local_8 = 4;
-  pWVar1 = *(Widget **)((char *)this + 0x7c);
+  pWVar1 = (*(Widget **)&this->dataFunctionManager);
   if (pWVar1 != (Widget *)0x0) {
-    (**(code **)(*(int *)pWVar1 + 0x10))(pWVar1 != this + 0x58);
-    *(undefined4 *)((char *)this + 0x7c) = 0;
+    (**(code **)(*(int *)pWVar1 + 0x10))(pWVar1 != (Widget *)((char *)&this->dataFunctionStorage));
+    (*(undefined4 *)&this->dataFunctionManager) = 0;
   }
-  uVar3 = *(uint *)((char *)this + 0x48);
+  uVar3 = (*(uint *)((char *)&this->tooltipText + 0x14));
   if (0xf < uVar3) {
-    pvVar2 = *(void **)((char *)this + 0x34);
+    pvVar2 = (*(void **)&this->tooltipText);
     pnVar5 = (nothrow_t *)(uVar3 + 1);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -142,12 +142,12 @@ Widget::~Widget()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x44) = 0;
-  *(undefined4 *)((char *)this + 0x48) = 0xf;
-  ((char *)this)[0x34] = (byte)0x0;
-  uVar3 = *(uint *)((char *)this + 0x30);
+  (*(undefined4 *)((char *)&this->tooltipText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->tooltipText + 0x14)) = 0xf;
+  (*(char *)&this->tooltipText) = (byte)0x0;
+  uVar3 = (*(uint *)((char *)&this->labelText + 0x14));
   if (0xf < uVar3) {
-    pvVar2 = *(void **)((char *)this + 0x1c);
+    pvVar2 = (*(void **)&this->labelText);
     pnVar5 = (nothrow_t *)(uVar3 + 1);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -161,9 +161,9 @@ LAB_0046623a:
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0xf;
-  ((char *)this)[0x1c] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->labelText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->labelText + 0x14)) = 0xf;
+  (*(char *)&this->labelText) = (byte)0x0;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -187,77 +187,77 @@ Widget::Widget(Widget * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)this = *(undefined4 *)param_1;
-  *(undefined4 *)((char *)this + 4) = *(undefined4 *)(param_1 + 4);
-  *(undefined4 *)((char *)this + 8) = *(undefined4 *)(param_1 + 8);
-  *(undefined4 *)((char *)this + 0xc) = *(undefined4 *)(param_1 + 0xc);
-  *(undefined4 *)((char *)this + 0x10) = *(undefined4 *)(param_1 + 0x10);
-  *(undefined4 *)((char *)this + 0x14) = *(undefined4 *)(param_1 + 0x14);
-  ((char *)this)[0x18] = param_1[0x18];
+  this->typeId = param_1->typeId;
+  this->dataType = param_1->dataType;
+  this->posX = param_1->posX;
+  this->posY = param_1->posY;
+  this->width = param_1->width;
+  this->height = param_1->height;
+  this->field_0x018 = param_1->field_0x018;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x1c),(std::string *)(param_1 + 0x1c));
+            ((std::string *)&this->labelText,(std::string *)&param_1->labelText);
   // [seh] local_8 = 0;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x34),(std::string *)(param_1 + 0x34));
-  ((char *)this)[0x4c] = param_1[0x4c];
-  *(undefined4 *)((char *)this + 0x50) = *(undefined4 *)(param_1 + 0x50);
-  *(undefined4 *)((char *)this + 0x54) = *(undefined4 *)(param_1 + 0x54);
-  *(undefined4 *)((char *)this + 0x7c) = 0;
+            ((std::string *)&this->tooltipText,(std::string *)&param_1->tooltipText);
+  this->field_0x04c = param_1->field_0x04c;
+  this->valueInt = param_1->valueInt;
+  (*(undefined4 *)&this->valueFloat) = (*(undefined4 *)&param_1->valueFloat);
+  (*(undefined4 *)&this->dataFunctionManager) = 0;
   // [seh] local_8._0_1_ = 2;
-  if (*(undefined4 **)(param_1 + 0x7c) != (undefined4 *)0x0) {
-    uVar4 = (**(code **)**(undefined4 **)(param_1 + 0x7c))(this + 0x58,uVar3);
-    *(undefined4 *)((char *)this + 0x7c) = uVar4;
+  if ((*(undefined4 **)&param_1->dataFunctionManager) != (undefined4 *)0x0) {
+    uVar4 = (**(code **)*(*(undefined4 **)&param_1->dataFunctionManager))((Widget *)((char *)&this->dataFunctionStorage),uVar3);
+    (*(undefined4 *)&this->dataFunctionManager) = uVar4;
   }
-  *(undefined4 *)((char *)this + 0x80) = *(undefined4 *)(param_1 + 0x80);
-  *(undefined4 *)((char *)this + 0x84) = *(undefined4 *)(param_1 + 0x84);
-  *(undefined4 *)((char *)this + 0xac) = 0;
+  this->field_0x080 = param_1->field_0x080;
+  this->field_0x084 = param_1->field_0x084;
+  (*(undefined4 *)&this->field_0x0ac) = 0;
   // [seh] local_8._0_1_ = 4;
-  if (*(undefined4 **)(param_1 + 0xac) != (undefined4 *)0x0) {
-    uVar4 = (**(code **)**(undefined4 **)(param_1 + 0xac))((char *)this + 0x88);
-    *(undefined4 *)((char *)this + 0xac) = uVar4;
+  if ((*(undefined4 **)&param_1->field_0x0ac) != (undefined4 *)0x0) {
+    uVar4 = (**(code **)*(*(undefined4 **)&param_1->field_0x0ac))((char *)&this->field_0x088);
+    (*(undefined4 *)&this->field_0x0ac) = uVar4;
   }
   // [seh] local_8._0_1_ = 5;
-  ((char *)this)[0xb0] = param_1[0xb0];
-  ((char *)this)[0xb1] = param_1[0xb1];
-  *(undefined4 *)((char *)this + 0xb4) = *(undefined4 *)(param_1 + 0xb4);
+  this->field_0x0b0 = param_1->field_0x0b0;
+  this->field_0x0b1 = param_1->field_0x0b1;
+  this->field_0x0b4 = param_1->field_0x0b4;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0xb8),(std::string *)(param_1 + 0xb8));
-  *(undefined4 *)((char *)this + 0xf4) = 0;
+            ((std::string *)&this->existFunctionName,(std::string *)&param_1->existFunctionName);
+  (*(undefined4 *)&this->checkFunctionManager) = 0;
   // [seh] local_8._0_1_ = 7;
-  if (*(undefined4 **)(param_1 + 0xf4) != (undefined4 *)0x0) {
-    uVar4 = (**(code **)**(undefined4 **)(param_1 + 0xf4))((char *)this + 0xd0);
-    *(undefined4 *)((char *)this + 0xf4) = uVar4;
+  if ((*(undefined4 **)&param_1->checkFunctionManager) != (undefined4 *)0x0) {
+    uVar4 = (**(code **)*(*(undefined4 **)&param_1->checkFunctionManager))((char *)&this->checkFunctionStorage);
+    (*(undefined4 *)&this->checkFunctionManager) = uVar4;
   }
-  ((char *)this)[0xf8] = param_1[0xf8];
-  *(undefined4 *)((char *)this + 0x124) = 0;
+  this->field_0x0f8 = param_1->field_0x0f8;
+  (*(undefined4 *)&this->field_0x124) = 0;
   // [seh] local_8._0_1_ = 9;
-  if (*(undefined4 **)(param_1 + 0x124) != (undefined4 *)0x0) {
-    uVar4 = (**(code **)**(undefined4 **)(param_1 + 0x124))((char *)this + 0x100);
-    *(undefined4 *)((char *)this + 0x124) = uVar4;
+  if ((*(undefined4 **)&param_1->field_0x124) != (undefined4 *)0x0) {
+    uVar4 = (**(code **)*(*(undefined4 **)&param_1->field_0x124))((char *)&this->field_0x100);
+    (*(undefined4 *)&this->field_0x124) = uVar4;
   }
-  *(undefined4 *)((char *)this + 0x128) = *(undefined4 *)(param_1 + 0x128);
-  *(undefined4 *)((char *)this + 300) = *(undefined4 *)(param_1 + 300);
-  *(undefined4 *)((char *)this + 0x154) = 0;
+  this->field_0x128 = param_1->field_0x128;
+  this->field_0x12c = param_1->field_0x12c;
+  (*(undefined4 *)&this->textFunctionManager) = 0;
   // [seh] local_8._0_1_ = 0xb;
-  if (*(undefined4 **)(param_1 + 0x154) != (undefined4 *)0x0) {
-    uVar4 = (**(code **)**(undefined4 **)(param_1 + 0x154))((char *)this + 0x130);
-    *(undefined4 *)((char *)this + 0x154) = uVar4;
+  if ((*(undefined4 **)&param_1->textFunctionManager) != (undefined4 *)0x0) {
+    uVar4 = (**(code **)*(*(undefined4 **)&param_1->textFunctionManager))((char *)&this->textFunctionStorage);
+    (*(undefined4 *)&this->textFunctionManager) = uVar4;
   }
   // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
-  *(undefined4 *)((char *)this + 0x158) = *(undefined4 *)(param_1 + 0x158);
-  *(undefined4 *)((char *)this + 0x15c) = *(undefined4 *)(param_1 + 0x15c);
-  *(undefined4 *)((char *)this + 0x160) = *(undefined4 *)(param_1 + 0x160);
-  *(undefined4 *)((char *)this + 0x164) = *(undefined4 *)(param_1 + 0x164);
+  this->field_0x158 = param_1->field_0x158;
+  this->field_0x15c = param_1->field_0x15c;
+  (*(undefined4 *)&this->field_0x160) = (*(undefined4 *)&param_1->field_0x160);
+  this->field_0x164 = param_1->field_0x164;
   std::_Tree<>::ghidra::lib::_Tree_t<>
-            ((ghidra::lib::_Tree_t *)((char *)this + 0x168),(ghidra::lib::_Tree_t *)(param_1 + 0x168),(ghidra::lib::allocator_t *)((char *)this + 0x168));
-  ((char *)this)[0x170] = param_1[0x170];
-  uVar4 = *(undefined4 *)(param_1 + 0x178);
-  uVar1 = *(undefined4 *)(param_1 + 0x17c);
-  uVar2 = *(undefined4 *)(param_1 + 0x180);
-  *(undefined4 *)((char *)this + 0x174) = *(undefined4 *)(param_1 + 0x174);
-  *(undefined4 *)((char *)this + 0x178) = uVar4;
-  *(undefined4 *)((char *)this + 0x17c) = uVar1;
-  *(undefined4 *)((char *)this + 0x180) = uVar2;
+            ((ghidra::lib::_Tree_t *)&this->optionsHead,(ghidra::lib::_Tree_t *)&param_1->optionsHead,(ghidra::lib::allocator_t *)&this->optionsHead);
+  this->field_0x170 = param_1->field_0x170;
+  uVar4 = param_1->field_0x178;
+  uVar1 = param_1->field_0x17c;
+  uVar2 = param_1->field_0x180;
+  this->field_0x174 = param_1->field_0x174;
+  this->field_0x178 = uVar4;
+  this->field_0x17c = uVar1;
+  this->field_0x180 = uVar2;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -286,190 +286,190 @@ Widget::Widget(Widget * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar4 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)this = *(undefined4 *)param_1;
-  *(undefined4 *)((char *)this + 4) = *(undefined4 *)(param_1 + 4);
-  *(undefined4 *)((char *)this + 8) = *(undefined4 *)(param_1 + 8);
-  *(undefined4 *)((char *)this + 0xc) = *(undefined4 *)(param_1 + 0xc);
-  *(undefined4 *)((char *)this + 0x10) = *(undefined4 *)(param_1 + 0x10);
-  *(undefined4 *)((char *)this + 0x14) = *(undefined4 *)(param_1 + 0x14);
-  ((char *)this)[0x18] = param_1[0x18];
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  uVar5 = *(undefined4 *)(param_1 + 0x20);
-  uVar1 = *(undefined4 *)(param_1 + 0x24);
-  uVar2 = *(undefined4 *)(param_1 + 0x28);
-  *(undefined4 *)((char *)this + 0x1c) = *(undefined4 *)(param_1 + 0x1c);
-  *(undefined4 *)((char *)this + 0x20) = uVar5;
-  *(undefined4 *)((char *)this + 0x24) = uVar1;
-  *(undefined4 *)((char *)this + 0x28) = uVar2;
-  *(undefined8 *)((char *)this + 0x2c) = *(undefined8 *)(param_1 + 0x2c);
-  *(undefined4 *)(param_1 + 0x2c) = 0;
-  *(undefined4 *)(param_1 + 0x30) = 0xf;
+  this->typeId = param_1->typeId;
+  this->dataType = param_1->dataType;
+  this->posX = param_1->posX;
+  this->posY = param_1->posY;
+  this->width = param_1->width;
+  this->height = param_1->height;
+  this->field_0x018 = param_1->field_0x018;
+  (*(undefined4 *)((char *)&this->labelText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->labelText + 0x14)) = 0;
+  uVar5 = (*(undefined4 *)((char *)&param_1->labelText + 0x4));
+  uVar1 = (*(undefined4 *)((char *)&param_1->labelText + 0x8));
+  uVar2 = (*(undefined4 *)((char *)&param_1->labelText + 0xc));
+  (*(undefined4 *)&this->labelText) = (*(undefined4 *)&param_1->labelText);
+  (*(undefined4 *)((char *)&this->labelText + 0x4)) = uVar5;
+  (*(undefined4 *)((char *)&this->labelText + 0x8)) = uVar1;
+  (*(undefined4 *)((char *)&this->labelText + 0xc)) = uVar2;
+  (*(undefined8 *)((char *)&this->labelText + 0x10)) = (*(undefined8 *)((char *)&param_1->labelText + 0x10));
+  (*(undefined4 *)((char *)&param_1->labelText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&param_1->labelText + 0x14)) = 0xf;
   ((byte *)(param_1))[0x1c] = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0;
-  *(undefined4 *)((char *)this + 0x48) = 0;
-  uVar5 = *(undefined4 *)(param_1 + 0x38);
-  uVar1 = *(undefined4 *)(param_1 + 0x3c);
-  uVar2 = *(undefined4 *)(param_1 + 0x40);
-  *(undefined4 *)((char *)this + 0x34) = *(undefined4 *)(param_1 + 0x34);
-  *(undefined4 *)((char *)this + 0x38) = uVar5;
-  *(undefined4 *)((char *)this + 0x3c) = uVar1;
-  *(undefined4 *)((char *)this + 0x40) = uVar2;
-  *(undefined8 *)((char *)this + 0x44) = *(undefined8 *)(param_1 + 0x44);
-  *(undefined4 *)(param_1 + 0x44) = 0;
-  *(undefined4 *)(param_1 + 0x48) = 0xf;
+  (*(undefined4 *)((char *)&this->tooltipText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->tooltipText + 0x14)) = 0;
+  uVar5 = (*(undefined4 *)((char *)&param_1->tooltipText + 0x4));
+  uVar1 = (*(undefined4 *)((char *)&param_1->tooltipText + 0x8));
+  uVar2 = (*(undefined4 *)((char *)&param_1->tooltipText + 0xc));
+  (*(undefined4 *)&this->tooltipText) = (*(undefined4 *)&param_1->tooltipText);
+  (*(undefined4 *)((char *)&this->tooltipText + 0x4)) = uVar5;
+  (*(undefined4 *)((char *)&this->tooltipText + 0x8)) = uVar1;
+  (*(undefined4 *)((char *)&this->tooltipText + 0xc)) = uVar2;
+  (*(undefined8 *)((char *)&this->tooltipText + 0x10)) = (*(undefined8 *)((char *)&param_1->tooltipText + 0x10));
+  (*(undefined4 *)((char *)&param_1->tooltipText + 0x10)) = 0;
+  (*(undefined4 *)((char *)&param_1->tooltipText + 0x14)) = 0xf;
   ((byte *)(param_1))[0x34] = 0;
-  ((char *)this)[0x4c] = param_1[0x4c];
-  *(undefined4 *)((char *)this + 0x50) = *(undefined4 *)(param_1 + 0x50);
-  *(undefined4 *)((char *)this + 0x54) = *(undefined4 *)(param_1 + 0x54);
-  *(undefined4 *)((char *)this + 0x7c) = 0;
+  this->field_0x04c = param_1->field_0x04c;
+  this->valueInt = param_1->valueInt;
+  (*(undefined4 *)&this->valueFloat) = (*(undefined4 *)&param_1->valueFloat);
+  (*(undefined4 *)&this->dataFunctionManager) = 0;
   uStack_7 = 0;
   uVar3 = uStack_7;
   // [seh] local_8 = 2;
   uStack_7 = 0;
-  pWVar7 = *(Widget **)(param_1 + 0x7c);
+  pWVar7 = (*(Widget **)&param_1->dataFunctionManager);
   if (pWVar7 != (Widget *)0x0) {
-    if (pWVar7 == param_1 + 0x58) {
-      uVar5 = (**(code **)(*(int *)pWVar7 + 4))(this + 0x58,uVar4);
-      *(undefined4 *)((char *)this + 0x7c) = uVar5;
+    if (pWVar7 == (Widget *)((char *)&param_1->dataFunctionStorage)) {
+      uVar5 = (**(code **)(*(int *)pWVar7 + 4))((Widget *)((char *)&this->dataFunctionStorage),uVar4);
+      (*(undefined4 *)&this->dataFunctionManager) = uVar5;
       // [seh] local_8 = 3;
-      pWVar7 = *(Widget **)(param_1 + 0x7c);
+      pWVar7 = (*(Widget **)&param_1->dataFunctionManager);
       uVar3 = uStack_7;
       if (pWVar7 != (Widget *)0x0) {
-        (**(code **)(*(int *)pWVar7 + 0x10))(pWVar7 != param_1 + 0x58);
-        *(undefined4 *)(param_1 + 0x7c) = 0;
+        (**(code **)(*(int *)pWVar7 + 0x10))(pWVar7 != (Widget *)((char *)&param_1->dataFunctionStorage));
+        (*(undefined4 *)&param_1->dataFunctionManager) = 0;
         uVar3 = uStack_7;
       }
     }
     else {
-      *(Widget **)((char *)this + 0x7c) = pWVar7;
-      *(undefined4 *)(param_1 + 0x7c) = 0;
+      (*(Widget **)&this->dataFunctionManager) = pWVar7;
+      (*(undefined4 *)&param_1->dataFunctionManager) = 0;
       uVar3 = uStack_7;
     }
   }
   uStack_7 = uVar3;
-  *(undefined4 *)((char *)this + 0x80) = *(undefined4 *)(param_1 + 0x80);
-  *(undefined4 *)((char *)this + 0x84) = *(undefined4 *)(param_1 + 0x84);
-  *(undefined4 *)((char *)this + 0xac) = 0;
+  this->field_0x080 = param_1->field_0x080;
+  this->field_0x084 = param_1->field_0x084;
+  (*(undefined4 *)&this->field_0x0ac) = 0;
   // [seh] local_8 = 5;
-  pWVar7 = *(Widget **)(param_1 + 0xac);
+  pWVar7 = (*(Widget **)&param_1->field_0x0ac);
   if (pWVar7 != (Widget *)0x0) {
-    if (pWVar7 == param_1 + 0x88) {
-      uVar5 = (**(code **)(*(int *)pWVar7 + 4))((char *)this + 0x88);
-      *(undefined4 *)((char *)this + 0xac) = uVar5;
+    if (pWVar7 == (Widget *)((char *)&param_1->field_0x088)) {
+      uVar5 = (**(code **)(*(int *)pWVar7 + 4))((char *)&this->field_0x088);
+      (*(undefined4 *)&this->field_0x0ac) = uVar5;
       // [seh] local_8 = 6;
-      pWVar7 = *(Widget **)(param_1 + 0xac);
+      pWVar7 = (*(Widget **)&param_1->field_0x0ac);
       if (pWVar7 != (Widget *)0x0) {
-        (**(code **)(*(int *)pWVar7 + 0x10))(pWVar7 != param_1 + 0x88);
-        *(undefined4 *)(param_1 + 0xac) = 0;
+        (**(code **)(*(int *)pWVar7 + 0x10))(pWVar7 != (Widget *)((char *)&param_1->field_0x088));
+        (*(undefined4 *)&param_1->field_0x0ac) = 0;
       }
     }
     else {
-      *(Widget **)((char *)this + 0xac) = pWVar7;
-      *(undefined4 *)(param_1 + 0xac) = 0;
+      (*(Widget **)&this->field_0x0ac) = pWVar7;
+      (*(undefined4 *)&param_1->field_0x0ac) = 0;
     }
   }
-  ((char *)this)[0xb0] = param_1[0xb0];
-  ((char *)this)[0xb1] = param_1[0xb1];
-  *(undefined4 *)((char *)this + 0xb4) = *(undefined4 *)(param_1 + 0xb4);
-  *(undefined4 *)((char *)this + 200) = 0;
-  *(undefined4 *)((char *)this + 0xcc) = 0;
-  uVar5 = *(undefined4 *)(param_1 + 0xbc);
-  uVar1 = *(undefined4 *)(param_1 + 0xc0);
-  uVar2 = *(undefined4 *)(param_1 + 0xc4);
-  *(undefined4 *)((char *)this + 0xb8) = *(undefined4 *)(param_1 + 0xb8);
-  *(undefined4 *)((char *)this + 0xbc) = uVar5;
-  *(undefined4 *)((char *)this + 0xc0) = uVar1;
-  *(undefined4 *)((char *)this + 0xc4) = uVar2;
-  *(undefined8 *)((char *)this + 200) = *(undefined8 *)(param_1 + 200);
-  *(undefined4 *)(param_1 + 200) = 0;
-  *(undefined4 *)(param_1 + 0xcc) = 0xf;
+  this->field_0x0b0 = param_1->field_0x0b0;
+  this->field_0x0b1 = param_1->field_0x0b1;
+  this->field_0x0b4 = param_1->field_0x0b4;
+  (*(undefined4 *)((char *)&this->existFunctionName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->existFunctionName + 0x14)) = 0;
+  uVar5 = (*(undefined4 *)((char *)&param_1->existFunctionName + 0x4));
+  uVar1 = (*(undefined4 *)((char *)&param_1->existFunctionName + 0x8));
+  uVar2 = (*(undefined4 *)((char *)&param_1->existFunctionName + 0xc));
+  (*(undefined4 *)&this->existFunctionName) = (*(undefined4 *)&param_1->existFunctionName);
+  (*(undefined4 *)((char *)&this->existFunctionName + 0x4)) = uVar5;
+  (*(undefined4 *)((char *)&this->existFunctionName + 0x8)) = uVar1;
+  (*(undefined4 *)((char *)&this->existFunctionName + 0xc)) = uVar2;
+  (*(undefined8 *)((char *)&this->existFunctionName + 0x10)) = (*(undefined8 *)((char *)&param_1->existFunctionName + 0x10));
+  (*(undefined4 *)((char *)&param_1->existFunctionName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&param_1->existFunctionName + 0x14)) = 0xf;
   ((byte *)(param_1))[0xb8] = 0;
-  *(undefined4 *)((char *)this + 0xf4) = 0;
+  (*(undefined4 *)&this->checkFunctionManager) = 0;
   // [seh] local_8 = 9;
-  pWVar7 = *(Widget **)(param_1 + 0xf4);
+  pWVar7 = (*(Widget **)&param_1->checkFunctionManager);
   if (pWVar7 != (Widget *)0x0) {
-    if (pWVar7 == param_1 + 0xd0) {
-      uVar5 = (**(code **)(*(int *)pWVar7 + 4))((char *)this + 0xd0);
-      *(undefined4 *)((char *)this + 0xf4) = uVar5;
+    if (pWVar7 == (Widget *)((char *)&param_1->checkFunctionStorage)) {
+      uVar5 = (**(code **)(*(int *)pWVar7 + 4))((char *)&this->checkFunctionStorage);
+      (*(undefined4 *)&this->checkFunctionManager) = uVar5;
       // [seh] local_8 = 10;
-      pWVar7 = *(Widget **)(param_1 + 0xf4);
+      pWVar7 = (*(Widget **)&param_1->checkFunctionManager);
       if (pWVar7 != (Widget *)0x0) {
-        (**(code **)(*(int *)pWVar7 + 0x10))(pWVar7 != param_1 + 0xd0);
-        *(undefined4 *)(param_1 + 0xf4) = 0;
+        (**(code **)(*(int *)pWVar7 + 0x10))(pWVar7 != (Widget *)((char *)&param_1->checkFunctionStorage));
+        (*(undefined4 *)&param_1->checkFunctionManager) = 0;
       }
     }
     else {
-      *(Widget **)((char *)this + 0xf4) = pWVar7;
-      *(undefined4 *)(param_1 + 0xf4) = 0;
+      (*(Widget **)&this->checkFunctionManager) = pWVar7;
+      (*(undefined4 *)&param_1->checkFunctionManager) = 0;
     }
   }
-  ((char *)this)[0xf8] = param_1[0xf8];
-  *(undefined4 *)((char *)this + 0x124) = 0;
+  this->field_0x0f8 = param_1->field_0x0f8;
+  (*(undefined4 *)&this->field_0x124) = 0;
   // [seh] local_8 = 0xc;
-  pWVar7 = *(Widget **)(param_1 + 0x124);
+  pWVar7 = (*(Widget **)&param_1->field_0x124);
   if (pWVar7 != (Widget *)0x0) {
-    if (pWVar7 == param_1 + 0x100) {
-      uVar5 = (**(code **)(*(int *)pWVar7 + 4))((char *)this + 0x100);
-      *(undefined4 *)((char *)this + 0x124) = uVar5;
+    if (pWVar7 == (Widget *)((char *)&param_1->field_0x100)) {
+      uVar5 = (**(code **)(*(int *)pWVar7 + 4))((char *)&this->field_0x100);
+      (*(undefined4 *)&this->field_0x124) = uVar5;
       // [seh] local_8 = 0xd;
-      pWVar7 = *(Widget **)(param_1 + 0x124);
+      pWVar7 = (*(Widget **)&param_1->field_0x124);
       if (pWVar7 != (Widget *)0x0) {
-        (**(code **)(*(int *)pWVar7 + 0x10))(pWVar7 != param_1 + 0x100);
-        *(undefined4 *)(param_1 + 0x124) = 0;
+        (**(code **)(*(int *)pWVar7 + 0x10))(pWVar7 != (Widget *)((char *)&param_1->field_0x100));
+        (*(undefined4 *)&param_1->field_0x124) = 0;
       }
     }
     else {
-      *(Widget **)((char *)this + 0x124) = pWVar7;
-      *(undefined4 *)(param_1 + 0x124) = 0;
+      (*(Widget **)&this->field_0x124) = pWVar7;
+      (*(undefined4 *)&param_1->field_0x124) = 0;
     }
   }
-  *(undefined4 *)((char *)this + 0x128) = *(undefined4 *)(param_1 + 0x128);
-  *(undefined4 *)((char *)this + 300) = *(undefined4 *)(param_1 + 300);
-  *(undefined4 *)((char *)this + 0x154) = 0;
+  this->field_0x128 = param_1->field_0x128;
+  this->field_0x12c = param_1->field_0x12c;
+  (*(undefined4 *)&this->textFunctionManager) = 0;
   // [seh] local_8 = 0xf;
-  this_00 = *(ghidra::lib::_Tree_comp_alloc_t **)(param_1 + 0x154);
+  this_00 = (*(ghidra::lib::_Tree_comp_alloc_t **)&param_1->textFunctionManager);
   if (this_00 != (ghidra::lib::_Tree_comp_alloc_t *)0x0) {
-    if (this_00 == (ghidra::lib::_Tree_comp_alloc_t *)(param_1 + 0x130)) {
-      uVar5 = (**(code **)(*(int *)this_00 + 4))((char *)this + 0x130);
-      *(undefined4 *)((char *)this + 0x154) = uVar5;
+    if (this_00 ==(ghidra::lib::_Tree_comp_alloc_t *)&param_1->textFunctionStorage) {
+      uVar5 = (**(code **)(*(int *)this_00 + 4))((char *)&this->textFunctionStorage);
+      (*(undefined4 *)&this->textFunctionManager) = uVar5;
       // [seh] local_8 = 0x10;
-      pWVar7 = *(Widget **)(param_1 + 0x154);
+      pWVar7 = (*(Widget **)&param_1->textFunctionManager);
       this_00 = (ghidra::lib::_Tree_comp_alloc_t *)0x0;
       if (pWVar7 != (Widget *)0x0) {
-        (**(code **)(*(int *)pWVar7 + 0x10))(pWVar7 != param_1 + 0x130);
-        *(undefined4 *)(param_1 + 0x154) = 0;
+        (**(code **)(*(int *)pWVar7 + 0x10))(pWVar7 != (Widget *)((char *)&param_1->textFunctionStorage));
+        (*(undefined4 *)&param_1->textFunctionManager) = 0;
         this_00 = extraout_ECX;
       }
     }
     else {
-      *(ghidra::lib::_Tree_comp_alloc_t **)((char *)this + 0x154) = this_00;
-      *(undefined4 *)(param_1 + 0x154) = 0;
+      (*(ghidra::lib::_Tree_comp_alloc_t **)&this->textFunctionManager) = this_00;
+      (*(undefined4 *)&param_1->textFunctionManager) = 0;
     }
   }
   local_8 = CONCAT31(uStack_7,0x11);
-  *(undefined4 *)((char *)this + 0x158) = *(undefined4 *)(param_1 + 0x158);
-  *(undefined4 *)((char *)this + 0x15c) = *(undefined4 *)(param_1 + 0x15c);
-  *(undefined4 *)((char *)this + 0x160) = *(undefined4 *)(param_1 + 0x160);
-  *(undefined4 *)((char *)this + 0x164) = *(undefined4 *)(param_1 + 0x164);
-  pWVar7 = this + 0x168;
+  this->field_0x158 = param_1->field_0x158;
+  this->field_0x15c = param_1->field_0x15c;
+  (*(undefined4 *)&this->field_0x160) = (*(undefined4 *)&param_1->field_0x160);
+  this->field_0x164 = param_1->field_0x164;
+  pWVar7 = (Widget *)((char *)&this->optionsHead);
   *(undefined4 *)pWVar7 = 0;
-  *(undefined4 *)((char *)this + 0x16c) = 0;
+  this->optionsCount = 0;
   p_Var6 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_00);
   *(ghidra::lib::_Tree_node_t **)pWVar7 = p_Var6;
-  *(undefined4 *)pWVar7 = *(undefined4 *)(param_1 + 0x168);
-  *(ghidra::lib::_Tree_node_t **)(param_1 + 0x168) = p_Var6;
-  uVar5 = *(undefined4 *)((char *)this + 0x16c);
-  *(undefined4 *)((char *)this + 0x16c) = *(undefined4 *)(param_1 + 0x16c);
-  *(undefined4 *)(param_1 + 0x16c) = uVar5;
-  ((char *)this)[0x170] = param_1[0x170];
-  uVar5 = *(undefined4 *)(param_1 + 0x178);
-  uVar1 = *(undefined4 *)(param_1 + 0x17c);
-  uVar2 = *(undefined4 *)(param_1 + 0x180);
-  *(undefined4 *)((char *)this + 0x174) = *(undefined4 *)(param_1 + 0x174);
-  *(undefined4 *)((char *)this + 0x178) = uVar5;
-  *(undefined4 *)((char *)this + 0x17c) = uVar1;
-  *(undefined4 *)((char *)this + 0x180) = uVar2;
+  *(undefined4 *)pWVar7 = (*(undefined4 *)&param_1->optionsHead);
+  (*(ghidra::lib::_Tree_node_t **)&param_1->optionsHead) = p_Var6;
+  uVar5 = this->optionsCount;
+  this->optionsCount = param_1->optionsCount;
+  param_1->optionsCount = uVar5;
+  this->field_0x170 = param_1->field_0x170;
+  uVar5 = param_1->field_0x178;
+  uVar1 = param_1->field_0x17c;
+  uVar2 = param_1->field_0x180;
+  this->field_0x174 = param_1->field_0x174;
+  this->field_0x178 = uVar5;
+  this->field_0x17c = uVar1;
+  this->field_0x180 = uVar2;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -516,7 +516,7 @@ void Widget::unpackExistFunction(std::string hg_pdb_p0)
     getShipCheckDataType(*(std::string *)(abStack_70));
     pfVar2 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)puVar1);
     // [seh] local_8._0_1_ = 2;
-    ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 0xd0),pfVar2);
+    ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)&this->checkFunctionStorage,pfVar2);
     // [seh] local_8._0_1_ = 3;
     if (local_18 != (int *)0x0) {
       (**(code **)(*local_18 + 0x10))();
@@ -527,7 +527,7 @@ void Widget::unpackExistFunction(std::string hg_pdb_p0)
     getShipCheckDataType(*(std::string *)(abStack_70));
     pfVar2 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)puVar1);
     // [seh] local_8._0_1_ = 4;
-    ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 0xd0),pfVar2);
+    ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)&this->checkFunctionStorage,pfVar2);
     // [seh] local_8._0_1_ = 5;
     if (local_18 != (int *)0x0) {
       (**(code **)(*local_18 + 0x10))();
@@ -538,8 +538,8 @@ void Widget::unpackExistFunction(std::string hg_pdb_p0)
       _Str = *(std::string **)_Str;
     }
     iVar3 = atoi((char *)_Str);
-    *(int *)((char *)this + 0xb4) = iVar3;
-    this_00 = (std::string *)((char *)this + 0xb8);
+    this->field_0x0b4 = iVar3;
+    this_00 =(std::string *)&this->existFunctionName;
     pbVar4 = (std::string *)(local_4c + 0x18);
     if (this_00 != pbVar4) {
       if (0xf < *(uint *)(local_4c + 0x2c)) {
@@ -548,7 +548,7 @@ void Widget::unpackExistFunction(std::string hg_pdb_p0)
       pbStack_64 = (std::string *)0x55903b;
       ghidra::str::assign(this_00,(char *)pbVar4,*(uint *)(local_4c + 0x28));
     }
-    if (0xf < *(uint *)((char *)this + 0xcc)) {
+    if (0xf < (*(uint *)((char *)&this->existFunctionName + 0x14))) {
       this_00 = *(std::string **)this_00;
     }
     uStack_68 = 0x55906a;
@@ -649,7 +649,7 @@ void Widget::unpackOptions(std::vector<std::string> hg_pdb_p0, int hg_pdb_p1)
         bVar1 = ghidra::lib::_Traits_equal___x28_x29("tooltip",7,pcVar2,unaff_EDI);
         if (bVar1) {
           pcVar8 = (char *)(pbVar5 + 0x18);
-          this_00 = (std::string *)(local_14 + 0x34);
+          this_00 =(std::string *)&local_14->tooltipText;
           if (this_00 != (std::string *)pcVar8) {
             if (0xf < *(uint *)(pbVar5 + 0x2c)) {
               pcVar8 = *(char **)pcVar8;
@@ -662,7 +662,7 @@ LAB_005592b4:
         }
         else {
           pcVar8 = (char *)(pbVar5 + 0x18);
-          this_00 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(local_14 + 0x168),pbVar5);
+          this_00 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&local_14->optionsHead,pbVar5);
           if (this_00 != (std::string *)pcVar8) {
             if (0xf < *(uint *)(pbVar5 + 0x2c)) {
               pcVar8 = *(char **)pcVar8;
@@ -696,7 +696,7 @@ LAB_005592b4:
             iVar7 = iVar7 + 1;
           } while (iVar7 != iVar4);
         }
-        this_00 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(local_14 + 0x168),local_2c);
+        this_00 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&local_14->optionsHead,local_2c);
         uVar9 = 4;
         pcVar8 = "true";
         goto LAB_005592b4;
@@ -734,7 +734,7 @@ bool Widget::getOptionAsBool(std::string hg_pdb_p0)
   // [cookie] pcVar2 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0x168),(std::string *)&param_2);
+  ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->optionsHead,(std::string *)&param_2);
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("true",4,pcVar2,unaff_EBX);
   if (0xf < in_stack_00000018) {
     pnVar4 = (nothrow_t *)(in_stack_00000018 + 1);
@@ -767,7 +767,7 @@ bool Widget::hasOption(std::string hg_pdb_p0)
   int local_c;
   int local_8;
   
-  ghidra::lib::_Tree___Eqrange((ghidra::lib::_Tree_t *)((char *)this + 0x168),(std::string *)&local_10);
+  ghidra::lib::_Tree___Eqrange((ghidra::lib::_Tree_t *)&this->optionsHead,(std::string *)&local_10);
   iVar3 = 0;
   local_8 = local_10;
   while (local_8 != local_c) {
@@ -810,7 +810,7 @@ std::string * Widget::getOption(std::string hg_pdb_p0)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0x168),(std::string *)&param_3);
+  pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->optionsHead,(std::string *)&param_3);
   ghidra::str::ctor(param_2,(std::string *)pbVar1);
   if (0xf < in_stack_0000001c) {
     pnVar3 = (nothrow_t *)(in_stack_0000001c + 1);
