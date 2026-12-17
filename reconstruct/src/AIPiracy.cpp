@@ -36,7 +36,7 @@ int AIPiracy::shipWeight(SensorData * param_1)
   local_18 = this;
   if (((*(char *)(*(int *)(g_gameData + 0xcc) + 0xb8) != '\0') ||
       (bVar1 = ((GameLogic *)this)->playerHostilePiratesInSector(*(int *)(*(int *)((char *)this + 0x24) + 0x20)), bVar1)) &&
-     (*(char *)(*(int *)(param_1 + 0x130) + 0x234) != '\0')) {
+     (*(char *)(*(int *)((char *)param_1 + 0x130) + 0x234) != '\0')) {
     // [seh] ExceptionList = local_10;
     return 0xf;
   }
@@ -44,8 +44,8 @@ int AIPiracy::shipWeight(SensorData * param_1)
   if ((float)(&piracyDistance)[*(int *)(*(int *)(iVar5 + 0x44) + 0x74)] != -1.0) {
     local_20 = (float)*(double *)(iVar5 + 0x28);
     local_1c = (float)*(double *)(iVar5 + 0x30);
-    local_28 = (float)((double)*(float *)(param_1 + 0x104) + *(double *)(param_1 + 0x10));
-    local_24 = (float)((double)*(float *)(param_1 + 0x108) + *(double *)(param_1 + 0x18));
+    local_28 = (float)((double)*(float *)((char *)param_1 + 0x104) + *(double *)((char *)param_1 + 0x10));
+    local_24 = (float)((double)*(float *)((char *)param_1 + 0x108) + *(double *)((char *)param_1 + 0x18));
     // [seh] local_8 = 1;
     local_14 = 3;
     fVar7 = ((Vec2 *)&local_28)->getDistanceSq(*(Vec2 *)&local_20);
@@ -65,10 +65,10 @@ LAB_004fe80f:
     // [seh] ExceptionList = local_10;
     return 0;
   }
-  fVar3 = (float)((double)*(float *)(param_1 + 0x108) + *(double *)(param_1 + 0x18));
-  angleInDegreesFrom(Vec2((float)*(float *)(param_1 + 0x104) + (float)*(double *)(param_1 + 0x10), fVar3), Vec2((float)*(double *)(iVar5 + 0x28), (float)*(double *)(iVar5 + 0x30)));
+  fVar3 = (float)((double)*(float *)((char *)param_1 + 0x108) + *(double *)((char *)param_1 + 0x18));
+  angleInDegreesFrom(Vec2((float)*(float *)((char *)param_1 + 0x104) + (float)*(double *)((char *)param_1 + 0x10), fVar3), Vec2((float)*(double *)(iVar5 + 0x28), (float)*(double *)(iVar5 + 0x30)));
   iVar6 = 5;
-  uVar4 = -(uint)(0xb4 < (int)(*(float *)(*(int *)(param_1 + 0x130) + 0x120) - (float)(int)fVar3) -
+  uVar4 = -(uint)(0xb4 < (int)(*(float *)(*(int *)((char *)param_1 + 0x130) + 0x120) - (float)(int)fVar3) -
                          0x5aU) & 0xfffffff6;
   iVar5 = uVar4 + 10;
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("ceres",5,pcVar2,unaff_EDI);
@@ -99,11 +99,11 @@ LAB_004fe80f:
       }
     }
   }
-  if (*(char *)(*(int *)(*(int *)(local_18 + 0x24) + 0x44) + 0x15d) != '\0') {
+  if (*(char *)(*(int *)(*(int *)((char *)local_18 + 0x24) + 0x44) + 0x15d) != '\0') {
     local_28 = 0.0;
     local_24 = 0.0;
     // [seh] local_8 = 2;
-    fVar3 = ((Vec2 *)(*(int *)(local_18 + 0x24) + 0x118))->getDistance(*(Vec2 *)&local_28);
+    fVar3 = ((Vec2 *)(*(int *)((char *)local_18 + 0x24) + 0x118))->getDistance(*(Vec2 *)&local_28);
     if (fVar3 == 0.0) {
       iVar5 = uVar4 + 0xc;
     }
@@ -212,15 +212,15 @@ void AIPiracy::recalculateLogic()
     {
       do {
         pSVar2 = *(SensorData **)(*(int *)(*(int *)(iVar6 + 0x44) + 300) + local_38 * 4);
-        if ((*(int *)(pSVar2 + 0x130) != 0) &&
-           (pbVar5 = ghidra::lib::_Find_unchecked___x28_x29((std::string *)(pSVar2 + 0x90),pbVar4,unaff_EDI),
+        if ((*(int *)((char *)pSVar2 + 0x130) != 0) &&
+           (pbVar5 = ghidra::lib::_Find_unchecked___x28_x29((std::string *)((char *)pSVar2 + 0x90),pbVar4,unaff_EDI),
            pSVar7 = local_34, pbVar5 == (*(std::string **)&this->ignoredVesselsEnd))) {
           if ((*(char *)(*(int *)(g_gameData + 0xcc) + 0xb8) != '\0') ||
-             (bVar3 = (*(Ship **)(pSVar2 + 0x130))->hasCargo(), bVar3)) {
+             (bVar3 = (*(Ship **)((char *)pSVar2 + 0x130))->hasCargo(), bVar3)) {
             local_40 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
             local_3c = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
-            local_48 = (float)((double)*(float *)(pSVar2 + 0x104) + *(double *)(pSVar2 + 0x10));
-            local_44 = (float)((double)*(float *)(pSVar2 + 0x108) + *(double *)(pSVar2 + 0x18));
+            local_48 = (float)((double)*(float *)((char *)pSVar2 + 0x104) + *(double *)((char *)pSVar2 + 0x10));
+            local_44 = (float)((double)*(float *)((char *)pSVar2 + 0x108) + *(double *)((char *)pSVar2 + 0x18));
             // [seh] local_8._0_1_ = 2;
             fVar8 = ((Vec2 *)&local_48)->getDistanceSq(*(Vec2 *)&local_40);
             local_30 = (float)(0x5f3759df - ((uint)fVar8 >> 1));
@@ -243,7 +243,7 @@ void AIPiracy::recalculateLogic()
                        "Ignoring vessel \'%s\' as it has no cargo we can detect.",0x36);
             Ship::log(*(std::string *)(&stack0xffffff8c));
             ghidra::str::ctor
-                      (abStack_70,(std::string *)(*(int *)(pSVar2 + 0x130) + 0x238));
+                      (abStack_70,(std::string *)(*(int *)((char *)pSVar2 + 0x130) + 0x238));
             ignoreVessel(this);
             pSVar7 = local_34;
           }
@@ -401,7 +401,7 @@ LAB_004ff0a6:
   pGVar1 = g_gameData;
   local_14 = (float)(0x5f3759df - (int)((uint)fVar5 >> 1));
   this->initialDistance = (1.5 - fVar5 * 0.5 * local_14 * local_14) * local_14 * fVar5;
-  if ((*(char *)(*(int *)(pGVar1 + 0xcc) + 0xb8) != '\0') ||
+  if ((*(char *)(*(int *)((char *)pGVar1 + 0xcc) + 0xb8) != '\0') ||
      (bVar2 = ((GameLogic *)((uint)fVar5 >> 1))->playerHostilePiratesInSector(*(int *)(*(int *)((char *)this + 0x24) + 0x20)),
      *(byte *)&AVar3 = 0, bVar2)) {
     *(byte *)&AVar3 = 1;
