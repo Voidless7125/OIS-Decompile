@@ -40,7 +40,9 @@ public:
     void * frameSpritesCap;                    // +0x494  std::vector<Sprite *> capacity pointer for +0x48c: zeroed by the ctor (:45); compared with end before _Emplace_reallocate (:346, :409) and used by the dtor to compute the freed block size (cap-begin)&~3 (:107); zeroed by the dtor (:117)
 
     // ---- methods (signatures unchanged from the Ghidra export) -----------------
-    UI_Image(ScreenInterface * param_1, Widget * param_2, bool * param_3, undefined4 param_5, undefined4 param_6, void * param_7);
+    // PDB: ??0UI_Image@@QAE@PAVScreenInterface@@AAVWidget@@PA_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HM@Z
+    //    = (ScreenInterface*, Widget&, bool*, std::string by value, int, float); Widget* kept to match callers
+    UI_Image(ScreenInterface * param_1, Widget * param_2, bool * param_3, std::string param_4, int param_5, float param_6);
     ~UI_Image();
     void cleanupRender();
     void render();
