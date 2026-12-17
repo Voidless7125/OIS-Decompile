@@ -196,8 +196,8 @@ void UI_ShipHullState::render()
   local_70 = (std::string *)&this->sectionNames[0];
   do {
     uVar14 = 0;
-    piVar12 = *(int **)(*(int *)(this_00 + 0x254) + 0x118);
-    iVar8 = *(int *)(*(int *)(this_00 + 0x254) + 0x11c) - (int)piVar12;
+    piVar12 = *(int **)(*(int *)((char *)this_00 + 0x254) + 0x118);
+    iVar8 = *(int *)(*(int *)((char *)this_00 + 0x254) + 0x11c) - (int)piVar12;
     iVar5 = iVar8 >> 0x1f;
     iVar8 = iVar8 / 0xc + iVar5;
     if (iVar8 != iVar5) {
@@ -299,8 +299,8 @@ void UI_ShipHullState::render()
     }
   }
   else {
-    puVar9 = (undefined4 *)(*(int *)(this_00 + 0x254) + 0x60);
-    if (0xf < *(uint *)(*(int *)(this_00 + 0x254) + 0x74)) {
+    puVar9 = (undefined4 *)(*(int *)((char *)this_00 + 0x254) + 0x60);
+    if (0xf < *(uint *)(*(int *)((char *)this_00 + 0x254) + 0x74)) {
       puVar9 = (undefined4 *)*puVar9;
     }
     strUsingArgs((char *)&uStack_a0,"UI_Schematic_%s_selector_%s.png",puVar9,
@@ -433,8 +433,8 @@ bool UI_ShipHullState::checkState(float param_1)
     local_44 = 0;
     do {
       HVar4 = (this_00)->getDamageStateForHullSection(local_44);
-      puVar8 = (undefined4 *)(*(int *)(this_00 + 0x254) + 0x60);
-      if (0xf < *(uint *)(*(int *)(this_00 + 0x254) + 0x74)) {
+      puVar8 = (undefined4 *)(*(int *)((char *)this_00 + 0x254) + 0x60);
+      if (0xf < *(uint *)(*(int *)((char *)this_00 + 0x254) + 0x74)) {
         puVar8 = (undefined4 *)*puVar8;
       }
       strUsingArgs((char *)local_2c,"UI_Schematic_%s_%s.png",puVar8,(&PTR_s_bow_005e2f5c)[local_44])
