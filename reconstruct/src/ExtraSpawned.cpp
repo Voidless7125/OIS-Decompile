@@ -13,9 +13,9 @@ ExtraSpawned::~ExtraSpawned()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  uVar1 = *(uint *)((char *)this + 0x18);
+  uVar1 = (*(uint *)((char *)&this->name + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 4);
+    pvVar2 = (*(void **)&this->name);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -28,8 +28,8 @@ ExtraSpawned::~ExtraSpawned()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x14) = 0;
-  *(undefined4 *)((char *)this + 0x18) = 0xf;
-  ((char *)this)[4] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->name + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->name + 0x14)) = 0xf;
+  (*(char *)&this->name) = (byte)0x0;
   return;
 }

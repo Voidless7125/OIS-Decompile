@@ -9,4 +9,23 @@ public:
     PossibleLocation(void * param_2);
     PossibleLocation() {}
 
+// M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/PossibleLocation.c
+// (ctor :7-96) and DataLoader::configureLocations.
+//
+// sizeof(PossibleLocation) == 0x14 -- DataLoader.c:30154, :30303, :30349
+// `operator_new(0x14)` immediately before PossibleLocation::PossibleLocation
+// (:30181, :30316, :30361).  No base class, no vtable.
+//
+// float x +0x00 (first atof), float y +0x04 (second atof); vector<Requirement*>
+// +0x08/+0x0c/+0x10 (ctor pushes operator_new(0x40) Requirement objects).
+// Offsets/types/evidence: .agent/possiblelocation_offsets.md; asserts in
+// .agent/check_possiblelocation_layout.cpp.
+    float x;                                   // +0x000  x coordinate: first split field parsed by atof  [PossibleLocation.c:44-50]
+    float y;                                   // +0x004  y coordinate: second split field parsed by atof  [PossibleLocation.c:51-55]
+    void * requirementsBegin;                  // +0x008  std::vector<Requirement*> begin: ctor pushes operator_new(0x40) Requirement objects (local_14 typed MetaGameAction*)  [PossibleLocation.c:33, :60-73]
+    void * requirementsEnd;                    // +0x00c  std::vector<Requirement*> end; advanced by 4 per pushed requirement  [PossibleLocation.c:66-73]
+    void * requirementsCap;                    // +0x010  std::vector<Requirement*> capacity; compared with end before emplace_reallocate  [PossibleLocation.c:67-69]
 };
+
+static_assert(sizeof(PossibleLocation) == 0x14,
+              "PossibleLocation layout - see .agent/possiblelocation_layout.py");

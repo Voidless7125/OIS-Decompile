@@ -9,4 +9,22 @@ public:
     EngineeringSlotLocation(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_5, undefined4 param_6, undefined4 param_7);
     EngineeringSlotLocation() {}
 
+// M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/EngineeringSlotLocation.c
+// (ctor :7-20; header-only class, no .cpp in reconstruct/src) and DataLoader.c:27551-27563.
+//
+// sizeof(EngineeringSlotLocation) == 0x18 -- DataLoader.c:27551-27563 vector emplace
+// advances the end pointer by 0x18 (:27563; same at :27555-27667) for the vector at
+// DataLoader+0x13c.  No base class, no vtable.  Ctor signature comment :4-6 is
+// (int, EModuleSlotType, int, Vec2, EHullLocation); Ghidra splits Vec2 into param_5
+// and param_6, and EHullLocation is param_7 stored at +0x0c.
+// Offsets/types/evidence: .agent/engineeringslotlocation_offsets.md; asserts in
+// .agent/check_engineeringslotlocation_layout.cpp.
+    int field_0x00;                            // +0x000  first ctor arg int param_1; DataLoader emplace copies local_44 (per-slot value)  [EngineeringSlotLocation.c:13; DataLoader.c:27558]
+    int moduleSlotType;                        // +0x004  EModuleSlotType param_2 (4-byte slot; placeholder struct is 1 byte)  [EngineeringSlotLocation.c:14; DataLoader.c:27559]
+    int field_0x08;                            // +0x008  third ctor arg int param_3; DataLoader emplace copies local_3c  [EngineeringSlotLocation.c:15; DataLoader.c:27560]
+    int hullLocation;                          // +0x00c  EHullLocation param_7 (fourth high-level ctor arg, 4-byte slot; placeholder struct is 1 byte)  [EngineeringSlotLocation.c:16; DataLoader.c:27561]
+    Vec2 position;                             // +0x010  cocos2d::Vec2 position (x +0x10 from param_5, y +0x14 from param_6); DataLoader copies local_34 Vec2  [EngineeringSlotLocation.c:17-18; DataLoader.c:27562]
 };
+
+static_assert(sizeof(EngineeringSlotLocation) == 0x18,
+              "EngineeringSlotLocation layout - see .agent/engineeringslotlocation_layout.py");

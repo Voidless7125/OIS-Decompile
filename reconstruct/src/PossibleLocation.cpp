@@ -29,11 +29,11 @@ PossibleLocation::PossibleLocation(void * param_2)
   // [seh] puStack_c = &DAT_005b1613;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)this = 0;
-  *(undefined4 *)((char *)this + 4) = 0;
-  *(undefined4 *)((char *)this + 8) = 0;
-  *(undefined4 *)((char *)this + 0xc) = 0;
-  *(undefined4 *)((char *)this + 0x10) = 0;
+  (*(undefined4 *)&this->x) = 0;
+  (*(undefined4 *)&this->y) = 0;
+  (*(undefined4 *)&this->requirementsBegin) = 0;
+  (*(undefined4 *)&this->requirementsEnd) = 0;
+  (*(undefined4 *)&this->requirementsCap) = 0;
   // [seh] local_8 = 2;
   uStack_7 = 0;
   local_14 = (MetaGameAction *)this;
@@ -48,12 +48,12 @@ PossibleLocation::PossibleLocation(void * param_2)
     }
     dVar7 = atof(pcVar2);
     pcVar2 = local_24 + 0x18;
-    *(float *)this = (float)dVar7;
+    this->x = (float)dVar7;
     if (0xf < *(uint *)(local_24 + 0x2c)) {
       pcVar2 = *(char **)pcVar2;
     }
     dVar7 = atof(pcVar2);
-    *(float *)((char *)this + 4) = (float)dVar7;
+    this->y = (float)dVar7;
     local_18 = 2;
     if (2 < (uint)((local_20 - (int)local_24) / 0x18)) {
       iVar6 = 0x30;
@@ -64,13 +64,13 @@ PossibleLocation::PossibleLocation(void * param_2)
                   ((std::string *)&stack0xffffffa8,(std::string *)(local_24 + iVar6));
         local_14 = (MetaGameAction *)new ((void *)(pRVar3)) Requirement();
         local_8 = CONCAT31(uStack_7,3);
-        ppMVar1 = *(MetaGameAction ***)((char *)this + 0xc);
-        if (*(MetaGameAction ***)((char *)this + 0x10) == ppMVar1) {
-          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 8),ppMVar1,&local_14);
+        ppMVar1 = (*(MetaGameAction ***)&this->requirementsEnd);
+        if ((*(MetaGameAction ***)&this->requirementsCap) == ppMVar1) {
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->requirementsBegin,ppMVar1,&local_14);
         }
         else {
           *ppMVar1 = local_14;
-          *(int *)((char *)this + 0xc) = *(int *)((char *)this + 0xc) + 4;
+          (*(int *)&this->requirementsEnd) = (*(int *)&this->requirementsEnd) + 4;
         }
         iVar6 = iVar6 + 0x18;
         local_18 = local_18 + 1;

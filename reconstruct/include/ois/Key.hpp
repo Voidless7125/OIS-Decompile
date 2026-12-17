@@ -9,4 +9,21 @@ public:
     Key(undefined4 param_1, void * param_3);
     Key() {}
 
+// M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Key.c
+// (ctor :8-61) and InputConfiguration.c:465-470, :480-494, :504-513.
+//
+// sizeof(Key) == 0x34 -- InputConfiguration.c:504, :518, :532, ... `operator_new(0x34)`
+// immediately before Key::Key (:513, :527, ...); inline construction at :465-470/:480-494.
+// No base class, no vtable.  32-bit MSVC: std::string 0x18.
+//
+// int keyCode +0x00 (KeyCode enum, first ctor arg); std::string label +0x04 (display
+// character, "S"/"T"/...); std::string name +0x1c ("key_s"/"key_t"/...).
+// Offsets/types/evidence: .agent/key_offsets.md; asserts in
+// .agent/check_key_layout.cpp.
+    int keyCode;                               // +0x000  KeyCode enum value (4-byte slot; cocos2d::EventKeyboard::KeyCode): first ctor arg param_1 (0x8d, 0x8e, 0x8f, ...)  [Key.c:25; InputConfiguration.c:465, :489, :513]
+    std::string label;                         // +0x004  std::string display character (buffer +0x04, size +0x14, cap +0x18): constructed from the first hidden string arg ("S", "T", "U", ...)  [Key.c:26; InputConfiguration.c:484-491, :509-513]
+    std::string name;                          // +0x01c  std::string key identifier (buffer +0x1c, size +0x2c, cap +0x30): constructed from the second hidden string arg ("key_s", "key_t", ...)  [Key.c:28-29; InputConfiguration.c:484-494, :509-513]
 };
+
+static_assert(sizeof(Key) == 0x34,
+              "Key layout - see .agent/key_layout.py");
