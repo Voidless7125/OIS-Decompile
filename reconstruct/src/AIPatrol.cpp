@@ -296,19 +296,19 @@ void AIPatrol::runLogic(float param_1)
                     ((std::string *)&stack0xffffffa4,"Beginning transit to nav point %d",0x21);
           Ship::log(*(std::string *)(&stack0xffffffa4));
           this_01 = *(Ship **)((char *)this + 0x24);
-          pNVar2 = *(NavPoint **)(*(int *)(this_01 + 0x44) + 0x34);
+          pNVar2 = *(NavPoint **)(*(int *)((char *)this_01 + 0x44) + 0x34);
           if (pNVar2 != (NavPoint *)0x0) {
             (this_01)->clearWaypointFlags();
-            *(undefined4 *)(this_01 + 0x1c8) = *(undefined4 *)(this_01 + 0x1c4);
-            *(NavPoint **)(*(int *)(this_01 + 0x44) + 0x34) = pNVar2;
+            *(undefined4 *)((char *)this_01 + 0x1c8) = *(undefined4 *)((char *)this_01 + 0x1c4);
+            *(NavPoint **)(*(int *)((char *)this_01 + 0x44) + 0x34) = pNVar2;
             (this_01)->mapCourseTo(pNVar2);
             this_01 = *(Ship **)((char *)this + 0x24);
           }
-          local_28 = (float)*(double *)(this_01 + 0x28);
-          local_24 = (undefined4 *)(float)*(double *)(this_01 + 0x30);
+          local_28 = (float)*(double *)((char *)this_01 + 0x28);
+          local_24 = (undefined4 *)(float)*(double *)((char *)this_01 + 0x30);
           this->field_0x40 = local_28;
           (*(undefined4 **)&this->field_0x44) = local_24;
-          iVar7 = *(int *)(*(int *)(this_01 + 0x44) + 0x34);
+          iVar7 = *(int *)(*(int *)((char *)this_01 + 0x44) + 0x34);
           (*(undefined4 *)&this->waypointPosition) = *(undefined4 *)(iVar7 + 8);
           (*(undefined4 *)((char *)&this->waypointPosition + 0x4)) = *(undefined4 *)(iVar7 + 0xc);
         }
@@ -477,7 +477,7 @@ LAB_004fe2d8:
     else {
       this_01 = *(Ship **)((char *)this + 0x24);
       bVar1 = (this_01)->weaponSpunUp();
-      iVar3 = *(int *)(this_01 + 0x44);
+      iVar3 = *(int *)((char *)this_01 + 0x44);
       if (!bVar1) {
         *(undefined1 *)(iVar3 + 0x58) = 1;
         // [seh] ExceptionList = local_10;

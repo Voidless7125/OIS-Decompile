@@ -726,11 +726,11 @@ void ShipTextData::getEngComponentFilename(Ship * param_1, Ship * param_2)
     else {
       uVar5 = uVar3;
       pSVar4 = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4);
-      iVar2 = (*(int **)(pSVar4 + 0xc))[iVar1 + 1];
+      iVar2 = (*(int **)((char *)pSVar4 + 0xc))[iVar1 + 1];
       if (iVar2 == 0) {
         strUsingArgs((char *)param_1,"%s_Empty",
                      (&PTR_s_Slot_HapNode_005e01bc)
-                     [**(int **)(iVar1 * 4 + *(int *)(**(int **)(pSVar4 + 0xc) + 0x50))],uVar5);
+                     [**(int **)(iVar1 * 4 + *(int *)(**(int **)((char *)pSVar4 + 0xc) + 0x50))],uVar5);
       }
       else {
         ghidra::str::ctor
@@ -785,7 +785,7 @@ void ShipTextData::getEngAddonFilename(Ship * param_1, Ship * param_2)
     }
     else {
       pSVar3 = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4);
-      iVar1 = *(int *)(*(int *)(pSVar3 + 0xc) + 0x54 + iVar1 * 4);
+      iVar1 = *(int *)(*(int *)((char *)pSVar3 + 0xc) + 0x54 + iVar1 * 4);
       if (iVar1 == 0) {
         *(undefined4 *)((char *)param_1 + 0x10) = 0;
         *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
@@ -874,9 +874,9 @@ LAB_004edffb:
     if ((int)uVar13 < 100) {
       pSVar5 = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4);
       if ((((pSVar5 == (ShipModule *)0x0) || ((int)uVar13 < 0)) ||
-          ((uint)(*(int *)(*(int *)(*(int *)(pSVar5 + 8) + 0xd8) + 0x54) -
-                  *(int *)(*(int *)(*(int *)(pSVar5 + 8) + 0xd8) + 0x50) >> 2) <= uVar13)) ||
-         (piVar3 = *(int **)(*(int *)(**(int **)(pSVar5 + 0xc) + 0x50) + uVar13 * 4),
+          ((uint)(*(int *)(*(int *)(*(int *)((char *)pSVar5 + 8) + 0xd8) + 0x54) -
+                  *(int *)(*(int *)(*(int *)((char *)pSVar5 + 8) + 0xd8) + 0x50) >> 2) <= uVar13)) ||
+         (piVar3 = *(int **)(*(int *)(**(int **)((char *)pSVar5 + 0xc) + 0x50) + uVar13 * 4),
          piVar3 == (int *)0x0)) goto LAB_004edffb;
       pbVar6 = (std::string *)
                strUsingArgs((char *)local_2c,"`&Slot : `*%s\n",(&PTR_s_Hap_Node_005e07f4)[*piVar3],
@@ -898,7 +898,7 @@ LAB_004edffb:
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-      pfVar14 = *(float **)(*(int *)(pSVar5 + 0xc) + 4 + param_2->field_0x1dc * 4);
+      pfVar14 = *(float **)(*(int *)((char *)pSVar5 + 0xc) + 4 + param_2->field_0x1dc * 4);
     }
     else {
       uVar13 = uVar13 - 100;
@@ -1170,7 +1170,7 @@ void ShipTextData::getEngAddonData(Ship * param_1, Ship * param_2)
             pSVar4 != (ShipModule *)0x0)) {
       pbVar5 = (std::string *)
                strUsingArgs((char *)local_2c,"`&Slot : `*%s Addon\n",
-                            (&PTR_s_Universal_005e028c)[*(int *)(**(int **)(pSVar4 + 0xc) + 0x4c)],
+                            (&PTR_s_Universal_005e028c)[*(int *)(**(int **)((char *)pSVar4 + 0xc) + 0x4c)],
                             uVar3);
       ghidra::lib::basic_string__operator_x3d((std::string *)&local_44,pbVar5);
       if (0xf < local_18) {
@@ -1186,7 +1186,7 @@ void ShipTextData::getEngAddonData(Ship * param_1, Ship * param_2)
         }
         operator_delete(pvVar10,pnVar11);
       }
-      pfVar2 = *(float **)(*(int *)(pSVar4 + 0xc) + 0x54 + param_2->field_0x1dc * 4);
+      pfVar2 = *(float **)(*(int *)((char *)pSVar4 + 0xc) + 0x54 + param_2->field_0x1dc * 4);
       if (pfVar2 != (float *)0x0) {
         puVar6 = (undefined4 *)((int)pfVar2[1] + 0x38);
         if (0xf < *(uint *)((int)pfVar2[1] + 0x4c)) {
@@ -1550,7 +1550,7 @@ LAB_004eec85:
     pSVar3 = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4)
     ;
     if (pSVar3 == (ShipModule *)0x0) goto LAB_004eec85;
-    iVar1 = *(int *)(pSVar3 + 8);
+    iVar1 = *(int *)((char *)pSVar3 + 8);
     piVar6 = (int *)(iVar1 + 8);
     if (0xf < *(uint *)(iVar1 + 0x1c)) {
       piVar6 = (int *)*piVar6;
@@ -2732,7 +2732,7 @@ void ShipTextData::getEngModuleData(Ship * param_1, Ship * param_2)
         }
       }
       else {
-        iVar5 = *(int *)(pSVar3 + 8);
+        iVar5 = *(int *)((char *)pSVar3 + 8);
         piVar9 = (int *)(iVar5 + 8);
         if (0xf < *(uint *)(iVar5 + 0x1c)) {
           piVar9 = (int *)*piVar9;
@@ -2772,12 +2772,12 @@ void ShipTextData::getEngModuleData(Ship * param_1, Ship * param_2)
         local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
         // [seh] local_8 = CONCAT31(local_8._1_3_,2);
         if (((byte *)pSVar3)[99] == (byte)0x0) {
-          iVar5 = (*(ComponentInterfaceInstance **)(pSVar3 + 0xc))->damagePercent();
-          if (*(int *)(*(int *)(pSVar3 + 8) + 0xdc) < iVar5) {
+          iVar5 = (*(ComponentInterfaceInstance **)((char *)pSVar3 + 0xc))->damagePercent();
+          if (*(int *)(*(int *)((char *)pSVar3 + 8) + 0xdc) < iVar5) {
             ghidra::str::append((std::string *)local_2c,"`0",2);
           }
           else if (iVar5 < 0x33) {
-            if (*(int *)(*(int *)(pSVar3 + 8) + 0xe0) < iVar5) {
+            if (*(int *)(*(int *)((char *)pSVar3 + 8) + 0xe0) < iVar5) {
               ghidra::str::append((std::string *)local_2c,"`^",2);
             }
             else {
@@ -6904,7 +6904,7 @@ void ShipTextData::getShipCargoDetails(Ship * param_1, Ship * param_2)
     this_ = param_2->cargoHold;
     if ((iVar1 < 0) ||
        (((0 < *(int *)((char *)this_ + 8) && (*(int *)((char *)this_ + 8) <= iVar1)) ||
-        (*(int *)(this_ + iVar1 * 4 + 0xc) == 0)))) {
+        (*(int *)((char *)this_ + iVar1 * 4 + 0xc) == 0)))) {
       pcVar4 = (char *)strUsingArgs((char *)local_2c,"`2Pod  : `8none\n",uVar2);
       // [seh] local_8._0_1_ = 1;
       pcVar6 = pcVar4;
@@ -8390,8 +8390,8 @@ void ShipTextData::getSensorSummary(Ship * param_1, Ship * param_2)
       new ((Vec2 *)&local_e0) cocos2d::Vec2((float)*(double *)((char *)pGVar12 + 0x20),
                           (float)*(double *)((char *)pGVar12 + 0x28));
       // [seh] local_8 = 0x24;
-      new ((Vec2 *)&local_e8) cocos2d::Vec2((float)*(double *)(pSVar2 + 0x28),
-                          (float)*(double *)(pSVar2 + 0x30));
+      new ((Vec2 *)&local_e8) cocos2d::Vec2((float)*(double *)((char *)pSVar2 + 0x28),
+                          (float)*(double *)((char *)pSVar2 + 0x30));
       // [seh] local_8 = 0x25;
       fVar13 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar13);
@@ -8472,8 +8472,8 @@ LAB_004f7951:
       new ((Vec2 *)&local_e0) cocos2d::Vec2((float)*(double *)((char *)pGVar12 + 0x20),
                           (float)*(double *)((char *)pGVar12 + 0x28));
       // [seh] local_8 = 0x2f;
-      new ((Vec2 *)&local_e8) cocos2d::Vec2((float)*(double *)(pSVar2 + 0x28),
-                          (float)*(double *)(pSVar2 + 0x30));
+      new ((Vec2 *)&local_e8) cocos2d::Vec2((float)*(double *)((char *)pSVar2 + 0x28),
+                          (float)*(double *)((char *)pSVar2 + 0x30));
       // [seh] local_8 = 0x30;
       fVar13 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar13);
@@ -8608,7 +8608,7 @@ LAB_004f7951:
       pSVar2 = local_d8;
       auVar15 = ZEXT416((uint)(float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18)));
       (local_d8)->trueAngleToPosition(Vec2());
-      dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar2 + 0x120);
+      dVar14 = auVar15._0_8_ - (double)*(float *)((char *)pSVar2 + 0x120);
       if (dVar14 < 0.0) {
         dVar14 = dVar14 + 360.0;
       }
@@ -8618,8 +8618,8 @@ LAB_004f7951:
       }
       local_e8 = (float)((double)*(float *)((char *)this_ + 0x104) + *(double *)((char *)this_ + 0x10));
       local_e4 = (float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18));
-      local_e0 = (float)*(double *)(pSVar2 + 0x28);
-      fVar13 = (float)*(double *)(pSVar2 + 0x30);
+      local_e0 = (float)*(double *)((char *)pSVar2 + 0x28);
+      fVar13 = (float)*(double *)((char *)pSVar2 + 0x30);
       // [seh] local_8 = 10;
       local_dc = fVar13;
       fVar16 = ((Vec2 *)&local_e0)->getDistance(*(Vec2 *)&local_e8);
@@ -8881,7 +8881,7 @@ LAB_004f7951:
       pSVar2 = local_d8;
       auVar15 = ZEXT416((uint)(float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18)));
       (local_d8)->trueAngleToPosition(Vec2());
-      dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar2 + 0x120);
+      dVar14 = auVar15._0_8_ - (double)*(float *)((char *)pSVar2 + 0x120);
       if (dVar14 < 0.0) {
         dVar14 = dVar14 + 360.0;
       }
@@ -8891,8 +8891,8 @@ LAB_004f7951:
       }
       local_e0 = (float)((double)*(float *)((char *)this_ + 0x104) + *(double *)((char *)this_ + 0x10));
       local_dc = (float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18));
-      local_e8 = (float)*(double *)(pSVar2 + 0x28);
-      fVar13 = (float)*(double *)(pSVar2 + 0x30);
+      local_e8 = (float)*(double *)((char *)pSVar2 + 0x28);
+      fVar13 = (float)*(double *)((char *)pSVar2 + 0x30);
       // [seh] local_8 = 0x19;
       local_e4 = fVar13;
       fVar16 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
@@ -9274,8 +9274,8 @@ void ShipTextData::getSensorAdditional(Ship * param_1, Ship * param_2)
         }
         local_fc = (float)*(double *)((char *)pGVar1 + 0x20);
         local_f8 = (Ship *)(float)*(double *)((char *)pGVar1 + 0x28);
-        local_f4 = (float)*(double *)(pSVar3 + 0x28);
-        local_f0 = (Ship *)(float)*(double *)(pSVar3 + 0x30);
+        local_f4 = (float)*(double *)((char *)pSVar3 + 0x28);
+        local_f0 = (Ship *)(float)*(double *)((char *)pSVar3 + 0x30);
         // [seh] local_8._0_1_ = 0x17;
         fVar17 = ((Vec2 *)&local_f4)->getDistance(*(Vec2 *)&local_fc);
         pcVar15 = (char *)strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar17);
@@ -9398,8 +9398,8 @@ void ShipTextData::getSensorAdditional(Ship * param_1, Ship * param_2)
             new ((Vec2 *)&local_f4) cocos2d::Vec2((float)*(double *)((char *)pGVar1 + 0x20),
                                 (float)*(double *)((char *)pGVar1 + 0x28));
             // [seh] local_8._0_1_ = 0x21;
-            new ((Vec2 *)&local_fc) cocos2d::Vec2((float)*(double *)(pSVar3 + 0x28),
-                                (float)*(double *)(pSVar3 + 0x30));
+            new ((Vec2 *)&local_fc) cocos2d::Vec2((float)*(double *)((char *)pSVar3 + 0x28),
+                                (float)*(double *)((char *)pSVar3 + 0x30));
             // [seh] local_8._0_1_ = 0x22;
             fVar17 = ((Vec2 *)&local_fc)->getDistance(*(Vec2 *)&local_f4);
             pbVar7 = (std::string *)
@@ -11426,19 +11426,19 @@ Ship * ShipTextData::getMultiplayerChat(Ship * param_1, Ship * param_2)
     if (ghidra::Singleton<void>::instance == (NetworkClient *)0x0) {
       pNVar1 = (NetworkClient *)operator_new(0x38);
       ghidra::Singleton<void>::instance = pNVar1;
-      *(undefined4 *)(pNVar1 + 0x10) = 0;
-      *(undefined4 *)(pNVar1 + 0x14) = 0xf;
+      *(undefined4 *)((char *)pNVar1 + 0x10) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x14) = 0xf;
       *(byte *)(pNVar1) = 0;
-      *(undefined4 *)(pNVar1 + 0x18) = 0xffffffff;
+      *(undefined4 *)((char *)pNVar1 + 0x18) = 0xffffffff;
       ((byte *)(pNVar1))[0x1c] = 0;
-      *(undefined4 *)(pNVar1 + 0x20) = 0;
-      *(undefined4 *)(pNVar1 + 0x24) = 0;
-      *(undefined4 *)(pNVar1 + 0x28) = 0;
-      *(undefined4 *)(pNVar1 + 0x2c) = 0;
-      *(undefined4 *)(pNVar1 + 0x30) = 0;
-      *(undefined4 *)(pNVar1 + 0x34) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x20) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x24) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x28) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x2c) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x30) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x34) = 0;
     }
-    if ((uint)((*(int *)(pNVar1 + 0x28) - *(int *)(pNVar1 + 0x24)) / 0x18) <= uVar5) break;
+    if ((uint)((*(int *)((char *)pNVar1 + 0x28) - *(int *)((char *)pNVar1 + 0x24)) / 0x18) <= uVar5) break;
     if (0 < (int)uVar5) {
       ghidra::lib::basic_string__push_back((std::string *)param_1,'\n');
       pNVar1 = (NetworkClient *)ghidra::Singleton<void>::instance;
@@ -11446,19 +11446,19 @@ Ship * ShipTextData::getMultiplayerChat(Ship * param_1, Ship * param_2)
     if (pNVar1 == (NetworkClient *)0x0) {
       pNVar1 = (NetworkClient *)operator_new(0x38);
       ghidra::Singleton<void>::instance = pNVar1;
-      *(undefined4 *)(pNVar1 + 0x10) = 0;
-      *(undefined4 *)(pNVar1 + 0x14) = 0xf;
+      *(undefined4 *)((char *)pNVar1 + 0x10) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x14) = 0xf;
       *(byte *)(pNVar1) = 0;
-      *(undefined4 *)(pNVar1 + 0x18) = 0xffffffff;
+      *(undefined4 *)((char *)pNVar1 + 0x18) = 0xffffffff;
       ((byte *)(pNVar1))[0x1c] = 0;
-      *(undefined4 *)(pNVar1 + 0x20) = 0;
-      *(undefined4 *)(pNVar1 + 0x24) = 0;
-      *(undefined4 *)(pNVar1 + 0x28) = 0;
-      *(undefined4 *)(pNVar1 + 0x2c) = 0;
-      *(undefined4 *)(pNVar1 + 0x30) = 0;
-      *(undefined4 *)(pNVar1 + 0x34) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x20) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x24) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x28) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x2c) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x30) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x34) = 0;
     }
-    pcVar2 = (char *)(*(int *)(pNVar1 + 0x24) + iVar4);
+    pcVar2 = (char *)(*(int *)((char *)pNVar1 + 0x24) + iVar4);
     pcVar3 = pcVar2;
     if (0xf < *(uint *)(pcVar2 + 0x14)) {
       pcVar3 = *(char **)pcVar2;
@@ -11990,7 +11990,7 @@ void ShipTextData::getCurrentServerDetails(Ship * param_1, Ship * param_2)
   uStack_7 = 0;
   local_14 = pcVar5;
   if ((((byte *)g_gameLogic)[0x71] != (byte)0x0) &&
-     (pNVar6 = ghidra::any_singleton(), *(int *)(pNVar6 + 0x20) != 0)) {
+     (pNVar6 = ghidra::any_singleton(), *(int *)((char *)pNVar6 + 0x20) != 0)) {
     pbVar16 = (std::string *)(g_gameData + 0x25c);
     bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
     if (!bVar3) {

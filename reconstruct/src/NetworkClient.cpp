@@ -378,7 +378,7 @@ LAB_0041c326:
         local_34 = 0x86;
         local_33 = 0;
         pNVar13 = ghidra::any_singleton();
-        piVar15 = *(int **)(pNVar13 + 0x30);
+        piVar15 = *(int **)((char *)pNVar13 + 0x30);
         uStack_a0 = 0x41b334;
         RakNet::AddressOrGUID::AddressOrGUID
                   ((AddressOrGUID *)&uStack_98,(RakNetGUID *)&DAT_00657688);
@@ -396,7 +396,7 @@ LAB_0041c326:
         pNVar13 = ghidra::any_singleton();
         uStack_b0 = 0;
         uStack_b4 = 1;
-        piVar15 = *(int **)(pNVar13 + 0x30);
+        piVar15 = *(int **)((char *)pNVar13 + 0x30);
         RakNet::AddressOrGUID::AddressOrGUID(&AStack_dc,(RakNetGUID *)&DAT_00657688);
         (**(code **)(*piVar15 + 0x50))(&local_3c,5,1,3,0);
         this_ = local_18;
@@ -467,7 +467,7 @@ LAB_0041c326:
         ghidra::any_singleton();
         local_12 = 0x8a;
         pNVar13 = ghidra::any_singleton();
-        piVar15 = *(int **)(pNVar13 + 0x30);
+        piVar15 = *(int **)((char *)pNVar13 + 0x30);
         uStack_a0 = 0x41b7ba;
         RakNet::AddressOrGUID::AddressOrGUID
                   ((AddressOrGUID *)&uStack_98,(RakNetGUID *)&DAT_00657688);

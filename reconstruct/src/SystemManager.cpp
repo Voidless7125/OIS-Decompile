@@ -259,14 +259,14 @@ bool SystemManager::addModule(ShipModule * param_1, int param_2)
     }
   }
   // [seh] ExceptionList = &local_10;
-  iVar3 = getSlotForType(*(ModuleType *)(*(int *)(param_1 + 8) + 4));
+  iVar3 = getSlotForType(*(ModuleType *)(*(int *)((char *)param_1 + 8) + 4));
   if (iVar3 == -1) {
     // [seh] ExceptionList = local_10;
     return false;
   }
   iVar3 = param_2;
   if ((param_2 == -1) &&
-     (iVar3 = getSlotForType(*(ModuleType *)(*(int *)(this_00 + 8) + 4)), iVar3 == -1)) {
+     (iVar3 = getSlotForType(*(ModuleType *)(*(int *)((char *)this_00 + 8) + 4)), iVar3 == -1)) {
     pcVar8 = "%s: Cannot add module \'%s\' to any slot.";
 LAB_00523875:
     uStack_38 = 0x52387f;
@@ -274,7 +274,7 @@ LAB_00523875:
     // [seh] ExceptionList = local_10;
     return false;
   }
-  if (-1 < *(int *)(this_00 + 0x10)) {
+  if (-1 < *(int *)((char *)this_00 + 0x10)) {
     piVar1 = (*(int **)((char *)&this->modules + 0x4));
     piVar4 = (*(int **)&this->modules);
     if (piVar4 != piVar1) {
@@ -288,13 +288,13 @@ LAB_00523875:
       }
     }
   }
-  *(int *)(this_00 + 0x10) = iVar3;
+  *(int *)((char *)this_00 + 0x10) = iVar3;
   piVar1 = (*(int **)&this->modules);
   piVar4 = (*(int **)((char *)&this->modules + 0x4));
   piVar5 = piVar1;
   if (piVar1 == piVar4) {
 LAB_005238ff:
-    *(int *)(this_00 + 0x38) = (int)piVar4 - (int)piVar1 >> 2;
+    *(int *)((char *)this_00 + 0x38) = (int)piVar4 - (int)piVar1 >> 2;
     ppAVar2 = (*(AnimationFrames ***)((char *)&this->modules + 0x4));
     if ((*(AnimationFrames ***)((char *)&this->modules + 0x8)) == ppAVar2) {
       ghidra::lib::vector___Emplace_reallocate
@@ -315,12 +315,12 @@ LAB_005238ff:
   }
   ((byte *)(this_00))[99] = 0;
   (this_00)->connect(this->ship);
-  *(undefined1 **)(this_00 + 0x24) = &DAT_bf800000;
+  *(undefined1 **)((char *)this_00 + 0x24) = &DAT_bf800000;
   ((byte *)(this_00))[0x2c] = 1;
-  *(undefined4 *)(this_00 + 0x28) = 100;
-  *(SystemManager **)(this_00 + 4) = this;
+  *(undefined4 *)((char *)this_00 + 0x28) = 100;
+  *(SystemManager **)((char *)this_00 + 4) = this;
   (this_00)->resetDefaultEMCONState();
-  switch(*(undefined4 *)(*(int *)(this_00 + 8) + 4)) {
+  switch(*(undefined4 *)(*(int *)((char *)this_00 + 8) + 4)) {
   case 7:
     if ((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1))
     goto switchD_0052396a_caseD_9;
@@ -364,8 +364,8 @@ LAB_005238ff:
   (pFVar6)->setFlag(*(std::string *)(local_40), true);
 switchD_0052396a_caseD_9:
   if (*(char *)((*(int *)&this->ship) + 0x234) != '\0') {
-    puVar7 = (undefined4 *)(*(int *)(this_00 + 8) + 0x50);
-    if (0xf < *(uint *)(*(int *)(this_00 + 8) + 100)) {
+    puVar7 = (undefined4 *)(*(int *)((char *)this_00 + 8) + 0x50);
+    if (0xf < *(uint *)(*(int *)((char *)this_00 + 8) + 100)) {
       puVar7 = (undefined4 *)*puVar7;
     }
     param_1 = local_40;
@@ -401,8 +401,8 @@ void SystemManager::removeModule(ShipModule * param_1)
   // [seh] puStack_c = &DAT_005c4c30;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (*(int *)(param_1 + 0x10) != -1) {
-    *(undefined4 *)(param_1 + 0x10) = 0xffffffff;
+  if (*(int *)((char *)param_1 + 0x10) != -1) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0xffffffff;
   }
   piVar6 = (*(int **)&this->modules);
   piVar1 = (*(int **)((char *)&this->modules + 0x4));
@@ -423,7 +423,7 @@ void SystemManager::removeModule(ShipModule * param_1)
   }
   uStack_3c = 0x523c1e;
   debugPrint("DETAIL","%s: Disconnected module \'%s\'");
-  switch(*(undefined4 *)(*(int *)(param_1 + 8) + 4)) {
+  switch(*(undefined4 *)(*(int *)((char *)param_1 + 8) + 4)) {
   case 3:
     if (param_1 == this->slotType3) {
       (*(undefined4 *)&this->slotType3) = 0;
@@ -518,8 +518,8 @@ void SystemManager::removeModule(ShipModule * param_1)
     }
   }
   if (*(char *)((*(int *)&this->ship) + 0x234) != '\0') {
-    puVar3 = (undefined4 *)(*(int *)(param_1 + 8) + 0x50);
-    if (0xf < *(uint *)(*(int *)(param_1 + 8) + 100)) {
+    puVar3 = (undefined4 *)(*(int *)((char *)param_1 + 8) + 0x50);
+    if (0xf < *(uint *)(*(int *)((char *)param_1 + 8) + 100)) {
       puVar3 = (undefined4 *)*puVar3;
     }
     strUsingArgs((char *)&stack0xffffffbc,"has_module_%s",puVar3);
@@ -560,7 +560,7 @@ bool SystemManager::canAddModule(ShipModule * param_1)
       return false;
     }
   }
-  iVar2 = getSlotForType(*(ModuleType *)(*(int *)(param_1 + 8) + 4));
+  iVar2 = getSlotForType(*(ModuleType *)(*(int *)((char *)param_1 + 8) + 4));
   return iVar2 != -1;
 }
 
@@ -606,7 +606,7 @@ void SystemManager::connectModulesOfType(ModuleType param_1)
   if ((*(int *)((char *)&this->modules + 0x4)) - iVar1 >> 2 != 0) {
     do {
       this_00 = *(ShipModule **)(iVar1 + uVar2 * 4);
-      if (*(int *)(*(int *)(this_00 + 8) + 4) == 1) {
+      if (*(int *)(*(int *)((char *)this_00 + 8) + 4) == 1) {
         (this_00)->connect(this->ship);
       }
       uVar2 = uVar2 + 1;
@@ -630,7 +630,7 @@ void SystemManager::disconnectModulesOfType(ModuleType param_1)
   if ((*(int *)((char *)&this->modules + 0x4)) - iVar1 >> 2 != 0) {
     do {
       this_00 = *(ShipModule **)(iVar1 + uVar2 * 4);
-      if (*(int *)(*(int *)(this_00 + 8) + 4) == 1) {
+      if (*(int *)(*(int *)((char *)this_00 + 8) + 4) == 1) {
         (this_00)->disconnect(this->ship);
       }
       uVar2 = uVar2 + 1;
@@ -654,7 +654,7 @@ ShipModule * SystemManager::getModule(int param_1)
   if (uVar3 != 0) {
     do {
       pSVar1 = *(ShipModule **)((*(int *)&this->modules) + uVar2 * 4);
-      if (*(int *)(pSVar1 + 0x10) == param_1) {
+      if (*(int *)((char *)pSVar1 + 0x10) == param_1) {
         return pSVar1;
       }
       uVar2 = uVar2 + 1;
@@ -795,7 +795,7 @@ ShipModule * SystemManager::getBattery(int param_1)
     do {
       pSVar1 = (ShipModule *)*piVar4;
       iVar6 = iVar5;
-      if ((((*(int *)(pSVar1 + 8) != 0) && (0.0 < *(float *)(*(int *)(pSVar1 + 8) + 0xc4))) &&
+      if ((((*(int *)((char *)pSVar1 + 8) != 0) && (0.0 < *(float *)(*(int *)((char *)pSVar1 + 8) + 0xc4))) &&
           (((byte *)pSVar1)[99] != (byte)0x0)) && (iVar6 = iVar5 + 1, iVar5 == param_1)) {
         return pSVar1;
       }
@@ -1366,7 +1366,7 @@ switchD_00524c84_default:
       if (iVar14 != iVar5) {
         piVar4 = local_2c;
         do {
-          if (*piVar4 == *(int *)(*(int *)(local_3c + (int)local_30 * 4) + 0x10)) {
+          if (*piVar4 == *(int *)(*(int *)((char *)local_3c + (int)local_30 * 4) + 0x10)) {
             HVar11 = local_2c[uVar19 * 6 + 3];
             goto LAB_00524dde;
           }
@@ -1598,7 +1598,7 @@ LAB_00524dde:
       iVar14 = local_24;
       this_00 = *(ShipModule **)
                  ((*(int *)&this_->modules) + *(int *)((int)local_20 + iVar5 * 4 + -4) * 4);
-      iVar5 = *(int *)(this_00 + 8);
+      iVar5 = *(int *)((char *)this_00 + 8);
       puVar12 = (undefined4 *)(iVar5 + 8);
       if (0xf < *(uint *)(iVar5 + 0x1c)) {
         puVar12 = (undefined4 *)*puVar12;

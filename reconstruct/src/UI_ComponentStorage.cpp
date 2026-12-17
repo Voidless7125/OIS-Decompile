@@ -112,7 +112,7 @@ void UI_ComponentStorage::dragOnto(undefined4 param_1_00, int param_1, int param
   pvVar7 = ExceptionList;
   if ((param_1 == 0x65) && (param_2 != -1)) {
     pSVar1 = *(Ship **)(g_gameData + 0xd0);
-    iVar2 = *(int *)(pSVar1 + 0x1f8);
+    iVar2 = *(int *)((char *)pSVar1 + 0x1f8);
     if ((uint)(*(int *)(iVar2 + 0x48) - *(int *)(iVar2 + 0x44) >> 2) < *(uint *)(iVar2 + 4)) {
       if (99 < param_2) {
         if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
@@ -443,9 +443,9 @@ void UI_ComponentStorage::mouseUp(float param_2, float param_3)
   }
   else {
     pSVar1 = *(Ship **)(g_gameData + 0xd0);
-    pNVar5 = *(NetworkData **)(pSVar1 + 0x1f8);
+    pNVar5 = *(NetworkData **)((char *)pSVar1 + 0x1f8);
     if ((NetworkData *)(*(int *)(pNVar5 + 0x48) - *(int *)(pNVar5 + 0x44) >> 2) <=
-        pNVar6 + *(int *)(pSVar1 + 0x1e0)) {
+        pNVar6 + *(int *)((char *)pSVar1 + 0x1e0)) {
       if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         uStack_38 = 0x5671e6;
         ShipInterface::doEngSelectComponent(pSVar1,-1,0,0);
