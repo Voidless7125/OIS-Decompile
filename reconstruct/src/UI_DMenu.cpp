@@ -143,7 +143,7 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
     }
   }
   (*(undefined4 *)&this->selectedValuePtr) = *(undefined4 *)((char *)this + 0x3f0);
-  bVar3 = checkListDataChanged((ShipDataInputType)puVar4,unaff_EDI);
+  bVar3 = checkListDataChanged((ShipDataInputType)(int)puVar4,unaff_EDI);
   if (bVar3) {
     pLVar2 = (*(ListData **)&this->listDataEnd);
     this_00 = (*(ListData **)&this->listDataBegin);
@@ -155,7 +155,7 @@ UI_DMenu::UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
       this_00 = (*(ListData **)&this->listDataBegin);
     }
     (*(ListData **)&this->listDataEnd) = this_00;
-    populateListData((ShipDataInputType)puVar4,unaff_EDI);
+    populateListData((ShipDataInputType)(int)puVar4,unaff_EDI);
     (**(code **)(*(int *)this + 0x294))();
   }
   pSVar7 = (Size *)new (local_40) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
