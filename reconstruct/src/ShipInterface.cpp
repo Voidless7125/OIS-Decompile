@@ -2060,7 +2060,7 @@ bool ShipInterface::doEngMoveComponent(Ship * param_1, int param_2, int param_3,
 {
   int *piVar1;
   int iVar2;
-  std::string bVar3;
+  bool bVar3;
   char cVar4;
   uint uVar5;
   SoundEngine *pSVar6;
@@ -2090,7 +2090,7 @@ bool ShipInterface::doEngMoveComponent(Ship * param_1, int param_2, int param_3,
       piVar1 = (int *)*piVar9;
       if (piVar1[4] == param_1->field_0x1e4) {
         if (piVar1 != (int *)0x0) {
-          bVar3 = (std::string)(**(code **)(*piVar1 + 0x10))();
+          bVar3 = (**(code **)(*piVar1 + 0x10))();
           if (param_2 < 100) {
             piVar9 = (int *)(piVar1[3] + (param_2 + 1) * 4);
             iVar14 = *(int *)(piVar1[3] + 4 + param_3 * 4);
@@ -2144,12 +2144,11 @@ bool ShipInterface::doEngMoveComponent(Ship * param_1, int param_2, int param_3,
             // [seh] ExceptionList = local_10;
             return false;
           }
-          if (bVar3 != (std::string)0x0) {
+          if (bVar3) {
             // [seh] ExceptionList = local_10;
             return false;
           }
           uStack_38 = 0;
-          abStack_48[0] = bVar3;
           ghidra::str::assign(abStack_48,"repaired_module",0xf);
           // [seh] local_8 = 2;
           pFVar8 = ghidra::any_singleton();
@@ -5286,9 +5285,7 @@ bool ShipInterface::doTurnOnSOS(Ship * param_1, int param_2, int param_3, int pa
   // [seh] puStack_c = &DAT_005c06cb;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  bVar1 = ghidra::lib::_Traits_equal_t
-                    // [cookie] ("objectsinspace",0xe,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),
-                     unaff_EDI);
+  bVar1 = ghidra::lib::_Traits_equal_t("objectsinspace",0xe,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
   if (!bVar1) {
     // [seh] ExceptionList = local_10;
     return false;

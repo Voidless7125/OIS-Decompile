@@ -3642,7 +3642,7 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
           case 3:
             local_210 = *(NetworkData **)(iVar14 + 8);
             local_244 = (NetworkData *)(iVar14 + 0x24);
-            local_202 = std::operator!=<>(pbVar13,unaff_EDI);
+            local_202 = (*(std::string *)local_244 != *(std::string *)local_210);
             cVar24 = local_202;
             if (local_244 != local_210) {
               pNVar16 = local_210;
