@@ -23,7 +23,8 @@ Beacon::Beacon(void * param_2)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  new ((void *)((SyntheticObject *)this)) SyntheticObject(2);
+  { int beaconType = 2; // ESyntheticObjectType::SyntheticObjectType enum value (Beacon.c:24); placeholder struct workaround pending shared typedef int SyntheticObjectType
+    new ((void *)((SyntheticObject *)this)) SyntheticObject(*(SyntheticObjectType *)&beaconType); }
   iVar1 = s_beaconID;
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   // [vtable] *(undefined ***)this = vftable;
