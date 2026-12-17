@@ -258,7 +258,7 @@ LAB_00565120:
 LAB_00565285:
   (**(code **)(*(int *)pUVar13 + 0x10c))((*(int *)&pUVar13->valueSprite));
   (**(code **)(*(*(int **)&pUVar13->valueSprite) + 0xb4))(pUVar13->value != 0.0);
-  **(undefined1 **)(pUVar13 + 0x288) = 1;
+  **(undefined1 **)((char *)pUVar13 + 0x288) = 1;
 LAB_005652c7:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
