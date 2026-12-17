@@ -343,8 +343,8 @@ void Scenario::messageScenarioState()
     if (!bVar2) {
       if (((byte *)g_gameLogic)[0x72] == (byte)0x0) {
         uVar10 = 0;
-        piVar8 = (int *)(*(int *)(g_gameData + 0xd8) + 0xcc);
-        if (*(int *)(*(int *)(g_gameData + 0xd8) + 0xd0) - *piVar8 >> 2 != 0) {
+        piVar8 = (int *)(*(int *)((char *)g_gameData + 0xd8) + 0xcc);
+        if (*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xd0) - *piVar8 >> 2 != 0) {
           do {
             ghidra::str::ctor
                       (abStack_7c,(std::string *)(*(int *)(*piVar8 + uVar10 * 4) + 0x238));
@@ -353,20 +353,20 @@ void Scenario::messageScenarioState()
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
             bVar2 = (pNVar5)->shipHasConnectedClient(*(std::string *)(abStack_7c));
             if ((bVar2) &&
-               (pLVar1 = *(LogSystem **)(uVar10 * 4 + *(int *)(*(int *)(g_gameData + 0xd8) + 0xcc)),
+               (pLVar1 = *(LogSystem **)(uVar10 * 4 + *(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xcc)),
                *(int *)((char *)pLVar1 + 100) == local_48)) {
               (pLVar1)->addLogLine(*(LogPriority *)((char *)pLVar1 + 0x224),(char *)(local_4c * 2 + 1));
               uStack_78 = 0x4cb1d7;
               debugPrint("DETAIL","Adding message for %s: \'%s\'");
             }
             uVar10 = uVar10 + 1;
-            piVar8 = (int *)(*(int *)(g_gameData + 0xd8) + 0xcc);
+            piVar8 = (int *)(*(int *)((char *)g_gameData + 0xd8) + 0xcc);
             pvVar7 = local_2c;
-          } while (uVar10 < (uint)(*(int *)(*(int *)(g_gameData + 0xd8) + 0xd0) - *piVar8 >> 2));
+          } while (uVar10 < (uint)(*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0xd0) - *piVar8 >> 2));
         }
       }
       else {
-        pLVar1 = *(LogSystem **)(g_gameData + 0xd0);
+        pLVar1 = *(LogSystem **)((char *)g_gameData + 0xd0);
         if (*(int *)((char *)pLVar1 + 100) == local_48) {
           (pLVar1)->addLogLine(*(LogPriority *)((char *)pLVar1 + 0x224), (char *)0x3);
           pvVar7 = local_2c;
