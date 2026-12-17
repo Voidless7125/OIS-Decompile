@@ -22,15 +22,15 @@ Command::~Command()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  pCVar1 = *(Command **)((char *)this + 0x3c);
+  pCVar1 = (*(Command **)&this->functionImpl);
   if (pCVar1 != (Command *)0x0) {
     (**(code **)(*(int *)pCVar1 + 0x10))
               // [cookie] (pCVar1 != this + 0x18,___security_cookie ^ (uint)&stack0xfffffffc);
-    *(undefined4 *)((char *)this + 0x3c) = 0;
+    (*(undefined4 *)&this->functionImpl) = 0;
   }
-  uVar2 = *(uint *)((char *)this + 0x14);
+  uVar2 = (*(uint *)((char *)&this->name + 0x14));
   if (0xf < uVar2) {
-    pvVar3 = *(void **)this;
+    pvVar3 = (*(void * *)&this->name);
     pnVar5 = (nothrow_t *)(uVar2 + 1);
     pvVar4 = pvVar3;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -43,9 +43,9 @@ Command::~Command()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
+  (*(undefined4 *)((char *)&this->name + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->name + 0x14)) = 0xf;
+  (*(char *)&this->name) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   // [seh] ExceptionList = local_10;
   return;
 }

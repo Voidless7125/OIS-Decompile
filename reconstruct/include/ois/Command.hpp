@@ -6,5 +6,21 @@
 
 class Command {
 public:
+// M2 batch 6 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Command.c
+// (1 definition, 12 accesses -> 4 offsets) plus UpgradeCommand::UpgradeCommand
+// (UpgradeCommand.c:10-62).  sizeof(Command) == 0x40 -- Screen_UpgradeTerminal.c:117
+// `UpgradeCommand local_54 [64]`, :209 `this+0x2c += 0x40`, :554 `uVar14 * 0x40 + ... + 0x3c`
+// (vector<Command>-style element stride 0x40; Command::~Command called on the element).
+// No vtable.  Layout: std::string name at +0x00 (0x18), std::function storage 0x24 bytes at
+// +0x18, and closure/impl pointer at +0x3c.
+// Offsets/types/evidence: .agent/command_offsets.md; asserts in
+// .agent/check_command_layout.cpp.
+    std::string name;                          // +0x000  std::string command name (size +0x10, cap +0x14); destroyed by ~Command [Command.c:28-44]; UpgradeCommand ctor constructs it first [UpgradeCommand.c:20]
+    char functionStorage[36];                  // +0x018  std::function<void(bool,std::vector<std::string>)> storage; small-buffer at +0x18 (pointer compared against this+0x18 in ~Command / dtor arg) [Command.c:25; UpgradeCommand.c:22-24]
+    void * functionImpl;                       // +0x03c  pointer to std::function heap impl / callback object with vtable (+0x10 deleting destructor); ctor clears it, UpgradeCommand stores the closure result [Command.c:22-26; UpgradeCommand.c:21-25]
+
     ~Command();
 };
+
+static_assert(sizeof(Command) == 0x40,
+              "Command layout - see .agent/command_offsets.md");
