@@ -1489,7 +1489,7 @@ void Weapon::runAimLogic(float hg_pdb_p0, Vec2 hg_pdb_p1)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   fVar2 = (float)*(double *)((char *)this + 0x28);
-  angleInDegreesFrom(Vec2(), Vec2());
+  angleInDegreesFrom(Vec2((float)*(double *)((char *)this + 0x28), (float)*(double *)((char *)this + 0x30)), hg_pdb_p1);
   if (fVar2 != *(float *)((char *)this + 0x128)) {
     ((Ship *)this)->rotateTo(fVar1);
   }

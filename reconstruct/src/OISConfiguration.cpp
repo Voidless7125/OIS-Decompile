@@ -915,7 +915,7 @@ LAB_004b1800:
                         if (bVar4) {
                           ghidra::str::ctor
                                     (abStack_20f0,(std::string *)(iVar15 + 0x18));
-                          splitStringBy(*(std::string *)(abStack_20f0), ', ',');
+                          splitStringBy(*(std::string *)(abStack_20f0), ',');
                           // [seh] local_8._0_1_ = 5;
                           if (1 < (uint)((local_2078 - (int)local_207c) / 0x18)) {
                             local_204c = (InputConfiguration *)local_207c;

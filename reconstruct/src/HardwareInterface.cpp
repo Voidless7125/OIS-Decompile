@@ -260,7 +260,7 @@ void HardwareInterface::runSyncLogic(float param_1)
       else {
         ghidra::str::ctor
                   ((std::string *)&uStack_124,(std::string *)(local_a0 + 0x18));
-        splitStringBy(*(std::string *)(&uStack_124), ', ',');
+        splitStringBy(*(std::string *)(&uStack_124), ',');
         // [seh] local_8._0_1_ = 1;
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("NIB",3,(char *)pfVar5,(uint)unaff_EDI);
         if (bVar4) {

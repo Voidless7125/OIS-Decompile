@@ -249,7 +249,7 @@ void AIAttack::enterState()
       fVar6 = (float)((double)*(float *)(this_00 + 0x108) + *(double *)(this_00 + 0x18));
       uStack_4c = 0x4fc67c;
       local_44 = fVar6;
-      angleInDegreesFrom(Vec2(), Vec2());
+      angleInDegreesFrom(*(Vec2 *)&local_48, Vec2((float)*(double *)(*(int *)((char *)this + 0x24) + 0x28), (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30)));
       fVar1 = *(float *)(*(int *)(this_00 + 0x130) + 0x120);
       (this_00)->getPresumedLocation();
       fVar7 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);

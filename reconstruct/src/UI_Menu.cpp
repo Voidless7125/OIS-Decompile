@@ -736,7 +736,7 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
       piVar7 = (int *)0x0;
 LAB_005703cf:
       ghidra::str::ctor(abStack_64,(std::string *)(piVar7 + 0xd));
-      splitStringBy(*(std::string *)(abStack_64), ', ',');
+      splitStringBy(*(std::string *)(abStack_64), ',');
       // [seh] local_8 = 0;
       for (pbVar11 = local_3c; pbVar11 != local_38; pbVar11 = pbVar11 + 0x18) {
         ghidra::str::ctor((std::string *)local_2c,pbVar11);
@@ -1073,7 +1073,7 @@ void UI_Menu::clearMenu()
   bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
   if (!bVar2) {
     ghidra::str::ctor(abStack_64,(std::string *)(iVar8 + 0x280));
-    splitStringBy(*(std::string *)(abStack_64), ', ',');
+    splitStringBy(*(std::string *)(abStack_64), ',');
     // [seh] local_8 = 0;
     for (pbVar7 = local_3c; pbVar7 != local_38; pbVar7 = pbVar7 + 0x18) {
       ghidra::str::ctor((std::string *)local_2c,pbVar7);

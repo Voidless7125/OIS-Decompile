@@ -111,7 +111,7 @@ UI_NavMap::UI_NavMap(ScreenInterface * param_1, Widget * param_2, bool * param_3
     local_40[1] = 0;
     local_40[2] = 0;
     local_40[0] = 0x57561e;
-    angleInDegreesFrom(Vec2(), Vec2());
+    angleInDegreesFrom(Vec2(0.0f, 0.0f), *(Vec2 *)(iVar1 + 0x118));
     dVar9 = (double)fVar7;
   }
   pGVar3 = g_gameData;
@@ -2537,10 +2537,10 @@ void UI_NavMap::renderDetectionCone(SensorData * param_1, NM_MapObject * param_2
   (**(code **)(*(int *)pSVar4 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_54 = (undefined1 *)0x5797a5;
-  (param_1)->getPresumedLocation();
+  Vec2 * presumed = (param_1)->getPresumedLocation();
   // [seh] puStack_54 = (undefined1 *)(float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
   local_58 = 0x5797d5;
-  angleInDegreesFrom(Vec2(), Vec2());
+  angleInDegreesFrom(Vec2((float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28), (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30)), *presumed);
   (**(code **)(**(int **)(pNVar3 + 0x28) + 0xbc))();
   fVar9 = *(float *)(param_1 + 0x128);
   // [seh] puStack_54 = local_20;
@@ -3844,7 +3844,7 @@ LAB_0057b953:
               ppJVar17 = ghidra::lib::vector__operator_x5b_x5d((ghidra::vector *)local_68,(uint)local_60);
               new ((Vec2 *)&stack0xfffffeb4) cocos2d::Vec2((Vec2 *)(*ppJVar17 + 8));
               // [seh] local_8 = 0xffffffff;
-              angleInDegreesFrom(Vec2(), Vec2());
+              angleInDegreesFrom(*(Vec2 *)&stack0xfffffebc, *(Vec2 *)&stack0xfffffeb4);
               (**(code **)((int)*(float *)local_58 + 0xbc))();
               new ((Vec2 *)&local_b0) cocos2d::Vec2(0.5,0.0);
               // [seh] local_8 = 0x28;
@@ -4329,7 +4329,7 @@ LAB_0057b953:
                             ((ghidra::vector *)(*(int *)(g_gameData + 0xd0) + 0x1c4),(uint)pUVar20);
         new ((Vec2 *)&stack0xfffffea8) cocos2d::Vec2((Vec2 *)(pWVar24 + 8));
         // [seh] local_8 = 0xffffffff;
-        angleInDegreesFrom(Vec2(), Vec2());
+        angleInDegreesFrom(*(Vec2 *)&stack0xfffffeb0, *(Vec2 *)&stack0xfffffea8);
         (**(code **)(*(int *)local_6c + 0xbc))();
         pUVar34 = local_7c;
       }
@@ -4988,7 +4988,7 @@ LAB_0057ddd6:
       (**(code **)(iVar15 + 0xb0))();
       (**(code **)(iVar15 + 0x2c))();
       piVar10 = *(int **)(iVar17 + 0x10 + *(int *)(local_50 + 0x440));
-      angleInDegreesFrom(Vec2(), Vec2());
+      angleInDegreesFrom(*(Vec2 *)&local_6c, *(Vec2 *)&local_74);
       (**(code **)(*piVar10 + 0xbc))();
       iVar15 = **(int **)(iVar17 + 0x10 + *(int *)(local_50 + 0x440));
       new ((Color3B *)((int)&local_4c + 1)) cocos2d::Color3B('V',0xdc,0xdc);

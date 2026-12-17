@@ -295,6 +295,7 @@ void Sector::addStellarObject(StellarObject * param_1)
 StellarObject * Sector::getStellarObjectNear()
 
 {
+  char stack0x00000004[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;
   int iVar3;
@@ -711,6 +712,7 @@ LAB_00521867:
 Ship * Sector::getSpaceStationClosestTo()
 
 {
+  char stack0x00000004[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;
   bool bVar3;
@@ -892,7 +894,7 @@ LAB_00521c5a:
       iVar5 = *(int *)((char *)this + 0x84);
     } while (uVar7 < (uint)(*(int *)((char *)this + 0x88) - iVar5 >> 2));
     if (iVar6 != 0) {
-      fVar8 = angleInDegreesFrom(Vec2(), Vec2());
+      fVar8 = angleInDegreesFrom(Vec2(*(float *)&param_2, *(float *)&param_3), Vec2((float)*(double *)(iVar6 + 0x20), (float)*(double *)(iVar6 + 0x28)));
       // [seh] ExceptionList = local_10;
       return fVar8;
     }
@@ -1353,6 +1355,7 @@ LAB_005224a8:
 NavPoint * Sector::getNavPointNear()
 
 {
+  char stack0x00000004[1] = {0};  // [pseudo] address of an unnamed stack slot
   float fVar1;
   int iVar2;
   NavPoint *pNVar3;
@@ -1833,3 +1836,4 @@ void Sector::repopulateTradeLocations()
   }
   return;
 }
+

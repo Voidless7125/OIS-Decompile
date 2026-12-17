@@ -64,7 +64,7 @@ CharacterLocation::CharacterLocation(void * param_2)
   local_1c = this;
   local_14 = (MetaGameAction *)this;
   ghidra::str::ctor(abStack_80,(std::string *)&param_2);
-  splitStringBy(*(std::string *)(abStack_80), ', ',');
+  splitStringBy(*(std::string *)(abStack_80), ',');
   // [seh] local_8 = 4;
   uVar5 = local_8;
   // [seh] local_8 = 4;

@@ -75,7 +75,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
       }
       if (param_1 == 4) {
         ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-        splitStringBy(*(std::string *)(abStack_50), ', ',');
+        splitStringBy(*(std::string *)(abStack_50), ',');
         // [seh] local_8 = 2;
         local_14 = local_20[0];
         if (0xf < *(uint *)(local_20[0] + 0x14)) {
@@ -101,7 +101,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
       if (param_1 == 5) {
         uStack_7 = uVar2;
         ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-        splitStringBy(*(std::string *)(abStack_50), ', ',');
+        splitStringBy(*(std::string *)(abStack_50), ',');
         // [seh] local_8 = 3;
         local_14 = local_20[0];
         if (0xf < *(uint *)(local_20[0] + 0x14)) {
@@ -151,7 +151,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
               *(undefined4 *)this = 0xc;
               uStack_7 = uVar2;
               ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-              splitStringBy(*(std::string *)(abStack_50), ', ',');
+              splitStringBy(*(std::string *)(abStack_50), ',');
               // [seh] local_8 = 4;
               pMVar10 = local_20[0] + 0x18;
               if (0xf < *(uint *)(local_20[0] + 0x2c)) {
@@ -188,7 +188,7 @@ MetaGameAction::MetaGameAction(int param_1, std::string * param_3)
               *(undefined4 *)this = 0xb;
               uStack_7 = uVar2;
               ghidra::str::ctor(abStack_50,(std::string *)&param_3);
-              splitStringBy(*(std::string *)(abStack_50), ', ',');
+              splitStringBy(*(std::string *)(abStack_50), ',');
               // [seh] local_8 = 6;
               pMVar10 = local_20[0] + 0x18;
               if (0xf < *(uint *)(local_20[0] + 0x2c)) {

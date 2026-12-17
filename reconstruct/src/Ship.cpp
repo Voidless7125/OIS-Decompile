@@ -4312,7 +4312,7 @@ void Ship::fireWeapon(int param_1)
     *(undefined8 *)(pSVar11 + 0x30) = *(undefined8 *)((char *)this + 0x30);
     *(undefined4 *)(pSVar11 + 100) = *(undefined4 *)((char *)this + 100);
     fVar13 = (float)*(double *)((char *)this + 0x28);
-    angleInDegreesFrom(Vec2(), Vec2());
+    angleInDegreesFrom(Vec2((float)*(double *)((char *)this + 0x28), (float)*(double *)((char *)this + 0x30)), *(Vec2 *)((char *)pSVar11 + 0x12c));
     dVar14 = (double)(int)fVar13 * 0.017453292519943295;
     local_48 = dVar14;
     __libm_sse2_cos_precise();
@@ -8717,7 +8717,7 @@ void Ship::resetBurnVector()
     else {
       uStack_50 = 0.0;
       uStack_58 = (double)CONCAT44(0x51704c,(undefined4)uStack_58);
-      angleInDegreesFrom(Vec2(), Vec2());
+      angleInDegreesFrom(Vec2(0.0f, 0.0f), *(Vec2 *)((char *)this + 0x118));
       positionDelta(fVar2,unaff_EDI);
       positionDelta(fVar2,unaff_EDI);
       uStack_50 = (double)CONCAT44(0x517088,(undefined4)uStack_50);
@@ -8725,7 +8725,7 @@ void Ship::resetBurnVector()
       uStack_50 = 0.0;
       uStack_58 = (double)CONCAT44(0x5170b7,(undefined4)uStack_58);
       uVar4 = local_24._4_4_;
-      angleInDegreesFrom(Vec2(), Vec2());
+      angleInDegreesFrom(Vec2(0.0f, 0.0f), Vec2((float)local_24._4_4_, (float)*(double *)&local_1c));
       *(undefined4 *)((char *)this + 0x2cc) = uVar4;
     }
     *(float *)(*(int *)((char *)this + 0x1c4) + 0x10) = local_14;
@@ -8733,7 +8733,7 @@ void Ship::resetBurnVector()
     uStack_50 = *(double *)((char *)this + 0x118);
     uStack_58 = 0.0;
     uStack_5c = 0x517108;
-    angleInDegreesFrom(Vec2(), Vec2());
+    angleInDegreesFrom(Vec2(0.0f, 0.0f), *(Vec2 *)((char *)this + 0x118));
     uStack_50 = (double)fVar2;
     uStack_58 = (double)*(float *)((char *)this + 0x2cc);
     uStack_60 = 0;
@@ -8909,7 +8909,7 @@ void Ship::runMotionLogic(float param_1)
   distanceToDecelerateFromFull();
   uStack_6c = 0x517564;
   local_24 = fVar7;
-  angleInDegreesFrom(Vec2(), Vec2());
+  angleInDegreesFrom(Vec2(0.0f, 0.0f), *(Vec2 *)((char *)this + 0x118));
   if (*(int *)(*(int *)((char *)this + 0x40) + 0x18) == 0) {
     puVar12 = &DAT_bf800000;
   }
@@ -9159,7 +9159,7 @@ void Ship::performAllStopLogic(float param_1)
     // [seh] ExceptionList = local_10;
     return;
   }
-  angleInDegreesFrom(Vec2(), Vec2());
+  angleInDegreesFrom(Vec2(0.0f, 0.0f), *(Vec2 *)((char *)this + 0x118));
   local_14 = fVar4 + 180.0;
   fVar4 = local_14;
   if (360.0 <= local_14) {
@@ -9235,7 +9235,7 @@ float Ship::getMotionAngle()
 {
   float fVar1;
   
-  fVar1 = angleInDegreesFrom(Vec2(), Vec2());
+  fVar1 = angleInDegreesFrom(Vec2(0.0f, 0.0f), *(Vec2 *)((char *)this + 0x118));
   return fVar1;
 }
 

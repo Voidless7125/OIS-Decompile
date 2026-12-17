@@ -66,7 +66,7 @@ LAB_004fe80f:
     return 0;
   }
   fVar3 = (float)((double)*(float *)(param_1 + 0x108) + *(double *)(param_1 + 0x18));
-  angleInDegreesFrom(Vec2(), Vec2());
+  angleInDegreesFrom(Vec2((float)*(float *)(param_1 + 0x104) + (float)*(double *)(param_1 + 0x10), fVar3), Vec2((float)*(double *)(iVar5 + 0x28), (float)*(double *)(iVar5 + 0x30)));
   iVar6 = 5;
   uVar4 = -(uint)(0xb4 < (int)(*(float *)(*(int *)(param_1 + 0x130) + 0x120) - (float)(int)fVar3) -
                          0x5aU) & 0xfffffff6;

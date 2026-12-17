@@ -406,7 +406,7 @@ double ShipNumericalData::getMotionAngle(Ship * param_1, int param_2)
          (in_XMM0_Da = *(float *)(param_1 + 0x11c), in_XMM0_Da == 0.0)) {
         return (double)*(float *)(param_1 + 0x120);
       }
-      angleInDegreesFrom(Vec2(), Vec2());
+      angleInDegreesFrom(Vec2(0.0f, 0.0f), *(Vec2 *)(param_1 + 0x118));
       return (double)in_XMM0_Da;
     }
   }
