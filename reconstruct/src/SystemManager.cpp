@@ -102,27 +102,11 @@ bool SystemManager::drawPower(float param_1)
         uVar8 = uVar8 + 1;
       } while (uVar8 < (uint)((*(int *)((char *)&this->modules + 0x4)) - iVar2 >> 2));
     }
-    puVar6 = (undefined4 *)
-             cocos2d::StringUtils::format
-                       ((char *)local_2c,"WARNING: This should never happen.",uVar5);
+    std::string formatResult =
+             cocos2d::StringUtils::format("WARNING: This should never happen.");
     // [seh] local_8 = 0;
-    if (0xf < (uint)puVar6[5]) {
-      puVar6 = (undefined4 *)*puVar6;
-    }
+    puVar6 = (undefined4 *)(void *)formatResult.c_str();
     cocos2d::log("%s : %s","SystemManager::drawPower",puVar6);
-    if (0xf < local_18) {
-      pnVar9 = (nothrow_t *)(local_18 + 1);
-      pvVar7 = local_2c[0];
-      if ((nothrow_t *)0xfff < pnVar9) {
-        pvVar7 = *(void **)((int)local_2c[0] + -4);
-        pnVar9 = (nothrow_t *)(local_18 + 0x24);
-        if (0x1f < (uint)((int)local_2c[0] + (-4 - (int)pvVar7))) {
-                    // WARNING: Subroutine does not return
-          _invalid_parameter_noinfo_noreturn();
-        }
-      }
-      operator_delete(pvVar7,pnVar9);
-    }
   }
 LAB_0052362a:
   // [seh] ExceptionList = local_10;
@@ -670,7 +654,8 @@ int SystemManager::getSlotForType(ModuleType param_1)
 {
   int iVar1;
   ModuleType MVar2;
-  ModuleSlotType MVar3;
+  ModuleSlotType MVar3_tmp;
+  int MVar3;
   int *piVar4;
   uint uVar5;
   int *piVar6;
@@ -678,7 +663,8 @@ int SystemManager::getSlotForType(ModuleType param_1)
   ModuleType unaff_EDI;
   
   if (param_1 != 0xffffffff) {
-    MVar3 = ShipModuleClass::getSlotTypeForModuleType(unaff_EDI);
+    MVar3_tmp = ShipModuleClass::getSlotTypeForModuleType(unaff_EDI);
+    MVar3 = *(int *)&MVar3_tmp;
     param_1 = 0;
     iVar1 = *(int *)((*(int *)&this->ship) + 0x254);
     piVar6 = *(int **)(iVar1 + 0x13c);
@@ -1140,6 +1126,8 @@ LAB_005248c9:
 void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType param_3)
 
 {
+  int p1 = *(int *)&param_1;
+  int p2 = *(int *)&param_2;
   auto this_ = (decltype(this))this;  // [this-reuse]
   AnimationFrames **ppAVar1;
   MetaGameAction **ppMVar2;
@@ -1152,7 +1140,7 @@ void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType pa
   MetaGameAction *pMVar8;
   MetaGameAction *pMVar9;
   ghidra::lib::_Tree_node_t *p_Var10;
-  HullLocation HVar11;
+  int HVar11;
   undefined4 *puVar12;
   undefined4 *puVar13;
   int iVar14;
@@ -1167,7 +1155,8 @@ void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType pa
   bool bVar22;
   float fVar23;
   MetaGameAction *in_XMM2_Da;
-  HullLocation local_64;
+  float fXmm2;
+  int local_64;
   MetaGameAction *local_60;
   MetaGameAction *local_5c;
   void *local_58;
@@ -1184,7 +1173,7 @@ void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType pa
   MetaGameAction *local_28;
   int local_24;
   void *local_20;
-  HullLocation local_1c;
+  int local_1c;
   SystemManager *local_18;
   char local_11;
   // [seh] void *local_10;
@@ -1196,32 +1185,33 @@ void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType pa
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   local_11 = '\0';
+  fXmm2 = *(float *)&in_XMM2_Da;
   local_30 = in_XMM2_Da;
   local_18 = this_;
-  if ((((param_2 == 0.0) || (param_2 == 2.8026e-45)) || (param_2 == 5.60519e-45)) ||
-     (param_2 == 7.00649e-45)) {
+  if ((((p2 == 0) || (p2 == 2)) || (p2 == 4)) ||
+     (p2 == 5)) {
     iVar5 = (*(int *)&this_->ship);
-    (*(ShipClass **)(iVar5 + 0x254))->hullStrengthForSection((HullLocation)&local_64);
-    local_3c = (MetaGameAction *)param_1;
+    (*(ShipClass **)(iVar5 + 0x254))->hullStrengthForSection(param_1);
+    local_3c = (MetaGameAction *)p1;
     piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(iVar5 + 0x14c),(int *)&local_3c);
-    *piVar4 = (int)((float)*piVar4 + (float)local_30);
-    local_3c = (MetaGameAction *)param_1;
+    *piVar4 = (int)((float)*piVar4 + fXmm2);
+    local_3c = (MetaGameAction *)p1;
     piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
     pMVar17 = local_5c;
     if ((int)local_5c < *piVar4) {
-      local_3c = (MetaGameAction *)param_1;
+      local_3c = (MetaGameAction *)p1;
       puVar6 = (uint *)ghidra::lib::map__operator_x5b_x5d
                                  ((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
       *puVar6 = (uint)pMVar17;
     }
     iVar5 = (*(int *)&this_->ship);
-    local_3c = (MetaGameAction *)param_1;
+    local_3c = (MetaGameAction *)p1;
     pMVar17 = *(MetaGameAction **)(iVar5 + 0x14c);
     pMVar8 = *(MetaGameAction **)((char *)pMVar17 + 4);
     pMVar18 = pMVar17;
     if (((byte *)(*(MetaGameAction **)((char *)pMVar17 + 4)))[0xd] == (byte)0x0) {
       do {
-        if (*(int *)((char *)pMVar8 + 0x10) < (int)param_1) {
+        if (*(int *)((char *)pMVar8 + 0x10) < (int)p1) {
           pMVar9 = *(MetaGameAction **)((char *)pMVar8 + 8);
         }
         else {
@@ -1230,14 +1220,14 @@ void SystemManager::newDamage(HullLocation param_1, float param_2, DamageType pa
         }
         pMVar8 = pMVar9;
       } while (((byte *)pMVar9)[0xd] == (byte)0x0);
-      if ((pMVar18 == pMVar17) || ((int)param_1 < *(int *)((char *)pMVar18 + 0x10))) goto LAB_00524be2;
+      if ((pMVar18 == pMVar17) || ((int)p1 < *(int *)((char *)pMVar18 + 0x10))) goto LAB_00524be2;
     }
     else {
 LAB_00524be2:
       local_38 = (MetaGameAction *)&local_3c;
       p_Var10 = ghidra::lib::_Tree_comp_alloc___Buynode
-                          ((ghidra::lib::_Tree_comp_alloc_t *)(iVar5 + 0x14c),(piecewise_construct_t *)param_1,
-                           (tuple<int&&> *)&local_38,(ghidra::lib::tuple_t *)param_1);
+                          ((ghidra::lib::_Tree_comp_alloc_t *)(iVar5 + 0x14c),(piecewise_construct_t *)p1,
+                           (tuple<int&&> *)&local_38,(ghidra::lib::tuple_t *)p1);
       ghidra::lib::_Tree___Insert_hint
                 ((ghidra::lib::_Tree_t *)(iVar5 + 0x14c),&local_38,pMVar18,p_Var10 + 0x10,p_Var10);
       pMVar18 = local_38;
@@ -1249,36 +1239,36 @@ LAB_00524be2:
     }
     debugPrint("GAME","%s: Hull damage: %d/%d",puVar12,*(MetaGameAction **)((char *)pMVar18 + 0x14),local_5c
               );
-    local_3c = (MetaGameAction *)param_1;
+    local_3c = (MetaGameAction *)p1;
     piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
     bVar22 = SBORROW4(*piVar4,(int)pMVar17);
     iVar5 = *piVar4 - (int)pMVar17;
   }
   else {
     iVar5 = (*(int *)&this_->ship);
-    (*(ShipClass **)(iVar5 + 0x254))->hullStrengthForSection((HullLocation)&local_64);
-    local_3c = (MetaGameAction *)param_1;
+    (*(ShipClass **)(iVar5 + 0x254))->hullStrengthForSection(param_1);
+    local_3c = (MetaGameAction *)p1;
     piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(iVar5 + 0x14c),(int *)&local_3c);
     iVar5 = rand();
     *piVar4 = *piVar4 + iVar5 % 6 + 1;
-    local_3c = (MetaGameAction *)param_1;
+    local_3c = (MetaGameAction *)p1;
     piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
     pMVar17 = local_5c;
     if ((int)local_5c < *piVar4) {
-      local_3c = (MetaGameAction *)param_1;
+      local_3c = (MetaGameAction *)p1;
       puVar6 = (uint *)ghidra::lib::map__operator_x5b_x5d
                                  ((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
       *puVar6 = (uint)pMVar17;
     }
     iVar5 = (*(int *)&this_->ship);
     piVar4 = (int *)(iVar5 + 8);
-    local_3c = (MetaGameAction *)param_1;
+    local_3c = (MetaGameAction *)p1;
     if (0xf < *(uint *)(iVar5 + 0x1c)) {
       piVar4 = (int *)*piVar4;
     }
     piVar7 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(iVar5 + 0x14c),(int *)&local_3c);
     debugPrint("GAME","%s: Hull damage: %d/%d",piVar4,*piVar7,local_5c);
-    local_3c = (MetaGameAction *)param_1;
+    local_3c = (MetaGameAction *)p1;
     piVar4 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((*(int *)&this_->ship) + 0x14c),(int *)&local_3c);
     bVar22 = SBORROW4(*piVar4,(int)local_5c);
     iVar5 = *piVar4 - (int)local_5c;
@@ -1298,8 +1288,8 @@ LAB_00524be2:
   // [seh] local_8 = 0;
   HVar11 = 1;
   local_1c = 1;
-  switch(param_2) {
-  case 0.0:
+  switch(p2) {
+  case 0:
     uVar19 = rand();
     uVar19 = uVar19 & 0x80000001;
     if ((int)uVar19 < 0) {
@@ -1307,7 +1297,7 @@ LAB_00524be2:
     }
     HVar11 = uVar19 + 1;
     break;
-  case 1.4013e-45:
+  case 1:
     uVar19 = rand();
     uVar19 = uVar19 & 0x80000001;
     if ((int)uVar19 < 0) {
@@ -1315,23 +1305,23 @@ LAB_00524be2:
     }
     HVar11 = uVar19 + 2;
     break;
-  case 2.8026e-45:
-  case 4.2039e-45:
+  case 2:
+  case 3:
     break;
-  case 5.60519e-45:
+  case 4:
     iVar5 = rand();
     HVar11 = iVar5 % 3 + 1;
     break;
-  case 7.00649e-45:
+  case 5:
     iVar5 = rand();
-    HVar11 = (HullLocation)(iVar5 % 6 + 1 < 3);
+    HVar11 = (iVar5 % 6 + 1 < 3);
     break;
   default:
     goto switchD_00524c84_default;
   }
   local_1c = HVar11;
 switchD_00524c84_default:
-  if ((cVar3 == '\0') || (param_2 == 1.4013e-45)) {
+  if ((cVar3 == '\0') || (p2 == 1)) {
     puVar12 = (undefined4 *)((*(int *)&this_->ship) + 8);
     if (0xf < *(uint *)((*(int *)&this_->ship) + 0x1c)) {
       puVar12 = (undefined4 *)*puVar12;
@@ -1353,7 +1343,7 @@ switchD_00524c84_default:
   local_44 = (MetaGameAction **)0x0;
   // [seh] local_8._0_1_ = 2;
   local_3c = (*(MetaGameAction **)&this_->modules);
-  fVar23 = (float)local_30 + (float)local_30;
+  fVar23 = fXmm2 + fXmm2;
   local_30 = (MetaGameAction *)0x0;
   local_24 = (int)fVar23;
   if ((*(int *)((char *)&this_->modules + 0x4)) - (int)local_3c >> 2 != 0) {
@@ -1376,7 +1366,7 @@ switchD_00524c84_default:
       }
       HVar11 = 0;
 LAB_00524dde:
-      if ((HVar11 == param_1) || (this_ = local_18, param_2 == 1.4013e-45)) {
+      if ((HVar11 == p1) || (this_ = local_18, p2 == 1)) {
         if (local_34 == ppMVar21) {
           ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&local_4c,ppMVar21,&local_30);
           local_34 = local_44;
@@ -1420,7 +1410,7 @@ LAB_00524dde:
   debugPrint("GAME","%s: Valid modules to damage: %d.",puVar12,HVar11);
   this_01 = local_18;
   if (local_11 != '\0') goto LAB_005252f4;
-  if ((param_2 == 0.0) || (param_2 == 2.8026e-45)) {
+  if ((p2 == 0) || (p2 == 2)) {
     if ((local_1c != 1) && (HVar11 != 1)) goto LAB_005252f4;
     if (HVar11 != 0) {
       iVar5 = rand();
@@ -1447,8 +1437,8 @@ LAB_00524dde:
       }
       debugPrint("GAME",
                  "%s: damaging module \'%s\' for %d points of %s damage at impact point %dx%d",
-                 puVar13,puVar12,local_24,(&PTR_s_Nominal_005e19c8)[(int)param_2],local_3c,uVar19);
-      ((ComponentInterfaceInstance *)piVar4[3])->damageAtLocation(local_24,(DamageType)param_2,(int)pMVar17,
+                 puVar13,puVar12,local_24,(&PTR_s_Nominal_005e19c8)[(int)p2],local_3c,uVar19);
+      ((ComponentInterfaceInstance *)piVar4[3])->damageAtLocation(local_24,(*(DamageType *)&p2),(int)pMVar17,
                  uVar19);
       if ((*(char *)((int)piVar4 + 99) == '\0') ||
          (cVar3 = (**(code **)(*piVar4 + 0x14))(), cVar3 != '\0')) {
@@ -1468,11 +1458,11 @@ LAB_00524dde:
   else {
     if ((local_1c != 1) && (HVar11 != 1)) {
       if (HVar11 < local_1c) {
-        param_1 = 0;
+        p1 = 0;
         if (HVar11 != 0) {
           do {
             this_01 = local_18;
-            piVar4 = *(int **)((*(int *)&this_->modules) + *(int *)((int)local_20 + param_1 * 4) * 4);
+            piVar4 = *(int **)((*(int *)&this_->modules) + *(int *)((int)local_20 + p1 * 4) * 4);
             puVar12 = (undefined4 *)(piVar4[2] + 8);
             if (0xf < *(uint *)(piVar4[2] + 0x1c)) {
               puVar12 = (undefined4 *)*puVar12;
@@ -1482,8 +1472,8 @@ LAB_00524dde:
               puVar13 = (undefined4 *)*puVar13;
             }
             debugPrint("GAME","%s: damaging module \'%s\' for %d points of %s damage",puVar13,
-                       puVar12,local_24,(&PTR_s_Nominal_005e19c8)[(int)param_2]);
-            ((ComponentInterfaceInstance *)piVar4[3])->damage(local_24,(DamageType)param_2);
+                       puVar12,local_24,(&PTR_s_Nominal_005e19c8)[(int)p2]);
+            ((ComponentInterfaceInstance *)piVar4[3])->damage(local_24,(*(DamageType *)&p2));
             if ((*(char *)((int)piVar4 + 99) == '\0') ||
                (cVar3 = (**(code **)(*piVar4 + 0x14))(), cVar3 != '\0')) {
               fVar23 = 0.0;
@@ -1495,13 +1485,13 @@ LAB_00524dde:
             if (fVar23 < (float)piVar4[0x17]) {
               piVar4[0x17] = (int)fVar23;
             }
-            param_1 = param_1 + 1;
+            p1 = p1 + 1;
             this_ = this_01;
-          } while (param_1 < HVar11);
+          } while (p1 < HVar11);
         }
       }
       else {
-        param_1 = 0;
+        p1 = 0;
         local_64 = 0;
         local_60 = (MetaGameAction *)0x0;
         local_30 = (MetaGameAction *)0x0;
@@ -1520,7 +1510,7 @@ LAB_00524dde:
               ghidra::lib::vector___Emplace_reallocate
                         ((ghidra::vector *)&local_64,(MetaGameAction **)pMVar17,&local_3c);
               local_30 = local_5c;
-              param_1 = local_64;
+              p1 = local_64;
             }
             else {
               *(MetaGameAction **)pMVar17 = local_3c;
@@ -1535,16 +1525,16 @@ LAB_00524dde:
             }
             this_ = local_18;
             pMVar8 = pMVar17;
-          } while ((uint)((int)((int)pMVar17 - param_1) >> 2) < local_1c);
+          } while ((uint)((int)((int)pMVar17 - p1) >> 2) < local_1c);
         }
         local_3c = pMVar8;
         this_01 = local_18;
-        if ((int)((int)local_3c - param_1) >> 2 != 0) {
-          iVar5 = (int)local_3c - param_1;
+        if ((int)((int)local_3c - p1) >> 2 != 0) {
+          iVar5 = (int)local_3c - p1;
           local_3c = (MetaGameAction *)0x0;
           do {
             iVar14 = local_24;
-            piVar4 = *(int **)((*(int *)&this_->modules) + *(int *)(param_1 + (int)local_3c * 4) * 4);
+            piVar4 = *(int **)((*(int *)&this_->modules) + *(int *)(p1 + (int)local_3c * 4) * 4);
             puVar12 = (undefined4 *)(piVar4[2] + 8);
             if (0xf < *(uint *)(piVar4[2] + 0x1c)) {
               puVar12 = (undefined4 *)*puVar12;
@@ -1555,8 +1545,8 @@ LAB_00524dde:
             }
             local_3c = (MetaGameAction *)((char *)local_3c + 1);
             debugPrint("GAME","%s: (module %d) damaging module \'%s\' for %d points of %s damage",
-                       puVar13,local_3c,puVar12,local_24,(&PTR_s_Nominal_005e19c8)[(int)param_2]);
-            ((ComponentInterfaceInstance *)piVar4[3])->damage(iVar14,(DamageType)param_2);
+                       puVar13,local_3c,puVar12,local_24,(&PTR_s_Nominal_005e19c8)[(int)p2]);
+            ((ComponentInterfaceInstance *)piVar4[3])->damage(iVar14,(*(DamageType *)&p2));
             this_ = local_18;
             if ((*(char *)((int)piVar4 + 99) == '\0') ||
                (cVar3 = (**(code **)(*piVar4 + 0x14))(), cVar3 != '\0')) {
@@ -1573,13 +1563,13 @@ LAB_00524dde:
           } while (local_3c < (MetaGameAction *)(iVar5 >> 2));
         }
         // [seh] local_8._0_1_ = 2;
-        if (param_1 != 0) {
-          pnVar16 = (nothrow_t *)((int)local_30 - param_1 & 0xfffffffc);
-          pvVar15 = (void *)param_1;
+        if (p1 != 0) {
+          pnVar16 = (nothrow_t *)((int)local_30 - p1 & 0xfffffffc);
+          pvVar15 = (void *)p1;
           if ((nothrow_t *)0xfff < pnVar16) {
-            pvVar15 = *(void **)(param_1 - 4);
+            pvVar15 = *(void **)(p1 - 4);
             pnVar16 = pnVar16 + 0x23;
-            if (0x1f < (param_1 - (int)pvVar15) - 4) {
+            if (0x1f < (p1 - (int)pvVar15) - 4) {
                     // WARNING: Subroutine does not return
               _invalid_parameter_noinfo_noreturn();
             }
@@ -1608,8 +1598,8 @@ LAB_00524dde:
         puVar13 = (undefined4 *)*puVar13;
       }
       debugPrint("GAME","%s: damaging module \'%s\' for %d points of %s damage",puVar13,puVar12,
-                 local_24,(&PTR_s_Nominal_005e19c8)[(int)param_2]);
-      (this_00)->damageModule(iVar14, (int)param_2);
+                 local_24,(&PTR_s_Nominal_005e19c8)[(int)p2]);
+      (this_00)->damageModule(iVar14, (int)p2);
       this_01 = local_18;
       goto LAB_005252f4;
     }
