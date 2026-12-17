@@ -13,11 +13,11 @@ ServerInfoState::~ServerInfoState()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  ghidra::lib::vector___x7evector((ghidra::vector *)((char *)this + 0x30));
-  ghidra::lib::vector___x7evector((ghidra::vector *)((char *)this + 0x24));
-  uVar1 = *(uint *)((char *)this + 0x14);
+  ghidra::lib::vector___x7evector((ghidra::vector *)&this->usersBegin);
+  ghidra::lib::vector___x7evector((ghidra::vector *)&this->shipsBegin);
+  uVar1 = (*(uint *)((char *)&this->name + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)this;
+    pvVar2 = (*(void * *)&this->name);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -30,9 +30,9 @@ ServerInfoState::~ServerInfoState()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
+  (*(undefined4 *)((char *)&this->name + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->name + 0x14)) = 0xf;
+  (*(char *)&this->name) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   return;
 }
 
@@ -119,8 +119,8 @@ bool ServerInfoState::checkAdvancedDetails()
       pcVar22 = local_60;
     } while ((AnimationFrames *)pbVar29 < local_68);
   }
-  this_01 = (ghidra::vector *)((char *)this + 0x24);
-  iVar1 = *(int *)((char *)this + 0x28);
+  this_01 = (ghidra::vector *)&this->shipsBegin;
+  iVar1 = (*(int *)&this->shipsEnd);
   iVar21 = *(int *)this_01;
   local_64 = (AnimationFrames *)this;
   local_14 = pcVar13;
@@ -259,8 +259,8 @@ LAB_00422c1b:
     *(uint *)(local_6c + 4) = *(uint *)local_6c;
     puVar26 = *(undefined4 **)this_01;
     local_68 = (AnimationFrames *)0x0;
-    pbVar29 = (std::string *)((*(int *)((char *)this + 0x28) - (int)puVar26) + 3U >> 2);
-    if (*(undefined4 **)((char *)this + 0x28) < puVar26) {
+    pbVar29 = (std::string *)(((*(int *)&this->shipsEnd) - (int)puVar26) + 3U >> 2);
+    if ((*(undefined4 **)&this->shipsEnd) < puVar26) {
       pbVar29 = (std::string *)0x0;
     }
     local_74 = pbVar29;
@@ -276,7 +276,7 @@ LAB_00422c1b:
         puVar26 = puVar26 + 1;
       } while (local_68 != (AnimationFrames *)pbVar29);
     }
-    *(undefined4 *)((char *)this + 0x28) = *(undefined4 *)this_01;
+    (*(undefined4 *)&this->shipsEnd) = *(undefined4 *)this_01;
     local_60 = (char *)0x0;
     piVar19 = (int *)(*(int *)(g_gameData + 0xcc) + 0x78);
     if (*(int *)(*(int *)(g_gameData + 0xcc) + 0x7c) - *piVar19 >> 2 != 0) {
@@ -444,13 +444,13 @@ LAB_00422c1b:
               }
             }
           }
-          ppAVar5 = *(AnimationFrames ***)((char *)this + 0x28);
-          if (*(AnimationFrames ***)((char *)this + 0x2c) == ppAVar5) {
+          ppAVar5 = (*(AnimationFrames ***)&this->shipsEnd);
+          if ((*(AnimationFrames ***)&this->shipsCap) == ppAVar5) {
             ghidra::lib::vector___Emplace_reallocate(this_01,ppAVar5,&local_68);
           }
           else {
             *ppAVar5 = local_64;
-            *(int *)((char *)this + 0x28) = *(int *)((char *)this + 0x28) + 4;
+            (*(int *)&this->shipsEnd) = (*(int *)&this->shipsEnd) + 4;
           }
         }
         local_60 = local_60 + 1;

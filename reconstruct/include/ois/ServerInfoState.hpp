@@ -8,4 +8,25 @@ class ServerInfoState {
 public:
     ~ServerInfoState();
     bool checkAdvancedDetails();
+
+    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ServerInfoState.c
+    // (dtor :6-35, checkAdvancedDetails :38-571) and NetworkServer.c:5025 which embeds it at
+    // NetworkServer+0x54 (`(ServerInfoState *)(this + 0x54)`).  updateServerInfoBasic /
+    // startSyncingServerInfoState write the same fields (NetworkServer.c:2318-2387, :2480-2489,
+    // :4968-4996); NetworkServer's next own field is at +0x90, hence sizeof == 0x3c.
+    // std::string name +0x00, ints +0x18/+0x1c/+0x20, vectors ships +0x24 and users +0x30.
+    // Scan table: .agent/serverinfostate_offsets.md.
+    std::string name;                          // +0x000  std::string server name (size +0x10, cap +0x14); copied from NetworkServer name string  [ServerInfoState.c:18-35; NetworkServer.c:2318-2322, :4970-4980; NetworkData.c:721-735]
+    int clientCount;                           // +0x018  int connected client count = (NetworkServer+0x40 - +0x3c)>>2  [NetworkServer.c:2323, :4968-4972; ServerInfoState.c:122-133]
+    int field_0x1c;                            // +0x01c  int copied from NetworkServer+0x28  [NetworkServer.c:2324, :4974-4979]
+    int gameState;                             // +0x020  int mirror of g_gameLogic+0xa0; re-sends when changed  [NetworkServer.c:4991-4994]
+    void * shipsBegin;                         // +0x024  std::vector<ServerShipState*> begin: filled by checkAdvancedDetails and startSyncingServerInfoState  [ServerInfoState.c:122-279, :360-455; NetworkServer.c:2375-2387]
+    void * shipsEnd;                           // +0x028  std::vector<ServerShipState*> end for +0x24; advanced by 4  [ServerInfoState.c:123, :279, :447-453]
+    void * shipsCap;                           // +0x02c  std::vector<ServerShipState*> capacity for +0x24  [ServerInfoState.c:448]
+    void * usersBegin;                         // +0x030  std::vector<ServerUserState*> begin: filled by checkAdvancedDetails and startSyncingServerInfoState  [ServerInfoState.c:122-133, :470-522; NetworkServer.c:2480-2489]
+    void * usersEnd;                           // +0x034  std::vector<ServerUserState*> end for +0x30; advanced by 4  [ServerInfoState.c:126-133, :470-520]
+    void * usersCap;                           // +0x038  std::vector<ServerUserState*> capacity for +0x30  [ServerInfoState.c:16-17]
 };
+
+static_assert(sizeof(ServerInfoState) == 0x3c,
+              "ServerInfoState layout - see .agent/serverinfostate_layout.py");
