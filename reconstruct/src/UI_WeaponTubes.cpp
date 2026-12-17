@@ -183,9 +183,9 @@ void UI_WeaponTubes::render()
   // [seh] ExceptionList = &local_10;
   local_28 = this;
   (**(code **)(*(int *)this + 0x290))();
-  piVar1 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20);
+  piVar1 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20);
   if (((piVar1 != (int *)0x0) && (cVar3 = (**(code **)(*piVar1 + 0x10))(), cVar3 != '\0')) &&
-     (cVar3 = (**(code **)(**(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20) + 0x1c))
+     (cVar3 = (**(code **)(**(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20) + 0x1c))
                         (), cVar3 != '\0')) {
     this_00 = (ghidra::vector *)&this->tubeSpritesBegin;
     local_2c = 0xf;
@@ -206,7 +206,7 @@ void UI_WeaponTubes::render()
         *ppAVar2 = (AnimationFrames *)pSVar5;
         (*(int *)&this->tubeSpritesEnd) = (*(int *)&this->tubeSpritesEnd) + 4;
       }
-      iVar8 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20);
+      iVar8 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20);
       local_38 = *(Sprite **)(local_3c + iVar8);
       if ((float)local_34 < *(float *)(*(int *)(iVar8 + 8) + 0x104)) {
         if ((local_38 == (Sprite *)0x0) ||
@@ -366,7 +366,7 @@ LAB_005902ef:
         }
         pUVar10 = local_28;
         if (pSVar5 != (Sprite *)0x0) {
-          iVar8 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20);
+          iVar8 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20);
           iVar7 = (*(ComponentInterfaceInstance **)(iVar8 + 0xc))->getEfficiencyPercent();
           iVar8 = ((Weapon *)local_38)->getCurrentCalculatedPowerPercantage(
                              (int)(((float)iVar7 / 100.0) * 0.5 *
@@ -508,16 +508,16 @@ void UI_WeaponTubes::mouseHoverUpdate(float param_2)
   // [cookie] pcVar5 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((((*(int *)(g_gameData + 0xd0) != 0) &&
-       (iVar6 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40), iVar6 != 0)) &&
+  if ((((*(int *)((char *)g_gameData + 0xd0) != 0) &&
+       (iVar6 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40), iVar6 != 0)) &&
       (piVar1 = *(int **)(iVar6 + 0x20), piVar1 != (int *)0x0)) &&
      (cVar3 = (**(code **)(*piVar1 + 0x10))(), cVar3 != '\0')) {
     iVar6 = (int)(param_2 / 30.0);
     if ((iVar6 < 0) ||
-       (iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20),
+       (iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20),
        *(float *)(*(int *)(iVar2 + 8) + 0x104) <= (float)iVar6)) {
       if ((float)iVar6 <
-          *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20) + 8) +
+          *(float *)(*(int *)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20) + 8) +
                     0x104)) {
         (*(ScreenInterface **)((char *)this + 0x278))->clearToolTip();
         // [seh] ExceptionList = local_10;
@@ -579,7 +579,7 @@ void UI_WeaponTubes::mouseUp(undefined4 param_1, float param_2)
   
   puVar7 = &DAT_005c91f9;
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
-  piVar1 = *(int **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20);
+  piVar1 = *(int **)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x20);
   pvVar6 = ExceptionList;
   if (piVar1 != (int *)0x0) {
     uVar5 = 0;
@@ -587,7 +587,7 @@ void UI_WeaponTubes::mouseUp(undefined4 param_1, float param_2)
     cVar2 = (**(code **)(*piVar1 + 0x10))();
     if (((cVar2 != '\0') && (iVar4 = (int)(param_2 / 30.0), -1 < iVar4)) &&
        ((float)iVar4 <
-        *(float *)(*(int *)(*(int *)(*(int *)(*(Ship **)(g_gameData + 0xd0) + 0x40) + 0x20) + 8) +
+        *(float *)(*(int *)(*(int *)(*(int *)(*(Ship **)((char *)g_gameData + 0xd0) + 0x40) + 0x20) + 8) +
                   0x104))) {
       if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
         ghidra::any_singleton();
@@ -596,7 +596,7 @@ void UI_WeaponTubes::mouseUp(undefined4 param_1, float param_2)
         // [seh] ExceptionList = pvVar6;
         return;
       }
-      ShipInterface::doSelectTube(*(Ship **)(g_gameData + 0xd0),iVar4 + 1,0,0);
+      ShipInterface::doSelectTube(*(Ship **)((char *)g_gameData + 0xd0),iVar4 + 1,0,0);
     }
   }
   // [seh] ExceptionList = pvVar6;
