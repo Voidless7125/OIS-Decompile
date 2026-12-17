@@ -19,7 +19,7 @@ public:
     void shutdown();
     void findPorts();
     void initialisePort(int param_1);
-    void addPort(char * param_2);
+    void addPort(std::string param_2);
     static GameLogic * m_instance;  // data symbol used as HardwareOutput::m_instance
 
     bool hasPorts;                             // +0x000  1 once at least one port has been added: addPort sets it (:372) and getInstance/Game zero it (:15; Game.c:51); PresentationInterface runLogic only runs the HardwareInterface list when `*HardwareOutput != 0` (PresentationInterface.c:1067)  [HardwareOutput.c:15, :372; Game.c:51; PresentationInterface.c:1067]
