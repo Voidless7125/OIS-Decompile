@@ -8,25 +8,25 @@
 void UI_SelectedObjectSummary::cleanupRender()
 
 {
-  if (*(int **)((char *)this + 0x444) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x444) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x444) = 0;
+  if ((*(int **)&this->cornerSprite0) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->cornerSprite0) + 0x138))(1);
+    (*(undefined4 *)&this->cornerSprite0) = 0;
   }
-  if (*(int **)((char *)this + 0x448) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x448) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x448) = 0;
+  if ((*(int **)&this->cornerSprite1) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->cornerSprite1) + 0x138))(1);
+    (*(undefined4 *)&this->cornerSprite1) = 0;
   }
-  if (*(int **)((char *)this + 0x44c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x44c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x44c) = 0;
+  if ((*(int **)&this->cornerSprite2) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->cornerSprite2) + 0x138))(1);
+    (*(undefined4 *)&this->cornerSprite2) = 0;
   }
-  if (*(int **)((char *)this + 0x450) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x450) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x450) = 0;
+  if ((*(int **)&this->cornerSprite3) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->cornerSprite3) + 0x138))(1);
+    (*(undefined4 *)&this->cornerSprite3) = 0;
   }
-  if (*(int **)((char *)this + 0x440) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x440) = 0;
+  if ((*(int **)&this->textLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->textLabel) + 0x138))(1);
+    (*(undefined4 *)&this->textLabel) = 0;
   }
   return;
 }
@@ -68,11 +68,11 @@ void UI_SelectedObjectSummary::render()
   // [seh] puStack_30 = (undefined4 *)0x582791;
   (**(code **)(*(int *)this + 0x290))();
   uStack_4c = 0x5827a2;
-  ghidra::str::ctor((std::string *)&fStack_44,(std::string *)((char *)this + 0x428))
+  ghidra::str::ctor((std::string *)&fStack_44,(std::string *)&this->summaryText)
   ;
   uStack_4c = 0x5827c3;
   pUVar2 = UIText::create(*(std::string *)(&fStack_44), 0.0f, false);
-  *(UIText **)((char *)this + 0x440) = pUVar2;
+  this->textLabel = pUVar2;
   local_18 = 0;
   local_14 = 0;
   // [seh] local_8 = 0;
@@ -83,14 +83,14 @@ void UI_SelectedObjectSummary::render()
   uStack_34 = 0x40400000;
   uStack_38 = 0x40400000;
   uStack_3c = 0x582813;
-  (**(code **)(**(int **)((char *)this + 0x440) + 0x48))();
-  uStack_3c = *(undefined4 *)((char *)this + 0x440);
+  (**(code **)(*(*(int **)&this->textLabel) + 0x48))();
+  uStack_3c = (*(undefined4 *)&this->textLabel);
   // [seh] puStack_40 = (undefined4 *)0x582823;
   (**(code **)(*(int *)this + 0x10c))();
   builtin_strncpy(acStack_64,"@(X",4);
   strUsingArgs((char *)&fStack_54);
   pSVar3 = loadSprite(*(std::string *)(&fStack_54));
-  *(Sprite **)((char *)this + 0x444) = pSVar3;
+  this->cornerSprite0 = pSVar3;
   local_18 = 0;
   local_14 = 0x3f800000;
   // [seh] local_8 = 1;
@@ -100,8 +100,8 @@ void UI_SelectedObjectSummary::render()
   // [seh] local_8 = 0xffffffff;
   fStack_44 = (float)(*(int *)((char *)this + 0x2a4) + -1);
   uStack_4c = 0x5828a4;
-  (**(code **)(**(int **)((char *)this + 0x444) + 0x48))();
-  uStack_4c = *(undefined4 *)((char *)this + 0x444);
+  (**(code **)(*(*(int **)&this->cornerSprite0) + 0x48))();
+  uStack_4c = (*(undefined4 *)&this->cornerSprite0);
   // [seh] puStack_50 = (undefined4 *)0x5828b4;
   (**(code **)(*(int *)this + 0x10c))();
   acStack_74[0] = -0x2f;
@@ -110,7 +110,7 @@ void UI_SelectedObjectSummary::render()
   acStack_74[3] = '\0';
   strUsingArgs(acStack_64);
   pSVar3 = loadSprite(*(std::string *)(acStack_64));
-  *(Sprite **)((char *)this + 0x448) = pSVar3;
+  this->cornerSprite1 = pSVar3;
   local_18 = 0x3f800000;
   local_14 = 0x3f800000;
   // [seh] local_8 = 2;
@@ -119,11 +119,11 @@ void UI_SelectedObjectSummary::render()
   (**(code **)(*(int *)pSVar3 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
   fStack_54 = (float)(*(int *)((char *)this + 0x2a4) + -1);
-  (**(code **)(**(int **)((char *)this + 0x448) + 0x48))();
+  (**(code **)(*(*(int **)&this->cornerSprite1) + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs(acStack_74);
   pSVar3 = loadSprite(*(std::string *)(acStack_74));
-  *(Sprite **)((char *)this + 0x44c) = pSVar3;
+  this->cornerSprite2 = pSVar3;
   local_18 = 0;
   local_14 = 0;
   // [seh] local_8 = 3;
@@ -137,11 +137,11 @@ void UI_SelectedObjectSummary::render()
   acStack_64[1] = '\0';
   acStack_64[2] = -0x80;
   acStack_64[3] = '?';
-  (**(code **)(**(int **)((char *)this + 0x44c) + 0x48))();
+  (**(code **)(*(*(int **)&this->cornerSprite2) + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   strUsingArgs(&stack0xffffff7c,"%c_BrokenCorner_BottomRight.png",(int)(char)g_gameData[0xd4]);
   pSVar3 = loadSprite(*(std::string *)(&stack0xffffff7c));
-  *(Sprite **)((char *)this + 0x450) = pSVar3;
+  this->cornerSprite3 = pSVar3;
   local_18 = 0x3f800000;
   local_14 = 0;
   // [seh] local_8 = 4;
@@ -152,7 +152,7 @@ void UI_SelectedObjectSummary::render()
   acStack_74[1] = '\0';
   acStack_74[2] = -0x80;
   acStack_74[3] = '?';
-  (**(code **)(**(int **)((char *)this + 0x450) + 0x48))();
+  (**(code **)(*(*(int **)&this->cornerSprite3) + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   iVar1 = *(int *)this;
   new (local_20) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
@@ -1137,12 +1137,12 @@ joined_r0x005838f8:
 LAB_005844c3:
   uVar18 = local_18;
   pbVar23 = local_2c[0];
-  this_01 = (std::string *)(local_d0 + 0x428);
+  this_01 = (std::string *)&local_d0->summaryText;
   pbVar12 = this_01;
-  if (0xf < *(uint *)(local_d0 + 0x43c)) {
+  if (0xf < (*(uint *)((char *)&local_d0->summaryText + 0x14))) {
     pbVar12 = *(std::string **)this_01;
   }
-  bVar3 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar12,*(uint *)(local_d0 + 0x438),pcVar4,unaff_EDI);
+  bVar3 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar12,(*(uint *)((char *)&local_d0->summaryText + 0x10)),pcVar4,unaff_EDI);
   if (!bVar3) {
     if (this_01 != (std::string *)local_2c) {
       pbVar12 = (std::string *)local_2c;

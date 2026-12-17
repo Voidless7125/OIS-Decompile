@@ -6,6 +6,36 @@
 
 class UI_Slider {
 public:
+// M2 batch 4 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Slider.c
+// (6 definitions, 151 receiver-relative accesses -> 10 distinct own offsets >= 0x428) and the
+// factory Screen_Custom.c:2400-2435 (`operator_new(0x458)`, ScreenElement ctor, vftable,
+// +0x428 = 1, +0x42c..+0x43c zeroed widgets, +0x440 zeroed then = Widget +0x160 int*, +0x444 =
+// -1, +0x448 = 0, +0x44c = 100 then shipDataMax(), +0x450 = 1) plus the vector deleting dtor
+// UI_Slider.c:44 (`operator_delete(this, 0x458)`).
+//
+// sizeof(UI_Slider) == 0x458 (1112).  32-bit MSVC: pointers 4 bytes, int 4.
+// Base is ScreenElement 0x428 (Screen_Custom.c:2404-2410; dtor UI_Slider.c:40-42 resets
+// ScreenElement::vftable and destroys Widget at +0x290 / Node at +0x000). Flat-header pad
+// 0x000..0x428.  Accesses below 0x428 (vtable slots +0x108/+0x10c/+0x290/+0x294/+0x2a8, +0x284
+// enable word, dirty byte +0x288, Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
+// Own layout: label flag, three UIText labels, track Scale9Sprite*, head Sprite*, the Widget-
+// bound int* value pointer, cached last value, min/max value ints, factory-only int and tail pad.
+// Evidence: .agent/ui_slider_offsets.md; asserts in .agent/check_ui_slider_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, enabled word +0x284, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2404-2410, dtor UI_Slider.c:40-42
+    undefined1 showLabels;                     // +0x428  show-labels flag: factory sets it to 1 (Screen_Custom.c:2411); render creates the min/max/value UIText labels only when nonzero (:162), so the label pointers at +0x42c/+0x430/+0x434 stay null otherwise
+    char pad_0x429[3];                         // +0x429  alignment filler before the label pointers
+    UIText * minLabel;                         // +0x42c  minimum-value label UIText: zeroed by the factory (Screen_Custom.c:2412); render creates it inside the showLabels branch (:163-165), sets its scale through vtable +0xa0 (:169) and parents it (:171); placed over the head sprite when present (:205-209); cleanupRender and the dtor release it (:64-67, :28-31)
+    UIText * maxLabel;                         // +0x430  maximum-value label UIText: zeroed by the factory (Screen_Custom.c:2413); render creates it in the showLabels branch (:173-175), sets its scale/position through vtable +0xa0/+0x48 (:180-184) and parents it (:185); cleanupRender and the dtor release it (:68-71, :32-35)
+    UIText * valueLabel;                       // +0x434  current-value label UIText (formatted "`8%d" from maxValue +0x44c): zeroed by the factory (Screen_Custom.c:2414); render creates it in the showLabels branch (:186-188), sets its scale/position through vtable +0xa0/+0x48 (:192-194) and parents it (:200); cleanupRender and the dtor release it (:72-75, :36-39)
+    Scale9Sprite * trackBackground;            // +0x438  slider track background Scale9Sprite: zeroed by the factory (Screen_Custom.c:2415); render creates it from strUsingArgs (:127-131), sizes it to (Widget width +0x2a0, 4.0) (:152-153) and parents it (:154); cleanupRender and the dtor release it (:60-63, :24-27)
+    Sprite * headSprite;                       // +0x43c  slider head sprite ('%c_Slider_Head.png' :155-157): zeroed by the factory (Screen_Custom.c:2416); render loads it (:159-160), parents it (:161), positions it from the bound value (:203-209) and the minLabel is placed relative to it; cleanupRender and the dtor release it (:56-59, :20-23)
+    int * boundValue;                          // +0x440  pointer to the int value bound from the Widget (Widget +0x160): factory sets it from pWVar4 +0x160 (Screen_Custom.c:2423-2424) after zeroing it (:2409); render clamps *boundValue into [minValue, maxValue] (:117-126), reads it into +0x444 (:202) and mouseUp/ specialDataCheckFunction read/write it (:289-292, :231-232); never independently allocated here
+    int lastValue;                             // +0x444  last rendered value cache: factory initialises it to 0xffffffff (Screen_Custom.c:2417); render copies *boundValue here (:202); specialDataCheckFunction compares it with *boundValue to detect external changes and re-renders (:231-232)
+    int minValue;                              // +0x448  slider minimum: factory zeroes it (Screen_Custom.c:2418) and render resets it to 0 (:115); mouseUp uses it as the low end of the value mapping (:283-285, :286); specialDataCheckFunction treats minValue == 0 and maxValue == shipDataMax() as the unchanged case (:232-233)
+    int maxValue;                              // +0x44c  slider maximum: factory initialises it to 100 (Screen_Custom.c:2419) then overwrites it with shipDataMax() (:2434-2435); render sets it to shipDataMax() (:116-118), prints it in the value label (:186) and clamps *boundValue against it (:123-125); mouseUp and specialDataCheckFunction read it (:282, :233)
+    int field_0x450;                           // +0x450  initialised to 1 by the factory (Screen_Custom.c:2420); never read or written elsewhere in UI_Slider.c
+    char pad_0x454[4];                         // +0x454  tail padding up to sizeof(UI_Slider) == 0x458 (no access in this dump)
+
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
@@ -13,3 +43,4 @@ public:
     void mouseUp(float param_2);
     static undefined4 vftable;  // data symbol used as UI_Slider::vftable
 };
+static_assert(sizeof(UI_Slider) == 0x458, "sizeof(UI_Slider)");

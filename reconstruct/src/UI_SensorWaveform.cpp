@@ -14,7 +14,7 @@ void UI_SensorWaveform::cleanupRender()
   uint uVar4;
   
   iVar2 = 3;
-  pUVar3 = this + 0x434;
+  pUVar3 = (UI_SensorWaveform *)((char *)&this->labelTexts);
   do {
     if (*(int **)pUVar3 != (int *)0x0) {
       (**(code **)(**(int **)pUVar3 + 0x138))(1);
@@ -24,22 +24,22 @@ void UI_SensorWaveform::cleanupRender()
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);
   uVar4 = 0;
-  iVar2 = *(int *)((char *)this + 0x428);
-  if (*(int *)((char *)this + 0x42c) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->spritesBegin);
+  if ((*(int *)&this->spritesEnd) - iVar2 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar2 + uVar4 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x428) + uVar4 * 4) = 0;
+        *(undefined4 *)((*(int *)&this->spritesBegin) + uVar4 * 4) = 0;
       }
       uVar4 = uVar4 + 1;
-      iVar2 = *(int *)((char *)this + 0x428);
-    } while (uVar4 < (uint)(*(int *)((char *)this + 0x42c) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->spritesBegin);
+    } while (uVar4 < (uint)((*(int *)&this->spritesEnd) - iVar2 >> 2));
   }
-  *(int *)((char *)this + 0x42c) = iVar2;
-  if (*(int **)((char *)this + 0x440) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x440) = 0;
+  (*(int *)&this->spritesEnd) = iVar2;
+  if ((*(int **)&this->background) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->background) + 0x138))(1);
+    (*(undefined4 *)&this->background) = 0;
   }
   return;
 }
@@ -90,7 +90,7 @@ void UI_SensorWaveform::render()
       // [seh] local_8 = 0;
       pSVar5 = cocos2d::ui::Scale9Sprite::create(pbVar4);
       // [seh] local_8 = 0xffffffff;
-      *(Scale9Sprite **)((char *)this + 0x440) = pSVar5;
+      this->background = pSVar5;
       if (0xf < local_18) {
         pnVar9 = (nothrow_t *)(local_18 + 1);
         pvVar8 = local_2c[0];
@@ -104,13 +104,13 @@ void UI_SensorWaveform::render()
         }
         operator_delete(pvVar8,pnVar9);
       }
-      (**(code **)(**(int **)((char *)this + 0x440) + 0x48))();
+      (**(code **)(*(*(int **)&this->background) + 0x48))();
       local_3c = 0;
       local_38 = 0;
       // [seh] local_8 = 1;
-      (**(code **)(**(int **)((char *)this + 0x440) + 0xa0))();
+      (**(code **)(*(*(int **)&this->background) + 0xa0))();
       // [seh] local_8 = 0xffffffff;
-      iVar1 = **(int **)((char *)this + 0x440);
+      iVar1 = *(*(int **)&this->background);
       new ((Size *)&local_44) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
                           (float)(*(int *)((char *)this + 0x2a4) + -8));
       (**(code **)(iVar1 + 0xac))();
@@ -133,7 +133,7 @@ void UI_SensorWaveform::render()
           // [seh] local_8 = 0xffffffff;
           uStack_8c = 0x5892ee;
           fStack_88 = fVar10;
-          (**(code **)(**(int **)((char *)this + 0x434) + 0x48))();
+          (**(code **)(*(*(int **)&this->labelTexts[0]) + 0x48))();
         }
         else if (fVar10 == 2.8026e-45) {
           // [seh] local_8 = 3;
@@ -141,7 +141,7 @@ void UI_SensorWaveform::render()
           // [seh] local_8 = 0xffffffff;
           fStack_88 = (float)*(int *)((char *)this + 0x2a0);
           uStack_8c = 0x589346;
-          (**(code **)(**(int **)((char *)this + 0x43c) + 0x48))();
+          (**(code **)(*(*(int **)&this->labelTexts[2]) + 0x48))();
         }
         else {
           local_44 = 0;
@@ -434,13 +434,13 @@ LAB_00589921:
       (**(code **)(iVar11 + 0x25c))();
       pUVar3 = local_204;
       (**(code **)(*(int *)local_204 + 0x108))(pSVar7);
-      ppAVar1 = *(AnimationFrames ***)(pUVar3 + 0x42c);
-      if (*(AnimationFrames ***)(pUVar3 + 0x430) == ppAVar1) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pUVar3 + 0x428),ppAVar1,&local_20c);
+      ppAVar1 = (*(AnimationFrames ***)&pUVar3->spritesEnd);
+      if ((*(AnimationFrames ***)&pUVar3->spritesCap) == ppAVar1) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&pUVar3->spritesBegin,ppAVar1,&local_20c);
       }
       else {
         *ppAVar1 = (AnimationFrames *)pSVar7;
-        *(int *)(pUVar3 + 0x42c) = *(int *)(pUVar3 + 0x42c) + 4;
+        (*(int *)&pUVar3->spritesEnd) = (*(int *)&pUVar3->spritesEnd) + 4;
       }
       local_1e4 = local_1e4 + 1;
     } while (local_1e4 < local_208);
@@ -670,9 +670,9 @@ void UI_SensorWaveform::specialDataCheckFunction(float param_1)
   float fVar1;
   
   if ((ShipData::currentlyBoardedShip != (Ship *)0x0) &&
-     (fVar1 = *(float *)((char *)this + 0x444), *(float *)((char *)this + 0x444) = fVar1 - param_1,
+     (fVar1 = this->updateTimer, this->updateTimer = fVar1 - param_1,
      fVar1 - param_1 < 0.0)) {
-    *(undefined4 *)((char *)this + 0x444) = 0x3f19999a;
+    (*(undefined4 *)&this->updateTimer) = 0x3f19999a;
     (**(code **)(*(int *)this + 0x294))();
   }
   return;
