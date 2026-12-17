@@ -40,7 +40,7 @@ public:
     void switchPlayerShipTo(Ship * param_1);
     static ModuleType getModuleTypeForIdentifier(std::string param_1);
     void addComponentFilter(int param_1, ComponentCategory param_2);
-    void addComponentFilterData(int param_1, std::string * param_3);
+    void addComponentFilterData(int param_1, std::string param_2, std::string param_3);
     void removeSyntheticObject(SyntheticObject * param_1);
     void removeSensorDataFor(Ship * param_1);
     void addCountermeasure(int param_1, Vec2 param_2, int param_3, float param_4, std::string param_5);

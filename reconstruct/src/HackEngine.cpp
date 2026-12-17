@@ -77,7 +77,7 @@ void HackEngine::failHack(Ship * param_1)
       pcVar9 = (char *)0x3;
     }
     else {
-      pcVar9 = &DAT_00000002;
+      pcVar9 = (char *)&DAT_00000002;
     }
     uStack_58 = 0x50818c;
     (this_00)->addLogLine(*(LogPriority *)((char *)param_1 + 0x224), pcVar9);
@@ -145,7 +145,7 @@ void HackEngine::performHack(Ship * param_1, CommsData * param_2, BankAccount * 
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
-  BankAccount BVar1;
+  char BVar1;
   Ship *this_00;
   GameData *pGVar2;
   Requirement *this_01;
@@ -166,7 +166,7 @@ void HackEngine::performHack(Ship * param_1, CommsData * param_2, BankAccount * 
   char *pcVar16;
   int *piVar17;
   void *pvVar18;
-  BankAccount *pBVar19;
+  char *pBVar19;
   EmailManager *extraout_ECX;
   EmailManager *extraout_ECX_00;
   LogSystem *this_03;
@@ -739,10 +739,10 @@ LAB_00508a9e:
     }
     uStack_f4 = 0;
     abStack_104[0] = (std::string)0x0;
-    pBVar19 = pBVar22;
+    pBVar19 = (char *)pBVar22;
     do {
       BVar1 = *pBVar19;
-      pBVar19 = (BankAccount *)((char *)pBVar19 + 1);
+      pBVar19 = pBVar19 + 1;
     } while (BVar1 != (byte)0x0);
     uStack_110 = 0x509072;
     ghidra::str::assign(abStack_104,(char *)pBVar22,(int)pBVar19 - (int)((char *)pBVar22 + 1));
@@ -778,7 +778,7 @@ LAB_00508a9e:
       pbVar11 = (std::string *)strUsingArgs((char *)local_2c);
       // [seh] local_8._0_1_ = 0xf;
 LAB_0050895a:
-      ghidra::str::append((std::string *)local_5c,pbVar11);
+      ghidra::str::append((std::string *)local_5c,*(std::string *)pbVar11);
       // [seh] local_8._0_1_ = 3;
       if (0xf < local_18) {
         pnVar20 = (nothrow_t *)(local_18 + 1);
@@ -807,7 +807,7 @@ LAB_0050895a:
         if (pGVar10 == (Good *)0x0) goto LAB_005089f3;
         pbVar11 = (std::string *)strUsingArgs((char *)local_44);
         // [seh] local_8._0_1_ = 0x10;
-        ghidra::str::append((std::string *)local_5c,pbVar11);
+        ghidra::str::append((std::string *)local_5c,*(std::string *)pbVar11);
         // [seh] local_8._0_1_ = 3;
         uVar6 = (undefined1)local_8;
         // [seh] local_8._0_1_ = 3;

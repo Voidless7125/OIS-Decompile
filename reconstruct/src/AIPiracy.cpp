@@ -3,6 +3,12 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// piracyDistance: Ghidra models the global float table at 0x5e1610 as `float *piracyDistance`;
+// disasm of runApproachTargetLogic (0x4ff7cb) reads `movss xmm0,[eax*4+0x5e1610]`.
+static inline float piracyDistanceAt(int idx) {
+  return *(float *)((char *)&piracyDistance + idx * 4);
+}
+
 
 // Ghidra: int __thiscall AIPiracy::shipWeight(AIPiracy *this,SensorData *param_1)
 int AIPiracy::shipWeight(SensorData * param_1)
@@ -41,7 +47,7 @@ int AIPiracy::shipWeight(SensorData * param_1)
     return 0xf;
   }
   iVar5 = *(int *)((char *)this + 0x24);
-  if ((float)(&piracyDistance)[*(int *)(*(int *)(iVar5 + 0x44) + 0x74)] != -1.0) {
+  if (piracyDistanceAt(*(int *)(*(int *)(iVar5 + 0x44) + 0x74)) != -1.0) {
     local_20 = (float)*(double *)(iVar5 + 0x28);
     local_1c = (float)*(double *)(iVar5 + 0x30);
     local_28 = (float)((double)*(float *)((char *)param_1 + 0x104) + *(double *)((char *)param_1 + 0x10));
@@ -52,8 +58,8 @@ int AIPiracy::shipWeight(SensorData * param_1)
     fVar3 = (float)(0x5f3759df - ((uint)fVar7 >> 1));
     iVar5 = *(int *)((char *)this + 0x24);
     fVar7 = (1.5 - fVar7 * 0.5 * fVar3 * fVar3) * fVar3 * fVar7;
-    if ((float)(&piracyDistance)[*(int *)(*(int *)(iVar5 + 0x44) + 0x74)] <= fVar7 &&
-        fVar7 != (float)(&piracyDistance)[*(int *)(*(int *)(iVar5 + 0x44) + 0x74)]) {
+    if (piracyDistanceAt(*(int *)(*(int *)(iVar5 + 0x44) + 0x74)) <= fVar7 &&
+        fVar7 != piracyDistanceAt(*(int *)(*(int *)(iVar5 + 0x44) + 0x74))) {
       bVar1 = true;
       goto LAB_004fe80f;
     }
@@ -341,7 +347,7 @@ void AIPiracy::enterState()
 {
   GameData *pGVar1;
   bool bVar2;
-  AIPiracy AVar3;
+  byte AVar3;
   int iVar4;
   float fVar5;
   std::string local_48 [4];
@@ -559,7 +565,7 @@ LAB_004ff41a:
                   if (0xf < *(uint *)(iVar14 + 0x7c)) {
                     pcVar19 = *(char **)(iVar14 + 0x68);
                   }
-                  bVar16 = ghidra::lib::_Traits_equal_t
+                  bVar16 = ghidra::lib::_Traits_equal___x28_x29
                                      (pcVar19,*(uint *)(iVar14 + 0x78),(char *)pVVar6,
                                       (uint)unaff_EDI);
                   if (!bVar16) break;
@@ -663,9 +669,8 @@ LAB_004ff777:
       }
     }
     if ((this->targetWarned == (byte)0x0) &&
-       (((float)(&piracyDistance)[*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74)] == -1.0
-        || (fVar17 <= (float)(&piracyDistance)
-                             [*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74)] * 1.5)))) {
+       ((piracyDistanceAt(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74)) == -1.0
+        || (fVar17 <= piracyDistanceAt(*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74)) * 1.5)))) {
       this->targetWarned = (byte)0x1;
       local_94[0] = (std::string)0x0;
       ghidra::str::assign(local_94,"Warned target.",0xe);
@@ -685,7 +690,7 @@ LAB_004ff777:
         pbVar8 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 5;
       }
-      ghidra::str::append((std::string *)local_44,pbVar8);
+      ghidra::str::append((std::string *)local_44,*(std::string *)pbVar8);
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
       if (0xf < local_18) {
         pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -792,8 +797,8 @@ LAB_004ff8c8:
       piVar11 = *(int **)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x20);
       if ((piVar11 != (int *)0x0) && (cVar4 = (**(code **)(*piVar11 + 0x10))(), cVar4 != '\0')) {
         iVar9 = *(int *)((char *)this + 0x24);
-        if ((((float)(&piracyDistance)[*(int *)(*(int *)(iVar9 + 0x44) + 0x74)] == -1.0) ||
-            (fVar17 <= (float)(&piracyDistance)[*(int *)(*(int *)(iVar9 + 0x44) + 0x74)])) &&
+        if (((piracyDistanceAt(*(int *)(*(int *)(iVar9 + 0x44) + 0x74)) == -1.0) ||
+            (fVar17 <= piracyDistanceAt(*(int *)(*(int *)(iVar9 + 0x44) + 0x74)))) &&
            (bVar16)) {
           bVar16 = (*(ShipModule **)(*(int *)(iVar9 + 0x40) + 0x20))->validHousedWeaponInSlot(
                               *(int *)(*(int *)(iVar9 + 0x44) + 0x5c));

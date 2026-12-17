@@ -94,7 +94,7 @@ LAB_00587c90:
             // [seh] local_8 = 1;
             local_68 = *(SensorData **)(uVar11 + 0x194);
             local_6c = *(SensorData **)(iVar7 + uVar14 * 4);
-            local_62 = (SensorSelectionElement)(local_68 == local_6c);
+            *(bool *)&local_62 = (local_68 == local_6c);
             puVar5 = (undefined4 *)(local_6c)->describe(SUB41(local_60,0), '\x01');
             // [seh] local_8 = 2;
             if (0xf < (uint)puVar5[5]) {
@@ -185,7 +185,7 @@ LAB_00587c90:
           if ((*(int *)((char *)pSVar12 + 0x30) == 0) &&
              (((iVar1 = *(int *)((char *)pSVar12 + 0x54), iVar1 == 2 || (iVar1 == 0)) || (iVar1 == 1)))) {
             local_6c = *(SensorData **)(local_70 + 0x1ac);
-            local_62 = (SensorSelectionElement)(pSVar12 == local_6c);
+            *(bool *)&local_62 = (pSVar12 == local_6c);
             ghidra::str::ctor
                       ((std::string *)local_48,(std::string *)((char *)pSVar12 + 0x5c));
             // [seh] local_8 = 5;
@@ -297,7 +297,7 @@ LAB_00587ef6:
         local_68 = (SensorData *)(local_7c - *(int *)pvVar15);
         iVar7 = *(int *)pvVar15 + 0x18;
         do {
-          if (*(SensorData *)(iVar7 + -0x18) != *(SensorData *)((char *)local_6c + -4)) {
+          if (*(bool *)(iVar7 + -0x18) != *(bool *)((char *)local_6c + -4)) {
 LAB_0058819b:
             pvVar15 = (ghidra::vector *)&local_80->optionsBegin;
             local_61 = 1;
@@ -374,7 +374,7 @@ void UI_SensorSelect::render()
   (**(code **)(*(int *)this + 0x290))();
   pbVar1 = (std::string *)strUsingArgs((char *)local_44);
   // [seh] local_8 = 0;
-  pSVar2 = cocos2d::ui::Scale9Sprite::create(pbVar1);
+  pSVar2 = cocos2d::ui::Scale9Sprite::create(*pbVar1);
   // [seh] local_8 = 0xffffffff;
   this->background = pSVar2;
   if (0xf < local_30) {

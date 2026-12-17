@@ -38,7 +38,7 @@ SoundLet::SoundLet(int param_1, char * param_2, bool param_3, float param_4)
   // [seh] local_8 = 0;
   this->soundID = s_nextSoundID;
   s_nextSoundID = s_nextSoundID + 1;
-  this->persistent = (SoundLet)param_3;
+  this->persistent = param_3;
   this->volumeCategory = param_1;
   this->baseVolume = param_4;
   (*(undefined4 *)&this->channel) = 0;

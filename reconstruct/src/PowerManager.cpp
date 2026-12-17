@@ -31,8 +31,8 @@ void PowerManager::populateListData(ghidra::vector * param_1)
   uint uVar18;
   ListData *unaff_EDI;
   float fVar19;
-  undefined1 *puVar20;
-  undefined1 in_XMM0 [16];
+  float puVar20;
+  ois_xmm16 in_XMM0;
   float fVar21;
   std::string abStack_140 [16];
   undefined4 uStack_130;
@@ -60,6 +60,8 @@ void PowerManager::populateListData(ghidra::vector * param_1)
   float local_c0;
   float local_bc;
   undefined4 local_b8;
+  float local_b4f;
+  float local_b0f;
   char *local_b4;
   undefined1 *local_b0;
   undefined2 local_ac;
@@ -199,11 +201,11 @@ LAB_004ac173:
         }
         operator_delete(pvVar14,pnVar16);
       }
-      local_b0 = local_124;
+      local_b0 = (undefined1 *)local_124;
       local_114 = 0;
       local_110 = 0xf;
       local_124[0] = (std::string)0x0;
-      pcVar12 = (&PTR_s_UNKN_005dfc10)[*(int *)(*(int *)((char *)this_00 + 8) + 4)];
+      pcVar12 = (char *)(&PTR_s_UNKN_005dfc10)[*(int *)(*(int *)((char *)this_00 + 8) + 4)];
       local_b4 = pcVar12 + 1;
       pcVar9 = pcVar12;
       do {
@@ -253,21 +255,21 @@ LAB_004ac65f:
         if (0.0 < *(float *)(iVar10 + 0xbc)) {
           if (((byte *)this_00)[99] != (byte)0x0) {
             if (((byte *)this_00)[0x62] == (byte)0x0) {
-              puVar20 = *(undefined1 **)(iVar10 + 0xc0);
-              local_b0 = puVar20;
+              puVar20 = *(float *)(iVar10 + 0xc0);
+              local_b0f = puVar20;
               (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
-              fVar21 = (float)puVar20 * (float)local_b0 + (float)local_b0;
+              fVar21 = puVar20 * local_b0f + local_b0f;
             }
             else {
-              local_b0 = (undefined1 *)((float)*(int *)((char *)this_00 + 100) / 100.0);
-              pcVar12 = *(char **)(iVar10 + 0xbc);
-              local_b4 = pcVar12;
+              local_b0f = (float)*(int *)((char *)this_00 + 100) / 100.0f;
+              float pcVar12f = *(float *)(iVar10 + 0xbc);
+              local_b4f = pcVar12f;
               (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
-              fVar21 = ((float)pcVar12 * (float)local_b4 + (float)local_b4) * (float)local_b0;
+              fVar21 = (pcVar12f * local_b4f + local_b4f) * local_b0f;
             }
           }
           local_3c = fVar21 / local_bc;
-          in_XMM0._0_12_ = ZEXT812(0x3f000000);
+          in_XMM0 = ZEXT416(0x3f000000);
           in_XMM0._12_4_ = 0;
           if (local_3c < 0.5) {
             uVar23 = 0xff;
@@ -285,25 +287,25 @@ LAB_004ac65f:
           pCVar13 = local_e6;
           goto LAB_004ac661;
         }
-        puVar20 = *(undefined1 **)(iVar10 + 0xc0);
-        in_XMM0 = ZEXT416(puVar20);
-        if (0.0 < (float)puVar20) {
+        puVar20 = *(float *)(iVar10 + 0xc0);
+        in_XMM0 = ZEXT416((uint)puVar20);
+        if (0.0 < puVar20) {
           if (((byte *)this_00)[99] != (byte)0x0) {
             if (((byte *)this_00)[0x62] == (byte)0x0) {
-              local_b0 = puVar20;
+              local_b0f = puVar20;
               (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
-              fVar21 = in_XMM0._0_4_ * (float)local_b0 + (float)local_b0;
+              fVar21 = in_XMM0._0_4_ * local_b0f + local_b0f;
             }
             else {
-              local_b4 = (char *)((float)*(int *)((char *)this_00 + 100) / 100.0);
-              puVar20 = *(undefined1 **)(iVar10 + 0xbc);
-              local_b0 = puVar20;
+              local_b4f = (float)*(int *)((char *)this_00 + 100) / 100.0f;
+              puVar20 = *(float *)(iVar10 + 0xbc);
+              local_b0f = puVar20;
               (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
-              fVar21 = ((float)puVar20 * (float)local_b0 + (float)local_b0) * (float)local_b4;
+              fVar21 = (puVar20 * local_b0f + local_b0f) * local_b4f;
             }
           }
           local_3c = fVar21 / local_c0;
-          in_XMM0._0_12_ = ZEXT812(0x3f000000);
+          in_XMM0 = ZEXT416(0x3f000000);
           in_XMM0._12_4_ = 0;
           if (0.5 <= local_3c) {
             in_XMM0._0_8_ = (double)local_3c;
@@ -429,8 +431,8 @@ void PowerManager::getDetailInformation()
   float fVar18;
   float fVar19;
   double dVar20;
-  undefined1 auVar21 [16];
-  undefined1 auVar22 [16];
+  ois_xmm16 auVar21;
+  ois_xmm16 auVar22;
   std::string *in_stack_00000004;
   float local_58;
   float local_50;

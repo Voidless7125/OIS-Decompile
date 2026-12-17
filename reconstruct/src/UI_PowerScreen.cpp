@@ -204,7 +204,7 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   Sprite *pSVar14;
   UIText *pUVar15;
   int *piVar16;
-  ShipModule SVar17;
+  byte SVar17;
   uint uVar18;
   UI_PowerScreen *this_00;
   float extraout_ECX;
@@ -352,10 +352,10 @@ LAB_00580dd3:
     *(byte *)&SVar17 = 0;
   }
   else {
-    SVar17 = *(ShipModule *)((char *)pSVar8 + 0x14);
+    SVar17 = *(byte *)((char *)pSVar8 + 0x14);
   }
   fStack_26c = 8.087165e-39;
-  pSVar13 = renderEmcon(pUVar21,(bool)SVar17);
+  pSVar13 = renderEmcon((bool)SVar17);
   fStack_26c = (float)(local_204->columnWidth / 2 + iVar5);
   (**(code **)(*(int *)pSVar13 + 0x48))();
   strUsingArgs((char *)&fStack_284);
@@ -424,7 +424,7 @@ LAB_00580dd3:
   }
   else {
     (param_1)->getCurrentGenerationRate();
-    SVar17 = *(ShipModule *)((char *)param_1 + 99);
+    SVar17 = *(byte *)((char *)param_1 + 99);
   }
   if (SVar17 == (byte)0x0) {
     fVar23 = 0.0;
@@ -514,7 +514,7 @@ void UI_PowerScreen::updateRender()
   std::string *pbVar6;
   Sprite *pSVar7;
   undefined4 *puVar8;
-  ShipModule SVar9;
+  byte SVar9;
   Color3B *this_01;
   std::string *pbVar10;
   UI_PowerScreen *this_02;
@@ -524,8 +524,8 @@ void UI_PowerScreen::updateRender()
   int iVar14;
   uint unaff_EDI;
   float fVar15;
-  undefined1 in_XMM0 [16];
-  undefined1 auVar16 [16];
+  ois_xmm16 in_XMM0;
+  ois_xmm16 auVar16;
   float fVar17;
   std::string abStack_94 [4];
   undefined4 uStack_90;
@@ -618,7 +618,7 @@ LAB_0058164a:
         }
       }
       bVar3 = ((Color3B *)(*(int *)((*(int *)&this->moduleRenderDataBegin) + iVar14) + 0x288))->operator!=(
-                         (Color3B *)&local_30);
+                         *(Color3B *)&local_30);
       if (bVar3) {
         (*(UIRectangle **)((*(int *)&this->moduleRenderDataBegin) + iVar14))->setColour(Color3B());
         **(undefined1 **)((char *)this + 0x288) = 1;
@@ -688,7 +688,7 @@ LAB_0058164a:
       else {
         (this_00)->getCurrentGenerationRate();
         fVar17 = in_XMM0._0_4_;
-        SVar9 = *(ShipModule *)((char *)this_00 + 99);
+        SVar9 = *(byte *)((char *)this_00 + 99);
         if (SVar9 == (byte)0x0) {
           fVar15 = 0.0;
         }
@@ -707,11 +707,11 @@ LAB_005818e8:
             fVar17 = auVar16._0_4_ * local_3c + local_3c;
           }
           else {
-            local_34 = (char *)((float)*(int *)((char *)this_00 + 100) / 100.0);
+            float local_34f = (float)*(int *)((char *)this_00 + 100) / 100.0f;
             local_3c = *(float *)(*(int *)((char *)this_00 + 8) + 0xbc);
             auVar16 = ZEXT416((uint)local_3c);
             (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
-            fVar17 = (auVar16._0_4_ * local_3c + local_3c) * (float)local_34;
+            fVar17 = (auVar16._0_4_ * local_3c + local_3c) * local_34f;
           }
           goto LAB_00581960;
         }
@@ -734,7 +734,7 @@ LAB_00581960:
       if (bVar3) {
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
-      if (*(ShipModule *)((*(int *)&this->moduleRenderDataBegin) + 0x34 + iVar14) != *(ShipModule *)((char *)this_00 + 0x14)) {
+      if (*(byte *)((*(int *)&this->moduleRenderDataBegin) + 0x34 + iVar14) != *(byte *)((char *)this_00 + 0x14)) {
         puVar8 = (undefined4 *)
                  (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar14) + 0x5c))();
         local_5c = *puVar8;
@@ -748,9 +748,9 @@ LAB_00581960:
           *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar14) = 0;
           iVar13 = (*(int *)&this->moduleRenderDataBegin);
         }
-        *(ShipModule *)(iVar13 + 0x34 + iVar14) = *(ShipModule *)((char *)this_00 + 0x14);
+        *(byte *)(iVar13 + 0x34 + iVar14) = *(byte *)((char *)this_00 + 0x14);
         iVar13 = (*(int *)&this->moduleRenderDataBegin) + local_44;
-        pSVar7 = renderEmcon(this,(bool)*(ShipModule *)((char *)this_00 + 0x14));
+        pSVar7 = renderEmcon((bool)*(byte *)((char *)this_00 + 0x14));
         iVar14 = local_44;
         *(Sprite **)(iVar13 + 0x30) = pSVar7;
         (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 0x30 + local_44) + 0x4c))();
@@ -817,6 +817,8 @@ bool UI_PowerScreen::updateEmissionState(Sprite * param_1, ShipModule * param_2)
   Color3B *this_00;
   float in_XMM0_Da;
   ShipModule *pSVar7;
+  float ratio;
+  Color3B colorBuf;
   float fVar8;
   uchar uVar9;
   uchar uVar10;
@@ -840,32 +842,31 @@ LAB_00581c90:
     iVar2 = *(int *)(*(int *)((char *)param_2 + 8) + 0xd4);
     (*(ComponentInterfaceInstance **)((char *)param_2 + 0xc))->getEmissionsModifier();
     fVar8 = (float)iVar2;
-    param_1 = (Sprite *)(in_XMM0_Da * fVar8 + fVar8);
+    ratio = in_XMM0_Da * fVar8 + fVar8;
   }
   else {
     pSVar1 = (ShipModule *)((char *)param_2 + 0xc);
     iVar2 = *(int *)(*(int *)((char *)param_2 + 8) + 0xcc);
-    pSVar7 = (ShipModule *)((float)*(int *)((char *)param_2 + 100) / 100.0);
-    param_2 = pSVar7;
+    float ratioPct = (float)*(int *)((char *)param_2 + 100) / 100.0f;
     (*(ComponentInterfaceInstance **)pSVar1)->getEmissionsModifier();
     fVar8 = (float)iVar2;
-    param_1 = (Sprite *)(((float)pSVar7 * fVar8 + fVar8) * (float)param_2);
+    ratio = (ratioPct * fVar8 + fVar8) * ratioPct;
   }
-  if ((float)param_1 == 0.0) goto LAB_00581c90;
-  new ((Color3B *)&param_2) cocos2d::Color3B('\0',0xff,'\0');
-  if ((float)param_1 < 250.0) {
-    if (150.0 <= (float)param_1) {
+  if (ratio == 0.0) goto LAB_00581c90;
+  new ((Color3B *)&colorBuf) cocos2d::Color3B('\0',0xff,'\0');
+  if (ratio < 250.0) {
+    if (150.0 <= ratio) {
       uVar11 = '\0';
       uVar10 = '\0';
       uVar9 = 0xff;
     }
-    else if (50.0 <= (float)param_1) {
+    else if (50.0 <= ratio) {
       uVar11 = '\0';
       uVar10 = 0xff;
       uVar9 = 0xff;
     }
     else {
-      if ((float)param_1 < 5.0) goto LAB_00581c44;
+      if (ratio < 5.0) goto LAB_00581c44;
       uVar11 = '\0';
       uVar10 = 0xff;
       uVar9 = '\0';
@@ -877,17 +878,17 @@ LAB_00581c90:
     uVar9 = 0xe8;
   }
   puVar6 = (undefined3 *)
-           new ((Color3B *)((int)&param_1 + 1)) cocos2d::Color3B(uVar9,uVar10,uVar11);
-  param_2 = (ShipModule *)CONCAT13(((ghidra_u4 *)&param_2)->_3_1_,*puVar6);
+           new ((Color3B *)&colorBuf) cocos2d::Color3B(uVar9,uVar10,uVar11);
+  (void)puVar6;
 LAB_00581c44:
-  pCVar12 = (Color3B *)&param_2;
+  pCVar12 = &colorBuf;
   this_00 = (Color3B *)(**(code **)(*(int *)pSVar3 + 0x254))();
-  bVar4 = (this_00)->operator!=(pCVar12);
+  bVar4 = (this_00)->operator!=(*pCVar12);
   if ((!bVar4) && (cVar5 = (**(code **)(*(int *)pSVar3 + 0xb8))(), cVar5 != '\0')) {
     return false;
   }
   (**(code **)(*(int *)pSVar3 + 0xb4))(1);
-  (**(code **)(*(int *)pSVar3 + 0x25c))(&param_2);
+  (**(code **)(*(int *)pSVar3 + 0x25c))(&colorBuf);
   return true;
 }
 
