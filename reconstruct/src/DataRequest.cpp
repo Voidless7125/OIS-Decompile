@@ -31,22 +31,22 @@ DataRequest::DataRequest(undefined4 param_2, int param_3, void * param_4)
   // [seh] local_10 = ExceptionList;
   // [cookie] puVar2 = (undefined1 *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  *(int *)this = param_3;
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x54) = 0;
+  this->requestType = param_3;
+  this->checkFunctionManager = 0;
+  this->dataFunctionManager = 0;
   uStack_7 = 0;
   uVar1 = uStack_7;
   // [seh] local_8 = 2;
   uStack_7 = 0;
-  *(undefined1 **)((char *)this + 0x58) = &DAT_bf800000;
-  *(undefined4 *)((char *)this + 0x5c) = param_2;
+  (*(undefined1 **)&this->updateInterval) = &DAT_bf800000;
+  this->identifier = param_2;
   if (param_3 == 0) {
     puVar9 = puVar2;
     ghidra::str::ctor(abStack_6c,(std::string *)&param_4);
     getShipCheckDataType(*(std::string *)(abStack_6c));
     pfVar3 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)puVar9);
     // [seh] local_8 = 3;
-    ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 8),pfVar3);
+    ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)&this->checkFunctionStorage[0],pfVar3);
     // [seh] local_8 = 4;
     if (local_18 != (int *)0x0) {
       (**(code **)(*local_18 + 0x10))();
@@ -76,7 +76,7 @@ DataRequest::DataRequest(undefined4 param_2, int param_3, void * param_4)
     getShipDataType(*(std::string *)(abStack_6c));
     pfVar3 = (ghidra::lib::function_t *)ShipNumericalData::getDataFunction((ShipDataType)puVar9);
     // [seh] local_8 = 5;
-    ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 0x30),pfVar3);
+    ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)&this->dataFunctionStorage[0],pfVar3);
     // [seh] local_8 = 6;
     if (local_18 != (int *)0x0) {
       (**(code **)(*local_18 + 0x10))();
@@ -93,7 +93,7 @@ DataRequest::DataRequest(undefined4 param_2, int param_3, void * param_4)
       iVar7 = iVar7 + -1;
     } while (iVar7 != 0);
   }
-  *(float *)((char *)this + 0x58) = (float)iVar8;
+  this->updateInterval = (float)iVar8;
 LAB_00415e08:
   if (0xf < in_stack_00000020) {
     pnVar6 = (nothrow_t *)(in_stack_00000020 + 1);
