@@ -6,6 +6,29 @@
 
 class TerminalEngine {
 public:
+    // Layout (M2 batch 3, wt-4): recovered from Decompile C/ois.exe/game/TerminalEngine.c
+    // and Screen_* configure (operator_new(0xa8) + TerminalEngine::TerminalEngine,
+    // Screen_PC.c:337-339; dtor operator_delete(this, 0xa8) at TerminalEngine.c:427).
+    // sizeof(TerminalEngine) == 0xa8.  Three MSVC std::function<> blocks at
+    // +0x18/+0x40/+0x68 (0x24-byte storage + manager pointer at +0x3c/+0x64/+0x8c),
+    // bound by the screens to executeCommand / addString / updateScreenCall
+    // (Screen_PC.c:343-351).
+    void * lines;                              // +0x000  std::vector<std::string>* line buffer (heap vector: reads [ptr], [ptr+1] and frees vector + 0xc block); set by configure; ctor zeroes [TerminalEngine.c:9]
+    int terminalWidth;                         // +0x004  terminal width in characters copied from the screen into the engine [Screen_PC.c:352]
+    int terminalHeight;                        // +0x008  terminal height in rows; renderNextChunkOfFile caps the displayed line count to this-2 [TerminalEngine.c:298]
+    bool field_0xc;                            // +0x00c  flag passed to PresentationInterface::keycodeToChar; ctor word store sets it to 1 [TerminalEngine.c:12]
+    bool field_0xd;                            // +0x00d  second flag passed to keycodeToChar; ctor 0, screens set it to 1 [Screen_UpgradeTerminal.c configure]
+    char pad_0xe[2];                           // +0x00e  alignment filler before maxInputLength
+    uint maxInputLength;                       // +0x010  maximum input length, ctor 0x28 (40); keyReleased refuses more chars [TerminalEngine.c:207]
+    char pad_0x14[4];                          // +0x014  alignment filler before std::function block at 0x18
+    char commandCallbackStorage[36];           // +0x018  std::function<> storage (0x24 bytes; manager at +0x3c) bound to executeCommand callback [Screen_PC.c:343]
+    void * commandCallbackManager;             // +0x03c  std::function manager/proxy pointer of +0x18 (0 = empty); invoked for each entered command [TerminalEngine.c:106]
+    char stringCallbackStorage[36];            // +0x040  std::function<> storage (0x24 bytes; manager at +0x64) bound to addString callback [Screen_PC.c:350]
+    void * stringCallbackManager;              // +0x064  std::function manager/proxy pointer of +0x40 (0 = empty); called with each rendered line [TerminalEngine.c:310]
+    char screenCallbackStorage[36];            // +0x068  std::function<> storage (0x24 bytes; manager at +0x8c) bound to updateScreenCall callback [Screen_PC.c:346]
+    void * screenCallbackManager;              // +0x08c  std::function manager/proxy pointer of +0x68 (0 = empty); invoked after key handling/render chunk [TerminalEngine.c:251]
+    std::string inputBuffer;                   // +0x090  std::string command input buffer (size +0xa0, cap +0xa4); keyReleased appends chars/erases, executeCurrentCommand splits and clears it [TerminalEngine.c:198]
+
     TerminalEngine();
     void executeCurrentCommand();
     bool keyReleased(KeyCode param_1);
@@ -15,3 +38,6 @@ public:
     static void _scalar_deleting_destructor_(TerminalEngine * self, uint flags);
 
 };
+
+static_assert(sizeof(TerminalEngine) == 0xa8,
+              "TerminalEngine layout - see .agent/terminalengine_offsets.md");
