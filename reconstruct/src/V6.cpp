@@ -234,16 +234,16 @@ void V6::loadEmails(_iobuf * param_1)
         pEVar8 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar8;
         *(byte *)(pEVar8) = 0;
-        *(undefined4 *)(pEVar8 + 4) = 0;
-        *(undefined4 *)(pEVar8 + 8) = 0;
-        *(undefined4 *)(pEVar8 + 0xc) = 0;
-        *(undefined4 *)(pEVar8 + 0x10) = 0;
-        *(undefined4 *)(pEVar8 + 0x14) = 0;
-        *(undefined4 *)(pEVar8 + 0x18) = 0;
-        *(undefined4 *)(pEVar8 + 0x1c) = 0;
-        *(undefined4 *)(pEVar8 + 0x20) = 0;
-        *(undefined4 *)(pEVar8 + 0x24) = 0;
-        *(undefined4 *)(pEVar8 + 0x28) = 0;
+        *(undefined4 *)((char *)pEVar8 + 4) = 0;
+        *(undefined4 *)((char *)pEVar8 + 8) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0xc) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x10) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x14) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x18) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x1c) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x20) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x24) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x28) = 0;
         local_60 = (word *)pEVar8;
       }
       local_14 = 0xffffffff;
@@ -368,16 +368,16 @@ void V6::loadEmails(_iobuf * param_1)
         pEVar8 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar8;
         *(byte *)(pEVar8) = 0;
-        *(undefined4 *)(pEVar8 + 4) = 0;
-        *(undefined4 *)(pEVar8 + 8) = 0;
-        *(undefined4 *)(pEVar8 + 0xc) = 0;
-        *(undefined4 *)(pEVar8 + 0x10) = 0;
-        *(undefined4 *)(pEVar8 + 0x14) = 0;
-        *(undefined4 *)(pEVar8 + 0x18) = 0;
-        *(undefined4 *)(pEVar8 + 0x1c) = 0;
-        *(undefined4 *)(pEVar8 + 0x20) = 0;
-        *(undefined4 *)(pEVar8 + 0x24) = 0;
-        *(undefined4 *)(pEVar8 + 0x28) = 0;
+        *(undefined4 *)((char *)pEVar8 + 4) = 0;
+        *(undefined4 *)((char *)pEVar8 + 8) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0xc) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x10) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x14) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x18) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x1c) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x20) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x24) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x28) = 0;
         local_60 = (word *)pEVar8;
       }
       local_14 = CONCAT31(local_14._1_3_,4);
@@ -386,8 +386,8 @@ void V6::loadEmails(_iobuf * param_1)
         debugPrint("ERROR","ERROR: invalid email loaded.");
       }
       else {
-        *(undefined2 *)(pEVar12 + 100) = 0x100;
-        *(undefined4 *)(pEVar12 + 0x98) = 0;
+        *(undefined2 *)((char *)pEVar12 + 100) = 0x100;
+        *(undefined4 *)((char *)pEVar12 + 0x98) = 0;
         debugPrint("SAVEHANDLER","Email \'%s\' marked as sent");
       }
       local_14 = 0xffffffff;
@@ -420,16 +420,16 @@ void V6::loadEmails(_iobuf * param_1)
         pEVar8 = (EmailManager *)operator_new(0x2c);
         ghidra::Singleton<void>::instance = pEVar8;
         *(byte *)(pEVar8) = 0;
-        *(undefined4 *)(pEVar8 + 4) = 0;
-        *(undefined4 *)(pEVar8 + 8) = 0;
-        *(undefined4 *)(pEVar8 + 0xc) = 0;
-        *(undefined4 *)(pEVar8 + 0x10) = 0;
-        *(undefined4 *)(pEVar8 + 0x14) = 0;
-        *(undefined4 *)(pEVar8 + 0x18) = 0;
-        *(undefined4 *)(pEVar8 + 0x1c) = 0;
-        *(undefined4 *)(pEVar8 + 0x20) = 0;
-        *(undefined4 *)(pEVar8 + 0x24) = 0;
-        *(undefined4 *)(pEVar8 + 0x28) = 0;
+        *(undefined4 *)((char *)pEVar8 + 4) = 0;
+        *(undefined4 *)((char *)pEVar8 + 8) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0xc) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x10) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x14) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x18) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x1c) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x20) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x24) = 0;
+        *(undefined4 *)((char *)pEVar8 + 0x28) = 0;
         local_60 = (word *)pEVar8;
       }
       local_14 = CONCAT31(local_14._1_3_,6);
@@ -438,8 +438,8 @@ void V6::loadEmails(_iobuf * param_1)
         debugPrint("ERROR","ERROR: invalid email loaded.");
       }
       else {
-        *(undefined2 *)(pEVar12 + 100) = 1;
-        *(undefined4 *)(pEVar12 + 0x98) = 0;
+        *(undefined2 *)((char *)pEVar12 + 100) = 1;
+        *(undefined4 *)((char *)pEVar12 + 0x98) = 0;
         debugPrint("SAVEHANDLER","Email \'%s\' marked as ready to fire");
       }
       local_14 = 0xffffffff;
@@ -902,7 +902,7 @@ LAB_004c2449:
             Contract::_scalar_deleting_destructor_(this_,(uint)this_);
             pCVar7 = local_5c;
           }
-          pCVar13 = pCVar13 + 1;
+          pCVar13 = (Contract *)((char *)pCVar13 + 1);
           puVar11 = puVar11 + 1;
         } while (pCVar13 != pCVar7);
       }
@@ -1052,7 +1052,7 @@ ShipModule * V6::readShipModule(_iobuf * param_1)
         uVar7 = 0;
         *puVar4 = 0x42c80000;
         pcVar12 = (code *)PTR_fread_005cf288;
-        uVar11 = *(int *)(pGVar1 + 4) - *(int *)pGVar1 >> 2;
+        uVar11 = *(int *)((char *)pGVar1 + 4) - *(int *)pGVar1 >> 2;
         if (uVar11 != 0) {
           local_40 = *(undefined4 **)pGVar1;
           puVar9 = local_40;
@@ -1086,7 +1086,7 @@ LAB_004c3464:
         uVar7 = 0;
         *puVar4 = 0x42c80000;
         pcVar12 = (code *)PTR_fread_005cf288;
-        uVar11 = *(int *)(pGVar1 + 4) - *(int *)pGVar1 >> 2;
+        uVar11 = *(int *)((char *)pGVar1 + 4) - *(int *)pGVar1 >> 2;
         if (uVar11 != 0) {
           local_38 = *(ShipModule **)pGVar1;
           pSVar6 = local_38;
