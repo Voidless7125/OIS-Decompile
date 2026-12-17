@@ -107,7 +107,7 @@ void RoomEditor::describeCurrentState()
                           (int)((ulonglong)(double)*(float *)(local_78 + 0xc) >> 0x20));
     // [seh] local_8._0_1_ = 6;
     pLVar9 = cocos2d::Label::createWithSystemFont
-                       (*pbVar8,*(std::string *)local_44,18.0,*(Size *)PTR_ZERO_005cf4bc,0,0);
+                       (*pbVar8,*(std::string *)local_44,18.0,*(Size *)PTR_ZERO_005cf4bc,cocos2d::TextHAlignment::LEFT,cocos2d::TextVAlignment::TOP);
     pRVar1 = local_60;
     // [seh] local_8._0_1_ = 5;
     local_60->cameraLabel = pLVar9;
@@ -186,7 +186,7 @@ void RoomEditor::describeCurrentState()
                             (double)*(float *)(iVar5 + 0x310),(double)*(float *)(iVar5 + 0x310));
       // [seh] local_8._0_1_ = 10;
       pLVar9 = cocos2d::Label::createWithSystemFont
-                         (*pbVar8,*(std::string *)local_44,18.0,*(Size *)PTR_ZERO_005cf4bc,0,0);
+                         (*pbVar8,*(std::string *)local_44,18.0,*(Size *)PTR_ZERO_005cf4bc,cocos2d::TextHAlignment::LEFT,cocos2d::TextVAlignment::TOP);
       // [seh] local_8._0_1_ = 9;
       pRVar1->objectLabel = pLVar9;
       if (0xf < local_18) {
