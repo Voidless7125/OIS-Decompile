@@ -269,7 +269,7 @@ void AIScavenge::runLogic(float param_1)
       }
       operator_delete(pvVar10,pnVar11);
     }
-    local_50 = local_84;
+    local_50 = (undefined1 *)local_84;
     ghidra::str::ctor(local_84,(std::string *)local_2c);
     // [seh] local_8._0_1_ = 3;
     local_9c[0] = (std::string)0x0;
@@ -304,7 +304,7 @@ void AIScavenge::runLogic(float param_1)
     iVar13 = (*(int *)&this->targetWreck);
   }
   local_54 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x28);
-  local_50 = (undefined1 *)(float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
+  *(float *)&local_50 = (float)*(double *)(*(int *)((char *)this + 0x24) + 0x30);
   local_4c = (float)*(double *)(iVar13 + 0x28);
   local_48 = (float)*(double *)(iVar13 + 0x30);
   // [seh] local_8 = 5;
@@ -322,7 +322,7 @@ void AIScavenge::runLogic(float param_1)
     // [seh] local_8._1_3_ = 0;
     (pSVar7)->clearWaypointFlags();
     *(undefined4 *)((char *)pSVar7 + 0x1c8) = *(undefined4 *)((char *)pSVar7 + 0x1c4);
-    (pSVar7)->mapCourseTo();
+    (pSVar7)->mapCourseTo(*(undefined4 *)&local_4c, *(undefined4 *)&local_48);
     goto LAB_00501bc1;
   }
   (pSVar7)->getSpeed();
@@ -406,7 +406,7 @@ LAB_00501a0e:
     local_50 = (undefined1 *)0x3;
     local_48 = fVar17;
     fastDistance(pVVar2,unaff_EDI);
-    if ((float)(&piracyDistance)[*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74)] < fVar17)
+    if (piracyDistance[*(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x74)] < fVar17)
     goto LAB_00501a0e;
     bVar1 = true;
   }
