@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class LogSystem {
 public:
@@ -12,4 +13,25 @@ public:
     void cleanupWarning();
     void setHistoryItem(int param_1);
     std::string * getLogAsStr();
+
+    // Layout: recovered from Decompile C/ois.exe/game/LogSystem.c (18 raw offsets on
+    // `this`, plus the mis-typed `param_1` receiver in addLogLine :303-402) and the
+    // inlined ctor in Decompile C/ois.exe/game/Ship.c:386-408:
+    // `operator_new(0x60)` + 24 dword initialisers, stored at Ship+0x224.
+    // sizeof(LogSystem) == 0x60.  Under -m32: ptr 4, std::string 0x18, std::vector 0x0c.
+    // No vtable (no virtual functions).  The scan's 0x234 hit is Ship+0x234, not a field.
+    Ship * ship;                               // +0x000  owning Ship* (ctor stores `this`; SoundEngine target; ship+0x234 flag / ship+0x238 string)  [Ship.c:388; LogSystem.c:44-47, :363, :464]
+    std::vector<LogLine *> pendingWarnings;    // +0x004  queue of warning LogLine* (+0x04 begin/+0x08 end/+0x0c cap); runLogic pops one, addLogLine pushes when priority > 0  [LogSystem.c:86-119, :303-313]
+    LogLine * currentWarning;                  // +0x010  active warning LogLine* (taken from pendingWarnings, destroyed via LogLine dtor, text at +0x18)  [LogSystem.c:89-90, :105, :123-131, :193-207, :418-422]
+    int historyIndex;                          // +0x014  selected history index, clamped by setHistoryItem  [LogSystem.c:358, :372, :443-452]
+    std::string historyText;                   // +0x018  std::string (size +0x28, cap +0x2c) copy of the selected history line; copied into ShipData::shipsLogCurrentItem  [LogSystem.c:455-470]
+    float warningTimer;                        // +0x030  warning display timer, -1.0f off, set 6.0f on a new warning, counted down in runLogic  [LogSystem.c:121, :144-154]
+    UIText * warningText;                      // +0x034  UIText* created/retained by renderWarning (+0x138 release in runLogic/cleanupWarning)  [LogSystem.c:124-131, :195-214, :414-417]
+    std::vector<std::string> logHistory;       // +0x038  history lines (element 0x18; +0x38/+0x3c/+0x40); addLogLine trims to 61, setHistoryItem/getLogAsStr read  [LogSystem.c:319-338, :356-357, :441-462, :500-520]
+    float warningPulseTimer;                   // +0x044  float timer init -0.5f, counted down and reset to 0.5f  [LogSystem.c:79-83]
+    float warningSoundTimer;                   // +0x048  float warning sound timer init -1.0f; plays sound 0x2f, set 8.0f  [LogSystem.c:37-64]
+    std::vector<std::string> warningMessages;  // +0x04c  warning message queue (element 0x18; +0x4c/+0x50/+0x54); addLogLine pushes priority 4 lines, runLogic pops  [LogSystem.c:40-62, :377-385]
+    ScreenInterface * screenInterface;         // +0x058  console ScreenInterface* assigned by PresentationInterface (byte +0x70 toggled)  [LogSystem.c:133-135, :194, :216, :423-425; PresentationInterface.c:1956, :2434, :2494]
+    undefined1 * warningWidget;                // +0x05c  UI object pointer (byte-indexed arithmetic), never assigned in this dump: byte +3 toggled, vtable slot 0x108 of *(obj+0x2c) called  [LogSystem.c:136-137, :158-160, :215]
 };
+static_assert(sizeof(LogSystem) == 0x60, "sizeof(LogSystem)");
