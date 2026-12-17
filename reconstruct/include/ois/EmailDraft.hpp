@@ -6,5 +6,32 @@
 
 class EmailDraft {
 public:
+// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/EmailDraft.c
+// (1 definition, 56 receiver-relative accesses -> 18 distinct offsets 0x04..0x78) and the
+// inline construction in DataLoader::createDraft (DataLoader.c:39554 `operator_new(0x7c)`,
+// field initialisation :39561-39582: pointer 0, four std::strings +0x04/+0x1c/+0x34/+0x4c,
+// two vector triples +0x64/+0x68/+0x6c and +0x70/+0x74/+0x78) plus the deletion in
+// ComputerSystem.c:463-465 `operator_delete(this_01,(nothrow_t *)0x7c)`.
+//
+// sizeof(EmailDraft) == 0x7c (124).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// No base class, no own vtable.  Layout: owning EmailDraftSet* +0x00, field_0x04 std::string,
+// to std::string +0x1c ("to" map key), subject +0x34 ("subject"), body +0x4c ("body"),
+// std::vector<Requirement*> +0x64..+0x6c ("req" entries), std::vector<MetaGameAction*>
+// +0x70..+0x78 (setflag/actions).  Evidence: .agent/emaildraft_offsets.md; asserts in
+// .agent/check_emaildraft_layout.cpp.
+    EmailDraftSet * draftSet;                  // +0x000  owning EmailDraftSet* (just forward pointer; init 0 at DataLoader.c:39561; assigned in createDraft at :40950; ComputerSystem.c:367-394 walks back to the set's description/vector)
+    std::string field_0x04;                    // +0x004  embedded std::string (buffer +0x04, size +0x14, cap +0x18) initialised empty at DataLoader.c:39562-39564 then assigned the strUsingArgs result (:39583-39592); never read in this dump
+    std::string to;                            // +0x01c  embedded std::string (buffer +0x1c, size +0x2c, cap +0x30): map key "to" (DataLoader.c:39646-39658); copied into EmailInstance +0x68 in ComputerSystem.c:409-414; freed by the dtor (:72-86)
+    std::string subject;                       // +0x034  embedded std::string (buffer +0x34, size +0x44, cap +0x48): map key "subject" (DataLoader.c:39590-39602); logged by createDraft and copied in ComputerSystem.c:421-445; freed by the dtor (:57-71)
+    std::string body;                          // +0x04c  embedded std::string (buffer +0x4c, size +0x5c, cap +0x60): map key "body" (DataLoader.c:39618-39630); copied in ComputerSystem.c:434-441; freed by the dtor (:42-56)
+    void * requirementsBegin;                  // +0x064  std::vector<Requirement*> begin (stride 4): factory zeroes it (DataLoader.c:39582); "req" entries pushed via :39761-39767 / :39802-39808; ComputerSystem.c:319-340 iterates Requirement::checkReq; dtor frees it (:28-41)
+    void * requirementsEnd;                    // +0x068  end pointer of the std::vector<Requirement*> at +0x64: factory zeroes it (DataLoader.c:39582); advanced +4 per pushed requirement (:39767, :39808); ComputerSystem.c:319-340 computes (end - begin) >> 2; dtor resets it (:39)
+    void * requirementsCap;                    // +0x06c  capacity pointer of the std::vector<Requirement*> at +0x64: factory zeroes it (DataLoader.c:39582); compared with end before _Emplace_reallocate (:39762, :39803); dtor frees the block (:28-41)
+    void * actionsBegin;                       // +0x070  std::vector<MetaGameAction*> begin (stride 4): factory zeroes it (DataLoader.c:39585); "setflag"/action entries pushed (:39952+, :40300+); ComputerSystem.c:345-351 calls MetaGameAction::perform on each; dtor frees it (:14-27)
+    void * actionsEnd;                         // +0x074  end pointer of the std::vector<MetaGameAction*> at +0x70: factory zeroes it (DataLoader.c:39586); advanced +4 per pushed action (:40300+); ComputerSystem.c:345-351 computes (end - begin) >> 2; dtor resets it (:25)
+    void * actionsCap;                         // +0x078  capacity pointer of the std::vector<MetaGameAction*> at +0x70: factory zeroes it (DataLoader.c:39587); compared with end before _Emplace_reallocate (:40300+); dtor frees the block (:14-27)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     ~EmailDraft();
 };
+static_assert(sizeof(EmailDraft) == 0x7c, "sizeof(EmailDraft)");
