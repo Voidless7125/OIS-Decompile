@@ -12,4 +12,35 @@ public:
     static bool triggerValid(std::string param_1);
     Menu() {}
 
+    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/Menu.c
+    // (ctor :6-100, dtor :110-276, removeAllItems :279-306) and the allocations in
+    // MenuConfiguration.c:75 etc (`operator_new(0x378)` before Menu::Menu) plus Menu.c:100
+    // `operator_delete(this,(nothrow_t *)0x378)`.  sizeof == 0x378.
+    // Base: cocos2d::Node 0x278 flat pad (ctor :26 Node::Node, :30 vftable, dtor :276
+    // Node::~Node).  Own fields start at +0x278.  The two 0x28-byte MSVC std::functions at
+    // +0x328 (+0x34c proxy) and +0x350 (+0x374 proxy) are modelled as raw 0x24-byte storage
+    // + proxy pointer.  Scan table: .agent/menu_offsets.md (offset 0x10 reported by the
+    // generic scanner is the std::function vtable slot on pMVar1, not a Menu field).
+    char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes; vptr overwritten by Menu vftable at :30)
+    int menuId;                                // +0x278  int menu id (param_1); matched by MenuManager::getMenu/triggerValid, selected in UI_Menu  [Menu.c:31, :355; MenuManager.c:18; MenuConfiguration.c:88]
+    undefined4 backMenuId;                     // +0x27c  int, ctor second int arg (in_stack_00000020); UI_Menu navigates to this menu id on back when != -1  [Menu.c:33; UI_Menu.c:700-702, :1374-1376]
+    std::string triggerPrefix;                 // +0x280  std::string; ctor SSO-empty (size +0x290, cap +0x294); set to "selectscenario=" and split into commands by UI_Menu::clearMenu  [Menu.c:35-37; MenuConfiguration.c:617; UI_Menu.c:1089]
+    std::string backLabel;                     // +0x298  std::string; ctor SSO-empty (size +0x2a8, cap +0x2ac); back/continue button label  [Menu.c:38-40; MenuConfiguration.c:827, :849; UI_Menu.c:1382]
+    std::string field_0x2b0;                   // +0x2b0  std::string copy of first ctor string arg (size +0x2c0, cap +0x2c4)  [Menu.c:41-42]
+    std::string title;                         // +0x2c8  std::string; ctor SSO-empty (size +0x2d8, cap +0x2dc); MenuConfiguration sets display titles here  [Menu.c:43-45; MenuConfiguration.c:828, :850, :872, :894, :916, :939]
+    std::string field_0x2e0;                   // +0x2e0  std::string copy of second ctor string arg (size +0x2f0, cap +0x2f4)  [Menu.c:46-48]
+    std::string field_0x2f8;                   // +0x2f8  std::string copy of third ctor string arg (size +0x308, cap +0x30c)  [Menu.c:49-51]
+    void * triggersBegin;                      // +0x310  std::vector<std::string> begin (elem 0x18): command strings pushed by MenuConfiguration  [Menu.c:52, :178; MenuConfiguration.c:91-104; UI_Menu.c:1118, :1440]
+    void * triggersEnd;                        // +0x314  std::vector<std::string> end for +0x310; advanced by 0x18 per element  [Menu.c:53; MenuConfiguration.c:104]
+    void * triggersCap;                        // +0x318  std::vector<std::string> capacity for +0x310  [Menu.c:54; MenuConfiguration.c:90]
+    void * itemsBegin;                         // +0x31c  std::vector<MenuItem*> begin: dtor/removeAllItems destroy and free items (operator_delete size 0x68)  [Menu.c:55, :134-156, :288-300; MenuConfiguration.c:142-146]
+    void * itemsEnd;                           // +0x320  std::vector<MenuItem*> end for +0x31c; advanced by 4 per item  [Menu.c:56, :136; MenuConfiguration.c:151]
+    void * itemsCap;                           // +0x324  std::vector<MenuItem*> capacity for +0x31c  [Menu.c:57, :166; MenuConfiguration.c:145]
+    char onOpenStorage[0x24];                  // +0x328  MSVC std::function callable storage (0x24 bytes); MenuConfiguration swaps update callbacks in  [Menu.c:58-59; MenuConfiguration.c:390-398, :508]
+    void * onOpenProxy;                        // +0x34c  MSVC std::function proxy pointer for +0x328; dtor invokes slot +0x10 and clears it; UI_Menu invokes slot +8 on menu enter  [Menu.c:58, :159-162, :171-173; UI_Menu.c:92-97, :514-516, :709-711]
+    char canUseStorage[0x24];                  // +0x350  MSVC std::function callable storage (0x24 bytes); MenuConfiguration swaps selection predicates in  [Menu.c:59; MenuConfiguration.c:406, :610]
+    void * canUseProxy;                        // +0x374  MSVC std::function proxy pointer for +0x350; dtor invokes slot +0x10 and clears it; UI_Menu::changedMenu invokes slot +8  [Menu.c:59, :153-156, :165-167; UI_Menu.c:1286-1289]
 };
+
+static_assert(sizeof(Menu) == 0x378,
+              "Menu layout - see .agent/menu_layout.py");

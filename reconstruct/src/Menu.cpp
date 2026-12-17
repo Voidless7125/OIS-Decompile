@@ -29,34 +29,34 @@ Menu::Menu(undefined4 param_1, void * param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 2;
   new ((Node *)this) cocos2d::Node();
-  *(undefined4 *)((char *)this + 0x278) = param_1;
+  this->menuId = param_1;
   // [vtable] *(undefined ***)this = vftable;
-  *(undefined4 *)((char *)this + 0x27c) = in_stack_00000020;
-  *(undefined4 *)((char *)this + 0x290) = 0;
-  *(undefined4 *)((char *)this + 0x294) = 0xf;
-  ((char *)this)[0x280] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x2a8) = 0;
-  *(undefined4 *)((char *)this + 0x2ac) = 0xf;
-  ((char *)this)[0x298] = (byte)0x0;
+  this->backMenuId = in_stack_00000020;
+  (*(undefined4 *)((char *)&this->triggerPrefix + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->triggerPrefix + 0x14)) = 0xf;
+  (*(char *)&this->triggerPrefix) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->backLabel + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->backLabel + 0x14)) = 0xf;
+  (*(char *)&this->backLabel) = (byte)0x0;
   // [seh] local_8._0_1_ = 5;
-  ghidra::str::ctor((std::string *)((char *)this + 0x2b0),(std::string *)&param_3);
-  *(undefined4 *)((char *)this + 0x2d8) = 0;
-  *(undefined4 *)((char *)this + 0x2dc) = 0xf;
-  ((char *)this)[0x2c8] = (byte)0x0;
+  ghidra::str::ctor((std::string *)&this->field_0x2b0,(std::string *)&param_3);
+  (*(undefined4 *)((char *)&this->title + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->title + 0x14)) = 0xf;
+  (*(char *)&this->title) = (byte)0x0;
   // [seh] local_8._0_1_ = 7;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x2e0),(std::string *)&stack0x0000003c);
+            ((std::string *)&this->field_0x2e0,(std::string *)&stack0x0000003c);
   // [seh] local_8 = CONCAT31(local_8._1_3_,8);
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x2f8),(std::string *)&stack0x00000024);
-  *(undefined4 *)((char *)this + 0x310) = 0;
-  *(undefined4 *)((char *)this + 0x314) = 0;
-  *(undefined4 *)((char *)this + 0x318) = 0;
-  *(undefined4 *)((char *)this + 0x31c) = 0;
-  *(undefined4 *)((char *)this + 800) = 0;
-  *(undefined4 *)((char *)this + 0x324) = 0;
-  *(undefined4 *)((char *)this + 0x34c) = 0;
-  *(undefined4 *)((char *)this + 0x374) = 0;
+            ((std::string *)&this->field_0x2f8,(std::string *)&stack0x00000024);
+  this->triggersBegin = 0;
+  this->triggersEnd = 0;
+  this->triggersCap = 0;
+  this->itemsBegin = 0;
+  this->itemsEnd = 0;
+  this->itemsCap = 0;
+  this->onOpenProxy = 0;
+  this->canUseProxy = 0;
   if (0xf < in_stack_0000001c) {
     pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
     pvVar1 = param_3;
@@ -131,10 +131,10 @@ Menu::~Menu()
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  puVar7 = *(undefined4 **)((char *)this + 0x31c);
+  puVar7 = (undefined4 *)this->itemsBegin;
   local_14 = 0;
-  uVar6 = (uint)((int)*(undefined4 **)((char *)this + 800) + (3 - (int)puVar7)) >> 2;
-  if (*(undefined4 **)((char *)this + 800) < puVar7) {
+  uVar6 = (uint)((int)this->itemsEnd + (3 - (int)puVar7)) >> 2;
+  if (this->itemsEnd < puVar7) {
     uVar6 = 0;
   }
   if (uVar6 != 0) {
@@ -148,22 +148,22 @@ Menu::~Menu()
       puVar7 = puVar7 + 1;
     } while (local_14 != uVar6);
   }
-  *(undefined4 *)((char *)this + 800) = *(undefined4 *)((char *)this + 0x31c);
+  this->itemsEnd = this->itemsBegin;
   // [seh] local_8 = 0;
-  pMVar1 = *(Menu **)((char *)this + 0x374);
+  pMVar1 = (*(Menu **)&this->canUseProxy);
   if (pMVar1 != (Menu *)0x0) {
-    (**(code **)(*(int *)pMVar1 + 0x10))(pMVar1 != this + 0x350,uVar3);
-    *(undefined4 *)((char *)this + 0x374) = 0;
+    (**(code **)(*(int *)pMVar1 + 0x10))(pMVar1 != (Menu *)((char *)&this->canUseStorage),uVar3);
+    this->canUseProxy = 0;
   }
   // [seh] local_8 = 1;
-  pMVar1 = *(Menu **)((char *)this + 0x34c);
+  pMVar1 = (*(Menu **)&this->onOpenProxy);
   if (pMVar1 != (Menu *)0x0) {
-    (**(code **)(*(int *)pMVar1 + 0x10))(pMVar1 != this + 0x328);
-    *(undefined4 *)((char *)this + 0x34c) = 0;
+    (**(code **)(*(int *)pMVar1 + 0x10))(pMVar1 != (Menu *)((char *)&this->onOpenStorage));
+    this->onOpenProxy = 0;
   }
-  pvVar2 = *(void **)((char *)this + 0x31c);
+  pvVar2 = this->itemsBegin;
   if (pvVar2 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x324) - (int)pvVar2 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((int)this->itemsCap - (int)pvVar2 & 0xfffffffc);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar4 = *(void **)((int)pvVar2 + -4);
@@ -171,14 +171,14 @@ Menu::~Menu()
       if (0x1f < (uint)((int)pvVar2 + (-4 - (int)pvVar4))) goto LAB_0052bd41;
     }
     operator_delete(pvVar4,pnVar5);
-    *(undefined4 *)((char *)this + 0x31c) = 0;
-    *(undefined4 *)((char *)this + 800) = 0;
-    *(undefined4 *)((char *)this + 0x324) = 0;
+    this->itemsBegin = 0;
+    this->itemsEnd = 0;
+    this->itemsCap = 0;
   }
-  ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0x310));
-  uVar3 = *(uint *)((char *)this + 0x30c);
+  ghidra::lib::vector___Tidy((ghidra::vector *)&this->triggersBegin);
+  uVar3 = (*(uint *)((char *)&this->field_0x2f8 + 0x14));
   if (0xf < uVar3) {
-    pvVar2 = *(void **)((char *)this + 0x2f8);
+    pvVar2 = (*(void **)&this->field_0x2f8);
     pnVar5 = (nothrow_t *)(uVar3 + 1);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -188,12 +188,12 @@ Menu::~Menu()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x308) = 0;
-  *(undefined4 *)((char *)this + 0x30c) = 0xf;
-  ((char *)this)[0x2f8] = (byte)0x0;
-  uVar3 = *(uint *)((char *)this + 0x2f4);
+  (*(undefined4 *)((char *)&this->field_0x2f8 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x2f8 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x2f8) = (byte)0x0;
+  uVar3 = (*(uint *)((char *)&this->field_0x2e0 + 0x14));
   if (0xf < uVar3) {
-    pvVar2 = *(void **)((char *)this + 0x2e0);
+    pvVar2 = (*(void **)&this->field_0x2e0);
     pnVar5 = (nothrow_t *)(uVar3 + 1);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -203,12 +203,12 @@ Menu::~Menu()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x2f0) = 0;
-  *(undefined4 *)((char *)this + 0x2f4) = 0xf;
-  ((char *)this)[0x2e0] = (byte)0x0;
-  uVar3 = *(uint *)((char *)this + 0x2dc);
+  (*(undefined4 *)((char *)&this->field_0x2e0 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x2e0 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x2e0) = (byte)0x0;
+  uVar3 = (*(uint *)((char *)&this->title + 0x14));
   if (0xf < uVar3) {
-    pvVar2 = *(void **)((char *)this + 0x2c8);
+    pvVar2 = (*(void **)&this->title);
     pnVar5 = (nothrow_t *)(uVar3 + 1);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -218,12 +218,12 @@ Menu::~Menu()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x2d8) = 0;
-  *(undefined4 *)((char *)this + 0x2dc) = 0xf;
-  ((char *)this)[0x2c8] = (byte)0x0;
-  uVar3 = *(uint *)((char *)this + 0x2c4);
+  (*(undefined4 *)((char *)&this->title + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->title + 0x14)) = 0xf;
+  (*(char *)&this->title) = (byte)0x0;
+  uVar3 = (*(uint *)((char *)&this->field_0x2b0 + 0x14));
   if (0xf < uVar3) {
-    pvVar2 = *(void **)((char *)this + 0x2b0);
+    pvVar2 = (*(void **)&this->field_0x2b0);
     pnVar5 = (nothrow_t *)(uVar3 + 1);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -233,12 +233,12 @@ Menu::~Menu()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x2c0) = 0;
-  *(undefined4 *)((char *)this + 0x2c4) = 0xf;
-  ((char *)this)[0x2b0] = (byte)0x0;
-  uVar3 = *(uint *)((char *)this + 0x2ac);
+  (*(undefined4 *)((char *)&this->field_0x2b0 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x2b0 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x2b0) = (byte)0x0;
+  uVar3 = (*(uint *)((char *)&this->backLabel + 0x14));
   if (0xf < uVar3) {
-    pvVar2 = *(void **)((char *)this + 0x298);
+    pvVar2 = (*(void **)&this->backLabel);
     pnVar5 = (nothrow_t *)(uVar3 + 1);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -248,12 +248,12 @@ Menu::~Menu()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x2a8) = 0;
-  *(undefined4 *)((char *)this + 0x2ac) = 0xf;
-  ((char *)this)[0x298] = (byte)0x0;
-  uVar3 = *(uint *)((char *)this + 0x294);
+  (*(undefined4 *)((char *)&this->backLabel + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->backLabel + 0x14)) = 0xf;
+  (*(char *)&this->backLabel) = (byte)0x0;
+  uVar3 = (*(uint *)((char *)&this->triggerPrefix + 0x14));
   if (0xf < uVar3) {
-    pvVar2 = *(void **)((char *)this + 0x280);
+    pvVar2 = (*(void **)&this->triggerPrefix);
     pnVar5 = (nothrow_t *)(uVar3 + 1);
     pvVar4 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -267,9 +267,9 @@ LAB_0052bd41:
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x290) = 0;
-  *(undefined4 *)((char *)this + 0x294) = 0xf;
-  ((char *)this)[0x280] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->triggerPrefix + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->triggerPrefix + 0x14)) = 0xf;
+  (*(char *)&this->triggerPrefix) = (byte)0x0;
   ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
@@ -285,10 +285,10 @@ void Menu::removeAllItems()
   uint uVar2;
   undefined4 *puVar3;
   
-  puVar3 = *(undefined4 **)((char *)this + 0x31c);
+  puVar3 = (undefined4 *)this->itemsBegin;
   uVar2 = 0;
-  uVar1 = (uint)((int)*(undefined4 **)((char *)this + 800) + (3 - (int)puVar3)) >> 2;
-  if (*(undefined4 **)((char *)this + 800) < puVar3) {
+  uVar1 = (uint)((int)this->itemsEnd + (3 - (int)puVar3)) >> 2;
+  if (this->itemsEnd < puVar3) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -302,7 +302,7 @@ void Menu::removeAllItems()
       puVar3 = puVar3 + 1;
     } while (uVar2 != uVar1);
   }
-  *(undefined4 *)((char *)this + 800) = *(undefined4 *)((char *)this + 0x31c);
+  this->itemsEnd = this->itemsBegin;
   return;
 }
 
