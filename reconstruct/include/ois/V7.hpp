@@ -12,7 +12,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 batch 2, wt-4): V7 has NO instance data members.
+// Layout: V7 has NO instance data members.
 //
 // Decompile C/ois.exe/game/V7.c (941 lines) defines 3 static `__cdecl`
 // functions that load the V7 save-game section (loadFlags, loadShips,
@@ -24,7 +24,7 @@ public:
 // instance layout, so sizeof(V7) == 1 (same family as ShipData/V8).
 //
 // The offsets in V7.cpp are fields of other recovered classes reached through
-// typed locals (rewritten in this pass, see .agent/v7_offsets.md):
+// typed locals (rewritten in this pass, see the per-member offset comments):
 //   * loadShips: the `Ship *this_` local from GameLogic::generateShip()
 //     (V7.c:212) reads/writes 14 Ship fields, 0x20..0x378, all inside the
 //     0x388 Ship layout: field_0x20, positionX, positionY, field_0x40,
@@ -38,4 +38,4 @@ public:
 // _IO_FILE, ghidra::vector locals) belongs to classes without a recovered
 // layout and stays raw.
 static_assert(sizeof(V7) == 1,
-              "V7 is stateless - see .agent/v7_offsets.md");
+              "V7 is stateless - see the comments in this header");

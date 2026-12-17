@@ -10,10 +10,10 @@ public:
     int getCurrentTransmissionQuality();
     void addMessage(int param_1, std::string param_2, std::string param_3);
 
-    // M2 batch 8 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ShipBehaviour.c
+    // Member layout recovered from Decompile C/ois.exe/game/ShipBehaviour.c
     // ctor :36-64,:123 (operator_new(0x34) + inline init + owner Ship*) and ShipChatter.c:33-192.
     // sizeof == 0x34; no base class, no vtable.  Ship* +0x00, flags/floats (+0x10..+0x24),
-    // std::vector<LiveMessage*> triple +0x28.  Map: .agent/shipchatter_offsets.md.
+    // std::vector<LiveMessage*> triple +0x28.  Map: the per-member offset comments.
     Ship * ship;                               // +0x000  Ship* owning ship: stored by ShipBehaviour ctor `**(undefined4 **)(this+0x3c)=*(this+0x6c)` (ShipBehaviour.c:123); position read at Ship+0x28/+0x30 doubles in getCurrentTransmissionQuality (ShipChatter.c:111-112)
     undefined4 field_0x04;                     // +0x004  undefined4 zeroed in ShipBehaviour ctor (ShipBehaviour.c:38); never accessed in dumps
     undefined4 field_0x08;                     // +0x008  undefined4 zeroed in ShipBehaviour ctor (ShipBehaviour.c:39); never accessed in dumps
@@ -32,4 +32,4 @@ public:
 };
 
 static_assert(sizeof(ShipChatter) == 0x34,
-              "ShipChatter layout - see .agent/shipchatter_layout.py");
+              "ShipChatter layout - see the comments in this header");

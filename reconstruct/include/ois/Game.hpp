@@ -6,7 +6,7 @@
 
 class Game {
 public:
-// M2 batch 4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Game.c
+// Member layout recovered from Decompile C/ois.exe/game/Game.c
 // (3 definitions: scalar deleting dtor, init, update; 30 receiver-relative accesses -> 3
 // distinct offsets) and the allocation size in the deleting dtor (`operator_delete(this,
 // (nothrow_t *)0x298)`, Game.c:11).
@@ -18,7 +18,7 @@ public:
 // the Layer sub-object is 0x290 bytes; kept as one flat pad (+0x000..+0x28f) so offsetof works.
 // Only two own members: PresentationInterface* +0x290 (client branch, :77) and
 // ServerPresentationInterface* +0x294 (server branch, :94).
-// .agent/check_game_layout.cpp asserts offsetof/sizeof; .agent/game_offsets.md has the map.
+// The static_asserts in this header check offsetof/sizeof; the per-member offset comments have the map.
     char pad_0x000[0x290];                     // +0x000  cocos2d::Layer base sub-object (0x290 bytes): Layer ctor runs first, Layer::init called (Game.c:43), deleting dtor calls Layer::~Layer (Game.c:9); flat-header convention: no C++ base class
     PresentationInterface * presentationInterface; // +0x290  PresentationInterface singleton stored in the client branch (Game.c:77); also passed to the virtual call at +0x10c (:79)
     ServerPresentationInterface * serverPresentationInterface; // +0x294  ServerPresentationInterface singleton stored in the server branch (Game.c:94); also passed to the virtual call at +0x10c (:95)

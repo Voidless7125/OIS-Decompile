@@ -6,14 +6,14 @@
 
 class Email {
 public:
-// M2 batch 6 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Email.c
+// Member layout recovered from Decompile C/ois.exe/game/Email.c
 // (1 definition, 24 receiver-relative accesses -> 13 offsets) and the ctor Email.c:11-80;
 // sizeof(Email) == 0xb8 -- DataLoader.c:37703 `operator_new(0xb8)` before Email::Email
 // (repeated HackEngine.c:735-753).  Derives from Message: ctor calls
 // `Message::Message((Message *)this, extraout_ECX)` at Email.c:57, and Message's own ctor
 // constructs its fields up to +0x64 (Message.c:23-38), which is Email's first own offset.
 // The 0x64-byte Message base is kept as one flat pad (flat-header convention).
-// Offsets/types/evidence: .agent/email_offsets.md; asserts in .agent/check_email_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[100];                       // +0x000  Message base sub-object (0x64 bytes): ctor calls Message::Message((Message *)this,...) at Email.c:57; first own field +0x64
     undefined2 field_0x064;                    // +0x064  16-bit word zeroed by ctor (two flag bytes) [Email.c:59]
     char pad_0x066[2];                         // +0x066  2 alignment bytes before the std::string at +0x68
@@ -34,4 +34,4 @@ public:
 };
 
 static_assert(sizeof(Email) == 0xb8,
-              "Email layout - see .agent/email_offsets.md");
+              "Email layout - see the comments in this header");

@@ -6,7 +6,7 @@
 
 class NetworkClient {
 public:
-// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/NetworkClient.c
+// Member layout recovered from Decompile C/ois.exe/game/NetworkClient.c
 // (6 definitions, 81 receiver accesses -> 7 distinct offsets) and Singleton<NetworkClient>::getInstance
 // (Singleton.c:13-24): `operator_new(0x38)` + inline initialisation of every field (string +0x00
 // with size +0x10 / cap +0x14 / first byte 0, int +0x18 = -1, byte +0x1c = 0, ints +0x20..+0x34 = 0).
@@ -15,7 +15,7 @@ public:
 // Under -m32 an MSVC std::string is 0x18 bytes, so +0x00..+0x18 is one string member (never
 // touched in the dump), +0x24..+0x30 is std::vector<std::string> (stride 0x18, trimmed to
 // 0x50 entries by addChatLogItem), +0x30 RakPeer*, +0x34 the connection packet block.
-// .agent/check_networkclient_layout.cpp asserts every offset; .agent/networkclient_offsets.md
+// The static_asserts in this header check every offset; the per-member offset comments
 // has the map.
     std::string unusedString;                  // +0x000  std::string (MSVC 0x18: buffer, size +0x10, cap +0x14) zero-initialised by Singleton<>::getInstance; never read or written in the NetworkClient dump [Singleton.c:17-19]
     int field0x18;                             // +0x018  int initialised to -1 (0xffffffff) by Singleton<>::getInstance; never accessed in the NetworkClient dump [Singleton.c:20]

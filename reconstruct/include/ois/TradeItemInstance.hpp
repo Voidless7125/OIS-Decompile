@@ -6,7 +6,7 @@
 
 class TradeItemInstance {
 public:
-// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/TradeItemInstance.c
+// Member layout recovered from Decompile C/ois.exe/game/TradeItemInstance.c
 // (2 definitions, 22 receiver-relative accesses -> 9 distinct offsets 0x04..0x30), the ctor
 // TradeItemInstance.c:18-37, the scalar deleting dtor :53-74 (`operator_delete(this,(nothrow_t *)0x34)`
 // at :74), plus operator_new(0x34) at TradeLocation.c:449 and the inline readTradeItem init at
@@ -16,8 +16,8 @@ public:
 // No base class, no vtable (the scalar deleting dtor is a free function).  Layout:
 // itemData void* +0x00 (0x2c-byte heap block), five dwords +0x04..+0x14 (the last is the
 // definition index), name std::string +0x18, int +0x30 (init -1).
-// Evidence: .agent/tradeiteminstance_offsets.md; asserts in
-// .agent/check_tradeiteminstance_layout.cpp.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     void * itemData;                           // +0x000  pointer to a heap block of 0x2c bytes: V11.c:71-83 allocates it when null, :84-94 freads 11 dwords into it; TradeLocation.c:455-466 fills the same 0x2c structure; dtor frees it with operator_delete(..., 0x2c) (:53-55)
     int field_0x04;                            // +0x004  dword initialised 0 (:19); fread by V11.c:67 and written 1 by TradeLocation.c:453 (low dword of the 0x100000001 store)
     int field_0x08;                            // +0x008  dword initialised 0 (:20); fread by V11.c:68 and written 1 by TradeLocation.c:453 (high dword of the 0x100000001 store)

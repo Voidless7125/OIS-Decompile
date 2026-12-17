@@ -8,9 +8,9 @@ class ModuleRenderData {
 public:
     ~ModuleRenderData();
 
-    // M2 batch 8 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ModuleRenderData.c
+    // Member layout recovered from Decompile C/ois.exe/game/ModuleRenderData.c
     // (dtor :14-32) and UI_PowerScreen.c:43-146,:337-493 (field fills, stride 0x38, cleanup).
-    // sizeof == 0x38; no base class, no vtable.  Map: .agent/modulerenderdata_offsets.md.
+    // sizeof == 0x38; no base class, no vtable.  Map: the per-member offset comments.
     UIRectangle * background;                  // +0x000  UIRectangle* rectangle created with operator_new(0x290) (UI_PowerScreen.c:337-341,:482); cleaned up via UIRectangle::cleanupAll in dtor/cleanupRender (UI_PowerScreen.c:47-49,:120-122)
     Sprite * backgroundSprite;                 // +0x004  Sprite* created by loadSprite() (UI_PowerScreen.c:352-359,:483); released through vtable+0x138 in dtor/cleanupRender (UI_PowerScreen.c:51-55,:124-128)
     std::string label;                         // +0x008  std::string (size +0x18, cap +0x1c) formatted label from strUsingArgs (UI_PowerScreen.c:470-486); freed by dtor (ModuleRenderData.c:14-31)
@@ -23,4 +23,4 @@ public:
 };
 
 static_assert(sizeof(ModuleRenderData) == 0x38,
-              "ModuleRenderData layout - see .agent/modulerenderdata_layout.py");
+              "ModuleRenderData layout - see the comments in this header");

@@ -5,7 +5,7 @@
 
 // Local mirror of the Ghidra xmm partial-write unions (ois_xmm12/ois_xmm16 in
 // ghidra_compat.h lack the _4_8_ / _0_12_ pieces and the ZEXT assignments this
-// function needs).  See shared_requests_wt-1.md.
+// function needs).
 struct ShipXmm12 {
     union {
         undefined1 _bytes[12];

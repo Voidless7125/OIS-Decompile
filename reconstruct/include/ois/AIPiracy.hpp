@@ -18,7 +18,7 @@ public:
     char * describe();
     static undefined4 vftable;  // data symbol used as AIPiracy::vftable
 
-    // M2 batch 4 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/AIPiracy.c
+    // Member layout recovered from Decompile C/ois.exe/game/AIPiracy.c
     // (11 definitions, 250 receiver-relative accesses -> 16 distinct offsets: 0x08/0x1c/0x20/
     // 0x24/0x28 are inherited AIDesire fields, 11 own offsets 0x30..0x58).
     //
@@ -35,8 +35,8 @@ public:
     // +0x20 (int field_0x20), +0x24 (Ship* ship), +0x28 (GameObject* target) stay raw in
     // AIPiracy.cpp.
     //
-    // Offsets/types/evidence: .agent/aipiracy_offsets.md; every member is asserted in
-    // .agent/check_aipiracy_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x30];                      // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, std::string +0x08, Ship* +0x24, GameObject* +0x28, byte +0x2c)
     float approachTimer;                       // +0x030  seconds spent approaching target (0 reset in enterState/runLogic, +delta per tick, gives up > 120.0) [AIPiracy.c:517]
     char pad_0x034[4];                         // +0x034  unused 4 bytes / no access in dump
@@ -55,4 +55,4 @@ public:
 };
 
 static_assert(sizeof(AIPiracy) == 0x5c,
-              "AIPiracy layout - see .agent/aipiracy_offsets.md");
+              "AIPiracy layout - see the comments in this header");

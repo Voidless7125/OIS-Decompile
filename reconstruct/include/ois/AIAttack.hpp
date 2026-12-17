@@ -6,7 +6,7 @@
 
 class AIAttack {
 public:
-    // Layout (M2 batch 3, wt-4): recovered from Decompile C/ois.exe/game/AIAttack.c
+    // Layout: recovered from Decompile C/ois.exe/game/AIAttack.c
     // and ShipBehaviour.c:452-454 `operator_new(0x38)` + AIAttack::AIAttack.
     // sizeof(AIAttack) == 0x38.
     //
@@ -30,4 +30,4 @@ public:
 };
 
 static_assert(sizeof(AIAttack) == 0x38,
-              "AIAttack layout - see .agent/aiattack_offsets.md");
+              "AIAttack layout - see the comments in this header");

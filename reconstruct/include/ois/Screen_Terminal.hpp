@@ -6,7 +6,7 @@
 
 class Screen_Terminal {
 public:
-// M2 batch 5 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/Screen_Terminal.c
+// Member layout recovered from Decompile C/ois.exe/game/Screen_Terminal.c
 // (13 definitions, 318 receiver-relative accesses incl. the Screen_Terminal* aliases local_34 / pSVar4
 // in executeCommand -> 10 distinct offsets, all >= 0x14) and the inline allocation in ScreenInterface.c:149-168
 // (screen type 1 branch: `puVar3 = operator_new(0x44);` at :149, vftable stored :154, fields +0x20..+0x40
@@ -24,8 +24,8 @@ public:
 // Own fields: Ship* +0x14 (from g_gameData+0xd0), terminalWidth/Height (+0x18/+0x1c), retained
 // TextField* (+0x20), TextEngine* (+0x24), TerminalEngine* (+0x28), std::vector<Command>
 // (+0x2c/+0x30/+0x34) and the shared std::vector<std::string> console line buffer (+0x38..+0x40).
-// Evidence: .agent/screen_terminal_offsets.md; asserts in
-// .agent/check_screen_terminal_layout.cpp.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[0x14];                      // +0x000  Screen_Renderer base sub-object (0x14 bytes: vptr +0x00, dword +0x04, byte +0x08, ScreenInterface* +0x0c, dword +0x10; ScreenInterface.c:150-153; Screen_Renderer.c:41); dtor stores Screen_Renderer::vftable (Screen_Terminal.c:56)
     Ship * ship;                               // +0x014  current player Ship copied from g_gameData+0xd0 (configure :101); cmd_Status/cmd_Power read its SystemManager (+0x40, :647-657, :734), cmd_Inv its CargoHold (+0x1f8, :879)
     int terminalWidth;                         // +0x018  terminal width in columns: configure stores 0x2a (42) (:102), copies it into the local Widget (:106) and passes it to TextEngine::TextEngine (:159)

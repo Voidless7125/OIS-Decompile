@@ -11,7 +11,7 @@
 // Each call below pushes id, empty text, -1, the prepared line, Color3B(r,g,b), -999 and
 // false (disasm at each call), and the ctor stores word[arg5+0]->+0x58, byte[arg5+2]->+0x5a,
 // -1.0f bits 0xbf800000->+0x54 and byte[arg7]->+0x5e.  Build the same fields through the
-// default ctor until ListData.hpp is fixed centrally (shared_requests_wt-9.md request 12).
+// default ctor until ListData.hpp is fixed centrally.
 static ListData *notesMakeListData(ListData *slot, int id, const std::string *body,
                                    unsigned char r, unsigned char g, unsigned char b)
 {

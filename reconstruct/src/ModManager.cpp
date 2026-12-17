@@ -351,7 +351,7 @@ LAB_00418a1f:
     local_75 = 1;
     ghidra::str::ctor((std::string *)&uStack_c0,(std::string *)&local_44);
     // free_functions.hpp now declares the PDB signature std::map<std::string, std::string>
-    // loadMapFromFile(std::string, bool) (wt-9 §11).
+    // loadMapFromFile(std::string, bool).
     *(std::map<std::string, std::string> *)local_88
         = loadMapFromFile(*(std::string *)&uStack_c0, true);
     // [seh] local_8._0_1_ = 5;

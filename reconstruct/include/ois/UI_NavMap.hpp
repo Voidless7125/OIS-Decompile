@@ -6,7 +6,7 @@
 
 class UI_NavMap {
 public:
-// M2 rollout #9: real member layout, recovered from Decompile C/ois.exe/game/UI_NavMap.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_NavMap.c
 // (26 definitions, 990 receiver-relative accesses incl. UI_NavMap* local aliases -> 66 distinct
 // offsets, 57 of them own offsets >= 0x428) and the allocation in Screen_Custom.c:254
 // (`operator_new(0x510)` + UI_NavMap::UI_NavMap) and the deleting dtor at UI_NavMap.c:142
@@ -23,8 +23,8 @@ public:
 //
 // Every offset below comes from a `this + 0xNN` access in UI_NavMap.c (or a
 // `UI_NavMap *local` alias: local_4c/pUVar2, local_40/pUVar14, pUVar34/local_7c, local_50/pUVar6,
-// local_18, this_) or from the ctor.  .agent/check_ui_navmap_layout.cpp asserts each one with
-// offsetof/sizeof; .agent/ui_navmap_offsets.md has the full map (measured read/write counts +
+// local_18, this_) or from the ctor.  the static_asserts in this header check each one with
+// offsetof/sizeof; the per-member offset comments have the full map (measured read/write counts +
 // evidence).  Types are claimed only where the dump proves them (Sprite*/UIText* factory
 // returns, the std::string at +0x4e4, the ZOOM_LEVELS float* at +0x4fc, the ctor doubles at
 // +0x500/+0x508).  std::vector members are three `void *` fields (begin/end/cap), as in Ship /
@@ -117,7 +117,7 @@ public:
 };
 
 // sizeof(UI_NavMap) == 0x510 -- Screen_Custom.c:254 operator_new(0x510) + ctor; UI_NavMap.c:142 dtor.
-// Offsets, widths and per-access evidence: .agent/ui_navmap_offsets.md; every member is asserted
-// in .agent/check_ui_navmap_layout.cpp (offsetof/sizeof).
+// Offsets, widths and per-access evidence: the per-member offset comments; every member is asserted
+// in the static_asserts in this header (offsetof/sizeof).
 static_assert(sizeof(UI_NavMap) == 0x510,
-              "UI_NavMap layout - see .agent/ui_navmap_offsets.md");
+              "UI_NavMap layout - see the comments in this header");

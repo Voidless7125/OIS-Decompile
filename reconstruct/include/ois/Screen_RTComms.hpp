@@ -6,7 +6,7 @@
 
 class Screen_RTComms {
 public:
-// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/Screen_RTComms.c
+// Member layout recovered from Decompile C/ois.exe/game/Screen_RTComms.c
 // (6 definitions, 68 receiver-relative accesses -> 6 distinct offsets, 5 own 0x14..0x24) and the
 // factory ScreenInterface.c:228-239 (screen type 7: `operator_new(0x30)` :229; Screen_Renderer
 // base fields +0x04/+0x08 byte/+0x0c = ScreenInterface* +0x10 set :230-233; vftable :234; own
@@ -19,7 +19,7 @@ public:
 // ScreenInterface* +0x0c, +0x10 are inherited Screen_Renderer fields (factory ScreenInterface.c:
 // 230-233). Own layout: width int +0x14, height int +0x18, textField TextField* +0x1c,
 // textEngine TextEngine* +0x20, lines std::vector<std::string> +0x24/+0x28/+0x2c.
-// Evidence: .agent/screen_rtcomms_offsets.md; asserts in .agent/check_screen_rtcomms_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x14];                      // +0x000  Screen_Renderer base sub-object (0x14 bytes: vtable +0x00, +0x04, byte +0x08, ScreenInterface* +0x0c, +0x10); factory ScreenInterface.c:230-233, dtor Screen_RTComms.c:23
     int width;                                 // +0x014  text viewport width in columns: configure sets it to 0x35 (53, :64), copies it into the local Widget's width (:68) and into the CommsManager (:160); passed to TextEngine::TextEngine as its width argument (:101) and to TextEngine::setBottomText padding (:124); CommsManager reads it back (:160)
     int height;                                // +0x018  text viewport height in rows: configure sets it to 0x1e (30, :65), copies it into the local Widget's height (:69) and into the CommsManager (:161); passed to TextEngine::TextEngine as its height argument (:102)

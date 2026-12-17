@@ -6,7 +6,7 @@
 
 class StackWalkerInternal {
 public:
-    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/StackWalkerInternal.c (ctor :6-29, Init :31-166,
     // GetModuleListPSAPI, LoadModule, GetModuleInfo) and StackWalker.c:24-39
     // (operator_delete(internal,0x44)).  sizeof(StackWalkerInternal) == 0x44,
@@ -41,7 +41,7 @@ public:
 
 };
 
-// sizeof(StackWalkerInternal) == 0x44 -- see .agent/stackwalkerinternal_offsets.md;
-// each member is asserted in .agent/check_stackwalkerinternal_layout.cpp.
+// sizeof(StackWalkerInternal) == 0x44 -- see the per-member offset comments;
+// each member is asserted in the static_asserts in this header.
 static_assert(sizeof(StackWalkerInternal) == 0x44,
-              "StackWalkerInternal layout - see .agent/stackwalkerinternal_offsets.md");
+              "StackWalkerInternal layout - see the comments in this header");

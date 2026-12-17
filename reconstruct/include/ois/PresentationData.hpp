@@ -38,7 +38,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 batch 2, verified 2026-12-17): PresentationData has NO instance data members.
+// Layout (verified 2026-12-17): PresentationData has NO instance data members.
 //
 // Decompile C/ois.exe/game/PresentationData.c (478 lines) defines 13 functions,
 // every one `__cdecl PresentationData::...` with no receiver parameter
@@ -48,7 +48,7 @@ public:
 // doRecenterMapOnShip, moveMap, isLocalCommand, getShipCommandFunction.
 // There is no constructor, no destructor, no vtable, no `operator_new` for the
 // class and no `(PresentationData *)` cast or receiver local in the dump.
-// `.agent/scan_generic.py PresentationData` -> 0 accesses / 0 offsets.
+// A `this + 0xNN` offset scan of PresentationData -> 0 accesses / 0 offsets.
 //
 // The 13 *static data* symbols declared above live in static storage in
 // ois.exe/globals.c (NOT part of the instance layout):
@@ -70,9 +70,9 @@ public:
 // ShipTextData.c:9947, UI_NavMap.c:124, Ship.c:6862); the static members
 // declared above keep those references resolving through this header.  (The
 // string-typed ones, m_tabletHeader/Screen/Footer and m_talkingTo, keep the
-// M1 placeholder type `undefined4` in this header; globals.c types them
+// Placeholder type `undefined4` in this header; globals.c types them
 // basic_string<char,...>.)
 //
 // Stateless empty class -> sizeof(PresentationData) == 1.
 static_assert(sizeof(PresentationData) == 1,
-              "PresentationData is stateless - see .agent/presentationdata_offsets.md");
+              "PresentationData is stateless - see the comments in this header");

@@ -5,7 +5,7 @@
 
 
 // PDB: ??0ConversationOption@@QAE@HHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
-//    = ConversationOption(int, int, std::string, int)  (wt-10 M3b2-2)
+//    = ConversationOption(int, int, std::string, int)
 // Decompile C ConversationOption.c:23-40: optionID=arg1, +0x04=arg2, +0x08=arg4 (old
 // in_stack_00000024), text copy from arg3; trailing by-value-string cleanup block removed.
 ConversationOption::ConversationOption(int param_1, int param_2, std::string param_3, int param_4)

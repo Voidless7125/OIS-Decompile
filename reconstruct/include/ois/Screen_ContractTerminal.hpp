@@ -6,7 +6,7 @@
 
 class Screen_ContractTerminal {
 public:
-// M2 batch 5 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/Screen_ContractTerminal.c
+// Member layout recovered from Decompile C/ois.exe/game/Screen_ContractTerminal.c
 // (17 definitions, 371 receiver-relative accesses incl. the Screen_ContractTerminal* alias local_34 in
 // executeCommand -> 10 distinct offsets, all >= 0x14) and the inline allocation in ScreenInterface.c:264-281
 // (screen type 6 branch: `puVar3 = operator_new(0x40);` at :264, vftable stored :272, fields +0x1c..+0x3c
@@ -24,8 +24,8 @@ public:
 // Own fields: terminalWidth/Height (+0x14/+0x18), retained TextField* (+0x1c), TextEngine* (+0x20),
 // TerminalEngine* (+0x24), std::vector<Command> (+0x28/+0x2c/+0x30) and the shared
 // std::vector<std::string> console line buffer (+0x34/+0x38/+0x3c).
-// Evidence: .agent/screen_contractterminal_offsets.md; asserts in
-// .agent/check_screen_contractterminal_layout.cpp.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[0x14];                      // +0x000  Screen_Renderer base sub-object (0x14 bytes: vptr +0x00, dword +0x04, byte +0x08, ScreenInterface* +0x0c, dword +0x10; ScreenInterface.c:265-269; Screen_Renderer.c:41); dtor stores Screen_Renderer::vftable (Screen_ContractTerminal.c:59)
     int terminalWidth;                         // +0x014  terminal width in columns: configure stores 0x2a (42) (:104), copies it into the local Widget (:108) and passes it to TextEngine::TextEngine (:161)
     int terminalHeight;                        // +0x018  terminal height in rows: configure stores 0x18 (24) (:105), copies it into the local Widget (:109) and passes it to TextEngine::TextEngine (:161)

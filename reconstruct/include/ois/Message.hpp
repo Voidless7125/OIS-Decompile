@@ -6,7 +6,7 @@
 
 class Message {
 public:
-// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/Message.c
+// Member layout recovered from Decompile C/ois.exe/game/Message.c
 // (1 definition, 4 receiver-relative accesses -> 4 distinct offsets 0x04/+0x1c/+0x34/+0x4c
 // plus the int +0x00 written by the ctor :33) and its use as the base of Email
 // (Email.c:57 calls Message::Message; Email.c:59 writes the first own Email field at +0x64,
@@ -15,7 +15,7 @@ public:
 // sizeof(Message) == 0x64 (100).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
 // No vtable / no base class.  Layout: int id +0x00 (init -1), four std::strings
 // +0x04/+0x1c/+0x34/+0x4c copy-constructed from the ctor's string arguments.
-// Evidence: .agent/message_offsets.md; asserts in .agent/check_message_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     int id;                                    // +0x000  int id/type initialised -1 by the ctor (:33); never read in this dump
     std::string field_0x04;                    // +0x004  embedded std::string (buffer +0x04, size +0x14, cap +0x18): copy-constructed from ctor string arg (:34)
     std::string field_0x1c;                    // +0x01c  embedded std::string (buffer +0x1c, size +0x2c, cap +0x30): copy-constructed from first stack string arg (:36-37)

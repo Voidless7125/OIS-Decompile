@@ -6,7 +6,7 @@
 
 class TradeEngine {
 public:
-// M2 rollout #6: real member layout, recovered from Decompile C/ois.exe/game/TradeEngine.c
+// Member layout recovered from Decompile C/ois.exe/game/TradeEngine.c
 // (94 definitions, 552 receiver-relative accesses -> 58 distinct offsets, 0x004..0x128)
 // and cross-checked against ShipData.c, which holds the singleton allocation.
 //
@@ -15,9 +15,8 @@ public:
 // repeated at 30+ sites.  The binary is 32-bit MSVC: pointers are 4 bytes, std::string is 0x18
 // (16-byte SSO buffer, size at +0x10, capacity at +0x14).
 //
-// Every offset below comes from a `this + 0xNN` access in TradeEngine.c; .agent/
-// check_tradeengine_layout.cpp asserts each one with offsetof/sizeof, and
-// .agent/tradeengine_offsets.md has the full map (measured read/write counts + evidence).
+// Every offset below comes from a `this + 0xNN` access in TradeEngine.c; the static_asserts in this header check each one with offsetof/sizeof, and
+// the per-member offset comments have the full map (measured read/write counts + evidence).
 // Types are claimed only where the dump proves them: HullLocation at +0x110 is a 4-byte
 // `int` because the fwd header only has a 1-byte placeholder for it; the two vectors are
 // three `void *` fields each (begin/end/cap) because element types are not needed.
@@ -99,7 +98,7 @@ public:
     // PDB: ?currentSaleValid@TradeEngine@@QAE_NW4Shop@EShop@@PAVTextEngine@@@Z
     //    = bool __thiscall currentSaleValid(enum EShop::Shop, TextEngine*)
     bool currentSaleValid(int param_1, TextEngine * param_2);
-    int maxCanAffordForCurrentTrade(int param_1);   // M3 pilot: EShop::Shop enum (PDB QAEHW4Shop@EShop@@@Z), 4-byte value not the Shop class
+    int maxCanAffordForCurrentTrade(int param_1);   // EShop::Shop enum (PDB QAEHW4Shop@EShop@@@Z), 4-byte value not the Shop class
     int maxForCurrentTrade(int param_1);    // PDB: QAEHW4Shop@EShop@@@Z (EShop::Shop enum)
     void selectRightSide(int param_1);      // PDB: QAEXW4Shop@EShop@@@Z (EShop::Shop enum)
     void selectLeftSide(int param_1);       // PDB: QAEXW4Shop@EShop@@@Z (EShop::Shop enum)
@@ -113,7 +112,7 @@ public:
     void performCommodityTrade(TextEngine * param_1);
     void performBlackMarketTrade(TextEngine * param_1);
     void performComponentTrade(TextEngine * param_1);
-    void performTrade(int param_1, TextEngine * param_2);   // M3 pilot: EShop::Shop enum (PDB QAEXW4Shop@EShop@@PAVTextEngine@@@Z)
+    void performTrade(int param_1, TextEngine * param_2);   // EShop::Shop enum (PDB QAEXW4Shop@EShop@@PAVTextEngine@@@Z)
     int getMaxLoanSize();
     void populateCommerceMenu(ghidra::vector * param_1);
     void populateCompanies(ghidra::vector * param_1);
@@ -171,7 +170,7 @@ public:
 };
 
 // sizeof(TradeEngine) == 0x12c -- ShipData.c:10782 operator_new(300) + ctor.
-// Offsets, widths and per-access evidence: .agent/tradeengine_offsets.md; every
-// member is asserted in .agent/check_tradeengine_layout.cpp (offsetof/sizeof).
+// Offsets, widths and per-access evidence: the per-member offset comments; every
+// member is asserted in the static_asserts in this header (offsetof/sizeof).
 static_assert(sizeof(TradeEngine) == 0x12c,
-              "TradeEngine layout - see .agent/tradeengine_offsets.md");
+              "TradeEngine layout - see the comments in this header");

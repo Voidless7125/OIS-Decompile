@@ -6,7 +6,7 @@
 
 class UIAnimatedSprite {
 public:
-// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UIAnimatedSprite.c
+// Member layout recovered from Decompile C/ois.exe/game/UIAnimatedSprite.c
 // (2 definitions, 74 receiver-relative accesses -> 10 distinct offsets, 9 own 0x278..0x2b0) and
 // the factory UI_ModuleRepair.c:594-614 (`operator_new(0x2b8)` :594, Node::Node :601, vftable
 // :603, std::string +0x278 from the module name (+ "_Damaged"/"_Destroyed") :572-588/:599-605,
@@ -23,8 +23,8 @@ public:
 // Own layout: baseName std::string +0x278, frameCount int +0x290, frameIndex int +0x294,
 // unused +0x298/+0x29c/+0x2a0, currentSprite Sprite* +0x2a4, std::vector<Sprite*> frames
 // +0x2a8/+0x2ac/+0x2b0, tail pad +0x2b4.
-// Evidence: .agent/uianimatedsprite_offsets.md; asserts in
-// .agent/check_uianimatedsprite_layout.cpp.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): factory Node::Node UI_ModuleRepair.c:601, dtor UIAnimatedSprite.c:77; vtable slot +0x10c is a code call, not a field
     std::string baseName;                      // +0x278  embedded std::string (0x18 bytes: buffer +0x278, size +0x288, cap +0x28c): sprite base name; factory copies the module name (+ "_Damaged"/"_Destroyed" suffix) into it (UI_ModuleRepair.c:572-588, :599-605); render uses it (or its heap pointer when cap > 0xf) as the "%s_%02d.png" format argument for frame 0..frameCount-1 (:120-124); dtor frees the heap buffer when cap > 0xf and resets len/cap/first byte (:58-76)
     int frameCount;                            // +0x290  number of animation frames: factory stores *(module-definition+0x30) (UI_ModuleRepair.c:596, :606); render loads that many numbered frames when the frame vector is still empty (:118-138)

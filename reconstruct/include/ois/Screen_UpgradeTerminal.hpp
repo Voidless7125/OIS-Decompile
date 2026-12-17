@@ -6,7 +6,7 @@
 
 class Screen_UpgradeTerminal {
 public:
-// M2 rollout #15: real member layout, recovered from Decompile C/ois.exe/game/Screen_UpgradeTerminal.c
+// Member layout recovered from Decompile C/ois.exe/game/Screen_UpgradeTerminal.c
 // (20 definitions, 448 receiver-relative accesses on Screen_UpgradeTerminal -> 12 own offsets
 // >= 0x14) plus the inline allocation in ScreenInterface.c:205-223 (screen type 5 branch:
 // `puVar3 = operator_new(0x48);` at :206, vtable stored at :211) and the deleting dtor at
@@ -31,8 +31,8 @@ public:
 // queued-transaction state written by cmd_Buy/cmd_Sell and consumed by cmd_Confirm
 // (+0x40 isSell, +0x41 isModule, +0x44 pendingItemIndex).
 //
-// Offsets, widths, read/write counts and per-access evidence: .agent/screen_upgradeterminal_offsets.md;
-// every member is asserted in .agent/check_screen_upgradeterminal_layout.cpp (offsetof + sizeof).
+// Offsets, widths, read/write counts and per-access evidence: the per-member offset comments;
+// every member is asserted in the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x14];                      // +0x000  Screen_Renderer base sub-object (0x14 bytes: vtable +0x000, flag bytes +0x04..+0x08, ScreenInterface* +0x0c, ScreenLayout* +0x10; ScreenInterface.c:206-211, Screen_Renderer.c:37)
     int terminalWidth;                         // +0x014  terminal width in characters (42 = 0x2a): configure stores 0x2a, copies it into the local Widget's width slot and passes it to TextEngine::TextEngine as param_3 (max characters per line; TextEngine.c:30 stores it at +0x20 and wraps lines against it)
     int terminalHeight;                        // +0x018  terminal height in rows (24 = 0x18): configure stores 0x18, copies it into the local Widget's height slot and passes it to TextEngine::TextEngine as param_4 (max rows; TextEngine.c:33 stores it at +0x24 and uses it as the line limit)

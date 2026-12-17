@@ -15,7 +15,7 @@ void Screen_ContractTerminal::configure()
   int iVar3;
   undefined4 uVar4;
   allocator<Command> *paVar5;
-  float pCVar6;  // [m3] float coords for the TextField vtable call below (disasm 0x53eed8-0x53eef9: cvtdq2ps + two float args); Ghidra typed them Command*
+  float pCVar6;  // [lowered] float coords for the TextField vtable call below (disasm 0x53eed8-0x53eef9: cvtdq2ps + two float args); Ghidra typed them Command*
   float pCVar7;
   std::string abStack_24c [16];
   undefined4 uStack_23c;
@@ -305,7 +305,7 @@ void Screen_ContractTerminal::cmd_Cargo(char param_1)
   nothrow_t *pnVar5;
   int iVar6;
   CargoHold *pCVar7;
-  int GVar8;  // [m3] loop index 1..2 over GoodContainmentOption values; placeholder struct has no arithmetic/casts (ois_fwd.hpp:379)
+  int GVar8;  // [lowered] loop index 1..2 over GoodContainmentOption values; placeholder struct has no arithmetic/casts (ois_fwd.hpp:379)
   void *local_44 [4];
   undefined4 local_34;
   uint local_30;
@@ -359,7 +359,7 @@ void Screen_ContractTerminal::cmd_Cargo(char param_1)
           }
           else {
             ((GameData *)this_00)->getGood(*(int *)(iVar1 + 4));
-            pTVar3 = (TextEngine *)(this_00->*(std::string *(CargoHold::*)(int, bool))&CargoHold::describePod)((int)local_2c, SUB41(iVar6,0));  // [shared-req R3] CargoHold.hpp:21 declares describePod void; PDB returns std::string by value (sret) -> local member-fn-pointer cast
+            pTVar3 = (TextEngine *)(this_00->*(std::string *(CargoHold::*)(int, bool))&CargoHold::describePod)((int)local_2c, SUB41(iVar6,0));  // [workaround] CargoHold.hpp:21 declares describePod void; PDB returns std::string by value (sret) -> local member-fn-pointer cast
             // [seh] local_8._0_1_ = 1;
             if (0xf < *(uint *)((char *)pTVar3 + 0x14)) {
               pTVar3 = *(TextEngine **)pTVar3;
@@ -1308,7 +1308,7 @@ void Screen_ContractTerminal::cmd_Take(bool hg_pdb_p0, std::vector<std::string> 
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if ((char)(int)param_1 == '\0') {  // [m3] Ghidra pointer->char truncation cast; keep low byte via int
+  if ((char)(int)param_1 == '\0') {  // [lowered] Ghidra pointer->char truncation cast; keep low byte via int
     iVar2 = param_4 - (int)param_3 >> 0x1f;
     if ((param_4 - (int)param_3) / 0x18 + iVar2 == iVar2) {
       uStack_3c = 0x540b78;

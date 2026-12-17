@@ -6,7 +6,7 @@
 
 class UI_ModuleRepair {
 public:
-// M2 rollout #12: real member layout, recovered from Decompile C/ois.exe/game/UI_ModuleRepair.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_ModuleRepair.c
 // (20 definitions, 618 receiver-relative accesses on UI_ModuleRepair incl. the `this_` alias in
 // renderComponent, its copies local_84/pUVar7, and byte-pointer loops -> 96 distinct offsets)
 // plus the allocation in Screen_Custom.c:423 (`local_f4 = operator_new(0x560);` followed by
@@ -35,8 +35,8 @@ public:
 // +0x548 UIAnimatedSprite objects, +0x554 0x14-byte Selectable/Rect records) as `void *`
 // begin/end/cap fields (element stride is not the pointer size for +0x554).
 //
-// Offsets, widths, read/write counts and per-access evidence: .agent/ui_modulerepair_offsets.md;
-// every member is asserted in .agent/check_ui_modulerepair_layout.cpp (offsetof + sizeof).
+// Offsets, widths, read/write counts and per-access evidence: the per-member offset comments;
+// every member is asserted in the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: cocos2d::Node +0x000, Widget +0x290, own fields to +0x424; ScreenElement.c:96-122)
     ShipModule * currentModule;                 // +0x428  module currently displayed: ctor stores the ShipModule whose +0x10 id equals gameData+0xd0+0x1d8 (:121-122); specialDataCheckFunction reloads it when the selected id changes (:1080) and render/renderComponent read its +0xc interface (:900-926)
     int moduleVersion;                          // +0x42c  mirror of *(int *)(gameData+0xd0+0x1dc): rewritten when the selected module changes and on every specialDataCheckFunction tick; -1 until the first module is found
@@ -101,7 +101,7 @@ public:
 // sizeof(UI_ModuleRepair) == 0x560 -- Screen_Custom.c:423 operator_new(0x560) +
 // UI_ModuleRepair::UI_ModuleRepair; UI_ModuleRepair.c:153 operator_delete(this,0x560).
 // Base ScreenElement 0x428 (UI_ModuleRepair.c:24-27, dtor :250-251).  Offsets, widths and
-// per-access evidence: .agent/ui_modulerepair_offsets.md; every member is asserted in
-// .agent/check_ui_modulerepair_layout.cpp.
+// per-access evidence: the per-member offset comments; every member is asserted in
+// the static_asserts in this header.
 static_assert(sizeof(UI_ModuleRepair) == 0x560,
-              "UI_ModuleRepair layout - see .agent/ui_modulerepair_offsets.md");
+              "UI_ModuleRepair layout - see the comments in this header");

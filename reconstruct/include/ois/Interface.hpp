@@ -6,7 +6,7 @@
 
 class Interface {
 public:
-// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/Interface.c
+// Member layout recovered from Decompile C/ois.exe/game/Interface.c
 // (1 definition, 10 receiver-relative accesses -> 3 distinct offsets 0x0c/+0x10/+0x14) and the
 // inline Interface base construction in HardwareOutput::addPort (HardwareOutput.c:318
 // `operator_new(0x8c)` for the derived HardwareInterface, then :324-330 zeroes +0x04/+0x08/
@@ -18,7 +18,7 @@ public:
 // No own operator_new (it is only used as a base sub-object: derived HardwareInterface is
 // 0x8c = 0x18 Interface + own fields).  Layout: vtable pointer +0x00, two untyped dwords
 // +0x04/+0x08, std::vector +0x0c/+0x10/+0x14.
-// Evidence: .agent/interface_offsets.md; asserts in .agent/check_interface_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     void * vtablePtr;                          // +0x000  vtable pointer: Interface dtor stores Interface::vftable at +0x00 (:13, commented [vtable]); HardwareOutput.c:330 stores the derived vftable before running the Interface init
     undefined4 field_0x04;                     // +0x004  dword zeroed by the inline Interface init in HardwareOutput::addPort (HardwareOutput.c:324); never accessed in Interface.c
     undefined4 field_0x08;                     // +0x008  dword zeroed by the inline Interface init in HardwareOutput::addPort (HardwareOutput.c:325); never accessed in Interface.c

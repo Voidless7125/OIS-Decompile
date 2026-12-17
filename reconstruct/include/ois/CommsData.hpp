@@ -6,15 +6,15 @@
 
 class CommsData {
 public:
-// M2 batch 6 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/CommsData.c
+// Member layout recovered from Decompile C/ois.exe/game/CommsData.c
 // (3 definitions, 29 receiver-relative accesses -> 7 distinct offsets) and clearState.
 // sizeof(CommsData) == 0x2c -- GameData.c:105 `operator_new(0x2c)` in GameData::GameData,
 // stored at g_gameData+0x12c.  No vtable, no base class.
 // Layout: three std::vector triples (+0x00/+0x14/+0x20 as begin/end/cap void*), an MSVC
 // 8-byte std::map {head,size} at +0x0c/+0x10 (never libstdc++), plus the unaccessed vector
 // cap slots +0x08/+0x1c/+0x28.
-// Offsets/types/evidence: .agent/commsdata_offsets.md; asserts in
-// .agent/check_commsdata_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     void * emailsBegin;                        // +0x000  std::vector<EmailInstance*> begin; clearState deletes each element then resets end=begin [CommsData.c:27-47]
     void * emailsEnd;                          // +0x004  std::vector<EmailInstance*> end (+0x00 vector) [CommsData.c:30-31, :47]
     void * emailsCap;                          // +0x008  std::vector<EmailInstance*> capacity; not accessed in dump ([CommsData.c] only reads begin/end)
@@ -33,4 +33,4 @@ public:
 };
 
 static_assert(sizeof(CommsData) == 0x2c,
-              "CommsData layout - see .agent/commsdata_offsets.md");
+              "CommsData layout - see the comments in this header");

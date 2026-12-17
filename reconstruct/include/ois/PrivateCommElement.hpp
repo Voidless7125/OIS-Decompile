@@ -8,11 +8,11 @@ class PrivateCommElement {
 public:
     ~PrivateCommElement();
 
-    // M2 batch 8 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/PrivateCommElement.c
+    // Member layout recovered from Decompile C/ois.exe/game/PrivateCommElement.c
     // (dtor :14-34) and the PrivateComm element vector stride 0x38 (PrivateComm.c:21,:100,:480,:484;
     // PrivateCommsManager.c:3179-3189 field copy + advance).  sizeof == 0x38; no base class, no vtable.
     // ints +0x00/+0x04, std::string +0x08, two vector triples +0x20/+0x2c.
-    // Map: .agent/privatecommelement_offsets.md.
+    // Map: the per-member offset comments.
     undefined4 field_0x00;                     // +0x000  undefined4 copied from generator local_5c, initialised -1 in generateSpaceStationComms (PrivateCommsManager.c:2938, :3179); never read in dumps
     int type;                                  // +0x004  int element type/id (0,1,2,3,4,5,6,9 in the generator: PrivateCommsManager.c:3036,:3217,:3285,:3364,:3408,:3678,:3772,:3795); compared against the selected option's target id while scanning elements (PrivateComm.c:391-398)
     std::string text;                          // +0x008  std::string (size +0x18, cap +0x1c) element label/text: rendered first (PrivateComm.c:100-106); constructed from local_54 (PrivateCommsManager.c:3182); freed by dtor (PrivateCommElement.c:16-33)
@@ -25,4 +25,4 @@ public:
 };
 
 static_assert(sizeof(PrivateCommElement) == 0x38,
-              "PrivateCommElement layout - see .agent/privatecommelement_layout.py");
+              "PrivateCommElement layout - see the comments in this header");

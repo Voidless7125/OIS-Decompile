@@ -8,10 +8,10 @@ class DockProcessElement {
 public:
     ~DockProcessElement();
 
-    // M2 batch 8 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/DockProcessElement.c
+    // Member layout recovered from Decompile C/ois.exe/game/DockProcessElement.c
     // (dtor :14-32), DataLoader.c:14020-14096 (inline element build, stride 0x2c) and
     // ShipTextData.c:4900-4966 (trigger test + stride/count 0x2c).  sizeof == 0x2c; no base class,
-    // no vtable.  Map: .agent/dockprocesselement_offsets.md.
+    // no vtable.  Map: the per-member offset comments.
     undefined4 field_0x00;                     // +0x000  undefined4 copied from additive element temp local_48/local_40 (DataLoader.c:14071); leading word of each dock-process entry; not read by the trigger test in ShipTextData.c:4901-4903
     int minPercent;                            // +0x004  int lower bound: parsed with atoi from first token (DataLoader.c:14034-14036,:14072); trigger fires when minPercent <= current percentage (ShipTextData.c:4901)
     int maxPercent;                            // +0x008  int upper bound: parsed with atoi from optional second token (0 when absent) (DataLoader.c:14043-14047,:14073); trigger fires when maxPercent == 0 or percentage <= maxPercent (ShipTextData.c:4902)
@@ -22,4 +22,4 @@ public:
 };
 
 static_assert(sizeof(DockProcessElement) == 0x2c,
-              "DockProcessElement layout - see .agent/dockprocesselement_layout.py");
+              "DockProcessElement layout - see the comments in this header");

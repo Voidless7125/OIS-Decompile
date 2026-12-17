@@ -6,7 +6,7 @@
 
 class Screen_PC {
 public:
-    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/Screen_PC.c and ScreenInterface.c:175-177.
     // sizeof(Screen_PC) == 0x50 (operator_new(0x50) in ScreenInterface.c:175;
     // operator_delete(this,0x50) in the deleting destructor, Screen_PC.c:268).
@@ -53,6 +53,6 @@ public:
 
 // sizeof(Screen_PC) == 0x50 -- ScreenInterface.c:175 operator_new(0x50);
 // Screen_PC.c:268 operator_delete(this,0x50).  Offsets and per-access evidence:
-// .agent/screen_pc_offsets.md; every member is asserted in
-// .agent/check_screen_pc_layout.cpp.
-static_assert(sizeof(Screen_PC) == 0x50, "Screen_PC layout - see .agent/screen_pc_offsets.md");
+// the per-member offset comments; every member is asserted in
+// the static_asserts in this header.
+static_assert(sizeof(Screen_PC) == 0x50, "Screen_PC layout - see the comments in this header");

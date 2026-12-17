@@ -6,7 +6,7 @@
 
 class UI_Button {
 public:
-// M2 batch 4 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Button.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_Button.c
 // (5 definitions, 109 receiver-relative accesses -> 12 distinct own offsets >= 0x428) and the
 // factory Screen_Custom.c:1047-1072 (`operator_new(0x460)`, ScreenElement ctor, vftable,
 // +0x428/+0x42c copied from Widget +0x10/+0x14, byte mode flag +0x430, embedded std::string
@@ -22,7 +22,7 @@ public:
 // inherited ScreenElement fields.
 // Own layout: width/height ints, mode byte, caption std::string, value/shortcut bytes, the
 // left/middle/right 4-px slice Sprite*, and the caption UIText*.
-// Evidence: .agent/ui_button_offsets.md; asserts in .agent/check_ui_button_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, enabled byte +0x284, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:1055-1061, dtor UI_Button.c:70-72
     int buttonWidth;                           // +0x428  button width: factory copies it from Widget +0x10 (Screen_Custom.c:1062); render uses it as the width of the Size passed to the widget-size virtual (+0xac) (:436-439); never written in UI_Button.c
     int buttonHeight;                          // +0x42c  button height: factory copies it from Widget +0x14 (Screen_Custom.c:1059); render uses it as the height of all three 4-px texture slices (Rect :235, :291, :349, :404, :413, :426) and of the final Size (:436-439); never written in UI_Button.c

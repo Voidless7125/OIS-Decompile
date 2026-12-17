@@ -113,7 +113,7 @@ PassengerInstance::PassengerInstance(Passenger * param_1)
   Dice *pDVar9;
   int iVar10;
   word *pwVar11;
-  char *pPVar12;  // M3: points at std::string data (namePrefix); deref'd as char at :262, passed to %s/%c. [PassengerInstance.c:19 Ghidra type]
+  char *pPVar12;  // points at std::string data (namePrefix); deref'd as char at :262, passed to %s/%c. [PassengerInstance.c:19 Ghidra type]
   word *pwVar13;
   char *pcVar14;
   uint uVar15;

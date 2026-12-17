@@ -4,7 +4,7 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
-// M2 batch 3 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/TopBar.c
+// Member layout recovered from Decompile C/ois.exe/game/TopBar.c
 // (7 definitions, 427 receiver-relative accesses -> offsets 0x000..0x084) and the allocation in
 // ScreenInterface.c:326 (`operator_new(0x88)` immediately before TopBar::TopBar at :341); the
 // dtor is called and the block freed with 0x88 bytes in ScreenInterface.c:690-693.
@@ -17,7 +17,7 @@
 // cocos2d::Node*, three pointer vectors (icons / ref list / UIText labels), bar size, RoomObject*
 // back-pointer (RoomObject.c:2150/:2476), status UIText*, vector<ScreenTab> (stride 0x2c),
 // slide animation state/offset/timer and two tail fields.  Evidence:
-// .agent/topbar_offsets.md; asserts in .agent/check_topbar_layout.cpp.
+// the per-member offset comments; checked by the static_asserts in this header.
 class TopBar {
 public:
     char factionChar;                          // +0x000  character written by the ctor from g_gameData[0xd4] (or 'T' = 0x54 when param_2 is true) (TopBar.c:26-32); used by render in the %c_SystemBar_*.png format string via (int)(char)*this (:680)

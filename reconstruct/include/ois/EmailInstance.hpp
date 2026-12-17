@@ -6,7 +6,7 @@
 
 class EmailInstance {
 public:
-// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/EmailInstance.c
+// Member layout recovered from Decompile C/ois.exe/game/EmailInstance.c
 // (2 definitions, 52 receiver-relative accesses; own offsets 0x68..0x9c), the scalar deleting
 // dtor EmailInstance.c:78-79 (`MenuItem::~MenuItem((MenuItem *)this)` followed by
 // `operator_delete(this,(nothrow_t *)0xa0)`), and the allocation sites `operator_new(0xa0)`
@@ -17,7 +17,7 @@ public:
 // MenuItem's four strings +0x04..+0x4c (size/cap +0x14..+0x18 etc.) and byte +0x64, so
 // 0x000..0x068 is one flat MenuItem base pad.  Own fields: recipient std::string +0x68,
 // field_0x80 std::string +0x80, receiveTimer float +0x98, field_0x9c byte +0x9c, tail pad.
-// Evidence: .agent/emailinstance_offsets.md; asserts in .agent/check_emailinstance_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x68];                      // +0x000  MenuItem base sub-object (0x68 bytes: id +0x00, label +0x04, field_0x1c, trigger +0x34, scenarioName +0x4c, byte +0x64): dtor EmailInstance.c:78 MenuItem::~MenuItem, ctor :9-21 re-initialises the base strings and byte
     std::string recipient;                     // +0x068  embedded std::string (buffer +0x68, size +0x78, cap +0x7c): ctor empties it (:24); ComputerSystem.c:409-414 copies EmailDraft +0x1c (the "to" field) here; EmailManager::sendEmail :258-266 copies Email+0x68; addCustomEmail :1027-1033 copies g_gameData+0x124+4 (player name); dtor frees it (:44-59)
     std::string field_0x80;                    // +0x080  embedded std::string (buffer +0x80, size +0x90, cap +0x94): ctor empties it (:27); EmailManager::sendEmail :284-292 copies Email+0xa0 here; saved/loaded by V7.c:131-136; dtor frees it (:44-54)

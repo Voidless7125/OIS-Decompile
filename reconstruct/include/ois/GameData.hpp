@@ -6,7 +6,7 @@
 
 class GameData {
 public:
-// M2 batch 6 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/GameData.c
+// Member layout recovered from Decompile C/ois.exe/game/GameData.c
 // (27 definitions, 342 receiver-relative accesses -> 110 distinct offsets) and the ctor
 // GameData.c:7-179.  sizeof(GameData) == 0x278 -- unnamed/00400000.c:119-122
 // `operator_new(0x278)` immediately before `GameData::GameData(this)` (stored in
@@ -22,8 +22,8 @@ public:
 // +0x274.  Cross-dump uses of g_gameData (GameLogic/DataLoader/SaveHandler/NetworkClient/
 // ShipInterface/ShipTextData) are cited per field where they name a role not visible from
 // GameData.c (which mostly goes through `g_gameData`, not `this`).
-// Offsets/types/evidence: .agent/gamedata_offsets.md; asserts in
-// .agent/check_gamedata_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     void * componentClassesBegin;              // +0x000  std::vector<ComponentClass*> begin; built by DataLoader::createComponentClass [DataLoader.c:17948-17953], scanned by V12 [V12.c:2139]
     void * componentClassesEnd;                // +0x004  std::vector<ComponentClass*> end; count = (end-begin)>>2 [V12.c:2139]
     void * componentClassesCap;                // +0x008  std::vector<ComponentClass*> capacity; push checked against +0x08 [DataLoader.c:17950]
@@ -148,4 +148,4 @@ public:
 };
 
 static_assert(sizeof(GameData) == 0x278,
-              "GameData layout - see .agent/gamedata_offsets.md");
+              "GameData layout - see the comments in this header");

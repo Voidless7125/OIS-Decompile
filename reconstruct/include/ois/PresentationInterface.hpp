@@ -6,7 +6,7 @@
 
 class PresentationInterface {
 public:
-// M2 rollout #8: real member layout, recovered from Decompile C/ois.exe/game/PresentationInterface.c
+// Member layout recovered from Decompile C/ois.exe/game/PresentationInterface.c
 // (47 definitions, 1,276 receiver-relative `this` accesses -> 95 distinct offsets, 0x294..0x410)
 // and the singleton allocation in Singleton.c (`Singleton<PresentationInterface>::getInstance`).
 //
@@ -18,11 +18,11 @@ public:
 //
 // The class derives from cocos2d::Layer (`cocos2d::Layer::Layer((Layer *)this)` at :45, vtable
 // stored at +0x000 at :47); the first own member is +0x294, so 0x000..0x294 is the Layer base
-// sub-object and is kept as one pad, like the other flat M2 headers (no C++ base class).
+// sub-object and is kept as one pad, like the other flat headers (no C++ base class).
 //
 // Every offset below comes from a `this + 0xNN` access in PresentationInterface.c or from the
-// ctor; .agent/check_presentationinterface_layout.cpp asserts each one with offsetof/sizeof,
-// and .agent/presentationinterface_offsets.md has the full map (measured read/write counts +
+// ctor; the static_asserts in this header check each one with offsetof/sizeof,
+// and the per-member offset comments have the full map (measured read/write counts +
 // evidence).  Types are claimed only where the dump proves them (Vec3 / Color3B constructed in
 // place, factory return types, Room::getConsole / getConsoleInterface return types, map
 // head+size pairs).  Unknown dwords that only the ctor touches keep undefined4; pads cover
@@ -158,7 +158,7 @@ public:
 };
 
 // sizeof(PresentationInterface) == 0x418 -- Singleton.c:71 operator_new(0x418) + ctor.
-// Offsets, widths and per-access evidence: .agent/presentationinterface_offsets.md; every
-// member is asserted in .agent/check_presentationinterface_layout.cpp (offsetof/sizeof).
+// Offsets, widths and per-access evidence: the per-member offset comments; every
+// member is asserted in the static_asserts in this header (offsetof/sizeof).
 static_assert(sizeof(PresentationInterface) == 0x418,
-              "PresentationInterface layout - see .agent/presentationinterface_offsets.md");
+              "PresentationInterface layout - see the comments in this header");

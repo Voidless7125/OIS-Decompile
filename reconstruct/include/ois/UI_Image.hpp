@@ -6,7 +6,7 @@
 
 class UI_Image {
 public:
-// M2 batch 6 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Image.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_Image.c
 // (7 definitions, 203 receiver-relative accesses -> 30 distinct offsets, 15 own 0x428..0x494), the
 // ctor :29-45 (every own field initialised), the vector deleting dtor :69-79 (operator_delete
 // 0x498 :76, frees the three strings, frame vector and Sprite :100-170) and the factory
@@ -22,7 +22,7 @@ public:
 // currentFrame int +0x434, imageName std::string +0x438, formatString std::string +0x450,
 // flag byte +0x468, currentSprite Sprite* +0x46c, unused +0x470, cachedImageName std::string +0x474,
 // std::vector<Sprite*> frameSprites +0x48c/+0x490/+0x494.
-// Evidence: .agent/ui_image_offsets.md; asserts in .agent/check_ui_image_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); ctor UI_Image.c:27, dtor :168-170
     int frameCount;                            // +0x428  number of animation frames (ctor param_5 :29; factory passes widget+0x50 or constant 1, Screen_Custom.c:1434, :1444): cacheFrames loads one frame when < 2 (:313) and loops frameCount numbered frames ("%s%d.%s") when > 0 (:357-421); specialDataCheckFunction divides frameDuration by it (:553) and only animates when > 1 (:551)
     float frameDuration;                       // +0x42c  total animation duration in seconds (ctor param_6 :31; factory passes widget+0x54 or 0.0, Screen_Custom.c:1433, :1443): specialDataCheckFunction computes the per-frame interval frameDuration / frameCount (:553) and wraps the timer on it (:555-557)

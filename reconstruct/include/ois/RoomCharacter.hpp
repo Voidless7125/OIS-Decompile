@@ -14,7 +14,7 @@ public:
     void setTextures(RoomObject * param_1);
     RoomCharacter() {}
 
-    // Layout (M2 batch 2, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/RoomCharacter.c (ctor lines 7-91) and
     // RoomObject.c:394/:3369 `operator_new(0x7c)`; sizeof 0x7c.
     // No vtable (no virtual functions; ctor does not store one).
@@ -38,5 +38,5 @@ public:
 // RoomCharacter is 0x7c bytes: RoomObject.c:394 and :3369 `operator_new(0x7c)`
 // followed by RoomCharacter::RoomCharacter (RoomObject.c:397/:3372); every
 // member is initialised in the ctor dump (RoomCharacter.c:7-91).
-// See .agent/roomcharacter_offsets.md.
+// See the per-member offset comments.
 static_assert(sizeof(RoomCharacter) == 0x7c, "RoomCharacter layout: sizeof 0x7c from RoomObject.c:394");

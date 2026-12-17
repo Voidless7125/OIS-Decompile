@@ -9,12 +9,12 @@ public:
     SaveMetaData();
     ~SaveMetaData();
 
-    // M2 batch 7 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/SaveMetaData.c
+    // Member layout recovered from Decompile C/ois.exe/game/SaveMetaData.c
     // (ctor :6-46, dtor :51-214) and the allocations in Singleton.c:583 / SaveHandler.c:311
     // (`operator_new(0x108)` before SaveMetaData::SaveMetaData).  sizeof == 0x108, no base.
     // Ten std::strings (MSVC 0x18: buffer, size +0x10, cap +0x14) + one int at +0x48 +
     // scalar tail.  Metadata ids in SaveHandler.c:388-455 map to the fields noted below.
-    // Scan table: .agent/savemetadata_offsets.md.
+    // Scan table: the per-member offset comments.
     std::string field_0x00;                    // +0x000  std::string; ctor SSO-empty (size +0x10, cap +0x14); first readLengthString copied here by unpackMetaData  [SaveMetaData.c:10-12; SaveHandler.c:314-327]
     std::string field_0x18;                    // +0x018  std::string; ctor SSO-empty (size +0x28, cap +0x2c)  [SaveMetaData.c:13-15; dtor SaveMetaData.c:185-203]
     std::string field_0x30;                    // +0x030  std::string; ctor SSO-empty (size +0x40, cap +0x44); metadata id 0x3e9 target  [SaveMetaData.c:16-18; SaveHandler.c:388-391]
@@ -35,4 +35,4 @@ public:
 };
 
 static_assert(sizeof(SaveMetaData) == 0x108,
-              "SaveMetaData layout - see .agent/savemetadata_layout.py");
+              "SaveMetaData layout - see the comments in this header");

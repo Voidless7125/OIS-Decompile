@@ -6,15 +6,15 @@
 
 class Faction {
 public:
-// M2 batch 6 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Faction.c
+// Member layout recovered from Decompile C/ois.exe/game/Faction.c
 // (8 definitions, 206 receiver-relative accesses -> 35 distinct offsets) and the inlined
 // ctor in DataLoader::createFaction (DataLoader.c:42164-42200):
 // `operator_new(0xe4)` then five std::string inits at +0x08/+0x20/+0x38/+0x50/+0x68,
 // vector zeros +0x80..+0xc4, scalars +0xc8..+0xe0.  sizeof(Faction) == 0xe4.
 // No vtable, no base class.  ~Faction (Faction.c:6-152) destroys the five strings and frees
 // the vector buffers at +0x80/+0x8c/+0x98/+0xa4 and runs vector::~vector on +0xb0/+0xbc.
-// Offsets/types/evidence: .agent/faction_offsets.md; asserts in
-// .agent/check_faction_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     int id;                                    // +0x000  int id parsed from "id" (atoi) [DataLoader.c:42350-42352 (createFaction)]
     undefined1 field_0x004;                    // +0x004  byte initialised 0x37 ('7') in inlined ctor [DataLoader.c:42176]; never accessed in Faction.c
     char pad_0x005[3];                         // +0x005  3 alignment bytes before string at +0x08
@@ -61,4 +61,4 @@ public:
 };
 
 static_assert(sizeof(Faction) == 0xe4,
-              "Faction layout - see .agent/faction_offsets.md");
+              "Faction layout - see the comments in this header");

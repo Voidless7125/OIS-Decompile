@@ -178,7 +178,7 @@ void UI_SelectTray::render()
   // [seh] ExceptionList = &local_10;
   local_14 = puVar4;
   (**(code **)(*(int *)this + 0x290))();
-  // PDB: returns std::vector<std::string> by value (wt-7 §1 header now declares the real type).
+  // PDB: returns std::vector<std::string> by value (the header now declares the real type).
   pvVar5 = (ghidra::vector *)getShipCheckDataPossibleValues(
       *(ShipDataInputType *)((char *)this + 0x3f4));
   this_00 = (ghidra::vector *)&this->possibleValuesBegin;

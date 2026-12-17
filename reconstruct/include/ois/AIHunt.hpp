@@ -15,7 +15,7 @@ public:
     void runLogic(float param_1);
     static undefined4 vftable;  // data symbol used as AIHunt::vftable
 
-    // M2 batch 4 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/AIHunt.c
+    // Member layout recovered from Decompile C/ois.exe/game/AIHunt.c
     // (8 definitions, 125 receiver-relative accesses -> 10 distinct offsets: 0x20/0x24 are
     // inherited AIDesire fields, 6 own offsets 0x30..0x4c).
     //
@@ -30,8 +30,8 @@ public:
     // (AIDesire.c:83).  Inherited AIDesire offsets +0x20 (int field_0x20) and +0x24 (Ship* ship)
     // stay raw in AIHunt.cpp.
     //
-    // Offsets/types/evidence: .agent/aihunt_offsets.md; every member is asserted in
-    // .agent/check_aihunt_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x30];                      // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, std::string +0x08, Ship* +0x24, GameObject* +0x28, byte +0x2c)
     int huntState;                             // +0x030  0 = travelling / hunting for targets, 1 = lurking in a nebula; ctor 0, runLogic dispatches [ShipBehaviour.c:481; AIHunt.c:42,411,425,429]
     float lurkTimer;                           // +0x034  seconds left to lurk; random 30-45 / 50-68 / 100-120 s by pattern in hitTravelLocation; decremented per tick, -1.0f on expiry [AIHunt.c:80,358,406]
@@ -42,4 +42,4 @@ public:
 };
 
 static_assert(sizeof(AIHunt) == 0x50,
-              "AIHunt layout - see .agent/aihunt_offsets.md");
+              "AIHunt layout - see the comments in this header");

@@ -9,7 +9,7 @@ public:
     NM_MapObject(undefined4 param_1, void * param_3);
     NM_MapObject() {}
 
-// M2 batch 8 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/NM_MapObject.c
+// Member layout recovered from Decompile C/ois.exe/game/NM_MapObject.c
 // (ctor :7-46) and the UI_NavMap.c map-object rendering code.
 //
 // sizeof(NM_MapObject) == 0x38 -- UI_NavMap.c:2819, :3144, :3451, :3483
@@ -19,8 +19,8 @@ public:
 // std::string name +0x00; three zeroed dwords +0x18/+0x1c/+0x2c; Sprite* +0x20
 // (main icon), +0x24 (editor centre marker), +0x28 (detection cone); UIText*
 // +0x30 (label); GameObject* +0x34 (ctor param_1, source object).
-// Offsets/types/evidence: .agent/nm_mapobject_offsets.md; asserts in
-// .agent/check_nm_mapobject_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     std::string name;                          // +0x000  std::string label/name (buffer +0x00, size +0x10, cap +0x14): ctor constructs it from param_3; UI_NavMap passes label text and later copies it to load the sprite  [NM_MapObject.c:22; UI_NavMap.c:2816-2820, :2828-2833]
     undefined4 field_0x18;                     // +0x018  dword zeroed by ctor; never accessed elsewhere in dump  [NM_MapObject.c:23]
     undefined4 field_0x1c;                     // +0x01c  dword zeroed by ctor; never accessed elsewhere in dump  [NM_MapObject.c:24]
@@ -33,4 +33,4 @@ public:
 };
 
 static_assert(sizeof(NM_MapObject) == 0x38,
-              "NM_MapObject layout - see .agent/nm_mapobject_layout.py");
+              "NM_MapObject layout - see the comments in this header");

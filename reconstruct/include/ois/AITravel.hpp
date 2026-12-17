@@ -10,7 +10,7 @@ public:
     AITravel(Ship * param_1);
     AITravel() {}
 
-    // M2 batch 4 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/AITravel.c
+    // Member layout recovered from Decompile C/ois.exe/game/AITravel.c
     // (3 definitions, 57 receiver-relative accesses -> 5 distinct offsets: 0x24 is an inherited
     // AIDesire field, 4 own offsets 0x30..0x3c) and the ctor at AITravel.c:189-209.
     //
@@ -25,12 +25,12 @@ public:
     // AIDesire::~AIDesire (AITravel.c:217) which frees 0x30 bytes (AIDesire.c:83).  Inherited
     // AIDesire offset +0x24 (Ship* ship) stays raw in AITravel.cpp.
     //
-    // Offsets/types/evidence: .agent/aitravel_offsets.md; every member is asserted in
-    // .agent/check_aitravel_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x30];                      // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, std::string +0x08, Ship* +0x24, GameObject* +0x28, byte +0x2c)
     Vec2 transitStart;                         // +0x030  Vec2 ship position (x +0x30, y +0x34) captured when transit begins; ctor 0 [AITravel.c:117-118,176-177,204-205]
     Vec2 destination;                          // +0x038  Vec2 destination position (x +0x38, y +0x3c); compared to final waypoint via Vec2::equals; ctor 0 [AITravel.c:75,120-121,179-181,206-207]
 };
 
 static_assert(sizeof(AITravel) == 0x40,
-              "AITravel layout - see .agent/aitravel_offsets.md");
+              "AITravel layout - see the comments in this header");

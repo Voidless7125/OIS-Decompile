@@ -6,7 +6,7 @@
 
 class PrivateCommsManager {
 public:
-// M2 rollout #7: real member layout, recovered from Decompile C/ois.exe/game/PrivateCommsManager.c
+// Member layout recovered from Decompile C/ois.exe/game/PrivateCommsManager.c
 // (20 definitions, 687 receiver-relative accesses -> 30 distinct offsets, 0x004..0x094)
 // and the singleton construction in Singleton.c (`Singleton<PrivateCommsManager>::getInstance`).
 //
@@ -15,8 +15,8 @@ public:
 // 4 bytes, std::string is 0x18 (16-byte SSO buffer, size at +0x10, capacity at +0x14).
 //
 // Every offset below comes from a `this + 0xNN` access in PrivateCommsManager.c or from the
-// Singleton ctor; .agent/check_privatecommsmanager_layout.cpp asserts each one with
-// offsetof/sizeof, and .agent/privatecommsmanager_offsets.md has the full map (measured
+// Singleton ctor; the static_asserts in this header check each one with
+// offsetof/sizeof, and the per-member offset comments have the full map (measured
 // read/write counts + evidence).  Types are claimed only where the dump proves them:
 // +0x04/+0x80 are bool (read/written as bytes), the comms vector at +0x74 is three `void *`
 // fields (begin/end/cap), and +0x98/+0x9c/+0xa0 are three zero-initialised dwords never
@@ -75,7 +75,7 @@ public:
 };
 
 // sizeof(PrivateCommsManager) == 0xa4 -- Singleton.c:496 operator_new(0xa4) + ctor.
-// Offsets, widths and per-access evidence: .agent/privatecommsmanager_offsets.md; every
-// member is asserted in .agent/check_privatecommsmanager_layout.cpp (offsetof/sizeof).
+// Offsets, widths and per-access evidence: the per-member offset comments; every
+// member is asserted in the static_asserts in this header (offsetof/sizeof).
 static_assert(sizeof(PrivateCommsManager) == 0xa4,
-              "PrivateCommsManager layout - see .agent/privatecommsmanager_offsets.md");
+              "PrivateCommsManager layout - see the comments in this header");

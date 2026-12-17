@@ -10,7 +10,7 @@ public:
     bool checkAdvancedDetails();
     ~SensorDataStates();
 
-// M2 batch 2 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/SensorDataStates.c
+// Member layout recovered from Decompile C/ois.exe/game/SensorDataStates.c
 // (3 definitions, 237 receiver-relative accesses) and the inlined constructor in
 // NetworkServer.c:2634-2693.
 //
@@ -27,8 +27,8 @@ public:
 // all four plus the six strings (:335-484).  Bytes +0xf4..+0xfb and +0x108..+0x10a are
 // one-byte flags synced from SensorData (:257-319).
 //
-// Offsets/types/evidence: .agent/sensordatastates_offsets.md; every member is asserted in
-// .agent/check_sensordatastates_layout.cpp (offsetof + sizeof).
+// Offsets/types/evidence: the per-member offset comments; every member is asserted in
+// the static_asserts in this header (offsetof + sizeof).
     SensorData * sensorData;                   // +0x000  source SensorData*; `*(int *)this` dereferenced for all source reads; NetworkServer.c:2673 stores param_2 [SensorDataStates.c:20]
     undefined4 field_0x04;                     // +0x004  copied from SensorData+0x00 in the inlined ctor; never read in this dump
     int field_0x08;                            // +0x008  compared/copied with SensorData+0x124 [SensorDataStates.c:130]

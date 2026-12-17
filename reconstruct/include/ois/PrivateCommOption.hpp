@@ -6,7 +6,7 @@
 
 class PrivateCommOption {
 public:
-// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/PrivateCommOption.c
+// Member layout recovered from Decompile C/ois.exe/game/PrivateCommOption.c
 // (6 definitions, 223 receiver accesses -> 24 distinct offsets) and the vector stride
 // `local_2c = local_2c + 0xa8` in PrivateCommsManager.c:3057/3076/3093/3112 (stack slot
 // `PrivateCommOption local_288 [168]`, :2896); PrivateComm.c:112/222/454 divide the option
@@ -17,8 +17,8 @@ public:
 // type (enum) +0x38, 4-byte pad +0x3c, exist std::function +0x40 (MSVC 2015 object 0x28:
 // 0x24 inline storage + _Myimpl at +0x64), unusedString std::string +0x68, action
 // std::function +0x80 (_Myimpl at +0xa4).
-// .agent/check_privatecommoption_layout.cpp asserts every offset;
-// .agent/privatecommoption_offsets.md has the map.
+// The static_asserts in this header check every offset;
+// the per-member offset comments have the map.
     int id;                                    // +0x000  int option id/index passed as the ctor's 2nd parameter (1, 2 for docking options; 3, 4, 5 for station services; copied by the copy/move ctors) [PrivateCommOption.c:28; PrivateCommsManager.c:3044, :3086]
     int value;                                 // +0x004  int option result value: returned by PrivateComm::selectElement to the caller for type-0 options; set to 4 on the docking-permission option [PrivateComm.c:448-449; PrivateCommsManager.c:3050]
     std::string flagName;                      // +0x008  std::string (MSVC 0x18: buffer, size +0x18, cap +0x1c) flag name used by option types 3/4 (FlagManager::flagSet / setFlag); empty by default [PrivateComm.c:407, :415; PrivateCommOption.c:29-31]

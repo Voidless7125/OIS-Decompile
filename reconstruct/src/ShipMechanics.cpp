@@ -2,7 +2,7 @@
 #include "ois/ois.hpp"
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
-// Local workaround pending the shared placeholder-enum fix (see .agent/shared_requests_wt-4.md):
+// Local workaround pending the shared placeholder-enum fix:
 // HullLocation is still a 1-byte struct in ois_fwd.hpp; compare its stored representation.
 static bool hl_eq(const HullLocation &a, const HullLocation &b) {
   return __builtin_memcmp(&a, &b, sizeof(HullLocation)) == 0;

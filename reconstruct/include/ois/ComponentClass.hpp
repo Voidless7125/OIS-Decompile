@@ -6,7 +6,7 @@
 
 class ComponentClass {
 public:
-// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/ComponentClass.c
+// Member layout recovered from Decompile C/ois.exe/game/ComponentClass.c
 // (1 definition, 4 accesses to the single own offset +0x80 in isAddon :9) and the inline
 // construction in DataLoader::createComponentClass (DataLoader.c:17128
 // `pAVar8 = operator_new(0x84);`, all fields initialised :17140-17165, class-name table scan
@@ -16,8 +16,8 @@ public:
 // No base class, no vtable.  The factory initialises a record of ints/bytes/three std::strings
 // at +0x00..+0x7f (see the pad comment) that ComponentClass.c never accesses; only the class
 // index at +0x80 is read by isAddon (returns true for 10 / 0x0a or 11 / 0x0b).
-// Evidence: .agent/componentclass_offsets.md; asserts in
-// .agent/check_componentclass_layout.cpp.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[0x80];                      // +0x000  factory-initialised record fields 0x00..0x7f (DataLoader.c:17140-17165: int -1 at +0x00, dwords +0x04..+0x1c, 10 at +0x20, 0 at +0x24, -1 at +0x28, word 0 at +0x2c, byte 1 at +0x2e, 1 at +0x30, 0 at +0x34, three empty std::strings +0x38/+0x50/+0x68); none of them are accessed in ComponentClass.c
     int classType;                             // +0x080  component class index (int): factory sets -1 then scans the 13-entry class-name table at PTR_s_hapnode_005d06c8 and stores the matching index (DataLoader.c:17165-17180); isAddon returns true only for 10 (0xa) or 11 (0xb) (ComponentClass.c:9)
 

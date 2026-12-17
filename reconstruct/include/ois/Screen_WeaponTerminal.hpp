@@ -6,7 +6,7 @@
 
 class Screen_WeaponTerminal {
 public:
-// M2 batch 4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/Screen_WeaponTerminal.c
+// Member layout recovered from Decompile C/ois.exe/game/Screen_WeaponTerminal.c
 // (12 definitions, 246 receiver-relative accesses -> 12 distinct offsets, 9 own >= 0x14) and
 // the vector deleting destructor `operator_delete(this,(nothrow_t *)0x4c)` (:61); the same
 // 0x4c allocation appears in ScreenInterface.c:250 with the inline Screen_WeaponTerminal
@@ -24,8 +24,8 @@ public:
 // Own fields: terminalWidth/Height (+0x14/+0x18), TextField* +0x1c, TextEngine* +0x20,
 // TerminalEngine* +0x24, std::vector<Command> +0x28/+0x2c/+0x30, std::vector<std::string>
 // +0x34/+0x38/+0x3c and a 12-byte tail pad +0x40..+0x4b.
-// .agent/check_screen_weaponterminal_layout.cpp asserts every offset;
-// .agent/screen_weaponterminal_offsets.md has the map.
+// The static_asserts in this header check every offset;
+// the per-member offset comments have the map.
     char pad_0x000[0x14];                      // +0x000  Screen_Renderer base sub-object (0x14 bytes: vptr +0, dword +0x04, byte +0x08, ScreenInterface* +0x0c, dword +0x10; ScreenInterface.c:182-183/250-254; Screen_Renderer.c:37); dtor stores Screen_Renderer::vftable (Screen_WeaponTerminal.c:58)
     int terminalWidth;                         // +0x014  int terminal width in columns: ctor/configure stores 0x2a (42); copied to the Widget options and passed to TextEngine::TextEngine as param_3 [Screen_WeaponTerminal.c:104]
     int terminalHeight;                        // +0x018  int terminal height in rows: configure stores 0x18 (24); copied to the Widget options and passed to TextEngine::TextEngine as param_4 [Screen_WeaponTerminal.c:105]

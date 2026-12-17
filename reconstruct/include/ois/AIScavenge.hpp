@@ -13,7 +13,7 @@ public:
     void removeDesireTarget(GameObject * param_1);
     static undefined4 vftable;  // data symbol used as AIScavenge::vftable
 
-    // M2 batch 4 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/AIScavenge.c
+    // Member layout recovered from Decompile C/ois.exe/game/AIScavenge.c
     // (6 definitions, 120 receiver-relative accesses -> 6 distinct offsets: 0x20/0x24/0x28 are
     // inherited AIDesire fields, 3 own offsets 0x30..0x38).
     //
@@ -28,8 +28,8 @@ public:
     // (AIDesire.c:83).  Inherited AIDesire offsets +0x20 (int field_0x20), +0x24 (Ship* ship)
     // and +0x28 (GameObject* target) stay raw in AIScavenge.cpp.
     //
-    // Offsets/types/evidence: .agent/aiscavenge_offsets.md; every member is asserted in
-    // .agent/check_aiscavenge_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     char pad_0x000[0x30];                      // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, std::string +0x08, Ship* +0x24, GameObject* +0x28, byte +0x2c)
     char targetWarned;                         // +0x030  flag: target warned; enterState 1, leaveState 0, runLogic sets 1 + logs 'Warned target.' [AIScavenge.c:147,162,232-234]
     char pad_0x031[3];                         // +0x031  alignment filler before float scavengeTimer
@@ -38,4 +38,4 @@ public:
 };
 
 static_assert(sizeof(AIScavenge) == 0x3c,
-              "AIScavenge layout - see .agent/aiscavenge_offsets.md");
+              "AIScavenge layout - see the comments in this header");

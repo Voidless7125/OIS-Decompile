@@ -6,7 +6,7 @@
 
 class UI_NewsTicker {
 public:
-// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_NewsTicker.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_NewsTicker.c
 // (5 definitions, 105 receiver-relative accesses -> 11 distinct offsets, 7 own 0x428..0x440) and
 // the factory Screen_Custom.c:1691-1704 (`renderNewsTicker`: `operator_new(0x448)` :1691,
 // ScreenElement ctor :1694-1696, vftable :1697, float +0x428 and two 12-byte vector triples
@@ -20,7 +20,7 @@ public:
 // ScreenElement fields.
 // Own layout: scrollX float +0x428, label std::vector<UIText*> +0x42c..+0x434, second (unused)
 // label std::vector<UIText*> +0x438..+0x440, tail pad +0x444.
-// Evidence: .agent/ui_newsticker_offsets.md; asserts in .agent/check_ui_newsticker_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288); factory Screen_Custom.c:1694-1696, dtor UI_NewsTicker.c:99-101
     float scrollX;                             // +0x428  horizontal scroll offset of the ticker text: render initialises it from the ScreenInterface width (+0x68, :221); specialDataCheckFunction subtracts param_1 * 24.0 (24 px/s, :267), wraps it to the screen width when it falls below -textWidth (:268-273) and applies it through the first label's virtual +0x68 setPositionX (:274)
     void * labelBegin;                         // +0x42c  std::vector<UIText*> begin (4-byte elements): factory zeroes it (Screen_Custom.c:1699); render pushes the created UIText (:228-236); cleanupRender and the dtor release each element through vtable +0x138 (:117-129, :54-66), reset end = begin (:52, :143) and the dtor frees the block (:81-98); specialDataCheckFunction tests end != begin (:266) and reads the first label (:268)

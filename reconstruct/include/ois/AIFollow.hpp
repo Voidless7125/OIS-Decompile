@@ -13,7 +13,7 @@ public:
     void leaveState();
     static undefined4 vftable;  // data symbol used as AIFollow::vftable
 
-// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/AIFollow.c
+// Member layout recovered from Decompile C/ois.exe/game/AIFollow.c
 // (6 definitions, 9 receiver offsets: 0x20/0x24 are inherited AIDesire fields, 7 own
 // offsets >= 0x30) and the inline constructor in ShipBehaviour.c:599-615.
 //
@@ -34,8 +34,8 @@ public:
 // undefined2 store in enterState); float delay/threshold +0x44 (ctor 30.0f, enterState
 // overrides from config); std::string message +0x48; float timer +0x60; Ship* targetShip
 // +0x64.
-// Offsets/types/evidence: .agent/aifollow_offsets.md; asserts in
-// .agent/check_aifollow_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[48];                        // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, string +0x08, float +0x20, Ship* +0x24, GameObject* +0x28, byte +0x2c); AIDesire::AIDesire(pAVar4,7) runs first (ShipBehaviour.c:604), deleting dtor size 0x30 (AIDesire.c:83)
     undefined4 field_0x30;                     // +0x030  dword zeroed by the inline ctor; never accessed in dump  [ShipBehaviour.c:606]
     undefined4 field_0x34;                     // +0x034  dword zeroed by the inline ctor; never accessed in dump  [ShipBehaviour.c:607]
@@ -50,4 +50,4 @@ public:
 };
 
 static_assert(sizeof(AIFollow) == 0x68,
-              "AIFollow layout - see .agent/aifollow_layout.py");
+              "AIFollow layout - see the comments in this header");

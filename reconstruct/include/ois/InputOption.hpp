@@ -6,7 +6,7 @@
 
 class InputOption {
 public:
-// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/InputOption.c
+// Member layout recovered from Decompile C/ois.exe/game/InputOption.c
 // (1 definition, 7 receiver-relative accesses -> 4 distinct offsets 0x18/+0x1c/+0x20/+0x24),
 // the ctor InputOption.c:24-28, the ~45 `operator_new(0x28)` sites in
 // InputConfiguration::InputConfiguration (first InputConfiguration.c:1162, ctor call :1168,
@@ -16,7 +16,7 @@ public:
 // sizeof(InputOption) == 0x28 (40).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
 // No base class, no vtable.  Layout: label std::string +0x00, isManual byte +0x18,
 // KeyCode keyCode +0x1c, untyped dword +0x20, ShipCommand command +0x24.
-// Evidence: .agent/inputoption_offsets.md; asserts in .agent/check_inputoption_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     std::string label;                         // +0x000  embedded std::string (buffer +0x00, size +0x10, cap +0x14): copy-constructed from the ctor string argument (ghidra::str::ctor at :24); InputConfiguration builds display labels like "`$Move One Room Left" (:1175+)
     undefined1 isManual;                       // +0x018  byte flag: ctor 0 (:27); set to 1 in InputConfiguration::setOption when a manual command option is created (:1578)
     char pad_0x019[3];                         // +0x019  alignment padding before the KeyCode at +0x1c

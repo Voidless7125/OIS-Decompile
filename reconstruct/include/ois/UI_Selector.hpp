@@ -6,7 +6,7 @@
 
 class UI_Selector {
 public:
-// M2 batch 2 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Selector.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_Selector.c
 // (8 definitions, 151 receiver-relative accesses -> own offsets 0x428..0x44c) and the factory
 // Screen_Custom.c:2777-2798 (`operator_new(0x450)`, ScreenElement ctor, vftable, zeroed fields
 // +0x428..+0x449, +0x444 = Widget +0x160 string pointer, +0x44c = Widget width - 0x18);
@@ -16,8 +16,8 @@ public:
 // dtor UI_Selector.c:44-46 Widget/Node).  Flat-header pad 0x000..0x428.
 // Layout: cached canPrev/canNext bytes, prev and next Scale9Sprite*/UIText* pairs, value
 // background/label pair, the Widget+0x160 std::string* value pointer, hover byte flags and
-// valueWidth.  Evidence: .agent/ui_selector_offsets.md; asserts in
-// .agent/check_ui_selector_layout.cpp.
+// valueWidth.  Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2781-2785, dtor UI_Selector.c:44-46
     undefined1 canPrev;                        // +0x428  cached shipDataCanPrev() result: zeroed by the factory (Screen_Custom.c:2786 word store), refreshed by specialDataCheckFunction (:296-302) and by the factory before the first virtual call (Screen_Custom.c:2799-2805); render uses it to pick the prev-button glyph (:147-165)
     undefined1 canNext;                        // +0x429  cached shipDataCanNext() result: high byte of the factory's word zero store (Screen_Custom.c:2786), refreshed by specialDataCheckFunction (:296-302) and the factory (Screen_Custom.c:2801-2805); render uses it to pick the next-button glyph (:202-238)

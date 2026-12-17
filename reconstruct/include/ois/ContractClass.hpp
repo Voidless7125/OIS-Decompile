@@ -8,7 +8,7 @@ class ContractClass {
 public:
     ~ContractClass();
 
-// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/ContractClass.c
+// Member layout recovered from Decompile C/ois.exe/game/ContractClass.c
 // (1 definition, dtor, 14 receiver offsets 0x00..0x8c) and the inlined constructor in
 // DataLoader::createContract (DataLoader.c:25621-26768, keys type/takefrom/from/to/good/
 // timelimit/faction/successgain/failurepenalty/factiontier/onwire/usagedelay/spawnchance/
@@ -24,8 +24,8 @@ public:
 // +0x94/+0xa0/+0xa4/+0xa8; float +0x9c; bool bytes +0x6c/+0x98; four vector triples:
 // vector<std::string> at +0x1c (to-list, stride 0x18), vector<Requirement*> at +0x70
 // (dtor deletes each element), vector<std::string> at +0x7c and +0x88 (flag lists).
-// Offsets/types/evidence: .agent/contractclass_offsets.md; asserts in
-// .agent/check_contractclass_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     std::string id;                            // +0x000  std::string contract-class identifier/name (size +0x10, cap +0x14): strUsingArgs in DataLoader, copied to Contract+0x00, freed in dtor  [DataLoader.c:25663-25683; ContractManager.c:471-476; ContractClass.c:79-97]
     int type;                                  // +0x018  contract type 0/1/2 (takefrom/from-to mode)  [DataLoader.c:25699, :25752; ContractManager.c:478-515]
     void * toListBegin;                        // +0x01c  std::vector<std::string> begin: "to" destination list (element 0x18); _Tidy in dtor  [DataLoader.c:25633, :25903, :25934; ContractManager.c:483-485; ContractClass.c:78]
@@ -59,4 +59,4 @@ public:
 };
 
 static_assert(sizeof(ContractClass) == 0xac,
-              "ContractClass layout - see .agent/contractclass_layout.py");
+              "ContractClass layout - see the comments in this header");

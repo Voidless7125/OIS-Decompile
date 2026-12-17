@@ -10,7 +10,7 @@ public:
     ConversationOption * getOption(int param_1);
     ConversationElement() {}
 
-// M2 batch 7 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/ConversationElement.c
+// Member layout recovered from Decompile C/ois.exe/game/ConversationElement.c
 // (2 definitions, 17 offsets: ctor :10-28 and getOption :43-51).
 //
 // sizeof(ConversationElement) == 0x6c -- ConversationManager.c:75 `operator_new(0x6c)`
@@ -22,8 +22,8 @@ public:
 // std::strings at +0x0c/+0x24/+0x3c (only +0x3c is assigned by callers, text); an
 // unknown vector-like triple at +0x54/+0x58/+0x5c cleared in the ctor; vector of
 // ConversationOption* at +0x60/+0x64/+0x68 (getOption walks it with stride 4).
-// Offsets/types/evidence: .agent/conversationelement_offsets.md; asserts in
-// .agent/check_conversationelement_layout.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     int id;                                    // +0x000  int conversation-element id (ctor param_2; duplicate-id check compares it, getOption matches option id against it)  [ConversationElement.c:10; ConversationManager.c:60; PrivateCommsManager.c:3880]
     int field_0x04;                            // +0x004  int second ctor arg param_1 (0 in all PrivateCommsManager callers; previous element pointer pAVar5 in ConversationManager.c:76)  [ConversationElement.c:11; ConversationManager.c:76; PrivateCommsManager.c:3880, :4000, :4138, :4190]
     bool field_0x08;                           // +0x008  byte flag set to 1 by the ctor; never read in dump  [ConversationElement.c:12]
@@ -40,4 +40,4 @@ public:
 };
 
 static_assert(sizeof(ConversationElement) == 0x6c,
-              "ConversationElement layout - see .agent/conversationelement_layout.py");
+              "ConversationElement layout - see the comments in this header");

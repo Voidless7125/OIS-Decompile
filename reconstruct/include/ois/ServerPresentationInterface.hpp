@@ -18,7 +18,7 @@ public:
     bool difficultySelected(int param_1);
     void setDifficulty(int param_1);
 
-    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/ServerPresentationInterface.c (17 offsets 0x290..0x2e8
     // across all 9 methods) and the inlined singleton ctor in
     // Decompile C/ois.exe/game/Singleton.c:231-258 (operator_new(0x2f0), Layer::Layer,

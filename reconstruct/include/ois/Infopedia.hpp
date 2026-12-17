@@ -6,7 +6,7 @@
 
 class Infopedia {
 public:
-// M2 batch 8 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/Infopedia.c
+// Member layout recovered from Decompile C/ois.exe/game/Infopedia.c
 // (3 definitions, 53 receiver-relative accesses -> 8 distinct offsets 0x18..0x48) and the
 // singleton allocation in Singleton<Infopedia>::getInstance (Singleton.c:435
 // `pIVar1 = operator_new(0x5c);`, field init :437-453: empty std::string +0x00, int -1 +0x18,
@@ -18,7 +18,7 @@ public:
 // selectedText std::string +0x1c, selectedArticle std::string* +0x34, filtered-article
 // std::vector +0x38..+0x40, all-article std::vector +0x44..+0x4c, unused third std::vector
 // +0x50..+0x58 (zeroed by the singleton, never accessed in this dump).
-// Evidence: .agent/infopedia_offsets.md; asserts in .agent/check_infopedia_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     std::string filterText;                    // +0x000  embedded std::string (buffer +0x00, size +0x10, cap +0x14) initialised empty (Singleton.c:437-439); refilterArticles passes (std::string *)this to std::_Find_unchecked when comparing article titles (:172-173)
     int selectedIndex;                         // +0x018  selected article index: ctor -1 (Singleton.c:440); setArticle stores the matched/requested index (normalising -1 to 0) (:91, :135)
     std::string selectedText;                  // +0x01c  embedded std::string (buffer +0x1c, size +0x2c, cap +0x30) initialised empty (Singleton.c:441-443); setArticle assigns the selected article's title into it (:95-102, :139-146)

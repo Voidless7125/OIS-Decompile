@@ -24,7 +24,7 @@ public:
     void addLinef(char * param_1, ...);
     void setBottomText(std::string param_1, Color3B param_2);
 
-    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/TextEngine.c (48 distinct offsets, full in-place ctor
     // at :16-74) and the allocations `operator_new(0x150)` immediately before
     // TextEngine::TextEngine in Screen_PC.c:357, Screen_Terminal.c:155,

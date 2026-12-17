@@ -6,7 +6,7 @@
 
 class Pather {
 public:
-    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/Pather.c (ctor :28-128, dtor :134-191,
     // runLogic :195-368, resetSector :372-419, calculatePath :424-803) and
     // Pool.c / PathContext.c helpers.  sizeof(Pather) == 0x98
@@ -63,6 +63,6 @@ public:
     PathNode * calculatePath(PathContext * param_1, uint param_2, bool param_3);
 };
 
-// sizeof(Pather) == 0x98 -- see .agent/pather_offsets.md; each member is
-// asserted in .agent/check_pather_layout.cpp.
-static_assert(sizeof(Pather) == 0x98, "Pather layout - see .agent/pather_offsets.md");
+// sizeof(Pather) == 0x98 -- see the per-member offset comments; each member is
+// asserted in the static_asserts in this header.
+static_assert(sizeof(Pather) == 0x98, "Pather layout - see the comments in this header");

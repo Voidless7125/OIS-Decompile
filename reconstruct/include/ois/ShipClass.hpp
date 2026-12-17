@@ -15,7 +15,7 @@ public:
     bool canBeDockedWith();
     ShipClass() {}
 
-    // M2 batch 5 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ShipClass.c
+    // Member layout recovered from Decompile C/ois.exe/game/ShipClass.c
     // (5 definitions, 147 receiver-relative accesses -> 69 distinct offsets), the ctor
     // ShipClass.c:16-86 and DataLoader::createShipClass (keys of the ship data file, see
     // evidence).  Types are claimed only where the dump proves them; offsets touched by no
@@ -27,8 +27,8 @@ public:
     //
     // No base class: the ctor has no base ctor call and there is no vftable store.
     //
-    // Offsets/types/evidence: .agent/shipclass_offsets.md; every member is asserted in
-    // .agent/check_shipclass_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     std::string name;                          // +0x000  std::string ship name: data key "name"  [DataLoader.c:14605; ShipClass.c:18]
     std::string shortName;                     // +0x018  std::string short name: data key "shortname"  [DataLoader.c:14634]
     std::string category;                      // +0x030  std::string category: data key "category"  [DataLoader.c:14664]
@@ -87,4 +87,4 @@ public:
 };
 
 static_assert(sizeof(ShipClass) == 0x194,
-              "ShipClass layout - see .agent/shipclass_offsets.md");
+              "ShipClass layout - see the comments in this header");

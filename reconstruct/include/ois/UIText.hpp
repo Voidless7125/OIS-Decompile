@@ -22,7 +22,7 @@ public:
     static int getActualTextWidth(std::string param_1, float param_2);
     void setOpacity(uchar param_1);
 
-    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/UIText.c (29 own offsets 0x278..0x2ec, 8 methods with a
     // typed `this`) plus the allocations in both create() overloads (UIText.c:222, :280
     // `operator_new(0x2f0,&std::nothrow)`) and the deleting dtor (:192

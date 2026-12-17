@@ -6,7 +6,7 @@
 
 class UI_Checkbox {
 public:
-// M2 batch 4 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Checkbox.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_Checkbox.c
 // (5 definitions, 73 receiver-relative accesses -> 7 distinct own offsets >= 0x428) and the
 // factory Screen_Custom.c:2605-2630 (`operator_new(0x460)`, ScreenElement ctor, vftable,
 // +0x428/+0x42c zeroed widgets, +0x45c zeroed std::function manager, +0x434 = Widget +0x160
@@ -21,7 +21,7 @@ public:
 // +0x27c, dirty byte +0x288, Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
 // Own layout: box Sprite*, caption UIText*, two cached state bytes, the Widget-bound char*
 // value, and a std::function<> block (inline storage + manager pointer, only destroyed).
-// Evidence: .agent/ui_checkbox_offsets.md; asserts in .agent/check_ui_checkbox_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, enabled byte +0x27c, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2609-2612, dtor UI_Checkbox.c:35-37
     Sprite * checkboxSprite;                   // +0x428  checkbox box sprite (Greyed/Filled/empty textures chosen from +0x27c and *boundValue): zeroed by the factory (Screen_Custom.c:2613); render loads it (:86-97), parents it (:98) and uses its size for the label placement (:120-121); cleanupRender and the dtor release it (:51-54, :21-24)
     UIText * textLabel;                        // +0x42c  checkbox caption UIText ("`%c%s" from the bound char and the Widget label): zeroed by the factory (Screen_Custom.c:2614); render creates it (:113-114), sets its scale/position through vtable +0xa0/+0x48 (:118-122) and parents it (:123); cleanupRender and the dtor release it (:55-58, :25-28)

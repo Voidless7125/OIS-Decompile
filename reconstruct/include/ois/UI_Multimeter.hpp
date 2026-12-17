@@ -6,7 +6,7 @@
 
 class UI_Multimeter {
 public:
-// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Multimeter.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_Multimeter.c
 // (4 definitions, 135 receiver-relative accesses -> 11 distinct offsets, 8 own 0x428..0x444) and
 // the factory Screen_Custom.c:453-468 (widget type 0x12: `operator_new(0x448)` :453,
 // ScreenElement ctor :455-457, vftable :459, Sprite* +0x428..+0x438 zeroed :460-464, floats
@@ -20,7 +20,7 @@ public:
 // Own layout: five Sprite* +0x428..+0x438 (background, indicator, indicator base, border,
 // status light), indicatorAngle float +0x43c, targetAngle float +0x440, lightIsGreen bool +0x444,
 // tail pad +0x445.
-// Evidence: .agent/ui_multimeter_offsets.md; asserts in .agent/check_ui_multimeter_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288); factory Screen_Custom.c:455-457, dtor UI_Multimeter.c:40-42
     Sprite * backgroundSprite;                 // +0x428  meter background Sprite: loaded in render from "Enceladus_Multimeter_Background.png" / "Proxima_Multimeter_Background.png" / "Remora_Multimeter_Background.png" / "Ventarii_Multimeter_Background.png" depending on the ship name (:114-144), attached through virtual +0x108 (:146); used for its texture size (virtual +0xb0) to centre the indicator/base/border (:163, :181) and to set the content size (:198-200); released/zeroed by cleanupRender (:56-59) and the dtor (:20-23)
     Sprite * indicatorSprite;                  // +0x42c  needle Sprite ("Ventarii_Multimeter_Indicator.png", :150-153): scaled 1.0 (:154-159), positioned and rotated by its virtual +0xbc with indicatorAngle (:168-169) in render and specialDataCheckFunction (:275); released/zeroed by cleanupRender (:60-63) and the dtor (:24-27)

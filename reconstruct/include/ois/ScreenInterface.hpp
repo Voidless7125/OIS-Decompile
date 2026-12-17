@@ -6,7 +6,7 @@
 
 class ScreenInterface {
 public:
-// M2 batch 5 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/ScreenInterface.c
+// Member layout recovered from Decompile C/ois.exe/game/ScreenInterface.c
 // (14 definitions, 1083 receiver-relative accesses -> 81 distinct offsets 0x004..0x19c), the ctor
 // ScreenInterface.c:36-119 (vftable :36, every field initialised through +0x19c, plus +0x60/+0x64/+0x68/
 // +0x6c from params :133-141) and the dtor :354-566 (frees the strings, autoreleases the Sprite/UIText/
@@ -22,8 +22,8 @@ public:
 // +0xfc tooltipText, +0x130 consoleText), the screen/tooltip/emergency/mouse Sprite, Scale9Sprite,
 // UIText, Node, Sprite3D and RenderTexture pointers, the Screen_Renderer / TopBar / ScreenLayout /
 // ShipModule / RoomObject pointers, mouse/drag state floats, and three std::vector triples
-// (CursorRegion 0x94, ScreenElement* 0x190).  Evidence: .agent/screeninterface_offsets.md; asserts in
-// .agent/check_screeninterface_layout.cpp.
+// (CursorRegion 0x94, ScreenElement* 0x190).  Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
     char pad_0x000[4];                         // +0x000  vtable pointer (ctor :36 stores vftable); screen objects are called through it
     std::string emergencyText;                 // +0x004  embedded std::string (0x18 bytes: buffer +0x04, size +0x14, cap +0x18): ctor clears it (:37-39); update assigns it from the ship console vector's current string (:1709-1711), clears it when that vector is empty (:1668-1675) and builds its UIText label from it (:1712-1716); dtor frees the heap buffer when cap (+0x18) > 0xf (:544-562)
     Scale9Sprite * emergencyBorderSprite;      // +0x01c  emergency border Scale9Sprite: ctor zeroes it (:40); update creates it with Scale9Sprite::create("EmergencyBorder.png") (:1727-1731), retains it and sets its texture params/size/position (:1745-1760); autoreleased/zeroed when the emergency text clears (:1683-1686, :1701-1704) and in the dtor (:377-381)

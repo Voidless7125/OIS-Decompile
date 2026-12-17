@@ -29,7 +29,7 @@ public:
     void syncArticles(CommsData * param_1, int param_2, Vec2 param_3);
     void renderFiles(int param_1);
 
-    // M2 batch 4 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ComputerSystem.c
+    // Member layout recovered from Decompile C/ois.exe/game/ComputerSystem.c
     // (22 definitions, 255 receiver-relative accesses -> 22 distinct offsets 0x00..0x78) and the
     // inlined ComputerSystem constructor in the GameLogic constructor
     // (Decompile C/ois.exe/game/GameLogic.c:55-86): `pGVar1 = operator_new(0x80);` (:55), the
@@ -40,8 +40,8 @@ public:
     // ctor stores itself back at ComputerSystem+0x04 (Screen_PC.c:207) and sets +0x60 = 40
     // (Screen_PC.c:62).
     //
-    // Offsets/types/evidence: .agent/computersystem_offsets.md; every member is asserted in
-    // .agent/check_computersystem_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     int selectedIndex;                         // +0x000  selected list row index, ctor -1; set by selectedArticle/selectedEmail [GameLogic.c:62; ComputerSystem.c:1293,1979]
     Screen_PC * screenPc;                      // +0x004  back-pointer to owning Screen_PC; its +0x18 listState is set to 2/1/3/0 by showDrafts/showEmails/showArticles/doneWithFile [Screen_PC.c:207; ComputerSystem.c:529,558,580,591]
     int viewMode;                              // +0x008  0 = list, 1 = email open, 2 = draft open; renderEmail/renderDraft set, doneWith* clear [ComputerSystem.c:893,1660,535]
@@ -67,4 +67,4 @@ public:
 };
 
 static_assert(sizeof(ComputerSystem) == 0x80,
-              "ComputerSystem layout - see .agent/computersystem_offsets.md");
+              "ComputerSystem layout - see the comments in this header");

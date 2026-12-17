@@ -6,7 +6,7 @@
 
 class UI_Text {
 public:
-// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Text.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_Text.c
 // (4 definitions, 46 receiver-relative accesses -> 13 distinct offsets, 9 own 0x428..0x470) and
 // the factory Screen_Custom.c:2122-2144 / :2164-2193 (`renderText`: `operator_new(0x478)` :2122
 // / :2164, ScreenElement ctor :2130-2132 / :2179-2181, vftable :2134 / :2183, literalText byte
@@ -22,7 +22,7 @@ public:
 // Own layout: literalText bool +0x428, pad, width int +0x42c, height int +0x430, templateText
 // std::string +0x434, unused std::string +0x44c, pad +0x464, value double +0x468, label UIText*
 // +0x470, tail pad +0x474.
-// Evidence: .agent/ui_text_offsets.md; asserts in .agent/check_ui_text_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288); factory Screen_Custom.c:2130-2132 / :2179-2181, dtor UI_Text.c:72-74
     bool literalText;                          // +0x428  1 when the Widget has no text function (Widget+0xac == 0, factory :2121/:2135) so the string is a literal label; 0 when text is computed (factory :2184) and render formats the template through strUsingArgs (:126-152); byte read as this[0x428] only in render
     char pad_0x429[3];                         // +0x429  alignment filler after the bool before the width int at +0x42c

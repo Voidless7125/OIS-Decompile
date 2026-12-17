@@ -3747,7 +3747,7 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, Ship * param_2)
       pcVar8 = "`8n/a";
     }
     else {
-      // PDB: Weapon::getSolutionString returns std::string by value (wt-8 §13)
+      // PDB: Weapon::getSolutionString returns std::string by value
       m3Soln = (this_)->getSolutionString();
       pcVar8 = (char *)m3Soln.c_str();
       // [seh] local_8._0_1_ = 6;

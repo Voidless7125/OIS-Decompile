@@ -31,7 +31,7 @@ UI_ShipHullState::UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, 
   // [vtable] *(undefined ***)this = vftable;
   (*(undefined2 *)&this->field_0x428) = 0;
   local_40 = 0x58bf0b;
-  // M3: hand-lowered _eh_vector_constructor_iterator_ for std::string sectionNames[5]
+  // hand-lowered _eh_vector_constructor_iterator_ for std::string sectionNames[5]
   // (stride 0x18, count 5; Ghidra's ctor/dtor markers `std::basic_string<>::std::string`,
   // `word::~word` are not valid C++ expressions).
   for (int iSec = 0; iSec < 5; iSec++) new (&this->sectionNames[iSec]) std::string();

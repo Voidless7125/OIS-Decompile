@@ -285,7 +285,7 @@ LAB_004a9215:
                                         (iVar6 % (iVar14 - iVar4 >> 2)) * 4);
                     iVar14 = iVar17;
                   } while (*(int *)(pVVar13 + 0xc) < iVar5);
-                  // M3: Quake rsqrt magic-number idiom on float bits (Ghidra typed the
+                  // Quake rsqrt magic-number idiom on float bits (Ghidra typed the
                   // slots as AnimationFrames* / SyntheticObject* because the stack slots
                   // are reused for pointers elsewhere).
                   {

@@ -6,7 +6,7 @@
 
 class Scenario {
 public:
-    // Layout (M2 batch 3, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/Scenario.c (ctor :6-143, checkCompletionStates
     // :279-349, messageScenarioState :358-543), DataLoader::createScenario
     // (DataLoader.c:32766-34128) and createNavMarker; sizeof(Scenario) == 0x404
@@ -125,7 +125,7 @@ public:
     void messageScenarioState();
 };
 
-// sizeof(Scenario) == 0x404 -- see .agent/scenario_offsets.md; every member is
-// asserted in .agent/check_scenario_layout.cpp.
+// sizeof(Scenario) == 0x404 -- see the per-member offset comments; every member is
+// asserted in the static_asserts in this header.
 static_assert(sizeof(Scenario) == 0x404,
-              "Scenario layout - see .agent/scenario_offsets.md");
+              "Scenario layout - see the comments in this header");

@@ -6,7 +6,7 @@
 
 class UI_EngPanel {
 public:
-// M2 batch 4 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_EngPanel.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_EngPanel.c
 // (11 definitions, 126 receiver-relative accesses -> 7 distinct own offsets >= 0x428) and the
 // factory Screen_Custom.c:1152-1169 (`operator_new(0x448)`, ScreenElement ctor, vftable,
 // +0x428 = 0xffffffff, two zeroed vector triples at +0x42c..+0x434 and +0x438..+0x440) plus the
@@ -19,7 +19,7 @@ public:
 // +0x278, dirty byte +0x288, Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
 // Own layout: cached selected slot id (+0x428), std::vector<UIText *> triple (+0x42c..+0x434),
 // std::vector<Sprite *> triple (+0x438..+0x440) and 4 bytes of tail padding.
-// Evidence: .agent/ui_engpanel_offsets.md; asserts in .agent/check_ui_engpanel_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:1155-1158, dtor UI_EngPanel.c:99-101
     int selectedModuleSlot;                    // +0x428  module-slot id last shown as selected: factory initialises it to 0xffffffff (Screen_Custom.c:1159); render copies it from Ship +0x1e4 (:599); specialDataCheckFunction compares it with Ship +0x1e4 and re-invokes the render virtual (+0x294) when they differ (:806-809); mouseUp toggles Ship +0x1e4 between the clicked slot id and -1 (:672-679)
     void * textsBegin;                         // +0x42c  std::vector<UIText *> begin (three plain void* words): zeroed by the factory (Screen_Custom.c:1160); UIText labels (module status text, created :408 and :577) are pushed here (:437-444, :582-591), walked and released by cleanupRender (:117-129) and the deleting dtor (:81-97, block freed :94)

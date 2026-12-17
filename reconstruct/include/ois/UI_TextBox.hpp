@@ -4,7 +4,7 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
-// M2 batch 3 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_TextBox.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_TextBox.c
 // (8 definitions, 104 receiver-relative accesses -> own offsets 0x428..0x448) and the factory
 // Screen_Custom.c:2478-2542 (`operator_new(0x450)`, ScreenElement ctor, UI_TextBox vftable, own
 // fields, Widget +0x160 -> textValue, Widget +0x174 -> maxLength); the deleting dtor frees 0x450
@@ -18,7 +18,7 @@
 //
 // Layout: flag byte, UIText* label, Scale9Sprite* background, noLoseFocus byte, maxLength int,
 // Widget-width-derived int, caretVisible byte + caret timer float, Widget+0x160 std::string*.
-// Evidence: .agent/ui_textbox_offsets.md; asserts in .agent/check_ui_textbox_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
 class UI_TextBox {
 public:
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes); factory Screen_Custom.c:2501-2509, dtor UI_TextBox.c:28-30

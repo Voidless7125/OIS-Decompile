@@ -18,7 +18,7 @@ public:
     RoomObject * getObjectClickedOn(Vec2 param_1);
     std::string * getObjectTooltipText(Vec2 param_1);
 
-    // Layout (M2 batch 2, verified 2026-12-17): recovered from
+    // Layout (verified 2026-12-17): recovered from
     // Decompile C/ois.exe/game/Room.c and DataLoader.c:43623-44585;
     // sizeof 0xb0 (operator_new(0xb0) in DataLoader::createRoom + inlined ctor).
     // Types: float 4, int 4, pointer 4, std::string 0x18 (size +0x10, cap +0x14),
@@ -54,5 +54,5 @@ public:
 // Room is 0xb0 bytes: DataLoader.c:43623 `operator_new(0xb0)` in
 // DataLoader::createRoom followed by the inlined constructor
 // (DataLoader.c:43617-43667).  No vtable (no virtual functions, no ctor/dtor
-// symbols in ois.pdb).  See .agent/room_offsets.md.
+// symbols in ois.pdb).  See the per-member offset comments.
 static_assert(sizeof(Room) == 0xb0, "Room layout: sizeof 0xb0 from DataLoader.c:43623");

@@ -281,7 +281,7 @@ struct bool____cdecl_____Ship__int_std__basic_string_t_ { unsigned char _opaque[
 struct class_std__basic_string_t____cdecl_____Ship__int_ { unsigned char _opaque[16]; };
 }}  // namespace ghidra::lib
 
-// ---- Steamworks CCallback<> vtable placeholder (wt-3 R5) --------------------
+// ---- Steamworks CCallback<> vtable placeholder --------------------
 // Stats.cpp (Decompile C Stats.c:38,45) stores `CCallback<>::vftable` after the
 // lowerer erased the template arguments of CCallback<Stats,UserStatsReceived_t,0x44d> /
 // CCallback<Stats,UserStatsStored_t,0x44e> (PDB ??1?$CCallback@VStats@@UUserStatsReceived_t@@$0A@@@QAE@XZ).

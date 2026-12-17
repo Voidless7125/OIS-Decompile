@@ -6,7 +6,7 @@
 
 class TabletOmega {
 public:
-// M2 batch 4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/TabletOmega.c
+// Member layout recovered from Decompile C/ois.exe/game/TabletOmega.c
 // (10 definitions, 168 receiver-relative accesses -> 19 distinct offsets) and the allocation
 // in GameLogic.c:4661 (`operator_new(0x5c)` immediately before `TabletOmega::TabletOmega(this_01)`).
 //
@@ -21,8 +21,8 @@ public:
 // footer); +0x030 is a vector of tab ids (int), +0x03c a vector of TabletTab*; +0x048, +0x050
 // and +0x054 are 0x3c-byte MetaGameAction-sized allocations that get the CargoManager,
 // TabletInterface and MultiplayerTabletManager vtables respectively.
-// .agent/check_tabletomega_layout.cpp asserts every offset with offsetof/sizeof;
-// .agent/tabletomega_offsets.md has the full map.  Codemod: .agent/codemod.py TabletOmega.
+// The static_asserts in this header check every offset with offsetof/sizeof;
+// the per-member offset comments have the full map.
     char pad_0x000[4];                         // +0x000  vtable pointer stored by the ctor (TabletOmega.c:25); no base class ctor call
     int currentTabIndex;                       // +0x004  selected tab index: ctor 0 (:26, :128); keyPressed 0x1a decrements with wrap (:885-889), 0x1b increments with wrap (:923-926); render/getTab index the id vector with it (:567, :894)
     char frameColorCode;                       // +0x008  low byte (0x33 = '3') of the ctor's undefined2 store 0x2133 (:27); renderTopFrame/renderBottomFrame format it as the first `%c colour macro (:159, :220)

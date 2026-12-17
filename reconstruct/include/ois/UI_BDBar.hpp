@@ -6,7 +6,7 @@
 
 class UI_BDBar {
 public:
-// M2 batch 5 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_BDBar.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_BDBar.c
 // (5 definitions, 186 receiver-relative accesses -> 15 distinct own offsets 0x428..0x450), the ctor
 // UI_BDBar.c:21-97 (ScreenElement::ScreenElement :47, vftable :49, +0x428..+0x430 zeroed :50-52, flag
 // +0x434 = 1 :53, value 4.0f :54, max 1.0f :55, width/height params :56-57, three Color3B colors :58-66,
@@ -21,7 +21,7 @@ public:
 // are inherited ScreenElement fields.
 // Own layout: three white.png Sprite* (background, value fill, track), the value-change byte, the
 // orientation byte, float value/max, int width/height and three Color3B colors.
-// Evidence: .agent/ui_bdbar_offsets.md; asserts in .agent/check_ui_bdbar_layout.cpp.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); ctor UI_BDBar.c:47, dtor :128-130
     Sprite * backgroundSprite;                 // +0x428  full-size background Sprite: ctor zeroes it (:50); render creates it with Sprite::create("white.png") (:204-210), scales it to the bar size (:224-230), sets backgroundColor (+0x448) via vtable +0x25c (:232), anchors it (:233-236) and adds it through virtual +0x108 (:238); released/zeroed by cleanupRender (:144-147) and the dtor (:116-119)
     Sprite * valueSprite;                      // +0x42c  value fill Sprite: ctor zeroes it (:51); render creates it with Sprite::create("white.png") (:298-302), scales it by |value| (+0x438) / maxValue (+0x43c) along the bar axis (:316-356), moves it to the bar edge (:332-333, :355-356), colors it negativeColor (+0x44e) or positiveColor (+0x44b) (:363-376), attaches it through virtual +0x10c (:379) and shows it only when value != 0 (:380); released/zeroed by cleanupRender (:148-151) and the dtor (:120-123)

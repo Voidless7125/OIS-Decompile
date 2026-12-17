@@ -8,7 +8,7 @@ class WeaponState {
 public:
     bool checkState();
 
-    // M2 batch 4 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/WeaponState.c
+    // Member layout recovered from Decompile C/ois.exe/game/WeaponState.c
     // (1 definition, checkState, 59 receiver-relative accesses -> 18 distinct offsets 0x04..0x78)
     // and the inlined WeaponState constructor inside NetworkServer::startSyncingWeapon
     // (Decompile C/ois.exe/game/NetworkServer.c:2522-2597): `pAVar2 = operator_new(0x7c);`
@@ -24,8 +24,8 @@ public:
     // +0x78 <- +0x420 powerPercentage; +0x24/+0x28 are the weapon position Vec2 (packed as a
     // Vec2 in NetworkServer.c:4856-4859).
     //
-    // Offsets/types/evidence: .agent/weaponstate_offsets.md; every member is asserted in
-    // .agent/check_weaponstate_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     Ship * ship;                               // +0x000  owning Ship* (copied from ShipSyncNode+0x18 in the inlined ctor) [NetworkServer.c:2541]
     Weapon * weapon;                           // +0x004  synced Weapon*; checkState reads its state fields +0x390..+0x420 and WeaponClass +0x254 [NetworkServer.c:2539; WeaponState.c:22]
     int slotIndex;                             // +0x008  weapon slot index passed to startSyncingWeapon, packed in the weapon update packet [NetworkServer.c:2540,4857]
@@ -48,4 +48,4 @@ public:
 };
 
 static_assert(sizeof(WeaponState) == 0x7c,
-              "WeaponState layout - see .agent/weaponstate_offsets.md");
+              "WeaponState layout - see the comments in this header");

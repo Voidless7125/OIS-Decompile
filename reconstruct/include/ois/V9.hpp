@@ -14,7 +14,7 @@ public:
 };
 
 // ---------------------------------------------------------------------------
-// Layout (M2 batch 2, wt-4): V9 has NO instance data members.
+// Layout: V9 has NO instance data members.
 //
 // Decompile C/ois.exe/game/V9.c (1,561 lines) defines 5 static `__cdecl`
 // functions that load the V9 save-game section (loadFogOfWarState, loadEmails,
@@ -27,7 +27,7 @@ public:
 // part of the instance layout, so sizeof(V9) == 1 (same family as V7/V8).
 //
 // The offsets in V9.cpp are fields of other recovered classes reached through
-// typed locals (rewritten in this pass, see .agent/v9_offsets.md):
+// typed locals (rewritten in this pass, see the per-member offset comments):
 //   * loadShips: `Ship *pSVar4` from GameLogic::generateShip() (V9.c:1224) and
 //     its `Ship *this_00` alias (:1305), plus the global
 //     `ShipData::currentlyBoardedShip` -> 20 Ship fields 0x20..0x378 (all inside
@@ -43,4 +43,4 @@ public:
 // EmailInstance/Email/ConsoleDamage/FlagManager/EmailManager/TradeLocation/
 // Contract blocks also stay raw.
 static_assert(sizeof(V9) == 1,
-              "V9 is stateless - see .agent/v9_offsets.md");
+              "V9 is stateless - see the comments in this header");

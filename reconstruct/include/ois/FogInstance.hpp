@@ -11,7 +11,7 @@ public:
     bool removeFogInRadius(int param_1, int param_2, Vec2 param_3, float param_4);
     bool fogObscuresPoint(Vec2 param_1);
 
-    // M2 batch 6 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/FogInstance.c
+    // Member layout recovered from Decompile C/ois.exe/game/FogInstance.c
     // and the allocators in V9.c:57-66 and Ship.c:946-954 / :984-992:
     //   pvVar5 = operator_new(0x300); memset(pvVar5,0,0x300);
     //   _eh_vector_constructor_iterator_(pvVar5,0xc,0x40,std::vector<>::vector<>,...)
@@ -22,9 +22,9 @@ public:
     //
     // No vtable, no ctor/dtor in the dump.  The 64 vectors are kept as one raw byte array
     // (the placeholder vector type cannot be spelled); .cpp indexes fogChunks.
-    // Scan table: .agent/foginstance_offsets.md.
+    // Scan table: the per-member offset comments.
     char fogChunks[0x300];                     // +0x000  64 x 0xc-byte std::vector<FogEntry*> chunks (8x8 grid; each fog entry 0x14 bytes)  [V9.c:57-66; Ship.c:946-954, :984-992; FogInstance.c:50-65, :166-250]
 };
 
 static_assert(sizeof(FogInstance) == 0x300,
-              "FogInstance layout - see .agent/foginstance_layout.py");
+              "FogInstance layout - see the comments in this header");

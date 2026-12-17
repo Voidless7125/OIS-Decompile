@@ -6,7 +6,7 @@
 
 class UI_AdShell {
 public:
-// M2 batch 4 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/UI_AdShell.c
+// Member layout recovered from Decompile C/ois.exe/game/UI_AdShell.c
 // (4 definitions, 103 receiver-relative accesses -> 12 distinct offsets, 8 own >= 0x428) and
 // the vector deleting destructor `operator_delete(this,(nothrow_t *)0x448)` (:64).
 //
@@ -20,7 +20,7 @@ public:
 //
 // Own fields: currentAdId +0x428, stateTimer float +0x42c, state (0..3) +0x430, int* currentAd
 // record +0x434, a never-pushed node-pointer vector +0x438/+0x43c/+0x440 and adSprite +0x444.
-// .agent/check_ui_adshell_layout.cpp asserts every offset; .agent/ui_adshell_offsets.md has
+// The static_asserts in this header check every offset; the per-member offset comments have
 // the map.
     char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290); dtor resets ScreenElement::vftable and destroys Widget/Node (UI_AdShell.c:60-62)
     int currentAdId;                           // +0x428  int; current ad id: compared against the id (first dword) of each ad record from the g_gameData+0x90 vector and updated to the chosen record's id [UI_AdShell.c:158]

@@ -12,7 +12,7 @@ public:
     bool readyToSpawn();
     ShipInstance() {}
 
-    // M2 batch 5 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/ShipInstance.c
+    // Member layout recovered from Decompile C/ois.exe/game/ShipInstance.c
     // (2 definitions, 94 receiver-relative-access offsets; ShipInstance.c:20-126 is the whole
     // ctor) plus DataLoader.c:34719-35800 (scenario ship data keys) and GameLogic.c:3618,3520.
     //
@@ -34,8 +34,8 @@ public:
     // (placeholder structs in ois_fwd.hpp are 1 byte), std::map is not modelled as
     // std::map (MSVC 8-byte {head,size} pair -> void* + int), vectors are 3 void* fields.
     //
-    // Offsets/types/evidence: .agent/shipinstance_offsets.md; every member is asserted in
-    // .agent/check_shipinstance_layout.cpp (offsetof + sizeof).
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
     bool active;                               // +0x000  byte flag: ctor 0; DataLoader sets 1 for scenario ships; GameLogic checks `*shipInstance != 0` before readyToSpawn
     char pad_0x001[3];                         // +0x001  alignment filler
     std::string name;                          // +0x004  std::string ship name: data key "name"  [DataLoader.c:34746-34749]
@@ -118,4 +118,4 @@ public:
 };
 
 static_assert(sizeof(ShipInstance) == 0x298,
-              "ShipInstance layout - see .agent/shipinstance_offsets.md");
+              "ShipInstance layout - see the comments in this header");
