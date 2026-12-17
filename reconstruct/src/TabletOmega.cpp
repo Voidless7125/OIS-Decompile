@@ -864,7 +864,7 @@ bool TabletOmega::keyPressed(KeyCode param_1)
 
 {
   TabletOmega *pTVar1;
-  Ship SVar2;
+  byte SVar2;  // [retype] was Ship: byte flag Ship::field_0xd0 (Ship.hpp +0x0d0, [Ship.c:147])
   SoundEngine *pSVar3;
   TabletTab *pTVar4;
   NetworkData *this_00;
@@ -894,7 +894,7 @@ bool TabletOmega::keyPressed(KeyCode param_1)
       if (ShipData::currentlyBoardedShip != pSVar5) {
         return true;
       }
-      SVar2 = pSVar5[0xd0];
+      SVar2 = (byte)pSVar5->field_0xd0;
       if (((byte *)g_gameLogic)[0x71] == (byte)0x0) {
         if (SVar2 != (byte)0x0) {
           ShipInterface::doTurnOffShip(pSVar5,0,0,0);
