@@ -89,10 +89,14 @@ public:
     bool currentCommodityPurchaseValid(TextEngine * param_1);
     bool currentBlackMarketPurchaseValid(TextEngine * param_1);
     bool currentComponentPurchaseValid(TextEngine * param_1);
-    bool currentPurchaseValid(Shop param_1, TextEngine * param_2);
+    // PDB: ?currentPurchaseValid@TradeEngine@@QAE_NW4Shop@EShop@@PAVTextEngine@@@Z
+    //    = bool __thiscall currentPurchaseValid(enum EShop::Shop, TextEngine*); int like performTrade/maxCanAffordForCurrentTrade
+    bool currentPurchaseValid(int param_1, TextEngine * param_2);
     bool currentCommoditySaleValid(TextEngine * param_1);
     bool currentBlackMarketSaleValid(TextEngine * param_1);
-    bool currentSaleValid(Shop param_1, TextEngine * param_2);
+    // PDB: ?currentSaleValid@TradeEngine@@QAE_NW4Shop@EShop@@PAVTextEngine@@@Z
+    //    = bool __thiscall currentSaleValid(enum EShop::Shop, TextEngine*)
+    bool currentSaleValid(int param_1, TextEngine * param_2);
     int maxCanAffordForCurrentTrade(int param_1);   // M3 pilot: EShop::Shop enum (PDB QAEHW4Shop@EShop@@@Z), 4-byte value not the Shop class
     int maxForCurrentTrade(Shop param_1);
     void selectRightSide(Shop param_1);

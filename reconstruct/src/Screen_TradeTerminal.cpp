@@ -1284,7 +1284,7 @@ void Screen_TradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_p
       pTVar15 = this->textEngine;
       *(int *)&SVar14 = 0;
       pTVar6 = ghidra::any_singleton();
-      bVar2 = (pTVar6)->currentPurchaseValid(SVar14, pTVar15);
+      bVar2 = (pTVar6)->currentPurchaseValid(0, pTVar15);
       pGVar12 = g_gameData;
       if (bVar2) {
         local_3c = 0;
@@ -1711,7 +1711,7 @@ void Screen_TradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string> hg_
           pTVar10 = this->textEngine;
           *(int *)&SVar9 = 0;
           pTVar6 = ghidra::any_singleton();
-          bVar3 = (pTVar6)->currentSaleValid(SVar9, pTVar10);
+          bVar3 = (pTVar6)->currentSaleValid(0, pTVar10);
           if (bVar3) {
             this->transactionGood = *(undefined4 *)pGVar4;
             this->transactionAmount = iVar5;

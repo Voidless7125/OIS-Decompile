@@ -3821,8 +3821,9 @@ bool TradeEngine::currentComponentPurchaseValid(TextEngine * param_1)
 }
 
 
-// Ghidra: bool __thiscall TradeEngine::currentPurchaseValid(TradeEngine *this,Shop param_1,TextEngine *param_2)
-bool TradeEngine::currentPurchaseValid(Shop param_1, TextEngine * param_2)
+// PDB: ?currentPurchaseValid@TradeEngine@@QAE_NW4Shop@EShop@@PAVTextEngine@@@Z
+//    = bool __thiscall TradeEngine::currentPurchaseValid(enum EShop::Shop, TextEngine *)
+bool TradeEngine::currentPurchaseValid(int param_1, TextEngine * param_2)
 
 {
   bool bVar1;
@@ -4310,8 +4311,9 @@ LAB_0048b80e:
 }
 
 
-// Ghidra: bool __thiscall TradeEngine::currentSaleValid(TradeEngine *this,Shop param_1,TextEngine *param_2)
-bool TradeEngine::currentSaleValid(Shop param_1, TextEngine * param_2)
+// PDB: ?currentSaleValid@TradeEngine@@QAE_NW4Shop@EShop@@PAVTextEngine@@@Z
+//    = bool __thiscall TradeEngine::currentSaleValid(enum EShop::Shop, TextEngine *)
+bool TradeEngine::currentSaleValid(int param_1, TextEngine * param_2)
 
 {
   int iVar1;
