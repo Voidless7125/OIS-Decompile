@@ -505,7 +505,7 @@ void ConversationManager::addConversationOptionAction(std::string hg_pdb_p0, int
             // [seh] local_8._0_1_ = 2;
             local_14 = pMVar6;
             ghidra::str::ctor(abStack_40,(std::string *)&stack0x0000002c);
-            local_14 = (MetaGameAction *)new ((void *)(pMVar6)) MetaGameAction(in_stack_00000028);
+            local_14 = (MetaGameAction *)new ((void *)(pMVar6)) MetaGameAction(in_stack_00000028, abStack_40[0]);
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
             ppMVar1 = *(MetaGameAction ***)((char *)pCVar5 + 0x5c);
             if (*(MetaGameAction ***)((char *)pCVar5 + 0x60) == ppMVar1) {
@@ -617,7 +617,7 @@ void ConversationManager::addConversationElementAction(std::string hg_pdb_p0, in
             // [seh] local_8._0_1_ = 2;
             local_18 = pMVar4;
             ghidra::str::ctor(abStack_44,(std::string *)&stack0x00000028);
-            local_18 = (MetaGameAction *)new ((void *)(pMVar4)) MetaGameAction(in_stack_00000024);
+            local_18 = (MetaGameAction *)new ((void *)(pMVar4)) MetaGameAction(in_stack_00000024, abStack_44[0]);
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
             ppMVar1 = *(MetaGameAction ***)((char *)local_14 + 0x58);
             if (*(MetaGameAction ***)((char *)local_14 + 0x5c) == ppMVar1) {
