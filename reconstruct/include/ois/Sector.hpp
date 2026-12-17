@@ -6,6 +6,61 @@
 
 class Sector {
 public:
+    // Layout: recovered from Decompile C/ois.exe/game/Sector.c and
+    // DataLoader::createSector (inlined ctor, operator_new(0x140) at
+    // DataLoader.c:1673; fields parsed from "name"/"abbrev"/"look"/"colour"/
+    // "locationx"/"locationy"/"sectorid"/"sectorkind"/"faction" entries).
+    // sizeof(Sector) == 0x140.  Vectors are stored as the 12-byte
+    // begin/end/cap triple at the offsets seen in the dump.
+    int sectorID;                              // +0x000  "sectorid" -> atoi stored at +0x00; also read/written as object ID [DataLoader.c:1865]
+    std::string shortName;                     // +0x004  "shortname" string [DataLoader.c:1949]
+    std::string name;                          // +0x01c  "name" string; used in bounty debug print [DataLoader.c:1740]
+    std::string abbrev;                        // +0x034  "abbrev" string [DataLoader.c:1772]
+    char pad_0x4c[8];                          // +0x04c  uninitialized gap 0x4c..0x53: inlined ctor writes neither string nor field here
+    std::string look;                          // +0x054  "look" string [DataLoader.c:1980]
+    undefined1 colour;                         // +0x06c  first char of the "colour" entry [DataLoader.c:1892]
+    char pad_0x6d[3];                          // +0x06d  alignment filler to 0x70
+    undefined4 field_0x70;                     // +0x070  zeroed by ctor; overwritten from parsed vector entry [DataLoader.c:1720]
+    undefined4 field_0x74;                     // +0x074  second dword of the undefined8 store at +0x70 [DataLoader.c:2404]
+    undefined4 field_0x78;                     // +0x078  zeroed by ctor; overwritten from parsed entry [DataLoader.c:2405]
+    int locationX;                             // +0x07c  "locationx" -> atoi [DataLoader.c:1811]
+    int locationY;                             // +0x080  "locationy" -> atoi [DataLoader.c:1838]
+    void * stellarObjectsBegin;                // +0x084  std::vector<StellarObject*> begin; iterated by getStellarObjectNear/getAngleToNearestStar/getSolarRadiationAt [Sector.c:271]
+    void * stellarObjectsEnd;                  // +0x088  std::vector<StellarObject*> end (+0x84 vector) [Sector.c:268]
+    void * stellarObjectsCap;                  // +0x08c  std::vector<StellarObject*> capacity [Sector.c:268]
+    void * stellarObjectsOfTypeBegin;          // +0x090  std::vector<StellarObject*> begin, subset added for type 0/1/2 [Sector.c:286]
+    void * stellarObjectsOfTypeEnd;            // +0x094  std::vector<StellarObject*> end (+0x90 vector) [Sector.c:279]
+    void * stellarObjectsOfTypeCap;            // +0x098  std::vector<StellarObject*> capacity (+0x90 vector) [Sector.c:280]
+    void * syntheticObjectsBegin;              // +0x09c  std::vector<SyntheticObject*> begin; getSyntheticObjectWithID/removeSyntheticObject [Sector.c:126]
+    void * syntheticObjectsEnd;                // +0x0a0  std::vector<SyntheticObject*> end (+0x9c vector) [Sector.c:126]
+    void * syntheticObjectsCap;                // +0x0a4  std::vector<SyntheticObject*> capacity [Sector.c:169]
+    void * navPointsBegin;                     // +0x0a8  std::vector<NavPoint*> begin; getNavPointNear/getNavPoint/getRandomNavPoint [Sector.c:1381]
+    void * navPointsEnd;                       // +0x0ac  std::vector<NavPoint*> end (+0xa8 vector) [Sector.c:1382]
+    void * navPointsCap;                       // +0x0b0  std::vector<NavPoint*> capacity [DataLoader.c:1704]
+    char pad_0xb4[24];                         // +0x0b4  zeroed by ctor at 0xb4/0xb8/0xbc/0xc0/0xc4/0xc8; no faithful access in dump
+    void * shipsBegin;                         // +0x0cc  std::vector<Ship*> begin; getShip/getShipClosestTo/removeShip/removeAllWeapons [Sector.c:220]
+    void * shipsEnd;                           // +0x0d0  std::vector<Ship*> end (+0xcc vector) [Sector.c:222]
+    void * shipsCap;                           // +0x0d4  std::vector<Ship*> capacity [DataLoader.c:1713]
+    char pad_0xd8[12];                         // +0x0d8  zeroed by ctor at 0xd8/0xdc/0xe0; no faithful access in dump
+    void * factionsBegin;                      // +0x0e4  std::vector<std::string> begin (faction IDs); getMainFaction uses first element [Sector.c:23]
+    void * factionsEnd;                        // +0x0e8  std::vector<std::string> end; advanced by 0x18 [Sector.c:23]
+    void * factionsCap;                        // +0x0ec  std::vector<std::string> capacity [DataLoader.c:2122]
+    std::string field_0xf0;                    // +0x0f0  std::string zeroed by ctor (byte +0xf0, size +0x100, cap +0x104) [DataLoader.c:1720]
+    char pad_0x108[4];                         // +0x108  4-byte gap between string at 0xf0 and vector at 0x10c; not written by ctor
+    undefined4 field_0x10c;                    // +0x10c  zeroed by ctor; vector-like triple 0x10c/0x110/0x114 [DataLoader.c:1723]
+    undefined4 field_0x110;                    // +0x110  zeroed by ctor (second word of triple at 0x10c) [DataLoader.c:1724]
+    undefined4 field_0x114;                    // +0x114  zeroed by ctor (third word of triple at 0x10c) [DataLoader.c:1725]
+    int sectorKind;                            // +0x118  "sectorkind" parsed value (1 or 2, or 0 if absent) [DataLoader.c:2056]
+    void * bountiesBegin;                      // +0x11c  std::vector<Bounty*> begin; clearBounties/setNewBounties [Sector.c:995]
+    void * bountiesEnd;                        // +0x120  std::vector<Bounty*> end (+0x11c vector) [Sector.c:996]
+    void * bountiesCap;                        // +0x124  std::vector<Bounty*> capacity [Sector.c:1323]
+    void * bountyClassesBegin;                 // +0x128  std::vector<BountyClass*> begin; setNewBounties iterates eligible classes [Sector.c:1111]
+    void * bountyClassesEnd;                   // +0x12c  std::vector<BountyClass*> end (+0x128 vector) [Sector.c:1112]
+    void * bountyClassesCap;                   // +0x130  std::vector<BountyClass*> capacity [DataLoader.c:1730]
+    void * zonesBegin;                         // +0x134  std::vector<Zone*> begin; getZone/getNavPointNearZoneSet [Sector.c:64]
+    void * zonesEnd;                           // +0x138  std::vector<Zone*> end (+0x134 vector) [Sector.c:66]
+    void * zonesCap;                           // +0x13c  std::vector<Zone*> capacity [DataLoader.c:1734]
+
     Faction * getMainFaction();
     Zone * getZone(Vec2 param_1, bool param_2);
     SyntheticObject * getSyntheticObjectWithID(int param_1);
@@ -34,3 +89,6 @@ public:
     void repopulateTradeLocations();
     static int s_zoneID;  // data symbol used as Sector::s_zoneID
 };
+
+static_assert(sizeof(Sector) == 0x140,
+              "Sector layout - see .agent/sector_offsets.md");
