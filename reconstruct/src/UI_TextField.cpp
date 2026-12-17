@@ -320,7 +320,7 @@ void UI_TextField::render()
   // [seh] local_8._1_3_ = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff68,(std::string *)local_44)
   ;
-  UIText::generateLines(*(std::vector<std::string> *)(&local_64), *(std::string *)(&stack0xffffff68), 0);
+  UIText::generateLines(*(std::vector<std::string> *)(&local_64), *(std::string *)(&stack0xffffff68), *(int *)((char *)this + 0x438) - 2);
   if ((((char *)this)[0x428] != (byte)0x0) && (((char *)this)[0x429] != (byte)0x0)) {
     iVar2 = (local_60 - local_64) / 0x18 - *(int *)((char *)this + 0x488);
     if (iVar2 < 0) {
@@ -783,7 +783,7 @@ void UI_TextField::resetButtonsValid()
   local_34 = 0;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_70,(std::string *)local_2c);
-  UIText::generateLines(*(std::vector<std::string> *)(&local_3c), *(std::string *)(abStack_70), 0);
+  UIText::generateLines(*(std::vector<std::string> *)(&local_3c), *(std::string *)(abStack_70), *(int *)((char *)this + 0x438) - 2);
   uVar5 = (local_38 - local_3c) / 0x18;
   *(uint *)((char *)this + 0x484) = uVar5;
   uVar2 = (int)(*(int *)((char *)this + 0x2a4) + -2 + (*(int *)((char *)this + 0x2a4) + -2 >> 0x1f & 7U)) >> 3;

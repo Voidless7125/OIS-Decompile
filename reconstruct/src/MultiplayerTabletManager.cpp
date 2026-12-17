@@ -123,7 +123,7 @@ LAB_0043afdc:
   // [seh] local_8._1_3_ = 0;
   ghidra::str::ctor
             ((std::string *)&uStack_9c,(std::string *)(*(int *)(g_gameData + 0xcc) + 0x48));
-  UIText::generateLines(*(std::vector<std::string> *)(&local_70), *(std::string *)(&uStack_9c), 0);
+  UIText::generateLines(*(std::vector<std::string> *)(&local_70), *(std::string *)(&uStack_9c), 0xb4);
   local_60 = 0;
   local_64 = (local_6c - (int)local_70) / 0x18;
   pcVar10 = local_70;
