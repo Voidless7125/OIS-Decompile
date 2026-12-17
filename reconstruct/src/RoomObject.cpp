@@ -77,11 +77,9 @@ RoomObject::RoomObject()
   this->field_0xfe = (byte)0x0;
   this->character = 0;
   this->field_0xf4 = (float)(iVar1 % 10 + 7);
-  _eh_vector_constructor_iterator_
-            (((char *)&this->animationNames[0]),0x18,10,std::basic_string<>::std::string,word::~word);
+  for (int i = 0; i < 10; ++i) new (&this->animationNames[i]) std::string();
   // [seh] local_8 = 8;
-  _eh_vector_constructor_iterator_
-            (((char *)&this->meshNames[0]),0x18,10,std::basic_string<>::std::string,word::~word);
+  for (int i = 0; i < 10; ++i) new (&this->meshNames[i]) std::string();
   // [seh] local_8 = 9;
   this->field_0x2e4 = 1.0f;
   this->field_0x2e8 = 1.0f;
@@ -404,7 +402,7 @@ LAB_0053a430:
           pbVar12 = *(std::string **)this_00;
         }
         *pbVar12 = (std::string)0x0;
-        pcVar7 = (&PTR_s_standing_005e1e60)[this->animationState];
+        pcVar7 = ((char **)&PTR_s_standing_005e1e60)[this->animationState];
         pcVar16 = pcVar7;
         do {
           cVar1 = *pcVar16;
@@ -534,11 +532,13 @@ void RoomObject::updateRotationForCamera()
   uint uVar2;
   undefined8 *puVar3;
   Vec3 *pVVar4;
-  undefined4 uVar5;
-  Vec3 local_4c [12];
-  Vec3 local_40 [12];
-  Vec3 local_34 [16];
-  Vec3 local_24 [20];
+  Vec3 uVar5;
+  Vec3 opTemp3;
+  Vec3 opTemp585;
+  Vec3 local_4c;
+  Vec3 local_40;
+  Vec3 local_34;
+  Vec3 local_24;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -558,13 +558,13 @@ void RoomObject::updateRotationForCamera()
       (*(undefined4 *)((char *)&this->field_0x41c + 0x8)) = *(undefined4 *)(iVar1 + 0x7c);
     }
     else {
-      new (local_24) cocos2d::Vec3();
+      new (&local_24) cocos2d::Vec3();
       // [seh] local_8 = 0;
-      puVar3 = (undefined8 *)
-               ((Vec3 *)((*(int *)&this->room) + 0x74))->operator-(local_34);
+      opTemp3 = ((Vec3 *)((*(int *)&this->room) + 0x74))->operator-(local_34);
+      puVar3 = (undefined8 *)&opTemp3;
       (*(undefined8 *)&this->field_0x41c) = *puVar3;
-      (*(undefined4 *)((char *)&this->field_0x41c + 0x8)) = *(undefined4 *)(puVar3 + 1);
-      (local_34)->~Vec3();
+      (*(undefined4 *)((char *)&this->field_0x41c + 0x8)) = *(undefined4 *)((char *)puVar3 + 8);
+      local_34.~Vec3();
       debugPrint("DETAIL","relative object pos = %f, %f, %f",(double)(*(float *)&this->field_0x41c),
                  (double)(*(float *)((char *)&this->field_0x41c + 0x4)),(double)(*(float *)((char *)&this->field_0x41c + 0x8)),uVar2);
       // [seh] local_8 = 0xffffffff;
@@ -575,23 +575,24 @@ void RoomObject::updateRotationForCamera()
     if (this->isOpen == (byte)0x0) {
       (&this->moveTarget)->operator+(local_34);
       // [seh] local_8 = 4;
-      (local_34)->operator*((float)local_24);
-      (local_34)->~Vec3();
+      local_34.operator*((float)(int)&local_24);
+      local_34.~Vec3();
       // [seh] local_8 = 5;
       (**(code **)(*(*(int **)&this->meshSprite) + 0x78))();
-      pVVar4 = local_24;
+      pVVar4 = &local_24;
     }
     else {
-      pVVar4 = (Vec3 *)(&this->moveTarget)->operator+(local_40);
+      opTemp585 = (&this->moveTarget)->operator+(local_40);
+      pVVar4 = &opTemp585;
       // [seh] local_8 = 1;
       (pVVar4)->operator+(local_24);
       // [seh] local_8._0_1_ = 2;
-      (local_24)->operator*((float)local_34);
-      (local_24)->~Vec3();
+      local_24.operator*((float)(int)&local_34);
+      local_24.~Vec3();
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
       (**(code **)(*(*(int **)&this->meshSprite) + 0x78))();
-      (local_34)->~Vec3();
-      pVVar4 = local_40;
+      local_34.~Vec3();
+      pVVar4 = &local_40;
     }
     // [seh] local_8 = 0xffffffff;
     (pVVar4)->~Vec3();
@@ -603,7 +604,7 @@ void RoomObject::updateRotationForCamera()
     uVar5 = (&this->spotLightDirection)->operator+(local_4c);
     // [seh] local_8 = 6;
     (**(code **)(*(*(int **)&this->meshSprite) + 0xc4))(uVar5);
-    (local_4c)->~Vec3();
+    local_4c.~Vec3();
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -649,6 +650,9 @@ void RoomObject::render(Node * param_1)
   nothrow_t *pnVar24;
   Color3B *pCVar25;
   code *pcVar26;
+  Vec3 opTemp1020;
+  Vec3 opTemp1034;
+  Vec3 opTemp1303;
   int iVar27;
   int iVar28;
   uint unaff_EDI;
@@ -657,26 +661,26 @@ void RoomObject::render(Node * param_1)
   float fVar29;
   float fVar30;
   float fVar31;
-  Vec3 local_d0 [16];
-  Vec3 local_c0 [8];
+  Vec3 local_d0;
+  Vec3 local_c0;
   float local_b8;
   Node *local_b4;
-  undefined4 local_b0;
+  Sprite3D *local_b0;
   byte local_aa;  // Ghidra's 1-byte RoomObject placeholder, used as a byte flag
   char local_a9;
   void *local_a8 [5];
   uint local_94;
   void *local_90 [3];
-  Vec3 local_84 [4];
+  Vec3 local_84;
   undefined4 local_80;
   uint local_7c;
   void *local_78;
-  Vec3 local_70 [4];
+  Vec3 local_70;
   undefined1 local_6c [4];
   undefined4 local_68;
   uint local_64;
   void *local_60 [2];
-  Vec3 local_58 [4];
+  Vec3 local_58;
   std::string *local_54;
   undefined4 local_50;
   uint local_4c;
@@ -744,8 +748,8 @@ void RoomObject::render(Node * param_1)
     uVar17 = ghidra::lib::_Traits_find___x28_x29((char *)0x0,0x6226d8,4,pcVar7,unaff_EDI);
     if (uVar17 == 0xffffffff) {
       local_a9 = '\x01';
-      local_b0 = (undefined4)((Sprite3D *)&this->meshNames[this->meshIndex]);
-      local_64 = *(uint *)(local_b0 + 0x14);
+      local_b0 = (Sprite3D *)(void *)&this->meshNames[this->meshIndex];
+      local_64 = *(uint *)((char *)local_b0 + 0x14);
       bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
       if (bVar6) {
         ghidra::str::ctor((std::string *)&stack0xffffff08,pbVar1);
@@ -753,7 +757,7 @@ void RoomObject::render(Node * param_1)
         local_14._0_1_ = 6;
         pbVar18 = (std::string *)strUsingArgs((char *)local_48);
         local_14._0_1_ = 7;
-        pSVar14 = cocos2d::Sprite3D::create(pbVar18);
+        pSVar14 = cocos2d::Sprite3D::create(*pbVar18);
         this->meshSprite = pSVar14;
         local_14._0_1_ = 6;
         goto LAB_0053b33e;
@@ -768,7 +772,7 @@ void RoomObject::render(Node * param_1)
       local_14._0_1_ = 9;
       pbVar21 = (std::string *)strUsingArgs((char *)local_48);
       local_14._0_1_ = 10;
-      pSVar14 = cocos2d::Sprite3D::create(pbVar21,pbVar18);
+      pSVar14 = cocos2d::Sprite3D::create(*pbVar21,*pbVar18);
       local_14._0_1_ = 9;
       this->meshSprite = pSVar14;
       if (0xf < local_34) {
@@ -830,7 +834,7 @@ void RoomObject::render(Node * param_1)
         ghidra::str::assign
                   ((std::string *)local_48,pcVar7,(int)pcVar22 - (int)(pcVar7 + 1));
         local_14._0_1_ = 2;
-        pSVar14 = cocos2d::Sprite3D::create((std::string *)local_48);
+        pSVar14 = cocos2d::Sprite3D::create(*(std::string *)local_48);
         this->meshSprite = pSVar14;
         local_14._0_1_ = 1;
 LAB_0053b33e:
@@ -880,7 +884,7 @@ LAB_0053b33e:
         local_14._0_1_ = 4;
         pbVar18 = (std::string *)strUsingArgs((char *)local_60);
         local_14._0_1_ = 5;
-        pSVar14 = cocos2d::Sprite3D::create((std::string *)local_48,pbVar18);
+        pSVar14 = cocos2d::Sprite3D::create(*(std::string *)local_48,*pbVar18);
         local_14._0_1_ = 4;
         this->meshSprite = pSVar14;
         if (0xf < local_4c) {
@@ -941,18 +945,18 @@ LAB_0053b700:
       iVar27 = (**(code **)(*(*(int **)&this->meshSprite) + 0x124))();
       if (0 < iVar27) {
         do {
-          local_b0 = (undefined4)((Sprite3D *)(**(code **)(*(*(int **)&this->meshSprite) + 0x120))());
+          local_b0 = (Sprite3D *)(**(code **)(*(*(int **)&this->meshSprite) + 0x120))();
           if (((iVar28 < 0) || (*(int *)((int)local_b0 + 4) - *(int *)local_b0 >> 2 <= iVar28)) &&
              (bVar6 = cc_assert_script_compatible("index out of range in getObjectAtIndex()"),
              !bVar6)) {
             cocos2d::log("Assert failed: %s");
           }
-          local_b0 = (undefined4)(*(Sprite3D **)(*(int *)local_b0 + iVar28 * 4));
-          lVar15 = cocos2d::Sprite3D::getMeshCount(local_b0);
+          local_b0 = *(Sprite3D **)(*(int *)local_b0 + iVar28 * 4);
+          lVar15 = local_b0->getMeshCount();
           if (lVar15 != 0) {
             pbVar18 = (std::string *)strUsingArgs((char *)local_a8);
             local_14 = 0xc;
-            cocos2d::Sprite3D::setTexture(local_b0,pbVar18);
+            local_b0->setTexture(*pbVar18);
             local_14._0_1_ = 0xff;
             local_14._1_3_ = 0xffffff;
             if (0xf < local_94) {
@@ -966,7 +970,7 @@ LAB_0053b700:
               operator_delete(pvVar23,pnVar24);
             }
             local_aa = this->field_0x440;
-            pMVar16 = cocos2d::Sprite3D::getMesh(local_b0);
+            pMVar16 = local_b0->getMesh();
             pTVar19 = (pMVar16)->getTexture();
             local_3c = 0x2600;
             local_40 = 0x2600;
@@ -978,7 +982,7 @@ LAB_0053b700:
               local_38 = 0x2901;
               local_34 = 0x2901;
             }
-            (pTVar19)->setTexParameters((_TexParams *)&local_40);
+            (pTVar19)->setTexParameters((cocos2d::Texture2D::TexParams *)&local_40);
           }
           iVar28 = iVar28 + 1;
           iVar27 = (**(code **)(*(*(int **)&this->meshSprite) + 0x124))();
@@ -1003,27 +1007,28 @@ LAB_0053b700:
           local_38 = 0x2901;
           local_34 = 0x2901;
         }
-        (pTVar19)->setTexParameters((_TexParams *)&local_40);
+        (pTVar19)->setTexParameters((cocos2d::Texture2D::TexParams *)&local_40);
       }
     }
     (**(code **)(*(*(int **)&this->meshSprite) + 0xb4))();
     if (this->isOpen == (byte)0x0) {
       (&this->moveTarget)->operator+(local_58);
       local_14 = 0x10;
-      (local_58)->operator*((float)local_6c);
+      local_58.operator*((float)(int)local_6c);
       pcVar26 = (code *)(~Vec3_exref);
-      (local_58)->~Vec3();
+      local_58.~Vec3();
       local_14 = 0x11;
       (**(code **)(*(*(int **)&this->meshSprite) + 0x78))();
     }
     else {
-      pVVar11 = (Vec3 *)(&this->moveTarget)->operator+(*(Vec3 *)&local_3c);
+      opTemp1020 = (&this->moveTarget)->operator+(*(Vec3 *)&local_3c);
+      pVVar11 = &opTemp1020;
       local_14 = 0xd;
       (pVVar11)->operator+(local_70);
       local_14._0_1_ = 0xe;
-      (local_70)->operator*((float)&local_54);
+      local_70.operator*((float)(int)&local_54);
       pcVar26 = (code *)(~Vec3_exref);
-      (local_70)->~Vec3();
+      local_70.~Vec3();
       local_14 = CONCAT31(local_14._1_3_,0xf);
       (**(code **)(*(*(int **)&this->meshSprite) + 0x78))();
       ((Vec3 *)&local_54)->~Vec3();
@@ -1031,7 +1036,8 @@ LAB_0053b700:
     local_14 = 0xffffffff;
     (*pcVar26)();
     if (this->field_0x318 == (byte)0x0) {
-      pRVar8 = (RoomObject *)(&this->spotLightDirection)->operator+(*(Vec3 *)&local_3c);
+      opTemp1034 = (&this->spotLightDirection)->operator+(*(Vec3 *)&local_3c);
+      pRVar8 = (RoomObject *)&opTemp1034;
       local_14 = 0x12;
       (**(code **)(*(*(int **)&this->meshSprite) + 0xc4))();
       local_14 = 0xffffffff;
@@ -1041,7 +1047,7 @@ LAB_0053b700:
       pRVar8 = (RoomObject *)(void *)&this->rotation;  // opaque argument
       (**(code **)(*(*(int **)&this->meshSprite) + 0xcc))();
     }
-    pVVar11 = local_c0;
+    pVVar11 = &local_c0;
     (**(code **)(*(*(int **)&this->meshSprite) + 200))();
     local_14 = 0x13;
     if (this->field_0xfe != (byte)0x0) {
@@ -1090,7 +1096,7 @@ LAB_0053b700:
         local_14._0_1_ = 0x18;
         pbVar21 = (std::string *)strUsingArgs((char *)local_90);
         local_14._0_1_ = 0x19;
-        pSVar14 = cocos2d::Sprite3D::create(pbVar21,pbVar18);
+        pSVar14 = cocos2d::Sprite3D::create(*pbVar21,*pbVar18);
         local_14._0_1_ = 0x18;
         this->field_0x3e4 = pSVar14;
         if (0xf < local_7c) {
@@ -1139,7 +1145,7 @@ LAB_0053b700:
         local_14._0_1_ = 0x14;
         pbVar21 = (std::string *)strUsingArgs((char *)local_48);
         local_14._0_1_ = 0x15;
-        pSVar14 = cocos2d::Sprite3D::create(pbVar21,pbVar18);
+        pSVar14 = cocos2d::Sprite3D::create(*pbVar21,*pbVar18);
         local_14._0_1_ = 0x14;
         this->field_0x3e4 = pSVar14;
         if (0xf < local_34) {
@@ -1173,12 +1179,12 @@ LAB_0053b700:
     }
     pcVar26 = (code *)(~Vec3_exref);
     local_14 = 0xffffffff;
-    (local_c0)->~Vec3();
+    local_c0.~Vec3();
   }
   else if (iVar27 == 1) {
     pCVar25 = &this->field_0x37c;
     pCVar9 = (Color3B *)new ((Color3B *)((int)&local_b0 + 1)) cocos2d::Color3B('\0','\0','\0');
-    bVar6 = (pCVar25)->operator==(pCVar9);
+    bVar6 = (pCVar25)->operator==(*pCVar9);
     if (bVar6) {
       pCVar25 = (Color3B *)((*(int *)&this->room) + 0x8c);
     }
@@ -1199,13 +1205,14 @@ LAB_0053b700:
   else if (iVar27 == 2) {
     pCVar25 = &this->field_0x37c;
     pCVar9 = (Color3B *)new ((Color3B *)((int)&local_b0 + 1)) cocos2d::Color3B('\0','\0','\0');
-    bVar6 = (pCVar25)->operator==(pCVar9);
+    bVar6 = (pCVar25)->operator==(*pCVar9);
     if (bVar6) {
       pCVar25 = (Color3B *)((*(int *)&this->room) + 0x8c);
     }
     fVar30 = 10000.0;
-    new ((Vec3 *)&stack0xffffff0c) cocos2d::Vec3(&this->moveTarget);
-    pVVar11 = (Vec3 *)OSInterface::getCorrectedWorldPosition();
+    new ((Vec3 *)&stack0xffffff0c) cocos2d::Vec3(this->moveTarget);
+    OSInterface::getCorrectedWorldPosition();
+    pVVar11 = (Vec3 *)&stack0xffffff0c;
     local_14 = 0x1a;
     pPVar12 = cocos2d::PointLight::create(*pVVar11,*pCVar25,fVar30);
     pcVar26 = (code *)(~Vec3_exref);
@@ -1232,7 +1239,7 @@ LAB_0053b700:
   else if (iVar27 == 3) {
     pCVar25 = &this->field_0x37c;
     pCVar9 = (Color3B *)new ((Color3B *)((int)&local_b0 + 1)) cocos2d::Color3B('\0','\0','\0');
-    bVar6 = (pCVar25)->operator==(pCVar9);
+    bVar6 = (pCVar25)->operator==(*pCVar9);
     if (bVar6) {
       pCVar25 = (Color3B *)((*(int *)&this->room) + 0x8c);
     }
@@ -1240,8 +1247,9 @@ LAB_0053b700:
     fVar31 = 10000.0;
     fVar29 = this->field_0x3b0;
     uStack_104 = 0x53adaf;
-    new ((Vec3 *)&stack0xffffff04) cocos2d::Vec3(&this->moveTarget);
-    pVVar11 = (Vec3 *)OSInterface::getCorrectedWorldPosition();
+    new ((Vec3 *)&stack0xffffff04) cocos2d::Vec3(this->moveTarget);
+    OSInterface::getCorrectedWorldPosition();
+    pVVar11 = (Vec3 *)&stack0xffffff04;
     local_14 = 0x1b;
     pSVar13 = cocos2d::SpotLight::create
                         (this->spotLightDirection,*pVVar11,*pCVar25,fVar29,fVar30,fVar31);
@@ -1274,7 +1282,7 @@ LAB_0053b700:
     local_48[0] = (std::string *)((uint)local_48[0] & 0xffffff00);
     ghidra::str::assign((std::string *)local_48,"Basic_Human.c3b",0xf);
     local_14._0_1_ = 0x1d;
-    pSVar14 = cocos2d::Sprite3D::create((std::string *)local_48);
+    pSVar14 = cocos2d::Sprite3D::create(*(std::string *)local_48);
     local_14._0_1_ = 0x1c;
     this->meshSprite = pSVar14;
     if (0xf < local_34) {
@@ -1293,21 +1301,22 @@ LAB_0053af21:
     }
     (**(code **)(*(*(int **)&this->meshSprite) + 0xb4))();
     if (this->isOpen == (byte)0x0) {
-      (&this->moveTarget)->operator-((Vec3 *)&stack0xffffff10);
+      (&this->moveTarget)->operator-(*(Vec3 *)&stack0xffffff10);
       OSInterface::getCorrectedWorldPosition();
       local_14._0_1_ = 0x20;
       (**(code **)(*(*(int **)&this->meshSprite) + 0x78))();
       pcVar26 = (code *)(~Vec3_exref);
     }
     else {
-      pVVar11 = (Vec3 *)(&this->moveTarget)->operator+(local_d0);
+      opTemp1303 = (&this->moveTarget)->operator+(local_d0);
+      pVVar11 = &opTemp1303;
       local_14._0_1_ = 0x1e;
-      (pVVar11)->operator-((Vec3 *)&stack0xffffff10);
+      (pVVar11)->operator-(*(Vec3 *)&stack0xffffff10);
       OSInterface::getCorrectedWorldPosition();
       local_14._0_1_ = 0x1f;
       (**(code **)(*(*(int **)&this->meshSprite) + 0x78))();
       pcVar26 = (code *)(~Vec3_exref);
-      (local_84)->~Vec3();
+      local_84.~Vec3();
     }
     local_14 = CONCAT31(local_14._1_3_,0x1c);
     (*pcVar26)();
@@ -1407,7 +1416,7 @@ LAB_0053af21:
     local_48[0] = (std::string *)((uint)local_48[0] & 0xffffff00);
     ghidra::str::assign((std::string *)local_48,"white.png",9);
     local_14 = 0x22;
-    pSVar10 = cocos2d::Sprite::create((std::string *)local_48);
+    pSVar10 = cocos2d::Sprite::create(*(std::string *)local_48);
     local_14._0_1_ = 0xff;
     local_14._1_3_ = 0xffffff;
     (*(Sprite **)&this->field_0x3e8) = pSVar10;
@@ -1433,7 +1442,7 @@ LAB_0053b364:
     local_14 = 0xffffffff;
     (&this->moveTarget)->operator-(local_d0);
     local_14 = 0x24;
-    (local_d0)->operator*((float)local_84);
+    local_d0.operator*((float)(int)&local_84);
     (*pcVar26)();
     local_14 = 0x25;
     (**(code **)(*(*(int **)&this->field_0x3e8) + 0x78))();
@@ -1522,7 +1531,7 @@ void RoomObject::setMesh(bool param_2, Texture2D * param_3, char * param_4)
               local_24 = 0x2600;
               local_1c = 0x812f;
               local_18 = 0x812f;
-              (this_01)->setTexParameters((_TexParams *)&local_24);
+              (this_01)->setTexParameters((cocos2d::Texture2D::TexParams *)&local_24);
             }
             goto LAB_0053c076;
           }
@@ -1603,14 +1612,14 @@ void RoomObject::setMesh(bool param_2, void * param_3)
       if (param_2 != false) {
         bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_ESI);
         if (!bVar1) {
-          (this_00)->setTexture((std::string *)&stack0x00000020);
+          (this_00)->setTexture(*(std::string *)&stack0x00000020);
         }
         this_01 = (this_00)->getTexture();
         local_24 = 0x2600;
         local_28 = 0x2600;
         local_20 = 0x812f;
         local_1c = 0x812f;
-        (this_01)->setTexParameters((_TexParams *)&local_28);
+        (this_01)->setTexParameters((cocos2d::Texture2D::TexParams *)&local_28);
       }
     }
   }
@@ -1871,7 +1880,7 @@ LAB_0053c477:
           // [seh] local_8._0_1_ = 6;
           iVar15 = *(*(int **)&this->meshSprite);
           local_7c = this;
-          cocos2d::CallFunc::create((ghidra::lib::function_t *)&local_84);
+          cocos2d::CallFunc::create(*(std::function<void()> *)&local_84);
           cocos2d::Sequence::create((FiniteTimeAction *)local_88);
           (**(code **)(iVar15 + 0x1d0))();
           local_8c = (CharacterAnimationManager *)0x0;
@@ -1940,7 +1949,7 @@ LAB_0053c990:
     *(undefined4 *)PTR__transTime_005cf560 = 0x3f800000;
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
     iVar15 = **(int **)((*(int *)&this->actionNodesBegin) + (int)pCVar5 * 4);
-    cocos2d::CallFunc::create((ghidra::lib::function_t *)&local_84);
+    cocos2d::CallFunc::create(*(std::function<void()> *)&local_84);
     cocos2d::Sequence::create((FiniteTimeAction *)local_88);
     (**(code **)(iVar15 + 0x1d0))();
     local_8c = (CharacterAnimationManager *)((char *)local_8c + 1);
@@ -2704,14 +2713,16 @@ void RoomObject::updatePosition()
 
 {
   Vec3 *pVVar1;
-  Vec3 local_70 [12];
-  Vec3 local_64 [12];
-  Vec3 local_58 [12];
-  Vec3 local_4c [12];
-  Vec3 local_40 [12];
-  Vec3 local_34 [12];
-  Vec3 local_28 [12];
-  Vec3 local_1c [12];
+  Vec3 opTemp2726;
+  Vec3 opTemp2742;
+  Vec3 local_70;
+  Vec3 local_64;
+  Vec3 local_58;
+  Vec3 local_4c;
+  Vec3 local_40;
+  Vec3 local_34;
+  Vec3 local_28;
+  Vec3 local_1c;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -2721,35 +2732,37 @@ void RoomObject::updatePosition()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (this->isOpen != (byte)0x0) {
-    (&this->rotationCurrent)->operator*((float)local_58);
+    (&this->rotationCurrent)->operator*((float)(int)&local_58);
     // [seh] local_8 = 0;
-    pVVar1 = (Vec3 *)(&this->moveCurrent)->operator+(local_4c);
+    opTemp2726 = (&this->moveCurrent)->operator+(local_4c);
+    pVVar1 = &opTemp2726;
     // [seh] local_8._0_1_ = 1;
     (pVVar1)->operator+(local_1c);
     // [seh] local_8._0_1_ = 2;
-    (local_1c)->operator*((float)local_28);
-    (local_1c)->~Vec3();
+    local_1c.operator*((float)(int)&local_28);
+    local_1c.~Vec3();
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
     (**(code **)(*(*(int **)&this->meshSprite) + 0x78))(local_28);
-    (local_28)->~Vec3();
-    (local_4c)->~Vec3();
-    (local_58)->~Vec3();
+    local_28.~Vec3();
+    local_4c.~Vec3();
+    local_58.~Vec3();
     // [seh] ExceptionList = local_10;
     return;
   }
-  (&this->rotationCurrent)->operator*((float)local_70);
+  (&this->rotationCurrent)->operator*((float)(int)&local_70);
   // [seh] local_8 = 4;
-  pVVar1 = (Vec3 *)(&this->moveCurrent)->operator+(local_64);
+  opTemp2742 = (&this->moveCurrent)->operator+(local_64);
+  pVVar1 = &opTemp2742;
   // [seh] local_8._0_1_ = 5;
   (pVVar1)->operator+(local_34);
   // [seh] local_8._0_1_ = 6;
-  (local_34)->operator*((float)local_40);
-  (local_34)->~Vec3();
+  local_34.operator*((float)(int)&local_40);
+  local_34.~Vec3();
   // [seh] local_8 = CONCAT31(local_8._1_3_,7);
   (**(code **)(*(*(int **)&this->meshSprite) + 0x78))(local_40);
-  (local_40)->~Vec3();
-  (local_64)->~Vec3();
-  (local_70)->~Vec3();
+  local_40.~Vec3();
+  local_64.~Vec3();
+  local_70.~Vec3();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -2845,10 +2858,12 @@ void RoomObject::runLogic(float param_1)
   PresentationInterface aPStack_70 [8];
   undefined4 uStack_68;
   Conversation *pCVar20;
-  Vec3 local_48 [12];
-  Vec3 local_3c [12];
-  Vec3 local_30 [12];
-  Vec3 local_24 [12];
+  Vec3 opTemp3017;
+  Vec3 opTemp3022;
+  Vec3 local_48;
+  Vec3 local_3c;
+  Vec3 local_30;
+  Vec3 local_24;
   PresentationInterface *local_18;
   undefined4 local_14;
   // [seh] void *local_10;
@@ -2871,7 +2886,7 @@ void RoomObject::runLogic(float param_1)
     if (*(int *)((char *)ghidra::Singleton<void>::instance + 0x3b0) != -1) goto LAB_0053deda;
     bVar3 = isInteractAble();
     if (!bVar3) goto LAB_0053df5a;
-    local_14 = aPStack_70;
+    local_14 = (undefined4)(void *)aPStack_70;
     local_18 = aPStack_70;
     ghidra::str::ctor
               ((std::string *)aPStack_70,
@@ -3014,22 +3029,24 @@ LAB_0053df5a:
           fVar16 = this->field_0x438;
         }
         (*(float *)((char *)&this->field_0x3f8 + 0x8)) = fVar16;
-        puVar13 = (undefined8 *)(pVVar14)->operator-(local_3c);
+        opTemp3017 = (pVVar14)->operator-(local_3c);
+        puVar13 = (undefined8 *)&opTemp3017;
         (*(undefined8 *)&this->field_0x410) = *puVar13;
-        (*(undefined4 *)((char *)&this->field_0x410 + 0x8)) = *(undefined4 *)(puVar13 + 1);
-        (local_3c)->~Vec3();
+        (*(undefined4 *)((char *)&this->field_0x410 + 0x8)) = *(undefined4 *)((char *)puVar13 + 8);
+        local_3c.~Vec3();
       }
-      pVVar14 = (Vec3 *)(&this->moveCurrent)->operator+(local_48);
+      opTemp3022 = (&this->moveCurrent)->operator+(local_48);
+      pVVar14 = &opTemp3022;
       // [seh] local_8 = 4;
       (pVVar14)->operator+(local_24);
       // [seh] local_8._0_1_ = 5;
-      (local_24)->operator*((float)local_30);
-      (local_24)->~Vec3();
+      local_24.operator*((float)(int)&local_30);
+      local_24.~Vec3();
       // [seh] local_8 = CONCAT31(local_8._1_3_,6);
       (**(code **)(*(*(int **)&this->meshSprite) + 0x78))();
-      (local_30)->~Vec3();
+      local_30.~Vec3();
       // [seh] local_8 = 0xffffffff;
-      (local_48)->~Vec3();
+      local_48.~Vec3();
     }
   }
   else {
@@ -3042,7 +3059,7 @@ LAB_0053df5a:
   }
   if (0.0 < this->field_0x444) {
     fVar15 = (float10)(**(code **)(*(*(int **)&this->meshSprite) + 0xc0))();
-    local_14 = (PresentationInterface *)(float)fVar15;
+    local_14 = (undefined4)(float)fVar15;
     (**(code **)(*(*(int **)&this->meshSprite) + 0xbc))();
   }
   pfVar2 = (*(float **)&this->character);
@@ -3059,19 +3076,19 @@ LAB_0053df5a:
         fVar16 = ((float)(iVar10 % 100) / 100.0) * 0.1 + 0.1;
       }
       pfVar2[4] = fVar16;
-      if ((undefined1 *)pfVar2[7] != (undefined1 *)0x0) {
-        *(undefined1 *)pfVar2[7] = 1;
+      if ((undefined1 *)(*(int *)&pfVar2[7]) != (undefined1 *)0x0) {
+        *(undefined1 *)(*(int *)&pfVar2[7]) = 1;
       }
     }
     fVar16 = pfVar2[4];
     pfVar2[4] = fVar16 - param_1;
     if (fVar16 - param_1 <= 0.0) {
-      pfVar2[4] = (float)&DAT_bf800000;
+      pfVar2[4] = -1.0f;
     }
-    if (((undefined1 *)pfVar2[7])[10] == '\0') {
+    if (((undefined1 *)(*(int *)&pfVar2[7]))[10] == '\0') {
       if (*(char *)((int)pfVar2 + 0xe) != '\0') {
         *(undefined1 *)((int)pfVar2 + 0xe) = 0;
-        *(undefined1 *)pfVar2[7] = 1;
+        *(undefined1 *)(*(int *)&pfVar2[7]) = 1;
       }
     }
     else {
@@ -3087,12 +3104,12 @@ LAB_0053df5a:
           fVar16 = ((float)(iVar10 % 100) / 100.0) * 0.1 + 0.1;
         }
         pfVar2[5] = fVar16;
-        *(undefined1 *)pfVar2[7] = 1;
+        *(undefined1 *)(*(int *)&pfVar2[7]) = 1;
       }
       fVar16 = pfVar2[5];
       pfVar2[5] = fVar16 - param_1;
       if (fVar16 - param_1 <= 0.0) {
-        pfVar2[5] = (float)&DAT_bf800000;
+        pfVar2[5] = -1.0f;
       }
     }
     if (pfVar2[1] != -NAN) {
@@ -3408,7 +3425,7 @@ void RoomObject::setCharacter(std::string hg_pdb_p0, CharacterLocation * hg_pdb_
     ghidra::str::append(this_00,"dead",(uint)(pcVar11 + -0x6222f8));
   }
   else {
-    pcVar3 = (&PTR_s_standing_005e1e60)[this->animationState];
+    pcVar3 = ((char **)&PTR_s_standing_005e1e60)[this->animationState];
     pcVar11 = pcVar3;
     do {
       cVar1 = *pcVar11;
@@ -3428,7 +3445,7 @@ void RoomObject::setCharacter(std::string hg_pdb_p0, CharacterLocation * hg_pdb_
       ghidra::str::append(this_00,"dead",(uint)(pcVar11 + -0x6222f8));
     }
     else {
-      pcVar3 = (&PTR_s_normal_005e1e80)[*(int *)(param_2 + 0x3c)];
+      pcVar3 = (char *)(&PTR_s_normal_005e1e80)[*(int *)(param_2 + 0x3c)];
       pcVar11 = pcVar3;
       do {
         cVar1 = *pcVar11;
