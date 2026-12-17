@@ -30,7 +30,7 @@ void UI_SystemBar::render()
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))(local_14);
   pbVar2 = (std::string *)
-           strUsingArgs((char *)local_2c,"%c_MenuBar.png",(int)(char)g_gameData[0xd4]);
+           strUsingArgs((char *)local_2c,"%c_MenuBar.png",(int)(char)((byte *)g_gameData)[0xd4]);
   // [seh] local_8 = 0;
   pSVar3 = cocos2d::ui::Scale9Sprite::create(pbVar2);
   // [seh] local_8 = 0xffffffff;
