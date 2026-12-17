@@ -102,14 +102,14 @@ public:
     void setToolTip(std::string param_1, Color3B param_2);
     void clearToolTip();
     void cleanupScreen();
-    void setMouseCursor(std::string * param_2);
+    void setMouseCursor(std::string param_1);
     void setMouseOverlay(void * param_2);
-    void updateMouseCursor();
+    void updateMouseCursor(Vec2 param_1);
     void onMouseMove(float param_2, float param_3);
     void onMouseUp(float param_2, float param_3);
     void onMouseDown(float param_2, float param_3);
     void updateMousePosition(bool param_1, bool param_2);
-    ScreenElement * getElementAtPosition(undefined4 param_2, undefined4 param_3);
+    ScreenElement * getElementAtPosition(Vec2 param_1);
     void update(float param_1, bool param_2);
     ScreenInterface() {}
 

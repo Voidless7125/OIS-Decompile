@@ -235,7 +235,7 @@ void ScreenInterface::setToolTip(std::string hg_pdb_p0, Color3B hg_pdb_p1)
   uint in_stack_00000014;
   uint in_stack_00000018;
   undefined2 uStack0000001c;
-  ScreenInterface SStack0000001e;
+  undefined1 SStack0000001e;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -252,7 +252,7 @@ void ScreenInterface::setToolTip(std::string hg_pdb_p0, Color3B hg_pdb_p1)
   }
   bVar1 = ghidra::lib::_Traits_equal_t
                     ((char *)pbVar2,in_stack_00000014,
-                     // [cookie] (char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
+                     (char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
   if (!bVar1) {
     this->tooltipPending = (byte)0x1;
     if ((std::string *)&this->tooltipText != (std::string *)&param_2) {
@@ -291,17 +291,17 @@ void ScreenInterface::clearToolTip()
 {
   bool bVar1;
   char *unaff_ESI;
-  ScreenInterface *pSVar2;
+  char *pSVar2;
   uint unaff_retaddr;
   
-  pSVar2 = (ScreenInterface *)((char *)&this->tooltipText);
+  pSVar2 = (char *)&this->tooltipText;
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,unaff_ESI,unaff_retaddr);
   if (!bVar1) {
     (*(undefined4 *)((char *)&this->tooltipText + 0x10)) = 0;
     if (0xf < (*(uint *)((char *)&this->tooltipText + 0x14))) {
-      pSVar2 = *(ScreenInterface **)pSVar2;
+      pSVar2 = *(char **)pSVar2;
     }
-    *pSVar2 = (byte)0x0;
+    *pSVar2 = '\0';
   }
   return;
 }
@@ -317,7 +317,7 @@ void ScreenInterface::cleanupScreen()
   uint uVar3;
   
   if ((*(Ref **)&this->tooltipBackground) != (Ref *)0x0) {
-    cocos2d::Ref::autorelease((*(Ref **)&this->tooltipBackground));
+    ((*(Ref **)&this->tooltipBackground))->autorelease();
     (*(undefined4 *)&this->tooltipBackground) = 0;
   }
   uVar3 = 0;
@@ -327,7 +327,7 @@ void ScreenInterface::cleanupScreen()
       piVar1 = *(int **)(iVar2 + uVar3 * 4);
       if (piVar1 != (int *)0x0) {
         (**(code **)(*piVar1 + 0x290))();
-        cocos2d::Ref::autorelease(*(Ref **)((*(int *)&this->elementsBegin) + uVar3 * 4));
+        (*(Ref **)((*(int *)&this->elementsBegin) + uVar3 * 4))->autorelease();
         (**(code **)(**(int **)((*(int *)&this->elementsBegin) + uVar3 * 4) + 0x19c))();
         piVar1 = *(int **)((*(int *)&this->elementsBegin) + uVar3 * 4);
         if (piVar1 != (int *)0x0) {
@@ -351,9 +351,10 @@ void ScreenInterface::cleanupScreen()
 
 
 // Ghidra: void __thiscall ScreenInterface::setMouseCursor(ScreenInterface *this,basic_string<> *param_2)
-void ScreenInterface::setMouseCursor(std::string * param_2)
+void ScreenInterface::setMouseCursor(std::string hg_pdb_p0)
 
 {
+  std::string * & param_2 = *(std::string * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   std::string *pbVar2;
@@ -386,7 +387,7 @@ void ScreenInterface::setMouseCursor(std::string * param_2)
   bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar2,(*(uint *)((char *)&this->cursorCurrentName + 0x10)),local_14,unaff_EDI);
   if (!bVar1) {
     if ((*(Ref **)&this->cursorSprite) != (Ref *)0x0) {
-      cocos2d::Ref::autorelease((*(Ref **)&this->cursorSprite));
+      ((*(Ref **)&this->cursorSprite))->autorelease();
       if ((*(int **)&this->cursorSprite) != (int *)0x0) {
         (**(code **)(*(*(int **)&this->cursorSprite) + 0x138))(1);
         (*(undefined4 *)&this->cursorSprite) = 0;
@@ -398,7 +399,7 @@ void ScreenInterface::setMouseCursor(std::string * param_2)
     }
     pbVar2 = (std::string *)strUsingArgs((char *)local_2c,pbVar2,(int)(char)*(char *)((char *)g_gameData + 0xd4));
     // [seh] local_8._0_1_ = 1;
-    pSVar3 = cocos2d::Sprite::create(pbVar2);
+    pSVar3 = cocos2d::Sprite::create(*pbVar2);
     // [seh] local_8._0_1_ = 0;
     this->cursorSprite = pSVar3;
     if (0xf < local_18) {
@@ -421,7 +422,7 @@ void ScreenInterface::setMouseCursor(std::string * param_2)
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     (**(code **)(*(*(int **)&this->cursorSprite) + 0x2c))(&DAT_bf800000);
     (**(code **)(*(*(int **)&this->cursorSprite) + 0x4c))((char *)&this->mouseX);
-    cocos2d::Ref::retain((*(Ref **)&this->cursorSprite));
+    ((*(Ref **)&this->cursorSprite))->retain();
     if (pbVar5 != (std::string *)&param_2) {
       pbVar2 = (std::string *)&param_2;
       if (0xf < in_stack_00000018) {
@@ -475,7 +476,7 @@ void ScreenInterface::setMouseOverlay(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   if ((*(Ref **)&this->mouseOverlaySprite) != (Ref *)0x0) {
-    cocos2d::Ref::autorelease((*(Ref **)&this->mouseOverlaySprite));
+    ((*(Ref **)&this->mouseOverlaySprite))->autorelease();
     if ((*(int **)&this->mouseOverlaySprite) != (int *)0x0) {
       (**(code **)(*(*(int **)&this->mouseOverlaySprite) + 0x138))(1);
       (*(undefined4 *)&this->mouseOverlaySprite) = 0;
@@ -485,7 +486,7 @@ void ScreenInterface::setMouseOverlay(void * param_2)
   pvVar6 = param_2;
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
   if (!bVar1) {
-    pSVar3 = cocos2d::Sprite::create((std::string *)&param_2);
+    pSVar3 = cocos2d::Sprite::create(*(std::string *)&param_2);
     this->mouseOverlaySprite = pSVar3;
     local_18 = 0;
     local_14 = 0x3f800000;
@@ -494,7 +495,7 @@ void ScreenInterface::setMouseOverlay(void * param_2)
     // [seh] local_8 = (uint)local_8._1_3_ << 8;
     (**(code **)(*(*(int **)&this->mouseOverlaySprite) + 0x2c))(&DAT_bf800000);
     (**(code **)(*(*(int **)&this->mouseOverlaySprite) + 0x4c))((char *)&this->mouseX);
-    cocos2d::Ref::retain((*(Ref **)&this->mouseOverlaySprite));
+    ((*(Ref **)&this->mouseOverlaySprite))->retain();
     uVar5 = in_stack_00000018;
     pvVar6 = param_2;
   }
@@ -517,7 +518,7 @@ void ScreenInterface::setMouseOverlay(void * param_2)
 
 
 // Ghidra: void __thiscall ScreenInterface::updateMouseCursor(ScreenInterface *this)
-void ScreenInterface::updateMouseCursor()
+void ScreenInterface::updateMouseCursor(Vec2 param_1)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -549,7 +550,7 @@ void ScreenInterface::updateMouseCursor()
     if (((*(int *)&this->cursorRegionsEnd) - iVar4) / 0x28 + iVar3 != iVar3) {
       iVar3 = 0;
       do {
-        bVar1 = cocos2d::Rect::containsPoint((Rect *)(iVar3 + iVar4),(Vec2 *)&stack0x00000004);
+        bVar1 = ((Rect *)(iVar3 + iVar4))->containsPoint(param_1);
         if (bVar1) {
           pSVar2 = (ScreenInterface *)((*(int *)&this->cursorRegionsBegin) + local_14 * 0x28 + 0x10);
           goto LAB_005564bc;
@@ -563,7 +564,7 @@ void ScreenInterface::updateMouseCursor()
   }
 LAB_005564bc:
   ghidra::str::ctor(abStack_3c,(std::string *)pSVar2);
-  setMouseCursor(this);
+  setMouseCursor(abStack_3c[0]);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -583,7 +584,7 @@ void ScreenInterface::onMouseMove(float param_2, float param_3)
   // [seh] local_8 = 0;
   this->mouseX = (float)this->screenWidth * param_2;
   this->mouseY = (float)this->screenHeight * param_3;
-  updateMousePosition(this,false,false);
+  updateMousePosition(false,false);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -603,7 +604,7 @@ void ScreenInterface::onMouseUp(float param_2, float param_3)
   // [seh] local_8 = 0;
   this->mouseX = (float)this->screenWidth * param_2;
   this->mouseY = (float)this->screenHeight * param_3;
-  updateMousePosition(this,true,true);
+  updateMousePosition(true,true);
   this->mouseIsDown = (byte)0x0;
   // [seh] ExceptionList = local_10;
   return;
@@ -673,7 +674,7 @@ void ScreenInterface::onMouseDown(float param_2, float param_3)
     // [seh] local_8 = local_8 & 0xffffff00;
   }
   ppvStack_58 = (void **)0x55679c;
-  updateMousePosition(this,true,false);
+  updateMousePosition(true,false);
   this->mouseIsDown = (byte)0x1;
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -727,11 +728,11 @@ void ScreenInterface::updateMousePosition(bool param_1, bool param_2)
   if (((*(int *)&this->topBar) != 0) && (this->layoutShiftFlag != (byte)0x0)) {
     piVar9 = *(int **)((*(int *)&this->topBar) + 0x2c);
     if (piVar9 == (int *)0x0) {
-      cocos2d::Size::Size((Size *)&local_24,0.0,0.0);
+      new ((Size *)&local_24) cocos2d::Size(0.0, 0.0);
     }
     else {
       pSVar6 = (Size *)(**(code **)(*piVar9 + 0xb0))();
-      cocos2d::Size::Size((Size *)&local_24,pSVar6);
+      new ((Size *)&local_24) cocos2d::Size(*pSVar6);
     }
     iVar7 = (int)local_20;
     local_20 = (float)(uint)(this->mouseY <= (float)iVar7);
@@ -791,7 +792,7 @@ LAB_0055690b:
       (this->topBar)->render();
     }
 LAB_00556916:
-    if (((char)local_18 != '\0') && (local_20._0_1_ != '\0')) {
+    if (((char)local_18 != '\0') && (*(byte *)&local_20 != '\0')) {
       if (-1 < iVar18) {
         pPVar8 = ghidra::any_singleton();
         if (*(int *)((char *)pPVar8 + 0x350) == 0) {
@@ -902,8 +903,8 @@ LAB_00556d82:
               *(int *)((char *)pRVar11 + 0x3a0) = iVar7;
               *(int *)((char *)pRVar11 + 0x388) =
                    (*(int *)((char *)pRVar11 + 0x398) - *(int *)((char *)pRVar11 + 0x394)) / 0x50 + -1;
-              RoomObject::resetScreen
-                        (pRVar11,SUB41(*(int *)((char *)pRVar11 + 0x398) - *(int *)((char *)pRVar11 + 0x394),0));
+              pRVar11->resetScreen
+                        (SUB41(*(int *)((char *)pRVar11 + 0x398) - *(int *)((char *)pRVar11 + 0x394),0));
               (pPVar8)->switchToConsoleID(*(int *)((char *)pPVar8 + 0x348));
               SVar20 = 8;
               goto LAB_00556d98;
@@ -931,7 +932,7 @@ LAB_00556d82:
     }
   }
 LAB_00556daf:
-  pSVar12 = getElementAtPosition(this);
+  pSVar12 = getElementAtPosition(*(Vec2 *)&this->mouseX);
   pSVar15 = this->hoveredElement;
   if (pSVar12 == (ScreenElement *)0x0) {
     if (pSVar15 != (ScreenElement *)0x0) {
@@ -1050,14 +1051,14 @@ LAB_005571b0:
   }
 LAB_00557207:
   this->hoveredElement = pSVar12;
-  updateMouseCursor(this);
+  updateMouseCursor(*(Vec2 *)&this->mouseX);
   // [seh] ExceptionList = local_10;
   return;
 }
 
 
 // Ghidra: ScreenElement * __thiscall ScreenInterface::getElementAtPosition(ScreenInterface *this,undefined4 param_2,undefined4 param_3)
-ScreenElement * ScreenInterface::getElementAtPosition(undefined4 param_2, undefined4 param_3)
+ScreenElement * ScreenInterface::getElementAtPosition(Vec2 param_1)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1082,7 +1083,7 @@ ScreenElement * ScreenInterface::getElementAtPosition(undefined4 param_2, undefi
       piVar1 = *(int **)(iVar4 + uVar5 * 4);
       if (((((char)piVar1[0xa1] != '\0') || (*(char *)((int)piVar1 + 0x287) != '\0')) &&
           ((char)piVar1[0x9f] != '\0')) &&
-         (cVar2 = (**(code **)(*piVar1 + 0x2e8))(param_2,param_3,uVar3), cVar2 != '\0')) {
+         (cVar2 = (**(code **)(*piVar1 + 0x2e8))(param_1), cVar2 != '\0')) {
         // [seh] ExceptionList = local_10;
         return *(ScreenElement **)((*(int *)&this->elementsBegin) + uVar5 * 4);
       }
@@ -1126,7 +1127,7 @@ void ScreenInterface::update(float param_1, bool param_2)
   int *piVar16;
   void *pvVar17;
   nothrow_t *pnVar18;
-  ScreenInterface *pSVar19;
+  char *pSVar19;
   code *pcVar20;
   std::string *unaff_EDI;
   ConsoleDamage *pCVar21;
@@ -1142,7 +1143,7 @@ void ScreenInterface::update(float param_1, bool param_2)
   float local_84;
   undefined4 local_80;
   ConsoleDamage *local_7c;
-  ScreenElement local_75;
+  byte local_75;
   undefined4 local_74;
   float local_70;
   void *local_6c;
@@ -1171,18 +1172,19 @@ void ScreenInterface::update(float param_1, bool param_2)
   // [seh] puStack_18 = &DAT_005c9376;
   // [seh] local_1c = ExceptionList;
   // [cookie] pbVar6 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffff0);
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] ExceptionList = &local_1c;
   local_8c = this_;
   local_84 = in_XMM1_Da;
   local_24 = pbVar6;
-  puVar3 = &stack0xfffffffc;
+  puVar3 = (undefined1 *)&stack0xfffffffc;
   if (((g_gameData == (GameData *)0x0) ||
-      (puVar3 = &stack0xfffffffc, *(int *)((char *)g_gameData + 0xd0) == 0)) ||
-     (puVar3 = &stack0xfffffffc, *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) == 0))
+      (puVar3 = (undefined1 *)&stack0xfffffffc, *(int *)((char *)g_gameData + 0xd0) == 0)) ||
+     (puVar3 = (undefined1 *)&stack0xfffffffc, *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) == 0))
   goto LAB_00558eba;
-  puVar3 = &stack0xfffffffc;
+  puVar3 = (undefined1 *)&stack0xfffffffc;
   if (this_->topBar != (TopBar *)0x0) {
-    (this_->topBar)->runLogic((float)pbVar6);
+    (this_->topBar)->runLogic(local_84);
     puVar3 = puStack_20;
   }
   // [seh] puStack_20 = puVar3;
@@ -1218,7 +1220,7 @@ void ScreenInterface::update(float param_1, bool param_2)
   if ((*(int *)&this_->screenTexture) == 0) {
     this_02 = cocos2d::RenderTexture::create(this_->screenWidth,this_->screenHeight);
     this_->screenTexture = this_02;
-    cocos2d::Ref::retain((Ref *)this_02);
+    ((Ref *)this_02)->retain();
   }
   piVar16 = (*(int **)&this_->renderer);
   if (((char)piVar16[1] != '\0') &&
@@ -1243,14 +1245,14 @@ void ScreenInterface::update(float param_1, bool param_2)
         (*(undefined4 *)&this_->timeCompressionLabel) = 0;
       }
       if ((*(Ref **)&this_->timeCompressionSprite) != (Ref *)0x0) {
-        cocos2d::Ref::autorelease((*(Ref **)&this_->timeCompressionSprite));
+        ((*(Ref **)&this_->timeCompressionSprite))->autorelease();
         (*(undefined4 *)&this_->timeCompressionSprite) = 0;
       }
-      strUsingArgs(&stack0xffffff44);
-      pUVar7 = UIText::create();
+      strUsingArgs((char *)&stack0xffffff44,"%s",g_gameLogic->timeCompressionText.c_str());
+      pUVar7 = UIText::create(*(std::string *)&stack0xffffff44, 1.0f, false);
       this_->timeCompressionLabel = pUVar7;
       (**(code **)(*(int *)pUVar7 + 0x2c))();
-      cocos2d::Ref::retain((*(Ref **)&this_->timeCompressionLabel));
+      ((*(Ref **)&this_->timeCompressionLabel))->retain();
       local_74 = 0x3f800000;
       local_70 = 1.0;
       local_14 = 0;
@@ -1262,7 +1264,7 @@ void ScreenInterface::update(float param_1, bool param_2)
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       ghidra::str::assign((std::string *)&local_3c,"TimeCompression.png",0x13);
       local_14 = 1;
-      pSVar8 = cocos2d::ui::Scale9Sprite::create((std::string *)&local_3c);
+      pSVar8 = cocos2d::ui::Scale9Sprite::create(*(std::string *)&local_3c);
       local_14 = 0xffffffff;
       this_->timeCompressionSprite = pSVar8;
       if (0xf < uStack_28) {
@@ -1278,37 +1280,36 @@ void ScreenInterface::update(float param_1, bool param_2)
         }
         operator_delete(pvVar17,pnVar18);
       }
-      cocos2d::Ref::retain((*(Ref **)&this_->timeCompressionSprite));
+      ((*(Ref **)&this_->timeCompressionSprite))->retain();
       iVar14 = *(*(int **)&this_->timeCompressionSprite);
-      pTVar22 = (Texture2D *)
-                cocos2d::Color3B::Color3B((Color3B *)((int)&local_80 + 1),0x8f,0xc2,0xff);
-      (**(code **)(iVar14 + 0x25c))();
-      (**(code **)(*(int *)((*(int *)&this_->timeCompressionSprite) + 0x278) + 0xc))();
+      new ((Color3B *)((int)&local_80 + 1)) cocos2d::Color3B(0x8f,0xc2,0xff);
+      (**(code **)(iVar14 + 0x25c))((Color3B *)((int)&local_80 + 1));
+      pTVar22 = (Texture2D *)(**(code **)(*(int *)((*(int *)&this_->timeCompressionSprite) + 0x278) + 0xc))();
       setTexParams(pTVar22);
       iVar14 = *(*(int **)&this_->timeCompressionSprite);
       iVar15 = (**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0xb0))();
       local_7c = *(ConsoleDamage **)(iVar15 + 4);
       pfVar9 = (float *)(**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0xb0))();
-      cocos2d::Size::Size((Size *)&local_74,*pfVar9 + 4.0,(float)local_7c + 4.0);
+      new ((Size *)&local_74) cocos2d::Size(*pfVar9 + 4.0, *(float *)&local_7c + 4.0);
       (**(code **)(iVar14 + 0xac))();
       local_74 = 0x3f000000;
       local_70 = 0.5;
       local_14 = 2;
       (**(code **)(*(*(int **)&this_->timeCompressionSprite) + 0xa0))();
       local_14 = 0xffffffff;
-      local_70 = (float)*(*(int **)&this_->timeCompressionSprite);
+      *(int *)&local_70 = *(*(int **)&this_->timeCompressionSprite);
       iVar14 = (**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0xb0))();
       local_7c = *(ConsoleDamage **)(iVar14 + 4);
       iVar14 = *(*(int **)&this_->timeCompressionLabel);
       local_80 = iVar14;
       local_90 = (float *)(**(code **)(*(*(int **)&this_->timeCompressionLabel) + 0xb0))();
       (**(code **)(iVar14 + 0x74))();
-      local_7c = (ConsoleDamage *)((float)local_7c * 0.5);
+      *(float *)&local_7c = *(float *)&local_7c * 0.5f;
       (**(code **)(iVar14 + 0x6c))();
       this_ = local_8c;
       in_XMM1_Da = *local_90 * 0.5;
-      local_90 = (float *)in_XMM1_Da;
-      (**(code **)((int)local_70 + 0x48))();
+      *(float *)&local_90 = in_XMM1_Da;
+      (**(code **)(*(int *)&local_70 + 0x48))();
     }
     if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
       local_70 = *(float *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x224) + 0x4c);
@@ -1317,68 +1318,68 @@ void ScreenInterface::update(float param_1, bool param_2)
       iVar15 = iVar15 / 0x18 + iVar14;
       if (iVar15 == iVar14) {
         if (iVar15 == iVar14) {
-          pSVar19 = (ScreenInterface *)((char *)&this_->emergencyText);
-          bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar6,(uint)unaff_EDI);
+          pSVar19 = (char *)&this_->emergencyText;
+          bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,this_->emergencyText.c_str(),(uint)this_->emergencyText.size());
           if (!bVar4) {
             (*(undefined4 *)((char *)&this_->emergencyText + 0x10)) = 0;
             if (0xf < (*(uint *)((char *)&this_->emergencyText + 0x14))) {
-              pSVar19 = *(ScreenInterface **)pSVar19;
+              pSVar19 = *(char **)pSVar19;
             }
-            *pSVar19 = (byte)0x0;
+            *pSVar19 = '\0';
             if ((*(Ref **)&this_->emergencyLabel) != (Ref *)0x0) {
-              cocos2d::Ref::autorelease((*(Ref **)&this_->emergencyLabel));
+              ((*(Ref **)&this_->emergencyLabel))->autorelease();
               if ((*(int **)&this_->emergencyLabel) != (int *)0x0) {
                 (**(code **)(*(*(int **)&this_->emergencyLabel) + 0x138))();
                 (*(undefined4 *)&this_->emergencyLabel) = 0;
               }
             }
             if ((*(Ref **)&this_->emergencyBorderSprite) != (Ref *)0x0) {
-              cocos2d::Ref::autorelease((*(Ref **)&this_->emergencyBorderSprite));
+              ((*(Ref **)&this_->emergencyBorderSprite))->autorelease();
               (*(undefined4 *)&this_->emergencyBorderSprite) = 0;
             }
             if ((*(Ref **)&this_->emergencyBorderDimSprite) != (Ref *)0x0) {
-              cocos2d::Ref::autorelease((*(Ref **)&this_->emergencyBorderDimSprite));
+              ((*(Ref **)&this_->emergencyBorderDimSprite))->autorelease();
               (*(undefined4 *)&this_->emergencyBorderDimSprite) = 0;
             }
           }
         }
       }
       else {
-        bVar4 = std::operator!=<>(pbVar6,unaff_EDI);
+        bVar4 = std::operator!=<>(*(std::string *)&this_->emergencyText,
+                                 *(std::string *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x224) + 0x4c));
         if (bVar4) {
           if ((*(int **)&this_->emergencyLabel) != (int *)0x0) {
             (**(code **)(*(*(int **)&this_->emergencyLabel) + 0x138))();
             (*(undefined4 *)&this_->emergencyLabel) = 0;
           }
           if ((*(Ref **)&this_->emergencyBorderSprite) != (Ref *)0x0) {
-            cocos2d::Ref::autorelease((*(Ref **)&this_->emergencyBorderSprite));
+            ((*(Ref **)&this_->emergencyBorderSprite))->autorelease();
             (*(undefined4 *)&this_->emergencyBorderSprite) = 0;
           }
           if ((*(Ref **)&this_->emergencyBorderDimSprite) != (Ref *)0x0) {
-            cocos2d::Ref::autorelease((*(Ref **)&this_->emergencyBorderDimSprite));
+            ((*(Ref **)&this_->emergencyBorderDimSprite))->autorelease();
             (*(undefined4 *)&this_->emergencyBorderDimSprite) = 0;
           }
           ghidra::lib::basic_string__operator_x3d
                     ((std::string *)&this_->emergencyText,
                      *(std::string **)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x224) + 0x4c));
-          strUsingArgs(&stack0xffffff44);
-          pUVar7 = UIText::create();
+          strUsingArgs((char *)&stack0xffffff44,"`$%s",this_->emergencyText.c_str());
+          pUVar7 = UIText::create(0x8c, -1, *(std::string *)&stack0xffffff44, 1.0f, false);
           this_->emergencyLabel = pUVar7;
           (**(code **)(*(int *)pUVar7 + 0x2c))();
-          cocos2d::Ref::retain((*(Ref **)&this_->emergencyLabel));
+          ((*(Ref **)&this_->emergencyLabel))->retain();
           local_74 = 0x3f000000;
           local_70 = 0.5;
           local_14 = 3;
           (**(code **)(*(*(int **)&this_->emergencyLabel) + 0xa0))();
           local_14 = 0xffffffff;
-          pTVar22 = (Texture2D *)(float)(this_->screenWidth / 2);
           (**(code **)(*(*(int **)&this_->emergencyLabel) + 0x48))();
           local_2c = (int *)0x0;
           uStack_28 = 0xf;
           local_3c = (void *)((uint)local_3c & 0xffffff00);
           ghidra::str::assign((std::string *)&local_3c,"EmergencyBorder.png",0x13);
           local_14 = 4;
-          pSVar8 = cocos2d::ui::Scale9Sprite::create((std::string *)&local_3c);
+          pSVar8 = cocos2d::ui::Scale9Sprite::create(*(std::string *)&local_3c);
           local_14 = 0xffffffff;
           this_->emergencyBorderSprite = pSVar8;
           if (0xf < uStack_28) {
@@ -1394,28 +1395,27 @@ void ScreenInterface::update(float param_1, bool param_2)
             }
             operator_delete(pvVar17,pnVar18);
           }
-          cocos2d::Ref::retain((*(Ref **)&this_->emergencyBorderSprite));
-          (**(code **)(*(int *)((*(int *)&this_->emergencyBorderSprite) + 0x278) + 0xc))();
+          ((*(Ref **)&this_->emergencyBorderSprite))->retain();
+          pTVar22 = (Texture2D *)(**(code **)(*(int *)((*(int *)&this_->emergencyBorderSprite) + 0x278) + 0xc))();
           setTexParams(pTVar22);
           iVar14 = *(*(int **)&this_->emergencyBorderSprite);
           iVar15 = (**(code **)(*(*(int **)&this_->emergencyLabel) + 0xb0))();
           local_70 = *(float *)(iVar15 + 4);
           pfVar9 = (float *)(**(code **)(*(*(int **)&this_->emergencyLabel) + 0xb0))();
-          cocos2d::Size::Size(local_94,*pfVar9 + 12.0,local_70 + 12.0);
+          new (local_94) cocos2d::Size(*pfVar9 + 12.0, local_70 + 12.0);
           (**(code **)(iVar14 + 0xac))();
           local_74 = 0x3f000000;
           local_70 = 0.5;
           local_14 = 5;
           (**(code **)(*(*(int **)&this_->emergencyBorderSprite) + 0xa0))();
           local_14 = 0xffffffff;
-          pTVar22 = (Texture2D *)(float)(this_->screenWidth / 2);
           (**(code **)(*(*(int **)&this_->emergencyBorderSprite) + 0x48))();
           local_2c = (int *)0x0;
           uStack_28 = 0xf;
           local_3c = (void *)((uint)local_3c & 0xffffff00);
           ghidra::str::assign((std::string *)&local_3c,"EmergencyBorder_Dim.png",0x17);
           local_14 = 6;
-          pSVar8 = cocos2d::ui::Scale9Sprite::create((std::string *)&local_3c);
+          pSVar8 = cocos2d::ui::Scale9Sprite::create(*(std::string *)&local_3c);
           local_14 = 0xffffffff;
           this_->emergencyBorderDimSprite = pSVar8;
           if (0xf < uStack_28) {
@@ -1431,14 +1431,14 @@ void ScreenInterface::update(float param_1, bool param_2)
             }
             operator_delete(pvVar17,pnVar18);
           }
-          cocos2d::Ref::retain((*(Ref **)&this_->emergencyBorderDimSprite));
-          (**(code **)(*(int *)((*(int *)&this_->emergencyBorderDimSprite) + 0x278) + 0xc))();
+          ((*(Ref **)&this_->emergencyBorderDimSprite))->retain();
+          pTVar22 = (Texture2D *)(**(code **)(*(int *)((*(int *)&this_->emergencyBorderDimSprite) + 0x278) + 0xc))();
           setTexParams(pTVar22);
           iVar14 = *(*(int **)&this_->emergencyBorderDimSprite);
           iVar15 = (**(code **)(*(*(int **)&this_->emergencyLabel) + 0xb0))();
           local_70 = *(float *)(iVar15 + 4);
           pfVar9 = (float *)(**(code **)(*(*(int **)&this_->emergencyLabel) + 0xb0))();
-          cocos2d::Size::Size(local_94,*pfVar9 + 12.0,local_70 + 12.0);
+          new (local_94) cocos2d::Size(*pfVar9 + 12.0, local_70 + 12.0);
           (**(code **)(iVar14 + 0xac))();
           local_74 = 0x3f000000;
           local_70 = 0.5;
@@ -1452,22 +1452,24 @@ void ScreenInterface::update(float param_1, bool param_2)
       }
     }
   }
-  pSVar10 = getElementAtPosition(this_);
+  pSVar10 = getElementAtPosition(*(Vec2 *)&this_->mouseX);
   if (pSVar10 == (ScreenElement *)0x0) {
 LAB_00557c99:
-    clearToolTip(this_);
+    clearToolTip();
   }
   else {
     local_75 = *(byte *)((char *)pSVar10 + 0x2dc);
     if (local_75 == (byte)0x0) {
-      bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pbVar6,(uint)unaff_EDI);
+      bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,
+                  (*(std::string *)((char *)pSVar10 + 0x2c4)).c_str(),
+                  (uint)(*(std::string *)((char *)pSVar10 + 0x2c4)).size());
       if (bVar4) {
         if (local_75 == (byte)0x0) goto LAB_00557c99;
       }
       else {
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff40,(std::string *)((char *)pSVar10 + 0x2c4));
-        setToolTip(this_);
+        setToolTip(*(std::string *)&stack0xffffff40, *(Color3B *)PTR_WHITE_005cf524);
       }
     }
   }
@@ -1475,16 +1477,14 @@ LAB_00557c99:
     if ((*(int *)&this_->tooltipLabel) == 0) {
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff44,(std::string *)&this_->tooltipText);
-      pUVar7 = UIText::create();
-      pcVar20 = retain_exref;
+      pUVar7 = UIText::create(*(std::string *)&stack0xffffff44, 1.0f, false);
       this_->tooltipLabel = pUVar7;
-      cocos2d::Ref::retain((Ref *)pUVar7);
+      ((Ref *)pUVar7)->retain();
     }
     else {
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff44,(std::string *)&this_->tooltipText);
-      (this_->tooltipLabel)->setText();
-      pcVar20 = retain_exref;
+      (this_->tooltipLabel)->setText(*(std::string *)&stack0xffffff44, true, true);
     }
     piVar16 = (*(int **)&this_->tooltipBackground);
     if (piVar16 == (int *)0x0) {
@@ -1493,7 +1493,7 @@ LAB_00557c99:
       local_2c = piVar16;
       ghidra::str::assign((std::string *)&local_3c,"ToolTip.png",0xb);
       local_14 = 8;
-      pSVar8 = cocos2d::ui::Scale9Sprite::create((std::string *)&local_3c);
+      pSVar8 = cocos2d::ui::Scale9Sprite::create(*(std::string *)&local_3c);
       local_14 = 0xffffffff;
       this_->tooltipBackground = pSVar8;
       if (0xf < uStack_28) {
@@ -1509,14 +1509,14 @@ LAB_00557c99:
         }
         operator_delete(pvVar17,pnVar18);
       }
-      (*pcVar20)();
+      ((Ref *)this_->tooltipBackground)->retain();
       (**(code **)(*(*(int **)&this_->tooltipBackground) + 0x10c))();
       piVar16 = (*(int **)&this_->tooltipBackground);
     }
     if ((*(int *)&this_->tooltipNode) == 0) {
       pNVar11 = cocos2d::Node::create();
       this_->tooltipNode = pNVar11;
-      (*pcVar20)();
+      ((Ref *)this_->tooltipNode)->retain();
       (**(code **)(*(*(int **)&this_->tooltipNode) + 0x10c))();
       piVar16 = (*(int **)&this_->tooltipBackground);
     }
@@ -1526,7 +1526,7 @@ LAB_00557c99:
     local_70 = *(float *)(iVar15 + 4);
     pfVar9 = (float *)(**(code **)(*(*(int **)&this_->tooltipLabel) + 0xb0))();
     in_XMM1_Da = *pfVar9 + 4.0;
-    cocos2d::Size::Size(local_94,in_XMM1_Da,local_70 + 4.0);
+    new (local_94) cocos2d::Size(in_XMM1_Da, local_70 + 4.0);
     (**(code **)(iVar14 + 0xac))();
     local_74 = 0;
     local_70 = 0.0;
@@ -1580,8 +1580,8 @@ LAB_00557f34:
                     if (2 < iVar14 + 1) {
                       this_->flashStep = 0;
                     }
-                    strUsingArgs(&stack0xffffff44);
-                    pSVar13 = loadSprite();
+                    strUsingArgs((char *)&stack0xffffff44,"ScreenDamage_Full_%d.png",this_->flashStep + 1);
+                    pSVar13 = loadSprite(*(std::string *)&stack0xffffff44);
                     this_->warningSprite = pSVar13;
                     local_70 = (float)this_->screenHeight;
                     iVar14 = *(int *)pSVar13;
@@ -1601,7 +1601,7 @@ LAB_00557f34:
                     local_70 = *(float *)(iVar15 + 4);
                     (**(code **)(*(*(int **)&this_->warningSprite) + 0xb0))();
                     (**(code **)(iVar14 + 0x48))();
-                    cocos2d::Ref::retain((*(Ref **)&this_->warningSprite));
+                    ((*(Ref **)&this_->warningSprite))->retain();
                     (*(undefined4 *)&this_->flashTimer) = 0x3dcccccd;
                   }
                   pfVar9 = local_90;
@@ -1622,7 +1622,7 @@ LAB_00557f34:
                   else {
                     (*(undefined4 *)&this_->pulseValue) = 0x42800000;
 LAB_005581f9:
-                    this_->pulseDirection = (ScreenInterface)(this_->pulseDirection == (byte)0x0);
+                    this_->pulseDirection = (byte)(this_->pulseDirection == (byte)0x0);
                   }
                   if ((*(int **)&this_->warningSprite) != (int *)0x0) {
                     (**(code **)(*(*(int **)&this_->warningSprite) + 0x244))();
@@ -1653,7 +1653,7 @@ LAB_005581f9:
     if ((!bVar4) || (*(int *)((char *)ShipData::currentlyBoardedShip + 0x378) != 1)) goto LAB_00557f34;
     pfVar9 = (float *)0x8;
   }
-  if (pfVar9 != (float *)(*(float *)&this_->consoleMode)) {
+  if (pfVar9 != (*(float **)&this_->consoleMode)) {
     this_->needsRedraw = (byte)0x1;
     (*(float **)&this_->consoleMode) = pfVar9;
     if ((pfVar9 != (float *)0x1) && ((*(int **)&this_->warningSprite) != (int *)0x0)) {
@@ -1672,7 +1672,7 @@ LAB_005581f9:
     this_->flashTimer = fVar23 - local_84;
     if (fVar23 - local_84 <= 0.0) {
       (*(undefined4 *)&this_->flashTimer) = 0x3e4ccccd;
-      this_->blinkToggle = (ScreenInterface)(this_->blinkToggle == (byte)0x0);
+      this_->blinkToggle = (byte)(this_->blinkToggle == (byte)0x0);
     }
     if (0x3c < this_->screenWidth) {
       uVar25 = 0x1e;
@@ -1761,7 +1761,7 @@ LAB_005581f9:
           ghidra::str::assign((std::string *)&local_3c,"",0);
         }
         local_14._0_1_ = 0xe;
-        ghidra::str::append((std::string *)local_54,(std::string *)&local_3c);
+        ghidra::str::append((std::string *)local_54,*(std::string *)&local_3c);
         local_14 = CONCAT31(local_14._1_3_,0xc);
         if (0xf < uStack_28) {
           pnVar18 = (nothrow_t *)(uStack_28 + 1);
@@ -1844,7 +1844,7 @@ LAB_005585ae:
         if ((0xa0 < this_->screenWidth) && (0x28 < this_->screenHeight)) {
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff34,(std::string *)local_54);
-          pUVar7 = UIText::create(0);
+          pUVar7 = UIText::create(this_->screenWidth - 4, this_->screenHeight - 4, *(std::string *)&stack0xffffff34, 1.0f, false);
           this_->consoleLabel = pUVar7;
           iVar14 = *(int *)pUVar7;
           iVar15 = (**(code **)(iVar14 + 0xb0))();
@@ -1857,12 +1857,12 @@ LAB_005585ae:
           local_14._0_1_ = 0x14;
           (**(code **)(*(*(int **)&this_->consoleLabel) + 0xa0))();
           local_14 = CONCAT31(local_14._1_3_,0xc);
-          cocos2d::Ref::retain((*(Ref **)&this_->consoleLabel));
+          ((*(Ref **)&this_->consoleLabel))->retain();
           pNVar11 = (*(Node **)&this_->consoleLabel);
         }
         if (pNVar11 == (Node *)0x0) goto LAB_00558e46;
       }
-      cocos2d::Node::visit(pNVar11);
+      pNVar11->visit();
     }
     else {
       iVar14 = (*(int *)&this_->elementsBegin);
@@ -1870,41 +1870,43 @@ LAB_005585ae:
       if ((*(int *)&this_->elementsEnd) - iVar14 >> 2 != 0) {
         do {
           pNVar11 = *(Node **)(iVar14 + (int)local_7c * 4);
-          if (pNVar11[0x419] != (Node)0x0) {
-            cocos2d::Node::visit(pNVar11);
+          if (*(byte *)((char *)pNVar11 + 0x419) != 0) {
+            pNVar11->visit();
           }
           local_7c = (ConsoleDamage *)((int)local_7c + 1);
           iVar14 = (*(int *)&this_->elementsBegin);
-        } while (local_7c < (uint)((*(int *)&this_->elementsEnd) - iVar14 >> 2));
+        } while ((int)local_7c < ((*(int *)&this_->elementsEnd) - iVar14 >> 2));
       }
       local_7c = (ConsoleDamage *)0x0;
       if ((*(int *)&this_->elementsEnd) - iVar14 >> 2 != 0) {
         do {
           pNVar11 = *(Node **)(iVar14 + (int)local_7c * 4);
-          if (pNVar11[0x419] == (Node)0x0) {
-            cocos2d::Node::visit(pNVar11);
+          if (*(byte *)((char *)pNVar11 + 0x419) == 0) {
+            pNVar11->visit();
           }
           local_7c = (ConsoleDamage *)((char *)local_7c + 1);
           iVar14 = (*(int *)&this_->elementsBegin);
         } while (local_7c < (ConsoleDamage *)((*(int *)&this_->elementsEnd) - iVar14 >> 2));
       }
       if (((*(char *)((*(int *)&this_->roomObject) + 0xfe) != '\0') &&
-          (bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar24,uVar25), !bVar4)) &&
+          (bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,
+                      (*(std::string *)((char *)(*(int *)&this_->roomObject) + 0x58)).c_str(),
+                      (uint)(*(std::string *)((char *)(*(int *)&this_->roomObject) + 0x58)).size()), !bVar4)) &&
          (ShipData::currentlyBoardedShip != (Ship *)0x0)) {
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff34,
                    (std::string *)((*(int *)&this_->roomObject) + 0x58));
-        local_7c = (ShipData::currentlyBoardedShip)->getConsoleDamage();
+        local_7c = (ShipData::currentlyBoardedShip)->getConsoleDamage(*(std::string *)&stack0xffffff34);
         if (local_7c != (ConsoleDamage *)0x0) {
           if ((*(int **)&this_->hullCrackSprite) != (int *)0x0) {
             (**(code **)(*(*(int **)&this_->hullCrackSprite) + 0x138))();
             (*(undefined4 *)&this_->hullCrackSprite) = 0;
           }
-          strUsingArgs(&stack0xffffff34,"UI_SmallCrack%d.png",*(int *)((char *)local_7c + 0x20) + 1);
-          pSVar13 = loadSprite();
+          strUsingArgs((char *)&stack0xffffff34,"UI_SmallCrack%d.png",*(int *)((char *)local_7c + 0x20) + 1);
+          pSVar13 = loadSprite(*(std::string *)&stack0xffffff34);
           this_->hullCrackSprite = pSVar13;
           (**(code **)(*(int *)pSVar13 + 0x2c))();
-          cocos2d::Ref::retain((*(Ref **)&this_->hullCrackSprite));
+          ((*(Ref **)&this_->hullCrackSprite))->retain();
           local_74 = 0x3f000000;
           local_70 = 0.5;
           local_14._0_1_ = 0xf;
@@ -1914,21 +1916,20 @@ LAB_005585ae:
         }
       }
       if (this_->topBarNode != (Node *)0x0) {
-        cocos2d::Node::visit(this_->topBarNode);
+        this_->topBarNode->visit();
       }
       if (0.0 < *(float *)((char *)g_gameLogic + 0x124)) {
         if ((*(Node **)&this_->timeCompressionSprite) != (Node *)0x0) {
-          cocos2d::Node::visit((*(Node **)&this_->timeCompressionSprite));
+          ((*(Node **)&this_->timeCompressionSprite))->visit();
         }
         if ((*(Node **)&this_->timeCompressionLabel) != (Node *)0x0) {
-          cocos2d::Node::visit((*(Node **)&this_->timeCompressionLabel));
+          ((*(Node **)&this_->timeCompressionLabel))->visit();
         }
       }
-      pcVar20 = visit_exref;
       if ((*(char *)((*(int *)&this_->renderer) + 4) != '\0') &&
          (*(char *)((*(int *)&this_->renderer) + 5) == '\0')) {
         (**(code **)(*(*(int **)&this_->cursorSprite) + 0x48))();
-        cocos2d::Node::visit((*(Node **)&this_->cursorSprite));
+        ((*(Node **)&this_->cursorSprite))->visit();
         if ((this_->mouseX == this_->lastMouseX) &&
            (this_->mouseY == this_->lastMouseY)) {
           this_->tooltipTimer = this_->tooltipTimer + local_84;
@@ -1945,10 +1946,9 @@ LAB_005585ae:
           local_90 = (*(float **)&this_->mouseY);
           (**(code **)(*(*(int **)&this_->cursorSprite) + 0xb0))();
           (**(code **)(iVar14 + 0x48))();
-          cocos2d::Node::visit((*(Node **)&this_->mouseOverlaySprite));
+          ((*(Node **)&this_->mouseOverlaySprite))->visit();
         }
-        bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar24,uVar25);
-        pcVar20 = visit_exref;
+        bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,this_->tooltipText.c_str(),(uint)this_->tooltipText.size());
         if ((!bVar4) && (OISConfiguration::tooltips != false)) {
           pfVar9 = (float *)(**(code **)(*(*(int **)&this_->tooltipLabel) + 0xb0))();
           local_84 = (float)this_->screenHeight;
@@ -2000,29 +2000,33 @@ LAB_00558c26:
             local_14 = CONCAT31(local_14._1_3_,0xc);
             (**(code **)(*(*(int **)&this_->tooltipNode) + 0x48))();
           }
-          pcVar20 = visit_exref;
           if (1.2 <= this_->tooltipTimer) {
-            cocos2d::Node::visit(this_->tooltipNode);
+            this_->tooltipNode->visit();
           }
         }
       }
-      bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar24,uVar25);
+      bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,this_->emergencyText.c_str(),(uint)this_->emergencyText.size());
       if (!bVar4) {
-        (*pcVar20)();
-        (*pcVar20)();
+        if (*(float *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x224) + 0x44) >= 0.0f) {
+          ((*(Node **)&this_->emergencyBorderSprite))->visit();
+        }
+        else {
+          ((*(Node **)&this_->emergencyBorderDimSprite))->visit();
+        }
+        ((*(Node **)&this_->emergencyLabel))->visit();
       }
       if ((*(int *)&this_->warningSprite) != 0) {
-        (*pcVar20)();
+        ((*(Node **)&this_->warningSprite))->visit();
       }
       if ((*(int *)&this_->hullCrackSprite) != 0) {
-        (*pcVar20)();
+        ((*(Node **)&this_->hullCrackSprite))->visit();
       }
     }
 LAB_00558e46:
     (**(code **)(*(*(int **)&this_->screenTexture) + 0x2a4))();
     pTVar22 = (Texture2D *)
               (**(code **)(*(int *)(*(int *)((*(int *)&this_->screenTexture) + 0x2ec) + 0x278) + 0xc))();
-    cocos2d::Sprite3D::setTexture(this_->screenSprite,pTVar22);
+    this_->screenSprite->setTexture(pTVar22);
     (*(undefined2 *)&this_->needsRedraw) = 0;
   }
   puVar3 = puStack_20;
