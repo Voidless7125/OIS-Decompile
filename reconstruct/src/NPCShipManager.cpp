@@ -94,12 +94,12 @@ void NPCShipManager::generateNewFreighter(int param_1)
   // [seh] local_8._0_1_ = 7;
   iVar3 = new ((void *)(this_01)) ShipBehaviour(this_00, 1);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  *(int *)(this_00 + 0x44) = iVar3;
+  *(int *)((char *)this_00 + 0x44) = iVar3;
   *(undefined4 *)(iVar3 + 0x74) = 3;
   iVar3 = rand();
-  *(int *)(*(int *)(this_00 + 0x44) + 0x78) = iVar3 % 3;
-  if ((*(int *)(*(int *)(this_00 + 0x44) + 0x70) != 0) &&
-     (*(int *)(*(int *)(this_00 + 0x44) + 0x70) != 3)) {
+  *(int *)(*(int *)((char *)this_00 + 0x44) + 0x78) = iVar3 % 3;
+  if ((*(int *)(*(int *)((char *)this_00 + 0x44) + 0x70) != 0) &&
+     (*(int *)(*(int *)((char *)this_00 + 0x44) + 0x70) != 3)) {
     local_a0 = 0x4a992d;
     debugPrint("AI","%s: My captain is %s and %s");
   }
@@ -112,35 +112,35 @@ void NPCShipManager::generateNewFreighter(int param_1)
   pSVar5 = GameData::getModuleClassWithIdentifier(*(std::string *)(&local_a0));
   pSVar4 = (ShipModule *)new ((void *)(pSVar4)) ShipModule(pSVar5);
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  (*(SystemManager **)(this_00 + 0x40))->addModule(pSVar4, -1);
-  (*(ShipBehaviour **)(this_00 + 0x44))->configureShipDesires();
+  (*(SystemManager **)((char *)this_00 + 0x40))->addModule(pSVar4, -1);
+  (*(ShipBehaviour **)((char *)this_00 + 0x44))->configureShipDesires();
   debugPrint("GAME","Generating freighter: %s");
-  pSVar6 = (this_02)->getRandomSpaceStation(*(int *)(this_00 + 0x20),(*(Ship **)&this->lastStation));
+  pSVar6 = (this_02)->getRandomSpaceStation(*(int *)((char *)this_00 + 0x20),(*(Ship **)&this->lastStation));
   this->lastStation = pSVar6;
   pSVar7 = (SpaceStation *)((char *)pSVar6 + 8);
-  if ((std::string *)(*(int *)(this_00 + 0x44) + 0x7c) != (std::string *)pSVar7) {
+  if ((std::string *)(*(int *)((char *)this_00 + 0x44) + 0x7c) != (std::string *)pSVar7) {
     if (0xf < *(uint *)((char *)pSVar6 + 0x1c)) {
       pSVar7 = *(SpaceStation **)pSVar7;
     }
     ghidra::str::assign
-              ((std::string *)(*(int *)(this_00 + 0x44) + 0x7c),(char *)pSVar7,
+              ((std::string *)(*(int *)((char *)this_00 + 0x44) + 0x7c),(char *)pSVar7,
                *(uint *)((char *)pSVar6 + 0x18));
   }
   pSVar7 = (SpaceStation *)((char *)pSVar6 + 0x238);
-  if ((std::string *)(*(int *)(this_00 + 0x44) + 0x94) != (std::string *)pSVar7) {
+  if ((std::string *)(*(int *)((char *)this_00 + 0x44) + 0x94) != (std::string *)pSVar7) {
     if (0xf < *(uint *)((char *)pSVar6 + 0x24c)) {
       pSVar7 = *(SpaceStation **)pSVar7;
     }
     ghidra::str::assign
-              ((std::string *)(*(int *)(this_00 + 0x44) + 0x94),(char *)pSVar7,
+              ((std::string *)(*(int *)((char *)this_00 + 0x44) + 0x94),(char *)pSVar7,
                *(uint *)((char *)pSVar6 + 0x248));
   }
-  *(undefined8 *)(this_00 + 0x28) = *(undefined8 *)((char *)pSVar6 + 0x28);
-  *(undefined8 *)(this_00 + 0x30) = *(undefined8 *)((char *)pSVar6 + 0x30);
+  *(undefined8 *)((char *)this_00 + 0x28) = *(undefined8 *)((char *)pSVar6 + 0x28);
+  *(undefined8 *)((char *)this_00 + 0x30) = *(undefined8 *)((char *)pSVar6 + 0x30);
   ghidra::str::ctor
-            ((std::string *)&local_a0,(std::string *)(*(int *)(this_00 + 0x44) + 0x94));
+            ((std::string *)&local_a0,(std::string *)(*(int *)((char *)this_00 + 0x44) + 0x94));
   pSVar7 = GameData::getSpaceStation(*(std::string *)(&local_a0));
-  pSVar7 = (this_03)->getRandomSpaceStation(*(int *)(this_00 + 0x20),(Ship *)pSVar7);
+  pSVar7 = (this_03)->getRandomSpaceStation(*(int *)((char *)this_00 + 0x20),(Ship *)pSVar7);
   setFreighterDestination(this_00,pSVar7);
   ghidra::any_singleton();
   (this_04)->generateShipComms(this_00);
@@ -153,7 +153,7 @@ void NPCShipManager::generateNewFreighter(int param_1)
       iVar11 = iVar11 + iVar8 % 10 + 1;
       iVar3 = iVar3 + -1;
     } while (iVar3 != 0);
-    *(float *)(*(int *)(this_00 + 0x44) + 100) = (float)(iVar11 + 0x14);
+    *(float *)(*(int *)((char *)this_00 + 0x44) + 100) = (float)(iVar11 + 0x14);
   }
   if (0xf < local_4c) {
     pnVar10 = (nothrow_t *)(local_4c + 1);
@@ -229,33 +229,33 @@ void NPCShipManager::setFreighterDestination(Ship * param_1, SpaceStation * para
   int local_1c;
   
   ghidra::str::ctor
-            ((std::string *)&stack0xffffffb0,(std::string *)(*(int *)(param_1 + 0x44) + 0x94))
+            ((std::string *)&stack0xffffffb0,(std::string *)(*(int *)((char *)param_1 + 0x44) + 0x94))
   ;
   pSVar4 = GameData::getSpaceStation(*(std::string *)(&stack0xffffffb0));
   pGVar11 = (GameObject *)((char *)param_2 + 8);
   if (param_2 == (SpaceStation *)0x0) {
     pGVar11 = (GameObject *)0x0;
   }
-  (*(ShipBehaviour **)(param_1 + 0x44))->giveTravelTask(pGVar11, SUB41(param_2,0));
-  *(GameObject **)(*(int *)(param_1 + 0x44) + 0xc) = pGVar11;
+  (*(ShipBehaviour **)((char *)param_1 + 0x44))->giveTravelTask(pGVar11, SUB41(param_2,0));
+  *(GameObject **)(*(int *)((char *)param_1 + 0x44) + 0xc) = pGVar11;
   if (pSVar4 == (SpaceStation *)0x0) {
     pSVar4 = (SpaceStation *)0x0;
   }
   else {
     pSVar4 = (SpaceStation *)((char *)pSVar4 + 8);
   }
-  *(SpaceStation **)(*(int *)(param_1 + 0x44) + 8) = pSVar4;
+  *(SpaceStation **)(*(int *)((char *)param_1 + 0x44) + 8) = pSVar4;
   iVar1 = (*(int *)&this->routesEnd);
   iVar12 = (*(int *)&this->routesBegin);
   iVar5 = rand();
   debugPrint("DETAIL","Selected route %d/%d");
-  *(undefined4 *)(*(int *)(param_1 + 0x44) + 0x38) =
+  *(undefined4 *)(*(int *)((char *)param_1 + 0x44) + 0x38) =
        *(undefined4 *)((*(int *)&this->routesBegin) + (iVar5 % (iVar1 - iVar12 >> 2)) * 4);
-  iVar1 = *(int *)(*(int *)(param_1 + 0x254) + 0xe4);
+  iVar1 = *(int *)(*(int *)((char *)param_1 + 0x254) + 0xe4);
   iVar6 = rand();
   iVar6 = iVar6 % (iVar1 + -1);
   local_1c = 0;
-  iVar1 = *(int *)(*(int *)(param_1 + 0x44) + 0x38);
+  iVar1 = *(int *)(*(int *)((char *)param_1 + 0x44) + 0x38);
   iVar12 = *(int *)(iVar1 + 0x1c);
   iVar5 = *(int *)(iVar1 + 0x24);
   if ((iVar5 != iVar12) && (-1 < iVar5)) {
@@ -294,7 +294,7 @@ LAB_004a9ce2:
     iVar5 = 0xc;
     do {
       if (iVar6 < local_28) {
-        pCVar2 = *(CargoHold **)(param_1 + 0x1f8);
+        pCVar2 = *(CargoHold **)((char *)param_1 + 0x1f8);
         iVar3 = local_24[0x17];
         if (((iVar6 < 0) || ((0 < *(int *)((char *)pCVar2 + 8) && (*(int *)((char *)pCVar2 + 8) <= iVar6)))) ||
            (*(int *)(pCVar2 + iVar5) == 0)) {
@@ -305,12 +305,12 @@ LAB_004a9ce2:
           *(undefined1 *)(iVar3 + *(int *)(pCVar2 + iVar5)) = 1;
         }
 LAB_004a9da2:
-        *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x1f8) + iVar5) + 8) = 0x14;
-        *(int *)(*(int *)(*(int *)(param_1 + 0x1f8) + iVar5) + 4) = iVar9;
+        *(undefined4 *)(*(int *)(*(int *)((char *)param_1 + 0x1f8) + iVar5) + 8) = 0x14;
+        *(int *)(*(int *)(*(int *)((char *)param_1 + 0x1f8) + iVar5) + 4) = iVar9;
       }
       else if (iVar6 < local_28 + local_1c) {
         iVar3 = local_2c[0x17];
-        pCVar2 = *(CargoHold **)(param_1 + 0x1f8);
+        pCVar2 = *(CargoHold **)((char *)param_1 + 0x1f8);
         if ((iVar6 < 0) ||
            (((0 < *(int *)((char *)pCVar2 + 8) && (*(int *)((char *)pCVar2 + 8) <= iVar6)) ||
             (*(int *)(pCVar2 + iVar5) == 0)))) {
@@ -428,23 +428,23 @@ LAB_004a9eef:
     // [seh] local_8._0_1_ = 7;
     iVar5 = new ((void *)(this_02)) ShipBehaviour(this_01, 7);
     // [seh] local_8._0_1_ = 2;
-    *(int *)(this_01 + 0x44) = iVar5;
+    *(int *)((char *)this_01 + 0x44) = iVar5;
     *(undefined4 *)(iVar5 + 0x74) = 3;
     iVar5 = rand();
-    *(int *)(*(int *)(this_01 + 0x44) + 0x78) = iVar5 % 3;
-    if ((*(int *)(*(int *)(this_01 + 0x44) + 0x70) != 0) &&
-       (*(int *)(*(int *)(this_01 + 0x44) + 0x70) != 3)) {
+    *(int *)(*(int *)((char *)this_01 + 0x44) + 0x78) = iVar5 % 3;
+    if ((*(int *)(*(int *)((char *)this_01 + 0x44) + 0x70) != 0) &&
+       (*(int *)(*(int *)((char *)this_01 + 0x44) + 0x70) != 3)) {
       local_98 = 0x4a9fee;
       debugPrint("AI","%s: My captain is %s and %s");
     }
-    *(double *)(this_01 + 0x28) = (double)*(float *)((char *)pNVar4 + 8);
+    *(double *)((char *)this_01 + 0x28) = (double)*(float *)((char *)pNVar4 + 8);
     fVar1 = *(float *)((char *)pNVar4 + 0xc);
-    *(undefined4 *)(this_01 + 100) = 1;
-    *(double *)(this_01 + 0x30) = (double)fVar1;
+    *(undefined4 *)((char *)this_01 + 100) = 1;
+    *(double *)((char *)this_01 + 0x30) = (double)fVar1;
     (this_01)->giveFullPower();
     iVar5 = 0;
-    *(undefined4 *)(*(int *)(this_01 + 0x44) + 4) = 1;
-    if (0.0 < *(float *)(*(int *)(*(int *)(*(int *)(this_01 + 0x40) + 0x20) + 8) + 0x108)) {
+    *(undefined4 *)(*(int *)((char *)this_01 + 0x44) + 4) = 1;
+    if (0.0 < *(float *)(*(int *)(*(int *)(*(int *)((char *)this_01 + 0x40) + 0x20) + 8) + 0x108)) {
       do {
         iVar12 = -1;
         uStack_a8 = 0x4aa064;
@@ -453,10 +453,10 @@ LAB_004a9eef:
         (this_01)->addWeapon(pWVar6, iVar12);
         iVar5 = iVar5 + 1;
       } while ((float)iVar5 <
-               *(float *)(*(int *)(*(int *)(*(int *)(this_01 + 0x40) + 0x20) + 8) + 0x108));
+               *(float *)(*(int *)(*(int *)(*(int *)((char *)this_01 + 0x40) + 0x20) + 8) + 0x108));
     }
-    (*(ShipBehaviour **)(this_01 + 0x44))->configureShipDesires();
-    ghidra::str::assign((std::string *)(this_01 + 0x80),"Unknown",7);
+    (*(ShipBehaviour **)((char *)this_01 + 0x44))->configureShipDesires();
+    ghidra::str::assign((std::string *)((char *)this_01 + 0x80),"Unknown",7);
     ghidra::any_singleton();
     (this_03)->generateShipComms(this_01);
   }
@@ -614,23 +614,23 @@ LAB_004aa25f:
     // [seh] local_8._0_1_ = 9;
     iVar6 = new ((void *)(this_00)) ShipBehaviour(pSVar8, 8);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-    *(int *)(pSVar8 + 0x44) = iVar6;
+    *(int *)((char *)pSVar8 + 0x44) = iVar6;
     *(undefined4 *)(iVar6 + 0x74) = 3;
     iVar6 = rand();
-    *(int *)(*(int *)(pSVar8 + 0x44) + 0x78) = iVar6 % 3;
-    if ((*(int *)(*(int *)(pSVar8 + 0x44) + 0x70) != 0) &&
-       (*(int *)(*(int *)(pSVar8 + 0x44) + 0x70) != 3)) {
+    *(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x78) = iVar6 % 3;
+    if ((*(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x70) != 0) &&
+       (*(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x70) != 3)) {
       local_98 = 0x4aa3cf;
       debugPrint("AI","%s: My captain is %s and %s");
     }
-    *(double *)(pSVar8 + 0x28) = (double)*(float *)((char *)pNVar5 + 8);
+    *(double *)((char *)pSVar8 + 0x28) = (double)*(float *)((char *)pNVar5 + 8);
     fVar1 = *(float *)((char *)pNVar5 + 0xc);
-    *(undefined4 *)(pSVar8 + 100) = 1;
-    *(double *)(pSVar8 + 0x30) = (double)fVar1;
+    *(undefined4 *)((char *)pSVar8 + 100) = 1;
+    *(double *)((char *)pSVar8 + 0x30) = (double)fVar1;
     (pSVar8)->giveFullPower();
     iVar6 = 0;
-    *(undefined4 *)(*(int *)(pSVar8 + 0x44) + 4) = 1;
-    if (0.0 < *(float *)(*(int *)(*(int *)(*(int *)(pSVar8 + 0x40) + 0x20) + 8) + 0x108)) {
+    *(undefined4 *)(*(int *)((char *)pSVar8 + 0x44) + 4) = 1;
+    if (0.0 < *(float *)(*(int *)(*(int *)(*(int *)((char *)pSVar8 + 0x40) + 0x20) + 8) + 0x108)) {
       do {
         iVar14 = -1;
         uStack_a8 = 0x4aa444;
@@ -639,9 +639,9 @@ LAB_004aa25f:
         (pSVar8)->addWeapon(pWVar7, iVar14);
         iVar6 = iVar6 + 1;
       } while ((float)iVar6 <
-               *(float *)(*(int *)(*(int *)(*(int *)(pSVar8 + 0x40) + 0x20) + 8) + 0x108));
+               *(float *)(*(int *)(*(int *)(*(int *)((char *)pSVar8 + 0x40) + 0x20) + 8) + 0x108));
     }
-    (*(ShipBehaviour **)(pSVar8 + 0x44))->configureShipDesires();
+    (*(ShipBehaviour **)((char *)pSVar8 + 0x44))->configureShipDesires();
     ghidra::any_singleton();
     (this_01)->generateShipComms(pSVar8);
   }
@@ -813,20 +813,20 @@ LAB_004aa811:
       pSVar3 = GameLogic::generateShip(*(std::string *)(abStack_b8), *(std::string *)(abStack_d0), *(std::string *)(abStack_e8), 0, 0, *(std::string *)(abStack_100));
       uStack_b0 = 0x4aa893;
       (pSVar3)->initialiseBehaviour(2, 4, 3);
-      *(undefined4 *)(pSVar3 + 100) = 3;
-      *(double *)(pSVar3 + 0x28) = (double)*(float *)((char *)pNVar2 + 8);
-      *(double *)(pSVar3 + 0x30) = (double)*(float *)((char *)pNVar2 + 0xc);
-      *(undefined1 *)(*(int *)(pSVar3 + 0x40) + 0x34) = 0;
+      *(undefined4 *)((char *)pSVar3 + 100) = 3;
+      *(double *)((char *)pSVar3 + 0x28) = (double)*(float *)((char *)pNVar2 + 8);
+      *(double *)((char *)pSVar3 + 0x30) = (double)*(float *)((char *)pNVar2 + 0xc);
+      *(undefined1 *)(*(int *)((char *)pSVar3 + 0x40) + 0x34) = 0;
       (pSVar3)->giveFullPower();
-      if ((*(int *)(*(int *)(pSVar3 + 0x40) + 0x20) != 0) &&
+      if ((*(int *)(*(int *)((char *)pSVar3 + 0x40) + 0x20) != 0) &&
          (iVar8 = 0,
-         0.0 < *(float *)(*(int *)(*(int *)(*(int *)(pSVar3 + 0x40) + 0x20) + 8) + 0x108))) {
+         0.0 < *(float *)(*(int *)(*(int *)(*(int *)((char *)pSVar3 + 0x40) + 0x20) + 8) + 0x108))) {
         do {
           iVar10 = -1;
-          if (*(int *)(*(int *)(pSVar3 + 0x44) + 0x74) == 2) {
+          if (*(int *)(*(int *)((char *)pSVar3 + 0x44) + 0x74) == 2) {
             pcVar9 = "m10";
           }
-          else if (*(int *)(*(int *)(pSVar3 + 0x44) + 0x74) == 3) {
+          else if (*(int *)(*(int *)((char *)pSVar3 + 0x44) + 0x74) == 3) {
             pcVar9 = "m12";
           }
           else {
@@ -838,9 +838,9 @@ LAB_004aa811:
           (pSVar3)->addWeapon(pWVar4, iVar10);
           iVar8 = iVar8 + 1;
         } while ((float)iVar8 <
-                 *(float *)(*(int *)(*(int *)(*(int *)(pSVar3 + 0x40) + 0x20) + 8) + 0x108));
+                 *(float *)(*(int *)(*(int *)(*(int *)((char *)pSVar3 + 0x40) + 0x20) + 8) + 0x108));
       }
-      (*(ShipBehaviour **)(pSVar3 + 0x44))->configureShipDesires();
+      (*(ShipBehaviour **)((char *)pSVar3 + 0x44))->configureShipDesires();
       ghidra::any_singleton();
       (this_01)->generateShipComms(pSVar3);
       goto LAB_004aa969;
@@ -1002,21 +1002,21 @@ LAB_004aaad7:
     debugPrint("ERROR","Unable to create bounty: %s, %s");
   }
   pbVar7 = (std::string *)((char *)param_1 + 0x1c);
-  if ((std::string *)(this_00 + 0x80) != pbVar7) {
+  if ((std::string *)((char *)this_00 + 0x80) != pbVar7) {
     if (0xf < *(uint *)((char *)param_1 + 0x30)) {
       pbVar7 = *(std::string **)pbVar7;
     }
     ghidra::str::assign
-              ((std::string *)(this_00 + 0x80),(char *)pbVar7,*(uint *)((char *)param_1 + 0x2c));
+              ((std::string *)((char *)this_00 + 0x80),(char *)pbVar7,*(uint *)((char *)param_1 + 0x2c));
   }
-  *(undefined4 *)(this_00 + 100) = 3;
-  *(double *)(this_00 + 0x28) = (double)*(float *)((char *)local_18 + 8);
+  *(undefined4 *)((char *)this_00 + 100) = 3;
+  *(double *)((char *)this_00 + 0x28) = (double)*(float *)((char *)local_18 + 8);
   fVar1 = *(float *)((char *)local_18 + 0xc);
   ((byte *)(this_00))[0x326] = 1;
-  *(double *)(this_00 + 0x30) = (double)fVar1;
+  *(double *)((char *)this_00 + 0x30) = (double)fVar1;
   (this_00)->giveFullPower();
-  if ((*(int *)(*(int *)(this_00 + 0x40) + 0x20) != 0) &&
-     (iVar8 = 0, 0.0 < *(float *)(*(int *)(*(int *)(*(int *)(this_00 + 0x40) + 0x20) + 8) + 0x108)))
+  if ((*(int *)(*(int *)((char *)this_00 + 0x40) + 0x20) != 0) &&
+     (iVar8 = 0, 0.0 < *(float *)(*(int *)(*(int *)(*(int *)((char *)this_00 + 0x40) + 0x20) + 8) + 0x108)))
   {
     do {
       iVar2 = *(int *)((char *)param_1 + 0x4c);
@@ -1034,9 +1034,9 @@ LAB_004aaad7:
       (this_00)->addWeapon(pWVar5, iVar10);
       iVar8 = iVar8 + 1;
     } while ((float)iVar8 <
-             *(float *)(*(int *)(*(int *)(*(int *)(this_00 + 0x40) + 0x20) + 8) + 0x108));
+             *(float *)(*(int *)(*(int *)(*(int *)((char *)this_00 + 0x40) + 0x20) + 8) + 0x108));
   }
-  (*(ShipBehaviour **)(this_00 + 0x44))->configureShipDesires();
+  (*(ShipBehaviour **)((char *)this_00 + 0x44))->configureShipDesires();
   // [seh] ExceptionList = local_10;
   return this_00;
 }
@@ -1698,11 +1698,11 @@ void NPCShipManager::runSectorLogic(int param_1)
   puVar4 = *(undefined4 **)(iVar19 + 0xd0);
   for (puVar14 = *(undefined4 **)(iVar19 + 0xcc); puVar14 != puVar4; puVar14 = puVar14 + 1) {
     pSVar6 = (Ship *)*puVar14;
-    pNVar5 = *(NPCShipManager **)(pSVar6 + 0x44);
+    pNVar5 = *(NPCShipManager **)((char *)pSVar6 + 0x44);
     if (pNVar5 != (NPCShipManager *)0x0) {
       bVar20 = false;
-      if (*(int *)(pSVar6 + 0x254) != 0) {
-        bVar20 = *(int *)(*(int *)(pSVar6 + 0x254) + 0x158) == 0;
+      if (*(int *)((char *)pSVar6 + 0x254) != 0) {
+        bVar20 = *(int *)(*(int *)((char *)pSVar6 + 0x254) + 0x158) == 0;
       }
       if (bVar20) {
         if (*(int *)((char *)pNVar5 + 0x70) == 1) {
@@ -1714,12 +1714,12 @@ void NPCShipManager::runSectorLogic(int param_1)
               iVar11 = iVar11 + 1 + iVar18 % 10;
               iVar19 = iVar19 + -1;
             } while (iVar19 != 0);
-            *(float *)(*(int *)(pSVar6 + 0x44) + 100) = (float)(iVar11 + 0x14);
+            *(float *)(*(int *)((char *)pSVar6 + 0x44) + 100) = (float)(iVar11 + 0x14);
             local_94 = 0;
             local_a4[0] = (std::string)0x0;
             ghidra::str::assign(local_a4,"Waiting at %s for %.0f seconds.",0x1f);
             Ship::log(*(std::string *)(local_a4));
-            iVar19 = *(int *)(*(int *)(pSVar6 + 0x44) + 0x10);
+            iVar19 = *(int *)(*(int *)((char *)pSVar6 + 0x44) + 0x10);
             piVar7 = (int *)(iVar19 + 0x24c);
             if (iVar19 == 0) {
               piVar7 = (int *)&DAT_00000254;
@@ -1732,7 +1732,7 @@ void NPCShipManager::runSectorLogic(int param_1)
               pNVar5 = (NPCShipManager *)(-(uint)(iVar19 != 0) & iVar19 - 8U);
             }
             else {
-              iVar19 = *(int *)(*(int *)(pSVar6 + 0x44) + 8);
+              iVar19 = *(int *)(*(int *)((char *)pSVar6 + 0x44) + 8);
               if (iVar19 == 0) {
                 pNVar5 = (NPCShipManager *)0x0;
               }
@@ -1740,7 +1740,7 @@ void NPCShipManager::runSectorLogic(int param_1)
                 pNVar5 = (NPCShipManager *)(iVar19 + -8);
               }
             }
-            pSVar8 = (pNVar5)->getRandomSpaceStation(*(int *)(pSVar6 + 0x20),(Ship *)pNVar5);
+            pSVar8 = (pNVar5)->getRandomSpaceStation(*(int *)((char *)pSVar6 + 0x20),(Ship *)pNVar5);
             pSVar1 = (SpaceStation *)((char *)pSVar8 + 8);
             pSVar13 = pSVar1;
             if (0xf < *(uint *)((char *)pSVar8 + 0x1c)) {
@@ -1753,7 +1753,7 @@ void NPCShipManager::runSectorLogic(int param_1)
             if (pSVar8 != (SpaceStation *)0x0) {
               pGVar9 = (GameObject *)pSVar1;
             }
-            (*(ShipBehaviour **)(pSVar6 + 0x44))->giveTravelTask(pGVar9, (bool)uVar10);
+            (*(ShipBehaviour **)((char *)pSVar6 + 0x44))->giveTravelTask(pGVar9, (bool)uVar10);
           }
         }
         else if (*(int *)((char *)pNVar5 + 0x70) == 7) {
@@ -1810,12 +1810,12 @@ void NPCShipManager::runPoliceVesselLogic(Ship * param_1)
   // [cookie] pcVar5 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_28 = (NavPoint *)0x0;
-  iVar8 = *(int *)(param_1 + 0x44);
+  iVar8 = *(int *)((char *)param_1 + 0x44);
   if ((((iVar8 != 0) && (*(int *)(iVar8 + 0xd0) != 0)) &&
       (*(int *)(*(int *)(iVar8 + 0xd0) + 4) == 0)) &&
      (bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI), !bVar4)) {
     *(undefined4 *)(iVar8 + 4) = 1;
-    iVar8 = *(int *)(param_1 + 0x44);
+    iVar8 = *(int *)((char *)param_1 + 0x44);
   }
   if (*(int *)(iVar8 + 4) != 1) {
     // [seh] ExceptionList = local_10;
@@ -1823,13 +1823,13 @@ void NPCShipManager::runPoliceVesselLogic(Ship * param_1)
   }
   bVar4 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
   if (bVar4) {
-    pNVar13 = (*(Sector **)(param_1 + 0x24))->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
+    pNVar13 = (*(Sector **)((char *)param_1 + 0x24))->getRandomNavPointNotNear(MeshCategory(), Vec2(), 0.0f);
   }
   else {
     ghidra::str::ctor
               ((std::string *)&stack0xffffffa0,(std::string *)((char *)pGVar3 + 0x194));
     local_28 = (NavPoint *)getQuadrant(*(std::string *)(&stack0xffffffa0));
-    iVar8 = *(int *)(param_1 + 0x24);
+    iVar8 = *(int *)((char *)param_1 + 0x24);
     pNVar11 = (NavPoint *)0x0;
     iVar10 = *(int *)(iVar8 + 0xa8);
     iVar6 = *(int *)(iVar8 + 0xac) - iVar10 >> 2;
@@ -1921,7 +1921,7 @@ void NPCShipManager::runPoliceVesselLogic(Ship * param_1)
     // [seh] ExceptionList = local_10;
     return;
   }
-  iVar8 = *(int *)(param_1 + 0x44);
+  iVar8 = *(int *)((char *)param_1 + 0x44);
   if (*(int *)(iVar8 + 4) != 1) goto LAB_004abf2d;
   if (*(int *)(iVar8 + 0x30) != 0) {
     *(int *)(iVar8 + 0x2c) = *(int *)(iVar8 + 0x30);
