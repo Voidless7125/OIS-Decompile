@@ -46,10 +46,10 @@ void FogInstance::resetFog()
   do {
     local_18 = 8;
     do {
-      puVar6 = *(undefined4 **)local_14;
+      puVar6 = *(undefined4 **)((char *)local_14);
       uVar4 = 0;
-      uVar7 = (uint)((int)*(undefined4 **)(local_14 + 4) + (3 - (int)puVar6)) >> 2;
-      if (*(undefined4 **)(local_14 + 4) < puVar6) {
+      uVar7 = (uint)((int)*(undefined4 **)((char *)local_14 + 4) + (3 - (int)puVar6)) >> 2;
+      if (*(undefined4 **)((char *)local_14 + 4) < puVar6) {
         uVar7 = 0;
       }
       if (uVar7 != 0) {
@@ -60,10 +60,10 @@ void FogInstance::resetFog()
           uVar4 = uVar4 + 1;
           puVar6 = puVar6 + 1;
         } while (uVar4 != uVar7);
-        puVar6 = *(undefined4 **)local_14;
+        puVar6 = *(undefined4 **)((char *)local_14);
       }
-      *(undefined4 **)(local_14 + 4) = puVar6;
-      local_14 = local_14 + 0xc;
+      *(undefined4 **)((char *)local_14 + 4) = puVar6;
+      local_14 = (FogInstance *)((char *)local_14 + 0xc);
       local_18 = local_18 + -1;
     } while (local_18 != 0);
     local_1c = local_1c + -1;
@@ -103,7 +103,7 @@ void FogInstance::resetFog()
           *(float *)(local_28 + 4) = local_30;
           *(FogInstance **)(local_28 + 8) = local_14;
           *(AnimationFrames **)(local_28 + 0xc) = local_20;
-          this_00 = (ghidra::vector *)(local_24 + ((int)(fVar9 / 150.0) + (int)(fVar8 / 150.0) * 8) * 0xc)
+          this_00 = (ghidra::vector *)((char *)local_24 + ((int)(fVar9 / 150.0) + (int)(fVar8 / 150.0) * 8) * 0xc)
           ;
           *(int *)(local_28 + 0x10) = (int)(((float)(iVar2 % 0x19 + 0x4c) / 100.0) * 255.0);
           ppAVar1 = *(AnimationFrames ***)(this_00 + 4);
@@ -176,8 +176,8 @@ bool FogInstance::fogObscuresPoint(Vec2 hg_pdb_p0)
         if ((uVar9 < 8) && (uVar4 < 8)) {
           iVar2 = uVar3 + uVar9 * 8;
           uVar11 = 0;
-          iVar8 = *(int *)(this + iVar2 * 0xc);
-          if (*(int *)(this + iVar2 * 0xc + 4) - iVar8 >> 2 != 0) {
+          iVar8 = *(int *)(this->fogChunks + iVar2 * 0xc);
+          if (*(int *)(this->fogChunks + iVar2 * 0xc + 4) - iVar8 >> 2 != 0) {
             do {
               fVar12 = (*(Vec2 **)(iVar8 + uVar11 * 4))->getDistanceSq(*(Vec2 *)&param_2)
               ;
@@ -187,8 +187,8 @@ bool FogInstance::fogObscuresPoint(Vec2 hg_pdb_p0)
                 return true;
               }
               uVar11 = uVar11 + 1;
-              iVar8 = *(int *)(this + iVar2 * 0xc);
-            } while (uVar11 < (uint)(*(int *)(this + iVar2 * 0xc + 4) - iVar8 >> 2));
+              iVar8 = *(int *)(this->fogChunks + iVar2 * 0xc);
+            } while (uVar11 < (uint)(*(int *)(this->fogChunks + iVar2 * 0xc + 4) - iVar8 >> 2));
           }
         }
         uVar4 = uVar4 + 1;
