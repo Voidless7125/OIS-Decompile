@@ -172,19 +172,19 @@ int ShipModule::getHeight()
 void ShipModule::drainPower(float param_1)
 
 {
-  ShipModule SVar1;
+  char SVar1;
   float unaff_ESI;
   
   if (((char *)this)[99] != (byte)0x0) {
     ((char *)this)[0x60] = (byte)0x1;
     if (((char *)this)[0x62] == (byte)0x0) {
       if (0.0 < *(float *)(*(int *)((char *)this + 8) + 0xc0)) {
-        SVar1 = (ShipModule)(*(SystemManager **)((char *)this + 4))->drawPower(unaff_ESI);
+        SVar1 = (*(SystemManager **)((char *)this + 4))->drawPower(unaff_ESI);
         ((char *)this)[0x60] = SVar1;
       }
     }
     else if (0.0 < *(float *)(*(int *)((char *)this + 8) + 0xbc)) {
-      SVar1 = (ShipModule)(*(SystemManager **)((char *)this + 4))->drawPower(unaff_ESI);
+      SVar1 = (*(SystemManager **)((char *)this + 4))->drawPower(unaff_ESI);
       ((char *)this)[0x60] = SVar1;
       return;
     }
@@ -483,7 +483,7 @@ void ShipModule::damageModule(int param_1, int param_2)
   int iVar2;
   float fVar3;
   
-  (*(ComponentInterfaceInstance **)((char *)this + 0xc))->damage(param_1, param_2);
+  (*(ComponentInterfaceInstance **)((char *)this + 0xc))->damage(param_1, *(DamageType *)&param_2);
   if (((char *)this)[99] != (byte)0x0) {
     cVar1 = (**(code **)(*(int *)this + 0x14))();
     if (cVar1 == '\0') {
@@ -911,7 +911,7 @@ float ShipModule::runLogic(float param_1, Ship * param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] pVVar7 = (Vec2 *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  local_4c = (Ship *)param_1;
+  local_4c = (Ship *)param_2;
   local_50 = in_XMM1_Da;
   local_44 = this_;
   local_14 = pVVar7;
@@ -1035,14 +1035,14 @@ LAB_004af02d:
       iVar9 = *(int *)(*(int *)((char *)this_ + 8) + 4);
       if (iVar9 == 0xb) {
         ((char *)this_)[0x62] = (byte)0x0;
-        iVar9 = *(int *)((int)param_1 + 0xd4);
+        iVar9 = *(int *)((int)param_2 + 0xd4);
 joined_r0x004af501:
         if (iVar9 != 0) goto LAB_004af5c3;
       }
       else {
         if (iVar9 == 9) {
           ((char *)this_)[0x62] = (byte)0x0;
-          iVar9 = *(int *)((int)param_1 + 0xd4);
+          iVar9 = *(int *)((int)param_2 + 0xd4);
           goto joined_r0x004af501;
         }
         if (iVar9 == 8) {
@@ -1055,7 +1055,7 @@ joined_r0x004af501:
             }
             bVar6 = (pWVar19)->isSpinningUp();
             if (bVar6) {
-              (this_01)->addLogLine(*(LogPriority *)((int)param_1 + 0x224), (char *)&DAT_00000002);
+              (this_01)->addLogLine(*(LogPriority *)((int)param_2 + 0x224), (char *)&DAT_00000002);
               iVar9 = *(int *)(*(int *)(*(int *)((char *)this_ + 4) + 0x20) + 0x30);
               if (iVar9 == -1) {
                 iVar9 = 0;
@@ -1067,7 +1067,7 @@ joined_r0x004af501:
               *(undefined1 *)(iVar9 + 0x3bc) = 0;
             }
           }
-          *(undefined1 *)(*(int *)(*(int *)((int)param_1 + 0x40) + 0x20) + 0x62) = 0;
+          *(undefined1 *)(*(int *)(*(int *)((int)param_2 + 0x40) + 0x20) + 0x62) = 0;
           goto LAB_004af5c3;
         }
         if (iVar9 == 0xf) {
@@ -1076,39 +1076,39 @@ joined_r0x004af501:
         else {
           if ((iVar9 != 0xe) || (((char *)this_)[0x62] == (byte)0x0)) goto LAB_004af5c3;
           ((char *)this_)[0x62] = (byte)0x0;
-          *(undefined1 **)((int)param_1 + 0x160) = &DAT_bf800000;
+          *(undefined1 **)((int)param_2 + 0x160) = &DAT_bf800000;
         }
       }
-      (this_00)->addLogLine(*(LogPriority *)((int)param_1 + 0x224), (char *)0x3);
+      (this_00)->addLogLine(*(LogPriority *)((int)param_2 + 0x224), (char *)0x3);
     }
     else {
       iVar9 = *(int *)(iVar9 + 4);
       if (iVar9 == 0xb) {
         (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
-        ((Ship *)param_1)->accelerate((double)CONCAT44(unaff_EDI,pVVar7));
+        ((Ship *)param_2)->accelerate((double)CONCAT44(unaff_EDI,pVVar7));
       }
       else if (iVar9 == 9) {
         if (*(int *)((char *)this_ + 0x34) == 1) {
           iVar9 = (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
           fVar29 = *(float *)(*(int *)((char *)this_ + 8) + 0x104) * ((float)iVar9 / 100.0) * local_50 +
-                   *(float *)((int)param_1 + 0x120);
+                   *(float *)((int)param_2 + 0x120);
 LAB_004af344:
-          *(float *)((int)param_1 + 0x120) = fVar29;
+          *(float *)((int)param_2 + 0x120) = fVar29;
         }
         else if (*(int *)((char *)this_ + 0x34) == 2) {
           iVar9 = (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
-          fVar29 = *(float *)((int)param_1 + 0x120) -
+          fVar29 = *(float *)((int)param_2 + 0x120) -
                    *(float *)(*(int *)((char *)this_ + 8) + 0x104) * ((float)iVar9 / 100.0) * local_50;
           goto LAB_004af344;
         }
-        fVar29 = *(float *)((int)param_1 + 0x120);
+        fVar29 = *(float *)((int)param_2 + 0x120);
         if (fVar29 < 360.0) {
           if (fVar29 < 0.0) {
-            *(float *)((int)param_1 + 0x120) = fVar29 + 360.0;
+            *(float *)((int)param_2 + 0x120) = fVar29 + 360.0;
           }
         }
         else {
-          *(float *)((int)param_1 + 0x120) = fVar29 - 360.0;
+          *(float *)((int)param_2 + 0x120) = fVar29 - 360.0;
         }
       }
       else if (iVar9 == 8) {
@@ -1190,7 +1190,7 @@ LAB_004af5c3:
       pSVar24 = (ShipModule *)((char *)pSVar24 + 4);
       iVar9 = iVar9 + -1;
       this_ = local_44;
-      param_1 = (float)local_4c;
+      param_2 = local_4c;
     } while (iVar9 != 0);
   }
   if (((*(int *)(*(int *)((char *)this_ + 8) + 4) == 0xc) &&
@@ -1202,10 +1202,10 @@ LAB_004af5c3:
     // [seh] local_8 = 0xffffffff;
     local_40 = GameData::getShipWithinDistance(0, Vec2(), 0.0f, nullptr, false);
     if (local_40 != (Ship *)0x0) {
-      local_18 = (undefined1 *)(float)*(double *)((int)param_1 + 0x30);
-      local_20 = CONCAT44((float)*(double *)((int)param_1 + 0x28),(undefined4)local_20);
+      local_18 = (undefined1 *)(int)(float)*(double *)((int)param_2 + 0x30);
+      local_20 = CONCAT44((float)*(double *)((int)param_2 + 0x28),(undefined4)local_20);
       local_48 = (float)*(double *)((char *)local_40 + 0x28);
-      local_44 = (ShipModule *)(float)*(double *)((char *)local_40 + 0x30);
+      local_44 = (ShipModule *)(int)(float)*(double *)((char *)local_40 + 0x30);
       // [seh] local_8 = 5;
       fastDistance(pVVar7,unaff_EDI);
       // [seh] local_8 = 0xffffffff;
@@ -1244,14 +1244,14 @@ LAB_004af5c3:
       }
       local_18 = (undefined1 *)&stack0xffffff7c;
       ghidra::str::ctor
-                ((std::string *)&stack0xffffff7c,(std::string *)((int)param_1 + 0x238));
+                ((std::string *)&stack0xffffff7c,(std::string *)((int)param_2 + 0x238));
       // [seh] local_8 = 9;
       pPVar15 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
       (pPVar15)->addShake(*(std::string *)(&stack0xffffff7c), 0.0f, 0.0f);
       iVar9 = -1;
       SVar31 = 0x21;
-      pSVar30 = (Ship *)param_1;
+      pSVar30 = (Ship *)param_2;
       pSVar16 = ghidra::any_singleton();
       (pSVar16)->playSound(pSVar30, SVar31, iVar9);
       iVar9 = (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
@@ -1275,18 +1275,18 @@ LAB_004af5c3:
         pSVar30 = *(Ship **)((char *)this_ + 0x18);
         this_03 = extraout_ECX_01;
         if (((pSVar30 == (Ship *)0x0) || (((byte *)pSVar30)[0x168] != (byte)0x0)) ||
-           (bVar6 = ((Ship *)param_1)->canCurrentlyDetect(pSVar30), this_03 = this_02, !bVar6)) {
-          (this_03)->addLogLine(*(LogPriority *)((int)param_1 + 0x224), (char *)0x3);
+           (bVar6 = ((Ship *)param_2)->canCurrentlyDetect(pSVar30), this_03 = this_02, !bVar6)) {
+          (this_03)->addLogLine(*(LogPriority *)((int)param_2 + 0x224), (char *)0x3);
           ((char *)this_)[0x62] = (byte)0x0;
           *(int *)((char *)this_ + 0x6c) = -0x40000000;
         }
         else if ((((char *)this_)[0x60] == (byte)0x0) || (((char *)this_)[0x62] == (byte)0x0)) {
-          (this_02)->addLogLine(*(LogPriority *)((int)param_1 + 0x224), (char *)0x3);
+          (this_02)->addLogLine(*(LogPriority *)((int)param_2 + 0x224), (char *)0x3);
           ((char *)this_)[0x62] = (byte)0x0;
           *(int *)((char *)this_ + 0x6c) = -0x40000000;
         }
         else {
-          bVar6 = (pSVar30)->canCurrentlyDetect((Ship *)param_1);
+          bVar6 = (pSVar30)->canCurrentlyDetect((Ship *)param_2);
           if (bVar6) {
             debugPrint("DETAIL","Hack failed - target detected us.");
             pHVar22 = extraout_ECX_02;
@@ -1294,7 +1294,7 @@ LAB_004af5c3:
               Singleton<HackEngine>::instance = (HackEngine *)operator_new(1);
               pHVar22 = extraout_ECX_03;
             }
-            (pHVar22)->failHack((Ship *)param_1);
+            (pHVar22)->failHack((Ship *)param_2);
             ((char *)this_)[0x62] = (byte)0x0;
             *(int *)((char *)this_ + 0x6c) = -0x40000000;
           }
@@ -1308,7 +1308,7 @@ LAB_004af5c3:
           Singleton<HackEngine>::instance = (HackEngine *)operator_new(1);
           pHVar22 = extraout_ECX_00;
         }
-        (pHVar22)->performHack((Ship *)param_1,*(CommsData **)((char *)g_gameData + 300),
+        (pHVar22)->performHack((Ship *)param_2,*(CommsData **)((char *)g_gameData + 300),
                    *(BankAccount **)((char *)g_gameData + 0x124));
         if (*(char *)(*(int *)(*(int *)((char *)this_ + 4) + 0x48) + 0x234) != '\0') {
           local_18 = (undefined1 *)&stack0xffffff7c;
@@ -1357,7 +1357,7 @@ LAB_004af5c3:
           local_28 = 0;
           local_24 = 0xf;
           local_38[0] = (void *)((uint)local_38[0] & 0xffffff00);
-          param_1 = (float)local_4c;
+          param_2 = local_4c;
         }
       }
       ((char *)this_)[0x62] = (byte)0x0;
@@ -1372,28 +1372,28 @@ LAB_004af5c3:
     if ((int)uVar25 < 1) {
       if ((int)uVar25 < 0) {
         uVar25 = ~uVar25;
-        local_44 = (ShipModule *)((Ship *)param_1)->getNextEmptyCargoPod();
+        local_44 = (ShipModule *)((Ship *)param_2)->getNextEmptyCargoPod();
         if (((0xd < (int)uVar25) || (local_44 == (ShipModule *)0xffffffff)) ||
-           (bVar6 = (*(CargoHold **)((int)param_1 + 0x1f8))->podExists((int)local_44), bVar6
+           (bVar6 = (*(CargoHold **)((int)param_2 + 0x1f8))->podExists((int)local_44), bVar6
            )) goto LAB_004b0245;
         (this_04)->addPod((int)local_44);
         puVar4 = *(undefined8 **)
-                  (*(int *)(*(int *)((int)param_1 + 0x174) + 0xe8) + 0xc + uVar25 * 4);
+                  (*(int *)(*(int *)((int)param_2 + 0x174) + 0xe8) + 0xc + uVar25 * 4);
         uVar1 = *puVar4;
-        puVar3 = *(undefined2 **)(*(int *)((int)param_1 + 0x1f8) + 0xc + (int)local_44 * 4);
+        puVar3 = *(undefined2 **)(*(int *)((int)param_2 + 0x1f8) + 0xc + (int)local_44 * 4);
         local_18 = *(undefined1 **)(puVar4 + 1);
         local_20._0_2_ = (undefined2)uVar1;
         *puVar3 = (undefined2)local_20;
         local_20._2_1_ = (undefined1)((ulonglong)uVar1 >> 0x10);
         *(undefined1 *)(puVar3 + 1) = local_20._2_1_;
-        *(undefined4 *)(*(int *)(*(int *)((int)param_1 + 0x1f8) + 0xc + (int)local_44 * 4) + 4) =
+        *(undefined4 *)(*(int *)(*(int *)((int)param_2 + 0x1f8) + 0xc + (int)local_44 * 4) + 4) =
              *(undefined4 *)
-              (*(int *)(*(int *)(*(int *)((int)param_1 + 0x174) + 0xe8) + 0xc + uVar25 * 4) + 4);
-        *(undefined4 *)(*(int *)(*(int *)((int)param_1 + 0x1f8) + 0xc + (int)local_44 * 4) + 8) =
+              (*(int *)(*(int *)(*(int *)((int)param_2 + 0x174) + 0xe8) + 0xc + uVar25 * 4) + 4);
+        *(undefined4 *)(*(int *)(*(int *)((int)param_2 + 0x1f8) + 0xc + (int)local_44 * 4) + 8) =
              *(undefined4 *)
-              (*(int *)(*(int *)(*(int *)((int)param_1 + 0x174) + 0xe8) + 0xc + uVar25 * 4) + 8);
+              (*(int *)(*(int *)(*(int *)((int)param_2 + 0x174) + 0xe8) + 0xc + uVar25 * 4) + 8);
         local_20 = uVar1;
-        (*(CargoHold **)(*(int *)((int)param_1 + 0x174) + 0xe8))->removePod(uVar25);
+        (*(CargoHold **)(*(int *)((int)param_2 + 0x174) + 0xe8))->removePod(uVar25);
         local_18 = (undefined1 *)&stack0xffffff7c;
         ghidra::str::assign((std::string *)&stack0xffffff7c,"cargo_collected",0xf);
         // [seh] local_8 = 0xf;
@@ -1413,7 +1413,7 @@ LAB_004af5c3:
         // [seh] local_8 = 0xffffffff;
         Analytics::logEvent(*(std::string *)(&stack0xffffff78), *(std::string *)(aSStack_a0), *(std::string *)(abStack_b8), 0.0f);
         debugPrint("DETAIL","Transfered %dx goodID %d from moored object to ship");
-        local_4c = *(Ship **)((int)param_1 + 0x174);
+        local_4c = *(Ship **)((int)param_2 + 0x174);
         pbVar17 = (std::string *)((char *)local_4c + 0x98);
         bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)pVVar7,(uint)unaff_EDI);
         pSVar26 = (SyntheticObject *)local_4c;
@@ -1431,7 +1431,7 @@ LAB_004af5c3:
             if (iVar9 != -1) {
 LAB_004b016d:
               pbVar17 = local_5c;
-              bVar6 = (*(CargoHold **)(*(int *)((int)param_1 + 0x174) + 0xe8))->podExists(iVar9);
+              bVar6 = (*(CargoHold **)(*(int *)((int)param_2 + 0x174) + 0xe8))->podExists(iVar9);
               if (!bVar6) {
                 local_18 = (undefined1 *)&stack0xffffff7c;
                 ghidra::str::ctor((std::string *)&stack0xffffff7c,pbVar17);
@@ -1457,7 +1457,7 @@ LAB_004b016d:
           }
           // [seh] local_8 = 0xffffffff;
           ghidra::lib::vector___Tidy((ghidra::vector *)&local_5c);
-          pSVar26 = *(SyntheticObject **)((int)param_1 + 0x174);
+          pSVar26 = *(SyntheticObject **)((int)param_2 + 0x174);
         }
         iVar9 = *(int *)((char *)pSVar26 + 0xe8);
         if (iVar9 != 0) {
@@ -1479,26 +1479,26 @@ LAB_004b016d:
     else {
       iVar9 = uVar25 - 1;
       local_44 = (ShipModule *)
-                 (*(SyntheticObject **)((int)param_1 + 0x174))->getNextEmptyCargoPod();
+                 (*(SyntheticObject **)((int)param_2 + 0x174))->getNextEmptyCargoPod();
       if (((iVar9 < 0xe) &&
-          (bVar6 = (*(CargoHold **)((int)param_1 + 0x1f8))->podExists(iVar9), bVar6)) &&
+          (bVar6 = (*(CargoHold **)((int)param_2 + 0x1f8))->podExists(iVar9), bVar6)) &&
          (local_44 != (ShipModule *)0xffffffff)) {
-        (*(CargoHold **)(*(int *)((int)param_1 + 0x174) + 0xe8))->addPod((int)local_44);
+        (*(CargoHold **)(*(int *)((int)param_2 + 0x174) + 0xe8))->addPod((int)local_44);
         puVar3 = *(undefined2 **)
-                  (*(int *)(*(int *)((int)param_1 + 0x174) + 0xe8) + 0xc + (int)local_44 * 4);
-        uVar1 = **(undefined8 **)(*(int *)((int)param_1 + 0x1f8) + 0xc + iVar9 * 4);
+                  (*(int *)(*(int *)((int)param_2 + 0x174) + 0xe8) + 0xc + (int)local_44 * 4);
+        uVar1 = **(undefined8 **)(*(int *)((int)param_2 + 0x1f8) + 0xc + iVar9 * 4);
         local_20._0_2_ = (undefined2)uVar1;
         *puVar3 = (undefined2)local_20;
         local_20._2_1_ = (undefined1)((ulonglong)uVar1 >> 0x10);
         *(undefined1 *)(puVar3 + 1) = local_20._2_1_;
         *(undefined4 *)
-         (*(int *)(*(int *)(*(int *)((int)param_1 + 0x174) + 0xe8) + 0xc + (int)local_44 * 4) + 4) =
-             *(undefined4 *)(*(int *)(*(int *)((int)param_1 + 0x1f8) + 0xc + iVar9 * 4) + 4);
+         (*(int *)(*(int *)(*(int *)((int)param_2 + 0x174) + 0xe8) + 0xc + (int)local_44 * 4) + 4) =
+             *(undefined4 *)(*(int *)(*(int *)((int)param_2 + 0x1f8) + 0xc + iVar9 * 4) + 4);
         *(undefined4 *)
-         (*(int *)(*(int *)(*(int *)((int)param_1 + 0x174) + 0xe8) + 0xc + (int)local_44 * 4) + 8) =
-             *(undefined4 *)(*(int *)(*(int *)((int)param_1 + 0x1f8) + 0xc + iVar9 * 4) + 8);
+         (*(int *)(*(int *)(*(int *)((int)param_2 + 0x174) + 0xe8) + 0xc + (int)local_44 * 4) + 8) =
+             *(undefined4 *)(*(int *)(*(int *)((int)param_2 + 0x1f8) + 0xc + iVar9 * 4) + 8);
         local_20 = uVar1;
-        (*(CargoHold **)((int)param_1 + 0x1f8))->removePod(iVar9);
+        (*(CargoHold **)((int)param_2 + 0x1f8))->removePod(iVar9);
         debugPrint("DETAIL","Transfered %dx goodID %d from ship to moored object");
       }
       else {
@@ -1527,13 +1527,13 @@ LAB_004b0257:
   }
   if (((char *)this_)[99] != (byte)0x0) {
     if (((char *)this_)[0x62] == (byte)0x0) {
-      local_4c = (Ship *)(float)*(int *)(*(int *)((char *)this_ + 8) + 0xd4);
+      local_4c = (Ship *)(int)(float)*(int *)(*(int *)((char *)this_ + 8) + 0xd4);
       (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEmissionsModifier()
       ;
     }
     else {
-      local_40 = (Ship *)((float)*(int *)((char *)this_ + 100) / 100.0);
-      local_4c = (Ship *)(float)*(int *)(*(int *)((char *)this_ + 8) + 0xcc);
+      local_40 = (Ship *)(int)((float)*(int *)((char *)this_ + 100) / 100.0);
+      local_4c = (Ship *)(int)(float)*(int *)(*(int *)((char *)this_ + 8) + 0xcc);
       (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEmissionsModifier()
       ;
     }
