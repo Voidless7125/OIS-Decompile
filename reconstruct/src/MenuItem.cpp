@@ -13,9 +13,9 @@ MenuItem::~MenuItem()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  uVar1 = *(uint *)((char *)this + 0x60);
+  uVar1 = (*(uint *)((char *)&this->scenarioName + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x4c);
+    pvVar2 = (*(void **)&this->scenarioName);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -25,12 +25,12 @@ MenuItem::~MenuItem()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x5c) = 0;
-  *(undefined4 *)((char *)this + 0x60) = 0xf;
-  ((char *)this)[0x4c] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x48);
+  (*(undefined4 *)((char *)&this->scenarioName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->scenarioName + 0x14)) = 0xf;
+  (*(char *)&this->scenarioName) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->trigger + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x34);
+    pvVar2 = (*(void **)&this->trigger);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -40,12 +40,12 @@ MenuItem::~MenuItem()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x44) = 0;
-  *(undefined4 *)((char *)this + 0x48) = 0xf;
-  ((char *)this)[0x34] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x30);
+  (*(undefined4 *)((char *)&this->trigger + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->trigger + 0x14)) = 0xf;
+  (*(char *)&this->trigger) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x1c + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x1c);
+    pvVar2 = (*(void **)&this->field_0x1c);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -55,12 +55,12 @@ MenuItem::~MenuItem()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x2c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0xf;
-  ((char *)this)[0x1c] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x18);
+  (*(undefined4 *)((char *)&this->field_0x1c + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x1c + 0x14)) = 0xf;
+  (*(char *)&this->field_0x1c) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->label + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 4);
+    pvVar2 = (*(void **)&this->label);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -74,9 +74,9 @@ LAB_00439a75:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x14) = 0;
-  *(undefined4 *)((char *)this + 0x18) = 0xf;
-  ((char *)this)[4] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->label + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->label + 0x14)) = 0xf;
+  (*(char *)&this->label) = (byte)0x0;
   return;
 }
 
@@ -104,18 +104,18 @@ MenuItem::MenuItem(undefined4 param_1, void * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 2;
-  *(undefined4 *)this = param_1;
-  ghidra::str::ctor((std::string *)((char *)this + 4),(std::string *)&param_3);
+  this->id = param_1;
+  ghidra::str::ctor((std::string *)&this->label,(std::string *)&param_3);
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x1c),(std::string *)&stack0x00000038);
+            ((std::string *)&this->field_0x1c,(std::string *)&stack0x00000038);
   // [seh] local_8 = CONCAT31(local_8._1_3_,4);
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x34),(std::string *)&stack0x00000020);
-  *(undefined4 *)((char *)this + 0x5c) = 0;
-  *(undefined4 *)((char *)this + 0x60) = 0xf;
-  ((char *)this)[0x4c] = (byte)0x0;
-  ((char *)this)[100] = (byte)0x0;
+            ((std::string *)&this->trigger,(std::string *)&stack0x00000020);
+  (*(undefined4 *)((char *)&this->scenarioName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->scenarioName + 0x14)) = 0xf;
+  (*(char *)&this->scenarioName) = (byte)0x0;
+  (*(byte *)&this->field_0x64) = (byte)0x0;
   if (0xf < in_stack_0000001c) {
     pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
     pvVar1 = param_3;
