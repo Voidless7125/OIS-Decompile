@@ -72,7 +72,9 @@ public:
     void removeAllWeapons();
     void removeShip(Ship * param_1);
     Ship * getShip(int param_1);
-    Ship * getShip(char * param_2);
+    // PDB: ?getShip@Sector@@QAEPAVShip@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+    //    = Ship * __thiscall Sector::getShip(std::string)  (by value; no char* overload in PDB)
+    Ship * getShip(std::string param_2);
     Ship * getShipClosestTo(Vec2 param_1, int param_2);
     Ship * getSpaceStationClosestTo();
     float getAngleToNearestStar(undefined4 param_2, undefined4 param_3);
@@ -80,7 +82,10 @@ public:
     void clearBounties();
     void setNewBounties();
     NavPoint * getNavPointNear();
-    NavPoint * getNavPointNearZoneSet(char * param_2);
+    // PDB: ?getNavPointNearZoneSet@Sector@@QAEPAVNavPoint@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@Z
+    //    = NavPoint * __thiscall Sector::getNavPointNearZoneSet(std::string, float)
+    // Disasm AIPatrol::doneAtLocation 0x4fd990-0x4fd9a9: string copy pushed, xmm2 = 20.0f
+    NavPoint * getNavPointNearZoneSet(std::string param_2, float param_3);
     int getNavMeshIDClosestTo(undefined4 param_2, undefined4 param_3, char param_4);
     NavPoint * getNavPoint(int param_1, NavPointType param_2);
     NavPoint * getNavPoint(int param_1);
