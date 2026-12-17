@@ -6,7 +6,26 @@
 
 class UI_DockVisualisation {
 public:
+// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_DockVisualisation.c
+// (3 definitions, 19 receiver-relative accesses -> 4 distinct offsets, 1 own +0x428) and the
+// factory Screen_Custom.c:533-541 (widget type 0x18: `operator_new(0x430)` :534, ScreenElement
+// ctor :536-539, vftable :540, reticule Sprite* +0x428 zeroed :541) plus the vector deleting
+// dtor UI_DockVisualisation.c:43 `operator_delete(this, 0x430)`.
+//
+// sizeof(UI_DockVisualisation) == 0x430 (1072).  32-bit MSVC: pointers 4 bytes.
+// Base is ScreenElement 0x428 (dtor :39-41 resets ScreenElement::vftable and destroys Widget at
+// +0x290 / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots
+// +0x10c/+0x290, dirty byte +0x288, Widget at +0x290) are inherited ScreenElement fields.
+// Own layout: reticuleSprite Sprite* +0x428, tail pad +0x42c.
+// Evidence: .agent/ui_dockvisualisation_offsets.md; asserts in
+// .agent/check_ui_dockvisualisation_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288); factory Screen_Custom.c:536-539, dtor UI_DockVisualisation.c:39-41
+    Sprite * reticuleSprite;                   // +0x428  docking reticule Sprite: loaded in render from "DockingReticule.png" (:64-66) and attached through virtual +0x10c (:68); released/zeroed by cleanupRender (:9-12) and the dtor (:35-38); zeroed by the factory (Screen_Custom.c:541)
+    char pad_0x42c[4];                         // +0x42c  tail padding to sizeof(UI_DockVisualisation) == 0x430
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void cleanupRender();
     void render();
     static undefined4 vftable;  // data symbol used as UI_DockVisualisation::vftable
 };
+static_assert(sizeof(UI_DockVisualisation) == 0x430, "sizeof(UI_DockVisualisation)");

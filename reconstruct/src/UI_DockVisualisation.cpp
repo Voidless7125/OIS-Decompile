@@ -8,9 +8,9 @@
 void UI_DockVisualisation::cleanupRender()
 
 {
-  if (*(int **)((char *)this + 0x428) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x428) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x428) = 0;
+  if ((*(int **)&this->reticuleSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->reticuleSprite) + 0x138))(1);
+    (*(undefined4 *)&this->reticuleSprite) = 0;
   }
   return;
 }
@@ -31,7 +31,7 @@ void UI_DockVisualisation::render()
   abStack_24[0] = (std::string)0x0;
   ghidra::str::assign(abStack_24,"DockingReticule.png",0x13);
   pSStack_10 = loadSprite(*(std::string *)(abStack_24));
-  *(Sprite **)((char *)this + 0x428) = pSStack_10;
+  this->reticuleSprite = pSStack_10;
   uStack_14 = 0x56902a;
   (**(code **)(*(int *)this + 0x10c))();
   **(undefined1 **)((char *)this + 0x288) = 1;
