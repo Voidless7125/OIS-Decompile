@@ -8,16 +8,16 @@
 void UI_PowerDetailScreen::cleanupRender()
 
 {
-  if (*(UIRectangle **)((char *)this + 0x444) != (UIRectangle *)0x0) {
-    (*(UIRectangle **)((char *)this + 0x444))->cleanupAll();
-    if (*(int **)((char *)this + 0x444) != (int *)0x0) {
-      (**(code **)(**(int **)((char *)this + 0x444) + 0x138))(1);
-      *(undefined4 *)((char *)this + 0x444) = 0;
+  if (this->detailRect != (UIRectangle *)0x0) {
+    (this->detailRect)->cleanupAll();
+    if ((*(int **)&this->detailRect) != (int *)0x0) {
+      (**(code **)(*(*(int **)&this->detailRect) + 0x138))(1);
+      (*(undefined4 *)&this->detailRect) = 0;
     }
   }
-  if (*(int **)((char *)this + 0x440) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x440) = 0;
+  if ((*(int **)&this->detailLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->detailLabel) + 0x138))(1);
+    (*(undefined4 *)&this->detailLabel) = 0;
   }
   return;
 }
@@ -54,14 +54,14 @@ void UI_PowerDetailScreen::render()
   puVar4 = (undefined3 *)new (local_13) cocos2d::Color3B('X',0xa1,'^');
   piVar5 = (int *)new (pUVar3) UIRectangle(*(undefined4 *)((char *)this + 0x2a0),*(undefined4 *)((char *)this + 0x2a4),
                              CONCAT13(extraout_var,*puVar4));
-  *(int **)((char *)this + 0x444) = piVar5;
+  (*(int **)&this->detailRect) = piVar5;
   local_1c = 0;
   local_18 = (UIRectangle *)0x0;
   // [seh] local_8 = 1;
   (**(code **)(*piVar5 + 0xa0))(&local_1c,uVar2);
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x444) + 0x48))(0,0);
-  (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x444));
+  (**(code **)(*(*(int **)&this->detailRect) + 0x48))(0,0);
+  (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->detailRect));
   updateRender();
   **(undefined1 **)((char *)this + 0x288) = 1;
   iVar1 = *(int *)this;
@@ -141,7 +141,7 @@ void UI_PowerDetailScreen::updateText()
   if ((uVar1 == 0xffffffff) ||
      (iVar11 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40), iVar2 = *(int *)(iVar11 + 0x3c),
      (uint)(*(int *)(iVar11 + 0x40) - iVar2 >> 2) <= uVar1)) {
-    ghidra::str::assign((std::string *)((char *)this + 0x428),"",0);
+    ghidra::str::assign((std::string *)&this->detailText,"",0);
     goto LAB_00580667;
   }
   this_00 = *(ShipModule **)(iVar2 + uVar1 * 4);
@@ -156,17 +156,17 @@ void UI_PowerDetailScreen::updateText()
   }
   // [seh] puStack_20 = &stack0xfffffffc;
   pwVar8 = (word *)strUsingArgs((char *)local_3c,"`%%%s %s\n",puVar7,piVar13,local_24);
-  this_01 = (word *)((char *)this + 0x428);
+  this_01 = (word *)&this->detailText;
   if (this_01 != pwVar8) {
     // [mislabelled-dtor] word::~word(this_01);
     uVar9 = *(undefined4 *)(pwVar8 + 4);
     uVar18 = *(undefined4 *)(pwVar8 + 8);
     uVar5 = *(undefined4 *)(pwVar8 + 0xc);
     *(undefined4 *)this_01 = *(undefined4 *)pwVar8;
-    *(undefined4 *)((char *)this + 0x42c) = uVar9;
-    *(undefined4 *)((char *)this + 0x430) = uVar18;
-    *(undefined4 *)((char *)this + 0x434) = uVar5;
-    *(undefined8 *)((char *)this + 0x438) = *(undefined8 *)(pwVar8 + 0x10);
+    (*(undefined4 *)((char *)&this->detailText + 0x4)) = uVar9;
+    (*(undefined4 *)((char *)&this->detailText + 0x8)) = uVar18;
+    (*(undefined4 *)((char *)&this->detailText + 0xc)) = uVar5;
+    (*(undefined8 *)((char *)&this->detailText + 0x10)) = *(undefined8 *)(pwVar8 + 0x10);
     *(undefined4 *)(pwVar8 + 0x10) = 0;
     *(undefined4 *)(pwVar8 + 0x14) = 0xf;
     *pwVar8 = (word)0x0;
@@ -709,18 +709,18 @@ void UI_PowerDetailScreen::updateRender()
   // [seh] puStack_c = &DAT_005cb969;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  iVar1 = *(int *)((char *)this + 0x440);
+  iVar1 = (*(int *)&this->detailLabel);
   if (iVar1 == 0) {
-    ghidra::str::ctor(abStack_44,(std::string *)((char *)this + 0x428));
+    ghidra::str::ctor(abStack_44,(std::string *)&this->detailText);
     pUVar3 = UIText::create(*(std::string *)(abStack_44), 0.0f, false);
-    *(UIText **)((char *)this + 0x440) = pUVar3;
+    this->detailLabel = pUVar3;
     // [seh] local_8 = 0;
     (**(code **)(*(int *)pUVar3 + 0xa0))();
     // [seh] local_8 = 0xffffffff;
     uStack_38 = 0x40000000;
     uStack_3c = 0x580749;
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x48))();
-    uStack_3c = *(undefined4 *)((char *)this + 0x440);
+    (**(code **)(*(*(int **)&this->detailLabel) + 0x48))();
+    uStack_3c = (*(undefined4 *)&this->detailLabel);
     uStack_40 = 0x580759;
     (**(code **)(*(int *)this + 0x10c))();
   }
@@ -737,8 +737,8 @@ void UI_PowerDetailScreen::updateRender()
       // [seh] ExceptionList = local_10;
       return;
     }
-    ghidra::str::ctor(abStack_44,(std::string *)((char *)this + 0x428));
-    (*(UIText **)((char *)this + 0x440))->setText(1, 0);
+    ghidra::str::ctor(abStack_44,(std::string *)&this->detailText);
+    (this->detailLabel)->setText(1, 0);
   }
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;

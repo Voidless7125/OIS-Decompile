@@ -6,6 +6,27 @@
 
 class UI_PowerDetailScreen {
 public:
+// M2 batch 5 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_PowerDetailScreen.c
+// (6 definitions, 85 receiver-relative accesses -> 8 distinct own offsets 0x428..0x444) and the factory
+// Screen_Custom.c:354-364 (renderPowerDetail case 0xd: `pRVar4 = operator_new(0x448);` at :354,
+// ScreenElement ctor :357-359, vftable stored :360, embedded std::string +0x428 initialised
+// len +0x438 = 0 / cap +0x43c = 0xf / first byte 0 :361-363, UIText* +0x440 zeroed :364) plus the
+// vector deleting dtor UI_PowerDetailScreen.c:58 (`operator_delete(this, 0x448)`).
+//
+// sizeof(UI_PowerDetailScreen) == 0x448 (1096).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// Base is ScreenElement 0x428 (dtor :54-56 resets ScreenElement::vftable and destroys Widget at +0x290
+// / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots +0x10c/+0x290,
+// ScreenInterface* dirty byte +0x288, Widget content size +0x2a0/+0x2a4) are inherited ScreenElement
+// fields.
+// Own layout: embedded detail std::string (+0x428..+0x43f), the UIText label (+0x440) and the
+// UIRectangle backdrop (+0x444).
+// Evidence: .agent/ui_powerdetailscreen_offsets.md; asserts in
+// .agent/check_ui_powerdetailscreen_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:357-359, dtor UI_PowerDetailScreen.c:54-56
+    std::string detailText;                    // +0x428  embedded detail text string (0x18 bytes: SSO buffer +0x428, size +0x438, cap +0x43c): factory initialises it empty (Screen_Custom.c:361-363); updateText clears it (:205) or move-assigns strUsingArgs("`%%%s %s\n") into it (:219-234); updateRender copies it into detailLabel (:775, :801); dtor frees the heap buffer when cap > 0xf and resets len/cap/first byte (:36-53)
+    UIText * detailLabel;                      // +0x440  detail UIText: zeroed by the factory (Screen_Custom.c:364); created by UIText::create in updateRender when null (:776-777), positioned via vtable +0x48 (:779-783), attached through the element virtual +0x10c (:784-786), refreshed with setText (:802); released/zeroed by cleanupRender (:77-79) and the dtor (:32-35)
+    UIRectangle * detailRect;                  // +0x444  UIRectangle backdrop: created with operator_new(0x290) in render (:110-117) sized to the Widget (+0x2a0,+0x2a4), placed at (0,0) and attached through virtual +0x10c (:121-124); cleaned via UIRectangle::cleanupAll and released/zeroed by cleanupRender (:70-74) and the dtor (:25-31)
+
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
@@ -13,3 +34,4 @@ public:
     void updateRender();
     static undefined4 vftable;  // data symbol used as UI_PowerDetailScreen::vftable
 };
+static_assert(sizeof(UI_PowerDetailScreen) == 0x448, "sizeof(UI_PowerDetailScreen)");
