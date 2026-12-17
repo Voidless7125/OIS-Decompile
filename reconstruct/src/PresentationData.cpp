@@ -190,7 +190,7 @@ bool PresentationData::doMapZoomIn(Ship * param_1, double param_2, double param_
   SVar1 = 9;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
-  if ((double)CONCAT44(param_2._0_4_,in_stack_00000008) == 0.0) {
+  if ((double)CONCAT44(*(undefined4 *)&param_2,in_stack_00000008) == 0.0) {
     m_mapZoomLevel = m_mapZoomLevel + -1;
     if (m_mapZoomLevel < 1) {
       m_mapZoomLevel = 1;
@@ -220,7 +220,7 @@ bool PresentationData::doMapZoomOut(Ship * param_1, double param_2, double param
   SVar1 = 8;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
-  if ((double)CONCAT44(param_2._0_4_,in_stack_00000008) == 0.0) {
+  if ((double)CONCAT44(*(undefined4 *)&param_2,in_stack_00000008) == 0.0) {
     m_mapZoomLevel = m_mapZoomLevel + 1;
     if (4 < m_mapZoomLevel) {
       m_mapZoomLevel = 4;
@@ -250,7 +250,7 @@ bool PresentationData::doRecenterMapOnShip(Ship * param_1, double param_2, doubl
   SVar1 = 9;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
-  if ((double)CONCAT44(param_2._0_4_,in_stack_00000008) != 0.0) {
+  if ((double)CONCAT44(*(undefined4 *)&param_2,in_stack_00000008) != 0.0) {
     PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28);
     m_tabletLockToShip = true;
     DAT_0065e058 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30);
@@ -332,7 +332,7 @@ void PresentationData::getShipCommandFunction(int param_1)
   switch(in_EDX) {
   case 1:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = PresentationInterface::doToggleRoomObject;
+    *(code **)(in_ECX + 1) = (code *)PresentationInterface::doToggleRoomObject;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   default:
@@ -340,117 +340,117 @@ void PresentationData::getShipCommandFunction(int param_1)
     return;
   case 8:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMoveMapLeft;
+    *(code **)(in_ECX + 1) = (code *)doMoveMapLeft;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 9:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMoveMapRight;
+    *(code **)(in_ECX + 1) = (code *)doMoveMapRight;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 10:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMoveMapUp;
+    *(code **)(in_ECX + 1) = (code *)doMoveMapUp;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xb:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMoveMapDown;
+    *(code **)(in_ECX + 1) = (code *)doMoveMapDown;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xc:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMapZoomIn;
+    *(code **)(in_ECX + 1) = (code *)doMapZoomIn;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xd:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMapZoomOut;
+    *(code **)(in_ECX + 1) = (code *)doMapZoomOut;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xe:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doRecenterMapOnShip;
+    *(code **)(in_ECX + 1) = (code *)doRecenterMapOnShip;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0x24:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doToggleMapMode;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doToggleMapMode;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xbd:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doNextTrack;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doNextTrack;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xbe:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doPrevTrack;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doPrevTrack;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xbf:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doPauseTrack;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doPauseTrack;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xc0:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doResumeTrack;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doResumeTrack;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xc4:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doRoomLeft;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doRoomLeft;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xc5:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doRoomRight;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doRoomRight;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 200:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doTimeSlower;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doTimeSlower;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xc9:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doTimeFaster;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doTimeFaster;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xcf:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doSwitchToMenu;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doSwitchToMenu;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xd0:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doConnectToServer;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doConnectToServer;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xd1:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doDisconnectFromServer;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doDisconnectFromServer;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xd2:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doSendChatMessage;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doSendChatMessage;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xd3:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doAlterServerSetting;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doAlterServerSetting;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xd4:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doSendServerCommand;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doSendServerCommand;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   case 0xd6:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doSendReadyCommand;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doSendReadyCommand;
     in_ECX[9] = (undefined4)(in_ECX);
     return;
   }
