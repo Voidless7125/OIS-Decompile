@@ -4,8 +4,9 @@
 #include "ois/ghidra_lib_stubs.hpp"
 
 
-// Ghidra: Node * __thiscall UIRectangle::UIRectangle(UIRectangle *this,int param_1,int param_2)
-UIRectangle::UIRectangle(int param_1, int param_2)
+// PDB: ??0UIRectangle@@QAE@HHUColor3B@cocos2d@@@Z = UIRectangle(int, int, cocos2d::Color3B)
+// Disasm 0x564281-0x564293: the 3rd Color3B arg is passed to setColour (previously dropped -> Color3B()).
+UIRectangle::UIRectangle(int param_1, int param_2, Color3B param_3)
 
 {
   UIRectangle *this_00;
@@ -96,7 +97,7 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   uStack_78 = 0x564281;
   ((Node *)this_00)->addChild((*(Node **)&this_00->borderSprite4));
   uStack_78 = 0x564298;
-  setColour(Color3B());
+  setColour(param_3);
   // [seh] ExceptionList = local_10;
   return (Node *)this_00;
 }
