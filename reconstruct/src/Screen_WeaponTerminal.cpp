@@ -709,8 +709,8 @@ void Screen_WeaponTerminal::cmd_Inventory()
     iVar2 = 0x3c;
     do {
       this_00 = *(TextEngine **)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x20);
-      if ((float)iVar1 < *(float *)(*(int *)(this_00 + 8) + 0x104)) {
-        if (*(int *)(this_00 + iVar2) == 0) {
+      if ((float)iVar1 < *(float *)(*(int *)((char *)this_00 + 8) + 0x104)) {
+        if (*(int *)((char *)this_00 + iVar2) == 0) {
           (this_00)->addLinef((*(char **)&this->textEngine));
         }
         else {
@@ -1096,7 +1096,7 @@ void Screen_WeaponTerminal::reset()
   std::string *unaff_EDI;
   
   this_00 = this->textEngine;
-  puVar1 = *(undefined4 **)(this_00 + 8);
+  puVar1 = *(undefined4 **)((char *)this_00 + 8);
   ghidra::lib::_Destroy_range___x28_x29((std::string *)this,unaff_EDI,unaff_ESI);
   puVar1[1] = *puVar1;
   (this_00)->render();
