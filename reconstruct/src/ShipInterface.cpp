@@ -10065,776 +10065,777 @@ bool ShipInterface::doSendServerCommand(Ship * param_1, int param_2, int param_3
 }
 
 
-// Ghidra: void __cdecl ShipInterface::getShipCommandFunction(ShipCommand param_1)
-void ShipInterface::getShipCommandFunction(ShipCommand param_1)
+// PDB: ?getShipCommandFunction@ShipInterface@@YA?AV?$function@$$A6A_NPAVShip@@HHH@Z@std@@W4ShipCommand@EShipCommand@@@Z
+//    = returns std::function<bool(Ship*,int,int,int)> by value (sret in ECX; enum in EDX)
+ghidra::lib::function_t * ShipInterface::getShipCommandFunction(ShipCommand param_1)
 
 {
-  ghidra::lib::function_t *in_ECX;
-  undefined4 in_EDX;
+  ghidra::lib::function_t *in_ECX = (ghidra::lib::function_t *)operator_new(0x28);  // [pdb-sret] hidden return storage (MSVC std::function 0x28 bytes)
+  undefined4 in_EDX = *(undefined4 *)&param_1;
   int in_stack_ffffffc8;
   
   switch(in_EDX) {
   case 0:
     ghidra::lib::function_t(in_ECX,RakNet::RakPeer::IsNetworkSimulatorActive);
-    return;
+  return in_ECX;
   default:
     PresentationData::getShipCommandFunction(in_stack_ffffffc8);
     ghidra::lib::function_t();
-    return;
+  return in_ECX;
   case 2:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doBurnMainEngine;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 3:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doStopMainEngine;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 4:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleMainEngine;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 5:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doPlotCourse;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 6:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doClearCourse;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 7:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doRemoveLastWaypoint;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0xf:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doEngageCourse;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x10:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doFullStop;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x11:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doFireRCSCW;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x12:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doFireRCSCCW;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x13:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doStopRCS;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x14:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doActiveEMCONMode;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x15:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDeactivateEMCONMode;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x16:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doCancelAP;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x17:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDock;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x18:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doUndock;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x19:
     ghidra::lib::function_t(in_ECX,doSelectTube);
-    return;
+  return in_ECX;
   case 0x1a:
     ghidra::lib::function_t(in_ECX,doDeselectTube);
-    return;
+  return in_ECX;
   case 0x1b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doSpinUpWeapon;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x1c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doPowerDownWeapon;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x1d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doFireWeapon;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x1e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doSetWeaponTarget;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x1f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doUnlinkWeapon;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x20:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doArmWeapon;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x21:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisableWeapon;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x22:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doRotateTo;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x23:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleEMCON;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x25:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doBreakOrbit;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x26:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doChangeToStandardOrbit;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x27:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doChangeToHighOrbit;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x28:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doChangeToPolarOrbit;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x29:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doRequestDockingPermission;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x2a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doRequestUndockingPermission;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x2b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doActivateIFF;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x2c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDeactivateIFF;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x2d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleIFF;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x2e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doLeaveShip;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x2f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doCommunicateWithSelected;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x30:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doRescindDockingPermission;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x31:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doRescindUndockingPermission;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x32:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doPayDockedStation;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x33:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doActivateJumpgate;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x34:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doPayForJumpgate;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x35:
     ghidra::lib::function_t(in_ECX,doSelectTube1);
-    return;
+  return in_ECX;
   case 0x36:
     ghidra::lib::function_t(in_ECX,doSelectTube2);
-    return;
+  return in_ECX;
   case 0x37:
     ghidra::lib::function_t(in_ECX,doSelectTube3);
-    return;
+  return in_ECX;
   case 0x38:
     ghidra::lib::function_t(in_ECX,doSelectTube4);
-    return;
+  return in_ECX;
   case 0x39:
     ghidra::lib::function_t(in_ECX,doSelectTube5);
-    return;
+  return in_ECX;
   case 0x3a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doMapClick;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x3b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doEngDisconnectCurrentModule;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x3c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doEngConnectCurrentModule;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x3d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doEngOpenCurrentModule;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x3e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doEngCloseCurrentModule;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x3f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doEngRepairCurrentComponent;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x40:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doJmpSetJumpDestination;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x41:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doJmpSpinUpJumpDrive;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x42:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doJmpCalculateJumpSolution;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x43:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doJmpBeginJump;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x44:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doJmpDischargeJumpDrive;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x45:
     ghidra::lib::function_t(in_ECX,doTogglePwrCurrentModuleEmcon);
-    return;
+  return in_ECX;
   case 0x46:
     ghidra::lib::function_t(in_ECX,doTogglePwrCurrentModulePower);
-    return;
+  return in_ECX;
   case 0x47:
     ghidra::lib::function_t(in_ECX,doPwrRaisePriority);
-    return;
+  return in_ECX;
   case 0x48:
     ghidra::lib::function_t(in_ECX,doPwrLowerPriority);
-    return;
+  return in_ECX;
   case 0x49:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectReactor;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x4a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectReactor;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x4b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleReactor;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x4c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectHelm;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x4d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectHelm;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x4e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleHelm;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x4f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectRCS;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x50:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectRCS;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x51:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleRCS;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x52:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectMainDrive;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x53:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectMainDrive;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x54:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleMainDrive;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x55:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectComms;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x56:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectComms;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x57:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleComms;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x58:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectWeap;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x59:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectWeap;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x5a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleWeap;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x5b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectJumpDrive;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x5c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectJumpDrive;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x5d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleJumpDrive;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x5e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectBatt1;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x5f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectBatt1;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x60:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleBatt1;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x61:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectBatt2;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x62:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectBatt2;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 99:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleBatt2;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 100:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectBatt3;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x65:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectBatt3;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x66:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleBatt3;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x67:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectNavCom;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x68:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectNavCom;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x69:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleNavCom;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x6a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doDisconnectSensors;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x6b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doConnectSensors;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x6c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doToggleSensors;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x6d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doTurnOnShip;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x6e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doTurnOffShip;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x6f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doTeleportShip;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x70:
     ghidra::lib::function_t(in_ECX,doSensorSelectDown);
-    return;
+  return in_ECX;
   case 0x71:
     ghidra::lib::function_t(in_ECX,doSensorSelectUp);
-    return;
+  return in_ECX;
   case 0x72:
     ghidra::lib::function_t(in_ECX,doSensorSelectRight);
-    return;
+  return in_ECX;
   case 0x73:
     ghidra::lib::function_t(in_ECX,doSensorSelectLeft);
-    return;
+  return in_ECX;
   case 0x74:
     ghidra::lib::function_t(in_ECX,doAlterServerSetting);
-    return;
+  return in_ECX;
   case 0x75:
     ghidra::lib::function_t(in_ECX,doSensorSetNavAndSensorLinked);
-    return;
+  return in_ECX;
   case 0x76:
     ghidra::lib::function_t(in_ECX,doSensorUnsetNavAndSensorLinked);
-    return;
+  return in_ECX;
   case 0x77:
     ghidra::lib::function_t(in_ECX,doSensorSetHistoryLocked);
-    return;
+  return in_ECX;
   case 0x78:
     ghidra::lib::function_t(in_ECX,doSensorUnsetHistoryLocked);
-    return;
+  return in_ECX;
   case 0x79:
     ghidra::lib::function_t(in_ECX,doSensorSetAuto);
-    return;
+  return in_ECX;
   case 0x7a:
     ghidra::lib::function_t(in_ECX,doSensorUnsetAuto);
-    return;
+  return in_ECX;
   case 0x7b:
     ghidra::lib::function_t(in_ECX,doPwrSelectModule);
-    return;
+  return in_ECX;
   case 0x7c:
     ghidra::lib::function_t(in_ECX,doEngSelectModule);
-    return;
+  return in_ECX;
   case 0x7d:
     ghidra::lib::function_t(in_ECX,doEngSelectComponent);
-    return;
+  return in_ECX;
   case 0x7e:
     ghidra::lib::function_t(in_ECX,doEngMountComponent);
-    return;
+  return in_ECX;
   case 0x7f:
     ghidra::lib::function_t(in_ECX,doEngMoveComponent);
-    return;
+  return in_ECX;
   case 0x80:
     ghidra::lib::function_t(in_ECX,doEngUnmountComponent);
-    return;
+  return in_ECX;
   case 0x81:
     ghidra::lib::function_t(in_ECX,doEngToggleScrew);
-    return;
+  return in_ECX;
   case 0x82:
     ghidra::lib::function_t(in_ECX,doEngToggleShield);
-    return;
+  return in_ECX;
   case 0x83:
     ghidra::lib::function_t(in_ECX,doSelectComponent);
-    return;
+  return in_ECX;
   case 0x84:
     ghidra::lib::function_t(in_ECX,doAlterServerSetting);
-    return;
+  return in_ECX;
   case 0x85:
     ghidra::lib::function_t(in_ECX,doAlterServerSetting);
-    return;
+  return in_ECX;
   case 0x86:
     ghidra::lib::function_t(in_ECX,doEnableLADAR);
-    return;
+  return in_ECX;
   case 0x87:
     ghidra::lib::function_t(in_ECX,doDisableLADAR);
-    return;
+  return in_ECX;
   case 0x88:
     ghidra::lib::function_t(in_ECX,doToggleLADAR);
-    return;
+  return in_ECX;
   case 0x89:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doMainDrivePowerIncrease;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x8a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doMainDrivePowerDecrease;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x8b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doPwrCurrentModulePowerIncrease;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x8c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
     *(code **)(in_ECX + 4) = (code *)doPwrCurrentModulePowerDecrease;
     *(ghidra::lib::function_t **)(in_ECX + 0x24) = in_ECX;
-    return;
+  return in_ECX;
   case 0x8d:
     ghidra::lib::function_t(in_ECX,doActivatePDS);
-    return;
+  return in_ECX;
   case 0x8e:
     ghidra::lib::function_t(in_ECX,doDectivatePDS);
-    return;
+  return in_ECX;
   case 0x8f:
     ghidra::lib::function_t(in_ECX,doTogglePDS);
-    return;
+  return in_ECX;
   case 0x90:
     ghidra::lib::function_t(in_ECX,doFireCM);
-    return;
+  return in_ECX;
   case 0x91:
     ghidra::lib::function_t(in_ECX,doCommsSync);
-    return;
+  return in_ECX;
   case 0x92:
     ghidra::lib::function_t(in_ECX,doCommsTurnOnAuto);
-    return;
+  return in_ECX;
   case 0x93:
     ghidra::lib::function_t(in_ECX,doCommsTurnOffAuto);
-    return;
+  return in_ECX;
   case 0x94:
     ghidra::lib::function_t(in_ECX,doShipCargoDown);
-    return;
+  return in_ECX;
   case 0x95:
     ghidra::lib::function_t(in_ECX,doShipCargoUp);
-    return;
+  return in_ECX;
   case 0x96:
     ghidra::lib::function_t(in_ECX,doJettisonCargo);
-    return;
+  return in_ECX;
   case 0x97:
     ghidra::lib::function_t(in_ECX,doJettisonAllCargo);
-    return;
+  return in_ECX;
   case 0x98:
     ghidra::lib::function_t(in_ECX,doMooredCargoDown);
-    return;
+  return in_ECX;
   case 0x99:
     ghidra::lib::function_t(in_ECX,doMooredCargoUp);
-    return;
+  return in_ECX;
   case 0x9a:
     ghidra::lib::function_t(in_ECX,doTransferCargoFromMoored);
-    return;
+  return in_ECX;
   case 0x9b:
     ghidra::lib::function_t(in_ECX,doTransferCargoFromShip);
-    return;
+  return in_ECX;
   case 0x9c:
     ghidra::lib::function_t(in_ECX,doHack);
-    return;
+  return in_ECX;
   case 0x9d:
     ghidra::lib::function_t(in_ECX,doRepairHullAtDepot);
-    return;
+  return in_ECX;
   case 0x9e:
     ghidra::lib::function_t(in_ECX,doRepairModulesAtDepot);
-    return;
+  return in_ECX;
   case 0x9f:
     ghidra::lib::function_t(in_ECX,doRearmAtDepot);
-    return;
+  return in_ECX;
   case 0xa0:
     ghidra::lib::function_t(in_ECX,doBuyCMAtDepot);
-    return;
+  return in_ECX;
   case 0xa1:
     ghidra::lib::function_t(in_ECX,doTutorialJump);
-    return;
+  return in_ECX;
   case 0xa2:
     ghidra::lib::function_t(in_ECX,doTradeToMax);
-    return;
+  return in_ECX;
   case 0xa3:
     ghidra::lib::function_t(in_ECX,doPerformTrade);
-    return;
+  return in_ECX;
   case 0xa4:
     ghidra::lib::function_t(in_ECX,doCancelTrade);
-    return;
+  return in_ECX;
   case 0xa5:
     ghidra::lib::function_t(in_ECX,doCommerceBackToMenu);
-    return;
+  return in_ECX;
   case 0xa6:
     ghidra::lib::function_t(in_ECX,doCommerceGetLicense);
-    return;
+  return in_ECX;
   case 0xa7:
     ghidra::lib::function_t(in_ECX,doCommerceTakeLoan);
-    return;
+  return in_ECX;
   case 0xa8:
     ghidra::lib::function_t(in_ECX,doCommerceRepayLoan);
-    return;
+  return in_ECX;
   case 0xa9:
     ghidra::lib::function_t(in_ECX,doCommerceTakeContract);
-    return;
+  return in_ECX;
   case 0xaa:
     ghidra::lib::function_t(in_ECX,doCommerceDeliverContract);
-    return;
+  return in_ECX;
   case 0xab:
     ghidra::lib::function_t(in_ECX,doViewWire);
-    return;
+  return in_ECX;
   case 0xac:
     ghidra::lib::function_t(in_ECX,doMechanicToMenu);
-    return;
+  return in_ECX;
   case 0xad:
     ghidra::lib::function_t(in_ECX,doMechanicRepair);
-    return;
+  return in_ECX;
   case 0xae:
     ghidra::lib::function_t(in_ECX,doMechanicBuyPod);
-    return;
+  return in_ECX;
   case 0xaf:
     ghidra::lib::function_t(in_ECX,doMechanicSellPod);
-    return;
+  return in_ECX;
   case 0xb0:
     ghidra::lib::function_t(in_ECX,doMechanicUpgradePod);
-    return;
+  return in_ECX;
   case 0xb1:
     ghidra::lib::function_t(in_ECX,doMechanicCancelModule);
-    return;
+  return in_ECX;
   case 0xb2:
     ghidra::lib::function_t(in_ECX,doMechanicModuleTransaction);
-    return;
+  return in_ECX;
   case 0xb3:
     ghidra::lib::function_t(in_ECX,doMechanicBuyArmament);
-    return;
+  return in_ECX;
   case 0xb4:
     ghidra::lib::function_t(in_ECX,doMechanicSellArmament);
-    return;
+  return in_ECX;
   case 0xb5:
     ghidra::lib::function_t(in_ECX,doBuyShip);
-    return;
+  return in_ECX;
   case 0xb6:
     ghidra::lib::function_t(in_ECX,doMooredWreckUnlockCargo);
-    return;
+  return in_ECX;
   case 0xb7:
     ghidra::lib::function_t(in_ECX,doMooredWreckDownloadData);
-    return;
+  return in_ECX;
   case 0xb8:
     ghidra::lib::function_t(in_ECX,doSetViewShip);
-    return;
+  return in_ECX;
   case 0xb9:
     ghidra::lib::function_t(in_ECX,RakNet::RakPeer::IsNetworkSimulatorActive);
-    return;
+  return in_ECX;
   case 0xba:
     ghidra::lib::function_t(in_ECX,doCommerceTakePassenger);
-    return;
+  return in_ECX;
   case 0xbb:
     ghidra::lib::function_t(in_ECX,doTurnOnSOS);
-    return;
+  return in_ECX;
   case 0xbc:
     ghidra::lib::function_t(in_ECX,doTurnOffSOS);
-    return;
+  return in_ECX;
   case 0xc1:
     ghidra::lib::function_t(in_ECX,doCommerceTakeBounty);
-    return;
+  return in_ECX;
   case 0xc2:
     ghidra::lib::function_t(in_ECX,doQuitToMenu);
-    return;
+  return in_ECX;
   case 0xc3:
     ghidra::lib::function_t(in_ECX,doQuitToOS);
-    return;
+  return in_ECX;
   case 0xca:
     ghidra::lib::function_t(in_ECX,doChangeDetails);
-    return;
+  return in_ECX;
   case 0xcb:
     ghidra::lib::function_t(in_ECX,doBeginGame);
-    return;
+  return in_ECX;
   case 0xcc:
     ghidra::lib::function_t(in_ECX,doDeleteSave);
-    return;
+  return in_ECX;
   case 0xcd:
     ghidra::lib::function_t(in_ECX,doJettisonComponent);
-    return;
+  return in_ECX;
   case 0xce:
     ghidra::lib::function_t(in_ECX,doMoveModule);
-    return;
+  return in_ECX;
   case 0xd5:
     ghidra::lib::function_t(in_ECX,doMoveCargo);
-    return;
+  return in_ECX;
   }
 }
 

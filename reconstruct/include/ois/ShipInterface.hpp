@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include "ois/ghidra_lib_stubs.hpp"
 
 class ShipInterface {
 public:
@@ -207,7 +208,9 @@ public:
     static bool doSendReadyCommand(Ship * param_1, int param_2, int param_3, int param_4);
     static bool doMoveCargo(Ship * param_1, int param_2, int param_3, int param_4);
     static bool doSendServerCommand(Ship * param_1, int param_2, int param_3, int param_4);
-    static void getShipCommandFunction(ShipCommand param_1);
+    // PDB: ?getShipCommandFunction@ShipInterface@@YA?AV?$function@$$A6A_NPAVShip@@HHH@Z@std@@W4ShipCommand@EShipCommand@@@Z
+    //    = std::function<bool(Ship*,int,int,int)> by value (sret); returns sret storage ptr
+    static ghidra::lib::function_t * getShipCommandFunction(ShipCommand param_1);
     static void stationBeepHigh(Ship * param_1);
     static void commerceBeep(Ship * param_1);
     static void soundHigh(Ship * param_1);
