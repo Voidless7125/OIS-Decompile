@@ -308,7 +308,7 @@ public:
     void runHeatLogic(float param_1);
     void runHazardLogic(float param_1);
     void resetBurnVector();
-    void switchTravelState(TravelState param_1);
+    void switchTravelState(int param_1);
     void runMotionLogic(float param_1);
     void performAllStopLogic(float param_1);
     void setMotionAngle(float param_1);
@@ -316,6 +316,7 @@ public:
     void cancelAutopilot();
     float distanceToDecelerateFromFull();
     void rotateTo(float param_1);
+    void addWaypoint(Vec2 param_1);
     void addWaypoint(undefined4 param_2, undefined4 param_3);
     void addWaypoint(GameObject * param_1);
     void getNextWaypointLocation();

@@ -42,10 +42,10 @@ bool CargoPod::hasNoOptions()
 bool CargoPod::hasOption(GoodContainmentOption param_1)
 
 {
-  if (param_1 == 0) {
+  if (*(byte *)&param_1 == 0) {
     return true;
   }
-  if (param_1 - 1 < 3) {
+  if (*(byte *)&param_1 - 1 < 3) {
     return optionFlags[*(byte *)&param_1];
   }
   return false;
@@ -81,7 +81,7 @@ std::string * CargoPod::describeAddons()
               return in_stack_00000004;
             }
           }
-          pcVar2 = (&PTR_s_General_005e16cc)[iVar3];
+          pcVar2 = (char *)(&PTR_s_General_005e16cc)[iVar3];
           *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
           *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
           *in_stack_00000004 = (std::string)0x0;

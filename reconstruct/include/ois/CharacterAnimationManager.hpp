@@ -8,7 +8,7 @@ class CharacterAnimationManager {
 public:
     void addAnimation(std::string param_1, std::string param_2);
     std::string * getRandomAnimation(std::string param_1, std::string param_2);
-    AnimationSet * getSet(char * param_2);
+    AnimationSet * getSet(std::string param_2);
 
     // M2 batch 6 (wt-2): real member layout, recovered from Singleton.c:966-985
     // (`Singleton<CharacterAnimationManager>::getInstance`: `operator_new(0x20)` + eight

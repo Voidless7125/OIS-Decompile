@@ -184,7 +184,7 @@ LAB_0042fead:
         if (0xf < *(uint *)(pbVar3 + 0x14)) {
           pbVar7 = *(std::string **)pbVar3;
         }
-        if (*pbVar7 == (std::string)0x21) {
+        if (*(char *)pbVar7 == 0x21) {
           uVar8 = *(int *)(iVar12 + 0x78 + iVar13) - 1;
           pcVar10 = (char *)(iVar13 + 0x68 + iVar12);
           local_84[0] = (std::string)0x0;

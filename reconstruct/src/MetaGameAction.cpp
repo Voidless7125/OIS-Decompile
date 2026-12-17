@@ -280,6 +280,7 @@ void MetaGameAction::perform()
   int iVar12;
   Stats *pSVar13;
   float *pfVar14;
+  float fAmount;
   TradeEngine *pTVar15;
   TradeLocation *pTVar16;
   Ship *pSVar17;
@@ -443,7 +444,7 @@ void MetaGameAction::perform()
       uVar26 = *(int *)((char *)pGVar4 + 4) - *(int *)pGVar4 >> 2;
       if (uVar26 != 0) {
         local_14 = *(int **)pGVar4;
-        puVar21 = local_14;
+        puVar21 = (undefined4 *)local_14;
         do {
           if ((ShipComponent *)*(int *)*puVar21 == local_1c) {
             uVar11 = local_14[uVar23];
@@ -520,26 +521,26 @@ LAB_004a457c:
     }
     if (iVar12 == 0xc) {
       local_18 = (MetaGameAction *)&stack0xffffff8c;
-      local_1c = (ShipComponent *)(float)this->amount;
+      fAmount = (float)this->amount;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff8c,(std::string *)&this->argument);
       // [seh] local_8 = 3;
       pSVar13 = Singleton<Stats>::getInstance();
       // [seh] local_8 = 0xffffffff;
-      (pSVar13)->setCustomStat(*(std::string *)(&stack0xffffff8c), 0.0f);
+      (pSVar13)->setCustomStat(*(std::string *)(&stack0xffffff8c), fAmount);
       debugPrint("GAME","Set stat %s to %d.");
       // [seh] ExceptionList = local_10;
       return;
     }
     if (iVar12 == 0xb) {
-      local_1c = (ShipComponent *)(float)this->amount;
+      fAmount = (float)this->amount;
       ghidra::str::ctor((std::string *)local_34,(std::string *)&this->argument);
       // [seh] local_8 = 4;
       pSVar13 = Singleton<Stats>::getInstance();
       // [seh] local_8 = 5;
       pfVar14 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)pSVar13 + 0x38),(std::string *)local_34);
       // [seh] local_8 = 0xffffffff;
-      *pfVar14 = *pfVar14 + (float)local_1c;
+      *pfVar14 = *pfVar14 + fAmount;
       if (0xf < local_20) {
         pnVar22 = (nothrow_t *)(local_20 + 1);
         pvVar20 = local_34[0];
@@ -661,21 +662,19 @@ LAB_004a457c:
         return;
       }
       if (iVar12 == 0x12) {
-        bVar6 = ghidra::lib::_Traits_equal_t
-                          // [cookie] ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
+        bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
         if (bVar6) {
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff8c,(std::string *)&this->argument);
-          GameLogic::reportPirate();
+          g_gameLogic->reportPirate(*(std::string *)(&stack0xffffff8c));
           // [seh] ExceptionList = local_10;
           return;
         }
       }
       else if (iVar12 == 0x13) {
-        bVar6 = ghidra::lib::_Traits_equal_t
-                          // [cookie] ("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
+        bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,(char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
         if (!bVar6) {
-          (this_01)->reportSmuggler();
+          g_gameLogic->reportSmuggler();
           // [seh] ExceptionList = local_10;
           return;
         }
@@ -686,7 +685,7 @@ LAB_004a457c:
         // [seh] local_8 = 0x11;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff8c,(std::string *)local_4c);
-        pSVar17 = (*(Sector **)(*(int *)((char *)g_gameData + 0xd0) + 0x24))->getShip();
+        pSVar17 = (*(Sector **)(*(int *)((char *)g_gameData + 0xd0) + 0x24))->getShip(*(std::string *)(&stack0xffffff8c));
         (**(code **)**(undefined4 **)((char *)pSVar17 + 0x44))();
         if (0xf < local_38) {
           pnVar22 = (nothrow_t *)(local_38 + 1);
