@@ -37,7 +37,9 @@ public:
     void * requirementsCap;                    // +0x06c  capacity pointer of the std::vector<Requirement*> at +0x64: ctor zeroes it (:40); compared with end before _Emplace_reallocate (ConversationManager.c:396)
 
     // ---- methods (signatures unchanged from the Ghidra export) -----------------
-    ConversationOption(undefined4 param_1, undefined4 param_2, void * param_4);
+    // PDB: ??0ConversationOption@@QAE@HHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
+    //    = ConversationOption(int, int, std::string, int)  (wt-10 M3b2-2)
+    ConversationOption(int param_1, int param_2, std::string param_3, int param_4);
     bool checkReq(CargoHold * param_1, BankAccount * param_2);
     ConversationOption() {}
 
