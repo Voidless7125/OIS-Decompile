@@ -24,12 +24,12 @@ LogLine::LogLine(void * param_2)
   ghidra::str::ctor((std::string *)&this->message,(std::string *)&param_2);
   pGVar1 = g_gameLogic;
   this->priority = in_stack_0000001c;
-  this->year = *(undefined4 *)(pGVar1 + 400);
-  this->month = *(undefined4 *)(pGVar1 + 0x18c);
-  this->day = *(undefined4 *)(pGVar1 + 0x188);
-  this->hour = *(undefined4 *)(pGVar1 + 0x184);
-  this->minute = *(undefined4 *)(pGVar1 + 0x180);
-  this->second = (int)*(float *)(pGVar1 + 0x17c);
+  this->year = *(undefined4 *)((char *)pGVar1 + 400);
+  this->month = *(undefined4 *)((char *)pGVar1 + 0x18c);
+  this->day = *(undefined4 *)((char *)pGVar1 + 0x188);
+  this->hour = *(undefined4 *)((char *)pGVar1 + 0x184);
+  this->minute = *(undefined4 *)((char *)pGVar1 + 0x180);
+  this->second = (int)*(float *)((char *)pGVar1 + 0x17c);
   if (0xf < in_stack_00000018) {
     pnVar3 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar2 = param_2;
