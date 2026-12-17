@@ -14,7 +14,9 @@ public:
     static void getModDirectory();
     static void getSaveDirectory();
    static std::vector<std::string> * listFiles(std::string param_1);
-    static void getCorrectedWorldPosition();
+    // PDB: ?getCorrectedWorldPosition@OSInterface@@SA?AVVec3@cocos2d@@V23@@Z
+    //    = static cocos2d::Vec3 __cdecl OSInterface::getCorrectedWorldPosition(cocos2d::Vec3)  (by value)
+    static cocos2d::Vec3 getCorrectedWorldPosition(cocos2d::Vec3 param_1);
     static float cameraScale;  // data symbol used as OSInterface::cameraScale
     static Size designSize;  // data symbol used as OSInterface::designSize
     static float renderScale;  // data symbol used as OSInterface::renderScale

@@ -1211,7 +1211,7 @@ LAB_0053b700:
     }
     fVar30 = 10000.0;
     new ((Vec3 *)&stack0xffffff0c) cocos2d::Vec3(this->moveTarget);
-    OSInterface::getCorrectedWorldPosition();
+    *(Vec3 *)&stack0xffffff0c = OSInterface::getCorrectedWorldPosition(*(Vec3 *)&stack0xffffff0c);
     pVVar11 = (Vec3 *)&stack0xffffff0c;
     local_14 = 0x1a;
     pPVar12 = cocos2d::PointLight::create(*pVVar11,*pCVar25,fVar30);
@@ -1248,7 +1248,7 @@ LAB_0053b700:
     fVar29 = this->field_0x3b0;
     uStack_104 = 0x53adaf;
     new ((Vec3 *)&stack0xffffff04) cocos2d::Vec3(this->moveTarget);
-    OSInterface::getCorrectedWorldPosition();
+    *(Vec3 *)&stack0xffffff04 = OSInterface::getCorrectedWorldPosition(*(Vec3 *)&stack0xffffff04);
     pVVar11 = (Vec3 *)&stack0xffffff04;
     local_14 = 0x1b;
     pSVar13 = cocos2d::SpotLight::create
@@ -1302,7 +1302,7 @@ LAB_0053af21:
     (**(code **)(*(*(int **)&this->meshSprite) + 0xb4))();
     if (this->isOpen == (byte)0x0) {
       (&this->moveTarget)->operator-(*(Vec3 *)&stack0xffffff10);
-      OSInterface::getCorrectedWorldPosition();
+      *(Vec3 *)&stack0xffffff10 = OSInterface::getCorrectedWorldPosition(*(Vec3 *)&stack0xffffff10);
       local_14._0_1_ = 0x20;
       (**(code **)(*(*(int **)&this->meshSprite) + 0x78))();
       pcVar26 = (code *)(~Vec3_exref);
@@ -1312,7 +1312,7 @@ LAB_0053af21:
       pVVar11 = &opTemp1303;
       local_14._0_1_ = 0x1e;
       (pVVar11)->operator-(*(Vec3 *)&stack0xffffff10);
-      OSInterface::getCorrectedWorldPosition();
+      *(Vec3 *)&stack0xffffff10 = OSInterface::getCorrectedWorldPosition(*(Vec3 *)&stack0xffffff10);
       local_14._0_1_ = 0x1f;
       (**(code **)(*(*(int **)&this->meshSprite) + 0x78))();
       pcVar26 = (code *)(~Vec3_exref);
