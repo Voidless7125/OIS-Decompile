@@ -12,23 +12,23 @@ bool Article::readyToPublish(bool param_1)
   int iVar2;
   uint uVar3;
   
-  if (*(int *)(g_gameData + 0xd0) != 0) {
-    if ((this->date.year <= *(int *)(g_gameLogic + 400)) &&
-       ((this->date.year < *(int *)(g_gameLogic + 400) ||
-        ((this->date.month <= *(int *)(g_gameLogic + 0x18c) &&
-         ((this->date.month < *(int *)(g_gameLogic + 0x18c) ||
-          ((this->date.day <= *(int *)(g_gameLogic + 0x188) &&
-           ((this->date.day < *(int *)(g_gameLogic + 0x188) ||
-            ((this->date.hour <= *(int *)(g_gameLogic + 0x184) &&
-             ((this->date.hour < *(int *)(g_gameLogic + 0x184) ||
-              (this->date.minute <= *(int *)(g_gameLogic + 0x180))))))))))))))))) {
+  if (*(int *)((char *)g_gameData + 0xd0) != 0) {
+    if ((this->date.year <= *(int *)((char *)g_gameLogic + 400)) &&
+       ((this->date.year < *(int *)((char *)g_gameLogic + 400) ||
+        ((this->date.month <= *(int *)((char *)g_gameLogic + 0x18c) &&
+         ((this->date.month < *(int *)((char *)g_gameLogic + 0x18c) ||
+          ((this->date.day <= *(int *)((char *)g_gameLogic + 0x188) &&
+           ((this->date.day < *(int *)((char *)g_gameLogic + 0x188) ||
+            ((this->date.hour <= *(int *)((char *)g_gameLogic + 0x184) &&
+             ((this->date.hour < *(int *)((char *)g_gameLogic + 0x184) ||
+              (this->date.minute <= *(int *)((char *)g_gameLogic + 0x180))))))))))))))))) {
       uVar3 = 0;
       iVar2 = *(int *)((char *)this + 0xd4);
       if (*(int *)((char *)this + 0xd8) - iVar2 >> 2 != 0) {
         do {
           bVar1 = (*(Requirement **)(iVar2 + uVar3 * 4))->checkReq(
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           if (!bVar1) {
             return false;
           }
