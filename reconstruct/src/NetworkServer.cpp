@@ -344,7 +344,7 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
   ;
   pSVar9 = GameData::getShipWithRego(*(std::string *)(&stack0xffffff74));
   local_3c = 0;
-  iVar20 = *(int *)(pSVar9 + 0x40);
+  iVar20 = *(int *)((char *)pSVar9 + 0x40);
   local_4c = pSVar9;
   if (*(int *)(iVar20 + 0x40) - *(int *)(iVar20 + 0x3c) >> 2 != 0) {
     do {
@@ -356,7 +356,7 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
                  (std::string *)(*(int *)(*(int *)(*(int *)(iVar20 + 0x3c) + iVar19) + 8) + 0x50)
                 );
       // [seh] local_8._0_1_ = 2;
-      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)(pSVar9 + 0x40) + 0x3c) + iVar19);
+      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)((char *)pSVar9 + 0x40) + 0x3c) + iVar19);
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
         iStack_98 = 0x423a16;
         ghidra::Singleton<void>::instance = operator_new(1);
@@ -367,7 +367,7 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
       uStack_a0 = param_4;
       local_9c = param_5;
       ((NetworkData *)0)->sendSetModule(RakNet::RakNetGUID(), 0, 0, std::string(), false);
-      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)(pSVar9 + 0x40) + 0x3c) + iVar19);
+      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)((char *)pSVar9 + 0x40) + 0x3c) + iVar19);
       pNVar12 = extraout_ECX;
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(1);
@@ -378,8 +378,8 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
       RVar5.g._0_4_ = param_1;
       RVar5._8_4_ = param_4;
       RVar5._12_4_ = param_5;
-      (pNVar12)->sendSetModuleBasicSettings(RVar5,*(int *)(*(int *)(pSVar2 + 8) + 4),*(int *)(pSVar2 + 0x10),pSVar2);
-      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)(pSVar9 + 0x40) + 0x3c) + iVar19);
+      (pNVar12)->sendSetModuleBasicSettings(RVar5,*(int *)(*(int *)((char *)pSVar2 + 8) + 4),*(int *)((char *)pSVar2 + 0x10),pSVar2);
+      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)((char *)pSVar9 + 0x40) + 0x3c) + iVar19);
       pNVar12 = extraout_ECX_01;
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(1);
@@ -390,11 +390,11 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
       RVar6.g._0_4_ = param_1;
       RVar6._8_4_ = param_4;
       RVar6._12_4_ = param_5;
-      (pNVar12)->sendSetModuleDetails(RVar6,*(int *)(*(int *)(pSVar2 + 8) + 4),*(int *)(pSVar2 + 0x10),pSVar2);
+      (pNVar12)->sendSetModuleDetails(RVar6,*(int *)(*(int *)((char *)pSVar2 + 8) + 4),*(int *)((char *)pSVar2 + 0x10),pSVar2);
       if (OISConfiguration::multiDebug != false) {
         debugPrint("NETWORK","Sent module: %s, slot %d");
       }
-      iVar20 = *(int *)(pSVar9 + 0x40);
+      iVar20 = *(int *)((char *)pSVar9 + 0x40);
       local_3c = local_3c + 1;
     } while (local_3c < (uint)(*(int *)(iVar20 + 0x40) - *(int *)(iVar20 + 0x3c) >> 2));
   }
@@ -402,7 +402,7 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
     local_3c = 0;
     iVar20 = 0x3c;
     do {
-      iVar19 = *(int *)(*(int *)(*(int *)(pSVar9 + 0x40) + 0x20) + iVar20);
+      iVar19 = *(int *)(*(int *)(*(int *)((char *)pSVar9 + 0x40) + 0x20) + iVar20);
       if (iVar19 != 0) {
         ghidra::str::ctor
                   ((std::string *)local_68,(std::string *)(*(int *)(iVar19 + 0x388) + 0x60));
@@ -445,10 +445,10 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
     } while (iVar20 < 0x5c);
   }
   local_3c = 0;
-  iVar19 = *(int *)(*(int *)(pSVar9 + 0x254) + 0x11c) - *(int *)(*(int *)(pSVar9 + 0x254) + 0x118);
+  iVar19 = *(int *)(*(int *)((char *)pSVar9 + 0x254) + 0x11c) - *(int *)(*(int *)((char *)pSVar9 + 0x254) + 0x118);
   iVar20 = iVar19 >> 0x1f;
   if (iVar19 / 0xc + iVar20 != iVar20) {
-    local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(pSVar9 + 0x14c);
+    local_40 = (ghidra::lib::_Tree_comp_alloc_t *)((char *)pSVar9 + 0x14c);
     do {
       ppVar4 = *(piecewise_construct_t **)local_40;
       pVar1 = (*(piecewise_construct_t **)(ppVar4 + 4))[0xd];
@@ -491,8 +491,8 @@ void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::s
       (**(code **)(*piVar3 + 0x50))((undefined1 *)((int)&local_38.g + 4),9,1,3,0);
       local_3c = local_3c + 1;
     } while (local_3c <
-             (uint)((*(int *)(*(int *)(local_4c + 0x254) + 0x11c) -
-                    *(int *)(*(int *)(local_4c + 0x254) + 0x118)) / 0xc));
+             (uint)((*(int *)(*(int *)((char *)local_4c + 0x254) + 0x11c) -
+                    *(int *)(*(int *)((char *)local_4c + 0x254) + 0x118)) / 0xc));
   }
   if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
     ghidra::Singleton<void>::instance = operator_new(1);
@@ -2064,9 +2064,9 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
   *(undefined4 *)(pAVar3 + 0x68) = 0;
   *(undefined4 *)(pAVar3 + 0x6c) = 0;
   *(ShipModule **)pAVar3 = param_2;
-  *(undefined4 *)(pAVar3 + 4) = *(undefined4 *)(*(int *)(param_2 + 8) + 4);
-  *(undefined4 *)(pAVar3 + 8) = *(undefined4 *)(param_2 + 0x10);
-  iVar7 = *(int *)(param_2 + 8);
+  *(undefined4 *)(pAVar3 + 4) = *(undefined4 *)(*(int *)((char *)param_2 + 8) + 4);
+  *(undefined4 *)(pAVar3 + 8) = *(undefined4 *)((char *)param_2 + 0x10);
+  iVar7 = *(int *)((char *)param_2 + 8);
   pbVar4 = (std::string *)(iVar7 + 0x50);
   local_8 = (NetworkServer *)pAVar3;
   if (this_00 != pbVar4) {
@@ -2075,26 +2075,26 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
     }
     ghidra::str::assign(this_00,(char *)pbVar4,*(uint *)(iVar7 + 0x60));
   }
-  *(undefined4 *)(pAVar3 + 0x24) = *(undefined4 *)(pSVar2 + 0x5c);
-  pAVar3[0x28] = *(AnimationFrames *)(pSVar2 + 0x60);
-  pAVar3[0x29] = *(AnimationFrames *)(pSVar2 + 0x61);
-  pAVar3[0x2a] = *(AnimationFrames *)(pSVar2 + 0x62);
-  pAVar3[0x2b] = *(AnimationFrames *)(pSVar2 + 99);
-  *(undefined4 *)(pAVar3 + 0x30) = *(undefined4 *)(pSVar2 + 0x34);
-  *(undefined4 *)(pAVar3 + 0x2c) = *(undefined4 *)(pSVar2 + 100);
-  *(undefined4 *)(pAVar3 + 0x38) = *(undefined4 *)(pSVar2 + 0x68);
-  pAVar3[0x40] = *(AnimationFrames *)(pSVar2 + 0x1c);
-  pAVar3[0x41] = *(AnimationFrames *)(pSVar2 + 0x1d);
-  *(undefined4 *)(pAVar3 + 0x34) = *(undefined4 *)(pSVar2 + 0x38);
-  pAVar3[0x46] = *(AnimationFrames *)(pSVar2 + 0x14);
-  pAVar3[0x42] = *(AnimationFrames *)(pSVar2 + 0x1e);
-  pAVar3[0x43] = *(AnimationFrames *)(pSVar2 + 0x1f);
-  pAVar3[0x44] = *(AnimationFrames *)(pSVar2 + 0x20);
-  pAVar3[0x45] = *(AnimationFrames *)(pSVar2 + 0x21);
-  *(undefined4 *)(pAVar3 + 0x48) = *(undefined4 *)(pSVar2 + 0x24);
-  *(undefined4 *)(pAVar3 + 0x4c) = *(undefined4 *)(pSVar2 + 0x28);
-  pAVar3[0x50] = *(AnimationFrames *)(pSVar2 + 0x2c);
-  *(undefined4 *)(pAVar3 + 0x54) = *(undefined4 *)(pSVar2 + 0x30);
+  *(undefined4 *)(pAVar3 + 0x24) = *(undefined4 *)((char *)pSVar2 + 0x5c);
+  pAVar3[0x28] = *(AnimationFrames *)((char *)pSVar2 + 0x60);
+  pAVar3[0x29] = *(AnimationFrames *)((char *)pSVar2 + 0x61);
+  pAVar3[0x2a] = *(AnimationFrames *)((char *)pSVar2 + 0x62);
+  pAVar3[0x2b] = *(AnimationFrames *)((char *)pSVar2 + 99);
+  *(undefined4 *)(pAVar3 + 0x30) = *(undefined4 *)((char *)pSVar2 + 0x34);
+  *(undefined4 *)(pAVar3 + 0x2c) = *(undefined4 *)((char *)pSVar2 + 100);
+  *(undefined4 *)(pAVar3 + 0x38) = *(undefined4 *)((char *)pSVar2 + 0x68);
+  pAVar3[0x40] = *(AnimationFrames *)((char *)pSVar2 + 0x1c);
+  pAVar3[0x41] = *(AnimationFrames *)((char *)pSVar2 + 0x1d);
+  *(undefined4 *)(pAVar3 + 0x34) = *(undefined4 *)((char *)pSVar2 + 0x38);
+  pAVar3[0x46] = *(AnimationFrames *)((char *)pSVar2 + 0x14);
+  pAVar3[0x42] = *(AnimationFrames *)((char *)pSVar2 + 0x1e);
+  pAVar3[0x43] = *(AnimationFrames *)((char *)pSVar2 + 0x1f);
+  pAVar3[0x44] = *(AnimationFrames *)((char *)pSVar2 + 0x20);
+  pAVar3[0x45] = *(AnimationFrames *)((char *)pSVar2 + 0x21);
+  *(undefined4 *)(pAVar3 + 0x48) = *(undefined4 *)((char *)pSVar2 + 0x24);
+  *(undefined4 *)(pAVar3 + 0x4c) = *(undefined4 *)((char *)pSVar2 + 0x28);
+  pAVar3[0x50] = *(AnimationFrames *)((char *)pSVar2 + 0x2c);
+  *(undefined4 *)(pAVar3 + 0x54) = *(undefined4 *)((char *)pSVar2 + 0x30);
   ppAVar1 = *(AnimationFrames ***)((char *)param_1 + 0x20);
   if (*(AnimationFrames ***)((char *)param_1 + 0x24) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
@@ -2114,20 +2114,20 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
   }
   iVar7 = 0;
   do {
-    iVar6 = *(int *)(pSVar2 + 0xc);
+    iVar6 = *(int *)((char *)pSVar2 + 0xc);
     if (*(int *)(iVar6 + 4 + iVar7 * 4) != 0) {
       param_2 = (ShipModule *)operator_new(0x18);
       *(undefined4 *)param_2 = 0;
-      *(undefined4 *)(param_2 + 4) = 0;
-      *(undefined4 *)(param_2 + 8) = 0;
-      *(undefined4 *)(param_2 + 0xc) = 0;
-      *(undefined8 *)(param_2 + 0x10) = 0;
-      *(undefined4 *)param_2 = *(undefined4 *)(*(int *)(pSVar2 + 8) + 4);
-      *(int *)(param_2 + 8) = iVar7;
-      *(undefined4 *)(param_2 + 0xc) =
-           **(undefined4 **)(*(int *)(*(int *)(pSVar2 + 0xc) + 4 + iVar7 * 4) + 4);
-      *(int *)(param_2 + 0x10) = (int)**(float **)(*(int *)(pSVar2 + 0xc) + 4 + iVar7 * 4);
-      *(undefined4 *)(param_2 + 0x14) = *(undefined4 *)(*(int *)(pSVar2 + 0xc) + 4 + iVar7 * 4);
+      *(undefined4 *)((char *)param_2 + 4) = 0;
+      *(undefined4 *)((char *)param_2 + 8) = 0;
+      *(undefined4 *)((char *)param_2 + 0xc) = 0;
+      *(undefined8 *)((char *)param_2 + 0x10) = 0;
+      *(undefined4 *)param_2 = *(undefined4 *)(*(int *)((char *)pSVar2 + 8) + 4);
+      *(int *)((char *)param_2 + 8) = iVar7;
+      *(undefined4 *)((char *)param_2 + 0xc) =
+           **(undefined4 **)(*(int *)(*(int *)((char *)pSVar2 + 0xc) + 4 + iVar7 * 4) + 4);
+      *(int *)((char *)param_2 + 0x10) = (int)**(float **)(*(int *)((char *)pSVar2 + 0xc) + 4 + iVar7 * 4);
+      *(undefined4 *)((char *)param_2 + 0x14) = *(undefined4 *)(*(int *)((char *)pSVar2 + 0xc) + 4 + iVar7 * 4);
       ppAVar1 = *(AnimationFrames ***)(pAVar3 + 0x5c);
       if (*(AnimationFrames ***)(pAVar3 + 0x60) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate
@@ -2138,28 +2138,28 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
         *(int *)(pAVar3 + 0x5c) = *(int *)(pAVar3 + 0x5c) + 4;
       }
       if (OISConfiguration::multiDebug != false) {
-        iVar6 = *(int *)(*(int *)(*(int *)(pSVar2 + 0xc) + 4 + iVar7 * 4) + 4);
+        iVar6 = *(int *)(*(int *)(*(int *)((char *)pSVar2 + 0xc) + 4 + iVar7 * 4) + 4);
         puVar5 = (undefined4 *)(iVar6 + 0x38);
         if (0xf < *(uint *)(iVar6 + 0x4c)) {
           puVar5 = (undefined4 *)*puVar5;
         }
         debugPrint("NETWORK","Syncing slot %d of module with %s",iVar7,puVar5);
       }
-      iVar6 = *(int *)(pSVar2 + 0xc);
+      iVar6 = *(int *)((char *)pSVar2 + 0xc);
     }
     if (*(int *)(iVar6 + 0x54 + iVar7 * 4) != 0) {
       param_2 = (ShipModule *)operator_new(0x18);
       *(undefined4 *)param_2 = 0;
-      *(undefined4 *)(param_2 + 4) = 0;
-      *(undefined4 *)(param_2 + 8) = 0;
-      *(undefined4 *)(param_2 + 0xc) = 0;
-      *(undefined8 *)(param_2 + 0x10) = 0;
-      *(undefined4 *)param_2 = *(undefined4 *)(*(int *)(pSVar2 + 8) + 4);
-      *(int *)(param_2 + 8) = iVar7;
-      *(undefined4 *)(param_2 + 0xc) =
-           **(undefined4 **)(*(int *)(*(int *)(pSVar2 + 0xc) + 0x54 + iVar7 * 4) + 4);
-      *(int *)(param_2 + 0x10) = (int)**(float **)(*(int *)(pSVar2 + 0xc) + 0x54 + iVar7 * 4);
-      *(undefined4 *)(param_2 + 0x14) = *(undefined4 *)(*(int *)(pSVar2 + 0xc) + 0x54 + iVar7 * 4);
+      *(undefined4 *)((char *)param_2 + 4) = 0;
+      *(undefined4 *)((char *)param_2 + 8) = 0;
+      *(undefined4 *)((char *)param_2 + 0xc) = 0;
+      *(undefined8 *)((char *)param_2 + 0x10) = 0;
+      *(undefined4 *)param_2 = *(undefined4 *)(*(int *)((char *)pSVar2 + 8) + 4);
+      *(int *)((char *)param_2 + 8) = iVar7;
+      *(undefined4 *)((char *)param_2 + 0xc) =
+           **(undefined4 **)(*(int *)(*(int *)((char *)pSVar2 + 0xc) + 0x54 + iVar7 * 4) + 4);
+      *(int *)((char *)param_2 + 0x10) = (int)**(float **)(*(int *)((char *)pSVar2 + 0xc) + 0x54 + iVar7 * 4);
+      *(undefined4 *)((char *)param_2 + 0x14) = *(undefined4 *)(*(int *)((char *)pSVar2 + 0xc) + 0x54 + iVar7 * 4);
       ppAVar1 = *(AnimationFrames ***)(pAVar3 + 0x68);
       if (*(AnimationFrames ***)(pAVar3 + 0x6c) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate
@@ -2170,7 +2170,7 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
         *(int *)(pAVar3 + 0x68) = *(int *)(pAVar3 + 0x68) + 4;
       }
       if (OISConfiguration::multiDebug != false) {
-        iVar6 = *(int *)(*(int *)(*(int *)(pSVar2 + 0xc) + 0x54 + iVar7 * 4) + 4);
+        iVar6 = *(int *)(*(int *)(*(int *)((char *)pSVar2 + 0xc) + 0x54 + iVar7 * 4) + 4);
         puVar5 = (undefined4 *)(iVar6 + 0x38);
         if (0xf < *(uint *)(iVar6 + 0x4c)) {
           puVar5 = (undefined4 *)*puVar5;
