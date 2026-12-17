@@ -2360,7 +2360,7 @@ LAB_00505f77:
             ghidra::str::ctor
                       ((std::string *)&stack0xffffff68,(std::string *)local_30);
             // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-            bVar7 = Destination::operator==(pDVar21);
+            bVar7 = ((Destination *)&local_38)->operator==(*pDVar21);
             if (bVar7) break;
             pDVar21 = (Destination *)((char *)pDVar21 + 0x24);
           } while (pDVar21 != local_4c);
@@ -2376,7 +2376,7 @@ LAB_00505f77:
                           ((std::string *)&stack0xffffff68,(std::string *)local_30);
                 pDVar6 = local_50;
                 // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-                bVar7 = Destination::operator==(local_50);
+                bVar7 = ((Destination *)&local_38)->operator==(*local_50);
                 pSVar17 = local_48;
                 if (!bVar7) {
                   *(undefined4 *)pDVar21 = *(undefined4 *)pDVar6;

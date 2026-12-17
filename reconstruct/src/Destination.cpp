@@ -4,8 +4,18 @@
 #include "ois/ghidra_lib_stubs.hpp"
 
 
-// Ghidra: void __thiscall Destination::Destination(Destination *this,undefined4 param_2,undefined4 param_3,void *param_4)
-Destination::Destination(undefined4 param_2, undefined4 param_3, void * param_4)
+// PDB: ??8Destination@@QAE_NU0@@Z  (bool __thiscall Destination::operator==(Destination) by value)
+// Decompile C Destination.c:20-26: compares posX/posY, name (_Traits_equal) and hasPrefix.
+bool Destination::operator==(Destination param_1)
+{
+  return (posX == param_1.posX) && (posY == param_1.posY) &&
+         (name == param_1.name) && (hasPrefix == param_1.hasPrefix);
+}
+
+
+// PDB: ??0Destination@@QAE@VVec2@cocos2d@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+//    = Destination(cocos2d::Vec2, std::string)  (both by value)
+Destination::Destination(cocos2d::Vec2 param_2, std::string param_4)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -18,7 +28,6 @@ Destination::Destination(undefined4 param_2, undefined4 param_3, void * param_4)
   std::string *pbVar6;
   void *pvVar7;
   nothrow_t *pnVar8;
-  uint in_stack_00000020;
   void *local_2c [5];
   uint local_18;
   uint local_14;
@@ -31,13 +40,13 @@ Destination::Destination(undefined4 param_2, undefined4 param_3, void * param_4)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar5 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  (*(undefined4 *)&this->posX) = param_2;
-  (*(undefined4 *)&this->posY) = param_3;
+  this->posX = param_2.x;
+  this->posY = param_2.y;
   // [seh] local_8 = 2;
   uStack_7 = 0;
   this_00 = (std::string *)&this->name;
   local_14 = uVar5;
-  ghidra::str::ctor(this_00,(std::string *)&param_4);
+  ghidra::str::ctor(this_00,&param_4);
   local_8 = CONCAT31(uStack_7,3);
   this->hasPrefix = (byte)0x0;
   if ((this->posX == -9999.0) && (this->posY == -9999.0)) {
@@ -82,19 +91,6 @@ Destination::Destination(undefined4 param_2, undefined4 param_3, void * param_4)
         operator_delete(pvVar7,pnVar8);
       }
     }
-  }
-  if (0xf < in_stack_00000020) {
-    pnVar8 = (nothrow_t *)(in_stack_00000020 + 1);
-    pvVar7 = param_4;
-    if ((nothrow_t *)0xfff < pnVar8) {
-      pvVar7 = *(void **)((int)param_4 + -4);
-      pnVar8 = (nothrow_t *)(in_stack_00000020 + 0x24);
-      if (0x1f < (uint)((int)param_4 + (-4 - (int)pvVar7))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar7,pnVar8);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
