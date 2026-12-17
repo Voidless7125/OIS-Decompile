@@ -66,7 +66,7 @@ void UI_Checkbox::render()
       cVar6 = *(char *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0xd5);
     }
   }
-  pUVar3 = this + 0x2ac;
+  pUVar3 = (UI_Checkbox *)((char *)this + 0x2ac);
   if (0xf < *(uint *)((char *)this + 0x2c0)) {
     pUVar3 = *(UI_Checkbox **)pUVar3;
   }
