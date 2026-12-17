@@ -4489,8 +4489,11 @@ void PresentationInterface::runLightLogic(float param_1)
 }
 
 
-// Ghidra: void __thiscall PresentationInterface::giveEmoteToCharacter(PresentationInterface *this,char *param_2)
-void PresentationInterface::giveEmoteToCharacter(char * param_2)
+// PDB: ?giveEmoteToCharacter@PresentationInterface@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+//    = void __thiscall PresentationInterface::giveEmoteToCharacter(std::string, std::string)
+// Decompile C PresentationInterface.c: two by-value strings; Ghidra spelled the first as data
+// pointer param_2 + in_stack size/cap and the second as the stack object at stack0x0000001c.
+void PresentationInterface::giveEmoteToCharacter(std::string param_2, std::string param_3)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -4513,10 +4516,9 @@ void PresentationInterface::giveEmoteToCharacter(char * param_2)
   void *pvVar15;
   uint unaff_EDI;
   uint uVar16;
-  uint in_stack_00000014;
-  uint in_stack_00000018;
-  void *in_stack_0000001c;
-  uint in_stack_00000030;
+  uint in_stack_00000014 = (uint)param_2.size();
+  uint in_stack_00000018 = (uint)param_2.capacity();
+  char *param_2_data = (char *)param_2.data();
   std::string *pbVar17;
   uint local_38;
   void *local_2c [5];
@@ -4551,7 +4553,7 @@ void PresentationInterface::giveEmoteToCharacter(char * param_2)
         bVar3 = true;
         pcVar5 = (char *)&param_2;
         if (0xf < in_stack_00000018) {
-          pcVar5 = param_2;
+          pcVar5 = param_2_data;
         }
         bVar2 = ghidra::lib::_Traits_equal___x28_x29(pcVar5,in_stack_00000014,pcVar4,unaff_EDI);
         if (!bVar2) goto LAB_005340f8;
@@ -4567,13 +4569,16 @@ LAB_005340f8:
         if ((nothrow_t *)0xfff < pnVar10) {
           pvVar15 = *(void **)((int)pvVar12 + -4);
           pnVar10 = (nothrow_t *)(uVar16 + 0x24);
-          if (0x1f < (uint)((int)pvVar12 + (-4 - (int)pvVar15))) goto LAB_00534218;
+          if (0x1f < (uint)((int)pvVar12 + (-4 - (int)pvVar15))) {
+                    // WARNING: Subroutine does not return
+            _invalid_parameter_noinfo_noreturn();
+          }
         }
         operator_delete(pvVar15,pnVar10);
       }
       if (bVar2) {
         iVar9 = *(int *)((*(int *)&this->currentRoom) + 0x90);
-        pbVar17 = (std::string *)&stack0x0000001c;
+        pbVar17 = &param_3;
         pCVar6 = ghidra::any_singleton();
         pbVar7 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)pCVar6 + 0x18),pbVar17);
         this_00 = (std::string *)(*(int *)(iVar9 + iVar13) + 200);
@@ -4599,36 +4604,6 @@ LAB_005340f8:
       iVar9 = (*(int *)&this->currentRoom);
       local_38 = local_38 + 1;
     } while (local_38 < (uint)(*(int *)(iVar9 + 0x94) - *(int *)(iVar9 + 0x90) >> 2));
-  }
-  if (0xf < in_stack_00000018) {
-    pnVar10 = (nothrow_t *)(in_stack_00000018 + 1);
-    pcVar4 = param_2;
-    if ((nothrow_t *)0xfff < pnVar10) {
-      pcVar4 = *(char **)(param_2 + -4);
-      pnVar10 = (nothrow_t *)(in_stack_00000018 + 0x24);
-      if ((char *)0x1f < param_2 + (-4 - (int)pcVar4)) {
-LAB_00534218:
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pcVar4,pnVar10);
-  }
-  in_stack_00000014 = 0;
-  in_stack_00000018 = 0xf;
-  param_2 = (char *)((uint)param_2 & 0xffffff00);
-  if (0xf < in_stack_00000030) {
-    pnVar10 = (nothrow_t *)(in_stack_00000030 + 1);
-    pvVar12 = in_stack_0000001c;
-    if ((nothrow_t *)0xfff < pnVar10) {
-      pvVar12 = *(void **)((int)in_stack_0000001c + -4);
-      pnVar10 = (nothrow_t *)(in_stack_00000030 + 0x24);
-      if (0x1f < (uint)((int)in_stack_0000001c + (-4 - (int)pvVar12))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar12,pnVar10);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
