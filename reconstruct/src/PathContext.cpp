@@ -45,26 +45,26 @@ void PathContext::reset()
   }
   iVar3 = 0;
   pPVar2 = Singleton<Pather>::getInstance();
-  if (0 < *(int *)(pPVar2 + 0x74)) {
+  if (0 < *(int *)((char *)pPVar2 + 0x74)) {
     do {
       if (*(int *)((char *)this->nodeArray + iVar3 * 4) != 0) {
         pPVar2 = Singleton<Pather>::getInstance();
         local_8 = *(MetaGameAction **)((char *)this->nodeArray + iVar3 * 4);
         if (local_8 != (MetaGameAction *)0x0) {
-          ppMVar1 = *(MetaGameAction ***)(pPVar2 + 0x88);
-          if (*(MetaGameAction ***)(pPVar2 + 0x8c) == ppMVar1) {
-            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pPVar2 + 0x84),ppMVar1,&local_8);
+          ppMVar1 = *(MetaGameAction ***)((char *)pPVar2 + 0x88);
+          if (*(MetaGameAction ***)((char *)pPVar2 + 0x8c) == ppMVar1) {
+            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)pPVar2 + 0x84),ppMVar1,&local_8);
           }
           else {
             *ppMVar1 = local_8;
-            *(int *)(pPVar2 + 0x88) = *(int *)(pPVar2 + 0x88) + 4;
+            *(int *)((char *)pPVar2 + 0x88) = *(int *)((char *)pPVar2 + 0x88) + 4;
           }
         }
         *(undefined4 *)((char *)this->nodeArray + iVar3 * 4) = 0;
       }
       iVar3 = iVar3 + 1;
       pPVar2 = Singleton<Pather>::getInstance();
-    } while (iVar3 < *(int *)(pPVar2 + 0x74));
+    } while (iVar3 < *(int *)((char *)pPVar2 + 0x74));
     this->iterations = 0;
     return;
   }
