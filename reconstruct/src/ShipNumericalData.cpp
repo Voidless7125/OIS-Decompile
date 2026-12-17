@@ -216,9 +216,9 @@ double ShipNumericalData::getPowerFlow(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  (*(SystemManager **)(param_1 + 0x40))->totalPowerGeneration();
+  (*(SystemManager **)((char *)param_1 + 0x40))->totalPowerGeneration();
   fVar1 = in_XMM0_Da;
-  (*(SystemManager **)(param_1 + 0x40))->totalPowerDrain();
+  (*(SystemManager **)((char *)param_1 + 0x40))->totalPowerDrain();
   return (double)(fVar1 - in_XMM0_Da);
 }
 
@@ -234,9 +234,9 @@ double ShipNumericalData::getPowerFlowPercent(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  (*(SystemManager **)(param_1 + 0x40))->totalPowerGeneration();
+  (*(SystemManager **)((char *)param_1 + 0x40))->totalPowerGeneration();
   fVar1 = in_XMM0_Da;
-  (*(SystemManager **)(param_1 + 0x40))->totalPowerDrain();
+  (*(SystemManager **)((char *)param_1 + 0x40))->totalPowerDrain();
   if (in_XMM0_Da < fVar1) {
     dVar2 = getPowerGenerationPercent(param_1,0);
     return dVar2;
@@ -255,7 +255,7 @@ double ShipNumericalData::getPowerLevel(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  (*(SystemManager **)(param_1 + 0x40))->totalCurrentPower();
+  (*(SystemManager **)((char *)param_1 + 0x40))->totalCurrentPower();
   return (double)in_XMM0_Da;
 }
 
@@ -269,7 +269,7 @@ double ShipNumericalData::getPowerLevelPercent(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  iVar1 = (*(SystemManager **)(param_1 + 0x40))->getCurrentPowerPercentage();
+  iVar1 = (*(SystemManager **)((char *)param_1 + 0x40))->getCurrentPowerPercentage();
   return (double)iVar1;
 }
 
@@ -283,7 +283,7 @@ double ShipNumericalData::getPowerGeneration(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  (*(SystemManager **)(param_1 + 0x40))->totalPowerGeneration();
+  (*(SystemManager **)((char *)param_1 + 0x40))->totalPowerGeneration();
   return (double)in_XMM0_Da;
 }
 
@@ -303,7 +303,7 @@ double ShipNumericalData::getPowerGenerationPercent(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  this_ = *(SystemManager **)(param_1 + 0x40);
+  this_ = *(SystemManager **)((char *)param_1 + 0x40);
   fVar4 = 0.0;
   piVar2 = *(int **)((char *)this_ + 0x3c);
   for (iVar3 = *(int *)((char *)this_ + 0x40) - (int)piVar2 >> 2; iVar3 != 0; iVar3 = iVar3 + -1) {
@@ -334,7 +334,7 @@ double ShipNumericalData::getPowerDrain(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  (*(SystemManager **)(param_1 + 0x40))->totalPowerDrain();
+  (*(SystemManager **)((char *)param_1 + 0x40))->totalPowerDrain();
   return (double)in_XMM0_Da;
 }
 
@@ -354,7 +354,7 @@ double ShipNumericalData::getPowerDrainPercent(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  this_ = *(SystemManager **)(param_1 + 0x40);
+  this_ = *(SystemManager **)((char *)param_1 + 0x40);
   uVar2 = 0;
   fVar5 = 0.0;
   fVar4 = 0.0;
@@ -388,7 +388,7 @@ double ShipNumericalData::getDirection(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  return (double)*(float *)(param_1 + 0x120);
+  return (double)*(float *)((char *)param_1 + 0x120);
 }
 
 
@@ -399,14 +399,14 @@ double ShipNumericalData::getMotionAngle(Ship * param_1, int param_2)
   char cVar1;
   float in_XMM0_Da;
   
-  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0)) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(0);
+  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)((char *)param_1 + 0x40) + 0x24) != (int *)0x0)) {
+    cVar1 = (**(code **)(**(int **)(*(int *)((char *)param_1 + 0x40) + 0x24) + 0x10))(0);
     if (cVar1 != '\0') {
-      if ((*(float *)(param_1 + 0x118) == 0.0) &&
-         (in_XMM0_Da = *(float *)(param_1 + 0x11c), in_XMM0_Da == 0.0)) {
-        return (double)*(float *)(param_1 + 0x120);
+      if ((*(float *)((char *)param_1 + 0x118) == 0.0) &&
+         (in_XMM0_Da = *(float *)((char *)param_1 + 0x11c), in_XMM0_Da == 0.0)) {
+        return (double)*(float *)((char *)param_1 + 0x120);
       }
-      angleInDegreesFrom(Vec2(0.0f, 0.0f), *(Vec2 *)(param_1 + 0x118));
+      angleInDegreesFrom(Vec2(0.0f, 0.0f), *(Vec2 *)((char *)param_1 + 0x118));
       return (double)in_XMM0_Da;
     }
   }
@@ -421,7 +421,7 @@ double ShipNumericalData::getDesiredDirection(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  return (double)*(float *)(param_1 + 0x128);
+  return (double)*(float *)((char *)param_1 + 0x128);
 }
 
 
@@ -432,8 +432,8 @@ double ShipNumericalData::getCurrentSpeed(Ship * param_1, int param_2)
   char cVar1;
   float in_XMM0_Da;
   
-  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0)) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(0);
+  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)((char *)param_1 + 0x40) + 0x24) != (int *)0x0)) {
+    cVar1 = (**(code **)(**(int **)(*(int *)((char *)param_1 + 0x40) + 0x24) + 0x10))(0);
     if (cVar1 != '\0') {
       (param_1)->getSpeed();
       return (double)in_XMM0_Da;
@@ -450,8 +450,8 @@ double ShipNumericalData::getCurrentSpeedPercent(Ship * param_1, int param_2)
   char cVar1;
   float in_XMM0_Da;
   
-  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x24) != (int *)0x0)) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x24) + 0x10))(0);
+  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)((char *)param_1 + 0x40) + 0x24) != (int *)0x0)) {
+    cVar1 = (**(code **)(**(int **)(*(int *)((char *)param_1 + 0x40) + 0x24) + 0x10))(0);
     if (cVar1 != '\0') {
       (param_1)->getSpeed();
       return (double)((in_XMM0_Da / 1.2) * 100.0);
@@ -476,7 +476,7 @@ double ShipNumericalData::getInteriorPressure(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  return *(double *)(param_1 + 0x290);
+  return *(double *)((char *)param_1 + 0x290);
 }
 
 
@@ -487,7 +487,7 @@ double ShipNumericalData::getExteriorPressure(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  return *(double *)(param_1 + 0x288);
+  return *(double *)((char *)param_1 + 0x288);
 }
 
 
@@ -498,7 +498,7 @@ double ShipNumericalData::getAirlockPressure(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  return *(double *)(param_1 + 0x298);
+  return *(double *)((char *)param_1 + 0x298);
 }
 
 
@@ -520,7 +520,7 @@ double ShipNumericalData::getCurrentDistanceToNavObject(Ship * param_1, int para
   // [seh] puStack_c = &DAT_005c0b7d;
   // [seh] local_10 = ExceptionList;
   if (param_1 != (Ship *)0x0) {
-    iVar1 = *(int *)(param_1 + 0x1a4);
+    iVar1 = *(int *)((char *)param_1 + 0x1a4);
     if (iVar1 != 0) {
       local_18 = (float)*(double *)(iVar1 + 0x20);
       local_14 = (float)*(double *)(iVar1 + 0x28);
@@ -531,10 +531,10 @@ double ShipNumericalData::getCurrentDistanceToNavObject(Ship * param_1, int para
       // [seh] ExceptionList = local_10;
       return (double)((1.5 - fVar3 * 0.5 * fVar2 * fVar2) * fVar2 * fVar3);
     }
-    iVar1 = *(int *)(param_1 + 0x19c);
+    iVar1 = *(int *)((char *)param_1 + 0x19c);
     if (iVar1 != 0) {
-      local_18 = (float)*(double *)(param_1 + 0x28);
-      fVar2 = (float)*(double *)(param_1 + 0x30);
+      local_18 = (float)*(double *)((char *)param_1 + 0x28);
+      fVar2 = (float)*(double *)((char *)param_1 + 0x30);
       // [seh] local_8 = 3;
       // [seh] ExceptionList = &local_10;
       local_14 = fVar2;
@@ -543,12 +543,12 @@ double ShipNumericalData::getCurrentDistanceToNavObject(Ship * param_1, int para
       // [seh] ExceptionList = local_10;
       return (double)fVar2;
     }
-    if ((*(float *)(param_1 + 0x1b8) != -9999.0) || (*(float *)(param_1 + 0x1bc) != -9999.0)) {
-      fVar2 = (float)*(double *)(param_1 + 0x30);
+    if ((*(float *)((char *)param_1 + 0x1b8) != -9999.0) || (*(float *)((char *)param_1 + 0x1bc) != -9999.0)) {
+      fVar2 = (float)*(double *)((char *)param_1 + 0x30);
       // [seh] local_8 = 4;
       // [seh] ExceptionList = &local_10;
       // [cookie] fastDistance((Vec2 *)(___security_cookie ^ (uint)&stack0xfffffffc),
-                   (Vec2 *)(float)*(double *)(param_1 + 0x28));
+                   (Vec2 *)(float)*(double *)((char *)param_1 + 0x28));
       // [seh] ExceptionList = local_10;
       return (double)fVar2;
     }
@@ -567,22 +567,22 @@ double ShipNumericalData::getCurrentBearingToNavObject(Ship * param_1, int param
   double dVar3;
   
   if (param_1 != (Ship *)0x0) {
-    iVar1 = *(int *)(param_1 + 0x1a4);
+    iVar1 = *(int *)((char *)param_1 + 0x1a4);
     if (iVar1 != 0) {
       dVar3 = (double)(ulonglong)(uint)(float)*(double *)(iVar1 + 0x20);
       (param_1)->trueAngleToPosition(Vec2());
       return dVar3;
     }
-    iVar1 = *(int *)(param_1 + 0x19c);
+    iVar1 = *(int *)((char *)param_1 + 0x19c);
     if (iVar1 != 0) {
       fVar2 = (float)((double)*(float *)(iVar1 + 0x104) + *(double *)(iVar1 + 0x10));
       dVar3 = (double)(ulonglong)(uint)fVar2;
       (param_1)->trueAngleToPosition(Vec2());
       return dVar3;
     }
-    if ((*(float *)(param_1 + 0x1b8) != -9999.0) ||
-       (in_XMM0_Qa = (double)(ulonglong)(uint)*(float *)(param_1 + 0x1bc),
-       *(float *)(param_1 + 0x1bc) != -9999.0)) {
+    if ((*(float *)((char *)param_1 + 0x1b8) != -9999.0) ||
+       (in_XMM0_Qa = (double)(ulonglong)(uint)*(float *)((char *)param_1 + 0x1bc),
+       *(float *)((char *)param_1 + 0x1bc) != -9999.0)) {
       (param_1)->trueAngleToPosition(Vec2());
       return in_XMM0_Qa;
     }
@@ -601,7 +601,7 @@ double ShipNumericalData::getNebulaDensity(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  dVar1 = (double)((int)((*(double *)(param_1 + 0x140) * 100.0) / 5.0) * 5);
+  dVar1 = (double)((int)((*(double *)((char *)param_1 + 0x140) * 100.0) / 5.0) * 5);
   dVar2 = 5.0;
   if (5.0 <= dVar1) {
     dVar2 = dVar1;
@@ -617,7 +617,7 @@ double ShipNumericalData::getTubeSelected(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  return (double)*(int *)(param_1 + 0x1b4);
+  return (double)*(int *)((char *)param_1 + 0x1b4);
 }
 
 
@@ -628,7 +628,7 @@ double ShipNumericalData::getTemperature(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  return (double)*(float *)(param_1 + 0x2a4);
+  return (double)*(float *)((char *)param_1 + 0x2a4);
 }
 
 
@@ -639,7 +639,7 @@ double ShipNumericalData::getAmountOwedToDockedStation(Ship * param_1, int param
   int iVar1;
   int iVar2;
   
-  if (((param_1 != (Ship *)0x0) && (iVar1 = *(int *)(param_1 + 0x178), iVar1 != 0)) &&
+  if (((param_1 != (Ship *)0x0) && (iVar1 = *(int *)((char *)param_1 + 0x178), iVar1 != 0)) &&
      ((iVar2 = *(int *)(*(int *)(iVar1 + 0x254) + 0x158), iVar2 == 1 ||
       ((iVar2 == 2 || (iVar2 == 3)))))) {
     if (*(int *)(iVar1 + 0x390) == 0) {
@@ -658,7 +658,7 @@ double ShipNumericalData::getAmountOwedToCommsStation(Ship * param_1, int param_
   int iVar1;
   int iVar2;
   
-  if (((param_1 != (Ship *)0x0) && (iVar1 = *(int *)(param_1 + 0x17c), iVar1 != 0)) &&
+  if (((param_1 != (Ship *)0x0) && (iVar1 = *(int *)((char *)param_1 + 0x17c), iVar1 != 0)) &&
      ((iVar2 = *(int *)(*(int *)(iVar1 + 0x254) + 0x158), iVar2 == 1 ||
       ((iVar2 == 2 || (iVar2 == 3)))))) {
     if (*(int *)(iVar1 + 0x390) == 0) {
@@ -678,10 +678,10 @@ double ShipNumericalData::getTubeSpinUpPercent(Ship * param_1, int param_2)
   int iVar2;
   int iVar3;
   
-  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x20) != (int *)0x0)) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x20) + 0x10))(0);
+  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)((char *)param_1 + 0x40) + 0x20) != (int *)0x0)) {
+    cVar1 = (**(code **)(**(int **)(*(int *)((char *)param_1 + 0x40) + 0x20) + 0x10))(0);
     if ((cVar1 != '\0') && ((uint)param_2 < 8)) {
-      iVar3 = *(int *)(*(int *)(param_1 + 0x40) + 0x20);
+      iVar3 = *(int *)(*(int *)((char *)param_1 + 0x40) + 0x20);
       iVar2 = *(int *)(iVar3 + 0x38 + param_2 * 4);
       if (iVar2 == 0) {
         return -2.0;
@@ -691,7 +691,7 @@ double ShipNumericalData::getTubeSpinUpPercent(Ship * param_1, int param_2)
       }
       iVar2 = (*(ComponentInterfaceInstance **)(iVar3 + 0xc))->getEfficiencyPercent();
       iVar3 = (*(Weapon **)
-                          (*(int *)(*(int *)(param_1 + 0x40) + 0x20) + 0x38 + param_2 * 4))->getSpinUpPercent(
+                          (*(int *)(*(int *)((char *)param_1 + 0x40) + 0x20) + 0x38 + param_2 * 4))->getSpinUpPercent(
                          (int)(((float)iVar2 / 100.0) * 0.5 *
                               *(float *)(*(int *)(*(int *)(*(int *)(iVar3 + 4) + 0x20) + 8) + 0x108)
                               ));
@@ -711,7 +711,7 @@ double ShipNumericalData::getCurrentTubeSpinUpPercent(Ship * param_1, int param_
   if (param_1 == (Ship *)0x0) {
     return -1.0;
   }
-  dVar1 = getTubeSpinUpPercent(param_1,*(int *)(param_1 + 0x1b4));
+  dVar1 = getTubeSpinUpPercent(param_1,*(int *)((char *)param_1 + 0x1b4));
   return dVar1;
 }
 
@@ -723,7 +723,7 @@ double ShipNumericalData::getEngCurrentRepairPercent(Ship * param_1, int param_2
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  return (double)(100.0 - *(float *)(param_1 + 0x154) * 0.25 * 100.0);
+  return (double)(100.0 - *(float *)((char *)param_1 + 0x154) * 0.25 * 100.0);
 }
 
 
@@ -737,8 +737,8 @@ double ShipNumericalData::getJumpSolution(Ship * param_1, int param_2)
     return 0.0;
   }
   fVar1 = 0.0;
-  if (0.0 <= *(float *)(param_1 + 0x5c)) {
-    fVar1 = *(float *)(param_1 + 0x5c);
+  if (0.0 <= *(float *)((char *)param_1 + 0x5c)) {
+    fVar1 = *(float *)((char *)param_1 + 0x5c);
   }
   return (double)fVar1;
 }
@@ -751,7 +751,7 @@ double ShipNumericalData::getHullHeatTemperature(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  return (double)*(float *)(param_1 + 500);
+  return (double)*(float *)((char *)param_1 + 500);
 }
 
 
@@ -764,9 +764,9 @@ double ShipNumericalData::getSolarRadiationPercent(Ship * param_1, int param_2)
   if (param_1 == (Ship *)0x0) {
     return 0.0;
   }
-  fVar1 = (float)*(double *)(param_1 + 0x28);
-  (*(Sector **)(param_1 + 0x24))->getSolarRadiationAt(
-    Vec2(fVar1, (float)*(double *)(param_1 + 0x30)));
+  fVar1 = (float)*(double *)((char *)param_1 + 0x28);
+  (*(Sector **)((char *)param_1 + 0x24))->getSolarRadiationAt(
+    Vec2(fVar1, (float)*(double *)((char *)param_1 + 0x30)));
   return (double)(fVar1 * 100.0);
 }
 
@@ -777,10 +777,10 @@ double ShipNumericalData::getMainDrivePowerLevel(Ship * param_1, int param_2)
 {
   char cVar1;
   
-  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x10) != (int *)0x0)) {
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x10) + 0x10))(0);
+  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)((char *)param_1 + 0x40) + 0x10) != (int *)0x0)) {
+    cVar1 = (**(code **)(**(int **)(*(int *)((char *)param_1 + 0x40) + 0x10) + 0x10))(0);
     if (cVar1 != '\0') {
-      return (double)*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x10) + 100);
+      return (double)*(int *)(*(int *)(*(int *)((char *)param_1 + 0x40) + 0x10) + 100);
     }
   }
   return 0.0;
@@ -796,10 +796,10 @@ double ShipNumericalData::getGrappleArmPercentage(Ship * param_1, int param_2)
   char cVar2;
   float fVar3;
   
-  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x2c) != (int *)0x0)) {
-    cVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x2c) + 0x10))(0);
+  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)((char *)param_1 + 0x40) + 0x2c) != (int *)0x0)) {
+    cVar2 = (**(code **)(**(int **)(*(int *)((char *)param_1 + 0x40) + 0x2c) + 0x10))(0);
     if ((cVar2 != '\0') &&
-       (this_loc = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x2c), *(int *)((char *)this_loc + 0x34) != 0)) {
+       (this_loc = *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0x2c), *(int *)((char *)this_loc + 0x34) != 0)) {
       fVar1 = *(float *)((char *)this_loc + 0x6c);
       fVar3 = fVar1;
       (this_loc)->getInvertedEfficiencyFloat();
@@ -826,10 +826,10 @@ double ShipNumericalData::getHackPercentage(Ship * param_1, int param_2)
   undefined4 uStack_1c;
   undefined4 uStack_18;
   
-  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)(param_1 + 0x40) + 0x30) != (int *)0x0)) {
+  if ((param_1 != (Ship *)0x0) && (*(int **)(*(int *)((char *)param_1 + 0x40) + 0x30) != (int *)0x0)) {
     uStack_18 = 0;
     uStack_1c = 0x4ece7a;
-    cVar1 = (**(code **)(**(int **)(*(int *)(param_1 + 0x40) + 0x30) + 0x10))();
+    cVar1 = (**(code **)(**(int **)(*(int *)((char *)param_1 + 0x40) + 0x30) + 0x10))();
     if (cVar1 != '\0') {
       uStack_20 = 0;
       uStack_1c = 0xf;
@@ -837,12 +837,12 @@ double ShipNumericalData::getHackPercentage(Ship * param_1, int param_2)
       ghidra::str::assign(abStack_30,"",0);
       bVar2 = ShipData::checkIsHacking(param_1, 0, *(std::string *)(abStack_30));
       if (bVar2) {
-        this_ = *(ShipModule **)(*(int *)(param_1 + 0x40) + 0x30);
+        this_ = *(ShipModule **)(*(int *)((char *)param_1 + 0x40) + 0x30);
         uStack_1c = 0x4ecebc;
         (this_)->getInvertedEfficiencyFloat();
         return (double)(int)(100.0 - (*(float *)((char *)this_ + 0x6c) /
                                      (in_XMM0_Da *
-                                     *(float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x30) +
+                                     *(float *)(*(int *)(*(int *)(*(int *)((char *)param_1 + 0x40) + 0x30) +
                                                         8) + 0x104))) * 100.0);
       }
     }
