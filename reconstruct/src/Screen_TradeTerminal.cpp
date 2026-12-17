@@ -728,9 +728,9 @@ void Screen_TradeTerminal::renderBottomLine()
 void Screen_TradeTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  int param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  int & param_3 = *(int *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff60[1] = {0};  // [pseudo] address of an unnamed stack slot
   TradeLocation *this_00;
@@ -1001,9 +1001,9 @@ LAB_0054dfba:
 void Screen_TradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  std::string * param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  std::string * & param_3 = *(std::string * *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff9c[1] = {0};  // [pseudo] address of an unnamed stack slot
   TradeLocation *this_00;
@@ -1204,9 +1204,9 @@ LAB_0054e549:
 void Screen_TradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  char * & param_3 = *(char * *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 uVar1;
   TradeLocation *this_00;
@@ -1459,9 +1459,9 @@ void Screen_TradeTerminal::cmd_Cancel()
 void Screen_TradeTerminal::cmd_Weapons(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  int param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  int & param_3 = *(int *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffa0[1] = {0};  // [pseudo] address of an unnamed stack slot
   ShipModule *this_00;
@@ -1642,9 +1642,9 @@ LAB_0054eec7:
 void Screen_TradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  char * & param_3 = *(char * *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 uVar1;
   int iVar2;
@@ -1950,9 +1950,9 @@ void Screen_TradeTerminal::cmd_Passengers(char param_1)
 void Screen_TradeTerminal::cmd_Take(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  char * & param_3 = *(char * *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xffffffcc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   PassengerInstance *this_00;

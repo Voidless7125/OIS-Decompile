@@ -8,7 +8,7 @@
 bool NetworkServer::shipHasConnectedClient(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char *pcVar1;
   bool bVar2;
   char *pcVar3;
@@ -61,9 +61,9 @@ LAB_004234e8:
 void NetworkServer::sendSound(std::string hg_pdb_p0, Sound hg_pdb_p1, int hg_pdb_p2)
 
 {
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  undefined4 param_3 = {};  // [pdb-shim] old param
-  char * param_4 = {};  // [pdb-shim] old param
+  undefined4 param_2 = *(undefined4 *)&hg_pdb_p1;
+  undefined4 param_3 = *((undefined4 *)&hg_pdb_p1 + 1);
+  char * & param_4 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff64[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -182,8 +182,8 @@ void NetworkServer::sendSound(std::string hg_pdb_p0, Sound hg_pdb_p1, int hg_pdb
 void NetworkServer::sendLog(std::string hg_pdb_p0, LogLine * hg_pdb_p1)
 
 {
-  LogLine * param_2 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
+  LogLine * param_2 = hg_pdb_p1;
+  char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffb0[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
@@ -252,11 +252,11 @@ void NetworkServer::sendLog(std::string hg_pdb_p0, LogLine * hg_pdb_p1)
 void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  int param_3 = {};  // [pdb-shim] old param
-  undefined4 param_4 = {};  // [pdb-shim] old param
-  int param_5 = {};  // [pdb-shim] old param
-  void * param_6 = {};  // [pdb-shim] old param
+  int & param_1 = *(int *)&hg_pdb_p0;
+  int & param_3 = *(int *)((char *)&hg_pdb_p0 + 4);
+  undefined4 & param_4 = *(undefined4 *)((char *)&hg_pdb_p0 + 8);
+  int & param_5 = *(int *)((char *)&hg_pdb_p0 + 12);
+  void * & param_6 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff74[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff70[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1747,7 +1747,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
 void NetworkServer::addOrRemoveComponent(std::string hg_pdb_p0, ShipModule * hg_pdb_p1, int hg_pdb_p2)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
   ShipModule *pSVar2;
@@ -1820,8 +1820,8 @@ void NetworkServer::addOrRemoveComponent(std::string hg_pdb_p0, ShipModule * hg_
 void NetworkServer::removeWeapon(std::string hg_pdb_p0, Weapon * hg_pdb_p1)
 
 {
-  int param_2 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
+  int param_2 = (int)hg_pdb_p1;
+  char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -1908,8 +1908,8 @@ void NetworkServer::removeWeapon(std::string hg_pdb_p0, Weapon * hg_pdb_p1)
 void NetworkServer::stopSyncingModule(std::string hg_pdb_p0, ShipModule * hg_pdb_p1)
 
 {
-  int param_2 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
+  int param_2 = (int)hg_pdb_p1;
+  char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;
@@ -5109,8 +5109,8 @@ void NetworkServer::removeClientInfo(RakNetGUID param_1)
 void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  undefined1 * param_1 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  undefined1 * param_1 = (undefined1 *)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff6c[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;

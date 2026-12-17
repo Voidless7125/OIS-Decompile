@@ -182,7 +182,7 @@ code_r0x0041883e:
 Mod * ModManager::getModInfo(std::string hg_pdb_p0)
 
 {
-  std::string * param_2 = {};  // [pdb-shim] old param
+  std::string * & param_2 = *(std::string * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 uVar1;
   undefined4 uVar2;

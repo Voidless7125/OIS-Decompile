@@ -431,9 +431,9 @@ LAB_00561f7c:
 void TextField::paintBackground(Color3B hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, int hg_pdb_p4)
 
 {
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
-  int param_5 = {};  // [pdb-shim] old param
+  undefined4 & param_2 = *(undefined4 *)&hg_pdb_p0;
+  int param_4 = hg_pdb_p2;
+  int param_5 = hg_pdb_p3;
   TextField *pTVar1;
   int iVar2;
   int iVar3;

@@ -53,7 +53,7 @@ void OSInterface::initialiseOSFunctions()
 std::string * OSInterface::getSoundLocationForAsset(std::string hg_pdb_p0)
 
 {
-  char * param_1 = {};  // [pdb-shim] old param
+  char * & param_1 = *(char * *)&hg_pdb_p0;
   char *pcVar1;
   std::string *in_ECX;
   nothrow_t *pnVar2;
@@ -98,7 +98,7 @@ std::string * OSInterface::getSoundLocationForAsset(std::string hg_pdb_p0)
 std::string * OSInterface::getLocationForAsset(std::string hg_pdb_p0)
 
 {
-  char * param_1 = {};  // [pdb-shim] old param
+  char * & param_1 = *(char * *)&hg_pdb_p0;
   char *pcVar1;
   std::string *in_ECX;
   nothrow_t *pnVar2;
@@ -142,7 +142,7 @@ std::string * OSInterface::getLocationForAsset(std::string hg_pdb_p0)
 unsigned char * OSInterface::getDataFromFile(std::string hg_pdb_p0, long & hg_pdb_p1, bool hg_pdb_p2)
 
 {
-  std::string * param_1 = {};  // [pdb-shim] old param
+  std::string * & param_1 = *(std::string * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
@@ -454,7 +454,7 @@ void OSInterface::getSaveDirectory()
 std::vector<std::string> * OSInterface::listFiles(std::string hg_pdb_p0)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_;
   bool bVar1;

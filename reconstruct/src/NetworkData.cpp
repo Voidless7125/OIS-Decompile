@@ -8,8 +8,7 @@
 void NetworkData::sendSetClientInfo(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff98[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -945,8 +944,7 @@ void NetworkData::sendLog(RakNetGUID param_1, LogLine * param_2)
 void NetworkData::sendChatLineToServer(std::string hg_pdb_p0)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  undefined4 * param_2 = {};  // [pdb-shim] old param
+  undefined4 * & param_2 = *(undefined4 * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff10[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
@@ -1106,8 +1104,7 @@ void NetworkData::unpackSetScenario(Packet_SetScenario * param_1)
 void NetworkData::sendChatLineFromServer(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffefc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1211,8 +1208,8 @@ void NetworkData::sendChatLineFromServer(std::string hg_pdb_p0, std::string hg_p
 void NetworkData::sendMessageToClient(ClientInfo * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  undefined4 * param_1 = {};  // [pdb-shim] old param
-  undefined4 * param_3 = {};  // [pdb-shim] old param
+  undefined4 * param_1 = (undefined4 *)hg_pdb_p0;
+  undefined4 * & param_3 = *(undefined4 * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffefc[1] = {0};  // [pseudo] address of an unnamed stack slot
   NetworkServer *pNVar1;

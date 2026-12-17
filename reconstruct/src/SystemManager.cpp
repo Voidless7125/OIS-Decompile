@@ -135,8 +135,8 @@ LAB_0052362a:
 ShipModule * SystemManager::addEmptyModule(int hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p1;
   int *piVar1;
   SystemManager *this_00;
   ShipModuleClass *pSVar2;

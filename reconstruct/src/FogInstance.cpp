@@ -141,8 +141,8 @@ int FogInstance::getChunk(float param_1)
 bool FogInstance::fogObscuresPoint(Vec2 hg_pdb_p0)
 
 {
-  float param_2 = {};  // [pdb-shim] old param
-  float param_3 = {};  // [pdb-shim] old param
+  float & param_2 = hg_pdb_p0.x;
+  float & param_3 = hg_pdb_p0.y;
   uint uVar1;
   int iVar2;
   uint uVar3;

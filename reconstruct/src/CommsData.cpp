@@ -176,7 +176,7 @@ LAB_004b3d97:
 bool CommsData::articleRead(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   bool *pbVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

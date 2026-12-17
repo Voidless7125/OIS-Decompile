@@ -142,9 +142,9 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
 void JunkManager::generateJunkForSector(Sector * hg_pdb_p0, Vec2 hg_pdb_p1)
 
 {
-  Sector * param_1 = {};  // [pdb-shim] old param
-  undefined4 param_3 = {};  // [pdb-shim] old param
-  undefined4 param_4 = {};  // [pdb-shim] old param
+  Sector * param_1 = hg_pdb_p0;
+  undefined4 & param_3 = *(undefined4 *)&hg_pdb_p1.x;
+  undefined4 & param_4 = *(undefined4 *)&hg_pdb_p1.y;
   char stack0xffffff58[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   CargoHold *this_00;

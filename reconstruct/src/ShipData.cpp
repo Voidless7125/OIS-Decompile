@@ -440,9 +440,8 @@ bool ShipData::checkInNebula(int param_1, undefined4 param_2, void * param_3)
 bool ShipData::checkNavTargetSelected(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  Ship * param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  Ship * param_1 = hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   int iVar1;
   float *pfVar2;
   Ship *extraout_ECX;
@@ -554,9 +553,8 @@ LAB_004cbbb1:
 bool ShipData::checkValidTravelTargetSelected(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;
@@ -692,9 +690,8 @@ bool ShipData::checkMainEngineBurning(int param_1, undefined4 param_2, void * pa
 bool ShipData::checkHasSelectedDestination(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -1083,9 +1080,8 @@ bool ShipData::checkNotDockedWithStation(int param_1, undefined4 param_2, void *
 bool ShipData::checkIsDockedWithStation(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1135,9 +1131,8 @@ LAB_004cc423:
 bool ShipData::checkIsDockedWithDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1187,9 +1182,8 @@ LAB_004cc4f3:
 bool ShipData::checkNeedToPayForJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1242,9 +1236,8 @@ LAB_004cc5da:
 bool ShipData::checkCanActivateJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1298,9 +1291,8 @@ LAB_004cc6dc:
 bool ShipData::checkIsDockedWithJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -1350,9 +1342,8 @@ LAB_004cc7b3:
 bool ShipData::checkDockedWithEarthgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   int iVar1;
   bool bVar2;
   void *pvVar3;
@@ -1403,9 +1394,8 @@ LAB_004cc88c:
 bool ShipData::checkCanChangeDetails(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   int iVar1;
   GameData *pGVar2;
   bool bVar3;
@@ -1530,9 +1520,8 @@ bool ShipData::checkIsUndocking(int param_1, undefined4 param_2, void * param_3)
 bool ShipData::checkIsFullyDocked(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -2177,9 +2166,8 @@ bool ShipData::checkNavMapInSectorMode(int param_1, undefined4 param_2, void * p
 bool ShipData::checkIsInFreeSpace(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -2599,9 +2587,9 @@ bool ShipData::checkIsInStableOrbit(int param_1, undefined4 param_2, void * para
 bool ShipData::checkCanRepairHullAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  Ship * param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  Ship * param_1 = hg_pdb_p0;
+  undefined4 param_2 = (undefined4)hg_pdb_p1;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   int iVar2;
   ShipMechanics *extraout_ECX;
@@ -2842,9 +2830,8 @@ LAB_004cdce1:
 bool ShipData::checkCanRearmAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   ShipModule *this_;
   bool bVar1;
   int iVar2;
@@ -3020,9 +3007,8 @@ LAB_004cdfa7:
 bool ShipData::checkCanBuyCMAtDepot(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   int iVar1;
   bool bVar2;
   void *pvVar3;
@@ -3295,9 +3281,8 @@ LAB_004ce40e:
 bool ShipData::checkNeedsUndockingPermission(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  Ship * param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  Ship * param_1 = hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   SpaceStation *this_loc;
   int iVar1;
   bool bVar2;
@@ -3532,9 +3517,8 @@ bool ShipData::checkAllAirlocksSealed(int param_1, undefined4 param_2, void * pa
 bool ShipData::checkCanUndock(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  Ship * param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  Ship * param_1 = hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   FlagManager *pFVar2;
   void *pvVar3;
@@ -3897,9 +3881,8 @@ LAB_004ced5e:
 bool ShipData::checkCanJumpInTutorial(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   FlagManager *pFVar2;
   void *pvVar3;
@@ -4106,9 +4089,8 @@ bool ShipData::checkCoursePlottedNotEngaged(int param_1, undefined4 param_2, voi
 bool ShipData::checkAutoPilotEngaged(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -4174,9 +4156,8 @@ bool ShipData::checkAutoPilotNotEngaged(int param_1, undefined4 param_2, void * 
 bool ShipData::checkDockedWithJumpgate(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -5298,9 +5279,8 @@ LAB_004d02b6:
 bool ShipData::checkTubeSpinningUp(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   int iVar2;
@@ -8225,9 +8205,8 @@ bool ShipData::checkHasNoJumpDrive(int param_1, undefined4 param_2, void * param
 bool ShipData::checkJumpDriveSpinningUp(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -8279,9 +8258,8 @@ LAB_004d2bcf:
 bool ShipData::checkJumpDriveCalculating(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -8334,9 +8312,8 @@ LAB_004d2ca5:
 bool ShipData::checkJumpDriveCalculated(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -8389,9 +8366,8 @@ LAB_004d2d64:
 bool ShipData::checkJumpDriveSpunUp(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -9570,9 +9546,8 @@ bool ShipData::checkPwrCurrentModuleEmconOff(int param_1, undefined4 param_2, vo
 bool ShipData::checkPwrCanRaisePriority(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   SystemManager *this_;
   ShipModule *pSVar1;
   uint uVar2;
@@ -9630,9 +9605,8 @@ LAB_004d3e0e:
 bool ShipData::checkPwrCanLowerPriority(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   SystemManager *this_;
   ShipModule *pSVar1;
   int *piVar2;
@@ -9690,9 +9664,8 @@ LAB_004d3eae:
 bool ShipData::checkCounterMeasureExists(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -9841,9 +9814,8 @@ LAB_004d40f3:
 bool ShipData::checkPDSExists(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -11860,9 +11832,8 @@ LAB_004d6075:
 bool ShipData::checkCommerceTermRepaymentValid(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -12283,9 +12254,8 @@ LAB_004d674f:
 bool ShipData::checkMechanicCanBuyPod(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12393,9 +12363,8 @@ LAB_004d691b:
 bool ShipData::checkMechanicCanSellPod(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -12497,9 +12466,9 @@ LAB_004d6ada:
 bool ShipData::checkMechanicCanUpgradePod(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  int param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  int param_2 = hg_pdb_p1;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -12614,9 +12583,8 @@ LAB_004d6cb1:
 bool ShipData::checkMechanicCanBuyModule(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   TradeEngine *this_;
   void *pvVar2;
@@ -12735,9 +12703,8 @@ bool ShipData::checkMechanicCannotBuyModule(int param_1, undefined4 param_2, voi
 bool ShipData::checkMechanicCanSellModule(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   TradeEngine *this_;
   void *pvVar1;
   nothrow_t *pnVar2;
@@ -13258,9 +13225,8 @@ bool ShipData::checkMechanicCannotSellArmament(int param_1, undefined4 param_2, 
 bool ShipData::checkCanHack(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   float *pfVar1;
   int *piVar2;
@@ -13389,9 +13355,8 @@ LAB_004d79ae:
 bool ShipData::checkIsHacking(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -13695,9 +13660,8 @@ LAB_004d7df2:
 bool ShipData::checkGrapplingArmInUse(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   char cVar2;
@@ -13745,9 +13709,8 @@ LAB_004d7ea7:
 bool ShipData::checkCanGrappleFromMoored(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  Ship * param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  Ship * param_1 = hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char cVar1;
   bool bVar2;
   void *pvVar3;
@@ -13817,9 +13780,8 @@ LAB_004d7ffa:
 bool ShipData::checkCanGrappleFromShip(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   int *piVar1;
   char cVar2;
   bool bVar3;
@@ -13972,9 +13934,8 @@ bool ShipData::checkMooredWreckHasNotDownloadedData(int param_1, undefined4 para
 bool ShipData::checkMooredWreckHasDownloadedData(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   undefined1 uVar2;
@@ -14074,9 +14035,8 @@ bool ShipData::checkMooredWreckHasDownloadedData(Ship * hg_pdb_p0, int hg_pdb_p1
 bool ShipData::checkMooredWreckHasUnclampedCargo(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff90[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
@@ -14167,9 +14127,8 @@ bool ShipData::checkMooredWreckHasUnclampedCargo(Ship * hg_pdb_p0, int hg_pdb_p1
 bool ShipData::checkMooredWreckHasNotUnclampedCargo(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff90[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
@@ -14762,9 +14721,8 @@ bool ShipData::checkCanUseMusic(int param_1, undefined4 param_2, void * param_3)
 bool ShipData::checkCanJettisonComponent(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -14835,9 +14793,8 @@ LAB_004d90a0:
 bool ShipData::checkCanJettisonAllCargo(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   int iVar1;
   int iVar2;
   int *piVar3;
@@ -14888,9 +14845,8 @@ LAB_004d913e:
 bool ShipData::checkCanBeginDock(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  Ship * param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  Ship * param_1 = hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   Vec2 *pVVar1;
   Ship *pSVar2;
@@ -15389,9 +15345,7 @@ bool ShipData::checkConnectedToServer(undefined4 param_1, undefined4 param_2, vo
 bool ShipData::checkCanConnectToServer(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   std::string bVar1;
   bool bVar2;
   FlagManager *pFVar3;
@@ -15540,9 +15494,7 @@ LAB_004d9c2a:
 bool ShipData::checkCanDisconnectFromServer(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   std::string bVar1;
   bool bVar2;
   FlagManager *pFVar3;
@@ -15771,9 +15723,7 @@ LAB_004d9f8c:
 bool ShipData::checkCanSendChatMessage(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   bool bVar1;
   FlagManager *pFVar2;
   void *pvVar3;
@@ -17073,9 +17023,9 @@ void ShipData::getCheckFunction(ShipDataCheckType param_1)
 std::string * ShipData::stringWithVars(std::string hg_pdb_p0, Ship * hg_pdb_p1, Ship * hg_pdb_p2, int hg_pdb_p3)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  int param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p1;
+  int param_2 = hg_pdb_p3;
+  void * & param_3 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;

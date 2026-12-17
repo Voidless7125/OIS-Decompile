@@ -8,7 +8,7 @@
 void DateTime::setFromString(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   int iVar1;
   char *pcVar2;
   void *pvVar3;

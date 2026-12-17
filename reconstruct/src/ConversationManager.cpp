@@ -8,7 +8,7 @@
 ConversationElement * ConversationManager::addConversationElement(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, std::string hg_pdb_p3)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xffffffc0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000024[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_00;
@@ -133,7 +133,7 @@ ConversationElement * ConversationManager::addConversationElement(std::string hg
 void ConversationManager::addConversationReq(std::string hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
   undefined4 uVar2;
@@ -218,7 +218,7 @@ void ConversationManager::addConversationReq(std::string hg_pdb_p0, int hg_pdb_p
 ConversationOption * ConversationManager::addConversationOption(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, std::string hg_pdb_p4, int hg_pdb_p5)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xffffffbc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000028[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
@@ -337,7 +337,7 @@ LAB_00438aa2:
 void ConversationManager::addConversationOptionReq(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, std::string hg_pdb_p4)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0x00000028[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
   MetaGameAction **ppMVar2;
@@ -445,7 +445,7 @@ void ConversationManager::addConversationOptionReq(std::string hg_pdb_p0, int hg
 void ConversationManager::addConversationOptionAction(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, int hg_pdb_p4, std::string hg_pdb_p5)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0x0000002c[1] = {0};  // [pseudo] address of an unnamed stack slot
   ConversationElement *this_00;
   MetaGameAction **ppMVar1;
@@ -567,7 +567,7 @@ LAB_00438de2:
 void ConversationManager::addConversationElementAction(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, std::string hg_pdb_p4)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0x00000028[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
   undefined4 uVar2;
@@ -677,9 +677,9 @@ LAB_00438fa8:
 Conversation * ConversationManager::getConversation(std::string hg_pdb_p0, int hg_pdb_p1, bool hg_pdb_p2)
 
 {
-  int param_2 = {};  // [pdb-shim] old param
-  char param_3 = {};  // [pdb-shim] old param
-  char * param_4 = {};  // [pdb-shim] old param
+  int param_2 = hg_pdb_p1;
+  char param_3 = (char)hg_pdb_p2;
+  char * & param_4 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   bool bVar2;
@@ -785,7 +785,7 @@ LAB_004391fc:
 int ConversationManager::hasConversationToForce(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;

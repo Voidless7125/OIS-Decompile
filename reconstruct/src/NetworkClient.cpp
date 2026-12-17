@@ -36,8 +36,7 @@ void NetworkClient::initialise()
 bool NetworkClient::validServer(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   int iVar2;
@@ -1010,7 +1009,7 @@ LAB_0041c333:
 void NetworkClient::addChatLogItem(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   ghidra::vector *this_00;
   std::string *this_01;
   void *pvVar1;

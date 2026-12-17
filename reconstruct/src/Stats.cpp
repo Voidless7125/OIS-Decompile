@@ -124,7 +124,7 @@ Stats::Stats()
 void Stats::setBinaryStat(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   int *piVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -198,8 +198,8 @@ void Stats::setStat(void * param_2)
 void Stats::addStat(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
-  int param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_2 = hg_pdb_p1;
+  void * & param_3 = *(void * *)&hg_pdb_p0;
   int *piVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -699,7 +699,7 @@ void Stats::onUserStatsStored(UserStatsStored_t * param_1)
 bool Stats::hasCustomStat(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   uint uVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -727,7 +727,7 @@ bool Stats::hasCustomStat(std::string hg_pdb_p0)
 float Stats::getCustomStat(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   void *pvVar1;
   nothrow_t *pnVar2;
   float10 extraout_ST0;
@@ -767,7 +767,7 @@ float Stats::getCustomStat(std::string hg_pdb_p0)
 void Stats::setCustomStat(std::string hg_pdb_p0, float hg_pdb_p1)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   float *pfVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

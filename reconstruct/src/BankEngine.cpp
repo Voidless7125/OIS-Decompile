@@ -8,7 +8,7 @@
 BankAccount * BankEngine::openAccount(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   auto this_ = (decltype(this))this;  // [this-reuse]
   int *piVar1;
   int iVar2;

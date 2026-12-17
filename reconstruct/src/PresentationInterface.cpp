@@ -3770,7 +3770,7 @@ std::string * PresentationInterface::getConsoleToDamage()
 void PresentationInterface::addShake(std::string hg_pdb_p0, float hg_pdb_p1, float hg_pdb_p2)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined1 *puVar1;
@@ -4640,8 +4640,8 @@ LAB_00534218:
 bool PresentationInterface::talkToCharacter(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
+  undefined4 param_2 = (undefined4)hg_pdb_p1;
+  char * & param_3 = *(char * *)&hg_pdb_p0;
   TabletManager *this_00;
   ConversationManager *pCVar1;
   Conversation *pCVar2;

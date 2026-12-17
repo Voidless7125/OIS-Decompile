@@ -49,7 +49,7 @@ void EmailManager::resetState()
 Email * EmailManager::getEmail(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -104,7 +104,7 @@ LAB_00439cd2:
 EmailDraftSet * EmailManager::getDraftSet(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -159,7 +159,7 @@ LAB_00439d74:
 void EmailManager::markEmailSent(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;
@@ -980,7 +980,7 @@ LAB_0043ac83:
 void EmailManager::addCustomEmail(std::string hg_pdb_p0, std::string hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  std::string * param_2 = {};  // [pdb-shim] old param
+  std::string * & param_2 = *(std::string * *)&hg_pdb_p0;
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000034[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;

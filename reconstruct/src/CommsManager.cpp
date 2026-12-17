@@ -39,8 +39,8 @@ void CommsManager::reset()
 void CommsManager::addLiveMessage(CommsType hg_pdb_p0, std::string hg_pdb_p1, std::string hg_pdb_p2, int hg_pdb_p3)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  std::string * param_3 = {};  // [pdb-shim] old param
+  undefined4 param_1 = (undefined4)*(unsigned char *)&hg_pdb_p0;  // CommsType is a 1-byte placeholder here
+  std::string * & param_3 = *(std::string * *)&hg_pdb_p1;
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   LiveMessage *this_00;

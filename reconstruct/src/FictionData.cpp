@@ -32,7 +32,7 @@ Faction * FictionData::getFactionForNumber(int param_1)
 Faction * FictionData::getFactionForID(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   int iVar1;
   char *pcVar2;
   bool bVar3;

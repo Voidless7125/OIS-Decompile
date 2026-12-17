@@ -955,9 +955,9 @@ void Screen_PC::cmd_DIR()
 void Screen_PC::cmd_VIEW(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  std::string * param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  std::string * & param_3 = *(std::string * *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff6c[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
@@ -1292,9 +1292,9 @@ LAB_00548daa:
 void Screen_PC::cmd_DEL(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  std::string * param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  std::string * & param_3 = *(std::string * *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   bool bVar2;

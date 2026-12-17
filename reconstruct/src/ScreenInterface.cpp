@@ -224,7 +224,7 @@ LAB_00555ecb:
 void ScreenInterface::setToolTip(std::string hg_pdb_p0, Color3B hg_pdb_p1)
 
 {
-  std::string * param_2 = {};  // [pdb-shim] old param
+  std::string * & param_2 = *(std::string * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   std::string *pbVar2;

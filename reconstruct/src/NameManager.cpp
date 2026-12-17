@@ -652,9 +652,8 @@ LAB_004a5879:
 std::vector<std::string> * NameManager::loadLinesFromFile(std::string hg_pdb_p0)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  undefined4 * param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  undefined4 * param_2 = (undefined4 *)new std::vector<std::string>();  // [pdb-sret] hidden return storage
+  void * & param_3 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff48[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
@@ -926,7 +925,7 @@ LAB_004a5f4f:
 void NameManager::addRego(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   std::string *this_00;
   bool bVar1;
   void *pvVar2;
@@ -1057,8 +1056,8 @@ void NameManager::generateGeneralRego()
 std::string * NameManager::getLocationForRego(std::string hg_pdb_p0)
 
 {
-  std::string * param_2 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
+  std::string * param_2 = (std::string *)new std::string();  // [pdb-sret] hidden return storage
+  char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   void *pvVar2;

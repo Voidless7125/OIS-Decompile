@@ -123,8 +123,8 @@ int ShipChatter::getCurrentTransmissionQuality()
 void ShipChatter::addMessage(int hg_pdb_p0, std::string hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  std::string * param_3 = {};  // [pdb-shim] old param
+  undefined4 param_1 = (undefined4)hg_pdb_p0;
+  std::string * & param_3 = *(std::string * *)&hg_pdb_p1;
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_00;
   AnimationFrames **ppAVar1;

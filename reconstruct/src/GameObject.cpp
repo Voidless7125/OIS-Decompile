@@ -20,8 +20,8 @@ void GameObject::getLocation()
 void GameObject::setLocation(Vec2 hg_pdb_p0)
 
 {
-  float param_2 = {};  // [pdb-shim] old param
-  float param_3 = {};  // [pdb-shim] old param
+  float & param_2 = hg_pdb_p0.x;
+  float & param_3 = hg_pdb_p0.y;
   *(double *)((char *)this + 0x20) = (double)param_2;
   *(double *)((char *)this + 0x28) = (double)param_3;
   return;

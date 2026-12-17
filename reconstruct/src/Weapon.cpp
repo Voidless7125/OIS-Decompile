@@ -1476,8 +1476,6 @@ void Weapon::runStopLogic(float param_1)
 void Weapon::runAimLogic(float hg_pdb_p0, Vec2 hg_pdb_p1)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  undefined4 param_3 = {};  // [pdb-shim] old param
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   float fVar1;
   float fVar2;

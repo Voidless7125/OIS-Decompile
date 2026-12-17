@@ -8,7 +8,7 @@
 void FlagManager::setFlag(std::string hg_pdb_p0, bool hg_pdb_p1)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;
@@ -131,7 +131,7 @@ LAB_004a1227:
 bool FlagManager::flagSet(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   bool *pbVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

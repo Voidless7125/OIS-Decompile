@@ -32,7 +32,7 @@ Passenger::Passenger()
 void Passenger::addQuirk(std::string hg_pdb_p0)
 
 {
-  undefined4 * param_2 = {};  // [pdb-shim] old param
+  undefined4 * & param_2 = *(undefined4 * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   bool bVar2;

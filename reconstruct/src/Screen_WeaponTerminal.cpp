@@ -570,7 +570,7 @@ void Screen_WeaponTerminal::renderBottomLine()
 void Screen_WeaponTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
@@ -738,9 +738,9 @@ void Screen_WeaponTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_
 
 {
   WeaponClass *_param_1 = (WeaponClass *)0x0;
-  char param_1 = {};  // [pdb-shim] old param
-  int param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  int & param_3 = *(int *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   int iVar2;
@@ -882,9 +882,9 @@ LAB_005547d7:
 void Screen_WeaponTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  std::string * param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  std::string * & param_3 = *(std::string * *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffa8[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;

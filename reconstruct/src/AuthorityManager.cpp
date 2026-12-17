@@ -8,7 +8,7 @@
 bool AuthorityManager::shipHasBeenScanned(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   uint uVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -84,7 +84,7 @@ bool AuthorityManager::shipHasBeenScanned(std::string hg_pdb_p0)
 void AuthorityManager::haveScannedShip(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   float *pfVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -121,8 +121,8 @@ void AuthorityManager::haveScannedShip(std::string hg_pdb_p0)
 void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
 
 {
-  char param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  char & param_2 = *(char *)&hg_pdb_p0;
+  void * param_3 = (void *)hg_pdb_p1;
   char stack0xffffffb4[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff9c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff84[1] = {0};  // [pseudo] address of an unnamed stack slot

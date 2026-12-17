@@ -82,7 +82,7 @@ PrivateCommOption::PrivateCommOption(undefined4 param_1, undefined4 param_2, voi
 void PrivateCommOption::setActionFunction(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -150,7 +150,7 @@ void PrivateCommOption::setActionFunction(std::string hg_pdb_p0)
 void PrivateCommOption::setExistFunction(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;

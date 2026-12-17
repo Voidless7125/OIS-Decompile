@@ -848,9 +848,8 @@ void Ship::initialiseBehaviour(CraftPurpose param_1, int param_2, int param_3)
 void Ship::log(std::string hg_pdb_p0, ...)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  int param_2 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
+  int param_2 = (int)&hg_pdb_p0;  // [pdb-shim] receiver not in static signature
+  char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
@@ -1076,8 +1075,6 @@ void Ship::removeAllFog()
 double Ship::relativeAngleToLocation(Vec2 hg_pdb_p0)
 
 {
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  undefined4 param_3 = {};  // [pdb-shim] old param
   double dVar1;
   
   dVar1 = trueAngleToPosition(Vec2());
@@ -1100,7 +1097,7 @@ double Ship::relativeAngleToObject(GameObject * param_1)
 double Ship::trueAngleToPosition(Vec2 hg_pdb_p0)
 
 {
-  float param_2 = {};  // [pdb-shim] old param
+  float & param_2 = hg_pdb_p0.x;
   float10 extraout_ST1;
   
   __CIatan2(*(double *)((char *)this + 0x28) - (double)param_2);
@@ -1969,7 +1966,7 @@ void Ship::giveFullPower()
 void Ship::addModulesWithConfig(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ShipModuleClass *pSVar1;
   bool bVar2;
@@ -4081,7 +4078,7 @@ bool Ship::weaponSpunUp()
 bool Ship::hasWeaponFired(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   int iVar1;
   bool bVar2;
   char *pcVar3;
@@ -5493,7 +5490,7 @@ void Ship::damageConsole()
 ConsoleDamage * Ship::getConsoleDamage(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -6452,9 +6449,9 @@ void Ship::clearSelectPoints()
 void Ship::beginJump(int hg_pdb_p0, Vec2 hg_pdb_p1)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  undefined4 param_3 = {};  // [pdb-shim] old param
-  undefined4 param_4 = {};  // [pdb-shim] old param
+  undefined4 param_1 = (undefined4)hg_pdb_p0;
+  undefined4 & param_3 = *(undefined4 *)&hg_pdb_p1.x;
+  undefined4 & param_4 = *(undefined4 *)&hg_pdb_p1.y;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
   int iVar2;

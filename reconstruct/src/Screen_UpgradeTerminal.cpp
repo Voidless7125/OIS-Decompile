@@ -1006,9 +1006,9 @@ switchD_00550f76_caseD_6:
 void Screen_UpgradeTerminal::cmd_List(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  int param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  int & param_3 = *(int *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffc4[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
@@ -1113,9 +1113,9 @@ LAB_005516bf:
 void Screen_UpgradeTerminal::cmd_Repair(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  ShipMechanics * param_1 = {};  // [pdb-shim] old param
-  ShipMechanics * param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  ShipMechanics * param_1 = (ShipMechanics *)(int)hg_pdb_p0;
+  ShipMechanics * & param_3 = *(ShipMechanics * *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
@@ -1331,9 +1331,9 @@ LAB_00551aed:
 void Screen_UpgradeTerminal::cmd_Info(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  int param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  int & param_3 = *(int *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffc4[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
@@ -1414,9 +1414,9 @@ LAB_00551d4a:
 void Screen_UpgradeTerminal::cmd_Pods(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  int param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  int & param_3 = *(int *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffb4[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
@@ -1649,9 +1649,9 @@ LAB_0055236e:
 void Screen_UpgradeTerminal::cmd_Buy(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  undefined4 * param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  undefined4 * & param_3 = *(undefined4 * *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
   undefined4 ***pppuVar2;
@@ -1925,9 +1925,9 @@ LAB_00552987:
 void Screen_UpgradeTerminal::cmd_Sell(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  int param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  int & param_3 = *(int *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   CargoHold *this_00;
   bool bVar1;

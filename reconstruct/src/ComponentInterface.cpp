@@ -8,7 +8,7 @@
 ComponentInterface * ComponentInterface::getInterface(std::string hg_pdb_p0)
 
 {
-  char * param_1 = {};  // [pdb-shim] old param
+  char * & param_1 = *(char * *)&hg_pdb_p0;
   char *pcVar1;
   bool bVar2;
   char *pcVar3;

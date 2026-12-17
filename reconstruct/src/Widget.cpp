@@ -479,8 +479,7 @@ Widget::Widget(Widget * param_1)
 void Widget::unpackExistFunction(std::string hg_pdb_p0)
 
 {
-  std::string hg_pdb_p0 = {};  // [pdb-shim] old param
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined1 *puVar1;
   ghidra::lib::function_t *pfVar2;
@@ -581,9 +580,9 @@ void Widget::unpackExistFunction(std::string hg_pdb_p0)
 void Widget::unpackOptions(std::vector<std::string> hg_pdb_p0, int hg_pdb_p1)
 
 {
-  int param_2 = {};  // [pdb-shim] old param
-  int param_3 = {};  // [pdb-shim] old param
-  uint param_5 = {};  // [pdb-shim] old param
+  int & param_2 = *(int *)&hg_pdb_p0;
+  int & param_3 = *(int *)((char *)&hg_pdb_p0 + 4);
+  uint param_5 = (uint)hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -718,7 +717,7 @@ LAB_005592b4:
 bool Widget::getOptionAsBool(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -759,7 +758,7 @@ bool Widget::getOptionAsBool(std::string hg_pdb_p0)
 bool Widget::hasOption(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   void *pvVar1;
   nothrow_t *pnVar2;
   int iVar3;
@@ -796,8 +795,8 @@ bool Widget::hasOption(std::string hg_pdb_p0)
 std::string * Widget::getOption(std::string hg_pdb_p0)
 
 {
-  std::string * param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  std::string * param_2 = (std::string *)new std::string();  // [pdb-sret] hidden return storage
+  void * & param_3 = *(void * *)&hg_pdb_p0;
   std::string *pbVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

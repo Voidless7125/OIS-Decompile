@@ -8,7 +8,7 @@
 void TextEngine::showDocument(std::string hg_pdb_p0, std::string hg_pdb_p1, std::function<void __cdecl(void)> hg_pdb_p2)
 
 {
-  undefined4 * param_2 = {};  // [pdb-shim] old param
+  undefined4 * & param_2 = *(undefined4 * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000034[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1044,8 +1044,7 @@ void TextEngine::render()
 bool TextEngine::lineIsNull(std::string hg_pdb_p0)
 
 {
-  undefined4 param_1 = {};  // [pdb-shim] old param
-  undefined4 * param_2 = {};  // [pdb-shim] old param
+  undefined4 * & param_2 = *(undefined4 * *)&hg_pdb_p0;
   undefined4 *puVar1;
   uint uVar2;
   bool bVar3;
@@ -1103,7 +1102,7 @@ LAB_0042d60c:
 bool TextEngine::lineEndsWithSpace(std::string hg_pdb_p0)
 
 {
-  undefined4 * param_2 = {};  // [pdb-shim] old param
+  undefined4 * & param_2 = *(undefined4 * *)&hg_pdb_p0;
   undefined4 *puVar1;
   uint uVar2;
   char cVar3;
@@ -1178,8 +1177,8 @@ LAB_0042d6ad:
 void TextEngine::addLineWithWrap(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
-  uint param_2 = {};  // [pdb-shim] old param
-  undefined4 * param_3 = {};  // [pdb-shim] old param
+  uint param_2 = (uint)hg_pdb_p1;
+  undefined4 * & param_3 = *(undefined4 * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *pvVar1;
   void *pvVar2;
@@ -1762,7 +1761,7 @@ void TextEngine::addBlankLine()
 void TextEngine::addLine(std::string hg_pdb_p0)
 
 {
-  void * param_2 = {};  // [pdb-shim] old param
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   void *pvVar1;
   nothrow_t *pnVar2;
   uint in_stack_00000018;
@@ -1833,7 +1832,7 @@ void TextEngine::addLinef(char * param_1, ...)
 void TextEngine::setBottomText(std::string hg_pdb_p0, Color3B hg_pdb_p1)
 
 {
-  std::string * param_2 = {};  // [pdb-shim] old param
+  std::string * & param_2 = *(std::string * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;

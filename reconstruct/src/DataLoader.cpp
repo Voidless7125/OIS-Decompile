@@ -1137,7 +1137,7 @@ LAB_0043fb1a:
 void DataLoader::loadChatter(std::vector<ShipChatter_Element *> * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   AnimationFrames **ppAVar2;
@@ -6478,7 +6478,7 @@ LAB_004452f2:
 void DataLoader::createPassenger(std::string hg_pdb_p0)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
   AnimationFrames **ppAVar2;
@@ -10042,7 +10042,7 @@ LAB_0044a4d8:
 void DataLoader::addBootElement(ShipModuleClass * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   BootElement *pBVar1;
   char *pcVar2;
@@ -10173,7 +10173,7 @@ void DataLoader::addBootElement(ShipModuleClass * hg_pdb_p0, std::string hg_pdb_
 void DataLoader::addModuleConfiguration(ShipModuleClass * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff78[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
@@ -13963,7 +13963,7 @@ LAB_0044fab4:
 void DataLoader::addDockingElement(int hg_pdb_p0, ShipClass * hg_pdb_p1, std::string hg_pdb_p2, bool hg_pdb_p3, bool hg_pdb_p4)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p2;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   uint uVar2;
@@ -14134,8 +14134,8 @@ LAB_0044fd7f:
 void DataLoader::addHullDamageChanceElement(ShipClass * hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  std::string * param_1 = {};  // [pdb-shim] old param
-  int param_2 = {};  // [pdb-shim] old param
+  std::string * & param_1 = *(std::string * *)&hg_pdb_p1;
+  int & param_2 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char cVar1;
   char *pcVar2;
@@ -14262,8 +14262,8 @@ LAB_0044ff49:
 void DataLoader::addHullStrengthElement(ShipClass * hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  std::string * param_1 = {};  // [pdb-shim] old param
-  int param_2 = {};  // [pdb-shim] old param
+  std::string * & param_1 = *(std::string * *)&hg_pdb_p1;
+  int & param_2 = *(int *)((char *)&hg_pdb_p1 + 4);
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   NSMSectorInfo *pNVar1;
   uint uVar2;
@@ -16129,7 +16129,7 @@ LAB_004501cc:
 void DataLoader::addComponentInterfaceSlot(ComponentInterface * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   bool bVar2;
@@ -16323,7 +16323,7 @@ void DataLoader::addComponentInterfaceSlot(ComponentInterface * hg_pdb_p0, std::
 void DataLoader::addComponentInterfaceLine(ComponentInterface * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   AnimationFrames **ppAVar1;
   AnimationFrames *pAVar2;
   AnimationFrames *pAVar3;
@@ -17964,7 +17964,7 @@ LAB_004547ed:
 void DataLoader::addCharacterOverlay(RoomCharacterClass * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   AnimationFrames AVar2;
@@ -18087,7 +18087,7 @@ void DataLoader::addCharacterOverlay(RoomCharacterClass * hg_pdb_p0, std::string
 void DataLoader::addCharacterComponent(RoomCharacterClass * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   AnimationFrames **ppAVar1;
   std::string *this_;
   OverlaySegment OVar2;
@@ -18201,7 +18201,7 @@ void DataLoader::addCharacterComponent(RoomCharacterClass * hg_pdb_p0, std::stri
 void DataLoader::addCharacterAddition(RoomCharacterClass * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   char cVar2;
@@ -30401,7 +30401,7 @@ LAB_00463db8:
 void DataLoader::configureWidgetExistValues(Widget * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  std::string * param_1 = {};  // [pdb-shim] old param
+  std::string * & param_1 = *(std::string * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   word *this_;
   uint uVar1;
@@ -30761,7 +30761,7 @@ void DataLoader::configureWidgetExistValues(Widget * hg_pdb_p0, std::string hg_p
 void DataLoader::configureTextDataForWidget(Widget * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   uint uVar2;
@@ -30853,7 +30853,7 @@ void DataLoader::configureTextDataForWidget(Widget * hg_pdb_p0, std::string hg_p
 void DataLoader::createWidget(ScreenLayout * hg_pdb_p0, std::string hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffdc8[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -31632,7 +31632,7 @@ LAB_00465f27:
 void DataLoader::checkAndCreateWidget(ScreenLayout * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p1;
   undefined1 *puVar1;
   uint uVar2;
   ghidra::vector *pvVar3;
@@ -34397,7 +34397,7 @@ void DataLoader::createNavMarker()
 void DataLoader::addShipDestination(ShipInstance * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  void ** param_1 = {};  // [pdb-shim] old param
+  void ** & param_1 = *(void ** *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   void **ppvVar2;

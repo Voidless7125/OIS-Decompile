@@ -187,8 +187,8 @@ LAB_0055e44c:
 UIText * UIText::create(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2, float hg_pdb_p3, bool hg_pdb_p4)
 
 {
-  undefined1 param_1 = {};  // [pdb-shim] old param
-  void * param_2 = {};  // [pdb-shim] old param
+  undefined1 param_1 = (undefined1)hg_pdb_p4;
+  void * & param_2 = *(void * *)&hg_pdb_p2;
   UIText *pUVar1;
   Ref *this_;
   undefined4 in_ECX;
@@ -246,7 +246,7 @@ UIText * UIText::create(int hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2, flo
 UIText * UIText::create(std::string hg_pdb_p0, float hg_pdb_p1, bool hg_pdb_p2)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p0;
   UIText *pUVar1;
   Ref *this_;
   undefined1 in_CL;
@@ -445,9 +445,9 @@ void UIText::translateColour(char param_1)
 void UIText::setText(std::string hg_pdb_p0, bool hg_pdb_p1, bool hg_pdb_p2)
 
 {
-  char param_2 = {};  // [pdb-shim] old param
-  char param_3 = {};  // [pdb-shim] old param
-  std::string * param_4 = {};  // [pdb-shim] old param
+  char param_2 = (char)hg_pdb_p1;
+  char param_3 = (char)hg_pdb_p2;
+  std::string * & param_4 = *(std::string * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   std::string *pbVar2;
@@ -600,7 +600,7 @@ void UIText::cleanupRender()
 int UIText::generateLines(std::vector<std::string> & hg_pdb_p0, std::string hg_pdb_p1, int hg_pdb_p2)
 
 {
-  undefined4 * param_1 = {};  // [pdb-shim] old param
+  undefined4 * & param_1 = *(undefined4 * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_;
@@ -1817,7 +1817,7 @@ LAB_0055ff9a:
 int UIText::getRealWidthWithoutMacros(std::string hg_pdb_p0)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p0;
   uint *puVar1;
   void *pvVar2;
   int iVar3;
@@ -1901,7 +1901,7 @@ int UIText::getRealWidthWithoutMacros(std::string hg_pdb_p0)
 std::string * UIText::getTextWithoutMacros(std::string hg_pdb_p0)
 
 {
-  undefined4 * param_1 = {};  // [pdb-shim] old param
+  undefined4 * & param_1 = *(undefined4 * *)&hg_pdb_p0;
   undefined4 *puVar1;
   std::string *in_ECX;
   undefined4 *puVar2;
@@ -1970,7 +1970,7 @@ std::string * UIText::getTextWithoutMacros(std::string hg_pdb_p0)
 int UIText::getActualTextWidth(std::string hg_pdb_p0, float hg_pdb_p1)
 
 {
-  void * param_1 = {};  // [pdb-shim] old param
+  void * & param_1 = *(void * *)&hg_pdb_p0;
   int iVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

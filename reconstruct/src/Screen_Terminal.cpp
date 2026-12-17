@@ -1090,9 +1090,9 @@ LAB_0054be59:
 void Screen_Terminal::cmd_Module(bool hg_pdb_p0, std::vector<std::string> hg_pdb_p1)
 
 {
-  char param_1 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
-  int param_4 = {};  // [pdb-shim] old param
+  char param_1 = (char)hg_pdb_p0;
+  char * & param_3 = *(char * *)&hg_pdb_p1;
+  int & param_4 = *(int *)((char *)&hg_pdb_p1 + 4);
   int *piVar1;
   int iVar2;
   char cVar3;

@@ -2332,9 +2332,9 @@ LAB_0057932e:
 Vec2 * UI_NavMap::positionForWorldPosition(Vec2 hg_pdb_p0)
 
 {
-  float * param_2 = {};  // [pdb-shim] old param
-  float param_3 = {};  // [pdb-shim] old param
-  float param_4 = {};  // [pdb-shim] old param
+  float * param_2 = (float *)new Vec2();  // [pdb-sret] hidden return storage
+  float & param_3 = hg_pdb_p0.x;
+  float & param_4 = hg_pdb_p0.y;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   double dVar1;
   int iVar2;
@@ -2394,9 +2394,9 @@ Vec2 * UI_NavMap::positionForWorldPosition(Vec2 hg_pdb_p0)
 Vec2 * UI_NavMap::worldPositionForPosition(Vec2 hg_pdb_p0)
 
 {
-  float * param_2 = {};  // [pdb-shim] old param
-  float param_3 = {};  // [pdb-shim] old param
-  float param_4 = {};  // [pdb-shim] old param
+  float * param_2 = (float *)new Vec2();  // [pdb-sret] hidden return storage
+  float & param_3 = hg_pdb_p0.x;
+  float & param_4 = hg_pdb_p0.y;
   bool bVar1;
   float *pfVar2;
   void *pvVar3;

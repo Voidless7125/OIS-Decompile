@@ -1238,7 +1238,7 @@ void SaveHandler::saveGame()
 void SaveHandler::writeLengthString(_iobuf * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  undefined4 * param_1 = {};  // [pdb-shim] old param
+  undefined4 * & param_1 = *(undefined4 * *)&hg_pdb_p1;
   undefined4 *puVar1;
   FILE *in_ECX;
   nothrow_t *pnVar2;

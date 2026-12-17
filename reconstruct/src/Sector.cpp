@@ -43,9 +43,9 @@ Faction * Sector::getMainFaction()
 Zone * Sector::getZone(Vec2 hg_pdb_p0, bool hg_pdb_p1)
 
 {
-  float param_2 = {};  // [pdb-shim] old param
-  float param_3 = {};  // [pdb-shim] old param
-  char param_4 = {};  // [pdb-shim] old param
+  float & param_2 = hg_pdb_p0.x;
+  float & param_3 = hg_pdb_p0.y;
+  char param_4 = (char)hg_pdb_p1;
   auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   bool bVar2;
@@ -623,7 +623,7 @@ LAB_00521679:
 Ship * Sector::getShipClosestTo(Vec2 hg_pdb_p0, int hg_pdb_p1)
 
 {
-  int param_2 = {};  // [pdb-shim] old param
+  int param_2 = hg_pdb_p1;
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;
@@ -1715,7 +1715,7 @@ NavPoint * Sector::getRandomNavPoint(MeshCategory param_1)
 NavPoint * Sector::getRandomNavPointNotNear(MeshCategory hg_pdb_p0, Vec2 hg_pdb_p1, float hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
+  int param_1 = (int)*(unsigned char *)&hg_pdb_p0;  // MeshCategory placeholder is 1 byte
   char stack0x00000008[1] = {0};  // [pseudo] address of an unnamed stack slot
   void *pvVar1;
   AnimationFrames **ppAVar2;

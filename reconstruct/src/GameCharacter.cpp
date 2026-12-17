@@ -8,7 +8,7 @@
 void GameCharacter::addAddition(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
-  undefined4 * param_2 = {};  // [pdb-shim] old param
+  undefined4 * & param_2 = *(undefined4 * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;

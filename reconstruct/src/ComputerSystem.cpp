@@ -592,7 +592,7 @@ void ComputerSystem::doneWithFile()
 Article * ComputerSystem::getArticle(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -2010,8 +2010,8 @@ void ComputerSystem::runArticleLogic(float param_1)
 void ComputerSystem::syncArticles(CommsData * hg_pdb_p0, int hg_pdb_p1, Vec2 hg_pdb_p2)
 
 {
-  CommsData * param_1 = {};  // [pdb-shim] old param
-  uint param_2 = {};  // [pdb-shim] old param
+  CommsData * param_1 = hg_pdb_p0;
+  uint param_2 = (uint)hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
   bool bVar2;

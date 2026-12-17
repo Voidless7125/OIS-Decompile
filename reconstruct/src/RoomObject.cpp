@@ -3148,8 +3148,8 @@ void RoomObject::clearTextureElements()
 void RoomObject::addTextureElement(std::string hg_pdb_p0, cocos2d::RenderTexture * hg_pdb_p1)
 
 {
-  undefined4 param_2 = {};  // [pdb-shim] old param
-  undefined4 * param_3 = {};  // [pdb-shim] old param
+  undefined4 param_2 = (undefined4)hg_pdb_p1;
+  undefined4 * & param_3 = *(undefined4 * *)&hg_pdb_p0;
   AnimationFrames **ppAVar1;
   std::string *this_00;
   undefined4 *puVar2;
@@ -3231,7 +3231,7 @@ void RoomObject::addTextureElement(std::string hg_pdb_p0, cocos2d::RenderTexture
 cocos2d::Sprite * RoomObject::getTextureElement(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -3319,8 +3319,8 @@ void RoomObject::unsetCharacter()
 void RoomObject::setCharacter(std::string hg_pdb_p0, CharacterLocation * hg_pdb_p1)
 
 {
-  int param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_2 = (int)hg_pdb_p1;
+  void * & param_3 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_00;
   char cVar1;

@@ -213,7 +213,7 @@ LAB_0051b8d3:
 bool SpaceStation::shipHasPaidForUse(std::string hg_pdb_p0)
 
 {
-  char * param_2 = {};  // [pdb-shim] old param
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   uint uVar1;
   char *pcVar2;
   bool bVar3;
@@ -544,8 +544,8 @@ LAB_0051bf1b:
 std::string * SpaceStation::getTagFor(std::string hg_pdb_p0)
 
 {
-  std::string * param_2 = {};  // [pdb-shim] old param
-  char * param_3 = {};  // [pdb-shim] old param
+  std::string * param_2 = (std::string *)new std::string();  // [pdb-sret] hidden return storage
+  char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
   int iVar2;

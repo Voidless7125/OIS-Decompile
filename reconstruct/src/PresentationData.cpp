@@ -101,9 +101,9 @@ bool PresentationData::checkHasSelectedDirection(int param_1, undefined4 param_2
 bool PresentationData::checkNavMapLockedToShip(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
-  int param_1 = {};  // [pdb-shim] old param
-  int param_2 = {};  // [pdb-shim] old param
-  void * param_3 = {};  // [pdb-shim] old param
+  int param_1 = (int)hg_pdb_p0;
+  int param_2 = hg_pdb_p1;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;

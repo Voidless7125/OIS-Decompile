@@ -489,8 +489,8 @@ RoomObject * Room::getObject(int param_1)
 RoomObject * Room::getObjectClickedOn(Vec2 hg_pdb_p0)
 
 {
-  float param_2 = {};  // [pdb-shim] old param
-  float param_3 = {};  // [pdb-shim] old param
+  float & param_2 = hg_pdb_p0.x;
+  float & param_3 = hg_pdb_p0.y;
   int iVar1;
   bool bVar2;
   Camera *pCVar3;
@@ -594,9 +594,9 @@ LAB_00537220:
 std::string * Room::getObjectTooltipText(Vec2 hg_pdb_p0)
 
 {
-  std::string * param_2 = {};  // [pdb-shim] old param
-  float param_3 = {};  // [pdb-shim] old param
-  float param_4 = {};  // [pdb-shim] old param
+  std::string * param_2 = (std::string *)new std::string();  // [pdb-sret] hidden return storage
+  float & param_3 = hg_pdb_p0.x;
+  float & param_4 = hg_pdb_p0.y;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
