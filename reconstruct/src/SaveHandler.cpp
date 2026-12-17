@@ -148,12 +148,12 @@ void SaveHandler::saveLocalStats()
   fwrite(local_40 + 2,4,1,_File);
   local_40[1] = 1;
   fwrite(local_40 + 1,4,1,_File);
-  local_40[0] = *(int *)(g_gameData + 100) - *(int *)(g_gameData + 0x60) >> 2;
+  local_40[0] = *(int *)((char *)g_gameData + 100) - *(int *)((char *)g_gameData + 0x60) >> 2;
   fwrite(local_40,4,1,_File);
   local_40[3] = 0;
-  local_30 = *(undefined4 **)(g_gameData + 0x60);
-  uVar3 = (uint)((int)*(undefined4 **)(g_gameData + 100) + (3 - (int)local_30)) >> 2;
-  if (*(undefined4 **)(g_gameData + 100) < local_30) {
+  local_30 = *(undefined4 **)((char *)g_gameData + 0x60);
+  uVar3 = (uint)((int)*(undefined4 **)((char *)g_gameData + 100) + (3 - (int)local_30)) >> 2;
+  if (*(undefined4 **)((char *)g_gameData + 100) < local_30) {
     uVar3 = 0;
   }
   if (uVar3 != 0) {
@@ -221,7 +221,7 @@ bool SaveHandler::saveExists(int param_1)
   OSInterface::getSaveDirectory();
   // [seh] local_8 = 0;
   if (param_1 == -1) {
-    param_1 = *(int *)(g_gameLogic + 0x74);
+    param_1 = *(int *)((char *)g_gameLogic + 0x74);
   }
   pcVar3 = (char *)strUsingArgs((char *)local_48,"/objects%02d.sav",param_1,uVar2);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
@@ -516,7 +516,7 @@ void SaveHandler::packMetaData(_iobuf * param_1)
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
   ghidra::str::ctor
-            ((std::string *)local_54,(std::string *)(*(int *)(g_gameData + 0x124) + 4));
+            ((std::string *)local_54,(std::string *)(*(int *)((char *)g_gameData + 0x124) + 4));
   local_14 = 0;
   ghidra::str::ctor((std::string *)&stack0xffffff54,(std::string *)local_54)
   ;
@@ -524,22 +524,22 @@ void SaveHandler::packMetaData(_iobuf * param_1)
   ghidra::str::assign((std::string *)&stack0xffffff54,"1.0.8",5);
   writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   ghidra::str::ctor
-            ((std::string *)&stack0xffffff54,(std::string *)(*(int *)(g_gameData + 0x124) + 4)
+            ((std::string *)&stack0xffffff54,(std::string *)(*(int *)((char *)g_gameData + 0x124) + 4)
             );
   writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   local_6d = 0;
-  local_74 = *(undefined4 *)(*(int *)(g_gameData + 0x124) + 0x1c);
+  local_74 = *(undefined4 *)(*(int *)((char *)g_gameData + 0x124) + 0x1c);
   local_78 = 0x3ea;
   fwrite(&local_78,4,1,(FILE *)param_1);
   fwrite(&local_6d,1,1,(FILE *)param_1);
   fwrite(&local_74,4,1,(FILE *)param_1);
   ghidra::str::ctor
-            ((std::string *)&stack0xffffff54,(std::string *)(*(int *)(g_gameData + 0xd0) + 8))
+            ((std::string *)&stack0xffffff54,(std::string *)(*(int *)((char *)g_gameData + 0xd0) + 8))
   ;
   writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   ghidra::str::ctor
             ((std::string *)&stack0xffffff54,
-             (std::string *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x254) + 0x60));
+             (std::string *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x254) + 0x60));
   writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   local_78 = (uint)(((byte *)g_gameLogic)[0x11b] != (byte)0x0);
   local_74 = 0x3f4;
@@ -547,13 +547,13 @@ void SaveHandler::packMetaData(_iobuf * param_1)
   fwrite(&local_74,4,1,(FILE *)param_1);
   fwrite(&local_6d,1,1,(FILE *)param_1);
   fwrite(&local_78,4,1,(FILE *)param_1);
-  local_78 = *(uint *)(g_gameLogic + 0xc4);
+  local_78 = *(uint *)((char *)g_gameLogic + 0xc4);
   local_74 = 0x3f5;
   local_6d = 0;
   fwrite(&local_74,4,1,(FILE *)param_1);
   fwrite(&local_6d,1,1,(FILE *)param_1);
   fwrite(&local_78,4,1,(FILE *)param_1);
-  local_78 = *(uint *)(g_gameLogic + 0xa8);
+  local_78 = *(uint *)((char *)g_gameLogic + 0xa8);
   local_74 = 0x3f6;
   local_6d = 0;
   fwrite(&local_74,4,1,(FILE *)param_1);
@@ -565,13 +565,13 @@ void SaveHandler::packMetaData(_iobuf * param_1)
   fwrite(&local_74,4,1,(FILE *)param_1);
   fwrite(&local_6d,1,1,(FILE *)param_1);
   fwrite(&local_78,4,1,(FILE *)param_1);
-  if (*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) != 0) {
+  if (*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x178) != 0) {
     ghidra::str::ctor
               ((std::string *)&stack0xffffff54,
-               (std::string *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x178) + 0x238));
+               (std::string *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x178) + 0x238));
     writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   }
-  local_78 = **(uint **)(g_gameData + 0xd8);
+  local_78 = **(uint **)((char *)g_gameData + 0xd8);
   local_74 = 0x3f0;
   local_6d = 0;
   fwrite(&local_74,4,1,(FILE *)param_1);
@@ -611,9 +611,9 @@ void SaveHandler::packMetaData(_iobuf * param_1)
             ((std::string *)&stack0xffffff54,(std::string *)&local_3c);
   writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   local_7c = (undefined1 *)&stack0xffffff54;
-  strUsingArgs((char *)&stack0xffffff54,"%02d-%02d-%02d %d:%d",*(undefined4 *)(g_gameLogic + 400),
-               *(int *)(g_gameLogic + 0x18c) + 1,*(undefined4 *)(g_gameLogic + 0x188),
-               *(undefined4 *)(g_gameLogic + 0x184),*(undefined4 *)(g_gameLogic + 0x180));
+  strUsingArgs((char *)&stack0xffffff54,"%02d-%02d-%02d %d:%d",*(undefined4 *)((char *)g_gameLogic + 400),
+               *(int *)((char *)g_gameLogic + 0x18c) + 1,*(undefined4 *)((char *)g_gameLogic + 0x188),
+               *(undefined4 *)((char *)g_gameLogic + 0x184),*(undefined4 *)((char *)g_gameLogic + 0x180));
   writeMetaDataStr(nullptr, 0, *(std::string *)(&stack0xffffff54));
   local_78 = 999;
   local_74 = 0xffffd8f1;
@@ -699,7 +699,7 @@ SaveMetaData * SaveHandler::metadataForSave(int param_1)
   OSInterface::getSaveDirectory();
   // [seh] local_8 = 0;
   if (param_1 == -1) {
-    param_1 = *(int *)(g_gameLogic + 0x74);
+    param_1 = *(int *)((char *)g_gameLogic + 0x74);
   }
   pcVar3 = (char *)strUsingArgs((char *)local_78,"/objects%02d.sav",param_1);
   // [seh] local_8._0_1_ = 1;
@@ -888,7 +888,7 @@ void SaveHandler::loadGame()
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     debugPrint("SAVEHANDLER","Scenario: %s");
     local_94 = g_gameLogic;
-    pSVar5 = this->saveData[*(int *)(g_gameLogic + 0x74)];
+    pSVar5 = this->saveData[*(int *)((char *)g_gameLogic + 0x74)];
     this_00 = extraout_ECX;
     if (pSVar5 != (SaveMetaData *)0x0) {
       (pSVar5)->~SaveMetaData();
@@ -901,7 +901,7 @@ void SaveHandler::loadGame()
     ghidra::str::ctor
               ((std::string *)&stack0xffffff40,
                (std::string *)((int)this->saveData[*(int *)((char *)pGVar2 + 0x74)] + 0x94));
-    ((DateTime *)(g_gameLogic + 0x17c))->setFromString(*(std::string *)(&stack0xffffff40));
+    ((DateTime *)((char *)g_gameLogic + 0x17c))->setFromString(*(std::string *)(&stack0xffffff40));
     debugPrint("SAVEHANDLER","Save game version %d (OiS Version %s) located in file %s...");
     switch(local_90._Placeholder) {
     case (void *)0x6:
@@ -929,33 +929,33 @@ void SaveHandler::loadGame()
       debugPrint("SAVEHANDLER","Unknown save version. Cancelling load.");
     }
     fclose(_File);
-    iVar1 = (int)this->saveData[*(int *)(g_gameLogic + 0x74)];
+    iVar1 = (int)this->saveData[*(int *)((char *)g_gameLogic + 0x74)];
     pbVar6 = (std::string *)(iVar1 + 0x30);
-    if ((std::string *)(*(int *)(g_gameData + 0x124) + 4) != pbVar6) {
+    if ((std::string *)(*(int *)((char *)g_gameData + 0x124) + 4) != pbVar6) {
       if (0xf < *(uint *)(iVar1 + 0x44)) {
         pbVar6 = *(std::string **)pbVar6;
       }
       ghidra::str::assign
-                ((std::string *)(*(int *)(g_gameData + 0x124) + 4),(char *)pbVar6,
+                ((std::string *)(*(int *)((char *)g_gameData + 0x124) + 4),(char *)pbVar6,
                  *(uint *)(iVar1 + 0x40));
     }
-    iVar1 = *(int *)(g_gameData + 0x124);
+    iVar1 = *(int *)((char *)g_gameData + 0x124);
     pbVar6 = (std::string *)(iVar1 + 4);
-    if ((std::string *)(g_gameData + 0xf4) != pbVar6) {
+    if ((std::string *)((char *)g_gameData + 0xf4) != pbVar6) {
       if (0xf < *(uint *)(iVar1 + 0x18)) {
         pbVar6 = *(std::string **)pbVar6;
       }
       ghidra::str::assign
-                ((std::string *)(g_gameData + 0xf4),(char *)pbVar6,*(uint *)(iVar1 + 0x14));
+                ((std::string *)((char *)g_gameData + 0xf4),(char *)pbVar6,*(uint *)(iVar1 + 0x14));
     }
-    iVar1 = *(int *)(g_gameData + 0xd0);
+    iVar1 = *(int *)((char *)g_gameData + 0xd0);
     pbVar6 = (std::string *)(iVar1 + 8);
-    if ((std::string *)(g_gameData + 0x10c) != pbVar6) {
+    if ((std::string *)((char *)g_gameData + 0x10c) != pbVar6) {
       if (0xf < *(uint *)(iVar1 + 0x1c)) {
         pbVar6 = *(std::string **)pbVar6;
       }
       ghidra::str::assign
-                ((std::string *)(g_gameData + 0x10c),(char *)pbVar6,*(uint *)(iVar1 + 0x18));
+                ((std::string *)((char *)g_gameData + 0x10c),(char *)pbVar6,*(uint *)(iVar1 + 0x18));
     }
     debugPrint("SAVEHANDLER","Game loaded.");
     debugPrint("SAVEHANDLER","Backing up successfully loaded game...");
@@ -1123,8 +1123,8 @@ void SaveHandler::saveGame()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if (((*(int *)(g_gameData + 0xd0) == 0) || (*(int *)(g_gameData + 0xcc) == 0)) ||
-     (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 2)) {
+  if (((*(int *)((char *)g_gameData + 0xd0) == 0) || (*(int *)((char *)g_gameData + 0xcc) == 0)) ||
+     (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 2)) {
     debugPrint("SAVEHANDLER","Game not loaded; not saving.");
   }
   else {
@@ -1146,7 +1146,7 @@ void SaveHandler::saveGame()
       fwrite(&local_64,4,1,_File);
       fwrite(&local_60,4,1,_File);
       ghidra::str::ctor
-                ((std::string *)&stack0xffffff74,*(std::string **)(g_gameData + 0xcc));
+                ((std::string *)&stack0xffffff74,*(std::string **)((char *)g_gameData + 0xcc));
       writeLengthString(nullptr, *(std::string *)(&stack0xffffff74));
       (this_01)->packMetaData((_iobuf *)_File);
       if (local_60 == 0xc) {
@@ -1365,15 +1365,15 @@ void SaveHandler::saveGameV12(_iobuf * param_1)
   undefined4 *local_14;
   _iobuf local_10 [3];
   
-  fwrite(g_gameLogic + 0xa8,4,1,(FILE *)param_1);
-  fwrite(g_gameLogic + 0xc4,4,1,(FILE *)param_1);
-  fwrite(g_gameLogic + 0x11c,1,1,(FILE *)param_1);
-  fwrite(g_gameLogic + 0x11b,1,1,(FILE *)param_1);
-  _Str = g_gameLogic + 0x11d;
+  fwrite((char *)g_gameLogic + 0xa8,4,1,(FILE *)param_1);
+  fwrite((char *)g_gameLogic + 0xc4,4,1,(FILE *)param_1);
+  fwrite((char *)g_gameLogic + 0x11c,1,1,(FILE *)param_1);
+  fwrite((char *)g_gameLogic + 0x11b,1,1,(FILE *)param_1);
+  _Str = (GameLogic *)((char *)g_gameLogic + 0x11d);
   fwrite(_Str,1,1,(FILE *)param_1);
   V12::saveFlags((_iobuf *)_Str);
   pSVar6 = (Ship *)&DAT_00000004;
-  local_10[0]._Placeholder = *(void **)(*(int *)(g_gameData + 0x124) + 0x1c);
+  local_10[0]._Placeholder = *(void **)(*(int *)((char *)g_gameData + 0x124) + 0x1c);
   _Str_00 = local_10;
   fwrite(_Str_00,4,1,(FILE *)param_1);
   V12::saveShip(_Str_00,pSVar6);
@@ -1382,20 +1382,20 @@ void SaveHandler::saveGameV12(_iobuf * param_1)
   V12::saveStats(unaff_EDI);
   V12::saveSpaceStationStates(unaff_EDI);
   V12::savePlayerContracts(unaff_EDI);
-  local_18 = *(int *)(g_gameData + 0x134) - *(int *)(g_gameData + 0x130) >> 2;
+  local_18 = *(int *)((char *)g_gameData + 0x134) - *(int *)((char *)g_gameData + 0x130) >> 2;
   fwrite(&local_18,4,1,(FILE *)param_1);
   uVar4 = 0;
-  if (*(int *)(g_gameData + 0x134) - *(int *)(g_gameData + 0x130) >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x134) - *(int *)((char *)g_gameData + 0x130) >> 2 != 0) {
     do {
       V12::writeBounty(unaff_EDI,unaff_ESI);
       uVar4 = uVar4 + 1;
-    } while (uVar4 < (uint)(*(int *)(g_gameData + 0x134) - *(int *)(g_gameData + 0x130) >> 2));
+    } while (uVar4 < (uint)(*(int *)((char *)g_gameData + 0x134) - *(int *)((char *)g_gameData + 0x130) >> 2));
   }
   debugPrint("SAVEHANDLER","...saved %d current bounties for the player");
   V12::writeCargo(unaff_EDI,(CargoHold *)unaff_ESI);
   V12::saveEmails(unaff_EDI);
   V12::saveFogOfWarState(unaff_EDI);
-  local_18 = (*(int *)(g_gameData + 0x14c) - *(int *)(g_gameData + 0x148)) / 0x18;
+  local_18 = (*(int *)((char *)g_gameData + 0x14c) - *(int *)((char *)g_gameData + 0x148)) / 0x18;
   fwrite(&local_18,4,1,(FILE *)param_1);
   iVar3 = 0;
   if (0 < local_18) {
@@ -1403,16 +1403,16 @@ void SaveHandler::saveGameV12(_iobuf * param_1)
     do {
       ghidra::str::ctor
                 ((std::string *)&stack0xffffffc0,
-                 (std::string *)(*(int *)(g_gameData + 0x148) + iVar5));
+                 (std::string *)(*(int *)((char *)g_gameData + 0x148) + iVar5));
       writeLengthString(nullptr, *(std::string *)(&stack0xffffffc0));
       iVar3 = iVar3 + 1;
       iVar5 = iVar5 + 0x18;
     } while (iVar3 < local_18);
   }
   debugPrint("SAVEHANDLER","Saved %d completed synthetics");
-  local_10[0]._Placeholder = *(void **)(g_gameLogic + 0x4c);
+  local_10[0]._Placeholder = *(void **)((char *)g_gameLogic + 0x4c);
   fwrite(local_10,4,1,(FILE *)param_1);
-  puVar1 = *(undefined4 **)(g_gameLogic + 0x48);
+  puVar1 = *(undefined4 **)((char *)g_gameLogic + 0x48);
   puVar2 = (undefined4 *)*puVar1;
   while (local_14 = puVar2, puVar2 != puVar1) {
     ghidra::str::ctor
@@ -1427,7 +1427,7 @@ void SaveHandler::saveGameV12(_iobuf * param_1)
   }
   debugPrint("SAVEHANDLER","Saved %d completed ship instance states");
   V12::saveFactionStates(unaff_EDI);
-  local_18 = *(int *)(g_gameData + 0xa0) - *(int *)(g_gameData + 0x9c) >> 2;
+  local_18 = *(int *)((char *)g_gameData + 0xa0) - *(int *)((char *)g_gameData + 0x9c) >> 2;
   fwrite(&local_18,4,1,(FILE *)param_1);
   iVar3 = 0;
   if (0 < local_18) {
@@ -1435,10 +1435,10 @@ void SaveHandler::saveGameV12(_iobuf * param_1)
       iVar5 = iVar3 * 4;
       ghidra::str::ctor
                 ((std::string *)&stack0xffffffc0,
-                 *(std::string **)(*(int *)(g_gameData + 0x9c) + iVar5));
+                 *(std::string **)(*(int *)((char *)g_gameData + 0x9c) + iVar5));
       writeLengthString(nullptr, *(std::string *)(&stack0xffffffc0));
-      fwrite((void *)(*(int *)(*(int *)(g_gameData + 0x9c) + iVar5) + 0x18),1,1,(FILE *)param_1);
-      fwrite((void *)(*(int *)(*(int *)(g_gameData + 0x9c) + iVar5) + 0x19),1,1,(FILE *)param_1);
+      fwrite((void *)(*(int *)(*(int *)((char *)g_gameData + 0x9c) + iVar5) + 0x18),1,1,(FILE *)param_1);
+      fwrite((void *)(*(int *)(*(int *)((char *)g_gameData + 0x9c) + iVar5) + 0x19),1,1,(FILE *)param_1);
       debugPrint("SAVEHANDLER","..state %s saved");
       iVar3 = iVar3 + 1;
     } while (iVar3 < local_18);
@@ -1511,11 +1511,11 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
   local_24 = pbVar7;
   fread(&local_44,4,1,(FILE *)param_1);
   fread(&local_40,4,1,(FILE *)param_1);
-  fread(g_gameLogic + 0x11c,1,1,(FILE *)param_1);
-  fread(g_gameLogic + 0x11b,1,1,(FILE *)param_1);
-  fread(g_gameLogic + 0x11d,1,1,(FILE *)param_1);
+  fread((char *)g_gameLogic + 0x11c,1,1,(FILE *)param_1);
+  fread((char *)g_gameLogic + 0x11b,1,1,(FILE *)param_1);
+  fread((char *)g_gameLogic + 0x11d,1,1,(FILE *)param_1);
   pGVar13 = g_gameLogic;
-  *(AnimationFrames **)(g_gameLogic + 0xa8) = local_44;
+  *(AnimationFrames **)((char *)g_gameLogic + 0xa8) = local_44;
   local_50 = (std::string *)((char *)pGVar13 + 0xac);
   pbVar15 = (std::string *)(&combatDiffStr + (int)local_44 * 6);
   if (local_50 != pbVar15) {
@@ -1538,10 +1538,10 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
   }
   V7::loadFlags((_iobuf *)pbVar7);
   fread(&local_44,4,1,(FILE *)param_1);
-  *(AnimationFrames **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44;
+  *(AnimationFrames **)(*(int *)((char *)g_gameData + 0x124) + 0x1c) = local_44;
   pSVar8 = V12::loadShip((_iobuf *)pbVar7);
-  *(Ship **)(g_gameData + 0xd0) = pSVar8;
-  iVar18 = (int)local_48->saveData[*(int *)(g_gameLogic + 0x74)];
+  *(Ship **)((char *)g_gameData + 0xd0) = pSVar8;
+  iVar18 = (int)local_48->saveData[*(int *)((char *)g_gameLogic + 0x74)];
   pbVar15 = (std::string *)(iVar18 + 0x30);
   if ((std::string *)((char *)pSVar8 + 0x80) != pbVar15) {
     if (0xf < *(uint *)(iVar18 + 0x44)) {
@@ -1553,7 +1553,7 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
   fread(&_DstBuf_0065d514,4,1,(FILE *)param_1);
   fread(&_DstBuf_0065d520,4,1,(FILE *)param_1);
   pGVar6 = g_gameData;
-  *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a4) = 0;
+  *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 0x1a0) = 0xffffffff;
   *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 0x19c) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar6 + 0xd0) + 0x198) = 0xffffffff;
@@ -1573,9 +1573,9 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
       local_44 = (AnimationFrames *)V8::readBounty((_iobuf *)pbVar7);
       pGVar6 = g_gameData;
       if (local_44 != (AnimationFrames *)0x0) {
-        ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x134);
-        if (*(AnimationFrames ***)(g_gameData + 0x138) == ppAVar1) {
-          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x130),ppAVar1,&local_44);
+        ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x134);
+        if (*(AnimationFrames ***)((char *)g_gameData + 0x138) == ppAVar1) {
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x130),ppAVar1,&local_44);
         }
         else {
           *ppAVar1 = local_44;
@@ -1586,13 +1586,13 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
     } while (iVar18 < (int)local_40);
   }
   debugPrint("SAVEHANDLER","...loaded %d current bounties for the player",local_40);
-  pCVar9 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+  pCVar9 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
   if (pCVar9 != (CargoHold *)0x0) {
     CargoHold::_scalar_deleting_destructor_(pCVar9,(uint)pCVar9);
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1f8) = 0;
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = 0;
   }
   pCVar9 = V12::readCargo((_iobuf *)pbVar7);
-  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8) = pCVar9;
+  *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = pCVar9;
   V9::loadEmails((_iobuf *)pbVar7);
   V9::loadFogOfWarState((_iobuf *)pbVar7);
   pGVar6 = g_gameData;
@@ -1605,9 +1605,9 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
       pbVar10 = (std::string *)readLengthString((_iobuf *)pbVar7);
       pGVar6 = g_gameData;
       local_14 = 0;
-      pbVar2 = *(std::string **)(g_gameData + 0x14c);
-      if (*(std::string **)(g_gameData + 0x150) == pbVar2) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x148),pbVar2,pbVar10);
+      pbVar2 = *(std::string **)((char *)g_gameData + 0x14c);
+      if (*(std::string **)((char *)g_gameData + 0x150) == pbVar2) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x148),pbVar2,pbVar10);
       }
       else {
         *(undefined4 *)(pbVar2 + 0x10) = 0;
@@ -1644,8 +1644,8 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
   debugPrint("SAVEHANDLER","Loaded %d completed synthetics",local_40);
   pGVar13 = g_gameLogic;
   local_14 = 1;
-  iVar18 = *(int *)(g_gameLogic + 0x48);
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)(g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar18 + 4));
+  iVar18 = *(int *)((char *)g_gameLogic + 0x48);
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar18 + 4));
   pcVar19 = local_54;
   p_Var21 = local_58;
   *(int *)(*(int *)((char *)pGVar13 + 0x48) + 4) = iVar18;
@@ -1661,7 +1661,7 @@ void SaveHandler::loadGameV12(_iobuf * param_1)
       local_14 = 2;
       local_40 = (undefined4 *)0x0;
       (*pcVar19)(&local_40,4,1,p_Var21);
-      piVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(g_gameLogic + 0x48),(std::string *)local_3c);
+      piVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)g_gameLogic + 0x48),(std::string *)local_3c);
       *piVar11 = (int)local_40;
       ppppuVar12 = local_3c;
       if (0xf < local_28) {
@@ -1819,12 +1819,12 @@ void SaveHandler::loadGameV6(_iobuf * param_1)
   p_Var22 = &local_44;
   local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var22,4,1,(FILE *)param_1);
-  *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
+  *(void **)(*(int *)((char *)g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V7::loadShips(p_Var22);
   fread(&_DstBuf_0065d514,4,1,(FILE *)param_1);
   fread(&_DstBuf_0065d520,4,1,(FILE *)param_1);
   pGVar9 = g_gameData;
-  *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a4) = 0;
+  *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar9 + 0xd0) + 0x1a0) = 0xffffffff;
   *(undefined4 *)(*(int *)((char *)pGVar9 + 0xd0) + 0x19c) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar9 + 0xd0) + 0x198) = 0xffffffff;
@@ -1843,10 +1843,10 @@ void SaveHandler::loadGameV6(_iobuf * param_1)
       local_44._Placeholder = V8::readContract((_iobuf *)pbVar10);
       pGVar9 = g_gameData;
       if (local_44._Placeholder != (Contract *)0x0) {
-        ppMVar1 = *(MetaGameAction ***)(g_gameData + 0x140);
-        if (*(MetaGameAction ***)(g_gameData + 0x144) == ppMVar1) {
+        ppMVar1 = *(MetaGameAction ***)((char *)g_gameData + 0x140);
+        if (*(MetaGameAction ***)((char *)g_gameData + 0x144) == ppMVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(g_gameData + 0x13c),ppMVar1,&local_44._Placeholder);
+                    ((ghidra::vector *)((char *)g_gameData + 0x13c),ppMVar1,&local_44._Placeholder);
         }
         else {
           *ppMVar1 = local_44._Placeholder;
@@ -1880,10 +1880,10 @@ void SaveHandler::loadGameV6(_iobuf * param_1)
       local_44._Placeholder = V6::readBounty((_iobuf *)pbVar10);
       pGVar9 = g_gameData;
       if (local_44._Placeholder != (Bounty *)0x0) {
-        ppAVar2 = *(AnimationFrames ***)(g_gameData + 0x134);
-        if (*(AnimationFrames ***)(g_gameData + 0x138) == ppAVar2) {
+        ppAVar2 = *(AnimationFrames ***)((char *)g_gameData + 0x134);
+        if (*(AnimationFrames ***)((char *)g_gameData + 0x138) == ppAVar2) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(g_gameData + 0x130),ppAVar2,&local_44._Placeholder);
+                    ((ghidra::vector *)((char *)g_gameData + 0x130),ppAVar2,&local_44._Placeholder);
         }
         else {
           *ppAVar2 = local_44._Placeholder;
@@ -1894,13 +1894,13 @@ void SaveHandler::loadGameV6(_iobuf * param_1)
     } while (iVar19 < (int)local_40);
   }
   debugPrint("SAVEHANDLER","...loaded %d current bounties for the player");
-  pCVar12 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+  pCVar12 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
   if (pCVar12 != (CargoHold *)0x0) {
     CargoHold::_scalar_deleting_destructor_(pCVar12,(uint)pCVar12);
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1f8) = 0;
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = 0;
   }
   pCVar12 = V11::readCargo((_iobuf *)pbVar10);
-  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8) = pCVar12;
+  *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = pCVar12;
   V6::loadEmails((_iobuf *)pbVar10);
   V9::loadFogOfWarState((_iobuf *)pbVar10);
   pGVar9 = g_gameData;
@@ -1913,9 +1913,9 @@ void SaveHandler::loadGameV6(_iobuf * param_1)
       pbVar13 = (std::string *)readLengthString((_iobuf *)pbVar10);
       pGVar9 = g_gameData;
       local_14 = 2;
-      pbVar3 = *(std::string **)(g_gameData + 0x14c);
-      if (*(std::string **)(g_gameData + 0x150) == pbVar3) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x148),pbVar3,pbVar13);
+      pbVar3 = *(std::string **)((char *)g_gameData + 0x14c);
+      if (*(std::string **)((char *)g_gameData + 0x150) == pbVar3) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x148),pbVar3,pbVar13);
       }
       else {
         *(undefined4 *)(pbVar3 + 0x10) = 0;
@@ -1952,8 +1952,8 @@ void SaveHandler::loadGameV6(_iobuf * param_1)
   debugPrint("SAVEHANDLER","Loaded %d completed synthetics");
   pGVar8 = g_gameLogic;
   local_14 = 3;
-  iVar19 = *(int *)(g_gameLogic + 0x48);
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)(g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar19 + 4));
+  iVar19 = *(int *)((char *)g_gameLogic + 0x48);
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar19 + 4));
   pcVar20 = local_50;
   p_Var22 = local_54;
   *(int *)(*(int *)((char *)pGVar8 + 0x48) + 4) = iVar19;
@@ -1969,7 +1969,7 @@ void SaveHandler::loadGameV6(_iobuf * param_1)
       local_14 = 4;
       local_40 = (undefined4 *)0x0;
       (*pcVar20)();
-      piVar14 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(g_gameLogic + 0x48),(std::string *)local_3c);
+      piVar14 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)g_gameLogic + 0x48),(std::string *)local_3c);
       *piVar14 = (int)local_40;
       debugPrint("SAVEHANDLER","...loaded rego %s with state %d");
       local_14 = 0xffffffff;
@@ -2115,12 +2115,12 @@ void SaveHandler::loadGameV7(_iobuf * param_1)
   p_Var22 = &local_44;
   local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var22,4,1,(FILE *)param_1);
-  *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
+  *(void **)(*(int *)((char *)g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V7::loadShips(p_Var22);
   fread(&_DstBuf_0065d514,4,1,(FILE *)param_1);
   fread(&_DstBuf_0065d520,4,1,(FILE *)param_1);
   pGVar9 = g_gameData;
-  *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a4) = 0;
+  *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar9 + 0xd0) + 0x1a0) = 0xffffffff;
   *(undefined4 *)(*(int *)((char *)pGVar9 + 0xd0) + 0x19c) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar9 + 0xd0) + 0x198) = 0xffffffff;
@@ -2138,10 +2138,10 @@ void SaveHandler::loadGameV7(_iobuf * param_1)
     do {
       local_44._Placeholder = V8::readContract((_iobuf *)pbVar10);
       pGVar9 = g_gameData;
-      ppMVar1 = *(MetaGameAction ***)(g_gameData + 0x140);
-      if (*(MetaGameAction ***)(g_gameData + 0x144) == ppMVar1) {
+      ppMVar1 = *(MetaGameAction ***)((char *)g_gameData + 0x140);
+      if (*(MetaGameAction ***)((char *)g_gameData + 0x144) == ppMVar1) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)(g_gameData + 0x13c),ppMVar1,&local_44._Placeholder);
+                  ((ghidra::vector *)((char *)g_gameData + 0x13c),ppMVar1,&local_44._Placeholder);
       }
       else {
         *ppMVar1 = local_44._Placeholder;
@@ -2174,10 +2174,10 @@ void SaveHandler::loadGameV7(_iobuf * param_1)
       local_44._Placeholder = V6::readBounty((_iobuf *)pbVar10);
       pGVar9 = g_gameData;
       if (local_44._Placeholder != (Bounty *)0x0) {
-        ppAVar2 = *(AnimationFrames ***)(g_gameData + 0x134);
-        if (*(AnimationFrames ***)(g_gameData + 0x138) == ppAVar2) {
+        ppAVar2 = *(AnimationFrames ***)((char *)g_gameData + 0x134);
+        if (*(AnimationFrames ***)((char *)g_gameData + 0x138) == ppAVar2) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(g_gameData + 0x130),ppAVar2,&local_44._Placeholder);
+                    ((ghidra::vector *)((char *)g_gameData + 0x130),ppAVar2,&local_44._Placeholder);
         }
         else {
           *ppAVar2 = local_44._Placeholder;
@@ -2188,13 +2188,13 @@ void SaveHandler::loadGameV7(_iobuf * param_1)
     } while (iVar19 < (int)local_40);
   }
   debugPrint("SAVEHANDLER","...loaded %d current bounties for the player");
-  pCVar12 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+  pCVar12 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
   if (pCVar12 != (CargoHold *)0x0) {
     CargoHold::_scalar_deleting_destructor_(pCVar12,(uint)pCVar12);
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1f8) = 0;
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = 0;
   }
   pCVar12 = V11::readCargo((_iobuf *)pbVar10);
-  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8) = pCVar12;
+  *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = pCVar12;
   V7::loadEmails((_iobuf *)pbVar10);
   V9::loadFogOfWarState((_iobuf *)pbVar10);
   pGVar9 = g_gameData;
@@ -2207,9 +2207,9 @@ void SaveHandler::loadGameV7(_iobuf * param_1)
       pbVar13 = (std::string *)readLengthString((_iobuf *)pbVar10);
       pGVar9 = g_gameData;
       local_14 = 2;
-      pbVar3 = *(std::string **)(g_gameData + 0x14c);
-      if (*(std::string **)(g_gameData + 0x150) == pbVar3) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x148),pbVar3,pbVar13);
+      pbVar3 = *(std::string **)((char *)g_gameData + 0x14c);
+      if (*(std::string **)((char *)g_gameData + 0x150) == pbVar3) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x148),pbVar3,pbVar13);
       }
       else {
         *(undefined4 *)(pbVar3 + 0x10) = 0;
@@ -2246,8 +2246,8 @@ void SaveHandler::loadGameV7(_iobuf * param_1)
   debugPrint("SAVEHANDLER","Loaded %d completed synthetics");
   pGVar8 = g_gameLogic;
   local_14 = 3;
-  iVar19 = *(int *)(g_gameLogic + 0x48);
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)(g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar19 + 4));
+  iVar19 = *(int *)((char *)g_gameLogic + 0x48);
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar19 + 4));
   pcVar20 = local_50;
   p_Var22 = local_54;
   *(int *)(*(int *)((char *)pGVar8 + 0x48) + 4) = iVar19;
@@ -2263,7 +2263,7 @@ void SaveHandler::loadGameV7(_iobuf * param_1)
       local_14 = 4;
       local_40 = (undefined4 *)0x0;
       (*pcVar20)();
-      piVar14 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(g_gameLogic + 0x48),(std::string *)local_3c);
+      piVar14 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)g_gameLogic + 0x48),(std::string *)local_3c);
       *piVar14 = (int)local_40;
       debugPrint("SAVEHANDLER","...loaded rego %s with state %d");
       local_14 = 0xffffffff;
@@ -2411,12 +2411,12 @@ void SaveHandler::loadGameV8(_iobuf * param_1)
   p_Var22 = &local_44;
   local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var22,4,1,(FILE *)param_1);
-  *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
+  *(void **)(*(int *)((char *)g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V8::loadShips(p_Var22);
   fread(&_DstBuf_0065d514,4,1,(FILE *)param_1);
   fread(&_DstBuf_0065d520,4,1,(FILE *)param_1);
   pGVar9 = g_gameData;
-  *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a4) = 0;
+  *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar9 + 0xd0) + 0x1a0) = 0xffffffff;
   *(undefined4 *)(*(int *)((char *)pGVar9 + 0xd0) + 0x19c) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar9 + 0xd0) + 0x198) = 0xffffffff;
@@ -2435,10 +2435,10 @@ void SaveHandler::loadGameV8(_iobuf * param_1)
       local_44._Placeholder = V8::readContract((_iobuf *)pbVar10);
       pGVar9 = g_gameData;
       if (local_44._Placeholder != (Contract *)0x0) {
-        ppMVar1 = *(MetaGameAction ***)(g_gameData + 0x140);
-        if (*(MetaGameAction ***)(g_gameData + 0x144) == ppMVar1) {
+        ppMVar1 = *(MetaGameAction ***)((char *)g_gameData + 0x140);
+        if (*(MetaGameAction ***)((char *)g_gameData + 0x144) == ppMVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(g_gameData + 0x13c),ppMVar1,&local_44._Placeholder);
+                    ((ghidra::vector *)((char *)g_gameData + 0x13c),ppMVar1,&local_44._Placeholder);
         }
         else {
           *ppMVar1 = local_44._Placeholder;
@@ -2472,10 +2472,10 @@ void SaveHandler::loadGameV8(_iobuf * param_1)
       local_44._Placeholder = V8::readBounty((_iobuf *)pbVar10);
       pGVar9 = g_gameData;
       if (local_44._Placeholder != (Bounty *)0x0) {
-        ppAVar2 = *(AnimationFrames ***)(g_gameData + 0x134);
-        if (*(AnimationFrames ***)(g_gameData + 0x138) == ppAVar2) {
+        ppAVar2 = *(AnimationFrames ***)((char *)g_gameData + 0x134);
+        if (*(AnimationFrames ***)((char *)g_gameData + 0x138) == ppAVar2) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(g_gameData + 0x130),ppAVar2,&local_44._Placeholder);
+                    ((ghidra::vector *)((char *)g_gameData + 0x130),ppAVar2,&local_44._Placeholder);
         }
         else {
           *ppAVar2 = local_44._Placeholder;
@@ -2486,13 +2486,13 @@ void SaveHandler::loadGameV8(_iobuf * param_1)
     } while (iVar19 < (int)local_40);
   }
   debugPrint("SAVEHANDLER","...loaded %d current bounties for the player");
-  pCVar12 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+  pCVar12 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
   if (pCVar12 != (CargoHold *)0x0) {
     CargoHold::_scalar_deleting_destructor_(pCVar12,(uint)pCVar12);
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1f8) = 0;
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = 0;
   }
   pCVar12 = V11::readCargo((_iobuf *)pbVar10);
-  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8) = pCVar12;
+  *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = pCVar12;
   V8::loadEmails((_iobuf *)pbVar10);
   V9::loadFogOfWarState((_iobuf *)pbVar10);
   pGVar9 = g_gameData;
@@ -2505,9 +2505,9 @@ void SaveHandler::loadGameV8(_iobuf * param_1)
       pbVar13 = (std::string *)readLengthString((_iobuf *)pbVar10);
       pGVar9 = g_gameData;
       local_14 = 2;
-      pbVar3 = *(std::string **)(g_gameData + 0x14c);
-      if (*(std::string **)(g_gameData + 0x150) == pbVar3) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x148),pbVar3,pbVar13);
+      pbVar3 = *(std::string **)((char *)g_gameData + 0x14c);
+      if (*(std::string **)((char *)g_gameData + 0x150) == pbVar3) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x148),pbVar3,pbVar13);
       }
       else {
         *(undefined4 *)(pbVar3 + 0x10) = 0;
@@ -2544,8 +2544,8 @@ void SaveHandler::loadGameV8(_iobuf * param_1)
   debugPrint("SAVEHANDLER","Loaded %d completed synthetics");
   pGVar8 = g_gameLogic;
   local_14 = 3;
-  iVar19 = *(int *)(g_gameLogic + 0x48);
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)(g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar19 + 4));
+  iVar19 = *(int *)((char *)g_gameLogic + 0x48);
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar19 + 4));
   pcVar20 = local_50;
   p_Var22 = local_54;
   *(int *)(*(int *)((char *)pGVar8 + 0x48) + 4) = iVar19;
@@ -2561,7 +2561,7 @@ void SaveHandler::loadGameV8(_iobuf * param_1)
       local_14 = 4;
       local_40 = (undefined4 *)0x0;
       (*pcVar20)();
-      piVar14 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(g_gameLogic + 0x48),(std::string *)local_3c);
+      piVar14 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)g_gameLogic + 0x48),(std::string *)local_3c);
       *piVar14 = (int)local_40;
       debugPrint("SAVEHANDLER","...loaded rego %s with state %d");
       local_14 = 0xffffffff;
@@ -2703,12 +2703,12 @@ void SaveHandler::loadGameV9(_iobuf * param_1)
   p_Var19 = &local_44;
   local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var19,4,1,(FILE *)param_1);
-  *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
+  *(void **)(*(int *)((char *)g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V9::loadShips(p_Var19);
   fread(&_DstBuf_0065d514,4,1,(FILE *)param_1);
   fread(&_DstBuf_0065d520,4,1,(FILE *)param_1);
   pGVar7 = g_gameData;
-  *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a4) = 0;
+  *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar7 + 0xd0) + 0x1a0) = 0xffffffff;
   *(undefined4 *)(*(int *)((char *)pGVar7 + 0xd0) + 0x19c) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar7 + 0xd0) + 0x198) = 0xffffffff;
@@ -2728,10 +2728,10 @@ void SaveHandler::loadGameV9(_iobuf * param_1)
       local_44._Placeholder = V8::readBounty((_iobuf *)pbVar8);
       pGVar7 = g_gameData;
       if (local_44._Placeholder != (Bounty *)0x0) {
-        ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x134);
-        if (*(AnimationFrames ***)(g_gameData + 0x138) == ppAVar1) {
+        ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x134);
+        if (*(AnimationFrames ***)((char *)g_gameData + 0x138) == ppAVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(g_gameData + 0x130),ppAVar1,&local_44._Placeholder);
+                    ((ghidra::vector *)((char *)g_gameData + 0x130),ppAVar1,&local_44._Placeholder);
         }
         else {
           *ppAVar1 = local_44._Placeholder;
@@ -2742,13 +2742,13 @@ void SaveHandler::loadGameV9(_iobuf * param_1)
     } while (iVar16 < (int)local_40);
   }
   debugPrint("SAVEHANDLER","...loaded %d current bounties for the player",local_40);
-  pCVar9 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+  pCVar9 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
   if (pCVar9 != (CargoHold *)0x0) {
     CargoHold::_scalar_deleting_destructor_(pCVar9,(uint)pCVar9);
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1f8) = 0;
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = 0;
   }
   pCVar9 = V11::readCargo((_iobuf *)pbVar8);
-  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8) = pCVar9;
+  *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = pCVar9;
   V9::loadEmails((_iobuf *)pbVar8);
   V9::loadFogOfWarState((_iobuf *)pbVar8);
   pGVar7 = g_gameData;
@@ -2761,9 +2761,9 @@ void SaveHandler::loadGameV9(_iobuf * param_1)
       pbVar10 = (std::string *)readLengthString((_iobuf *)pbVar8);
       pGVar7 = g_gameData;
       local_14 = 0;
-      pbVar2 = *(std::string **)(g_gameData + 0x14c);
-      if (*(std::string **)(g_gameData + 0x150) == pbVar2) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x148),pbVar2,pbVar10);
+      pbVar2 = *(std::string **)((char *)g_gameData + 0x14c);
+      if (*(std::string **)((char *)g_gameData + 0x150) == pbVar2) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x148),pbVar2,pbVar10);
       }
       else {
         *(undefined4 *)(pbVar2 + 0x10) = 0;
@@ -2800,8 +2800,8 @@ void SaveHandler::loadGameV9(_iobuf * param_1)
   debugPrint("SAVEHANDLER","Loaded %d completed synthetics",local_40);
   pGVar6 = g_gameLogic;
   local_14 = 1;
-  iVar16 = *(int *)(g_gameLogic + 0x48);
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)(g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar16 + 4));
+  iVar16 = *(int *)((char *)g_gameLogic + 0x48);
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar16 + 4));
   pcVar17 = local_50;
   p_Var19 = local_54;
   *(int *)(*(int *)((char *)pGVar6 + 0x48) + 4) = iVar16;
@@ -2817,7 +2817,7 @@ void SaveHandler::loadGameV9(_iobuf * param_1)
       local_14 = 2;
       local_40 = (undefined4 *)0x0;
       (*pcVar17)(&local_40,4,1,p_Var19);
-      piVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(g_gameLogic + 0x48),(std::string *)local_3c);
+      piVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)g_gameLogic + 0x48),(std::string *)local_3c);
       *piVar11 = (int)local_40;
       ppppuVar12 = local_3c;
       if (0xf < local_28) {
@@ -2968,12 +2968,12 @@ void SaveHandler::loadGameV10(_iobuf * param_1)
   p_Var19 = &local_44;
   local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var19,4,1,(FILE *)param_1);
-  *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
+  *(void **)(*(int *)((char *)g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V11::loadShips(p_Var19);
   fread(&_DstBuf_0065d514,4,1,(FILE *)param_1);
   fread(&_DstBuf_0065d520,4,1,(FILE *)param_1);
   pGVar7 = g_gameData;
-  *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a4) = 0;
+  *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar7 + 0xd0) + 0x1a0) = 0xffffffff;
   *(undefined4 *)(*(int *)((char *)pGVar7 + 0xd0) + 0x19c) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar7 + 0xd0) + 0x198) = 0xffffffff;
@@ -2993,10 +2993,10 @@ void SaveHandler::loadGameV10(_iobuf * param_1)
       local_44._Placeholder = V8::readBounty((_iobuf *)pbVar8);
       pGVar7 = g_gameData;
       if (local_44._Placeholder != (Bounty *)0x0) {
-        ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x134);
-        if (*(AnimationFrames ***)(g_gameData + 0x138) == ppAVar1) {
+        ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x134);
+        if (*(AnimationFrames ***)((char *)g_gameData + 0x138) == ppAVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(g_gameData + 0x130),ppAVar1,&local_44._Placeholder);
+                    ((ghidra::vector *)((char *)g_gameData + 0x130),ppAVar1,&local_44._Placeholder);
         }
         else {
           *ppAVar1 = local_44._Placeholder;
@@ -3007,13 +3007,13 @@ void SaveHandler::loadGameV10(_iobuf * param_1)
     } while (iVar16 < (int)local_40);
   }
   debugPrint("SAVEHANDLER","...loaded %d current bounties for the player",local_40);
-  pCVar9 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+  pCVar9 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
   if (pCVar9 != (CargoHold *)0x0) {
     CargoHold::_scalar_deleting_destructor_(pCVar9,(uint)pCVar9);
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1f8) = 0;
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = 0;
   }
   pCVar9 = V11::readCargo((_iobuf *)pbVar8);
-  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8) = pCVar9;
+  *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = pCVar9;
   V9::loadEmails((_iobuf *)pbVar8);
   V9::loadFogOfWarState((_iobuf *)pbVar8);
   pGVar7 = g_gameData;
@@ -3026,9 +3026,9 @@ void SaveHandler::loadGameV10(_iobuf * param_1)
       pbVar10 = (std::string *)readLengthString((_iobuf *)pbVar8);
       pGVar7 = g_gameData;
       local_14 = 0;
-      pbVar2 = *(std::string **)(g_gameData + 0x14c);
-      if (*(std::string **)(g_gameData + 0x150) == pbVar2) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x148),pbVar2,pbVar10);
+      pbVar2 = *(std::string **)((char *)g_gameData + 0x14c);
+      if (*(std::string **)((char *)g_gameData + 0x150) == pbVar2) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x148),pbVar2,pbVar10);
       }
       else {
         *(undefined4 *)(pbVar2 + 0x10) = 0;
@@ -3065,8 +3065,8 @@ void SaveHandler::loadGameV10(_iobuf * param_1)
   debugPrint("SAVEHANDLER","Loaded %d completed synthetics",local_40);
   pGVar6 = g_gameLogic;
   local_14 = 1;
-  iVar16 = *(int *)(g_gameLogic + 0x48);
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)(g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar16 + 4));
+  iVar16 = *(int *)((char *)g_gameLogic + 0x48);
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar16 + 4));
   pcVar17 = local_50;
   p_Var19 = local_54;
   *(int *)(*(int *)((char *)pGVar6 + 0x48) + 4) = iVar16;
@@ -3082,7 +3082,7 @@ void SaveHandler::loadGameV10(_iobuf * param_1)
       local_14 = 2;
       local_40 = (undefined4 *)0x0;
       (*pcVar17)(&local_40,4,1,p_Var19);
-      piVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(g_gameLogic + 0x48),(std::string *)local_3c);
+      piVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)g_gameLogic + 0x48),(std::string *)local_3c);
       *piVar11 = (int)local_40;
       ppppuVar12 = local_3c;
       if (0xf < local_28) {
@@ -3234,12 +3234,12 @@ void SaveHandler::loadGameV11(_iobuf * param_1)
   p_Var19 = &local_44;
   local_50 = (code *)PTR_fread_005cf288;
   fread(p_Var19,4,1,(FILE *)param_1);
-  *(void **)(*(int *)(g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
+  *(void **)(*(int *)((char *)g_gameData + 0x124) + 0x1c) = local_44._Placeholder;
   V11::loadShips(p_Var19);
   fread(&_DstBuf_0065d514,4,1,(FILE *)param_1);
   fread(&_DstBuf_0065d520,4,1,(FILE *)param_1);
   pGVar7 = g_gameData;
-  *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1a4) = 0;
+  *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1a4) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar7 + 0xd0) + 0x1a0) = 0xffffffff;
   *(undefined4 *)(*(int *)((char *)pGVar7 + 0xd0) + 0x19c) = 0;
   *(undefined4 *)(*(int *)((char *)pGVar7 + 0xd0) + 0x198) = 0xffffffff;
@@ -3259,10 +3259,10 @@ void SaveHandler::loadGameV11(_iobuf * param_1)
       local_44._Placeholder = V8::readBounty((_iobuf *)pbVar8);
       pGVar7 = g_gameData;
       if (local_44._Placeholder != (Bounty *)0x0) {
-        ppAVar1 = *(AnimationFrames ***)(g_gameData + 0x134);
-        if (*(AnimationFrames ***)(g_gameData + 0x138) == ppAVar1) {
+        ppAVar1 = *(AnimationFrames ***)((char *)g_gameData + 0x134);
+        if (*(AnimationFrames ***)((char *)g_gameData + 0x138) == ppAVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)(g_gameData + 0x130),ppAVar1,&local_44._Placeholder);
+                    ((ghidra::vector *)((char *)g_gameData + 0x130),ppAVar1,&local_44._Placeholder);
         }
         else {
           *ppAVar1 = local_44._Placeholder;
@@ -3273,13 +3273,13 @@ void SaveHandler::loadGameV11(_iobuf * param_1)
     } while (iVar16 < (int)local_40);
   }
   debugPrint("SAVEHANDLER","...loaded %d current bounties for the player",local_40);
-  pCVar9 = *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8);
+  pCVar9 = *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8);
   if (pCVar9 != (CargoHold *)0x0) {
     CargoHold::_scalar_deleting_destructor_(pCVar9,(uint)pCVar9);
-    *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1f8) = 0;
+    *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = 0;
   }
   pCVar9 = V11::readCargo((_iobuf *)pbVar8);
-  *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8) = pCVar9;
+  *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) = pCVar9;
   V9::loadEmails((_iobuf *)pbVar8);
   V9::loadFogOfWarState((_iobuf *)pbVar8);
   pGVar7 = g_gameData;
@@ -3292,9 +3292,9 @@ void SaveHandler::loadGameV11(_iobuf * param_1)
       pbVar10 = (std::string *)readLengthString((_iobuf *)pbVar8);
       pGVar7 = g_gameData;
       local_14 = 0;
-      pbVar2 = *(std::string **)(g_gameData + 0x14c);
-      if (*(std::string **)(g_gameData + 0x150) == pbVar2) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(g_gameData + 0x148),pbVar2,pbVar10);
+      pbVar2 = *(std::string **)((char *)g_gameData + 0x14c);
+      if (*(std::string **)((char *)g_gameData + 0x150) == pbVar2) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)g_gameData + 0x148),pbVar2,pbVar10);
       }
       else {
         *(undefined4 *)(pbVar2 + 0x10) = 0;
@@ -3331,8 +3331,8 @@ void SaveHandler::loadGameV11(_iobuf * param_1)
   debugPrint("SAVEHANDLER","Loaded %d completed synthetics",local_40);
   pGVar6 = g_gameLogic;
   local_14 = 1;
-  iVar16 = *(int *)(g_gameLogic + 0x48);
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)(g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar16 + 4));
+  iVar16 = *(int *)((char *)g_gameLogic + 0x48);
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)g_gameLogic + 0x48),*(ghidra::lib::_Tree_node_t **)(iVar16 + 4));
   pcVar17 = local_50;
   p_Var19 = local_54;
   *(int *)(*(int *)((char *)pGVar6 + 0x48) + 4) = iVar16;
@@ -3348,7 +3348,7 @@ void SaveHandler::loadGameV11(_iobuf * param_1)
       local_14 = 2;
       local_40 = (undefined4 *)0x0;
       (*pcVar17)(&local_40,4,1,p_Var19);
-      piVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(g_gameLogic + 0x48),(std::string *)local_3c);
+      piVar11 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)g_gameLogic + 0x48),(std::string *)local_3c);
       *piVar11 = (int)local_40;
       ppppuVar12 = local_3c;
       if (0xf < local_28) {
