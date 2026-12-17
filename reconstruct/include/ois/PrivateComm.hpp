@@ -6,6 +6,33 @@
 
 class PrivateComm {
 public:
+// M2 batch 5 (wt-4): real member layout, recovered from Decompile C/ois.exe/game/PrivateComm.c
+// (8 definitions, 180 receiver accesses -> 13 distinct offsets) and the allocation
+// `pPVar7 = operator_new(0x50)` with inline initialisation of every field in
+// PrivateCommsManager.c:2603-2618 (repeated :2679ff); dtor frees the element vector, the
+// +0x2c string and the +0x0c string (PrivateComm.c:470-530).
+//
+// sizeof(PrivateComm) == 0x50; no base class, no vtable.
+// Layout: bytes +0x00/+0x01, int stationId +0x04, SpaceStation* +0x08, description
+// std::string +0x0c (size +0x1c, cap +0x20), currentOption int +0x24, currentElement int
+// +0x28, glyph std::string +0x2c (size +0x3c, cap +0x40), std::vector<PrivateCommElement>
+// +0x44/+0x48/+0x4c (element stride 0x38).
+// .agent/check_privatecomm_layout.cpp asserts every offset; .agent/privatecomm_offsets.md
+// has the map.
+    undefined1 field0x00;                      // +0x000  byte always written as 0 together with +0x01 (`*(undefined2 *)pPVar7 = 0`); never read in the dumps [PrivateCommsManager.c:2605]
+    undefined1 active;                         // +0x001  byte 'active source' flag: set to 1 for station comms and cleared in reset/when the player is docked; tested by the manager and reset [PrivateCommsManager.c:2630, :2645; PrivateComm.c:15]
+    char pad_0x002[2];                         // +0x002  padding before the int at +0x04
+    int stationId;                             // +0x004  int id copied from the SpaceStation's +0x250 field when the comm source is a station; -1 when none [PrivateCommsManager.c:2606, :2628]
+    SpaceStation * station;                    // +0x008  SpaceStation * source of the comm (null for ship-to-ship comms); describeSource builds "<station +0x238> / <station +0x8>" from it; passed to generateSpaceStationComms [PrivateComm.c:42-52; PrivateCommsManager.c:95, :2629]
+    std::string description;                   // +0x00c  std::string (MSVC 0x18: buffer, size +0x1c, cap +0x20) default source description: initialised empty, assigned the station name when a station is bound, copied by describeSource when +0x08 is null [PrivateComm.c:55; PrivateCommsManager.c:2622-2626]
+    int currentOption;                         // +0x024  int currently highlighted option index inside the current element's option vector; reset to 0, updated by changeElement/getNextValidElement [PrivateComm.c:13, :241, :246, :345]
+    int currentElement;                        // +0x028  int current element index into the +0x44 vector (stride 0x38); reset to 0; render/selectElement index element*0x38 with it [PrivateComm.c:12, :100, :110, :388]
+    std::string glyph;                         // +0x02c  std::string (MSVC 0x18: buffer, size +0x3c, cap +0x40) decoration code string ("%7") assigned for station comms; destroyed by the dtor, never read in these dumps [PrivateCommsManager.c:2631; PrivateComm.c:496-510]
+    void * elementBegin;                       // +0x044  std::vector<PrivateCommElement> begin (stride 0x38): reset destructs every element; manager vectors store PrivateComm* here [PrivateComm.c:16-24]
+    void * elementEnd;                         // +0x048  std::vector<PrivateCommElement> end pointer; (end-begin)/0x38 elements [PrivateComm.c:15-26]
+    void * elementCap;                         // +0x04c  std::vector<PrivateCommElement> capacity pointer: dtor frees ((cap-begin)/0x38)*0x38 bytes [PrivateComm.c:484]
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void reset();
     std::string * describeSource();
     void render(std::string * param_1, std::string * param_2);
