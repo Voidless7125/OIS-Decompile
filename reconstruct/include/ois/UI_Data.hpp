@@ -6,8 +6,30 @@
 
 class UI_Data {
 public:
+// M2 batch 7 (wt-1): real member layout, recovered from Decompile C/ois.exe/game/UI_Data.c
+// (4 definitions, 104 receiver-relative accesses -> 18 distinct offsets, 8 own 0x428..0x444) and
+// the factory Screen_Custom.c:219-230 (widget type 8: `operator_new(0x448)` :219, ScreenElement
+// ctor :222-224, vftable stored :225, embedded std::string +0x428 initialised len +0x438 = 0 /
+// cap +0x43c = 0xf / first byte 0 :226-228, UIText* +0x440 zeroed :229, Sprite* +0x444 zeroed
+// :230) plus the scalar deleting dtor UI_Data.c:53 `operator_delete(this, 0x448)`.
+//
+// sizeof(UI_Data) == 0x448 (1096).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// Base is ScreenElement 0x428 (dtor :49-51 resets ScreenElement::vftable and destroys Widget at
+// +0x290 / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots
+// +0x10c/+0x290/+0x294, ScreenInterface* +0x278, dirty byte +0x288, Widget content size
+// +0x2a0/+0x2a4, Widget text-function manager +0x3e4, text-data argument +0x3e8 and text-data
+// type +0x3ec) are inherited ScreenElement/Widget fields.
+// Own layout: valueText std::string +0x428, valueLabel UIText* +0x440, valueSprite Sprite* +0x444.
+// Evidence: .agent/ui_data_offsets.md; asserts in .agent/check_ui_data_layout.cpp.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4, Widget text callback +0x3e4); factory Screen_Custom.c:222-224, dtor UI_Data.c:49-51
+    std::string valueText;                     // +0x428  embedded std::string (0x18 bytes: buffer +0x428, size +0x438, cap +0x43c): data value; render assigns the Widget text-function result into it (:142) or the ScreenInterface+0x18c label (:134), then either creates a UIText from it when it does not contain ".png" (0x622444, :181-185) or treats it as an image path (:252-259); specialDataCheckFunction compares/assigns the formatted value (:315-323, :369); dtor frees the heap buffer when cap > 0xf and resets len/cap/first byte (:31-48); factory initialises it empty (Screen_Custom.c:226-228)
+    UIText * valueLabel;                       // +0x440  UIText label created by render when valueText has no image extension (:184-185), positioned via vtable +0x48 and attached through the element virtual +0x10c (:187-190); specialDataCheckFunction sets its text via UIText::setText (:390) or releases it and recreates through virtual +0x294 when the value becomes empty (:381-387); released/zeroed by cleanupRender (:65-68) and the dtor (:23-26); zeroed by the factory (Screen_Custom.c:229)
+    Sprite * valueSprite;                      // +0x444  Sprite loaded by render via loadSprite when valueText names an existing image file (:258-259), sized to the Widget width/height and attached through the element virtual +0x10c (:263-274); released/zeroed by cleanupRender (:69-72) and the dtor (:27-30); zeroed by the factory (Screen_Custom.c:230)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
     static undefined4 vftable;  // data symbol used as UI_Data::vftable
 };
+static_assert(sizeof(UI_Data) == 0x448, "sizeof(UI_Data)");
