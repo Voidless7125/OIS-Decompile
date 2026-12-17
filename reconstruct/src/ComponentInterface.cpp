@@ -23,7 +23,7 @@ ComponentInterface * ComponentInterface::getInterface(std::string hg_pdb_p0)
   
   pcVar1 = param_1;
   uVar5 = 0;
-  uVar7 = DAT_0065d60c - (int *)&m_interfaces >> 2;
+  uVar7 = (uint)m_interfaces.size();
   if (uVar7 != 0) {
     do {
       pcVar3 = (char *)&param_1;
@@ -32,7 +32,7 @@ ComponentInterface * ComponentInterface::getInterface(std::string hg_pdb_p0)
       }
       bVar2 = ghidra::lib::_Traits_equal___x28_x29(pcVar3,in_stack_00000014,unaff_EDI,unaff_ESI);
       if (bVar2) {
-        pCVar6 = *(ComponentInterface **)((int *)&m_interfaces + uVar5 * 4);
+        pCVar6 = m_interfaces[uVar5];
         goto LAB_004373a8;
       }
       uVar5 = uVar5 + 1;
