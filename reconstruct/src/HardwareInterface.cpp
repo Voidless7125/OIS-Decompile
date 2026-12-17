@@ -113,10 +113,10 @@ void HardwareInterface::sendElementData(char param_1, int param_2)
     pHVar1 = (HardwareOutput *)operator_new(0x14);
     HardwareOutput::m_instance = (GameLogic *)pHVar1;
     *(byte *)(pHVar1) = 0;
-    *(undefined4 *)(pHVar1 + 4) = 0;
-    *(undefined4 *)(pHVar1 + 8) = 0;
-    *(undefined4 *)(pHVar1 + 0xc) = 0;
-    *(undefined4 *)(pHVar1 + 0x10) = 0;
+    *(undefined4 *)((char *)pHVar1 + 4) = 0;
+    *(undefined4 *)((char *)pHVar1 + 8) = 0;
+    *(undefined4 *)((char *)pHVar1 + 0xc) = 0;
+    *(undefined4 *)((char *)pHVar1 + 0x10) = 0;
   }
   return;
 }
@@ -362,7 +362,7 @@ void HardwareInterface::runSyncLogic(float param_1)
                   goto LAB_004169d4;
                 }
                 uVar11 = (**(code **)(*(int *)local_20 + 4))();
-                *(undefined4 *)(local_94 + 0x24) = uVar11;
+                *(undefined4 *)((char *)local_94 + 0x24) = uVar11;
                 // [seh] local_8._0_1_ = 0xd;
                 if (local_20 != (AnimationFrames *)0x0) {
                   (**(code **)(*(int *)local_20 + 0x10))();
@@ -928,7 +928,7 @@ LAB_00417675:
   }
   pHVar7 = local_c[0];
   ghidra::lib::_Destroy_range___x28_x29(pbVar4,unaff_EDI,unaff_ESI);
-  *(int *)(pHVar7 + 4) = *(int *)pHVar7;
+  *(int *)((char *)pHVar7 + 4) = *(int *)pHVar7;
   return;
 }
 
