@@ -490,10 +490,10 @@ void UI_Menu::specialDataCheckFunction(float param_1)
       this->needsRefresh = (byte)0x0;
       (**(code **)(*(int *)this + 0x294))();
     }
-    if (*(int *)(g_gameLogic + 0x144) != -1) {
+    if (*(int *)((char *)g_gameLogic + 0x144) != -1) {
       ((byte *)(g_gameLogic))[0x1c4] = 0;
       clearMenu();
-      iVar5 = *(int *)(g_gameLogic + 0x144);
+      iVar5 = *(int *)((char *)g_gameLogic + 0x144);
       this_00 = ghidra::any_singleton();
       pMVar2 = (this_00)->getMenu(iVar5);
       this->currentMenu = pMVar2;
@@ -510,7 +510,7 @@ void UI_Menu::specialDataCheckFunction(float param_1)
       pSVar3 = ShipData::currentlyBoardedShip;
       this_01 = ghidra::any_singleton();
       (this_01)->playSound(pSVar3, SVar4, iVar5);
-      *(undefined4 *)(g_gameLogic + 0x144) = 0xffffffff;
+      *(undefined4 *)((char *)g_gameLogic + 0x144) = 0xffffffff;
       (**(code **)(*(int *)this + 0x294))();
       return;
     }
@@ -885,8 +885,8 @@ void UI_Menu::runTrigger(void * param_2)
         pcVar13 = *(char **)pcVar13;
       }
       iVar6 = atoi(pcVar13);
-      *(int *)(g_gameLogic + 0x74) = iVar6;
-      ghidra::str::assign((std::string *)(g_gameData + 0xb4),"objectsinspace",0xe);
+      *(int *)((char *)g_gameLogic + 0x74) = iVar6;
+      ghidra::str::assign((std::string *)((char *)g_gameData + 0xb4),"objectsinspace",0xe);
       ((byte *)(g_gameLogic))[0xa4] = 0;
       changedMenu();
       (**(code **)(*(int *)this + 0x294))();
@@ -899,19 +899,19 @@ void UI_Menu::runTrigger(void * param_2)
   if (!bVar3) goto LAB_00570bd0;
   iVar1 = (local_1c - iVar6) / 0x18;
   if (iVar1 == 1) {
-    ghidra::str::assign((std::string *)(g_gameData + 0xb4),"",0);
+    ghidra::str::assign((std::string *)((char *)g_gameData + 0xb4),"",0);
   }
   else {
     bVar3 = ghidra::lib::_Traits_equal___x28_x29("%ANYSINGLE",10,(char *)pSVar4,unaff_EDI);
     if (bVar3) {
-      ghidra::str::ctor(abStack_48,(std::string *)(g_gameData + 0xb4));
+      ghidra::str::ctor(abStack_48,(std::string *)((char *)g_gameData + 0xb4));
       pSVar8 = GameData::getScenario(*(std::string *)(abStack_48));
       if ((pSVar8 == (Scenario *)0x0) || (*(int *)((char *)pSVar8 + 0x6c) != 2)) {
-        for (puVar9 = *(undefined4 **)(g_gameData + 0x60);
-            puVar9 != *(undefined4 **)(g_gameData + 100); puVar9 = puVar9 + 1) {
+        for (puVar9 = *(undefined4 **)((char *)g_gameData + 0x60);
+            puVar9 != *(undefined4 **)((char *)g_gameData + 100); puVar9 = puVar9 + 1) {
           if (*(int *)((std::string *)*puVar9 + 0x6c) == 2) {
             ghidra::lib::basic_string__operator_x3d
-                      ((std::string *)(g_gameData + 0xb4),(std::string *)*puVar9);
+                      ((std::string *)((char *)g_gameData + 0xb4),(std::string *)*puVar9);
             break;
           }
         }
@@ -921,7 +921,7 @@ void UI_Menu::runTrigger(void * param_2)
       if (*(int *)((char *)pSVar8 + 0x6c) == 1) {
         if (*(int *)((char *)pGVar2 + 0x74) != -1) {
           ghidra::any_singleton();
-          bVar3 = (this_02)->saveExists(*(int *)(g_gameLogic + 0x74));
+          bVar3 = (this_02)->saveExists(*(int *)((char *)g_gameLogic + 0x74));
           if (bVar3) {
             local_14 = (PresentationInterface *)&stack0xffffffb4;
             ghidra::str::assign((std::string *)&stack0xffffffb4,"can_begin_game",0xe);
@@ -1002,11 +1002,11 @@ LAB_00570a95:
       (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
     }
     else if (iVar1 == 1) {
-      ghidra::str::assign((std::string *)(g_gameData + 0xb4),"",0);
+      ghidra::str::assign((std::string *)((char *)g_gameData + 0xb4),"",0);
     }
     else {
       ghidra::lib::basic_string__operator_x3d
-                ((std::string *)(g_gameData + 0xb4),(std::string *)(iVar6 + 0x18));
+                ((std::string *)((char *)g_gameData + 0xb4),(std::string *)(iVar6 + 0x18));
     }
   }
   uStack_40 = 0x570aee;
