@@ -2,7 +2,7 @@
 // M2 rollout #3: real member layout, recovered from Decompile C/ois.exe/game/Ship.c
 // and cross-checked against the 68 offsets recorded in .agent/shipinterface_offsets.md.
 //
-// sizeof(Ship) == 0x388 -- GameLogic.c:6966 `operator_new(0x388)` immediately before
+// sizeof(Ship) == 0x388 -- GameLogic.c:6960 `operator_new(0x388)` immediately before
 // `(Ship *)Ship::Ship(...)`.  The binary is 32-bit MSVC: pointers/size_t/long are 4
 // bytes, std::string is 0x18 (16-byte SSO buffer, size at +0x10, capacity at +0x14),
 // double 8, Vec2 8.  Ship +0x08 is an embedded GameObject: its first std::string,

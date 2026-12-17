@@ -31,7 +31,7 @@ public:
     // inherited Ship offsets < 0x388 and keep their raw spelling in SpaceStation.cpp) and the
     // ctor SpaceStation.c:35-80.
     //
-    // sizeof(SpaceStation) == 0x430 -- GameLogic.c:6852 `pSVar2 = operator_new(0x430);`
+    // sizeof(SpaceStation) == 0x430 -- GameLogic.c:6850 `pSVar2 = operator_new(0x430);`
     // immediately before :6853 SpaceStation::SpaceStation(pSVar2,pSVar1); the ctor's last
     // store is +0x428 and +0x42c is untouched tail padding.
     //

@@ -19,7 +19,7 @@ public:
     std::string * getObjectTooltipText(Vec2 param_1);
 
     // Layout (M2 batch 2, verified 2026-12-17): recovered from
-    // Decompile C/ois.exe/game/Room.c and DataLoader.c:43616-44585;
+    // Decompile C/ois.exe/game/Room.c and DataLoader.c:43623-44585;
     // sizeof 0xb0 (operator_new(0xb0) in DataLoader::createRoom + inlined ctor).
     // Types: float 4, int 4, pointer 4, std::string 0x18 (size +0x10, cap +0x14),
     // Vec2 8, Vec3 12, Color3B 3.
@@ -51,8 +51,8 @@ public:
     void * cameraPositionsCap;                 // +0x0ac  std::vector<CameraPos> capacity  [DataLoader.c:43666; Room.c:116]
 };
 
-// Room is 0xb0 bytes: DataLoader.c:43616 `operator_new(0xb0)` in
+// Room is 0xb0 bytes: DataLoader.c:43623 `operator_new(0xb0)` in
 // DataLoader::createRoom followed by the inlined constructor
 // (DataLoader.c:43617-43667).  No vtable (no virtual functions, no ctor/dtor
 // symbols in ois.pdb).  See .agent/room_offsets.md.
-static_assert(sizeof(Room) == 0xb0, "Room layout: sizeof 0xb0 from DataLoader.c:43616");
+static_assert(sizeof(Room) == 0xb0, "Room layout: sizeof 0xb0 from DataLoader.c:43623");

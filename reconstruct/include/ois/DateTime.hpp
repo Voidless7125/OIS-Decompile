@@ -12,9 +12,9 @@ public:
 
     // Layout: recovered from Decompile C/ois.exe/game/DateTime.c (3 functions, 45
     // receiver-relative accesses on DateTime -> 5 own offsets +0x04..+0x14) and
-    // Decompile C/ois.exe/game/DataLoader.c:41529
+    // Decompile C/ois.exe/game/DataLoader.c:41521
     // (`local_60 = operator_new(0x18);` followed by six dword zero stores at
-    // DataLoader.c:41531-41536 and `DateTime::setFromString((DateTime *)local_60)` at
+    // DataLoader.c:41524-41529 and `DateTime::setFromString((DateTime *)local_60)` at
     // :41536).  Second proof of the 0x18 size: Article.c:74-83 copies the 0x18-byte
     // `date` block (+0x88..+0x9f) into `publishDate` (+0xa0..+0xb7) with 4 dword stores
     // + one undefined8 store, and Article's next field `relativeTime` is at +0xb8.
@@ -26,7 +26,7 @@ public:
     //
     // Offsets/widths/read-write evidence: .agent/datetime_offsets.md; every member is
     // asserted in .agent/check_datetime_layout.cpp (offsetof + sizeof).
-    undefined4 field_0x00;                     // +0x000  never accessed by DateTime.c: zeroed on allocation only (DataLoader.c:41531 `*(undefined4 *)local_60 = 0;`); meaning unproved
+    undefined4 field_0x00;                     // +0x000  never accessed by DateTime.c: zeroed on allocation only (DataLoader.c:41524 `*(undefined4 *)local_60 = 0;`); meaning unproved
     int minute;                                // +0x004  minutes: second colon-separated token of the "HH:MM" part in setFromString (:81), 5th arg of both strUsingArgs calls (:217, :262)
     int hour;                                  // +0x008  hours: first colon-separated token of the "HH:MM" part in setFromString (:75), 4th strUsingArgs arg (:216, :261); read at :238, decremented/wrapped to 0x17 at :242-245, stored back at :258
     int day;                                   // +0x00c  day of month: 3rd dash-separated token in parseDate (:167), 3rd strUsingArgs arg (:216, :261); decremented at :244, borrows into month when < 1 (:246) and is reset to daysInMonth[month] from DAT_005e00e4 (:254)
