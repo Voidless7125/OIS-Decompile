@@ -215,7 +215,7 @@ LAB_004c866f:
         }
         goto LAB_004c8619;
       }
-      local_68 = *(Contract **)(this_00 + 0x398);
+      local_68 = *(Contract **)((char *)this_00 + 0x398);
       uVar11 = 0;
       puVar9 = *(undefined4 **)((char *)local_68 + 0x94);
       uVar6 = (uint)((int)*(undefined4 **)((char *)local_68 + 0x98) + (3 - (int)puVar9)) >> 2;
@@ -242,7 +242,7 @@ LAB_004c866f:
       if (0 < local_58) {
         do {
           local_68 = V11::readContract(p_Var3);
-          iVar1 = *(int *)(this_00 + 0x398);
+          iVar1 = *(int *)((char *)this_00 + 0x398);
           ppMVar2 = *(MetaGameAction ***)(iVar1 + 0x98);
           if (*(MetaGameAction ***)(iVar1 + 0x9c) == ppMVar2) {
             ghidra::lib::vector___Emplace_reallocate
@@ -256,7 +256,7 @@ LAB_004c866f:
         } while (iVar10 < local_58);
       }
       debugPrint("SAVEHANDLER","...loading %d contracts for platform");
-      (*(TradeLocation **)(this_00 + 0x398))->clearGoods(false);
+      (*(TradeLocation **)((char *)this_00 + 0x398))->clearGoods(false);
       uStack_98 = 0x4c846d;
       fread(&local_58,4,1,local_60);
       iVar10 = 0;
@@ -267,13 +267,13 @@ LAB_004c866f:
             debugPrint("SAVEHANDLER","Invalid trade item loaded.");
           }
           else {
-            (*(TradeLocation **)(this_00 + 0x398))->addTradeItemInstance(pTVar5, false);
+            (*(TradeLocation **)((char *)this_00 + 0x398))->addTradeItemInstance(pTVar5, false);
           }
           iVar10 = iVar10 + 1;
         } while (iVar10 < local_58);
       }
       debugPrint("SAVEHANDLER","...loading %d trade item instances for platform");
-      iVar10 = *(int *)(this_00 + 0x398);
+      iVar10 = *(int *)((char *)this_00 + 0x398);
       uVar6 = 0;
       if (*(int *)(iVar10 + 0x8c) - *(int *)(iVar10 + 0x88) >> 2 != 0) {
         do {
@@ -293,7 +293,7 @@ LAB_004c866f:
             debugPrint("SAVEHANDLER","Invalid trade item loaded.");
           }
           else {
-            (*(TradeLocation **)(this_00 + 0x398))->addTradeItemInstance(pTVar5, true);
+            (*(TradeLocation **)((char *)this_00 + 0x398))->addTradeItemInstance(pTVar5, true);
           }
           iVar10 = iVar10 + 1;
         } while (iVar10 < local_58);
