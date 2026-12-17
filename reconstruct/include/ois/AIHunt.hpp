@@ -14,4 +14,32 @@ public:
     void runLurkLogic(float param_1);
     void runLogic(float param_1);
     static undefined4 vftable;  // data symbol used as AIHunt::vftable
+
+    // M2 batch 4 (wt-2): real member layout, recovered from Decompile C/ois.exe/game/AIHunt.c
+    // (8 definitions, 125 receiver-relative accesses -> 10 distinct offsets: 0x20/0x24 are
+    // inherited AIDesire fields, 6 own offsets 0x30..0x4c).
+    //
+    // sizeof(AIHunt) == 0x50 -- ShipBehaviour.c:474 `pAVar4 = operator_new(0x50);` before
+    // AIDesire::AIDesire(pAVar4,3) (:479), `*(undefined ***)pAVar4 = AIHunt::vftable` (:480)
+    // and the zero stores +0x30 (:481), +0x40/+0x44 (:482-483), +0x48/+0x4c (:485-486);
+    // AIHunt.c:443 vector deleting destructor `operator_delete(this,(nothrow_t *)0x50)`.
+    //
+    // Base: AIDesire (0x30-byte sub-object at +0x000, kept as one flat pad, flat-header
+    // convention: no C++ base class).  AIDesire::AIDesire runs first (ShipBehaviour.c:479),
+    // AIDesire::~AIDesire is called by the deleting dtor (AIHunt.c:441) and frees 0x30 bytes
+    // (AIDesire.c:83).  Inherited AIDesire offsets +0x20 (int field_0x20) and +0x24 (Ship* ship)
+    // stay raw in AIHunt.cpp.
+    //
+    // Offsets/types/evidence: .agent/aihunt_offsets.md; every member is asserted in
+    // .agent/check_aihunt_layout.cpp (offsetof + sizeof).
+    char pad_0x000[0x30];                      // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, std::string +0x08, Ship* +0x24, GameObject* +0x28, byte +0x2c)
+    int huntState;                             // +0x030  0 = travelling / hunting for targets, 1 = lurking in a nebula; ctor 0, runLogic dispatches [ShipBehaviour.c:481; AIHunt.c:42,411,425,429]
+    float lurkTimer;                           // +0x034  seconds left to lurk; random 30-45 / 50-68 / 100-120 s by pattern in hitTravelLocation; decremented per tick, -1.0f on expiry [AIHunt.c:80,358,406]
+    float rotateTimer;                         // +0x038  half-way rotation countdown = lurkTimer * 0.5; on 0 logs blind-spot rotation and resets to -1.0f [AIHunt.c:108,360-363,385]
+    float lurkHeading;                         // +0x03c  target lurk heading degrees: ship heading +90/-90 normalised 0..360; runLurkLogic rotateTo (or +180 when rotateTimer == -1.0) [AIHunt.c:96-107,384-401]
+    Vec2 transitFrom;                          // +0x040  Vec2 ship position (x +0x40, y +0x44) captured when transit to nav point begins; ctor 0 [AIHunt.c:317-318; ShipBehaviour.c:482-483]
+    Vec2 destination;                          // +0x048  Vec2 destination navpoint position (x +0x48, y +0x4c); compared to last waypoint via Vec2::equals; ctor 0 [AIHunt.c:294,320-321; ShipBehaviour.c:485-486]
 };
+
+static_assert(sizeof(AIHunt) == 0x50,
+              "AIHunt layout - see .agent/aihunt_offsets.md");

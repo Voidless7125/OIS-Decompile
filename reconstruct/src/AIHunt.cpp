@@ -39,7 +39,7 @@ void AIHunt::hitTravelLocation()
   
   iVar3 = *(int *)(*(int *)((char *)this + 0x24) + 0x44);
   if ((*(char *)(iVar3 + 0x15d) != '\0') && (*(int *)(iVar3 + 0x74) != 3)) {
-    *(undefined4 *)((char *)this + 0x30) = 1;
+    this->huntState = 1;
     iVar3 = *(int *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 0x78);
     if (iVar3 == 0) {
       iVar3 = 0;
@@ -77,7 +77,7 @@ void AIHunt::hitTravelLocation()
     else {
       fVar5 = 0.0;
     }
-    *(float *)((char *)this + 0x34) = fVar5;
+    this->lurkTimer = fVar5;
     local_88 = (double)fVar5;
     local_90 = 0;
     local_8c = 0xf;
@@ -104,8 +104,8 @@ void AIHunt::hitTravelLocation()
     else if (360.0 <= fVar5) {
       fVar5 = fVar5 - 360.0;
     }
-    *(float *)((char *)this + 0x3c) = fVar5;
-    *(float *)((char *)this + 0x38) = *(float *)((char *)this + 0x34) * 0.5;
+    this->lurkHeading = fVar5;
+    this->rotateTimer = this->lurkTimer * 0.5;
     return;
   }
   local_88 = (double)CONCAT44(0x4fd01c,(undefined4)local_88);
@@ -291,7 +291,7 @@ void AIHunt::runTravelLogic(float param_1)
       iVar2 = *(int *)(iVar4 + 0x1c4);
       iVar4 = *(int *)(iVar4 + 0x1c8) - iVar2 >> 5;
       if (((iVar4 != 0) && (iVar4 = iVar4 * 0x20, iVar2 + -0x20 + iVar4 != 0)) &&
-         (bVar3 = ((Vec2 *)(iVar4 + iVar2 + -0x18))->equals(*(Vec2 *)((char *)this + 0x48)),
+         (bVar3 = ((Vec2 *)(iVar4 + iVar2 + -0x18))->equals(this->destination),
          bVar3)) {
         // [seh] ExceptionList = local_10;
         return;
@@ -313,11 +313,11 @@ void AIHunt::runTravelLogic(float param_1)
         (*(Ship **)((char *)this + 0x24))->travelTo(*(NavPoint **)(*(int *)(*(Ship **)((char *)this + 0x24) + 0x44) + 0x34));
         iVar4 = *(int *)((char *)this + 0x24);
         dVar1 = *(double *)(iVar4 + 0x30);
-        *(float *)((char *)this + 0x40) = (float)*(double *)(iVar4 + 0x28);
-        *(float *)((char *)this + 0x44) = (float)dVar1;
+        (*(float *)&this->transitFrom) = (float)*(double *)(iVar4 + 0x28);
+        (*(float *)((char *)&this->transitFrom + 0x4)) = (float)dVar1;
         iVar4 = *(int *)(*(int *)(iVar4 + 0x44) + 0x34);
-        *(undefined4 *)((char *)this + 0x48) = *(undefined4 *)(iVar4 + 8);
-        *(undefined4 *)((char *)this + 0x4c) = *(undefined4 *)(iVar4 + 0xc);
+        (*(undefined4 *)&this->destination) = *(undefined4 *)(iVar4 + 8);
+        (*(undefined4 *)((char *)&this->destination + 0x4)) = *(undefined4 *)(iVar4 + 0xc);
       }
     }
   }
@@ -354,18 +354,18 @@ void AIHunt::runLurkLogic(float param_1)
   if (*(char *)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x34) != '\0') {
     *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x40) + 0x34) = 0;
   }
-  fVar3 = *(float *)((char *)this + 0x34) - in_XMM1_Da;
-  *(float *)((char *)this + 0x34) = fVar3;
-  if ((*(float *)((char *)this + 0x38) != -1.0) &&
-     (fVar4 = *(float *)((char *)this + 0x38) - in_XMM1_Da, *(float *)((char *)this + 0x38) = fVar4, fVar4 <= 0.0))
+  fVar3 = this->lurkTimer - in_XMM1_Da;
+  this->lurkTimer = fVar3;
+  if ((this->rotateTimer != -1.0) &&
+     (fVar4 = this->rotateTimer - in_XMM1_Da, this->rotateTimer = fVar4, fVar4 <= 0.0))
   {
-    *(undefined1 **)((char *)this + 0x38) = &DAT_bf800000;
+    (*(undefined1 **)&this->rotateTimer) = &DAT_bf800000;
     local_2c = 0;
     local_3c[0] = (std::string)0x0;
     ghidra::str::assign
               (local_3c,"Roating to avoid a blind spot problem while lurking in nebula.",0x3e);
     Ship::log(*(std::string *)(local_3c));
-    fVar3 = *(float *)((char *)this + 0x34);
+    fVar3 = this->lurkTimer;
   }
   if (0.0 < fVar3) {
     local_1c = 0;
@@ -380,8 +380,8 @@ void AIHunt::runLurkLogic(float param_1)
       // [seh] ExceptionList = local_10;
       return;
     }
-    fVar3 = *(float *)((char *)this + 0x3c);
-    if (*(float *)((char *)this + 0x38) == -1.0) {
+    fVar3 = this->lurkHeading;
+    if (this->rotateTimer == -1.0) {
       fVar3 = fVar3 - 180.0;
       if (0.0 <= fVar3) {
         if (360.0 <= fVar3) {
@@ -402,12 +402,12 @@ void AIHunt::runLurkLogic(float param_1)
     // [seh] ExceptionList = local_10;
     return;
   }
-  *(undefined1 **)((char *)this + 0x34) = &DAT_bf800000;
+  (*(undefined1 **)&this->lurkTimer) = &DAT_bf800000;
   local_2c = 0;
   local_3c[0] = (std::string)0x0;
   ghidra::str::assign(local_3c,"No targets here. Moving on.",0x1b);
   Ship::log(*(std::string *)(local_3c));
-  *(undefined4 *)((char *)this + 0x30) = 0;
+  this->huntState = 0;
   doneAtLocation();
   // [seh] ExceptionList = local_10;
   return;
@@ -420,11 +420,11 @@ void AIHunt::runLogic(float param_1)
 {
   float unaff_EBP;
   
-  if (*(int *)((char *)this + 0x30) == 0) {
+  if (this->huntState == 0) {
     runTravelLogic(unaff_EBP);
     return;
   }
-  if (*(int *)((char *)this + 0x30) == 1) {
+  if (this->huntState == 1) {
     runLurkLogic(unaff_EBP);
   }
   return;
