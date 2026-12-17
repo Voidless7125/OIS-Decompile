@@ -49,17 +49,17 @@ void BountyManager::completeBounty(Bounty * param_1)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   debugPrint("GAME","Bounty complete on vessel %s");
-  (this_02)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), (char *)&DAT_00000002)
+  (this_02)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224), (char *)&DAT_00000002)
   ;
   ghidra::str::assign((std::string *)&stack0xffffff7c,"Bounty",6);
-  (*(BankAccount **)(g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff7c));
-  puVar6 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar6 != *(undefined4 **)(g_gameData + 0x40)) {
+  (*(BankAccount **)((char *)g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff7c));
+  puVar6 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar6 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     do {
       this_00 = (Sector *)*puVar6;
       if (*(int *)this_00 == *(int *)((char *)param_1 + 0x50)) goto LAB_00482556;
       puVar6 = puVar6 + 1;
-    } while (puVar6 != *(undefined4 **)(g_gameData + 0x40));
+    } while (puVar6 != *(undefined4 **)((char *)g_gameData + 0x40));
   }
   this_00 = (Sector *)0x0;
 LAB_00482556:
@@ -129,15 +129,15 @@ LAB_00482556:
   }
   *(undefined1 *)(*(int *)((char *)param_1 + 0x4c) + 4) = 0;
   *(undefined4 *)(*(int *)((char *)param_1 + 0x4c) + 8) = 0x4728c000;
-  pvVar7 = *(void **)(g_gameData + 0x134);
+  pvVar7 = *(void **)((char *)g_gameData + 0x134);
   puVar6 = (undefined4 *)ghidra::lib::remove___x28_x29();
   pvVar1 = (void *)*puVar6;
   pGVar8 = extraout_ECX_00;
   if (pvVar1 != pvVar7) {
-    iVar2 = *(int *)(g_gameData + 0x134);
+    iVar2 = *(int *)((char *)g_gameData + 0x134);
     memmove(pvVar1,pvVar7,iVar2 - (int)pvVar7);
     pGVar8 = g_gameData;
-    *(int *)(g_gameData + 0x134) = (iVar2 - (int)pvVar7) + (int)pvVar1;
+    *(int *)((char *)g_gameData + 0x134) = (iVar2 - (int)pvVar7) + (int)pvVar1;
   }
   Bounty::_scalar_deleting_destructor_(param_1,(uint)pGVar8);
   ghidra::str::assign((std::string *)&stack0xffffff7c,"bounties_completed",0x12);
