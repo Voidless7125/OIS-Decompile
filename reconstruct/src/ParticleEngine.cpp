@@ -53,11 +53,11 @@ void ParticleEngine::runlogic(float param_1)
   local_1c = (AnimationFrames **)0x0;
   local_30 = (AnimationFrames **)0x0;
   // [seh] local_8 = 0;
-  iVar7 = *(int *)((char *)this_ + 0x278);
+  iVar7 = (*(int *)&this_->particleBegin);
   local_24 = 0;
   local_18 = in_XMM1_Da;
   local_14 = this_;
-  if (*(int *)((char *)this_ + 0x27c) - iVar7 >> 2 != 0) {
+  if ((*(int *)&this_->particleEnd) - iVar7 >> 2 != 0) {
     do {
       iVar7 = *(int *)(iVar7 + local_24 * 4);
       local_28 = local_24 * 4;
@@ -91,19 +91,19 @@ void ParticleEngine::runlogic(float param_1)
         if (local_1c == ppAVar10) {
           ghidra::lib::vector___Emplace_reallocate
                     ((ghidra::vector *)&local_38,ppAVar10,
-                     (AnimationFrames **)(*(int *)((char *)this_ + 0x278) + local_28));
+                     (AnimationFrames **)((*(int *)&this_->particleBegin) + local_28));
           local_1c = local_30;
           ppAVar10 = local_34;
         }
         else {
-          *ppAVar10 = *(AnimationFrames **)(*(int *)((char *)this_ + 0x278) + local_28);
+          *ppAVar10 = *(AnimationFrames **)((*(int *)&this_->particleBegin) + local_28);
           local_34 = ppAVar10 + 1;
           ppAVar10 = local_34;
         }
       }
-      iVar7 = *(int *)((char *)this_ + 0x278);
+      iVar7 = (*(int *)&this_->particleBegin);
       local_24 = local_24 + 1;
-    } while (local_24 < (uint)(*(int *)((char *)this_ + 0x27c) - iVar7 >> 2));
+    } while (local_24 < (uint)((*(int *)&this_->particleEnd) - iVar7 >> 2));
     local_20 = local_38;
   }
   local_24 = (int)ppAVar10 - (int)local_20 >> 2;
@@ -119,8 +119,8 @@ void ParticleEngine::runlogic(float param_1)
         *(undefined4 *)(iVar7 + 0x29c) = 0;
       }
       (**(code **)(*(int *)*piVar9 + 0x138))(1);
-      local_2c = *(int **)((char *)this_ + 0x27c);
-      piVar12 = *(int **)((char *)this_ + 0x278);
+      local_2c = (*(int **)&this_->particleEnd);
+      piVar12 = (*(int **)&this_->particleBegin);
       if (piVar12 != local_2c) {
         do {
           if (*piVar12 == *piVar9) break;
@@ -145,9 +145,9 @@ void ParticleEngine::runlogic(float param_1)
             } while (uVar5 != uVar8);
           }
           if (piVar12 != local_2c) {
-            sVar11 = *(int *)(local_14 + 0x27c) - (int)local_2c;
+            sVar11 = (*(int *)&local_14->particleEnd) - (int)local_2c;
             memmove(piVar12,local_2c,sVar11);
-            *(size_t *)(local_14 + 0x27c) = sVar11 + (int)piVar12;
+            (*(size_t *)&local_14->particleEnd) = sVar11 + (int)piVar12;
             piVar9 = local_18;
           }
         }
