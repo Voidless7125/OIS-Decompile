@@ -28,10 +28,10 @@ void CommsData::clearState()
   // [cookie] pbVar2 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   uVar6 = 0;
-  puVar5 = *(undefined4 **)this;
+  puVar5 = (*(undefined4 * *)&this->emailsBegin);
   pbVar3 = (std::string *)0x0;
-  uVar4 = (uint)((int)*(undefined4 **)((char *)this + 4) + (3 - (int)puVar5)) >> 2;
-  if (*(undefined4 **)((char *)this + 4) < puVar5) {
+  uVar4 = (uint)((int)(*(undefined4 **)&this->emailsEnd) + (3 - (int)puVar5)) >> 2;
+  if ((*(undefined4 **)&this->emailsEnd) < puVar5) {
     uVar4 = 0;
   }
   if (uVar4 != 0) {
@@ -45,20 +45,20 @@ void CommsData::clearState()
       uVar6 = uVar6 + 1;
       puVar5 = puVar5 + 1;
     } while (uVar6 != uVar4);
-    puVar5 = *(undefined4 **)this;
+    puVar5 = (*(undefined4 * *)&this->emailsBegin);
   }
-  *(undefined4 **)((char *)this + 4) = puVar5;
+  (*(undefined4 **)&this->emailsEnd) = puVar5;
   ghidra::lib::_Destroy_range___x28_x29(pbVar3,pbVar2,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x24) = *(undefined4 *)((char *)this + 0x20);
+  (*(undefined4 *)&this->stringsEnd) = (*(undefined4 *)&this->stringsBegin);
   ghidra::lib::_Destroy_range___x28_x29(pbVar3,pbVar2,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x18) = *(undefined4 *)((char *)this + 0x14);
+  (*(undefined4 *)&this->vector2End) = (*(undefined4 *)&this->vector2Begin);
   // [seh] local_8 = 0;
-  iVar1 = *(int *)((char *)this + 0xc);
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)this + 0xc),*(ghidra::lib::_Tree_node_t **)(iVar1 + 4));
-  *(int *)(*(int *)((char *)this + 0xc) + 4) = iVar1;
-  **(int **)((char *)this + 0xc) = iVar1;
-  *(int *)(*(int *)((char *)this + 0xc) + 8) = iVar1;
-  *(undefined4 *)((char *)this + 0x10) = 0;
+  iVar1 = (*(int *)&this->mapHead);
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)&this->mapHead,*(ghidra::lib::_Tree_node_t **)(iVar1 + 4));
+  *(int *)((*(int *)&this->mapHead) + 4) = iVar1;
+  *(*(int **)&this->mapHead) = iVar1;
+  *(int *)((*(int *)&this->mapHead) + 8) = iVar1;
+  this->mapSize = 0;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -104,7 +104,7 @@ int CommsData::getDraftCount()
     if ((uint)(*(int *)(pEVar4 + 0x24) - *(int *)(pEVar4 + 0x20) >> 2) <= uVar8) {
       return local_10;
     }
-    pbVar1 = *(std::string **)((char *)this + 0x24);
+    pbVar1 = (*(std::string **)&this->stringsEnd);
     if (pEVar4 == (EmailManager *)0x0) {
       pEVar4 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar4;
@@ -194,7 +194,7 @@ bool CommsData::articleRead(std::string hg_pdb_p0)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  ghidra::lib::_Tree___Eqrange((ghidra::lib::_Tree_t *)((char *)this + 0xc),(std::string *)&local_1c);
+  ghidra::lib::_Tree___Eqrange((ghidra::lib::_Tree_t *)&this->mapHead,(std::string *)&local_1c);
   iVar5 = 0;
   local_14 = local_1c;
   if (local_1c != local_18) {
@@ -204,7 +204,7 @@ bool CommsData::articleRead(std::string hg_pdb_p0)
                 ((ghidra::lib::_Tree_unchecked_const_iterator_t *)&local_14);
     } while (local_14 != local_18);
     if (iVar5 != 0) {
-      pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0xc),(std::string *)&param_2);
+      pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->mapHead,(std::string *)&param_2);
       uVar4 = *pbVar1;
       goto LAB_004b3e23;
     }
