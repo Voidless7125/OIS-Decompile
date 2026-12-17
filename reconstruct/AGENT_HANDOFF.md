@@ -203,14 +203,14 @@ python3 scripts/compile_check.py --cocos third_party/cocos2d-x reconstruct/src/S
   full MSVC manglings for the game's member and static functions (about 4,965
   names); it does **not** contain game class layouts or game enum enumerators.
   Use `llvm-pdbutil dump -types` / `dump -publics` (llvm-pdbutil 18 was used).
-- **PDB helper artefacts** — created during the work in the scratch `.agent/`
+- **PDB helper artefacts** — created during the work in a scratch directory outside the tracked tree
   directory (git-excluded, **not shipped in this release**):
   `pdb_work/sigs.json` (precomputed signatures for the callees whose arguments
   Ghidra had dropped), `pdb_work/pdb_funcs.json` (mangled game function names),
   and `pdb_work/callsite_ctx.py` (given a PDB symbol, resolves its VA, scans
   `.text` for `E8` calls and prints the enclosing function plus the preceding
   instructions — needs `pefile` + `capstone`). They can be regenerated from
-  `ois.pdb` with `llvm-pdbutil`; the analysis helpers under `.agent/` (layout
+  `ois.pdb` with `llvm-pdbutil`; the analysis helpers kept outside the tracked tree (layout
   scanners, codemods, per-file diagnostic tools, per-class offset notes) are
   scratch and need recreating as you go.
 - **Binaries and import libraries** — `ois.exe`, `ois_server.exe`,
