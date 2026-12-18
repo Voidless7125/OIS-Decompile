@@ -24,8 +24,8 @@ ConsoleDamage::ConsoleDamage(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)this,(std::string *)&param_2);
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0;
+  (*(undefined4 *)&this->field_0x18) = 0;
+  (*(undefined4 *)&this->field_0x1c) = 0;
   uVar1 = rand();
   uVar1 = uVar1 & 0x80000001;
   bVar5 = uVar1 == 0;
@@ -38,13 +38,13 @@ ConsoleDamage::ConsoleDamage(void * param_2)
   else {
     dVar6 = 2.5;
   }
-  *(int *)((char *)this + 0x24) = (int)dVar6;
+  this->damageModifier = (int)dVar6;
   iVar2 = rand();
-  *(float *)((char *)this + 0x18) = (float)(iVar2 % 100 + 1) / 100.0;
+  this->field_0x18 = (float)(iVar2 % 100 + 1) / 100.0;
   iVar2 = rand();
-  *(float *)((char *)this + 0x1c) = (float)(iVar2 % 100 + 1) / 100.0;
+  this->field_0x1c = (float)(iVar2 % 100 + 1) / 100.0;
   iVar2 = rand();
-  *(int *)((char *)this + 0x20) = iVar2 % 5;
+  this->crackIndex = iVar2 % 5;
   if (0xf < in_stack_00000018) {
     pnVar4 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar3 = param_2;

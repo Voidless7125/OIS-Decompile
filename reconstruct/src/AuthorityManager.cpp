@@ -5,9 +5,10 @@
 
 
 // Ghidra: bool __thiscall AuthorityManager::shipHasBeenScanned(AuthorityManager *this,void *param_2)
-bool AuthorityManager::shipHasBeenScanned(void * param_2)
+bool AuthorityManager::shipHasBeenScanned(std::string hg_pdb_p0)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   uint uVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -25,7 +26,7 @@ bool AuthorityManager::shipHasBeenScanned(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)local_28,(std::string *)&param_2);
-  uVar1 = ghidra::lib::_Tree__count((ghidra::lib::_Tree_t *)this,(std::string *)local_28);
+  uVar1 = ghidra::lib::_Tree__count((ghidra::lib::_Tree_t *)&this->scannedShipsMapHead,(std::string *)local_28);
   if (uVar1 == 0) {
     if (0xf < local_14) {
       pnVar3 = (nothrow_t *)(local_14 + 1);
@@ -80,9 +81,10 @@ bool AuthorityManager::shipHasBeenScanned(void * param_2)
 
 
 // Ghidra: void __thiscall AuthorityManager::haveScannedShip(AuthorityManager *this,void *param_2)
-void AuthorityManager::haveScannedShip(void * param_2)
+void AuthorityManager::haveScannedShip(std::string hg_pdb_p0)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   float *pfVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -95,7 +97,7 @@ void AuthorityManager::haveScannedShip(void * param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  pfVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)this,(std::string *)&param_2);
+  pfVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->scannedShipsMapHead,(std::string *)&param_2);
   *pfVar1 = 180.0;
   if (0xf < in_stack_00000018) {
     pnVar3 = (nothrow_t *)(in_stack_00000018 + 1);
@@ -116,9 +118,11 @@ void AuthorityManager::haveScannedShip(void * param_2)
 
 
 // Ghidra: void __thiscall AuthorityManager::reportBelligerant(AuthorityManager *this,char param_2,void *param_3)
-void AuthorityManager::reportBelligerant(char param_2, void * param_3)
+void AuthorityManager::reportBelligerant(std::string hg_pdb_p0, bool hg_pdb_p1)
 
 {
+  char & param_2 = *(char *)&hg_pdb_p0;
+  void * param_3 = (void *)hg_pdb_p1;
   char stack0xffffffb4[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff9c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff84[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -149,23 +153,23 @@ void AuthorityManager::reportBelligerant(char param_2, void * param_3)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(local_48,(std::string *)&param_3);
-  pSVar1 = GameData::getShipWithRego();
+  pSVar1 = GameData::getShipWithRego(*(std::string *)(local_48));
   if (pSVar1 == (Ship *)0x0) {
     debugPrint("ERROR","Belligerant reported who no longer exists.");
   }
   else {
-    pSVar7 = pSVar1 + 8;
+    pSVar7 = (Ship *)((char *)pSVar1 + 8);
     uStack_44 = 0x4a8bda;
     debugPrint("GAME","Belligerant reported: %s / %s");
-    piVar2 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0x14),(std::string *)&param_3);
+    piVar2 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->belligerentsMapHead,(std::string *)&param_3);
     *piVar2 = 1;
-    if ((pSVar1[0x234] != (byte)0x0) && (*(char *)(*(int *)(pSVar1 + 0x40) + 0x34) != '\0')) {
+    if ((((byte *)pSVar1)[0x234] != (byte)0x0) && (*(char *)(*(int *)(pSVar1 + 0x40) + 0x34) != '\0')) {
       local_14 = (Faction *)0x0;
       ghidra::str::ctor
-                (local_48,(std::string *)(*(int *)(pSVar1 + 0x24) + 0xf0));
-      this_00 = GameData::getSpaceStation();
+                (local_48,(std::string *)(*(int *)((char *)pSVar1 + 0x24) + 0xf0));
+      this_00 = GameData::getSpaceStation(*(std::string *)(local_48));
       if (this_00 != (SpaceStation *)0x0) {
-        local_14 = (*(Sector **)(pSVar1 + 0x24))->getMainFaction();
+        local_14 = (*(Sector **)((char *)pSVar1 + 0x24))->getMainFaction();
         if (param_2 == '\0') {
           iVar8 = 1000;
         }
@@ -179,7 +183,7 @@ void AuthorityManager::reportBelligerant(char param_2, void * param_3)
       // [seh] local_8._0_1_ = 1;
       pSVar3 = Singleton<Stats>::getInstance();
       // [seh] local_8._0_1_ = 0;
-      (pSVar3)->addStat();
+      (pSVar3)->addStat(*(std::string *)(local_48), 0);
       // [seh] puStack_58 = (undefined4 *)0x4a8cb6;
       ghidra::str::assign((std::string *)&stack0xffffffb4,"",0);
       // [seh] local_8._0_1_ = 2;
@@ -188,13 +192,13 @@ void AuthorityManager::reportBelligerant(char param_2, void * param_3)
       // [seh] local_8._0_1_ = 3;
       ghidra::str::assign((std::string *)&stack0xffffff84,"play",4);
       // [seh] local_8._0_1_ = 0;
-      Analytics::logEvent();
+      Analytics::logEvent(*(std::string *)(&stack0xffffffb4), *(std::string *)(&stack0xffffff9c), *(std::string *)(&stack0xffffff84), 0.0f);
       if (param_2 == '\0') {
-        // [seh] puStack_58 = (undefined4 *)(*(int *)(pSVar1 + 0x24) + 0x1c);
-        if (0xf < *(uint *)(*(int *)(pSVar1 + 0x24) + 0x30)) {
+        // [seh] puStack_58 = (undefined4 *)(*(int *)((char *)pSVar1 + 0x24) + 0x1c);
+        if (0xf < *(uint *)(*(int *)((char *)pSVar1 + 0x24) + 0x30)) {
           // [seh] puStack_58 = (undefined4 *)*puStack_58;
         }
-        if (0xf < *(uint *)(pSVar1 + 0x1c)) {
+        if (0xf < *(uint *)((char *)pSVar1 + 0x1c)) {
           pSVar7 = *(Ship **)pSVar7;
         }
         local_60 = 
@@ -206,15 +210,15 @@ void AuthorityManager::reportBelligerant(char param_2, void * param_3)
         local_60 = (char *)((uint)local_60 & 0xffffff00);
         ghidra::str::assign((std::string *)&local_60,"BELLIGERANCY FINE",0x11);
         // [seh] local_8._0_1_ = 8;
-        ghidra::str::ctor(abStack_78,(std::string *)(local_14 + 0x20));
+        ghidra::str::ctor(abStack_78,(std::string *)((char *)local_14 + 0x20));
         // [seh] local_8._0_1_ = 9;
       }
       else {
-        // [seh] puStack_58 = (undefined4 *)(*(int *)(pSVar1 + 0x24) + 0x1c);
-        if (0xf < *(uint *)(*(int *)(pSVar1 + 0x24) + 0x30)) {
+        // [seh] puStack_58 = (undefined4 *)(*(int *)((char *)pSVar1 + 0x24) + 0x1c);
+        if (0xf < *(uint *)(*(int *)((char *)pSVar1 + 0x24) + 0x30)) {
           // [seh] puStack_58 = (undefined4 *)*puStack_58;
         }
-        if (0xf < *(uint *)(pSVar1 + 0x1c)) {
+        if (0xf < *(uint *)((char *)pSVar1 + 0x1c)) {
           pSVar7 = *(Ship **)pSVar7;
         }
         local_60 = 
@@ -226,12 +230,12 @@ void AuthorityManager::reportBelligerant(char param_2, void * param_3)
         local_60 = (char *)((uint)local_60 & 0xffffff00);
         ghidra::str::assign((std::string *)&local_60,"PIRACY FINE",0xb);
         // [seh] local_8._0_1_ = 5;
-        ghidra::str::ctor(abStack_78,(std::string *)(local_14 + 0x20));
+        ghidra::str::ctor(abStack_78,(std::string *)((char *)local_14 + 0x20));
         // [seh] local_8._0_1_ = 6;
       }
       pEVar4 = ghidra::any_singleton();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      (pEVar4)->addCustomEmail();
+      (pEVar4)->addCustomEmail(*(std::string *)(local_48), *(std::string *)(&local_60), *(std::string *)(abStack_78));
     }
   }
   if (0xf < in_stack_0000001c) {

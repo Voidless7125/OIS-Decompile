@@ -8,8 +8,8 @@
 void ComputerSystemInterface::setScreenSize(int param_1, int param_2)
 
 {
-  *(int *)((char *)this + 4) = param_1;
-  *(int *)((char *)this + 8) = param_2;
-  *(int *)((char *)this + 0xc) = param_2 + -8;
+  this->screenWidth = param_1;
+  this->screenHeight = param_2;
+  this->field_0x00c = param_2 + -8;
   return;
 }

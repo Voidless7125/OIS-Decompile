@@ -12,7 +12,7 @@ bool CargoPod::hasAllOptions()
   
   iVar1 = 1;
   do {
-    if (this[iVar1] == (byte)0x0) {
+    if (this->optionFlags[iVar1] == (byte)0x0) {
       return false;
     }
     iVar1 = iVar1 + 1;
@@ -29,7 +29,7 @@ bool CargoPod::hasNoOptions()
   
   iVar1 = 1;
   do {
-    if (this[iVar1] != (byte)0x0) {
+    if (this->optionFlags[iVar1] != (byte)0x0) {
       return false;
     }
     iVar1 = iVar1 + 1;
@@ -42,11 +42,11 @@ bool CargoPod::hasNoOptions()
 bool CargoPod::hasOption(GoodContainmentOption param_1)
 
 {
-  if (param_1 == 0) {
+  if (*(byte *)&param_1 == 0) {
     return true;
   }
-  if (param_1 - 1 < 3) {
-    return (bool)this[param_1];
+  if (*(byte *)&param_1 - 1 < 3) {
+    return optionFlags[*(byte *)&param_1];
   }
   return false;
 }
@@ -64,14 +64,14 @@ std::string * CargoPod::describeAddons()
   
   iVar3 = 1;
   do {
-    if (this[iVar3] != (byte)0x0) {
+    if (this->optionFlags[iVar3] != (byte)0x0) {
       iVar3 = 1;
       do {
-        if (this[iVar3] == (byte)0x0) {
+        if (this->optionFlags[iVar3] == (byte)0x0) {
           iVar3 = 1;
           while ((iVar3 != 0 &&
                  (((CargoPod *)&DAT_00000002 < this + iVar3 + ~(uint)this ||
-                  (this[iVar3] == (byte)0x0))))) {
+                  (this->optionFlags[iVar3] == (byte)0x0))))) {
             iVar3 = iVar3 + 1;
             if (2 < iVar3) {
               *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
@@ -81,7 +81,7 @@ std::string * CargoPod::describeAddons()
               return in_stack_00000004;
             }
           }
-          pcVar2 = (&PTR_s_General_005e16cc)[iVar3];
+          pcVar2 = (char *)(&PTR_s_General_005e16cc)[iVar3];
           *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
           *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
           *in_stack_00000004 = (std::string)0x0;

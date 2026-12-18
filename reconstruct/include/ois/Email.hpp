@@ -6,5 +6,32 @@
 
 class Email {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/Email.c
+// (1 definition, 24 receiver-relative accesses -> 13 offsets) and the ctor Email.c:11-80;
+// sizeof(Email) == 0xb8 -- DataLoader.c:37703 `operator_new(0xb8)` before Email::Email
+// (repeated HackEngine.c:735-753).  Derives from Message: ctor calls
+// `Message::Message((Message *)this, extraout_ECX)` at Email.c:57, and Message's own ctor
+// constructs its fields up to +0x64 (Message.c:23-38), which is Email's first own offset.
+// The 0x64-byte Message base is kept as one flat pad (flat-header convention).
+// Offsets/types/evidence: the per-member offset comments; checked by the static_asserts in this header.
+    char pad_0x000[100];                       // +0x000  Message base sub-object (0x64 bytes): ctor calls Message::Message((Message *)this,...) at Email.c:57; first own field +0x64
+    undefined2 field_0x064;                    // +0x064  16-bit word zeroed by ctor (two flag bytes) [Email.c:59]
+    char pad_0x066[2];                         // +0x066  2 alignment bytes before the std::string at +0x68
+    std::string field_0x068;                   // +0x068  std::string (size +0x78, cap +0x7c) constructed from a ctor string argument [Email.c:61]
+    undefined4 field_0x080;                    // +0x080  dword zeroed by ctor [Email.c:62]
+    undefined4 field_0x084;                    // +0x084  dword zeroed by ctor [Email.c:63]
+    undefined4 field_0x088;                    // +0x088  dword zeroed by ctor [Email.c:64]
+    undefined4 field_0x08c;                    // +0x08c  dword zeroed by ctor [Email.c:65]
+    undefined4 field_0x090;                    // +0x090  dword zeroed by ctor [Email.c:66]
+    undefined4 field_0x094;                    // +0x094  dword zeroed by ctor [Email.c:67]
+    float timeToRead;                          // +0x098  float timer initialised -1.0f (&DAT_bf800000) by ctor [Email.c:68]
+    undefined4 field_0x09c;                    // +0x09c  dword zeroed by ctor [Email.c:69]
+    std::string field_0x0a0;                   // +0x0a0  std::string (size +0xb0, cap +0xb4) initialised empty by ctor [Email.c:70-72]
+
     Email(void * param_2);
+    Email() {}
+
 };
+
+static_assert(sizeof(Email) == 0xb8,
+              "Email layout - see the comments in this header");

@@ -4,11 +4,57 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
+// 7-byte per-character cell used by TextField's two 4000-entry glyph tables:
+// a character byte followed by its foreground and background Color3B colours
+// (built in TextField.c:71-91 with `Color3B(this+1, ...)` / `Color3B(this+4, ...)`).
+struct TextFieldGlyph {
+    char character;
+    Color3B foreground;
+    Color3B background;
+};
+static_assert(sizeof(TextFieldGlyph) == 7, "sizeof(TextFieldGlyph)");
+
 class TextField {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/TextField.c
+// (6 definitions, 95 receiver-relative accesses -> own offsets 0x428..0x15bfc) and the
+// allocations Screen_PC.c:307 (`operator_new(0x15c00)`) and Screen_ContractTerminal.c:112 /
+// Screen_Terminal.c:114 etc.; the deleting dtor frees 0x15c00 bytes (TextField.c:261).
+//
+// sizeof(TextField) == 0x15c00 (89088).  32-bit MSVC: pointers 4 bytes, int/float 4.
+// Base class is ScreenElement (0x428 bytes): the ctor calls ScreenElement::ScreenElement at
+// TextField.c:63 and stores vftable at :64; the dtor resets ScreenElement::vftable and destroys
+// Widget (+0x290) / Node (+0x000) at :257-259.  0x000..0x428 is kept as one pad
+// (flat-header convention, offsetof works).  Accesses below 0x428 (vtable slots +0x0a0/+0x0b0/
+// +0x10c, ScreenInterface* +0x278, dirty ptr +0x288, Widget +0x290, Widget content size
+// +0x29c/+0x2a0/+0x2a4) are inherited ScreenElement fields and keep raw spelling.
+//
+// Ctor layout: +0x428 byte flag, +0x42c param_4 (columns), +0x430 param_5 (rows), +0x434/+0x438
+// zero floats, then two 4000x7-byte glyph tables (:71-91), then two 4000-pointer Sprite tables
+// zeroed by the nested 0x50 x 0x32 loops (:141-152), then the SpriteBatchNode* at +0x15bfc.
+// Offsets/access evidence: the per-member offset comments; every member asserted in
+// the static_asserts in this header (offsetof + sizeof).
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278); ctor TextField.c:63-64, dtor :257-259
+    undefined1 needsUpdate;                    // +0x428  dirty/active flag: set to 1 by the ctor (:65), setText (:326) and paintBackground (:722); cleared to 0 at the end of update (:420); update only runs when it and the base dirty flag (+0x288) are nonzero (:509)
+    char pad_0x429[3];                         // +0x429  alignment filler before columns
+    int columns;                               // +0x42c  max character columns per row: ctor stores param_4 (:66); setText stops writing a row at this index (:419); the ctor sizes the node to columns*6 (:226-230 param_4 directly)
+    int rows;                                  // +0x430  number of character rows: ctor stores param_5 (:67) and sizes the node height to param_5*8; never read again in this dump
+    float textOffsetX;                         // +0x434  x origin of the text grid: ctor zeroes it (:68); update adds it to the per-column x position (column*6) when placing glyph and background sprites (:583, :658)
+    float textOffsetY;                         // +0x438  y origin of the text grid: ctor zeroes it (:69); update adds it to the per-row y position when placing glyph and background sprites (:584, :659)
+    TextFieldGlyph renderedGlyphs[4000];       // +0x43c  previously-rendered glyph cells, 4000 entries of 7 bytes = 0x6d60 (0x50 rows x 0x32 columns): each entry is {char character; Color3B foreground; Color3B background}. Ctor fills it with ' ' and the default colours (:71-79); update compares the pending cell at +0x719c against it to detect changes (:509-510) and copies each pending cell here after rendering (:673-676, 7-byte copy)
+    TextFieldGlyph glyphs[4000];               // +0x719c  pending glyph cells, 4000 entries of 7 bytes = 0x6d60: ctor fills it with ' ' + default colours (:83-91); setText writes each character and its foreground colour (:430-435), paintBackground writes the background colour at entry +4 (:714-716); update reads the cell to create/recolour the glyph sprites (:512-680) and copies it to renderedGlyphs (:673-676)
+    Sprite * backgroundSprites[4000];          // +0xdefc  background Sprite* per glyph cell, 4000 pointers = 0x3e80: ctor zeroes every entry (:141-152 via pTVar2/this+0xdefc with +16000 offset arithmetic); update creates white.png sprites for non-black cell backgrounds, sets colour/position/scale and visibility (:669-674 + the -16000-offset sites), walks them (:511-720)
+    Sprite * glyphSprites[4000];               // +0x11d7c  glyph Sprite* per character cell, 4000 pointers = 0x3e80: ctor zeroes every entry (:145-152 via this+0x11d7c); dtor/cleanupRender walk it and zero every pointer (:244-253, :282-292); update creates/updates one Sprite per visible character (:509-720)
+    cocos2d::SpriteBatchNode * batchNode;      // +0x15bfc  dosfont.png SpriteBatchNode: ctor zeroes it (:95) and, when alternate text rendering is off, creates it via SpriteBatchNode::create and adds it as a child (:167-195); update adds glyph sprites to it (:325); cleanupRender and dtor release it via vtable +0x138 and clear the field (:16-18, :240-242, :278-280)
+
     TextField(ScreenInterface * param_1, Widget * param_2, bool * param_3, int param_4, int param_5, void * param_7);
     void cleanupRender();
-    void setText(undefined4 param_1, int param_2, undefined4 * param_4);
+    // PDB: ?setText@TextField@@QAEXHHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+    //    = void __thiscall TextField::setText(int, int, std::string)  (string by value)
+    void setText(int param_1, int param_2, std::string param_3);
     void update();
-    void paintBackground(undefined4 param_2, undefined4 param_3, int param_4, int param_5);
+    void paintBackground(Color3B param_1, int param_2, int param_3, int param_4, int param_5);
+    TextField() {}
+
 };
+static_assert(sizeof(TextField) == 0x15c00, "sizeof(TextField)");

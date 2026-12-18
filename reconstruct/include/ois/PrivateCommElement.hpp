@@ -7,4 +7,22 @@
 class PrivateCommElement {
 public:
     ~PrivateCommElement();
+
+    // Member layout recovered from Decompile C/ois.exe/game/PrivateCommElement.c
+    // (dtor :14-34) and the PrivateComm element vector stride 0x38 (PrivateComm.c:21,:100,:480,:484;
+    // PrivateCommsManager.c:3179-3189 field copy + advance).  sizeof == 0x38; no base class, no vtable.
+    // ints +0x00/+0x04, std::string +0x08, two vector triples +0x20/+0x2c.
+    // Map: the per-member offset comments.
+    undefined4 field_0x00;                     // +0x000  undefined4 copied from generator local_5c, initialised -1 in generateSpaceStationComms (PrivateCommsManager.c:2938, :3179); never read in dumps
+    int type;                                  // +0x004  int element type/id (0,1,2,3,4,5,6,9 in the generator: PrivateCommsManager.c:3036,:3217,:3285,:3364,:3408,:3678,:3772,:3795); compared against the selected option's target id while scanning elements (PrivateComm.c:391-398)
+    std::string text;                          // +0x008  std::string (size +0x18, cap +0x1c) element label/text: rendered first (PrivateComm.c:100-106); constructed from local_54 (PrivateCommsManager.c:3182); freed by dtor (PrivateCommElement.c:16-33)
+    void * extraListBegin;                     // +0x020  std::vector begin, element type unknown (copy-constructed from empty local_3c in generateSpaceStationComms): _Tidy'd by dtor (PrivateCommElement.c:15); never read in PrivateComm.c
+    void * extraListEnd;                       // +0x024  std::vector end pointer for +0x20; copy-constructed from empty vector, never accessed elsewhere
+    void * extraListCap;                       // +0x028  std::vector capacity pointer for +0x20; copy-constructed from empty vector, never accessed elsewhere
+    void * optionsBegin;                       // +0x02c  std::vector<PrivateCommOption> begin (stride 0xa8): options rendered/navigated in render/changeElement/getNextValidElement/selectElement and counted with (end-begin)/0xa8 (PrivateComm.c:109-130,:253-254,:288-292,:323-328,:375); built in local pPStack_30 vector and copy-constructed here (PrivateCommsManager.c:3186)
+    void * optionsEnd;                         // +0x030  std::vector end pointer for +0x2c; advanced by 0xa8 per option (PrivateCommsManager.c:3025 etc) and used as count bound `(end-begin)/0xa8` (PrivateComm.c:109-110,:253-254)
+    void * optionsCap;                         // +0x034  std::vector capacity pointer for +0x2c; never read, freed by dtor _Tidy
 };
+
+static_assert(sizeof(PrivateCommElement) == 0x38,
+              "PrivateCommElement layout - see the comments in this header");

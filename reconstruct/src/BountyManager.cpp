@@ -49,17 +49,17 @@ void BountyManager::completeBounty(Bounty * param_1)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   debugPrint("GAME","Bounty complete on vessel %s");
-  (this_02)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000002)
+  (this_02)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224), (char *)&DAT_00000002)
   ;
   ghidra::str::assign((std::string *)&stack0xffffff7c,"Bounty",6);
-  (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
-  puVar6 = *(undefined4 **)(g_gameData + 0x3c);
-  if (puVar6 != *(undefined4 **)(g_gameData + 0x40)) {
+  (*(BankAccount **)((char *)g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff7c));
+  puVar6 = *(undefined4 **)((char *)g_gameData + 0x3c);
+  if (puVar6 != *(undefined4 **)((char *)g_gameData + 0x40)) {
     do {
       this_00 = (Sector *)*puVar6;
-      if (*(int *)this_00 == *(int *)(param_1 + 0x50)) goto LAB_00482556;
+      if (*(int *)this_00 == *(int *)((char *)param_1 + 0x50)) goto LAB_00482556;
       puVar6 = puVar6 + 1;
-    } while (puVar6 != *(undefined4 **)(g_gameData + 0x40));
+    } while (puVar6 != *(undefined4 **)((char *)g_gameData + 0x40));
   }
   this_00 = (Sector *)0x0;
 LAB_00482556:
@@ -74,11 +74,11 @@ LAB_00482556:
   }
   else {
     ppvVar4 = (void **)ghidra::str::ctor
-                                 ((std::string *)local_44,(std::string *)(pFVar3 + 0x20));
+                                 ((std::string *)local_44,(std::string *)((char *)pFVar3 + 0x20));
   }
   // [seh] local_8 = (uint)bVar10;
   local_9c = 0x4825eb;
-  strUsingArgs(&stack0xffffff7c);
+  strUsingArgs((char *)&stack0xffffff7c);
   // [seh] local_8 = 2;
   local_9c = extraout_ECX & 0xffffff00;
   ghidra::str::assign((std::string *)&local_9c,"Bounty Earned",0xd);
@@ -93,7 +93,7 @@ LAB_00482556:
   pEVar5 = ghidra::any_singleton();
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   local_b8 = 0x482660;
-  (pEVar5)->addCustomEmail();
+  (pEVar5)->addCustomEmail(std::string(), std::string(), std::string());
   // [seh] local_8 = 0;
   if ((bVar10) && (0xf < local_18)) {
     pnVar9 = (nothrow_t *)(local_18 + 1);
@@ -127,28 +127,28 @@ LAB_00482556:
     local_30 = 0xf;
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
   }
-  *(undefined1 *)(*(int *)(param_1 + 0x4c) + 4) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 0x4c) + 8) = 0x4728c000;
-  pvVar7 = *(void **)(g_gameData + 0x134);
+  *(undefined1 *)(*(int *)((char *)param_1 + 0x4c) + 4) = 0;
+  *(undefined4 *)(*(int *)((char *)param_1 + 0x4c) + 8) = 0x4728c000;
+  pvVar7 = *(void **)((char *)g_gameData + 0x134);
   puVar6 = (undefined4 *)ghidra::lib::remove___x28_x29();
   pvVar1 = (void *)*puVar6;
   pGVar8 = extraout_ECX_00;
   if (pvVar1 != pvVar7) {
-    iVar2 = *(int *)(g_gameData + 0x134);
+    iVar2 = *(int *)((char *)g_gameData + 0x134);
     memmove(pvVar1,pvVar7,iVar2 - (int)pvVar7);
     pGVar8 = g_gameData;
-    *(int *)(g_gameData + 0x134) = (iVar2 - (int)pvVar7) + (int)pvVar1;
+    *(int *)((char *)g_gameData + 0x134) = (iVar2 - (int)pvVar7) + (int)pvVar1;
   }
   Bounty::_scalar_deleting_destructor_(param_1,(uint)pGVar8);
   ghidra::str::assign((std::string *)&stack0xffffff7c,"bounties_completed",0x12);
   // [seh] local_8 = 5;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    this_01 = operator_new(0x58);
+    this_01 = (Stats *)operator_new(0x58);
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_01)) Stats();
   }
   // [seh] local_8 = 0xffffffff;
-  (Singleton<Stats>::instance)->addStat();
+  (Singleton<Stats>::instance)->addStat(*(std::string *)(&stack0xffffff7c), 0);
   ghidra::str::assign((std::string *)&stack0xffffff78,"",0);
   // [seh] local_8 = 7;
   pvStack_ac = (void *)0x482823;
@@ -157,7 +157,7 @@ LAB_00482556:
   local_b8 = local_b8 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_b8,"commerce",8);
   // [seh] local_8 = 0xffffffff;
-  Analytics::logEvent();
+  Analytics::logEvent(*(std::string *)(&stack0xffffff78), *(std::string *)(&stack0xffffff60), *(std::string *)(&local_b8), 0.0f);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;

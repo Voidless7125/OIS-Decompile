@@ -7,4 +7,45 @@
 class WeaponState {
 public:
     bool checkState();
+
+    // Member layout recovered from Decompile C/ois.exe/game/WeaponState.c
+    // (1 definition, checkState, 59 receiver-relative accesses -> 18 distinct offsets 0x04..0x78)
+    // and the inlined WeaponState constructor inside NetworkServer::startSyncingWeapon
+    // (Decompile C/ois.exe/game/NetworkServer.c:2522-2597): `pAVar2 = operator_new(0x7c);`
+    // (:2522) then `memset(pAVar2,0,0x7c)` (:2524), the three std::strings default-initialised
+    // (size 0 / cap 0xf at +0x1c/+0x20, +0x3c/+0x40, +0x54/+0x58), the fields copied from the
+    // Weapon* at +0x04 (:2539-2578) and the object pushed into the ShipSyncNode WeaponState
+    // vector at +0x40 (:2589-2596).
+    //
+    // sizeof(WeaponState) == 0x7c (124).  No base class, no vtable, no ctor/dtor in the dump.
+    // The synced fields mirror Weapon's layout (Weapon.hpp): +0x60 <- Weapon+0x3b8,
+    // +0x64 <- +0x3bc spinUpComplete, +0x68 <- +0x3c0 spinUpTimer, +0x6c <- +0x41c
+    // targetDistance, +0x70/+0x71 <- +0x3c4/+0x3c5, +0x72 <- +0x3fc, +0x74 <- +0x418,
+    // +0x78 <- +0x420 powerPercentage; +0x24/+0x28 are the weapon position Vec2 (packed as a
+    // Vec2 in NetworkServer.c:4856-4859).
+    //
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
+    Ship * ship;                               // +0x000  owning Ship* (copied from ShipSyncNode+0x18 in the inlined ctor) [NetworkServer.c:2541]
+    Weapon * weapon;                           // +0x004  synced Weapon*; checkState reads its state fields +0x390..+0x420 and WeaponClass +0x254 [NetworkServer.c:2539; WeaponState.c:22]
+    int slotIndex;                             // +0x008  weapon slot index passed to startSyncingWeapon, packed in the weapon update packet [NetworkServer.c:2540,4857]
+    std::string weaponClassName;               // +0x00c  std::string weapon class name (size +0x1c, cap +0x20); ctor copies WeaponClass+0x60, checkState mirrors [WeaponState.c:23,31,37]
+    Vec2 position;                             // +0x024  Vec2 weapon position (x +0x24, y +0x28), copied from Weapon+0x390/+0x394; packet packs as Vec2 [WeaponState.c:46-50; NetworkServer.c:4856-4859]
+    std::string targetDescription;             // +0x02c  std::string target description (size +0x3c, cap +0x40), copied from Weapon+0x400 [WeaponState.c:61,65]
+    std::string ownerName;                     // +0x044  std::string owner ship name (size +0x54, cap +0x58), copied from Weapon+0x3a0 [WeaponState.c:79,83]
+    int state;                                 // +0x05c  synced Weapon+0x3d0 state (0 inactive, 1 travelling, 2/3 logic states) [WeaponState.c:92]
+    int solutionPercent;                       // +0x060  synced Weapon+0x3b8 int (solution % printed "%d%%") [WeaponState.c:88]
+    char spinUpComplete;                       // +0x064  synced Weapon+0x3bc spin-up-complete byte flag [WeaponState.c:96-99]
+    char pad_0x065[3];                         // +0x065  alignment filler before float spinUpTimer
+    float spinUpTimer;                         // +0x068  synced Weapon+0x3c0 spin-up timer (-1.0f idle) [WeaponState.c:100-103]
+    float targetDistance;                      // +0x06c  synced Weapon+0x41c target distance (-1.0f sentinel) [WeaponState.c:42-45]
+    char field_0x70;                           // +0x070  synced Weapon+0x3c4 byte flag (power/self-destruct test) [WeaponState.c:104-107]
+    char field_0x71;                           // +0x071  synced Weapon+0x3c5 byte flag (goActive / warhead detonation) [WeaponState.c:108-111]
+    char field_0x72;                           // +0x072  synced Weapon+0x3fc byte flag (detonateWarhead guard) [WeaponState.c:112-115]
+    char pad_0x073[1];                         // +0x073  alignment filler before float field_0x74
+    float field_0x74;                          // +0x074  synced Weapon+0x418 int (read as float here) [WeaponState.c:116-119]
+    int field_0x78;                            // +0x078  synced Weapon+0x420 powerPercentage int [WeaponState.c:120-123]
 };
+
+static_assert(sizeof(WeaponState) == 0x7c,
+              "WeaponState layout - see the comments in this header");

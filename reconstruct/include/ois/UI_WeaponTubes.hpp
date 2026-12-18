@@ -6,6 +6,24 @@
 
 class UI_WeaponTubes {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_WeaponTubes.c
+// (7 definitions, 164 receiver-relative accesses -> own offsets 0x428..0x43c) and the factory
+// Screen_Custom.c:1336-1348 (`operator_new(0x440)`, ScreenElement ctor, vftable, zeroed vector
+// triples at +0x428/+0x434); the deleting dtor frees 0x440 bytes (UI_WeaponTubes.c:11).
+//
+// sizeof(UI_WeaponTubes) == 0x440 (1088).  Base is ScreenElement 0x428
+// (Screen_Custom.c:1339-1342, dtor UI_WeaponTubes.c:99-101 Widget/Node).  Flat-header pad
+// 0x000..0x428.  Two std::vector triples: +0x428 holds loaded tube Sprites (4-byte elements),
+// +0x434 holds UIText labels (4-byte elements); both are released through vtable +0x138.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); factory Screen_Custom.c:1339-1342, dtor UI_WeaponTubes.c:99-101
+    void * tubeSpritesBegin;                   // +0x428  std::vector<Sprite *> begin: zeroed by the factory (Screen_Custom.c:1343); render pushes loaded tube sprites here (:198-215, :224-230, :264-270, :288-295, :315-322, :359-365, :382-389, :451-459); dtor/cleanupRender release each via vtable +0x138 and free the block (:40-95, :106-151)
+    void * tubeSpritesEnd;                     // +0x42c  std::vector<Sprite *> end for +0x428: zeroed by the factory (Screen_Custom.c:1344); advanced by 4 per pushed sprite (:207, :230, :270, :295, :322, :365, :389, :459), walked as (end - begin) >> 2 in cleanupRender/dtor (:41, :50, :107, :116)
+    void * tubeSpritesCap;                     // +0x430  std::vector<Sprite *> capacity for +0x428: zeroed by the factory (Screen_Custom.c:1345); compared with end before _Emplace_reallocate (:201, :225, :265, :289, :316, :360, :384, :453), used for the freed byte count (:73, :83)
+    void * labelTextsBegin;                    // +0x434  std::vector<UIText *> begin: zeroed by the factory (Screen_Custom.c:1346); render pushes the tube/percentage UIText labels here (:251-255 and the other text sites); dtor/cleanupRender release each via vtable +0x138 and free the block (:54-79, :120-143)
+    void * labelTextsEnd;                      // +0x438  std::vector<UIText *> end for +0x434: zeroed by the factory (Screen_Custom.c:1347); advanced by 4 per pushed label (:255), walked as (end - begin) >> 2 in cleanupRender/dtor (:55, :64, :121, :130)
+    void * labelTextsCap;                      // +0x43c  std::vector<UIText *> capacity for +0x434: zeroed by the factory (Screen_Custom.c:1348); compared with end before _Emplace_reallocate (:250, :233, :273, :297, :324, :368, :394, :463), used for the freed byte count (:59, :69)
+
     ~UI_WeaponTubes();
     void cleanupRender();
     void render();
@@ -14,3 +32,4 @@ public:
     void mouseUp(undefined4 param_1, float param_2);
     static undefined4 vftable;  // data symbol used as UI_WeaponTubes::vftable
 };
+static_assert(sizeof(UI_WeaponTubes) == 0x440, "sizeof(UI_WeaponTubes)");

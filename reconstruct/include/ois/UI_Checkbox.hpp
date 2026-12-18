@@ -6,9 +6,36 @@
 
 class UI_Checkbox {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_Checkbox.c
+// (5 definitions, 73 receiver-relative accesses -> 7 distinct own offsets >= 0x428) and the
+// factory Screen_Custom.c:2605-2630 (`operator_new(0x460)`, ScreenElement ctor, vftable,
+// +0x428/+0x42c zeroed widgets, +0x45c zeroed std::function manager, +0x434 = Widget +0x160
+// char* with a non-null assert, cached bytes +0x430/+0x431) plus the scalar deleting dtor
+// UI_Checkbox.c:39 (`operator_delete(this, 0x460)`).
+//
+// sizeof(UI_Checkbox) == 0x460 (1120).  32-bit MSVC: pointers 4 bytes, std::function 0x28
+// (0x24 inline storage + 4-byte manager pointer, as in Widget/TerminalEngine).
+// Base is ScreenElement 0x428 (Screen_Custom.c:2609-2612; dtor UI_Checkbox.c:35-37 resets
+// ScreenElement::vftable and destroys Widget at +0x290 / Node at +0x000). Flat-header pad
+// 0x000..0x428.  Accesses below 0x428 (vtable slots +0x10c/+0x138/+0x290/+0x294, enabled byte
+// +0x27c, dirty byte +0x288, Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
+// Own layout: box Sprite*, caption UIText*, two cached state bytes, the Widget-bound char*
+// value, and a std::function<> block (inline storage + manager pointer, only destroyed).
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, enabled byte +0x27c, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2609-2612, dtor UI_Checkbox.c:35-37
+    Sprite * checkboxSprite;                   // +0x428  checkbox box sprite (Greyed/Filled/empty textures chosen from +0x27c and *boundValue): zeroed by the factory (Screen_Custom.c:2613); render loads it (:86-97), parents it (:98) and uses its size for the label placement (:120-121); cleanupRender and the dtor release it (:51-54, :21-24)
+    UIText * textLabel;                        // +0x42c  checkbox caption UIText ("`%c%s" from the bound char and the Widget label): zeroed by the factory (Screen_Custom.c:2614); render creates it (:113-114), sets its scale/position through vtable +0xa0/+0x48 (:118-122) and parents it (:123); cleanupRender and the dtor release it (:55-58, :25-28)
+    undefined1 lastValue;                      // +0x430  cached bound value (first byte of *boundValue): factory stores it at creation (Screen_Custom.c:2628-2629); render refreshes it (:128); specialDataCheckFunction compares it with *boundValue and re-renders on change (:140)
+    undefined1 lastEnabled;                    // +0x431  cached ScreenElement enabled byte (+0x27c): factory copies it at creation (Screen_Custom.c:2627); render refreshes it (:127); specialDataCheckFunction compares it with +0x27c and re-renders on change (:140)
+    char pad_0x432[2];                         // +0x432  alignment filler before the bound-value pointer
+    char * boundValue;                         // +0x434  pointer to the single-byte checkbox value bound from the Widget (Widget +0x160): factory copies it from pWVar4 +0x160 (Screen_Custom.c:2619-2620) and asserts it is non-null (:2621-2626); render dereferences it to pick the Filled/empty texture and caption colour (:91, :101, :128); specialDataCheckFunction compares its byte (:140); mouseUp flips it (:162)
+    char callbackStorage[36];                  // +0x438  std::function<> inline storage (0x24 bytes; manager pointer at +0x45c): never assigned or invoked in UI_Checkbox.c or Screen_Custom.c; the deleting dtor compares the manager pointer against this address (p != this + 0x438) before deleting the stored impl (:30-33)
+    void * callbackManager;                    // +0x45c  std::function<> manager/proxy pointer of +0x438 (0 = empty): zeroed by the factory (Screen_Custom.c:2615); the deleting dtor calls manager slot +0x10 with `p != this + 0x438` and clears it (:30-34); no assignment or invocation in this dump
+
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
     void mouseUp();
     static undefined4 vftable;  // data symbol used as UI_Checkbox::vftable
 };
+static_assert(sizeof(UI_Checkbox) == 0x460, "sizeof(UI_Checkbox)");

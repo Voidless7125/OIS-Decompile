@@ -6,7 +6,32 @@
 
 class ScreenData {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/ScreenData.c
+// (3 definitions, 51 receiver-relative accesses -> 9 distinct own offsets 0x000..0x04c) plus the
+// consumers DataLoader.c:45825-46096 (ScreenData ctors + vector pushes at DataLoader+0x394) and
+// RoomObject.c:2029-2078 recheckValidScreens (element stride `puVar3 + 0x14` dwords :2054-2055,
+// field-by-field copy :2056-2062, dtor :2077) / RoomObject.c:2101, :2196, :2385
+// (`(end - begin) / 0x50`, `param_1 * 0x50`).
+//
+// sizeof(ScreenData) == 0x50 (80).  No base class and no own vtable (the first dword is an int
+// screen type, ctor :9).  32-bit MSVC: pointers 4 bytes, std::string 0x18, std::function 0x28
+// (0x24 inline storage + 4-byte _Myimpl pointer, cf. PrivateCommOption.hpp).
+// Layout: int type +0x000, valid byte +0x004, flag byte +0x005, width +0x008, height +0x00c,
+// layoutName std::string +0x010, checkFunction std::function storage +0x028 / impl +0x04c.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    int type;                                  // +0x000  screen type (ScreenType enum; ctor sets 1 :9, DataLoader overwrites with 0 for a named layout or a 0..8 index from the screen-name comparison loop :45854-45863, :45977-45986): 0 = named ScreenLayout looked up by layoutName, otherwise passed to ScreenInterface ctor as ScreenType [ScreenData.c:9, :84; RoomObject.c:2196-2197, :2208-2209; DataLoader.c:45854]
+    bool valid;                                // +0x004  screen-valid flag: ctor sets it to 1 (via the word store at +4 :10); RoomObject::recheckValidScreens recomputes it from the checkFunction predicate (:2793-2797) and nextValidScreen/renderAllScreens skip the screen when it is 0 [ScreenData.c:10, :85; RoomObject.c:2105, :2134, :2796-2797]
+    undefined1 flag_0x005;                     // +0x005  second screen flag byte: ctor leaves it 0 (word store at +4 :10); DataLoader sets it to 1 for the generated default log43/help43/log169/help169 entries (:46074); nextValidScreen and renderCurrentScreen skip an entry unless this byte is 0 (:2105-2106, :2382-2383) [ScreenData.c:10, :86; RoomObject.c:2106, :2382; DataLoader.c:46074]
+    char pad_0x006[2];                         // +0x006  alignment filler before the width dword at +8
+    int width;                                 // +0x008  screen width: ctor sets -1 (:11); DataLoader overwrites from the "screenwidth" key, from the ScreenLayout +0x48 for named screens, or from the 320/480 defaults (:45876, :45912, :46076, :46087); passed to ScreenInterface::ScreenInterface and copied into the screen canvas size [ScreenData.c:11, :87; RoomObject.c:2211, :2415]
+    int height;                                // +0x00c  screen height: ctor sets -1 (:12); DataLoader overwrites from the "screenheight" key, from the ScreenLayout +0x4c for named screens, or from the 240/270 defaults (:45890, :45913, :46077, :46088); passed to ScreenInterface::ScreenInterface and copied into the screen canvas size [ScreenData.c:12, :88; RoomObject.c:2212, :2414]
+    std::string layoutName;                    // +0x010  embedded std::string (0x18 bytes: buffer +0x10, size +0x20, cap +0x24): ctor clears it (:13-15); DataLoader assigns the screen layout name from the "screen" value (e.g. "log43") (:45895, :46079, :46083, :46090) and validates it with GameData::getScreenLayout; generateScreen copies it into the ScreenLayout lookup when type == 0 (:2198-2200); dtor frees the heap buffer when cap > 0xf (:45-59) [ScreenData.c:13-15, :45-47, :60-62, :89-90]
+    undefined4 checkFunctionStorage[9];        // +0x028  inline storage of the std::function<bool(Ship*,int)> validity predicate (0x24 bytes); assigned by DataLoader from ShipData::getCheckFunction (:45965-45967 on local_f4 = local_11c + 0x28), invoked by RoomObject::recheckValidScreens through _Func_class<>::operator() (:2793-2795) and cloned by the ScreenData copy ctor via vtable slot 0 (:94) [ScreenData.c:41-42, :94; RoomObject.c:2793; DataLoader.c:45965-45967]
+    void * checkFunctionImpl;                  // +0x04c  std::function _Myimpl pointer of checkFunction: zeroed by the ctor and copy ctor (:16, :91); copied by cloning the source impl through its vtable slot 0 into this->checkFunctionStorage (:94-95); tested non-null by RoomObject::recheckValidScreens before invoking the predicate (:2789, :2793); the dtor calls impl vtable slot +0x10 with `impl != &this->checkFunctionStorage` and zeroes the pointer (:39-43) [ScreenData.c:16, :39-43, :91-95; RoomObject.c:2789; DataLoader.c:45967]
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     ScreenData();
     ~ScreenData();
     ScreenData(ScreenData * param_1);
 };
+static_assert(sizeof(ScreenData) == 0x50, "sizeof(ScreenData)");

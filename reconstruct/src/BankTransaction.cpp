@@ -13,9 +13,9 @@ BankTransaction::~BankTransaction()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  uVar1 = *(uint *)((char *)this + 0x24);
+  uVar1 = (*(uint *)((char *)&this->description + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x10);
+    pvVar2 = (*(void **)&this->description);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -28,8 +28,8 @@ BankTransaction::~BankTransaction()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x20) = 0;
-  *(undefined4 *)((char *)this + 0x24) = 0xf;
-  ((char *)this)[0x10] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->description + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->description + 0x14)) = 0xf;
+  (*(char *)&this->description) = (byte)0x0;
   return;
 }

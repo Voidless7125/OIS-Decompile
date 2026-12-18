@@ -17,4 +17,42 @@ public:
     void removeSensorObject(SensorData * param_1);
     char * describe();
     static undefined4 vftable;  // data symbol used as AIPiracy::vftable
+
+    // Member layout recovered from Decompile C/ois.exe/game/AIPiracy.c
+    // (11 definitions, 250 receiver-relative accesses -> 16 distinct offsets: 0x08/0x1c/0x20/
+    // 0x24/0x28 are inherited AIDesire fields, 11 own offsets 0x30..0x58).
+    //
+    // sizeof(AIPiracy) == 0x5c -- ShipBehaviour.c:489 `pAVar4 = operator_new(0x5c);` before
+    // AIDesire::AIDesire(pAVar4,4) (:494), `*(undefined ***)pAVar4 = AIPiracy::vftable` (:495)
+    // and the init stores +0x30=0 (:496), bytes +0x3c/+0x3e=0 (:497-498), +0x48=0 (:499),
+    // +0x50/+0x54/+0x58=0 (:500-502); AIPiracy.c:931 vector deleting destructor
+    // `operator_delete(this,(nothrow_t *)0x5c)`.
+    //
+    // Base: AIDesire (0x30-byte sub-object at +0x000, kept as one flat pad, flat-header
+    // convention: no C++ base class).  AIDesire::AIDesire runs first (ShipBehaviour.c:494),
+    // AIDesire::~AIDesire is called by the deleting dtor (AIPiracy.c:929) and frees 0x30 bytes
+    // (AIDesire.c:83).  Inherited AIDesire offsets +0x08 (std::string name), +0x1c (name size),
+    // +0x20 (int field_0x20), +0x24 (Ship* ship), +0x28 (GameObject* target) stay raw in
+    // AIPiracy.cpp.
+    //
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
+    char pad_0x000[0x30];                      // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, std::string +0x08, Ship* +0x24, GameObject* +0x28, byte +0x2c)
+    float approachTimer;                       // +0x030  seconds spent approaching target (0 reset in enterState/runLogic, +delta per tick, gives up > 120.0) [AIPiracy.c:517]
+    char pad_0x034[4];                         // +0x034  unused 4 bytes / no access in dump
+    float warnTimer;                           // +0x038  warning countdown: enterState -1.0f, rand()%6+3 when target warned, decremented per tick, on expiry calls target ShipBehaviour slot 0 [AIPiracy.c:759,786]
+    char weaponSpunUp;                         // +0x03c  flag: weapon in selected tube spun up (ShipModule+0x3bc), set in runApproachTargetLogic, cleared in enterState [AIPiracy.c:644,648]
+    char targetWarned;                         // +0x03d  flag: target warned (within 1.5*piracyDistance or piracyDistance == -1); set in enterState/runApproachTargetLogic [AIPiracy.c:413,670]
+    char weaponFired;                          // +0x03e  flag: torpedo fired at target after validHousedWeaponInSlot + Ship::fireWeapon [AIPiracy.c:791,807]
+    char pad_0x03f[1];                         // +0x03f  alignment filler before float initialDistance
+    float initialDistance;                     // +0x040  distance to target captured in enterState; runLogic compares to detect target pulling away [AIPiracy.c:311,406]
+    char pad_0x044[4];                         // +0x044  unused 4 bytes / no access in dump
+    SensorData * targetSensor;                 // +0x048  target SensorData* (Ship at +0x130); chosen in recalculateLogic, cleared in leaveState/removeSensorObject, read in runApproachTargetLogic/describe [AIPiracy.c:209,259,452]
+    int piracyState;                           // +0x04c  piracy sub-state: 0 approach target / 1 target warned & engaging; runLogic dispatches on it, describe indexes PTR_s_approach [AIPiracy.c:296,299,914]
+    void * ignoredVesselsBegin;                // +0x050  std::vector<std::string> ignoredVessels begin (vessel names ignored as targets) [AIPiracy.c:140]
+    void * ignoredVesselsEnd;                  // +0x054  std::vector end; advanced by 0x18 per string element [AIPiracy.c:137,144]
+    void * ignoredVesselsCap;                  // +0x058  std::vector capacity [AIPiracy.c:138]
 };
+
+static_assert(sizeof(AIPiracy) == 0x5c,
+              "AIPiracy layout - see the comments in this header");

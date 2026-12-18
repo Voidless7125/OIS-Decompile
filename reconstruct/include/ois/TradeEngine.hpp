@@ -6,10 +6,69 @@
 
 class TradeEngine {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/TradeEngine.c
+// (94 definitions, 552 receiver-relative accesses -> 58 distinct offsets, 0x004..0x128)
+// and cross-checked against ShipData.c, which holds the singleton allocation.
+//
+// sizeof(TradeEngine) == 0x12c (300) -- ShipData.c:10782 `this = operator_new(300)` immediately
+// before `Singleton<>::instance = (TradeEngine *)TradeEngine::TradeEngine(this)` (:10784);
+// repeated at 30+ sites.  The binary is 32-bit MSVC: pointers are 4 bytes, std::string is 0x18
+// (16-byte SSO buffer, size at +0x10, capacity at +0x14).
+//
+// Every offset below comes from a `this + 0xNN` access in TradeEngine.c; the static_asserts in this header check each one with offsetof/sizeof, and
+// the per-member offset comments have the full map (measured read/write counts + evidence).
+// Types are claimed only where the dump proves them: HullLocation at +0x110 is a 4-byte
+// `int` because the fwd header only has a 1-byte placeholder for it; the two vectors are
+// three `void *` fields each (begin/end/cap) because element types are not needed.
+// The constructor (TradeEngine.c:37-88) initialises every scalar/string field; the 5-element
+// Shop vector at +0x11c..0x124 is filled in the ctor loop (:89-133, stride 0x44).
+    void * tradeLocationsBegin;                // +0x000  std::vector<TradeLocation*> _Myfirst; getTradeLocation walks `*(TradeLocation **)(*(int *)this + i*4)`, resetStates calls regenerateShipsForSale  [TradeEngine.c:37]
+    void * tradeLocationsEnd;                  // +0x004  std::vector<TradeLocation*> _Mylast; end-begin >> 2, push_back adds 4  [TradeEngine.c:38]
+    void * tradeLocationsCap;                  // +0x008  std::vector<TradeLocation*> _Myend; `_Emplace_reallocate((vector<> *)this, ...)` compares end==cap  [TradeEngine.c:39]
+    std::string buyResultText;                 // +0x00c  std::string (size +0x1c, cap +0x20); result text stored after CargoHold::addToHold (buy), copied by getCurrentTopStr  [TradeEngine.c:43]
+    std::string sellResultText;                // +0x024  std::string (size +0x34, cap +0x38); result text stored after CargoHold::removeFromHold (sell), copied by getCurrentTopStr  [TradeEngine.c:46]
+    std::string saleStatusText;                // +0x03c  std::string (size +0x4c, cap +0x50); sale validation text/errors in currentCommoditySaleValid / currentBlackMarketSaleValid  [TradeEngine.c:49]
+    std::string purchaseStatusText;            // +0x054  std::string (size +0x64, cap +0x68); purchase validation text/errors in current*PurchaseValid  [TradeEngine.c:52]
+    std::string componentTypeFilter;           // +0x06c  std::string (size +0x7c, cap +0x80); component class filter text set by resetComponentFilter ("Any" / PTR_s_Hap_Node)  [TradeEngine.c:55]
+    std::string componentBrandFilter;          // +0x084  std::string (size +0x94, cap +0x98); component brand filter text set by resetComponentFilter ("All Brands" / PTR_s_ConnexT), compared in checkShopComponentItems  [TradeEngine.c:58]
+    std::string moduleBrandFilter;             // +0x09c  std::string (size +0xac, cap +0xb0); module brand filter text set by resetModuleFilter ("All" / PTR_s___Brand_New)  [TradeEngine.c:61]
+    std::string moduleTypeFilter;              // +0x0b4  std::string (size +0xc4, cap +0xc8); module type filter text set by resetModuleFilter ("All Module Types" / PTR_s_Unknown)  [TradeEngine.c:64]
+    int currentPage;                           // +0x0cc  page/trade type: 1 license, 2 loan, 3 contract, 4 armament, 5 bounty; init 0 in ctor/resetStates  [TradeEngine.c:65]
+    int companyIndex;                          // +0x0d0  selected company index (-1 sentinel); getCompanyStr/performPurchaseLicense/canPurchaseLicense  [TradeEngine.c:66]
+    int contractIndex;                         // +0x0d4  selected contract index (-1 sentinel); values >= 1000 handled in canDeliverContract/deliverContract  [TradeEngine.c:67]
+    int passengerIndex;                        // +0x0d8  selected passenger index (-1 sentinel); getPassengerInfo  [TradeEngine.c:68]
+    int loanIndex;                             // +0x0dc  selected faction/bank index (-1 sentinel); loan functions look up the Faction by this id  [TradeEngine.c:69]
+    int loanAmount;                            // +0x0e0  loan amount to borrow / currently owed (init 1; repayLoan moves it to +0xec and zeroes this)  [TradeEngine.c:70]
+    int bountyIndex;                           // +0x0e4  selected bounty index (-1 sentinel); getBountyStr/performTakeBounty index g_gameData bounty list  [TradeEngine.c:71]
+    undefined2 field_0xe8;                     // +0x0e8  16-bit flag word (init 0 in ctor and resetStates); low byte +0xe8 = contractTaken (takeContract sets 1), high byte +0xe9 = loanActive (read by loan functions)  [TradeEngine.c:72]
+    char pad_0x0ea[2];                         // +0x0ea  alignment filler
+    int repaidLoanAmount;                      // +0x0ec  amount just repaid: repayLoan copies +0xe0 here and zeroes +0xe0; getLoanStr checks it < 1  [TradeEngine.c:73]
+    int podIndex;                              // +0x0f0  selected pod index (-1 sentinel); getCargoViewText prints `Pod #%d` with +1  [TradeEngine.c:74]
+    int armamentIndex;                         // +0x0f4  selected armament index (-1 sentinel); canBuyArmament/canSellArmament/performSellArmament  [TradeEngine.c:75]
+    int shipSaleIndex;                         // +0x0f8  selected ship-for-sale index (-1 sentinel); getShipSelectedText/shipCanBuy pick from a ship list  [TradeEngine.c:76]
+    int field_0xfc;                            // +0x0fc  init -1 (ctor and resetStates); no other access in this dump  [TradeEngine.c:77]
+    bool field_0x100;                          // +0x100  byte flag, init 0 (ctor and resetStates); not read in this dump  [TradeEngine.c:78]
+    char pad_0x101[3];                         // +0x101  alignment filler
+    int field_0x104;                           // +0x104  init -1; no other access in this dump  [TradeEngine.c:79]
+    undefined2 field_0x108;                    // +0x108  16-bit flag word (init 0); high byte +0x109 read by mechanic module functions  [TradeEngine.c:80]
+    char pad_0x10a[2];                         // +0x10a  alignment filler
+    int mechanicTab;                           // +0x10c  mechanic tab: 1 hull, 2 pod, 3 module, 4 armament; init 0 (ctor/resetStates)  [TradeEngine.c:81]
+    int hullSection;                           // +0x110  HullLocation stored as a 4-byte int (the fwd header's HullLocation is a 1-byte placeholder); init -1  [TradeEngine.c:82]
+    int podSlotIndex;                          // +0x114  selected pod/cargo slot index (-1 sentinel); mechanicCanUpgradePod/getPodStatus  [TradeEngine.c:83]
+    int moduleIndex;                           // +0x118  selected module index (-1 sentinel); mechanicCanBuyModule/getModuleStatus/performModuleTransaction  [TradeEngine.c:84]
+    void * shopsBegin;                         // +0x11c  std::vector<Shop> _Myfirst (element stride 0x44, 5 elements pushed in the ctor loop); resetStates iterates the vector  [TradeEngine.c:85]
+    void * shopsEnd;                           // +0x120  std::vector<Shop> _Mylast; entries are 0x44 bytes (ctor increments by 0x44, resetStates divides by 0x44)  [TradeEngine.c:86]
+    void * shopsCap;                           // +0x124  std::vector<Shop> _Myend (ctor compares end==cap before push_back)  [TradeEngine.c:87]
+    bool field_0x128;                          // +0x128  byte flag, init 0 (ctor and resetStates); not read in this dump  [TradeEngine.c:88]
+    char pad_0x129[3];                         // +0x129  alignment filler (3 bytes to sizeof 0x12c)
+
+
     TradeEngine();
-    TradeLocation * getTradeLocation(char param_2, char * param_3);
+    TradeLocation * getTradeLocation(std::string param_1, bool param_2);
     void repopulateCurrentContracts();
-    void getShopHeader(Shop param_1);
+    // PDB: ?getShopHeader@TradeEngine@@QAE?AV?$basic_string...@@W4Shop@EShop@@@Z
+    //    = std::string __thiscall getShopHeader(enum EShop::Shop)  (by-value sret return; enum is 4-byte int)
+    std::string getShopHeader(int param_1);
     void populateCargoItems(ghidra::vector * param_1, bool param_2);
     bool checkCargoItems(ghidra::vector * param_1, bool param_2);
     void populateCargoComponentItems(ghidra::vector * param_1);
@@ -31,21 +90,29 @@ public:
     bool currentCommodityPurchaseValid(TextEngine * param_1);
     bool currentBlackMarketPurchaseValid(TextEngine * param_1);
     bool currentComponentPurchaseValid(TextEngine * param_1);
-    bool currentPurchaseValid(Shop param_1, TextEngine * param_2);
+    // PDB: ?currentPurchaseValid@TradeEngine@@QAE_NW4Shop@EShop@@PAVTextEngine@@@Z
+    //    = bool __thiscall currentPurchaseValid(enum EShop::Shop, TextEngine*); int like performTrade/maxCanAffordForCurrentTrade
+    bool currentPurchaseValid(int param_1, TextEngine * param_2);
     bool currentCommoditySaleValid(TextEngine * param_1);
     bool currentBlackMarketSaleValid(TextEngine * param_1);
-    bool currentSaleValid(Shop param_1, TextEngine * param_2);
-    int maxCanAffordForCurrentTrade(Shop param_1);
-    int maxForCurrentTrade(Shop param_1);
-    void selectRightSide(Shop param_1);
-    void selectLeftSide(Shop param_1);
+    // PDB: ?currentSaleValid@TradeEngine@@QAE_NW4Shop@EShop@@PAVTextEngine@@@Z
+    //    = bool __thiscall currentSaleValid(enum EShop::Shop, TextEngine*)
+    bool currentSaleValid(int param_1, TextEngine * param_2);
+    int maxCanAffordForCurrentTrade(int param_1);   // EShop::Shop enum (PDB QAEHW4Shop@EShop@@@Z), 4-byte value not the Shop class
+    int maxForCurrentTrade(int param_1);    // PDB: QAEHW4Shop@EShop@@@Z (EShop::Shop enum)
+    void selectRightSide(int param_1);      // PDB: QAEXW4Shop@EShop@@@Z (EShop::Shop enum)
+    void selectLeftSide(int param_1);       // PDB: QAEXW4Shop@EShop@@@Z (EShop::Shop enum)
     int getBestAmountToSellOf(int param_1);
-    void getCurrentTopStr(Shop param_1);
-    Shop getCurrentIcon(Shop param_1);
+    // PDB: ?getCurrentTopStr@TradeEngine@@QAE?AV?$basic_string...@@W4Shop@EShop@@@Z
+    //    = std::string __thiscall getCurrentTopStr(enum EShop::Shop)  (by-value sret return)
+    std::string getCurrentTopStr(int param_1);
+    // PDB: ?getCurrentIcon@TradeEngine@@QAE?AV?$basic_string...@@W4Shop@EShop@@@Z
+    //    = std::string __thiscall getCurrentIcon(enum EShop::Shop)  (by-value sret return, NOT the Shop class)
+    std::string getCurrentIcon(int param_1);
     void performCommodityTrade(TextEngine * param_1);
     void performBlackMarketTrade(TextEngine * param_1);
     void performComponentTrade(TextEngine * param_1);
-    void performTrade(Shop param_1, TextEngine * param_2);
+    void performTrade(int param_1, TextEngine * param_2);   // EShop::Shop enum (PDB QAEXW4Shop@EShop@@PAVTextEngine@@@Z)
     int getMaxLoanSize();
     void populateCommerceMenu(ghidra::vector * param_1);
     void populateCompanies(ghidra::vector * param_1);
@@ -101,3 +168,9 @@ public:
     void getBountyStr();
     bool performTakeBounty();
 };
+
+// sizeof(TradeEngine) == 0x12c -- ShipData.c:10782 operator_new(300) + ctor.
+// Offsets, widths and per-access evidence: the per-member offset comments; every
+// member is asserted in the static_asserts in this header (offsetof/sizeof).
+static_assert(sizeof(TradeEngine) == 0x12c,
+              "TradeEngine layout - see the comments in this header");

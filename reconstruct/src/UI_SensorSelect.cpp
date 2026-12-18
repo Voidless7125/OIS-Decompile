@@ -52,7 +52,7 @@ bool UI_SensorSelect::renderDesiredText()
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005cc2b6;
@@ -66,8 +66,8 @@ bool UI_SensorSelect::renderDesiredText()
   local_74 = (SensorSelectionElement *)0x0;
   // [seh] local_8 = 0;
   uStack_7 = 0;
-  *(undefined4 *)((char *)this + 0x430) = 0xffffffff;
-  uVar11 = *(uint *)(g_gameData + 0xd0);
+  this->selectedIndex = 0xffffffff;
+  uVar11 = *(uint *)((char *)g_gameData + 0xd0);
   local_80 = this;
   local_70 = uVar11;
   local_14 = pcVar4;
@@ -94,8 +94,10 @@ LAB_00587c90:
             // [seh] local_8 = 1;
             local_68 = *(SensorData **)(uVar11 + 0x194);
             local_6c = *(SensorData **)(iVar7 + uVar14 * 4);
-            local_62 = (SensorSelectionElement)(local_68 == local_6c);
-            puVar5 = (undefined4 *)(local_6c)->describe(SUB41(local_60,0), '\x01');
+            *(bool *)&local_62 = (local_68 == local_6c);
+            // [pdb-ret] describe returns std::string by value (PDB ?describe@SensorData@@QAE?AV?$basic_string...@@_ND@Z)
+            std::string desc_98 = (local_6c)->describe(SUB41(local_60,0), '\x01');
+            puVar5 = (undefined4 *)&desc_98;
             // [seh] local_8 = 2;
             if (0xf < (uint)puVar5[5]) {
               puVar5 = (undefined4 *)*puVar5;
@@ -166,7 +168,7 @@ LAB_00587c90:
             }
             uVar11 = local_70;
             if (local_68 == local_6c) {
-              *(int *)(local_80 + 0x430) = ((int)pSVar13 - local_7c) / 0x1c + -1;
+              local_80->selectedIndex = ((int)pSVar13 - local_7c) / 0x1c + -1;
             }
           }
         }
@@ -182,14 +184,14 @@ LAB_00587c90:
       if (*(int *)(iVar7 + 0x88) - *(int *)(iVar7 + 0x84) >> 2 != 0) {
         do {
           pSVar12 = *(SensorData **)(*(int *)(iVar7 + 0x84) + (int)local_68 * 4);
-          if ((*(int *)(pSVar12 + 0x30) == 0) &&
-             (((iVar1 = *(int *)(pSVar12 + 0x54), iVar1 == 2 || (iVar1 == 0)) || (iVar1 == 1)))) {
+          if ((*(int *)((char *)pSVar12 + 0x30) == 0) &&
+             (((iVar1 = *(int *)((char *)pSVar12 + 0x54), iVar1 == 2 || (iVar1 == 0)) || (iVar1 == 1)))) {
             local_6c = *(SensorData **)(local_70 + 0x1ac);
-            local_62 = (SensorSelectionElement)(pSVar12 == local_6c);
+            *(bool *)&local_62 = (pSVar12 == local_6c);
             ghidra::str::ctor
-                      ((std::string *)local_48,(std::string *)(pSVar12 + 0x5c));
+                      ((std::string *)local_48,(std::string *)((char *)pSVar12 + 0x5c));
             // [seh] local_8 = 5;
-            iVar7 = *(int *)(pSVar12 + 0x54);
+            iVar7 = *(int *)((char *)pSVar12 + 0x54);
             if (iVar7 == 0) {
               uVar8 = 0x30;
             }
@@ -268,7 +270,7 @@ LAB_00587ef6:
               operator_delete(pvVar9,pnVar10);
             }
             if (pSVar12 == local_6c) {
-              *(int *)(local_80 + 0x430) = ((int)pSVar13 - local_7c) / 0x1c + -1;
+              local_80->selectedIndex = ((int)pSVar13 - local_7c) / 0x1c + -1;
             }
             // [seh] local_8 = 0;
             if (0xf < local_34) {
@@ -284,12 +286,12 @@ LAB_00587ef6:
             }
             iVar7 = *(int *)(local_70 + 0x24);
           }
-          local_68 = local_68 + 1;
+          local_68 = (SensorData *)((char *)local_68 + 1);
         } while (local_68 < (SensorData *)(*(int *)(iVar7 + 0x88) - *(int *)(iVar7 + 0x84) >> 2));
       }
     }
-    pvVar15 = (ghidra::vector *)(local_80 + 0x434);
-    local_68 = (SensorData *)((*(int *)(local_80 + 0x438) - *(int *)pvVar15) / 0x1c);
+    pvVar15 = (ghidra::vector *)&local_80->optionsBegin;
+    local_68 = (SensorData *)(((*(int *)&local_80->optionsEnd) - *(int *)pvVar15) / 0x1c);
     if ((SensorData *)(((int)pSVar13 - local_7c) / 0x1c) == local_68) {
       local_70 = 0;
       if (local_68 != (SensorData *)0x0) {
@@ -297,9 +299,9 @@ LAB_00587ef6:
         local_68 = (SensorData *)(local_7c - *(int *)pvVar15);
         iVar7 = *(int *)pvVar15 + 0x18;
         do {
-          if (*(SensorData *)(iVar7 + -0x18) != local_6c[-4]) {
+          if (*(bool *)(iVar7 + -0x18) != *(bool *)((char *)local_6c + -4)) {
 LAB_0058819b:
-            pvVar15 = (ghidra::vector *)(local_80 + 0x434);
+            pvVar15 = (ghidra::vector *)&local_80->optionsBegin;
             local_61 = 1;
             if (pvVar15 != (ghidra::vector *)&local_7c) goto LAB_005881af;
             break;
@@ -308,12 +310,12 @@ LAB_0058819b:
           if (0xf < *(uint *)((int)local_68 + iVar7)) {
             pSVar12 = *(SensorData **)local_6c;
           }
-          bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)pSVar12,*(uint *)(local_6c + 0x10),pcVar4,unaff_EDI);
+          bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)pSVar12,*(uint *)((char *)local_6c + 0x10),pcVar4,unaff_EDI);
           if (!bVar2) goto LAB_0058819b;
           iVar7 = iVar7 + 0x1c;
           local_70 = local_70 + 1;
-          local_6c = local_6c + 0x1c;
-        } while (local_70 < (uint)((*(int *)(local_80 + 0x438) - *(int *)(local_80 + 0x434)) / 0x1c)
+          local_6c = (SensorData *)((char *)local_6c + 0x1c);
+        } while (local_70 < (uint)(((*(int *)&local_80->optionsEnd) - (*(int *)&local_80->optionsBegin)) / 0x1c)
                 );
       }
     }
@@ -374,9 +376,9 @@ void UI_SensorSelect::render()
   (**(code **)(*(int *)this + 0x290))();
   pbVar1 = (std::string *)strUsingArgs((char *)local_44);
   // [seh] local_8 = 0;
-  pSVar2 = cocos2d::ui::Scale9Sprite::create(pbVar1);
+  pSVar2 = cocos2d::ui::Scale9Sprite::create(*pbVar1);
   // [seh] local_8 = 0xffffffff;
-  *(Scale9Sprite **)((char *)this + 0x428) = pSVar2;
+  this->background = pSVar2;
   if (0xf < local_30) {
     pnVar7 = (nothrow_t *)(local_30 + 1);
     pvVar6 = local_44[0];
@@ -394,10 +396,10 @@ LAB_00588284:
   local_5c = 0;
   local_58 = (char *)0x0;
   // [seh] local_8 = 1;
-  (**(code **)(**(int **)((char *)this + 0x428) + 0xa0))();
+  (**(code **)(*(*(int **)&this->background) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  iVar8 = **(int **)((char *)this + 0x428);
-  cocos2d::Size::Size((Size *)&local_5c,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4))
+  iVar8 = *(*(int **)&this->background);
+  new ((Size *)&local_5c) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4))
   ;
   (**(code **)(iVar8 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
@@ -415,16 +417,16 @@ LAB_00588284:
     } while ((int)((float)(int)uVar9 * 7.0 + fVar11) <= *(int *)((char *)this + 0x2a4) + -8);
   }
   local_4c = 0;
-  uVar10 = (*(int *)((char *)this + 0x438) - *(int *)((char *)this + 0x434)) / 0x1c;
+  uVar10 = ((*(int *)&this->optionsEnd) - (*(int *)&this->optionsBegin)) / 0x1c;
   local_50 = uVar10 - 1;
   iVar8 = (int)uVar9 / 2;
   if (uVar9 < uVar10) {
-    local_50 = *(int *)((char *)this + 0x430);
+    local_50 = this->selectedIndex;
     if (local_50 < iVar8) {
       local_50 = uVar9 - 1;
       local_4c = 0;
     }
-    else if (*(uint *)((char *)this + 0x430) < uVar10 - iVar8) {
+    else if (this->selectedIndex < uVar10 - iVar8) {
       local_4c = local_50 - iVar8;
       local_50 = iVar8 + local_50;
     }
@@ -460,22 +462,22 @@ LAB_00588284:
       }
       local_48 = local_48 + 0x1c;
       uVar9 = uVar9 + 1;
-    } while (uVar9 < (uint)((*(int *)((char *)this + 0x438) - *(int *)((char *)this + 0x434)) / 0x1c));
+    } while (uVar9 < (uint)(((*(int *)&this->optionsEnd) - (*(int *)&this->optionsBegin)) / 0x1c));
   }
   ghidra::str::ctor((std::string *)&stack0xffffff7c,(std::string *)local_2c)
   ;
-  pUVar4 = UIText::create(0);
-  *(UIText **)((char *)this + 0x42c) = pUVar4;
+  pUVar4 = UIText::create(*(std::string *)(&stack0xffffff7c), 0.0f, false);
+  this->textLabel = pUVar4;
   local_54 = 0;
   local_50 = 0;
   // [seh] local_8._0_1_ = 4;
   (**(code **)(*(int *)pUVar4 + 0xa0))();
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  (**(code **)(**(int **)((char *)this + 0x42c) + 0x48))();
+  (**(code **)(*(*(int **)&this->textLabel) + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   **(undefined1 **)((char *)this + 0x288) = 1;
   iVar8 = *(int *)this;
-  (**(code **)(**(int **)((char *)this + 0x428) + 0xb0))();
+  (**(code **)(*(*(int **)&this->background) + 0xb0))();
   (**(code **)(iVar8 + 0xac))();
   if (0xf < local_18) {
     pnVar7 = (nothrow_t *)(local_18 + 1);
@@ -503,7 +505,7 @@ void UI_SensorSelect::specialDataCheckFunction(float param_1)
   bool bVar1;
   
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
-    bVar1 = renderDesiredText(this);
+    bVar1 = renderDesiredText();
     if (bVar1) {
       (**(code **)(*(int *)this + 0x294))();
     }

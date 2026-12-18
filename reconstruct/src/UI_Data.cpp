@@ -8,13 +8,13 @@
 void UI_Data::cleanupRender()
 
 {
-  if (*(int **)((char *)this + 0x440) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x440) = 0;
+  if ((*(int **)&this->valueLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->valueLabel) + 0x138))(1);
+    (*(undefined4 *)&this->valueLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x444) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x444) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x444) = 0;
+  if ((*(int **)&this->valueSprite) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->valueSprite) + 0x138))(1);
+    (*(undefined4 *)&this->valueSprite) = 0;
   }
   return;
 }
@@ -57,7 +57,7 @@ void UI_Data::render()
   undefined4 uStack_28;
   undefined4 uStack_24;
   undefined4 uStack_20;
-  undefined8 local_1c;
+  ghidra_u8 local_1c;
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -74,7 +74,7 @@ void UI_Data::render()
   if (*(int *)((char *)this + 0x278) != 0) {
     (**(code **)(*(int *)this + 0x290))();
     if (*(int *)((char *)this + 0x3ec) == 1) {
-      this_00 = (std::string *)((char *)this + 0x428);
+      this_00 = (std::string *)&this->valueText;
       iVar8 = *(int *)(*(int *)((char *)this + 0x278) + 0x18c);
       if (iVar8 == 0) {
         ghidra::str::assign(this_00,"",0);
@@ -91,13 +91,13 @@ void UI_Data::render()
     }
     else {
       local_60 = *(word **)((char *)this + 1000);
-      local_64 = *(uint *)(g_gameData + 0xd0);
+      local_64 = *(uint *)((char *)g_gameData + 0xd0);
       if (*(int **)((char *)this + 0x3e4) == (int *)0x0) {
                     // WARNING: Subroutine does not return
         std::_Xbad_function_call();
       }
       (**(code **)(**(int **)((char *)this + 0x3e4) + 8))();
-      this_01 = (word *)((char *)this + 0x428);
+      this_01 = (word *)&this->valueText;
       local_60 = (word *)&DAT_00000001;
       if (this_01 == (word *)&local_44) {
         if (0xf < uStack_30) {
@@ -117,25 +117,25 @@ void UI_Data::render()
       else {
         // [mislabelled-dtor] word::~word(this_01);
         *(char ****)this_01 = local_44;
-        *(undefined4 *)((char *)this + 0x42c) = uStack_40;
-        *(undefined4 *)((char *)this + 0x430) = uStack_3c;
-        *(undefined4 *)((char *)this + 0x434) = uStack_38;
-        *(ulonglong *)((char *)this + 0x438) = CONCAT44(uStack_30,local_34);
+        (*(undefined4 *)((char *)&this->valueText + 0x4)) = uStack_40;
+        (*(undefined4 *)((char *)&this->valueText + 0x8)) = uStack_3c;
+        (*(undefined4 *)((char *)&this->valueText + 0xc)) = uStack_38;
+        (*(ulonglong *)((char *)&this->valueText + 0x10)) = CONCAT44(uStack_30,local_34);
       }
     }
-    pbVar12 = (std::string *)((char *)this + 0x428);
+    pbVar12 = (std::string *)&this->valueText;
     uVar3 = ghidra::lib::_Traits_find___x28_x29((char *)0x0,0x622444,4,pcVar1,unaff_EDI);
     if (uVar3 == 0xffffffff) {
       ghidra::str::ctor((std::string *)&stack0xffffff68,pbVar12);
-      pUVar9 = UIText::create(0);
-      *(UIText **)((char *)this + 0x440) = pUVar9;
+      pUVar9 = UIText::create(*(std::string *)(&stack0xffffff68), 0.0f, false);
+      this->valueLabel = pUVar9;
       // [seh] local_8 = 3;
       (**(code **)(*(int *)pUVar9 + 0xa0))();
       // [seh] local_8 = 0xffffffff;
-      (**(code **)(**(int **)((char *)this + 0x440) + 0x48))();
+      (**(code **)(*(*(int **)&this->valueLabel) + 0x48))();
       (**(code **)(*(int *)this + 0x10c))();
       iVar8 = *(int *)this;
-      (**(code **)(**(int **)((char *)this + 0x440) + 0xb0))();
+      (**(code **)(*(*(int **)&this->valueLabel) + 0xb0))();
       (**(code **)(iVar8 + 0xac))();
     }
     else {
@@ -201,21 +201,21 @@ void UI_Data::render()
       }
       else {
         ghidra::str::ctor((std::string *)&stack0xffffff68,pbVar12);
-        pSVar7 = loadSprite();
-        *(Sprite **)((char *)this + 0x444) = pSVar7;
+        pSVar7 = loadSprite(*(std::string *)(&stack0xffffff68));
+        this->valueSprite = pSVar7;
         local_68 = *(int *)pSVar7;
         iVar8 = (**(code **)(local_68 + 0xb0))();
         local_60 = *(word **)(iVar8 + 4);
-        (**(code **)(**(int **)((char *)this + 0x444) + 0xb0))();
+        (**(code **)(*(*(int **)&this->valueSprite) + 0xb0))();
         (**(code **)(local_68 + 0x48))();
         local_6c = 0;
         local_68 = 0;
         // [seh] local_8._0_1_ = 2;
-        (**(code **)(**(int **)((char *)this + 0x444) + 0xa0))();
+        (**(code **)(*(*(int **)&this->valueSprite) + 0xa0))();
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
         (**(code **)(*(int *)this + 0x10c))();
         iVar8 = *(int *)this;
-        cocos2d::Size::Size((Size *)&local_6c,(float)*(int *)((char *)this + 0x2a0),
+        new ((Size *)&local_6c) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
                             (float)*(int *)((char *)this + 0x2a4));
         (**(code **)(iVar8 + 0xac))();
       }
@@ -265,7 +265,7 @@ void UI_Data::specialDataCheckFunction(float param_1)
   undefined4 uStack_28;
   undefined4 uStack_24;
   undefined4 uStack_20;
-  undefined8 local_1c;
+  ghidra_u8 local_1c;
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -306,13 +306,13 @@ void UI_Data::specialDataCheckFunction(float param_1)
     uStack_20 = uStack_38;
     local_1c = local_34;
   }
-  pbVar4 = (std::string *)((char *)this + 0x428);
+  pbVar4 = (std::string *)&this->valueText;
   pbVar5 = pbVar4;
-  if (0xf < *(uint *)((char *)this + 0x43c)) {
+  if (0xf < (*(uint *)((char *)&this->valueText + 0x14))) {
     pbVar5 = *(std::string **)pbVar4;
   }
   ppbStack_64 = (std::string **)0x567b4f;
-  bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar5,*(uint *)((char *)this + 0x438),pcVar3,unaff_EDI);
+  bVar2 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar5,(*(uint *)((char *)&this->valueText + 0x10)),pcVar3,unaff_EDI);
   if (!bVar2) {
     if (pbVar4 != (std::string *)&local_2c) {
       pbVar5 = (std::string *)&local_2c;
@@ -324,16 +324,16 @@ void UI_Data::specialDataCheckFunction(float param_1)
     }
     ppbStack_64 = (std::string **)0x567b9d;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
-    if ((bVar2) && (*(int **)((char *)this + 0x440) != (int *)0x0)) {
-      (**(code **)(**(int **)((char *)this + 0x440) + 0x138))();
-      *(undefined4 *)((char *)this + 0x440) = 0;
+    if ((bVar2) && ((*(int **)&this->valueLabel) != (int *)0x0)) {
+      (**(code **)(*(*(int **)&this->valueLabel) + 0x138))();
+      (*(undefined4 *)&this->valueLabel) = 0;
     }
-    else if (*(int *)((char *)this + 0x440) == 0) {
+    else if ((*(int *)&this->valueLabel) == 0) {
       (**(code **)(*(int *)this + 0x294))();
     }
     else {
       ghidra::str::ctor(abStack_70,(std::string *)&local_2c);
-      (*(UIText **)((char *)this + 0x440))->setText(1, 0);
+      (this->valueLabel)->setText(*(std::string *)(abStack_70), 1, 0);
       **(undefined1 **)((char *)this + 0x288) = 1;
     }
   }

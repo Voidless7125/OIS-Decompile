@@ -28,8 +28,8 @@ bool PresentationData::checkRoomObjectState(int param_1, int param_2, void * par
   if (param_1 != 0) {
     uVar8 = 0;
     pPVar2 = ghidra::any_singleton();
-    piVar3 = *(int **)(*(int *)(pPVar2 + 0x2d4) + 0x90);
-    uVar5 = *(int *)(*(int *)(pPVar2 + 0x2d4) + 0x94) - (int)piVar3 >> 2;
+    piVar3 = *(int **)(*(int *)((char *)pPVar2 + 0x2d4) + 0x90);
+    uVar5 = *(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x94) - (int)piVar3 >> 2;
     if (uVar5 != 0) {
       do {
         iVar1 = *piVar3;
@@ -98,9 +98,12 @@ bool PresentationData::checkHasSelectedDirection(int param_1, undefined4 param_2
 
 
 // Ghidra: bool __cdecl PresentationData::checkNavMapLockedToShip(int param_1,int param_2,void *param_3)
-bool PresentationData::checkNavMapLockedToShip(int param_1, int param_2, void * param_3)
+bool PresentationData::checkNavMapLockedToShip(Ship * hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  int param_1 = (int)hg_pdb_p0;
+  int param_2 = hg_pdb_p1;
+  void * & param_3 = *(void * *)&hg_pdb_p2;
   void *pvVar1;
   nothrow_t *pnVar2;
   bool bVar3;
@@ -178,7 +181,6 @@ bool PresentationData::doMoveMapDown(Ship * param_1, double param_2, double para
 bool PresentationData::doMapZoomIn(Ship * param_1, double param_2, double param_3, double param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   undefined4 in_stack_00000008;
   Sound SVar1;
@@ -188,7 +190,7 @@ bool PresentationData::doMapZoomIn(Ship * param_1, double param_2, double param_
   SVar1 = 9;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
-  if ((double)CONCAT44(param_2._0_4_,in_stack_00000008) == 0.0) {
+  if ((double)CONCAT44(*(undefined4 *)&param_2,in_stack_00000008) == 0.0) {
     m_mapZoomLevel = m_mapZoomLevel + -1;
     if (m_mapZoomLevel < 1) {
       m_mapZoomLevel = 1;
@@ -209,7 +211,6 @@ bool PresentationData::doMapZoomIn(Ship * param_1, double param_2, double param_
 bool PresentationData::doMapZoomOut(Ship * param_1, double param_2, double param_3, double param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   undefined4 in_stack_00000008;
   Sound SVar1;
@@ -219,7 +220,7 @@ bool PresentationData::doMapZoomOut(Ship * param_1, double param_2, double param
   SVar1 = 8;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
-  if ((double)CONCAT44(param_2._0_4_,in_stack_00000008) == 0.0) {
+  if ((double)CONCAT44(*(undefined4 *)&param_2,in_stack_00000008) == 0.0) {
     m_mapZoomLevel = m_mapZoomLevel + 1;
     if (4 < m_mapZoomLevel) {
       m_mapZoomLevel = 4;
@@ -240,7 +241,6 @@ bool PresentationData::doMapZoomOut(Ship * param_1, double param_2, double param
 bool PresentationData::doRecenterMapOnShip(Ship * param_1, double param_2, double param_3, double param_4)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   SoundEngine *this_;
   undefined4 in_stack_00000008;
   Sound SVar1;
@@ -250,15 +250,15 @@ bool PresentationData::doRecenterMapOnShip(Ship * param_1, double param_2, doubl
   SVar1 = 9;
   this_ = ghidra::any_singleton();
   (this_)->playSound(param_1, SVar1, iVar2);
-  if ((double)CONCAT44(param_2._0_4_,in_stack_00000008) != 0.0) {
-    _m_tabletMapCenterPoint = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
+  if ((double)CONCAT44(*(undefined4 *)&param_2,in_stack_00000008) != 0.0) {
+    PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28);
     m_tabletLockToShip = true;
-    DAT_0065e058 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30);
+    DAT_0065e058 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30);
     return true;
   }
-  _m_mapCenterPoint = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
+  PresentationData::m_mapCenterPoint.x = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28);
   m_lockToShip = true;
-  DAT_0065e060 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30);
+  DAT_0065e060 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30);
   return true;
 }
 
@@ -272,19 +272,19 @@ void PresentationData::moveMap(float param_1, float param_2)
   if (in_CL == '\0') {
     if (m_lockToShip) {
       m_lockToShip = false;
-      _m_mapCenterPoint = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
-      DAT_0065e060 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30);
+      PresentationData::m_mapCenterPoint.x = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28);
+      DAT_0065e060 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30);
     }
-    _m_mapCenterPoint = _m_mapCenterPoint + param_1;
+    PresentationData::m_mapCenterPoint.x = PresentationData::m_mapCenterPoint.x + param_1;
     DAT_0065e060 = DAT_0065e060 + param_2;
     return;
   }
   if (m_tabletLockToShip) {
     m_tabletLockToShip = false;
-    _m_tabletMapCenterPoint = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x28);
-    DAT_0065e058 = (float)*(double *)(*(int *)(g_gameData + 0xd0) + 0x30);
+    PresentationData::m_tabletMapCenterPoint.x = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x28);
+    DAT_0065e058 = (float)*(double *)(*(int *)((char *)g_gameData + 0xd0) + 0x30);
   }
-  _m_tabletMapCenterPoint = _m_tabletMapCenterPoint + param_1;
+  PresentationData::m_tabletMapCenterPoint.x = PresentationData::m_tabletMapCenterPoint.x + param_1;
   DAT_0065e058 = DAT_0065e058 + param_2;
   return;
 }
@@ -322,136 +322,137 @@ bool PresentationData::isLocalCommand(int param_1)
 }
 
 
-// Ghidra: void __cdecl PresentationData::getShipCommandFunction(int param_1)
-void PresentationData::getShipCommandFunction(int param_1)
+// PDB: ?getShipCommandFunction@PresentationData@@YA?AV?$function@$$A6A_NPAVShip@@NNN@Z@std@@H@Z
+//    = returns std::function<bool(Ship*,double,double,double)> by value (sret in ECX; int in EDX)
+ghidra::lib::function_t * PresentationData::getShipCommandFunction(int param_1)
 
 {
-  undefined4 *in_ECX;
-  undefined4 in_EDX;
+  undefined4 *in_ECX = (undefined4 *)operator_new(0x28);  // [pdb-sret] hidden return storage (MSVC std::function 0x28 bytes)
+  undefined4 in_EDX = (undefined4)param_1;
   
   switch(in_EDX) {
   case 1:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = PresentationInterface::doToggleRoomObject;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)PresentationInterface::doToggleRoomObject;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   default:
     in_ECX[9] = 0;
-    return;
+  return (ghidra::lib::function_t *)in_ECX;
   case 8:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMoveMapLeft;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)doMoveMapLeft;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 9:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMoveMapRight;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)doMoveMapRight;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 10:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMoveMapUp;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)doMoveMapUp;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xb:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMoveMapDown;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)doMoveMapDown;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMapZoomIn;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)doMapZoomIn;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doMapZoomOut;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)doMapZoomOut;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xe:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = doRecenterMapOnShip;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)doRecenterMapOnShip;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0x24:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doToggleMapMode;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doToggleMapMode;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xbd:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doNextTrack;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doNextTrack;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xbe:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doPrevTrack;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doPrevTrack;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xbf:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doPauseTrack;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doPauseTrack;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc0:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doResumeTrack;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doResumeTrack;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc4:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doRoomLeft;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doRoomLeft;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc5:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doRoomRight;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doRoomRight;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 200:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doTimeSlower;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doTimeSlower;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xc9:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doTimeFaster;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doTimeFaster;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xcf:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doSwitchToMenu;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doSwitchToMenu;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd0:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doConnectToServer;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doConnectToServer;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd1:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doDisconnectFromServer;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doDisconnectFromServer;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd2:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doSendChatMessage;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doSendChatMessage;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd3:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doAlterServerSetting;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doAlterServerSetting;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd4:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doSendServerCommand;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doSendServerCommand;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   case 0xd6:
     *in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    in_ECX[1] = ShipInterface::doSendReadyCommand;
-    in_ECX[9] = in_ECX;
-    return;
+    *(code **)(in_ECX + 1) = (code *)ShipInterface::doSendReadyCommand;
+    in_ECX[9] = (undefined4)(in_ECX);
+  return (ghidra::lib::function_t *)in_ECX;
   }
 }

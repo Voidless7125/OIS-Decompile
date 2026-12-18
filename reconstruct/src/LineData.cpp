@@ -8,7 +8,7 @@
 LineData::LineData(uchar * param_1)
 
 {
-  LineData LVar1;
+  uchar LVar1;
   bool bVar2;
   bool bVar3;
   LineData *pLVar4;
@@ -25,7 +25,7 @@ LineData::LineData(uchar * param_1)
   // [seh] ExceptionList = &local_10;
   *(undefined4 *)((char *)this + 0x10) = 0;
   *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *this = (byte)0x0;
+  *(char *)this = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   *(undefined4 *)((char *)this + 0x28) = 0;
   *(undefined4 *)((char *)this + 0x2c) = 0xf;
   ((char *)this)[0x18] = (byte)0x0;
@@ -34,8 +34,8 @@ LineData::LineData(uchar * param_1)
   bVar3 = true;
   iVar5 = 0;
   do {
-    pLVar4 = this + 0x18;
-    LVar1 = *(LineData *)(param_1 + iVar5);
+    pLVar4 = (LineData *)((char *)this + 0x18);
+    LVar1 = (uchar)param_1[iVar5];
     if (LVar1 == (byte)0x0) {
       // [seh] ExceptionList = local_10;
       return;
@@ -68,8 +68,8 @@ LineData::LineData(uchar * param_1)
         if (0xf < *(uint *)((char *)this + 0x14)) {
           pLVar4 = *(LineData **)this;
         }
-        pLVar4[uVar6] = LVar1;
-        pLVar4[uVar6 + 1] = (byte)0x0;
+        ((byte *)pLVar4)[uVar6] = LVar1;
+        ((byte *)(pLVar4))[uVar6 + 1] = 0;
         bVar2 = bVar3;
       }
     }
@@ -87,8 +87,8 @@ LAB_0043e035:
         if (0xf < *(uint *)((char *)this + 0x2c)) {
           pLVar4 = *(LineData **)((char *)this + 0x18);
         }
-        pLVar4[uVar6] = LVar1;
-        pLVar4[uVar6 + 1] = (byte)0x0;
+        ((byte *)pLVar4)[uVar6] = LVar1;
+        ((byte *)(pLVar4))[uVar6 + 1] = 0;
         bVar2 = bVar3;
       }
     }

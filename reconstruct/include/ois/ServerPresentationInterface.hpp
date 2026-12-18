@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class ServerPresentationInterface {
 public:
@@ -16,4 +17,27 @@ public:
     void setScenario(int param_1);
     bool difficultySelected(int param_1);
     void setDifficulty(int param_1);
+
+    // Layout (verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/ServerPresentationInterface.c (17 offsets 0x290..0x2e8
+    // across all 9 methods) and the inlined singleton ctor in
+    // Decompile C/ois.exe/game/Singleton.c:231-258 (operator_new(0x2f0), Layer::Layer,
+    // vftable, zeroed dwords/strings/vector); deleting dtor operator_delete(this, 0x2f0)
+    // at ServerPresentationInterface.c:14.
+    // sizeof(ServerPresentationInterface) == 0x2f0.  Under -m32: ptr 4, std::string 0x18,
+    // std::vector 0x0c.  Base class is cocos2d::Layer (0x290 bytes): Layer::Layer at
+    // Singleton.c:233, vftable at :234, Layer::~Layer at ServerPresentationInterface.c:95;
+    // 0x000..0x290 is one flat pad.  Scan hit +0x10c is Layer's addChild vtable slot.
+    char pad_0x000[0x290];                     // +0x000  cocos2d::Layer base sub-object (0x290 bytes): Layer::Layer at Singleton.c:233, vftable at :234, Layer::~Layer at ServerPresentationInterface.c:95
+    ServerMenu * currentMenu;                  // +0x290  the ServerMenu* currently shown: renderServerMenu looks it up in menus (+0x2e0) by comparing ServerMenu+0x18 with currentMenuId (+0x294), stores it (0 when none) and then walks its items at +0x1c/+0x20  [ServerPresentationInterface.c:963, :988, :1013, :1022-1023]
+    int currentMenuId;                         // +0x294  id of the current menu (compared with ServerMenu+0x18); reset to 0 by setScenario and setDifficulty; ctor 0  [Singleton.c:235; ServerPresentationInterface.c:959, :1107, :1129]
+    int selectedItem;                          // +0x298  highlighted item index inside currentMenu: renderServerMenu prints the '[%c]' marker when the loop index equals it; reset to 0 by setScenario and setDifficulty; ctor 0  [Singleton.c:236; ServerPresentationInterface.c:979, :1106, :1130]
+    std::vector<Sprite *> outlineSprites;      // +0x29c  menu frame/logo nodes (begin +0x29c / end +0x2a0 / cap +0x2a4, stride 4): renderOutlines releases every old entry (vtable +0x138), sets end = begin, then pushes two E_Border.png Scale9Sprites and the Logo_Lores.png sprite (all added as children via Layer vtable +0x10c); dtor frees the block  [Singleton.c:237-239; ServerPresentationInterface.c:75-91, :133-137, :181-268]
+    UIText * infoText;                         // +0x2a8  UIText* showing the server information block ("Server Information:..."): update creates it with UIText::create(0) and adds it as a child when the string changed, otherwise calls setText; update also sets its position/size through vtable slots; ctor 0  [Singleton.c:240; ServerPresentationInterface.c:480-496]
+    std::string infoString;                    // +0x2ac  std::string (buffer +0x2ac, size +0x2bc, cap +0x2c0) cache of the last server-information text: update compares the newly built string against it and reassigns/updates infoText when different; dtor frees the buffer  [Singleton.c:241-244; ServerPresentationInterface.c:47, :59-75, :473-478]
+    UIText * menuText;                         // +0x2c4  UIText* showing the second status/menu string: update creates it with UIText::create(0) and adds it as a child when the string changed, otherwise calls setText; ctor 0  [Singleton.c:246; ServerPresentationInterface.c:515-532]
+    std::string menuString;                    // +0x2c8  std::string (buffer +0x2c8, size +0x2d8, cap +0x2dc) cache of the last second-string text: update compares the newly built string against it and reassigns/updates menuText when different; dtor frees the buffer  [Singleton.c:247-250; ServerPresentationInterface.c:45, :57-58, :508-513]
+    std::vector<ServerMenu *> menus;           // +0x2e0  menu definitions (begin +0x2e0 / end +0x2e4 / cap +0x2e8, stride 4): configureMenus destroys every old ServerMenu (dtor + operator_delete(0x28)) and sets end = begin, then pushes the rebuilt menus; renderServerMenu walks it to find currentMenu; dtor frees the block  [Singleton.c:251-253; ServerPresentationInterface.c:31-43, :614-631, :741-748, :955-957]
+    char pad_0x2ec[4];                         // +0x2ec  tail padding up to sizeof 0x2f0 (no access in this dump)
 };
+static_assert(sizeof(ServerPresentationInterface) == 0x2f0, "sizeof(ServerPresentationInterface)");

@@ -6,8 +6,34 @@
 
 class UI_SelectedObjectSummary {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_SelectedObjectSummary.c
+// (4 definitions, 117 receiver-relative accesses -> 8 distinct own offsets >= 0x428) and the
+// factory Screen_Custom.c:2023-2039 (`operator_new(0x458)`, ScreenElement ctor, vftable, embedded
+// std::string at +0x428..+0x43c with the placeholder text assigned, +0x440 = UIText*, four
+// zeroed Sprite* at +0x444..+0x450) plus the vector deleting dtor UI_SelectedObjectSummary.c:67
+// (`operator_delete(this, 0x458)`).
+//
+// sizeof(UI_SelectedObjectSummary) == 0x458 (1112).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// Base is ScreenElement 0x428 (Screen_Custom.c:2026-2029; dtor UI_SelectedObjectSummary.c:63-65
+// resets ScreenElement::vftable and destroys Widget at +0x290 / Node at +0x000). Flat-header pad
+// 0x000..0x428.  Accesses below 0x428 (vtable slots +0x10c/+0x138/+0x290, dirty byte +0x288,
+// Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
+// Own layout: the rendered summary std::string (+0x428), its label UIText* (+0x440) and four
+// corner Sprite* (+0x444..+0x450), then 4 bytes of tail padding.
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:2026-2029, dtor UI_SelectedObjectSummary.c:63-65
+    std::string summaryText;                   // +0x428  summary text built by specialDataCheckFunction and copied into the label: factory constructs it (capptr +0x43c = 0xf, len +0x438 = 0, first byte +0x428 = 0 at Screen_Custom.c:2030-2032) and assigns the placeholder "`%Object: thing\nStuff: 2^" (:2039); render copies it into the label string (:138); dtor releases the heap buffer when capacity > 0xf and resets to empty (:45-62)
+    UIText * textLabel;                        // +0x440  summary text UIText: zeroed by the factory (Screen_Custom.c:2034); render creates it (UIText::create :141-142), sets it up through vtable +0xa0/+0x48 (:148-153) and parents it to the layer (:156); cleanupRender and the dtor release it through vtable +0x138 (:95-98, :41-44)
+    Sprite * cornerSprite0;                    // +0x444  first corner sprite: zeroed by the factory (Screen_Custom.c:2035); render builds its file name from strUsingArgs (:157-158), loads it (:159-160) and positions it through vtable +0xa0/+0x48 (:166-173); cleanupRender and the dtor release it (:79-82, :25-28)
+    Sprite * cornerSprite1;                    // +0x448  second corner sprite: zeroed by the factory (Screen_Custom.c:2036); render loads it (:178-180) and positions it through vtable +0xa0/+0x48 (:183-190); cleanupRender and the dtor release it (:83-86, :29-32)
+    Sprite * cornerSprite2;                    // +0x44c  third corner sprite: zeroed by the factory (Screen_Custom.c:2037); render loads it (:191-193) and positions it through vtable +0xa0/+0x48 (:197-208); cleanupRender and the dtor release it (:87-90, :33-36)
+    Sprite * cornerSprite3;                    // +0x450  fourth corner sprite (file name "%c_BrokenCorner_BottomRight.png" from g_gameData[0xd4]): zeroed by the factory (Screen_Custom.c:2038); render loads it (:209-211) and positions it through vtable +0xa0/+0x48 (:215-223); cleanupRender and the dtor release it (:91-94, :37-40)
+    char pad_0x454[4];                         // +0x454  tail padding up to sizeof(UI_SelectedObjectSummary) == 0x458 (no access in this dump)
+
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
     static undefined4 vftable;  // data symbol used as UI_SelectedObjectSummary::vftable
 };
+static_assert(sizeof(UI_SelectedObjectSummary) == 0x458, "sizeof(UI_SelectedObjectSummary)");

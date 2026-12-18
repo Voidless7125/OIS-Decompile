@@ -5,9 +5,10 @@
 
 
 // Ghidra: void __thiscall FlagManager::setFlag(FlagManager *this,char *param_2)
-void FlagManager::setFlag(char * param_2)
+void FlagManager::setFlag(std::string hg_pdb_p0, bool hg_pdb_p1)
 
 {
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   bool bVar2;
@@ -41,8 +42,8 @@ void FlagManager::setFlag(char * param_2)
   // [seh] local_8 = 0;
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
   if (bVar1) goto LAB_004a1227;
-  if (*(int *)(g_gameData + 0xcc) != 0) {
-    if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x164) == '\0') {
+  if (*(int *)((char *)g_gameData + 0xcc) != 0) {
+    if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x164) == '\0') {
       if ((in_stack_0000001c != '\x01') ||
          (bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI), bVar1)) {
 LAB_004a10ed:
@@ -74,7 +75,7 @@ LAB_004a114c:
         pcVar6 = param_2;
       }
     }
-    if (*(char *)(*(int *)(g_gameData + 0xcc) + 0x164) == '\0') {
+    if (*(char *)(*(int *)((char *)g_gameData + 0xcc) + 0x164) == '\0') {
       iVar9 = 0;
       do {
         pcVar4 = (char *)&param_2;
@@ -97,13 +98,13 @@ LAB_004a114c:
   bVar1 = (bool)in_stack_0000001c;
   if ((bool)in_stack_0000001c == true) {
     ghidra::str::ctor(abStack_48,(std::string *)&param_2);
-    GameLogic::removeShipOnSettingFlag();
+    GameLogic::removeShipOnSettingFlag(*(std::string *)(abStack_48));
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("PASSENGER_FLAG",0xe,pcVar3,unaff_EDI);
-    if ((bVar2) && (*(PassengerInstance **)(g_gameData + 0x128) != (PassengerInstance *)0x0)) {
-      (*(PassengerInstance **)(g_gameData + 0x128))->leaveAngry();
+    if ((bVar2) && (*(PassengerInstance **)((char *)g_gameData + 0x128) != (PassengerInstance *)0x0)) {
+      (*(PassengerInstance **)((char *)g_gameData + 0x128))->leaveAngry();
     }
   }
-  pbVar5 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0xc),(std::string *)&param_2);
+  pbVar5 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->flagsMapHead,(std::string *)&param_2);
   *pbVar5 = bVar1;
   pcVar6 = param_2;
   uVar7 = in_stack_00000018;
@@ -127,9 +128,10 @@ LAB_004a1227:
 
 
 // Ghidra: bool __thiscall FlagManager::flagSet(FlagManager *this,void *param_2)
-bool FlagManager::flagSet(void * param_2)
+bool FlagManager::flagSet(std::string hg_pdb_p0)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   bool *pbVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -143,12 +145,12 @@ bool FlagManager::flagSet(void * param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0xc),(std::string *)&param_2);
+  pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->flagsMapHead,(std::string *)&param_2);
   if (*pbVar1 == false) {
     uVar4 = 0;
   }
   else {
-    pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0xc),(std::string *)&param_2);
+    pbVar1 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->flagsMapHead,(std::string *)&param_2);
     uVar4 = *pbVar1;
   }
   if (0xf < in_stack_00000018) {
@@ -189,16 +191,16 @@ void FlagManager::reset()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar1 = *(int *)((char *)this + 0xc);
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)this + 0xc),*(ghidra::lib::_Tree_node_t **)(iVar1 + 4));
+  iVar1 = (*(int *)&this->flagsMapHead);
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)&this->flagsMapHead,*(ghidra::lib::_Tree_node_t **)(iVar1 + 4));
   uVar6 = 0;
-  *(int *)(*(int *)((char *)this + 0xc) + 4) = iVar1;
-  **(int **)((char *)this + 0xc) = iVar1;
-  *(int *)(*(int *)((char *)this + 0xc) + 8) = iVar1;
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  puVar5 = *(undefined4 **)this;
-  uVar7 = (*(int *)((char *)this + 4) - (int)puVar5) + 3U >> 2;
-  if (*(undefined4 **)((char *)this + 4) < puVar5) {
+  *(int *)((*(int *)&this->flagsMapHead) + 4) = iVar1;
+  **(int **)&this->flagsMapHead = iVar1;
+  *(int *)((*(int *)&this->flagsMapHead) + 8) = iVar1;
+  this->flagsMapSize = 0;
+  puVar5 = (*(undefined4 **)&this->flagSetsBegin);
+  uVar7 = ((*(int *)&this->flagSetsEnd) - (int)puVar5) + 3U >> 2;
+  if ((*(undefined4 **)&this->flagSetsEnd) < puVar5) {
     uVar7 = 0;
   }
   if (uVar7 != 0) {
@@ -210,8 +212,8 @@ void FlagManager::reset()
       *(undefined1 **)(puVar2 + 0x10) = &DAT_bf800000;
     } while (uVar6 != uVar7);
   }
-  piVar3 = *(int **)(g_gameData + 100);
-  for (piVar8 = *(int **)(g_gameData + 0x60); piVar8 != piVar3; piVar8 = piVar8 + 1) {
+  piVar3 = *(int **)((char *)g_gameData + 100);
+  for (piVar8 = *(int **)((char *)g_gameData + 0x60); piVar8 != piVar3; piVar8 = piVar8 + 1) {
     uVar6 = 0;
     puVar5 = *(undefined4 **)(*piVar8 + 0x3dc);
     puVar4 = *(undefined4 **)(*piVar8 + 0x3e0);
@@ -267,15 +269,15 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
   int iStack_50;
   int iStack_4c;
   int iStack_48;
-  undefined8 local_44;
+  ghidra_u8 local_44;
   char *******local_3c [4];
   int local_2c;
   uint local_28;
   uint local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14._0_1_ = 0xff;
@@ -285,12 +287,12 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
   uVar1 = local_44;
-  puVar3 = &stack0xfffffffc;
-  if (*(char *)((int)param_1 + 1) != '\0') goto LAB_004a1a3e;
-  pbVar2 = *(std::string **)((int)param_1 + 0x4c);
-  pbVar12 = *(std::string **)((int)param_1 + 0x48);
+  puVar3 = (undefined1 *)&stack0xfffffffc;
+  if (*(char *)((int)this + 1) != '\0') goto LAB_004a1a3e;
+  pbVar2 = *(std::string **)((int)this + 0x4c);
+  pbVar12 = *(std::string **)((int)this + 0x48);
   bVar6 = true;
-  puVar3 = &stack0xfffffffc;
+  puVar3 = (undefined1 *)&stack0xfffffffc;
   if (pbVar12 != pbVar2) {
     do {
       // [seh] puStack_20 = puVar3;
@@ -310,7 +312,7 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
           local_14._0_1_ = 1;
           pFVar7 = ghidra::any_singleton();
           local_14 = (uint)local_14._1_3_ << 8;
-          bVar5 = flagSet(pFVar7);
+          bVar5 = flagSet(*(std::string *)(&pcStack_bc));
           if (!bVar5) {
             bVar6 = false;
           }
@@ -337,61 +339,60 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
     } while (pbVar12 != pbVar2);
     if (!bVar6) {
       uVar13 = 0;
-      iVar14 = *(int *)((int)param_1 + 0x3c);
-      if (*(int *)((int)param_1 + 0x40) - iVar14 >> 2 != 0) {
+      iVar14 = *(int *)((int)this + 0x3c);
+      if (*(int *)((int)this + 0x40) - iVar14 >> 2 != 0) {
         do {
-          bVar6 = Requirement::checkReq
-                            (*(Requirement **)(iVar14 + uVar13 * 4),
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+          bVar6 = (*(Requirement **)(iVar14 + uVar13 * 4))->checkReq(
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           uVar1 = local_44;
           puVar3 = puStack_20;
           if (!bVar6) goto LAB_004a1a3e;
           uVar13 = uVar13 + 1;
-          iVar14 = *(int *)((int)param_1 + 0x3c);
-        } while (uVar13 < (uint)(*(int *)((int)param_1 + 0x40) - iVar14 >> 2));
+          iVar14 = *(int *)((int)this + 0x3c);
+        } while (uVar13 < (uint)(*(int *)((int)this + 0x40) - iVar14 >> 2));
       }
       puVar3 = puStack_20;
-      if (*(float *)((int)param_1 + 0x20) < 0.0) {
-        iVar14 = *(int *)((int)param_1 + 0x18);
-        if (((((iVar14 != 0) || (*(int *)((int)param_1 + 0x14) != 0)) ||
-             (*(int *)((int)param_1 + 0x10) != 0)) ||
-            ((*(int *)((int)param_1 + 0xc) != 0 || (*(int *)((int)param_1 + 8) != 0)))) ||
-           (*(float *)((int)param_1 + 4) != 0.0)) {
-          local_54 = *(void **)(g_gameLogic + 0x17c);
-          iStack_50 = *(int *)(g_gameLogic + 0x180);
-          iStack_4c = *(int *)(g_gameLogic + 0x184);
-          iStack_48 = *(int *)(g_gameLogic + 0x188);
-          uVar1 = *(undefined8 *)(g_gameLogic + 0x18c);
+      if (*(float *)((int)this + 0x20) < 0.0) {
+        iVar14 = *(int *)((int)this + 0x18);
+        if (((((iVar14 != 0) || (*(int *)((int)this + 0x14) != 0)) ||
+             (*(int *)((int)this + 0x10) != 0)) ||
+            ((*(int *)((int)this + 0xc) != 0 || (*(int *)((int)this + 8) != 0)))) ||
+           (*(float *)((int)this + 4) != 0.0)) {
+          local_54 = *(void **)((char *)g_gameLogic + 0x17c);
+          iStack_50 = *(int *)((char *)g_gameLogic + 0x180);
+          iStack_4c = *(int *)((char *)g_gameLogic + 0x184);
+          iStack_48 = *(int *)((char *)g_gameLogic + 0x188);
+          uVar1 = *(undefined8 *)((char *)g_gameLogic + 0x18c);
           local_44._4_4_ = (uint)((ulonglong)uVar1 >> 0x20);
           if ((int)local_44._4_4_ < iVar14) goto LAB_004a1a3e;
           bVar6 = (int)local_44._4_4_ <= iVar14;
           local_44 = uVar1;
           if (bVar6) {
             local_44._0_4_ = (int)uVar1;
-            if (((int)local_44 < *(int *)((int)param_1 + 0x14)) ||
-               ((bVar6 = (int)local_44 <= *(int *)((int)param_1 + 0x14), bVar6 &&
-                ((iStack_48 < *(int *)((int)param_1 + 0x10) ||
-                 ((iStack_48 <= *(int *)((int)param_1 + 0x10) &&
-                  ((iStack_4c < *(int *)((int)param_1 + 0xc) ||
-                   ((iStack_4c <= *(int *)((int)param_1 + 0xc) &&
-                    (iStack_50 < *(int *)((int)param_1 + 8))))))))))))) goto LAB_004a1a3e;
+            if (((int)local_44 < *(int *)((int)this + 0x14)) ||
+               ((bVar6 = (int)local_44 <= *(int *)((int)this + 0x14), bVar6 &&
+                ((iStack_48 < *(int *)((int)this + 0x10) ||
+                 ((iStack_48 <= *(int *)((int)this + 0x10) &&
+                  ((iStack_4c < *(int *)((int)this + 0xc) ||
+                   ((iStack_4c <= *(int *)((int)this + 0xc) &&
+                    (iStack_50 < *(int *)((int)this + 8))))))))))))) goto LAB_004a1a3e;
           }
         }
         uVar1 = local_44;
-        if (*(char *)param_1 != '\0') goto LAB_004a1a3e;
-        if (0.0 < *(float *)((int)param_1 + 0x1c)) {
-          *(float *)((int)param_1 + 0x20) = *(float *)((int)param_1 + 0x1c) * 60.0 * 60.0;
+        if (*(char *)this != '\0') goto LAB_004a1a3e;
+        if (0.0 < *(float *)((int)this + 0x1c)) {
+          *(float *)((int)this + 0x20) = *(float *)((int)this + 0x1c) * 60.0 * 60.0;
           pcStack_bc = (char *)0x4a17c0;
           debugPrint("WORLD","Counting down %.2f hours in-game before firing \'%s\'");
-          *(undefined1 *)param_1 = 1;
+          *(undefined1 *)this = 1;
           uVar1 = local_44;
           puVar3 = puStack_20;
           goto LAB_004a1a3e;
         }
-        *(undefined1 **)((int)param_1 + 0x20) = &DAT_bf800000;
-        pbVar2 = *(std::string **)((int)param_1 + 0x4c);
-        for (pbVar12 = *(std::string **)((int)param_1 + 0x48); pbVar12 != pbVar2;
+        *(undefined1 **)((int)this + 0x20) = &DAT_bf800000;
+        pbVar2 = *(std::string **)((int)this + 0x4c);
+        for (pbVar12 = *(std::string **)((int)this + 0x48); pbVar12 != pbVar2;
             pbVar12 = pbVar12 + 0x18) {
           ghidra::str::ctor((std::string *)local_6c,pbVar12);
           local_14 = 3;
@@ -404,7 +405,7 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
             local_14._0_1_ = 4;
             ghidra::str::ctor
                       ((std::string *)&stack0xffffff40,(std::string *)local_3c);
-            setFlag(this);
+            setFlag(*(std::string *)(&stack0xffffff40), true);
             debugPrint("WORLD"," - \'%s\' unset");
             pcStack_bc = "%02d-%02d-%02d %d:%d";
             strUsingArgs((char *)local_84);
@@ -440,7 +441,7 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
           else {
             ghidra::str::ctor
                       ((std::string *)&stack0xffffff40,(std::string *)local_6c);
-            setFlag(this);
+            setFlag(*(std::string *)(&stack0xffffff40), false);
             debugPrint("WORLD"," - \'%s\' set");
             pcStack_bc = "%02d-%02d-%02d %d:%d";
             strUsingArgs((char *)&local_54);
@@ -478,11 +479,11 @@ void FlagManager::runFlagLogic(float param_1, FlagTimeToSet * param_2)
         }
       }
       else {
-        fVar15 = *(float *)((int)param_1 + 0x20) - in_XMM1_Da * 24.0;
-        *(float *)((int)param_1 + 0x20) = fVar15;
+        fVar15 = *(float *)((int)this + 0x20) - in_XMM1_Da * 24.0;
+        *(float *)((int)this + 0x20) = fVar15;
         uVar1 = local_44;
         if (0.0 < fVar15) goto LAB_004a1a3e;
-        *(undefined1 **)((int)param_1 + 0x20) = &DAT_bf800000;
+        *(undefined1 **)((int)this + 0x20) = &DAT_bf800000;
         pcStack_bc = "%02d-%02d-%02d %d:%d";
         strUsingArgs((char *)local_3c);
         local_14 = 2;
@@ -507,25 +508,25 @@ LAB_004a1650:
           operator_delete(pppppppcVar8,pnVar11);
         }
         local_8c = 0;
-        iVar9 = *(int *)((int)param_1 + 0x4c) - *(int *)((int)param_1 + 0x48);
+        iVar9 = *(int *)((int)this + 0x4c) - *(int *)((int)this + 0x48);
         iVar14 = iVar9 >> 0x1f;
         if (iVar9 / 0x18 + iVar14 != iVar14) {
           iVar14 = 0;
           do {
             ghidra::str::ctor
                       ((std::string *)&stack0xffffff40,
-                       (std::string *)(*(int *)((int)param_1 + 0x48) + iVar14));
-            setFlag(this);
+                       (std::string *)(*(int *)((int)this + 0x48) + iVar14));
+            setFlag(*(std::string *)(&stack0xffffff40), true);
             debugPrint("WORLD"," - \'%s\' set");
             local_8c = local_8c + 1;
             iVar14 = iVar14 + 0x18;
           } while (local_8c <
-                   (uint)((*(int *)((int)param_1 + 0x4c) - *(int *)((int)param_1 + 0x48)) / 0x18));
+                   (uint)((*(int *)((int)this + 0x4c) - *(int *)((int)this + 0x48)) / 0x18));
         }
       }
     }
   }
-  *(undefined1 *)((int)param_1 + 1) = 1;
+  *(undefined1 *)((int)this + 1) = 1;
   uVar1 = local_44;
   puVar3 = puStack_20;
 LAB_004a1a3e:
@@ -547,20 +548,20 @@ void FlagManager::runLogic(float param_1)
   FlagTimeToSet *unaff_EDI;
   uint uVar4;
   
-  pfVar3 = *(float **)this;
-  uVar2 = (*(int *)((char *)this + 4) - (int)pfVar3) + 3U >> 2;
+  pfVar3 = (*(float **)&this->flagSetsBegin);
+  uVar2 = ((*(int *)&this->flagSetsEnd) - (int)pfVar3) + 3U >> 2;
   uVar4 = 0;
-  if (*(float **)((char *)this + 4) < pfVar3) {
+  if ((*(float **)&this->flagSetsEnd) < pfVar3) {
     uVar2 = 0;
   }
   if (uVar2 != 0) {
     do {
-      runFlagLogic(this,*pfVar3,unaff_EDI);
+      runFlagLogic(*pfVar3,unaff_EDI);
       pfVar3 = pfVar3 + 1;
       uVar4 = uVar4 + 1;
     } while (uVar4 != uVar2);
   }
-  iVar1 = *(int *)(g_gameData + 0xcc);
+  iVar1 = *(int *)((char *)g_gameData + 0xcc);
   if (iVar1 != 0) {
     pfVar3 = *(float **)(iVar1 + 0x3dc);
     uVar4 = 0;
@@ -570,7 +571,7 @@ void FlagManager::runLogic(float param_1)
     }
     if (uVar2 != 0) {
       do {
-        runFlagLogic(this,*pfVar3,unaff_EDI);
+        runFlagLogic(*pfVar3,unaff_EDI);
         pfVar3 = pfVar3 + 1;
         uVar4 = uVar4 + 1;
       } while (uVar4 != uVar2);
@@ -588,14 +589,16 @@ FlagTimeToSet * FlagManager::addFlagToSet()
   FlagManager *local_8;
   
   local_8 = this;
-  local_8 = operator_new(0x54);
+  local_8 = (FlagManager *)operator_new(0x54);
   local_8 = (FlagManager *)new ((void *)((FlagTimeToSet *)local_8)) FlagTimeToSet();
-  ppAVar1 = *(AnimationFrames ***)((char *)this + 4);
-  if (*(AnimationFrames ***)((char *)this + 8) != ppAVar1) {
+  ppAVar1 = (*(AnimationFrames ***)&this->flagSetsEnd);
+  if ((*(AnimationFrames ***)&this->flagSetsCap) != ppAVar1) {
     *ppAVar1 = (AnimationFrames *)local_8;
-    *(int *)((char *)this + 4) = *(int *)((char *)this + 4) + 4;
+    (*(int *)&this->flagSetsEnd) = (*(int *)&this->flagSetsEnd) + 4;
     return (FlagTimeToSet *)local_8;
   }
-  ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)this,ppAVar1,(AnimationFrames **)&local_8);
+  ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->flagSetsBegin,ppAVar1,(AnimationFrames **)&local_8);
   return (FlagTimeToSet *)local_8;
 }
+
+

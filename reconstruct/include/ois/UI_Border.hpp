@@ -6,6 +6,25 @@
 
 class UI_Border {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_Border.c
+// (2 definitions, 25 receiver-relative accesses -> 1 distinct own offset +0x428) and the factory
+// Screen_Custom.c:393-400 (border element case 0xe: `operator_new(0x430)`, ScreenElement ctor,
+// UI_Border::vftable stored, +0x428 zeroed) plus the scalar deleting dtor UI_Border.c:28
+// (`operator_delete(this, 0x430)`).
+//
+// sizeof(UI_Border) == 0x430 (1072).  32-bit MSVC: pointers 4 bytes.
+// Base is ScreenElement 0x428 (dtor :24-26 resets ScreenElement::vftable and destroys Widget at
+// +0x290 / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots
+// +0x10c/+0x290, dirty byte +0x288, Widget content size +0x2a0/+0x2a4) are inherited ScreenElement
+// fields. Own layout: the Scale9Sprite pointer created by render, then 4 tail padding bytes up to
+// the 0x430 allocation size.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:396-398, dtor UI_Border.c:24-26
+    Scale9Sprite * borderSprite;               // +0x428  border Scale9Sprite: zeroed by the factory (Screen_Custom.c:400); render calls the base render virtual +0x290, creates it with Scale9Sprite::create(strUsingArgs("%c_Border.png", g_gameData[0xd4])) (:60-66), reads its content size through vtable +0xa0, sizes it to the Widget content size (+0x2a0,+0x2a4) through vtable +0xac (:83-88), attaches it via virtual +0x10c (:89) and sets the ScreenElement dirty byte (+0x288) (:90); the scalar deleting dtor releases it through vtable slot +0x138 and zeroes it (:20-23)
+    char pad_0x42c[4];                         // +0x42c  tail padding to the 0x430 allocation size (Screen_Custom.c:393, UI_Border.c:28); never accessed
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void render();
     static undefined4 vftable;  // data symbol used as UI_Border::vftable
 };
+static_assert(sizeof(UI_Border) == 0x430, "sizeof(UI_Border)");

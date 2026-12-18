@@ -6,4 +6,24 @@
 
 class ContractCargoInstance {
 public:
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `ContractCargoInstance::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(ContractCargoInstance * self, uint flags);
+
+    // Member layout recovered from Decompile C/ois.exe/game/ContractCargoInstance.c
+    // (scalar deleting destructor :15-49) plus ContractManager.c:532-565 (inline ctor,
+    // operator_new(0x48)), V8.c:484-516 loader, V12.c:1976-1988 writer, and Contract.c:15-19.
+    // sizeof == 0x48; no base class, no vtable.  Two std::strings (+0x00, +0x30) and six ints
+    // (+0x18..+0x2c).  Member map: the per-member offset comments.
+    std::string goodName;                      // +0x000  std::string (size +0x10, cap +0x14): good short name; assigned from ContractClass+0x40+8 (ContractManager.c:546-554), passed to GameData::getGoodWithShortName and describe strings (Contract.c:139,:444,:608; TradeEngine.c:1501,:4441; NotesManager.c:650; Screen_ContractTerminal.c:1575); freed by dtor (ContractCargoInstance.c:30-48)
+    int cargoAmount;                           // +0x018  int cargo amount: init diceRoll (ContractManager.c:555-556); saved/loaded as 4 bytes (V8.c:498; V12.c:1976); compared with amountHeld/canHold before delivery (TradeEngine.c:8441; NotesManager.c:666; ShipData.c:11663-11668); zeroed on completion (TradeEngine.c:8537; V8/V9 save load)
+    int cargoRequirement;                      // +0x01c  int cargo quantity requirement: init copy of +0x18 (ContractManager.c:557); checked against hold capacity (TradeEngine.c:8009) and held amount (TradeEngine.c:8343); added to hold on contract completion (TradeEngine.c:8532-8534); saved/loaded (V8.c:499; V12.c:1977)
+    int transferLimit;                         // +0x020  int max units moved per delivery: init copy of +0x18 (ContractManager.c:558); used as removal cap in TradeEngine::deliverContract (TradeEngine.c:8427-8433); saved/loaded (V8.c:500; V12.c:1978)
+    int sellPrice;                             // +0x024  int sell price ('sell at' in contract terminal, -1 means market value): from ContractClass+0x40+4 (ContractManager.c:559); tested == -1 (Screen_ContractTerminal.c:1592,:1796); saved/loaded (V8.c:501; V12.c:1979)
+    int buyPrice;                              // +0x028  int buy price ('buy at' in contract terminal, -1 means market value): from ContractClass+0x40+0 (ContractManager.c:560); tested == -1 (Screen_ContractTerminal.c:1581,:1774); saved/loaded (V8.c:502; V12.c:1980)
+    int bonus;                                 // +0x02c  int credit bonus (0/none when <1): computed from ContractClass+0x40+0x20 times economy multiplier (ContractManager.c:561-564); printed 'bonus: none' when <1 (Screen_ContractTerminal.c:1603), appended as reward in TradeEngine (TradeEngine.c:8207) and NotesManager (NotesManager.c:604); saved/loaded (V8.c:503; V12.c:1981)
+    std::string extraName;                     // +0x030  std::string (size +0x40, cap +0x44): second string, SSO-empty in ctor (ContractManager.c:542-544); persisted by save code (V12.c:1986-1987, V8 loader) but never read in any dump; freed by dtor (ContractCargoInstance.c:15-29)
 };
+
+static_assert(sizeof(ContractCargoInstance) == 0x48,
+              "ContractCargoInstance layout - see the comments in this header");

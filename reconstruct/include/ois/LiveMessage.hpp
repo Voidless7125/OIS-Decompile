@@ -6,5 +6,28 @@
 
 class LiveMessage {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/LiveMessage.c
+// (2 definitions, 58 receiver-relative accesses -> 10 distinct own offsets 0x000..0x04c), the
+// scalar deleting dtor `operator_delete(this, (nothrow_t *)0x50)` (:240) and the two allocation
+// sites `operator_new(0x50)` + memset 0x50 in CommsManager.c:66-67 (addLiveMessage) and
+// ShipChatter.c:150-151, which initialise the three strings at +0x04/+0x1c/+0x38 exactly as here.
+//
+// sizeof(LiveMessage) == 0x50 (80).  No base class, no vtable (no virtual function; the scalar
+// deleting dtor is a free function).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// Layout: commsType (ECommsType) +0x000, name std::string +0x004, message std::string +0x01c,
+// quality int +0x034, sourceText std::string +0x038.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    int commsType;                             // +0x000  CommsType (ECommsType::CommsType enum) stored as a dword: written from addLiveMessage's 1st parameter (CommsManager.c:95) or ShipChatter's param_1 (ShipChatter.c:163); used to index the format control-character tables DAT_005d06c0 / DAT_005d06c4 in generateRealMessage [LiveMessage.c:47, :93, :122]
+    std::string name;                          // +0x004  embedded std::string (0x18 bytes: buffer +0x04, size +0x14, cap +0x18): sender/name string; generateRealMessage formats the message header with strUsingArgs("`%c%s: ", controlChar, name) (:43-48) and the dtor frees the heap buffer when cap > 0xf (:221-239); assigned from addLiveMessage's 2nd string parameter (CommsManager.c:88-94) or ShipChatter's param_3 (ShipChatter.c:165-171) [LiveMessage.c:43-46, :221-223, :239]
+    std::string message;                       // +0x01c  embedded std::string (0x18 bytes: buffer +0x1c, size +0x2c, cap +0x30): the generated real message; cleared at the start (:36-42) then built with append: header + name (:54), the full source text when quality == 100 (:76), or per-character random-garbled / clean characters (:100-101, :129-130, :153-154); freed by the dtor (:206-220) [LiveMessage.c:36-42, :54, :206-220]
+    int quality;                               // +0x034  transmission quality percentage 0..100: addLiveMessage stores its 4th int parameter (CommsManager.c:79), ShipChatter stores getCurrentTransmissionQuality() (ShipChatter.c:179-180); 100 appends the source text verbatim (:71), otherwise each character is kept with probability quality/100 or replaced by a random char from randomChars (:85-94) [LiveMessage.c:71, :85; CommsManager.c:79; ShipChatter.c:180]
+    std::string sourceText;                    // +0x038  embedded std::string (0x18 bytes: buffer +0x38, size +0x48, cap +0x4c): raw message text; generateRealMessage appends it verbatim when quality == 100 (:72-76) and reads it character by character through its buffer pointer when quality < 100 (:115-147); assigned from addLiveMessage's 3rd string parameter (CommsManager.c:70, :81-87) or ShipChatter's stack string (ShipChatter.c:154, :172-178); freed by the dtor (:191-205) [LiveMessage.c:72-76, :191-205]
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void generateRealMessage();
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `LiveMessage::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(LiveMessage * self, uint flags);
+
 };
+static_assert(sizeof(LiveMessage) == 0x50, "sizeof(LiveMessage)");

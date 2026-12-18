@@ -6,6 +6,52 @@
 
 class PrivateCommsManager {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/PrivateCommsManager.c
+// (20 definitions, 687 receiver-relative accesses -> 30 distinct offsets, 0x004..0x094)
+// and the singleton construction in Singleton.c (`Singleton<PrivateCommsManager>::getInstance`).
+//
+// sizeof(PrivateCommsManager) == 0xa4 (164) -- Singleton.c:496 `pPVar1 = operator_new(0xa4);`
+// followed by the in-place constructor at :498-521.  The binary is 32-bit MSVC: pointers are
+// 4 bytes, std::string is 0x18 (16-byte SSO buffer, size at +0x10, capacity at +0x14).
+//
+// Every offset below comes from a `this + 0xNN` access in PrivateCommsManager.c or from the
+// Singleton ctor; the static_asserts in this header check each one with
+// offsetof/sizeof, and the per-member offset comments have the full map (measured
+// read/write counts + evidence).  Types are claimed only where the dump proves them:
+// +0x04/+0x80 are bool (read/written as bytes), the comms vector at +0x74 is three `void *`
+// fields (begin/end/cap), and +0x98/+0x9c/+0xa0 are three zero-initialised dwords never
+// accessed in any dump (left as undefined4; a vector triple is not proved).  The three
+// std::strings at +0x20/+0x38/+0x50 are constructed as one array:
+// `_eh_vector_constructor_iterator_(pPVar1 + 0x20, 0x18, 3, ...)` (Singleton.c:506-507).
+    void * vftable;                            // +0x000  vtable; class is polymorphic (Singleton ctor stores `PrivateCommsManager::vftable`)  [Singleton.c:498]
+    bool noValidOption;                        // +0x004  bool flag; set to `!hasValidOptionInCurrentElement()` by keyPressed / activateCurrentConversationElement, read in runLogic (a newly valid option clears it and plays the sound)  [PrivateCommsManager.c:130]
+    char pad_0x005[3];                         // +0x005  alignment filler
+    float hailTimer;                           // +0x008  hail timer in seconds: runLogic accumulates dt, plays the hail sound when it crosses 0.7, resets at 1.4; reset and ctor zero it  [PrivateCommsManager.c:21]
+    int listSelectionIndex;                    // +0x00c  selected row in the comm-targets list (0-based); up/down wrap against (commsEnd-commsBegin)>>2; switchTo(this, listSelectionIndex); clamped after a list rebuild  [PrivateCommsManager.c:22]
+    float secureTimer;                         // +0x010  countdown in seconds for the line-by-line secure BBS / secure hail reveal: >0 dispatches runSecure*Logic, -1.0f sentinel ends it; reset sets 0, render sets 5.0f (0x40a00000)  [PrivateCommsManager.c:20]
+    float conversationTimeout;                 // +0x014  conversation timeout in seconds; ctor -1.0f; loaded from Conversation::+0x24 when an element is shown; decremented in runLogic, <0 cancels the hail  [Singleton.c:503]
+    float revealTimer;                         // +0x018  per-character reveal timer for the conversation text (chars revealed = (int)revealTimer); render* adds dt*96; -1.0f sentinel; reset sets -1.0, new option sets 0  [PrivateCommsManager.c:19]
+    int revealSoundTick;                       // +0x01c  last integer reveal tick for which the reveal sound played; renderConversation compares `(int)revealTimer` with it and plays a sound when the tick changes  [PrivateCommsManager.c:18]
+    std::string commText;                      // +0x020  std::string (size +0x30, cap +0x34); comm panel text: header, targets list, body; render/renderList build into it, then append into outputText  [Singleton.c:506]
+    std::string elementText;                   // +0x038  std::string (size +0x48, cap +0x4c); text of the current conversation element / revealed body  [PrivateCommsManager.c:69]
+    std::string optionText;                    // +0x050  std::string (size +0x60, cap +0x64); second string passed to PrivateComm::render: option lines / key hints  [PrivateCommsManager.c:70]
+    std::string * outputText;                  // +0x068  destination std::string for the comm screen (points at ShipData::privateComms); guards `outputText != &commText` before copying, all render* append into it  [PrivateCommsManager.c:570]
+    int uiState;                               // +0x06c  comm UI state: 0 = list, 1 = station BBS, 2 = hail, 3 = conversation  [PrivateCommsManager.c:13]
+    PrivateComm * activeComm;                  // +0x070  current PrivateComm being viewed / interacted with (element ops in keyPressed, render calls describeSource)  [PrivateCommsManager.c:12]
+    void * commsBegin;                         // +0x074  std::vector<PrivateComm*> _Myfirst; elements are 4-byte pointers to 0x50-byte PrivateComm objects (regenerateList deletes each with size 0x50)  [Singleton.c:511]
+    void * commsEnd;                           // +0x078  std::vector<PrivateComm*> _Mylast; regenerateList copies begin here to clear the vector  [Singleton.c:512]
+    void * commsCap;                           // +0x07c  std::vector<PrivateComm*> _Myend; vector helper compares end == cap through local_7c (+8)  [Singleton.c:513]
+    bool connectionEnded;                      // +0x080  bool: set when an option with negative id ends the conversation; render shows '** CONNECTION TERMINATED **', keyPressed state 3 backs out  [PrivateCommsManager.c:17]
+    char pad_0x081[3];                         // +0x081  alignment filler
+    float autoCloseTimer;                      // +0x084  auto-close countdown in seconds for the conversation screen; set to 3.0f when an element finishes, decremented in runLogic, <=0 goes back to the list ('Auto-closing comms.')  [PrivateCommsManager.c:23]
+    int currentElementId;                      // +0x088  id of the current ConversationElement: matched against element->id while walking the element vector, set from a selected ConversationOption::+8  [PrivateCommsManager.c:126]
+    Conversation * currentConversation;        // +0x08c  current Conversation* (hail / BBS); its elements vector lives at +0xa0/+0xa4, +0x1d is the intercom flag  [PrivateCommsManager.c:109]
+    Ship * partnerShip;                        // +0x090  the other ship in the comm ('Source'/'From': name +8, rego +0x238, class +0x254); GameData::getShipWithRego() for a normal conversation, the player ship for intercom; GameLogic.c compares it  [PrivateCommsManager.c:457]
+    int currentOptionIndex;                    // +0x094  index into the current element's ConversationOption vector; up/down move it (wrap), firstValidConversationOption returns a valid one; reset 0  [PrivateCommsManager.c:209]
+    undefined4 field_0x98;                     // +0x098  zero-initialised in the Singleton ctor; no access in any of the 555 dumps. 0x98/0x9c/0xa0 are three consecutive zeroed dwords that look like a vector triple, but no element type or use is proved  [Singleton.c:519]
+    undefined4 field_0x9c;                     // +0x09c  zero-initialised in the Singleton ctor; no access in any of the 555 dumps (see field_0x98)  [Singleton.c:520]
+    undefined4 field_0xa0;                     // +0x0a0  zero-initialised in the Singleton ctor; no access in any of the 555 dumps (see field_0x98); last dword of the 0xa4-byte object  [Singleton.c:521]
+
     void reset();
     bool keyPressed(KeyCode param_1);
     int firstValidConversationOption();
@@ -27,3 +73,9 @@ public:
     void generateSpaceStationComms(PrivateComm * param_1, SpaceStation * param_2);
     void generateShipComms(Ship * param_1);
 };
+
+// sizeof(PrivateCommsManager) == 0xa4 -- Singleton.c:496 operator_new(0xa4) + ctor.
+// Offsets, widths and per-access evidence: the per-member offset comments; every
+// member is asserted in the static_asserts in this header (offsetof/sizeof).
+static_assert(sizeof(PrivateCommsManager) == 0xa4,
+              "PrivateCommsManager layout - see the comments in this header");

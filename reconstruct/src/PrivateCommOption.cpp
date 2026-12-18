@@ -19,29 +19,29 @@ PrivateCommOption::PrivateCommOption(undefined4 param_1, undefined4 param_2, voi
   undefined4 uStack_30;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b40da;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)this = param_2;
-  *(undefined4 *)((char *)this + 4) = 0;
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0xf;
-  ((char *)this)[8] = (byte)0x0;
+  this->id = param_2;
+  this->value = 0;
+  (*(undefined4 *)((char *)&this->flagName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->flagName + 0x14)) = 0xf;
+  (*(char *)&this->flagName) = (byte)0x0;
   // [seh] local_8 = 2;
   uStack_7 = 0;
-  ghidra::str::ctor((std::string *)((char *)this + 0x20),(std::string *)&param_4);
-  *(undefined4 *)((char *)this + 0x38) = param_1;
-  *(undefined4 *)((char *)this + 100) = 0;
-  *(undefined4 *)((char *)this + 0x78) = 0;
-  *(undefined4 *)((char *)this + 0x7c) = 0xf;
-  ((char *)this)[0x68] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xa4) = 0;
-  _local_8 = CONCAT31(uStack_7,6);
+  ghidra::str::ctor((std::string *)&this->text,(std::string *)&param_4);
+  this->type = param_1;
+  (*(undefined4 *)&this->existFunctionImpl) = 0;
+  (*(undefined4 *)((char *)&this->unusedString + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->unusedString + 0x14)) = 0xf;
+  (*(char *)&this->unusedString) = (byte)0x0;
+  (*(undefined4 *)&this->actionFunctionImpl) = 0;
+  local_8 = CONCAT31(uStack_7,6);
   ghidra::str::ctor(abStack_3c,(std::string *)&stack0x00000024);
-  setExistFunction(this);
+  setExistFunction(*(std::string *)(abStack_3c));
   if (0xf < in_stack_00000020) {
     pnVar2 = (nothrow_t *)(in_stack_00000020 + 1);
     pvVar1 = param_4;
@@ -79,9 +79,10 @@ PrivateCommOption::PrivateCommOption(undefined4 param_1, undefined4 param_2, voi
 
 
 // Ghidra: void __thiscall PrivateCommOption::setActionFunction(PrivateCommOption *this,void *param_2)
-void PrivateCommOption::setActionFunction(void * param_2)
+void PrivateCommOption::setActionFunction(std::string hg_pdb_p0)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -112,10 +113,10 @@ void PrivateCommOption::setActionFunction(void * param_2)
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
   if (!bVar1) {
     ghidra::str::ctor(abStack_6c,(std::string *)&param_2);
-    getShipCommandType();
-    pfVar3 = (ghidra::lib::function_t *)ShipInterface::getShipCommandFunction((ShipCommand)pcVar8);
+    getShipCommandType(*(std::string *)(abStack_6c));
+    pfVar3 = (ghidra::lib::function_t *)ShipInterface::getShipCommandFunction((ShipCommand)(int)pcVar8);
     // [seh] local_8._0_1_ = 1;
-    ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)((char *)this + 0x80),pfVar3);
+    ghidra::lib::function__operator_x3d_x3c_x3e((ghidra::lib::function_t *)&this->actionFunctionStorage[0],pfVar3);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     pvVar4 = param_2;
     uVar6 = in_stack_00000018;
@@ -146,9 +147,10 @@ void PrivateCommOption::setActionFunction(void * param_2)
 
 
 // Ghidra: void __thiscall PrivateCommOption::setExistFunction(PrivateCommOption *this,void *param_2)
-void PrivateCommOption::setExistFunction(void * param_2)
+void PrivateCommOption::setExistFunction(std::string hg_pdb_p0)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -179,10 +181,10 @@ void PrivateCommOption::setExistFunction(void * param_2)
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
   if (!bVar1) {
     ghidra::str::ctor(abStack_6c,(std::string *)&param_2);
-    getShipCheckDataType();
-    pfVar3 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)pcVar8);
+    getShipCheckDataType(*(std::string *)(abStack_6c));
+    pfVar3 = (ghidra::lib::function_t *)ShipData::getCheckFunction((ShipDataCheckType)(int)pcVar8);
     // [seh] local_8._0_1_ = 1;
-    ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)((char *)this + 0x40),pfVar3);
+    ghidra::lib::function__operator_x3d((ghidra::lib::function_t *)&this->existFunctionStorage[0],pfVar3);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
     pvVar4 = param_2;
     uVar6 = in_stack_00000018;
@@ -230,16 +232,15 @@ PrivateCommOption::~PrivateCommOption()
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  pPVar1 = *(PrivateCommOption **)((char *)this + 0xa4);
+  pPVar1 = (*(PrivateCommOption **)&this->actionFunctionImpl);
   if (pPVar1 != (PrivateCommOption *)0x0) {
-    (**(code **)(*(int *)pPVar1 + 0x10))
-              // [cookie] (pPVar1 != this + 0x80,___security_cookie ^ (uint)&stack0xfffffffc);
+    (**(code **)(*(int *)pPVar1 + 0x10))(pPVar1 != (PrivateCommOption *)((char *)&this->actionFunctionStorage[0]));
     *(undefined4 *)((char *)this + 0xa4) = 0;
   }
   // [seh] local_8 = 0xffffffff;
-  uVar2 = *(uint *)((char *)this + 0x7c);
+  uVar2 = (*(uint *)((char *)&this->unusedString + 0x14));
   if (0xf < uVar2) {
-    pvVar3 = *(void **)((char *)this + 0x68);
+    pvVar3 = (*(void **)&this->unusedString);
     pnVar5 = (nothrow_t *)(uVar2 + 1);
     pvVar4 = pvVar3;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -249,18 +250,18 @@ PrivateCommOption::~PrivateCommOption()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x78) = 0;
-  *(undefined4 *)((char *)this + 0x7c) = 0xf;
-  ((char *)this)[0x68] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->unusedString + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->unusedString + 0x14)) = 0xf;
+  (*(char *)&this->unusedString) = (byte)0x0;
   // [seh] local_8 = 1;
-  pPVar1 = *(PrivateCommOption **)((char *)this + 100);
+  pPVar1 = (*(PrivateCommOption **)&this->existFunctionImpl);
   if (pPVar1 != (PrivateCommOption *)0x0) {
-    (**(code **)(*(int *)pPVar1 + 0x10))(pPVar1 != this + 0x40);
-    *(undefined4 *)((char *)this + 100) = 0;
+    (**(code **)(*(int *)pPVar1 + 0x10))(pPVar1 != (PrivateCommOption *)((char *)&this->existFunctionStorage[0]));
+    (*(undefined4 *)&this->existFunctionImpl) = 0;
   }
-  uVar2 = *(uint *)((char *)this + 0x34);
+  uVar2 = (*(uint *)((char *)&this->text + 0x14));
   if (0xf < uVar2) {
-    pvVar3 = *(void **)((char *)this + 0x20);
+    pvVar3 = (*(void **)&this->text);
     pnVar5 = (nothrow_t *)(uVar2 + 1);
     pvVar4 = pvVar3;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -270,12 +271,12 @@ PrivateCommOption::~PrivateCommOption()
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0xf;
-  ((char *)this)[0x20] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x1c);
+  (*(undefined4 *)((char *)&this->text + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->text + 0x14)) = 0xf;
+  (*(char *)&this->text) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->flagName + 0x14));
   if (0xf < uVar2) {
-    pvVar3 = *(void **)((char *)this + 8);
+    pvVar3 = (*(void **)&this->flagName);
     pnVar5 = (nothrow_t *)(uVar2 + 1);
     pvVar4 = pvVar3;
     if ((nothrow_t *)0xfff < pnVar5) {
@@ -289,9 +290,9 @@ LAB_004307e7:
     }
     operator_delete(pvVar4,pnVar5);
   }
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0xf;
-  ((char *)this)[8] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->flagName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->flagName + 0x14)) = 0xf;
+  (*(char *)&this->flagName) = (byte)0x0;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -310,100 +311,100 @@ PrivateCommOption::PrivateCommOption(PrivateCommOption * param_1)
   undefined4 uVar6;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b4adc;
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar5 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)this = *(undefined4 *)param_1;
-  *(undefined4 *)((char *)this + 4) = *(undefined4 *)(param_1 + 4);
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  uVar6 = *(undefined4 *)(param_1 + 0xc);
-  uVar2 = *(undefined4 *)(param_1 + 0x10);
-  uVar3 = *(undefined4 *)(param_1 + 0x14);
-  *(undefined4 *)((char *)this + 8) = *(undefined4 *)(param_1 + 8);
-  *(undefined4 *)((char *)this + 0xc) = uVar6;
-  *(undefined4 *)((char *)this + 0x10) = uVar2;
-  *(undefined4 *)((char *)this + 0x14) = uVar3;
-  *(undefined8 *)((char *)this + 0x18) = *(undefined8 *)(param_1 + 0x18);
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)(param_1 + 0x1c) = 0xf;
-  param_1[8] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  uVar6 = *(undefined4 *)(param_1 + 0x24);
-  uVar2 = *(undefined4 *)(param_1 + 0x28);
-  uVar3 = *(undefined4 *)(param_1 + 0x2c);
-  *(undefined4 *)((char *)this + 0x20) = *(undefined4 *)(param_1 + 0x20);
-  *(undefined4 *)((char *)this + 0x24) = uVar6;
-  *(undefined4 *)((char *)this + 0x28) = uVar2;
-  *(undefined4 *)((char *)this + 0x2c) = uVar3;
-  *(undefined8 *)((char *)this + 0x30) = *(undefined8 *)(param_1 + 0x30);
-  *(undefined4 *)(param_1 + 0x30) = 0;
-  *(undefined4 *)(param_1 + 0x34) = 0xf;
-  param_1[0x20] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x38) = *(undefined4 *)(param_1 + 0x38);
-  *(undefined4 *)((char *)this + 100) = 0;
+  this->id = param_1->id;
+  this->value = param_1->value;
+  (*(undefined4 *)((char *)&this->flagName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->flagName + 0x14)) = 0;
+  uVar6 = (*(undefined4 *)((char *)&param_1->flagName + 0x4));
+  uVar2 = (*(undefined4 *)((char *)&param_1->flagName + 0x8));
+  uVar3 = (*(undefined4 *)((char *)&param_1->flagName + 0xc));
+  (*(undefined4 *)&this->flagName) = (*(undefined4 *)&param_1->flagName);
+  (*(undefined4 *)((char *)&this->flagName + 0x4)) = uVar6;
+  (*(undefined4 *)((char *)&this->flagName + 0x8)) = uVar2;
+  (*(undefined4 *)((char *)&this->flagName + 0xc)) = uVar3;
+  (*(undefined8 *)((char *)&this->flagName + 0x10)) = (*(undefined8 *)((char *)&param_1->flagName + 0x10));
+  (*(undefined4 *)((char *)&param_1->flagName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&param_1->flagName + 0x14)) = 0xf;
+  ((byte *)(param_1))[8] = 0;
+  (*(undefined4 *)((char *)&this->text + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->text + 0x14)) = 0;
+  uVar6 = (*(undefined4 *)((char *)&param_1->text + 0x4));
+  uVar2 = (*(undefined4 *)((char *)&param_1->text + 0x8));
+  uVar3 = (*(undefined4 *)((char *)&param_1->text + 0xc));
+  (*(undefined4 *)&this->text) = (*(undefined4 *)&param_1->text);
+  (*(undefined4 *)((char *)&this->text + 0x4)) = uVar6;
+  (*(undefined4 *)((char *)&this->text + 0x8)) = uVar2;
+  (*(undefined4 *)((char *)&this->text + 0xc)) = uVar3;
+  (*(undefined8 *)((char *)&this->text + 0x10)) = (*(undefined8 *)((char *)&param_1->text + 0x10));
+  (*(undefined4 *)((char *)&param_1->text + 0x10)) = 0;
+  (*(undefined4 *)((char *)&param_1->text + 0x14)) = 0xf;
+  ((byte *)(param_1))[0x20] = 0;
+  this->type = param_1->type;
+  (*(undefined4 *)&this->existFunctionImpl) = 0;
   uStack_7 = 0;
   uVar4 = uStack_7;
   // [seh] local_8 = 2;
   uStack_7 = 0;
-  pPVar1 = *(PrivateCommOption **)(param_1 + 100);
+  pPVar1 = (*(PrivateCommOption **)&param_1->existFunctionImpl);
   if (pPVar1 != (PrivateCommOption *)0x0) {
-    if (pPVar1 == param_1 + 0x40) {
-      uVar6 = (**(code **)(*(int *)pPVar1 + 4))(this + 0x40,uVar5);
-      *(undefined4 *)((char *)this + 100) = uVar6;
+    if (pPVar1 == (PrivateCommOption *)((char *)&param_1->existFunctionStorage[0])) {
+      uVar6 = (**(code **)(*(int *)pPVar1 + 4))((PrivateCommOption *)((char *)&this->existFunctionStorage[0]),uVar5);
+      (*(undefined4 *)&this->existFunctionImpl) = uVar6;
       // [seh] local_8 = 3;
-      pPVar1 = *(PrivateCommOption **)(param_1 + 100);
+      pPVar1 = (*(PrivateCommOption **)&param_1->existFunctionImpl);
       uVar4 = uStack_7;
       if (pPVar1 != (PrivateCommOption *)0x0) {
-        (**(code **)(*(int *)pPVar1 + 0x10))(pPVar1 != param_1 + 0x40);
-        *(undefined4 *)(param_1 + 100) = 0;
+        (**(code **)(*(int *)pPVar1 + 0x10))(pPVar1 != (PrivateCommOption *)((char *)&param_1->existFunctionStorage[0]));
+        (*(undefined4 *)&param_1->existFunctionImpl) = 0;
         uVar4 = uStack_7;
       }
     }
     else {
-      *(PrivateCommOption **)((char *)this + 100) = pPVar1;
-      *(undefined4 *)(param_1 + 100) = 0;
+      (*(PrivateCommOption **)&this->existFunctionImpl) = pPVar1;
+      (*(undefined4 *)&param_1->existFunctionImpl) = 0;
       uVar4 = uStack_7;
     }
   }
   uStack_7 = uVar4;
-  *(undefined4 *)((char *)this + 0x78) = 0;
-  *(undefined4 *)((char *)this + 0x7c) = 0;
-  uVar6 = *(undefined4 *)(param_1 + 0x6c);
-  uVar2 = *(undefined4 *)(param_1 + 0x70);
-  uVar3 = *(undefined4 *)(param_1 + 0x74);
-  *(undefined4 *)((char *)this + 0x68) = *(undefined4 *)(param_1 + 0x68);
-  *(undefined4 *)((char *)this + 0x6c) = uVar6;
-  *(undefined4 *)((char *)this + 0x70) = uVar2;
-  *(undefined4 *)((char *)this + 0x74) = uVar3;
-  *(undefined8 *)((char *)this + 0x78) = *(undefined8 *)(param_1 + 0x78);
-  *(undefined4 *)(param_1 + 0x78) = 0;
-  *(undefined4 *)(param_1 + 0x7c) = 0xf;
-  param_1[0x68] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xa4) = 0;
+  (*(undefined4 *)((char *)&this->unusedString + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->unusedString + 0x14)) = 0;
+  uVar6 = (*(undefined4 *)((char *)&param_1->unusedString + 0x4));
+  uVar2 = (*(undefined4 *)((char *)&param_1->unusedString + 0x8));
+  uVar3 = (*(undefined4 *)((char *)&param_1->unusedString + 0xc));
+  (*(undefined4 *)&this->unusedString) = (*(undefined4 *)&param_1->unusedString);
+  (*(undefined4 *)((char *)&this->unusedString + 0x4)) = uVar6;
+  (*(undefined4 *)((char *)&this->unusedString + 0x8)) = uVar2;
+  (*(undefined4 *)((char *)&this->unusedString + 0xc)) = uVar3;
+  (*(undefined8 *)((char *)&this->unusedString + 0x10)) = (*(undefined8 *)((char *)&param_1->unusedString + 0x10));
+  (*(undefined4 *)((char *)&param_1->unusedString + 0x10)) = 0;
+  (*(undefined4 *)((char *)&param_1->unusedString + 0x14)) = 0xf;
+  ((byte *)(param_1))[0x68] = 0;
+  (*(undefined4 *)&this->actionFunctionImpl) = 0;
   // [seh] local_8 = 6;
-  pPVar1 = *(PrivateCommOption **)(param_1 + 0xa4);
+  pPVar1 = (*(PrivateCommOption **)&param_1->actionFunctionImpl);
   if (pPVar1 != (PrivateCommOption *)0x0) {
-    if (pPVar1 == param_1 + 0x80) {
-      uVar6 = (**(code **)(*(int *)pPVar1 + 4))((char *)this + 0x80);
-      *(undefined4 *)((char *)this + 0xa4) = uVar6;
-      _local_8 = CONCAT31(uStack_7,7);
-      pPVar1 = *(PrivateCommOption **)(param_1 + 0xa4);
+    if (pPVar1 == (PrivateCommOption *)((char *)&param_1->actionFunctionStorage[0])) {
+      uVar6 = (**(code **)(*(int *)pPVar1 + 4))((char *)&this->actionFunctionStorage[0]);
+      (*(undefined4 *)&this->actionFunctionImpl) = uVar6;
+      local_8 = CONCAT31(uStack_7,7);
+      pPVar1 = (*(PrivateCommOption **)&param_1->actionFunctionImpl);
       if (pPVar1 == (PrivateCommOption *)0x0) {
         // [seh] ExceptionList = local_10;
         return;
       }
-      (**(code **)(*(int *)pPVar1 + 0x10))(pPVar1 != param_1 + 0x80);
+      (**(code **)(*(int *)pPVar1 + 0x10))(pPVar1 != (PrivateCommOption *)((char *)&param_1->actionFunctionStorage[0]));
     }
     else {
-      *(PrivateCommOption **)((char *)this + 0xa4) = pPVar1;
+      (*(PrivateCommOption **)&this->actionFunctionImpl) = pPVar1;
     }
-    *(undefined4 *)(param_1 + 0xa4) = 0;
+    (*(undefined4 *)&param_1->actionFunctionImpl) = 0;
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -411,7 +412,7 @@ PrivateCommOption::PrivateCommOption(PrivateCommOption * param_1)
 
 
 // Ghidra: PrivateCommOption * __thiscall PrivateCommOption::PrivateCommOption(PrivateCommOption *this,PrivateCommOption *param_1)
-PrivateCommOption::PrivateCommOption(PrivateCommOption * param_1)
+PrivateCommOption::PrivateCommOption(PrivateCommOption && param_1)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -426,27 +427,27 @@ PrivateCommOption::PrivateCommOption(PrivateCommOption * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)this = *(undefined4 *)param_1;
-  *(undefined4 *)((char *)this + 4) = *(undefined4 *)(param_1 + 4);
-  ghidra::str::ctor((std::string *)((char *)this + 8),(std::string *)(param_1 + 8));
+  this->id = param_1.id;
+  this->value = param_1.value;
+  ghidra::str::ctor((std::string *)&this->flagName,(std::string *)&param_1.flagName);
   // [seh] local_8 = 0;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x20),(std::string *)(param_1 + 0x20));
-  *(undefined4 *)((char *)this + 0x38) = *(undefined4 *)(param_1 + 0x38);
-  *(undefined4 *)((char *)this + 100) = 0;
+            ((std::string *)&this->text,(std::string *)&param_1.text);
+  this->type = param_1.type;
+  (*(undefined4 *)&this->existFunctionImpl) = 0;
   // [seh] local_8._0_1_ = 2;
-  if (*(undefined4 **)(param_1 + 100) != (undefined4 *)0x0) {
-    uVar2 = (**(code **)**(undefined4 **)(param_1 + 100))(this + 0x40,uVar1);
-    *(undefined4 *)((char *)this + 100) = uVar2;
+  if ((*(undefined4 **)&param_1.existFunctionImpl) != (undefined4 *)0x0) {
+    uVar2 = (**(code **)*(*(undefined4 **)&param_1.existFunctionImpl))((PrivateCommOption *)((char *)&this->existFunctionStorage[0]),uVar1);
+    (*(undefined4 *)&this->existFunctionImpl) = uVar2;
   }
   // [seh] local_8._0_1_ = 3;
   ghidra::str::ctor
-            ((std::string *)((char *)this + 0x68),(std::string *)(param_1 + 0x68));
-  *(undefined4 *)((char *)this + 0xa4) = 0;
+            ((std::string *)&this->unusedString,(std::string *)&param_1.unusedString);
+  (*(undefined4 *)&this->actionFunctionImpl) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,5);
-  if (*(undefined4 **)(param_1 + 0xa4) != (undefined4 *)0x0) {
-    uVar2 = (**(code **)**(undefined4 **)(param_1 + 0xa4))((char *)this + 0x80);
-    *(undefined4 *)((char *)this + 0xa4) = uVar2;
+  if ((*(undefined4 **)&param_1.actionFunctionImpl) != (undefined4 *)0x0) {
+    uVar2 = (**(code **)*(*(undefined4 **)&param_1.actionFunctionImpl))((char *)&this->actionFunctionStorage[0]);
+    (*(undefined4 *)&this->actionFunctionImpl) = uVar2;
   }
   // [seh] ExceptionList = local_10;
   return;

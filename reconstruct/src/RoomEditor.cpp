@@ -30,7 +30,7 @@ void RoomEditor::describeCurrentState()
   float local_7c;
   int local_78;
   PresentationInterface *local_74;
-  undefined8 local_70;
+  ghidra_u8 local_70;
   float local_68;
   undefined4 local_64;
   RoomEditor *local_60;
@@ -56,24 +56,24 @@ void RoomEditor::describeCurrentState()
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_60 = this;
-  if (*(int **)((char *)this + 0x284) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x284) + 0x138))();
-    *(undefined4 *)((char *)this + 0x284) = 0;
+  if ((*(int **)&this->objectLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->objectLabel) + 0x138))();
+    (*(undefined4 *)&this->objectLabel) = 0;
   }
-  if (*(int **)((char *)this + 0x288) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x288) + 0x138))();
-    *(undefined4 *)((char *)this + 0x288) = 0;
+  if ((*(int **)&this->cameraLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->cameraLabel) + 0x138))();
+    (*(undefined4 *)&this->cameraLabel) = 0;
   }
-  if (((char *)this)[0x278] != (byte)0x0) {
+  if (this->roomEditorActive != (byte)0x0) {
     pPVar2 = ghidra::any_singleton();
     (**(code **)(*(int *)pPVar2 + 0x7c))();
     // [seh] local_8 = 0;
-    cocos2d::Vec3::Vec3((Vec3 *)&local_84,(float)local_70 / OSInterface::renderScale,
+    new ((Vec3 *)&local_84) cocos2d::Vec3((float)local_70 / OSInterface::renderScale,
                         local_70._4_4_ / OSInterface::renderScale,
                         local_68 / OSInterface::renderScale);
     local_70 = local_84;
     local_68 = local_7c;
-    cocos2d::Vec3::~Vec3((Vec3 *)&local_84);
+    ((Vec3 *)&local_84)->~Vec3();
     local_34 = 0;
     local_30 = 0xf;
     local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
@@ -107,10 +107,10 @@ void RoomEditor::describeCurrentState()
                           (int)((ulonglong)(double)*(float *)(local_78 + 0xc) >> 0x20));
     // [seh] local_8._0_1_ = 6;
     pLVar9 = cocos2d::Label::createWithSystemFont
-                       (pbVar8,(std::string *)local_44,18.0,(Size *)ZERO_exref,0,0);
+                       (*pbVar8,*(std::string *)local_44,18.0,*(Size *)PTR_ZERO_005cf4bc,cocos2d::TextHAlignment::LEFT,cocos2d::TextVAlignment::TOP);
     pRVar1 = local_60;
     // [seh] local_8._0_1_ = 5;
-    *(Label **)(local_60 + 0x288) = pLVar9;
+    local_60->cameraLabel = pLVar9;
     if (0xf < local_18) {
       pnVar12 = (nothrow_t *)(local_18 + 1);
       pvVar11 = local_2c[0];
@@ -127,10 +127,10 @@ void RoomEditor::describeCurrentState()
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-    cocos2d::Quaternion::~Quaternion(local_88);
-    cocos2d::Quaternion::~Quaternion(local_98);
-    cocos2d::Quaternion::~Quaternion(local_a8);
-    cocos2d::Quaternion::~Quaternion(local_54);
+    (local_88)->~Quaternion();
+    (local_98)->~Quaternion();
+    (local_a8)->~Quaternion();
+    (local_54)->~Quaternion();
     // [seh] local_8._0_1_ = 0;
     if (0xf < local_30) {
       pnVar12 = (nothrow_t *)(local_30 + 1);
@@ -148,22 +148,22 @@ void RoomEditor::describeCurrentState()
     local_64 = 0;
     local_60 = (RoomEditor *)0x0;
     // [seh] local_8._0_1_ = 7;
-    (**(code **)(**(int **)(pRVar1 + 0x288) + 0xa0))(&local_64);
+    (**(code **)(*(*(int **)&pRVar1->cameraLabel) + 0xa0))(&local_64);
     // [seh] local_8._0_1_ = 0;
-    (**(code **)(**(int **)(pRVar1 + 0x288) + 0x48))(0x41200000,0x42200000);
-    (**(code **)(*(int *)pRVar1 + 0x10c))(*(int *)(pRVar1 + 0x288));
-    if (*(int *)(pRVar1 + 0x280) != 0) {
+    (**(code **)(*(*(int **)&pRVar1->cameraLabel) + 0x48))(0x41200000,0x42200000);
+    (**(code **)(*(int *)pRVar1 + 0x10c))((*(int *)&pRVar1->cameraLabel));
+    if ((*(int *)&pRVar1->selectedObject) != 0) {
       local_34 = 0;
       local_30 = 0xf;
       local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
       ghidra::str::assign((std::string *)local_44,"Arial",5);
       // [seh] local_8._0_1_ = 8;
-      puVar10 = (undefined4 *)(*(RoomObject **)(pRVar1 + 0x280))->describe();
+      puVar10 = (undefined4 *)(pRVar1->selectedObject)->describe();
       // [seh] local_8._0_1_ = 9;
       if (0xf < (uint)puVar10[5]) {
         puVar10 = (undefined4 *)*puVar10;
       }
-      iVar5 = *(int *)(pRVar1 + 0x280);
+      iVar5 = (*(int *)&pRVar1->selectedObject);
       pbVar8 = (std::string *)
                strUsingArgs((char *)local_2c,
                             "%s at %f, %f, %f, (rot %f, %f, %f )(quat %f, %f, %f, %f)",puVar10,
@@ -186,9 +186,9 @@ void RoomEditor::describeCurrentState()
                             (double)*(float *)(iVar5 + 0x310),(double)*(float *)(iVar5 + 0x310));
       // [seh] local_8._0_1_ = 10;
       pLVar9 = cocos2d::Label::createWithSystemFont
-                         (pbVar8,(std::string *)local_44,18.0,(Size *)ZERO_exref,0,0);
+                         (*pbVar8,*(std::string *)local_44,18.0,*(Size *)PTR_ZERO_005cf4bc,cocos2d::TextHAlignment::LEFT,cocos2d::TextVAlignment::TOP);
       // [seh] local_8._0_1_ = 9;
-      *(Label **)(pRVar1 + 0x284) = pLVar9;
+      pRVar1->objectLabel = pLVar9;
       if (0xf < local_18) {
         pnVar12 = (nothrow_t *)(local_18 + 1);
         pvVar11 = local_2c[0];
@@ -236,18 +236,18 @@ void RoomEditor::describeCurrentState()
         }
         operator_delete(pvVar11,pnVar12);
       }
-      debugPrint("DETAIL","Outer angle: %f",(double)*(float *)(*(int *)(pRVar1 + 0x280) + 0x3b4));
+      debugPrint("DETAIL","Outer angle: %f",(double)*(float *)((*(int *)&pRVar1->selectedObject) + 0x3b4));
       local_64 = 0;
       local_60 = (RoomEditor *)0x0;
       // [seh] local_8._0_1_ = 0xb;
       puVar10 = &local_64;
-      (**(code **)(**(int **)(pRVar1 + 0x284) + 0xa0))();
+      (**(code **)(*(*(int **)&pRVar1->objectLabel) + 0xa0))();
       // [seh] local_8._0_1_ = 0;
       uVar14 = CONCAT44(puVar10,0x42dc0000);
       uVar13 = 0x41200000;
-      (**(code **)(**(int **)(pRVar1 + 0x284) + 0x48))();
-      (**(code **)(*(int *)pRVar1 + 0x10c))(*(int *)(pRVar1 + 0x284),uVar13,uVar14);
-      (*(RoomObject **)(pRVar1 + 0x280))->describe();
+      (**(code **)(*(*(int **)&pRVar1->objectLabel) + 0x48))();
+      (**(code **)(*(int *)pRVar1 + 0x10c))((*(int *)&pRVar1->objectLabel),uVar13,uVar14);
+      (pRVar1->selectedObject)->describe();
       // [seh] local_8._0_1_ = 0xc;
       debugPrint("DETAIL","selected %s");
       if (0xf < local_18) {
@@ -264,7 +264,7 @@ void RoomEditor::describeCurrentState()
         operator_delete(pvVar11,pnVar12);
       }
     }
-    cocos2d::Vec3::~Vec3((Vec3 *)&local_70);
+    ((Vec3 *)&local_70)->~Vec3();
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -282,20 +282,20 @@ void RoomEditor::setLightObjectsVisible(bool param_1)
   
   uVar3 = 0;
   pPVar2 = ghidra::any_singleton();
-  if (*(int *)(*(int *)(pPVar2 + 0x2d4) + 0x94) - *(int *)(*(int *)(pPVar2 + 0x2d4) + 0x90) >> 2 !=
+  if (*(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x94) - *(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x90) >> 2 !=
       0) {
     do {
       pPVar2 = ghidra::any_singleton();
-      iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(pPVar2 + 0x2d4) + 0x90) + uVar3 * 4) + 0x3c);
+      iVar1 = *(int *)(*(int *)(*(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x90) + uVar3 * 4) + 0x3c);
       if (((iVar1 == 3) || (iVar1 == 1)) || (iVar1 == 2)) {
         pPVar2 = ghidra::any_singleton();
-        (**(code **)(**(int **)(*(int *)(*(int *)(*(int *)(pPVar2 + 0x2d4) + 0x90) + uVar3 * 4) +
+        (**(code **)(**(int **)(*(int *)(*(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x90) + uVar3 * 4) +
                                1000) + 0xb4))(0);
       }
       uVar3 = uVar3 + 1;
       pPVar2 = ghidra::any_singleton();
-    } while (uVar3 < (uint)(*(int *)(*(int *)(pPVar2 + 0x2d4) + 0x94) -
-                            *(int *)(*(int *)(pPVar2 + 0x2d4) + 0x90) >> 2));
+    } while (uVar3 < (uint)(*(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x94) -
+                            *(int *)(*(int *)((char *)pPVar2 + 0x2d4) + 0x90) >> 2));
   }
   return;
 }

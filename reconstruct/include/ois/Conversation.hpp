@@ -3,10 +3,34 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <vector>
 
 class Conversation {
 public:
     Conversation(undefined4 param_1, void * param_3);
     ConversationElement * getElement(int param_1);
     ~Conversation();
+    Conversation() {}
+
+    // Layout: recovered from Decompile C/ois.exe/game/Conversation.c
+    // (constructed with operator_new(0xac) in DataLoader::createConversation).
+    int id;                                       // +0x00  conversation id
+    std::string partner;                          // +0x04  currentConversationPartner (0x18)
+    undefined1 hail;                              // +0x1c  "hail" flag
+    undefined1 intercom;                          // +0x1d  "intercom" flag
+    undefined1 forceStart;                        // +0x1e  "forcestart"; set by the ctor, tested by hasConversationToForce
+    undefined1 field_0x1f;                        // +0x1f  cleared when "hideinvalidoptionsbydefault" == "false"
+    float range;                                  // +0x20  "range"
+    float timeout;                                // +0x24  "timeout", default -1.0f
+    undefined1 field_0x28;                        // +0x28  zeroed by the ctor
+    undefined1 _pad_0x29[3];                      // +0x29
+    std::string timeoutFlag;                      // +0x2c  "timeoutflag" (0x18)
+    std::string beckonAnimation;                  // +0x44  "beckonanimation" (0x18)
+    std::string mouthState;                       // +0x5c  "mouthstate", default "neutral" (0x18)
+    std::string eyeState;                         // +0x74  "eyestate", default "neutral" (0x18)
+    GameCharacter *character;                     // +0x8c  GameData::getCharacter()
+    undefined1 requirementsOptional;              // +0x90  "requirementsareoptional"
+    undefined1 _pad_0x91[3];                      // +0x91
+    std::vector<Requirement *> requirements;      // +0x94  "req" entries (0xc)
+    std::vector<ConversationElement *> elements;  // +0xa0  getElement() scans this (0xc)
 };

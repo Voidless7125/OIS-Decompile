@@ -14,18 +14,18 @@ Room * Structure::getRoom(int param_1)
   uint uVar3;
   
   uVar2 = 0;
-  uVar3 = *(int *)((char *)this_ + 0x1c) - *(int *)((char *)this_ + 0x18) >> 2;
+  uVar3 = (*(int *)&this_->roomsEnd) - (*(int *)&this_->roomsBegin) >> 2;
   if (uVar3 != 0) {
     do {
-      pRVar1 = *(Room **)(*(int *)((char *)this_ + 0x18) + uVar2 * 4);
-      if (*(int *)(pRVar1 + 0x1c) == param_1) {
+      pRVar1 = *(Room **)((*(int *)&this_->roomsBegin) + uVar2 * 4);
+      if (*(int *)((char *)pRVar1 + 0x1c) == param_1) {
         return pRVar1;
       }
       uVar2 = uVar2 + 1;
     } while (uVar2 < uVar3);
   }
-  if (0xf < *(uint *)((char *)this_ + 0x14)) {
-    this_ = *(Structure **)this_;
+  if (0xf < (*(uint *)((char *)&this_->name + 0x14))) {
+    this_ = (*(Structure * *)&this_->name);
   }
   debugPrint("ERROR","Unknown room %d in structure %s",param_1,this_);
   return (Room *)0x0;

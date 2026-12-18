@@ -6,7 +6,21 @@
 
 class CargoHold {
 public:
-    void describePod(int param_1, bool param_2);
+    // Layout: recovered from Decompile C/ois.exe/game/CargoHold.c and the
+    // inlined constructor in Ship::Ship (Ship.c:217-237, operator_new(0x50),
+    // stored at Ship+0x1f8).  sizeof(CargoHold) == 0x50 (also
+    // CargoHold.c:29 operator_delete(this, 0x50)).
+    undefined4 field_0x0;                      // +0x000  zeroed by the inlined ctor; never touched in CargoHold.c [Ship.c:218]
+    int maxComponents;                         // +0x004  component capacity, initialised to 24; addComponent refuses when count >= this [Ship.c:219]
+    int podLimit;                              // +0x008  pod limit from configureSlots' second argument; bounds checks in removeFromHold/getPodSellCost/addPod/podExists [CargoHold.c:182]
+    void * pods[14];                           // +0x00c  14 pod pointers (0xe entries); configureSlots allocates one 0xc-byte pod per slot; totalUnitsFree/describeCargo walk them [CargoHold.c:183]
+    void * componentsBegin;                    // +0x044  std::vector<ShipComponent*> begin; addComponent/hasComponent/removeComponent [CargoHold.c:13]
+    void * componentsEnd;                      // +0x048  std::vector<ShipComponent*> end (+0x44 vector); advanced by 4 [CargoHold.c:27]
+    void * componentsCap;                      // +0x04c  std::vector<ShipComponent*> capacity [CargoHold.c:15]
+
+    // PDB: ?describePod@CargoHold@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H_N@Z
+    //    = std::string __thiscall CargoHold::describePod(int, bool)  (by-value sret return)
+    std::string describePod(int param_1, bool param_2);
     void configureSlots(int param_1, int param_2);
     int totalUnitsFree();
     std::string * describeCargo(bool param_1);
@@ -26,4 +40,11 @@ public:
     void addComponent(ShipComponent * param_1);
     bool hasComponent(int param_1);
     void removeComponent(ShipComponent * param_1);
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `CargoHold::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(CargoHold * self, uint flags);
+
 };
+
+static_assert(sizeof(CargoHold) == 0x50,
+              "CargoHold layout - see the comments in this header");

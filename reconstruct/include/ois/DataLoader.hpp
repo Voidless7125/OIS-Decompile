@@ -6,9 +6,9 @@
 
 class DataLoader {
 public:
-    static bool loadNewsArticle(undefined4 * param_1);
-    static bool loadInfoArticle(void * param_1);
-    static void loadChatter(void * param_1);
+   static bool loadNewsArticle(std::string param_1);
+   static bool loadInfoArticle(std::string param_1);
+    static void loadChatter(std::vector<ShipChatter_Element *> * param_1, std::string param_2);
     static void loadAllChatter();
     static void createSector();
     static void createGameState();
@@ -19,7 +19,7 @@ public:
     static void createAsteroidField();
     static void createMoon();
     static void createPassengerQuirk();
-    static void createPassenger(void * param_1);
+   static void createPassenger(std::string param_1);
     static void createPassengers();
     static void createJunk();
     static void createJumpPoint();
@@ -27,23 +27,23 @@ public:
     static void createZone();
     static void createNavpoint();
     static void createStar();
-    static void addBootElement(void * param_1);
-    static void addModuleConfiguration(void * param_1);
+    static void addBootElement(ShipModuleClass * param_1, std::string param_2);
+    static void addModuleConfiguration(ShipModuleClass * param_1, std::string param_2);
     static void createModule();
     static void createHazard();
     static void createGood();
     static void createTradeLocation();
-    static void addDockingElement(void * param_1);
-    static void addHullDamageChanceElement(std::string * param_1, int param_2);
-    static void addHullStrengthElement(std::string * param_1, int param_2);
+    static void addDockingElement(int param_1, ShipClass * param_2, std::string param_3, bool param_4, bool param_5);
+    static void addHullDamageChanceElement(ShipClass * param_1, std::vector<std::string> param_2);
+    static void addHullStrengthElement(ShipClass * param_1, std::vector<std::string> param_2);
     static void createShipClass();
-    static void addComponentInterfaceSlot(void * param_1);
-    static void addComponentInterfaceLine(void * param_1);
+    static void addComponentInterfaceSlot(ComponentInterface * param_1, std::string param_2);
+    static void addComponentInterfaceLine(ComponentInterface * param_1, std::string param_2);
     static void createComponentInterface();
     static void createComponentClass();
-    static void addCharacterOverlay(void * param_1);
-    static void addCharacterComponent(void * param_1);
-    static void addCharacterAddition(void * param_1);
+    static void addCharacterOverlay(RoomCharacterClass * param_1, std::string param_2);
+    static void addCharacterComponent(RoomCharacterClass * param_1, std::string param_2);
+    static void addCharacterAddition(RoomCharacterClass * param_1, std::string param_2);
     static void createTrack();
     static void createAds();
     static void createEmotes();
@@ -59,14 +59,14 @@ public:
     static void createSpaceStation();
     static void createJumpgate();
     static void configureLocations(LocationManager * param_1);
-    static void configureWidgetExistValues(std::string * param_1);
-    static void configureTextDataForWidget(void * param_1);
-    static void createWidget(void * param_1);
-    static void checkAndCreateWidget(void * param_1);
+    static void configureWidgetExistValues(Widget * param_1, std::string param_2);
+    static void configureTextDataForWidget(Widget * param_1, std::string param_2);
+    static void createWidget(ScreenLayout * param_1, std::string param_2, std::string param_3);
+    static void checkAndCreateWidget(ScreenLayout * param_1, std::string param_2);
     static void createScreen();
     static void createScenario();
     static void createNavMarker();
-    static void addShipDestination(void ** param_1);
+    static void addShipDestination(ShipInstance * param_1, std::string param_2);
     static void createShip();
     static void createCharacterAnimationSet();
     static void createStats();
@@ -83,3 +83,35 @@ public:
     static void createRoomObject();
     static void parseGeneric(uchar * param_1);
 };
+
+// ---------------------------------------------------------------------------
+// Layout (verified 2026-12-17): DataLoader has NO instance data members.
+//
+// The Ghidra export (Decompile C/ois.exe/game/DataLoader.c, 47,030 lines, 76
+// function definitions) is a static-only helper class: every function is
+// `__cdecl DataLoader::...` with no receiver parameter in DataLoader.h, and all
+// 76 mangled names in ois.pdb are `@@SA` (static public).  There is no
+// constructor, no destructor, no vtable, no `operator_new` whose result is
+// constructed as a DataLoader, and no `(DataLoader *)` cast or `DataLoader *`
+// receiver local in any of the 555 dump files.
+// A `this + 0xNN` offset scan of the class -> "0 accesses, 0 distinct offsets".
+//
+// The offsets present in DataLoader.c belong to the other classes whose typed
+// locals Ghidra printed as `this` / `this_NN` here (basic_string<>, _Tree<>,
+// vector<>, map<>, AnimationFrames, ShipClass, Scenario, Sector, Widget, Room,
+// ...) and to `param_1`, the function's first argument (std::string,
+// vector<ShipChatter_Element *>*, LocationManager *, uchar *).
+// See the per-member offset comments for the full scan table.
+//
+// Three *static data* symbols live in static storage and are NOT part of the
+// instance layout (declared as namespace-scope externs in ois_globals.hpp, so
+// the short Ghidra names used in DataLoader.cpp keep resolving to them):
+//   DataLoader::data            std::map<std::string,std::string>             [globals.c:439]
+//   DataLoader::currentScenario std::string                                  [globals.c:524]
+//   DataLoader::multiData       std::map<std::string,std::vector<std::string>> [globals.c:525]
+// (other dumps spell them `&DataLoader::data` / `&DataLoader::multiData` /
+// `&DataLoader::currentScenario`, e.g. unnamed/00474000.c:52, std/Tree.c:3493).
+//
+// Stateless empty class -> sizeof(DataLoader) == 1.
+static_assert(sizeof(DataLoader) == 1,
+              "DataLoader is stateless - see the comments in this header");

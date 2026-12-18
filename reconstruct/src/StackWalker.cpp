@@ -3,6 +3,18 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// Local declaration pending shared free_functions.hpp:
+// Win32 API called from Decompile C StackWalker.c:538.
+BOOL ReadProcessMemory(HANDLE hProcess, LPCVOID lpBaseAddress, void *lpBuffer, SIZE_T nSize, SIZE_T *lpNumberOfBytesRead);
+
+// Local workarounds pending the shared placeholder-enum fix:
+// CallstackEntryType is still a 1-byte struct in ois_fwd.hpp and CallstackEntry models char data
+// (OnCallstackEntry copies/prints 0x400-byte name buffers through it).
+static int cet_val(const CallstackEntryType &v) { return *(const unsigned char *)&v; }
+static bool ce_zero(const CallstackEntry &c) {
+  return __builtin_memcmp(&c, &CallstackEntry(), sizeof(CallstackEntry)) == 0;
+}
+
 
 // Ghidra: void __thiscall StackWalker::~StackWalker(StackWalker *this)
 StackWalker::~StackWalker()
@@ -21,11 +33,11 @@ StackWalker::~StackWalker()
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  if (*(void **)((char *)this + 0x14) != (void *)0x0) {
-    free(*(void **)((char *)this + 0x14));
+  if ((*(void **)&this->symSearchPath) != (void *)0x0) {
+    free((*(void **)&this->symSearchPath));
   }
-  puVar1 = *(undefined4 **)((char *)this + 4);
-  *(undefined4 *)((char *)this + 0x14) = 0;
+  puVar1 = (*(undefined4 **)&this->internal);
+  (*(undefined4 *)&this->symSearchPath) = 0;
   if (puVar1 != (undefined4 *)0x0) {
     // [seh] local_8 = 0;
     if ((code *)puVar1[4] != (code *)0x0) {
@@ -42,7 +54,7 @@ StackWalker::~StackWalker()
     puVar1[3] = 0;
     operator_delete(puVar1,(nothrow_t *)&DAT_00000044);
   }
-  *(undefined4 *)((char *)this + 4) = 0;
+  (*(undefined4 *)&this->internal) = 0;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -85,27 +97,27 @@ int StackWalker::LoadModules()
   
   // [cookie] local_c = ___security_cookie ^ (uint)auStack_664;
   local_650 = this;
-  if (*(int *)((char *)this + 4) == 0) {
+  if ((*(int *)&this->internal) == 0) {
 LAB_00595e5d:
     SetLastError(0x45a);
     // [cookie] iVar2 = __security_check_cookie(local_c ^ (uint)auStack_664);
     return iVar2;
   }
-  if (*(int *)((char *)this + 0x10) != 0) {
+  if (this->modulesLoaded != 0) {
     // [cookie] iVar2 = __security_check_cookie(local_c ^ (uint)auStack_664);
     return iVar2;
   }
   _Dst = (char *)0x0;
-  if (((byte)((char *)this)[0x18] & 0x10) != 0) {
-    _Dst = malloc(0x1000);
+  if (((byte)this->options & 0x10) != 0) {
+    _Dst = (char *)malloc(0x1000);
     if (_Dst == (char *)0x0) {
       SetLastError(8);
       // [cookie] iVar2 = __security_check_cookie(local_c ^ (uint)auStack_664);
       return iVar2;
     }
     *_Dst = '\0';
-    if (*(char **)((char *)this + 0x14) != (char *)0x0) {
-      strcat_s(_Dst,0x1000,*(char **)((char *)this + 0x14));
+    if (this->symSearchPath != (char *)0x0) {
+      strcat_s(_Dst,0x1000,this->symSearchPath);
       strcat_s(_Dst,0x1000,";");
     }
     strcat_s(_Dst,0x1000,".;");
@@ -165,7 +177,7 @@ LAB_00595e5d:
       strcat_s(_Dst,0x1000,local_410);
       strcat_s(_Dst,0x1000,";");
     }
-    if (((byte)((char *)this)[0x18] & 0x20) != 0) {
+    if (((byte)this->options & 0x20) != 0) {
       DVar3 = GetEnvironmentVariableA("SYSTEMDRIVE",local_410,0x400);
       if (DVar3 == 0) {
         pcVar5 = "SRV*c:\\websymbols*http://msdl.microsoft.com/download/symbols;";
@@ -180,25 +192,25 @@ LAB_00595e5d:
       strcat_s(_Dst,0x1000,pcVar5);
     }
   }
-  iVar2 = (*(StackWalkerInternal **)((char *)this + 4))->Init(_Dst);
+  iVar2 = (this->internal)->Init(_Dst);
   if (_Dst != (char *)0x0) {
     free(_Dst);
   }
   if (iVar2 == 0) {
-    (**(code **)(*(int *)this + 0x10))("Error while initializing dbghelp.dll");
+    (**(code **)((*(int *)&this->vtablePtr) + 0x10))("Error while initializing dbghelp.dll");
     goto LAB_00595e5d;
   }
-  local_644 = *(undefined4 *)((char *)this + 0xc);
+  local_644 = this->processId;
   uVar9 = 0;
-  local_64c = *(void **)((char *)this + 8);
-  local_648 = *(StackWalkerInternal **)((char *)this + 4);
+  local_64c = this->processHandle;
+  local_648 = this->internal;
   local_640[0] = L"kernel32.dll";
   local_640[1] = L"tlhelp32.dll";
   local_660 = (code *)0x0;
   local_65c = (code *)0x0;
   local_658 = (code *)0x0;
   local_640[2] = (wchar_t *)0x224;
-  pcVar6 = GetProcAddress_exref;
+  pcVar6 = (code *)PTR_GetProcAddress_005cf084;
   do {
     hLibModule = LoadLibraryW(local_640[uVar9]);
     local_654 = hLibModule;
@@ -210,7 +222,7 @@ LAB_00595e5d:
       break;
       FreeLibrary(hLibModule);
       local_654 = (HMODULE)0x0;
-      pcVar6 = GetProcAddress_exref;
+      pcVar6 = (code *)PTR_GetProcAddress_005cf084;
     }
     uVar9 = uVar9 + 1;
     hLibModule = local_654;
@@ -234,10 +246,9 @@ LAB_00595f58:
     if (iVar2 != 0) {
       pcVar7 = (code *)0x0;
       do {
-        StackWalkerInternal::LoadModule
-                  (local_648,local_64c,acStack_518,acStack_618,
+        (local_648)->LoadModule(local_64c,acStack_518,acStack_618,
                    CONCAT44(uStack_620,iStack_624 >> 0x1f),unaff_EDI);
-        pcVar7 = pcVar7 + 1;
+        pcVar7 = (code *)((char *)pcVar7 + 1);
         iVar2 = (*pcVar6)();
         pSVar8 = local_650;
         hLibModule = local_654;
@@ -248,7 +259,7 @@ LAB_00595f58:
     FreeLibrary(hLibModule);
     if ((int)local_660 < 1) goto LAB_00595f58;
   }
-  *(undefined4 *)(pSVar8 + 0x10) = 1;
+  pSVar8->modulesLoaded = 1;
 LAB_00595f70:
   // [cookie] iVar2 = __security_check_cookie(local_c ^ (uint)auStack_664);
   return iVar2;
@@ -264,12 +275,12 @@ int StackWalker::myReadProcMem(void * param_1, __uint64 param_2, void * param_3,
   LPCVOID in_stack_00000008;
   SIZE_T local_8;
   
-  if (DAT_0065e380 == (code *)0x0) {
-    BVar1 = ReadProcessMemory(param_1,in_stack_00000008,param_2._4_4_,(SIZE_T)param_3,&local_8);
+  if ((code *)DAT_0065e380 == (code *)0x0) {
+    BVar1 = ReadProcessMemory(param_1,in_stack_00000008,(void *)(undefined4)(param_2 >> 32),(SIZE_T)param_3,&local_8);
     *(SIZE_T *)param_4 = local_8;
     return BVar1;
   }
-  iVar2 = (*DAT_0065e380)(param_1);
+  iVar2 = (*(code *)DAT_0065e380)(param_1);
   return iVar2;
 }
 
@@ -288,45 +299,45 @@ void StackWalker::OnCallstackEntry(CallstackEntryType param_1, CallstackEntry * 
   uint local_8;
   
   // [cookie] local_8 = ___security_cookie ^ (uint)&stack0xfffffffc;
-  if ((param_1 != 2) && (*(int *)param_2 != 0 || *(int *)(param_2 + 4) != 0)) {
+  if ((cet_val(param_1) != 2) && (*(int *)param_2 != 0 || *(int *)(param_2 + 4) != 0)) {
     _Dst = param_2 + 8;
-    if (param_2[8] == (CallstackEntry)0x0) {
+    if (ce_zero(param_2[8])) {
       strcpy_s((char *)_Dst,0x400,"(function-name not available)");
     }
     pCVar1 = param_2 + 0x408;
-    if (param_2[0x408] != (CallstackEntry)0x0) {
+    if (!ce_zero(param_2[0x408])) {
       pCVar3 = pCVar1;
       do {
         CVar2 = *pCVar3;
         pCVar3 = pCVar3 + 1;
-      } while (CVar2 != (CallstackEntry)0x0);
+      } while (!ce_zero(CVar2));
       if ((uint)((int)pCVar3 - (int)(param_2 + 0x409)) < 0x400) {
         strcpy_s((char *)_Dst,0x400,(char *)pCVar1);
       }
       else {
         strncpy_s((char *)_Dst,0x400,(char *)pCVar1,0x400);
-        param_2[0x407] = (CallstackEntry)0x0;
+        param_2[0x407] = CallstackEntry();
       }
     }
     pCVar1 = param_2 + 0x808;
-    if (param_2[0x808] != (CallstackEntry)0x0) {
+    if (!ce_zero(param_2[0x808])) {
       pCVar3 = pCVar1;
       do {
         CVar2 = *pCVar3;
         pCVar3 = pCVar3 + 1;
-      } while (CVar2 != (CallstackEntry)0x0);
+      } while (!ce_zero(CVar2));
       if ((uint)((int)pCVar3 - (int)(param_2 + 0x809)) < 0x400) {
         strcpy_s((char *)_Dst,0x400,(char *)pCVar1);
       }
       else {
         strncpy_s((char *)_Dst,0x400,(char *)pCVar1,0x400);
-        param_2[0x407] = (CallstackEntry)0x0;
+        param_2[0x407] = CallstackEntry();
       }
     }
     pCVar1 = param_2 + 0xc18;
-    if (param_2[0xc18] == (CallstackEntry)0x0) {
+    if (ce_zero(param_2[0xc18])) {
       strcpy_s((char *)pCVar1,0x400,"(filename not available)");
-      if (param_2[0x1020] == (CallstackEntry)0x0) {
+      if (ce_zero(param_2[0x1020])) {
         strcpy_s((char *)(param_2 + 0x1020),0x400,"(module-name not available)");
       }
       _snprintf_s<1024>((char *)local_408,0x400,"%p (%s): %s: %s\n",*(void **)param_2,
@@ -336,9 +347,9 @@ void StackWalker::OnCallstackEntry(CallstackEntryType param_1, CallstackEntry * 
       _snprintf_s<1024>((char *)local_408,0x400,"%s (%d): %s\n",(char *)pCVar1,
                         *(int *)(param_2 + 0xc14),(char *)_Dst);
     }
-    local_408[0] = local_408;
+    local_408[0] = (undefined4 **)(void *)local_408;
     local_9 = 0;
-    (**(code **)(*(int *)this + 0x14))();
+    (**(code **)((*(int *)&this->vtablePtr) + 0x14))();
   }
   // [cookie] __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
   return;
@@ -360,7 +371,7 @@ void StackWalker::OnDbgHelpErr(char * param_1, ulong param_2, __uint64 param_3)
                     (void *)param_3);
   pcStack_400 = local_408;
   uStack_404 = 0x596b68;
-  (**(code **)(*(int *)this + 0x14))();
+  (**(code **)((*(int *)&this->vtablePtr) + 0x14))();
   pcStack_400 = (char *)0x596b73;
   // [cookie] __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
   return;
@@ -387,7 +398,7 @@ void StackWalker::OnSymInit(char * param_1, ulong param_2, char * param_3)
   _snprintf_s<1024>(local_408,0x400,
                     "SymInit: Symbol-SearchPath: \'%s\', symOptions: %d, UserName: \'%s\'\n",param_1
                     ,param_2,param_3);
-  (**(code **)(*(int *)this + 0x14))();
+  (**(code **)((*(int *)&this->vtablePtr) + 0x14))();
   memset(&stack0xfffffb60,0,0x98);
   BVar1 = GetVersionExA((LPOSVERSIONINFOA)&stack0xfffffb5c);
   if (BVar1 != 0) {
@@ -395,7 +406,7 @@ void StackWalker::OnSymInit(char * param_1, ulong param_2, char * param_3)
                       (uint)local_40c,(uint)local_40a,local_490,(uint)local_40c,(uint)local_40a);
     pcStack_474 = local_408;
     builtin_memcpy(aCStack_478,"IlY",4);
-    (**(code **)(*(int *)this + 0x14))();
+    (**(code **)((*(int *)&this->vtablePtr) + 0x14))();
   }
   // [cookie] __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
   return;

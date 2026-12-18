@@ -4,8 +4,9 @@
 #include "ois/ghidra_lib_stubs.hpp"
 
 
-// Ghidra: Node * __thiscall UIRectangle::UIRectangle(UIRectangle *this,int param_1,int param_2)
-UIRectangle::UIRectangle(int param_1, int param_2)
+// PDB: ??0UIRectangle@@QAE@HHUColor3B@cocos2d@@@Z = UIRectangle(int, int, cocos2d::Color3B)
+// Disasm 0x564281-0x564293: the 3rd Color3B arg is passed to setColour (previously dropped -> Color3B()).
+UIRectangle::UIRectangle(int param_1, int param_2, Color3B param_3)
 
 {
   UIRectangle *this_00;
@@ -27,47 +28,47 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   local_18 = this;
-  cocos2d::Node::Node((Node *)this);
+  new ((Node *)this) cocos2d::Node();
   // [seh] local_8 = 0;
   // [vtable] *(undefined ***)this = vftable;
-  cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0x288));
-  pSVar1 = (Size *)cocos2d::Size::Size((Size *)&local_20,(float)param_1,(float)param_2);
-  cocos2d::Node::setContentSize((Node *)this,pSVar1);
+  new ((Color3B *)&this->colour) cocos2d::Color3B();
+  pSVar1 = (Size *)new ((Size *)&local_20) cocos2d::Size((float)param_1,(float)param_2);
+  ((Node *)this)->setContentSize(*pSVar1);
   local_48 = (float)((uint)local_48 & 0xffffff00);
   ghidra::str::assign((std::string *)&local_48,"white.png",9);
-  pSVar2 = loadSprite();
-  *(Sprite **)((char *)this + 0x278) = pSVar2;
+  pSVar2 = loadSprite(*(std::string *)(&local_48));
+  this->borderSprite1 = pSVar2;
   local_20 = 0;
   local_1c = 0;
   // [seh] local_8._0_1_ = 1;
   (**(code **)(*(int *)pSVar2 + 0xa0))();
   // [seh] local_8._0_1_ = 0;
-  (**(code **)(**(int **)((char *)this + 0x278) + 0x48))();
-  (**(code **)(**(int **)((char *)this + 0x278) + 0x2c))();
+  (**(code **)(*(*(int **)&this->borderSprite1) + 0x48))();
+  (**(code **)(*(*(int **)&this->borderSprite1) + 0x2c))();
   local_48 = 7.921053e-39;
-  cocos2d::Node::addChild((Node *)this,*(Node **)((char *)this + 0x278));
+  ((Node *)this)->addChild((*(Node **)&this->borderSprite1));
   local_48 = 0.0;
   uStack_58 = uStack_58 & 0xffffff00;
   ghidra::str::assign((std::string *)&uStack_58,"white.png",9);
-  pSVar2 = loadSprite();
+  pSVar2 = loadSprite(*(std::string *)(&uStack_58));
   local_20 = 0;
   local_1c = 0;
-  *(Sprite **)(local_18 + 0x27c) = pSVar2;
+  local_18->borderSprite2 = pSVar2;
   // [seh] local_8._0_1_ = 2;
   local_48 = 7.921169e-39;
   (**(code **)(*(int *)pSVar2 + 0xa0))();
   // [seh] local_8._0_1_ = 0;
   local_48 = (float)(param_2 + -1);
-  (**(code **)(**(int **)(local_18 + 0x27c) + 0x48))();
+  (**(code **)(*(*(int **)&local_18->borderSprite2) + 0x48))();
   this_00 = local_18;
-  (**(code **)(**(int **)(local_18 + 0x27c) + 0x24))();
+  (**(code **)(*(*(int **)&local_18->borderSprite2) + 0x24))();
   uStack_58 = 0x564151;
-  cocos2d::Node::addChild((Node *)this_00,*(Node **)(this_00 + 0x27c));
+  ((Node *)this_00)->addChild((*(Node **)&this_00->borderSprite2));
   uStack_58 = 0;
   uStack_68 = uStack_68 & 0xffffff00;
   ghidra::str::assign((std::string *)&uStack_68,"white.png",9);
-  pSVar2 = loadSprite();
-  *(Sprite **)(this_00 + 0x280) = pSVar2;
+  pSVar2 = loadSprite(*(std::string *)(&uStack_68));
+  this_00->borderSprite3 = pSVar2;
   local_20 = 0;
   local_1c = 0;
   // [seh] local_8._0_1_ = 3;
@@ -75,15 +76,15 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   (**(code **)(*(int *)pSVar2 + 0xa0))();
   // [seh] local_8._0_1_ = 0;
   uStack_58 = 0;
-  (**(code **)(**(int **)(this_00 + 0x280) + 0x48))();
-  (**(code **)(**(int **)(this_00 + 0x280) + 0x2c))();
+  (**(code **)(*(*(int **)&this_00->borderSprite3) + 0x48))();
+  (**(code **)(*(*(int **)&this_00->borderSprite3) + 0x2c))();
   uStack_68 = 0x5641ed;
-  cocos2d::Node::addChild((Node *)this_00,*(Node **)(this_00 + 0x280));
+  ((Node *)this_00)->addChild((*(Node **)&this_00->borderSprite3));
   uStack_68 = 0;
   uStack_78 = uStack_78 & 0xffffff00;
   ghidra::str::assign((std::string *)&uStack_78,"white.png",9);
-  pSVar2 = loadSprite();
-  *(Sprite **)(this_00 + 0x284) = pSVar2;
+  pSVar2 = loadSprite(*(std::string *)(&uStack_78));
+  this_00->borderSprite4 = pSVar2;
   local_20 = 0;
   local_1c = 0;
   // [seh] local_8._0_1_ = 4;
@@ -91,12 +92,12 @@ UIRectangle::UIRectangle(int param_1, int param_2)
   (**(code **)(*(int *)pSVar2 + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   uStack_68 = 0;
-  (**(code **)(**(int **)(this_00 + 0x284) + 0x48))();
-  (**(code **)(**(int **)(this_00 + 0x284) + 0x24))();
+  (**(code **)(*(*(int **)&this_00->borderSprite4) + 0x48))();
+  (**(code **)(*(*(int **)&this_00->borderSprite4) + 0x24))();
   uStack_78 = 0x564281;
-  cocos2d::Node::addChild((Node *)this_00,*(Node **)(this_00 + 0x284));
+  ((Node *)this_00)->addChild((*(Node **)&this_00->borderSprite4));
   uStack_78 = 0x564298;
-  setColour(this_00);
+  setColour(param_3);
   // [seh] ExceptionList = local_10;
   return (Node *)this_00;
 }
@@ -106,43 +107,44 @@ UIRectangle::UIRectangle(int param_1, int param_2)
 void UIRectangle::cleanupAll()
 
 {
-  if (*(int **)((char *)this + 0x278) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x278) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x278) = 0;
+  if ((*(int **)&this->borderSprite1) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->borderSprite1) + 0x138))(1);
+    (*(undefined4 *)&this->borderSprite1) = 0;
   }
-  if (*(int **)((char *)this + 0x27c) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x27c) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x27c) = 0;
+  if ((*(int **)&this->borderSprite2) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->borderSprite2) + 0x138))(1);
+    (*(undefined4 *)&this->borderSprite2) = 0;
   }
-  if (*(int **)((char *)this + 0x280) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x280) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x280) = 0;
+  if ((*(int **)&this->borderSprite3) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->borderSprite3) + 0x138))(1);
+    (*(undefined4 *)&this->borderSprite3) = 0;
   }
-  if (*(int **)((char *)this + 0x284) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x284) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x284) = 0;
+  if ((*(int **)&this->borderSprite4) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->borderSprite4) + 0x138))(1);
+    (*(undefined4 *)&this->borderSprite4) = 0;
   }
   return;
 }
 
 
 // Ghidra: void __thiscall UIRectangle::setColour(UIRectangle *this,undefined4 param_2)
-void UIRectangle::setColour(undefined4 param_2)
+void UIRectangle::setColour(Color3B hg_pdb_p0)
 
 {
+  undefined4 & param_2 = *(undefined4 *)&hg_pdb_p0;
   UIRectangle *pUVar1;
   int iVar2;
   
   iVar2 = 4;
-  pUVar1 = this + 0x278;
+  pUVar1 = (UIRectangle *)((char *)&this->borderSprite1);
   do {
     if (*(int **)pUVar1 != (int *)0x0) {
       (**(code **)(**(int **)pUVar1 + 0x25c))(&param_2);
     }
-    pUVar1 = pUVar1 + 4;
+    pUVar1 = (UIRectangle *)((char *)pUVar1 + 4);
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);
-  *(undefined2 *)((char *)this + 0x288) = (undefined2)param_2;
-  ((char *)this)[0x28a] = param_2._2_1_;
+  (*(undefined2 *)&this->colour) = (undefined2)param_2;
+  (*(byte *)((char *)&this->colour + 0x2)) = ((byte *)&param_2)[2];  // [retyped] Ghidra's param_2._2_1_ pseudo-field = 3rd byte of the 4-byte Color3B argument
   return;
 }

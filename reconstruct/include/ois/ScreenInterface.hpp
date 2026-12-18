@@ -6,18 +6,112 @@
 
 class ScreenInterface {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/ScreenInterface.c
+// (14 definitions, 1083 receiver-relative accesses -> 81 distinct offsets 0x004..0x19c), the ctor
+// ScreenInterface.c:36-119 (vftable :36, every field initialised through +0x19c, plus +0x60/+0x64/+0x68/
+// +0x6c from params :133-141) and the dtor :354-566 (frees the strings, autoreleases the Sprite/UIText/
+// Scale9Sprite/Node/Texture pointers, destroys the TopBar :690-695 in cleanupScreen, _Tidy's the cursor
+// vector :513 and frees the element vector :424-436).
+//
+// sizeof(ScreenInterface) == 0x1a0 -- RoomObject.c:2205 / :2216 operator_new(0x1a0) before
+// ScreenInterface::ScreenInterface (:2208 / :2219).  32-bit MSVC: pointers 4, float 4, std::string 0x18,
+// Color3B 3.  No base class: the ctor's first store (:36) writes the vftable at +0x000.
+//
+// Layout: eight embedded std::string objects (+0x04 emergencyText, +0x30 screenName, +0x74
+// dragOverlayName, +0xa0 cursorOverrideName, +0xb8 cursorDefaultName, +0xd0 cursorCurrentName,
+// +0xfc tooltipText, +0x130 consoleText), the screen/tooltip/emergency/mouse Sprite, Scale9Sprite,
+// UIText, Node, Sprite3D and RenderTexture pointers, the Screen_Renderer / TopBar / ScreenLayout /
+// ShipModule / RoomObject pointers, mouse/drag state floats, and three std::vector triples
+// (CursorRegion 0x94, ScreenElement* 0x190).  Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    char pad_0x000[4];                         // +0x000  vtable pointer (ctor :36 stores vftable); screen objects are called through it
+    std::string emergencyText;                 // +0x004  embedded std::string (0x18 bytes: buffer +0x04, size +0x14, cap +0x18): ctor clears it (:37-39); update assigns it from the ship console vector's current string (:1709-1711), clears it when that vector is empty (:1668-1675) and builds its UIText label from it (:1712-1716); dtor frees the heap buffer when cap (+0x18) > 0xf (:544-562)
+    Scale9Sprite * emergencyBorderSprite;      // +0x01c  emergency border Scale9Sprite: ctor zeroes it (:40); update creates it with Scale9Sprite::create("EmergencyBorder.png") (:1727-1731), retains it and sets its texture params/size/position (:1745-1760); autoreleased/zeroed when the emergency text clears (:1683-1686, :1701-1704) and in the dtor (:377-381)
+    Scale9Sprite * emergencyBorderDimSprite;   // +0x020  dim emergency border Scale9Sprite: ctor zeroes it (:41); update creates it with Scale9Sprite::create("EmergencyBorder_Dim.png") (:1764-1768), retains it and sizes/positions it (:1782-1798); autoreleased/zeroed when the emergency text clears (:1687-1690, :1705-1708) and in the dtor (:382-386)
+    UIText * emergencyLabel;                   // +0x024  emergency message UIText: ctor zeroes it (:42); update creates it with UIText::create from emergencyText (:1712-1716), retains it, sets its scale/position (:1717-1723); released through vtable +0x138 and zeroed when the emergency clears (:1676-1681, :1697-1700) and in the dtor (:387-391)
+    UIText * timeCompressionLabel;             // +0x028  time-compression label UIText: ctor zeroes it (:43); update creates it with UIText::create from strUsingArgs (:1598-1601), retains it and positions/scales it (:1602-1607, :1647-1659); released through vtable +0x138 and zeroed when gameLogic+0x124 changes to -1 (:1589-1592) and in the dtor (:392-396)
+    Scale9Sprite * timeCompressionSprite;      // +0x02c  time-compression background Scale9Sprite: ctor zeroes it (:44); update creates it with Scale9Sprite::create("TimeCompression.png") (:1611-1615), retains it, sets its color/scale/position (:1629-1646); autoreleased/zeroed when gameLogic+0x124 is -1 (:1584-1586, :1593-1596) and in the dtor (:397-401)
+    std::string screenName;                    // +0x030  embedded std::string (0x18 bytes: buffer +0x30, size +0x40, cap +0x44): ctor clears it (:45-47); ctor assigns the screen title when it creates the renderer ("SysTerm" :165, "Trade" :199, "Mechanic" :224, "RTComms" :241, "Weapons" :267, "Contracts" :287) or copies ScreenLayout +0x30 for custom screens (:305-310); dtor frees the heap buffer (:528-543)
+    float flashTimer;                          // +0x048  warning flash countdown: ctor zeroes it (:48); update decrements it by the frame delta, reloads 0.1f (0x3dcccccd :1953) when the flashing sprite is re-created and 0.2f (0x3e4ccccd :2022) on the hull-breach blink
+    int flashStep;                             // +0x04c  flash sprite index 0..2: ctor zeroes it (:49); update increments it and wraps > 2 back to 0 each time flashTimer expires (:1926-1930)
+    undefined1 blinkToggle;                    // +0x050  hull-breach message blink toggle: ctor clears it (:50); update flips it whenever flashTimer expires in the hull-breach state (:2023) and picks the bold/plain "** EMERGENCY: HULL BREACH **" text from it (:2027-2032)
+    undefined1 layoutShiftFlag;                // +0x051  layout shift flag (bool param_3, RoomObject+8): ctor stores it (:51); when set the screen height gets +0xc (:136-141) and updateMousePosition moves the top bar hover region by the TopBar node size (+0x17c+0x2c) (:1078-1091); Screen_Custom.c:191 copies it into Screen_Custom+0x14
+    char pad_0x052[2];                         // +0x052  alignment filler before the dword at +0x54
+    undefined4 field_0x054;                    // +0x054  ctor zeroes it (:52); never read or written again in this dump
+    float dragStartX;                          // +0x058  drag start x in pixels: ctor zeroes it (:53); onMouseDown copies mouseX (+0x168) here when a draggable element is hit (:992)
+    float dragStartY;                          // +0x05c  drag start y in pixels: ctor zeroes it (:54); onMouseDown copies mouseY (+0x16c) here (:993)
+    int baseWidth;                             // +0x060  unadjusted screen width: ctor stores param_5 (:133); never read again in this dump
+    int baseHeight;                            // +0x064  unadjusted screen height: ctor stores param_6 (:135, written as 100 = 0x64); never read again in this dump
+    int screenWidth;                           // +0x068  screen width in pixels: ctor stores param_5 (:134) and the TopBar gets it at +0x54 (:344); used to scale mouse coordinates (:933, :954, :989), build the RenderTexture (:1567), size sprites and position the tooltip (:1722, :1759, :2192, :2303)
+    int screenHeight;                          // +0x06c  screen height in pixels: ctor stores param_6 (:137) or param_6+0xc when layoutShiftFlag is set (:140); used to scale mouse coordinates (:934, :955, :990), build the RenderTexture (:1567), size sprites and position the tooltip (:1798, :1934, :2192, :2302)
+    undefined1 needsRedraw;                    // +0x070  dirty/redraw flag byte: ctor sets the word at +0x70 to 1 (:55, so this byte = 1); passed to every ScreenElement as its dirty-flag pointer (Screen_Custom factories pass ScreenInterface+0x70); set by update/updateMousePosition (:1400, :1575, :1978, :2005, :2168), tested at :2165 and cleared with the dword store at :2374; read as a bool by ScreenElement::setActive
+    char pad_0x071[1];                         // +0x071  high byte of the ctor word at +0x70; never accessed separately
+    char pad_0x072[2];                         // +0x072  alignment filler before the string at +0x74
+    std::string dragOverlayName;               // +0x074  embedded std::string (0x18 bytes: buffer +0x74, size +0x84, cap +0x88): ctor clears it (:56-58); onMouseDown assigns the hit element's drag look string (:1004-1005) and passes it to setMouseOverlay (:1020-1021); updateMousePosition clears it when the mouse button is released (:1394); dtor frees the heap buffer (:514-528)
+    int dragID;                                // +0x08c  drag target id: ctor stores -1 (:59); onMouseDown copies the hit element's dragID (+0x41c) here (:1002); updateMousePosition tests it != -1 to decide click vs drag (:1347), passes it to the element's drag virtual (:1372) and resets it to -1 on release (:1398)
+    int dragTarget;                            // +0x090  drag/click target value returned by the hit element's vtable +0x2dc (:998-999); updateMousePosition resets it to -1 on mouse release (:1399)
+    void * cursorRegionsBegin;                 // +0x094  std::vector<CursorRegion> begin (0x28-byte stride: Rect 0x10 + cursor name std::string 0x18): ctor zeroes the triple +0x94/+0x98/+0x9c (:61-63); updateMouseCursor walks it looking for a Rect containing the mouse and uses the entry's +0x10 string as cursor name (:894-908); the dtor _Tidy's the vector (:513)
+    void * cursorRegionsEnd;                   // +0x098  std::vector<CursorRegion> end pointer for +0x94: zeroed by the ctor (:62); updateMouseCursor computes (end-begin)/0x28 (:896-908)
+    void * cursorRegionsCap;                   // +0x09c  std::vector<CursorRegion> capacity pointer for +0x94: zeroed by the ctor (:63); only used by the dtor's _Tidy
+    std::string cursorOverrideName;            // +0x0a0  embedded std::string (0x18 bytes: buffer +0xa0, size +0xb0, cap +0xb4): ctor clears it (:64-66); updateMouseCursor uses it as the cursor name when non-empty, otherwise falls back to the region lookup / default name (:888-913); dtor frees the heap buffer (:498-512)
+    std::string cursorDefaultName;             // +0x0b8  embedded std::string (0x18 bytes: buffer +0xb8, size +0xc8, cap +0xcc): ctor clears it and assigns "%c_MouseCursor.png" (:71-72); updateMouseCursor falls back to it when no cursor region matches (:910-913); dtor frees the heap buffer (:483-497); ctor :327 copies it before setMouseCursor
+    std::string cursorCurrentName;             // +0x0d0  embedded std::string (0x18 bytes: buffer +0xd0, size +0xe0, cap +0xe4): ctor clears it (:73-75); setMouseCursor compares it with the requested name and updates it (:728-734, :773-778); dtor frees the heap buffer (:468-482)
+    Sprite * cursorSprite;                     // +0x0e8  mouse cursor Sprite: ctor zeroes it (:77); setMouseCursor creates it with Sprite::create(strUsingArgs(name, g_gameData[0xd4])) (:747-751), sets scale/anchor/position (+0x168) and retains it (:765-772); update visits it (:2278-2279) and reads its size for tooltip placement (:2304-2326); autoreleased/zeroed by setMouseCursor (:736-742) and the dtor (:377-381)
+    UIText * tooltipLabel;                     // +0x0ec  tooltip text UIText: ctor zeroes it (:78); update creates it (or setText's) from tooltipText (:1823-1834), retains it and positions it (:1882-1884); update measures it for tooltip layout (:2301); released/zeroed by the dtor (:404-407)
+    Scale9Sprite * tooltipBackground;          // +0x0f0  tooltip background Scale9Sprite: ctor zeroes it (:79); update creates it with Scale9Sprite::create("ToolTip.png") (:1842-1846), retains it and sizes/positions it (:1871-1878, :2306-2349); autoreleased/zeroed by cleanupScreen (:666-669) and the dtor (:408-411)
+    Node * tooltipNode;                        // +0x0f4  tooltip container Node: ctor zeroes it (:80); update creates it with Node::create, retains it and moves/draws it (:1864-1870, :2349-2354); autoreleased/zeroed by the dtor (:382-386)
+    Color3B tooltipColor;                      // +0x0f8  3-byte tooltip text color: ctor default-constructs it (:81); setToolTip copies the Color3B argument here (:612-613)
+    char pad_0x0fb[1];                         // +0x0fb  alignment filler before the tooltip string at +0xfc
+    std::string tooltipText;                   // +0x0fc  embedded std::string (0x18 bytes: buffer +0xfc, size +0x10c, cap +0x110): ctor clears it (:82-84); setToolTip copies the tooltip string into it (:603-610), clearToolTip empties it (:643-650), update builds the tooltip label from it (:1824-1834); dtor frees the heap buffer (:453-467)
+    undefined1 tooltipPending;                 // +0x114  tooltip dirty flag: ctor clears it (:86); setToolTip sets it to 1 (:602); update shows the tooltip when it and OISConfiguration::tooltips are set and clears it afterwards (:1822, :1891)
+    char pad_0x115[3];                         // +0x115  alignment filler before the pointer at +0x118
+    Sprite * mouseOverlaySprite;               // +0x118  drag overlay Sprite: ctor zeroes it (:87); setMouseOverlay creates it with Sprite::create from the drag look string, scales/positions it (+0x168) and retains it (:826-846); update positions and visits it (:2289-2296); autoreleased/zeroed by setMouseOverlay (:826-831) and the dtor (:412-423)
+    Sprite3D * screenSprite;                   // +0x11c  screen Sprite3D (ctor param_4): ctor stores it (:85); update sets its texture from the RenderTexture (:2373)
+    RenderTexture * screenTexture;             // +0x120  screen RenderTexture: ctor zeroes it (:88); update creates it with RenderTexture::create(screenWidth, screenHeight) and retains it (:1566-1569), begins/ends capture around the element rendering (:2172, :2370-2372); autoreleased/zeroed by the dtor (:372-376)
+    int consoleMode;                           // +0x124  console/emergency mode enum: ctor initialises it to 4 (:89); update computes the mode 0..9 from the ship/module state, marks a redraw when it changes (:2004-2006), stores it and switches on it (:2037, :2060-2151)
+    ScreenType screenType;                     // +0x128  screen type enum (ctor param_2): ctor stores it (:90), resets it to 0 when a ScreenLayout is supplied (:121); switched to create the renderer (:147-290)
+    Screen_Renderer * renderer;                // +0x12c  screen renderer object (Screen_Terminal/Screen_PC/Screen_Custom/...): ctor zeroes it (:91) and stores the allocated object in the type branch (:177, :320); its virtuals clear/update/click are called (:324-329, :1571-1579, :1351, :1898)
+    std::string consoleText;                   // +0x130  embedded std::string (0x18 bytes: buffer +0x130, size +0x140, cap +0x144): ctor clears it (:92-94); update compares it with the newly built console message and assigns it when different (:2157-2186); dtor frees the heap buffer (:438-452)
+    UIText * consoleLabel;                     // +0x148  console message UIText: ctor zeroes it (:95); update creates it when the screen is large enough (width > 0xa0 and height > 0x28), retains it and visits it (:2179-2213); released through vtable +0x138 and zeroed when the text changes (:2187-2190)
+    undefined1 pulseDirection;                 // +0x14c  pulse direction toggle: ctor clears it (:96); update flips it when the pulse clamps at 64/255 (:1956-1973) to choose +40.0 or -40.0 per second
+    char pad_0x14d[3];                         // +0x14d  alignment filler before the float at +0x150
+    float pulseValue;                          // +0x150  emergency pulse value: ctor stores 64.0f (0x42800000) (:97); update integrates +/-40.0f*delta and clamps it to [64.0, 255.0] (:1962-1971)
+    Sprite * warningSprite;                    // +0x154  emergency warning Sprite (loadSprite of the flashing icon): ctor zeroes it (:98); update creates it (:1931-1933), retains/positions it (:1947-1952) and releases it through vtable +0x138 when the mode leaves 1 (:2007-2010); autoreleased/zeroed by the dtor (:387-391)
+    Sprite * hullCrackSprite;                  // +0x158  hull crack overlay Sprite: ctor zeroes it (:99); update loads "UI_SmallCrack%d.png", retains and positions it when the room has hull damage (:2247-2262); released through vtable +0x138 and zeroed first; autoreleased/zeroed by the dtor (:392-396)
+    undefined1 mouseIsDown;                    // +0x15c  left mouse button state: ctor clears it (:100); onMouseDown sets it to 1 (:1027), onMouseUp clears it (:957); updateMousePosition reads it to decide drag/click handling and bump the element virtuals (:1316, :1330)
+    char pad_0x15d[3];                         // +0x15d  alignment filler before the pointers at +0x160
+    ScreenElement * hoveredElement;            // +0x160  element under the mouse: ctor zeroes it (:101); updateMousePosition stores the hit element at the end (:1403); onMouseDown/updateMousePosition use its drag virtuals and fields (:988-1021, :1286-1377)
+    ScreenElement * selectedElement;           // +0x164  selected element: ctor zeroes it (:102); updateMousePosition stores the clicked element (:1364) and clears the old one's selected byte (:1297-1303, :1359-1363, :1378-1383)
+    float mouseX;                              // +0x168  mouse x in pixels (Vec2.x): ctor zeroes it (:103); onMouseMove/onMouseUp/onMouseDown scale the normalized x by screenWidth (:933, :954, :989); passed as the cursor/overlay position and compared with lastMouseX (:771, :845, :1573, :2280)
+    float mouseY;                              // +0x16c  mouse y in pixels (Vec2.y): ctor zeroes it (:104); scaled by screenHeight (:934, :955, :990); used for tooltip placement and compared with lastMouseY (:1088, :1574, :2281)
+    float lastMouseX;                          // +0x170  previous frame mouse x: ctor zeroes it (:105); update compares it with mouseX to reset tooltipTimer and copies mouseX here at the end (:1573, :2280-2287)
+    float lastMouseY;                          // +0x174  previous frame mouse y: ctor zeroes it (:106); update compares it with mouseY and copies mouseY here (:1574, :2281-2288)
+    float tooltipTimer;                        // +0x178  stationary-mouse timer: ctor zeroes it (:107); update accumulates the frame delta while the mouse does not move, resets to 0 on movement and shows the tooltip once >= 1.2 (:2280-2285, :2352)
+    TopBar * topBar;                           // +0x17c  TopBar object: ctor zeroes it (:108) and stores the TopBar::TopBar result (:341-342); its node (+0x2c) is cached in topBarNode; cleanupScreen destroys it and frees 0x88 bytes (:690-695); updateMousePosition reads its node size and tab vector (:1078-1100); update calls TopBar::runLogic (:1532-1533)
+    ScreenLayout * screenLayout;               // +0x180  ScreenLayout pointer (ctor param_7): ctor stores it (:109); never read again in this dump
+    int moduleSlot;                            // +0x184  selected console module slot: ctor zeroes it (:110) and copies ScreenLayout +0x54 when a custom layout is supplied (:313-314); update uses it to find the matching module object (:1537-1563, :1900)
+    ShipModule * selectedModule;               // +0x188  hovered/selected console module object: ctor zeroes it (:111); update resolves it from the ship's module list by moduleSlot (:1562-1563), checks its virtuals/flags (:1335-1336, :1904-1921) and reads its class tables for the console message (:2060-2093)
+    RoomObject * roomObject;                   // +0x18c  owning RoomObject (ctor param_1): ctor stores it (:112); update reads its +0xfe flag and +0x58 string to build the hull-crack overlay (:2239-2245)
+    void * elementsBegin;                      // +0x190  std::vector<ScreenElement *> begin (4-byte elements): ctor zeroes the triple +0x190/+0x194/+0x198 (:113-115); Screen_* factories push elements here (Screen_Custom.c:293 etc.); cleanupScreen walks and releases entries (:671-689); getElementAtPosition scans it (:1432-1444); update visits them (:2216-2237); dtor frees the block (:424-436)
+    void * elementsEnd;                        // +0x194  std::vector<ScreenElement *> end pointer for +0x190: zeroed by the ctor (:114); factories advance it +4 per element; cleanupScreen resets end=begin (:689) and loops use (end-begin)>>2 (:672, :1433, :2218); dtor zeroes it (:435)
+    void * elementsCap;                        // +0x198  std::vector<ScreenElement *> capacity pointer for +0x190: zeroed by the ctor (:115); dtor frees (cap-begin)&~3 (:426-436)
+    Node * topBarNode;                         // +0x19c  cached TopBar root Node (TopBar +0x2c): ctor zeroes it (:119) and copies it from the newly created TopBar (:343); update calls Node::visit on it (:2264-2266)
+
     ScreenInterface(RoomObject * param_1, ScreenType param_2, bool param_3, Sprite3D * param_4, int param_5, int param_6, ScreenLayout * param_7);
     ~ScreenInterface();
-    void setToolTip(std::string * param_2);
+    void setToolTip(std::string param_1, Color3B param_2);
     void clearToolTip();
     void cleanupScreen();
-    void setMouseCursor(std::string * param_2);
+    void setMouseCursor(std::string param_1);
     void setMouseOverlay(void * param_2);
-    void updateMouseCursor();
+    void updateMouseCursor(Vec2 param_1);
     void onMouseMove(float param_2, float param_3);
     void onMouseUp(float param_2, float param_3);
     void onMouseDown(float param_2, float param_3);
     void updateMousePosition(bool param_1, bool param_2);
-    ScreenElement * getElementAtPosition(undefined4 param_2, undefined4 param_3);
+    ScreenElement * getElementAtPosition(Vec2 param_1);
     void update(float param_1, bool param_2);
+    ScreenInterface() {}
+
 };
+static_assert(sizeof(ScreenInterface) == 0x1a0, "sizeof(ScreenInterface)");

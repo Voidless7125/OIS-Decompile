@@ -6,8 +6,39 @@
 
 class UI_Text {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_Text.c
+// (4 definitions, 46 receiver-relative accesses -> 13 distinct offsets, 9 own 0x428..0x470) and
+// the factory Screen_Custom.c:2122-2144 / :2164-2193 (`renderText`: `operator_new(0x478)` :2122
+// / :2164, ScreenElement ctor :2130-2132 / :2179-2181, vftable :2134 / :2183, literalText byte
+// +0x428 = 1 (:2135) or 0 (:2184), width/height +0x42c/+0x430 from Widget+0x10/+0x14
+// :2136-2137 / :2185-2186, templateText from Widget label :2138-2139 / :2187-2188, empty string
+// +0x44c :2140-2142 / :2189-2191, double 4.0 +0x468 :2143 / :2192, UIText* 0 +0x470 :2144 /
+// :2193) plus the vector deleting dtor UI_Text.c:76 `operator_delete(this, 0x478)`.
+//
+// sizeof(UI_Text) == 0x478 (1144).  32-bit MSVC: pointers 4 bytes, std::string 0x18, double 8.
+// Base is ScreenElement 0x428 (dtor :72-74 resets ScreenElement::vftable and destroys Widget at
+// +0x290 / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots
+// +0x10c/+0x290/+0x294, dirty byte +0x288, Widget at +0x290) are inherited ScreenElement fields.
+// Own layout: literalText bool +0x428, pad, width int +0x42c, height int +0x430, templateText
+// std::string +0x434, unused std::string +0x44c, pad +0x464, value double +0x468, label UIText*
+// +0x470, tail pad +0x474.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288); factory Screen_Custom.c:2130-2132 / :2179-2181, dtor UI_Text.c:72-74
+    bool literalText;                          // +0x428  1 when the Widget has no text function (Widget+0xac == 0, factory :2121/:2135) so the string is a literal label; 0 when text is computed (factory :2184) and render formats the template through strUsingArgs (:126-152); byte read as this[0x428] only in render
+    char pad_0x429[3];                         // +0x429  alignment filler after the bool before the width int at +0x42c
+    int width;                                 // +0x42c  element width copied from the Widget width (+0x10) by the factory (:2136 / :2185); never read in UI_Text.c itself
+    int height;                                // +0x430  element height copied from the Widget height (+0x14) by the factory (:2137 / :2186); never read in UI_Text.c itself
+    std::string templateText;                  // +0x434  embedded std::string (0x18 bytes: buffer +0x434, size +0x444, cap +0x448): the Widget label copied by the factory (:2138-2139 / :2187-2188); render copies it into a local string (:124), optionally replaces it with the strUsingArgs output when literalText is 0 (:127-152) and passes it to UIText::create (:155-157); dtor frees the heap buffer when cap > 0xf and resets len/cap/first byte (:53-71)
+    std::string field_0x44c;                   // +0x44c  embedded std::string (0x18 bytes: buffer +0x44c, size +0x45c, cap +0x460): initialised empty by the factory (:2140-2142 / :2189-2191); freed by the dtor when cap > 0xf (:38-52); never read or written in UI_Text.c itself
+    char pad_0x464[4];                         // +0x464  alignment filler between the second string (ends +0x464) and the 8-byte double at +0x468
+    double value;                              // +0x468  numeric value formatted into the text: factory stores 4.0 (0x4010000000000000, Screen_Custom.c:2143 / :2192); setValue stores param_1 (:9) and invalidates the element through virtual +0x294 (:10)
+    UIText * label;                            // +0x470  UIText created by render (:155-156), positioned via vtable +0x48 and attached through the element virtual +0x10c (:158-164); released/zeroed by cleanupRender (:88-91) and the dtor (:34-37); zeroed by the factory (:2144 / :2193)
+    char pad_0x474[4];                         // +0x474  tail padding to sizeof(UI_Text) == 0x478
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void setValue(double param_1);
     void cleanupRender();
     void render();
     static undefined4 vftable;  // data symbol used as UI_Text::vftable
 };
+static_assert(sizeof(UI_Text) == 0x478, "sizeof(UI_Text)");

@@ -4,8 +4,21 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
+// Field layout ported from Decompile C/ois.exe/game/DatagramHeaderFormat.h
+// (PDB-known: RakNet's reliability-layer datagram header).  `datagramNumber` is
+// Ghidra's `struct uint24_t`, i.e. a 3-byte sequence number.
 class DatagramHeaderFormat {
 public:
+    undefined3 datagramNumber;   // +0x00 (24-bit datagram sequence number)
+    float AS;                    // +0x04 (acknowledgement "AS" value)
+    bool isACK;                  // +0x08
+    bool isNAK;                  // +0x09
+    bool isPacketPair;           // +0x0a
+    bool hasBAndAS;              // +0x0b
+    bool isContinuousSend;       // +0x0c
+    bool needsBAndAs;            // +0x0d
+    bool isValid;                // +0x0e
+
     void Serialize(BitStream * param_1);
     void Deserialize(BitStream * param_1);
 };

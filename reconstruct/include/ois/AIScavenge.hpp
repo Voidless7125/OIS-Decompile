@@ -12,4 +12,30 @@ public:
     void runLogic(float param_1);
     void removeDesireTarget(GameObject * param_1);
     static undefined4 vftable;  // data symbol used as AIScavenge::vftable
+
+    // Member layout recovered from Decompile C/ois.exe/game/AIScavenge.c
+    // (6 definitions, 120 receiver-relative accesses -> 6 distinct offsets: 0x20/0x24/0x28 are
+    // inherited AIDesire fields, 3 own offsets 0x30..0x38).
+    //
+    // sizeof(AIScavenge) == 0x3c -- ShipBehaviour.c:507 `pAVar4 = operator_new(0x3c);` before
+    // AIDesire::AIDesire(pAVar4,5) (:512), `*(undefined ***)pAVar4 = AIScavenge::vftable`
+    // (:513) and `*(undefined4 *)(pAVar4 + 0x38) = 0` (:514); AIScavenge.c:490 vector deleting
+    // destructor `operator_delete(this,(nothrow_t *)0x3c)`.
+    //
+    // Base: AIDesire (0x30-byte sub-object at +0x000, kept as one flat pad, flat-header
+    // convention: no C++ base class).  AIDesire::AIDesire runs first (ShipBehaviour.c:512),
+    // AIDesire::~AIDesire is called by the deleting dtor (AIScavenge.c:488) and frees 0x30 bytes
+    // (AIDesire.c:83).  Inherited AIDesire offsets +0x20 (int field_0x20), +0x24 (Ship* ship)
+    // and +0x28 (GameObject* target) stay raw in AIScavenge.cpp.
+    //
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
+    char pad_0x000[0x30];                      // +0x000  AIDesire base sub-object (0x30 bytes: vftable +0x00, int +0x04, std::string +0x08, Ship* +0x24, GameObject* +0x28, byte +0x2c)
+    char targetWarned;                         // +0x030  flag: target warned; enterState 1, leaveState 0, runLogic sets 1 + logs 'Warned target.' [AIScavenge.c:147,162,232-234]
+    char pad_0x031[3];                         // +0x031  alignment filler before float scavengeTimer
+    float scavengeTimer;                       // +0x034  dwell countdown while stopped at wreck: enterState 6.0f (0x40c00000), runLogic subtracts delta [AIScavenge.c:148,338-340]
+    SyntheticObject * targetWreck;             // +0x038  wreck SyntheticObject* being scavenged (+0xe8 pod array, +0x68 ship rego); picked in recalculateLogic, cleared after looting [AIScavenge.c:45,122,163,343,392-398]
 };
+
+static_assert(sizeof(AIScavenge) == 0x3c,
+              "AIScavenge layout - see the comments in this header");

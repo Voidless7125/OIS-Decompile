@@ -51,7 +51,8 @@ void V10::loadStatesActive(_iobuf * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      pwVar2 = (word *)SaveHandler::readLengthString(p_Var1);
+      // [workaround] SaveHandler.hpp:18 declares readLengthString void; PDB ?readLengthString@SaveHandler@@SA?AV?$basic_string...@@PAU_iobuf@@@Z returns std::string by value (sret) -> local function-pointer cast workaround
+      pwVar2 = (word *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var1);
       if ((word *)&local_3c != pwVar2) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
         local_3c = *(void **)pwVar2;
@@ -79,7 +80,7 @@ void V10::loadStatesActive(_iobuf * param_1)
       local_54 = (void *)((uint)local_54 & 0xffffff00);
       ghidra::str::ctor
                 ((std::string *)&stack0xffffff7c,(std::string *)&local_3c);
-      pSVar3 = GameData::getStateModifier();
+      pSVar3 = GameData::getStateModifier(*(std::string *)(&stack0xffffff7c));
       if (pSVar3 != (StateModifier *)0x0) {
         fread(pSVar3 + 0x18,1,1,in_ECX);
         fread(pSVar3 + 0x19,1,1,in_ECX);
@@ -114,7 +115,6 @@ LAB_004bc1ae:
 void V10::loadSpaceStationStates(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   Contract *this_;
@@ -172,7 +172,8 @@ void V10::loadSpaceStationStates(_iobuf * param_1)
       uStack_28 = 0xf;
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
-      pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+      // [workaround] readLengthString returns std::string by value in PDB, declared void in SaveHandler.hpp:18
+      pwVar4 = (word *)((std::string *(*)(_iobuf *))SaveHandler::readLengthString)(p_Var3);
       if ((word *)&local_3c != pwVar4) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
         local_3c = *(void **)pwVar4;
@@ -196,7 +197,7 @@ void V10::loadSpaceStationStates(_iobuf * param_1)
         operator_delete(pvVar7,pnVar8);
       }
       ghidra::str::ctor(abStack_9c,(std::string *)&local_3c);
-      this_00 = GameData::getShipWithRego();
+      this_00 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
       debugPrint("SAVEHANDLER","...loading trade data for platform %s");
       if (this_00 == (Ship *)0x0) {
         debugPrint("ERROR","ERROR: No valid space station with this_ rego.");
@@ -216,11 +217,11 @@ LAB_004c866f:
         }
         goto LAB_004c8619;
       }
-      local_68 = *(Contract **)(this_00 + 0x398);
+      local_68 = *(Contract **)((char *)this_00 + 0x398);
       uVar11 = 0;
-      puVar9 = *(undefined4 **)(local_68 + 0x94);
-      uVar6 = (uint)((int)*(undefined4 **)(local_68 + 0x98) + (3 - (int)puVar9)) >> 2;
-      if (*(undefined4 **)(local_68 + 0x98) < puVar9) {
+      puVar9 = *(undefined4 **)((char *)local_68 + 0x94);
+      uVar6 = (uint)((int)*(undefined4 **)((char *)local_68 + 0x98) + (3 - (int)puVar9)) >> 2;
+      if (*(undefined4 **)((char *)local_68 + 0x98) < puVar9) {
         uVar6 = 0;
       }
       local_64 = uVar6;
@@ -235,7 +236,7 @@ LAB_004c866f:
           puVar9 = puVar9 + 1;
         } while (uVar11 != uVar6);
       }
-      *(undefined4 *)(local_68 + 0x98) = *(undefined4 *)(local_68 + 0x94);
+      *(undefined4 *)((char *)local_68 + 0x98) = *(undefined4 *)((char *)local_68 + 0x94);
       local_58 = 0;
       uStack_98 = 0x4c83f4;
       fread(&local_58,4,1,local_60);
@@ -243,7 +244,7 @@ LAB_004c866f:
       if (0 < local_58) {
         do {
           local_68 = V11::readContract(p_Var3);
-          iVar1 = *(int *)(this_00 + 0x398);
+          iVar1 = *(int *)((char *)this_00 + 0x398);
           ppMVar2 = *(MetaGameAction ***)(iVar1 + 0x98);
           if (*(MetaGameAction ***)(iVar1 + 0x9c) == ppMVar2) {
             ghidra::lib::vector___Emplace_reallocate
@@ -257,7 +258,7 @@ LAB_004c866f:
         } while (iVar10 < local_58);
       }
       debugPrint("SAVEHANDLER","...loading %d contracts for platform");
-      (*(TradeLocation **)(this_00 + 0x398))->clearGoods(false);
+      (*(TradeLocation **)((char *)this_00 + 0x398))->clearGoods(false);
       uStack_98 = 0x4c846d;
       fread(&local_58,4,1,local_60);
       iVar10 = 0;
@@ -268,13 +269,13 @@ LAB_004c866f:
             debugPrint("SAVEHANDLER","Invalid trade item loaded.");
           }
           else {
-            (*(TradeLocation **)(this_00 + 0x398))->addTradeItemInstance(pTVar5, false);
+            (*(TradeLocation **)((char *)this_00 + 0x398))->addTradeItemInstance(pTVar5, false);
           }
           iVar10 = iVar10 + 1;
         } while (iVar10 < local_58);
       }
       debugPrint("SAVEHANDLER","...loading %d trade item instances for platform");
-      iVar10 = *(int *)(this_00 + 0x398);
+      iVar10 = *(int *)((char *)this_00 + 0x398);
       uVar6 = 0;
       if (*(int *)(iVar10 + 0x8c) - *(int *)(iVar10 + 0x88) >> 2 != 0) {
         do {
@@ -294,7 +295,7 @@ LAB_004c866f:
             debugPrint("SAVEHANDLER","Invalid trade item loaded.");
           }
           else {
-            (*(TradeLocation **)(this_00 + 0x398))->addTradeItemInstance(pTVar5, true);
+            (*(TradeLocation **)((char *)this_00 + 0x398))->addTradeItemInstance(pTVar5, true);
           }
           iVar10 = iVar10 + 1;
         } while (iVar10 < local_58);
@@ -303,8 +304,7 @@ LAB_004c866f:
       uStack_98 = 0x4c859c;
       fread(&local_59,1,1,local_60);
       if (local_59 != '\0') {
-        SpaceStation::requestUndockingClearance
-                  ((SpaceStation *)this_00,*(Ship **)(g_gameData + 0xd0),true);
+        ((SpaceStation *)this_00)->requestUndockingClearance(*(Ship **)((char *)g_gameData + 0xd0),true);
       }
       local_14 = 0xffffffff;
       if (0xf < uStack_28) {

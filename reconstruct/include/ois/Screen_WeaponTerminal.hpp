@@ -6,15 +6,50 @@
 
 class Screen_WeaponTerminal {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/Screen_WeaponTerminal.c
+// (12 definitions, 246 receiver-relative accesses -> 12 distinct offsets, 9 own >= 0x14) and
+// the vector deleting destructor `operator_delete(this,(nothrow_t *)0x4c)` (:61); the same
+// 0x4c allocation appears in ScreenInterface.c:250 with the inline Screen_WeaponTerminal
+// construction (vftable +0, +0x04 = 0, byte +0x08 = 0, +0x0c = ScreenInterface*, +0x10 = 0).
+//
+// sizeof(Screen_WeaponTerminal) == 0x4c (76) -- 32-bit MSVC: pointers 4, Command 0x40-byte
+// element stride, std::vector is three 4-byte pointers (begin/end/cap).
+// Derives from Screen_Renderer: the dtor stores Screen_Renderer::vftable (:58);
+// Screen_Renderer.c:37 `operator_delete(this,(nothrow_t *)0x14)`; ScreenInterface.c:182-183
+// and :250-254 construct the base fields inline (+0x00 vptr, +0x04 dword 0, byte +0x08 = 0,
+// +0x0c ScreenInterface*, +0x10 dword 0).  First own member is +0x14, so 0x000..0x013 is the
+// 0x14-byte Screen_Renderer base sub-object kept as one pad (flat-header convention: no C++
+// base class, offsetof works).  The inherited +0x0c ScreenInterface* keeps its raw spelling.
+//
+// Own fields: terminalWidth/Height (+0x14/+0x18), TextField* +0x1c, TextEngine* +0x20,
+// TerminalEngine* +0x24, std::vector<Command> +0x28/+0x2c/+0x30, std::vector<std::string>
+// +0x34/+0x38/+0x3c and a 12-byte tail pad +0x40..+0x4b.
+// The static_asserts in this header check every offset;
+// the per-member offset comments have the map.
+    char pad_0x000[0x14];                      // +0x000  Screen_Renderer base sub-object (0x14 bytes: vptr +0, dword +0x04, byte +0x08, ScreenInterface* +0x0c, dword +0x10; ScreenInterface.c:182-183/250-254; Screen_Renderer.c:37); dtor stores Screen_Renderer::vftable (Screen_WeaponTerminal.c:58)
+    int terminalWidth;                         // +0x014  int terminal width in columns: ctor/configure stores 0x2a (42); copied to the Widget options and passed to TextEngine::TextEngine as param_3 [Screen_WeaponTerminal.c:104]
+    int terminalHeight;                        // +0x018  int terminal height in rows: configure stores 0x18 (24); copied to the Widget options and passed to TextEngine::TextEngine as param_4 [Screen_WeaponTerminal.c:105]
+    TextField * textField;                     // +0x01c  TextField created with operator_new(0x15c00) in configure, retained via Ref::retain, released via Ref::autorelease in the dtor; text position/size set through its vtable [Screen_WeaponTerminal.c:118]
+    TextEngine * textEngine;                   // +0x020  TextEngine created with operator_new(0x150) in configure, fed the line vector +0x34, terminal width/height; all rendering goes through it [Screen_WeaponTerminal.c:163]
+    TerminalEngine * terminalEngine;           // +0x024  TerminalEngine created with operator_new(0xa8) in configure; executeCommand/updateScreenCall bound to its std::function callbacks (+0x18/+0x68), line-command flag +0xd set; deleted in the dtor [Screen_WeaponTerminal.c:148]
+    void * commandsBegin;                      // +0x028  std::vector<Command> begin (0x40-byte element stride): configure pushes LIST/INFO/... command objects via _Emplace_reallocate; dtor destructs each and frees the buffer [Screen_WeaponTerminal.c:179]
+    void * commandsEnd;                        // +0x02c  std::vector<Command> end pointer for +0x28: configure appends (+0x40 each) and compares against cap; dtor destructs [begin,end) [Screen_WeaponTerminal.c:185]
+    void * commandsCap;                        // +0x030  std::vector<Command> capacity pointer for +0x28: configure growth check; dtor frees (cap-begin)&~0x3f [Screen_WeaponTerminal.c:179]
+    void * lineListBegin;                      // +0x034  std::vector<std::string> begin (element stride 0x18 per TextEngine.c): passed to TextEngine::TextEngine as param_5 (the shared line list) and tidied by the dtor [Screen_WeaponTerminal.c:32]
+    void * lineListEnd;                        // +0x038  std::vector<std::string> end pointer for +0x34: no direct access in this dump (vector operations through +0x34 only), covered to keep the 0x0c-byte vector contiguous
+    void * lineListCap;                        // +0x03c  std::vector<std::string> capacity pointer for +0x34: no direct access in this dump, covered to keep the 0x0c-byte vector contiguous
+    char pad_0x40[12];                         // +0x040  tail padding up to sizeof(Screen_WeaponTerminal) == 0x4c
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void configure();
     void executeCommand(char * param_2);
     void renderWelcomeMessage();
     void updateScreenCall();
     void renderBottomLine();
-    void cmd_List(char param_1);
+    void cmd_List(bool param_1, std::vector<std::string> param_2);
     void cmd_Inventory();
-    void cmd_Buy(char param_1, int param_3, int param_4);
-    void cmd_Info(char param_1, std::string * param_3, int param_4);
+    void cmd_Buy(bool param_1, std::vector<std::string> param_2);
+    void cmd_Info(bool param_1, std::vector<std::string> param_2);
     void showCommandList();
     void reset();
 };

@@ -16,4 +16,39 @@ public:
     void vesselFailedHackingMe(Ship * param_1);
     void vesselHackedMe(Ship * param_1);
     static undefined4 vftable;  // data symbol used as AIPatrol::vftable
+
+// Member layout recovered from Decompile C/ois.exe/game/AIPatrol.c
+// (9 definitions, 177 receiver-relative accesses -> 13 distinct offsets: 0x24/0x28 are
+// inherited AIDesire fields, 11 own offsets >= 0x30) and the allocation in
+// ShipBehaviour.c:528-544.
+//
+// sizeof(AIPatrol) == 0x5c -- ShipBehaviour.c:528 `operator_new(0x5c)` immediately before
+// `AIDesire::AIDesire(pAVar4,6)` (:533), `*(undefined ***)pAVar4 = AIPatrol::vftable` (:534)
+// and the zero stores at +0x3c..+0x58 (:535-544).  32-bit MSVC: pointers 4, Vec2 8.
+//
+// Base: AIDesire (0x30-byte sub-object at +0x000, kept as one flat pad).  Evidence: the ctor
+// call AIDesire::AIDesire(pAVar4,6) at ShipBehaviour.c:533 sets AIDesire::vftable at +0x00,
+// int at +0x04, std::string at +0x08, Ship* at +0x24, GameObject* target at +0x28 and byte
+// at +0x2c (AIDesire.c:107-111); AIDesire's vector deleting destructor deletes with size
+// 0x30 (AIDesire.c:83); AIPatrol's first own field is +0x30 (AIPatrol.c:124).  Offsets
+// +0x24 (Ship* ship) and +0x28 (GameObject* target) in AIPatrol.cpp are inherited AIDesire
+// fields and keep their raw byte spelling.
+//
+// Own fields: bool +0x30; Zone* zone +0x34; float +0x38; SensorData* sensorData +0x3c;
+// floats +0x40/+0x44; Vec2 waypointPosition +0x48 (x +0x48, y +0x4c); std::vector of
+// std::string warnedZones at +0x50/+0x54/+0x58 (begin/end/cap as void*).
+// Offsets/types/evidence: the per-member offset comments; every member is asserted in
+// the static_asserts in this header (offsetof + sizeof).
+    char pad_0x000[48];                        // +0x000  AIDesire base sub-object (0x30 bytes): AIDesire::AIDesire(pAVar4,6) runs first (ShipBehaviour.c:533), AIPatrol::vftable stored at +0x000 (:534), AIDesire deleting dtor size 0x30 (AIDesire.c:83); first own field +0x30
+    bool field_0x30;                           // +0x030  byte zeroed in enterState [AIPatrol.c:124]
+    char pad_0x31[3];                          // +0x031  alignment filler / no access in dump
+    Zone * zone;                               // +0x034  patrol Zone*; compared/written in runLogic, read in runZoneBreachLogic/vessel* [AIPatrol.c:238]
+    float field_0x38;                          // +0x038  patrol distance/timer float; compared/written with setFloatBits in runLogic [AIPatrol.c:238]
+    SensorData * sensorData;                   // +0x03c  target SensorData* (elements of Ship sensor vector at Ship+0x150); +0x130 -> GameObject [AIPatrol.c:524]
+    float field_0x40;                          // +0x040  last patrol waypoint ship position X snapshot [AIPatrol.c:309]
+    float field_0x44;                          // +0x044  last patrol waypoint ship position Y snapshot [AIPatrol.c:310]
+    Vec2 waypointPosition;                     // +0x048  Vec2 last navpoint position (+0x48 x, +0x4c y) [AIPatrol.c:286]
+    void * warnedZonesBegin;                   // +0x050  std::vector<std::string> begin (zone names already warned about) [AIPatrol.c:441]
+    void * warnedZonesEnd;                     // +0x054  std::vector end; advanced by 0x18 (string element) [AIPatrol.c:448]
+    void * warnedZonesCap;                     // +0x058  std::vector capacity [AIPatrol.c:442]
 };

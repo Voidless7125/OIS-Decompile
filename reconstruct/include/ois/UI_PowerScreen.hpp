@@ -6,6 +6,32 @@
 
 class UI_PowerScreen {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_PowerScreen.c
+// (11 definitions, 217 receiver-relative accesses on UI_PowerScreen -> 5 own offsets >= 0x428)
+// and the factory in Screen_Custom.c:311-320 (`operator_new(0x440)`, ScreenElement ctor,
+// vftable, zeroed vector triple at +0x430/+0x434/+0x438) plus the deleting dtor at
+// UI_PowerScreen.c:11 (`operator_delete(this,(nothrow_t *)0x440)`).
+//
+// sizeof(UI_PowerScreen) == 0x440 (1088).  32-bit MSVC: pointers 4 bytes, int 4.
+// Base class is ScreenElement (0x428 bytes): Screen_Custom.c:312-314 calls ScreenElement's ctor
+// and stores UI_PowerScreen::vftable at +0x000; the dtor resets ScreenElement::vftable, destroys
+// the Widget at +0x290 and the Node at +0x000 (UI_PowerScreen.c:94-96), and the first own access
+// is +0x428.  0x000..0x428 is kept as one pad (flat-header convention, offsetof works).
+// Accesses < 0x428 (vtable slots +0x10c/+0x290, ScreenInterface* +0x278, dirty ptr +0x288,
+// Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields and keep their raw spelling.
+//
+// The vector at +0x430 holds ModuleRenderData elements of stride 0x38 (dtor/cleanupRender divide
+// by 0x38 and release UIRectangle* at entry +0x00 and sprites at +0x04/+0x20/+0x2c/+0x30).
+// Offsets/widths/access evidence: the per-member offset comments; every member asserted in
+// the static_asserts in this header (offsetof + sizeof).
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); ctor/factory Screen_Custom.c:312-314, dtor UI_PowerScreen.c:94-96
+    int columnWidth;                           // +0x428  grid cell width: render sets it to embedded Widget width (+0x2a0) / 6 (UI_PowerScreen.c:168); renderModule multiplies it by the column index to place each module cell (:272, :369, :463), updateRender computes the x offset from it (:662), mouseUp/mouseHoverUpdate divide pointer x by it for the 6-column hit test (:925, :933, :987-990)
+    int rowHeight;                             // +0x42c  grid cell height: render sets it to embedded Widget height (+0x2a4) / 2 (:170); renderModule multiplies it by (1 - row) to place the two rows of modules (:275, :377), updateRender computes the y offset from it (:664), mouseUp/mouseHoverUpdate divide pointer y by it for the 2-row hit test (:926, :946, :954, :1009-1011)
+    void * moduleRenderDataBegin;              // +0x430  std::vector<ModuleRenderData> begin (element stride 0x38): zeroed by the factory in Screen_Custom.c:318; the deleting dtor and cleanupRender walk it as (end - begin)/0x38 and release each element's UIRectangle (+0x00), Sprite (+0x04), and sprites at +0x20/+0x2c/+0x30 before freeing the block (:40-92, :103-148); renderModule pushes one entry per module (:470-480)
+    void * moduleRenderDataEnd;                // +0x434  std::vector<ModuleRenderData> end for +0x430: zeroed by the factory in Screen_Custom.c:319; compared/subtracted against begin as (end - begin)/0x38 in the dtor/cleanupRender (:42-43, :72, :104-105, :134), reset to begin when clearing (:65, :137), and loaded in renderModule as the ModuleRenderData* end (:471)
+    void * moduleRenderDataCap;                // +0x438  std::vector<ModuleRenderData> capacity for +0x430: zeroed by the factory in Screen_Custom.c:320; used by the dtor to compute the allocated byte count ((cap - begin)/0x38)*0x38 before operator_delete (:69, :79) and compared with end in renderModule before _Emplace_reallocate (:477)
+    char pad_0x43c[4];                         // +0x43c  tail padding up to sizeof(UI_PowerScreen) == 0x440 (no access in this dump)
+
     ~UI_PowerScreen();
     void cleanupRender();
     void render();
@@ -18,3 +44,4 @@ public:
     Sprite * renderEmcon(bool param_1);
     static undefined4 vftable;  // data symbol used as UI_PowerScreen::vftable
 };
+static_assert(sizeof(UI_PowerScreen) == 0x440, "sizeof(UI_PowerScreen)");

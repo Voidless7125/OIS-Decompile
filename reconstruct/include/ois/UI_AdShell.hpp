@@ -6,6 +6,33 @@
 
 class UI_AdShell {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_AdShell.c
+// (4 definitions, 103 receiver-relative accesses -> 12 distinct offsets, 8 own >= 0x428) and
+// the vector deleting destructor `operator_delete(this,(nothrow_t *)0x448)` (:64).
+//
+// sizeof(UI_AdShell) == 0x448 (1096) -- 32-bit MSVC: pointers 4, float 4, std::vector is three
+// 4-byte pointers (begin/end/cap).
+// Derives from ScreenElement: the dtor resets ScreenElement::vftable and destroys Widget
+// (this+0x290) / Node (this) (UI_AdShell.c:60-62).  First own member is +0x428, so
+// 0x000..0x427 is the 0x428-byte ScreenElement base sub-object kept as one pad (flat-header
+// convention: no C++ base class, offsetof works).  Inherited offsets below 0x428
+// (+0x10c/+0x288/+0x290/+0x294) keep their raw spelling in UI_AdShell.cpp.
+//
+// Own fields: currentAdId +0x428, stateTimer float +0x42c, state (0..3) +0x430, int* currentAd
+// record +0x434, a never-pushed node-pointer vector +0x438/+0x43c/+0x440 and adSprite +0x444.
+// The static_asserts in this header check every offset; the per-member offset comments have
+// the map.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290); dtor resets ScreenElement::vftable and destroys Widget/Node (UI_AdShell.c:60-62)
+    int currentAdId;                           // +0x428  int; current ad id: compared against the id (first dword) of each ad record from the g_gameData+0x90 vector and updated to the chosen record's id [UI_AdShell.c:158]
+    float stateTimer;                          // +0x42c  float timer of the current display state: 3.0f (0x40400000) set on enter state 1/3, 4.0f on enter state 2, decremented by dt, clamped to -1.0f (0xbf800000) when <= 0; drives the fade alpha in specialDataCheckFunction [UI_AdShell.c:191]
+    int state;                                 // +0x430  int display state machine: 0 choose next ad, 1 fading in, 2 hold, 3 fading out; specialDataCheckFunction drives it, render sets 2 and starts a 5-8 s hold timer (rand()%4+5) [UI_AdShell.c:156]
+    int * currentAd;                           // +0x434  int * current ad record picked from the g_gameData+0x90 vector in specialDataCheckFunction; render reads its +4 std::string (texture path) [UI_AdShell.c:186]
+    void * nodeBegin;                          // +0x438  std::vector<cocos node*> begin: never pushed in this dump; cleanupRender/dtor release each element through vtable +0x138 and dtor frees the buffer [UI_AdShell.c:43]
+    void * nodeEnd;                            // +0x43c  std::vector<cocos node*> end pointer for +0x438: truncated to begin by cleanup/dtor; count (end-begin)>>2 [UI_AdShell.c:42]
+    void * nodeCap;                            // +0x440  std::vector<cocos node*> capacity pointer for +0x438: dtor frees (cap-begin)&~3 [UI_AdShell.c:45]
+    Sprite * adSprite;                         // +0x444  Sprite * loaded via loadSprite() from the ad record's texture string in render; opacity set through vtable +0x244; released by cleanupRender/dtor (vtable +0x138) [UI_AdShell.c:116]
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);

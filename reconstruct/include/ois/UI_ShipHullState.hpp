@@ -4,11 +4,44 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
+// Member layout recovered from Decompile C/ois.exe/game/UI_ShipHullState.c
+// (6 definitions, 126 receiver-relative accesses -> own offsets 0x428..0x4f0) and the factory
+// Screen_Custom.c:1764-1792 (`operator_new(0x4f8)` twice, ScreenElement ctor, UI_ShipHullState
+// vftable, own fields); the deleting dtor frees 0x4f8 bytes (UI_ShipHullState.c:153).
+//
+// sizeof(UI_ShipHullState) == 0x4f8 (1272).  Base is ScreenElement 0x428: ctor calls
+// ScreenElement::ScreenElement (:29) and stores vftable; dtor resets ScreenElement::vftable and
+// destroys Widget (+0x290) / Node (:150-151).  0x000..0x428 is kept as one flat pad.
+//
+// Layout: two flag bytes, five hull-section Sprite* slots, five std::string asset names, five
+// Color3B damage colours, five int alpha/throb values, five byte throb flags, the selection
+// Sprite*, the throb timer, the selected HullLocation and the status UIText*.  Evidence:
+// the per-member offset comments; checked by the static_asserts in this header.
 class UI_ShipHullState {
 public:
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, content size +0x2a0/+0x2a4); ctor UI_ShipHullState.c:29, dtor :150-151, factory Screen_Custom.c:1764-1792
+    undefined1 field_0x428;                    // +0x428  zeroed by the ctor's word store at +0x428 (:32); overwritten by the factory from Widget +0x18 (Screen_Custom.c:1796); never read in UI_ShipHullState.c
+    undefined1 ownedShip;                      // +0x429  set to 1 when the embedded Widget option 'ownedship' is true (:49-53); selects the owner ship (g_gameData +0xd0) instead of ShipData::currentlyBoardedShip in ctor/render/checkState/specialDataCheckFunction (:71, :241, :476, :582)
+    char pad_0x42a[2];                         // +0x42a  alignment filler before the five pointer slots
+    Sprite * sectionSprites[5];                // +0x42c  five hull-section Sprite* slots (stride 4 = 0x14): ctor zeroes all five (:54-60); dtor/cleanupRender release each via vtable +0x138 (:136-145, :173-182); render stores loadSprite() per section (:259) and parents it (:260-268)
+    std::string sectionNames[5];               // +0x440  five section asset-name strings (stride 0x18 = 0x78): constructed/destroyed by _eh_vector_constructor_iterator_ / _eh_vector_destructor_iterator_ (:34-35, :148); render copies each into loadSprite (:257); checkState assign()s regenerated "UI_Schematic_%s_%s.png" names (:491, :512)
+    Color3B sectionColors[5];                  // +0x4b8  five Color3B damage colours (3 bytes each = 0xf): constructed in the ctor loop (:37-43); checkState copies hullDamageColour[state] into each entry (:503-506)
+    char pad_0x4c7[1];                         // +0x4c7  alignment filler before the int array
+    int sectionAlpha[5];                       // +0x4c8  five int alpha/throb values (stride 4 = 0x14): ctor initialises all to 0xff (:55, :61-65); ctor/checkState/specialDataCheckFunction throb them 0x40..0xff (:534-537, :591-606)
+    undefined1 sectionThrobFlags[5];           // +0x4dc  five byte throb-direction flags (index 0..4): zeroed by the ctor dword + byte stores (:57, :66-67); tested/toggled in the ctor/checkState/specialDataCheckFunction loops via this[HVar5 + 0x4dc] (:80, :593-606)
+    char pad_0x4e1[3];                         // +0x4e1  alignment filler before the selection sprite pointer
+    Sprite * selectedSectionSprite;            // +0x4e4  selection-highlight Sprite: ctor zeroes it (:44); render creates it via loadSprite("UI_Schematic_%s_selector_%s.png") (:357-360); dtor/cleanupRender release it via vtable +0x138 (:130-132, :168-170)
+    float throbTimer;                          // +0x4e8  section throb timer: ctor zeroes it (:45); checkState decrements it by delta and resets to 4.0f when <= 0 (:534-538)
+    int selectedSection;                       // +0x4ec  HullLocation/int selected section: ctor sets -1 (:46); render tests == -1 and indexes PTR_s_bow with it (:282, :358, :365); checkState cycles 0..4 and resets to -1 (:539-558)
+    UIText * statusLabel;                     // +0x4f0  hull-status UIText label: ctor zeroes it (:47); render creates it via UIText::create (:395-403); dtor/cleanupRender release it via vtable +0x138 (:131-134, :168-177)
+    char pad_0x4f4[4];                         // +0x4f4  tail padding to sizeof(UI_ShipHullState) == 0x4f8 (no access in this dump)
+
     UI_ShipHullState(ScreenInterface * param_1, Widget * param_2, bool * param_3);
     void cleanupRender();
     void render();
     bool checkState(float param_1);
     void specialDataCheckFunction(float param_1);
+    UI_ShipHullState() {}
+
 };
+static_assert(sizeof(UI_ShipHullState) == 0x4f8, "sizeof(UI_ShipHullState)");

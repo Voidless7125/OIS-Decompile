@@ -31,33 +31,33 @@ UI_Menu::UI_Menu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   local_18 = this;
   new ((void *)((ScreenElement *)this)) ScreenElement(param_1, param_2, param_3);
   // [vtable] *(undefined ***)this = vftable;
-  ((char *)this)[0x428] = (byte)0x1;
-  *(undefined4 *)((char *)this + 0x42c) = 0;
-  *(undefined4 *)((char *)this + 0x430) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x434) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x438) = 0;
-  *(undefined4 *)((char *)this + 0x43c) = 0;
-  *(undefined4 *)((char *)this + 0x440) = 0;
-  *(undefined4 *)((char *)this + 0x444) = 0;
-  *(undefined4 *)((char *)this + 0x448) = 0;
-  *(undefined4 *)((char *)this + 0x44c) = 0;
-  *(undefined4 *)((char *)this + 0x450) = 0;
-  *(undefined4 *)((char *)this + 0x454) = 0;
-  *(undefined4 *)((char *)this + 0x458) = 0;
-  *(undefined4 *)((char *)this + 0x45c) = 0;
-  *(undefined4 *)((char *)this + 0x460) = 0;
-  *(undefined4 *)((char *)this + 0x464) = 0;
-  *(undefined4 *)((char *)this + 0x468) = 0;
-  *(undefined4 *)((char *)this + 0x46c) = 0;
-  *(undefined4 *)((char *)this + 0x470) = 0;
-  pMVar3 = ghidra::Singleton<void>::instance;
+  this->needsRefresh = (byte)0x1;
+  this->pageStart = 0;
+  this->selectedIndex = 0xffffffff;
+  this->pageLimit = 0xffffffff;
+  (*(undefined4 *)&this->textsBegin) = 0;
+  (*(undefined4 *)&this->textsEnd) = 0;
+  (*(undefined4 *)&this->textsCap) = 0;
+  (*(undefined4 *)&this->buttonSpritesBegin) = 0;
+  (*(undefined4 *)&this->buttonSpritesEnd) = 0;
+  (*(undefined4 *)&this->buttonSpritesCap) = 0;
+  (*(undefined4 *)&this->backgroundsBegin) = 0;
+  (*(undefined4 *)&this->backgroundsEnd) = 0;
+  (*(undefined4 *)&this->backgroundsCap) = 0;
+  (*(undefined4 *)&this->field_0x45cBegin) = 0;
+  (*(undefined4 *)&this->field_0x45cEnd) = 0;
+  (*(undefined4 *)&this->field_0x45cCap) = 0;
+  (*(undefined4 *)&this->buttonsBegin) = 0;
+  (*(undefined4 *)&this->buttonsEnd) = 0;
+  (*(undefined4 *)&this->buttonsCap) = 0;
+  pMVar3 = (MenuManager *)ghidra::Singleton<void>::instance;
   // [seh] local_8 = 5;
-  *(undefined4 *)((char *)this + 0x474) = 0;
+  (*(undefined4 *)&this->currentMenu) = 0;
   ((char *)this)[0x284] = (byte)0x1;
   ((char *)this)[0x286] = (byte)0x1;
-  param_2[0xb0] = (byte)0x1;
+  ((byte *)(param_2))[0xb0] = 1;
   if (pMVar3 == (MenuManager *)0x0) {
-    pMVar3 = operator_new(0x10);
+    pMVar3 = (MenuManager *)operator_new(0x10);
     ghidra::Singleton<void>::instance = pMVar3;
     *(int *)pMVar3 = 0;
     *(int *)(pMVar3 + 4) = 0;
@@ -67,7 +67,7 @@ UI_Menu::UI_Menu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   }
   pMVar4 = pMVar3;
   if (pMVar3 == (MenuManager *)0x0) {
-    pMVar4 = operator_new(0x10);
+    pMVar4 = (MenuManager *)operator_new(0x10);
     ghidra::Singleton<void>::instance = pMVar4;
     *(int *)pMVar4 = 0;
     *(int *)(pMVar4 + 4) = 0;
@@ -90,7 +90,7 @@ UI_Menu::UI_Menu(ScreenInterface * param_1, Widget * param_2, bool * param_3)
   }
   param_3 = (bool *)0x0;
 LAB_0056f6ea:
-  *(bool **)((char *)this + 0x474) = param_3;
+  (*(bool **)&this->currentMenu) = param_3;
   if (*(int *)(param_3 + 0x34c) != 0) {
     if (*(int **)(param_3 + 0x34c) == (int *)0x0) {
                     // WARNING: Subroutine does not return
@@ -100,13 +100,13 @@ LAB_0056f6ea:
     pbVar1 = param_3;
   }
   param_3 = pbVar1;
-  changedMenu(this);
-  *(undefined4 *)((char *)this + 0x430) = 0;
-  updateButtonSelected(this);
-  pSVar5 = (Size *)cocos2d::Size::Size(local_20,(float)*(int *)((char *)this + 0x2a0),
+  changedMenu();
+  this->selectedIndex = 0;
+  updateButtonSelected();
+  pSVar5 = (Size *)new (local_20) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
                                        (float)*(int *)((char *)this + 0x2a4));
-  cocos2d::Node::setContentSize((Node *)this,pSVar5);
-  specialDataCheckFunction(this,0.0);
+  ((Node *)this)->setContentSize(*pSVar5);
+  specialDataCheckFunction(0.0);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -135,9 +135,9 @@ UI_Menu::~UI_Menu()
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
   uVar6 = 0;
-  piVar7 = *(int **)((char *)this + 0x450);
-  uVar4 = (uint)((int)*(int **)((char *)this + 0x454) + (3 - (int)piVar7)) >> 2;
-  if (*(int **)((char *)this + 0x454) < piVar7) {
+  piVar7 = (*(int **)&this->backgroundsBegin);
+  uVar4 = (uint)((int)(*(int **)&this->backgroundsEnd) + (3 - (int)piVar7)) >> 2;
+  if ((*(int **)&this->backgroundsEnd) < piVar7) {
     uVar4 = 0;
   }
   if (uVar4 != 0) {
@@ -149,11 +149,11 @@ UI_Menu::~UI_Menu()
       piVar7 = piVar7 + 1;
     } while (uVar6 != uVar4);
   }
-  *(undefined4 *)((char *)this + 0x454) = *(undefined4 *)((char *)this + 0x450);
+  (*(undefined4 *)&this->backgroundsEnd) = (*(undefined4 *)&this->backgroundsBegin);
   uVar4 = 0;
-  piVar7 = *(int **)((char *)this + 0x444);
-  uVar2 = (uint)((int)*(int **)((char *)this + 0x448) + (3 - (int)piVar7)) >> 2;
-  if (*(int **)((char *)this + 0x448) < piVar7) {
+  piVar7 = (*(int **)&this->buttonSpritesBegin);
+  uVar2 = (uint)((int)(*(int **)&this->buttonSpritesEnd) + (3 - (int)piVar7)) >> 2;
+  if ((*(int **)&this->buttonSpritesEnd) < piVar7) {
     uVar2 = 0;
   }
   if (uVar2 != 0) {
@@ -165,11 +165,11 @@ UI_Menu::~UI_Menu()
       piVar7 = piVar7 + 1;
     } while (uVar4 != uVar2);
   }
-  *(undefined4 *)((char *)this + 0x448) = *(undefined4 *)((char *)this + 0x444);
+  (*(undefined4 *)&this->buttonSpritesEnd) = (*(undefined4 *)&this->buttonSpritesBegin);
   uVar4 = 0;
-  piVar7 = *(int **)((char *)this + 0x438);
-  uVar2 = (uint)((int)*(int **)((char *)this + 0x43c) + (3 - (int)piVar7)) >> 2;
-  if (*(int **)((char *)this + 0x43c) < piVar7) {
+  piVar7 = (*(int **)&this->textsBegin);
+  uVar2 = (uint)((int)(*(int **)&this->textsEnd) + (3 - (int)piVar7)) >> 2;
+  if ((*(int **)&this->textsEnd) < piVar7) {
     uVar2 = 0;
   }
   if (uVar2 != 0) {
@@ -181,10 +181,10 @@ UI_Menu::~UI_Menu()
       piVar7 = piVar7 + 1;
     } while (uVar4 != uVar2);
   }
-  *(undefined4 *)((char *)this + 0x43c) = *(undefined4 *)((char *)this + 0x438);
-  pvVar1 = *(void **)((char *)this + 0x468);
+  (*(undefined4 *)&this->textsEnd) = (*(undefined4 *)&this->textsBegin);
+  pvVar1 = this->buttonsBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x470) - (int)pvVar1 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)&this->buttonsCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -192,13 +192,13 @@ UI_Menu::~UI_Menu()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_0056fac9;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x468) = 0;
-    *(undefined4 *)((char *)this + 0x46c) = 0;
-    *(undefined4 *)((char *)this + 0x470) = 0;
+    (*(undefined4 *)&this->buttonsBegin) = 0;
+    (*(undefined4 *)&this->buttonsEnd) = 0;
+    (*(undefined4 *)&this->buttonsCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x45c);
+  pvVar1 = this->field_0x45cBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x464) - (int)pvVar1 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)&this->field_0x45cCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -206,13 +206,13 @@ UI_Menu::~UI_Menu()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_0056fac9;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x45c) = 0;
-    *(undefined4 *)((char *)this + 0x460) = 0;
-    *(undefined4 *)((char *)this + 0x464) = 0;
+    (*(undefined4 *)&this->field_0x45cBegin) = 0;
+    (*(undefined4 *)&this->field_0x45cEnd) = 0;
+    (*(undefined4 *)&this->field_0x45cCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x450);
+  pvVar1 = this->backgroundsBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x458) - (int)pvVar1 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)&this->backgroundsCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -220,13 +220,13 @@ UI_Menu::~UI_Menu()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_0056fac9;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x450) = 0;
-    *(undefined4 *)((char *)this + 0x454) = 0;
-    *(undefined4 *)((char *)this + 0x458) = 0;
+    (*(undefined4 *)&this->backgroundsBegin) = 0;
+    (*(undefined4 *)&this->backgroundsEnd) = 0;
+    (*(undefined4 *)&this->backgroundsCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x444);
+  pvVar1 = this->buttonSpritesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x44c) - (int)pvVar1 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)&this->buttonSpritesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -234,13 +234,13 @@ UI_Menu::~UI_Menu()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_0056fac9;
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x444) = 0;
-    *(undefined4 *)((char *)this + 0x448) = 0;
-    *(undefined4 *)((char *)this + 0x44c) = 0;
+    (*(undefined4 *)&this->buttonSpritesBegin) = 0;
+    (*(undefined4 *)&this->buttonSpritesEnd) = 0;
+    (*(undefined4 *)&this->buttonSpritesCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x438);
+  pvVar1 = this->textsBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar5 = (nothrow_t *)(*(int *)((char *)this + 0x440) - (int)pvVar1 & 0xfffffffc);
+    pnVar5 = (nothrow_t *)((*(int *)&this->textsCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar5) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -252,13 +252,13 @@ LAB_0056fac9:
       }
     }
     operator_delete(pvVar3,pnVar5);
-    *(undefined4 *)((char *)this + 0x438) = 0;
-    *(undefined4 *)((char *)this + 0x43c) = 0;
-    *(undefined4 *)((char *)this + 0x440) = 0;
+    (*(undefined4 *)&this->textsBegin) = 0;
+    (*(undefined4 *)&this->textsEnd) = 0;
+    (*(undefined4 *)&this->textsCap) = 0;
   }
-  *(undefined ***)this = ScreenElement::vftable;
+  *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -272,10 +272,10 @@ void UI_Menu::cleanupRender()
   int *piVar2;
   uint uVar3;
   
-  piVar2 = *(int **)((char *)this + 0x450);
-  uVar1 = (uint)((int)*(int **)((char *)this + 0x454) + (3 - (int)piVar2)) >> 2;
+  piVar2 = (*(int **)&this->backgroundsBegin);
+  uVar1 = (uint)((int)(*(int **)&this->backgroundsEnd) + (3 - (int)piVar2)) >> 2;
   uVar3 = 0;
-  if (*(int **)((char *)this + 0x454) < piVar2) {
+  if ((*(int **)&this->backgroundsEnd) < piVar2) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -287,11 +287,11 @@ void UI_Menu::cleanupRender()
       piVar2 = piVar2 + 1;
     } while (uVar3 != uVar1);
   }
-  *(undefined4 *)((char *)this + 0x454) = *(undefined4 *)((char *)this + 0x450);
+  (*(undefined4 *)&this->backgroundsEnd) = (*(undefined4 *)&this->backgroundsBegin);
   uVar3 = 0;
-  piVar2 = *(int **)((char *)this + 0x444);
-  uVar1 = (uint)((int)*(int **)((char *)this + 0x448) + (3 - (int)piVar2)) >> 2;
-  if (*(int **)((char *)this + 0x448) < piVar2) {
+  piVar2 = (*(int **)&this->buttonSpritesBegin);
+  uVar1 = (uint)((int)(*(int **)&this->buttonSpritesEnd) + (3 - (int)piVar2)) >> 2;
+  if ((*(int **)&this->buttonSpritesEnd) < piVar2) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -303,11 +303,11 @@ void UI_Menu::cleanupRender()
       piVar2 = piVar2 + 1;
     } while (uVar3 != uVar1);
   }
-  *(undefined4 *)((char *)this + 0x448) = *(undefined4 *)((char *)this + 0x444);
+  (*(undefined4 *)&this->buttonSpritesEnd) = (*(undefined4 *)&this->buttonSpritesBegin);
   uVar3 = 0;
-  piVar2 = *(int **)((char *)this + 0x438);
-  uVar1 = (uint)((int)*(int **)((char *)this + 0x43c) + (3 - (int)piVar2)) >> 2;
-  if (*(int **)((char *)this + 0x43c) < piVar2) {
+  piVar2 = (*(int **)&this->textsBegin);
+  uVar1 = (uint)((int)(*(int **)&this->textsEnd) + (3 - (int)piVar2)) >> 2;
+  if ((*(int **)&this->textsEnd) < piVar2) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -319,7 +319,7 @@ void UI_Menu::cleanupRender()
       piVar2 = piVar2 + 1;
     } while (uVar3 != uVar1);
   }
-  *(undefined4 *)((char *)this + 0x43c) = *(undefined4 *)((char *)this + 0x438);
+  (*(undefined4 *)&this->textsEnd) = (*(undefined4 *)&this->textsBegin);
   return;
 }
 
@@ -336,10 +336,10 @@ bool UI_Menu::recheckButtonPressed(float param_2, float param_3)
   uint uVar6;
   
   uVar3 = 0;
-  piVar5 = *(int **)((char *)this + 0x468);
+  piVar5 = (*(int **)&this->buttonsBegin);
   bVar4 = false;
-  uVar6 = (uint)((int)*(int **)((char *)this + 0x46c) + (3 - (int)piVar5)) >> 2;
-  if (*(int **)((char *)this + 0x46c) < piVar5) {
+  uVar6 = (uint)((int)(*(int **)&this->buttonsEnd) + (3 - (int)piVar5)) >> 2;
+  if ((*(int **)&this->buttonsEnd) < piVar5) {
     uVar6 = 0;
   }
   if (uVar6 != 0) {
@@ -394,7 +394,7 @@ void UI_Menu::render()
   // [cookie] pcVar4 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))();
-  if (g_gameLogic[5] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[5] == (byte)0x0) {
     if ((*(int *)((char *)this + 0x278) != 0) &&
        (iVar1 = *(int *)(*(int *)((char *)this + 0x278) + 300), iVar1 != 0)) {
       *(undefined1 *)(iVar1 + 5) = 0;
@@ -404,27 +404,27 @@ void UI_Menu::render()
     if (!bVar3) {
       ghidra::lib::_Traits_equal___x28_x29("",0,pcVar4,unaff_EDI);
       pAStack_60 = (AnimationFrames *)0x56fd54;
-      strUsingArgs(&stack0xffffffb0);
-      pUVar5 = UIText::create();
+      strUsingArgs((char *)&stack0xffffffb0);
+      pUVar5 = UIText::create(*(std::string *)(&stack0xffffffb0), 0.0f, false);
       // [seh] local_8 = 0;
       local_14 = pUVar5;
       (**(code **)(*(int *)pUVar5 + 0xa0))();
       // [seh] local_8 = 0xffffffff;
       (**(code **)(*(int *)pUVar5 + 0x48))();
       (**(code **)(*(int *)this + 0x108))();
-      ppAVar2 = *(AnimationFrames ***)((char *)this + 0x43c);
-      if (*(AnimationFrames ***)((char *)this + 0x440) == ppAVar2) {
+      ppAVar2 = (*(AnimationFrames ***)&this->textsEnd);
+      if ((*(AnimationFrames ***)&this->textsCap) == ppAVar2) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)((char *)this + 0x438),ppAVar2,(AnimationFrames **)&local_14);
+                  ((ghidra::vector *)&this->textsBegin,ppAVar2,(AnimationFrames **)&local_14);
         pUVar5 = local_14;
       }
       else {
         *ppAVar2 = (AnimationFrames *)pUVar5;
-        *(int *)((char *)this + 0x43c) = *(int *)((char *)this + 0x43c) + 4;
+        (*(int *)&this->textsEnd) = (*(int *)&this->textsEnd) + 4;
       }
       uStack_64 = uStack_64 & 0xffffff00;
       ghidra::str::assign((std::string *)&uStack_64,"white.png",9);
-      local_18 = (AnimationFrames *)loadSprite();
+      local_18 = (AnimationFrames *)loadSprite(*(std::string *)(&uStack_64));
       iVar1 = *(int *)local_18;
       (**(code **)(*(int *)pUVar5 + 0xb0))();
       pAVar7 = local_18;
@@ -440,27 +440,26 @@ void UI_Menu::render()
       pAStack_60 = pAVar7;
       uStack_64 = 0x56fec8;
       (**(code **)(*(int *)this + 0x10c))();
-      ppAVar2 = *(AnimationFrames ***)((char *)this + 0x454);
-      if (*(AnimationFrames ***)((char *)this + 0x458) == ppAVar2) {
-        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x450),ppAVar2,&local_18);
+      ppAVar2 = (*(AnimationFrames ***)&this->backgroundsEnd);
+      if ((*(AnimationFrames ***)&this->backgroundsCap) == ppAVar2) {
+        ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->backgroundsBegin,ppAVar2,&local_18);
       }
       else {
         *ppAVar2 = pAVar7;
-        *(int *)((char *)this + 0x454) = *(int *)((char *)this + 0x454) + 4;
+        (*(int *)&this->backgroundsEnd) = (*(int *)&this->backgroundsEnd) + 4;
       }
     }
-    puVar6 = *(undefined4 **)((char *)this + 0x468);
+    puVar6 = (*(undefined4 **)&this->buttonsBegin);
     local_18 = (AnimationFrames *)0x0;
     pAVar7 = (AnimationFrames *)
-             ((uint)((int)*(undefined4 **)((char *)this + 0x46c) + (3 - (int)puVar6)) >> 2);
-    if (*(undefined4 **)((char *)this + 0x46c) < puVar6) {
+             ((uint)((int)(*(undefined4 **)&this->buttonsEnd) + (3 - (int)puVar6)) >> 2);
+    if ((*(undefined4 **)&this->buttonsEnd) < puVar6) {
       pAVar7 = (AnimationFrames *)0x0;
     }
     if (pAVar7 != (AnimationFrames *)0x0) {
       do {
-        ButtonElement::render
-                  ((ButtonElement *)*puVar6,(int)((char *)this + 0x438),(ghidra::vector *)((char *)this + 0x438),
-                   (ghidra::vector *)((char *)this + 0x444),(Node *)this);
+        ((ButtonElement *)*puVar6)->render((int)&this->textsBegin,(ghidra::vector *)&this->textsBegin,
+(ghidra::vector *)&this->buttonSpritesBegin,(Node *)this);
         puVar6 = puVar6 + 1;
         local_18 = local_18 + 1;
       } while (local_18 != pAVar7);
@@ -485,44 +484,44 @@ void UI_Menu::specialDataCheckFunction(float param_1)
   int iVar5;
   Menu *apMStack_c [2];
   
-  if (g_gameLogic[5] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[5] == (byte)0x0) {
     apMStack_c[0] = (Menu *)this;
-    if (((char *)this)[0x428] != (byte)0x0) {
-      ((char *)this)[0x428] = (byte)0x0;
+    if (this->needsRefresh != (byte)0x0) {
+      this->needsRefresh = (byte)0x0;
       (**(code **)(*(int *)this + 0x294))();
     }
-    if (*(int *)(g_gameLogic + 0x144) != -1) {
-      g_gameLogic[0x1c4] = (byte)0x0;
-      clearMenu(this);
-      iVar5 = *(int *)(g_gameLogic + 0x144);
+    if (*(int *)((char *)g_gameLogic + 0x144) != -1) {
+      ((byte *)(g_gameLogic))[0x1c4] = 0;
+      clearMenu();
+      iVar5 = *(int *)((char *)g_gameLogic + 0x144);
       this_00 = ghidra::any_singleton();
       pMVar2 = (this_00)->getMenu(iVar5);
-      *(Menu **)((char *)this + 0x474) = pMVar2;
-      if (*(int **)(pMVar2 + 0x34c) != (int *)0x0) {
+      this->currentMenu = pMVar2;
+      if (*(int **)((char *)pMVar2 + 0x34c) != (int *)0x0) {
         apMStack_c[0] = pMVar2;
-        (**(code **)(**(int **)(pMVar2 + 0x34c) + 8))(apMStack_c);
+        (**(code **)(**(int **)((char *)pMVar2 + 0x34c) + 8))(apMStack_c);
       }
-      changedMenu(this);
-      *(undefined4 *)((char *)this + 0x430) = 0;
-      updateButtonSelected(this);
+      changedMenu();
+      this->selectedIndex = 0;
+      updateButtonSelected();
       (**(code **)(*(int *)this + 0x294))();
       iVar5 = -1;
       SVar4 = 8;
       pSVar3 = ShipData::currentlyBoardedShip;
       this_01 = ghidra::any_singleton();
       (this_01)->playSound(pSVar3, SVar4, iVar5);
-      *(undefined4 *)(g_gameLogic + 0x144) = 0xffffffff;
+      *(undefined4 *)((char *)g_gameLogic + 0x144) = 0xffffffff;
       (**(code **)(*(int *)this + 0x294))();
       return;
     }
-    if (g_gameLogic[0x60] != (byte)0x0) {
-      g_gameLogic[0x60] = (byte)0x0;
-      piVar1 = *(int **)(*(Menu **)((char *)this + 0x474) + 0x34c);
+    if (((byte *)g_gameLogic)[0x60] != (byte)0x0) {
+      ((byte *)(g_gameLogic))[0x60] = 0;
+      piVar1 = *(int **)(this->currentMenu + 0x34c);
       if (piVar1 != (int *)0x0) {
-        apMStack_c[0] = *(Menu **)((char *)this + 0x474);
+        apMStack_c[0] = this->currentMenu;
         (**(code **)(*piVar1 + 8))(apMStack_c);
       }
-      changedMenu(this);
+      changedMenu();
       (**(code **)(*(int *)this + 0x294))();
     }
   }
@@ -546,8 +545,8 @@ void UI_Menu::mouseMove(undefined4 param_2, float param_3)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (g_gameLogic[5] == (byte)0x0) {
-    bVar1 = recheckButtonPressed(this,param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
+  if (((byte *)g_gameLogic)[5] == (byte)0x0) {
+    bVar1 = recheckButtonPressed(param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
     if (bVar1) {
       (**(code **)(*(int *)this + 0x294))(uVar2);
     }
@@ -576,21 +575,21 @@ void UI_Menu::mouseUp(undefined4 param_2, float param_3)
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (g_gameLogic[5] == (byte)0x0) {
-    recheckButtonPressed(this,param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
-    for (puVar2 = *(undefined4 **)((char *)this + 0x468); puVar2 != *(undefined4 **)((char *)this + 0x46c);
+  if (((byte *)g_gameLogic)[5] == (byte)0x0) {
+    recheckButtonPressed(param_2,(float)*(int *)((char *)this + 0x2a4) - param_3);
+    for (puVar2 = (*(undefined4 **)&this->buttonsBegin); puVar2 != (*(undefined4 **)&this->buttonsEnd);
         puVar2 = puVar2 + 1) {
-      if (((ButtonElement *)*puVar2)[4] != (byte)0x0) {
-        triggerButton(this,(ButtonElement *)*puVar2);
+      if (((byte *)(ButtonElement *)*puVar2)[4] != (byte)0x0) {
+        triggerButton((ButtonElement *)*puVar2);
         break;
       }
     }
-    *(undefined4 *)((char *)this + 0x430) = 0xffffffff;
-    updateButtonSelected(this);
-    piVar3 = *(int **)((char *)this + 0x468);
+    this->selectedIndex = 0xffffffff;
+    updateButtonSelected();
+    piVar3 = (*(int **)&this->buttonsBegin);
     uVar4 = 0;
-    uVar5 = (uint)((int)*(int **)((char *)this + 0x46c) + (3 - (int)piVar3)) >> 2;
-    if (*(int **)((char *)this + 0x46c) < piVar3) {
+    uVar5 = (uint)((int)(*(int **)&this->buttonsEnd) + (3 - (int)piVar3)) >> 2;
+    if ((*(int **)&this->buttonsEnd) < piVar3) {
       uVar5 = 0;
     }
     if (uVar5 != 0) {
@@ -622,9 +621,9 @@ void UI_Menu::mouseHoverCancel()
   uint uVar4;
   
   uVar3 = 0;
-  piVar2 = *(int **)((char *)this + 0x468);
-  uVar4 = (uint)((int)*(int **)((char *)this + 0x46c) + (3 - (int)piVar2)) >> 2;
-  if (*(int **)((char *)this + 0x46c) < piVar2) {
+  piVar2 = (*(int **)&this->buttonsBegin);
+  uVar4 = (uint)((int)(*(int **)&this->buttonsEnd) + (3 - (int)piVar2)) >> 2;
+  if ((*(int **)&this->buttonsEnd) < piVar2) {
     uVar4 = 0;
   }
   if (uVar4 != 0) {
@@ -683,23 +682,23 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
   if (param_1 != (ButtonElement *)0x0) {
     iVar13 = *(int *)param_1;
     if (iVar13 == -2) {
-      if (*(int *)(*(int *)((char *)this + 0x474) + 0x27c) != -1) {
-        clearMenu(this);
-        iVar13 = *(int *)(*(int *)((char *)this + 0x474) + 0x27c);
+      if (*(int *)((*(int *)&this->currentMenu) + 0x27c) != -1) {
+        clearMenu();
+        iVar13 = *(int *)((*(int *)&this->currentMenu) + 0x27c);
         this_00 = ghidra::any_singleton();
         pMVar5 = (this_00)->getMenu(iVar13);
-        *(Menu **)((char *)this + 0x474) = pMVar5;
+        this->currentMenu = pMVar5;
         pGVar1 = g_gameLogic;
-        g_gameLogic[0x1c4] = (byte)0x0;
-        pGVar1[0xa4] = (byte)0x0;
-        piVar7 = *(int **)(*(int *)((char *)this + 0x474) + 0x34c);
+        ((byte *)(g_gameLogic))[0x1c4] = 0;
+        ((byte *)(pGVar1))[0xa4] = 0;
+        piVar7 = *(int **)((*(int *)&this->currentMenu) + 0x34c);
         if (piVar7 != (int *)0x0) {
-          local_30 = *(int *)((char *)this + 0x474);
+          local_30 = (*(int *)&this->currentMenu);
           (**(code **)(*piVar7 + 8))();
         }
-        changedMenu(this);
-        *(undefined4 *)((char *)this + 0x430) = 0;
-        updateButtonSelected(this);
+        changedMenu();
+        this->selectedIndex = 0;
+        updateButtonSelected();
         iVar13 = -1;
         SVar12 = 9;
         uStack_5c = 0x57033f;
@@ -710,8 +709,8 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
       }
     }
     else if (iVar13 == -6) {
-      if ((*(int *)((char *)this + 0x434) != -1) && (0 < *(int *)((char *)this + 0x42c))) {
-        performPrev(this);
+      if ((this->pageLimit != -1) && (0 < this->pageStart)) {
+        performPrev();
         iVar13 = -1;
         SVar12 = 9;
         uStack_5c = 0x570376;
@@ -722,28 +721,28 @@ bool UI_Menu::triggerButton(ButtonElement * param_1)
       }
     }
     else if (iVar13 == -7) {
-      bVar2 = canNext(this);
+      bVar2 = canNext();
       if (bVar2) {
-        performNext(this_01);
+        (this_01)->performNext();
         ShipInterface::soundHigh(pSVar4);
       }
     }
     else {
-      for (puVar8 = *(undefined4 **)(*(int *)((char *)this + 0x474) + 0x31c);
-          puVar8 != *(undefined4 **)(*(int *)((char *)this + 0x474) + 800); puVar8 = puVar8 + 1) {
+      for (puVar8 = *(undefined4 **)((*(int *)&this->currentMenu) + 0x31c);
+          puVar8 != *(undefined4 **)((*(int *)&this->currentMenu) + 800); puVar8 = puVar8 + 1) {
         piVar7 = (int *)*puVar8;
         if (*piVar7 == iVar13) goto LAB_005703cf;
       }
       piVar7 = (int *)0x0;
 LAB_005703cf:
       ghidra::str::ctor(abStack_64,(std::string *)(piVar7 + 0xd));
-      splitStringBy();
+      splitStringBy(*(std::string *)(abStack_64), ',');
       // [seh] local_8 = 0;
       for (pbVar11 = local_3c; pbVar11 != local_38; pbVar11 = pbVar11 + 0x18) {
         ghidra::str::ctor((std::string *)local_2c,pbVar11);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
         ghidra::str::ctor(abStack_64,(std::string *)local_2c);
-        bVar2 = Menu::triggerValid();
+        bVar2 = Menu::triggerValid(*(std::string *)(abStack_64));
         if (bVar2) {
           ghidra::str::ctor(abStack_64,(std::string *)local_2c);
           runTrigger(this);
@@ -813,13 +812,13 @@ void UI_Menu::runTrigger(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor(abStack_48,(std::string *)&param_2);
-  splitStringBy();
+  splitStringBy(*(std::string *)(abStack_48), '=');
   iVar6 = local_20;
   // [seh] local_8._0_1_ = 1;
   bVar3 = ghidra::lib::_Traits_equal___x28_x29("quit",4,(char *)pSVar4,unaff_EDI);
   if (bVar3) {
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-      local_14 = operator_new(0x418);
+      local_14 = (PresentationInterface *)operator_new(0x418);
       // [seh] local_8._0_1_ = 2;
       ghidra::Singleton<void>::instance =
            (PresentationInterface *)new ((void *)(local_14)) PresentationInterface();
@@ -829,7 +828,7 @@ void UI_Menu::runTrigger(void * param_2)
     pSVar5 = ghidra::any_singleton();
     (pSVar5)->shutdown();
     this_00 = cocos2d::Director::getInstance();
-    cocos2d::Director::end(this_00);
+    (this_00)->end();
     goto LAB_00570bd0;
   }
   bVar3 = ghidra::lib::_Traits_equal___x28_x29("menu",4,(char *)pSVar4,unaff_EDI);
@@ -839,22 +838,22 @@ void UI_Menu::runTrigger(void * param_2)
       pcVar13 = *(char **)pcVar13;
     }
     iVar6 = atoi(pcVar13);
-    g_gameLogic[0x1c4] = (byte)0x0;
-    clearMenu(this);
+    ((byte *)(g_gameLogic))[0x1c4] = 0;
+    clearMenu();
     this_01 = ghidra::any_singleton();
     pMVar7 = (this_01)->getMenu(iVar6);
-    *(Menu **)((char *)this + 0x474) = pMVar7;
-    if (*(int *)(pMVar7 + 0x34c) != 0) {
+    this->currentMenu = pMVar7;
+    if (*(int *)((char *)pMVar7 + 0x34c) != 0) {
       local_14 = (PresentationInterface *)pMVar7;
-      if (*(int **)(pMVar7 + 0x34c) == (int *)0x0) {
+      if (*(int **)((char *)pMVar7 + 0x34c) == (int *)0x0) {
                     // WARNING: Subroutine does not return
         std::_Xbad_function_call();
       }
-      (**(code **)(**(int **)(pMVar7 + 0x34c) + 8))();
+      (**(code **)(**(int **)((char *)pMVar7 + 0x34c) + 8))();
     }
-    changedMenu(this);
-    *(undefined4 *)((char *)this + 0x430) = 0;
-    updateButtonSelected(this);
+    changedMenu();
+    this->selectedIndex = 0;
+    updateButtonSelected();
     (**(code **)(*(int *)this + 0x294))();
     iVar6 = -1;
     SVar15 = 8;
@@ -886,10 +885,10 @@ void UI_Menu::runTrigger(void * param_2)
         pcVar13 = *(char **)pcVar13;
       }
       iVar6 = atoi(pcVar13);
-      *(int *)(g_gameLogic + 0x74) = iVar6;
-      ghidra::str::assign((std::string *)(g_gameData + 0xb4),"objectsinspace",0xe);
-      g_gameLogic[0xa4] = (byte)0x0;
-      changedMenu(this);
+      *(int *)((char *)g_gameLogic + 0x74) = iVar6;
+      ghidra::str::assign((std::string *)((char *)g_gameData + 0xb4),"objectsinspace",0xe);
+      ((byte *)(g_gameLogic))[0xa4] = 0;
+      changedMenu();
       (**(code **)(*(int *)this + 0x294))();
       uStack_40 = 0x570bcd;
       debugPrint("DETAIL","Selected save slot %d");
@@ -900,49 +899,49 @@ void UI_Menu::runTrigger(void * param_2)
   if (!bVar3) goto LAB_00570bd0;
   iVar1 = (local_1c - iVar6) / 0x18;
   if (iVar1 == 1) {
-    ghidra::str::assign((std::string *)(g_gameData + 0xb4),"",0);
+    ghidra::str::assign((std::string *)((char *)g_gameData + 0xb4),"",0);
   }
   else {
     bVar3 = ghidra::lib::_Traits_equal___x28_x29("%ANYSINGLE",10,(char *)pSVar4,unaff_EDI);
     if (bVar3) {
-      ghidra::str::ctor(abStack_48,(std::string *)(g_gameData + 0xb4));
-      pSVar8 = GameData::getScenario();
-      if ((pSVar8 == (Scenario *)0x0) || (*(int *)(pSVar8 + 0x6c) != 2)) {
-        for (puVar9 = *(undefined4 **)(g_gameData + 0x60);
-            puVar9 != *(undefined4 **)(g_gameData + 100); puVar9 = puVar9 + 1) {
+      ghidra::str::ctor(abStack_48,(std::string *)((char *)g_gameData + 0xb4));
+      pSVar8 = GameData::getScenario(*(std::string *)(abStack_48));
+      if ((pSVar8 == (Scenario *)0x0) || (*(int *)((char *)pSVar8 + 0x6c) != 2)) {
+        for (puVar9 = *(undefined4 **)((char *)g_gameData + 0x60);
+            puVar9 != *(undefined4 **)((char *)g_gameData + 100); puVar9 = puVar9 + 1) {
           if (*(int *)((std::string *)*puVar9 + 0x6c) == 2) {
             ghidra::lib::basic_string__operator_x3d
-                      ((std::string *)(g_gameData + 0xb4),(std::string *)*puVar9);
+                      ((std::string *)((char *)g_gameData + 0xb4),(std::string *)*puVar9);
             break;
           }
         }
       }
       pGVar2 = g_gameLogic;
-      g_gameLogic[0x1c4] = (byte)0x0;
-      if (*(int *)(pSVar8 + 0x6c) == 1) {
-        if (*(int *)(pGVar2 + 0x74) != -1) {
+      ((byte *)(g_gameLogic))[0x1c4] = 0;
+      if (*(int *)((char *)pSVar8 + 0x6c) == 1) {
+        if (*(int *)((char *)pGVar2 + 0x74) != -1) {
           ghidra::any_singleton();
-          bVar3 = (this_02)->saveExists(*(int *)(g_gameLogic + 0x74));
+          bVar3 = (this_02)->saveExists(*(int *)((char *)g_gameLogic + 0x74));
           if (bVar3) {
             local_14 = (PresentationInterface *)&stack0xffffffb4;
             ghidra::str::assign((std::string *)&stack0xffffffb4,"can_begin_game",0xe);
             // [seh] local_8._0_1_ = 3;
             pFVar10 = ghidra::any_singleton();
             // [seh] local_8._0_1_ = 1;
-            (pFVar10)->setFlag();
+            (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
             local_14 = (PresentationInterface *)&stack0xffffffb4;
             ghidra::str::assign((std::string *)&stack0xffffffb4,"can_delete_save",0xf);
             // [seh] local_8._0_1_ = 4;
             pFVar10 = ghidra::any_singleton();
             // [seh] local_8._0_1_ = 1;
-            (pFVar10)->setFlag();
+            (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), true);
             local_14 = (PresentationInterface *)&stack0xffffffb4;
             ghidra::str::assign((std::string *)&stack0xffffffb4,"can_continue_game",0x11)
             ;
             // [seh] local_8._0_1_ = 5;
             pFVar10 = ghidra::any_singleton();
             // [seh] local_8._0_1_ = 1;
-            (pFVar10)->setFlag();
+            (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), true);
             local_14 = (PresentationInterface *)&stack0xffffffb4;
             ghidra::str::assign
                       ((std::string *)&stack0xffffffb4,"can_confirm_delete_save",0x17);
@@ -955,19 +954,19 @@ void UI_Menu::runTrigger(void * param_2)
         // [seh] local_8._0_1_ = 7;
         pFVar10 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 1;
-        (pFVar10)->setFlag();
+        (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), true);
         local_14 = (PresentationInterface *)&stack0xffffffb4;
         ghidra::str::assign((std::string *)&stack0xffffffb4,"can_delete_save",0xf);
         // [seh] local_8._0_1_ = 8;
         pFVar10 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 1;
-        (pFVar10)->setFlag();
+        (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
         local_14 = (PresentationInterface *)&stack0xffffffb4;
         ghidra::str::assign((std::string *)&stack0xffffffb4,"can_continue_game",0x11);
         // [seh] local_8._0_1_ = 9;
         pFVar10 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 1;
-        (pFVar10)->setFlag();
+        (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
         local_14 = (PresentationInterface *)&stack0xffffffb4;
         ghidra::str::assign
                   ((std::string *)&stack0xffffffb4,"can_confirm_delete_save",0x17);
@@ -979,19 +978,19 @@ void UI_Menu::runTrigger(void * param_2)
         // [seh] local_8._0_1_ = 0xb;
         pFVar10 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 1;
-        (pFVar10)->setFlag();
+        (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), true);
         local_14 = (PresentationInterface *)&stack0xffffffb4;
         ghidra::str::assign((std::string *)&stack0xffffffb4,"can_delete_save",0xf);
         // [seh] local_8._0_1_ = 0xc;
         pFVar10 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 1;
-        (pFVar10)->setFlag();
+        (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
         local_14 = (PresentationInterface *)&stack0xffffffb4;
         ghidra::str::assign((std::string *)&stack0xffffffb4,"can_continue_game",0x11);
         // [seh] local_8._0_1_ = 0xd;
         pFVar10 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 1;
-        (pFVar10)->setFlag();
+        (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
         local_14 = (PresentationInterface *)&stack0xffffffb4;
         ghidra::str::assign
                   ((std::string *)&stack0xffffffb4,"can_confirm_delete_save",0x17);
@@ -1000,20 +999,20 @@ void UI_Menu::runTrigger(void * param_2)
 LAB_00570a95:
       pFVar10 = ghidra::any_singleton();
       // [seh] local_8._0_1_ = 1;
-      (pFVar10)->setFlag();
+      (pFVar10)->setFlag(*(std::string *)(&stack0xffffffb4), false);
     }
     else if (iVar1 == 1) {
-      ghidra::str::assign((std::string *)(g_gameData + 0xb4),"",0);
+      ghidra::str::assign((std::string *)((char *)g_gameData + 0xb4),"",0);
     }
     else {
       ghidra::lib::basic_string__operator_x3d
-                ((std::string *)(g_gameData + 0xb4),(std::string *)(iVar6 + 0x18));
+                ((std::string *)((char *)g_gameData + 0xb4),(std::string *)(iVar6 + 0x18));
     }
   }
   uStack_40 = 0x570aee;
   debugPrint("DETAIL","Selected scenario %s");
   ShipInterface::soundHigh(pSVar4);
-  changedMenu(this);
+  changedMenu();
   (**(code **)(*(int *)this + 0x294))();
 LAB_00570bd0:
   ghidra::lib::vector___Tidy((ghidra::vector *)&local_20);
@@ -1068,19 +1067,19 @@ void UI_Menu::clearMenu()
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar3;
-  removeButtonData(this);
-  iVar8 = *(int *)((char *)this + 0x474);
+  removeButtonData();
+  iVar8 = (*(int *)&this->currentMenu);
   uStack_58 = 0x570c8a;
   bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
   if (!bVar2) {
     ghidra::str::ctor(abStack_64,(std::string *)(iVar8 + 0x280));
-    splitStringBy();
+    splitStringBy(*(std::string *)(abStack_64), ',');
     // [seh] local_8 = 0;
     for (pbVar7 = local_3c; pbVar7 != local_38; pbVar7 = pbVar7 + 0x18) {
       ghidra::str::ctor((std::string *)local_2c,pbVar7);
       // [seh] local_8 = CONCAT31(local_8._1_3_,1);
       ghidra::str::ctor(abStack_64,(std::string *)local_2c);
-      bVar2 = Menu::triggerValid();
+      bVar2 = Menu::triggerValid(*(std::string *)(abStack_64));
       if (bVar2) {
         ghidra::str::ctor(abStack_64,(std::string *)local_2c);
         runTrigger(this);
@@ -1100,7 +1099,7 @@ void UI_Menu::clearMenu()
     }
     // [seh] local_8 = 0xffffffff;
     ghidra::lib::vector___Tidy((ghidra::vector *)&local_3c);
-    iVar8 = *(int *)((char *)this + 0x474);
+    iVar8 = (*(int *)&this->currentMenu);
   }
   pbVar7 = *(std::string **)(iVar8 + 0x310);
   pbVar1 = *(std::string **)(iVar8 + 0x314);
@@ -1111,14 +1110,14 @@ void UI_Menu::clearMenu()
       return;
     }
     ghidra::str::ctor((std::string *)local_2c,pbVar7);
-    local_30 = &stack0xffffff98;
+    local_30 = (undefined1 *)&stack0xffffff98;
     // [seh] local_8 = 2;
     ghidra::str::ctor
               ((std::string *)&stack0xffffff98,(std::string *)local_2c);
     // [seh] local_8._0_1_ = 3;
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-    (pFVar4)->setFlag();
+    (pFVar4)->setFlag(*(std::string *)(&stack0xffffff98), false);
     // [seh] local_8 = 0xffffffff;
     if (0xf < local_18) {
       pnVar6 = (nothrow_t *)(local_18 + 1);
@@ -1152,11 +1151,11 @@ void UI_Menu::removeButtonData()
   nothrow_t *pnVar6;
   undefined4 *puVar7;
   
-  puVar1 = *(undefined4 **)((char *)this + 0x46c);
-  puVar7 = *(undefined4 **)((char *)this + 0x468);
+  puVar1 = (*(undefined4 **)&this->buttonsEnd);
+  puVar7 = (*(undefined4 **)&this->buttonsBegin);
   do {
     if (puVar7 == puVar1) {
-      *(undefined4 *)((char *)this + 0x46c) = *(undefined4 *)((char *)this + 0x468);
+      (*(undefined4 *)&this->buttonsEnd) = (*(undefined4 *)&this->buttonsBegin);
       return;
     }
     pvVar2 = (void *)*puVar7;
@@ -1236,16 +1235,16 @@ void UI_Menu::changedMenu()
   // [cookie] pcVar6 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar6;
-  removeButtonData(this);
+  removeButtonData();
   local_58 = *(int *)((char *)this + 0x2a4) / 6;
   local_5c = (AnimationFrames *)0x0;
-  iVar1 = *(int *)((char *)this + 0x474);
+  iVar1 = (*(int *)&this->currentMenu);
   if ((uint)(*(int *)(iVar1 + 800) - *(int *)(iVar1 + 0x31c) >> 2) < 9) {
-    *(undefined4 *)((char *)this + 0x434) = 0xffffffff;
+    this->pageLimit = 0xffffffff;
     iVar15 = -1;
   }
   else {
-    *(undefined4 *)((char *)this + 0x434) = 8;
+    this->pageLimit = 8;
     iVar15 = 8;
   }
   pAVar14 = *(AnimationFrames **)(iVar1 + 0x31c);
@@ -1254,10 +1253,10 @@ void UI_Menu::changedMenu()
     local_4c = (AnimationFrames *)0x0;
     do {
       local_50 = *(int *)pAVar14;
-      if ((*(int *)((char *)this + 0x434) == -1) ||
-         ((*(int *)((char *)this + 0x42c) <= (int)local_5c &&
-          ((int)local_5c < *(int *)((char *)this + 0x434) + *(int *)((char *)this + 0x42c))))) {
-        pBVar7 = operator_new(0x3c);
+      if ((this->pageLimit == -1) ||
+         ((this->pageStart <= (int)local_5c &&
+          ((int)local_5c < this->pageLimit + this->pageStart)))) {
+        pBVar7 = (ButtonElement *)operator_new(0x3c);
         // [seh] local_8 = 0;
         local_54 = pBVar7;
         ghidra::str::ctor(abStack_94,(std::string *)(local_50 + 4));
@@ -1267,11 +1266,11 @@ void UI_Menu::changedMenu()
         *(float *)(pAVar8 + 0x28) = (float)((*(int *)((char *)this + 0x2a4) - (int)local_4c) - local_58);
         uStack_88 = 0x570fe0;
         local_60 = pAVar8;
-        pSVar9 = (Size *)cocos2d::Size::Size(local_68,128.0,15.0);
-        cocos2d::Size::operator=((Size *)(pAVar8 + 0x2c),pSVar9);
+        pSVar9 = (Size *)new (local_68) cocos2d::Size(128.0,15.0);
+        ((Size *)(pAVar8 + 0x2c))->operator=(*pSVar9);
         pAVar8[8] = (AnimationFrames)0x1;
-        if (*(int *)(*(int *)((char *)this + 0x474) + 0x374) != 0) {
-          piVar2 = *(int **)(*(int *)((char *)this + 0x474) + 0x374);
+        if (*(int *)((*(int *)&this->currentMenu) + 0x374) != 0) {
+          piVar2 = *(int **)((*(int *)&this->currentMenu) + 0x374);
           if (piVar2 == (int *)0x0) {
                     // WARNING: Subroutine does not return
             std::_Xbad_function_call();
@@ -1279,24 +1278,24 @@ void UI_Menu::changedMenu()
           AVar4 = (AnimationFrames)(**(code **)(*piVar2 + 8))();
           pAVar8[6] = AVar4;
         }
-        ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
-        if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
+        ppAVar3 = (*(AnimationFrames ***)&this->buttonsEnd);
+        if ((*(AnimationFrames ***)&this->buttonsCap) == ppAVar3) {
           uStack_88 = 0x571042;
-          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x468),ppAVar3,&local_60);
+          ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->buttonsBegin,ppAVar3,&local_60);
         }
         else {
           *ppAVar3 = pAVar8;
-          *(int *)((char *)this + 0x46c) = *(int *)((char *)this + 0x46c) + 4;
+          (*(int *)&this->buttonsEnd) = (*(int *)&this->buttonsEnd) + 4;
         }
         local_4c = local_4c + 0x13;
       }
       local_5c = local_5c + 1;
       pAVar14 = pAVar14 + 4;
     } while (pAVar14 != local_48);
-    iVar15 = *(int *)((char *)this + 0x434);
+    iVar15 = this->pageLimit;
   }
   if (iVar15 != -1) {
-    pBVar7 = operator_new(0x3c);
+    pBVar7 = (ButtonElement *)operator_new(0x3c);
     // [seh] local_8 = 1;
     abStack_94[0] = (std::string)0x0;
     local_54 = pBVar7;
@@ -1305,7 +1304,7 @@ void UI_Menu::changedMenu()
     // [seh] local_8 = 0xffffffff;
     *(undefined4 *)(pAVar14 + 0x24) = 0x430a0000;
     *(float *)(pAVar14 + 0x28) = (float)(*(int *)((char *)this + 0x2a4) - local_58);
-    if ((*(int *)((char *)this + 0x434) == -1) || (*(int *)((char *)this + 0x42c) < 1)) {
+    if ((this->pageLimit == -1) || (this->pageStart < 1)) {
       AVar4 = (AnimationFrames)0x1;
     }
     else {
@@ -1314,18 +1313,18 @@ void UI_Menu::changedMenu()
     pAVar14[7] = AVar4;
     uStack_88 = 0x57110a;
     local_4c = pAVar14;
-    pSVar9 = (Size *)cocos2d::Size::Size(local_68,15.0,15.0);
-    cocos2d::Size::operator=((Size *)(pAVar14 + 0x2c),pSVar9);
-    ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
-    if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
+    pSVar9 = (Size *)new (local_68) cocos2d::Size(15.0,15.0);
+    ((Size *)(pAVar14 + 0x2c))->operator=(*pSVar9);
+    ppAVar3 = (*(AnimationFrames ***)&this->buttonsEnd);
+    if ((*(AnimationFrames ***)&this->buttonsCap) == ppAVar3) {
       uStack_88 = 0x571139;
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x468),ppAVar3,&local_4c);
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->buttonsBegin,ppAVar3,&local_4c);
     }
     else {
       *ppAVar3 = pAVar14;
-      *(int *)((char *)this + 0x46c) = *(int *)((char *)this + 0x46c) + 4;
+      (*(int *)&this->buttonsEnd) = (*(int *)&this->buttonsEnd) + 4;
     }
-    pBVar7 = operator_new(0x3c);
+    pBVar7 = (ButtonElement *)operator_new(0x3c);
     // [seh] local_8 = 2;
     abStack_94[0] = (std::string)0x0;
     local_54 = pBVar7;
@@ -1334,10 +1333,10 @@ void UI_Menu::changedMenu()
     // [seh] local_8 = 0xffffffff;
     *(undefined4 *)(pAVar14 + 0x24) = 0x430a0000;
     *(float *)(pAVar14 + 0x28) =
-         (float)(((*(int *)((char *)this + 0x2a4) + *(int *)((char *)this + 0x434) * -0x13) - local_58) + 0x13);
-    if ((*(int *)((char *)this + 0x434) == -1) ||
-       ((uint)((*(int *)(*(int *)((char *)this + 0x474) + 800) - *(int *)(*(int *)((char *)this + 0x474) + 0x31c) >>
-               2) - *(int *)((char *)this + 0x434)) <= *(uint *)((char *)this + 0x42c))) {
+         (float)(((*(int *)((char *)this + 0x2a4) + this->pageLimit * -0x13) - local_58) + 0x13);
+    if ((this->pageLimit == -1) ||
+       ((uint)((*(int *)((*(int *)&this->currentMenu) + 800) - *(int *)((*(int *)&this->currentMenu) + 0x31c) >>
+               2) - this->pageLimit) <= this->pageStart)) {
       AVar4 = (AnimationFrames)0x1;
     }
     else {
@@ -1346,26 +1345,26 @@ void UI_Menu::changedMenu()
     pAVar14[7] = AVar4;
     uStack_88 = 0x5711f7;
     local_4c = pAVar14;
-    pSVar9 = (Size *)cocos2d::Size::Size(local_68,15.0,15.0);
-    cocos2d::Size::operator=((Size *)(pAVar14 + 0x2c),pSVar9);
-    ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
-    if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
+    pSVar9 = (Size *)new (local_68) cocos2d::Size(15.0,15.0);
+    ((Size *)(pAVar14 + 0x2c))->operator=(*pSVar9);
+    ppAVar3 = (*(AnimationFrames ***)&this->buttonsEnd);
+    if ((*(AnimationFrames ***)&this->buttonsCap) == ppAVar3) {
       uStack_88 = 0x57121d;
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x468),ppAVar3,&local_4c);
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->buttonsBegin,ppAVar3,&local_4c);
     }
     else {
       *ppAVar3 = pAVar14;
-      *(int *)((char *)this + 0x46c) = *(int *)((char *)this + 0x46c) + 4;
+      (*(int *)&this->buttonsEnd) = (*(int *)&this->buttonsEnd) + 4;
     }
   }
-  if (*(int *)(*(int *)((char *)this + 0x474) + 0x27c) != -1) {
+  if (*(int *)((*(int *)&this->currentMenu) + 0x27c) != -1) {
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
     uStack_88 = 0x571251;
     ghidra::str::assign((std::string *)local_2c,"`a3 back",8);
     // [seh] local_8 = 3;
-    iVar1 = *(int *)((char *)this + 0x474);
+    iVar1 = (*(int *)&this->currentMenu);
     ppvVar16 = (void **)(iVar1 + 0x298);
     local_48 = *(AnimationFrames **)(iVar1 + 0x2a8);
     uStack_88 = 0x571282;
@@ -1374,7 +1373,7 @@ void UI_Menu::changedMenu()
     if (!bVar5) {
       if (local_2c != ppvVar16) {
         if (0xf < *(uint *)(iVar1 + 0x2ac)) {
-          ppvVar16 = *ppvVar16;
+          ppvVar16 = (void **)*ppvVar16;
         }
         uStack_88 = 0x5712a6;
         ghidra::str::assign((std::string *)local_2c,(char *)ppvVar16,(uint)local_48);
@@ -1384,7 +1383,7 @@ void UI_Menu::changedMenu()
         iVar15 = 1;
       }
     }
-    pBVar7 = operator_new(0x3c);
+    pBVar7 = (ButtonElement *)operator_new(0x3c);
     // [seh] local_8._0_1_ = 4;
     local_54 = pBVar7;
     ghidra::str::ctor(abStack_94,(std::string *)local_2c);
@@ -1394,16 +1393,16 @@ void UI_Menu::changedMenu()
     *(undefined4 *)(pAVar14 + 0x28) = 0x41980000;
     uStack_88 = 0x57131c;
     local_48 = pAVar14;
-    pSVar9 = (Size *)cocos2d::Size::Size(local_68,(float)((iVar15 + 1) * 0x40),15.0);
-    cocos2d::Size::operator=((Size *)(pAVar14 + 0x2c),pSVar9);
-    ppAVar3 = *(AnimationFrames ***)((char *)this + 0x46c);
-    if (*(AnimationFrames ***)((char *)this + 0x470) == ppAVar3) {
+    pSVar9 = (Size *)new (local_68) cocos2d::Size((float)((iVar15 + 1) * 0x40),15.0);
+    ((Size *)(pAVar14 + 0x2c))->operator=(*pSVar9);
+    ppAVar3 = (*(AnimationFrames ***)&this->buttonsEnd);
+    if ((*(AnimationFrames ***)&this->buttonsCap) == ppAVar3) {
       uStack_88 = 0x571349;
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x468),ppAVar3,&local_48);
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->buttonsBegin,ppAVar3,&local_48);
     }
     else {
       *ppAVar3 = pAVar14;
-      *(int *)((char *)this + 0x46c) = *(int *)((char *)this + 0x46c) + 4;
+      (*(int *)&this->buttonsEnd) = (*(int *)&this->buttonsEnd) + 4;
     }
     // [seh] local_8 = 0xffffffff;
     if (0xf < local_18) {
@@ -1423,8 +1422,8 @@ LAB_00571376:
       operator_delete(pvVar12,pnVar13);
     }
   }
-  pAVar14 = *(AnimationFrames **)(*(int *)((char *)this + 0x474) + 0x314);
-  pAVar8 = *(AnimationFrames **)(*(int *)((char *)this + 0x474) + 0x310);
+  pAVar14 = *(AnimationFrames **)((*(int *)&this->currentMenu) + 0x314);
+  pAVar8 = *(AnimationFrames **)((*(int *)&this->currentMenu) + 0x310);
   local_48 = pAVar14;
   if (pAVar8 != pAVar14) {
     do {
@@ -1435,7 +1434,7 @@ LAB_00571376:
                 ((std::string *)&stack0xffffff68,(std::string *)local_44);
       // [seh] local_8._0_1_ = 6;
       if (ghidra::Singleton<void>::instance == (FlagManager *)0x0) {
-        pAVar10 = operator_new(0x30);
+        pAVar10 = (AnimationFrames *)operator_new(0x30);
         *(undefined4 *)pAVar10 = 0;
         *(undefined4 *)(pAVar10 + 4) = 0;
         *(undefined4 *)(pAVar10 + 8) = 0;
@@ -1454,7 +1453,7 @@ LAB_00571376:
         ghidra::Singleton<void>::instance = (FlagManager *)pAVar10;
       }
       // [seh] local_8 = CONCAT31(local_8._1_3_,5);
-      (ghidra::Singleton<void>::instance)->setFlag();
+      ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xffffff68), true);
       // [seh] local_8 = 0xffffffff;
       if (0xf < local_30) {
         pnVar13 = (nothrow_t *)(local_30 + 1);
@@ -1480,10 +1479,10 @@ LAB_00571376:
 bool UI_Menu::canNext()
 
 {
-  if ((*(int *)((char *)this + 0x434) != -1) &&
-     (*(uint *)((char *)this + 0x42c) <
-      (uint)((*(int *)(*(int *)((char *)this + 0x474) + 800) - *(int *)(*(int *)((char *)this + 0x474) + 0x31c) >> 2
-             ) - *(int *)((char *)this + 0x434)))) {
+  if ((this->pageLimit != -1) &&
+     (this->pageStart <
+      (uint)((*(int *)((*(int *)&this->currentMenu) + 800) - *(int *)((*(int *)&this->currentMenu) + 0x31c) >> 2
+             ) - this->pageLimit))) {
     return true;
   }
   return false;
@@ -1498,13 +1497,13 @@ void UI_Menu::updateButtonSelected()
   int iVar2;
   
   uVar1 = 0;
-  iVar2 = *(int *)((char *)this + 0x468);
-  if (*(int *)((char *)this + 0x46c) - iVar2 >> 2 != 0) {
+  iVar2 = (*(int *)&this->buttonsBegin);
+  if ((*(int *)&this->buttonsEnd) - iVar2 >> 2 != 0) {
     do {
-      *(bool *)(*(int *)(iVar2 + uVar1 * 4) + 5) = uVar1 == *(uint *)((char *)this + 0x430);
+      *(bool *)(*(int *)(iVar2 + uVar1 * 4) + 5) = uVar1 == this->selectedIndex;
       uVar1 = uVar1 + 1;
-      iVar2 = *(int *)((char *)this + 0x468);
-    } while (uVar1 < (uint)(*(int *)((char *)this + 0x46c) - iVar2 >> 2));
+      iVar2 = (*(int *)&this->buttonsBegin);
+    } while (uVar1 < (uint)((*(int *)&this->buttonsEnd) - iVar2 >> 2));
   }
   return;
 }
@@ -1514,9 +1513,9 @@ void UI_Menu::updateButtonSelected()
 void UI_Menu::performPrev()
 
 {
-  *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + -1;
-  changedMenu(this);
-  updateButtonSelected(this);
+  this->pageStart = this->pageStart + -1;
+  changedMenu();
+  updateButtonSelected();
                     // WARNING: Could not recover jumptable at 0x00571548. Too many branches
                     // WARNING: Treating indirect jump as call
   (**(code **)(*(int *)this + 0x294))();
@@ -1528,9 +1527,9 @@ void UI_Menu::performPrev()
 void UI_Menu::performNext()
 
 {
-  *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 1;
-  changedMenu(this);
-  updateButtonSelected(this);
+  this->pageStart = this->pageStart + 1;
+  changedMenu();
+  updateButtonSelected();
                     // WARNING: Could not recover jumptable at 0x00571568. Too many branches
                     // WARNING: Treating indirect jump as call
   (**(code **)(*(int *)this + 0x294))();
@@ -1548,16 +1547,16 @@ bool UI_Menu::keyDown(KeyCode param_1)
   uint uVar4;
   uint uVar5;
   
-  if (g_gameLogic[5] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[5] != (byte)0x0) {
     return false;
   }
-  if ((((param_1 == 0x3b) || (param_1 == 0x1b)) || (param_1 == 0x29)) ||
-     (((param_1 == 0x7f || (param_1 == 0xa4)) || ((param_1 == 0x23 || (param_1 == 10)))))) {
-    piVar3 = *(int **)((char *)this + 0x468);
+  if (((((int)param_1 == 0x3b) || ((int)param_1 == 0x1b)) || ((int)param_1 == 0x29)) ||
+     ((((int)param_1 == 0x7f || ((int)param_1 == 0xa4)) || (((int)param_1 == 0x23 || ((int)param_1 == 10)))))) {
+    piVar3 = (*(int **)&this->buttonsBegin);
     uVar4 = 0;
-    iVar1 = piVar3[*(int *)((char *)this + 0x430)];
-    uVar5 = (uint)((int)*(int **)((char *)this + 0x46c) + (3 - (int)piVar3)) >> 2;
-    if (*(int **)((char *)this + 0x46c) < piVar3) {
+    iVar1 = piVar3[this->selectedIndex];
+    uVar5 = (uint)((int)(*(int **)&this->buttonsEnd) + (3 - (int)piVar3)) >> 2;
+    if ((*(int **)&this->buttonsEnd) < piVar3) {
       uVar5 = 0;
     }
     if (uVar5 != 0) {
@@ -1570,10 +1569,10 @@ bool UI_Menu::keyDown(KeyCode param_1)
     }
     (**(code **)(*(int *)this + 0x294))();
   }
-  else if (((param_1 != 0x1d) && (param_1 != 0x2b)) &&
-          ((param_1 != 0x4e &&
-           ((((param_1 != 0x8e && (param_1 != 0x1c)) && (param_1 != 0x25)) &&
-            ((param_1 != 0x54 && (param_1 != 0x92)))))))) {
+  else if ((((int)param_1 != 0x1d) && ((int)param_1 != 0x2b)) &&
+          (((int)param_1 != 0x4e &&
+           (((((int)param_1 != 0x8e && ((int)param_1 != 0x1c)) && ((int)param_1 != 0x25)) &&
+            (((int)param_1 != 0x54 && ((int)param_1 != 0x92)))))))) {
     return false;
   }
   return true;
@@ -1594,36 +1593,36 @@ bool UI_Menu::keyUp(KeyCode param_1)
   uint uVar6;
   uint uVar7;
   
-  if (g_gameLogic[5] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[5] != (byte)0x0) {
     return false;
   }
-  if ((((param_1 == 0x1d) || (param_1 == 0x2b)) || (param_1 == 0x4e)) || (param_1 == 0x8e)) {
-    iVar4 = *(int *)((char *)this + 0x430);
+  if (((((int)param_1 == 0x1d) || ((int)param_1 == 0x2b)) || ((int)param_1 == 0x4e)) || ((int)param_1 == 0x8e)) {
+    iVar4 = this->selectedIndex;
     if (iVar4 == -1) {
-      *(undefined4 *)((char *)this + 0x430) = *(undefined4 *)((char *)this + 0x42c);
+      this->selectedIndex = this->pageStart;
     }
     else {
       uVar6 = iVar4 + 1;
-      iVar1 = *(int *)((char *)this + 0x468);
-      uVar7 = *(int *)((char *)this + 0x46c) - iVar1 >> 2;
+      iVar1 = (*(int *)&this->buttonsBegin);
+      uVar7 = (*(int *)&this->buttonsEnd) - iVar1 >> 2;
       if (uVar6 < uVar7) {
         if (((**(int **)(iVar1 + iVar4 * 4) < 0) || (-1 < **(int **)(iVar1 + uVar6 * 4))) ||
-           (bVar2 = canNext(this), !bVar2)) {
-          *(uint *)((char *)this + 0x430) = uVar6;
+           (bVar2 = canNext(), !bVar2)) {
+          this->selectedIndex = uVar6;
         }
         else {
-          performNext(this_01);
+          (this_01)->performNext();
         }
       }
       else {
-        *(uint *)((char *)this + 0x430) = uVar7 - 1;
+        this->selectedIndex = uVar7 - 1;
       }
     }
-    updateButtonSelected(this);
-    piVar5 = *(int **)((char *)this + 0x468);
+    updateButtonSelected();
+    piVar5 = (*(int **)&this->buttonsBegin);
     uVar7 = 0;
-    uVar6 = (uint)((int)*(int **)((char *)this + 0x46c) + (3 - (int)piVar5)) >> 2;
-    if (*(int **)((char *)this + 0x46c) < piVar5) {
+    uVar6 = (uint)((int)(*(int **)&this->buttonsEnd) + (3 - (int)piVar5)) >> 2;
+    if ((*(int **)&this->buttonsEnd) < piVar5) {
       uVar6 = 0;
     }
     if (uVar6 != 0) {
@@ -1636,51 +1635,51 @@ bool UI_Menu::keyUp(KeyCode param_1)
     }
     goto LAB_005718b2;
   }
-  if (((param_1 != 0x1c) && (param_1 != 0x25)) && ((param_1 != 0x54 && (param_1 != 0x92)))) {
-    if ((((((param_1 != 0x3b) && (param_1 != 0x1b)) && (param_1 != 0x29)) &&
-         ((param_1 != 0x7f && (param_1 != 0xa4)))) && (param_1 != 0x23)) && (param_1 != 10)) {
+  if ((((int)param_1 != 0x1c) && ((int)param_1 != 0x25)) && (((int)param_1 != 0x54 && ((int)param_1 != 0x92)))) {
+    if (((((((int)param_1 != 0x3b) && ((int)param_1 != 0x1b)) && ((int)param_1 != 0x29)) &&
+         (((int)param_1 != 0x7f && ((int)param_1 != 0xa4)))) && ((int)param_1 != 0x23)) && ((int)param_1 != 10)) {
       pPVar3 = ghidra::any_singleton();
       if (((int)param_1 < 0x7c) || (0x95 < (int)param_1)) {
-        this_00 = pPVar3 + 0x2f0;
-        if (pPVar3[0x2f8] == (byte)0x0) {
-          this_00 = pPVar3 + 0x2e8;
+        this_00 = (PresentationInterface *)((char *)pPVar3 + 0x2f0);
+        if (((byte *)pPVar3)[0x2f8] == (byte)0x0) {
+          this_00 = (PresentationInterface *)((char *)pPVar3 + 0x2e8);
         }
         ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)this_00,&param_1);
       }
       return false;
     }
-    if (*(int *)((char *)this + 0x430) == -1) {
+    if (this->selectedIndex == -1) {
       return true;
     }
-    bVar2 = triggerButton(this,*(ButtonElement **)
-                                (*(int *)((char *)this + 0x468) + *(int *)((char *)this + 0x430) * 4));
+    bVar2 = triggerButton(*(ButtonElement **)
+                                ((*(int *)&this->buttonsBegin) + this->selectedIndex * 4));
     if (bVar2) {
-      *(undefined4 *)((char *)this + 0x430) = 0;
+      this->selectedIndex = 0;
     }
-    updateButtonSelected(this);
+    updateButtonSelected();
     (**(code **)(*(int *)this + 0x294))();
     return true;
   }
-  if (*(int *)((char *)this + 0x430) == -1) {
-    iVar4 = (*(int *)((char *)this + 0x46c) - *(int *)((char *)this + 0x468) >> 2) + -1;
+  if (this->selectedIndex == -1) {
+    iVar4 = ((*(int *)&this->buttonsEnd) - (*(int *)&this->buttonsBegin) >> 2) + -1;
 LAB_0057177d:
-    *(int *)((char *)this + 0x430) = iVar4;
+    this->selectedIndex = iVar4;
   }
   else {
-    iVar4 = *(int *)((char *)this + 0x430) + -1;
+    iVar4 = this->selectedIndex + -1;
     if (-1 < iVar4) goto LAB_0057177d;
-    if ((*(int *)((char *)this + 0x434) != -1) && (0 < *(int *)((char *)this + 0x42c))) {
-      *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + -1;
-      changedMenu(this);
-      updateButtonSelected(this);
+    if ((this->pageLimit != -1) && (0 < this->pageStart)) {
+      this->pageStart = this->pageStart + -1;
+      changedMenu();
+      updateButtonSelected();
       (**(code **)(*(int *)this + 0x294))();
     }
   }
-  updateButtonSelected(this);
-  piVar5 = *(int **)((char *)this + 0x468);
+  updateButtonSelected();
+  piVar5 = (*(int **)&this->buttonsBegin);
   uVar7 = 0;
-  uVar6 = (uint)((int)*(int **)((char *)this + 0x46c) + (3 - (int)piVar5)) >> 2;
-  if (*(int **)((char *)this + 0x46c) < piVar5) {
+  uVar6 = (uint)((int)(*(int **)&this->buttonsEnd) + (3 - (int)piVar5)) >> 2;
+  if ((*(int **)&this->buttonsEnd) < piVar5) {
     uVar6 = 0;
   }
   if (uVar6 != 0) {
@@ -1711,7 +1710,7 @@ bool UI_Menu::containsPoint(undefined4 param_2, undefined4 param_3)
   undefined4 local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005cac4b;
@@ -1722,10 +1721,12 @@ bool UI_Menu::containsPoint(undefined4 param_2, undefined4 param_3)
   // [seh] local_8 = 1;
   uStack_7 = 0;
   this_00 = (Rect *)(**(code **)(*(int *)this + 0x1b4))
-                              // [cookie] (local_28,___security_cookie ^ (uint)&stack0xfffffffc);
-  _local_8 = CONCAT31(uStack_7,2);
-  bVar1 = cocos2d::Rect::containsPoint(this_00,(Vec2 *)&local_18);
-  cocos2d::Rect::~Rect(local_28);
+                              (local_28,___security_cookie ^ (uint)&stack0xfffffffc);
+  local_8 = CONCAT31(uStack_7,2);
+  bVar1 = (this_00)->containsPoint(*(Vec2 *)&local_18);
+  (local_28)->~Rect();
   // [seh] ExceptionList = local_10;
   return bVar1;
 }
+
+

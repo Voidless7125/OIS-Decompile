@@ -6,6 +6,37 @@
 
 class UI_ComponentStorage {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_ComponentStorage.c
+// (9 definitions, 135 receiver-relative accesses -> 17 distinct offsets, 10 own 0x428..0x44c) and
+// the factory Screen_Custom.c:1234-1268 (`renderComponentStorage`: `operator_new(0x450)` :1234,
+// ScreenElement ctor :1238-1240, vftable :1241, vector triples +0x428..+0x430 / +0x444..+0x44c
+// zeroed :1242-1244 / :1246-1248, cachedSelection -1 :1245, selectedComponent = Ship+0x1d4 or
+// Ship+0x1dc :1253-1259) plus the vector deleting dtor UI_ComponentStorage.c:72
+// `operator_delete(this, 0x450)`.
+//
+// sizeof(UI_ComponentStorage) == 0x450 (1104).  32-bit MSVC: pointers 4 bytes.
+// Base is ScreenElement 0x428 (dtor :68-70 resets ScreenElement::vftable and destroys Widget at
+// +0x290 / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots
+// +0xb0/+0x108/+0x10c/+0x290/+0x294, dirty byte +0x288, Widget at +0x290 and size +0x2a0/+0x2a4)
+// are inherited ScreenElement fields.
+// Own layout: component-data std::vector<> (+0x428..+0x430), cachedSelection int +0x434,
+// selectedComponent int* +0x438, gridColumns/gridRows ints +0x43c/+0x440, tray-sprite
+// std::vector<Sprite*> (+0x444..+0x44c).
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:1238-1240, dtor UI_ComponentStorage.c:68-70
+    void * componentDataBegin;                 // +0x428  std::vector<> begin (4-byte elements, each pointing to an 8-byte {value,ptr} pair): factory zeroes it (Screen_Custom.c:1242); dtor frees the block (:50-64) and zeroes the triple (:64-66); specialDataCheckFunction walks it via vector<> alias this_00 (:260-262) and rebuilds it: deletes the old 8-byte entries (:284-290), resets end = begin (:292) and pushes operator_new(8) pairs (:296-314)
+    void * componentDataEnd;                   // +0x42c  end pointer of the std::vector<> at +0x428: factory zeroes it (Screen_Custom.c:1243); dtor computes the freed block size (cap - begin) & ~3 (:52) and zeroes it (:65); specialDataCheckFunction computes (end - begin) >> 2 for the entry count (:262, :289), resets it to begin (:292) and advances it +4 per pushed entry (:306-313)
+    void * componentDataCap;                   // +0x430  capacity pointer of the std::vector<> at +0x428: factory zeroes it (Screen_Custom.c:1244); compared with end before _Emplace_reallocate (:307), frees block size (:52), zeroed by dtor (:66)
+    int cachedSelection;                       // +0x434  cached copy of the Ship's selected-component index: factory initialises it to -1 (Screen_Custom.c:1245); specialDataCheckFunction compares it with *selectedComponent (:256), stores the new index (:257) and invalidates through virtual +0x294 (:258-259)
+    int * selectedComponent;                   // +0x438  pointer to the Ship's selected component index: factory stores Ship+0x1d4 when the `invmode` option is set or Ship+0x1dc otherwise (Screen_Custom.c:1251-1259); specialDataCheckFunction dereferences it (:256-257); render reads it as the selected tray index (:365, 0xffffffff when not invmode and index > 99 :367-370)
+    int gridColumns;                           // +0x43c  tray grid column count: render computes Widget width (+0x2a0) / 0x28 (:360); used as the row stride while filling the grid (:375, :467) and as the selection bounds in mouseUp (:514)
+    int gridRows;                              // +0x440  tray grid row count: render computes Widget height (+0x2a4) / 0x28 (:361); used to map the mouse position to a component slot in render (:371, :464), mouseUp (:511-514) and getElement (:599-600)
+    void * traySpriteBegin;                    // +0x444  std::vector<Sprite*> begin (4-byte elements): factory zeroes it (Screen_Custom.c:1246); render stores the loaded tray/selected/icon Sprites here (:386-415, :419-437, :444-462); cleanupRender and the dtor release each element through vtable +0x138 (:27-33, :88-95), reset end = begin (:35, :96) and the dtor frees the block (:36-48)
+    void * traySpriteEnd;                      // +0x448  end pointer of the std::vector<Sprite*> at +0x444: factory zeroes it (Screen_Custom.c:1247); render compares end with cap before _Emplace_reallocate and advances it +4 (:406-414, :429-436, :454-461); cleanupRender/dtor count entries with (end - begin) >> 2 and reset it to begin (:28-35, :89-96); dtor zeroes it (:47)
+    void * traySpriteCap;                      // +0x44c  capacity pointer of the std::vector<Sprite*> at +0x444: factory zeroes it (Screen_Custom.c:1248); compared with end before _Emplace_reallocate (:409, :431, :456); dtor frees block size (cap - begin) & ~3 (:38) and zeroes it (:48)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void cleanupRender();
     std::string * getDragLook(std::string * param_2, undefined4 param_3, undefined4 param_4);
     int getDragValue(undefined4 param_2, undefined4 param_3);
@@ -16,3 +47,4 @@ public:
     int getElement(float param_2, float param_3);
     static undefined4 vftable;  // data symbol used as UI_ComponentStorage::vftable
 };
+static_assert(sizeof(UI_ComponentStorage) == 0x450, "sizeof(UI_ComponentStorage)");

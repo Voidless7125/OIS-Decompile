@@ -1,6 +1,8 @@
 // GENERATED extern declarations for Ghidra data symbols (types are guesses).
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <map>
+#include <vector>
 
 extern undefined DAT_00657560;
 extern undefined DAT_00657564;
@@ -288,8 +290,8 @@ extern undefined DAT_005b3ef0;
 extern undefined DAT_005b3f30;
 extern undefined DAT_005b3f60;
 extern undefined DAT_005b3fc5;
-extern pointer PTR_s_normal_005e1e2c;
-extern pointer PTR_s_drunk_005e1e30;
+extern char *PTR_s_normal_005e1e2c;   // char* table (CharacterLocation.c:96-146)
+extern char *PTR_s_drunk_005e1e30;    // char* table
 extern undefined DAT_005b3ff0;
 extern int DAT_006576d0;
 extern uint DAT_006576d4;
@@ -325,7 +327,9 @@ extern undefined DAT_005b4b3c;
 extern undefined DAT_005b4b68;
 extern undefined DAT_005b4b98;
 extern undefined DAT_005b4bd3;
-extern int DAT_0065d60c;
+// DataLoader.c:17061 compares with DAT_0065d610
+// (ComponentInterface**), dereferences *DAT_0065d60c = local_64 and increments it.
+extern ComponentInterface ** DAT_0065d60c;
 extern undefined DAT_005b4c01;
 extern undefined DAT_005b4c28;
 extern undefined DAT_005b4c70;
@@ -657,7 +661,9 @@ extern undefined DAT_005be042;
 extern undefined DAT_005be068;
 extern undefined DAT_005be0c0;
 extern undefined DAT_005be18b;
-extern float * timeCompressionScales;
+// float[3] = {1.0, 2.0, 4.0} at VA 0x5d0120 (ois.exe bytes; disasm 0x4e9d50
+// movss xmm0,[ecx*4+0x5d0120]); Ghidra typed the symbol float* and emitted (&sym)[i].
+extern float timeCompressionScales[];
 extern pointer PTR_s_comp_005dfd08;
 extern undefined DAT_005be229;
 extern undefined DAT_005be260;
@@ -1541,7 +1547,9 @@ extern undefined DAT_005c1f72;
 extern undefined DAT_005c1fb3;
 extern undefined DAT_005c1ff2;
 extern undefined DAT_005c204d;
-extern float * piracyDistance;
+// float table at 0x5e1610 indexed by ship+0x44->+0x74
+// (disasm AIPiracy::runApproachTargetLogic 0x4ff7cb, AIScavenge.cpp:409).
+extern float piracyDistance[];
 extern undefined DAT_005c208a;
 extern int * minEngagementDistance;
 extern undefined DAT_005c20c2;
@@ -1813,7 +1821,8 @@ extern undefined DAT_005c6c3a;
 extern undefined * PTR_s_Head_005e1e48;
 extern undefined DAT_005c6ca8;
 extern undefined DAT_005c6ce8;
-extern pointer PTR_s_standing_005e1e60;
+// table of char* indexed by animationState (RoomObject.c:407,3428)
+extern char *PTR_s_standing_005e1e60[];
 extern undefined DAT_005c6f74;
 extern undefined DAT_005c6fbf;
 extern undefined DAT_005c703f;
@@ -1833,7 +1842,8 @@ extern undefined DAT_005c7408;
 extern undefined DAT_005c7477;
 extern undefined DAT_005c74bf;
 extern undefined DAT_005c74ff;
-extern undefined * PTR_s_normal_005e1e80;
+// char* table indexed by *(int*)(param_2+0x3c) (RoomObject.c:3431)
+extern char *PTR_s_normal_005e1e80;
 extern undefined DAT_005c7540;
 extern undefined DAT_005c7560;
 extern undefined DAT_005c7580;
@@ -2368,3 +2378,169 @@ extern uint DAT_0065789c;
 extern undefined DAT_00657898;
 extern uint DAT_0065786c;
 extern undefined DAT_00657868;
+
+// ---------------------------------------------------------------------------
+// Restored from Decompile C/ois.exe/globals.c — globals the generator dropped
+// (they caused ~1500 "use of undeclared identifier" errors). The Ghidra
+// declaration is quoted above each extern; `basic_string<char,...>` with
+// std::char_traits/std::allocator is MSVC's std::string, `vector`/`map` keep
+// their recovered element types.
+// Deliberately not declared here:
+//   * `vftable` (Ghidra emits `pointer[N] vftable` for every vtable, N differs
+//     per class; not a single symbol).
+//   * crashHandler, __security_check_cookie, __scrt_uninitialize_thread_safe_statics,
+//     ___scrt_exe_initialize_mta, __RTC_Terminate — already function prototypes
+//     in free_functions.hpp (declaring them as data would conflict).
+//   * Ghidra pseudo-names that are not identifiers (`~vector<...>`,
+//     `` `dynamic_atexit_destructor_for_'x' ``, `s_::1`, `<unnamed-type-..>`).
+//     (The string tables `PTR_s_Hap-Node_..` and the xmm constant `__xmm@41f0..`
+//     used to be on this list; they are declared under their sanitised spelling
+//     at the end of this file.)
+// ---------------------------------------------------------------------------
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> *firstTimeBonusStr;
+extern std::string * firstTimeBonusStr;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> *combatDiffStr;
+extern std::string * combatDiffStr;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> *economyDiffStr;
+extern std::string * economyDiffStr;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> currentResolutionStr;
+extern std::string currentResolutionStr;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> this_006578b8;
+extern std::string this_006578b8;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> privateComms;
+extern std::string privateComms;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> scenario;
+extern std::string scenario;
+// map<int,basic_string<...>,less<int>,allocator<pair<int_const_,basic_string<...>>>> startStationsPersector;
+extern std::map<int, std::string> startStationsPersector;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> username;
+extern std::string username;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> rconPassword;
+extern std::string rconPassword;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> randomChars;
+extern std::string randomChars;
+// vector<ComponentInterface*,std::allocator<ComponentInterface*>_> m_interfaces;
+extern std::vector<ComponentInterface *> m_interfaces;
+// basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *DAT_0065d660;
+extern std::string * DAT_0065d660;
+// basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *DAT_0065d664;
+extern std::string * DAT_0065d664;
+// vector<basic_string<...>,allocator<basic_string<...>>> filesIncluded;
+extern std::vector<std::string> filesIncluded;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> str;
+extern std::string str;
+// map<basic_string<...>,basic_string<...>,less<basic_string<...>>,allocator<pair<...>>> data;
+extern std::map<std::string, std::string> data;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> currentConversationPartner;
+extern std::string currentConversationPartner;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> currentScenario;
+extern std::string currentScenario;
+// map<basic_string<...>,vector<basic_string<...>>,...> multiData;
+extern std::map<std::string, std::vector<std::string> > multiData;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> *DAT_0065d674;
+extern std::string * DAT_0065d674;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> currentEmailPrefix;
+extern std::string currentEmailPrefix;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> *DAT_0065d678;
+extern std::string * DAT_0065d678;
+// vector<basic_string<...>,allocator<basic_string<...>>> m_prefixes;
+extern std::vector<std::string> m_prefixes;
+// vector<Resolution,std::allocator<Resolution>_> validResolutions;
+extern std::vector<Resolution> validResolutions;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> serverPort;
+extern std::string serverPort;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> serverIP;
+extern std::string serverIP;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> lastVersionPlayed;
+extern std::string lastVersionPlayed;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> originalResolution;
+extern std::string originalResolution;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> shipsLogCurrentItem;
+extern std::string shipsLogCurrentItem;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> rtComms;
+extern std::string rtComms;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_tabletHeader;
+extern std::string m_tabletHeader;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_tabletScreen;
+extern std::string m_tabletScreen;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_tabletFooter;
+extern std::string m_tabletFooter;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_talkingTo;
+extern std::string m_talkingTo;
+// vector<UI_NavMap*,std::allocator<UI_NavMap*>_> s_navMaps;
+extern std::vector<UI_NavMap *> s_navMaps;
+// List<RakNet::RakString::SharedString*> freeList;  (List = opaque placeholder, ois_fwd.hpp:372)
+extern List freeList;
+// vector<UIText*,std::allocator<UIText*>_> m_elements;
+extern std::vector<UIText *> m_elements;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_inputText;
+extern std::string m_inputText;
+// basic_string<char,std::char_traits<char>,std::allocator<char>_> m_selectedShipRego;
+extern std::string m_selectedShipRego;
+
+// ---------------------------------------------------------------------------
+// Headers pass (task H3): data symbols the reconstruction names but no header
+// declared, taken from Decompile C/ois.exe/globals.c.  Two families:
+//
+//   * uRam006577xx / uRam006578xx — the raw words of a global std::string that
+//     the code rebuilds word-by-word (the `// [mislabelled-dtor]` block in
+//     OISConfiguration/OSInterface).  Same storage the discarded UNK_00xxxxxx
+//     declarations above describe, spelled the way the sources use it.
+//   * PTR_s_<text>_<addr> — string tables from globals.c whose Ghidra name
+//     (`PTR_s_Hap-Node_005e07f4`, `PTR_s_\`%Brand_New_005dfb70`, ...) is not a
+//     C++ identifier; the sources index them as `(&PTR_s_<sanitised>)[i]`, so
+//     they are declared `char *` (the dump's `undefined *` only produces
+//     char*/unsigned char* conversion errors at every use).
+// ---------------------------------------------------------------------------
+extern undefined4 uRam006577cc;
+extern undefined4 uRam006577d0;
+extern undefined4 uRam006577d4;
+extern undefined4 uRam006578bc;
+extern undefined4 uRam006578c0;
+extern undefined4 uRam006578c4;
+
+// undefined *PTR_s_Hap-Node_005e07f4;            (item slot-name table)
+extern char * PTR_s_Hap_Node_005e07f4;
+extern char * PTR_s_Hap_Node_005df9f4;
+extern char * PTR_s_Hap_Node_005e2d68;
+// undefined *PTR_s_`%Brand_New_005dfb70;           (trade-item condition table)
+extern char * PTR_s___Brand_New_005dfb70;
+extern char * PTR_s___Brand_New_005df96c;
+// undefined *PTR_s_Kept_in_pristine_condition._005e1750;
+extern char * PTR_s_Kept_in_pristine_condition__005e1750;
+// undefined *PTR_s_Fixer-upper._005e16f4;
+extern char * PTR_s_Fixer_upper__005e16f4;
+// undefined *PTR_s_Has_an_after-market_%s_installe_005e184c;
+extern char * PTR_s_Has_an_after_market__s_installe_005e184c;
+// undefined *PTR_s_Needs_a_new_%s._005e1874;
+extern char * PTR_s_Needs_a_new__s__005e1874;
+// undefined *PTR_s_CHAR_unknown.png_005e2a48;      (sprite-name tables)
+extern char * PTR_s_CHAR_unknown_png_005e2a48;
+extern char * PTR_s_CHAR_unknown_png_005e27d8;
+extern char * PTR_s_CHAR_unknown_png_005e2568;
+extern char * PTR_s_CHAR_unknown_png_005e22f8;
+
+// Ghidra's name for an xmm constant pool entry (`__xmm@41f00000...` = the double
+// 1.0; the eight bytes in front of it hold -1.0).  The code only ever forms
+// `&__xmm_... + ((int)x >> 0x1f) * -8`, i.e. a byte offset, so the symbol is
+// declared byte-wide and the arithmetic stays byte-scaled.
+extern undefined1 __xmm_41f00000000000000000000000000000;
+
+// `_vcall__<vtable-offset>__flat______` is Ghidra's thunk for "call through the
+// vtable slot at this offset"; the code takes its address and stores it in a
+// `code *`.  No C++ member name can be recovered for it, so it stays a data
+// symbol holding a function pointer.
+extern code * _vcall__776__flat______;
+extern code * _vcall__780__flat______;
+
+// `<Sym>_exref` is Ghidra's name for the *data reference* to <Sym>, i.e. the word
+// holding its address; it is not a global in globals.c, so there is nothing to
+// type it from.  Vec2_exref only ever appears as the ctor/dtor marker argument of
+// the compiler's exception-vector helpers
+// (`_eh_vector_constructor_iterator_(p,8,2,Vec2_exref,~Vec2_exref)`), where the
+// code complements it, so it is declared as the integer-sized marker it is used
+// as.  Vec3_exref is different: it is complemented straight into a pointer
+// (`pcVar12 = ~Vec3_exref;`), which no declaration can satisfy -- that one needs
+// the src-side cast.
+extern int Vec2_exref;
+extern int Vec3_exref;

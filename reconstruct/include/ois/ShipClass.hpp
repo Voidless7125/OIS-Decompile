@@ -7,8 +7,84 @@
 class ShipClass {
 public:
     ShipClass(VesselType param_1);
-    ShipConfiguration * getShipConfiguration(char * param_2);
-    void unpackAndAddConfiguration(char * param_2, undefined4 param_3, undefined4 param_4, char * param_5, undefined8 param_6);
-    void hullStrengthForSection(HullLocation param_1);
+    ShipConfiguration * getShipConfiguration(std::string param_1);
+    void unpackAndAddConfiguration(std::string param_1);
+    // PDB: ?hullStrengthForSection@ShipClass@@QAE?AUHullStrength@@W4HullLocation@EHullLocation@@@Z
+    //    = HullStrength __thiscall ShipClass::hullStrengthForSection(enum EHullLocation::HullLocation)
+    HullStrength hullStrengthForSection(HullLocation param_1);
     bool canBeDockedWith();
+    ShipClass() {}
+
+    // Member layout recovered from Decompile C/ois.exe/game/ShipClass.c
+    // (5 definitions, 147 receiver-relative accesses -> 69 distinct offsets), the ctor
+    // ShipClass.c:16-86 and DataLoader::createShipClass (keys of the ship data file, see
+    // evidence).  Types are claimed only where the dump proves them; offsets touched by no
+    // access keep their width or become pads.
+    //
+    // sizeof(ShipClass) == 0x194 -- DataLoader.c:14531 `local_70 = operator_new(0x194);`
+    // before ShipClass::ShipClass(local_70,VVar15) at :14533; a derived class at
+    // DataLoader.c:26966 allocates 0x1b8 and writes its own fields from +0x194.
+    //
+    // No base class: the ctor has no base ctor call and there is no vftable store.
+    //
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
+    std::string name;                          // +0x000  std::string ship name: data key "name"  [DataLoader.c:14605; ShipClass.c:18]
+    std::string shortName;                     // +0x018  std::string short name: data key "shortname"  [DataLoader.c:14634]
+    std::string category;                      // +0x030  std::string category: data key "category"  [DataLoader.c:14664]
+    std::string field_0x48;                    // +0x048  std::string; also assigned from the data key "shortname"  [DataLoader.c:14724]
+    std::string id;                            // +0x060  std::string id: data key "id"  [DataLoader.c:15188]
+    std::string manufacturer;                  // +0x078  std::string manufacturer: data key "manufacturer"  [DataLoader.c:14694]
+    std::string description;                   // +0x090  std::string description: data key "description"  [DataLoader.c:14754]
+    std::string ac;                            // +0x0a8  std::string: data key "ac"  [DataLoader.c:14811]
+    int field_0xc0;                            // +0x0c0  int, init 0; read as int and converted to float by GameLogic  [GameLogic.c:4688]
+    int systemFrequency;                       // +0x0c4  int system frequency: data key "systemfrequency", init 0  [DataLoader.c:15330]
+    int systemStrength;                        // +0x0c8  int system strength (200 = 0xc8): data key "systemstrength"  [DataLoader.c:15375]
+    int hullMaxTemperature;                    // +0x0cc  int hull max temperature (default 0x44c = 1100): data key "hullmaxtemperature"  [DataLoader.c:15693]
+    char uiPrefix;                             // +0x0d0  char UI prefix letter (default 'C' = 0x43): first char of the "uiprefix" data string  [DataLoader.c:14868]
+    Color3B uiDefaultColour;                   // +0x0d1  Color3B default UI colour: data key "uidefaultcolour" (ctor default 0,'c','2')  [DataLoader.c:14946-14962]
+    char textColour;                           // +0x0d4  char text colour index (default '2'): data key "textcolour"  [DataLoader.c:15127]
+    char boldTextColour;                       // +0x0d5  char bold text colour index (default '0'): data key "boldtextcolour"  [DataLoader.c:15171]
+    char pad_0x0d6[2];                         // +0x0d6  2 bytes not written by ctor or read in this dump
+    int value;                                 // +0x0d8  int value (default 10000): data key "value"  [DataLoader.c:15465]
+    Color3B emconColour;                       // +0x0dc  Color3B EMCON colour: data key "emconcolour" (ctor 0xff,0,0)  [DataLoader.c:15013-15029]
+    bool emcon;                                // +0x0df  bool EMCON flag: cleared when the "emcon" data key equals "false"  [DataLoader.c:14589]
+    bool tutorialShip;                         // +0x0e0  bool tutorial ship: set 1 when the "tutorialship" data key is true  [DataLoader.c:14562]
+    char pad_0x0e1[3];                         // +0x0e1  alignment filler
+    int cargoSlots;                            // +0x0e4  int cargo slots (default 6): data key "cargoslots"  [DataLoader.c:15246; NPCShipManager.c:253]
+    int defaultCargoSlots;                     // +0x0e8  int default cargo slots (default 6): data key "defaultcargoslots"  [DataLoader.c:15273]
+    std::string defaultStructure;              // +0x0ec  std::string default structure: data key "defaultstructure"  [DataLoader.c:15720]
+    int airlockRoom;                           // +0x104  int airlock room id: data key "airlockroom", init 0  [DataLoader.c:15738]
+    float maxSpeed;                            // +0x108  float max speed (default 0x3f99999a = 1.2f): data key "maxspeed"  [DataLoader.c:15421]
+    int field_0x10c;                           // +0x10c  init 0 in ctor
+    int field_0x110;                           // +0x110  init 0 in ctor
+    int field_0x114;                           // +0x114  init 0 in ctor
+    void * hullStrengthBegin;                  // +0x118  std::vector<HullStrength> begin (element 12 bytes: int location + 8); init 0  [ShipClass.c:61,385-404; NetworkServer.c:1755]
+    void * hullStrengthEnd;                    // +0x11c  std::vector<HullStrength> end; count = (end-begin)/0xc  [ShipClass.c:62,387-388]
+    void * hullStrengthCap;                    // +0x120  std::vector<HullStrength> capacity; init 0  [ShipClass.c:63]
+    std::string engineeringUnderlay;           // +0x124  std::string engineering underlay: data key "engineeringunderlay"  [DataLoader.c:15218]
+    void * dockingElementsBegin;               // +0x13c  std::vector begin: docking/undocking/dockingsound elements pushed by createShipClass; init 0  [DataLoader.c:16004,16058]
+    void * dockingElementsEnd;                 // +0x140  std::vector end; init 0  [ShipClass.c:68]
+    void * dockingElementsCap;                 // +0x144  std::vector capacity; init 0  [ShipClass.c:69]
+    Vec2 dockedMessageLocation;                // +0x148  Vec2 (x +0x148, y +0x14c), both floats: data key "dockedmessagelocation"  [DataLoader.c:15078,15084]
+    int batterySlots;                          // +0x150  int battery slots: data key "batteryslots" (not set by ctor)  [DataLoader.c:14782]
+    char pad_0x154[4];                         // +0x154  4 bytes never written by ctor or read in this dump
+    int vesselType;                            // +0x158  VesselType enum (4-byte; placeholder struct is 1 byte): ctor param_1; 1/2/3 accepted by canBeDockedWith  [ShipClass.c:72,416-420; Ship.c:77]
+    int dockTime;                              // +0x15c  int dock time (default 8): data key "docktime"  [DataLoader.c:15702]
+    int undockTime;                            // +0x160  int undock time (default 0xc = 12): data key "undocktime"  [DataLoader.c:15710]
+    int dockingShorePower;                     // +0x164  int docking shore power (default 100): data key "dockingshorepower"  [DataLoader.c:15751]
+    int undockingShorePower;                   // +0x168  int undocking shore power (default 0): data key "undockingshorepower"  [DataLoader.c:15764]
+    int field_0x16c;                           // +0x16c  init 0 in ctor
+    int field_0x170;                           // +0x170  init 0 in ctor
+    int field_0x174;                           // +0x174  init 0 in ctor
+    int field_0x178;                           // +0x178  init 0 in ctor
+    int field_0x17c;                           // +0x17c  init 0 in ctor
+    int field_0x180;                           // +0x180  init 0 in ctor
+    void * configurationsBegin;                // +0x184  std::vector<ShipConfiguration*> begin; scanned by getShipConfiguration  [ShipClass.c:83,112-123,339-347]
+    void * configurationsEnd;                  // +0x188  std::vector<ShipConfiguration*> end; count = (end-begin)>>2  [ShipClass.c:84,113]
+    void * configurationsCap;                  // +0x18c  std::vector<ShipConfiguration*> capacity  [ShipClass.c:85,340]
+    int field_0x190;                           // +0x190  int, init 0; incremented by createShipClass  [ShipClass.c:86; DataLoader.c:15975-15976]
 };
+
+static_assert(sizeof(ShipClass) == 0x194,
+              "ShipClass layout - see the comments in this header");

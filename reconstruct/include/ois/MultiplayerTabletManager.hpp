@@ -6,6 +6,30 @@
 
 class MultiplayerTabletManager {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/MultiplayerTabletManager.c
+// (4 definitions, 101 receiver accesses -> 8 distinct offsets) and the creator in TabletOmega.c:78-90:
+// `operator_new(0x3c)` + `memset(pMVar2,0,0x3c)` + field init (+0x04 = 0x50, +0x08 = 0x20,
+// +0x0c = +0x08 - 8 = 0x18, byte +0x14 = 0, +0x18/+0x1c/+0x20 = 0, string +0x24 with size +0x34 = 0
+// and cap +0x38 = 0xf) + MultiplayerTabletManager::vftable at +0x00.
+//
+// sizeof(MultiplayerTabletManager) == 0x3c; polymorphic with own vftable at +0x00 (virtual
+// render/keyHit), no base sub-object.  Sibling of CargoManager (:41) and TabletInterface (:60),
+// which share the same 0x3c init block; not related to TabletManager (0x4c).
+// The static_asserts in this header check every offset;
+// the per-member offset comments have the map.
+    void * vtable;                             // +0x000  vtable pointer (MultiplayerTabletManager::vftable stored at TabletOmega.c:89); class is polymorphic with virtual render/keyHit [TabletOmega.c:89]
+    int field0x04;                             // +0x004  int initialised to 0x50 (80) by the TabletOmega ctor; never accessed in this dump [TabletOmega.c:79]
+    int field0x08;                             // +0x008  int initialised to 0x20 (32) by the TabletOmega ctor; never accessed in this dump [TabletOmega.c:80]
+    int startLine;                             // +0x00c  int first line index shown by renderScenario (initialised to 0x18 = +0x08-8 by the TabletOmega ctor); the loop starts at lineCount - startLine [MultiplayerTabletManager.c:422; TabletOmega.c:90]
+    int lineCount;                             // +0x010  int line counter: reset to 0 by render, incremented before every text chunk appended in renderStatus/render [MultiplayerTabletManager.c:13, :29, :92, :415]
+    undefined1 scenarioFlag;                   // +0x014  byte flag set to 1 by renderScenario and tested there; zeroed by the ctor [MultiplayerTabletManager.c:405, :409; TabletOmega.c:82]
+    char pad_0x015[3];                         // +0x015  padding before the lines vector at +0x18
+    void * linesBegin;                         // +0x018  std::vector<std::string> lines begin (element 0x18): renderScenario truncates it (end = begin), destroys and walks the lines [MultiplayerTabletManager.c:408, :421, :426]
+    void * linesEnd;                           // +0x01c  std::vector<std::string> lines end pointer; count (end-begin)/0x18 [MultiplayerTabletManager.c:408, :421]
+    void * linesCap;                           // +0x020  std::vector<std::string> lines capacity pointer: zeroed by the TabletOmega ctor, never accessed in this dump [TabletOmega.c:85]
+    std::string text;                          // +0x024  std::string (MSVC 0x18: buffer, size +0x34, cap +0x38) rendered tablet text: cleared at the start of render/renderScenario and appended with the status/scenario lines [MultiplayerTabletManager.c:14-30, :100-365, :411-452]
+
+    // ---- methods (signatures unchanged from the Ghidra export; render/keyHit are virtual) ----
     void render(TabletScreenType param_1);
     void keyHit(KeyCode param_1);
     void renderStatus();

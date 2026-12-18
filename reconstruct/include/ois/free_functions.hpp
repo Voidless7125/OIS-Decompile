@@ -1,9 +1,10 @@
 // GENERATED free-function prototypes (Ghidra types; hand-edit as they are understood).
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include <map>
 
-float angleInDegreesFrom(float param_1, undefined4 param_2, float param_3);
-ComparisonCheckType comparisonFromString(void * param_1);
+float angleInDegreesFrom(Vec2 param_1, Vec2 param_2);
+ComparisonCheckType comparisonFromString(std::string param_1);
 long crashHandler(_EXCEPTION_POINTERS * param_1);
 void _dynamic_initializer_for__firstTimeBonusStr__();
 __uint64 * ___local_stdio_printf_options();
@@ -19,11 +20,11 @@ void __ArrayUnwind(void * param_1, uint param_2, uint param_3, _func_void_void_p
 undefined4 __scrt_initialize_thread_safe_statics();
 void __scrt_initialize_thread_safe_statics_platform_specific();
 void __scrt_uninitialize_thread_safe_statics();
-void __Init_thread_abort(undefined4 * param_1);
-void __Init_thread_footer(int * param_1);
-void __Init_thread_header(int * param_1);
-void __Init_thread_notify();
-void __Init_thread_wait(DWORD param_1);
+void __Init_thread_abort(...);
+void __Init_thread_footer(...);
+void __Init_thread_header(...);
+void __Init_thread_notify(...);
+void __Init_thread_wait(...);
 undefined4 ___scrt_acquire_startup_lock();
 int ___scrt_initialize_crt(int param_1, int param_2);
 undefined4 ___scrt_initialize_onexit_tables(int param_1);
@@ -123,54 +124,58 @@ int diceRoll(Dice * param_1);
 int diceRoll(int param_1, int param_2, int param_3);
 float differenceBetweenAngles(float param_1, float param_2);
 float fastDistance(Vec2 * param_1, Vec2 * param_2);
-void firstWordSeparated(char * param_1);
+std::vector<std::string> * firstWordSeparated(std::string param_1);
 int find_pe_section(int param_1, uint param_2);
-DifficultyMode getDifficulty(void * param_1);
-Quadrant getQuadrant(void * param_1);
-ModuleSlotType getModuleSlotTypeForString(void * param_1);
-ScenarioCategory getScenarioCategory(void * param_1);
-ScenarioType getScenarioType(void * param_1);
-ShipDataType getShipDataType(void * param_1);
-ShipDataCheckType getShipCheckDataType(void * param_1);
-ShipTextDataType getShipTextDataType(void * param_1);
-ShipDataInputType getShipDataInputType(undefined4 * param_1);
+DifficultyMode getDifficulty(std::string param_1);
+Quadrant getQuadrant(std::string param_1);
+ModuleSlotType getModuleSlotTypeForString(std::string param_1);
+ScenarioCategory getScenarioCategory(std::string param_1);
+ScenarioType getScenarioType(std::string param_1);
+ShipDataType getShipDataType(std::string param_1);
+ShipDataCheckType getShipCheckDataType(std::string param_1);
+ShipTextDataType getShipTextDataType(std::string param_1);
+ShipDataInputType getShipDataInputType(std::string param_1);
 void * getShipCheckDataPointer(ShipDataInputType param_1);
-void getShipCheckDataPossibleValues(ShipDataInputType param_1);
-ShipCommand getShipCommandType(void * param_1);
-CaptainStyle getCaptainStyle(void * param_1);
-CaptainExperience getCaptainExperience(void * param_1);
-ShipLook getShipLookup(void * param_1);
-GoodContainmentOption getContainmentOption(void * param_1);
-HullLocation getHullLocationForString(undefined4 * param_1);
-CharacterMouthState getCharacterMouthState(void * param_1);
-CharacterEyeState getCharacterEyeState(void * param_1);
-OverlaySegment getOverlaySegment(void * param_1);
-CharacterPosition getCharacterPosition(void * param_1);
-Sound getSound(void * param_1);
+// PDB: ?getShipCheckDataPossibleValues@@YA?AV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@W4ShipDataInputType@EShipDataInputType@@@Z
+//    = std::vector<std::string> __cdecl getShipCheckDataPossibleValues(ShipDataInputType)
+std::vector<std::string> * getShipCheckDataPossibleValues(ShipDataInputType param_1);
+ShipCommand getShipCommandType(std::string param_1);
+CaptainStyle getCaptainStyle(std::string param_1);
+CaptainExperience getCaptainExperience(std::string param_1);
+ShipLook getShipLookup(std::string param_1);
+GoodContainmentOption getContainmentOption(std::string param_1);
+HullLocation getHullLocationForString(std::string param_1);
+CharacterMouthState getCharacterMouthState(std::string param_1);
+CharacterEyeState getCharacterEyeState(std::string param_1);
+OverlaySegment getOverlaySegment(std::string param_1);
+CharacterPosition getCharacterPosition(std::string param_1);
+Sound getSound(std::string param_1);
 __uint64 GetTimeUS_Windows();
 SimpleMutex * GetPoolMutex();
 Quadrant invertQuadrant(Quadrant param_1);
-bool isShipDataType(void * param_1);
-bool isShipTextDataType(void * param_1);
-Sprite * loadSprite(void * param_1);
-void loadMapFromFile(void * param_1);
-void loadLinesFromFile(void * param_1);
+bool isShipDataType(std::string param_1);
+bool isShipTextDataType(std::string param_1);
+cocos2d::Sprite * loadSprite(std::string param_1);
+// PDB: ?loadMapFromFile@@YA?AV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N@Z
+//    = std::map<std::string, std::string> __cdecl loadMapFromFile(std::string, bool)  (0x593cc0)
+std::map<std::string, std::string> loadMapFromFile(std::string param_1, bool param_2);
+std::vector<std::string> * loadLinesFromFile(std::string param_1);
 void * operator_new(uint param_1);
 void operator_delete(void * param_1, nothrow_t * param_2);
 void * operator_new(uint param_1, nothrow_t * param_2);
 void operator_delete(void * param_1);
 void parseLines(char * param_1, _func_void_uchar_ptr * param_2, bool param_3);
-void positionFromPoint();
+Vec2 * positionFromPoint(Vec2 param_1, float param_2, float param_3);
 void positionDelta(float param_1, float param_2);
-void printFloatAsMinsAndSeconds(float param_1);
+std::string *printFloatAsMinsAndSeconds(float param_1);
 void pre_c_initialization(int param_1, int param_2, int param_3);
 undefined4 post_pgo_initialization();
 void pre_cpp_initialization();
 Quadrant quadrantFor(float param_1, float param_2);
 void runDataInputSync(ShipDataInputType param_1);
 int random(int param_1);
-void replaceCharactersInString(undefined4 * param_1);
-void randomPositionWithinRadius(undefined4 param_1, undefined4 param_2);
+std::string * replaceCharactersInString(std::string param_1, char param_2, char param_3);
+Vec2 * randomPositionWithinRadius(Vec2 param_1, float param_2);
 bool stringStartsWith(uchar * param_1, char * param_2);
 bool shipDataCanPrev(ShipDataInputType param_1);
 bool shipDataCanNext(ShipDataInputType param_1);
@@ -179,22 +184,22 @@ void shipDataChangeNext(ShipDataInputType param_1);
 void shipDataChangeTo(ShipDataInputType param_1, int param_2);
 int shipDataMax(ShipDataInputType param_1);
 void SteamInternal_OnContextInit(void * param_1);
-void safeStrCpy(char * param_1);
-void strWithMaxLength(word * param_1);
+void safeStrCpy(char * param_1, std::string param_2, int param_3);
+std::string * strWithMaxLength(std::string param_1, int param_2);
 void setTexParams(Texture2D * param_1);
-void strUsingArgs(char * param_1, ...);
+std::string *strUsingArgs(char * param_1, ...);
 void stripWhiteSpaceFromBeginning(char * param_1);
-bool stringContains(void * param_1);
-void splitStringBy(undefined4 * param_1);
+bool stringContains(std::string param_1, std::string param_2);
+std::vector<std::string> * splitStringBy(std::string param_1, char param_2);
 uint SuperFastHashIncremental(char * param_1, int param_2, uint param_3);
 void terminate();
-void unpackDiceFromString(void * param_1);
-void unpackDiceString(void * param_1);
-void unpackReadableDiceString(void * param_1);
-void writeTextToFile(undefined4 * param_1);
-void writeString(undefined4 * param_1);
-void writeBoolean(undefined4 param_1, undefined4 * param_2);
-void writeMetaDataStr(void * param_1);
+Dice * unpackDiceFromString(std::string param_1);
+Dice * unpackDiceString(std::string param_1);
+Dice * unpackReadableDiceString(std::string param_1);
+void writeTextToFile(_iobuf * param_1, std::string param_2);
+void writeString(_iobuf * param_1, std::string param_2, std::string param_3);
+void writeBoolean(_iobuf * param_1, std::string param_2, bool param_3, bool param_4);
+void writeMetaDataStr(_iobuf * param_1, int param_2, std::string param_3);
 void FUN_00401110();
 void FUN_00401230();
 void FUN_00401370();
@@ -242,3 +247,108 @@ void FUN_005ce740();
 void FUN_005ce7a0();
 void FUN_005ce7b0();
 void FUN_005ce820();
+
+// ---------------------------------------------------------------------------
+// Hand-added: engine helpers and OS/CRT entry points whose prototypes Ghidra
+// dropped (they appear only as calls, never as declarations).
+// ---------------------------------------------------------------------------
+
+// cocos2d's CCASSERT_SCRIPT_COMPATIBLE helper.  The recovered code calls it as
+// `bVar = cc_assert_script_compatible("message")` inside `if (... || !bVar)` and
+// comma expressions, i.e. it logs the message and returns whether the message was
+// already reported (true == keep going, matching cocos2d's `CCASSERT` pattern).
+bool cc_assert_script_compatible(char const *msg, ...);
+
+// MSVC "secure CRT" string writers (StackWalker/OSInterface error reporting).
+int strcat_s(...);
+int strcpy_s(...);
+int strncpy_s(...);
+template <int N> int _snprintf_s(char *dst, std::size_t count, const char *format, ...);
+
+// ---- Win32 (kernel32/user32/gdi32/winmm) entry points ----------------------
+// Signature: Ghidra kept only the call sites, so the parameter lists are the
+// documented Win32 ones where they are obvious and variadic where they are not.
+FARPROC GetProcAddress(HMODULE module, const char *procName);
+HMODULE LoadLibraryW(const wchar_t *fileName);
+int FreeLibrary(HMODULE module);
+int CloseHandle(HANDLE object);
+DWORD GetLastError();
+void SetLastError(DWORD error);
+DWORD GetFileAttributesA(const char *fileName);
+DWORD GetFileAttributesW(const wchar_t *fileName);
+int DeleteFileA(const char *fileName);
+void OutputDebugStringA(const char *text);
+int MessageBoxA(...);
+HWND GetDesktopWindow();
+HCURSOR GetCursor();
+int ShowCursor(int show);
+int PurgeComm(...);
+long long _time64(long long *timer);
+int fstat64i32();
+
+// ---- Steamworks (steam_api.h) ---------------------------------------------
+int SteamAPI_Init();
+void SteamAPI_Shutdown(...);
+int SteamAPI_GetHSteamUser();
+int SteamAPI_GetHSteamPipe();
+void SteamAPI_RegisterCallback(...);
+void *SteamInternal_CreateInterface(const char *versionString);
+void *SteamInternal_ContextInit(...);
+
+// ---- misc CRT helpers ------------------------------------------------------
+void *operator_new__(int size);                 // Ghidra's spelling of operator new
+void operator_delete__(void *p);                // Ghidra's spelling of operator delete
+int _fileno(...);                               // MSVC CRT
+char *_strdup(const char *src);                 // MSVC CRT
+int wcscat_s(...);                              // MSVC CRT (wide)
+int __stdio_common_vsprintf(...);               // UCRT printf core
+char *builtin_memcpy(char *dst, const char *src, std::size_t n);
+
+// MSVC's exception-vector helpers (`{ctor,dtor,copy_ctor}`-iterator over a raw
+// array).  Ghidra calls them with a mix of element type names, ctor/dtor
+// markers and raw pointers, so the parameters stay variadic (task H3).
+void _eh_vector_constructor_iterator_(...);
+void _eh_vector_copy_constructor_iterator_(...);
+void _eh_vector_destructor_iterator_(...);
+
+// ---- further Win32 entry points -------------------------------------------
+DWORD GetEnvironmentVariableA(const char *name, char *buffer, DWORD size);
+DWORD GetEnvironmentVariableW(const wchar_t *name, wchar_t *buffer, DWORD size);
+int CreateDirectoryW(...);
+int ClearCommError(...);
+int EnumDisplaySettingsW(...);
+int wsprintfW(...);
+int SetCommState(...);
+int WriteFile(...);
+int ReadFile(...);
+int WSAStartup(...);
+
+// ---- file / serial-port / window queries (headers pass, task H3) -----------
+// Same story: Ghidra kept the call sites only.  Signatures are the documented
+// Win32 ones (kernel32/user32), spelled with the types ghidra_compat.h defines.
+HANDLE CreateFileA(LPCSTR fileName, DWORD access, DWORD share, LPSECURITY_ATTRIBUTES sa,
+                   DWORD creation, DWORD flags, HANDLE templateFile);
+HANDLE CreateFileW(LPCWSTR fileName, DWORD access, DWORD share, LPSECURITY_ATTRIBUTES sa,
+                   DWORD creation, DWORD flags, HANDLE templateFile);
+int CopyFileA(LPCSTR existingFileName, LPCSTR newFileName, int failIfExists);
+int GetCommState(HANDLE port, void *dcb);
+int GetWindowRect(HWND wnd, void *rect);
+DWORD GetCurrentDirectoryA(DWORD size, char *buffer);
+DWORD GetCurrentDirectoryW(DWORD size, wchar_t *buffer);
+DWORD GetModuleFileNameA(HMODULE module, char *fileName, DWORD size);
+DWORD GetModuleFileNameW(HMODULE module, wchar_t *fileName, DWORD size);
+int GetUserNameA(char *buffer, void *size);
+HANDLE FindFirstFileW(LPCWSTR pattern, void *findData);
+int FindNextFileW(HANDLE findFile, void *findData);
+int FindClose(HANDLE findFile);
+BOOL GetVersionExA(LPOSVERSIONINFOA versionInfo);   // OSVERSIONINFOA * (cast arg)
+BOOL GetVersionExW(LPOSVERSIONINFOW versionInfo);
+// StackWalker.cpp:279 (Decompile C StackWalker.c:538); LPVOID is not typedef'ed
+// in ghidra_compat.h, so the buffer parameter stays void *.
+BOOL ReadProcessMemory(HANDLE hProcess, LPCVOID lpBaseAddress, void *lpBuffer, SIZE_T nSize, SIZE_T *lpNumberOfBytesRead);
+
+// ---- UI list callbacks Ghidra flattened into free functions ----------------
+// Called unqualified from UI_DMenu/UI_IconTray with a ShipDataInputType and a
+// pseudo-variable second argument, so the signatures stay variadic (H3).
+bool checkListDataChanged(...);
+void populateListData(...);

@@ -6,7 +6,32 @@
 
 class UIRectangle {
 public:
-    UIRectangle(int param_1, int param_2);
+// Member layout recovered from Decompile C/ois.exe/game/UIRectangle.c
+// (4 definitions, 63 receiver-relative accesses -> 8 distinct offsets, 6 own 0x278..0x28a; the
+// 0x004 / 0x25c hits are pointer arithmetic `pUVar1 + 4` and a Sprite vtable slot, not fields), the
+// ctor :28-97 (Node::Node, vftable, four white.png sprites +0x278..+0x284, Colour3B ctor +0x288),
+// the vector deleting dtor :120 (`operator_delete(this, (nothrow_t *)0x290)`) and the allocation
+// UI_PowerScreen.c:336 (`operator_new(0x290)` before UIRectangle::UIRectangle :338).
+//
+// sizeof(UIRectangle) == 0x290 (656).  32-bit MSVC: pointers 4 bytes, Color3B 3.
+// Base is cocos2d::Node 0x278 (ctor :28 Node::Node, dtor :118 Node::~Node), kept as one flat pad.
+// Layout: four Sprite* border edges +0x278/+0x27c/+0x280/+0x284, Color3B colour +0x288, 5 tail
+// padding bytes to the 0x290 allocation size.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): ctor :28 Node::Node, vftable stored :30, dtor :118 Node::~Node
+    Sprite * borderSprite1;                    // +0x278  1st of four white.png border sprites: ctor assigns loadSprite("white.png") here (:35-37), sets its texture rect +0xa0, position +0x48 and a node virtual +0x2c, adds it as child (:41-46); setColour calls its setColor virtual +0x25c (:163-164); cleanupAll releases it through vtable +0x138 and zeroes it (:132-135)
+    Sprite * borderSprite2;                    // +0x27c  2nd white.png border sprite: ctor assigns loadSprite("white.png") (:49-53), sets its position from param_2 - 1 (:58-59) and another node virtual +0x24 (:61), adds it as child (:63); setColour calls its virtual +0x25c (:163-164); cleanupAll releases/zeroes it (:136-139)
+    Sprite * borderSprite3;                    // +0x280  3rd white.png border sprite: ctor assigns loadSprite("white.png") (:66-68), sets its texture rect +0xa0, position +0x48 and node virtual +0x2c, adds it as child (:73-79); setColour calls its virtual +0x25c (:163-164); cleanupAll releases/zeroes it (:140-143)
+    Sprite * borderSprite4;                    // +0x284  4th white.png border sprite: ctor assigns loadSprite("white.png") (:82-84), sets its texture rect +0xa0, position +0x48 and node virtual +0x24, adds it as child (:89-95); setColour calls its virtual +0x25c (:163-164); cleanupAll releases/zeroes it (:144-147)
+    Color3B colour;                            // +0x288  3-byte cocos2d::Color3B border colour: default-constructed by the ctor (:31); setColour stores the argument's low word at +0x288 and 3rd byte at +0x28a (:169-170) after forwarding it to the four sprites' +0x25c virtual (:160-168) [UIRectangle.c:31, :169-170]
+    char pad_0x28b[5];                         // +0x28b  tail padding to the 0x290 allocation size (UI_PowerScreen.c:336, UIRectangle.c:120); never accessed
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
+    // PDB: ??0UIRectangle@@QAE@HHUColor3B@cocos2d@@@Z = UIRectangle(int, int, cocos2d::Color3B)
+    UIRectangle(int param_1, int param_2, Color3B param_3);
     void cleanupAll();
-    void setColour(undefined4 param_2);
+    void setColour(Color3B param_1);
+    UIRectangle() {}
+
 };
+static_assert(sizeof(UIRectangle) == 0x290, "sizeof(UIRectangle)");

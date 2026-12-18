@@ -16,13 +16,13 @@ HardwareInterface::~HardwareInterface()
   InputCommand *unaff_EDI;
   
   // [vtable] *(undefined ***)this = vftable;
-  if (*(HANDLE *)((char *)this + 0x78) != (HANDLE)0x0) {
-    CloseHandle(*(HANDLE *)((char *)this + 0x78));
-    *(undefined4 *)((char *)this + 0x78) = 0;
+  if (this->hCom != (HANDLE)0x0) {
+    CloseHandle(this->hCom);
+    (*(undefined4 *)&this->hCom) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x68);
+  pvVar1 = (*(void **)&this->dataRequests);
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x70) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)((char *)&this->dataRequests + 0x8)) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -30,14 +30,14 @@ HardwareInterface::~HardwareInterface()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_00416433;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x68) = 0;
-    *(undefined4 *)((char *)this + 0x6c) = 0;
-    *(undefined4 *)((char *)this + 0x70) = 0;
+    (*(undefined4 *)&this->dataRequests) = 0;
+    (*(undefined4 *)((char *)&this->dataRequests + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->dataRequests + 0x8)) = 0;
   }
-  if (*(InputCommand **)((char *)this + 0x54) != (InputCommand *)0x0) {
-    ghidra::lib::_Destroy_range___x28_x29(*(InputCommand **)((char *)this + 0x54),unaff_EDI,unaff_ESI);
-    pvVar1 = *(void **)((char *)this + 0x54);
-    pnVar4 = (nothrow_t *)(((*(int *)((char *)this + 0x5c) - (int)pvVar1) / 0x38) * 0x38);
+  if ((*(InputCommand **)&this->commands) != (InputCommand *)0x0) {
+    ghidra::lib::_Destroy_range___x28_x29((*(InputCommand **)&this->commands),unaff_EDI,unaff_ESI);
+    pvVar1 = (*(void **)&this->commands);
+    pnVar4 = (nothrow_t *)((((*(int *)((char *)&this->commands + 0x8)) - (int)pvVar1) / 0x38) * 0x38);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -45,14 +45,14 @@ HardwareInterface::~HardwareInterface()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_00416433;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x54) = 0;
-    *(undefined4 *)((char *)this + 0x58) = 0;
-    *(undefined4 *)((char *)this + 0x5c) = 0;
+    (*(undefined4 *)&this->commands) = 0;
+    (*(undefined4 *)((char *)&this->commands + 0x4)) = 0;
+    (*(undefined4 *)((char *)&this->commands + 0x8)) = 0;
   }
-  ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0x48));
-  uVar2 = *(uint *)((char *)this + 0x44);
+  ghidra::lib::vector___Tidy((ghidra::vector *)&this->lines);
+  uVar2 = (*(uint *)((char *)&this->lineBuffer + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x30);
+    pvVar1 = (*(void **)&this->lineBuffer);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -62,12 +62,12 @@ HardwareInterface::~HardwareInterface()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0xf;
-  ((char *)this)[0x30] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x2c);
+  (*(undefined4 *)((char *)&this->lineBuffer + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->lineBuffer + 0x14)) = 0xf;
+  (*(char *)&this->lineBuffer) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->portName + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x18);
+    pvVar1 = (*(void **)&this->portName);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -77,10 +77,10 @@ HardwareInterface::~HardwareInterface()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0xf;
-  ((char *)this)[0x18] = (byte)0x0;
-  *(undefined ***)this = Interface::vftable;
+  (*(undefined4 *)((char *)&this->portName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->portName + 0x14)) = 0xf;
+  (*(char *)&this->portName) = (byte)0x0;
+  *(undefined ***)this = (undefined **)(Interface::vftable);
   pvVar1 = *(void **)((char *)this + 0xc);
   if (pvVar1 != (void *)0x0) {
     pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x14) - (int)pvVar1 & 0xfffffffc);
@@ -109,14 +109,14 @@ void HardwareInterface::sendElementData(char param_1, int param_2)
 {
   HardwareOutput *pHVar1;
   
-  if (HardwareOutput::m_instance == (HardwareOutput *)0x0) {
-    pHVar1 = operator_new(0x14);
-    HardwareOutput::m_instance = pHVar1;
-    *pHVar1 = (byte)0x0;
-    *(undefined4 *)(pHVar1 + 4) = 0;
-    *(undefined4 *)(pHVar1 + 8) = 0;
-    *(undefined4 *)(pHVar1 + 0xc) = 0;
-    *(undefined4 *)(pHVar1 + 0x10) = 0;
+  if ((HardwareOutput *)HardwareOutput::m_instance == (HardwareOutput *)0x0) {
+    pHVar1 = (HardwareOutput *)operator_new(0x14);
+    HardwareOutput::m_instance = (GameLogic *)pHVar1;
+    *(byte *)(pHVar1) = 0;
+    *(undefined4 *)((char *)pHVar1 + 4) = 0;
+    *(undefined4 *)((char *)pHVar1 + 8) = 0;
+    *(undefined4 *)((char *)pHVar1 + 0xc) = 0;
+    *(undefined4 *)((char *)pHVar1 + 0x10) = 0;
   }
   return;
 }
@@ -148,10 +148,10 @@ void HardwareInterface::sendLine(char * param_1, ...)
     __stdio_common_vsprintf
               ((uint)*p_Var2 | 1,*(undefined4 *)((int)p_Var2 + 4),puVar5,uVar6,in_stack_00000008);
     if (OISConfiguration::hardwareCRLF == false) {
-      _sprintf(&stack0xffffbee0,"%s%c",acStack_4020,'\n');
+      _sprintf((char *)&stack0xffffbee0,"%s%c",acStack_4020,'\n');
     }
     else {
-      _sprintf(&stack0xffffbee0,"%s%c%c",acStack_4020,'\r','\n');
+      _sprintf((char *)&stack0xffffbee0,"%s%c%c",acStack_4020,'\r','\n');
     }
     pcVar4 = acStack_4110;
     do {
@@ -221,23 +221,23 @@ void HardwareInterface::runSyncLogic(float param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] pfVar5 = (ghidra::lib::function_t *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  fVar1 = *(float *)((char *)this + 0x60);
-  *(float *)((char *)this + 0x60) = in_XMM1_Da + fVar1;
+  fVar1 = this->syncTimer;
+  this->syncTimer = in_XMM1_Da + fVar1;
   local_14 = pfVar5;
   if (5.0 < in_XMM1_Da + fVar1) {
-    *(undefined4 *)((char *)this + 0x60) = 0;
+    (*(undefined4 *)&this->syncTimer) = 0;
     (**(code **)(*(int *)this + 4))();
   }
   local_90 = 0;
-  pbVar9 = (std::string *)(*(int *)((char *)this + 0x4c) - *(int *)((char *)this + 0x48));
+  pbVar9 = (std::string *)((*(int *)((char *)&this->lines + 0x4)) - (*(int *)&this->lines));
   if ((int)pbVar9 / 0x18 + ((int)pbVar9 >> 0x1f) != (int)pbVar9 >> 0x1f) {
     local_80 = (std::string *)0x0;
     do {
       debugPrint("HARDWARE","Port %d: received \'%s\'");
       ghidra::str::ctor
-                ((std::string *)&uStack_124,(std::string *)(local_80 + *(int *)((char *)this + 0x48)))
+                ((std::string *)&uStack_124,(std::string *)(local_80 + (*(int *)&this->lines)))
       ;
-      splitStringBy();
+      splitStringBy(*(std::string *)(&uStack_124), '=');
       // [seh] local_8 = 0;
       iVar8 = local_9c - local_a0 >> 0x1f;
       iVar10 = (local_9c - local_a0) / 0x18 + iVar8;
@@ -248,9 +248,9 @@ void HardwareInterface::runSyncLogic(float param_1)
         else {
           bVar4 = ghidra::lib::_Traits_equal___x28_x29("ACT",3,(char *)pfVar5,(uint)unaff_EDI);
           if (bVar4) {
-            *(undefined4 *)((char *)this + 100) = 3;
+            this->state = 3;
             debugPrint("HARDWARE","Port %d: entered ACTIVE state");
-            forceUpdateDataRequests(this);
+            forceUpdateDataRequests();
             ghidra::lib::vector___Tidy((ghidra::vector *)&local_a0);
             goto LAB_00416d0f;
           }
@@ -260,11 +260,11 @@ void HardwareInterface::runSyncLogic(float param_1)
       else {
         ghidra::str::ctor
                   ((std::string *)&uStack_124,(std::string *)(local_a0 + 0x18));
-        splitStringBy();
+        splitStringBy(*(std::string *)(&uStack_124), ',');
         // [seh] local_8._0_1_ = 1;
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("NIB",3,(char *)pfVar5,(uint)unaff_EDI);
         if (bVar4) {
-          pDVar6 = operator_new(0x68);
+          pDVar6 = (DataRequest *)operator_new(0x68);
           // [seh] local_8._0_1_ = 2;
           local_a4 = pDVar6;
           ghidra::str::ctor((std::string *)&uStack_124,local_8c[0]);
@@ -274,15 +274,15 @@ void HardwareInterface::runSyncLogic(float param_1)
           }
           uVar11 = 0;
           iVar8 = atoi((char *)pbVar7);
-          local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(iVar8, uVar11);
+          local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(*(std::string *)(&uStack_124), iVar8, uVar11);
           // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-          ppAVar2 = *(AnimationFrames ***)((char *)this + 0x6c);
-          if (*(AnimationFrames ***)((char *)this + 0x70) == ppAVar2) {
-            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x68),ppAVar2,local_78);
+          ppAVar2 = (*(AnimationFrames ***)((char *)&this->dataRequests + 0x4));
+          if ((*(AnimationFrames ***)((char *)&this->dataRequests + 0x8)) == ppAVar2) {
+            ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->dataRequests,ppAVar2,local_78);
           }
           else {
             *ppAVar2 = local_78[0];
-            *(int *)((char *)this + 0x6c) = *(int *)((char *)this + 0x6c) + 4;
+            (*(int *)((char *)&this->dataRequests + 0x4)) = (*(int *)((char *)&this->dataRequests + 0x4)) + 4;
           }
           pbVar7 = local_8c[0] + 0x18;
           if (0xf < *(uint *)(local_8c[0] + 0x2c)) {
@@ -297,8 +297,10 @@ void HardwareInterface::runSyncLogic(float param_1)
           bVar4 = ghidra::lib::_Traits_equal___x28_x29("CMD",3,(char *)pfVar5,(uint)unaff_EDI);
           if (bVar4) {
             ghidra::str::ctor((std::string *)&uStack_124,local_8c[0]);
-            getShipCommandType();
-            ShipInterface::getShipCommandFunction((ShipCommand)pfVar5);
+            {
+              ShipCommand shipCmd = getShipCommandType(*(std::string *)(&uStack_124));
+              ShipInterface::getShipCommandFunction(shipCmd);
+            }
             local_50 = (ghidra::lib::_Func_impl_no_alloc_t *)0x0;
             // [seh] local_8._0_1_ = 4;
             if (local_d8 != (int *)0x0) {
@@ -342,10 +344,10 @@ void HardwareInterface::runSyncLogic(float param_1)
               local_b0 = (int *)0x0;
             }
             // [seh] local_8._0_1_ = 0xb;
-            local_78[0] = *(AnimationFrames **)((char *)this + 0x58);
-            if (*(InputCommand **)((char *)this + 0x5c) == (InputCommand *)local_78[0]) {
+            local_78[0] = (*(AnimationFrames **)((char *)&this->commands + 0x4));
+            if ((*(InputCommand **)((char *)&this->commands + 0x8)) == (InputCommand *)local_78[0]) {
               ghidra::lib::vector___Emplace_reallocate
-                        ((ghidra::vector *)((char *)this + 0x54),(InputCommand *)local_78[0],
+                        ((ghidra::vector *)&this->commands,(InputCommand *)local_78[0],
                          (InputCommand *)local_4c);
             }
             else {
@@ -358,11 +360,11 @@ void HardwareInterface::runSyncLogic(float param_1)
                   *(AnimationFrames **)(local_78[0] + 0x2c) = local_20;
                   local_20 = (AnimationFrames *)0x0;
                   *(undefined4 *)(local_78[0] + 0x30) = local_1c;
-                  *(int *)((char *)this + 0x58) = *(int *)((char *)this + 0x58) + 0x38;
+                  (*(int *)((char *)&this->commands + 0x4)) = (*(int *)((char *)&this->commands + 0x4)) + 0x38;
                   goto LAB_004169d4;
                 }
                 uVar11 = (**(code **)(*(int *)local_20 + 4))();
-                *(undefined4 *)(local_94 + 0x24) = uVar11;
+                *(undefined4 *)((char *)local_94 + 0x24) = uVar11;
                 // [seh] local_8._0_1_ = 0xd;
                 if (local_20 != (AnimationFrames *)0x0) {
                   (**(code **)(*(int *)local_20 + 0x10))();
@@ -370,7 +372,7 @@ void HardwareInterface::runSyncLogic(float param_1)
                 }
               }
               *(undefined4 *)(local_78[0] + 0x30) = local_1c;
-              *(int *)((char *)this + 0x58) = *(int *)((char *)this + 0x58) + 0x38;
+              (*(int *)((char *)&this->commands + 0x4)) = (*(int *)((char *)&this->commands + 0x4)) + 0x38;
             }
 LAB_004169d4:
             // [seh] local_8._0_1_ = 0xe;
@@ -398,7 +400,7 @@ LAB_00416c50:
           else {
             bVar4 = ghidra::lib::_Traits_equal___x28_x29("NIN",3,(char *)pfVar5,(uint)unaff_EDI);
             if (bVar4) {
-              pDVar6 = operator_new(0x68);
+              pDVar6 = (DataRequest *)operator_new(0x68);
               // [seh] local_8._0_1_ = 0x10;
               local_a8 = pDVar6;
               ghidra::str::ctor((std::string *)&uStack_124,local_8c[0]);
@@ -408,15 +410,15 @@ LAB_00416c50:
               }
               uVar11 = 1;
               iVar8 = atoi((char *)pbVar7);
-              local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(iVar8, uVar11);
+              local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(*(std::string *)(&uStack_124), iVar8, uVar11);
               // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-              ppAVar2 = *(AnimationFrames ***)((char *)this + 0x6c);
-              if (*(AnimationFrames ***)((char *)this + 0x70) == ppAVar2) {
-                ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x68),ppAVar2,local_78);
+              ppAVar2 = (*(AnimationFrames ***)((char *)&this->dataRequests + 0x4));
+              if ((*(AnimationFrames ***)((char *)&this->dataRequests + 0x8)) == ppAVar2) {
+                ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->dataRequests,ppAVar2,local_78);
               }
               else {
                 *ppAVar2 = local_78[0];
-                *(int *)((char *)this + 0x6c) = *(int *)((char *)this + 0x6c) + 4;
+                (*(int *)((char *)&this->dataRequests + 0x4)) = (*(int *)((char *)&this->dataRequests + 0x4)) + 4;
               }
               pbVar7 = local_8c[0] + 0x18;
               if (0xf < *(uint *)(local_8c[0] + 0x2c)) {
@@ -436,7 +438,7 @@ LAB_00416c50:
                 }
                 goto LAB_00416c50;
               }
-              pDVar6 = operator_new(0x68);
+              pDVar6 = (DataRequest *)operator_new(0x68);
               // [seh] local_8._0_1_ = 0x11;
               local_ac = pDVar6;
               ghidra::str::ctor((std::string *)&uStack_124,local_8c[0]);
@@ -446,15 +448,15 @@ LAB_00416c50:
               }
               uVar11 = 2;
               iVar8 = atoi((char *)pbVar7);
-              local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(iVar8, uVar11);
+              local_78[0] = (AnimationFrames *)new ((void *)(pDVar6)) DataRequest(*(std::string *)(&uStack_124), iVar8, uVar11);
               // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-              ppAVar2 = *(AnimationFrames ***)((char *)this + 0x6c);
-              if (*(AnimationFrames ***)((char *)this + 0x70) == ppAVar2) {
-                ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x68),ppAVar2,local_78);
+              ppAVar2 = (*(AnimationFrames ***)((char *)&this->dataRequests + 0x4));
+              if ((*(AnimationFrames ***)((char *)&this->dataRequests + 0x8)) == ppAVar2) {
+                ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->dataRequests,ppAVar2,local_78);
               }
               else {
                 *ppAVar2 = local_78[0];
-                *(int *)((char *)this + 0x6c) = *(int *)((char *)this + 0x6c) + 4;
+                (*(int *)((char *)&this->dataRequests + 0x4)) = (*(int *)((char *)&this->dataRequests + 0x4)) + 4;
               }
               pbVar7 = local_8c[0] + 0x18;
               if (0xf < *(uint *)(local_8c[0] + 0x2c)) {
@@ -473,10 +475,10 @@ LAB_00416c50:
       local_90 = local_90 + 1;
       pbVar9 = local_80 + 0x18;
       local_80 = pbVar9;
-    } while (local_90 < (uint)((*(int *)((char *)this + 0x4c) - *(int *)((char *)this + 0x48)) / 0x18));
+    } while (local_90 < (uint)(((*(int *)((char *)&this->lines + 0x4)) - (*(int *)&this->lines)) / 0x18));
   }
   ghidra::lib::_Destroy_range___x28_x29(pbVar9,(std::string *)pfVar5,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x4c) = *(undefined4 *)((char *)this + 0x48);
+  (*(undefined4 *)((char *)&this->lines + 0x4)) = (*(undefined4 *)&this->lines);
 LAB_00416d0f:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
@@ -521,10 +523,10 @@ void HardwareInterface::runActiveLogic(float param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] pbVar3 = (std::string *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  iVar7 = *(int *)((char *)this + 0x54);
+  iVar7 = (*(int *)&this->commands);
   uVar4 = 0;
-  iVar6 = *(int *)((char *)this + 0x58) - iVar7 >> 0x1f;
-  if ((*(int *)((char *)this + 0x58) - iVar7) / 0x38 + iVar6 != iVar6) {
+  iVar6 = (*(int *)((char *)&this->commands + 0x4)) - iVar7 >> 0x1f;
+  if (((*(int *)((char *)&this->commands + 0x4)) - iVar7) / 0x38 + iVar6 != iVar6) {
     iVar6 = 0;
     do {
       fVar8 = *(float *)(iVar7 + 0x30 + iVar6);
@@ -532,20 +534,20 @@ void HardwareInterface::runActiveLogic(float param_1)
          (fVar8 = fVar8 - in_XMM1_Da, *(float *)(iVar7 + 0x30 + iVar6) = fVar8, fVar8 <= 0.0)) {
         *(undefined4 *)(iVar7 + 0x30 + iVar6) = 0;
       }
-      iVar7 = *(int *)((char *)this + 0x54);
+      iVar7 = (*(int *)&this->commands);
       uVar4 = uVar4 + 1;
       iVar6 = iVar6 + 0x38;
       local_1c = uVar4;
-    } while (uVar4 < (uint)((*(int *)((char *)this + 0x58) - iVar7) / 0x38));
+    } while (uVar4 < (uint)(((*(int *)((char *)&this->commands + 0x4)) - iVar7) / 0x38));
   }
-  iVar7 = *(int *)((char *)this + 0x48);
+  iVar7 = (*(int *)&this->lines);
   local_18 = (std::string *)0x0;
-  pbVar5 = (std::string *)(*(int *)((char *)this + 0x4c) - iVar7);
+  pbVar5 = (std::string *)((*(int *)((char *)&this->lines + 0x4)) - iVar7);
   if ((int)pbVar5 / 0x18 + ((int)pbVar5 >> 0x1f) != (int)pbVar5 >> 0x1f) {
     local_1c = 0;
     do {
       ghidra::str::ctor(abStack_7c,(std::string *)(local_1c + iVar7));
-      splitStringBy();
+      splitStringBy(*(std::string *)(abStack_7c), '=');
       iVar7 = local_50;
       // [seh] local_8 = 0;
       if (1 < (uint)((local_4c - local_50) / 0x18)) {
@@ -558,15 +560,15 @@ void HardwareInterface::runActiveLogic(float param_1)
           local_20 = atoi(_Str);
           uStack_78 = 0x416f2a;
           debugPrint("HARDWARE","Port %d: Executing command %d");
-          iVar7 = *(int *)((char *)this + 0x54);
+          iVar7 = (*(int *)&this->commands);
           local_14 = 0;
-          iVar6 = *(int *)((char *)this + 0x58) - iVar7 >> 0x1f;
-          if ((*(int *)((char *)this + 0x58) - iVar7) / 0x38 + iVar6 != iVar6) {
+          iVar6 = (*(int *)((char *)&this->commands + 0x4)) - iVar7 >> 0x1f;
+          if (((*(int *)((char *)&this->commands + 0x4)) - iVar7) / 0x38 + iVar6 != iVar6) {
             iVar6 = 0;
             do {
               if ((*(int *)(iVar7 + iVar6) == local_20) && (*(float *)(iVar7 + 0x30 + iVar6) == 0.0)
                  ) {
-                local_24 = *(undefined4 *)(g_gameData + 0xd0);
+                local_24 = *(undefined4 *)((char *)g_gameData + 0xd0);
                 local_44 = 0;
                 local_3c = 0;
                 local_34 = 0;
@@ -577,12 +579,12 @@ void HardwareInterface::runActiveLogic(float param_1)
                 }
                 uStack_78 = 0x416fb1;
                 (**(code **)(*piVar1 + 8))();
-                *(undefined4 *)(iVar6 + 0x30 + *(int *)((char *)this + 0x54)) = 0x3f000000;
+                *(undefined4 *)(iVar6 + 0x30 + (*(int *)&this->commands)) = 0x3f000000;
               }
-              iVar7 = *(int *)((char *)this + 0x54);
+              iVar7 = (*(int *)&this->commands);
               iVar6 = iVar6 + 0x38;
               local_14 = local_14 + 1;
-            } while (local_14 < (uint)((*(int *)((char *)this + 0x58) - iVar7) / 0x38));
+            } while (local_14 < (uint)(((*(int *)((char *)&this->commands + 0x4)) - iVar7) / 0x38));
           }
         }
         else {
@@ -595,15 +597,15 @@ void HardwareInterface::runActiveLogic(float param_1)
       }
       // [seh] local_8 = 0xffffffff;
       ghidra::lib::vector___Tidy((ghidra::vector *)&local_50);
-      iVar7 = *(int *)((char *)this + 0x48);
+      iVar7 = (*(int *)&this->lines);
       pbVar5 = local_18 + 1;
       local_1c = local_1c + 0x18;
       local_18 = pbVar5;
-    } while (pbVar5 < (std::string *)((*(int *)((char *)this + 0x4c) - iVar7) / 0x18));
+    } while (pbVar5 < (std::string *)(((*(int *)((char *)&this->lines + 0x4)) - iVar7) / 0x18));
   }
   ghidra::lib::_Destroy_range___x28_x29(pbVar5,pbVar3,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x4c) = *(undefined4 *)((char *)this + 0x48);
-  updateDataRequests(this,(float)pbVar3);
+  (*(undefined4 *)((char *)&this->lines + 0x4)) = (*(undefined4 *)&this->lines);
+  updateDataRequests(*(float *)&local_24);
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -626,11 +628,11 @@ void HardwareInterface::updateDataRequests(float param_1)
   uint uStack_10;
   code *pcVar6;
   
-  iVar7 = *(int *)((char *)this + 0x68);
+  iVar7 = (*(int *)&this->dataRequests);
   uStack_10 = 0;
-  if (*(int *)((char *)this + 0x6c) - iVar7 >> 2 != 0) {
+  if ((*(int *)((char *)&this->dataRequests + 0x4)) - iVar7 >> 2 != 0) {
     do {
-      pcVar6 = rand_exref;
+      pcVar6 = (code *)PTR_rand_005cf2d4;
       piVar2 = *(int **)(uStack_10 * 4 + iVar7);
       bVar3 = false;
       fVar1 = (float)piVar2[0x16];
@@ -648,9 +650,9 @@ void HardwareInterface::updateDataRequests(float param_1)
             }
             iVar7 = iVar7 + uVar5 + 1;
             iVar8 = iVar8 + -1;
-            pcVar6 = rand_exref;
+            pcVar6 = (code *)PTR_rand_005cf2d4;
           } while (iVar8 != 0);
-          iVar8 = *(int *)(uStack_10 * 4 + *(int *)((char *)this + 0x68));
+          iVar8 = *(int *)(uStack_10 * 4 + (*(int *)&this->dataRequests));
         }
         else {
           iVar7 = 0;
@@ -663,15 +665,15 @@ void HardwareInterface::updateDataRequests(float param_1)
             }
             iVar7 = iVar7 + uVar5 + 1;
             iVar8 = iVar8 + -1;
-            pcVar6 = rand_exref;
+            pcVar6 = (code *)PTR_rand_005cf2d4;
           } while (iVar8 != 0);
           iVar7 = iVar7 + 4;
-          iVar8 = *(int *)(uStack_10 * 4 + *(int *)((char *)this + 0x68));
+          iVar8 = *(int *)(uStack_10 * 4 + (*(int *)&this->dataRequests));
         }
         *(float *)(iVar8 + 0x58) = (float)iVar7;
       }
       iVar8 = uStack_10 * 4;
-      piVar2 = *(int **)(iVar8 + *(int *)((char *)this + 0x68));
+      piVar2 = *(int **)(iVar8 + (*(int *)&this->dataRequests));
       iVar7 = *piVar2;
       if (iVar7 == 1) {
         if ((int *)piVar2[0x15] == (int *)0x0) {
@@ -680,9 +682,9 @@ LAB_004173cf:
           std::_Xbad_function_call();
         }
         fVar9 = (float10)(**(code **)(*(int *)piVar2[0x15] + 8))();
-        if (((double)fVar9 != *(double *)(*(int *)(iVar8 + *(int *)((char *)this + 0x68)) + 0x60)) ||
+        if (((double)fVar9 != *(double *)(*(int *)(iVar8 + (*(int *)&this->dataRequests)) + 0x60)) ||
            (bVar3)) {
-          *(double *)(*(int *)(iVar8 + *(int *)((char *)this + 0x68)) + 0x60) = (double)fVar9;
+          *(double *)(*(int *)(iVar8 + (*(int *)&this->dataRequests)) + 0x60) = (double)fVar9;
           debugPrint("HARDWARE","Sending identifier %d, state = %f, as %f");
           (**(code **)(*(int *)this + 4))();
         }
@@ -690,9 +692,9 @@ LAB_004173cf:
       else if (iVar7 == 2) {
         if ((int *)piVar2[0x15] == (int *)0x0) goto LAB_004173cf;
         fVar9 = (float10)(**(code **)(*(int *)piVar2[0x15] + 8))();
-        if (((double)fVar9 != *(double *)(*(int *)(iVar8 + *(int *)((char *)this + 0x68)) + 0x60)) ||
+        if (((double)fVar9 != *(double *)(*(int *)(iVar8 + (*(int *)&this->dataRequests)) + 0x60)) ||
            (bVar3)) {
-          *(double *)(*(int *)(iVar8 + *(int *)((char *)this + 0x68)) + 0x60) = (double)fVar9;
+          *(double *)(*(int *)(iVar8 + (*(int *)&this->dataRequests)) + 0x60) = (double)fVar9;
           debugPrint("HARDWARE","Sending identifier %d, state = %f, as %f");
           (**(code **)(*(int *)this + 4))();
         }
@@ -700,17 +702,17 @@ LAB_004173cf:
       else if (iVar7 == 0) {
         ghidra::str::assign((std::string *)&stack0xffffffb4,"",0);
         bVar4 = ghidra::lib::_Func_class__operator_x28_x29
-                          ((ghidra::func_class *)(*(int *)(*(int *)((char *)this + 0x68) + iVar8) + 8),
-                           *(undefined4 *)(g_gameData + 0xd0),0);
-        if (((double)bVar4 != *(double *)(*(int *)(iVar8 + *(int *)((char *)this + 0x68)) + 0x60)) ||
+                          ((ghidra::func_class *)(*(int *)((*(int *)&this->dataRequests) + iVar8) + 8),
+                           *(undefined4 *)((char *)g_gameData + 0xd0),0);
+        if (((double)bVar4 != *(double *)(*(int *)(iVar8 + (*(int *)&this->dataRequests)) + 0x60)) ||
            (bVar3)) {
-          *(double *)(*(int *)(iVar8 + *(int *)((char *)this + 0x68)) + 0x60) = (double)bVar4;
+          *(double *)(*(int *)(iVar8 + (*(int *)&this->dataRequests)) + 0x60) = (double)bVar4;
           (**(code **)(*(int *)this + 4))();
         }
       }
       uStack_10 = uStack_10 + 1;
-      iVar7 = *(int *)((char *)this + 0x68);
-    } while (uStack_10 < (uint)(*(int *)((char *)this + 0x6c) - iVar7 >> 2));
+      iVar7 = (*(int *)&this->dataRequests);
+    } while (uStack_10 < (uint)((*(int *)((char *)&this->dataRequests + 0x4)) - iVar7 >> 2));
   }
   return;
 }
@@ -735,15 +737,15 @@ void HardwareInterface::forceUpdateDataRequests()
   undefined4 local_8;
   
   uVar5 = 0;
-  iVar4 = *(int *)((char *)this + 0x68);
-  if (*(int *)((char *)this + 0x6c) - iVar4 >> 2 != 0) {
+  iVar4 = (*(int *)&this->dataRequests);
+  if ((*(int *)((char *)&this->dataRequests + 0x4)) - iVar4 >> 2 != 0) {
     do {
       iVar1 = uVar5 * 4;
       piVar2 = *(int **)(iVar1 + iVar4);
       iVar4 = *piVar2;
       if (iVar4 == 1) {
         local_8 = 0;
-        local_14 = (double)CONCAT44(*(undefined4 *)(g_gameData + 0xd0),(undefined4)local_14);
+        local_14 = (double)CONCAT44(*(undefined4 *)((char *)g_gameData + 0xd0),(undefined4)local_14);
         if ((int *)piVar2[0x15] == (int *)0x0) {
 LAB_00417599:
                     // WARNING: Subroutine does not return
@@ -755,24 +757,24 @@ LAB_00417599:
         uStack_34 = (double)CONCAT44(0x417440,(undefined4)uStack_34);
         fVar6 = (float10)(**(code **)(*(int *)piVar2[0x15] + 8))();
         local_14 = (double)fVar6;
-        *(double *)(*(int *)(iVar1 + *(int *)((char *)this + 0x68)) + 0x60) = local_14;
-        uStack_34 = *(double *)(*(int *)(iVar1 + *(int *)((char *)this + 0x68)) + 0x60);
-        uStack_38 = *(undefined4 *)(*(int *)(iVar1 + *(int *)((char *)this + 0x68)) + 0x5c);
+        *(double *)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x60) = local_14;
+        uStack_34 = *(double *)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x60);
+        uStack_38 = *(undefined4 *)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x5c);
         pcStack_3c = "%d=%.0f";
         (**(code **)(*(int *)this + 4))(this);
       }
       else if (iVar4 == 2) {
         local_14 = (double)((ulonglong)local_14 & 0xffffffff);
-        local_8 = *(undefined4 *)(g_gameData + 0xd0);
+        local_8 = *(undefined4 *)((char *)g_gameData + 0xd0);
         if ((int *)piVar2[0x15] == (int *)0x0) goto LAB_00417599;
         puStack_28 = (undefined4 *)((int)&local_14 + 4);
         puStack_2c = &local_8;
         uStack_34 = (double)CONCAT44(0x4174b0,(undefined4)uStack_34);
         fVar6 = (float10)(**(code **)(*(int *)piVar2[0x15] + 8))();
         local_14 = (double)fVar6;
-        *(double *)(*(int *)(iVar1 + *(int *)((char *)this + 0x68)) + 0x60) = local_14;
-        uStack_34 = *(double *)(*(int *)(iVar1 + *(int *)((char *)this + 0x68)) + 0x60) * 100.0;
-        uStack_38 = *(undefined4 *)(*(int *)(iVar1 + *(int *)((char *)this + 0x68)) + 0x5c);
+        *(double *)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x60) = local_14;
+        uStack_34 = *(double *)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x60) * 100.0;
+        uStack_38 = *(undefined4 *)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x5c);
         pcStack_3c = "%d=%.0f";
         (**(code **)(*(int *)this + 4))(this);
       }
@@ -782,21 +784,21 @@ LAB_00417599:
         puStack_2c = (undefined4 *)iVar4;
         ghidra::str::assign((std::string *)&pcStack_3c,"",0);
         bVar3 = ghidra::lib::_Func_class__operator_x28_x29
-                          ((ghidra::func_class *)(*(int *)(*(int *)((char *)this + 0x68) + iVar1) + 8),
-                           *(undefined4 *)(g_gameData + 0xd0),0);
+                          ((ghidra::func_class *)(*(int *)((*(int *)&this->dataRequests) + iVar1) + 8),
+                           *(undefined4 *)((char *)g_gameData + 0xd0),0);
         puStack_28 = (undefined4 *)0x30;
-        *(double *)(*(int *)(iVar1 + *(int *)((char *)this + 0x68)) + 0x60) = (double)bVar3;
-        if (*(double *)(*(int *)(iVar1 + *(int *)((char *)this + 0x68)) + 0x60) != 0.0) {
+        *(double *)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x60) = (double)bVar3;
+        if (*(double *)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x60) != 0.0) {
           puStack_28 = (undefined4 *)0x31;
         }
-        puStack_2c = *(undefined4 **)(*(int *)(iVar1 + *(int *)((char *)this + 0x68)) + 0x5c);
+        puStack_2c = *(undefined4 **)(*(int *)(iVar1 + (*(int *)&this->dataRequests)) + 0x5c);
         uStack_34 = (double)CONCAT44("%d=%c",this);
         uStack_38 = 0x41757b;
         (**(code **)(*(int *)this + 4))();
       }
       uVar5 = uVar5 + 1;
-      iVar4 = *(int *)((char *)this + 0x68);
-    } while (uVar5 < (uint)(*(int *)((char *)this + 0x6c) - iVar4 >> 2));
+      iVar4 = (*(int *)&this->dataRequests);
+    } while (uVar5 < (uint)((*(int *)((char *)&this->dataRequests + 0x4)) - iVar4 >> 2));
   }
   return;
 }
@@ -822,19 +824,19 @@ void HardwareInterface::runLogic(float param_1)
   int local_10;
   HardwareInterface *local_c [2];
   
-  if (*(int *)((char *)this + 100) != 0) {
-    ClearCommError(*(HANDLE *)((char *)this + 0x78),(LPDWORD)((char *)this + 0x88),(LPCOMSTAT)((char *)this + 0x7c));
-    iVar3 = *(int *)((char *)this + 0x80);
+  if (this->state != 0) {
+    ClearCommError(this->hCom,(LPDWORD)&this->comErrors,(LPCOMSTAT)&this->comStat[0]);
+    iVar3 = (*(int *)&this->comStat[4]);
     if ((iVar3 != 0) &&
        (debugPrint("HARDWARE","%lu bytes available from COM port.",iVar3), 0 < iVar3)) {
-      ClearCommError(*(HANDLE *)((char *)this + 0x78),(LPDWORD)((char *)this + 0x88),(LPCOMSTAT)((char *)this + 0x7c));
-      pHVar7 = *(HardwareInterface **)((char *)this + 0x80);
+      ClearCommError(this->hCom,(LPDWORD)&this->comErrors,(LPCOMSTAT)&this->comStat[0]);
+      pHVar7 = (*(HardwareInterface **)&this->comStat[4]);
       nNumberOfBytesToRead = local_c[0];
       if ((pHVar7 != (HardwareInterface *)0x0) &&
          (nNumberOfBytesToRead = pHVar7, (HardwareInterface *)0x100 < pHVar7)) {
         nNumberOfBytesToRead = (HardwareInterface *)0x100;
       }
-      BVar2 = ReadFile(*(HANDLE *)((char *)this + 0x78),&lpBuffer_0065e450,(DWORD)nNumberOfBytesToRead,
+      BVar2 = ReadFile(this->hCom,&lpBuffer_0065e450,(DWORD)nNumberOfBytesToRead,
                        (LPDWORD)&local_14,(LPOVERLAPPED)0x0);
       pHVar7 = local_14;
       if (BVar2 == 0) {
@@ -847,27 +849,27 @@ void HardwareInterface::runLogic(float param_1)
                     // WARNING: Subroutine does not return
             ___report_rangecheckfailure();
           }
-          *(HardwareInterface *)((int)&lpBuffer_0065e450 + (int)local_14) = (byte)0x0;
+          *(byte *)((int)&lpBuffer_0065e450 + (int)local_14) = 0;
           debugPrint("HARDWARE","getInput(): got %d chars from port %d (\'%s\')",local_14,
-                     *(undefined4 *)((char *)this + 0x74),&lpBuffer_0065e450);
+                     this->portIndex,&lpBuffer_0065e450);
           local_10 = 0;
           if (0 < (int)pHVar7) {
             do {
               iVar3 = local_10;
               cVar1 = *(char *)((int)&lpBuffer_0065e450 + local_10);
               if (cVar1 == '\n') {
-                pbVar4 = *(std::string **)((char *)this + 0x4c);
-                pbVar6 = (std::string *)((char *)this + 0x30);
-                if (*(std::string **)((char *)this + 0x50) == pbVar4) {
+                pbVar4 = (*(std::string **)((char *)&this->lines + 0x4));
+                pbVar6 = (std::string *)&this->lineBuffer;
+                if ((*(std::string **)((char *)&this->lines + 0x8)) == pbVar4) {
                   ghidra::lib::vector___Emplace_reallocate
-                            ((ghidra::vector *)((char *)this + 0x48),(std::string *)pbVar4,pbVar6);
+                            ((ghidra::vector *)&this->lines,(std::string *)pbVar4,pbVar6);
                 }
                 else {
                   ghidra::str::ctor(pbVar4,pbVar6);
-                  *(int *)((char *)this + 0x4c) = *(int *)((char *)this + 0x4c) + 0x18;
+                  (*(int *)((char *)&this->lines + 0x4)) = (*(int *)((char *)&this->lines + 0x4)) + 0x18;
                 }
-                *(undefined4 *)((char *)this + 0x40) = 0;
-                if (0xf < *(uint *)((char *)this + 0x44)) {
+                (*(undefined4 *)((char *)&this->lineBuffer + 0x10)) = 0;
+                if (0xf < (*(uint *)((char *)&this->lineBuffer + 0x14))) {
                   pbVar6 = *(std::string **)pbVar6;
                 }
                 *pbVar6 = (std::string)0x0;
@@ -875,7 +877,7 @@ void HardwareInterface::runLogic(float param_1)
                 pHVar7 = local_c[0];
               }
               else if (cVar1 != '\r') {
-                ghidra::lib::basic_string__push_back((std::string *)((char *)this + 0x30),cVar1);
+                ghidra::lib::basic_string__push_back((std::string *)&this->lineBuffer,cVar1);
               }
               local_10 = iVar3 + 1;
             } while (local_10 < (int)pHVar7);
@@ -883,23 +885,23 @@ void HardwareInterface::runLogic(float param_1)
           goto LAB_00417675;
         }
       }
-      debugPrint("HARDWARE","Unable to find data from port %d",*(undefined4 *)((char *)this + 0x74));
+      debugPrint("HARDWARE","Unable to find data from port %d",this->portIndex);
     }
   }
 LAB_00417675:
-  iVar3 = *(int *)((char *)this + 100);
+  iVar3 = this->state;
   if (iVar3 != 1) {
     if (iVar3 != 2) {
       if (iVar3 == 3) {
-        runActiveLogic(this,(float)unaff_EDI);
+        runActiveLogic(param_1);
       }
       return;
     }
-    runSyncLogic(this,(float)unaff_EDI);
+    runSyncLogic(param_1);
     return;
   }
-  local_10 = *(int *)((char *)this + 0x4c);
-  local_c[0] = this + 0x48;
+  local_10 = (*(int *)((char *)&this->lines + 0x4));
+  local_c[0] = (HardwareInterface *)((char *)&this->lines);
   iVar3 = *(int *)local_c[0];
   local_18 = (std::string *)0x0;
   pbVar4 = (std::string *)(local_10 - iVar3);
@@ -912,15 +914,15 @@ LAB_00417675:
       }
       iVar3 = atoi(_Str);
       if (iVar3 == 0x1c3) {
-        *(undefined4 *)((char *)this + 100) = 2;
-        debugPrint("HARDWARE","Port %d: entered SYNC state",*(undefined4 *)((char *)this + 0x74));
+        this->state = 2;
+        debugPrint("HARDWARE","Port %d: entered SYNC state",this->portIndex);
         (**(code **)(*(int *)this + 4))(this,"%d",0x1c4);
         ghidra::lib::vector__erase
-                  ((ghidra::vector *)((char *)this + 0x48),local_c,*(int *)((char *)this + 0x48) + (int)local_18 * 0x18);
+                  ((ghidra::vector *)&this->lines,local_c,(*(int *)&this->lines) + (int)local_18 * 0x18);
         return;
       }
-      local_10 = *(int *)((char *)this + 0x4c);
-      iVar3 = *(int *)((char *)this + 0x48);
+      local_10 = (*(int *)((char *)&this->lines + 0x4));
+      iVar3 = (*(int *)&this->lines);
       iVar5 = iVar5 + 0x18;
       pbVar4 = local_18 + 1;
       local_18 = pbVar4;
@@ -928,6 +930,8 @@ LAB_00417675:
   }
   pHVar7 = local_c[0];
   ghidra::lib::_Destroy_range___x28_x29(pbVar4,unaff_EDI,unaff_ESI);
-  *(int *)(pHVar7 + 4) = *(int *)pHVar7;
+  *(int *)((char *)pHVar7 + 4) = *(int *)pHVar7;
   return;
 }
+
+

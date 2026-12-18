@@ -6,12 +6,59 @@
 
 class Faction {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/Faction.c
+// (8 definitions, 206 receiver-relative accesses -> 35 distinct offsets) and the inlined
+// ctor in DataLoader::createFaction (DataLoader.c:42164-42200):
+// `operator_new(0xe4)` then five std::string inits at +0x08/+0x20/+0x38/+0x50/+0x68,
+// vector zeros +0x80..+0xc4, scalars +0xc8..+0xe0.  sizeof(Faction) == 0xe4.
+// No vtable, no base class.  ~Faction (Faction.c:6-152) destroys the five strings and frees
+// the vector buffers at +0x80/+0x8c/+0x98/+0xa4 and runs vector::~vector on +0xb0/+0xbc.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    int id;                                    // +0x000  int id parsed from "id" (atoi) [DataLoader.c:42350-42352 (createFaction)]
+    undefined1 field_0x004;                    // +0x004  byte initialised 0x37 ('7') in inlined ctor [DataLoader.c:42176]; never accessed in Faction.c
+    char pad_0x005[3];                         // +0x005  3 alignment bytes before string at +0x08
+    std::string identifier;                    // +0x008  std::string (size +0x18, cap +0x1c) parsed from "identifier" [DataLoader.c:42270-42282; Faction.c:132-150]
+    std::string name;                          // +0x020  std::string (size +0x30, cap +0x34) parsed from "name"; used as %s in emails/debug [DataLoader.c:42215-42238; Faction.c:265, :467, :746]
+    std::string description;                   // +0x038  std::string (size +0x48, cap +0x4c) parsed from "description" [DataLoader.c:42247-42262; Faction.c:102-116]
+    std::string shortName;                     // +0x050  std::string (size +0x60, cap +0x64) parsed from "shortname" [DataLoader.c:42336-42348; Faction.c:87-101]
+    std::string email;                         // +0x068  std::string (size +0x78, cap +0x7c) parsed from "email" ("NIL" default); getAccess sends welcome mail there [DataLoader.c:42370-42390; Faction.c:74-86, :218-265]
+    void * tierThresholdsBegin;                // +0x080  std::vector<int> begin: cumulative state points per tier [Faction.c:58-70, :215-219; DataLoader.c:42470-42520]
+    void * tierThresholdsEnd;                  // +0x084  std::vector<int> end (+0x80 vector); count = (end-begin)>>2 [Faction.c:432-434, :593]
+    void * tierThresholdsCap;                  // +0x088  std::vector<int> capacity [Faction.c:60-70]
+    void * loanLimitsBegin;                    // +0x08c  std::vector<int> begin: borrowing limit per tier [Faction.c:44-46, :631-632]
+    void * loanLimitsEnd;                      // +0x090  std::vector<int> end (+0x8c vector) [Faction.c:46, :631]
+    void * loanLimitsCap;                      // +0x094  std::vector<int> capacity [Faction.c:46-56]
+    void * interestRatesBegin;                 // +0x098  std::vector<int> begin: interest rate (integer percent) per tier [Faction.c:30-40, :674-677]
+    void * interestRatesEnd;                   // +0x09c  std::vector<int> end (+0x98 vector) [Faction.c:40, :674]
+    void * interestRatesCap;                   // +0x0a0  std::vector<int> capacity [Faction.c:40-46]
+    void * field_0xa4Begin;                    // +0x0a4  std::vector of 0xc-byte elements begin; dtor frees ((cap-begin)/0xc)*0xc [Faction.c:16-28]
+    void * field_0xa4End;                      // +0x0a8  std::vector end (+0xa4 vector) [Faction.c:27]
+    void * field_0xa4Cap;                      // +0x0ac  std::vector capacity (+0xa4 vector) [Faction.c:20]
+    void * field_0xb0Begin;                    // +0x0b0  std::vector begin; dtor calls vector::~vector (Tidy) here; initialised 0 by createFaction [Faction.c:15; DataLoader.c:42190]
+    void * field_0xb0End;                      // +0x0b4  std::vector end (+0xb0 vector) [DataLoader.c:42191]
+    void * field_0xb0Cap;                      // +0x0b8  std::vector capacity (+0xb0 vector) [DataLoader.c:42192]
+    void * field_0xbcBegin;                    // +0x0bc  std::vector begin; dtor calls vector::~vector (Tidy) here [Faction.c:14; DataLoader.c:42193]
+    void * field_0xbcEnd;                      // +0x0c0  std::vector end (+0xbc vector) [DataLoader.c:42194]
+    void * field_0xbcCap;                      // +0x0c4  std::vector capacity (+0xbc vector) [DataLoader.c:42195]
+    int maxState;                              // +0x0c8  int clamp ceiling for state points in modifyState; init 0 [Faction.c:452-457; DataLoader.c:42196]
+    int field_0x0cc;                           // +0x0cc  int initialised 100 by createFaction; never accessed in Faction.c [DataLoader.c:42197]
+    float loan;                                // +0x0d0  float outstanding loan amount: amountCanBorrow subtracts it, runDayEndLogic adds interest, repay reduces it [Faction.c:632, :651-690, :727-733]
+    int field_0x0d4;                           // +0x0d4  int flag: repay sends mail only while it is 0, cleared with loan on full repayment [Faction.c:736-742]
+    int statePoints;                           // +0x0d8  int current state/standing points; getCurrentTier/amountCanBorrow/runDayEndLogic bucket it via tierThresholds; modifyState adjusts and clamps [Faction.c:215, :432-440, :593, :620]
+    int offerTimer;                            // +0x0dc  int countdown (init -1): modifyState decrements it and sends "New Opportunities" mail when it reaches 0, resets to -1 or 5 [Faction.c:217, :460-469, :506-510]
+    undefined1 active;                         // +0x0e0  byte flag: getAccess sets 1, modifyState only runs when non-zero; init 0 [Faction.c:216, :427; DataLoader.c:42199]
+    char pad_0x0e1[3];                         // +0x0e1  3 tail padding bytes to the 0xe4 allocation
+
     ~Faction();
     void getAccess();
-    bool officeAtLocation(char * param_2);
+    bool officeAtLocation(std::string param_1);
     void modifyState(int param_1);
     int getCurrentTier();
     int amountCanBorrow();
     void runDayEndLogic();
     void repay(int param_1);
 };
+
+static_assert(sizeof(Faction) == 0xe4,
+              "Faction layout - see the comments in this header");

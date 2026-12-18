@@ -7,4 +7,13 @@
 class MouseCursor {
 public:
     ~MouseCursor();
+
+    // Member layout recovered from Decompile C/ois.exe/game/MouseCursor.c
+    // (dtor :14-34, Rect dtor on this) and DataLoader.c:32322-32356 (Rect + string, stride 0x28).
+    // sizeof == 0x28; no base class, no vtable.  Map: the per-member offset comments.
+    cocos2d::Rect rect;                        // +0x000  cocos2d::Rect (4 floats = 0x10 bytes, x/y/w/h parsed from the first four split tokens) constructed in place (DataLoader.c:32322-32354); destroyed by ~Rect on this (MouseCursor.c:34)
+    std::string imageName;                     // +0x010  std::string (size +0x20, cap +0x24) cursor image name: assigned from the 5th split token (DataLoader.c:32344-32355); destroyed by dtor (MouseCursor.c:14-31)
 };
+
+static_assert(sizeof(MouseCursor) == 0x28,
+              "MouseCursor layout - see the comments in this header");

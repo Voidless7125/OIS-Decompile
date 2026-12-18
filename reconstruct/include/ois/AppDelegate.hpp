@@ -6,6 +6,18 @@
 
 class AppDelegate {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/AppDelegate.c
+// (5 definitions, 0 receiver-relative accesses on AppDelegate) and the vector deleting
+// destructor `operator_delete(this,(nothrow_t *)0x48)` (AppDelegate.c:13).
+//
+// sizeof(AppDelegate) == 0x48; no own data members -- the entire object is the cocos2d::Application
+// base sub-object (Application::Application runs first and AppDelegate::vftable is stored at +0x000,
+// crt.c:194-200).  Kept as one pad (flat-header convention: no C++ base class) so offsetof/sizeof
+// asserts work.  The dtor resets AppDelegate::vftable and calls Application::~Application (AppDelegate.c:9-10).
+// The static_asserts in this header check sizeof.
+    char pad_0x000[0x48];                      // +0x000  cocos2d::Application base sub-object (0x48 bytes): Application::Application runs first, AppDelegate::vftable stored at +0x000 (crt.c:194-200); dtor resets vftable, calls Application::~Application then operator_delete(this,0x48) (AppDelegate.c:9-13)
+
+    // ---- methods (signatures unchanged from the Ghidra export; virtual in the vtable) ----
     void initGLContextAttrs();
     bool applicationDidFinishLaunching();
     void applicationWillClose();

@@ -26,49 +26,49 @@ RoomCharacter::RoomCharacter(void * param_2)
   // [seh] local_1c = ExceptionList;
   // [seh] ExceptionList = &local_1c;
   local_14 = 0;
-  *(undefined4 *)this = 0;
-  *(undefined4 *)((char *)this + 4) = 0;
-  *(undefined4 *)((char *)this + 8) = 0;
-  *(undefined2 *)((char *)this + 0xc) = 0x100;
-  ((char *)this)[0xe] = (byte)0x0;
-  *(undefined1 **)((char *)this + 0x10) = &DAT_bf800000;
-  *(undefined1 **)((char *)this + 0x14) = &DAT_bf800000;
+  this->field_0x00 = 0;
+  this->field_0x04 = 0;
+  this->field_0x08 = 0;
+  (*(undefined2 *)&this->texturesDirty) = 0x100;
+  this->mouthOpen = (byte)0x0;
+  (*(undefined1 **)&this->field_0x10) = &DAT_bf800000;
+  (*(undefined1 **)&this->field_0x14) = &DAT_bf800000;
   ghidra::str::ctor(abStack_4c,(std::string *)&param_2);
-  pGVar1 = GameData::getCharacter();
-  *(GameCharacter **)((char *)this + 0x1c) = pGVar1;
-  *(undefined4 *)((char *)this + 0x20) = 0;
-  *(undefined4 *)((char *)this + 0x24) = 0;
+  pGVar1 = GameData::getCharacter(*(std::string *)(abStack_4c));
+  this->gameCharacter = pGVar1;
+  this->hiddenPartsMapHead = 0;
+  this->hiddenPartsMapSize = 0;
   p_Var2 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_00);
-  *(ghidra::lib::_Tree_node_t **)((char *)this + 0x20) = p_Var2;
+  (*(ghidra::lib::_Tree_node_t **)&this->hiddenPartsMapHead) = p_Var2;
   uVar6 = 0;
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  iVar4 = *(int *)(*(int *)((char *)this + 0x1c) + 4);
-  *(int *)((char *)this + 0x18) = iVar4;
-  *(undefined4 *)((char *)this + 0x2c) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x30) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x34) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x38) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x3c) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x40) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x44) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x48) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x4c) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x50) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x54) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x58) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x5c) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x60) = 0xffffffff;
-  *(undefined4 *)((char *)this + 100) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x68) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x6c) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x70) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x74) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x78) = 0xffffffff;
+  this->field_0x28 = 0;
+  iVar4 = *(int *)((*(int *)&this->gameCharacter) + 4);
+  this->characterClass = iVar4;
+  this->additionState[0] = 0xffffffff;
+  this->additionState[1] = 0xffffffff;
+  this->additionState[2] = 0xffffffff;
+  this->additionState[3] = 0xffffffff;
+  this->additionState[4] = 0xffffffff;
+  this->additionState[5] = 0xffffffff;
+  this->additionState[6] = 0xffffffff;
+  this->additionState[7] = 0xffffffff;
+  this->additionState[8] = 0xffffffff;
+  this->additionState[9] = 0xffffffff;
+  this->additionState[10] = 0xffffffff;
+  this->additionState[11] = 0xffffffff;
+  this->additionState[12] = 0xffffffff;
+  this->additionState[13] = 0xffffffff;
+  this->additionState[14] = 0xffffffff;
+  this->additionState[15] = 0xffffffff;
+  this->additionState[16] = 0xffffffff;
+  this->additionState[17] = 0xffffffff;
+  this->additionState[18] = 0xffffffff;
+  this->additionState[19] = 0xffffffff;
   if (*(int *)(iVar4 + 0x20) - *(int *)(iVar4 + 0x1c) >> 2 != 0) {
     do {
       if (**(int **)(*(int *)(iVar4 + 0x1c) + uVar6 * 4) != -1) {
-        *(undefined4 *)(this + uVar6 * 4 + 0x2c) = 0;
-        iVar4 = *(int *)((char *)this + 0x18);
+        this->additionState[uVar6] = 0;
+        iVar4 = this->characterClass;
       }
       uVar6 = uVar6 + 1;
     } while (uVar6 < (uint)(*(int *)(iVar4 + 0x20) - *(int *)(iVar4 + 0x1c) >> 2));
@@ -134,7 +134,7 @@ void RoomCharacter::renderHeadOverlays(RoomObject * param_1)
   char *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005c6b98;
@@ -144,7 +144,7 @@ void RoomCharacter::renderHeadOverlays(RoomObject * param_1)
   local_50 = 0;
   local_4c = 0xf;
   local_60[0] = (void *)((uint)local_60[0] & 0xffffff00);
-  pcVar13 = (&PTR_s_Female_005e1e10)[*(int *)(param_1 + 0x69c)];
+  pcVar13 = (char *)(&PTR_s_Female_005e1e10)[*(int *)((char *)param_1 + 0x69c)];
   pcVar8 = pcVar13;
   do {
     cVar1 = *pcVar8;
@@ -161,13 +161,13 @@ void RoomCharacter::renderHeadOverlays(RoomObject * param_1)
       local_88 = 0;
       do {
         this_00 = cocos2d::RenderTexture::create(0x100,0x100);
-        cocos2d::Ref::retain((Ref *)this_00);
+        ((Ref *)this_00)->retain();
         local_20 = 0;
         local_1c = 0xf;
         local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
         ghidra::str::assign((std::string *)local_30,"Neutral_Head_Base.png",0x15);
         // [seh] local_8._0_1_ = 1;
-        pSVar6 = cocos2d::Sprite::create((std::string *)local_30);
+        pSVar6 = cocos2d::Sprite::create(*(std::string *)local_30);
         // [seh] local_8._0_1_ = 0;
         uVar3 = (undefined1)local_8;
         // [seh] local_8._0_1_ = 0;
@@ -199,8 +199,8 @@ void RoomCharacter::renderHeadOverlays(RoomObject * param_1)
         // [seh] puStack_d8 = &DAT_bf800000;
         uStack_dc = 0x537ea5;
         (**(code **)(*(int *)pSVar6 + 0x2c))();
-        cocos2d::Node::visit((Node *)pSVar6);
-        iVar9 = *(int *)((char *)this + 0x18);
+        ((Node *)pSVar6)->visit();
+        iVar9 = this->characterClass;
         local_84 = 0;
         if (*(int *)(iVar9 + 0x20) - *(int *)(iVar9 + 0x1c) >> 2 != 0) {
 LAB_00537ec6:
@@ -208,7 +208,7 @@ LAB_00537ec6:
           uVar3 = (undefined1)local_8;
           if (*(int *)(iVar9 + 0x24) == 0) {
             piVar7 = ghidra::lib::map__operator_x5b_x5d
-                               ((ghidra::lib::map_t *)(*(int *)((char *)this + 0x1c) + 0x6c),
+                               ((ghidra::lib::map_t *)((*(int *)&this->gameCharacter) + 0x6c),
                                 (std::string *)(iVar9 + 8));
             iVar9 = *piVar7;
             uVar3 = (undefined1)local_8;
@@ -216,7 +216,7 @@ LAB_00537ec6:
               ghidra::str::ctor
                         ((std::string *)local_30,(std::string *)local_60);
               // [seh] local_8._0_1_ = 4;
-              if (*(char *)(*(int *)(*(int *)(*(int *)((char *)this + 0x18) + 0x1c) + local_84 * 4) + 0x28)
+              if (*(char *)(*(int *)(*(int *)(this->characterClass + 0x1c) + local_84 * 4) + 0x28)
                   != '\0') {
                 ghidra::str::assign((std::string *)local_30,"Neutral",7);
               }
@@ -229,7 +229,7 @@ LAB_00537ec6:
               ghidra::str::append
                         ((std::string *)local_30,"Head",(uint)(pcVar8 + -0x60aaf4));
               ghidra::str::append((std::string *)local_30,"_",1);
-              iVar2 = *(int *)(*(int *)((char *)this + 0x18) + 0x1c);
+              iVar2 = *(int *)(this->characterClass + 0x1c);
               bVar4 = ghidra::lib::_Traits_equal___x28_x29("EyeColour",9,pcVar5,unaff_EDI);
               if (bVar4) {
                 if (local_90 == 1) {
@@ -272,7 +272,7 @@ LAB_00537ec6:
                           ((std::string *)local_30,pcVar13,(int)pcVar8 - (int)(pcVar13 + 1));
                 ghidra::str::append((std::string *)local_30,"_",1);
                 ghidra::str::append((std::string *)local_30,"Colour_",7);
-                pcVar13 = (&PTR_s_Blue_005e1e54)[iVar9];
+                pcVar13 = (char *)(&PTR_s_Blue_005e1e54)[iVar9];
                 pcVar8 = pcVar13;
                 do {
                   cVar1 = *pcVar8;
@@ -340,28 +340,28 @@ LAB_0053823a:
                 operator_delete(pvVar11,pnVar12);
               }
               ghidra::str::append((std::string *)local_30,".png",4);
-              bVar4 = ghidra::lib::_Traits_equal_t
+              bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                 ("Male_Head_Eyes_Raised_Colour_Brown_5.png",0x28,pcVar5,unaff_EDI);
               if (bVar4) {
                 ghidra::str::assign
                           ((std::string *)local_30,"Male_Head_Eyes_Raised_Colour_Brown_4.png",
                            0x28);
               }
-              bVar4 = ghidra::lib::_Traits_equal_t
+              bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                 ("Male_Head_Eyes_Raised_Colour_Blue_5.png",0x27,pcVar5,unaff_EDI);
               if (bVar4) {
                 ghidra::str::assign
                           ((std::string *)local_30,"Male_Head_Eyes_Raised_Colour_Blue_4.png",0x27
                           );
               }
-              bVar4 = ghidra::lib::_Traits_equal_t
+              bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                 ("Male_Head_Eyes_Raised_Colour_Green_5.png",0x28,pcVar5,unaff_EDI);
               if (bVar4) {
                 ghidra::str::assign
                           ((std::string *)local_30,"Male_Head_Eyes_Raised_Colour_Green_4.png",
                            0x28);
               }
-              bVar4 = ghidra::lib::_Traits_equal_t
+              bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                 ("Male_Head_Eyes_Raised_Blink_5.png",0x21,pcVar5,unaff_EDI);
               if (bVar4) {
                 ghidra::str::assign
@@ -372,7 +372,7 @@ LAB_0053823a:
                 ghidra::str::assign
                           ((std::string *)local_30,"Male_Head_Eyes_Raised_4.png",0x1b);
               }
-              pSVar6 = cocos2d::Sprite::create((std::string *)local_30);
+              pSVar6 = cocos2d::Sprite::create(*(std::string *)local_30);
               // [seh] local_8._0_1_ = 6;
               (**(code **)(*(int *)pSVar6 + 0xa0))();
               // [seh] local_8._0_1_ = 4;
@@ -381,14 +381,14 @@ LAB_0053823a:
               // [seh] local_8._0_1_ = 7;
               (**(code **)(*(int *)pSVar6 + 0x4c))();
               // [seh] local_8._0_1_ = 4;
-              if (*(char *)(*(int *)(*(int *)(*(int *)((char *)this + 0x18) + 0x1c) + local_84 * 4) + 0x20)
+              if (*(char *)(*(int *)(*(int *)(this->characterClass + 0x1c) + local_84 * 4) + 0x20)
                   != '\0') {
                 // [seh] puStack_d8 = (undefined1 *)0x5384a0;
                 (**(code **)(*(int *)pSVar6 + 0x25c))();
               }
               // [seh] puStack_d8 = (undefined1 *)0x5384af;
               (**(code **)(*(int *)pSVar6 + 0x2c))();
-              cocos2d::Node::visit((Node *)pSVar6);
+              ((Node *)pSVar6)->visit();
               // [seh] local_8._0_1_ = 0;
               uVar3 = (undefined1)local_8;
               // [seh] local_8._0_1_ = 0;
@@ -408,7 +408,7 @@ LAB_0053823a:
           }
 LAB_0053800a:
           // [seh] local_8._0_1_ = uVar3;
-          iVar9 = *(int *)((char *)this + 0x18);
+          iVar9 = this->characterClass;
           local_84 = local_84 + 1;
           if ((uint)(*(int *)(iVar9 + 0x20) - *(int *)(iVar9 + 0x1c) >> 2) <= local_84)
           goto LAB_00538022;
@@ -435,7 +435,7 @@ LAB_00538022:
         ghidra::str::append
                   ((std::string *)local_48,pcVar13,(int)pcVar8 - (int)(pcVar13 + 1));
         ghidra::str::append((std::string *)local_48,"_",1);
-        if (((char *)this)[0xe] == (byte)0x0) {
+        if (this->mouthOpen == (byte)0x0) {
           pcVar8 = *(char **)((int)&PTR_s_neutral_005e1db4 + local_88);
           pcVar13 = pcVar8 + 1;
           pcVar10 = pcVar8;
@@ -459,7 +459,7 @@ LAB_00538022:
         }
         (**(code **)(*(int *)this_00 + 0x2a4))();
         ghidra::str::ctor(abStack_e0,(std::string *)local_48);
-        (param_1)->addTextureElement(this_00);
+        (param_1)->addTextureElement(*(std::string *)(abStack_e0), nullptr);
         // [seh] puStack_d8 = (undefined1 *)0x538585;
         debugPrint("DETAIL","Added element \'%s\'");
         // [seh] local_8._0_1_ = 0;
@@ -549,7 +549,7 @@ void RoomCharacter::renderOverlay(RoomObject * param_1, int param_2)
   local_4c = 0;
   local_48 = 0xf;
   local_5c[0] = (void *)((uint)local_5c[0] & 0xffffff00);
-  pcVar9 = (&PTR_s_Female_005e1e10)[*(int *)(param_1 + 0x69c)];
+  pcVar9 = (char *)(&PTR_s_Female_005e1e10)[*(int *)((char *)param_1 + 0x69c)];
   pcVar7 = pcVar9;
   do {
     cVar1 = *pcVar7;
@@ -559,11 +559,11 @@ void RoomCharacter::renderOverlay(RoomObject * param_1, int param_2)
   ghidra::str::assign((std::string *)local_5c,pcVar9,(int)pcVar7 - (int)(pcVar9 + 1));
   // [seh] local_8 = 0;
   this_00 = cocos2d::RenderTexture::create(0x100,0x100);
-  cocos2d::Ref::retain((Ref *)this_00);
+  ((Ref *)this_00)->retain();
   pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8._0_1_ = 1;
   uStack_dc = 0x53874a;
-  pSVar5 = cocos2d::Sprite::create(pbVar4);
+  pSVar5 = cocos2d::Sprite::create(*pbVar4);
   // [seh] local_8._0_1_ = 0;
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
@@ -593,8 +593,8 @@ LAB_00538779:
   // [seh] local_8._0_1_ = 0;
   (**(code **)(*(int *)this_00 + 0x290))();
   (**(code **)(*(int *)pSVar5 + 0x2c))();
-  cocos2d::Node::visit((Node *)pSVar5);
-  iVar8 = *(int *)((char *)this + 0x18);
+  ((Node *)pSVar5)->visit();
+  iVar8 = this->characterClass;
   local_78 = 0;
   if (*(int *)(iVar8 + 0x20) - *(int *)(iVar8 + 0x1c) >> 2 != 0) {
     do {
@@ -602,15 +602,15 @@ LAB_00538779:
       iVar8 = *(int *)(iVar13 + *(int *)(iVar8 + 0x1c));
       if ((*(int *)(iVar8 + 0x24) == param_2) &&
          (piVar6 = ghidra::lib::map__operator_x5b_x5d
-                             ((ghidra::lib::map_t *)(*(int *)((char *)this + 0x1c) + 0x6c),(std::string *)(iVar8 + 8))
+                             ((ghidra::lib::map_t *)((*(int *)&this->gameCharacter) + 0x6c),(std::string *)(iVar8 + 8))
          , *piVar6 != -1)) {
         ghidra::str::ctor((std::string *)local_44,(std::string *)local_5c);
         // [seh] local_8._0_1_ = 4;
-        if (*(char *)(*(int *)(iVar13 + *(int *)(*(int *)((char *)this + 0x18) + 0x1c)) + 0x28) != '\0') {
+        if (*(char *)(*(int *)(iVar13 + *(int *)(this->characterClass + 0x1c)) + 0x28) != '\0') {
           ghidra::str::assign((std::string *)local_44,"Neutral",7);
         }
         ghidra::str::append((std::string *)local_44,"_",1);
-        pcVar9 = (&PTR_s_Head_005e1e48)[param_2];
+        pcVar9 = (char *)(&PTR_s_Head_005e1e48)[param_2];
         pcVar7 = pcVar9;
         do {
           cVar1 = *pcVar7;
@@ -619,13 +619,13 @@ LAB_00538779:
         ghidra::str::append
                   ((std::string *)local_44,pcVar9,(int)pcVar7 - (int)(pcVar9 + 1));
         ghidra::str::append((std::string *)local_44,"_",1);
-        iVar8 = *(int *)(iVar13 + *(int *)(*(int *)((char *)this + 0x18) + 0x1c));
+        iVar8 = *(int *)(iVar13 + *(int *)(this->characterClass + 0x1c));
         pcVar9 = (char *)(iVar8 + 8);
         if (0xf < *(uint *)(iVar8 + 0x1c)) {
           pcVar9 = *(char **)(iVar8 + 8);
         }
         ghidra::str::append((std::string *)local_44,pcVar9,*(uint *)(iVar8 + 0x18));
-        iVar8 = *(int *)(*(int *)((char *)this + 0x18) + 0x1c);
+        iVar8 = *(int *)(this->characterClass + 0x1c);
         bVar2 = ghidra::lib::_Traits_equal___x28_x29("Eyes",4,pcVar3,unaff_EDI);
         if (bVar2) {
           ppuVar12 = &PTR_s_Neutral_005e1dc4;
@@ -634,7 +634,7 @@ LAB_00538779:
                       ((std::string *)local_2c,(std::string *)local_44);
             // [seh] local_8._0_1_ = 5;
             ghidra::str::append((std::string *)local_2c,"_",1);
-            pcVar9 = *ppuVar12;
+            pcVar9 = (char *)*ppuVar12;
             pcVar7 = pcVar9;
             do {
               cVar1 = *pcVar7;
@@ -643,9 +643,9 @@ LAB_00538779:
             ghidra::str::append
                       ((std::string *)local_2c,pcVar9,(int)pcVar7 - (int)(pcVar9 + 1));
             ghidra::lib::map__operator_x5b_x5d
-                      ((ghidra::lib::map_t *)(*(int *)((char *)this + 0x1c) + 0x6c),
+                      ((ghidra::lib::map_t *)((*(int *)&this->gameCharacter) + 0x6c),
                        (std::string *)
-                       (*(int *)(*(int *)(*(int *)((char *)this + 0x18) + 0x1c) + iVar13) + 8));
+                       (*(int *)(*(int *)(this->characterClass + 0x1c) + iVar13) + 8));
             pcVar7 = (char *)strUsingArgs((char *)local_74);
             // [seh] local_8._0_1_ = 6;
             pcVar9 = pcVar7;
@@ -665,7 +665,7 @@ LAB_00538779:
               operator_delete(pvVar10,pnVar11);
             }
             ghidra::str::append((std::string *)local_2c,".png",4);
-            pSVar5 = cocos2d::Sprite::create((std::string *)local_2c);
+            pSVar5 = cocos2d::Sprite::create(*(std::string *)local_2c);
             // [seh] local_8._0_1_ = 7;
             (**(code **)(*(int *)pSVar5 + 0xa0))();
             // [seh] local_8._0_1_ = 5;
@@ -674,12 +674,12 @@ LAB_00538779:
             // [seh] local_8._0_1_ = 8;
             (**(code **)(*(int *)pSVar5 + 0x4c))();
             // [seh] local_8._0_1_ = 5;
-            if (*(char *)(*(int *)(*(int *)(*(int *)((char *)this + 0x18) + 0x1c) + local_78 * 4) + 0x20) !=
+            if (*(char *)(*(int *)(*(int *)(this->characterClass + 0x1c) + local_78 * 4) + 0x20) !=
                 '\0') {
               (**(code **)(*(int *)pSVar5 + 0x25c))();
             }
             (**(code **)(*(int *)pSVar5 + 0x2c))();
-            cocos2d::Node::visit((Node *)pSVar5);
+            ((Node *)pSVar5)->visit();
             // [seh] local_8._0_1_ = 4;
             if (0xf < local_18) {
               pnVar11 = (nothrow_t *)(local_18 + 1);
@@ -698,7 +698,7 @@ LAB_00538779:
           bVar2 = ghidra::lib::_Traits_equal___x28_x29("Mouth",5,pcVar3,unaff_EDI);
           if (!bVar2) {
             ghidra::lib::map__operator_x5b_x5d
-                      ((ghidra::lib::map_t *)(*(int *)((char *)this + 0x1c) + 0x6c),
+                      ((ghidra::lib::map_t *)((*(int *)&this->gameCharacter) + 0x6c),
                        (std::string *)(*(int *)(iVar13 + iVar8) + 8));
             pcVar7 = (char *)strUsingArgs((char *)local_74);
             // [seh] local_8._0_1_ = 9;
@@ -720,7 +720,7 @@ LAB_00538779:
             }
           }
           ghidra::str::append((std::string *)local_44,".png",4);
-          pSVar5 = cocos2d::Sprite::create((std::string *)local_44);
+          pSVar5 = cocos2d::Sprite::create(*(std::string *)local_44);
           // [seh] local_8._0_1_ = 10;
           (**(code **)(*(int *)pSVar5 + 0xa0))();
           // [seh] local_8._0_1_ = 4;
@@ -729,12 +729,12 @@ LAB_00538779:
           // [seh] local_8._0_1_ = 0xb;
           (**(code **)(*(int *)pSVar5 + 0x4c))();
           // [seh] local_8._0_1_ = 4;
-          if (*(char *)(*(int *)(*(int *)(*(int *)((char *)this + 0x18) + 0x1c) + local_78 * 4) + 0x20) !=
+          if (*(char *)(*(int *)(*(int *)(this->characterClass + 0x1c) + local_78 * 4) + 0x20) !=
               '\0') {
             (**(code **)(*(int *)pSVar5 + 0x25c))();
           }
           (**(code **)(*(int *)pSVar5 + 0x2c))();
-          cocos2d::Node::visit((Node *)pSVar5);
+          ((Node *)pSVar5)->visit();
         }
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_30) {
@@ -748,12 +748,12 @@ LAB_00538779:
           operator_delete(pvVar10,pnVar11);
         }
       }
-      iVar8 = *(int *)((char *)this + 0x18);
+      iVar8 = this->characterClass;
       local_78 = local_78 + 1;
     } while (local_78 < (uint)(*(int *)(iVar8 + 0x20) - *(int *)(iVar8 + 0x1c) >> 2));
   }
   (**(code **)(*(int *)this_00 + 0x2a4))();
-  pcVar9 = (&PTR_s_head_005e1e3c)[param_2];
+  pcVar9 = ((char **)&PTR_s_head_005e1e3c)[param_2];
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
@@ -765,7 +765,7 @@ LAB_00538779:
   ghidra::str::assign((std::string *)local_2c,pcVar9,(int)pcVar7 - (int)(pcVar9 + 1));
   // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
   ghidra::str::ctor((std::string *)&uStack_dc,(std::string *)local_2c);
-  (param_1)->addTextureElement(this_00);
+  (param_1)->addTextureElement(*(std::string *)(&uStack_dc), nullptr);
   if (0xf < local_18) {
     pnVar11 = (nothrow_t *)(local_18 + 1);
     pvVar10 = local_2c[0];
@@ -808,10 +808,10 @@ void RoomCharacter::renderCharacterOverlays(RoomObject * param_1)
   iVar1 = 0;
   do {
     if (iVar1 == 0) {
-      renderHeadOverlays(this,param_1);
+      renderHeadOverlays(param_1);
     }
     else {
-      renderOverlay(this,param_1,iVar1);
+      renderOverlay(param_1,iVar1);
     }
     iVar1 = iVar1 + 1;
   } while (iVar1 < 3);
@@ -828,6 +828,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
   bool bVar2;
   char *pcVar3;
   Sprite *pSVar4;
+  Texture2D *pTVarMeshTex;
   bool *pbVar5;
   char *pcVar6;
   char *pcVar7;
@@ -861,16 +862,16 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar11 = *(int *)((char *)this + 0x20);
+  iVar11 = this->hiddenPartsMapHead;
   local_18 = pcVar3;
-  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)((char *)this + 0x20),*(ghidra::lib::_Tree_node_t **)(iVar11 + 4));
+  ghidra::lib::_Tree___Erase((ghidra::lib::_Tree_t *)&this->hiddenPartsMapHead,*(ghidra::lib::_Tree_node_t **)(iVar11 + 4));
   local_4c = 0;
-  *(int *)(*(int *)((char *)this + 0x20) + 4) = iVar11;
-  **(int **)((char *)this + 0x20) = iVar11;
+  *(int *)(this->hiddenPartsMapHead + 4) = iVar11;
+  *(*(int **)&this->hiddenPartsMapHead) = iVar11;
   // [seh] local_8 = 0xffffffff;
-  *(int *)(*(int *)((char *)this + 0x20) + 8) = iVar11;
-  *(undefined4 *)((char *)this + 0x24) = 0;
-  iVar11 = *(int *)((char *)this + 0x1c);
+  *(int *)(this->hiddenPartsMapHead + 8) = iVar11;
+  this->hiddenPartsMapSize = 0;
+  iVar11 = (*(int *)&this->gameCharacter);
   if (*(int *)(iVar11 + 100) - *(int *)(iVar11 + 0x60) >> 2 != 0) {
     do {
       local_38 = 0;
@@ -878,7 +879,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
       local_48[0] = (void *)((uint)local_48[0] & 0xffffff00);
       // [seh] local_8 = 1;
       if (*(char *)(*(int *)(*(int *)(iVar11 + 0x60) + local_4c * 4) + 0x30) == '\0') {
-        pcVar13 = (&PTR_s_Female_005e1e10)[*(int *)(param_1 + 0x69c)];
+        pcVar13 = (char *)(&PTR_s_Female_005e1e10)[*(int *)((char *)param_1 + 0x69c)];
         pcVar6 = pcVar13;
         do {
           cVar1 = *pcVar6;
@@ -892,7 +893,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
       }
       ghidra::str::append((std::string *)local_48,pcVar13,uVar14);
       ghidra::str::append((std::string *)local_48,"_",1);
-      pcVar13 = *(char **)(*(int *)(*(int *)((char *)this + 0x1c) + 0x60) + local_4c * 4);
+      pcVar13 = *(char **)(*(int *)((*(int *)&this->gameCharacter) + 0x60) + local_4c * 4);
       pcVar6 = pcVar13;
       if (0xf < *(uint *)(pcVar13 + 0x14)) {
         pcVar6 = *(char **)pcVar13;
@@ -900,7 +901,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
       ghidra::str::append((std::string *)local_48,pcVar6,*(uint *)(pcVar13 + 0x10));
       uStack_78 = 0x538f7f;
       debugPrint("RENDER","Showing addition \'%s\'");
-      iVar11 = *(int *)(*(int *)(*(int *)((char *)this + 0x1c) + 0x60) + local_4c * 4);
+      iVar11 = *(int *)(*(int *)((*(int *)&this->gameCharacter) + 0x60) + local_4c * 4);
       if (*(char *)(iVar11 + 0x31) == '\0') {
         bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
         if (bVar2) {
@@ -921,13 +922,13 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
         }
         ghidra::str::ctor(abStack_98,(std::string *)local_48);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-        (param_1)->setMesh(1);
+        (param_1)->setMesh(*(std::string *)abStack_98, true, *(std::string *)abStack_80);
       }
       else {
         local_20 = 0;
         local_1c = 0xf;
         local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
-        pcVar13 = (&PTR_s_head_005e1e3c)[*(int *)(iVar11 + 0x4c)];
+        pcVar13 = ((char **)&PTR_s_head_005e1e3c)[*(int *)(iVar11 + 0x4c)];
         pcVar6 = pcVar13;
         do {
           cVar1 = *pcVar6;
@@ -936,10 +937,10 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
         ghidra::str::assign
                   ((std::string *)local_30,pcVar13,(int)pcVar6 - (int)(pcVar13 + 1));
         // [seh] local_8._0_1_ = 2;
-        if (*(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x1c) + 0x60) + local_4c * 4) + 0x4c) == 0) {
+        if (*(int *)(*(int *)(*(int *)((*(int *)&this->gameCharacter) + 0x60) + local_4c * 4) + 0x4c) == 0) {
           ghidra::str::append((std::string *)local_30,"_",1);
-          pcVar13 = (&PTR_s_neutral_005e1de8)
-                    [*(int *)(*(int *)(*(int *)(param_1 + 0x100) + 0x1c) + 0x58)];
+          pcVar13 = ((char **)&PTR_s_neutral_005e1de8)
+                    [*(int *)(*(int *)(*(int *)((char *)param_1 + 0x100) + 0x1c) + 0x58)];
           pcVar6 = pcVar13;
           do {
             cVar1 = *pcVar6;
@@ -948,9 +949,9 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
           ghidra::str::append
                     ((std::string *)local_30,pcVar13,(int)pcVar6 - (int)(pcVar13 + 1));
           ghidra::str::append((std::string *)local_30,"_",1);
-          if (((char *)this)[0xe] == (byte)0x0) {
-            pcVar6 = (&PTR_s_neutral_005e1db4)
-                     [*(int *)(*(int *)(*(int *)(param_1 + 0x100) + 0x1c) + 0x54)];
+          if (this->mouthOpen == (byte)0x0) {
+            pcVar6 = ((char **)&PTR_s_neutral_005e1db4)
+                     [*(int *)(*(int *)(*(int *)((char *)param_1 + 0x100) + 0x1c) + 0x54)];
             pcVar13 = pcVar6 + 1;
             pcVar7 = pcVar6;
             do {
@@ -968,17 +969,17 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
             } while (cVar1 != '\0');
           }
           ghidra::str::append((std::string *)local_30,pcVar6,(int)pcVar7 - (int)pcVar13);
-          if (((char *)this)[0xd] == (byte)0x0) {
+          if (this->eyesOpen == (byte)0x0) {
             ghidra::str::append((std::string *)local_30,"_blink",6);
           }
         }
         ghidra::str::ctor(abStack_80,(std::string *)local_30);
-        pSVar4 = (param_1)->getTextureElement();
+        pSVar4 = (param_1)->getTextureElement(*(std::string *)(abStack_80));
         ghidra::str::ctor(abStack_80,(std::string *)local_48);
         // [seh] local_8._0_1_ = 3;
-        (**(code **)(*(int *)(pSVar4 + 0x278) + 0xc))();
+        pTVarMeshTex = (Texture2D *)(**(code **)(*(int *)(pSVar4 + 0x278) + 0xc))();
         // [seh] local_8._0_1_ = 2;
-        (param_1)->setMesh();
+        (param_1)->setMesh(*(std::string *)abStack_80, true, pTVarMeshTex);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
         if (0xf < local_1c) {
           pnVar10 = (nothrow_t *)(local_1c + 1);
@@ -991,7 +992,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
           operator_delete(pvVar9,pnVar10);
         }
       }
-      iVar11 = *(int *)((char *)this + 0x1c);
+      iVar11 = (*(int *)&this->gameCharacter);
       local_50 = 0;
       iVar12 = *(int *)(*(int *)(iVar11 + 0x60) + local_4c * 4);
       iVar8 = *(int *)(iVar12 + 0x58) - *(int *)(iVar12 + 0x54);
@@ -1002,7 +1003,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
           local_20 = 0;
           local_1c = 0xf;
           local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
-          pcVar13 = (&PTR_s_Female_005e1e10)[*(int *)(param_1 + 0x69c)];
+          pcVar13 = (char *)(&PTR_s_Female_005e1e10)[*(int *)((char *)param_1 + 0x69c)];
           pcVar6 = pcVar13;
           do {
             cVar1 = *pcVar6;
@@ -1012,14 +1013,14 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
                     ((std::string *)local_30,pcVar13,(int)pcVar6 - (int)(pcVar13 + 1));
           // [seh] local_8._0_1_ = 7;
           ghidra::str::append((std::string *)local_30,"_",1);
-          pcVar6 = (char *)(*(int *)(*(int *)(*(int *)(*(int *)((char *)this + 0x1c) + 0x60) + local_4c * 4)
+          pcVar6 = (char *)(*(int *)(*(int *)(*(int *)((*(int *)&this->gameCharacter) + 0x60) + local_4c * 4)
                                     + 0x54) + iVar12);
           pcVar13 = pcVar6;
           if (0xf < *(uint *)(pcVar6 + 0x14)) {
             pcVar13 = *(char **)pcVar6;
           }
           ghidra::str::append((std::string *)local_30,pcVar13,*(uint *)(pcVar6 + 0x10));
-          pbVar5 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)((char *)this + 0x20),(std::string *)local_30);
+          pbVar5 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)&this->hiddenPartsMapHead,(std::string *)local_30);
           *pbVar5 = true;
           uStack_78 = 0x5392d9;
           debugPrint("RENDER","Hiding %s");
@@ -1034,7 +1035,7 @@ void RoomCharacter::renderCharacter(RoomObject * param_1)
             }
             operator_delete(pvVar9,pnVar10);
           }
-          iVar11 = *(int *)((char *)this + 0x1c);
+          iVar11 = (*(int *)&this->gameCharacter);
           iVar12 = iVar12 + 0x18;
           local_50 = local_50 + 1;
           iVar8 = *(int *)(*(int *)(iVar11 + 0x60) + local_4c * 4);
@@ -1054,12 +1055,12 @@ LAB_005393c1:
           }
         }
         operator_delete(pvVar9,pnVar10);
-        iVar11 = *(int *)((char *)this + 0x1c);
+        iVar11 = (*(int *)&this->gameCharacter);
       }
       local_4c = local_4c + 1;
     } while (local_4c < (uint)(*(int *)(iVar11 + 100) - *(int *)(iVar11 + 0x60) >> 2));
   }
-  setTextures(this,param_1);
+  setTextures(param_1);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_18 ^ (uint)&stack0xfffffffc);
   return;
@@ -1094,7 +1095,7 @@ void RoomCharacter::setTextures(RoomObject * param_1)
   RoomCharacter *local_5c;
   uint local_58;
   RoomObject *local_54;
-  undefined4 local_50;
+  ghidra_u4 local_50;
   undefined1 *local_4c;
   void *local_48 [4];
   undefined4 local_38;
@@ -1115,14 +1116,14 @@ void RoomCharacter::setTextures(RoomObject * param_1)
   local_54 = param_1;
   local_58 = 0;
   local_60 = this_;
-  if (*(int *)(*(int *)((char *)this_ + 0x18) + 0x2c) - *(int *)(*(int *)((char *)this_ + 0x18) + 0x28) >> 2 != 0) {
-    local_5c = this_ + 0x20;
+  if (*(int *)(this_->characterClass + 0x2c) - *(int *)(this_->characterClass + 0x28) >> 2 != 0) {
+    local_5c = (RoomCharacter *)((char *)&this_->hiddenPartsMapHead);
     do {
       uVar3 = local_58;
       local_38 = 0;
       local_34 = 0xf;
       local_48[0] = (void *)((uint)local_48[0] & 0xffffff00);
-      pcVar12 = (&PTR_s_Female_005e1e10)[*(int *)(local_54 + 0x69c)];
+      pcVar12 = (char *)(&PTR_s_Female_005e1e10)[*(int *)((char *)local_54 + 0x69c)];
       pcVar9 = pcVar12;
       do {
         cVar1 = *pcVar9;
@@ -1134,20 +1135,20 @@ void RoomCharacter::setTextures(RoomObject * param_1)
       // [seh] local_8 = 0;
       uStack_84 = 0x53947d;
       ghidra::str::append((std::string *)local_48,"_",1);
-      pcVar12 = *(char **)(*(int *)(*(int *)((char *)this_ + 0x18) + 0x28) + uVar3 * 4);
+      pcVar12 = *(char **)(*(int *)(this_->characterClass + 0x28) + uVar3 * 4);
       pcVar9 = pcVar12;
       if (0xf < *(uint *)(pcVar12 + 0x14)) {
         pcVar9 = *(char **)pcVar12;
       }
       uStack_84 = 0x53949c;
       ghidra::str::append((std::string *)local_48,pcVar9,*(uint *)(pcVar12 + 0x10));
-      iVar2 = *(int *)(*(int *)(*(int *)((char *)this_ + 0x18) + 0x28) + uVar3 * 4);
+      iVar2 = *(int *)(*(int *)(this_->characterClass + 0x28) + uVar3 * 4);
       iVar10 = *(int *)(iVar2 + 0x20) - *(int *)(iVar2 + 0x1c);
       iVar2 = iVar10 >> 0x1f;
       if (iVar10 / 0x18 + iVar2 != iVar2) {
         uStack_84 = 0x5394cd;
         ghidra::str::append((std::string *)local_48,"_",1);
-        pcVar12 = *(char **)(*(int *)(*(int *)(*(int *)((char *)this_ + 0x18) + 0x28) + uVar3 * 4) + 0x1c);
+        pcVar12 = *(char **)(*(int *)(*(int *)(this_->characterClass + 0x28) + uVar3 * 4) + 0x1c);
         pcVar9 = pcVar12;
         if (0xf < *(uint *)(pcVar12 + 0x14)) {
           pcVar9 = *(char **)pcVar12;
@@ -1157,7 +1158,7 @@ void RoomCharacter::setTextures(RoomObject * param_1)
       }
       local_50 = CONCAT31(local_50._1_3_,1);
       uStack_84 = 0x539503;
-      ghidra::lib::_Tree___Eqrange((ghidra::lib::_Tree_t *)((char *)this_ + 0x20),(std::string *)&local_68);
+      ghidra::lib::_Tree___Eqrange((ghidra::lib::_Tree_t *)&this_->hiddenPartsMapHead,(std::string *)&local_68);
       iVar2 = local_64;
       iVar10 = 0;
       local_4c = (undefined1 *)local_68;
@@ -1180,8 +1181,8 @@ void RoomCharacter::setTextures(RoomObject * param_1)
       local_20 = 0;
       local_1c = 0xf;
       local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
-      pcVar12 = (&PTR_s_head_005e1e3c)
-                [*(int *)(*(int *)(*(int *)(*(int *)(local_60 + 0x18) + 0x28) + uVar3 * 4) + 0x18)];
+      pcVar12 = ((char **)&PTR_s_head_005e1e3c)
+                [*(int *)(*(int *)(*(int *)(local_60->characterClass + 0x28) + uVar3 * 4) + 0x18)];
       pcVar9 = pcVar12;
       do {
         cVar1 = *pcVar9;
@@ -1192,12 +1193,12 @@ void RoomCharacter::setTextures(RoomObject * param_1)
                 ((std::string *)local_30,pcVar12,(int)pcVar9 - (int)(pcVar12 + 1));
       // [seh] local_8._0_1_ = 1;
       pRVar14 = local_54;
-      if (*(int *)(*(int *)(*(int *)(*(int *)((char *)this_ + 0x18) + 0x28) + uVar3 * 4) + 0x18) == 0) {
+      if (*(int *)(*(int *)(*(int *)(this_->characterClass + 0x28) + uVar3 * 4) + 0x18) == 0) {
         uStack_84 = 0x5395a9;
         ghidra::str::append((std::string *)local_30,"_",1);
         pRVar14 = local_54;
-        pcVar12 = (&PTR_s_neutral_005e1de8)
-                  [*(int *)(*(int *)(*(int *)(local_54 + 0x100) + 0x1c) + 0x58)];
+        pcVar12 = ((char **)&PTR_s_neutral_005e1de8)
+                  [*(int *)(*(int *)(*(int *)((char *)local_54 + 0x100) + 0x1c) + 0x58)];
         pcVar9 = pcVar12;
         do {
           cVar1 = *pcVar9;
@@ -1208,9 +1209,9 @@ void RoomCharacter::setTextures(RoomObject * param_1)
                   ((std::string *)local_30,pcVar12,(int)pcVar9 - (int)(pcVar12 + 1));
         uStack_84 = 0x5395e6;
         ghidra::str::append((std::string *)local_30,"_",1);
-        if (((char *)this_)[0xe] == (byte)0x0) {
-          pcVar12 = (&PTR_s_neutral_005e1db4)
-                    [*(int *)(*(int *)(*(int *)(pRVar14 + 0x100) + 0x1c) + 0x54)];
+        if (this_->mouthOpen == (byte)0x0) {
+          pcVar12 = ((char **)&PTR_s_neutral_005e1db4)
+                    [*(int *)(*(int *)(*(int *)((char *)pRVar14 + 0x100) + 0x1c) + 0x54)];
           pcVar9 = pcVar12;
           do {
             cVar1 = *pcVar9;
@@ -1229,19 +1230,19 @@ void RoomCharacter::setTextures(RoomObject * param_1)
         }
         uStack_84 = 0x539633;
         ghidra::str::append((std::string *)local_30,pcVar12,(uint)pcVar9);
-        if (((char *)this_)[0xd] == (byte)0x0) {
+        if (this_->eyesOpen == (byte)0x0) {
           uStack_84 = 0x539648;
           ghidra::str::append((std::string *)local_30,"_blink",6);
         }
       }
       ghidra::str::ctor(abStack_90,(std::string *)local_30);
-      pSVar6 = (pRVar14)->getTextureElement();
-      local_4c = abStack_90;
+      pSVar6 = (pRVar14)->getTextureElement(*(std::string *)(abStack_90));
+      local_4c = (undefined1 *)abStack_90;
       ghidra::str::ctor(abStack_90,(std::string *)local_48);
       // [seh] local_8._0_1_ = 2;
       uVar7 = (**(code **)(*(int *)(pSVar6 + 0x278) + 0xc))();
       // [seh] local_8._0_1_ = 1;
-      (pRVar14)->setMesh(local_50, uVar7);
+      (pRVar14)->setMesh(*(std::string *)local_48, (bool)local_50, (Texture2D *)uVar7);
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
       if (0xf < local_1c) {
         pnVar13 = (nothrow_t *)(local_1c + 1);
@@ -1275,7 +1276,7 @@ LAB_0053972f:
       }
       local_58 = local_58 + 1;
     } while (local_58 <
-             (uint)(*(int *)(*(int *)((char *)this_ + 0x18) + 0x2c) - *(int *)(*(int *)((char *)this_ + 0x18) + 0x28)
+             (uint)(*(int *)(this_->characterClass + 0x2c) - *(int *)(this_->characterClass + 0x28)
                    >> 2));
   }
   // [seh] ExceptionList = local_10;

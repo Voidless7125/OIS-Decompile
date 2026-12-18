@@ -9,14 +9,14 @@ int ComponentInterfaceInstance::getComponentCount()
 
 {
   int iVar1;
-  ComponentInterfaceInstance *pCVar2;
+  char *pCVar2;
   int iVar3;
   int iVar4;
   int iVar5;
   
   iVar4 = 0;
   iVar5 = 4;
-  pCVar2 = this + 8;
+  pCVar2 = (char *)&this->components[1];
   do {
     iVar1 = iVar4 + 1;
     if (*(int *)(pCVar2 + -4) == 0) {
@@ -66,12 +66,12 @@ void ComponentInterfaceInstance::applyConfiguration(ModuleConfiguration * param_
     do {
       iVar1 = local_8 * 4;
       if (-1 < *(int *)(iVar1 + iVar6)) {
-        puVar3 = operator_new(8);
+        puVar3 = (undefined4 *)operator_new(8);
         pGVar2 = g_gameData;
         iVar6 = *(int *)(*(int *)(param_1 + 0x1c) + iVar1);
         uVar5 = 0;
         *puVar3 = 0x42c80000;
-        uVar9 = *(int *)(pGVar2 + 4) - *(int *)pGVar2 >> 2;
+        uVar9 = *(int *)((char *)pGVar2 + 4) - *(int *)pGVar2 >> 2;
         if (uVar9 != 0) {
           puVar7 = *(undefined4 **)pGVar2;
           do {
@@ -86,10 +86,10 @@ void ComponentInterfaceInstance::applyConfiguration(ModuleConfiguration * param_
         uVar4 = 0;
 LAB_004374cf:
         puVar3[1] = uVar4;
-        *(undefined4 **)(this + iVar1 + 4) = puVar3;
+        this->components[local_8] = puVar3;
       }
       if (0 < *(int *)(iVar1 + *(int *)(param_1 + 0x28))) {
-        **(float **)(this + iVar1 + 4) = (float)*(int *)(iVar1 + *(int *)(param_1 + 0x28));
+        *(float *)this->components[local_8] = (float)*(int *)(iVar1 + *(int *)(param_1 + 0x28));
       }
       local_8 = local_8 + 1;
       iVar6 = *(int *)(param_1 + 0x1c);
@@ -100,12 +100,12 @@ LAB_004374cf:
   if (*(int *)(param_1 + 0x38) - iVar6 >> 2 != 0) {
     do {
       if (-1 < *(int *)(iVar6 + uVar5 * 4)) {
-        puVar3 = operator_new(8);
+        puVar3 = (undefined4 *)operator_new(8);
         pGVar2 = g_gameData;
         iVar6 = *(int *)(*(int *)(param_1 + 0x34) + uVar5 * 4);
         uVar9 = 0;
         *puVar3 = 0x42c80000;
-        uVar8 = *(int *)(pGVar2 + 4) - *(int *)pGVar2 >> 2;
+        uVar8 = *(int *)((char *)pGVar2 + 4) - *(int *)pGVar2 >> 2;
         if (uVar8 != 0) {
           puVar7 = *(undefined4 **)pGVar2;
           do {
@@ -120,7 +120,7 @@ LAB_004374cf:
         uVar4 = 0;
 LAB_00437576:
         puVar3[1] = uVar4;
-        *(undefined4 **)(this + uVar5 * 4 + 0x54) = puVar3;
+        this->addonStates[uVar5] = puVar3;
       }
       uVar5 = uVar5 + 1;
       iVar6 = *(int *)(param_1 + 0x34);
@@ -142,14 +142,13 @@ bool ComponentInterfaceInstance::setActive(int param_1)
   uint uVar5;
   
   uVar4 = 0;
-  iVar1 = *(int *)(*(int *)this_ + 0x50);
-  uVar5 = *(int *)(*(int *)this_ + 0x54) - iVar1 >> 2;
+  iVar1 = *(int *)((char *)this_->componentInterface + 0x50);
+  uVar5 = *(int *)((char *)this_->componentInterface + 0x54) - iVar1 >> 2;
   if (uVar5 != 0) {
     do {
-      this_ = this_ + 4;
       iVar2 = *(int *)(iVar1 + uVar4 * 4);
       if ((*(int *)(iVar2 + 4) == param_1) &&
-         (((pfVar3 = *(float **)this_, pfVar3 == (float *)0x0 ||
+         (((pfVar3 = (float *)this_->components[uVar4], pfVar3 == (float *)0x0 ||
            (*pfVar3 < (float)*(int *)((int)pfVar3[1] + 0x10))) && (*(char *)(iVar2 + 8) == '\0'))))
       {
         return false;
@@ -175,7 +174,7 @@ int ComponentInterfaceInstance::damagePercent()
   float fVar8;
   
   uVar6 = 0;
-  iVar1 = *(int *)this;
+  iVar1 = (int)this->componentInterface;
   iVar7 = 100;
   iVar2 = *(int *)(iVar1 + 0x50);
   if (*(int *)(iVar1 + 0x54) - iVar2 >> 2 != 0) {
@@ -186,13 +185,13 @@ int ComponentInterfaceInstance::damagePercent()
       }
       iVar3 = *(int *)(iVar2 + uVar6 * 4);
       if ((*(char *)(iVar3 + 8) == '\0') &&
-         (pfVar4 = *(float **)(this + uVar6 * 4 + 4), pfVar4 != (float *)0x0)) {
+         (pfVar4 = (float *)this->components[uVar6], pfVar4 != (float *)0x0)) {
         fVar8 = *pfVar4;
         if ((fVar8 < (float)*(int *)((int)pfVar4[1] + 0x10)) ||
            (fVar8 < (float)*(int *)((int)pfVar4[1] + 0x14))) {
           iVar3 = *(int *)(iVar3 + 4);
           if (iVar3 != 0) {
-            bVar5 = setActive(this,iVar3);
+            bVar5 = setActive(iVar3);
             if (!bVar5) goto LAB_004376aa;
           }
           if (fVar8 < (float)iVar7) {
@@ -237,7 +236,6 @@ void ComponentInterfaceInstance::damageAtLocation(int param_1, DamageType param_
   float local_34;
   int local_30;
   int local_2c;
-  ComponentInterfaceInstance *local_28;
   float local_24;
   MetaGameAction *local_20;
   MetaGameAction *local_1c;
@@ -258,7 +256,7 @@ void ComponentInterfaceInstance::damageAtLocation(int param_1, DamageType param_
   local_3c = (MetaGameAction *)0x0;
   // [seh] local_8 = 0;
   local_18 = this_;
-  iVar6 = getComponentCount(this_);
+  iVar6 = (this_)->getComponentCount();
   if (iVar6 == 0) {
     debugPrint("DETAIL","Unable to damage this_ module.");
   }
@@ -267,8 +265,7 @@ void ComponentInterfaceInstance::damageAtLocation(int param_1, DamageType param_
     if (param_2 == 1) {
       iVar6 = 0x14;
       do {
-        this_ = this_ + 4;
-        pfVar1 = *(float **)this_;
+        pfVar1 = (float *)this->components[0x14 - iVar6];
         if (((pfVar1 != (float *)0x0) &&
             (fVar2 = pfVar1[1], (float)*(int *)((int)fVar2 + 0x10) <= *pfVar1)) &&
            (*(char *)((int)fVar2 + 0x2d) != '\0')) {
@@ -278,13 +275,12 @@ void ComponentInterfaceInstance::damageAtLocation(int param_1, DamageType param_
           }
           debugPrint("GAME","EMP damage is absorbed by buffer \'%s\'",piVar7,uVar5);
           local_11 = '\x01';
-          **(undefined4 **)this_ = 0x40a00000;
+          *(undefined4 *)this->components[0x14 - iVar6] = 0x40a00000;
         }
         iVar6 = iVar6 + -1;
       } while (iVar6 != 0);
     }
     if (0 < param_1) {
-      local_2c = -4 - (int)local_18;
       pMVar10 = (MetaGameAction *)0x0;
       do {
         iVar6 = 0;
@@ -301,28 +297,25 @@ void ComponentInterfaceInstance::damageAtLocation(int param_1, DamageType param_
           local_30 = 0x3c;
         }
         param_1 = param_1 - local_30;
-        local_28 = local_18 + 4;
         param_2 = 0xffffffff;
         pMVar14 = (MetaGameAction *)0x0;
         pMVar12 = (MetaGameAction *)0xffffffff;
         do {
           pMVar13 = pMVar12;
           fVar2 = local_24;
-          if ((*(int *)local_28 != 0) &&
-             (*(int *)(local_28 + *(int *)(*(int *)local_18 + 0x50) + local_2c) != 0)) {
+          if (((int)local_18->components[(int)pMVar14] != 0) &&
+             (*(int *)(*(int *)((char *)local_18->componentInterface + 0x50) + (int)pMVar14 * 4) != 0)) {
             local_38 = (float)param_3;
             local_34 = (float)param_4;
             // [seh] local_8._0_1_ = 1;
-            fVar16 = cocos2d::Vec2::getDistanceSq
-                               ((Vec2 *)(*(int *)(local_28 +
-                                                 *(int *)(*(int *)local_18 + 0x50) + local_2c) + 0xc
-                                        ),(Vec2 *)&local_38);
+            fVar16 = ((Vec2 *)(*(int *)(*(int *)((char *)local_18->componentInterface + 0x50) + (int)pMVar14 * 4) + 0xc
+                                        ))->getDistanceSq(*(Vec2 *)&local_38);
             param_2 = 0x5f3759df - ((uint)fVar16 >> 1);
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
             fVar16 = (1.5 - fVar16 * 0.5 * (float)param_2 * (float)param_2) * (float)param_2 *
                      fVar16;
             fVar2 = local_24;
-            if ((*(int *)local_28 != 0) && (fVar16 < local_24)) {
+            if (((int)local_18->components[(int)pMVar14] != 0) && (fVar16 < local_24)) {
               pMVar8 = local_1c;
               if (local_1c == pMVar10) {
 LAB_004378db:
@@ -337,7 +330,7 @@ LAB_004378db:
                     if (pMVar8 == pMVar10) goto LAB_004378db;
                     break;
                   }
-                  pMVar8 = pMVar8 + 4;
+                  pMVar8 = (MetaGameAction *)((char *)pMVar8 + 4);
                   pMVar13 = pMVar14;
                   fVar2 = fVar16;
                 } while (pMVar8 != pMVar10);
@@ -347,8 +340,7 @@ LAB_004378db:
           local_24 = fVar2;
           pCVar4 = local_18;
           pMVar8 = local_1c;
-          pMVar14 = pMVar14 + 1;
-          local_28 = local_28 + 4;
+          pMVar14 = (MetaGameAction *)((char *)pMVar14 + 1);
           pMVar12 = pMVar13;
         } while ((int)pMVar14 < 0x14);
         param_2 = (DamageType)pMVar13;
@@ -358,9 +350,9 @@ LAB_004378db:
                      "Run out of components to damage. Resetting damage set and trying again.");
         }
         else {
-          if (*(float *)(*(int *)(*(int *)(local_18 + (int)pMVar13 * 4 + 4) + 4) + 0x1c) == 0.0) {
-            puVar9 = (undefined4 *)(*(int *)(*(int *)(local_18 + (int)pMVar13 * 4 + 4) + 4) + 0x38);
-            if (0xf < *(uint *)(*(int *)(*(int *)(local_18 + (int)pMVar13 * 4 + 4) + 4) + 0x4c)) {
+          if (*(float *)(*(int *)((int)local_18->components[(int)pMVar13] + 4) + 0x1c) == 0.0) {
+            puVar9 = (undefined4 *)(*(int *)((int)local_18->components[(int)pMVar13] + 4) + 0x38);
+            if (0xf < *(uint *)(*(int *)((int)local_18->components[(int)pMVar13] + 4) + 0x4c)) {
               puVar9 = (undefined4 *)*puVar9;
             }
             debugPrint("ERROR","ERROR: sturdiness for component \'%s\' is zero.",puVar9);
@@ -375,11 +367,11 @@ LAB_004378db:
           }
           else {
             *(MetaGameAction **)pMVar10 = pMVar13;
-            local_40 = pMVar10 + 4;
+            local_40 = (MetaGameAction *)((char *)pMVar10 + 4);
           }
           pMVar8 = local_40;
           DVar3 = param_2;
-          pfVar1 = *(float **)(pCVar4 + param_2 * 4 + 0x54);
+          pfVar1 = (float *)pCVar4->addonStates[(int)param_2];
           if ((pfVar1 == (float *)0x0) || (*(int *)((int)pfVar1[1] + 0x80) != 0xb)) {
 LAB_00437997:
             param_2 = param_2 & 0xffffff;
@@ -388,9 +380,9 @@ LAB_00437997:
             param_2 = CONCAT13(1,(undefined3)param_2);
             if (*pfVar1 < (float)*(int *)((int)pfVar1[1] + 0x10)) goto LAB_00437997;
           }
-          iVar6 = *(int *)(pCVar4 + DVar3 * 4 + 4);
+          iVar6 = (int)pCVar4->components[(int)DVar3];
           iVar15 = local_30 / 2;
-          if (param_2._3_1_ == 0) {
+          if ((param_2 & 0xff000000) == 0) {
             iVar15 = local_30;
           }
           iVar15 = (int)((float)iVar15 / *(float *)(*(int *)(iVar6 + 4) + 0x1c));
@@ -401,30 +393,30 @@ LAB_00437997:
               uVar5 = (uVar5 - 1 | 0xfffffffc) + 1;
             }
             iVar15 = uVar5 + 1;
-            iVar6 = *(int *)(local_18 + DVar3 * 4 + 4);
+            iVar6 = (int)local_18->components[(int)DVar3];
           }
           puVar9 = (undefined4 *)(*(int *)(iVar6 + 4) + 0x38);
           if (0xf < *(uint *)(*(int *)(iVar6 + 4) + 0x4c)) {
             puVar9 = (undefined4 *)*puVar9;
           }
           debugPrint("GAME","Component \'%s\' taking %d damage.",puVar9,iVar15);
-          **(float **)(local_18 + DVar3 * 4 + 4) =
-               **(float **)(local_18 + DVar3 * 4 + 4) - (float)iVar15;
-          if (**(float **)(local_18 + DVar3 * 4 + 4) <= 0.0) {
-            **(float **)(local_18 + DVar3 * 4 + 4) = 0.0;
+          *(float *)local_18->components[(int)DVar3] =
+               *(float *)local_18->components[(int)DVar3] - (float)iVar15;
+          if (*(float *)local_18->components[(int)DVar3] <= 0.0) {
+            *(float *)local_18->components[(int)DVar3] = 0.0;
           }
-          if (*(int *)(local_18 + DVar3 * 4 + 0x54) != 0) {
-            iVar6 = *(int *)(*(int *)(local_18 + DVar3 * 4 + 0x54) + 4);
+          if (local_18->addonStates[(int)DVar3] != 0) {
+            iVar6 = *(int *)((int)local_18->addonStates[(int)DVar3] + 4);
             puVar9 = (undefined4 *)(iVar6 + 0x38);
             if (0xf < *(uint *)(iVar6 + 0x4c)) {
               puVar9 = (undefined4 *)*puVar9;
             }
             iVar6 = (iVar15 / 3) * 2;
             debugPrint("GAME","Addon \'%s\' taking %d damage.",puVar9,iVar6);
-            **(float **)(local_18 + DVar3 * 4 + 0x54) =
-                 **(float **)(local_18 + DVar3 * 4 + 0x54) - (float)iVar6;
-            if (**(float **)(local_18 + DVar3 * 4 + 0x54) <= 0.0) {
-              **(float **)(local_18 + DVar3 * 4 + 0x54) = 0.0;
+            *(float *)local_18->addonStates[(int)DVar3] =
+                 *(float *)local_18->addonStates[(int)DVar3] - (float)iVar6;
+            if (*(float *)local_18->addonStates[(int)DVar3] <= 0.0) {
+              *(float *)local_18->addonStates[(int)DVar3] = 0.0;
             }
           }
         }
@@ -434,7 +426,7 @@ LAB_00437997:
         pnVar11 = (nothrow_t *)((int)local_20 - (int)local_1c & 0xfffffffc);
         pMVar10 = local_1c;
         if ((nothrow_t *)0xfff < pnVar11) {
-          pMVar10 = *(MetaGameAction **)(local_1c + -4);
+          pMVar10 = *(MetaGameAction **)((char *)local_1c + -4);
           pnVar11 = pnVar11 + 0x23;
           if ((MetaGameAction *)0x1f < local_1c + (-4 - (int)pMVar10)) {
                     // WARNING: Subroutine does not return
@@ -465,7 +457,6 @@ void ComponentInterfaceInstance::damage(int param_1, DamageType param_2)
   int iVar8;
   int iVar9;
   undefined4 *puVar10;
-  ComponentInterfaceInstance *pCVar11;
   int iVar12;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -476,7 +467,7 @@ void ComponentInterfaceInstance::damage(int param_1, DamageType param_2)
   // [cookie] uVar5 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar6 = getComponentCount(this);
+  iVar6 = getComponentCount();
   if (iVar6 == 0) {
     debugPrint("DETAIL","Unable to damage this module.");
     // [seh] ExceptionList = local_10;
@@ -485,10 +476,8 @@ void ComponentInterfaceInstance::damage(int param_1, DamageType param_2)
   bVar3 = false;
   if (param_2 == 1) {
     iVar6 = 0x14;
-    pCVar11 = this;
     do {
-      pCVar11 = pCVar11 + 4;
-      pfVar1 = *(float **)pCVar11;
+      pfVar1 = (float *)this->components[0x14 - iVar6];
       if (((pfVar1 != (float *)0x0) &&
           (fVar2 = pfVar1[1], (float)*(int *)((int)fVar2 + 0x10) <= *pfVar1)) &&
          (*(char *)((int)fVar2 + 0x2d) != '\0')) {
@@ -498,7 +487,7 @@ void ComponentInterfaceInstance::damage(int param_1, DamageType param_2)
         }
         debugPrint("GAME","EMP damage is absorbed by buffer \'%s\'",piVar7,uVar5);
         bVar3 = true;
-        **(undefined4 **)pCVar11 = 0x40a00000;
+        *(undefined4 *)this->components[0x14 - iVar6] = 0x40a00000;
       }
       iVar6 = iVar6 + -1;
     } while (iVar6 != 0);
@@ -535,9 +524,9 @@ void ComponentInterfaceInstance::damage(int param_1, DamageType param_2)
     do {
       iVar8 = rand();
       iVar8 = iVar8 % 0x14;
-      if (*(int *)(this + iVar8 * 4 + 4) == 0) {
+      if ((int)this->components[iVar8] == 0) {
         iVar8 = -1;
-        iVar9 = getComponentCount(this);
+        iVar9 = getComponentCount();
         if (iVar9 == 0) {
           debugPrint("DETAIL",
                      "Run out of components to damage. Resetting damage set and trying again.");
@@ -554,13 +543,13 @@ void ComponentInterfaceInstance::damage(int param_1, DamageType param_2)
       return;
     }
     if ((iVar8 != -1) && (iVar8 < 0x14)) {
-      pfVar1 = *(float **)(this + iVar8 * 4 + 0x54);
+      pfVar1 = (float *)this->addonStates[iVar8];
       if ((pfVar1 == (float *)0x0) ||
          ((*(int *)((int)pfVar1[1] + 0x80) != 0xb ||
           (bVar4 = true, *pfVar1 < (float)*(int *)((int)pfVar1[1] + 0x10))))) {
         bVar4 = false;
       }
-      iVar6 = *(int *)(this + iVar8 * 4 + 4);
+      iVar6 = (int)this->components[iVar8];
       iVar9 = iVar12 / 2;
       if (!bVar4) {
         iVar9 = iVar12;
@@ -573,7 +562,7 @@ void ComponentInterfaceInstance::damage(int param_1, DamageType param_2)
           if ((int)uVar5 < 0) {
             uVar5 = (uVar5 - 1 | 0xfffffffc) + 1;
           }
-          iVar6 = *(int *)(this + iVar8 * 4 + 4);
+          iVar6 = (int)this->components[iVar8];
           iVar12 = uVar5 + 1;
         }
         puVar10 = (undefined4 *)(*(int *)(iVar6 + 4) + 0x38);
@@ -581,23 +570,23 @@ void ComponentInterfaceInstance::damage(int param_1, DamageType param_2)
           puVar10 = (undefined4 *)*puVar10;
         }
         debugPrint("GAME","Component \'%s\' taking %d damage.",puVar10,iVar12);
-        **(float **)(this + iVar8 * 4 + 4) = **(float **)(this + iVar8 * 4 + 4) - (float)iVar12;
-        if (**(float **)(this + iVar8 * 4 + 4) <= 0.0) {
-          **(float **)(this + iVar8 * 4 + 4) = 0.0;
+        *(float *)this->components[iVar8] = *(float *)this->components[iVar8] - (float)iVar12;
+        if (*(float *)this->components[iVar8] <= 0.0) {
+          *(float *)this->components[iVar8] = 0.0;
         }
       }
-      if (*(int *)(this + iVar8 * 4 + 0x54) != 0) {
-        iVar6 = *(int *)(*(int *)(this + iVar8 * 4 + 0x54) + 4);
+      if (this->addonStates[iVar8] != 0) {
+        iVar6 = *(int *)((int)this->addonStates[iVar8] + 4);
         puVar10 = (undefined4 *)(iVar6 + 0x38);
         if (0xf < *(uint *)(iVar6 + 0x4c)) {
           puVar10 = (undefined4 *)*puVar10;
         }
         iVar6 = (iVar12 / 3) * 2;
         debugPrint("GAME","Addon \'%s\' taking %d damage.",puVar10,iVar6);
-        **(float **)(this + iVar8 * 4 + 0x54) = **(float **)(this + iVar8 * 4 + 0x54) - (float)iVar6
+        *(float *)this->addonStates[iVar8] = *(float *)this->addonStates[iVar8] - (float)iVar6
         ;
-        if (**(float **)(this + iVar8 * 4 + 0x54) <= 0.0) {
-          **(float **)(this + iVar8 * 4 + 0x54) = 0.0;
+        if (*(float *)this->addonStates[iVar8] <= 0.0) {
+          *(float *)this->addonStates[iVar8] = 0.0;
         }
       }
     }
@@ -626,23 +615,21 @@ int ComponentInterfaceInstance::getEfficiencyPercent()
   int local_c;
   ComponentInterfaceInstance *local_8;
   
-  local_c = *(int *)this_;
+  local_c = (int)this_->componentInterface;
   fVar11 = 0.0;
   uVar9 = 0;
   local_8 = this_;
   local_18 = *(int *)(local_c + 0x54) - *(int *)(local_c + 0x50) >> 2;
   builtin_strncpy(local_14,"\x01\x01\x01\x01\x01\x01\x01\x01",8);
   if (local_18 != 0) {
-    iVar5 = -4 - (int)this_;
     do {
-      this_ = this_ + 4;
       if (0x13 < (int)uVar9) {
         debugPrint("GAME","ERROR: Too many components.");
         return 0;
       }
-      if (*(char *)(*(int *)(this_ + *(int *)(local_c + 0x50) + iVar5) + 8) == '\0') {
-        uVar2 = *(uint *)(*(int *)(this_ + *(int *)(local_c + 0x50) + iVar5) + 4);
-        pfVar3 = *(float **)this_;
+      if (*(char *)(*(int *)(*(int *)(local_c + 0x50) + uVar9 * 4) + 8) == '\0') {
+        uVar2 = *(uint *)(*(int *)(*(int *)(local_c + 0x50) + uVar9 * 4) + 4);
+        pfVar3 = (float *)this_->components[uVar9];
         if (uVar2 == 0) {
           if (pfVar3 == (float *)0x0) {
             return 0;
@@ -672,7 +659,7 @@ LAB_00438079:
   uVar9 = 0;
   if (local_18 != 0) {
     do {
-      pfVar3 = *(float **)(local_8 + uVar9 * 4 + 4);
+      pfVar3 = (float *)local_8->components[uVar9];
       if (pfVar3 != (float *)0x0) {
         iVar5 = *(int *)(*(int *)(*(int *)(local_c + 0x50) + uVar9 * 4) + 4);
         if (iVar5 != 0) {
@@ -759,22 +746,21 @@ float ComponentInterfaceInstance::getEmissionsModifier()
   local_18 = 0x1010101;
   uVar6 = 0;
   local_c = this_;
-  local_10 = *(int *)this_;
+  local_10 = (int)this_->componentInterface;
   local_14 = 0x1010101;
   uVar5 = *(int *)(local_10 + 0x54) - *(int *)(local_10 + 0x50) >> 2;
   if (uVar5 != 0) {
     iVar4 = -4 - (int)this_;
     local_8 = iVar4;
     do {
-      this_ = this_ + 4;
       if (0x13 < (int)uVar6) {
         debugPrint("GAME","ERROR: Too many components.");
         return (float)extraout_ST0;
       }
       iVar1 = *(int *)(local_10 + 0x50);
-      if (*(char *)(*(int *)(this_ + iVar1 + iVar4) + 8) == '\0') {
-        uVar2 = *(uint *)(*(int *)(this_ + iVar1 + iVar4) + 4);
-        pfVar3 = *(float **)this_;
+      if (*(char *)(*(int *)(iVar1 + uVar6 * 4) + 8) == '\0') {
+        uVar2 = *(uint *)(*(int *)(iVar1 + uVar6 * 4) + 4);
+        pfVar3 = (float *)this_->components[uVar6];
         iVar4 = local_8;
         if (uVar2 == 0) {
           if ((pfVar3 == (float *)0x0) || (*pfVar3 < (float)*(int *)((int)pfVar3[1] + 0x10)))
@@ -828,13 +814,12 @@ float ComponentInterfaceInstance::getPowerModifier()
   int local_c;
   int local_8;
   
-  iVar4 = *(int *)this_;
+  iVar4 = (int)this_->componentInterface;
   uVar5 = 0;
   if (*(int *)(iVar4 + 0x54) - *(int *)(iVar4 + 0x50) >> 2 != 0) {
     local_c = -4 - (int)this_;
     local_8 = iVar4;
     do {
-      this_ = this_ + 4;
       if (0x13 < (int)uVar5) {
         debugPrint("GAME","ERROR: Too many components.");
         in_ST0 = extraout_ST0;
@@ -842,9 +827,9 @@ LAB_00438304:
         return (float)in_ST0;
       }
       iVar1 = *(int *)(iVar4 + 0x50);
-      if (*(char *)(*(int *)(this_ + iVar1 + local_c) + 8) == '\0') {
-        uVar2 = *(uint *)(*(int *)(this_ + iVar1 + local_c) + 4);
-        pfVar3 = *(float **)this_;
+      if (*(char *)(*(int *)(iVar1 + uVar5 * 4) + 8) == '\0') {
+        uVar2 = *(uint *)(*(int *)(iVar1 + uVar5 * 4) + 4);
+        pfVar3 = (float *)this_->components[uVar5];
         if (uVar2 == 0) {
           if ((pfVar3 == (float *)0x0) ||
              (iVar4 = local_8, *pfVar3 < (float)*(int *)((int)pfVar3[1] + 0x10))) goto LAB_00438304;
@@ -863,7 +848,7 @@ LAB_00438320:
                     // WARNING: Subroutine does not return
             ___report_rangecheckfailure();
           }
-          (&stack0xffffffef)[uVar2] = 0;
+          stack0xffffffef[uVar2] = 0;
         }
       }
       uVar5 = uVar5 + 1;

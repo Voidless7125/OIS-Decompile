@@ -8,16 +8,16 @@
 void UI_PowerDetailScreen::cleanupRender()
 
 {
-  if (*(UIRectangle **)((char *)this + 0x444) != (UIRectangle *)0x0) {
-    (*(UIRectangle **)((char *)this + 0x444))->cleanupAll();
-    if (*(int **)((char *)this + 0x444) != (int *)0x0) {
-      (**(code **)(**(int **)((char *)this + 0x444) + 0x138))(1);
-      *(undefined4 *)((char *)this + 0x444) = 0;
+  if (this->detailRect != (UIRectangle *)0x0) {
+    (this->detailRect)->cleanupAll();
+    if ((*(int **)&this->detailRect) != (int *)0x0) {
+      (**(code **)(*(*(int **)&this->detailRect) + 0x138))(1);
+      (*(undefined4 *)&this->detailRect) = 0;
     }
   }
-  if (*(int **)((char *)this + 0x440) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x440) = 0;
+  if ((*(int **)&this->detailLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->detailLabel) + 0x138))(1);
+    (*(undefined4 *)&this->detailLabel) = 0;
   }
   return;
 }
@@ -48,25 +48,26 @@ void UI_PowerDetailScreen::render()
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  pUVar3 = operator_new(0x290);
+  pUVar3 = (UIRectangle *)operator_new(0x290);
   // [seh] local_8 = 0;
   local_18 = pUVar3;
-  puVar4 = (undefined3 *)cocos2d::Color3B::Color3B(local_13,'X',0xa1,'^');
-  piVar5 = (int *)UIRectangle::UIRectangle
-                            (pUVar3,*(undefined4 *)((char *)this + 0x2a0),*(undefined4 *)((char *)this + 0x2a4),
-                             CONCAT13(extraout_var,*puVar4));
-  *(int **)((char *)this + 0x444) = piVar5;
+  puVar4 = (undefined3 *)new (local_13) cocos2d::Color3B('X',0xa1,'^');
+  // PDB ??0UIRectangle@@QAE@HHUColor3B@cocos2d@@@Z / disasm 0x564281-0x564293: 3rd arg Color3B goes to setColour.
+  piVar5 = (int *)new (pUVar3) UIRectangle(*(undefined4 *)((char *)this + 0x2a0),
+                                           *(undefined4 *)((char *)this + 0x2a4),
+                                           *(Color3B *)puVar4);
+  (*(int **)&this->detailRect) = piVar5;
   local_1c = 0;
   local_18 = (UIRectangle *)0x0;
   // [seh] local_8 = 1;
   (**(code **)(*piVar5 + 0xa0))(&local_1c,uVar2);
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(**(int **)((char *)this + 0x444) + 0x48))(0,0);
-  (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x444));
-  updateRender(this);
+  (**(code **)(*(*(int **)&this->detailRect) + 0x48))(0,0);
+  (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->detailRect));
+  updateRender();
   **(undefined1 **)((char *)this + 0x288) = 1;
   iVar1 = *(int *)this;
-  uVar6 = cocos2d::Size::Size(local_24,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  uVar6 = (undefined4)(new (local_24) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4)));
   (**(code **)(iVar1 + 0xac))(uVar6);
   // [seh] ExceptionList = local_10;
   return;
@@ -79,8 +80,8 @@ void UI_PowerDetailScreen::specialDataCheckFunction(float param_1)
 {
   (**(code **)(*(int *)this + 0x290))();
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
-    updateText(this);
-    updateRender(this);
+    updateText();
+    updateRender();
   }
   return;
 }
@@ -130,7 +131,7 @@ void UI_PowerDetailScreen::updateText()
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -138,15 +139,15 @@ void UI_PowerDetailScreen::updateText()
   // [seh] local_1c = ExceptionList;
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
-  uVar1 = *(uint *)(*(int *)(g_gameData + 0xd0) + 0x1e8);
+  uVar1 = *(uint *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e8);
   if ((uVar1 == 0xffffffff) ||
-     (iVar11 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40), iVar2 = *(int *)(iVar11 + 0x3c),
+     (iVar11 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40), iVar2 = *(int *)(iVar11 + 0x3c),
      (uint)(*(int *)(iVar11 + 0x40) - iVar2 >> 2) <= uVar1)) {
-    ghidra::str::assign((std::string *)((char *)this + 0x428),"",0);
+    ghidra::str::assign((std::string *)&this->detailText,"",0);
     goto LAB_00580667;
   }
   this_00 = *(ShipModule **)(iVar2 + uVar1 * 4);
-  iVar11 = *(int *)(this_00 + 8);
+  iVar11 = *(int *)((char *)this_00 + 8);
   piVar13 = (int *)(iVar11 + 8);
   if (0xf < *(uint *)(iVar11 + 0x1c)) {
     piVar13 = (int *)*piVar13;
@@ -157,17 +158,17 @@ void UI_PowerDetailScreen::updateText()
   }
   // [seh] puStack_20 = &stack0xfffffffc;
   pwVar8 = (word *)strUsingArgs((char *)local_3c,"`%%%s %s\n",puVar7,piVar13,local_24);
-  this_01 = (word *)((char *)this + 0x428);
+  this_01 = (word *)&this->detailText;
   if (this_01 != pwVar8) {
     // [mislabelled-dtor] word::~word(this_01);
     uVar9 = *(undefined4 *)(pwVar8 + 4);
     uVar18 = *(undefined4 *)(pwVar8 + 8);
     uVar5 = *(undefined4 *)(pwVar8 + 0xc);
     *(undefined4 *)this_01 = *(undefined4 *)pwVar8;
-    *(undefined4 *)((char *)this + 0x42c) = uVar9;
-    *(undefined4 *)((char *)this + 0x430) = uVar18;
-    *(undefined4 *)((char *)this + 0x434) = uVar5;
-    *(undefined8 *)((char *)this + 0x438) = *(undefined8 *)(pwVar8 + 0x10);
+    (*(undefined4 *)((char *)&this->detailText + 0x4)) = uVar9;
+    (*(undefined4 *)((char *)&this->detailText + 0x8)) = uVar18;
+    (*(undefined4 *)((char *)&this->detailText + 0xc)) = uVar5;
+    (*(undefined8 *)((char *)&this->detailText + 0x10)) = *(undefined8 *)(pwVar8 + 0x10);
     *(undefined4 *)(pwVar8 + 0x10) = 0;
     *(undefined4 *)(pwVar8 + 0x14) = 0xf;
     *pwVar8 = (word)0x0;
@@ -187,9 +188,9 @@ LAB_0057fb22:
     operator_delete(pvVar16,pnVar17);
   }
   fVar19 = 0.0;
-  fVar20 = *(float *)(*(int *)(this_00 + 8) + 200);
+  fVar20 = *(float *)(*(int *)((char *)this_00 + 8) + 200);
   if (0.0 < fVar20) {
-    if (this_00[99] == (byte)0x0) {
+    if (((byte *)this_00)[99] == (byte)0x0) {
       fVar20 = 0.0;
       local_78 = 0.0;
       fVar22 = 0.0;
@@ -197,7 +198,7 @@ LAB_0057fb22:
     else {
       (this_00)->getCurrentGenerationRate();
       local_78 = fVar19;
-      if (this_00[99] == (byte)0x0) {
+      if (((byte *)this_00)[99] == (byte)0x0) {
         fVar22 = 0.0;
       }
       else {
@@ -264,12 +265,12 @@ LAB_0057fb22:
     local_28 = 0xf;
     local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
   }
-  iVar11 = *(int *)(this_00 + 8);
+  iVar11 = *(int *)((char *)this_00 + 8);
   if (*(int *)(iVar11 + 4) == 0xd) {
-    iVar11 = *(int *)(g_gameData + 0xd0);
+    iVar11 = *(int *)((char *)g_gameData + 0xd0);
     fVar20 = (float)*(double *)(iVar11 + 0x30);
-    Sector::getSolarRadiationAt
-              (*(Sector **)(iVar11 + 0x24),(float)*(double *)(iVar11 + 0x28),fVar20);
+    (*(Sector **)(iVar11 + 0x24))->getSolarRadiationAt(
+      Vec2((float)*(double *)(iVar11 + 0x28), fVar20));
     if (fVar20 <= 0.8) {
       if (fVar20 <= 0.5) {
         uVar9 = 0x38;
@@ -307,25 +308,25 @@ LAB_0057fb22:
       }
       operator_delete(pvVar16,pnVar17);
     }
-    iVar11 = *(int *)(this_00 + 8);
+    iVar11 = *(int *)((char *)this_00 + 8);
   }
   fVar20 = *(float *)(iVar11 + 0xc4);
   if (0.0 < fVar20) {
     (this_00)->actualMaxPowerStorage();
     uVar9 = 0x24;
-    if (*(float *)(this_00 + 0x5c) == fVar20) {
+    if (*(float *)((char *)this_00 + 0x5c) == fVar20) {
       uVar9 = 0x25;
     }
     pcVar14 = "";
-    if (fVar20 != *(float *)(*(int *)(this_00 + 8) + 0xc4)) {
+    if (fVar20 != *(float *)(*(int *)((char *)this_00 + 8) + 0xc4)) {
       pcVar14 = " `@**dmg**";
     }
     uVar18 = 0x25;
-    if (fVar20 != *(float *)(*(int *)(this_00 + 8) + 0xc4)) {
+    if (fVar20 != *(float *)(*(int *)((char *)this_00 + 8) + 0xc4)) {
       uVar18 = 0x24;
     }
     pcVar10 = (char *)strUsingArgs((char *)local_3c,"`2Stored: `%c%.2f `2/ `%c%.2f kW%s\n",uVar9,
-                                   (double)*(float *)(this_00 + 0x5c),uVar18,SUB84((double)fVar20,0)
+                                   (double)*(float *)((char *)this_00 + 0x5c),uVar18,SUB84((double)fVar20,0)
                                    ,(int)((ulonglong)(double)fVar20 >> 0x20),pcVar14);
     local_14 = 3;
     pcVar14 = pcVar10;
@@ -347,9 +348,9 @@ LAB_0057fb22:
       }
       operator_delete(pvVar16,pnVar17);
     }
-    iVar11 = *(int *)(this_00 + 8);
+    iVar11 = *(int *)((char *)this_00 + 8);
   }
-  fVar20 = *(float *)(this_00 + 0x78);
+  fVar20 = *(float *)((char *)this_00 + 0x78);
   local_70 = *(undefined4 *)(iVar11 + 0xd0);
   if (0.0 < fVar20) {
     pcVar10 = (char *)strUsingArgs((char *)local_3c,"`2Emission: `$%.2fdBw`2 @ `!%d `2hz\n",
@@ -377,9 +378,9 @@ LAB_0057fb22:
     }
   }
   ghidra::str::append((std::string *)this_01,"\n",1);
-  iVar11 = *(int *)(*(int *)(this_00 + 8) + 0xd4);
+  iVar11 = *(int *)(*(int *)((char *)this_00 + 8) + 0xd4);
   if (iVar11 != 0) {
-    iVar2 = *(int *)(*(int *)(this_00 + 8) + 0xcc);
+    iVar2 = *(int *)(*(int *)((char *)this_00 + 8) + 0xcc);
     if (iVar2 == 0) {
       pcVar10 = (char *)strUsingArgs((char *)local_3c,"`7Poss. Em: %ddBw\n",iVar11);
       local_14 = 6;
@@ -430,7 +431,7 @@ LAB_00580072:
       }
     }
   }
-  iVar11 = *(int *)(this_00 + 8);
+  iVar11 = *(int *)((char *)this_00 + 8);
   if (*(float *)(iVar11 + 0xc0) == 0.0) {
     if (*(float *)(iVar11 + 0xbc) != 0.0) {
       dVar21 = (double)*(float *)(iVar11 + 0xbc);
@@ -508,15 +509,15 @@ LAB_00580218:
       operator_delete(pvVar16,pnVar17);
     }
   }
-  if (*(int *)(*(int *)(this_00 + 8) + 4) == 8) {
+  if (*(int *)(*(int *)((char *)this_00 + 8) + 4) == 8) {
     local_44 = 0;
     local_40 = 0xf;
     local_54[0] = (char ******)((uint)local_54[0] & 0xffffff00);
     local_14 = 10;
     ghidra::str::append((std::string *)local_54,"`7Tubes:     ",0xd);
     local_78 = 0.0;
-    if (0.0 < *(float *)(*(int *)(this_00 + 8) + 0x104)) {
-      pSVar15 = this_00 + 0x3c;
+    if (0.0 < *(float *)(*(int *)((char *)this_00 + 8) + 0x104)) {
+      pSVar15 = (ShipModule *)((char *)this_00 + 0x3c);
       do {
         iVar11 = *(int *)pSVar15;
         uVar18 = 0x20;
@@ -562,63 +563,63 @@ LAB_00580218:
           operator_delete(pvVar16,pnVar17);
         }
         local_78 = (float)((int)local_78 + 1);
-        pSVar15 = pSVar15 + 4;
-      } while ((float)(int)local_78 < *(float *)(*(int *)(this_00 + 8) + 0x104));
+        pSVar15 = (ShipModule *)((char *)pSVar15 + 4);
+      } while ((float)(int)local_78 < *(float *)(*(int *)((char *)this_00 + 8) + 0x104));
     }
     ghidra::str::append((std::string *)local_54,"\n",1);
     if (fVar20 == 0.0) {
       fVar19 = 0.0;
-      if ((*(int *)(this_00 + 0x3c) != 0) &&
-         (fVar22 = *(float *)(*(int *)(this_00 + 0x3c) + 0xdc), 0.0 < fVar22)) {
+      if ((*(int *)((char *)this_00 + 0x3c) != 0) &&
+         (fVar22 = *(float *)(*(int *)((char *)this_00 + 0x3c) + 0xdc), 0.0 < fVar22)) {
         fVar19 = fVar22;
       }
-      iVar11 = *(int *)(this_00 + 0x40);
+      iVar11 = *(int *)((char *)this_00 + 0x40);
       if ((iVar11 != 0) && (fVar19 < *(float *)(iVar11 + 0xdc))) {
         fVar19 = *(float *)(iVar11 + 0xdc);
       }
-      if ((*(int *)(this_00 + 0x44) != 0) &&
-         (fVar22 = *(float *)(*(int *)(this_00 + 0x44) + 0xdc), fVar19 < fVar22)) {
+      if ((*(int *)((char *)this_00 + 0x44) != 0) &&
+         (fVar22 = *(float *)(*(int *)((char *)this_00 + 0x44) + 0xdc), fVar19 < fVar22)) {
         fVar19 = fVar22;
       }
-      if ((*(int *)(this_00 + 0x48) != 0) &&
-         (fVar22 = *(float *)(*(int *)(this_00 + 0x48) + 0xdc), fVar19 < fVar22)) {
+      if ((*(int *)((char *)this_00 + 0x48) != 0) &&
+         (fVar22 = *(float *)(*(int *)((char *)this_00 + 0x48) + 0xdc), fVar19 < fVar22)) {
         fVar19 = fVar22;
       }
-      if ((*(int *)(this_00 + 0x4c) != 0) &&
-         (fVar22 = *(float *)(*(int *)(this_00 + 0x4c) + 0xdc), fVar19 < fVar22)) {
+      if ((*(int *)((char *)this_00 + 0x4c) != 0) &&
+         (fVar22 = *(float *)(*(int *)((char *)this_00 + 0x4c) + 0xdc), fVar19 < fVar22)) {
         fVar19 = fVar22;
       }
-      iVar2 = *(int *)(this_00 + 0x50);
+      iVar2 = *(int *)((char *)this_00 + 0x50);
       if ((iVar2 != 0) && (fVar19 < *(float *)(iVar2 + 0xdc))) {
         fVar19 = *(float *)(iVar2 + 0xdc);
       }
-      iVar3 = *(int *)(this_00 + 0x54);
+      iVar3 = *(int *)((char *)this_00 + 0x54);
       if ((iVar3 != 0) && (fVar19 < *(float *)(iVar3 + 0xdc))) {
         fVar19 = *(float *)(iVar3 + 0xdc);
       }
-      iVar4 = *(int *)(this_00 + 0x58);
+      iVar4 = *(int *)((char *)this_00 + 0x58);
       if ((iVar4 != 0) && (fVar19 < *(float *)(iVar4 + 0xdc))) {
         fVar19 = *(float *)(iVar4 + 0xdc);
       }
       if (fVar20 < fVar19) {
         local_70 = 0;
-        if ((*(int *)(this_00 + 0x3c) != 0) &&
-           (iVar11 = *(int *)(this_00 + 0x40), 0.0 < *(float *)(*(int *)(this_00 + 0x3c) + 0xdc))) {
-          local_70 = *(undefined4 *)(*(int *)(*(int *)(this_00 + 0x3c) + 0x254) + 0xc4);
-          iVar11 = *(int *)(this_00 + 0x40);
+        if ((*(int *)((char *)this_00 + 0x3c) != 0) &&
+           (iVar11 = *(int *)((char *)this_00 + 0x40), 0.0 < *(float *)(*(int *)((char *)this_00 + 0x3c) + 0xdc))) {
+          local_70 = *(undefined4 *)(*(int *)(*(int *)((char *)this_00 + 0x3c) + 0x254) + 0xc4);
+          iVar11 = *(int *)((char *)this_00 + 0x40);
         }
         if ((iVar11 != 0) && (0.0 < *(float *)(iVar11 + 0xdc))) {
           local_70 = *(undefined4 *)(*(int *)(iVar11 + 0x254) + 0xc4);
         }
-        iVar11 = *(int *)(this_00 + 0x44);
+        iVar11 = *(int *)((char *)this_00 + 0x44);
         if ((iVar11 != 0) && (0.0 < *(float *)(iVar11 + 0xdc))) {
           local_70 = *(undefined4 *)(*(int *)(iVar11 + 0x254) + 0xc4);
         }
-        iVar11 = *(int *)(this_00 + 0x48);
+        iVar11 = *(int *)((char *)this_00 + 0x48);
         if ((iVar11 != 0) && (0.0 < *(float *)(iVar11 + 0xdc))) {
           local_70 = *(undefined4 *)(*(int *)(iVar11 + 0x254) + 0xc4);
         }
-        iVar11 = *(int *)(this_00 + 0x4c);
+        iVar11 = *(int *)((char *)this_00 + 0x4c);
         if ((iVar11 != 0) && (0.0 < *(float *)(iVar11 + 0xdc))) {
           local_70 = *(undefined4 *)(*(int *)(iVar11 + 0x254) + 0xc4);
         }
@@ -710,18 +711,18 @@ void UI_PowerDetailScreen::updateRender()
   // [seh] puStack_c = &DAT_005cb969;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  iVar1 = *(int *)((char *)this + 0x440);
+  iVar1 = (*(int *)&this->detailLabel);
   if (iVar1 == 0) {
-    ghidra::str::ctor(abStack_44,(std::string *)((char *)this + 0x428));
-    pUVar3 = UIText::create(0);
-    *(UIText **)((char *)this + 0x440) = pUVar3;
+    ghidra::str::ctor(abStack_44,(std::string *)&this->detailText);
+    pUVar3 = UIText::create(*(std::string *)(abStack_44), 0.0f, false);
+    this->detailLabel = pUVar3;
     // [seh] local_8 = 0;
     (**(code **)(*(int *)pUVar3 + 0xa0))();
     // [seh] local_8 = 0xffffffff;
     uStack_38 = 0x40000000;
     uStack_3c = 0x580749;
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x48))();
-    uStack_3c = *(undefined4 *)((char *)this + 0x440);
+    (**(code **)(*(*(int **)&this->detailLabel) + 0x48))();
+    uStack_3c = (*(undefined4 *)&this->detailLabel);
     uStack_40 = 0x580759;
     (**(code **)(*(int *)this + 0x10c))();
   }
@@ -733,13 +734,13 @@ void UI_PowerDetailScreen::updateRender()
     uStack_38 = 0x58078f;
     bVar2 = ghidra::lib::_Traits_equal_t
                       (pcVar4,*(uint *)(iVar1 + 0x2d0),
-                       // [cookie] (char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
+                       (char *)(___security_cookie ^ (uint)&stack0xfffffffc),unaff_EDI);
     if (bVar2) {
       // [seh] ExceptionList = local_10;
       return;
     }
-    ghidra::str::ctor(abStack_44,(std::string *)((char *)this + 0x428));
-    (*(UIText **)((char *)this + 0x440))->setText(1, 0);
+    ghidra::str::ctor(abStack_44,(std::string *)&this->detailText);
+    (this->detailLabel)->setText(*(std::string *)(abStack_44), 1, 0);
   }
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;

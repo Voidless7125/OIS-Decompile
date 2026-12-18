@@ -6,9 +6,38 @@
 
 class PrivateCommOption {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/PrivateCommOption.c
+// (6 definitions, 223 receiver accesses -> 24 distinct offsets) and the vector stride
+// `local_2c = local_2c + 0xa8` in PrivateCommsManager.c:3057/3076/3093/3112 (stack slot
+// `PrivateCommOption local_288 [168]`, :2896); PrivateComm.c:112/222/454 divide the option
+// array size by 0xa8.
+//
+// sizeof(PrivateCommOption) == 0xa8; no base class, no vtable (non-virtual class).
+// Layout: id +0x00, value +0x04, flagName std::string +0x08, text std::string +0x20,
+// type (enum) +0x38, 4-byte pad +0x3c, exist std::function +0x40 (MSVC 2015 object 0x28:
+// 0x24 inline storage + _Myimpl at +0x64), unusedString std::string +0x68, action
+// std::function +0x80 (_Myimpl at +0xa4).
+// The static_asserts in this header check every offset;
+// the per-member offset comments have the map.
+    int id;                                    // +0x000  int option id/index passed as the ctor's 2nd parameter (1, 2 for docking options; 3, 4, 5 for station services; copied by the copy/move ctors) [PrivateCommOption.c:28; PrivateCommsManager.c:3044, :3086]
+    int value;                                 // +0x004  int option result value: returned by PrivateComm::selectElement to the caller for type-0 options; set to 4 on the docking-permission option [PrivateComm.c:448-449; PrivateCommsManager.c:3050]
+    std::string flagName;                      // +0x008  std::string (MSVC 0x18: buffer, size +0x18, cap +0x1c) flag name used by option types 3/4 (FlagManager::flagSet / setFlag); empty by default [PrivateComm.c:407, :415; PrivateCommOption.c:29-31]
+    std::string text;                          // +0x020  std::string (MSVC 0x18: buffer, size +0x30, cap +0x34) option caption built by the ctor from its std::string argument (e.g. "Cancel Docking Permission") [PrivateCommOption.c:35; PrivateCommsManager.c:3061]
+    int type;                                  // +0x038  EPrivateCommOptionType::PrivateCommOptionType (4-byte enum) from the ctor's 1st parameter; switch in PrivateComm::selectElement: 0 return +0x04 value, 1 back, 2 call the +0x80 action function, 3/4 set/unset the +0x08 flag [PrivateCommOption.c:36; PrivateComm.c:378-440]
+    char pad_0x03c[4];                         // +0x03c  padding between type and the std::function object at +0x40 (never accessed)
+    undefined4 existFunctionStorage[9];        // +0x040  inline storage of the std::function<bool(Ship*,int)> 'exist' predicate (0x24 bytes); the whole 0x28-byte function object is set by setExistFunction via ShipData::getCheckFunction; called in PrivateComm::changeElement/getNextValidElement/getValidatedElement [PrivateCommOption.c:187; PrivateComm.c:266, :296, :336]
+    void * existFunctionImpl;                  // +0x064  std::function _Myimpl pointer of existFunction: dtor calls (**(vtable+0x10)) on it and zeroes it; tested non-null to know whether the predicate exists [PrivateCommOption.c:225-227, :258-261; PrivateComm.c:295]
+    std::string unusedString;                  // +0x068  std::string (MSVC 0x18: buffer, size +0x78, cap +0x7c) initialised empty by the ctor, copied/moved and destroyed, never read or written elsewhere in the dumps [PrivateCommOption.c:38-40]
+    undefined4 actionFunctionStorage[9];       // +0x080  inline storage of the std::function action handler (0x24 bytes); set by setActionFunction via ShipInterface::getShipCommandFunction; invoked in PrivateComm::selectElement for type-2 options [PrivateCommOption.c:119; PrivateComm.c:422-426]
+    void * actionFunctionImpl;                 // +0x0a4  std::function _Myimpl pointer of actionFunction: dtor calls (**(vtable+0x10)) on it and zeroes it; PrivateComm::selectElement calls the stored handler or throws _Xbad_function_call when null [PrivateCommOption.c:235-239; PrivateComm.c:420-427]
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     PrivateCommOption(undefined4 param_1, undefined4 param_2, void * param_4);
-    void setActionFunction(void * param_2);
-    void setExistFunction(void * param_2);
+    void setActionFunction(std::string param_1);
+    void setExistFunction(std::string param_1);
     ~PrivateCommOption();
     PrivateCommOption(PrivateCommOption * param_1);
+    PrivateCommOption(PrivateCommOption && param_1);   // move ctor: Decompile C PrivateCommOption.c:304-307 (`class PrivateCommOption &&`), PDB ??0PrivateCommOption@@QAE@$$QAV0@@Z
+    PrivateCommOption() {}
+
 };

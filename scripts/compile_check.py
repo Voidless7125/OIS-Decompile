@@ -51,6 +51,11 @@ def check_one(path, fl, pch):
         cmd += ["-include-pch", str(pch)]
     cmd.append(str(path))
     r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode < 0 or "since the precompiled header" in r.stderr or (
+            "fatal error:" in r.stderr and not any(ERR.match(l) for l in r.stderr.splitlines())):
+        raise RuntimeError(
+            f"clang++ did not analyse {path} cleanly (rc={r.returncode}); first lines:\n"
+            + "\n".join(r.stderr.splitlines()[:4]))
     errs = []
     for line in r.stderr.splitlines():
         m = ERR.match(line)
@@ -69,8 +74,13 @@ def main():
 
     fl = flags(args.cocos)
     umbrella = RECON / "include/ois/ois_all.hpp"
-    umbrella.write_text('#include "ois/ois.hpp"\n#include "ois/ois_globals.hpp"\n#include "ois/ghidra_lib_stubs.hpp"\n')
+    # The umbrella used for the PCH must live outside the (bind-mounted) repo: clang
+    # validates the PCH against the source mtime, and rewriting ois_all.hpp on every
+    # run made parallel/repeated runs fail with "file ... has been modified since the
+    # precompiled header was built" (silently counting the TU as clean).
     tmp = Path(tempfile.mkdtemp())
+    umbrella = tmp / "ois_all.hpp"
+    umbrella.write_text('#include "ois/ois.hpp"\n#include "ois/ois_globals.hpp"\n#include "ois/ghidra_lib_stubs.hpp"\n')
     pch = tmp / "ois.pch"
     r = subprocess.run(["clang++", *fl, "-x", "c++-header", str(umbrella), "-o", str(pch)],
                        capture_output=True, text=True)

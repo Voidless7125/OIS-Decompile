@@ -46,10 +46,10 @@ void FogInstance::resetFog()
   do {
     local_18 = 8;
     do {
-      puVar6 = *(undefined4 **)local_14;
+      puVar6 = *(undefined4 **)((char *)local_14);
       uVar4 = 0;
-      uVar7 = (uint)((int)*(undefined4 **)(local_14 + 4) + (3 - (int)puVar6)) >> 2;
-      if (*(undefined4 **)(local_14 + 4) < puVar6) {
+      uVar7 = (uint)((int)*(undefined4 **)((char *)local_14 + 4) + (3 - (int)puVar6)) >> 2;
+      if (*(undefined4 **)((char *)local_14 + 4) < puVar6) {
         uVar7 = 0;
       }
       if (uVar7 != 0) {
@@ -60,19 +60,19 @@ void FogInstance::resetFog()
           uVar4 = uVar4 + 1;
           puVar6 = puVar6 + 1;
         } while (uVar4 != uVar7);
-        puVar6 = *(undefined4 **)local_14;
+        puVar6 = *(undefined4 **)((char *)local_14);
       }
-      *(undefined4 **)(local_14 + 4) = puVar6;
-      local_14 = local_14 + 0xc;
+      *(undefined4 **)((char *)local_14 + 4) = puVar6;
+      local_14 = (FogInstance *)((char *)local_14 + 0xc);
       local_18 = local_18 + -1;
     } while (local_18 != 0);
     local_1c = local_1c + -1;
   } while (local_1c != 0);
-  if ((g_gameLogic[0x142] == (byte)0x0) &&
+  if ((((byte *)g_gameLogic)[0x142] == (byte)0x0) &&
      (*(char *)(*(int *)(g_gameData + 0xcc) + 0x376) != '\0')) {
     // [seh] local_8._1_3_ = 0;
     local_18 = -0x24c;
-    pcVar5 = rand_exref;
+    pcVar5 = (code *)PTR_rand_005cf2d4;
     do {
       local_40 = (float)local_18;
       local_1c = -0x24c;
@@ -83,10 +83,10 @@ void FogInstance::resetFog()
         local_38 = local_40;
         // [seh] local_8._0_1_ = 1;
         local_3c = local_44;
-        fVar9 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_3c,(Vec2 *)&local_4c);
+        fVar9 = ((Vec2 *)&local_3c)->getDistanceSq(*(Vec2 *)&local_4c);
         local_14 = (FogInstance *)(0x5f3759df - ((uint)fVar9 >> 1));
         // [seh] local_8._0_1_ = 0;
-        if ((1.5 - fVar9 * 0.5 * (float)local_14 * (float)local_14) * (float)local_14 * fVar9 <
+        if ((1.5 - fVar9 * 0.5 * (float)(int)local_14 * (float)(int)local_14) * (float)(int)local_14 * fVar9 <
             600.0) {
           local_34 = local_3c;
           local_30 = local_38;
@@ -98,12 +98,12 @@ void FogInstance::resetFog()
           // [seh] local_8 = CONCAT31(local_8._1_3_,2);
           fVar9 = local_34 + 600.0;
           fVar8 = local_30 + 600.0;
-          local_28 = operator_new(0x14);
+          local_28 = (AnimationFrames *)operator_new(0x14);
           *(float *)local_28 = local_34;
           *(float *)(local_28 + 4) = local_30;
           *(FogInstance **)(local_28 + 8) = local_14;
           *(AnimationFrames **)(local_28 + 0xc) = local_20;
-          this_00 = (ghidra::vector *)(local_24 + ((int)(fVar9 / 150.0) + (int)(fVar8 / 150.0) * 8) * 0xc)
+          this_00 = (ghidra::vector *)((char *)local_24 + ((int)(fVar9 / 150.0) + (int)(fVar8 / 150.0) * 8) * 0xc)
           ;
           *(int *)(local_28 + 0x10) = (int)(((float)(iVar2 % 0x19 + 0x4c) / 100.0) * 255.0);
           ppAVar1 = *(AnimationFrames ***)(this_00 + 4);
@@ -115,7 +115,7 @@ void FogInstance::resetFog()
             *ppAVar1 = local_28;
             *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 4;
           }
-          pcVar5 = rand_exref;
+          pcVar5 = (code *)PTR_rand_005cf2d4;
         }
         local_1c = local_1c + 0x18;
       } while (local_1c < 0x264);
@@ -138,9 +138,11 @@ int FogInstance::getChunk(float param_1)
 
 
 // Ghidra: bool __thiscall FogInstance::fogObscuresPoint(FogInstance *this,float param_2,float param_3)
-bool FogInstance::fogObscuresPoint(float param_2, float param_3)
+bool FogInstance::fogObscuresPoint(Vec2 hg_pdb_p0)
 
 {
+  float & param_2 = hg_pdb_p0.x;
+  float & param_3 = hg_pdb_p0.y;
   uint uVar1;
   int iVar2;
   uint uVar3;
@@ -153,7 +155,7 @@ bool FogInstance::fogObscuresPoint(float param_2, float param_3)
   int iVar10;
   uint uVar11;
   float fVar12;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
@@ -174,10 +176,10 @@ bool FogInstance::fogObscuresPoint(float param_2, float param_3)
         if ((uVar9 < 8) && (uVar4 < 8)) {
           iVar2 = uVar3 + uVar9 * 8;
           uVar11 = 0;
-          iVar8 = *(int *)(this + iVar2 * 0xc);
-          if (*(int *)(this + iVar2 * 0xc + 4) - iVar8 >> 2 != 0) {
+          iVar8 = *(int *)(this->fogChunks + iVar2 * 0xc);
+          if (*(int *)(this->fogChunks + iVar2 * 0xc + 4) - iVar8 >> 2 != 0) {
             do {
-              fVar12 = cocos2d::Vec2::getDistanceSq(*(Vec2 **)(iVar8 + uVar11 * 4),(Vec2 *)&param_2)
+              fVar12 = (*(Vec2 **)(iVar8 + uVar11 * 4))->getDistanceSq(*(Vec2 *)&param_2)
               ;
               fVar7 = (float)(0x5f3759df - ((uint)fVar12 >> 1));
               if ((1.5 - fVar12 * 0.5 * fVar7 * fVar7) * fVar7 * fVar12 <= 24.0) {
@@ -185,17 +187,17 @@ bool FogInstance::fogObscuresPoint(float param_2, float param_3)
                 return true;
               }
               uVar11 = uVar11 + 1;
-              iVar8 = *(int *)(this + iVar2 * 0xc);
-            } while (uVar11 < (uint)(*(int *)(this + iVar2 * 0xc + 4) - iVar8 >> 2));
+              iVar8 = *(int *)(this->fogChunks + iVar2 * 0xc);
+            } while (uVar11 < (uint)(*(int *)(this->fogChunks + iVar2 * 0xc + 4) - iVar8 >> 2));
           }
         }
         uVar4 = uVar4 + 1;
-        ppvVar5 = ExceptionList;
+        ppvVar5 = &ExceptionList;
       }
       uVar9 = uVar9 + 1;
       uVar3 = uVar1;
       uVar4 = uVar1;
-      ppvVar5 = ExceptionList;
+      ppvVar5 = &ExceptionList;
     } while ((int)uVar9 <= iVar6);
   }
   // [seh] ExceptionList = local_10;

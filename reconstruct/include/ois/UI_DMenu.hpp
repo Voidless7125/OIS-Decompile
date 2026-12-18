@@ -6,6 +6,48 @@
 
 class UI_DMenu {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_DMenu.c
+// (10 definitions, 269 receiver-relative accesses -> 29 distinct offsets, 17 own >= 0x428)
+// and the vector deleting destructor `operator_delete(this,(nothrow_t *)0x470)` (:175).
+//
+// sizeof(UI_DMenu) == 0x470 (1136) -- 32-bit MSVC: pointers 4, ListData 0x60-byte stride,
+// cocos2d::Rect 0x10-byte stride (element sizes used in dtor/render loops), vectors are
+// three 4-byte pointers (begin/end/cap).
+// Derives from ScreenElement: ctor calls ScreenElement::ScreenElement((ScreenElement *)this,
+// param_1, param_2, param_3) (:42) then stores its vftable (:43); dtor resets
+// ScreenElement::vftable and destroys Widget (this+0x290) / Node (this) (:311-313).  First own
+// member is +0x428, so 0x000..0x427 is the 0x428-byte ScreenElement base sub-object kept as
+// one pad (flat-header convention: no C++ base class, offsetof works).  Inherited offsets below
+// 0x428 (+0x108/+0x10c vtable calls, +0x284/+0x286 flag bytes, +0x288, +0x290 Widget,
+// +0x294, +0x3f0) keep their raw spelling in UI_DMenu.cpp.
+//
+// Own fields: two cocos-node pointer vectors (+0x428 texts pushed by render, +0x434 never
+// pushed here), button width/height/spacing ints (+0x440/+0x444/+0x448, 'width'/'height'/
+// 'spacing' Widget options), int* selectedValuePtr (+0x44c, from ScreenElement +0x3f0),
+// pressedButtonIndex (+0x450, -1), std::vector<cocos2d::Rect> (+0x454) and
+// std::vector<ListData> (+0x460) plus a 4-byte tail pad.
+// The static_asserts in this header check every offset; the per-member offset comments have the map.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290); ctor runs ScreenElement ctor first (UI_DMenu.c:42), vftable stored at +0x000 (:43), dtor destroys Widget/Node (:311-313)
+    void * textNodesBegin;                     // +0x428  std::vector<UIText*> begin: ctor 0 (:44); render creates a UIText per list row and appends it via _Emplace_reallocate (:540-566); dtor/cleanupRender release each through vtable +0x138 (:221-234, :342-355)
+    void * textNodesEnd;                       // +0x42c  std::vector<UIText*> end pointer for +0x428: ctor 0 (:45); render append (:558-566); dtor/cleanupRender count (end-begin)>>2 (:223, :344)
+    void * textNodesCap;                       // +0x430  std::vector<UIText*> capacity pointer for +0x428: ctor 0 (:46); render growth check (:559)
+    void * spriteNodesBegin;                   // +0x434  std::vector<cocos node*> begin: ctor 0 (:47); never pushed in this dump; dtor/cleanupRender release each through vtable +0x138 and free the buffer (:208-219, :279-292, :329-341)
+    void * spriteNodesEnd;                     // +0x438  std::vector<cocos node*> end pointer for +0x434: ctor 0 (:48); truncated to begin after cleanup (:220, :341); count (end-begin)>>2 (:209, :330)
+    void * spriteNodesCap;                     // +0x43c  std::vector<cocos node*> capacity pointer for +0x434: ctor 0 (:49); dtor frees (cap-begin)&~3 (:281-291)
+    int buttonWidth;                           // +0x440  int; ctor 0x80 (:50), overridden by the 'width' Widget option (:76); Scale9Sprite size (:521), text centring (:550) and button Rect width (:570)
+    int buttonHeight;                          // +0x444  int; ctor 0x18 (:51), overridden by the 'height' Widget option (:102); row layout math (:430-431), text centring (:549), button Rect height (:571)
+    int rowSpacing;                            // +0x448  int; ctor 8 (:52), overridden by the 'spacing' Widget option (:128); row y offset (:430-431)
+    int * selectedValuePtr;                    // +0x44c  int * output target copied from ScreenElement +0x3f0 in ctor (:143); mouseUp writes the selected row's first dword through it (:704-705)
+    int pressedButtonIndex;                    // +0x450  int; ctor -1 (:54); updatePressedButton hit test stores the row index or -1 (:618-622); render highlights that row (:433); mouseUp reads/logs it (:702-705); mouseHoverCancel resets to -1 (:725)
+    void * buttonRectsBegin;                   // +0x454  std::vector<cocos2d::Rect> begin (0x10-byte element stride): ctor 0 (:55); render pushes the row Rect (:568-580); updatePressedButton hit-tests (:609-616); dtor destructs each and frees compacted size (:257-278, :413-422)
+    void * buttonRectsEnd;                     // +0x458  std::vector<cocos2d::Rect> end pointer for +0x454: ctor 0 (:56); render append (:573-579); hit-test count (end-begin)>>4 (:606); reset in render (:422)
+    void * buttonRectsCap;                     // +0x45c  std::vector<cocos2d::Rect> capacity pointer for +0x454: ctor 0 (:57); render growth check (:574); dtor frees (cap-begin)&~0xf (:267-277)
+    void * listDataBegin;                      // +0x460  std::vector<ListData> begin (0x60-byte element stride): ctor 0 (:58); populateListData fills it; render reads rows (:423-432, :534, :583-586); ctor/specialDataCheckFunction clear it on change and re-populate (:146-156, :639-649)
+    void * listDataEnd;                        // +0x464  std::vector<ListData> end pointer for +0x460: ctor 0 (:59); populated by populateListData (:146-155, :639-648); row count (end-begin)/0x60 (:425-426, :586)
+    void * listDataCap;                        // +0x468  std::vector<ListData> capacity pointer for +0x460: ctor 0 (:60); dtor frees ((cap-begin)/0x60)*0x60 (:245-255)
+    char pad_0x46c[4];                         // +0x46c  tail padding up to sizeof(UI_DMenu) == 0x470
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     UI_DMenu(ScreenInterface * param_1, Widget * param_2, bool * param_3);
     ~UI_DMenu();
     void cleanupRender();
@@ -15,4 +57,6 @@ public:
     void mouseMove(undefined4 param_2, undefined4 param_3);
     void mouseUp(undefined4 param_2, undefined4 param_3);
     void mouseHoverCancel();
+    UI_DMenu() {}
+
 };

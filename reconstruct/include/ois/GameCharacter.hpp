@@ -6,5 +6,5 @@
 
 class GameCharacter {
 public:
-    void addAddition(undefined4 * param_2);
+    void addAddition(std::string param_1, std::string param_2);
 };

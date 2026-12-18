@@ -6,7 +6,31 @@
 
 class CommsData {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/CommsData.c
+// (3 definitions, 29 receiver-relative accesses -> 7 distinct offsets) and clearState.
+// sizeof(CommsData) == 0x2c -- GameData.c:105 `operator_new(0x2c)` in GameData::GameData,
+// stored at g_gameData+0x12c.  No vtable, no base class.
+// Layout: three std::vector triples (+0x00/+0x14/+0x20 as begin/end/cap void*), an MSVC
+// 8-byte std::map {head,size} at +0x0c/+0x10 (never libstdc++), plus the unaccessed vector
+// cap slots +0x08/+0x1c/+0x28.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    void * emailsBegin;                        // +0x000  std::vector<EmailInstance*> begin; clearState deletes each element then resets end=begin [CommsData.c:27-47]
+    void * emailsEnd;                          // +0x004  std::vector<EmailInstance*> end (+0x00 vector) [CommsData.c:30-31, :47]
+    void * emailsCap;                          // +0x008  std::vector<EmailInstance*> capacity; not accessed in dump ([CommsData.c] only reads begin/end)
+    void * mapHead;                            // +0x00c  MSVC std::map head pointer (8-byte map {head,size}, not libstdc++); _Tree::_Erase and map::operator[] use it [CommsData.c:53-57, :198, :208]
+    int mapSize;                               // +0x010  std::map size/count; zeroed by clearState after _Erase [CommsData.c:58]
+    void * vector2Begin;                       // +0x014  std::vector begin; clearState resets end=begin after _Destroy_range [CommsData.c:51]
+    void * vector2End;                         // +0x018  std::vector end (+0x14 vector) [CommsData.c:51]
+    void * vector2Cap;                         // +0x01c  std::vector capacity (+0x14 vector); not accessed in dump
+    void * stringsBegin;                       // +0x020  std::vector<std::string> begin (read article names); clearState resets end=begin [CommsData.c:49]
+    void * stringsEnd;                         // +0x024  std::vector<std::string> end (+0x20 vector); getDraftCount compares search result against it [CommsData.c:49, :105]
+    void * stringsCap;                         // +0x028  std::vector<std::string> capacity (+0x20 vector); not accessed in dump
+
     void clearState();
     int getDraftCount();
-    bool articleRead(void * param_2);
+    bool articleRead(std::string param_1);
 };
+
+static_assert(sizeof(CommsData) == 0x2c,
+              "CommsData layout - see the comments in this header");

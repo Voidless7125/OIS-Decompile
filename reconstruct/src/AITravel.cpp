@@ -49,7 +49,7 @@ void AITravel::runLogic(float param_1)
     local_14 = 0.0;
     // [seh] local_8 = 0;
     local_40 = 0x501c98;
-    local_14 = cocos2d::Vec2::getDistance((Vec2 *)(iVar6 + 0x118),(Vec2 *)&local_18);
+    local_14 = ((Vec2 *)(iVar6 + 0x118))->getDistance(*(Vec2 *)&local_18);
     // [seh] local_8 = 0xffffffff;
     if ((0.0 < local_14) && (*(int *)(*(Ship **)((char *)this + 0x24) + 0xd4) != 1)) {
       (*(Ship **)((char *)this + 0x24))->allStop();
@@ -67,19 +67,19 @@ void AITravel::runLogic(float param_1)
     local_24 = (float)*(double *)(iVar6 + 0x30);
     // [seh] local_8 = 3;
     local_40 = 0x501ee0;
-    fVar10 = cocos2d::Vec2::getDistanceSq((Vec2 *)(iVar2 + 8),(Vec2 *)&local_28);
+    fVar10 = ((Vec2 *)(iVar2 + 8))->getDistanceSq(*(Vec2 *)&local_28);
     local_14 = (float)(0x5f3759df - ((uint)fVar10 >> 1));
     // [seh] local_8 = 0xffffffff;
     pSVar8 = *(Ship **)((char *)this + 0x24);
     fVar9 = (1.5 - local_14 * fVar10 * 0.5 * local_14) * local_14;
-    if (*(int *)(pSVar8 + 0xd4) == 1) {
-      iVar6 = *(int *)(pSVar8 + 0x1c8) - *(int *)(pSVar8 + 0x1c4) >> 5;
-      if ((iVar6 != 0) && (iVar6 * 0x20 + -0x20 + *(int *)(pSVar8 + 0x1c4) != 0)) {
-        pAVar11 = this + 0x38;
+    if (*(int *)((char *)pSVar8 + 0xd4) == 1) {
+      iVar6 = *(int *)((char *)pSVar8 + 0x1c8) - *(int *)((char *)pSVar8 + 0x1c4) >> 5;
+      if ((iVar6 != 0) && (iVar6 * 0x20 + -0x20 + *(int *)((char *)pSVar8 + 0x1c4) != 0)) {
+        pAVar11 = (AITravel *)((char *)&this->destination);
         local_40 = 0x501f74;
         pWVar7 = (pSVar8)->getFinalWaypoint();
         local_40 = 0x501f7d;
-        bVar4 = cocos2d::Vec2::equals((Vec2 *)(pWVar7 + 8),(Vec2 *)pAVar11);
+        bVar4 = ((Vec2 *)(pWVar7 + 8))->equals(*(Vec2 *)pAVar11);
         if (bVar4) {
           // [seh] ExceptionList = local_10;
           return;
@@ -98,7 +98,7 @@ void AITravel::runLogic(float param_1)
       ghidra::str::assign
                 ((std::string *)&stack0xffffffa8,
                  "Arrived at destination, nav point %d. %d destinations remaining in pool.",0x48);
-      Ship::log();
+      Ship::log(*(std::string *)(&stack0xffffffa8));
       *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 4) = 1;
       // [seh] ExceptionList = local_10;
       return;
@@ -111,15 +111,15 @@ void AITravel::runLogic(float param_1)
     local_40 = 0xf;
     local_54[0] = (std::string)0x0;
     ghidra::str::assign(local_54,"Beginning transit to nav point %d",0x21);
-    Ship::log();
+    Ship::log(*(std::string *)(local_54));
     local_40 = 0x50204e;
     (*(Ship **)((char *)this + 0x24))->travelTo(*(NavPoint **)(*(int *)(*(Ship **)((char *)this + 0x24) + 0x44) + 0x34));
     iVar6 = *(int *)((char *)this + 0x24);
     dVar1 = *(double *)(iVar6 + 0x30);
-    *(float *)((char *)this + 0x30) = (float)*(double *)(iVar6 + 0x28);
-    *(float *)((char *)this + 0x34) = (float)dVar1;
+    (*(float *)&this->transitStart) = (float)*(double *)(iVar6 + 0x28);
+    (*(float *)((char *)&this->transitStart + 0x4)) = (float)dVar1;
     iVar6 = *(int *)(*(int *)(iVar6 + 0x44) + 0x34);
-    *(undefined4 *)((char *)this + 0x38) = *(undefined4 *)(iVar6 + 8);
+    (*(undefined4 *)&this->destination) = *(undefined4 *)(iVar6 + 8);
     fVar9 = *(float *)(iVar6 + 0xc);
   }
   else {
@@ -139,14 +139,14 @@ void AITravel::runLogic(float param_1)
     // [seh] local_8 = 2;
     local_14 = 4.2039e-45;
     local_40 = 0x501d55;
-    bVar4 = cocos2d::Vec2::equals((Vec2 *)&local_28,(Vec2 *)&local_20);
+    bVar4 = ((Vec2 *)&local_28)->equals(*(Vec2 *)&local_20);
     // [seh] local_8 = 0xffffffff;
     if (bVar4) {
       local_44 = 0;
       local_40 = 0xf;
       local_54[0] = (std::string)0x0;
       ghidra::str::assign(local_54,"Arrived at destination, \'%s\'.",0x1d);
-      Ship::log();
+      Ship::log(*(std::string *)(local_54));
       *(undefined4 *)(*(int *)(*(int *)((char *)this + 0x24) + 0x44) + 4) = 1;
       // [seh] ExceptionList = local_10;
       return;
@@ -163,24 +163,24 @@ void AITravel::runLogic(float param_1)
     local_40 = 0xf;
     local_54[0] = (std::string)0x0;
     ghidra::str::assign(local_54,"Beginning transit to %s",0x17);
-    Ship::log();
+    Ship::log(*(std::string *)(local_54));
     pSVar8 = *(Ship **)((char *)this + 0x24);
-    iVar6 = *(int *)(*(int *)(pSVar8 + 0x44) + 0x10);
+    iVar6 = *(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x10);
     if (iVar6 != 0) {
       (pSVar8)->clearWaypointFlags();
-      *(undefined4 *)(pSVar8 + 0x1c8) = *(undefined4 *)(pSVar8 + 0x1c4);
-      *(int *)(*(int *)(pSVar8 + 0x44) + 0x10) = iVar6;
+      *(undefined4 *)((char *)pSVar8 + 0x1c8) = *(undefined4 *)((char *)pSVar8 + 0x1c4);
+      *(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x10) = iVar6;
       local_40 = 0x501e4a;
       (pSVar8)->mapCourseTo((Ship *)(iVar6 + -8));
       pSVar8 = *(Ship **)((char *)this + 0x24);
     }
-    dVar1 = *(double *)(pSVar8 + 0x30);
-    *(float *)((char *)this + 0x30) = (float)*(double *)(pSVar8 + 0x28);
-    *(float *)((char *)this + 0x34) = (float)dVar1;
-    fVar9 = (float)*(double *)(*(int *)(*(int *)(pSVar8 + 0x44) + 0x10) + 0x28);
-    *(float *)((char *)this + 0x38) = (float)*(double *)(*(int *)(*(int *)(pSVar8 + 0x44) + 0x10) + 0x20);
+    dVar1 = *(double *)((char *)pSVar8 + 0x30);
+    (*(float *)&this->transitStart) = (float)*(double *)((char *)pSVar8 + 0x28);
+    (*(float *)((char *)&this->transitStart + 0x4)) = (float)dVar1;
+    fVar9 = (float)*(double *)(*(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x10) + 0x28);
+    (*(float *)&this->destination) = (float)*(double *)(*(int *)(*(int *)((char *)pSVar8 + 0x44) + 0x10) + 0x20);
   }
-  *(float *)((char *)this + 0x3c) = fVar9;
+  (*(float *)((char *)&this->destination + 0x4)) = fVar9;
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -200,11 +200,11 @@ AITravel::AITravel(Ship * param_1)
   local_14 = 0xf;
   local_28[0] = (std::string)0x0;
   ghidra::str::assign(local_28,"Travel",6);
-  new ((void *)((AIDesire *)this)) AIDesire(0);
+  new ((void *)((AIDesire *)this)) AIDesire(0, local_28[0], param_1);  // [pdb-ctor] AIDesire(int, std::string, Ship*)
   // [vtable] *(undefined ***)this = vftable;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0;
+  (*(undefined4 *)&this->transitStart) = 0;
+  (*(undefined4 *)((char *)&this->transitStart + 0x4)) = 0;
+  (*(undefined4 *)&this->destination) = 0;
+  (*(undefined4 *)((char *)&this->destination + 0x4)) = 0;
   return;
 }

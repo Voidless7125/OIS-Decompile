@@ -8,8 +8,8 @@
 void UI_StatusBar::setValue(double param_1)
 
 {
-  if (*(float *)((char *)this + 0x434) != (float)(int)param_1) {
-    *(float *)((char *)this + 0x434) = (float)(int)param_1;
+  if (this->value != (float)(int)param_1) {
+    this->value = (float)(int)param_1;
     (**(code **)(*(int *)this + 0x294))();
   }
   return;
@@ -63,9 +63,9 @@ void UI_StatusBar::render()
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"white.png",9);
   // [seh] local_8 = 0;
-  pSVar4 = cocos2d::Sprite::create((std::string *)local_2c);
+  pSVar4 = cocos2d::Sprite::create(*(std::string *)local_2c);
   // [seh] local_8 = 0xffffffff;
-  *(Sprite **)((char *)this + 0x428) = pSVar4;
+  this->backgroundSprite = pSVar4;
   if (0xf < local_18) {
     pnVar12 = (nothrow_t *)(local_18 + 1);
     pvVar11 = local_2c[0];
@@ -79,31 +79,31 @@ void UI_StatusBar::render()
     }
     operator_delete(pvVar11,pnVar12);
   }
-  iVar7 = *(int *)((char *)this + 0x440);
-  iVar1 = **(int **)((char *)this + 0x428);
+  iVar7 = this->barHeight;
+  iVar1 = *(*(int **)&this->backgroundSprite);
   iVar5 = (**(code **)(iVar1 + 0xb0))();
-  iVar9 = *(int *)((char *)this + 0x43c);
+  iVar9 = this->barWidth;
   local_34 = *(float *)(iVar5 + 4);
-  pfVar6 = (float *)(**(code **)(**(int **)(local_30 + 0x428) + 0xb0))();
+  pfVar6 = (float *)(**(code **)(*(*(int **)&local_30->backgroundSprite) + 0xb0))();
   pUVar3 = local_30;
   (**(code **)(iVar1 + 0x3c))((float)iVar9 / *pfVar6,(float)iVar7 / local_34);
-  (**(code **)(**(int **)(pUVar3 + 0x428) + 0x25c))(pUVar3 + 0x444);
+  (**(code **)(*(*(int **)&pUVar3->backgroundSprite) + 0x25c))((UI_StatusBar *)((char *)&pUVar3->backgroundColor));
   local_40 = 0;
   local_3c = 0.0;
   // [seh] local_8 = 1;
-  (**(code **)(**(int **)(pUVar3 + 0x428) + 0xa0))(&local_40);
+  (**(code **)(*(*(int **)&pUVar3->backgroundSprite) + 0xa0))(&local_40);
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(*(int *)pUVar3 + 0x108))(*(int *)(pUVar3 + 0x428),0xffffffff);
+  (**(code **)(*(int *)pUVar3 + 0x108))((*(int *)&pUVar3->backgroundSprite),0xffffffff);
   local_38 = *(float *)pUVar3;
-  iVar7 = (**(code **)(**(int **)(pUVar3 + 0x428) + 0xb0))();
+  iVar7 = (**(code **)(*(*(int **)&pUVar3->backgroundSprite) + 0xb0))();
   local_34 = *(float *)(iVar7 + 4);
-  iVar7 = **(int **)(pUVar3 + 0x428);
-  pfVar6 = (float *)(**(code **)(**(int **)(pUVar3 + 0x428) + 0xb0))();
-  piVar2 = *(int **)(pUVar3 + 0x428);
+  iVar7 = *(*(int **)&pUVar3->backgroundSprite);
+  pfVar6 = (float *)(**(code **)(*(*(int **)&pUVar3->backgroundSprite) + 0xb0))();
+  piVar2 = (*(int **)&pUVar3->backgroundSprite);
   fVar13 = (float10)(**(code **)(iVar7 + 0x30))();
   fVar14 = (float)(fVar13 * (float10)local_34);
   fVar13 = (float10)(**(code **)(*piVar2 + 0x28))();
-  uVar8 = cocos2d::Size::Size((Size *)&local_40,(float)(fVar13 * (float10)*pfVar6),fVar14);
+  uVar8 = (undefined4)(new ((Size *)&local_40) cocos2d::Size((float)(fVar13 * (float10)*pfVar6),fVar14));
   pUVar3 = local_30;
   (**(code **)((int)local_38 + 0xac))(uVar8);
   local_1c = 0;
@@ -111,9 +111,9 @@ void UI_StatusBar::render()
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::assign((std::string *)local_2c,"white.png",9);
   // [seh] local_8 = 2;
-  pSVar4 = cocos2d::Sprite::create((std::string *)local_2c);
+  pSVar4 = cocos2d::Sprite::create(*(std::string *)local_2c);
   // [seh] local_8 = 0xffffffff;
-  *(Sprite **)(pUVar3 + 0x42c) = pSVar4;
+  pUVar3->valueSprite = pSVar4;
   if (0xf < local_18) {
     pnVar12 = (nothrow_t *)(local_18 + 1);
     pvVar11 = local_2c[0];
@@ -127,48 +127,48 @@ void UI_StatusBar::render()
     }
     operator_delete(pvVar11,pnVar12);
   }
-  iVar7 = *(int *)(pUVar3 + 0x440);
-  iVar1 = **(int **)(pUVar3 + 0x42c);
-  if (pUVar3[0x430] == (byte)0x0) {
-    iVar9 = (**(code **)(**(int **)(pUVar3 + 0x428) + 0xb0))();
+  iVar7 = pUVar3->barHeight;
+  iVar1 = *(*(int **)&pUVar3->valueSprite);
+  if (pUVar3->inverted == (byte)0x0) {
+    iVar9 = (**(code **)(*(*(int **)&pUVar3->backgroundSprite) + 0xb0))();
     local_38 = *(float *)(iVar9 + 4);
-    local_34 = *(float *)(pUVar3 + 0x434);
-    local_3c = *(float *)(pUVar3 + 0x438);
-    iVar9 = *(int *)(pUVar3 + 0x43c);
-    pfVar6 = (float *)(**(code **)(**(int **)(local_30 + 0x42c) + 0xb0))();
+    local_34 = pUVar3->value;
+    local_3c = pUVar3->maxValue;
+    iVar9 = pUVar3->barWidth;
+    pfVar6 = (float *)(**(code **)(*(*(int **)&local_30->valueSprite) + 0xb0))();
     fVar14 = (((float)(iVar7 + -2) / local_38) * local_34) / local_3c;
     fVar15 = (float)(iVar9 + -2) / *pfVar6;
   }
   else {
-    iVar5 = (**(code **)(**(int **)(pUVar3 + 0x428) + 0xb0))();
-    iVar9 = *(int *)(pUVar3 + 0x43c);
+    iVar5 = (**(code **)(*(*(int **)&pUVar3->backgroundSprite) + 0xb0))();
+    iVar9 = pUVar3->barWidth;
     local_38 = *(float *)(iVar5 + 4);
-    pfVar6 = (float *)(**(code **)(**(int **)(local_30 + 0x42c) + 0xb0))();
+    pfVar6 = (float *)(**(code **)(*(*(int **)&local_30->valueSprite) + 0xb0))();
     fVar14 = (float)(iVar7 + -2) / local_38;
     fVar15 = ((float)(iVar9 + -2) / *pfVar6) *
-             (*(float *)(local_30 + 0x434) / *(float *)(local_30 + 0x438));
+             (local_30->value / local_30->maxValue);
   }
   pUVar3 = local_30;
   (**(code **)(iVar1 + 0x3c))(fVar15,fVar14);
-  (**(code **)(**(int **)(pUVar3 + 0x42c) + 0x48))(0x3f800000,0x3f800000);
+  (**(code **)(*(*(int **)&pUVar3->valueSprite) + 0x48))(0x3f800000,0x3f800000);
   local_48 = 0;
   local_44 = 0;
   // [seh] local_8 = 3;
-  (**(code **)(**(int **)(pUVar3 + 0x42c) + 0xa0))(&local_48);
+  (**(code **)(*(*(int **)&pUVar3->valueSprite) + 0xa0))(&local_48);
   // [seh] local_8 = 0xffffffff;
-  (**(code **)(*(int *)pUVar3 + 0x10c))(*(int *)(pUVar3 + 0x42c));
-  iVar7 = (int)((*(float *)(pUVar3 + 0x434) / *(float *)(pUVar3 + 0x438)) * 100.0);
-  if (*(int *)(pUVar3 + 0x454) < iVar7) {
-    pUVar10 = pUVar3 + 0x458;
+  (**(code **)(*(int *)pUVar3 + 0x10c))((*(int *)&pUVar3->valueSprite));
+  iVar7 = (int)((pUVar3->value / pUVar3->maxValue) * 100.0);
+  if (pUVar3->highThreshold < iVar7) {
+    pUVar10 = (UI_StatusBar *)((char *)&pUVar3->highColor);
   }
   else {
-    pUVar10 = pUVar3 + 0x450;
-    if (iVar7 <= *(int *)(pUVar3 + 0x44c)) {
-      pUVar10 = pUVar3 + 0x447;
+    pUVar10 = (UI_StatusBar *)((char *)&pUVar3->midColor);
+    if (iVar7 <= pUVar3->lowThreshold) {
+      pUVar10 = (UI_StatusBar *)((char *)&pUVar3->lowColor);
     }
   }
-  (**(code **)(**(int **)(pUVar3 + 0x42c) + 0x25c))(pUVar10);
-  **(undefined1 **)(pUVar3 + 0x288) = 1;
+  (**(code **)(*(*(int **)&pUVar3->valueSprite) + 0x25c))(pUVar10);
+  **(undefined1 **)((char *)pUVar3 + 0x288) = 1;
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;

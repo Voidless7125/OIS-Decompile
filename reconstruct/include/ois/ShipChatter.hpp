@@ -8,5 +8,28 @@ class ShipChatter {
 public:
     void runLogic(float param_1);
     int getCurrentTransmissionQuality();
-    void addMessage(undefined4 param_1, std::string * param_3);
+    void addMessage(int param_1, std::string param_2, std::string param_3);
+
+    // Member layout recovered from Decompile C/ois.exe/game/ShipBehaviour.c
+    // ctor :36-64,:123 (operator_new(0x34) + inline init + owner Ship*) and ShipChatter.c:33-192.
+    // sizeof == 0x34; no base class, no vtable.  Ship* +0x00, flags/floats (+0x10..+0x24),
+    // std::vector<LiveMessage*> triple +0x28.  Map: the per-member offset comments.
+    Ship * ship;                               // +0x000  Ship* owning ship: stored by ShipBehaviour ctor `**(undefined4 **)(this+0x3c)=*(this+0x6c)` (ShipBehaviour.c:123); position read at Ship+0x28/+0x30 doubles in getCurrentTransmissionQuality (ShipChatter.c:111-112)
+    undefined4 field_0x04;                     // +0x004  undefined4 zeroed in ShipBehaviour ctor (ShipBehaviour.c:38); never accessed in dumps
+    undefined4 field_0x08;                     // +0x008  undefined4 zeroed in ShipBehaviour ctor (ShipBehaviour.c:39); never accessed in dumps
+    undefined4 field_0x0c;                     // +0x00c  undefined4 zeroed in ShipBehaviour ctor (ShipBehaviour.c:40); never accessed in dumps
+    undefined1 field_0x10;                     // +0x010  byte zeroed in ShipBehaviour ctor (ShipBehaviour.c:41) and cleared before leaving station (ShipBehaviour.c:1610 `piVar4[4]=0`); never read in dumps
+    char pad_0x011[3];                         // +0x011  alignment filler before float at +0x14
+    float field_0x14;                          // +0x014  float initialised to -1.0f (DAT_bf800000) (ShipBehaviour.c:42); overwritten with a distance value in leave-station logic (ShipBehaviour.c:1618 `piVar4[5]`); not read in ShipChatter.c
+    undefined1 field_0x18;                     // +0x018  byte zeroed in ShipBehaviour ctor (ShipBehaviour.c:43) and cleared before leaving station (ShipBehaviour.c:1611 `piVar4[6]=0`); never read in dumps
+    char pad_0x019[3];                         // +0x019  alignment filler before float at +0x1c
+    float field_0x1c;                          // +0x01c  float random initial delay: sum of 6 rand()%10+1 + 0x1e (ShipBehaviour.c:44-52); never read in dumps
+    float field_0x20;                          // +0x020  float random initial range: sum of 2 rand()%12+1 + 5 (ShipBehaviour.c:53-59); never read in dumps
+    float messageTimer;                        // +0x024  float message timer: init -1.0f (DAT_bf800000) (ShipBehaviour.c:58); runLogic subtracts dt, when <=0 resets to rand()%6+5 and pops the first message (ShipChatter.c:33-37); addMessage sets it to 0 when the vector holds exactly one message (ShipChatter.c:191-192)
+    void * messagesBegin;                      // +0x028  std::vector<LiveMessage*> begin (element stride 4): runLogic reads the first message and compacts/erases it (ShipChatter.c:33,39,49-50,76-79); addMessage pushes via _Emplace_reallocate (ShipChatter.c:182-189)
+    void * messagesEnd;                        // +0x02c  std::vector end pointer for +0x28; advanced by 4 per message and compared against capacity at +0x30 (ShipChatter.c:182-191)
+    void * messagesCap;                        // +0x030  std::vector capacity pointer for +0x28; compared to end before _Emplace_reallocate (ShipChatter.c:183)
 };
+
+static_assert(sizeof(ShipChatter) == 0x34,
+              "ShipChatter layout - see the comments in this header");

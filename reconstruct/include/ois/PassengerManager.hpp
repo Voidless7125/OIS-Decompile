@@ -6,5 +6,5 @@
 
 class PassengerManager {
 public:
-    ghidra::vector * getValidPassengersForLocation(ghidra::vector * param_2, char * param_3);
+    std::vector<Passenger *> * getValidPassengersForLocation(std::string param_1);
 };

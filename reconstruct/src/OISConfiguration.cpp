@@ -8,7 +8,6 @@
 void OISConfiguration::configure()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   Resolution *pRVar1;
   NetworkServer *this_;
@@ -20,8 +19,8 @@ void OISConfiguration::configure()
   
   // [cookie] local_8 = ___security_cookie ^ (uint)&stack0xfffffffc;
   this_ = ghidra::any_singleton();
-  ghidra::str::assign((std::string *)this_,"Objects in Space",0x10);
-  DAT_0065d764 = _validResolutions;
+  ghidra::str::assign(&this_->serverName,"Objects in Space",0x10);
+  DAT_0065d764 = (Resolution *)&validResolutions;
   memset(&local_e4,0,0xdc);
   iModeNum = 0;
   local_e4.dmSize = 0xdc;
@@ -29,7 +28,7 @@ void OISConfiguration::configure()
   pRVar1 = DAT_0065d764;
   while (DAT_0065d764 = pRVar1, iVar2 != 0) {
     if (DAT_0065d768 == pRVar1) {
-      std::vector<>::_Emplace_reallocate<Resolution>(local_ec,pRVar1,(Resolution *)local_ec);
+      ghidra::lib::vector___Emplace_reallocate(local_ec,pRVar1,(Resolution *)local_ec);
     }
     else {
       *(DWORD *)pRVar1 = local_e4.dmPelsWidth;
@@ -71,22 +70,22 @@ void OISConfiguration::setOptimalResolution()
     iVar5 = 0x2d0;
   }
   currentResolution = 0;
-  uVar3 = DAT_0065d764 - _validResolutions >> 3;
+  uVar3 = DAT_0065d764 - (Resolution *)&validResolutions >> 3;
   if (uVar3 != 0) {
     do {
-      if ((*(int *)(_validResolutions + currentResolution * 8) == iVar6) &&
-         (*(int *)(_validResolutions + 4 + currentResolution * 8) == iVar5)) {
+      if ((*(int *)((Resolution *)&validResolutions + currentResolution * 8) == iVar6) &&
+         (*(int *)((Resolution *)&validResolutions + 4 + currentResolution * 8) == iVar5)) {
         pbVar1 = (std::string *)
                  strUsingArgs((char *)&local_24,"%dx%d",
-                              *(undefined4 *)(_validResolutions + currentResolution * 8),
-                              *(undefined4 *)(_validResolutions + 4 + currentResolution * 8));
-        if (pbVar1 != &currentResolutionStr) {
+                              *(undefined4 *)((Resolution *)&validResolutions + currentResolution * 8),
+                              *(undefined4 *)((Resolution *)&validResolutions + 4 + currentResolution * 8));
+        if ((undefined4 *)pbVar1 != &currentResolutionStr) {
           // [mislabelled-dtor] word::~word((word *)&currentResolutionStr);
-          _currentResolutionStr = *(std::string **)pbVar1;
+          *(std::string **)&currentResolutionStr = *(std::string **)pbVar1;
           uRam006577cc = *(undefined4 *)(pbVar1 + 4);
           uRam006577d0 = *(undefined4 *)(pbVar1 + 8);
           uRam006577d4 = *(undefined4 *)(pbVar1 + 0xc);
-          _DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
+          DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
           *(undefined4 *)(pbVar1 + 0x10) = 0;
           *(undefined4 *)(pbVar1 + 0x14) = 0xf;
           *pbVar1 = (std::string)0x0;
@@ -109,13 +108,13 @@ void OISConfiguration::setOptimalResolution()
   }
   currentResolution = 0;
   pbVar1 = (std::string *)strUsingArgs((char *)&local_24,"%dx%d",0x500,0x2d0);
-  if (pbVar1 != &currentResolutionStr) {
+  if ((undefined4 *)pbVar1 != &currentResolutionStr) {
     // [mislabelled-dtor] word::~word((word *)&currentResolutionStr);
-    _currentResolutionStr = *(std::string **)pbVar1;
+    *(std::string **)&currentResolutionStr = *(std::string **)pbVar1;
     uRam006577cc = *(undefined4 *)(pbVar1 + 4);
     uRam006577d0 = *(undefined4 *)(pbVar1 + 8);
     uRam006577d4 = *(undefined4 *)(pbVar1 + 0xc);
-    _DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
+    DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
     *(undefined4 *)(pbVar1 + 0x10) = 0;
     *(undefined4 *)(pbVar1 + 0x14) = 0xf;
     *pbVar1 = (std::string)0x0;
@@ -135,9 +134,9 @@ LAB_004b0d58:
     operator_delete(pvVar2,pnVar4);
   }
 LAB_004b0d62:
-  pbVar1 = &currentResolutionStr;
+  pbVar1 = (std::string *)&currentResolutionStr;
   if (0xf < DAT_006577dc) {
-    pbVar1 = _currentResolutionStr;
+    pbVar1 = *(std::string **)&currentResolutionStr;
   }
   debugPrint("GAME","Setting res to %s",pbVar1);
   displayFullscreen = true;
@@ -160,15 +159,15 @@ void OISConfiguration::setRes()
   // [cookie] local_c = ___security_cookie ^ (uint)local_24;
   pbVar1 = (std::string *)
            strUsingArgs((char *)local_24,"%dx%d",
-                        *(undefined4 *)(_validResolutions + currentResolution * 8),
-                        *(undefined4 *)(_validResolutions + 4 + currentResolution * 8));
-  if (pbVar1 != &currentResolutionStr) {
+                        *(undefined4 *)((Resolution *)&validResolutions + currentResolution * 8),
+                        *(undefined4 *)((Resolution *)&validResolutions + 4 + currentResolution * 8));
+  if ((undefined4 *)pbVar1 != &currentResolutionStr) {
     // [mislabelled-dtor] word::~word((word *)&currentResolutionStr);
-    _currentResolutionStr = *(undefined4 *)pbVar1;
+    *(std::string **)&currentResolutionStr = (std::string *)(*(undefined4 *)pbVar1);
     uRam006577cc = *(undefined4 *)(pbVar1 + 4);
     uRam006577d0 = *(undefined4 *)(pbVar1 + 8);
     uRam006577d4 = *(undefined4 *)(pbVar1 + 0xc);
-    _DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
+    DAT_006577d8 = *(undefined8 *)(pbVar1 + 0x10);
     *(undefined4 *)(pbVar1 + 0x10) = 0;
     *(undefined4 *)(pbVar1 + 0x14) = 0xf;
     *pbVar1 = (std::string)0x0;
@@ -409,7 +408,7 @@ LAB_004b0f2f:
   local_18 = 0xf;
   local_2c[0] = (char ***)((uint)local_2c[0] & 0xffffff00);
   ghidra::str::append((std::string *)local_2c,"Ship commands:\n\n",0x10);
-  ppuVar7 = &PTR_s__TOGGLE_005e107c;
+  ppuVar7 = (undefined **)&PTR_s__TOGGLE_005e107c;
   do {
     uStack_a8 = 0x4b12c0;
     pcVar1 = (char *)strUsingArgs((char *)local_44);
@@ -466,7 +465,7 @@ LAB_004b0f2f:
       }
       else {
         ghidra::str::ctor(abStack_b0,(std::string *)local_8c);
-        writeTextToFile();
+        writeTextToFile(nullptr, *(std::string *)(abStack_b0));
         fclose(_File);
       }
       if (0xf < local_48) {
@@ -510,10 +509,9 @@ LAB_004b0f2f:
 void OISConfiguration::load()
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffdf0c[1] = {0};  // [pseudo] address of an unnamed stack slot
-  InputConfiguration IVar1;
+  byte IVar1;
   char cVar2;
   char ****ppppcVar3;
   bool bVar4;
@@ -537,6 +535,7 @@ void OISConfiguration::load()
   undefined4 uStack_20ec;
   char *pcVar19;
   void **ppvVar20;
+  float fMusicVolume;
   char *pcVar21;
   std::string *local_207c;
   int local_2078;
@@ -558,7 +557,7 @@ void OISConfiguration::load()
   undefined4 uStack_2020;
   uint local_201c;
   uint uStack_2018;
-  InputConfiguration local_2014 [8192];
+  byte local_2014 [8192];
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -599,7 +598,7 @@ void OISConfiguration::load()
     if (0 < local_2050) {
       local_2064 = 1;
       do {
-        IVar1 = local_204c[iVar15];
+        IVar1 = *(byte *)((char *)local_204c + iVar15);
         if (IVar1 == (byte)0x0) break;
         if ((IVar1 != (byte)0xd) &&
            ((cVar2 == '\0' ||
@@ -611,14 +610,14 @@ void OISConfiguration::load()
           if (IVar1 == (byte)0xa) {
             local_2045 = '\x01';
             if (0x1fff < uVar10) goto LAB_004b2a50;
-            local_2014[uVar10] = (byte)0x0;
-            pIVar11 = local_2014;
+            *(byte *)&(local_2014[uVar10]) = 0;
+            pIVar11 = (InputConfiguration *)local_2014;
             local_201c = 0;
             uStack_2018 = 0xf;
             local_202c = (char ****)((uint)local_202c & 0xffffff00);
             do {
-              IVar1 = *pIVar11;
-              pIVar11 = pIVar11 + 1;
+              IVar1 = *(byte *)pIVar11;
+              pIVar11 = (InputConfiguration *)((char *)pIVar11 + 1);
             } while (IVar1 != (byte)0x0);
             ghidra::str::assign
                       ((std::string *)&local_202c,(char *)local_2014,
@@ -655,14 +654,14 @@ LAB_004b2a50:
       }
     }
     pbVar6 = local_206c;
-    local_2014[uVar10] = (byte)0x0;
-    pIVar11 = local_2014;
+    *(byte *)&(local_2014[uVar10]) = 0;
+    pIVar11 = (InputConfiguration *)local_2014;
     local_201c = 0;
     uStack_2018 = 0xf;
     local_202c = (char ****)((uint)local_202c & 0xffffff00);
     do {
-      IVar1 = *pIVar11;
-      pIVar11 = pIVar11 + 1;
+      IVar1 = *(byte *)pIVar11;
+      pIVar11 = (InputConfiguration *)((char *)pIVar11 + 1);
     } while (IVar1 != (byte)0x0);
     ghidra::str::assign
               ((std::string *)&local_202c,(char *)local_2014,(int)pIVar11 - (int)(local_2014 + 1)
@@ -708,18 +707,18 @@ LAB_004b17b2:
 LAB_004b1800:
       ghidra::str::ctor
                 (abStack_20f0,(std::string *)(local_2070 + local_2064 * 0x18));
-      splitStringBy();
+      splitStringBy(*(std::string *)(abStack_20f0), '=');
       iVar15 = local_2060;
       // [seh] local_8._0_1_ = 4;
       if ((local_205c - local_2060) / 0x18 == 2) {
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("name",4,(char *)ppvVar20,(uint)pcVar21);
         if (bVar4) {
           pbVar16 = (std::string *)(iVar15 + 0x18);
-          if (pbVar16 != &username) {
+          if ((undefined4 *)pbVar16 != &username) {
             if (0xf < *(uint *)(iVar15 + 0x2c)) {
               pbVar16 = *(std::string **)pbVar16;
             }
-            ghidra::str::assign(&username,(char *)pbVar16,*(uint *)(iVar15 + 0x28));
+            ghidra::str::assign((std::string *)&username,(char *)pbVar16,*(uint *)(iVar15 + 0x28));
           }
           pcVar19 = "Configuration::username = \'%s\'";
           goto LAB_004b28fa;
@@ -727,11 +726,11 @@ LAB_004b1800:
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("serverip",8,(char *)ppvVar20,(uint)pcVar21);
         if (bVar4) {
           pbVar16 = (std::string *)(iVar15 + 0x18);
-          if (pbVar16 != &serverIP) {
+          if ((undefined4 *)pbVar16 != &serverIP) {
             if (0xf < *(uint *)(iVar15 + 0x2c)) {
               pbVar16 = *(std::string **)pbVar16;
             }
-            ghidra::str::assign(&serverIP,(char *)pbVar16,*(uint *)(iVar15 + 0x28));
+            ghidra::str::assign((std::string *)&serverIP,(char *)pbVar16,*(uint *)(iVar15 + 0x28));
           }
           pcVar19 = "Configuration::serverIP = %s";
           goto LAB_004b28fa;
@@ -739,11 +738,11 @@ LAB_004b1800:
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("port",4,(char *)ppvVar20,(uint)pcVar21);
         if (bVar4) {
           pbVar16 = (std::string *)(iVar15 + 0x18);
-          if (pbVar16 != &serverPort) {
+          if ((undefined4 *)pbVar16 != &serverPort) {
             if (0xf < *(uint *)(iVar15 + 0x2c)) {
               pbVar16 = *(std::string **)pbVar16;
             }
-            ghidra::str::assign(&serverPort,(char *)pbVar16,*(uint *)(iVar15 + 0x28));
+            ghidra::str::assign((std::string *)&serverPort,(char *)pbVar16,*(uint *)(iVar15 + 0x28));
           }
           pcVar19 = "Configuration::serverPort = %s";
           goto LAB_004b28fa;
@@ -751,11 +750,11 @@ LAB_004b1800:
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("scenario",8,(char *)ppvVar20,(uint)pcVar21);
         if (bVar4) {
           pbVar16 = (std::string *)(iVar15 + 0x18);
-          if (pbVar16 != &scenario) {
+          if ((undefined4 *)pbVar16 != &scenario) {
             if (0xf < *(uint *)(iVar15 + 0x2c)) {
               pbVar16 = *(std::string **)pbVar16;
             }
-            ghidra::str::assign(&scenario,(char *)pbVar16,*(uint *)(iVar15 + 0x28));
+            ghidra::str::assign((std::string *)&scenario,(char *)pbVar16,*(uint *)(iVar15 + 0x28));
           }
           pcVar19 = "Configuration::scenario = \'%s\'";
           goto LAB_004b28fa;
@@ -769,7 +768,7 @@ LAB_004b1800:
               pNVar17 = *(NetworkServer **)pNVar17;
             }
             ghidra::str::assign
-                      ((std::string *)this_,(char *)pNVar17,*(uint *)(iVar15 + 0x28));
+                      (&this_->serverName,(char *)pNVar17,*(uint *)(iVar15 + 0x28));
           }
           ghidra::any_singleton();
           pcVar19 = "Configuration::servername = \'%s\'";
@@ -778,7 +777,7 @@ LAB_004b1800:
         bVar4 = ghidra::lib::_Traits_equal___x28_x29("difficulty",10,(char *)ppvVar20,(uint)pcVar21);
         if (bVar4) {
           ghidra::str::ctor(abStack_20f0,(std::string *)(iVar15 + 0x18));
-          difficulty = getDifficulty();
+          difficulty = getDifficulty(*(std::string *)(abStack_20f0));
           debugPrint("GAME","Configuration::difficulty = \'%s\'");
           uVar10 = currentResolution;
           goto LAB_004b2907;
@@ -795,15 +794,15 @@ LAB_004b1800:
             ghidra::lib::basic_string__operator_x3d(&currentResolutionStr,(std::string *)(iVar15 + 0x18));
             debugPrint("GAME","Configuration::displayRes = \'%s\'");
             uVar10 = 0;
-            if (DAT_0065d764 - _validResolutions >> 3 != 0) {
+            if (DAT_0065d764 - (Resolution *)&validResolutions >> 3 != 0) {
               do {
                 uStack_20ec = 0x4b1bd8;
                 strUsingArgs((char *)&local_202c);
-                pbVar16 = &currentResolutionStr;
+                pbVar16 = (std::string *)&currentResolutionStr;
                 if (0xf < DAT_006577dc) {
-                  pbVar16 = _currentResolutionStr;
+                  pbVar16 = *(std::string **)&currentResolutionStr;
                 }
-                local_2045 = ghidra::lib::_Traits_equal_t
+                local_2045 = ghidra::lib::_Traits_equal___x28_x29
                                        ((char *)pbVar16,DAT_006577d8,(char *)ppvVar20,(uint)pcVar21)
                 ;
                 if (0xf < uStack_2018) {
@@ -819,7 +818,7 @@ LAB_004b1800:
                 }
                 if (local_2045 != '\0') goto LAB_004b2907;
                 uVar10 = uVar10 + 1;
-              } while (uVar10 < (uint)(DAT_0065d764 - _validResolutions >> 3));
+              } while (uVar10 < (uint)(DAT_0065d764 - (Resolution *)&validResolutions >> 3));
             }
             currentResolution = 0;
             uStack_20ec = 0x4b1c91;
@@ -859,9 +858,9 @@ LAB_004b1800:
                 pcVar19 = *(char **)pcVar19;
               }
               musicVolume = atoi(pcVar19);
-              local_204c = (InputConfiguration *)((float)musicVolume / 100.0);
+              fMusicVolume = (float)musicVolume / 100.0;
               pSVar7 = ghidra::any_singleton();
-              (pSVar7)->setMusicVolume((float)ppvVar20);
+              (pSVar7)->setMusicVolume(fMusicVolume);
               pcVar19 = "Configuration::musicVolume = \'%d\'";
             }
             else {
@@ -879,7 +878,7 @@ LAB_004b1800:
                   pcVar19 = "Configuration::keySounds = \'%s\'";
                 }
                 else {
-                  bVar4 = ghidra::lib::_Traits_equal_t
+                  bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                     ("multiplayerverbosedebug",0x17,(char *)ppvVar20,(uint)pcVar21);
                   if (bVar4) {
                     ghidra::lib::transform___x28_x29();
@@ -894,7 +893,7 @@ LAB_004b1800:
                     pcVar19 = "Configuration::scrollWheel = \'%s\'";
                   }
                   else {
-                    bVar4 = ghidra::lib::_Traits_equal_t
+                    bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                       ("alwaysshowmenu",0xe,(char *)ppvVar20,(uint)pcVar21);
                     if (bVar4) {
                       ghidra::lib::transform___x28_x29();
@@ -903,7 +902,7 @@ LAB_004b1800:
                       pcVar19 = "Configuration::alwaysShowMenu = \'%s\'";
                     }
                     else {
-                      bVar4 = ghidra::lib::_Traits_equal_t
+                      bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                         ("alternatetextrendering",0x16,(char *)ppvVar20,
                                          (uint)pcVar21);
                       if (bVar4) {
@@ -917,7 +916,7 @@ LAB_004b1800:
                         if (bVar4) {
                           ghidra::str::ctor
                                     (abStack_20f0,(std::string *)(iVar15 + 0x18));
-                          splitStringBy();
+                          splitStringBy(*(std::string *)(abStack_20f0), ',');
                           // [seh] local_8._0_1_ = 5;
                           if (1 < (uint)((local_2078 - (int)local_207c) / 0x18)) {
                             local_204c = (InputConfiguration *)local_207c;
@@ -933,15 +932,15 @@ LAB_004b1800:
                             ppppcVar3 = local_202c;
                             // [seh] local_8._0_1_ = 5;
                             uVar10 = 0;
-                            iVar15 = *(int *)(local_204c + 0x18);
-                            if (*(int *)(local_204c + 0x1c) - iVar15 >> 2 != 0) {
+                            iVar15 = *(int *)((char *)local_204c + 0x18);
+                            if (*(int *)((char *)local_204c + 0x1c) - iVar15 >> 2 != 0) {
                               do {
                                 local_2054 = *(KeyCode **)(iVar15 + uVar10 * 4);
                                 pppppcVar8 = &local_202c;
                                 if (0xf < uStack_2018) {
                                   pppppcVar8 = (char *****)ppppcVar3;
                                 }
-                                bVar4 = ghidra::lib::_Traits_equal_t
+                                bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                                   ((char *)pppppcVar8,local_201c,(char *)ppvVar20,
                                                    (uint)pcVar21);
                                 if (bVar4) {
@@ -960,8 +959,8 @@ LAB_004b1800:
                                   goto LAB_004b23c2;
                                 }
                                 uVar10 = uVar10 + 1;
-                              } while (uVar10 < (uint)(*(int *)(local_204c + 0x1c) -
-                                                       *(int *)(local_204c + 0x18) >> 2));
+                              } while (uVar10 < (uint)(*(int *)((char *)local_204c + 0x1c) -
+                                                       *(int *)((char *)local_204c + 0x18) >> 2));
                             }
                             if (0xf < uStack_2018) {
                               pnVar14 = (nothrow_t *)(uStack_2018 + 1);
@@ -974,14 +973,14 @@ LAB_004b1800:
                               }
                               operator_delete(pppppcVar8,pnVar14);
                             }
-                            KVar18 = 0;
+                            KVar18 = (KeyCode)0;
 LAB_004b23c2:
                             local_202c = (char ****)((uint)local_202c & 0xffffff00);
                             uStack_2018 = 0xf;
                             local_201c = 0;
                             ghidra::str::ctor
                                       ((std::string *)&stack0xffffdf0c,local_207c);
-                            SVar9 = getShipCommandType();
+                            SVar9 = getShipCommandType(*(std::string *)(&stack0xffffdf0c));
                             pIVar11 = ghidra::any_singleton();
                             (pIVar11)->setOption(SVar9, KVar18);
                             uStack_20ec = 0x4b242d;
@@ -999,25 +998,25 @@ LAB_004b23c2:
                           pcVar19 = "Configuration::hardwareEnabled = \'%s\'";
                         }
                         else {
-                          bVar4 = ghidra::lib::_Traits_equal_t
+                          bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                             ("hardwarecrlf",0xc,(char *)ppvVar20,(uint)pcVar21);
                           if (bVar4) {
                             ghidra::lib::transform___x28_x29();
-                            hardwareCRLF = ghidra::lib::_Traits_equal_t
+                            hardwareCRLF = ghidra::lib::_Traits_equal___x28_x29
                                                      ("true",4,(char *)ppvVar20,(uint)pcVar21);
                             pcVar19 = "Configuration::hardwareCRLF = \'%s\'";
                           }
                           else {
-                            bVar4 = ghidra::lib::_Traits_equal_t
+                            bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                               ("ignorecom12",0xb,(char *)ppvVar20,(uint)pcVar21);
                             if (bVar4) {
                               ghidra::lib::transform___x28_x29();
-                              ignoreCom12 = ghidra::lib::_Traits_equal_t
+                              ignoreCom12 = ghidra::lib::_Traits_equal___x28_x29
                                                       ("true",4,(char *)ppvVar20,(uint)pcVar21);
                               pcVar19 = "Configuration::ignoreCom12 = \'%s\'";
                             }
                             else {
-                              bVar4 = ghidra::lib::_Traits_equal_t
+                              bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                                 ("lastverplayed",0xd,(char *)ppvVar20,(uint)pcVar21)
                               ;
                               if (bVar4) {
@@ -1026,7 +1025,7 @@ LAB_004b23c2:
                                 pcVar19 = "Configuration::lastVersionPlayed = \'%s\'";
                               }
                               else {
-                                bVar4 = ghidra::lib::_Traits_equal_t
+                                bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                                   ("nocameramotion",0xe,(char *)ppvVar20,
                                                    (uint)pcVar21);
                                 if (bVar4) {
@@ -1037,22 +1036,22 @@ LAB_004b23c2:
                                   pcVar19 = "Configuration::noCameraMotion = \'%s\'";
                                 }
                                 else {
-                                  bVar4 = ghidra::lib::_Traits_equal_t
+                                  bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                                     ("tooltips",8,(char *)ppvVar20,(uint)pcVar21);
                                   if (bVar4) {
                                     ghidra::lib::transform___x28_x29();
-                                    tooltips = ghidra::lib::_Traits_equal_t
+                                    tooltips = ghidra::lib::_Traits_equal___x28_x29
                                                          ("true",4,(char *)ppvVar20,(uint)pcVar21);
                                     pcVar19 = "Configuration::tooltips = \'%s\'";
                                   }
                                   else {
-                                    bVar4 = ghidra::lib::_Traits_equal_t
+                                    bVar4 = ghidra::lib::_Traits_equal___x28_x29
                                                       ("skipintro",9,(char *)ppvVar20,(uint)pcVar21)
                                     ;
                                     uVar10 = currentResolution;
                                     if (!bVar4) goto LAB_004b2907;
                                     ghidra::lib::transform___x28_x29();
-                                    skipIntro = ghidra::lib::_Traits_equal_t
+                                    skipIntro = ghidra::lib::_Traits_equal___x28_x29
                                                           ("true",4,(char *)ppvVar20,(uint)pcVar21);
                                     pcVar19 = "Configuration::skipIntro = \'%s\'";
                                   }
@@ -1088,15 +1087,15 @@ LAB_004b2936:
     configure();
   }
   originalFullscreen = displayFullscreen;
-  pbVar16 = &currentResolutionStr;
+  pbVar16 = (std::string *)&currentResolutionStr;
   if (0xf < DAT_006577dc) {
-    pbVar16 = _currentResolutionStr;
+    pbVar16 = *(std::string **)&currentResolutionStr;
   }
   ghidra::str::assign(&originalResolution,(char *)pbVar16,DAT_006577d8);
   if (originalFullscreen == displayFullscreen) {
-    pbVar16 = &currentResolutionStr;
+    pbVar16 = (std::string *)&currentResolutionStr;
     if (0xf < DAT_006577dc) {
-      pbVar16 = _currentResolutionStr;
+      pbVar16 = *(std::string **)&currentResolutionStr;
     }
     bVar4 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar16,DAT_006577d8,(char *)ppvVar20,(uint)pcVar21);
     displayChanged = false;
@@ -1171,7 +1170,7 @@ void OISConfiguration::save()
   local_14 = pcVar7;
   bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
   if (bVar6) {
-    ghidra::str::assign(&scenario,"coop_pirate_hunt",0x10);
+    ghidra::str::assign((std::string *)&scenario,"coop_pirate_hunt",0x10);
   }
   ghidra::any_singleton();
   bVar6 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar7,unaff_EDI);
@@ -1200,7 +1199,7 @@ void OISConfiguration::save()
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"resolution",10);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
@@ -1208,7 +1207,7 @@ void OISConfiguration::save()
     // [seh] local_8._0_1_ = 2;
     uStack_98 = 0x4b2c1e;
     strUsingArgs((char *)local_84);
-    writeTextToFile();
+    writeTextToFile(nullptr, *(std::string *)(local_84));
     // [seh] local_8._0_1_ = 0;
     if (0xf < local_18) {
       pnVar17 = (nothrow_t *)(local_18 + 1);
@@ -1230,31 +1229,31 @@ LAB_004b2c55:
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"lastverplayed",0xd);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     ghidra::str::ctor(local_84,(std::string *)&username);
     // [seh] local_8._0_1_ = 4;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"name",4);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     ghidra::str::ctor(local_84,(std::string *)&serverIP);
     // [seh] local_8._0_1_ = 5;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"serverip",8);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     ghidra::str::ctor(local_84,(std::string *)&serverPort);
     // [seh] local_8._0_1_ = 6;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"port",4);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     ghidra::str::ctor(local_84,(std::string *)&scenario);
     // [seh] local_8._0_1_ = 7;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"scenario",8);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     pcVar2 = *(char **)(&UNK_005dfd68 + difficulty * 4);
     local_84[0] = (std::string)0x0;
     pcVar14 = pcVar2;
@@ -1267,20 +1266,20 @@ LAB_004b2c55:
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"difficulty",10);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     pNVar8 = ghidra::any_singleton();
     ghidra::str::ctor(local_84,(std::string *)pNVar8);
     // [seh] local_8._0_1_ = 9;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"servername",10);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     strUsingArgs((char *)local_84);
     // [seh] local_8._0_1_ = 10;
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"soundvolume",0xb);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     pSVar10 = ghidra::any_singleton();
     (pSVar10)->resetSoundVolume();
     strUsingArgs((char *)local_84);
@@ -1288,60 +1287,60 @@ LAB_004b2c55:
     local_9c[0] = (std::string)0x0;
     ghidra::str::assign(local_9c,"musicvolume",0xb);
     // [seh] local_8._0_1_ = 0;
-    writeString();
+    writeString(nullptr, *(std::string *)(local_84), *(std::string *)(local_9c));
     pSVar10 = ghidra::any_singleton();
-    FMOD::ChannelControl::isPlaying(*(bool **)(pSVar10 + 100));
-    FMOD::ChannelControl::setVolume(*(float *)(pSVar10 + 100));
+    FMOD::ChannelControl::isPlaying(*(bool **)((char *)pSVar10 + 100));
+    FMOD::ChannelControl::setVolume(*(float *)((char *)pSVar10 + 100));
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"keysounds",9);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"scrollwheel",0xb);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"alwaysshowmenu",0xe);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"sendanalytics",0xd);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"hardware",8);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"hardwarecrlf",0xc);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"ignorecom12",0xb);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"nocameramotion",0xe);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"tooltips",8);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"skipintro",9);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"multiplayerverbosedebug",0x17);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"alternatetextrendering",0x16);
-    writeBoolean();
+    writeBoolean(nullptr, *(std::string *)(local_84), false, false);
     if (ghidra::Singleton<void>::instance == (InputConfiguration *)0x0) {
-      pIVar11 = operator_new(0x24);
+      pIVar11 = (InputConfiguration *)operator_new(0x24);
       // [seh] local_8._0_1_ = 0xc;
       ghidra::Singleton<void>::instance = (InputConfiguration *)new ((void *)(pIVar11)) InputConfiguration();
       // [seh] local_8._0_1_ = 0;
     }
-    piVar3 = *(int **)(ghidra::Singleton<void>::instance + 0x10);
-    pIVar11 = ghidra::Singleton<void>::instance;
-    for (piVar18 = *(int **)(ghidra::Singleton<void>::instance + 0xc); piVar18 != piVar3; piVar18 = piVar18 + 1)
+    piVar3 = *(int **)((char *)ghidra::Singleton<void>::instance + 0x10);
+    pIVar11 = (InputConfiguration *)ghidra::Singleton<void>::instance;
+    for (piVar18 = *(int **)((char *)ghidra::Singleton<void>::instance + 0xc); piVar18 != piVar3; piVar18 = piVar18 + 1)
     {
       iVar4 = *piVar18;
       if ((*(char *)(iVar4 + 0x18) != '\0') || (*(int *)(iVar4 + 0x1c) != *(int *)(iVar4 + 0x20))) {
         if (pIVar11 == (InputConfiguration *)0x0) {
-          pIVar11 = operator_new(0x24);
+          pIVar11 = (InputConfiguration *)operator_new(0x24);
           // [seh] local_8._0_1_ = 0xd;
           pIVar11 = (InputConfiguration *)new ((void *)(pIVar11)) InputConfiguration();
           // [seh] local_8._0_1_ = 0;
@@ -1350,16 +1349,16 @@ LAB_004b2c55:
         iVar4 = *(int *)(iVar4 + 0x1c);
         if (iVar4 == 0) {
           local_18 = 0xf;
-          local_2c[0] = (void *)((uint)local_2c[0]._1_3_ << 8);
+          local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
           local_1c = iVar4;
           ghidra::str::assign((std::string *)local_2c,"",0);
         }
         else {
           uVar12 = 0;
-          uVar15 = *(int *)(pIVar11 + 0x1c) - *(int *)(pIVar11 + 0x18) >> 2;
+          uVar15 = *(int *)((char *)pIVar11 + 0x1c) - *(int *)((char *)pIVar11 + 0x18) >> 2;
           if (uVar15 != 0) {
             do {
-              piVar5 = *(int **)(*(int *)(pIVar11 + 0x18) + uVar12 * 4);
+              piVar5 = *(int **)(*(int *)((char *)pIVar11 + 0x18) + uVar12 * 4);
               if (*piVar5 == iVar4) {
                 ghidra::str::ctor
                           ((std::string *)local_2c,(std::string *)(piVar5 + 7));
@@ -1370,16 +1369,16 @@ LAB_004b2c55:
           }
           local_1c = 0;
           local_18 = 0xf;
-          local_2c[0] = (void *)((uint)local_2c[0]._1_3_ << 8);
+          local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
           ghidra::str::assign((std::string *)local_2c,"ERROR",5);
         }
 LAB_004b3284:
         // [seh] local_8._0_1_ = 0xe;
         uStack_98 = 0x4b32ae;
         strUsingArgs((char *)local_84);
-        writeTextToFile();
+        writeTextToFile(nullptr, *(std::string *)(local_84));
         // [seh] local_8._0_1_ = 0;
-        pIVar11 = ghidra::Singleton<void>::instance;
+        pIVar11 = (InputConfiguration *)ghidra::Singleton<void>::instance;
         if (0xf < local_18) {
           pnVar17 = (nothrow_t *)(local_18 + 1);
           pvVar16 = local_2c[0];
@@ -1389,7 +1388,7 @@ LAB_004b3284:
             if (0x1f < (uint)((int)local_2c[0] + (-4 - (int)pvVar16))) goto LAB_004b2c55;
           }
           operator_delete(pvVar16,pnVar17);
-          pIVar11 = ghidra::Singleton<void>::instance;
+          pIVar11 = (InputConfiguration *)ghidra::Singleton<void>::instance;
         }
       }
     }
@@ -1397,9 +1396,9 @@ LAB_004b3284:
     uStack_7c = 0x4b3330;
     debugPrint("GAME","Wrote config file data to %s");
     if (originalFullscreen == displayFullscreen) {
-      pbVar13 = &currentResolutionStr;
+      pbVar13 = (std::string *)&currentResolutionStr;
       if (0xf < DAT_006577dc) {
-        pbVar13 = _currentResolutionStr;
+        pbVar13 = *(std::string **)&currentResolutionStr;
       }
       bVar6 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar13,DAT_006577d8,pcVar7,unaff_EDI);
       displayChanged = false;
@@ -1425,3 +1424,5 @@ LAB_004b338d:
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
   return;
 }
+
+

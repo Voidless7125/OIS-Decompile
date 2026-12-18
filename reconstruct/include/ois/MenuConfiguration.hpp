@@ -13,3 +13,29 @@ public:
     static void updateWithSinglePlayerScenarioCategories(Menu * param_1);
     static bool scenarioIsSelected(void * param_1);
 };
+
+// ---------------------------------------------------------------------------
+// Layout: MenuConfiguration has NO instance data members.
+//
+// Decompile C/ois.exe/game/MenuConfiguration.c (1,306 lines) defines 6 static
+// `__cdecl` functions (configureMenus :6, saveSlotIsSelected :967,
+// updateWithSaveSlots :979, updateWithMultiplayerOptions :1082,
+// updateWithSinglePlayerScenarioCategories :1186, scenarioIsSelected :1292)
+// that build the menu tree.  No `MenuConfiguration *this` receiver, no
+// constructor, no destructor, no vtable, no operator_new of the class and no
+// `(MenuConfiguration *)` cast in the dump; no MenuConfiguration data symbol in
+// ois.exe/globals.c.  The operator_new calls allocate Menus (0x378 :65/:355/
+// :448), MenuItems (0x68 :124/:1015/...) and the MenuManager singleton (0x10
+// :337/:430).  Static storage is not part of the instance layout, so
+// sizeof(MenuConfiguration) == 1.
+//
+// Every raw offset in MenuConfiguration.cpp belongs to other classes whose
+// layouts are not recovered yet, so none are rewritten:
+//   * Menu (sizeof 0x378, `Menu::removeAllItems(param_1)`): +0x310/
+//     +0x314/+0x318 string vector, +0x31c/+0x320/+0x324 item vector,
+//     +0x328/+0x350 std::function callbacks, +0x280 string;
+//   * MenuItem (sizeof 0x68): +0x4c string, +0x64 flag;
+//   * MenuManager singleton (sizeof 0x10): +0x04/+0x08/+0x0c vector;
+//   * g_gameLogic +0x74, g_gameData +0x60/+0xb4/+0xc4/+100 (game globals).
+static_assert(sizeof(MenuConfiguration) == 1,
+              "MenuConfiguration is stateless - see the comments in this header");

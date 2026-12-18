@@ -22,10 +22,10 @@ InputOption::InputOption(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   ghidra::str::ctor((std::string *)this,(std::string *)&param_2);
-  *(undefined4 *)((char *)this + 0x1c) = in_stack_00000020;
-  *(undefined4 *)((char *)this + 0x20) = in_stack_00000020;
-  ((char *)this)[0x18] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x24) = in_stack_0000001c;
+  (*(undefined4 *)&this->keyCode) = in_stack_00000020;
+  this->field_0x20 = in_stack_00000020;
+  this->isManual = (byte)0x0;
+  (*(undefined4 *)&this->command) = in_stack_0000001c;
   if (0xf < in_stack_00000018) {
     pnVar2 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar1 = param_2;

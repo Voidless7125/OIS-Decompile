@@ -30,11 +30,11 @@ void UI_SystemBar::render()
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))(local_14);
   pbVar2 = (std::string *)
-           strUsingArgs((char *)local_2c,"%c_MenuBar.png",(int)(char)g_gameData[0xd4]);
+           strUsingArgs((char *)local_2c,"%c_MenuBar.png",(int)(char)((byte *)g_gameData)[0xd4]);
   // [seh] local_8 = 0;
-  pSVar3 = cocos2d::ui::Scale9Sprite::create(pbVar2);
+  pSVar3 = cocos2d::ui::Scale9Sprite::create(*pbVar2);
   // [seh] local_8 = 0xffffffff;
-  *(Scale9Sprite **)((char *)this + 0x42c) = pSVar3;
+  this->menuBarSprite = pSVar3;
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     pvVar5 = local_2c[0];
@@ -48,10 +48,10 @@ void UI_SystemBar::render()
     }
     operator_delete(pvVar5,pnVar6);
   }
-  iVar1 = **(int **)((char *)this + 0x42c);
-  uVar4 = cocos2d::Size::Size(local_34,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4));
+  iVar1 = *(*(int **)&this->menuBarSprite);
+  uVar4 = (undefined4)(new (local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4)));
   (**(code **)(iVar1 + 0xac))(uVar4);
-  (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x42c));
+  (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->menuBarSprite));
   **(undefined1 **)((char *)this + 0x288) = 1;
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);

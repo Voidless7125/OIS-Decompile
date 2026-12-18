@@ -35,17 +35,17 @@ Stats::Stats()
   // [seh] ExceptionList = &local_10;
   ((char *)this)[4] = (byte)0x0;
   *(undefined4 *)((char *)this + 8) = 0;
-  *(undefined ***)this = CCallback<>::vftable;
+  // [vtable] *(undefined ***)this = CCallback<>::vftable;  // [workaround] CCallback<> template vtable has no reconstruction placeholder (lowered name lost template args); see ghidra_lib_stubs.hpp _Func_impl_no_alloc stub
   *(Stats **)((char *)this + 0xc) = this;
-  *(code **)((char *)this + 0x10) = onUserStatsReceived;
+  *(code **)((char *)this + 0x10) = ghidra::member_code(&Stats::onUserStatsReceived);
   SteamAPI_RegisterCallback(this,0x44d,local_14);
   // [seh] local_8 = 0;
   ((char *)this)[0x18] = (byte)0x0;
   *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined ***)((char *)this + 0x14) = CCallback<>::vftable;
+  // [vtable] *(undefined ***)((char *)this + 0x14) = CCallback<>::vftable;  // [workaround] CCallback<> vtable placeholder
   *(Stats **)((char *)this + 0x20) = this;
-  *(code **)((char *)this + 0x24) = onUserStatsStored;
-  SteamAPI_RegisterCallback(this + 0x14,0x44e);
+  *(code **)((char *)this + 0x24) = ghidra::member_code(&Stats::onUserStatsStored);
+  SteamAPI_RegisterCallback((char *)this + 0x14,0x44e);
   // [seh] local_8._0_1_ = 1;
   *(undefined4 *)((char *)this + 0x28) = 0;
   *(undefined4 *)((char *)this + 0x2c) = 0;
@@ -62,9 +62,8 @@ Stats::Stats()
   p_Var2 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_02);
   *(ghidra::lib::_Tree_node_t **)this_00 = p_Var2;
   // [seh] local_8._0_1_ = 3;
-  iVar3 = SteamInternal_ContextInit
-                    (&`class_CSteamAPIContext&___cdecl_SteamInternal_ModuleContext(void)'::__l2::
-                      s_CallbackCounterAndContext);
+  iVar3 = (int)SteamInternal_ContextInit
+                    (&s_CallbackCounterAndContext);  // [low] Ghidra emitted the namespace-qualified local name (`class_CSteamAPIContext&...'::__l2::s_CallbackCounterAndContext); global is declared ois_globals.hpp:1678. (int) cast: SteamInternal_ContextInit returns void* (free_functions.hpp:291), Ghidra holds it in an int
   uVar4 = (**(code **)(**(int **)(iVar3 + 0xc) + 0x24))();
   *(undefined4 *)((char *)this + 0x48) = uVar4;
   *(undefined4 *)((char *)this + 0x4c) = 0;
@@ -121,9 +120,10 @@ Stats::Stats()
 
 
 // Ghidra: void __thiscall Stats::setBinaryStat(Stats *this,void *param_2)
-void Stats::setBinaryStat(void * param_2)
+void Stats::setBinaryStat(std::string hg_pdb_p0)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   int *piVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -194,9 +194,11 @@ void Stats::setStat(void * param_2)
 
 
 // Ghidra: void __thiscall Stats::addStat(Stats *this,int param_2,void *param_3)
-void Stats::addStat(int param_2, void * param_3)
+void Stats::addStat(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
+  int param_2 = hg_pdb_p1;
+  void * & param_3 = *(void * *)&hg_pdb_p0;
   int *piVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -298,9 +300,9 @@ bool Stats::storeStats()
   // [seh] ExceptionList = &local_10;
   debugPrint("DETAIL","Storing Steam Stats",local_14);
   this_00 = (ghidra::lib::map_t *)((char *)this + 0x50);
-  ppuVar11 = &PTR_s_torps_fired_005e18c8;
+  ppuVar11 = (undefined **)&PTR_s_torps_fired_005e18c8;
   do {
-    pcVar2 = *ppuVar11;
+    pcVar2 = (char *)*ppuVar11;  // [C9] PTR_s_* global is undefined* (ois_globals.hpp:1682)
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
@@ -311,9 +313,8 @@ bool Stats::storeStats()
     } while (cVar1 != '\0');
     ghidra::str::assign((std::string *)local_2c,pcVar2,(int)pcVar7 - (int)(pcVar2 + 1));
     // [seh] local_8 = 0;
-    iVar4 = SteamInternal_ContextInit
-                      (&`class_CSteamAPIContext&___cdecl_SteamInternal_ModuleContext(void)'::__l2::
-                        s_CallbackCounterAndContext);
+    iVar4 = (int)SteamInternal_ContextInit
+                      (&s_CallbackCounterAndContext);
     iVar4 = **(int **)(iVar4 + 0x14);
     piVar5 = ghidra::lib::map__operator_x5b_x5d(this_00,(std::string *)local_2c);
     (**(code **)(iVar4 + 0x10))(*ppuVar11,*piVar5);
@@ -328,7 +329,7 @@ bool Stats::storeStats()
       }
       operator_delete(ppppuVar6,pnVar9);
     }
-    pcVar2 = *ppuVar11;
+    pcVar2 = (char *)*ppuVar11;  // [C9] PTR_s_* global is undefined* (ois_globals.hpp:1682)
     local_4c = 0;
     local_48 = 0xf;
     local_5c[0] = (void *)((uint)local_5c[0] & 0xffffff00);
@@ -359,15 +360,14 @@ bool Stats::storeStats()
   } while ((int)ppuVar11 < 0x5e196c);
   local_64 = 0;
   pGVar10 = g_gameData;
-  if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x40) - *(int *)((char *)g_gameData + 0x3c) >> 2 != 0) {
     do {
-      iVar4 = **(int **)(*(int *)(pGVar10 + 0x3c) + local_64 * 4);
+      iVar4 = **(int **)(*(int *)((char *)pGVar10 + 0x3c) + local_64 * 4);
       if (iVar4 < 1000) {
         strUsingArgs((char *)local_2c,"visited_sector_%d",iVar4);
         // [seh] local_8 = 2;
-        iVar4 = SteamInternal_ContextInit
-                          (&`class_CSteamAPIContext&___cdecl_SteamInternal_ModuleContext(void)'::
-                            __l2::s_CallbackCounterAndContext);
+        iVar4 = (int)SteamInternal_ContextInit
+                          (&s_CallbackCounterAndContext);
         ppppuVar6 = local_2c;
         if (0xf < local_18) {
           ppppuVar6 = (undefined4 ****)local_2c[0];
@@ -403,15 +403,15 @@ LAB_0051fc28:
         pGVar10 = g_gameData;
       }
       local_64 = local_64 + 1;
-    } while (local_64 < (uint)(*(int *)(pGVar10 + 0x40) - *(int *)(pGVar10 + 0x3c) >> 2));
+    } while (local_64 < (uint)(*(int *)((char *)pGVar10 + 0x40) - *(int *)((char *)pGVar10 + 0x3c) >> 2));
   }
   local_68 = 0;
-  if (*(int *)(pGVar10 + 0x40) - *(int *)(pGVar10 + 0x3c) >> 2 != 0) {
+  if (*(int *)((char *)pGVar10 + 0x40) - *(int *)((char *)pGVar10 + 0x3c) >> 2 != 0) {
     do {
-      piVar5 = *(int **)(*(int *)(pGVar10 + 0x3c) + local_68 * 4);
+      piVar5 = *(int **)(*(int *)((char *)pGVar10 + 0x3c) + local_68 * 4);
       if ((*piVar5 < 1000) && (local_64 = 0, piVar5[0x34] - piVar5[0x33] >> 2 != 0)) {
         do {
-          iVar4 = *(int *)(*(int *)(*(int *)(*(int *)(pGVar10 + 0x3c) + local_68 * 4) + 0xcc) +
+          iVar4 = *(int *)(*(int *)(*(int *)(*(int *)((char *)pGVar10 + 0x3c) + local_68 * 4) + 0xcc) +
                           local_64 * 4);
           bVar12 = false;
           if (*(int *)(iVar4 + 0x254) != 0) {
@@ -424,9 +424,8 @@ LAB_0051fc28:
             }
             strUsingArgs((char *)local_44,"visited_station_%s",piVar5);
             // [seh] local_8 = 3;
-            iVar4 = SteamInternal_ContextInit
-                              (&`class_CSteamAPIContext&___cdecl_SteamInternal_ModuleContext(void)'
-                                ::__l2::s_CallbackCounterAndContext);
+            iVar4 = (int)SteamInternal_ContextInit
+                              (&s_CallbackCounterAndContext);
             ppppuVar6 = local_44;
             if (0xf < local_30) {
               ppppuVar6 = (undefined4 ****)local_44[0];
@@ -457,15 +456,14 @@ LAB_0051fc28:
             pGVar10 = g_gameData;
           }
           local_64 = local_64 + 1;
-          iVar4 = *(int *)(*(int *)(pGVar10 + 0x3c) + local_68 * 4);
+          iVar4 = *(int *)(*(int *)((char *)pGVar10 + 0x3c) + local_68 * 4);
         } while (local_64 < (uint)(*(int *)(iVar4 + 0xd0) - *(int *)(iVar4 + 0xcc) >> 2));
       }
       local_68 = local_68 + 1;
-    } while (local_68 < (uint)(*(int *)(pGVar10 + 0x40) - *(int *)(pGVar10 + 0x3c) >> 2));
+    } while (local_68 < (uint)(*(int *)((char *)pGVar10 + 0x40) - *(int *)((char *)pGVar10 + 0x3c) >> 2));
   }
-  iVar4 = SteamInternal_ContextInit
-                    (&`class_CSteamAPIContext&___cdecl_SteamInternal_ModuleContext(void)'::__l2::
-                      s_CallbackCounterAndContext);
+  iVar4 = (int)SteamInternal_ContextInit
+                    (&s_CallbackCounterAndContext);
   (**(code **)(**(int **)(iVar4 + 0x14) + 0x28))();
   // [seh] ExceptionList = local_10;
   // [cookie] uVar3 = __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -531,8 +529,8 @@ void Stats::onUserStatsReceived(UserStatsReceived_t * param_1)
   if ((*(int *)((char *)this + 0x48) == *(int *)param_1) && (*(int *)((char *)this + 0x4c) == *(int *)(param_1 + 4))
      ) {
     if (*(int *)(param_1 + 8) == 1) {
-      ppuVar11 = &PTR_s_torps_fired_005e18c8;
-      pcVar10 = SteamInternal_ContextInit_exref;
+      ppuVar11 = (undefined **)&PTR_s_torps_fired_005e18c8;
+      pcVar10 = (code *)PTR_SteamInternal_ContextInit_005cf97c;
       do {
         iVar4 = (*pcVar10)();
         (**(code **)(**(int **)(iVar4 + 0x14) + 8))();
@@ -540,7 +538,7 @@ void Stats::onUserStatsReceived(UserStatsReceived_t * param_1)
         uStack_94 = 0x51fd12;
         cVar3 = (**(code **)(**(int **)(iVar4 + 0x14) + 8))();
         if (cVar3 != '\0') {
-          pcVar1 = *ppuVar11;
+          pcVar1 = (char *)*ppuVar11;  // [C9] PTR_s_* table element is undefined* (ois_globals.hpp:1682)
           abStack_9c[0] = (std::string)0x0;
           pcVar7 = pcVar1;
           do {
@@ -551,17 +549,17 @@ void Stats::onUserStatsReceived(UserStatsReceived_t * param_1)
           setStat(local_4c);
           uStack_94 = 0x51fd64;
           debugPrint("DETAIL","Set stat for id %s to: %d");
-          pcVar10 = SteamInternal_ContextInit_exref;
+          pcVar10 = (code *)PTR_SteamInternal_ContextInit_005cf97c;
         }
         this_00 = local_58;
         ppuVar11 = ppuVar11 + 1;
       } while ((int)ppuVar11 < 0x5e196c);
       uVar12 = 0;
-      if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
+      if (*(int *)((char *)g_gameData + 0x40) - *(int *)((char *)g_gameData + 0x3c) >> 2 != 0) {
         do {
           strUsingArgs((char *)local_30);
           // [seh] local_8 = 1;
-          iVar4 = SteamInternal_ContextInit();
+          iVar4 = (int)(SteamInternal_ContextInit());
           cVar3 = (**(code **)(**(int **)(iVar4 + 0x14) + 8))();
           if (cVar3 != '\0') {
             ghidra::str::ctor
@@ -603,18 +601,18 @@ LAB_00520088:
           local_20 = 0;
           local_1c = 0xf;
           local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
-        } while (uVar12 < (uint)(*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2));
+        } while (uVar12 < (uint)(*(int *)((char *)g_gameData + 0x40) - *(int *)((char *)g_gameData + 0x3c) >> 2));
       }
       uVar12 = 0;
       pGVar9 = g_gameData;
-      if (*(int *)(g_gameData + 0x40) - *(int *)(g_gameData + 0x3c) >> 2 != 0) {
+      if (*(int *)((char *)g_gameData + 0x40) - *(int *)((char *)g_gameData + 0x3c) >> 2 != 0) {
         do {
           uVar13 = 0;
-          iVar4 = *(int *)(*(int *)(pGVar9 + 0x3c) + uVar12 * 4);
+          iVar4 = *(int *)(*(int *)((char *)pGVar9 + 0x3c) + uVar12 * 4);
           if (*(int *)(iVar4 + 0xd0) - *(int *)(iVar4 + 0xcc) >> 2 != 0) {
             do {
               bVar14 = false;
-              iVar4 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pGVar9 + 0x3c) + uVar12 * 4) +
+              iVar4 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)((char *)pGVar9 + 0x3c) + uVar12 * 4) +
                                                 0xcc) + uVar13 * 4) + 0x254);
               if (iVar4 != 0) {
                 bVar14 = *(int *)(iVar4 + 0x158) == 1;
@@ -622,7 +620,7 @@ LAB_00520088:
               if (bVar14) {
                 strUsingArgs((char *)local_48);
                 // [seh] local_8 = 3;
-                iVar4 = SteamInternal_ContextInit();
+                iVar4 = (int)(SteamInternal_ContextInit());
                 cVar3 = (**(code **)(**(int **)(iVar4 + 0x14) + 8))();
                 if (cVar3 != '\0') {
                   ghidra::str::ctor
@@ -665,11 +663,11 @@ LAB_00520088:
                 pGVar9 = g_gameData;
               }
               uVar13 = uVar13 + 1;
-              iVar4 = *(int *)(*(int *)(pGVar9 + 0x3c) + uVar12 * 4);
+              iVar4 = *(int *)(*(int *)((char *)pGVar9 + 0x3c) + uVar12 * 4);
             } while (uVar13 < (uint)(*(int *)(iVar4 + 0xd0) - *(int *)(iVar4 + 0xcc) >> 2));
           }
           uVar12 = uVar12 + 1;
-        } while (uVar12 < (uint)(*(int *)(pGVar9 + 0x40) - *(int *)(pGVar9 + 0x3c) >> 2));
+        } while (uVar12 < (uint)(*(int *)((char *)pGVar9 + 0x40) - *(int *)((char *)pGVar9 + 0x3c) >> 2));
       }
     }
     else {
@@ -693,9 +691,10 @@ void Stats::onUserStatsStored(UserStatsStored_t * param_1)
 
 
 // Ghidra: bool __thiscall Stats::hasCustomStat(Stats *this,void *param_2)
-bool Stats::hasCustomStat(void * param_2)
+bool Stats::hasCustomStat(std::string hg_pdb_p0)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   uint uVar1;
   void *pvVar2;
   nothrow_t *pnVar3;
@@ -720,9 +719,10 @@ bool Stats::hasCustomStat(void * param_2)
 
 
 // Ghidra: float __thiscall Stats::getCustomStat(Stats *this,void *param_2)
-float Stats::getCustomStat(void * param_2)
+float Stats::getCustomStat(std::string hg_pdb_p0)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   void *pvVar1;
   nothrow_t *pnVar2;
   float10 extraout_ST0;
@@ -759,9 +759,10 @@ float Stats::getCustomStat(void * param_2)
 
 
 // Ghidra: void __thiscall Stats::setCustomStat(Stats *this,void *param_2)
-void Stats::setCustomStat(void * param_2)
+void Stats::setCustomStat(std::string hg_pdb_p0, float hg_pdb_p1)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   float *pfVar1;
   void *pvVar2;
   nothrow_t *pnVar3;

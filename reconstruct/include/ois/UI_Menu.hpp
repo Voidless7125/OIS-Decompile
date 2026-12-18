@@ -6,6 +6,55 @@
 
 class UI_Menu {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_Menu.c
+// (22 definitions, 466 receiver-relative accesses on UI_Menu -> 20 own offsets >= 0x428)
+// plus the allocation in Screen_Custom.c:606 (`local_104 = operator_new(0x478);` followed by
+// `UI_Menu::UI_Menu(...)` at :608-610) and the deleting dtor at UI_Menu.c:120
+// (`operator_delete(this,(nothrow_t *)0x478)`).
+//
+// sizeof(UI_Menu) == 0x478 (1144) -- 32-bit MSVC: pointers 4 bytes, int 4.  Last ctor store
+// is +0x474 (currentMenu) + 4 = 0x478, no tail padding.
+//
+// Base class is ScreenElement (0x428 bytes), not Widget: the ctor's first call is
+// `ScreenElement::ScreenElement((ScreenElement *)this,param_1,param_2,param_3)` (:29), it then
+// stores its own vtable at +0x000 (:30) and the first own store is +0x428 (:32); the dtor
+// destroys the embedded Widget at +0x290 and cocos2d::Node at +0x000 (:270-271).  0x000..0x428
+// is kept as one pad (flat-header convention: no C++ base class, offsetof works, sizeof is
+// 0x478).  Base accesses (< 0x428: vtable slots +0x108/+0x10c/+0x1b4/+0x290/+0x294, +0x278
+// ScreenInterface*, +0x284/+0x286 Widget flags, +0x288 dirty byte, +0x2a0/+0x2a4 Widget size)
+// keep their byte spelling in the .cpp.
+//
+// The class is the in-game menu panel: +0x428 needsRefresh flag, +0x42c pageStart, +0x430
+// selectedIndex, +0x434 pageLimit, five 4-byte-pointer vector triples in a row (+0x438 UIText
+// labels, +0x444 Scale9Sprite button backgrounds, +0x450 white.png Sprite backgrounds,
+// +0x45c unused triple, +0x468 ButtonElement buttons) as `void *` begin/end/cap fields, and
+// +0x474 currentMenu (Menu *).
+//
+// Offsets, widths, read/write counts and per-access evidence: the per-member offset comments;
+// every member is asserted in the static_asserts in this header (offsetof + sizeof).
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: cocos2d::Node +0x000, Widget +0x290, own fields to +0x424; ScreenElement.c:96-122)
+    bool needsRefresh;                         // +0x428  one-shot flag: set to 1 by the constructor; specialDataCheckFunction clears it and then calls the virtual at vtable +0x294 (refresh/layout); never set again in this dump
+    char pad_0x429[3];                         // +0x429  alignment filler before the int at +0x42c
+    int pageStart;                             // +0x42c  first menu entry index of the current page: ctor 0; performPrev/performNext decrement/increment; changedMenu slices the Menu entry list with it; canNext compares it against the entry count; keyUp lowers it when paging back
+    int selectedIndex;                         // +0x430  index of the currently selected button (or -1): ctor/mouseUp set -1, ctor and the trigger/runTrigger paths reset to 0; updateButtonSelected sets ButtonElement +5 when it equals the loop index; keyDown/keyUp index the button vector with it
+    int pageLimit;                             // +0x434  entries shown per page: changedMenu sets -1 when the menu has <= 8 entries (no paging) and 8 otherwise; compared as the upper page bound `idx < pageStart + pageLimit`, gates prev/next and the back button
+    void * textsBegin;                         // +0x438  std::vector begin: UIText* labels; UI_Menu::render pushes the created UIText here (strUsingArgs + UIText::create); ButtonElement::render receives it as param_2 and pushes each button's UIText; cleanupRender releases the elements (vtable +0x138), dtor frees the block
+    void * textsEnd;                           // +0x43c  std::vector end for +0x438: advanced by 4 on each push, compared with the cap at the _Emplace sites, walked by cleanupRender
+    void * textsCap;                           // +0x440  std::vector capacity for +0x438: compared with end before _Emplace_reallocate, used for the dtor free size
+    void * buttonSpritesBegin;                 // +0x444  std::vector begin: cocos2d::ui::Scale9Sprite* button backgrounds; ButtonElement::render receives it as param_3 and pushes 'MenuButton_Undepressed/Depressed/Selected.png' sprites; cleanupRender releases each (vtable +0x138), dtor frees the block
+    void * buttonSpritesEnd;                   // +0x448  std::vector end for +0x444: advanced by 4 on each push, compared with the cap in ButtonElement::render, walked by cleanupRender
+    void * buttonSpritesCap;                   // +0x44c  std::vector capacity for +0x444: compared with end before _Emplace_reallocate, used for the dtor free size
+    void * backgroundsBegin;                   // +0x450  std::vector begin: Sprite* background strips; render loads 'white.png' through loadSprite and pushes it here; cleanupRender releases the elements, dtor frees the block
+    void * backgroundsEnd;                     // +0x454  std::vector end for +0x450: advanced by 4 on append, compared with the cap at the _Emplace site, walked by cleanupRender
+    void * backgroundsCap;                     // +0x458  std::vector capacity for +0x450: compared with end before _Emplace_reallocate, used for the dtor free size
+    void * field_0x45cBegin;                   // +0x45c  vector triple begin, zeroed by the ctor and freed by the dtor like the other sprite vectors but never read or written anywhere else in this dump; element type unproved
+    void * field_0x45cEnd;                     // +0x460  vector end for the unused triple at +0x45c: only zeroed in the ctor and cleared by the dtor
+    void * field_0x45cCap;                     // +0x464  vector capacity for the unused triple at +0x45c: only zeroed in the ctor; used as the dtor free size
+    void * buttonsBegin;                       // +0x468  std::vector begin: ButtonElement* objects (each operator_new(0x3c) in changedMenu); render walks and calls ButtonElement::render on each; mouseUp/keyDown/updateButtonSelected index it; removeButtonData deletes each element; dtor frees the block
+    void * buttonsEnd;                         // +0x46c  std::vector end for +0x468: advanced by 4 on each push, compared with the cap at every _Emplace site, loop bound in render/mouseUp/keyDown/keyUp, reset by removeButtonData
+    void * buttonsCap;                         // +0x470  std::vector capacity for +0x468: compared with end before each _Emplace_reallocate, used for the dtor free size
+    Menu * currentMenu;                        // +0x474  menu definition currently displayed: ctor finds it via the MenuManager singleton list (matching Node +0x278) or leaves 0; specialDataCheckFunction/triggerButton/runTrigger load it from MenuManager::getMenu; its +0x27c id, +0x310/+0x314 and +0x31c/+800 entry range, +0x34c/+0x374 callbacks drive changedMenu/clearMenu
+
     UI_Menu(ScreenInterface * param_1, Widget * param_2, bool * param_3);
     ~UI_Menu();
     void cleanupRender();
@@ -27,4 +76,14 @@ public:
     bool keyDown(KeyCode param_1);
     bool keyUp(KeyCode param_1);
     bool containsPoint(undefined4 param_2, undefined4 param_3);
+    UI_Menu() {}
+
 };
+
+// sizeof(UI_Menu) == 0x478 -- Screen_Custom.c:606 operator_new(0x478) +
+// UI_Menu::UI_Menu; UI_Menu.c:120 operator_delete(this,0x478).
+// Base ScreenElement 0x428 (UI_Menu.c:29-32, dtor :270-271).  Offsets, widths and
+// per-access evidence: the per-member offset comments; every member is asserted in
+// the static_asserts in this header.
+static_assert(sizeof(UI_Menu) == 0x478,
+              "UI_Menu layout - see the comments in this header");

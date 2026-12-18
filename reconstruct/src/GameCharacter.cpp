@@ -5,9 +5,10 @@
 
 
 // Ghidra: void __thiscall GameCharacter::addAddition(GameCharacter *this,undefined4 *param_2)
-void GameCharacter::addAddition(undefined4 * param_2)
+void GameCharacter::addAddition(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined4 * & param_2 = *(undefined4 * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
@@ -92,7 +93,7 @@ void GameCharacter::addAddition(undefined4 * param_2)
 LAB_0042eeee:
   local_14 = pAVar11;
   if (pAVar11 == (AnimationFrames *)0x0) {
-    puVar4 = &param_2;
+    puVar4 = param_2;
     if (0xf < in_stack_00000018) {
       puVar4 = param_2;
     }

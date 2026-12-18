@@ -6,6 +6,13 @@
 
 class ShipModule {
 public:
+    // Ghidra partial-write aliases (M-byte piece at byte offset N) on the
+    // recovered member layout; names kept verbatim.
+    union {
+        undefined1 _0_1_; undefined2 _0_2_; undefined3 _0_3_; undefined4 _0_4_;
+        struct { undefined1 _pad3[3]; undefined1 _3_1_; };
+    };
+
     bool isAtHighPower();
     bool hasBooted();
     ShipModule(ShipModuleClass * param_1);
@@ -33,4 +40,6 @@ public:
     void connect(Ship * param_1);
     float runLogic(float param_1, Ship * param_2);
     static undefined4 vftable;  // data symbol used as ShipModule::vftable
+    ShipModule() {}
+
 };

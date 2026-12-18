@@ -6,6 +6,40 @@
 
 class Screen_Terminal {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/Screen_Terminal.c
+// (13 definitions, 318 receiver-relative accesses incl. the Screen_Terminal* aliases local_34 / pSVar4
+// in executeCommand -> 10 distinct offsets, all >= 0x14) and the inline allocation in ScreenInterface.c:149-168
+// (screen type 1 branch: `puVar3 = operator_new(0x44);` at :149, vftable stored :154, fields +0x20..+0x40
+// zeroed :155-163) plus the deleting destructor's `operator_delete(this, 0x44)` (Screen_Terminal.c:58).
+//
+// sizeof(Screen_Terminal) == 0x44 (68) -- 32-bit MSVC: pointers 4 bytes, Command stride 0x40,
+// std::vector is three 4-byte pointers (begin/end/cap), std::string 0x18.
+//
+// Derives from Screen_Renderer, not ScreenElement: the deleting dtor stores Screen_Renderer::vftable
+// (:56), Screen_Renderer.c:41 deletes a bare 0x14-byte object, and ScreenInterface.c:150-153 initialises
+// exactly that 0x14-byte head (vptr +0x00, dword +0x04, byte +0x08, ScreenInterface* +0x0c, dword +0x10).
+// 0x000..0x014 is kept as one flat pad (flat-header convention: no C++ base class, offsetof works,
+// sizeof is 0x44); the inherited +0x0c ScreenInterface* keeps its raw spelling in the .cpp.
+//
+// Own fields: Ship* +0x14 (from g_gameData+0xd0), terminalWidth/Height (+0x18/+0x1c), retained
+// TextField* (+0x20), TextEngine* (+0x24), TerminalEngine* (+0x28), std::vector<Command>
+// (+0x2c/+0x30/+0x34) and the shared std::vector<std::string> console line buffer (+0x38..+0x40).
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    char pad_0x000[0x14];                      // +0x000  Screen_Renderer base sub-object (0x14 bytes: vptr +0x00, dword +0x04, byte +0x08, ScreenInterface* +0x0c, dword +0x10; ScreenInterface.c:150-153; Screen_Renderer.c:41); dtor stores Screen_Renderer::vftable (Screen_Terminal.c:56)
+    Ship * ship;                               // +0x014  current player Ship copied from g_gameData+0xd0 (configure :101); cmd_Status/cmd_Power read its SystemManager (+0x40, :647-657, :734), cmd_Inv its CargoHold (+0x1f8, :879)
+    int terminalWidth;                         // +0x018  terminal width in columns: configure stores 0x2a (42) (:102), copies it into the local Widget (:106) and passes it to TextEngine::TextEngine (:159)
+    int terminalHeight;                        // +0x01c  terminal height in rows: configure stores 0x18 (24) (:103), copies it into the local Widget (:107) and passes it to TextEngine::TextEngine (:159)
+    TextField * textField;                     // +0x020  retained TextField created with operator_new(0x15c00) in configure (:111-116), Ref::retain'd (:127), autoreleased/zeroed in the deleting dtor (:22-24); vtable slots +0x2c/+0x48/+0xa0/+0xb0 called (:118-130)
+    TextEngine * textEngine;                   // +0x024  TextEngine created with operator_new(0x150) in configure (:157-161); setBottomText (:172) and all addLine/addLinef output (:418-444, :496-554) go through it
+    TerminalEngine * terminalEngine;           // +0x028  TerminalEngine created with operator_new(0xa8) in configure (:143-146); executeCommand/updateScreenCall callbacks bound at +0x18/+0x68, byte +0x0d set (:148-154), bottom text buffer at +0x90 (:163-164, :608-609); keyReleased delegates to it (:337); destroyed by the dtor (:26-29)
+    Command * commandsBegin;                   // +0x02c  std::vector<Command> begin (0x40-byte element stride): configure pushes STATUS/POWER/INV/MODULES/... (:185-313); executeCommand searches it (:464, :476, :513); showCommandList counts (end-begin)>>6 (:1344); the dtor destructs each Command and frees the block (:31-51)
+    Command * commandsEnd;                     // +0x030  std::vector<Command> end pointer for +0x2c: compared with cap before pushes (:185, :206, ...), advanced by 0x40 (:191, :212, ...); showCommandList uses it (:1344); zeroed by the dtor (:53)
+    Command * commandsCap;                     // +0x034  std::vector<Command> capacity pointer for +0x2c: compared with end before each _Emplace_reallocate (:185, :206, ...); dtor frees (cap-begin)&~0x3f (:41-46) and zeroes it (:54)
+    void * lineListBegin;                      // +0x038  std::vector<std::string> begin (shared console line buffer): configure passes (int)&+0x38 and (vector<> *)+0x38 to TextEngine::TextEngine (:158-159); the deleting dtor _Tidy's it (:30)
+    void * lineListEnd;                        // +0x03c  std::vector<std::string> end pointer for +0x38: no direct access in this dump; zeroed at allocation (ScreenInterface.c:162) and covered to keep the 0x0c-byte vector contiguous
+    void * lineListCap;                        // +0x040  std::vector<std::string> capacity pointer for +0x38: no direct access in this dump; zeroed at allocation (ScreenInterface.c:163) and freed by the dtor's _Tidy
+
     void configure();
     bool onKeyReleased(KeyCode param_1, Event * param_2);
     void executeCommand(char * param_2);
@@ -14,8 +48,9 @@ public:
     void cmd_Power(char param_1, int param_3, int param_4);
     void cmd_Inv(char param_1);
     void cmd_Modules(char param_1);
-    void cmd_Module(char param_1, char * param_3, int param_4);
+    void cmd_Module(bool param_1, std::vector<std::string> param_2);
     void showCommandList();
     void cmd_Rotate(char param_1, char * param_3, int param_4);
     void cmd_Burn(char param_1, int param_3, int param_4);
 };
+static_assert(sizeof(Screen_Terminal) == 0x44, "sizeof(Screen_Terminal)");

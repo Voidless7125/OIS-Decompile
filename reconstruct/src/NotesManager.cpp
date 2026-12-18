@@ -4,6 +4,30 @@
 #include "ois/ghidra_lib_stubs.hpp"
 
 
+// [local workaround] ListData.hpp (other class header) still declares Ghidra's 2-arg
+// prototype ListData(undefined4, void*) + ListData(); PDB
+// ??0ListData@@QAE@HV?$basic_string...H0UColor3B@cocos2d@@H_N@Z (0x43b770, ret 0x44 = 68
+// stack bytes) is ListData(int id, std::string text, int, std::string, Color3B, int, bool).
+// Each call below pushes id, empty text, -1, the prepared line, Color3B(r,g,b), -999 and
+// false (disasm at each call), and the ctor stores word[arg5+0]->+0x58, byte[arg5+2]->+0x5a,
+// -1.0f bits 0xbf800000->+0x54 and byte[arg7]->+0x5e.  Build the same fields through the
+// default ctor until ListData.hpp is fixed centrally.
+static ListData *notesMakeListData(ListData *slot, int id, const std::string *body,
+                                   unsigned char r, unsigned char g, unsigned char b)
+{
+  new ((void *)slot) ListData();
+  slot->id = id;
+  slot->field_0x1c = -1;
+  ghidra::str::ctor(&slot->field_0x20, (std::string *)body);
+  slot->field_0x50 = -999;
+  slot->field_0x54 = -1.0f;
+  slot->field_0x58 = (undefined2)(r | (g << 8));
+  slot->field_0x5a = b;
+  slot->field_0x5e = 0;
+  return slot;
+}
+
+
 // Ghidra: void __thiscall NotesManager::populateNotes(NotesManager *this,vector<> *param_1)
 void NotesManager::populateNotes(ghidra::vector * param_1)
 
@@ -58,10 +82,12 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
   undefined4 local_2c;
   uint local_28;
   ListData *local_24;
+  std::string contractResult;  // local workaround: holds Contract::describeThreeLines() return (request 13)
+  std::string bountyResult;    // local workaround: holds Bounty::describeThreeLines() return (request 13)
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14._0_1_ = 0xff;
@@ -71,13 +97,13 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
   // [cookie] pLVar3 = (ListData *)(___security_cookie ^ (uint)&stack0xfffffff0);
   // [seh] ExceptionList = &local_1c;
   uVar13 = 0;
-  local_218 = Color3B_exref;
-  pFVar4 = ghidra::Singleton<void>::instance;
+  local_218 = (code *)PTR_Color3B_005cf468;
+  pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
   local_24 = pLVar3;
   while( true ) {
     local_210 = uVar13;
     if (pFVar4 == (FictionData *)0x0) {
-      pFVar4 = operator_new(0x18);
+      pFVar4 = (FictionData *)operator_new(0x18);
       *(undefined4 *)(pFVar4 + 0x10) = 0;
       *(undefined4 *)(pFVar4 + 0x14) = 0;
       *(undefined4 *)pFVar4 = 0;
@@ -89,12 +115,12 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
       ghidra::Singleton<void>::instance = pFVar4;
     }
     if (((uint)(*(int *)(pFVar4 + 0x10) - *(int *)(pFVar4 + 0xc) >> 2) <= uVar13) ||
-       (g_gameLogic[0x11b] != (byte)0x0)) break;
+       (((byte *)g_gameLogic)[0x11b] != (byte)0x0)) break;
     local_209 = '\x01';
     uVar13 = 0;
     while( true ) {
       if (pFVar4 == (FictionData *)0x0) {
-        pFVar4 = operator_new(0x18);
+        pFVar4 = (FictionData *)operator_new(0x18);
         *(undefined4 *)(pFVar4 + 0x10) = 0;
         *(undefined4 *)(pFVar4 + 0x14) = 0;
         *(undefined4 *)pFVar4 = 0;
@@ -110,7 +136,7 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
                  *(int *)(*(int *)(local_214 + *(int *)(pFVar4 + 0xc)) + 0x30) >> 2) <= uVar13)
       goto LAB_0043ba76;
       if (pFVar4 == (FictionData *)0x0) {
-        pFVar4 = operator_new(0x18);
+        pFVar4 = (FictionData *)operator_new(0x18);
         *(undefined4 *)(pFVar4 + 0x10) = 0;
         *(undefined4 *)(pFVar4 + 0x14) = 0;
         *(undefined4 *)pFVar4 = 0;
@@ -121,12 +147,11 @@ void NotesManager::populateNotes(ghidra::vector * param_1)
         *(undefined4 *)(pFVar4 + 0x14) = 0;
         ghidra::Singleton<void>::instance = pFVar4;
       }
-      bVar2 = Requirement::checkReq
-                        (*(Requirement **)
+      bVar2 = (*(Requirement **)
                           (*(int *)(*(int *)(local_214 + *(int *)(pFVar4 + 0xc)) + 0x30) +
-                          uVar13 * 4),*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                         *(BankAccount **)(g_gameData + 0x124));
-      pFVar4 = ghidra::Singleton<void>::instance;
+                          uVar13 * 4))->checkReq(*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                         *(BankAccount **)((char *)g_gameData + 0x124));
+      pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
       if (!bVar2) break;
       uVar13 = uVar13 + 1;
     }
@@ -137,17 +162,17 @@ LAB_0043ba76:
     }
     else {
       local_254 = 0x43baa2;
-      cocos2d::Color3B::Color3B(local_223,0x80,'@',0x80);
+      new (local_223) cocos2d::Color3B(0x80,'@',0x80);
       if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(0x18);
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
         *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-        *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+        *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       }
       uVar13 = local_210;
       local_214 = (undefined1 *)&uStack_260;
@@ -157,10 +182,14 @@ LAB_0043ba76:
       local_27c[0] = (std::string)0x0;
       ghidra::str::assign(local_27c,"",0);
       local_14 = 0xffffffff;
-      paVar5 = (allocator<ListData> *)new ((void *)(local_e8)) ListData(uVar13 + 3000);
+      // disasm 0x43ba83-0x43bb6d: ListData(uVar13+3000, "", -1, body at &uStack_260,
+      // Color3B(0x80,0x40,0x80), -999, false)
+      paVar5 = (allocator<ListData> *)notesMakeListData(local_e8, (int)(uVar13 + 3000),
+                                                        (const std::string *)&uStack_260,
+                                                        0x80, 0x40, 0x80);
       local_14 = 1;
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
       }
       else {
@@ -171,10 +200,10 @@ LAB_0043ba76:
       local_14._1_3_ = 0xffffff;
       (local_e8)->~ListData();
       uVar13 = uVar13 + 1;
-      pFVar4 = ghidra::Singleton<void>::instance;
+      pFVar4 = (FictionData *)ghidra::Singleton<void>::instance;
     }
   }
-  if (*(int *)(g_gameData + 0x128) == 0) {
+  if (*(int *)((char *)g_gameData + 0x128) == 0) {
     local_214 = (undefined1 *)&local_254;
     local_254 = local_254 & 0xffffff00;
     uStack_260 = 0x43bbf7;
@@ -183,7 +212,7 @@ LAB_0043ba76:
     pFVar6 = ghidra::any_singleton();
     local_14._0_1_ = 0xff;
     local_14._1_3_ = 0xffffff;
-    bVar2 = (pFVar6)->flagSet();
+    bVar2 = (pFVar6)->flagSet(*(std::string *)(&local_254));
     if (!bVar2) goto LAB_0043bc17;
   }
   bVar2 = true;
@@ -195,11 +224,11 @@ LAB_0043bc17:
     ghidra::str::assign((std::string *)local_3c,"PASSENGER\n",10);
     local_14._0_1_ = 3;
     local_14._1_3_ = 0;
-    if (*(int *)(g_gameData + 0x128) != 0) {
+    if (*(int *)((char *)g_gameData + 0x128) != 0) {
       ghidra::str::ctor
                 ((std::string *)&local_254,
-                 (std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
-      GameData::getSpaceStation();
+                 (std::string *)(*(int *)(*(int *)((char *)g_gameData + 0x128) + 0xc) + 0x18));
+      GameData::getSpaceStation(*(std::string *)(&local_254));
       pcVar7 = (char *)strUsingArgs((char *)local_84);
       local_14._0_1_ = 4;
       pcVar9 = pcVar7;
@@ -224,17 +253,21 @@ LAB_0043bcd1:
       }
     }
     local_254 = 0x43bcfd;
-    cocos2d::Color3B::Color3B(local_226,'@','@',0x80);
+    new (local_226) cocos2d::Color3B('@','@',0x80);
     local_214 = (undefined1 *)&uStack_260;
     ghidra::str::ctor((std::string *)&uStack_260,(std::string *)local_3c);
     local_14._0_1_ = 5;
     local_27c[0] = (std::string)0x0;
     ghidra::str::assign(local_27c,"",0);
     local_14._0_1_ = 3;
-    paVar5 = (allocator<ListData> *)new ((void *)(local_148)) ListData(1000);
+    // disasm 0x43bce1-0x43bd57: ListData(1000, "", -1, body at &uStack_260,
+    // Color3B(0x40,0x40,0x80), -999, false)
+    paVar5 = (allocator<ListData> *)notesMakeListData(local_148, 1000,
+                                                      (const std::string *)&uStack_260,
+                                                      0x40, 0x40, 0x80);
     local_14 = CONCAT31(local_14._1_3_,6);
     if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-      std::vector<>::_Emplace_reallocate<ListData>
+      ghidra::lib::vector___Emplace_reallocate
                 (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
     }
     else {
@@ -261,18 +294,21 @@ LAB_0043bcd1:
     local_28 = 0xf;
     local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
   }
-  pGVar10 = g_gameData + 0x13c;
+  pGVar10 = (GameData *)((char *)g_gameData + 0x13c);
   local_210 = 0;
-  if (*(int *)(g_gameData + 0x140) - *(int *)pGVar10 >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x140) - *(int *)pGVar10 >> 2 != 0) {
     do {
       local_44 = 0;
       uStack_40 = 0xf;
       local_54 = (void *)((uint)local_54 & 0xffffff00);
       local_14._0_1_ = 7;
       local_14._1_3_ = 0;
-      pwVar8 = (word *)Contract::describeThreeLines
-                                 (*(Contract **)(*(int *)pGVar10 + local_210 * 4),SUB41(local_84,0),
-                                  SUB41(pGVar10,0));
+      // PDB ?describeThreeLines@Contract@@QAE?AV?$basic_string...@@_N0@Z (0x482990, sret);
+      // shared request 13: call through member-fn pointer cast into contractResult.
+      contractResult = (*(Contract **)(*(int *)pGVar10 + local_210 * 4)
+                        ->*(std::string (Contract::*)(bool, bool))&Contract::describeThreeLines)(
+                            SUB41(local_84,0), SUB41(pGVar10,0));
+      pwVar8 = (word *)&contractResult;
       if ((word *)&local_54 != pwVar8) {
         // [mislabelled-dtor] word::~word((word *)&local_54);
         local_54 = *(void **)pwVar8;
@@ -296,7 +332,7 @@ LAB_0043bcd1:
         operator_delete(pvVar11,pnVar12);
       }
       local_254 = 0x43beac;
-      cocos2d::Color3B::Color3B(local_21b,'@',0x80,'D');
+      new (local_21b) cocos2d::Color3B('@',0x80,'D');
       local_214 = (undefined1 *)&uStack_260;
       ghidra::str::ctor((std::string *)&uStack_260,(std::string *)&local_54)
       ;
@@ -305,10 +341,14 @@ LAB_0043bcd1:
       ghidra::str::assign(local_27c,"",0);
       uVar13 = local_210;
       local_14._0_1_ = 7;
-      paVar5 = (allocator<ListData> *)new ((void *)(local_1a8)) ListData(local_210);
+      // disasm 0x43be90-0x43bf08: ListData(local_210, "", -1, body at &uStack_260,
+      // Color3B(0x40,0x80,0x44), -999, false)
+      paVar5 = (allocator<ListData> *)notesMakeListData(local_1a8, (int)local_210,
+                                                        (const std::string *)&uStack_260,
+                                                        0x40, 0x80, 0x44);
       local_14 = CONCAT31(local_14._1_3_,9);
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
       }
       else {
@@ -329,20 +369,23 @@ LAB_0043bcd1:
         operator_delete(pvVar11,pnVar12);
       }
       local_210 = uVar13 + 1;
-      pGVar10 = g_gameData + 0x13c;
-    } while (local_210 < (uint)(*(int *)(g_gameData + 0x140) - *(int *)pGVar10 >> 2));
+      pGVar10 = (GameData *)((char *)g_gameData + 0x13c);
+    } while (local_210 < (uint)(*(int *)((char *)g_gameData + 0x140) - *(int *)pGVar10 >> 2));
   }
-  pGVar10 = g_gameData + 0x130;
+  pGVar10 = (GameData *)((char *)g_gameData + 0x130);
   local_214 = (undefined1 *)0x0;
-  if (*(int *)(g_gameData + 0x134) - *(int *)pGVar10 >> 2 != 0) {
+  if (*(int *)((char *)g_gameData + 0x134) - *(int *)pGVar10 >> 2 != 0) {
     do {
       local_5c = 0;
       uStack_58 = 0xf;
       local_6c = (void *)((uint)local_6c & 0xffffff00);
       local_14._0_1_ = 10;
       local_14._1_3_ = 0;
-      pwVar8 = (word *)Bounty::describeThreeLines
-                                 (*(Bounty **)(*(int *)pGVar10 + (int)local_214 * 4));
+      // PDB ?describeThreeLines@Bounty@@QAE?AV?$basic_string...@@XZ (0x4821f0, sret);
+      // shared request 13: call through member-fn pointer cast into bountyResult.
+      bountyResult = (*(Bounty **)(*(int *)pGVar10 + (int)local_214 * 4)
+                      ->*(std::string (Bounty::*)())&Bounty::describeThreeLines)();
+      pwVar8 = (word *)&bountyResult;
       if ((word *)&local_6c != pwVar8) {
         // [mislabelled-dtor] word::~word((word *)&local_6c);
         local_6c = *(void **)pwVar8;
@@ -366,7 +409,7 @@ LAB_0043bcd1:
         operator_delete(pvVar11,pnVar12);
       }
       local_254 = 0x43c069;
-      cocos2d::Color3B::Color3B((Color3B *)((int)&local_210 + 1),0x80,'@','D');
+      new ((Color3B *)((int)&local_210 + 1)) cocos2d::Color3B(0x80,'@','D');
       local_220 = (undefined1 *)&uStack_260;
       ghidra::str::ctor((std::string *)&uStack_260,(std::string *)&local_6c)
       ;
@@ -375,10 +418,14 @@ LAB_0043bcd1:
       ghidra::str::assign(local_27c,"",0);
       puVar1 = local_214;
       local_14._0_1_ = 10;
-      paVar5 = (allocator<ListData> *)new ((void *)(local_208)) ListData(local_214 + 2000);
+      // disasm 0x43c04d-0x43c0cb: ListData(local_214+2000, "", -1, body at &uStack_260,
+      // Color3B(0x80,0x40,0x44), -999, false)
+      paVar5 = (allocator<ListData> *)notesMakeListData(local_208, (int)(local_214 + 2000),
+                                                        (const std::string *)&uStack_260,
+                                                        0x80, 0x40, 0x44);
       local_14 = CONCAT31(local_14._1_3_,0xc);
       if (*(ListData **)(param_1 + 8) == *(ListData **)(param_1 + 4)) {
-        std::vector<>::_Emplace_reallocate<ListData>
+        ghidra::lib::vector___Emplace_reallocate
                   (param_1,*(ListData **)(param_1 + 4),(ListData *)paVar5);
       }
       else {
@@ -399,8 +446,8 @@ LAB_0043bcd1:
         operator_delete(pvVar11,pnVar12);
       }
       local_214 = puVar1 + 1;
-      pGVar10 = g_gameData + 0x130;
-    } while (local_214 < (undefined1 *)(*(int *)(g_gameData + 0x134) - *(int *)pGVar10 >> 2));
+      pGVar10 = (GameData *)((char *)g_gameData + 0x130);
+    } while (local_214 < (undefined1 *)(*(int *)((char *)g_gameData + 0x134) - *(int *)pGVar10 >> 2));
   }
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
@@ -453,7 +500,7 @@ void NotesManager::getSelectedNotesText()
   local_44 = (void *)((uint)local_44 & 0xffffff00);
   // [seh] local_8._0_1_ = 0;
   // [seh] local_8._1_3_ = 0;
-  uVar11 = *(uint *)this;
+  uVar11 = this->selectedNote;
   if (uVar11 == 0xffffffff) {
     ghidra::str::assign
               ((std::string *)&local_44,
@@ -473,8 +520,8 @@ void NotesManager::getSelectedNotesText()
     }
     if ((int)uVar11 < 2000) {
       if ((int)uVar11 < 1000) {
-        if ((uint)(*(int *)(g_gameData + 0x140) - *(int *)(g_gameData + 0x13c) >> 2) <= uVar11) {
-          *(undefined4 *)this = 0xffffffff;
+        if ((uint)(*(int *)((char *)g_gameData + 0x140) - *(int *)((char *)g_gameData + 0x13c) >> 2) <= uVar11) {
+          this->selectedNote = -1;
           *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
           *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
           *in_stack_00000004 = (std::string)0x0;
@@ -490,19 +537,19 @@ void NotesManager::getSelectedNotesText()
           }
           goto LAB_0043c386;
         }
-        this_00 = *(Contract **)(*(int *)(g_gameData + 0x13c) + uVar11 * 4);
+        this_00 = *(Contract **)(*(int *)((char *)g_gameData + 0x13c) + uVar11 * 4);
         ghidra::str::ctor
-                  (abStack_74,(std::string *)(*(int *)(this_00 + 0x54) + 0x48));
+                  (abStack_74,(std::string *)(*(int *)((char *)this_00 + 0x54) + 0x48));
         // [seh] local_8._0_1_ = 0xc;
         pFVar2 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 0;
-        (pFVar2)->getFactionForID();
+        (pFVar2)->getFactionForID(*(std::string *)(abStack_74));
         ghidra::str::append((std::string *)&local_44,"`!CARGO CONTRACT\n\n",0x12);
         local_48 = (SpaceStation *)0x0;
         local_50 = (SpaceStation *)0x0;
         pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 0xd;
-        ghidra::str::append((std::string *)&local_44,pbVar6);
+        ghidra::str::append((std::string *)&local_44,*pbVar6);
         // [seh] local_8._0_1_ = 0;
         uVar1 = (undefined1)local_8;
         // [seh] local_8._0_1_ = 0;
@@ -516,10 +563,10 @@ void NotesManager::getSelectedNotesText()
           }
           operator_delete(pvVar9,pnVar10);
         }
-        if ((*(int *)(*(int *)(this_00 + 0x54) + 0x18) == 2) ||
-           (*(int *)(*(int *)(this_00 + 0x54) + 0x18) == 1)) {
-          ghidra::str::ctor(abStack_74,(std::string *)(this_00 + 0x20));
-          local_48 = GameData::getSpaceStation();
+        if ((*(int *)(*(int *)((char *)this_00 + 0x54) + 0x18) == 2) ||
+           (*(int *)(*(int *)((char *)this_00 + 0x54) + 0x18) == 1)) {
+          ghidra::str::ctor(abStack_74,(std::string *)((char *)this_00 + 0x20));
+          local_48 = GameData::getSpaceStation(*(std::string *)(abStack_74));
           if (local_48 == (SpaceStation *)ShipData::currentlyBoardedShip) {
             ghidra::str::append((std::string *)&local_44,"`7Deliver to `!here\n",0x14);
           }
@@ -527,7 +574,7 @@ void NotesManager::getSelectedNotesText()
             uStack_70 = 0x43caad;
             pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
             // [seh] local_8._0_1_ = 0xe;
-            ghidra::str::append((std::string *)&local_44,pbVar6);
+            ghidra::str::append((std::string *)&local_44,*pbVar6);
             // [seh] local_8._0_1_ = 0;
             if (0xf < local_18) {
               pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -542,10 +589,10 @@ void NotesManager::getSelectedNotesText()
             }
           }
         }
-        if ((*(int *)(*(int *)(this_00 + 0x54) + 0x18) == 2) ||
-           (*(int *)(*(int *)(this_00 + 0x54) + 0x18) == 0)) {
-          ghidra::str::ctor(abStack_74,(std::string *)(this_00 + 0x38));
-          local_50 = GameData::getSpaceStation();
+        if ((*(int *)(*(int *)((char *)this_00 + 0x54) + 0x18) == 2) ||
+           (*(int *)(*(int *)((char *)this_00 + 0x54) + 0x18) == 0)) {
+          ghidra::str::ctor(abStack_74,(std::string *)((char *)this_00 + 0x38));
+          local_50 = GameData::getSpaceStation(*(std::string *)(abStack_74));
           if (local_50 == (SpaceStation *)ShipData::currentlyBoardedShip) {
             ghidra::str::append((std::string *)&local_44,"`7From `%here\n",0xe);
           }
@@ -553,7 +600,7 @@ void NotesManager::getSelectedNotesText()
             uStack_70 = 0x43cb62;
             pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
             // [seh] local_8._0_1_ = 0xf;
-            ghidra::str::append((std::string *)&local_44,pbVar6);
+            ghidra::str::append((std::string *)&local_44,*pbVar6);
             // [seh] local_8._0_1_ = 0;
             if (0xf < local_18) {
               pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -568,11 +615,11 @@ void NotesManager::getSelectedNotesText()
             }
           }
         }
-        if (0.0 < *(float *)(this_00 + 0x1c)) {
+        if (0.0 < *(float *)((char *)this_00 + 0x1c)) {
           uStack_70 = 0x43cbd5;
           pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8._0_1_ = 0x10;
-          ghidra::str::append((std::string *)&local_44,pbVar6);
+          ghidra::str::append((std::string *)&local_44,*pbVar6);
           // [seh] local_8._0_1_ = 0;
           if (0xf < local_18) {
             pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -588,7 +635,7 @@ void NotesManager::getSelectedNotesText()
           (this_00)->hoursLeft();
           pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8._0_1_ = 0x11;
-          ghidra::str::append((std::string *)&local_44,pbVar6);
+          ghidra::str::append((std::string *)&local_44,*pbVar6);
           // [seh] local_8._0_1_ = 0;
           if (0xf < local_18) {
             pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -603,7 +650,7 @@ void NotesManager::getSelectedNotesText()
           }
         }
         ghidra::str::append((std::string *)&local_44,"\n",1);
-        if (*(int *)(*(int *)(this_00 + 0x58) + 0x2c) < 1) {
+        if (*(int *)(*(int *)((char *)this_00 + 0x58) + 0x2c) < 1) {
           pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8._0_1_ = 0x13;
         }
@@ -611,7 +658,7 @@ void NotesManager::getSelectedNotesText()
           pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8._0_1_ = 0x12;
         }
-        ghidra::str::append((std::string *)&local_44,pbVar6);
+        ghidra::str::append((std::string *)&local_44,*pbVar6);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -627,7 +674,7 @@ void NotesManager::getSelectedNotesText()
         ghidra::str::append((std::string *)&local_44,"\n",1);
         pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 0x14;
-        ghidra::str::append((std::string *)&local_44,pbVar6);
+        ghidra::str::append((std::string *)&local_44,*pbVar6);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -642,11 +689,11 @@ void NotesManager::getSelectedNotesText()
         }
         ghidra::str::append((std::string *)&local_44,"\n",1);
         ghidra::str::append((std::string *)&local_44,"`7Cargo Details\n",0x10);
-        ghidra::str::ctor(abStack_74,*(std::string **)(this_00 + 0x58));
-        pGVar7 = GameData::getGoodWithShortName();
+        ghidra::str::ctor(abStack_74,*(std::string **)((char *)this_00 + 0x58));
+        pGVar7 = GameData::getGoodWithShortName(*(std::string *)(abStack_74));
         pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 0x15;
-        ghidra::str::append((std::string *)&local_44,pbVar6);
+        ghidra::str::append((std::string *)&local_44,*pbVar6);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -662,10 +709,9 @@ void NotesManager::getSelectedNotesText()
         local_1c = 0;
         local_18 = 0xf;
         local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-        iVar8 = CargoHold::amountCanHold
-                          (*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
+        iVar8 = (*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8))->amountCanHold(
                            *(GoodContainmentOption *)(pGVar7 + 0x5c));
-        if (iVar8 < *(int *)(*(int *)(this_00 + 0x58) + 0x18)) {
+        if (iVar8 < *(int *)(*(int *)((char *)this_00 + 0x58) + 0x18)) {
           uVar11 = 5;
           pcVar3 = "`@no\n";
         }
@@ -675,9 +721,9 @@ void NotesManager::getSelectedNotesText()
         }
         ghidra::str::append((std::string *)&local_44,pcVar3,uVar11);
         ghidra::str::append((std::string *)&local_44,"`7Jump : ",9);
-        if ((*(int *)(*(int *)(this_00 + 0x54) + 0x18) == 1) ||
-           (*(int *)(*(int *)(this_00 + 0x54) + 0x18) == 2)) {
-          if (*(int *)(local_48 + 0x24) == *(int *)(g_gameData + 0xd8)) {
+        if ((*(int *)(*(int *)((char *)this_00 + 0x54) + 0x18) == 1) ||
+           (*(int *)(*(int *)((char *)this_00 + 0x54) + 0x18) == 2)) {
+          if (*(int *)((char *)local_48 + 0x24) == *(int *)((char *)g_gameData + 0xd8)) {
             pcVar3 = "`0no\n";
             uVar11 = 5;
           }
@@ -686,7 +732,7 @@ void NotesManager::getSelectedNotesText()
             uVar11 = 6;
           }
         }
-        else if (*(int *)(local_50 + 0x24) == *(int *)(g_gameData + 0xd8)) {
+        else if (*(int *)((char *)local_50 + 0x24) == *(int *)((char *)g_gameData + 0xd8)) {
           uVar11 = 5;
           pcVar3 = "`0no\n";
         }
@@ -696,17 +742,17 @@ void NotesManager::getSelectedNotesText()
         }
       }
       else {
-        if (*(int *)(g_gameData + 0x128) != 0) {
+        if (*(int *)((char *)g_gameData + 0x128) != 0) {
           ghidra::str::ctor
-                    (abStack_74,*(std::string **)(*(int *)(g_gameData + 0x128) + 0xc));
-          GameData::getSpaceStation();
+                    (abStack_74,*(std::string **)(*(int *)((char *)g_gameData + 0x128) + 0xc));
+          GameData::getSpaceStation(*(std::string *)(abStack_74));
           ghidra::str::ctor
                     (abStack_74,
-                     (std::string *)(*(int *)(*(int *)(g_gameData + 0x128) + 0xc) + 0x18));
-          pSVar5 = GameData::getSpaceStation();
+                     (std::string *)(*(int *)(*(int *)((char *)g_gameData + 0x128) + 0xc) + 0x18));
+          pSVar5 = GameData::getSpaceStation(*(std::string *)(abStack_74));
           pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8._0_1_ = 7;
-          ghidra::str::append((std::string *)&local_44,pbVar6);
+          ghidra::str::append((std::string *)&local_44,*pbVar6);
           // [seh] local_8._0_1_ = 0;
           if (0xf < local_18) {
             pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -723,7 +769,7 @@ void NotesManager::getSelectedNotesText()
           }
           pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8._0_1_ = 8;
-          ghidra::str::append((std::string *)&local_44,pbVar6);
+          ghidra::str::append((std::string *)&local_44,*pbVar6);
           // [seh] local_8._0_1_ = 0;
           if (0xf < local_18) {
             pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -740,7 +786,7 @@ void NotesManager::getSelectedNotesText()
           }
           pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8._0_1_ = 9;
-          ghidra::str::append((std::string *)&local_44,pbVar6);
+          ghidra::str::append((std::string *)&local_44,*pbVar6);
           // [seh] local_8._0_1_ = 0;
           if (0xf < local_18) {
             pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -758,14 +804,14 @@ void NotesManager::getSelectedNotesText()
           local_1c = 0;
           local_18 = 0xf;
           local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-          if (*(int *)(pSVar5 + 0x24) == *(int *)(g_gameData + 0xd8)) {
+          if (*(int *)((char *)pSVar5 + 0x24) == *(int *)((char *)g_gameData + 0xd8)) {
             ghidra::str::append
                       ((std::string *)&local_44,"`%Sector: `#[this sector]\n",0x1a);
           }
           else {
             pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
             // [seh] local_8._0_1_ = 10;
-            ghidra::str::append((std::string *)&local_44,pbVar6);
+            ghidra::str::append((std::string *)&local_44,*pbVar6);
             // [seh] local_8._0_1_ = 0;
             if (0xf < local_18) {
               pnVar10 = (nothrow_t *)(local_18 + 1);
@@ -786,7 +832,7 @@ void NotesManager::getSelectedNotesText()
           }
           pbVar6 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8._0_1_ = 0xb;
-          ghidra::str::append((std::string *)&local_44,pbVar6);
+          ghidra::str::append((std::string *)&local_44,*pbVar6);
           goto LAB_0043c666;
         }
         pcVar3 = 
@@ -798,9 +844,9 @@ LAB_0043cecb:
       ghidra::str::append((std::string *)&local_44,pcVar3,uVar11);
     }
     else {
-      if ((uint)(*(int *)(g_gameData + 0x134) - *(int *)(g_gameData + 0x130) >> 2) <= uVar11 - 2000)
+      if ((uint)(*(int *)((char *)g_gameData + 0x134) - *(int *)((char *)g_gameData + 0x130) >> 2) <= uVar11 - 2000)
       {
-        *(undefined4 *)this = 0xffffffff;
+        this->selectedNote = -1;
         *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
         *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
         *in_stack_00000004 = (std::string)0x0;
@@ -820,10 +866,10 @@ LAB_0043c386:
         operator_delete(pvVar9,pnVar10);
         goto LAB_0043ceef;
       }
-      iVar8 = *(int *)(*(int *)(g_gameData + 0x130) + -8000 + uVar11 * 4);
+      iVar8 = *(int *)(*(int *)((char *)g_gameData + 0x130) + -8000 + uVar11 * 4);
       ghidra::str::ctor
                 (abStack_74,(std::string *)(*(int *)(iVar8 + 0x4c) + 0x24));
-      GameData::getShipClassWithIdentifier();
+      GameData::getShipClassWithIdentifier(*(std::string *)(abStack_74));
       (g_gameData)->getSectorWithID(*(int *)(*(int *)(iVar8 + 0x4c) + 0x18));
       pcVar4 = (char *)strUsingArgs((char *)local_2c);
       // [seh] local_8._0_1_ = 1;

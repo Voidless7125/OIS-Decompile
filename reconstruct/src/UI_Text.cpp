@@ -8,7 +8,7 @@
 void UI_Text::setValue(double param_1)
 
 {
-  *(double *)((char *)this + 0x468) = param_1;
+  this->value = param_1;
   (**(code **)(*(int *)this + 0x294))();
   return;
 }
@@ -18,9 +18,9 @@ void UI_Text::setValue(double param_1)
 void UI_Text::cleanupRender()
 
 {
-  if (*(int **)((char *)this + 0x470) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x470) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x470) = 0;
+  if ((*(int **)&this->label) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->label) + 0x138))(1);
+    (*(undefined4 *)&this->label) = 0;
   }
   return;
 }
@@ -43,7 +43,7 @@ void UI_Text::render()
   undefined4 uStack_28;
   undefined4 uStack_24;
   undefined4 uStack_20;
-  undefined8 local_1c;
+  ghidra_u8 local_1c;
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -55,9 +55,9 @@ void UI_Text::render()
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))();
-  ghidra::str::ctor((std::string *)&local_2c,(std::string *)((char *)this + 0x434));
+  ghidra::str::ctor((std::string *)&local_2c,(std::string *)&this->templateText);
   // [seh] local_8 = 0;
-  if (((char *)this)[0x428] == (byte)0x0) {
+  if (this->literalText == (byte)0x0) {
     pwVar2 = (word *)strUsingArgs((char *)local_44);
     if ((word *)&local_2c != pwVar2) {
       // [mislabelled-dtor] word::~word((word *)&local_2c);
@@ -86,15 +86,15 @@ void UI_Text::render()
   }
   ghidra::str::ctor
             ((std::string *)&stack0xffffff90,(std::string *)&local_2c);
-  pUVar3 = UIText::create(0);
-  *(UIText **)((char *)this + 0x470) = pUVar3;
+  pUVar3 = UIText::create(*(std::string *)(&stack0xffffff90), 0.0f, false);
+  this->label = pUVar3;
   // [seh] local_8._0_1_ = 1;
   (**(code **)(*(int *)pUVar3 + 0xa0))();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  (**(code **)(**(int **)((char *)this + 0x470) + 0x48))();
+  (**(code **)(*(*(int **)&this->label) + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
   iVar1 = *(int *)this;
-  (**(code **)(**(int **)((char *)this + 0x470) + 0xb0))();
+  (**(code **)(*(*(int **)&this->label) + 0xb0))();
   (**(code **)(iVar1 + 0xac))();
   **(undefined1 **)((char *)this + 0x288) = 1;
   if (0xf < local_1c._4_4_) {

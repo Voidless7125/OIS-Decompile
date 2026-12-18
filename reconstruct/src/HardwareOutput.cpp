@@ -10,15 +10,15 @@ HardwareOutput * HardwareOutput::getInstance()
 {
   HardwareOutput *pHVar1;
   
-  pHVar1 = m_instance;
-  if (m_instance == (HardwareOutput *)0x0) {
-    pHVar1 = operator_new(0x14);
-    m_instance = pHVar1;
-    *pHVar1 = (byte)0x0;
-    *(undefined4 *)(pHVar1 + 4) = 0;
-    *(undefined4 *)(pHVar1 + 8) = 0;
-    *(undefined4 *)(pHVar1 + 0xc) = 0;
-    *(undefined4 *)(pHVar1 + 0x10) = 0;
+  pHVar1 = (HardwareOutput *)m_instance;
+  if ((HardwareOutput *)m_instance == (HardwareOutput *)0x0) {
+    pHVar1 = (HardwareOutput *)operator_new(0x14);
+    m_instance = (GameLogic *)pHVar1;
+    *(byte *)(pHVar1) = 0;
+    *(undefined4 *)((char *)pHVar1 + 4) = 0;
+    *(undefined4 *)((char *)pHVar1 + 8) = 0;
+    *(undefined4 *)((char *)pHVar1 + 0xc) = 0;
+    *(undefined4 *)((char *)pHVar1 + 0x10) = 0;
   }
   return pHVar1;
 }
@@ -32,18 +32,18 @@ void HardwareOutput::shutdown()
   HANDLE hObject;
   uint uVar2;
   
-  if (*(int *)((char *)this + 0xc) - *(int *)((char *)this + 8) >> 2 != 0) {
+  if ((*(int *)&this->portsEnd) - (*(int *)&this->portsBegin) >> 2 != 0) {
     uVar2 = 0;
     do {
       debugPrint("HARDWARE","Shutting down interface %d",uVar2);
-      iVar1 = *(int *)(*(int *)((char *)this + 8) + uVar2 * 4);
+      iVar1 = *(int *)((*(int *)&this->portsBegin) + uVar2 * 4);
       hObject = *(HANDLE *)(iVar1 + 0x78);
       if (hObject != (HANDLE)0x0) {
         CloseHandle(hObject);
         *(undefined4 *)(iVar1 + 0x78) = 0;
       }
       uVar2 = uVar2 + 1;
-    } while (uVar2 < (uint)(*(int *)((char *)this + 0xc) - *(int *)((char *)this + 8) >> 2));
+    } while (uVar2 < (uint)((*(int *)&this->portsEnd) - (*(int *)&this->portsBegin) >> 2));
   }
   return;
 }
@@ -81,10 +81,10 @@ void HardwareOutput::findPorts()
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar2 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  puVar8 = *(undefined4 **)((char *)this + 8);
+  puVar8 = (*(undefined4 **)&this->portsBegin);
   uVar5 = 0;
-  uVar3 = (*(int *)((char *)this + 0xc) - (int)puVar8) + 3U >> 2;
-  if (*(undefined4 **)((char *)this + 0xc) < puVar8) {
+  uVar3 = ((*(int *)&this->portsEnd) - (int)puVar8) + 3U >> 2;
+  if ((*(undefined4 **)&this->portsEnd) < puVar8) {
     uVar3 = 0;
   }
   local_14 = pcVar2;
@@ -100,7 +100,7 @@ void HardwareOutput::findPorts()
     } while (uVar5 != uVar3);
   }
   bVar9 = OISConfiguration::ignoreCom12 != false;
-  *(undefined4 *)((char *)this + 0xc) = *(undefined4 *)((char *)this + 8);
+  (*(undefined4 *)&this->portsEnd) = (*(undefined4 *)&this->portsBegin);
   iVar6 = (uint)bVar9 * 2 + 1;
   do {
     if (iVar6 < 10) {
@@ -121,8 +121,8 @@ void HardwareOutput::findPorts()
         debugPrint("HARDWARE","Ignoring COM1");
       }
       else {
-        strUsingArgs(&stack0xffffff84,"%S",local_34);
-        addPort(this);
+        strUsingArgs((char *)&stack0xffffff84,"%S",local_34);
+        addPort(*(std::string *)&stack0xffffff84);
       }
       CloseHandle(hObject);
       // [seh] local_8 = 0xffffffff;
@@ -168,10 +168,10 @@ void HardwareOutput::initialisePort(int param_1)
   
   // [cookie] local_c = ___security_cookie ^ (uint)&stack0xfffffffc;
   uVar3 = 0;
-  uVar6 = *(int *)((char *)this + 0xc) - *(int *)((char *)this + 8) >> 2;
+  uVar6 = (*(int *)&this->portsEnd) - (*(int *)&this->portsBegin) >> 2;
   if (uVar6 != 0) {
     do {
-      iVar8 = *(int *)(*(int *)((char *)this + 8) + uVar3 * 4);
+      iVar8 = *(int *)((*(int *)&this->portsBegin) + uVar3 * 4);
       if (*(int *)(iVar8 + 0x74) == param_1) {
         if (iVar8 == 0) goto LAB_004160d3;
         goto LAB_004160f8;
@@ -275,7 +275,8 @@ LAB_004160f8:
 
 
 // Ghidra: void __thiscall HardwareOutput::addPort(HardwareOutput *this,char *param_2)
-void HardwareOutput::addPort(char * param_2)
+// PDB: ?addPort@HardwareOutput@@AAEXV?$basic_string@...@Z (by-value std::string)
+void HardwareOutput::addPort(std::string param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -311,15 +312,11 @@ void HardwareOutput::addPort(char * param_2)
   local_34 = this;
   ghidra::str::assign((std::string *)local_2c,"",0);
   // [seh] local_8._0_1_ = 1;
-  pcVar4 = (char *)&param_2;
-  if (0xf < in_stack_00000018) {
-    pcVar4 = param_2;
-  }
-  ghidra::str::append((std::string *)local_2c,pcVar4,in_stack_00000014);
-  pAVar5 = operator_new(0x8c);
+  ghidra::str::append((std::string *)local_2c,(char *)param_2.c_str(),(uint)param_2.size());
+  pAVar5 = (AnimationFrames *)operator_new(0x8c);
   // [seh] local_8._0_1_ = 2;
-  iVar1 = *(int *)((char *)this + 0xc);
-  iVar2 = *(int *)((char *)this + 8);
+  iVar1 = (*(int *)&this->portsEnd);
+  iVar2 = (*(int *)&this->portsBegin);
   local_30 = pAVar5;
   ghidra::str::ctor((std::string *)local_4c,(std::string *)local_2c);
   *(undefined4 *)(pAVar5 + 4) = 0;
@@ -328,7 +325,7 @@ void HardwareOutput::addPort(char * param_2)
   *(undefined4 *)(pAVar5 + 0x10) = 0;
   *(undefined4 *)(pAVar5 + 0x14) = 0;
   // [seh] local_8._0_1_ = 4;
-  *(undefined ***)pAVar5 = HardwareInterface::vftable;
+  *(undefined ***)pAVar5 = (undefined **)(HardwareInterface::vftable);
   ghidra::str::ctor((std::string *)(pAVar5 + 0x18),(std::string *)local_4c);
   *(undefined4 *)(pAVar5 + 0x40) = 0;
   *(undefined4 *)(pAVar5 + 0x44) = 0xf;
@@ -360,18 +357,18 @@ void HardwareOutput::addPort(char * param_2)
     operator_delete(pvVar6,pnVar7);
   }
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-  ppAVar3 = *(AnimationFrames ***)((char *)this + 0xc);
-  if (*(AnimationFrames ***)((char *)this + 0x10) == ppAVar3) {
+  ppAVar3 = (*(AnimationFrames ***)&this->portsEnd);
+  if ((*(AnimationFrames ***)&this->portsCap) == ppAVar3) {
     local_30 = pAVar5;
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 8),ppAVar3,&local_30);
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->portsBegin,ppAVar3,&local_30);
   }
   else {
     *ppAVar3 = pAVar5;
-    *(int *)((char *)this + 0xc) = *(int *)((char *)this + 0xc) + 4;
+    (*(int *)&this->portsEnd) = (*(int *)&this->portsEnd) + 4;
     local_30 = pAVar5;
   }
-  *local_34 = (byte)0x1;
-  *(AnimationFrames **)(local_34 + 4) = local_30;
+  local_34->hasPorts = true;
+  (*(AnimationFrames **)&local_34->latestPort) = local_30;
   if (0xf < local_18) {
     pnVar7 = (nothrow_t *)(local_18 + 1);
     pvVar6 = local_2c[0];
@@ -388,19 +385,6 @@ void HardwareOutput::addPort(char * param_2)
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  if (0xf < in_stack_00000018) {
-    pnVar7 = (nothrow_t *)(in_stack_00000018 + 1);
-    pcVar4 = param_2;
-    if ((nothrow_t *)0xfff < pnVar7) {
-      pcVar4 = *(char **)(param_2 + -4);
-      pnVar7 = (nothrow_t *)(in_stack_00000018 + 0x24);
-      if ((char *)0x1f < param_2 + (-4 - (int)pcVar4)) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pcVar4,pnVar7);
-  }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;

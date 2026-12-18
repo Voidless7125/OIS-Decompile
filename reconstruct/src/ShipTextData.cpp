@@ -16,495 +16,495 @@ ghidra::func_class * ShipTextData::getTextDataFunction(ShipTextDataType param_1)
   
   switch(in_EDX) {
   case 0:
-    std::function<>::ghidra::lib::function_t<>((ghidra::lib::function_t *)in_ECX,returnNoString);
+    ghidra::lib::function_t((ghidra::lib::function_t *)in_ECX,returnNoString);
     return extraout_ECX_00;
   case 1:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = returnNoString;
+    *(code **)(in_ECX + 4) = (code *)returnNoString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 2:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getShipName;
+    *(code **)(in_ECX + 4) = (code *)getShipName;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 3:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getOwnshipCorpLogo;
+    *(code **)(in_ECX + 4) = (code *)getOwnshipCorpLogo;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 4:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngineeringSummary;
+    *(code **)(in_ECX + 4) = (code *)getEngineeringSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 5:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSensorSummary;
+    *(code **)(in_ECX + 4) = (code *)getSensorSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 6:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSensorAdditional;
+    *(code **)(in_ECX + 4) = (code *)getSensorAdditional;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 7:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTubeSummary;
+    *(code **)(in_ECX + 4) = (code *)getTubeSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 8:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTubeAdvancedSummary;
+    *(code **)(in_ECX + 4) = (code *)getTubeAdvancedSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 9:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getStealthRating;
+    *(code **)(in_ECX + 4) = (code *)getStealthRating;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 10:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getOrbit;
+    *(code **)(in_ECX + 4) = (code *)getOrbit;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0xb:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getDesiredOrbit;
+    *(code **)(in_ECX + 4) = (code *)getDesiredOrbit;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0xc:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getDockingProcessString;
+    *(code **)(in_ECX + 4) = (code *)getDockingProcessString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0xd:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getUndockingProcessString;
+    *(code **)(in_ECX + 4) = (code *)getUndockingProcessString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0xe:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSSDockingBayString;
+    *(code **)(in_ECX + 4) = (code *)getSSDockingBayString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0xf:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSSDockingPermit;
+    *(code **)(in_ECX + 4) = (code *)getSSDockingPermit;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x10:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSSName;
+    *(code **)(in_ECX + 4) = (code *)getSSName;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x11:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSSChangeDetails;
+    *(code **)(in_ECX + 4) = (code *)getSSChangeDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x12:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSSRegistration;
+    *(code **)(in_ECX + 4) = (code *)getSSRegistration;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x13:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getRTCommsScreen;
+    *(code **)(in_ECX + 4) = (code *)getRTCommsScreen;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x14:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getPrivateCommsScreen;
+    *(code **)(in_ECX + 4) = (code *)getPrivateCommsScreen;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x15:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getOmegaTabletHeader;
+    *(code **)(in_ECX + 4) = (code *)getOmegaTabletHeader;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x16:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getOmegaTabletScreen;
+    *(code **)(in_ECX + 4) = (code *)getOmegaTabletScreen;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x17:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getOmegaTabletFooter;
+    *(code **)(in_ECX + 4) = (code *)getOmegaTabletFooter;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x18:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getJumpgateState;
+    *(code **)(in_ECX + 4) = (code *)getJumpgateState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x19:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getDepotState;
+    *(code **)(in_ECX + 4) = (code *)getDepotState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSpaceReadings;
+    *(code **)(in_ECX + 4) = (code *)getSpaceReadings;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngModuleData;
+    *(code **)(in_ECX + 4) = (code *)getEngModuleData;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngModuleStats;
+    *(code **)(in_ECX + 4) = (code *)getEngModuleStats;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngModuleName;
+    *(code **)(in_ECX + 4) = (code *)getEngModuleName;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngComponentFilename;
+    *(code **)(in_ECX + 4) = (code *)getEngComponentFilename;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x1f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngComponentData;
+    *(code **)(in_ECX + 4) = (code *)getEngComponentData;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x20:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngAddonFilename;
+    *(code **)(in_ECX + 4) = (code *)getEngAddonFilename;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x21:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngAddonData;
+    *(code **)(in_ECX + 4) = (code *)getEngAddonData;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x22:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngComponentRepair;
+    *(code **)(in_ECX + 4) = (code *)getEngComponentRepair;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x23:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEngModuleRepair;
+    *(code **)(in_ECX + 4) = (code *)getEngModuleRepair;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x24:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getComponentInfo;
+    *(code **)(in_ECX + 4) = (code *)getComponentInfo;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x25:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getJmpDestination;
+    *(code **)(in_ECX + 4) = (code *)getJmpDestination;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x26:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getJmpSpinState;
+    *(code **)(in_ECX + 4) = (code *)getJmpSpinState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x27:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getJmpSolState;
+    *(code **)(in_ECX + 4) = (code *)getJmpSolState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x28:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getHullCondition;
+    *(code **)(in_ECX + 4) = (code *)getHullCondition;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x29:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSensorWaveformSummary;
+    *(code **)(in_ECX + 4) = (code *)getSensorWaveformSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSensorFilterState;
+    *(code **)(in_ECX + 4) = (code *)getSensorFilterState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getPDSState;
+    *(code **)(in_ECX + 4) = (code *)getPDSState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCMState;
+    *(code **)(in_ECX + 4) = (code *)getCMState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCommsSyncData;
+    *(code **)(in_ECX + 4) = (code *)getCommsSyncData;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCommsSyncState;
+    *(code **)(in_ECX + 4) = (code *)getCommsSyncState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x2f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCommsDamageState;
+    *(code **)(in_ECX + 4) = (code *)getCommsDamageState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x30:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCommsModel;
+    *(code **)(in_ECX + 4) = (code *)getCommsModel;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x31:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCommsEmailState;
+    *(code **)(in_ECX + 4) = (code *)getCommsEmailState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x32:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMooringState;
+    *(code **)(in_ECX + 4) = (code *)getMooringState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x33:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMooredCargoState;
+    *(code **)(in_ECX + 4) = (code *)getMooredCargoState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x34:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMooredObjectState;
+    *(code **)(in_ECX + 4) = (code *)getMooredObjectState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x35:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getShipCargoState;
+    *(code **)(in_ECX + 4) = (code *)getShipCargoState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x36:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getShipCargoDetails;
+    *(code **)(in_ECX + 4) = (code *)getShipCargoDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x37:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMooredCargoDetails;
+    *(code **)(in_ECX + 4) = (code *)getMooredCargoDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x38:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCassandraDetails;
+    *(code **)(in_ECX + 4) = (code *)getCassandraDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x39:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCassandraDockingBay;
+    *(code **)(in_ECX + 4) = (code *)getCassandraDockingBay;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getRemoraDockDetails;
+    *(code **)(in_ECX + 4) = (code *)getRemoraDockDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getInfopediaArticleDetails;
+    *(code **)(in_ECX + 4) = (code *)getInfopediaArticleDetails;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getShopStr;
+    *(code **)(in_ECX + 4) = (code *)getShopStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTradeStrTop;
+    *(code **)(in_ECX + 4) = (code *)getTradeStrTop;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTradeStrBottom;
+    *(code **)(in_ECX + 4) = (code *)getTradeStrBottom;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x3f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTradeStrFull;
+    *(code **)(in_ECX + 4) = (code *)getTradeStrFull;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x40:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTradeCommodityIcon;
+    *(code **)(in_ECX + 4) = (code *)getTradeCommodityIcon;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x41:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCompanyStr;
+    *(code **)(in_ECX + 4) = (code *)getCompanyStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x42:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getLoanStr;
+    *(code **)(in_ECX + 4) = (code *)getLoanStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x43:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getContractStr;
+    *(code **)(in_ECX + 4) = (code *)getContractStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x44:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getBountyStr;
+    *(code **)(in_ECX + 4) = (code *)getBountyStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x45:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMechanicStatusStr;
+    *(code **)(in_ECX + 4) = (code *)getMechanicStatusStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x46:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMechanicPodStatusStr;
+    *(code **)(in_ECX + 4) = (code *)getMechanicPodStatusStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x47:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMechanicModuleStatusStr;
+    *(code **)(in_ECX + 4) = (code *)getMechanicModuleStatusStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x48:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMechanicHullSectionStatusStr;
+    *(code **)(in_ECX + 4) = (code *)getMechanicHullSectionStatusStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x49:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMechanicArmamentStatusStr;
+    *(code **)(in_ECX + 4) = (code *)getMechanicArmamentStatusStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSelectedPodIcon;
+    *(code **)(in_ECX + 4) = (code *)getSelectedPodIcon;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getShipSelectedText;
+    *(code **)(in_ECX + 4) = (code *)getShipSelectedText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getWreckStatusText;
+    *(code **)(in_ECX + 4) = (code *)getWreckStatusText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getPassengerInfo;
+    *(code **)(in_ECX + 4) = (code *)getPassengerInfo;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTabletSummary;
+    *(code **)(in_ECX + 4) = (code *)getTabletSummary;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x4f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTabletTranslate;
+    *(code **)(in_ECX + 4) = (code *)getTabletTranslate;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x50:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getTabletNotes;
+    *(code **)(in_ECX + 4) = (code *)getTabletNotes;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x51:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCargoViewText;
+    *(code **)(in_ECX + 4) = (code *)getCargoViewText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x52:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getEmailStateText;
+    *(code **)(in_ECX + 4) = (code *)getEmailStateText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x53:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getPlayerNote;
+    *(code **)(in_ECX + 4) = (code *)getPlayerNote;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x54:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMusicPlayer;
+    *(code **)(in_ECX + 4) = (code *)getMusicPlayer;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x55:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getVersionNotes;
+    *(code **)(in_ECX + 4) = (code *)getVersionNotes;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x56:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCredits;
+    *(code **)(in_ECX + 4) = (code *)getCredits;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x57:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getGameOverText;
+    *(code **)(in_ECX + 4) = (code *)getGameOverText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x58:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getLogStr;
+    *(code **)(in_ECX + 4) = (code *)getLogStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x59:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getCopyrightText;
+    *(code **)(in_ECX + 4) = (code *)getCopyrightText;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5a:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getSelectedScenarioStr;
+    *(code **)(in_ECX + 4) = (code *)getSelectedScenarioStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5b:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getPowerRoomDetail;
+    *(code **)(in_ECX + 4) = (code *)getPowerRoomDetail;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5c:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getMultiplayerChat;
+    *(code **)(in_ECX + 4) = (code *)getMultiplayerChat;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5d:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = returnNoString;
+    *(code **)(in_ECX + 4) = (code *)returnNoString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5e:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = returnNoString;
+    *(code **)(in_ECX + 4) = (code *)returnNoString;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x5f:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getNavCurrentState;
+    *(code **)(in_ECX + 4) = (code *)getNavCurrentState;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x60:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getWaypointETA;
+    *(code **)(in_ECX + 4) = (code *)getWaypointETA;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x61:
     *(undefined ***)in_ECX = std::_Func_impl_no_alloc<>::vftable;
-    *(code **)(in_ECX + 4) = getLocalServerStr;
+    *(code **)(in_ECX + 4) = (code *)getLocalServerStr;
     *(ghidra::func_class **)(in_ECX + 0x24) = in_ECX;
     return in_ECX;
   case 0x62:
-    local_8 = getCurrentServerDetails;
+    local_8 = (code *)getCurrentServerDetails;
     *(undefined4 *)(in_ECX + 0x24) = 0;
     ghidra::lib::_Func_class___Reset
               (in_ECX,(ghidra::lib::class_std__basic_string_t____cdecl_____Ship__int_ *)&local_8);
@@ -517,7 +517,7 @@ ghidra::func_class * ShipTextData::getTextDataFunction(ShipTextDataType param_1)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getCopyrightText(Ship *param_1,int param_2)
-Ship * ShipTextData::getCopyrightText(Ship * param_1, int param_2)
+Ship * ShipTextData::getCopyrightText(Ship * param_1, Ship * param_2)
 
 {
   strUsingArgs((char *)param_1,"`%%(c) 2019 by Flat Earth Games\n`7Objects in Space `%%%s","1.0.8");
@@ -526,7 +526,7 @@ Ship * ShipTextData::getCopyrightText(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getVersionNotes(Ship *param_1,int param_2)
-Ship * ShipTextData::getVersionNotes(Ship * param_1, int param_2)
+Ship * ShipTextData::getVersionNotes(Ship * param_1, Ship * param_2)
 
 {
   strUsingArgs((char *)param_1,
@@ -539,32 +539,32 @@ Ship * ShipTextData::getVersionNotes(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::returnNoString(Ship *param_1,int param_2)
-Ship * ShipTextData::returnNoString(Ship * param_1, int param_2)
+Ship * ShipTextData::returnNoString(Ship * param_1, Ship * param_2)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"",0);
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getShipName(Ship *param_1,int param_2)
-Ship * ShipTextData::getShipName(Ship * param_1, int param_2)
+Ship * ShipTextData::getShipName(Ship * param_1, Ship * param_2)
 
 {
   undefined4 *puVar1;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
-  puVar1 = (undefined4 *)(param_2 + 8);
-  if (0xf < *(uint *)(param_2 + 0x1c)) {
+  puVar1 = (undefined4 *)&param_2->gameObjectName;
+  if (0xf < (*(uint *)((char *)&param_2->gameObjectName + 0x14))) {
     puVar1 = (undefined4 *)*puVar1;
   }
   strUsingArgs((char *)param_1,"`%%%s",puVar1);
@@ -573,7 +573,7 @@ Ship * ShipTextData::getShipName(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getOwnshipCorpLogo(Ship *param_1,int param_2)
-Ship * ShipTextData::getOwnshipCorpLogo(Ship * param_1, int param_2)
+Ship * ShipTextData::getOwnshipCorpLogo(Ship * param_1, Ship * param_2)
 
 {
   bool bVar1;
@@ -583,9 +583,9 @@ Ship * ShipTextData::getOwnshipCorpLogo(Ship * param_1, int param_2)
   uint uVar3;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
@@ -612,16 +612,16 @@ Ship * ShipTextData::getOwnshipCorpLogo(Ship * param_1, int param_2)
       }
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,pcVar2,uVar3);
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getDesiredOrbit(Ship *param_1,int param_2)
-Ship * ShipTextData::getDesiredOrbit(Ship * param_1, int param_2)
+Ship * ShipTextData::getDesiredOrbit(Ship * param_1, Ship * param_2)
 
 {
   char cVar1;
@@ -630,17 +630,17 @@ Ship * ShipTextData::getDesiredOrbit(Ship * param_1, int param_2)
   char *pcVar4;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
-  iVar2 = *(int *)(param_2 + 0xf0);
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  pcVar3 = (&PTR_s_Standard_005e0d74)[iVar2];
-  *param_1 = (byte)0x0;
+  iVar2 = param_2->field_0xf0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  pcVar3 = (char *)(&PTR_s_Standard_005e0d74)[iVar2];
+  *(byte *)(param_1) = 0;
   pcVar4 = pcVar3;
   do {
     cVar1 = *pcVar4;
@@ -652,7 +652,7 @@ Ship * ShipTextData::getDesiredOrbit(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getOrbit(Ship *param_1,int param_2)
-Ship * ShipTextData::getOrbit(Ship * param_1, int param_2)
+Ship * ShipTextData::getOrbit(Ship * param_1, Ship * param_2)
 
 {
   char cVar1;
@@ -661,17 +661,17 @@ Ship * ShipTextData::getOrbit(Ship * param_1, int param_2)
   char *pcVar4;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
-  iVar2 = *(int *)(param_2 + 0xe8);
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  pcVar3 = (&PTR_s_Standard_005e0d74)[iVar2];
-  *param_1 = (byte)0x0;
+  iVar2 = param_2->field_0xe8;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  pcVar3 = (char *)(&PTR_s_Standard_005e0d74)[iVar2];
+  *(byte *)(param_1) = 0;
   pcVar4 = pcVar3;
   do {
     cVar1 = *pcVar4;
@@ -683,7 +683,7 @@ Ship * ShipTextData::getOrbit(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getEngComponentFilename(Ship *param_1,int param_2)
-void ShipTextData::getEngComponentFilename(Ship * param_1, int param_2)
+void ShipTextData::getEngComponentFilename(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -706,32 +706,31 @@ void ShipTextData::getEngComponentFilename(Ship * param_1, int param_2)
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
     local_2c = local_2c & 0xffffff00;
     // [seh] local_8 = 0;
-    if ((*(int *)(param_2 + 0x1e4) == -1) || (iVar1 = *(int *)(param_2 + 0x1dc), iVar1 == -1)) {
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0;
+    if ((param_2->field_0x1e4 == -1) || (iVar1 = param_2->field_0x1dc, iVar1 == -1)) {
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0;
       *(uint *)param_1 = local_2c;
-      *(undefined4 *)(param_1 + 4) = uStack_28;
-      *(undefined4 *)(param_1 + 8) = uStack_24;
-      *(undefined4 *)(param_1 + 0xc) = uStack_20;
-      *(undefined8 *)(param_1 + 0x10) = 0xf00000000;
+      *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+      *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+      *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+      *(undefined8 *)((char *)param_1 + 0x10) = 0xf00000000;
     }
     else {
       uVar5 = uVar3;
-      pSVar4 = SystemManager::getModule
-                         (*(SystemManager **)(param_2 + 0x40),*(int *)(param_2 + 0x1e4));
-      iVar2 = (*(int **)(pSVar4 + 0xc))[iVar1 + 1];
+      pSVar4 = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4);
+      iVar2 = (*(int **)((char *)pSVar4 + 0xc))[iVar1 + 1];
       if (iVar2 == 0) {
         strUsingArgs((char *)param_1,"%s_Empty",
                      (&PTR_s_Slot_HapNode_005e01bc)
-                     [**(int **)(iVar1 * 4 + *(int *)(**(int **)(pSVar4 + 0xc) + 0x50))],uVar5);
+                     [**(int **)(iVar1 * 4 + *(int *)(**(int **)((char *)pSVar4 + 0xc) + 0x50))],uVar5);
       }
       else {
         ghidra::str::ctor
@@ -746,7 +745,7 @@ void ShipTextData::getEngComponentFilename(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getEngAddonFilename(Ship *param_1,int param_2)
-void ShipTextData::getEngAddonFilename(Ship * param_1, int param_2)
+void ShipTextData::getEngAddonFilename(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -767,31 +766,30 @@ void ShipTextData::getEngAddonFilename(Ship * param_1, int param_2)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
     local_2c = local_2c & 0xffffff00;
     // [seh] local_8 = 0;
-    if ((*(int *)(param_2 + 0x1e4) == -1) || (iVar1 = *(int *)(param_2 + 0x1dc), iVar1 == -1)) {
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0;
+    if ((param_2->field_0x1e4 == -1) || (iVar1 = param_2->field_0x1dc, iVar1 == -1)) {
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0;
       *(uint *)param_1 = local_2c;
-      *(undefined4 *)(param_1 + 4) = uStack_28;
-      *(undefined4 *)(param_1 + 8) = uStack_24;
-      *(undefined4 *)(param_1 + 0xc) = uStack_20;
-      *(undefined8 *)(param_1 + 0x10) = 0xf00000000;
+      *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+      *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+      *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+      *(undefined8 *)((char *)param_1 + 0x10) = 0xf00000000;
     }
     else {
-      pSVar3 = SystemManager::getModule
-                         (*(SystemManager **)(param_2 + 0x40),*(int *)(param_2 + 0x1e4));
-      iVar1 = *(int *)(*(int *)(pSVar3 + 0xc) + 0x54 + iVar1 * 4);
+      pSVar3 = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4);
+      iVar1 = *(int *)(*(int *)((char *)pSVar3 + 0xc) + 0x54 + iVar1 * 4);
       if (iVar1 == 0) {
-        *(undefined4 *)(param_1 + 0x10) = 0;
-        *(undefined4 *)(param_1 + 0x14) = 0xf;
-        *param_1 = (byte)0x0;
+        *(undefined4 *)((char *)param_1 + 0x10) = 0;
+        *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+        *(byte *)(param_1) = 0;
         ghidra::str::assign((std::string *)param_1,"Slot_Addon_Empty",0x10);
       }
       else {
@@ -807,7 +805,7 @@ void ShipTextData::getEngAddonFilename(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getEngComponentData(Ship *param_1,int param_2)
-void ShipTextData::getEngComponentData(Ship * param_1, int param_2)
+void ShipTextData::getEngComponentData(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -848,9 +846,9 @@ void ShipTextData::getEngComponentData(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar4;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004ee529;
   }
@@ -858,11 +856,11 @@ void ShipTextData::getEngComponentData(Ship * param_1, int param_2)
   uStack_48 = 0xf;
   local_5c = local_5c & 0xffffff00;
   // [seh] local_8 = 0;
-  uVar13 = *(uint *)(param_2 + 0x1dc);
+  uVar13 = param_2->field_0x1dc;
   if (uVar13 == 0xffffffff) {
     ghidra::str::assign((std::string *)&local_5c,"",0);
 LAB_004edffb:
-    if ((*(int *)(g_gameData + 0xcc) == 0) || (*(int *)(*(int *)(g_gameData + 0xcc) + 0x70) != 1)) {
+    if ((*(int *)((char *)g_gameData + 0xcc) == 0) || (*(int *)(*(int *)((char *)g_gameData + 0xcc) + 0x70) != 1)) {
       pcVar10 = "`&Comp.: `7empty\n";
       uVar4 = 0x11;
     }
@@ -874,12 +872,11 @@ LAB_004edffb:
   }
   else {
     if ((int)uVar13 < 100) {
-      pSVar5 = SystemManager::getModule
-                         (*(SystemManager **)(param_2 + 0x40),*(int *)(param_2 + 0x1e4));
+      pSVar5 = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4);
       if ((((pSVar5 == (ShipModule *)0x0) || ((int)uVar13 < 0)) ||
-          ((uint)(*(int *)(*(int *)(*(int *)(pSVar5 + 8) + 0xd8) + 0x54) -
-                  *(int *)(*(int *)(*(int *)(pSVar5 + 8) + 0xd8) + 0x50) >> 2) <= uVar13)) ||
-         (piVar3 = *(int **)(*(int *)(**(int **)(pSVar5 + 0xc) + 0x50) + uVar13 * 4),
+          ((uint)(*(int *)(*(int *)(*(int *)((char *)pSVar5 + 8) + 0xd8) + 0x54) -
+                  *(int *)(*(int *)(*(int *)((char *)pSVar5 + 8) + 0xd8) + 0x50) >> 2) <= uVar13)) ||
+         (piVar3 = *(int **)(*(int *)(**(int **)((char *)pSVar5 + 0xc) + 0x50) + uVar13 * 4),
          piVar3 == (int *)0x0)) goto LAB_004edffb;
       pbVar6 = (std::string *)
                strUsingArgs((char *)local_2c,"`&Slot : `*%s\n",(&PTR_s_Hap_Node_005e07f4)[*piVar3],
@@ -901,13 +898,13 @@ LAB_004edffb:
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-      pfVar14 = *(float **)(*(int *)(pSVar5 + 0xc) + 4 + *(int *)(param_2 + 0x1dc) * 4);
+      pfVar14 = *(float **)(*(int *)((char *)pSVar5 + 0xc) + 4 + param_2->field_0x1dc * 4);
     }
     else {
       uVar13 = uVar13 - 100;
       if (((int)uVar13 < 0) ||
-         (iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44),
-         (uint)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x48) - iVar2 >> 2) <=
+         (iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x44),
+         (uint)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x48) - iVar2 >> 2) <=
          uVar13)) {
         pfVar14 = (float *)0x0;
         ghidra::str::assign((std::string *)&local_5c,"`&Slot : `7n/a\n",0xf);
@@ -1100,13 +1097,13 @@ LAB_004edffb:
       operator_delete(pvVar11,pnVar12);
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = local_5c;
-  *(undefined4 *)(param_1 + 4) = uStack_58;
-  *(undefined4 *)(param_1 + 8) = uStack_54;
-  *(undefined4 *)(param_1 + 0xc) = uStack_50;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_48,local_4c);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_58;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_54;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_50;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_48,local_4c);
 LAB_004ee529:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -1115,7 +1112,7 @@ LAB_004ee529:
 
 
 // Ghidra: void __cdecl ShipTextData::getEngAddonData(Ship *param_1,int param_2)
-void ShipTextData::getEngAddonData(Ship * param_1, int param_2)
+void ShipTextData::getEngAddonData(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1154,9 +1151,9 @@ void ShipTextData::getEngAddonData(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar3;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -1165,16 +1162,15 @@ void ShipTextData::getEngAddonData(Ship * param_1, int param_2)
     local_44 = local_44 & 0xffffff00;
     // [seh] local_8 = 0;
     uStack_7 = 0;
-    if (*(int *)(param_2 + 0x1dc) == -1) {
+    if (param_2->field_0x1dc == -1) {
       ghidra::str::assign((std::string *)&local_44,"",0);
     }
-    else if ((*(int *)(param_2 + 0x1dc) < 100) &&
-            (pSVar4 = SystemManager::getModule
-                                (*(SystemManager **)(param_2 + 0x40),*(int *)(param_2 + 0x1e4)),
+    else if ((param_2->field_0x1dc < 100) &&
+            (pSVar4 = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4),
             pSVar4 != (ShipModule *)0x0)) {
       pbVar5 = (std::string *)
                strUsingArgs((char *)local_2c,"`&Slot : `*%s Addon\n",
-                            (&PTR_s_Universal_005e028c)[*(int *)(**(int **)(pSVar4 + 0xc) + 0x4c)],
+                            (&PTR_s_Universal_005e028c)[*(int *)(**(int **)((char *)pSVar4 + 0xc) + 0x4c)],
                             uVar3);
       ghidra::lib::basic_string__operator_x3d((std::string *)&local_44,pbVar5);
       if (0xf < local_18) {
@@ -1190,7 +1186,7 @@ void ShipTextData::getEngAddonData(Ship * param_1, int param_2)
         }
         operator_delete(pvVar10,pnVar11);
       }
-      pfVar2 = *(float **)(*(int *)(pSVar4 + 0xc) + 0x54 + *(int *)(param_2 + 0x1dc) * 4);
+      pfVar2 = *(float **)(*(int *)((char *)pSVar4 + 0xc) + 0x54 + param_2->field_0x1dc * 4);
       if (pfVar2 != (float *)0x0) {
         puVar6 = (undefined4 *)((int)pfVar2[1] + 0x38);
         if (0xf < *(uint *)((int)pfVar2[1] + 0x4c)) {
@@ -1301,13 +1297,13 @@ void ShipTextData::getEngAddonData(Ship * param_1, int param_2)
         }
       }
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_44;
-    *(undefined4 *)(param_1 + 4) = uStack_40;
-    *(undefined4 *)(param_1 + 8) = uStack_3c;
-    *(undefined4 *)(param_1 + 0xc) = uStack_38;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -1316,7 +1312,7 @@ void ShipTextData::getEngAddonData(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getComponentInfo(Ship *param_1,int param_2)
-void ShipTextData::getComponentInfo(Ship * param_1, int param_2)
+void ShipTextData::getComponentInfo(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1354,9 +1350,9 @@ void ShipTextData::getComponentInfo(Ship * param_1, int param_2)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -1365,8 +1361,8 @@ void ShipTextData::getComponentInfo(Ship * param_1, int param_2)
     local_44 = local_44 & 0xffffff00;
     // [seh] local_8 = 0;
     pcVar4 = (char *)strUsingArgs((char *)local_2c,"`0Components in storage: %d/%d\n",
-                                  *(int *)(*(int *)(param_2 + 0x1f8) + 0x48) -
-                                  *(int *)(*(int *)(param_2 + 0x1f8) + 0x44) >> 2,0x18,local_14);
+                                  *(int *)((*(int *)&param_2->cargoHold) + 0x48) -
+                                  *(int *)((*(int *)&param_2->cargoHold) + 0x44) >> 2,0x18,local_14);
     // [seh] local_8._0_1_ = 1;
     pcVar10 = pcVar4;
     if (0xf < *(uint *)(pcVar4 + 0x14)) {
@@ -1387,13 +1383,13 @@ void ShipTextData::getComponentInfo(Ship * param_1, int param_2)
       }
       operator_delete(ppppuVar5,pnVar8);
     }
-    uVar11 = *(uint *)(param_2 + 0x1d4);
+    uVar11 = param_2->field_0x1d4;
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
     if (((-1 < (int)uVar11) &&
-        (iVar1 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x44),
-        uVar11 < (uint)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0x48) - iVar1 >> 2)
+        (iVar1 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x44),
+        uVar11 < (uint)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0x48) - iVar1 >> 2)
         )) && (pfVar2 = *(float **)(iVar1 + uVar11 * 4), pfVar2 != (float *)0x0)) {
       fVar3 = pfVar2[1];
       piVar6 = (int *)((int)fVar3 + 0x38);
@@ -1488,13 +1484,13 @@ void ShipTextData::getComponentInfo(Ship * param_1, int param_2)
         operator_delete(ppppuVar5,pnVar8);
       }
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_44;
-    *(undefined4 *)(param_1 + 4) = uStack_40;
-    *(undefined4 *)(param_1 + 8) = uStack_3c;
-    *(undefined4 *)(param_1 + 0xc) = uStack_38;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -1503,7 +1499,7 @@ void ShipTextData::getComponentInfo(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getEngModuleName(Ship *param_1,int param_2)
-void ShipTextData::getEngModuleName(Ship * param_1, int param_2)
+void ShipTextData::getEngModuleName(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1536,9 +1532,9 @@ void ShipTextData::getEngModuleName(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar2;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004eed31;
   }
@@ -1546,15 +1542,15 @@ void ShipTextData::getEngModuleName(Ship * param_1, int param_2)
   uStack_18 = 0xf;
   local_2c = local_2c & 0xffffff00;
   // [seh] local_8 = 0;
-  if (*(int *)(param_2 + 0x1e4) == -1) {
+  if (param_2->field_0x1e4 == -1) {
 LAB_004eec85:
     ghidra::str::append((std::string *)&local_2c,"`7n/a",5);
   }
   else {
-    pSVar3 = (*(SystemManager **)(param_2 + 0x40))->getModule(*(int *)(param_2 + 0x1e4))
+    pSVar3 = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4)
     ;
     if (pSVar3 == (ShipModule *)0x0) goto LAB_004eec85;
-    iVar1 = *(int *)(pSVar3 + 8);
+    iVar1 = *(int *)((char *)pSVar3 + 8);
     piVar6 = (int *)(iVar1 + 8);
     if (0xf < *(uint *)(iVar1 + 0x1c)) {
       piVar6 = (int *)*piVar6;
@@ -1584,13 +1580,13 @@ LAB_004eec85:
       operator_delete(pvVar8,pnVar9);
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = local_2c;
-  *(undefined4 *)(param_1 + 4) = uStack_28;
-  *(undefined4 *)(param_1 + 8) = uStack_24;
-  *(undefined4 *)(param_1 + 0xc) = uStack_20;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
 LAB_004eed31:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -1599,7 +1595,7 @@ LAB_004eed31:
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getJmpDestination(Ship *param_1,int param_2)
-Ship * ShipTextData::getJmpDestination(Ship * param_1, int param_2)
+Ship * ShipTextData::getJmpDestination(Ship * param_1, Ship * param_2)
 
 {
   int *piVar1;
@@ -1607,23 +1603,23 @@ Ship * ShipTextData::getJmpDestination(Ship * param_1, int param_2)
   undefined4 *puVar3;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
-  if (*(int *)(param_2 + 0x50) == -1) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if (param_2->field_0x50 == -1) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"`2Dst: `8none",0xd);
     return param_1;
   }
-  for (puVar3 = *(undefined4 **)(g_gameData + 0x3c); puVar3 != *(undefined4 **)(g_gameData + 0x40);
+  for (puVar3 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar3 != *(undefined4 **)((char *)g_gameData + 0x40);
       puVar3 = puVar3 + 1) {
     piVar1 = (int *)*puVar3;
-    if (*piVar1 == *(int *)(param_2 + 0x50)) goto LAB_004eedcf;
+    if (*piVar1 == param_2->field_0x50) goto LAB_004eedcf;
   }
   piVar1 = (int *)0x0;
 LAB_004eedcf:
@@ -1637,30 +1633,30 @@ LAB_004eedcf:
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getJmpSolState(Ship *param_1,int param_2)
-Ship * ShipTextData::getJmpSolState(Ship * param_1, int param_2)
+Ship * ShipTextData::getJmpSolState(Ship * param_1, Ship * param_2)
 
 {
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
-  if (*(float *)(param_2 + 0x5c) <= 0.0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if (param_2->field_0x5c <= 0.0) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"`2Sol.: `80%",0xc);
     return param_1;
   }
-  strUsingArgs((char *)param_1,"`2Sol.: `%c%.0f%%",0x37,(double)*(float *)(param_2 + 0x5c));
+  strUsingArgs((char *)param_1,"`2Sol.: `%c%.0f%%",0x37,(double)param_2->field_0x5c);
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getJmpSpinState(Ship *param_1,int param_2)
-Ship * ShipTextData::getJmpSpinState(Ship * param_1, int param_2)
+Ship * ShipTextData::getJmpSpinState(Ship * param_1, Ship * param_2)
 
 {
   float fVar1;
@@ -1669,14 +1665,14 @@ Ship * ShipTextData::getJmpSpinState(Ship * param_1, int param_2)
   undefined4 uVar4;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
-  fVar1 = *(float *)(param_2 + 0x58);
-  if ((0.0 <= fVar1) && (iVar2 = *(int *)(*(int *)(param_2 + 0x40) + 0x14), iVar2 != 0)) {
+  fVar1 = param_2->field_0x58;
+  if ((0.0 <= fVar1) && (iVar2 = *(int *)(param_2->field_0x40 + 0x14), iVar2 != 0)) {
     if (fVar1 == 0.0) {
       uVar4 = 0x25;
     }
@@ -1686,25 +1682,24 @@ Ship * ShipTextData::getJmpSpinState(Ship * param_1, int param_2)
         uVar4 = 0x37;
       }
     }
-    iVar3 = ComponentInterfaceInstance::getEfficiencyPercent
-                      (*(ComponentInterfaceInstance **)(*(int *)(*(int *)(iVar2 + 4) + 0x14) + 0xc))
+    iVar3 = (*(ComponentInterfaceInstance **)(*(int *)(*(int *)(iVar2 + 4) + 0x14) + 0xc))->getEfficiencyPercent()
     ;
     strUsingArgs((char *)param_1,"`2Spin: `%c%d%%",uVar4,
-                 (int)(100.0 - (*(float *)(param_2 + 0x58) /
+                 (int)(100.0 - (param_2->field_0x58 /
                                (*(float *)(*(int *)(iVar2 + 8) + 0x108) *
                                (((float)iVar3 / 100.0 - 1.0) * -1.0 + 1.0))) * 100.0));
     return param_1;
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"`2Spin: `80%",0xc);
   return param_1;
 }
 
 
 // Ghidra: void __cdecl ShipTextData::getHullCondition(Ship *param_1,int param_2)
-void ShipTextData::getHullCondition(Ship * param_1, int param_2)
+void ShipTextData::getHullCondition(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1728,7 +1723,7 @@ void ShipTextData::getHullCondition(Ship * param_1, int param_2)
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar1;
-  iVar2 = ((Ship *)param_2)->getHullDamagePercent();
+  iVar2 = param_2->getHullDamagePercent();
   if (iVar2 < 4) {
     uVar6 = 9;
     pcVar5 = "`0nominal";
@@ -1779,7 +1774,7 @@ void ShipTextData::getHullCondition(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getEngComponentRepair(Ship *param_1,int param_2)
-void ShipTextData::getEngComponentRepair(Ship * param_1, int param_2)
+void ShipTextData::getEngComponentRepair(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -1815,10 +1810,10 @@ void ShipTextData::getEngComponentRepair(Ship * param_1, int param_2)
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar3;
-  if ((param_2 == 0) || (*(int *)(param_2 + 0x1dc) < 100)) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if ((param_2 == 0) || (param_2->field_0x1dc < 100)) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004ef2f9;
   }
@@ -1827,11 +1822,11 @@ void ShipTextData::getEngComponentRepair(Ship * param_1, int param_2)
   local_44 = local_44 & 0xffffff00;
   // [seh] local_8 = 0;
   pfVar2 = *(float **)
-            (*(int *)(*(int *)(param_2 + 0x1f8) + 0x44) + -400 + *(int *)(param_2 + 0x1dc) * 4);
+            (*(int *)((*(int *)&param_2->cargoHold) + 0x44) + -400 + param_2->field_0x1dc * 4);
   if (*pfVar2 == 100.0) {
     ghidra::str::append((std::string *)&local_44,"`2State: `7no repair needed",0x1b);
   }
-  else if (*(float *)(param_2 + 0x154) == 0.0) {
+  else if ((*(float *)&param_2->field_0x154) == 0.0) {
     // [seh] local_8 = 1;
     local_1c = 0;
     local_18 = 0xf;
@@ -1905,13 +1900,13 @@ LAB_004ef21d:
   else {
     ghidra::str::append((std::string *)&local_44,"`2State: `$repairing",0x14);
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = local_44;
-  *(undefined4 *)(param_1 + 4) = uStack_40;
-  *(undefined4 *)(param_1 + 8) = uStack_3c;
-  *(undefined4 *)(param_1 + 0xc) = uStack_38;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
 LAB_004ef2f9:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -1920,10 +1915,9 @@ LAB_004ef2f9:
 
 
 // Ghidra: void __cdecl ShipTextData::getEngModuleRepair(Ship *param_1,int param_2)
-void ShipTextData::getEngModuleRepair(Ship * param_1, int param_2)
+void ShipTextData::getEngModuleRepair(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined1 uVar1;
   uint uVar2;
@@ -1949,7 +1943,7 @@ void ShipTextData::getEngModuleRepair(Ship * param_1, int param_2)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] local_8 = 0xff;
@@ -1959,10 +1953,10 @@ void ShipTextData::getEngModuleRepair(Ship * param_1, int param_2)
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar2;
-  if ((param_2 == 0) || (*(int *)(param_2 + 0x1e4) == -1)) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if ((param_2 == 0) || (param_2->field_0x1e4 == -1)) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004ef90f;
   }
@@ -1971,7 +1965,7 @@ void ShipTextData::getEngModuleRepair(Ship * param_1, int param_2)
   local_44 = local_44 & 0xffffff00;
   // [seh] local_8 = 0;
   uStack_7 = 0;
-  this_ = (*(SystemManager **)(param_2 + 0x40))->getModule(*(int *)(param_2 + 0x1e4));
+  this_ = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4);
   if (this_ != (ShipModule *)0x0) {
     pcVar3 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 1;
@@ -2058,7 +2052,7 @@ void ShipTextData::getEngModuleRepair(Ship * param_1, int param_2)
         pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8 = 5;
       }
-      ghidra::str::append((std::string *)&local_44,pbVar4);
+      ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
       // [seh] local_8 = 0;
       if (0xf < local_18) {
         pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -2148,8 +2142,7 @@ LAB_004ef6fd:
       }
       operator_delete(pvVar7,pnVar8);
     }
-    iVar6 = ComponentInterfaceInstance::getEfficiencyPercent
-                      (*(ComponentInterfaceInstance **)((char *)this_ + 0xc));
+    iVar6 = (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent();
     if (iVar6 < 0x65) {
       (*(ComponentInterfaceInstance **)((char *)this_ + 0xc))->getEfficiencyPercent()
       ;
@@ -2179,13 +2172,13 @@ LAB_004ef6b4:
       operator_delete(pvVar7,pnVar8);
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = local_44;
-  *(undefined4 *)(param_1 + 4) = uStack_40;
-  *(undefined4 *)(param_1 + 8) = uStack_3c;
-  *(undefined4 *)(param_1 + 0xc) = uStack_38;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
 LAB_004ef90f:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -2194,13 +2187,13 @@ LAB_004ef90f:
 
 
 // Ghidra: void __cdecl ShipTextData::getEngModuleStats(Ship *param_1,int param_2)
-void ShipTextData::getEngModuleStats(Ship * param_1, int param_2)
+void ShipTextData::getEngModuleStats(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   float *pfVar1;
   uint uVar2;
-  ShipModule *this;
+  ShipModule *this_loc;
   char *pcVar3;
   undefined4 uVar4;
   std::string *pbVar5;
@@ -2237,9 +2230,9 @@ void ShipTextData::getEngModuleStats(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar2;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004f02a1;
   }
@@ -2248,17 +2241,17 @@ void ShipTextData::getEngModuleStats(Ship * param_1, int param_2)
   local_2c = local_2c & 0xffffff00;
   // [seh] local_8 = 0;
   uStack_7 = 0;
-  if ((*(int *)(param_2 + 0x1e4) == -1) ||
-     (this = (*(SystemManager **)(param_2 + 0x40))->getModule(*(int *)(param_2 + 0x1e4))
-     , this == (ShipModule *)0x0)) {
+  if ((param_2->field_0x1e4 == -1) ||
+     (this_loc = ((*(SystemManager **)&param_2->field_0x40))->getModule(param_2->field_0x1e4)
+     , this_loc == (ShipModule *)0x0)) {
     ghidra::str::append((std::string *)&local_2c,"`7n/a",5);
   }
   else {
-    if (((char *)this)[99] == (byte)0x0) {
+    if (((char *)this_loc)[99] == (byte)0x0) {
       pcVar7 = "`0PM: `8off\n";
       uVar11 = 0xc;
     }
-    else if (((char *)this)[0x62] == (byte)0x0) {
+    else if (((char *)this_loc)[0x62] == (byte)0x0) {
       uVar11 = 0xf;
       pcVar7 = "`0PM: `7normal\n";
     }
@@ -2268,12 +2261,12 @@ void ShipTextData::getEngModuleStats(Ship * param_1, int param_2)
     }
     ghidra::str::append((std::string *)&local_2c,pcVar7,uVar11);
     ghidra::str::append((std::string *)&local_2c,"\n`7`aq\n",7);
-    if (*(float *)((char *)this + 0x78) == 0.0) {
+    if (*(float *)((char *)this_loc + 0x78) == 0.0) {
       ghidra::str::append((std::string *)&local_2c,"`0Em: `7nil\n",0xc);
     }
     else {
       pcVar3 = (char *)strUsingArgs((char *)local_44,"`0Em: `!%.2f`2dBw\n",
-                                    (double)*(float *)((char *)this + 0x78),uVar2);
+                                    (double)*(float *)((char *)this_loc + 0x78),uVar2);
       // [seh] local_8 = 1;
       pcVar7 = pcVar3;
       if (0xf < *(uint *)(pcVar3 + 0x14)) {
@@ -2297,9 +2290,9 @@ LAB_004efa8e:
         operator_delete(pvVar8,pnVar9);
       }
     }
-    fVar12 = (float)*(int *)(*(int *)((char *)this + 8) + 0xd4);
+    fVar12 = (float)*(int *)(*(int *)((char *)this_loc + 8) + 0xd4);
     fVar13 = fVar12;
-    (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEmissionsModifier();
+    (*(ComponentInterfaceInstance **)((char *)this_loc + 0xc))->getEmissionsModifier();
     pcVar3 = (char *)strUsingArgs((char *)local_44,"`0NE: `!%.2f`2dBw\n",
                                   (double)(fVar13 * fVar12 + fVar12));
     // [seh] local_8 = 2;
@@ -2322,16 +2315,16 @@ LAB_004efa8e:
       }
       operator_delete(pvVar8,pnVar9);
     }
-    fVar12 = (float)*(int *)(*(int *)((char *)this + 8) + 0xcc);
+    fVar12 = (float)*(int *)(*(int *)((char *)this_loc + 8) + 0xcc);
     fVar13 = fVar12;
-    (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEmissionsModifier();
+    (*(ComponentInterfaceInstance **)((char *)this_loc + 0xc))->getEmissionsModifier();
     if (fVar13 * fVar12 + fVar12 <= 0.0) {
       ghidra::str::append((std::string *)&local_2c,"`0HE: `8n/a\n",0xc);
     }
     else {
-      fVar12 = (float)*(int *)(*(int *)((char *)this + 8) + 0xcc);
+      fVar12 = (float)*(int *)(*(int *)((char *)this_loc + 8) + 0xcc);
       fVar13 = fVar12;
-      (*(ComponentInterfaceInstance **)((char *)this + 0xc))->getEmissionsModifier()
+      (*(ComponentInterfaceInstance **)((char *)this_loc + 0xc))->getEmissionsModifier()
       ;
       pcVar3 = (char *)strUsingArgs((char *)local_44,"`0HE: `!%.2f`2dBw\n",
                                     (double)(fVar13 * fVar12 + fVar12));
@@ -2356,7 +2349,7 @@ LAB_004efa8e:
         operator_delete(pvVar8,pnVar9);
       }
     }
-    if (*(float *)((char *)this + 0x78) == 0.0) {
+    if (*(float *)((char *)this_loc + 0x78) == 0.0) {
       ghidra::str::append((std::string *)&local_2c,"`0Fq: `7n/a\n",0xc);
     }
     else {
@@ -2384,7 +2377,7 @@ LAB_004efa8e:
     }
     ghidra::str::append((std::string *)&local_2c,"\n`7`ap\n",7);
     uVar10 = 0x32;
-    local_48 = *(float *)(*(int *)((char *)this + 8) + 200);
+    local_48 = *(float *)(*(int *)((char *)this_loc + 8) + 200);
     if (local_48 <= 0.0) {
       pcVar7 = "`0Pg: `7n/a\n";
       fVar13 = local_48;
@@ -2392,24 +2385,24 @@ LAB_004efda5:
       ghidra::str::append((std::string *)&local_2c,pcVar7,0xc);
     }
     else {
-      if ((((char *)this)[99] == (byte)0x0) ||
-         ((this)->getCurrentGenerationRate(), local_48 == 0.0)) {
+      if ((((char *)this_loc)[99] == (byte)0x0) ||
+         ((this_loc)->getCurrentGenerationRate(), local_48 == 0.0)) {
         pcVar7 = "`0Pg: `7nil\n";
         fVar13 = local_48;
         goto LAB_004efda5;
       }
-      if (((char *)this)[99] == (byte)0x0) {
+      if (((char *)this_loc)[99] == (byte)0x0) {
         local_48 = 0.0;
         fVar13 = 0.0;
       }
       else {
-        (this)->getCurrentGenerationRate();
-        if (((char *)this)[99] == (byte)0x0) {
+        (this_loc)->getCurrentGenerationRate();
+        if (((char *)this_loc)[99] == (byte)0x0) {
           fVar13 = 0.0;
         }
         else {
           fVar13 = local_48;
-          (this)->getCurrentGenerationRate();
+          (this_loc)->getCurrentGenerationRate();
         }
       }
       uVar4 = 0x32;
@@ -2419,7 +2412,7 @@ LAB_004efda5:
       pbVar5 = (std::string *)
                strUsingArgs((char *)local_44,"`0Pg: `%c%.2f`2kW/s\n",uVar4,(double)local_48);
       // [seh] local_8 = 5;
-      ghidra::str::append((std::string *)&local_2c,pbVar5);
+      ghidra::str::append((std::string *)&local_2c,*(std::string *)pbVar5);
       // [seh] local_8 = 0;
       if (0xf < local_30) {
         pnVar9 = (nothrow_t *)(local_30 + 1);
@@ -2435,15 +2428,15 @@ LAB_004efda5:
         operator_delete(pvVar8,pnVar9);
       }
     }
-    (this)->getCurrentPowerDrain();
+    (this_loc)->getCurrentPowerDrain();
     if (fVar13 == 0.0) {
       ghidra::str::append((std::string *)&local_2c,"`0Pd: `7nil\n",0xc);
     }
     else {
-      (this)->getCurrentPowerDrain();
+      (this_loc)->getCurrentPowerDrain();
       dVar14 = (double)fVar13;
       dVar15 = dVar14;
-      (this)->getCurrentPowerDrain();
+      (this_loc)->getCurrentPowerDrain();
       if (0.0 < SUB84(dVar14,0)) {
         uVar10 = 0x24;
       }
@@ -2470,17 +2463,17 @@ LAB_004efda5:
       }
     }
     ghidra::str::append((std::string *)&local_2c,"\n`7`ao\n",7);
-    if (*(float *)(*(int *)((char *)this + 8) + 0xc4) == 0.0) {
+    if (*(float *)(*(int *)((char *)this_loc + 8) + 0xc4) == 0.0) {
       ghidra::str::append((std::string *)&local_2c,"`0Cp: `7n/a\n",0xc);
       ghidra::str::append((std::string *)&local_2c,"`0Mp: `7n/a\n",0xc);
     }
     else {
       uVar10 = 0x24;
-      if (*(float *)((char *)this + 0x5c) == 0.0) {
+      if (*(float *)((char *)this_loc + 0x5c) == 0.0) {
         uVar10 = 0x37;
       }
       pcVar3 = (char *)strUsingArgs((char *)local_44,"`0Cp: `%c%.2f`2kw\n",uVar10,
-                                    (double)*(float *)((char *)this + 0x5c));
+                                    (double)*(float *)((char *)this_loc + 0x5c));
       // [seh] local_8 = 7;
       pcVar7 = pcVar3;
       if (0xf < *(uint *)(pcVar3 + 0x14)) {
@@ -2502,7 +2495,7 @@ LAB_004efda5:
         operator_delete(pvVar8,pnVar9);
       }
       pcVar3 = (char *)strUsingArgs((char *)local_44,"`0Mp: `$%.2f`2kw\n",
-                                    (double)*(float *)(*(int *)((char *)this + 8) + 0xc4));
+                                    (double)*(float *)(*(int *)((char *)this_loc + 8) + 0xc4));
       // [seh] local_8 = 8;
       pcVar7 = pcVar3;
       if (0xf < *(uint *)(pcVar3 + 0x14)) {
@@ -2524,7 +2517,7 @@ LAB_004efda5:
         operator_delete(pvVar8,pnVar9);
       }
     }
-    iVar6 = *(int *)((char *)this + 0xc);
+    iVar6 = *(int *)((char *)this_loc + 0xc);
     uVar2 = 0;
     uVar11 = 0;
     if (*(int *)(iVar6 + 4) != 0) {
@@ -2588,15 +2581,15 @@ LAB_004efda5:
     }
     ghidra::str::append((std::string *)&local_2c,"\n`7`ar\n",7);
     local_48 = 0.0;
-    if (*(int *)(*(int *)(*(int *)((char *)this + 8) + 0xd8) + 0x54) -
-        *(int *)(*(int *)(*(int *)((char *)this + 8) + 0xd8) + 0x50) >> 2 != 0) {
+    if (*(int *)(*(int *)(*(int *)((char *)this_loc + 8) + 0xd8) + 0x54) -
+        *(int *)(*(int *)(*(int *)((char *)this_loc + 8) + 0xd8) + 0x50) >> 2 != 0) {
       do {
-        pfVar1 = *(float **)((int)local_48 * 4 + 4 + *(int *)((char *)this + 0xc));
+        pfVar1 = *(float **)((int)local_48 * 4 + 4 + *(int *)((char *)this_loc + 0xc));
         if (pfVar1 == (float *)0x0) {
           pcVar7 = (char *)strUsingArgs((char *)local_44,"`%%%02d: `8%s",local_48);
           // [seh] local_8 = 10;
         }
-        else if (((char *)this)[99] == (byte)0x0) {
+        else if (((char *)this_loc)[99] == (byte)0x0) {
           fVar13 = *pfVar1;
           if (fVar13 == 100.0) {
             uVar10 = 0x30;
@@ -2633,7 +2626,7 @@ LAB_004efda5:
           }
           operator_delete(pvVar8,pnVar9);
         }
-        iVar6 = *(int *)((int)local_48 * 4 + 0x54 + *(int *)((char *)this + 0xc));
+        iVar6 = *(int *)((int)local_48 * 4 + 0x54 + *(int *)((char *)this_loc + 0xc));
         if (iVar6 == 0) {
           pcVar7 = "\n";
           uVar2 = 1;
@@ -2660,17 +2653,17 @@ LAB_004f0256:
         }
         local_48 = (float)((int)local_48 + 1);
       } while ((uint)local_48 <
-               (uint)(*(int *)(*(int *)(*(int *)((char *)this + 8) + 0xd8) + 0x54) -
-                      *(int *)(*(int *)(*(int *)((char *)this + 8) + 0xd8) + 0x50) >> 2));
+               (uint)(*(int *)(*(int *)(*(int *)((char *)this_loc + 8) + 0xd8) + 0x54) -
+                      *(int *)(*(int *)(*(int *)((char *)this_loc + 8) + 0xd8) + 0x50) >> 2));
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = local_2c;
-  *(undefined4 *)(param_1 + 4) = uStack_28;
-  *(undefined4 *)(param_1 + 8) = uStack_24;
-  *(undefined4 *)(param_1 + 0xc) = uStack_20;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
 LAB_004f02a1:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -2679,7 +2672,7 @@ LAB_004f02a1:
 
 
 // Ghidra: void __cdecl ShipTextData::getEngModuleData(Ship *param_1,int param_2)
-void ShipTextData::getEngModuleData(Ship * param_1, int param_2)
+void ShipTextData::getEngModuleData(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -2717,9 +2710,9 @@ void ShipTextData::getEngModuleData(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar2;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -2727,19 +2720,19 @@ void ShipTextData::getEngModuleData(Ship * param_1, int param_2)
     uStack_30 = 0xf;
     local_44 = local_44 & 0xffffff00;
     // [seh] local_8 = 0;
-    iVar5 = *(int *)(param_2 + 0x1e4);
+    iVar5 = param_2->field_0x1e4;
     if (iVar5 == -1) {
       ghidra::str::append((std::string *)&local_44,"`0**no module selected**",0x18);
     }
     else {
-      pSVar3 = (*(SystemManager **)(param_2 + 0x40))->getModule(iVar5);
+      pSVar3 = ((*(SystemManager **)&param_2->field_0x40))->getModule(iVar5);
       if (pSVar3 == (ShipModule *)0x0) {
         if (iVar5 < 0) {
           ghidra::str::append((std::string *)&local_44,"`0**No module selected**",0x18);
         }
       }
       else {
-        iVar5 = *(int *)(pSVar3 + 8);
+        iVar5 = *(int *)((char *)pSVar3 + 8);
         piVar9 = (int *)(iVar5 + 8);
         if (0xf < *(uint *)(iVar5 + 0x1c)) {
           piVar9 = (int *)*piVar9;
@@ -2749,7 +2742,7 @@ void ShipTextData::getEngModuleData(Ship * param_1, int param_2)
           puVar7 = (undefined4 *)*puVar7;
         }
         pcVar11 = " `$**connected**";
-        if (pSVar3[99] == (byte)0x0) {
+        if (((byte *)pSVar3)[99] == (byte)0x0) {
           pcVar11 = " `7**disconnected**";
         }
         pcVar4 = (char *)strUsingArgs((char *)local_5c,"`0Module: `2%s %s%s\n",puVar7,piVar9,pcVar11
@@ -2778,14 +2771,13 @@ void ShipTextData::getEngModuleData(Ship * param_1, int param_2)
         local_18 = 0xf;
         local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
         // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-        if (pSVar3[99] == (byte)0x0) {
-          iVar5 = ComponentInterfaceInstance::damagePercent
-                            (*(ComponentInterfaceInstance **)(pSVar3 + 0xc));
-          if (*(int *)(*(int *)(pSVar3 + 8) + 0xdc) < iVar5) {
+        if (((byte *)pSVar3)[99] == (byte)0x0) {
+          iVar5 = (*(ComponentInterfaceInstance **)((char *)pSVar3 + 0xc))->damagePercent();
+          if (*(int *)(*(int *)((char *)pSVar3 + 8) + 0xdc) < iVar5) {
             ghidra::str::append((std::string *)local_2c,"`0",2);
           }
           else if (iVar5 < 0x33) {
-            if (*(int *)(*(int *)(pSVar3 + 8) + 0xe0) < iVar5) {
+            if (*(int *)(*(int *)((char *)pSVar3 + 8) + 0xe0) < iVar5) {
               ghidra::str::append((std::string *)local_2c,"`^",2);
             }
             else {
@@ -2854,13 +2846,13 @@ void ShipTextData::getEngModuleData(Ship * param_1, int param_2)
         }
       }
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_44;
-    *(undefined4 *)(param_1 + 4) = uStack_40;
-    *(undefined4 *)(param_1 + 8) = uStack_3c;
-    *(undefined4 *)(param_1 + 0xc) = uStack_38;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -2869,10 +2861,9 @@ void ShipTextData::getEngModuleData(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getEngineeringSummary(Ship *param_1,int param_2)
-void ShipTextData::getEngineeringSummary(Ship * param_1, int param_2)
+void ShipTextData::getEngineeringSummary(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SystemManager *this_;
   char cVar1;
@@ -2907,9 +2898,9 @@ void ShipTextData::getEngineeringSummary(Ship * param_1, int param_2)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -2940,8 +2931,8 @@ LAB_004f0690:
       operator_delete(pvVar4,pnVar5);
     }
     ghidra::str::append((std::string *)&local_44,"`%Engineering Status:\n",0x16);
-    if (*(SystemManager **)(param_2 + 0x40) != (SystemManager *)0x0) {
-      (*(SystemManager **)(param_2 + 0x40))->getModule(1, true);
+    if ((*(SystemManager **)&param_2->field_0x40) != (SystemManager *)0x0) {
+      ((*(SystemManager **)&param_2->field_0x40))->getModule(1, true);
     }
     pcVar2 = (char *)strUsingArgs((char *)local_2c,"  `0Reactor`2: %s\n");
     // [seh] local_8._0_1_ = 2;
@@ -2964,7 +2955,7 @@ LAB_004f0690:
       }
       operator_delete(pvVar4,pnVar5);
     }
-    this_ = *(SystemManager **)(param_2 + 0x40);
+    this_ = (*(SystemManager **)&param_2->field_0x40);
     fVar11 = 0.0;
     piVar6 = *(int **)((char *)this_ + 0x3c);
     for (iVar7 = *(int *)((char *)this_ + 0x40) - (int)piVar6 >> 2; iVar7 != 0; iVar7 = iVar7 + -1) {
@@ -2998,10 +2989,10 @@ LAB_004f0690:
       }
       operator_delete(pvVar4,pnVar5);
     }
-    (*(SystemManager **)(param_2 + 0x40))->totalPossiblePower();
+    ((*(SystemManager **)&param_2->field_0x40))->totalPossiblePower();
     dVar10 = (double)fVar11;
     dVar12 = dVar10;
-    (*(SystemManager **)(param_2 + 0x40))->totalCurrentPower();
+    ((*(SystemManager **)&param_2->field_0x40))->totalCurrentPower();
     pcVar2 = (char *)strUsingArgs((char *)local_2c,"  `$PWR Store`2: %.2fmw/%.2fmw\n",
                                   (double)SUB84(dVar10,0),dVar12);
     // [seh] local_8._0_1_ = 4;
@@ -3024,7 +3015,7 @@ LAB_004f0690:
       }
       operator_delete(pvVar4,pnVar5);
     }
-    (*(SystemManager **)(param_2 + 0x40))->totalPowerDrain();
+    ((*(SystemManager **)&param_2->field_0x40))->totalPowerDrain();
     pcVar2 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8._0_1_ = 5;
     pcVar3 = pcVar2;
@@ -3046,13 +3037,12 @@ LAB_004f0690:
       }
       operator_delete(pvVar4,pnVar5);
     }
-    iVar7 = *(int *)(param_2 + 0x40);
+    iVar7 = param_2->field_0x40;
     uVar8 = 0;
     if (*(int *)(iVar7 + 0x40) - *(int *)(iVar7 + 0x3c) >> 2 != 0) {
       do {
-        ComponentInterfaceInstance::getEfficiencyPercent
-                  (*(ComponentInterfaceInstance **)
-                    (*(int *)(*(int *)(iVar7 + 0x3c) + uVar8 * 4) + 0xc));
+        (*(ComponentInterfaceInstance **)
+                    (*(int *)(*(int *)(iVar7 + 0x3c) + uVar8 * 4) + 0xc))->getEfficiencyPercent();
         uVar8 = uVar8 + 1;
       } while (uVar8 < (uint)(*(int *)(iVar7 + 0x40) - *(int *)(iVar7 + 0x3c) >> 2));
     }
@@ -3080,7 +3070,7 @@ LAB_004f0690:
     ghidra::str::append((std::string *)&local_44,"\n`0Module State`2:\n\n",0x14);
     iVar9 = 0;
     local_48 = 0;
-    iVar7 = *(int *)(param_2 + 0x40);
+    iVar7 = param_2->field_0x40;
     if (*(int *)(iVar7 + 0x40) - *(int *)(iVar7 + 0x3c) >> 2 != 0) {
       do {
         piVar6 = *(int **)(*(int *)(iVar7 + 0x3c) + local_48 * 4);
@@ -3139,16 +3129,16 @@ LAB_004f0690:
           }
         }
         local_48 = local_48 + 1;
-        iVar7 = *(int *)(param_2 + 0x40);
+        iVar7 = param_2->field_0x40;
       } while (local_48 < (uint)(*(int *)(iVar7 + 0x40) - *(int *)(iVar7 + 0x3c) >> 2));
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_44;
-    *(undefined4 *)(param_1 + 4) = uStack_40;
-    *(undefined4 *)(param_1 + 8) = uStack_3c;
-    *(undefined4 *)(param_1 + 0xc) = uStack_38;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -3157,7 +3147,7 @@ LAB_004f0690:
 
 
 // Ghidra: void __cdecl ShipTextData::getStealthRating(Ship *param_1,int param_2)
-void ShipTextData::getStealthRating(Ship * param_1, int param_2)
+void ShipTextData::getStealthRating(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -3181,9 +3171,9 @@ void ShipTextData::getStealthRating(Ship * param_1, int param_2)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -3191,12 +3181,12 @@ void ShipTextData::getStealthRating(Ship * param_1, int param_2)
     uStack_18 = 0xf;
     local_2c = local_2c & 0xffffff00;
     // [seh] local_8 = 0;
-    if (*(int *)(param_2 + 0xd4) == 3) {
+    if (param_2->field_0x0d4 == 3) {
       uVar3 = 1;
       pcVar2 = "0";
     }
     else {
-      fVar1 = *(float *)(param_2 + 0xe0);
+      fVar1 = (*(float *)&param_2->pad_0x0e0);
       if (fVar1 <= 200.0) {
         uVar3 = 1;
         if (fVar1 <= 160.0) {
@@ -3247,13 +3237,13 @@ void ShipTextData::getStealthRating(Ship * param_1, int param_2)
       }
     }
     ghidra::str::append((std::string *)&local_2c,pcVar2,uVar3);
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_2c;
-    *(undefined4 *)(param_1 + 4) = uStack_28;
-    *(undefined4 *)(param_1 + 8) = uStack_24;
-    *(undefined4 *)(param_1 + 0xc) = uStack_20;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -3262,10 +3252,9 @@ void ShipTextData::getStealthRating(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getTubeSummary(Ship *param_1,int param_2)
-void ShipTextData::getTubeSummary(Ship * param_1, int param_2)
+void ShipTextData::getTubeSummary(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   Weapon *this_;
@@ -3301,11 +3290,11 @@ void ShipTextData::getTubeSummary(Ship * param_1, int param_2)
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar3;
-  if (((param_2 == 0) || (*(int *)(param_2 + 0x1b4) == -1)) ||
-     (*(int *)(*(int *)(param_2 + 0x40) + 0x20) == 0)) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if (((param_2 == 0) || (param_2->field_0x1b4 == -1)) ||
+     (*(int *)(param_2->field_0x40 + 0x20) == 0)) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004f12c1;
   }
@@ -3314,10 +3303,10 @@ void ShipTextData::getTubeSummary(Ship * param_1, int param_2)
   local_2c = local_2c & 0xffffff00;
   // [seh] local_8 = 0;
   ghidra::str::append((std::string *)&local_2c,"`2Type : ",9);
-  iVar1 = *(int *)(*(int *)(param_2 + 0x40) + 0x20);
-  this_ = *(Weapon **)(iVar1 + 0x38 + *(int *)(param_2 + 0x1b4) * 4);
+  iVar1 = *(int *)(param_2->field_0x40 + 0x20);
+  this_ = *(Weapon **)(iVar1 + 0x38 + param_2->field_0x1b4 * 4);
   if (this_ == (Weapon *)0x0) {
-    if ((float)(*(int *)(param_2 + 0x1b4) + -1) < *(float *)(*(int *)(iVar1 + 8) + 0x104)) {
+    if ((float)(param_2->field_0x1b4 + -1) < *(float *)(*(int *)(iVar1 + 8) + 0x104)) {
       pcVar8 = "`7unloaded";
       uVar3 = 10;
     }
@@ -3398,7 +3387,7 @@ LAB_004f0e17:
     if (bVar2) {
       pbVar6 = (std::string *)strUsingArgs((char *)local_44,"\n`2Wrhd.: `7%s");
       // [seh] local_8._0_1_ = 3;
-      ghidra::str::append((std::string *)&local_2c,pbVar6);
+      ghidra::str::append((std::string *)&local_2c,*(std::string *)pbVar6);
       // [seh] local_8._0_1_ = 0;
       if (0xf < local_30) {
         pnVar10 = (nothrow_t *)(local_30 + 1);
@@ -3414,11 +3403,9 @@ LAB_004f0e17:
         operator_delete(pvVar9,pnVar10);
       }
     }
-    iVar1 = *(int *)(*(int *)(param_2 + 0x40) + 0x20);
-    iVar7 = ComponentInterfaceInstance::getEfficiencyPercent
-                      (*(ComponentInterfaceInstance **)(iVar1 + 0xc));
-    Weapon::getCurrentCalculatedPowerPercantage
-              (this_,(int)(((float)iVar7 / 100.0) * 0.5 *
+    iVar1 = *(int *)(param_2->field_0x40 + 0x20);
+    iVar7 = (*(ComponentInterfaceInstance **)(iVar1 + 0xc))->getEfficiencyPercent();
+    (this_)->getCurrentCalculatedPowerPercantage((int)(((float)iVar7 / 100.0) * 0.5 *
                          *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 4) + 0x20) + 8) + 0x108)));
     pcVar5 = (char *)strUsingArgs((char *)local_44,"\n`2Batt.: `$%d%%");
     // [seh] local_8._0_1_ = 4;
@@ -3538,7 +3525,7 @@ LAB_004f11c8:
                strUsingArgs((char *)local_5c,"\n`2DTT. : `$%.2fGm",(double)*(float *)((char *)this_ + 0x41c))
       ;
       // [seh] local_8 = CONCAT31(local_8._1_3_,8);
-      ghidra::str::append((std::string *)&local_2c,pbVar6);
+      ghidra::str::append((std::string *)&local_2c,*(std::string *)pbVar6);
       if (0xf < local_48) {
         pnVar10 = (nothrow_t *)(local_48 + 1);
         pvVar9 = local_5c[0];
@@ -3554,13 +3541,13 @@ LAB_004f11c8:
       }
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = local_2c;
-  *(undefined4 *)(param_1 + 4) = uStack_28;
-  *(undefined4 *)(param_1 + 8) = uStack_24;
-  *(undefined4 *)(param_1 + 0xc) = uStack_20;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
 LAB_004f12c1:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -3569,10 +3556,10 @@ LAB_004f12c1:
 
 
 // Ghidra: void __cdecl ShipTextData::getTubeAdvancedSummary(Ship *param_1,int param_2)
-void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
+void ShipTextData::getTubeAdvancedSummary(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
+  std::string m3Soln;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   Weapon *this_;
@@ -3606,14 +3593,14 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   bVar4 = false;
-  if ((((param_2 == 0) || (*(int *)(param_2 + 0x1b4) == -1)) ||
-      (piVar1 = *(int **)(*(int *)(param_2 + 0x40) + 0x20), piVar1 == (int *)0x0)) ||
+  if ((((param_2 == 0) || (param_2->field_0x1b4 == -1)) ||
+      (piVar1 = *(int **)(param_2->field_0x40 + 0x20), piVar1 == (int *)0x0)) ||
      ((cVar2 = (**(code **)(*piVar1 + 0x10))(0,local_14), cVar2 == '\0' ||
-      (cVar2 = (**(code **)(**(int **)(*(int *)(param_2 + 0x40) + 0x20) + 0x1c))(), cVar2 == '\0')))
+      (cVar2 = (**(code **)(**(int **)(param_2->field_0x40 + 0x20) + 0x1c))(), cVar2 == '\0')))
      ) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -3622,7 +3609,7 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
     // [seh] local_8 = 0;
     this_ = *(Weapon **)
-            (*(int *)(*(int *)(param_2 + 0x40) + 0x20) + 0x38 + *(int *)(param_2 + 0x1b4) * 4);
+            (*(int *)(param_2->field_0x40 + 0x20) + 0x38 + param_2->field_0x1b4 * 4);
     if (this_ == (Weapon *)0x0) {
       pcVar8 = "n/a";
     }
@@ -3638,7 +3625,7 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
     }
     pbVar6 = (std::string *)strUsingArgs((char *)local_44,"`2Reg. : `%c%s\n",uVar5,pcVar8);
     // [seh] local_8._0_1_ = 1;
-    ghidra::str::append((std::string *)local_2c,pbVar6);
+    ghidra::str::append((std::string *)local_2c,*(std::string *)pbVar6);
     // [seh] local_8._0_1_ = 0;
     if (0xf < local_30) {
       pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -3665,7 +3652,7 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
     iVar7 = 0x38 - (uint)(this_ != (Weapon *)0x0);
     pbVar6 = (std::string *)strUsingArgs((char *)local_44,"`2Type : `%c%s\n",iVar7,pcVar8);
     // [seh] local_8._0_1_ = 2;
-    ghidra::str::append((std::string *)local_2c,pbVar6);
+    ghidra::str::append((std::string *)local_2c,*(std::string *)pbVar6);
     // [seh] local_8._0_1_ = 0;
     if (0xf < local_30) {
       pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -3693,7 +3680,7 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
                               (&PTR_s_Explosive_005e15f8)[*(int *)(*(int *)((char *)this_ + 0x388) + 0x194)])
         ;
         // [seh] local_8._0_1_ = 3;
-        ghidra::str::append((std::string *)local_2c,pbVar6);
+        ghidra::str::append((std::string *)local_2c,*(std::string *)pbVar6);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_30) {
           pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -3712,16 +3699,14 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
       else {
         ghidra::str::append((std::string *)local_2c,"`2Wrhd : `!Probe\n",0x11);
       }
-      iVar7 = *(int *)(*(int *)(param_2 + 0x40) + 0x20);
-      iVar9 = ComponentInterfaceInstance::getEfficiencyPercent
-                        (*(ComponentInterfaceInstance **)(iVar7 + 0xc));
-      iVar7 = Weapon::getCurrentCalculatedPowerPercantage
-                        (this_,(int)(((float)iVar9 / 100.0) * 0.5 *
+      iVar7 = *(int *)(param_2->field_0x40 + 0x20);
+      iVar9 = (*(ComponentInterfaceInstance **)(iVar7 + 0xc))->getEfficiencyPercent();
+      iVar7 = (this_)->getCurrentCalculatedPowerPercantage((int)(((float)iVar9 / 100.0) * 0.5 *
                                    *(float *)(*(int *)(*(int *)(*(int *)(iVar7 + 4) + 0x20) + 8) +
                                              0x108)));
       pbVar6 = (std::string *)strUsingArgs((char *)local_44,"`2Batt.: `$%d%%\n",iVar7);
       // [seh] local_8._0_1_ = 4;
-      ghidra::str::append((std::string *)local_2c,pbVar6);
+      ghidra::str::append((std::string *)local_2c,*(std::string *)pbVar6);
       // [seh] local_8._0_1_ = 0;
       if (0xf < local_30) {
         pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -3743,7 +3728,7 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
     }
     pbVar6 = (std::string *)strUsingArgs((char *)local_44,"`2Targ.: %s\n",pcVar8);
     // [seh] local_8._0_1_ = 5;
-    ghidra::str::append((std::string *)local_2c,pbVar6);
+    ghidra::str::append((std::string *)local_2c,*(std::string *)pbVar6);
     // [seh] local_8._0_1_ = 0;
     if (0xf < local_30) {
       pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -3762,16 +3747,15 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
       pcVar8 = "`8n/a";
     }
     else {
-      pcVar8 = (char *)(this_)->getSolutionString();
+      // PDB: Weapon::getSolutionString returns std::string by value
+      m3Soln = (this_)->getSolutionString();
+      pcVar8 = (char *)m3Soln.c_str();
       // [seh] local_8._0_1_ = 6;
       bVar4 = true;
-      if (0xf < *(uint *)(pcVar8 + 0x14)) {
-        pcVar8 = *(char **)pcVar8;
-      }
     }
     pbVar6 = (std::string *)strUsingArgs((char *)local_44,"`2Soln.: %s\n",pcVar8);
     // [seh] local_8 = 7;
-    ghidra::str::append((std::string *)local_2c,pbVar6);
+    ghidra::str::append((std::string *)local_2c,*(std::string *)pbVar6);
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
     if (0xf < local_30) {
       pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -3838,8 +3822,8 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
         uVar12 = 8;
         pcVar8 = "`@active";
       }
-      else if ((float)(*(int *)(param_2 + 0x1b4) + -1) <
-               *(float *)(*(int *)(*(int *)(*(int *)(param_2 + 0x40) + 0x20) + 8) + 0x104)) {
+      else if ((float)(param_2->field_0x1b4 + -1) <
+               *(float *)(*(int *)(*(int *)(param_2->field_0x40 + 0x20) + 8) + 0x104)) {
         uVar12 = 10;
         pcVar8 = "`7unloaded";
       }
@@ -3871,14 +3855,14 @@ void ShipTextData::getTubeAdvancedSummary(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getSSName(Ship *param_1,int param_2)
-Ship * ShipTextData::getSSName(Ship * param_1, int param_2)
+Ship * ShipTextData::getSSName(Ship * param_1, Ship * param_2)
 
 {
   int iVar1;
   int *piVar2;
   char cVar3;
   
-  iVar1 = *(int *)(param_2 + 0x178);
+  iVar1 = (*(int *)&param_2->dockTarget);
   piVar2 = (int *)(iVar1 + 8);
   if (0xf < *(uint *)(iVar1 + 0x1c)) {
     piVar2 = (int *)*piVar2;
@@ -3895,7 +3879,7 @@ Ship * ShipTextData::getSSName(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getSSDockingBayString(Ship *param_1,int param_2)
-void ShipTextData::getSSDockingBayString(Ship * param_1, int param_2)
+void ShipTextData::getSSDockingBayString(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -3927,10 +3911,10 @@ void ShipTextData::getSSDockingBayString(Ship * param_1, int param_2)
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar3;
-  if ((param_2 == 0) || (iVar1 = *(int *)(param_2 + 0x178), iVar1 == 0)) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if ((param_2 == 0) || (iVar1 = (*(int *)&param_2->dockTarget), iVar1 == 0)) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -4044,8 +4028,8 @@ void ShipTextData::getSSDockingBayString(Ship * param_1, int param_2)
       }
       ghidra::str::append((std::string *)&local_2c,"`%Docking Port 4A-4C ->\n",0x18);
       ghidra::str::append((std::string *)&local_2c,"`%<- Main Promenade\n",0x14);
-      puVar7 = (undefined4 *)(param_2 + 8);
-      if (0xf < *(uint *)(param_2 + 0x1c)) {
+      puVar7 = (undefined4 *)&param_2->gameObjectName;
+      if (0xf < (*(uint *)((char *)&param_2->gameObjectName + 0x14))) {
         puVar7 = (undefined4 *)*puVar7;
       }
       pcVar5 = (char *)strUsingArgs((char *)local_44,"`%%4A: `7%s\n",puVar7);
@@ -4072,13 +4056,13 @@ void ShipTextData::getSSDockingBayString(Ship * param_1, int param_2)
       ghidra::str::append((std::string *)&local_2c,"`%4B: `7empty\n",0xe);
       ghidra::str::append((std::string *)&local_2c,"`%4C: `7empty",0xd);
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_2c;
-    *(undefined4 *)(param_1 + 4) = uStack_28;
-    *(undefined4 *)(param_1 + 8) = uStack_24;
-    *(undefined4 *)(param_1 + 0xc) = uStack_20;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -4087,11 +4071,11 @@ void ShipTextData::getSSDockingBayString(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getSSDockingPermit(Ship *param_1,int param_2)
-void ShipTextData::getSSDockingPermit(Ship * param_1, int param_2)
+void ShipTextData::getSSDockingPermit(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
-  SpaceStation *this;
+  SpaceStation *this_loc;
   char *pcVar1;
   std::string *pbVar2;
   char *pcVar3;
@@ -4118,12 +4102,12 @@ void ShipTextData::getSSDockingPermit(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if ((param_2 != 0) && (this = *(SpaceStation **)(param_2 + 0x178), this != (SpaceStation *)0x0)) {
+  if ((param_2 != 0) && (this_loc = (*(SpaceStation **)&param_2->dockTarget), this_loc != (SpaceStation *)0x0)) {
     bVar6 = false;
-    if (*(int *)((char *)this + 0x254) != 0) {
-      bVar6 = *(int *)(*(int *)((char *)this + 0x254) + 0x158) == 1;
+    if (*(int *)((char *)this_loc + 0x254) != 0) {
+      bVar6 = *(int *)(*(int *)((char *)this_loc + 0x254) + 0x158) == 1;
     }
-    if ((bVar6) && (*(int *)((char *)this + 0x390) != 0)) {
+    if ((bVar6) && (*(int *)((char *)this_loc + 0x390) != 0)) {
       local_34 = 0;
       local_30 = 0xf;
       local_44[0] = (void *)((uint)local_44[0] & 0xffffff00);
@@ -4279,11 +4263,11 @@ void ShipTextData::getSSDockingPermit(Ship * param_1, int param_2)
         operator_delete(pvVar4,pnVar5);
       }
       ghidra::str::ctor
-                ((std::string *)&uStack_88,(std::string *)(param_2 + 0x238));
+                ((std::string *)&uStack_88,(std::string *)&param_2->field_0x238);
       // [seh] local_8._0_1_ = 8;
       ghidra::any_singleton();
       // [seh] local_8._0_1_ = 0;
-      NameManager::getLocationForRego();
+      NameManager::getLocationForRego(*(std::string *)(&uStack_88));
       // [seh] local_8._0_1_ = 9;
       pcVar1 = (char *)strUsingArgs((char *)local_5c);
       // [seh] local_8._0_1_ = 10;
@@ -4326,17 +4310,17 @@ void ShipTextData::getSSDockingPermit(Ship * param_1, int param_2)
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-      if ((*(char *)(*(int *)(param_2 + 0x254) + 0xe0) != '\0') &&
-         (g_gameLogic[0x11d] == (byte)0x0)) {
+      if ((*(char *)((*(int *)&param_2->shipClass) + 0xe0) != '\0') &&
+         (((byte *)g_gameLogic)[0x11d] == (byte)0x0)) {
         ghidra::str::append((std::string *)local_44,"\n`$** INVALID REGO **",0x15);
       }
       ghidra::str::append((std::string *)local_44,"\n\n",2);
-      bVar6 = (this)->shipHasDockingClearance((Ship *)param_2);
+      bVar6 = (this_loc)->shipHasDockingClearance(param_2);
       if (bVar6) {
         pbVar2 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8 = CONCAT31(local_8._1_3_,0xb);
 LAB_004f2169:
-        ghidra::str::append((std::string *)local_44,pbVar2);
+        ghidra::str::append((std::string *)local_44,*(std::string *)pbVar2);
         if (0xf < local_18) {
           pnVar5 = (nothrow_t *)(local_18 + 1);
           pvVar4 = local_2c[0];
@@ -4349,7 +4333,7 @@ LAB_004f2169:
         }
       }
       else {
-        if (0 < (int)*(float *)(*(int *)((char *)this + 0x390) + 0xd0)) {
+        if (0 < (int)*(float *)(*(int *)((char *)this_loc + 0x390) + 0xd0)) {
           pbVar2 = (std::string *)strUsingArgs((char *)local_2c);
           // [seh] local_8 = CONCAT31(local_8._1_3_,0xc);
           goto LAB_004f2169;
@@ -4377,9 +4361,9 @@ LAB_004f2198:
       goto LAB_004f223f;
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"",0);
 LAB_004f223f:
   // [seh] ExceptionList = local_10;
@@ -4389,7 +4373,7 @@ LAB_004f223f:
 
 
 // Ghidra: void __cdecl ShipTextData::getSSRegistration(Ship *param_1,int param_2)
-void ShipTextData::getSSRegistration(Ship * param_1, int param_2)
+void ShipTextData::getSSRegistration(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -4423,8 +4407,8 @@ void ShipTextData::getSSRegistration(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if ((param_2 != 0) && (*(int *)(param_2 + 0x178) != 0)) {
-    iVar1 = *(int *)(*(int *)(param_2 + 0x178) + 0x254);
+  if ((param_2 != 0) && ((*(int *)&param_2->dockTarget) != 0)) {
+    iVar1 = *(int *)((*(int *)&param_2->dockTarget) + 0x254);
     bVar6 = false;
     if (iVar1 != 0) {
       bVar6 = *(int *)(iVar1 + 0x158) == 1;
@@ -4546,11 +4530,11 @@ void ShipTextData::getSSRegistration(Ship * param_1, int param_2)
         }
         operator_delete(pvVar4,pnVar5);
       }
-      ghidra::str::ctor(abStack_84,(std::string *)(param_2 + 0x238));
+      ghidra::str::ctor(abStack_84,(std::string *)&param_2->field_0x238);
       // [seh] local_8._0_1_ = 6;
       ghidra::any_singleton();
       // [seh] local_8._0_1_ = 0;
-      NameManager::getLocationForRego();
+      NameManager::getLocationForRego(*(std::string *)(abStack_84));
       // [seh] local_8._0_1_ = 7;
       uStack_7c = 0x4f2594;
       pcVar2 = (char *)strUsingArgs((char *)local_5c);
@@ -4594,23 +4578,23 @@ void ShipTextData::getSSRegistration(Ship * param_1, int param_2)
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-      if ((*(char *)(*(int *)(param_2 + 0x254) + 0xe0) != '\0') &&
-         (g_gameLogic[0x11d] == (byte)0x0)) {
+      if ((*(char *)((*(int *)&param_2->shipClass) + 0xe0) != '\0') &&
+         (((byte *)g_gameLogic)[0x11d] == (byte)0x0)) {
         ghidra::str::append((std::string *)&local_44,"\n`$** INVALID REGO **",0x15);
       }
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0;
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0;
       *(uint *)param_1 = local_44;
-      *(undefined4 *)(param_1 + 4) = uStack_40;
-      *(undefined4 *)(param_1 + 8) = uStack_3c;
-      *(undefined4 *)(param_1 + 0xc) = uStack_38;
-      *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+      *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+      *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+      *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+      *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
       goto LAB_004f26b5;
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"",0);
 LAB_004f26b5:
   // [seh] ExceptionList = local_10;
@@ -4620,7 +4604,7 @@ LAB_004f26b5:
 
 
 // Ghidra: void __cdecl ShipTextData::getSSChangeDetails(Ship *param_1,int param_2)
-void ShipTextData::getSSChangeDetails(Ship * param_1, int param_2)
+void ShipTextData::getSSChangeDetails(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -4653,8 +4637,8 @@ void ShipTextData::getSSChangeDetails(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if ((param_2 != 0) && (*(int *)(param_2 + 0x178) != 0)) {
-    iVar1 = *(int *)(*(int *)(param_2 + 0x178) + 0x254);
+  if ((param_2 != 0) && ((*(int *)&param_2->dockTarget) != 0)) {
+    iVar1 = *(int *)((*(int *)&param_2->dockTarget) + 0x254);
     bVar6 = false;
     if (iVar1 != 0) {
       bVar6 = *(int *)(iVar1 + 0x158) == 1;
@@ -4667,7 +4651,7 @@ void ShipTextData::getSSChangeDetails(Ship * param_1, int param_2)
       // [seh] local_8 = 0;
       local_84[0] = (std::string)0x0;
       ghidra::str::assign(local_84,"",0);
-      bVar6 = ShipData::checkCanChangeDetails(param_2,0);
+      bVar6 = ShipData::checkCanChangeDetails(nullptr, 0, *(std::string *)(local_84));
       if (bVar6) {
         uStack_7c = 0x4f27b7;
         pcVar2 = (char *)strUsingArgs((char *)local_44);
@@ -4691,11 +4675,11 @@ void ShipTextData::getSSChangeDetails(Ship * param_1, int param_2)
           }
           operator_delete(pvVar4,pnVar5);
         }
-        ghidra::str::ctor(local_84,(std::string *)(param_2 + 0x238));
+        ghidra::str::ctor(local_84,(std::string *)&param_2->field_0x238);
         // [seh] local_8._0_1_ = 2;
         ghidra::any_singleton();
         // [seh] local_8._0_1_ = 0;
-        NameManager::getLocationForRego();
+        NameManager::getLocationForRego(*(std::string *)(local_84));
         // [seh] local_8._0_1_ = 3;
         uStack_7c = 0x4f2853;
         pcVar2 = (char *)strUsingArgs((char *)local_44);
@@ -4762,25 +4746,25 @@ LAB_004f2946:
           goto LAB_004f2946;
         }
       }
-      if (*(char *)(*(int *)(param_2 + 0x254) + 0xe0) != '\0') {
+      if (*(char *)((*(int *)&param_2->shipClass) + 0xe0) != '\0') {
         ghidra::str::append
                   ((std::string *)&local_2c,
                    "\n\n`$Warning: vessel does not have valid registration; details cannot be changed."
                    ,0x50);
       }
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0;
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0;
       *(uint *)param_1 = local_2c;
-      *(undefined4 *)(param_1 + 4) = uStack_28;
-      *(undefined4 *)(param_1 + 8) = uStack_24;
-      *(undefined4 *)(param_1 + 0xc) = uStack_20;
-      *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+      *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+      *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+      *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+      *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
       goto LAB_004f29ae;
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"",0);
 LAB_004f29ae:
   // [seh] ExceptionList = local_10;
@@ -4790,10 +4774,9 @@ LAB_004f29ae:
 
 
 // Ghidra: void __cdecl ShipTextData::getDockingProcessString(Ship *param_1,int param_2)
-void ShipTextData::getDockingProcessString(Ship * param_1, int param_2)
+void ShipTextData::getDockingProcessString(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   MetaGameAction **ppMVar2;
@@ -4842,18 +4825,18 @@ LAB_004f2cb7:
   else {
     local_84[0] = (std::string)0x0;
     ghidra::str::assign(local_84,"",0);
-    bVar3 = ShipData::checkDockedWithEarthgate(param_2,0);
+    bVar3 = ShipData::checkDockedWithEarthgate(nullptr, 0, *(std::string *)(local_84));
     if (!bVar3) {
 LAB_004f2a64:
-      if (((*(int *)(param_2 + 0xd4) == 3) && (*(int *)(param_2 + 0xf8) == 1)) &&
-         (iVar16 = *(int *)(param_2 + 0x178), iVar16 != 0)) {
+      if (((param_2->field_0x0d4 == 3) && (param_2->field_0xf8 == 1)) &&
+         (iVar16 = (*(int *)&param_2->dockTarget), iVar16 != 0)) {
         local_1c = 0;
         uStack_18 = 0xf;
         local_2c = local_2c & 0xffffff00;
         // [seh] local_8 = 0;
         iVar1 = *(int *)(iVar16 + 0x254);
         local_58 = 0;
-        iVar6 = (int)((((float)*(int *)(iVar1 + 0x15c) - *(float *)(param_2 + 0x108)) /
+        iVar6 = (int)((((float)*(int *)(iVar1 + 0x15c) - param_2->field_0x108) /
                       (float)*(int *)(iVar1 + 0x15c)) * 100.0);
         iVar7 = *(int *)(iVar1 + 0x170) - *(int *)(iVar1 + 0x16c);
         iVar1 = iVar7 >> 0x1f;
@@ -4874,7 +4857,7 @@ LAB_004f2a64:
                   pbVar5 = (std::string *)strUsingArgs((char *)local_44);
                   // [seh] local_8._0_1_ = 1;
                 }
-                ghidra::str::append((std::string *)&local_2c,pbVar5);
+                ghidra::str::append((std::string *)&local_2c,*(std::string *)pbVar5);
                 // [seh] local_8 = (uint)local_8._1_3_ << 8;
                 if (0xf < local_30) {
                   pnVar10 = (nothrow_t *)(local_30 + 1);
@@ -4893,8 +4876,8 @@ LAB_004f2a64:
               }
               else {
                 uVar15 = 0;
-                ppMVar2 = *(MetaGameAction ***)(param_2 + 0x274);
-                piVar4 = *(int **)(param_2 + 0x270);
+                ppMVar2 = (*(MetaGameAction ***)&param_2->field_0x274);
+                piVar4 = (*(int **)&param_2->field_0x270);
                 uVar9 = (int)ppMVar2 - (int)piVar4 >> 2;
                 if (uVar9 != 0) {
                   do {
@@ -4903,18 +4886,18 @@ LAB_004f2a64:
                     piVar4 = piVar4 + 1;
                   } while (uVar15 < uVar9);
                 }
-                if (*(MetaGameAction ***)(param_2 + 0x278) == ppMVar2) {
+                if ((*(MetaGameAction ***)&param_2->field_0x278) == ppMVar2) {
                   ghidra::lib::vector___Emplace_reallocate
-                            ((ghidra::vector *)(param_2 + 0x270),ppMVar2,ppMVar11);
+                            ((ghidra::vector *)&param_2->field_0x270,ppMVar2,ppMVar11);
                 }
                 else {
                   *ppMVar2 = *ppMVar11;
-                  *(int *)(param_2 + 0x274) = *(int *)(param_2 + 0x274) + 4;
+                  param_2->field_0x274 = param_2->field_0x274 + 4;
                 }
                 iVar16 = -1;
                 pMVar14 = ppMVar11[9];
                 uStack_7c = 0x4f2b9d;
-                pSVar12 = (Ship *)param_2;
+                pSVar12 = param_2;
                 this_ = ghidra::any_singleton();
                 uStack_7c = 0x4f2ba4;
                 (this_)->playSound(pSVar12, (Sound)pMVar14, iVar16);
@@ -4923,30 +4906,30 @@ LAB_004f2a64:
 LAB_004f2c4a:
             local_50 = local_50 + 0x2c;
             local_58 = local_58 + 1;
-            iVar16 = *(int *)(param_2 + 0x178);
+            iVar16 = (*(int *)&param_2->dockTarget);
           } while (local_58 <
                    (uint)((*(int *)(*(int *)(iVar16 + 0x254) + 0x170) -
                           *(int *)(*(int *)(iVar16 + 0x254) + 0x16c)) / 0x2c));
         }
-        *(undefined4 *)(param_1 + 0x10) = 0;
-        *(undefined4 *)(param_1 + 0x14) = 0;
+        *(undefined4 *)((char *)param_1 + 0x10) = 0;
+        *(undefined4 *)((char *)param_1 + 0x14) = 0;
         *(uint *)param_1 = local_2c;
-        *(undefined4 *)(param_1 + 4) = uStack_28;
-        *(undefined4 *)(param_1 + 8) = uStack_24;
-        *(undefined4 *)(param_1 + 0xc) = uStack_20;
-        *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+        *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+        *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+        *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+        *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
         goto LAB_004f2cd6;
       }
       goto LAB_004f2cb7;
     }
-    if (*(int *)(param_2 + 0xd4) != 3) goto LAB_004f2cb7;
-    if (*(int *)(param_2 + 0xf8) == 1) goto LAB_004f2a64;
+    if (param_2->field_0x0d4 != 3) goto LAB_004f2cb7;
+    if (param_2->field_0xf8 == 1) goto LAB_004f2a64;
     uVar15 = 0x19;
     pcVar13 = "`%JUMPGATE SYNC: `^Error.";
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,pcVar13,uVar15);
 LAB_004f2cd6:
   // [seh] ExceptionList = local_10;
@@ -4956,10 +4939,9 @@ LAB_004f2cd6:
 
 
 // Ghidra: void __cdecl ShipTextData::getUndockingProcessString(Ship *param_1,int param_2)
-void ShipTextData::getUndockingProcessString(Ship * param_1, int param_2)
+void ShipTextData::getUndockingProcessString(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   MetaGameAction **ppMVar2;
@@ -4998,11 +4980,11 @@ void ShipTextData::getUndockingProcessString(Ship * param_1, int param_2)
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar3;
-  if ((((param_2 == 0) || (*(int *)(param_2 + 0xd4) != 3)) || (*(int *)(param_2 + 0xf8) != 3)) ||
-     (iVar15 = *(int *)(param_2 + 0x178), iVar15 == 0)) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if ((((param_2 == 0) || (param_2->field_0x0d4 != 3)) || (param_2->field_0xf8 != 3)) ||
+     (iVar15 = (*(int *)&param_2->dockTarget), iVar15 == 0)) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -5012,7 +4994,7 @@ void ShipTextData::getUndockingProcessString(Ship * param_1, int param_2)
     // [seh] local_8 = 0;
     iVar1 = *(int *)(iVar15 + 0x254);
     local_58 = 0;
-    iVar6 = (int)((((float)*(int *)(iVar1 + 0x15c) - *(float *)(param_2 + 0x108)) /
+    iVar6 = (int)((((float)*(int *)(iVar1 + 0x15c) - param_2->field_0x108) /
                   (float)*(int *)(iVar1 + 0x15c)) * 100.0);
     iVar7 = *(int *)(iVar1 + 0x17c) - *(int *)(iVar1 + 0x178);
     iVar1 = iVar7 >> 0x1f;
@@ -5046,7 +5028,7 @@ void ShipTextData::getUndockingProcessString(Ship * param_1, int param_2)
               pbVar4 = (std::string *)strUsingArgs((char *)local_44,pMVar13,piVar5,uVar3);
               // [seh] local_8._0_1_ = 1;
             }
-            ghidra::str::append((std::string *)&local_2c,pbVar4);
+            ghidra::str::append((std::string *)&local_2c,*(std::string *)pbVar4);
             // [seh] local_8 = (uint)local_8._1_3_ << 8;
             if (0xf < local_30) {
               pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -5065,8 +5047,8 @@ void ShipTextData::getUndockingProcessString(Ship * param_1, int param_2)
           }
           else {
             uVar8 = 0;
-            ppMVar2 = *(MetaGameAction ***)(param_2 + 0x274);
-            piVar5 = *(int **)(param_2 + 0x270);
+            ppMVar2 = (*(MetaGameAction ***)&param_2->field_0x274);
+            piVar5 = (*(int **)&param_2->field_0x270);
             uVar10 = (int)ppMVar2 - (int)piVar5 >> 2;
             if (uVar10 != 0) {
               do {
@@ -5075,16 +5057,16 @@ void ShipTextData::getUndockingProcessString(Ship * param_1, int param_2)
                 piVar5 = piVar5 + 1;
               } while (uVar8 < uVar10);
             }
-            if (*(MetaGameAction ***)(param_2 + 0x278) == ppMVar2) {
-              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(param_2 + 0x270),ppMVar2,ppMVar12);
+            if ((*(MetaGameAction ***)&param_2->field_0x278) == ppMVar2) {
+              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&param_2->field_0x270,ppMVar2,ppMVar12);
             }
             else {
               *ppMVar2 = *ppMVar12;
-              *(int *)(param_2 + 0x274) = *(int *)(param_2 + 0x274) + 4;
+              param_2->field_0x274 = param_2->field_0x274 + 4;
             }
             iVar15 = -1;
             pMVar13 = ppMVar12[9];
-            pSVar14 = (Ship *)param_2;
+            pSVar14 = param_2;
             this_ = ghidra::any_singleton();
             (this_)->playSound(pSVar14, (Sound)pMVar13, iVar15);
           }
@@ -5092,18 +5074,18 @@ void ShipTextData::getUndockingProcessString(Ship * param_1, int param_2)
 LAB_004f2f1a:
         local_4c = local_4c + 0x2c;
         local_58 = local_58 + 1;
-        iVar15 = *(int *)(param_2 + 0x178);
+        iVar15 = (*(int *)&param_2->dockTarget);
       } while (local_58 <
                (uint)((*(int *)(*(int *)(iVar15 + 0x254) + 0x17c) -
                       *(int *)(*(int *)(iVar15 + 0x254) + 0x178)) / 0x2c));
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_2c;
-    *(undefined4 *)(param_1 + 4) = uStack_28;
-    *(undefined4 *)(param_1 + 8) = uStack_24;
-    *(undefined4 *)(param_1 + 0xc) = uStack_20;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -5112,7 +5094,7 @@ LAB_004f2f1a:
 
 
 // Ghidra: void __cdecl ShipTextData::getJumpgateState(Ship *param_1,int param_2)
-void ShipTextData::getJumpgateState(Ship * param_1, int param_2)
+void ShipTextData::getJumpgateState(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -5150,10 +5132,10 @@ void ShipTextData::getJumpgateState(Ship * param_1, int param_2)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if ((param_2 == 0) ||
-     (pSVar1 = *(SpaceStation **)(param_2 + 0x178), pSVar1 == (SpaceStation *)0x0)) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+     (pSVar1 = (*(SpaceStation **)&param_2->dockTarget), pSVar1 == (SpaceStation *)0x0)) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -5162,12 +5144,12 @@ void ShipTextData::getJumpgateState(Ship * param_1, int param_2)
     local_2c = (void *)((uint)local_2c & 0xffffff00);
     // [seh] local_8 = 0;
     uStack_7 = 0;
-    piVar7 = *(int **)(g_gameData + 0x3c);
-    if (piVar7 == *(int **)(g_gameData + 0x40)) {
+    piVar7 = *(int **)((char *)g_gameData + 0x3c);
+    if (piVar7 == *(int **)((char *)g_gameData + 0x40)) {
 LAB_004f3080:
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0xf;
-      *param_1 = (byte)0x0;
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+      *(byte *)(param_1) = 0;
       ghidra::str::assign((std::string *)param_1,"",0);
       if (0xf < uStack_18) {
         pnVar10 = (nothrow_t *)(uStack_18 + 1);
@@ -5184,9 +5166,9 @@ LAB_004f3080:
       }
     }
     else {
-      while (piVar2 = (int *)*piVar7, *piVar2 != *(int *)(pSVar1 + 0x38c)) {
+      while (piVar2 = (int *)*piVar7, *piVar2 != *(int *)((char *)pSVar1 + 0x38c)) {
         piVar7 = piVar7 + 1;
-        if (piVar7 == *(int **)(g_gameData + 0x40)) goto LAB_004f3080;
+        if (piVar7 == *(int **)((char *)g_gameData + 0x40)) goto LAB_004f3080;
       }
       uStack_70 = 0x4f30f2;
       pcVar5 = (char *)strUsingArgs((char *)local_44);
@@ -5229,8 +5211,8 @@ LAB_004f3080:
         }
         operator_delete(pvVar9,pnVar10);
       }
-      ghidra::str::ctor(abStack_78,(std::string *)(param_2 + 0x238));
-      bVar4 = (pSVar1)->shipHasPaidForUse();
+      ghidra::str::ctor(abStack_78,(std::string *)&param_2->field_0x238);
+      bVar4 = (pSVar1)->shipHasPaidForUse(*(std::string *)(abStack_78));
       if (bVar4) {
         ghidra::str::append((std::string *)&local_2c," `$**paid**",0xb);
       }
@@ -5260,7 +5242,7 @@ LAB_004f3080:
         puVar3 = (undefined4 *)piVar2[0x44];
         for (puVar11 = (undefined4 *)piVar2[0x43]; puVar11 != puVar3; puVar11 = puVar11 + 1) {
           ghidra::str::ctor(abStack_78,(std::string *)*puVar11);
-          pGVar6 = GameData::getGoodWithShortName();
+          pGVar6 = GameData::getGoodWithShortName(*(std::string *)(abStack_78));
           if (pGVar6 != (Good *)0x0) {
             uStack_70 = 0x4f32b6;
             pcVar5 = (char *)strUsingArgs((char *)local_44);
@@ -5290,13 +5272,13 @@ LAB_004f3139:
           }
         }
       }
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0;
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0;
       *(void **)param_1 = local_2c;
-      *(undefined4 *)(param_1 + 4) = uStack_28;
-      *(undefined4 *)(param_1 + 8) = uStack_24;
-      *(undefined4 *)(param_1 + 0xc) = uStack_20;
-      *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+      *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+      *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+      *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+      *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
     }
   }
   // [seh] ExceptionList = local_10;
@@ -5306,7 +5288,7 @@ LAB_004f3139:
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getRTCommsScreen(Ship *param_1,int param_2)
-Ship * ShipTextData::getRTCommsScreen(Ship * param_1, int param_2)
+Ship * ShipTextData::getRTCommsScreen(Ship * param_1, Ship * param_2)
 
 {
   ghidra::str::ctor
@@ -5316,7 +5298,7 @@ Ship * ShipTextData::getRTCommsScreen(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getPrivateCommsScreen(Ship *param_1,int param_2)
-Ship * ShipTextData::getPrivateCommsScreen(Ship * param_1, int param_2)
+Ship * ShipTextData::getPrivateCommsScreen(Ship * param_1, Ship * param_2)
 
 {
   ghidra::str::ctor
@@ -5326,7 +5308,7 @@ Ship * ShipTextData::getPrivateCommsScreen(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getSpaceReadings(Ship *param_1,int param_2)
-void ShipTextData::getSpaceReadings(Ship * param_1, int param_2)
+void ShipTextData::getSpaceReadings(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -5338,7 +5320,7 @@ void ShipTextData::getSpaceReadings(Ship * param_1, int param_2)
   std::string *pbVar6;
   ShipModule *pSVar7;
   char *pcVar8;
-  GameData *this;
+  GameData *this_loc;
   GameData *this_00;
   void *pvVar9;
   char *pcVar10;
@@ -5366,9 +5348,9 @@ void ShipTextData::getSpaceReadings(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar3;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004f36f5;
   }
@@ -5378,28 +5360,28 @@ void ShipTextData::getSpaceReadings(Ship * param_1, int param_2)
   ghidra::str::assign((std::string *)&local_2c,"`!Exterior:\n",0xc);
   // [seh] local_8 = 0;
   uStack_7 = 0;
-  if ((int *)**(int **)(param_2 + 0x40) == (int *)0x0) {
+  if ((int *)*(*(int **)&param_2->field_0x40) == (int *)0x0) {
 LAB_004f36c7:
     ghidra::str::append((std::string *)&local_2c,"`@no sensors",0xc);
   }
   else {
-    cVar2 = (**(code **)(*(int *)**(int **)(param_2 + 0x40) + 0x10))();
+    cVar2 = (**(code **)(*(int *)*(*(int **)&param_2->field_0x40) + 0x10))();
     if (cVar2 == '\0') goto LAB_004f36c7;
-    iVar1 = *(int *)(param_2 + 0x188);
+    iVar1 = param_2->field_0x188;
     if (iVar1 == 0) {
       ghidra::str::append((std::string *)&local_2c,"`7**void**",10);
     }
     else {
       if (iVar1 == 2) {
         ghidra::str::append((std::string *)&local_2c,"`9Nebula",8);
-        pHVar4 = (this)->getNebulaHazardCategory(*(int *)(param_2 + 0x18c));
+        pHVar4 = (this_loc)->getNebulaHazardCategory(param_2->field_0x18c);
         pHVar5 = pHVar4 + 8;
         if (0xf < *(uint *)(pHVar4 + 0x1c)) {
           pHVar5 = *(HazardCategory **)pHVar5;
         }
         pbVar6 = (std::string *)strUsingArgs((char *)local_44,"\n`!%s",pHVar5,uVar3);
         // [seh] local_8 = 1;
-        ghidra::str::append((std::string *)&local_2c,pbVar6);
+        ghidra::str::append((std::string *)&local_2c,*(std::string *)pbVar6);
         // [seh] local_8 = 0;
         if (0xf < local_30) {
           pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -5416,20 +5398,20 @@ LAB_004f36c7:
         }
         pbVar6 = (std::string *)
                  strUsingArgs((char *)local_44,"\n`2Dens.: `0%.0f%%",
-                              *(double *)(param_2 + 0x140) * 100.0);
+                              param_2->field_0x140 * 100.0);
         // [seh] local_8 = 2;
       }
       else {
         if (iVar1 != 1) goto LAB_004f3616;
         ghidra::str::append((std::string *)&local_2c,"`%Planetesimals",0xf);
-        pHVar4 = (this_00)->getAsteroidHazardCategory(*(int *)(param_2 + 0x18c));
+        pHVar4 = (this_00)->getAsteroidHazardCategory(param_2->field_0x18c);
         pHVar5 = pHVar4 + 8;
         if (0xf < *(uint *)(pHVar4 + 0x1c)) {
           pHVar5 = *(HazardCategory **)pHVar5;
         }
         pbVar6 = (std::string *)strUsingArgs((char *)local_44,"\n`!%s",pHVar5,uVar3);
         // [seh] local_8 = 3;
-        ghidra::str::append((std::string *)&local_2c,pbVar6);
+        ghidra::str::append((std::string *)&local_2c,*(std::string *)pbVar6);
         // [seh] local_8 = 0;
         if (0xf < local_30) {
           pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -5446,10 +5428,10 @@ LAB_004f36c7:
         }
         pbVar6 = (std::string *)
                  strUsingArgs((char *)local_44,"\n`2Dens.: `0%.0f%%",
-                              *(double *)(param_2 + 0x140) * 100.0);
+                              param_2->field_0x140 * 100.0);
         // [seh] local_8 = 4;
       }
-      ghidra::str::append((std::string *)&local_2c,pbVar6);
+      ghidra::str::append((std::string *)&local_2c,*(std::string *)pbVar6);
       // [seh] local_8 = 0;
       if (0xf < local_30) {
         pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -5463,11 +5445,11 @@ LAB_004f36c7:
       }
     }
 LAB_004f3616:
-    pSVar7 = (*(SystemManager **)(param_2 + 0x40))->getModule(0xd, true);
+    pSVar7 = ((*(SystemManager **)&param_2->field_0x40))->getModule(0xd, true);
     if (pSVar7 != (ShipModule *)0x0) {
-      fVar12 = (float)*(double *)(param_2 + 0x30);
-      Sector::getSolarRadiationAt
-                (*(Sector **)(param_2 + 0x24),(float)*(double *)(param_2 + 0x28),fVar12);
+      fVar12 = (float)param_2->positionY;
+      ((*(Sector **)&param_2->field_0x24))->getSolarRadiationAt(
+        Vec2((float)param_2->positionX, fVar12));
       pcVar8 = (char *)strUsingArgs((char *)local_44,"\n`2Solar: `c%.0f%%",(double)(fVar12 * 100.0))
       ;
       // [seh] local_8 = 5;
@@ -5492,13 +5474,13 @@ LAB_004f354d:
       }
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = local_2c;
-  *(undefined4 *)(param_1 + 4) = uStack_28;
-  *(undefined4 *)(param_1 + 8) = uStack_24;
-  *(undefined4 *)(param_1 + 0xc) = uStack_20;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
 LAB_004f36f5:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -5507,7 +5489,7 @@ LAB_004f36f5:
 
 
 // Ghidra: void __cdecl ShipTextData::getSensorWaveformSummary(Ship *param_1,int param_2)
-void ShipTextData::getSensorWaveformSummary(Ship * param_1, int param_2)
+void ShipTextData::getSensorWaveformSummary(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -5533,9 +5515,9 @@ void ShipTextData::getSensorWaveformSummary(Ship * param_1, int param_2)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004f39bb;
   }
@@ -5544,10 +5526,10 @@ void ShipTextData::getSensorWaveformSummary(Ship * param_1, int param_2)
   local_2c = local_2c & 0xffffff00;
   // [seh] local_8 = 0;
   bVar3 = false;
-  iVar1 = *(int *)(param_2 + 0x194);
+  iVar1 = param_2->field_0x194;
   if (((((iVar1 != 0) && ((*(int *)(iVar1 + 0xf0) - *(int *)(iVar1 + 0xec) & 0xfffffff8U) == 0)) &&
        ((*(int *)(iVar1 + 0xfc) - *(int *)(iVar1 + 0xf8) & 0xfffffff8U) != 0)) ||
-      (*(char *)(param_2 + 0x1b1) != '\0')) ||
+      ((*(char *)((char *)&param_2->field_0x1b0 + 0x1)) != '\0')) ||
      (((iVar1 != 0 &&
        (((iVar2 = *(int *)(iVar1 + 0xe0), iVar2 == 5 || (iVar2 == 6)) ||
         ((iVar2 == 4 || (iVar2 == 7)))))) && (*(float *)(iVar1 + 0x114) == -1.0)))) {
@@ -5556,7 +5538,7 @@ void ShipTextData::getSensorWaveformSummary(Ship * param_1, int param_2)
   bVar4 = false;
   if ((iVar1 != 0) &&
      ((((*(int *)(iVar1 + 0xf0) - *(int *)(iVar1 + 0xec) & 0xfffffff8U) != 0 &&
-       (*(char *)(param_2 + 0x1b1) == '\0')) ||
+       ((*(char *)((char *)&param_2->field_0x1b0 + 0x1)) == '\0')) ||
       (((iVar2 = *(int *)(iVar1 + 0xe0), iVar2 == 5 ||
         (((iVar2 == 6 || (iVar2 == 4)) || (iVar2 == 7)))) && (*(float *)(iVar1 + 0x114) != -1.0)))))
      ) {
@@ -5627,13 +5609,13 @@ LAB_004f38e0:
     pcVar5 = "`%WEAP\n";
   }
   ghidra::str::append((std::string *)&local_2c,pcVar5,7);
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = local_2c;
-  *(undefined4 *)(param_1 + 4) = uStack_28;
-  *(undefined4 *)(param_1 + 8) = uStack_24;
-  *(undefined4 *)(param_1 + 0xc) = uStack_20;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
 LAB_004f39bb:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -5642,7 +5624,7 @@ LAB_004f39bb:
 
 
 // Ghidra: void __cdecl ShipTextData::getSensorFilterState(Ship *param_1,int param_2)
-void ShipTextData::getSensorFilterState(Ship * param_1, int param_2)
+void ShipTextData::getSensorFilterState(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -5665,7 +5647,7 @@ void ShipTextData::getSensorFilterState(Ship * param_1, int param_2)
   }
   else {
     // [seh] local_8 = 0;
-    iVar1 = *(int *)(param_2 + 0xfc);
+    iVar1 = param_2->field_0xfc;
     if (iVar1 == 0) {
       uVar4 = 0x13;
       pcVar3 = "`%[`!*`%]`3VE ST NA";
@@ -5683,9 +5665,9 @@ void ShipTextData::getSensorFilterState(Ship * param_1, int param_2)
       pcVar3 = " `3* VE ST`%[`!NA`%]";
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,pcVar3,uVar4);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(uVar2 ^ (uint)&stack0xfffffffc);
@@ -5694,7 +5676,7 @@ void ShipTextData::getSensorFilterState(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getCMState(Ship *param_1,int param_2)
-void ShipTextData::getCMState(Ship * param_1, int param_2)
+void ShipTextData::getCMState(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -5730,9 +5712,9 @@ void ShipTextData::getCMState(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar4;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -5741,10 +5723,10 @@ void ShipTextData::getCMState(Ship * param_1, int param_2)
     local_2c = (void *)((uint)local_2c & 0xffffff00);
     // [seh] local_8 = 0;
     uStack_7 = 0;
-    if (*(int *)(*(int *)(param_2 + 0x40) + 8) == 0) {
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0xf;
-      *param_1 = (byte)0x0;
+    if (*(int *)(param_2->field_0x40 + 8) == 0) {
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+      *(byte *)(param_1) = 0;
       ghidra::str::assign((std::string *)param_1,"`8no CM",7);
       if (0xf < uStack_18) {
         pnVar10 = (nothrow_t *)(uStack_18 + 1);
@@ -5762,7 +5744,7 @@ void ShipTextData::getCMState(Ship * param_1, int param_2)
     }
     else {
       ghidra::str::append((std::string *)&local_2c,"`!Countermeasures\n",0x12);
-      iVar2 = *(int *)(*(int *)(*(int *)(param_2 + 0x40) + 8) + 8);
+      iVar2 = *(int *)(*(int *)(param_2->field_0x40 + 8) + 8);
       puVar5 = (undefined4 *)(iVar2 + 8);
       if (0xf < *(uint *)(iVar2 + 0x1c)) {
         puVar5 = (undefined4 *)*puVar5;
@@ -5788,7 +5770,7 @@ void ShipTextData::getCMState(Ship * param_1, int param_2)
         }
         operator_delete(pvVar9,pnVar10);
       }
-      iVar2 = *(int *)(*(int *)(param_2 + 0x40) + 8);
+      iVar2 = *(int *)(param_2->field_0x40 + 8);
       iVar3 = *(int *)(iVar2 + 0x68);
       uVar7 = 0x21;
       if (iVar3 == 0) {
@@ -5816,7 +5798,7 @@ void ShipTextData::getCMState(Ship * param_1, int param_2)
         }
         operator_delete(pvVar9,pnVar10);
       }
-      fVar1 = *(float *)(*(int *)(*(int *)(param_2 + 0x40) + 8) + 0x6c);
+      fVar1 = *(float *)(*(int *)(param_2->field_0x40 + 8) + 0x6c);
       if (-1.0 < fVar1) {
         pcVar6 = (char *)strUsingArgs((char *)local_44,"`2Reload: `0%.2f\n",(double)fVar1);
         // [seh] local_8 = 3;
@@ -5839,13 +5821,13 @@ void ShipTextData::getCMState(Ship * param_1, int param_2)
           operator_delete(pvVar9,pnVar10);
         }
       }
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0;
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0;
       *(void **)param_1 = local_2c;
-      *(undefined4 *)(param_1 + 4) = uStack_28;
-      *(undefined4 *)(param_1 + 8) = uStack_24;
-      *(undefined4 *)(param_1 + 0xc) = uStack_20;
-      *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+      *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+      *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+      *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+      *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
     }
   }
   // [seh] ExceptionList = local_10;
@@ -5855,7 +5837,7 @@ void ShipTextData::getCMState(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getCommsSyncData(Ship *param_1,int param_2)
-void ShipTextData::getCommsSyncData(Ship * param_1, int param_2)
+void ShipTextData::getCommsSyncData(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -5875,7 +5857,7 @@ void ShipTextData::getCommsSyncData(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if ((param_2 == 0) || (piVar1 = *(int **)(*(int *)(param_2 + 0x40) + 0x1c), piVar1 == (int *)0x0))
+  if ((param_2 == 0) || (piVar1 = *(int **)(param_2->field_0x40 + 0x1c), piVar1 == (int *)0x0))
   {
 LAB_004f3f85:
     uVar7 = 0;
@@ -5885,16 +5867,15 @@ LAB_004f3f85:
     cVar2 = (**(code **)(*piVar1 + 0x10))(0,uVar3);
     if (cVar2 == '\0') goto LAB_004f3f85;
     // [seh] local_8 = 0;
-    if (*(float *)(param_2 + 0x160) == -1.0) {
+    if (param_2->field_0x160 == -1.0) {
       uVar7 = 0x55;
       pcVar6 = 
       "`8SCH SYN ACK TTN BOM BBN SAN\nORX MRY MMP MMX VMY VMT POL\nPL1 PL2 PLX MUX VUX EML ART";
     }
     else {
-      iVar5 = *(int *)(*(int *)(param_2 + 0x40) + 0x1c);
-      iVar4 = ComponentInterfaceInstance::getEfficiencyPercent
-                        (*(ComponentInterfaceInstance **)(iVar5 + 0xc));
-      iVar5 = (int)((*(float *)(param_2 + 0x160) /
+      iVar5 = *(int *)(param_2->field_0x40 + 0x1c);
+      iVar4 = (*(ComponentInterfaceInstance **)(iVar5 + 0xc))->getEfficiencyPercent();
+      iVar5 = (int)((param_2->field_0x160 /
                     ((((float)iVar4 / 100.0 - 1.0) * -1.0 + 1.0) * 0.5 *
                     *(float *)(*(int *)(iVar5 + 8) + 0x104))) * 100.0);
       if (iVar5 < 0x5f) {
@@ -5913,9 +5894,9 @@ LAB_004f3f85:
                                 if (iVar5 < 0x14) {
                                   if (iVar5 < 0xf) {
                                     if (iVar5 < 10) {
-                                      *(undefined4 *)(param_1 + 0x10) = 0;
-                                      *(undefined4 *)(param_1 + 0x14) = 0xf;
-                                      *param_1 = (byte)0x0;
+                                      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+                                      *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+                                      *(byte *)(param_1) = 0;
                                       uVar7 = 0x5d;
                                       if (iVar5 < 5) {
                                         pcVar6 = 
@@ -6039,9 +6020,9 @@ LAB_004f3f85:
       }
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
 LAB_004f3f9f:
   ghidra::str::assign((std::string *)param_1,pcVar6,uVar7);
   // [seh] ExceptionList = local_10;
@@ -6051,7 +6032,7 @@ LAB_004f3f9f:
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getCommsSyncState(Ship *param_1,int param_2)
-Ship * ShipTextData::getCommsSyncState(Ship * param_1, int param_2)
+Ship * ShipTextData::getCommsSyncState(Ship * param_1, Ship * param_2)
 
 {
   int *piVar1;
@@ -6060,23 +6041,23 @@ Ship * ShipTextData::getCommsSyncState(Ship * param_1, int param_2)
   char *pcVar4;
   uint uVar5;
   
-  if ((param_2 != 0) && (piVar1 = *(int **)(*(int *)(param_2 + 0x40) + 0x1c), piVar1 != (int *)0x0))
+  if ((param_2 != 0) && (piVar1 = *(int **)(param_2->field_0x40 + 0x1c), piVar1 != (int *)0x0))
   {
     cVar2 = (**(code **)(*piVar1 + 0x10))(0);
     if (cVar2 != '\0') {
-      if (*(float *)(param_2 + 0x160) == -1.0) {
+      if (param_2->field_0x160 == -1.0) {
         uVar5 = 0x1a;
         pcVar4 = "`2SyncState: `7not syncing";
       }
       else {
-        iVar3 = (int)((*(float *)(param_2 + 0x160) /
-                      *(float *)(*(int *)(*(int *)(*(int *)(param_2 + 0x40) + 0x1c) + 8) + 0x104)) *
+        iVar3 = (int)((param_2->field_0x160 /
+                      *(float *)(*(int *)(*(int *)(param_2->field_0x40 + 0x1c) + 8) + 0x104)) *
                      100.0);
         if (iVar3 < 0x50) {
           if (iVar3 < 0x3c) {
-            *(undefined4 *)(param_1 + 0x10) = 0;
-            *(undefined4 *)(param_1 + 0x14) = 0xf;
-            *param_1 = (byte)0x0;
+            *(undefined4 *)((char *)param_1 + 0x10) = 0;
+            *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+            *(byte *)(param_1) = 0;
             if (0x18 < iVar3) {
               ghidra::str::assign
                         ((std::string *)param_1,"`2SyncState: `0syncing data",0x1b);
@@ -6100,16 +6081,16 @@ Ship * ShipTextData::getCommsSyncState(Ship * param_1, int param_2)
   uVar5 = 0x16;
   pcVar4 = "`2SyncState: `@*error*";
 LAB_004f4099:
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,pcVar4,uVar5);
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getCommsDamageState(Ship *param_1,int param_2)
-Ship * ShipTextData::getCommsDamageState(Ship * param_1, int param_2)
+Ship * ShipTextData::getCommsDamageState(Ship * param_1, Ship * param_2)
 
 {
   int *piVar1;
@@ -6117,16 +6098,16 @@ Ship * ShipTextData::getCommsDamageState(Ship * param_1, int param_2)
   char *pcVar3;
   uint uVar4;
   
-  if ((param_2 != 0) && (piVar1 = *(int **)(*(int *)(param_2 + 0x40) + 0x1c), piVar1 != (int *)0x0))
+  if ((param_2 != 0) && (piVar1 = *(int **)(param_2->field_0x40 + 0x1c), piVar1 != (int *)0x0))
   {
     cVar2 = (**(code **)(*piVar1 + 0x10))(0);
     if (cVar2 != '\0') {
-      cVar2 = (**(code **)(**(int **)(*(int *)(param_2 + 0x40) + 0x1c) + 0x14))();
+      cVar2 = (**(code **)(**(int **)(param_2->field_0x40 + 0x1c) + 0x14))();
       if (cVar2 == '\0') {
-        cVar2 = (**(code **)(**(int **)(*(int *)(param_2 + 0x40) + 0x1c) + 0x18))();
-        *(undefined4 *)(param_1 + 0x10) = 0;
-        *(undefined4 *)(param_1 + 0x14) = 0xf;
-        *param_1 = (byte)0x0;
+        cVar2 = (**(code **)(**(int **)(param_2->field_0x40 + 0x1c) + 0x18))();
+        *(undefined4 *)((char *)param_1 + 0x10) = 0;
+        *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+        *(byte *)(param_1) = 0;
         if (cVar2 != '\0') {
           ghidra::str::assign
                     ((std::string *)param_1,"`2DmgState : `$system damaged",0x1d);
@@ -6143,23 +6124,23 @@ Ship * ShipTextData::getCommsDamageState(Ship * param_1, int param_2)
   uVar4 = 0x16;
   pcVar3 = "`2DmgState : `@*error*";
 LAB_004f414c:
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,pcVar3,uVar4);
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getCommsModel(Ship *param_1,int param_2)
-Ship * ShipTextData::getCommsModel(Ship * param_1, int param_2)
+Ship * ShipTextData::getCommsModel(Ship * param_1, Ship * param_2)
 
 {
   int iVar1;
   undefined4 *puVar2;
   int *piVar3;
   
-  if (((param_2 != 0) && (iVar1 = *(int *)(*(int *)(param_2 + 0x40) + 0x1c), iVar1 != 0)) &&
+  if (((param_2 != 0) && (iVar1 = *(int *)(param_2->field_0x40 + 0x1c), iVar1 != 0)) &&
      (*(char *)(iVar1 + 99) != '\0')) {
     iVar1 = *(int *)(iVar1 + 8);
     piVar3 = (int *)(iVar1 + 8);
@@ -6173,42 +6154,41 @@ Ship * ShipTextData::getCommsModel(Ship * param_1, int param_2)
     strUsingArgs((char *)param_1,"`2Model    : `0%s %s",puVar2,piVar3);
     return param_1;
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"`2Model    : `8none",0x13);
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getCommsEmailState(Ship *param_1,int param_2)
-Ship * ShipTextData::getCommsEmailState(Ship * param_1, int param_2)
+Ship * ShipTextData::getCommsEmailState(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   EmailManager *pEVar1;
   EmailManager *this_;
   int iVar2;
   
-  if (((param_2 != 0) && (iVar2 = *(int *)(*(int *)(param_2 + 0x40) + 0x1c), iVar2 != 0)) &&
+  if (((param_2 != 0) && (iVar2 = *(int *)(param_2->field_0x40 + 0x1c), iVar2 != 0)) &&
      (*(char *)(iVar2 + 99) != '\0')) {
     pEVar1 = ghidra::any_singleton();
     this_ = ghidra::any_singleton();
     iVar2 = (this_)->getUnsentEmailCount();
     strUsingArgs((char *)param_1,"`2E. Queue : `%c%d",
-                 (uint)(*pEVar1 == (byte)0x0) * 2 + 0x30,iVar2);
+                 (uint)(pEVar1->blinkFlag == 0) * 2 + 0x30,iVar2);
     return param_1;
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"`2E. Queue : `8n/a",0x12);
   return param_1;
 }
 
 
 // Ghidra: void __cdecl ShipTextData::getMooringState(Ship *param_1,int param_2)
-void ShipTextData::getMooringState(Ship * param_1, int param_2)
+void ShipTextData::getMooringState(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -6243,9 +6223,9 @@ void ShipTextData::getMooringState(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar2;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"`@ERROR",7);
   }
   else {
@@ -6253,14 +6233,14 @@ void ShipTextData::getMooringState(Ship * param_1, int param_2)
     uStack_30 = 0xf;
     local_44 = local_44 & 0xffffff00;
     // [seh] local_8 = 0;
-    if (*(int *)(param_2 + 0x174) == 0) {
+    if (param_2->field_0x174 == 0) {
       ghidra::str::append((std::string *)&local_44,"`8* unmoored *",0xe);
     }
     else {
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
-      pcVar5 = (&PTR_s_Debris_005e19b0)[*(int *)(*(int *)(param_2 + 0x174) + 0x60)];
+      pcVar5 = (char *)(&PTR_s_Debris_005e19b0)[*(int *)(param_2->field_0x174 + 0x60)];
       pcVar4 = pcVar5;
       do {
         cVar1 = *pcVar4;
@@ -6310,13 +6290,13 @@ void ShipTextData::getMooringState(Ship * param_1, int param_2)
         operator_delete(ppppuVar3,pnVar7);
       }
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_44;
-    *(undefined4 *)(param_1 + 4) = uStack_40;
-    *(undefined4 *)(param_1 + 8) = uStack_3c;
-    *(undefined4 *)(param_1 + 0xc) = uStack_38;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -6325,7 +6305,7 @@ void ShipTextData::getMooringState(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getMooredObjectState(Ship *param_1,int param_2)
-void ShipTextData::getMooredObjectState(Ship * param_1, int param_2)
+void ShipTextData::getMooredObjectState(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -6354,11 +6334,11 @@ void ShipTextData::getMooredObjectState(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if (((param_2 == 0) || (*(int *)(param_2 + 0x174) == 0)) ||
-     (*(int *)(*(int *)(param_2 + 0x174) + 0x60) != 4)) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if (((param_2 == 0) || (param_2->field_0x174 == 0)) ||
+     (*(int *)(param_2->field_0x174 + 0x60) != 4)) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -6412,17 +6392,17 @@ void ShipTextData::getMooredObjectState(Ship * param_1, int param_2)
     }
     local_6c[0] = (std::string)0x0;
     ghidra::str::assign(local_6c,"",0);
-    bVar1 = ShipData::checkMooredWreckHasUnclampedCargo(param_2,0);
+    bVar1 = ShipData::checkMooredWreckHasUnclampedCargo(nullptr, 0, *(std::string *)(local_6c));
     if (!bVar1) {
       ghidra::str::append((std::string *)&local_2c,"`$ERR  : `@*MAG LOCKED*",0x17);
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_2c;
-    *(undefined4 *)(param_1 + 4) = uStack_28;
-    *(undefined4 *)(param_1 + 8) = uStack_24;
-    *(undefined4 *)(param_1 + 0xc) = uStack_20;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -6431,10 +6411,9 @@ void ShipTextData::getMooredObjectState(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getMooredCargoState(Ship *param_1,int param_2)
-void ShipTextData::getMooredCargoState(Ship * param_1, int param_2)
+void ShipTextData::getMooredCargoState(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   int iVar2;
@@ -6472,7 +6451,7 @@ void ShipTextData::getMooredCargoState(Ship * param_1, int param_2)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] local_8 = 0xff;
@@ -6482,9 +6461,9 @@ void ShipTextData::getMooredCargoState(Ship * param_1, int param_2)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"`@ERROR",7);
   }
   else {
@@ -6495,12 +6474,12 @@ void ShipTextData::getMooredCargoState(Ship * param_1, int param_2)
     uStack_7 = 0;
     local_a0 = local_a0 & 0xffffff00;
     ghidra::str::assign((std::string *)&local_a0,"",0);
-    bVar4 = ShipData::checkMooredWreckHasNotUnclampedCargo(param_2,0);
-    if (*(int *)(param_2 + 0x174) == 0) {
+    bVar4 = ShipData::checkMooredWreckHasNotUnclampedCargo(nullptr, 0, *(std::string *)(&local_a0));
+    if (param_2->field_0x174 == 0) {
       ghidra::str::assign((std::string *)&local_5c,"`8** unmoored **",0x10);
     }
     else {
-      iVar1 = *(int *)(*(int *)(param_2 + 0x174) + 0xe8);
+      iVar1 = *(int *)(param_2->field_0x174 + 0xe8);
       if (iVar1 == 0) {
         ghidra::str::assign((std::string *)&local_5c,"`7** no cargo located **",0x18);
       }
@@ -6528,9 +6507,9 @@ void ShipTextData::getMooredCargoState(Ship * param_1, int param_2)
             local_1c = 0;
             uStack_18 = 0xf;
             local_2c = (void *)((uint)local_2c & 0xffffff00);
-            iVar1 = *(int *)(param_2 + 0x1f0);
+            iVar1 = param_2->field_0x1f0;
             // [seh] local_8 = 1;
-            iVar9 = *(int *)(*(int *)(param_2 + 0x174) + 0xe8);
+            iVar9 = *(int *)(param_2->field_0x174 + 0xe8);
             if ((local_74 < 0) ||
                (((0 < *(int *)(iVar9 + 8) && (*(int *)(iVar9 + 8) <= local_74)) ||
                 (*(int *)(iVar9 + local_64) == 0)))) {
@@ -6642,13 +6621,13 @@ LAB_004f4a1f:
         }
       }
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_5c;
-    *(undefined4 *)(param_1 + 4) = uStack_58;
-    *(undefined4 *)(param_1 + 8) = uStack_54;
-    *(undefined4 *)(param_1 + 0xc) = uStack_50;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_48,local_4c);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_58;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_54;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_50;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_48,local_4c);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -6657,10 +6636,9 @@ LAB_004f4a1f:
 
 
 // Ghidra: void __cdecl ShipTextData::getShipCargoState(Ship *param_1,int param_2)
-void ShipTextData::getShipCargoState(Ship * param_1, int param_2)
+void ShipTextData::getShipCargoState(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   int iVar2;
@@ -6701,7 +6679,7 @@ void ShipTextData::getShipCargoState(Ship * param_1, int param_2)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] local_8 = 0xff;
@@ -6712,9 +6690,9 @@ void ShipTextData::getShipCargoState(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar5;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"`@ERROR",7);
   }
   else {
@@ -6726,13 +6704,13 @@ void ShipTextData::getShipCargoState(Ship * param_1, int param_2)
     local_64 = 0xc;
     local_6c = 0x25;
     do {
-      iVar1 = *(int *)(param_2 + 0x1ec);
+      iVar1 = param_2->field_0x1ec;
       local_1c = 0;
       uStack_18 = 0xf;
       local_2c = (undefined4 ***)((uint)local_2c & 0xffffff00);
       // [seh] local_8 = 1;
-      if (local_60 < *(int *)(*(int *)(param_2 + 0x254) + 0xe4)) {
-        iVar2 = *(int *)(param_2 + 0x1f8);
+      if (local_60 < *(int *)((*(int *)&param_2->shipClass) + 0xe4)) {
+        iVar2 = (*(int *)&param_2->cargoHold);
         if ((local_60 < 0) ||
            (((0 < *(int *)(iVar2 + 8) && (*(int *)(iVar2 + 8) <= local_60)) ||
             (*(int *)(local_64 + iVar2) == 0)))) {
@@ -6859,13 +6837,13 @@ LAB_004f4d63:
       local_64 = local_64 + 4;
       local_60 = local_60 + 1;
     } while (local_64 < 0x44);
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_5c;
-    *(undefined4 *)(param_1 + 4) = uStack_58;
-    *(undefined4 *)(param_1 + 8) = uStack_54;
-    *(undefined4 *)(param_1 + 0xc) = uStack_50;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_48,local_4c);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_58;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_54;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_50;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_48,local_4c);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -6874,10 +6852,9 @@ LAB_004f4d63:
 
 
 // Ghidra: void __cdecl ShipTextData::getShipCargoDetails(Ship *param_1,int param_2)
-void ShipTextData::getShipCargoDetails(Ship * param_1, int param_2)
+void ShipTextData::getShipCargoDetails(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   CargoHold *this_;
@@ -6913,9 +6890,9 @@ void ShipTextData::getShipCargoDetails(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar2;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -6923,11 +6900,11 @@ void ShipTextData::getShipCargoDetails(Ship * param_1, int param_2)
     uStack_30 = 0xf;
     local_44 = local_44 & 0xffffff00;
     // [seh] local_8 = 0;
-    iVar1 = *(int *)(param_2 + 0x1ec);
-    this_ = *(CargoHold **)(param_2 + 0x1f8);
+    iVar1 = param_2->field_0x1ec;
+    this_ = param_2->cargoHold;
     if ((iVar1 < 0) ||
        (((0 < *(int *)((char *)this_ + 8) && (*(int *)((char *)this_ + 8) <= iVar1)) ||
-        (*(int *)(this_ + iVar1 * 4 + 0xc) == 0)))) {
+        (*(int *)((char *)this_ + iVar1 * 4 + 0xc) == 0)))) {
       pcVar4 = (char *)strUsingArgs((char *)local_2c,"`2Pod  : `8none\n",uVar2);
       // [seh] local_8._0_1_ = 1;
       pcVar6 = pcVar4;
@@ -6973,7 +6950,9 @@ void ShipTextData::getShipCargoDetails(Ship * param_1, int param_2)
       ghidra::str::append((std::string *)&local_44,"`2Max. : `8nil",0xe);
     }
     else {
-      puVar3 = (undefined4 *)(this_)->describePod((int)local_2c, SUB41(iVar1,0));
+      // [pdb-ret] describePod returns std::string by value (PDB ?describePod@CargoHold@@QAE?AV?$basic_string...@@H_N@Z)
+      std::string pod_6953 = (this_)->describePod((int)local_2c, SUB41(iVar1,0));
+      puVar3 = (undefined4 *)&pod_6953;
       // [seh] local_8._0_1_ = 3;
       if (0xf < (uint)puVar3[5]) {
         puVar3 = (undefined4 *)*puVar3;
@@ -7019,12 +6998,12 @@ void ShipTextData::getShipCargoDetails(Ship * param_1, int param_2)
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-      iVar1 = *(int *)(*(int *)(param_2 + 0x1f8) + 0xc + (int)*(GameData **)(param_2 + 0x1ec) * 4);
+      iVar1 = *(int *)((*(int *)&param_2->cargoHold) + 0xc + (int)(*(GameData **)&param_2->field_0x1ec) * 4);
       if (*(int *)(iVar1 + 8) == 0) {
         ghidra::str::append((std::string *)&local_44,"`2Cont.: `8nil\n",0xf);
       }
       else {
-        pGVar5 = (*(GameData **)(param_2 + 0x1ec))->getGood(*(int *)(iVar1 + 4));
+        pGVar5 = ((*(GameData **)&param_2->field_0x1ec))->getGood(*(int *)(iVar1 + 4));
         if (pGVar5 == (Good *)0x0) {
           ghidra::str::append((std::string *)&local_44,"`2Cont.: `%$unknown\n",0x14);
         }
@@ -7036,7 +7015,7 @@ void ShipTextData::getShipCargoDetails(Ship * param_1, int param_2)
           if (0xf < local_48) {
             ppppuVar8 = (undefined4 ****)local_5c[0];
           }
-          iVar1 = *(int *)(*(int *)(*(int *)(param_2 + 0x1f8) + 0xc + *(int *)(param_2 + 0x1ec) * 4)
+          iVar1 = *(int *)(*(int *)((*(int *)&param_2->cargoHold) + 0xc + param_2->field_0x1ec * 4)
                           + 8);
           pcVar4 = (char *)strUsingArgs((char *)local_2c,"`2Cont.: `%c%dx %s\n",
                                         0x38 - (uint)(iVar1 != 0),iVar1,ppppuVar8);
@@ -7100,13 +7079,13 @@ void ShipTextData::getShipCargoDetails(Ship * param_1, int param_2)
         operator_delete(pvVar7,pnVar9);
       }
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_44;
-    *(undefined4 *)(param_1 + 4) = uStack_40;
-    *(undefined4 *)(param_1 + 8) = uStack_3c;
-    *(undefined4 *)(param_1 + 0xc) = uStack_38;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -7115,10 +7094,9 @@ void ShipTextData::getShipCargoDetails(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getDepotState(Ship *param_1,int param_2)
-void ShipTextData::getDepotState(Ship * param_1, int param_2)
+void ShipTextData::getDepotState(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   uint uVar1;
   ShipModule *this_;
@@ -7159,11 +7137,11 @@ void ShipTextData::getDepotState(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if (((param_2 == 0) || (*(int *)(param_2 + 0x178) == 0)) ||
-     (*(int *)(*(int *)(*(int *)(param_2 + 0x178) + 0x254) + 0x158) != 3)) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if (((param_2 == 0) || ((*(int *)&param_2->dockTarget) == 0)) ||
+     (*(int *)(*(int *)((*(int *)&param_2->dockTarget) + 0x254) + 0x158) != 3)) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -7199,13 +7177,13 @@ void ShipTextData::getDepotState(Ship * param_1, int param_2)
       ghidra::Singleton<void>::instance = operator_new(1);
       pSVar7 = extraout_ECX_01;
     }
-    iVar4 = (pSVar7)->getRepairPoints((Ship *)param_2);
+    iVar4 = (pSVar7)->getRepairPoints(param_2);
     uVar6 = 0x38;
-    if (0 < *(int *)(*(int *)(g_gameData + 0x124) + 0x1c)) {
+    if (0 < *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c)) {
       uVar6 = 0x24;
     }
     pcVar3 = (char *)strUsingArgs((char *)local_2c,"`2Credits : `%c%d`$c\n",uVar6,
-                                  *(int *)(*(int *)(g_gameData + 0x124) + 0x1c));
+                                  *(int *)(*(int *)((char *)g_gameData + 0x124) + 0x1c));
     // [seh] local_8._0_1_ = 2;
     pcVar5 = pcVar3;
     if (0xf < *(uint *)(pcVar3 + 0x14)) {
@@ -7260,7 +7238,7 @@ void ShipTextData::getDepotState(Ship * param_1, int param_2)
       ghidra::Singleton<void>::instance = operator_new(1);
       pSVar7 = extraout_ECX_04;
     }
-    iVar4 = (pSVar7)->moduleRepairCost((Ship *)param_2);
+    iVar4 = (pSVar7)->moduleRepairCost(param_2);
     if (iVar4 < 1) {
       pcVar5 = (char *)strUsingArgs((char *)local_2c);
       // [seh] local_8._0_1_ = 6;
@@ -7289,9 +7267,9 @@ void ShipTextData::getDepotState(Ship * param_1, int param_2)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    if (*(int *)(*(int *)(param_2 + 0x40) + 8) != 0) {
+    if (*(int *)(param_2->field_0x40 + 8) != 0) {
       ghidra::any_singleton();
-      iVar4 = *(int *)(*(int *)(param_2 + 0x40) + 8);
+      iVar4 = *(int *)(param_2->field_0x40 + 8);
       pcVar3 = (char *)strUsingArgs((char *)local_2c,"`2CMs          : %d/%.0f (`$%dc`2)\n",
                                     *(undefined4 *)(iVar4 + 0x68),
                                     (double)*(float *)(*(int *)(iVar4 + 8) + 0x104),0x19);
@@ -7314,7 +7292,7 @@ void ShipTextData::getDepotState(Ship * param_1, int param_2)
         operator_delete(pvVar8,pnVar9);
       }
     }
-    if (*(int *)(*(int *)(param_2 + 0x40) + 0x20) != 0) {
+    if (*(int *)(param_2->field_0x40 + 0x20) != 0) {
       local_1c = 0;
       local_18 = 0xf;
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
@@ -7334,7 +7312,7 @@ void ShipTextData::getDepotState(Ship * param_1, int param_2)
         operator_delete(pvVar8,pnVar9);
       }
       uVar6 = 0x50;
-      this_ = *(ShipModule **)(*(int *)(param_2 + 0x40) + 0x20);
+      this_ = *(ShipModule **)(param_2->field_0x40 + 0x20);
       dVar10 = (double)*(float *)(*(int *)((char *)this_ + 8) + 0x104);
       iVar4 = (this_)->getHousedObjectCount();
       pcVar3 = (char *)strUsingArgs((char *)local_5c,"`2Torpedos     : %d/%.0f (`$%dc`2)\n",iVar4,
@@ -7362,13 +7340,13 @@ LAB_004f53b2:
         operator_delete(pvVar8,pnVar9);
       }
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_44;
-    *(undefined4 *)(param_1 + 4) = uStack_40;
-    *(undefined4 *)(param_1 + 8) = uStack_3c;
-    *(undefined4 *)(param_1 + 0xc) = uStack_38;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -7377,7 +7355,7 @@ LAB_004f53b2:
 
 
 // Ghidra: void __cdecl ShipTextData::getCassandraDetails(Ship *param_1,int param_2)
-void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
+void ShipTextData::getCassandraDetails(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -7405,9 +7383,9 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     uStack_44 = 0x4f56d4;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
@@ -7421,7 +7399,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
     // [seh] local_8._0_1_ = 1;
     pFVar2 = ghidra::any_singleton();
     // [seh] local_8._0_1_ = 0;
-    bVar1 = (pFVar2)->flagSet();
+    bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
     if (bVar1) {
       uStack_44 = 0x4f573e;
       ghidra::str::append
@@ -7447,7 +7425,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 2;
       pFVar2 = ghidra::any_singleton();
       // [seh] local_8._0_1_ = 0;
-      bVar1 = (pFVar2)->flagSet();
+      bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
       if (bVar1) {
         uStack_44 = 0x4f57f0;
         ghidra::str::append((std::string *)&local_2c,"`%Ship State : `#JUMPING\n",0x19);
@@ -7474,7 +7452,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
         // [seh] local_8._0_1_ = 3;
         pFVar2 = ghidra::any_singleton();
         // [seh] local_8._0_1_ = 0;
-        bVar1 = (pFVar2)->flagSet();
+        bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
         if (bVar1) {
           uStack_44 = 0x4f58a2;
           ghidra::str::append
@@ -7504,7 +7482,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
           // [seh] local_8._0_1_ = 4;
           pFVar2 = ghidra::any_singleton();
           // [seh] local_8._0_1_ = 0;
-          bVar1 = (pFVar2)->flagSet();
+          bVar1 = (pFVar2)->flagSet(*(std::string *)(local_50));
           if (bVar1) {
             uStack_44 = 0x4f5954;
             ghidra::str::append
@@ -7558,13 +7536,13 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
     }
     uStack_44 = 0x4f5a25;
     ghidra::str::append((std::string *)&local_2c,pcVar3,uVar4);
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_2c;
-    *(undefined4 *)(param_1 + 4) = uStack_28;
-    *(undefined4 *)(param_1 + 8) = uStack_24;
-    *(undefined4 *)(param_1 + 0xc) = uStack_20;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -7573,7 +7551,7 @@ void ShipTextData::getCassandraDetails(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getRemoraDockDetails(Ship *param_1,int param_2)
-void ShipTextData::getRemoraDockDetails(Ship * param_1, int param_2)
+void ShipTextData::getRemoraDockDetails(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -7603,9 +7581,9 @@ void ShipTextData::getRemoraDockDetails(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = uVar1;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -7614,8 +7592,8 @@ void ShipTextData::getRemoraDockDetails(Ship * param_1, int param_2)
     local_2c = local_2c & 0xffffff00;
     // [seh] local_8 = 0;
     ghidra::str::append((std::string *)&local_2c,"`%REMORA UTILITY SHUTTLE\n",0x19);
-    piVar3 = (int *)(param_2 + 8);
-    if (0xf < *(uint *)(param_2 + 0x1c)) {
+    piVar3 = (int *)&param_2->gameObjectName;
+    if (0xf < (*(uint *)((char *)&param_2->gameObjectName + 0x14))) {
       piVar3 = (int *)*piVar3;
     }
     pcVar2 = (char *)strUsingArgs((char *)local_44,"`!%s\n\n",piVar3,uVar1);
@@ -7639,8 +7617,8 @@ void ShipTextData::getRemoraDockDetails(Ship * param_1, int param_2)
       }
       operator_delete(pvVar5,pnVar6);
     }
-    piVar3 = (int *)(param_2 + 0x238);
-    if (0xf < *(uint *)(param_2 + 0x24c)) {
+    piVar3 = (int *)&param_2->field_0x238;
+    if (0xf < (*(uint *)((char *)&param_2->field_0x238 + 0x14))) {
       piVar3 = (int *)*piVar3;
     }
     pcVar2 = (char *)strUsingArgs((char *)local_44,"`7Registry : `!%s\n",piVar3,uVar1);
@@ -7668,13 +7646,13 @@ void ShipTextData::getRemoraDockDetails(Ship * param_1, int param_2)
     ghidra::str::append
               ((std::string *)&local_2c,"\n\n`%CHANGE ROOMS: `$arrow keys while zoomed out",0x2f)
     ;
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_2c;
-    *(undefined4 *)(param_1 + 4) = uStack_28;
-    *(undefined4 *)(param_1 + 8) = uStack_24;
-    *(undefined4 *)(param_1 + 0xc) = uStack_20;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -7683,28 +7661,28 @@ void ShipTextData::getRemoraDockDetails(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getInfopediaArticleDetails(Ship *param_1,int param_2)
-Ship * ShipTextData::getInfopediaArticleDetails(Ship * param_1, int param_2)
+Ship * ShipTextData::getInfopediaArticleDetails(Ship * param_1, Ship * param_2)
 
 {
   Infopedia *pIVar1;
   
   pIVar1 = Singleton<Infopedia>::getInstance();
-  if (*(int *)(pIVar1 + 0x34) != 0) {
+  if (*(int *)((char *)pIVar1 + 0x34) != 0) {
     pIVar1 = Singleton<Infopedia>::getInstance();
     ghidra::str::ctor
-              ((std::string *)param_1,(std::string *)(*(int *)(pIVar1 + 0x34) + 0x54));
+              ((std::string *)param_1,(std::string *)(*(int *)((char *)pIVar1 + 0x34) + 0x54));
     return param_1;
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"** no article selected **",0x19);
   return param_1;
 }
 
 
 // Ghidra: void __cdecl ShipTextData::getCassandraDockingBay(Ship *param_1,int param_2)
-void ShipTextData::getCassandraDockingBay(Ship * param_1, int param_2)
+void ShipTextData::getCassandraDockingBay(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -7733,10 +7711,10 @@ void ShipTextData::getCassandraDockingBay(Ship * param_1, int param_2)
   // [cookie] uVar1 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_14 = uVar1;
-  if ((param_2 == 0) || (*(int *)(param_2 + 0x178) == 0)) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if ((param_2 == 0) || ((*(int *)&param_2->dockTarget) == 0)) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -7748,8 +7726,8 @@ void ShipTextData::getCassandraDockingBay(Ship * param_1, int param_2)
     ghidra::str::append((std::string *)&local_2c,"`7Port Wing\n",0xc);
     ghidra::str::append((std::string *)&local_2c,"`%Umbillical 16B-C ->\n",0x16);
     ghidra::str::append((std::string *)&local_2c,"`%<- Transportation\n",0x14);
-    puVar6 = (undefined4 *)(param_2 + 8);
-    if (0xf < *(uint *)(param_2 + 0x1c)) {
+    puVar6 = (undefined4 *)&param_2->gameObjectName;
+    if (0xf < (*(uint *)((char *)&param_2->gameObjectName + 0x14))) {
       puVar6 = (undefined4 *)*puVar6;
     }
     pcVar2 = (char *)strUsingArgs((char *)local_44,"`%%4A: `%%%s\n",puVar6,uVar1);
@@ -7775,13 +7753,13 @@ void ShipTextData::getCassandraDockingBay(Ship * param_1, int param_2)
     }
     ghidra::str::append((std::string *)&local_2c,"`%4B: `7Alexei Leonov\n",0x16);
     ghidra::str::append((std::string *)&local_2c,"`%4C: `7Kathryn C. Thornton",0x1b);
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_2c;
-    *(undefined4 *)(param_1 + 4) = uStack_28;
-    *(undefined4 *)(param_1 + 8) = uStack_24;
-    *(undefined4 *)(param_1 + 0xc) = uStack_20;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -7790,10 +7768,9 @@ void ShipTextData::getCassandraDockingBay(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getMooredCargoDetails(Ship *param_1,int param_2)
-void ShipTextData::getMooredCargoDetails(Ship * param_1, int param_2)
+void ShipTextData::getMooredCargoDetails(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   CargoHold *this_;
   int iVar1;
@@ -7823,7 +7800,7 @@ void ShipTextData::getMooredCargoDetails(Ship * param_1, int param_2)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] local_8 = 0xff;
@@ -7832,11 +7809,11 @@ void ShipTextData::getMooredCargoDetails(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if (((param_2 == 0) || (*(int *)(param_2 + 0x174) == 0)) ||
-     (*(int *)(*(int *)(param_2 + 0x174) + 0xe8) == 0)) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if (((param_2 == 0) || (param_2->field_0x174 == 0)) ||
+     (*(int *)(param_2->field_0x174 + 0xe8) == 0)) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004f6203;
   }
@@ -7847,17 +7824,17 @@ void ShipTextData::getMooredCargoDetails(Ship * param_1, int param_2)
   uStack_7 = 0;
   local_84 = local_84 & 0xffffff00;
   ghidra::str::assign((std::string *)&local_84,"",0);
-  bVar3 = ShipData::checkMooredWreckHasNotUnclampedCargo(param_2,0);
+  bVar3 = ShipData::checkMooredWreckHasNotUnclampedCargo(nullptr, 0, *(std::string *)(&local_84));
   if (bVar3) {
     uVar10 = 0x1f;
     pcVar9 = "`$Board vessel to remove locks.";
     goto LAB_004f61dc;
   }
-  this_ = *(CargoHold **)(*(int *)(param_2 + 0x174) + 0xe8);
+  this_ = *(CargoHold **)(param_2->field_0x174 + 0xe8);
   if (this_ == (CargoHold *)0x0) {
     pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 1;
-    ghidra::str::append((std::string *)&local_44,pbVar4);
+    ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
     // [seh] local_8 = 0;
     if (0xf < local_18) {
       pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -7875,7 +7852,7 @@ void ShipTextData::getMooredCargoDetails(Ship * param_1, int param_2)
     pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 2;
 LAB_004f5f45:
-    ghidra::str::append((std::string *)&local_44,pbVar4);
+    ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
     pvVar6 = local_2c[0];
     uVar10 = local_18;
     if (0xf < local_18) {
@@ -7897,11 +7874,11 @@ LAB_004f5f80:
     }
   }
   else {
-    bVar3 = (this_)->podExists(*(int *)(param_2 + 0x1f0));
+    bVar3 = (this_)->podExists(param_2->field_0x1f0);
     if (!bVar3) {
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
       // [seh] local_8 = 3;
-      ghidra::str::append((std::string *)&local_44,pbVar4);
+      ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
       // [seh] local_8 = 0;
       if (0xf < local_18) {
         pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -7920,11 +7897,11 @@ LAB_004f5f80:
       // [seh] local_8 = 4;
       goto LAB_004f5f45;
     }
-    (this_00)->describePod((int)local_2c, SUB41(*(undefined4 *)(param_2 + 0x1f0),0));
+    (this_00)->describePod((int)local_2c, SUB41(param_2->field_0x1f0,0));
     // [seh] local_8 = 5;
     pbVar4 = (std::string *)strUsingArgs((char *)local_5c);
     // [seh] local_8 = 6;
-    ghidra::str::append((std::string *)&local_44,pbVar4);
+    ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
     // [seh] local_8 = 5;
     uVar2 = local_8;
     // [seh] local_8 = 5;
@@ -7956,10 +7933,10 @@ LAB_004f5f80:
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-    iVar1 = *(int *)(*(int *)(*(int *)(param_2 + 0x174) + 0xe8) + 0xc +
-                    (int)*(GameData **)(param_2 + 0x1f0) * 4);
+    iVar1 = *(int *)(*(int *)(param_2->field_0x174 + 0xe8) + 0xc +
+                    (int)(*(GameData **)&param_2->field_0x1f0) * 4);
     if ((iVar1 != 0) && (*(int *)(iVar1 + 8) != 0)) {
-      pGVar5 = (*(GameData **)(param_2 + 0x1f0))->getGood(*(int *)(iVar1 + 4));
+      pGVar5 = ((*(GameData **)&param_2->field_0x1f0))->getGood(*(int *)(iVar1 + 4));
       if (pGVar5 == (Good *)0x0) {
         uVar10 = 0x14;
         pcVar9 = "`2Cont.: `%$unknown\n";
@@ -7971,7 +7948,7 @@ LAB_004f5f80:
       local_84 = 0x4f616e;
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c);
       // [seh] local_8 = 8;
-      ghidra::str::append((std::string *)&local_44,pbVar4);
+      ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
       if (0xf < local_18) {
         pnVar8 = (nothrow_t *)(local_18 + 1);
         pvVar6 = local_2c[0];
@@ -7997,13 +7974,13 @@ LAB_004f61dc:
     ghidra::str::append((std::string *)&local_44,pcVar9,uVar10);
   }
 LAB_004f61e4:
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = local_44;
-  *(undefined4 *)(param_1 + 4) = uStack_40;
-  *(undefined4 *)(param_1 + 8) = uStack_3c;
-  *(undefined4 *)(param_1 + 0xc) = uStack_38;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
 LAB_004f6203:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -8012,7 +7989,7 @@ LAB_004f6203:
 
 
 // Ghidra: void __cdecl ShipTextData::getPDSState(Ship *param_1,int param_2)
-void ShipTextData::getPDSState(Ship * param_1, int param_2)
+void ShipTextData::getPDSState(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -8045,9 +8022,9 @@ void ShipTextData::getPDSState(Ship * param_1, int param_2)
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004f65cf;
   }
@@ -8055,10 +8032,10 @@ void ShipTextData::getPDSState(Ship * param_1, int param_2)
   uStack_18 = 0xf;
   local_2c = (void *)((uint)local_2c & 0xffffff00);
   // [seh] local_8 = 0;
-  if (*(int *)(*(int *)(param_2 + 0x40) + 0xc) == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+  if (*(int *)(param_2->field_0x40 + 0xc) == 0) {
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"`8no PDS",8);
     if (0xf < uStack_18) {
       pnVar8 = (nothrow_t *)(uStack_18 + 1);
@@ -8097,7 +8074,7 @@ void ShipTextData::getPDSState(Ship * param_1, int param_2)
     operator_delete(pvVar7,pnVar8);
   }
   bVar3 = false;
-  iVar2 = *(int *)(*(int *)(param_2 + 0x40) + 0xc);
+  iVar2 = *(int *)(param_2->field_0x40 + 0xc);
   if (*(char *)(iVar2 + 99) == '\0') {
     uVar10 = 0x14;
     pcVar6 = "`2State: `7disconn.\n";
@@ -8157,7 +8134,7 @@ LAB_004f63a9:
     }
   }
   else {
-    iVar2 = *(int *)(*(int *)(param_2 + 0x40) + 0xc);
+    iVar2 = *(int *)(param_2->field_0x40 + 0xc);
     fVar1 = *(float *)(iVar2 + 0x6c);
     fVar9 = fVar1;
     if (fVar1 == -1.0) {
@@ -8189,7 +8166,7 @@ LAB_004f63a9:
       }
       operator_delete(pvVar7,pnVar8);
     }
-    if (*(float *)(*(int *)(*(int *)(param_2 + 0x40) + 0xc) + 0x6c) == -1.0) {
+    if (*(float *)(*(int *)(param_2->field_0x40 + 0xc) + 0x6c) == -1.0) {
       uVar10 = 0x12;
       pcVar6 = "`2Weapon: `0ready\n";
     }
@@ -8199,13 +8176,13 @@ LAB_004f63a9:
     }
     ghidra::str::append((std::string *)&local_2c,pcVar6,uVar10);
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(void **)param_1 = local_2c;
-  *(undefined4 *)(param_1 + 4) = uStack_28;
-  *(undefined4 *)(param_1 + 8) = uStack_24;
-  *(undefined4 *)(param_1 + 0xc) = uStack_20;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
 LAB_004f65cf:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -8214,10 +8191,9 @@ LAB_004f65cf:
 
 
 // Ghidra: void __cdecl ShipTextData::getSensorSummary(Ship *param_1,int param_2)
-void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
+void ShipTextData::getSensorSummary(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   SensorData *this_;
   int iVar1;
@@ -8234,7 +8210,7 @@ void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
   GameObject *pGVar12;
   float fVar13;
   double dVar14;
-  undefined1 auVar15 [16];
+  ois_xmm16 auVar15;
   float fVar16;
   float local_e8;
   float local_e4;
@@ -8280,12 +8256,12 @@ void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  local_d8 = (Ship *)param_2;
+  local_d8 = param_2;
   local_14 = uVar3;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004f79b2;
   }
@@ -8295,17 +8271,17 @@ void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
   ghidra::str::assign((std::string *)&local_44,"`%Ventarii Sensor Suite\n",0x18);
   // [seh] local_8 = 0;
   uStack_7 = 0;
-  pGVar12 = *(GameObject **)(param_2 + 0x1ac);
-  if ((pGVar12 == (GameObject *)0x0) && (*(int *)(param_2 + 0x194) == 0)) {
+  pGVar12 = (*(GameObject **)&param_2->field_0x1ac);
+  if ((pGVar12 == (GameObject *)0x0) && (param_2->field_0x194 == 0)) {
     ghidra::str::append((std::string *)&local_44,"`2Nothing selected.",0x13);
     goto LAB_004f7971;
   }
-  this_ = *(SensorData **)(param_2 + 0x194);
+  this_ = (*(SensorData **)&param_2->field_0x194);
   if (this_ == (SensorData *)0x0) {
-    iVar1 = *(int *)(pGVar12 + 0x54);
+    iVar1 = *(int *)((char *)pGVar12 + 0x54);
     if (iVar1 == 0) {
       pGVar7 = pGVar12;
-      if (0xf < *(uint *)(pGVar12 + 0x14)) {
+      if (0xf < *(uint *)((char *)pGVar12 + 0x14)) {
         pGVar7 = *(GameObject **)pGVar12;
       }
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Planet `7%s\n",pGVar7,uVar3);
@@ -8330,7 +8306,7 @@ void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
         operator_delete(pvVar10,pnVar11);
       }
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Cat.: `7%s\n",
-                                    (&PTR_s_Telluric_005e15a8)[*(int *)(pGVar12 + 200)],uVar3);
+                                    (&PTR_s_Telluric_005e15a8)[*(int *)((char *)pGVar12 + 200)],uVar3);
       // [seh] local_8 = 0x1e;
       pcVar9 = pcVar5;
       if (0xf < *(uint *)(pcVar5 + 0x14)) {
@@ -8384,7 +8360,7 @@ void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_5c);
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Pop.: `0%0.1fk\n",
-                                    (double)*(float *)(pGVar12 + 0xc0));
+                                    (double)*(float *)((char *)pGVar12 + 0xc0));
       // [seh] local_8 = 0x21;
       pcVar9 = pcVar5;
       if (0xf < *(uint *)(pcVar5 + 0x14)) {
@@ -8413,13 +8389,13 @@ void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
       ghidra::str::append((std::string *)&local_44,pcVar9,*(uint *)(pcVar5 + 0x10));
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
-      cocos2d::Vec2::Vec2((Vec2 *)&local_e0,(float)*(double *)(pGVar12 + 0x20),
-                          (float)*(double *)(pGVar12 + 0x28));
+      new ((Vec2 *)&local_e0) cocos2d::Vec2((float)*(double *)((char *)pGVar12 + 0x20),
+                          (float)*(double *)((char *)pGVar12 + 0x28));
       // [seh] local_8 = 0x24;
-      cocos2d::Vec2::Vec2((Vec2 *)&local_e8,(float)*(double *)(pSVar2 + 0x28),
-                          (float)*(double *)(pSVar2 + 0x30));
+      new ((Vec2 *)&local_e8) cocos2d::Vec2((float)*(double *)((char *)pSVar2 + 0x28),
+                          (float)*(double *)((char *)pSVar2 + 0x30));
       // [seh] local_8 = 0x25;
-      fVar13 = cocos2d::Vec2::getDistance((Vec2 *)&local_e8,(Vec2 *)&local_e0);
+      fVar13 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar13);
       // [seh] local_8 = 0x26;
       pcVar9 = pcVar5;
@@ -8429,11 +8405,11 @@ void ShipTextData::getSensorSummary(Ship * param_1, int param_2)
       ghidra::str::append((std::string *)&local_44,pcVar9,*(uint *)(pcVar5 + 0x10));
 LAB_004f7951:
       // [mislabelled-dtor] word::~word((word *)local_2c);
-      cocos2d::Vec2::~Vec2((Vec2 *)&local_e8);
-      cocos2d::Vec2::~Vec2((Vec2 *)&local_e0);
+      ((Vec2 *)&local_e8)->~Vec2();
+      ((Vec2 *)&local_e0)->~Vec2();
     }
     else if (iVar1 == 1) {
-      if (0xf < *(uint *)(pGVar12 + 0x14)) {
+      if (0xf < *(uint *)((char *)pGVar12 + 0x14)) {
         pGVar12 = *(GameObject **)pGVar12;
       }
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`$Star `%%%s\n",pGVar12,uVar3);
@@ -8447,21 +8423,21 @@ LAB_004f7951:
     }
     else if (iVar1 == 2) {
       pGVar7 = pGVar12;
-      if (0xf < *(uint *)(pGVar12 + 0x14)) {
+      if (0xf < *(uint *)((char *)pGVar12 + 0x14)) {
         pGVar7 = *(GameObject **)pGVar12;
       }
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c,"`2Moon: `7%s\n",pGVar7,uVar3);
       // [seh] local_8 = 0x28;
-      ghidra::str::append((std::string *)&local_44,pbVar4);
+      ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
-      piVar8 = *(int **)(pGVar12 + 0x58);
+      piVar8 = *(int **)((char *)pGVar12 + 0x58);
       if (0xf < (uint)piVar8[5]) {
         piVar8 = (int *)*piVar8;
       }
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c,"`2Orbt: `7%s\n",piVar8,uVar3);
       // [seh] local_8 = 0x29;
-      ghidra::str::append((std::string *)&local_44,pbVar4);
+      ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
       strUsingArgs((char *)local_a4,"%\'d");
@@ -8472,39 +8448,39 @@ LAB_004f7951:
       }
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c,"`2Dia.: `9%skm\n",ppppuVar6);
       // [seh] local_8 = 0x2b;
-      ghidra::str::append((std::string *)&local_44,pbVar4);
+      ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
       // [mislabelled-dtor] word::~word((word *)local_2c);
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_a4);
       pbVar4 = (std::string *)
-               strUsingArgs((char *)local_2c,"`2Pop.: `0%0.1fk\n",(double)*(float *)(pGVar12 + 0xc0)
+               strUsingArgs((char *)local_2c,"`2Pop.: `0%0.1fk\n",(double)*(float *)((char *)pGVar12 + 0xc0)
                            );
       // [seh] local_8 = 0x2c;
-      ghidra::str::append((std::string *)&local_44,pbVar4);
+      ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c,"`2Type: `#%s\n");
       // [seh] local_8 = 0x2d;
-      ghidra::str::append((std::string *)&local_44,pbVar4);
+      ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
       pSVar2 = local_d8;
       (local_d8)->relativeAngleToObject(pGVar12);
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c,"`2Brg.: `%%%d^\n");
       // [seh] local_8 = 0x2e;
-      ghidra::str::append((std::string *)&local_44,pbVar4);
+      ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
       // [seh] local_8 = 0;
       // [mislabelled-dtor] word::~word((word *)local_2c);
-      cocos2d::Vec2::Vec2((Vec2 *)&local_e0,(float)*(double *)(pGVar12 + 0x20),
-                          (float)*(double *)(pGVar12 + 0x28));
+      new ((Vec2 *)&local_e0) cocos2d::Vec2((float)*(double *)((char *)pGVar12 + 0x20),
+                          (float)*(double *)((char *)pGVar12 + 0x28));
       // [seh] local_8 = 0x2f;
-      cocos2d::Vec2::Vec2((Vec2 *)&local_e8,(float)*(double *)(pSVar2 + 0x28),
-                          (float)*(double *)(pSVar2 + 0x30));
+      new ((Vec2 *)&local_e8) cocos2d::Vec2((float)*(double *)((char *)pSVar2 + 0x28),
+                          (float)*(double *)((char *)pSVar2 + 0x30));
       // [seh] local_8 = 0x30;
-      fVar13 = cocos2d::Vec2::getDistance((Vec2 *)&local_e8,(Vec2 *)&local_e0);
+      fVar13 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
       pbVar4 = (std::string *)strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar13);
       // [seh] local_8 = 0x31;
-      ghidra::str::append((std::string *)&local_44,pbVar4);
+      ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
       goto LAB_004f7951;
     }
   }
@@ -8633,10 +8609,8 @@ LAB_004f7951:
       }
       pSVar2 = local_d8;
       auVar15 = ZEXT416((uint)(float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18)));
-      Ship::trueAngleToPosition
-                (local_d8,(float)((double)*(float *)((char *)this_ + 0x104) + *(double *)((char *)this_ + 0x10)),
-                 (float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18)));
-      dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar2 + 0x120);
+      (local_d8)->trueAngleToPosition(Vec2());
+      dVar14 = auVar15._0_8_ - (double)*(float *)((char *)pSVar2 + 0x120);
       if (dVar14 < 0.0) {
         dVar14 = dVar14 + 360.0;
       }
@@ -8646,11 +8620,11 @@ LAB_004f7951:
       }
       local_e8 = (float)((double)*(float *)((char *)this_ + 0x104) + *(double *)((char *)this_ + 0x10));
       local_e4 = (float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18));
-      local_e0 = (float)*(double *)(pSVar2 + 0x28);
-      fVar13 = (float)*(double *)(pSVar2 + 0x30);
+      local_e0 = (float)*(double *)((char *)pSVar2 + 0x28);
+      fVar13 = (float)*(double *)((char *)pSVar2 + 0x30);
       // [seh] local_8 = 10;
       local_dc = fVar13;
-      fVar16 = cocos2d::Vec2::getDistance((Vec2 *)&local_e0,(Vec2 *)&local_e8);
+      fVar16 = ((Vec2 *)&local_e0)->getDistance(*(Vec2 *)&local_e8);
       pcVar5 = (char *)strUsingArgs((char *)local_8c,"`2Dist: `$%0.2fGm\n",(double)fVar16);
       // [seh] local_8 = 0xb;
       pcVar9 = pcVar5;
@@ -8701,7 +8675,7 @@ LAB_004f7951:
       else {
         pbVar4 = (std::string *)strUsingArgs((char *)local_8c,"`2Hdg.: `!%s\n");
         // [seh] local_8 = 0xd;
-        ghidra::str::append((std::string *)&local_44,pbVar4);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
         if (0xf < local_78) {
           pnVar11 = (nothrow_t *)(local_78 + 1);
           pvVar10 = local_8c[0];
@@ -8908,10 +8882,8 @@ LAB_004f7951:
       }
       pSVar2 = local_d8;
       auVar15 = ZEXT416((uint)(float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18)));
-      Ship::trueAngleToPosition
-                (local_d8,(float)((double)*(float *)((char *)this_ + 0x104) + *(double *)((char *)this_ + 0x10)),
-                 (float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18)));
-      dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar2 + 0x120);
+      (local_d8)->trueAngleToPosition(Vec2());
+      dVar14 = auVar15._0_8_ - (double)*(float *)((char *)pSVar2 + 0x120);
       if (dVar14 < 0.0) {
         dVar14 = dVar14 + 360.0;
       }
@@ -8921,11 +8893,11 @@ LAB_004f7951:
       }
       local_e0 = (float)((double)*(float *)((char *)this_ + 0x104) + *(double *)((char *)this_ + 0x10));
       local_dc = (float)((double)*(float *)((char *)this_ + 0x108) + *(double *)((char *)this_ + 0x18));
-      local_e8 = (float)*(double *)(pSVar2 + 0x28);
-      fVar13 = (float)*(double *)(pSVar2 + 0x30);
+      local_e8 = (float)*(double *)((char *)pSVar2 + 0x28);
+      fVar13 = (float)*(double *)((char *)pSVar2 + 0x30);
       // [seh] local_8 = 0x19;
       local_e4 = fVar13;
-      fVar16 = cocos2d::Vec2::getDistance((Vec2 *)&local_e8,(Vec2 *)&local_e0);
+      fVar16 = ((Vec2 *)&local_e8)->getDistance(*(Vec2 *)&local_e0);
       pcVar5 = (char *)strUsingArgs((char *)local_2c,"`2Dist: `$%0.2fGm\n",(double)fVar16);
       // [seh] local_8 = 0x1a;
       pcVar9 = pcVar5;
@@ -8976,7 +8948,7 @@ LAB_004f7951:
       else {
         pbVar4 = (std::string *)strUsingArgs((char *)local_2c,"`2Hdg.: `!%s\n");
         // [seh] local_8 = 0x1c;
-        ghidra::str::append((std::string *)&local_44,pbVar4);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar4);
         if (0xf < local_18) {
           pnVar11 = (nothrow_t *)(local_18 + 1);
           pvVar10 = local_2c[0];
@@ -9060,13 +9032,13 @@ LAB_004f6d9d:
 LAB_004f7971:
   uVar3 = local_44;
   local_44 = local_44 & 0xffffff00;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = uVar3;
-  *(undefined4 *)(param_1 + 4) = uStack_40;
-  *(undefined4 *)(param_1 + 8) = uStack_3c;
-  *(undefined4 *)(param_1 + 0xc) = uStack_38;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
   local_34 = 0;
   uStack_30 = 0xf;
   // [mislabelled-dtor] word::~word((word *)&local_44);
@@ -9078,7 +9050,7 @@ LAB_004f79b2:
 
 
 // Ghidra: void __cdecl ShipTextData::getSensorAdditional(Ship *param_1,int param_2)
-void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
+void ShipTextData::getSensorAdditional(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -9134,7 +9106,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
   char *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -9143,12 +9115,12 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
   // [cookie] pcVar6 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_f8 = param_1;
-  local_f0 = (Ship *)param_2;
+  local_f0 = param_2;
   local_14 = pcVar6;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     goto LAB_004f8a10;
   }
@@ -9157,11 +9129,11 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
   local_44 = local_44 & 0xffffff00;
   // [seh] local_8._0_1_ = 0;
   // [seh] local_8._1_3_ = 0;
-  pGVar1 = *(GameObject **)(param_2 + 0x1ac);
-  if ((pGVar1 != (GameObject *)0x0) || (*(int *)(param_2 + 0x194) != 0)) {
-    iVar2 = *(int *)(param_2 + 0x194);
+  pGVar1 = (*(GameObject **)&param_2->field_0x1ac);
+  if ((pGVar1 != (GameObject *)0x0) || (param_2->field_0x194 != 0)) {
+    iVar2 = param_2->field_0x194;
     if (iVar2 == 0) {
-      iVar2 = *(int *)(pGVar1 + 0x54);
+      iVar2 = *(int *)((char *)pGVar1 + 0x54);
       if (iVar2 == 0) {
         pcVar15 = (char *)strUsingArgs((char *)local_2c,"`2Planet `7%s\n");
         // [seh] local_8._0_1_ = 0xf;
@@ -9243,7 +9215,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
           operator_delete(pppppppuVar11,pnVar14);
         }
         pcVar15 = (char *)strUsingArgs((char *)local_2c,"`2Pop.: `0%0fk\n",
-                                       (double)*(float *)(pGVar1 + 0xc0));
+                                       (double)*(float *)((char *)pGVar1 + 0xc0));
         // [seh] local_8._0_1_ = 0x13;
         pcVar6 = pcVar15;
         if (0xf < *(uint *)(pcVar15 + 0x14)) {
@@ -9302,12 +9274,12 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
           }
           operator_delete(pvVar13,pnVar14);
         }
-        local_fc = (float)*(double *)(pGVar1 + 0x20);
-        local_f8 = (Ship *)(float)*(double *)(pGVar1 + 0x28);
-        local_f4 = (float)*(double *)(pSVar3 + 0x28);
-        local_f0 = (Ship *)(float)*(double *)(pSVar3 + 0x30);
+        local_fc = (float)*(double *)((char *)pGVar1 + 0x20);
+        *(float *)&local_f8 = (float)*(double *)((char *)pGVar1 + 0x28);
+        local_f4 = (float)*(double *)((char *)pSVar3 + 0x28);
+        *(float *)&local_f0 = (float)*(double *)((char *)pSVar3 + 0x30);
         // [seh] local_8._0_1_ = 0x17;
-        fVar17 = cocos2d::Vec2::getDistance((Vec2 *)&local_f4,(Vec2 *)&local_fc);
+        fVar17 = ((Vec2 *)&local_f4)->getDistance(*(Vec2 *)&local_fc);
         pcVar15 = (char *)strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar17);
         // [seh] local_8._0_1_ = 0x18;
         pcVar6 = pcVar15;
@@ -9321,7 +9293,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
           if (iVar2 == 2) {
             pbVar7 = (std::string *)strUsingArgs((char *)local_2c,"`2Moon: `7%s\n");
             // [seh] local_8._0_1_ = 0x1a;
-            ghidra::str::append((std::string *)&local_44,pbVar7);
+            ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar7);
             // [seh] local_8._0_1_ = 0;
             if (0xf < local_18) {
               pnVar14 = (nothrow_t *)(local_18 + 1);
@@ -9336,7 +9308,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
             }
             pbVar7 = (std::string *)strUsingArgs((char *)local_2c,"`2Orbt: `7%s\n");
             // [seh] local_8._0_1_ = 0x1b;
-            ghidra::str::append((std::string *)&local_44,pbVar7);
+            ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar7);
             // [seh] local_8._0_1_ = 0;
             if (0xf < local_18) {
               pnVar14 = (nothrow_t *)(local_18 + 1);
@@ -9358,7 +9330,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_5c,"`2Dia.: `9%skm\n",pppppppuVar11);
             // [seh] local_8._0_1_ = 0x1d;
-            ghidra::str::append((std::string *)&local_44,pbVar7);
+            ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar7);
             // [seh] local_8._0_1_ = 0x1c;
             if (0xf < local_48) {
               pnVar14 = (nothrow_t *)(local_48 + 1);
@@ -9388,9 +9360,9 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
             }
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_2c,"`2Pop.: `0%0fk\n",
-                                  (double)*(float *)(pGVar1 + 0xc0));
+                                  (double)*(float *)((char *)pGVar1 + 0xc0));
             // [seh] local_8._0_1_ = 0x1e;
-            ghidra::str::append((std::string *)&local_44,pbVar7);
+            ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar7);
             // [seh] local_8._0_1_ = 0;
             if (0xf < local_18) {
               pnVar14 = (nothrow_t *)(local_18 + 1);
@@ -9405,7 +9377,7 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
             }
             pbVar7 = (std::string *)strUsingArgs((char *)local_2c,"`2Type: `#%s\n");
             // [seh] local_8._0_1_ = 0x1f;
-            ghidra::str::append((std::string *)&local_44,pbVar7);
+            ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar7);
             // [seh] local_8._0_1_ = 0;
             if (0xf < local_18) {
               pnVar14 = (nothrow_t *)(local_18 + 1);
@@ -9422,23 +9394,23 @@ void ShipTextData::getSensorAdditional(Ship * param_1, int param_2)
             (local_f0)->relativeAngleToObject(pGVar1);
             pbVar7 = (std::string *)strUsingArgs((char *)local_2c,"`2Brg.: `%%%d^\n");
             // [seh] local_8._0_1_ = 0x20;
-            ghidra::str::append((std::string *)&local_44,pbVar7);
+            ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_2c);
-            cocos2d::Vec2::Vec2((Vec2 *)&local_f4,(float)*(double *)(pGVar1 + 0x20),
-                                (float)*(double *)(pGVar1 + 0x28));
+            new ((Vec2 *)&local_f4) cocos2d::Vec2((float)*(double *)((char *)pGVar1 + 0x20),
+                                (float)*(double *)((char *)pGVar1 + 0x28));
             // [seh] local_8._0_1_ = 0x21;
-            cocos2d::Vec2::Vec2((Vec2 *)&local_fc,(float)*(double *)(pSVar3 + 0x28),
-                                (float)*(double *)(pSVar3 + 0x30));
+            new ((Vec2 *)&local_fc) cocos2d::Vec2((float)*(double *)((char *)pSVar3 + 0x28),
+                                (float)*(double *)((char *)pSVar3 + 0x30));
             // [seh] local_8._0_1_ = 0x22;
-            fVar17 = cocos2d::Vec2::getDistance((Vec2 *)&local_fc,(Vec2 *)&local_f4);
+            fVar17 = ((Vec2 *)&local_fc)->getDistance(*(Vec2 *)&local_f4);
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_2c,"`2Dist: `$%.2fGm\n",(double)fVar17);
             // [seh] local_8._0_1_ = 0x23;
-            ghidra::str::append((std::string *)&local_44,pbVar7);
+            ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar7);
             // [mislabelled-dtor] word::~word((word *)local_2c);
-            cocos2d::Vec2::~Vec2((Vec2 *)&local_fc);
-            cocos2d::Vec2::~Vec2((Vec2 *)&local_f4);
+            ((Vec2 *)&local_fc)->~Vec2();
+            ((Vec2 *)&local_f4)->~Vec2();
           }
           goto LAB_004f89d1;
         }
@@ -9673,7 +9645,7 @@ LAB_004f7cc3:
           pbVar7 = (std::string *)
                    strUsingArgs((char *)local_8c,"`2From: `%c%s\n",uVar12,local_f0);
           // [seh] local_8._0_1_ = 0xb;
-          ghidra::str::append((std::string *)&local_44,pbVar7);
+          ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar7);
           // [seh] local_8._0_1_ = 7;
           if (0xf < local_78) {
             pnVar14 = (nothrow_t *)(local_78 + 1);
@@ -9705,7 +9677,7 @@ LAB_004f7cc3:
           }
           pbVar7 = (std::string *)strUsingArgs((char *)local_8c,"`2Dest: `%c%s",uVar12,pcVar15);
           // [seh] local_8._0_1_ = 0xc;
-          ghidra::str::append((std::string *)&local_44,pbVar7);
+          ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar7);
         }
         if (0xf < local_78) {
           pnVar14 = (nothrow_t *)(local_78 + 1);
@@ -9787,13 +9759,13 @@ LAB_004f805c:
 LAB_004f89d1:
   uVar18 = local_44;
   local_44 = local_44 & 0xffffff00;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(uint *)param_1 = uVar18;
-  *(undefined4 *)(param_1 + 4) = uStack_40;
-  *(undefined4 *)(param_1 + 8) = uStack_3c;
-  *(undefined4 *)(param_1 + 0xc) = uStack_38;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
   local_34 = 0;
   uStack_30 = 0xf;
   // [mislabelled-dtor] word::~word((word *)&local_44);
@@ -9805,35 +9777,34 @@ LAB_004f8a10:
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getTabletSummary(Ship *param_1,int param_2)
-Ship * ShipTextData::getTabletSummary(Ship * param_1, int param_2)
+Ship * ShipTextData::getTabletSummary(Ship * param_1, Ship * param_2)
 
 {
-  TabletManager *this;
+  TabletManager *this_loc;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
   ghidra::any_singleton();
-  (this)->getTabletSummary();
+  (this_loc)->getTabletSummary();
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getTabletTranslate(Ship *param_1,int param_2)
-Ship * ShipTextData::getTabletTranslate(Ship * param_1, int param_2)
+Ship * ShipTextData::getTabletTranslate(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TabletManager *this_;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
@@ -9844,32 +9815,32 @@ Ship * ShipTextData::getTabletTranslate(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getTabletNotes(Ship *param_1,int param_2)
-Ship * ShipTextData::getTabletNotes(Ship * param_1, int param_2)
+Ship * ShipTextData::getTabletNotes(Ship * param_1, Ship * param_2)
 
 {
-  TabletManager *this;
+  TabletManager *this_loc;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
   ghidra::any_singleton();
-  (this)->getNotes();
+  (this_loc)->getNotes();
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getOmegaTabletHeader(Ship *param_1,int param_2)
-Ship * ShipTextData::getOmegaTabletHeader(Ship * param_1, int param_2)
+Ship * ShipTextData::getOmegaTabletHeader(Ship * param_1, Ship * param_2)
 
 {
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
@@ -9880,10 +9851,9 @@ Ship * ShipTextData::getOmegaTabletHeader(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getCargoViewText(Ship *param_1,int param_2)
-Ship * ShipTextData::getCargoViewText(Ship * param_1, int param_2)
+Ship * ShipTextData::getCargoViewText(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -9894,36 +9864,35 @@ Ship * ShipTextData::getCargoViewText(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getCargoViewText();
+  (Singleton<TradeEngine>::instance)->getCargoViewText();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getEmailStateText(Ship *param_1,int param_2)
-Ship * ShipTextData::getEmailStateText(Ship * param_1, int param_2)
+Ship * ShipTextData::getEmailStateText(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   EmailManager *this_;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
@@ -9934,22 +9903,21 @@ Ship * ShipTextData::getEmailStateText(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getPlayerNote(Ship *param_1,int param_2)
-Ship * ShipTextData::getPlayerNote(Ship * param_1, int param_2)
+Ship * ShipTextData::getPlayerNote(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   NotesManager *this_;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
-  this_ = ghidra::Singleton<void>::instance;
+  this_ = (NotesManager *)ghidra::Singleton<void>::instance;
   if (ghidra::Singleton<void>::instance == (NotesManager *)0x0) {
-    this_ = operator_new(4);
+    this_ = (NotesManager *)operator_new(4);
     ghidra::Singleton<void>::instance = this_;
     *(undefined4 *)this_ = 0xffffffff;
   }
@@ -9959,32 +9927,32 @@ Ship * ShipTextData::getPlayerNote(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getMusicPlayer(Ship *param_1,int param_2)
-Ship * ShipTextData::getMusicPlayer(Ship * param_1, int param_2)
+Ship * ShipTextData::getMusicPlayer(Ship * param_1, Ship * param_2)
 
 {
   SoundEngine *pSVar1;
   
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
   pSVar1 = ghidra::any_singleton();
-  ghidra::str::ctor((std::string *)param_1,(std::string *)(pSVar1 + 0xc));
+  ghidra::str::ctor((std::string *)param_1,(std::string *)((char *)pSVar1 + 0xc));
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getOmegaTabletScreen(Ship *param_1,int param_2)
-Ship * ShipTextData::getOmegaTabletScreen(Ship * param_1, int param_2)
+Ship * ShipTextData::getOmegaTabletScreen(Ship * param_1, Ship * param_2)
 
 {
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
@@ -9995,13 +9963,13 @@ Ship * ShipTextData::getOmegaTabletScreen(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getOmegaTabletFooter(Ship *param_1,int param_2)
-Ship * ShipTextData::getOmegaTabletFooter(Ship * param_1, int param_2)
+Ship * ShipTextData::getOmegaTabletFooter(Ship * param_1, Ship * param_2)
 
 {
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     return param_1;
   }
@@ -10012,13 +9980,13 @@ Ship * ShipTextData::getOmegaTabletFooter(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getShopStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getShopStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getShopStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   TradeEngine *in_ECX;
   TradeEngine *extraout_ECX;
+  int in_stack_0000000c;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -10028,31 +9996,30 @@ Ship * ShipTextData::getShopStr(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     in_ECX = extraout_ECX;
   }
   // [seh] local_8 = 0xffffffff;
-  (in_ECX)->getShopHeader((Shop)param_1);
+  (in_ECX)->getShopHeader(in_stack_0000000c);
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getTradeStrBottom(Ship *param_1,int param_2)
-Ship * ShipTextData::getTradeStrBottom(Ship * param_1, int param_2)
+Ship * ShipTextData::getTradeStrBottom(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   int iVar1;
   TradeEngine *pTVar2;
   TradeEngine *this_;
@@ -10061,38 +10028,38 @@ Ship * ShipTextData::getTradeStrBottom(Ship * param_1, int param_2)
   // [seh] undefined *puStack_c;
   TradeEngine *local_8;
   
-  pTVar2 = ghidra::Singleton<void>::instance;
+  pTVar2 = (TradeEngine *)ghidra::Singleton<void>::instance;
   // [seh] local_8 = (TradeEngine *)0xffffffff;
   // [seh] puStack_c = &DAT_005c1a02;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = pTVar2;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
     // [seh] local_8 = (TradeEngine *)0xffffffff;
     if (in_stack_0000000c != 1) {
-      iVar1 = *(int *)(*(int *)(ghidra::Singleton<void>::instance + 0x11c) + 4 + in_stack_0000000c * 0x44);
+      iVar1 = *(int *)(*(int *)((char *)ghidra::Singleton<void>::instance + 0x11c) + 4 + in_stack_0000000c * 0x44);
       if (iVar1 == 1) {
         ghidra::str::ctor
-                  ((std::string *)param_1,(std::string *)(ghidra::Singleton<void>::instance + 0x54));
+                  ((std::string *)param_1,(std::string *)((char *)ghidra::Singleton<void>::instance + 0x54));
         // [seh] ExceptionList = local_10;
         return param_1;
       }
       if (iVar1 == 2) {
         ghidra::str::ctor
-                  ((std::string *)param_1,(std::string *)(ghidra::Singleton<void>::instance + 0x3c));
+                  ((std::string *)param_1,(std::string *)((char *)ghidra::Singleton<void>::instance + 0x3c));
         // [seh] ExceptionList = local_10;
         return param_1;
       }
     }
   }
   // [seh] local_8 = (TradeEngine *)0xffffffff;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"",0);
   // [seh] ExceptionList = local_10;
   return param_1;
@@ -10100,11 +10067,11 @@ Ship * ShipTextData::getTradeStrBottom(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getTradeStrTop(Ship *param_1,int param_2)
-Ship * ShipTextData::getTradeStrTop(Ship * param_1, int param_2)
+Ship * ShipTextData::getTradeStrTop(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
+  int in_stack_0000000c;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -10114,30 +10081,29 @@ Ship * ShipTextData::getTradeStrTop(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getCurrentTopStr((Shop)param_1);
+  (Singleton<TradeEngine>::instance)->getCurrentTopStr(in_stack_0000000c);
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getTradeStrFull(Ship *param_1,int param_2)
-Ship * ShipTextData::getTradeStrFull(Ship * param_1, int param_2)
+Ship * ShipTextData::getTradeStrFull(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   int in_stack_0000000c;
   char *pcVar1;
@@ -10152,11 +10118,11 @@ Ship * ShipTextData::getTradeStrFull(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   if (param_2 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
-    if (*(int *)(*(int *)(ghidra::Singleton<void>::instance + 0x11c) + 4 + in_stack_0000000c * 0x44) == 0) {
+    if (*(int *)(*(int *)((char *)ghidra::Singleton<void>::instance + 0x11c) + 4 + in_stack_0000000c * 0x44) == 0) {
       uVar2 = 0x6f;
       pcVar1 = 
       "Welcome to one of many `0Omega Automated Trading Screens`7.\n\nYour items are on the left, ours are on the right."
@@ -10168,9 +10134,9 @@ Ship * ShipTextData::getTradeStrFull(Ship * param_1, int param_2)
   pcVar1 = "";
 LAB_004f90b2:
   // [seh] local_8 = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,pcVar1,uVar2);
   // [seh] ExceptionList = local_10;
   return param_1;
@@ -10178,11 +10144,11 @@ LAB_004f90b2:
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getTradeCommodityIcon(Ship *param_1,int param_2)
-Ship * ShipTextData::getTradeCommodityIcon(Ship * param_1, int param_2)
+Ship * ShipTextData::getTradeCommodityIcon(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
+  int in_stack_0000000c;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -10192,30 +10158,29 @@ Ship * ShipTextData::getTradeCommodityIcon(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getCurrentIcon((Shop)param_1);
+  (Singleton<TradeEngine>::instance)->getCurrentIcon(in_stack_0000000c);
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getCompanyStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getCompanyStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getCompanyStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10226,30 +10191,29 @@ Ship * ShipTextData::getCompanyStr(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getCompanyStr();
+  (Singleton<TradeEngine>::instance)->getCompanyStr();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getLoanStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getLoanStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getLoanStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10260,30 +10224,29 @@ Ship * ShipTextData::getLoanStr(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getLoanStr();
+  (Singleton<TradeEngine>::instance)->getLoanStr();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getContractStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getContractStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getContractStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10294,30 +10257,29 @@ Ship * ShipTextData::getContractStr(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getContractStr();
+  (Singleton<TradeEngine>::instance)->getContractStr();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getBountyStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getBountyStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getBountyStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10328,30 +10290,29 @@ Ship * ShipTextData::getBountyStr(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getBountyStr();
+  (Singleton<TradeEngine>::instance)->getBountyStr();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getPassengerInfo(Ship *param_1,int param_2)
-Ship * ShipTextData::getPassengerInfo(Ship * param_1, int param_2)
+Ship * ShipTextData::getPassengerInfo(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10362,30 +10323,29 @@ Ship * ShipTextData::getPassengerInfo(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getPassengerInfo();
+  (Singleton<TradeEngine>::instance)->getPassengerInfo();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getMechanicStatusStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getMechanicStatusStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getMechanicStatusStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   TradeEngine *in_ECX;
   TradeEngine *extraout_ECX;
@@ -10398,15 +10358,15 @@ Ship * ShipTextData::getMechanicStatusStr(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     in_ECX = extraout_ECX;
@@ -10419,10 +10379,9 @@ Ship * ShipTextData::getMechanicStatusStr(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getMechanicPodStatusStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getMechanicPodStatusStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getMechanicPodStatusStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10433,30 +10392,29 @@ Ship * ShipTextData::getMechanicPodStatusStr(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getPodStatus();
+  (Singleton<TradeEngine>::instance)->getPodStatus();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getMechanicModuleStatusStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getMechanicModuleStatusStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getMechanicModuleStatusStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10467,30 +10425,29 @@ Ship * ShipTextData::getMechanicModuleStatusStr(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getModuleStatus();
+  (Singleton<TradeEngine>::instance)->getModuleStatus();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getMechanicHullSectionStatusStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getMechanicHullSectionStatusStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getMechanicHullSectionStatusStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10501,30 +10458,29 @@ Ship * ShipTextData::getMechanicHullSectionStatusStr(Ship * param_1, int param_2
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getHullSectionStatus();
+  (Singleton<TradeEngine>::instance)->getHullSectionStatus();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getMechanicArmamentStatusStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getMechanicArmamentStatusStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getMechanicArmamentStatusStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10535,30 +10491,29 @@ Ship * ShipTextData::getMechanicArmamentStatusStr(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getArmamentStatus();
+  (Singleton<TradeEngine>::instance)->getArmamentStatus();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getSelectedPodIcon(Ship *param_1,int param_2)
-Ship * ShipTextData::getSelectedPodIcon(Ship * param_1, int param_2)
+Ship * ShipTextData::getSelectedPodIcon(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char cVar1;
   int iVar2;
   TradeEngine *this_;
@@ -10575,14 +10530,14 @@ Ship * ShipTextData::getSelectedPodIcon(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   if (param_2 != 0) {
     if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-      this_ = operator_new(300);
+      this_ = (TradeEngine *)operator_new(300);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
     }
-    if ((*(int *)(ghidra::Singleton<void>::instance + 0x10c) == 2) &&
-       (*(int *)(ghidra::Singleton<void>::instance + 0x114) != -1)) {
-      iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x1f8) + 0xc +
-                      *(int *)(ghidra::Singleton<void>::instance + 0x114) * 4);
+    if ((*(int *)((char *)ghidra::Singleton<void>::instance + 0x10c) == 2) &&
+       (*(int *)((char *)ghidra::Singleton<void>::instance + 0x114) != -1)) {
+      iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8) + 0xc +
+                      *(int *)((char *)ghidra::Singleton<void>::instance + 0x114) * 4);
       if (iVar2 == 0) {
         uVar5 = 0x11;
         pcVar4 = "cargopod_none.png";
@@ -10597,9 +10552,9 @@ Ship * ShipTextData::getSelectedPodIcon(Ship * param_1, int param_2)
               goto LAB_004f996a;
             }
             cVar1 = *(char *)(iVar2 + 1);
-            *(undefined4 *)(param_1 + 0x10) = 0;
-            *(undefined4 *)(param_1 + 0x14) = 0xf;
-            *param_1 = (byte)0x0;
+            *(undefined4 *)((char *)param_1 + 0x10) = 0;
+            *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+            *(byte *)(param_1) = 0;
             if (cVar1 == '\0') {
               uVar5 = 0x13;
               pcVar4 = "cargopod_normal.png";
@@ -10621,9 +10576,9 @@ Ship * ShipTextData::getSelectedPodIcon(Ship * param_1, int param_2)
   uVar5 = 0;
   pcVar4 = "";
 LAB_004f996a:
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
 LAB_004f9980:
   // [seh] local_8 = 0xffffffff;
   ghidra::str::assign((std::string *)param_1,pcVar4,uVar5);
@@ -10633,10 +10588,9 @@ LAB_004f9980:
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getShipSelectedText(Ship *param_1,int param_2)
-Ship * ShipTextData::getShipSelectedText(Ship * param_1, int param_2)
+Ship * ShipTextData::getShipSelectedText(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   TradeEngine *this_;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
@@ -10647,27 +10601,27 @@ Ship * ShipTextData::getShipSelectedText(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
     // [seh] ExceptionList = local_10;
     return param_1;
   }
   if (ghidra::Singleton<void>::instance == (TradeEngine *)0x0) {
-    this_ = operator_new(300);
+    this_ = (TradeEngine *)operator_new(300);
     // [seh] local_8 = 0;
     ghidra::Singleton<void>::instance = (TradeEngine *)new ((void *)(this_)) TradeEngine();
   }
   // [seh] local_8 = 0xffffffff;
-  (ghidra::Singleton<void>::instance)->getShipSelectedText();
+  (Singleton<TradeEngine>::instance)->getShipSelectedText();
   // [seh] ExceptionList = local_10;
   return param_1;
 }
 
 
 // Ghidra: void __cdecl ShipTextData::getWreckStatusText(Ship *param_1,int param_2)
-void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
+void ShipTextData::getWreckStatusText(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -10705,9 +10659,9 @@ void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar3;
   if (param_2 == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0xf;
-    *param_1 = (byte)0x0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+    *(byte *)(param_1) = 0;
     ghidra::str::assign((std::string *)param_1,"",0);
   }
   else {
@@ -10715,7 +10669,7 @@ void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
     uStack_48 = 0xf;
     local_5c = local_5c & 0xffffff00;
     // [seh] local_8 = 0;
-    iVar1 = *(int *)(param_2 + 0x174);
+    iVar1 = param_2->field_0x174;
     if ((iVar1 != 0) && (*(int *)(iVar1 + 0x60) == 4)) {
       ghidra::str::ctor
                 ((std::string *)local_2c,(std::string *)(iVar1 + 0x80));
@@ -10728,7 +10682,7 @@ void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 3;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-      (pFVar4)->flagSet();
+      (pFVar4)->flagSet(*(std::string *)(&stack0xffffff58));
       pbVar5 = (std::string *)strUsingArgs((char *)local_44);
       ghidra::lib::basic_string__operator_x3d((std::string *)local_74,pbVar5);
       if (0xf < local_30) {
@@ -10749,7 +10703,7 @@ void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
       // [seh] local_8._0_1_ = 4;
       pFVar4 = ghidra::any_singleton();
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-      bVar2 = (pFVar4)->flagSet();
+      bVar2 = (pFVar4)->flagSet(*(std::string *)(&stack0xffffff58));
       if (!bVar2) {
         ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
       }
@@ -10868,13 +10822,13 @@ void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
         operator_delete(pvVar7,pnVar8);
       }
     }
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    *(undefined4 *)((char *)param_1 + 0x10) = 0;
+    *(undefined4 *)((char *)param_1 + 0x14) = 0;
     *(uint *)param_1 = local_5c;
-    *(undefined4 *)(param_1 + 4) = uStack_58;
-    *(undefined4 *)(param_1 + 8) = uStack_54;
-    *(undefined4 *)(param_1 + 0xc) = uStack_50;
-    *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_48,local_4c);
+    *(undefined4 *)((char *)param_1 + 4) = uStack_58;
+    *(undefined4 *)((char *)param_1 + 8) = uStack_54;
+    *(undefined4 *)((char *)param_1 + 0xc) = uStack_50;
+    *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_48,local_4c);
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
@@ -10883,12 +10837,12 @@ void ShipTextData::getWreckStatusText(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getCredits(Ship *param_1,int param_2)
-Ship * ShipTextData::getCredits(Ship * param_1, int param_2)
+Ship * ShipTextData::getCredits(Ship * param_1, Ship * param_2)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign
             ((std::string *)param_1,
              "`%Objects in Space`7\n\nElissa Harris - Designer, Lead Programmer\nLeigh Harris - Producer, Lead Designer\nMathew Purchase - Lead Artist\nJennifer Scheurle - Concept Artist / Physical Spaceship Controller Designer\n\n`%Writers`7\n\nLeigh Harris\nC B Johnson\nDaniel McMahon\nNikolai Goundry\nElissa Harris\nLouise Bennett\nShay Leighton\nImogen Dall\nRebecca Cheers\nTalia Enright\nJay Mitra\nAlli Reed\nCharlotte Bradley\nDavid Hollingworth\nLucy O\'Brien\n\n`%Additional Sound by`7\n\nPiers Gilbertson - Sound Designer\nMichael Bates - Sound Designer\n\n`%Additional Art by`7\n\nAri Sim\nKyle McKellar\n\n`%Physical Spaceship Controller Construction`7\n\nElizabeth Wilkie\n\n`%Music`7\n\nBohsef - Pulse / Sailor\nEliot Fish - Hash Key / Afternoon Moon\nAdin Milo - Space Love / No Return\nTamara Violet Partridge - Objects in Space\nMaize Wallin - Tinker\nMaskedsound - Endless Void\nDanii Johnstone - Dichromatic / Cassandra Voyage\nLuke Murray and Zachary Carlsson - Deep Horizon\nEdwin Montgomery - Synth Light\nEdFokks - Station 55\nSpooky Castle Music - Asteroids\n\n`%Testers`7\n\nAll our amazing beta testers\nAndrew Karvelis\nErvin Nunez\nMartijn de Reeper\nNicholas Amzallag\nTaylor Tilbury\nXavier Hancock\nSydney Academy of Interactive Entertainment Design Class of 2015\n\n`%Expo Helpers`7\n\nKatie Williams\nBrenna Anderson\nBrett Morris\nRyan McGlinn\nRyan Sturges\nSophie Mackey\n\n`%Special Thanks`7\n\nChris Smoak\nKrister Collin\nJasmine Marshman\nGuy Blomberg\nNatasha Wolf\nMatt Ditton\nKurtis Wakefield\nTony Reed\nDan Hindes\nKamina Vincent\nMarc Chee\nTor Sovik\nJohn Kane\nAnthea Freshwater\nClaire Hosking\nIGDA Sydney\nPaul Nunes\nNel Wolf\nGrant Barrie\nSMG Studio\nSurprise Attack Games\nReedPOP\nThe Australian Centre for the Moving Image\nHelen Stuckey\nSerena Bentley\nThe Academy of Interactive Entertainment\nJeff Lockhart\nJohn Polson\nEpiphany Games\n\n`%All our dedicated fans, friends and family`7\n\n`%Made possible with funding from Screen NSW`7\n\n`%505 Games`7\n"
@@ -10898,17 +10852,17 @@ Ship * ShipTextData::getCredits(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getGameOverText(Ship *param_1,int param_2)
-Ship * ShipTextData::getGameOverText(Ship * param_1, int param_2)
+Ship * ShipTextData::getGameOverText(Ship * param_1, Ship * param_2)
 
 {
   ghidra::str::ctor
-            ((std::string *)param_1,(std::string *)(g_gameData + 0x158));
+            ((std::string *)param_1,(std::string *)((char *)g_gameData + 0x158));
   return param_1;
 }
 
 
 // Ghidra: void __cdecl ShipTextData::getLogStr(Ship *param_1,int param_2)
-void ShipTextData::getLogStr(Ship * param_1, int param_2)
+void ShipTextData::getLogStr(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -10942,18 +10896,18 @@ void ShipTextData::getLogStr(Ship * param_1, int param_2)
     ppvVar3 = local_2c;
   }
   else {
-    ppvVar3 = (void **)(*(LogSystem **)(param_2 + 0x224))->getLogAsStr();
+    ppvVar3 = (void **)((*(LogSystem **)&param_2->logOrComms))->getLogAsStr();
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   pvVar4 = ppvVar3[1];
   pvVar1 = ppvVar3[2];
   pvVar2 = ppvVar3[3];
   *(void **)param_1 = *ppvVar3;
-  *(void **)(param_1 + 4) = pvVar4;
-  *(void **)(param_1 + 8) = pvVar1;
-  *(void **)(param_1 + 0xc) = pvVar2;
-  *(undefined8 *)(param_1 + 0x10) = *(undefined8 *)(ppvVar3 + 4);
+  *(void **)((char *)param_1 + 4) = pvVar4;
+  *(void **)((char *)param_1 + 8) = pvVar1;
+  *(void **)((char *)param_1 + 0xc) = pvVar2;
+  *(undefined8 *)((char *)param_1 + 0x10) = *(undefined8 *)(ppvVar3 + 4);
   ppvVar3[4] = (void *)0x0;
   ppvVar3[5] = (void *)0xf;
   *(undefined1 *)ppvVar3 = 0;
@@ -10992,10 +10946,9 @@ void ShipTextData::getLogStr(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getSelectedScenarioStr(Ship *param_1,int param_2)
-void ShipTextData::getSelectedScenarioStr(Ship * param_1, int param_2)
+void ShipTextData::getSelectedScenarioStr(Ship * param_1, Ship * param_2)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -11037,28 +10990,28 @@ void ShipTextData::getSelectedScenarioStr(Ship * param_1, int param_2)
   local_44 = (void *)((uint)local_44 & 0xffffff00);
   // [seh] local_8 = 0;
   local_14 = pcVar2;
-  if (g_gameLogic[0xa4] == (byte)0x0) {
-    pbVar9 = (std::string *)(g_gameData + 0xb4);
+  if (((byte *)g_gameLogic)[0xa4] == (byte)0x0) {
+    pbVar9 = (std::string *)((char *)g_gameData + 0xb4);
     bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
     if (!bVar1) {
       ghidra::str::ctor(abStack_88,pbVar9);
-      pSVar3 = GameData::getScenario();
-      if ((*(int *)(g_gameLogic + 0x74) == -1) || (*(int *)(pSVar3 + 0x6c) != 1)) {
+      pSVar3 = GameData::getScenario(*(std::string *)(abStack_88));
+      if ((*(int *)((char *)g_gameLogic + 0x74) == -1) || (*(int *)((char *)pSVar3 + 0x6c) != 1)) {
 LAB_004fa738:
-        pSVar7 = pSVar3 + 0x48;
-        if (0xf < *(uint *)(pSVar3 + 0x5c)) {
-          pSVar7 = *(Scenario **)(pSVar3 + 0x48);
+        pSVar7 = (Scenario *)((char *)pSVar3 + 0x48);
+        if (0xf < *(uint *)((char *)pSVar3 + 0x5c)) {
+          pSVar7 = *(Scenario **)((char *)pSVar3 + 0x48);
         }
         ghidra::str::append
-                  ((std::string *)&local_44,(char *)pSVar7,*(uint *)(pSVar3 + 0x58));
+                  ((std::string *)&local_44,(char *)pSVar7,*(uint *)((char *)pSVar3 + 0x58));
         ghidra::str::append((std::string *)&local_44,"\n\n",2);
-        if ((*(int *)(pSVar3 + 0x6c) == 2) && (*(int *)(pSVar3 + 0x68) != 0)) {
-          if (*(float *)(pSVar3 + 0x3c4) == -1.0) {
+        if ((*(int *)((char *)pSVar3 + 0x6c) == 2) && (*(int *)((char *)pSVar3 + 0x68) != 0)) {
+          if (*(float *)((char *)pSVar3 + 0x3c4) == -1.0) {
             ghidra::str::append
                       ((std::string *)&local_44,"`!Scenario never completed",0x1a);
           }
           else {
-            printFloatAsMinsAndSeconds((float)pcVar2);
+            printFloatAsMinsAndSeconds(*(float *)&pcVar2);
             // [seh] local_8._0_1_ = 0xe;
             uStack_80 = 0x4fa7b4;
             pcVar5 = (char *)strUsingArgs((char *)local_2c);
@@ -11150,12 +11103,12 @@ LAB_004fa738:
       }
       else {
         ghidra::any_singleton();
-        bVar1 = (this_00)->saveExists(*(int *)(g_gameLogic + 0x74));
+        bVar1 = (this_00)->saveExists(*(int *)((char *)g_gameLogic + 0x74));
         if (!bVar1) goto LAB_004fa738;
-        iVar10 = *(int *)(g_gameLogic + 0x74);
+        iVar10 = *(int *)((char *)g_gameLogic + 0x74);
         this_ = ghidra::any_singleton();
         pSVar4 = (this_)->metadataForSave(iVar10);
-        if (*(int *)(pSVar4 + 0x100) < 10) {
+        if (*(int *)((char *)pSVar4 + 0x100) < 10) {
           ghidra::str::append
                     ((std::string *)&local_44,
                      "`$Note: This update changes the balance of a lot of engineering components. Your ships from old save games may handle differently than you expect.\n\n"
@@ -11164,7 +11117,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa1b2;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 1;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11182,7 +11135,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa216;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 2;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11200,7 +11153,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa27a;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 3;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11215,12 +11168,12 @@ LAB_004fa738:
           }
           operator_delete(pvVar6,pnVar8);
         }
-        ghidra::str::ctor(abStack_88,(std::string *)(pSVar4 + 100));
-        GameData::getShipClassWithIdentifier();
+        ghidra::str::ctor(abStack_88,(std::string *)((char *)pSVar4 + 100));
+        GameData::getShipClassWithIdentifier(*(std::string *)(abStack_88));
         uStack_80 = 0x4fa2ee;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 4;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11238,7 +11191,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa35a;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 5;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11256,7 +11209,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa3c7;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 6;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11274,7 +11227,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa43c;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 7;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11292,7 +11245,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa4b1;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 8;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11310,7 +11263,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa512;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 9;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11325,13 +11278,13 @@ LAB_004fa738:
           }
           operator_delete(pvVar6,pnVar8);
         }
-        ghidra::str::ctor(abStack_88,(std::string *)(pSVar4 + 0xc4));
-        GameData::getSpaceStation();
-        (g_gameData)->getSectorWithID(*(int *)(pSVar4 + 0x104));
+        ghidra::str::ctor(abStack_88,(std::string *)((char *)pSVar4 + 0xc4));
+        GameData::getSpaceStation(*(std::string *)(abStack_88));
+        (g_gameData)->getSectorWithID(*(int *)((char *)pSVar4 + 0x104));
         uStack_80 = 0x4fa5a2;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 10;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11349,7 +11302,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa609;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 0xb;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11367,7 +11320,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa664;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8._0_1_ = 0xc;
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         // [seh] local_8._0_1_ = 0;
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
@@ -11385,7 +11338,7 @@ LAB_004fa738:
         uStack_80 = 0x4fa6cb;
         pbVar9 = (std::string *)strUsingArgs((char *)local_2c);
         // [seh] local_8 = CONCAT31(local_8._1_3_,0xd);
-        ghidra::str::append((std::string *)&local_44,pbVar9);
+        ghidra::str::append((std::string *)&local_44,*(std::string *)pbVar9);
         if (0xf < local_18) {
           pnVar8 = (nothrow_t *)(local_18 + 1);
           pvVar6 = local_2c[0];
@@ -11400,19 +11353,19 @@ LAB_004fa738:
           operator_delete(pvVar6,pnVar8);
         }
       }
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0;
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0;
       *(void **)param_1 = local_44;
-      *(undefined4 *)(param_1 + 4) = uStack_40;
-      *(undefined4 *)(param_1 + 8) = uStack_3c;
-      *(undefined4 *)(param_1 + 0xc) = uStack_38;
-      *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_30,local_34);
+      *(undefined4 *)((char *)param_1 + 4) = uStack_40;
+      *(undefined4 *)((char *)param_1 + 8) = uStack_3c;
+      *(undefined4 *)((char *)param_1 + 0xc) = uStack_38;
+      *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_30,local_34);
       goto LAB_004fa987;
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"",0);
   if (0xf < uStack_30) {
     pnVar8 = (nothrow_t *)(uStack_30 + 1);
@@ -11435,7 +11388,7 @@ LAB_004fa987:
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getPowerRoomDetail(Ship *param_1,int param_2)
-Ship * ShipTextData::getPowerRoomDetail(Ship * param_1, int param_2)
+Ship * ShipTextData::getPowerRoomDetail(Ship * param_1, Ship * param_2)
 
 {
   PowerManager *in_ECX;
@@ -11452,7 +11405,7 @@ Ship * ShipTextData::getPowerRoomDetail(Ship * param_1, int param_2)
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getMultiplayerChat(Ship *param_1,int param_2)
-Ship * ShipTextData::getMultiplayerChat(Ship * param_1, int param_2)
+Ship * ShipTextData::getMultiplayerChat(Ship * param_1, Ship * param_2)
 
 {
   NetworkClient *pNVar1;
@@ -11467,50 +11420,50 @@ Ship * ShipTextData::getMultiplayerChat(Ship * param_1, int param_2)
   // [seh] puStack_c = &DAT_005c1ba9;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   // [seh] local_8 = 0;
   uVar5 = 0;
   iVar4 = 0;
   while( true ) {
-    pNVar1 = ghidra::Singleton<void>::instance;
+    pNVar1 = (NetworkClient *)ghidra::Singleton<void>::instance;
     if (ghidra::Singleton<void>::instance == (NetworkClient *)0x0) {
-      pNVar1 = operator_new(0x38);
+      pNVar1 = (NetworkClient *)operator_new(0x38);
       ghidra::Singleton<void>::instance = pNVar1;
-      *(undefined4 *)(pNVar1 + 0x10) = 0;
-      *(undefined4 *)(pNVar1 + 0x14) = 0xf;
-      *pNVar1 = (byte)0x0;
-      *(undefined4 *)(pNVar1 + 0x18) = 0xffffffff;
-      pNVar1[0x1c] = (byte)0x0;
-      *(undefined4 *)(pNVar1 + 0x20) = 0;
-      *(undefined4 *)(pNVar1 + 0x24) = 0;
-      *(undefined4 *)(pNVar1 + 0x28) = 0;
-      *(undefined4 *)(pNVar1 + 0x2c) = 0;
-      *(undefined4 *)(pNVar1 + 0x30) = 0;
-      *(undefined4 *)(pNVar1 + 0x34) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x10) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x14) = 0xf;
+      *(byte *)(pNVar1) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x18) = 0xffffffff;
+      ((byte *)(pNVar1))[0x1c] = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x20) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x24) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x28) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x2c) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x30) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x34) = 0;
     }
-    if ((uint)((*(int *)(pNVar1 + 0x28) - *(int *)(pNVar1 + 0x24)) / 0x18) <= uVar5) break;
+    if ((uint)((*(int *)((char *)pNVar1 + 0x28) - *(int *)((char *)pNVar1 + 0x24)) / 0x18) <= uVar5) break;
     if (0 < (int)uVar5) {
       ghidra::lib::basic_string__push_back((std::string *)param_1,'\n');
-      pNVar1 = ghidra::Singleton<void>::instance;
+      pNVar1 = (NetworkClient *)ghidra::Singleton<void>::instance;
     }
     if (pNVar1 == (NetworkClient *)0x0) {
-      pNVar1 = operator_new(0x38);
+      pNVar1 = (NetworkClient *)operator_new(0x38);
       ghidra::Singleton<void>::instance = pNVar1;
-      *(undefined4 *)(pNVar1 + 0x10) = 0;
-      *(undefined4 *)(pNVar1 + 0x14) = 0xf;
-      *pNVar1 = (byte)0x0;
-      *(undefined4 *)(pNVar1 + 0x18) = 0xffffffff;
-      pNVar1[0x1c] = (byte)0x0;
-      *(undefined4 *)(pNVar1 + 0x20) = 0;
-      *(undefined4 *)(pNVar1 + 0x24) = 0;
-      *(undefined4 *)(pNVar1 + 0x28) = 0;
-      *(undefined4 *)(pNVar1 + 0x2c) = 0;
-      *(undefined4 *)(pNVar1 + 0x30) = 0;
-      *(undefined4 *)(pNVar1 + 0x34) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x10) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x14) = 0xf;
+      *(byte *)(pNVar1) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x18) = 0xffffffff;
+      ((byte *)(pNVar1))[0x1c] = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x20) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x24) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x28) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x2c) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x30) = 0;
+      *(undefined4 *)((char *)pNVar1 + 0x34) = 0;
     }
-    pcVar2 = (char *)(*(int *)(pNVar1 + 0x24) + iVar4);
+    pcVar2 = (char *)(*(int *)((char *)pNVar1 + 0x24) + iVar4);
     pcVar3 = pcVar2;
     if (0xf < *(uint *)(pcVar2 + 0x14)) {
       pcVar3 = *(char **)pcVar2;
@@ -11525,7 +11478,7 @@ Ship * ShipTextData::getMultiplayerChat(Ship * param_1, int param_2)
 
 
 // Ghidra: void __cdecl ShipTextData::getWaypointETA(Ship *param_1,int param_2)
-void ShipTextData::getWaypointETA(Ship * param_1, int param_2)
+void ShipTextData::getWaypointETA(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -11544,6 +11497,9 @@ void ShipTextData::getWaypointETA(Ship * param_1, int param_2)
   float local_50;
   Ship *local_4c;
   undefined1 *local_48;
+  float local_48f;
+  float local_4cf;
+  float local_54f;
   void *local_44 [5];
   uint local_30;
   uint local_2c;
@@ -11555,49 +11511,49 @@ void ShipTextData::getWaypointETA(Ship * param_1, int param_2)
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] puStack_c = &DAT_005c1c1d;
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  local_4c = param_1;
   local_54 = param_1;
   local_14 = uVar2;
-  if ((param_2 != 0) && (*(int *)(param_2 + 0xd4) == 1)) {
-    if (*(int *)(param_2 + 0x1c8) - *(int *)(param_2 + 0x1c4) >> 5 == 0) {
-      local_48 = &DAT_bf800000;
+  if ((param_2 != 0) && (param_2->field_0x0d4 == 1)) {
+    if ((*(int *)&param_2->vector1End) - (*(int *)&param_2->vector1Begin) >> 5 == 0) {
+      local_48f = -1.0f;
     }
     else {
-      local_50 = (float)*(double *)(param_2 + 0x28);
-      local_4c = (Ship *)(float)*(double *)(param_2 + 0x30);
+      local_50 = (float)param_2->positionX;
+      local_4cf = (float)param_2->positionY;
       // [seh] local_8 = 0;
-      local_4c = (Ship *)cocos2d::Vec2::getDistanceSq
-                                   ((Vec2 *)(*(int *)(param_2 + 0x1c4) + 8),(Vec2 *)&local_50);
-      fVar3 = (float)(0x5f3759df - ((uint)local_4c >> 1));
-      local_48 = (undefined1 *)
-                 ((1.5 - (float)local_4c * 0.5 * fVar3 * fVar3) * fVar3 * (float)local_4c);
+      local_4cf = ((Vec2 *)((*(int *)&param_2->vector1Begin) + 8))->getDistanceSq(*(Vec2 *)&local_50);
+      {
+        uint uBits = 0x5f3759df - (*(uint *)&local_4cf >> 1);
+        fVar3 = *(float *)&uBits;
+      }
+      local_48f = (1.5 - local_4cf * 0.5 * fVar3 * fVar3) * fVar3 * local_4cf;
     }
     fVar3 = 0.0;
-    if (0.0 < (float)local_48) {
+    if (0.0 < local_48f) {
       local_1c = 0;
       uStack_18 = 0xf;
       local_2c = local_2c & 0xffffff00;
       // [seh] local_8._0_1_ = 1;
       // [seh] local_8._1_3_ = 0;
-      ((Ship *)param_2)->getSpeed();
-      local_48 = (undefined1 *)((float)local_48 / fVar3);
-      ((Ship *)param_2)->getSpeed();
+      param_2->getSpeed();
+      local_48f = local_48f / fVar3;
+      param_2->getSpeed();
       if (fVar3 == 0.0) {
         ghidra::str::assign((std::string *)&local_2c,"`7WP ETA: `8n/a",0xf);
       }
-      else if (2.0 <= (float)local_48) {
-        if (120.0 <= (float)local_48) {
+      else if (2.0 <= local_48f) {
+        if (120.0 <= local_48f) {
           pbVar4 = (std::string *)
                    strUsingArgs((char *)local_44,"`7WP ETA: ~%dm %.0fs",
-                                (int)((float)local_48 / 60.0),
-                                (double)((float)local_48 -
-                                        (float)((int)((float)local_48 / 60.0) * 0x3c)),uVar2);
+                                (int)(local_48f / 60.0),
+                                (double)(local_48f -
+                                        (float)((int)(local_48f / 60.0) * 0x3c)),uVar2);
         }
         else {
           pbVar4 = (std::string *)strUsingArgs((char *)local_44);
@@ -11617,52 +11573,53 @@ void ShipTextData::getWaypointETA(Ship * param_1, int param_2)
       else {
         ghidra::str::assign((std::string *)&local_2c,"`7WP ETA: <2s",0xd);
       }
-      if (1 < (uint)(*(int *)(param_2 + 0x1c8) - *(int *)(param_2 + 0x1c4) >> 5)) {
+      if (1 < (uint)((*(int *)&param_2->vector1End) - (*(int *)&param_2->vector1Begin) >> 5)) {
         ghidra::str::append((std::string *)&local_2c,"\n",1);
-        iVar8 = *(int *)(param_2 + 0x1c4);
-        local_48 = (undefined1 *)0x0;
-        if (*(int *)(param_2 + 0x1c8) - iVar8 >> 5 != 0) {
+        iVar8 = (*(int *)&param_2->vector1Begin);
+        local_48f = 0.0f;
+        if ((*(int *)&param_2->vector1End) - iVar8 >> 5 != 0) {
           uVar2 = 0;
           do {
             if (uVar2 == 0) {
-              local_5c = (float)*(double *)(param_2 + 0x28);
-              local_58 = (float)*(double *)(param_2 + 0x30);
+              local_5c = (float)param_2->positionX;
+              local_58 = (float)param_2->positionY;
               // [seh] local_8._0_1_ = 2;
-              fVar3 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_5c,(Vec2 *)(iVar8 + 8));
+              fVar3 = ((Vec2 *)&local_5c)->getDistanceSq(*(Vec2 *)(iVar8 + 8));
               // [seh] local_8._0_1_ = 1;
             }
             else {
-              fVar3 = cocos2d::Vec2::getDistanceSq
-                                ((Vec2 *)(uVar2 * 0x20 + iVar8 + -0x18),
-                                 (Vec2 *)(iVar8 + 8 + uVar2 * 0x20));
+              fVar3 = ((Vec2 *)(uVar2 * 0x20 + iVar8 + -0x18))->getDistanceSq(
+                                 *(Vec2 *)(iVar8 + 8 + uVar2 * 0x20));
             }
             uVar2 = uVar2 + 1;
-            local_4c = (Ship *)(0x5f3759df - ((uint)fVar3 >> 1));
-            iVar8 = *(int *)(param_2 + 0x1c4);
-            local_48 = (undefined1 *)
-                       ((1.5 - fVar3 * 0.5 * (float)local_4c * (float)local_4c) * (float)local_4c *
-                        fVar3 + (float)local_48);
+            {
+              uint uBits = 0x5f3759df - (*(uint *)&fVar3 >> 1);
+              local_4cf = *(float *)&uBits;
+            }
+            iVar8 = (*(int *)&param_2->vector1Begin);
+            local_48f = (1.5 - fVar3 * 0.5 * local_4cf * local_4cf) * local_4cf *
+                        fVar3 + local_48f;
             param_1 = local_54;
-          } while (uVar2 < (uint)(*(int *)(param_2 + 0x1c8) - iVar8 >> 5));
+          } while (uVar2 < (uint)((*(int *)&param_2->vector1End) - iVar8 >> 5));
         }
         local_5c = 0.0;
         local_58 = 0.0;
         // [seh] local_8._0_1_ = 3;
-        local_54 = (Ship *)cocos2d::Vec2::getDistance((Vec2 *)(param_2 + 0x118),(Vec2 *)&local_5c);
-        local_48 = (undefined1 *)((float)local_48 / (float)local_54);
+        local_54f = ((Vec2 *)&param_2->field_0x118)->getDistance(*(Vec2 *)&local_5c);
+        local_48f = local_48f / local_54f;
         local_5c = 0.0;
         local_58 = 0.0;
         // [seh] local_8._0_1_ = 4;
-        local_54 = (Ship *)cocos2d::Vec2::getDistance((Vec2 *)(param_2 + 0x118),(Vec2 *)&local_5c);
+        local_54f = ((Vec2 *)&param_2->field_0x118)->getDistance(*(Vec2 *)&local_5c);
         // [seh] local_8._0_1_ = 1;
         uVar1 = (undefined1)local_8;
         // [seh] local_8._0_1_ = 1;
-        if ((float)local_54 == 0.0) {
+        if (local_54f == 0.0) {
           ghidra::str::assign((std::string *)&local_2c,"`7Dest ETA: `8n/a",0x11);
         }
-        else if (2.0 <= (float)local_48) {
-          if (120.0 <= (float)local_48) {
-            fVar3 = (float)local_48 - (float)((int)(float)(int)((float)local_48 / 60.0) * 0x3c);
+        else if (2.0 <= local_48f) {
+          if (120.0 <= local_48f) {
+            fVar3 = local_48f - (float)((int)(float)(int)(local_48f / 60.0) * 0x3c);
             if (0.0 <= fVar3) {
               if (60.0 <= fVar3) {
                 fVar3 = 59.0;
@@ -11673,7 +11630,7 @@ void ShipTextData::getWaypointETA(Ship * param_1, int param_2)
             }
             // [seh] local_8._0_1_ = uVar1;
             pcVar5 = (char *)strUsingArgs((char *)local_44,"`7Dest ETA: ~%.0fm %.0fs",
-                                          (double)(int)((float)local_48 / 60.0),(double)fVar3);
+                                          (double)(int)(local_48f / 60.0),(double)fVar3);
             // [seh] local_8._0_1_ = 6;
             pcVar7 = pcVar5;
             if (0xf < *(uint *)(pcVar5 + 0x14)) {
@@ -11722,21 +11679,21 @@ LAB_004fb0b4:
           ghidra::str::append((std::string *)&local_2c,"`7Dest ETA: <2s",0xf);
         }
       }
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0;
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0;
       *(uint *)param_1 = local_2c;
-      *(undefined4 *)(param_1 + 4) = uStack_28;
-      *(undefined4 *)(param_1 + 8) = uStack_24;
-      *(undefined4 *)(param_1 + 0xc) = uStack_20;
-      *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+      *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+      *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+      *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+      *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
       goto LAB_004fb0fe;
     }
   }
   // [seh] local_8._1_3_ = 0xffffff;
   // [seh] local_8._0_1_ = 0xff;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   ghidra::str::assign((std::string *)param_1,"",0);
 LAB_004fb0fe:
   // [seh] ExceptionList = local_10;
@@ -11746,7 +11703,7 @@ LAB_004fb0fe:
 
 
 // Ghidra: void __cdecl ShipTextData::getNavCurrentState(Ship *param_1,int param_2)
-void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
+void ShipTextData::getNavCurrentState(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -11774,12 +11731,12 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xf;
-  *param_1 = (byte)0x0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0xf;
+  *(byte *)(param_1) = 0;
   // [seh] local_8 = 0;
   ghidra::str::assign((std::string *)&stack0xffffff90,"",0);
-  bVar2 = ShipData::checkIsInFreeSpace(param_2,0);
+  bVar2 = ShipData::checkIsInFreeSpace(nullptr, 0, *(std::string *)(&stack0xffffff90));
   if (!bVar2) goto LAB_004fb72d;
   pcVar3 = (char *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 1;
@@ -11805,7 +11762,7 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
   local_38 = 0.0;
   local_34 = 0.0;
   // [seh] local_8 = 2;
-  local_30 = cocos2d::Vec2::getDistance((Vec2 *)(param_2 + 0x118),(Vec2 *)&local_38);
+  local_30 = ((Vec2 *)&param_2->field_0x118)->getDistance(*(Vec2 *)&local_38);
   // [seh] local_8 = local_8 & 0xffffff00;
   pcVar3 = (char *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 3;
@@ -11829,9 +11786,9 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
     operator_delete(pvVar7,pnVar8);
   }
   ghidra::str::assign((std::string *)&stack0xffffff90,"",0);
-  bVar2 = ShipData::checkHasSelectedDestination(param_2,0);
+  bVar2 = ShipData::checkHasSelectedDestination(nullptr, 0, *(std::string *)(&stack0xffffff90));
   if (bVar2) {
-    ShipNumericalData::getCurrentDistanceToNavObject((Ship *)param_2,0);
+    ShipNumericalData::getCurrentDistanceToNavObject(param_2,0);
     pcVar3 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 4;
     pcVar4 = pcVar3;
@@ -11853,7 +11810,7 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
       }
       operator_delete(pvVar7,pnVar8);
     }
-    ShipNumericalData::getCurrentBearingToNavObject((Ship *)param_2,0);
+    ShipNumericalData::getCurrentBearingToNavObject(param_2,0);
     pcVar3 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 5;
     pcVar4 = pcVar3;
@@ -11875,37 +11832,37 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
       }
       operator_delete(pvVar7,pnVar8);
     }
-    if (*(int *)(param_2 + 0x1a4) != 0) {
+    if (param_2->field_0x1a4 != 0) {
       pcVar4 = (char *)strUsingArgs((char *)local_2c);
       // [seh] local_8 = 6;
       uVar1 = *(uint *)(pcVar4 + 0x14);
       goto joined_r0x004fb6ec;
     }
-    if (*(int *)(param_2 + 0x19c) != 0) {
+    if (param_2->field_0x19c != 0) {
       pcVar4 = (char *)strUsingArgs((char *)local_2c);
       // [seh] local_8 = 7;
       uVar1 = *(uint *)(pcVar4 + 0x14);
       goto joined_r0x004fb6ec;
     }
-    if ((*(float *)(param_2 + 0x1b8) == -9999.0) && (*(float *)(param_2 + 0x1bc) == -9999.0))
+    if ((param_2->field_0x1b8 == -9999.0) && (param_2->field_0x1bc == -9999.0))
     goto LAB_004fb72d;
     pbVar5 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 8;
-    ghidra::str::append((std::string *)param_1,pbVar5);
+    ghidra::str::append((std::string *)param_1,*(std::string *)pbVar5);
   }
   else {
-    if (*(SensorData **)(param_2 + 0x194) == (SensorData *)0x0) {
+    if ((*(SensorData **)&param_2->field_0x194) == (SensorData *)0x0) {
       ghidra::str::append((std::string *)param_1,"`8Sel. Dst.: n/a\n",0x11);
       ghidra::str::append((std::string *)param_1,"`8Sel. Brg.: n/a\n",0x11);
       ghidra::str::append((std::string *)param_1,"`8Sel. Loc.: n/a",0x10);
       goto LAB_004fb72d;
     }
-    pVVar6 = (Vec2 *)(*(SensorData **)(param_2 + 0x194))->getPresumedLocation();
-    local_38 = (float)*(double *)(param_2 + 0x28);
-    local_34 = (float)*(double *)(param_2 + 0x30);
+    pVVar6 = (Vec2 *)((*(SensorData **)&param_2->field_0x194))->getPresumedLocation();
+    local_38 = (float)param_2->positionX;
+    local_34 = (float)param_2->positionY;
     // [seh] local_8._0_1_ = 10;
     // [seh] local_8._1_3_ = 0;
-    fVar9 = cocos2d::Vec2::getDistanceSq((Vec2 *)&local_38,pVVar6);
+    fVar9 = ((Vec2 *)&local_38)->getDistanceSq(*pVVar6);
     local_30 = (float)(0x5f3759df - ((uint)fVar9 >> 1));
     pcVar3 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8._0_1_ = 0xb;
@@ -11926,8 +11883,8 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
       operator_delete(pvVar7,pnVar8);
     }
     // [seh] local_8 = local_8 & 0xffffff00;
-    (*(SensorData **)(param_2 + 0x194))->getPresumedLocation();
-    ((Ship *)param_2)->trueAngleToPosition();
+    ((*(SensorData **)&param_2->field_0x194))->getPresumedLocation();
+    param_2->trueAngleToPosition(Vec2());
     pcVar3 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 0xc;
     pcVar4 = pcVar3;
@@ -11946,9 +11903,9 @@ void ShipTextData::getNavCurrentState(Ship * param_1, int param_2)
       }
       operator_delete(pvVar7,pnVar8);
     }
-    (*(SensorData **)(param_2 + 0x194))->getPresumedLocation();
+    ((*(SensorData **)&param_2->field_0x194))->getPresumedLocation();
     // [seh] local_8 = 0xd;
-    (*(SensorData **)(param_2 + 0x194))->getPresumedLocation();
+    ((*(SensorData **)&param_2->field_0x194))->getPresumedLocation();
     // [seh] local_8._0_1_ = 0xe;
     pcVar4 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = CONCAT31(local_8._1_3_,0xf);
@@ -11982,17 +11939,17 @@ LAB_004fb72d:
 
 
 // Ghidra: Ship * __cdecl ShipTextData::getLocalServerStr(Ship *param_1,int param_2)
-Ship * ShipTextData::getLocalServerStr(Ship * param_1, int param_2)
+Ship * ShipTextData::getLocalServerStr(Ship * param_1, Ship * param_2)
 
 {
   ghidra::str::ctor
-            ((std::string *)param_1,(std::string *)(g_gameLogic + 0x164));
+            ((std::string *)param_1,(std::string *)((char *)g_gameLogic + 0x164));
   return param_1;
 }
 
 
 // Ghidra: void __cdecl ShipTextData::getCurrentServerDetails(Ship *param_1,int param_2)
-void ShipTextData::getCurrentServerDetails(Ship * param_1, int param_2)
+void ShipTextData::getCurrentServerDetails(Ship * param_1, Ship * param_2)
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -12043,16 +12000,16 @@ void ShipTextData::getCurrentServerDetails(Ship * param_1, int param_2)
   // [seh] local_8 = 0;
   uStack_7 = 0;
   local_14 = pcVar5;
-  if ((g_gameLogic[0x71] != (byte)0x0) &&
-     (pNVar6 = ghidra::any_singleton(), *(int *)(pNVar6 + 0x20) != 0)) {
-    pbVar16 = (std::string *)(g_gameData + 0x25c);
+  if ((((byte *)g_gameLogic)[0x71] != (byte)0x0) &&
+     (pNVar6 = ghidra::any_singleton(), *(int *)((char *)pNVar6 + 0x20) != 0)) {
+    pbVar16 = (std::string *)((char *)g_gameData + 0x25c);
     bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
     if (!bVar3) {
       ghidra::str::ctor(abStack_a0,pbVar16);
-      UIText::getTextWithoutMacros();
+      UIText::getTextWithoutMacros(*(std::string *)(abStack_a0));
       // [seh] local_8 = 1;
-      piVar1 = *(int **)(g_gameData + 0x254);
-      for (piVar13 = *(int **)(g_gameData + 0x250); piVar13 != piVar1; piVar13 = piVar13 + 1) {
+      piVar1 = *(int **)((char *)g_gameData + 0x254);
+      for (piVar13 = *(int **)((char *)g_gameData + 0x250); piVar13 != piVar1; piVar13 = piVar13 + 1) {
         iVar2 = *piVar13;
         ppppcVar8 = local_5c;
         if (0xf < local_48) {
@@ -12079,7 +12036,7 @@ void ShipTextData::getCurrentServerDetails(Ship * param_1, int param_2)
             operator_delete(pvVar12,pnVar14);
           }
           ghidra::str::ctor(abStack_a0,(std::string *)(iVar2 + 0x30));
-          GameData::getShipClassWithIdentifier();
+          GameData::getShipClassWithIdentifier(*(std::string *)(abStack_a0));
           pcVar7 = (char *)strUsingArgs((char *)local_44);
           // [seh] local_8 = 3;
           pcVar11 = pcVar7;
@@ -12156,9 +12113,9 @@ void ShipTextData::getCurrentServerDetails(Ship * param_1, int param_2)
           bVar3 = false;
           ghidra::str::append((std::string *)&local_2c,"`%Crew : ",9);
           local_6c = 0;
-          piVar15 = *(int **)(g_gameData + 0x244);
-          uVar10 = (uint)((int)*(int **)(g_gameData + 0x248) + (3 - (int)piVar15)) >> 2;
-          if (*(int **)(g_gameData + 0x248) < piVar15) {
+          piVar15 = *(int **)((char *)g_gameData + 0x244);
+          uVar10 = (uint)((int)*(int **)((char *)g_gameData + 0x248) + (3 - (int)piVar15)) >> 2;
+          if (*(int **)((char *)g_gameData + 0x248) < piVar15) {
             uVar10 = 0;
           }
           if (uVar10 == 0) {
@@ -12224,8 +12181,8 @@ LAB_004fbb6c:
       }
       bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar5,unaff_EDI);
       if (bVar3) {
-        piVar1 = *(int **)(g_gameData + 0x248);
-        for (piVar13 = *(int **)(g_gameData + 0x244); piVar13 != piVar1; piVar13 = piVar13 + 1) {
+        piVar1 = *(int **)((char *)g_gameData + 0x248);
+        for (piVar13 = *(int **)((char *)g_gameData + 0x244); piVar13 != piVar1; piVar13 = piVar13 + 1) {
           iVar2 = *piVar13;
           ppppcVar8 = local_5c;
           if (0xf < local_48) {
@@ -12253,7 +12210,7 @@ LAB_004fbb6c:
               operator_delete(pvVar12,pnVar14);
             }
             ghidra::str::ctor(abStack_a0,(std::string *)(iVar2 + 0x18));
-            pSVar9 = GameData::getShipWithRego();
+            pSVar9 = GameData::getShipWithRego(*(std::string *)(abStack_a0));
             if (pSVar9 == (Ship *)0x0) {
               ghidra::str::append((std::string *)&local_2c,"`%Ship : `8none\n",0x10);
             }
@@ -12302,13 +12259,13 @@ LAB_004fbb6c:
       }
       pvVar12 = local_2c;
       local_2c = (void *)((uint)local_2c & 0xffffff00);
-      *(undefined4 *)(param_1 + 0x10) = 0;
-      *(undefined4 *)(param_1 + 0x14) = 0;
+      *(undefined4 *)((char *)param_1 + 0x10) = 0;
+      *(undefined4 *)((char *)param_1 + 0x14) = 0;
       *(void **)param_1 = pvVar12;
-      *(undefined4 *)(param_1 + 4) = uStack_28;
-      *(undefined4 *)(param_1 + 8) = uStack_24;
-      *(undefined4 *)(param_1 + 0xc) = uStack_20;
-      *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+      *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+      *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+      *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+      *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
       local_1c = 0;
       uStack_18 = 0xf;
       if (0xf < local_48) {
@@ -12344,13 +12301,13 @@ LAB_004fbe8c:
       goto LAB_004fbf0b;
     }
   }
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)((char *)param_1 + 0x10) = 0;
+  *(undefined4 *)((char *)param_1 + 0x14) = 0;
   *(void **)param_1 = local_2c;
-  *(undefined4 *)(param_1 + 4) = uStack_28;
-  *(undefined4 *)(param_1 + 8) = uStack_24;
-  *(undefined4 *)(param_1 + 0xc) = uStack_20;
-  *(ulonglong *)(param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
+  *(undefined4 *)((char *)param_1 + 4) = uStack_28;
+  *(undefined4 *)((char *)param_1 + 8) = uStack_24;
+  *(undefined4 *)((char *)param_1 + 0xc) = uStack_20;
+  *(ulonglong *)((char *)param_1 + 0x10) = CONCAT44(uStack_18,local_1c);
 LAB_004fbf0b:
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);

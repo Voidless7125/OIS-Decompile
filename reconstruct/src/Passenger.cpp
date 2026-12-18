@@ -8,30 +8,31 @@
 Passenger::Passenger()
 
 {
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *this = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0xf;
-  ((char *)this)[0x18] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 100;
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0;
-  *(undefined4 *)((char *)this + 0x48) = 0;
-  *(undefined4 *)((char *)this + 0x4c) = 0;
-  *(undefined4 *)((char *)this + 0x50) = 0;
-  *(undefined4 *)((char *)this + 0x54) = 0;
+  (*(undefined4 *)((char *)&this->origin + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->origin + 0x14)) = 0xf;
+  (*(char *)&this->origin) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
+  (*(undefined4 *)((char *)&this->destination + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->destination + 0x14)) = 0xf;
+  (*(char *)&this->destination) = (byte)0x0;
+  this->field_0x030 = 0;
+  this->field_0x034 = 0;
+  this->field_0x038 = 0;
+  this->field_0x03c = 100;
+  this->requirementsBegin = 0;
+  this->requirementsEnd = 0;
+  this->requirementsCap = 0;
+  this->quirksBegin = 0;
+  this->quirksEnd = 0;
+  this->quirksCap = 0;
   return;
 }
 
 
 // Ghidra: void __thiscall Passenger::addQuirk(undefined4 param_1,undefined4 *param_2)
-void Passenger::addQuirk(undefined4 param_1, undefined4 * param_2)
+void Passenger::addQuirk(std::string hg_pdb_p0)
 
 {
+  undefined4 * & param_2 = *(undefined4 * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   bool bVar2;
@@ -109,7 +110,7 @@ void Passenger::addQuirk(undefined4 param_1, undefined4 * param_2)
 LAB_00484f0c:
   local_14 = pAVar8;
   if (pAVar8 == (AnimationFrames *)0x0) {
-    puVar6 = &param_2;
+    puVar6 = param_2;
     if (0xf < in_stack_00000018) {
       puVar6 = param_2;
     }

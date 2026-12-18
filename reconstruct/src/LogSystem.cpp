@@ -36,34 +36,34 @@ void LogSystem::runLogic(float param_1)
   uint local_c;
   
   // [cookie] local_c = ___security_cookie ^ (uint)auStack_34;
-  fVar11 = *(float *)((char *)this + 0x48);
+  fVar11 = this->warningSoundTimer;
   local_30 = in_XMM1_Da;
   if ((fVar11 == -1.0) &&
-     (iVar14 = *(int *)((char *)this + 0x50) - *(int *)((char *)this + 0x4c) >> 0x1f,
-     (*(int *)((char *)this + 0x50) - *(int *)((char *)this + 0x4c)) / 0x18 + iVar14 != iVar14)) {
+     (iVar14 = (*(int *)((char *)&this->warningMessages + 0x4)) - (*(int *)&this->warningMessages) >> 0x1f,
+     ((*(int *)((char *)&this->warningMessages + 0x4)) - (*(int *)&this->warningMessages)) / 0x18 + iVar14 != iVar14)) {
     iVar14 = -1;
     SVar13 = 0x2f;
-    pSVar12 = *(Ship **)this;
-    *(undefined4 *)((char *)this + 0x48) = 0x40800000;
+    pSVar12 = this->ship;
+    (*(undefined4 *)&this->warningSoundTimer) = 0x40800000;
     this_01 = ghidra::any_singleton();
     (this_01)->playSound(pSVar12, SVar13, iVar14);
-    fVar11 = *(float *)((char *)this + 0x48);
+    fVar11 = this->warningSoundTimer;
   }
   if (fVar11 != -1.0) {
-    *(float *)((char *)this + 0x48) = fVar11 - local_30;
+    this->warningSoundTimer = fVar11 - local_30;
     if (fVar11 - local_30 <= 0.0) {
       ghidra::str::ctor
-                ((std::string *)local_24,*(std::string **)((char *)this + 0x4c));
-      pbVar1 = *(std::string **)((char *)this + 0x50);
-      puVar2 = (undefined4 *)ghidra::lib::remove___x28_x29(*(undefined4 *)((char *)this + 0x4c),pbVar1);
+                ((std::string *)local_24,(*(std::string **)&this->warningMessages));
+      pbVar1 = (*(std::string **)((char *)&this->warningMessages + 0x4));
+      puVar2 = (undefined4 *)ghidra::lib::remove___x28_x29((*(undefined4 *)&this->warningMessages),pbVar1);
       pbVar15 = (std::string *)*puVar2;
       if (pbVar15 != pbVar1) {
         pbVar3 = ghidra::lib::_Move_unchecked___x28_x29(pbVar15,unaff_EDI,unaff_ESI);
         ghidra::lib::_Destroy_range_t
                   ((std::string *)pbVar15,(std::string *)unaff_EDI,(ghidra::lib::allocator_t *)unaff_ESI);
-        *(std::string **)((char *)this + 0x50) = pbVar3;
+        (*(std::string **)((char *)&this->warningMessages + 0x4)) = pbVar3;
       }
-      *(undefined1 **)((char *)this + 0x48) = &DAT_bf800000;
+      (*(undefined1 **)&this->warningSoundTimer) = &DAT_bf800000;
       if (0xf < local_10) {
         pnVar7 = (nothrow_t *)(local_10 + 1);
         pvVar5 = local_24[0];
@@ -78,18 +78,18 @@ void LogSystem::runLogic(float param_1)
         operator_delete(pvVar5,pnVar7);
       }
     }
-    fVar11 = *(float *)((char *)this + 0x44);
-    *(float *)((char *)this + 0x44) = fVar11 - local_30;
+    fVar11 = this->warningPulseTimer;
+    this->warningPulseTimer = fVar11 - local_30;
     if (fVar11 - local_30 < -0.5) {
-      *(undefined4 *)((char *)this + 0x44) = 0x3f000000;
+      (*(undefined4 *)&this->warningPulseTimer) = 0x3f000000;
     }
   }
-  if (*(int *)((char *)this + 0x10) == 0) {
-    piVar8 = *(int **)((char *)this + 4);
-    if (*(int *)((char *)this + 8) - (int)piVar8 >> 2 != 0) {
+  if ((*(int *)&this->currentWarning) == 0) {
+    piVar8 = (*(int **)&this->pendingWarnings);
+    if ((*(int *)((char *)&this->pendingWarnings + 0x4)) - (int)piVar8 >> 2 != 0) {
       iVar14 = *piVar8;
-      *(int *)((char *)this + 0x10) = iVar14;
-      local_2c = *(int **)((char *)this + 8);
+      (*(int *)&this->currentWarning) = iVar14;
+      local_2c = (*(int **)((char *)&this->pendingWarnings + 0x4));
       if (piVar8 != local_2c) {
         do {
           if (*piVar8 == iVar14) break;
@@ -104,7 +104,7 @@ void LogSystem::runLogic(float param_1)
           }
           if (uVar9 != 0) {
             do {
-              if (*piVar4 != *(int *)((char *)this + 0x10)) {
+              if (*piVar4 != (*(int *)&this->currentWarning)) {
                 *piVar8 = *piVar4;
                 piVar8 = piVar8 + 1;
               }
@@ -113,52 +113,52 @@ void LogSystem::runLogic(float param_1)
             } while (uVar6 != uVar9);
           }
           if (piVar8 != local_2c) {
-            sVar10 = *(int *)((char *)this + 8) - (int)local_2c;
+            sVar10 = (*(int *)((char *)&this->pendingWarnings + 0x4)) - (int)local_2c;
             memmove(piVar8,local_2c,sVar10);
-            *(size_t *)((char *)this + 8) = sVar10 + (int)piVar8;
+            (*(size_t *)((char *)&this->pendingWarnings + 0x4)) = sVar10 + (int)piVar8;
           }
         }
       }
-      renderWarning(this);
-      *(undefined4 *)((char *)this + 0x30) = 0x40c00000;
+      renderWarning();
+      (*(undefined4 *)&this->warningTimer) = 0x40c00000;
     }
-    if (*(int *)((char *)this + 0x10) == 0) {
-      if (*(int **)((char *)this + 0x34) != (int *)0x0) {
-        (**(code **)(**(int **)((char *)this + 0x34) + 0x138))(1);
-        this_00 = *(LogLine **)((char *)this + 0x10);
-        *(undefined4 *)((char *)this + 0x34) = 0;
+    if ((*(int *)&this->currentWarning) == 0) {
+      if ((*(int **)&this->warningText) != (int *)0x0) {
+        (**(code **)(*(*(int **)&this->warningText) + 0x138))(1);
+        this_00 = this->currentWarning;
+        (*(undefined4 *)&this->warningText) = 0;
         if (this_00 != (LogLine *)0x0) {
           LogLine::_scalar_deleting_destructor_(this_00,(uint)this_00);
-          *(undefined4 *)((char *)this + 0x10) = 0;
+          (*(undefined4 *)&this->currentWarning) = 0;
         }
       }
-      if (*(int *)((char *)this + 0x58) != 0) {
-        *(undefined1 *)(*(int *)((char *)this + 0x58) + 0x70) = 1;
+      if ((*(int *)&this->screenInterface) != 0) {
+        *(undefined1 *)((*(int *)&this->screenInterface) + 0x70) = 1;
       }
-      if (*(int *)((char *)this + 0x5c) != 0) {
-        *(undefined1 *)(*(int *)((char *)this + 0x5c) + 3) = 0;
+      if (this->warningWidget != 0) {
+        *(undefined1 *)(this->warningWidget + 3) = 0;
         // [cookie] __security_check_cookie(local_c ^ (uint)auStack_34);
         return;
       }
       goto LAB_00528e4b;
     }
   }
-  if (*(float *)((char *)this + 0x30) == -1.0) {
-    if (*(int *)((char *)this + 0x5c) != 0) {
-      *(undefined1 *)(*(int *)((char *)this + 0x5c) + 3) = 0;
+  if (this->warningTimer == -1.0) {
+    if (this->warningWidget != 0) {
+      *(undefined1 *)(this->warningWidget + 3) = 0;
     }
-    cleanupWarning(this);
+    cleanupWarning();
   }
   else {
-    local_30 = *(float *)((char *)this + 0x30) - local_30;
-    *(float *)((char *)this + 0x30) = local_30;
+    local_30 = this->warningTimer - local_30;
+    this->warningTimer = local_30;
     if (local_30 <= 0.0) {
-      *(undefined1 **)((char *)this + 0x30) = &DAT_bf800000;
+      (*(undefined1 **)&this->warningTimer) = &DAT_bf800000;
       // [cookie] __security_check_cookie(local_c ^ (uint)auStack_34);
       return;
     }
-    if (*(int *)((char *)this + 0x5c) != 0) {
-      *(undefined1 *)(*(int *)((char *)this + 0x5c) + 3) = 1;
+    if (this->warningWidget != 0) {
+      *(undefined1 *)(this->warningWidget + 3) = 1;
       // [cookie] __security_check_cookie(local_c ^ (uint)auStack_34);
       return;
     }
@@ -192,30 +192,30 @@ void LogSystem::renderWarning()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  iVar1 = *(int *)((char *)this + 0x10);
-  if (((iVar1 != 0) && (*(int *)((char *)this + 0x58) != 0)) && (*(int *)((char *)this + 0x5c) != 0)) {
-    if (*(int **)((char *)this + 0x34) != (int *)0x0) {
-      (**(code **)(**(int **)((char *)this + 0x34) + 0x138))();
-      iVar1 = *(int *)((char *)this + 0x10);
-      *(undefined4 *)((char *)this + 0x34) = 0;
+  iVar1 = (*(int *)&this->currentWarning);
+  if (((iVar1 != 0) && ((*(int *)&this->screenInterface) != 0)) && (this->warningWidget != 0)) {
+    if ((*(int **)&this->warningText) != (int *)0x0) {
+      (**(code **)(*(*(int **)&this->warningText) + 0x138))();
+      iVar1 = (*(int *)&this->currentWarning);
+      (*(undefined4 *)&this->warningText) = 0;
     }
     if (iVar1 != 0) {
       ghidra::str::ctor
                 ((std::string *)local_2c,(std::string *)(iVar1 + 0x18));
       // [seh] local_8 = 0;
       ghidra::str::ctor(abStack_74,(std::string *)local_2c);
-      strWithMaxLength();
-      pUVar2 = UIText::create();
-      *(UIText **)((char *)this + 0x34) = pUVar2;
+      strWithMaxLength(*(std::string *)(abStack_74), 0);
+      pUVar2 = UIText::create(*(std::string *)(abStack_74), 0.0f, false);
+      this->warningText = pUVar2;
       uStack_6c = 0x528f40;
       debugPrint("RENDER","RENDERING: %s");
-      cocos2d::Ref::retain(*(Ref **)((char *)this + 0x34));
+      ((*(Ref **)&this->warningText))->retain();
       // [seh] local_8._0_1_ = 1;
-      (**(code **)(**(int **)((char *)this + 0x34) + 0xa0))();
+      (**(code **)(*(*(int **)&this->warningText) + 0xa0))();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      (**(code **)(**(int **)((char *)this + 0x34) + 0x48))();
-      (**(code **)(**(int **)(*(int *)((char *)this + 0x5c) + 0x2c) + 0x108))();
-      *(undefined1 *)(*(int *)((char *)this + 0x58) + 0x70) = 1;
+      (**(code **)(*(*(int **)&this->warningText) + 0x48))();
+      (**(code **)(**(int **)(this->warningWidget + 0x2c) + 0x108))();
+      *(undefined1 *)((*(int *)&this->screenInterface) + 0x70) = 1;
       if (0xf < local_18) {
         pnVar4 = (nothrow_t *)(local_18 + 1);
         pvVar3 = local_2c[0];
@@ -275,7 +275,7 @@ void LogSystem::addLogLine(LogPriority param_1, char * param_2, ...)
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -296,7 +296,7 @@ void LogSystem::addLogLine(LogPriority param_1, char * param_2, ...)
   } while (cVar1 != '\0');
   ghidra::str::append
             ((std::string *)local_4040,local_4028,(int)pcVar10 - (int)(local_4028 + 1));
-  pLVar7 = operator_new(0x34);
+  pLVar7 = (LogLine *)operator_new(0x34);
   local_14._0_1_ = 1;
   local_4060 = pLVar7;
   ghidra::str::ctor
@@ -305,24 +305,24 @@ void LogSystem::addLogLine(LogPriority param_1, char * param_2, ...)
   local_14._0_1_ = 0;
   local_405c = (AnimationFrames *)local_4060;
   if (0 < (int)param_2) {
-    ppAVar2 = *(AnimationFrames ***)(param_1 + 8);
-    if (*(AnimationFrames ***)(param_1 + 0xc) == ppAVar2) {
+    ppAVar2 = (*(AnimationFrames ***)((char *)&this->pendingWarnings + 0x4));
+    if ((*(AnimationFrames ***)((char *)&this->pendingWarnings + 0x8)) == ppAVar2) {
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)(param_1 + 4),ppAVar2,(AnimationFrames **)&local_4060);
+                ((ghidra::vector *)&this->pendingWarnings,ppAVar2,(AnimationFrames **)&local_4060);
       local_405c = (AnimationFrames *)local_4060;
     }
     else {
       *ppAVar2 = (AnimationFrames *)local_4060;
-      *(int *)(param_1 + 8) = *(int *)(param_1 + 8) + 4;
+      (*(int *)((char *)&this->pendingWarnings + 0x4)) = (*(int *)((char *)&this->pendingWarnings + 0x4)) + 4;
     }
   }
   uStack_408c = 0x529171;
   local_4060 = (LogLine *)local_405c;
   pbVar8 = (std::string *)strUsingArgs((char *)local_4058);
   local_14._0_1_ = 2;
-  pbVar3 = *(std::string **)(param_1 + 0x3c);
-  if (*(std::string **)(param_1 + 0x40) == pbVar3) {
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(param_1 + 0x38),pbVar3,pbVar8);
+  pbVar3 = (*(std::string **)((char *)&this->logHistory + 0x4));
+  if ((*(std::string **)((char *)&this->logHistory + 0x8)) == pbVar3) {
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->logHistory,pbVar3,pbVar8);
   }
   else {
     *(undefined4 *)(pbVar3 + 0x10) = 0;
@@ -338,7 +338,7 @@ void LogSystem::addLogLine(LogPriority param_1, char * param_2, ...)
     *(undefined4 *)(pbVar8 + 0x10) = 0;
     *(undefined4 *)(pbVar8 + 0x14) = 0xf;
     *pbVar8 = (std::string)0x0;
-    *(int *)(param_1 + 0x3c) = *(int *)(param_1 + 0x3c) + 0x18;
+    (*(int *)((char *)&this->logHistory + 0x4)) = (*(int *)((char *)&this->logHistory + 0x4)) + 0x18;
   }
   local_14 = (uint)local_14._1_3_ << 8;
   if (0xf < local_4044) {
@@ -357,36 +357,36 @@ void LogSystem::addLogLine(LogPriority param_1, char * param_2, ...)
   local_4048 = 0;
   local_4044 = 0xf;
   local_4058[0] = (void *)((uint)local_4058[0] & 0xffffff00);
-  if (0x3c < (uint)((*(int *)(param_1 + 0x3c) - *(int *)(param_1 + 0x38)) / 0x18)) {
-    ghidra::lib::vector__erase((ghidra::vector *)(param_1 + 0x38));
-    setHistoryItem((LogSystem *)param_1,*(int *)(param_1 + 0x14));
+  if (0x3c < (uint)(((*(int *)((char *)&this->logHistory + 0x4)) - (*(int *)&this->logHistory)) / 0x18)) {
+    ghidra::lib::vector__erase((ghidra::vector *)&this->logHistory);
+    this->setHistoryItem(this->historyIndex);
   }
-  if (g_gameLogic[0x70] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
     local_4060 = (LogLine *)&uStack_408c;
     ghidra::str::ctor
-              ((std::string *)&uStack_408c,(std::string *)(*(int *)param_1 + 0x238));
+              ((std::string *)&uStack_408c,(std::string *)((*(int *)&this->ship) + 0x238));
     local_14._0_1_ = 3;
     pNVar9 = ghidra::any_singleton();
     local_14 = (uint)local_14._1_3_ << 8;
-    (pNVar9)->sendLog();
+    (pNVar9)->sendLog(*(std::string *)(&uStack_408c), nullptr);
     if (local_405c != (AnimationFrames *)0x0) {
       LogLine::_scalar_deleting_destructor_((LogLine *)local_405c,extraout_ECX);
     }
   }
-  if ((*(int *)(param_1 + 0x14) == 0) &&
-     ((*(int *)(param_1 + 0x3c) - *(int *)(param_1 + 0x38)) - 0x18U < 0x18)) {
-    setHistoryItem((LogSystem *)param_1,0);
+  if ((this->historyIndex == 0) &&
+     (((*(int *)((char *)&this->logHistory + 0x4)) - (*(int *)&this->logHistory)) - 0x18U < 0x18)) {
+    this->setHistoryItem(0);
   }
   if (*(int *)(local_405c + 0x30) == 4) {
-    this_00 = *(std::string **)(param_1 + 0x50);
-    if (*(std::string **)(param_1 + 0x54) == this_00) {
+    this_00 = (*(std::string **)((char *)&this->warningMessages + 0x4));
+    if ((*(std::string **)((char *)&this->warningMessages + 0x8)) == this_00) {
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)(param_1 + 0x4c),(std::string *)this_00,
+                ((ghidra::vector *)&this->warningMessages,(std::string *)this_00,
                  (std::string *)(local_405c + 0x18));
     }
     else {
       ghidra::str::ctor(this_00,(std::string *)(local_405c + 0x18));
-      *(int *)(param_1 + 0x50) = *(int *)(param_1 + 0x50) + 0x18;
+      (*(int *)((char *)&this->warningMessages + 0x4)) = (*(int *)((char *)&this->warningMessages + 0x4)) + 0x18;
     }
   }
   if (0xf < local_402c) {
@@ -414,17 +414,17 @@ void LogSystem::cleanupWarning()
 {
   LogLine *this_00;
   
-  if (*(int **)((char *)this + 0x34) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x34) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x34) = 0;
+  if ((*(int **)&this->warningText) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->warningText) + 0x138))(1);
+    (*(undefined4 *)&this->warningText) = 0;
   }
-  this_00 = *(LogLine **)((char *)this + 0x10);
+  this_00 = this->currentWarning;
   if (this_00 != (LogLine *)0x0) {
     LogLine::_scalar_deleting_destructor_(this_00,(uint)this_00);
-    *(undefined4 *)((char *)this + 0x10) = 0;
+    (*(undefined4 *)&this->currentWarning) = 0;
   }
-  if (*(int *)((char *)this + 0x58) != 0) {
-    *(undefined1 *)(*(int *)((char *)this + 0x58) + 0x70) = 1;
+  if ((*(int *)&this->screenInterface) != 0) {
+    *(undefined1 *)((*(int *)&this->screenInterface) + 0x70) = 1;
   }
   return;
 }
@@ -440,22 +440,22 @@ void LogSystem::setHistoryItem(int param_1)
   std::string *this_00;
   std::string *pbVar4;
   
-  iVar2 = *(int *)((char *)this + 0x3c) - *(int *)((char *)this + 0x38) >> 0x1f;
-  if ((*(int *)((char *)this + 0x3c) - *(int *)((char *)this + 0x38)) / 0x18 + iVar2 != iVar2) {
-    *(int *)((char *)this + 0x14) = param_1;
+  iVar2 = (*(int *)((char *)&this->logHistory + 0x4)) - (*(int *)&this->logHistory) >> 0x1f;
+  if (((*(int *)((char *)&this->logHistory + 0x4)) - (*(int *)&this->logHistory)) / 0x18 + iVar2 != iVar2) {
+    this->historyIndex = param_1;
     if (param_1 < 0) {
-      *(undefined4 *)((char *)this + 0x14) = 0;
+      this->historyIndex = 0;
       param_1 = 0;
     }
     else {
-      uVar3 = (*(int *)((char *)this + 0x3c) - *(int *)((char *)this + 0x38)) / 0x18;
+      uVar3 = ((*(int *)((char *)&this->logHistory + 0x4)) - (*(int *)&this->logHistory)) / 0x18;
       if (uVar3 <= (uint)param_1) {
         param_1 = uVar3 - 1;
-        *(int *)((char *)this + 0x14) = param_1;
+        this->historyIndex = param_1;
       }
     }
-    this_00 = (std::string *)((char *)this + 0x18);
-    pbVar1 = (std::string *)(*(int *)((char *)this + 0x38) + param_1 * 0x18);
+    this_00 = (std::string *)&this->historyText;
+    pbVar1 = (std::string *)((*(int *)&this->logHistory) + param_1 * 0x18);
     if (this_00 != pbVar1) {
       pbVar4 = pbVar1;
       if (0xf < *(uint *)(pbVar1 + 0x14)) {
@@ -463,12 +463,12 @@ void LogSystem::setHistoryItem(int param_1)
       }
       ghidra::str::assign(this_00,(char *)pbVar4,*(uint *)(pbVar1 + 0x10));
     }
-    if ((*(char *)(*(int *)this + 0x234) != '\0') && (this_00 != &ShipData::shipsLogCurrentItem)) {
-      if (0xf < *(uint *)((char *)this + 0x2c)) {
+    if ((*(char *)((*(int *)&this->ship) + 0x234) != '\0') && ((undefined4 *)this_00 != (undefined4 *)&ShipData::shipsLogCurrentItem)) {
+      if (0xf < (*(uint *)((char *)&this->historyText + 0x14))) {
         this_00 = *(std::string **)this_00;
       }
       ghidra::str::assign
-                (&ShipData::shipsLogCurrentItem,(char *)this_00,*(uint *)((char *)this + 0x28));
+                ((std::string *)&ShipData::shipsLogCurrentItem,(char *)this_00,(*(uint *)((char *)&this->historyText + 0x10)));
     }
   }
   return;
@@ -497,10 +497,10 @@ std::string * LogSystem::getLogAsStr()
   *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
   *in_stack_00000004 = (std::string)0x0;
   // [seh] local_8 = 0;
-  iVar3 = *(int *)((char *)this + 0x38);
-  iVar4 = *(int *)((char *)this + 0x3c) - iVar3 >> 0x1f;
+  iVar3 = (*(int *)&this->logHistory);
+  iVar4 = (*(int *)((char *)&this->logHistory + 0x4)) - iVar3 >> 0x1f;
   local_14 = 0;
-  if ((*(int *)((char *)this + 0x3c) - iVar3) / 0x18 + iVar4 != iVar4) {
+  if (((*(int *)((char *)&this->logHistory + 0x4)) - iVar3) / 0x18 + iVar4 != iVar4) {
     local_18 = 0;
     do {
       pcVar1 = (char *)(local_18 + iVar3);
@@ -509,15 +509,15 @@ std::string * LogSystem::getLogAsStr()
         pcVar2 = *(char **)pcVar1;
       }
       ghidra::str::append(in_stack_00000004,pcVar2,*(uint *)(pcVar1 + 0x10));
-      iVar4 = *(int *)((char *)this + 0x3c);
-      if (local_14 < (iVar4 - *(int *)((char *)this + 0x38)) / 0x18 - 1U) {
+      iVar4 = (*(int *)((char *)&this->logHistory + 0x4));
+      if (local_14 < (iVar4 - (*(int *)&this->logHistory)) / 0x18 - 1U) {
         ghidra::str::append(in_stack_00000004,"\n",1);
-        iVar4 = *(int *)((char *)this + 0x3c);
+        iVar4 = (*(int *)((char *)&this->logHistory + 0x4));
       }
       local_14 = local_14 + 1;
       local_18 = local_18 + 0x18;
-      iVar3 = *(int *)((char *)this + 0x38);
-    } while (local_14 < (uint)((iVar4 - *(int *)((char *)this + 0x38)) / 0x18));
+      iVar3 = (*(int *)&this->logHistory);
+    } while (local_14 < (uint)((iVar4 - (*(int *)&this->logHistory)) / 0x18));
   }
   // [seh] ExceptionList = local_10;
   return in_stack_00000004;

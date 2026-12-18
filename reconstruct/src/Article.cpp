@@ -12,24 +12,23 @@ bool Article::readyToPublish(bool param_1)
   int iVar2;
   uint uVar3;
   
-  if (*(int *)(g_gameData + 0xd0) != 0) {
-    if ((*(int *)((char *)this + 0x9c) <= *(int *)(g_gameLogic + 400)) &&
-       ((*(int *)((char *)this + 0x9c) < *(int *)(g_gameLogic + 400) ||
-        ((*(int *)((char *)this + 0x98) <= *(int *)(g_gameLogic + 0x18c) &&
-         ((*(int *)((char *)this + 0x98) < *(int *)(g_gameLogic + 0x18c) ||
-          ((*(int *)((char *)this + 0x94) <= *(int *)(g_gameLogic + 0x188) &&
-           ((*(int *)((char *)this + 0x94) < *(int *)(g_gameLogic + 0x188) ||
-            ((*(int *)((char *)this + 0x90) <= *(int *)(g_gameLogic + 0x184) &&
-             ((*(int *)((char *)this + 0x90) < *(int *)(g_gameLogic + 0x184) ||
-              (*(int *)((char *)this + 0x8c) <= *(int *)(g_gameLogic + 0x180))))))))))))))))) {
+  if (*(int *)((char *)g_gameData + 0xd0) != 0) {
+    if ((this->date.year <= *(int *)((char *)g_gameLogic + 400)) &&
+       ((this->date.year < *(int *)((char *)g_gameLogic + 400) ||
+        ((this->date.month <= *(int *)((char *)g_gameLogic + 0x18c) &&
+         ((this->date.month < *(int *)((char *)g_gameLogic + 0x18c) ||
+          ((this->date.day <= *(int *)((char *)g_gameLogic + 0x188) &&
+           ((this->date.day < *(int *)((char *)g_gameLogic + 0x188) ||
+            ((this->date.hour <= *(int *)((char *)g_gameLogic + 0x184) &&
+             ((this->date.hour < *(int *)((char *)g_gameLogic + 0x184) ||
+              (this->date.minute <= *(int *)((char *)g_gameLogic + 0x180))))))))))))))))) {
       uVar3 = 0;
       iVar2 = *(int *)((char *)this + 0xd4);
       if (*(int *)((char *)this + 0xd8) - iVar2 >> 2 != 0) {
         do {
-          bVar1 = Requirement::checkReq
-                            (*(Requirement **)(iVar2 + uVar3 * 4),
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+          bVar1 = (*(Requirement **)(iVar2 + uVar3 * 4))->checkReq(
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           if (!bVar1) {
             return false;
           }
@@ -55,10 +54,10 @@ bool Article::runLogic(float param_1)
   float in_XMM1_Da;
   float fVar3;
   
-  bVar1 = readyToPublish(this,false);
+  bVar1 = readyToPublish(false);
   if ((bVar1) && (*(float *)((char *)this + 100) == -1.0)) {
     fVar3 = *(float *)((char *)this + 0x68);
-    pAVar2 = this + 0x1c;
+    pAVar2 = (Article *)((char *)this + 0x1c);
     *(float *)((char *)this + 100) = fVar3;
     if (fVar3 == 0.0) {
       debugPrint("DETAIL","Article \'%s\' ready to publish now");
@@ -74,13 +73,9 @@ bool Article::runLogic(float param_1)
      (fVar3 = *(float *)((char *)this + 100) - ((in_XMM1_Da * 24.0) / 60.0) / 60.0,
      *(float *)((char *)this + 100) = fVar3, fVar3 <= 0.0)) {
     *(undefined4 *)((char *)this + 100) = 0;
-    *(undefined4 *)((char *)this + 0xa0) = *(undefined4 *)((char *)this + 0x88);
-    *(undefined4 *)((char *)this + 0xa4) = *(undefined4 *)((char *)this + 0x8c);
-    *(undefined4 *)((char *)this + 0xa8) = *(undefined4 *)((char *)this + 0x90);
-    *(undefined4 *)((char *)this + 0xac) = *(undefined4 *)((char *)this + 0x94);
-    *(undefined8 *)((char *)this + 0xb0) = *(undefined8 *)((char *)this + 0x98);
-    if (0 < *(int *)((char *)this + 0xb8)) {
-      ((DateTime *)((char *)this + 0xa0))->decrement(*(int *)((char *)this + 0xb8));
+    this->publishDate = this->date;
+    if (0 < this->relativeTime) {
+      this->publishDate.decrement(this->relativeTime);
     }
     return true;
   }

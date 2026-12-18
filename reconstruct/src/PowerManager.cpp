@@ -31,8 +31,8 @@ void PowerManager::populateListData(ghidra::vector * param_1)
   uint uVar18;
   ListData *unaff_EDI;
   float fVar19;
-  undefined1 *puVar20;
-  undefined1 in_XMM0 [16];
+  float puVar20;
+  ois_xmm16 in_XMM0;
   float fVar21;
   std::string abStack_140 [16];
   undefined4 uStack_130;
@@ -60,6 +60,8 @@ void PowerManager::populateListData(ghidra::vector * param_1)
   float local_c0;
   float local_bc;
   undefined4 local_b8;
+  float local_b4f;
+  float local_b0f;
   char *local_b4;
   undefined1 *local_b0;
   undefined2 local_ac;
@@ -76,7 +78,7 @@ void PowerManager::populateListData(ghidra::vector * param_1)
   ListData *local_18;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -91,24 +93,24 @@ void PowerManager::populateListData(ghidra::vector * param_1)
   if (this_01 != pLVar2) {
     do {
       (this_01)->~ListData();
-      this_01 = this_01 + 0x60;
+      this_01 = (ListData *)((char *)this_01 + 0x60);
     } while (this_01 != pLVar2);
     this_01 = *(ListData **)param_1;
   }
   *(ListData **)(param_1 + 4) = this_01;
   uVar11 = 0;
   fVar19 = 1.0;
-  pGVar17 = g_gameData + 0xd0;
+  pGVar17 = (GameData *)((char *)g_gameData + 0xd0);
   fVar21 = 1.0;
   local_c0 = 1.0;
   local_bc = 1.0;
   piVar3 = *(int **)(*(int *)(*(int *)pGVar17 + 0x40) + 0x40);
-  local_b8 = *(int **)(*(int *)(*(int *)pGVar17 + 0x40) + 0x3c);
+  local_b8 = (undefined4)(*(int **)(*(int *)(*(int *)pGVar17 + 0x40) + 0x3c));
   uVar18 = (uint)((int)piVar3 + (3 - (int)local_b8)) >> 2;
-  if (piVar3 < local_b8) {
+  if ((undefined4)piVar3 < local_b8) {
     uVar18 = 0;
   }
-  piVar15 = local_b8;
+  piVar15 = (int *)(local_b8);
   if (uVar18 != 0) {
     do {
       fVar1 = *(float *)(*(int *)(*piVar15 + 8) + 0xc0);
@@ -135,19 +137,19 @@ void PowerManager::populateListData(ghidra::vector * param_1)
     do {
       this_00 = *(ShipModule **)(*(int *)(*(int *)(*(int *)pGVar17 + 0x40) + 0x3c) + local_c4 * 4);
       local_110 = 0x4ac14d;
-      cocos2d::Color3B::Color3B((Color3B *)&local_ac,' ',' ','@');
-      if (this_00[99] == (byte)0x0) {
+      new ((Color3B *)&local_ac) cocos2d::Color3B(' ',' ','@');
+      if (((byte *)this_00)[99] == (byte)0x0) {
         uVar24 = '\x10';
         uVar23 = '\x10';
         uVar22 = '\x10';
         pCVar13 = local_cb;
 LAB_004ac173:
         local_110 = 0x4ac175;
-        puVar8 = (undefined2 *)cocos2d::Color3B::Color3B(pCVar13,uVar22,uVar23,uVar24);
+        puVar8 = (undefined2 *)new (pCVar13) cocos2d::Color3B(uVar22,uVar23,uVar24);
         local_ac = *puVar8;
         local_aa = *(undefined1 *)(puVar8 + 1);
       }
-      else if (this_00[0x62] != (byte)0x0) {
+      else if (((byte *)this_00)[0x62] != (byte)0x0) {
         uVar24 = ' ';
         uVar23 = ' ';
         uVar22 = '@';
@@ -199,11 +201,11 @@ LAB_004ac173:
         }
         operator_delete(pvVar14,pnVar16);
       }
-      local_b0 = local_124;
+      local_b0 = (undefined1 *)local_124;
       local_114 = 0;
       local_110 = 0xf;
       local_124[0] = (std::string)0x0;
-      pcVar12 = (&PTR_s_UNKN_005dfc10)[*(int *)(*(int *)(this_00 + 8) + 4)];
+      pcVar12 = (char *)(&PTR_s_UNKN_005dfc10)[*(int *)(*(int *)((char *)this_00 + 8) + 4)];
       local_b4 = pcVar12 + 1;
       pcVar9 = pcVar12;
       do {
@@ -215,24 +217,23 @@ LAB_004ac173:
       // [seh] local_8._0_1_ = 3;
       ghidra::str::ctor(abStack_140,(std::string *)local_30);
       // [seh] local_8._0_1_ = 0;
-      new ((void *)(local_90)) ListData(*(undefined4 *)(this_00 + 0x10));
+      new ((void *)(local_90)) ListData(*(undefined4 *)((char *)this_00 + 0x10), *(std::string *)&abStack_140, -1, *(std::string *)&local_124, *(Color3B *)&local_ac, -999, false);
       // [seh] local_8 = CONCAT31(local_8._1_3_,4);
       (this_00)->getCurrentGenerationRate();
       fVar21 = 0.0;
       if (in_XMM0._0_4_ <= 0.0) {
-        iVar10 = *(int *)(this_00 + 8);
-        if (((iVar10 != 0) && (0.0 < *(float *)(iVar10 + 0xc4))) && (this_00[99] != (byte)0x0)
+        iVar10 = *(int *)((char *)this_00 + 8);
+        if (((iVar10 != 0) && (0.0 < *(float *)(iVar10 + 0xc4))) && (((byte *)this_00)[99] != (byte)0x0)
            ) {
           cVar6 = (**(code **)(*(int *)this_00 + 0x14))();
           if (cVar6 == '\0') {
-            iVar10 = ComponentInterfaceInstance::getEfficiencyPercent
-                               (*(ComponentInterfaceInstance **)(this_00 + 0xc));
-            local_3c = *(float *)(*(int *)(this_00 + 8) + 0xc4) * ((float)iVar10 / 100.0);
+            iVar10 = (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getEfficiencyPercent();
+            local_3c = *(float *)(*(int *)((char *)this_00 + 8) + 0xc4) * ((float)iVar10 / 100.0);
           }
           else {
             local_3c = 0.0;
           }
-          local_3c = *(float *)(this_00 + 0x5c) / local_3c;
+          local_3c = *(float *)((char *)this_00 + 0x5c) / local_3c;
           in_XMM0._0_8_ = (double)local_3c;
           in_XMM0._8_8_ = 0;
           if (0.8 <= in_XMM0._0_8_) {
@@ -252,25 +253,23 @@ LAB_004ac65f:
           goto LAB_004ac661;
         }
         if (0.0 < *(float *)(iVar10 + 0xbc)) {
-          if (this_00[99] != (byte)0x0) {
-            if (this_00[0x62] == (byte)0x0) {
-              puVar20 = *(undefined1 **)(iVar10 + 0xc0);
-              local_b0 = puVar20;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(this_00 + 0xc));
-              fVar21 = (float)puVar20 * (float)local_b0 + (float)local_b0;
+          if (((byte *)this_00)[99] != (byte)0x0) {
+            if (((byte *)this_00)[0x62] == (byte)0x0) {
+              puVar20 = *(float *)(iVar10 + 0xc0);
+              local_b0f = puVar20;
+              (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
+              fVar21 = puVar20 * local_b0f + local_b0f;
             }
             else {
-              local_b0 = (undefined1 *)((float)*(int *)(this_00 + 100) / 100.0);
-              pcVar12 = *(char **)(iVar10 + 0xbc);
-              local_b4 = pcVar12;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(this_00 + 0xc));
-              fVar21 = ((float)pcVar12 * (float)local_b4 + (float)local_b4) * (float)local_b0;
+              local_b0f = (float)*(int *)((char *)this_00 + 100) / 100.0f;
+              float pcVar12f = *(float *)(iVar10 + 0xbc);
+              local_b4f = pcVar12f;
+              (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
+              fVar21 = (pcVar12f * local_b4f + local_b4f) * local_b0f;
             }
           }
           local_3c = fVar21 / local_bc;
-          in_XMM0._0_12_ = ZEXT812(0x3f000000);
+          in_XMM0 = ZEXT416(0x3f000000);
           in_XMM0._12_4_ = 0;
           if (local_3c < 0.5) {
             uVar23 = 0xff;
@@ -288,27 +287,25 @@ LAB_004ac65f:
           pCVar13 = local_e6;
           goto LAB_004ac661;
         }
-        puVar20 = *(undefined1 **)(iVar10 + 0xc0);
-        in_XMM0 = ZEXT416(puVar20);
-        if (0.0 < (float)puVar20) {
-          if (this_00[99] != (byte)0x0) {
-            if (this_00[0x62] == (byte)0x0) {
-              local_b0 = puVar20;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(this_00 + 0xc));
-              fVar21 = in_XMM0._0_4_ * (float)local_b0 + (float)local_b0;
+        puVar20 = *(float *)(iVar10 + 0xc0);
+        in_XMM0 = ZEXT416((uint)puVar20);
+        if (0.0 < puVar20) {
+          if (((byte *)this_00)[99] != (byte)0x0) {
+            if (((byte *)this_00)[0x62] == (byte)0x0) {
+              local_b0f = puVar20;
+              (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
+              fVar21 = in_XMM0._0_4_ * local_b0f + local_b0f;
             }
             else {
-              local_b4 = (char *)((float)*(int *)(this_00 + 100) / 100.0);
-              puVar20 = *(undefined1 **)(iVar10 + 0xbc);
-              local_b0 = puVar20;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(this_00 + 0xc));
-              fVar21 = ((float)puVar20 * (float)local_b0 + (float)local_b0) * (float)local_b4;
+              local_b4f = (float)*(int *)((char *)this_00 + 100) / 100.0f;
+              puVar20 = *(float *)(iVar10 + 0xbc);
+              local_b0f = puVar20;
+              (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
+              fVar21 = (puVar20 * local_b0f + local_b0f) * local_b4f;
             }
           }
           local_3c = fVar21 / local_c0;
-          in_XMM0._0_12_ = ZEXT812(0x3f000000);
+          in_XMM0 = ZEXT416(0x3f000000);
           in_XMM0._12_4_ = 0;
           if (0.5 <= local_3c) {
             in_XMM0._0_8_ = (double)local_3c;
@@ -328,15 +325,15 @@ LAB_004ac65f:
         }
       }
       else {
-        if (this_00[99] == (byte)0x0) {
+        if (((byte *)this_00)[99] == (byte)0x0) {
 LAB_004ac369:
           local_3c = 0.0;
         }
         else {
           (this_00)->getCurrentGenerationRate();
           fVar21 = in_XMM0._0_4_;
-          if (this_00[99] == (byte)0x0) goto LAB_004ac369;
-          local_3c = *(float *)(*(int *)(this_00 + 8) + 200);
+          if (((byte *)this_00)[99] == (byte)0x0) goto LAB_004ac369;
+          local_3c = *(float *)(*(int *)((char *)this_00 + 8) + 200);
         }
         local_3c = fVar21 / local_3c;
         if (1.0 < local_3c) {
@@ -361,7 +358,7 @@ LAB_004ac661:
         }
 LAB_004ac666:
         local_110 = 0x4ac668;
-        puVar8 = (undefined2 *)cocos2d::Color3B::Color3B(pCVar13,uVar22,uVar23,'\0');
+        puVar8 = (undefined2 *)new (pCVar13) cocos2d::Color3B(uVar22,uVar23,'\0');
         local_35 = *puVar8;
         local_33 = *(undefined1 *)(puVar8 + 1);
       }
@@ -393,7 +390,7 @@ LAB_004ac743:
         }
         operator_delete(pvVar14,pnVar16);
       }
-      pGVar17 = g_gameData + 0xd0;
+      pGVar17 = (GameData *)((char *)g_gameData + 0xd0);
       local_20 = 0;
       local_c4 = local_c4 + 1;
       local_1c = 0xf;
@@ -434,8 +431,8 @@ void PowerManager::getDetailInformation()
   float fVar18;
   float fVar19;
   double dVar20;
-  undefined1 auVar21 [16];
-  undefined1 auVar22 [16];
+  ois_xmm16 auVar21;
+  ois_xmm16 auVar22;
   std::string *in_stack_00000004;
   float local_58;
   float local_50;
@@ -456,7 +453,7 @@ void PowerManager::getDetailInformation()
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  iVar8 = *(int *)(g_gameData + 0xd0);
+  iVar8 = *(int *)((char *)g_gameData + 0xd0);
   *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
   *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
   *in_stack_00000004 = (std::string)0x0;
@@ -843,7 +840,7 @@ void PowerManager::getDetailInformation()
         (*(ShipModule **)(iVar13 + uVar12 * 4))->getCurrentGenerationRate();
         if (0.0 < fVar18) {
           pSVar2 = *(ShipModule **)(*(int *)(iVar11 + 0x3c) + uVar12 * 4);
-          if (pSVar2[99] == (byte)0x0) {
+          if (((byte *)pSVar2)[99] == (byte)0x0) {
             local_4c = local_4c + 0.0;
           }
           else {
@@ -1053,12 +1050,12 @@ void PowerManager::getDetailInformation()
   }
   else {
     uVar14 = 0;
-    puVar7 = *(undefined4 **)(*(int *)(*(int *)(pGVar3 + 0xd0) + 0x40) + 0x3c);
-    uVar12 = *(int *)(*(int *)(*(int *)(pGVar3 + 0xd0) + 0x40) + 0x40) - (int)puVar7 >> 2;
+    puVar7 = *(undefined4 **)(*(int *)(*(int *)((char *)pGVar3 + 0xd0) + 0x40) + 0x3c);
+    uVar12 = *(int *)(*(int *)(*(int *)((char *)pGVar3 + 0xd0) + 0x40) + 0x40) - (int)puVar7 >> 2;
     if (uVar12 != 0) {
       do {
         pSVar2 = (ShipModule *)*puVar7;
-        if (*(int *)(pSVar2 + 0x10) == *(int *)(iVar8 + 0x1e8)) {
+        if (*(int *)((char *)pSVar2 + 0x10) == *(int *)(iVar8 + 0x1e8)) {
           if (pSVar2 != (ShipModule *)0x0) {
             ghidra::str::append(in_stack_00000004,"`!Module Information\n",0x15);
             pcVar4 = (char *)strUsingArgs((char *)local_2c,"`*- Basic -\n");
@@ -1166,9 +1163,9 @@ void PowerManager::getDetailInformation()
               }
               operator_delete(pvVar6,pnVar9);
             }
-            if ((0.0 < *(float *)(*(int *)(pSVar2 + 8) + 0xc0)) ||
-               (0.0 < *(float *)(*(int *)(pSVar2 + 8) + 0xbc))) {
-              if (pSVar2[0x62] == (byte)0x0) {
+            if ((0.0 < *(float *)(*(int *)((char *)pSVar2 + 8) + 0xc0)) ||
+               (0.0 < *(float *)(*(int *)((char *)pSVar2 + 8) + 0xbc))) {
+              if (((byte *)pSVar2)[0x62] == (byte)0x0) {
                 uVar12 = 0x18;
                 pcVar5 = "`&Mode       : `$Normal\n";
               }
@@ -1178,7 +1175,7 @@ void PowerManager::getDetailInformation()
               }
               ghidra::str::append(in_stack_00000004,pcVar5,uVar12);
             }
-            iVar8 = *(int *)(pSVar2 + 8);
+            iVar8 = *(int *)((char *)pSVar2 + 8);
             if (0 < *(int *)(iVar8 + 0xd4)) {
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`*- Emissions (Normal) -\n");
               // [seh] local_8 = 0x1a;
@@ -1210,10 +1207,9 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              fVar19 = (float)*(int *)(*(int *)(pSVar2 + 8) + 0xd4);
+              fVar19 = (float)*(int *)(*(int *)((char *)pSVar2 + 8) + 0xd4);
               fVar18 = fVar19;
-              ComponentInterfaceInstance::getEmissionsModifier
-                        (*(ComponentInterfaceInstance **)(pSVar2 + 0xc));
+              (*(ComponentInterfaceInstance **)((char *)pSVar2 + 0xc))->getEmissionsModifier();
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Actual     : `$%.2fdBw\n",
                                             (double)(fVar18 * fVar19 + fVar19));
               // [seh] local_8 = 0x1c;
@@ -1224,7 +1220,7 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              iVar8 = *(int *)(pSVar2 + 8);
+              iVar8 = *(int *)((char *)pSVar2 + 8);
             }
             if (0 < *(int *)(iVar8 + 0xcc)) {
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`*- Emissions (High) -\n");
@@ -1245,10 +1241,9 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              fVar19 = (float)*(int *)(*(int *)(pSVar2 + 8) + 0xcc);
+              fVar19 = (float)*(int *)(*(int *)((char *)pSVar2 + 8) + 0xcc);
               fVar18 = fVar19;
-              ComponentInterfaceInstance::getEmissionsModifier
-                        (*(ComponentInterfaceInstance **)(pSVar2 + 0xc));
+              (*(ComponentInterfaceInstance **)((char *)pSVar2 + 0xc))->getEmissionsModifier();
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Actual     : `$%.2fdBw\n",
                                             (double)(fVar18 * fVar19 + fVar19));
               // [seh] local_8 = 0x1f;
@@ -1259,7 +1254,7 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              iVar8 = *(int *)(pSVar2 + 8);
+              iVar8 = *(int *)((char *)pSVar2 + 8);
             }
             if (0.0 < *(float *)(iVar8 + 0xc0)) {
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`*- Drain (Normal) -\n");
@@ -1272,7 +1267,7 @@ void PowerManager::getDetailInformation()
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Theoretical: `$%.2fkW/s\n",
-                                            (double)*(float *)(*(int *)(pSVar2 + 8) + 0xc0));
+                                            (double)*(float *)(*(int *)((char *)pSVar2 + 8) + 0xc0));
               // [seh] local_8 = 0x21;
               pcVar5 = pcVar4;
               if (0xf < *(uint *)(pcVar4 + 0x14)) {
@@ -1281,10 +1276,9 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              fVar18 = *(float *)(*(int *)(pSVar2 + 8) + 0xc0);
+              fVar18 = *(float *)(*(int *)((char *)pSVar2 + 8) + 0xc0);
               fVar19 = fVar18;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(pSVar2 + 0xc));
+              (*(ComponentInterfaceInstance **)((char *)pSVar2 + 0xc))->getPowerModifier();
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Actual     : `$%.2fkW/s\n",
                                             (double)(fVar19 * fVar18 + fVar18));
               // [seh] local_8 = 0x22;
@@ -1295,7 +1289,7 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              iVar8 = *(int *)(pSVar2 + 8);
+              iVar8 = *(int *)((char *)pSVar2 + 8);
             }
             if (0.0 < *(float *)(iVar8 + 0xbc)) {
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`*- Drain (High) -\n");
@@ -1308,7 +1302,7 @@ void PowerManager::getDetailInformation()
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Theoretical: `$%.2fkW/s\n",
-                                            (double)*(float *)(*(int *)(pSVar2 + 8) + 0xbc));
+                                            (double)*(float *)(*(int *)((char *)pSVar2 + 8) + 0xbc));
               // [seh] local_8 = 0x24;
               pcVar5 = pcVar4;
               if (0xf < *(uint *)(pcVar4 + 0x14)) {
@@ -1317,10 +1311,9 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              fVar18 = *(float *)(*(int *)(pSVar2 + 8) + 0xbc);
+              fVar18 = *(float *)(*(int *)((char *)pSVar2 + 8) + 0xbc);
               fVar19 = fVar18;
-              ComponentInterfaceInstance::getPowerModifier
-                        (*(ComponentInterfaceInstance **)(pSVar2 + 0xc));
+              (*(ComponentInterfaceInstance **)((char *)pSVar2 + 0xc))->getPowerModifier();
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Actual     : `$%.2fkW/s\n",
                                             (double)(fVar19 * fVar18 + fVar18));
               // [seh] local_8 = 0x25;
@@ -1331,7 +1324,7 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              iVar8 = *(int *)(pSVar2 + 8);
+              iVar8 = *(int *)((char *)pSVar2 + 8);
             }
             if (0.0 < *(float *)(iVar8 + 200)) {
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`*- Generation -\n");
@@ -1343,7 +1336,7 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              auVar21._0_8_ = (double)*(float *)(*(int *)(pSVar2 + 8) + 200);
+              auVar21._0_8_ = (double)*(float *)(*(int *)((char *)pSVar2 + 8) + 200);
               auVar21._8_8_ = 0;
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Theoretical: `$%.2fkW\n",
                                             auVar21._0_8_);
@@ -1366,7 +1359,7 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              iVar8 = *(int *)(pSVar2 + 8);
+              iVar8 = *(int *)((char *)pSVar2 + 8);
             }
             if (0.0 < *(float *)(iVar8 + 0xc4)) {
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`*- Storage -\n");
@@ -1378,7 +1371,7 @@ void PowerManager::getDetailInformation()
               ghidra::str::append(in_stack_00000004,pcVar5,*(uint *)(pcVar4 + 0x10));
               // [seh] local_8 = local_8 & 0xffffff00;
               // [mislabelled-dtor] word::~word((word *)local_2c);
-              auVar22._0_8_ = (double)*(float *)(*(int *)(pSVar2 + 8) + 0xc4);
+              auVar22._0_8_ = (double)*(float *)(*(int *)((char *)pSVar2 + 8) + 0xc4);
               auVar22._8_8_ = 0;
               pcVar4 = (char *)strUsingArgs((char *)local_2c,"`&Theoretical: `$%.2fkW\n",
                                             auVar22._0_8_);

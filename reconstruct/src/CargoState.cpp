@@ -36,7 +36,7 @@ void CargoState::setState()
   if (*(int *)(*(int *)(*(int *)(local_c[0] + 0xc) + 0x1f8) + 0x48) -
       *(int *)(*(int *)(*(int *)(local_c[0] + 0xc) + 0x1f8) + 0x44) >> 2 != 0) {
     do {
-      local_c[0] = operator_new(8);
+      local_c[0] = (CargoState *)operator_new(8);
       *(undefined8 *)local_c[0] = 0;
       *(undefined4 *)local_c[0] =
            **(undefined4 **)

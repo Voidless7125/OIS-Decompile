@@ -12,4 +12,13 @@ public:
     void right(Ship * param_1);
     bool keyPressed(KeyCode param_1);
     static undefined4 vftable;  // data symbol used as SensorManager::vftable
+
+    // Layout (verified 2026-12-17): stateless singleton, only a vtable
+    // pointer.  Allocations: ShipInterface.c:8332, :8357, :8390, :8423 and
+    // DataLoader.c:32611 `operator_new(4)` immediately followed by
+    // `*(undefined ***)instance = SensorManager::vftable`; sizeof(SensorManager) == 4.
+    // SensorManager.c has 0 receiver-relative accesses (none of the five methods reads
+    // or writes `this`), so no .cpp rewrite is needed.
+    void * vtable;                             // +0x000  vtable pointer (SensorManager::vftable) stored right after operator_new(4) in the inlined Singleton<SensorManager>::getInstance  [ShipInterface.c:8332-8333; DataLoader.c:32611-32613]
 };
+static_assert(sizeof(SensorManager) == 4, "sizeof(SensorManager)");

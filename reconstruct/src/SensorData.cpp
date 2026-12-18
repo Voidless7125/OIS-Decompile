@@ -13,11 +13,11 @@ SensorData::~SensorData()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  ghidra::lib::vector___x7evector((ghidra::vector *)((char *)this + 0xf8));
-  ghidra::lib::vector___x7evector((ghidra::vector *)((char *)this + 0xec));
-  uVar1 = *(uint *)((char *)this + 0xd4);
+  ghidra::lib::vector___x7evector((ghidra::vector *)&this->vector2Begin);
+  ghidra::lib::vector___x7evector((ghidra::vector *)&this->vector1Begin);
+  uVar1 = (*(uint *)((char *)&this->field_0x0c0 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0xc0);
+    pvVar2 = (*(void **)&this->field_0x0c0);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -27,12 +27,12 @@ SensorData::~SensorData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0xd0) = 0;
-  *(undefined4 *)((char *)this + 0xd4) = 0xf;
-  ((char *)this)[0xc0] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0xbc);
+  (*(undefined4 *)((char *)&this->field_0x0c0 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x0c0 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x0c0) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x0a8 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0xa8);
+    pvVar2 = (*(void **)&this->field_0x0a8);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -42,12 +42,12 @@ SensorData::~SensorData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0xb8) = 0;
-  *(undefined4 *)((char *)this + 0xbc) = 0xf;
-  ((char *)this)[0xa8] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0xa4);
+  (*(undefined4 *)((char *)&this->field_0x0a8 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x0a8 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x0a8) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x090 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x90);
+    pvVar2 = (*(void **)&this->field_0x090);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -57,12 +57,12 @@ SensorData::~SensorData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0xa0) = 0;
-  *(undefined4 *)((char *)this + 0xa4) = 0xf;
-  ((char *)this)[0x90] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x8c);
+  (*(undefined4 *)((char *)&this->field_0x090 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x090 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x090) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x078 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x78);
+    pvVar2 = (*(void **)&this->field_0x078);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -72,12 +72,12 @@ SensorData::~SensorData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x88) = 0;
-  *(undefined4 *)((char *)this + 0x8c) = 0xf;
-  ((char *)this)[0x78] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x74);
+  (*(undefined4 *)((char *)&this->field_0x078 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x078 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x078) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x060 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x60);
+    pvVar2 = (*(void **)&this->field_0x060);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -87,12 +87,12 @@ SensorData::~SensorData()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x70) = 0;
-  *(undefined4 *)((char *)this + 0x74) = 0xf;
-  ((char *)this)[0x60] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x5c);
+  (*(undefined4 *)((char *)&this->field_0x060 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x060 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x060) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->field_0x048 + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x48);
+    pvVar2 = (*(void **)&this->field_0x048);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -106,9 +106,9 @@ LAB_0040ee4d:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x58) = 0;
-  *(undefined4 *)((char *)this + 0x5c) = 0xf;
-  ((char *)this)[0x48] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x048 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x048 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x048) = (byte)0x0;
   return;
 }
 
@@ -126,83 +126,85 @@ SensorData::SensorData(int param_1, int param_2, float param_3)
   // [seh] puStack_c = &DAT_005c2e36;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  *(int *)this = param_2;
-  *(undefined4 *)((char *)this + 4) = 0xffffffff;
-  *(undefined2 *)((char *)this + 8) = 0;
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0;
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined8 *)((char *)this + 0x20) = 0xbff0000000000000;
-  *(undefined8 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined1 **)((char *)this + 0x38) = &DAT_bf800000;
-  *(undefined1 **)((char *)this + 0x3c) = &DAT_bf800000;
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined2 *)((char *)this + 0x44) = 1;
-  *(undefined4 *)((char *)this + 0x58) = 0;
-  *(undefined4 *)((char *)this + 0x5c) = 0xf;
-  *(std::string *)((char *)this + 0x48) = (std::string)0x0;
-  ghidra::str::assign((std::string *)((char *)this + 0x48),"Unknown",7);
+  this->id = param_2;
+  this->field_0x004 = 0xffffffff;
+  this->field_0x008 = 0;
+  (*(undefined4 *)&this->positionX) = 0;
+  (*(undefined4 *)((char *)&this->positionX + 0x4)) = 0;
+  (*(undefined4 *)&this->positionY) = 0;
+  (*(undefined4 *)((char *)&this->positionY + 0x4)) = 0;
+  this->field_0x030 = 0;
+  this->bearing = 0xbff0000000000000;
+  this->errorRadius = 0;
+  this->field_0x034 = 0;
+  (*(undefined1 **)&this->field_0x038) = &DAT_bf800000;
+  (*(undefined1 **)&this->field_0x03c) = &DAT_bf800000;
+  this->field_0x040 = 0;
+  (*(undefined2 *)&this->field_0x044) = 1;
+  (*(undefined4 *)((char *)&this->field_0x048 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x048 + 0x14)) = 0xf;
+  this->field_0x048 = (std::string)0x0;
+  ghidra::str::assign((std::string *)&this->field_0x048,"Unknown",7);
   // [seh] local_8 = 0;
-  *(undefined4 *)((char *)this + 0x70) = 0;
-  *(undefined4 *)((char *)this + 0x74) = 0xf;
-  *(std::string *)((char *)this + 0x60) = (std::string)0x0;
-  ghidra::str::assign((std::string *)((char *)this + 0x60),"Unknown",7);
+  (*(undefined4 *)((char *)&this->field_0x060 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x060 + 0x14)) = 0xf;
+  this->field_0x060 = (std::string)0x0;
+  ghidra::str::assign((std::string *)&this->field_0x060,"Unknown",7);
   // [seh] local_8._0_1_ = 1;
-  *(undefined4 *)((char *)this + 0x88) = 0;
-  *(undefined4 *)((char *)this + 0x8c) = 0xf;
-  *(std::string *)((char *)this + 0x78) = (std::string)0x0;
-  ghidra::str::assign((std::string *)((char *)this + 0x78),"Unknown",7);
+  (*(undefined4 *)((char *)&this->field_0x078 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x078 + 0x14)) = 0xf;
+  this->field_0x078 = (std::string)0x0;
+  ghidra::str::assign((std::string *)&this->field_0x078,"Unknown",7);
   // [seh] local_8._0_1_ = 2;
-  *(undefined4 *)((char *)this + 0xa0) = 0;
-  *(undefined4 *)((char *)this + 0xa4) = 0xf;
-  *(std::string *)((char *)this + 0x90) = (std::string)0x0;
-  ghidra::str::assign((std::string *)((char *)this + 0x90),"Unknown",7);
+  (*(undefined4 *)((char *)&this->field_0x090 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x090 + 0x14)) = 0xf;
+  this->field_0x090 = (std::string)0x0;
+  ghidra::str::assign((std::string *)&this->field_0x090,"Unknown",7);
   // [seh] local_8._0_1_ = 3;
-  *(undefined4 *)((char *)this + 0xb8) = 0;
-  *(undefined4 *)((char *)this + 0xbc) = 0xf;
-  *(std::string *)((char *)this + 0xa8) = (std::string)0x0;
-  ghidra::str::assign((std::string *)((char *)this + 0xa8),"Unknown",7);
+  (*(undefined4 *)((char *)&this->field_0x0a8 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x0a8 + 0x14)) = 0xf;
+  this->field_0x0a8 = (std::string)0x0;
+  ghidra::str::assign((std::string *)&this->field_0x0a8,"Unknown",7);
   // [seh] local_8._0_1_ = 4;
-  *(undefined4 *)((char *)this + 0xd0) = 0;
-  *(undefined4 *)((char *)this + 0xd4) = 0xf;
-  *(std::string *)((char *)this + 0xc0) = (std::string)0x0;
-  ghidra::str::assign((std::string *)((char *)this + 0xc0),"Unknown",7);
-  *(undefined4 *)((char *)this + 0xdc) = 3;
-  *(undefined4 *)((char *)this + 0xe0) = 0;
-  *(undefined4 *)((char *)this + 0xe4) = 0;
-  *(undefined4 *)((char *)this + 0xe8) = 0;
-  *(undefined4 *)((char *)this + 0xec) = 0;
-  *(undefined4 *)((char *)this + 0xf0) = 0;
-  *(undefined4 *)((char *)this + 0xf4) = 0;
-  *(undefined4 *)((char *)this + 0xf8) = 0;
-  *(undefined4 *)((char *)this + 0xfc) = 0;
-  *(undefined4 *)((char *)this + 0x100) = 0;
-  *(undefined4 *)((char *)this + 0x104) = 0;
-  *(undefined4 *)((char *)this + 0x108) = 0;
+  (*(undefined4 *)((char *)&this->field_0x0c0 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x0c0 + 0x14)) = 0xf;
+  this->field_0x0c0 = (std::string)0x0;
+  ghidra::str::assign((std::string *)&this->field_0x0c0,"Unknown",7);
+  this->field_0x0dc = 3;
+  this->targetType = 0;
+  this->field_0x0e4 = 0;
+  this->field_0x0e8 = 0;
+  this->vector1Begin = 0;
+  this->vector1End = 0;
+  this->vector1Cap = 0;
+  this->vector2Begin = 0;
+  this->vector2End = 0;
+  this->vector2Cap = 0;
+  (*(undefined4 *)&this->positionOffsetX) = 0;
+  (*(undefined4 *)&this->positionOffsetY) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,8);
-  *(undefined4 *)((char *)this + 0x10c) = 0;
-  *(undefined2 *)((char *)this + 0x110) = 0;
-  ((char *)this)[0x112] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x114) = 0;
-  *(undefined4 *)((char *)this + 0x118) = in_XMM3_Da;
-  *(undefined4 *)((char *)this + 0x11c) = 0xffffffff;
-  *(int *)((char *)this + 0x124) = param_1;
-  *(undefined4 *)((char *)this + 0x128) = 0;
-  *(undefined4 *)((char *)this + 300) = 0xffffffff;
-  *(undefined4 *)((char *)this + 0x130) = 0;
-  *(undefined2 *)((char *)this + 0x120) = 0;
-  ((char *)this)[0x122] = (byte)0x0;
+  this->field_0x10c = 0;
+  this->field_0x110 = 0;
+  this->field_0x112 = (byte)0x0;
+  this->field_0x114 = 0;
+  (*(undefined4 *)&this->analysisProgress) = in_XMM3_Da;
+  this->field_0x11c = 0xffffffff;
+  this->observerId = param_1;
+  (*(undefined4 *)&this->accuracy) = 0;
+  this->field_0x12c = 0xffffffff;
+  this->field_0x130 = 0;
+  this->field_0x120 = 0;
+  this->field_0x122 = (byte)0x0;
   debugPrint("DETAIL","New Sensor Object with ID: %d",param_2);
   // [seh] ExceptionList = local_10;
   return;
 }
 
 
-// Ghidra: void __thiscall SensorData::getSolutionString(SensorData *this)
-void SensorData::getSolutionString()
+// PDB: ?getSolutionString@SensorData@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+//    = std::string __thiscall SensorData::getSolutionString()  (by-value sret return)
+// Decompile C SensorData.c: hidden sret string (Ghidra in_stack_00000004) built with append.
+std::string SensorData::getSolutionString()
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -212,7 +214,8 @@ void SensorData::getSolutionString()
   char *pcVar4;
   void *pvVar5;
   nothrow_t *pnVar6;
-  std::string *in_stack_00000004;
+  std::string result;
+  std::string *in_stack_00000004 = &result;
   void *local_2c [5];
   uint local_18;
   uint local_14;
@@ -224,11 +227,9 @@ void SensorData::getSolutionString()
   // [seh] local_10 = ExceptionList;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)(in_stack_00000004 + 0x10) = 0;
-  *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
-  *in_stack_00000004 = (std::string)0x0;
+  ghidra::str::assign(in_stack_00000004,"",0);
   // [seh] local_8 = 0;
-  fVar1 = *(float *)((char *)this + 0x128);
+  fVar1 = this->accuracy;
   local_14 = uVar2;
   if (fVar1 == -1.0) {
     ghidra::str::append(in_stack_00000004,"`7n/a",5);
@@ -249,7 +250,7 @@ void SensorData::getSolutionString()
       pcVar4 = "`0";
     }
     ghidra::str::append(in_stack_00000004,pcVar4,2);
-    pcVar3 = (char *)strUsingArgs((char *)local_2c,"%.0f%%",(double)*(float *)((char *)this + 0x128),uVar2);
+    pcVar3 = (char *)strUsingArgs((char *)local_2c,"%.0f%%",(double)this->accuracy,uVar2);
     // [seh] local_8 = 1;
     pcVar4 = pcVar3;
     if (0xf < *(uint *)(pcVar3 + 0x14)) {
@@ -272,7 +273,7 @@ void SensorData::getSolutionString()
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  return result;
 }
 
 
@@ -296,19 +297,19 @@ Vec2 * SensorData::getPresumedLocation()
   
   // [seh] puStack_c = &DAT_005c2ec2;
   // [seh] local_10 = ExceptionList;
-  if (*(float *)((char *)this + 0x128) == 100.0) {
-    fVar1 = *(float *)((char *)this + 0x104);
-    dVar2 = *(double *)((char *)this + 0x10);
+  if (this->accuracy == 100.0) {
+    fVar1 = this->positionOffsetX;
+    dVar2 = this->positionX;
     *(float *)(in_stack_00000004 + 4) =
-         (float)((double)*(float *)((char *)this + 0x108) + *(double *)((char *)this + 0x18));
+         (float)((double)this->positionOffsetY + this->positionY);
     *(float *)in_stack_00000004 = (float)((double)fVar1 + dVar2);
     return in_stack_00000004;
   }
-  local_24 = (float)((double)*(float *)((char *)this + 0x104) + *(double *)((char *)this + 0x10));
-  local_20 = (float)((double)*(float *)((char *)this + 0x108) + *(double *)((char *)this + 0x18));
-  local_14 = (float)((double)(1.0 - *(float *)((char *)this + 0x128) / 100.0) * *(double *)((char *)this + 0x28));
+  local_24 = (float)((double)this->positionOffsetX + this->positionX);
+  local_20 = (float)((double)this->positionOffsetY + this->positionY);
+  local_14 = (float)((double)(1.0 - this->accuracy / 100.0) * this->errorRadius);
   // [seh] local_8 = 0;
-  dVar3 = (double)(float)*(double *)((char *)this + 0x20) * 0.017453292519943295;
+  dVar3 = (double)(float)this->bearing * 0.017453292519943295;
   dVar2 = dVar3;
   // [seh] ExceptionList = &local_10;
   // [cookie] __libm_sse2_sin_precise(___security_cookie ^ (uint)&stack0xfffffffc);
@@ -317,16 +318,20 @@ Vec2 * SensorData::getPresumedLocation()
   local_1c = local_18;
   local_18 = (float)(dVar3 * (double)local_14);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-  cocos2d::Vec2::operator+((Vec2 *)&local_24,in_stack_00000004);
+  ((Vec2 *)&local_24)->operator+(*in_stack_00000004);
   // [seh] ExceptionList = local_10;
   return in_stack_00000004;
 }
 
 
-// Ghidra: void __thiscall SensorData::describeDetail(SensorData *this,bool param_1)
-void SensorData::describeDetail(bool param_1)
+// PDB: ?describeDetail@SensorData@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z
+//    = std::string __thiscall SensorData::describeDetail(bool)
+// Decompile C SensorData.c: sret string built through strUsingArgs (Ghidra spelled the hidden
+// return pointer as _param_1).
+std::string SensorData::describeDetail(bool param_1)
 
 {
+  std::string result;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   float fVar1;
   int iVar2;
@@ -373,14 +378,14 @@ void SensorData::describeDetail(bool param_1)
   // [seh] local_8 = 1;
   uStack_7 = 0;
   local_14 = pcVar6;
-  if (((char *)this)[0x45] == (byte)0x0) {
+  if (this->identified == (byte)0x0) {
 LAB_005099c5:
     ghidra::str::assign((std::string *)local_44,"Possible",8);
     local_79 = 'P';
     ghidra::str::assign((std::string *)local_2c,"?",1);
   }
   else {
-    iVar2 = *(int *)((char *)this + 0xe0);
+    iVar2 = this->targetType;
     if (iVar2 == 2) {
       ghidra::str::assign((std::string *)local_44,"Transient",9);
       local_79 = 'T';
@@ -396,28 +401,28 @@ LAB_005099c5:
         ghidra::str::assign((std::string *)local_2c,"?",1);
       }
       else {
-        ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,(std::string *)((char *)this + 0x90));
+        ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,(std::string *)&this->field_0x090);
       }
-      iVar2 = *(int *)((char *)this + 0xd8);
+      iVar2 = this->field_0x0d8;
       if ((((iVar2 != 1) && (iVar2 != 2)) && (iVar2 != 3)) && (iVar2 == 4)) {
         ghidra::lib::basic_string__operator_x3d((std::string *)local_44,'W');
       }
-      if (*(float *)((char *)this + 0x118) != 0.0) goto LAB_005099c5;
+      if (this->analysisProgress != 0.0) goto LAB_005099c5;
     }
     else if (iVar2 == 5) {
       ghidra::str::assign((std::string *)local_44,"Beacon",6);
       local_79 = 'B';
-      ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,(std::string *)((char *)this + 0x90));
+      ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,(std::string *)&this->field_0x090);
     }
     else if (iVar2 == 6) {
       ghidra::str::assign((std::string *)local_44,"Cargo",5);
       local_79 = 'C';
-      ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,(std::string *)((char *)this + 0x90));
+      ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,(std::string *)&this->field_0x090);
     }
     else {
       if (iVar2 == 7) {
         ghidra::str::assign((std::string *)local_44,"Derelict",8);
-        bVar4 = *(float *)((char *)this + 0x128) <= 63.0;
+        bVar4 = this->accuracy <= 63.0;
         if (bVar4) {
           local_4c = 0;
           local_48 = 0xf;
@@ -428,7 +433,7 @@ LAB_005099c5:
         else {
           pbVar7 = (std::string *)
                    ghidra::str::ctor
-                             ((std::string *)local_74,(std::string *)((char *)this + 0x90));
+                             ((std::string *)local_74,(std::string *)&this->field_0x090);
           // [seh] local_8 = 2;
         }
         cVar5 = !bVar4;
@@ -458,7 +463,7 @@ LAB_005099c5:
           goto LAB_00509c4d;
         }
         ghidra::str::assign((std::string *)local_44,"Debris",6);
-        fVar1 = *(float *)((char *)this + 0x128);
+        fVar1 = this->accuracy;
         if (fVar1 <= 76.0) {
           local_4c = 0;
           local_48 = 0xf;
@@ -470,7 +475,7 @@ LAB_005099c5:
         else {
           pbVar7 = (std::string *)
                    ghidra::str::ctor
-                             ((std::string *)local_74,(std::string *)((char *)this + 0x90));
+                             ((std::string *)local_74,(std::string *)&this->field_0x090);
           // [seh] local_8 = 3;
           cVar5 = '\x04';
         }
@@ -509,8 +514,8 @@ LAB_00509c4d:
   if (0xf < local_30) {
     ppppppuVar9 = (undefined4 ******)local_44[0];
   }
-  strUsingArgs(_param_1,"%s %d (%c%d)",ppppppuVar9,*(undefined4 *)this,(int)local_79,
-               *(undefined4 *)this);
+  strUsingArgs((char *)&result,"%s %d (%c%d)",ppppppuVar9,this->id,(int)local_79,
+               this->id);
   if (0xf < local_18) {
     pnVar10 = (nothrow_t *)(local_18 + 1);
     pvVar8 = local_2c[0];
@@ -540,14 +545,18 @@ LAB_00509b41:
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  return result;
 }
 
 
-// Ghidra: void __thiscall SensorData::describe(SensorData *this,bool param_1,char param_2)
-void SensorData::describe(bool param_1, char param_2)
+// PDB: ?describe@SensorData@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_ND@Z
+//    = std::string __thiscall SensorData::describe(bool, char)
+// Decompile C SensorData.c: sret string built through strUsingArgs (Ghidra spelled the hidden
+// return pointer as _param_1).
+std::string SensorData::describe(bool param_1, char param_2)
 
 {
+  std::string result;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   undefined4 ***pppuVar2;
@@ -571,6 +580,7 @@ void SensorData::describe(bool param_1, char param_2)
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
+  // [ghidra_u4] local_2c[0]._2_2_ is a 2-byte piece of the first 4-byte slot of the std::string SSO buffer; pointer elements have no _2_2_ member (ghidra_compat.h:324 union ghidra_u4)
   pppuVar2 = local_2c[0];
   // [seh] puStack_c = &DAT_005c2f60;
   // [seh] local_10 = ExceptionList;
@@ -584,39 +594,39 @@ void SensorData::describe(bool param_1, char param_2)
   local_30 = 0xf;
   local_44[0] = (undefined4 ***)((uint)local_44[0] & 0xffffff00);
   // [seh] local_8 = 1;
-  local_2c[0]._2_2_ = SUB42(pppuVar2,2);
-  if (((char *)this)[0x45] == (byte)0x0) {
+  (*(ghidra_u4 *)&local_2c[0])._2_2_ = SUB42(pppuVar2,2);
+  if (this->identified == (byte)0x0) {
     local_1c = 1;
-    local_2c[0] = (undefined4 ***)CONCAT22(local_2c[0]._2_2_,0x50);
+    local_2c[0] = (undefined4 ***)CONCAT22((*(ghidra_u4 *)&local_2c[0])._2_2_,0x50);
     ghidra::str::assign((std::string *)local_44,"?",1);
   }
   else {
-    iVar1 = *(int *)((char *)this + 0xe0);
+    iVar1 = this->targetType;
     if (iVar1 == 2) {
       local_1c = 1;
-      local_2c[0] = (undefined4 ***)CONCAT22(local_2c[0]._2_2_,0x54);
+      local_2c[0] = (undefined4 ***)CONCAT22((*(ghidra_u4 *)&local_2c[0])._2_2_,0x54);
       ghidra::str::assign((std::string *)local_44,"?",1);
     }
     else if (iVar1 == 1) {
-      local_2c[0] = (undefined4 ***)CONCAT22(local_2c[0]._2_2_,0x50);
+      local_2c[0] = (undefined4 ***)CONCAT22((*(ghidra_u4 *)&local_2c[0])._2_2_,0x50);
       local_1c = iVar1;
       ghidra::str::assign((std::string *)local_44,"?",1);
     }
     else if (iVar1 == 0) {
       local_1c = 1;
-      local_2c[0] = (undefined4 ***)CONCAT22(local_2c[0]._2_2_,0x53);
+      local_2c[0] = (undefined4 ***)CONCAT22((*(ghidra_u4 *)&local_2c[0])._2_2_,0x53);
       bVar4 = ghidra::lib::_Traits_equal___x28_x29("unknown",7,local_14,unaff_EDI);
       if (bVar4) {
         ghidra::str::assign((std::string *)local_44,"?",1);
       }
       else {
-        ghidra::lib::basic_string__operator_x3d((std::string *)local_44,(std::string *)((char *)this + 0x90));
+        ghidra::lib::basic_string__operator_x3d((std::string *)local_44,(std::string *)&this->field_0x090);
       }
-      iVar1 = *(int *)((char *)this + 0xd8);
+      iVar1 = this->field_0x0d8;
       if ((((iVar1 != 1) && (iVar1 != 2)) && (iVar1 != 3)) && (iVar1 == 4)) {
         ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,'W');
       }
-      if (*(float *)((char *)this + 0x118) != 0.0) {
+      if (this->analysisProgress != 0.0) {
         ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,'P');
         ghidra::str::assign((std::string *)local_44,"?",1);
       }
@@ -634,11 +644,11 @@ void SensorData::describe(bool param_1, char param_2)
         cVar7 = 'D';
       }
       ghidra::lib::basic_string__operator_x3d((std::string *)local_2c,cVar7);
-      ghidra::lib::basic_string__operator_x3d((std::string *)local_44,(std::string *)((char *)this + 0x90));
+      ghidra::lib::basic_string__operator_x3d((std::string *)local_44,(std::string *)&this->field_0x090);
     }
   }
 LAB_00509ebf:
-  iVar1 = *(int *)((char *)this + 0xdc);
+  iVar1 = this->field_0x0dc;
   if (iVar1 == 0) {
     cVar7 = '!';
   }
@@ -659,14 +669,14 @@ LAB_00509ebf:
     if (0xf < local_18) {
       ppppuVar5 = (undefined4 ****)local_2c[0];
     }
-    strUsingArgs(_param_1,"%s%d",ppppuVar5,*(undefined4 *)this);
+    strUsingArgs((char *)&result,"%s%d",ppppuVar5,this->id);
   }
   else if (param_2 == '\0') {
     ppppuVar5 = local_2c;
     if (0xf < local_18) {
       ppppuVar5 = (undefined4 ****)local_2c[0];
     }
-    strUsingArgs(_param_1,"`%c%s%d",(int)cVar7,ppppuVar5,*(undefined4 *)this);
+    strUsingArgs((char *)&result,"`%c%s%d",(int)cVar7,ppppuVar5,this->id);
   }
   else {
     ppppuVar5 = local_44;
@@ -677,7 +687,7 @@ LAB_00509ebf:
     if (0xf < local_18) {
       ppppuVar6 = (undefined4 ****)local_2c[0];
     }
-    strUsingArgs(_param_1,"`%c%s%d: %s",(int)cVar7,ppppuVar6,*(undefined4 *)this,ppppuVar5);
+    strUsingArgs((char *)&result,"`%c%s%d: %s",(int)cVar7,ppppuVar6,this->id,ppppuVar5);
   }
   if (0xf < local_30) {
     pnVar8 = (nothrow_t *)(local_30 + 1);
@@ -710,7 +720,7 @@ LAB_00509ebf:
   }
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  return result;
 }
 
 
@@ -720,7 +730,7 @@ bool SensorData::canBeMooredWith()
 {
   int iVar1;
   
-  iVar1 = *(int *)((char *)this + 0xe0);
+  iVar1 = this->targetType;
   if (((iVar1 != 6) && (iVar1 != 4)) && (iVar1 != 7)) {
     return false;
   }
@@ -734,7 +744,7 @@ bool SensorData::isSynthetic()
 {
   int iVar1;
   
-  iVar1 = *(int *)((char *)this + 0xe0);
+  iVar1 = this->targetType;
   if ((((iVar1 != 5) && (iVar1 != 6)) && (iVar1 != 4)) && (iVar1 != 7)) {
     return false;
   }
@@ -746,7 +756,7 @@ bool SensorData::isSynthetic()
 bool SensorData::analysed()
 
 {
-  if (*(float *)((char *)this + 0x118) == 0.0) {
+  if (this->analysisProgress == 0.0) {
     return true;
   }
   return false;

@@ -5,9 +5,10 @@
 
 
 // Ghidra: bool __thiscall NetworkServer::shipHasConnectedClient(NetworkServer *this,char *param_2)
-bool NetworkServer::shipHasConnectedClient(char * param_2)
+bool NetworkServer::shipHasConnectedClient(std::string hg_pdb_p0)
 
 {
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char *pcVar1;
   bool bVar2;
   char *pcVar3;
@@ -22,7 +23,7 @@ bool NetworkServer::shipHasConnectedClient(char * param_2)
   
   pcVar1 = param_2;
   uVar5 = 0;
-  uVar6 = *(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2;
+  uVar6 = (*(int *)&this->clientsEnd) - (*(int *)&this->clientsBegin) >> 2;
   if (uVar6 != 0) {
     do {
       pcVar3 = (char *)&param_2;
@@ -57,9 +58,12 @@ LAB_004234e8:
 
 
 // Ghidra: void __thiscall NetworkServer::sendSound(NetworkServer *this,undefined4 param_2,undefined4 param_3,char *param_4)
-void NetworkServer::sendSound(undefined4 param_2, undefined4 param_3, char * param_4)
+void NetworkServer::sendSound(std::string hg_pdb_p0, Sound hg_pdb_p1, int hg_pdb_p2)
 
 {
+  undefined4 param_2 = *(undefined4 *)&hg_pdb_p1;
+  undefined4 param_3 = *((undefined4 *)&hg_pdb_p1 + 1);
+  char * & param_4 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff64[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -88,7 +92,7 @@ void NetworkServer::sendSound(undefined4 param_2, undefined4 param_3, char * par
   undefined4 local_2f;
   undefined4 local_2b;
   char *local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -99,14 +103,14 @@ void NetworkServer::sendSound(undefined4 param_2, undefined4 param_3, char * par
   // [cookie] pcVar4 = (char *)(___security_cookie ^ (uint)&stack0xfffffff0);
   // [seh] ExceptionList = &local_1c;
   local_14 = 0;
-  iVar9 = *(int *)((char *)this + 0x3c);
+  iVar9 = (*(int *)&this->clientsBegin);
   local_34 = 0;
   pcVar10 = param_4;
   uVar8 = in_stack_00000020;
   local_40 = this;
   local_24 = pcVar4;
-  puVar2 = &stack0xfffffffc;
-  if (*(int *)((char *)this + 0x40) - iVar9 >> 2 != 0) {
+  puVar2 = (undefined1 *)&stack0xfffffffc;
+  if ((*(int *)&this->clientsEnd) - iVar9 >> 2 != 0) {
     do {
       local_38 = (undefined4 *)(iVar9 + local_34 * 4);
       local_3c = (undefined4 *)*local_38;
@@ -134,7 +138,7 @@ void NetworkServer::sendSound(undefined4 param_2, undefined4 param_3, char * par
         local_2b = param_3;
         ghidra::any_singleton();
         pNVar7 = ghidra::any_singleton();
-        piVar1 = *(int **)(pNVar7 + 0x90);
+        piVar1 = (*(int **)&pNVar7->rakPeer);
         RakNet::AddressOrGUID::AddressOrGUID((AddressOrGUID *)&stack0xffffff64,&local_50);
         (**(code **)(*piVar1 + 0x50))(&local_30,9,1,3,0);
         pcVar10 = param_4;
@@ -150,9 +154,9 @@ void NetworkServer::sendSound(undefined4 param_2, undefined4 param_3, char * par
         }
       }
       local_34 = local_34 + 1;
-      iVar9 = *(int *)(local_40 + 0x3c);
+      iVar9 = (*(int *)&local_40->clientsBegin);
       puVar2 = puStack_20;
-    } while (local_34 < (uint)(*(int *)(local_40 + 0x40) - iVar9 >> 2));
+    } while (local_34 < (uint)((*(int *)&local_40->clientsEnd) - iVar9 >> 2));
   }
   // [seh] puStack_20 = puVar2;
   if (0xf < uVar8) {
@@ -175,9 +179,11 @@ void NetworkServer::sendSound(undefined4 param_2, undefined4 param_3, char * par
 
 
 // Ghidra: void __thiscall NetworkServer::sendLog(NetworkServer *this,LogLine *param_2,char *param_3)
-void NetworkServer::sendLog(LogLine * param_2, char * param_3)
+void NetworkServer::sendLog(std::string hg_pdb_p0, LogLine * hg_pdb_p1)
 
 {
+  LogLine * param_2 = hg_pdb_p1;
+  char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffffb0[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
@@ -201,9 +207,9 @@ void NetworkServer::sendLog(LogLine * param_2, char * param_3)
   if (OISConfiguration::multiDebug) {
     debugPrint("NETWORK","Sending log line \'%s\' to ship rego \'%s\'...");
   }
-  iVar5 = *(int *)((char *)this + 0x3c);
+  iVar5 = (*(int *)&this->clientsBegin);
   local_28 = 0;
-  if (*(int *)((char *)this + 0x40) - iVar5 >> 2 != 0) {
+  if ((*(int *)&this->clientsEnd) - iVar5 >> 2 != 0) {
     do {
       pcVar3 = (char *)&param_3;
       if (0xf < in_stack_0000001c) {
@@ -213,17 +219,16 @@ void NetworkServer::sendLog(LogLine * param_2, char * param_3)
       if ((bVar1) || (bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI), bVar1)) {
         if (OISConfiguration::multiDebug != false) {
           debugPrint("NETWORK","Sent log line to %s");
-          iVar5 = *(int *)((char *)this + 0x3c);
+          iVar5 = (*(int *)&this->clientsBegin);
         }
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(1);
         }
-        NetworkData::sendLog
-                  ((NetworkData *)&stack0xffffffb0,**(RakNetGUID **)(local_28 * 4 + iVar5),param_2);
+        ((NetworkData *)&stack0xffffffb0)->sendLog(**(RakNetGUID **)(local_28 * 4 + iVar5),param_2);
       }
       local_28 = local_28 + 1;
-      iVar5 = *(int *)((char *)this + 0x3c);
-    } while (local_28 < (uint)(*(int *)((char *)this + 0x40) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->clientsBegin);
+    } while (local_28 < (uint)((*(int *)&this->clientsEnd) - iVar5 >> 2));
   }
   if (0xf < in_stack_0000001c) {
     pnVar4 = (nothrow_t *)(in_stack_0000001c + 1);
@@ -244,13 +249,18 @@ void NetworkServer::sendLog(LogLine * param_2, char * param_3)
 
 
 // Ghidra: void __thiscall NetworkServer::sendShipDetailsToClient (NetworkServer *this,int param_1,int param_3,undefined4 param_4,int param_5,void *param_6)
-void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4 param_4, int param_5, void * param_6)
+void NetworkServer::sendShipDetailsToClient(RakNet::RakNetGUID hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  int & param_1 = *(int *)&hg_pdb_p0;
+  int & param_3 = *(int *)((char *)&hg_pdb_p0 + 4);
+  undefined4 & param_4 = *(undefined4 *)((char *)&hg_pdb_p0 + 8);
+  int & param_5 = *(int *)((char *)&hg_pdb_p0 + 12);
+  void * & param_6 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff74[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff70[1] = {0};  // [pseudo] address of an unnamed stack slot
-  piecewise_construct_t pVar1;
+  undefined1 pVar1;
   ShipModule *pSVar2;
   int *piVar3;
   piecewise_construct_t *ppVar4;
@@ -276,7 +286,7 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
   int iVar20;
   uint in_stack_00000028;
   int iStack_a4;
-  undefined4 uStack_a0;
+  ghidra_u4 uStack_a0;
   int local_9c;
   int iStack_98;
   void *local_68 [5];
@@ -300,8 +310,8 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uVar8 = 0;
-  local_40 = *(ghidra::lib::_Tree_comp_alloc_t **)((char *)this + 0x3c);
-  uVar16 = *(int *)((char *)this + 0x40) - (int)local_40 >> 2;
+  local_40 = (*(ghidra::lib::_Tree_comp_alloc_t **)&this->clientsBegin);
+  uVar16 = (*(int *)&this->clientsEnd) - (int)local_40 >> 2;
   p_Var14 = local_40;
   if (uVar16 != 0) {
     do {
@@ -329,12 +339,12 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
   iStack_98 = param_3;
   uStack_a0._0_2_ = 0x39a7;
   uStack_a0._2_2_ = 0x42;
-  NetworkData::sendAddShip();
+  ((NetworkData *)0)->sendAddShip(RakNet::RakNetGUID(), std::string());
   ghidra::str::ctor((std::string *)&stack0xffffff74,(std::string *)&param_6)
   ;
-  pSVar9 = GameData::getShipWithRego();
+  pSVar9 = GameData::getShipWithRego(*(std::string *)(&stack0xffffff74));
   local_3c = 0;
-  iVar20 = *(int *)(pSVar9 + 0x40);
+  iVar20 = *(int *)((char *)pSVar9 + 0x40);
   local_4c = pSVar9;
   if (*(int *)(iVar20 + 0x40) - *(int *)(iVar20 + 0x3c) >> 2 != 0) {
     do {
@@ -346,7 +356,7 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
                  (std::string *)(*(int *)(*(int *)(*(int *)(iVar20 + 0x3c) + iVar19) + 8) + 0x50)
                 );
       // [seh] local_8._0_1_ = 2;
-      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)(pSVar9 + 0x40) + 0x3c) + iVar19);
+      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)((char *)pSVar9 + 0x40) + 0x3c) + iVar19);
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
         iStack_98 = 0x423a16;
         ghidra::Singleton<void>::instance = operator_new(1);
@@ -356,8 +366,8 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
       iStack_a4 = param_3;
       uStack_a0 = param_4;
       local_9c = param_5;
-      NetworkData::sendSetModule();
-      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)(pSVar9 + 0x40) + 0x3c) + iVar19);
+      ((NetworkData *)0)->sendSetModule(RakNet::RakNetGUID(), 0, 0, std::string(), false);
+      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)((char *)pSVar9 + 0x40) + 0x3c) + iVar19);
       pNVar12 = extraout_ECX;
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(1);
@@ -368,9 +378,8 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
       RVar5.g._0_4_ = param_1;
       RVar5._8_4_ = param_4;
       RVar5._12_4_ = param_5;
-      NetworkData::sendSetModuleBasicSettings
-                (pNVar12,RVar5,*(int *)(*(int *)(pSVar2 + 8) + 4),*(int *)(pSVar2 + 0x10),pSVar2);
-      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)(pSVar9 + 0x40) + 0x3c) + iVar19);
+      (pNVar12)->sendSetModuleBasicSettings(RVar5,*(int *)(*(int *)((char *)pSVar2 + 8) + 4),*(int *)((char *)pSVar2 + 0x10),pSVar2);
+      local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(*(int *)(*(int *)((char *)pSVar9 + 0x40) + 0x3c) + iVar19);
       pNVar12 = extraout_ECX_01;
       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
         ghidra::Singleton<void>::instance = operator_new(1);
@@ -381,12 +390,11 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
       RVar6.g._0_4_ = param_1;
       RVar6._8_4_ = param_4;
       RVar6._12_4_ = param_5;
-      NetworkData::sendSetModuleDetails
-                (pNVar12,RVar6,*(int *)(*(int *)(pSVar2 + 8) + 4),*(int *)(pSVar2 + 0x10),pSVar2);
+      (pNVar12)->sendSetModuleDetails(RVar6,*(int *)(*(int *)((char *)pSVar2 + 8) + 4),*(int *)((char *)pSVar2 + 0x10),pSVar2);
       if (OISConfiguration::multiDebug != false) {
         debugPrint("NETWORK","Sent module: %s, slot %d");
       }
-      iVar20 = *(int *)(pSVar9 + 0x40);
+      iVar20 = *(int *)((char *)pSVar9 + 0x40);
       local_3c = local_3c + 1;
     } while (local_3c < (uint)(*(int *)(iVar20 + 0x40) - *(int *)(iVar20 + 0x3c) >> 2));
   }
@@ -394,7 +402,7 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
     local_3c = 0;
     iVar20 = 0x3c;
     do {
-      iVar19 = *(int *)(*(int *)(*(int *)(pSVar9 + 0x40) + 0x20) + iVar20);
+      iVar19 = *(int *)(*(int *)(*(int *)((char *)pSVar9 + 0x40) + 0x20) + iVar20);
       if (iVar19 != 0) {
         ghidra::str::ctor
                   ((std::string *)local_68,(std::string *)(*(int *)(iVar19 + 0x388) + 0x60));
@@ -408,14 +416,14 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
         local_28.g._4_4_ = local_3c << 8;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff74,(std::string *)local_68);
-        safeStrCpy();
+        safeStrCpy(nullptr, *(std::string *)(&stack0xffffff74), 0);
         local_38.g._0_4_ = param_1;
         local_38.g._4_4_ = param_3;
         local_38._8_4_ = param_4;
         local_38._12_4_ = param_5;
         ghidra::any_singleton();
         pNVar10 = ghidra::any_singleton();
-        piVar3 = *(int **)(pNVar10 + 0x90);
+        piVar3 = (*(int **)&pNVar10->rakPeer);
         RakNet::AddressOrGUID::AddressOrGUID((AddressOrGUID *)&iStack_a4,&local_38);
         (**(code **)(*piVar3 + 0x50))(&local_28,0x13,1,3,0);
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
@@ -437,16 +445,16 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
     } while (iVar20 < 0x5c);
   }
   local_3c = 0;
-  iVar19 = *(int *)(*(int *)(pSVar9 + 0x254) + 0x11c) - *(int *)(*(int *)(pSVar9 + 0x254) + 0x118);
+  iVar19 = *(int *)(*(int *)((char *)pSVar9 + 0x254) + 0x11c) - *(int *)(*(int *)((char *)pSVar9 + 0x254) + 0x118);
   iVar20 = iVar19 >> 0x1f;
   if (iVar19 / 0xc + iVar20 != iVar20) {
-    local_40 = (ghidra::lib::_Tree_comp_alloc_t *)(pSVar9 + 0x14c);
+    local_40 = (ghidra::lib::_Tree_comp_alloc_t *)((char *)pSVar9 + 0x14c);
     do {
       ppVar4 = *(piecewise_construct_t **)local_40;
-      pVar1 = (*(piecewise_construct_t **)(ppVar4 + 4))[0xd];
+      pVar1 = *(undefined1 *)((char *)(*(piecewise_construct_t **)(ppVar4 + 4)) + 0xd);
       ppVar18 = ppVar4;
       ppVar17 = *(piecewise_construct_t **)(ppVar4 + 4);
-      while (pVar1 == (piecewise_construct_t)0x0) {
+      while (pVar1 == 0) {
         if (*(int *)(ppVar17 + 0x10) < (int)local_3c) {
           ppVar11 = *(piecewise_construct_t **)(ppVar17 + 8);
           ppVar17 = ppVar18;
@@ -456,7 +464,7 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
         }
         ppVar18 = ppVar17;
         ppVar17 = ppVar11;
-        pVar1 = ppVar11[0xd];
+        pVar1 = *(undefined1 *)((char *)ppVar11 + 0xd);
       }
       if ((ppVar18 == ppVar4) || ((int)local_3c < *(int *)(ppVar18 + 0x10))) {
         local_50 = &local_3c;
@@ -478,13 +486,13 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
       local_28._12_4_ = param_5;
       ghidra::any_singleton();
       pNVar10 = ghidra::any_singleton();
-      piVar3 = *(int **)(pNVar10 + 0x90);
+      piVar3 = (*(int **)&pNVar10->rakPeer);
       RakNet::AddressOrGUID::AddressOrGUID((AddressOrGUID *)&iStack_a4,&local_28);
       (**(code **)(*piVar3 + 0x50))((undefined1 *)((int)&local_38.g + 4),9,1,3,0);
       local_3c = local_3c + 1;
     } while (local_3c <
-             (uint)((*(int *)(*(int *)(local_4c + 0x254) + 0x11c) -
-                    *(int *)(*(int *)(local_4c + 0x254) + 0x118)) / 0xc));
+             (uint)((*(int *)(*(int *)((char *)local_4c + 0x254) + 0x11c) -
+                    *(int *)(*(int *)((char *)local_4c + 0x254) + 0x118)) / 0xc));
   }
   if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
     ghidra::Singleton<void>::instance = operator_new(1);
@@ -496,7 +504,7 @@ void NetworkServer::sendShipDetailsToClient(int param_1, int param_3, undefined4
   local_28._12_4_ = param_5;
   ghidra::any_singleton();
   pNVar10 = ghidra::any_singleton();
-  piVar3 = *(int **)(pNVar10 + 0x90);
+  piVar3 = (*(int **)&pNVar10->rakPeer);
   RakNet::AddressOrGUID::AddressOrGUID((AddressOrGUID *)&iStack_a4,&local_28);
   (**(code **)(*piVar3 + 0x50))(&local_41,1,1,3,0);
   if (0xf < in_stack_00000028) {
@@ -570,14 +578,14 @@ void NetworkServer::recheckShipsToSync()
   local_30 = (AnimationFrames **)0x0;
   // [seh] local_8 = 0;
   uVar11 = 0;
-  iVar10 = *(int *)((char *)this_ + 0x48);
+  iVar10 = (*(int *)&this_->shipSyncNodesBegin);
   local_18 = this_;
-  if (*(int *)((char *)this_ + 0x4c) - iVar10 >> 2 != 0) {
+  if ((*(int *)&this_->shipSyncNodesEnd) - iVar10 >> 2 != 0) {
     do {
       ghidra::str::ctor(abStack_78,*(std::string **)(iVar10 + uVar11 * 4));
-      bVar2 = shipHasConnectedClient(this_);
+      bVar2 = shipHasConnectedClient(*(std::string *)(abStack_78));
       if (!bVar2) {
-        ppAVar4 = (AnimationFrames **)(*(int *)((char *)this_ + 0x48) + uVar11 * 4);
+        ppAVar4 = (AnimationFrames **)((*(int *)&this_->shipSyncNodesBegin) + uVar11 * 4);
         if (local_20 == ppAVar9) {
           ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&local_38,ppAVar9,ppAVar4);
           local_20 = local_30;
@@ -590,8 +598,8 @@ void NetworkServer::recheckShipsToSync()
         }
       }
       uVar11 = uVar11 + 1;
-      iVar10 = *(int *)((char *)this_ + 0x48);
-    } while (uVar11 < (uint)(*(int *)((char *)this_ + 0x4c) - iVar10 >> 2));
+      iVar10 = (*(int *)&this_->shipSyncNodesBegin);
+    } while (uVar11 < (uint)((*(int *)&this_->shipSyncNodesEnd) - iVar10 >> 2));
     local_1c = local_38;
   }
   iVar10 = (int)ppAVar9 - (int)local_1c >> 2;
@@ -606,8 +614,8 @@ void NetworkServer::recheckShipsToSync()
         uStack_74 = 0x423f1d;
         debugPrint("NETWORK","No longer syncing to ship %s / %s");
       }
-      local_2c = *(int **)((char *)this_ + 0x4c);
-      piVar5 = *(int **)((char *)this_ + 0x48);
+      local_2c = (*(int **)&this_->shipSyncNodesEnd);
+      piVar5 = (*(int **)&this_->shipSyncNodesBegin);
       if (piVar5 != local_2c) {
         do {
           if (*piVar5 == *local_14) break;
@@ -633,9 +641,9 @@ void NetworkServer::recheckShipsToSync()
           }
           this_ = local_18;
           if (piVar5 != local_2c) {
-            sVar12 = *(int *)(local_18 + 0x4c) - (int)local_2c;
+            sVar12 = (*(int *)&local_18->shipSyncNodesEnd) - (int)local_2c;
             memmove(piVar5,local_2c,sVar12);
-            *(size_t *)(local_18 + 0x4c) = sVar12 + (int)piVar5;
+            (*(size_t *)&local_18->shipSyncNodesEnd) = sVar12 + (int)piVar5;
             this_ = local_18;
           }
         }
@@ -651,17 +659,17 @@ void NetworkServer::recheckShipsToSync()
     } while (iVar10 != 0);
     local_24 = 0;
   }
-  iVar10 = *(int *)((char *)this_ + 0x3c);
+  iVar10 = (*(int *)&this_->clientsBegin);
   local_18 = (NetworkServer *)0x0;
   local_34 = (AnimationFrames **)local_1c;
-  if (*(int *)((char *)this_ + 0x40) - iVar10 >> 2 != 0) {
+  if ((*(int *)&this_->clientsEnd) - iVar10 >> 2 != 0) {
     do {
       local_24 = (int)local_18 * 4;
       ghidra::str::ctor
                 ((std::string *)local_50,(std::string *)(*(int *)(local_24 + iVar10) + 0x48));
       pppcVar1 = local_50[0];
       uVar11 = 0;
-      if (*(int *)((char *)this_ + 0x4c) - *(int *)((char *)this_ + 0x48) >> 2 != 0) {
+      if ((*(int *)&this_->shipSyncNodesEnd) - (*(int *)&this_->shipSyncNodesBegin) >> 2 != 0) {
         do {
           ppppcVar7 = local_50;
           if (0xf < local_3c) {
@@ -681,7 +689,7 @@ void NetworkServer::recheckShipsToSync()
             goto LAB_004240dc;
           }
           uVar11 = uVar11 + 1;
-        } while (uVar11 < (uint)(*(int *)((char *)this_ + 0x4c) - *(int *)((char *)this_ + 0x48) >> 2));
+        } while (uVar11 < (uint)((*(int *)&this_->shipSyncNodesEnd) - (*(int *)&this_->shipSyncNodesBegin) >> 2));
       }
       if (0xf < local_3c) {
         pnVar8 = (nothrow_t *)(local_3c + 1);
@@ -698,12 +706,12 @@ void NetworkServer::recheckShipsToSync()
         debugPrint("NETWORK","Need to begin syncing to ship \'%s\'");
       }
       ghidra::str::ctor
-                (abStack_78,(std::string *)(*(int *)(*(int *)((char *)this_ + 0x3c) + iVar10) + 0x48));
-      startSyncingShip(this_);
+                (abStack_78,(std::string *)(*(int *)((*(int *)&this_->clientsBegin) + iVar10) + 0x48));
+      startSyncingShip(*(std::string *)abStack_78);
 LAB_004240dc:
-      iVar10 = *(int *)((char *)this_ + 0x3c);
+      iVar10 = (*(int *)&this_->clientsBegin);
       local_18 = (NetworkServer *)((int)local_18 + 1);
-    } while (local_18 < (uint)(*(int *)((char *)this_ + 0x40) - iVar10 >> 2));
+    } while ((uint)local_18 < (uint)((*(int *)&this_->clientsEnd) - iVar10 >> 2));
   }
   if (local_1c != (int *)0x0) {
     pnVar8 = (nothrow_t *)((int)local_20 - (int)local_1c & 0xfffffffc);
@@ -725,9 +733,10 @@ LAB_0042411f:
 
 
 // Ghidra: ShipSyncNode * __thiscall NetworkServer::startSyncingShip(NetworkServer *this,basic_string<> *param_2)
-ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
+ShipSyncNode * NetworkServer::startSyncingShip(std::string hg_pdb_p0)
 
 {
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   AnimationFrames **ppAVar1;
   int iVar2;
   std::string *pbVar3;
@@ -760,7 +769,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  pbVar3 = operator_new(0x6c);
+  pbVar3 = (std::string *)operator_new(0x6c);
   *(undefined4 *)(pbVar3 + 0x10) = 0;
   *(undefined4 *)(pbVar3 + 0x14) = 0xf;
   *pbVar3 = (std::string)0x0;
@@ -789,12 +798,12 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   if (pbVar3 != (std::string *)&param_2) {
     pbVar4 = (std::string *)&param_2;
     if (0xf < in_stack_00000018) {
-      pbVar4 = param_2;
+      pbVar4 = (std::string *)param_2;
     }
     ghidra::str::assign(pbVar3,(char *)pbVar4,in_stack_00000014);
   }
   ghidra::str::ctor((std::string *)&uStack_40,(std::string *)&param_2);
-  pSVar5 = GameData::getShipWithRego();
+  pSVar5 = GameData::getShipWithRego(*(std::string *)(&uStack_40));
   *(Ship **)(pbVar3 + 0x18) = pSVar5;
   if (pSVar5 == (Ship *)0x0) {
     ((ShipSyncNode *)pbVar3)->~ShipSyncNode();
@@ -802,10 +811,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
   }
   debugPrint("MULTI","Have begun syncing ship \'%s / %s\'");
   uStack_40 = 0x4244ed;
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 1;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(5, 2, (void *)(*(int *)(pbVar3 + 0x18) + 0x28));
+             new ((void *)((SyncNode *)local_14)) SyncNode(5, SyncVarType{2}, (void *)(*(int *)(pbVar3 + 0x18) + 0x28));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -816,10 +825,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 2;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(6, 2, (void *)(*(int *)(pbVar3 + 0x18) + 0x30));
+             new ((void *)((SyncNode *)local_14)) SyncNode(6, SyncVarType{2}, (void *)(*(int *)(pbVar3 + 0x18) + 0x30));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -830,10 +839,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 3;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(7, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x20));
+             new ((void *)((SyncNode *)local_14)) SyncNode(7, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x20));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -844,10 +853,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 4;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(8, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x48));
+             new ((void *)((SyncNode *)local_14)) SyncNode(8, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x48));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -858,10 +867,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 5;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(9, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x4c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(9, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x4c));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -872,10 +881,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 6;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(10, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x50));
+             new ((void *)((SyncNode *)local_14)) SyncNode(10, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x50));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -886,10 +895,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 7;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0xb, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x54))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0xb, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x54))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -901,10 +910,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 8;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0xc, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x54))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0xc, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x54))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -916,10 +925,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 9;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0xd, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x58))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0xd, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x58))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -931,10 +940,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 10;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0xe, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x60))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0xe, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x60))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -946,10 +955,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0xb;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0xf, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xd4))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0xf, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xd4))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -961,10 +970,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0xc;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x10, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0xd8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x10, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0xd8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -975,10 +984,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0xd;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x12, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0xdc));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x12, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0xdc));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -989,10 +998,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0xe;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x13, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0xe0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x13, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0xe0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1003,10 +1012,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0xf;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x14, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0xe4));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x14, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0xe4));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1017,10 +1026,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x10;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x15, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xe8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x15, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xe8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1031,10 +1040,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x11;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x16, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xec));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x16, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xec));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1045,10 +1054,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x12;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x17, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xf0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x17, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xf0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1059,10 +1068,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x13;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x18, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0xf4));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x18, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0xf4));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1073,10 +1082,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x14;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x19, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xf8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x19, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xf8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1087,10 +1096,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x15;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1a, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x104));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1a, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x104));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1101,10 +1110,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x16;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1b, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x108));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1b, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x108));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1115,10 +1124,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x17;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1c, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x10c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1c, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x10c));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1129,10 +1138,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x18;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1d, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x118));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1d, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x118));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1143,10 +1152,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x19;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1e, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x11c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1e, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x11c));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1157,10 +1166,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1a;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x1f, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x120));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x1f, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x120));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1171,10 +1180,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1b;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x20, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x128));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x20, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x128));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1185,10 +1194,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1c;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x21, 1, (void *)(*(int *)(pbVar3 + 0x18) + 300))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x21, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 300))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -1200,10 +1209,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1d;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x22, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x130));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x22, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x130));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1214,10 +1223,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1e;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x23, 2, (void *)(*(int *)(pbVar3 + 0x18) + 0x138));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x23, SyncVarType{2}, (void *)(*(int *)(pbVar3 + 0x18) + 0x138));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1228,10 +1237,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x1f;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x24, 2, (void *)(*(int *)(pbVar3 + 0x18) + 0x140));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x24, SyncVarType{2}, (void *)(*(int *)(pbVar3 + 0x18) + 0x140));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1242,10 +1251,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x20;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x25, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x148));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x25, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x148));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1256,10 +1265,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x21;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x26, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x168));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x26, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x168));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1270,10 +1279,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x22;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x27, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x27, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1284,10 +1293,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x23;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x28, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x1bc));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x28, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1bc));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1298,10 +1307,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x24;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x29, 0, (void *)(*(int *)(pbVar3 + 0x18) + 400))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x29, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 400))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -1313,10 +1322,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x25;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x2b, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x198));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x2b, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x198));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1327,10 +1336,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x26;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x2a, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1a8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x2a, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1a8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1341,10 +1350,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x27;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x2c, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1a0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x2c, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1a0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1355,10 +1364,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x28;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x30, 4, (void *)(*(int *)(*(int *)(pbVar3 + 0x18) + 0x40) + 0x34));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x30, SyncVarType{4}, (void *)(*(int *)(*(int *)(pbVar3 + 0x18) + 0x40) + 0x34));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1369,10 +1378,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x29;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x31, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x188));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x31, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x188));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1383,10 +1392,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2a;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x32, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x18c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x32, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x18c));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1397,10 +1406,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2b;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x33, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x33, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1411,10 +1420,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2c;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x34, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b1));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x34, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b1));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1425,10 +1434,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2d;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x35, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0xfc));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x35, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0xfc));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1439,10 +1448,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2e;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x36, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b2));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x36, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b2));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1453,10 +1462,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x2f;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x37, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b4));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x37, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1b4));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1467,10 +1476,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x30;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x39, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x39, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1481,10 +1490,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x31;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3a, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3a, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1495,10 +1504,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x32;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3b, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1dc));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3b, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1dc));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1509,10 +1518,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x33;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3c, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3c, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e0));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1523,10 +1532,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x34;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3d, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e4));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3d, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e4));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1537,10 +1546,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x35;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3e, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e8));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3e, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1e8));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1551,10 +1560,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x36;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x38, 0, (void *)(*(int *)(pbVar3 + 0x18) + 100))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x38, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 100))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -1566,10 +1575,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x37;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x3f, 0, (void *)(*(int *)(pbVar3 + 0x18) + 500))
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x3f, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 500))
   ;
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
@@ -1581,10 +1590,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x38;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x40, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x15c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x40, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x15c));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1595,10 +1604,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x39;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x41, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x160));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x41, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x160));
   // [seh] local_8._0_1_ = 0;
   ppAVar1 = *(AnimationFrames ***)(pbVar3 + 0x2c);
   if (*(AnimationFrames ***)(pbVar3 + 0x30) == ppAVar1) {
@@ -1609,111 +1618,110 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     *ppAVar1 = (AnimationFrames *)local_14;
     *(int *)(pbVar3 + 0x2c) = *(int *)(pbVar3 + 0x2c) + 4;
   }
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3a;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x45, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x100));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x45, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x100));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3b;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x42, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x164));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x42, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x164));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3c;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x43, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1ec));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x43, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1ec));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3d;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x44, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1f0));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x44, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1f0));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3e;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x47, 4, (void *)(*(int *)(pbVar3 + 0x18) + 0x318));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x47, SyncVarType{4}, (void *)(*(int *)(pbVar3 + 0x18) + 0x318));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x3f;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x48, 1, (void *)(*(int *)(pbVar3 + 0x18) + 0x31c));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x48, SyncVarType{1}, (void *)(*(int *)(pbVar3 + 0x18) + 0x31c));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x40;
   local_14 = (std::string *)
-             new ((void *)((SyncNode *)local_14)) SyncNode(0x49, 0, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d4));
+             new ((void *)((SyncNode *)local_14)) SyncNode(0x49, SyncVarType{0}, (void *)(*(int *)(pbVar3 + 0x18) + 0x1d4));
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x41;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4a, 0, g_gameLogic + 0x180);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4a, SyncVarType{0}, (char *)g_gameLogic + 0x180);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x42;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4b, 0, g_gameLogic + 0x184);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4b, SyncVarType{0}, (char *)g_gameLogic + 0x184);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x43;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4c, 0, g_gameLogic + 0x188);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4c, SyncVarType{0}, (char *)g_gameLogic + 0x188);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x44;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4d, 0, g_gameLogic + 0x18c);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4d, SyncVarType{0}, (char *)g_gameLogic + 0x18c);
   // [seh] local_8._0_1_ = 0;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  local_14 = operator_new(0x40);
+  local_14 = (std::string *)operator_new(0x40);
   // [seh] local_8._0_1_ = 0x45;
-  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4e, 0, g_gameLogic + 400);
+  local_14 = (std::string *)new ((void *)((SyncNode *)local_14)) SyncNode(0x4e, SyncVarType{0}, (char *)g_gameLogic + 400);
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
   ghidra::lib::vector__push_back((ghidra::vector *)(pbVar3 + 0x28),(UIText **)&local_14);
-  ghidra::lib::vector__push_back((ghidra::vector *)((char *)this + 0x48),(UIText **)&local_18);
+  ghidra::lib::vector__push_back((ghidra::vector *)&this->shipSyncNodesBegin,(UIText **)&local_18);
   pbVar3 = local_18;
   uVar11 = 0;
   pNVar9 = *(NetworkServer **)(local_18 + 0x18);
-  iVar13 = *(int *)(*(int *)(pNVar9 + 0x40) + 0x3c);
-  if (*(int *)(*(int *)(pNVar9 + 0x40) + 0x40) - iVar13 >> 2 != 0) {
+  iVar13 = *(int *)(*(int *)((char *)pNVar9 + 0x40) + 0x3c);
+  if (*(int *)(*(int *)((char *)pNVar9 + 0x40) + 0x40) - iVar13 >> 2 != 0) {
     do {
-      startSyncingModuleState(pNVar9,(ShipSyncNode *)pbVar3,*(ShipModule **)(iVar13 + uVar11 * 4));
+      (pNVar9)->startSyncingModuleState((ShipSyncNode *)pbVar3,*(ShipModule **)(iVar13 + uVar11 * 4));
       pNVar9 = *(NetworkServer **)(pbVar3 + 0x18);
       uVar11 = uVar11 + 1;
-      iVar13 = *(int *)(*(int *)(pNVar9 + 0x40) + 0x3c);
-    } while (uVar11 < (uint)(*(int *)(*(int *)(pNVar9 + 0x40) + 0x40) - iVar13 >> 2));
+      iVar13 = *(int *)(*(int *)((char *)pNVar9 + 0x40) + 0x3c);
+    } while (uVar11 < (uint)(*(int *)(*(int *)((char *)pNVar9 + 0x40) + 0x40) - iVar13 >> 2));
   }
   uVar11 = 0;
-  iVar13 = *(int *)(pNVar9 + 0x214);
-  if (*(int *)(pNVar9 + 0x218) - iVar13 >> 2 != 0) {
+  iVar13 = *(int *)((char *)pNVar9 + 0x214);
+  if (*(int *)((char *)pNVar9 + 0x218) - iVar13 >> 2 != 0) {
     do {
-      startSyncingSensorDataState
-                (pNVar9,(ShipSyncNode *)pbVar3,*(SensorData **)(iVar13 + uVar11 * 4));
+      (pNVar9)->startSyncingSensorDataState((ShipSyncNode *)pbVar3,*(SensorData **)(iVar13 + uVar11 * 4));
       pNVar9 = *(NetworkServer **)(pbVar3 + 0x18);
       uVar11 = uVar11 + 1;
-      iVar13 = *(int *)(pNVar9 + 0x214);
-    } while (uVar11 < (uint)(*(int *)(pNVar9 + 0x218) - iVar13 >> 2));
+      iVar13 = *(int *)((char *)pNVar9 + 0x214);
+    } while (uVar11 < (uint)(*(int *)((char *)pNVar9 + 0x218) - iVar13 >> 2));
   }
   uVar12 = 0;
-  uVar11 = ghidra::lib::vector__size((ghidra::vector *)(*(int *)(pNVar9 + 0x254) + 0x118));
+  uVar11 = ghidra::lib::vector__size((ghidra::vector *)(*(int *)((char *)pNVar9 + 0x254) + 0x118));
   pvVar8 = extraout_ECX;
   if (uVar11 != 0) {
     do {
       pHVar6 = ghidra::lib::vector__operator_x5b_x5d(pvVar8,uVar12);
-      startSyncingHullState(this_00,(ShipSyncNode *)pbVar3,*(int *)pHVar6);
+      (this_00)->startSyncingHullState((ShipSyncNode *)pbVar3,*(int *)pHVar6);
       uVar12 = uVar12 + 1;
       uVar11 = ghidra::lib::vector__size((ghidra::vector *)(*(int *)(*(int *)(pbVar3 + 0x18) + 0x254) + 0x118));
       pvVar8 = extraout_ECX_00;
     } while (uVar12 < uVar11);
   }
-  startSyncingCargoState((NetworkServer *)pvVar8,(ShipSyncNode *)pbVar3);
-  startSyncingWaypoints(this_01,(ShipSyncNode *)pbVar3);
+  ((NetworkServer *)pvVar8)->startSyncingCargoState((ShipSyncNode *)pbVar3);
+  (this_01)->startSyncingWaypoints((ShipSyncNode *)pbVar3);
   iVar10 = 0;
   iVar13 = 0x3c;
   pNVar9 = extraout_ECX_01;
@@ -1725,7 +1733,7 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
     else {
       pWVar7 = *(Weapon **)(iVar13 + iVar2);
     }
-    startSyncingWeapon(pNVar9,(ShipSyncNode *)pbVar3,iVar10,pWVar7);
+    (pNVar9)->startSyncingWeapon((ShipSyncNode *)pbVar3,iVar10,pWVar7);
     iVar13 = iVar13 + 4;
     iVar10 = iVar10 + 1;
     pNVar9 = extraout_ECX_02;
@@ -1737,9 +1745,10 @@ ShipSyncNode * NetworkServer::startSyncingShip(std::string * param_2)
 
 
 // Ghidra: void __thiscall NetworkServer::addOrRemoveComponent(NetworkServer *this,char *param_2)
-void NetworkServer::addOrRemoveComponent(char * param_2)
+void NetworkServer::addOrRemoveComponent(std::string hg_pdb_p0, ShipModule * hg_pdb_p1, int hg_pdb_p2)
 
 {
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
   ShipModule *pSVar2;
@@ -1767,9 +1776,9 @@ void NetworkServer::addOrRemoveComponent(char * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   uVar9 = 0;
-  iVar6 = *(int *)((char *)this + 0x3c);
+  iVar6 = (*(int *)&this->clientsBegin);
   pcVar8 = param_2;
-  if (*(int *)((char *)this + 0x40) - iVar6 >> 2 != 0) {
+  if ((*(int *)&this->clientsEnd) - iVar6 >> 2 != 0) {
     do {
       puVar1 = (undefined4 *)(iVar6 + uVar9 * 4);
       this_00 = (RakNetGUID *)*puVar1;
@@ -1787,8 +1796,8 @@ void NetworkServer::addOrRemoveComponent(char * param_2)
         pcVar8 = param_2;
       }
       uVar9 = uVar9 + 1;
-      iVar6 = *(int *)((char *)this + 0x3c);
-    } while (uVar9 < (uint)(*(int *)((char *)this + 0x40) - iVar6 >> 2));
+      iVar6 = (*(int *)&this->clientsBegin);
+    } while (uVar9 < (uint)((*(int *)&this->clientsEnd) - iVar6 >> 2));
   }
   if (0xf < in_stack_00000018) {
     pnVar7 = (nothrow_t *)(in_stack_00000018 + 1);
@@ -1809,9 +1818,11 @@ void NetworkServer::addOrRemoveComponent(char * param_2)
 
 
 // Ghidra: void __thiscall NetworkServer::removeWeapon(NetworkServer *this,int param_2,char *param_3)
-void NetworkServer::removeWeapon(int param_2, char * param_3)
+void NetworkServer::removeWeapon(std::string hg_pdb_p0, Weapon * hg_pdb_p1)
 
 {
+  int param_2 = (int)hg_pdb_p1;
+  char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
   char *pcVar2;
@@ -1834,9 +1845,9 @@ void NetworkServer::removeWeapon(int param_2, char * param_3)
   // [cookie] pcVar2 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar5 = *(int *)((char *)this + 0x48);
+  iVar5 = (*(int *)&this->shipSyncNodesBegin);
   local_14 = 0;
-  if (*(int *)((char *)this + 0x4c) - iVar5 >> 2 != 0) {
+  if ((*(int *)&this->shipSyncNodesEnd) - iVar5 >> 2 != 0) {
     do {
       iVar5 = *(int *)(local_14 * 4 + iVar5);
       pcVar3 = (char *)&param_3;
@@ -1863,7 +1874,7 @@ void NetworkServer::removeWeapon(int param_2, char * param_3)
                 debugPrint("NETWORK","Stopped sync\'ing weapon \'%s\' for ship %s",piVar4,pcVar3);
               }
               *(undefined4 *)
-               (*(int *)(*(int *)(*(int *)(local_14 * 4 + *(int *)((char *)this + 0x48)) + 0x40) + uVar8 * 4
+               (*(int *)(*(int *)(*(int *)(local_14 * 4 + (*(int *)&this->shipSyncNodesBegin)) + 0x40) + uVar8 * 4
                         ) + 4) = 0;
               break;
             }
@@ -1873,8 +1884,8 @@ void NetworkServer::removeWeapon(int param_2, char * param_3)
         }
       }
       local_14 = local_14 + 1;
-      iVar5 = *(int *)((char *)this + 0x48);
-    } while (local_14 < (uint)(*(int *)((char *)this + 0x4c) - iVar5 >> 2));
+      iVar5 = (*(int *)&this->shipSyncNodesBegin);
+    } while (local_14 < (uint)((*(int *)&this->shipSyncNodesEnd) - iVar5 >> 2));
   }
   if (0xf < in_stack_0000001c) {
     pnVar6 = (nothrow_t *)(in_stack_0000001c + 1);
@@ -1895,9 +1906,11 @@ void NetworkServer::removeWeapon(int param_2, char * param_3)
 
 
 // Ghidra: void __thiscall NetworkServer::stopSyncingModule(NetworkServer *this,int param_2,char *param_3)
-void NetworkServer::stopSyncingModule(int param_2, char * param_3)
+void NetworkServer::stopSyncingModule(std::string hg_pdb_p0, ShipModule * hg_pdb_p1)
 
 {
+  int param_2 = (int)hg_pdb_p1;
+  char * & param_3 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;
@@ -1921,10 +1934,10 @@ void NetworkServer::stopSyncingModule(int param_2, char * param_3)
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar9 = *(int *)((char *)this + 0x48);
+  iVar9 = (*(int *)&this->shipSyncNodesBegin);
   local_14 = 0;
   pcVar5 = param_3;
-  if (*(int *)((char *)this + 0x4c) - iVar9 >> 2 != 0) {
+  if ((*(int *)&this->shipSyncNodesEnd) - iVar9 >> 2 != 0) {
     do {
       iVar1 = *(int *)(iVar9 + local_14 * 4);
       pcVar7 = (char *)&param_3;
@@ -1946,18 +1959,18 @@ void NetworkServer::stopSyncingModule(int param_2, char * param_3)
                 puVar4 = (undefined4 *)*puVar4;
               }
               debugPrint("NETWORK","Stopped sync\'ing module \'%s\' for ship %s",puVar4,pcVar5);
-              iVar9 = *(int *)((char *)this + 0x48);
+              iVar9 = (*(int *)&this->shipSyncNodesBegin);
             }
             **(undefined4 **)(*(int *)(*(int *)(iVar9 + local_14 * 4) + 0x1c) + uVar8 * 4) = 0;
           }
           uVar8 = uVar8 + 1;
-          iVar9 = *(int *)((char *)this + 0x48);
+          iVar9 = (*(int *)&this->shipSyncNodesBegin);
           iVar1 = *(int *)(iVar9 + local_14 * 4);
           pcVar5 = param_3;
         } while (uVar8 < (uint)(*(int *)(iVar1 + 0x20) - *(int *)(iVar1 + 0x1c) >> 2));
       }
       local_14 = local_14 + 1;
-    } while (local_14 < (uint)(*(int *)((char *)this + 0x4c) - iVar9 >> 2));
+    } while (local_14 < (uint)((*(int *)&this->shipSyncNodesEnd) - iVar9 >> 2));
   }
   if (0xf < in_stack_0000001c) {
     pnVar6 = (nothrow_t *)(in_stack_0000001c + 1);
@@ -1983,16 +1996,16 @@ void NetworkServer::startSyncingCargoState(ShipSyncNode * param_1)
 {
   undefined4 *puVar1;
   
-  puVar1 = operator_new(0x10);
+  puVar1 = (undefined4 *)operator_new(0x10);
   *puVar1 = 0;
   puVar1[1] = 0;
   puVar1[2] = 0;
-  *(undefined4 **)(param_1 + 0x68) = puVar1;
-  puVar1[3] = *(undefined4 *)(param_1 + 0x18);
-  (*(CargoState **)(param_1 + 0x68))->setState();
+  *(undefined4 **)((char *)param_1 + 0x68) = puVar1;
+  puVar1[3] = *(undefined4 *)((char *)param_1 + 0x18);
+  (*(CargoState **)((char *)param_1 + 0x68))->setState();
   if (OISConfiguration::multiDebug != false) {
-    puVar1 = (undefined4 *)(*(int *)(param_1 + 0x18) + 8);
-    if (0xf < *(uint *)(*(int *)(param_1 + 0x18) + 0x1c)) {
+    puVar1 = (undefined4 *)(*(int *)((char *)param_1 + 0x18) + 8);
+    if (0xf < *(uint *)(*(int *)((char *)param_1 + 0x18) + 0x1c)) {
       puVar1 = (undefined4 *)*puVar1;
     }
     debugPrint("NETWORK","Starting syncing cargo for ship %s",puVar1);
@@ -2010,8 +2023,8 @@ void NetworkServer::startSyncingWaypoints(ShipSyncNode * param_1)
   int *piVar3;
   
   bVar2 = OISConfiguration::multiDebug;
-  iVar1 = *(int *)(param_1 + 0x18);
-  *(int *)(param_1 + 100) = iVar1;
+  iVar1 = *(int *)((char *)param_1 + 0x18);
+  *(int *)((char *)param_1 + 100) = iVar1;
   if (bVar2) {
     piVar3 = (int *)(iVar1 + 8);
     if (0xf < *(uint *)(iVar1 + 0x1c)) {
@@ -2038,7 +2051,7 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
   NetworkServer *local_8;
   
   local_8 = this;
-  pAVar3 = operator_new(0x70);
+  pAVar3 = (AnimationFrames *)operator_new(0x70);
   memset(pAVar3,0,0x70);
   pSVar2 = param_2;
   this_00 = (std::string *)(pAVar3 + 0xc);
@@ -2052,9 +2065,9 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
   *(undefined4 *)(pAVar3 + 0x68) = 0;
   *(undefined4 *)(pAVar3 + 0x6c) = 0;
   *(ShipModule **)pAVar3 = param_2;
-  *(undefined4 *)(pAVar3 + 4) = *(undefined4 *)(*(int *)(param_2 + 8) + 4);
-  *(undefined4 *)(pAVar3 + 8) = *(undefined4 *)(param_2 + 0x10);
-  iVar7 = *(int *)(param_2 + 8);
+  *(undefined4 *)(pAVar3 + 4) = *(undefined4 *)(*(int *)((char *)param_2 + 8) + 4);
+  *(undefined4 *)(pAVar3 + 8) = *(undefined4 *)((char *)param_2 + 0x10);
+  iVar7 = *(int *)((char *)param_2 + 8);
   pbVar4 = (std::string *)(iVar7 + 0x50);
   local_8 = (NetworkServer *)pAVar3;
   if (this_00 != pbVar4) {
@@ -2063,35 +2076,35 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
     }
     ghidra::str::assign(this_00,(char *)pbVar4,*(uint *)(iVar7 + 0x60));
   }
-  *(undefined4 *)(pAVar3 + 0x24) = *(undefined4 *)(pSVar2 + 0x5c);
-  pAVar3[0x28] = *(AnimationFrames *)(pSVar2 + 0x60);
-  pAVar3[0x29] = *(AnimationFrames *)(pSVar2 + 0x61);
-  pAVar3[0x2a] = *(AnimationFrames *)(pSVar2 + 0x62);
-  pAVar3[0x2b] = *(AnimationFrames *)(pSVar2 + 99);
-  *(undefined4 *)(pAVar3 + 0x30) = *(undefined4 *)(pSVar2 + 0x34);
-  *(undefined4 *)(pAVar3 + 0x2c) = *(undefined4 *)(pSVar2 + 100);
-  *(undefined4 *)(pAVar3 + 0x38) = *(undefined4 *)(pSVar2 + 0x68);
-  pAVar3[0x40] = *(AnimationFrames *)(pSVar2 + 0x1c);
-  pAVar3[0x41] = *(AnimationFrames *)(pSVar2 + 0x1d);
-  *(undefined4 *)(pAVar3 + 0x34) = *(undefined4 *)(pSVar2 + 0x38);
-  pAVar3[0x46] = *(AnimationFrames *)(pSVar2 + 0x14);
-  pAVar3[0x42] = *(AnimationFrames *)(pSVar2 + 0x1e);
-  pAVar3[0x43] = *(AnimationFrames *)(pSVar2 + 0x1f);
-  pAVar3[0x44] = *(AnimationFrames *)(pSVar2 + 0x20);
-  pAVar3[0x45] = *(AnimationFrames *)(pSVar2 + 0x21);
-  *(undefined4 *)(pAVar3 + 0x48) = *(undefined4 *)(pSVar2 + 0x24);
-  *(undefined4 *)(pAVar3 + 0x4c) = *(undefined4 *)(pSVar2 + 0x28);
-  pAVar3[0x50] = *(AnimationFrames *)(pSVar2 + 0x2c);
-  *(undefined4 *)(pAVar3 + 0x54) = *(undefined4 *)(pSVar2 + 0x30);
-  ppAVar1 = *(AnimationFrames ***)(param_1 + 0x20);
-  if (*(AnimationFrames ***)(param_1 + 0x24) == ppAVar1) {
+  *(undefined4 *)(pAVar3 + 0x24) = *(undefined4 *)((char *)pSVar2 + 0x5c);
+  pAVar3[0x28] = *(AnimationFrames *)((char *)pSVar2 + 0x60);
+  pAVar3[0x29] = *(AnimationFrames *)((char *)pSVar2 + 0x61);
+  pAVar3[0x2a] = *(AnimationFrames *)((char *)pSVar2 + 0x62);
+  pAVar3[0x2b] = *(AnimationFrames *)((char *)pSVar2 + 99);
+  *(undefined4 *)(pAVar3 + 0x30) = *(undefined4 *)((char *)pSVar2 + 0x34);
+  *(undefined4 *)(pAVar3 + 0x2c) = *(undefined4 *)((char *)pSVar2 + 100);
+  *(undefined4 *)(pAVar3 + 0x38) = *(undefined4 *)((char *)pSVar2 + 0x68);
+  pAVar3[0x40] = *(AnimationFrames *)((char *)pSVar2 + 0x1c);
+  pAVar3[0x41] = *(AnimationFrames *)((char *)pSVar2 + 0x1d);
+  *(undefined4 *)(pAVar3 + 0x34) = *(undefined4 *)((char *)pSVar2 + 0x38);
+  pAVar3[0x46] = *(AnimationFrames *)((char *)pSVar2 + 0x14);
+  pAVar3[0x42] = *(AnimationFrames *)((char *)pSVar2 + 0x1e);
+  pAVar3[0x43] = *(AnimationFrames *)((char *)pSVar2 + 0x1f);
+  pAVar3[0x44] = *(AnimationFrames *)((char *)pSVar2 + 0x20);
+  pAVar3[0x45] = *(AnimationFrames *)((char *)pSVar2 + 0x21);
+  *(undefined4 *)(pAVar3 + 0x48) = *(undefined4 *)((char *)pSVar2 + 0x24);
+  *(undefined4 *)(pAVar3 + 0x4c) = *(undefined4 *)((char *)pSVar2 + 0x28);
+  pAVar3[0x50] = *(AnimationFrames *)((char *)pSVar2 + 0x2c);
+  *(undefined4 *)(pAVar3 + 0x54) = *(undefined4 *)((char *)pSVar2 + 0x30);
+  ppAVar1 = *(AnimationFrames ***)((char *)param_1 + 0x20);
+  if (*(AnimationFrames ***)((char *)param_1 + 0x24) == ppAVar1) {
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(param_1 + 0x1c),ppAVar1,(AnimationFrames **)&local_8);
+              ((ghidra::vector *)((char *)param_1 + 0x1c),ppAVar1,(AnimationFrames **)&local_8);
     pAVar3 = (AnimationFrames *)local_8;
   }
   else {
     *ppAVar1 = pAVar3;
-    *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + 4;
+    *(int *)((char *)param_1 + 0x20) = *(int *)((char *)param_1 + 0x20) + 4;
   }
   if (OISConfiguration::multiDebug != false) {
     puVar5 = (undefined4 *)(*(int *)(*(int *)pAVar3 + 8) + 8);
@@ -2102,20 +2115,20 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
   }
   iVar7 = 0;
   do {
-    iVar6 = *(int *)(pSVar2 + 0xc);
+    iVar6 = *(int *)((char *)pSVar2 + 0xc);
     if (*(int *)(iVar6 + 4 + iVar7 * 4) != 0) {
-      param_2 = operator_new(0x18);
+      param_2 = (ShipModule *)operator_new(0x18);
       *(undefined4 *)param_2 = 0;
-      *(undefined4 *)(param_2 + 4) = 0;
-      *(undefined4 *)(param_2 + 8) = 0;
-      *(undefined4 *)(param_2 + 0xc) = 0;
-      *(undefined8 *)(param_2 + 0x10) = 0;
-      *(undefined4 *)param_2 = *(undefined4 *)(*(int *)(pSVar2 + 8) + 4);
-      *(int *)(param_2 + 8) = iVar7;
-      *(undefined4 *)(param_2 + 0xc) =
-           **(undefined4 **)(*(int *)(*(int *)(pSVar2 + 0xc) + 4 + iVar7 * 4) + 4);
-      *(int *)(param_2 + 0x10) = (int)**(float **)(*(int *)(pSVar2 + 0xc) + 4 + iVar7 * 4);
-      *(undefined4 *)(param_2 + 0x14) = *(undefined4 *)(*(int *)(pSVar2 + 0xc) + 4 + iVar7 * 4);
+      *(undefined4 *)((char *)param_2 + 4) = 0;
+      *(undefined4 *)((char *)param_2 + 8) = 0;
+      *(undefined4 *)((char *)param_2 + 0xc) = 0;
+      *(undefined8 *)((char *)param_2 + 0x10) = 0;
+      *(undefined4 *)param_2 = *(undefined4 *)(*(int *)((char *)pSVar2 + 8) + 4);
+      *(int *)((char *)param_2 + 8) = iVar7;
+      *(undefined4 *)((char *)param_2 + 0xc) =
+           **(undefined4 **)(*(int *)(*(int *)((char *)pSVar2 + 0xc) + 4 + iVar7 * 4) + 4);
+      *(int *)((char *)param_2 + 0x10) = (int)**(float **)(*(int *)((char *)pSVar2 + 0xc) + 4 + iVar7 * 4);
+      *(undefined4 *)((char *)param_2 + 0x14) = *(undefined4 *)(*(int *)((char *)pSVar2 + 0xc) + 4 + iVar7 * 4);
       ppAVar1 = *(AnimationFrames ***)(pAVar3 + 0x5c);
       if (*(AnimationFrames ***)(pAVar3 + 0x60) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate
@@ -2126,28 +2139,28 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
         *(int *)(pAVar3 + 0x5c) = *(int *)(pAVar3 + 0x5c) + 4;
       }
       if (OISConfiguration::multiDebug != false) {
-        iVar6 = *(int *)(*(int *)(*(int *)(pSVar2 + 0xc) + 4 + iVar7 * 4) + 4);
+        iVar6 = *(int *)(*(int *)(*(int *)((char *)pSVar2 + 0xc) + 4 + iVar7 * 4) + 4);
         puVar5 = (undefined4 *)(iVar6 + 0x38);
         if (0xf < *(uint *)(iVar6 + 0x4c)) {
           puVar5 = (undefined4 *)*puVar5;
         }
         debugPrint("NETWORK","Syncing slot %d of module with %s",iVar7,puVar5);
       }
-      iVar6 = *(int *)(pSVar2 + 0xc);
+      iVar6 = *(int *)((char *)pSVar2 + 0xc);
     }
     if (*(int *)(iVar6 + 0x54 + iVar7 * 4) != 0) {
-      param_2 = operator_new(0x18);
+      param_2 = (ShipModule *)operator_new(0x18);
       *(undefined4 *)param_2 = 0;
-      *(undefined4 *)(param_2 + 4) = 0;
-      *(undefined4 *)(param_2 + 8) = 0;
-      *(undefined4 *)(param_2 + 0xc) = 0;
-      *(undefined8 *)(param_2 + 0x10) = 0;
-      *(undefined4 *)param_2 = *(undefined4 *)(*(int *)(pSVar2 + 8) + 4);
-      *(int *)(param_2 + 8) = iVar7;
-      *(undefined4 *)(param_2 + 0xc) =
-           **(undefined4 **)(*(int *)(*(int *)(pSVar2 + 0xc) + 0x54 + iVar7 * 4) + 4);
-      *(int *)(param_2 + 0x10) = (int)**(float **)(*(int *)(pSVar2 + 0xc) + 0x54 + iVar7 * 4);
-      *(undefined4 *)(param_2 + 0x14) = *(undefined4 *)(*(int *)(pSVar2 + 0xc) + 0x54 + iVar7 * 4);
+      *(undefined4 *)((char *)param_2 + 4) = 0;
+      *(undefined4 *)((char *)param_2 + 8) = 0;
+      *(undefined4 *)((char *)param_2 + 0xc) = 0;
+      *(undefined8 *)((char *)param_2 + 0x10) = 0;
+      *(undefined4 *)param_2 = *(undefined4 *)(*(int *)((char *)pSVar2 + 8) + 4);
+      *(int *)((char *)param_2 + 8) = iVar7;
+      *(undefined4 *)((char *)param_2 + 0xc) =
+           **(undefined4 **)(*(int *)(*(int *)((char *)pSVar2 + 0xc) + 0x54 + iVar7 * 4) + 4);
+      *(int *)((char *)param_2 + 0x10) = (int)**(float **)(*(int *)((char *)pSVar2 + 0xc) + 0x54 + iVar7 * 4);
+      *(undefined4 *)((char *)param_2 + 0x14) = *(undefined4 *)(*(int *)((char *)pSVar2 + 0xc) + 0x54 + iVar7 * 4);
       ppAVar1 = *(AnimationFrames ***)(pAVar3 + 0x68);
       if (*(AnimationFrames ***)(pAVar3 + 0x6c) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate
@@ -2158,7 +2171,7 @@ void NetworkServer::startSyncingModuleState(ShipSyncNode * param_1, ShipModule *
         *(int *)(pAVar3 + 0x68) = *(int *)(pAVar3 + 0x68) + 4;
       }
       if (OISConfiguration::multiDebug != false) {
-        iVar6 = *(int *)(*(int *)(*(int *)(pSVar2 + 0xc) + 0x54 + iVar7 * 4) + 4);
+        iVar6 = *(int *)(*(int *)(*(int *)((char *)pSVar2 + 0xc) + 0x54 + iVar7 * 4) + 4);
         puVar5 = (undefined4 *)(iVar6 + 0x38);
         if (0xf < *(uint *)(iVar6 + 0x4c)) {
           puVar5 = (undefined4 *)*puVar5;
@@ -2181,22 +2194,22 @@ void NetworkServer::startSyncingHullState(ShipSyncNode * param_1, int param_2)
   int *piVar3;
   AnimationFrames *local_c [2];
   
-  pAVar2 = operator_new(0xc);
+  pAVar2 = (AnimationFrames *)operator_new(0xc);
   *(undefined8 *)pAVar2 = 0;
   *(undefined4 *)(pAVar2 + 8) = 0;
-  *(undefined4 *)(pAVar2 + 8) = *(undefined4 *)(param_1 + 0x18);
+  *(undefined4 *)(pAVar2 + 8) = *(undefined4 *)((char *)param_1 + 0x18);
   *(int *)pAVar2 = param_2;
   local_c[0] = pAVar2;
-  piVar3 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(*(int *)(param_1 + 0x18) + 0x14c),&param_2);
+  piVar3 = ghidra::lib::map__operator_x5b_x5d((ghidra::lib::map_t *)(*(int *)((char *)param_1 + 0x18) + 0x14c),&param_2);
   *(int *)(pAVar2 + 4) = *piVar3;
-  ppAVar1 = *(AnimationFrames ***)(param_1 + 0x50);
-  if (*(AnimationFrames ***)(param_1 + 0x54) == ppAVar1) {
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(param_1 + 0x4c),ppAVar1,local_c);
+  ppAVar1 = *(AnimationFrames ***)((char *)param_1 + 0x50);
+  if (*(AnimationFrames ***)((char *)param_1 + 0x54) == ppAVar1) {
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)param_1 + 0x4c),ppAVar1,local_c);
     pAVar2 = local_c[0];
   }
   else {
     *ppAVar1 = pAVar2;
-    *(int *)(param_1 + 0x50) = *(int *)(param_1 + 0x50) + 4;
+    *(int *)((char *)param_1 + 0x50) = *(int *)((char *)param_1 + 0x50) + 4;
   }
   if (OISConfiguration::multiDebug != false) {
     debugPrint("NETWORK","Syncing hull state \'%d\', starting at \'%d\'",param_2,
@@ -2241,7 +2254,7 @@ void NetworkServer::startSyncingServerInfoState()
   undefined4 local_2c;
   uint local_28;
   uint local_24;
-  // [seh] undefined1 *puStack_20;
+  undefined1 *puStack_20;  // restored: was [seh]
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
   undefined4 local_14;
@@ -2254,28 +2267,28 @@ void NetworkServer::startSyncingServerInfoState()
   // [seh] ExceptionList = &local_1c;
   local_58 = 0;
   local_24 = uVar7;
-  puVar6 = &stack0xfffffffc;
-  if ((std::string *)((char *)this + 0x54) != (std::string *)this) {
+  puVar6 = (undefined1 *)&stack0xfffffffc;
+  if (&this->serverInfoName != (std::string *)this) {
     pNVar8 = this;
-    if (0xf < *(uint *)((char *)this + 0x14)) {
-      pNVar8 = *(NetworkServer **)this;
+    if (0xf < (*(uint *)((char *)&this->serverName + 0x14))) {
+      pNVar8 = (*(NetworkServer **)&this->serverName);
     }
     ghidra::str::assign
-              ((std::string *)((char *)this + 0x54),(char *)pNVar8,*(uint *)((char *)this + 0x10));
+              (&this->serverInfoName,(char *)pNVar8,(*(uint *)((char *)&this->serverName + 0x10)));
     puVar6 = puStack_20;
   }
   // [seh] puStack_20 = puVar6;
   pGVar11 = g_gameData;
-  *(int *)((char *)this + 0x6c) = *(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2;
-  *(undefined4 *)((char *)this + 0x70) = *(undefined4 *)((char *)this + 0x28);
-  piVar13 = (int *)(*(int *)(pGVar11 + 0xcc) + 0x78);
+  this->serverInfoClientCount = (*(int *)&this->clientsEnd) - (*(int *)&this->clientsBegin) >> 2;
+  this->serverInfoField_0x1c = this->field_0x28;
+  piVar13 = (int *)(*(int *)((char *)pGVar11 + 0xcc) + 0x78);
   local_60 = (AnimationFrames *)0x0;
   uVar16 = 0;
-  if (*(int *)(*(int *)(pGVar11 + 0xcc) + 0x7c) - *piVar13 >> 2 != 0) {
+  if (*(int *)(*(int *)((char *)pGVar11 + 0xcc) + 0x7c) - *piVar13 >> 2 != 0) {
     do {
       pAVar5 = local_60;
       if (*(int *)(*(int *)(*piVar13 + (int)local_60 * 4) + 0xe8) == 0) {
-        local_64 = operator_new(0x68);
+        local_64 = (std::string *)operator_new(0x68);
         memset(local_64,0,0x68);
         pGVar11 = g_gameData;
         local_5c = local_64 + 0x18;
@@ -2290,7 +2303,7 @@ void NetworkServer::startSyncingServerInfoState()
         *(undefined4 *)(local_64 + 0x58) = 0;
         *(undefined4 *)(local_64 + 0x5c) = 0xf;
         local_64[0x48] = (std::string)0x0;
-        iVar14 = *(int *)(*(int *)(*(int *)(pGVar11 + 0xcc) + 0x78) + (int)pAVar5 * 4);
+        iVar14 = *(int *)(*(int *)(*(int *)((char *)pGVar11 + 0xcc) + 0x78) + (int)pAVar5 * 4);
         pbVar9 = (std::string *)(iVar14 + 4);
         if (local_64 != pbVar9) {
           if (0xf < *(uint *)(iVar14 + 0x18)) {
@@ -2299,7 +2312,7 @@ void NetworkServer::startSyncingServerInfoState()
           ghidra::str::assign(local_64,(char *)pbVar9,*(uint *)(iVar14 + 0x14));
           pGVar11 = g_gameData;
         }
-        iVar14 = *(int *)(*(int *)(*(int *)(pGVar11 + 0xcc) + 0x78) + (int)pAVar5 * 4);
+        iVar14 = *(int *)(*(int *)(*(int *)((char *)pGVar11 + 0xcc) + 0x78) + (int)pAVar5 * 4);
         pbVar9 = (std::string *)(iVar14 + 0x1c);
         if (local_5c != pbVar9) {
           if (0xf < *(uint *)(iVar14 + 0x30)) {
@@ -2310,35 +2323,35 @@ void NetworkServer::startSyncingServerInfoState()
         }
         *(undefined4 *)(local_64 + 100) =
              *(undefined4 *)
-              (*(int *)(*(int *)(*(int *)(pGVar11 + 0xcc) + 0x78) + (int)pAVar5 * 4) + 0xd4);
-        ppAVar1 = *(AnimationFrames ***)((char *)this + 0x7c);
-        if (*(AnimationFrames ***)((char *)this + 0x80) == ppAVar1) {
+              (*(int *)(*(int *)(*(int *)((char *)pGVar11 + 0xcc) + 0x78) + (int)pAVar5 * 4) + 0xd4);
+        ppAVar1 = (*(AnimationFrames ***)&this->serverInfoVec1End);
+        if ((*(AnimationFrames ***)&this->serverInfoVec1Cap) == ppAVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)((char *)this + 0x78),ppAVar1,(AnimationFrames **)&local_68);
+                    ((ghidra::vector *)&this->serverInfoVec1Begin,ppAVar1,(AnimationFrames **)&local_68);
           pGVar11 = g_gameData;
         }
         else {
           *ppAVar1 = (AnimationFrames *)local_64;
-          *(int *)((char *)this + 0x7c) = *(int *)((char *)this + 0x7c) + 4;
+          (*(int *)&this->serverInfoVec1End) = (*(int *)&this->serverInfoVec1End) + 4;
         }
       }
       local_60 = local_60 + 1;
-      piVar13 = (int *)(*(int *)(pGVar11 + 0xcc) + 0x78);
+      piVar13 = (int *)(*(int *)((char *)pGVar11 + 0xcc) + 0x78);
       uVar16 = local_58;
     } while (local_60 <
-             (AnimationFrames *)(*(int *)(*(int *)(pGVar11 + 0xcc) + 0x7c) - *piVar13 >> 2));
+             (AnimationFrames *)(*(int *)(*(int *)((char *)pGVar11 + 0xcc) + 0x7c) - *piVar13 >> 2));
   }
   local_5c = (std::string *)0x0;
-  if (*(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2 != 0) {
+  if ((*(int *)&this->clientsEnd) - (*(int *)&this->clientsBegin) >> 2 != 0) {
     do {
-      local_60 = operator_new(0x34);
+      local_60 = (AnimationFrames *)operator_new(0x34);
       memset(local_60,0,0x34);
       local_68 = (std::string *)local_60;
       *(undefined4 *)(local_60 + 0x14) = 0xf;
       *(undefined4 *)(local_60 + 0x28) = 0;
       *(undefined4 *)(local_60 + 0x2c) = 0xf;
       *(std::string *)(local_60 + 0x18) = (std::string)0x0;
-      iVar14 = *(int *)((char *)this + 0x3c);
+      iVar14 = (*(int *)&this->clientsBegin);
       iVar2 = *(int *)(iVar14 + (int)local_5c * 4);
       pbVar9 = (std::string *)(iVar2 + 0x28);
       if (local_60 != (AnimationFrames *)pbVar9) {
@@ -2347,12 +2360,12 @@ void NetworkServer::startSyncingServerInfoState()
         }
         ghidra::str::assign
                   ((std::string *)local_60,(char *)pbVar9,*(uint *)(iVar2 + 0x38));
-        iVar14 = *(int *)((char *)this + 0x3c);
+        iVar14 = (*(int *)&this->clientsBegin);
       }
       local_60[0x30] = *(AnimationFrames *)(*(int *)(iVar14 + (int)local_5c * 4) + 0x42);
       local_60[0x31] =
-           *(AnimationFrames *)(*(int *)(*(int *)((char *)this + 0x3c) + (int)local_5c * 4) + 0x41);
-      iVar14 = *(int *)(*(int *)(*(int *)((char *)this + 0x3c) + (int)local_5c * 4) + 100);
+           *(AnimationFrames *)(*(int *)((*(int *)&this->clientsBegin) + (int)local_5c * 4) + 0x41);
+      iVar14 = *(int *)(*(int *)((*(int *)&this->clientsBegin) + (int)local_5c * 4) + 100);
       if (iVar14 == 0) {
         local_2c = 0;
         local_28 = 0xf;
@@ -2416,18 +2429,18 @@ LAB_00426523:
         local_40 = 0xf;
         local_54[0] = (void *)((uint)local_54[0] & 0xffffff00);
       }
-      ppAVar1 = *(AnimationFrames ***)((char *)this + 0x88);
-      if (*(AnimationFrames ***)((char *)this + 0x8c) == ppAVar1) {
+      ppAVar1 = (*(AnimationFrames ***)&this->serverInfoVec2End);
+      if ((*(AnimationFrames ***)&this->serverInfoVec2Cap) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)((char *)this + 0x84),ppAVar1,(AnimationFrames **)&local_68);
+                  ((ghidra::vector *)&this->serverInfoVec2Begin,ppAVar1,(AnimationFrames **)&local_68);
       }
       else {
         *ppAVar1 = local_60;
-        *(int *)((char *)this + 0x88) = *(int *)((char *)this + 0x88) + 4;
+        (*(int *)&this->serverInfoVec2End) = (*(int *)&this->serverInfoVec2End) + 4;
       }
       local_5c = (std::string *)((int)local_5c + 1);
       uVar16 = local_58;
-    } while (local_5c < (uint)(*(int *)((char *)this + 0x40) - *(int *)((char *)this + 0x3c) >> 2));
+    } while ((uint)local_5c < (uint)((*(int *)&this->clientsEnd) - (*(int *)&this->clientsBegin) >> 2));
   }
   if (OISConfiguration::multiDebug != false) {
     debugPrint("NETWORK","Syncing server state",uVar7);
@@ -2454,7 +2467,7 @@ void NetworkServer::startSyncingWeapon(ShipSyncNode * param_1, int param_2, Weap
   NetworkServer *local_8;
   
   local_8 = this;
-  pAVar2 = operator_new(0x7c);
+  pAVar2 = (AnimationFrames *)operator_new(0x7c);
   local_8 = (NetworkServer *)pAVar2;
   memset(pAVar2,0,0x7c);
   pbVar4 = (std::string *)(pAVar2 + 0xc);
@@ -2473,7 +2486,7 @@ void NetworkServer::startSyncingWeapon(ShipSyncNode * param_1, int param_2, Weap
   *this_01 = (AnimationFrames)0x0;
   *(Weapon **)(pAVar2 + 4) = param_3;
   *(int *)(pAVar2 + 8) = param_2;
-  *(undefined4 *)pAVar2 = *(undefined4 *)(param_1 + 0x18);
+  *(undefined4 *)pAVar2 = *(undefined4 *)((char *)param_1 + 0x18);
   if (param_3 == (Weapon *)0x0) {
     pcVar6 = "";
     uVar7 = 0;
@@ -2481,7 +2494,7 @@ void NetworkServer::startSyncingWeapon(ShipSyncNode * param_1, int param_2, Weap
     local_8 = (NetworkServer *)pAVar2;
   }
   else {
-    iVar5 = *(int *)(param_3 + 0x254);
+    iVar5 = *(int *)((char *)param_3 + 0x254);
     pbVar3 = (std::string *)(iVar5 + 0x60);
     local_8 = (NetworkServer *)pAVar2;
     if (pbVar4 != pbVar3) {
@@ -2521,14 +2534,14 @@ void NetworkServer::startSyncingWeapon(ShipSyncNode * param_1, int param_2, Weap
   }
   ghidra::str::assign((std::string *)this_01,pcVar6,uVar7);
 LAB_004266eb:
-  ppAVar1 = *(AnimationFrames ***)(param_1 + 0x44);
-  if (*(AnimationFrames ***)(param_1 + 0x48) != ppAVar1) {
+  ppAVar1 = *(AnimationFrames ***)((char *)param_1 + 0x44);
+  if (*(AnimationFrames ***)((char *)param_1 + 0x48) != ppAVar1) {
     *ppAVar1 = pAVar2;
-    *(int *)(param_1 + 0x44) = *(int *)(param_1 + 0x44) + 4;
+    *(int *)((char *)param_1 + 0x44) = *(int *)((char *)param_1 + 0x44) + 4;
     return;
   }
   ghidra::lib::vector___Emplace_reallocate
-            ((ghidra::vector *)(param_1 + 0x40),ppAVar1,(AnimationFrames **)&local_8);
+            ((ghidra::vector *)((char *)param_1 + 0x40),ppAVar1,(AnimationFrames **)&local_8);
   return;
 }
 
@@ -2562,7 +2575,7 @@ void NetworkServer::startSyncingSensorDataState(ShipSyncNode * param_1, SensorDa
   AnimationFrames *local_8;
   
   pSVar4 = param_2;
-  local_8 = operator_new(0x148);
+  local_8 = (AnimationFrames *)operator_new(0x148);
   memset(local_8,0,0x148);
   pAVar3 = local_8;
   *(undefined4 *)(local_8 + 0x5c) = 0;
@@ -2608,90 +2621,90 @@ void NetworkServer::startSyncingSensorDataState(ShipSyncNode * param_1, SensorDa
   local_24 = local_8 + 0x10c;
   *(undefined4 *)(local_8 + 4) = *(undefined4 *)param_2;
   *(SensorData **)local_8 = param_2;
-  *(undefined4 *)(local_8 + 8) = *(undefined4 *)(param_2 + 0x124);
-  *(undefined4 *)(local_8 + 0x140) = *(undefined4 *)(param_2 + 300);
-  *(undefined8 *)(local_8 + 0x10) = *(undefined8 *)(param_2 + 0x10);
-  *(undefined8 *)(local_8 + 0x18) = *(undefined8 *)(param_2 + 0x18);
-  *(undefined4 *)(local_8 + 0x38) = *(undefined4 *)(param_2 + 0x30);
-  *(undefined4 *)(local_8 + 0x3c) = *(undefined4 *)(param_2 + 0x34);
-  *(undefined4 *)(local_8 + 0x40) = *(undefined4 *)(param_2 + 0x38);
+  *(undefined4 *)(local_8 + 8) = *(undefined4 *)((char *)param_2 + 0x124);
+  *(undefined4 *)(local_8 + 0x140) = *(undefined4 *)((char *)param_2 + 300);
+  *(undefined8 *)(local_8 + 0x10) = *(undefined8 *)((char *)param_2 + 0x10);
+  *(undefined8 *)(local_8 + 0x18) = *(undefined8 *)((char *)param_2 + 0x18);
+  *(undefined4 *)(local_8 + 0x38) = *(undefined4 *)((char *)param_2 + 0x30);
+  *(undefined4 *)(local_8 + 0x3c) = *(undefined4 *)((char *)param_2 + 0x34);
+  *(undefined4 *)(local_8 + 0x40) = *(undefined4 *)((char *)param_2 + 0x38);
   local_2c = local_8;
-  *(undefined4 *)(local_8 + 0x44) = *(undefined4 *)(param_2 + 0x3c);
-  *(undefined4 *)(local_8 + 0x48) = *(undefined4 *)(param_2 + 0x40);
-  pbVar8 = (std::string *)(param_2 + 0x48);
-  *(undefined8 *)(local_8 + 0x30) = *(undefined8 *)(param_2 + 0x20);
-  *(undefined8 *)(local_8 + 0x28) = *(undefined8 *)(param_2 + 0x28);
+  *(undefined4 *)(local_8 + 0x44) = *(undefined4 *)((char *)param_2 + 0x3c);
+  *(undefined4 *)(local_8 + 0x48) = *(undefined4 *)((char *)param_2 + 0x40);
+  pbVar8 = (std::string *)((char *)param_2 + 0x48);
+  *(undefined8 *)(local_8 + 0x30) = *(undefined8 *)((char *)param_2 + 0x20);
+  *(undefined8 *)(local_8 + 0x28) = *(undefined8 *)((char *)param_2 + 0x28);
   local_28 = pAVar10;
   if (local_c != pbVar8) {
-    if (0xf < *(uint *)(param_2 + 0x5c)) {
+    if (0xf < *(uint *)((char *)param_2 + 0x5c)) {
       pbVar8 = *(std::string **)pbVar8;
     }
-    ghidra::str::assign(local_c,(char *)pbVar8,*(uint *)(param_2 + 0x58));
+    ghidra::str::assign(local_c,(char *)pbVar8,*(uint *)((char *)param_2 + 0x58));
   }
-  pSVar9 = param_2 + 0x60;
+  pSVar9 = (SensorData *)((char *)param_2 + 0x60);
   if (local_10 != (AnimationFrames *)pSVar9) {
-    if (0xf < *(uint *)(param_2 + 0x74)) {
+    if (0xf < *(uint *)((char *)param_2 + 0x74)) {
       pSVar9 = *(SensorData **)pSVar9;
     }
-    ghidra::str::assign((std::string *)local_10,(char *)pSVar9,*(uint *)(param_2 + 0x70))
+    ghidra::str::assign((std::string *)local_10,(char *)pSVar9,*(uint *)((char *)param_2 + 0x70))
     ;
   }
-  pSVar9 = param_2 + 0x78;
+  pSVar9 = (SensorData *)((char *)param_2 + 0x78);
   if (local_14 != (AnimationFrames *)pSVar9) {
-    if (0xf < *(uint *)(param_2 + 0x8c)) {
+    if (0xf < *(uint *)((char *)param_2 + 0x8c)) {
       pSVar9 = *(SensorData **)pSVar9;
     }
-    ghidra::str::assign((std::string *)local_14,(char *)pSVar9,*(uint *)(param_2 + 0x88))
+    ghidra::str::assign((std::string *)local_14,(char *)pSVar9,*(uint *)((char *)param_2 + 0x88))
     ;
   }
-  pSVar9 = param_2 + 0x90;
+  pSVar9 = (SensorData *)((char *)param_2 + 0x90);
   if (local_18 != (AnimationFrames *)pSVar9) {
-    if (0xf < *(uint *)(param_2 + 0xa4)) {
+    if (0xf < *(uint *)((char *)param_2 + 0xa4)) {
       pSVar9 = *(SensorData **)pSVar9;
     }
-    ghidra::str::assign((std::string *)local_18,(char *)pSVar9,*(uint *)(param_2 + 0xa0))
+    ghidra::str::assign((std::string *)local_18,(char *)pSVar9,*(uint *)((char *)param_2 + 0xa0))
     ;
   }
-  pSVar9 = param_2 + 0xa8;
+  pSVar9 = (SensorData *)((char *)param_2 + 0xa8);
   if (local_1c != (AnimationFrames *)pSVar9) {
-    if (0xf < *(uint *)(param_2 + 0xbc)) {
+    if (0xf < *(uint *)((char *)param_2 + 0xbc)) {
       pSVar9 = *(SensorData **)pSVar9;
     }
-    ghidra::str::assign((std::string *)local_1c,(char *)pSVar9,*(uint *)(param_2 + 0xb8))
+    ghidra::str::assign((std::string *)local_1c,(char *)pSVar9,*(uint *)((char *)param_2 + 0xb8))
     ;
   }
-  pSVar9 = param_2 + 0xc0;
+  pSVar9 = (SensorData *)((char *)param_2 + 0xc0);
   if (local_20 != (AnimationFrames *)pSVar9) {
-    if (0xf < *(uint *)(param_2 + 0xd4)) {
+    if (0xf < *(uint *)((char *)param_2 + 0xd4)) {
       pSVar9 = *(SensorData **)pSVar9;
     }
-    ghidra::str::assign((std::string *)local_20,(char *)pSVar9,*(uint *)(param_2 + 0xd0))
+    ghidra::str::assign((std::string *)local_20,(char *)pSVar9,*(uint *)((char *)param_2 + 0xd0))
     ;
   }
   this_01 = local_24;
-  *(undefined4 *)(local_8 + 0xdc) = *(undefined4 *)(param_2 + 0xe0);
-  *(undefined4 *)(local_8 + 0xec) = *(undefined4 *)(param_2 + 0x104);
-  *(undefined4 *)(local_8 + 0xf0) = *(undefined4 *)(param_2 + 0x108);
-  local_8[0xf4] = *(AnimationFrames *)(param_2 + 0x10c);
-  local_8[0xf5] = *(AnimationFrames *)(param_2 + 0x10f);
-  local_8[0xf6] = *(AnimationFrames *)(param_2 + 0x10e);
-  local_8[0xf7] = *(AnimationFrames *)(param_2 + 0x10d);
-  local_8[0xf9] = *(AnimationFrames *)(param_2 + 0x111);
-  local_8[0xf8] = *(AnimationFrames *)(param_2 + 0x110);
-  local_8[0xfa] = *(AnimationFrames *)(param_2 + 0x112);
-  *(undefined4 *)(local_8 + 0xfc) = *(undefined4 *)(param_2 + 0x11c);
-  *(undefined4 *)(local_8 + 0x13c) = *(undefined4 *)(param_2 + 0x128);
-  *(undefined4 *)(local_8 + 0x140) = *(undefined4 *)(param_2 + 300);
-  *(undefined4 *)(local_8 + 0x104) = *(undefined4 *)(param_2 + 0xdc);
-  *(undefined4 *)(local_8 + 0xe4) = *(undefined4 *)(param_2 + 0xe8);
-  *(undefined4 *)(local_8 + 0xe0) = *(undefined4 *)(param_2 + 0xe4);
-  *(undefined4 *)(local_8 + 0xe8) = *(undefined4 *)(param_2 + 0x114);
-  local_8[0xfb] = *(AnimationFrames *)(param_2 + 0x45);
-  local_8[0x108] = *(AnimationFrames *)(param_2 + 0x120);
-  local_8[0x109] = *(AnimationFrames *)(param_2 + 0x121);
-  local_8[0x10a] = *(AnimationFrames *)(param_2 + 0x122);
-  pSVar9 = param_2 + 0xf0;
-  iVar7 = *(int *)(param_2 + 0xec);
+  *(undefined4 *)(local_8 + 0xdc) = *(undefined4 *)((char *)param_2 + 0xe0);
+  *(undefined4 *)(local_8 + 0xec) = *(undefined4 *)((char *)param_2 + 0x104);
+  *(undefined4 *)(local_8 + 0xf0) = *(undefined4 *)((char *)param_2 + 0x108);
+  local_8[0xf4] = *(AnimationFrames *)((char *)param_2 + 0x10c);
+  local_8[0xf5] = *(AnimationFrames *)((char *)param_2 + 0x10f);
+  local_8[0xf6] = *(AnimationFrames *)((char *)param_2 + 0x10e);
+  local_8[0xf7] = *(AnimationFrames *)((char *)param_2 + 0x10d);
+  local_8[0xf9] = *(AnimationFrames *)((char *)param_2 + 0x111);
+  local_8[0xf8] = *(AnimationFrames *)((char *)param_2 + 0x110);
+  local_8[0xfa] = *(AnimationFrames *)((char *)param_2 + 0x112);
+  *(undefined4 *)(local_8 + 0xfc) = *(undefined4 *)((char *)param_2 + 0x11c);
+  *(undefined4 *)(local_8 + 0x13c) = *(undefined4 *)((char *)param_2 + 0x128);
+  *(undefined4 *)(local_8 + 0x140) = *(undefined4 *)((char *)param_2 + 300);
+  *(undefined4 *)(local_8 + 0x104) = *(undefined4 *)((char *)param_2 + 0xdc);
+  *(undefined4 *)(local_8 + 0xe4) = *(undefined4 *)((char *)param_2 + 0xe8);
+  *(undefined4 *)(local_8 + 0xe0) = *(undefined4 *)((char *)param_2 + 0xe4);
+  *(undefined4 *)(local_8 + 0xe8) = *(undefined4 *)((char *)param_2 + 0x114);
+  local_8[0xfb] = *(AnimationFrames *)((char *)param_2 + 0x45);
+  local_8[0x108] = *(AnimationFrames *)((char *)param_2 + 0x120);
+  local_8[0x109] = *(AnimationFrames *)((char *)param_2 + 0x121);
+  local_8[0x10a] = *(AnimationFrames *)((char *)param_2 + 0x122);
+  pSVar9 = (SensorData *)((char *)param_2 + 0xf0);
+  iVar7 = *(int *)((char *)param_2 + 0xec);
   param_2 = (SensorData *)0x0;
   if (*(int *)pSVar9 - iVar7 >> 3 != 0) {
     do {
@@ -2709,20 +2722,20 @@ void NetworkServer::startSyncingSensorDataState(ShipSyncNode * param_1, SensorDa
       ppMVar2 = *(MetaGameAction ***)(pAVar3 + 0x11c);
       if (*(MetaGameAction ***)(pAVar3 + 0x120) == ppMVar2) {
         ghidra::lib::vector___Emplace_reallocate
-                  (this_00,ppMVar2,(MetaGameAction **)(local_24 + *(int *)(pSVar4 + 0xec)));
+                  (this_00,ppMVar2,(MetaGameAction **)(local_24 + *(int *)((char *)pSVar4 + 0xec)));
       }
       else {
-        *ppMVar2 = *(MetaGameAction **)(local_24 + *(int *)(pSVar4 + 0xec));
+        *ppMVar2 = *(MetaGameAction **)(local_24 + *(int *)((char *)pSVar4 + 0xec));
         *(int *)(pAVar3 + 0x11c) = *(int *)(pAVar3 + 0x11c) + 4;
       }
-      iVar7 = *(int *)(pSVar4 + 0xec);
-      param_2 = param_2 + 1;
+      iVar7 = *(int *)((char *)pSVar4 + 0xec);
+      param_2 = (SensorData *)((char *)param_2 + 1);
       pAVar10 = local_28;
-    } while (param_2 < (SensorData *)(*(int *)(pSVar4 + 0xf0) - iVar7 >> 3));
+    } while (param_2 < (SensorData *)(*(int *)((char *)pSVar4 + 0xf0) - iVar7 >> 3));
   }
   uVar11 = 0;
-  iVar7 = *(int *)(pSVar4 + 0xf8);
-  if (*(int *)(pSVar4 + 0xfc) - iVar7 >> 3 != 0) {
+  iVar7 = *(int *)((char *)pSVar4 + 0xf8);
+  if (*(int *)((char *)pSVar4 + 0xfc) - iVar7 >> 3 != 0) {
     do {
       ppAVar5 = (AnimationFrames **)(uVar11 * 8 + iVar7 + 4);
       ppAVar1 = *(AnimationFrames ***)(local_8 + 0x128);
@@ -2734,7 +2747,7 @@ void NetworkServer::startSyncingSensorDataState(ShipSyncNode * param_1, SensorDa
         *(int *)(local_8 + 0x128) = *(int *)(local_8 + 0x128) + 4;
         *ppAVar1 = pAVar3;
       }
-      ppMVar6 = (MetaGameAction **)(*(int *)(pSVar4 + 0xf8) + uVar11 * 8);
+      ppMVar6 = (MetaGameAction **)(*(int *)((char *)pSVar4 + 0xf8) + uVar11 * 8);
       ppMVar2 = *(MetaGameAction ***)(pAVar10 + 4);
       if (*(MetaGameAction ***)(pAVar10 + 8) == ppMVar2) {
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)pAVar10,ppMVar2,ppMVar6);
@@ -2744,16 +2757,16 @@ void NetworkServer::startSyncingSensorDataState(ShipSyncNode * param_1, SensorDa
         *(int *)(pAVar10 + 4) = *(int *)(pAVar10 + 4) + 4;
       }
       uVar11 = uVar11 + 1;
-      iVar7 = *(int *)(pSVar4 + 0xf8);
-    } while (uVar11 < (uint)(*(int *)(pSVar4 + 0xfc) - iVar7 >> 3));
+      iVar7 = *(int *)((char *)pSVar4 + 0xf8);
+    } while (uVar11 < (uint)(*(int *)((char *)pSVar4 + 0xfc) - iVar7 >> 3));
   }
-  ppAVar1 = *(AnimationFrames ***)(param_1 + 0x38);
-  if (*(AnimationFrames ***)(param_1 + 0x3c) == ppAVar1) {
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(param_1 + 0x34),ppAVar1,&local_2c);
+  ppAVar1 = *(AnimationFrames ***)((char *)param_1 + 0x38);
+  if (*(AnimationFrames ***)((char *)param_1 + 0x3c) == ppAVar1) {
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)param_1 + 0x34),ppAVar1,&local_2c);
   }
   else {
     *ppAVar1 = local_8;
-    *(int *)(param_1 + 0x38) = *(int *)(param_1 + 0x38) + 4;
+    *(int *)((char *)param_1 + 0x38) = *(int *)((char *)param_1 + 0x38) + 4;
   }
   if (OISConfiguration::multiDebug != false) {
     debugPrint("NETWORK","Syncing sensor data: %d",*(undefined4 *)pSVar4);
@@ -2772,7 +2785,7 @@ void NetworkServer::runLogic(float param_1)
   char stack0xffffff74[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff64[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff4c[1] = {0};  // [pseudo] address of an unnamed stack slot
-  undefined4 uVar1;
+  ghidra_u4 uVar1;
   RakNetGUID RVar2;
   RakNetGUID RVar3;
   RakNetGUID RVar4;
@@ -2780,7 +2793,7 @@ void NetworkServer::runLogic(float param_1)
   RakNetGUID RVar6;
   RakNetGUID RVar7;
   RakNetGUID RVar8;
-  undefined4 uVar9;
+  ghidra_u4 uVar9;
   GameLogic *pGVar10;
   GameData *pGVar11;
   uint uVar12;
@@ -2813,8 +2826,8 @@ void NetworkServer::runLogic(float param_1)
   float fVar26;
   float in_XMM1_Da;
   std::string abStack_b0 [4];
-  undefined4 uStack_ac;
-  undefined4 uStack_a8;
+  ghidra_u4 uStack_ac;
+  ghidra_u4 uStack_a8;
   uint uStack_98;
   undefined1 uVar27;
   char *pcVar28;
@@ -2825,10 +2838,10 @@ void NetworkServer::runLogic(float param_1)
   void *local_58 [4];
   undefined4 local_48;
   uint local_44;
-  undefined1 local_40 [8];
+  ghidra_u8 local_40;
   int iStack_38;
   int iStack_34;
-  int iStack_30;
+  ghidra_u4 iStack_30;
   undefined1 local_2c [4];
   RakNetGUID local_28;
   uint local_14;
@@ -2843,8 +2856,8 @@ void NetworkServer::runLogic(float param_1)
   // [seh] ExceptionList = &local_10;
   local_5c = this_;
   local_14 = uVar12;
-  if (*(int *)((char *)this_ + 0x24) != -1) {
-    DAT_0065e55c = (SystemAddress *)(**(code **)(**(int **)((char *)this_ + 0x90) + 0x5c))();
+  if (this_->field_0x24 != -1) {
+    DAT_0065e55c = (SystemAddress *)(**(code **)(*(*(int **)&this_->rakPeer) + 0x5c))();
     uVar9 = extraout_ECX;
     while (DAT_0065e55c != (SystemAddress *)0x0) {
       this_01 = (NetworkData *)CONCAT31((int3)((uint)uVar9 >> 8),OISConfiguration::multiDebug);
@@ -2854,7 +2867,7 @@ void NetworkServer::runLogic(float param_1)
         this_01 = (NetworkData *)
                   CONCAT31((int3)((uint)extraout_ECX_00 >> 8),OISConfiguration::multiDebug);
       }
-      cVar17 = (char)this_01;
+      cVar17 = (char)(int)this_01;
       switch(DAT_0065e558) {
       case 0x13:
         if (cVar17 != '\0') {
@@ -2872,7 +2885,7 @@ void NetworkServer::runLogic(float param_1)
         iVar15 = 0;
         do {
           uStack_98 = *(uint *)DAT_0065e55c;
-          (**(code **)(**(int **)(local_5c + 0x90) + 0xbc))();
+          (**(code **)(*(*(int **)&local_5c->rakPeer) + 0xbc))();
           if (local_40._2_2_ == DAT_006576ae) {
             if ((local_40._0_2_ == 2) && (local_40._4_4_ == DAT_006576b0)) {
               bVar25 = true;
@@ -2891,7 +2904,7 @@ LAB_00426dad:
             uVar20 = (uint)DAT_0065e445;
             DAT_0065e445 = DAT_0065e445 + 1;
             RakNet::SystemAddress::ToString
-                      ((SystemAddress *)local_40,true,&DAT_00662760 + (uVar20 & 7) * 0x1c,
+                      ((SystemAddress *)&local_40,true,&DAT_00662760 + (uVar20 & 7) * 0x1c,
                        (char)(uVar20 & 7));
             _printf("%i. %s\n",iVar15 + 1,&DAT_00662760 + (uVar20 & 7) * 0x1c);
           }
@@ -2900,7 +2913,7 @@ LAB_00426dad:
         uVar20 = (uint)DAT_0065e445;
         DAT_0065e445 = DAT_0065e445 + 1;
         iVar15 = (uVar20 & 7) * 0x1c;
-        pcVar28 = &DAT_00662760 + iVar15;
+        pcVar28 = (char *)&DAT_00662760 + iVar15;
         RakNet::SystemAddress::ToString(DAT_0065e55c,true,pcVar28,(char)(uVar20 & 7));
         uStack_98 = uStack_98 & 0xffffff00;
         pcVar18 = pcVar28;
@@ -2916,7 +2929,7 @@ LAB_00426dad:
         uStack_a8._2_2_ = *(undefined2 *)&DAT_0065e55c[1].field_0x6;
         uStack_ac._0_2_ = 0x6e7e;
         uStack_ac._2_2_ = 0x42;
-        addClientInfo(local_5c);
+        addClientInfo(RakNet::RakNetGUID(), *(std::string *)(&uStack_98));
         local_40._4_4_ = *(undefined4 *)&DAT_0065e55c[1].field_0x4;
         iStack_38 = *(int *)&DAT_0065e55c[1].field_0x8;
         iStack_34 = *(int *)&DAT_0065e55c[1].field_0xc;
@@ -2935,13 +2948,13 @@ LAB_00426dad:
         }
         local_2c[0] = 0x8b;
         ghidra::str::ctor
-                  ((std::string *)&uStack_98,*(std::string **)(g_gameData + 0xcc));
-        safeStrCpy();
+                  ((std::string *)&uStack_98,*(std::string **)((char *)g_gameData + 0xcc));
+        safeStrCpy(nullptr, *(std::string *)(&uStack_98), 0);
         ghidra::any_singleton();
         pNVar13 = ghidra::any_singleton();
-        piVar21 = *(int **)(pNVar13 + 0x90);
+        piVar21 = (*(int **)&pNVar13->rakPeer);
         RakNet::AddressOrGUID::AddressOrGUID
-                  ((AddressOrGUID *)abStack_b0,(RakNetGUID *)(local_40 + 4));
+                  ((AddressOrGUID *)abStack_b0,(RakNetGUID *)((char *)&local_40 + 4));
         (**(code **)(*piVar21 + 0x50))(local_2c,0x15);
         uVar20 = 0;
         local_28.g._0_4_ = *(int *)&DAT_0065e55c[1].field_0x4;
@@ -2949,8 +2962,8 @@ LAB_00426dad:
         local_28._8_4_ = *(undefined4 *)&DAT_0065e55c[1].field_0xc;
         local_28._12_2_ = DAT_0065e55c[1].debugPort;
         local_28._14_2_ = DAT_0065e55c[1].systemIndex;
-        piVar21 = *(int **)((char *)this_ + 0x3c);
-        uVar24 = *(int *)((char *)this_ + 0x40) - (int)piVar21 >> 2;
+        piVar21 = (*(int **)&this_->clientsBegin);
+        uVar24 = (*(int *)&this_->clientsEnd) - (int)piVar21 >> 2;
         if (uVar24 != 0) {
           do {
             if ((*(int *)*piVar21 == (int)local_28.g) && (((int *)*piVar21)[1] == local_28.g._4_4_))
@@ -2962,7 +2975,7 @@ LAB_00426dad:
             }
             this_ = local_5c;
             if (bVar25) {
-              local_64 = *(RakNetGUID **)(*(int *)(local_5c + 0x3c) + uVar20 * 4);
+              local_64 = *(RakNetGUID **)((*(int *)&local_5c->clientsBegin) + uVar20 * 4);
               goto LAB_00426f9b;
             }
             uVar20 = uVar20 + 1;
@@ -2971,25 +2984,25 @@ LAB_00426dad:
         }
         local_64 = (RakNetGUID *)0x0;
 LAB_00426f9b:
-        puVar14 = operator_new(0x3c);
+        puVar14 = (undefined4 *)operator_new(0x3c);
         memset(puVar14,0,0x3c);
         pGVar11 = g_gameData;
         bVar25 = OISConfiguration::multiDebug != false;
-        *puVar14 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x388);
-        puVar14[3] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x394);
-        puVar14[6] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x3a0);
-        puVar14[9] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x3ac);
-        puVar14[0xc] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x3b8);
-        puVar14[1] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x38c);
-        puVar14[4] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x398);
-        puVar14[7] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x3a4);
-        puVar14[10] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x3b0);
-        puVar14[0xd] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x3bc);
-        puVar14[2] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x390);
-        puVar14[5] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x39c);
-        puVar14[8] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x3a8);
-        puVar14[0xb] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x3b4);
-        puVar14[0xe] = *(undefined4 *)(*(int *)(pGVar11 + 0xcc) + 0x3c0);
+        *puVar14 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x388);
+        puVar14[3] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x394);
+        puVar14[6] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3a0);
+        puVar14[9] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3ac);
+        puVar14[0xc] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3b8);
+        puVar14[1] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x38c);
+        puVar14[4] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x398);
+        puVar14[7] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3a4);
+        puVar14[10] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3b0);
+        puVar14[0xd] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3bc);
+        puVar14[2] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x390);
+        puVar14[5] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x39c);
+        puVar14[8] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3a8);
+        puVar14[0xb] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3b4);
+        puVar14[0xe] = *(undefined4 *)(*(int *)((char *)pGVar11 + 0xcc) + 0x3c0);
         *(undefined4 **)&local_64[6].systemIndex = puVar14;
         if (bVar25) {
           uVar20 = (uint)DAT_0065e444;
@@ -2998,11 +3011,11 @@ LAB_00426f9b:
           debugPrint("NETWORK","Syncing scenario state with %s");
         }
         ghidra::str::ctor
-                  ((std::string *)&stack0xffffff44,(std::string *)((char *)this_ + 0x54));
+                  ((std::string *)&stack0xffffff44,&this_->serverInfoName);
         // [seh] local_8 = 0;
-        ghidra::lib::vector__vector((ghidra::vector *)&uStack_98,(ghidra::vector *)((char *)this_ + 0x78));
+        ghidra::lib::vector__vector((ghidra::vector *)&uStack_98,(ghidra::vector *)&this_->serverInfoVec1Begin);
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-        ghidra::lib::vector__vector((ghidra::vector *)&stack0xffffff74,(ghidra::vector *)((char *)this_ + 0x84));
+        ghidra::lib::vector__vector((ghidra::vector *)&stack0xffffff74,(ghidra::vector *)&this_->serverInfoVec2Begin);
         // [seh] local_8 = 2;
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(1);
@@ -3010,16 +3023,13 @@ LAB_00426f9b:
         uVar9._0_2_ = DAT_0065e55c[1].debugPort;
         uVar9._2_2_ = DAT_0065e55c[1].systemIndex;
         // [seh] local_8 = 0xffffffff;
-        NetworkData::sendServerInfoBasic
-                  ((NetworkData *)DAT_0065e55c,*(undefined4 *)&DAT_0065e55c[1].field_0x4,
-                   *(undefined4 *)&DAT_0065e55c[1].field_0x8,
-                   *(undefined4 *)&DAT_0065e55c[1].field_0xc,uVar9);
+        ((NetworkData *)DAT_0065e55c)->sendServerInfoBasic(RakNet::RakNetGUID(), ServerInfoState());
         ghidra::str::ctor
-                  ((std::string *)&stack0xffffff44,(std::string *)((char *)this_ + 0x54));
+                  ((std::string *)&stack0xffffff44,&this_->serverInfoName);
         // [seh] local_8 = 3;
-        ghidra::lib::vector__vector((ghidra::vector *)&uStack_98,(ghidra::vector *)((char *)this_ + 0x78));
+        ghidra::lib::vector__vector((ghidra::vector *)&uStack_98,(ghidra::vector *)&this_->serverInfoVec1Begin);
         // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-        ghidra::lib::vector__vector((ghidra::vector *)&stack0xffffff74,(ghidra::vector *)((char *)this_ + 0x84));
+        ghidra::lib::vector__vector((ghidra::vector *)&stack0xffffff74,(ghidra::vector *)&this_->serverInfoVec2Begin);
         // [seh] local_8 = 5;
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(1);
@@ -3027,10 +3037,7 @@ LAB_00426f9b:
         uVar1._0_2_ = DAT_0065e55c[1].debugPort;
         uVar1._2_2_ = DAT_0065e55c[1].systemIndex;
         // [seh] local_8 = 0xffffffff;
-        NetworkData::sendServerInfoAdvanced
-                  ((NetworkData *)DAT_0065e55c,*(undefined4 *)&DAT_0065e55c[1].field_0x4,
-                   *(undefined4 *)&DAT_0065e55c[1].field_0x8,
-                   *(undefined4 *)&DAT_0065e55c[1].field_0xc,uVar1);
+        ((NetworkData *)DAT_0065e55c)->sendServerInfoAdvanced(RakNet::RakNetGUID(), ServerInfoState());
         break;
       default:
         uVar20 = (uint)DAT_0065e445;
@@ -3051,8 +3058,8 @@ LAB_00426f9b:
         local_28._8_4_ = *(undefined4 *)&DAT_0065e55c[1].field_0xc;
         local_28._12_2_ = DAT_0065e55c[1].debugPort;
         local_28._14_2_ = DAT_0065e55c[1].systemIndex;
-        piVar21 = *(int **)((char *)this_ + 0x3c);
-        uVar24 = *(int *)((char *)this_ + 0x40) - (int)piVar21 >> 2;
+        piVar21 = (*(int **)&this_->clientsBegin);
+        uVar24 = (*(int *)&this_->clientsEnd) - (int)piVar21 >> 2;
         if (uVar24 != 0) {
           do {
             if ((*(int *)*piVar21 == (int)local_28.g) && (((int *)*piVar21)[1] == local_28.g._4_4_))
@@ -3064,7 +3071,7 @@ LAB_00426f9b:
             }
             this_ = local_5c;
             if (bVar25) {
-              iVar15 = *(int *)(*(int *)(local_5c + 0x3c) + uVar20 * 4);
+              iVar15 = *(int *)((*(int *)&local_5c->clientsBegin) + uVar20 * 4);
               goto LAB_0042729b;
             }
             uVar20 = uVar20 + 1;
@@ -3098,7 +3105,7 @@ LAB_004272e4:
         RVar2._10_2_ = *(undefined2 *)&DAT_0065e55c[1].field_0xe;
         RVar2._12_2_ = DAT_0065e55c[1].debugPort;
         RVar2._14_2_ = DAT_0065e55c[1].systemIndex;
-        removeClientInfo(this_,RVar2);
+        (this_)->removeClientInfo(RVar2);
         uStack_a8._0_2_ = 0x7321;
         uStack_a8._2_2_ = 0x42;
         strUsingArgs((char *)&uStack_98);
@@ -3110,7 +3117,7 @@ LAB_004272e4:
           ghidra::Singleton<void>::instance = operator_new(1);
         }
         // [seh] local_8 = CONCAT31(local_8._1_3_,6);
-        NetworkData::sendChatLineFromServer();
+        NetworkData::sendChatLineFromServer(*(std::string *)(&uStack_98), *(std::string *)(abStack_b0));
         // [seh] local_8 = 0xffffffff;
         if (0xf < local_44) {
           pnVar22 = (nothrow_t *)(local_44 + 1);
@@ -3140,8 +3147,7 @@ LAB_004272e4:
         RVar3._12_2_ = DAT_0065e55c[1].debugPort;
         RVar3._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x4273f3;
-        NetworkData::unpackDataRequest
-                  (this_01,RVar3,*(Packet_DataRequest **)&DAT_0065e55c[2].field_0x8);
+        (this_01)->unpackDataRequest(RVar3,*(Packet_DataRequest **)&DAT_0065e55c[2].field_0x8);
         break;
       case 0x87:
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
@@ -3154,8 +3160,7 @@ LAB_004272e4:
         RVar5._12_2_ = DAT_0065e55c[1].debugPort;
         RVar5._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x427461;
-        NetworkData::unpackSetClientInfo
-                  (this_01,RVar5,*(Packet_SetClientInfo **)&DAT_0065e55c[2].field_0x8);
+        (this_01)->unpackSetClientInfo(RVar5,*(Packet_SetClientInfo **)&DAT_0065e55c[2].field_0x8);
         break;
       case 0x88:
         break;
@@ -3177,8 +3182,7 @@ LAB_004272e4:
         RVar8._12_2_ = DAT_0065e55c[1].debugPort;
         RVar8._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x42758f;
-        NetworkData::unpackRunCommand
-                  (this_01,RVar8,*(Packet_RunCommand **)&DAT_0065e55c[2].field_0x8);
+        (this_01)->unpackRunCommand(RVar8,*(Packet_RunCommand **)&DAT_0065e55c[2].field_0x8);
         break;
       case 0xa3:
         if (cVar17 != '\0') {
@@ -3199,8 +3203,7 @@ LAB_004272e4:
         RVar6._12_2_ = DAT_0065e55c[1].debugPort;
         RVar6._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x4274dc;
-        NetworkData::unpackReceiveMessageFromClient
-                  (this_01,RVar6,*(Packet_SendMessage **)&DAT_0065e55c[2].field_0x8);
+        (this_01)->unpackReceiveMessageFromClient(RVar6,*(Packet_SendMessage **)&DAT_0065e55c[2].field_0x8);
         break;
       case 0xa4:
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
@@ -3213,8 +3216,7 @@ LAB_004272e4:
         RVar4._12_2_ = DAT_0065e55c[1].debugPort;
         RVar4._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x42742a;
-        NetworkData::unpackServerAdmin
-                  (this_01,RVar4,*(Packet_ServerAdmin **)&DAT_0065e55c[2].field_0x8);
+        (this_01)->unpackServerAdmin(RVar4,*(Packet_ServerAdmin **)&DAT_0065e55c[2].field_0x8);
         break;
       case 0xa6:
         debugPrint("MULTI","ID_SET_GO_LIVE received");
@@ -3227,29 +3229,28 @@ LAB_004272e4:
         RVar7._12_2_ = DAT_0065e55c[1].debugPort;
         RVar7._14_2_ = DAT_0065e55c[1].systemIndex;
         uStack_98 = 0x42753c;
-        NetworkData::unpackSetGoLiveState
-                  ((NetworkData *)DAT_0065e55c,RVar7,
+        ((NetworkData *)DAT_0065e55c)->unpackSetGoLiveState(RVar7,
                    *(Packet_SetGoLiveState **)&DAT_0065e55c[2].field_0x8);
       }
-      (**(code **)(**(int **)((char *)this_ + 0x90) + 0x60))();
-      DAT_0065e55c = (SystemAddress *)(**(code **)(**(int **)((char *)this_ + 0x90) + 0x5c))();
+      (**(code **)(*(*(int **)&this_->rakPeer) + 0x60))();
+      DAT_0065e55c = (SystemAddress *)(**(code **)(*(*(int **)&this_->rakPeer) + 0x5c))();
       uVar9 = extraout_ECX_08;
     }
-    fVar26 = in_XMM1_Da + *(float *)((char *)this_ + 0x20);
-    *(float *)((char *)this_ + 0x20) = fVar26;
+    fVar26 = in_XMM1_Da + this_->field_0x20;
+    this_->field_0x20 = fVar26;
     if (0.083333336 <= fVar26) {
-      *(float *)((char *)this_ + 0x20) = fVar26 - 0.083333336;
-      runSyncCheck(this_,0.0,SUB41(uVar12,0));
+      this_->field_0x20 = fVar26 - 0.083333336;
+      (this_)->runSyncCheck(0.0,SUB41(uVar12,0));
     }
   }
-  (**(code **)(**(int **)((char *)this_ + 0x90) + 0x60))();
-  if (*(int *)((char *)this_ + 0x1c) == 1) {
-    piVar21 = *(int **)((char *)this_ + 0x3c);
-    uVar12 = *(int *)((char *)this_ + 0x40) - (int)piVar21 >> 2;
+  (**(code **)(*(*(int **)&this_->rakPeer) + 0x60))();
+  if (this_->field_0x1c == 1) {
+    piVar21 = (*(int **)&this_->clientsBegin);
+    uVar12 = (*(int *)&this_->clientsEnd) - (int)piVar21 >> 2;
     if (uVar12 == 0) {
 LAB_004278a7:
       if (DAT_0065e410 == '\0') goto LAB_0042793b;
-      *(undefined1 **)((char *)this_ + 0x18) = &DAT_bf800000;
+      (*(undefined1 **)&this_->field_0x18) = &DAT_bf800000;
       DAT_0065e410 = '\0';
       uStack_a8._0_2_ = 0x78e7;
       uStack_a8._2_2_ = 0x42;
@@ -3268,23 +3269,23 @@ LAB_004278a7:
         } while (uVar20 < uVar12);
       }
       DAT_0065e410 = '\x01';
-      if (*(float *)((char *)this_ + 0x18) != -1.0) {
-        fVar26 = *(float *)((char *)this_ + 0x18) - in_XMM1_Da;
-        *(float *)((char *)this_ + 0x18) = fVar26;
+      if (this_->field_0x18 != -1.0) {
+        fVar26 = this_->field_0x18 - in_XMM1_Da;
+        this_->field_0x18 = fVar26;
         if (fVar26 <= 0.0) {
-          *(undefined1 **)((char *)this_ + 0x18) = &DAT_bf800000;
+          (*(undefined1 **)&this_->field_0x18) = &DAT_bf800000;
           debugPrint("MULTI","ALL CLIENTS READY and timer complete - running simulation.");
           (this_02)->removeNonPlayedShips();
           pGVar10 = g_gameLogic;
-          *(undefined4 *)((char *)this_ + 0x1c) = 3;
+          this_->field_0x1c = 3;
           local_6c = 0;
-          pGVar10[0x62] = (byte)0x1;
-          iVar15 = *(int *)((char *)this_ + 0x3c);
-          if (*(int *)((char *)this_ + 0x40) - iVar15 >> 2 != 0) {
+          ((byte *)(pGVar10))[0x62] = 1;
+          iVar15 = (*(int *)&this_->clientsBegin);
+          if ((*(int *)&this_->clientsEnd) - iVar15 >> 2 != 0) {
             do {
               if (OISConfiguration::multiDebug != false) {
                 debugPrint("NETWORK","Setting %s live...");
-                iVar15 = *(int *)((char *)this_ + 0x3c);
+                iVar15 = (*(int *)&this_->clientsBegin);
               }
               piVar21 = *(int **)(iVar15 + local_6c * 4);
               local_40._4_4_ = *piVar21;
@@ -3299,8 +3300,8 @@ LAB_004278a7:
               pNVar16 = ghidra::any_singleton();
               pNVar13 = local_5c;
               uVar12 = 0;
-              piVar21 = *(int **)(pNVar16 + 0x3c);
-              uVar20 = *(int *)(pNVar16 + 0x40) - (int)piVar21 >> 2;
+              piVar21 = (*(int **)&pNVar16->clientsBegin);
+              uVar20 = (*(int *)&pNVar16->clientsEnd) - (int)piVar21 >> 2;
               piVar23 = piVar21;
               if (uVar20 != 0) {
                 do {
@@ -3322,13 +3323,13 @@ LAB_004278a7:
                       ghidra::any_singleton();
                       pNVar16 = ghidra::any_singleton();
                       uVar27 = 0;
-                      piVar21 = *(int **)(pNVar16 + 0x90);
+                      piVar21 = (*(int **)&pNVar16->rakPeer);
                       RakNet::AddressOrGUID::AddressOrGUID
-                                ((AddressOrGUID *)&stack0xffffff4c,(RakNetGUID *)(local_40 + 4));
+                                ((AddressOrGUID *)&stack0xffffff4c,(RakNetGUID *)((char *)&local_40 + 4));
                       (**(code **)(*piVar21 + 0x50))(&local_5d,1,1);
                       *(undefined1 *)(iVar15 + 0x40) = 1;
-                      recheckShipsToSync(this_00);
-                      runSyncCheck(this_00,1.4013e-45,(bool)uVar27);
+                      (this_00)->recheckShipsToSync();
+                      (this_00)->runSyncCheck(1.4013e-45,(bool)uVar27);
                       goto LAB_00427804;
                     }
                     break;
@@ -3342,15 +3343,15 @@ LAB_004278a7:
                 debugPrint("NETWORK","Unknown client set live.");
               }
 LAB_00427804:
-              iVar15 = *(int *)(pNVar13 + 0x3c);
+              iVar15 = (*(int *)&pNVar13->clientsBegin);
               local_6c = local_6c + 1;
               this_ = pNVar13;
-            } while (local_6c < (uint)(*(int *)(pNVar13 + 0x40) - iVar15 >> 2));
+            } while (local_6c < (uint)((*(int *)&pNVar13->clientsEnd) - iVar15 >> 2));
           }
         }
         goto LAB_0042793b;
       }
-      *(undefined4 *)((char *)this_ + 0x18) = 0x41000000;
+      (*(undefined4 *)&this_->field_0x18) = 0x41000000;
       uStack_a8._0_2_ = 0x76c9;
       uStack_a8._2_2_ = 0x42;
       ghidra::str::assign
@@ -3363,7 +3364,7 @@ LAB_00427804:
       ghidra::Singleton<void>::instance = operator_new(1);
     }
     // [seh] local_8 = 0xffffffff;
-    NetworkData::sendChatLineFromServer();
+    NetworkData::sendChatLineFromServer(*(std::string *)(&stack0xffffff64), *(std::string *)(&stack0xffffff4c));
   }
 LAB_0042793b:
   // [seh] ExceptionList = local_10;
@@ -3377,6 +3378,7 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
 
 {
   auto this_ = (decltype(this))this;  // [this-reuse]
+  undefined1 & param_1b = *(undefined1 *)&param_1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffd3c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffd44[1] = {0};  // [pseudo] address of an unnamed stack slot
@@ -3417,7 +3419,7 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
   undefined4 uStack_2e0;
   undefined4 uStack_2d8;
   undefined4 uStack_2d4;
-  undefined4 uStack_2d0;
+  ghidra_u4 uStack_2d0;
   RakNetGUID local_29c;
   undefined1 local_28c;
   undefined4 local_28b;
@@ -3522,10 +3524,10 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
   // [seh] ExceptionList = &local_10;
   local_23c = this_;
   local_14 = pbVar13;
-  if (*(int *)((char *)this_ + 0x24) == -1) goto LAB_0042a46c;
-  iVar14 = *(int *)((char *)this_ + 0x3c);
+  if (this_->field_0x24 == -1) goto LAB_0042a46c;
+  iVar14 = (*(int *)&this_->clientsBegin);
   local_22c = (void *)0x0;
-  if (*(int *)((char *)this_ + 0x40) - iVar14 >> 2 != 0) {
+  if ((*(int *)&this_->clientsEnd) - iVar14 >> 2 != 0) {
     do {
       pGVar11 = g_gameData;
       local_220 = (CargoState *)((int)local_22c * 4);
@@ -3541,27 +3543,27 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
         local_21c = (RakNetGUID *)(iVar14 + 0x3a0);
         iVar14 = 3;
         do {
-          if (piVar20[-6] != *(int *)(local_210 + *(int *)(pGVar11 + 0xcc) + (int)piVar20)) {
-            piVar20[-6] = *(int *)(local_210 + *(int *)(pGVar11 + 0xcc) + (int)piVar20);
+          if (piVar20[-6] != *(int *)(local_210 + *(int *)((char *)pGVar11 + 0xcc) + (int)piVar20)) {
+            piVar20[-6] = *(int *)(local_210 + *(int *)((char *)pGVar11 + 0xcc) + (int)piVar20);
             bVar12 = true;
           }
-          iVar29 = *(int *)(*(int *)(pGVar11 + 0xcc) + (int)local_248 + (int)piVar20);
+          iVar29 = *(int *)(*(int *)((char *)pGVar11 + 0xcc) + (int)local_248 + (int)piVar20);
           if (piVar20[-3] != iVar29) {
             piVar20[-3] = iVar29;
             bVar12 = true;
           }
-          if (*piVar20 != *(int *)(local_244 + *(int *)(pGVar11 + 0xcc) + (int)piVar20)) {
-            *piVar20 = *(int *)(local_244 + *(int *)(pGVar11 + 0xcc) + (int)piVar20);
+          if (*piVar20 != *(int *)(local_244 + *(int *)((char *)pGVar11 + 0xcc) + (int)piVar20)) {
+            *piVar20 = *(int *)(local_244 + *(int *)((char *)pGVar11 + 0xcc) + (int)piVar20);
             bVar12 = true;
           }
-          iVar29 = *(int *)(*(int *)(pGVar11 + 0xcc) + (int)local_224 + (int)piVar20);
+          iVar29 = *(int *)(*(int *)((char *)pGVar11 + 0xcc) + (int)local_224 + (int)piVar20);
           if (piVar20[3] != iVar29) {
             piVar20[3] = iVar29;
             bVar12 = true;
           }
           if (piVar20[6] !=
-              *(int *)((CargoState *)((int)local_21c + *(int *)(pGVar11 + 0xcc)) + (int)piVar20)) {
-            piVar20[6] = *(int *)((CargoState *)((int)local_21c + *(int *)(pGVar11 + 0xcc)) +
+              *(int *)((CargoState *)((int)local_21c + *(int *)((char *)pGVar11 + 0xcc)) + (int)piVar20)) {
+            piVar20[6] = *(int *)((CargoState *)((int)local_21c + *(int *)((char *)pGVar11 + 0xcc)) +
                                  (int)piVar20);
             bVar12 = true;
           }
@@ -3569,27 +3571,27 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
           iVar14 = iVar14 + -1;
         } while (iVar14 != 0);
         this_ = local_23c;
-        if ((bVar12) || (param_1._0_1_ != '\0')) {
-          pCVar28 = local_220 + *(int *)(local_23c + 0x3c);
+        if ((bVar12) || (param_1b != '\0')) {
+          pCVar28 = local_220 + (*(int *)&local_23c->clientsBegin);
           if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
             ghidra::Singleton<void>::instance = operator_new(1);
           }
           local_60 = 0x8c;
-          local_5f = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x388);
-          local_53 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x394);
-          local_47 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3a0);
-          local_3b = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3ac);
-          local_2f = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3b8);
-          local_5b = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x38c);
-          local_4f = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x398);
-          local_43 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3a4);
-          local_37 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3b0);
-          local_2b = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3bc);
-          local_57 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x390);
-          local_4b = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x39c);
-          local_3f = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3a8);
-          local_33 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3b4);
-          local_27 = *(undefined4 *)(*(int *)(g_gameData + 0xcc) + 0x3c0);
+          local_5f = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x388);
+          local_53 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x394);
+          local_47 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3a0);
+          local_3b = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3ac);
+          local_2f = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3b8);
+          local_5b = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x38c);
+          local_4f = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x398);
+          local_43 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3a4);
+          local_37 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3b0);
+          local_2b = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3bc);
+          local_57 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x390);
+          local_4b = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x39c);
+          local_3f = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3a8);
+          local_33 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3b4);
+          local_27 = *(undefined4 *)(*(int *)((char *)g_gameData + 0xcc) + 0x3c0);
           piVar20 = *(int **)pCVar28;
           local_29c.g._0_4_ = *piVar20;
           local_29c.g._4_4_ = piVar20[1];
@@ -3597,7 +3599,7 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
           local_29c._12_4_ = piVar20[3];
           ghidra::any_singleton();
           pNVar15 = ghidra::any_singleton();
-          piVar20 = *(int **)(pNVar15 + 0x90);
+          piVar20 = (*(int **)&pNVar15->rakPeer);
           uStack_2e0 = 0x427cc8;
           RakNet::AddressOrGUID::AddressOrGUID((AddressOrGUID *)&uStack_2d8,&local_29c);
           uStack_2e0 = 3;
@@ -3606,12 +3608,12 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
         }
       }
       local_22c = (void *)((int)local_22c + 1);
-      iVar14 = *(int *)((char *)this_ + 0x3c);
-    } while (local_22c < (void *)(*(int *)((char *)this_ + 0x40) - iVar14 >> 2));
+      iVar14 = (*(int *)&this_->clientsBegin);
+    } while (local_22c < (void *)((*(int *)&this_->clientsEnd) - iVar14 >> 2));
   }
-  iVar14 = *(int *)((char *)this_ + 0x48);
+  iVar14 = (*(int *)&this_->shipSyncNodesBegin);
   local_248 = (undefined1 *)0x0;
-  if (*(int *)((char *)this_ + 0x4c) - iVar14 >> 2 != 0) {
+  if ((*(int *)&this_->shipSyncNodesEnd) - iVar14 >> 2 != 0) {
     do {
       iVar29 = (int)local_248 * 4;
       local_218 = (NetworkData *)0x0;
@@ -3640,7 +3642,7 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
           case 3:
             local_210 = *(NetworkData **)(iVar14 + 8);
             local_244 = (NetworkData *)(iVar14 + 0x24);
-            local_202 = std::operator!=<>(pbVar13,unaff_EDI);
+            local_202 = (*(std::string *)local_244 != *(std::string *)local_210);
             cVar24 = local_202;
             if (local_244 != local_210) {
               pNVar16 = local_210;
@@ -3663,17 +3665,17 @@ void NetworkServer::runSyncCheck(float param_1, bool param_2)
           }
           if (cVar24 == '\0') {
 switchD_00427d5c_default:
-            if (param_1._0_1_ != '\0') goto LAB_00427e39;
+            if (param_1b != '\0') goto LAB_00427e39;
           }
           else {
 LAB_00427e39:
-            local_244 = *(NetworkData **)((char *)this_ + 0x3c);
+            local_244 = (*(NetworkData **)&this_->clientsBegin);
             local_22c = (void *)0x0;
-            if (*(int *)((char *)this_ + 0x40) - (int)local_244 >> 2 != 0) {
+            if ((*(int *)&this_->clientsEnd) - (int)local_244 >> 2 != 0) {
               do {
                 pNVar15 = local_23c;
                 pRVar26 = *(RakNetGUID **)(local_244 + (int)local_22c * 4);
-                local_210 = *(NetworkData **)(iVar29 + *(int *)((char *)this_ + 0x48));
+                local_210 = *(NetworkData **)(iVar29 + (*(int *)&this_->shipSyncNodesBegin));
                 if (*(int *)((int)&pRVar26[4].g + 4) == *(int *)(*(int *)(local_210 + 0x18) + 0x250)
                    ) {
                   local_210 = (NetworkData *)((int)local_218 * 4) + *(int *)(local_210 + 0x28);
@@ -3686,14 +3688,14 @@ LAB_00427e39:
                   (pNVar16)->sendSync(*pRVar26, *(SyncNode **)local_210);
                   this_ = pNVar15;
                 }
-                local_244 = *(NetworkData **)((char *)this_ + 0x3c);
+                local_244 = (*(NetworkData **)&this_->clientsBegin);
                 local_22c = (void *)((int)local_22c + 1);
-              } while (local_22c < (void *)(*(int *)((char *)this_ + 0x40) - (int)local_244 >> 2));
+              } while (local_22c < (void *)((*(int *)&this_->clientsEnd) - (int)local_244 >> 2));
             }
           }
-          iVar14 = *(int *)((char *)this_ + 0x48);
+          iVar14 = (*(int *)&this_->shipSyncNodesBegin);
           local_218 = (NetworkData *)((int)local_218 + 1);
-        } while (local_218 <
+        } while ((uint)local_218 <
                  (uint)(*(int *)(*(int *)(iVar14 + iVar29) + 0x2c) -
                         *(int *)(*(int *)(iVar14 + iVar29) + 0x28) >> 2));
       }
@@ -3706,7 +3708,7 @@ LAB_00427e39:
       local_26c = (NetworkData *)0x0;
       // [seh] local_8._0_1_ = 0;
       // [seh] local_8._1_3_ = 0;
-      iVar14 = *(int *)((char *)this_ + 0x48);
+      iVar14 = (*(int *)&this_->shipSyncNodesBegin);
       local_228 = (RakNetGUID *)0x0;
       if (*(int *)(*(int *)(iVar14 + iVar29) + 0x20) - *(int *)(*(int *)(iVar14 + iVar29) + 0x1c) >>
           2 != 0) {
@@ -3718,38 +3720,38 @@ LAB_00427e39:
               debugPrint("NETWORK","Module has been removed. Syncing this_ to clients.");
             }
             pNVar16 = local_208;
-            iVar14 = *(int *)((char *)this_ + 0x3c);
+            iVar14 = (*(int *)&this_->clientsBegin);
             local_21c = (RakNetGUID *)0x0;
-            if (*(int *)((char *)this_ + 0x40) - iVar14 >> 2 != 0) {
+            if ((*(int *)&this_->clientsEnd) - iVar14 >> 2 != 0) {
               do {
                 local_224 = (NetworkData *)((int)local_21c * 4);
                 if (*(int *)(*(int *)((int)local_224 + iVar14) + 0x44) ==
-                    *(int *)(*(int *)(*(int *)(local_238 + *(int *)((char *)this_ + 0x48)) + 0x18) + 0x250))
+                    *(int *)(*(int *)(*(int *)(local_238 + (*(int *)&this_->shipSyncNodesBegin)) + 0x18) + 0x250))
                 {
                   local_240 = (RakNetGUID *)&stack0xfffffd3c;
                   uStack_2d0._0_2_ = 0x804f;
                   uStack_2d0._2_2_ = 0x42;
                   ghidra::str::assign((std::string *)&stack0xfffffd3c,"",0);
                   // [seh] local_8._0_1_ = 1;
-                  local_224 = (NetworkData *)(*(int *)((char *)this_ + 0x3c) + (int)local_224);
-                  local_210 = pNVar16 + *(int *)(*(int *)(*(int *)((char *)this_ + 0x48) + local_238) + 0x1c)
+                  local_224 = (NetworkData *)((*(int *)&this_->clientsBegin) + (int)local_224);
+                  local_210 = pNVar16 + *(int *)(*(int *)((*(int *)&this_->shipSyncNodesBegin) + local_238) + 0x1c)
                   ;
                   if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                     ghidra::Singleton<void>::instance = operator_new(1);
                   }
                   pMVar6 = *(MetaGameAction **)local_224;
-                  uStack_2d8 = *(undefined4 *)(pMVar6 + 4);
-                  uStack_2d4 = *(undefined4 *)(pMVar6 + 8);
-                  uStack_2d0 = *(undefined4 *)(pMVar6 + 0xc);
+                  uStack_2d8 = *(undefined4 *)((char *)pMVar6 + 4);
+                  uStack_2d4 = *(undefined4 *)((char *)pMVar6 + 8);
+                  uStack_2d0 = *(undefined4 *)((char *)pMVar6 + 0xc);
                   // [seh] local_8._0_1_ = 0;
                   uStack_2e0 = 0x4280ba;
-                  NetworkData::sendSetModule();
+                  ((NetworkData *)0)->sendSetModule(RakNet::RakNetGUID(), 0, 0, std::string(), false);
                 }
-                iVar14 = *(int *)((char *)this_ + 0x3c);
+                iVar14 = (*(int *)&this_->clientsBegin);
                 local_21c = (RakNetGUID *)((int)local_21c + 1);
-              } while (local_21c < (CargoState *)(*(int *)((char *)this_ + 0x40) - iVar14 >> 2));
+              } while ((CargoState *)local_21c < (CargoState *)((*(int *)&this_->clientsEnd) - iVar14 >> 2));
             }
-            pNVar16 = pNVar16 + *(int *)(*(int *)(local_238 + *(int *)((char *)this_ + 0x48)) + 0x1c);
+            pNVar16 = pNVar16 + *(int *)(*(int *)(local_238 + (*(int *)&this_->shipSyncNodesBegin)) + 0x1c);
             if (local_244 == local_218) {
               ghidra::lib::vector___Emplace_reallocate
                         ((ghidra::vector *)&local_274,(AnimationFrames **)local_218,
@@ -3805,7 +3807,7 @@ LAB_00427e39:
               local_202 = true;
             }
             piVar20 = *(int **)(pNVar16 +
-                               *(int *)(*(int *)(*(int *)(local_23c + 0x48) + iVar29) + 0x1c));
+                               *(int *)(*(int *)((*(int *)&local_23c->shipSyncNodesBegin) + iVar29) + 0x1c));
             fVar1 = (float)piVar20[0x12];
             fVar2 = *(float *)(*piVar20 + 0x24);
             if (fVar1 != fVar2) {
@@ -3867,42 +3869,40 @@ LAB_00427e39:
             }
             this_ = local_23c;
             if ((((local_202 != false) || (local_201 != false)) || (local_231 != '\0')) ||
-               (param_1._0_1_ != '\0')) {
-              local_230 = *(RakNetGUID **)(local_23c + 0x3c);
+               (param_1b != '\0')) {
+              local_230 = (*(RakNetGUID **)&local_23c->clientsBegin);
               local_214 = (RakNetGUID *)0x0;
-              if (*(int *)(local_23c + 0x40) - (int)local_230 >> 2 != 0) {
+              if ((*(int *)&local_23c->clientsEnd) - (int)local_230 >> 2 != 0) {
                 do {
-                  local_224 = *(NetworkData **)(iVar29 + *(int *)((char *)this_ + 0x48));
+                  local_224 = *(NetworkData **)(iVar29 + (*(int *)&this_->shipSyncNodesBegin));
                   pRVar26 = *(RakNetGUID **)((int)local_230 + (int)local_214 * 4);
                   if (*(int *)((int)&pRVar26[4].g + 4) ==
                       *(int *)(*(int *)(local_224 + 0x18) + 0x250)) {
                     local_21c = pRVar26;
-                    if ((local_202 != false) || (param_1._0_1_ != '\0')) {
+                    if ((local_202 != false) || (param_1b != '\0')) {
                       local_210 = pNVar16 + *(int *)(local_224 + 0x1c);
                       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                         ghidra::Singleton<void>::instance = operator_new(1);
                         pRVar26 = *(RakNetGUID **)((int)local_230 + (int)local_214 * 4);
                       }
                       puVar10 = *(undefined4 **)local_210;
-                      NetworkData::sendSetModuleBasicSettings
-                                ((NetworkData *)pRVar26,*pRVar26,puVar10[1],puVar10[2],
+                      ((NetworkData *)pRVar26)->sendSetModuleBasicSettings(*pRVar26,puVar10[1],puVar10[2],
                                  (ShipModule *)*puVar10);
                       pNVar16 = local_208;
                     }
-                    if ((local_201 != false) || (param_1._0_1_ != '\0')) {
-                      local_224 = pNVar16 + *(int *)(*(int *)(*(int *)((char *)this_ + 0x48) + iVar29) + 0x1c
+                    if ((local_201 != false) || (param_1b != '\0')) {
+                      local_224 = pNVar16 + *(int *)(*(int *)((*(int *)&this_->shipSyncNodesBegin) + iVar29) + 0x1c
                                                     );
-                      local_210 = (NetworkData *)(*(int *)((char *)this_ + 0x3c) + (int)local_214 * 4);
+                      local_210 = (NetworkData *)((*(int *)&this_->clientsBegin) + (int)local_214 * 4);
                       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                         ghidra::Singleton<void>::instance = operator_new(1);
                       }
                       puVar10 = *(undefined4 **)local_224;
-                      NetworkData::sendSetModuleDetails
-                                ((NetworkData *)&stack0xfffffd3c,**(RakNetGUID **)local_210,
+                      ((NetworkData *)&stack0xfffffd3c)->sendSetModuleDetails(**(RakNetGUID **)local_210,
                                  puVar10[1],puVar10[2],(ShipModule *)*puVar10);
                     }
-                    if ((local_231 != '\0') || (pNVar16 = local_208, param_1._0_1_ != '\0')) {
-                      local_210 = (NetworkData *)(*(int *)((char *)this_ + 0x3c) + (int)local_214 * 4);
+                    if ((local_231 != '\0') || (pNVar16 = local_208, param_1b != '\0')) {
+                      local_210 = (NetworkData *)((*(int *)&this_->clientsBegin) + (int)local_214 * 4);
                       if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                         ghidra::Singleton<void>::instance = operator_new(1);
                       }
@@ -3918,8 +3918,8 @@ LAB_00427e39:
                       local_29c._12_4_ = piVar20[3];
                       pNVar15 = ghidra::any_singleton();
                       uVar18 = 0;
-                      local_224 = *(NetworkData **)(pNVar15 + 0x3c);
-                      uVar22 = *(int *)(pNVar15 + 0x40) - (int)local_224 >> 2;
+                      local_224 = (*(NetworkData **)&pNVar15->clientsBegin);
+                      uVar22 = (*(int *)&pNVar15->clientsEnd) - (int)local_224 >> 2;
                       pNVar16 = local_208;
                       if (uVar22 != 0) {
                         do {
@@ -3961,7 +3961,7 @@ LAB_00427e39:
                               } while (iVar14 < 0x280);
                               ghidra::any_singleton();
                               pNVar15 = ghidra::any_singleton();
-                              piVar20 = *(int **)(pNVar15 + 0x90);
+                              piVar20 = (*(int **)&pNVar15->rakPeer);
                               uStack_2e0 = 0x428677;
                               RakNet::AddressOrGUID::AddressOrGUID
                                         ((AddressOrGUID *)&uStack_2d8,(RakNetGUID *)&local_284);
@@ -3979,12 +3979,12 @@ LAB_00427e39:
                       }
                     }
                   }
-                  local_230 = *(RakNetGUID **)((char *)this_ + 0x3c);
+                  local_230 = (*(RakNetGUID **)&this_->clientsBegin);
                   local_214 = (RakNetGUID *)((int)local_214 + 1);
-                } while (local_214 < (uint)(*(int *)((char *)this_ + 0x40) - (int)local_230 >> 2));
+                } while ((uint)local_214 < (uint)((*(int *)&this_->clientsEnd) - (int)local_230 >> 2));
               }
             }
-            pCVar28 = *(CargoState **)((char *)this_ + 0x48);
+            pCVar28 = (*(CargoState **)&this_->shipSyncNodesBegin);
             local_230 = (RakNetGUID *)0x0;
             local_214 = (RakNetGUID *)pCVar28;
             if (*(int *)(*(int *)(pNVar16 + *(int *)(*(int *)(pCVar28 + iVar29) + 0x1c)) + 0x5c) -
@@ -3996,22 +3996,22 @@ LAB_00427e39:
                                                    *(int *)(*(int *)(pCVar28 + iVar29) + 0x1c)) +
                                           0x58) + (int)local_21c);
                 if ((int)**(float **)(iVar14 + 0x14) == *(int *)(iVar14 + 0x10)) {
-                  if (param_1._0_1_ != '\0') goto LAB_00428733;
+                  if (param_1b != '\0') goto LAB_00428733;
                 }
                 else {
                   *(int *)(iVar14 + 0x10) = (int)**(float **)(iVar14 + 0x14);
 LAB_00428733:
-                  local_224 = *(NetworkData **)((char *)this_ + 0x3c);
+                  local_224 = (*(NetworkData **)&this_->clientsBegin);
                   uVar18 = 0;
                   iVar29 = local_238;
-                  if (*(int *)((char *)this_ + 0x40) - (int)local_224 >> 2 != 0) {
+                  if ((*(int *)&this_->clientsEnd) - (int)local_224 >> 2 != 0) {
                     do {
                       pRVar26 = *(RakNetGUID **)((int)local_224 + uVar18 * 4);
                       if (*(int *)((int)&pRVar26[4].g + 4) ==
-                          *(int *)(*(int *)(*(int *)(local_238 + *(int *)((char *)this_ + 0x48)) + 0x18) +
+                          *(int *)(*(int *)(*(int *)(local_238 + (*(int *)&this_->shipSyncNodesBegin)) + 0x18) +
                                   0x250)) {
                         local_210 = *(NetworkData **)
-                                     (*(int *)(local_238 + *(int *)((char *)this_ + 0x48)) + 0x1c);
+                                     (*(int *)(local_238 + (*(int *)&this_->shipSyncNodesBegin)) + 0x1c);
                         pNVar16 = *(NetworkData **)(local_208 + (int)local_210);
                         local_220 = (CargoState *)(*(int *)(pNVar16 + 0x58) + (int)local_21c);
                         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
@@ -4019,21 +4019,20 @@ LAB_00428733:
                           pNVar16 = *(NetworkData **)(local_208 + (int)local_210);
                           pRVar26 = *(RakNetGUID **)((int)local_224 + uVar18 * 4);
                         }
-                        NetworkData::sendSetComponent
-                                  (pNVar16,*pRVar26,*(ShipModule **)pNVar16,
+                        (pNVar16)->sendSetComponent(*pRVar26,*(ShipModule **)pNVar16,
                                    *(int *)(*(int *)local_220 + 8));
                       }
-                      local_224 = *(NetworkData **)((char *)this_ + 0x3c);
+                      local_224 = (*(NetworkData **)&this_->clientsBegin);
                       uVar18 = uVar18 + 1;
                       pNVar16 = local_208;
                       iVar29 = local_238;
-                    } while (uVar18 < (uint)(*(int *)((char *)this_ + 0x40) - (int)local_224 >> 2));
+                    } while (uVar18 < (uint)((*(int *)&this_->clientsEnd) - (int)local_224 >> 2));
                   }
                 }
-                local_214 = *(RakNetGUID **)((char *)this_ + 0x48);
+                local_214 = (*(RakNetGUID **)&this_->shipSyncNodesBegin);
                 local_230 = (RakNetGUID *)((int)local_230 + 1);
-                pCVar28 = *(CargoState **)((char *)this_ + 0x48);
-              } while (local_230 <
+                pCVar28 = (*(CargoState **)&this_->shipSyncNodesBegin);
+              } while ((uint)local_230 <
                        (uint)(*(int *)(*(int *)(pNVar16 +
                                                *(int *)(*(int *)((int)local_214 + iVar29) + 0x1c)) +
                                       0x5c) -
@@ -4053,22 +4052,22 @@ LAB_00428733:
                                                    *(int *)(*(int *)((int)pRVar26 + iVar29) + 0x1c))
                                           + 100) + (int)local_21c);
                 if ((int)**(float **)(iVar14 + 0x14) == *(int *)(iVar14 + 0x10)) {
-                  if (param_1._0_1_ != '\0') goto LAB_004288b3;
+                  if (param_1b != '\0') goto LAB_004288b3;
                 }
                 else {
                   *(int *)(iVar14 + 0x10) = (int)**(float **)(iVar14 + 0x14);
 LAB_004288b3:
-                  local_224 = *(NetworkData **)((char *)this_ + 0x3c);
+                  local_224 = (*(NetworkData **)&this_->clientsBegin);
                   uVar18 = 0;
                   iVar29 = local_238;
-                  if (*(int *)((char *)this_ + 0x40) - (int)local_224 >> 2 != 0) {
+                  if ((*(int *)&this_->clientsEnd) - (int)local_224 >> 2 != 0) {
                     do {
                       pRVar26 = *(RakNetGUID **)((int)local_224 + uVar18 * 4);
                       if (*(int *)((int)&pRVar26[4].g + 4) ==
-                          *(int *)(*(int *)(*(int *)(local_238 + *(int *)((char *)this_ + 0x48)) + 0x18) +
+                          *(int *)(*(int *)(*(int *)(local_238 + (*(int *)&this_->shipSyncNodesBegin)) + 0x18) +
                                   0x250)) {
                         local_210 = *(NetworkData **)
-                                     (*(int *)(local_238 + *(int *)((char *)this_ + 0x48)) + 0x1c);
+                                     (*(int *)(local_238 + (*(int *)&this_->shipSyncNodesBegin)) + 0x1c);
                         pNVar16 = *(NetworkData **)(local_208 + (int)local_210);
                         local_220 = (CargoState *)(*(int *)(pNVar16 + 100) + (int)local_21c);
                         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
@@ -4076,20 +4075,19 @@ LAB_004288b3:
                           pNVar16 = *(NetworkData **)(local_208 + (int)local_210);
                           pRVar26 = *(RakNetGUID **)((int)local_224 + uVar18 * 4);
                         }
-                        NetworkData::sendSetAddon
-                                  (pNVar16,*pRVar26,*(ShipModule **)pNVar16,
+                        (pNVar16)->sendSetAddon(*pRVar26,*(ShipModule **)pNVar16,
                                    *(int *)(*(int *)local_220 + 8));
                       }
-                      local_224 = *(NetworkData **)((char *)this_ + 0x3c);
+                      local_224 = (*(NetworkData **)&this_->clientsBegin);
                       uVar18 = uVar18 + 1;
                       pNVar16 = local_208;
                       iVar29 = local_238;
-                    } while (uVar18 < (uint)(*(int *)((char *)this_ + 0x40) - (int)local_224 >> 2));
+                    } while (uVar18 < (uint)((*(int *)&this_->clientsEnd) - (int)local_224 >> 2));
                   }
                 }
-                local_214 = *(RakNetGUID **)((char *)this_ + 0x48);
+                local_214 = (*(RakNetGUID **)&this_->shipSyncNodesBegin);
                 local_230 = (RakNetGUID *)((int)&local_230->g + 1);
-                pRVar26 = (RakNetGUID *)*(CargoState **)((char *)this_ + 0x48);
+                pRVar26 = (RakNetGUID *)(*(CargoState **)&this_->shipSyncNodesBegin);
               } while (local_230 <
                        (RakNetGUID *)
                        (*(int *)(*(int *)(pNVar16 +
@@ -4109,24 +4107,24 @@ LAB_004288b3:
               if (local_220 != (CargoState *)0x0) {
                 do {
                   this_ = local_23c;
-                  if ((*(int *)*(MetaGameAction **)((int)local_224 + pCVar28 * 4) !=
+                  if ((*(int *)*(MetaGameAction **)((int)local_224 + (int)pCVar28 * 4) !=
                        **(int **)(*(int *)(local_210 + (int)pCVar28 * 4) + 4)) ||
-                     (*(float *)(*(MetaGameAction **)((int)local_224 + pCVar28 * 4) + 4) !=
+                     (*(float *)(*(MetaGameAction **)((int)local_224 + (int)pCVar28 * 4) + 4) !=
                       **(float **)(local_210 + (int)pCVar28 * 4))) goto LAB_00428a05;
                   pCVar28 = pCVar28 + 1;
                 } while (pCVar28 < local_220);
               }
-              if (param_1._0_1_ == '\0') goto LAB_00428c0a;
+              if (param_1b == '\0') goto LAB_00428c0a;
             }
             else {
 LAB_00428a05:
               ((CargoState *)local_21c)->setState();
             }
-            local_21c = *(RakNetGUID **)((char *)this_ + 0x3c);
+            local_21c = (*(RakNetGUID **)&this_->clientsBegin);
             local_22c = (void *)0x0;
-            if (*(int *)((char *)this_ + 0x40) - (int)local_21c >> 2 != 0) {
+            if ((*(int *)&this_->clientsEnd) - (int)local_21c >> 2 != 0) {
               do {
-                local_210 = *(NetworkData **)((char *)this_ + 0x48);
+                local_210 = (*(NetworkData **)&this_->shipSyncNodesBegin);
                 local_224 = *(NetworkData **)((int)local_21c + (int)local_22c * 4);
                 pCVar28 = *(CargoState **)(local_210 + iVar29);
                 local_220 = pCVar28;
@@ -4197,7 +4195,7 @@ LAB_00428a05:
                   pMStack_278 = *(MetaGameAction **)((int)local_224 + 0xc);
                   ghidra::any_singleton();
                   pNVar15 = ghidra::any_singleton();
-                  piVar20 = *(int **)(pNVar15 + 0x90);
+                  piVar20 = (*(int **)&pNVar15->rakPeer);
                   uStack_2e0 = 0x428bc5;
                   RakNet::AddressOrGUID::AddressOrGUID
                             ((AddressOrGUID *)&uStack_2d8,(RakNetGUID *)&local_284);
@@ -4206,13 +4204,13 @@ LAB_00428a05:
                   (**(code **)(*piVar20 + 0x50))();
                   iVar29 = local_238;
                 }
-                local_21c = *(RakNetGUID **)((char *)this_ + 0x3c);
+                local_21c = (*(RakNetGUID **)&this_->clientsBegin);
                 local_22c = (void *)((int)local_22c + 1);
-              } while (local_22c < (void *)(*(int *)((char *)this_ + 0x40) - (int)local_21c >> 2));
+              } while (local_22c < (void *)((*(int *)&this_->clientsEnd) - (int)local_21c >> 2));
             }
           }
 LAB_00428c0a:
-          iVar14 = *(int *)((char *)this_ + 0x48);
+          iVar14 = (*(int *)&this_->shipSyncNodesBegin);
           local_228 = (RakNetGUID *)((int)&local_228->g + 1);
         } while (local_228 <
                  (RakNetGUID *)
@@ -4230,8 +4228,8 @@ LAB_00428c0a:
           if (OISConfiguration::multiDebug != false) {
             debugPrint("NETWORK","Stopped syncing module: %d, %d");
           }
-          local_220 = *(CargoState **)(*(int *)(*(int *)((char *)this_ + 0x48) + iVar29) + 0x20);
-          local_214 = *(RakNetGUID **)(*(int *)(*(int *)((char *)this_ + 0x48) + iVar29) + 0x1c);
+          local_220 = *(CargoState **)(*(int *)((*(int *)&this_->shipSyncNodesBegin) + iVar29) + 0x20);
+          local_214 = *(RakNetGUID **)(*(int *)((*(int *)&this_->shipSyncNodesBegin) + iVar29) + 0x1c);
           if (local_214 != (RakNetGUID *)local_220) {
             do {
               if (*(int *)local_214 == *(int *)local_208) break;
@@ -4257,7 +4255,7 @@ LAB_00428c0a:
               }
             }
           }
-          local_21c = *(RakNetGUID **)(iVar29 + *(int *)((char *)this_ + 0x48));
+          local_21c = *(RakNetGUID **)(iVar29 + (*(int *)&this_->shipSyncNodesBegin));
           if (local_214 != (RakNetGUID *)local_220) {
             sVar30 = *(int *)((int)local_21c + 0x20) - (int)local_220;
             memmove(local_214,local_220,sVar30);
@@ -4327,10 +4325,10 @@ LAB_00428c0a:
       local_260 = (MetaGameAction **)0x0;
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
       local_218 = (NetworkData *)0x0;
-      iVar14 = *(int *)(*(int *)(*(int *)((char *)this_ + 0x48) + iVar29) + 0x18);
+      iVar14 = *(int *)(*(int *)((*(int *)&this_->shipSyncNodesBegin) + iVar29) + 0x18);
       if (*(int *)(iVar14 + 0x218) - *(int *)(iVar14 + 0x214) >> 2 != 0) {
         do {
-          iVar14 = *(int *)(iVar29 + *(int *)((char *)this_ + 0x48));
+          iVar14 = *(int *)(iVar29 + (*(int *)&this_->shipSyncNodesBegin));
           local_220 = *(CargoState **)(iVar14 + 0x18);
           local_22c = *(void **)(iVar14 + 0x38);
           local_21c = *(RakNetGUID **)(iVar14 + 0x34);
@@ -4350,7 +4348,7 @@ LAB_00428c0a:
             debugPrint("NETWORK","Preparing to sync new sensorID: %d (%s)");
           }
           ppMVar7 = *(MetaGameAction ***)
-                     (*(int *)(*(int *)(*(int *)(iVar29 + *(int *)((char *)this_ + 0x48)) + 0x18) + 0x214) +
+                     (*(int *)(*(int *)(*(int *)(iVar29 + (*(int *)&this_->shipSyncNodesBegin)) + 0x18) + 0x214) +
                      (int)local_218 * 4);
           if ((RakNetGUID *)local_224 == local_214) {
             ghidra::lib::vector___Emplace_reallocate
@@ -4365,8 +4363,8 @@ LAB_00428c0a:
           }
 LAB_00429066:
           local_218 = (NetworkData *)((int)local_218 + 1);
-          iVar14 = *(int *)(*(int *)(*(int *)((char *)this_ + 0x48) + iVar29) + 0x18);
-        } while (local_218 < (uint)(*(int *)(iVar14 + 0x218) - *(int *)(iVar14 + 0x214) >> 2));
+          iVar14 = *(int *)(*(int *)((*(int *)&this_->shipSyncNodesBegin) + iVar29) + 0x18);
+        } while ((uint)local_218 < (uint)(*(int *)(iVar14 + 0x218) - *(int *)(iVar14 + 0x214) >> 2));
         local_22c = local_268;
         pRVar26 = local_214;
       }
@@ -4376,7 +4374,7 @@ LAB_00429066:
       if (local_214 != (RakNetGUID *)0x0) {
         do {
           pRVar26 = *(RakNetGUID **)((int)local_22c + (int)local_228 * 4);
-          local_208 = *(NetworkData **)(iVar29 + *(int *)((char *)this_ + 0x48));
+          local_208 = *(NetworkData **)(iVar29 + (*(int *)&this_->shipSyncNodesBegin));
           if (pRVar26 != (RakNetGUID *)0xffffffff) {
             local_230 = *(RakNetGUID **)(*(int *)(local_208 + 0x18) + 0x214);
             pRVar26 = (RakNetGUID *)0x0;
@@ -4392,19 +4390,18 @@ LAB_00429066:
                 goto LAB_00429147;
                 pRVar26 = (RakNetGUID *)((int)local_21c + 1);
                 local_21c = pRVar26;
-              } while (pRVar26 < local_220);
+              } while ((CargoState *)pRVar26 < local_220);
             }
           }
           local_218 = (NetworkData *)0x0;
 LAB_00429147:
-          startSyncingSensorDataState
-                    ((NetworkServer *)pRVar26,(ShipSyncNode *)local_208,(SensorData *)local_218);
-          local_21c = *(RakNetGUID **)((char *)this_ + 0x3c);
+          ((NetworkServer *)pRVar26)->startSyncingSensorDataState((ShipSyncNode *)local_208,(SensorData *)local_218);
+          local_21c = (*(RakNetGUID **)&this_->clientsBegin);
           local_208 = (NetworkData *)0x0;
-          if (*(int *)((char *)this_ + 0x40) - (int)local_21c >> 2 != 0) {
+          if ((*(int *)&this_->clientsEnd) - (int)local_21c >> 2 != 0) {
             do {
               pRVar26 = *(RakNetGUID **)((int)local_21c + (int)local_208 * 4);
-              pNVar16 = *(NetworkData **)(*(int *)(iVar29 + *(int *)((char *)this_ + 0x48)) + 0x18);
+              pNVar16 = *(NetworkData **)(*(int *)(iVar29 + (*(int *)&this_->shipSyncNodesBegin)) + 0x18);
               if (*(int *)((int)&pRVar26[4].g + 4) == *(int *)(pNVar16 + 0x250)) {
                 if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                   ghidra::Singleton<void>::instance = operator_new(1);
@@ -4412,24 +4409,22 @@ LAB_00429147:
                   pNVar16 = local_208;
                 }
                 (pNVar16)->sendUpdateSensorDataBasic(*pRVar26, (SensorData *)local_218);
-                local_21c = (RakNetGUID *)(*(int *)((char *)this_ + 0x3c) + (int)local_208 * 4);
+                local_21c = (RakNetGUID *)((*(int *)&this_->clientsBegin) + (int)local_208 * 4);
                 if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                   ghidra::Singleton<void>::instance = operator_new(1);
                 }
-                NetworkData::sendUpdateSensorDataAdvanced
-                          ((NetworkData *)&stack0xfffffd44,**(RakNetGUID **)local_21c,
+                ((NetworkData *)&stack0xfffffd44)->sendUpdateSensorDataAdvanced(**(RakNetGUID **)local_21c,
                            (SensorData *)local_218);
-                local_21c = (RakNetGUID *)(*(int *)((char *)this_ + 0x3c) + (int)local_208 * 4);
+                local_21c = (RakNetGUID *)((*(int *)&this_->clientsBegin) + (int)local_208 * 4);
                 if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                   ghidra::Singleton<void>::instance = operator_new(1);
                 }
-                NetworkData::sendUpdateSensorWaveform
-                          ((NetworkData *)&stack0xfffffd44,**(RakNetGUID **)local_21c,
+                ((NetworkData *)&stack0xfffffd44)->sendUpdateSensorWaveform(**(RakNetGUID **)local_21c,
                            (SensorData *)local_218);
               }
-              local_21c = *(RakNetGUID **)((char *)this_ + 0x3c);
+              local_21c = (*(RakNetGUID **)&this_->clientsBegin);
               local_208 = local_208 + 1;
-            } while (local_208 < (NetworkData *)(*(int *)((char *)this_ + 0x40) - (int)local_21c >> 2));
+            } while (local_208 < (NetworkData *)((*(int *)&this_->clientsEnd) - (int)local_21c >> 2));
           }
           local_228 = (RakNetGUID *)((int)&local_228->g + 1);
         } while (local_228 < local_214);
@@ -4441,7 +4436,7 @@ LAB_00429147:
       local_21c = (RakNetGUID *)0x0;
       local_254 = (CargoState *)0x0;
       // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-      iVar14 = *(int *)((char *)this_ + 0x48);
+      iVar14 = (*(int *)&this_->shipSyncNodesBegin);
       local_208 = (NetworkData *)0x0;
       if (*(int *)(*(int *)(iVar14 + iVar29) + 0x38) - *(int *)(*(int *)(iVar14 + iVar29) + 0x34) >>
           2 != 0) {
@@ -4460,7 +4455,7 @@ LAB_00429147:
                 this_ = local_23c;
                 if (*piVar20 == *(int *)(local_220 + 4)) {
                   if (piVar20 != (int *)0x0) {
-                    piVar20 = *(int **)(*(int *)(*(int *)(*(int *)(local_23c + 0x48) + iVar29) +
+                    piVar20 = *(int **)(*(int *)(*(int *)((*(int *)&local_23c->shipSyncNodesBegin) + iVar29) +
                                                 0x34) + (int)local_208 * 4);
                     iVar14 = *piVar20;
                     iVar8 = *(int *)(iVar14 + 0x124);
@@ -4518,74 +4513,69 @@ LAB_00429147:
                       piVar20[0x4f] = (int)*(float *)(iVar14 + 0x128);
                       local_201 = true;
                     }
-                    local_231 = SensorDataStates::checkAdvancedDetails
-                                          (*(SensorDataStates **)
-                                            (*(int *)(*(int *)(*(int *)(local_23c + 0x48) + iVar29)
-                                                     + 0x34) + (int)local_208 * 4));
-                    local_209 = SensorDataStates::checkWaveform
-                                          (*(SensorDataStates **)
-                                            (*(int *)(*(int *)(*(int *)(pNVar15 + 0x48) + iVar29) +
-                                                     0x34) + (int)local_208 * 4));
+                    local_231 = (*(SensorDataStates **)
+                                            (*(int *)(*(int *)((*(int *)&local_23c->shipSyncNodesBegin) + iVar29)
+                                                     + 0x34) + (int)local_208 * 4))->checkAdvancedDetails();
+                    local_209 = (*(SensorDataStates **)
+                                            (*(int *)(*(int *)((*(int *)&pNVar15->shipSyncNodesBegin) + iVar29) +
+                                                     0x34) + (int)local_208 * 4))->checkWaveform();
                     if ((((local_201 != false) || (local_231 != '\0')) || ((bool)local_209)) ||
-                       (param_1._0_1_ != '\0')) {
-                      local_228 = *(RakNetGUID **)(pNVar15 + 0x3c);
+                       (param_1b != '\0')) {
+                      local_228 = (*(RakNetGUID **)&pNVar15->clientsBegin);
                       local_214 = (RakNetGUID *)0x0;
-                      if (*(int *)(pNVar15 + 0x40) - (int)local_228 >> 2 != 0) {
+                      if ((*(int *)&pNVar15->clientsEnd) - (int)local_228 >> 2 != 0) {
                         do {
                           pNVar19 = local_23c;
-                          local_220 = *(CargoState **)(iVar29 + *(int *)(pNVar15 + 0x48));
+                          local_220 = *(CargoState **)(iVar29 + (*(int *)&pNVar15->shipSyncNodesBegin));
                           pRVar26 = *(RakNetGUID **)((int)&local_228->g + (int)local_214 * 4);
                           local_230 = pRVar26;
                           if ((*(int *)((int)&pRVar26[4].g + 4) ==
                                *(int *)(*(int *)(local_220 + 0x18) + 0x250)) &&
                              (*(char *)((int)&pRVar26[6].g + 1) != '\0')) {
-                            if ((local_201 != false) || (param_1._0_1_ != '\0')) {
+                            if ((local_201 != false) || (param_1b != '\0')) {
                               local_220 = (CargoState *)
                                           (*(int *)(local_220 + 0x34) + (int)local_208 * 4);
                               if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                                 ghidra::Singleton<void>::instance = operator_new(1);
                                 pRVar26 = *(RakNetGUID **)((int)&local_228->g + (int)local_214 * 4);
                               }
-                              NetworkData::sendUpdateSensorDataBasic
-                                        ((NetworkData *)pRVar26,*pRVar26,
+                              ((NetworkData *)pRVar26)->sendUpdateSensorDataBasic(*pRVar26,
                                          (SensorData *)**(undefined4 **)local_220);
                               pNVar15 = pNVar19;
                             }
                             pNVar19 = local_23c;
-                            if ((local_231 != '\0') || (param_1._0_1_ != '\0')) {
+                            if ((local_231 != '\0') || (param_1b != '\0')) {
                               local_220 = (CargoState *)
-                                          (*(int *)(*(int *)(*(int *)(pNVar15 + 0x48) + iVar29) +
+                                          (*(int *)(*(int *)((*(int *)&pNVar15->shipSyncNodesBegin) + iVar29) +
                                                    0x34) + (int)local_208 * 4);
                               local_228 = (RakNetGUID *)
-                                          (*(int *)(pNVar15 + 0x3c) + (int)local_214 * 4);
+                                          ((*(int *)&pNVar15->clientsBegin) + (int)local_214 * 4);
                               if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                                 ghidra::Singleton<void>::instance = operator_new(1);
                               }
-                              NetworkData::sendUpdateSensorDataAdvanced
-                                        ((NetworkData *)&stack0xfffffd44,**(RakNetGUID **)local_228,
+                              ((NetworkData *)&stack0xfffffd44)->sendUpdateSensorDataAdvanced(**(RakNetGUID **)local_228,
                                          (SensorData *)**(undefined4 **)local_220);
                               pNVar15 = pNVar19;
                             }
                             pNVar19 = local_23c;
-                            if ((local_209 != '\0') || (param_1._0_1_ != '\0')) {
+                            if ((local_209 != '\0') || (param_1b != '\0')) {
                               local_220 = (CargoState *)
-                                          (*(int *)(*(int *)(*(int *)(pNVar15 + 0x48) + iVar29) +
+                                          (*(int *)(*(int *)((*(int *)&pNVar15->shipSyncNodesBegin) + iVar29) +
                                                    0x34) + (int)local_208 * 4);
                               local_228 = (RakNetGUID *)
-                                          (*(int *)(pNVar15 + 0x3c) + (int)local_214 * 4);
+                                          ((*(int *)&pNVar15->clientsBegin) + (int)local_214 * 4);
                               if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                                 ghidra::Singleton<void>::instance = operator_new(1);
                               }
-                              NetworkData::sendUpdateSensorWaveform
-                                        ((NetworkData *)&stack0xfffffd44,**(RakNetGUID **)local_228,
+                              ((NetworkData *)&stack0xfffffd44)->sendUpdateSensorWaveform(**(RakNetGUID **)local_228,
                                          (SensorData *)**(undefined4 **)local_220);
                               pNVar15 = pNVar19;
                             }
                           }
-                          local_228 = *(RakNetGUID **)(pNVar15 + 0x3c);
+                          local_228 = (*(RakNetGUID **)&pNVar15->clientsBegin);
                           local_214 = (RakNetGUID *)((int)&local_214->g + 1);
                         } while (local_214 <
-                                 (RakNetGUID *)(*(int *)(pNVar15 + 0x40) - (int)local_228 >> 2));
+                                 (RakNetGUID *)((*(int *)&pNVar15->clientsEnd) - (int)local_228 >> 2));
                       }
                     }
                     goto LAB_00429874;
@@ -4613,7 +4603,7 @@ LAB_00429147:
             pNVar15 = local_23c;
           }
 LAB_00429874:
-          iVar14 = *(int *)(pNVar15 + 0x48);
+          iVar14 = (*(int *)&pNVar15->shipSyncNodesBegin);
           local_208 = local_208 + 1;
           this_ = pNVar15;
         } while (local_208 <
@@ -4627,22 +4617,22 @@ LAB_00429874:
       local_25c = local_230;
       if (local_218 != (NetworkData *)0x0) {
         do {
-          iVar14 = *(int *)((char *)this_ + 0x3c);
+          iVar14 = (*(int *)&this_->clientsBegin);
           local_220 = (CargoState *)0x0;
           pNVar15 = this_;
-          if (*(int *)((char *)this_ + 0x40) - iVar14 >> 2 != 0) {
+          if ((*(int *)&this_->clientsEnd) - iVar14 >> 2 != 0) {
 LAB_004298e3:
             local_228 = *(RakNetGUID **)((int)local_220 * 4 + iVar14);
             this_ = pNVar15;
             if (*(int *)((int)&local_228[4].g + 4) ==
-                *(int *)(*(int *)(*(int *)(*(int *)(pNVar15 + 0x48) + iVar29) + 0x18) + 0x250)) {
+                *(int *)(*(int *)(*(int *)((*(int *)&pNVar15->shipSyncNodesBegin) + iVar29) + 0x18) + 0x250)) {
               if (OISConfiguration::multiDebug != false) {
                 uVar18 = (uint)DAT_0065e444;
                 DAT_0065e444 = DAT_0065e444 + 1;
                 RakNet::RakNetGUID::ToString(local_228,&DAT_00662560 + (uVar18 & 7) * 0x40);
                 debugPrint("NETWORK","Sent removeSensorData for sensorID %d to client %s");
               }
-              iVar29 = *(int *)(pNVar15 + 0x3c);
+              iVar29 = (*(int *)&pNVar15->clientsBegin);
               iVar14 = (int)local_220 * 4;
               if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                 ghidra::Singleton<void>::instance = operator_new(1);
@@ -4656,7 +4646,7 @@ LAB_004298e3:
               pMStack_278 = (MetaGameAction *)piVar20[3];
               ghidra::any_singleton();
               pNVar19 = ghidra::any_singleton();
-              piVar20 = *(int **)(pNVar19 + 0x90);
+              piVar20 = (*(int **)&pNVar19->rakPeer);
               uStack_2e0 = 0x4299d7;
               RakNet::AddressOrGUID::AddressOrGUID
                         ((AddressOrGUID *)&uStack_2d8,(RakNetGUID *)&local_284);
@@ -4665,7 +4655,7 @@ LAB_004298e3:
               (**(code **)(*piVar20 + 0x50))();
               this_ = local_23c;
               uVar22 = 0;
-              local_208 = *(NetworkData **)(local_238 + *(int *)(pNVar15 + 0x48));
+              local_208 = *(NetworkData **)(local_238 + (*(int *)&pNVar15->shipSyncNodesBegin));
               local_228 = *(RakNetGUID **)(local_208 + 0x34);
               uVar18 = *(int *)(local_208 + 0x38) - (int)local_228 >> 2;
               if (uVar18 != 0) {
@@ -4695,9 +4685,9 @@ LAB_004298e3:
           }
 LAB_00429a85:
           local_214 = (RakNetGUID *)((int)local_214 + 1);
-        } while (local_214 < local_218);
+        } while ((NetworkData *)local_214 < local_218);
       }
-      iVar14 = *(int *)((char *)this_ + 0x48);
+      iVar14 = (*(int *)&this_->shipSyncNodesBegin);
       local_218 = (NetworkData *)0x0;
       if (*(int *)(*(int *)(iVar29 + iVar14) + 0x50) - *(int *)(*(int *)(iVar29 + iVar14) + 0x4c) >>
           2 != 0) {
@@ -4707,19 +4697,19 @@ LAB_00429a85:
           piVar20 = ghidra::lib::map__operator_x5b_x5d
                               ((ghidra::lib::map_t *)(*(int *)(local_220 + 8) + 0x14c),(int *)local_220);
           if (*piVar20 == *(int *)(local_220 + 4)) {
-            if (param_1._0_1_ != '\0') goto LAB_00429c39;
+            if (param_1b != '\0') goto LAB_00429c39;
           }
           else {
             piVar20 = ghidra::lib::map__operator_x5b_x5d
                                 ((ghidra::lib::map_t *)(*(int *)(local_220 + 8) + 0x14c),(int *)local_220);
             *(int *)(local_220 + 4) = *piVar20;
 LAB_00429c39:
-            local_228 = *(RakNetGUID **)((char *)this_ + 0x3c);
+            local_228 = (*(RakNetGUID **)&this_->clientsBegin);
             local_220 = (CargoState *)0x0;
-            if (*(int *)((char *)this_ + 0x40) - (int)local_228 >> 2 != 0) {
+            if ((*(int *)&this_->clientsEnd) - (int)local_228 >> 2 != 0) {
               do {
                 piVar20 = *(int **)((int)&local_228->g + (int)local_220 * 4);
-                local_240 = *(RakNetGUID **)(iVar29 + *(int *)((char *)this_ + 0x48));
+                local_240 = *(RakNetGUID **)(iVar29 + (*(int *)&this_->shipSyncNodesBegin));
                 if (piVar20[0x11] == *(int *)(*(int *)&local_240[1].systemIndex + 0x250)) {
                   iVar29 = *(int *)&local_240[4].field_0xc;
                   iVar14 = (int)local_218 * 4;
@@ -4737,7 +4727,7 @@ LAB_00429c39:
                   local_1f = *puVar10;
                   ghidra::any_singleton();
                   pNVar15 = ghidra::any_singleton();
-                  piVar20 = *(int **)(pNVar15 + 0x90);
+                  piVar20 = (*(int **)&pNVar15->rakPeer);
                   uStack_2e0 = 0x429d00;
                   RakNet::AddressOrGUID::AddressOrGUID
                             ((AddressOrGUID *)&uStack_2d8,(RakNetGUID *)&local_284);
@@ -4746,14 +4736,14 @@ LAB_00429c39:
                   (**(code **)(*piVar20 + 0x50))();
                   iVar29 = local_238;
                 }
-                local_228 = *(RakNetGUID **)((char *)this_ + 0x3c);
+                local_228 = (*(RakNetGUID **)&this_->clientsBegin);
                 local_220 = local_220 + 1;
-              } while (local_220 < (CargoState *)(*(int *)((char *)this_ + 0x40) - (int)local_228 >> 2));
+              } while (local_220 < (CargoState *)((*(int *)&this_->clientsEnd) - (int)local_228 >> 2));
             }
           }
-          iVar14 = *(int *)((char *)this_ + 0x48);
+          iVar14 = (*(int *)&this_->shipSyncNodesBegin);
           local_218 = (NetworkData *)((int)local_218 + 1);
-        } while (local_218 <
+        } while ((MetaGameAction **)local_218 <
                  (MetaGameAction **)
                  (*(int *)(*(int *)(iVar29 + iVar14) + 0x50) -
                   *(int *)(*(int *)(iVar29 + iVar14) + 0x4c) >> 2));
@@ -4762,19 +4752,18 @@ LAB_00429c39:
       if (*(int *)(*(int *)(iVar29 + iVar14) + 0x44) - *(int *)(*(int *)(iVar29 + iVar14) + 0x40) >>
           2 != 0) {
         do {
-          bVar12 = WeaponState::checkState
-                             (*(WeaponState **)
-                               (*(int *)(*(int *)(iVar29 + iVar14) + 0x40) + (int)local_214 * 4));
-          if ((bVar12) || (param_1._0_1_ != '\0')) {
-            iVar14 = *(int *)((char *)this_ + 0x3c);
+          bVar12 = (*(WeaponState **)
+                               (*(int *)(*(int *)(iVar29 + iVar14) + 0x40) + (int)local_214 * 4))->checkState();
+          if ((bVar12) || (param_1b != '\0')) {
+            iVar14 = (*(int *)&this_->clientsBegin);
             local_218 = (NetworkData *)0x0;
-            if (*(int *)((char *)this_ + 0x40) - iVar14 >> 2 != 0) {
+            if ((*(int *)&this_->clientsEnd) - iVar14 >> 2 != 0) {
               do {
                 local_220 = *(CargoState **)((int)local_218 * 4 + iVar14);
                 if ((*(int *)(local_220 + 0x44) ==
-                     *(int *)(*(int *)(*(int *)(iVar29 + *(int *)((char *)this_ + 0x48)) + 0x18) + 0x250)) &&
+                     *(int *)(*(int *)(*(int *)(iVar29 + (*(int *)&this_->shipSyncNodesBegin)) + 0x18) + 0x250)) &&
                    (local_240 = *(RakNetGUID **)(iVar14 + (int)local_218 * 4),
-                   local_220[0x61] != (byte)0x0)) {
+                   ((byte *)local_220)[0x61] != (byte)0x0)) {
                   if (OISConfiguration::multiDebug != false) {
                     uVar18 = (uint)DAT_0065e444;
                     DAT_0065e444 = DAT_0065e444 + 1;
@@ -4782,9 +4771,9 @@ LAB_00429c39:
                     debugPrint("NETWORK"," ...sending weapon data to %s");
                     iVar29 = local_238;
                   }
-                  iVar29 = *(int *)(*(int *)(*(int *)((char *)this_ + 0x48) + iVar29) + 0x40);
+                  iVar29 = *(int *)(*(int *)((*(int *)&this_->shipSyncNodesBegin) + iVar29) + 0x40);
                   iVar14 = (int)local_214 * 4;
-                  local_240 = (RakNetGUID *)(*(int *)((char *)this_ + 0x3c) + (int)local_218 * 4);
+                  local_240 = (RakNetGUID *)((*(int *)&this_->clientsBegin) + (int)local_218 * 4);
                   if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
                     ghidra::Singleton<void>::instance = operator_new(1);
                   }
@@ -4794,20 +4783,20 @@ LAB_00429c39:
                   pMStack_280 = (MetaGameAction *)piVar20[1];
                   pMStack_27c = (MetaGameAction *)piVar20[2];
                   pMStack_278 = (MetaGameAction *)piVar20[3];
-                  cocos2d::Vec2::Vec2((Vec2 *)&local_b7);
+                  new ((Vec2 *)&local_b7) cocos2d::Vec2();
                   local_bb = *(undefined4 *)(iVar14 + 8);
                   local_b7 = *(undefined4 *)(iVar14 + 0x24);
                   local_b3 = *(undefined4 *)(iVar14 + 0x28);
                   local_bc = 0x9c;
                   ghidra::str::ctor
                             ((std::string *)&stack0xfffffd40,(std::string *)(iVar14 + 0x2c));
-                  safeStrCpy();
+                  safeStrCpy(nullptr, *(std::string *)(&stack0xfffffd40), 0);
                   ghidra::str::ctor
                             ((std::string *)&stack0xfffffd40,(std::string *)(iVar14 + 0xc));
-                  safeStrCpy();
+                  safeStrCpy(nullptr, *(std::string *)(&stack0xfffffd40), 0);
                   ghidra::str::ctor
                             ((std::string *)&stack0xfffffd40,(std::string *)(iVar14 + 0x44));
-                  safeStrCpy();
+                  safeStrCpy(nullptr, *(std::string *)(&stack0xfffffd40), 0);
                   local_7d = *(undefined4 *)(iVar14 + 0x5c);
                   local_74 = *(undefined4 *)(iVar14 + 0x68);
                   local_79 = *(undefined4 *)(iVar14 + 0x60);
@@ -4823,24 +4812,24 @@ LAB_00429c39:
                   }
                   ghidra::any_singleton();
                   pNVar15 = ghidra::any_singleton();
-                  piVar20 = *(int **)(pNVar15 + 0x90);
+                  piVar20 = (*(int **)&pNVar15->rakPeer);
                   uStack_2e0 = 0x429fd6;
                   RakNet::AddressOrGUID::AddressOrGUID
                             ((AddressOrGUID *)&uStack_2d8,(RakNetGUID *)&local_284);
                   uStack_2e0 = 3;
                   uStack_2e4 = 1;
                   (**(code **)(*piVar20 + 0x50))();
-                  cocos2d::Vec2::~Vec2((Vec2 *)&local_b7);
+                  ((Vec2 *)&local_b7)->~Vec2();
                   iVar29 = local_238;
                 }
                 local_218 = (NetworkData *)((int)local_218 + 1);
-                iVar14 = *(int *)((char *)this_ + 0x3c);
-              } while (local_218 < (MetaGameAction **)(*(int *)((char *)this_ + 0x40) - iVar14 >> 2));
+                iVar14 = (*(int *)&this_->clientsBegin);
+              } while ((MetaGameAction **)local_218 < (MetaGameAction **)((*(int *)&this_->clientsEnd) - iVar14 >> 2));
             }
           }
-          iVar14 = *(int *)((char *)this_ + 0x48);
+          iVar14 = (*(int *)&this_->shipSyncNodesBegin);
           local_214 = (RakNetGUID *)((int)local_214 + 1);
-        } while (local_214 <
+        } while ((CargoState *)local_214 <
                  (CargoState *)
                  (*(int *)(*(int *)(iVar14 + iVar29) + 0x44) -
                   *(int *)(*(int *)(iVar14 + iVar29) + 0x40) >> 2));
@@ -4892,105 +4881,105 @@ LAB_0042a237:
         local_270 = (NetworkData *)0x0;
         local_26c = (NetworkData *)0x0;
       }
-      iVar14 = *(int *)((char *)this_ + 0x48);
+      iVar14 = (*(int *)&this_->shipSyncNodesBegin);
       local_248 = local_248 + 1;
-    } while (local_248 < (undefined1 *)(*(int *)((char *)this_ + 0x4c) - iVar14 >> 2));
+    } while (local_248 < (undefined1 *)((*(int *)&this_->shipSyncNodesEnd) - iVar14 >> 2));
   }
   local_202 = false;
   pNVar19 = ghidra::any_singleton();
   pNVar15 = pNVar19;
-  if (0xf < *(uint *)(pNVar19 + 0x14)) {
-    pNVar15 = *(NetworkServer **)pNVar19;
+  if (0xf < (*(uint *)((char *)&pNVar19->serverName + 0x14))) {
+    pNVar15 = (*(NetworkServer **)&pNVar19->serverName);
   }
   bVar12 = ghidra::lib::_Traits_equal_t
-                     ((char *)pNVar15,*(uint *)(pNVar19 + 0x10),(char *)pbVar13,(uint)unaff_EDI);
+                     ((char *)pNVar15,(*(uint *)((char *)&pNVar19->serverName + 0x10)),(char *)pbVar13,(uint)unaff_EDI);
   if (!bVar12) {
     pNVar15 = ghidra::any_singleton();
-    if ((std::string *)((char *)this_ + 0x54) != (std::string *)pNVar15) {
+    if (&this_->serverInfoName != (std::string *)pNVar15) {
       pNVar19 = pNVar15;
-      if (0xf < *(uint *)(pNVar15 + 0x14)) {
-        pNVar19 = *(NetworkServer **)pNVar15;
+      if (0xf < (*(uint *)((char *)&pNVar15->serverName + 0x14))) {
+        pNVar19 = (*(NetworkServer **)&pNVar15->serverName);
       }
       ghidra::str::assign
-                ((std::string *)((char *)this_ + 0x54),(char *)pNVar19,*(uint *)(pNVar15 + 0x10));
+                (&this_->serverInfoName,(char *)pNVar19,(*(uint *)((char *)&pNVar15->serverName + 0x10)));
     }
     local_202 = true;
   }
   pNVar15 = ghidra::any_singleton();
-  if (*(int *)((char *)this_ + 0x6c) != *(int *)(pNVar15 + 0x40) - *(int *)(pNVar15 + 0x3c) >> 2) {
+  if (this_->serverInfoClientCount != (*(int *)&pNVar15->clientsEnd) - (*(int *)&pNVar15->clientsBegin) >> 2) {
     pNVar15 = ghidra::any_singleton();
     local_202 = true;
-    *(int *)((char *)this_ + 0x6c) = *(int *)(pNVar15 + 0x40) - *(int *)(pNVar15 + 0x3c) >> 2;
+    this_->serverInfoClientCount = (*(int *)&pNVar15->clientsEnd) - (*(int *)&pNVar15->clientsBegin) >> 2;
   }
   pNVar15 = ghidra::any_singleton();
   cVar24 = local_202;
-  if (*(int *)((char *)this_ + 0x70) != *(int *)(pNVar15 + 0x28)) {
+  if (this_->serverInfoField_0x1c != pNVar15->field_0x28) {
     pNVar15 = ghidra::any_singleton();
-    *(undefined4 *)((char *)this_ + 0x70) = *(undefined4 *)(pNVar15 + 0x28);
+    this_->serverInfoField_0x1c = pNVar15->field_0x28;
     cVar24 = '\x01';
   }
-  if (*(int *)((char *)this_ + 0x74) == *(int *)(g_gameLogic + 0xa0)) {
-    if ((cVar24 != '\0') || (param_1._0_1_ != '\0')) goto LAB_0042a265;
+  if (this_->serverInfoField_0x20 == *(int *)((char *)g_gameLogic + 0xa0)) {
+    if ((cVar24 != '\0') || (param_1b != '\0')) goto LAB_0042a265;
   }
   else {
-    *(int *)((char *)this_ + 0x74) = *(int *)(g_gameLogic + 0xa0);
+    this_->serverInfoField_0x20 = *(int *)((char *)g_gameLogic + 0xa0);
 LAB_0042a265:
     if (OISConfiguration::multiDebug != false) {
       debugPrint("NETWORK","Server info basic updated. Sending.");
     }
     local_210 = (NetworkData *)0x0;
-    if (*(int *)((char *)this_ + 0x40) - *(int *)((char *)this_ + 0x3c) >> 2 != 0) {
-      local_240 = (RakNetGUID *)((char *)this_ + 0x84);
+    if ((*(int *)&this_->clientsEnd) - (*(int *)&this_->clientsBegin) >> 2 != 0) {
+      local_240 = (RakNetGUID *)&this_->serverInfoVec2Begin;
       do {
         local_250 = (NetworkData *)&uStack_2e4;
         local_248 = (undefined1 *)&uStack_2e4;
         ghidra::str::ctor
-                  ((std::string *)&uStack_2e4,(std::string *)((char *)this_ + 0x54));
+                  ((std::string *)&uStack_2e4,&this_->serverInfoName);
         // [seh] local_8 = 4;
-        ghidra::lib::vector__vector((ghidra::vector *)&stack0xfffffd40,(ghidra::vector *)((char *)this_ + 0x78));
+        ghidra::lib::vector__vector((ghidra::vector *)&stack0xfffffd40,(ghidra::vector *)&this_->serverInfoVec1Begin);
         // [seh] local_8 = CONCAT31(local_8._1_3_,5);
         ghidra::lib::vector__vector((ghidra::vector *)&stack0xfffffd4c,(ghidra::vector *)local_240);
         // [seh] local_8 = 6;
-        local_24c = *(int *)((char *)this_ + 0x3c);
+        local_24c = (*(int *)&this_->clientsBegin);
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(1);
         }
         pNVar16 = local_210;
         // [seh] local_8._0_1_ = 0xff;
         // [seh] local_8._1_3_ = 0xffffff;
-        NetworkData::sendServerInfoBasic();
+        ((NetworkData *)0)->sendServerInfoBasic(RakNet::RakNetGUID(), ServerInfoState());
         local_210 = pNVar16 + 1;
-      } while (local_210 < (NetworkData *)(*(int *)((char *)this_ + 0x40) - *(int *)((char *)this_ + 0x3c) >> 2));
+      } while (local_210 < (NetworkData *)((*(int *)&this_->clientsEnd) - (*(int *)&this_->clientsBegin) >> 2));
     }
   }
-  bVar12 = ((ServerInfoState *)((char *)this_ + 0x54))->checkAdvancedDetails();
-  if ((bVar12) || (param_1._0_1_ != '\0')) {
+  bVar12 = ((ServerInfoState *)&this_->serverInfoName)->checkAdvancedDetails();
+  if ((bVar12) || (param_1b != '\0')) {
     if (OISConfiguration::multiDebug != false) {
       debugPrint("NETWORK","Server info advanced updated. Sending.");
     }
     local_210 = (NetworkData *)0x0;
-    if (*(int *)((char *)this_ + 0x40) - *(int *)((char *)this_ + 0x3c) >> 2 != 0) {
-      local_240 = (RakNetGUID *)((char *)this_ + 0x84);
+    if ((*(int *)&this_->clientsEnd) - (*(int *)&this_->clientsBegin) >> 2 != 0) {
+      local_240 = (RakNetGUID *)&this_->serverInfoVec2Begin;
       do {
         local_250 = (NetworkData *)&uStack_2e4;
         local_248 = (undefined1 *)&uStack_2e4;
         ghidra::str::ctor
-                  ((std::string *)&uStack_2e4,(std::string *)((char *)this_ + 0x54));
+                  ((std::string *)&uStack_2e4,&this_->serverInfoName);
         // [seh] local_8 = 7;
-        ghidra::lib::vector__vector((ghidra::vector *)&stack0xfffffd40,(ghidra::vector *)((char *)this_ + 0x78));
+        ghidra::lib::vector__vector((ghidra::vector *)&stack0xfffffd40,(ghidra::vector *)&this_->serverInfoVec1Begin);
         // [seh] local_8 = CONCAT31(local_8._1_3_,8);
         ghidra::lib::vector__vector((ghidra::vector *)&stack0xfffffd4c,(ghidra::vector *)local_240);
         // [seh] local_8 = 9;
-        local_24c = *(int *)((char *)this_ + 0x3c);
+        local_24c = (*(int *)&this_->clientsBegin);
         if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
           ghidra::Singleton<void>::instance = operator_new(1);
         }
         pNVar16 = local_210;
         // [seh] local_8._0_1_ = 0xff;
         // [seh] local_8._1_3_ = 0xffffff;
-        NetworkData::sendServerInfoAdvanced();
+        ((NetworkData *)0)->sendServerInfoAdvanced(RakNet::RakNetGUID(), ServerInfoState());
         local_210 = pNVar16 + 1;
-      } while (local_210 < (NetworkData *)(*(int *)((char *)this_ + 0x40) - *(int *)((char *)this_ + 0x3c) >> 2));
+      } while (local_210 < (NetworkData *)((*(int *)&this_->clientsEnd) - (*(int *)&this_->clientsBegin) >> 2));
     }
   }
 LAB_0042a46c:
@@ -5020,7 +5009,7 @@ LAB_00429b40:
     }
   }
 LAB_00429bc3:
-  local_24c = *(int *)(*(int *)(local_23c + 0x48) + (int)local_248 * 4);
+  local_24c = *(int *)((*(int *)&local_23c->shipSyncNodesBegin) + (int)local_248 * 4);
   if (local_228 != pRVar26) {
     sVar30 = *(int *)(local_24c + 0x38) - (int)pRVar26;
     memmove(local_228,pRVar26,sVar30);
@@ -5032,10 +5021,10 @@ LAB_00429bc3:
   debugPrint("DETAIL","Removed sensor data sync node on server.");
   iVar29 = local_238;
 LAB_00429a65:
-  iVar14 = *(int *)((char *)this_ + 0x3c);
+  iVar14 = (*(int *)&this_->clientsBegin);
   local_220 = local_220 + 1;
   pNVar15 = this_;
-  if ((CargoState *)(*(int *)((char *)this_ + 0x40) - iVar14 >> 2) <= local_220) goto LAB_00429a85;
+  if ((CargoState *)((*(int *)&this_->clientsEnd) - iVar14 >> 2) <= local_220) goto LAB_00429a85;
   goto LAB_004298e3;
 }
 
@@ -5056,11 +5045,11 @@ void NetworkServer::removeClientInfo(RakNetGUID param_1)
   NetworkServer *pNVar9;
   
   uVar3 = 0;
-  puVar7 = *(undefined4 **)((char *)this + 0x3c);
-  uVar6 = *(int *)((char *)this + 0x40) - (int)puVar7 >> 2;
+  puVar7 = (*(undefined4 **)&this->clientsBegin);
+  uVar6 = (*(int *)&this->clientsEnd) - (int)puVar7 >> 2;
   if (uVar6 != 0) {
     while ((this_00 = (ClientInfo *)puVar7[uVar3], *(int *)this_00 != (int)param_1.g ||
-           (*(int *)(this_00 + 4) != param_1.g._4_4_))) {
+           (*(int *)((char *)this_00 + 4) != param_1.g._4_4_))) {
       uVar3 = uVar3 + 1;
       if (uVar6 <= uVar3) {
         return;
@@ -5068,8 +5057,8 @@ void NetworkServer::removeClientInfo(RakNetGUID param_1)
     }
     if (this_00 != (ClientInfo *)0x0) {
       if (OISConfiguration::multiDebug) {
-        pCVar8 = this_00 + 0x10;
-        if (0xf < *(uint *)(this_00 + 0x24)) {
+        pCVar8 = (ClientInfo *)((char *)this_00 + 0x10);
+        if (0xf < *(uint *)((char *)this_00 + 0x24)) {
           pCVar8 = *(ClientInfo **)pCVar8;
         }
         uVar3 = (uint)DAT_0065e444;
@@ -5077,9 +5066,9 @@ void NetworkServer::removeClientInfo(RakNetGUID param_1)
         RakNet::RakNetGUID::ToString(&param_1,&DAT_00662560 + (uVar3 & 7) * 0x40);
         debugPrint("NETWORK","Removed client with GUID %s, IP %s",&DAT_00662560 + (uVar3 & 7) * 0x40
                    ,pCVar8);
-        puVar7 = *(undefined4 **)((char *)this + 0x3c);
+        puVar7 = (*(undefined4 **)&this->clientsBegin);
       }
-      puVar1 = *(undefined4 **)((char *)this + 0x40);
+      puVar1 = (*(undefined4 **)&this->clientsEnd);
       pNVar5 = this;
       if (puVar7 != puVar1) {
         do {
@@ -5096,17 +5085,17 @@ void NetworkServer::removeClientInfo(RakNetGUID param_1)
           if (pNVar9 != (NetworkServer *)0x0) {
             do {
               if ((ClientInfo *)*puVar4 != this_00) {
-                *puVar7 = (ClientInfo *)*puVar4;
+                *puVar7 = (undefined4)((ClientInfo *)*puVar4);
                 puVar7 = puVar7 + 1;
               }
-              pNVar5 = pNVar5 + 1;
+              pNVar5 = (NetworkServer *)((char *)pNVar5 + 1);
               puVar4 = puVar4 + 1;
             } while (pNVar5 != pNVar9);
           }
           if (puVar7 != puVar1) {
-            iVar2 = *(int *)((char *)this + 0x40);
+            iVar2 = (*(int *)&this->clientsEnd);
             memmove(puVar7,puVar1,iVar2 - (int)puVar1);
-            *(int *)((char *)this + 0x40) = (iVar2 - (int)puVar1) + (int)puVar7;
+            (*(int *)&this->clientsEnd) = (iVar2 - (int)puVar1) + (int)puVar7;
             pNVar5 = this;
           }
         }
@@ -5119,9 +5108,11 @@ void NetworkServer::removeClientInfo(RakNetGUID param_1)
 
 
 // Ghidra: void __thiscall NetworkServer::parseRemoteCommand(undefined4 param_1_00,undefined1 *param_1,void *param_3)
-void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param_1, void * param_3)
+void NetworkServer::parseRemoteCommand(ClientInfo * hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  undefined1 * param_1 = (undefined1 *)hg_pdb_p0;
+  void * & param_3 = *(void * *)&hg_pdb_p1;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff6c[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
@@ -5169,7 +5160,7 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
   local_14 = pcVar2;
   ghidra::str::ctor((std::string *)&stack0xffffff6c,(std::string *)&param_3)
   ;
-  firstWordSeparated();
+  firstWordSeparated(*(std::string *)(&stack0xffffff6c));
   // [seh] local_8._0_1_ = 1;
   local_1c = 0;
   local_18 = 0xf;
@@ -5189,7 +5180,7 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
   }
   ghidra::str::assign((std::string *)local_2c,(char *)((int)puVar8 + 1),uVar5);
   // [seh] local_8._0_1_ = 2;
-  local_50 = local_2c;
+  local_50 = (undefined4 ***)local_2c;
   if (0xf < local_18) {
     local_50 = local_2c[0];
   }
@@ -5212,7 +5203,7 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
   }
   ghidra::str::ctor
             ((std::string *)&stack0xffffff6c,(std::string *)(local_6c[0] + 6));
-  splitStringBy();
+  splitStringBy(*(std::string *)(&stack0xffffff6c), ' ');
   // [seh] local_8._0_1_ = 3;
   bVar1 = ghidra::lib::_Traits_equal___x28_x29("me",2,in_stack_ffffff6c,in_stack_ffffff70);
   if (bVar1) {
@@ -5220,8 +5211,8 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
     if ((local_58 - (int)local_5c) / 0x18 + iVar12 != iVar12) {
       uStack_a8 = 0x42acb5;
       local_4c = (NetworkServer *)&stack0xffffff6c;
-      strUsingArgs(&stack0xffffff6c);
-      local_48 = local_ac;
+      strUsingArgs((char *)&stack0xffffff6c);
+      local_48 = (undefined1 *)local_ac;
       // [seh] local_8._0_1_ = 4;
       local_ac[0] = (std::string)0x0;
       ghidra::str::assign(local_ac,"",0);
@@ -5230,7 +5221,7 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
         ghidra::Singleton<void>::instance = operator_new(1);
       }
       // [seh] local_8._0_1_ = 3;
-      NetworkData::sendChatLineFromServer();
+      NetworkData::sendChatLineFromServer(*(std::string *)(&stack0xffffff6c), *(std::string *)(local_ac));
     }
   }
   else {
@@ -5250,7 +5241,7 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
       else {
         if (local_44 != (char ****)local_5c) {
           ppppcVar6 = (char ****)local_5c;
-          if ((char ***)0xf < local_5c[5]) {
+          if ((char ***)0xf < (char ***)local_5c[5]) {
             ppppcVar6 = (char ****)*local_5c;
           }
           ghidra::str::assign
@@ -5275,26 +5266,26 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
             // [seh] local_8._0_1_ = 7;
             ghidra::any_singleton();
             // [seh] local_8._0_1_ = 6;
-            NetworkData::sendMessageToClient();
+            NetworkData::sendMessageToClient(nullptr, *(std::string *)(&stack0xffffff6c));
           }
           else {
-            pbVar7 = &OISConfiguration::rconPassword;
+            pbVar7 = (std::string *)&OISConfiguration::rconPassword;
             if (0xf < DAT_00657794) {
-              pbVar7 = _rconPassword;
+              pbVar7 = (std::string *)(char *)&rconPassword;
             }
             bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar7,DAT_00657790,pcVar2,unaff_EDI);
             if (bVar1) {
               param_1[0x43] = 1;
               local_4c = (NetworkServer *)&stack0xffffff6c;
-              strUsingArgs(&stack0xffffff6c);
-              local_48 = local_ac;
+              strUsingArgs((char *)&stack0xffffff6c);
+              local_48 = (undefined1 *)local_ac;
               // [seh] local_8._0_1_ = 8;
               local_ac[0] = (std::string)0x0;
               ghidra::str::assign(local_ac,"system",6);
               // [seh] local_8._0_1_ = 9;
               ghidra::any_singleton();
               // [seh] local_8._0_1_ = 6;
-              NetworkData::sendChatLineFromServer();
+              NetworkData::sendChatLineFromServer(*(std::string *)(&stack0xffffff6c), *(std::string *)(local_ac));
             }
             else {
               local_4c = (NetworkServer *)&stack0xffffff6c;
@@ -5303,13 +5294,13 @@ void NetworkServer::parseRemoteCommand(undefined4 param_1_00, undefined1 * param
               // [seh] local_8._0_1_ = 10;
               ghidra::any_singleton();
               // [seh] local_8._0_1_ = 6;
-              NetworkData::sendMessageToClient();
+              NetworkData::sendMessageToClient(nullptr, *(std::string *)(&stack0xffffff6c));
             }
           }
         }
         else if ((param_1[0x43] != '\0') &&
                 (bVar1 = ghidra::lib::_Traits_equal___x28_x29("launch",6,pcVar2,unaff_EDI), bVar1)) {
-          forceSessionToBegin(local_4c);
+          ((NetworkServer *)0)->forceSessionToBegin();
         }
         if (0xf < local_30) {
           pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -5401,11 +5392,11 @@ void NetworkServer::forceSessionToBegin()
     ghidra::Singleton<void>::instance = operator_new(1);
   }
   // [seh] local_8 = 0xffffffff;
-  NetworkData::sendChatLineFromServer();
-  piVar2 = *(int **)((char *)this + 0x3c);
+  NetworkData::sendChatLineFromServer(*(std::string *)(local_3c), *(std::string *)(local_54));
+  piVar2 = (*(int **)&this->clientsBegin);
   uVar3 = 0;
-  uVar4 = (uint)((int)*(int **)((char *)this + 0x40) + (3 - (int)piVar2)) >> 2;
-  if (*(int **)((char *)this + 0x40) < piVar2) {
+  uVar4 = (uint)((int)(*(int **)&this->clientsEnd) + (3 - (int)piVar2)) >> 2;
+  if ((*(int **)&this->clientsEnd) < piVar2) {
     uVar4 = 0;
   }
   if (uVar4 != 0) {
@@ -5419,3 +5410,4 @@ void NetworkServer::forceSessionToBegin()
   // [seh] ExceptionList = local_10;
   return;
 }
+

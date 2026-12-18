@@ -13,9 +13,9 @@ ShipSyncNode::~ShipSyncNode()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  pvVar1 = *(void **)((char *)this + 0x58);
+  pvVar1 = this->sensorStatesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x60) - (int)pvVar1 & 0xfffffff8);
+    pnVar4 = (nothrow_t *)((*(int *)&this->sensorStatesCap) - (int)pvVar1 & 0xfffffff8);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -23,13 +23,13 @@ ShipSyncNode::~ShipSyncNode()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_00424389;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x58) = 0;
-    *(undefined4 *)((char *)this + 0x5c) = 0;
-    *(undefined4 *)((char *)this + 0x60) = 0;
+    (*(undefined4 *)&this->sensorStatesBegin) = 0;
+    (*(undefined4 *)&this->sensorStatesEnd) = 0;
+    (*(undefined4 *)&this->sensorStatesCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x4c);
+  pvVar1 = this->hullStatesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x54) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)&this->hullStatesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -37,13 +37,13 @@ ShipSyncNode::~ShipSyncNode()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_00424389;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x4c) = 0;
-    *(undefined4 *)((char *)this + 0x50) = 0;
-    *(undefined4 *)((char *)this + 0x54) = 0;
+    (*(undefined4 *)&this->hullStatesBegin) = 0;
+    (*(undefined4 *)&this->hullStatesEnd) = 0;
+    (*(undefined4 *)&this->hullStatesCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x40);
+  pvVar1 = this->weaponStatesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x48) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)&this->weaponStatesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -51,13 +51,13 @@ ShipSyncNode::~ShipSyncNode()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_00424389;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x40) = 0;
-    *(undefined4 *)((char *)this + 0x44) = 0;
-    *(undefined4 *)((char *)this + 0x48) = 0;
+    (*(undefined4 *)&this->weaponStatesBegin) = 0;
+    (*(undefined4 *)&this->weaponStatesEnd) = 0;
+    (*(undefined4 *)&this->weaponStatesCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x34);
+  pvVar1 = this->waypointStatesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x3c) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)&this->waypointStatesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -65,13 +65,13 @@ ShipSyncNode::~ShipSyncNode()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_00424389;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x34) = 0;
-    *(undefined4 *)((char *)this + 0x38) = 0;
-    *(undefined4 *)((char *)this + 0x3c) = 0;
+    (*(undefined4 *)&this->waypointStatesBegin) = 0;
+    (*(undefined4 *)&this->waypointStatesEnd) = 0;
+    (*(undefined4 *)&this->waypointStatesCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x28);
+  pvVar1 = this->syncNodesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x30) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)&this->syncNodesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -79,13 +79,13 @@ ShipSyncNode::~ShipSyncNode()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_00424389;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x28) = 0;
-    *(undefined4 *)((char *)this + 0x2c) = 0;
-    *(undefined4 *)((char *)this + 0x30) = 0;
+    (*(undefined4 *)&this->syncNodesBegin) = 0;
+    (*(undefined4 *)&this->syncNodesEnd) = 0;
+    (*(undefined4 *)&this->syncNodesCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x1c);
+  pvVar1 = this->modulesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x24) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)&this->modulesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -93,13 +93,13 @@ ShipSyncNode::~ShipSyncNode()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_00424389;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x1c) = 0;
-    *(undefined4 *)((char *)this + 0x20) = 0;
-    *(undefined4 *)((char *)this + 0x24) = 0;
+    (*(undefined4 *)&this->modulesBegin) = 0;
+    (*(undefined4 *)&this->modulesEnd) = 0;
+    (*(undefined4 *)&this->modulesCap) = 0;
   }
-  uVar2 = *(uint *)((char *)this + 0x14);
+  uVar2 = (*(uint *)((char *)&this->rego + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)this;
+    pvVar1 = (*(void * *)&this->rego);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -113,8 +113,8 @@ LAB_00424389:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *this = (byte)0x0;
+  (*(undefined4 *)((char *)&this->rego + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->rego + 0x14)) = 0xf;
+  (*(char *)&this->rego) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   return;
 }

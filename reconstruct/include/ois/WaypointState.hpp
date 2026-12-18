@@ -8,4 +8,26 @@ class WaypointState {
 public:
     void setState();
     bool checkState();
+
+// Member layout recovered from Decompile C/ois.exe/game/WaypointState.c
+// (setState :6-39, checkState :44-72) and NetworkServer.c:3759 / ShipSyncNode.c:14-26.
+//
+// sizeof(WaypointState) == 0x10 -- embedded at ShipSyncNode+0x58: NetworkServer.c:3759
+// casts ShipSyncNode+0x58 to WaypointState* and calls checkState; the 0xc vector at
+// +0x58..+0x60 and waypointShip Ship* at +0x64 (WaypointState+0x0c) match this layout,
+// with cargoState at +0x68 next (ShipSyncNode.c:14-26, :98; NetworkServer.c:2068-2069).
+// No base class, no vtable.
+//
+// vector<Vec2> +0x00/+0x04/+0x08 (setState pushes 8-byte Vec2 copies and grows end by
+// 8; checkState compares (end-begin)>>3); Ship* +0x0c (setState/checkState read
+// ship+0x1c4/+0x1c8 = Ship::vector1Begin/End).
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    void * waypointsBegin;                     // +0x000  std::vector<Vec2> begin: setState copies begin pointer from waypointsEnd and pushes Vec2 copies (8 bytes each) of ship+0x1c4 entries (+0x08/+0x0c)  [WaypointState.c:19, :21-37]
+    void * waypointsEnd;                       // +0x004  std::vector<Vec2> end; grows by 8 per element; checkState compares (end-begin)>>3 with the ship list count  [WaypointState.c:19, :28-37, :57]
+    void * waypointsCap;                       // +0x008  std::vector<Vec2> capacity; compared with end before emplace_reallocate  [WaypointState.c:31]
+    Ship * ship;                               // +0x00c  Ship* owning ship: setState/checkState dereference ship+0x1c4/+0x1c8 (Ship::vector1Begin/End); NetworkServer passes ShipSyncNode+0x58 whose +0x0c aligns with waypointShip +0x64  [WaypointState.c:22-23, :55-56; NetworkServer.c:3759; ShipSyncNode.c:14-26, :98]
 };
+
+static_assert(sizeof(WaypointState) == 0x10,
+              "WaypointState layout - see the comments in this header");

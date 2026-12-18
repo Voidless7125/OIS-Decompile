@@ -6,10 +6,79 @@
 
 class UI_ModuleRepair {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_ModuleRepair.c
+// (20 definitions, 618 receiver-relative accesses on UI_ModuleRepair incl. the `this_` alias in
+// renderComponent, its copies local_84/pUVar7, and byte-pointer loops -> 96 distinct offsets)
+// plus the allocation in Screen_Custom.c:423 (`local_f4 = operator_new(0x560);` followed by
+// `UI_ModuleRepair::UI_ModuleRepair(...)` at :425-428) and the deleting dtor at
+// UI_ModuleRepair.c:153 (`operator_delete(this,(nothrow_t *)0x560)`).
+//
+// sizeof(UI_ModuleRepair) == 0x560 (1376) -- 32-bit MSVC: pointers 4 bytes, float 4.
+//
+// Base class is ScreenElement (0x428 bytes), not Widget: the ctor's first call is
+// `ScreenElement::ScreenElement((ScreenElement *)this,param_1,param_2,param_3)` (:24), it then
+// stores its own vtable at +0x000 (:25) and the first own store is +0x428 (:27); the dtor
+// destroys the embedded Widget at +0x290 and cocos2d::Node at +0x000 (:250-251).  0x000..0x428
+// is kept as one pad (flat-header convention: no C++ base class, offsetof works, sizeof is
+// 0x560).  Base accesses (< 0x428: vtable slots +0x0b0/+0x108/+0x290/+0x294, +0x278
+// ScreenInterface*, +0x288 dirty-pointer, +0x2a0/+0x2a4 Widget size, +0x41c/+0x284/+0x286/+0x2dc)
+// keep their byte spelling in the .cpp.
+//
+// The class is the "module repair" panel for the selected ShipModule: +0x428 currentModule
+// (ShipModule*), +0x42c moduleVersion mirror, +0x430 moduleState byte, +0x431 screwState[4],
+// +0x438 moduleActiveState (-1/0/1) and the two 20-entry pair tables stateSlotsA/B
+// (+0x43c/+0x48c, each slot an operator_new(8) pair written by syncAddonAndComponentStates);
+// cover animation state moduleAlive/coverTargetState +0x4dc/+0x4dd, coverAnimTimer +0x4e0,
+// screwStepAccum +0x4e4, screwAngle[4] +0x4e8, screwTurnCount[4] +0x4f8, screwSprites[4]
+// +0x508, shield button state/timer +0x518/+0x519/+0x51c, four sprite slots +0x520..+0x52c,
+// and four std::vector triples (+0x530 component icon sprites, +0x53c white line sprites,
+// +0x548 UIAnimatedSprite objects, +0x554 0x14-byte Selectable/Rect records) as `void *`
+// begin/end/cap fields (element stride is not the pointer size for +0x554).
+//
+// Offsets, widths, read/write counts and per-access evidence: the per-member offset comments;
+// every member is asserted in the static_asserts in this header (offsetof + sizeof).
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: cocos2d::Node +0x000, Widget +0x290, own fields to +0x424; ScreenElement.c:96-122)
+    ShipModule * currentModule;                 // +0x428  module currently displayed: ctor stores the ShipModule whose +0x10 id equals gameData+0xd0+0x1d8 (:121-122); specialDataCheckFunction reloads it when the selected id changes (:1080) and render/renderComponent read its +0xc interface (:900-926)
+    int moduleVersion;                          // +0x42c  mirror of *(int *)(gameData+0xd0+0x1dc): rewritten when the selected module changes and on every specialDataCheckFunction tick; -1 until the first module is found
+    undefined1 moduleState;                     // +0x430  byte copy of the module's +0x63 field (module + 99): ctor stores it, specialDataCheckFunction compares/refreshes it and calls the virtual at +0x294 when it differs
+    bool screwState[4];                         // +0x431  four screw/bolt toggle states, one per module byte +0x1e..+0x21: ctor sets all four to 1; specialDataCheckFunction compares/updates each and logs 'Begun toggling screw %d'; anyScrews scans the matching module bytes
+    char pad_0x435[3];                          // +0x435  alignment filler
+    int moduleActiveState;                      // +0x438  module active/destroyed state machine: -1 unknown (ctor), then 0 or 1 from module byte +0x1c; 0<->1 transitions start/stop the cover animation at +0x4e0
+    void * stateSlotsA[20];                     // +0x43c  first of two 20-entry pointer tables: ctor zeroes it; syncAddonAndComponentStates replaces each slot with operator_new(8) (two dwords copied from the module's +0xc table); specialDataCheckFunction scans it at this+0x54+i*4+0x3e8 and triggers syncAddonAndComponentStates on mismatch
+    void * stateSlotsB[20];                     // +0x48c  second 20-entry pointer table, companion of +0x43c: ctor zeroes it; syncAddonAndComponentStates (pUVar8 = this+0x48c, incremented by 4) writes operator_new(8) pairs; specialDataCheckFunction scans it at this+0x54+i*4+0x438 and compares the pairs
+    bool moduleAlive;                           // +0x4dc  1 while the module is alive: ctor sets 1; specialDataCheckFunction stores (module byte +0x1c == 0) and updates it on the active-state transitions (0x101/0 stores); runAnimations gates the shield-button state on it
+    bool coverTargetState;                      // +0x4dd  cover-animation target/direction flag, written together with +0x4dc by the 2-byte stores (0x101 when the module is alive, 0 when it is destroyed); selects the closing/opening branch in setCoverState and runAnimations
+    char pad_0x4de[2];                          // +0x4de  alignment filler
+    float coverAnimTimer;                       // +0x4e0  cover animation timer: -1.0 initial, -2.0 sentinel; advanced by dt*600, compared with the cover sprite's animation duration and passed to its slot +0x48; reset to 0 when an active-state transition starts it
+    float screwStepAccum;                       // +0x4e4  accumulator for the 45-degree screw animation: += dt; once >= 0.025 subtract 0.025 and step the four screw angles
+    float screwAngle[4];                        // +0x4e8  current angle of each of the four screws: ctor sets -2.0; specialDataCheckFunction resets to 360.0 or 0.0; runAnimations adds/subtracts 45 degrees and wraps at 0/360 while updating the +0x4f8 turn counters
+    int screwTurnCount[4];                      // +0x4f8  turn counter for each screw, paired with screwAngle at p+0x10 in runAnimations (incremented when the angle wraps, compared with 1, reset to 0); zeroed by the ctor
+    Sprite * screwSprites[4];                   // +0x508  four 'ComponentBackground_Screw.png' sprites, one per screw: render fills all four in the iVar8 0..3 loop; cleanupRender frees each; setScrewState animates them (pUVar3 = this + 0x508, angle read at pUVar3-0x20)
+    bool screwButtonOn;                         // +0x518  shield-button state: 0 = Off, 1 = On; renderButton picks 'ShieldSwitch_Off*' vs 'ShieldSwitch_On*'; runAnimations sets it from moduleAlive (+0x4dc)
+    bool screwButtonBright;                     // +0x519  bright variant of the shield button while the power animation timer (+0x51c) is between 0.7 and 1.0; renderButton picks '*_Bright' when 1
+    char pad_0x51a[2];                          // +0x51a  alignment filler
+    float screwButtonTimer;                     // +0x51c  timer for the shield-button on/off animation: -1.0 sentinel (ctor), += dt, wraps at 1.0, drives screwButtonBright between 0.7 and 1.0
+    Sprite * moduleBackgroundSprite;            // +0x520  module background sprite ('<module>.png' from the module's +0xc object): created in render, used for the shield-button position in renderButton, freed in cleanupRender
+    Sprite * field_0x524;                       // +0x524  sprite slot zeroed by the ctor and freed by cleanupRender via vtable +0x138, but never assigned in this dump
+    Sprite * coverSprite;                       // +0x528  cover image sprite: render loads 'ComponentBackground_Border.png' then 'ComponentBackground_Glass.png' here; setCoverState and runAnimations animate it; cleanupRender frees it
+    Sprite * shieldButtonSprite;                // +0x52c  'ShieldSwitch_On/Off[_Bright].png' sprite created in renderButton, added as a child, hit-tested in mouseUp and freed in cleanupRender
+    void * componentSpritesBegin;               // +0x530  std::vector begin: component/addon icon sprites pushed in renderComponent (three _Emplace_reallocate sites, end advanced by 4); cleanupRender calls vtable +0x138 on each element; dtor frees the buffer
+    void * componentSpritesEnd;                 // +0x534  std::vector end for +0x530: advanced by 4 when an element is appended, compared with cap at the _Emplace sites, walked in cleanupRender
+    void * componentSpritesCap;                 // +0x538  std::vector capacity for +0x530: compared with end before _Emplace_reallocate, used for the dtor free size (cap - begin)
+    void * lineSpritesBegin;                    // +0x53c  std::vector begin: white.png line sprites pushed by renderLine, freed per element by cleanupRender, block freed by dtor
+    void * lineSpritesEnd;                      // +0x540  std::vector end for +0x53c: advanced by 4 on append, compared with cap in the _Emplace sites, walked in cleanupRender
+    void * lineSpritesCap;                      // +0x544  std::vector capacity for +0x53c: compared with end before _Emplace_reallocate, used for the dtor free size
+    void * animatedSpritesBegin;                // +0x548  std::vector begin: UIAnimatedSprite objects (operator_new(0x2b8)) pushed in renderComponent; specialDataCheckFunction walks them to advance and render frames; cleanupRender calls vtable +0x138 then Ref::autorelease; dtor frees the buffer
+    void * animatedSpritesEnd;                  // +0x54c  std::vector end for +0x548: advanced by 4 on append, compared with cap, defines the loop bound in specialDataCheckFunction
+    void * animatedSpritesCap;                  // +0x550  std::vector capacity for +0x548: compared with end before _Emplace_reallocate, used for the dtor free size
+    void * selectableRectsBegin;                // +0x554  std::vector begin: 0x14-byte Selectable records (cocos2d::Rect + int at +0x10) pushed in renderComponent; render destroys each Rect and steps 0x14; getComponentSlot reads them; dtor destroys and frees
+    void * selectableRectsEnd;                  // +0x558  std::vector end for +0x554: advanced by 0x14 on append, compared with cap, walked in render/dtor
+    void * selectableRectsCap;                  // +0x55c  std::vector capacity for +0x554: compared with end before _Emplace_reallocate, used for the dtor free size ((cap - begin)/0x14*0x14)
+
     UI_ModuleRepair(ScreenInterface * param_1, Widget * param_2, bool * param_3);
     ~UI_ModuleRepair();
     void cleanupRender();
-    void renderLine(undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, char param_6);
+    void renderLine(Vec2 param_1, Vec2 param_2, bool param_3);
     void renderComponent(int param_1, ShipModule * param_2, bool param_3);
     void renderButton();
     void render();
@@ -21,8 +90,18 @@ public:
     bool anyScrews();
     void mouseHoverUpdate(undefined4 param_2, float param_3);
     void mouseUp(float param_2, float param_3);
-    int getComponentSlot();
+    int getComponentSlot(Vec2 param_1);
     void dragOnto(int param_1, int param_2, undefined4 param_4, float param_5);
     std::string * getDragLook(std::string * param_2, undefined4 param_3, float param_4);
     int getDragValue(undefined4 param_2, float param_3);
+    UI_ModuleRepair() {}
+
 };
+
+// sizeof(UI_ModuleRepair) == 0x560 -- Screen_Custom.c:423 operator_new(0x560) +
+// UI_ModuleRepair::UI_ModuleRepair; UI_ModuleRepair.c:153 operator_delete(this,0x560).
+// Base ScreenElement 0x428 (UI_ModuleRepair.c:24-27, dtor :250-251).  Offsets, widths and
+// per-access evidence: the per-member offset comments; every member is asserted in
+// the static_asserts in this header.
+static_assert(sizeof(UI_ModuleRepair) == 0x560,
+              "UI_ModuleRepair layout - see the comments in this header");

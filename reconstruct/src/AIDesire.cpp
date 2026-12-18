@@ -8,8 +8,8 @@
 void AIDesire::removeDesireTarget(GameObject * param_1)
 
 {
-  if (*(GameObject **)((char *)this + 0x28) == param_1) {
-    *(undefined4 *)((char *)this + 0x28) = 0;
+  if (this->target == param_1) {
+    (*(undefined4 *)&this->target) = 0;
   }
   return;
 }
@@ -19,10 +19,10 @@ void AIDesire::removeDesireTarget(GameObject * param_1)
 void AIDesire::removeSensorObject(SensorData * param_1)
 
 {
-  if ((*(int *)((char *)this + 0x28) != 0) &&
-     (*(uint *)((char *)this + 0x28) ==
-      (-(uint)(*(int *)(param_1 + 0x130) != 0) & *(int *)(param_1 + 0x130) + 8U))) {
-    *(undefined4 *)((char *)this + 0x28) = 0;
+  if (((*(int *)&this->target) != 0) &&
+     ((*(uint *)&this->target) ==
+      (-(uint)(*(int *)((char *)param_1 + 0x130) != 0) & *(int *)((char *)param_1 + 0x130) + 8U))) {
+    (*(undefined4 *)&this->target) = 0;
   }
   return;
 }
@@ -38,9 +38,9 @@ AIDesire::~AIDesire()
   nothrow_t *pnVar4;
   
   // [vtable] *(undefined ***)this = vftable;
-  uVar1 = *(uint *)((char *)this + 0x1c);
+  uVar1 = (*(uint *)((char *)&this->name + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 8);
+    pvVar2 = (*(void **)&this->name);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -53,9 +53,9 @@ AIDesire::~AIDesire()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0xf;
-  ((char *)this)[8] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->name + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->name + 0x14)) = 0xf;
+  (*(char *)&this->name) = (byte)0x0;
   return;
 }
 
@@ -66,19 +66,16 @@ std::string * AIDesire::describe()
 {
   std::string *in_stack_00000004;
   
-  ghidra::str::ctor(in_stack_00000004,(std::string *)((char *)this + 8));
+  ghidra::str::ctor(in_stack_00000004,(std::string *)&this->name);
   return in_stack_00000004;
 }
 
 
-// Ghidra: AIDesire * __thiscall AIDesire::AIDesire(AIDesire *this,undefined4 param_1,void *param_3)
-AIDesire::AIDesire(undefined4 param_1, void * param_3)
+// PDB: ??0AIDesire@@QAE@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVShip@@@Z
+//    = AIDesire(int type, std::string name, Ship * ship)
+AIDesire::AIDesire(int param_1, std::string param_3, Ship * param_4)
 
 {
-  void *pvVar1;
-  nothrow_t *pnVar2;
-  uint in_stack_0000001c;
-  undefined4 in_stack_00000020;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
@@ -87,24 +84,11 @@ AIDesire::AIDesire(undefined4 param_1, void * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  *(undefined4 *)((char *)this + 4) = param_1;
+  this->type = param_1;
   // [vtable] *(undefined ***)this = vftable;
-  ghidra::str::ctor((std::string *)((char *)this + 8),(std::string *)&param_3);
-  *(undefined4 *)((char *)this + 0x24) = in_stack_00000020;
-  ((char *)this)[0x2c] = (byte)0x0;
-  if (0xf < in_stack_0000001c) {
-    pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
-    pvVar1 = param_3;
-    if ((nothrow_t *)0xfff < pnVar2) {
-      pvVar1 = *(void **)((int)param_3 + -4);
-      pnVar2 = (nothrow_t *)(in_stack_0000001c + 0x24);
-      if (0x1f < (uint)((int)param_3 + (-4 - (int)pvVar1))) {
-                    // WARNING: Subroutine does not return
-        _invalid_parameter_noinfo_noreturn();
-      }
-    }
-    operator_delete(pvVar1,pnVar2);
-  }
+  ghidra::str::ctor((std::string *)&this->name,&param_3);
+  this->ship = param_4;
+  this->field_0x2c = (byte)0x0;
   // [seh] ExceptionList = local_10;
   return;
 }

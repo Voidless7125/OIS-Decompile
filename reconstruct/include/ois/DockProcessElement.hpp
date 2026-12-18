@@ -7,4 +7,19 @@
 class DockProcessElement {
 public:
     ~DockProcessElement();
+
+    // Member layout recovered from Decompile C/ois.exe/game/DockProcessElement.c
+    // (dtor :14-32), DataLoader.c:14020-14096 (inline element build, stride 0x2c) and
+    // ShipTextData.c:4900-4966 (trigger test + stride/count 0x2c).  sizeof == 0x2c; no base class,
+    // no vtable.  Map: the per-member offset comments.
+    undefined4 field_0x00;                     // +0x000  undefined4 copied from additive element temp local_48/local_40 (DataLoader.c:14071); leading word of each dock-process entry; not read by the trigger test in ShipTextData.c:4901-4903
+    int minPercent;                            // +0x004  int lower bound: parsed with atoi from first token (DataLoader.c:14034-14036,:14072); trigger fires when minPercent <= current percentage (ShipTextData.c:4901)
+    int maxPercent;                            // +0x008  int upper bound: parsed with atoi from optional second token (0 when absent) (DataLoader.c:14043-14047,:14073); trigger fires when maxPercent == 0 or percentage <= maxPercent (ShipTextData.c:4902)
+    std::string text;                          // +0x00c  std::string (size +0x1c, cap +0x20) message/status text: assigned from remaining token or built from Sound name (DataLoader.c:14055-14063,:14074); freed by dtor (DockProcessElement.c:14-31)
+    undefined4 sound;                          // +0x024  Sound enum value (4 bytes; placeholder struct Sound in ois_fwd): getSound() stored at +0x24 (DataLoader.c:14063,:14076); played through SoundEngine::playSound when trigger matches (ShipTextData.c:4952,:4957)
+    undefined1 flag;                           // +0x028  byte flag (bool local_18) stored at +0x28 (DataLoader.c:14077); selects the strUsingArgs format branch in ShipTextData.c:4904-4912
+    char pad_0x029[3];                         // +0x029  trailing alignment padding to 0x2c (vector length)
 };
+
+static_assert(sizeof(DockProcessElement) == 0x2c,
+              "DockProcessElement layout - see the comments in this header");

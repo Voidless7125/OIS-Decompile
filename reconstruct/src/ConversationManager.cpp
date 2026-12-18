@@ -5,9 +5,10 @@
 
 
 // Ghidra: ConversationElement * __thiscall ConversationManager::addConversationElement(ConversationManager *this,void *param_2)
-ConversationElement * ConversationManager::addConversationElement(void * param_2)
+ConversationElement * ConversationManager::addConversationElement(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, std::string hg_pdb_p3)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xffffffc0[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000024[1] = {0};  // [pseudo] address of an unnamed stack slot
   ghidra::vector *this_00;
@@ -44,16 +45,16 @@ ConversationElement * ConversationManager::addConversationElement(void * param_2
   // [seh] local_8 = 1;
   ghidra::str::ctor((std::string *)&stack0xffffffc0,(std::string *)&param_2)
   ;
-  pCVar4 = getConversation(this,pAVar5,1);
+  pCVar4 = getConversation(*(std::string *)(&stack0xffffffc0), 0, false);
   pAVar5 = local_14;
   if (pCVar4 == (Conversation *)0x0) {
     pAVar5 = (AnimationFrames *)0x0;
   }
   else {
-    this_00 = (ghidra::vector *)(pCVar4 + 0xa0);
+    this_00 = (ghidra::vector *)((char *)pCVar4 + 0xa0);
     puVar9 = *(undefined4 **)this_00;
     uVar7 = 0;
-    uVar11 = *(int *)(pCVar4 + 0xa4) - (int)puVar9 >> 2;
+    uVar11 = *(int *)((char *)pCVar4 + 0xa4) - (int)puVar9 >> 2;
     if (uVar11 != 0) {
       do {
         if (*(int *)*puVar9 == iVar2) {
@@ -73,7 +74,7 @@ ConversationElement * ConversationManager::addConversationElement(void * param_2
         puVar9 = puVar9 + 1;
       } while (uVar7 < uVar11);
     }
-    this_01 = operator_new(0x6c);
+    this_01 = (ConversationElement *)operator_new(0x6c);
     pAVar5 = (AnimationFrames *)new ((void *)(this_01)) ConversationElement((int)pAVar5, iVar2);
     local_14 = pAVar5;
     if ((std::string *)(pAVar5 + 0x3c) != (std::string *)&stack0x00000024) {
@@ -84,14 +85,14 @@ ConversationElement * ConversationManager::addConversationElement(void * param_2
       ghidra::str::assign
                 ((std::string *)(pAVar5 + 0x3c),(char *)pbVar6,in_stack_00000034);
     }
-    ppAVar1 = *(AnimationFrames ***)(pCVar4 + 0xa4);
-    if (*(AnimationFrames ***)(pCVar4 + 0xa8) == ppAVar1) {
+    ppAVar1 = *(AnimationFrames ***)((char *)pCVar4 + 0xa4);
+    if (*(AnimationFrames ***)((char *)pCVar4 + 0xa8) == ppAVar1) {
       ghidra::lib::vector___Emplace_reallocate(this_00,ppAVar1,&local_14);
       pAVar5 = local_14;
     }
     else {
       *ppAVar1 = pAVar5;
-      *(int *)(pCVar4 + 0xa4) = *(int *)(pCVar4 + 0xa4) + 4;
+      *(int *)((char *)pCVar4 + 0xa4) = *(int *)((char *)pCVar4 + 0xa4) + 4;
     }
   }
   if (0xf < in_stack_00000018) {
@@ -129,9 +130,10 @@ ConversationElement * ConversationManager::addConversationElement(void * param_2
 
 
 // Ghidra: void __thiscall ConversationManager::addConversationReq(ConversationManager *this,void *param_2)
-void ConversationManager::addConversationReq(void * param_2)
+void ConversationManager::addConversationReq(std::string hg_pdb_p0, int hg_pdb_p1, std::string hg_pdb_p2)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0x00000020[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
   undefined4 uVar2;
@@ -157,23 +159,23 @@ void ConversationManager::addConversationReq(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_3c,(std::string *)&param_2);
-  pCVar3 = getConversation(this,uVar2,1);
+  pCVar3 = getConversation(*(std::string *)(abStack_3c), uVar2, 1);
   if (pCVar3 != (Conversation *)0x0) {
-    pRVar4 = operator_new(0x40);
+    pRVar4 = (Requirement *)operator_new(0x40);
     // [seh] local_8._0_1_ = 2;
     local_14 = pRVar4;
     ghidra::str::ctor(abStack_3c,(std::string *)&stack0x00000020);
     local_14 = (Requirement *)new ((void *)(pRVar4)) Requirement();
     // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-    ppMVar1 = *(MetaGameAction ***)(pCVar3 + 0x98);
-    if (*(MetaGameAction ***)(pCVar3 + 0x9c) == ppMVar1) {
+    ppMVar1 = *(MetaGameAction ***)((char *)pCVar3 + 0x98);
+    if (*(MetaGameAction ***)((char *)pCVar3 + 0x9c) == ppMVar1) {
       uStack_30 = 0x43898d;
       ghidra::lib::vector___Emplace_reallocate
-                ((ghidra::vector *)(pCVar3 + 0x94),ppMVar1,(MetaGameAction **)&local_14);
+                ((ghidra::vector *)((char *)pCVar3 + 0x94),ppMVar1,(MetaGameAction **)&local_14);
     }
     else {
       *ppMVar1 = (MetaGameAction *)local_14;
-      *(int *)(pCVar3 + 0x98) = *(int *)(pCVar3 + 0x98) + 4;
+      *(int *)((char *)pCVar3 + 0x98) = *(int *)((char *)pCVar3 + 0x98) + 4;
     }
   }
   if (0xf < in_stack_00000018) {
@@ -213,9 +215,10 @@ void ConversationManager::addConversationReq(void * param_2)
 
 
 // Ghidra: ConversationOption * __thiscall ConversationManager::addConversationOption(ConversationManager *this,void *param_2)
-ConversationOption * ConversationManager::addConversationOption(void * param_2)
+ConversationOption * ConversationManager::addConversationOption(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, std::string hg_pdb_p4, int hg_pdb_p5)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0xffffffbc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0x00000028[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
@@ -253,24 +256,26 @@ ConversationOption * ConversationManager::addConversationOption(void * param_2)
   local_14 = in_stack_00000040;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_40,(std::string *)&param_2);
-  pCVar6 = getConversation(this,uVar4);
+  pCVar6 = getConversation(*(std::string *)(abStack_40), 0, false);
   iVar5 = in_stack_00000020;
   if (pCVar6 != (Conversation *)0x0) {
     uVar8 = 0;
-    puVar1 = *(undefined4 **)(pCVar6 + 0xa0);
-    uVar12 = *(int *)(pCVar6 + 0xa4) - (int)puVar1 >> 2;
+    puVar1 = *(undefined4 **)((char *)pCVar6 + 0xa0);
+    uVar12 = *(int *)((char *)pCVar6 + 0xa4) - (int)puVar1 >> 2;
     puVar10 = puVar1;
     if (uVar12 != 0) {
       do {
         if (*(int *)*puVar10 == in_stack_00000020) {
           iVar2 = puVar1[uVar8];
           if (iVar2 != 0) {
-            pCVar7 = operator_new(0x70);
+            pCVar7 = (ConversationOption *)operator_new(0x70);
             // [seh] local_8._0_1_ = 2;
             ghidra::str::ctor
                       ((std::string *)&stack0xffffffbc,(std::string *)&stack0x00000028);
+            // PDB: ConversationOption(int, int, std::string, int); disasm 0x438b03 pushes
+            // p3=[ebp+0x28], p2=[ebp+0x24], p4 string, p5=[ebp+0x44].
             local_14 = (AnimationFrames *)
-                       new ((void *)(pCVar7)) ConversationOption(in_stack_00000024, iVar5);
+                       new ((void *)(pCVar7)) ConversationOption(hg_pdb_p3, hg_pdb_p2, hg_pdb_p4, hg_pdb_p5);
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
             ppAVar3 = *(AnimationFrames ***)(iVar2 + 100);
             if (*(AnimationFrames ***)(iVar2 + 0x68) == ppAVar3) {
@@ -331,9 +336,10 @@ LAB_00438aa2:
 
 
 // Ghidra: void __thiscall ConversationManager::addConversationOptionReq(ConversationManager *this,void *param_2)
-void ConversationManager::addConversationOptionReq(void * param_2)
+void ConversationManager::addConversationOptionReq(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, std::string hg_pdb_p4)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0x00000028[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 *puVar1;
   MetaGameAction **ppMVar2;
@@ -367,32 +373,31 @@ void ConversationManager::addConversationOptionReq(void * param_2)
   local_14 = in_stack_00000024;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_40,(std::string *)&param_2);
-  pCVar4 = getConversation(this,uVar3,1);
+  pCVar4 = getConversation(*(std::string *)(abStack_40), uVar3, 1);
   if (pCVar4 != (Conversation *)0x0) {
     uVar7 = 0;
-    puVar1 = *(undefined4 **)(pCVar4 + 0xa0);
-    uVar11 = *(int *)(pCVar4 + 0xa4) - (int)puVar1 >> 2;
+    puVar1 = *(undefined4 **)((char *)pCVar4 + 0xa0);
+    uVar11 = *(int *)((char *)pCVar4 + 0xa4) - (int)puVar1 >> 2;
     puVar9 = puVar1;
     if (uVar11 != 0) {
       do {
         if (*(int *)*puVar9 == in_stack_00000020) {
           if (((ConversationElement *)puVar1[uVar7] != (ConversationElement *)0x0) &&
-             (pCVar5 = ConversationElement::getOption
-                                 ((ConversationElement *)puVar1[uVar7],(int)local_14),
+             (pCVar5 = ((ConversationElement *)puVar1[uVar7])->getOption((int)local_14),
              pCVar5 != (ConversationOption *)0x0)) {
-            pRVar6 = operator_new(0x40);
+            pRVar6 = (Requirement *)operator_new(0x40);
             // [seh] local_8._0_1_ = 2;
             ghidra::str::ctor(abStack_40,(std::string *)&stack0x00000028);
             local_14 = (MetaGameAction *)new ((void *)(pRVar6)) Requirement();
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-            ppMVar2 = *(MetaGameAction ***)(pCVar5 + 0x68);
-            if (*(MetaGameAction ***)(pCVar5 + 0x6c) == ppMVar2) {
+            ppMVar2 = *(MetaGameAction ***)((char *)pCVar5 + 0x68);
+            if (*(MetaGameAction ***)((char *)pCVar5 + 0x6c) == ppMVar2) {
               uStack_34 = 0x438c94;
-              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pCVar5 + 100),ppMVar2,&local_14);
+              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)pCVar5 + 100),ppMVar2,&local_14);
             }
             else {
               *ppMVar2 = local_14;
-              *(int *)(pCVar5 + 0x68) = *(int *)(pCVar5 + 0x68) + 4;
+              *(int *)((char *)pCVar5 + 0x68) = *(int *)((char *)pCVar5 + 0x68) + 4;
             }
           }
           break;
@@ -439,9 +444,10 @@ void ConversationManager::addConversationOptionReq(void * param_2)
 
 
 // Ghidra: void __thiscall ConversationManager::addConversationOptionAction(ConversationManager *this,void *param_2)
-void ConversationManager::addConversationOptionAction(void * param_2)
+void ConversationManager::addConversationOptionAction(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, int hg_pdb_p4, std::string hg_pdb_p5)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0x0000002c[1] = {0};  // [pseudo] address of an unnamed stack slot
   ConversationElement *this_00;
   MetaGameAction **ppMVar1;
@@ -479,37 +485,37 @@ void ConversationManager::addConversationOptionAction(void * param_2)
   local_14 = in_stack_00000024;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_40,(std::string *)&param_2);
-  pCVar4 = getConversation(this,uVar2,1);
+  pCVar4 = getConversation(*(std::string *)(abStack_40), uVar2, 1);
   if (pCVar4 == (Conversation *)0x0) {
     debugPrint("GAME","Invalid conversationID \'%d\'");
   }
   else {
     uVar7 = 0;
-    puVar9 = *(undefined4 **)(pCVar4 + 0xa0);
-    uVar11 = *(int *)(pCVar4 + 0xa4) - (int)puVar9 >> 2;
+    puVar9 = *(undefined4 **)((char *)pCVar4 + 0xa0);
+    uVar11 = *(int *)((char *)pCVar4 + 0xa4) - (int)puVar9 >> 2;
     if (uVar11 != 0) {
       do {
         if (*(int *)*puVar9 == iVar3) {
-          this_00 = *(ConversationElement **)(*(int *)(pCVar4 + 0xa0) + uVar7 * 4);
+          this_00 = *(ConversationElement **)(*(int *)((char *)pCVar4 + 0xa0) + uVar7 * 4);
           if (this_00 != (ConversationElement *)0x0) {
             pCVar5 = (this_00)->getOption((int)local_14);
             if (pCVar5 == (ConversationOption *)0x0) {
               pcVar12 = "Invalid optionID \'%d\' in conversationID \'%d\'";
               goto LAB_00438dd5;
             }
-            pMVar6 = operator_new(0x24);
+            pMVar6 = (MetaGameAction *)operator_new(0x24);
             // [seh] local_8._0_1_ = 2;
             local_14 = pMVar6;
             ghidra::str::ctor(abStack_40,(std::string *)&stack0x0000002c);
-            local_14 = (MetaGameAction *)new ((void *)(pMVar6)) MetaGameAction(in_stack_00000028);
+            local_14 = (MetaGameAction *)new ((void *)(pMVar6)) MetaGameAction(in_stack_00000028, abStack_40[0]);
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-            ppMVar1 = *(MetaGameAction ***)(pCVar5 + 0x5c);
-            if (*(MetaGameAction ***)(pCVar5 + 0x60) == ppMVar1) {
-              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(pCVar5 + 0x58),ppMVar1,&local_14);
+            ppMVar1 = *(MetaGameAction ***)((char *)pCVar5 + 0x5c);
+            if (*(MetaGameAction ***)((char *)pCVar5 + 0x60) == ppMVar1) {
+              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)pCVar5 + 0x58),ppMVar1,&local_14);
             }
             else {
               *ppMVar1 = local_14;
-              *(int *)(pCVar5 + 0x5c) = *(int *)(pCVar5 + 0x5c) + 4;
+              *(int *)((char *)pCVar5 + 0x5c) = *(int *)((char *)pCVar5 + 0x5c) + 4;
             }
             goto LAB_00438de2;
           }
@@ -560,9 +566,10 @@ LAB_00438de2:
 
 
 // Ghidra: void __thiscall ConversationManager::addConversationElementAction(ConversationManager *this,void *param_2)
-void ConversationManager::addConversationElementAction(void * param_2)
+void ConversationManager::addConversationElementAction(std::string hg_pdb_p0, int hg_pdb_p1, int hg_pdb_p2, int hg_pdb_p3, std::string hg_pdb_p4)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0x00000028[1] = {0};  // [pseudo] address of an unnamed stack slot
   MetaGameAction **ppMVar1;
   undefined4 uVar2;
@@ -595,32 +602,32 @@ void ConversationManager::addConversationElementAction(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 1;
   ghidra::str::ctor(abStack_44,(std::string *)&param_2);
-  local_14 = getConversation(this,uVar2,1);
+  local_14 = getConversation(*(std::string *)(abStack_44), uVar2, 1);
   if (local_14 == (Conversation *)0x0) {
     debugPrint("GAME","Invalid conversationID \'%d\'");
   }
   else {
     uVar5 = 0;
-    puVar7 = *(undefined4 **)(local_14 + 0xa0);
-    uVar9 = *(int *)(local_14 + 0xa4) - (int)puVar7 >> 2;
+    puVar7 = *(undefined4 **)((char *)local_14 + 0xa0);
+    uVar9 = *(int *)((char *)local_14 + 0xa4) - (int)puVar7 >> 2;
     if (uVar9 != 0) {
       do {
         if (*(int *)*puVar7 == iVar3) {
-          local_14 = *(Conversation **)(*(int *)(local_14 + 0xa0) + uVar5 * 4);
+          local_14 = *(Conversation **)(*(int *)((char *)local_14 + 0xa0) + uVar5 * 4);
           if (local_14 != (Conversation *)0x0) {
-            pMVar4 = operator_new(0x24);
+            pMVar4 = (MetaGameAction *)operator_new(0x24);
             // [seh] local_8._0_1_ = 2;
             local_18 = pMVar4;
             ghidra::str::ctor(abStack_44,(std::string *)&stack0x00000028);
-            local_18 = (MetaGameAction *)new ((void *)(pMVar4)) MetaGameAction(in_stack_00000024);
+            local_18 = (MetaGameAction *)new ((void *)(pMVar4)) MetaGameAction(in_stack_00000024, abStack_44[0]);
             // [seh] local_8 = CONCAT31(local_8._1_3_,1);
-            ppMVar1 = *(MetaGameAction ***)(local_14 + 0x58);
-            if (*(MetaGameAction ***)(local_14 + 0x5c) == ppMVar1) {
-              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(local_14 + 0x54),ppMVar1,&local_18);
+            ppMVar1 = *(MetaGameAction ***)((char *)local_14 + 0x58);
+            if (*(MetaGameAction ***)((char *)local_14 + 0x5c) == ppMVar1) {
+              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)local_14 + 0x54),ppMVar1,&local_18);
             }
             else {
               *ppMVar1 = local_18;
-              *(int *)(local_14 + 0x58) = *(int *)(local_14 + 0x58) + 4;
+              *(int *)((char *)local_14 + 0x58) = *(int *)((char *)local_14 + 0x58) + 4;
             }
             goto LAB_00438fa8;
           }
@@ -669,9 +676,12 @@ LAB_00438fa8:
 
 
 // Ghidra: Conversation * __thiscall ConversationManager::getConversation (ConversationManager *this,int param_2,char param_3,char *param_4)
-Conversation * ConversationManager::getConversation(int param_2, char param_3, char * param_4)
+Conversation * ConversationManager::getConversation(std::string hg_pdb_p0, int hg_pdb_p1, bool hg_pdb_p2)
 
 {
+  int param_2 = hg_pdb_p1;
+  char param_3 = (char)hg_pdb_p2;
+  char * & param_4 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int *piVar1;
   bool bVar2;
@@ -696,9 +706,9 @@ Conversation * ConversationManager::getConversation(int param_2, char param_3, c
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar7 = *(int *)((char *)this + 0x3c);
+  iVar7 = (*(int *)&this->conversationsBegin);
   local_18 = 0;
-  if (*(int *)((char *)this + 0x40) - iVar7 >> 2 != 0) {
+  if ((*(int *)&this->conversationsEnd) - iVar7 >> 2 != 0) {
     do {
       piVar1 = *(int **)(iVar7 + local_18 * 4);
       if ((*piVar1 == param_2) || (param_2 == -1)) {
@@ -715,15 +725,14 @@ Conversation * ConversationManager::getConversation(int param_2, char param_3, c
             if (iVar5 != 0) {
               do {
                 if (param_3 == '\0') {
-                  bVar2 = Requirement::checkReq
-                                    (*(Requirement **)
-                                      (*(int *)(*(int *)(iVar7 + local_18 * 4) + 0x94) + uVar9 * 4),
-                                     *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                                     *(BankAccount **)(g_gameData + 0x124));
+                  bVar2 = (*(Requirement **)
+                                      (*(int *)(*(int *)(iVar7 + local_18 * 4) + 0x94) + uVar9 * 4))->checkReq(
+                                     *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                                     *(BankAccount **)((char *)g_gameData + 0x124));
                   local_11 = local_11 & -bVar2;
                 }
                 uVar9 = uVar9 + 1;
-                iVar7 = *(int *)((char *)this + 0x3c);
+                iVar7 = (*(int *)&this->conversationsBegin);
                 iVar5 = *(int *)(iVar7 + local_18 * 4);
               } while (uVar9 < (uint)(*(int *)(iVar5 + 0x98) - *(int *)(iVar5 + 0x94) >> 2));
             }
@@ -733,15 +742,14 @@ Conversation * ConversationManager::getConversation(int param_2, char param_3, c
             if (iVar5 != 0) {
               do {
                 if ((param_3 != '\0') ||
-                   (bVar2 = Requirement::checkReq
-                                      (*(Requirement **)
+                   (bVar2 = (*(Requirement **)
                                         (*(int *)(*(int *)(iVar7 + local_18 * 4) + 0x94) + uVar9 * 4
-                                        ),*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                                       *(BankAccount **)(g_gameData + 0x124)), bVar2)) {
+                                        ))->checkReq(*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                                       *(BankAccount **)((char *)g_gameData + 0x124)), bVar2)) {
                   local_11 = 1;
                 }
                 uVar9 = uVar9 + 1;
-                iVar7 = *(int *)((char *)this + 0x3c);
+                iVar7 = (*(int *)&this->conversationsBegin);
                 iVar5 = *(int *)(iVar7 + local_18 * 4);
               } while (uVar9 < (uint)(*(int *)(iVar5 + 0x98) - *(int *)(iVar5 + 0x94) >> 2));
             }
@@ -753,7 +761,7 @@ Conversation * ConversationManager::getConversation(int param_2, char param_3, c
         }
       }
       local_18 = local_18 + 1;
-    } while (local_18 < (uint)(*(int *)((char *)this + 0x40) - iVar7 >> 2));
+    } while (local_18 < (uint)((*(int *)&this->conversationsEnd) - iVar7 >> 2));
   }
   pCVar8 = (Conversation *)0x0;
 LAB_004391fc:
@@ -776,9 +784,10 @@ LAB_004391fc:
 
 
 // Ghidra: int __thiscall ConversationManager::hasConversationToForce(ConversationManager *this,char *param_2)
-int ConversationManager::hasConversationToForce(char * param_2)
+int ConversationManager::hasConversationToForce(std::string hg_pdb_p0)
 
 {
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   int iVar1;
   bool bVar2;
@@ -802,9 +811,9 @@ int ConversationManager::hasConversationToForce(char * param_2)
   // [cookie] pcVar3 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  iVar8 = *(int *)((char *)this + 0x3c);
+  iVar8 = (*(int *)&this->conversationsBegin);
   local_14 = 0;
-  if (*(int *)((char *)this + 0x40) - iVar8 >> 2 != 0) {
+  if ((*(int *)&this->conversationsEnd) - iVar8 >> 2 != 0) {
     do {
       iVar1 = *(int *)(iVar8 + local_14 * 4);
       if (*(char *)(iVar1 + 0x1e) != '\0') {
@@ -820,14 +829,13 @@ int ConversationManager::hasConversationToForce(char * param_2)
             if (iVar4 != 0) {
               uVar9 = 0;
               do {
-                bVar2 = Requirement::checkReq
-                                  (*(Requirement **)
-                                    (*(int *)(*(int *)(iVar8 + local_14 * 4) + 0x94) + uVar9 * 4),
-                                   *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                                   *(BankAccount **)(g_gameData + 0x124));
+                bVar2 = (*(Requirement **)
+                                    (*(int *)(*(int *)(iVar8 + local_14 * 4) + 0x94) + uVar9 * 4))->checkReq(
+                                   *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                                   *(BankAccount **)((char *)g_gameData + 0x124));
                 uVar9 = uVar9 + 1;
                 bVar7 = bVar7 & -bVar2;
-                iVar8 = *(int *)((char *)this + 0x3c);
+                iVar8 = (*(int *)&this->conversationsBegin);
                 iVar1 = *(int *)(iVar8 + local_14 * 4);
               } while (uVar9 < (uint)(*(int *)(iVar1 + 0x98) - *(int *)(iVar1 + 0x94) >> 2));
             }
@@ -837,16 +845,15 @@ int ConversationManager::hasConversationToForce(char * param_2)
             if (iVar4 != 0) {
               uVar9 = 0;
               do {
-                bVar2 = Requirement::checkReq
-                                  (*(Requirement **)
-                                    (*(int *)(*(int *)(iVar8 + local_14 * 4) + 0x94) + uVar9 * 4),
-                                   *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                                   *(BankAccount **)(g_gameData + 0x124));
+                bVar2 = (*(Requirement **)
+                                    (*(int *)(*(int *)(iVar8 + local_14 * 4) + 0x94) + uVar9 * 4))->checkReq(
+                                   *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                                   *(BankAccount **)((char *)g_gameData + 0x124));
                 if (bVar2) {
                   bVar7 = 1;
                 }
                 uVar9 = uVar9 + 1;
-                iVar8 = *(int *)((char *)this + 0x3c);
+                iVar8 = (*(int *)&this->conversationsBegin);
                 iVar1 = *(int *)(iVar8 + local_14 * 4);
               } while (uVar9 < (uint)(*(int *)(iVar1 + 0x98) - *(int *)(iVar1 + 0x94) >> 2));
             }
@@ -858,7 +865,7 @@ int ConversationManager::hasConversationToForce(char * param_2)
         }
       }
       local_14 = local_14 + 1;
-    } while (local_14 < (uint)(*(int *)((char *)this + 0x40) - iVar8 >> 2));
+    } while (local_14 < (uint)((*(int *)&this->conversationsEnd) - iVar8 >> 2));
   }
   iVar8 = -1;
 LAB_00439476:
@@ -896,11 +903,11 @@ void ConversationManager::performElementActions(ConversationElement * param_1)
   uint uVar1;
   
   if ((param_1 != (ConversationElement *)0x0) &&
-     (uVar1 = 0, *(int *)(param_1 + 0x58) - *(int *)(param_1 + 0x54) >> 2 != 0)) {
+     (uVar1 = 0, *(int *)((char *)param_1 + 0x58) - *(int *)((char *)param_1 + 0x54) >> 2 != 0)) {
     do {
-      (*(MetaGameAction **)(*(int *)(param_1 + 0x54) + uVar1 * 4))->perform();
+      (*(MetaGameAction **)(*(int *)((char *)param_1 + 0x54) + uVar1 * 4))->perform();
       uVar1 = uVar1 + 1;
-    } while (uVar1 < (uint)(*(int *)(param_1 + 0x58) - *(int *)(param_1 + 0x54) >> 2));
+    } while (uVar1 < (uint)(*(int *)((char *)param_1 + 0x58) - *(int *)((char *)param_1 + 0x54) >> 2));
   }
   return;
 }

@@ -53,57 +53,63 @@ void ParticleEngine::runlogic(float param_1)
   local_1c = (AnimationFrames **)0x0;
   local_30 = (AnimationFrames **)0x0;
   // [seh] local_8 = 0;
-  iVar7 = *(int *)((char *)this_ + 0x278);
+  iVar7 = (*(int *)&this_->particleBegin);
   local_24 = 0;
   local_18 = in_XMM1_Da;
   local_14 = this_;
-  if (*(int *)((char *)this_ + 0x27c) - iVar7 >> 2 != 0) {
+  if ((*(int *)&this_->particleEnd) - iVar7 >> 2 != 0) {
     do {
       iVar7 = *(int *)(iVar7 + local_24 * 4);
       local_28 = local_24 * 4;
       local_20 = (int *)iVar7;
-      pVVar2 = (Vec3 *)cocos2d::Vec3::Vec3(local_5c,0.0,-800.0,0.0);
+      pVVar2 = (Vec3 *)new (local_5c) cocos2d::Vec3(0.0,-800.0,0.0);
       // [seh] local_8._0_1_ = 1;
-      cocos2d::Vec3::operator*(pVVar2,(float)local_50);
+      // [cocos-sig] Vec3::operator*(float) returns Vec3 by value (Vec3.inl:155); sret = local_50, float arg = param_1 (disasm 0x52c5b3-0x52c5c8)
+      *(Vec3 *)local_50 = (pVVar2)->operator*(param_1);
       // [seh] local_8._0_1_ = 2;
-      puVar3 = (undefined8 *)cocos2d::Vec3::operator+((Vec3 *)(iVar7 + 0x278),local_44);
+      // [cocos-sig] Vec3::operator+(const Vec3&) returns Vec3 by value (Vec3.inl:122); sret = local_44, arg = local_50 (disasm 0x52c5ce-0x52c5dd)
+      *(Vec3 *)local_44 = ((Vec3 *)(iVar7 + 0x278))->operator+(*(Vec3 *)local_50);
+      puVar3 = (undefined8 *)local_44;
       *(undefined8 *)(iVar7 + 0x278) = *puVar3;
       *(undefined4 *)(iVar7 + 0x280) = *(undefined4 *)(puVar3 + 1);
-      cocos2d::Vec3::~Vec3(local_44);
-      cocos2d::Vec3::~Vec3(local_50);
+      (local_44)->~Vec3();
+      (local_50)->~Vec3();
       // [seh] local_8._0_1_ = 0;
-      cocos2d::Vec3::~Vec3(local_5c);
+      (local_5c)->~Vec3();
       if (*(float *)(iVar7 + 0x27c) <= -400.0 && *(float *)(iVar7 + 0x27c) != -400.0) {
         *(undefined4 *)(iVar7 + 0x27c) = 0xc3c80000;
       }
-      cocos2d::Vec3::operator*((Vec3 *)(iVar7 + 0x278),(float)local_74);
+      // [cocos-sig] Vec3::operator*(float): sret = local_74, float arg = param_1 (disasm 0x52c632-0x52c647)
+      *(Vec3 *)local_74 = ((Vec3 *)(iVar7 + 0x278))->operator*(param_1);
       // [seh] local_8._0_1_ = 3;
       pVVar2 = (Vec3 *)(iVar7 + 0x290);
-      puVar3 = (undefined8 *)cocos2d::Vec3::operator+(pVVar2,local_68);
+      // [cocos-sig] Vec3::operator+(const Vec3&): sret = local_68, arg = local_74 (disasm 0x52c64d-0x52c65e)
+      *(Vec3 *)local_68 = (pVVar2)->operator+(*(Vec3 *)local_74);
+      puVar3 = (undefined8 *)local_68;
       *(undefined8 *)pVVar2 = *puVar3;
       *(undefined4 *)(iVar7 + 0x298) = *(undefined4 *)(puVar3 + 1);
-      cocos2d::Vec3::~Vec3(local_68);
+      (local_68)->~Vec3();
       // [seh] local_8 = (uint)local_8._1_3_ << 8;
-      cocos2d::Vec3::~Vec3(local_74);
+      (local_74)->~Vec3();
       (**(code **)(**(int **)((int)local_20 + 0x29c) + 0x78))(pVVar2);
       if (*(float *)((int)local_20 + 0x294) <= 0.0 && *(float *)((int)local_20 + 0x294) != 0.0) {
         debugPrint("RENDER","Particle journey complete.");
         if (local_1c == ppAVar10) {
           ghidra::lib::vector___Emplace_reallocate
                     ((ghidra::vector *)&local_38,ppAVar10,
-                     (AnimationFrames **)(*(int *)((char *)this_ + 0x278) + local_28));
+                     (AnimationFrames **)((*(int *)&this_->particleBegin) + local_28));
           local_1c = local_30;
           ppAVar10 = local_34;
         }
         else {
-          *ppAVar10 = *(AnimationFrames **)(*(int *)((char *)this_ + 0x278) + local_28);
+          *ppAVar10 = *(AnimationFrames **)((*(int *)&this_->particleBegin) + local_28);
           local_34 = ppAVar10 + 1;
           ppAVar10 = local_34;
         }
       }
-      iVar7 = *(int *)((char *)this_ + 0x278);
+      iVar7 = (*(int *)&this_->particleBegin);
       local_24 = local_24 + 1;
-    } while (local_24 < (uint)(*(int *)((char *)this_ + 0x27c) - iVar7 >> 2));
+    } while (local_24 < (uint)((*(int *)&this_->particleEnd) - iVar7 >> 2));
     local_20 = local_38;
   }
   local_24 = (int)ppAVar10 - (int)local_20 >> 2;
@@ -119,8 +125,8 @@ void ParticleEngine::runlogic(float param_1)
         *(undefined4 *)(iVar7 + 0x29c) = 0;
       }
       (**(code **)(*(int *)*piVar9 + 0x138))(1);
-      local_2c = *(int **)((char *)this_ + 0x27c);
-      piVar12 = *(int **)((char *)this_ + 0x278);
+      local_2c = (*(int **)&this_->particleEnd);
+      piVar12 = (*(int **)&this_->particleBegin);
       if (piVar12 != local_2c) {
         do {
           if (*piVar12 == *piVar9) break;
@@ -145,9 +151,9 @@ void ParticleEngine::runlogic(float param_1)
             } while (uVar5 != uVar8);
           }
           if (piVar12 != local_2c) {
-            sVar11 = *(int *)(local_14 + 0x27c) - (int)local_2c;
+            sVar11 = (*(int *)&local_14->particleEnd) - (int)local_2c;
             memmove(piVar12,local_2c,sVar11);
-            *(size_t *)(local_14 + 0x27c) = sVar11 + (int)piVar12;
+            (*(size_t *)&local_14->particleEnd) = sVar11 + (int)piVar12;
             piVar9 = local_18;
           }
         }

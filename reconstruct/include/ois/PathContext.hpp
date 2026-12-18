@@ -8,4 +8,21 @@ class PathContext {
 public:
     ~PathContext();
     void reset();
+
+    // Member layout recovered from Decompile C/ois.exe/game/PathContext.c
+    // (dtor :20-23, reset :40-67) and Pather::calculatePath param_1 accesses (Pather.c:472-799);
+    // embedded in Pather at +0x50..+0x74 (Pather.hpp).  sizeof == 0x24; no base class, no vtable.
+    // Map: the per-member offset comments; Pather.hpp asserts the enclosing offsets.
+    int startNodeIndex;                        // +0x000  int start node index: compared with param_1+4 in calculatePath (Pather.c:472); set from request[0] in runLogic (see Pather.hpp +0x050)
+    int targetNodeIndex;                       // +0x004  int target node index: compared with popped node +4 and node-array lookups in calculatePath (Pather.c:483,:749,:773; Pather.hpp +0x054)
+    int pathParam;                             // +0x008  int extra request value copied from request[3]; no explicit read in Pather.c (Pather.hpp +0x058)
+    int pathMode;                              // +0x00c  int search mode switched in calculatePath (0/1/2) (Pather.c:598; Pather.hpp +0x05c)
+    void * currentNode;                        // +0x010  PathNode* current/best node: written in calculatePath (param_1+0x10), read to follow node[4] / cost (Pather.c:482,:489,:512,:515,:666,:755,:779; Pather.hpp +0x060)
+    void * treeHead;                           // +0x014  std::map open/closed tree head node pointer: erased and operator_delete(head,0x14) by dtor (PathContext.c:21-23); cleared by reset (:40); used as _Tree<>* at this+0x14 in Pather::calculatePath (Pather.c:474,:476,:509,:757,:784; Pather.hpp +0x064)
+    int treeSize;                              // +0x018  std::map element count: read in calculatePath loop/branch (Pather.c:478,:796; Pather.hpp +0x068)
+    int iterations;                            // +0x01c  int iteration counter: zeroed by reset (PathContext.c:42,:67,:70), incremented in calculatePath and logged (Pather.c:485-487,:799; Pather.hpp +0x06c)
+    void * nodeArray;                          // +0x020  PathNode** node array: freed by dtor with operator_delete__ and NULL-tested/cleared per node in reset (PathContext.c:20-21,:41-62); indexed in calculatePath (Pather.c:585,:676,:781; Pather.hpp +0x070)
 };
+
+static_assert(sizeof(PathContext) == 0x24,
+              "PathContext layout - see the comments in this header");

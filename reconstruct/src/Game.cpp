@@ -29,83 +29,83 @@ bool Game::init()
   // [seh] puStack_c = &DAT_005b12d2;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  bVar1 = cocos2d::Layer::init((Layer *)this);
+  bVar1 = ((Layer *)this)->init();
   if (!bVar1) {
     // [seh] ExceptionList = local_10;
     return false;
   }
-  if (HardwareOutput::m_instance == (HardwareOutput *)0x0) {
-    pHVar2 = operator_new(0x14);
-    HardwareOutput::m_instance = pHVar2;
-    *pHVar2 = (byte)0x0;
-    *(undefined4 *)(pHVar2 + 4) = 0;
-    *(undefined4 *)(pHVar2 + 8) = 0;
-    *(undefined4 *)(pHVar2 + 0xc) = 0;
-    *(undefined4 *)(pHVar2 + 0x10) = 0;
+  if ((HardwareOutput *)HardwareOutput::m_instance == (HardwareOutput *)0x0) {
+    pHVar2 = (HardwareOutput *)operator_new(0x14);
+    HardwareOutput::m_instance = (GameLogic *)pHVar2;
+    *(byte *)(pHVar2) = 0;
+    *(undefined4 *)((char *)pHVar2 + 4) = 0;
+    *(undefined4 *)((char *)pHVar2 + 8) = 0;
+    *(undefined4 *)((char *)pHVar2 + 0xc) = 0;
+    *(undefined4 *)((char *)pHVar2 + 0x10) = 0;
   }
-  this_00 = (std::string *)(g_gameData + 0xb4);
-  g_gameLogic[0x72] = (byte)0x1;
+  this_00 = (std::string *)((char *)g_gameData + 0xb4);
+  ((byte *)(g_gameLogic))[0x72] = 1;
   ghidra::str::assign(this_00,"mainmenu",8);
   pGVar4 = g_gameLogic;
-  pGVar8 = g_gameLogic + 0x71;
+  pGVar8 = (GameLogic *)((char *)g_gameLogic + 0x71);
   *(undefined4 *)g_gameLogic = 1;
-  if ((*pGVar8 == (byte)0x0) && (pGVar8 = extraout_ECX, pGVar4[0x72] == (byte)0x0)) {
+  if ((((byte *)g_gameLogic)[0x71] == (byte)0x0) && (pGVar8 = extraout_ECX, ((byte *)pGVar4)[0x72] == (byte)0x0)) {
 LAB_00402d47:
-    if (pGVar4[0x70] == (byte)0x0) goto LAB_00402d57;
+    if (((byte *)pGVar4)[0x70] == (byte)0x0) goto LAB_00402d57;
   }
   else {
     ghidra::any_singleton();
     if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-      pPVar3 = operator_new(0x418);
+      pPVar3 = (PresentationInterface *)operator_new(0x418);
       // [seh] local_8 = 0;
       ghidra::Singleton<void>::instance =
            (PresentationInterface *)new ((void *)(pPVar3)) PresentationInterface();
       // [seh] local_8 = 0xffffffff;
     }
-    pPVar3 = ghidra::Singleton<void>::instance;
-    *(PresentationInterface **)((char *)this + 0x290) = ghidra::Singleton<void>::instance;
-    *(Game **)(pPVar3 + 0x404) = this;
-    (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x290));
+    pPVar3 = (PresentationInterface *)ghidra::Singleton<void>::instance;
+    this->presentationInterface = (PresentationInterface *)ghidra::Singleton<void>::instance;
+    *(Game **)((char *)pPVar3 + 0x404) = this;
+    (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->presentationInterface));
     pGVar4 = g_gameLogic;
     pGVar8 = extraout_ECX_00;
-    if (g_gameLogic[0x72] == (byte)0x0) goto LAB_00402d47;
+    if (((byte *)g_gameLogic)[0x72] == (byte)0x0) goto LAB_00402d47;
   }
   (pGVar8)->initialiseScenario();
   pGVar4 = g_gameLogic;
   pGVar8 = extraout_ECX_01;
 LAB_00402d57:
-  if (pGVar4[0x72] != (byte)0x0) {
+  if (((byte *)pGVar4)[0x72] != (byte)0x0) {
     (pGVar8)->initialiseClient(true);
     pGVar4 = g_gameLogic;
   }
-  if (pGVar4[0x70] != (byte)0x0) {
+  if (((byte *)pGVar4)[0x70] != (byte)0x0) {
     pSVar5 = ghidra::any_singleton();
-    *(ServerPresentationInterface **)((char *)this + 0x294) = pSVar5;
+    this->serverPresentationInterface = pSVar5;
     (**(code **)(*(int *)this + 0x10c))(pSVar5);
     this_01 = ghidra::any_singleton();
-    if (*(void **)(this_01 + 0x94) != (void *)0x0) {
-      operator_delete(*(void **)(this_01 + 0x94),(nothrow_t *)0x34);
+    if (*(void **)((char *)this_01 + 0x94) != (void *)0x0) {
+      operator_delete(*(void **)((char *)this_01 + 0x94),(nothrow_t *)0x34);
     }
-    puVar6 = operator_new(0x34);
+    puVar6 = (undefined2 *)operator_new(0x34);
     *(undefined1 *)(puVar6 + 0x16) = 1;
     *(undefined1 *)(puVar6 + 1) = 0;
     *(undefined4 *)(puVar6 + 0x18) = 0;
     *(undefined4 *)(puVar6 + 0x11) = 2;
-    *(undefined2 **)(this_01 + 0x94) = puVar6;
+    *(undefined2 **)((char *)this_01 + 0x94) = puVar6;
     *puVar6 = 0xa608;
-    *(undefined2 *)(*(int *)(this_01 + 0x94) + 0x22) = 2;
-    iVar7 = (**(code **)(**(int **)(this_01 + 0x90) + 4))
-                      (*(undefined4 *)(this_01 + 0x28),*(undefined4 *)(this_01 + 0x94),1,0xfffe7961)
+    *(undefined2 *)(*(int *)((char *)this_01 + 0x94) + 0x22) = 2;
+    iVar7 = (**(code **)(**(int **)((char *)this_01 + 0x90) + 4))
+                      (*(undefined4 *)((char *)this_01 + 0x28),*(undefined4 *)((char *)this_01 + 0x94),1,0xfffe7961)
     ;
-    (**(code **)(**(int **)(this_01 + 0x90) + 0x1c))(*(undefined2 *)(this_01 + 0x28));
+    (**(code **)(**(int **)((char *)this_01 + 0x90) + 0x1c))(*(undefined2 *)((char *)this_01 + 0x28));
     if (iVar7 == 0) {
       debugPrint("MULTI","SERVER: Listening on port %d",0xa608);
     }
-    *(undefined4 *)(this_01 + 0x24) = 0xa608;
-    *(undefined4 *)(this_01 + 0x1c) = 1;
+    *(undefined4 *)((char *)this_01 + 0x24) = 0xa608;
+    *(undefined4 *)((char *)this_01 + 0x1c) = 1;
     (this_01)->startSyncingServerInfoState();
   }
-  cocos2d::Node::scheduleUpdate((Node *)this);
+  ((Node *)this)->scheduleUpdate();
   // [seh] ExceptionList = local_10;
   return true;
 }
@@ -144,51 +144,50 @@ void Game::update(float param_1)
   // [cookie] pcVar2 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar2;
-  if (g_gameLogic[0x71] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     this_00 = ghidra::any_singleton();
-    (this_00)->runLogic((float)pcVar2);
+    (this_00)->runLogic(param_1);
   }
-  if (g_gameLogic[0x70] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x70] != (byte)0x0) {
     pSVar3 = ghidra::any_singleton();
     (**(code **)(*(int *)pSVar3 + 0x1e8))(param_1);
     pNVar4 = ghidra::any_singleton();
-    (pNVar4)->runLogic((float)pcVar2);
+    (pNVar4)->runLogic(param_1);
   }
-  if (g_gameLogic[0x73] == (byte)0x0) {
-    if ((g_gameLogic[0x72] != (byte)0x0) || (g_gameLogic[0x71] != (byte)0x0)) {
-      (g_gameLogic)->runClientLogic((float)pcVar2);
+  if (((byte *)g_gameLogic)[0x73] == (byte)0x0) {
+    if ((((byte *)g_gameLogic)[0x72] != (byte)0x0) || (((byte *)g_gameLogic)[0x71] != (byte)0x0)) {
+      (g_gameLogic)->runClientLogic(param_1);
     }
     this_02 = g_gameLogic;
-    if ((g_gameLogic[0x72] != (byte)0x0) ||
-       ((g_gameLogic[0x70] != (byte)0x0 &&
-        (pNVar4 = ghidra::any_singleton(), this_02 = extraout_ECX, *(int *)(pNVar4 + 0x1c) == 3))
+    if ((((byte *)g_gameLogic)[0x72] != (byte)0x0) ||
+       ((((byte *)g_gameLogic)[0x70] != (byte)0x0 &&
+        (pNVar4 = ghidra::any_singleton(), this_02 = extraout_ECX, *(int *)((char *)pNVar4 + 0x1c) == 3))
        )) {
-      (this_02)->runServerLogic((float)pcVar2);
+      (this_02)->runServerLogic(param_1);
     }
   }
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (undefined4 ***)((uint)local_2c[0] & 0xffffff00);
   // [seh] local_8 = 0;
-  if (0 < *(int *)(g_gameLogic + 100)) {
+  if (0 < *(int *)((char *)g_gameLogic + 100)) {
     bVar1 = (g_gameLogic)->safeForTimeCompression((std::string *)local_2c);
     uVar7 = local_18;
     ppppuVar6 = (undefined4 ****)local_2c[0];
     if (!bVar1) {
-      *(undefined4 *)(g_gameLogic + 100) = 0;
+      *(undefined4 *)((char *)g_gameLogic + 100) = 0;
       bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
       if (!bVar1) {
         ppppuVar5 = local_2c;
         if (0xf < uVar7) {
           ppppuVar5 = ppppuVar6;
         }
-        LogSystem::addLogLine
-                  (this_03,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000004,"%s",
+        (this_03)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)&DAT_00000004,"%s",
                    ppppuVar5);
         this_01 = ghidra::any_singleton();
         ppppuVar6 = (undefined4 ****)local_2c[0];
         uVar7 = local_18;
-        if (*this_01 != (byte)0x0) {
+        if (this_01->enabled != 0) {
           (this_01)->addSound(6, 0x2d, -1, false, true, 1.0);
           ppppuVar6 = (undefined4 ****)local_2c[0];
           uVar7 = local_18;

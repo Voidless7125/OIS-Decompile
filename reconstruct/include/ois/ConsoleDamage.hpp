@@ -7,4 +7,19 @@
 class ConsoleDamage {
 public:
     ConsoleDamage(void * param_2);
+    ConsoleDamage() {}
+
+    // Member layout recovered from Decompile C/ois.exe/game/ConsoleDamage.c
+    // (ctor :25-46), allocations operator_new(0x28) at V9.c:1315 / V7.c:259 / Ship.c:5462 and
+    // operator_delete(...,0x28) at Ship.c:5395.  sizeof == 0x28; no base class, no vtable.
+    // std::string +0x00, floats +0x18/+0x1c, ints +0x20/+0x24.
+    // Map: the per-member offset comments.
+    std::string consoleName;                   // +0x000  std::string (size +0x10, cap +0x14) console name: constructed from ctor arg (ConsoleDamage.c:25); lookup key in Ship::getConsoleDamage (Ship.c:5541-5575), debugPrint "Damaged player's %s console" (:5508); freed by repairConsoleDamage (Ship.c:5368-5395)
+    float field_0x18;                          // +0x018  float random 0.01..1.0 (ctor :41-42); cleared to 0 (:26) then overwritten; saved/loaded as 4 bytes (V7.c:267; V9.c:1324) but never read elsewhere in dumps
+    float field_0x1c;                          // +0x01c  float random 0.01..1.0 (ctor :43-44); cleared to 0 (:27) then overwritten; saved/loaded as 4 bytes (V7.c:265; V9.c:1322) but never read elsewhere in dumps
+    int crackIndex;                            // +0x020  int 0..4 (ctor `rand() % 5` :45-46): selects the console crack sprite 'UI_SmallCrack%d.png' with index+1 (ScreenInterface.c:2251); saved/loaded (V7.c:263; V9.c:1320)
+    int damageModifier;                        // +0x024  int +-2 (ctor stores (int)(+-2.5) :28-40): nonzero means console damaged and adds its value to the UI/tilt offset (RoomObject.c:1047-1048; Ship.c:5480-5481); tested != 0 (RoomObject.c:1047); saved/loaded (V7.c:261; V9.c:1318)
 };
+
+static_assert(sizeof(ConsoleDamage) == 0x28,
+              "ConsoleDamage layout - see the comments in this header");

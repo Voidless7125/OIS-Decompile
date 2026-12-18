@@ -6,26 +6,26 @@
 
 class NetworkData {
 public:
-    void sendSetClientInfo(undefined4 param_1, void * param_2);
+    static void sendSetClientInfo(std::string param_1, std::string param_2);
     void sendShipCommand(int param_1, double param_2, double param_3, double param_4);
-    void sendAddShip(undefined4 param_1_00, undefined4 param_1, undefined4 param_3, undefined4 param_4, undefined4 param_5, void * param_6);
+    void sendAddShip(RakNet::RakNetGUID param_1, std::string param_2);
     void sendSync(RakNetGUID param_1, SyncNode * param_2);
-    void sendSetModule(undefined4 param_1_00, int param_1, int param_3_00, undefined4 param_4, undefined4 param_5, undefined4 param_2, undefined4 param_3, undefined4 * param_8);
+    void sendSetModule(RakNet::RakNetGUID param_1, int param_2, int param_3, std::string param_4, bool param_5);
     void sendSetModuleBasicSettings(RakNetGUID param_1, int param_2, int param_3, ShipModule * param_4);
     void sendSetModuleDetails(RakNetGUID param_1, int param_2, int param_3, ShipModule * param_4);
     void sendSetComponent(RakNetGUID param_1, ShipModule * param_2, int param_3);
-    void sendServerInfoBasic(undefined4 param_1_00, undefined4 param_1, undefined4 param_3, undefined4 param_4, undefined4 param_5, void * param_6);
-    void sendServerInfoAdvanced(undefined4 param_1_00, undefined4 param_1, undefined4 param_3, undefined4 param_4, undefined4 param_5, void * param_6);
+    void sendServerInfoBasic(RakNet::RakNetGUID param_1, ServerInfoState param_2);
+    void sendServerInfoAdvanced(RakNet::RakNetGUID param_1, ServerInfoState param_2);
     void sendSetAddon(RakNetGUID param_1, ShipModule * param_2, int param_3);
     void sendUpdateSensorDataBasic(RakNetGUID param_1, SensorData * param_2);
     void sendUpdateSensorDataAdvanced(RakNetGUID param_1, SensorData * param_2);
     void sendUpdateSensorWaveform(RakNetGUID param_1, SensorData * param_2);
     void sendLog(RakNetGUID param_1, LogLine * param_2);
-    void sendChatLineToServer(undefined4 param_1, undefined4 * param_2);
+    static void sendChatLineToServer(std::string param_1);
     void sendPresentationCommand(RakNetGUID param_1, int param_2, float param_3, float param_4);
     void unpackSetScenario(Packet_SetScenario * param_1);
-    void sendChatLineFromServer(undefined4 param_1, void * param_2);
-    void sendMessageToClient(undefined4 param_1_00, undefined4 * param_1, undefined4 * param_3);
+    static void sendChatLineFromServer(std::string param_1, std::string param_2);
+    static void sendMessageToClient(ClientInfo * param_1, std::string param_2);
     void unpackSetScenarioState(Packet_SetScenarioState * param_1);
     void unpackSetCargoComponents(Packet_CargoState * param_1);
     void unpackSetModuleBasicSettings(Packet_SetModuleBasicSettings * param_1);
@@ -46,4 +46,16 @@ public:
     void unpackAddShip(RakNetGUID param_1, Packet_AddShip * param_2);
     void unpackRunCommand(RakNetGUID param_1, Packet_RunCommand * param_2);
     void unpackSyncNumerical(Packet_SyncValueNumerical * param_1);
+
+    // Layout: NetworkData has NO data members -- sizeof(NetworkData) == 1.
+    // Evidence: its only allocation is the stateless singleton
+    // `Singleton<NetworkData>::getInstance` in Decompile C/ois.exe/game/Singleton.c:283-285
+    // (`if (instance == (NetworkData *)0x0) instance = operator_new(1);`) and the
+    // inlined duplicate in GameLogic.c:1760-1764 (`operator_new(1)` before
+    // `NetworkData::sendMessageToClient()`).  No constructor exists in the dump.
+    // Decompile C/ois.exe/game/NetworkData.c has 40 functions and 0 receiver-relative
+    // (`this + N`) accesses: every method works on globals / packet arguments, so the
+    // `this` pointer is never dereferenced.  No vtable (no virtual functions; a vtable
+    // pointer would make the allocation 4 bytes).  Nothing to rewrite in NetworkData.cpp.
 };
+static_assert(sizeof(NetworkData) == 1, "sizeof(NetworkData)");

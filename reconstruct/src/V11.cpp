@@ -3,6 +3,15 @@
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
 
+// Local workaround: SaveHandler::readLengthString is declared void in
+// SaveHandler.hpp, but PDB ?readLengthString@SaveHandler@@SA?AV?$basic_string...@@PAU_iobuf@@@Z
+// returns std::string by value (sret) and every caller here uses that pointer.
+static std::string *V11_readLengthString(_iobuf *p) {
+  static std::string tmp;
+  tmp = ((std::string (*)(_iobuf *))&SaveHandler::readLengthString)(p);
+  return &tmp;
+}
+
 
 // Ghidra: TradeItemInstance * __cdecl V11::readTradeItem(_iobuf *param_1)
 TradeItemInstance * V11::readTradeItem(_iobuf * param_1)
@@ -25,7 +34,7 @@ TradeItemInstance * V11::readTradeItem(_iobuf * param_1)
   uint local_c;
   
   // [cookie] uVar3 = ___security_cookie ^ (uint)&stack0xfffffffc;
-  piVar4 = operator_new(0x34);
+  piVar4 = (int *)operator_new(0x34);
   *piVar4 = 0;
   piVar4[1] = 0;
   piVar4[2] = 0;
@@ -38,7 +47,7 @@ TradeItemInstance * V11::readTradeItem(_iobuf * param_1)
   piVar4[0xc] = -1;
   fread(piVar4 + 5,4,1,in_ECX);
   fread(piVar4 + 4,4,1,in_ECX);
-  pwVar5 = (word *)SaveHandler::readLengthString((_iobuf *)unaff_EDI);
+  pwVar5 = (word *)V11_readLengthString((_iobuf *)unaff_EDI);
   if ((word *)(piVar4 + 6) != pwVar5) {
     // [mislabelled-dtor] word::~word((word *)(piVar4 + 6));
     iVar1 = *(int *)(pwVar5 + 4);
@@ -71,7 +80,7 @@ TradeItemInstance * V11::readTradeItem(_iobuf * param_1)
   fread(piVar4 + 2,4,1,in_ECX);
   fread(piVar4 + 3,4,1,in_ECX);
   if (*piVar4 == 0) {
-    puVar6 = operator_new(0x2c);
+    puVar6 = (undefined4 *)operator_new(0x2c);
     *puVar6 = 0;
     puVar6[1] = 0;
     puVar6[2] = 0;
@@ -135,7 +144,7 @@ Contract * V11::readContract(_iobuf * param_1)
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  int local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -144,7 +153,7 @@ Contract * V11::readContract(_iobuf * param_1)
   // [cookie] p_Var5 = (_iobuf *)(___security_cookie ^ (uint)&stack0xfffffff0);
   // [seh] ExceptionList = &local_1c;
   local_24 = p_Var5;
-  pbVar6 = operator_new(0x5c);
+  pbVar6 = (std::string *)operator_new(0x5c);
   pwVar11 = (word *)(pbVar6 + 0x38);
   *(undefined4 *)(pbVar6 + 0x10) = 0;
   *(undefined4 *)(pbVar6 + 0x14) = 0xf;
@@ -169,7 +178,7 @@ Contract * V11::readContract(_iobuf * param_1)
     ghidra::Singleton<void>::instance = operator_new(1);
   }
   local_14 = (uint)local_14._1_3_ << 8;
-  pCVar7 = ContractManager::getContractClassForIdentifier();
+  pCVar7 = ContractManager::getContractClassForIdentifier(*(std::string *)(&stack0xffffff7c));
   *(ContractClass **)(pbVar6 + 0x54) = pCVar7;
   if (pbVar6 != (std::string *)local_54) {
     pbVar8 = (std::string *)local_54;
@@ -180,7 +189,7 @@ Contract * V11::readContract(_iobuf * param_1)
   }
   fread(pbVar6 + 0x18,4,1,in_ECX);
   fread(pbVar6 + 0x1c,4,1,in_ECX);
-  pwVar9 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar9 = (word *)V11_readLengthString(p_Var5);
   if ((word *)(pbVar6 + 0x20) != pwVar9) {
     // [mislabelled-dtor] word::~word((word *)(pbVar6 + 0x20));
     uVar2 = *(undefined4 *)(pwVar9 + 4);
@@ -208,7 +217,7 @@ Contract * V11::readContract(_iobuf * param_1)
     }
     operator_delete(pvVar13,pnVar14);
   }
-  pwVar9 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar9 = (word *)V11_readLengthString(p_Var5);
   if (pwVar11 != pwVar9) {
     // [mislabelled-dtor] word::~word(pwVar11);
     uVar2 = *(undefined4 *)(pwVar9 + 4);
@@ -236,7 +245,7 @@ Contract * V11::readContract(_iobuf * param_1)
     }
     operator_delete(pvVar13,pnVar14);
   }
-  puVar10 = operator_new(0x48);
+  puVar10 = (undefined1 *)operator_new(0x48);
   *(undefined4 *)(puVar10 + 0x10) = 0;
   *(undefined4 *)(puVar10 + 0x14) = 0xf;
   *puVar10 = 0;
@@ -256,7 +265,7 @@ Contract * V11::readContract(_iobuf * param_1)
   fread((void *)(*(int *)(pbVar6 + 0x58) + 0x24),4,1,in_ECX);
   fread((void *)(*(int *)(pbVar6 + 0x58) + 0x28),4,1,in_ECX);
   fread((void *)(*(int *)(pbVar6 + 0x58) + 0x2c),4,1,in_ECX);
-  pwVar9 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar9 = (word *)V11_readLengthString(p_Var5);
   pwVar11 = *(word **)(pbVar6 + 0x58);
   if (pwVar11 != pwVar9) {
     // [mislabelled-dtor] word::~word(pwVar11);
@@ -285,7 +294,7 @@ Contract * V11::readContract(_iobuf * param_1)
     }
     operator_delete(pvVar13,pnVar14);
   }
-  pwVar11 = (word *)SaveHandler::readLengthString(p_Var5);
+  pwVar11 = (word *)V11_readLengthString(p_Var5);
   iVar1 = *(int *)(pbVar6 + 0x58);
   pwVar9 = (word *)(iVar1 + 0x30);
   if (pwVar9 != pwVar11) {
@@ -339,7 +348,6 @@ Contract * V11::readContract(_iobuf * param_1)
 void V11::loadPassenger(_iobuf * param_1)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   PassengerInstance *this_;
@@ -377,19 +385,19 @@ void V11::loadPassenger(_iobuf * param_1)
   local_24 = p_Var3;
   fread(&local_55,1,1,in_ECX);
   if (local_55 == '\0') {
-    this_ = *(PassengerInstance **)(g_gameData + 0x128);
+    this_ = *(PassengerInstance **)((char *)g_gameData + 0x128);
     if (this_ != (PassengerInstance *)0x0) {
       (this_)->~PassengerInstance();
       operator_delete(this_,(nothrow_t *)0x94);
       pGVar6 = g_gameData;
-      *(undefined4 *)(g_gameData + 0x128) = 0;
+      *(undefined4 *)((char *)g_gameData + 0x128) = 0;
       goto LAB_004c05aa;
     }
   }
   else {
-    local_5c = operator_new(0x58);
+    local_5c = (Passenger *)operator_new(0x58);
     this_00 = (word *)new ((void *)(local_5c)) Passenger();
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
     if (this_00 != pwVar4) {
       // [mislabelled-dtor] word::~word(this_00);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
@@ -417,7 +425,7 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
     if (this_00 + 0x18 != pwVar4) {
       // [mislabelled-dtor] word::~word(this_00 + 0x18);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
@@ -445,24 +453,24 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    local_5c = operator_new(0x94);
+    local_5c = (Passenger *)operator_new(0x94);
     local_14 = 0;
-    uVar5 = new ((void *)((PassengerInstance *)local_5c)) PassengerInstance((Passenger *)this_00)
+    uVar5 = (undefined4)(new ((void *)((PassengerInstance *)local_5c)) PassengerInstance((Passenger *)this_00))
     ;
     local_14 = 0xffffffff;
-    *(undefined4 *)(g_gameData + 0x128) = uVar5;
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
-    local_5c = (Passenger *)(*(int *)(g_gameData + 0x128) + 0x28);
+    *(undefined4 *)((char *)g_gameData + 0x128) = uVar5;
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
+    local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x28);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
       uVar1 = *(undefined4 *)(pwVar4 + 8);
       uVar2 = *(undefined4 *)(pwVar4 + 0xc);
       *(undefined4 *)local_5c = *(undefined4 *)pwVar4;
-      *(undefined4 *)(local_5c + 4) = uVar5;
-      *(undefined4 *)(local_5c + 8) = uVar1;
-      *(undefined4 *)(local_5c + 0xc) = uVar2;
-      *(undefined8 *)(local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
+      *(undefined4 *)((char *)local_5c + 4) = uVar5;
+      *(undefined4 *)((char *)local_5c + 8) = uVar1;
+      *(undefined4 *)((char *)local_5c + 0xc) = uVar2;
+      *(undefined8 *)((char *)local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
       *(undefined4 *)(pwVar4 + 0x10) = 0;
       *(undefined4 *)(pwVar4 + 0x14) = 0xf;
       *pwVar4 = (word)0x0;
@@ -480,18 +488,18 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
-    local_5c = (Passenger *)(*(int *)(g_gameData + 0x128) + 0x40);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
+    local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x40);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
       uVar1 = *(undefined4 *)(pwVar4 + 8);
       uVar2 = *(undefined4 *)(pwVar4 + 0xc);
       *(undefined4 *)local_5c = *(undefined4 *)pwVar4;
-      *(undefined4 *)(local_5c + 4) = uVar5;
-      *(undefined4 *)(local_5c + 8) = uVar1;
-      *(undefined4 *)(local_5c + 0xc) = uVar2;
-      *(undefined8 *)(local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
+      *(undefined4 *)((char *)local_5c + 4) = uVar5;
+      *(undefined4 *)((char *)local_5c + 8) = uVar1;
+      *(undefined4 *)((char *)local_5c + 0xc) = uVar2;
+      *(undefined8 *)((char *)local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
       *(undefined4 *)(pwVar4 + 0x10) = 0;
       *(undefined4 *)(pwVar4 + 0x14) = 0xf;
       *pwVar4 = (word)0x0;
@@ -509,18 +517,18 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
-    local_5c = (Passenger *)(*(int *)(g_gameData + 0x128) + 0x10);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
+    local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x10);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
       uVar1 = *(undefined4 *)(pwVar4 + 8);
       uVar2 = *(undefined4 *)(pwVar4 + 0xc);
       *(undefined4 *)local_5c = *(undefined4 *)pwVar4;
-      *(undefined4 *)(local_5c + 4) = uVar5;
-      *(undefined4 *)(local_5c + 8) = uVar1;
-      *(undefined4 *)(local_5c + 0xc) = uVar2;
-      *(undefined8 *)(local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
+      *(undefined4 *)((char *)local_5c + 4) = uVar5;
+      *(undefined4 *)((char *)local_5c + 8) = uVar1;
+      *(undefined4 *)((char *)local_5c + 0xc) = uVar2;
+      *(undefined8 *)((char *)local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
       *(undefined4 *)(pwVar4 + 0x10) = 0;
       *(undefined4 *)(pwVar4 + 0x14) = 0xf;
       *pwVar4 = (word)0x0;
@@ -538,18 +546,18 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
-    local_5c = (Passenger *)(*(int *)(g_gameData + 0x128) + 0x58);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
+    local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x58);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
       uVar1 = *(undefined4 *)(pwVar4 + 8);
       uVar2 = *(undefined4 *)(pwVar4 + 0xc);
       *(undefined4 *)local_5c = *(undefined4 *)pwVar4;
-      *(undefined4 *)(local_5c + 4) = uVar5;
-      *(undefined4 *)(local_5c + 8) = uVar1;
-      *(undefined4 *)(local_5c + 0xc) = uVar2;
-      *(undefined8 *)(local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
+      *(undefined4 *)((char *)local_5c + 4) = uVar5;
+      *(undefined4 *)((char *)local_5c + 8) = uVar1;
+      *(undefined4 *)((char *)local_5c + 0xc) = uVar2;
+      *(undefined8 *)((char *)local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
       *(undefined4 *)(pwVar4 + 0x10) = 0;
       *(undefined4 *)(pwVar4 + 0x14) = 0xf;
       *pwVar4 = (word)0x0;
@@ -567,18 +575,18 @@ void V11::loadPassenger(_iobuf * param_1)
       }
       operator_delete(pvVar8,pnVar9);
     }
-    pwVar4 = (word *)SaveHandler::readLengthString(p_Var3);
-    local_5c = (Passenger *)(*(int *)(g_gameData + 0x128) + 0x70);
+    pwVar4 = (word *)V11_readLengthString(p_Var3);
+    local_5c = (Passenger *)(*(int *)((char *)g_gameData + 0x128) + 0x70);
     if (local_5c != (Passenger *)pwVar4) {
       // [mislabelled-dtor] word::~word((word *)local_5c);
       uVar5 = *(undefined4 *)(pwVar4 + 4);
       uVar1 = *(undefined4 *)(pwVar4 + 8);
       uVar2 = *(undefined4 *)(pwVar4 + 0xc);
       *(undefined4 *)local_5c = *(undefined4 *)pwVar4;
-      *(undefined4 *)(local_5c + 4) = uVar5;
-      *(undefined4 *)(local_5c + 8) = uVar1;
-      *(undefined4 *)(local_5c + 0xc) = uVar2;
-      *(undefined8 *)(local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
+      *(undefined4 *)((char *)local_5c + 4) = uVar5;
+      *(undefined4 *)((char *)local_5c + 8) = uVar1;
+      *(undefined4 *)((char *)local_5c + 0xc) = uVar2;
+      *(undefined8 *)((char *)local_5c + 0x10) = *(undefined8 *)(pwVar4 + 0x10);
       *(undefined4 *)(pwVar4 + 0x10) = 0;
       *(undefined4 *)(pwVar4 + 0x14) = 0xf;
       *pwVar4 = (word)0x0;
@@ -600,19 +608,19 @@ void V11::loadPassenger(_iobuf * param_1)
     local_44 = 0;
     local_40 = 0xf;
     local_54 = (void *)((uint)local_54 & 0xffffff00);
-    *(word **)(*(int *)(g_gameData + 0x128) + 0xc) = this_00;
-    fread((void *)(*(int *)(pGVar6 + 0x128) + 4),4,1,in_ECX);
-    fread((void *)(*(int *)(g_gameData + 0x128) + 0x90),1,1,in_ECX);
-    fread((void *)(*(int *)(g_gameData + 0x128) + 0x88),1,1,in_ECX);
-    fread((void *)(*(int *)(g_gameData + 0x128) + 0x8c),4,1,in_ECX);
-    fread((void *)(*(int *)(g_gameData + 0x128) + 8),4,1,in_ECX);
+    *(word **)(*(int *)((char *)g_gameData + 0x128) + 0xc) = this_00;
+    fread((void *)(*(int *)((char *)pGVar6 + 0x128) + 4),4,1,in_ECX);
+    fread((void *)(*(int *)((char *)g_gameData + 0x128) + 0x90),1,1,in_ECX);
+    fread((void *)(*(int *)((char *)g_gameData + 0x128) + 0x88),1,1,in_ECX);
+    fread((void *)(*(int *)((char *)g_gameData + 0x128) + 0x8c),4,1,in_ECX);
+    fread((void *)(*(int *)((char *)g_gameData + 0x128) + 8),4,1,in_ECX);
     local_5d = 0;
     fread(&local_5d,1,1,in_ECX);
     pGVar6 = g_gameData;
 LAB_004c05aa:
     if (local_55 != '\0') {
-      puVar7 = (undefined4 *)(*(int *)(pGVar6 + 0x128) + 0x10);
-      if (0xf < *(uint *)(*(int *)(pGVar6 + 0x128) + 0x24)) {
+      puVar7 = (undefined4 *)(*(int *)((char *)pGVar6 + 0x128) + 0x10);
+      if (0xf < *(uint *)(*(int *)((char *)pGVar6 + 0x128) + 0x24)) {
         puVar7 = (undefined4 *)*puVar7;
       }
       debugPrint("SAVEHANDLER","Loaded onboard passenger %s.",puVar7);
@@ -656,32 +664,31 @@ CargoHold * V11::readCargo(_iobuf * param_1)
   char local_5;
   
   local_18 = in_ECX;
-  local_10 = operator_new(0x50);
-  *(undefined4 *)(local_10 + 4) = 0x18;
-  local_c = local_10 + 0x44;
-  pCVar7 = local_10 + 0xc;
-  pCVar6 = local_10 + 4;
-  *(undefined4 *)(local_10 + 8) = 6;
+  local_10 = (CargoHold *)operator_new(0x50);
+  *(undefined4 *)((char *)local_10 + 4) = 0x18;
+  local_c = (CargoHold *)((char *)local_10 + 0x44);
+  pCVar7 = (CargoHold *)((char *)local_10 + 0xc);
+  pCVar6 = (CargoHold *)((char *)local_10 + 4);
+  *(undefined4 *)((char *)local_10 + 8) = 6;
   *(int *)local_c = 0;
-  *(undefined4 *)(local_10 + 0x48) = 0;
-  *(undefined4 *)(local_10 + 0x4c) = 0;
+  *(undefined4 *)((char *)local_10 + 0x48) = 0;
+  *(undefined4 *)((char *)local_10 + 0x4c) = 0;
   pGVar2 = g_gameData;
   *(int *)pCVar7 = 0;
-  *(undefined4 *)(local_10 + 0x10) = 0;
-  *(undefined4 *)(local_10 + 0x14) = 0;
-  *(undefined4 *)(local_10 + 0x18) = 0;
-  *(undefined4 *)(local_10 + 0x1c) = 0;
-  *(undefined4 *)(local_10 + 0x20) = 0;
-  *(undefined4 *)(local_10 + 0x24) = 0;
-  *(undefined4 *)(local_10 + 0x28) = 0;
-  *(undefined4 *)(local_10 + 0x2c) = 0;
-  *(undefined4 *)(local_10 + 0x30) = 0;
-  *(undefined4 *)(local_10 + 0x34) = 0;
-  *(undefined4 *)(local_10 + 0x38) = 0;
-  *(undefined8 *)(local_10 + 0x3c) = 0;
-  CargoHold::configureSlots
-            (local_10,*(int *)(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x254) + 0xe8),
-             *(int *)(*(int *)(*(int *)(pGVar2 + 0xd0) + 0x254) + 0xe4));
+  *(undefined4 *)((char *)local_10 + 0x10) = 0;
+  *(undefined4 *)((char *)local_10 + 0x14) = 0;
+  *(undefined4 *)((char *)local_10 + 0x18) = 0;
+  *(undefined4 *)((char *)local_10 + 0x1c) = 0;
+  *(undefined4 *)((char *)local_10 + 0x20) = 0;
+  *(undefined4 *)((char *)local_10 + 0x24) = 0;
+  *(undefined4 *)((char *)local_10 + 0x28) = 0;
+  *(undefined4 *)((char *)local_10 + 0x2c) = 0;
+  *(undefined4 *)((char *)local_10 + 0x30) = 0;
+  *(undefined4 *)((char *)local_10 + 0x34) = 0;
+  *(undefined4 *)((char *)local_10 + 0x38) = 0;
+  *(undefined8 *)((char *)local_10 + 0x3c) = 0;
+  (local_10)->configureSlots(*(int *)(*(int *)(*(int *)((char *)pGVar2 + 0xd0) + 0x254) + 0xe8),
+             *(int *)(*(int *)(*(int *)((char *)pGVar2 + 0xd0) + 0x254) + 0xe4));
   fread(pCVar6,4,1,in_ECX);
   _File = local_18;
   local_14 = 0;
@@ -689,16 +696,16 @@ CargoHold * V11::readCargo(_iobuf * param_1)
   local_24 = 0;
   pCVar6 = local_c;
   if (local_14 < 1) {
-    iVar9 = *(int *)(local_c + 4);
+    iVar9 = *(int *)((char *)local_c + 4);
   }
   else {
     do {
       local_1c = -1;
       fread(&local_1c,4,1,_File);
-      local_30 = operator_new(8);
+      local_30 = (AnimationFrames *)operator_new(8);
       pGVar2 = g_gameData;
       *(undefined4 *)local_30 = 0x42c80000;
-      local_2c = *(int *)(pGVar2 + 4) - *(int *)pGVar2 >> 2;
+      local_2c = *(int *)((char *)pGVar2 + 4) - *(int *)pGVar2 >> 2;
       local_28 = local_1c;
       uVar4 = 0;
       if (local_2c != 0) {
@@ -718,15 +725,15 @@ LAB_004c29e7:
       *(undefined4 *)(local_30 + 4) = uVar3;
       local_20 = local_30;
       fread(local_30,4,1,_File);
-      ppAVar1 = *(AnimationFrames ***)(pCVar6 + 4);
-      if (*(AnimationFrames ***)(pCVar6 + 8) == ppAVar1) {
+      ppAVar1 = *(AnimationFrames ***)((char *)pCVar6 + 4);
+      if (*(AnimationFrames ***)((char *)pCVar6 + 8) == ppAVar1) {
         ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)pCVar6,ppAVar1,&local_30);
       }
       else {
         *ppAVar1 = local_20;
-        *(int *)(pCVar6 + 4) = *(int *)(pCVar6 + 4) + 4;
+        *(int *)((char *)pCVar6 + 4) = *(int *)((char *)pCVar6 + 4) + 4;
       }
-      iVar9 = *(int *)(pCVar6 + 4);
+      iVar9 = *(int *)((char *)pCVar6 + 4);
       local_24 = local_24 + 1;
     } while (local_24 < local_14);
   }
@@ -743,7 +750,7 @@ LAB_004c29e7:
         fread(&local_6,1,1,local_18);
         if (local_6 != '\0') {
           if ((iVar9 < 0) ||
-             (((0 < *(int *)(local_10 + 8) && (*(int *)(local_10 + 8) <= iVar9)) ||
+             (((0 < *(int *)((char *)local_10 + 8) && (*(int *)((char *)local_10 + 8) <= iVar9)) ||
               (*(int *)pCVar7 == 0)))) {
             (local_10)->addPod(iVar9);
           }
@@ -758,7 +765,7 @@ LAB_004c29e7:
       fread((void *)(*(int *)pCVar7 + 8),4,1,_File);
     }
     iVar9 = iVar9 + 1;
-    pCVar7 = pCVar7 + 4;
+    pCVar7 = (CargoHold *)((char *)pCVar7 + 4);
   } while (iVar9 < 0xe);
   debugPrint("SAVEHANDLER","Loaded %d pods",local_c);
   return local_10;
@@ -773,7 +780,7 @@ void V11::loadShips(_iobuf * param_1)
   char stack0xffffff24[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff0c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xffffff20[1] = {0};  // [pseudo] address of an unnamed stack slot
-  ShipModule SVar1;
+  undefined1 SVar1;  // [retype] was ShipModule: Ghidra placeholder size 1; byte at module+99 saved/restored around addModule (:950/:953)
   MetaGameAction **ppMVar2;
   GameData *pGVar3;
   _iobuf *p_Var4;
@@ -787,7 +794,7 @@ void V11::loadShips(_iobuf * param_1)
   WeaponClass *pWVar12;
   FILE *in_ECX;
   int *piVar13;
-  ghidra::lib::_Tree_comp_alloc_t *this;
+  ghidra::lib::_Tree_comp_alloc_t *this_loc;
   void *pvVar14;
   nothrow_t *pnVar15;
   int iVar16;
@@ -812,7 +819,7 @@ void V11::loadShips(_iobuf * param_1)
   int local_90;
   FILE *local_8c;
   char local_86;
-  Ship local_85;
+  undefined1 local_85;  // [retype] was Ship: 1-byte fread into &local_85 (:853), stored to ship byte +0x15c (:878)
   ghidra::vector *local_84;
   Ship *local_80;
   ghidra::vector *local_7c;
@@ -845,7 +852,7 @@ void V11::loadShips(_iobuf * param_1)
   SaveHandler::readLengthString(p_Var4);
   // [seh] local_8._0_1_ = 1;
   SaveHandler::readLengthString(p_Var4);
-  pcVar17 = fread_exref;
+  pcVar17 = (code *)PTR_fread_005cf288;
   // [seh] local_8._0_1_ = 2;
   fread(&local_b4,8,1,in_ECX);
   uVar22 = 0;
@@ -867,29 +874,29 @@ void V11::loadShips(_iobuf * param_1)
   // [seh] local_8._0_1_ = 5;
   ghidra::str::ctor(abStack_124,(std::string *)local_5c);
   // [seh] local_8._0_1_ = 2;
-  pSVar5 = GameLogic::generateShip();
+  pSVar5 = GameLogic::generateShip(std::string(), *(std::string *)(&stack0xffffff0c), *(std::string *)(avStack_10c), 0, 0, *(std::string *)(abStack_124));
   pGVar3 = g_gameData;
   local_80 = pSVar5;
   if (pSVar5 == (Ship *)0x0) {
     debugPrint("SAVEHANDLER","ERROR - Invalid ship type in save game, \'%s\'");
     goto LAB_004c8e04;
   }
-  *(undefined8 *)(pSVar5 + 0x28) = local_b4;
-  *(Ship **)(pGVar3 + 0xd0) = pSVar5;
-  *(undefined8 *)(pSVar5 + 0x30) = local_ac;
-  pSVar5[0x15c] = local_85;
-  (pSVar5)->setSector(*(int *)(*(int *)(pGVar3 + 0xd0) + 0x20));
-  for (puVar20 = *(undefined4 **)(g_gameData + 0x3c); puVar20 != *(undefined4 **)(g_gameData + 0x40)
+  *(undefined8 *)((char *)pSVar5 + 0x28) = local_b4;
+  *(Ship **)((char *)pGVar3 + 0xd0) = pSVar5;
+  *(undefined8 *)((char *)pSVar5 + 0x30) = local_ac;
+  ((byte *)pSVar5)[0x15c] = local_85;
+  (pSVar5)->setSector(*(int *)(*(int *)((char *)pGVar3 + 0xd0) + 0x20));
+  for (puVar20 = *(undefined4 **)((char *)g_gameData + 0x3c); puVar20 != *(undefined4 **)((char *)g_gameData + 0x40)
       ; puVar20 = puVar20 + 1) {
     piVar13 = (int *)*puVar20;
     in_ECX = local_8c;
-    if (*piVar13 == *(int *)(pSVar5 + 0x20)) goto LAB_004c8839;
+    if (*piVar13 == *(int *)((char *)pSVar5 + 0x20)) goto LAB_004c8839;
   }
   piVar13 = (int *)0x0;
 LAB_004c8839:
-  *(int **)(g_gameData + 0xd8) = piVar13;
+  *(int **)((char *)g_gameData + 0xd8) = piVar13;
   if (Singleton<Pather>::instance == (Pather *)0x0) {
-    local_78 = operator_new(0x98);
+    local_78 = (ghidra::vector *)operator_new(0x98);
     // [seh] local_8._0_1_ = 6;
     Singleton<Pather>::instance = (Pather *)new ((void *)((Pather *)local_78)) Pather();
     // [seh] local_8._0_1_ = 2;
@@ -897,7 +904,7 @@ LAB_004c8839:
   (Singleton<Pather>::instance)->resetSector();
   fread(&local_90,4,1,in_ECX);
   if (0 < local_90) {
-    local_84 = (ghidra::vector *)(pSVar5 + 0x14c);
+    local_84 = (ghidra::vector *)((char *)pSVar5 + 0x14c);
     iVar16 = 0;
     do {
       fread(&local_7c,4,1,in_ECX);
@@ -914,9 +921,9 @@ LAB_004c8839:
   local_7c = (ghidra::vector *)0x0;
   this_00 = pSVar5;
   if (0 < local_94) {
-    local_78 = (ghidra::vector *)(pSVar5 + 0x228);
+    local_78 = (ghidra::vector *)((char *)pSVar5 + 0x228);
     do {
-      pCVar6 = operator_new(0x28);
+      pCVar6 = (ConsoleDamage *)operator_new(0x28);
       // [seh] local_8._0_1_ = 7;
       local_78 = (ghidra::vector *)pCVar6;
       SaveHandler::readLengthString(p_Var23);
@@ -929,19 +936,19 @@ LAB_004c8839:
       fread(pvVar7 + 0x18,4,1,in_ECX);
       uStack_108 = 0x4c8978;
       fread(pvVar7 + 0x1c,4,1,in_ECX);
-      ppMVar2 = *(MetaGameAction ***)(pSVar5 + 0x22c);
-      if (*(MetaGameAction ***)(pSVar5 + 0x230) == ppMVar2) {
+      ppMVar2 = *(MetaGameAction ***)((char *)pSVar5 + 0x22c);
+      if (*(MetaGameAction ***)((char *)pSVar5 + 0x230) == ppMVar2) {
         ghidra::lib::vector___Emplace_reallocate
-                  ((ghidra::vector *)(pSVar5 + 0x228),ppMVar2,(MetaGameAction **)&local_84);
+                  ((ghidra::vector *)((char *)pSVar5 + 0x228),ppMVar2,(MetaGameAction **)&local_84);
       }
       else {
         *ppMVar2 = (MetaGameAction *)pvVar7;
-        *(int *)(pSVar5 + 0x22c) = *(int *)(pSVar5 + 0x22c) + 4;
+        *(int *)((char *)pSVar5 + 0x22c) = *(int *)((char *)pSVar5 + 0x22c) + 4;
       }
       debugPrint("SAVEHANDLER","  Console damage loaded for: %s");
       local_7c = local_7c + 1;
       this_00 = local_80;
-      pcVar17 = fread_exref;
+      pcVar17 = (code *)PTR_fread_005cf288;
     } while ((int)local_7c < local_94);
   }
   (*pcVar17)();
@@ -949,40 +956,40 @@ LAB_004c8839:
   if (0 < local_98) {
     do {
       pSVar8 = V12::readShipModule(p_Var4);
-      SVar1 = pSVar8[99];
-      (*(SystemManager **)(local_80 + 0x40))->addModule(pSVar8, *(int *)(pSVar8 + 0x10));
+      SVar1 = ((byte *)pSVar8)[99];
+      (*(SystemManager **)((char *)local_80 + 0x40))->addModule(pSVar8, *(int *)((char *)pSVar8 + 0x10));
       local_7c = local_7c + 1;
-      pSVar8[99] = SVar1;
+      ((byte *)pSVar8)[99] = SVar1;
       this_00 = local_80;
     } while ((int)local_7c < local_98);
   }
-  if (*(int *)(*(int *)(this_00 + 0x24) + 0x118) == 2) {
-    *(undefined1 *)(*(int *)(this_00 + 0x40) + 0x34) = 0;
+  if (*(int *)(*(int *)((char *)this_00 + 0x24) + 0x118) == 2) {
+    *(undefined1 *)(*(int *)((char *)this_00 + 0x40) + 0x34) = 0;
   }
   else {
-    *(undefined1 *)(*(int *)(this_00 + 0x40) + 0x34) = 1;
+    *(undefined1 *)(*(int *)((char *)this_00 + 0x40) + 0x34) = 1;
   }
-  local_78 = (ghidra::vector *)GameData::getShipWithinDistance();
+  local_78 = (ghidra::vector *)GameData::getShipWithinDistance(0, Vec2(), 0.0f, nullptr, false);
   if (local_78 == (ghidra::vector *)0x0) {
-    (**(code **)(**(int **)(this_00 + 0x178) + 4))();
-    *(undefined4 *)(this_00 + 0x178) = 0;
-    *(undefined4 *)(this_00 + 0xf8) = 0;
-    *(undefined4 *)(this_00 + 0xd4) = 0;
-    *(undefined4 *)(this_00 + 0x2c0) = 0;
-    *(undefined4 *)(this_00 + 0x2c4) = 0;
+    (**(code **)(**(int **)((char *)this_00 + 0x178) + 4))();
+    *(undefined4 *)((char *)this_00 + 0x178) = 0;
+    *(undefined4 *)((char *)this_00 + 0xf8) = 0;
+    *(undefined4 *)((char *)this_00 + 0xd4) = 0;
+    *(undefined4 *)((char *)this_00 + 0x2c0) = 0;
+    *(undefined4 *)((char *)this_00 + 0x2c4) = 0;
   }
   else {
     (this_00)->setDocked((Ship *)local_78, true, true);
-    iVar16 = *(int *)(this_00 + 0x178);
+    iVar16 = *(int *)((char *)this_00 + 0x178);
     if (iVar16 != 0) {
       pbVar18 = (std::string *)(iVar16 + 8);
       pSVar9 = ghidra::any_singleton();
-      if ((std::string *)(pSVar9 + 0x14) != pbVar18) {
+      if ((std::string *)((char *)pSVar9 + 0x14) != pbVar18) {
         if (0xf < *(uint *)(iVar16 + 0x1c)) {
           pbVar18 = *(std::string **)pbVar18;
         }
         ghidra::str::assign
-                  ((std::string *)(pSVar9 + 0x14),(char *)pbVar18,*(uint *)(iVar16 + 0x18));
+                  ((std::string *)((char *)pSVar9 + 0x14),(char *)pbVar18,*(uint *)(iVar16 + 0x18));
       }
       strUsingArgs((char *)local_2c);
       // [seh] local_8._0_1_ = 8;
@@ -1002,8 +1009,8 @@ LAB_004c8839:
       local_7c = pvVar7;
       if (iVar16 != 0) {
         do {
-          iVar10 = tolower((int)(char)pvVar7[iVar19]);
-          local_84[iVar19] = SUB41(iVar10,0);
+          iVar10 = tolower((int)(char)((char *)pvVar7)[iVar19]);
+          ((char *)local_84)[iVar19] = SUB41(iVar10,0);
           iVar19 = iVar19 + 1;
           this_00 = local_80;
           in_ECX = local_8c;
@@ -1014,7 +1021,7 @@ LAB_004c8839:
                 ((std::string *)&stack0xffffff20,(std::string *)local_2c);
       // [seh] local_8._0_1_ = 9;
       if (ghidra::Singleton<void>::instance == (FlagManager *)0x0) {
-        local_78 = operator_new(0x30);
+        local_78 = (ghidra::vector *)operator_new(0x30);
         *(undefined4 *)local_78 = 0;
         *(undefined4 *)(local_78 + 4) = 0;
         *(undefined4 *)(local_78 + 8) = 0;
@@ -1023,15 +1030,15 @@ LAB_004c8839:
         *(undefined4 *)pvVar7 = 0;
         *(undefined4 *)(local_78 + 0x10) = 0;
         local_7c = pvVar7;
-        p_Var11 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this);
+        p_Var11 = ghidra::lib::_Tree_comp_alloc___Buyheadnode(this_loc);
         *(ghidra::lib::_Tree_node_t **)pvVar7 = p_Var11;
         ghidra::Singleton<void>::instance = (FlagManager *)local_78;
         *(undefined4 *)(local_78 + 0x24) = 0;
         *(undefined4 *)(local_78 + 0x28) = 0xf;
-        local_78[0x14] = (ghidra::vector)0x0;
+        *(undefined4 *)((char *)local_78 + 0x14) = 0;
       }
       // [seh] local_8._0_1_ = 8;
-      FlagManager::setFlag();
+      ((FlagManager *)ghidra::Singleton<void>::instance)->setFlag(*(std::string *)(&stack0xffffff20), true);
       // [seh] local_8._0_1_ = 2;
       if (0xf < local_18) {
         pnVar15 = (nothrow_t *)(local_18 + 1);
@@ -1054,8 +1061,8 @@ LAB_004c8bf7:
     }
   }
   pGVar3 = g_gameData;
-  *(undefined4 *)(this_00 + 0x378) = 0;
-  iVar16 = *(int *)(*(int *)(*(int *)(pGVar3 + 0xd0) + 0x40) + 0x20);
+  *(undefined4 *)((char *)this_00 + 0x378) = 0;
+  iVar16 = *(int *)(*(int *)(*(int *)((char *)pGVar3 + 0xd0) + 0x40) + 0x20);
   if (iVar16 != 0) {
     puVar20 = (undefined4 *)(iVar16 + 0x3c);
     local_8c = (FILE *)0x8;
@@ -1067,7 +1074,7 @@ LAB_004c8bf7:
       }
       *puVar20 = 0;
       puVar20 = puVar20 + 1;
-      local_8c = (FILE *)((int)&local_8c[-1]._tmpfname + 3);
+      local_8c = (FILE *)((int)local_8c - 1);
     } while (local_8c != (FILE *)0x0);
   }
   fread(&local_9c,4,1,in_ECX);
@@ -1081,8 +1088,8 @@ LAB_004c8bf7:
         pSVar5 = local_80;
         ghidra::str::ctor
                   ((std::string *)&stack0xffffff20,(std::string *)local_2c);
-        pWVar12 = GameData::getWeaponClassWithIdentifier();
-        (*(Ship **)(g_gameData + 0xd0))->addWeapon(pWVar12, (int)pSVar5);
+        pWVar12 = GameData::getWeaponClassWithIdentifier(*(std::string *)(&stack0xffffff20));
+        (*(Ship **)((char *)g_gameData + 0xd0))->addWeapon(pWVar12, (int)pSVar5);
         debugPrint("SAVEHANDLER","Loaded weapon of class %s into player ship");
         // [seh] local_8._0_1_ = 2;
         if (0xf < local_18) {
@@ -1096,26 +1103,26 @@ LAB_004c8bf7:
           operator_delete(pvVar7,pnVar15);
         }
       }
-      local_80 = local_80 + 1;
+      local_80 = (Ship *)((char *)local_80 + 1);
     } while ((int)local_80 < local_9c);
   }
   pGVar3 = g_gameData;
-  *(undefined4 *)(this_00 + 100) = 1;
-  this_00[0x234] = (byte)0x1;
-  *(Ship **)(pGVar3 + 0xd0) = this_00;
-  ShipData::currentlyBoardedShip = *(Ship **)(this_00 + 0x178);
+  *(undefined4 *)((char *)this_00 + 100) = 1;
+  ((byte *)(this_00))[0x234] = 1;
+  *(Ship **)((char *)pGVar3 + 0xd0) = this_00;
+  ShipData::currentlyBoardedShip = *(Ship **)((char *)this_00 + 0x178);
   if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
 LAB_004c8deb:
     ShipData::currentlyBoardedShip = this_00;
   }
   else {
     bVar21 = false;
-    if (*(int *)(ShipData::currentlyBoardedShip + 0x254) != 0) {
-      bVar21 = *(int *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0x158) == 1;
+    if (*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) != 0) {
+      bVar21 = *(int *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) + 0x158) == 1;
     }
     if (!bVar21) goto LAB_004c8deb;
   }
-  pGVar3[0xd4] = *(GameData *)(*(int *)(ShipData::currentlyBoardedShip + 0x254) + 0xd0);
+  pGVar3->field_0x0d4 = *(char *)(*(int *)((char *)ShipData::currentlyBoardedShip + 0x254) + 0xd0);
 LAB_004c8e04:
   if (0xf < local_30) {
     pnVar15 = (nothrow_t *)(local_30 + 1);
@@ -1264,7 +1271,7 @@ void V11::loadSpaceStationStates(_iobuf * param_1)
       local_3c = (void *)((uint)local_3c & 0xffffff00);
       local_14 = 0;
       uStack_13 = 0;
-      pwVar7 = (word *)SaveHandler::readLengthString(p_Var6);
+      pwVar7 = (word *)V11_readLengthString(p_Var6);
       if ((word *)&local_3c != pwVar7) {
         // [mislabelled-dtor] word::~word((word *)&local_3c);
         local_3c = *(void **)pwVar7;
@@ -1289,7 +1296,7 @@ void V11::loadSpaceStationStates(_iobuf * param_1)
       }
       ghidra::str::ctor
                 ((std::string *)&stack0xfffffedc,(std::string *)&local_3c);
-      pSVar8 = GameData::getShipWithRego();
+      pSVar8 = GameData::getShipWithRego(*(std::string *)(&stack0xfffffedc));
       local_d4 = pSVar8;
       debugPrint("SAVEHANDLER","...loaded trade data for platform %s");
       if (pSVar8 == (Ship *)0x0) {
@@ -1310,12 +1317,12 @@ LAB_004ca070:
         }
         goto LAB_004ca01a;
       }
-      local_bc = *(Contract **)(pSVar8 + 0x398);
+      local_bc = *(Contract **)((char *)pSVar8 + 0x398);
       local_b8 = (AnimationFrames *)0x0;
-      local_d0 = *(undefined4 **)(local_bc + 0x94);
+      local_d0 = *(undefined4 **)((char *)local_bc + 0x94);
       pAVar9 = (AnimationFrames *)
-               ((uint)((int)*(undefined4 **)(local_bc + 0x98) + (3 - (int)local_d0)) >> 2);
-      if (*(undefined4 **)(local_bc + 0x98) < local_d0) {
+               ((uint)((int)*(undefined4 **)((char *)local_bc + 0x98) + (3 - (int)local_d0)) >> 2);
+      if (*(undefined4 **)((char *)local_bc + 0x98) < local_d0) {
         pAVar9 = (AnimationFrames *)0x0;
       }
       local_c4 = pAVar9;
@@ -1329,14 +1336,14 @@ LAB_004ca070:
           in_ECX = local_d8;
         } while (local_b8 != pAVar9);
       }
-      *(undefined4 *)(local_bc + 0x98) = *(undefined4 *)(local_bc + 0x94);
+      *(undefined4 *)((char *)local_bc + 0x98) = *(undefined4 *)((char *)local_bc + 0x94);
       local_c0 = 0;
       fread(&local_c0,4,1,in_ECX);
       local_b8 = (AnimationFrames *)0x0;
       if (0 < local_c0) {
         do {
           local_bc = readContract(p_Var6);
-          iVar2 = *(int *)(pSVar8 + 0x398);
+          iVar2 = *(int *)((char *)pSVar8 + 0x398);
           ppMVar3 = *(MetaGameAction ***)(iVar2 + 0x98);
           if (*(MetaGameAction ***)(iVar2 + 0x9c) == ppMVar3) {
             ghidra::lib::vector___Emplace_reallocate
@@ -1350,7 +1357,7 @@ LAB_004ca070:
         } while ((int)local_b8 < local_c0);
       }
       debugPrint("SAVEHANDLER","...loaded %d contracts for platform");
-      (*(TradeLocation **)(pSVar8 + 0x398))->clearGoods(false);
+      (*(TradeLocation **)((char *)pSVar8 + 0x398))->clearGoods(false);
       fread(&local_c0,4,1,in_ECX);
       local_b8 = (AnimationFrames *)0x0;
       if (0 < local_c0) {
@@ -1360,13 +1367,13 @@ LAB_004ca070:
             debugPrint("SAVEHANDLER","Invalid trade item loaded.");
           }
           else {
-            (*(TradeLocation **)(pSVar8 + 0x398))->addTradeItemInstance(pTVar10, false);
+            (*(TradeLocation **)((char *)pSVar8 + 0x398))->addTradeItemInstance(pTVar10, false);
           }
           local_b8 = (AnimationFrames *)((int)local_b8 + 1);
         } while ((int)local_b8 < local_c0);
       }
       debugPrint("SAVEHANDLER","...loaded %d trade item instances for platform");
-      iVar2 = *(int *)(pSVar8 + 0x398);
+      iVar2 = *(int *)((char *)pSVar8 + 0x398);
       uVar16 = 0;
       if (*(int *)(iVar2 + 0x8c) - *(int *)(iVar2 + 0x88) >> 2 != 0) {
         do {
@@ -1385,13 +1392,13 @@ LAB_004ca070:
             debugPrint("SAVEHANDLER","Invalid trade item loaded.");
           }
           else {
-            (*(TradeLocation **)(pSVar8 + 0x398))->addTradeItemInstance(pTVar10, true);
+            (*(TradeLocation **)((char *)pSVar8 + 0x398))->addTradeItemInstance(pTVar10, true);
           }
           local_b8 = (AnimationFrames *)((int)local_b8 + 1);
         } while ((int)local_b8 < local_c0);
       }
       debugPrint("SAVEHANDLER","...loaded %d wire item instances for platform");
-      local_d0 = *(undefined4 **)(pSVar8 + 0x398);
+      local_d0 = *(undefined4 **)((char *)pSVar8 + 0x398);
       local_b8 = (AnimationFrames *)0x0;
       puVar12 = *(undefined4 **)((int)local_d0 + 0x58);
       local_bc = (Contract *)
@@ -1421,12 +1428,12 @@ LAB_004ca070:
           fread(_DstBuf,4,1,in_ECX);
           pSVar11 = V12::readShipModule(_DstBuf);
           pSStack_144 = (ShipClass *)0x4c99c0;
-          local_bc = operator_new(0xc);
+          local_bc = (Contract *)operator_new(0xc);
           pSVar8 = local_d4;
           *(ShipModule **)local_bc = pSVar11;
-          *(undefined4 *)(local_bc + 4) = local_e8;
-          *(void **)(local_bc + 8) = local_e0._Placeholder;
-          iVar2 = *(int *)(local_d4 + 0x398);
+          *(undefined4 *)((char *)local_bc + 4) = local_e8;
+          *(void **)((char *)local_bc + 8) = local_e0._Placeholder;
+          iVar2 = *(int *)((char *)local_d4 + 0x398);
           ppAVar4 = *(AnimationFrames ***)(iVar2 + 0x5c);
           if (*(AnimationFrames ***)(iVar2 + 0x60) == ppAVar4) {
             ghidra::lib::vector___Emplace_reallocate
@@ -1440,7 +1447,7 @@ LAB_004ca070:
         } while ((int)local_b8 < local_c0);
       }
       debugPrint("SAVEHANDLER","...loaded %d module sale instances for platform");
-      local_d0 = *(undefined4 **)(pSVar8 + 0x398);
+      local_d0 = *(undefined4 **)((char *)pSVar8 + 0x398);
       local_b8 = (AnimationFrames *)0x0;
       puVar12 = *(undefined4 **)((int)local_d0 + 100);
       local_bc = (Contract *)
@@ -1468,12 +1475,12 @@ LAB_004ca070:
           fread(&local_f8,4,1,in_ECX);
           fread(&local_f4,4,1,in_ECX);
           pSStack_144 = (ShipClass *)0x4c9b27;
-          puVar12 = operator_new(8);
+          puVar12 = (undefined4 *)operator_new(8);
           pGVar5 = g_gameData;
           local_bc = (Contract *)local_ec;
           *puVar12 = 0x42c80000;
           uVar16 = 0;
-          uVar20 = *(int *)(pGVar5 + 4) - *(int *)pGVar5 >> 2;
+          uVar20 = *(int *)((char *)pGVar5 + 4) - *(int *)pGVar5 >> 2;
           if (uVar20 != 0) {
             local_c8 = *(undefined4 **)pGVar5;
             puVar19 = local_c8;
@@ -1491,12 +1498,12 @@ LAB_004ca070:
 LAB_004c9b7d:
           puVar12[1] = uVar13;
           local_f0 = puVar12;
-          local_bc = operator_new(8);
+          local_bc = (Contract *)operator_new(8);
           pSVar8 = local_d4;
           *(undefined4 **)local_bc = puVar12;
-          *(undefined4 *)(local_bc + 4) = local_f4;
+          *(undefined4 *)((char *)local_bc + 4) = local_f4;
           *puVar12 = local_f8;
-          iVar2 = *(int *)(local_d4 + 0x398);
+          iVar2 = *(int *)((char *)local_d4 + 0x398);
           ppAVar4 = *(AnimationFrames ***)(iVar2 + 0x68);
           if (*(AnimationFrames ***)(iVar2 + 0x6c) == ppAVar4) {
             ghidra::lib::vector___Emplace_reallocate
@@ -1510,7 +1517,7 @@ LAB_004c9b7d:
         } while ((int)local_b8 < local_c0);
       }
       debugPrint("SAVEHANDLER","...loaded %d component sale instances for platform");
-      (*(TradeLocation **)(pSVar8 + 0x398))->clearShipsForSale();
+      (*(TradeLocation **)((char *)pSVar8 + 0x398))->clearShipsForSale();
       fread(&local_c0,4,1,in_ECX);
       local_b8 = (AnimationFrames *)0x0;
       if (0 < local_c0) {
@@ -1525,7 +1532,7 @@ LAB_004c9b7d:
           local_14 = 4;
           SaveHandler::readLengthString(p_Var6);
           local_14 = 5;
-          pSVar8 = operator_new(0x388);
+          pSVar8 = (Ship *)operator_new(0x388);
           local_bc = (Contract *)&stack0xfffffedc;
           local_14 = 6;
           ghidra::str::ctor
@@ -1537,43 +1544,43 @@ LAB_004c9b7d:
                     ((std::string *)&stack0xfffffec4,(std::string *)local_6c);
           local_14 = 8;
           ghidra::str::ctor(abStack_158,(std::string *)local_b4);
-          pSStack_144 = GameData::getShipClassWithIdentifier();
+          pSStack_144 = GameData::getShipClassWithIdentifier(*(std::string *)(abStack_158));
           local_14 = 6;
           uStack_148 = 0x4c9d06;
           local_c4 = (AnimationFrames *)new ((void *)(pSVar8)) Ship();
-          _local_14 = CONCAT31(uStack_13,5);
+          local_14 = CONCAT31(uStack_13,5);
           local_bc = (Contract *)local_c4;
           pNVar14 = ghidra::any_singleton();
-          pbVar15 = *(std::string **)(pNVar14 + 0x88);
-          if (*(std::string **)(pNVar14 + 0x8c) == pbVar15) {
+          pbVar15 = *(std::string **)((char *)pNVar14 + 0x88);
+          if (*(std::string **)((char *)pNVar14 + 0x8c) == pbVar15) {
             ghidra::lib::vector___Emplace_reallocate
-                      ((ghidra::vector *)(pNVar14 + 0x84),(std::string *)pbVar15,
+                      ((ghidra::vector *)((char *)pNVar14 + 0x84),(std::string *)pbVar15,
                        (std::string *)local_6c);
           }
           else {
             ghidra::str::ctor(pbVar15,(std::string *)local_6c);
-            *(int *)(pNVar14 + 0x88) = *(int *)(pNVar14 + 0x88) + 0x18;
+            *(int *)((char *)pNVar14 + 0x88) = *(int *)((char *)pNVar14 + 0x88) + 0x18;
           }
           local_c8 = (undefined4 *)&stack0xfffffedc;
           ghidra::str::ctor
                     ((std::string *)&stack0xfffffedc,(std::string *)local_84);
           local_14 = 9;
           pNVar14 = ghidra::any_singleton();
-          _local_14 = CONCAT31(uStack_13,5);
-          (pNVar14)->addRego();
+          local_14 = CONCAT31(uStack_13,5);
+          (pNVar14)->addRego(*(std::string *)(&stack0xfffffedc));
           ghidra::str::ctor
                     ((std::string *)&stack0xfffffedc,(std::string *)local_9c);
-          ((Ship *)local_c4)->addModulesWithConfig();
-          if ((std::string *)(local_c4 + 0x98) != (std::string *)local_54) {
+          ((Ship *)local_c4)->addModulesWithConfig(*(std::string *)(&stack0xfffffedc));
+          if ((std::string *)((char *)local_c4 + 0x98) != (std::string *)local_54) {
             pbVar15 = (std::string *)local_54;
             if (0xf < local_40) {
               pbVar15 = local_54[0];
             }
             ghidra::str::assign
-                      ((std::string *)(local_c4 + 0x98),(char *)pbVar15,local_44);
+                      ((std::string *)((char *)local_c4 + 0x98),(char *)pbVar15,local_44);
           }
           pSVar8 = local_d4;
-          iVar2 = *(int *)(local_d4 + 0x398);
+          iVar2 = *(int *)((char *)local_d4 + 0x398);
           ppAVar4 = *(AnimationFrames ***)(iVar2 + 0x40);
           if (*(AnimationFrames ***)(iVar2 + 0x44) == ppAVar4) {
             ghidra::lib::vector___Emplace_reallocate
@@ -1656,8 +1663,7 @@ LAB_004c9b7d:
       debugPrint("SAVEHANDLER","...loaded %d ships for sale for platform");
       fread(&local_c9,1,1,in_ECX);
       if (local_c9 != '\0') {
-        SpaceStation::requestUndockingClearance
-                  ((SpaceStation *)pSVar8,*(Ship **)(g_gameData + 0xd0),true);
+        ((SpaceStation *)pSVar8)->requestUndockingClearance(*(Ship **)((char *)g_gameData + 0xd0),true);
       }
       local_14 = 0xff;
       uStack_13 = 0xffffff;
@@ -1680,3 +1686,4 @@ LAB_004ca01a:
   // [cookie] __security_check_cookie((uint)local_24 ^ (uint)&stack0xfffffff0);
   return;
 }
+

@@ -6,6 +6,30 @@
 
 class UI_SensorWaveform {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_SensorWaveform.c
+// (7 definitions, 123 receiver-relative accesses -> 7 distinct own offsets >= 0x428) and the
+// factory Screen_Custom.c:1862-1880 (`operator_new(0x448)`, ScreenElement ctor, vftable, eight
+// zeroed dwords at +0x428..+0x444) plus the deleting dtor UI_SensorWaveform.c:76
+// (`operator_delete(this, 0x448)`).
+//
+// sizeof(UI_SensorWaveform) == 0x448 (1096).  32-bit MSVC: pointers 4 bytes, float 4.
+// Base is ScreenElement 0x428 (Screen_Custom.c:1869-1872; dtor UI_SensorWaveform.c:72-74 resets
+// ScreenElement::vftable and destroys Widget at +0x290 / Node at +0x000). Flat-header pad
+// 0x000..0x428.  Accesses below 0x428 (vtable slots +0x108/+0x138/+0x290, ScreenInterface* +0x278,
+// dirty byte +0x288, Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
+// Own layout: a std::vector<Sprite *> triple (+0x428/+0x42c/+0x430), three waveform axis label
+// UIText* (+0x434..+0x43c, created in render's 3-iteration loop), the background Scale9Sprite*
+// (+0x440) and the refresh countdown float (+0x444).
+// Evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:1869-1872, dtor UI_SensorWaveform.c:72-74
+    void * spritesBegin;                       // +0x428  std::vector<Sprite *> begin (stored as three plain void* words): zeroed by the factory (Screen_Custom.c:1873); sprites pushed by renderPeak (:234-241) and renderDigital (:635-642), walked/released by cleanupRender (:104-116) and the deleting dtor (:38-71, cap +0x430 freed :57-67)
+    void * spritesEnd;                         // +0x42c  std::vector<Sprite *> end: zeroed by the factory (Screen_Custom.c:1874); advanced by the renderPeak (:237) / renderDigital (:641) push fast paths, counted against begin in the dtor (:39,:48) and cleanupRender (:105,:114)
+    void * spritesCap;                         // +0x430  std::vector<Sprite *> capacity: zeroed by the factory (Screen_Custom.c:1875); compared to end before _Emplace_reallocate (:235,:241,:636-637), used to compute the block size freed in the dtor (:57)
+    UIText * labelTexts[3];                    // +0x434  three waveform label UIText*: zeroed by the factory (Screen_Custom.c:1877-1880); created in render's 3-iteration loop (:324-364, stored at this + i*4 + 0x434 :328, labels 0/1/2 feed the axis positions :335,:343,:352) and released/zeroed by cleanupRender (:93-102) and the deleting dtor (:26-36)
+    Scale9Sprite * background;                 // +0x440  waveform background Scale9Sprite: zeroed by the factory (Screen_Custom.c:1876); render creates it from strUsingArgs (:290-292) and sizes it to (Widget width +0x2a0, height +0x2a4 - 8) (:313-315); the dtor and cleanupRender release it through vtable +0x138 (:51-54, :117-120)
+    float updateTimer;                         // +0x444  waveform refresh countdown: zeroed by the factory (Screen_Custom.c:1878); specialDataCheckFunction decrements it by param_1 and resets it to 0x3f19999a (0.6f) when it goes below zero, re-invoking the render virtual (+0x294) (:871-875)
+
     void cleanupRender();
     void renderPeak(float * param_1, undefined4 param_2, undefined4 param_3, undefined4 param_5);
     void render();
@@ -14,3 +38,4 @@ public:
     void specialDataCheckFunction(float param_1);
     static undefined4 vftable;  // data symbol used as UI_SensorWaveform::vftable
 };
+static_assert(sizeof(UI_SensorWaveform) == 0x448, "sizeof(UI_SensorWaveform)");

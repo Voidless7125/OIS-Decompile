@@ -27,46 +27,46 @@ UI_PowerScreen::~UI_PowerScreen()
   // [cookie] pMVar2 = (ModuleRenderData *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   // [vtable] *(undefined ***)this = vftable;
-  pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+  pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
   local_14 = 0;
-  iVar5 = *(int *)((char *)this + 0x434) - (int)pMVar3 >> 0x1f;
-  if ((*(int *)((char *)this + 0x434) - (int)pMVar3) / 0x38 + iVar5 != iVar5) {
+  iVar5 = (*(int *)&this->moduleRenderDataEnd) - (int)pMVar3 >> 0x1f;
+  if (((*(int *)&this->moduleRenderDataEnd) - (int)pMVar3) / 0x38 + iVar5 != iVar5) {
     iVar5 = 0;
     do {
-      if (*(UIRectangle **)(pMVar3 + iVar5) != (UIRectangle *)0x0) {
-        (*(UIRectangle **)(pMVar3 + iVar5))->cleanupAll();
-        pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+      if (*(UIRectangle **)((char *)pMVar3 + iVar5) != (UIRectangle *)0x0) {
+        (*(UIRectangle **)((char *)pMVar3 + iVar5))->cleanupAll();
+        pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar3 + iVar5 + 4) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar3 + iVar5 + 4) + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x430) + 4 + iVar5) = 0;
-        pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+      if (*(int **)((char *)pMVar3 + iVar5 + 4) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar3 + iVar5 + 4) + 0x138))(1);
+        *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar5) = 0;
+        pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar3 + iVar5 + 0x20) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar3 + iVar5 + 0x20) + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x430) + 0x20 + iVar5) = 0;
-        pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+      if (*(int **)((char *)pMVar3 + iVar5 + 0x20) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar3 + iVar5 + 0x20) + 0x138))(1);
+        *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x20 + iVar5) = 0;
+        pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar3 + iVar5 + 0x2c) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar3 + iVar5 + 0x2c) + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x430) + 0x2c + iVar5) = 0;
-        pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+      if (*(int **)((char *)pMVar3 + iVar5 + 0x2c) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar3 + iVar5 + 0x2c) + 0x138))(1);
+        *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x2c + iVar5) = 0;
+        pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar3 + iVar5 + 0x30) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar3 + iVar5 + 0x30) + 0x138))(1);
-        *(undefined4 *)(*(int *)((char *)this + 0x430) + 0x30 + iVar5) = 0;
+      if (*(int **)((char *)pMVar3 + iVar5 + 0x30) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar3 + iVar5 + 0x30) + 0x138))(1);
+        *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar5) = 0;
       }
-      pMVar3 = *(ModuleRenderData **)((char *)this + 0x430);
+      pMVar3 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       iVar5 = iVar5 + 0x38;
       local_14 = local_14 + 1;
-    } while (local_14 < (uint)((*(int *)((char *)this + 0x434) - (int)pMVar3) / 0x38));
+    } while (local_14 < (uint)(((*(int *)&this->moduleRenderDataEnd) - (int)pMVar3) / 0x38));
   }
   ghidra::lib::_Destroy_range___x28_x29(pMVar3,pMVar2,unaff_EDI);
-  *(undefined4 *)((char *)this + 0x434) = *(undefined4 *)((char *)this + 0x430);
-  if (*(ModuleRenderData **)((char *)this + 0x430) != (ModuleRenderData *)0x0) {
-    ghidra::lib::_Destroy_range___x28_x29(*(ModuleRenderData **)((char *)this + 0x430),pMVar2,unaff_EDI);
-    pvVar1 = *(void **)((char *)this + 0x430);
-    pnVar4 = (nothrow_t *)(((*(int *)((char *)this + 0x438) - (int)pvVar1) / 0x38) * 0x38);
+  (*(undefined4 *)&this->moduleRenderDataEnd) = (*(undefined4 *)&this->moduleRenderDataBegin);
+  if ((*(ModuleRenderData **)&this->moduleRenderDataBegin) != (ModuleRenderData *)0x0) {
+    ghidra::lib::_Destroy_range___x28_x29((*(ModuleRenderData **)&this->moduleRenderDataBegin),pMVar2,unaff_EDI);
+    pvVar1 = this->moduleRenderDataBegin;
+    pnVar4 = (nothrow_t *)((((*(int *)&this->moduleRenderDataCap) - (int)pvVar1) / 0x38) * 0x38);
     pvVar6 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar6 = *(void **)((int)pvVar1 + -4);
@@ -77,13 +77,13 @@ UI_PowerScreen::~UI_PowerScreen()
       }
     }
     operator_delete(pvVar6,pnVar4);
-    *(undefined4 *)((char *)this + 0x430) = 0;
-    *(undefined4 *)((char *)this + 0x434) = 0;
-    *(undefined4 *)((char *)this + 0x438) = 0;
+    (*(undefined4 *)&this->moduleRenderDataBegin) = 0;
+    (*(undefined4 *)&this->moduleRenderDataEnd) = 0;
+    (*(undefined4 *)&this->moduleRenderDataCap) = 0;
   }
-  *(undefined ***)this = ScreenElement::vftable;
+  *(undefined ***)this = (undefined **)(ScreenElement::vftable);
   ((Widget *)((char *)this + 0x290))->~Widget();
-  cocos2d::Node::~Node((Node *)this);
+  ((Node *)this)->~Node();
   // [seh] ExceptionList = local_10;
   return;
 }
@@ -100,41 +100,41 @@ void UI_PowerScreen::cleanupRender()
   uint local_8;
   
   local_8 = 0;
-  pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
-  iVar2 = *(int *)((char *)this + 0x434) - (int)pMVar1 >> 0x1f;
-  if ((*(int *)((char *)this + 0x434) - (int)pMVar1) / 0x38 + iVar2 != iVar2) {
+  pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
+  iVar2 = (*(int *)&this->moduleRenderDataEnd) - (int)pMVar1 >> 0x1f;
+  if (((*(int *)&this->moduleRenderDataEnd) - (int)pMVar1) / 0x38 + iVar2 != iVar2) {
     iVar2 = 0;
     do {
-      if (*(UIRectangle **)(pMVar1 + iVar2) != (UIRectangle *)0x0) {
-        (*(UIRectangle **)(pMVar1 + iVar2))->cleanupAll();
-        pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
+      if (*(UIRectangle **)((char *)pMVar1 + iVar2) != (UIRectangle *)0x0) {
+        (*(UIRectangle **)((char *)pMVar1 + iVar2))->cleanupAll();
+        pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar1 + iVar2 + 4) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar1 + iVar2 + 4) + 0x138))(1);
-        *(undefined4 *)(iVar2 + 4 + *(int *)((char *)this + 0x430)) = 0;
-        pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
+      if (*(int **)((char *)pMVar1 + iVar2 + 4) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar1 + iVar2 + 4) + 0x138))(1);
+        *(undefined4 *)(iVar2 + 4 + (*(int *)&this->moduleRenderDataBegin)) = 0;
+        pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar1 + iVar2 + 0x20) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar1 + iVar2 + 0x20) + 0x138))(1);
-        *(undefined4 *)(iVar2 + 0x20 + *(int *)((char *)this + 0x430)) = 0;
-        pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
+      if (*(int **)((char *)pMVar1 + iVar2 + 0x20) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar1 + iVar2 + 0x20) + 0x138))(1);
+        *(undefined4 *)(iVar2 + 0x20 + (*(int *)&this->moduleRenderDataBegin)) = 0;
+        pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar1 + iVar2 + 0x2c) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar1 + iVar2 + 0x2c) + 0x138))(1);
-        *(undefined4 *)(iVar2 + 0x2c + *(int *)((char *)this + 0x430)) = 0;
-        pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
+      if (*(int **)((char *)pMVar1 + iVar2 + 0x2c) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar1 + iVar2 + 0x2c) + 0x138))(1);
+        *(undefined4 *)(iVar2 + 0x2c + (*(int *)&this->moduleRenderDataBegin)) = 0;
+        pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       }
-      if (*(int **)(pMVar1 + iVar2 + 0x30) != (int *)0x0) {
-        (**(code **)(**(int **)(pMVar1 + iVar2 + 0x30) + 0x138))(1);
-        *(undefined4 *)(iVar2 + 0x30 + *(int *)((char *)this + 0x430)) = 0;
+      if (*(int **)((char *)pMVar1 + iVar2 + 0x30) != (int *)0x0) {
+        (**(code **)(**(int **)((char *)pMVar1 + iVar2 + 0x30) + 0x138))(1);
+        *(undefined4 *)(iVar2 + 0x30 + (*(int *)&this->moduleRenderDataBegin)) = 0;
       }
-      pMVar1 = *(ModuleRenderData **)((char *)this + 0x430);
+      pMVar1 = (*(ModuleRenderData **)&this->moduleRenderDataBegin);
       iVar2 = iVar2 + 0x38;
       local_8 = local_8 + 1;
-    } while (local_8 < (uint)((*(int *)((char *)this + 0x434) - (int)pMVar1) / 0x38));
+    } while (local_8 < (uint)(((*(int *)&this->moduleRenderDataEnd) - (int)pMVar1) / 0x38));
   }
   ghidra::lib::_Destroy_range___x28_x29(pMVar1,unaff_EDI,unaff_ESI);
-  *(undefined4 *)((char *)this + 0x434) = *(undefined4 *)((char *)this + 0x430);
+  (*(undefined4 *)&this->moduleRenderDataEnd) = (*(undefined4 *)&this->moduleRenderDataBegin);
   return;
 }
 
@@ -153,13 +153,13 @@ void UI_PowerScreen::render()
   (**(code **)(*(int *)this + 0x290))();
   iVar4 = 0;
   uVar3 = 0;
-  *(int *)((char *)this + 0x428) = *(int *)((char *)this + 0x2a0) / 6;
+  this->columnWidth = *(int *)((char *)this + 0x2a0) / 6;
   iVar5 = 0;
-  *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x2a4) / 2;
-  iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-  if (*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2 != 0) {
+  this->rowHeight = *(int *)((char *)this + 0x2a4) / 2;
+  iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+  if (*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2 != 0) {
     do {
-      renderModule(this,*(ShipModule **)(iVar2 + uVar3 * 4),iVar4,iVar5);
+      renderModule(*(ShipModule **)(iVar2 + uVar3 * 4),iVar4,iVar5);
       iVar4 = iVar4 + 1;
       if (iVar4 == 6) {
         iVar5 = iVar5 + 1;
@@ -167,14 +167,14 @@ void UI_PowerScreen::render()
         if (iVar5 == 2) break;
       }
       uVar3 = uVar3 + 1;
-      iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-    } while (uVar3 < (uint)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >>
+      iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+    } while (uVar3 < (uint)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >>
                            2));
   }
   **(undefined1 **)((char *)this + 0x288) = 1;
   iVar2 = *(int *)this;
-  uVar1 = cocos2d::Size::Size(aSStack_10,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4)
-                             );
+  uVar1 = (undefined4)(new (aSStack_10) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4)
+                             ));
   (**(code **)(iVar2 + 0xac))(uVar1);
   return;
 }
@@ -204,7 +204,7 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   Sprite *pSVar14;
   UIText *pUVar15;
   int *piVar16;
-  ShipModule SVar17;
+  byte SVar17;
   uint uVar18;
   UI_PowerScreen *this_00;
   float extraout_ECX;
@@ -236,13 +236,13 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   undefined4 uStack_68;
   undefined4 uStack_64;
   undefined4 uStack_60;
-  undefined8 local_5c;
+  ghidra_u8 local_5c;
   UIText *local_54;
   int *piStack_50;
   int *piStack_4c;
   Sprite *pSStack_48;
   Sprite *local_44;
-  ModuleRenderData local_40;
+  undefined4 local_40;
   void *local_3c;
   undefined4 uStack_38;
   undefined4 uStack_34;
@@ -252,17 +252,17 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   // [seh] puStack_18 = &DAT_005cba2a;
   // [seh] local_1c = ExceptionList;
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
-  iVar5 = *(int *)((char *)this_ + 0x428) * param_2;
+  iVar5 = this_->columnWidth * param_2;
   local_74 = (int *)0x0;
   local_70 = (Sprite *)0x0;
-  iVar6 = (1 - param_3) * *(int *)((char *)this_ + 0x42c);
+  iVar6 = (1 - param_3) * this_->rowHeight;
   local_5c = 0xf00000000;
   local_6c = (void *)((uint)local_6c & 0xffffff00);
   local_54 = (UIText *)0x0;
@@ -270,19 +270,19 @@ void UI_PowerScreen::renderModule(ShipModule * param_1, int param_2, int param_3
   piStack_4c = (int *)0x0;
   pSStack_48 = (Sprite *)0x0;
   local_44 = (Sprite *)0x0;
-  local_40 = (byte)0x0;
+  local_40 = 0;
   local_14 = 0;
   local_204 = this_;
-  cocos2d::Color3B::Color3B((Color3B *)&local_208,'X',0xa1,'^');
+  new ((Color3B *)&local_208) cocos2d::Color3B('X',0xa1,'^');
   uVar18 = 0;
-  iVar1 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x40);
+  iVar1 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
   piVar11 = *(int **)(iVar1 + 0x3c);
   uVar7 = *(int *)(iVar1 + 0x40) - (int)piVar11 >> 2;
   piVar16 = piVar11;
   if (uVar7 != 0) {
     do {
       this_ = local_204;
-      if (*(int *)(*piVar16 + 0x10) == *(int *)(*(int *)(g_gameData + 0xd0) + 0x1e8)) {
+      if (*(int *)(*piVar16 + 0x10) == *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x1e8)) {
         pSVar8 = (ShipModule *)piVar11[uVar18];
         goto LAB_00580d7d;
       }
@@ -300,12 +300,12 @@ LAB_00580dce:
     uVar24 = 0xff;
 LAB_00580dd3:
     puVar9 = (undefined2 *)
-             cocos2d::Color3B::Color3B((Color3B *)((int)&local_20c + 1),uVar24,uVar25,uVar26);
+             new ((Color3B *)((int)&local_20c + 1)) cocos2d::Color3B(uVar24,uVar25,uVar26);
     local_208 = *puVar9;
     local_206 = *(undefined1 *)(puVar9 + 1);
   }
   else {
-    if (param_1[99] == (byte)0x0) {
+    if (((byte *)param_1)[99] == (byte)0x0) {
       uVar26 = '@';
       uVar25 = '@';
       uVar24 = '@';
@@ -323,7 +323,7 @@ LAB_00580dd3:
       goto LAB_00580dc9;
     }
   }
-  pUVar10 = operator_new(0x290);
+  pUVar10 = (UIRectangle *)operator_new(0x290);
   local_14._0_1_ = 1;
   piVar11 = (int *)new ((void *)(pUVar10)) UIRectangle();
   local_14._0_1_ = 2;
@@ -340,7 +340,7 @@ LAB_00580dd3:
   local_5c = local_2c;
   fStack_274 = 8.086888e-39;
   ghidra::str::ctor((std::string *)&fStack_26c,(std::string *)&local_6c);
-  pSVar12 = loadSprite();
+  pSVar12 = loadSprite(*(std::string *)(&fStack_26c));
   local_14._0_1_ = 3;
   (**(code **)(*(int *)pSVar12 + 0xa0))();
   local_14._0_1_ = 0;
@@ -349,34 +349,34 @@ LAB_00580dd3:
   local_70 = pSVar12;
   (**(code **)(*(int *)local_204 + 0x10c))();
   if (pSVar8 == (ShipModule *)0x0) {
-    SVar17 = (byte)0x0;
+    *(byte *)&SVar17 = 0;
   }
   else {
-    SVar17 = pSVar8[0x14];
+    SVar17 = *(byte *)((char *)pSVar8 + 0x14);
   }
   fStack_26c = 8.087165e-39;
-  pSVar13 = renderEmcon(pUVar21,(bool)SVar17);
-  fStack_26c = (float)(*(int *)(local_204 + 0x428) / 2 + iVar5);
+  pSVar13 = renderEmcon((bool)SVar17);
+  fStack_26c = (float)(local_204->columnWidth / 2 + iVar5);
   (**(code **)(*(int *)pSVar13 + 0x48))();
   strUsingArgs((char *)&fStack_284);
-  pSVar14 = loadSprite();
+  pSVar14 = loadSprite(*(std::string *)(&fStack_284));
   local_14._0_1_ = 4;
   fStack_274 = 8.087434e-39;
   (**(code **)(*(int *)pSVar14 + 0xa0))();
   local_14._0_1_ = 0;
-  fStack_274 = (float)(*(int *)(local_204 + 0x42c) / 3 + iVar6 + 0x10);
-  fStack_278 = (float)(*(int *)(local_204 + 0x428) / 2 + iVar5);
+  fStack_274 = (float)(local_204->rowHeight / 3 + iVar6 + 0x10);
+  fStack_278 = (float)(local_204->columnWidth / 2 + iVar5);
   pSStack_27c = (Sprite *)0x5810d9;
   (**(code **)(*(int *)pSVar14 + 0x48))();
   // [seh] puStack_280 = (undefined4 *)0x5810ed;
   pSStack_27c = pSVar14;
   (**(code **)(*(int *)local_204 + 0x10c))();
   ghidra::str::ctor
-            ((std::string *)&stack0xfffffd6c,(std::string *)(*(int *)(param_1 + 8) + 0x20));
+            ((std::string *)&stack0xfffffd6c,(std::string *)(*(int *)((char *)param_1 + 8) + 0x20));
   fVar23 = 8.087647e-39;
-  pUVar15 = UIText::create(0);
+  pUVar15 = UIText::create(*(std::string *)(&stack0xfffffd6c), 0.0f, false);
   local_210 = 0x3f000000;
-  local_20c = (UI_BDBar *)0x0;
+  local_20c = (undefined4)((UI_BDBar *)0x0);
   local_14._0_1_ = 5;
   // [seh] puStack_280 = &local_210;
   fStack_284 = 8.08772e-39;
@@ -386,29 +386,28 @@ LAB_00580dd3:
   (**(code **)(*(int *)pUVar15 + 0x48))();
   pUVar21 = local_204;
   (**(code **)(*(int *)local_204 + 0x10c))();
-  updateEmissionState(this_00,pSVar14,param_1);
+  (this_00)->updateEmissionState(pSVar14,param_1);
   new ((void *)(local_200)) Widget();
   local_14._0_1_ = 6;
   uVar3 = (undefined1)local_14;
   local_14._0_1_ = 6;
-  fVar22 = *(float *)(*(int *)(param_1 + 8) + 0xc4);
+  fVar22 = *(float *)(*(int *)((char *)param_1 + 8) + 0xc4);
   if (0.0 < fVar22) {
-    local_1f0 = (int)(*(int *)(pUVar21 + 0x428) + (*(int *)(pUVar21 + 0x428) >> 0x1f & 3U)) >> 2;
-    local_1ec = *(int *)(pUVar21 + 0x42c) + -0x10;
-    local_20c = operator_new(0x460);
+    local_1f0 = (int)(pUVar21->columnWidth + (pUVar21->columnWidth >> 0x1f & 3U)) >> 2;
+    local_1ec = pUVar21->rowHeight + -0x10;
+    local_20c = (undefined4)(operator_new(0x460));
     local_14._0_1_ = 7;
-    piVar16 = (int *)UI_StatusBar::UI_StatusBar
-                               ((UI_StatusBar *)local_20c,*(ScreenInterface **)(pUVar21 + 0x278),
-                                local_200,*(bool **)(pUVar21 + 0x288),fVar23,100.0,local_1f0,
+    piVar16 = (int *)new ((UI_StatusBar *)local_20c) UI_StatusBar(*(ScreenInterface **)((char *)pUVar21 + 0x278),
+                                local_200,*(bool **)((char *)pUVar21 + 0x288),fVar23,100.0,local_1f0,
                                 local_1ec);
     local_210 = 0;
-    local_20c = (UI_BDBar *)0x0;
+    local_20c = (undefined4)((UI_BDBar *)0x0);
     local_14._0_1_ = 8;
     (**(code **)(*piVar16 + 0xa0))();
     local_14._0_1_ = 6;
     fVar22 = (float)(iVar5 + 3);
     (**(code **)(*piVar16 + 0x48))(fVar22);
-    puVar9 = (undefined2 *)cocos2d::Color3B::Color3B((Color3B *)((int)&local_20c + 1),'@','@','@');
+    puVar9 = (undefined2 *)new ((Color3B *)((int)&local_20c + 1)) cocos2d::Color3B('@','@','@');
     *(undefined2 *)(piVar16 + 0x111) = *puVar9;
     *(undefined1 *)((int)piVar16 + 0x446) = *(undefined1 *)(puVar9 + 1);
     (**(code **)(*(int *)local_204 + 0x10c))(piVar16);
@@ -417,69 +416,69 @@ LAB_00580dd3:
     uVar3 = (undefined1)local_14;
   }
   local_14._0_1_ = uVar3;
-  local_1f0 = (int)(*(int *)(pUVar21 + 0x428) + (*(int *)(pUVar21 + 0x428) >> 0x1f & 3U)) >> 2;
-  local_1ec = *(int *)(pUVar21 + 0x42c) + -0x10;
-  if (param_1[99] == (byte)0x0) {
+  local_1f0 = (int)(pUVar21->columnWidth + (pUVar21->columnWidth >> 0x1f & 3U)) >> 2;
+  local_1ec = pUVar21->rowHeight + -0x10;
+  if (((byte *)param_1)[99] == (byte)0x0) {
     fVar22 = 0.0;
-    SVar17 = (byte)0x0;
+    *(byte *)&SVar17 = 0;
   }
   else {
     (param_1)->getCurrentGenerationRate();
-    SVar17 = param_1[99];
+    SVar17 = *(byte *)((char *)param_1 + 99);
   }
   if (SVar17 == (byte)0x0) {
     fVar23 = 0.0;
   }
   else {
-    fVar23 = *(float *)(*(int *)(param_1 + 8) + 200);
+    fVar23 = *(float *)(*(int *)((char *)param_1 + 8) + 200);
   }
   if (fVar23 < fVar22) {
     if (SVar17 == (byte)0x0) goto LAB_00581363;
-    fVar22 = *(float *)(*(int *)(param_1 + 8) + 200);
+    fVar22 = *(float *)(*(int *)((char *)param_1 + 8) + 200);
   }
   if ((fVar22 == 0.0) && (SVar17 != (byte)0x0)) {
-    (*(ComponentInterfaceInstance **)(param_1 + 0xc))->getPowerModifier();
+    (*(ComponentInterfaceInstance **)((char *)param_1 + 0xc))->getPowerModifier();
   }
 LAB_00581363:
-  local_20c = operator_new(0x458);
+  local_20c = (undefined4)(operator_new(0x458));
   local_14._0_1_ = 9;
-  piVar16 = (int *)new ((void *)(local_20c)) UI_BDBar(*(ScreenInterface **)(pUVar21 + 0x278), local_200, *(bool **)(pUVar21 + 0x288), extraout_ECX, local_1f0, local_1ec);
+  piVar16 = (int *)new ((void *)(local_20c)) UI_BDBar(*(ScreenInterface **)((char *)pUVar21 + 0x278), local_200, *(bool **)((char *)pUVar21 + 0x288), extraout_ECX, local_1f0, local_1ec);
   local_210 = 0x3f800000;
-  local_20c = (UI_BDBar *)0x0;
+  local_20c = (undefined4)((UI_BDBar *)0x0);
   local_14._0_1_ = 10;
   (**(code **)(*piVar16 + 0xa0))();
   local_14 = CONCAT31(local_14._1_3_,6);
-  (**(code **)(*piVar16 + 0x48))((float)(*(int *)(local_204 + 0x428) + iVar5 + -3));
-  puVar9 = (undefined2 *)cocos2d::Color3B::Color3B((Color3B *)((int)&local_20c + 1),'@','@','@');
+  (**(code **)(*piVar16 + 0x48))((float)(local_204->columnWidth + iVar5 + -3));
+  puVar9 = (undefined2 *)new ((Color3B *)((int)&local_20c + 1)) cocos2d::Color3B('@','@','@');
   *(undefined2 *)(piVar16 + 0x112) = *puVar9;
   *(undefined1 *)((int)piVar16 + 0x44a) = *(undefined1 *)(puVar9 + 1);
   (**(code **)(*piVar16 + 0x294))();
   (**(code **)(*(int *)local_204 + 0x10c))(piVar16);
   pUVar21 = local_204;
-  local_40 = *(ModuleRenderData *)(param_1 + 0x14);
-  pMVar2 = *(ModuleRenderData **)(local_204 + 0x434);
+  local_40 = *(undefined4 *)((char *)param_1 + 0x14);
+  pMVar2 = (*(ModuleRenderData **)&local_204->moduleRenderDataEnd);
   local_74 = piVar11;
   local_54 = pUVar15;
   piStack_50 = piVar16;
   pSStack_48 = pSVar14;
   local_44 = pSVar13;
-  if (*(ModuleRenderData **)(local_204 + 0x438) == pMVar2) {
+  if ((*(ModuleRenderData **)&local_204->moduleRenderDataCap) == pMVar2) {
     local_70 = pSVar12;
     ghidra::lib::vector___Emplace_reallocate
-              ((ghidra::vector *)(local_204 + 0x430),pMVar2,(ModuleRenderData *)&local_74);
+              ((ghidra::vector *)&local_204->moduleRenderDataBegin,pMVar2,(ModuleRenderData *)&local_74);
   }
   else {
-    *(Sprite **)(pMVar2 + 4) = pSVar12;
+    *(Sprite **)((char *)pMVar2 + 4) = pSVar12;
     *(int **)pMVar2 = piVar11;
     local_70 = pSVar12;
-    ghidra::str::ctor((std::string *)(pMVar2 + 8),(std::string *)&local_6c);
-    *(UIText **)(pMVar2 + 0x20) = local_54;
-    *(int **)(pMVar2 + 0x24) = piStack_50;
-    *(int **)(pMVar2 + 0x28) = piStack_4c;
-    *(Sprite **)(pMVar2 + 0x2c) = pSStack_48;
-    *(Sprite **)(pMVar2 + 0x30) = local_44;
-    pMVar2[0x34] = local_40;
-    *(int *)(pUVar21 + 0x434) = *(int *)(pUVar21 + 0x434) + 0x38;
+    ghidra::str::ctor((std::string *)((char *)pMVar2 + 8),(std::string *)&local_6c);
+    *(UIText **)((char *)pMVar2 + 0x20) = local_54;
+    *(int **)((char *)pMVar2 + 0x24) = piStack_50;
+    *(int **)((char *)pMVar2 + 0x28) = piStack_4c;
+    *(Sprite **)((char *)pMVar2 + 0x2c) = pSStack_48;
+    *(Sprite **)((char *)pMVar2 + 0x30) = local_44;
+    pMVar2->field_0x34 = local_40;
+    (*(int *)&pUVar21->moduleRenderDataEnd) = (*(int *)&pUVar21->moduleRenderDataEnd) + 0x38;
   }
   (local_200)->~Widget();
   if (0xf < local_5c._4_4_) {
@@ -515,7 +514,7 @@ void UI_PowerScreen::updateRender()
   std::string *pbVar6;
   Sprite *pSVar7;
   undefined4 *puVar8;
-  ShipModule SVar9;
+  byte SVar9;
   Color3B *this_01;
   std::string *pbVar10;
   UI_PowerScreen *this_02;
@@ -525,8 +524,8 @@ void UI_PowerScreen::updateRender()
   int iVar14;
   uint unaff_EDI;
   float fVar15;
-  undefined1 in_XMM0 [16];
-  undefined1 auVar16 [16];
+  ois_xmm16 in_XMM0;
+  ois_xmm16 auVar16;
   float fVar17;
   std::string abStack_94 [4];
   undefined4 uStack_90;
@@ -566,7 +565,7 @@ void UI_PowerScreen::updateRender()
   // [seh] ExceptionList = &local_10;
   local_40 = 0;
   local_4c = 0;
-  local_34 = *(char **)(g_gameData + 0xd0);
+  local_34 = *(char **)((char *)g_gameData + 0xd0);
   local_14 = pcVar4;
   if (*(int *)(*(int *)(local_34 + 0x40) + 0x40) - *(int *)(*(int *)(local_34 + 0x40) + 0x3c) >> 2
       != 0) {
@@ -583,7 +582,7 @@ void UI_PowerScreen::updateRender()
                     (*(int *)(*(int *)(local_34 + 0x40) + 0x3c) + *(int *)(local_34 + 0x1e8) * 4);
       }
       uStack_8c = 0x5815f8;
-      cocos2d::Color3B::Color3B((Color3B *)&local_30,'X',0xa1,'^');
+      new ((Color3B *)&local_30) cocos2d::Color3B('X',0xa1,'^');
       if (local_38 == this_00) {
         uVar20 = 0xff;
         this_01 = local_5f;
@@ -594,13 +593,12 @@ LAB_00581645:
 LAB_0058164a:
         uStack_8c = 0x581651;
         puVar5 = (undefined2 *)
-                 cocos2d::Color3B::Color3B
-                           (this_01,uVar18,(uchar)uVar19,(uchar)((ulonglong)uVar19 >> 0x20));
+                 new (this_01) cocos2d::Color3B(uVar18,(uchar)uVar19,(uchar)((ulonglong)uVar19 >> 0x20));
         local_30 = *puVar5;
         local_2e = *(undefined1 *)(puVar5 + 1);
       }
       else {
-        if (this_00[99] == (byte)0x0) {
+        if (((byte *)this_00)[99] == (byte)0x0) {
           uVar19 = 0x4000000040;
           uVar18 = '@';
           this_01 = local_62;
@@ -619,17 +617,16 @@ LAB_0058164a:
           goto LAB_00581640;
         }
       }
-      bVar3 = cocos2d::Color3B::operator!=
-                        ((Color3B *)(*(int *)(*(int *)((char *)this + 0x430) + iVar14) + 0x288),
-                         (Color3B *)&local_30);
+      bVar3 = ((Color3B *)(*(int *)((*(int *)&this->moduleRenderDataBegin) + iVar14) + 0x288))->operator!=(
+                         *(Color3B *)&local_30);
       if (bVar3) {
-        (*(UIRectangle **)(*(int *)((char *)this + 0x430) + iVar14))->setColour();
+        (*(UIRectangle **)((*(int *)&this->moduleRenderDataBegin) + iVar14))->setColour(Color3B());
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
       uStack_8c = 0x5816ca;
       strUsingArgs((char *)local_2c);
       // [seh] local_8 = 0;
-      pcVar11 = (char *)(*(int *)((char *)this + 0x430) + 8 + iVar14);
+      pcVar11 = (char *)((*(int *)&this->moduleRenderDataBegin) + 8 + iVar14);
       local_34 = pcVar11;
       if (0xf < *(uint *)(pcVar11 + 0x14)) {
         local_34 = *(char **)pcVar11;
@@ -637,7 +634,7 @@ LAB_0058164a:
       local_38 = (ShipModule *)local_2c[0];
       bVar3 = ghidra::lib::_Traits_equal___x28_x29(local_34,*(uint *)(pcVar11 + 0x10),pcVar4,unaff_EDI);
       if (!bVar3) {
-        iVar13 = *(int *)((char *)this + 0x430);
+        iVar13 = (*(int *)&this->moduleRenderDataBegin);
         pbVar10 = (std::string *)(iVar13 + 8 + iVar14);
         if (pbVar10 != (std::string *)local_2c) {
           pbVar6 = (std::string *)local_2c;
@@ -645,85 +642,83 @@ LAB_0058164a:
             pbVar6 = (std::string *)local_38;
           }
           ghidra::str::assign(pbVar10,(char *)pbVar6,local_1c);
-          iVar13 = *(int *)((char *)this + 0x430);
+          iVar13 = (*(int *)&this->moduleRenderDataBegin);
           local_38 = (ShipModule *)local_2c[0];
         }
-        local_3c = (float)(*(int *)((char *)this + 0x428) * local_40);
+        local_3c = (float)(this->columnWidth * local_40);
         piVar1 = *(int **)(iVar14 + 4 + iVar13);
-        local_34 = (char *)(*(int *)((char *)this + 0x42c) * local_48);
+        local_34 = (char *)(this->rowHeight * local_48);
         if (piVar1 != (int *)0x0) {
           (**(code **)(*piVar1 + 0x138))();
-          *(undefined4 *)(*(int *)((char *)this + 0x430) + 4 + iVar14) = 0;
-          iVar13 = *(int *)((char *)this + 0x430);
+          *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar14) = 0;
+          iVar13 = (*(int *)&this->moduleRenderDataBegin);
         }
         ghidra::str::ctor(abStack_94,(std::string *)(iVar13 + 8 + iVar14));
-        pSVar7 = loadSprite();
+        pSVar7 = loadSprite(*(std::string *)(abStack_94));
         local_54 = 0x3f000000;
         local_50 = 0x3f000000;
-        *(Sprite **)(*(int *)((char *)this + 0x430) + 4 + iVar14) = pSVar7;
+        *(Sprite **)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar14) = pSVar7;
         // [seh] local_8._0_1_ = 1;
-        (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 4 + iVar14) + 0xa0))();
+        (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar14) + 0xa0))();
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
-        in_XMM0 = ZEXT416((uint)(float)(*(int *)((char *)this + 0x428) / 2 + (int)local_3c));
+        in_XMM0 = ZEXT416((uint)(float)(this->columnWidth / 2 + (int)local_3c));
         uStack_8c = 0x581821;
-        (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 4 + iVar14) + 0x48))();
+        (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 4 + iVar14) + 0x48))();
         iVar14 = local_44;
-        uStack_8c = *(undefined4 *)(*(int *)((char *)this + 0x430) + 4 + local_44);
+        uStack_8c = *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 4 + local_44);
         uStack_90 = 0x581838;
         (**(code **)(*(int *)this + 0x10c))();
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
-      if (0.0 < *(float *)(*(int *)(this_00 + 8) + 0xc4)) {
-        piVar1 = *(int **)(*(int *)((char *)this + 0x430) + 0x28 + iVar14);
+      if (0.0 < *(float *)(*(int *)((char *)this_00 + 8) + 0xc4)) {
+        piVar1 = *(int **)((*(int *)&this->moduleRenderDataBegin) + 0x28 + iVar14);
         in_XMM0 = ZEXT416((uint)piVar1[0x10d]);
-        fVar17 = (float)(int)(*(float *)(this_00 + 0x5c) /
-                             (*(float *)(*(int *)(this_00 + 8) + 0xc4) / 100.0));
+        fVar17 = (float)(int)(*(float *)((char *)this_00 + 0x5c) /
+                             (*(float *)(*(int *)((char *)this_00 + 8) + 0xc4) / 100.0));
         if ((float)piVar1[0x10d] != fVar17) {
           piVar1[0x10d] = (int)fVar17;
           (**(code **)(*piVar1 + 0x294))();
         }
       }
-      if (this_00[99] == (byte)0x0) {
+      if (((byte *)this_00)[99] == (byte)0x0) {
         fVar17 = 0.0;
         fVar15 = 0.0;
-        SVar9 = (byte)0x0;
+        *(byte *)&SVar9 = 0;
       }
       else {
         (this_00)->getCurrentGenerationRate();
         fVar17 = in_XMM0._0_4_;
-        SVar9 = this_00[99];
+        SVar9 = *(byte *)((char *)this_00 + 99);
         if (SVar9 == (byte)0x0) {
           fVar15 = 0.0;
         }
         else {
-          fVar15 = *(float *)(*(int *)(this_00 + 8) + 200);
+          fVar15 = *(float *)(*(int *)((char *)this_00 + 8) + 200);
         }
       }
       if (fVar17 <= fVar15) {
 LAB_005818e8:
         if (fVar17 == 0.0) {
           if (SVar9 == (byte)0x0) goto LAB_005818f5;
-          if (this_00[0x62] == (byte)0x0) {
-            local_3c = *(float *)(*(int *)(this_00 + 8) + 0xc0);
+          if (((byte *)this_00)[0x62] == (byte)0x0) {
+            local_3c = *(float *)(*(int *)((char *)this_00 + 8) + 0xc0);
             auVar16 = ZEXT416((uint)local_3c);
-            ComponentInterfaceInstance::getPowerModifier
-                      (*(ComponentInterfaceInstance **)(this_00 + 0xc));
+            (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
             fVar17 = auVar16._0_4_ * local_3c + local_3c;
           }
           else {
-            local_34 = (char *)((float)*(int *)(this_00 + 100) / 100.0);
-            local_3c = *(float *)(*(int *)(this_00 + 8) + 0xbc);
+            float local_34f = (float)*(int *)((char *)this_00 + 100) / 100.0f;
+            local_3c = *(float *)(*(int *)((char *)this_00 + 8) + 0xbc);
             auVar16 = ZEXT416((uint)local_3c);
-            ComponentInterfaceInstance::getPowerModifier
-                      (*(ComponentInterfaceInstance **)(this_00 + 0xc));
-            fVar17 = (auVar16._0_4_ * local_3c + local_3c) * (float)local_34;
+            (*(ComponentInterfaceInstance **)((char *)this_00 + 0xc))->getPowerModifier();
+            fVar17 = (auVar16._0_4_ * local_3c + local_3c) * local_34f;
           }
           goto LAB_00581960;
         }
       }
       else {
         if (SVar9 != (byte)0x0) {
-          fVar17 = *(float *)(*(int *)(this_00 + 8) + 200);
+          fVar17 = *(float *)(*(int *)((char *)this_00 + 8) + 200);
           goto LAB_005818e8;
         }
 LAB_005818f5:
@@ -733,32 +728,32 @@ LAB_00581960:
       }
       in_XMM0._0_8_ = (double)fVar17;
       in_XMM0._8_8_ = 0;
-      (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 0x24 + iVar14) + 0x298))();
-      bVar3 = updateEmissionState(this_02,*(Sprite **)(*(int *)((char *)this + 0x430) + 0x2c + iVar14),
+      (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 0x24 + iVar14) + 0x298))();
+      bVar3 = (this_02)->updateEmissionState(*(Sprite **)((*(int *)&this->moduleRenderDataBegin) + 0x2c + iVar14),
                                   this_00);
       if (bVar3) {
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
-      if (*(ShipModule *)(*(int *)((char *)this + 0x430) + 0x34 + iVar14) != this_00[0x14]) {
+      if (*(byte *)((*(int *)&this->moduleRenderDataBegin) + 0x34 + iVar14) != *(byte *)((char *)this_00 + 0x14)) {
         puVar8 = (undefined4 *)
-                 (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 0x30 + iVar14) + 0x5c))();
+                 (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar14) + 0x5c))();
         local_5c = *puVar8;
         local_58 = puVar8[1];
         in_XMM0 = ZEXT416(local_58);
         // [seh] local_8._0_1_ = 2;
-        iVar13 = *(int *)((char *)this + 0x430);
+        iVar13 = (*(int *)&this->moduleRenderDataBegin);
         piVar1 = *(int **)(iVar13 + 0x30 + iVar14);
         if (piVar1 != (int *)0x0) {
           (**(code **)(*piVar1 + 0x138))();
-          *(undefined4 *)(*(int *)((char *)this + 0x430) + 0x30 + iVar14) = 0;
-          iVar13 = *(int *)((char *)this + 0x430);
+          *(undefined4 *)((*(int *)&this->moduleRenderDataBegin) + 0x30 + iVar14) = 0;
+          iVar13 = (*(int *)&this->moduleRenderDataBegin);
         }
-        *(ShipModule *)(iVar13 + 0x34 + iVar14) = this_00[0x14];
-        iVar13 = *(int *)((char *)this + 0x430) + local_44;
-        pSVar7 = renderEmcon(this,(bool)this_00[0x14]);
+        *(byte *)(iVar13 + 0x34 + iVar14) = *(byte *)((char *)this_00 + 0x14);
+        iVar13 = (*(int *)&this->moduleRenderDataBegin) + local_44;
+        pSVar7 = renderEmcon((bool)*(byte *)((char *)this_00 + 0x14));
         iVar14 = local_44;
         *(Sprite **)(iVar13 + 0x30) = pSVar7;
-        (**(code **)(**(int **)(*(int *)((char *)this + 0x430) + 0x30 + local_44) + 0x4c))();
+        (**(code **)(**(int **)((*(int *)&this->moduleRenderDataBegin) + 0x30 + local_44) + 0x4c))();
         // [seh] local_8 = (uint)local_8._1_3_ << 8;
         **(undefined1 **)((char *)this + 0x288) = 1;
       }
@@ -773,7 +768,7 @@ LAB_00581960:
             if ((nothrow_t *)0xfff < pnVar12) {
               pbVar10 = *(std::string **)(local_38 + -4);
               pnVar12 = (nothrow_t *)(local_18 + 0x24);
-              if ((std::string *)0x1f < (std::string *)(local_38 + (-4 - (int)pbVar10)))
+              if ((std::string *)0x1f < (std::string *)((char *)local_38 + (-4 - (int)pbVar10)))
               goto LAB_00581af8;
             }
             operator_delete(pbVar10,pnVar12);
@@ -788,7 +783,7 @@ LAB_00581960:
         if ((nothrow_t *)0xfff < pnVar12) {
           pbVar10 = *(std::string **)(local_38 + -4);
           pnVar12 = (nothrow_t *)(local_18 + 0x24);
-          if ((std::string *)0x1f < (std::string *)(local_38 + (-4 - (int)pbVar10))) {
+          if ((std::string *)0x1f < (std::string *)((char *)local_38 + (-4 - (int)pbVar10))) {
 LAB_00581af8:
                     // WARNING: Subroutine does not return
             _invalid_parameter_noinfo_noreturn();
@@ -798,7 +793,7 @@ LAB_00581af8:
       }
       local_44 = iVar14 + 0x38;
       local_4c = local_4c + 1;
-      local_34 = *(char **)(g_gameData + 0xd0);
+      local_34 = *(char **)((char *)g_gameData + 0xd0);
     } while (local_4c <
              (uint)(*(int *)(*(int *)(local_34 + 0x40) + 0x40) -
                     *(int *)(*(int *)(local_34 + 0x40) + 0x3c) >> 2));
@@ -822,6 +817,8 @@ bool UI_PowerScreen::updateEmissionState(Sprite * param_1, ShipModule * param_2)
   Color3B *this_00;
   float in_XMM0_Da;
   ShipModule *pSVar7;
+  float ratio;
+  Color3B colorBuf;
   float fVar8;
   uchar uVar9;
   uchar uVar10;
@@ -832,7 +829,7 @@ bool UI_PowerScreen::updateEmissionState(Sprite * param_1, ShipModule * param_2)
   if (param_1 == (Sprite *)0x0) {
     return false;
   }
-  if (param_2[99] == (byte)0x0) {
+  if (((byte *)param_2)[99] == (byte)0x0) {
 LAB_00581c90:
     cVar5 = (**(code **)(*(int *)pSVar3 + 0xb8))();
     if (cVar5 != '\x01') {
@@ -841,37 +838,35 @@ LAB_00581c90:
     (**(code **)(*(int *)pSVar3 + 0xb4))(0);
     return true;
   }
-  if (param_2[0x62] == (byte)0x0) {
-    iVar2 = *(int *)(*(int *)(param_2 + 8) + 0xd4);
-    ComponentInterfaceInstance::getEmissionsModifier
-              (*(ComponentInterfaceInstance **)(param_2 + 0xc));
+  if (((byte *)param_2)[0x62] == (byte)0x0) {
+    iVar2 = *(int *)(*(int *)((char *)param_2 + 8) + 0xd4);
+    (*(ComponentInterfaceInstance **)((char *)param_2 + 0xc))->getEmissionsModifier();
     fVar8 = (float)iVar2;
-    param_1 = (Sprite *)(in_XMM0_Da * fVar8 + fVar8);
+    ratio = in_XMM0_Da * fVar8 + fVar8;
   }
   else {
-    pSVar1 = param_2 + 0xc;
-    iVar2 = *(int *)(*(int *)(param_2 + 8) + 0xcc);
-    pSVar7 = (ShipModule *)((float)*(int *)(param_2 + 100) / 100.0);
-    param_2 = pSVar7;
+    pSVar1 = (ShipModule *)((char *)param_2 + 0xc);
+    iVar2 = *(int *)(*(int *)((char *)param_2 + 8) + 0xcc);
+    float ratioPct = (float)*(int *)((char *)param_2 + 100) / 100.0f;
     (*(ComponentInterfaceInstance **)pSVar1)->getEmissionsModifier();
     fVar8 = (float)iVar2;
-    param_1 = (Sprite *)(((float)pSVar7 * fVar8 + fVar8) * (float)param_2);
+    ratio = (ratioPct * fVar8 + fVar8) * ratioPct;
   }
-  if ((float)param_1 == 0.0) goto LAB_00581c90;
-  cocos2d::Color3B::Color3B((Color3B *)&param_2,'\0',0xff,'\0');
-  if ((float)param_1 < 250.0) {
-    if (150.0 <= (float)param_1) {
+  if (ratio == 0.0) goto LAB_00581c90;
+  new ((Color3B *)&colorBuf) cocos2d::Color3B('\0',0xff,'\0');
+  if (ratio < 250.0) {
+    if (150.0 <= ratio) {
       uVar11 = '\0';
       uVar10 = '\0';
       uVar9 = 0xff;
     }
-    else if (50.0 <= (float)param_1) {
+    else if (50.0 <= ratio) {
       uVar11 = '\0';
       uVar10 = 0xff;
       uVar9 = 0xff;
     }
     else {
-      if ((float)param_1 < 5.0) goto LAB_00581c44;
+      if (ratio < 5.0) goto LAB_00581c44;
       uVar11 = '\0';
       uVar10 = 0xff;
       uVar9 = '\0';
@@ -883,17 +878,17 @@ LAB_00581c90:
     uVar9 = 0xe8;
   }
   puVar6 = (undefined3 *)
-           cocos2d::Color3B::Color3B((Color3B *)((int)&param_1 + 1),uVar9,uVar10,uVar11);
-  param_2 = (ShipModule *)CONCAT13(param_2._3_1_,*puVar6);
+           new ((Color3B *)&colorBuf) cocos2d::Color3B(uVar9,uVar10,uVar11);
+  (void)puVar6;
 LAB_00581c44:
-  pCVar12 = (Color3B *)&param_2;
+  pCVar12 = &colorBuf;
   this_00 = (Color3B *)(**(code **)(*(int *)pSVar3 + 0x254))();
-  bVar4 = cocos2d::Color3B::operator!=(this_00,pCVar12);
+  bVar4 = (this_00)->operator!=(*pCVar12);
   if ((!bVar4) && (cVar5 = (**(code **)(*(int *)pSVar3 + 0xb8))(), cVar5 != '\0')) {
     return false;
   }
   (**(code **)(*(int *)pSVar3 + 0xb4))(1);
-  (**(code **)(*(int *)pSVar3 + 0x25c))(&param_2);
+  (**(code **)(*(int *)pSVar3 + 0x25c))(&colorBuf);
   return true;
 }
 
@@ -903,7 +898,7 @@ void UI_PowerScreen::specialDataCheckFunction(float param_1)
 
 {
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
-    updateRender(this);
+    updateRender();
   }
   return;
 }
@@ -928,41 +923,40 @@ void UI_PowerScreen::mouseUp(float param_2, float param_3)
   
   puVar5 = &DAT_005c45e9;
   // [cookie] uVar2 = ___security_cookie ^ (uint)&stack0xfffffffc;
-  if ((5 < (int)(param_2 / (float)*(int *)((char *)this + 0x428))) ||
-     (1 < (int)(param_3 / (float)*(int *)((char *)this + 0x42c)))) {
+  if ((5 < (int)(param_2 / (float)this->columnWidth)) ||
+     (1 < (int)(param_3 / (float)this->rowHeight))) {
     pvVar4 = ExceptionList;
     // [seh] ExceptionList = &stack0xfffffff0;
     debugPrint("DETAIL","Invalid location for click.");
     // [seh] ExceptionList = pvVar4;
     return;
   }
-  uVar3 = (int)(param_2 / (float)*(int *)((char *)this + 0x428)) +
-          (int)(param_3 / (float)*(int *)((char *)this + 0x42c)) * 6;
-  this_00 = *(NetworkData **)(*(int *)(g_gameData + 0xd0) + 0x40);
-  puVar1 = &stack0xfffffff0;
+  uVar3 = (int)(param_2 / (float)this->columnWidth) +
+          (int)(param_3 / (float)this->rowHeight) * 6;
+  this_00 = *(NetworkData **)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
+  puVar1 = (undefined1 *)&stack0xfffffff0;
   pvVar4 = ExceptionList;
   if ((uint)(*(int *)(this_00 + 0x40) - *(int *)(this_00 + 0x3c) >> 2) <= uVar3) {
     // [seh] ExceptionList = &stack0xfffffff0;
     debugPrint("DETAIL","invalid module clicked on");
     uVar3 = 0xffffffff;
     this_00 = extraout_ECX;
-    puVar1 = ExceptionList;
+    puVar1 = (undefined1 *)ExceptionList;
   }
   // [seh] ExceptionList = puVar1;
-  if (g_gameLogic[0x71] != (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x71] != (byte)0x0) {
     if (ghidra::Singleton<void>::instance == (NetworkData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(1);
       this_00 = extraout_ECX_00;
     }
-    NetworkData::sendShipCommand
-              (this_00,0x7b,(double)((ulonglong)uVar2 << 0x20),(double)CONCAT44(unaff_ESI,unaff_EDI)
-               ,(double)CONCAT44(puVar5,pvVar4));
-    updateRender(this);
+    (this_00)->sendShipCommand(0x7b,(double)((ulonglong)uVar2 << 0x20),(double)CONCAT44(unaff_ESI,unaff_EDI)
+,(double)CONCAT44(puVar5,pvVar4));
+    updateRender();
     // [seh] ExceptionList = pvVar4;
     return;
   }
-  ShipInterface::doPwrSelectModule(*(Ship **)(g_gameData + 0xd0),uVar3,0,0);
-  updateRender(this);
+  ShipInterface::doPwrSelectModule(*(Ship **)((char *)g_gameData + 0xd0),uVar3,0,0);
+  updateRender();
   // [seh] ExceptionList = pvVar4;
   return;
 }
@@ -991,12 +985,12 @@ void UI_PowerScreen::mouseHoverUpdate(float param_2, float param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (((int)(param_2 / (float)*(int *)((char *)this + 0x428)) < 6) &&
-     ((int)(param_3 / (float)*(int *)((char *)this + 0x42c)) < 2)) {
-    uVar1 = (int)(param_2 / (float)*(int *)((char *)this + 0x428)) +
-            (int)(param_3 / (float)*(int *)((char *)this + 0x42c)) * 6;
-    iVar2 = *(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x3c);
-    if ((uint)(*(int *)(*(int *)(*(int *)(g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2) <= uVar1)
+  if (((int)(param_2 / (float)this->columnWidth) < 6) &&
+     ((int)(param_3 / (float)this->rowHeight) < 2)) {
+    uVar1 = (int)(param_2 / (float)this->columnWidth) +
+            (int)(param_3 / (float)this->rowHeight) * 6;
+    iVar2 = *(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x3c);
+    if ((uint)(*(int *)(*(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x40) + 0x40) - iVar2 >> 2) <= uVar1)
     {
       (*(ScreenInterface **)((char *)this + 0x278))->clearToolTip();
       // [seh] ExceptionList = local_10;
@@ -1014,7 +1008,7 @@ void UI_PowerScreen::mouseHoverUpdate(float param_2, float param_3)
     }
     strUsingArgs(acStack_44,"%s %s%s",puVar7,(&PTR_s_Unknown_005e2e98)[*(int *)(piVar3[2] + 4)],
                  pcVar6);
-    (*(ScreenInterface **)((char *)this + 0x278))->setToolTip();
+    (*(ScreenInterface **)((char *)this + 0x278))->setToolTip(*(std::string *)(acStack_44), Color3B());
     // [seh] ExceptionList = local_10;
     return;
   }
@@ -1069,13 +1063,13 @@ Sprite * UI_PowerScreen::renderEmcon(bool param_1)
   bVar7 = !param_1;
   if (bVar7) {
     puVar3 = (undefined4 *)
-             strUsingArgs((char *)local_3c,"%c_Power_EmConIcon_Off.png",(int)(char)g_gameData[0xd4],
+             strUsingArgs((char *)local_3c,"%c_Power_EmConIcon_Off.png",(int)(char)((char *)g_gameData)[0xd4],
                           local_24);
   }
   else {
     // [seh] puStack_20 = &stack0xfffffffc;
     puVar3 = (undefined4 *)
-             strUsingArgs((char *)local_54,"%c_Power_EmConIcon_On.png",(int)(char)g_gameData[0xd4],
+             strUsingArgs((char *)local_54,"%c_Power_EmConIcon_On.png",(int)(char)((char *)g_gameData)[0xd4],
                           local_24);
   }
   local_14 = (uint)bVar7;
@@ -1084,7 +1078,7 @@ Sprite * UI_PowerScreen::renderEmcon(bool param_1)
   puVar3[4] = 0;
   puVar3[5] = 0xf;
   *(undefined1 *)puVar3 = 0;
-  pSVar4 = loadSprite(uVar2,puVar3[1],puVar3[2],puVar3[3],uVar1);
+  pSVar4 = loadSprite(*(std::string *)(local_54));
   local_14 = 0;
   if (bVar7) {
     if (0xf < local_28) {

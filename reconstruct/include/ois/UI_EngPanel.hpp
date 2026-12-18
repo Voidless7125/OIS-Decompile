@@ -6,6 +6,30 @@
 
 class UI_EngPanel {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_EngPanel.c
+// (11 definitions, 126 receiver-relative accesses -> 7 distinct own offsets >= 0x428) and the
+// factory Screen_Custom.c:1152-1169 (`operator_new(0x448)`, ScreenElement ctor, vftable,
+// +0x428 = 0xffffffff, two zeroed vector triples at +0x42c..+0x434 and +0x438..+0x440) plus the
+// deleting dtor UI_EngPanel.c:11 (`operator_delete(this, 0x448)`).
+//
+// sizeof(UI_EngPanel) == 0x448 (1096).  32-bit MSVC: pointers 4 bytes, int 4.
+// Base is ScreenElement 0x428 (Screen_Custom.c:1155-1158; dtor UI_EngPanel.c:99-101 resets
+// ScreenElement::vftable and destroys Widget at +0x290 / Node at +0x000). Flat-header pad
+// 0x000..0x428.  Accesses below 0x428 (vtable slots +0xb0/+0x108/+0x10c/+0x290, ScreenInterface*
+// +0x278, dirty byte +0x288, Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
+// Own layout: cached selected slot id (+0x428), std::vector<UIText *> triple (+0x42c..+0x434),
+// std::vector<Sprite *> triple (+0x438..+0x440) and 4 bytes of tail padding.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:1155-1158, dtor UI_EngPanel.c:99-101
+    int selectedModuleSlot;                    // +0x428  module-slot id last shown as selected: factory initialises it to 0xffffffff (Screen_Custom.c:1159); render copies it from Ship +0x1e4 (:599); specialDataCheckFunction compares it with Ship +0x1e4 and re-invokes the render virtual (+0x294) when they differ (:806-809); mouseUp toggles Ship +0x1e4 between the clicked slot id and -1 (:672-679)
+    void * textsBegin;                         // +0x42c  std::vector<UIText *> begin (three plain void* words): zeroed by the factory (Screen_Custom.c:1160); UIText labels (module status text, created :408 and :577) are pushed here (:437-444, :582-591), walked and released by cleanupRender (:117-129) and the deleting dtor (:81-97, block freed :94)
+    void * textsEnd;                           // +0x430  std::vector<UIText *> end: zeroed by the factory (Screen_Custom.c:1161); advanced by the render push fast paths (:443, :591), counted against begin in the dtor (:41,:50) and cleanupRender (:118,:127)
+    void * textsCap;                           // +0x434  std::vector<UIText *> capacity: zeroed by the factory (Screen_Custom.c:1162); compared to end before _Emplace_reallocate (:438-439, :583-585) and used to compute the freed block size in the dtor (:83)
+    void * spritesBegin;                       // +0x438  std::vector<Sprite *> begin (three plain void* words): zeroed by the factory (Screen_Custom.c:1163); sprites from loadSprite (hull module icons :227-239, :260-270, status/tooltip sprites :377-423, :452-470, tooltip Scale9Sprite :519-571) are pushed here; walked/released by cleanupRender (:131-143) and the deleting dtor (:54-80, block freed :76)
+    void * spritesEnd;                         // +0x43c  std::vector<Sprite *> end: zeroed by the factory (Screen_Custom.c:1164); advanced by the render push fast paths (:238, :269, :422, :469, :570), counted against begin in the dtor (:55,:64) and cleanupRender (:132,:141)
+    void * spritesCap;                         // +0x440  std::vector<Sprite *> capacity: zeroed by the factory (Screen_Custom.c:1165); compared to end before _Emplace_reallocate (:233-234, :264-265, :417-418, :464-465, :565-566) and used to compute the freed block size in the dtor (:69)
+    char pad_0x444[4];                         // +0x444  tail padding up to sizeof(UI_EngPanel) == 0x448 (no access in this dump)
+
     ~UI_EngPanel();
     void cleanupRender();
     bool keyUp(KeyCode param_1);
@@ -18,3 +42,4 @@ public:
     void dragOnto(int param_1, int param_2, float param_4, float param_5);
     static undefined4 vftable;  // data symbol used as UI_EngPanel::vftable
 };
+static_assert(sizeof(UI_EngPanel) == 0x448, "sizeof(UI_EngPanel)");

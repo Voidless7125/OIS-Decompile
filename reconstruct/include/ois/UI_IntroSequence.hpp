@@ -4,11 +4,37 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
+// Member layout recovered from Decompile C/ois.exe/game/UI_IntroSequence.c
+// (5 definitions, 134 receiver-relative accesses -> own offsets 0x428..0x44c) and the factory
+// Screen_Custom.c:1492-1541 (`operator_new(0x450)` at :1513, ScreenElement ctor :1516-1518,
+// UI_IntroSequence vftable :1519, zeroed vector triples +0x428..+0x43c :1520-1525, stage/timer
+// init :1529-1539); the deleting dtor frees 0x450 bytes (UI_IntroSequence.c:50).
+//
+// sizeof(UI_IntroSequence) == 0x450 (1104).  Base is ScreenElement 0x428: Screen_Custom.c:1516
+// calls ScreenElement::ScreenElement; dtor resets ScreenElement::vftable, destroys Widget (+0x290)
+// / Node and frees the two vectors (UI_IntroSequence.c:10-54).  0x000..0x428 is one flat pad.
+//
+// Layout: two pointer triples (std::vector<UIText*> texts, std::vector<Sprite*> logo sprites),
+// two float timers, logoStage int and logoSubStage int.  Evidence:
+// the per-member offset comments; checked by the static_asserts in this header.
 class UI_IntroSequence {
 public:
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes); factory Screen_Custom.c:1513-1519, dtor UI_IntroSequence.c:44-54
+    void * textsBegin;                         // +0x428  std::vector<UIText*> begin (stride 4): factory zeroes triple +0x428/+0x42c/+0x430 (Screen_Custom.c:1520-1522); render pushes UIText::create lines (:251-264); cleanupRender/dtor release entries via vtable +0x138 and free the block (UI_IntroSequence.c:10-38, :60-92)
+    void * textsEnd;                           // +0x42c  std::vector<UIText*> end for +0x428: zeroed by factory (Screen_Custom.c:1521); advanced by +4 per created text (:264); compared against begin in cleanupRender (:70-92)
+    void * textsCap;                           // +0x430  std::vector<UIText*> capacity for +0x428: zeroed by factory (Screen_Custom.c:1522); dtor uses it for block size (:25-38); render compares it with end before _Emplace_reallocate (:258-260)
+    void * spritesBegin;                       // +0x434  std::vector<Sprite*> begin (stride 4): factory zeroes triple +0x434/+0x438/+0x43c (Screen_Custom.c:1523-1525); render pushes loadSprite() logo sprites (:163-170, :182-189); cleanupRender/dtor release entries via vtable +0x138 and free block (UI_IntroSequence.c:10-20, :43-57)
+    void * spritesEnd;                         // +0x438  std::vector<Sprite*> end for +0x434: zeroed by factory (Screen_Custom.c:1524); advanced by +4 per sprite (:169, :188); compared in cleanupRender (:41-57) and render (:163-164, :182-183)
+    void * spritesCap;                         // +0x43c  std::vector<Sprite*> capacity for +0x434: zeroed by factory (Screen_Custom.c:1525); dtor uses it for block size (:12-20); render compares it with end before _Emplace_reallocate (:165, :184)
+    float introTimer;                          // +0x440  logo/intro phase countdown: factory sets 5.0f (0x3fc00000) or -1.0f (0xbf800000) (Screen_Custom.c:1531/:1538); specialDataCheckFunction tests <= -1, decrements by delta and reloads 5.0f/3.0f/4.0f/1.5f (:304-365); keyUp checks > -1 and clears to -1 (:378-381); render uses it for the BIOS text timing (:193)
+    float subTimer;                            // +0x444  sub-phase countdown: factory sets 1.5f (0x3fc00000) or -1.0f (Screen_Custom.c:1532/:1539); specialDataCheckFunction reloads 1.5f/3.0f/4.0f on stage transitions (:337, :365)
+    int logoStage;                             // +0x448  current logo/stage index: factory sets 1 (or 4 when skipped) (Screen_Custom.c:1529/:1536); render selects Logo_505/Logo_SNSW/Logo_FE/FELogo_Lores or BIOS text by it (:130-174); specialDataCheckFunction advances 0->1->2->3->4 (:319-352)
+    int logoSubStage;                          // +0x44c  sub-stage counter within a logo: factory zeroes it (Screen_Custom.c:1530/:1537); render picks sprite tint/position by 0/2 (:149-157); specialDataCheckFunction cycles 0..2 and gates transitions (:323-364)
+
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
     bool keyUp(KeyCode param_1);
     static undefined4 vftable;  // data symbol used as UI_IntroSequence::vftable
 };
+static_assert(sizeof(UI_IntroSequence) == 0x450, "sizeof(UI_IntroSequence)");

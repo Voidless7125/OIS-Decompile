@@ -17,4 +17,27 @@ public:
     void reset();
     void runSectorLogic(int param_1);
     void runPoliceVesselLogic(Ship * param_1);
+
+    // Layout (verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/Singleton.c:704 (operator_new(0x20) + zeroing of
+    // +0x00..+0x1c), the inlined getInstance in GameLogic.c:1361-1368 and the
+    // member accesses in NPCShipManager.c; sizeof 0x20.
+    // No vtable (no ctor/dtor/virtual functions in ois.pdb).
+    undefined1 removeAllShipsFlag;             // +0x000  byte flag: `*this = 0` in getInstance; GameLogic.c:5586 checks != 0 -> removeAllShipsInSector for every sector then clears  [Singleton.c:711; GameLogic.c:1362, :5586]
+    char pad_0x01[3];                          // +0x001  padding before the pointer at +0x04
+    SpaceStation * lastStation;                // +0x004  previous freighter destination station: exclusion arg to getRandomSpaceStation (Ghidra typed that param Ship*), replaced by the new pick; reset clears it  [NPCShipManager.c:115-116, :1267]
+    void * sectorInfosBegin;                   // +0x008  std::vector<NSMSectorInfo> begin: 0xc-byte entries {int sectorId; SpaceStation *station; int countIndex}; filled in GameLogic.c, walked in runSectorLogic/removeAllShipsInSector  [NPCShipManager.c:1161, :1569, :1585; GameLogic.c:1376-1413]
+    void * sectorInfosEnd;                     // +0x00c  std::vector<NSMSectorInfo> end (count = (end-begin)/0xc); reset clears end=begin  [NPCShipManager.c:1163-1169, :1263]
+    void * sectorInfosCap;                     // +0x010  std::vector<NSMSectorInfo> capacity; zeroed by getInstance, checked before append in GameLogic.c  [Singleton.c:714; GameLogic.c:1406]
+    void * routesBegin;                        // +0x014  std::vector<Route*> begin: 4-byte pointers to 0x2c-byte route objects; reset allocates/appends 10, setFreighterDestination picks one at random  [NPCShipManager.c:249, :252, :1264-1525]
+    void * routesEnd;                          // +0x018  std::vector<Route*> end; +4 per appended pointer  [NPCShipManager.c:248, :1268, :1288-1525]
+    void * routesCap;                          // +0x01c  std::vector<Route*> capacity; compared with end before _Emplace_reallocate  [NPCShipManager.c:1289 etc.; Singleton.c:718]
 };
+
+// NPCShipManager is 0x20 bytes: Singleton.c:704 `operator_new(0x20)` (and the
+// inlined copy at GameLogic.c:1361) followed by byte 0 at +0x00, seven dword
+// zero stores at +0x04..+0x1c and NPCShipManager::reset().  The 0x2c-byte
+// route objects allocated in reset are NOT NPCShipManager members (Ghidra
+// types their local `NPCShipManager *local_8`); only `this` receiver accesses are rewritten.  See the per-member offset comments.
+static_assert(sizeof(NPCShipManager) == 0x20,
+              "NPCShipManager layout: sizeof 0x20 from Singleton.c:704");

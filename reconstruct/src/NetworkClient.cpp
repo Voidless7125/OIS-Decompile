@@ -19,13 +19,16 @@ void NetworkClient::initialise()
   // [seh] puStack_c = &DAT_005b2d32;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  if (*(int *)((char *)this + 0x30) == 0) {
+  if ((*(int *)&this->peer) == 0) {
     // [cookie] debugPrint("MULTI","NetworkClient() initialising.",___security_cookie ^ (uint)&stack0xfffffffc);
-    this_00 = operator_new(0x5e0);
+    this_00 = (RakPeer *)operator_new(0x5e0);
     // [seh] local_8 = 0;
     memset(this_00,0,0x5e0);
-    uVar1 = RakNet::RakPeer::RakPeer(this_00);
-    *(undefined4 *)((char *)this + 0x30) = uVar1;
+    // PDB ??0RakPeer@RakNet@@QAE@XZ returns RakPeer* (this in eax); disasm 0x41adf9 call then
+    // 0x41adfe mov [edi+0x30], eax.  The shared stub RakPeer_t::RakPeer is spelled void.
+    RakNet::RakPeer::RakPeer(this_00);
+    uVar1 = (undefined4)(uintptr_t)this_00;
+    (*(undefined4 *)&this->peer) = uVar1;
   }
   // [seh] ExceptionList = local_10;
   return;
@@ -33,9 +36,10 @@ void NetworkClient::initialise()
 
 
 // Ghidra: bool __thiscall NetworkClient::validServer(undefined4 param_1,void *param_2)
-bool NetworkClient::validServer(undefined4 param_1, void * param_2)
+bool NetworkClient::validServer(std::string hg_pdb_p0, std::string hg_pdb_p1)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   char stack0x0000001c[1] = {0};  // [pseudo] address of an unnamed stack slot
   char *pcVar1;
   int iVar2;
@@ -99,25 +103,25 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
   char *pcVar3;
   uint uVar4;
   
-  if (*(int *)((char *)this + 0x30) == 0) {
-    initialise(this);
+  if ((*(int *)&this->peer) == 0) {
+    initialise();
   }
-  ghidra::str::assign((std::string *)(g_gameData + 0x25c),"",0);
-  *(undefined4 *)(g_gameData + 0x274) = 0xffffffff;
-  *(undefined2 *)(g_gameLogic + 0x71) = 1;
-  strUsingArgs(&stack0xffffffd0);
-  addChatLogItem(this);
-  if (*(void **)((char *)this + 0x34) != (void *)0x0) {
-    operator_delete(*(void **)((char *)this + 0x34),(nothrow_t *)0x34);
+  ghidra::str::assign((std::string *)((char *)g_gameData + 0x25c),"",0);
+  *(undefined4 *)((char *)g_gameData + 0x274) = 0xffffffff;
+  *(undefined2 *)((char *)g_gameLogic + 0x71) = 1;
+  strUsingArgs((char *)&stack0xffffffd0);
+  addChatLogItem(*(std::string *)(&stack0xffffffd0));
+  if (this->connectPacket != (void *)0x0) {
+    operator_delete(this->connectPacket,(nothrow_t *)0x34);
   }
-  puVar1 = operator_new(0x34);
+  puVar1 = (undefined2 *)operator_new(0x34);
   *(undefined1 *)(puVar1 + 0x16) = 1;
   *(undefined4 *)(puVar1 + 0x11) = 2;
   *puVar1 = 0xa609;
   *(undefined1 *)(puVar1 + 1) = 0;
   *(undefined4 *)(puVar1 + 0x18) = 0;
-  *(undefined2 **)((char *)this + 0x34) = puVar1;
-  uVar2 = (**(code **)(**(int **)((char *)this + 0x30) + 4))();
+  (*(undefined2 **)&this->connectPacket) = puVar1;
+  uVar2 = (**(code **)(*(*(int **)&this->peer) + 4))();
   switch(uVar2) {
   case 0:
     debugPrint("MULTI","CLIENT: using port %d");
@@ -165,15 +169,15 @@ void NetworkClient::connectToServer(char * param_1, int param_2)
     pcVar3 = "Error: STARTUP_OTHER_FAILURE";
   }
   ghidra::str::assign((std::string *)&stack0xffffffc0,pcVar3,uVar4);
-  addChatLogItem(this);
+  addChatLogItem(*(std::string *)(&stack0xffffffc0));
 switchD_0041af99_caseD_2:
-  uVar2 = (**(code **)(**(int **)((char *)this + 0x30) + 0x30))();
+  uVar2 = (**(code **)(*(*(int **)&this->peer) + 0x30))();
   switch(uVar2) {
   case 0:
     uStack_60 = 0x41b09b;
     debugPrint("MULTI","Connecting to %s:%d...");
-    *(undefined4 *)((char *)this + 0x20) = 1;
-    ((char *)this)[0x1c] = (byte)0x0;
+    this->state = 1;
+    this->readyState = (byte)0x0;
     return;
   case 1:
     uVar4 = 0x18;
@@ -200,9 +204,9 @@ switchD_0041af99_caseD_2:
   }
   abStack_64[0] = (std::string)0x0;
   ghidra::str::assign(abStack_64,pcVar3,uVar4);
-  addChatLogItem(this);
+  addChatLogItem(*(std::string *)(abStack_64));
 switchD_0041b083_default:
-  ((char *)this)[0x1c] = (byte)0x0;
+  this->readyState = (byte)0x0;
   return;
 }
 
@@ -213,11 +217,11 @@ void NetworkClient::disconnectFromServer()
 {
   GameLogic *pGVar1;
   
-  if (*(int **)((char *)this + 0x30) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x30) + 0x38))(3,0,3);
+  if ((*(int **)&this->peer) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->peer) + 0x38))(3,0,3);
     pGVar1 = g_gameLogic;
-    *(undefined4 *)((char *)this + 0x20) = 0;
-    *(undefined2 *)(pGVar1 + 0x71) = 0x100;
+    this->state = 0;
+    *(undefined2 *)((char *)pGVar1 + 0x71) = 0x100;
     debugPrint("MULTI","Disconnected from server.");
   }
   return;
@@ -311,10 +315,10 @@ void NetworkClient::runLogic(float param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar9 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  if (*(int **)((char *)this_ + 0x30) != (int *)0x0) {
+  if ((*(int **)&this_->peer) != (int *)0x0) {
     local_11 = '\0';
     local_18 = this_;
-    DAT_0065e554 = (NetworkData *)(**(code **)(**(int **)((char *)this_ + 0x30) + 0x5c))();
+    DAT_0065e554 = (NetworkData *)(**(code **)(*(*(int **)&this_->peer) + 0x5c))();
     while (DAT_0065e554 != (NetworkData *)0x0) {
       if (DAT_0065e554 == (NetworkData *)0x0) {
         bVar8 = 0xff;
@@ -331,23 +335,23 @@ void NetworkClient::runLogic(float param_1)
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_REMOTE_SYSTEM_REQUIRES_PUBLIC_KEY",
                    0x2b);
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 0;
         debugPrint("ERROR","ID_REMOTE_SYSTEM_REQUIRES_PUBLIC_KEY");
         break;
       case 0xb:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_OUR_SYSTEM_REQUIRES_SECURITY",0x26)
         ;
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 0;
         debugPrint("ERROR","ID_OUR_SYSTEM_REQUIRES_SECURITY");
         break;
       case 0xc:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_PUBLIC_KEY_MISMATCH",0x1d);
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 0;
         debugPrint("ERROR","ID_PUBLIC_KEY_MISMATCH");
         break;
       default:
@@ -359,8 +363,8 @@ LAB_0041c326:
         break;
       case 0x10:
         ghidra::str::assign((std::string *)&stack0xffffff80,"Connected to server.",0x14);
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 2;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 2;
         debugPrint("MULTI","Connected to server.");
         local_1c = (SystemManager *)&stack0xffffff80;
         ghidra::str::assign((std::string *)&stack0xffffff80,"auto",4);
@@ -372,12 +376,12 @@ LAB_0041c326:
         // [seh] local_8 = CONCAT31(local_8._1_3_,1);
         ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        NetworkData::sendSetClientInfo();
+        NetworkData::sendSetClientInfo(*(std::string *)(&stack0xffffff80), *(std::string *)(&uStack_98));
         ghidra::any_singleton();
         local_34 = 0x86;
         local_33 = 0;
         pNVar13 = ghidra::any_singleton();
-        piVar15 = *(int **)(pNVar13 + 0x30);
+        piVar15 = *(int **)((char *)pNVar13 + 0x30);
         uStack_a0 = 0x41b334;
         RakNet::AddressOrGUID::AddressOrGUID
                   ((AddressOrGUID *)&uStack_98,(RakNetGUID *)&DAT_00657688);
@@ -395,7 +399,7 @@ LAB_0041c326:
         pNVar13 = ghidra::any_singleton();
         uStack_b0 = 0;
         uStack_b4 = 1;
-        piVar15 = *(int **)(pNVar13 + 0x30);
+        piVar15 = *(int **)((char *)pNVar13 + 0x30);
         RakNet::AddressOrGUID::AddressOrGUID(&AStack_dc,(RakNetGUID *)&DAT_00657688);
         (**(code **)(*piVar15 + 0x50))(&local_3c,5,1,3,0);
         this_ = local_18;
@@ -403,52 +407,52 @@ LAB_0041c326:
       case 0x11:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_CONNECTION_ATTEMPT_FAILED",0x23);
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 0;
         debugPrint("ERROR","ID_CONNECTION_ATTEMPT_FAILED");
         break;
       case 0x12:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_ALREADY_CONNECTED",0x1b);
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 0;
         debugPrint("ERROR","ID_ALREADY_CONNECTED");
         break;
       case 0x14:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_NO_FREE_INCOMING_CONNECTIONS",0x26)
         ;
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 0;
         debugPrint("ERROR","ID_NO_FREE_INCOMING_CONNECTIONS");
         break;
       case 0x17:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_CONNECTION_BANNED",0x1b);
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 0;
         debugPrint("ERROR","ID_CONNECTION_BANNED");
         break;
       case 0x18:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_INVALID_PASSWORD",0x1a);
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 0;
         debugPrint("ERROR","ID_INVALID_PASSWORD");
         break;
       case 0x19:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_INCOMPATIBLE_PROTOCOL_VERSION",0x27
                   );
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 0;
         debugPrint("ERROR","ID_INCOMPATIBLE_PROTOCOL_VERSION");
         break;
       case 0x1a:
         ghidra::str::assign
                   ((std::string *)&stack0xffffff80,"Error: ID_IP_RECENTLY_CONNECTED",0x1f);
-        addChatLogItem(this_);
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
+        this_->state = 0;
         debugPrint("ERROR","ID_IP_RECENTLY_CONNECTED");
         break;
       case 0x88:
@@ -456,8 +460,7 @@ LAB_0041c326:
           debugPrint("NETWORK","Received: ID_ADD_SHIP");
         }
         ghidra::any_singleton();
-        NetworkData::unpackAddShip
-                  (DAT_0065e554,*(RakNetGUID *)(DAT_0065e554 + 0x18),
+        (DAT_0065e554)->unpackAddShip(*(RakNetGUID *)(DAT_0065e554 + 0x18),
                    *(Packet_AddShip **)(DAT_0065e554 + 0x30));
         break;
       case 0x89:
@@ -467,7 +470,7 @@ LAB_0041c326:
         ghidra::any_singleton();
         local_12 = 0x8a;
         pNVar13 = ghidra::any_singleton();
-        piVar15 = *(int **)(pNVar13 + 0x30);
+        piVar15 = *(int **)((char *)pNVar13 + 0x30);
         uStack_a0 = 0x41b7ba;
         RakNet::AddressOrGUID::AddressOrGUID
                   ((AddressOrGUID *)&uStack_98,(RakNetGUID *)&DAT_00657688);
@@ -491,23 +494,21 @@ LAB_0041c326:
           debugPrint("NETWORK","Received: ID_SET_SCENARIOSTATE");
         }
         ghidra::any_singleton();
-        NetworkData::unpackSetScenarioState
-                  (this_04,*(Packet_SetScenarioState **)(DAT_0065e554 + 0x30));
+        (this_04)->unpackSetScenarioState(*(Packet_SetScenarioState **)(DAT_0065e554 + 0x30));
         break;
       case 0x8d:
         ghidra::str::assign((std::string *)&stack0xffffff80,"Beginning game...",0x11);
-        addChatLogItem(this_);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         if (OISConfiguration::multiDebug != false) {
           debugPrint("NETWORK","Received ID_START_GAME. Initialising client.");
         }
         pGVar6 = g_gameLogic;
-        g_gameLogic[0x1c6] = (byte)0x1;
+        ((byte *)(g_gameLogic))[0x1c6] = 1;
         *(undefined4 *)pGVar6 = 1;
         break;
       case 0x8e:
         ghidra::any_singleton();
-        NetworkData::unpackSyncNumerical
-                  (this_02,*(Packet_SyncValueNumerical **)(DAT_0065e554 + 0x30));
+        (this_02)->unpackSyncNumerical(*(Packet_SyncValueNumerical **)(DAT_0065e554 + 0x30));
         break;
       case 0x8f:
         ghidra::any_singleton();
@@ -535,19 +536,18 @@ LAB_0041c326:
           ghidra::str::assign
                     ((std::string *)&stack0xffffff80,(char *)(iVar21 + 10),
                      (int)pcVar24 - (int)local_1c);
-          (*(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40))->addEmptyModule();
+          (*(SystemManager **)(*(int *)((char *)g_gameData + 0xd0) + 0x40))->addEmptyModule(0, *(std::string *)(&stack0xffffff80));
         }
         else {
           uVar12 = 0;
-          local_1c = *(SystemManager **)(*(int *)(g_gameData + 0xd0) + 0x40);
-          piVar15 = *(int **)(local_1c + 0x3c);
-          uVar18 = *(int *)(local_1c + 0x40) - (int)piVar15 >> 2;
+          local_1c = *(SystemManager **)(*(int *)((char *)g_gameData + 0xd0) + 0x40);
+          piVar15 = *(int **)((char *)local_1c + 0x3c);
+          uVar18 = *(int *)((char *)local_1c + 0x40) - (int)piVar15 >> 2;
           this_ = local_18;
           if (uVar18 != 0) {
             do {
               if (*(int *)(*piVar15 + 0x10) == *(int *)(iVar21 + 5)) {
-                SystemManager::removeModule
-                          (local_1c,*(ShipModule **)(*(int *)(local_1c + 0x3c) + uVar12 * 4));
+                (local_1c)->removeModule(*(ShipModule **)(*(int *)((char *)local_1c + 0x3c) + uVar12 * 4));
                 this_ = local_18;
                 break;
               }
@@ -562,16 +562,14 @@ LAB_0041c326:
           debugPrint("NETWORK","Received: ID_SET_MODULE_BASIC");
         }
         ghidra::any_singleton();
-        NetworkData::unpackSetModuleBasicSettings
-                  (this_05,*(Packet_SetModuleBasicSettings **)(DAT_0065e554 + 0x30));
+        (this_05)->unpackSetModuleBasicSettings(*(Packet_SetModuleBasicSettings **)(DAT_0065e554 + 0x30));
         break;
       case 0x93:
         if (OISConfiguration::multiDebug != false) {
           debugPrint("NETWORK","Received: ID_SET_MODULE_DETAILS");
         }
         ghidra::any_singleton();
-        NetworkData::unpackSetModuleDetails
-                  (this_06,*(Packet_SetModuleDetails **)(DAT_0065e554 + 0x30));
+        (this_06)->unpackSetModuleDetails(*(Packet_SetModuleDetails **)(DAT_0065e554 + 0x30));
         break;
       case 0x94:
         if (OISConfiguration::multiDebug != false) {
@@ -580,15 +578,15 @@ LAB_0041c326:
         pSVar20 = *(SystemManager **)(DAT_0065e554 + 0x30);
         local_1c = pSVar20;
         ghidra::any_singleton();
-        if (*(int *)(pSVar20 + 1) == -1) {
+        if (*(int *)((char *)pSVar20 + 1) == -1) {
 LAB_0041b989:
-          local_28 = operator_new(0x138);
+          local_28 = (SensorData *)operator_new(0x138);
           // [seh] local_8 = 2;
           local_1c = (SystemManager *)
-                     SensorData::SensorData
-                               (local_28,*(int *)(pSVar20 + 5),*(int *)(pSVar20 + 1),(float)pcVar9);
+                     new (local_28) SensorData(*(int *)((char *)pSVar20 + 5),*(int *)((char *)pSVar20 + 1),
+                                               *(float *)((char *)pSVar20 + 0x19));
           // [seh] local_8 = 0xffffffff;
-          iVar21 = *(int *)(g_gameData + 0xd0);
+          iVar21 = *(int *)((char *)g_gameData + 0xd0);
           ppAVar3 = *(AnimationFrames ***)(iVar21 + 0x218);
           if (*(AnimationFrames ***)(iVar21 + 0x21c) == ppAVar3) {
             ghidra::lib::vector___Emplace_reallocate
@@ -604,13 +602,13 @@ LAB_0041b989:
           }
         }
         else {
-          iVar21 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x214);
+          iVar21 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x214);
           uVar12 = 0;
-          uVar18 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x218) - iVar21 >> 2;
+          uVar18 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x218) - iVar21 >> 2;
           if (uVar18 != 0) {
             do {
               pSVar17 = *(SystemManager **)(iVar21 + uVar12 * 4);
-              if (*(int *)pSVar17 == *(int *)(pSVar20 + 1)) goto LAB_0041b97e;
+              if (*(int *)pSVar17 == *(int *)((char *)pSVar20 + 1)) goto LAB_0041b97e;
               uVar12 = uVar12 + 1;
             } while (uVar12 < uVar18);
           }
@@ -620,19 +618,19 @@ LAB_0041b97e:
           if (pSVar17 == (SystemManager *)0x0) goto LAB_0041b989;
         }
         bVar22 = OISConfiguration::multiDebug != false;
-        *(undefined8 *)(pSVar17 + 0x10) = *(undefined8 *)(pSVar20 + 9);
-        *(undefined8 *)(pSVar17 + 0x18) = *(undefined8 *)(pSVar20 + 0x11);
-        *(undefined4 *)(pSVar17 + 0x30) = *(undefined4 *)(pSVar20 + 0x1d);
-        *(undefined4 *)(pSVar17 + 0x34) = *(undefined4 *)(pSVar20 + 0x21);
-        *(undefined4 *)(pSVar17 + 0x38) = *(undefined4 *)(pSVar20 + 0x25);
-        *(undefined4 *)(pSVar17 + 0x3c) = *(undefined4 *)(pSVar20 + 0x29);
-        *(undefined4 *)(pSVar17 + 0x40) = *(undefined4 *)(pSVar20 + 0x2d);
-        *(undefined4 *)(pSVar17 + 0x118) = *(undefined4 *)(pSVar20 + 0x19);
-        *(undefined4 *)(pSVar17 + 0x114) = *(undefined4 *)(pSVar20 + 0x35);
-        *(undefined4 *)(pSVar17 + 0x104) = *(undefined4 *)(pSVar20 + 0x39);
-        *(undefined4 *)(pSVar17 + 0x108) = *(undefined4 *)(pSVar20 + 0x3d);
-        *(undefined4 *)(pSVar17 + 0x128) = *(undefined4 *)(pSVar20 + 0x31);
-        pSVar17[8] = (byte)0x1;
+        *(undefined8 *)((char *)pSVar17 + 0x10) = *(undefined8 *)((char *)pSVar20 + 9);
+        *(undefined8 *)((char *)pSVar17 + 0x18) = *(undefined8 *)((char *)pSVar20 + 0x11);
+        *(undefined4 *)((char *)pSVar17 + 0x30) = *(undefined4 *)((char *)pSVar20 + 0x1d);
+        *(undefined4 *)((char *)pSVar17 + 0x34) = *(undefined4 *)((char *)pSVar20 + 0x21);
+        *(undefined4 *)((char *)pSVar17 + 0x38) = *(undefined4 *)((char *)pSVar20 + 0x25);
+        *(undefined4 *)((char *)pSVar17 + 0x3c) = *(undefined4 *)((char *)pSVar20 + 0x29);
+        *(undefined4 *)((char *)pSVar17 + 0x40) = *(undefined4 *)((char *)pSVar20 + 0x2d);
+        *(undefined4 *)((char *)pSVar17 + 0x118) = *(undefined4 *)((char *)pSVar20 + 0x19);
+        *(undefined4 *)((char *)pSVar17 + 0x114) = *(undefined4 *)((char *)pSVar20 + 0x35);
+        *(undefined4 *)((char *)pSVar17 + 0x104) = *(undefined4 *)((char *)pSVar20 + 0x39);
+        *(undefined4 *)((char *)pSVar17 + 0x108) = *(undefined4 *)((char *)pSVar20 + 0x3d);
+        *(undefined4 *)((char *)pSVar17 + 0x128) = *(undefined4 *)((char *)pSVar20 + 0x31);
+        ((byte *)(pSVar17))[8] = 1;
         this_ = local_18;
         if ((bVar22) &&
            (debugPrint("NETWORK","Unpacked Basic: %d/ %s"), this_ = local_18,
@@ -646,16 +644,14 @@ LAB_0041b97e:
           debugPrint("NETWORK","Received: ID_SENSORDATA_UPDATEADVANCED");
         }
         ghidra::any_singleton();
-        NetworkData::unpackUpdateSensorDataAdvanced
-                  (this_07,*(Packet_UpdateSensorDataAdvanced **)(DAT_0065e554 + 0x30));
+        (this_07)->unpackUpdateSensorDataAdvanced(*(Packet_UpdateSensorDataAdvanced **)(DAT_0065e554 + 0x30));
         break;
       case 0x96:
         if (OISConfiguration::multiDebug != false) {
           debugPrint("NETWORK","Received: ID_SENSORDATA_WAVEFORM");
         }
         ghidra::any_singleton();
-        NetworkData::unpackUpdateSensorWaveform
-                  (this_08,*(Packet_UpdateSensorWaveform **)(DAT_0065e554 + 0x30));
+        (this_08)->unpackUpdateSensorWaveform(*(Packet_UpdateSensorWaveform **)(DAT_0065e554 + 0x30));
         break;
       case 0x97:
         if (OISConfiguration::multiDebug != false) {
@@ -663,17 +659,16 @@ LAB_0041b97e:
         }
         iVar21 = *(int *)(DAT_0065e554 + 0x30);
         ghidra::any_singleton();
-        local_1c = *(SystemManager **)(g_gameData + 0xd0);
+        local_1c = *(SystemManager **)((char *)g_gameData + 0xd0);
         if (*(int *)(iVar21 + 1) != -1) {
           uVar12 = 0;
-          puVar16 = *(undefined4 **)(local_1c + 0x214);
-          uVar18 = *(int *)(local_1c + 0x218) - (int)puVar16 >> 2;
+          puVar16 = *(undefined4 **)((char *)local_1c + 0x214);
+          uVar18 = *(int *)((char *)local_1c + 0x218) - (int)puVar16 >> 2;
           if (uVar18 != 0) {
             do {
               if (*(int *)*puVar16 == *(int *)(iVar21 + 1)) {
-                Ship::removeSensorData
-                          ((Ship *)local_1c,
-                           *(SensorData **)(*(int *)(local_1c + 0x214) + uVar12 * 4));
+                ((Ship *)local_1c)->removeSensorData(
+                           *(SensorData **)(*(int *)((char *)local_1c + 0x214) + uVar12 * 4));
                 this_ = local_18;
                 goto LAB_0041c333;
               }
@@ -691,7 +686,7 @@ LAB_0041b97e:
         }
         iVar21 = *(int *)(DAT_0065e554 + 0x30);
         ghidra::any_singleton();
-        local_20 = operator_new(0x34);
+        local_20 = (LogLine *)operator_new(0x34);
         // [seh] local_8 = 3;
         pcVar24 = (char *)(iVar21 + 0x19);
         pcVar14 = pcVar24;
@@ -703,8 +698,8 @@ LAB_0041b97e:
                   ((std::string *)&stack0xffffff7c,pcVar24,(int)pcVar14 - (iVar21 + 0x1a));
         local_1c = (SystemManager *)new ((void *)(local_20)) LogLine();
         // [seh] local_8 = 0xffffffff;
-        iVar21 = *(int *)(*(int *)(g_gameData + 0xd0) + 0x224);
-        if (0 < *(int *)(local_1c + 0x30)) {
+        iVar21 = *(int *)(*(int *)((char *)g_gameData + 0xd0) + 0x224);
+        if (0 < *(int *)((char *)local_1c + 0x30)) {
           ppAVar3 = *(AnimationFrames ***)(iVar21 + 8);
           if (*(AnimationFrames ***)(iVar21 + 0xc) == ppAVar3) {
             ghidra::lib::vector___Emplace_reallocate
@@ -715,15 +710,15 @@ LAB_0041b97e:
             *(int *)(iVar21 + 8) = *(int *)(iVar21 + 8) + 4;
           }
         }
-        if (*(int *)(local_1c + 0x30) == 4) {
+        if (*(int *)((char *)local_1c + 0x30) == 4) {
           this_00 = *(std::string **)(iVar21 + 0x50);
           if (*(std::string **)(iVar21 + 0x54) == this_00) {
             ghidra::lib::vector___Emplace_reallocate
                       ((ghidra::vector *)(iVar21 + 0x4c),(std::string *)this_00,
-                       (std::string *)(local_1c + 0x18));
+                       (std::string *)((char *)local_1c + 0x18));
           }
           else {
-            ghidra::str::ctor(this_00,(std::string *)(local_1c + 0x18));
+            ghidra::str::ctor(this_00,(std::string *)((char *)local_1c + 0x18));
             *(int *)(iVar21 + 0x50) = *(int *)(iVar21 + 0x50) + 0x18;
           }
         }
@@ -744,7 +739,7 @@ LAB_0041b97e:
         }
         pSVar10 = ShipData::currentlyBoardedShip;
         if (ShipData::currentlyBoardedShip == (Ship *)0x0) {
-          pSVar10 = *(Ship **)(g_gameData + 0xd0);
+          pSVar10 = *(Ship **)((char *)g_gameData + 0xd0);
         }
         iVar25 = *(int *)(iVar21 + 5);
         SVar23 = *(Sound *)(iVar21 + 1);
@@ -763,19 +758,23 @@ LAB_0041b97e:
           if (OISConfiguration::multiDebug != false) {
             debugPrint("NETWORK","Received SET_SHAKE presentation request - %f, %f");
           }
-          local_24 = &stack0xffffff80;
+          local_24 = (undefined1 *)&stack0xffffff80;
           ghidra::str::ctor
                     ((std::string *)&stack0xffffff80,
-                     (std::string *)(*(int *)(g_gameData + 0xd0) + 0x238));
+                     (std::string *)(*(int *)((char *)g_gameData + 0xd0) + 0x238));
           // [seh] local_8 = 4;
           if (ghidra::Singleton<void>::instance == (PresentationInterface *)0x0) {
-            local_2c = operator_new(0x418);
+            local_2c = (PresentationInterface *)operator_new(0x418);
             // [seh] local_8 = CONCAT31(local_8._1_3_,5);
             ghidra::Singleton<void>::instance =
                  (PresentationInterface *)new ((void *)(local_2c)) PresentationInterface();
           }
           // [seh] local_8 = 0xffffffff;
-          (ghidra::Singleton<void>::instance)->addShake();
+          // disasm 0x41bded: xmm2 = [esi+9], xmm1 = [esi+5] (esi == iVar21 packet payload) and the
+          // 24-byte string temp built at 0x41bd97 from g_gameData+0xd0+0x238; PDB addShake(string,float,float)
+          ((PresentationInterface *)ghidra::Singleton<void>::instance)->addShake(
+              *(std::string *)&stack0xffffff80,
+              *(float *)(iVar21 + 5), *(float *)(iVar21 + 9));
           this_ = local_18;
         }
         break;
@@ -792,10 +791,10 @@ LAB_0041b97e:
         }
         iVar21 = *(int *)(DAT_0065e554 + 0x30);
         ghidra::any_singleton();
-        local_1c = *(SystemManager **)(g_gameData + 0xd0);
-        if ((*(int *)(*(int *)(local_1c + 0x40) + 0x20) == 0) ||
+        local_1c = *(SystemManager **)((char *)g_gameData + 0xd0);
+        if ((*(int *)(*(int *)((char *)local_1c + 0x40) + 0x20) == 0) ||
            (pWVar4 = *(Weapon **)
-                      (*(int *)(*(int *)(local_1c + 0x40) + 0x20) + 0x3c + *(int *)(iVar21 + 1) * 4)
+                      (*(int *)(*(int *)((char *)local_1c + 0x40) + 0x20) + 0x3c + *(int *)(iVar21 + 1) * 4)
            , pWVar4 == (Weapon *)0x0)) {
           debugPrint("ERROR","trying to update a weapon which the client doesn\'t know about.");
           this_ = local_18;
@@ -825,14 +824,14 @@ LAB_0041beac:
             this_ = local_18;
           }
           else {
-            *(undefined4 *)(pWVar4 + 0x3d0) = *(undefined4 *)(iVar21 + 0x3f);
-            *(undefined4 *)(pWVar4 + 0x3b8) = *(undefined4 *)(iVar21 + 0x43);
-            pWVar4[0x3bc] = *(Weapon *)(iVar21 + 0x47);
-            *(undefined4 *)(pWVar4 + 0x3c0) = *(undefined4 *)(iVar21 + 0x48);
-            pWVar4[0x3c4] = *(Weapon *)(iVar21 + 0x4c);
-            pWVar4[0x3c5] = *(Weapon *)(iVar21 + 0x4d);
-            pWVar4[0x3fc] = *(Weapon *)(iVar21 + 0x4e);
-            *(undefined4 *)(pWVar4 + 0x418) = *(undefined4 *)(iVar21 + 0x53);
+            *(undefined4 *)((char *)pWVar4 + 0x3d0) = *(undefined4 *)(iVar21 + 0x3f);
+            *(undefined4 *)((char *)pWVar4 + 0x3b8) = *(undefined4 *)(iVar21 + 0x43);
+            pWVar4->spinUpComplete = *(undefined1 *)(iVar21 + 0x47);
+            *(undefined4 *)((char *)pWVar4 + 0x3c0) = *(undefined4 *)(iVar21 + 0x48);
+            pWVar4->field_0x3c4 = *(undefined1 *)(iVar21 + 0x4c);
+            pWVar4->field_0x3c5 = *(undefined1 *)(iVar21 + 0x4d);
+            pWVar4->field_0x3fc = *(undefined1 *)(iVar21 + 0x4e);
+            *(undefined4 *)((char *)pWVar4 + 0x418) = *(undefined4 *)(iVar21 + 0x53);
             local_1c = (SystemManager *)(iVar21 + 0x18);
             pcVar24 = (char *)(iVar21 + 0x17);
             do {
@@ -840,17 +839,17 @@ LAB_0041beac:
               pcVar24 = pcVar24 + 1;
             } while (cVar2 != '\0');
             ghidra::str::assign
-                      ((std::string *)(pWVar4 + 0x400),(char *)(iVar21 + 0x17),
+                      ((std::string *)((char *)pWVar4 + 0x400),(char *)(iVar21 + 0x17),
                        (int)pcVar24 - (int)local_1c);
-            *(undefined4 *)(pWVar4 + 0x41c) = *(undefined4 *)(iVar21 + 0x4f);
-            *(undefined4 *)(pWVar4 + 0x420) = *(undefined4 *)(iVar21 + 0x57);
+            *(undefined4 *)((char *)pWVar4 + 0x41c) = *(undefined4 *)(iVar21 + 0x4f);
+            *(undefined4 *)((char *)pWVar4 + 0x420) = *(undefined4 *)(iVar21 + 0x57);
             pcVar24 = (char *)(iVar21 + 0x35);
             do {
               cVar2 = *pcVar24;
               pcVar24 = pcVar24 + 1;
             } while (cVar2 != '\0');
             ghidra::str::assign
-                      ((std::string *)(pWVar4 + 0x3a0),(char *)(iVar21 + 0x35),
+                      ((std::string *)((char *)pWVar4 + 0x3a0),(char *)(iVar21 + 0x35),
                        (int)pcVar24 - (iVar21 + 0x36));
             this_ = local_18;
           }
@@ -890,35 +889,35 @@ LAB_0041beac:
         }
         iVar21 = *(int *)(DAT_0065e554 + 0x30);
         ghidra::any_singleton();
-        local_24 = &stack0xffffff80;
+        local_24 = (undefined1 *)&stack0xffffff80;
         uStack_98 = 0x41c071;
-        strUsingArgs(&stack0xffffff80);
+        strUsingArgs((char *)&stack0xffffff80);
         // [seh] local_8 = 6;
         pNVar13 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        addChatLogItem(pNVar13);
+        addChatLogItem(*(std::string *)(&stack0xffffff80));
         pcVar24 = (char *)(iVar21 + 1);
         do {
           cVar2 = *pcVar24;
           pcVar24 = pcVar24 + 1;
         } while (cVar2 != '\0');
         ghidra::str::assign
-                  ((std::string *)(g_gameData + 0x208),(char *)(iVar21 + 1),
+                  ((std::string *)((char *)g_gameData + 0x208),(char *)(iVar21 + 1),
                    (int)pcVar24 - (iVar21 + 2));
         pGVar7 = g_gameData;
         pcVar24 = (char *)(iVar21 + 0x21);
-        *(undefined4 *)(g_gameData + 0x238) = *(undefined4 *)(iVar21 + 0x15);
-        *(undefined4 *)(pGVar7 + 0x23c) = *(undefined4 *)(iVar21 + 0x19);
+        *(undefined4 *)((char *)g_gameData + 0x238) = *(undefined4 *)(iVar21 + 0x15);
+        *(undefined4 *)((char *)pGVar7 + 0x23c) = *(undefined4 *)(iVar21 + 0x19);
         local_1c = (SystemManager *)(iVar21 + 0x22);
         do {
           cVar2 = *pcVar24;
           pcVar24 = pcVar24 + 1;
         } while (cVar2 != '\0');
         ghidra::str::assign
-                  ((std::string *)(pGVar7 + 0x220),(char *)(iVar21 + 0x21),
+                  ((std::string *)((char *)pGVar7 + 0x220),(char *)(iVar21 + 0x21),
                    (int)pcVar24 - (int)local_1c);
         bVar22 = OISConfiguration::multiDebug != false;
-        *(undefined4 *)(g_gameData + 0x240) = *(undefined4 *)(iVar21 + 0x1d);
+        *(undefined4 *)((char *)g_gameData + 0x240) = *(undefined4 *)(iVar21 + 0x1d);
         if (bVar22) {
           debugPrint("NETWORK","Server info: \'`7%s`$\' `7%d`$/`7%d`$ users, difficulty %d");
         }
@@ -935,16 +934,14 @@ LAB_0041beac:
           debugPrint("NETWORK","Received: ID_SET_SERVER_INFO_ADVANCED");
         }
         ghidra::any_singleton();
-        NetworkData::unpackServerInfoAdvanced
-                  (this_14,*(Packet_ServerInfoAdvanced **)(DAT_0065e554 + 0x30));
+        (this_14)->unpackServerInfoAdvanced(*(Packet_ServerInfoAdvanced **)(DAT_0065e554 + 0x30));
         break;
       case 0xa3:
         if (OISConfiguration::multiDebug != false) {
           debugPrint("NETWORK","Received: ID_SEND_MESSAGE");
         }
         ghidra::any_singleton();
-        NetworkData::unpackReceiveMessageFromServer
-                  (this_15,*(Packet_SendMessage **)(DAT_0065e554 + 0x30));
+        (this_15)->unpackReceiveMessageFromServer(*(Packet_SendMessage **)(DAT_0065e554 + 0x30));
         break;
       case 0xa7:
         if (OISConfiguration::multiDebug != false) {
@@ -957,22 +954,22 @@ LAB_0041beac:
         }
         pfVar19 = (float *)(iVar21 + 1);
         iVar21 = 0x14;
-        *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1c8) =
-             *(undefined4 *)(*(int *)(g_gameData + 0xd0) + 0x1c4);
+        *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1c8) =
+             *(undefined4 *)(*(int *)((char *)g_gameData + 0xd0) + 0x1c4);
         do {
           fVar1 = *pfVar19;
           if (fVar1 != -9999.0) {
             local_50 = pfVar19[0x14];
             local_5c = 0;
             local_58 = 0;
-            iVar25 = *(int *)(g_gameData + 0xd0);
+            iVar25 = *(int *)((char *)g_gameData + 0xd0);
             pWVar5 = *(Waypoint **)(iVar25 + 0x1c8);
             local_4c = &DAT_bf800000;
             local_48 = 0;
             local_44 = 0;
             local_54 = fVar1;
             if (*(Waypoint **)(iVar25 + 0x1cc) == pWVar5) {
-              std::vector<>::_Emplace_reallocate<Waypoint>
+              ghidra::lib::vector___Emplace_reallocate
                         ((ghidra::vector *)(iVar25 + 0x1c4),pWVar5,(Waypoint *)&local_5c);
             }
             else {
@@ -982,7 +979,8 @@ LAB_0041beac:
               *(float *)(pWVar5 + 0xc) = local_50;
               *(undefined1 **)(pWVar5 + 0x10) = &DAT_bf800000;
               *(undefined4 *)(pWVar5 + 0x14) = 0;
-              pWVar5[0x18] = (Waypoint)0x0;
+              // disasm 0x41c2ba: mov byte ptr [eax+0x18], 0
+              *(undefined1 *)((char *)pWVar5 + 0x18) = 0;
               *(undefined4 *)(pWVar5 + 0x1c) = local_40;
               *(int *)(iVar25 + 0x1c8) = *(int *)(iVar25 + 0x1c8) + 0x20;
             }
@@ -996,19 +994,19 @@ LAB_0041beac:
         } while (iVar21 != 0);
       }
 LAB_0041c333:
-      (**(code **)(**(int **)((char *)this_ + 0x30) + 0x60))();
-      DAT_0065e554 = (NetworkData *)(**(code **)(**(int **)((char *)this_ + 0x30) + 0x5c))();
+      (**(code **)(*(*(int **)&this_->peer) + 0x60))();
+      DAT_0065e554 = (NetworkData *)(**(code **)(*(*(int **)&this_->peer) + 0x5c))();
     }
-    (**(code **)(**(int **)((char *)this_ + 0x30) + 0x60))();
+    (**(code **)(*(*(int **)&this_->peer) + 0x60))();
     if (local_11 != '\0') {
-      if (*(int **)((char *)this_ + 0x30) != (int *)0x0) {
-        (**(code **)(**(int **)((char *)this_ + 0x30) + 0x38))();
+      if ((*(int **)&this_->peer) != (int *)0x0) {
+        (**(code **)(*(*(int **)&this_->peer) + 0x38))();
         pGVar6 = g_gameLogic;
-        *(undefined4 *)((char *)this_ + 0x20) = 0;
-        *(undefined2 *)(pGVar6 + 0x71) = 0x100;
+        this_->state = 0;
+        *(undefined2 *)((char *)pGVar6 + 0x71) = 0x100;
         debugPrint("MULTI","Disconnected from server.");
       }
-      *(undefined4 *)(g_gameLogic + 0x144) = 0;
+      *(undefined4 *)((char *)g_gameLogic + 0x144) = 0;
     }
   }
   // [seh] ExceptionList = local_10;
@@ -1017,9 +1015,10 @@ LAB_0041c333:
 
 
 // Ghidra: void __thiscall NetworkClient::addChatLogItem(NetworkClient *this,void *param_2)
-void NetworkClient::addChatLogItem(void * param_2)
+void NetworkClient::addChatLogItem(std::string hg_pdb_p0)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   ghidra::vector *this_00;
   std::string *this_01;
   void *pvVar1;
@@ -1033,19 +1032,19 @@ void NetworkClient::addChatLogItem(void * param_2)
   // [seh] puStack_c = &DAT_005b2dc8;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  this_00 = (ghidra::vector *)((char *)this + 0x24);
+  this_00 = (ghidra::vector *)&this->chatLogBegin;
   // [seh] local_8 = 0;
-  this_01 = *(std::string **)((char *)this + 0x28);
+  this_01 = (*(std::string **)&this->chatLogEnd);
   local_14 = this;
-  if (*(std::string **)((char *)this + 0x2c) == this_01) {
+  if ((*(std::string **)&this->chatLogCap) == this_01) {
     ghidra::lib::vector___Emplace_reallocate
               (this_00,(std::string *)this_01,(std::string *)&param_2);
   }
   else {
     ghidra::str::ctor(this_01,(std::string *)&param_2);
-    *(int *)((char *)this + 0x28) = *(int *)((char *)this + 0x28) + 0x18;
+    (*(int *)&this->chatLogEnd) = (*(int *)&this->chatLogEnd) + 0x18;
   }
-  if (0x50 < (uint)((*(int *)((char *)this + 0x28) - *(int *)this_00) / 0x18)) {
+  if (0x50 < (uint)(((*(int *)&this->chatLogEnd) - *(int *)this_00) / 0x18)) {
     ghidra::lib::vector__erase(this_00,&local_14,*(undefined4 *)this_00);
   }
   if (0xf < in_stack_00000018) {

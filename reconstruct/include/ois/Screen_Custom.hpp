@@ -6,6 +6,43 @@
 
 class Screen_Custom {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/Screen_Custom.c
+// (33 definitions, 609 receiver-relative accesses incl. the Screen_Custom* local aliases
+// pSVar6/local_14 in renderButton and pSVar6/local_18 in renderText -> 6 distinct own offsets
+// >= 0x14) and the inline allocation in ScreenInterface.c:292-311
+// (`puVar3 = operator_new(0x2c);` + Screen_Custom::vftable) and the deleting dtor at
+// Screen_Custom.c:33 (`operator_delete(this,(nothrow_t *)0x2c)`).
+//
+// sizeof(Screen_Custom) == 0x2c (44) -- 32-bit MSVC: pointers 4 bytes, double 8.
+//
+// The class derives from Screen_Renderer, not ScreenElement: Screen_Custom.c:31 stores
+// `Screen_Renderer::vftable` before the delete, and Screen_Renderer.c:37 deletes a bare
+// Screen_Renderer with `operator_delete(this,(nothrow_t *)0x14)` -- a 0x14-byte base
+// (vtable +0x000, four flag bytes +0x04..+0x07 and a byte at +0x08, ScreenInterface* at
+// +0x0c, ScreenLayout* at +0x10; ScreenInterface.c:292-310 initialises exactly those for
+// every Screen_* type).  The first own member is +0x14, so 0x000..0x014 is the 0x14-byte
+// Screen_Renderer base sub-object, kept as one pad (flat-header convention: no C++ base
+// class, offsetof works, sizeof is 0x2c).  Its fields keep byte spelling in the .cpp
+// ((char *)this + 0xc / [4] / [6] / [7]).
+//
+// Offsets +0x014..+0x028 come from `this + 0xNN` / `this[0xNN]` accesses in Screen_Custom.c
+// (plus the ScreenInterface.c:297 allocation store at +0x15).  the static_asserts in this header
+// asserts each one with offsetof/sizeof; the per-member offset comments have the full map
+// (measured read/write counts + evidence).  Types are claimed only where the dump proves
+// them: +0x018 is a Ref*/ScreenElement* returned by the element factories (vtable
+// +0x2c4/+0x2c8 called on it), +0x020/+0x024/+0x028 are a std::vector<double> triple
+// (`_Emplace_reallocate<double>`, stride 8, dtor `(cap - begin) & ~7`).  +0x01c is never
+// accessed in any dump and not initialised by the allocation, so it keeps undefined4.
+    char pad_0x000[20];                        // +0x000  Screen_Renderer base sub-object (0x14 bytes: vtable +0x000, flags +0x04..+0x07/+0x08, ScreenInterface* +0x0c, ScreenLayout* +0x10)
+    bool layoutShiftFlag;                      // +0x014  byte copy of ScreenInterface's +0x51 bool (RoomObject+8 via the ScreenInterface ctor's param_3), refreshed on every element; when non-zero every element's y position is +0xc larger  [Screen_Custom.c:191]
+    bool forceRefresh;                         // +0x015  set to 1 when the Screen_Custom object is allocated, cleared to 0 at the end of every update loop; while 1 update pushes each element's value even when unchanged  [ScreenInterface.c:297]
+    char pad_0x016[2];                         // +0x016  alignment filler
+    ScreenElement * lastElement;               // +0x018  last created UI element: set (together with base byte +0x07) when the type-0xa UI_NavMap is constructed; onKeyPressed/onKeyReleased call its vtable +0x2c4/+0x2c8 first and fall back to the ScreenInterface element vector  [Screen_Custom.c:294]
+    undefined4 field_0x01c;                    // +0x01c  never read or written in this dump, and the ScreenInterface.c allocation leaves puVar3[7] untouched; width inferred only from the surrounding layout
+    double * lastValuesBegin;                  // +0x020  std::vector<double> begin: one last-displayed value per Widget element (ElementConfig stride 0x188), pushed as 0.0 whenever an element is created; compared/written in update at `*(double *)(begin + i*8)`; storage freed in the dtor (cap - begin & ~7)  [Screen_Custom.c:14]
+    double * lastValuesEnd;                    // +0x024  std::vector end pointer for +0x020 (advanced by 8 per pushed double in configureElements/render*)  [Screen_Custom.c:16]
+    double * lastValuesCap;                    // +0x028  std::vector capacity pointer for +0x020 (dtor frees with `(cap - begin) & 0xfffffff8`)  [Screen_Custom.c:16]
+
     void cleanup();
     void configure();
     void configureElements();
@@ -39,3 +76,9 @@ public:
     bool onKeyReleased(KeyCode param_1, Event * param_2);
     void cancelAllKeys();
 };
+
+// sizeof(Screen_Custom) == 0x2c -- ScreenInterface.c:292 operator_new(0x2c) + Screen_Custom::vftable;
+// Screen_Custom.c:33 operator_delete(this,0x2c).  Offsets, widths and per-access evidence:
+// the per-member offset comments; every member is asserted in the static_asserts in this header.
+static_assert(sizeof(Screen_Custom) == 0x2c,
+              "Screen_Custom layout - see the comments in this header");

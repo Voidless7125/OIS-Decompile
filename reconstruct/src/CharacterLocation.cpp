@@ -41,30 +41,30 @@ CharacterLocation::CharacterLocation(void * param_2)
   MetaGameAction *local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined1 local_8;
+  undefined1 local_8;  // restored: was [seh]
   undefined3 uStack_7;
   
   // [seh] puStack_c = &DAT_005b3fc5;
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar7 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *this = (byte)0x0;
-  this_00 = (std::string *)((char *)this + 0x18);
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0xf;
+  (*(undefined4 *)((char *)&this->name + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->name + 0x14)) = 0xf;
+  (*(char *)&this->name) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
+  this_00 = (std::string *)&this->subName;
+  (*(undefined4 *)((char *)&this->subName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->subName + 0x14)) = 0xf;
   *this_00 = (std::string)0x0;
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0;
-  *(undefined4 *)((char *)this + 0x38) = 0;
+  (*(undefined4 *)&this->requirementsBegin) = 0;
+  (*(undefined4 *)&this->requirementsEnd) = 0;
+  (*(undefined4 *)&this->requirementsCap) = 0;
   // [seh] local_8 = 3;
   uStack_7 = 0;
-  *(undefined4 *)((char *)this + 0x3c) = 0;
+  this->state = 0;
   local_1c = this;
   local_14 = (MetaGameAction *)this;
   ghidra::str::ctor(abStack_80,(std::string *)&param_2);
-  splitStringBy();
+  splitStringBy(*(std::string *)(abStack_80), ',');
   // [seh] local_8 = 4;
   uVar5 = local_8;
   // [seh] local_8 = 4;
@@ -75,7 +75,7 @@ CharacterLocation::CharacterLocation(void * param_2)
         pbVar8 = *(std::string **)local_2c;
       }
       ghidra::str::assign
-                ((std::string *)local_1c,(char *)pbVar8,*(uint *)(local_2c + 0x10));
+                ((std::string *)&this->name,(char *)pbVar8,*(uint *)(local_2c + 0x10));
     }
     pbVar8 = local_2c + 0x18;
     if (this_00 != pbVar8) {
@@ -86,7 +86,7 @@ CharacterLocation::CharacterLocation(void * param_2)
     }
     if (2 < (uint)((local_28 - (int)local_2c) / 0x18)) {
       ghidra::str::ctor(abStack_80,(std::string *)(local_2c + 0x30));
-      splitStringBy();
+      splitStringBy(*(std::string *)(abStack_80), ':');
       // [seh] local_8 = 5;
       local_20 = 0;
       iVar14 = local_34 - local_38 >> 0x1f;
@@ -96,9 +96,9 @@ CharacterLocation::CharacterLocation(void * param_2)
           ghidra::str::ctor
                     ((std::string *)local_50,(std::string *)(local_18 + local_38));
           pvVar11 = local_50[0];
-          ppuVar13 = &PTR_s_drunk_005e1e30;
+          ppuVar13 = (undefined **)&PTR_s_drunk_005e1e30;
           do {
-            pcVar2 = *ppuVar13;
+            pcVar2 = (char *)*ppuVar13;
             pcVar12 = pcVar2;
             do {
               cVar1 = *pcVar12;
@@ -140,7 +140,7 @@ LAB_0042ec12:
             pvVar11 = local_50[0];
             iVar14 = 0;
             do {
-              pcVar2 = (&PTR_s_normal_005e1e2c)[iVar14];
+              pcVar2 = ((char **)&PTR_s_normal_005e1e2c)[iVar14];
               local_14 = (MetaGameAction *)(pcVar2 + 1);
               pcVar12 = pcVar2;
               do {
@@ -159,7 +159,7 @@ LAB_0042ec12:
                   }
                   operator_delete(pvVar15,pnVar10);
                 }
-                *(int *)(local_1c + 0x3c) = iVar14;
+                local_1c->state = iVar14;
                 goto LAB_0042ed2e;
               }
               iVar14 = iVar14 + 1;
@@ -174,21 +174,21 @@ LAB_0042ec12:
               }
               operator_delete(pvVar15,pnVar10);
             }
-            *(undefined4 *)(local_1c + 0x3c) = 0;
+            local_1c->state = 0;
           }
           else {
-            pRVar9 = operator_new(0x40);
+            pRVar9 = (Requirement *)operator_new(0x40);
             // [seh] local_8 = 6;
             ghidra::str::ctor(abStack_80,(std::string *)(local_18 + local_38));
             local_14 = (MetaGameAction *)new ((void *)(pRVar9)) Requirement();
             // [seh] local_8 = 5;
-            ppMVar3 = *(MetaGameAction ***)(local_1c + 0x34);
-            if (*(MetaGameAction ***)(local_1c + 0x38) == ppMVar3) {
-              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)(local_1c + 0x30),ppMVar3,&local_14);
+            ppMVar3 = (*(MetaGameAction ***)&local_1c->requirementsEnd);
+            if ((*(MetaGameAction ***)&local_1c->requirementsCap) == ppMVar3) {
+              ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&local_1c->requirementsBegin,ppMVar3,&local_14);
             }
             else {
               *ppMVar3 = local_14;
-              *(int *)(local_1c + 0x34) = *(int *)(local_1c + 0x34) + 4;
+              (*(int *)&local_1c->requirementsEnd) = (*(int *)&local_1c->requirementsEnd) + 4;
             }
           }
 LAB_0042ed2e:
@@ -222,3 +222,5 @@ LAB_0042edc3:
   // [seh] ExceptionList = local_10;
   return (std::string *)local_1c;
 }
+
+

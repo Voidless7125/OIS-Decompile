@@ -8,4 +8,31 @@ class SaveMetaData {
 public:
     SaveMetaData();
     ~SaveMetaData();
+
+    // Member layout recovered from Decompile C/ois.exe/game/SaveMetaData.c
+    // (ctor :6-46, dtor :51-214) and the allocations in Singleton.c:583 / SaveHandler.c:311
+    // (`operator_new(0x108)` before SaveMetaData::SaveMetaData).  sizeof == 0x108, no base.
+    // Ten std::strings (MSVC 0x18: buffer, size +0x10, cap +0x14) + one int at +0x48 +
+    // scalar tail.  Metadata ids in SaveHandler.c:388-455 map to the fields noted below.
+    // Scan table: the per-member offset comments.
+    std::string field_0x00;                    // +0x000  std::string; ctor SSO-empty (size +0x10, cap +0x14); first readLengthString copied here by unpackMetaData  [SaveMetaData.c:10-12; SaveHandler.c:314-327]
+    std::string field_0x18;                    // +0x018  std::string; ctor SSO-empty (size +0x28, cap +0x2c)  [SaveMetaData.c:13-15; dtor SaveMetaData.c:185-203]
+    std::string field_0x30;                    // +0x030  std::string; ctor SSO-empty (size +0x40, cap +0x44); metadata id 0x3e9 target  [SaveMetaData.c:16-18; SaveHandler.c:388-391]
+    int field_0x48;                            // +0x048  int, ctor 0; metadata id 0x3ea target  [SaveMetaData.c:19; SaveHandler.c:398-399]
+    std::string field_0x4c;                    // +0x04c  std::string; ctor SSO-empty (size +0x5c, cap +0x60); metadata id 0x3eb target  [SaveMetaData.c:20-23; SaveHandler.c:401-402]
+    std::string field_0x64;                    // +0x064  std::string; ctor SSO-empty (size +0x74, cap +0x78); metadata id 0x3ec target  [SaveMetaData.c:24-26; SaveHandler.c:404-405]
+    std::string field_0x7c;                    // +0x07c  std::string; ctor SSO-empty (size +0x8c, cap +0x90); metadata id 0x3ee target  [SaveMetaData.c:27-29; SaveHandler.c:422-423]
+    std::string field_0x94;                    // +0x094  std::string; ctor SSO-empty (size +0xa4, cap +0xa8); metadata id 0x3ef target  [SaveMetaData.c:30-32; SaveHandler.c:425-426]
+    std::string field_0xac;                    // +0x0ac  std::string; ctor SSO-empty (size +0xbc, cap +0xc0)  [SaveMetaData.c:33-35; dtor SaveMetaData.c:108-126]
+    std::string field_0xc4;                    // +0x0c4  std::string; ctor SSO-empty (size +0xd4, cap +0xd8); metadata id 0x3f1 target  [SaveMetaData.c:36-38; SaveHandler.c:431-432]
+    std::string field_0xdc;                    // +0x0dc  std::string; ctor SSO-empty (size +0xec, cap +0xf0); metadata id 0x3f2 target  [SaveMetaData.c:39-41; SaveHandler.c:434-435]
+    int field_0xf4;                            // +0x0f4  int, ctor 2; metadata id 0x3f5 target  [SaveMetaData.c:42; SaveHandler.c:451-452]
+    int field_0xf8;                            // +0x0f8  int, ctor 2; metadata id 0x3f6 target  [SaveMetaData.c:43; SaveHandler.c:454-455]
+    char field_0xfc;                           // +0x0fc  byte flag, ctor 0; metadata id 0x3f4 writes (value == 1)  [SaveMetaData.c:44; SaveHandler.c:448-449]
+    char pad_0x0fd[3];                         // +0x0fd  alignment filler before the int at +0x100  [SaveMetaData.c:45]
+    int field_0x100;                           // +0x100  int, ctor -1; metadata id 0x3f3 target (save version; ShipTextData checks < 10)  [SaveMetaData.c:45; SaveHandler.c:445-446; ShipTextData.c:11254]
+    int field_0x104;                           // +0x104  int, ctor 0; metadata id 0x3f0 target  [SaveMetaData.c:46; SaveHandler.c:428-429]
 };
+
+static_assert(sizeof(SaveMetaData) == 0x108,
+              "SaveMetaData layout - see the comments in this header");

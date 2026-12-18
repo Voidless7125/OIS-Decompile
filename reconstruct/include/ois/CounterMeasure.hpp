@@ -7,4 +7,23 @@
 class CounterMeasure {
 public:
     bool runLogic(float param_1);
+
+// Member layout recovered from Decompile C/ois.exe/game/CounterMeasure.c
+// (runLogic :6-23) and GameLogic::addCountermeasure (GameLogic.c:7536-7547).
+//
+// sizeof(CounterMeasure) == 0xf8 -- GameLogic.c:7536 `operator_new(0xf8)`.
+// Base: SyntheticObject 0xf0-byte sub-object at +0x000 (flat pad).  Evidence:
+// GameLogic.c:7539 SyntheticObject::SyntheticObject(this_00,3), :7542 overwrites
+// vftable with CounterMeasure::vftable; SyntheticObject.hpp layout is 0xf0 bytes.
+// Own fields: undefined4 +0xf0 (param_5), float timer +0xf4 (ctor 90.0f = 0x42b40000).
+// runLogic accesses the inherited GameObject name string at +0x08 (cap +0x1c) and
+// its own timer at +0xf4; inherited offsets stay raw in CounterMeasure.cpp.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    char pad_0x000[240];                       // +0x000  SyntheticObject base sub-object (0xf0 bytes: vtable +0x00, embedded GameObject +0x08, syntheticId +0x44, type +0x60, strings, CargoHold* +0xe8); SyntheticObject::SyntheticObject(this,3) at GameLogic.c:7539, vftable overwritten at :7542
+    undefined4 field_0x0f0;                    // +0x0f0  dword stored from addCountermeasure param_5; never read in dump  [GameLogic.c:7543]
+    float timer;                               // +0x0f4  countdown timer seconds: ctor sets 90.0f (0x42b40000); runLogic subtracts dt and returns true when <= 0  [GameLogic.c:7544; CounterMeasure.c:12-14]
 };
+
+static_assert(sizeof(CounterMeasure) == 0xf8,
+              "CounterMeasure layout - see the comments in this header");

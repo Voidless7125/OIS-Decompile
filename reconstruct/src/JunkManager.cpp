@@ -41,9 +41,9 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
   local_24 = (AnimationFrames **)0x0;
   // [seh] local_8 = 0;
   uVar6 = 0;
-  iVar8 = *(int *)this;
+  iVar8 = (*(int *)&this->junkDefinitions);
   local_18 = this;
-  if (*(int *)((char *)this + 4) - iVar8 >> 2 != 0) {
+  if ((*(int *)((char *)&this->junkDefinitions + 0x4)) - iVar8 >> 2 != 0) {
     do {
       iVar4 = *(int *)(iVar8 + uVar6 * 4);
       if (*(float *)(iVar4 + 0x40) <= 0.0) {
@@ -51,12 +51,11 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
         local_11 = '\x01';
         if (*(int *)(iVar4 + 0x14) - *(int *)(iVar4 + 0x10) >> 2 != 0) {
           do {
-            bVar3 = Requirement::checkReq
-                              (*(Requirement **)
-                                (*(int *)(*(int *)(iVar8 + uVar6 * 4) + 0x10) + uVar10 * 4),
-                               *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                               *(BankAccount **)(g_gameData + 0x124));
-            iVar8 = *(int *)local_18;
+            bVar3 = (*(Requirement **)
+                                (*(int *)(*(int *)(iVar8 + uVar6 * 4) + 0x10) + uVar10 * 4))->checkReq(
+                               *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                               *(BankAccount **)((char *)g_gameData + 0x124));
+            iVar8 = (*(int *)&local_18->junkDefinitions);
             if (!bVar3) {
               local_11 = '\0';
               break;
@@ -73,13 +72,13 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
               ghidra::lib::vector___Emplace_reallocate
                         ((ghidra::vector *)&local_2c,ppAVar7,(AnimationFrames **)(iVar8 + uVar6 * 4));
               local_1c = local_24;
-              iVar8 = *(int *)local_18;
+              iVar8 = (*(int *)&local_18->junkDefinitions);
               ppAVar7 = local_28;
             }
             else {
               *ppAVar7 = pAVar2;
               local_28 = ppAVar7 + 1;
-              iVar8 = *(int *)local_18;
+              iVar8 = (*(int *)&local_18->junkDefinitions);
               ppAVar7 = local_28;
             }
           }
@@ -102,7 +101,7 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
                   }
                 }
                 local_20 = (void *)((int)local_20 + 1);
-                iVar8 = *(int *)local_18;
+                iVar8 = (*(int *)&local_18->junkDefinitions);
                 iVar4 = *(int *)(iVar8 + uVar6 * 4);
               } while (local_20 < (void *)(*(int *)(iVar4 + 0x20) - *(int *)(iVar4 + 0x1c) >> 2));
             }
@@ -110,7 +109,7 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
         }
       }
       uVar6 = uVar6 + 1;
-    } while (uVar6 < (uint)(*(int *)(local_18 + 4) - iVar8 >> 2));
+    } while (uVar6 < (uint)((*(int *)((char *)&local_18->junkDefinitions + 0x4)) - iVar8 >> 2));
     local_20 = local_2c;
   }
   ppAVar1 = local_1c;
@@ -140,9 +139,12 @@ Junk * JunkManager::getRandomJunkForSector(Sector * param_1)
 
 
 // Ghidra: void __thiscall JunkManager::generateJunkForSector (JunkManager *this,Sector *param_1,undefined4 param_3,undefined4 param_4)
-void JunkManager::generateJunkForSector(Sector * param_1, undefined4 param_3, undefined4 param_4)
+void JunkManager::generateJunkForSector(Sector * hg_pdb_p0, Vec2 hg_pdb_p1)
 
 {
+  Sector * param_1 = hg_pdb_p0;
+  undefined4 & param_3 = *(undefined4 *)&hg_pdb_p1.x;
+  undefined4 & param_4 = *(undefined4 *)&hg_pdb_p1.y;
   char stack0xffffff58[1] = {0};  // [pseudo] address of an unnamed stack slot
   AnimationFrames **ppAVar1;
   CargoHold *this_00;
@@ -193,7 +195,7 @@ void JunkManager::generateJunkForSector(Sector * param_1, undefined4 param_3, un
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  if (*(int *)(param_1 + 0xdc) - *(int *)(param_1 + 0xd8) >> 2 != 0) {
+  if (*(int *)((char *)param_1 + 0xdc) - *(int *)((char *)param_1 + 0xd8) >> 2 != 0) {
     piVar16 = (int *)0x0;
     iVar5 = 0;
     local_3c = this;
@@ -203,18 +205,17 @@ LAB_004a917b:
         if (piVar16 == (int *)0x0) goto LAB_004a9236;
         goto LAB_004a9215;
       }
-      iVar14 = *(int *)(param_1 + 0xdc);
-      iVar17 = *(int *)(param_1 + 0xd8);
+      iVar14 = *(int *)((char *)param_1 + 0xdc);
+      iVar17 = *(int *)((char *)param_1 + 0xd8);
       iVar4 = rand();
       uVar12 = 0;
-      piVar16 = *(int **)(*(int *)(param_1 + 0xd8) + (iVar4 % (iVar14 - iVar17 >> 2)) * 4);
+      piVar16 = *(int **)(*(int *)((char *)param_1 + 0xd8) + (iVar4 % (iVar14 - iVar17 >> 2)) * 4);
       iVar14 = piVar16[4];
       if (piVar16[5] - iVar14 >> 2 != 0) {
         do {
-          bVar3 = Requirement::checkReq
-                            (*(Requirement **)(iVar14 + uVar12 * 4),
-                             *(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                             *(BankAccount **)(g_gameData + 0x124));
+          bVar3 = (*(Requirement **)(iVar14 + uVar12 * 4))->checkReq(
+                             *(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                             *(BankAccount **)((char *)g_gameData + 0x124));
           if (!bVar3) {
             piVar16 = (int *)0x0;
             iVar5 = iVar5 + 1;
@@ -261,13 +262,13 @@ LAB_004a9215:
               return;
             }
             local_5c = local_5c + 1;
-            local_18 = getRandomJunkForSector(local_3c,param_1);
+            local_18 = (local_3c)->getRandomJunkForSector(param_1);
             if (local_18 != (Junk *)0x0) {
               iVar5 = *(int *)(local_18 + 0x28);
               local_70 = param_3;
               local_6c = param_4;
               // [seh] local_8._0_1_ = 1;
-              if (*(int *)(param_1 + 0xc4) - *(int *)(param_1 + 0xc0) >> 2 == 0) {
+              if (*(int *)((char *)param_1 + 0xc4) - *(int *)((char *)param_1 + 0xc0) >> 2 == 0) {
                 debugPrint("WORLD","NOTE: No junk spawners for sector \'%s\'");
               }
               else {
@@ -277,27 +278,32 @@ LAB_004a9215:
                     pVVar13 = (Vec2 *)0x0;
                     iVar17 = iVar14 + 1;
                     if (99 < iVar14) goto LAB_004a93ad;
-                    iVar14 = *(int *)(param_1 + 0xc4);
-                    iVar4 = *(int *)(param_1 + 0xc0);
+                    iVar14 = *(int *)((char *)param_1 + 0xc4);
+                    iVar4 = *(int *)((char *)param_1 + 0xc0);
                     iVar6 = rand();
-                    pVVar13 = *(Vec2 **)(*(int *)(param_1 + 0xc0) +
+                    pVVar13 = *(Vec2 **)(*(int *)((char *)param_1 + 0xc0) +
                                         (iVar6 % (iVar14 - iVar4 >> 2)) * 4);
                     iVar14 = iVar17;
                   } while (*(int *)(pVVar13 + 0xc) < iVar5);
-                  local_40 = (AnimationFrames *)
-                             cocos2d::Vec2::getDistanceSq((Vec2 *)&local_70,pVVar13);
-                  local_2c = (SyntheticObject *)(0x5f3759df - ((uint)local_40 >> 1));
-                } while ((1.5 - (float)local_40 * 0.5 * (float)local_2c * (float)local_2c) *
-                         (float)local_2c * (float)local_40 < 100.0);
+                  // Quake rsqrt magic-number idiom on float bits (Ghidra typed the
+                  // slots as AnimationFrames* / SyntheticObject* because the stack slots
+                  // are reused for pointers elsewhere).
+                  {
+                    float fDistSq = ((Vec2 *)&local_70)->getDistanceSq(*pVVar13);
+                    uint uBits = 0x5f3759df - (*(uint *)&fDistSq >> 1);
+                    float fInv = *(float *)&uBits;
+                    if ((1.5 - fDistSq * 0.5 * fInv * fInv) * fInv * fDistSq >= 100.0) break;
+                  }
+                } while (true);
 LAB_004a93ad:
                 // [seh] local_8 = (uint)local_8._1_3_ << 8;
                 if (pVVar13 == (Vec2 *)0x0) goto LAB_004a977e;
-                randomPositionWithinRadius();
+                randomPositionWithinRadius(Vec2(), 0.0f);
                 // [seh] local_8 = CONCAT31(local_8._1_3_,2);
                 debugPrint("WORLD","Spawning junk at location %f, %f...");
                 local_2c = (param_1)->addSyntheticObject((uint)(*(int *)local_18 == 0));
-                *(undefined1 **)(local_2c + 100) = &DAT_42f00000;
-                ((GameObject *)(local_2c + 8))->setLocation();
+                *(undefined1 **)((char *)local_2c + 100) = &DAT_42f00000;
+                ((GameObject *)((char *)local_2c + 8))->setLocation(Vec2());
                 local_20 = 0;
                 iVar5 = *(int *)(local_18 + 0x34);
                 if ((iVar5 == 0) && (*(int *)(local_18 + 0x3c) == 0)) {
@@ -371,11 +377,11 @@ LAB_004a93ad:
                     iVar14 = (int)pAVar10 - (int)local_28;
                     iVar5 = rand();
                     pbVar11 = *(std::string **)(pAVar7 + (iVar5 % (iVar14 >> 2)) * 4);
-                    this_00 = *(CargoHold **)(local_2c + 0xe8);
+                    this_00 = *(CargoHold **)((char *)local_2c + 0xe8);
                     local_44 = *(int *)(pbVar11 + 0x2c);
                     local_38 = pbVar11;
                     if ((local_20 < 0) ||
-                       (((0 < *(int *)(this_00 + 8) && (*(int *)(this_00 + 8) <= local_20)) ||
+                       (((0 < *(int *)((char *)this_00 + 8) && (*(int *)((char *)this_00 + 8) <= local_20)) ||
                         (*(int *)(local_1c + (int)this_00) == 0)))) {
                       (this_00)->addPod(local_20);
                     }
@@ -383,8 +389,8 @@ LAB_004a93ad:
                       *(undefined1 *)(*(int *)(local_1c + (int)this_00) + local_44) = 1;
                     }
                     ghidra::str::ctor((std::string *)&stack0xffffff58,pbVar11);
-                    local_50 = GameData::getGoodWithShortName();
-                    *(undefined4 *)(*(int *)(local_1c + *(int *)(local_2c + 0xe8)) + 4) =
+                    local_50 = GameData::getGoodWithShortName(*(std::string *)(&stack0xffffff58));
+                    *(undefined4 *)(*(int *)(local_1c + *(int *)((char *)local_2c + 0xe8)) + 4) =
                          *(undefined4 *)local_50;
                     iVar5 = *(int *)(pbVar11 + 0x18);
                     if ((iVar5 == 0) && (*(int *)(pbVar11 + 0x20) == 0)) {
@@ -414,7 +420,7 @@ LAB_004a93ad:
                       iVar17 = local_4c + iVar17;
                     }
                     pAVar7 = local_1c;
-                    *(int *)(*(int *)(local_1c + *(int *)(local_2c + 0xe8)) + 8) = iVar17;
+                    *(int *)(*(int *)(local_1c + *(int *)((char *)local_2c + 0xe8)) + 8) = iVar17;
                     debugPrint("WORLD"," - added %dx %s");
                     local_1c = pAVar7 + 4;
                     local_20 = local_20 + 1;
@@ -456,17 +462,17 @@ LAB_004a93ad:
                 if (0.0 < *(float *)(local_18 + 0x30)) {
                   *(float *)(local_18 + 0x40) = *(float *)(local_18 + 0x30);
                 }
-                local_54 = operator_new(8);
+                local_54 = (AnimationFrames *)operator_new(8);
                 *(SyntheticObject **)local_54 = local_2c;
                 *(Sector **)(local_54 + 4) = param_1;
-                ppAVar1 = *(AnimationFrames ***)(local_3c + 0x10);
-                if (*(AnimationFrames ***)(local_3c + 0x14) == ppAVar1) {
+                ppAVar1 = (*(AnimationFrames ***)((char *)&local_3c->spawnedJunk + 0x4));
+                if ((*(AnimationFrames ***)((char *)&local_3c->spawnedJunk + 0x8)) == ppAVar1) {
                   ghidra::lib::vector___Emplace_reallocate
-                            ((ghidra::vector *)(local_3c + 0xc),ppAVar1,&local_54);
+                            ((ghidra::vector *)&local_3c->spawnedJunk,ppAVar1,&local_54);
                 }
                 else {
                   *ppAVar1 = local_54;
-                  *(int *)(local_3c + 0x10) = *(int *)(local_3c + 0x10) + 4;
+                  (*(int *)((char *)&local_3c->spawnedJunk + 0x4)) = (*(int *)((char *)&local_3c->spawnedJunk + 0x4)) + 4;
                 }
                 local_30 = local_30 + 1;
                 // [seh] local_8._0_1_ = 2;

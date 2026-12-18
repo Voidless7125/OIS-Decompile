@@ -8,4 +8,18 @@ class HackEngine {
 public:
     void failHack(Ship * param_1);
     void performHack(Ship * param_1, CommsData * param_2, BankAccount * param_3);
+
+    // Stateless singleton, recovered from Decompile C/ois.exe/game/HackEngine.c.
+    // The dump has 2 definitions (failHack, performHack), both __thiscall with a HackEngine* but
+    // 0 receiver-relative accesses (scan_generic: "functions: 2, accesses: 0, distinct offsets: 0");
+    // every field read is through param_1 (Ship*).  No ctor, dtor, vftable store or embedded
+    // HackEngine member in the dumps.
+    //
+    // sizeof(HackEngine) == 1 -- ShipModule.c:1325-1326 and :1339-1340 create the singleton with
+    // `Singleton<HackEngine>::instance = operator_new(1);`.
+    //
+    // Scan table: the per-member offset comments.
 };
+
+static_assert(sizeof(HackEngine) == 1,
+              "HackEngine is stateless - see the comments in this header");

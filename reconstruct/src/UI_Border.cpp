@@ -31,11 +31,11 @@ void UI_Border::render()
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))(local_14);
   pbVar2 = (std::string *)
-           strUsingArgs((char *)local_2c,"%c_Border.png",(int)(char)g_gameData[0xd4]);
+           strUsingArgs((char *)local_2c,"%c_Border.png",(int)(char)*(char *)((char *)g_gameData + 0xd4));
   // [seh] local_8 = 0;
-  pSVar3 = cocos2d::ui::Scale9Sprite::create(pbVar2);
+  pSVar3 = cocos2d::ui::Scale9Sprite::create(*pbVar2);
   // [seh] local_8 = 0xffffffff;
-  *(Scale9Sprite **)((char *)this + 0x428) = pSVar3;
+  this->borderSprite = pSVar3;
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     pvVar5 = local_2c[0];
@@ -52,16 +52,16 @@ void UI_Border::render()
   local_34 = 0;
   local_30 = 0;
   // [seh] local_8 = 1;
-  (**(code **)(**(int **)((char *)this + 0x428) + 0xa0))(&local_34);
+  (**(code **)(*(*(int **)&this->borderSprite) + 0xa0))(&local_34);
   // [seh] local_8 = 0xffffffff;
-  iVar1 = **(int **)((char *)this + 0x428);
-  uVar4 = cocos2d::Size::Size((Size *)&local_34,(float)*(int *)((char *)this + 0x2a0),
-                              (float)*(int *)((char *)this + 0x2a4));
+  iVar1 = *(*(int **)&this->borderSprite);
+  uVar4 = (undefined4)(new ((Size *)&local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),
+                              (float)*(int *)((char *)this + 0x2a4)));
   (**(code **)(iVar1 + 0xac))(uVar4);
-  (**(code **)(*(int *)this + 0x10c))(*(undefined4 *)((char *)this + 0x428));
+  (**(code **)(*(int *)this + 0x10c))((*(undefined4 *)&this->borderSprite));
   **(undefined1 **)((char *)this + 0x288) = 1;
   iVar1 = *(int *)this;
-  uVar4 = (**(code **)(**(int **)((char *)this + 0x428) + 0xb0))();
+  uVar4 = (**(code **)(*(*(int **)&this->borderSprite) + 0xb0))();
   (**(code **)(iVar1 + 0xac))(uVar4);
   // [seh] ExceptionList = local_10;
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);

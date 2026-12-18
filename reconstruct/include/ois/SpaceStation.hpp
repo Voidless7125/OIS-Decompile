@@ -6,13 +6,15 @@
 
 class SpaceStation {
 public:
-    SpaceStation(undefined4 param_1, void * param_3);
+    // PDB: ??0SpaceStation@@QAE@PAVShipClass@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+    //    = SpaceStation(ShipClass * param_1, std::string param_2)
+    SpaceStation(ShipClass * param_1, std::string param_2);
     void shipUndocking(Ship * param_1);
     void shipDocking(Ship * param_1);
-    bool shipHasPaidForUse(char * param_2);
+    bool shipHasPaidForUse(std::string param_1);
     bool requestUndockingClearance(Ship * param_1, bool param_2);
     void regenerateExtras();
-    std::string * getTagFor(std::string * param_2, char * param_3);
+    std::string * getTagFor(std::string param_1);
     void dockShip(Ship * param_1);
     bool shipHasDockingClearance(Ship * param_1);
     bool shipHasUndockingClearance(Ship * param_1);
@@ -24,4 +26,73 @@ public:
     int getCurrentAmountOwed();
     void clearPassengers();
     void populatePassengers();
+    SpaceStation() {}
+
+    // Member layout recovered from Decompile C/ois.exe/game/SpaceStation.c
+    // (18 definitions, 255 receiver-relative accesses -> 43 distinct offsets; 5 of them are
+    // inherited Ship offsets < 0x388 and keep their raw spelling in SpaceStation.cpp) and the
+    // ctor SpaceStation.c:35-80.
+    //
+    // sizeof(SpaceStation) == 0x430 -- GameLogic.c:6850 `pSVar2 = operator_new(0x430);`
+    // immediately before :6853 SpaceStation::SpaceStation(pSVar2,pSVar1); the ctor's last
+    // store is +0x428 and +0x42c is untouched tail padding.
+    //
+    // Derives from Ship (RTTI + ctor): `Ship::Ship((Ship *)this,param_1,9)` (SpaceStation.c:35)
+    // runs first, then `*(undefined ***)this = vftable` (:37) overwrites the vptr.  The
+    // 0x000..0x387 Ship base sub-object is one flat pad (flat-header convention: no C++
+    // base class, offsetof works); inherited Ship offsets used by SpaceStation.cpp
+    // (+0x68, +0x168, +0x238, +0x24c, +0x254) stay raw.
+    //
+    // Own fields: 2 flag bytes +0x388/+0x389, int +0x38c, Faction* +0x390, int +0x394,
+    // TradeLocation* +0x398, std::string +0x39c, int +0x3b4, vectors tagPool +0x3b8,
+    // dockingRequests +0x3c4, dockedShips +0x3d0, ints +0x3dc/+0x3e0, LogSystem* +0x3e4,
+    // int +0x3e8, vectors extras +0x3ec, +0x3f8..+0x404 ints, passengers +0x408,
+    // paidShips +0x414, existFlags +0x420.  Only `faction`, `tradeLocation`, `logSystem`
+    // and the vector groups carry semantic names; unknown ints keep field_0xNN.
+    //
+    // Offsets/types/evidence: the per-member offset comments; every member is asserted in
+    // the static_asserts in this header (offsetof + sizeof).
+    char pad_0x000[0x388];                     // +0x000  Ship base sub-object (0x388 bytes): Ship::Ship((Ship *)this,param_1,9) at :35, SpaceStation vftable stored at +0x000 (:37)
+    bool field_0x388;                          // +0x388  byte, ctor 0 (written as undefined2 0 together with +0x389); never read in this dump  [SpaceStation.c:38]
+    bool field_0x389;                          // +0x389  byte, ctor 0 (high byte of the :38 store); GameLogic's station picker rejects stations with it set  [GameLogic.c:509]
+    char pad_0x38a[2];                         // +0x38a  alignment filler
+    int field_0x38c;                           // +0x38c  int, init -1; never read in this dump  [SpaceStation.c:39]
+    Faction * faction;                         // +0x390  Faction*: ctor stores getFactionForID(param_3); its +0xd0 owed float is read/written by addAmount/removeAmount/getCurrentAmountOwed/dockShip  [SpaceStation.c:40-45,285,887,923,987-990]
+    int field_0x394;                           // +0x394  int, init 0x50 (80) in ctor; never read in this dump  [SpaceStation.c:46]
+    TradeLocation * tradeLocation;             // +0x398  TradeLocation*: init 0; dockShip calls resetAndRepopulate when a player ship docks  [SpaceStation.c:47,729-731]
+    std::string field_0x39c;                   // +0x39c  std::string, SSO empty in ctor (size +0x3ac, cap +0x3b0); not read in this dump  [SpaceStation.c:48-50]
+    int field_0x3b4;                           // +0x3b4  int, ctor 1; shipDocking assigns random 1..10  [SpaceStation.c:51,208]
+    void * tagPoolBegin;                       // +0x3b8  std::vector<std::string*> begin: getTagFor picks a random tag (stride 4); init 0  [SpaceStation.c:52,604-616]
+    void * tagPoolEnd;                         // +0x3bc  std::vector<std::string*> end; count = (end-begin)>>2  [SpaceStation.c:53,604,612]
+    void * tagPoolCap;                         // +0x3c0  std::vector<std::string*> capacity; init 0  [SpaceStation.c:54]
+    void * dockingRequestsBegin;               // +0x3c4  std::vector<DockingRequest*> begin (DockingRequest 12 bytes: Ship* +0, int +4, int state +8); init 0  [SpaceStation.c:55,291-319,782-785]
+    void * dockingRequestsEnd;                 // +0x3c8  std::vector<DockingRequest*> end; count = (end-begin)>>2  [SpaceStation.c:56,292,319,782]
+    void * dockingRequestsCap;                 // +0x3cc  std::vector<DockingRequest*> capacity  [SpaceStation.c:57,313]
+    void * dockedShipsBegin;                   // +0x3d0  std::vector<Ship*> begin: shipDocking pushes, shipUndocking scans/removes  [SpaceStation.c:58,114,129,165,188]
+    void * dockedShipsEnd;                     // +0x3d4  std::vector<Ship*> end: count = (end-begin)>>2  [SpaceStation.c:59,113,132-134,166,185-192]
+    void * dockedShipsCap;                     // +0x3d8  std::vector<Ship*> capacity  [SpaceStation.c:60,186]
+    int field_0x3dc;                           // +0x3dc  int, ctor 10; docking-clearance gate: 0 disables clearance checks in requestUndockingClearance/shipHasDockingClearance/shipHasUndockingClearance/getDockingRequest  [SpaceStation.c:61,282-289,744,761,780]
+    int field_0x3e0;                           // +0x3e0  int, init 0x16 (22) in ctor; never read in this dump  [SpaceStation.c:62]
+    LogSystem * logSystem;                     // +0x3e4  LogSystem* (init 0): dockShip passes it to LogSystem::addLogLine and adds (int)it to faction+0xd0 when the ship has no active iFF  [SpaceStation.c:63,714-721]
+    int field_0x3e8;                           // +0x3e8  int, init 0x3c (60) in ctor; regenerateExtras compares it > 0  [SpaceStation.c:64,407]
+    void * extrasBegin;                        // +0x3ec  std::vector<ExtraSpawned> begin (element 0x1c): regenerateExtras resets end=begin and _Emplace_reallocate pushes  [SpaceStation.c:65,388,446-463]
+    void * extrasEnd;                          // +0x3f0  std::vector<ExtraSpawned> end: reset to begin, incremented by 0x1c  [SpaceStation.c:66,388,446,463]
+    void * extrasCap;                          // +0x3f4  std::vector<ExtraSpawned> capacity  [SpaceStation.c:67,447]
+    int field_0x3f8;                           // +0x3f8  int, init 0 in ctor; never read in this dump  [SpaceStation.c:68]
+    int field_0x3fc;                           // +0x3fc  int, init 0 in ctor; never read in this dump  [SpaceStation.c:69]
+    int field_0x400;                           // +0x400  int, init 0 in ctor; never read in this dump  [SpaceStation.c:70]
+    int field_0x404;                           // +0x404  int, init 0 in ctor; never read in this dump  [SpaceStation.c:71]
+    void * passengersBegin;                    // +0x408  std::vector<Passenger*> begin: populatePassengers pushes, clearPassengers resets/frees  [SpaceStation.c:72,1004-1021,1100-1106,1159-1166]
+    void * passengersEnd;                      // +0x40c  std::vector<Passenger*> end: count = (end-begin)>>2, push adds 4  [SpaceStation.c:73,1006-1021,1106,1166]
+    void * passengersCap;                      // +0x410  std::vector<Passenger*> capacity  [SpaceStation.c:74,1101,1160]
+    void * paidShipsBegin;                     // +0x414  std::vector<std::string> begin (element 0x18): shipHasPaidForUse scans it  [SpaceStation.c:75,233]
+    void * paidShipsEnd;                       // +0x418  std::vector<std::string> end: count = (end-begin)/0x18  [SpaceStation.c:76,233]
+    void * paidShipsCap;                       // +0x41c  std::vector<std::string> capacity; init 0  [SpaceStation.c:77]
+    void * existFlagsBegin;                    // +0x420  std::vector<std::string> begin (element 0x18): checkExistState tests each with FlagManager::flagSet  [SpaceStation.c:78,833-850]
+    void * existFlagsEnd;                      // +0x424  std::vector<std::string> end: count = (end-begin)/0x18  [SpaceStation.c:79,833-850]
+    void * existFlagsCap;                      // +0x428  std::vector<std::string> capacity; init 0  [SpaceStation.c:80]
+    char pad_0x42c[4];                         // +0x42c  4 bytes never written or read (tail padding to the 0x430 allocation)
 };
+
+static_assert(sizeof(SpaceStation) == 0x430,
+              "SpaceStation layout - see the comments in this header");

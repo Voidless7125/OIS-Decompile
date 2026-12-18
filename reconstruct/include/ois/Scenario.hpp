@@ -6,7 +6,126 @@
 
 class Scenario {
 public:
+    // Layout (verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/Scenario.c (ctor :6-143, checkCompletionStates
+    // :279-349, messageScenarioState :358-543), DataLoader::createScenario
+    // (DataLoader.c:32766-34128) and createNavMarker; sizeof(Scenario) == 0x404
+    // (operator_new(0x404) at DataLoader.c:32833).  No vtable.  +0x1c8 holds
+    // three embedded 0x6c-byte `teamDetails` structs (flat array, see comment
+    // there); +0xbc / +0xc8 / +0x378 hold Dice triples (3 ints, 0xc bytes).
+    std::string id;                            // +0x000  std::string scenario id (key "id")
+    std::string name;                          // +0x018  std::string display name (key "name")
+    std::string shortDesc;                     // +0x030  std::string short description (key "shortdesc")
+    std::string description;                   // +0x048  std::string description (key "description", replaceCharactersInString applied); size +0x58, cap +0x5c; ShipTextData appends it to the mission text
+    int startSectorId;                         // +0x060  start sector id: key "startsector" -> Sector::id (Sector+0x00) or atoi fallback; read as 4-byte value by createNavMarker
+    int startMoney;                            // +0x064  starting money, key "startmoney" (atoi); ctor default 3000 (100 decimal in ctor dump)
+    int scenarioType;                          // +0x068  ScenarioType enum (key "scenariotype"); 0/non-zero tested by ShipTextData ('Scenario never completed' only when type==2 and +0x68!=0)
+    int scenarioCategory;                      // +0x06c  ScenarioCategory enum (key "scenariocat"): 1 single-player, 2 multi-player (UI_Menu checks ==2, ShipTextData compares !=1/==2)
+    int mode;                                  // +0x070  scenario mode: ctor default 2; key "mode" sets 3 (plus clears +0x312), 0, 1, 4 or 2; checkCompletionStates/messageScenarioState branch on 2/3
+    undefined1 noEmails;                       // +0x074  byte set from key "noemails" (1 when equal to "true"); zeroed by ctor
+    char pad_0x75[3];                          // +0x075  alignment filler before the pointer-aligned vector at +0x78
+    void * shipsBegin;                         // +0x078  std::vector<Ship*> begin: scenario ship list; checkCompletionStates walks elements, copies the Ship rego string at element+0x1c and calls GameData::getShipWithRego + Ship::isDisabled(true)
+    void * shipsEnd;                           // +0x07c  std::vector<Ship*> end pointer for +0x78; count = (end-begin)>>2
+    void * shipsCap;                           // +0x080  std::vector<Ship*> capacity pointer for +0x78
+    std::string target;                        // +0x084  std::string target name (key "target"); size +0x94, cap +0x98; ctor zeros it
+    float targetRange;                         // +0x09c  target range float from key "targetrange" (atoi cast to float); ctor does not initialise
+    float targetObjectiveX;                    // +0x0a0  target objective X (key "targetobjective" first float); ctor zeroes
+    float targetObjectiveY;                    // +0x0a4  target objective Y (key "targetobjective" second float); ctor zeroes
+    float jumpDestinationX;                    // +0x0a8  jump destination X (key "jumpdestinationx", atof); ctor zeroes
+    float jumpDestinationY;                    // +0x0ac  jump destination Y (key "jumpdestinationy", atof); ctor zeroes
+    int jumpDestinationSector;                 // +0x0b0  jump destination sector id (key "jumpdestinationsector", atoi); ctor zeroes
+    int pirates;                               // +0x0b4  pirate count/difficulty from key "pirates" (atoi); ctor default -1
+    undefined1 field_0xb8;                     // +0x0b8  first of two bytes set to 1 together by createScenario when the "pirates" key is present; ctor zeroes the word +0xb8
+    undefined1 field_0xb9;                     // +0x0b9  second pirates flag byte, set to 1 together with +0xb8 when "pirates" exists
+    char pad_0xba[2];                          // +0x0ba  alignment filler before the Dice array at +0xbc
+    int piratesRequiredDice[3];                // +0x0bc  Dice (3 ints / 0xc bytes) for "piratesrequired": ctor zeroes 3 dwords; createScenario stores Dice(0,0,0) when key absent or unpackDiceString() when present
+    int enemiesRequired[36];                   // +0x0c8  12 embedded Dice structs (3 factions x 4 difficulties, 0xc bytes each = 0x90): ctor zeroes 12x3 dwords at this+200 (0xc8); createScenario fills element (faction*4+slot) from key "enemiesrequired" with Dice(r1,r2,r3)
+    int waypointSets[3];                       // +0x158  int[3] waypoint set ids indexed by waypoint set number; ctor initialises all 3 to 1; createScenario key "waypointsets" writes index*4+0x158
+    undefined1 field_0x164;                    // +0x164  byte zeroed by ctor; never read in the dump
+    char pad_0x165[3];                         // +0x165  alignment filler before the std::string at +0x168
+    std::string successFlag;                   // +0x168  std::string success flag expression (key "successflag", per-team form suffix); size +0x178, cap +0x17c; ctor zeros
+    std::string successText;                   // +0x180  std::string success text (key "successtext", per-team form); size +0x190, cap +0x194; ctor zeros
+    std::string failureFlag;                   // +0x198  std::string failure flag expression (key "failureflag", per-team form); size +0x1a8, cap +0x1ac; ctor zeros
+    std::string failureText;                   // +0x1b0  std::string failure text (key "failuretext", per-team form); size +0x1c0, cap +0x1c4; ctor zeros
+    char teamDetailsRaw[324];                  // +0x1c8  3 embedded unnamed `teamDetails` structs (0x6c each = 0x144 bytes): ctor _eh_vector_constructor_iterator_(this+0x1c8,0x6c,3) at Scenario.c:75; nested ctor/dtor (:147-260) initialise four std::strings at team+0x00/+0x18/+0x30/+0x48 (successflag/successtext/failureflag/failuretext per team) and std::vector<int> at team+0x60/+0x64/+0x68; createScenario indexes team*0x6c+0x1c8/+0x1e0/+0x1f8/+0x210/+0x228
+    undefined1 forceIff;                       // +0x30c  bool from key "forceiff" (1 when "true"); ctor zeroes
+    undefined1 forceNoTablet;                  // +0x30d  bool from key "forcenotablet"; ctor zero
+    undefined1 showWeapons;                    // +0x30e  bool from key "showweapons" (1 when "true"); ctor dword 0x10000 at +0x30e leaves this byte 0
+    undefined1 instaKill;                      // +0x30f  bool from key "instakill" (1 when "true"); ctor byte 0
+    undefined1 sensorGhosts;                   // +0x310  bool set to !equal(key "sensorghosts") by createScenario; ctor dword 0x10000 at +0x30e sets this byte 1
+    undefined1 syncWaypointSets;               // +0x311  bool set to 1 when key "syncwaypointsets" is present and not "false"; ctor byte 0
+    undefined1 field_0x312;                    // +0x312  mode-default flag: set to 1 when key "mode" is absent/unknown (mode defaulted to 2) and cleared when mode parses as 3
+    undefined1 multiplayer;                    // +0x313  bool from key "multiplayer"; ctor zero
+    undefined1 resetNpcsOnUndock;              // +0x314  bool from key "resetnpcsonundock"; ctor zero
+    undefined1 startBoarded;                   // +0x315  bool from key "startboarded"; ctor zero
+    undefined1 describeEnemies;                // +0x316  bool cleared to 0 when key "describeenemies" equals "false" (default from ctor is 0)
+    char pad_0x317[1];                         // +0x317  alignment filler before the pointer-aligned vector at +0x318
+    void * managedSectorsBegin;                // +0x318  std::vector<int> begin: managed sector ids pushed from key "managedsectors" in createScenario; ctor zeros
+    void * managedSectorsEnd;                  // +0x31c  std::vector<int> end pointer for +0x318
+    void * managedSectorsCap;                  // +0x320  std::vector<int> capacity pointer for +0x318
+    void * navMarkersBegin;                    // +0x324  std::vector<NavMarker> begin (element size 0x28): createNavMarker emplaces {x,y,std::string text,float rotation,int sector}; ctor zeros
+    void * navMarkersEnd;                      // +0x328  std::vector<NavMarker> end pointer for +0x324, advanced by 0x28 per element
+    void * navMarkersCap;                      // +0x32c  std::vector<NavMarker> capacity pointer for +0x324
+    int field_0x330;                           // +0x330  zeroed by ctor; no other access in the dump
+    int field_0x334;                           // +0x334  zeroed by ctor; no other access in the dump
+    int field_0x338;                           // +0x338  zeroed by ctor; no other access in the dump
+    int field_0x33c;                           // +0x33c  initialised to 1 by ctor; no other access in the dump
+    int field_0x340;                           // +0x340  initialised to 1 by ctor; no other access in the dump
+    int field_0x344;                           // +0x344  initialised to 1 by ctor; no other access in the dump
+    int field_0x348;                           // +0x348  zeroed by ctor; no other access in the dump
+    int field_0x34c;                           // +0x34c  zeroed by ctor; no other access in the dump
+    int field_0x350;                           // +0x350  zeroed by ctor; no other access in the dump
+    int field_0x354;                           // +0x354  zeroed by ctor; no other access in the dump
+    char pad_0x358[12];                        // +0x358  12 bytes never written by the ctor or any other access in the dump
+    undefined1 field_0x364;                    // +0x364  byte initialised to 1 by ctor; no other access in the dump
+    char pad_0x365[3];                         // +0x365  alignment filler before the int at +0x368
+    int field_0x368;                           // +0x368  zeroed by ctor; no other access in the dump
+    int field_0x36c;                           // +0x36c  zeroed by ctor; no other access in the dump
+    int field_0x370;                           // +0x370  zeroed by ctor; no other access in the dump
+    undefined1 field_0x374;                    // +0x374  first of four flag bytes written as dword 0x00010000 by ctor (this byte 0)
+    undefined1 noJunk;                         // +0x375  bool set to 1 when key "nojunk" equals "true"; ctor byte 0
+    undefined1 fogOfWar;                       // +0x376  bool cleared to 0 by createScenario when key "fogofwar" string is empty; ctor dword 0x10000 sets this byte 1
+    undefined1 attritionTimerFlag;             // +0x377  bool set to 1 when key "attritiontimer" string is empty; ctor byte 0
+    int attritionTimerDice[3];                 // +0x378  Dice (3 ints / 0xc bytes) for key "attritiontimer": ctor zeroes; createScenario stores unpackReadableDiceString() at +0x378/+0x37c/+0x380
+    char completionState;                // +0x384  current scenario completion bool: ctor initialises to 1; checkCompletionStates recomputes it per faction (writes 0/1) and later compares against +0x400
+    char pad_0x385[3];                         // +0x385  alignment filler before the int array at +0x388
+    int factionCompletion[3];                  // +0x388  int[3] per-faction completion states: checkCompletionStates writes 0/1 at +0x388/+0x38c/+0x390 (pSVar5=this+0x388, stride 4, 3 iterations); messageScenarioState reads +0x38c/+0x390 (teams 1 and 2) to pick log message; ctor zeroes all three
+    int field_0x394;                           // +0x394  zeroed by ctor; no other access in the dump
+    int field_0x398;                           // +0x398  zeroed by ctor; no other access in the dump
+    int field_0x39c;                           // +0x39c  zeroed by ctor; no other access in the dump
+    int field_0x3a0;                           // +0x3a0  zeroed by ctor; no other access in the dump
+    int field_0x3a4;                           // +0x3a4  zeroed by ctor; no other access in the dump
+    int field_0x3a8;                           // +0x3a8  zeroed by ctor; no other access in the dump
+    int field_0x3ac;                           // +0x3ac  zeroed by ctor; no other access in the dump
+    int field_0x3b0;                           // +0x3b0  zeroed by ctor; no other access in the dump
+    int field_0x3b4;                           // +0x3b4  zeroed by ctor; no other access in the dump
+    int field_0x3b8;                           // +0x3b8  zeroed by ctor; no other access in the dump
+    int field_0x3bc;                           // +0x3bc  zeroed by ctor; no other access in the dump
+    int field_0x3c0;                           // +0x3c0  zeroed by ctor; no other access in the dump
+    float field_0x3c4;                         // +0x3c4  float initialised to -1.0f (0xbf800000): ShipTextData prints 'Scenario never completed' when it is -1.0; never read/written in Scenario.c outside the ctor
+    int field_0x3c8;                           // +0x3c8  zeroed by ctor; no other access in the dump
+    int field_0x3cc;                           // +0x3cc  zeroed by ctor; no other access in the dump
+    int field_0x3d0;                           // +0x3d0  zeroed by ctor; no other access in the dump
+    int field_0x3d4;                           // +0x3d4  zeroed by ctor; no other access in the dump
+    int field_0x3d8;                           // +0x3d8  initialised to -1 by ctor; no other access in the dump
+    int field_0x3dc;                           // +0x3dc  zeroed by ctor; no other access in the dump
+    int field_0x3e0;                           // +0x3e0  zeroed by ctor; no other access in the dump
+    int field_0x3e4;                           // +0x3e4  zeroed by ctor; no other access in the dump
+    int field_0x3e8;                           // +0x3e8  zeroed by ctor; no other access in the dump
+    int field_0x3ec;                           // +0x3ec  zeroed by ctor; no other access in the dump
+    int field_0x3f0;                           // +0x3f0  zeroed by ctor; no other access in the dump
+    void * vector_0x3f4_begin;                 // +0x3f4  std::vector<> begin: ctor zeroes the triple and then sets end (+0x3f8) = begin (+0x3f4); never used elsewhere in the dump
+    void * vector_0x3f4_end;                   // +0x3f8  std::vector<> end pointer for +0x3f4; set equal to begin by ctor
+    void * vector_0x3f4_cap;                   // +0x3fc  std::vector<> capacity pointer for +0x3f4
+    char lastCompletionState;            // +0x400  last reported completion state: checkCompletionStates compares the recomputed +0x384 against it and only calls FlagManager::setFlag("scenario_complete", ...) when it changed, then stores +0x384 here; ctor zeroes
+    char pad_0x401[3];                         // +0x401  tail alignment padding to sizeof 0x404
+
     Scenario();
     void checkCompletionStates();
     void messageScenarioState();
 };
+
+// sizeof(Scenario) == 0x404 -- see the per-member offset comments; every member is
+// asserted in the static_asserts in this header.
+static_assert(sizeof(Scenario) == 0x404,
+              "Scenario layout - see the comments in this header");

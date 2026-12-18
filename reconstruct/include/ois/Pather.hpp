@@ -6,8 +6,63 @@
 
 class Pather {
 public:
+    // Layout (verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/Pather.c (ctor :28-128, dtor :134-191,
+    // runLogic :195-368, resetSector :372-419, calculatePath :424-803) and
+    // Pool.c / PathContext.c helpers.  sizeof(Pather) == 0x98
+    // (operator_new(0x98) at V7.c:234, V9.c:1288, Pather.c:264/272/287/304/391;
+    // operator_delete(this,0x98) at Pather.c:188).  Polymorphic (vftable +0x000,
+    // vector deleting destructor).  No base class.  Two embedded Pool<PathNode>
+    // sub-objects (+0x04 and +0x84, 0x14 bytes each), four std::vector request
+    // buckets (+0x18..+0x48), the embedded PathContext (+0x50..+0x74) and the
+    // open-list std::vector (+0x78..+0x80).
+    void * vftable;                            // +0x000  vtable pointer; ctor stores it (Pather.c:29), deleting dtor restores it (:146), class has a vector deleting destructor (:134)
+    void * nodePoolBegin;                      // +0x004  Pool<PathNode> (at +0x04) vector<PathNode*> begin; ctor reserves 0x20 and fills it with 0x20 operator_new(0x18) PathNode objects; dtor destroys the pool at (Pool<PathNode>*)(this+4)
+    void * nodePoolEnd;                        // +0x008  Pool<PathNode> at +0x04: vector end pointer, advanced by 4 on each pushed PathNode*
+    void * nodePoolCap;                        // +0x00c  Pool<PathNode> at +0x04: vector capacity pointer; compared with end before _Emplace_reallocate and used in reserve check
+    undefined1 nodePoolFixed;                  // +0x010  Pool<PathNode> at +0x04: Pool+0x0c byte; when non-zero Pool::TakeObject returns 0 on an empty pool instead of doubling capacity; ctor sets 0
+    char pad_0x11[3];                          // +0x011  alignment filler before the int capacity at +0x14
+    uint nodePoolCapacity;                     // +0x014  Pool<PathNode> at +0x04: capacity (Pool+0x10), ctor sets 0x20 and fills that many PathNodes; Pool::TakeObject doubles it on growth
+    void * requestQueue0Begin;                 // +0x018  first of four std::vector request-bucket begin pointers (+0x18/+0x24/+0x30/+0x3c); ctor constructs 4 vectors with _eh_vector_constructor_iterator_(this+0x18,0xc,4) and reserves 0x10 entries each; runLogic pops the first element of the first non-empty bucket
+    void * requestQueue0End;                   // +0x01c  request bucket 0 end pointer; popped by memmove(-4) in runLogic and reset to begin in dtor/resetSector
+    void * requestQueue0Cap;                   // +0x020  request bucket 0 capacity pointer (reserved 0x10)
+    void * requestQueue1Begin;                 // +0x024  second std::vector request-bucket begin
+    void * requestQueue1End;                   // +0x028  request bucket 1 end pointer
+    void * requestQueue1Cap;                   // +0x02c  request bucket 1 capacity pointer
+    void * requestQueue2Begin;                 // +0x030  third std::vector request-bucket begin
+    void * requestQueue2End;                   // +0x034  request bucket 2 end pointer
+    void * requestQueue2Cap;                   // +0x038  request bucket 2 capacity pointer
+    void * requestQueue3Begin;                 // +0x03c  fourth std::vector request-bucket begin
+    void * requestQueue3End;                   // +0x040  request bucket 3 end pointer
+    void * requestQueue3Cap;                   // +0x044  request bucket 3 capacity pointer
+    int searchBudgetUsed;                      // +0x048  A* iteration budget used this call: reset to 0 at the start of runLogic, incremented by calculatePath (local_2c), runLogic passes 1000-budget and aborts when >=1000
+    void * currentRequest;                     // +0x04c  pointer to the request object popped from the first non-empty queue (0 when none); stores request map +0x14, read as int** (piVar6 = request, [0] start, [1] target, [2] mode, [3] param2); cleared by dtor/resetSector/runLogic when done
+    int pathStartNodeIndex;                    // +0x050  PathContext (at +0x50) start node index, copied from request[0] in runLogic; compared with param_1+4 in calculatePath
+    int pathTargetNodeIndex;                   // +0x054  PathContext target node index, copied from request[1] in runLogic; calculatePath compares it with the popped node's +4 and starts/updates the search to it
+    int pathParam;                             // +0x058  PathContext extra request value copied from request[3] in runLogic; no explicit read elsewhere in Pather.c (passed to PathContext)
+    int pathMode;                              // +0x05c  PathContext search mode: runLogic stores request[2] (Ghidra typed it PathNode*, but calculatePath switches on it as int 0/1/2 selecting heuristic costs)
+    void * pathCurrentNode;                    // +0x060  PathContext current/best PathNode pointer: calculatePath writes param_1+0x10 = node[4] and returns it; runLogic resets it to 0 after seeding the start node
+    void * openTreeHead;                       // +0x064  PathContext open/closed _Tree<> head node pointer (24-byte map node): ctor stores _Tree_comp_alloc::_Buyheadnode; dtor erases and operator_delete(head,0x14); calculatePath uses (_Tree<>*)(param_1+0x14) for insert/extract/erase
+    int openTreeSize;                          // +0x068  PathContext _Tree<> element count (map size); runLogic checks ==0 after failed path; calculatePath loops while non-zero
+    int pathIterations;                        // +0x06c  PathContext iteration counter, reset to 0 by PathContext::reset and incremented in calculatePath (+1 per loop); logged in 'request completed after %u iterations'
+    void * nodeArray;                          // +0x070  PathNode** array of pathNodeCount pointers, allocated by runLogic via operator_new__(count*4), zeroed, indexed by node id in calculatePath, freed by PathContext::~PathContext with operator_delete__ and cleared in resetSector
+    int pathNodeCount;                         // +0x074  number of nodes in the current sector (from g_gameData+0xd8's node vector count at +0xac-+0xa8>>2); set by resetSector; bounds checks in runLogic/calculatePath and loop bounds in PathContext::reset
+    void * openListBegin;                      // +0x078  std::vector<MetaGameAction*> (4-byte elements) scratch candidate list: cleared via end=begin in calculatePath, appended via _Emplace_reallocate, iterated as nodes; dtor frees begin/end/cap; resetSector clears end=begin
+    void * openListEnd;                        // +0x07c  std::vector<MetaGameAction*> end pointer for +0x78; cleared to begin by dtor/resetSector/calculatePath, advanced by 4 on append
+    void * openListCap;                        // +0x080  std::vector<MetaGameAction*> capacity pointer for +0x78
+    void * pathNodePoolBegin;                  // +0x084  second Pool<PathNode> (at +0x84) vector<PathNode*> begin: ctor reserves 0x400 and fills it with 0x400 operator_new(0x18) PathNodes; calculatePath/PathContext take objects from it; dtor destroys the pool at (Pool*)(this+0x84)
+    void * pathNodePoolEnd;                    // +0x088  PathNode pool at +0x84: vector end pointer, advanced by 4 on each pushed PathNode*
+    void * pathNodePoolCap;                    // +0x08c  PathNode pool at +0x84: vector capacity pointer
+    undefined1 pathNodePoolFixed;              // +0x090  Pool<PathNode> at +0x84: Pool+0xc byte; non-zero makes Pool::TakeObject return 0 on empty pool; ctor sets 0
+    char pad_0x91[3];                          // +0x091  alignment filler before the int capacity at +0x94
+    uint pathNodePoolCapacity;                 // +0x094  Pool<PathNode> at +0x84: capacity (Pool+0x10), ctor sets 0x400 and fills that many PathNodes; TakeObject doubles it on growth
+
     Pather();
     void runLogic(float param_1);
     void resetSector();
     PathNode * calculatePath(PathContext * param_1, uint param_2, bool param_3);
 };
+
+// sizeof(Pather) == 0x98 -- see the per-member offset comments; each member is
+// asserted in the static_asserts in this header.
+static_assert(sizeof(Pather) == 0x98, "Pather layout - see the comments in this header");

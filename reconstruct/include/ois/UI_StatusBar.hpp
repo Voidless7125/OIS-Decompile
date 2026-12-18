@@ -6,7 +6,44 @@
 
 class UI_StatusBar {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_StatusBar.c
+// (4 definitions, 123 receiver-relative accesses -> 21 distinct own offsets 0x428..0x45a), the ctor
+// UI_StatusBar.c:21-52 (ScreenElement::ScreenElement :28, barWidth param :29, vftable :30, +0x428/+0x42c
+// zeroed :31-32, value 4.0f :33, maxValue :34, barHeight :35, BLACK/RED/YELLOW/GREEN Color3B :36-49,
+// thresholds 30/80 :42/:46, inverted flag :50) and the factory Screen_Custom.c:873-885
+// (`param_1 = operator_new(0x460);` at :873, UI_StatusBar::UI_StatusBar :875-878, backgroundColor overwritten
+// :884-885) plus the vector deleting dtor UI_StatusBar.c:83 (`operator_delete(this, 0x460)`).
+//
+// sizeof(UI_StatusBar) == 0x460 (1120).  32-bit MSVC: pointers 4 bytes, float 4, Color3B 3.
+// Base is ScreenElement 0x428 (ctor :28, dtor :79-81 resets ScreenElement::vftable and destroys Widget at
+// +0x290 / Node at +0x000). Flat-header pad 0x000..0x428. Accesses below 0x428 (vtable slots
+// +0x108/+0x10c/+0x290/+0x294, dirty byte +0x288) are inherited ScreenElement fields.
+// Own layout: two white.png Sprite* (background, value fill), inverted byte, float value/maxValue, int
+// barWidth/barHeight, and three threshold-selected colors with their two int thresholds.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, ScreenInterface* +0x278, dirty byte +0x288, content size +0x2a0/+0x2a4); ctor UI_StatusBar.c:28, dtor :79-81
+    Sprite * backgroundSprite;                 // +0x428  background Sprite: ctor zeroes it (:31); render creates it with Sprite::create("white.png") (:129-139), scales it to barWidth/barHeight (:153-160), sets backgroundColor (+0x444) via vtable +0x25c (:161), anchors it (:162-166) and adds it through virtual +0x108 (:167); released/zeroed by the dtor (:71-74)
+    Sprite * valueSprite;                      // +0x42c  value fill Sprite: ctor zeroes it (:32); render creates it with Sprite::create("white.png") (:179-187), scales it by value (+0x434) / maxValue (+0x438) along the bar axis (:201-223), moves it (:224), anchors it (:225-229), attaches it through virtual +0x10c (:230) and colors it highColor/midColor/lowColor by percentage (:231-241); released/zeroed by the dtor (:75-78)
+    undefined1 inverted;                       // +0x430  bar orientation flag: ctor stores (param_7 < param_6) (:50); render picks the vertical (non-zero) or horizontal branch for the value-sprite scale (:203, :213-223)
+    char pad_0x431[3];                         // +0x431  alignment filler before the floats
+    float value;                               // +0x434  current displayed value: ctor stores 4.0f (0x40800000) (:33); setValue stores (float)(int)param_1 and re-renders on change (:9-10); render scales the fill and computes the threshold percentage from value/maxValue (:206, :220, :231)
+    float maxValue;                            // +0x438  value at which the bar is full: ctor stores param_5 (:34), the factory passes 100.0 (Screen_Custom.c:878); render divides value by it for the fill scale and the percentage (:207, :220, :231)
+    int barWidth;                              // +0x43c  bar width in pixels: ctor stores param_6 (:29), the factory passes Widget +0x10 (Screen_Custom.c:878); render uses it for the background scale and fill geometry (:156, :208, :215)
+    int barHeight;                             // +0x440  bar height in pixels: ctor stores param_7 (:35), the factory passes Widget +0x14 (Screen_Custom.c:878); render uses it for the background scale and fill geometry (:153, :201, :221)
+    Color3B backgroundColor;                   // +0x444  3-byte background color: ctor copies BLACK (:36-38); factory overwrites it with Color3B(0x18,0x18,0x18) (Screen_Custom.c:880-885); passed to the background sprite's setColor virtual +0x25c (:161)
+    Color3B lowColor;                          // +0x447  3-byte low-percentage color: ctor copies RED (:39-41); render selects it when the percentage is <= lowThreshold (:237-238)
+    char pad_0x44a[2];                         // +0x44a  alignment filler before the threshold int
+    int lowThreshold;                          // +0x44c  low percentage threshold: ctor sets 30 (0x1e) (:42); render uses lowColor when percentage <= it (:237)
+    Color3B midColor;                          // +0x450  3-byte mid-percentage color: ctor copies YELLOW (:43-45); render selects it when percentage is above lowThreshold and <= highThreshold (:236)
+    char pad_0x453[1];                         // +0x453  alignment filler before the threshold int
+    int highThreshold;                         // +0x454  high percentage threshold: ctor sets 80 (0x50) (:46); render uses highColor when percentage is > it (:232)
+    Color3B highColor;                         // +0x458  3-byte high-percentage color: ctor copies GREEN (:47-49); render selects it when percentage > highThreshold (:233)
+    char pad_0x45b[5];                         // +0x45b  tail padding to sizeof(UI_StatusBar) == 0x460
+
     void setValue(double param_1);
     UI_StatusBar(ScreenInterface * param_1, Widget * param_2, bool * param_3, float param_4, float param_5, int param_6, int param_7);
     void render();
+    UI_StatusBar() {}
+
 };
+static_assert(sizeof(UI_StatusBar) == 0x460, "sizeof(UI_StatusBar)");

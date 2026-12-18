@@ -12,10 +12,10 @@ void UI_IntroSequence::cleanupRender()
   int *piVar2;
   uint uVar3;
   
-  piVar2 = *(int **)((char *)this + 0x434);
-  uVar1 = (uint)((int)*(int **)((char *)this + 0x438) + (3 - (int)piVar2)) >> 2;
+  piVar2 = (*(int **)&this->spritesBegin);
+  uVar1 = (uint)((int)(*(int **)&this->spritesEnd) + (3 - (int)piVar2)) >> 2;
   uVar3 = 0;
-  if (*(int **)((char *)this + 0x438) < piVar2) {
+  if ((*(int **)&this->spritesEnd) < piVar2) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -27,11 +27,11 @@ void UI_IntroSequence::cleanupRender()
       piVar2 = piVar2 + 1;
     } while (uVar3 != uVar1);
   }
-  *(undefined4 *)((char *)this + 0x438) = *(undefined4 *)((char *)this + 0x434);
+  (*(undefined4 *)&this->spritesEnd) = (*(undefined4 *)&this->spritesBegin);
   uVar3 = 0;
-  piVar2 = *(int **)((char *)this + 0x428);
-  uVar1 = (uint)((int)*(int **)((char *)this + 0x42c) + (3 - (int)piVar2)) >> 2;
-  if (*(int **)((char *)this + 0x42c) < piVar2) {
+  piVar2 = (*(int **)&this->textsBegin);
+  uVar1 = (uint)((int)(*(int **)&this->textsEnd) + (3 - (int)piVar2)) >> 2;
+  if ((*(int **)&this->textsEnd) < piVar2) {
     uVar1 = 0;
   }
   if (uVar1 != 0) {
@@ -43,7 +43,7 @@ void UI_IntroSequence::cleanupRender()
       piVar2 = piVar2 + 1;
     } while (uVar3 != uVar1);
   }
-  *(undefined4 *)((char *)this + 0x42c) = *(undefined4 *)((char *)this + 0x428);
+  (*(undefined4 *)&this->textsEnd) = (*(undefined4 *)&this->textsBegin);
   return;
 }
 
@@ -64,6 +64,7 @@ void UI_IntroSequence::render()
   char *pcVar7;
   uint uVar8;
   AnimationFrames *local_30;
+  float fVar30;
   void *local_2c [4];
   undefined4 local_1c;
   uint local_18;
@@ -78,7 +79,7 @@ void UI_IntroSequence::render()
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   (**(code **)(*(int *)this + 0x290))();
-  iVar1 = *(int *)((char *)this + 0x448);
+  iVar1 = this->logoStage;
   local_30 = (AnimationFrames *)0x0;
   if (iVar1 != 0) {
     if (iVar1 == 1) {
@@ -95,12 +96,12 @@ void UI_IntroSequence::render()
       pcVar7 = "Logo_FE.png";
     }
     ghidra::str::assign((std::string *)&stack0xffffff9c,pcVar7,uVar8);
-    pSVar3 = loadSprite();
+    pSVar3 = loadSprite(*(std::string *)(&stack0xffffff9c));
     local_30 = (AnimationFrames *)pSVar3;
-    if (*(int *)((char *)this + 0x44c) == 0) {
+    if (this->logoSubStage == 0) {
       (**(code **)(*(int *)pSVar3 + 0x244))();
     }
-    else if (*(int *)((char *)this + 0x44c) == 2) {
+    else if (this->logoSubStage == 2) {
       (**(code **)(*(int *)pSVar3 + 0x244))();
     }
     else {
@@ -111,37 +112,37 @@ void UI_IntroSequence::render()
     // [seh] local_8 = 0xffffffff;
     (**(code **)(*(int *)pSVar3 + 0x48))();
     (**(code **)(*(int *)this + 0x10c))();
-    ppAVar2 = *(AnimationFrames ***)((char *)this + 0x438);
-    if (*(AnimationFrames ***)((char *)this + 0x43c) == ppAVar2) {
-      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x434),ppAVar2,&local_30);
+    ppAVar2 = (*(AnimationFrames ***)&this->spritesEnd);
+    if ((*(AnimationFrames ***)&this->spritesCap) == ppAVar2) {
+      ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->spritesBegin,ppAVar2,&local_30);
     }
     else {
       *ppAVar2 = (AnimationFrames *)pSVar3;
-      *(int *)((char *)this + 0x438) = *(int *)((char *)this + 0x438) + 4;
+      (*(int *)&this->spritesEnd) = (*(int *)&this->spritesEnd) + 4;
     }
     goto LAB_0056edd7;
   }
-  g_gameLogic[4] = (byte)0x1;
+  ((byte *)(g_gameLogic))[4] = 1;
   ghidra::str::assign((std::string *)&stack0xffffff9c,"FELogo_Lores.png",0x10);
-  pSVar3 = loadSprite();
+  pSVar3 = loadSprite(*(std::string *)(&stack0xffffff9c));
   // [seh] local_8 = 0;
   local_30 = (AnimationFrames *)pSVar3;
   (**(code **)(*(int *)pSVar3 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
   (**(code **)(*(int *)pSVar3 + 0x48))();
   (**(code **)(*(int *)this + 0x10c))();
-  ppAVar2 = *(AnimationFrames ***)((char *)this + 0x438);
-  if (*(AnimationFrames ***)((char *)this + 0x43c) == ppAVar2) {
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x434),ppAVar2,&local_30);
+  ppAVar2 = (*(AnimationFrames ***)&this->spritesEnd);
+  if ((*(AnimationFrames ***)&this->spritesCap) == ppAVar2) {
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->spritesBegin,ppAVar2,&local_30);
   }
   else {
     *ppAVar2 = (AnimationFrames *)pSVar3;
-    *(int *)((char *)this + 0x438) = *(int *)((char *)this + 0x438) + 4;
+    (*(int *)&this->spritesEnd) = (*(int *)&this->spritesEnd) + 4;
   }
   local_1c = 0;
   local_18 = 0xf;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  local_30 = (AnimationFrames *)(1.0 - *(float *)((char *)this + 0x440) / 10.0);
+  fVar30 = (float)(1.0 - this->introTimer / 10.0);
   // [seh] local_8 = 1;
   ghidra::str::assign((std::string *)local_2c,"`2Flat Earth Modular BIOS v6.00PG\n",0x22)
   ;
@@ -149,36 +150,36 @@ void UI_IntroSequence::render()
             ((std::string *)local_2c,"(C) 2019 by Flat Earth Games\n\n\n\n",0x20);
   ghidra::str::append
             ((std::string *)local_2c,"Main Processor : PurchaseTech 80386 40Mhz\n\n",0x2b);
-  if ((float)local_30 < 0.4) {
-    if (0.3 <= (float)local_30) {
+  if (fVar30 < 0.4) {
+    if (0.3 <= fVar30) {
       ghidra::str::append
                 ((std::string *)local_2c,"Memory Testing : `04096kB/4096kB OK\n\n",0x25);
       uVar8 = 0x25;
       pcVar7 = "`0PurchaseTech AVOnChip(R) Ver 8.60\n\n";
       goto LAB_0056eb9e;
     }
-    if (0.28 <= (float)local_30) {
+    if (0.28 <= fVar30) {
       ghidra::str::append
                 ((std::string *)local_2c,"Memory Testing : 3072kB/4096kB\n\n",0x20);
       uVar8 = 0x25;
       pcVar7 = "`0PurchaseTech AVOnChip(R) Ver 8.60\n\n";
       goto LAB_0056eb9e;
     }
-    if (0.26 <= (float)local_30) {
+    if (0.26 <= fVar30) {
       ghidra::str::append
                 ((std::string *)local_2c,"Memory Testing : 2048kB/4096kB\n\n",0x20);
       uVar8 = 0x25;
       pcVar7 = "`0PurchaseTech AVOnChip(R) Ver 8.60\n\n";
       goto LAB_0056eb9e;
     }
-    if (0.24 <= (float)local_30) {
+    if (0.24 <= fVar30) {
       ghidra::str::append
                 ((std::string *)local_2c,"Memory Testing : 1024kB/4096kB\n\n",0x20);
       uVar8 = 0x25;
       pcVar7 = "`0PurchaseTech AVOnChip(R) Ver 8.60\n\n";
       goto LAB_0056eb9e;
     }
-    if (0.2 <= (float)local_30) {
+    if (0.2 <= fVar30) {
       uVar8 = 0x1d;
       pcVar7 = "Memory Testing : 0kB/4096kB\n\n";
       goto LAB_0056eb9e;
@@ -199,20 +200,20 @@ LAB_0056eb9e:
     ghidra::str::append((std::string *)local_2c,pcVar7,uVar8);
   }
   ghidra::str::ctor((std::string *)&uStack_74,(std::string *)local_2c);
-  pUVar4 = UIText::create(0);
+  pUVar4 = UIText::create(*(std::string *)(&uStack_74), 0.0f, false);
   // [seh] local_8._0_1_ = 2;
   local_30 = (AnimationFrames *)pUVar4;
   (**(code **)(*(int *)pUVar4 + 0xa0))();
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   (**(code **)(*(int *)pUVar4 + 0x48))();
-  ppAVar2 = *(AnimationFrames ***)((char *)this + 0x42c);
-  if (*(AnimationFrames ***)((char *)this + 0x430) == ppAVar2) {
+  ppAVar2 = (*(AnimationFrames ***)&this->textsEnd);
+  if ((*(AnimationFrames ***)&this->textsCap) == ppAVar2) {
     uStack_74 = 0x56ec45;
-    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)((char *)this + 0x428),ppAVar2,&local_30);
+    ghidra::lib::vector___Emplace_reallocate((ghidra::vector *)&this->textsBegin,ppAVar2,&local_30);
   }
   else {
     *ppAVar2 = (AnimationFrames *)pUVar4;
-    *(int *)((char *)this + 0x42c) = *(int *)((char *)this + 0x42c) + 4;
+    (*(int *)&this->textsEnd) = (*(int *)&this->textsEnd) + 4;
   }
   (**(code **)(*(int *)this + 0x10c))();
   if (0xf < local_18) {
@@ -251,8 +252,8 @@ void UI_IntroSequence::specialDataCheckFunction(float param_1)
   bool bVar6;
   bool bVar7;
   
-  if (*(float *)((char *)this + 0x440) <= -1.0) {
-    g_gameLogic[4] = (byte)0x0;
+  if (this->introTimer <= -1.0) {
+    ((byte *)(g_gameLogic))[4] = 0;
     if ((*(int *)((char *)this + 0x278) != 0) &&
        (iVar3 = *(int *)(*(int *)((char *)this + 0x278) + 300), iVar3 != 0)) {
       *(undefined1 *)(iVar3 + 5) = 0;
@@ -263,14 +264,14 @@ void UI_IntroSequence::specialDataCheckFunction(float param_1)
     }
     return;
   }
-  fVar2 = *(float *)((char *)this + 0x440) - param_1;
-  *(float *)((char *)this + 0x440) = fVar2;
+  fVar2 = this->introTimer - param_1;
+  this->introTimer = fVar2;
   if (0.0 < fVar2) goto LAB_0056ef37;
-  iVar3 = *(int *)((char *)this + 0x448);
-  *(undefined1 **)((char *)this + 0x440) = &DAT_bf800000;
+  iVar3 = this->logoStage;
+  (*(undefined1 **)&this->introTimer) = &DAT_bf800000;
   pGVar1 = g_gameLogic;
   if (iVar3 == 3) {
-    if (*(int *)((char *)this + 0x44c) == 2) {
+    if (this->logoSubStage == 2) {
       fVar2 = 1.0;
       bVar7 = true;
       bVar6 = false;
@@ -282,37 +283,37 @@ void UI_IntroSequence::specialDataCheckFunction(float param_1)
       iVar3 = -1;
       this_01 = ghidra::any_singleton();
       (this_01)->moveToCameraPos(iVar3, unaff_ESI);
-      *(undefined4 *)((char *)this + 0x448) = 0;
-      *(undefined4 *)((char *)this + 0x440) = 0x41200000;
-      *(undefined4 *)((char *)this + 0x444) = 0x41200000;
+      this->logoStage = 0;
+      (*(undefined4 *)&this->introTimer) = 0x41200000;
+      (*(undefined4 *)&this->subTimer) = 0x41200000;
       goto LAB_0056ef37;
     }
   }
   else if ((iVar3 != 1) && (iVar3 != 2)) {
     if (iVar3 == 0) {
-      g_gameLogic[0x78] = (byte)0x0;
-      *(undefined4 *)((char *)this + 0x44c) = 0;
-      *(undefined4 *)((char *)this + 0x448) = 4;
-      pGVar1[5] = (byte)0x0;
+      ((byte *)(g_gameLogic))[0x78] = 0;
+      this->logoSubStage = 0;
+      this->logoStage = 4;
+      ((byte *)(pGVar1))[5] = 0;
     }
     goto LAB_0056ef37;
   }
-  if (*(int *)((char *)this + 0x44c) == 2) {
-    *(undefined4 *)((char *)this + 0x44c) = 0;
-    *(int *)((char *)this + 0x448) = iVar3 + 1;
+  if (this->logoSubStage == 2) {
+    this->logoSubStage = 0;
+    this->logoStage = iVar3 + 1;
 LAB_0056ef23:
-    *(undefined4 *)((char *)this + 0x440) = 0x3fc00000;
+    (*(undefined4 *)&this->introTimer) = 0x3fc00000;
   }
   else {
-    iVar3 = *(int *)((char *)this + 0x44c) + 1;
-    *(int *)((char *)this + 0x44c) = iVar3;
+    iVar3 = this->logoSubStage + 1;
+    this->logoSubStage = iVar3;
     if (iVar3 == 0) goto LAB_0056ef23;
     if (iVar3 == 1) {
-      *(undefined4 *)((char *)this + 0x440) = 0x40000000;
+      (*(undefined4 *)&this->introTimer) = 0x40000000;
     }
     else if (iVar3 == 2) goto LAB_0056ef23;
   }
-  *(undefined4 *)((char *)this + 0x444) = 0x3fc00000;
+  (*(undefined4 *)&this->subTimer) = 0x3fc00000;
 LAB_0056ef37:
   *(undefined1 *)(*(int *)(*(int *)((char *)this + 0x278) + 300) + 5) = 1;
   (**(code **)(*(int *)this + 0x294))();
@@ -324,10 +325,10 @@ LAB_0056ef37:
 bool UI_IntroSequence::keyUp(KeyCode param_1)
 
 {
-  if ((-1.0 < *(float *)((char *)this + 0x440)) &&
-     ((((param_1 == 6 || (param_1 == 0x3b)) || (param_1 == 10)) ||
-      ((param_1 == 0xa4 || (param_1 == 0x23)))))) {
-    *(undefined1 **)((char *)this + 0x440) = &DAT_bf800000;
+  if ((-1.0 < this->introTimer) &&
+     ((((param_1 == (KeyCode)6 || (param_1 == (KeyCode)0x3b)) || (param_1 == (KeyCode)10)) ||
+      ((param_1 == (KeyCode)0xa4 || (param_1 == (KeyCode)0x23)))))) {
+    (*(undefined1 **)&this->introTimer) = &DAT_bf800000;
     ((GameLogic *)this)->skipIntroSequence();
     (**(code **)(*(int *)this + 0x294))();
     return true;

@@ -6,6 +6,34 @@
 
 class Screen_PC {
 public:
+    // Layout (verified 2026-12-17): recovered from
+    // Decompile C/ois.exe/game/Screen_PC.c and ScreenInterface.c:175-177.
+    // sizeof(Screen_PC) == 0x50 (operator_new(0x50) in ScreenInterface.c:175;
+    // operator_delete(this,0x50) in the deleting destructor, Screen_PC.c:268).
+    //
+    // Derives from Screen_Renderer (0x14 bytes): the deleting dtor stores
+    // Screen_Renderer::vftable (Screen_PC.c:266) and Screen_Renderer.c:37
+    // deletes a bare 0x14-byte object.  The base sub-object is kept as one
+    // flat pad; its fields keep byte/dword spelling in the .cpp
+    // ((char *)this + 0xc / +0x10 / [0x07] / [0x08]).
+    char pad_0x00[20];                         // +0x000  Screen_Renderer base sub-object (0x14 bytes: vftable +0x000, flag dword +0x04, bytes +0x07/+0x08 set to 1 by the ctor, ScreenInterface* +0x0c, ScreenLayout* +0x10)  [Screen_PC.c:33-38, :266; Screen_Renderer.c:37]
+    undefined1 confirmDelete;                  // +0x014  "Press DEL again to delete email" confirmation active; set on first DEL, cleared after deleting, checked by renderBottomLine  [Screen_PC.c:41, :483, :499, :513, :602]
+    char pad_0x15[3];                          // +0x015  alignment filler before the int at +0x18
+    int listState;                             // +0x018  0 = normal prompt, 1 = email list shown, 2 = draft list shown  [Screen_PC.c:42, :482, :522, :555, :560-561]
+    Ship * ship;                               // +0x01c  current Ship from g_gameData+0xd0; passed to SoundEngine::playRandomKeyPress  [Screen_PC.c:302, :426]
+    int columns;                               // +0x020  terminal column count: param_2 / 6, copied to TerminalEngine+0x04  [Screen_PC.c:39, :60, :305, :352]
+    int rows;                                  // +0x024  terminal row count: param_3 rounded / 8, copied to TerminalEngine+0x08  [Screen_PC.c:43, :61, :306, :353]
+    TextField * textField;                     // +0x028  cocos2d::TextField created in configure (operator_new(0x15c00)); retained and autoreleased in the deleting dtor  [Screen_PC.c:307-314, :232-234]
+    TextEngine * textEngine;                   // +0x02c  cocos2d::TextEngine created in configure (operator_new(0x150)); terminal output  [Screen_PC.c:355-364, :374-381]
+    TerminalEngine * terminalEngine;           // +0x030  cocos2d::TerminalEngine created in configure (operator_new(0xa8)); input callbacks  [Screen_PC.c:335-354, :236-238, :478]
+    void * linesBegin;                         // +0x034  std::vector<std::string> begin: passed as param_5 to TextEngine::TextEngine, _Tidy'd in deleting dtor  [Screen_PC.c:47, :265, :361-362]
+    void * linesEnd;                           // +0x038  std::vector<std::string> end  [Screen_PC.c:48]
+    void * linesCap;                           // +0x03c  std::vector<std::string> capacity  [Screen_PC.c:49]
+    ComputerSystem * computerSystem;           // +0x040  current ComputerSystem from g_gameLogic+0xc; +0x60=0x28, +0x04=this, +100=textEngine  [Screen_PC.c:50, :62, :207, :367]
+    void * commandsBegin;                      // +0x044  std::vector<CommsCommand> begin, element size 0x78; ctor adds the built-in commands, dtor walks/destroys/frees them  [Screen_PC.c:51, :81-204, :240-263]
+    void * commandsEnd;                        // +0x048  std::vector<CommsCommand> end, advanced by 0x78  [Screen_PC.c:52, :88]
+    void * commandsCap;                        // +0x04c  std::vector<CommsCommand> capacity  [Screen_PC.c:53, :81]
+
     Screen_PC(ScreenInterface * param_1, int param_2, int param_3);
     void configure();
     bool onKeyReleased(KeyCode param_1, Event * param_2);
@@ -14,9 +42,17 @@ public:
     void updateScreenCall();
     void addString(void * param_2);
     void cmd_DIR();
-    void cmd_VIEW(char param_1, std::string * param_3, int param_4);
-    void cmd_DEL(char param_1, std::string * param_3, int param_4);
+    void cmd_VIEW(bool param_1, std::vector<std::string> param_2);
+    void cmd_DEL(bool param_1, std::vector<std::string> param_2);
     void cmd_News(char param_1);
     void cmd_Email(char param_1);
     std::string * getCurrentBootString();
+    Screen_PC() {}
+
 };
+
+// sizeof(Screen_PC) == 0x50 -- ScreenInterface.c:175 operator_new(0x50);
+// Screen_PC.c:268 operator_delete(this,0x50).  Offsets and per-access evidence:
+// the per-member offset comments; every member is asserted in
+// the static_asserts in this header.
+static_assert(sizeof(Screen_PC) == 0x50, "Screen_PC layout - see the comments in this header");

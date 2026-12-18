@@ -4,30 +4,119 @@
 // work still to do.  `grep -rn ghidra::lib reconstruct/src` finds every use.
 #pragma once
 #include "ois/ghidra_compat.h"
+#include <functional>
 
 namespace ghidra { namespace lib {
 
-struct _Binder_t { unsigned char _opaque[16]; };
-struct _Compressed_pair_t { unsigned char _opaque[16]; };
-struct _Destroy_range_t { unsigned char _opaque[16]; };
-struct _Find_unchecked_t { unsigned char _opaque[16]; };
-struct _Func_base_t { unsigned char _opaque[16]; };
-struct _Func_impl_no_alloc_t { unsigned char _opaque[16]; };
-struct _String_val_t { unsigned char _opaque[16]; };
-struct _Traits_equal_t { unsigned char _opaque[16]; };
-struct _Tree_t { unsigned char _opaque[16]; };
-struct _Tree_comp_alloc_t { unsigned char _opaque[16]; };
-struct _Tree_node_t { unsigned char _opaque[16]; };
-struct _Tree_unchecked_const_iterator_t { unsigned char _opaque[16]; };
-struct _Tree_val_t { unsigned char _opaque[16]; };
-struct _func_bool_Ship_ptr_int_basic_string_t { unsigned char _opaque[16]; };
-struct allocator_t { unsigned char _opaque[16]; };
-struct bool____cdecl_____Ship__int_std__basic_string_t { unsigned char _opaque[16]; };
-struct class_std__basic_string_t { unsigned char _opaque[16]; };
-struct function_t { unsigned char _opaque[16]; };
-struct map_t { unsigned char _opaque[16]; };
-struct pair_t { unsigned char _opaque[16]; };
-struct tuple_t { unsigned char _opaque[16]; };
+struct _Binder_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Binder_t(B &&...) {}
+};
+struct _Compressed_pair_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Compressed_pair_t(B &&...) {}
+};
+struct _Destroy_range_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Destroy_range_t(B &&...) {}
+};
+struct _Find_unchecked_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Find_unchecked_t(B &&...) {}
+};
+struct _Func_base_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Func_base_t(B &&...) {}
+};
+struct _Func_impl_no_alloc_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Func_impl_no_alloc_t(B &&...) {}
+};
+struct _String_val_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _String_val_t(B &&...) {}
+};
+struct _Traits_equal_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Traits_equal_t(B &&...) {}
+  // The real function is std::_Traits_equal<char>(...) -> bool (Decompile C std/std.c:142-145;
+  // PDB ??$_Traits_equal@U?$char_traits@D@std@@@std@@YA_NQBDI0I@Z); call sites assign the
+  // result to bool (DataLoader.cpp:373,9281,...; Requirement.cpp:678; ScreenInterface.cpp:1814).
+  operator bool() const { return true; }
+};
+struct _Tree_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Tree_t(B &&...) {}
+};
+struct _Tree_comp_alloc_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Tree_comp_alloc_t(B &&...) {}
+};
+struct _Tree_node_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Tree_node_t(B &&...) {}
+};
+struct _Tree_unchecked_const_iterator_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Tree_unchecked_const_iterator_t(B &&...) {}
+};
+struct _Tree_val_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _Tree_val_t(B &&...) {}
+};
+struct _func_bool_Ship_ptr_int_basic_string_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> _func_bool_Ship_ptr_int_basic_string_t(B &&...) {}
+};
+struct allocator_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> allocator_t(B &&...) {}
+};
+struct bool____cdecl_____Ship__int_std__basic_string_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> bool____cdecl_____Ship__int_std__basic_string_t(B &&...) {}
+};
+struct class_std__basic_string_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> class_std__basic_string_t(B &&...) {}
+};
+struct function_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> function_t(B &&...) {}
+};
+struct map_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> map_t(B &&...) {}
+};
+struct pair_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> pair_t(B &&...) {}
+};
+struct tuple_t {
+  unsigned char _opaque[16];
+  // Ghidra constructs these as ordinary values in some functions.
+  template <class... B> tuple_t(B &&...) {}
+};
 
 template <class... A> any_value Read___x28_x29(A&&...);
 template <class... A> any_value Write___x28_x29(A&&...);
@@ -98,3 +187,112 @@ template <class... A> any_value vector__vector(A&&...);
 template <class... A> any_value vector___x7evector(A&&...);
 
 }}  // namespace ghidra::lib
+
+// ---- MSVC std:: internals that Ghidra names but the lowering broke -----------
+// Ghidra spells the std::function lambda vtable as
+//     std::_Func_impl_no_alloc<lambda, void>::vftable
+// The lowering erased the template arguments, leaving `std::_Func_impl_no_alloc<>::vftable`,
+// which does not parse ("no member named '_Func_impl_no_alloc' in namespace 'std'").  This is
+// a stand-in for that vtable: it converts to any pointer type, for the
+// `*(undefined ***)in_ECX = ...` / `local_a4 = ...` forms, and to the 32-bit integer slots
+// Ghidra also stores vtable pointers in (`*in_ECX = ...`, where in_ECX is undefined4 *).
+namespace std {
+
+template <class... A>
+struct _Func_impl_no_alloc {
+  struct vftable_t {
+    template <class T> operator T *() const { return (T *)0; }
+    operator unsigned int() const { return 0u; }
+  };
+  // Declared, never defined - as with the ghidra::lib placeholders above.
+  static vftable_t vftable;
+};
+
+}  // namespace std
+
+// Second lowering casualty of the same kind: `std::_Compressed_pair<>::ghidra::lib::_Compressed_pair_t<>`
+// - the real name is std::_Compressed_pair<...>::_Compressed_pair_t, and the lowerer inserted a
+// bogus `ghidra::lib::` step before the member template.  Shape the placeholder so that the exact
+// sequence std::_Compressed_pair<> :: ghidra :: lib :: _Compressed_pair_t<...> (args...) parses and
+// accepts both the 1- and 2-argument temporary-construction forms in DataLoader.cpp / UI_NavMap.cpp.
+namespace std {
+
+template <class... A>
+struct _Compressed_pair {
+  struct ghidra {
+    struct lib {
+      // Deliberately a member *function* template, not a class template: two of the call sites
+      // are `_Compressed_pair_t<>(local_bc);`, which as a class template would be parsed as a
+      // declaration of `local_bc` (most vexing parse) and collide with the existing local.
+      template <class... B>
+      static void _Compressed_pair_t(B &&...) {}
+    };
+  };
+};
+
+}  // namespace std
+
+
+
+// ---- remaining MSVC std:: internals named by the Ghidra lowering ------------
+// The decompiled bodies call these MSVC STL internals directly
+// (`std::_Xbad_function_call()`, `std::_Tree<>::_Eqrange<int>(...)`,
+// `std::_Default_allocator_traits<>::construct<...>(...)`,
+// `std::_Deallocate<8,0>(...)`, `std::_Adjust_manually_vector_aligned(...)`).
+// libstdc++ has no such names, so the placeholders below only let the calls
+// parse; they do nothing.
+namespace std {
+
+// MSVC's std::_Xbad_function_call raises std::bad_function_call; the old no-op
+// stub swallowed the error path of empty std::function calls.
+[[noreturn]] inline void _Xbad_function_call() { throw std::bad_function_call(); }
+
+template <class... A>
+inline void _Adjust_manually_vector_aligned(A &&...) {}
+
+// std::_Deallocate<Align, Overalign>(ptr) is the allocator's operator delete.
+template <std::size_t N, std::size_t M, class T, class... A>
+inline void _Deallocate(T p, A &&...) { ::operator delete((void *)p); }
+
+template <class... A>
+struct _Default_allocator_traits {
+  template <class T, class U, class... B> static void construct(B &&...) {}
+};
+
+template <class... A>
+struct _Tree {
+  template <class T, class... B> static T _Eqrange(B &&...) { return T(); }
+  struct ghidra {
+    struct lib {
+      template <class... T>
+      struct _Tree_t {
+        template <class... B> _Tree_t(B &&...) {}
+      };
+    };
+  };
+};
+
+}  // namespace std
+
+// Ghidra's mangled spelling of std::function's function-class template used as
+// a cast target in two files.
+namespace ghidra { namespace lib {
+struct bool____cdecl_____Ship__int_std__basic_string_t_ { unsigned char _opaque[16]; };
+struct class_std__basic_string_t____cdecl_____Ship__int_ { unsigned char _opaque[16]; };
+}}  // namespace ghidra::lib
+
+// ---- Steamworks CCallback<> vtable placeholder --------------------
+// Stats.cpp (Decompile C Stats.c:38,45) stores `CCallback<>::vftable` after the
+// lowerer erased the template arguments of CCallback<Stats,UserStatsReceived_t,0x44d> /
+// CCallback<Stats,UserStatsStored_t,0x44e> (PDB ??1?$CCallback@VStats@@UUserStatsReceived_t@@$0A@@@QAE@XZ).
+// Same stand-in shape as std::_Func_impl_no_alloc<>::vftable above; converts to any
+// pointer or 32-bit integer slot.
+template <class... A>
+struct CCallback {
+  struct vftable_t {
+    template <class T> operator T *() const { return (T *)0; }
+    operator unsigned int() const { return 0u; }
+  };
+  // Declared, never defined - as with the other placeholders.
+  static vftable_t vftable;
+};

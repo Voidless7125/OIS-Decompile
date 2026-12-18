@@ -8,20 +8,23 @@
 int Contract::hoursLeft()
 
 {
-  if (*(float *)((char *)this + 0x18) == -1.0) {
+  if (this->startHour == -1.0) {
     return -1;
   }
-  return (int)(*(float *)((char *)this + 0x1c) -
-              ((float)(*(int *)(g_gameLogic + 0x184) +
-                      ((*(int *)(g_gameLogic + 0x18c) + *(int *)(g_gameLogic + 400) * 0xc) * 0x1f +
-                      *(int *)(g_gameLogic + 0x188)) * 0x18) - *(float *)((char *)this + 0x18)));
+  return (int)(this->endHour -
+              ((float)(*(int *)((char *)g_gameLogic + 0x184) +
+                      ((*(int *)((char *)g_gameLogic + 0x18c) + *(int *)((char *)g_gameLogic + 400) * 0xc) * 0x1f +
+                      *(int *)((char *)g_gameLogic + 0x188)) * 0x18) - this->startHour));
 }
 
 
-// Ghidra: void __thiscall Contract::describeThreeLines(Contract *this,bool param_1,bool param_2)
-void Contract::describeThreeLines(bool param_1, bool param_2)
+// PDB: ?describeThreeLines@Contract@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N0@Z (0x482990)
+//    = std::string __thiscall Contract::describeThreeLines(bool, bool)  (by-value sret return)
+std::string Contract::describeThreeLines(bool param_1, bool param_2)
 
 {
+  std::string _param_1_storage;
+  std::string *_param_1 = &_param_1_storage;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   bool bVar1;
@@ -68,17 +71,14 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
   local_54 = (void *)((uint)local_54 & 0xffffff00);
   local_14 = 0;
   uStack_13 = 0;
-  ghidra::str::ctor(abStack_9c,*(std::string **)((char *)this + 0x58));
-  pGVar2 = GameData::getGoodWithShortName();
+  ghidra::str::ctor(abStack_9c,(*(std::string **)&this->cargoInstance));
+  pGVar2 = GameData::getGoodWithShortName(*(std::string *)(abStack_9c));
   if (pGVar2 == (Good *)0x0) {
     debugPrint("ERROR","Unknown good type \'%s\'");
     bVar1 = cc_assert_script_compatible("Unknown good type.");
     if (!bVar1) {
       cocos2d::log("Assert failed: %s");
     }
-    *(undefined4 *)(_param_1 + 0x10) = 0;
-    *(undefined4 *)(_param_1 + 0x14) = 0xf;
-    *_param_1 = (std::string)0x0;
     ghidra::str::assign(_param_1,"Error: unknown good.",0x14);
     if (0xf < uStack_40) {
       pnVar9 = (nothrow_t *)(uStack_40 + 1);
@@ -117,9 +117,9 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
     }
     operator_delete(pvVar8,pnVar9);
   }
-  if (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 1) {
-    ghidra::str::ctor(abStack_9c,(std::string *)((char *)this + 0x20));
-    pSVar4 = GameData::getShipWithRego();
+  if (*(int *)((*(int *)&this->contractClass) + 0x18) == 1) {
+    ghidra::str::ctor(abStack_9c,(std::string *)&this->destinationRego);
+    pSVar4 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
     if (pSVar4 == (Ship *)0x0) {
       uVar11 = 0x1d;
       pcVar10 = "Error - unknown destination.\n";
@@ -157,10 +157,10 @@ void Contract::describeThreeLines(bool param_1, bool param_2)
       local_58 = 0xf;
       local_6c[0] = (void *)((uint)local_6c[0] & 0xffffff00);
     }
-    if ((in_stack_0000000c != '\0') && (*(int *)(pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8))) {
+    if ((in_stack_0000000c != '\0') && (*(int *)((char *)pSVar4 + 0x24) != *(int *)((char *)g_gameData + 0xd8))) {
       pbVar5 = (std::string *)strUsingArgs((char *)local_6c);
       local_14 = 4;
-      ghidra::str::append((std::string *)&local_54,pbVar5);
+      ghidra::str::append((std::string *)&local_54,*pbVar5);
       local_14 = 2;
 LAB_00482c64:
       if (0xf < local_58) {
@@ -193,9 +193,9 @@ LAB_00482f01:
     }
   }
   else {
-    if (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 2) {
-      ghidra::str::ctor(abStack_9c,(std::string *)((char *)this + 0x20));
-      pSVar4 = GameData::getShipWithRego();
+    if (*(int *)((*(int *)&this->contractClass) + 0x18) == 2) {
+      ghidra::str::ctor(abStack_9c,(std::string *)&this->destinationRego);
+      pSVar4 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
       if (pSVar4 != (Ship *)0x0) {
         uStack_98 = 0x482d19;
         strUsingArgs((char *)local_6c);
@@ -206,7 +206,7 @@ LAB_00482f01:
         else {
           pbVar5 = (std::string *)strUsingArgs((char *)local_3c);
           local_14 = 6;
-          ghidra::str::append((std::string *)&local_54,pbVar5);
+          ghidra::str::append((std::string *)&local_54,*pbVar5);
           local_14 = 5;
           if (0xf < local_28) {
             pnVar9 = (nothrow_t *)(local_28 + 1);
@@ -225,11 +225,11 @@ LAB_00482f01:
           local_28 = 0xf;
           local_3c[0] = (void *)((uint)local_3c[0] & 0xffffff00);
         }
-        if ((in_stack_0000000c != '\0') && (*(int *)(pSVar4 + 0x24) != *(int *)(g_gameData + 0xd8)))
+        if ((in_stack_0000000c != '\0') && (*(int *)((char *)pSVar4 + 0x24) != *(int *)((char *)g_gameData + 0xd8)))
         {
           pbVar5 = (std::string *)strUsingArgs((char *)local_3c);
           local_14 = 7;
-          ghidra::str::append((std::string *)&local_54,pbVar5);
+          ghidra::str::append((std::string *)&local_54,*pbVar5);
           local_14 = 5;
           if (0xf < local_28) {
             pnVar9 = (nothrow_t *)(local_28 + 1);
@@ -265,8 +265,8 @@ LAB_00482f01:
       pcVar10 = "Error: Unknown destination.\n";
     }
     else {
-      ghidra::str::ctor(abStack_9c,(std::string *)((char *)this + 0x38));
-      pSVar4 = GameData::getShipWithRego();
+      ghidra::str::ctor(abStack_9c,(std::string *)&this->originRego);
+      pSVar4 = GameData::getShipWithRego(*(std::string *)(abStack_9c));
       if (pSVar4 != (Ship *)0x0) {
         uStack_98 = 0x482eab;
         strUsingArgs((char *)local_3c);
@@ -274,7 +274,7 @@ LAB_00482f01:
         if (pSVar4 != ShipData::currentlyBoardedShip) {
           pbVar5 = (std::string *)strUsingArgs((char *)local_6c);
           local_14 = 9;
-          ghidra::str::append((std::string *)&local_54,pbVar5);
+          ghidra::str::append((std::string *)&local_54,*pbVar5);
           local_14 = 8;
           goto LAB_00482c64;
         }
@@ -289,12 +289,12 @@ LAB_00482f14:
   }
 LAB_00482f1c:
   if (in_stack_0000000c == '\0') {
-    ghidra::str::ctor(abStack_9c,(std::string *)(*(int *)((char *)this + 0x54) + 0x48))
+    ghidra::str::ctor(abStack_9c,(std::string *)((*(int *)&this->contractClass) + 0x48))
     ;
     local_14 = 10;
     pFVar6 = ghidra::any_singleton();
     local_14 = 0;
-    pFVar7 = (pFVar6)->getFactionForID();
+    pFVar7 = (pFVar6)->getFactionForID(*(std::string *)(abStack_9c));
     if (pFVar7 == (Faction *)0x0) {
       ghidra::str::append((std::string *)&local_54,"Error: unknown faction.",0x17);
     }
@@ -322,17 +322,11 @@ LAB_00482c8a:
       }
     }
   }
-  *(undefined4 *)(_param_1 + 0x10) = 0;
-  *(undefined4 *)(_param_1 + 0x14) = 0;
-  *(void **)_param_1 = local_54;
-  *(undefined4 *)(_param_1 + 4) = uStack_50;
-  *(undefined4 *)(_param_1 + 8) = uStack_4c;
-  *(undefined4 *)(_param_1 + 0xc) = uStack_48;
-  *(ulonglong *)(_param_1 + 0x10) = CONCAT44(uStack_40,local_44);
+  *_param_1 = *(std::string *)&local_54;
 LAB_00482ff0:
   // [seh] ExceptionList = local_1c;
   // [cookie] __security_check_cookie(local_24 ^ (uint)&stack0xfffffff0);
-  return;
+  return *_param_1;
 }
 
 
@@ -372,8 +366,8 @@ void Contract::describeShort()
   *(undefined4 *)(in_stack_00000004 + 0x14) = 0xf;
   *in_stack_00000004 = (word)0x0;
   // [seh] local_8 = 0;
-  ghidra::str::ctor(abStack_60,*(std::string **)((char *)this + 0x58));
-  pGVar5 = GameData::getGoodWithShortName();
+  ghidra::str::ctor(abStack_60,(*(std::string **)&this->cargoInstance));
+  pGVar5 = GameData::getGoodWithShortName(*(std::string *)(abStack_60));
   if (pGVar5 == (Good *)0x0) {
     debugPrint("ERROR","Unknown good: \'%s\'");
   }
@@ -407,7 +401,7 @@ void Contract::describeShort()
     operator_delete(pvVar10,pnVar11);
   }
   ghidra::str::append((std::string *)in_stack_00000004," ",1);
-  if ((*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 0) || (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 2)
+  if ((*(int *)((*(int *)&this->contractClass) + 0x18) == 0) || (*(int *)((*(int *)&this->contractClass) + 0x18) == 2)
      ) {
     pcVar7 = (char *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 1;
@@ -431,21 +425,21 @@ void Contract::describeShort()
       }
       operator_delete(pvVar10,pnVar11);
     }
-    ghidra::str::ctor(abStack_60,(std::string *)((char *)this + 0x38));
-    pSVar8 = GameData::getShipWithRego();
+    ghidra::str::ctor(abStack_60,(std::string *)&this->originRego);
+    pSVar8 = GameData::getShipWithRego(*(std::string *)(abStack_60));
     if (pSVar8 == ShipData::currentlyBoardedShip) {
       uVar13 = 8;
       pcVar12 = "`2[here]";
     }
     else {
-      pSVar9 = pSVar8 + 8;
-      if (0xf < *(uint *)(pSVar8 + 0x1c)) {
-        pSVar9 = *(Ship **)(pSVar8 + 8);
+      pSVar9 = (Ship *)((char *)pSVar8 + 8);
+      if (0xf < *(uint *)((char *)pSVar8 + 0x1c)) {
+        pSVar9 = *(Ship **)((char *)pSVar8 + 8);
       }
       ghidra::str::append
-                ((std::string *)in_stack_00000004,(char *)pSVar9,*(uint *)(pSVar8 + 0x18));
+                ((std::string *)in_stack_00000004,(char *)pSVar9,*(uint *)((char *)pSVar8 + 0x18));
       ghidra::str::append((std::string *)in_stack_00000004,"`2 (`!",6);
-      iVar1 = *(int *)(pSVar8 + 0x24);
+      iVar1 = *(int *)((char *)pSVar8 + 0x24);
       pcVar12 = (char *)(iVar1 + 0x1c);
       if (0xf < *(uint *)(iVar1 + 0x30)) {
         pcVar12 = *(char **)(iVar1 + 0x1c);
@@ -462,18 +456,18 @@ void Contract::describeShort()
   }
   ghidra::str::append((std::string *)in_stack_00000004,pcVar12,uVar13);
   ghidra::str::append((std::string *)in_stack_00000004," `2to `7",8);
-  if ((*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 1) || (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 2)
+  if ((*(int *)((*(int *)&this->contractClass) + 0x18) == 1) || (*(int *)((*(int *)&this->contractClass) + 0x18) == 2)
      ) {
-    ghidra::str::ctor(abStack_60,(std::string *)((char *)this + 0x20));
-    pSVar9 = GameData::getShipWithRego();
-    pSVar8 = pSVar9 + 8;
-    if (0xf < *(uint *)(pSVar9 + 0x1c)) {
-      pSVar8 = *(Ship **)(pSVar9 + 8);
+    ghidra::str::ctor(abStack_60,(std::string *)&this->destinationRego);
+    pSVar9 = GameData::getShipWithRego(*(std::string *)(abStack_60));
+    pSVar8 = (Ship *)((char *)pSVar9 + 8);
+    if (0xf < *(uint *)((char *)pSVar9 + 0x1c)) {
+      pSVar8 = *(Ship **)((char *)pSVar9 + 8);
     }
     ghidra::str::append
-              ((std::string *)in_stack_00000004,(char *)pSVar8,*(uint *)(pSVar9 + 0x18));
+              ((std::string *)in_stack_00000004,(char *)pSVar8,*(uint *)((char *)pSVar9 + 0x18));
     ghidra::str::append((std::string *)in_stack_00000004,"`2 (`!",6);
-    iVar1 = *(int *)(pSVar9 + 0x24);
+    iVar1 = *(int *)((char *)pSVar9 + 0x24);
     pcVar12 = (char *)(iVar1 + 0x1c);
     if (0xf < *(uint *)(iVar1 + 0x30)) {
       pcVar12 = *(char **)(iVar1 + 0x1c);
@@ -533,8 +527,8 @@ void Contract::describeShortToVector()
   *(undefined4 *)(in_stack_00000004 + 4) = 0;
   *(undefined4 *)(in_stack_00000004 + 8) = 0;
   // [seh] local_8 = 0;
-  ghidra::str::ctor(abStack_5c,*(std::string **)((char *)this + 0x58));
-  pGVar5 = GameData::getGoodWithShortName();
+  ghidra::str::ctor(abStack_5c,(*(std::string **)&this->cargoInstance));
+  pGVar5 = GameData::getGoodWithShortName(*(std::string *)(abStack_5c));
   if (pGVar5 == (Good *)0x0) {
     debugPrint("ERROR","Unknown good: \'%s\'");
   }
@@ -610,7 +604,7 @@ void Contract::describeShortToVector()
     }
     operator_delete(pvVar10,pnVar11);
   }
-  if ((*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 0) || (*(int *)(*(int *)((char *)this + 0x54) + 0x18) == 2)
+  if ((*(int *)((*(int *)&this->contractClass) + 0x18) == 0) || (*(int *)((*(int *)&this->contractClass) + 0x18) == 2)
      ) {
     pbVar8 = (std::string *)strUsingArgs((char *)&local_2c);
     // [seh] local_8 = 3;
@@ -629,15 +623,15 @@ void Contract::describeShortToVector()
       }
       operator_delete(pvVar10,pnVar11);
     }
-    ghidra::str::ctor(abStack_5c,(std::string *)((char *)this + 0x38));
-    pSVar7 = GameData::getShipWithRego();
+    ghidra::str::ctor(abStack_5c,(std::string *)&this->originRego);
+    pSVar7 = GameData::getShipWithRego(*(std::string *)(abStack_5c));
     pbVar8 = *(std::string **)(in_stack_00000004 + 4);
     if (*(std::string **)(in_stack_00000004 + 8) == pbVar8) {
       ghidra::lib::vector___Emplace_reallocate
-                (in_stack_00000004,(std::string *)pbVar8,(std::string *)(pSVar7 + 8));
+                (in_stack_00000004,(std::string *)pbVar8,(std::string *)((char *)pSVar7 + 8));
     }
     else {
-      ghidra::str::ctor(pbVar8,(std::string *)(pSVar7 + 8));
+      ghidra::str::ctor(pbVar8,(std::string *)((char *)pSVar7 + 8));
       *(int *)(in_stack_00000004 + 4) = *(int *)(in_stack_00000004 + 4) + 0x18;
     }
   }
@@ -663,7 +657,7 @@ void Contract::describeShortToVector()
       operator_delete(pvVar10,pnVar11);
     }
   }
-  iVar9 = *(int *)((char *)this + 0x54);
+  iVar9 = (*(int *)&this->contractClass);
   if ((*(int *)(iVar9 + 0x18) == 1) || (*(int *)(iVar9 + 0x18) == 2)) {
     local_1c = 0;
     uStack_18 = 0xf;
@@ -700,19 +694,19 @@ void Contract::describeShortToVector()
       }
       operator_delete(pvVar10,pnVar11);
     }
-    ghidra::str::ctor(abStack_5c,(std::string *)((char *)this + 0x20));
-    pSVar7 = GameData::getShipWithRego();
+    ghidra::str::ctor(abStack_5c,(std::string *)&this->destinationRego);
+    pSVar7 = GameData::getShipWithRego(*(std::string *)(abStack_5c));
     pbVar8 = *(std::string **)(in_stack_00000004 + 4);
     if (*(std::string **)(in_stack_00000004 + 8) == pbVar8) {
       ghidra::lib::vector___Emplace_reallocate
-                (in_stack_00000004,(std::string *)pbVar8,(std::string *)(pSVar7 + 8));
+                (in_stack_00000004,(std::string *)pbVar8,(std::string *)((char *)pSVar7 + 8));
     }
     else {
-      ghidra::str::ctor(pbVar8,(std::string *)(pSVar7 + 8));
+      ghidra::str::ctor(pbVar8,(std::string *)((char *)pSVar7 + 8));
       *(int *)(in_stack_00000004 + 4) = *(int *)(in_stack_00000004 + 4) + 0x18;
     }
-    ghidra::str::ctor(abStack_5c,(std::string *)((char *)this + 0x20));
-    GameData::getSectorOfShip();
+    ghidra::str::ctor(abStack_5c,(std::string *)&this->destinationRego);
+    GameData::getSectorOfShip(*(std::string *)(abStack_5c));
     pbVar8 = (std::string *)strUsingArgs((char *)&local_2c);
     // [seh] local_8 = 6;
     ghidra::lib::vector__push_back(in_stack_00000004,pbVar8);
@@ -730,10 +724,10 @@ void Contract::describeShortToVector()
       }
       operator_delete(pvVar10,pnVar11);
     }
-    iVar9 = *(int *)((char *)this + 0x54);
+    iVar9 = (*(int *)&this->contractClass);
   }
   if (0 < *(int *)(iVar9 + 0x44)) {
-    iVar9 = hoursLeft(this);
+    iVar9 = hoursLeft();
     if (iVar9 < 1) {
       local_1c = 0;
       uStack_18 = 0xf;
@@ -814,12 +808,12 @@ void Contract::performContractCompletion()
   undefined4 uStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
-  undefined8 local_2c;
+  ghidra_u8 local_2c;
   uint local_24;
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -827,7 +821,7 @@ void Contract::performContractCompletion()
   // [seh] local_1c = ExceptionList;
   // [cookie] local_24 = ___security_cookie ^ (uint)&stack0xfffffff0;
   // [seh] ExceptionList = &local_1c;
-  iVar8 = *(int *)((char *)this + 0x54);
+  iVar8 = (*(int *)&this->contractClass);
   local_5c = 0;
   local_60 = 0;
   iVar4 = *(int *)(iVar8 + 0x80) - *(int *)(iVar8 + 0x7c);
@@ -842,19 +836,18 @@ void Contract::performContractCompletion()
       local_14 = 0;
       pFVar1 = ghidra::any_singleton();
       local_14 = 0xffffffff;
-      (pFVar1)->setFlag();
+      (pFVar1)->setFlag(*(std::string *)(&stack0xffffff70), true);
       local_5c = local_5c + 1;
       local_58 = (Faction *)((int)local_58 + 0x18);
-      iVar8 = *(int *)((char *)this + 0x54);
+      iVar8 = (*(int *)&this->contractClass);
     } while (local_5c < (uint)((*(int *)(iVar8 + 0x80) - *(int *)(iVar8 + 0x7c)) / 0x18));
   }
-  if (0 < *(int *)((char *)this + 0x50)) {
+  if (0 < this->bonus) {
     ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Bonus",0xe);
-    (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
-    local_60 = *(int *)((char *)this + 0x50);
-    LogSystem::addLogLine
-              (this_01,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
-    iVar8 = *(int *)((char *)this + 0x54);
+    (*(BankAccount **)((char *)g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
+    local_60 = this->bonus;
+    (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
+    iVar8 = (*(int *)&this->contractClass);
   }
   local_58 = (Faction *)0x0;
   if (0 < *(int *)(iVar8 + 0x60)) {
@@ -863,47 +856,46 @@ void Contract::performContractCompletion()
     local_14 = 1;
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
     local_14 = 0xffffffff;
-    local_58 = (ghidra::Singleton<void>::instance)->getFactionForID();
-    (local_58)->modifyState(*(int *)(*(int *)((char *)this + 0x54) + 0x60));
-    iVar8 = *(int *)((char *)this + 0x54);
+    local_58 = ((FictionData *)ghidra::Singleton<void>::instance)->getFactionForID(*(std::string *)(&stack0xffffff74));
+    (local_58)->modifyState(*(int *)((*(int *)&this->contractClass) + 0x60));
+    iVar8 = (*(int *)&this->contractClass);
   }
   iVar5 = *(int *)(iVar8 + 0xa4);
   if (0 < iVar5) {
-    if (*(float *)((char *)this + 0x18) == -1.0) {
+    if (this->startHour == -1.0) {
       iVar4 = -1;
     }
     else {
       iVar5 = *(int *)(iVar8 + 0xa4);
-      iVar4 = (int)(*(float *)((char *)this + 0x1c) -
-                   ((float)(*(int *)(g_gameLogic + 0x184) +
-                           ((*(int *)(g_gameLogic + 0x18c) + *(int *)(g_gameLogic + 400) * 0xc) *
-                            0x1f + *(int *)(g_gameLogic + 0x188)) * 0x18) - *(float *)((char *)this + 0x18))
+      iVar4 = (int)(this->endHour -
+                   ((float)(*(int *)((char *)g_gameLogic + 0x184) +
+                           ((*(int *)((char *)g_gameLogic + 0x18c) + *(int *)((char *)g_gameLogic + 400) * 0xc) *
+                            0x1f + *(int *)((char *)g_gameLogic + 0x188)) * 0x18) - this->startHour)
                    );
     }
     if (*(int *)(iVar8 + 0x44) <= iVar4) {
       local_60 = local_60 + iVar5;
       ghidra::str::assign((std::string *)&stack0xffffff74,"Contract Time Bonus",0x13);
-      (*(BankAccount **)(g_gameData + 0x124))->addTransaction();
-      LogSystem::addLogLine
-                (this_02,*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224),&DAT_00000001);
+      (*(BankAccount **)((char *)g_gameData + 0x124))->addTransaction(0, 0, *(std::string *)(&stack0xffffff74));
+      (this_02)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224),(char *)&DAT_00000001);
     }
   }
   ghidra::str::ctor
-            ((std::string *)&stack0xffffff74,(std::string *)((char *)this + 0x38));
-  GameData::getShipWithRego();
+            ((std::string *)&stack0xffffff74,(std::string *)&this->originRego);
+  GameData::getShipWithRego(*(std::string *)(&stack0xffffff74));
   ghidra::str::ctor
-            ((std::string *)&stack0xffffff74,(std::string *)((char *)this + 0x20));
-  GameData::getShipWithRego();
+            ((std::string *)&stack0xffffff74,(std::string *)&this->destinationRego);
+  GameData::getShipWithRego(*(std::string *)(&stack0xffffff74));
   local_2c = 0xf00000000;
   local_3c = (void *)((uint)local_3c & 0xffffff00);
   local_14 = 2;
@@ -965,38 +957,38 @@ LAB_00483c91:
   local_a4[0] = (std::string)0x0;
   ghidra::str::assign(local_a4,"Contract Complete",0x11);
   local_14._0_1_ = 4;
-  ghidra::str::ctor(abStack_bc,(std::string *)(local_58 + 0x20));
+  ghidra::str::ctor(abStack_bc,(std::string *)((char *)local_58 + 0x20));
   local_14._0_1_ = 5;
-  pEVar3 = ghidra::Singleton<void>::instance;
+  pEVar3 = (EmailManager *)ghidra::Singleton<void>::instance;
   if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-    pEVar3 = operator_new(0x2c);
+    pEVar3 = (EmailManager *)operator_new(0x2c);
     ghidra::Singleton<void>::instance = pEVar3;
-    *pEVar3 = (byte)0x0;
-    *(undefined4 *)(pEVar3 + 4) = 0;
-    *(undefined4 *)(pEVar3 + 8) = 0;
-    *(undefined4 *)(pEVar3 + 0xc) = 0;
-    *(undefined4 *)(pEVar3 + 0x10) = 0;
-    *(undefined4 *)(pEVar3 + 0x14) = 0;
-    *(undefined4 *)(pEVar3 + 0x18) = 0;
-    *(undefined4 *)(pEVar3 + 0x1c) = 0;
-    *(undefined4 *)(pEVar3 + 0x20) = 0;
-    *(undefined4 *)(pEVar3 + 0x24) = 0;
-    *(undefined4 *)(pEVar3 + 0x28) = 0;
+    *(byte *)(pEVar3) = 0;
+    *(undefined4 *)((char *)pEVar3 + 4) = 0;
+    *(undefined4 *)((char *)pEVar3 + 8) = 0;
+    *(undefined4 *)((char *)pEVar3 + 0xc) = 0;
+    *(undefined4 *)((char *)pEVar3 + 0x10) = 0;
+    *(undefined4 *)((char *)pEVar3 + 0x14) = 0;
+    *(undefined4 *)((char *)pEVar3 + 0x18) = 0;
+    *(undefined4 *)((char *)pEVar3 + 0x1c) = 0;
+    *(undefined4 *)((char *)pEVar3 + 0x20) = 0;
+    *(undefined4 *)((char *)pEVar3 + 0x24) = 0;
+    *(undefined4 *)((char *)pEVar3 + 0x28) = 0;
   }
   local_14._0_1_ = 2;
-  (pEVar3)->addCustomEmail();
-  (this_03)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000001)
+  (pEVar3)->addCustomEmail(std::string(), std::string(), std::string());
+  (this_03)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224), (char *)&DAT_00000001)
   ;
   debugPrint("GAME","Contract completed; flags and rewards set/given.");
   ghidra::str::assign((std::string *)&stack0xffffff74,"contracts_completed",0x13);
   local_14._0_1_ = 6;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    this_00 = operator_new(0x58);
+    this_00 = (Stats *)operator_new(0x58);
     local_14._0_1_ = 7;
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
   }
   local_14._0_1_ = 2;
-  (Singleton<Stats>::instance)->addStat();
+  (Singleton<Stats>::instance)->addStat(*(std::string *)(&stack0xffffff74), 0);
   uStack_9c = 0x483e0a;
   ghidra::str::assign((std::string *)&stack0xffffff70,"",0);
   local_14._0_1_ = 8;
@@ -1005,7 +997,7 @@ LAB_00483c91:
   local_14._0_1_ = 9;
   ghidra::str::assign((std::string *)&stack0xffffff40,"commerce",8);
   local_14 = CONCAT31(local_14._1_3_,2);
-  Analytics::logEvent();
+  Analytics::logEvent(*(std::string *)(&stack0xffffff70), *(std::string *)(&stack0xffffff58), *(std::string *)(&stack0xffffff40), 0.0f);
   if (0xf < local_2c._4_4_) {
     pnVar7 = (nothrow_t *)(local_2c._4_4_ + 1);
     pvVar6 = local_3c;
@@ -1057,7 +1049,7 @@ void Contract::performContractFailure()
     ghidra::Singleton<void>::instance = operator_new(1);
   }
   ContractManager::m_contractNumber = -1;
-  iVar5 = *(int *)((char *)this + 0x54);
+  iVar5 = (*(int *)&this->contractClass);
   local_14 = 0;
   iVar3 = *(int *)(iVar5 + 0x8c) - *(int *)(iVar5 + 0x88);
   iVar4 = iVar3 >> 0x1f;
@@ -1070,8 +1062,8 @@ void Contract::performContractFailure()
       // [seh] local_8 = 0;
       pFVar1 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pFVar1)->setFlag();
-      iVar5 = *(int *)((char *)this + 0x54);
+      (pFVar1)->setFlag(*(std::string *)(&stack0xffffffb8), true);
+      iVar5 = (*(int *)&this->contractClass);
       local_14 = local_14 + 1;
       iVar4 = iVar4 + 0x18;
     } while (local_14 < (uint)((*(int *)(iVar5 + 0x8c) - *(int *)(iVar5 + 0x88)) / 0x18));
@@ -1083,23 +1075,23 @@ void Contract::performContractFailure()
     // [seh] local_8 = 1;
     if (ghidra::Singleton<void>::instance == (FictionData *)0x0) {
       ghidra::Singleton<void>::instance = operator_new(0x18);
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
       *(undefined4 *)ghidra::Singleton<void>::instance = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 4) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 8) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0xc) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x10) = 0;
-      *(undefined4 *)(ghidra::Singleton<void>::instance + 0x14) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 4) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 8) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0xc) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x10) = 0;
+      *(undefined4 *)((char *)ghidra::Singleton<void>::instance + 0x14) = 0;
     }
     // [seh] local_8 = 0xffffffff;
-    this_02 = (ghidra::Singleton<void>::instance)->getFactionForID();
-    (this_02)->modifyState(-*(int *)(*(int *)((char *)this + 0x54) + 100));
+    this_02 = ((FictionData *)ghidra::Singleton<void>::instance)->getFactionForID(*(std::string *)(&local_44));
+    (this_02)->modifyState(-*(int *)((*(int *)&this->contractClass) + 100));
   }
-  ghidra::str::ctor((std::string *)&local_44,(std::string *)((char *)this + 0x38));
-  GameData::getShipWithRego();
-  ghidra::str::ctor((std::string *)&local_44,(std::string *)((char *)this + 0x20));
-  GameData::getShipWithRego();
+  ghidra::str::ctor((std::string *)&local_44,(std::string *)&this->originRego);
+  GameData::getShipWithRego(*(std::string *)(&local_44));
+  ghidra::str::ctor((std::string *)&local_44,(std::string *)&this->destinationRego);
+  GameData::getShipWithRego(*(std::string *)(&local_44));
   local_5c = 0x484070;
   strUsingArgs((char *)&local_44);
   // [seh] local_8 = 2;
@@ -1107,27 +1099,27 @@ void Contract::performContractFailure()
   uStack_68 = 0x48409a;
   ghidra::str::assign((std::string *)&local_5c,"Contract Failed",0xf);
   // [seh] local_8._0_1_ = 3;
-  ghidra::str::ctor(abStack_74,(std::string *)(this_02 + 0x20));
+  ghidra::str::ctor(abStack_74,(std::string *)((char *)this_02 + 0x20));
   // [seh] local_8 = CONCAT31(local_8._1_3_,4);
-  pEVar2 = ghidra::Singleton<void>::instance;
+  pEVar2 = (EmailManager *)ghidra::Singleton<void>::instance;
   if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-    pEVar2 = operator_new(0x2c);
+    pEVar2 = (EmailManager *)operator_new(0x2c);
     ghidra::Singleton<void>::instance = pEVar2;
-    *pEVar2 = (byte)0x0;
-    *(undefined4 *)(pEVar2 + 4) = 0;
-    *(undefined4 *)(pEVar2 + 8) = 0;
-    *(undefined4 *)(pEVar2 + 0xc) = 0;
-    *(undefined4 *)(pEVar2 + 0x10) = 0;
-    *(undefined4 *)(pEVar2 + 0x14) = 0;
-    *(undefined4 *)(pEVar2 + 0x18) = 0;
-    *(undefined4 *)(pEVar2 + 0x1c) = 0;
-    *(undefined4 *)(pEVar2 + 0x20) = 0;
-    *(undefined4 *)(pEVar2 + 0x24) = 0;
-    *(undefined4 *)(pEVar2 + 0x28) = 0;
+    *(byte *)(pEVar2) = 0;
+    *(undefined4 *)((char *)pEVar2 + 4) = 0;
+    *(undefined4 *)((char *)pEVar2 + 8) = 0;
+    *(undefined4 *)((char *)pEVar2 + 0xc) = 0;
+    *(undefined4 *)((char *)pEVar2 + 0x10) = 0;
+    *(undefined4 *)((char *)pEVar2 + 0x14) = 0;
+    *(undefined4 *)((char *)pEVar2 + 0x18) = 0;
+    *(undefined4 *)((char *)pEVar2 + 0x1c) = 0;
+    *(undefined4 *)((char *)pEVar2 + 0x20) = 0;
+    *(undefined4 *)((char *)pEVar2 + 0x24) = 0;
+    *(undefined4 *)((char *)pEVar2 + 0x28) = 0;
   }
   // [seh] local_8 = 0xffffffff;
-  (pEVar2)->addCustomEmail();
-  (this_01)->addLogLine(*(LogPriority *)(*(int *)(g_gameData + 0xd0) + 0x224), &DAT_00000002)
+  (pEVar2)->addCustomEmail(std::string(), std::string(), std::string());
+  (this_01)->addLogLine(*(LogPriority *)(*(int *)((char *)g_gameData + 0xd0) + 0x224), (char *)&DAT_00000002)
   ;
   local_44 = 0x484151;
   debugPrint("GAME","Contract failed; flags and rewards set/given.");
@@ -1135,12 +1127,13 @@ void Contract::performContractFailure()
   ghidra::str::assign((std::string *)&local_44,"contracts_failed",0x10);
   // [seh] local_8 = 5;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    this_00 = operator_new(0x58);
+    this_00 = (Stats *)operator_new(0x58);
     // [seh] local_8 = CONCAT31(local_8._1_3_,6);
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
   }
   // [seh] local_8 = 0xffffffff;
-  (Singleton<Stats>::instance)->addStat();
+  (Singleton<Stats>::instance)->addStat(*(std::string *)(&local_44), 0);
   // [seh] ExceptionList = local_10;
   return;
 }
+

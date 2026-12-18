@@ -2,6 +2,7 @@
 #include "ois/ois.hpp"
 #include "ois/ois_globals.hpp"
 #include "ois/ghidra_lib_stubs.hpp"
+#include <map>
 
 
 // Ghidra: void __thiscall ModManager::initialise(ModManager *this)
@@ -65,7 +66,7 @@ LAB_00418614:
     operator_delete(pvVar7,pnVar8);
   }
   OSInterface::getModDirectory();
-  getFolders();
+  getFolders(std::string());
   // [seh] local_8 = 1;
   OSInterface::getModDirectory();
   // [seh] local_8._0_1_ = 2;
@@ -78,21 +79,22 @@ LAB_00418614:
       // [seh] local_8._0_1_ = 3;
       debugPrint("GAME","Checking folder: %s");
       ghidra::str::ctor(abStack_b0,(std::string *)local_2c);
-      local_7c = getModInfo();
+      local_7c = getModInfo(*(std::string *)(abStack_b0));
       if (local_7c == (Mod *)0x0) {
         debugPrint("GAME","Invalid mod: %s");
       }
       else {
-        ppAVar1 = *(AnimationFrames ***)((char *)this + 4);
-        if (*(AnimationFrames ***)((char *)this + 8) == ppAVar1) {
+        ppAVar1 = (*(AnimationFrames ***)&this->modsEnd);
+        if ((*(AnimationFrames ***)&this->modsCap) == ppAVar1) {
           ghidra::lib::vector___Emplace_reallocate
-                    ((ghidra::vector *)this,ppAVar1,(AnimationFrames **)&local_7c);
+                    ((ghidra::vector *)&this->modsBegin,ppAVar1,(AnimationFrames **)&local_7c);
         }
         else {
           *ppAVar1 = (AnimationFrames *)local_7c;
-          *(int *)((char *)this + 4) = *(int *)((char *)this + 4) + 4;
+          (*(int *)&this->modsEnd) = (*(int *)&this->modsEnd) + 4;
         }
-        if (local_7c[0x60] == (Mod)0x0) {
+        // disasm 0x4186c6: cmp byte ptr [eax+0x60], 0 (Mod::enabled byte, cf. GameLogic.cpp:601)
+        if (*(char *)((char *)local_7c + 0x60) == '\0') {
           uStack_ac = 0x4188a2;
           debugPrint("GAME","MOD: %s %s (disabled)");
         }
@@ -106,7 +108,7 @@ code_r0x0041883e:
             bVar11 = false;
             // [seh] local_8._0_1_ = 5;
             pFVar5 = cocos2d::FileUtils::getInstance();
-            cocos2d::FileUtils::addSearchPath(pFVar5,pbVar4,bVar11);
+            (pFVar5)->addSearchPath(*pbVar4,bVar11);
             pvVar7 = local_74[0];
             uVar2 = local_60;
           }
@@ -121,7 +123,7 @@ code_r0x0041883e:
             bVar11 = false;
             // [seh] local_8._0_1_ = 4;
             pFVar5 = cocos2d::FileUtils::getInstance();
-            cocos2d::FileUtils::addSearchPath(pFVar5,pbVar4,bVar11);
+            (pFVar5)->addSearchPath(*pbVar4,bVar11);
             pvVar7 = local_5c[0];
             uVar2 = local_48;
           }
@@ -179,9 +181,10 @@ code_r0x0041883e:
 
 
 // Ghidra: Mod * __thiscall ModManager::getModInfo(undefined4 param_1,basic_string<> *param_2)
-Mod * ModManager::getModInfo(undefined4 param_1, std::string * param_2)
+Mod * ModManager::getModInfo(std::string hg_pdb_p0)
 
 {
+  std::string * & param_2 = *(std::string * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   undefined4 uVar1;
   undefined4 uVar2;
@@ -330,7 +333,7 @@ LAB_00418a1f:
   }
   DVar9 = GetFileAttributesA((LPCSTR)ppppCVar8);
   if ((DVar9 != 0xffffffff) && ((DVar9 & 0x10) == 0)) {
-    pwVar7 = operator_new(100);
+    pwVar7 = (word *)operator_new(100);
     memset(pwVar7,0,100);
     *(undefined4 *)(pwVar7 + 0x14) = 0xf;
     local_7c = pwVar7 + 0x18;
@@ -347,7 +350,10 @@ LAB_00418a1f:
     *local_80 = (word)0x0;
     local_75 = 1;
     ghidra::str::ctor((std::string *)&uStack_c0,(std::string *)&local_44);
-    loadMapFromFile();
+    // free_functions.hpp now declares the PDB signature std::map<std::string, std::string>
+    // loadMapFromFile(std::string, bool).
+    *(std::map<std::string, std::string> *)local_88
+        = loadMapFromFile(*(std::string *)&uStack_c0, true);
     // [seh] local_8._0_1_ = 5;
     local_1c = 0;
     local_18 = 0xf;

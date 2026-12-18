@@ -55,7 +55,7 @@ Conversation::Conversation(undefined4 param_1, void * param_3)
   *(undefined4 *)((char *)this + 0xa8) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,7);
   ghidra::str::ctor(abStack_38,(std::string *)&param_3);
-  pGVar1 = GameData::getCharacter();
+  pGVar1 = GameData::getCharacter(*(std::string *)(abStack_38));
   *(GameCharacter **)((char *)this + 0x8c) = pGVar1;
   if (0xf < in_stack_0000001c) {
     pnVar3 = (nothrow_t *)(in_stack_0000001c + 1);

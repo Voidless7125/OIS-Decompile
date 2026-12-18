@@ -3,6 +3,7 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include "ois/ghidra_lib_stubs.hpp"
 
 class ShipInterface {
 public:
@@ -207,10 +208,38 @@ public:
     static bool doSendReadyCommand(Ship * param_1, int param_2, int param_3, int param_4);
     static bool doMoveCargo(Ship * param_1, int param_2, int param_3, int param_4);
     static bool doSendServerCommand(Ship * param_1, int param_2, int param_3, int param_4);
-    static void getShipCommandFunction(ShipCommand param_1);
+    // PDB: ?getShipCommandFunction@ShipInterface@@YA?AV?$function@$$A6A_NPAVShip@@HHH@Z@std@@W4ShipCommand@EShipCommand@@@Z
+    //    = std::function<bool(Ship*,int,int,int)> by value (sret); returns sret storage ptr
+    static ghidra::lib::function_t * getShipCommandFunction(ShipCommand param_1);
     static void stationBeepHigh(Ship * param_1);
     static void commerceBeep(Ship * param_1);
     static void soundHigh(Ship * param_1);
     static void soundLow(Ship * param_1);
     static void soundError(Ship * param_1);
 };
+
+// ---------------------------------------------------------------------------
+// Layout (verified 2026-12-16): ShipInterface has NO data members.
+//
+// The Ghidra export declares the 206 static functions above and defines 171 of
+// them (Decompile C/ois.exe/game/ShipInterface.c).  Not one of them has a
+// ShipInterface receiver: the first argument is `Ship *` in 170 functions and
+// `ShipCommand` in the remaining one.  There is no constructor, no destructor,
+// no vtable and no allocation of this class anywhere in the decompilation - all
+// 71 references to it from the other 24 dump files are either static calls
+// (Screen_Terminal.c:1431 `ShipInterface::doRotateTo(pSVar3,0,0,0);`) or
+// function-pointer stores (PresentationData.c:399
+// `in_ECX[1] = ShipInterface::doToggleMapMode;`).
+//
+// The 667 `param_1 + 0xNN` accesses in ShipInterface.cpp are therefore fields of
+// **Ship** (sizeof 0x388: GameLogic.c:6966 `operator_new(0x388)` immediately
+// followed by `(Ship *)Ship::Ship(...)`), and its `this + 0xNN` accesses are
+// locals that Ghidra named `this` (declared SpaceStation, ShipModule, Weapon,
+// SensorData, ... and reassigned inside the body), not a ShipInterface
+// receiver.  Offsets, widths, read/write counts and per-access evidence:
+// the per-member offset comments.
+//
+// Do not add members here without re-running that scan: the class is used only
+// statically, and the .cpp treats the recovered receivers as raw byte offsets.
+static_assert(sizeof(ShipInterface) == 1,
+              "ShipInterface is stateless - see the comments in this header");

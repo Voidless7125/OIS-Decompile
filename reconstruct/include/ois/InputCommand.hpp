@@ -6,5 +6,23 @@
 
 class InputCommand {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/InputCommand.c
+// (1 definition, 6 accesses -> 3 offsets) and the inlined element construction in
+// HardwareInterface.c:350-376.  sizeof(InputCommand) == 0x38 -- HardwareInterface.c:38
+// vector stride 0x38 (`/ 0x38 * 0x38`), :354 `this+0x58 += 0x38`.  No vtable.
+// Layout: int command id +0x00, std::function storage 0x24 bytes at +0x08, impl pointer
+// +0x2c, int +0x30, 4 tail padding bytes.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    int command;                               // +0x000  int command id parsed with atoi from the "CMD" serial entry [HardwareInterface.c:366]; element stride 0x38 in the +0x54 vector [HardwareInterface.c:38, :366-378]
+    char pad_0x004[4];                         // +0x004  4 bytes between command id and std::function storage (not written by HardwareInterface)
+    char functionStorage[36];                  // +0x008  std::function storage small-buffer at +0x08 (compared with this+8 in ~InputCommand) [InputCommand.c:21; HardwareInterface.c:353]
+    void * functionImpl;                       // +0x02c  pointer to std::function heap impl with vtable (+0x10 deleting destructor); init 0, destroyed in ~InputCommand [InputCommand.c:18-22; HardwareInterface.c:354-370]
+    int field_0x030;                           // +0x030  int stored alongside functionImpl when a closure is copied [HardwareInterface.c:360, :373]
+    char pad_0x034[4];                         // +0x034  4 tail padding bytes to the 0x38 element stride
+
     ~InputCommand();
 };
+
+static_assert(sizeof(InputCommand) == 0x38,
+              "InputCommand layout - see the comments in this header");

@@ -22,11 +22,11 @@ void OSInterface::initialiseOSFunctions()
   pbVar1 = (std::string *)strUsingArgs((char *)local_230,"%ls",local_218);
   if (pbVar1 != &this_006578b8) {
     // [mislabelled-dtor] word::~word((word *)&this_006578b8);
-    _this_006578b8 = *(undefined4 *)pbVar1;
+    *(undefined4 *)&this_006578b8 = *(undefined4 *)pbVar1;
     uRam006578bc = *(undefined4 *)(pbVar1 + 4);
     uRam006578c0 = *(undefined4 *)(pbVar1 + 8);
     uRam006578c4 = *(undefined4 *)(pbVar1 + 0xc);
-    _DAT_006578c8 = *(undefined8 *)(pbVar1 + 0x10);
+    DAT_006578c8 = *(undefined8 *)(pbVar1 + 0x10);
     *(undefined4 *)(pbVar1 + 0x10) = 0;
     *(undefined4 *)(pbVar1 + 0x14) = 0xf;
     *pbVar1 = (std::string)0x0;
@@ -50,9 +50,10 @@ void OSInterface::initialiseOSFunctions()
 
 
 // Ghidra: void __cdecl OSInterface::getSoundLocationForAsset(char *param_1)
-void OSInterface::getSoundLocationForAsset(char * param_1)
+std::string * OSInterface::getSoundLocationForAsset(std::string hg_pdb_p0)
 
 {
+  char * & param_1 = *(char * *)&hg_pdb_p0;
   char *pcVar1;
   std::string *in_ECX;
   nothrow_t *pnVar2;
@@ -94,9 +95,10 @@ void OSInterface::getSoundLocationForAsset(char * param_1)
 
 
 // Ghidra: void __cdecl OSInterface::getLocationForAsset(char *param_1)
-void OSInterface::getLocationForAsset(char * param_1)
+std::string * OSInterface::getLocationForAsset(std::string hg_pdb_p0)
 
 {
+  char * & param_1 = *(char * *)&hg_pdb_p0;
   char *pcVar1;
   std::string *in_ECX;
   nothrow_t *pnVar2;
@@ -137,9 +139,10 @@ void OSInterface::getLocationForAsset(char * param_1)
 
 
 // Ghidra: uchar * __cdecl OSInterface::getDataFromFile(basic_string<> *param_1)
-uchar * OSInterface::getDataFromFile(std::string * param_1)
+unsigned char * OSInterface::getDataFromFile(std::string hg_pdb_p0, long & hg_pdb_p1, bool hg_pdb_p2)
 
 {
+  std::string * & param_1 = *(std::string * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   char stack0xfffffff0[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
@@ -164,7 +167,7 @@ uchar * OSInterface::getDataFromFile(std::string * param_1)
   undefined4 uStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
-  undefined8 local_2c;
+  ghidra_u8 local_2c;
   uint local_24;
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
@@ -190,7 +193,7 @@ uchar * OSInterface::getDataFromFile(std::string * param_1)
   }
   else {
     ghidra::str::ctor(abStack_b4,(std::string *)&param_1);
-    pwVar2 = (word *)getLocationForAsset();
+    pwVar2 = (word *)getLocationForAsset(*(std::string *)(abStack_b4));
     if ((word *)&local_3c != pwVar2) {
       // [mislabelled-dtor] word::~word((word *)&local_3c);
       local_3c = *(char ****)pwVar2;
@@ -224,7 +227,7 @@ uchar * OSInterface::getDataFromFile(std::string * param_1)
   iStack_a8 = 0x590c3f;
   _File = fopen((char *)ppppcVar3,"rb");
   if (_File != (FILE *)0x0) {
-    iStack_a8 = _fileno(_File);
+    iStack_a8 = fileno(_File);  // _fileno -> fileno
     uStack_ac = 0x590c5a;
     iVar4 = fstat64i32();
     if (iVar4 != -1) {
@@ -316,7 +319,7 @@ void OSInterface::getBaseDirectory()
   local_14 = 0;
   pbVar4 = &this_006578b8;
   if (0xf < DAT_006578cc) {
-    pbVar4 = _this_006578b8;
+    pbVar4 = (std::string *)(*(undefined4 *)&this_006578b8);
   }
   pwVar5 = (word *)strUsingArgs((char *)local_240,"%s\\ObjectsInSpace\\",pbVar4,local_24);
   if (in_ECX != pwVar5) {
@@ -448,10 +451,10 @@ void OSInterface::getSaveDirectory()
 
 
 // Ghidra: void __cdecl OSInterface::listFiles(void *param_1)
-void OSInterface::listFiles(void * param_1)
+std::vector<std::string> * OSInterface::listFiles(std::string hg_pdb_p0)
 
 {
-  auto this_ = (decltype(this))this;  // [this-reuse]
+  void * & param_1 = *(void * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *this_;
   bool bVar1;
@@ -493,7 +496,7 @@ void OSInterface::listFiles(void * param_1)
         // [seh] local_8._0_1_ = 3;
         ghidra::str::ctor(abStack_2cc,(std::string *)local_2c);
         // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-        bVar1 = stringContains();
+        bVar1 = stringContains(*(std::string *)(abStack_2b4), *(std::string *)(abStack_2cc));
         if (bVar1) {
           this_ = *(std::string **)(in_ECX + 4);
           if (*(std::string **)(in_ECX + 8) == this_) {
@@ -540,22 +543,12 @@ LAB_00591259:
 }
 
 
-// Ghidra: void __cdecl OSInterface::getCorrectedWorldPosition(void)
-void OSInterface::getCorrectedWorldPosition()
+// PDB: ?getCorrectedWorldPosition@OSInterface@@SA?AVVec3@cocos2d@@V23@@Z
+//    = static cocos2d::Vec3 __cdecl OSInterface::getCorrectedWorldPosition(cocos2d::Vec3)
+// Disasm 0x591290-0x5912d8: loads float renderScale (0x6570a8), calls Vec3::operator*(float)
+// on the by-value Vec3 argument (this=&arg; sret + float pushed) and returns the result.
+cocos2d::Vec3 OSInterface::getCorrectedWorldPosition(cocos2d::Vec3 param_1)
 
 {
-  char stack0x00000004[1] = {0};  // [pseudo] address of an unnamed stack slot
-  float in_ECX;
-  // [seh] void *local_10;
-  // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
-  
-  // [seh] puStack_c = &DAT_005ccb89;
-  // [seh] local_10 = ExceptionList;
-  // [seh] ExceptionList = &local_10;
-  // [seh] local_8 = 0;
-  cocos2d::Vec3::operator*((Vec3 *)&stack0x00000004,in_ECX);
-  cocos2d::Vec3::~Vec3((Vec3 *)&stack0x00000004);
-  // [seh] ExceptionList = local_10;
-  return;
+  return param_1.operator*(OSInterface::renderScale);
 }

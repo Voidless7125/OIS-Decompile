@@ -7,4 +7,33 @@
 class LogLine {
 public:
     LogLine(void * param_2);
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `LogLine::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(LogLine * self, uint flags);
+
+    LogLine() {}
+
+// Member layout recovered from Decompile C/ois.exe/game/LogLine.c
+// (ctor :7-47, scalar deleting dtor :52-80) and callers LogSystem.c:300 / NetworkClient.c:695.
+//
+// sizeof(LogLine) == 0x34 -- LogLine.c:78 `operator_delete(this,(nothrow_t *)0x34)`;
+// LogSystem.c:300 and NetworkClient.c:695 `operator_new(0x34)` immediately before the ctor.
+// No base class, no vtable.  32-bit MSVC: pointers 4, std::string 0x18.
+//
+// Six timestamp ints +0x00..+0x14 copied from g_gameLogic's clock fields (year +0x190,
+// month +0x18c, day +0x188, hour +0x184, minute +0x180, int cast of clockAccumulator
+// +0x17c); std::string message +0x18 (size +0x28, cap +0x2c); int priority +0x30.
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    int year;                                  // +0x000  log timestamp year: copied from g_gameLogic+0x190 (GameLogic::year)  [LogLine.c:26; GameLogic.hpp year +0x190; NetworkData.c:1340]
+    int month;                                 // +0x004  log timestamp month: copied from g_gameLogic+0x18c (GameLogic::month)  [LogLine.c:27; GameLogic.hpp month +0x18c; NetworkData.c:1341]
+    int day;                                   // +0x008  log timestamp day: copied from g_gameLogic+0x188 (GameLogic::day)  [LogLine.c:28; GameLogic.hpp day +0x188; NetworkData.c:1342]
+    int hour;                                  // +0x00c  log timestamp hour: copied from g_gameLogic+0x184 (GameLogic::hour)  [LogLine.c:29; GameLogic.hpp hour +0x184; NetworkData.c:1343]
+    int minute;                                // +0x010  log timestamp minute: copied from g_gameLogic+0x180 (GameLogic::minute)  [LogLine.c:30; GameLogic.hpp minute +0x180; NetworkData.c:1344]
+    int second;                                // +0x014  log timestamp int-seconds: ctor casts g_gameLogic+0x17c (float clockAccumulator) to int  [LogLine.c:31; GameLogic.hpp clockAccumulator +0x17c; NetworkData.c:1345]
+    std::string message;                       // +0x018  std::string message text (buffer +0x18, size +0x28, cap +0x2c): ctor constructs it, callers copy it (NetworkData::sendLog, LogSystem warning list), dtor clears size/cap/byte  [LogLine.c:23, :60-77; NetworkData.c:1334-1350; LogSystem.c:318, :384-390]
+    int priority;                              // +0x030  ELogPriority::LogPriority priority (4th ctor stack arg): NetworkClient reads it as count/==4; LogSystem copies message when ==4  [LogLine.c:25; LogSystem.c:384; NetworkClient.c:704-707; NetworkData.c:1333]
 };
+
+static_assert(sizeof(LogLine) == 0x34,
+              "LogLine layout - see the comments in this header");

@@ -34,8 +34,8 @@ void HackEngine::failHack(Ship * param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if ((*(int *)(*(int *)(param_1 + 0x40) + 0x30) == 0) ||
-     (iVar7 = *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 0x30) + 0x18), iVar7 == 0)) {
+  if ((*(int *)(*(int *)((char *)param_1 + 0x40) + 0x30) == 0) ||
+     (iVar7 = *(int *)(*(int *)(*(int *)((char *)param_1 + 0x40) + 0x30) + 0x18), iVar7 == 0)) {
     uStack_58 = 0x50829f;
     debugPrint("DETAIL",
                "%s: unable to run fail hack logic due to lack of hack module or targeted ship");
@@ -45,7 +45,7 @@ void HackEngine::failHack(Ship * param_1)
   debugPrint("DETAIL","%s: Detected a ship trying to hack us. Determining response.");
   if ((iVar7 == 0) || (this_00 = *(LogSystem **)(iVar7 + 0x44), this_00 == (LogSystem *)0x0))
   goto LAB_005082a2;
-  iVar8 = *(int *)(this_00 + 0x70);
+  iVar8 = *(int *)((char *)this_00 + 0x70);
   if (iVar8 == 2) {
     uStack_58 = 0x5080fa;
     debugPrint("DETAIL","%s: Attacking this ship.");
@@ -55,16 +55,16 @@ void HackEngine::failHack(Ship * param_1)
   }
   else {
     if (iVar8 == 1) {
-      iVar8 = *(int *)(this_00 + 0x38);
+      iVar8 = *(int *)((char *)this_00 + 0x38);
       if (((iVar8 != 0) &&
           (this_00 = *(LogSystem **)(iVar8 + 0x24), this_00 != *(LogSystem **)(iVar8 + 0x1c))) &&
          (-1 < (int)this_00)) {
         uStack_58 = 0x50813c;
         debugPrint("DETAIL","%s: I\'ve been outed as a smuggler! Attacking this ship.");
         this_00 = *(LogSystem **)(iVar7 + 0x44);
-        if (*(char *)(*(int *)(this_00 + 0x38) + 0x28) != '\0') {
+        if (*(char *)(*(int *)((char *)this_00 + 0x38) + 0x28) != '\0') {
           *(undefined4 *)(iVar7 + 100) = 3;
-          *(undefined4 *)(this_00 + 0x70) = 2;
+          *(undefined4 *)((char *)this_00 + 0x70) = 2;
           iVar8 = *(int *)(iVar7 + 0x44);
           *(Ship **)(iVar8 + 0x40) = param_1;
           *(undefined1 **)(iVar8 + 0x44) = &DAT_42f00000;
@@ -77,10 +77,10 @@ void HackEngine::failHack(Ship * param_1)
       pcVar9 = (char *)0x3;
     }
     else {
-      pcVar9 = &DAT_00000002;
+      pcVar9 = (char *)&DAT_00000002;
     }
     uStack_58 = 0x50818c;
-    (this_00)->addLogLine(*(LogPriority *)(param_1 + 0x224), pcVar9);
+    (this_00)->addLogLine(*(LogPriority *)((char *)param_1 + 0x224), pcVar9);
   }
 LAB_0050818f:
   iVar7 = *(int *)(iVar7 + 0x44);
@@ -119,7 +119,7 @@ LAB_0050818f:
   // [seh] local_8._0_1_ = 1;
   pFVar3 = ghidra::any_singleton();
   // [seh] local_8 = (uint)local_8._1_3_ << 8;
-  (pFVar3)->setFlag();
+  (pFVar3)->setFlag(*(std::string *)(acStack_64), true);
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     ppppuVar5 = (undefined4 ****)local_2c[0];
@@ -145,7 +145,7 @@ void HackEngine::performHack(Ship * param_1, CommsData * param_2, BankAccount * 
 
 {
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
-  BankAccount BVar1;
+  char BVar1;
   Ship *this_00;
   GameData *pGVar2;
   Requirement *this_01;
@@ -166,7 +166,7 @@ void HackEngine::performHack(Ship * param_1, CommsData * param_2, BankAccount * 
   char *pcVar16;
   int *piVar17;
   void *pvVar18;
-  BankAccount *pBVar19;
+  char *pBVar19;
   EmailManager *extraout_ECX;
   EmailManager *extraout_ECX_00;
   LogSystem *this_03;
@@ -200,7 +200,7 @@ void HackEngine::performHack(Ship * param_1, CommsData * param_2, BankAccount * 
   uint local_14;
   // [seh] void *local_10;
   // [seh] undefined *puStack_c;
-  // [seh] undefined4 local_8;
+  undefined4 local_8;  // restored: was [seh]
   
   // [seh] local_8._0_1_ = 0xff;
   // [seh] local_8._1_3_ = 0xffffff;
@@ -208,26 +208,26 @@ void HackEngine::performHack(Ship * param_1, CommsData * param_2, BankAccount * 
   // [seh] local_10 = ExceptionList;
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if ((*(int *)(*(int *)(param_1 + 0x40) + 0x30) == 0) ||
-     (this_00 = *(Ship **)(*(int *)(*(int *)(param_1 + 0x40) + 0x30) + 0x18), this_00 == (Ship *)0x0
+  if ((*(int *)(*(int *)((char *)param_1 + 0x40) + 0x30) == 0) ||
+     (this_00 = *(Ship **)(*(int *)(*(int *)((char *)param_1 + 0x40) + 0x30) + 0x18), this_00 == (Ship *)0x0
      )) {
     debugPrint("DETAIL","%s: unable to hack due to lack of hack module or targeted ship");
     goto LAB_005091ce;
   }
-  this_02 = (param_1)->getSensorDataForShipID(*(int *)(this_00 + 0x250));
+  this_02 = (param_1)->getSensorDataForShipID(*(int *)((char *)this_00 + 0x250));
   if (this_02 == (SensorData *)0x0) {
     debugPrint("DETAIL","WARNING: No sensor data to work with for the vessel being hacked.");
     goto LAB_005091ce;
   }
-  pbVar13 = (std::string *)(this_00 + 8);
-  if ((std::string *)(this_02 + 0x48) != pbVar13) {
-    if (0xf < *(uint *)(this_00 + 0x1c)) {
+  pbVar13 = (std::string *)((char *)this_00 + 8);
+  if ((std::string *)((char *)this_02 + 0x48) != pbVar13) {
+    if (0xf < *(uint *)((char *)this_00 + 0x1c)) {
       pbVar13 = *(std::string **)pbVar13;
     }
     ghidra::str::assign
-              ((std::string *)(this_02 + 0x48),(char *)pbVar13,*(uint *)(this_00 + 0x18));
+              ((std::string *)((char *)this_02 + 0x48),(char *)pbVar13,*(uint *)((char *)this_00 + 0x18));
   }
-  pcVar24 = *(char **)(this_00 + 0x254);
+  pcVar24 = *(char **)((char *)this_00 + 0x254);
   if (0xf < *(uint *)(pcVar24 + 0x14)) {
     pcVar24 = *(char **)pcVar24;
   }
@@ -237,15 +237,15 @@ void HackEngine::performHack(Ship * param_1, CommsData * param_2, BankAccount * 
     pcVar16 = pcVar16 + 1;
   } while (cVar8 != '\0');
   ghidra::str::assign
-            ((std::string *)(this_02 + 0x60),pcVar24,(int)pcVar16 - (int)(pcVar24 + 1));
-  pbVar13 = (std::string *)(this_00 + 0x238);
-  if ((std::string *)(this_02 + 0x90) != pbVar13) {
+            ((std::string *)((char *)this_02 + 0x60),pcVar24,(int)pcVar16 - (int)(pcVar24 + 1));
+  pbVar13 = (std::string *)((char *)this_00 + 0x238);
+  if ((std::string *)((char *)this_02 + 0x90) != pbVar13) {
     pbVar9 = pbVar13;
-    if (0xf < *(uint *)(this_00 + 0x24c)) {
+    if (0xf < *(uint *)((char *)this_00 + 0x24c)) {
       pbVar9 = *(std::string **)pbVar13;
     }
     ghidra::str::assign
-              ((std::string *)(this_02 + 0x90),(char *)pbVar9,*(uint *)(this_00 + 0x248));
+              ((std::string *)((char *)this_02 + 0x90),(char *)pbVar9,*(uint *)((char *)this_00 + 0x248));
   }
   (this_02)->describe(SUB41(local_2c,0), '\0');
   // [seh] local_8 = 0;
@@ -439,7 +439,7 @@ LAB_00508412:
   }
   ghidra::str::append((std::string *)local_5c,"\n",1);
   ghidra::str::append((std::string *)local_5c,"- FLIGHT PLAN -\n",0x10);
-  if (*(int *)(*(int *)(this_00 + 0x44) + 0x10) == 0) {
+  if (*(int *)(*(int *)((char *)this_00 + 0x44) + 0x10) == 0) {
     ghidra::str::append((std::string *)local_5c,"Dest.: none filed\n",0x12);
   }
   else {
@@ -465,7 +465,7 @@ LAB_00508412:
       operator_delete(pvVar18,pnVar20);
     }
   }
-  if (*(int *)(*(int *)(this_00 + 0x44) + 8) == 0) {
+  if (*(int *)(*(int *)((char *)this_00 + 0x44) + 8) == 0) {
     ghidra::str::append((std::string *)local_5c,"Orig.: none filed\n",0x12);
   }
   else {
@@ -494,42 +494,41 @@ LAB_00508412:
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
   }
-  if (*(int *)(*(int *)(this_00 + 0x44) + 0x38) == 0) {
+  if (*(int *)(*(int *)((char *)this_00 + 0x44) + 0x38) == 0) {
     uVar23 = 0xb;
     pcVar24 = "Cargo: nil\n";
 LAB_00508a96:
     ghidra::str::append((std::string *)local_5c,pcVar24,uVar23);
 LAB_00508a9e:
     uVar23 = 0;
-    piVar17 = (int *)(*(int *)(g_gameData + 0xd8) + 0x10c);
-    if (*(int *)(*(int *)(g_gameData + 0xd8) + 0x110) - *piVar17 >> 2 != 0) {
+    piVar17 = (int *)(*(int *)((char *)g_gameData + 0xd8) + 0x10c);
+    if (*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0x110) - *piVar17 >> 2 != 0) {
       do {
         this_01 = *(Requirement **)(*(int *)(uVar23 * 4 + *piVar17) + 0x18);
         if ((this_01 == (Requirement *)0x0) ||
-           (bVar7 = Requirement::checkReq
-                              (this_01,*(CargoHold **)(*(int *)(g_gameData + 0xd0) + 0x1f8),
-                               *(BankAccount **)(g_gameData + 0x124)), bVar7)) {
+           (bVar7 = (this_01)->checkReq(*(CargoHold **)(*(int *)((char *)g_gameData + 0xd0) + 0x1f8),
+                               *(BankAccount **)((char *)g_gameData + 0x124)), bVar7)) {
           uStack_c4 = 0x508b0f;
           ghidra::str::ctor
                     ((std::string *)&pcStack_bc,
                      *(std::string **)
-                      (*(int *)(*(int *)(g_gameData + 0xd8) + 0x10c) + uVar23 * 4));
-          pGVar10 = GameData::getGoodWithShortName();
+                      (*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0x10c) + uVar23 * 4));
+          pGVar10 = GameData::getGoodWithShortName(*(std::string *)(&pcStack_bc));
           if ((pGVar10 != (Good *)0x0) &&
-             ((*(CargoHold **)(this_00 + 0x1f8) != (CargoHold *)0x0 &&
-              (iVar12 = (*(CargoHold **)(this_00 + 0x1f8))->amountHeld(*(int *)pGVar10),
+             ((*(CargoHold **)((char *)this_00 + 0x1f8) != (CargoHold *)0x0 &&
+              (iVar12 = (*(CargoHold **)((char *)this_00 + 0x1f8))->amountHeld(*(int *)pGVar10),
               0 < iVar12)))) {
             ghidra::str::append
                       ((std::string *)local_5c,
                        "WARNING: Discrepancy between listed cargo in IFF transponder, and signature from the cargo pods. Signature indicates cargo listed as contraband in this sector. Vessel may be a smugger.\n"
                        ,0xb9);
-            if ((std::string *)(g_gameLogic + 0x1ac) != pbVar13) {
-              if (0xf < *(uint *)(this_00 + 0x24c)) {
+            if ((std::string *)((char *)g_gameLogic + 0x1ac) != pbVar13) {
+              if (0xf < *(uint *)((char *)this_00 + 0x24c)) {
                 pbVar13 = *(std::string **)pbVar13;
               }
               ghidra::str::assign
-                        ((std::string *)(g_gameLogic + 0x1ac),(char *)pbVar13,
-                         *(uint *)(this_00 + 0x248));
+                        ((std::string *)((char *)g_gameLogic + 0x1ac),(char *)pbVar13,
+                         *(uint *)((char *)this_00 + 0x248));
             }
             iStack_b8 = 0x508be8;
             debugPrint("GAME","Player detected a smuggler - %s (%s)");
@@ -537,8 +536,8 @@ LAB_00508a9e:
           }
         }
         uVar23 = uVar23 + 1;
-        piVar17 = (int *)(*(int *)(g_gameData + 0xd8) + 0x10c);
-      } while (uVar23 < (uint)(*(int *)(*(int *)(g_gameData + 0xd8) + 0x110) - *piVar17 >> 2));
+        piVar17 = (int *)(*(int *)((char *)g_gameData + 0xd8) + 0x10c);
+      } while (uVar23 < (uint)(*(int *)(*(int *)((char *)g_gameData + 0xd8) + 0x110) - *piVar17 >> 2));
     }
     ghidra::str::append((std::string *)local_5c,"\n",1);
     ghidra::str::append((std::string *)local_5c,"- GENERAL -\n",0xc);
@@ -603,8 +602,8 @@ LAB_00508a9e:
       operator_delete(pvVar18,pnVar20);
     }
     ghidra::str::append((std::string *)local_5c,"Modules:\n",9);
-    piVar3 = *(int **)(*(int *)(this_00 + 0x40) + 0x40);
-    for (piVar17 = *(int **)(*(int *)(this_00 + 0x40) + 0x3c); piVar17 != piVar3;
+    piVar3 = *(int **)(*(int *)((char *)this_00 + 0x40) + 0x40);
+    for (piVar17 = *(int **)(*(int *)((char *)this_00 + 0x40) + 0x3c); piVar17 != piVar3;
         piVar17 = piVar17 + 1) {
       piVar4 = (int *)*piVar17;
       cVar8 = (**(code **)(*piVar4 + 0x14))();
@@ -675,7 +674,7 @@ LAB_00508a9e:
     local_7c = 0;
     iVar12 = 0xc;
     do {
-      iVar5 = *(int *)(this_00 + 0x1f8);
+      iVar5 = *(int *)((char *)this_00 + 0x1f8);
       if ((-1 < local_7c) &&
          (((*(int *)(iVar5 + 8) < 1 || (local_7c < *(int *)(iVar5 + 8))) &&
           (*(int *)(iVar12 + iVar5) != 0)))) {
@@ -684,10 +683,10 @@ LAB_00508a9e:
         }
         else {
           uVar23 = 0;
-          uVar21 = *(int *)(g_gameData + 0x88) - *(int *)(g_gameData + 0x84) >> 2;
+          uVar21 = *(int *)((char *)g_gameData + 0x88) - *(int *)((char *)g_gameData + 0x84) >> 2;
           if (uVar21 != 0) {
             do {
-              if (**(int **)(*(int *)(g_gameData + 0x84) + uVar23 * 4) ==
+              if (**(int **)(*(int *)((char *)g_gameData + 0x84) + uVar23 * 4) ==
                   *(int *)(*(int *)(iVar5 + iVar12) + 4)) break;
               uVar23 = uVar23 + 1;
             } while (uVar23 < uVar21);
@@ -723,7 +722,7 @@ LAB_00508a9e:
     if (!bVar7) {
       ghidra::str::append((std::string *)local_5c," - none",7);
     }
-    pEVar14 = operator_new(0xb8);
+    pEVar14 = (Email *)operator_new(0xb8);
     // [seh] local_8._0_1_ = 0x16;
     uStack_c4 = 0x508ffb;
     ghidra::str::ctor((std::string *)&pcStack_bc,(std::string *)local_5c);
@@ -734,19 +733,19 @@ LAB_00508a9e:
     uStack_f4 = 0x509028;
     ghidra::str::ctor(abStack_ec,(std::string *)local_74);
     // [seh] local_8._0_1_ = 0x19;
-    pBVar22 = param_3 + 4;
-    if (0xf < *(uint *)(param_3 + 0x18)) {
+    pBVar22 = (BankAccount *)((char *)param_3 + 4);
+    if (0xf < *(uint *)((char *)param_3 + 0x18)) {
       pBVar22 = *(BankAccount **)pBVar22;
     }
     uStack_f4 = 0;
     abStack_104[0] = (std::string)0x0;
-    pBVar19 = pBVar22;
+    pBVar19 = (char *)pBVar22;
     do {
       BVar1 = *pBVar19;
       pBVar19 = pBVar19 + 1;
     } while (BVar1 != (byte)0x0);
     uStack_110 = 0x509072;
-    ghidra::str::assign(abStack_104,(char *)pBVar22,(int)pBVar19 - (int)(pBVar22 + 1));
+    ghidra::str::assign(abStack_104,(char *)pBVar22,(int)pBVar19 - (int)((char *)pBVar22 + 1));
     // [seh] local_8._0_1_ = 0x1a;
     abStack_11c[0] = (std::string)0x0;
     ghidra::str::assign(abStack_11c,"LOCALHOST",9);
@@ -755,31 +754,31 @@ LAB_00508a9e:
     // [seh] local_8._0_1_ = 3;
     pEVar15 = extraout_ECX;
     if (ghidra::Singleton<void>::instance == (EmailManager *)0x0) {
-      pEVar15 = operator_new(0x2c);
+      pEVar15 = (EmailManager *)operator_new(0x2c);
       ghidra::Singleton<void>::instance = pEVar15;
-      *pEVar15 = (byte)0x0;
-      *(undefined4 *)(pEVar15 + 4) = 0;
-      *(undefined4 *)(pEVar15 + 8) = 0;
-      *(undefined4 *)(pEVar15 + 0xc) = 0;
-      *(undefined4 *)(pEVar15 + 0x10) = 0;
-      *(undefined4 *)(pEVar15 + 0x14) = 0;
-      *(undefined4 *)(pEVar15 + 0x18) = 0;
-      *(undefined4 *)(pEVar15 + 0x1c) = 0;
-      *(undefined4 *)(pEVar15 + 0x20) = 0;
-      *(undefined4 *)(pEVar15 + 0x24) = 0;
-      *(undefined4 *)(pEVar15 + 0x28) = 0;
+      *(byte *)(pEVar15) = 0;
+      *(undefined4 *)((char *)pEVar15 + 4) = 0;
+      *(undefined4 *)((char *)pEVar15 + 8) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0xc) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x10) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x14) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x18) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x1c) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x20) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x24) = 0;
+      *(undefined4 *)((char *)pEVar15 + 0x28) = 0;
       pEVar15 = extraout_ECX_00;
     }
     (pEVar15)->sendEmail(param_2, pEVar14);
-    (this_03)->addLogLine(*(LogPriority *)(param_1 + 0x224), &DAT_00000002);
+    (this_03)->addLogLine(*(LogPriority *)((char *)param_1 + 0x224), (char *)&DAT_00000002);
   }
   else {
-    pGVar2 = *(GameData **)(*(int *)(*(int *)(this_00 + 0x44) + 0x38) + 0x1c);
+    pGVar2 = *(GameData **)(*(int *)(*(int *)((char *)this_00 + 0x44) + 0x38) + 0x1c);
     if ((int)pGVar2 < 0) {
       pbVar11 = (std::string *)strUsingArgs((char *)local_2c);
       // [seh] local_8._0_1_ = 0xf;
 LAB_0050895a:
-      ghidra::str::append((std::string *)local_5c,pbVar11);
+      ghidra::str::append((std::string *)local_5c,*(std::string *)pbVar11);
       // [seh] local_8._0_1_ = 3;
       if (0xf < local_18) {
         pnVar20 = (nothrow_t *)(local_18 + 1);
@@ -795,9 +794,9 @@ LAB_0050895a:
       local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
       local_18 = 0xf;
       local_1c = 0;
-      pGVar2 = *(GameData **)(*(int *)(*(int *)(this_00 + 0x44) + 0x38) + 0x20);
+      pGVar2 = *(GameData **)(*(int *)(*(int *)((char *)this_00 + 0x44) + 0x38) + 0x20);
       if ((int)pGVar2 < 0) {
-        if (*(int *)(*(int *)(*(int *)(this_00 + 0x44) + 0x38) + 0x1c) == -2) {
+        if (*(int *)(*(int *)(*(int *)((char *)this_00 + 0x44) + 0x38) + 0x1c) == -2) {
           uVar23 = 0x12;
           pcVar24 = "Cargo: passengers\n";
           goto LAB_00508a96;
@@ -808,7 +807,7 @@ LAB_0050895a:
         if (pGVar10 == (Good *)0x0) goto LAB_005089f3;
         pbVar11 = (std::string *)strUsingArgs((char *)local_44);
         // [seh] local_8._0_1_ = 0x10;
-        ghidra::str::append((std::string *)local_5c,pbVar11);
+        ghidra::str::append((std::string *)local_5c,*(std::string *)pbVar11);
         // [seh] local_8._0_1_ = 3;
         uVar6 = (undefined1)local_8;
         // [seh] local_8._0_1_ = 3;
@@ -872,3 +871,4 @@ LAB_005091ce:
   // [cookie] __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;
 }
+

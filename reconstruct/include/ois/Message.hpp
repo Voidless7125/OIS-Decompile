@@ -6,5 +6,27 @@
 
 class Message {
 public:
-    Message(undefined4 param_1, void * param_3);
+// Member layout recovered from Decompile C/ois.exe/game/Message.c
+// (1 definition, 4 receiver-relative accesses -> 4 distinct offsets 0x04/+0x1c/+0x34/+0x4c
+// plus the int +0x00 written by the ctor :33) and its use as the base of Email
+// (Email.c:57 calls Message::Message; Email.c:59 writes the first own Email field at +0x64,
+// so the Message sub-object is exactly 0x64 bytes; Email.hpp keeps the same flat 0x64 pad).
+//
+// sizeof(Message) == 0x64 (100).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// No vtable / no base class.  Layout: int id +0x00 (init -1), four std::strings
+// +0x04/+0x1c/+0x34/+0x4c copy-constructed from the ctor's string arguments.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    int id;                                    // +0x000  int id/type initialised -1 by the ctor (:33); never read in this dump
+    std::string field_0x04;                    // +0x004  embedded std::string (buffer +0x04, size +0x14, cap +0x18): copy-constructed from ctor string arg (:34)
+    std::string field_0x1c;                    // +0x01c  embedded std::string (buffer +0x1c, size +0x2c, cap +0x30): copy-constructed from first stack string arg (:36-37)
+    std::string field_0x34;                    // +0x034  embedded std::string (buffer +0x34, size +0x44, cap +0x48): copy-constructed from second stack string arg (:39-40)
+    std::string field_0x4c;                    // +0x04c  embedded std::string (buffer +0x4c, size +0x5c, cap +0x60): copy-constructed from third stack string arg (:42-43)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
+    // PDB: ??0Message@@QAE@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@000@Z
+    //    = Message(int, std::string by value, std::string, std::string, std::string)
+    Message(int param_1, std::string param_2, std::string param_3, std::string param_4, std::string param_5);
+    Message() {}
+
 };
+static_assert(sizeof(Message) == 0x64, "sizeof(Message)");

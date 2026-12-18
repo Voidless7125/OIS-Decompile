@@ -6,5 +6,30 @@
 
 class EmailInstance {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/EmailInstance.c
+// (2 definitions, 52 receiver-relative accesses; own offsets 0x68..0x9c), the scalar deleting
+// dtor EmailInstance.c:78-79 (`MenuItem::~MenuItem((MenuItem *)this)` followed by
+// `operator_delete(this,(nothrow_t *)0xa0)`), and the allocation sites `operator_new(0xa0)`
+// at ComputerSystem.c:401, EmailManager.c:253 / :1026 and PresentationInterface.c:691.
+//
+// sizeof(EmailInstance) == 0xa0 (160).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// Base is MenuItem 0x68: the dtor calls MenuItem::~MenuItem(this) and the ctor re-initialises
+// MenuItem's four strings +0x04..+0x4c (size/cap +0x14..+0x18 etc.) and byte +0x64, so
+// 0x000..0x068 is one flat MenuItem base pad.  Own fields: recipient std::string +0x68,
+// field_0x80 std::string +0x80, receiveTimer float +0x98, field_0x9c byte +0x9c, tail pad.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    char pad_0x000[0x68];                      // +0x000  MenuItem base sub-object (0x68 bytes: id +0x00, label +0x04, field_0x1c, trigger +0x34, scenarioName +0x4c, byte +0x64): dtor EmailInstance.c:78 MenuItem::~MenuItem, ctor :9-21 re-initialises the base strings and byte
+    std::string recipient;                     // +0x068  embedded std::string (buffer +0x68, size +0x78, cap +0x7c): ctor empties it (:24); ComputerSystem.c:409-414 copies EmailDraft +0x1c (the "to" field) here; EmailManager::sendEmail :258-266 copies Email+0x68; addCustomEmail :1027-1033 copies g_gameData+0x124+4 (player name); dtor frees it (:44-59)
+    std::string field_0x80;                    // +0x080  embedded std::string (buffer +0x80, size +0x90, cap +0x94): ctor empties it (:27); EmailManager::sendEmail :284-292 copies Email+0xa0 here; saved/loaded by V7.c:131-136; dtor frees it (:44-54)
+    float receiveTimer;                        // +0x098  countdown timer (float): ctor writes 0xffffffff (:28), resetState sets -1.0f (EmailManager.c:22); EmailManager.c:587-640 counts it down (dt*24/60/60), starts it from +0x9c when requirements hit, and treats 0 as ready; saved/loaded by V7.c:155
+    undefined1 field_0x9c;                     // +0x09c  byte flag/optional delay: ctor zeroes it (:29); V7.c:157 reads/writes one byte; getUnreadEmailCount tests it as a byte (EmailManager.c:717), while EmailManager.c:628/:639 read a float delay at the same offset (dump type conflict)
+    char pad_0x09d[3];                         // +0x09d  tail padding to sizeof 0xa0
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     EmailInstance();
+    // MSVC scalar deleting destructor, called as a free function with the object
+    // passed first: `EmailInstance::_scalar_deleting_destructor_(this_, flags)`.
+    static void _scalar_deleting_destructor_(EmailInstance * self, uint flags);
+
 };
+static_assert(sizeof(EmailInstance) == 0xa0, "sizeof(EmailInstance)");

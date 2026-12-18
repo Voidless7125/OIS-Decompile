@@ -8,17 +8,17 @@
 void UI_SensorDisplay::cleanupRender()
 
 {
-  if (*(int **)((char *)this + 0x440) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x440) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x440) = 0;
+  if ((*(int **)&this->field_0x440) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->field_0x440) + 0x138))(1);
+    (*(undefined4 *)&this->field_0x440) = 0;
   }
-  if (*(int **)((char *)this + 0x444) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x444) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x444) = 0;
+  if ((*(int **)&this->background) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->background) + 0x138))(1);
+    (*(undefined4 *)&this->background) = 0;
   }
-  if (*(int **)((char *)this + 0x460) != (int *)0x0) {
-    (**(code **)(**(int **)((char *)this + 0x460) + 0x138))(1);
-    *(undefined4 *)((char *)this + 0x460) = 0;
+  if ((*(int **)&this->textLabel) != (int *)0x0) {
+    (**(code **)(*(*(int **)&this->textLabel) + 0x138))(1);
+    (*(undefined4 *)&this->textLabel) = 0;
   }
   return;
 }
@@ -61,9 +61,9 @@ void UI_SensorDisplay::render()
   pbVar2 = (std::string *)strUsingArgs((char *)local_2c);
   // [seh] local_8 = 0;
   // [seh] puStack_5c = (undefined4 *)0x5861fd;
-  pSVar3 = cocos2d::ui::Scale9Sprite::create(pbVar2);
+  pSVar3 = cocos2d::ui::Scale9Sprite::create(*pbVar2);
   // [seh] local_8 = 0xffffffff;
-  *(Scale9Sprite **)((char *)this + 0x444) = pSVar3;
+  this->background = pSVar3;
   if (0xf < local_18) {
     pnVar6 = (nothrow_t *)(local_18 + 1);
     pvVar5 = local_2c[0];
@@ -80,20 +80,20 @@ void UI_SensorDisplay::render()
   local_34 = 0;
   local_30 = 0;
   // [seh] local_8 = 1;
-  (**(code **)(**(int **)((char *)this + 0x444) + 0xa0))();
+  (**(code **)(*(*(int **)&this->background) + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  iVar1 = **(int **)((char *)this + 0x444);
-  cocos2d::Size::Size((Size *)&local_34,(float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4))
+  iVar1 = *(*(int **)&this->background);
+  new ((Size *)&local_34) cocos2d::Size((float)*(int *)((char *)this + 0x2a0),(float)*(int *)((char *)this + 0x2a4))
   ;
   (**(code **)(iVar1 + 0xac))();
   (**(code **)(*(int *)this + 0x10c))();
   iVar1 = *(int *)this;
-  (**(code **)(**(int **)((char *)this + 0x444) + 0xb0))();
+  (**(code **)(*(*(int **)&this->background) + 0xb0))();
   // [seh] puStack_5c = (undefined4 *)0x5862dc;
   (**(code **)(iVar1 + 0xac))();
-  ghidra::str::ctor(abStack_70,(std::string *)((char *)this + 0x448));
-  pUVar4 = UIText::create(0);
-  *(UIText **)((char *)this + 0x460) = pUVar4;
+  ghidra::str::ctor(abStack_70,(std::string *)&this->text);
+  pUVar4 = UIText::create(*(std::string *)(abStack_70), 0.0f, false);
+  this->textLabel = pUVar4;
   local_3c = 0;
   local_38 = 0;
   // [seh] local_8 = 2;
@@ -104,8 +104,8 @@ void UI_SensorDisplay::render()
   uStack_60 = 0x40000000;
   uStack_64 = 0x40000000;
   uStack_68 = 0x58635e;
-  (**(code **)(**(int **)((char *)this + 0x460) + 0x48))();
-  uStack_68 = *(undefined4 *)((char *)this + 0x460);
+  (**(code **)(*(*(int **)&this->textLabel) + 0x48))();
+  uStack_68 = (*(undefined4 *)&this->textLabel);
   uStack_6c = 0x58636e;
   (**(code **)(*(int *)this + 0x10c))();
   **(undefined1 **)((char *)this + 0x288) = 1;
@@ -143,15 +143,15 @@ void UI_SensorDisplay::specialDataCheckFunction(float param_1)
   // [seh] ExceptionList = &local_10;
   local_14 = pcVar2;
   if (ShipData::currentlyBoardedShip != (Ship *)0x0) {
-    getText(this);
+    getText();
     pbVar5 = local_2c[0];
-    pbVar6 = (std::string *)((char *)this + 0x448);
+    pbVar6 = (std::string *)&this->text;
     // [seh] local_8 = 0;
     pbVar3 = pbVar6;
-    if (0xf < *(uint *)((char *)this + 0x45c)) {
+    if (0xf < (*(uint *)((char *)&this->text + 0x14))) {
       pbVar3 = *(std::string **)pbVar6;
     }
-    bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar3,*(uint *)((char *)this + 0x458),pcVar2,unaff_EDI);
+    bVar1 = ghidra::lib::_Traits_equal___x28_x29((char *)pbVar3,(*(uint *)((char *)&this->text + 0x10)),pcVar2,unaff_EDI);
     if (!bVar1) {
       if (pbVar6 != (std::string *)local_2c) {
         pbVar3 = (std::string *)local_2c;
@@ -204,7 +204,7 @@ void UI_SensorDisplay::getText()
   undefined4 uVar12;
   std::string *pbVar13;
   double dVar14;
-  undefined1 auVar15 [16];
+  ois_xmm16 auVar15;
   float fVar16;
   std::string *in_stack_00000004;
   char *pcVar17;
@@ -247,7 +247,7 @@ void UI_SensorDisplay::getText()
   // [cookie] pcVar6 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
   local_e0 = in_stack_00000004;
-  pSVar1 = *(Ship **)(g_gameData + 0xd0);
+  pSVar1 = *(Ship **)((char *)g_gameData + 0xd0);
   local_d8 = pSVar1;
   local_14 = pcVar6;
   if (pSVar1 == (Ship *)0x0) {
@@ -255,13 +255,13 @@ void UI_SensorDisplay::getText()
     uVar18 = 0;
   }
   else {
-    if (((int *)**(int **)(pSVar1 + 0x40) != (int *)0x0) &&
-       (cVar4 = (**(code **)(*(int *)**(int **)(pSVar1 + 0x40) + 0x10))(), cVar4 != '\0')) {
+    if (((int *)**(int **)((char *)pSVar1 + 0x40) != (int *)0x0) &&
+       (cVar4 = (**(code **)(*(int *)**(int **)((char *)pSVar1 + 0x40) + 0x10))(), cVar4 != '\0')) {
       local_1c = 0;
       uStack_18 = 0xf;
       local_2c = local_2c & 0xffffff00;
       // [seh] local_8 = 0;
-      if (*(int *)(*(int *)(**(int **)(pSVar1 + 0x40) + 8) + 0xb0) == 1) {
+      if (*(int *)(*(int *)(**(int **)((char *)pSVar1 + 0x40) + 8) + 0xb0) == 1) {
         uVar18 = 0x19;
         pcVar17 = "`%Ventarii Sensors v1.01\n";
       }
@@ -270,129 +270,129 @@ void UI_SensorDisplay::getText()
         pcVar17 = "`%Ventarii Sensors v`!2.1\n";
       }
       ghidra::str::assign((std::string *)&local_2c,pcVar17,uVar18);
-      pGVar2 = *(GameObject **)(pSVar1 + 0x1ac);
-      if ((pGVar2 == (GameObject *)0x0) && (*(int *)(pSVar1 + 0x194) == 0)) {
+      pGVar2 = *(GameObject **)((char *)pSVar1 + 0x1ac);
+      if ((pGVar2 == (GameObject *)0x0) && (*(int *)((char *)pSVar1 + 0x194) == 0)) {
         ghidra::str::append((std::string *)&local_2c,"`2Nothing selected.",0x13);
       }
       else {
-        this_00 = *(SensorData **)(pSVar1 + 0x194);
+        this_00 = *(SensorData **)((char *)pSVar1 + 0x194);
         if (this_00 == (SensorData *)0x0) {
-          iVar3 = *(int *)(pGVar2 + 0x54);
+          iVar3 = *(int *)((char *)pGVar2 + 0x54);
           if (iVar3 == 0) {
             pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2Pla.: `7%s\n");
             // [seh] local_8._0_1_ = 0x24;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_44);
             pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2Cat.: `7%s\n");
             // [seh] local_8._0_1_ = 0x25;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_44);
             strUsingArgs((char *)local_5c,"%\'d");
             // [seh] local_8._0_1_ = 0x26;
-            pppppppuVar8 = local_5c;
+            pppppppuVar8 = (undefined4 *******)local_5c;
             if (0xf < local_48) {
               pppppppuVar8 = local_5c[0];
             }
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_44,"`2Dia.: `9%skm\n",pppppppuVar8);
             // [seh] local_8._0_1_ = 0x27;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [mislabelled-dtor] word::~word((word *)local_44);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_5c);
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_44,"`2Pop.: `0%0.1fk\n",
-                                  (double)*(float *)(pGVar2 + 0xc0));
+                                  (double)*(float *)((char *)pGVar2 + 0xc0));
             // [seh] local_8._0_1_ = 0x28;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_44);
             pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2Type: `#%s\n");
             // [seh] local_8._0_1_ = 0x29;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_44);
             pSVar1 = local_d8;
             (local_d8)->relativeAngleToObject(pGVar2);
             pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2Brg.: `%%%d^\n");
             // [seh] local_8._0_1_ = 0x2a;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_44);
-            cocos2d::Vec2::Vec2((Vec2 *)&local_e4,(float)*(double *)(pGVar2 + 0x20),
-                                (float)*(double *)(pGVar2 + 0x28));
+            new ((Vec2 *)&local_e4) cocos2d::Vec2((float)*(double *)((char *)pGVar2 + 0x20),
+                                (float)*(double *)((char *)pGVar2 + 0x28));
             // [seh] local_8._0_1_ = 0x2b;
-            cocos2d::Vec2::Vec2((Vec2 *)&local_ec,(float)*(double *)(pSVar1 + 0x28),
-                                (float)*(double *)(pSVar1 + 0x30));
+            new ((Vec2 *)&local_ec) cocos2d::Vec2((float)*(double *)((char *)pSVar1 + 0x28),
+                                (float)*(double *)((char *)pSVar1 + 0x30));
             // [seh] local_8._0_1_ = 0x2c;
-            fVar16 = cocos2d::Vec2::getDistance((Vec2 *)&local_ec,(Vec2 *)&local_e4);
+            fVar16 = ((Vec2 *)&local_ec)->getDistance(*(Vec2 *)&local_e4);
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_44,"`2Dist: `$%.2fGm\n",(double)fVar16);
             // [seh] local_8 = CONCAT31(local_8._1_3_,0x2d);
 LAB_00587a38:
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [mislabelled-dtor] word::~word((word *)local_44);
-            cocos2d::Vec2::~Vec2((Vec2 *)&local_ec);
-            cocos2d::Vec2::~Vec2((Vec2 *)&local_e4);
+            ((Vec2 *)&local_ec)->~Vec2();
+            ((Vec2 *)&local_e4)->~Vec2();
           }
           else if (iVar3 == 1) {
             pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`$Star `%%%s\n");
             // [seh] local_8 = CONCAT31(local_8._1_3_,0x2e);
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [mislabelled-dtor] word::~word((word *)local_44);
           }
           else if (iVar3 == 2) {
             pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2Moon: `7%s\n");
             // [seh] local_8._0_1_ = 0x2f;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_44);
             pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2Orbt: `7%s\n");
             // [seh] local_8._0_1_ = 0x30;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_44);
             strUsingArgs((char *)local_5c,"%\'d");
             // [seh] local_8._0_1_ = 0x31;
-            pppppppuVar8 = local_5c;
+            pppppppuVar8 = (undefined4 *******)local_5c;
             if (0xf < local_48) {
               pppppppuVar8 = local_5c[0];
             }
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_44,"`2Dia.: `9%skm\n",pppppppuVar8);
             // [seh] local_8._0_1_ = 0x32;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [mislabelled-dtor] word::~word((word *)local_44);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_5c);
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_a4,"`2Pop.: `0%0.1fk\n",
-                                  (double)*(float *)(pGVar2 + 0xc0));
+                                  (double)*(float *)((char *)pGVar2 + 0xc0));
             // [seh] local_8._0_1_ = 0x33;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word(local_a4);
             pbVar7 = (std::string *)strUsingArgs((char *)local_bc,"`2Type: `#%s\n");
             // [seh] local_8._0_1_ = 0x34;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_bc);
             pSVar1 = local_d8;
             (local_d8)->relativeAngleToObject(pGVar2);
             pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2Brg.: `%%%d^\n");
             // [seh] local_8._0_1_ = 0x35;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0;
             // [mislabelled-dtor] word::~word((word *)local_44);
-            cocos2d::Vec2::Vec2((Vec2 *)&local_e4,(float)*(double *)(pGVar2 + 0x20),
-                                (float)*(double *)(pGVar2 + 0x28));
+            new ((Vec2 *)&local_e4) cocos2d::Vec2((float)*(double *)((char *)pGVar2 + 0x20),
+                                (float)*(double *)((char *)pGVar2 + 0x28));
             // [seh] local_8._0_1_ = 0x36;
-            cocos2d::Vec2::Vec2((Vec2 *)&local_ec,(float)*(double *)(pSVar1 + 0x28),
-                                (float)*(double *)(pSVar1 + 0x30));
+            new ((Vec2 *)&local_ec) cocos2d::Vec2((float)*(double *)((char *)pSVar1 + 0x28),
+                                (float)*(double *)((char *)pSVar1 + 0x30));
             // [seh] local_8._0_1_ = 0x37;
-            fVar16 = cocos2d::Vec2::getDistance((Vec2 *)&local_ec,(Vec2 *)&local_e4);
+            fVar16 = ((Vec2 *)&local_ec)->getDistance(*(Vec2 *)&local_e4);
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_44,"`2Dist: `$%.2fGm\n",(double)fVar16);
             // [seh] local_8 = CONCAT31(local_8._1_3_,0x38);
@@ -403,13 +403,13 @@ LAB_00587a38:
           bVar5 = (this_00)->isSynthetic();
           if (bVar5) {
             ghidra::str::ctor
-                      ((std::string *)local_74,(std::string *)(this_00 + 0x90));
+                      ((std::string *)local_74,(std::string *)((char *)this_00 + 0x90));
             pSVar1 = local_d8;
             local_94 = 0;
             local_90 = 0xf;
             local_a4[0] = (word)0x0;
             // [seh] local_8._0_1_ = 2;
-            if (*(char *)(*(int *)(local_d8 + 0x194) + 0x45) == '\0') {
+            if (*(char *)(*(int *)((char *)local_d8 + 0x194) + 0x45) == '\0') {
 LAB_005866c0:
               pcVar6 = "`2Type: `$Unknown\n";
               uVar18 = 0x12;
@@ -417,7 +417,7 @@ LAB_005866c7:
               ghidra::str::append((std::string *)&local_2c,pcVar6,uVar18);
             }
             else {
-              iVar3 = *(int *)(*(int *)(local_d8 + 0x194) + 0xe0);
+              iVar3 = *(int *)(*(int *)((char *)local_d8 + 0x194) + 0xe0);
               if (iVar3 == 5) {
                 uVar18 = 0x11;
                 pcVar6 = "`2Type: `$Beacon\n";
@@ -437,7 +437,7 @@ LAB_005866c7:
               ghidra::str::append((std::string *)&local_2c,"`2Type: `^Derelict\n",0x13);
               pbVar7 = (std::string *)strUsingArgs((char *)local_5c,"`2Name: `!%s\n");
               // [seh] local_8._0_1_ = 3;
-              ghidra::str::append((std::string *)&local_2c,pbVar7);
+              ghidra::str::append((std::string *)&local_2c,*pbVar7);
               // [seh] local_8._0_1_ = 2;
               if (0xf < local_48) {
                 pnVar11 = (nothrow_t *)(local_48 + 1);
@@ -455,7 +455,7 @@ LAB_005866c7:
             }
             pbVar7 = (std::string *)strUsingArgs((char *)local_5c,"`2Reg.: `9%s\n");
             // [seh] local_8._0_1_ = 4;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 2;
             if (0xf < local_48) {
               pnVar11 = (nothrow_t *)(local_48 + 1);
@@ -474,7 +474,7 @@ LAB_005866c7:
             // [seh] local_8._0_1_ = 5;
             pbVar7 = (std::string *)strUsingArgs((char *)local_8c,"`2Sol.: %s\n");
             // [seh] local_8._0_1_ = 6;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 5;
             if (0xf < local_78) {
               pnVar11 = (nothrow_t *)(local_78 + 1);
@@ -506,13 +506,10 @@ LAB_005866c7:
               }
               operator_delete(pppppppuVar8,pnVar11);
             }
-            auVar15 = ZEXT416((uint)(float)((double)*(float *)(this_00 + 0x108) +
-                                           *(double *)(this_00 + 0x18)));
-            Ship::trueAngleToPosition
-                      (pSVar1,(float)((double)*(float *)(this_00 + 0x104) +
-                                     *(double *)(this_00 + 0x10)),
-                       (float)((double)*(float *)(this_00 + 0x108) + *(double *)(this_00 + 0x18)));
-            dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar1 + 0x120);
+            auVar15 = ZEXT416((uint)(float)((double)*(float *)((char *)this_00 + 0x108) +
+                                           *(double *)((char *)this_00 + 0x18)));
+            (pSVar1)->trueAngleToPosition(Vec2());
+            dVar14 = auVar15._0_8_ - (double)*(float *)((char *)pSVar1 + 0x120);
             if (dVar14 < 0.0) {
               dVar14 = dVar14 + 360.0;
             }
@@ -520,17 +517,17 @@ LAB_005866c7:
             if ((Ship *)(int)dVar14 != (Ship *)0x167) {
               local_d8 = (Ship *)(int)dVar14;
             }
-            local_e4 = (float)((double)*(float *)(this_00 + 0x104) + *(double *)(this_00 + 0x10));
-            local_e0 = (std::string *)
-                       (float)((double)*(float *)(this_00 + 0x108) + *(double *)(this_00 + 0x18));
-            local_ec = (float)*(double *)(pSVar1 + 0x28);
-            local_e8 = (float)*(double *)(pSVar1 + 0x30);
+            local_e4 = (float)((double)*(float *)((char *)this_00 + 0x104) + *(double *)((char *)this_00 + 0x10));
+            *(float *)&local_e0 =
+                       (float)((double)*(float *)((char *)this_00 + 0x108) + *(double *)((char *)this_00 + 0x18));
+            local_ec = (float)*(double *)((char *)pSVar1 + 0x28);
+            local_e8 = (float)*(double *)((char *)pSVar1 + 0x30);
             // [seh] local_8._0_1_ = 8;
-            fVar16 = cocos2d::Vec2::getDistance((Vec2 *)&local_ec,(Vec2 *)&local_e4);
+            fVar16 = ((Vec2 *)&local_ec)->getDistance(*(Vec2 *)&local_e4);
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_5c,"`2Dist: `$%0.2fGm\n",(double)fVar16);
             // [seh] local_8._0_1_ = 9;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 8;
             if (0xf < local_48) {
               pnVar11 = (nothrow_t *)(local_48 + 1);
@@ -548,7 +545,7 @@ LAB_005866c7:
             // [seh] local_8._0_1_ = 2;
             pbVar7 = (std::string *)strUsingArgs((char *)local_5c,"`2Brg.: `%%%d^\n");
             // [seh] local_8._0_1_ = 10;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 2;
             if (0xf < local_48) {
               pnVar11 = (nothrow_t *)(local_48 + 1);
@@ -563,14 +560,14 @@ LAB_005866c7:
               }
               operator_delete(pppppppuVar8,pnVar11);
             }
-            fVar16 = *(float *)(this_00 + 0x40);
+            fVar16 = *(float *)((char *)this_00 + 0x40);
             if (1.0 <= fVar16) {
               strUsingArgs((char *)local_5c,"`7%.0f`2s ago",(double)fVar16);
               // [seh] local_8._0_1_ = 0xb;
             }
             pbVar7 = (std::string *)strUsingArgs((char *)local_8c,"`2LDT.: %s\n");
             // [seh] local_8 = 0xc;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8 = CONCAT31(local_8._1_3_,0xb);
             if (0xf < local_78) {
               pnVar11 = (nothrow_t *)(local_78 + 1);
@@ -602,10 +599,10 @@ LAB_005866c7:
               }
               operator_delete(pppppppuVar8,pnVar11);
             }
-            if (*(int *)(*(int *)(pSVar1 + 0x194) + 0xe0) == 6) {
+            if (*(int *)(*(int *)((char *)pSVar1 + 0x194) + 0xe0) == 6) {
               pbVar7 = (std::string *)strUsingArgs((char *)local_5c,"`2Crg.: %s\n");
               // [seh] local_8 = CONCAT31(local_8._1_3_,0xd);
-              ghidra::str::append((std::string *)&local_2c,pbVar7);
+              ghidra::str::append((std::string *)&local_2c,*pbVar7);
               if (0xf < local_48) {
                 pnVar11 = (nothrow_t *)(local_48 + 1);
                 pppppppuVar8 = local_5c[0];
@@ -636,17 +633,17 @@ LAB_005866c7:
           }
           else {
             local_d9 = '\0';
-            if ((*(int *)(this_00 + 0x130) != 0) &&
-               ((iVar3 = *(int *)(*(int *)(*(int *)(this_00 + 0x130) + 0x254) + 0x158), iVar3 == 0
+            if ((*(int *)((char *)this_00 + 0x130) != 0) &&
+               ((iVar3 = *(int *)(*(int *)(*(int *)((char *)this_00 + 0x130) + 0x254) + 0x158), iVar3 == 0
                 || (iVar3 == 4)))) {
               local_d9 = '\x01';
             }
             ghidra::str::ctor
-                      ((std::string *)local_5c,(std::string *)(this_00 + 0x48));
+                      ((std::string *)local_5c,(std::string *)((char *)this_00 + 0x48));
             // [seh] local_8._0_1_ = 0xe;
-            ghidra::str::ctor(local_bc,(std::string *)(this_00 + 0x60));
+            ghidra::str::ctor(local_bc,(std::string *)((char *)this_00 + 0x60));
             // [seh] local_8._0_1_ = 0xf;
-            ghidra::str::ctor(local_d4,(std::string *)(this_00 + 0x90));
+            ghidra::str::ctor(local_d4,(std::string *)((char *)this_00 + 0x90));
             local_94 = 0;
             local_90 = 0xf;
             local_a4[0] = (word)0x0;
@@ -656,14 +653,14 @@ LAB_005866c7:
             local_8c[0] = (void *)((uint)local_8c[0] & 0xffffff00);
             ghidra::str::assign((std::string *)local_8c,"Unknown",7);
             // [seh] local_8._0_1_ = 0x12;
-            if ((*(int *)(this_00 + 0x130) == 0) || (*(float *)(this_00 + 0x38) == -1.0)) {
-              if (*(float *)(this_00 + 0x38) == -1.0) {
+            if ((*(int *)((char *)this_00 + 0x130) == 0) || (*(float *)((char *)this_00 + 0x38) == -1.0)) {
+              if (*(float *)((char *)this_00 + 0x38) == -1.0) {
                 ghidra::str::assign((std::string *)local_8c,"Unknown",7);
               }
             }
             else {
               pbVar7 = (std::string *)
-                       strUsingArgs((char *)local_74,"%.0f^",(double)*(float *)(this_00 + 0x38));
+                       strUsingArgs((char *)local_74,"%.0f^",(double)*(float *)((char *)this_00 + 0x38));
               ghidra::lib::basic_string__operator_x3d((std::string *)local_8c,pbVar7);
               if (0xf < local_60) {
                 pnVar11 = (nothrow_t *)(local_60 + 1);
@@ -681,7 +678,7 @@ LAB_005866c7:
             }
             pbVar7 = (std::string *)strUsingArgs((char *)local_74,"`2Name: `7%s\n");
             // [seh] local_8._0_1_ = 0x13;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0x12;
             if (0xf < local_60) {
               pnVar11 = (nothrow_t *)(local_60 + 1);
@@ -698,7 +695,7 @@ LAB_005866c7:
             }
             pbVar7 = (std::string *)strUsingArgs((char *)local_74,"`2Clss: `7%s\n");
             // [seh] local_8._0_1_ = 0x14;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0x12;
             if (0xf < local_60) {
               pnVar11 = (nothrow_t *)(local_60 + 1);
@@ -713,11 +710,11 @@ LAB_005866c7:
               }
               operator_delete(pvVar10,pnVar11);
             }
-            iVar3 = *(int *)(this_00 + 0xd8);
+            iVar3 = *(int *)((char *)this_00 + 0xd8);
             if (((iVar3 == 1) || (iVar3 == 3)) || (iVar3 == 2)) {
               pbVar7 = (std::string *)strUsingArgs((char *)local_74,"`2Aff.: `7%s\n");
               // [seh] local_8._0_1_ = 0x15;
-              ghidra::str::append((std::string *)&local_2c,pbVar7);
+              ghidra::str::append((std::string *)&local_2c,*pbVar7);
               // [seh] local_8._0_1_ = 0x12;
               if (0xf < local_60) {
                 pnVar11 = (nothrow_t *)(local_60 + 1);
@@ -735,7 +732,7 @@ LAB_005866c7:
             }
             pbVar7 = (std::string *)strUsingArgs((char *)local_74,"`2Reg.: `9%s\n");
             // [seh] local_8._0_1_ = 0x16;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0x12;
             if (0xf < local_60) {
               pnVar11 = (nothrow_t *)(local_60 + 1);
@@ -754,7 +751,7 @@ LAB_005866c7:
             // [seh] local_8._0_1_ = 0x17;
             pbVar7 = (std::string *)strUsingArgs((char *)local_74,"`2Sol.: %s\n");
             // [seh] local_8._0_1_ = 0x18;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0x17;
             if (0xf < local_60) {
               pnVar11 = (nothrow_t *)(local_60 + 1);
@@ -787,13 +784,10 @@ LAB_005866c7:
               operator_delete(pvVar10,pnVar11);
             }
             pSVar1 = local_d8;
-            auVar15 = ZEXT416((uint)(float)((double)*(float *)(this_00 + 0x108) +
-                                           *(double *)(this_00 + 0x18)));
-            Ship::trueAngleToPosition
-                      (local_d8,(float)((double)*(float *)(this_00 + 0x104) +
-                                       *(double *)(this_00 + 0x10)),
-                       (float)((double)*(float *)(this_00 + 0x108) + *(double *)(this_00 + 0x18)));
-            dVar14 = auVar15._0_8_ - (double)*(float *)(pSVar1 + 0x120);
+            auVar15 = ZEXT416((uint)(float)((double)*(float *)((char *)this_00 + 0x108) +
+                                           *(double *)((char *)this_00 + 0x18)));
+            (local_d8)->trueAngleToPosition(Vec2());
+            dVar14 = auVar15._0_8_ - (double)*(float *)((char *)pSVar1 + 0x120);
             if (dVar14 < 0.0) {
               dVar14 = dVar14 + 360.0;
             }
@@ -801,17 +795,17 @@ LAB_005866c7:
             if ((Ship *)(int)dVar14 != (Ship *)0x167) {
               local_d8 = (Ship *)(int)dVar14;
             }
-            local_ec = (float)((double)*(float *)(this_00 + 0x104) + *(double *)(this_00 + 0x10));
-            local_e8 = (float)((double)*(float *)(this_00 + 0x108) + *(double *)(this_00 + 0x18));
-            local_e4 = (float)*(double *)(pSVar1 + 0x28);
-            pbVar13 = (std::string *)(float)*(double *)(pSVar1 + 0x30);
+            local_ec = (float)((double)*(float *)((char *)this_00 + 0x104) + *(double *)((char *)this_00 + 0x10));
+            local_e8 = (float)((double)*(float *)((char *)this_00 + 0x108) + *(double *)((char *)this_00 + 0x18));
+            local_e4 = (float)*(double *)((char *)pSVar1 + 0x28);
+            *(float *)&pbVar13 = (float)*(double *)((char *)pSVar1 + 0x30);
             // [seh] local_8._0_1_ = 0x1a;
-            local_e0 = pbVar13;
-            fVar16 = cocos2d::Vec2::getDistance((Vec2 *)&local_e4,(Vec2 *)&local_ec);
+            *(float *)&local_e0 = *(float *)&pbVar13;
+            fVar16 = ((Vec2 *)&local_e4)->getDistance(*(Vec2 *)&local_ec);
             pbVar7 = (std::string *)
                      strUsingArgs((char *)local_44,"`2Dist: `$%0.2fGm\n",(double)fVar16);
             // [seh] local_8._0_1_ = 0x1b;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0x1a;
             if (0xf < local_30) {
               pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -829,7 +823,7 @@ LAB_005866c7:
             // [seh] local_8._0_1_ = 0x12;
             pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2Brg.: `%%%d^\n");
             // [seh] local_8._0_1_ = 0x1c;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8._0_1_ = 0x12;
             if (0xf < local_30) {
               pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -845,14 +839,14 @@ LAB_005866c7:
               operator_delete(pvVar10,pnVar11);
             }
             if (local_d9 != '\0') {
-              if ((*(Ship **)(this_00 + 0x130) == (Ship *)0x0) ||
-                 ((*(Ship **)(this_00 + 0x130))->getSpeed(), (float)pbVar13 <= 0.0)) {
+              if ((*(Ship **)((char *)this_00 + 0x130) == (Ship *)0x0) ||
+                 ((*(Ship **)((char *)this_00 + 0x130))->getSpeed(), *(float *)&pbVar13 <= 0.0)) {
                 ghidra::str::append((std::string *)&local_2c,"`2Hdg.: `7unknown\n",0x12);
               }
               else {
                 pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2Hdg.: `!%s\n");
                 // [seh] local_8._0_1_ = 0x1d;
-                ghidra::str::append((std::string *)&local_2c,pbVar7);
+                ghidra::str::append((std::string *)&local_2c,*pbVar7);
                 // [seh] local_8._0_1_ = 0x12;
                 if (0xf < local_30) {
                   pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -869,14 +863,14 @@ LAB_005866c7:
                 }
               }
             }
-            fVar16 = *(float *)(this_00 + 0x40);
+            fVar16 = *(float *)((char *)this_00 + 0x40);
             if (1.0 <= fVar16) {
               strUsingArgs((char *)local_44,"`7%.0f`2s ago",(double)fVar16);
               // [seh] local_8._0_1_ = 0x1e;
             }
             pbVar7 = (std::string *)strUsingArgs((char *)local_74,"`2LDT.: %s");
             // [seh] local_8 = 0x1f;
-            ghidra::str::append((std::string *)&local_2c,pbVar7);
+            ghidra::str::append((std::string *)&local_2c,*pbVar7);
             // [seh] local_8 = CONCAT31(local_8._1_3_,0x1e);
             if (0xf < local_60) {
               pnVar11 = (nothrow_t *)(local_60 + 1);
@@ -908,10 +902,10 @@ LAB_005866c7:
               }
               operator_delete(pvVar10,pnVar11);
             }
-            if (((local_d9 != '\0') && (*(int *)(this_00 + 0x130) != 0)) &&
-               (*(char *)(*(int *)(*(int *)(this_00 + 0x130) + 0x40) + 0x34) != '\0')) {
+            if (((local_d9 != '\0') && (*(int *)((char *)this_00 + 0x130) != 0)) &&
+               (*(char *)(*(int *)(*(int *)((char *)this_00 + 0x130) + 0x40) + 0x34) != '\0')) {
               ghidra::str::append((std::string *)&local_2c,"\n",1);
-              iVar3 = *(int *)(*(int *)(this_00 + 0x130) + 0x44);
+              iVar3 = *(int *)(*(int *)((char *)this_00 + 0x130) + 0x44);
               if (((iVar3 == 0) || (*(int *)(iVar3 + 0x124) == 0)) ||
                  (*(char *)(*(int *)(iVar3 + 0x124) + 0x160) == '\0')) {
                 uVar12 = 0x37;
@@ -921,7 +915,7 @@ LAB_005866c7:
                 }
                 pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2From: `%c%s\n",uVar9);
                 // [seh] local_8._0_1_ = 0x22;
-                ghidra::str::append((std::string *)&local_2c,pbVar7);
+                ghidra::str::append((std::string *)&local_2c,*pbVar7);
                 // [seh] local_8._0_1_ = 0x12;
                 if (0xf < local_30) {
                   pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -936,7 +930,7 @@ LAB_005866c7:
                   }
                   operator_delete(pvVar10,pnVar11);
                 }
-                if (*(int *)(*(int *)(*(int *)(this_00 + 0x130) + 0x44) + 0x10) != 0) {
+                if (*(int *)(*(int *)(*(int *)((char *)this_00 + 0x130) + 0x44) + 0x10) != 0) {
                   uVar12 = 0x21;
                 }
                 pbVar7 = (std::string *)strUsingArgs((char *)local_44,"`2Dest: `%c%s",uVar12);
@@ -963,7 +957,7 @@ LAB_005866c7:
                 pbVar7 = (std::string *)
                          strUsingArgs((char *)local_44,"`2From: `%c%s\n",uVar9,local_d8);
                 // [seh] local_8._0_1_ = 0x20;
-                ghidra::str::append((std::string *)&local_2c,pbVar7);
+                ghidra::str::append((std::string *)&local_2c,*pbVar7);
                 // [seh] local_8._0_1_ = 0x12;
                 if (0xf < local_30) {
                   pnVar11 = (nothrow_t *)(local_30 + 1);
@@ -978,7 +972,7 @@ LAB_005866c7:
                   }
                   operator_delete(pvVar10,pnVar11);
                 }
-                iVar3 = *(int *)(*(int *)(this_00 + 0x130) + 0x44);
+                iVar3 = *(int *)(*(int *)((char *)this_00 + 0x130) + 0x44);
                 local_e0 = *(std::string **)(iVar3 + 0xbc);
                 bVar5 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar6,unaff_EDI);
                 if (bVar5) {
@@ -998,7 +992,7 @@ LAB_005866c7:
                          strUsingArgs((char *)local_44,"`2Dest: `%c%s",uVar12,local_d8);
                 // [seh] local_8 = CONCAT31(local_8._1_3_,0x21);
               }
-              ghidra::str::append((std::string *)&local_2c,pbVar7);
+              ghidra::str::append((std::string *)&local_2c,*pbVar7);
               if (0xf < local_30) {
                 pnVar11 = (nothrow_t *)(local_30 + 1);
                 pvVar10 = local_44[0];

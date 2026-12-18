@@ -6,8 +6,31 @@
 
 class UI_SensorSelect {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_SensorSelect.c
+// (4 definitions, 66 receiver-relative accesses -> 5 distinct own offsets >= 0x428) and the
+// factory Screen_Custom.c:501-513 (`operator_new(0x440)`, ScreenElement ctor, vftable,
+// +0x428/+0x42c zeroed, +0x430 = 0xffffffff, three zeroed vector words +0x434/+0x438/+0x43c)
+// plus the vector deleting dtor UI_SensorSelect.c:33 (`operator_delete(this, 0x440)`).
+//
+// sizeof(UI_SensorSelect) == 0x440 (1088).  32-bit MSVC: pointers 4 bytes, int 4.
+// Base is ScreenElement 0x428 (Screen_Custom.c:504-507; dtor UI_SensorSelect.c:29-31 resets
+// ScreenElement::vftable and destroys Widget at +0x290 / Node at +0x000). Flat-header pad
+// 0x000..0x428.  Accesses below 0x428 (vtable slots +0x108/+0x10c/+0x290, dirty byte +0x288,
+// Widget size +0x2a0/+0x2a4) are inherited ScreenElement fields.
+// Own layout: background Scale9Sprite*, list UIText*, selected entry index, and a
+// std::vector<SensorSelectionElement> triple (element stride 0x1c).
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, dirty byte +0x288, content size +0x2a0/+0x2a4); factory Screen_Custom.c:504-507, dtor UI_SensorSelect.c:29-31
+    Scale9Sprite * background;                 // +0x428  screen background Scale9Sprite: zeroed by the factory (Screen_Custom.c:508); render creates it from strUsingArgs (:407-411), sizes it to the Widget size (:432-434) and parents it (:435/:510-511); the dtor releases it through vtable +0x138 (:20-23)
+    UIText * textLabel;                        // +0x42c  sensor list text UIText: zeroed by the factory (Screen_Custom.c:509); render builds the list string, creates it with UIText::create(0) (:499-500), sets its position through vtable +0xa0/+0x48 (:504-506) and parents it (:507); the dtor releases it (:24-27)
+    int selectedIndex;                         // +0x430  selected entry index: factory initialises it to 0xffffffff (Screen_Custom.c:510); renderDesiredText resets it to -1 (:102) and stores the index of the currently selected sensor entry (:202, :304); render uses it to pick the visible window of 1.0/7.0-line rows (:452-466)
+    void * optionsBegin;                       // +0x434  std::vector<SensorSelectionElement> begin (element stride 0x1c, three plain void* words): zeroed by the factory (Screen_Custom.c:511); renderDesiredText collects the sensor entries here (:157-203, :272-305) and replaces them via _Assign_range (:358); render counts (end - begin)/0x1c (:450, :495); the dtor calls vector<>::_Tidy (:28)
+    void * optionsEnd;                         // +0x438  std::vector<SensorSelectionElement> end: zeroed by the factory (Screen_Custom.c:512); compared against begin as (end - begin)/0x1c in renderDesiredText's element-count equality check (:325, :349) and in render's row loop (:450, :495)
+    void * optionsCap;                         // +0x43c  std::vector<SensorSelectionElement> capacity: zeroed by the factory (Screen_Custom.c:513); only used through the vector operations (_Emplace_reallocate / _Assign_range / _Tidy) inside this dump
+
     bool renderDesiredText();
     void render();
     void specialDataCheckFunction(float param_1);
     static undefined4 vftable;  // data symbol used as UI_SensorSelect::vftable
 };
+static_assert(sizeof(UI_SensorSelect) == 0x440, "sizeof(UI_SensorSelect)");

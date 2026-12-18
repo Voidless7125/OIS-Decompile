@@ -13,11 +13,11 @@ Faction::~Faction()
   void *pvVar3;
   nothrow_t *pnVar4;
   
-  ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0xbc));
-  ghidra::lib::vector___Tidy((ghidra::vector *)((char *)this + 0xb0));
-  pvVar1 = *(void **)((char *)this + 0xa4);
+  ghidra::lib::vector___Tidy((ghidra::vector *)&this->field_0xbcBegin);
+  ghidra::lib::vector___Tidy((ghidra::vector *)&this->field_0xb0Begin);
+  pvVar1 = this->field_0xa4Begin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(((*(int *)((char *)this + 0xac) - (int)pvVar1) / 0xc) * 0xc);
+    pnVar4 = (nothrow_t *)((((*(int *)&this->field_0xa4Cap) - (int)pvVar1) / 0xc) * 0xc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -25,13 +25,13 @@ Faction::~Faction()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_0049c642;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0xa4) = 0;
-    *(undefined4 *)((char *)this + 0xa8) = 0;
-    *(undefined4 *)((char *)this + 0xac) = 0;
+    (*(undefined4 *)&this->field_0xa4Begin) = 0;
+    (*(undefined4 *)&this->field_0xa4End) = 0;
+    (*(undefined4 *)&this->field_0xa4Cap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x98);
+  pvVar1 = this->interestRatesBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0xa0) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)&this->interestRatesCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -39,13 +39,13 @@ Faction::~Faction()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_0049c642;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x98) = 0;
-    *(undefined4 *)((char *)this + 0x9c) = 0;
-    *(undefined4 *)((char *)this + 0xa0) = 0;
+    (*(undefined4 *)&this->interestRatesBegin) = 0;
+    (*(undefined4 *)&this->interestRatesEnd) = 0;
+    (*(undefined4 *)&this->interestRatesCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x8c);
+  pvVar1 = this->loanLimitsBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x94) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)&this->loanLimitsCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -53,13 +53,13 @@ Faction::~Faction()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_0049c642;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x8c) = 0;
-    *(undefined4 *)((char *)this + 0x90) = 0;
-    *(undefined4 *)((char *)this + 0x94) = 0;
+    (*(undefined4 *)&this->loanLimitsBegin) = 0;
+    (*(undefined4 *)&this->loanLimitsEnd) = 0;
+    (*(undefined4 *)&this->loanLimitsCap) = 0;
   }
-  pvVar1 = *(void **)((char *)this + 0x80);
+  pvVar1 = this->tierThresholdsBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar4 = (nothrow_t *)(*(int *)((char *)this + 0x88) - (int)pvVar1 & 0xfffffffc);
+    pnVar4 = (nothrow_t *)((*(int *)&this->tierThresholdsCap) - (int)pvVar1 & 0xfffffffc);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
       pvVar3 = *(void **)((int)pvVar1 + -4);
@@ -67,13 +67,13 @@ Faction::~Faction()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar3))) goto LAB_0049c642;
     }
     operator_delete(pvVar3,pnVar4);
-    *(undefined4 *)((char *)this + 0x80) = 0;
-    *(undefined4 *)((char *)this + 0x84) = 0;
-    *(undefined4 *)((char *)this + 0x88) = 0;
+    (*(undefined4 *)&this->tierThresholdsBegin) = 0;
+    (*(undefined4 *)&this->tierThresholdsEnd) = 0;
+    (*(undefined4 *)&this->tierThresholdsCap) = 0;
   }
-  uVar2 = *(uint *)((char *)this + 0x7c);
+  uVar2 = (*(uint *)((char *)&this->email + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x68);
+    pvVar1 = (*(void **)&this->email);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -83,12 +83,12 @@ Faction::~Faction()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x78) = 0;
-  *(undefined4 *)((char *)this + 0x7c) = 0xf;
-  ((char *)this)[0x68] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 100);
+  (*(undefined4 *)((char *)&this->email + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->email + 0x14)) = 0xf;
+  (*(char *)&this->email) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->shortName + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x50);
+    pvVar1 = (*(void **)&this->shortName);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -98,12 +98,12 @@ Faction::~Faction()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x60) = 0;
-  *(undefined4 *)((char *)this + 100) = 0xf;
-  ((char *)this)[0x50] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x4c);
+  (*(undefined4 *)((char *)&this->shortName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->shortName + 0x14)) = 0xf;
+  (*(char *)&this->shortName) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->description + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x38);
+    pvVar1 = (*(void **)&this->description);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -113,12 +113,12 @@ Faction::~Faction()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x48) = 0;
-  *(undefined4 *)((char *)this + 0x4c) = 0xf;
-  ((char *)this)[0x38] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x34);
+  (*(undefined4 *)((char *)&this->description + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->description + 0x14)) = 0xf;
+  (*(char *)&this->description) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->name + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 0x20);
+    pvVar1 = (*(void **)&this->name);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -128,12 +128,12 @@ Faction::~Faction()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x30) = 0;
-  *(undefined4 *)((char *)this + 0x34) = 0xf;
-  ((char *)this)[0x20] = (byte)0x0;
-  uVar2 = *(uint *)((char *)this + 0x1c);
+  (*(undefined4 *)((char *)&this->name + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->name + 0x14)) = 0xf;
+  (*(char *)&this->name) = (byte)0x0;
+  uVar2 = (*(uint *)((char *)&this->identifier + 0x14));
   if (0xf < uVar2) {
-    pvVar1 = *(void **)((char *)this + 8);
+    pvVar1 = (*(void **)&this->identifier);
     pnVar4 = (nothrow_t *)(uVar2 + 1);
     pvVar3 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -147,9 +147,9 @@ LAB_0049c642:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x18) = 0;
-  *(undefined4 *)((char *)this + 0x1c) = 0xf;
-  ((char *)this)[8] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->identifier + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->identifier + 0x14)) = 0xf;
+  (*(char *)&this->identifier) = (byte)0x0;
   return;
 }
 
@@ -185,12 +185,12 @@ void Faction::getAccess()
   undefined4 uStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
-  undefined8 local_2c;
+  ghidra_u8 local_2c;
   char *local_24;
   // [seh] undefined1 *puStack_20;
   // [seh] void *local_1c;
   // [seh] undefined *puStack_18;
-  undefined4 local_14;
+  ghidra_u4 local_14;
   
   // [seh] puStack_20 = &stack0xfffffffc;
   local_14 = 0xffffffff;
@@ -203,12 +203,12 @@ void Faction::getAccess()
   ghidra::str::assign(local_8c,"licenses_acquired",0x11);
   local_14 = 0;
   if (Singleton<Stats>::instance == (Stats *)0x0) {
-    this_00 = operator_new(0x58);
+    this_00 = (Stats *)operator_new(0x58);
     local_14 = CONCAT31(local_14._1_3_,1);
     Singleton<Stats>::instance = (Stats *)new ((void *)(this_00)) Stats();
   }
   local_14 = 0xffffffff;
-  (Singleton<Stats>::instance)->addStat();
+  (Singleton<Stats>::instance)->addStat(*(std::string *)(local_8c), 0);
   uStack_9c = 0x4a02ee;
   ghidra::str::assign((std::string *)&stack0xffffff70,"",0);
   local_14 = 2;
@@ -217,16 +217,16 @@ void Faction::getAccess()
   local_14 = CONCAT31(local_14._1_3_,3);
   ghidra::str::assign((std::string *)&stack0xffffff40,"commerce",8);
   local_14 = 0xffffffff;
-  Analytics::logEvent();
-  *(undefined4 *)((char *)this + 0xd8) = **(undefined4 **)((char *)this + 0x80);
-  ((char *)this)[0xe0] = (byte)0x1;
-  *(undefined4 *)((char *)this + 0xdc) = 0xffffffff;
-  pFVar8 = this + 0x68;
-  uVar1 = *(uint *)((char *)this + 0x78);
+  Analytics::logEvent(*(std::string *)(&stack0xffffff70), *(std::string *)(&stack0xffffff58), *(std::string *)(&stack0xffffff40), 0.0f);
+  this->statePoints = *(*(undefined4 **)&this->tierThresholdsBegin);
+  this->active = (byte)0x1;
+  this->offerTimer = 0xffffffff;
+  pFVar8 = (Faction *)((char *)&this->email);
+  uVar1 = (*(uint *)((char *)&this->email + 0x10));
   bVar2 = ghidra::lib::_Traits_equal___x28_x29("NIL",3,pcVar3,unaff_EDI);
   if (!bVar2) {
     local_2c = 0xf00000000;
-    local_3c = (void *)CONCAT31(local_3c._1_3_,bVar2);
+    local_3c = (void *)(((uint)local_3c & 0xffffff00) | (uint)(byte)bVar2);
     local_14 = 4;
     bVar2 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar3,unaff_EDI);
     if (bVar2) {
@@ -258,7 +258,7 @@ void Faction::getAccess()
       }
     }
     else if ((Faction *)&local_3c != pFVar8) {
-      if (0xf < *(uint *)((char *)this + 0x7c)) {
+      if (0xf < (*(uint *)((char *)&this->email + 0x14))) {
         pFVar8 = *(Faction **)pFVar8;
       }
       ghidra::str::assign((std::string *)&local_3c,(char *)pFVar8,uVar1);
@@ -268,11 +268,11 @@ void Faction::getAccess()
     local_a4[0] = (std::string)0x0;
     ghidra::str::assign(local_a4,"Welcome",7);
     local_14._0_1_ = 6;
-    ghidra::str::ctor(abStack_bc,(std::string *)((char *)this + 0x20));
+    ghidra::str::ctor(abStack_bc,(std::string *)&this->name);
     local_14._0_1_ = 7;
     pEVar5 = ghidra::any_singleton();
     local_14 = CONCAT31(local_14._1_3_,4);
-    (pEVar5)->addCustomEmail();
+    (pEVar5)->addCustomEmail(*(std::string *)(local_8c), *(std::string *)(local_a4), *(std::string *)(abStack_bc));
     if (0xf < local_2c._4_4_) {
       pnVar7 = (nothrow_t *)(local_2c._4_4_ + 1);
       pvVar6 = local_3c;
@@ -294,9 +294,10 @@ void Faction::getAccess()
 
 
 // Ghidra: bool __thiscall Faction::officeAtLocation(Faction *this,char *param_2)
-bool Faction::officeAtLocation(char * param_2)
+bool Faction::officeAtLocation(std::string hg_pdb_p0)
 
 {
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   char stack0xfffffffc[1] = {0};  // [pseudo] address of an unnamed stack slot
   std::string *pbVar1;
   void *pvVar2;
@@ -316,7 +317,7 @@ bool Faction::officeAtLocation(char * param_2)
   void *local_2c [5];
   uint local_18;
   char *local_14;
-  // [seh] void *local_10;
+  void *local_10;  // restored: was [seh]
   // [seh] undefined *puStack_c;
   // [seh] undefined4 local_8;
   
@@ -324,7 +325,7 @@ bool Faction::officeAtLocation(char * param_2)
   // [cookie] pcVar7 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] local_8 = 0;
   iVar10 = 0xb0;
-  if (g_gameLogic[0x11b] == (byte)0x0) {
+  if (((byte *)g_gameLogic)[0x11b] == (byte)0x0) {
     iVar10 = 0xbc;
   }
   pbVar1 = *(std::string **)(this + iVar10 + 4);
@@ -389,7 +390,7 @@ LAB_004a0658:
       operator_delete(pvVar11,pnVar9);
     }
     pbVar12 = pbVar12 + 0x18;
-    ppvVar4 = ExceptionList;
+    ppvVar4 = &ExceptionList;
   } while( true );
 }
 
@@ -432,11 +433,11 @@ void Faction::modifyState(int param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] local_18 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
-  if (((char *)this)[0xe0] != (byte)0x0) {
+  if (this->active != (byte)0x0) {
     uVar10 = 0;
-    piVar4 = *(int **)((char *)this + 0x80);
-    iVar5 = *(int *)((char *)this + 0xd8);
-    uVar11 = *(int *)((char *)this + 0x84) - (int)piVar4 >> 2;
+    piVar4 = (*(int **)&this->tierThresholdsBegin);
+    iVar5 = this->statePoints;
+    uVar11 = (*(int *)&this->tierThresholdsEnd) - (int)piVar4 >> 2;
     if (uVar11 != 0) {
       do {
         if (iVar5 < *piVar4) goto LAB_004a070a;
@@ -447,40 +448,40 @@ void Faction::modifyState(int param_1)
     }
     uVar10 = uVar11 - 1;
 LAB_004a070a:
-    iVar5 = *(int *)((char *)this + 0xd8) + param_1;
-    *(int *)((char *)this + 0xd8) = iVar5;
+    iVar5 = this->statePoints + param_1;
+    this->statePoints = iVar5;
     if (iVar5 < 0) {
-      *(undefined4 *)((char *)this + 0xd8) = 0;
+      this->statePoints = 0;
       iVar5 = 0;
     }
     else {
-      iVar1 = *(int *)((char *)this + 200);
+      iVar1 = this->maxState;
       if (iVar1 < iVar5) {
-        *(int *)((char *)this + 0xd8) = iVar1;
+        this->statePoints = iVar1;
         iVar5 = iVar1;
       }
     }
-    if ((*(int *)((char *)this + 0xdc) != -1) &&
-       (iVar1 = *(int *)((char *)this + 0xdc) + -1, *(int *)((char *)this + 0xdc) = iVar1, iVar1 < 1)) {
-      *(undefined4 *)((char *)this + 0xdc) = 0xffffffff;
+    if ((this->offerTimer != -1) &&
+       (iVar1 = this->offerTimer + -1, this->offerTimer = iVar1, iVar1 < 1)) {
+      this->offerTimer = 0xffffffff;
       strUsingArgs((char *)abStack_80);
       // [seh] local_8 = 0;
       local_98[0] = (std::string)0x0;
       uStack_a4 = 0x4a07b9;
       ghidra::str::assign(local_98,"New Opportunities",0x11);
       // [seh] local_8._0_1_ = 1;
-      ghidra::str::ctor(abStack_b0,(std::string *)((char *)this + 0x20));
+      ghidra::str::ctor(abStack_b0,(std::string *)&this->name);
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
       pEVar2 = ghidra::any_singleton();
       // [seh] local_8 = 0xffffffff;
-      (pEVar2)->addCustomEmail();
-      *(undefined4 *)((char *)this + 0xdc) = 0xffffffff;
-      iVar5 = **(int **)((char *)this + 0x80);
-      *(int *)((char *)this + 0xd8) = iVar5;
+      (pEVar2)->addCustomEmail(*(std::string *)(abStack_80), *(std::string *)(local_98), *(std::string *)(abStack_b0));
+      this->offerTimer = 0xffffffff;
+      iVar5 = *(*(int **)&this->tierThresholdsBegin);
+      this->statePoints = iVar5;
     }
     uVar11 = 0;
-    piVar4 = *(int **)((char *)this + 0x80);
-    uVar8 = *(int *)((char *)this + 0x84) - (int)piVar4 >> 2;
+    piVar4 = (*(int **)&this->tierThresholdsBegin);
+    uVar8 = (*(int *)&this->tierThresholdsEnd) - (int)piVar4 >> 2;
     if (uVar8 != 0) {
       do {
         if (iVar5 < piVar4[uVar11]) goto LAB_004a082b;
@@ -492,7 +493,7 @@ LAB_004a070a:
 LAB_004a082b:
     local_4c = uVar8 - 1;
     if ((int)uVar11 <= (int)uVar10) {
-      iVar5 = *(int *)((char *)this + 0xd8);
+      iVar5 = this->statePoints;
       uVar7 = 0;
       uVar11 = local_4c;
       if (uVar8 != 0) {
@@ -505,9 +506,9 @@ LAB_004a082b:
           uVar11 = local_4c;
         } while (uVar7 < uVar8);
       }
-      if ((uVar11 == 0) && (uVar11 = getCurrentTier(this), uVar10 != uVar11)) {
-        *(undefined4 *)((char *)this + 0xd8) = 0;
-        *(undefined4 *)((char *)this + 0xdc) = 5;
+      if ((uVar11 == 0) && (uVar11 = getCurrentTier(), uVar10 != uVar11)) {
+        this->statePoints = 0;
+        this->offerTimer = 5;
         uStack_94 = 0x4a0a08;
         strUsingArgs((char *)abStack_80);
         // [seh] local_8 = 7;
@@ -515,11 +516,11 @@ LAB_004a082b:
         uStack_a4 = 0x4a0a34;
         ghidra::str::assign(local_98,"SUSPENDED",9);
         // [seh] local_8._0_1_ = 8;
-        ghidra::str::ctor(abStack_b0,(std::string *)((char *)this + 0x20));
+        ghidra::str::ctor(abStack_b0,(std::string *)&this->name);
         // [seh] local_8 = CONCAT31(local_8._1_3_,9);
         pEVar2 = ghidra::any_singleton();
         // [seh] local_8 = 0xffffffff;
-        (pEVar2)->addCustomEmail();
+        (pEVar2)->addCustomEmail(*(std::string *)(abStack_80), *(std::string *)(local_98), *(std::string *)(abStack_b0));
       }
       goto LAB_004a0a60;
     }
@@ -528,7 +529,7 @@ LAB_004a082b:
     local_30[0] = (void *)((uint)local_30[0] & 0xffffff00);
     uVar10 = 0;
     // [seh] local_8 = 3;
-    iVar5 = *(int *)((char *)this + 0xd8);
+    iVar5 = this->statePoints;
     if (uVar8 != 0) {
       do {
         if (iVar5 < *piVar4) break;
@@ -556,11 +557,11 @@ LAB_004a082b:
     uStack_a4 = 0x4a092c;
     ghidra::str::assign(local_98,"New Contracts",0xd);
     // [seh] local_8._0_1_ = 5;
-    ghidra::str::ctor(abStack_b0,(std::string *)((char *)this + 0x20));
+    ghidra::str::ctor(abStack_b0,(std::string *)&this->name);
     // [seh] local_8._0_1_ = 6;
     pEVar2 = ghidra::any_singleton();
     // [seh] local_8 = CONCAT31(local_8._1_3_,3);
-    (pEVar2)->addCustomEmail();
+    (pEVar2)->addCustomEmail(*(std::string *)(abStack_80), *(std::string *)(local_98), *(std::string *)(abStack_b0));
     if (0xf < local_1c) {
       pnVar9 = (nothrow_t *)(local_1c + 1);
       pvVar6 = local_30[0];
@@ -592,12 +593,12 @@ int Faction::getCurrentTier()
   int iVar3;
   uint uVar4;
   
-  iVar3 = *(int *)((char *)this + 0xd8);
+  iVar3 = this->statePoints;
   uVar2 = 0;
-  uVar4 = *(int *)((char *)this + 0x84) - *(int *)((char *)this + 0x80) >> 2;
+  uVar4 = (*(int *)&this->tierThresholdsEnd) - (*(int *)&this->tierThresholdsBegin) >> 2;
   if (uVar4 != 0) {
     do {
-      iVar1 = *(int *)(*(int *)((char *)this + 0x80) + uVar2 * 4);
+      iVar1 = *(int *)((*(int *)&this->tierThresholdsBegin) + uVar2 * 4);
       if (iVar3 < iVar1) {
         return uVar2;
       }
@@ -619,11 +620,11 @@ int Faction::amountCanBorrow()
   uint uVar4;
   
   uVar3 = 0;
-  iVar2 = *(int *)((char *)this + 0xd8);
-  uVar4 = *(int *)((char *)this + 0x84) - *(int *)((char *)this + 0x80) >> 2;
+  iVar2 = this->statePoints;
+  uVar4 = (*(int *)&this->tierThresholdsEnd) - (*(int *)&this->tierThresholdsBegin) >> 2;
   if (uVar4 != 0) {
     do {
-      iVar1 = *(int *)(*(int *)((char *)this + 0x80) + uVar3 * 4);
+      iVar1 = *(int *)((*(int *)&this->tierThresholdsBegin) + uVar3 * 4);
       if (iVar2 < iVar1) goto LAB_004a0af3;
       uVar3 = uVar3 + 1;
       iVar2 = iVar2 - iVar1;
@@ -631,8 +632,8 @@ int Faction::amountCanBorrow()
   }
   uVar3 = uVar4 - 1;
 LAB_004a0af3:
-  if ((((int)uVar3 < 0) || ((uint)(*(int *)((char *)this + 0x90) - *(int *)((char *)this + 0x8c) >> 2) <= uVar3)) ||
-     (iVar2 = (int)((float)*(int *)(*(int *)((char *)this + 0x8c) + uVar3 * 4) - *(float *)((char *)this + 0xd0)),
+  if ((((int)uVar3 < 0) || ((uint)((*(int *)&this->loanLimitsEnd) - (*(int *)&this->loanLimitsBegin) >> 2) <= uVar3)) ||
+     (iVar2 = (int)((float)*(int *)((*(int *)&this->loanLimitsBegin) + uVar3 * 4) - this->loan),
      iVar2 < 0)) {
     iVar2 = 0;
   }
@@ -652,14 +653,14 @@ void Faction::runDayEndLogic()
   uint uVar6;
   float fVar7;
   
-  fVar1 = *(float *)((char *)this + 0xd0);
+  fVar1 = this->loan;
   if (0.0 < fVar1) {
     uVar3 = 0;
-    iVar4 = *(int *)((char *)this + 0xd8);
-    uVar6 = *(int *)((char *)this + 0x84) - *(int *)((char *)this + 0x80) >> 2;
+    iVar4 = this->statePoints;
+    uVar6 = (*(int *)&this->tierThresholdsEnd) - (*(int *)&this->tierThresholdsBegin) >> 2;
     if (uVar6 != 0) {
       do {
-        iVar2 = *(int *)(*(int *)((char *)this + 0x80) + uVar3 * 4);
+        iVar2 = *(int *)((*(int *)&this->tierThresholdsBegin) + uVar3 * 4);
         if (iVar4 < iVar2) goto LAB_004a0b81;
         uVar3 = uVar3 + 1;
         iVar4 = iVar4 - iVar2;
@@ -675,21 +676,21 @@ LAB_004a0b81:
     else {
       uVar3 = 2;
     }
-    uVar6 = *(int *)((char *)this + 0x9c) - *(int *)((char *)this + 0x98) >> 2;
+    uVar6 = (*(int *)&this->interestRatesEnd) - (*(int *)&this->interestRatesBegin) >> 2;
     if ((uVar3 < uVar6) && (uVar6 != 0)) {
-      pFVar5 = this + 0x20;
-      fVar7 = ((float)*(int *)(*(int *)((char *)this + 0x98) + uVar3 * 4) / 100.0) / 10.0;
+      pFVar5 = (Faction *)((char *)&this->name);
+      fVar7 = ((float)*(int *)((*(int *)&this->interestRatesBegin) + uVar3 * 4) / 100.0) / 10.0;
       if (fVar7 == 0.0) {
         debugPrint("ERROR","ERROR: Invalid interest rate for faction %s");
         return;
       }
       fVar7 = fVar1 * fVar7;
-      if (0xf < *(uint *)((char *)this + 0x34)) {
+      if (0xf < (*(uint *)((char *)&this->name + 0x14))) {
         pFVar5 = *(Faction **)pFVar5;
       }
       debugPrint("WORLD","Loan of %.0fc to %s added %.2f credits in interest.",(double)fVar1,pFVar5,
                  (double)fVar7);
-      *(float *)((char *)this + 0xd0) = fVar7 + *(float *)((char *)this + 0xd0);
+      this->loan = fVar7 + this->loan;
     }
   }
   return;
@@ -723,17 +724,17 @@ void Faction::repay(int param_1)
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar4 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  fVar1 = *(float *)((char *)this + 0xd0);
-  *(float *)((char *)this + 0xd0) = fVar1 - (float)param_1;
+  fVar1 = this->loan;
+  this->loan = fVar1 - (float)param_1;
   if (1.0 <= fVar1 - (float)param_1) {
-    if (*(int *)((char *)this + 0xd4) != 0) {
+    if (this->field_0x0d4 != 0) {
       // [seh] ExceptionList = pvVar2;
       return;
     }
   }
   else {
-    *(undefined4 *)((char *)this + 0xd0) = 0;
-    *(undefined4 *)((char *)this + 0xd4) = 0;
+    (*(undefined4 *)&this->loan) = 0;
+    this->field_0x0d4 = 0;
   }
   uStack_30 = 0x4a0cf1;
   bVar3 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar4,unaff_EDI);
@@ -745,22 +746,22 @@ void Faction::repay(int param_1)
     uStack_60 = 0x4a0da3;
     ghidra::str::assign(local_54,"Loan Repaid",0xb);
     // [seh] local_8._0_1_ = 4;
-    ghidra::str::ctor(abStack_6c,(std::string *)((char *)this + 0x20));
+    ghidra::str::ctor(abStack_6c,(std::string *)&this->name);
     // [seh] local_8 = CONCAT31(local_8._1_3_,5);
   }
   else {
-    ghidra::str::ctor(abStack_3c,(std::string *)((char *)this + 0x68));
+    ghidra::str::ctor(abStack_3c,(std::string *)&this->email);
     // [seh] local_8 = 0;
     local_54[0] = (std::string)0x0;
     uStack_60 = 0x4a0d32;
     ghidra::str::assign(local_54,"Loan Repaid",0xb);
     // [seh] local_8._0_1_ = 1;
-    ghidra::str::ctor(abStack_6c,(std::string *)((char *)this + 0x20));
+    ghidra::str::ctor(abStack_6c,(std::string *)&this->name);
     // [seh] local_8 = CONCAT31(local_8._1_3_,2);
   }
   pEVar5 = ghidra::any_singleton();
   // [seh] local_8 = 0xffffffff;
-  (pEVar5)->addCustomEmail();
+  (pEVar5)->addCustomEmail(std::string(), *(std::string *)(local_54), *(std::string *)(abStack_6c));
   // [seh] ExceptionList = local_10;
   return;
 }

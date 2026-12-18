@@ -21,13 +21,13 @@ EmailInstance::EmailInstance()
   *(undefined4 *)((char *)this + 0x60) = 0xf;
   ((char *)this)[0x4c] = (byte)0x0;
   ((char *)this)[100] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x78) = 0;
-  *(undefined4 *)((char *)this + 0x7c) = 0xf;
-  ((char *)this)[0x68] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x90) = 0;
-  *(undefined4 *)((char *)this + 0x94) = 0xf;
-  ((char *)this)[0x80] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x98) = 0xffffffff;
-  ((char *)this)[0x9c] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->recipient + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->recipient + 0x14)) = 0xf;
+  (*(char *)&this->recipient) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x80 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x80 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x80) = (byte)0x0;
+  (*(undefined4 *)&this->receiveTimer) = 0xffffffff;
+  this->field_0x9c = (byte)0x0;
   return;
 }

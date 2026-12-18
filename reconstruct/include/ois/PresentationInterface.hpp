@@ -6,6 +6,108 @@
 
 class PresentationInterface {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/PresentationInterface.c
+// (47 definitions, 1,276 receiver-relative `this` accesses -> 95 distinct offsets, 0x294..0x410)
+// and the singleton allocation in Singleton.c (`Singleton<PresentationInterface>::getInstance`).
+//
+// sizeof(PresentationInterface) == 0x418 (1048) -- Singleton.c:71 `this = operator_new(0x418);`
+// followed by the in-place constructor; the same 0x418 allocation also appears in
+// RoomObject.c:2877, Game.c:70, GameLogic.c:9468, AppDelegate.c:347 and PresentationInterface.c:786.
+// The binary is 32-bit MSVC: pointers 4 bytes, std::string is 0x18 (size +0x10, cap +0x14),
+// Vec3 is 12 bytes and Color3B is 3 bytes.
+//
+// The class derives from cocos2d::Layer (`cocos2d::Layer::Layer((Layer *)this)` at :45, vtable
+// stored at +0x000 at :47); the first own member is +0x294, so 0x000..0x294 is the Layer base
+// sub-object and is kept as one pad, like the other flat headers (no C++ base class).
+//
+// Every offset below comes from a `this + 0xNN` access in PresentationInterface.c or from the
+// ctor; the static_asserts in this header check each one with offsetof/sizeof,
+// and the per-member offset comments have the full map (measured read/write counts +
+// evidence).  Types are claimed only where the dump proves them (Vec3 / Color3B constructed in
+// place, factory return types, Room::getConsole / getConsoleInterface return types, map
+// head+size pairs).  Unknown dwords that only the ctor touches keep undefined4; pads cover
+// bytes that no access in this dump reaches.
+    char pad_0x000[660];                       // +0x000  cocos2d::Layer base sub-object (0x294 bytes); the Layer ctor runs first and the class vtable sits at +0x000
+    float roomFadeTimer;                       // +0x294  cutscene/room fade timer: ctor -1.0f (idle); decremented by dt while >0; while positive every room light is scaled by 1-(remaining/roomFadeDuration); 0 clears it  [PresentationInterface.c:48]
+    float roomFadeDuration;                    // +0x298  fade duration used as the divisor of the light ramp: `1.0 - remaining / *(float*)(this + 0x298)`  [PresentationInterface.c:49]
+    int fadeState;                             // +0x29c  full-fade state machine: 0 idle, 1 fading out, 2 hold, 3 fading in; runFullFadeLogic drives it, update starts 1 on game end  [PresentationInterface.c:50]
+    undefined2 fadeFlags;                      // +0x2a0  two-byte flag pair: low byte (0x2a0) selects the 1.5 s vs 1.0 s hold in runFullFadeLogic and is tested by update; 0x101 is written on game end; the high byte is never read separately  [PresentationInterface.c:51]
+    char pad_0x2a2[2];                         // +0x2a2  alignment filler
+    int fadeAction;                            // +0x2a4  action performed when the full fade reaches its hold: 1 towing, 3 leaveDockedVessel, 4 boardDockedVessel, 5 boardMooredStructure, 6 return to own ship, 7 tutorial done, 8 talk-mode reset; cleared to 0 after each branch; update sets 10 for game end  [PresentationInterface.c:52]
+    float field_0x2a8;                         // +0x2a8  float written together with the fade stage timer (0.3*1.5, 0.6, 6.0); never read anywhere in this dump  [PresentationInterface.c:53]
+    float fadeTimer;                           // +0x2ac  countdown for the current fade stage: reduced by dt in runFullFadeLogic; when <= 0 the state advances and the background sprite is shown/hidden  [PresentationInterface.c:54]
+    Sprite * fadeSprite;                       // +0x2b0  full-screen fade sprite: ctor loads white.png and adds it at z 2000; virtual +0x244 shows/hides it and +0x23c returns its visibility; scaled in the ctor from screenSize  [PresentationInterface.c:55]
+    float menuDelayTimer;                      // +0x2b4  countdown >0 started by quitToMenu(); when it expires update prints 'Displaying menu...', resets MenuManager and sets fadeState 3  [PresentationInterface.c:56]
+    float field_0x2b8;                         // +0x2b8  init -1.0f in the ctor; never read or written anywhere in this dump  [PresentationInterface.c:57]
+    float zoomTarget;                          // +0x2bc  target camera zoom: 1.0f normally, 0.06f (0x3d75c28f) while flickerToggle is set; runCameraLogic eases zoomLevel toward it  [PresentationInterface.c:58]
+    float zoomLevel;                           // +0x2c0  current camera zoom level, eased toward zoomTarget at 8x/6x dt and multiplied into every room light's intensity  [PresentationInterface.c:59]
+    int flickerCount;                          // +0x2c4  remaining flicker steps (-1 = off); flicker() sets it, runCameraLogic decrements and stops at -1  [PresentationInterface.c:60]
+    float flickerTimer;                        // +0x2c8  timer of the current flicker step (-1.0f = off); reloaded with a random 0.07/0.1/0.2 s step; flicker() sets 0.1*(n+1)  [PresentationInterface.c:61]
+    bool flickerToggle;                        // +0x2cc  byte toggled on every flicker step (selects 0.06f vs 1.0f zoomTarget); cleared when flickerCount reaches -1; flicker() sets it  [PresentationInterface.c:62]
+    char pad_0x2cd[3];                         // +0x2cd  alignment filler
+    float focusDelay;                          // +0x2d0  settle timer before a forced conversation: showRoom / fadeAction 8 set 0.8 s; update decrements; hasForcedConversationPending only runs when it reaches 0  [PresentationInterface.c:63]
+    Room * currentRoom;                        // +0x2d4  the Room currently displayed; showRoom assigns it, cleanupCurrentRoom clears it, update calls Room::runLogic and runCameraLogic reads its lights  [PresentationInterface.c:64]
+    EventListenerKeyboard * keyboardListener;  // +0x2d8  keyboard listener created in the ctor with slots +0x70/+0x98 bound to the _vcall thunks, registered at priority 1000  [PresentationInterface.c:162]
+    EventListenerMouse * mouseListener;        // +0x2dc  mouse listener created in the ctor (onMouseDown/Up/Move/Scroll bound at +0x70/+0x98/+0xc0/+0xe8), registered at priority 1000  [PresentationInterface.c:65]
+    SoundEngine * soundEngine;                 // +0x2e0  SoundEngine singleton cached in the ctor; configureSoundForShip clears it and adds positional sounds  [PresentationInterface.c:68]
+    undefined4 field_0x2e4;                    // +0x2e4  zero-initialised in the ctor; never accessed anywhere in this dump  [PresentationInterface.c:69]
+    void * keyMapHead;                         // +0x2e8  std::map<KeyCode,char> _Myhead: ctor inserts keyCode->char pairs (0x1f..0x99 into digits/letters/punctuation); keycodeToChar reads it  [PresentationInterface.c:67]
+    int keyMapSize;                            // +0x2ec  std::map _Mysize, zero-initialised in the ctor  [PresentationInterface.c:71]
+    void * shiftKeyMapHead;                    // +0x2f0  second std::map<KeyCode,char> _Myhead: the shifted keycode->char table; ctor fills it via operator[] after the normal map  [PresentationInterface.c:67]
+    int shiftKeyMapSize;                       // +0x2f4  std::map _Mysize of the shifted table, zero-initialised in the ctor  [PresentationInterface.c:78]
+    bool shiftPressed;                         // +0x2f8  shift flag: set on key 0xc/0xd press, cleared on release; keycodeToChar selects the shifted map when set  [PresentationInterface.c:83]
+    char pad_0x2f9[3];                         // +0x2f9  alignment filler
+    Vec3 cameraPosition;                       // +0x2fc  camera position (Vec3 constructed in the ctor); lerped from cameraStartPosition to cameraEndPosition and written to the default camera each frame  [PresentationInterface.c:85]
+    Vec3 cameraTarget;                         // +0x308  camera look-at target Vec3 (ctor -9999,-9999,-9999); lerped from cameraStartTarget to cameraEndTarget and applied to the default camera  [PresentationInterface.c:88]
+    Vec3 cameraStartPosition;                  // +0x314  snapshot of cameraPosition at the start of a camera move (moveToCameraPos)  [PresentationInterface.c:90]
+    Vec3 cameraStartTarget;                    // +0x320  snapshot of cameraTarget at the start of a camera move (moveToCameraPos)  [PresentationInterface.c:92]
+    Vec3 cameraEndPosition;                    // +0x32c  camera destination, computed from the room's camera point at moveToCameraPos; -1 / console id selects it  [PresentationInterface.c:95]
+    Vec3 cameraEndTarget;                      // +0x338  camera target destination (room +0x80), snapshot for the end of the move  [PresentationInterface.c:97]
+    bool cameraMoving;                         // +0x344  byte flag: set to 1 by moveToCameraPos while a camera move runs; runCameraLogic clears it when the eased t reaches 1.0  [PresentationInterface.c:98]
+    char pad_0x345[3];                         // +0x345  alignment filler
+    int currentScreenId;                       // +0x348  screen id of the console currently shown (-1 = none); cleanupCurrentRoom/showRoom/showTablet reset it, switchToConsoleID stores its arg  [PresentationInterface.c:1632]
+    RoomObject * currentConsoleObject;         // +0x34c  room object of the current console (Room::getObjectForScreenID); cleared by cleanupCurrentRoom/hideTablet*  [PresentationInterface.c:99]
+    Screen_Renderer * currentConsoleRenderer;  // +0x350  Screen_Renderer of the current console (Room::getConsole); vtable +0x24 called by moveToCameraPos, +0x1c by onKeyPressed  [PresentationInterface.c:100]
+    ScreenInterface * currentConsoleInterface; // +0x354  ScreenInterface of the current console (Room::getConsoleInterface); handed to LogSystem+0x58 for warnings; vtable +8 called on mouse move  [PresentationInterface.c:101]
+    char pad_0x358[8];                         // +0x358  8 bytes never touched by any ctor store or access in this dump
+    undefined4 field_0x360;                    // +0x360  zero-initialised in the ctor; never accessed anywhere in this dump  [PresentationInterface.c:102]
+    Sprite * cursorSprite;                     // +0x364  mouse cursor sprite: ctor loads 'NDMouseCursor_Invalid.png' and adds it at z 1000; tooltip sprites are attached through its vtable (+0x108/+0x10c)  [PresentationInterface.c:103]
+    UIText * tooltipText;                      // +0x368  tooltip UIText created in onMouseMove from Room::getObjectTooltipText; destroyed through vtable +0x138 when the tooltip becomes empty; vtable +0xb4 called in update  [PresentationInterface.c:104]
+    Sprite * tooltipBackground;                // +0x36c  white.png tooltip background sprite, created lazily in onMouseMove and resized to the UIText; shown/hidden via +0xb4/+0x244  [PresentationInterface.c:105]
+    std::string tooltipString;                 // +0x370  std::string (size +0x380, cap +0x384): copy of the current tooltip text; compared before rebuilding the tooltip; freed in the dtor  [PresentationInterface.c:108]
+    float tooltipTimer;                        // +0x388  time the mouse has rested with a tooltip target; update adds dt while the mouse moved position, resets to 0 otherwise; >1.0 enables tooltips  [PresentationInterface.c:109]
+    float lastMouseX;                          // +0x38c  previous-frame mouse x (compared with mouseX to restart tooltipTimer)  [PresentationInterface.c:110]
+    float lastMouseY;                          // +0x390  previous-frame mouse y (compared with mouseY to restart tooltipTimer)  [PresentationInterface.c:111]
+    float mouseX;                              // +0x394  last onMouseMove x normalised by _designSize; stored on every move/scroll and drives the camera shake bias  [PresentationInterface.c:112]
+    float mouseY;                              // +0x398  last onMouseMove y normalised by DAT_0065db64; stored on every move/scroll and drives the camera shake bias  [PresentationInterface.c:113]
+    bool field_0x39c;                          // +0x39c  low byte of the 2-byte zero init at +0x39c; never accessed on its own (the ctor clears both bytes of the pair as an undefined2; the high byte +0x39d is tabletVisible)  [PresentationInterface.c:116]
+    bool tabletVisible;                        // +0x39d  tablet shown flag: tabletActive() requires it plus screenRoomObject; set by showTablet, cleared by hideTablet/hideTabletInstantly  [PresentationInterface.c:116]
+    char pad_0x39e[2];                         // +0x39e  alignment filler
+    RoomObject * screenRoomObject;             // +0x3a0  the room object with screenType 4 (a screen): DataLoader::createRoomObject stores it when the object is root; runLogic/render called from update/showRoom and its lights from runLightLogic  [PresentationInterface.c:117]
+    RoomObject * rootRoomObject;               // +0x3a4  the room's non-screen root room object (screenType != 4): DataLoader::createRoomObject stores it; render called from showRoom, runLogic from update, lights from runLightLogic  [PresentationInterface.c:118]
+    ParticleEngine * particleEngine;           // +0x3a8  ParticleEngine singleton (allocated 0x288 in the ctor if missing); update calls runlogic on it  [PresentationInterface.c:131]
+    float roomSwitchTimer;                     // +0x3ac  0.1 s lock-out (0x3dcccccd) set by changeRoom; decremented in update; changeRoom only proceeds when it is <= 0 and focusedConsoleId == -1  [PresentationInterface.c:132]
+    int focusedConsoleId;                      // +0x3b0  console id the camera is focused on (-1 = none): moveToCameraPos stores its first arg here; gates changeRoom, forced conversations and tablet handling; RoomObject.c compares it with -1  [PresentationInterface.c:133]
+    Vec3 field_0x3b4;                          // +0x3b4  Vec3 constructed in the ctor; only read by the 'Moved to %f, %f, %f' debug print (never written in this dump)  [PresentationInterface.c:135]
+    bool lightFadeActive;                      // +0x3c0  room light colour transition active: set by switchJumpMode/switchEmconMode when the target colour differs from currentLightColor; runLightLogic eases and clears it  [PresentationInterface.c:137]
+    char pad_0x3c1[3];                         // +0x3c1  alignment filler
+    float lightFadeElapsed;                    // +0x3c4  elapsed time of the light colour transition; reset to 0 by switchJumpMode/switchEmconMode, accumulated by dt in runLightLogic  [PresentationInterface.c:138]
+    float lightFadeDuration;                   // +0x3c8  light colour transition duration, 2.0f (0x40000000), set by switchJumpMode/switchEmconMode  [PresentationInterface.c:139]
+    Color3B targetLightColor;                  // +0x3cc  target room light colour: filled from Room::+0x8c or ShipClass::+0xdc by showRoom, and by switchJumpMode/switchEmconMode (0x80,0,0x80 for jump mode)  [PresentationInterface.c:141]
+    Color3B currentLightColor;                 // +0x3cf  current (interpolated) room light colour; copied from targetLightColor when the ramp finishes  [PresentationInterface.c:143]
+    char pad_0x3d2[2];                         // +0x3d2  alignment filler
+    float lightHoldTimer;                      // +0x3d4  2.0 s hold timer after the light ramp; runLightLogic is skipped while it is > 0  [PresentationInterface.c:144]
+    float shakeTimer;                          // +0x3d8  camera shake duration in seconds: addShake keeps the larger value, runCameraLogic decrements it and applies the shake while > 0, update uses <= 0 to retrigger  [PresentationInterface.c:145]
+    Vec3 shakeOffset;                          // +0x3dc  current camera shake offset (Vec3 constructed in the ctor); each component eases toward shakeTarget at 96/s  [PresentationInterface.c:147]
+    Vec3 field_0x3e8;                          // +0x3e8  Vec3 constructed in the ctor; runCameraLogic writes its x/y from the mouse position (-0.8..0.8); never read in this dump  [PresentationInterface.c:150]
+    Vec3 shakeTarget;                          // +0x3f4  camera shake target offset (Vec3 constructed in the ctor); addShake picks +/- shakeAmplitude per axis with rand()  [PresentationInterface.c:153]
+    float shakeAmplitude;                      // +0x400  camera shake amplitude: addShake keeps the larger value; runCameraLogic uses +/-amplitude as the target of each axis  [PresentationInterface.c:155]
+    Game * game;                               // +0x404  the Game object: App/Game ctor stores `this` here (`*(Game **)(pPVar3 + 0x404) = this;`); GameLogic calls its vtable +0x108 and showRoom passes it to RoomObject::render as the Node  [PresentationInterface.c:156]
+    RoomObject * hoveredObject;                // +0x408  room object under the mouse (highlighted in onMouseMove, cleared when the mouse leaves it); RoomObject.c uses it to keep its tint  [PresentationInterface.c:157]
+    float cameraMoveDuration;                  // +0x40c  duration of the current camera move, set by moveToCameraPos; runCameraLogic divides elapsed by it to get t  [PresentationInterface.c:158]
+    float cameraMoveElapsed;                   // +0x410  elapsed time of the current camera move; moveToCameraPos resets it to 0, runCameraLogic accumulates dt  [PresentationInterface.c:159]
+    char pad_0x414[4];                         // +0x414  alignment filler; last dword of the 0x418-byte object
+
     PresentationInterface();
     ~PresentationInterface();
     void configureSoundForShip();
@@ -33,7 +135,7 @@ public:
     void switchToHelmControlAfterUndocking();
     void moveToRTCommsStation();
     char keycodeToChar(KeyCode param_1, bool param_2, bool param_3);
-    void eventLocationToLocation(EventMouse * param_1);
+    Vec2 eventLocationToLocation(EventMouse * param_1);
     void onMouseMove(Event * param_1);
     void onMouseUp(Event * param_1);
     void onMouseDown(Event * param_1);
@@ -41,14 +143,22 @@ public:
     static bool doToggleRoomObject(Ship * param_1, double param_2, double param_3, double param_4);
     void moveToCameraPos(int param_1, float param_2);
     std::string * getConsoleToDamage();
-    void addShake(char * param_2);
+    void addShake(std::string param_1, float param_2, float param_3);
     void switchJumpMode(bool param_1);
     void switchEmconMode(bool param_1);
     void runCameraLogic(float param_1);
     void runLightLogic(float param_1);
-    void giveEmoteToCharacter(char * param_2);
-    bool talkToCharacter(undefined4 param_2, char * param_3);
+    // PDB: ?giveEmoteToCharacter@PresentationInterface@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+    //    = void __thiscall PresentationInterface::giveEmoteToCharacter(std::string, std::string)
+    void giveEmoteToCharacter(std::string param_2, std::string param_3);
+    bool talkToCharacter(std::string param_1, int param_2);
     void flicker(int param_1);
     void exitGame();
     bool hasForcedConversationPending();
 };
+
+// sizeof(PresentationInterface) == 0x418 -- Singleton.c:71 operator_new(0x418) + ctor.
+// Offsets, widths and per-access evidence: the per-member offset comments; every
+// member is asserted in the static_asserts in this header (offsetof/sizeof).
+static_assert(sizeof(PresentationInterface) == 0x418,
+              "PresentationInterface layout - see the comments in this header");

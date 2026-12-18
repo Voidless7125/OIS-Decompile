@@ -6,6 +6,32 @@
 
 class UI_HelmControl {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/UI_HelmControl.c
+// (5 definitions, 124 receiver-relative accesses -> 11 distinct offsets, 7 own >= 0x428) and
+// the deleting destructor `operator_delete(this,(nothrow_t *)0x450)` (UI_HelmControl.c:40).
+//
+// sizeof(UI_HelmControl) == 0x450 (1104) -- 32-bit MSVC: pointers 4, double 8 (8-byte aligned).
+// Derives from ScreenElement: the dtor resets ScreenElement::vftable and destroys
+// Widget (this+0x290) and Node (this) (UI_HelmControl.c:36-38); the first own member is
+// +0x428, so 0x000..0x427 is the 0x428-byte ScreenElement base sub-object kept as one pad
+// (flat-header convention: no C++ base class, offsetof works).  Inherited offsets below
+// 0x428 in UI_HelmControl.cpp (+0x10c/+0x288/+0x290/+0x294) keep their raw spelling.
+//
+// Own fields: four Sprite* (background, heading, move-angle, selector) created in render and
+// released via vtable +0x138 in cleanupRender/dtor, then three doubles (motionAngle,
+// shipHeading, selectedHeading) compared/updated in specialDataCheckFunction.
+// The static_asserts in this header check every offset; the per-member offset comments
+// has the map.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290); dtor resets ScreenElement::vftable and destroys Widget/Node (UI_HelmControl.c:36-38)
+    Sprite * backgroundSprite;                 // +0x428  Sprite created by cocos2d::Sprite::create("%c_Helm_Background.png") in render; scale 0.5, setScale 40.0, added via vtable +0x10c; released by cleanupRender/dtor (vtable +0x138) [UI_HelmControl.c:106]
+    Sprite * headingSprite;                    // +0x42c  Sprite created by Sprite::create("%c_Helm_Heading.png"); scale 0.5, scale 40, rotated by heading (double +0x440, vtable +0xbc); released by cleanupRender/dtor [UI_HelmControl.c:132]
+    Sprite * moveAngleSprite;                  // +0x430  Sprite created by Sprite::create("%c_Helm_MoveAngle.png"); hidden (vtable +0xb4, 0) when motionAngle == -1.0 else rotated to it (vtable +0xbc); released by cleanupRender/dtor [UI_HelmControl.c:159]
+    Sprite * selectorSprite;                   // +0x434  Sprite created by Sprite::create("%c_Helm_Selector.png"); hidden when selectedHeading == -1.0 or equals the ship heading, else rotated to PresentationData::m_selectedHeading; released by cleanupRender/dtor [UI_HelmControl.c:191]
+    double motionAngle;                        // +0x438  double: last ShipNumericalData::getMotionAngle result; specialDataCheckFunction compares it and stores the new angle, render hides the move-angle sprite at -1.0 [UI_HelmControl.c:252]
+    double shipHeading;                        // +0x440  double: last heading snapshot from g_gameData+0xd0 ship +0x120 (float, 0.0 when no ship); compares/updates in specialDataCheckFunction, rotates the heading sprite in render [UI_HelmControl.c:252]
+    double selectedHeading;                    // +0x448  double: last PresentationData::m_selectedHeading; compares/updates in specialDataCheckFunction, controls selector visibility/rotation in render [UI_HelmControl.c:253]
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);

@@ -11,21 +11,21 @@ void PrivateComm::reset()
   PrivateCommElement *pPVar1;
   PrivateCommElement *this_00;
   
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x24) = 0;
-  *(undefined4 *)((char *)this + 8) = 0;
-  ((char *)this)[1] = (byte)0x0;
-  pPVar1 = *(PrivateCommElement **)((char *)this + 0x48);
-  this_00 = *(PrivateCommElement **)((char *)this + 0x44);
+  this->currentElement = 0;
+  this->currentOption = 0;
+  (*(undefined4 *)&this->station) = 0;
+  this->active = (byte)0x0;
+  pPVar1 = (*(PrivateCommElement **)&this->elementEnd);
+  this_00 = (*(PrivateCommElement **)&this->elementBegin);
   if (this_00 != pPVar1) {
     do {
       (this_00)->~PrivateCommElement();
-      this_00 = this_00 + 0x38;
+      this_00 = (PrivateCommElement *)((char *)this_00 + 0x38);
     } while (this_00 != pPVar1);
-    *(undefined4 *)((char *)this + 0x48) = *(undefined4 *)((char *)this + 0x44);
+    (*(undefined4 *)&this->elementEnd) = (*(undefined4 *)&this->elementBegin);
     return;
   }
-  *(PrivateCommElement **)((char *)this + 0x48) = this_00;
+  (*(PrivateCommElement **)&this->elementEnd) = this_00;
   return;
 }
 
@@ -39,7 +39,7 @@ std::string * PrivateComm::describeSource()
   undefined4 *puVar3;
   std::string *in_stack_00000004;
   
-  iVar1 = *(int *)((char *)this + 8);
+  iVar1 = (*(int *)&this->station);
   if (iVar1 != 0) {
     piVar2 = (int *)(iVar1 + 8);
     if (0xf < *(uint *)(iVar1 + 0x1c)) {
@@ -52,7 +52,7 @@ std::string * PrivateComm::describeSource()
     strUsingArgs((char *)in_stack_00000004,"%s / %s",puVar3,piVar2);
     return in_stack_00000004;
   }
-  ghidra::str::ctor(in_stack_00000004,(std::string *)((char *)this + 0xc));
+  ghidra::str::ctor(in_stack_00000004,(std::string *)&this->description);
   return in_stack_00000004;
 }
 
@@ -94,40 +94,40 @@ void PrivateComm::render(std::string * param_1, std::string * param_2)
   // [seh] local_10 = ExceptionList;
   // [cookie] pcVar2 = (char *)(___security_cookie ^ (uint)&stack0xfffffffc);
   // [seh] ExceptionList = &local_10;
-  iVar13 = *(int *)((char *)this + 0x44) + *(int *)((char *)this + 0x28) * 0x38;
+  iVar13 = (*(int *)&this->elementBegin) + this->currentElement * 0x38;
   pcVar10 = (char *)(iVar13 + 8);
-  if (0xf < *(uint *)(*(int *)((char *)this + 0x44) + 0x1c + *(int *)((char *)this + 0x28) * 0x38)) {
+  if (0xf < *(uint *)((*(int *)&this->elementBegin) + 0x1c + this->currentElement * 0x38)) {
     pcVar10 = *(char **)(iVar13 + 8);
   }
   local_14 = pcVar2;
   ghidra::str::append(param_1,pcVar10,*(uint *)(iVar13 + 0x18));
-  iVar13 = *(int *)((char *)this + 0x28);
+  iVar13 = this->currentElement;
   local_48 = 0;
-  iVar6 = *(int *)(*(int *)((char *)this + 0x44) + 0x30 + iVar13 * 0x38) -
-          *(int *)(*(int *)((char *)this + 0x44) + 0x2c + iVar13 * 0x38);
+  iVar6 = *(int *)((*(int *)&this->elementBegin) + 0x30 + iVar13 * 0x38) -
+          *(int *)((*(int *)&this->elementBegin) + 0x2c + iVar13 * 0x38);
   iVar12 = iVar6 >> 0x1f;
   if (iVar6 / 0xa8 + iVar12 != iVar12) {
     iVar12 = 0;
     do {
-      if (*(int *)(iVar12 + 100 + *(int *)(*(int *)((char *)this + 0x44) + 0x2c + iVar13 * 0x38)) != 0) {
+      if (*(int *)(iVar12 + 100 + *(int *)((*(int *)&this->elementBegin) + 0x2c + iVar13 * 0x38)) != 0) {
         local_84[0] = (std::string)0x0;
         ghidra::str::assign(local_84,"",0);
         bVar1 = ghidra::lib::_Func_class__operator_x28_x29
                           ((ghidra::func_class *)
-                           (*(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38) +
-                            0x40 + iVar12),*(undefined4 *)(g_gameData + 0xd0),0);
+                           (*(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38) +
+                            0x40 + iVar12),*(undefined4 *)((char *)g_gameData + 0xd0),0);
         if (bVar1) goto LAB_0042fc2e;
         goto LAB_0042fe46;
       }
 LAB_0042fc2e:
-      iVar13 = *(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38);
+      iVar13 = *(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38);
       bVar1 = ghidra::lib::_Traits_equal___x28_x29("",0,pcVar2,unaff_EDI);
       if (bVar1) {
 LAB_0042fd14:
         if (local_48 != 0) {
           ghidra::str::append(param_2,"\n",1);
         }
-        if (local_48 == *(uint *)((char *)this + 0x24)) {
+        if (local_48 == this->currentOption) {
           uStack_7c = 0x42fd5e;
           pcVar5 = (char *)strUsingArgs((char *)local_44);
           // [seh] local_8 = 2;
@@ -184,7 +184,7 @@ LAB_0042fead:
         if (0xf < *(uint *)(pbVar3 + 0x14)) {
           pbVar7 = *(std::string **)pbVar3;
         }
-        if (*pbVar7 == (std::string)0x21) {
+        if (*(char *)pbVar7 == 0x21) {
           uVar8 = *(int *)(iVar12 + 0x78 + iVar13) - 1;
           pcVar10 = (char *)(iVar13 + 0x68 + iVar12);
           local_84[0] = (std::string)0x0;
@@ -198,7 +198,7 @@ LAB_0042fead:
           // [seh] local_8 = 0;
           pFVar4 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          bVar1 = (pFVar4)->flagSet();
+          bVar1 = (pFVar4)->flagSet(*(std::string *)(local_84));
           if (!bVar1) goto LAB_0042fd14;
         }
         else {
@@ -206,17 +206,17 @@ LAB_0042fead:
           // [seh] local_8 = 1;
           pFVar4 = ghidra::any_singleton();
           // [seh] local_8 = 0xffffffff;
-          bVar1 = (pFVar4)->flagSet();
+          bVar1 = (pFVar4)->flagSet(*(std::string *)(local_84));
           if (bVar1) goto LAB_0042fd14;
         }
       }
 LAB_0042fe46:
-      iVar13 = *(int *)((char *)this + 0x28);
+      iVar13 = this->currentElement;
       iVar12 = iVar12 + 0xa8;
       local_48 = local_48 + 1;
     } while (local_48 <
-             (uint)((*(int *)(*(int *)((char *)this + 0x44) + 0x30 + iVar13 * 0x38) -
-                    *(int *)(*(int *)((char *)this + 0x44) + 0x2c + iVar13 * 0x38)) / 0xa8));
+             (uint)((*(int *)((*(int *)&this->elementBegin) + 0x30 + iVar13 * 0x38) -
+                    *(int *)((*(int *)&this->elementBegin) + 0x2c + iVar13 * 0x38)) / 0xa8));
   }
   ghidra::str::append(param_2,"\n\n `2[`$arrows`2/`$enter`2/`$backspace`2]",0x29);
   // [seh] ExceptionList = local_10;
@@ -237,20 +237,20 @@ void PrivateComm::changeElement(int param_1)
   
   if (0 < param_1) {
     local_14 = 0x42fed4;
-    iVar2 = getNextValidElement(this);
-    *(int *)((char *)this + 0x24) = iVar2;
+    iVar2 = getNextValidElement();
+    this->currentOption = iVar2;
     return;
   }
   if (param_1 < 0) {
-    iVar2 = *(int *)((char *)this + 0x24);
+    iVar2 = this->currentOption;
     do {
       iVar2 = iVar2 + -1;
       if (iVar2 < 0) {
-        iVar2 = (*(int *)(*(int *)((char *)this + 0x44) + 0x30 + *(int *)((char *)this + 0x28) * 0x38) -
-                *(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38)) / 0xa8 + -1;
+        iVar2 = (*(int *)((*(int *)&this->elementBegin) + 0x30 + this->currentElement * 0x38) -
+                *(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38)) / 0xa8 + -1;
       }
-      if ((iVar2 == *(int *)((char *)this + 0x24)) ||
-         (*(int *)(*(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38) + 100 +
+      if ((iVar2 == this->currentOption) ||
+         (*(int *)(*(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38) + 100 +
                   iVar2 * 0xa8) == 0)) break;
       local_18 = 0;
       local_14 = 0xf;
@@ -258,10 +258,10 @@ void PrivateComm::changeElement(int param_1)
       ghidra::str::assign(local_28,"",0);
       bVar1 = ghidra::lib::_Func_class__operator_x28_x29
                         ((ghidra::func_class *)
-                         (*(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38) +
-                          0x40 + iVar2 * 0xa8),*(undefined4 *)(g_gameData + 0xd0),0);
+                         (*(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38) +
+                          0x40 + iVar2 * 0xa8),*(undefined4 *)((char *)g_gameData + 0xd0),0);
     } while (!bVar1);
-    *(int *)((char *)this + 0x24) = iVar2;
+    this->currentOption = iVar2;
   }
   return;
 }
@@ -278,13 +278,13 @@ int PrivateComm::getNextValidElement()
   undefined4 local_1c;
   undefined4 local_18;
   
-  uVar3 = *(uint *)((char *)this + 0x24);
+  uVar3 = this->currentOption;
   while( true ) {
-    iVar1 = *(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38);
+    iVar1 = *(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38);
     uVar3 = -(uint)(uVar3 + 1 <
-                   (uint)((*(int *)(*(int *)((char *)this + 0x44) + 0x30 + *(int *)((char *)this + 0x28) * 0x38) -
+                   (uint)((*(int *)((*(int *)&this->elementBegin) + 0x30 + this->currentElement * 0x38) -
                           iVar1) / 0xa8)) & uVar3 + 1;
-    if (uVar3 == *(uint *)((char *)this + 0x24)) {
+    if (uVar3 == this->currentOption) {
       return uVar3;
     }
     if (*(int *)(uVar3 * 0xa8 + 100 + iVar1) == 0) break;
@@ -294,8 +294,8 @@ int PrivateComm::getNextValidElement()
     ghidra::str::assign(local_2c,"",0);
     bVar2 = ghidra::lib::_Func_class__operator_x28_x29
                       ((ghidra::func_class *)
-                       (*(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38) + 0x40
-                       + uVar3 * 0xa8),*(undefined4 *)(g_gameData + 0xd0),0);
+                       (*(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38) + 0x40
+                       + uVar3 * 0xa8),*(undefined4 *)((char *)g_gameData + 0xd0),0);
     if (bVar2) {
       return uVar3;
     }
@@ -314,28 +314,28 @@ int PrivateComm::getValidatedElement()
   undefined4 local_1c;
   undefined4 local_18;
   
-  iVar2 = *(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38);
-  if ((uint)((*(int *)(*(int *)((char *)this + 0x44) + 0x30 + *(int *)((char *)this + 0x28) * 0x38) - iVar2) / 0xa8)
-      <= *(uint *)((char *)this + 0x24)) {
+  iVar2 = *(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38);
+  if ((uint)((*(int *)((*(int *)&this->elementBegin) + 0x30 + this->currentElement * 0x38) - iVar2) / 0xa8)
+      <= this->currentOption) {
     return 0;
   }
-  if (*(int *)(*(uint *)((char *)this + 0x24) * 0xa8 + 100 + iVar2) != 0) {
+  if (*(int *)(this->currentOption * 0xa8 + 100 + iVar2) != 0) {
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (std::string)0x0;
     ghidra::str::assign(local_2c,"",0);
     bVar1 = ghidra::lib::_Func_class__operator_x28_x29
                       ((ghidra::func_class *)
-                       (*(int *)((char *)this + 0x24) * 0xa8 +
-                        *(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38) + 0x40
-                       ),*(undefined4 *)(g_gameData + 0xd0),0);
+                       (this->currentOption * 0xa8 +
+                        *(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38) + 0x40
+                       ),*(undefined4 *)((char *)g_gameData + 0xd0),0);
     if (!bVar1) {
       local_18 = 0x43010c;
-      iVar2 = getNextValidElement(this);
+      iVar2 = getNextValidElement();
       return iVar2;
     }
   }
-  return *(int *)((char *)this + 0x24);
+  return this->currentOption;
 }
 
 
@@ -364,28 +364,28 @@ int PrivateComm::selectElement()
   // [seh] local_8 = 0xffffffff;
   // [seh] puStack_c = &DAT_005b41a0;
   // [seh] local_10 = ExceptionList;
-  iVar6 = *(int *)((char *)this + 0x24) * 0xa8;
-  iVar10 = *(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38);
+  iVar6 = this->currentOption * 0xa8;
+  iVar10 = *(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38);
   iVar5 = *(int *)(iVar6 + 0x38 + iVar10);
   pPStack_54 = this;
   if (iVar5 == 0) {
     iVar10 = -1;
     SVar9 = 8;
-    pSVar8 = *(Ship **)(g_gameData + 0xd0);
+    pSVar8 = *(Ship **)((char *)g_gameData + 0xd0);
     uStack_58 = 0x430181;
     // [seh] ExceptionList = &local_10;
     pSVar2 = ghidra::any_singleton();
     pPStack_54 = (PrivateComm *)0x43018b;
     (pSVar2)->playSound(pSVar8, SVar9, iVar10);
     uVar7 = 0;
-    iVar10 = *(int *)((char *)this + 0x48) - *(int *)((char *)this + 0x44) >> 0x1f;
-    iVar5 = (*(int *)((char *)this + 0x48) - *(int *)((char *)this + 0x44)) / 0x38 + iVar10;
+    iVar10 = (*(int *)&this->elementEnd) - (*(int *)&this->elementBegin) >> 0x1f;
+    iVar5 = ((*(int *)&this->elementEnd) - (*(int *)&this->elementBegin)) / 0x38 + iVar10;
     if (iVar5 != iVar10) {
-      piVar3 = (int *)(*(int *)((char *)this + 0x44) + 4);
+      piVar3 = (int *)((*(int *)&this->elementBegin) + 4);
       do {
         if (*piVar3 ==
-            *(int *)(*(int *)((char *)this + 0x24) * 0xa8 +
-                    *(int *)(*(int *)((char *)this + 0x44) + 0x2c + *(int *)((char *)this + 0x28) * 0x38))) {
+            *(int *)(this->currentOption * 0xa8 +
+                    *(int *)((*(int *)&this->elementBegin) + 0x2c + this->currentElement * 0x38))) {
           // [seh] ExceptionList = local_10;
           return uVar7;
         }
@@ -399,7 +399,7 @@ int PrivateComm::selectElement()
   if (iVar5 == 1) {
     iVar10 = -1;
     SVar9 = 9;
-    pSVar8 = *(Ship **)(g_gameData + 0xd0);
+    pSVar8 = *(Ship **)((char *)g_gameData + 0xd0);
     uStack_58 = 0x430204;
     // [seh] ExceptionList = &local_10;
     pSVar2 = ghidra::any_singleton();
@@ -410,7 +410,7 @@ int PrivateComm::selectElement()
   }
   if (iVar5 == 2) {
     piVar3 = *(int **)(iVar6 + 0xa4 + iVar10);
-    local_14 = *(undefined4 *)(g_gameData + 0xd0);
+    local_14 = *(undefined4 *)((char *)g_gameData + 0xd0);
     if (piVar3 == (int *)0x0) {
       // [seh] ExceptionList = &local_10;
                     // WARNING: Subroutine does not return
@@ -420,11 +420,11 @@ int PrivateComm::selectElement()
     uStack_58 = 0x430270;
     // [seh] ExceptionList = &local_10;
     cVar1 = (**(code **)(*piVar3 + 8))();
-    iVar10 = *(int *)((char *)this + 0x28);
+    iVar10 = this->currentElement;
     if (cVar1 == '\0') {
       // [seh] ExceptionList = local_10;
-      return *(int *)(*(int *)(*(int *)((char *)this + 0x44) + 0x2c + iVar10 * 0x38) + 4 +
-                     *(int *)((char *)this + 0x24) * 0xa8);
+      return *(int *)(*(int *)((*(int *)&this->elementBegin) + 0x2c + iVar10 * 0x38) + 4 +
+                     this->currentOption * 0xa8);
     }
   }
   else {
@@ -443,12 +443,12 @@ int PrivateComm::selectElement()
     }
     pFVar4 = ghidra::any_singleton();
     // [seh] local_8 = 0xffffffff;
-    (pFVar4)->setFlag();
-    iVar10 = *(int *)((char *)this + 0x28);
+    (pFVar4)->setFlag(*(std::string *)(abStack_60), true);
+    iVar10 = this->currentElement;
   }
   // [seh] ExceptionList = local_10;
-  return *(int *)(*(int *)((char *)this + 0x24) * 0xa8 +
-                 *(int *)(*(int *)((char *)this + 0x44) + 0x2c + iVar10 * 0x38));
+  return *(int *)(this->currentOption * 0xa8 +
+                 *(int *)((*(int *)&this->elementBegin) + 0x2c + iVar10 * 0x38));
 }
 
 
@@ -463,31 +463,31 @@ PrivateComm::~PrivateComm()
   PrivateCommElement *this_00;
   PrivateCommElement *pPVar5;
   
-  this_00 = *(PrivateCommElement **)((char *)this + 0x44);
+  this_00 = (*(PrivateCommElement **)&this->elementBegin);
   if (this_00 != (PrivateCommElement *)0x0) {
-    pPVar5 = *(PrivateCommElement **)((char *)this + 0x48);
+    pPVar5 = (*(PrivateCommElement **)&this->elementEnd);
     if (this_00 != pPVar5) {
       do {
         (this_00)->~PrivateCommElement();
-        this_00 = this_00 + 0x38;
+        this_00 = (PrivateCommElement *)((char *)this_00 + 0x38);
       } while (this_00 != pPVar5);
-      this_00 = *(PrivateCommElement **)((char *)this + 0x44);
+      this_00 = (*(PrivateCommElement **)&this->elementBegin);
     }
-    pnVar4 = (nothrow_t *)(((*(int *)((char *)this + 0x4c) - (int)this_00) / 0x38) * 0x38);
+    pnVar4 = (nothrow_t *)((((*(int *)&this->elementCap) - (int)this_00) / 0x38) * 0x38);
     pPVar5 = this_00;
     if ((nothrow_t *)0xfff < pnVar4) {
-      pPVar5 = *(PrivateCommElement **)(this_00 + -4);
+      pPVar5 = *(PrivateCommElement **)((char *)this_00 - 4);
       pnVar4 = pnVar4 + 0x23;
       if ((PrivateCommElement *)0x1f < this_00 + (-4 - (int)pPVar5)) goto LAB_0043381d;
     }
     operator_delete(pPVar5,pnVar4);
-    *(undefined4 *)((char *)this + 0x44) = 0;
-    *(undefined4 *)((char *)this + 0x48) = 0;
-    *(undefined4 *)((char *)this + 0x4c) = 0;
+    (*(undefined4 *)&this->elementBegin) = 0;
+    (*(undefined4 *)&this->elementEnd) = 0;
+    (*(undefined4 *)&this->elementCap) = 0;
   }
-  uVar1 = *(uint *)((char *)this + 0x40);
+  uVar1 = (*(uint *)((char *)&this->glyph + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0x2c);
+    pvVar2 = (*(void **)&this->glyph);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -497,12 +497,12 @@ PrivateComm::~PrivateComm()
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x3c) = 0;
-  *(undefined4 *)((char *)this + 0x40) = 0xf;
-  ((char *)this)[0x2c] = (byte)0x0;
-  uVar1 = *(uint *)((char *)this + 0x20);
+  (*(undefined4 *)((char *)&this->glyph + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->glyph + 0x14)) = 0xf;
+  (*(char *)&this->glyph) = (byte)0x0;
+  uVar1 = (*(uint *)((char *)&this->description + 0x14));
   if (0xf < uVar1) {
-    pvVar2 = *(void **)((char *)this + 0xc);
+    pvVar2 = (*(void **)&this->description);
     pnVar4 = (nothrow_t *)(uVar1 + 1);
     pvVar3 = pvVar2;
     if ((nothrow_t *)0xfff < pnVar4) {
@@ -516,8 +516,9 @@ LAB_0043381d:
     }
     operator_delete(pvVar3,pnVar4);
   }
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined4 *)((char *)this + 0x20) = 0xf;
-  ((char *)this)[0xc] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->description + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->description + 0x14)) = 0xf;
+  (*(char *)&this->description) = (byte)0x0;
   return;
 }
+

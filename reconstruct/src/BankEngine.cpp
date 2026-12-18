@@ -5,9 +5,10 @@
 
 
 // Ghidra: BankAccount * __thiscall BankEngine::openAccount(BankEngine *this,void *param_2)
-BankAccount * BankEngine::openAccount(void * param_2)
+BankAccount * BankEngine::openAccount(std::string hg_pdb_p0, int hg_pdb_p1)
 
 {
+  void * & param_2 = *(void * *)&hg_pdb_p0;
   auto this_ = (decltype(this))this;  // [this-reuse]
   int *piVar1;
   int iVar2;
@@ -33,7 +34,7 @@ BankAccount * BankEngine::openAccount(void * param_2)
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
   local_14 = this_;
-  local_18 = operator_new(0x2c);
+  local_18 = (BankAccount *)operator_new(0x2c);
   // [seh] local_8 = CONCAT31(local_8._1_3_,1);
   ghidra::str::ctor((std::string *)local_34,(std::string *)&param_2);
 LAB_00481de6:
@@ -61,11 +62,11 @@ LAB_00481de6:
       // [seh] local_8 = CONCAT31(local_8._1_3_,2);
       *(int *)local_18 = iVar4;
       ghidra::str::ctor
-                ((std::string *)(local_18 + 4),(std::string *)local_34);
-      *(int *)(pBVar3 + 0x1c) = 0;
-      *(int *)(pBVar3 + 0x20) = 0;
-      *(int *)(pBVar3 + 0x24) = 0;
-      *(int *)(pBVar3 + 0x28) = 0;
+                ((std::string *)((char *)local_18 + 4),(std::string *)local_34);
+      *(int *)((char *)pBVar3 + 0x1c) = 0;
+      *(int *)((char *)pBVar3 + 0x20) = 0;
+      *(int *)((char *)pBVar3 + 0x24) = 0;
+      *(int *)((char *)pBVar3 + 0x28) = 0;
       if (0xf < local_20) {
         pnVar8 = (nothrow_t *)(local_20 + 1);
         pvVar6 = local_34[0];
@@ -79,7 +80,7 @@ LAB_00481de6:
         }
         operator_delete(pvVar6,pnVar8);
       }
-      *(int *)(pBVar3 + 0x1c) = in_stack_0000001c;
+      *(int *)((char *)pBVar3 + 0x1c) = in_stack_0000001c;
       if (0xf < in_stack_00000018) {
         pnVar8 = (nothrow_t *)(in_stack_00000018 + 1);
         pvVar6 = param_2;

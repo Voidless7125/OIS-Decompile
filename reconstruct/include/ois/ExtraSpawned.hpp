@@ -7,4 +7,21 @@
 class ExtraSpawned {
 public:
     ~ExtraSpawned();
+
+// Member layout recovered from Decompile C/ois.exe/game/ExtraSpawned.c
+// (dtor :6-33) and SpaceStation::regenerateExtras (SpaceStation.c:418-463).
+//
+// sizeof(ExtraSpawned) == 0x1c -- SpaceStation.c:463 advances the vector<ExtraSpawned>
+// end pointer at SpaceStation+0x3ec by 0x1c; the inlined emplace copy writes +0x00..+0x18
+// (:453-462).  No base class, no vtable.  32-bit MSVC: std::string 0x18.
+//
+// GameCharacter* character +0x00 (GameData::getExtraWithTag result); std::string
+// name +0x04 (buffer +0x04, size +0x14, cap +0x18).
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    GameCharacter * character;                 // +0x000  GameCharacter* spawned extra returned by GameData::getExtraWithTag; stored first in the vector element  [SpaceStation.c:418, :426, :453]
+    std::string name;                          // +0x004  std::string tag/name (buffer +0x04, size +0x14, cap +0x18): emplace copies the local string; dtor frees it and resets to empty  [SpaceStation.c:453-463; ExtraSpawned.c:14-31]
 };
+
+static_assert(sizeof(ExtraSpawned) == 0x1c,
+              "ExtraSpawned layout - see the comments in this header");

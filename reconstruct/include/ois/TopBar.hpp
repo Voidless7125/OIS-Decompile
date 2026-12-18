@@ -4,8 +4,56 @@
 #pragma once
 #include "ois/ois_fwd.hpp"
 
+// Member layout recovered from Decompile C/ois.exe/game/TopBar.c
+// (7 definitions, 427 receiver-relative accesses -> offsets 0x000..0x084) and the allocation in
+// ScreenInterface.c:326 (`operator_new(0x88)` immediately before TopBar::TopBar at :341); the
+// dtor is called and the block freed with 0x88 bytes in ScreenInterface.c:690-693.
+//
+// sizeof(TopBar) == 0x88 (136).  No base class and no vtable: TopBar.c:1-89 has no base ctor
+// call / vftable store and the dtor returns after freeing its vectors/string (TopBar.c:94-196);
+// offset 0 is the first own byte.  32-bit MSVC: ptr 4, int/float 4, std::string 0x18.
+//
+// Fields: faction char + bool flags, timers/int widths, embedded std::string title, root
+// cocos2d::Node*, three pointer vectors (icons / ref list / UIText labels), bar size, RoomObject*
+// back-pointer (RoomObject.c:2150/:2476), status UIText*, vector<ScreenTab> (stride 0x2c),
+// slide animation state/offset/timer and two tail fields.  Evidence:
+// the per-member offset comments; checked by the static_asserts in this header.
 class TopBar {
 public:
+    char factionChar;                          // +0x000  character written by the ctor from g_gameData[0xd4] (or 'T' = 0x54 when param_2 is true) (TopBar.c:26-32); used by render in the %c_SystemBar_*.png format string via (int)(char)*this (:680)
+    undefined1 singleLabelMode;                // +0x001  second ctor bool (this[1] = param_2, :33); render uses the single 'Information in Space' label path and skips tab/icon drawing when nonzero (:675, :799, :869); runLogic renders immediately when set (:464)
+    undefined1 field_0x02;                     // +0x002  low byte of the ctor word zero store at +0x02 (:34); not read in this dump
+    undefined1 field_0x03;                     // +0x003  high byte of the ctor word zero store at +0x02 (:34); runLogic forces the slide animation when nonzero (:515)
+    float updateTimer;                         // +0x004  display-update countdown: ctor zeroes (:35); runLogic counts it down, reloads 2.0f (0x40000000) when the time-compression index changes and clamps to 0 (:497-510)
+    int lastTimeCompression;                   // +0x008  last observed timeCompression index: ctor zeroes (:36); runLogic compares with timeCompressionScales index and updates (:496-501)
+    int contentWidth;                          // +0x00c  accumulated rendered width of the bar contents: ctor zeroes (:37); render resets/accumulates label widths and adds 2 (:699, :724, :828, :867, :974)
+    int field_0x10;                            // +0x010  computed x offset: ctor zeroes (:38); render stores (barHeight +0x54 - contentWidth +0x0c) - 0xc (:975)
+    std::string barTitleText;                  // +0x014  embedded std::string (0x18 bytes at +0x14..+0x2c: SSO buffer +0x14, size +0x24, cap +0x28): ctor initialises via byte 0/+0x24=0/+0x28=0xf (:39-41); runLogic assigns ship-class text or clears it (:476-484); dtor resets it (:177-195); render copies it into the status UIText (:873)
+    Node * rootNode;                           // +0x02c  cocos2d::Node holding the bar contents: ctor zeroes (:42) then creates it via Node::create, retains and sets size/anchor (:75-86); dtor autoreleases and clears (:116-118); runLogic/render add children and read its size (:528-533, :964-985)
+    void * iconSpritesBegin;                   // +0x030  std::vector<Sprite*> begin (element stride 4): ctor zeroes triple +0x30/+0x34/+0x38 (:43-45); render pushes loadSprite() icons (:684-692, :818-826, :962-970); cleanupRender releases entries via vtable +0x138 (:211-223); dtor frees the block (:163-175)
+    void * iconSpritesEnd;                     // +0x034  std::vector<Sprite*> end for +0x30: zeroed by ctor (:44); advanced by +4 per pushed icon (:691, :825); compared against begin in cleanupRender (:212) and cap in render (:685, :819, :963)
+    void * iconSpritesCap;                     // +0x038  std::vector<Sprite*> capacity for +0x30: zeroed by ctor (:45); used by dtor to compute block size (:165) and compared with end before _Emplace_reallocate (:685, :819, :963)
+    void * refListBegin;                       // +0x03c  std::vector<Ref*> begin (element stride 4): ctor zeroes triple +0x3c/+0x40/+0x44 (:46-48); never pushed in TopBar.c; cleanupRender releases each entry via vtable +0x138 (:225-237); dtor frees the block (:149-161)
+    void * refListEnd;                         // +0x040  std::vector<Ref*> end for +0x3c: zeroed by ctor (:47); cleanupRender compares against begin and resets end=begin (:226-237)
+    void * refListCap;                         // +0x044  std::vector<Ref*> capacity for +0x3c: zeroed by ctor (:48); dtor uses it for the block byte count (:151, :161)
+    void * labelTextsBegin;                    // +0x048  std::vector<UIText*> begin (element stride 4): ctor zeroes triple +0x48/+0x4c/+0x50 (:49-51); render pushes UIText::create labels (:713-721, :856-864); cleanupRender releases entries via vtable +0x138 (:239-251); dtor frees the block (:135-147)
+    void * labelTextsEnd;                      // +0x04c  std::vector<UIText*> end for +0x48: zeroed by ctor (:50); advanced by +4 per label (:721, :864); compared against begin/cap in cleanupRender/render (:240, :714, :857)
+    void * labelTextsCap;                      // +0x050  std::vector<UIText*> capacity for +0x48: zeroed by ctor (:51); used by dtor for block size (:137, :147) and compared with end before _Emplace_reallocate (:714, :857)
+    int barHeight;                             // +0x054  bar height: ctor zeroes (:52); ScreenInterface.c:345 copies ScreenInterface +0x68 into it; render uses it in Size(barWidth, barHeight) content-size calls and for the x offset (:666, :697, :975)
+    int barWidth;                              // +0x058  bar width: ctor sets 0xc (:53); ScreenInterface.c:346 stores 0xc; render uses it in Size(barWidth, barHeight) (:666, :697)
+    int field_0x5c;                            // +0x05c  initialised to -3 (0xfffffffd) by the ctor (:54); never read in this dump
+    RoomObject * roomObject;                   // +0x060  owning RoomObject pointer: ctor zeroes (:55); RoomObject.c:2150 and :2476 store this; runLogic and render dereference it (+0x394 tab vector, +0x624 array, +0x3a4/+0x3a5 flags) and skip rendering when null (:69-71, :305, :469, :642, :676)
+    UIText * statusLabel;                      // +0x064  status text UIText: ctor zeroes (:56); render creates it via UIText::create/strWithMaxLength, retains it and parents it (:878-885, :929-936); cleanupRender releases it via vtable +0x138 (:252-255)
+    void * tabsBegin;                          // +0x068  std::vector<ScreenTab> begin (element stride 0x2c): ctor zeroes triple +0x68/+0x6c/+0x70 (:57-59); resetTabs fills it from RoomObject tabs (:305-419); render walks (end-begin)/0x2c entries (:700-830); dtor destroys range and frees block (:119-134)
+    void * tabsEnd;                            // +0x06c  std::vector<ScreenTab> end for +0x68: zeroed by ctor (:58); resetTabs resets end=begin then advances +0x2c per tab (:308, :357-360, :415, :421); render divides (end-begin)/0x2c (:702, :832)
+    void * tabsCap;                            // +0x070  std::vector<ScreenTab> capacity for +0x68: zeroed by ctor (:59); dtor uses it for the allocation size (:127) and resetTabs compares it with end before _Emplace_reallocate (:355, :411, :413)
+    int animState;                             // +0x074  slide animation state machine (0..4): ctor sets 2 then 3 when configuration/boarded ship demands the bar shown (:63, :72-73); runLogic transitions 0..4 (:518-564)
+    float animOffset;                          // +0x078  slide animation offset: ctor sets 12.0f (0x41400000) or 0, runLogic integrates it by 128*delta and clamps to 0/12 (:64, :72, :521-548); render/updateBarPosition use it as the y offset (:979-1003, :1003)
+    float animTimer;                           // +0x07c  slide animation phase timer: ctor sets 1.4f (0x3fb33333) (:65); runLogic counts it down and resets to 0 / 1.4f (:526, :557-564)
+    int field_0x80;                            // +0x080  initialised to -1 (0xffffffff) by the ctor (:66); never read in this dump
+    undefined1 field_0x84;                     // +0x084  ctor clears this byte (:67); runLogic forces slide animation when nonzero (:515)
+    char pad_0x85[3];                          // +0x085  tail padding to sizeof(TopBar) == 0x88 (no access in dump)
+
     TopBar(bool param_1, bool param_2);
     ~TopBar();
     void cleanupRender();
@@ -13,4 +61,7 @@ public:
     void runLogic(float param_1);
     void render();
     void updateBarPosition();
+    TopBar() {}
+
 };
+static_assert(sizeof(TopBar) == 0x88, "sizeof(TopBar)");

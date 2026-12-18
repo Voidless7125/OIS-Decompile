@@ -6,14 +6,30 @@
 
 class ConversationManager {
 public:
-    ConversationElement * addConversationElement(void * param_2);
-    void addConversationReq(void * param_2);
-    ConversationOption * addConversationOption(void * param_2);
-    void addConversationOptionReq(void * param_2);
-    void addConversationOptionAction(void * param_2);
-    void addConversationElementAction(void * param_2);
-    Conversation * getConversation(int param_2, char param_3, char * param_4);
-    int hasConversationToForce(char * param_2);
+    ConversationElement * addConversationElement(std::string param_1, int param_2, int param_3, std::string param_4);
+    void addConversationReq(std::string param_1, int param_2, std::string param_3);
+    ConversationOption * addConversationOption(std::string param_1, int param_2, int param_3, int param_4, std::string param_5, int param_6);
+    void addConversationOptionReq(std::string param_1, int param_2, int param_3, int param_4, std::string param_5);
+    void addConversationOptionAction(std::string param_1, int param_2, int param_3, int param_4, int param_5, std::string param_6);
+    void addConversationElementAction(std::string param_1, int param_2, int param_3, int param_4, std::string param_5);
+    Conversation * getConversation(std::string param_1, int param_2, bool param_3);
+    int hasConversationToForce(std::string param_1);
     void keyHit(KeyCode param_1);
     void performElementActions(ConversationElement * param_1);
+
+    // Member layout recovered from Singleton.c:600-621
+    // (`Singleton<ConversationManager>::getInstance`: `operator_new(0x48)`, base init block
+    // :606-617, own vector zero stores :618-620) and ConversationManager.c (20 receiver
+    // accesses at +0x3c/+0x40).  sizeof(ConversationManager) == 0x48; polymorphic (vtable
+    // at +0x00, virtual keyHit).  First 0x3c bytes are the tablet-tab base sub-object shared
+    // with CargoManager/TabletInterface/MultiplayerTabletManager (TabletOmega.c:41-91), kept
+    // as one flat pad.  Own field: std::vector<Conversation*> at +0x3c/+0x40/+0x44.
+    // Scan table: the per-member offset comments.
+    char pad_0x000[0x3c];                      // +0x000  TabletTab base sub-object (0x3c bytes: vptr +0x00, ints +0x04/+0x08/+0x0c = 0x50/0x20/0x18, +0x10 int, byte +0x14, +0x18/+0x1c/+0x20 ptrs, std::string +0x24 size +0x34 / cap +0x38)  [Singleton.c:603-617; TabletOmega.c:41-91]
+    void * conversationsBegin;                 // +0x03c  std::vector<Conversation*> begin: getConversation / hasConversationToForce walk it, count (end-begin)/4  [Singleton.c:618; ConversationManager.c:725, :812]
+    void * conversationsEnd;                   // +0x040  std::vector<Conversation*> end pointer  [Singleton.c:619; ConversationManager.c:726, :814]
+    void * conversationsCap;                   // +0x044  std::vector<Conversation*> capacity; zeroed by getInstance, never accessed in this dump  [Singleton.c:620]
 };
+
+static_assert(sizeof(ConversationManager) == 0x48,
+              "ConversationManager layout - see the comments in this header");

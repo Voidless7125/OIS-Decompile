@@ -6,9 +6,32 @@
 
 class UI_SensorDisplay {
 public:
+    // Layout: recovered from Decompile C/ois.exe/game/UI_SensorDisplay.c
+    // and Screen_Custom::renderSensorDisplay (inlined ctor, operator_new(0x468) at
+    // Screen_Custom.c:1946, ScreenElement ctor :1948, UI_SensorDisplay::vftable :1949,
+    // own fields zeroed :1950-1956; dtor operator_delete(this, 0x468) at UI_SensorDisplay.c:74).
+    // sizeof(UI_SensorDisplay) == 0x468.
+    //
+    // Base: ScreenElement (0x428-byte sub-object at +0x000, kept as one flat pad,
+    // flat-header convention: no C++ base class).  Dtor resets ScreenElement::vftable,
+    // destroys Widget at +0x290 and Node at +0x000 (UI_SensorDisplay.c:70-72).
+    // Offsets below 0x428 in UI_SensorDisplay.cpp are inherited ScreenElement fields
+    // (visible flag +0x288, Widget at +0x290, node content size +0x2a0/+0x2a4) and
+    // keep their raw byte spelling.
+    char pad_0x000[0x428];                     // +0x000  ScreenElement base sub-object (0x428 bytes: Node +0x000, Widget +0x290, content size +0x2a0/+0x2a4)
+    std::string field_0x428;                   // +0x428  std::string (size +0x438, cap +0x43c); zero-initialised by Screen_Custom ctor, freed in dtor; unused in this dump [Screen_Custom.c:1950]
+    void * field_0x440;                        // +0x440  cocos object pointer released by cleanupRender if non-null; never assigned in this dump [UI_SensorDisplay.c:24]
+    Scale9Sprite * background;                 // +0x444  Scale9Sprite created by Scale9Sprite::create in render; sized from node content size; released by cleanupRender/dtor [UI_SensorDisplay.c:141]
+    std::string text;                          // +0x448  std::string sensor text (size +0x458, cap +0x45c); render copies it into the UIText, specialDataCheckFunction compares/updates it when getText() changes [UI_SensorDisplay.c:223]
+    UIText * textLabel;                        // +0x460  UIText created by UIText::create in render; released by cleanupRender/dtor [UI_SensorDisplay.c:171]
+    char pad_0x464[4];                         // +0x464  tail padding up to sizeof(UI_SensorDisplay) == 0x468
+
     void cleanupRender();
     void render();
     void specialDataCheckFunction(float param_1);
     void getText();
     static undefined4 vftable;  // data symbol used as UI_SensorDisplay::vftable
 };
+
+static_assert(sizeof(UI_SensorDisplay) == 0x468,
+              "UI_SensorDisplay layout - see the comments in this header");

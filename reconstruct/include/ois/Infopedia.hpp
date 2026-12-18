@@ -6,7 +6,36 @@
 
 class Infopedia {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/Infopedia.c
+// (3 definitions, 53 receiver-relative accesses -> 8 distinct offsets 0x18..0x48) and the
+// singleton allocation in Singleton<Infopedia>::getInstance (Singleton.c:435
+// `pIVar1 = operator_new(0x5c);`, field init :437-453: empty std::string +0x00, int -1 +0x18,
+// empty std::string +0x1c, pointer +0x34 and the three vector triples +0x38..+0x40,
+// +0x44..+0x4c, +0x50..+0x58).
+//
+// sizeof(Infopedia) == 0x5c (92).  32-bit MSVC: pointers 4 bytes, std::string 0x18.
+// No base class, no vtable.  Layout: filterText std::string +0x00, selectedIndex int +0x18,
+// selectedText std::string +0x1c, selectedArticle std::string* +0x34, filtered-article
+// std::vector +0x38..+0x40, all-article std::vector +0x44..+0x4c, unused third std::vector
+// +0x50..+0x58 (zeroed by the singleton, never accessed in this dump).
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    std::string filterText;                    // +0x000  embedded std::string (buffer +0x00, size +0x10, cap +0x14) initialised empty (Singleton.c:437-439); refilterArticles passes (std::string *)this to std::_Find_unchecked when comparing article titles (:172-173)
+    int selectedIndex;                         // +0x018  selected article index: ctor -1 (Singleton.c:440); setArticle stores the matched/requested index (normalising -1 to 0) (:91, :135)
+    std::string selectedText;                  // +0x01c  embedded std::string (buffer +0x1c, size +0x2c, cap +0x30) initialised empty (Singleton.c:441-443); setArticle assigns the selected article's title into it (:95-102, :139-146)
+    std::string * selectedArticle;             // +0x034  pointer to the selected article's title string: zeroed by Singleton.c:444; setArticle stores articles[selectedIndex] here (:94, :138)
+    void * articlesBegin;                      // +0x038  std::vector<std::string*> begin (stride 4, filtered articles): zeroed by Singleton.c:445; refilterArticles resets end = begin (:167) and appends matching (Article+0x4c) string pointers (:175-183)
+    void * articlesEnd;                        // +0x03c  end pointer of the std::vector at +0x38: zeroed by Singleton.c:446; setArticle computes (end - begin) >> 2 (:42, :92, :136); refilterArticles resets it to begin (:167) and advances it +4 per kept article (:182)
+    void * articlesCap;                        // +0x040  capacity pointer of the std::vector at +0x38: zeroed by Singleton.c:447; compared with end before _Emplace_reallocate (:177-178)
+    void * allArticlesBegin;                   // +0x044  std::vector<Article*> begin (stride 4, all articles): zeroed by Singleton.c:448; refilterArticles walks it, reading each Article's title at +0x4c (:172, :176)
+    void * allArticlesEnd;                     // +0x048  end pointer of the std::vector<Article*> at +0x44: zeroed by Singleton.c:449; refilterArticles computes (end - begin) >> 2 (:168, :186)
+    void * allArticlesCap;                     // +0x04c  capacity pointer of the std::vector<Article*> at +0x44: zeroed by Singleton.c:450; never otherwise accessed in this dump
+    void * unusedBegin;                        // +0x050  third vector begin (stride 4): zeroed by Singleton.c:451; never accessed in this dump
+    void * unusedEnd;                          // +0x054  second dword of the third vector at +0x50: zeroed by Singleton.c:452; never accessed in this dump
+    void * unusedCap;                          // +0x058  third dword of the third vector at +0x50: zeroed by Singleton.c:453; never accessed in this dump
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     void setArticle(void * param_2);
     void setArticle(int param_1);
     void refilterArticles();
 };
+static_assert(sizeof(Infopedia) == 0x5c, "sizeof(Infopedia)");

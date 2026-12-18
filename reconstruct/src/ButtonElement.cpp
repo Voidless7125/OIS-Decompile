@@ -19,15 +19,15 @@ ButtonElement::ButtonElement(undefined4 param_1, void * param_3)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  *(undefined4 *)this = param_1;
-  *(undefined4 *)((char *)this + 4) = 0;
-  ((char *)this)[8] = (byte)0x0;
-  ghidra::str::ctor((std::string *)((char *)this + 0xc),(std::string *)&param_3);
-  *(undefined4 *)((char *)this + 0x24) = 0;
-  *(undefined4 *)((char *)this + 0x28) = 0;
+  this->actionId = param_1;
+  (*(undefined4 *)&this->pressed) = 0;
+  this->flag = (byte)0x0;
+  ghidra::str::ctor((std::string *)&this->text,(std::string *)&param_3);
+  (*(undefined4 *)&this->field0x24) = 0;
+  (*(undefined4 *)&this->field0x28) = 0;
   // [seh] local_8 = CONCAT31(local_8._1_3_,2);
-  cocos2d::Size::Size((Size *)((char *)this + 0x2c),0.0,0.0);
-  ((char *)this)[0x34] = (byte)0x0;
+  new ((Size *)&this->size) cocos2d::Size(0.0,0.0);
+  this->flag2 = (byte)0x0;
   if (0xf < in_stack_0000001c) {
     pnVar2 = (nothrow_t *)(in_stack_0000001c + 1);
     pvVar1 = param_3;
@@ -83,25 +83,25 @@ void ButtonElement::render(int param_1, ghidra::vector * param_2, ghidra::vector
   // [cookie] local_14 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   local_34 = param_3;
-  if (((char *)this)[7] == (byte)0x0) {
+  if (this->customTexture == (byte)0x0) {
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-    if (((char *)this)[4] == (byte)0x0) {
+    if (this->pressed == (byte)0x0) {
       ghidra::str::assign((std::string *)local_2c,"MenuButton_Undepressed.png",0x1a);
       // [seh] local_8 = 2;
-      pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create((std::string *)local_2c);
+      pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create(*(std::string *)local_2c);
     }
     else {
       ghidra::str::assign((std::string *)local_2c,"MenuButton_Depressed.png",0x18);
       // [seh] local_8 = 1;
-      pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create((std::string *)local_2c);
+      pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create(*(std::string *)local_2c);
     }
   }
   else {
     pbVar3 = (std::string *)strUsingArgs((char *)local_2c);
     // [seh] local_8 = 0;
-    pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create(pbVar3);
+    pAVar4 = (AnimationFrames *)cocos2d::ui::Scale9Sprite::create(*pbVar3);
   }
   // [seh] local_8 = 0xffffffff;
   local_30 = pAVar4;
@@ -118,16 +118,16 @@ void ButtonElement::render(int param_1, ghidra::vector * param_2, ghidra::vector
   this_01 = (Texture2D *)(**(code **)(*(int *)(pAVar4 + 0x278) + 0xc))();
   p_Var5 = this_0065d534;
   if (this_0065d534 == (_TexParams *)0x0) {
-    p_Var5 = operator_new(0x10);
+    p_Var5 = (_TexParams *)operator_new(0x10);
     this_0065d534 = p_Var5;
     *(undefined4 *)(p_Var5 + 4) = 0x2600;
     *(undefined4 *)p_Var5 = 0x2600;
     *(undefined4 *)(p_Var5 + 8) = 0x812f;
     *(undefined4 *)(p_Var5 + 0xc) = 0x812f;
   }
-  cocos2d::Texture2D::setTexParameters(this_01,p_Var5);
+  (this_01)->setTexParameters(*(cocos2d::Texture2D::TexParams *)p_Var5);
   iVar1 = *(int *)pAVar4;
-  cocos2d::Size::Size((Size *)&local_3c,*(float *)((char *)this + 0x2c),*(float *)((char *)this + 0x30));
+  new ((Size *)&local_3c) cocos2d::Size((*(float *)&this->size),(*(float *)((char *)&this->size + 0x4)));
   (**(code **)(iVar1 + 0xac))();
   local_3c = 0;
   local_38 = (AnimationFrames *)&DAT_3f800000;
@@ -145,13 +145,13 @@ void ButtonElement::render(int param_1, ghidra::vector * param_2, ghidra::vector
     *ppAVar2 = pAVar4;
     *(int *)(local_34 + 4) = *(int *)(local_34 + 4) + 4;
   }
-  if (((char *)this)[5] != (byte)0x0) {
+  if (this->selected != (byte)0x0) {
     local_1c = 0;
     local_18 = 0xf;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
     ghidra::str::assign((std::string *)local_2c,"MenuButton_Selected.png",0x17);
     // [seh] local_8 = 4;
-    pSVar6 = cocos2d::ui::Scale9Sprite::create((std::string *)local_2c);
+    pSVar6 = cocos2d::ui::Scale9Sprite::create(*(std::string *)local_2c);
     // [seh] local_8 = 0xffffffff;
     local_30 = (AnimationFrames *)pSVar6;
     if (0xf < local_18) {
@@ -170,7 +170,7 @@ LAB_0056f177:
       operator_delete(pvVar8,pnVar10);
     }
     iVar1 = *(int *)pSVar6;
-    cocos2d::Size::Size((Size *)&local_3c,*(float *)((char *)this + 0x2c),*(float *)((char *)this + 0x30));
+    new ((Size *)&local_3c) cocos2d::Size((*(float *)&this->size),(*(float *)((char *)&this->size + 0x4)));
     (**(code **)(iVar1 + 0xac))();
     pAVar4 = local_30;
     local_3c = 0;
@@ -189,28 +189,28 @@ LAB_0056f177:
       *(int *)(this_00 + 4) = *(int *)(this_00 + 4) + 4;
     }
   }
-  if (((char *)this)[6] == (byte)0x0) {
+  if (this->glyphFlag == (byte)0x0) {
     uVar11 = 0x37;
-    if (((char *)this)[7] != (byte)0x0) {
+    if (this->customTexture != (byte)0x0) {
       uVar11 = 0x38;
     }
   }
   else {
     uVar11 = 0x25;
   }
-  pBVar9 = this + 0xc;
-  if (0xf < *(uint *)((char *)this + 0x20)) {
+  pBVar9 = (ButtonElement *)((char *)&this->text);
+  if (0xf < (*(uint *)((char *)&this->text + 0x14))) {
     pBVar9 = *(ButtonElement **)pBVar9;
   }
-  strUsingArgs(&stack0xffffff84,"`%c%s",uVar11,pBVar9);
-  pUVar7 = UIText::create();
+  strUsingArgs((char *)&stack0xffffff84,"`%c%s",uVar11,pBVar9);
+  pUVar7 = UIText::create(*(std::string *)(&stack0xffffff84), 0.0f, false);
   // [seh] local_8 = 6;
   local_38 = (AnimationFrames *)pUVar7;
   (**(code **)(*(int *)pUVar7 + 0xa0))();
   // [seh] local_8 = 0xffffffff;
-  local_34 = *(ghidra::vector **)((char *)this + 0x30);
+  local_34 = (*(ghidra::vector **)((char *)&this->size + 0x4));
   iVar1 = *(int *)pUVar7;
-  local_30 = *(AnimationFrames **)((char *)this + 0x28);
+  local_30 = (*(AnimationFrames **)&this->field0x28);
   (**(code **)(iVar1 + 0xb0))();
   (**(code **)(iVar1 + 0x48))();
   (**(code **)(*(int *)param_4 + 0x108))();

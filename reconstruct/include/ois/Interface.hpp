@@ -6,6 +6,28 @@
 
 class Interface {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/Interface.c
+// (1 definition, 10 receiver-relative accesses -> 3 distinct offsets 0x0c/+0x10/+0x14) and the
+// inline Interface base construction in HardwareOutput::addPort (HardwareOutput.c:318
+// `operator_new(0x8c)` for the derived HardwareInterface, then :324-330 zeroes +0x04/+0x08/
+// +0x0c/+0x10/+0x14 and stores vftable at +0x00); HardwareInterface.c:81 resets
+// Interface::vftable and :82-98 frees the vector at +0x0c..+0x14 (HardwareInterface.hpp
+// documents the same 0x18-byte Interface base).
+//
+// sizeof(Interface) == 0x18 (24).  32-bit MSVC: pointers 4 bytes.
+// No own operator_new (it is only used as a base sub-object: derived HardwareInterface is
+// 0x8c = 0x18 Interface + own fields).  Layout: vtable pointer +0x00, two untyped dwords
+// +0x04/+0x08, std::vector +0x0c/+0x10/+0x14.
+// Evidence: the per-member offset comments; checked by the static_asserts in this header.
+    void * vtablePtr;                          // +0x000  vtable pointer: Interface dtor stores Interface::vftable at +0x00 (:13, commented [vtable]); HardwareOutput.c:330 stores the derived vftable before running the Interface init
+    undefined4 field_0x04;                     // +0x004  dword zeroed by the inline Interface init in HardwareOutput::addPort (HardwareOutput.c:324); never accessed in Interface.c
+    undefined4 field_0x08;                     // +0x008  dword zeroed by the inline Interface init in HardwareOutput::addPort (HardwareOutput.c:325); never accessed in Interface.c
+    void * elementsBegin;                      // +0x00c  std::vector begin pointer (stride 4): zeroed by the inline init (HardwareOutput.c:326); Interface dtor frees the block when begin != 0, computing (cap - begin) & ~3 (:14-26), then zeroes all three words (:27-29)
+    void * elementsEnd;                        // +0x010  std::vector end pointer: zeroed by the inline init (HardwareOutput.c:327); reset to 0 by the Interface dtor (:28)
+    void * elementsCap;                        // +0x014  std::vector capacity pointer: zeroed by the inline init (HardwareOutput.c:328); used by the Interface dtor to compute the free size (:16) and zeroed (:29)
+
+    // ---- methods (signatures unchanged from the Ghidra export) -----------------
     ~Interface();
     static undefined4 vftable;  // data symbol used as Interface::vftable
 };
+static_assert(sizeof(Interface) == 0x18, "sizeof(Interface)");

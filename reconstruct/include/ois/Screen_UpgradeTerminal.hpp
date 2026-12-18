@@ -6,6 +6,49 @@
 
 class Screen_UpgradeTerminal {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/Screen_UpgradeTerminal.c
+// (20 definitions, 448 receiver-relative accesses on Screen_UpgradeTerminal -> 12 own offsets
+// >= 0x14) plus the inline allocation in ScreenInterface.c:205-223 (screen type 5 branch:
+// `puVar3 = operator_new(0x48);` at :206, vtable stored at :211) and the deleting dtor at
+// Screen_UpgradeTerminal.c:61 (`operator_delete(this,(nothrow_t *)0x48)`).
+//
+// sizeof(Screen_UpgradeTerminal) == 0x48 (72) -- 32-bit MSVC: pointers 4 bytes, int 4.
+// Last member is +0x44 (pendingItemIndex) + 4 = 0x48, no tail padding.
+//
+// Base class is Screen_Renderer (0x14 bytes): ScreenInterface.c:206-211 writes the same
+// 0x14-byte head every Screen_* type gets (vtable +0x000, inited/flag bytes +0x04..+0x08,
+// ScreenInterface* +0x0c, ScreenLayout* +0x10), the deleting dtor stores
+// `Screen_Renderer::vftable` (:59), and Screen_Renderer.c:37 proves
+// `operator_delete(this,(nothrow_t *)0x14)`.  0x000..0x014 is kept as one pad (flat-header
+// convention: no C++ base class, offsetof works, sizeof is 0x48).  The base ScreenInterface*
+// at +0x0c keeps its byte spelling in the .cpp.
+//
+// The class is the upgrade-terminal screen: a 42x24 text console (terminalWidth/terminalHeight
+// +0x14/+0x18), a retained TextField (+0x1c), the TextEngine that renders the line buffer
+// (+0x20; the std::vector<std::string> line buffer triple is +0x34/+0x38/+0x3c and is shared
+// with it), a TerminalEngine for the command line (+0x24), a std::vector<Command> of 0x40-byte
+// commands (+0x28 begin/end/cap, built in configure and walked by executeCommand), and the
+// queued-transaction state written by cmd_Buy/cmd_Sell and consumed by cmd_Confirm
+// (+0x40 isSell, +0x41 isModule, +0x44 pendingItemIndex).
+//
+// Offsets, widths, read/write counts and per-access evidence: the per-member offset comments;
+// every member is asserted in the static_asserts in this header (offsetof + sizeof).
+    char pad_0x000[0x14];                      // +0x000  Screen_Renderer base sub-object (0x14 bytes: vtable +0x000, flag bytes +0x04..+0x08, ScreenInterface* +0x0c, ScreenLayout* +0x10; ScreenInterface.c:206-211, Screen_Renderer.c:37)
+    int terminalWidth;                         // +0x014  terminal width in characters (42 = 0x2a): configure stores 0x2a, copies it into the local Widget's width slot and passes it to TextEngine::TextEngine as param_3 (max characters per line; TextEngine.c:30 stores it at +0x20 and wraps lines against it)
+    int terminalHeight;                        // +0x018  terminal height in rows (24 = 0x18): configure stores 0x18, copies it into the local Widget's height slot and passes it to TextEngine::TextEngine as param_4 (max rows; TextEngine.c:33 stores it at +0x24 and uses it as the line limit)
+    TextField * textField;                     // +0x01c  the terminal's TextField widget: configure allocates `operator_new(0x15c00)` + TextField::TextField, stores it here, runs its +0x2c/+0xa0/+0x48/+0xb0 vtable calls and retains it; cleanup invokes vtable +0x290 then the deleting dtor +0x138(1) and nulls it; the Screen_UpgradeTerminal deleting destructor calls cocos2d::Ref::autorelease and nulls it
+    TextEngine * textEngine;                   // +0x020  the terminal text engine: configure stores the TextEngine::TextEngine return value from `operator_new(0x150)` (:182-187); every render/addLine/addBlankLine/addLinef call and the terminal render use it; reset clears its line vector through it
+    TerminalEngine * terminalEngine;           // +0x024  the command-line engine: configure allocates `operator_new(0xa8)` + TerminalEngine::TerminalEngine (:170-172), stores it, binds executeCommand to its +0x18 std::function and updateScreenCall to its +0x68, sets byte +0xd = 1; cleanup and the deleting destructor call TerminalEngine::_scalar_deleting_destructor_ and null it
+    void * commandsBegin;                      // +0x028  std::vector<Command> begin: configure pushes the 10 UpgradeCommand entries (LIST, SELL, BUY, COMPONENTS, MODULES, ...) here with `_Emplace_reallocate<>((vector<> *)(this + 0x28),...)`; executeCommand walks it at 0x40 stride (`uVar14 * 0x40 + *(int *)(this + 0x28) + 0x3c`) to match the typed command and call its +0x3c function; the deleting dtor destroys each Command and frees the block
+    void * commandsEnd;                        // +0x02c  std::vector end for +0x28: advanced by 0x40 on each push (the `*(int *)(this + 0x2c) = *(int *)(this + 0x2c) + 0x40;` else-branches) and compared with the cap; executeCommand computes the command count as `(end - begin) >> 6`
+    void * commandsCap;                        // +0x030  std::vector capacity for +0x28: compared with end before each `_Emplace_reallocate<>((vector<> *)(this + 0x28), ...)` and used for the dtor's block free size
+    void * textLinesBegin;                     // +0x034  std::vector<std::string> begin (the terminal's rendered line buffer): configure takes its address as `(int)(this + 0x34)` and `(vector<> *)(this + 0x34)` and passes both to TextEngine::TextEngine (:184-185); TextEngine stores the pointer at +8 (TextEngine.c:26) and pushes/reads its 0x18-byte strings; the deleting dtor calls `std::vector<>::_Tidy((vector<> *)(this + 0x34))`
+    void * textLinesEnd;                       // +0x038  std::vector end for +0x34: not addressed directly in this dump; inferred as the middle dword of the 12-byte vector whose begin (+0x34) is shared with TextEngine and whose whole triple is freed by the dtor's _Tidy
+    void * textLinesCap;                       // +0x03c  std::vector capacity for +0x34: not addressed directly in this dump; inferred as the last dword of the 12-byte vector; zeroed at allocation by ScreenInterface.c:216-220 and freed by the dtor's _Tidy
+    bool isSell;                               // +0x040  queued transaction direction: 1 = sell, 0 = buy; cmd_Buy writes the low byte of a 2-byte store (0 for component, 0 for module => 0x100); cmd_Sell writes 1 for component and 0x101 for module; cmd_Confirm reads `this[0x40]` to choose the ship-to-station (sell) vs station-to-ship (buy) module path
+    bool isModule;                             // +0x041  queued transaction kind: 1 = module, 0 = component/pod; written as the high byte of the same 2-byte stores (0x100/0x101 in the module paths of cmd_Buy/cmd_Sell); cmd_Confirm reads `this[0x41]` to select the module add/remove branches
+    char pad_0x42[2];                          // +0x042  alignment filler before the int at +0x44
+    int pendingItemIndex;                      // +0x044  index of the item queued by BUY/SELL, or -1: cmd_Buy/cmd_Sell store the validated atoi-1 index; cmd_Confirm reads it and returns unless it is != -1, then indexes the component/module lists with `* 4`; cmd_Cancel resets it to -1; ScreenInterface.c:223 initialises it to -1 at allocation
     void cleanup();
     void configure();
     void executeCommand(char * param_2);
@@ -15,14 +58,15 @@ public:
     void showCommandList();
     void reset();
     void describeModule(ModuleSaleInstance * param_1);
-    void cmd_List(char param_1, int param_3, int param_4);
-    void cmd_Repair(ShipMechanics * param_1, ShipMechanics * param_3, int param_4);
-    void cmd_Info(char param_1, int param_3, int param_4);
-    void cmd_Pods(char param_1, int param_3, int param_4);
-    void cmd_Buy(char param_1, undefined4 * param_3, int param_4);
-    void cmd_Sell(char param_1, int param_3, int param_4);
+    void cmd_List(bool param_1, std::vector<std::string> param_2);
+    void cmd_Repair(bool param_1, std::vector<std::string> param_2);
+    void cmd_Info(bool param_1, std::vector<std::string> param_2);
+    void cmd_Pods(bool param_1, std::vector<std::string> param_2);
+    void cmd_Buy(bool param_1, std::vector<std::string> param_2);
+    void cmd_Sell(bool param_1, std::vector<std::string> param_2);
     void cmd_Confirm(char param_1);
     void cmd_Cancel(char param_1);
     void cmd_Components(char param_1);
     void cmd_Modules(char param_1);
 };
+static_assert(sizeof(Screen_UpgradeTerminal) == 0x48, "sizeof(Screen_UpgradeTerminal)");

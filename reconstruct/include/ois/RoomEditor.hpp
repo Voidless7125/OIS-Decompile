@@ -8,4 +8,23 @@ class RoomEditor {
 public:
     void describeCurrentState();
     void setLightObjectsVisible(bool param_1);
+
+    // Member layout recovered from Singleton.c:676-690
+    // (`Singleton<RoomEditor>::getInstance`: `operator_new(0x290)`, `cocos2d::Node::Node(this)`,
+    // `RoomEditor::vftable` at +0x00, then zero stores at +0x278..+0x28c) and RoomEditor.c
+    // (deleting dtor :8-14 `Node::~Node` + `operator_delete(this,0x290)`).
+    // sizeof == 0x290; first 0x278 bytes are the cocos2d::Node base sub-object (flat pad).
+    // Scan table: the per-member offset comments (the offset scan's bare +0x10c hit is the vtable slot
+    // on `*(int *)this`, not a field).
+    char pad_0x000[0x278];                     // +0x000  cocos2d::Node base sub-object (0x278 bytes): Node::Node at Singleton.c:679, RoomEditor::vftable at :680; deleting dtor calls cocos2d::Node::~Node(this) and operator_delete(this,0x290)  [Singleton.c:679-680; RoomEditor.c:8-14]
+    undefined1 roomEditorActive;               // +0x278  editor mode flag (0 = off); describeCurrentState builds labels only when set  [Singleton.c:681 `*(undefined2 *)(this + 0x278) = 0`; RoomEditor.c:77; GameLogic.c:935; PresentationInterface.c:1063, :1872, :2079]
+    char pad_0x279[3];                         // +0x279  alignment filler before the dword at +0x27c  [Singleton.c:681]
+    undefined4 field_0x27c;                    // +0x27c  zeroed dword, never accessed in this dump  [Singleton.c:682]
+    RoomObject * selectedObject;               // +0x280  selected RoomObject: describeCurrentState describes it and prints position/outer angle  [Singleton.c:683; RoomEditor.c:165, :171, :176, :249, :260]
+    Label * objectLabel;                       // +0x284  cocos2d::Label for the selected object description; released (vtable +0x138) at start, created and positioned at 10,110  [Singleton.c:684; RoomEditor.c:69-71, :201, :254-259]
+    Label * cameraLabel;                       // +0x288  cocos2d::Label with the 'Camera at ...' text; released (vtable +0x138) at start, created and positioned at 15,40  [Singleton.c:685; RoomEditor.c:73-75, :123, :161-164]
+    undefined4 field_0x28c;                    // +0x28c  zeroed dword, never accessed in this dump  [Singleton.c:686]
 };
+
+static_assert(sizeof(RoomEditor) == 0x290,
+              "RoomEditor layout - see the comments in this header");

@@ -6,5 +6,23 @@
 
 class Beacon {
 public:
+// Member layout recovered from Decompile C/ois.exe/game/Beacon.c
+// (1 definition, 1 access -> +0xf0) and the ctor Beacon.c:7-44.  sizeof(Beacon) == 0x108 --
+// Sector.c:181 `operator_new(0x108)` immediately before Beacon::Beacon(pBVar3).
+// Derives from SyntheticObject: ctor runs `new ((SyntheticObject *)this) SyntheticObject(2)`
+// (Beacon.c:23) and SyntheticObject's ctor writes through +0xe8 with size 0xf0
+// (SyntheticObject.c:19-69); Beacon's own field at +0xf0 is a std::string formatted with
+// strUsingArgs(this+0xf0, "%d", s_beaconID++) (Beacon.c:29).  The 0xf0-byte base is kept as
+// one flat pad (flat-header convention).
+// Offsets/types/evidence: the per-member offset comments; checked by
+// the static_asserts in this header.
+    char pad_0x000[240];                       // +0x000  SyntheticObject base sub-object (0xf0 bytes): Beacon ctor runs new ((SyntheticObject *)this) SyntheticObject(2) (Beacon.c:23), SyntheticObject size 0xf0, first own field +0xf0
+    std::string id;                            // +0x0f0  std::string (size +0x100, cap +0x104) beacon id formatted with strUsingArgs(this+0xf0, "%d", s_beaconID++) [Beacon.c:29]
+
     Beacon(void * param_2);
+    Beacon() {}
+
 };
+
+static_assert(sizeof(Beacon) == 0x108,
+              "Beacon layout - see the comments in this header");

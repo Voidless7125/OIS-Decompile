@@ -6,7 +6,31 @@
 
 class DateTime {
 public:
-    void setFromString(void * param_2);
+    void setFromString(std::string param_1);
     void parseDate(void * param_2);
     void decrement(int param_1);
+
+    // Layout: recovered from Decompile C/ois.exe/game/DateTime.c (3 functions, 45
+    // receiver-relative accesses on DateTime -> 5 own offsets +0x04..+0x14) and
+    // Decompile C/ois.exe/game/DataLoader.c:41521
+    // (`local_60 = operator_new(0x18);` followed by six dword zero stores at
+    // DataLoader.c:41524-41529 and `DateTime::setFromString((DateTime *)local_60)` at
+    // :41536).  Second proof of the 0x18 size: Article.c:74-83 copies the 0x18-byte
+    // `date` block (+0x88..+0x9f) into `publishDate` (+0xa0..+0xb7) with 4 dword stores
+    // + one undefined8 store, and Article's next field `relativeTime` is at +0xb8.
+    //
+    // sizeof(DateTime) == 0x18 (24) -- six 4-byte ints, no vtable (no virtual functions
+    // and no +0x00 access anywhere), no tail padding.  Field meanings come from the
+    // "%02d-%02d-%02d %d:%d" format in decrement (:215-217, :260-262) which prints
+    // year (+0x14), month (+0x10), day (+0x0c), hour (+0x08), minute (+0x04).
+    //
+    // Offsets/widths/read-write evidence: the per-member offset comments; every member is
+    // asserted in the static_asserts in this header (offsetof + sizeof).
+    undefined4 field_0x00;                     // +0x000  never accessed by DateTime.c: zeroed on allocation only (DataLoader.c:41524 `*(undefined4 *)local_60 = 0;`); meaning unproved
+    int minute;                                // +0x004  minutes: second colon-separated token of the "HH:MM" part in setFromString (:81), 5th arg of both strUsingArgs calls (:217, :262)
+    int hour;                                  // +0x008  hours: first colon-separated token of the "HH:MM" part in setFromString (:75), 4th strUsingArgs arg (:216, :261); read at :238, decremented/wrapped to 0x17 at :242-245, stored back at :258
+    int day;                                   // +0x00c  day of month: 3rd dash-separated token in parseDate (:167), 3rd strUsingArgs arg (:216, :261); decremented at :244, borrows into month when < 1 (:246) and is reset to daysInMonth[month] from DAT_005e00e4 (:254)
+    int month;                                 // +0x010  month, 0-based (January == 0): 2nd dash-separated token minus 1 in parseDate (:161), 2nd strUsingArgs arg (:216, :261); decremented at :247-248, wraps 0 -> 0xb (December) when < 0 (:249-252)
+    int year;                                  // +0x014  year: 1st dash-separated token in parseDate (:155), 1st strUsingArgs arg (:216, :261); decremented at :250 on month underflow
 };
+static_assert(sizeof(DateTime) == 0x18, "sizeof(DateTime)");

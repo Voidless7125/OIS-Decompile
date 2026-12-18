@@ -15,86 +15,87 @@ ShipClass::ShipClass(VesselType param_1)
   // [seh] puStack_c = &DAT_005c412b;
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *this = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x28) = 0;
-  *(undefined4 *)((char *)this + 0x2c) = 0xf;
-  ((char *)this)[0x18] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x40) = 0;
-  *(undefined4 *)((char *)this + 0x44) = 0xf;
-  ((char *)this)[0x30] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x58) = 0;
-  *(undefined4 *)((char *)this + 0x5c) = 0xf;
-  ((char *)this)[0x48] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x70) = 0;
-  *(undefined4 *)((char *)this + 0x74) = 0xf;
-  ((char *)this)[0x60] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x88) = 0;
-  *(undefined4 *)((char *)this + 0x8c) = 0xf;
-  ((char *)this)[0x78] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xa0) = 0;
-  *(undefined4 *)((char *)this + 0xa4) = 0xf;
-  ((char *)this)[0x90] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0xb8) = 0;
-  *(undefined4 *)((char *)this + 0xbc) = 0xf;
-  ((char *)this)[0xa8] = (byte)0x0;
+  (*(undefined4 *)((char *)&this->name + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->name + 0x14)) = 0xf;
+  (*(char *)&this->name) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
+  (*(undefined4 *)((char *)&this->shortName + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->shortName + 0x14)) = 0xf;
+  (*(char *)&this->shortName) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->category + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->category + 0x14)) = 0xf;
+  (*(char *)&this->category) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->field_0x48 + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->field_0x48 + 0x14)) = 0xf;
+  (*(char *)&this->field_0x48) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->id + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->id + 0x14)) = 0xf;
+  (*(char *)&this->id) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->manufacturer + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->manufacturer + 0x14)) = 0xf;
+  (*(char *)&this->manufacturer) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->description + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->description + 0x14)) = 0xf;
+  (*(char *)&this->description) = (byte)0x0;
+  (*(undefined4 *)((char *)&this->ac + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->ac + 0x14)) = 0xf;
+  (*(char *)&this->ac) = (byte)0x0;
   // [seh] local_8 = 7;
-  *(undefined4 *)((char *)this + 0xc0) = 0;
-  *(undefined4 *)((char *)this + 0xc4) = 0;
-  *(undefined4 *)((char *)this + 200) = 0;
-  *(undefined4 *)((char *)this + 0xcc) = 0x44c;
-  ((char *)this)[0xd0] = (byte)0x43;
-  cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0xd1),'\0','c','2');
-  *(undefined2 *)((char *)this + 0xd4) = 0x3032;
-  *(undefined4 *)((char *)this + 0xd8) = 10000;
-  cocos2d::Color3B::Color3B((Color3B *)((char *)this + 0xdc),0xff,'\0','\0');
-  *(undefined2 *)((char *)this + 0xdf) = 1;
-  *(undefined4 *)((char *)this + 0xe4) = 6;
-  *(undefined4 *)((char *)this + 0xe8) = 6;
-  *(undefined4 *)((char *)this + 0xfc) = 0;
-  *(undefined4 *)((char *)this + 0x100) = 0xf;
-  ((char *)this)[0xec] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x104) = 0;
-  *(undefined4 *)((char *)this + 0x108) = 0x3f99999a;
-  *(undefined4 *)((char *)this + 0x10c) = 0;
-  *(undefined4 *)((char *)this + 0x110) = 0;
-  *(undefined4 *)((char *)this + 0x114) = 0;
-  *(undefined4 *)((char *)this + 0x118) = 0;
-  *(undefined4 *)((char *)this + 0x11c) = 0;
-  *(undefined4 *)((char *)this + 0x120) = 0;
-  *(undefined4 *)((char *)this + 0x134) = 0;
-  *(undefined4 *)((char *)this + 0x138) = 0xf;
-  ((char *)this)[0x124] = (byte)0x0;
-  *(undefined4 *)((char *)this + 0x13c) = 0;
-  *(undefined4 *)((char *)this + 0x140) = 0;
-  *(undefined4 *)((char *)this + 0x144) = 0;
-  *(undefined4 *)((char *)this + 0x148) = 0;
-  *(undefined4 *)((char *)this + 0x14c) = 0;
-  *(VesselType *)((char *)this + 0x158) = param_1;
-  *(undefined4 *)((char *)this + 0x15c) = 8;
-  *(undefined4 *)((char *)this + 0x160) = 0xc;
-  *(undefined4 *)((char *)this + 0x164) = 100;
-  *(undefined4 *)((char *)this + 0x168) = 0;
-  *(undefined4 *)((char *)this + 0x16c) = 0;
-  *(undefined4 *)((char *)this + 0x170) = 0;
-  *(undefined4 *)((char *)this + 0x174) = 0;
-  *(undefined4 *)((char *)this + 0x178) = 0;
-  *(undefined4 *)((char *)this + 0x17c) = 0;
-  *(undefined4 *)((char *)this + 0x180) = 0;
-  *(undefined4 *)((char *)this + 0x184) = 0;
-  *(undefined4 *)((char *)this + 0x188) = 0;
-  *(undefined4 *)((char *)this + 0x18c) = 0;
-  *(undefined4 *)((char *)this + 400) = 0;
+  this->field_0xc0 = 0;
+  this->systemFrequency = 0;
+  this->systemStrength = 0;
+  this->hullMaxTemperature = 0x44c;
+  (*(byte *)&this->uiPrefix) = (byte)0x43;
+  new ((Color3B *)&this->uiDefaultColour) cocos2d::Color3B('\0','c','2');
+  (*(undefined2 *)&this->textColour) = 0x3032;
+  this->value = 10000;
+  new ((Color3B *)&this->emconColour) cocos2d::Color3B(0xff,'\0','\0');
+  (*(undefined2 *)&this->emcon) = 1;
+  this->cargoSlots = 6;
+  this->defaultCargoSlots = 6;
+  (*(undefined4 *)((char *)&this->defaultStructure + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->defaultStructure + 0x14)) = 0xf;
+  (*(char *)&this->defaultStructure) = (byte)0x0;
+  this->airlockRoom = 0;
+  (*(undefined4 *)&this->maxSpeed) = 0x3f99999a;
+  this->field_0x10c = 0;
+  this->field_0x110 = 0;
+  this->field_0x114 = 0;
+  this->hullStrengthBegin = 0;
+  this->hullStrengthEnd = 0;
+  this->hullStrengthCap = 0;
+  (*(undefined4 *)((char *)&this->engineeringUnderlay + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->engineeringUnderlay + 0x14)) = 0xf;
+  (*(char *)&this->engineeringUnderlay) = (byte)0x0;
+  this->dockingElementsBegin = 0;
+  this->dockingElementsEnd = 0;
+  this->dockingElementsCap = 0;
+  (*(undefined4 *)&this->dockedMessageLocation) = 0;
+  (*(undefined4 *)((char *)&this->dockedMessageLocation + 0x4)) = 0;
+  (*(VesselType *)&this->vesselType) = param_1;
+  this->dockTime = 8;
+  this->undockTime = 0xc;
+  this->dockingShorePower = 100;
+  this->undockingShorePower = 0;
+  this->field_0x16c = 0;
+  this->field_0x170 = 0;
+  this->field_0x174 = 0;
+  this->field_0x178 = 0;
+  this->field_0x17c = 0;
+  this->field_0x180 = 0;
+  this->configurationsBegin = 0;
+  this->configurationsEnd = 0;
+  this->configurationsCap = 0;
+  this->field_0x190 = 0;
   // [seh] ExceptionList = local_10;
   return;
 }
 
 
 // Ghidra: ShipConfiguration * __thiscall ShipClass::getShipConfiguration(ShipClass *this,char *param_2)
-ShipConfiguration * ShipClass::getShipConfiguration(char * param_2)
+ShipConfiguration * ShipClass::getShipConfiguration(std::string hg_pdb_p0)
 
 {
+  char * & param_2 = *(char * *)&hg_pdb_p0;
   int iVar1;
   char *pcVar2;
   bool bVar3;
@@ -109,8 +110,8 @@ ShipConfiguration * ShipClass::getShipConfiguration(char * param_2)
   uint in_stack_00000018;
   
   pcVar2 = param_2;
-  iVar1 = *(int *)((char *)this + 0x184);
-  uVar6 = *(int *)((char *)this + 0x188) - iVar1 >> 2;
+  iVar1 = (*(int *)&this->configurationsBegin);
+  uVar6 = (*(int *)&this->configurationsEnd) - iVar1 >> 2;
   uVar7 = 0;
   if (uVar6 != 0) {
     do {
@@ -145,8 +146,11 @@ LAB_0051aa78:
 }
 
 
-// Ghidra: void __thiscall ShipClass::hullStrengthForSection(ShipClass *this,HullLocation param_1)
-void ShipClass::hullStrengthForSection(HullLocation param_1)
+// PDB: ?hullStrengthForSection@ShipClass@@QAE?AUHullStrength@@W4HullLocation@EHullLocation@@@Z
+//    = HullStrength __thiscall ShipClass::hullStrengthForSection(enum EHullLocation::HullLocation)
+// Decompile C ShipClass.c: writes the 12-byte HullStrength through the hidden sret pointer
+// (Ghidra's param_1) after matching the HullLocation argument (its in_stack_00000008).
+HullStrength ShipClass::hullStrengthForSection(HullLocation param_1)
 
 {
   int *piVar1;
@@ -154,29 +158,29 @@ void ShipClass::hullStrengthForSection(HullLocation param_1)
   int *piVar3;
   int iVar4;
   uint uVar5;
-  int in_stack_00000008;
+  char storage[12] = {0};  // [pdb-sret] HullStrength is 12 bytes in the vectors (placeholder is 1 byte)
   
-  piVar1 = *(int **)((char *)this + 0x118);
+  piVar1 = *(int **)&this->hullStrengthBegin;
   uVar5 = 0;
-  iVar2 = *(int *)((char *)this + 0x11c) - (int)piVar1 >> 0x1f;
-  iVar4 = (*(int *)((char *)this + 0x11c) - (int)piVar1) / 0xc + iVar2;
+  iVar2 = (*(int *)&this->hullStrengthEnd) - (int)piVar1 >> 0x1f;
+  iVar4 = ((*(int *)&this->hullStrengthEnd) - (int)piVar1) / 0xc + iVar2;
   piVar3 = piVar1;
   if (iVar4 != iVar2) {
     do {
-      if (*piVar3 == in_stack_00000008) {
+      if (*piVar3 == *(int *)&param_1) {
         iVar2 = piVar1[uVar5 * 3 + 2];
-        *(undefined8 *)param_1 = *(undefined8 *)(piVar1 + uVar5 * 3);
-        *(int *)(param_1 + 8) = iVar2;
-        return;
+        *(undefined8 *)(storage) = *(undefined8 *)(piVar1 + uVar5 * 3);
+        *(int *)(storage + 8) = iVar2;
+        return *(HullStrength *)storage;
       }
       uVar5 = uVar5 + 1;
       piVar3 = piVar3 + 3;
     } while (uVar5 < (uint)(iVar4 - iVar2));
   }
   iVar2 = piVar1[2];
-  *(undefined8 *)param_1 = *(undefined8 *)piVar1;
-  *(int *)(param_1 + 8) = iVar2;
-  return;
+  *(undefined8 *)(storage) = *(undefined8 *)piVar1;
+  *(int *)(storage + 8) = iVar2;
+  return *(HullStrength *)storage;
 }
 
 
@@ -186,7 +190,7 @@ bool ShipClass::canBeDockedWith()
 {
   int iVar1;
   
-  iVar1 = *(int *)((char *)this + 0x158);
+  iVar1 = this->vesselType;
   if (((iVar1 != 1) && (iVar1 != 2)) && (iVar1 != 3)) {
     return false;
   }

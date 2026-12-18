@@ -3,10 +3,27 @@
 // unless noted; parameter types below are Ghidra's guesses.
 #pragma once
 #include "ois/ois_fwd.hpp"
+#include "ois/ghidra_lib_stubs.hpp"
 
+// stateless helper class, sizeof(ShipNumericalData) == 1.
+//
+// Evidence: Decompile C/ois.exe/game/ShipNumericalData.c defines 38 functions and every one is
+// static (no `this` parameter): getDataFunction (a switch filling a std::function-like
+// _Func_impl_no_alloc object passed in ECX/EDX) and 37 data getters.  There is no constructor,
+// destructor, vtable or operator_new/operator_delete for this class in any dump (all references
+// are calls such as DataLoader.c:30714, DataRequest.c:76, UI_HelmControl.c:244,
+// ShipTextData.c:11940/11962).  No receiver-relative accesses exist on ShipNumericalData.
+//
+// The `param_1 + 0xNN` accesses in ShipNumericalData.c are on the Ship * argument (a Ship, not
+// this class): all getters read Ship/ShipClass state (e.g. Ship +0x40 = SystemManager*,
+// +0x118 velocity Vec2, +0x120 heading, +0x178 docked object, +0x254 ShipClass*, +0x288/+0x290/
+// +0x298 pressures).  Those fields live on Ship/ShipClass and are documented there, so no
+// members are declared here and ShipNumericalData.cpp needs no rewrite.
 class ShipNumericalData {
 public:
-    static void getDataFunction(ShipDataType param_1);
+    // PDB: ?getDataFunction@ShipNumericalData@@YA?AV?$function@$$A6ANPAVShip@@H@Z@std@@W4ShipDataType@EShipDataType@@@Z
+    //    = std::function<double(Ship*,int)> by value (sret); returns the sret storage pointer here
+    static ghidra::lib::function_t * getDataFunction(ShipDataType param_1);
     static double getPowerFlow(Ship * param_1, int param_2);
     static double getPowerFlowPercent(Ship * param_1, int param_2);
     static double getPowerLevel(Ship * param_1, int param_2);
@@ -45,3 +62,4 @@ public:
     static double getUnreadEmails(Ship * param_1, int param_2);
     static double getPlayerCredits(Ship * param_1, int param_2);
 };
+static_assert(sizeof(ShipNumericalData) == 1, "sizeof(ShipNumericalData)");

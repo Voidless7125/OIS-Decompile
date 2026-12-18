@@ -20,11 +20,11 @@ ServerMenu::ServerMenu(void * param_2)
   // [seh] local_10 = ExceptionList;
   // [seh] ExceptionList = &local_10;
   // [seh] local_8 = 0;
-  ghidra::str::ctor((std::string *)this,(std::string *)&param_2);
-  *(undefined4 *)((char *)this + 0x18) = in_stack_0000001c;
-  *(undefined4 *)((char *)this + 0x1c) = 0;
-  *(undefined4 *)((char *)this + 0x20) = 0;
-  *(undefined4 *)((char *)this + 0x24) = 0;
+  ghidra::str::ctor((std::string *)&this->title,(std::string *)&param_2);
+  this->menuId = in_stack_0000001c;
+  (*(undefined4 *)&this->itemsBegin) = 0;
+  (*(undefined4 *)&this->itemsEnd) = 0;
+  (*(undefined4 *)&this->itemsCap) = 0;
   if (0xf < in_stack_00000018) {
     pnVar2 = (nothrow_t *)(in_stack_00000018 + 1);
     pvVar1 = param_2;
@@ -67,8 +67,8 @@ ServerMenu::~ServerMenu()
   // [cookie] uVar4 = ___security_cookie ^ (uint)&stack0xfffffffc;
   // [seh] ExceptionList = &local_10;
   uVar9 = 0;
-  iVar7 = *(int *)((char *)this + 0x1c);
-  if (*(int *)((char *)this + 0x20) - iVar7 >> 2 != 0) {
+  iVar7 = (*(int *)&this->itemsBegin);
+  if ((*(int *)&this->itemsEnd) - iVar7 >> 2 != 0) {
     do {
       pvVar1 = *(void **)(iVar7 + uVar9 * 4);
       if (pvVar1 != (void *)0x0) {
@@ -103,13 +103,13 @@ ServerMenu::~ServerMenu()
         operator_delete(pvVar1,(nothrow_t *)0x78);
       }
       uVar9 = uVar9 + 1;
-      iVar7 = *(int *)((char *)this + 0x1c);
-    } while (uVar9 < (uint)(*(int *)((char *)this + 0x20) - iVar7 >> 2));
+      iVar7 = (*(int *)&this->itemsBegin);
+    } while (uVar9 < (uint)((*(int *)&this->itemsEnd) - iVar7 >> 2));
   }
-  *(int *)((char *)this + 0x20) = iVar7;
-  pvVar1 = *(void **)((char *)this + 0x1c);
+  (*(int *)&this->itemsEnd) = iVar7;
+  pvVar1 = this->itemsBegin;
   if (pvVar1 != (void *)0x0) {
-    pnVar8 = (nothrow_t *)(*(int *)((char *)this + 0x24) - (int)pvVar1 & 0xfffffffc);
+    pnVar8 = (nothrow_t *)((*(int *)&this->itemsCap) - (int)pvVar1 & 0xfffffffc);
     pvVar6 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar8) {
       pvVar6 = *(void **)((int)pvVar1 + -4);
@@ -117,13 +117,13 @@ ServerMenu::~ServerMenu()
       if (0x1f < (uint)((int)pvVar1 + (-4 - (int)pvVar6))) goto LAB_00536060;
     }
     operator_delete(pvVar6,pnVar8);
-    *(undefined4 *)((char *)this + 0x1c) = 0;
-    *(undefined4 *)((char *)this + 0x20) = 0;
-    *(undefined4 *)((char *)this + 0x24) = 0;
+    (*(undefined4 *)&this->itemsBegin) = 0;
+    (*(undefined4 *)&this->itemsEnd) = 0;
+    (*(undefined4 *)&this->itemsCap) = 0;
   }
-  uVar4 = *(uint *)((char *)this + 0x14);
+  uVar4 = (*(uint *)((char *)&this->title + 0x14));
   if (0xf < uVar4) {
-    pvVar1 = *(void **)this;
+    pvVar1 = (*(void * *)&this->title);
     pnVar8 = (nothrow_t *)(uVar4 + 1);
     pvVar6 = pvVar1;
     if ((nothrow_t *)0xfff < pnVar8) {
@@ -137,9 +137,9 @@ LAB_00536060:
     }
     operator_delete(pvVar6,pnVar8);
   }
-  *(undefined4 *)((char *)this + 0x10) = 0;
-  *(undefined4 *)((char *)this + 0x14) = 0xf;
-  *this = (byte)0x0;
+  (*(undefined4 *)((char *)&this->title + 0x10)) = 0;
+  (*(undefined4 *)((char *)&this->title + 0x14)) = 0xf;
+  (*(char *)&this->title) = 0;  // Ghidra: *this = (Cls)0x0 -> empty-string SSO byte at offset 0
   // [seh] ExceptionList = local_10;
   return;
 }
